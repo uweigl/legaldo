@@ -1,0 +1,20 @@
+<%- include('partials/top') %>
+<section class="wrap tiny section">
+  <h1><%= tr('Nueva contraseña', 'New password') %></h1>
+  <% if (!valid) { %>
+    <p class="flash flash-error" role="alert"><%= tr('Este enlace venció o ya fue usado.', 'This link has expired or was already used.') %></p>
+    <p><a class="btn" href="/recuperar"><%= tr('Pedir un enlace nuevo', 'Request a new link') %></a></p>
+  <% } else { %>
+    <%- include('partials/errors') %>
+    <form method="post" action="/restablecer/<%= token %>" class="form">
+      <%- csrfField %>
+      <div class="field">
+        <label for="password"><%= tr('Contraseña nueva', 'New password') %></label>
+        <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
+        <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres.', 'At least 10 characters.') %></p>
+      </div>
+      <div><button class="btn btn-large" type="submit"><%= tr('Guardar contraseña', 'Save password') %></button></div>
+    </form>
+  <% } %>
+</section>
+<%- include('partials/bottom') %>

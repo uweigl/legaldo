@@ -16,6 +16,6 @@
     <div><button class="btn btn-large" type="submit"><%= tr('Ingresar', 'Sign in') %></button></div>
   </form>
   <p><%= tr('¿Primera vez aquí?', 'First time here?') %> <a href="/registro<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Cree su cuenta', 'Create your account') %></a> <%= tr('o', 'or') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case') %></a>.</p>
-  <p class="hint"><%= tr('¿Olvidó su contraseña? Escríbanos por WhatsApp y la restablecemos tras verificar su identidad.', 'Forgot your password? Message us on WhatsApp and we will reset it after verifying your identity.') %></p>
+  <p><a href="/recuperar"><%= tr('¿Olvidó su contraseña?', 'Forgot your password?') %></a></p>
 </section>
 <%- include('partials/bottom') %>

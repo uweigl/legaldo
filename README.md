@@ -48,7 +48,7 @@ node scripts/set-password.js reset cliente@correo.com
 1. Host on any Node host with a **persistent disk** (a small VPS, Render, Railway, Fly.io). Set `NODE_ENV=production` and `DATA_DIR` (see `.env.example`).
 2. Serve over **HTTPS** only. In production the app marks cookies `Secure` and sends HSTS; it expects to sit behind the host's TLS proxy.
 3. **Back up `DATA_DIR`** daily, encrypted. It contains the database and every client document.
-4. Connect notifications in `src/notify.js` (email or WhatsApp). Until then, events are only written to the server log and nobody is emailed.
+4. Configure email (see below). Until then, nobody is emailed and clients cannot reset their own password.
 
 ## Security built in
 
@@ -58,10 +58,15 @@ node scripts/set-password.js reset cliente@correo.com
 - Uploads limited to 15 MB and to document/image types, stored outside the web root under random names, served only through an access-checked download route.
 - Login and registration are rate limited.
 
+## Email
+
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` (any SMTP provider), plus `BASE_URL` (the public address, used in links). Without SMTP, notifications and password-reset links are only written to the server log. Emails never include case details: they only say something is waiting in the portal.
+
 ## Not included yet
 
-- Email/WhatsApp delivery of notifications (hook is ready in `src/notify.js`).
 - Online card payments (payment is by bank transfer with proof upload).
-- Self-service password reset by email (depends on email delivery).
-- Electronic signature of documents.
+- Recurring billing for the yearly and monthly services (attorney plans, registered office, compliance, trademark monitoring): they are quoted and renewed by hand.
+- Self-serve document templates and electronic signature.
 - More than one lawyer account with separate caseloads (multiple admins work, but all see all cases).
+
+See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offering and which gaps remain.

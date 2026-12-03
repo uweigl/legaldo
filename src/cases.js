@@ -49,7 +49,7 @@ function createCase(user, serviceId, description) {
   const ref = `${firm.casePrefix}-${t.slice(0, 4)}-${String(id).padStart(4, '0')}`;
   run('UPDATE cases SET ref = ? WHERE id = ?', ref, id);
   addEvent(id, 'created');
-  notify(adminEmail(), `Nuevo caso ${ref} de ${user.name}`);
+  notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
   return id;
 }
 
@@ -85,7 +85,7 @@ function addMessage(c, author, body) {
   run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
   const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
   run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
-  notify(author.role === 'admin' ? c.client_email : adminEmail(), `Nuevo mensaje en el caso ${c.ref}`);
+  notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
   return true;
 }
 

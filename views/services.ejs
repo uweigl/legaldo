@@ -5,6 +5,12 @@
   <p class="lead"><%= tr('Honorarios desde el monto indicado. Los impuestos y tasas del Estado se detallan aparte en su cotización.', 'Professional fees start at the amount shown. Government taxes and fees are itemized separately in your quote.') %></p>
 </section>
 
+<div class="wrap">
+  <nav class="filters" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
+    <% services.areas.forEach((a) => { %><a href="#<%= a.id %>"><%= L(a.name) %></a><% }) %>
+  </nav>
+</div>
+
 <% services.areas.forEach((a) => { %>
 <section class="wrap section-tight" id="<%= a.id %>">
   <h2><%= L(a.name) %></h2>
@@ -17,13 +23,14 @@
           <p><%= L(s.summary) %></p>
           <details>
             <summary><%= tr('Qué necesitamos de usted', 'What we need from you') %></summary>
+            <% if (!s.docs.length) { %><p><%= tr('Se lo indicamos al revisar su caso.', 'We will tell you when we review your case.') %></p><% } %>
             <ul>
               <% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
             </ul>
           </details>
         </div>
         <div class="service-side">
-          <p class="price"><% if (s.price) { %><small><%= tr('Desde', 'From') %></small><% } %><%= price(s.price) %></p>
+          <p class="price"><% if (s.price) { %><small><%= tr('Desde', 'From') %></small><% } %><%= price(s.price) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
           <p class="time"><%= L(s.time) %></p>
           <a class="btn btn-small" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %></a>
         </div>

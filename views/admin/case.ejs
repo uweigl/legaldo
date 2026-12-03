@@ -43,6 +43,7 @@
             <% } else if (c.quote_accepted_at) { %><span class="badge badge-quoted"><%= tr('Aceptada el', 'Accepted on') %> <%= fmtDate(c.quote_accepted_at) %>, <%= tr('pendiente de pago', 'awaiting payment') %></span>
             <% } else { %><span class="badge badge-quoted"><%= tr('Pendiente de aceptación', 'Awaiting acceptance') %></span><% } %>
           </p>
+          <% if (c.quote_accepted_at) { %><p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p><% } %>
           <% if (c.payment_status !== 'paid') { %>
             <form method="post" action="<%= base %>/pago">
               <%- csrfField %>

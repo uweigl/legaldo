@@ -1,0 +1,30 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="no-print actions"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %></a>
+    <button class="btn btn-ghost btn-small" type="button" data-print><%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
+
+  <article class="record">
+    <p class="eyebrow"><%= firm.name %></p>
+    <h1><%= tr('Constancia de contratación', 'Engagement record') %></h1>
+    <p><%= tr('Este documento deja constancia de que el cliente aceptó por medios electrónicos la cotización de honorarios de la firma para el asunto indicado.', 'This document records that the client accepted, by electronic means, the firm’s fee quote for the matter below.') %></p>
+
+    <dl class="kv">
+      <dt><%= tr('Caso', 'Case') %></dt><dd><%= c.ref %></dd>
+      <dt><%= tr('Servicio', 'Service') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
+      <dt><%= tr('Cliente', 'Client') %></dt><dd><%= c.client_name %> · <%= c.client_email %></dd>
+      <dt><%= tr('Firma', 'Firm') %></dt><dd><%= firm.name %> · <%= firm.lawyer.name %> · <%= firm.lawyer.bar %></dd>
+      <dt><%= tr('Honorarios', 'Fees') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong></dd>
+      <dt><%= tr('Aceptada el', 'Accepted on') %></dt><dd><%= fmtDateTime(c.quote_accepted_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
+      <% if (c.quote_accepted_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= c.quote_accepted_ip %></dd><% } %>
+      <dt><%= tr('Pago', 'Payment') %></dt><dd><%= c.payment_status === 'paid' ? tr('Confirmado', 'Confirmed') : tr('Pendiente', 'Pending') %></dd>
+    </dl>
+
+    <% if (c.quote_note) { %>
+      <h2><%= tr('Alcance y condiciones de la cotización', 'Scope and conditions of the quote') %></h2>
+      <p class="pre"><%= c.quote_note %></p>
+    <% } %>
+
+    <p class="hint"><%= tr('La contratación se rige por los términos de servicio de la firma, disponibles en este sitio. Los impuestos, tasas del Estado y gastos de terceros no están incluidos en los honorarios salvo que la cotización lo indique.', 'The engagement is governed by the firm’s terms of service, available on this site. Government taxes, fees and third-party costs are not included in the professional fees unless the quote says so.') %></p>
+  </article>
+</section>
+<%- include('partials/bottom') %>

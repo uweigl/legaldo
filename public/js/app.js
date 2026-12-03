@@ -50,3 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (d.getTimezoneOffset() !== DR_OFFSET_MIN) el.title = fullFmt.format(d);
   });
 });
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-print]')) window.print();
+});

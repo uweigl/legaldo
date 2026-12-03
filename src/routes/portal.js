@@ -71,9 +71,9 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
 r.post('/casos/:id/aceptar', ownCase, (req, res) => {
   const c = req.case;
   if (c.quote_amount && !c.quote_accepted_at) {
-    run('UPDATE cases SET quote_accepted_at = ?, unread_admin = unread_admin + 1 WHERE id = ?', now(), c.id);
+    run('UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, unread_admin = unread_admin + 1 WHERE id = ?', now(), req.ip || null, c.id);
     cases.addEvent(c.id, 'accepted');
-    notify(cases.adminEmail(), `Cotización aceptada en ${c.ref}`);
+    notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Cotización aceptada. Abajo están las instrucciones de pago.', 'Quote accepted. Payment instructions are below.');
   }
   res.redirect(`/portal/casos/${c.id}#honorarios`);
@@ -88,9 +88,15 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   if (handleUpload(req, res, 'payment') !== null) return;
   run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id);
   cases.addEvent(c.id, 'payment_reported');
-  notify(cases.adminEmail(), `Pago reportado en ${c.ref}`);
+  notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
   res.flash('ok', 'Recibimos su comprobante. Le confirmaremos el pago en breve.', 'We received your proof of payment and will confirm it shortly.');
   res.redirect(`/portal/casos/${c.id}#honorarios`);
+});
+
+// Printable record of the engagement, once the quote has been accepted.
+r.get('/casos/:id/contratacion', ownCase, (req, res) => {
+  if (!req.case.quote_accepted_at) return res.redirect(`/portal/casos/${req.case.id}`);
+  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.byId[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
 // Document download: the owning client or the lawyer only.
@@ -134,7 +140,7 @@ r.post('/consulta', (req, res) => {
     // Unique index: someone took the slot between page load and submit.
     return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.');
   }
-  notify(cases.adminEmail(), `Nueva solicitud de consulta de ${req.user.name}`);
+  notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
   res.flash('ok', 'Solicitud enviada. Le confirmaremos la consulta en su portal.', 'Request sent. We will confirm the consultation in your portal.');
   res.redirect('/portal');
 });

@@ -1,0 +1,59 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="<%= user.role === 'admin' ? '/admin' : '/portal' %>">← <%= user.role === 'admin' ? tr('Panel', 'Dashboard') : tr('Mi portal', 'My portal') %></a></p>
+  <h1><%= tr('Mi cuenta', 'My account') %></h1>
+  <%- include('partials/errors') %>
+
+  <form method="post" action="/cuenta" class="form">
+    <%- csrfField %>
+    <fieldset>
+      <legend><%= tr('Mis datos', 'My details') %></legend>
+      <div class="field">
+        <label for="name"><%= tr('Nombre completo', 'Full name') %></label>
+        <input id="name" name="name" required maxlength="120" autocomplete="name" value="<%= user.name %>">
+      </div>
+      <div class="field">
+        <span class="label"><%= tr('Correo electrónico', 'Email') %></span>
+        <p><%= user.email %> <span class="hint"><%= tr('(para cambiarlo, escríbanos)', '(to change it, contact us)') %></span></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone') %></label>
+          <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" value="<%= user.phone || '' %>">
+        </div>
+        <div class="field">
+          <label for="country"><%= tr('País donde vive', 'Country where you live') %></label>
+          <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= user.country || '' %>">
+        </div>
+      </div>
+      <div class="field">
+        <label for="lang"><%= tr('Idioma del portal y de los correos', 'Language for the portal and emails') %></label>
+        <select id="lang" name="lang">
+          <option value="es" <%= user.lang !== 'en' ? 'selected' : '' %>>Español</option>
+          <option value="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
+        </select>
+      </div>
+      <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details') %></button></div>
+    </fieldset>
+  </form>
+
+  <form method="post" action="/cuenta/clave" class="form">
+    <%- csrfField %>
+    <fieldset>
+      <legend><%= tr('Cambiar contraseña', 'Change password') %></legend>
+      <div class="field-row">
+        <div class="field">
+          <label for="current"><%= tr('Contraseña actual', 'Current password') %></label>
+          <input id="current" name="current" type="password" required autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="password"><%= tr('Contraseña nueva', 'New password') %></label>
+          <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password">
+        </div>
+      </div>
+      <p class="hint"><%= tr('Mínimo 10 caracteres. Se cerrará la sesión en sus otros dispositivos.', 'At least 10 characters. You will be signed out on your other devices.') %></p>
+      <div><button class="btn btn-ghost" type="submit"><%= tr('Cambiar contraseña', 'Change password') %></button></div>
+    </fieldset>
+  </form>
+</section>
+<%- include('partials/bottom') %>

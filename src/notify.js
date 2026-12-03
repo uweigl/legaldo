@@ -1,8 +1,121 @@
-// Notification hook. Today it only logs; connect an email provider (SMTP,
-// Resend, Amazon SES...) or the WhatsApp Business API here and every event in
-// the app (new case, new message, booking, status change) will be delivered.
-function notify(to, subject) {
-  if (process.env.NODE_ENV !== 'test') console.log(`[notify] to=${to} :: ${subject}`);
+// Email notifications.
+//
+// Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM to deliver real
+// email (any provider with SMTP works: Google Workspace, Amazon SES, Resend,
+// Mailgun...). Without them, messages are only written to the server log.
+//
+// Confidentiality rule: emails never contain case details, messages or
+// documents. They only say that something is waiting in the portal.
+const firm = require('../config/firm');
+const { get } = require('./db');
+
+const BASE_URL = (process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/$/, '');
+const PROD = process.env.NODE_ENV === 'production';
+const TEST = process.env.NODE_ENV === 'test';
+
+let transport = null;
+if (process.env.SMTP_HOST) {
+  const port = Number(process.env.SMTP_PORT) || 587;
+  transport = require('nodemailer').createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+  });
+}
+const FROM = process.env.MAIL_FROM || `${firm.name} <${firm.email}>`;
+
+// key: { es: [subject, body], en: [subject, body] }, each a function of params.
+const T = {
+  new_case: {
+    es: [(p) => `Nuevo caso ${p.ref}`, (p) => `${p.name} envió un caso nuevo (${p.ref}).`],
+    en: [(p) => `New case ${p.ref}`, (p) => `${p.name} submitted a new case (${p.ref}).`],
+  },
+  new_message: {
+    es: [(p) => `Nuevo mensaje en el caso ${p.ref}`, (p) => `Tiene un mensaje nuevo en el caso ${p.ref}.`],
+    en: [(p) => `New message on case ${p.ref}`, (p) => `You have a new message on case ${p.ref}.`],
+  },
+  quote_accepted: {
+    es: [(p) => `Cotización aceptada en ${p.ref}`, (p) => `El cliente aceptó la cotización del caso ${p.ref}.`],
+    en: [(p) => `Quote accepted on ${p.ref}`, (p) => `The client accepted the quote for case ${p.ref}.`],
+  },
+  payment_reported: {
+    es: [(p) => `Pago reportado en ${p.ref}`, (p) => `El cliente subió un comprobante de pago para el caso ${p.ref}.`],
+    en: [(p) => `Payment reported on ${p.ref}`, (p) => `The client uploaded proof of payment for case ${p.ref}.`],
+  },
+  consult_requested: {
+    es: [() => 'Nueva solicitud de consulta', (p) => `${p.name} solicitó una consulta.`],
+    en: [() => 'New consultation request', (p) => `${p.name} requested a consultation.`],
+  },
+  case_status: {
+    es: [(p) => `Su caso ${p.ref} tiene un nuevo estado`, (p) => `El estado de su caso ${p.ref} cambió.`],
+    en: [(p) => `Your case ${p.ref} has a new status`, (p) => `The status of your case ${p.ref} changed.`],
+  },
+  case_update: {
+    es: [(p) => `Novedades en su caso ${p.ref}`, (p) => `Su abogado dejó una actualización en el caso ${p.ref}.`],
+    en: [(p) => `News on your case ${p.ref}`, (p) => `Your lawyer left an update on case ${p.ref}.`],
+  },
+  quote_ready: {
+    es: [(p) => `Su cotización para el caso ${p.ref} está lista`, (p) => `Ya puede ver y aceptar la cotización de su caso ${p.ref}.`],
+    en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],
+  },
+  payment_confirmed: {
+    es: [(p) => `Pago confirmado para el caso ${p.ref}`, (p) => `Confirmamos su pago del caso ${p.ref}. Gracias.`],
+    en: [(p) => `Payment confirmed for case ${p.ref}`, (p) => `We confirmed your payment for case ${p.ref}. Thank you.`],
+  },
+  new_document: {
+    es: [(p) => `Nuevo documento en su caso ${p.ref}`, (p) => `La firma compartió un documento en su caso ${p.ref}.`],
+    en: [(p) => `New document on your case ${p.ref}`, (p) => `The firm shared a document on your case ${p.ref}.`],
+  },
+  consult_confirmed: {
+    es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su portal.'],
+    en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your portal.'],
+  },
+  consult_cancelled: {
+    es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su portal.'],
+    en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your portal.'],
+  },
+  password_reset: {
+    es: [
+      () => 'Restablecer su contraseña',
+      () => 'Recibimos una solicitud para restablecer su contraseña. El enlace vence en una hora. Si usted no la pidió, ignore este correo.',
+    ],
+    en: [
+      () => 'Reset your password',
+      () => 'We received a request to reset your password. The link expires in one hour. If you did not ask for it, ignore this email.',
+    ],
+  },
+};
+
+const outbox = []; // filled in tests only
+
+function notify(to, key, p = {}) {
+  const t = T[key];
+  if (!to || !t) return;
+  const u = get('SELECT role, lang FROM users WHERE email = ?', to);
+  const lang = u && u.lang === 'en' ? 'en' : 'es';
+  const area = u && u.role === 'admin' ? '/admin' : '/portal';
+  const url = BASE_URL + (p.path || (p.caseId ? `${area}/casos/${p.caseId}` : area));
+  const subject = `${t[lang][0](p)} · ${firm.name}`;
+  const text = [
+    t[lang][1](p),
+    '',
+    (lang === 'en' ? 'Open: ' : 'Abrir: ') + url,
+    '',
+    '—',
+    firm.name,
+    lang === 'en'
+      ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the portal.'
+      : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use el portal.',
+  ].join('\n');
+
+  if (TEST) return void outbox.push({ to, key, subject, text, url });
+  if (!transport) {
+    // Outside production, print the whole message so links (e.g. password reset) can be used.
+    console.log(PROD ? `[mail not configured] to=${to} :: ${subject}` : `[mail not configured]\nTo: ${to}\nSubject: ${subject}\n${text}\n`);
+    return;
+  }
+  transport.sendMail({ from: FROM, to, subject, text }).catch((e) => console.error(`[mail failed] to=${to} :: ${e.message}`));
 }
 
-module.exports = { notify };
+module.exports = { notify, outbox, BASE_URL, mailConfigured: () => Boolean(transport) };

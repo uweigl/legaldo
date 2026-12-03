@@ -52,7 +52,14 @@ app.use((req, res, next) => {
 
 app.use(sec.csrfProtect);
 
+// Private and account pages must stay out of search engines.
+app.use((req, res, next) => {
+  if (/^\/(portal|admin|cuenta|ingresar|registro|recuperar|restablecer)(\/|$)/.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
 app.use('/', require('./src/routes/public'));
+app.use('/', require('./src/routes/account'));
 app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
 app.use('/admin', sec.requireAdmin, require('./src/routes/admin'));
 

@@ -95,6 +95,25 @@ CREATE UNIQUE INDEX IF NOT EXISTS consult_slot ON consultations(starts_at)
   WHERE status IN ('requested','confirmed');
 `);
 
+db.exec(`
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS blocked_days (
+  date TEXT PRIMARY KEY,
+  note TEXT
+);
+`);
+
+// Additive migrations for databases created by earlier versions.
+function addColumn(table, column, type) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all();
+  if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+}
+addColumn('cases', 'quote_accepted_ip', 'TEXT');
+
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);
 const run = (sql, ...p) => {

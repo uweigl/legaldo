@@ -28,5 +28,38 @@
       </li>
     <% }) %>
   </ul>
+
+  <section class="panel" id="disponibilidad">
+    <h2><%= tr('Días no disponibles', 'Days off') %></h2>
+    <p class="hint"><%= tr('En estas fechas no se ofrecen horarios de consulta (feriados, audiencias, vacaciones). El horario habitual es de lunes a viernes, 9:00 a. m. a 5:00 p. m.', 'No consultation times are offered on these dates (holidays, hearings, vacation). Regular hours are Monday to Friday, 9:00 am to 5:00 pm.') %></p>
+    <% if (blocked.length) { %>
+      <ul class="doc-list">
+        <% blocked.forEach((b) => { %>
+          <li class="blocked-row">
+            <span><strong><%= fmtDay(b.date) %> <%= b.date.slice(0, 4) %></strong><%= b.note ? ' · ' + b.note : '' %></span>
+            <form method="post" action="/admin/consultas/bloqueos" class="inline">
+              <%- csrfField %>
+              <input type="hidden" name="date" value="<%= b.date %>">
+              <button class="link" name="action" value="remove" type="submit" aria-label="<%= tr('Quitar bloqueo del', 'Unblock') %> <%= b.date %>"><%= tr('Quitar', 'Remove') %></button>
+            </form>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <form method="post" action="/admin/consultas/bloqueos" class="stack">
+      <%- csrfField %>
+      <div class="field-row">
+        <div class="field">
+          <label for="block-date"><%= tr('Fecha', 'Date') %></label>
+          <input id="block-date" name="date" type="date" required min="<%= today %>">
+        </div>
+        <div class="field">
+          <label for="block-note"><%= tr('Motivo', 'Reason') %> <span class="optional"><%= tr('(opcional, solo para usted)', '(optional, only for you)') %></span></label>
+          <input id="block-note" name="note" maxlength="120">
+        </div>
+      </div>
+      <div><button class="btn btn-ghost btn-small" name="action" value="add" type="submit"><%= tr('Bloquear día', 'Block day') %></button></div>
+    </form>
+  </section>
 </section>
 <%- include('../partials/bottom') %>

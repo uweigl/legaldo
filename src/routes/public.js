@@ -3,6 +3,7 @@ const services = require('../../config/services');
 const sec = require('../security');
 const { get, run, now } = require('../db');
 const cases = require('../cases');
+const { BASE_URL } = require('../notify');
 
 const r = express.Router();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -56,9 +57,26 @@ r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('P
 r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service'), doc: 'terms' }));
 
 r.get('/lang/:code', (req, res) => {
-  if (['es', 'en'].includes(req.params.code)) res.cookie('lang', req.params.code, sec.cookieOpts({ maxAge: 365 * 864e5 }));
+  if (['es', 'en'].includes(req.params.code)) {
+    res.cookie('lang', req.params.code, sec.cookieOpts({ maxAge: 365 * 864e5 }));
+    // Emails follow the language the user last chose.
+    if (req.user) run('UPDATE users SET lang = ? WHERE id = ?', req.params.code, req.user.id);
+  }
   res.redirect(sec.safeNext(req.query.next));
 });
+
+// ---------- search engines ----------
+const PUBLIC_PATHS = ['/', '/servicios', '/empezar', '/privacidad', '/terminos'];
+r.get('/robots.txt', (req, res) =>
+  res.type('text/plain').send(`User-agent: *\nDisallow: /portal\nDisallow: /admin\nDisallow: /cuenta\nSitemap: ${BASE_URL}/sitemap.xml\n`)
+);
+r.get('/sitemap.xml', (req, res) =>
+  res
+    .type('application/xml')
+    .send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC_PATHS.map((p) => `  <url><loc>${BASE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`
+    )
+);
 
 // ---------- sign in / register ----------
 r.get('/ingresar', (req, res) => {

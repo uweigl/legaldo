@@ -190,3 +190,83 @@ test('consultation booking: valid slots only, no double booking', async () => {
   await a.post(`/portal/consultas/${id}/cancelar`);
   assert.ok(listSlots().some((d) => d.slots.includes(slot)));
 });
+
+test('password reset by emailed link, and account settings', async () => {
+  const { outbox } = require('../src/notify');
+  const u = browser();
+  await u.post('/registro', account('reset@test.local'));
+  await u.post('/salir');
+
+  // Unknown email gets the same answer and no email
+  const before = outbox.length;
+  assert.equal((await u.post('/recuperar', { email: 'nobody@test.local' })).status, 200);
+  assert.equal(outbox.length, before);
+
+  await u.post('/recuperar', { email: 'reset@test.local' });
+  const mail = outbox.at(-1);
+  assert.equal(mail.key, 'password_reset');
+  const link = new URL(mail.url).pathname;
+  assert.equal((await u.get(link)).status, 200);
+  assert.equal((await u.post(link, { password: 'short' })).status, 400);
+  assert.equal((await u.post(link, { password: 'nueva-clave-segura' })).status, 302);
+  assert.equal((await u.post(link, { password: 'otra-clave-segura' })).status, 400); // single use
+
+  assert.equal((await u.post('/ingresar', { email: 'reset@test.local', password: 'una-clave-larga' })).status, 401);
+  assert.equal((await u.post('/ingresar', { email: 'reset@test.local', password: 'nueva-clave-segura' })).status, 302);
+
+  // Account: update details, change password (wrong current password refused)
+  assert.equal((await u.get('/cuenta')).status, 200);
+  await u.post('/cuenta', { name: 'Ana Renombrada', phone: '1', country: 'USA', lang: 'en' });
+  assert.equal(get('SELECT lang FROM users WHERE email = ?', 'reset@test.local').lang, 'en');
+  assert.equal((await u.post('/cuenta/clave', { current: 'mala', password: 'clave-numero-tres' })).status, 400);
+  assert.equal((await u.post('/cuenta/clave', { current: 'nueva-clave-segura', password: 'clave-numero-tres' })).status, 302);
+  assert.equal((await u.get('/cuenta')).status, 200); // still signed in on this device
+});
+
+test('notifications go to the right person without case details', async () => {
+  const { outbox } = require('../src/notify');
+  const c = browser();
+  const res = await c.post('/empezar', { ...intake('notify@test.local'), description: 'DETALLE-CONFIDENCIAL sobre mi empresa y mis socios.' });
+  const mail = outbox.at(-1);
+  assert.equal(mail.to, 'lawyer@test.local');
+  assert.equal(mail.key, 'new_case');
+  assert.match(mail.url, /\/admin\/casos\/\d+$/);
+  assert.doesNotMatch(mail.text, /DETALLE-CONFIDENCIAL/);
+  assert.equal(res.status, 302);
+});
+
+test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const day = listSlots().at(-1).date;
+  await law.post('/admin/consultas/bloqueos', { date: day, note: 'Feriado', action: 'add' });
+  assert.ok(!listSlots().some((d) => d.date === day));
+  await law.post('/admin/consultas/bloqueos', { date: day, action: 'remove' });
+  assert.ok(listSlots().some((d) => d.date === day));
+
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('record@test.local'))).headers.get('location');
+  const id = caseUrl.split('/').pop();
+  assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302); // nothing accepted yet
+  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '20000', currency: 'USD' });
+  await c.post(`${caseUrl}/aceptar`);
+  const html = await (await c.get(`${caseUrl}/contratacion`)).text();
+  assert.match(html, /US\$20,000/);
+  assert.equal((await law.get(`/admin/casos/${id}/contratacion`)).status, 200);
+});
+
+test('every service in the catalog is complete and can be started', async () => {
+  const services = require('../config/services');
+  const ids = new Set();
+  for (const s of services.list) {
+    assert.ok(!ids.has(s.id), `duplicate id ${s.id}`);
+    ids.add(s.id);
+    for (const f of ['name', 'summary', 'time']) assert.ok(s[f].es && s[f].en, `${s.id}.${f}`);
+    assert.ok(s.id === 'otro' || services.areas.some((a) => a.id === s.area), `${s.id} area`);
+  }
+  for (const a of services.areas) assert.ok(services.list.some((s) => s.area === a.id), `empty area ${a.id}`);
+  const html = await (await browser().get('/servicios')).text();
+  for (const s of services.list) if (s.area) assert.ok(html.includes(`/empezar?servicio=${s.id}"`), s.id);
+  assert.equal((await browser().get('/robots.txt')).status, 200);
+  assert.match(await (await browser().get('/sitemap.xml')).text(), /<urlset/);
+});

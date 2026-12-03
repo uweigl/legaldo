@@ -31,6 +31,7 @@
 
         <% if (c.payment_status === 'paid') { %>
           <p class="badge badge-completed"><%= tr('Pago confirmado', 'Payment confirmed') %></p>
+          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
         <% } else if (!c.quote_accepted_at) { %>
           <form method="post" action="<%= base %>/aceptar">
             <%- csrfField %>
@@ -38,6 +39,7 @@
             <button class="btn" type="submit"><%= tr('Aceptar cotización', 'Accept quote') %></button>
           </form>
         <% } else { %>
+          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
           <h3><%= tr('Instrucciones de pago', 'Payment instructions') %></h3>
           <dl class="kv">
             <dt><%= tr('Banco', 'Bank') %></dt><dd><%= firm.bank.bank %></dd>
