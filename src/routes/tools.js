@@ -1,0 +1,72 @@
+// Free tools, guides, contact page and optional AI document review.
+const express = require('express');
+const services = require('../../config/services');
+const guides = require('../../config/guides');
+const sec = require('../security');
+const T = require('../tools');
+const ai = require('../ai-review');
+
+const r = express.Router();
+const tr = (res) => res.locals.tr;
+const tool = (id) => T.catalog.find((t) => t.id === id);
+const render = (res, id, view, data = {}) => res.render(view, { title: res.locals.L(tool(id).name), tool: tool(id), services, ...data });
+
+r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, aiEnabled: ai.enabled() }));
+
+r.get('/herramientas/requisitos-constitucion', (req, res) =>
+  render(res, 'requisitos-constitucion', 'tools/requirements', { formation: T.formation, pick: T.formation[req.query.tipo] ? req.query.tipo : null }));
+
+r.get('/herramientas/nombre-empresa', (req, res) => {
+  const type = T.DESIGNATORS[req.query.tipo] ? req.query.tipo : '';
+  render(res, 'nombre-empresa', 'tools/name', {
+    q: req.query, designators: T.DESIGNATORS,
+    check: req.query.nombre ? T.checkName(req.query.nombre, type) : null,
+    ideas: req.query.palabra ? T.suggestNames(req.query.palabra, req.query.sector).map((n) => T.checkName(n, type).full) : null,
+  });
+});
+
+r.get('/herramientas/clase-marca', (req, res) =>
+  render(res, 'clase-marca', 'tools/class', { q: String(req.query.q || '').slice(0, 120), results: req.query.q ? T.findClasses(req.query.q) : null, all: T.NICE }));
+
+const check = (id, questions, intro) => (req, res) => render(res, id, 'tools/check', { questions, intro, q: req.query, result: T.runCheck(questions, req.query) });
+r.get('/herramientas/salud-empresa', check('salud-empresa', T.businessCheck, { es: 'Responda con sinceridad; no guardamos sus respuestas.', en: 'Answer honestly; we do not store your answers.' }));
+r.get('/herramientas/plan-patrimonial', check('plan-patrimonial', T.estateCheck, { es: 'Siete preguntas sobre lo esencial para proteger a su familia.', en: 'Seven questions on the essentials to protect your family.' }));
+
+r.get('/herramientas/prestaciones-laborales', (req, res) =>
+  render(res, 'prestaciones-laborales', 'tools/severance', { q: req.query, result: req.query.salario ? T.severance(req.query) : null, tried: Boolean(req.query.salario) }));
+
+// ---------- AI document review (optional) ----------
+const reviewPage = (res, status, data) => res.status(status).render('tools/ai-review', { title: tr(res)('Revisión de documento con IA', 'AI document review'), max: ai.MAX_CHARS, text: '', errors: [], result: null, ...data });
+r.get('/herramientas/revisar-documento', (req, res) => (ai.enabled() ? reviewPage(res, 200, {}) : res.status(404).render('error', { title: '404', code: 404 })));
+r.post('/herramientas/revisar-documento', sec.requireAuth, async (req, res) => {
+  if (!ai.enabled()) return res.status(404).render('error', { title: '404', code: 404 });
+  const text = String(req.body.text || '').trim();
+  const errors = [];
+  if (sec.rateLimited(`ai:${req.user.id}`, 10, 24 * 60 * 60 * 1000)) errors.push({ es: 'Alcanzó el máximo de revisiones por hoy.', en: 'You reached today’s review limit.' });
+  if (text.length < 200) errors.push({ es: 'Pegue el texto completo del documento.', en: 'Paste the full text of the document.' });
+  if (text.length > ai.MAX_CHARS) errors.push({ es: `El documento supera los ${ai.MAX_CHARS} caracteres. Pida la revisión de un abogado para documentos largos.`, en: `The document exceeds ${ai.MAX_CHARS} characters. Request a lawyer review for long documents.` });
+  if (req.body.consent !== 'si') errors.push({ es: 'Debe aceptar el envío del texto al servicio de IA.', en: 'You must agree to send the text to the AI service.' });
+  if (errors.length) return reviewPage(res, 400, { text, errors });
+  try {
+    const result = await ai.review(text, res.locals.lang);
+    if (result.refused) return reviewPage(res, 200, { text, errors: [{ es: 'El servicio no pudo analizar este documento. Pida la revisión de un abogado.', en: 'The service could not analyse this document. Request a lawyer review.' }] });
+    reviewPage(res, 200, { text, result });
+  } catch (err) {
+    const E = ai.Anthropic;
+    const busy = err instanceof E.RateLimitError || (err instanceof E.APIError && err.status >= 500) || err instanceof E.APIConnectionError;
+    if (!busy) console.error('AI review failed:', err instanceof E.APIError ? `${err.status} ${err.name}` : err);
+    reviewPage(res, 503, { text, errors: [busy ? { es: 'El servicio está ocupado. Intente de nuevo en unos minutos.', en: 'The service is busy. Try again in a few minutes.' } : { es: 'La revisión automática no está disponible ahora.', en: 'Automatic review is unavailable right now.' }] });
+  }
+});
+
+// ---------- guides and contact ----------
+r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías legales', 'Legal guides'), guides, guide: null, services }));
+r.get('/guias/:id', (req, res) => {
+  const guide = guides.find((x) => x.id === req.params.id);
+  if (!guide) return res.status(404).render('error', { title: '404', code: 404 });
+  res.render('guides', { title: res.locals.L(guide.title), guides, guide, services });
+});
+r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
+
+const paths = ['/herramientas', ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto'];
+module.exports = { router: r, paths };

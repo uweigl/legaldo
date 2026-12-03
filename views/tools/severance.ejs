@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+
+  <% if (result) { const labels = { preaviso: tr('Preaviso', 'Notice pay'), cesantia: tr('Auxilio de cesantía', 'Severance'), vacaciones: tr('Vacaciones proporcionales', 'Pro-rated vacation'), navidad: tr('Salario de Navidad proporcional', 'Pro-rated Christmas salary') }; %>
+  <div class="panel panel-accent" id="resultado">
+    <p class="eyebrow"><%= tr('Estimado', 'Estimate') %></p>
+    <h2><%= money(result.total, 'DOP') %></h2>
+    <p><%= tr('Tiempo trabajado', 'Time worked') %>: <%= result.years %> <%= tr('años y', 'years and') %> <%= result.rest %> <%= tr('meses', 'months') %> · <%= tr('Salario diario promedio', 'Average daily salary') %>: <%= money(result.daily, 'DOP') %></p>
+    <table class="calc"><tbody>
+      <% result.items.forEach((i) => { %><tr><th scope="row"><%= labels[i.key] %></th><td><%= i.days === null ? '' : i.days + ' ' + tr('días', 'days') %></td><td class="num"><%= money(i.amount, 'DOP') %></td></tr><% }) %>
+    </tbody></table>
+    <% if (result.fullVacation) { %><p class="hint"><%= tr('Si además no disfrutó las vacaciones del último año completo, sume', 'If the last full year’s vacation was also not taken, add') %> <%= result.fullVacation %> <%= tr('días de salario.', 'days of salary.') %></p><% } %>
+    <p class="hint"><%= tr('Cálculo simplificado según los artículos 76, 80, 177-180 y 219 del Código de Trabajo, con el salario mensual indicado. No incluye la participación en los beneficios, comisiones, horas extras ni salarios pendientes.', 'Simplified calculation under articles 76, 80, 177-180 and 219 of the Labor Code, using the monthly salary given. It excludes profit sharing, commissions, overtime and unpaid wages.') %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=laboral"><%= tr('Consultar mi caso laboral', 'Ask about my employment case') %></a></p>
+  </div>
+  <% } else if (tried) { %><p class="flash flash-error"><%= tr('Revise el salario y las fechas: la salida debe ser posterior al ingreso.', 'Check the salary and dates: the end date must be after the start date.') %></p><% } %>
+  <form method="get" action="/herramientas/prestaciones-laborales#resultado" class="form">
+    <div class="field"><label for="salario"><%= tr('Salario mensual promedio del último año (RD$)', 'Average monthly salary over the last year (RD$)') %></label><input id="salario" name="salario" inputmode="decimal" required value="<%= q.salario || '' %>"></div>
+    <div class="field-row">
+      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %></label><input id="inicio" name="inicio" type="date" required value="<%= q.inicio || '' %>"></div>
+      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date') %></label><input id="fin" name="fin" type="date" required value="<%= q.fin || '' %>"></div>
+    </div>
+    <fieldset><legend><%= tr('¿Cómo terminó el contrato?', 'How did the contract end?') %></legend>
+      <% [['desahucio', tr('Desahucio: el empleador lo terminó sin alegar causa', 'Termination by the employer without cause (desahucio)')], ['dimision', tr('Dimisión justificada: el trabajador se fue por falta del empleador', 'Justified resignation due to employer’s fault (dimisión)')], ['renuncia', tr('Renuncia voluntaria del trabajador', 'Voluntary resignation')], ['despido', tr('Despido justificado por falta del trabajador', 'Justified dismissal for employee’s fault')]].forEach(([v, l], i) => { %>
+        <label class="check"><input type="radio" name="causa" value="<%= v %>" required <%= (q.causa || 'desahucio') === v ? 'checked' : '' %>> <span><%= l %></span></label>
+      <% }) %></fieldset>
+    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
+  </form>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+</section>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<% if (!guide) { %>
+<section class="wrap section page-head">
+  <p class="eyebrow"><%= tr('Guías legales', 'Legal guides') %></p>
+  <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
+</section>
+<section class="wrap section-tight"><div class="tpl-grid">
+  <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
+</div></section>
+<% } else { const s = services.byId[guide.service]; %>
+<article class="wrap narrow section">
+  <p><a href="/guias">← <%= tr('Guías', 'Guides') %></a></p>
+  <h1><%= L(guide.title) %></h1>
+  <p class="lead"><%= L(guide.summary) %></p>
+  <% guide.sections.forEach(([h, t]) => { %><h2><%= L(h) %></h2><p><%= L(t) %></p><% }) %>
+  <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.') %></p>
+  <% if (s) { %><div class="panel panel-accent"><h2><%= L(s.name) %></h2><p><%= L(s.summary) %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></p></div><% } %>
+</article>
+<% } %>
+<%- include('partials/bottom') %>

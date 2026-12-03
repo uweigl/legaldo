@@ -1,0 +1,196 @@
+// Free self-serve tools: data and calculations. All output is general guidance
+// that the lawyer must review; nothing here is stored.
+const b = (es, en) => ({ es, en });
+
+// ---------- catalog ----------
+const catalog = [
+  { id: 'tipo-de-empresa', name: b('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), text: b('Cinco preguntas para elegir entre SRL, EIRL, SAS y otras.', 'Five questions to choose between SRL, EIRL, SAS and others.') },
+  { id: 'requisitos-constitucion', name: b('Requisitos para constituir su empresa', 'What you need to form your company'), text: b('Documentos, pasos e instituciones según el tipo de empresa.', 'Documents, steps and agencies by company type.') },
+  { id: 'nombre-empresa', name: b('Generador y verificador de nombres', 'Business name generator and checker'), text: b('Ideas de nombre y revisión de las reglas básicas antes de solicitarlo.', 'Name ideas and a check of the basic rules before you apply.') },
+  { id: 'clase-marca', name: b('Buscador de clase de marca', 'Trademark class finder'), text: b('Encuentre en cuál de las 45 clases debe registrar su marca.', 'Find which of the 45 classes your trademark belongs in.') },
+  { id: 'salud-empresa', name: b('Chequeo legal de su empresa', 'Business legal health check'), text: b('Doce preguntas para detectar pendientes de cumplimiento.', 'Twelve questions to spot compliance gaps.') },
+  { id: 'plan-patrimonial', name: b('Chequeo de planificación patrimonial', 'Estate plan check'), text: b('¿Su familia está protegida? Revise lo esencial.', 'Is your family protected? Review the essentials.') },
+  { id: 'prestaciones-laborales', name: b('Calculadora de prestaciones laborales', 'Severance calculator'), text: b('Estime preaviso, cesantía, vacaciones y salario de Navidad.', 'Estimate notice, severance, vacation and Christmas salary.') },
+];
+
+// ---------- formation requirements ----------
+const COMMON_STEPS = [
+  b('Registrar el nombre comercial en ONAPI.', 'Register the trade name at ONAPI.'),
+  b('Redactar y firmar los documentos constitutivos.', 'Draft and sign the incorporation documents.'),
+  b('Pagar el impuesto por constitución (1 % del capital social) en la DGII.', 'Pay the incorporation tax (1% of share capital) at the DGII.'),
+  b('Matricular la sociedad en el Registro Mercantil de la Cámara de Comercio.', 'Register the company at the Chamber of Commerce’s Mercantile Registry.'),
+  b('Obtener el RNC en la DGII y declarar el beneficiario final.', 'Obtain the RNC tax number at the DGII and declare the beneficial owner.'),
+  b('Si tendrá empleados, inscribirse en la TSS y en el Ministerio de Trabajo.', 'If you will have employees, register with the TSS and the Ministry of Labor.'),
+];
+const formation = {
+  srl: { service: 'srl', name: b('Sociedad de Responsabilidad Limitada (S. R. L.)', 'Limited liability company (S.R.L.)'), who: b('De 2 a 50 socios. La más usada para negocios pequeños y medianos.', '2 to 50 partners. The most common for small and mid-size businesses.'),
+    docs: [b('Copia de cédula o pasaporte de cada socio y del gerente.', 'ID or passport copy of each partner and the manager.'), b('Tres opciones de nombre.', 'Three name options.'), b('Domicilio social y actividad del negocio.', 'Registered address and business activity.'), b('Capital social y reparto de las cuotas.', 'Share capital and how quotas are split.')], steps: COMMON_STEPS },
+  eirl: { service: 'eirl', name: b('Empresa Individual de Responsabilidad Limitada (E. I. R. L.)', 'Single-owner limited liability company (E.I.R.L.)'), who: b('Un solo dueño, persona física, que quiere separar su patrimonio.', 'A single individual owner who wants to separate personal assets.'),
+    docs: [b('Copia de cédula o pasaporte del propietario y del gerente.', 'ID or passport copy of the owner and the manager.'), b('Tres opciones de nombre.', 'Three name options.'), b('Domicilio, actividad y capital.', 'Address, activity and capital.')],
+    steps: [COMMON_STEPS[0], b('Otorgar el acto constitutivo ante notario.', 'Execute the incorporation deed before a notary.'), ...COMMON_STEPS.slice(2)] },
+  sas: { service: 'sas', name: b('Sociedad Anónima Simplificada (S. A. S.)', 'Simplified corporation (S.A.S.)'), who: b('Dos o más accionistas; flexible para recibir inversionistas.', 'Two or more shareholders; flexible for taking on investors.'),
+    docs: [b('Copia de cédula o pasaporte de accionistas y administradores.', 'ID or passport copy of shareholders and directors.'), b('Tres opciones de nombre.', 'Three name options.'), b('Capital autorizado y suscrito, y reparto de acciones.', 'Authorized and subscribed capital, and share split.'), b('Reglas de administración que desea (presidente o consejo).', 'Management rules you want (president or board).')], steps: COMMON_STEPS },
+  'persona-fisica': { service: 'persona-fisica', name: b('Negocio como persona física', 'Sole proprietorship'), who: b('Para empezar solo y simple; usted responde con sus bienes personales.', 'To start alone and simply; you are personally liable.'),
+    docs: [b('Cédula.', 'National ID.'), b('Dirección y actividad del negocio.', 'Business address and activity.')],
+    steps: [b('Registrar el nombre comercial en ONAPI (recomendado).', 'Register the trade name at ONAPI (recommended).'), b('Inscribirse en el RNC de la DGII como contribuyente.', 'Register with the DGII as a taxpayer.'), b('Solicitar comprobantes fiscales (NCF).', 'Request tax receipt numbers (NCF).'), COMMON_STEPS[5]] },
+  asfl: { service: 'asfl', name: b('Asociación sin fines de lucro (fundación u ONG)', 'Nonprofit association (foundation or NGO)'), who: b('Al menos cinco fundadores con un fin social, no de lucro.', 'At least five founders with a social, non-profit purpose.'),
+    docs: [b('Copia de cédula o pasaporte de los fundadores y directivos.', 'ID or passport copy of founders and officers.'), b('Nombre, domicilio y misión.', 'Name, address and mission.'), b('Lista de la primera junta directiva.', 'List of the first board.')],
+    steps: [b('Registrar el nombre en ONAPI.', 'Register the name at ONAPI.'), b('Celebrar la asamblea constitutiva y aprobar los estatutos.', 'Hold the founding assembly and approve the bylaws.'), b('Solicitar la incorporación ante la Procuraduría General de la República (Ley núm. 122-05).', 'Apply for incorporation at the Attorney General’s Office (Law 122-05).'), b('Publicar el aviso de incorporación y obtener el RNC.', 'Publish the incorporation notice and obtain the RNC.')] },
+};
+
+// ---------- business names ----------
+const DESIGNATORS = { srl: 'S. R. L.', eirl: 'E. I. R. L.', sas: 'S. A. S.', sa: 'S. A.' };
+const RESTRICTED = [
+  [/\b(banco|bank|financiera|financiero|ahorros|prestamos)\b/, b('Palabras como «banco» o «financiera» requieren autorización de la autoridad monetaria.', 'Words such as "bank" or "financial" require authorization from the monetary authority.')],
+  [/\b(seguros?|aseguradora|reaseguros?)\b/, b('«Seguros» requiere autorización de la Superintendencia de Seguros.', '"Insurance" requires authorization from the insurance regulator.')],
+  [/\b(afp|pensiones|ars|fiduciaria|puesto de bolsa|valores)\b/, b('Esta actividad está regulada y su nombre requiere autorización del regulador.', 'This activity is regulated and the name requires the regulator’s authorization.')],
+  [/\b(cooperativa)\b/, b('«Cooperativa» está reservado a entidades incorporadas ante el IDECOOP.', '"Cooperative" is reserved for entities incorporated with IDECOOP.')],
+  [/\b(universidad|colegio|instituto)\b/, b('Los nombres de centros educativos pueden requerir aprobación del ministerio correspondiente.', 'Names of educational institutions may require approval from the relevant ministry.')],
+  [/\b(nacional|estatal|gobierno|republica|ministerio|municipal)\b/, b('Evite términos que sugieran que es una entidad del Estado.', 'Avoid terms suggesting it is a government entity.')],
+];
+const GENERIC = new Set(['servicios', 'comercial', 'inversiones', 'grupo', 'empresa', 'negocios', 'soluciones', 'dominicana', 'del', 'de', 'la', 'el', 'y', 'caribe', 'internacional', 'global']);
+const plain = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function checkName(raw, type) {
+  const name = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  const p = plain(name).replace(/[.,]/g, '');
+  const notes = [];
+  const add = (level, es, en) => notes.push({ level, text: b(es, en) });
+  const core = p.replace(/\b(s ?r ?l|e ?i ?r ?l|s ?a ?s|s ?a)\b\s*$/, '').trim();
+  if (core.length < 3) add('bad', 'El nombre es demasiado corto.', 'The name is too short.');
+  if (/[^a-z0-9 &'-]/.test(core)) add('warn', 'Evite símbolos poco comunes; pueden ser rechazados o difíciles de escribir.', 'Avoid unusual symbols; they may be rejected or hard to type.');
+  const words = core.split(' ').filter(Boolean);
+  if (words.length && words.every((w) => GENERIC.has(w))) add('bad', 'El nombre solo usa palabras genéricas. ONAPI exige un elemento distintivo.', 'The name uses only generic words. ONAPI requires a distinctive element.');
+  for (const [re, text] of RESTRICTED) if (re.test(p)) notes.push({ level: 'warn', text });
+  const d = DESIGNATORS[type];
+  if (d && core === p) add('info', `Al constituir la sociedad, el nombre debe terminar con las siglas ${d}`, `When incorporated, the name must end with the abbreviation ${d}`);
+  if (!notes.some((n) => n.level === 'bad')) add('ok', 'Cumple las reglas básicas de forma. Falta verificar que no exista un nombre igual o parecido en ONAPI.', 'It meets the basic formal rules. It still must be checked against identical or similar names at ONAPI.');
+  return { name, full: d && core === p ? `${name}, ${d}` : name, notes };
+}
+
+const PATTERNS = [(k, s) => `${k} ${s}`, (k, s) => `${s} ${k}`, (k) => `Grupo ${k}`, (k) => `${k} Caribe`, (k, s) => `${k} & Co. ${s}`, (k) => `Casa ${k}`, (k, s) => `${k} ${s} Dominicana`, (k) => `${k} Quisqueya`, (k, s) => `Punto ${k} ${s}`, (k) => `${k} del Este`, (k) => `Alta ${k}`, (k, s) => `${k} Lab ${s}`];
+const title = (s) => s.replace(/\S+/g, (w) => w[0].toUpperCase() + w.slice(1));
+function suggestNames(keyword, sector) {
+  const k = title(String(keyword || '').trim().replace(/\s+/g, ' ').slice(0, 30));
+  const s = title(String(sector || '').trim().replace(/\s+/g, ' ').slice(0, 30));
+  if (k.length < 2) return [];
+  return [...new Set(PATTERNS.map((f) => f(k, s).replace(/\s+/g, ' ').trim()))];
+}
+
+// ---------- Nice classification ----------
+const NICE = [
+  [1, 'Productos químicos para la industria, la ciencia y la agricultura; abonos; adhesivos industriales', 'Chemicals for industry, science and agriculture; fertilizers; industrial adhesives', 'quimico fertilizante abono resina adhesivo chemical fertilizer'],
+  [2, 'Pinturas, barnices, lacas; colorantes; tintas de imprenta', 'Paints, varnishes, lacquers; colorants; printing inks', 'pintura barniz tinta colorante paint ink'],
+  [3, 'Cosméticos, perfumería, jabones, productos de limpieza y cuidado personal no medicinales', 'Cosmetics, perfumery, soaps, non-medicated cleaning and personal care products', 'cosmetico perfume jabon champu maquillaje detergente crema cosmetics soap shampoo makeup'],
+  [4, 'Aceites y grasas industriales, lubricantes, combustibles, velas', 'Industrial oils and greases, lubricants, fuels, candles', 'lubricante combustible gasolina vela aceite industrial fuel candle'],
+  [5, 'Productos farmacéuticos y veterinarios; suplementos; alimentos para bebés; desinfectantes', 'Pharmaceutical and veterinary products; supplements; baby food; disinfectants', 'medicina farmacia medicamento suplemento vitamina desinfectante pharmaceutical medicine vitamin'],
+  [6, 'Metales comunes y sus aleaciones; materiales de construcción metálicos; ferretería metálica', 'Common metals and alloys; metal building materials; metal hardware', 'metal acero hierro aluminio tornillo ferreteria steel hardware'],
+  [7, 'Máquinas y máquinas herramientas; motores (excepto para vehículos terrestres)', 'Machines and machine tools; motors (except for land vehicles)', 'maquina motor bomba generador machine engine pump'],
+  [8, 'Herramientas e instrumentos de mano; cubiertos; maquinillas de afeitar', 'Hand tools and implements; cutlery; razors', 'herramienta cuchillo cubiertos afeitar tool knife razor'],
+  [9, 'Software, aplicaciones, computadoras, teléfonos, aparatos electrónicos y científicos', 'Software, apps, computers, phones, electronic and scientific apparatus', 'software app aplicacion computadora telefono electronica videojuego descargable gafas computer phone electronics'],
+  [10, 'Aparatos e instrumentos médicos, quirúrgicos y dentales', 'Medical, surgical and dental apparatus and instruments', 'medico quirurgico dental ortopedico medical device'],
+  [11, 'Aparatos de alumbrado, calefacción, refrigeración, cocción y sanitarios', 'Lighting, heating, cooling, cooking and sanitary apparatus', 'lampara aire acondicionado nevera estufa abanico sanitario lamp air conditioner fridge stove'],
+  [12, 'Vehículos; aparatos de locomoción terrestre, aérea o acuática', 'Vehicles; apparatus for locomotion by land, air or water', 'vehiculo carro motocicleta bicicleta bote repuesto vehicle car motorcycle bicycle boat'],
+  [13, 'Armas de fuego, municiones, fuegos artificiales', 'Firearms, ammunition, fireworks', 'arma municion fuegos artificiales firearm fireworks'],
+  [14, 'Joyería, bisutería, piedras preciosas, relojes', 'Jewelry, precious stones, watches', 'joya joyeria reloj oro plata larimar ambar jewelry watch'],
+  [15, 'Instrumentos musicales', 'Musical instruments', 'instrumento musical guitarra tambora guira piano instrument'],
+  [16, 'Papel, cartón, impresos, libros, artículos de oficina y papelería', 'Paper, cardboard, printed matter, books, office supplies and stationery', 'papel libro revista papeleria imprenta cuaderno paper book stationery'],
+  [17, 'Caucho, plásticos semielaborados, materiales aislantes, mangueras', 'Rubber, semi-processed plastics, insulating materials, hoses', 'caucho goma plastico aislante manguera rubber hose'],
+  [18, 'Cuero, bolsos, carteras, maletas, paraguas', 'Leather, bags, wallets, luggage, umbrellas', 'cuero bolso cartera maleta mochila paraguas leather bag wallet luggage'],
+  [19, 'Materiales de construcción no metálicos: cemento, bloques, madera, vidrio', 'Non-metal building materials: cement, blocks, wood, glass', 'cemento block bloque madera vidrio construccion ceramica cement wood tile'],
+  [20, 'Muebles, espejos, marcos; colchones', 'Furniture, mirrors, frames; mattresses', 'mueble silla mesa colchon espejo furniture mattress'],
+  [21, 'Utensilios de cocina y del hogar; cristalería, porcelana, cepillos', 'Kitchen and household utensils; glassware, porcelain, brushes', 'utensilio cocina vaso plato cepillo envase kitchen glassware brush'],
+  [22, 'Cuerdas, redes, lonas, toldos, sacos', 'Ropes, nets, tarpaulins, awnings, sacks', 'cuerda soga red lona toldo saco rope net awning'],
+  [23, 'Hilos para uso textil', 'Yarns and threads for textile use', 'hilo yarn thread'],
+  [24, 'Tejidos, ropa de cama y de mesa, cortinas', 'Fabrics, bed and table linen, curtains', 'tela tejido sabana toalla cortina fabric linen towel'],
+  [25, 'Prendas de vestir, calzado, sombreros', 'Clothing, footwear, headwear', 'ropa camisa pantalon vestido zapato calzado gorra tenis uniforme clothing shoes hat'],
+  [26, 'Encajes, cintas, botones, cremalleras, flores artificiales, pelucas', 'Lace, ribbons, buttons, zippers, artificial flowers, wigs', 'boton cinta cremallera peluca extension lace button wig'],
+  [27, 'Alfombras, esteras, revestimientos de suelos', 'Carpets, mats, floor coverings', 'alfombra estera piso vinil carpet mat'],
+  [28, 'Juegos, juguetes, artículos de deporte y gimnasia', 'Games, toys, sporting and gymnastic articles', 'juguete juego deporte pelota gimnasio domino toy game sport'],
+  [29, 'Carne, pescado, embutidos, lácteos, huevos, frutas y verduras en conserva, aceites comestibles', 'Meat, fish, cold cuts, dairy, eggs, preserved fruit and vegetables, edible oils', 'carne pollo pescado queso leche yogurt salami embutido huevo aceite comestible meat cheese milk'],
+  [30, 'Café, cacao, chocolate, arroz, harinas, pan, repostería, azúcar, salsas, especias', 'Coffee, cocoa, chocolate, rice, flour, bread, pastry, sugar, sauces, spices', 'cafe cacao chocolate arroz pan pasteleria reposteria azucar salsa sazon helado pizza coffee bread sauce'],
+  [31, 'Productos agrícolas frescos, frutas y vegetales frescos, plantas, alimento para animales', 'Fresh agricultural products, fresh fruit and vegetables, plants, animal feed', 'fruta vegetal aguacate banano planta flor semilla alimento animal fruit plant seed feed'],
+  [32, 'Cervezas, aguas, refrescos, jugos y otras bebidas sin alcohol', 'Beers, waters, soft drinks, juices and other non-alcoholic drinks', 'cerveza agua refresco jugo bebida energizante beer water juice soda'],
+  [33, 'Bebidas alcohólicas (excepto cervezas): ron, vino, licores', 'Alcoholic beverages (except beers): rum, wine, spirits', 'ron vino licor whisky mamajuana rum wine liquor'],
+  [34, 'Tabaco, cigarros, cigarrillos, artículos para fumadores', 'Tobacco, cigars, cigarettes, smokers’ articles', 'tabaco cigarro puro cigarrillo vape tobacco cigar'],
+  [35, 'Publicidad, gestión de negocios, tiendas y venta al detalle o en línea, administración comercial', 'Advertising, business management, shops and retail or online sales, business administration', 'publicidad tienda venta comercio colmado supermercado marketing ecommerce importadora franquicia consultoria negocios retail store advertising'],
+  [36, 'Seguros, servicios financieros y bancarios, bienes raíces', 'Insurance, financial and banking services, real estate', 'seguro banco financiera prestamo inmobiliaria bienes raices alquiler remesas pagos insurance bank real estate fintech'],
+  [37, 'Construcción, reparación, instalación, mantenimiento, talleres', 'Construction, repair, installation, maintenance, workshops', 'construccion reparacion instalacion mantenimiento taller mecanica plomeria limpieza lavado construction repair'],
+  [38, 'Telecomunicaciones, transmisión de datos, radio y televisión', 'Telecommunications, data transmission, radio and television broadcasting', 'telecomunicacion internet telefono radio television streaming telecom broadcasting'],
+  [39, 'Transporte, mensajería, almacenamiento, organización de viajes', 'Transport, courier, storage, travel arrangement', 'transporte mensajeria envio delivery almacen viaje turismo excursiones taxi logistica transport shipping travel tour'],
+  [40, 'Tratamiento de materiales, imprenta, confección a la medida', 'Treatment of materials, printing, custom manufacturing', 'imprenta serigrafia confeccion costura reciclaje tratamiento printing tailoring'],
+  [41, 'Educación, capacitación, entretenimiento, eventos, actividades deportivas y culturales', 'Education, training, entertainment, events, sporting and cultural activities', 'educacion escuela colegio curso capacitacion entretenimiento evento musica concierto gimnasio fotografia education training events'],
+  [42, 'Servicios tecnológicos y científicos, desarrollo de software, diseño, ingeniería, arquitectura', 'Technology and scientific services, software development, design, engineering, architecture', 'software desarrollo saas plataforma tecnologia diseno grafico ingenieria arquitectura hosting technology design engineering'],
+  [43, 'Restaurantes, cafeterías, bares, catering, hoteles y alojamiento', 'Restaurants, cafés, bars, catering, hotels and lodging', 'restaurante cafeteria bar comida catering hotel hospedaje airbnb food truck restaurant hotel'],
+  [44, 'Servicios médicos, veterinarios, de belleza, salones, spas, agricultura', 'Medical, veterinary and beauty services, salons, spas, agriculture', 'clinica medico dentista salon belleza barberia spa veterinaria estetica clinic beauty barber'],
+  [45, 'Servicios jurídicos, seguridad, servicios personales y sociales', 'Legal services, security, personal and social services', 'abogado legal seguridad vigilancia funeraria citas legal security'],
+].map(([n, es, en, kw]) => ({ n, text: b(es, en), hay: plain(`${es} ${en}`), kw: plain(kw) }));
+
+function findClasses(query) {
+  const words = plain(query).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map((w) => w.replace(/(es|s)$/, ''));
+  if (!words.length) return [];
+  return NICE.map((c) => ({ ...c, score: words.reduce((t, w) => t + (c.kw.includes(w) ? 2 : c.hay.includes(w) ? 1 : 0), 0) })).filter((c) => c.score).sort((a, b2) => b2.score - a.score || a.n - b2.n).slice(0, 6);
+}
+
+// ---------- questionnaires: each "no" (or "ns") produces a recommendation ----------
+const q = (id, es, en, fixEs, fixEn, service, onlyIf) => ({ id, text: b(es, en), fix: b(fixEs, fixEn), service, onlyIf });
+const businessCheck = [
+  q('registro', '¿Su Registro Mercantil está vigente (se renueva cada dos años)?', 'Is your Mercantile Registry certificate current (renewed every two years)?', 'Renueve el Registro Mercantil; sin él no puede abrir cuentas ni contratar con el Estado.', 'Renew the Mercantile Registry; without it you cannot open accounts or contract with the State.', 'cumplimiento'),
+  q('asamblea', '¿Celebró y registró la asamblea anual del último año?', 'Did you hold and file last year’s annual meeting?', 'Celebre la asamblea ordinaria anual y regístrela.', 'Hold the annual ordinary meeting and file it.', 'actas'),
+  q('libros', '¿Lleva al día los libros de actas y de socios?', 'Are your minute book and partner register up to date?', 'Ponga al día los libros societarios.', 'Bring the corporate books up to date.', 'libros'),
+  q('beneficiario', '¿Declaró el beneficiario final en la DGII?', 'Have you declared the beneficial owner to the DGII?', 'Presente la declaración de beneficiario final.', 'File the beneficial owner declaration.', 'beneficiario-final'),
+  q('impuestos', '¿Presenta sus declaraciones de impuestos a tiempo, aunque no tenga operaciones?', 'Do you file tax returns on time, even with no activity?', 'Regularice sus declaraciones para evitar multas y el bloqueo de comprobantes.', 'Regularize your filings to avoid fines and blocked tax receipts.', 'regularizacion'),
+  q('ncf', '¿Emite comprobantes fiscales (NCF) válidos?', 'Do you issue valid tax receipts (NCF)?', 'Solicite la autorización de comprobantes fiscales.', 'Request authorization for tax receipts.', 'ncf'),
+  q('marca', '¿Registró su nombre comercial o marca en ONAPI y está vigente?', 'Is your trade name or trademark registered at ONAPI and current?', 'Registre o renueve su marca; el registro dura diez años.', 'Register or renew your trademark; registration lasts ten years.', 'marca'),
+  q('empleados', '¿Tiene empleados?', 'Do you have employees?', '', '', null),
+  q('tss', '¿Sus empleados están inscritos en la TSS y registrados en el Ministerio de Trabajo?', 'Are your employees registered with the TSS and the Ministry of Labor?', 'Inscriba la empresa como empleador y registre a su personal.', 'Register the company as an employer and register your staff.', 'empleador', 'empleados'),
+  q('contratos-laborales', '¿Tiene contratos de trabajo escritos y reglamento interno?', 'Do you have written employment contracts and internal rules?', 'Formalice los contratos y políticas laborales.', 'Formalize employment contracts and policies.', 'laboral', 'empleados'),
+  q('contratos', '¿Trabaja con contratos escritos con clientes y suplidores?', 'Do you use written contracts with customers and suppliers?', 'Use contratos escritos; las plantillas pueden ayudarle a empezar.', 'Use written contracts; the templates can get you started.', 'contrato'),
+  q('socios', '¿Tiene un acuerdo de socios que regule decisiones y salida?', 'Do you have a partners’ agreement covering decisions and exit?', 'Firme un acuerdo de socios antes de que surja un desacuerdo.', 'Sign a partners’ agreement before a disagreement arises.', 'acuerdo-socios'),
+  q('datos', '¿Su sitio web tiene términos y política de privacidad?', 'Does your website have terms and a privacy policy?', 'Publique términos y política de privacidad conforme a la Ley núm. 172-13.', 'Publish terms and a privacy policy under Law 172-13.', 'terminos-web'),
+];
+const estateCheck = [
+  q('testamento', '¿Tiene un testamento vigente?', 'Do you have a current will?', 'Otorgue un testamento para decidir sobre la parte de sus bienes de la que la ley le permite disponer.', 'Make a will to decide on the portion of your assets the law lets you dispose of.', 'testamento'),
+  q('poder', '¿Alguien de confianza tiene un poder para actuar por usted si no puede hacerlo?', 'Does someone you trust hold a power of attorney in case you cannot act?', 'Otorgue un poder a una persona de confianza.', 'Grant a power of attorney to someone you trust.', 'poder'),
+  q('salud', '¿Dejó por escrito sus decisiones médicas?', 'Have you put your medical wishes in writing?', 'Deje instrucciones médicas por escrito.', 'Put medical instructions in writing.', 'voluntad-anticipada'),
+  q('titulos', '¿Sus propiedades tienen título a su nombre y deslinde?', 'Are your properties titled in your name and surveyed (deslinde)?', 'Regularice sus títulos; sin ellos la herencia se complica.', 'Regularize your titles; without them inheritance becomes harder.', 'titulo'),
+  q('regimen', '¿Sabe cuál es su régimen matrimonial y está conforme con él?', 'Do you know your marital property regime and agree with it?', 'Revise su régimen matrimonial.', 'Review your marital property regime.', 'regimen-matrimonial'),
+  q('herencias', '¿Están cerradas las sucesiones de familiares fallecidos de los que hereda?', 'Have the estates of deceased relatives you inherit from been settled?', 'Tramite la determinación de herederos y el impuesto sucesoral pendientes.', 'Complete the pending heirship determination and inheritance tax.', 'sucesion'),
+  q('exterior', '¿Sus bienes en el extranjero y en el país están coordinados en un mismo plan?', 'Are your assets abroad and in the country coordinated in one plan?', 'Coordine un plan patrimonial que cubra ambos países.', 'Coordinate an estate plan covering both countries.', 'plan-patrimonial'),
+];
+function runCheck(questions, answers) {
+  const asked = questions.filter((x) => !x.onlyIf || answers[x.onlyIf] === 'si');
+  if (!asked.every((x) => ['si', 'no', 'ns'].includes(answers[x.id]))) return null;
+  const scored = asked.filter((x) => x.service);
+  const gaps = scored.filter((x) => answers[x.id] !== 'si');
+  return { gaps, total: scored.length, ok: scored.length - gaps.length };
+}
+
+// ---------- severance (Código de Trabajo, arts. 76, 80, 177-180, 219) ----------
+const DAYS_PER_MONTH = 23.83;
+function severance({ salario, inicio, fin, causa }) {
+  const s = Number(String(salario || '').replace(/[,\s]/g, ''));
+  const a = new Date(`${inicio}T00:00:00Z`), z = new Date(`${fin}T00:00:00Z`);
+  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || Number.isNaN(a.getTime()) || Number.isNaN(z.getTime()) || z <= a) return null;
+  let months = (z.getUTCFullYear() - a.getUTCFullYear()) * 12 + z.getUTCMonth() - a.getUTCMonth();
+  if (z.getUTCDate() < a.getUTCDate()) months--;
+  const years = Math.floor(months / 12), rest = months % 12;
+  const daily = s / DAYS_PER_MONTH;
+  const withIndemnity = causa === 'desahucio' || causa === 'dimision';
+  const partial = (m) => (m >= 6 ? 13 : m >= 3 ? 6 : 0);
+  const preavisoDays = !withIndemnity ? 0 : months >= 12 ? 28 : months >= 6 ? 14 : months >= 3 ? 7 : 0;
+  const cesantiaDays = !withIndemnity ? 0 : years >= 1 ? years * (years >= 5 ? 23 : 21) + partial(rest) : partial(months);
+  const vacScale = [0, 0, 0, 0, 0, 6, 7, 8, 9, 10, 11, 12];
+  const vacDays = years >= 1 ? (rest >= 5 ? vacScale[rest] : 0) : vacScale[Math.min(months, 11)];
+  const monthsThisYear = Math.min(z.getUTCMonth() + z.getUTCDate() / 30, months + 1);
+  const r = (n) => Math.round(n * 100) / 100;
+  const items = [
+    { key: 'preaviso', days: preavisoDays, amount: r(preavisoDays * daily) },
+    { key: 'cesantia', days: cesantiaDays, amount: r(cesantiaDays * daily) },
+    { key: 'vacaciones', days: vacDays, amount: r(vacDays * daily) },
+    { key: 'navidad', days: null, amount: r((s * monthsThisYear) / 12) },
+  ];
+  return { years, rest, daily: r(daily), items, total: r(items.reduce((t, i) => t + i.amount, 0)), fullVacation: years >= 1 ? (years >= 5 ? 18 : 14) : 0 };
+}
+
+module.exports = { catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, runCheck, severance };

@@ -1,0 +1,37 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+
+  <% const types = [['', tr('Aún no sé', 'Not sure yet')], ...Object.entries(designators)]; const sel = (name) => `<select name="tipo" id="${name}">` + types.map(([v, l]) => `<option value="${v}" ${q.tipo === v ? 'selected' : ''}>${l}</option>`).join('') + '</select>'; %>
+  <h2><%= tr('Ideas de nombre', 'Name ideas') %></h2>
+  <form method="get" action="/herramientas/nombre-empresa#ideas" class="form">
+    <div class="field-row">
+      <div class="field"><label for="palabra"><%= tr('Palabra clave o apellido', 'Keyword or surname') %></label><input id="palabra" name="palabra" maxlength="30" required value="<%= q.palabra || '' %>"></div>
+      <div class="field"><label for="sector"><%= tr('Actividad (opcional)', 'Activity (optional)') %></label><input id="sector" name="sector" maxlength="30" value="<%= q.sector || '' %>" placeholder="<%= tr('Ej.: Café, Construcciones', 'E.g.: Coffee, Builders') %>"></div>
+      <div class="field"><label for="tipo1"><%= tr('Tipo de empresa', 'Company type') %></label><%- sel('tipo1') %></div>
+    </div>
+    <div><button class="btn" type="submit"><%= tr('Generar ideas', 'Generate ideas') %></button></div>
+  </form>
+  <% if (ideas) { %><div class="panel" id="ideas"><% if (!ideas.length) { %><p><%= tr('Escriba una palabra de al menos dos letras.', 'Enter a word of at least two letters.') %></p><% } else { %><ul class="plain idea-list"><% ideas.forEach((n) => { %><li><a href="?nombre=<%= encodeURIComponent(n) %>&tipo=<%= q.tipo || '' %>#verificacion"><%= n %></a></li><% }) %></ul><p class="hint"><%= tr('Pulse un nombre para verificar sus reglas.', 'Click a name to check its rules.') %></p><% } %></div><% } %>
+
+  <h2><%= tr('Verificar un nombre', 'Check a name') %></h2>
+  <form method="get" action="/herramientas/nombre-empresa#verificacion" class="form">
+    <div class="field-row">
+      <div class="field"><label for="nombre"><%= tr('Nombre que desea', 'Name you want') %></label><input id="nombre" name="nombre" maxlength="120" required value="<%= q.nombre || '' %>"></div>
+      <div class="field"><label for="tipo2"><%= tr('Tipo de empresa', 'Company type') %></label><%- sel('tipo2') %></div>
+    </div>
+    <div><button class="btn" type="submit"><%= tr('Verificar', 'Check') %></button></div>
+  </form>
+  <% if (check) { %>
+  <div class="panel panel-accent" id="verificacion">
+    <h3><%= check.full %></h3>
+    <ul class="plain"><% check.notes.forEach((n) => { %><li class="note note-<%= n.level %>"><%= L(n.text) %></li><% }) %></ul>
+    <p class="actions"><a class="btn" href="/empezar?servicio=nombre-comercial"><%= tr('Registrar este nombre', 'Register this name') %></a> <a class="btn btn-ghost" href="https://www.onapi.gov.do" rel="noopener noreferrer" target="_blank"><%= tr('Consultar disponibilidad en ONAPI', 'Check availability at ONAPI') %></a></p>
+  </div>
+  <% } %>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+</section>
+<%- include('../partials/bottom') %>

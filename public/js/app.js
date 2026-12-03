@@ -77,3 +77,15 @@ document.addEventListener('click', (e) => {
     boxes.forEach((x) => { x.checked = on; });
   });
 })();
+
+// Questionnaires: show follow-up questions only when their parent answer is "sí".
+document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
+  const parent = fs.dataset.onlyIf;
+  const sync = () => {
+    const on = (document.querySelector(`input[name="${parent}"]:checked`) || {}).value === 'si';
+    fs.hidden = !on;
+    fs.querySelectorAll('input').forEach((i) => { i.required = on; if (!on) i.checked = false; });
+  };
+  document.querySelectorAll(`input[name="${parent}"]`).forEach((i) => i.addEventListener('change', sync));
+  sync();
+});

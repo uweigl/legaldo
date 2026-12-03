@@ -1,6 +1,7 @@
 <%- include('partials/top') %>
 <% const opt = (name, value, es, en) => `<label class="check"><input type="radio" name="${name}" value="${value}" required ${q[name] === value ? 'checked' : ''}> <span>${tr(es, en)}</span></label>`; %>
 <section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
   <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
   <h1><%= tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?') %></h1>
   <p class="lead"><%= tr('Cinco preguntas para orientarle entre las estructuras más usadas en la República Dominicana.', 'Five questions to point you to the most common structures in the Dominican Republic.') %></p>

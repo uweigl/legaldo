@@ -1,0 +1,25 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+
+  <nav class="filters" aria-label="<%= tr('Tipo de empresa', 'Company type') %>">
+    <% Object.entries(formation).forEach(([id, f]) => { %><a href="?tipo=<%= id %>#resultado" <%- pick === id ? 'aria-current="true"' : '' %>><%= L(f.name).replace(/ \(.*/, '') %></a><% }) %>
+  </nav>
+  <% if (!pick) { %><p><%= tr('Elija un tipo de empresa.', 'Choose a company type.') %> <a href="/herramientas/tipo-de-empresa"><%= tr('¿No sabe cuál? Responda cinco preguntas', 'Not sure? Answer five questions') %></a>.</p><% } else { const f = formation[pick]; const s = services.byId[f.service]; %>
+  <div class="panel panel-accent" id="resultado">
+    <h2><%= L(f.name) %></h2>
+    <p><%= L(f.who) %></p>
+    <h3><%= tr('Lo que debe tener a mano', 'What to have ready') %></h3>
+    <ul><% f.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %></ul>
+    <h3><%= tr('Los pasos', 'The steps') %></h3>
+    <ol><% f.steps.forEach((d) => { %><li><%= L(d) %></li><% }) %></ol>
+    <% if (s) { %><p><strong><%= s.price ? tr('Desde', 'From') + ' ' + price(s.price) : '' %></strong> <%= L(s.time) %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Que lo haga un abogado', 'Have a lawyer do it') %></a></p><% } %>
+  </div>
+  <% } %>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+</section>
+<%- include('../partials/bottom') %>

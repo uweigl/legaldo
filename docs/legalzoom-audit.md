@@ -107,13 +107,29 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 | --- | --- |
 | Self-serve template library with editor | **Built**: `/plantillas`, 323 Dominican templates. See "Template library coverage" below. |
 | Non-legal business templates (proposals, quotes, invoices, receipts, business plans) | **Built** inside the template library (category *Propuestas, cotizaciones y facturas*). |
-| Doc Assist AI (automated document review) | Needs an AI service account and your decision on sending client documents to it. Lawyer review is offered under `contrato`. |
+| Doc Assist AI (automated document review) | **Built, off by default**: `/herramientas/revisar-documento`. Enabling it (`AI_REVIEW=on` plus an API key) sends client text to Anthropic; that is your decision, and it is untested against the live API. |
 | Subscription billing and card payments | Plans and yearly services are in the catalog, but charging and renewal are manual. |
 | Bookkeeping delivery | Listed as `contabilidad`, but it depends on partner accountants you have yet to appoint. Remove it if you will not offer it. |
-| Other free tools (name availability search, name generator, trademark search and class finder, health checks, grant search, personal injury calculator) | The lookups need ONAPI data access; the checkers are worth building one at a time. One tool is built so far. |
+| Other free tools | **Built**: see "Free tools coverage" below. Name and trademark availability link to ONAPI's own search, since ONAPI offers no data feed. |
 | Business Advisory Plan | I could not read what distinguishes it from the Business Attorney Plan; only the two main plans are mirrored. |
 | Partner products (banking, insurance, websites) | Third-party referrals; need commercial agreements. |
 | Immigration | Not a LegalZoom line and excluded from this firm's launch scope. |
+
+## Free tools coverage
+
+| LegalZoom tool | Dominican equivalent |
+| --- | --- |
+| Business entity quiz | `/herramientas/tipo-de-empresa` (built earlier) |
+| State formation requirements | `/herramientas/requisitos-constitucion` (SRL, EIRL, SAS, persona física, ASFL) |
+| Business name generator, name availability search | `/herramientas/nombre-empresa`: ideas plus form rules; availability is checked at ONAPI |
+| Trademark search, trademark class finder | `/herramientas/clase-marca`; the search itself is ONAPI's |
+| Business health check | `/herramientas/salud-empresa` |
+| Estate planning quiz | `/herramientas/plan-patrimonial` |
+| Personal injury settlement calculator | Replaced by `/herramientas/prestaciones-laborales`, the calculation Dominican clients actually ask for |
+| Articles and guides | `/guias` (six guides to start) |
+| Contact / call us | `/contacto` |
+
+Removed as US-only: franchise tax estimator (state franchise taxes), S-corp election deadline calculator, 501(c)(3) eligibility checker, federal and state grant search.
 
 ## Template library coverage
 

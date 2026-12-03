@@ -381,3 +381,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .tpl-admin-row input { width: 1.15rem; height: 1.15rem; }
 .tpl-bulk { position: sticky; bottom: 0; background: var(--sand); padding: 0.9rem 0; margin-top: 1.5rem; border-top: 1px solid var(--line); }
 [hidden] { display: none !important; }
+
+/* ---------- tools ---------- */
+.note { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+.note::before { position: absolute; left: 0; font-weight: 700; }
+.note-ok::before { content: '✓'; color: var(--teal); }
+.note-info::before { content: 'i'; color: var(--muted); }
+.note-warn::before { content: '!'; color: #9a6b00; }
+.note-bad::before { content: '✕'; color: var(--coral); }
+.idea-list { columns: 2; }
+.idea-list li { padding: 0.2rem 0; }
+.calc { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.calc th, .calc td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); font-weight: 400; }
+.calc .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ai-result h2 { font-size: 1.15rem; margin-top: 1.2rem; }
+.ai-bullet { padding-left: 1rem; text-indent: -1rem; margin: 0.3rem 0; }
+details summary { cursor: pointer; font-weight: 600; margin: 1rem 0; }
+fieldset[hidden] { display: none; }

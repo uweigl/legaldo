@@ -6,6 +6,7 @@ const { helpers } = require('./src/format');
 const { get, run, now } = require('./src/db');
 const { anyPublished } = require('./src/templates');
 const library = require('./src/routes/library');
+const tools = require('./src/routes/tools');
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -64,6 +65,7 @@ app.use((req, res, next) => {
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));
 app.use('/', library.pub);
+app.use('/', tools.router);
 app.use('/documentos', library.docs);
 app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
 app.use('/admin', sec.requireAdmin, library.admin);

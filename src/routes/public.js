@@ -88,7 +88,7 @@ r.get('/sitemap.xml', (req, res) =>
   res
     .type('application/xml')
     .send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC_PATHS.map((p) => `  <url><loc>${BASE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PUBLIC_PATHS, ...require('./tools').paths].map((p) => `  <url><loc>${BASE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`
     )
 );
 

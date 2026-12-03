@@ -1,0 +1,26 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+
+  <form method="get" action="/herramientas/clase-marca#resultado" class="form">
+    <div class="field"><label for="q"><%= tr('¿Qué vende u ofrece?', 'What do you sell or offer?') %></label><input id="q" name="q" maxlength="120" required value="<%= q %>" placeholder="<%= tr('Ej.: ropa deportiva, restaurante, aplicación de pagos', 'E.g.: sportswear, restaurant, payments app') %>"></div>
+    <div><button class="btn" type="submit"><%= tr('Buscar clase', 'Find class') %></button></div>
+  </form>
+  <% if (results) { %>
+  <div class="panel panel-accent" id="resultado">
+    <% if (!results.length) { %><p><%= tr('No encontramos una clase con esas palabras. Pruebe con términos más generales o revise la lista completa.', 'No class matched those words. Try more general terms or browse the full list.') %></p><% } else { %>
+    <h2><%= tr('Clases probables', 'Likely classes') %></h2>
+    <ul class="plain"><% results.forEach((c) => { %><li><strong><%= tr('Clase', 'Class') %> <%= c.n %>.</strong> <%= L(c.text) %></li><% }) %></ul>
+    <p class="hint"><%= tr('Un negocio suele necesitar más de una clase: por ejemplo, el producto y la tienda que lo vende.', 'A business often needs more than one class: for example, the product and the shop that sells it.') %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=marca"><%= tr('Registrar mi marca', 'Register my trademark') %></a></p><% } %>
+  </div>
+  <% } %>
+  <details><summary><%= tr('Ver las 45 clases', 'See all 45 classes') %></summary>
+    <ul class="plain"><% all.forEach((c) => { %><li><strong><%= c.n %>.</strong> <%= L(c.text) %></li><% }) %></ul>
+  </details>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+</section>
+<%- include('../partials/bottom') %>

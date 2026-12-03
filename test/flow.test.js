@@ -420,3 +420,38 @@ test('template library: approval gate, generation, ownership, editing, review re
   await law.post('/admin/plantillas', { action: 'unpublish', ids: 'factura' });
   assert.equal((await c.get('/plantillas/factura')).status, 404);
 });
+
+test('free tools: calculations and pages', async () => {
+  const T = require('../src/tools');
+  // 3 years 2 months, RD$23,830 monthly => daily 1,000
+  const s = T.severance({ salario: '23830', inicio: '2023-01-10', fin: '2026-03-10', causa: 'desahucio' });
+  assert.equal(s.daily, 1000);
+  assert.deepEqual(s.items.map((i) => i.days), [28, 63, 0, null]);
+  assert.equal(T.severance({ salario: '23830', inicio: '2026-01-01', fin: '2026-05-01', causa: 'desahucio' }).items[1].days, 6);
+  assert.equal(T.severance({ salario: '23830', inicio: '2019-01-01', fin: '2026-01-01', causa: 'desahucio' }).items[1].days, 161);
+  assert.deepEqual(T.severance({ salario: '23830', inicio: '2023-01-10', fin: '2026-03-10', causa: 'renuncia' }).items.slice(0, 2).map((i) => i.days), [0, 0]);
+  assert.equal(T.severance({ salario: 'x', inicio: '2023-01-10', fin: '2026-03-10' }), null);
+  assert.equal(T.NICE.length, 45);
+  assert.equal(T.findClasses('restaurante')[0].n, 43);
+  assert.equal(T.findClasses('ropa deportiva')[0].n, 25);
+  assert.ok(T.checkName('Banco Popular Dos', 'srl').notes.some((n) => n.level === 'warn'));
+  assert.ok(T.checkName('Servicios Comercial', 'srl').notes.some((n) => n.level === 'bad'));
+  assert.equal(T.checkName('Larimar Tech', 'srl').full, 'Larimar Tech, S. R. L.');
+  const services = require('../config/services');
+  for (const x of [...T.businessCheck, ...T.estateCheck]) if (x.service) assert.ok(services.byId[x.service], `service ${x.service}`);
+  for (const f of Object.values(T.formation)) assert.ok(services.byId[f.service]);
+  for (const g of require('../config/guides')) assert.ok(services.byId[g.service]);
+
+  const b = browser();
+  for (const p of require('../src/routes/tools').paths) assert.equal((await b.get(p)).status, 200, p);
+  assert.match(await (await b.get('/herramientas/prestaciones-laborales?salario=23830&inicio=2023-01-10&fin=2026-03-10&causa=desahucio')).text(), /63 días/);
+  assert.match(await (await b.get('/herramientas/clase-marca?q=restaurante')).text(), /Clase 43/);
+  assert.match(await (await b.get('/herramientas/requisitos-constitucion?tipo=srl')).text(), /Registro Mercantil/);
+  assert.match(await (await b.get('/herramientas/nombre-empresa?palabra=larimar&sector=cafe&tipo=srl')).text(), /Larimar Cafe, S\. R\. L\./);
+  const answers = Object.fromEntries(T.estateCheck.map((x) => [x.id, 'si']));
+  assert.match(await (await b.get('/herramientas/plan-patrimonial?' + new URLSearchParams({ ...answers, testamento: 'no' }))).text(), /6 de 7/);
+  assert.equal((await b.get('/guias/no-existe')).status, 404);
+  // AI review stays off unless explicitly enabled
+  assert.equal((await b.get('/herramientas/revisar-documento')).status, 404);
+  assert.match(await (await b.get('/sitemap.xml')).text(), /\/guias\/registrar-marca/);
+});

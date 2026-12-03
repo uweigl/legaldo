@@ -1,0 +1,32 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+
+  <% if (result) { %>
+  <div class="panel panel-accent" id="resultado">
+    <p class="eyebrow"><%= tr('Resultado', 'Result') %></p>
+    <h2><%= result.ok %> <%= tr('de', 'of') %> <%= result.total %> <%= tr('puntos en orden', 'items in order') %></h2>
+    <% if (!result.gaps.length) { %><p><%= tr('No detectamos pendientes con estas preguntas. Revise de nuevo cada año.', 'These questions found no gaps. Check again every year.') %></p><% } else { %>
+    <p><%= tr('Pendientes detectados:', 'Gaps found:') %></p>
+    <ul><% result.gaps.forEach((g) => { const s = services.byId[g.service]; %><li><%= L(g.fix) %> <% if (s) { %><a href="/empezar?servicio=<%= s.id %>"><%= L(s.name) %> →</a><% } %></li><% }) %></ul>
+    <p class="actions"><a class="btn" href="/portal/consulta"><%= tr('Revisarlo con un abogado', 'Review it with a lawyer') %></a></p><% } %>
+  </div>
+  <% } %>
+  <p><%= L(intro) %></p>
+  <form method="get" action="<%= path %>#resultado" class="form">
+    <% questions.forEach((x, i) => { %>
+      <fieldset <%- x.onlyIf ? 'data-only-if="' + x.onlyIf + '"' : '' %>><legend><%= L(x.text) %></legend>
+        <div class="radio-row">
+          <% [['si', tr('Sí', 'Yes')], ['no', 'No'], ['ns', tr('No sé', 'Not sure')]].filter((o) => x.service || o[0] !== 'ns').forEach(([v, l]) => { %>
+            <label class="check"><input type="radio" name="<%= x.id %>" value="<%= v %>" <%= x.onlyIf ? '' : 'required' %> <%= q[x.id] === v ? 'checked' : '' %>> <span><%= l %></span></label>
+          <% }) %>
+        </div></fieldset>
+    <% }) %>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ver resultado', 'See result') %></button></div>
+  </form>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+</section>
+<%- include('../partials/bottom') %>
