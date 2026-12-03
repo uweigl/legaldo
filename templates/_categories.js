@@ -38,6 +38,10 @@ const categories = [
   { id: 'laboral', name: b('Empleo', 'Employment') },
   { id: 'inmobiliario', name: b('Alquileres y propiedades', 'Leases & property') },
   { id: 'ventas', name: b('Ventas, préstamos y cobros', 'Sales, loans & collections') },
+  { id: 'servicios', name: b('Contratos de servicios', 'Service contracts') },
+  { id: 'pi', name: b('Propiedad intelectual y medios', 'Intellectual property & media') },
+  { id: 'web', name: b('Sitio web y tecnología', 'Website & technology') },
+  { id: 'propuestas', name: b('Propuestas, cotizaciones y facturas', 'Proposals, quotes & invoices') },
   { id: 'personal', name: b('Personal', 'Personal') },
 ];
 

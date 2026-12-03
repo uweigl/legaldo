@@ -370,3 +370,14 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .wrap { width: 100%; }
   @page { margin: 2.5cm; }
 }
+
+.tpl-tools input[type=search] { width: 100%; max-width: 34rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; background: var(--paper); }
+.tpl-tools .filters { margin-top: 0.9rem; }
+.count { color: var(--muted); font-size: 0.85em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tpl-admin-group { border: 0; padding: 0; margin: 2rem 0 0; }
+.tpl-admin-group legend { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; padding: 0; }
+.tpl-admin-row { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: center; }
+.tpl-admin-row input { width: 1.15rem; height: 1.15rem; }
+.tpl-bulk { position: sticky; bottom: 0; background: var(--sand); padding: 0.9rem 0; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }

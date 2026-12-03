@@ -6,12 +6,23 @@
   <% if (lang === 'en') { %><p class="hint">Documents are generated in Spanish, the language of Dominican courts, notaries and registries.</p><% } %>
 </section>
 
+<% if (templates.length > 12) { %>
+<section class="wrap section-tight tpl-tools" data-tpl-filter>
+  <label class="sr-only" for="tpl-q"><%= tr('Buscar plantilla', 'Search templates') %></label>
+  <input id="tpl-q" type="search" placeholder="<%= tr('Buscar entre ' + templates.length + ' plantillas…', 'Search ' + templates.length + ' templates…') %>" autocomplete="off">
+  <nav class="filters" aria-label="<%= tr('Categorías', 'Categories') %>">
+    <% categories.forEach((c) => { const n = templates.filter((t) => t.category === c.id).length; if (!n) return; %><a href="#<%= c.id %>"><%= L(c.name) %> <span class="count"><%= n %></span></a><% }) %>
+  </nav>
+  <p class="empty" data-tpl-none hidden><%= tr('Ninguna plantilla coincide. Un abogado puede redactar lo que necesita.', 'No template matches. A lawyer can draft what you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p>
+</section>
+<% } %>
+
 <% if (!templates.length) { %>
   <section class="wrap section-tight"><p class="panel empty-state"><%= tr('Estamos preparando la biblioteca de plantillas. Mientras tanto, un abogado puede redactar el documento que necesita.', 'We are preparing the template library. Meanwhile, a lawyer can draft the document you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p></section>
 <% } %>
 
 <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
-<section class="wrap section-tight" id="<%= c.id %>">
+<section class="wrap section-tight tpl-section" id="<%= c.id %>">
   <h2><%= L(c.name) %></h2>
   <div class="tpl-grid">
     <% items.forEach((t) => { %>

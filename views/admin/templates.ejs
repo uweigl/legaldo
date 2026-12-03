@@ -3,18 +3,32 @@
   <h1><%= tr('Plantillas', 'Templates') %></h1>
   <p class="lead"><%= tr('Los clientes solo ven las plantillas que usted publica. Lea cada texto, corríjalo si hace falta y publíquelo cuando lo apruebe.', 'Clients only see the templates you publish. Read each text, correct it if needed and publish it once you approve.') %></p>
   <p><%= templates.filter((t) => t.published).length %> <%= tr('de', 'of') %> <%= templates.length %> <%= tr('publicadas', 'published') %> · <a href="/plantillas"><%= tr('Ver la biblioteca como la ve un cliente', 'See the library as a client does') %></a></p>
-  <% categories.forEach((c) => { %>
-    <h2><%= L(c.name) %></h2>
-    <ul class="case-list">
-      <% templates.filter((t) => t.category === c.id).forEach((t) => { %>
-        <li><a class="case-row" href="/admin/plantillas/<%= t.id %>">
-          <span class="case-ref"><%= usage[t.id] || 0 %> <%= tr('usos', 'uses') %></span>
-          <span class="case-name"><%= L(t.title) %><% if (t.edited) { %> <span class="badge"><%= tr('Texto editado', 'Text edited') %></span><% } %></span>
-          <span class="badge <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
-          <span class="case-date"><%= t.updated_at ? fmtDate(t.updated_at) : '' %></span>
-        </a></li>
-      <% }) %>
-    </ul>
-  <% }) %>
+  <form method="post" action="/admin/plantillas">
+    <%- csrfField %>
+    <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
+      <fieldset class="tpl-admin-group" data-check-group>
+        <legend><%= L(c.name) %> <span class="count"><%= items.filter((t) => t.published).length %>/<%= items.length %></span></legend>
+        <p><button class="link" type="button" data-check-all><%= tr('Marcar todas las de esta categoría', 'Select all in this category') %></button></p>
+        <ul class="case-list">
+          <% items.forEach((t) => { %>
+            <li class="tpl-admin-row">
+              <input type="checkbox" name="ids" value="<%= t.id %>" id="t-<%= t.id %>" aria-label="<%= L(t.title) %>">
+              <a class="case-row" href="/admin/plantillas/<%= t.id %>">
+                <span class="case-ref"><%= usage[t.id] || 0 %> <%= tr('usos', 'uses') %></span>
+                <span class="case-name"><%= L(t.title) %><% if (t.edited) { %> <span class="badge"><%= tr('Texto editado', 'Text edited') %></span><% } %></span>
+                <span class="badge <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
+                <span class="case-date"><%= t.updated_at ? fmtDate(t.updated_at) : '' %></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      </fieldset>
+    <% }) %>
+    <div class="actions tpl-bulk">
+      <button class="btn" name="action" value="publish" type="submit"><%= tr('Aprobar y publicar las marcadas', 'Approve and publish selected') %></button>
+      <button class="btn btn-ghost" name="action" value="unpublish" type="submit"><%= tr('Retirar las marcadas', 'Unpublish selected') %></button>
+    </div>
+    <p class="hint"><%= tr('Publicar una plantilla significa que usted aprobó su texto. Ábrala para leerla antes de marcarla.', 'Publishing a template means you approved its text. Open it to read it before selecting it.') %></p>
+  </form>
 </section>
 <%- include('../partials/bottom') %>

@@ -123,6 +123,21 @@ admin.get('/plantillas', (req, res) => {
   res.render('admin/templates', { title: res.locals.tr('Plantillas', 'Templates'), templates: tpl.listTemplates({ publishedOnly: false }), categories: tpl.categories, usage });
 });
 
+// Publish or unpublish several templates at once (keeps any edited text).
+admin.post('/plantillas', (req, res) => {
+  const ids = [].concat(req.body.ids || []).map(String);
+  const publish = req.body.action === 'publish';
+  let n = 0;
+  for (const id of ids) {
+    const t = tpl.getTemplate(id);
+    if (!t) continue;
+    tpl.saveState(id, { published: publish, body: t.edited ? t.body : null }, req.user.id);
+    n++;
+  }
+  res.flash('ok', `${n} ${publish ? 'plantillas publicadas' : 'plantillas retiradas'}.`, `${n} templates ${publish ? 'published' : 'unpublished'}.`);
+  res.redirect('/admin/plantillas');
+});
+
 const editView = (req, res, status, t, body, errors) =>
   res.status(status).render('admin/template', { title: t.title.es, t, body, errors, preview: tpl.renderHtml(t, tpl.sampleValues(t), body), fields: tpl.fieldsOf(t) });
 

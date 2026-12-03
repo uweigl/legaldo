@@ -54,11 +54,12 @@ node scripts/set-password.js reset cliente@correo.com
 
 ## Template library
 
-`/plantillas` offers fill-in Dominican documents (16 to start: NDA, services contract, employment contract, lease, vehicle sale, debt acknowledgment, special power of attorney and more). A client answers a form and gets the document in their portal, to print or save as PDF, download in Word, edit, or send to the lawyer for a paid review.
+`/plantillas` offers 323 fill-in Dominican documents in nine categories (business agreements, employment, leases and property, sales and loans, service contracts by trade, intellectual property and media, website and technology, proposals/quotes/invoices, personal), with search. A client answers a form and gets the document in their portal, to print or save as PDF, download in Word, edit, or send to the lawyer for a paid review.
 
 - **Nothing is public until the lawyer approves it.** Every template starts unpublished. In the admin panel, *Plantillas* shows each text with a sample preview; edit it if needed and press *Aprobar y publicar*. `npm run seed` publishes all of them for demo purposes only.
 - Documents are generated in Spanish; the forms are bilingual.
-- Template texts live in `templates/*.js`. To add one, copy an existing entry: fields, signature lines and a body using `{{campo}}`, `{{campo|upper}}` and `{{#if campo}}…{{/if}}`.
+- In the admin list the lawyer can tick several templates and publish or unpublish them together.
+- Template texts live in `templates/*.js`; `templates/_build.js` has builders (`contract`, `single`, `letter`, `doc`) that keep new ones short. To add one, copy an existing entry: fields, signature lines and a body using `{{campo}}`, `{{campo|upper}}` and `{{#if campo}}…{{/if}}`.
 
 ## Security built in
 

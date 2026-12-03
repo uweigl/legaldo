@@ -54,3 +54,26 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-print]')) window.print();
 });
+
+// Template library: live search, and "select all" in the lawyer's list.
+(function () {
+  const box = document.querySelector('[data-tpl-filter]');
+  if (box) {
+    const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const cards = [...document.querySelectorAll('.tpl-card')].map((el) => ({ el, text: plain(el.textContent) }));
+    box.querySelector('input').addEventListener('input', (e) => {
+      const words = plain(e.target.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((c) => { c.el.hidden = !words.every((w) => c.text.includes(w)); if (!c.el.hidden) shown++; });
+      document.querySelectorAll('.tpl-section').forEach((s) => { s.hidden = !s.querySelector('.tpl-card:not([hidden])'); });
+      box.querySelector('[data-tpl-none]').hidden = shown > 0;
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-check-all]');
+    if (!b) return;
+    const boxes = [...b.closest('[data-check-group]').querySelectorAll('input[type=checkbox]')];
+    const on = boxes.some((x) => !x.checked);
+    boxes.forEach((x) => { x.checked = on; });
+  });
+})();

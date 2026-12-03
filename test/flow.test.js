@@ -44,7 +44,8 @@ function browser() {
     get: async (url) => absorb(await fetch(base + url, { headers: headers(), redirect: 'manual' })),
     post: async (url, fields = {}, { csrf = true } = {}) => {
       if (!jar.csrf) await b.get('/');
-      const body = new URLSearchParams({ ...(csrf ? { _csrf: jar.csrf } : {}), ...fields });
+      const body = new URLSearchParams(csrf ? { _csrf: jar.csrf } : {});
+      for (const [k, v] of Object.entries(fields)) for (const x of [].concat(v)) body.append(k, x);
       return absorb(await fetch(base + url, { method: 'POST', headers: headers(), body, redirect: 'manual' }));
     },
     upload: async (url, name, content, { csrf = true } = {}) => {
@@ -343,7 +344,8 @@ test('every template is well formed and renders completely', () => {
     for (const [field] of d.signatures || []) assert.ok(names.includes(field), `${d.id} signature ${field}`);
     const html = t.renderHtml(d, t.sampleValues(d));
     assert.doesNotMatch(html, /\{\{|\}\}/, `${d.id} left placeholders`);
-    assert.match(html, /<h1>/);
+    assert.match(html, /<p>/);
+    assert.doesNotMatch(html, /\[A\]|\[B\]/, `${d.id} left role tokens`);
   }
 });
 
@@ -410,4 +412,11 @@ test('template library: approval gate, generation, ownership, editing, review re
 
   await c.post(`${docUrl}/eliminar`);
   assert.equal((await c.get(docUrl)).status, 404);
+
+  // Bulk approval from the admin list
+  assert.equal((await law.post('/admin/plantillas', { action: 'publish', ids: ['factura', 'pagare-cuotas', 'no-existe'] })).status, 302);
+  assert.equal((await c.get('/plantillas/factura')).status, 200);
+  assert.equal((await c.get('/plantillas/pagare-cuotas')).status, 200);
+  await law.post('/admin/plantillas', { action: 'unpublish', ids: 'factura' });
+  assert.equal((await c.get('/plantillas/factura')).status, 404);
 });

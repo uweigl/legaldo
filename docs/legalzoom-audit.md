@@ -105,8 +105,8 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 
 | LegalZoom offering | Why it is open |
 | --- | --- |
-| Self-serve template library with editor (840 templates) | **Built**: `/plantillas`, 16 Dominican templates with form, print/PDF, Word download, editing and lawyer review request. Each stays hidden until the lawyer approves its text. Still far fewer templates than LegalZoom; add more in `templates/`. |
-| Non-legal business templates (proposals, quotes, invoices, receipts, business plans) | Not legal work; would only make sense inside a self-serve library. |
+| Self-serve template library with editor | **Built**: `/plantillas`, 323 Dominican templates. See "Template library coverage" below. |
+| Non-legal business templates (proposals, quotes, invoices, receipts, business plans) | **Built** inside the template library (category *Propuestas, cotizaciones y facturas*). |
 | Doc Assist AI (automated document review) | Needs an AI service account and your decision on sending client documents to it. Lawyer review is offered under `contrato`. |
 | Subscription billing and card payments | Plans and yearly services are in the catalog, but charging and renewal are manual. |
 | Bookkeeping delivery | Listed as `contabilidad`, but it depends on partner accountants you have yet to appoint. Remove it if you will not offer it. |
@@ -114,3 +114,22 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 | Business Advisory Plan | I could not read what distinguishes it from the Business Attorney Plan; only the two main plans are mirrored. |
 | Partner products (banking, insurance, websites) | Third-party referrals; need commercial agreements. |
 | Immigration | Not a LegalZoom line and excluded from this firm's launch scope. |
+
+## Template library coverage
+
+Compared against the 420 templates listed on LegalZoom's templates page. Every listed template has a Dominican equivalent in `templates/` except those below.
+
+**Removed as US-only (no Dominican equivalent)**
+
+| LegalZoom templates | Why |
+|---|---|
+| State "Notice to pay rent or quit / Notice to quit" forms (about 30 states) | US state eviction statutes. Replaced by one Dominican rent demand letter (`intimacion-pago-alquiler`). |
+| California / New York policy variants, California lien releases and waivers, state general affidavits | State-specific law. One Dominican version of each policy and one sworn statement (`declaracion-jurada`) are offered. |
+| Pre- and post-adverse action disclosure letters | US Fair Credit Reporting Act procedure. |
+| Quitclaim bill of sale | US concept; the Dominican sale contracts carry the Civil Code warranties. |
+| Snow plowing and snow removal contracts | Not applicable in the Dominican Republic. |
+| Series A / venture capital term sheets | Based on US preferred-stock practice; one general investment term sheet (`hoja-terminos`) is offered. |
+
+**Merged**: variants that differ only by a choice are one template with a selector (exclusive / non-exclusive agency, fixed price / cost-plus construction, artwork / written-work copyright license, secured / unsecured notes via an optional collateral field, limited / unlimited guarantee via an optional cap). Clinical trial agreement is covered only by the general research and development contract and should be drafted by a lawyer.
+
+**For the lawyer to check first**: employment termination letter (desahucio), fixed-term and domestic work contracts, non-compete (enforceability after employment), distribution and agency contracts (Law 173), security agreement (Law 45-20), commercial lease clause on *punto comercial*, cohabitation agreement, promissory notes, promise of sale of real estate, and the statutory references cited throughout.
