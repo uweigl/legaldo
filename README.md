@@ -87,3 +87,7 @@ Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` (any SMTP
 - More than one lawyer account with separate caseloads (multiple admins work, but all see all cases).
 
 See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offering and which gaps remain.
+
+## Fonts
+
+Body text is Work Sans and headings are Fraunces, both under the SIL Open Font License and served from `public/fonts/` (licence texts included). No third-party font service is used.
