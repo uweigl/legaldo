@@ -1,0 +1,25 @@
+<div class="field">
+  <label for="name"><%= tr('Nombre completo', 'Full name') %></label>
+  <input id="name" name="name" required maxlength="120" autocomplete="name" value="<%= form.name || '' %>">
+</div>
+<div class="field-row">
+  <div class="field">
+    <label for="email"><%= tr('Correo electrónico', 'Email') %></label>
+    <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" value="<%= form.email || '' %>">
+  </div>
+  <div class="field">
+    <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+    <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" value="<%= form.phone || '' %>">
+  </div>
+</div>
+<div class="field-row">
+  <div class="field">
+    <label for="country"><%= tr('País donde vive', 'Country where you live') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+    <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= form.country || '' %>">
+  </div>
+  <div class="field">
+    <label for="password"><%= tr('Cree una contraseña', 'Create a password') %></label>
+    <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
+    <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Con ella entrará a su portal.', 'At least 10 characters. You will use it to open your portal.') %></p>
+  </div>
+</div>

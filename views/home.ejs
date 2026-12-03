@@ -1,0 +1,136 @@
+<%- include('partials/top') %>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><%= tr('Firma de abogados 100% digital · República Dominicana', 'A fully digital law firm · Dominican Republic') %></p>
+      <h1><%= tr('Su abogado dominicano, sin filas ni traslados.', 'Your Dominican lawyer, without the trip.') %></h1>
+      <p class="lead"><%= tr('Empresas, propiedades, divorcios y herencias resueltos en línea por un abogado colegiado. Precio claro antes de empezar y seguimiento de su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'Companies, property, divorce and inheritance handled online by a licensed attorney. A clear price before you start and step-by-step tracking of your case, whether you live in Santo Domingo, New York or Madrid.') %></p>
+      <p class="actions">
+        <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
+        <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+      </p>
+      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Respuesta en un día laborable.', 'Sending your case is free and without obligation. Reply within one business day.') %></p>
+    </div>
+
+    <aside class="case-card" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking') %>">
+      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-0142 <span class="tag"><%= tr('Ejemplo', 'Example') %></span></p>
+      <p class="case-card-title"><%= tr('Compraventa y transferencia de título', 'Purchase and title transfer') %></p>
+      <ol class="mini-steps">
+        <li class="done"><span><%= tr('Caso recibido', 'Case received') %></span><time><%= tr('3 mar', 'Mar 3') %></time></li>
+        <li class="done"><span><%= tr('Título verificado, sin gravámenes', 'Title verified, no liens') %></span><time><%= tr('7 mar', 'Mar 7') %></time></li>
+        <li class="done"><span><%= tr('Contrato firmado', 'Contract signed') %></span><time><%= tr('12 mar', 'Mar 12') %></time></li>
+        <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII') %></span><time><%= tr('Hoy', 'Today') %></time></li>
+        <li><span><%= tr('Título a su nombre', 'Title in your name') %></span><time></time></li>
+      </ol>
+      <p class="case-card-foot"><%= tr('Así ve usted su caso en el portal.', 'This is how you see your case in the portal.') %></p>
+    </aside>
+  </div>
+</section>
+
+<section class="trust">
+  <ul class="wrap trust-list">
+    <li><strong><%= tr('Abogado colegiado', 'Licensed attorney') %></strong><%= firm.lawyer.bar %></li>
+    <li><strong><%= tr('Precios publicados', 'Published prices') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire') %></li>
+    <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su portal', 'Documents, messages and progress in your portal') %></li>
+    <li><strong><%= tr('Confidencial', 'Confidential') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data') %></li>
+  </ul>
+</section>
+
+<section class="section wrap" id="areas">
+  <h2><%= tr('En qué le ayudamos', 'What we help with') %></h2>
+  <div class="grid-3">
+    <% services.areas.forEach((a) => { %>
+      <article class="card">
+        <h3><%= L(a.name) %></h3>
+        <p><%= L(a.blurb) %></p>
+        <ul class="plain">
+          <% services.list.filter((s) => s.area === a.id).slice(0, 4).forEach((s) => { %>
+            <li><a href="/servicios#<%= s.id %>"><%= L(s.name) %></a></li>
+          <% }) %>
+        </ul>
+        <p><a class="more" href="/servicios#<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices') %> →</a></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section band" id="como-funciona">
+  <div class="wrap">
+    <h2><%= tr('Cómo funciona', 'How it works') %></h2>
+    <ol class="steps">
+      <li>
+        <h3><%= tr('Cuéntenos su caso', 'Tell us about your case') %></h3>
+        <p><%= tr('Llene un formulario de cinco minutos. Se crea su portal privado al instante.', 'Fill in a five-minute form. Your private portal is created instantly.') %></p>
+      </li>
+      <li>
+        <h3><%= tr('Reciba su cotización', 'Get your quote') %></h3>
+        <p><%= tr('Un abogado revisa su situación y le envía el precio y los pasos, por escrito.', 'A lawyer reviews your situation and sends you the price and the steps, in writing.') %></p>
+      </li>
+      <li>
+        <h3><%= tr('Suba sus documentos', 'Upload your documents') %></h3>
+        <p><%= tr('Desde el celular, con una foto o un PDF. Le decimos exactamente qué hace falta.', 'From your phone, with a photo or a PDF. We tell you exactly what is needed.') %></p>
+      </li>
+      <li>
+        <h3><%= tr('Siga cada avance', 'Follow every step') %></h3>
+        <p><%= tr('Vea el estado de su caso y escriba a su abogado cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your lawyer whenever you want, with no missed calls.') %></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section wrap">
+  <h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office') %></h2>
+  <div class="grid-4">
+    <article class="card card-flat">
+      <h3><%= tr('Vive en el país', 'You live in the DR') %></h3>
+      <p><%= tr('Resuelva su trámite desde la casa o el trabajo, sin tapones ni salas de espera.', 'Get it done from home or work, with no traffic and no waiting rooms.') %></p>
+    </article>
+    <article class="card card-flat">
+      <h3><%= tr('Dominicano en el exterior', 'Dominican living abroad') %></h3>
+      <p><%= tr('Herencias, propiedades y poderes manejados aquí mientras usted sigue allá. Consultas en su horario.', 'Estates, property and powers of attorney handled here while you stay there. Consultations on your schedule.') %></p>
+    </article>
+    <article class="card card-flat">
+      <h3><%= tr('Extranjero o inversionista', 'Foreigner or investor') %></h3>
+      <p><%= tr('Atención en inglés, títulos verificados y contratos claros antes de enviar dinero.', 'Service in English, verified titles and clear contracts before you send any money.') %></p>
+    </article>
+    <article class="card card-flat">
+      <h3><%= tr('Negocio local', 'Local business') %></h3>
+      <p><%= tr('Su empresa constituida y al día, con un abogado disponible por mensaje.', 'Your company formed and compliant, with a lawyer one message away.') %></p>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap narrow" id="preguntas">
+  <h2><%= tr('Preguntas frecuentes', 'Common questions') %></h2>
+  <details>
+    <summary><%= tr('¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?') %></summary>
+    <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde la cotización y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you in the quote and arrange the most convenient way to do it.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('¿Qué incluyen los precios?', 'What do the prices include?') %></summary>
+    <p><%= tr('Los precios publicados son los honorarios de la firma. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) se detallan aparte en su cotización, sin sorpresas.', 'Published prices are the firm’s professional fees. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) are itemized separately in your quote, with no surprises.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('¿Cómo pago?', 'How do I pay?') %></summary>
+    <p><%= tr('Por transferencia bancaria. Al aceptar la cotización verá las instrucciones en su portal y podrá subir el comprobante ahí mismo.', 'By bank transfer. When you accept the quote you will see the instructions in your portal and can upload the proof of payment right there.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('¿Mi información está segura?', 'Is my information safe?') %></summary>
+    <p><%= tr('Sus documentos solo los ven usted y su abogado. Todo lo que comparte está amparado por el secreto profesional y lo tratamos conforme a la Ley 172-13 de protección de datos personales.', 'Your documents are visible only to you and your lawyer. Everything you share is covered by attorney-client privilege and handled under Dominican Law 172-13 on personal data protection.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('Vivo fuera del país, ¿en qué horario me atienden?', 'I live abroad. What hours are you available?') %></summary>
+    <p><%= tr('Al agendar, los horarios se muestran también en la hora de su ciudad. Los mensajes del portal puede enviarlos a cualquier hora.', 'When you book, times are also shown in your own city’s time. You can send portal messages at any hour.') %></p>
+  </details>
+</section>
+
+<section class="cta">
+  <div class="wrap narrow center">
+    <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved') %></h2>
+    <p><%= tr('Cinco minutos ahora. Una respuesta clara de un abogado en un día laborable.', 'Five minutes now. A clear answer from a lawyer within one business day.') %></p>
+    <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

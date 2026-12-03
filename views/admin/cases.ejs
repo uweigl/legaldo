@@ -1,0 +1,29 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <h1><%= tr('Casos', 'Cases') %></h1>
+  <nav class="filters" aria-label="<%= tr('Filtrar por estado', 'Filter by status') %>">
+    <a href="/admin/casos" <%- !status ? 'aria-current="true"' : '' %>><%= tr('Todos', 'All') %></a>
+    <% Object.keys(STATUSES).forEach((s) => { %>
+      <a href="/admin/casos?estado=<%= s %>" <%- status === s ? 'aria-current="true"' : '' %>><%= s === 'waiting_client' ? tr('Esperando al cliente', 'Waiting on client') : L(STATUSES[s]) %></a>
+    <% }) %>
+  </nav>
+  <% if (!rows.length) { %>
+    <p class="empty"><%= tr('No hay casos con este filtro.', 'No cases match this filter.') %></p>
+  <% } else { %>
+    <ul class="case-list">
+      <% rows.forEach((c) => { const s = services.byId[c.service_id]; %>
+        <li>
+          <a class="case-row" href="/admin/casos/<%= c.id %>">
+            <span class="case-ref"><%= c.ref %></span>
+            <span class="case-name"><%= c.client_name %> · <%= s ? L(s.name) : c.service_id %>
+              <% if (c.unread_admin) { %><span class="badge badge-new"><%= tr('Sin leer', 'Unread') %></span><% } %>
+            </span>
+            <span class="badge badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
+            <span class="case-date"><%= fmtDate(c.updated_at) %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

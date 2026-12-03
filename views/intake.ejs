@@ -1,0 +1,47 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation') %></p>
+  <h1><%= tr('Empezar mi caso', 'Start my case') %></h1>
+  <p class="lead"><%= tr('Un abogado revisará lo que nos cuente y le responderá en su portal en un día laborable.', 'A lawyer will review what you tell us and reply in your portal within one business day.') %></p>
+
+  <%- include('partials/errors') %>
+
+  <form method="post" action="/empezar" class="form">
+    <%- csrfField %>
+    <fieldset>
+      <legend><%= tr('1. Su caso', '1. Your case') %></legend>
+      <div class="field">
+        <label for="service"><%= tr('¿Qué necesita?', 'What do you need?') %></label>
+        <select id="service" name="service" required>
+          <option value=""><%= tr('Elija un servicio', 'Choose a service') %></option>
+          <% services.areas.forEach((a) => { %>
+            <optgroup label="<%= L(a.name) %>">
+              <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
+                <option value="<%= s.id %>" <%= form.service === s.id ? 'selected' : '' %>><%= L(s.name) %></option>
+              <% }) %>
+            </optgroup>
+          <% }) %>
+          <option value="otro" <%= form.service === 'otro' ? 'selected' : '' %>><%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %></option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
+        <textarea id="description" name="description" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint"><%= form.description || '' %></textarea>
+        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su portal.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your portal.') %></p>
+      </div>
+    </fieldset>
+
+    <% if (!user) { %>
+    <fieldset>
+      <legend><%= tr('2. Sus datos', '2. Your details') %></legend>
+      <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar?next=%2Fempezar"><%= tr('Ingrese primero', 'Sign in first') %></a>.</p>
+      <%- include('partials/account-fields') %>
+    </fieldset>
+    <% } %>
+
+    <%- include('partials/consent') %>
+    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente. Esta inicia cuando usted acepta la cotización de la firma.', 'Sending this form does not create an attorney-client relationship. That begins when you accept the firm’s quote.') %></p>
+    <div><button class="btn btn-large" type="submit"><%= tr('Enviar mi caso', 'Send my case') %></button></div>
+  </form>
+</section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,15 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
+  <p class="lead"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
+  <%- include('partials/errors') %>
+  <form method="post" action="/registro" class="form">
+    <%- csrfField %>
+    <input type="hidden" name="next" value="<%= next %>">
+    <%- include('partials/account-fields') %>
+    <%- include('partials/consent') %>
+    <div><button class="btn btn-large" type="submit"><%= tr('Crear cuenta', 'Create account') %></button></div>
+  </form>
+  <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar', 'Sign in') %></a></p>
+</section>
+<%- include('partials/bottom') %>

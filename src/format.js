@@ -1,0 +1,70 @@
+const firm = require('../config/firm');
+
+const locale = (lang) => (lang === 'en' ? 'en-US' : 'es-DO');
+
+const STATUSES = {
+  received: { es: 'Recibido', en: 'Received' },
+  reviewing: { es: 'En revisión', en: 'Under review' },
+  quoted: { es: 'Cotizado', en: 'Quote sent' },
+  in_progress: { es: 'En proceso', en: 'In progress' },
+  waiting_client: { es: 'Esperando por usted', en: 'Waiting on you' },
+  completed: { es: 'Completado', en: 'Completed' },
+  closed: { es: 'Cerrado', en: 'Closed' },
+};
+const STEPS = ['received', 'reviewing', 'quoted', 'in_progress', 'completed'];
+
+const CONSULT_STATUSES = {
+  requested: { es: 'Por confirmar', en: 'Awaiting confirmation' },
+  confirmed: { es: 'Confirmada', en: 'Confirmed' },
+  cancelled: { es: 'Cancelada', en: 'Cancelled' },
+  done: { es: 'Realizada', en: 'Completed' },
+};
+const MODES = {
+  video: { es: 'Videollamada', en: 'Video call' },
+  whatsapp: { es: 'Llamada por WhatsApp', en: 'WhatsApp call' },
+  phone: { es: 'Llamada telefónica', en: 'Phone call' },
+};
+
+const EVENT_LABELS = {
+  created: { es: 'Caso recibido', en: 'Case received' },
+  quote: { es: 'Cotización enviada', en: 'Quote sent' },
+  accepted: { es: 'Cotización aceptada por el cliente', en: 'Quote accepted by the client' },
+  payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client' },
+  paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
+};
+
+// Template helpers bound to the request language.
+function helpers(lang) {
+  const tr = (es, en) => (lang === 'en' ? en : es);
+  const L = (obj) => (obj ? obj[lang] || obj.es : '');
+  const num = (n) => new Intl.NumberFormat('en-US').format(n);
+  return {
+    tr,
+    L,
+    money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
+    price: (p) => (p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Por cotización', 'By quote')),
+    fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
+    fmtDateTime: (iso) =>
+      new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
+    fmtTime: (iso) => new Intl.DateTimeFormat(locale(lang), { timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
+    fmtDay: (ymd) =>
+      new Intl.DateTimeFormat(locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
+        new Date(ymd + 'T12:00:00Z')
+      ),
+    statusLabel: (s) => L(STATUSES[s]) || s,
+    consultStatus: (s) => L(CONSULT_STATUSES[s]) || s,
+    modeLabel: (m) => L(MODES[m]) || m,
+    stepIndex: (s) => (s === 'waiting_client' ? STEPS.indexOf('in_progress') : STEPS.indexOf(s)),
+    eventLabel: (e) => {
+      if (e.kind === 'status') return L(STATUSES[e.status]) || e.status;
+      if (e.kind === 'note') return tr('Actualización', 'Update');
+      return L(EVENT_LABELS[e.kind]) || e.kind;
+    },
+    fileSize: (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'),
+    STATUSES,
+    STEPS,
+    MODES,
+  };
+}
+
+module.exports = { helpers, STATUSES, STEPS, MODES, CONSULT_STATUSES };

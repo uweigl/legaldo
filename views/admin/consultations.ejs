@@ -1,0 +1,32 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <h1><%= tr('Consultas', 'Consultations') %></h1>
+  <% if (!rows.length) { %>
+    <p class="empty"><%= tr('Aún no hay solicitudes de consulta.', 'No consultation requests yet.') %></p>
+  <% } %>
+  <ul class="consult-list">
+    <% rows.forEach((k) => { const live = k.status === 'requested' || k.status === 'confirmed'; %>
+      <li class="panel <%= live ? '' : 'muted' %>">
+        <div>
+          <p class="consult-when"><%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
+          <p><strong><%= k.client_name %></strong> · <a href="mailto:<%= k.client_email %>"><%= k.client_email %></a><%= k.client_phone ? ' · ' + k.client_phone : '' %>
+            <% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= k.case_ref %></a><% } %></p>
+          <p class="pre"><%= k.topic %></p>
+        </div>
+        <% if (live) { %>
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions">
+          <%- csrfField %>
+          <label for="link-<%= k.id %>"><%= tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+          <input id="link-<%= k.id %>" name="meeting_link" type="url" placeholder="https://" value="<%= k.meeting_link || '' %>">
+          <div class="actions">
+            <button class="btn btn-small" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Actualizar', 'Update') : tr('Confirmar', 'Confirm') %></button>
+            <% if (k.status === 'confirmed') { %><button class="btn btn-ghost btn-small" name="action" value="done" type="submit"><%= tr('Marcar realizada', 'Mark completed') %></button><% } %>
+            <button class="btn btn-ghost btn-small" name="action" value="cancel" type="submit"><%= tr('Cancelar', 'Cancel') %></button>
+          </div>
+        </form>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+<%- include('../partials/bottom') %>

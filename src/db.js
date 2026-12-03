@@ -1,0 +1,106 @@
+const path = require('node:path');
+const fs = require('node:fs');
+const { DatabaseSync } = require('node:sqlite');
+
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+const db = new DatabaseSync(path.join(DATA_DIR, 'firm.db'));
+
+db.exec(`
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  name TEXT NOT NULL,
+  phone TEXT,
+  country TEXT,
+  role TEXT NOT NULL DEFAULT 'client' CHECK (role IN ('client','admin')),
+  lang TEXT NOT NULL DEFAULT 'es',
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS cases (
+  id INTEGER PRIMARY KEY,
+  ref TEXT UNIQUE,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  service_id TEXT NOT NULL,
+  description TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'received',
+  quote_amount INTEGER,
+  quote_currency TEXT,
+  quote_note TEXT,
+  quote_accepted_at TEXT,
+  payment_status TEXT NOT NULL DEFAULT 'none' CHECK (payment_status IN ('none','reported','paid')),
+  internal_notes TEXT NOT NULL DEFAULT '',
+  unread_client INTEGER NOT NULL DEFAULT 0,
+  unread_admin INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cases_user ON cases(user_id);
+
+CREATE TABLE IF NOT EXISTS case_events (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  status TEXT,
+  body TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  author_id INTEGER NOT NULL REFERENCES users(id),
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  uploader_id INTEGER NOT NULL REFERENCES users(id),
+  original_name TEXT NOT NULL,
+  stored_name TEXT NOT NULL,
+  mime TEXT,
+  size INTEGER,
+  label TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS consultations (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  case_id INTEGER REFERENCES cases(id),
+  starts_at TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'requested' CHECK (status IN ('requested','confirmed','cancelled','done')),
+  meeting_link TEXT,
+  created_at TEXT NOT NULL
+);
+-- One live booking per time slot.
+CREATE UNIQUE INDEX IF NOT EXISTS consult_slot ON consultations(starts_at)
+  WHERE status IN ('requested','confirmed');
+`);
+
+const get = (sql, ...p) => db.prepare(sql).get(...p);
+const all = (sql, ...p) => db.prepare(sql).all(...p);
+const run = (sql, ...p) => {
+  const r = db.prepare(sql).run(...p);
+  return { id: Number(r.lastInsertRowid), changes: Number(r.changes) };
+};
+const now = () => new Date().toISOString();
+
+module.exports = { db, get, all, run, now, DATA_DIR, UPLOAD_DIR };

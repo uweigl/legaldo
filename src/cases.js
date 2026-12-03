@@ -1,0 +1,115 @@
+// Case operations shared by the client portal and the admin panel.
+const path = require('node:path');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const multer = require('multer');
+const firm = require('../config/firm');
+const { get, all, run, now, UPLOAD_DIR } = require('./db');
+const { notify } = require('./notify');
+
+const ALLOWED_EXT = new Set(['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.doc', '.docx', '.xls', '.xlsx']);
+const MAX_FILE_MB = 15;
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: UPLOAD_DIR,
+    filename: (req, file, cb) => cb(null, crypto.randomBytes(16).toString('hex')),
+  }),
+  limits: { fileSize: MAX_FILE_MB * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) => cb(null, ALLOWED_EXT.has(path.extname(file.originalname).toLowerCase())),
+}).single('file');
+
+// Runs multer and never throws: the route decides how to report problems.
+function receiveFile(req, res, next) {
+  upload(req, res, (err) => {
+    if (err) req.uploadError = err;
+    next();
+  });
+}
+
+function discardFile(req) {
+  if (req.file) fs.rm(req.file.path, { force: true }, () => {});
+}
+
+function adminEmail() {
+  const a = get(`SELECT email FROM users WHERE role = 'admin' ORDER BY id LIMIT 1`);
+  return a ? a.email : firm.email;
+}
+
+function createCase(user, serviceId, description) {
+  const t = now();
+  const { id } = run(
+    'INSERT INTO cases (user_id, service_id, description, created_at, updated_at, unread_admin) VALUES (?,?,?,?,?,1)',
+    user.id,
+    serviceId,
+    description,
+    t,
+    t
+  );
+  const ref = `${firm.casePrefix}-${t.slice(0, 4)}-${String(id).padStart(4, '0')}`;
+  run('UPDATE cases SET ref = ? WHERE id = ?', ref, id);
+  addEvent(id, 'created');
+  notify(adminEmail(), `Nuevo caso ${ref} de ${user.name}`);
+  return id;
+}
+
+function addEvent(caseId, kind, { status = null, body = null } = {}) {
+  const t = now();
+  run('INSERT INTO case_events (case_id, kind, status, body, created_at) VALUES (?,?,?,?,?)', caseId, kind, status, body, t);
+  run('UPDATE cases SET updated_at = ? WHERE id = ?', t, caseId);
+}
+
+function loadCase(id) {
+  const c = get(
+    `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country
+       FROM cases c JOIN users u ON u.id = c.user_id WHERE c.id = ?`,
+    id
+  );
+  if (!c) return null;
+  c.events = all('SELECT * FROM case_events WHERE case_id = ? ORDER BY id DESC', id);
+  c.messages = all(
+    `SELECT m.*, u.name AS author_name, u.role AS author_role FROM messages m JOIN users u ON u.id = m.author_id
+      WHERE m.case_id = ? ORDER BY m.id`,
+    id
+  );
+  c.documents = all(
+    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? ORDER BY d.id DESC`,
+    id
+  );
+  return c;
+}
+
+function addMessage(c, author, body) {
+  const text = String(body || '').trim().slice(0, 5000);
+  if (!text) return false;
+  run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
+  const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
+  run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
+  notify(author.role === 'admin' ? c.client_email : adminEmail(), `Nuevo mensaje en el caso ${c.ref}`);
+  return true;
+}
+
+function addDocument(c, uploader, file, label = null) {
+  // Browsers send the filename as UTF-8 but multer reads it as latin1.
+  const name = Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 200);
+  run(
+    'INSERT INTO documents (case_id, uploader_id, original_name, stored_name, mime, size, label, created_at) VALUES (?,?,?,?,?,?,?,?)',
+    c.id,
+    uploader.id,
+    name,
+    file.filename,
+    file.mimetype,
+    file.size,
+    label,
+    now()
+  );
+  if (uploader.role !== 'admin') run('UPDATE cases SET unread_admin = unread_admin + 1, updated_at = ? WHERE id = ?', now(), c.id);
+  else run('UPDATE cases SET unread_client = unread_client + 1, updated_at = ? WHERE id = ?', now(), c.id);
+}
+
+function markRead(c, user) {
+  const col = user.role === 'admin' ? 'unread_admin' : 'unread_client';
+  if (c[col]) run(`UPDATE cases SET ${col} = 0 WHERE id = ?`, c.id);
+}
+
+module.exports = { receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };

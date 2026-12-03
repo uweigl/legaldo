@@ -1,0 +1,152 @@
+const path = require('node:path');
+const express = require('express');
+const services = require('../../config/services');
+const sec = require('../security');
+const { get, all, run, now, UPLOAD_DIR } = require('../db');
+const cases = require('../cases');
+const { listSlots, isOpenSlot } = require('../slots');
+const { MODES } = require('../format');
+const { notify } = require('../notify');
+
+const r = express.Router();
+
+// Admins use the admin panel; keep the portal strictly for clients.
+r.use((req, res, next) => {
+  if (req.user.role === 'admin' && !req.path.startsWith('/archivos/')) return res.redirect('/admin');
+  next();
+});
+
+// Loads a case only if it belongs to the signed-in client.
+function ownCase(req, res, next) {
+  const c = cases.loadCase(Number(req.params.id));
+  if (!c || c.user_id !== req.user.id) return res.status(404).render('error', { title: '404', code: 404 });
+  req.case = c;
+  next();
+}
+
+r.get('/', (req, res) => {
+  const myCases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
+  const consultations = all(
+    `SELECT * FROM consultations WHERE user_id = ? AND status IN ('requested','confirmed') AND starts_at > ? ORDER BY starts_at`,
+    req.user.id,
+    new Date(Date.now() - 3600e3).toISOString()
+  );
+  res.render('portal/dashboard', { title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services });
+});
+
+r.get('/casos/:id', ownCase, (req, res) => {
+  cases.markRead(req.case, req.user);
+  res.render('portal/case', { title: req.case.ref, c: req.case, service: services.byId[req.case.service_id] });
+});
+
+r.post('/casos/:id/mensajes', ownCase, (req, res) => {
+  if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  res.redirect(`/portal/casos/${req.case.id}#mensajes`);
+});
+
+function handleUpload(req, res, label) {
+  const back = `/portal/casos/${req.case.id}#documentos`;
+  if (!sec.csrfValid(req)) {
+    cases.discardFile(req);
+    return res.status(403).render('error', { title: '403', code: 403 });
+  }
+  if (req.uploadError || !req.file) {
+    res.flash(
+      'error',
+      `No pudimos recibir el archivo. Use PDF, imagen, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`,
+      `We could not accept that file. Use a PDF, image, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`
+    );
+    return res.redirect(back);
+  }
+  cases.addDocument(req.case, req.user, req.file, label);
+  return null;
+}
+
+r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
+  if (handleUpload(req, res, null) !== null) return;
+  res.flash('ok', 'Documento recibido.', 'Document received.');
+  res.redirect(`/portal/casos/${req.case.id}#documentos`);
+});
+
+r.post('/casos/:id/aceptar', ownCase, (req, res) => {
+  const c = req.case;
+  if (c.quote_amount && !c.quote_accepted_at) {
+    run('UPDATE cases SET quote_accepted_at = ?, unread_admin = unread_admin + 1 WHERE id = ?', now(), c.id);
+    cases.addEvent(c.id, 'accepted');
+    notify(cases.adminEmail(), `Cotización aceptada en ${c.ref}`);
+    res.flash('ok', 'Cotización aceptada. Abajo están las instrucciones de pago.', 'Quote accepted. Payment instructions are below.');
+  }
+  res.redirect(`/portal/casos/${c.id}#honorarios`);
+});
+
+r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
+  const c = req.case;
+  if (!c.quote_accepted_at || c.payment_status === 'paid') {
+    cases.discardFile(req);
+    return res.redirect(`/portal/casos/${c.id}`);
+  }
+  if (handleUpload(req, res, 'payment') !== null) return;
+  run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id);
+  cases.addEvent(c.id, 'payment_reported');
+  notify(cases.adminEmail(), `Pago reportado en ${c.ref}`);
+  res.flash('ok', 'Recibimos su comprobante. Le confirmaremos el pago en breve.', 'We received your proof of payment and will confirm it shortly.');
+  res.redirect(`/portal/casos/${c.id}#honorarios`);
+});
+
+// Document download: the owning client or the lawyer only.
+r.get('/archivos/:id', (req, res) => {
+  const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
+  if (!d || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
+  res.download(path.join(UPLOAD_DIR, path.basename(d.stored_name)), d.original_name);
+});
+
+// ---------- consultations ----------
+r.get('/consulta', (req, res) => {
+  const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
+  res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation'), days: listSlots(), myCases, services });
+});
+
+r.post('/consulta', (req, res) => {
+  const slot = String(req.body.slot || '');
+  const mode = MODES[req.body.mode] ? req.body.mode : 'video';
+  const topic = String(req.body.topic || '').trim().slice(0, 1000);
+  const caseId = Number(req.body.case_id) || null;
+  const fail = (es, en) => {
+    res.flash('error', es, en);
+    res.redirect('/portal/consulta');
+  };
+
+  if (topic.length < 5) return fail('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
+  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id)) return fail('Caso no válido.', 'Invalid case.');
+  if (!isOpenSlot(slot)) return fail('Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.');
+
+  try {
+    run(
+      'INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at) VALUES (?,?,?,?,?,?)',
+      req.user.id,
+      caseId,
+      slot,
+      mode,
+      topic,
+      now()
+    );
+  } catch (e) {
+    // Unique index: someone took the slot between page load and submit.
+    return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.');
+  }
+  notify(cases.adminEmail(), `Nueva solicitud de consulta de ${req.user.name}`);
+  res.flash('ok', 'Solicitud enviada. Le confirmaremos la consulta en su portal.', 'Request sent. We will confirm the consultation in your portal.');
+  res.redirect('/portal');
+});
+
+r.post('/consultas/:id/cancelar', (req, res) => {
+  run(
+    `UPDATE consultations SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status IN ('requested','confirmed')`,
+    Number(req.params.id),
+    req.user.id
+  );
+  res.flash('ok', 'Consulta cancelada.', 'Consultation cancelled.');
+  res.redirect('/portal');
+});
+
+module.exports = r;

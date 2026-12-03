@@ -1,0 +1,20 @@
+<section class="panel" id="mensajes">
+  <h2><%= tr('Mensajes', 'Messages') %></h2>
+  <% if (!c.messages.length) { %>
+    <p class="empty"><%= tr('Aún no hay mensajes en este caso.', 'No messages on this case yet.') %></p>
+  <% } %>
+  <ol class="thread">
+    <% c.messages.forEach((m) => { %>
+      <li class="msg <%= m.author_id === user.id ? 'msg-mine' : '' %>">
+        <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : m.author_name %></strong> · <%= fmtDateTime(m.created_at) %></p>
+        <p class="msg-body"><%= m.body %></p>
+      </li>
+    <% }) %>
+  </ol>
+  <form method="post" action="<%= base %>/mensajes" class="stack">
+    <%- csrfField %>
+    <label for="msg-body"><%= tr('Escribir mensaje', 'Write a message') %></label>
+    <textarea id="msg-body" name="body" rows="3" required maxlength="5000"></textarea>
+    <div><button class="btn" type="submit"><%= tr('Enviar mensaje', 'Send message') %></button></div>
+  </form>
+</section>

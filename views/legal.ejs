@@ -1,0 +1,65 @@
+<%- include('partials/top') %>
+<article class="wrap narrow section prose">
+<% if (doc === 'privacy') { %>
+  <h1><%= tr('Política de privacidad', 'Privacy policy') %></h1>
+  <% if (lang === 'en') { %>
+    <p><%= firm.name %> (“the firm”) processes your personal data under Law No. 172-13 on the Protection of Personal Data of the Dominican Republic and the professional duty of confidentiality that binds its attorneys.</p>
+    <h2>What we collect</h2>
+    <p>Your name, email, phone and country; the description of your matter; the documents and messages you send through the portal; and your consultation bookings.</p>
+    <h2>What we use it for</h2>
+    <p>To evaluate your matter, prepare quotes, provide the legal services you engage, communicate with you and meet our legal and professional obligations. We do not sell your data or use it for third-party advertising.</p>
+    <h2>Who sees it</h2>
+    <p>Only the firm’s attorneys and staff bound by confidentiality. We share information with public bodies, notaries or courts only as needed to carry out the service you engaged, or when the law requires it.</p>
+    <h2>How we protect it</h2>
+    <p>The portal uses encrypted connections, individual accounts and access controls so that each client sees only their own cases and files.</p>
+    <h2>How long we keep it</h2>
+    <p>For as long as your matter is open and afterwards for the periods required by law and professional rules.</p>
+    <h2>Your rights</h2>
+    <p>You may request access, correction or deletion of your data, where the law allows, by writing to <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.</p>
+  <% } else { %>
+    <p><%= firm.name %> (“la firma”) trata sus datos personales conforme a la Ley núm. 172-13 sobre Protección de Datos de Carácter Personal de la República Dominicana y al deber de secreto profesional que obliga a sus abogados.</p>
+    <h2>Qué datos recogemos</h2>
+    <p>Su nombre, correo, teléfono y país; la descripción de su asunto; los documentos y mensajes que envía por el portal; y sus reservas de consulta.</p>
+    <h2>Para qué los usamos</h2>
+    <p>Para evaluar su asunto, preparar cotizaciones, prestar los servicios legales que contrate, comunicarnos con usted y cumplir nuestras obligaciones legales y profesionales. No vendemos sus datos ni los usamos para publicidad de terceros.</p>
+    <h2>Quién los ve</h2>
+    <p>Solo los abogados y el personal de la firma sujetos a confidencialidad. Compartimos información con instituciones públicas, notarios o tribunales únicamente cuando es necesario para ejecutar el servicio contratado, o cuando la ley lo exige.</p>
+    <h2>Cómo los protegemos</h2>
+    <p>El portal usa conexiones cifradas, cuentas individuales y controles de acceso para que cada cliente vea solamente sus propios casos y archivos.</p>
+    <h2>Por cuánto tiempo</h2>
+    <p>Mientras su asunto esté abierto y, después, por los plazos que exigen la ley y las normas profesionales.</p>
+    <h2>Sus derechos</h2>
+    <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.</p>
+  <% } %>
+<% } else { %>
+  <h1><%= tr('Términos de servicio', 'Terms of service') %></h1>
+  <% if (lang === 'en') { %>
+    <h2>General information</h2>
+    <p>The content of this site is general information about Dominican law and is not legal advice for your specific situation.</p>
+    <h2>When the attorney-client relationship begins</h2>
+    <p>Submitting a case or booking a consultation does not make you a client of the firm. The relationship begins when the firm sends you a written quote and you accept it in the portal. The firm may decline any matter, including for conflicts of interest.</p>
+    <h2>Fees</h2>
+    <p>Published prices are starting professional fees. The quote you accept states the fee for your matter. Government taxes, fees and third-party costs are separate and are itemized in the quote.</p>
+    <h2>Your responsibilities</h2>
+    <p>You agree to provide truthful, complete information and authentic documents, and to keep your portal password private.</p>
+    <h2>Outcomes</h2>
+    <p>The firm commits to diligent professional work. Time estimates depend on public institutions and third parties, and no specific outcome is guaranteed.</p>
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the Dominican Republic.</p>
+  <% } else { %>
+    <h2>Información general</h2>
+    <p>El contenido de este sitio es información general sobre el derecho dominicano y no constituye asesoría legal para su situación particular.</p>
+    <h2>Cuándo inicia la relación abogado-cliente</h2>
+    <p>Enviar un caso o agendar una consulta no lo convierte en cliente de la firma. La relación inicia cuando la firma le envía una cotización escrita y usted la acepta en el portal. La firma puede declinar cualquier asunto, incluso por conflicto de intereses.</p>
+    <h2>Honorarios</h2>
+    <p>Los precios publicados son honorarios desde un monto base. La cotización que usted acepta indica los honorarios de su asunto. Los impuestos, tasas del Estado y gastos de terceros son aparte y se detallan en la cotización.</p>
+    <h2>Sus responsabilidades</h2>
+    <p>Usted se compromete a dar información veraz y completa, a entregar documentos auténticos y a mantener en privado la contraseña de su portal.</p>
+    <h2>Resultados</h2>
+    <p>La firma se compromete a un trabajo profesional diligente. Los plazos estimados dependen de instituciones públicas y de terceros, y no se garantiza un resultado específico.</p>
+    <h2>Ley aplicable</h2>
+    <p>Estos términos se rigen por las leyes de la República Dominicana.</p>
+  <% } %>
+<% } %>
+</article>
+<%- include('partials/bottom') %>

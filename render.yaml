@@ -1,0 +1,27 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# Free plan = preview only. Its disk is wiped on every restart, so accounts,
+# cases and uploaded documents do NOT survive. Before real clients use it,
+# switch to a paid plan, uncomment the disk below and set DATA_DIR to its path.
+services:
+  - type: web
+    name: digital-law-firm
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /tmp/firm-data
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    # disk:
+    #   name: firm-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

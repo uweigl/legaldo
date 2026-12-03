@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.title ? title + ' · ' : '' %><%= firm.name %></title>
+  <meta name="description" content="<%= tr('Firma de abogados 100% digital en República Dominicana. Precios claros, seguimiento en línea y atención desde cualquier país.', 'A fully digital law firm in the Dominican Republic. Clear pricing, online case tracking and service from any country.') %>">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content') %></a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">§</span><%= firm.name %></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
+    <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
+      <% if (user && user.role === 'admin') { %>
+        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Panel', 'Dashboard') %></a>
+        <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
+        <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
+        <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients') %></a>
+      <% } else { %>
+        <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing') %></a>
+        <a href="/#como-funciona"><%= tr('Cómo funciona', 'How it works') %></a>
+        <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation') %></a>
+        <% if (user) { %>
+          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi portal', 'My portal') %></a>
+        <% } else { %>
+          <a href="/ingresar"><%= tr('Ingresar', 'Sign in') %></a>
+        <% } %>
+      <% } %>
+      <a class="lang" href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(path) %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a>
+      <% if (user) { %>
+        <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out') %></button></form>
+      <% } else { %>
+        <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+<% if (flash) { %>
+  <div class="wrap"><p class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %>" role="status"><%= lang === 'en' ? flash.en : flash.es %></p></div>
+<% } %>

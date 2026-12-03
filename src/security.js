@@ -1,0 +1,157 @@
+const crypto = require('node:crypto');
+const { get, run, now } = require('./db');
+
+const PROD = process.env.NODE_ENV === 'production';
+const SESSION_DAYS = 14;
+
+// ---------- passwords ----------
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(password, salt, 64);
+  return `scrypt$${salt.toString('hex')}$${hash.toString('hex')}`;
+}
+
+function verifyPassword(password, stored) {
+  const [scheme, saltHex, hashHex] = String(stored).split('$');
+  if (scheme !== 'scrypt' || !saltHex || !hashHex) return false;
+  const expected = Buffer.from(hashHex, 'hex');
+  const actual = crypto.scryptSync(password, Buffer.from(saltHex, 'hex'), expected.length);
+  return crypto.timingSafeEqual(actual, expected);
+}
+
+// ---------- cookies & sessions ----------
+function parseCookies(header) {
+  const out = {};
+  for (const part of String(header || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i < 0) continue;
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch {
+      /* ignore malformed cookie */
+    }
+  }
+  return out;
+}
+
+const cookieOpts = (extra = {}) => ({ httpOnly: true, sameSite: 'lax', secure: PROD, path: '/', ...extra });
+const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
+
+function createSession(res, userId) {
+  const token = crypto.randomBytes(32).toString('hex');
+  const expires = new Date(Date.now() + SESSION_DAYS * 864e5);
+  run('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)', sha256(token), userId, expires.toISOString());
+  res.cookie('sid', token, cookieOpts({ expires }));
+}
+
+function destroySession(req, res) {
+  if (req.cookies.sid) run('DELETE FROM sessions WHERE token_hash = ?', sha256(req.cookies.sid));
+  res.clearCookie('sid', cookieOpts());
+}
+
+function loadUser(req) {
+  if (!req.cookies.sid) return null;
+  const row = get(
+    `SELECT u.id, u.email, u.name, u.phone, u.country, u.role, u.lang
+       FROM sessions s JOIN users u ON u.id = s.user_id
+      WHERE s.token_hash = ? AND s.expires_at > ?`,
+    sha256(req.cookies.sid),
+    now()
+  );
+  return row || null;
+}
+
+// ---------- CSRF (double-submit cookie) ----------
+function ensureCsrf(req, res) {
+  let token = req.cookies.csrf;
+  if (!token || !/^[a-f0-9]{48}$/.test(token)) {
+    token = crypto.randomBytes(24).toString('hex');
+    res.cookie('csrf', token, cookieOpts());
+    req.cookies.csrf = token;
+  }
+  return token;
+}
+
+function csrfValid(req) {
+  const sent = String((req.body && req.body._csrf) || '');
+  const expected = String(req.cookies.csrf || '');
+  return sent.length === expected.length && expected.length > 0 && crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(expected));
+}
+
+// Multipart bodies are parsed inside the upload routes, which call csrfValid
+// themselves once multer has run. Only those routes are exempt here.
+const UPLOAD_ROUTE = /^\/(portal|admin)\/casos\/\d+\/(documentos|pago)$/;
+
+function csrfProtect(req, res, next) {
+  if (req.method === 'GET' || req.method === 'HEAD') return next();
+  if (UPLOAD_ROUTE.test(req.path) && req.is('multipart/form-data')) return next();
+  if (!csrfValid(req)) return res.status(403).render('error', { title: '403', code: 403 });
+  next();
+}
+
+// ---------- access control ----------
+function requireAuth(req, res, next) {
+  if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
+  next();
+}
+
+function requireAdmin(req, res, next) {
+  if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
+  // Do not reveal that the admin area exists to non-admins.
+  if (req.user.role !== 'admin') return res.status(404).render('error', { title: '404', code: 404 });
+  next();
+}
+
+// Only allow redirects to local paths.
+function safeNext(next, fallback = '/') {
+  const s = String(next || '');
+  return /^\/(?![/\\])/.test(s) ? s : fallback;
+}
+
+// ---------- rate limiting (in-memory, per process) ----------
+const buckets = new Map();
+function rateLimited(key, max, windowMs) {
+  const t = Date.now();
+  const b = buckets.get(key);
+  if (!b || b.reset < t) {
+    buckets.set(key, { count: 1, reset: t + windowMs });
+    return false;
+  }
+  b.count += 1;
+  return b.count > max;
+}
+setInterval(() => {
+  const t = Date.now();
+  for (const [k, b] of buckets) if (b.reset < t) buckets.delete(k);
+}, 60_000).unref();
+
+function securityHeaders(req, res, next) {
+  res.set({
+    'Content-Security-Policy':
+      "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+    'X-Frame-Options': 'DENY',
+  });
+  if (PROD) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  next();
+}
+
+module.exports = {
+  PROD,
+  hashPassword,
+  verifyPassword,
+  parseCookies,
+  cookieOpts,
+  createSession,
+  destroySession,
+  loadUser,
+  ensureCsrf,
+  csrfValid,
+  csrfProtect,
+  requireAuth,
+  requireAdmin,
+  safeNext,
+  rateLimited,
+  securityHeaders,
+};

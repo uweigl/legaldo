@@ -1,0 +1,192 @@
+// End-to-end flow over HTTP against a throwaway database.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-test-'));
+process.env.ADMIN_EMAIL = 'lawyer@test.local';
+process.env.ADMIN_PASSWORD = 'correct-horse-battery';
+const { app, bootstrapAdmin } = require('../server');
+const { get } = require('../src/db');
+const { listSlots } = require('../src/slots');
+
+let server, base;
+before(async () => {
+  bootstrapAdmin();
+  server = app.listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(() => {
+  server.close();
+  fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true });
+});
+
+// Minimal browser: keeps cookies, submits forms with the CSRF token.
+function browser() {
+  const jar = {};
+  const headers = () => ({ cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; '), 'accept-language': 'es' });
+  const absorb = (res) => {
+    for (const c of res.headers.getSetCookie()) {
+      const [pair] = c.split(';');
+      const i = pair.indexOf('=');
+      const v = pair.slice(i + 1);
+      if (v) jar[pair.slice(0, i)] = v;
+      else delete jar[pair.slice(0, i)];
+    }
+    return res;
+  };
+  const b = {
+    jar,
+    get: async (url) => absorb(await fetch(base + url, { headers: headers(), redirect: 'manual' })),
+    post: async (url, fields = {}, { csrf = true } = {}) => {
+      if (!jar.csrf) await b.get('/');
+      const body = new URLSearchParams({ ...(csrf ? { _csrf: jar.csrf } : {}), ...fields });
+      return absorb(await fetch(base + url, { method: 'POST', headers: headers(), body, redirect: 'manual' }));
+    },
+    upload: async (url, name, content, { csrf = true } = {}) => {
+      const fd = new FormData();
+      if (csrf) fd.set('_csrf', jar.csrf);
+      fd.set('file', new Blob([content]), name);
+      return absorb(await fetch(base + url, { method: 'POST', headers: headers(), body: fd, redirect: 'manual' }));
+    },
+  };
+  return b;
+}
+
+const account = (email) => ({ name: 'Ana Cliente', email, password: 'una-clave-larga', phone: '8095550100', country: 'RD', consent: 'on' });
+const intake = (email) => ({ ...account(email), service: 'srl', description: 'Quiero constituir una SRL con dos socios en Santo Domingo.' });
+
+test('public pages render in Spanish and English', async () => {
+  const b = browser();
+  for (const url of ['/', '/servicios', '/empezar', '/ingresar', '/registro', '/privacidad', '/terminos']) {
+    const res = await b.get(url);
+    assert.equal(res.status, 200, url);
+  }
+  assert.match(await (await b.get('/')).text(), /Empezar mi caso/);
+  await b.get('/lang/en');
+  assert.match(await (await b.get('/')).text(), /Start my case/);
+  assert.equal((await b.get('/no-existe')).status, 404);
+});
+
+test('language switch never redirects off-site', async () => {
+  const res = await browser().get('/lang/en?next=//evil.example');
+  assert.equal(res.headers.get('location'), '/');
+});
+
+test('POST without CSRF token is rejected', async () => {
+  const b = browser();
+  await b.get('/');
+  const res = await b.post('/empezar', intake('nocsrf@test.local'), { csrf: false });
+  assert.equal(res.status, 403);
+  assert.equal(get('SELECT 1 AS x FROM users WHERE email = ?', 'nocsrf@test.local'), undefined);
+});
+
+test('portal and admin require sign-in', async () => {
+  const b = browser();
+  assert.match((await b.get('/portal')).headers.get('location'), /^\/ingresar/);
+  assert.match((await b.get('/admin')).headers.get('location'), /^\/ingresar/);
+});
+
+test('full case lifecycle: intake, quote, acceptance, payment, documents, isolation', async () => {
+  const ana = browser();
+  let res = await ana.post('/empezar', intake('ana@test.local'));
+  assert.equal(res.status, 302);
+  const caseUrl = res.headers.get('location');
+  assert.match(caseUrl, /^\/portal\/casos\/\d+$/);
+  const caseId = caseUrl.split('/').pop();
+  let html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /BD-\d{4}-\d{4}/);
+  assert.match(html, /Constitución de SRL/);
+
+  // Validation: weak password and duplicate email are refused
+  res = await browser().post('/empezar', { ...intake('weak@test.local'), password: 'short' });
+  assert.equal(res.status, 400);
+  res = await browser().post('/empezar', intake('ana@test.local'));
+  assert.equal(res.status, 400);
+
+  // Message + document from the client
+  await ana.post(`${caseUrl}/mensajes`, { body: '<script>alert(1)</script> Hola' });
+  res = await ana.upload(`${caseUrl}/documentos`, 'cédula.pdf', '%PDF-1.4 test');
+  assert.equal(res.status, 302);
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; Hola/);
+  assert.match(html, /cédula\.pdf/);
+  const docUrl = html.match(/\/portal\/archivos\/\d+/)[0];
+
+  // Uploads: bad type and missing CSRF are refused
+  await ana.upload(`${caseUrl}/documentos`, 'virus.exe', 'MZ');
+  assert.equal(get('SELECT COUNT(*) AS n FROM documents').n, 1);
+  res = await ana.upload(`${caseUrl}/documentos`, 'x.pdf', 'x', { csrf: false });
+  assert.equal(res.status, 403);
+  assert.equal(get('SELECT COUNT(*) AS n FROM documents').n, 1);
+
+  // Another client cannot see Ana's case, file, or the admin area
+  const eve = browser();
+  await eve.post('/registro', account('eve@test.local'));
+  assert.equal((await eve.get(caseUrl)).status, 404);
+  assert.equal((await eve.get(docUrl)).status, 404);
+  assert.equal((await eve.post(`${caseUrl}/mensajes`, { body: 'hi' })).status, 404);
+  assert.equal((await eve.get('/admin')).status, 404);
+  assert.equal((await eve.post(`/admin/casos/${caseId}/estado`, { status: 'closed' })).status, 404);
+
+  // Lawyer signs in, reviews, quotes
+  const law = browser();
+  res = await law.post('/ingresar', { email: 'lawyer@test.local', password: 'wrong-password' });
+  assert.equal(res.status, 401);
+  res = await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.equal(res.headers.get('location'), '/admin');
+  html = await (await law.get('/admin')).text();
+  assert.match(html, /Ana Cliente/);
+  assert.equal((await law.get(docUrl)).status, 200);
+  await law.post(`/admin/casos/${caseId}/estado`, { status: 'reviewing', note: 'Revisando sus documentos.' });
+  await law.post(`/admin/casos/${caseId}/cotizacion`, { amount: '35,000', currency: 'DOP', note: 'Tasas aparte.' });
+  await law.post(`/admin/casos/${caseId}/notas`, { notes: 'NOTA-SECRETA-INTERNA' });
+
+  // Client sees the quote (never the internal notes), accepts, reports payment
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /RD\$35,000/);
+  assert.match(html, /Revisando sus documentos\./);
+  assert.doesNotMatch(html, /NOTA-SECRETA-INTERNA/);
+  assert.doesNotMatch(html, /Instrucciones de pago/);
+  await ana.post(`${caseUrl}/aceptar`);
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /Instrucciones de pago/);
+  await ana.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
+  assert.equal(get('SELECT payment_status AS p FROM cases WHERE id = ?', caseId).p, 'reported');
+
+  // Lawyer confirms payment; case moves to in progress
+  await law.post(`/admin/casos/${caseId}/pago`);
+  const row = get('SELECT status, payment_status FROM cases WHERE id = ?', caseId);
+  assert.deepEqual({ ...row }, { status: 'in_progress', payment_status: 'paid' });
+
+  // Sign out ends the session
+  await ana.post('/salir');
+  assert.equal((await ana.get(caseUrl)).status, 302);
+});
+
+test('consultation booking: valid slots only, no double booking', async () => {
+  const a = browser();
+  const b = browser();
+  await a.post('/registro', account('a@test.local'));
+  await b.post('/registro', account('b@test.local'));
+  const slot = listSlots()[0].slots[0];
+
+  let res = await a.post('/portal/consulta', { slot: '2020-01-01T13:00:00.000Z', mode: 'video', topic: 'Consulta general' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 0);
+
+  res = await a.post('/portal/consulta', { slot, mode: 'whatsapp', topic: 'Consulta sobre herencia' });
+  assert.equal(res.headers.get('location'), '/portal');
+  await b.post('/portal/consulta', { slot, mode: 'video', topic: 'Otra consulta' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 1);
+  assert.ok(!listSlots().some((d) => d.slots.includes(slot)));
+
+  // Cancelling frees the slot again
+  const id = get('SELECT id FROM consultations').id;
+  await b.post(`/portal/consultas/${id}/cancelar`); // not the owner: no effect
+  assert.equal(get('SELECT status AS s FROM consultations WHERE id = ?', id).s, 'requested');
+  await a.post(`/portal/consultas/${id}/cancelar`);
+  assert.ok(listSlots().some((d) => d.slots.includes(slot)));
+});

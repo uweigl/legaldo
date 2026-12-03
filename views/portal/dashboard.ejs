@@ -1,0 +1,60 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <div class="head-row">
+    <div>
+      <p class="eyebrow"><%= tr('Mi portal', 'My portal') %></p>
+      <h1><%= tr('Hola', 'Hello') %>, <%= user.name.split(' ')[0] %></h1>
+    </div>
+    <p class="actions">
+      <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case') %></a>
+      <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+    </p>
+  </div>
+
+  <h2><%= tr('Mis casos', 'My cases') %></h2>
+  <% if (!myCases.length) { %>
+    <div class="panel empty-state">
+      <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
+      <p><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
+    </div>
+  <% } else { %>
+    <ul class="case-list">
+      <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
+        <li>
+          <a class="case-row" href="/portal/casos/<%= c.id %>">
+            <span class="case-ref"><%= c.ref %></span>
+            <span class="case-name"><%= s ? L(s.name) : c.service_id %>
+              <% if (c.unread_client) { %><span class="badge badge-new"><%= tr('Novedades', 'New activity') %></span><% } %>
+            </span>
+            <span class="badge badge-<%= c.status %>"><%= statusLabel(c.status) %></span>
+            <span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(c.updated_at) %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
+  <% if (!consultations.length) { %>
+    <p class="empty"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %></p>
+  <% } else { %>
+    <ul class="consult-list">
+      <% consultations.forEach((k) => { %>
+        <li class="panel">
+          <div>
+            <p class="consult-when"><time datetime="<%= k.starts_at %>" data-local><%= fmtDateTime(k.starts_at) %></time> <span class="hint">(<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</span></p>
+            <p><%= modeLabel(k.mode) %> · <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
+            <% if (k.status === 'confirmed' && k.meeting_link) { %>
+              <p><a href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p>
+            <% } %>
+          </div>
+          <form method="post" action="/portal/consultas/<%= k.id %>/cancelar">
+            <%- csrfField %>
+            <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation') %></button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

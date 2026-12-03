@@ -1,0 +1,67 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
+  <h1><%= tr('Agendar consulta', 'Book a consultation') %></h1>
+  <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada o teléfono.', 'minutes with a lawyer, by video call or phone.') %>
+    <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %>.</p>
+
+  <% if (!days.length) { %>
+    <p class="flash flash-warn"><%= tr('No hay horarios disponibles en las próximas semanas. Escríbanos por WhatsApp.', 'There are no times available in the coming weeks. Message us on WhatsApp.') %></p>
+  <% } else { %>
+  <form method="post" action="/portal/consulta" class="form">
+    <%- csrfField %>
+    <fieldset>
+      <legend><%= tr('1. Día y hora', '1. Day and time') %></legend>
+      <p class="hint"><%= tr('Horarios en hora de Santo Domingo (UTC−4).', 'Times shown in Santo Domingo time (UTC−4).') %> <span id="tz-note" hidden><%= tr('Entre paréntesis, la hora en su ubicación.', 'In parentheses, the time where you are.') %></span></p>
+      <div class="day-tabs" id="day-tabs" hidden>
+        <% days.forEach((d, i) => { %>
+          <button type="button" class="day-tab" data-day="<%= d.date %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>"><%= fmtDay(d.date) %></button>
+        <% }) %>
+      </div>
+      <% days.forEach((d) => { %>
+        <div class="day" data-day="<%= d.date %>">
+          <h3><%= fmtDay(d.date) %></h3>
+          <div class="slot-grid">
+            <% d.slots.forEach((s) => { %>
+              <label class="slot">
+                <input type="radio" name="slot" value="<%= s %>" required>
+                <span><%= fmtTime(s) %> <small class="slot-local" data-iso="<%= s %>"></small></span>
+              </label>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </fieldset>
+
+    <fieldset>
+      <legend><%= tr('2. Detalles', '2. Details') %></legend>
+      <div class="field">
+        <span class="label" id="mode-label"><%= tr('¿Cómo prefiere la consulta?', 'How would you like to meet?') %></span>
+        <div class="radio-row" role="radiogroup" aria-labelledby="mode-label">
+          <% Object.keys(MODES).forEach((m, i) => { %>
+            <label class="check"><input type="radio" name="mode" value="<%= m %>" <%= i === 0 ? 'checked' : '' %>> <span><%= modeLabel(m) %></span></label>
+          <% }) %>
+        </div>
+      </div>
+      <% if (myCases.length) { %>
+      <div class="field">
+        <label for="case_id"><%= tr('¿Es sobre un caso existente?', 'Is it about an existing case?') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+        <select id="case_id" name="case_id">
+          <option value=""><%= tr('No, es un tema nuevo', 'No, it is a new topic') %></option>
+          <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
+            <option value="<%= c.id %>"><%= c.ref %> · <%= s ? L(s.name) : '' %></option>
+          <% }) %>
+        </select>
+      </div>
+      <% } %>
+      <div class="field">
+        <label for="topic"><%= tr('¿De qué quiere hablar?', 'What would you like to discuss?') %></label>
+        <textarea id="topic" name="topic" rows="3" required minlength="5" maxlength="1000"></textarea>
+      </div>
+    </fieldset>
+    <p class="hint"><%= tr('Le confirmaremos la consulta y el enlace de la reunión en su portal.', 'We will confirm the consultation and the meeting link in your portal.') %></p>
+    <div><button class="btn btn-large" type="submit"><%= tr('Solicitar consulta', 'Request consultation') %></button></div>
+  </form>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

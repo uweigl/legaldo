@@ -1,0 +1,33 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">§</span><%= firm.name %></p>
+      <p><%= firm.lawyer.name %><br><%= firm.lawyer.bar %></p>
+      <p><%= firm.address %></p>
+    </div>
+    <div>
+      <h2><%= tr('Contacto', 'Contact') %></h2>
+      <p>
+        <a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br>
+        <a href="mailto:<%= firm.email %>"><%= firm.email %></a>
+      </p>
+      <p><%= tr('Lunes a viernes, 9:00 a. m. a 5:00 p. m. (hora de Santo Domingo)', 'Monday to Friday, 9:00 am – 5:00 pm (Santo Domingo time)') %></p>
+    </div>
+    <div>
+      <h2><%= tr('La firma', 'The firm') %></h2>
+      <p>
+        <a href="/servicios"><%= tr('Servicios y precios', 'Services & pricing') %></a><br>
+        <a href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a><br>
+        <a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a><br>
+        <a href="/terminos"><%= tr('Términos de servicio', 'Terms of service') %></a>
+      </p>
+    </div>
+  </div>
+  <div class="wrap fineprint">
+    <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando usted acepta una cotización de la firma.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when you accept a quote from the firm.') %></p>
+    <p>© <%= year %> <%= firm.name %></p>
+  </div>
+</footer>
+</body>
+</html>

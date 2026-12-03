@@ -1,0 +1,90 @@
+const path = require('node:path');
+const express = require('express');
+const firm = require('./config/firm');
+const sec = require('./src/security');
+const { helpers } = require('./src/format');
+const { get, run, now } = require('./src/db');
+
+const app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.disable('x-powered-by');
+if (sec.PROD) app.set('trust proxy', 1);
+
+app.use(sec.securityHeaders);
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: sec.PROD ? '1d' : 0 }));
+app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+
+// Per-request context: cookies, language, user, CSRF token, flash, helpers.
+app.use((req, res, next) => {
+  req.cookies = sec.parseCookies(req.headers.cookie);
+  req.user = sec.loadUser(req);
+
+  let lang = req.cookies.lang;
+  if (lang !== 'es' && lang !== 'en') lang = /^en/i.test(req.headers['accept-language'] || '') ? 'en' : 'es';
+  req.lang = lang;
+
+  res.flash = (type, es, en) => res.cookie('flash', JSON.stringify({ type, es, en }), sec.cookieOpts());
+  let flash = null;
+  if (req.cookies.flash) {
+    try {
+      flash = JSON.parse(req.cookies.flash);
+    } catch {
+      /* ignore */
+    }
+    res.clearCookie('flash', sec.cookieOpts());
+  }
+
+  const csrf = sec.ensureCsrf(req, res);
+  Object.assign(res.locals, helpers(lang), {
+    lang,
+    firm,
+    user: req.user,
+    flash,
+    path: req.path,
+    csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
+    year: new Date().getFullYear(),
+  });
+  // Pages with personal data must never be cached by shared caches.
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
+app.use(sec.csrfProtect);
+
+app.use('/', require('./src/routes/public'));
+app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
+app.use('/admin', sec.requireAdmin, require('./src/routes/admin'));
+
+app.use((req, res) => res.status(404).render('error', { title: '404', code: 404 }));
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (!res.locals.tr) Object.assign(res.locals, helpers('es'), { lang: 'es', firm, user: null, flash: null, path: req.path, csrfField: '', year: new Date().getFullYear() });
+  res.status(500).render('error', { title: '500', code: 500 });
+});
+
+// First-run bootstrap: create the lawyer's admin account from the environment.
+function bootstrapAdmin() {
+  const { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME } = process.env;
+  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) return;
+  if (get(`SELECT 1 AS x FROM users WHERE role = 'admin'`)) return;
+  if (ADMIN_PASSWORD.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters');
+  run(
+    `INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?,?,?,'admin',?)`,
+    ADMIN_EMAIL,
+    sec.hashPassword(ADMIN_PASSWORD),
+    ADMIN_NAME || firm.lawyer.name,
+    now()
+  );
+  console.log(`Admin account created for ${ADMIN_EMAIL}`);
+}
+
+if (require.main === module) {
+  bootstrapAdmin();
+  run('DELETE FROM sessions WHERE expires_at < ?', now());
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`${firm.name} running on http://localhost:${port}`));
+}
+
+module.exports = { app, bootstrapAdmin };

@@ -1,0 +1,11 @@
+<section class="panel">
+  <h2><%= tr('Historial', 'History') %></h2>
+  <ol class="timeline">
+    <% c.events.forEach((e) => { %>
+      <li>
+        <p class="tl-head"><strong><%= eventLabel(e) %></strong> <span><%= fmtDateTime(e.created_at) %></span></p>
+        <% if (e.body) { %><p class="tl-body"><%= e.body %></p><% } %>
+      </li>
+    <% }) %>
+  </ol>
+</section>

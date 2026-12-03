@@ -1,0 +1,44 @@
+<%- include('partials/top') %>
+<section class="wrap section page-head">
+  <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing') %></p>
+  <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire') %></h1>
+  <p class="lead"><%= tr('Honorarios desde el monto indicado. Los impuestos y tasas del Estado se detallan aparte en su cotización.', 'Professional fees start at the amount shown. Government taxes and fees are itemized separately in your quote.') %></p>
+</section>
+
+<% services.areas.forEach((a) => { %>
+<section class="wrap section-tight" id="<%= a.id %>">
+  <h2><%= L(a.name) %></h2>
+  <p class="area-blurb"><%= L(a.blurb) %></p>
+  <div class="service-list">
+    <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
+      <article class="service" id="<%= s.id %>">
+        <div class="service-main">
+          <h3><%= L(s.name) %></h3>
+          <p><%= L(s.summary) %></p>
+          <details>
+            <summary><%= tr('Qué necesitamos de usted', 'What we need from you') %></summary>
+            <ul>
+              <% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
+            </ul>
+          </details>
+        </div>
+        <div class="service-side">
+          <p class="price"><% if (s.price) { %><small><%= tr('Desde', 'From') %></small><% } %><%= price(s.price) %></p>
+          <p class="time"><%= L(s.time) %></p>
+          <a class="btn btn-small" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %></a>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% }) %>
+
+<section class="wrap section narrow center">
+  <h2><%= tr('¿No ve lo que necesita?', 'Don’t see what you need?') %></h2>
+  <p><%= tr('Cuéntenos su situación. Si podemos ayudarle se lo decimos, y si no, también.', 'Tell us your situation. If we can help, we will say so, and if we cannot, we will say that too.') %></p>
+  <p class="actions center">
+    <a class="btn" href="/empezar?servicio=otro"><%= tr('Describir mi caso', 'Describe my case') %></a>
+    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+  </p>
+</section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,154 @@
+const express = require('express');
+const services = require('../../config/services');
+const sec = require('../security');
+const { get, run, now } = require('../db');
+const cases = require('../cases');
+
+const r = express.Router();
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MIN_PASSWORD = 10;
+
+const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
+const ip = (req) => req.ip || 'unknown';
+
+function readAccount(body) {
+  const v = {
+    name: clean(body.name, 120),
+    email: clean(body.email, 200).toLowerCase(),
+    phone: clean(body.phone, 40),
+    country: clean(body.country, 80),
+  };
+  const password = String(body.password || '');
+  const errors = [];
+  if (v.name.length < 3) errors.push({ es: 'Escriba su nombre completo.', en: 'Enter your full name.' });
+  if (!EMAIL_RE.test(v.email)) errors.push({ es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.' });
+  if (password.length < MIN_PASSWORD)
+    errors.push({
+      es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`,
+      en: `The password must be at least ${MIN_PASSWORD} characters.`,
+    });
+  if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
+    errors.push({
+      es: 'Ya existe una cuenta con ese correo. Ingrese a su portal para continuar.',
+      en: 'An account with that email already exists. Sign in to your portal to continue.',
+    });
+  return { v, password, errors };
+}
+
+function insertUser(v, password, lang) {
+  const { id } = run(
+    'INSERT INTO users (email, password_hash, name, phone, country, lang, created_at) VALUES (?,?,?,?,?,?,?)',
+    v.email,
+    sec.hashPassword(password),
+    v.name,
+    v.phone,
+    v.country,
+    lang,
+    now()
+  );
+  return { id, ...v, role: 'client' };
+}
+
+// ---------- public pages ----------
+r.get('/', (req, res) => res.render('home', { title: null, services }));
+r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing'), services }));
+r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy'), doc: 'privacy' }));
+r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service'), doc: 'terms' }));
+
+r.get('/lang/:code', (req, res) => {
+  if (['es', 'en'].includes(req.params.code)) res.cookie('lang', req.params.code, sec.cookieOpts({ maxAge: 365 * 864e5 }));
+  res.redirect(sec.safeNext(req.query.next));
+});
+
+// ---------- sign in / register ----------
+r.get('/ingresar', (req, res) => {
+  if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
+  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next: clean(req.query.next, 300), email: '', errors: [] });
+});
+
+r.post('/ingresar', (req, res) => {
+  const email = clean(req.body.email).toLowerCase();
+  const next = clean(req.body.next, 300);
+  const fail = (status, es, en) =>
+    res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next, email, errors: [{ es, en }] });
+
+  if (sec.rateLimited('login:' + ip(req), 10, 15 * 60e3))
+    return fail(429, 'Demasiados intentos. Espere 15 minutos e intente de nuevo.', 'Too many attempts. Wait 15 minutes and try again.');
+
+  const u = get('SELECT * FROM users WHERE email = ?', email);
+  if (!u || !sec.verifyPassword(String(req.body.password || ''), u.password_hash))
+    return fail(401, 'Correo o contraseña incorrectos.', 'Incorrect email or password.');
+
+  sec.destroySession(req, res);
+  sec.createSession(res, u.id);
+  res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
+});
+
+r.get('/registro', (req, res) => {
+  if (req.user) return res.redirect('/portal');
+  res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next: clean(req.query.next, 300), form: {}, errors: [] });
+});
+
+r.post('/registro', (req, res) => {
+  const next = clean(req.body.next, 300);
+  const { v, password, errors } = readAccount(req.body);
+  if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
+    errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
+  if (req.body.consent !== 'on')
+    errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+  if (errors.length)
+    return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next, form: v, errors });
+  const u = insertUser(v, password, req.lang);
+  sec.createSession(res, u.id);
+  res.redirect(sec.safeNext(next, '/portal'));
+});
+
+r.post('/salir', (req, res) => {
+  sec.destroySession(req, res);
+  res.redirect('/');
+});
+
+// ---------- case intake (creates the account too when needed) ----------
+const intakeView = (req, res, status, form, errors) =>
+  res.status(status).render('intake', { title: res.locals.tr('Empezar mi caso', 'Start my case'), services, form, errors });
+
+r.get('/empezar', (req, res) => {
+  const service = services.byId[req.query.servicio] ? req.query.servicio : '';
+  intakeView(req, res, 200, { service }, []);
+});
+
+r.post('/empezar', (req, res) => {
+  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000) };
+  let errors = [];
+  let account = null;
+
+  if (!services.byId[form.service]) errors.push({ es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
+  if (form.description.length < 20)
+    errors.push({ es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
+  if (req.body.consent !== 'on')
+    errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+
+  if (!req.user) {
+    account = readAccount(req.body);
+    Object.assign(form, account.v);
+    errors = errors.concat(account.errors);
+    if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
+      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
+  }
+  if (errors.length) return intakeView(req, res, 400, form, errors);
+
+  let user = req.user;
+  if (!user) {
+    user = insertUser(account.v, account.password, req.lang);
+    sec.createSession(res, user.id);
+  }
+  const id = cases.createCase(user, form.service, form.description);
+  res.flash(
+    'ok',
+    'Recibimos su caso. Un abogado lo revisará y le responderá aquí mismo en un día laborable.',
+    'We received your case. A lawyer will review it and reply right here within one business day.'
+  );
+  res.redirect(`/portal/casos/${id}`);
+});
+
+module.exports = r;

@@ -1,0 +1,84 @@
+<%- include('../partials/top') %>
+<% const base = '/portal/casos/' + c.id; const step = stepIndex(c.status); %>
+<section class="wrap section">
+  <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
+  <div class="head-row">
+    <div>
+      <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %></p>
+      <h1><%= service ? L(service.name) : c.service_id %></h1>
+    </div>
+    <span class="badge badge-large badge-<%= c.status %>"><%= statusLabel(c.status) %></span>
+  </div>
+
+  <% if (c.status !== 'closed') { %>
+  <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress') %>">
+    <% STEPS.forEach((s, i) => { %>
+      <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><span><%= L(STATUSES[s]) %></span></li>
+    <% }) %>
+  </ol>
+  <% } %>
+  <% if (c.status === 'waiting_client') { %>
+    <p class="flash flash-warn"><%= tr('Necesitamos algo de usted para continuar. Revise los mensajes y el historial.', 'We need something from you to continue. Check the messages and history.') %></p>
+  <% } %>
+
+  <div class="two-col">
+    <div class="col-main">
+      <% if (c.quote_amount) { %>
+      <section class="panel panel-accent" id="honorarios">
+        <h2><%= tr('Honorarios', 'Fees') %></h2>
+        <p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p>
+        <% if (c.quote_note) { %><p class="pre"><%= c.quote_note %></p><% } %>
+
+        <% if (c.payment_status === 'paid') { %>
+          <p class="badge badge-completed"><%= tr('Pago confirmado', 'Payment confirmed') %></p>
+        <% } else if (!c.quote_accepted_at) { %>
+          <form method="post" action="<%= base %>/aceptar">
+            <%- csrfField %>
+            <p class="hint"><%= tr('Al aceptar, usted contrata a la firma para este asunto conforme a los términos de servicio.', 'By accepting, you engage the firm for this matter under the terms of service.') %></p>
+            <button class="btn" type="submit"><%= tr('Aceptar cotización', 'Accept quote') %></button>
+          </form>
+        <% } else { %>
+          <h3><%= tr('Instrucciones de pago', 'Payment instructions') %></h3>
+          <dl class="kv">
+            <dt><%= tr('Banco', 'Bank') %></dt><dd><%= firm.bank.bank %></dd>
+            <dt><%= tr('Titular', 'Account holder') %></dt><dd><%= firm.bank.accountName %></dd>
+            <dt><%= tr('Cuenta', 'Account') %></dt><dd><%= firm.bank.accountNumber %> (<%= L(firm.bank.accountType) %>)</dd>
+            <dt><%= tr('Concepto', 'Reference') %></dt><dd><%= c.ref %></dd>
+          </dl>
+          <% if (c.payment_status === 'reported') { %>
+            <p class="badge badge-reviewing"><%= tr('Comprobante recibido, en verificación', 'Proof received, being verified') %></p>
+          <% } %>
+          <form method="post" action="<%= base %>/pago" enctype="multipart/form-data" class="stack">
+            <%- csrfField %>
+            <label for="pay-file"><%= c.payment_status === 'reported' ? tr('Enviar otro comprobante', 'Send another proof of payment') : tr('Subir comprobante de pago', 'Upload proof of payment') %></label>
+            <input id="pay-file" type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic">
+            <div><button class="btn" type="submit"><%= tr('Enviar comprobante', 'Send proof') %></button></div>
+          </form>
+        <% } %>
+      </section>
+      <% } %>
+
+      <%- include('../partials/thread', { base }) %>
+      <%- include('../partials/docs', { base }) %>
+    </div>
+
+    <aside class="col-side">
+      <% if (service && service.docs.length) { %>
+      <section class="panel">
+        <h2><%= tr('Qué necesitamos de usted', 'What we need from you') %></h2>
+        <ul>
+          <% service.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
+        </ul>
+        <p class="hint"><%= tr('Súbalos en la sección Documentos. Una foto clara desde el celular es suficiente para empezar.', 'Upload them in the Documents section. A clear phone photo is enough to get started.') %></p>
+      </section>
+      <% } %>
+      <section class="panel">
+        <h2><%= tr('Lo que nos contó', 'What you told us') %></h2>
+        <p class="pre"><%= c.description %></p>
+      </section>
+      <%- include('../partials/timeline') %>
+      <p><a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta sobre este caso', 'Book a consultation about this case') %></a></p>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <p class="eyebrow"><%= tr('Panel del abogado', 'Lawyer dashboard') %></p>
+  <h1><%= tr('Resumen de la firma', 'Firm overview') %></h1>
+
+  <ul class="stats">
+    <li><a href="/admin/casos?estado=received"><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
+    <li><a href="/admin/casos?estado=quoted"><strong><%= counts.quoted || 0 %></strong><%= tr('Cotizados', 'Quoted') %></a></li>
+    <li><a href="/admin/casos?estado=in_progress"><strong><%= (counts.in_progress || 0) + (counts.waiting_client || 0) %></strong><%= tr('En proceso', 'In progress') %></a></li>
+    <li><a href="/admin/casos?estado=completed"><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
+    <li><a href="/admin/clientes"><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>
+  </ul>
+
+  <div class="two-col">
+    <div class="col-main">
+      <h2><%= tr('Requieren su atención', 'Needs your attention') %></h2>
+      <% if (!attention.length) { %>
+        <p class="empty"><%= tr('Todo al día. No hay casos pendientes de respuesta.', 'All caught up. No cases are waiting on a reply.') %></p>
+      <% } else { %>
+        <ul class="case-list">
+          <% attention.forEach((c) => { const s = services.byId[c.service_id]; %>
+            <li>
+              <a class="case-row" href="/admin/casos/<%= c.id %>">
+                <span class="case-ref"><%= c.ref %></span>
+                <span class="case-name"><%= c.client_name %> · <%= s ? L(s.name) : c.service_id %>
+                  <% if (c.payment_status === 'reported') { %><span class="badge badge-new"><%= tr('Pago por verificar', 'Payment to verify') %></span><% } %>
+                  <% if (c.unread_admin) { %><span class="badge badge-new"><%= tr('Sin leer', 'Unread') %></span><% } %>
+                </span>
+                <span class="badge badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
+                <span class="case-date"><%= fmtDate(c.updated_at) %></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+    <aside class="col-side">
+      <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
+      <% if (!consultations.length) { %>
+        <p class="empty"><%= tr('No hay consultas agendadas.', 'No consultations booked.') %></p>
+      <% } else { %>
+        <ul class="plain agenda">
+          <% consultations.forEach((k) => { %>
+            <li class="panel">
+              <strong><%= fmtDateTime(k.starts_at) %></strong><br>
+              <%= k.client_name %> · <%= modeLabel(k.mode) %><br>
+              <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span>
+            </li>
+          <% }) %>
+        </ul>
+        <p><a href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
+      <% } %>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

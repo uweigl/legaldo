@@ -1,0 +1,104 @@
+<%- include('../partials/top') %>
+<% const base = '/admin/casos/' + c.id; %>
+<section class="wrap section">
+  <p><a href="/admin/casos">← <%= tr('Casos', 'Cases') %></a></p>
+  <div class="head-row">
+    <div>
+      <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %> · <%= tr('abierto el', 'opened') %> <%= fmtDate(c.created_at) %></p>
+      <h1><%= service ? L(service.name) : c.service_id %></h1>
+    </div>
+    <span class="badge badge-large badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
+  </div>
+
+  <div class="two-col">
+    <div class="col-main">
+      <section class="panel">
+        <h2><%= tr('Descripción del cliente', 'Client’s description') %></h2>
+        <p class="pre"><%= c.description %></p>
+      </section>
+
+      <section class="panel">
+        <h2><%= tr('Estado y actualización', 'Status and update') %></h2>
+        <form method="post" action="<%= base %>/estado" class="stack">
+          <%- csrfField %>
+          <label for="status"><%= tr('Estado', 'Status') %></label>
+          <select id="status" name="status">
+            <% Object.keys(STATUSES).forEach((s) => { %>
+              <option value="<%= s %>" <%= c.status === s ? 'selected' : '' %>><%= s === 'waiting_client' ? tr('Esperando al cliente', 'Waiting on client') : L(STATUSES[s]) %></option>
+            <% }) %>
+          </select>
+          <label for="note"><%= tr('Nota para el cliente', 'Note for the client') %> <span class="optional"><%= tr('(opcional, visible en su historial)', '(optional, visible in their history)') %></span></label>
+          <textarea id="note" name="note" rows="2" maxlength="2000"></textarea>
+          <div><button class="btn" type="submit"><%= tr('Guardar actualización', 'Save update') %></button></div>
+        </form>
+      </section>
+
+      <section class="panel panel-accent" id="honorarios">
+        <h2><%= tr('Honorarios', 'Fees') %></h2>
+        <% if (c.quote_amount) { %>
+          <p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p>
+          <p>
+            <% if (c.payment_status === 'paid') { %><span class="badge badge-completed"><%= tr('Pagado', 'Paid') %></span>
+            <% } else if (c.payment_status === 'reported') { %><span class="badge badge-new"><%= tr('Cliente reportó el pago: verifique el comprobante en Documentos', 'Client reported payment: check the proof under Documents') %></span>
+            <% } else if (c.quote_accepted_at) { %><span class="badge badge-quoted"><%= tr('Aceptada el', 'Accepted on') %> <%= fmtDate(c.quote_accepted_at) %>, <%= tr('pendiente de pago', 'awaiting payment') %></span>
+            <% } else { %><span class="badge badge-quoted"><%= tr('Pendiente de aceptación', 'Awaiting acceptance') %></span><% } %>
+          </p>
+          <% if (c.payment_status !== 'paid') { %>
+            <form method="post" action="<%= base %>/pago">
+              <%- csrfField %>
+              <button class="btn" type="submit"><%= tr('Confirmar pago recibido', 'Confirm payment received') %></button>
+            </form>
+          <% } %>
+        <% } %>
+        <% if (c.payment_status !== 'paid') { %>
+        <form method="post" action="<%= base %>/cotizacion" class="stack">
+          <%- csrfField %>
+          <h3><%= c.quote_amount ? tr('Reemplazar cotización', 'Replace quote') : tr('Enviar cotización', 'Send quote') %></h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="amount"><%= tr('Monto', 'Amount') %></label>
+              <input id="amount" name="amount" inputmode="numeric" required value="<%= c.quote_amount || (service && service.price ? service.price.dop : '') %>">
+            </div>
+            <div class="field">
+              <label for="currency"><%= tr('Moneda', 'Currency') %></label>
+              <select id="currency" name="currency">
+                <option value="DOP" <%= c.quote_currency !== 'USD' ? 'selected' : '' %>>RD$ (DOP)</option>
+                <option value="USD" <%= c.quote_currency === 'USD' ? 'selected' : '' %>>US$ (USD)</option>
+              </select>
+            </div>
+          </div>
+          <label for="qnote"><%= tr('Alcance, impuestos y tasas aparte, plazos', 'Scope, separate taxes and fees, timing') %></label>
+          <textarea id="qnote" name="note" rows="4" maxlength="2000"><%= c.quote_note || '' %></textarea>
+          <div><button class="btn btn-ghost" type="submit"><%= tr('Enviar al cliente', 'Send to client') %></button></div>
+        </form>
+        <% } %>
+      </section>
+
+      <%- include('../partials/thread', { base }) %>
+      <%- include('../partials/docs', { base }) %>
+    </div>
+
+    <aside class="col-side">
+      <section class="panel">
+        <h2><%= tr('Cliente', 'Client') %></h2>
+        <dl class="kv">
+          <dt><%= tr('Nombre', 'Name') %></dt><dd><%= c.client_name %></dd>
+          <dt><%= tr('Correo', 'Email') %></dt><dd><a href="mailto:<%= c.client_email %>"><%= c.client_email %></a></dd>
+          <dt><%= tr('Teléfono', 'Phone') %></dt><dd><%= c.client_phone || '—' %></dd>
+          <dt><%= tr('País', 'Country') %></dt><dd><%= c.client_country || '—' %></dd>
+        </dl>
+      </section>
+      <section class="panel" id="notas">
+        <h2><%= tr('Notas internas', 'Internal notes') %></h2>
+        <form method="post" action="<%= base %>/notas" class="stack">
+          <%- csrfField %>
+          <label for="notes" class="hint"><%= tr('Solo las ve la firma. El cliente nunca las ve.', 'Visible to the firm only. The client never sees them.') %></label>
+          <textarea id="notes" name="notes" rows="6"><%= c.internal_notes %></textarea>
+          <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Guardar notas', 'Save notes') %></button></div>
+        </form>
+      </section>
+      <%- include('../partials/timeline') %>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

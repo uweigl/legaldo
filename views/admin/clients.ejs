@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <h1><%= tr('Clientes', 'Clients') %></h1>
+  <% if (!rows.length) { %>
+    <p class="empty"><%= tr('Aún no hay clientes registrados.', 'No clients registered yet.') %></p>
+  <% } else { %>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th><%= tr('Nombre', 'Name') %></th>
+          <th><%= tr('Correo', 'Email') %></th>
+          <th><%= tr('Teléfono', 'Phone') %></th>
+          <th><%= tr('País', 'Country') %></th>
+          <th class="num"><%= tr('Casos', 'Cases') %></th>
+          <th><%= tr('Desde', 'Since') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach((u) => { %>
+          <tr>
+            <td><%= u.name %></td>
+            <td><a href="mailto:<%= u.email %>"><%= u.email %></a></td>
+            <td><%= u.phone || '—' %></td>
+            <td><%= u.country || '—' %></td>
+            <td class="num"><%= u.n_cases %></td>
+            <td><%= fmtDate(u.created_at) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>
