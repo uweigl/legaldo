@@ -15,7 +15,7 @@ const areas = [
   { id: 'inmobiliario', name: b('Inmobiliario', 'Real estate'), blurb: b('Compre, venda o alquile con el título verificado y el contrato correcto.', 'Buy, sell or rent with a verified title and the right contract.') },
   { id: 'familia', name: b('Familia y estado civil', 'Family & civil status'), blurb: b('Divorcios, acuerdos matrimoniales, hijos y actas del estado civil, también desde el exterior.', 'Divorce, marital agreements, children and civil registry records, including from abroad.') },
   { id: 'patrimonio', name: b('Herencias y patrimonio', 'Wills, estates & planning'), blurb: b('Testamentos, poderes, sucesiones y planificación de sus bienes en el país.', 'Wills, powers of attorney, estates and planning for your Dominican assets.') },
-  { id: 'planes', name: b('Planes de abogado', 'Attorney plans'), blurb: b('Un abogado disponible todo el año por una cuota fija, para su negocio o su familia.', 'A lawyer on call all year for a flat fee, for your business or your family.') },
+  { id: 'planes', name: b('Planes y suscripciones', 'Plans & subscriptions'), blurb: b('Un abogado disponible todo el año por una cuota fija, y servicios continuos para quien vive fuera.', 'A lawyer on call all year for a flat fee, and ongoing services for people living abroad.') },
 ];
 
 const D = {
@@ -83,8 +83,8 @@ const list = [
   svc('beneficiario-final', 'operar', ['Declaración de beneficiario final', 'Beneficial ownership filing'],
     ['Identificación y declaración de los beneficiarios finales de su sociedad ante la DGII.', 'Identification and filing of your company’s beneficial owners with the tax office.'],
     p(7500), days(3, 5), [D.rm, b('Estructura de propiedad y cédulas o pasaportes', 'Ownership structure and IDs or passports')]),
-  svc('certificaciones', 'operar', ['Certificaciones de la empresa', 'Company certificates (good standing)'],
-    ['Certificación de Registro Mercantil, de cumplimiento fiscal en DGII, TSS y otras.', 'Mercantile Registry certificate, tax compliance (DGII), social security (TSS) and others.'],
+  svc('certificaciones', 'operar', ['Certificaciones y copias certificadas', 'Certificates of good standing and certified copies'],
+    ['Certificación de Registro Mercantil, de cumplimiento en DGII y TSS, y copias certificadas de sus documentos societarios.', 'Mercantile Registry certificate, DGII and TSS compliance certificates, and certified copies of your company documents.'],
     p(4500), days(2, 5), [D.rm]),
   svc('licencias', 'operar', ['Permisos y licencias de operación', 'Business permits and licenses'],
     ['Identificamos y gestionamos los permisos de su actividad: uso de suelo, registro sanitario, turismo y otros.', 'We identify and obtain the permits your activity needs: land use, health registration, tourism and others.'],
@@ -98,6 +98,22 @@ const list = [
   svc('disolucion', 'operar', ['Disolución y liquidación de sociedad', 'Company dissolution and liquidation'],
     ['Cierre ordenado: asamblea, liquidación, baja en Registro Mercantil y DGII.', 'An orderly closing: meeting, liquidation and deregistration with the registry and tax office.'],
     p(45000), weeks(8, 16), [D.rm, D.bylaws, b('Estado de deudas e impuestos', 'Status of debts and taxes')]),
+
+  svc('transformacion', 'operar', ['Transformación de sociedad', 'Entity conversion'],
+    ['Convierta su EIRL en SRL, su SRL en SAS u otro tipo societario sin disolver la empresa.', 'Convert your EIRL into an SRL, your SRL into an SAS or another company type without dissolving it.'],
+    p(30000), weeks(3, 5), [D.rm, D.bylaws]),
+  svc('regularizacion', 'operar', ['Regularización de empresa inactiva o vencida', 'Company reinstatement'],
+    ['Ponemos al día una sociedad con Registro Mercantil vencido, asambleas atrasadas o RNC inactivo.', 'We bring back into good standing a company with an expired registry certificate, overdue meetings or an inactive tax ID.'],
+    p(20000), b('Según el atraso', 'Depends on the backlog'), [D.rm, b('Último Registro Mercantil y actas disponibles', 'Latest registry certificate and available minutes')]),
+  svc('libros', 'operar', ['Libros societarios, sello y certificados de cuotas', 'Corporate records kit'],
+    ['Registro de socios, libro de actas, certificados de cuotas o acciones y sello de la empresa.', 'Partner register, minute book, quota or share certificates and the company seal.'],
+    p(7500), days(3, 5), [D.rm, D.bylaws]),
+  svc('fiscal', 'operar', ['Asesoría fiscal y defensa ante la DGII', 'Tax advice and representation before the DGII'],
+    ['Planificación fiscal, respuesta a notificaciones, recursos de reconsideración y acuerdos de pago.', 'Tax planning, responses to notices, reconsideration appeals and payment agreements.'],
+    null, b('Según el caso', 'Depends on the case'), [D.rm, b('Notificación o declaración en cuestión', 'The notice or return in question')]),
+  svc('contabilidad', 'operar', ['Contabilidad y declaraciones de impuestos', 'Bookkeeping and tax filings'],
+    ['Contabilidad mensual, ITBIS, anticipos e IR-2, prestado junto a contadores aliados de la firma.', 'Monthly bookkeeping, VAT (ITBIS), advance payments and annual returns, delivered with the firm’s partner accountants.'],
+    null, b('Mensual', 'Monthly'), [D.rm, b('Facturas y estados bancarios', 'Invoices and bank statements')], MONTH),
 
   // ---------- Marcas y PI ----------
   svc('busqueda-marca', 'pi', ['Búsqueda de marca', 'Trademark search'],
@@ -116,8 +132,15 @@ const list = [
     ['Registro de su obra, software, música o contenido ante la Oficina Nacional de Derecho de Autor.', 'Registration of your work, software, music or content with the national copyright office.'],
     p(9000), weeks(3, 6), [D.id, b('Copia de la obra', 'A copy of the work')]),
   svc('patente', 'pi', ['Patente, modelo de utilidad o diseño industrial', 'Patent, utility model or industrial design'],
-    ['Evaluación, redacción y solicitud ante ONAPI para proteger su invención o diseño.', 'Assessment, drafting and filing with ONAPI to protect your invention or design.'],
+    ['Evaluación, redacción, dibujos técnicos y solicitud ante ONAPI para proteger su invención o diseño.', 'Assessment, drafting, technical drawings and filing with ONAPI to protect your invention or design.'],
     null, b('Según el caso', 'Depends on the case'), [b('Descripción técnica y dibujos', 'Technical description and drawings')]),
+
+  svc('busqueda-patente', 'pi', ['Búsqueda de patentes', 'Patent search'],
+    ['Informe de antecedentes para saber si su invención es nueva antes de solicitar la patente.', 'A prior-art report to learn whether your invention is new before you apply.'],
+    null, weeks(1, 3), [b('Descripción de la invención', 'Description of the invention')]),
+  svc('cesion-pi', 'pi', ['Cesión y licencia de propiedad intelectual', 'IP assignment and licensing'],
+    ['Cesiones y licencias de marcas, obras, software o patentes, y autorizaciones de uso de imagen.', 'Assignments and licenses for trademarks, works, software or patents, and image release forms.'],
+    p(9000), days(2, 5), [D.parties, b('Qué se cede o licencia', 'What is being assigned or licensed')]),
 
   // ---------- Contratos y cobros ----------
   svc('contrato', 'contratos', ['Redacción o revisión de contrato', 'Contract drafting or review'],
@@ -142,6 +165,25 @@ const list = [
     ['Requerimiento formal firmado por abogado y, si hace falta, intimación por acto de alguacil.', 'A formal demand signed by a lawyer and, if needed, notice served by a court bailiff.'],
     p(5000), days(1, 3), [b('Facturas, contrato o prueba de la deuda', 'Invoices, contract or proof of the debt'), b('Datos del deudor', 'Debtor details')]),
 
+  svc('sociedad-jv', 'contratos', ['Carta de intención, joint venture y acuerdos entre empresas', 'Letter of intent, joint venture and term sheets'],
+    ['Cartas de intención, memorandos de entendimiento, hojas de términos, joint ventures y distribución.', 'Letters of intent, memoranda of understanding, term sheets, joint ventures and distribution deals.'],
+    p(15000), days(3, 7), [D.parties, b('Términos comerciales acordados', 'Agreed commercial terms')]),
+  svc('politicas-empresa', 'contratos', ['Reglamento interno y políticas de empresa', 'Employee handbook and company policies'],
+    ['Reglamento interno de trabajo, políticas de acoso, vacaciones, uso de equipos y devoluciones.', 'Internal work rules and policies on harassment, vacation, equipment use and refunds.'],
+    p(18000), days(5, 10), [D.rm, b('Tamaño del equipo y políticas que necesita', 'Team size and the policies you need')]),
+  svc('cartas-laborales', 'contratos', ['Cartas y terminaciones laborales', 'Employment letters and terminations'],
+    ['Ofertas de empleo, amonestaciones, desahucio o despido con cálculo de prestaciones, y descargos.', 'Job offers, warnings, terminations with severance calculation, and releases.'],
+    p(4500), days(1, 2), [b('Datos del empleado, salario y fecha de ingreso', 'Employee details, salary and start date')]),
+  svc('venta-bienes', 'contratos', ['Contrato de venta de bienes', 'Bill of sale'],
+    ['Venta de equipos, embarcaciones, mercancías, animales u otros bienes, con recibo de descargo.', 'Sale of equipment, boats, goods, animals or other property, with a receipt and release.'],
+    p(4500), days(1, 2), [D.parties, b('Descripción del bien y precio', 'Description of the item and price')]),
+  svc('acuerdo-transaccional', 'contratos', ['Acuerdo transaccional, descargo y finiquito', 'Settlement agreement and release'],
+    ['Cierre definitivo de una deuda o disputa, con descargo y renuncia de acciones.', 'A final close to a debt or dispute, with a release and waiver of claims.'],
+    p(9000), days(2, 4), [D.parties, b('Origen de la disputa y lo acordado', 'Origin of the dispute and what was agreed')]),
+  svc('declaracion-jurada', 'contratos', ['Declaración jurada notarial', 'Notarized affidavit'],
+    ['Declaraciones juradas de soltería, ingresos, domicilio, pérdida de documentos y otras.', 'Sworn statements of single status, income, residence, lost documents and others.'],
+    p(3500), days(1, 2), [D.id, b('Qué necesita declarar y ante quién', 'What you need to declare and for whom')]),
+
   // ---------- Inmobiliario ----------
   svc('titulo', 'inmobiliario', ['Investigación de título', 'Title due diligence'],
     ['Verificamos propietario, cargas y gravámenes antes de que usted pague.', 'We verify ownership, liens and encumbrances before you pay.'],
@@ -162,6 +204,13 @@ const list = [
     ['Intimación, demanda y ejecución para recuperar su propiedad o los alquileres vencidos.', 'Notice, lawsuit and enforcement to recover your property or unpaid rent.'],
     null, b('Según el caso', 'Depends on the case'), [b('Contrato de alquiler', 'Lease agreement'), b('Detalle de pagos pendientes', 'Record of missed payments')]),
 
+  svc('alquiler-gestion', 'inmobiliario', ['Cesión, subarriendo, renovación y terminación de alquiler', 'Lease assignment, sublease, renewal and termination'],
+    ['Adendas, consentimientos del propietario, devolución de depósito y avisos de terminación.', 'Addenda, landlord consents, deposit returns and termination notices.'],
+    p(5000), days(1, 3), [b('Contrato de alquiler vigente', 'Current lease')]),
+  svc('admin-propiedad', 'inmobiliario', ['Contrato de administración de propiedad', 'Property management agreement'],
+    ['Acuerdo con quien administrará o alquilará su propiedad mientras usted está fuera.', 'An agreement with whoever will manage or rent out your property while you are away.'],
+    p(9000), days(2, 4), [D.title, D.parties]),
+
   // ---------- Familia y estado civil ----------
   svc('divorcio', 'familia', ['Divorcio por mutuo consentimiento', 'Divorce by mutual consent (uncontested)'],
     ['Acuerdo, homologación y pronunciamiento. Puede hacerse por poder si uno vive fuera.', 'Agreement, court approval and registration. Can be done by power of attorney if one spouse is abroad.'],
@@ -181,6 +230,10 @@ const list = [
   svc('actas-civil', 'familia', ['Rectificación y obtención de actas', 'Civil record correction and retrieval'],
     ['Corregimos errores en actas de nacimiento, matrimonio o defunción y las obtenemos legalizadas y apostilladas.', 'We correct errors in birth, marriage or death records and obtain them legalized and apostilled.'],
     p(9000), b('Según el trámite', 'Depends on the filing'), [b('Copia del acta', 'Copy of the record'), b('Documento que prueba el dato correcto', 'Document proving the correct information')]),
+
+  svc('union-libre', 'familia', ['Acuerdo de convivencia y unión libre', 'Cohabitation agreement'],
+    ['Acuerdo sobre bienes y gastos entre convivientes, y declaración notarial de unión libre.', 'An agreement on property and expenses between partners, and a notarial declaration of the union.'],
+    p(12000), days(3, 5), [b('Cédulas o pasaportes de ambos', 'IDs or passports of both')]),
 
   // ---------- Herencias y patrimonio ----------
   svc('testamento', 'patrimonio', ['Testamento', 'Last will and testament'],
@@ -204,11 +257,15 @@ const list = [
 
   // ---------- Planes de abogado ----------
   svc('plan-negocio', 'planes', ['Plan de abogado para negocios', 'Business attorney plan'],
-    ['Consultas ilimitadas de 30 minutos sobre temas nuevos, revisión de contratos de hasta 10 páginas y 25% de descuento en servicios.', 'Unlimited 30-minute consultations on new matters, review of contracts up to 10 pages and 25% off services.'],
+    ['Consultas ilimitadas de 30 minutos sobre temas nuevos, revisión de contratos de hasta 10 páginas, una consulta anual de una hora, firma electrónica y 25% de descuento en servicios.', 'Unlimited 30-minute consultations on new matters, review of contracts up to 10 pages, a one-hour annual check-up, e-signature and 25% off services.'],
     p(4500), b('Activo en 1 día laborable', 'Active in 1 business day'), [D.rm], MONTH),
   svc('plan-personal', 'planes', ['Plan de abogado personal y familiar', 'Personal and family attorney plan'],
     ['Consultas ilimitadas de 30 minutos sobre temas nuevos, revisión de documentos personales y 25% de descuento en servicios.', 'Unlimited 30-minute consultations on new matters, review of personal documents and 25% off services.'],
     p(1800), b('Activo en 1 día laborable', 'Active in 1 business day'), [D.id], MONTH),
+
+  svc('correspondencia', 'planes', ['Dirección y recepción de correspondencia', 'Virtual mail address'],
+    ['Una dirección en Santo Domingo para su correspondencia; la escaneamos y la ve en su portal.', 'A Santo Domingo address for your mail; we scan it and you read it in your portal.'],
+    p(1500), b('Activo en 2 días laborables', 'Active in 2 business days'), [D.id], MONTH),
 
   svc('otro', null, ['Otro asunto', 'Something else'],
     ['Cuéntenos su situación y le decimos si podemos ayudarle.', 'Tell us your situation and we will let you know if we can help.'],

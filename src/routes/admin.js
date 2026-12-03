@@ -134,8 +134,9 @@ r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
   }
   if (req.uploadError || !req.file) res.flash('error', 'No se pudo recibir el archivo.', 'The file could not be accepted.');
   else {
-    cases.addDocument(req.case, req.user, req.file, 'firm');
-    notify(req.case.client_email, 'new_document', { ref: req.case.ref, caseId: req.case.id });
+    const sign = req.body.sign === 'on';
+    cases.addDocument(req.case, req.user, req.file, 'firm', sign);
+    notify(req.case.client_email, sign ? 'sign_request' : 'new_document', { ref: req.case.ref, caseId: req.case.id });
     res.flash('ok', 'Documento compartido con el cliente.', 'Document shared with the client.');
   }
   res.redirect(back(req, '#documentos'));

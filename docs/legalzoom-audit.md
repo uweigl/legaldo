@@ -1,10 +1,10 @@
 # Catalog audit against LegalZoom (US)
 
-**Date:** 3 December 2026.
+**Date:** 3 December 2026 (second pass).
 
-**Method and limits.** legalzoom.com could not be opened from the build environment (blocked by its network policy), so this audit is based on search-engine results for LegalZoom's own pages (all-products, business, business-operations, personal, forms, tools) and its February 2026 annual report, not on a page-by-page read of the live site. Items marked "unverified" did not appear in those results. Prices were not compared.
+**Method.** Second pass read LegalZoom's live pages directly: all-products, business formation, business operations, intellectual property, personal, marriage and divorce, attorneys, legal services, templates (840 templates in 14 categories) and tools. The first pass relied on search results only. Prices were not compared.
 
-**Review needed.** Every Dominican equivalent, description, timeline and price in `config/services.js` was drafted by software and must be reviewed by the firm's lawyer before publication.
+**Review needed.** Every Dominican equivalent, description, timeline and price in `config/services.js` was drafted by software and must be reviewed by the firm's lawyer before publication. The catalog now has 70 services in 8 areas.
 
 ## Covered: LegalZoom service → Dominican equivalent (service id)
 
@@ -63,15 +63,54 @@ Notes for the lawyer:
 1. Advance directives have no dedicated statute in the DR that I could confirm; the service is described as a notarial declaration. Confirm it is something the firm wants to offer and how.
 2. A Dominican fideicomiso requires an authorized fiduciary and is not a like-for-like substitute for a US revocable living trust. The entry is by quote and described as structuring.
 
+## Second pass: added after reading the live site
+
+| LegalZoom (US) | This firm (DR) |
+| --- | --- |
+| Entity conversion | Company conversion (`transformacion`) |
+| Reinstatement | Regularization of an inactive or lapsed company (`regularizacion`) |
+| Corporate supplies | Corporate records kit: registers, minute book, certificates, seal (`libros`) |
+| Certified copies | Folded into `certificaciones` |
+| LZ Books, tax | Tax advice and DGII representation (`fiscal`); bookkeeping and filings with partner accountants (`contabilidad`) |
+| Patent search, professional patent drawings | `busqueda-patente`; drawings folded into `patente` |
+| Templates: IP assignments, licenses, release forms | `cesion-pi` |
+| Templates: letters of intent, MOUs, term sheets, joint ventures, distribution | `sociedad-jv` |
+| Templates: business policies, employee handbook | `politicas-empresa` |
+| Templates: offer, warning, termination and other employment letters | `cartas-laborales` |
+| Templates: bills of sale (boats, equipment, animals) | `venta-bienes` |
+| Templates: settlement, release, debt settlement | `acuerdo-transaccional` |
+| Templates: affidavits | Notarized sworn statement (`declaracion-jurada`) |
+| Templates: lease assignment, sublease, landlord consents, notices | `alquiler-gestion` |
+| Templates: property management agreement | `admin-propiedad` |
+| Templates: cohabitation agreement | `union-libre` |
+| Virtual Mail (personal) | Mail address with scanning (`correspondencia`) |
+| eSignature | Built into the portal: the lawyer marks a document as needing signature; the client signs by typing their name; a record keeps name, time, IP and file fingerprint |
+| Entity Type Recommender (free tool) | Built: `/herramientas/tipo-de-empresa` |
+
+Note for the lawyer on e-signature: it is a simple electronic signature tied to the client's password-protected account. Whether it suffices for a given document under Law 126-02, and which documents still need a notary or wet ink, is your call.
+
+## Removed as US-only, with no Dominican equivalent
+
+| LegalZoom offering | Reason |
+| --- | --- |
+| Initial report | A filing some US states require after formation; nothing comparable after a Dominican incorporation. |
+| S-corp election and its deadline checker | A US federal tax status. |
+| Franchise Tax Estimator | A US state tax. |
+| Registered Agent Requirement Checker, DBA Requirement Checker, state filing previews, state LLC guides | Compare rules across US states; the DR has one national regime. |
+| State-specific notices to pay rent or quit, state policies and affidavits | Per-state forms; the Dominican versions are covered by `desalojo`, `alquiler-gestion`, `politicas-empresa` and `declaracion-jurada`. |
+| Business Credit (credit ladder) | Reports payments to US business credit bureaus. |
+| Attorney directory | A network of independent US attorneys; this is a single firm. |
+
 ## Gaps not closed (owner decisions)
 
 | LegalZoom offering | Why it is open |
 | --- | --- |
-| Self-serve document templates / form library | Needs a document-assembly feature and lawyer-approved templates. Today every document is drafted by the lawyer. |
-| Subscription billing | Plans and yearly services exist in the catalog, but renewal and charging are manual; no card payments. |
-| Tax preparation and bookkeeping (LZ Tax, LZ Books) | Accounting, not legal work. Needs a partner accountant or an in-house decision. |
-| Banking, insurance, website and other partner products | Third-party referrals; need commercial agreements. |
-| Free tools (name generators, free trademark search) | The searches here are paid lawyer services; a free ONAPI lookup tool would need a data source. |
-| Electronic signature | Not built. |
-| Pet protection agreement, other niche forms (unverified) | Low demand; can be handled under "Something else". |
-| Immigration | Not a core LegalZoom line and previously excluded from this firm's launch scope. |
+| Self-serve template library with editor (840 templates) | The legal documents are offered as lawyer-drafted services instead. Instant self-serve templates need lawyer-approved Dominican texts and a document-assembly feature. |
+| Non-legal business templates (proposals, quotes, invoices, receipts, business plans) | Not legal work; would only make sense inside a self-serve library. |
+| Doc Assist AI (automated document review) | Needs an AI service account and your decision on sending client documents to it. Lawyer review is offered under `contrato`. |
+| Subscription billing and card payments | Plans and yearly services are in the catalog, but charging and renewal are manual. |
+| Bookkeeping delivery | Listed as `contabilidad`, but it depends on partner accountants you have yet to appoint. Remove it if you will not offer it. |
+| Other free tools (name availability search, name generator, trademark search and class finder, health checks, grant search, personal injury calculator) | The lookups need ONAPI data access; the checkers are worth building one at a time. One tool is built so far. |
+| Business Advisory Plan | I could not read what distinguishes it from the Business Attorney Plan; only the two main plans are mirrored. |
+| Partner products (banking, insurance, websites) | Third-party referrals; need commercial agreements. |
+| Immigration | Not a LegalZoom line and excluded from this firm's launch scope. |

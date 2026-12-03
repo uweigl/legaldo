@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-test-'));
+process.env.RATE_LIMIT = 'off';
 process.env.ADMIN_EMAIL = 'lawyer@test.local';
 process.env.ADMIN_PASSWORD = 'correct-horse-battery';
 const { app, bootstrapAdmin } = require('../server');
@@ -269,4 +270,44 @@ test('every service in the catalog is complete and can be started', async () => 
   for (const s of services.list) if (s.area) assert.ok(html.includes(`/empezar?servicio=${s.id}"`), s.id);
   assert.equal((await browser().get('/robots.txt')).status, 200);
   assert.match(await (await browser().get('/sitemap.xml')).text(), /<urlset/);
+});
+
+test('electronic signature: only the client signs, once, with a matching name', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', { ...intake('firma@test.local'), name: 'José Núñez' })).headers.get('location');
+  const id = caseUrl.split('/').pop();
+
+  const fd = new FormData();
+  fd.set('_csrf', law.jar.csrf);
+  fd.set('sign', 'on');
+  fd.set('file', new Blob(['%PDF contrato']), 'contrato.pdf');
+  await fetch(base + `/admin/casos/${id}/documentos`, { method: 'POST', body: fd, redirect: 'manual', headers: { cookie: Object.entries(law.jar).map(([k, v]) => `${k}=${v}`).join('; ') } });
+  const doc = get('SELECT * FROM documents WHERE case_id = ?', id);
+  assert.equal(doc.sign_requested, 1);
+  assert.match(doc.sha256, /^[a-f0-9]{64}$/);
+
+  const signUrl = `${caseUrl}/firmar/${doc.id}`;
+  assert.match(await (await c.get(caseUrl)).text(), new RegExp(signUrl));
+  assert.equal((await c.get(`/portal/archivos/${doc.id}/constancia`)).status, 404); // not signed yet
+  assert.equal((await c.post(signUrl, { name: 'Otra Persona', agree: 'on' })).status, 400);
+  assert.equal((await c.post(signUrl, { name: 'jose nunez' })).status, 400); // no consent
+  assert.equal((await c.post(signUrl, { name: 'jose  nunez', agree: 'on' })).status, 302);
+  assert.ok(get('SELECT signed_at FROM documents WHERE id = ?', doc.id).signed_at);
+
+  const other = browser();
+  await other.post('/registro', account('ajeno@test.local'));
+  assert.equal((await other.get(signUrl)).status, 404);
+  assert.equal((await other.get(`/portal/archivos/${doc.id}/constancia`)).status, 404);
+  assert.match(await (await law.get(`/portal/archivos/${doc.id}/constancia`)).text(), new RegExp(doc.sha256));
+});
+
+test('company type tool recommends a service', async () => {
+  const b = browser();
+  const page = async (q) => (await b.get('/herramientas/tipo-de-empresa?' + new URLSearchParams(q))).text();
+  assert.match(await page({ fin: 'si', extranjera: 'no', socios: 'varios', inversion: 'no', responsabilidad: 'si' }), /servicio=srl"/);
+  assert.match(await page({ fin: 'si', extranjera: 'no', socios: 'uno', inversion: 'no', responsabilidad: 'si' }), /servicio=eirl"/);
+  assert.match(await page({ fin: 'no' }), /servicio=asfl"/);
+  assert.doesNotMatch(await page({}), /id="resultado"/);
 });

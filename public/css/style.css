@@ -340,3 +340,6 @@ tr:last-child td { border-bottom: 0; }
 }
 .price .per { display: inline; text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
 .grid-4 .card { padding: 1.15rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; overflow-wrap: anywhere; }
+.tool-callout { margin: 0 0 1rem; }
+.doc-list .btn-small { margin-left: 0.4rem; }

@@ -6,6 +6,7 @@
 </section>
 
 <div class="wrap">
+  <p class="flash flash-warn tool-callout"><%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you') %></a>.</p>
   <nav class="filters" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
     <% services.areas.forEach((a) => { %><a href="#<%= a.id %>"><%= L(a.name) %></a><% }) %>
   </nav>

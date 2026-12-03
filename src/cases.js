@@ -89,11 +89,11 @@ function addMessage(c, author, body) {
   return true;
 }
 
-function addDocument(c, uploader, file, label = null) {
+function addDocument(c, uploader, file, label = null, signRequested = false) {
   // Browsers send the filename as UTF-8 but multer reads it as latin1.
   const name = Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 200);
   run(
-    'INSERT INTO documents (case_id, uploader_id, original_name, stored_name, mime, size, label, created_at) VALUES (?,?,?,?,?,?,?,?)',
+    'INSERT INTO documents (case_id, uploader_id, original_name, stored_name, mime, size, label, created_at, sign_requested, sha256) VALUES (?,?,?,?,?,?,?,?,?,?)',
     c.id,
     uploader.id,
     name,
@@ -101,7 +101,10 @@ function addDocument(c, uploader, file, label = null) {
     file.mimetype,
     file.size,
     label,
-    now()
+    now(),
+    signRequested ? 1 : 0,
+    // Fingerprint of the exact file, so a signature can be tied to its content.
+    crypto.createHash('sha256').update(fs.readFileSync(file.path)).digest('hex')
   );
   if (uploader.role !== 'admin') run('UPDATE cases SET unread_admin = unread_admin + 1, updated_at = ? WHERE id = ?', now(), c.id);
   else run('UPDATE cases SET unread_client = unread_client + 1, updated_at = ? WHERE id = ?', now(), c.id);

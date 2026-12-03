@@ -67,6 +67,14 @@ const T = {
     es: [(p) => `Nuevo documento en su caso ${p.ref}`, (p) => `La firma compartió un documento en su caso ${p.ref}.`],
     en: [(p) => `New document on your case ${p.ref}`, (p) => `The firm shared a document on your case ${p.ref}.`],
   },
+  sign_request: {
+    es: [(p) => `Tiene un documento por firmar en el caso ${p.ref}`, (p) => `La firma compartió un documento que requiere su firma en el caso ${p.ref}.`],
+    en: [(p) => `You have a document to sign on case ${p.ref}`, (p) => `The firm shared a document that needs your signature on case ${p.ref}.`],
+  },
+  doc_signed: {
+    es: [(p) => `Documento firmado en ${p.ref}`, (p) => `El cliente firmó un documento del caso ${p.ref}.`],
+    en: [(p) => `Document signed on ${p.ref}`, (p) => `The client signed a document on case ${p.ref}.`],
+  },
   consult_confirmed: {
     es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su portal.'],
     en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your portal.'],

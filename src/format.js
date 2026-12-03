@@ -31,6 +31,7 @@ const EVENT_LABELS = {
   accepted: { es: 'Cotización aceptada por el cliente', en: 'Quote accepted by the client' },
   payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client' },
   paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
+  signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client' },
 };
 
 // Template helpers bound to the request language.

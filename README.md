@@ -5,6 +5,8 @@ A bilingual (Spanish / English) platform for a fully online law practice:
 - **Public site**: home, services with published starting fees, FAQ, privacy policy and terms.
 - **Case intake**: a client describes their matter and gets a private portal in one step.
 - **Client portal**: case status, fee quote and acceptance, bank-transfer instructions and proof-of-payment upload, secure messages, document upload, consultation booking (times also shown in the client's own time zone).
+- **Electronic signature**: the lawyer marks a shared document as needing signature; the client signs in the portal and both get a printable record (name, time, IP, file fingerprint).
+- **Free tool**: a five-question guide to the right company type (`/herramientas/tipo-de-empresa`).
 - **Lawyer panel** (`/admin`): cases needing attention, status updates, quotes, payment confirmation, internal notes, messages, documents, consultations, client list.
 
 ## Run it
@@ -66,7 +68,7 @@ Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` (any SMTP
 
 - Online card payments (payment is by bank transfer with proof upload).
 - Recurring billing for the yearly and monthly services (attorney plans, registered office, compliance, trademark monitoring): they are quoted and renewed by hand.
-- Self-serve document templates and electronic signature.
+- Self-serve document templates.
 - More than one lawyer account with separate caseloads (multiple admins work, but all see all cases).
 
 See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offering and which gaps remain.

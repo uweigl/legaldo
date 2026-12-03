@@ -65,8 +65,22 @@ r.get('/lang/:code', (req, res) => {
   res.redirect(sec.safeNext(req.query.next));
 });
 
+// ---------- free tool: which company type fits ----------
+function recommendEntity(q) {
+  if (!q.fin) return null;
+  if (q.fin === 'no') return 'asfl';
+  if (q.extranjera === 'si') return 'sucursal';
+  if (q.inversion === 'si') return 'sas';
+  if (q.socios === 'varios') return 'srl';
+  return q.responsabilidad === 'no' ? 'persona-fisica' : 'eirl';
+}
+r.get('/herramientas/tipo-de-empresa', (req, res) => {
+  const id = recommendEntity(req.query);
+  res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), q: req.query, result: id ? services.byId[id] : null });
+});
+
 // ---------- search engines ----------
-const PUBLIC_PATHS = ['/', '/servicios', '/empezar', '/privacidad', '/terminos'];
+const PUBLIC_PATHS = ['/', '/servicios', '/herramientas/tipo-de-empresa', '/empezar', '/privacidad', '/terminos'];
 r.get('/robots.txt', (req, res) =>
   res.type('text/plain').send(`User-agent: *\nDisallow: /portal\nDisallow: /admin\nDisallow: /cuenta\nSitemap: ${BASE_URL}/sitemap.xml\n`)
 );

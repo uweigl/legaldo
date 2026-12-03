@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="no-print actions"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %></a>
+    <button class="btn btn-ghost btn-small" type="button" data-print><%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
+  <article class="record">
+    <p class="eyebrow"><%= firm.name %></p>
+    <h1><%= tr('Constancia de firma electrónica', 'Electronic signature record') %></h1>
+    <p><%= tr('Este documento deja constancia de que el firmante aceptó por medios electrónicos, desde su cuenta protegida con contraseña, el archivo identificado abajo.', 'This document records that the signer accepted the file identified below by electronic means, from their password-protected account.') %></p>
+    <dl class="kv">
+      <dt><%= tr('Caso', 'Case') %></dt><dd><%= d.ref %></dd>
+      <dt><%= tr('Documento', 'Document') %></dt><dd><%= d.original_name %></dd>
+      <dt><%= tr('Huella SHA-256', 'SHA-256 fingerprint') %></dt><dd><code><%= d.sha256 %></code></dd>
+      <dt><%= tr('Firmante', 'Signer') %></dt><dd><%= d.signed_name %></dd>
+      <dt><%= tr('Cuenta', 'Account') %></dt><dd><%= d.client_name %> · <%= d.client_email %></dd>
+      <dt><%= tr('Firmado el', 'Signed on') %></dt><dd><%= fmtDateTime(d.signed_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
+      <% if (d.signed_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= d.signed_ip %></dd><% } %>
+    </dl>
+    <p class="hint"><%= tr('Cualquier cambio en el archivo produce una huella distinta, por lo que esta constancia corresponde únicamente al archivo original conservado por la firma.', 'Any change to the file produces a different fingerprint, so this record corresponds only to the original file kept by the firm.') %></p>
+  </article>
+</section>
+<%- include('partials/bottom') %>

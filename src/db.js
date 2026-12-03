@@ -113,6 +113,12 @@ function addColumn(table, column, type) {
   if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
 }
 addColumn('cases', 'quote_accepted_ip', 'TEXT');
+// Electronic signature of documents shared by the firm.
+addColumn('documents', 'sign_requested', 'INTEGER NOT NULL DEFAULT 0');
+addColumn('documents', 'sha256', 'TEXT');
+addColumn('documents', 'signed_at', 'TEXT');
+addColumn('documents', 'signed_name', 'TEXT');
+addColumn('documents', 'signed_ip', 'TEXT');
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

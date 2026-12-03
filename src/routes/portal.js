@@ -99,6 +99,49 @@ r.get('/casos/:id/contratacion', ownCase, (req, res) => {
   res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.byId[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
+// ---------- electronic signature ----------
+function signable(req, res, next) {
+  const d = req.case.documents.find((x) => x.id === Number(req.params.docId));
+  if (!d || !d.sign_requested) return res.status(404).render('error', { title: '404', code: 404 });
+  req.doc = d;
+  next();
+}
+const signView = (req, res, status, errors) =>
+  res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document'), c: req.case, d: req.doc, errors });
+
+r.get('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => signView(req, res, 200, []));
+
+r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
+  const d = req.doc;
+  if (d.signed_at) return res.redirect(`/portal/archivos/${d.id}/constancia`);
+  const name = String(req.body.name || '').trim().slice(0, 120);
+  const errors = [];
+  // The typed name must be the account holder's name (ignoring case, accents and extra spaces).
+  const norm = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (norm(name) !== norm(req.user.name))
+    errors.push({ es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.` });
+  if (req.body.agree !== 'on') errors.push({ es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.' });
+  if (errors.length) return signView(req, res, 400, errors);
+  run('UPDATE documents SET signed_at = ?, signed_name = ?, signed_ip = ? WHERE id = ? AND signed_at IS NULL', now(), name, req.ip || null, d.id);
+  run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
+  cases.addEvent(req.case.id, 'signed', { body: d.original_name });
+  notify(cases.adminEmail(), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
+  res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.');
+  res.redirect(`/portal/archivos/${d.id}/constancia`);
+});
+
+// Signature record: the owning client or the lawyer only.
+r.get('/archivos/:id/constancia', (req, res) => {
+  const d = get(
+    `SELECT d.*, c.user_id, c.ref, c.id AS case_id, u.name AS client_name, u.email AS client_email
+       FROM documents d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id WHERE d.id = ?`,
+    Number(req.params.id)
+  );
+  if (!d || !d.signed_at || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
+  const back = `${req.user.role === 'admin' ? '/admin' : '/portal'}/casos/${d.case_id}#documentos`;
+  res.render('signature', { title: res.locals.tr('Constancia de firma', 'Signature record'), d, back });
+});
+
 // Document download: the owning client or the lawyer only.
 r.get('/archivos/:id', (req, res) => {
   const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));

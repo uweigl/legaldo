@@ -1,0 +1,33 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/portal/casos/<%= c.id %>#documentos">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
+  <h1><%= tr('Firmar documento', 'Sign document') %></h1>
+  <%- include('../partials/errors') %>
+  <div class="panel">
+    <h2><%= d.original_name %></h2>
+    <p><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>"><%= tr('Descargar y leer el documento', 'Download and read the document') %></a></p>
+    <p class="hint"><%= tr('Huella digital del archivo (SHA-256):', 'File fingerprint (SHA-256):') %> <code><%= d.sha256 %></code></p>
+  </div>
+  <% if (d.signed_at) { %>
+    <p class="flash flash-ok"><%= tr('Ya firmó este documento.', 'You already signed this document.') %> <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></p>
+  <% } else { %>
+  <form method="post" action="/portal/casos/<%= c.id %>/firmar/<%= d.id %>" class="form">
+    <%- csrfField %>
+    <fieldset>
+      <legend><%= tr('Su firma electrónica', 'Your electronic signature') %></legend>
+      <div class="field">
+        <label for="name"><%= tr('Escriba su nombre completo', 'Type your full name') %></label>
+        <input id="name" name="name" required maxlength="120" autocomplete="name" aria-describedby="name-hint">
+        <p class="hint" id="name-hint"><%= tr('Tal como aparece en su cuenta:', 'As it appears on your account:') %> <%= user.name %></p>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="agree" required>
+        <span><%= tr('Leí el documento, lo acepto y entiendo que escribir mi nombre aquí equivale a firmarlo electrónicamente.', 'I have read the document, I accept it, and I understand that typing my name here is my electronic signature.') %></span>
+      </label>
+    </fieldset>
+    <p class="hint"><%= tr('Guardaremos su nombre, la fecha y hora, su dirección IP y la huella del archivo como constancia.', 'We will record your name, the date and time, your IP address and the file fingerprint as evidence.') %></p>
+    <div><button class="btn btn-large" type="submit"><%= tr('Firmar documento', 'Sign document') %></button></div>
+  </form>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

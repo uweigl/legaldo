@@ -111,6 +111,7 @@ function safeNext(next, fallback = '/') {
 // ---------- rate limiting (in-memory, per process) ----------
 const buckets = new Map();
 function rateLimited(key, max, windowMs) {
+  if (process.env.RATE_LIMIT === 'off' && !PROD) return false; // test suites only
   const t = Date.now();
   const b = buckets.get(key);
   if (!b || b.reset < t) {

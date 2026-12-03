@@ -1,0 +1,34 @@
+<%- include('partials/top') %>
+<% const opt = (name, value, es, en) => `<label class="check"><input type="radio" name="${name}" value="${value}" required ${q[name] === value ? 'checked' : ''}> <span>${tr(es, en)}</span></label>`; %>
+<section class="wrap narrow section">
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?') %></h1>
+  <p class="lead"><%= tr('Cinco preguntas para orientarle entre las estructuras más usadas en la República Dominicana.', 'Five questions to point you to the most common structures in the Dominican Republic.') %></p>
+
+  <% if (result) { %>
+  <div class="panel panel-accent" id="resultado">
+    <p class="eyebrow"><%= tr('Según sus respuestas', 'Based on your answers') %></p>
+    <h2><%= L(result.name) %></h2>
+    <p><%= L(result.summary) %></p>
+    <p><strong><%= result.price ? tr('Desde', 'From') + ' ' + price(result.price) : price(result.price) %></strong> · <%= L(result.time) %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= result.id %>"><%= tr('Empezar', 'Start') %></a>
+      <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Consultarlo con un abogado', 'Discuss it with a lawyer') %></a></p>
+    <p class="hint"><%= tr('Es una orientación general, no asesoría legal. La estructura adecuada depende de su situación fiscal y de sus planes; un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. The right structure depends on your tax situation and plans; a lawyer confirms it when reviewing your case.') %></p>
+  </div>
+  <% } %>
+
+  <form method="get" action="/herramientas/tipo-de-empresa#resultado" class="form">
+    <fieldset><legend><%= tr('1. ¿Busca obtener ganancias?', '1. Is it for profit?') %></legend>
+      <div class="radio-row"><%- opt('fin', 'si', 'Sí, es un negocio', 'Yes, it is a business') %><%- opt('fin', 'no', 'No, es una fundación u ONG', 'No, it is a foundation or NGO') %></div></fieldset>
+    <fieldset><legend><%= tr('2. ¿Ya tiene una empresa constituida en otro país que operará aquí?', '2. Do you already have a company abroad that will operate here?') %></legend>
+      <div class="radio-row"><%- opt('extranjera', 'no', 'No', 'No') %><%- opt('extranjera', 'si', 'Sí', 'Yes') %></div></fieldset>
+    <fieldset><legend><%= tr('3. ¿Cuántos dueños tendrá?', '3. How many owners will it have?') %></legend>
+      <div class="radio-row"><%- opt('socios', 'uno', 'Solo yo', 'Just me') %><%- opt('socios', 'varios', 'Dos o más', 'Two or more') %></div></fieldset>
+    <fieldset><legend><%= tr('4. ¿Planea recibir inversionistas o emitir acciones?', '4. Do you plan to take on investors or issue shares?') %></legend>
+      <div class="radio-row"><%- opt('inversion', 'no', 'No por ahora', 'Not for now') %><%- opt('inversion', 'si', 'Sí', 'Yes') %></div></fieldset>
+    <fieldset><legend><%= tr('5. ¿Quiere separar su patrimonio personal del negocio?', '5. Do you want to keep your personal assets separate from the business?') %></legend>
+      <div class="radio-row"><%- opt('responsabilidad', 'si', 'Sí', 'Yes') %><%- opt('responsabilidad', 'no', 'No, prefiero lo más simple', 'No, I prefer the simplest option') %></div></fieldset>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ver recomendación', 'See recommendation') %></button></div>
+  </form>
+</section>
+<%- include('partials/bottom') %>

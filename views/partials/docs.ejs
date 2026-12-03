@@ -11,6 +11,12 @@
             <%= d.uploader_role === 'admin' ? tr('De la firma', 'From the firm') : (d.label === 'payment' ? tr('Comprobante de pago', 'Proof of payment') : tr('Del cliente', 'From the client')) %>
             · <%= fileSize(d.size) %> · <%= fmtDate(d.created_at) %>
           </span>
+          <% if (d.sign_requested && d.signed_at) { %>
+            <span><span class="badge badge-completed"><%= tr('Firmado el', 'Signed on') %> <%= fmtDate(d.signed_at) %></span> <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></span>
+          <% } else if (d.sign_requested) { %>
+            <span><span class="badge badge-waiting_client"><%= tr('Pendiente de firma', 'Awaiting signature') %></span>
+              <% if (user.role !== 'admin') { %><a class="btn btn-small" href="<%= base %>/firmar/<%= d.id %>"><%= tr('Revisar y firmar', 'Review and sign') %></a><% } %></span>
+          <% } %>
         </li>
       <% }) %>
     </ul>
@@ -20,6 +26,9 @@
     <label for="doc-file"><%= tr('Subir documento', 'Upload a document') %></label>
     <input id="doc-file" type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx">
     <p class="hint"><%= tr('PDF, imagen, Word o Excel. Máximo 15 MB por archivo.', 'PDF, image, Word or Excel. Up to 15 MB per file.') %></p>
+    <% if (user.role === 'admin') { %>
+      <label class="check"><input type="checkbox" name="sign"> <span><%= tr('Requiere la firma electrónica del cliente', 'Requires the client’s electronic signature') %></span></label>
+    <% } %>
     <div><button class="btn btn-ghost" type="submit"><%= tr('Subir', 'Upload') %></button></div>
   </form>
 </section>
