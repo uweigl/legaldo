@@ -105,7 +105,7 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 
 | LegalZoom offering | Why it is open |
 | --- | --- |
-| Self-serve template library with editor (840 templates) | The legal documents are offered as lawyer-drafted services instead. Instant self-serve templates need lawyer-approved Dominican texts and a document-assembly feature. |
+| Self-serve template library with editor (840 templates) | **Built**: `/plantillas`, 16 Dominican templates with form, print/PDF, Word download, editing and lawyer review request. Each stays hidden until the lawyer approves its text. Still far fewer templates than LegalZoom; add more in `templates/`. |
 | Non-legal business templates (proposals, quotes, invoices, receipts, business plans) | Not legal work; would only make sense inside a self-serve library. |
 | Doc Assist AI (automated document review) | Needs an AI service account and your decision on sending client documents to it. Lawyer review is offered under `contrato`. |
 | Subscription billing and card payments | Plans and yearly services are in the catalog, but charging and renewal are manual. |

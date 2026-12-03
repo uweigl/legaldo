@@ -1,0 +1,53 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="<%= doc ? '/documentos/' + doc.id : '/plantillas' %>">← <%= doc ? tr('Volver al documento', 'Back to the document') : tr('Plantillas', 'Templates') %></a></p>
+  <p class="eyebrow"><%= doc ? tr('Editar documento', 'Edit document') : tr('Plantilla', 'Template') %></p>
+  <h1><%= L(t.title) %></h1>
+  <p class="lead"><%= L(t.summary) %></p>
+  <% if (!t.published) { %><p class="flash flash-warn"><%= tr('Borrador sin publicar: solo usted, como abogado, puede verlo y probarlo.', 'Unpublished draft: only you, as the lawyer, can see and try it.') %></p><% } %>
+  <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.') %></p><% } %>
+  <% if (lang === 'en') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
+
+  <%- include('../partials/errors') %>
+
+  <% if (!user) { %>
+    <div class="panel panel-accent">
+      <h2><%= tr('Cree su cuenta gratis para usar esta plantilla', 'Create your free account to use this template') %></h2>
+      <p><%= tr('Sus documentos quedan guardados en su portal privado para editarlos, imprimirlos o descargarlos cuando quiera.', 'Your documents are saved in your private portal to edit, print or download whenever you want.') %></p>
+      <p class="actions"><a class="btn" href="/registro?next=<%= encodeURIComponent('/plantillas/' + t.id) %>"><%= tr('Crear cuenta', 'Create account') %></a>
+        <a class="btn btn-ghost" href="/ingresar?next=<%= encodeURIComponent('/plantillas/' + t.id) %>"><%= tr('Ya tengo cuenta', 'I have an account') %></a></p>
+    </div>
+    <h2><%= tr('Qué le vamos a preguntar', 'What we will ask you') %></h2>
+    <ul>
+      <% t.sections.forEach((s) => { %><li><strong><%= L(s.title) %>:</strong> <%= s.fields.map((f) => L(f.label).toLowerCase()).join(', ') %>.</li><% }) %>
+    </ul>
+  <% } else { %>
+  <form method="post" action="<%= doc ? '/documentos/' + doc.id + '/editar' : '/plantillas/' + t.id %>" class="form">
+    <%- csrfField %>
+    <% t.sections.forEach((s) => { %>
+      <fieldset>
+        <legend><%= L(s.title) %></legend>
+        <% s.fields.forEach((f) => { const id = 'f-' + f.name; const v = values[f.name] || ''; %>
+          <div class="field">
+            <label for="<%= id %>"><%= L(f.label) %><% if (!f.required) { %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><% } %></label>
+            <% if (f.type === 'textarea') { %>
+              <textarea id="<%= id %>" name="<%= f.name %>" rows="3" maxlength="3000" <%= f.required ? 'required' : '' %>><%= v %></textarea>
+            <% } else if (f.type === 'select') { %>
+              <select id="<%= id %>" name="<%= f.name %>">
+                <% f.options.forEach((o) => { %><option value="<%= o.value %>" <%= v === o.value ? 'selected' : '' %>><%= L(o.label) %></option><% }) %>
+              </select>
+            <% } else { %>
+              <input id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %>
+                <%- f.type === 'date' ? 'type="date"' : f.type === 'number' ? 'type="number" min="0" max="999999" step="1"' : f.type === 'money' ? 'inputmode="decimal"' : 'maxlength="300"' %>>
+            <% } %>
+            <% if (f.hint) { %><p class="hint"><%= L(f.hint) %></p><% } %>
+          </div>
+        <% }) %>
+      </fieldset>
+    <% }) %>
+    <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado para su caso. Podrá revisarlo y editarlo antes de usarlo.', 'This is a general form and does not replace a lawyer’s advice for your case. You can review and edit it before using it.') %></p>
+    <div><button class="btn btn-large" type="submit"><%= doc ? tr('Guardar cambios', 'Save changes') : tr('Crear documento', 'Create document') %></button></div>
+  </form>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

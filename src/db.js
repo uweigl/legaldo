@@ -107,6 +107,27 @@ CREATE TABLE IF NOT EXISTS blocked_days (
 );
 `);
 
+db.exec(`
+CREATE TABLE IF NOT EXISTS template_state (
+  id TEXT PRIMARY KEY,
+  published INTEGER NOT NULL DEFAULT 0,
+  body TEXT,
+  updated_at TEXT,
+  updated_by INTEGER
+);
+CREATE TABLE IF NOT EXISTS generated_docs (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  template_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  data TEXT NOT NULL,
+  html TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS generated_docs_user ON generated_docs(user_id);
+`);
+
 // Additive migrations for databases created by earlier versions.
 function addColumn(table, column, type) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all();

@@ -34,6 +34,20 @@
     </ul>
   <% } %>
 
+  <% if (myDocs.length || hasTemplates) { %>
+  <h2 id="documentos"><%= tr('Mis documentos', 'My documents') %></h2>
+  <% if (!myDocs.length) { %>
+    <p class="empty"><%= tr('Aún no ha creado documentos.', 'You have not created any documents yet.') %> <a href="/plantillas"><%= tr('Ver plantillas', 'Browse templates') %></a></p>
+  <% } else { %>
+    <ul class="case-list">
+      <% myDocs.forEach((d) => { %>
+        <li><a class="case-row doc-row" href="/documentos/<%= d.id %>"><span class="case-name"><%= d.title %></span><span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %></span></a></li>
+      <% }) %>
+    </ul>
+    <p><a href="/plantillas"><%= tr('Crear otro documento', 'Create another document') %> →</a></p>
+  <% } %>
+  <% } %>
+
   <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
   <% if (!consultations.length) { %>
     <p class="empty"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %></p>

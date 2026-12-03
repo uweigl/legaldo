@@ -1,0 +1,40 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <div class="no-print">
+    <p><a href="<%= user.role === 'admin' ? '/plantillas' : '/portal#documentos' %>">← <%= user.role === 'admin' ? tr('Plantillas', 'Templates') : tr('Mi portal', 'My portal') %></a></p>
+    <div class="head-row">
+      <h1><%= d.title %></h1>
+      <p class="actions">
+        <button class="btn" type="button" data-print><%= tr('Imprimir o guardar PDF', 'Print or save PDF') %></button>
+        <a class="btn btn-ghost" href="/documentos/<%= d.id %>/word"><%= tr('Descargar en Word', 'Download in Word') %></a>
+        <% if (t && (t.published || user.role === 'admin')) { %><a class="btn btn-ghost" href="/documentos/<%= d.id %>/editar"><%= tr('Editar respuestas', 'Edit answers') %></a><% } %>
+      </p>
+    </div>
+    <% if (t && t.notary) { %><p class="flash flash-warn"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario para surtir todos sus efectos.', 'This kind of document usually needs the signatures to be legalized by a notary to be fully effective.') %></p><% } %>
+  </div>
+
+  <div class="two-col doc-layout">
+    <article class="paper" lang="es"><%- d.html %></article>
+    <aside class="col-side no-print">
+      <% if (user.role !== 'admin') { %>
+      <section class="panel panel-accent">
+        <h2><%= tr('¿Quiere que un abogado lo revise?', 'Want a lawyer to review it?') %></h2>
+        <p><%= tr('Le enviamos este documento a un abogado, que le dirá si se ajusta a su caso y qué cambiar.', 'We send this document to a lawyer, who will tell you whether it fits your case and what to change.') %></p>
+        <form method="post" action="/documentos/<%= d.id %>/revision"><%- csrfField %><button class="btn" type="submit"><%= tr('Pedir revisión', 'Request review') %></button></form>
+        <p class="hint"><%= tr('Recibirá una cotización antes de pagar nada.', 'You will get a quote before paying anything.') %></p>
+      </section>
+      <% } %>
+      <section class="panel">
+        <h2><%= tr('Antes de firmar', 'Before you sign') %></h2>
+        <ul>
+          <li><%= tr('Lea el documento completo y confirme nombres, números y fechas.', 'Read the whole document and check names, numbers and dates.') %></li>
+          <li><%= tr('Imprima un original para cada parte.', 'Print one original for each party.') %></li>
+          <li><%= tr('Cada parte firma al final y pone sus iniciales en cada página.', 'Each party signs at the end and initials every page.') %></li>
+        </ul>
+        <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado.', 'This is a general form and does not replace a lawyer’s advice.') %></p>
+      </section>
+      <form method="post" action="/documentos/<%= d.id %>/eliminar"><%- csrfField %><button class="link" type="submit"><%= tr('Eliminar este documento', 'Delete this document') %></button></form>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

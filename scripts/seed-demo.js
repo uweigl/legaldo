@@ -42,4 +42,6 @@ if (days.length) {
   run('INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at) VALUES (?,?,?,?,?,?)',
     clientId, a, days[0].slots[2] || days[0].slots[0], 'video', 'Dudas sobre la firma del contrato desde el exterior', now());
 }
+// Demo only: publish every template so the library can be tried.
+for (const t of require('../src/templates').defs) run('INSERT OR REPLACE INTO template_state (id, published, updated_at) VALUES (?,1,?)', t.id, now());
 console.log('Demo data created.\n  Lawyer: abogado@demo.test / demo-abogado-2026\n  Client: cliente@demo.test / demo-cliente-2026');

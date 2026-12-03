@@ -22,10 +22,11 @@
         <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Panel', 'Dashboard') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
+        <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a>
         <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients') %></a>
       <% } else { %>
         <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing') %></a>
-        <a href="/#como-funciona"><%= tr('Cómo funciona', 'How it works') %></a>
+        <% if (hasTemplates) { %><a href="/plantillas" <%- path.startsWith('/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a><% } else { %><a href="/#como-funciona"><%= tr('Cómo funciona', 'How it works') %></a><% } %>
         <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation') %></a>
         <% if (user) { %>
           <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi portal', 'My portal') %></a>

@@ -1,0 +1,20 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <h1><%= tr('Plantillas', 'Templates') %></h1>
+  <p class="lead"><%= tr('Los clientes solo ven las plantillas que usted publica. Lea cada texto, corríjalo si hace falta y publíquelo cuando lo apruebe.', 'Clients only see the templates you publish. Read each text, correct it if needed and publish it once you approve.') %></p>
+  <p><%= templates.filter((t) => t.published).length %> <%= tr('de', 'of') %> <%= templates.length %> <%= tr('publicadas', 'published') %> · <a href="/plantillas"><%= tr('Ver la biblioteca como la ve un cliente', 'See the library as a client does') %></a></p>
+  <% categories.forEach((c) => { %>
+    <h2><%= L(c.name) %></h2>
+    <ul class="case-list">
+      <% templates.filter((t) => t.category === c.id).forEach((t) => { %>
+        <li><a class="case-row" href="/admin/plantillas/<%= t.id %>">
+          <span class="case-ref"><%= usage[t.id] || 0 %> <%= tr('usos', 'uses') %></span>
+          <span class="case-name"><%= L(t.title) %><% if (t.edited) { %> <span class="badge"><%= tr('Texto editado', 'Text edited') %></span><% } %></span>
+          <span class="badge <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
+          <span class="case-date"><%= t.updated_at ? fmtDate(t.updated_at) : '' %></span>
+        </a></li>
+      <% }) %>
+    </ul>
+  <% }) %>
+</section>
+<%- include('../partials/bottom') %>

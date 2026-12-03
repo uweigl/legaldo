@@ -80,7 +80,7 @@ r.get('/herramientas/tipo-de-empresa', (req, res) => {
 });
 
 // ---------- search engines ----------
-const PUBLIC_PATHS = ['/', '/servicios', '/herramientas/tipo-de-empresa', '/empezar', '/privacidad', '/terminos'];
+const PUBLIC_PATHS = ['/', '/servicios', '/plantillas', '/herramientas/tipo-de-empresa', '/empezar', '/privacidad', '/terminos'];
 r.get('/robots.txt', (req, res) =>
   res.type('text/plain').send(`User-agent: *\nDisallow: /portal\nDisallow: /admin\nDisallow: /cuenta\nSitemap: ${BASE_URL}/sitemap.xml\n`)
 );

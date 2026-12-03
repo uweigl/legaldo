@@ -311,3 +311,103 @@ test('company type tool recommends a service', async () => {
   assert.match(await page({ fin: 'no' }), /servicio=asfl"/);
   assert.doesNotMatch(await page({}), /id="resultado"/);
 });
+
+test('amounts and dates are written out in Spanish', () => {
+  const t = require('../src/templates');
+  assert.equal(t.numberToWords(0), 'cero');
+  assert.equal(t.numberToWords(21), 'veintiún');
+  assert.equal(t.numberToWords(100), 'cien');
+  assert.equal(t.numberToWords(101), 'ciento un');
+  assert.equal(t.numberToWords(1000), 'mil');
+  assert.equal(t.numberToWords(31500), 'treinta y un mil quinientos');
+  assert.equal(t.numberToWords(1250000), 'un millón doscientos cincuenta mil');
+  assert.equal(t.moneyText(50000, 'DOP'), 'RD$50,000.00 (cincuenta mil pesos dominicanos con 00/100)');
+  assert.equal(t.moneyText(2000000, 'USD'), 'US$2,000,000.00 (dos millones de dólares estadounidenses con 00/100)');
+  assert.equal(t.moneyText(1500.5, 'DOP'), 'RD$1,500.50 (mil quinientos pesos dominicanos con 50/100)');
+  assert.equal(t.dateText('2026-12-03'), '3 de diciembre de 2026');
+});
+
+test('every template is well formed and renders completely', () => {
+  const t = require('../src/templates');
+  const ids = new Set();
+  assert.ok(t.defs.length >= 16);
+  for (const d of t.defs) {
+    assert.ok(!ids.has(d.id), `duplicate ${d.id}`);
+    ids.add(d.id);
+    assert.ok(t.categories.some((c) => c.id === d.category), `${d.id} category`);
+    assert.deepEqual(t.unknownPlaceholders(d, d.body), [], `${d.id} placeholders`);
+    const names = t.fieldsOf(d).map((f) => f.name);
+    assert.equal(new Set(names).size, names.length, `${d.id} duplicate field`);
+    const signers = (d.signatures || []).map(([field]) => field);
+    for (const f of t.fieldsOf(d)) if (f.required && f.name !== 'moneda') assert.ok(d.body.includes(`{{${f.name}`) || signers.includes(f.name), `${d.id}: ${f.name} unused`);
+    for (const [field] of d.signatures || []) assert.ok(names.includes(field), `${d.id} signature ${field}`);
+    const html = t.renderHtml(d, t.sampleValues(d));
+    assert.doesNotMatch(html, /\{\{|\}\}/, `${d.id} left placeholders`);
+    assert.match(html, /<h1>/);
+  }
+});
+
+test('template library: approval gate, generation, ownership, editing, review request', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const c = browser();
+  await c.post('/registro', account('tpl@test.local'));
+
+  // Nothing is public until the lawyer publishes it
+  assert.equal((await c.get('/plantillas/nda-mutuo')).status, 404);
+  assert.doesNotMatch(await (await c.get('/plantillas')).text(), /plantillas\/nda-mutuo/);
+  assert.equal((await law.get('/plantillas/nda-mutuo')).status, 200); // lawyer preview
+  assert.equal((await c.get('/admin/plantillas')).status, 404);
+
+  // Lawyer edits: unknown field refused, valid edit + publish accepted
+  const original = require('../src/templates').getTemplate('nda-mutuo').body;
+  assert.equal((await law.post('/admin/plantillas/nda-mutuo', { body: original + '\n\n{{inventado}}', action: 'publish' })).status, 400);
+  assert.equal((await law.post('/admin/plantillas/nda-mutuo', { body: original + '\n\nCLAUSULA-DEL-ABOGADO.', action: 'publish' })).status, 302);
+  assert.match(await (await c.get('/plantillas')).text(), /plantillas\/nda-mutuo/);
+
+  // Anonymous visitors see the template but must sign in to generate
+  assert.equal((await browser().get('/plantillas/nda-mutuo')).status, 200);
+  assert.match((await browser().post('/plantillas/nda-mutuo', {})).headers.get('location'), /^\/ingresar/);
+
+  const answers = {
+    a_nombre: 'Ana <b>Uno</b>', a_doc: '001-0000000-1', a_domicilio: 'Santo Domingo',
+    b_nombre: 'Beta SRL', b_doc: '1-31-00000-1', b_domicilio: 'Santiago',
+    proposito: 'evaluar una alianza', anos: '3', ciudad: 'Santo Domingo', fecha: '2026-12-03',
+  };
+  assert.equal((await c.post('/plantillas/nda-mutuo', { ...answers, anos: 'tres' })).status, 400);
+  assert.equal((await c.post('/plantillas/nda-mutuo', { ...answers, b_nombre: '' })).status, 400);
+  const res = await c.post('/plantillas/nda-mutuo', answers);
+  const docUrl = res.headers.get('location');
+  assert.match(docUrl, /^\/documentos\/\d+$/);
+  let html = await (await c.get(docUrl)).text();
+  assert.match(html, /ANA &lt;B&gt;UNO&lt;\/B&gt;/); // escaped and upper-cased
+  assert.match(html, /tres \(3\) años/);
+  assert.match(html, /3 de diciembre de 2026/);
+  assert.match(html, /CLAUSULA-DEL-ABOGADO/);
+
+  // Word download, edit, isolation
+  const word = await c.get(`${docUrl}/word`);
+  assert.match(word.headers.get('content-type'), /msword/);
+  assert.match(await word.text(), /BETA SRL/);
+  await c.post(`${docUrl}/editar`, { ...answers, b_nombre: 'Gamma SAS' });
+  assert.match(await (await c.get(docUrl)).text(), /GAMMA SAS/);
+  const other = browser();
+  await other.post('/registro', account('tpl2@test.local'));
+  assert.equal((await other.get(docUrl)).status, 404);
+  assert.equal((await other.get(`${docUrl}/word`)).status, 404);
+  assert.equal((await other.post(`${docUrl}/eliminar`)).status, 404);
+
+  // Unpublishing hides the template but the client keeps the document
+  await law.post('/admin/plantillas/nda-mutuo', { body: original, action: 'unpublish' });
+  assert.equal((await c.get('/plantillas/nda-mutuo')).status, 404);
+  assert.equal((await c.get(docUrl)).status, 200);
+
+  // Review request opens a case with the document attached
+  const review = await c.post(`${docUrl}/revision`);
+  const caseUrl = review.headers.get('location');
+  assert.match(caseUrl, /^\/portal\/casos\/\d+$/);
+  assert.match(await (await c.get(caseUrl)).text(), /Gamma SAS\.doc/);
+
+  await c.post(`${docUrl}/eliminar`);
+  assert.equal((await c.get(docUrl)).status, 404);
+});

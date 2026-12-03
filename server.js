@@ -4,6 +4,8 @@ const firm = require('./config/firm');
 const sec = require('./src/security');
 const { helpers } = require('./src/format');
 const { get, run, now } = require('./src/db');
+const { anyPublished } = require('./src/templates');
+const library = require('./src/routes/library');
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -44,6 +46,7 @@ app.use((req, res, next) => {
     path: req.path,
     csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
     year: new Date().getFullYear(),
+    hasTemplates: anyPublished(),
   });
   // Pages with personal data must never be cached by shared caches.
   res.set('Cache-Control', 'no-store');
@@ -54,13 +57,16 @@ app.use(sec.csrfProtect);
 
 // Private and account pages must stay out of search engines.
 app.use((req, res, next) => {
-  if (/^\/(portal|admin|cuenta|ingresar|registro|recuperar|restablecer)(\/|$)/.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
+  if (/^\/(portal|admin|documentos|cuenta|ingresar|registro|recuperar|restablecer)(\/|$)/.test(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
   next();
 });
 
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));
+app.use('/', library.pub);
+app.use('/documentos', library.docs);
 app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
+app.use('/admin', sec.requireAdmin, library.admin);
 app.use('/admin', sec.requireAdmin, require('./src/routes/admin'));
 
 app.use((req, res) => res.status(404).render('error', { title: '404', code: 404 }));

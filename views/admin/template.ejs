@@ -1,0 +1,40 @@
+<%- include('../partials/top') %>
+<section class="wrap section">
+  <p><a href="/admin/plantillas">← <%= tr('Plantillas', 'Templates') %></a></p>
+  <div class="head-row">
+    <h1><%= t.title.es %></h1>
+    <span class="badge badge-large <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
+  </div>
+  <%- include('../partials/errors') %>
+  <div class="two-col doc-layout">
+    <div>
+      <form method="post" action="/admin/plantillas/<%= t.id %>" class="stack">
+        <%- csrfField %>
+        <label for="body"><%= tr('Texto de la plantilla', 'Template text') %></label>
+        <textarea id="body" name="body" rows="28" class="mono" spellcheck="true" lang="es"><%= body %></textarea>
+        <p class="hint"><%= tr('Línea en blanco = párrafo nuevo. "# " título. "## " encabezado de cláusula. {{campo}} inserta una respuesta; {{campo|upper}} en mayúsculas; {{#if campo}}…{{/if}} conserva el pasaje solo si el campo se llenó.', 'Blank line = new paragraph. "# " title. "## " clause heading. {{field}} inserts an answer; {{field|upper}} in capitals; {{#if field}}…{{/if}} keeps the passage only if the field was filled in.') %></p>
+        <div class="actions">
+          <button class="btn btn-ghost" name="action" value="save" type="submit"><%= tr('Guardar texto', 'Save text') %></button>
+          <% if (t.published) { %>
+            <button class="btn btn-ghost" name="action" value="unpublish" type="submit"><%= tr('Guardar y retirar de la biblioteca', 'Save and unpublish') %></button>
+          <% } else { %>
+            <button class="btn" name="action" value="publish" type="submit"><%= tr('Aprobar y publicar', 'Approve and publish') %></button>
+          <% } %>
+          <% if (t.edited) { %><button class="link" name="action" value="reset" type="submit"><%= tr('Restaurar texto original', 'Restore original text') %></button><% } %>
+        </div>
+      </form>
+      <section class="panel">
+        <h2><%= tr('Campos disponibles', 'Available fields') %></h2>
+        <ul class="plain field-list">
+          <% fields.forEach((f) => { %><li><code>{{<%= f.name %>}}</code> <%= f.label.es %><%= f.required ? '' : ' · ' + tr('opcional', 'optional') %></li><% }) %>
+        </ul>
+        <p><a href="/plantillas/<%= t.id %>"><%= tr('Probar el formulario como cliente', 'Try the form as a client') %> →</a></p>
+      </section>
+    </div>
+    <div>
+      <p class="label"><%= tr('Vista previa con datos de ejemplo', 'Preview with sample data') %></p>
+      <article class="paper" lang="es"><%- preview %></article>
+    </div>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

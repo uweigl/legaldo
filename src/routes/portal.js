@@ -31,7 +31,8 @@ r.get('/', (req, res) => {
     req.user.id,
     new Date(Date.now() - 3600e3).toISOString()
   );
-  res.render('portal/dashboard', { title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services });
+  const myDocs = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
+  res.render('portal/dashboard', { title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {

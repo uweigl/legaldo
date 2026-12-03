@@ -1,0 +1,33 @@
+<%- include('../partials/top') %>
+<section class="wrap section page-head">
+  <p class="eyebrow"><%= tr('Plantillas de documentos', 'Document templates') %></p>
+  <h1><%= tr('Su documento listo en minutos', 'Your document ready in minutes') %></h1>
+  <p class="lead"><%= tr('Responda unas preguntas y obtenga un documento redactado conforme a la ley dominicana, listo para imprimir, descargar en Word y firmar. Gratis con su cuenta.', 'Answer a few questions and get a document drafted under Dominican law, ready to print, download in Word and sign. Free with your account.') %></p>
+  <% if (lang === 'en') { %><p class="hint">Documents are generated in Spanish, the language of Dominican courts, notaries and registries.</p><% } %>
+</section>
+
+<% if (!templates.length) { %>
+  <section class="wrap section-tight"><p class="panel empty-state"><%= tr('Estamos preparando la biblioteca de plantillas. Mientras tanto, un abogado puede redactar el documento que necesita.', 'We are preparing the template library. Meanwhile, a lawyer can draft the document you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p></section>
+<% } %>
+
+<% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
+<section class="wrap section-tight" id="<%= c.id %>">
+  <h2><%= L(c.name) %></h2>
+  <div class="tpl-grid">
+    <% items.forEach((t) => { %>
+      <a class="tpl-card" href="/plantillas/<%= t.id %>">
+        <strong><%= L(t.title) %></strong>
+        <span><%= L(t.summary) %></span>
+        <% if (!t.published) { %><span class="badge badge-received"><%= tr('Borrador, no publicada', 'Draft, not published') %></span><% } %>
+      </a>
+    <% }) %>
+  </div>
+</section>
+<% }) %>
+
+<section class="wrap section narrow center">
+  <h2><%= tr('¿Su caso no cabe en una plantilla?', 'Does your case not fit a template?') %></h2>
+  <p><%= tr('Las plantillas sirven para situaciones sencillas. Si hay mucho dinero en juego o algo fuera de lo común, pida que un abogado lo redacte o revise.', 'Templates suit simple situations. If a lot of money is at stake or something is unusual, have a lawyer draft or review it.') %></p>
+  <p class="actions center"><a class="btn" href="/empezar?servicio=contrato"><%= tr('Pedir redacción o revisión', 'Request drafting or review') %></a></p>
+</section>
+<%- include('../partials/bottom') %>

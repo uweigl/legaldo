@@ -52,6 +52,14 @@ node scripts/set-password.js reset cliente@correo.com
 3. **Back up `DATA_DIR`** daily, encrypted. It contains the database and every client document.
 4. Configure email (see below). Until then, nobody is emailed and clients cannot reset their own password.
 
+## Template library
+
+`/plantillas` offers fill-in Dominican documents (16 to start: NDA, services contract, employment contract, lease, vehicle sale, debt acknowledgment, special power of attorney and more). A client answers a form and gets the document in their portal, to print or save as PDF, download in Word, edit, or send to the lawyer for a paid review.
+
+- **Nothing is public until the lawyer approves it.** Every template starts unpublished. In the admin panel, *Plantillas* shows each text with a sample preview; edit it if needed and press *Aprobar y publicar*. `npm run seed` publishes all of them for demo purposes only.
+- Documents are generated in Spanish; the forms are bilingual.
+- Template texts live in `templates/*.js`. To add one, copy an existing entry: fields, signature lines and a body using `{{campo}}`, `{{campo|upper}}` and `{{#if campo}}…{{/if}}`.
+
 ## Security built in
 
 - Passwords hashed with scrypt; sessions are random tokens stored hashed, in `HttpOnly`, `SameSite=Lax` cookies.
@@ -68,7 +76,6 @@ Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` (any SMTP
 
 - Online card payments (payment is by bank transfer with proof upload).
 - Recurring billing for the yearly and monthly services (attorney plans, registered office, compliance, trademark monitoring): they are quoted and renewed by hand.
-- Self-serve document templates.
 - More than one lawyer account with separate caseloads (multiple admins work, but all see all cases).
 
 See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offering and which gaps remain.
