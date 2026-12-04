@@ -2,7 +2,7 @@
 const crypto = require('node:crypto');
 const express = require('express');
 const sec = require('../security');
-const { get, run, now } = require('../db');
+const { get, all, run, now } = require('../db');
 const { notify } = require('../notify');
 
 const r = express.Router();
@@ -53,7 +53,7 @@ r.post('/restablecer/:token', (req, res) => {
 
 // ---------- account settings ----------
 const accountView = (req, res, status, errors) =>
-  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account'), errors });
+  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account'), errors, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id) });
 
 r.get('/cuenta', sec.requireAuth, (req, res) => accountView(req, res, 200, []));
 
@@ -79,6 +79,24 @@ r.post('/cuenta/clave', sec.requireAuth, (req, res) => {
   sec.createSession(res, req.user.id);
   res.flash('ok', 'Contraseña cambiada.', 'Password changed.');
   res.redirect('/cuenta');
+});
+
+// People the client allows the firm to talk to about their matters.
+const MAX_CONTACTS = 5;
+r.post('/cuenta/contactos', sec.requireAuth, (req, res) => {
+  const name = clean(req.body.name, 120), relation = clean(req.body.relation, 80), contact = clean(req.body.contact, 120);
+  const errors = [];
+  if (name.length < 3 || !relation || contact.length < 5) errors.push({ es: 'Indique nombre, relación y un teléfono o correo de la persona.', en: 'Enter the person’s name, relationship and a phone or email.' });
+  if (get('SELECT COUNT(*) AS n FROM authorized_contacts WHERE user_id = ?', req.user.id).n >= MAX_CONTACTS) errors.push({ es: `Puede autorizar hasta ${MAX_CONTACTS} personas.`, en: `You can authorize up to ${MAX_CONTACTS} people.` });
+  if (errors.length) return accountView(req, res, 400, errors);
+  run('INSERT INTO authorized_contacts (user_id, name, relation, contact, created_at) VALUES (?,?,?,?,?)', req.user.id, name, relation, contact, now());
+  res.flash('ok', 'Persona autorizada agregada.', 'Authorized person added.');
+  res.redirect('/cuenta#contactos');
+});
+r.post('/cuenta/contactos/:id/eliminar', sec.requireAuth, (req, res) => {
+  run('DELETE FROM authorized_contacts WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
+  res.flash('ok', 'Autorización retirada.', 'Authorization removed.');
+  res.redirect('/cuenta#contactos');
 });
 
 module.exports = r;

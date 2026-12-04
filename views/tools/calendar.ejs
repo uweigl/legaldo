@@ -1,0 +1,19 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section">
+  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= L(tool.text) %></p>
+  <% calendar.forEach((g) => { %>
+  <h2><%= L(g.title) %></h2>
+  <div class="table-scroll"><table class="wrap-cells">
+    <thead><tr><th><%= tr('Cuándo', 'When') %></th><th><%= tr('Obligación', 'Obligation') %></th><th><%= tr('Ante', 'With') %></th></tr></thead>
+    <tbody><% g.items.forEach((i) => { const s = services.byId[i.service]; %>
+      <tr><td><strong><%= L(i.when) %></strong></td><td><%= L(i.text) %><% if (s) { %> <a href="/empezar?servicio=<%= s.id %>"><%= tr('Lo hacemos por usted', 'We handle it for you') %> →</a><% } %></td><td><%= i.who %></td></tr>
+    <% }) %></tbody>
+  </table></div>
+  <% }) %>
+  <p class="hint"><%= tr('DGII: Dirección General de Impuestos Internos. TSS: Tesorería de la Seguridad Social. MT: Ministerio de Trabajo. CCP: Cámara de Comercio y Producción. Cuando la fecha cae en día no laborable pasa al siguiente día hábil. Las fechas son las habituales y pueden cambiar: confirme siempre en el calendario oficial de cada institución. No todas las obligaciones aplican a todos los negocios.', 'DGII: tax administration. TSS: Social Security Treasury. MT: Ministry of Labour. CCP: Chamber of Commerce. A date falling on a non-working day moves to the next business day. These are the usual dates and may change: always confirm in each agency’s official calendar. Not every obligation applies to every business.') %></p>
+  <p class="actions"><a class="btn" href="/empezar?servicio=cumplimiento"><%= tr('Que la firma lleve mi cumplimiento', 'Have the firm run my compliance') %></a> <a class="btn btn-ghost" href="/herramientas/salud-empresa"><%= tr('Hacer el chequeo legal', 'Take the legal checkup') %></a></p>
+</section>
+<%- include('../partials/bottom') %>

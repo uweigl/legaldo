@@ -12,6 +12,7 @@
           <th><%= tr('Correo', 'Email') %></th>
           <th><%= tr('Teléfono', 'Phone') %></th>
           <th><%= tr('País', 'Country') %></th>
+          <th><%= tr('Personas autorizadas', 'Authorized people') %></th>
           <th class="num"><%= tr('Casos', 'Cases') %></th>
           <th><%= tr('Desde', 'Since') %></th>
         </tr>
@@ -23,6 +24,7 @@
             <td><a href="mailto:<%= u.email %>"><%= u.email %></a></td>
             <td><%= u.phone || '—' %></td>
             <td><%= u.country || '—' %></td>
+            <td class="wrap-cell"><%= u.authorized || '—' %></td>
             <td class="num"><%= u.n_cases %></td>
             <td><%= fmtDate(u.created_at) %></td>
           </tr>

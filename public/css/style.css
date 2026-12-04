@@ -401,3 +401,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .ai-bullet { padding-left: 1rem; text-indent: -1rem; margin: 0.3rem 0; }
 details summary { cursor: pointer; font-weight: 600; margin: 1rem 0; }
 fieldset[hidden] { display: none; }
+
+/* glossary */
+.glossary dt { font-weight: 600; margin-top: 1rem; }
+.glossary dd { margin: 0.15rem 0 0; color: #4a4947; }
+.contact-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.wrap-cells td, td.wrap-cell { white-space: normal; min-width: 9rem; }

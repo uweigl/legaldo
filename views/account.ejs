@@ -55,5 +55,27 @@
       <div><button class="btn btn-ghost" type="submit"><%= tr('Cambiar contraseña', 'Change password') %></button></div>
     </fieldset>
   </form>
+
+  <% if (user.role !== 'admin') { %>
+  <div class="form" id="contactos">
+    <fieldset>
+      <legend><%= tr('Personas autorizadas', 'Authorized people') %></legend>
+      <p class="hint"><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí. Puede retirarlo cuando quiera.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, partner or assistant too, add them here. You can remove them at any time.') %></p>
+      <% if (contacts.length) { %><ul class="plain contact-list"><% contacts.forEach((c) => { %>
+        <li><span><strong><%= c.name %></strong> · <%= c.relation %> · <%= c.contact %></span>
+          <form method="post" action="/cuenta/contactos/<%= c.id %>/eliminar"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar', 'Remove') %></button></form></li>
+      <% }) %></ul><% } %>
+      <form method="post" action="/cuenta/contactos">
+        <%- csrfField %>
+        <div class="field-row">
+          <div class="field"><label for="c-name"><%= tr('Nombre completo', 'Full name') %></label><input id="c-name" name="name" required maxlength="120"></div>
+          <div class="field"><label for="c-relation"><%= tr('Relación con usted', 'Relationship to you') %></label><input id="c-relation" name="relation" required maxlength="80" placeholder="<%= tr('Ej.: esposa, socio', 'E.g. spouse, partner') %>"></div>
+          <div class="field"><label for="c-contact"><%= tr('Teléfono o correo', 'Phone or email') %></label><input id="c-contact" name="contact" required maxlength="120"></div>
+        </div>
+        <div><button class="btn btn-ghost" type="submit"><%= tr('Autorizar a esta persona', 'Authorize this person') %></button></div>
+      </form>
+    </fieldset>
+  </div>
+  <% } %>
 </section>
 <%- include('partials/bottom') %>

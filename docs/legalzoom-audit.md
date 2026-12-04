@@ -111,6 +111,8 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 | Subscription billing and card payments | Plans and yearly services are in the catalog, but charging and renewal are manual. |
 | Bookkeeping delivery | Listed as `contabilidad`, but it depends on partner accountants you have yet to appoint. Remove it if you will not offer it. |
 | Other free tools | **Built**: see "Free tools coverage" below. Name and trademark availability link to ONAPI's own search, since ONAPI offers no data feed. |
+| Satisfaction guarantee page | A refund promise is a commercial and ethical decision for the firm; none is published. |
+| Careers, press, partner and attorney-network pages | Corporate pages, not services; add when the firm needs them. |
 | Business Advisory Plan | I could not read what distinguishes it from the Business Attorney Plan; only the two main plans are mirrored. |
 | Partner products (banking, insurance, websites) | Third-party referrals; need commercial agreements. |
 | Immigration | Not a LegalZoom line and excluded from this firm's launch scope. |
@@ -126,7 +128,18 @@ Note for the lawyer on e-signature: it is a simple electronic signature tied to 
 | Business health check | `/herramientas/salud-empresa` |
 | Estate planning quiz | `/herramientas/plan-patrimonial` |
 | Personal injury settlement calculator | Replaced by `/herramientas/prestaciones-laborales`, the calculation Dominican clients actually ask for |
-| Articles and guides | `/guias` (six guides to start) |
+| Operating agreement gap checker, single- vs multi-member decider | `/herramientas/estatutos-socios` |
+| Corporate formalities gap checker | `/herramientas/formalidades-societarias` |
+| Payroll tax registration checklist | `/herramientas/registro-empleador` (RNC, TSS, Ministry of Labour) |
+| Bookkeeping health score | `/herramientas/salud-contable` |
+| Business compliance check, compliance calendar | `/herramientas/calendario-cumplimiento` |
+| EIN requirement checker | Guide `/guias/necesito-rnc` |
+| Name generator pages by industry | Activity suggestions inside the name generator |
+| Compare pages (formation, IP, estate planning) | Guides `srl-eirl-sas`, `proteger-propiedad-intelectual`, `testamento-poder-fideicomiso` |
+| Business glossary | `/glosario` (44 Dominican terms) |
+| About us, Security | `/nosotros`, `/seguridad` |
+| Account: authorized contacts | *Mi cuenta* → people the firm may inform; the lawyer sees them in the client list |
+| Articles and guides | `/guias` (nine guides) |
 | Contact / call us | `/contacto` |
 
 Removed as US-only: franchise tax estimator (state franchise taxes), S-corp election deadline calculator, 501(c)(3) eligibility checker, federal and state grant search.

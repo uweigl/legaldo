@@ -438,9 +438,11 @@ test('free tools: calculations and pages', async () => {
   assert.ok(T.checkName('Servicios Comercial', 'srl').notes.some((n) => n.level === 'bad'));
   assert.equal(T.checkName('Larimar Tech', 'srl').full, 'Larimar Tech, S. R. L.');
   const services = require('../config/services');
-  for (const x of [...T.businessCheck, ...T.estateCheck]) if (x.service) assert.ok(services.byId[x.service], `service ${x.service}`);
+  for (const x of [...T.businessCheck, ...T.estateCheck, ...T.bylawsCheck, ...T.formalitiesCheck, ...T.employerCheck, ...T.booksCheck]) if (x.service) assert.ok(services.byId[x.service], `service ${x.service}`);
   for (const f of Object.values(T.formation)) assert.ok(services.byId[f.service]);
   for (const g of require('../config/guides')) assert.ok(services.byId[g.service]);
+  for (const g of T.calendar) for (const i of g.items) assert.ok(services.byId[i.service], i.service);
+  for (const t of require('../config/glossary')) if (t.service) assert.ok(services.byId[t.service], t.service);
 
   const b = browser();
   for (const p of require('../src/routes/tools').paths) assert.equal((await b.get(p)).status, 200, p);
@@ -450,6 +452,11 @@ test('free tools: calculations and pages', async () => {
   assert.match(await (await b.get('/herramientas/nombre-empresa?palabra=larimar&sector=cafe&tipo=srl')).text(), /Larimar Cafe, S\. R\. L\./);
   const answers = Object.fromEntries(T.estateCheck.map((x) => [x.id, 'si']));
   assert.match(await (await b.get('/herramientas/plan-patrimonial?' + new URLSearchParams({ ...answers, testamento: 'no' }))).text(), /6 de 7/);
+  // a single-owner company is not asked the partner questions
+  const solo = Object.fromEntries(T.bylawsCheck.filter((x) => !x.onlyIf).map((x) => [x.id, x.id === 'varios' ? 'no' : 'si']));
+  assert.match(await (await b.get('/herramientas/estatutos-socios?' + new URLSearchParams(solo))).text(), /4 de 4/);
+  assert.match(await (await b.get('/herramientas/calendario-cumplimiento')).text(), /IT-1/);
+  assert.match(await (await b.get('/glosario')).text(), /Deslinde/);
   assert.equal((await b.get('/guias/no-existe')).status, 404);
   // AI review stays off unless explicitly enabled
   assert.equal((await b.get('/herramientas/revisar-documento')).status, 404);

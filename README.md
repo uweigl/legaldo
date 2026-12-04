@@ -64,7 +64,10 @@ node scripts/set-password.js reset cliente@correo.com
 ## Free tools, guides and contact
 
 - `/herramientas`: formation requirements by company type, name generator and name-rule checker (availability is confirmed at ONAPI; the page links there), trademark class finder (45 Nice classes), business legal checkup, estate planning checkup and a severance (prestaciones laborales) calculator. Logic lives in `src/tools.js`. Nothing a visitor enters is stored.
-- `/guias`: six plain-language guides (`config/guides.js`), each linked to a service.
+- More checkups under `/herramientas`: bylaws and partner agreement, corporate formalities, employer registration, bookkeeping, and a compliance calendar of recurring DGII, TSS, Ministry of Labour and Chamber of Commerce dates.
+- `/glosario` (`config/glossary.js`), `/nosotros` and `/seguridad`.
+- In *Mi cuenta* a client can list up to five people the firm may inform about their matters; they appear in the lawyer's client list.
+- `/guias`: nine plain-language guides (`config/guides.js`), each linked to a service.
 - `/contacto`: phone, WhatsApp, email, hours.
 - **AI document review** (`/herramientas/revisar-documento`) is off by default. It sends the client's pasted text to Anthropic's API and returns a plain-language summary and points to check; it requires login, a consent tick and is limited to 10 per day per user. To enable it set `AI_REVIEW=on` and `ANTHROPIC_API_KEY`. It has not been run against the live API yet: test it before announcing it.
 

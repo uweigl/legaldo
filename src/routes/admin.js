@@ -195,7 +195,8 @@ r.post('/consultas/:id', (req, res) => {
 
 r.get('/clientes', (req, res) => {
   const rows = all(
-    `SELECT u.*, (SELECT COUNT(*) FROM cases c WHERE c.user_id = u.id) AS n_cases
+    `SELECT u.*, (SELECT COUNT(*) FROM cases c WHERE c.user_id = u.id) AS n_cases,
+            (SELECT GROUP_CONCAT(a.name || ' (' || a.relation || ', ' || a.contact || ')', '; ') FROM authorized_contacts a WHERE a.user_id = u.id) AS authorized
        FROM users u WHERE u.role = 'client' ORDER BY u.id DESC`
   );
   res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), rows });

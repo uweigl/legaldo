@@ -1,0 +1,16 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="eyebrow"><%= tr('Glosario', 'Glossary') %></p>
+  <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
+  <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const letters = [...new Set(sorted.map((t) => t.term[0].toUpperCase()))]; %>
+  <nav class="filters" aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
+  <% letters.forEach((l) => { %>
+  <h2 id="letra-<%= l %>"><%= l %></h2>
+  <dl class="glossary"><% sorted.filter((t) => t.term[0].toUpperCase() === l).forEach((t) => { const s = services.byId[t.service]; %>
+    <dt><%= t.term %><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %></dt>
+    <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios#<%= s.id %>"><%= L(s.name) %> →</a><% } %></dd>
+  <% }) %></dl>
+  <% }) %>
+  <p class="hint"><%= tr('Definiciones generales con fines informativos.', 'General definitions for information only.') %></p>
+</section>
+<%- include('partials/bottom') %>

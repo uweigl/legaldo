@@ -2,6 +2,7 @@
 const express = require('express');
 const services = require('../../config/services');
 const guides = require('../../config/guides');
+const glossary = require('../../config/glossary');
 const sec = require('../security');
 const T = require('../tools');
 const ai = require('../ai-review');
@@ -19,7 +20,7 @@ r.get('/herramientas/requisitos-constitucion', (req, res) =>
 r.get('/herramientas/nombre-empresa', (req, res) => {
   const type = T.DESIGNATORS[req.query.tipo] ? req.query.tipo : '';
   render(res, 'nombre-empresa', 'tools/name', {
-    q: req.query, designators: T.DESIGNATORS,
+    q: req.query, designators: T.DESIGNATORS, sectors: T.SECTORS,
     check: req.query.nombre ? T.checkName(req.query.nombre, type) : null,
     ideas: req.query.palabra ? T.suggestNames(req.query.palabra, req.query.sector).map((n) => T.checkName(n, type).full) : null,
   });
@@ -31,6 +32,12 @@ r.get('/herramientas/clase-marca', (req, res) =>
 const check = (id, questions, intro) => (req, res) => render(res, id, 'tools/check', { questions, intro, q: req.query, result: T.runCheck(questions, req.query) });
 r.get('/herramientas/salud-empresa', check('salud-empresa', T.businessCheck, { es: 'Responda con sinceridad; no guardamos sus respuestas.', en: 'Answer honestly; we do not store your answers.' }));
 r.get('/herramientas/plan-patrimonial', check('plan-patrimonial', T.estateCheck, { es: 'Siete preguntas sobre lo esencial para proteger a su familia.', en: 'Seven questions on the essentials to protect your family.' }));
+
+r.get('/herramientas/estatutos-socios', check('estatutos-socios', T.bylawsCheck, { es: 'Revise sus estatutos mientras responde.', en: 'Have your bylaws at hand while you answer.' }));
+r.get('/herramientas/formalidades-societarias', check('formalidades-societarias', T.formalitiesCheck, { es: 'Ocho hábitos que protegen la responsabilidad limitada.', en: 'Eight habits that protect limited liability.' }));
+r.get('/herramientas/registro-empleador', check('registro-empleador', T.employerCheck, { es: 'Marque lo que ya tiene resuelto.', en: 'Mark what you already have in place.' }));
+r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es: 'Responda pensando en los últimos doce meses.', en: 'Answer with the last twelve months in mind.' }));
+r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) =>
   render(res, 'prestaciones-laborales', 'tools/severance', { q: req.query, result: req.query.salario ? T.severance(req.query) : null, tried: Boolean(req.query.salario) }));
@@ -66,7 +73,10 @@ r.get('/guias/:id', (req, res) => {
   if (!guide) return res.status(404).render('error', { title: '404', code: 404 });
   res.render('guides', { title: res.locals.L(guide.title), guides, guide, services });
 });
+r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), terms: glossary, services }));
+r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la firma', 'About the firm') }));
+r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality') }));
 r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
 
-const paths = ['/herramientas', ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto'];
+const paths = ['/herramientas', ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
 module.exports = { router: r, paths };

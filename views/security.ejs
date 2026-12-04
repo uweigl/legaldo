@@ -1,0 +1,24 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="eyebrow"><%= tr('Seguridad', 'Security') %></p>
+  <h1><%= tr('Cómo protegemos su información', 'How we protect your information') %></h1>
+  <p class="lead"><%= tr('Sus asuntos legales están cubiertos por el secreto profesional del abogado. Estas son las medidas técnicas que lo acompañan.', 'Your legal matters are covered by lawyer–client confidentiality. These are the technical measures behind it.') %></p>
+  <h2><%= tr('Su cuenta', 'Your account') %></h2>
+  <ul>
+    <li><%= tr('Las contraseñas se guardan cifradas de forma irreversible; nadie en la firma puede verlas.', 'Passwords are stored with one-way hashing; nobody at the firm can see them.') %></li>
+    <li><%= tr('Al cambiar la contraseña se cierran las sesiones en sus otros dispositivos.', 'Changing your password signs you out on your other devices.') %></li>
+    <li><%= tr('Los intentos de ingreso están limitados para frenar ataques.', 'Sign-in attempts are limited to slow down attacks.') %></li>
+  </ul>
+  <h2><%= tr('Sus documentos', 'Your documents') %></h2>
+  <ul>
+    <li><%= tr('Solo usted y la firma pueden abrir los archivos de su caso.', 'Only you and the firm can open the files in your case.') %></li>
+    <li><%= tr('Los correos que enviamos no incluyen detalles del caso: solo avisan que hay algo nuevo en el portal.', 'Our emails never include case details: they only say something new is waiting in the portal.') %></li>
+    <li><%= tr('Cada firma electrónica deja constancia de fecha, hora y huella del documento.', 'Each electronic signature records date, time and a fingerprint of the document.') %></li>
+  </ul>
+  <h2><%= tr('Sin rastreadores', 'No trackers') %></h2>
+  <p><%= tr('Este sitio no usa publicidad, redes de seguimiento ni programas de terceros.', 'This site uses no advertising, tracking networks or third-party scripts.') %></p>
+  <p><%= tr('Las herramientas gratuitas no guardan lo que usted escribe.', 'The free tools do not store what you enter.') %> <a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a></p>
+  <h2><%= tr('Cuídese del fraude', 'Beware of fraud') %></h2>
+  <p><%= tr('La firma nunca le pedirá su contraseña. Los datos bancarios para pagar solo aparecen dentro de su portal; desconfíe de cuentas distintas enviadas por correo o mensaje y confírmelas con nosotros.', 'The firm will never ask for your password. Bank details for payment appear only inside your portal; distrust different accounts sent by email or message and confirm them with us.') %></p>
+</section>
+<%- include('partials/bottom') %>

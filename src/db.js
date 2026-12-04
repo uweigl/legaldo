@@ -126,6 +126,15 @@ CREATE TABLE IF NOT EXISTS generated_docs (
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS generated_docs_user ON generated_docs(user_id);
+CREATE TABLE IF NOT EXISTS authorized_contacts (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  relation TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS authorized_contacts_user ON authorized_contacts(user_id);
 `);
 
 // Additive migrations for databases created by earlier versions.
