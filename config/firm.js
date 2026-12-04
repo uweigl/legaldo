@@ -4,7 +4,7 @@ module.exports = {
   name: 'LegalDO',
   casePrefix: 'LD',
   lawyer: {
-    name: 'Lic. [Nombre del Abogado]',
+    name: 'Lic. Alanna Estrella Sanchez',
     bar: 'Matrícula CARD No. [00000-000-00]',
   },
   email: 'contacto@example.com',

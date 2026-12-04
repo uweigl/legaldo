@@ -2,7 +2,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="brand"><span class="brand-mark" aria-hidden="true">§</span><%= firm.name %></p>
+      <p class="brand"><img class="brand-mark" src="/img/logo-mark-light.svg" alt="" width="34" height="34"><% if (firm.name === 'LegalDO') { %><span class="brand-word">Legal<span>DO</span></span><% } else { %><%= firm.name %><% } %></p>
       <p><%= firm.lawyer.name %><br><%= firm.lawyer.bar %></p>
       <p><%= firm.address %></p>
     </div>

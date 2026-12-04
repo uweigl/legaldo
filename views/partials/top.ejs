@@ -8,6 +8,7 @@
   <meta property="og:title" content="<%= locals.title ? title + ' · ' : '' %><%= firm.name %>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'es_DO' %>">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/app.js" defer></script>
 </head>
@@ -15,7 +16,7 @@
 <a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content') %></a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">§</span><%= firm.name %></a>
+    <a class="brand" href="/" aria-label="<%= firm.name %>"><img class="brand-mark" src="/img/logo-mark.svg" alt="" width="34" height="34"><% if (firm.name === 'LegalDO') { %><span class="brand-word">Legal<span>DO</span></span><% } else { %><%= firm.name %><% } %></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
     <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
       <% if (user && user.role === 'admin') { %>

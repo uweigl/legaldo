@@ -94,3 +94,7 @@ See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offerin
 ## Fonts
 
 Body text is Work Sans and headings are Fraunces, both under the SIL Open Font License and served from `public/fonts/` (licence texts included). No third-party font service is used.
+
+## Logo, illustrations and photos
+
+The logo, area icons and illustrations are original SVG files in `public/img/`. Real photos are optional: save the lawyer's portrait as `public/img/abogada.jpg` and an office photo as `public/img/oficina.jpg` (`.webp` or `.png` also work) and they appear on `/nosotros`.

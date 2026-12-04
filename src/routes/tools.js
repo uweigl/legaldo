@@ -1,4 +1,6 @@
 // Free tools, guides, contact page and optional AI document review.
+const fs = require('node:fs');
+const path = require('node:path');
 const express = require('express');
 const services = require('../../config/services');
 const guides = require('../../config/guides');
@@ -74,7 +76,10 @@ r.get('/guias/:id', (req, res) => {
   res.render('guides', { title: res.locals.L(guide.title), guides, guide, services });
 });
 r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), terms: glossary, services }));
-r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la firma', 'About the firm') }));
+// Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.
+const photo = (name) => ['jpg', 'webp', 'png'].map((e) => `${name}.${e}`).find((f) => fs.existsSync(path.join(__dirname, '../../public/img', f)));
+const photos = () => ({ lawyer: photo('abogada') && `/img/${photo('abogada')}`, office: photo('oficina') && `/img/${photo('oficina')}` });
+r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la firma', 'About the firm'), photos: photos() }));
 r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality') }));
 r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
 

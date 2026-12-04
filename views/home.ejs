@@ -42,6 +42,7 @@
   <div class="grid-4">
     <% services.areas.forEach((a) => { %>
       <article class="card">
+        <img class="area-icon" src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56" loading="lazy">
         <h3><%= L(a.name) %></h3>
         <p><%= L(a.blurb) %></p>
         <ul class="plain">
@@ -57,7 +58,10 @@
 
 <section class="section band" id="como-funciona">
   <div class="wrap">
+    <div class="split"><div>
     <h2><%= tr('Cómo funciona', 'How it works') %></h2>
+    <p class="lead"><%= tr('Cuatro pasos, todos desde su teléfono o computadora.', 'Four steps, all from your phone or computer.') %></p></div>
+    <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320" loading="lazy"></div>
     <ol class="steps">
       <li>
         <h3><%= tr('Cuéntenos su caso', 'Tell us about your case') %></h3>
@@ -80,7 +84,9 @@
 </section>
 
 <section class="section wrap">
-  <h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office') %></h2>
+  <div class="split"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320" loading="lazy">
+  <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office') %></h2>
+  <p class="lead"><%= tr('Su abogado está en Santo Domingo; usted puede estar en cualquier parte.', 'Your lawyer is in Santo Domingo; you can be anywhere.') %></p></div></div>
   <div class="grid-4">
     <article class="card card-flat">
       <h3><%= tr('Vive en el país', 'You live in the DR') %></h3>

@@ -4,8 +4,10 @@
   <h1><%= tr('Una firma de abogados que trabaja donde usted está', 'A law firm that works wherever you are') %></h1>
   <p class="lead"><%= tr(`${firm.name} es una firma dominicana que presta sus servicios en línea: usted explica su caso, recibe un precio por escrito y sigue cada paso desde su portal.`, `${firm.name} is a Dominican law firm that works online: you explain your case, get a written price and follow every step from your portal.`) %></p>
   <h2><%= tr('Quién responde por su caso', 'Who is responsible for your case') %></h2>
+  <% if (photos.lawyer) { %><img class="photo photo-portrait" src="<%= photos.lawyer %>" alt="<%= firm.lawyer.name %>" width="220" height="275"><% } %>
   <p><strong><%= firm.lawyer.name %></strong><br><%= firm.lawyer.bar %><br><%= firm.address %></p>
   <p><%= tr('Cada caso lo dirige un abogado inscrito en el Colegio de Abogados de la República Dominicana, sujeto al secreto profesional.', 'Every case is led by a lawyer admitted to the Dominican Bar Association and bound by professional secrecy.') %></p>
+  <% if (photos.office) { %><img class="photo" src="<%= photos.office %>" alt="<%= tr('Oficina de la firma', 'The firm’s office') %>" loading="lazy"><% } %>
   <h2><%= tr('Cómo trabajamos', 'How we work') %></h2>
   <ul>
     <li><%= tr('Precios publicados y cotización por escrito antes de empezar.', 'Published prices and a written quote before we start.') %></li>
