@@ -5,7 +5,7 @@
   <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
 </section>
 <section class="wrap section-tight"><div class="tpl-grid">
-  <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
+  <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
 </div></section>
 <% } else { const s = services.byId[guide.service]; %>
 <article class="wrap narrow section">

@@ -2,6 +2,13 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Fade sections in as they scroll into view
+  const items = document.querySelectorAll('.grid-4 > *, .steps > li, .tpl-grid > *, .service, main h2');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && items.length < 400) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); } });
+  }
+
   // Mobile menu
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('nav');

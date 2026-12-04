@@ -1,15 +1,16 @@
 <%- include('../partials/top') %>
-<section class="wrap section page-head">
-  <p class="eyebrow"><%= tr('Herramientas gratuitas', 'Free tools') %></p>
+<section class="wrap section page-head split">
+  <div><p class="eyebrow"><%= tr('Herramientas gratuitas', 'Free tools') %></p>
   <h1><%= tr('Resuelva sus primeras dudas en minutos', 'Answer your first questions in minutes') %></h1>
-  <p class="lead"><%= tr('Sin registro y sin costo. No guardamos lo que escriba.', 'No sign-up and no cost. We do not store what you enter.') %></p>
+  <p class="lead"><%= tr('Sin registro y sin costo. No guardamos lo que escriba.', 'No sign-up and no cost. We do not store what you enter.') %></p></div>
+  <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320">
 </section>
 <section class="wrap section-tight">
   <div class="tpl-grid">
-    <% catalog.forEach((t) => { %><a class="tpl-card" href="/herramientas/<%= t.id %>"><strong><%= L(t.name) %></strong><span><%= L(t.text) %></span></a><% }) %>
-    <% if (aiEnabled) { %><a class="tpl-card" href="/herramientas/revisar-documento"><strong><%= tr('Revisión de documento con IA', 'AI document review') %></strong><span><%= tr('Pegue un contrato y reciba un resumen con los puntos a vigilar.', 'Paste a contract and get a summary with points to watch.') %></span></a><% } %>
-    <% if (hasTemplates) { %><a class="tpl-card" href="/plantillas"><strong><%= tr('Plantillas de documentos', 'Document templates') %></strong><span><%= tr('Contratos, cartas y formularios listos para llenar.', 'Contracts, letters and forms ready to fill in.') %></span></a><% } %>
-    <a class="tpl-card" href="/guias"><strong><%= tr('Guías legales', 'Legal guides') %></strong><span><%= tr('Explicaciones claras de los trámites más comunes.', 'Plain explanations of the most common procedures.') %></span></a>
+    <% catalog.forEach((t) => { %><a class="tpl-card" href="/herramientas/<%= t.id %>"><img class="card-icon" src="/img/tool-<%= t.id %>.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(t.name) %></strong><span><%= L(t.text) %></span></a><% }) %>
+    <% if (aiEnabled) { %><a class="tpl-card" href="/herramientas/revisar-documento"><img class="card-icon" src="/img/tool-ia.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Revisión de documento con IA', 'AI document review') %></strong><span><%= tr('Pegue un contrato y reciba un resumen con los puntos a vigilar.', 'Paste a contract and get a summary with points to watch.') %></span></a><% } %>
+    <% if (hasTemplates) { %><a class="tpl-card" href="/plantillas"><img class="card-icon" src="/img/tool-plantillas.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Plantillas de documentos', 'Document templates') %></strong><span><%= tr('Contratos, cartas y formularios listos para llenar.', 'Contracts, letters and forms ready to fill in.') %></span></a><% } %>
+    <a class="tpl-card" href="/guias"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Guías legales', 'Legal guides') %></strong><span><%= tr('Explicaciones claras de los trámites más comunes.', 'Plain explanations of the most common procedures.') %></span></a>
   </div>
 </section>
 <section class="wrap section narrow">

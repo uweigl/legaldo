@@ -417,3 +417,38 @@ fieldset[hidden] { display: none; }
 .photo { max-width: 100%; height: auto; border-radius: var(--radius); margin: 1rem 0; display: block; }
 .photo-portrait { width: 220px; height: 275px; object-fit: cover; }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .split .illus { max-width: 300px; order: -1; } }
+
+/* livelier cards and motion */
+.card-icon { width: 3rem; height: 3rem; margin-bottom: 0.4rem; }
+.card, .tpl-card, .service, .btn { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; }
+.card:not(.card-flat):hover, .tpl-card:hover { transform: translateY(-3px); box-shadow: 0 2px 32px rgba(37, 36, 36, 0.12), 0 1px 6px rgba(37, 36, 36, 0.06); }
+.service:hover { border-color: var(--teal); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.tpl-card:hover .card-icon, .card:hover .area-icon { transform: rotate(-6deg) scale(1.08); }
+.card-icon, .area-icon { transition: transform 0.25s ease; }
+.page-head.split { margin-bottom: 0; }
+.page-head.split .illus { max-width: 320px; }
+.empty-state .illus { max-width: 240px; display: block; margin: 0 auto 1rem; }
+.trust-list li { position: relative; padding-left: 2.1rem; }
+.trust-list li::before { content: '✓'; position: absolute; left: 0; top: 0.15rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--coral); color: var(--ink); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+.steps li::before { background: var(--coral); color: var(--ink); font-weight: 600; }
+.score { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.score h2 { margin: 0 0 0.3rem; }
+.score p { margin: 0; }
+.ring-track { fill: none; stroke: #e9e6e2; stroke-width: 12; }
+.ring-value { fill: none; stroke-width: 12; stroke-linecap: round; animation: ring 0.9s ease-out; }
+.ring text { font-family: var(--serif); font-size: 26px; font-weight: 600; fill: var(--ink); }
+.ring-good .ring-value { stroke: #11aa5e; }
+.ring-mid .ring-value { stroke: #f2b400; }
+.ring-low .ring-value { stroke: var(--coral); }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.illus { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .tpl-card, .btn, .card-icon, .area-icon { transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .illus, .ring-value { animation: none; }
+}

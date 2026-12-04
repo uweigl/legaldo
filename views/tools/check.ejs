@@ -7,8 +7,16 @@
 
   <% if (result) { %>
   <div class="panel panel-accent" id="resultado">
-    <p class="eyebrow"><%= tr('Resultado', 'Result') %></p>
-    <h2><%= result.ok %> <%= tr('de', 'of') %> <%= result.total %> <%= tr('puntos en orden', 'items in order') %></h2>
+    <% const pct = result.total ? Math.round((result.ok / result.total) * 100) : 100; const tone = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'; %>
+    <div class="score">
+      <svg class="ring ring-<%= tone %>" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="<%= pct %>%">
+        <circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-value" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="<%= pct %> 100" transform="rotate(-90 60 60)"/>
+        <text x="60" y="68" text-anchor="middle"><%= pct %>%</text>
+      </svg>
+      <div><p class="eyebrow"><%= tr('Resultado', 'Result') %></p>
+      <h2><%= result.ok %> <%= tr('de', 'of') %> <%= result.total %> <%= tr('puntos en orden', 'items in order') %></h2>
+      <p><%= tone === 'good' ? tr('Va muy bien.', 'You are in good shape.') : tone === 'mid' ? tr('Buen comienzo; quedan puntos por cerrar.', 'A good start; some items remain.') : tr('Hay varios puntos que conviene atender pronto.', 'Several items deserve attention soon.') %></p></div>
+    </div>
     <% if (!result.gaps.length) { %><p><%= tr('No detectamos pendientes con estas preguntas. Revise de nuevo cada año.', 'These questions found no gaps. Check again every year.') %></p><% } else { %>
     <p><%= tr('Pendientes detectados:', 'Gaps found:') %></p>
     <ul><% result.gaps.forEach((g) => { const s = services.byId[g.service]; %><li><%= L(g.fix) %> <% if (s) { %><a href="/empezar?servicio=<%= s.id %>"><%= L(s.name) %> →</a><% } %></li><% }) %></ul>

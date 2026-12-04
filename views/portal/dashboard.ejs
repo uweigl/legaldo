@@ -14,6 +14,7 @@
   <h2><%= tr('Mis casos', 'My cases') %></h2>
   <% if (!myCases.length) { %>
     <div class="panel empty-state">
+      <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320">
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
       <p><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
     </div>
