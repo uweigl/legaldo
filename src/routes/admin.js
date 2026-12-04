@@ -31,7 +31,7 @@ r.get('/', (req, res) => {
     new Date(Date.now() - 3600e3).toISOString()
   );
   const clients = get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n;
-  res.render('admin/dashboard', { title: res.locals.tr('Panel', 'Dashboard'), counts, attention, consultations, clients, services });
+  res.render('admin/dashboard', { title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services });
 });
 
 r.get('/casos', (req, res) => {

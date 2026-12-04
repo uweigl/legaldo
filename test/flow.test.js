@@ -100,7 +100,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(caseUrl, /^\/portal\/casos\/\d+$/);
   const caseId = caseUrl.split('/').pop();
   let html = await (await ana.get(caseUrl)).text();
-  assert.match(html, /BD-\d{4}-\d{4}/);
+  assert.match(html, /LD-\d{4}-\d{4}/);
   assert.match(html, /Constitución de SRL/);
 
   // Validation: weak password and duplicate email are refused

@@ -1,8 +1,8 @@
 // Everything that identifies the firm lives here. Replace the placeholders
 // (marked with [brackets]) before going live.
 module.exports = {
-  name: 'Bufete Digital RD',
-  casePrefix: 'BD',
+  name: 'LegalDO',
+  casePrefix: 'LD',
   lawyer: {
     name: 'Lic. [Nombre del Abogado]',
     bar: 'Matrícula CARD No. [00000-000-00]',

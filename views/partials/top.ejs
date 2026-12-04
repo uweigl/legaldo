@@ -19,7 +19,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
     <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
       <% if (user && user.role === 'admin') { %>
-        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Panel', 'Dashboard') %></a>
+        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
         <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a>

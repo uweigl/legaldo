@@ -1,6 +1,6 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section">
-  <p><a href="<%= user.role === 'admin' ? '/admin' : '/portal' %>">← <%= user.role === 'admin' ? tr('Panel', 'Dashboard') : tr('Mi portal', 'My portal') %></a></p>
+  <p><a href="<%= user.role === 'admin' ? '/admin' : '/portal' %>">← <%= user.role === 'admin' ? tr('Oficina Digital', 'Digital Office') : tr('Mi portal', 'My portal') %></a></p>
   <h1><%= tr('Mi cuenta', 'My account') %></h1>
   <%- include('partials/errors') %>
 
