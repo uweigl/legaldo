@@ -102,6 +102,10 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   let html = await (await ana.get(caseUrl)).text();
   assert.match(html, /LD-\d{4}-\d{4}/);
   assert.match(html, /Constitución de SRL/);
+  // Published price: no quote to wait for
+  assert.match(html, /RD\$35,000/);
+  assert.match(html, /Contratar y ver cómo pagar/);
+  assert.equal(get('SELECT status AS s FROM cases WHERE id = ?', caseId).s, 'quoted');
 
   // Validation: weak password and duplicate email are refused
   res = await browser().post('/empezar', { ...intake('weak@test.local'), password: 'short' });
@@ -143,8 +147,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   html = await (await law.get('/admin')).text();
   assert.match(html, /Ana Cliente/);
   assert.equal((await law.get(docUrl)).status, 200);
-  await law.post(`/admin/casos/${caseId}/estado`, { status: 'reviewing', note: 'Revisando sus documentos.' });
-  await law.post(`/admin/casos/${caseId}/cotizacion`, { amount: '35,000', currency: 'DOP', note: 'Tasas aparte.' });
+  await law.post(`/admin/casos/${caseId}/estado`, { status: 'in_progress', note: 'Revisando sus documentos.' });
   await law.post(`/admin/casos/${caseId}/notas`, { notes: 'NOTA-SECRETA-INTERNA' });
 
   // Client sees the quote (never the internal notes), accepts, reports payment
@@ -250,10 +253,18 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   const caseUrl = (await c.post('/empezar', intake('record@test.local'))).headers.get('location');
   const id = caseUrl.split('/').pop();
   assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302); // nothing accepted yet
+  await c.post(`${caseUrl}/aceptar`, { currency: 'USD' });
+  let html = await (await c.get(`${caseUrl}/contratacion`)).text();
+  assert.match(html, /US\$595/); // published price, paid in dollars
+  // The lawyer can still change the fee before payment; it needs fresh acceptance
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '20000', currency: 'USD' });
+  assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302);
   await c.post(`${caseUrl}/aceptar`);
-  const html = await (await c.get(`${caseUrl}/contratacion`)).text();
+  html = await (await c.get(`${caseUrl}/contratacion`)).text();
   assert.match(html, /US\$20,000/);
+  // A by-quote service still waits for the lawyer
+  const q = (await c.post('/empezar', { service: 'sucesion', description: 'Necesito tramitar una herencia de mi padre.', consent: 'on' })).headers.get('location');
+  assert.equal(get('SELECT quote_amount AS a FROM cases WHERE id = ?', q.split('/').pop()).a, null);
   assert.equal((await law.get(`/admin/casos/${id}/contratacion`)).status, 200);
 });
 

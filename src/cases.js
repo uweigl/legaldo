@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const multer = require('multer');
 const firm = require('../config/firm');
+const services = require('../config/services');
 const { get, all, run, now, UPLOAD_DIR } = require('./db');
 const { notify } = require('./notify');
 
@@ -49,6 +50,12 @@ function createCase(user, serviceId, description) {
   const ref = `${firm.casePrefix}-${t.slice(0, 4)}-${String(id).padStart(4, '0')}`;
   run('UPDATE cases SET ref = ? WHERE id = ?', ref, id);
   addEvent(id, 'created');
+  // A service with a published price needs no quote: the client can hire right away.
+  const svc = services.byId[serviceId];
+  if (svc && svc.price) {
+    run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', status = 'quoted' WHERE id = ?`, svc.price.dop, id);
+    addEvent(id, 'price');
+  }
   notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
   return id;
 }

@@ -17,7 +17,7 @@
           <% services.areas.forEach((a) => { %>
             <optgroup label="<%= L(a.name) %>">
               <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-                <option value="<%= s.id %>" <%= form.service === s.id ? 'selected' : '' %>><%= L(s.name) %></option>
+                <option value="<%= s.id %>" <%= form.service === s.id ? 'selected' : '' %>><%= L(s.name) %> · <%= s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : tr('se cotiza', 'by quote') %></option>
               <% }) %>
             </optgroup>
           <% }) %>
@@ -40,7 +40,7 @@
     <% } %>
 
     <%- include('partials/consent') %>
-    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente. Esta inicia cuando usted acepta la cotización de la firma.', 'Sending this form does not create an attorney-client relationship. That begins when you accept the firm’s quote.') %></p>
+    <p class="hint"><%= tr('El precio que ve junto al servicio son los honorarios de la firma; lo confirma en el siguiente paso, sin esperar cotización. Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'The price shown next to the service is the firm’s fee; you confirm it in the next step, with no quote to wait for. Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>
     <div><button class="btn btn-large" type="submit"><%= tr('Enviar mi caso', 'Send my case') %></button></div>
   </form>
 </section>

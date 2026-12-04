@@ -72,10 +72,14 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
 r.post('/casos/:id/aceptar', ownCase, (req, res) => {
   const c = req.case;
   if (c.quote_amount && !c.quote_accepted_at) {
+    // At the published price the client may choose to pay in US dollars.
+    const p = (services.byId[c.service_id] || {}).price;
+    if (p && req.body.currency === 'USD' && c.quote_currency === 'DOP' && c.quote_amount === p.dop)
+      run(`UPDATE cases SET quote_amount = ?, quote_currency = 'USD' WHERE id = ?`, p.usd, c.id);
     run('UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, unread_admin = unread_admin + 1 WHERE id = ?', now(), req.ip || null, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
-    res.flash('ok', 'Cotización aceptada. Abajo están las instrucciones de pago.', 'Quote accepted. Payment instructions are below.');
+    res.flash('ok', 'Contratación confirmada. Abajo están las instrucciones de pago.', 'Engagement confirmed. Payment instructions are below.');
   }
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });

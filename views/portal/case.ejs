@@ -35,8 +35,16 @@
         <% } else if (!c.quote_accepted_at) { %>
           <form method="post" action="<%= base %>/aceptar">
             <%- csrfField %>
-            <p class="hint"><%= tr('Al aceptar, usted contrata a la firma para este asunto conforme a los términos de servicio.', 'By accepting, you engage the firm for this matter under the terms of service.') %></p>
-            <button class="btn" type="submit"><%= tr('Aceptar cotización', 'Accept quote') %></button>
+            <% const listed = service && service.price && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop; %>
+            <% if (listed) { %>
+            <fieldset><legend><%= tr('¿En qué moneda pagará?', 'Which currency will you pay in?') %></legend>
+              <div class="radio-row">
+                <label class="check"><input type="radio" name="currency" value="DOP" checked> <span><%= money(service.price.dop, 'DOP') %></span></label>
+                <label class="check"><input type="radio" name="currency" value="USD"> <span><%= money(service.price.usd, 'USD') %></span></label>
+              </div></fieldset>
+            <% } %>
+            <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado se pagan aparte y se los detallamos antes de cada pago. Al confirmar, usted contrata a la firma para este asunto conforme a los términos de servicio.', 'The firm’s fee. Government taxes and fees are paid separately and itemized before each payment. By confirming, you engage the firm for this matter under the terms of service.') %></p>
+            <button class="btn btn-large" type="submit"><%= tr('Contratar y ver cómo pagar', 'Hire and see how to pay') %></button>
           </form>
         <% } else { %>
           <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>

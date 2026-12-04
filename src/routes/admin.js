@@ -81,7 +81,7 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
     return res.redirect(back(req, '#honorarios'));
   }
   if (c.payment_status === 'paid') {
-    res.flash('error', 'Este caso ya fue pagado; la cotización no se puede cambiar.', 'This case is already paid; the quote cannot be changed.');
+    res.flash('error', 'Este caso ya fue pagado; los honorarios no se pueden cambiar.', 'This case is already paid; the fee cannot be changed.');
     return res.redirect(back(req, '#honorarios'));
   }
   // A new quote always needs fresh acceptance from the client.
@@ -96,7 +96,7 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   );
   cases.addEvent(c.id, 'quote');
   notify(c.client_email, 'quote_ready', { ref: c.ref, caseId: c.id });
-  res.flash('ok', 'Cotización enviada al cliente.', 'Quote sent to the client.');
+  res.flash('ok', 'Honorarios enviados al cliente.', 'Fee sent to the client.');
   res.redirect(back(req, '#honorarios'));
 });
 

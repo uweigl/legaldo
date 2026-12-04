@@ -4,10 +4,10 @@ A bilingual (Spanish / English) platform for a fully online law practice:
 
 - **Public site**: home, services with published starting fees, FAQ, privacy policy and terms.
 - **Case intake**: a client describes their matter and gets a private portal in one step.
-- **Client portal**: case status, fee quote and acceptance, bank-transfer instructions and proof-of-payment upload, secure messages, document upload, consultation booking (times also shown in the client's own time zone).
+- **Client portal**: case status, hiring at the published price with no quote step (services without a published price still get a quote from the lawyer), bank-transfer instructions and proof-of-payment upload, secure messages, document upload, consultation booking (times also shown in the client's own time zone).
 - **Electronic signature**: the lawyer marks a shared document as needing signature; the client signs in the portal and both get a printable record (name, time, IP, file fingerprint).
 - **Free tool**: a five-question guide to the right company type (`/herramientas/tipo-de-empresa`).
-- **Lawyer panel** (`/admin`): cases needing attention, status updates, quotes, payment confirmation, internal notes, messages, documents, consultations, client list.
+- **Lawyer panel** (`/admin`): cases needing attention, status updates, fees (the lawyer can change a fee before payment; the client must accept it again), payment confirmation, internal notes, messages, documents, consultations, client list.
 
 ## Run it
 

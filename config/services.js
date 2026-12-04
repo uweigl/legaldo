@@ -1,4 +1,4 @@
-// Service catalog. Prices are STARTING fees in DOP and USD and are placeholders:
+// Service catalog. Prices are the fee the client hires at, in DOP and USD, and are placeholders:
 // set them to the firm's real fee schedule. A null price means "by quote".
 // Government taxes and fees are always billed separately.
 //

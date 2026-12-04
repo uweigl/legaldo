@@ -6,7 +6,7 @@
   <article class="record">
     <p class="eyebrow"><%= firm.name %></p>
     <h1><%= tr('Constancia de contratación', 'Engagement record') %></h1>
-    <p><%= tr('Este documento deja constancia de que el cliente aceptó por medios electrónicos la cotización de honorarios de la firma para el asunto indicado.', 'This document records that the client accepted, by electronic means, the firm’s fee quote for the matter below.') %></p>
+    <p><%= tr('Este documento deja constancia de que el cliente aceptó por medios electrónicos los honorarios de la firma para el asunto indicado.', 'This document records that the client accepted, by electronic means, the firm’s fee for the matter below.') %></p>
 
     <dl class="kv">
       <dt><%= tr('Caso', 'Case') %></dt><dd><%= c.ref %></dd>
@@ -20,11 +20,11 @@
     </dl>
 
     <% if (c.quote_note) { %>
-      <h2><%= tr('Alcance y condiciones de la cotización', 'Scope and conditions of the quote') %></h2>
+      <h2><%= tr('Alcance y condiciones', 'Scope and conditions') %></h2>
       <p class="pre"><%= c.quote_note %></p>
     <% } %>
 
-    <p class="hint"><%= tr('La contratación se rige por los términos de servicio de la firma, disponibles en este sitio. Los impuestos, tasas del Estado y gastos de terceros no están incluidos en los honorarios salvo que la cotización lo indique.', 'The engagement is governed by the firm’s terms of service, available on this site. Government taxes, fees and third-party costs are not included in the professional fees unless the quote says so.') %></p>
+    <p class="hint"><%= tr('La contratación se rige por los términos de servicio de la firma, disponibles en este sitio. Los impuestos, tasas del Estado y gastos de terceros no están incluidos en los honorarios salvo que se indique lo contrario.', 'The engagement is governed by the firm’s terms of service, available on this site. Government taxes, fees and third-party costs are not included in the professional fees unless the quote says so.') %></p>
   </article>
 </section>
 <%- include('partials/bottom') %>

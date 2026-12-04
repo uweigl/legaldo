@@ -54,7 +54,7 @@
         <% if (c.payment_status !== 'paid') { %>
         <form method="post" action="<%= base %>/cotizacion" class="stack">
           <%- csrfField %>
-          <h3><%= c.quote_amount ? tr('Reemplazar cotización', 'Replace quote') : tr('Enviar cotización', 'Send quote') %></h3>
+          <h3><%= c.quote_amount ? tr('Cambiar honorarios', 'Change the fee') : tr('Enviar honorarios', 'Send the fee') %></h3>
           <div class="field-row">
             <div class="field">
               <label for="amount"><%= tr('Monto', 'Amount') %></label>

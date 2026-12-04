@@ -5,7 +5,7 @@ const locale = (lang) => (lang === 'en' ? 'en-US' : 'es-DO');
 const STATUSES = {
   received: { es: 'Recibido', en: 'Received' },
   reviewing: { es: 'En revisión', en: 'Under review' },
-  quoted: { es: 'Cotizado', en: 'Quote sent' },
+  quoted: { es: 'Listo para contratar', en: 'Ready to hire' },
   in_progress: { es: 'En proceso', en: 'In progress' },
   waiting_client: { es: 'Esperando por usted', en: 'Waiting on you' },
   completed: { es: 'Completado', en: 'Completed' },
@@ -27,8 +27,9 @@ const MODES = {
 
 const EVENT_LABELS = {
   created: { es: 'Caso recibido', en: 'Case received' },
-  quote: { es: 'Cotización enviada', en: 'Quote sent' },
-  accepted: { es: 'Cotización aceptada por el cliente', en: 'Quote accepted by the client' },
+  price: { es: 'Precio publicado aplicado', en: 'Published price applied' },
+  quote: { es: 'Honorarios enviados por la firma', en: 'Fee sent by the firm' },
+  accepted: { es: 'Contratación confirmada por el cliente', en: 'Engagement confirmed by the client' },
   payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client' },
   paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
   signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client' },

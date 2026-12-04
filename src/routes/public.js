@@ -175,10 +175,14 @@ r.post('/empezar', (req, res) => {
     sec.createSession(res, user.id);
   }
   const id = cases.createCase(user, form.service, form.description);
+  if (services.byId[form.service].price) {
+    res.flash('ok', 'Su caso está creado. Confirme la contratación para ver las instrucciones de pago.', 'Your case is created. Confirm to see the payment instructions.');
+    return res.redirect(`/portal/casos/${id}`);
+  }
   res.flash(
     'ok',
-    'Recibimos su caso. Un abogado lo revisará y le responderá aquí mismo en un día laborable.',
-    'We received your case. A lawyer will review it and reply right here within one business day.'
+    'Recibimos su caso. Este servicio se cotiza a la medida: un abogado le enviará el precio aquí mismo en un día laborable.',
+    'We received your case. This service is priced case by case: a lawyer will send you the price right here within one business day.'
   );
   res.redirect(`/portal/casos/${id}`);
 });

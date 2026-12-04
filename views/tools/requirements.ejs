@@ -16,7 +16,7 @@
     <ul><% f.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %></ul>
     <h3><%= tr('Los pasos', 'The steps') %></h3>
     <ol><% f.steps.forEach((d) => { %><li><%= L(d) %></li><% }) %></ol>
-    <% if (s) { %><p><strong><%= s.price ? tr('Desde', 'From') + ' ' + price(s.price) : '' %></strong> <%= L(s.time) %></p>
+    <% if (s) { %><p><strong><%= s.price ? price(s.price) : '' %></strong> <%= L(s.time) %></p>
     <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Que lo haga un abogado', 'Have a lawyer do it') %></a></p><% } %>
   </div>
   <% } %>
