@@ -23,7 +23,7 @@
 
 <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
 <section class="wrap section-tight tpl-section" id="<%= c.id %>">
-  <h2><%= L(c.name) %></h2>
+  <h2 class="icon-head"><img src="/img/cat-<%= c.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(c.name) %></h2>
   <div class="tpl-grid">
     <% items.forEach((t) => { %>
       <a class="tpl-card" href="/plantillas/<%= t.id %>">

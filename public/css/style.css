@@ -452,3 +452,44 @@ fieldset[hidden] { display: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .illus, .ring-value { animation: none; }
 }
+
+/* second visual pass */
+.hero { position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.hero::before { width: 420px; height: 420px; right: -120px; top: -160px; background: #ffd470; opacity: 0.45; }
+.hero::after { width: 260px; height: 260px; left: -110px; bottom: -150px; background: #f45a27; opacity: 0.14; }
+.hero-grid { position: relative; z-index: 1; }
+.case-card { transform: rotate(1.5deg); transition: transform 0.3s ease; box-shadow: 0 24px 48px rgba(25, 49, 56, 0.28); }
+.case-card:hover { transform: rotate(0) translateY(-4px); }
+.mini-steps .current::before { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(243, 201, 106, 0); } }
+.steps li::before { display: none; }
+.step-icon { width: 3.5rem; height: 3.5rem; display: block; margin-bottom: 0.8rem; transition: transform 0.25s ease; }
+.steps li:hover .step-icon { transform: translateY(-4px) rotate(-5deg); }
+.steps li { position: relative; }
+.steps li:not(:last-child)::after { content: '→'; position: absolute; left: 4.3rem; top: 0.9rem; color: var(--coral); font-size: 1.4rem; font-weight: 700; }
+.icon-head { display: flex; align-items: center; gap: 0.8rem; }
+.icon-head img { width: 3rem; height: 3rem; flex: none; }
+.cta-fun { position: relative; overflow: hidden; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 2px, transparent 2.500px); background-size: 26px 26px; }
+.cta-fun::before { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: var(--coral); opacity: 0.35; right: -90px; bottom: -170px; }
+.cta-fun::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: #ffd470; opacity: 0.3; left: -60px; top: -80px; }
+.cta-fun > * { position: relative; z-index: 1; }
+.illus-small { max-width: 260px; margin: 0 auto 1rem; display: block; }
+.celebrate { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; background: var(--gold-soft); border: 1px solid #f3d48a; border-radius: var(--radius); padding: 1.2rem 1.5rem; margin: 1rem 0 1.5rem; }
+.celebrate h2 { margin: 0 0 0.3rem; }
+.celebrate p { margin: 0; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; background: var(--coral); animation: fall 2.6s ease-in 0.2s 2 both; }
+.confetti i:nth-child(3n) { background: var(--teal); }
+.confetti i:nth-child(3n+1) { background: #f2b400; }
+.confetti i:nth-child(1) { left: 6%; } .confetti i:nth-child(2) { left: 14%; animation-delay: 0.5s; } .confetti i:nth-child(3) { left: 22%; animation-delay: 0.9s; }
+.confetti i:nth-child(4) { left: 31%; animation-delay: 0.3s; } .confetti i:nth-child(5) { left: 40%; animation-delay: 1.1s; } .confetti i:nth-child(6) { left: 49%; animation-delay: 0.7s; }
+.confetti i:nth-child(7) { left: 58%; animation-delay: 0.1s; } .confetti i:nth-child(8) { left: 66%; animation-delay: 1.3s; } .confetti i:nth-child(9) { left: 74%; animation-delay: 0.6s; }
+.confetti i:nth-child(10) { left: 82%; animation-delay: 1s; } .confetti i:nth-child(11) { left: 90%; animation-delay: 0.4s; } .confetti i:nth-child(12) { left: 96%; animation-delay: 0.8s; }
+@keyframes fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(220px) rotate(540deg); opacity: 0; } }
+.stepper .done::after, .stepper .current::after { transition: background-color 0.3s ease; }
+.filters a { transition: background-color 0.15s ease, transform 0.15s ease; }
+.filters a:hover { background: var(--gold-soft); transform: translateY(-1px); color: var(--ink); }
+details summary { transition: color 0.15s ease; }
+details[open] > summary { color: var(--coral-dark); }
+@media (max-width: 900px) { .steps li:not(:last-child)::after { display: none; } .case-card { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } .mini-steps .current::before { animation: none; } .case-card, .step-icon { transition: none; } }

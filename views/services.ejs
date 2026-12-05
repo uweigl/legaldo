@@ -14,7 +14,7 @@
 
 <% services.areas.forEach((a) => { %>
 <section class="wrap section-tight" id="<%= a.id %>">
-  <h2><%= L(a.name) %></h2>
+  <h2 class="icon-head"><img src="/img/area-<%= a.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(a.name) %></h2>
   <p class="area-blurb"><%= L(a.blurb) %></p>
   <div class="service-list">
     <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>

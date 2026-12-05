@@ -10,6 +10,13 @@
     <span class="badge badge-large badge-<%= c.status %>"><%= statusLabel(c.status) %></span>
   </div>
 
+  <% if (c.status === 'completed') { %>
+  <div class="celebrate" role="status">
+    <img src="/img/ilustracion-logro.svg" alt="" width="180" height="120">
+    <div><h2><%= tr('¡Caso completado!', 'Case completed!') %></h2><p><%= tr('Su trámite terminó. Los documentos finales quedan guardados aquí, en su portal.', 'Your matter is finished. The final documents stay saved here in your portal.') %></p></div>
+    <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <% } %>
   <% if (c.status !== 'closed') { %>
   <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress') %>">
     <% STEPS.forEach((s, i) => { %>
