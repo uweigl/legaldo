@@ -11,7 +11,7 @@ const STATUSES = {
   completed: { es: 'Completado', en: 'Completed' },
   closed: { es: 'Cerrado', en: 'Closed' },
 };
-const STEPS = ['received', 'reviewing', 'quoted', 'in_progress', 'completed'];
+const STEPS = ['received', 'quoted', 'in_progress', 'completed'];
 
 const CONSULT_STATUSES = {
   requested: { es: 'Por confirmar', en: 'Awaiting confirmation' },
@@ -56,7 +56,7 @@ function helpers(lang) {
     statusLabel: (s) => L(STATUSES[s]) || s,
     consultStatus: (s) => L(CONSULT_STATUSES[s]) || s,
     modeLabel: (m) => L(MODES[m]) || m,
-    stepIndex: (s) => (s === 'waiting_client' ? STEPS.indexOf('in_progress') : STEPS.indexOf(s)),
+    stepIndex: (s) => STEPS.indexOf(s === 'waiting_client' ? 'in_progress' : s === 'reviewing' ? 'received' : s),
     eventLabel: (e) => {
       if (e.kind === 'status') return L(STATUSES[e.status]) || e.status;
       if (e.kind === 'note') return tr('Actualización', 'Update');
