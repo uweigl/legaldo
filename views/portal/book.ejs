@@ -1,7 +1,7 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section">
   <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
-  <h1><%= tr('Agendar consulta', 'Book a consultation') %></h1>
+  <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= tr('Agendar consulta', 'Book a consultation') %></h1>
   <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada o teléfono.', 'minutes with a lawyer, by video call or phone.') %>
     <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %>.</p>
 

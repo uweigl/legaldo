@@ -5,7 +5,7 @@
 
   <ul class="stats">
     <li><a href="/admin/casos?estado=received"><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
-    <li><a href="/admin/casos?estado=quoted"><strong><%= counts.quoted || 0 %></strong><%= tr('Cotizados', 'Quoted') %></a></li>
+    <li><a href="/admin/casos?estado=quoted"><strong><%= counts.quoted || 0 %></strong><%= tr('Por contratar', 'Ready to hire') %></a></li>
     <li><a href="/admin/casos?estado=in_progress"><strong><%= (counts.in_progress || 0) + (counts.waiting_client || 0) %></strong><%= tr('En proceso', 'In progress') %></a></li>
     <li><a href="/admin/casos?estado=completed"><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
     <li><a href="/admin/clientes"><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>

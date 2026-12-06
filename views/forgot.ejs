@@ -1,5 +1,6 @@
 <%- include('partials/top') %>
 <section class="wrap tiny section">
+  <img class="illus illus-small" src="/img/ilustracion-404.svg" alt="" width="260" height="173">
   <h1><%= tr('Recuperar contraseña', 'Recover password') %></h1>
   <% if (sent) { %>
     <p class="flash flash-ok" role="status"><%= tr('Si existe una cuenta con ese correo, le enviamos un enlace para crear una contraseña nueva. Vence en una hora.', 'If an account exists for that email, we sent a link to create a new password. It expires in one hour.') %></p>

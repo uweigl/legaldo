@@ -3,7 +3,8 @@
   <div class="head-row">
     <div>
       <p class="eyebrow"><%= tr('Mi portal', 'My portal') %></p>
-      <h1><%= tr('Hola', 'Hello') %>, <%= user.name.split(' ')[0] %></h1>
+      <% const hr = (new Date().getUTCHours() + firm.utcOffsetHours + 24) % 24; const hi = hr < 12 ? tr('Buenos días', 'Good morning') : hr < 19 ? tr('Buenas tardes', 'Good afternoon') : tr('Buenas noches', 'Good evening'); %>
+      <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
     </div>
     <p class="actions">
       <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case') %></a>
@@ -23,8 +24,9 @@
       <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
         <li>
           <a class="case-row" href="/portal/casos/<%= c.id %>">
-            <span class="case-ref"><%= c.ref %></span>
+            <span class="case-ref"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40"><%= c.ref %></span>
             <span class="case-name"><%= s ? L(s.name) : c.service_id %>
+              <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
               <% if (c.unread_client) { %><span class="badge badge-new"><%= tr('Novedades', 'New activity') %></span><% } %>
             </span>
             <span class="badge badge-<%= c.status %>"><%= statusLabel(c.status) %></span>

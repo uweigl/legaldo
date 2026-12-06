@@ -10,6 +10,7 @@
 <% } else { const s = services.byId[guide.service]; %>
 <article class="wrap narrow section">
   <p><a href="/guias">← <%= tr('Guías', 'Guides') %></a></p>
+  <img class="guide-icon" src="/img/tool-guias.svg" alt="" width="72" height="72">
   <h1><%= L(guide.title) %></h1>
   <p class="lead"><%= L(guide.summary) %></p>
   <% guide.sections.forEach(([h, t]) => { %><h2><%= L(h) %></h2><p><%= L(t) %></p><% }) %>
