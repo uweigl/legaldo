@@ -8,7 +8,7 @@
   <% letters.forEach((l) => { %>
   <h2 id="letra-<%= l %>"><%= l %></h2>
   <dl class="glossary"><% sorted.filter((t) => t.term[0].toUpperCase() === l).forEach((t) => { const s = services.byId[t.service]; %>
-    <dt><%= t.term %><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %></dt>
+    <dt id="<%= encodeURIComponent(t.term) %>"><%= t.term %><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %></dt>
     <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios#<%= s.id %>"><%= L(s.name) %> →</a><% } %></dd>
   <% }) %></dl>
   <% }) %>

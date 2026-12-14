@@ -14,6 +14,20 @@ const tr = (res) => res.locals.tr;
 const tool = (id) => T.catalog.find((t) => t.id === id);
 const render = (res, id, view, data = {}) => res.render(view, { title: res.locals.L(tool(id).name), tool: tool(id), services, ...data });
 
+// Everything a visitor can look for, in one small list the quick search reads once.
+r.get('/buscar.json', (req, res) => {
+  const L = res.locals.L, t = tr(res), kw = require('../personal').keywords;
+  const items = [];
+  services.list.forEach((s) => items.push({ k: t('Servicio', 'Service'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, w: kw(s) }));
+  T.catalog.forEach((x) => items.push({ k: t('Herramienta gratuita', 'Free tool'), i: '🧮', t: L(x.name), s: L(x.text), u: `/herramientas/${x.id}` }));
+  guides.forEach((g) => items.push({ k: t('Guía', 'Guide'), i: '📖', t: L(g.title), s: L(g.summary), u: `/guias/${g.id}` }));
+  if (res.locals.hasTemplates) require('../templates').listTemplates({ publishedOnly: true }).forEach((x) => items.push({ k: t('Plantilla', 'Template'), i: '📄', t: L(x.title), s: L(x.summary), u: `/plantillas/${x.id}` }));
+  glossary.forEach((g) => items.push({ k: t('Glosario', 'Glossary'), i: '🔤', t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), w: g.en }));
+  [['/empezar', t('Empezar mi caso', 'Start my case'), t('Cuéntenos su situación y reciba el precio.', 'Tell us your situation and get the price.')], ['/portal/consulta', t('Agendar una consulta', 'Book a consultation'), t('Hable con un abogado por video, teléfono o WhatsApp.', 'Talk to a lawyer by video, phone or WhatsApp.')], ['/verificar', t('Verificar un documento firmado', 'Verify a signed document'), t('Compruebe que un archivo es el que se firmó.', 'Check that a file is the one that was signed.')], ['/seguridad', t('Seguridad', 'Security'), t('Cómo protegemos su información.', 'How we protect your information.')], ['/nosotros', t('Sobre la firma', 'About the firm'), t('Quién responde por su caso.', 'Who is responsible for your case.')], ['/contacto', t('Contacto', 'Contact'), t('Cómo escribirnos.', 'How to reach us.')]]
+    .forEach(([u, title, s]) => items.push({ k: t('Página', 'Page'), i: '➡️', t: title, s, u }));
+  res.set('Cache-Control', 'private, max-age=300').json(items);
+});
+
 r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, aiEnabled: ai.enabled() }));
 
 r.get('/herramientas/requisitos-constitucion', (req, res) =>

@@ -161,3 +161,7 @@ Four reviewers used the public site, the new-client journey, the client portal a
 - **Document verifier** at `/verificar`. The browser computes the file's SHA-256 and sends only the fingerprint; the answer says whether that exact file was signed here and when, never who signed or for which case. Limited to 30 checks an hour per address.
 - **Account activity** on `/cuenta`: the last five sign-ins (time, device, IP) and a button that signs out every other device.
 - **"What you can check for yourself"** on the home page lists only things the product really does. Keep it that way: no testimonials, counters or badges that are not real.
+
+## Quick search
+
+The 🔎 button in the header (or `/`, or Ctrl/⌘+K) opens one search box over services, free tools, guides, published templates, glossary terms and key pages. It reads `/buscar.json` once per visit. Before anything is typed it suggests the visitor's last viewed service and their profile's services. Without JavaScript the button is a plain link to `/servicios`.

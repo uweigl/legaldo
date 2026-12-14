@@ -699,10 +699,117 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     const f = e.target.files[0];
     if (!f) return;
     status.textContent = form.dataset.working;
+    wrap.classList.add('is-scanning');
     try {
       const hash = await crypto.subtle.digest('SHA-256', await f.arrayBuffer());
-      out.value = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      const hex = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      // The fingerprint is typed out so the reader sees what is about to be sent
+      const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (let i = quick ? 64 : 4; i <= 64; i += 4) { out.value = hex.slice(0, i); if (!quick) await new Promise((r) => setTimeout(r, 22)); }
       form.submit();
     } catch (_) { status.textContent = ''; }
   });
+})();
+
+// ---------- Quick search, live office line, stamps and reading progress ----------
+(function () {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } };
+
+  // The office line on the home page speaks to the visitor's own hour
+  const chip = document.querySelector('[data-live-office]');
+  if (chip) {
+    const d = new Date(), h = d.getHours(), day = d.getDay();
+    const loc = (document.documentElement.lang || 'es').startsWith('en') ? 'en-US' : 'es-DO';
+    const t = d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
+    const dn = d.toLocaleDateString(loc, { weekday: 'long' });
+    const msg = h >= 20 || h < 5 ? chip.dataset.night.replace('{t}', t) : h < 8 ? chip.dataset.early.replace('{t}', t) : day === 0 || day === 6 ? chip.dataset.weekend.replace('{d}', dn) : null;
+    if (msg) { chip.lastChild.textContent = msg; chip.classList.add('is-live'); }
+  }
+
+  // Quick search: one box for services, tools, guides, templates and legal terms
+  const btn = document.querySelector('[data-find]');
+  if (btn && window.HTMLDialogElement) {
+    const T = btn.dataset; let items = null, rows = [], at = -1;
+    const dlg = el('dialog', 'find');
+    const head = el('div', 'find-head');
+    const face = el('img'); face.src = '/img/mascota-lupa.svg'; face.alt = ''; face.width = 56; face.height = 56;
+    const input = el('input'); input.type = 'search'; input.placeholder = T.findPh; input.setAttribute('aria-label', T.findTitle); input.autocomplete = 'off';
+    const close = el('button', 'find-x', '×'); close.type = 'button'; close.setAttribute('aria-label', T.findClose);
+    head.append(face, input, close);
+    const list = el('div', 'find-list'); list.setAttribute('role', 'listbox');
+    const foot = el('p', 'find-foot', T.findHint);
+    dlg.append(head, list, foot); document.body.appendChild(dlg);
+    const row = (it, n) => {
+      const a = el('a', 'find-row'); a.href = it.u; a.setAttribute('role', 'option'); if (!still) a.style.animationDelay = Math.min(n, 8) * 28 + 'ms';
+      const ic = el('span', 'find-ic', it.i); ic.setAttribute('aria-hidden', 'true');
+      const tx = el('span', 'find-tx'); tx.append(el('strong', '', it.t), el('small', '', it.s));
+      a.append(ic, tx, el('span', 'find-kind', it.k)); return a;
+    };
+    const mark = (i) => { rows.forEach((r, n) => r.classList.toggle('on', n === i)); at = i; if (rows[i]) rows[i].scrollIntoView({ block: 'nearest' }); };
+    const draw = () => {
+      const q = plain(input.value).split(/\s+/).filter(Boolean);
+      list.textContent = ''; rows = [];
+      if (!items) return;
+      let found;
+      if (!q.length) {
+        // Nothing typed yet: start from what this visitor looked at or said about themselves
+        const last = lsGet('ld-last-service'), prof = (T.findProf || '').split(',').filter(Boolean);
+        const pickSvc = (id) => items.find((x) => x.u === '/servicios#' + id);
+        const lastIt = last && pickSvc(last.id);
+        if (lastIt) { list.append(el('p', 'find-group', T.findLast)); const r = row(lastIt, 0); list.append(r); rows.push(r); }
+        list.append(el('p', 'find-group', T.findSug));
+        found = prof.map(pickSvc).filter(Boolean).filter((x) => x !== lastIt).concat(items.filter((x) => ['/empezar', '/portal/consulta', '/herramientas/prestaciones-laborales'].includes(x.u)));
+      } else {
+        found = items.map((it) => { const t = plain(it.t), all = t + ' ' + plain(it.s) + ' ' + plain(it.w); return q.every((w) => all.includes(w)) ? { it, sc: (q.every((w) => t.includes(w)) ? 2 : 0) + (t.startsWith(q[0]) ? 1 : 0) } : null; })
+          .filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 12).map((x) => x.it);
+        if (!found.length) {
+          const none = el('div', 'find-none'); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
+          const a = el('a', 'btn', T.findStart); a.href = '/empezar';
+          none.append(im, el('p', '', T.findNone), a); list.append(none); rows = [a]; at = -1; return;
+        }
+      }
+      found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); });
+      mark(q.length ? 0 : -1);
+    };
+    const open = () => {
+      if (dlg.open) return;
+      dlg.showModal(); input.value = ''; input.focus();
+      if (items) return draw();
+      list.append(el('p', 'find-load', '…'));
+      fetch('/buscar.json', { credentials: 'same-origin' }).then((r) => r.json()).then((j) => { items = j; draw(); }).catch(() => { location.href = btn.href; });
+    };
+    btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    close.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark(Math.min(at + 1, rows.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark(Math.max(at - 1, 0)); }
+      else if (e.key === 'Enter' && rows[Math.max(at, 0)]) { e.preventDefault(); rows[Math.max(at, 0)].click(); }
+    });
+    // Same-page results (a service while already on /servicios) still need the dialog closed
+    list.addEventListener('click', (e) => { if (e.target.closest('a')) dlg.close(); });
+    document.addEventListener('keydown', (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
+    });
+  }
+
+  // Seals press in one after another when the promises come into view
+  const pledges = document.querySelector('.pledges');
+  if (pledges && !still && 'IntersectionObserver' in window) {
+    pledges.classList.add('will-stamp');
+    new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { pledges.classList.add('stamped'); io.disconnect(); } }, { threshold: 0.3 }).observe(pledges);
+  }
+
+  // Long reading pages show how far along the reader is
+  if (document.documentElement.scrollHeight > innerHeight * 3 && !document.querySelector('form.form')) {
+    const bar = el('i', 'read-prog'); bar.setAttribute('aria-hidden', 'true'); document.querySelector('.site-header').appendChild(bar);
+    let tick = false;
+    const set = () => { tick = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true }); set();
+  }
 })();
