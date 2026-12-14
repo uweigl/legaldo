@@ -1,4 +1,309 @@
-// Placeholder: filled in by the UX work.
+// The lawyer's overview screens: dashboard, case list and client list. Mounted before the main admin router, so the
+// routes here replace its plain lists with ones that know whose turn each case is and can be searched, filtered,
+// sorted and exported.
 const express = require('express');
+const services = require('../../config/services');
+const firm = require('../../config/firm');
+const sec = require('../security');
+const { get, all } = require('../db');
+const { STATUSES } = require('../format');
+const { todayDR } = require('../slots');
+
 const r = express.Router();
+
+const b = (es, en) => ({ es, en });
+// A case with no movement for this many days while it waits on the client is offered for a reminder.
+const QUIET_DAYS = 7;
+const PAGE = 40;
+
+// What the lawyer does next on a case, or who it waits on. Same order as the case screen's "next step" card.
+const STEPS = {
+  pay: { turn: 'me', pri: 1, icon: '💳', title: b('Verifique el pago', 'Verify the payment'), cta: b('Confirmar pago', 'Confirm payment'), hash: '#honorarios', group: b('Pagos por verificar', 'Payments to verify') },
+  reply: { turn: 'me', pri: 2, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), cta: b('Leer y responder', 'Read and reply'), hash: '#mensajes', group: b('Mensajes por responder', 'Messages to answer') },
+  price: { turn: 'me', pri: 3, icon: '🧮', title: b('Envíe los honorarios', 'Send the fee'), cta: b('Poner precio', 'Set the price'), hash: '#honorarios', group: b('Precios por enviar', 'Fees to send') },
+  work: { turn: 'me', pri: 5, icon: '⚖️', title: b('Trabaje el caso', 'Work the case'), cta: b('Actualizar estado', 'Update status'), hash: '#estado', group: b('En sus manos', 'In your hands') },
+  hire: { turn: 'client', pri: 6, icon: '🤝', title: b('Falta que contrate', 'Has not hired yet'), cta: b('Abrir caso', 'Open case'), hash: '', group: b('Falta que contrate', 'Has not hired yet') },
+  payment: { turn: 'client', pri: 6, icon: '💵', title: b('Falta que pague', 'Has not paid yet'), cta: b('Abrir caso', 'Open case'), hash: '#honorarios', group: b('Falta que pague', 'Has not paid yet') },
+  sign: { turn: 'client', pri: 6, icon: '✍️', title: b('Falta su firma', 'Signature pending'), cta: b('Abrir caso', 'Open case'), hash: '#documentos', group: b('Falta su firma', 'Signature pending') },
+  answer: { turn: 'client', pri: 6, icon: '🙋', title: b('Falta su respuesta', 'Reply pending'), cta: b('Abrir caso', 'Open case'), hash: '#mensajes', group: b('Falta su respuesta', 'Reply pending') },
+  docs: { turn: 'client', pri: 6, icon: '📤', title: b('Faltan documentos', 'Documents missing'), cta: b('Abrir caso', 'Open case'), hash: '#documentos', group: b('Faltan documentos', 'Documents missing') },
+  done: { turn: 'done', pri: 9, icon: '🎉', title: b('Terminado', 'Finished'), cta: b('Abrir caso', 'Open case'), hash: '', group: b('Terminados', 'Finished') },
+};
+
+// What the client did that the lawyer has not seen yet, when it is not already one of the actions above.
+const NEWS = {
+  created: b('Caso nuevo', 'New case'),
+  accepted: b('Contrató el servicio', 'Hired the service'),
+  signed: b('Firmó un documento', 'Signed a document'),
+  upload: b('Subió un documento', 'Uploaded a document'),
+  message: b('Escribió un mensaje', 'Sent a message'),
+  other: b('Novedad sin ver', 'Unseen update'),
+};
+
+function stepOf(c) {
+  if (c.status === 'closed' || c.status === 'completed') return 'done';
+  if (c.payment_status === 'reported') return 'pay';
+  if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin') return 'reply';
+  if (!c.quote_amount) return 'price';
+  if (!c.quote_accepted_at) return 'hire';
+  if (c.payment_status === 'none') return 'payment';
+  if (c.unsigned) return 'sign';
+  if (c.status === 'waiting_client') return 'answer';
+  if (c.docs_missing) return 'docs';
+  return 'work';
+}
+
+function newsOf(c, step) {
+  if (!c.unread_admin || step === 'pay' || step === 'reply') return null;
+  if (c.last_event === 'created') return step === 'price' ? null : 'created';
+  if (c.last_event === 'accepted') return 'accepted';
+  if (c.last_event === 'signed') return 'signed';
+  if (c.last_client_doc && c.last_client_doc >= (c.last_event_at || '')) return 'upload';
+  if (c.last_msg_role && c.last_msg_role !== 'admin') return 'message';
+  return step === 'price' ? null : 'other';
+}
+
+const localDay = (iso) => Math.floor((Date.parse(iso) + firm.utcOffsetHours * 3600e3) / 864e5);
+const daysSince = (iso) => Math.max(0, localDay(new Date().toISOString()) - localDay(iso));
+const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// Every case with what is needed to say whose turn it is. One query; a solo practice has hundreds of cases, not millions.
+function loadCases() {
+  const rows = all(
+    `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone,
+            (SELECT ur.role FROM messages m JOIN users ur ON ur.id = m.author_id WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_role,
+            (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
+            (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
+              WHERE d.case_id = c.id AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
+            (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
+              WHERE d.case_id = c.id AND ud.role <> 'admin' AND COALESCE(d.label, '') <> 'payment') AS last_client_doc,
+            (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
+            (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at
+       FROM cases c JOIN users u ON u.id = c.user_id`
+  );
+  for (const c of rows) {
+    const s = services.byId[c.service_id];
+    c.service = s || null;
+    c.area = s ? s.area : '';
+    c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) - c.req_done);
+    c.step = stepOf(c);
+    c.news = newsOf(c, c.step);
+    Object.assign(c, { turn: STEPS[c.step].turn, pri: STEPS[c.step].pri });
+    c.days = daysSince(c.updated_at);
+    c.quiet = c.turn === 'client' && c.days >= QUIET_DAYS;
+    c.href = `/admin/casos/${c.id}${c.news ? '' : STEPS[c.step].hash}`;
+    const area = s && services.areas.find((a) => a.id === s.area);
+    c.hay = norm([c.ref, c.client_name, c.client_email, c.client_phone, s ? s.name.es : c.service_id, s ? s.name.en : '', area ? area.name.es : '', area ? area.name.en : ''].join(' '))
+      + ' ' + String(c.client_phone || '').replace(/\D/g, '');
+  }
+  return rows;
+}
+
+// Helpers the three views share.
+function viewHelpers(res) {
+  const { tr, L, money } = res.locals;
+  return {
+    STEPS, NEWS, QUIET_DAYS, services,
+    // "hoy", "ayer", "hace 5 días"; a date once it is long ago.
+    ago: (c) => (c.days === 0 ? tr('hoy', 'today') : c.days === 1 ? tr('ayer', 'yesterday') : c.days <= 60 ? tr(`hace ${c.days} días`, `${c.days} days ago`) : res.locals.fmtDate(c.updated_at)),
+    svcName: (c) => (c.service ? L(c.service.name) : c.service_id),
+    areaIcon: (c) => `/img/area-${c.area || 'contratos'}.svg`,
+    // The step in words, with the amount when the step is about money.
+    stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && c.quote_amount ? ' · ' + money(c.quote_amount, c.quote_currency) : '')
+      + (c.step === 'docs' ? ` (${c.docs_missing})` : ''),
+    turnText: (c) => (c.turn === 'me' ? tr('Le toca a usted', 'Your turn') : c.turn === 'client' ? tr('Le toca al cliente', 'Client’s turn') : tr('Terminado', 'Finished')),
+  };
+}
+
+const byRecent = (a, c) => (a.updated_at < c.updated_at ? 1 : a.updated_at > c.updated_at ? -1 : c.id - a.id);
+const byOldest = (a, c) => -byRecent(a, c);
+// Hers first, most pressing first; within a kind the one that has waited longest is on top.
+const byPriority = (a, c) => (a.pri - c.pri) || ((c.news ? 1 : 0) - (a.news ? 1 : 0)) || (a.turn === 'done' ? byRecent(a, c) : byOldest(a, c));
+const SORTS = {
+  prioridad: { label: b('Lo que me toca primero', 'My turn first'), fn: byPriority },
+  reciente: { label: b('Actividad más reciente', 'Latest activity'), fn: byRecent },
+  antiguo: { label: b('Más tiempo sin movimiento', 'Longest without activity'), fn: byOldest },
+  cliente: { label: b('Cliente (A–Z)', 'Client (A–Z)'), fn: (a, c) => norm(a.client_name).localeCompare(norm(c.client_name)) || byRecent(a, c) },
+  numero: { label: b('Número de caso (nuevos primero)', 'Case number (newest first)'), fn: (a, c) => c.id - a.id },
+};
+const VIEWS = {
+  mio: { label: b('Le toca a usted', 'Your turn'), test: (c) => c.turn === 'me' || !!c.news },
+  cliente: { label: b('Le toca al cliente', 'Client’s turn'), test: (c) => c.turn === 'client' },
+  activos: { label: b('Activos', 'Active'), test: (c) => c.turn !== 'done' },
+  todos: { label: b('Todos', 'All'), test: () => true },
+};
+
+// ---------- remembered list settings ----------
+const COOKIE = 'ux5_casos';
+const KEEP = ['ver', 'estado', 'area', 'paso', 'orden'];
+function readFilters(src) {
+  const pick = (k) => (typeof src[k] === 'string' ? src[k] : '');
+  const f = {
+    ver: VIEWS[pick('ver')] ? pick('ver') : '',
+    estado: STATUSES[pick('estado')] ? pick('estado') : '',
+    area: services.areas.some((a) => a.id === pick('area')) ? pick('area') : '',
+    paso: STEPS[pick('paso')] || pick('paso') === 'novedad' || pick('paso') === 'quieto' ? pick('paso') : '',
+    orden: SORTS[pick('orden')] ? pick('orden') : '',
+    q: pick('q').trim().slice(0, 80),
+  };
+  return f;
+}
+const toQuery = (f, extra = {}) => {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries({ ...f, ...extra })) if (v) p.set(k, String(v));
+  const s = p.toString();
+  return s ? '?' + s : '';
+};
+
+function applyFilters(rows, f) {
+  // A finished status only makes sense with the "all" view; asking for one implies it.
+  const ver = f.ver || (f.estado === 'completed' || f.estado === 'closed' || f.q ? 'todos' : 'activos');
+  const words = norm(f.q).split(/\s+/).filter(Boolean);
+  const out = rows.filter((c) =>
+    VIEWS[ver].test(c)
+    && (!f.estado || c.status === f.estado)
+    && (!f.area || c.area === f.area)
+    && (!f.paso || (f.paso === 'novedad' ? !!c.news : f.paso === 'quieto' ? c.quiet : c.step === f.paso))
+    && words.every((w) => c.hay.includes(w)));
+  out.sort(SORTS[f.orden || 'prioridad'].fn);
+  return { ver, rows: out };
+}
+
+function caseListContext(req, res) {
+  const hasQuery = Object.keys(req.query).some((k) => KEEP.includes(k) || k === 'q');
+  let f = readFilters(req.query);
+  let restored = false;
+  if (req.query.limpiar) {
+    res.clearCookie(COOKIE, sec.cookieOpts({ path: '/admin' }));
+    f = readFilters({});
+  } else if (!hasQuery && req.cookies && req.cookies[COOKIE]) {
+    // Coming back to the list with no choice made: show it the way she left it.
+    f = readFilters(Object.fromEntries(new URLSearchParams(req.cookies[COOKIE])));
+    restored = KEEP.some((k) => f[k]);
+  } else if (hasQuery) {
+    const keep = toQuery(Object.fromEntries(KEEP.map((k) => [k, f[k]]))).slice(1);
+    if (keep) res.cookie(COOKIE, keep, sec.cookieOpts({ path: '/admin', maxAge: 90 * 864e5 }));
+    else res.clearCookie(COOKIE, sec.cookieOpts({ path: '/admin' }));
+  }
+  const allRows = loadCases();
+  const { ver, rows } = applyFilters(allRows, f);
+  return { f, ver, rows, allRows, restored };
+}
+
+// ---------- case list ----------
+r.get('/casos', (req, res) => {
+  const { f, ver, rows, allRows, restored } = caseListContext(req, res);
+  const limit = Math.min(2000, Math.max(PAGE, Number(req.query.mostrar) || PAGE));
+  // Counts for each tab are taken with the other filters applied, so a tab never promises rows it will not show.
+  const tabCounts = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, applyFilters(allRows, { ...f, ver: v }).rows.length]));
+  const statusCounts = {}, areaCounts = {};
+  for (const c of allRows) {
+    statusCounts[c.status] = (statusCounts[c.status] || 0) + 1;
+    if (c.area) areaCounts[c.area] = (areaCounts[c.area] || 0) + 1;
+  }
+  res.render('admin/cases', {
+    title: res.locals.tr('Casos', 'Cases'),
+    rows: rows.slice(0, limit), total: rows.length, grand: allRows.length, limit, PAGE,
+    f, ver, restored, tabCounts, statusCounts, areaCounts,
+    status: f.estado, counts: statusCounts,
+    ...viewHelpers(res), SORTS, VIEWS,
+    link: (extra) => '/admin/casos' + toQuery({ ...f, ver }, extra),
+    csv: '/admin/casos.csv' + toQuery({ ...f, ver }),
+    filtered: !!(f.estado || f.area || f.paso || f.q || (f.ver && f.ver !== 'activos')),
+  });
+});
+
+// A cell that starts like a formula would be run by a spreadsheet: neutralise it.
+const cell = (v) => {
+  let s = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+
+r.get('/casos.csv', (req, res) => {
+  const f = readFilters(req.query);
+  const { rows } = applyFilters(loadCases(), f);
+  const { L, tr } = res.locals;
+  const day = (iso) => (iso ? new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10) : '');
+  const head = [tr('Número', 'Number'), tr('Cliente', 'Client'), tr('Correo', 'Email'), tr('Teléfono', 'Phone'), tr('Servicio', 'Service'), tr('Estado', 'Status'),
+    tr('Turno', 'Turn'), tr('Siguiente paso', 'Next step'), tr('Honorarios', 'Fee'), tr('Moneda', 'Currency'), tr('Pago', 'Payment'), tr('Creado', 'Created'), tr('Última actividad', 'Last activity')];
+  const turn = { me: tr('La firma', 'The firm'), client: tr('El cliente', 'The client'), done: '' };
+  const pay = { none: tr('Sin pago', 'Not paid'), reported: tr('Por verificar', 'To verify'), paid: tr('Pagado', 'Paid') };
+  const lines = rows.map((c) => [c.ref, c.client_name, c.client_email, c.client_phone, c.service ? L(c.service.name) : c.service_id, res.locals.caseLabel(c),
+    turn[c.turn], L(STEPS[c.step].title), c.quote_amount || '', c.quote_amount ? c.quote_currency : '', pay[c.payment_status], day(c.created_at), day(c.updated_at)].map(cell).join(','));
+  res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="casos-${todayDR()}.csv"` });
+  // The BOM makes Excel read the accents correctly.
+  res.send('﻿' + [head.map(cell).join(','), ...lines].join('\r\n') + '\r\n');
+});
+
+// ---------- dashboard ----------
+r.get('/', (req, res) => {
+  const rows = loadCases();
+  const counts = {};
+  for (const c of rows) counts[c.status] = (counts[c.status] || 0) + 1;
+  const consultations = all(
+    `SELECT k.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone
+       FROM consultations k JOIN users u ON u.id = k.user_id
+      WHERE k.status IN ('requested','confirmed') AND k.starts_at > ? ORDER BY k.starts_at LIMIT 10`,
+    new Date(Date.now() - 3600e3).toISOString()
+  );
+  const of = (step) => rows.filter((c) => c.step === step).sort(byOldest);
+  const groups = ['pay', 'reply', 'price'].map((step) => ({ step, rows: of(step) })).filter((g) => g.rows.length);
+  const news = rows.filter((c) => c.news).sort(byRecent);
+  const mine = rows.filter((c) => c.turn === 'me');
+  const theirs = rows.filter((c) => c.turn === 'client');
+  res.render('admin/dashboard', {
+    title: res.locals.tr('Oficina Digital', 'Digital Office'),
+    today: todayDR(), counts, consultations, ...viewHelpers(res),
+    groups, news,
+    work: of('work'),
+    mine: mine.length, theirs: theirs.length,
+    quiet: theirs.filter((c) => c.quiet).sort(byOldest),
+    waitingBy: ['hire', 'payment', 'sign', 'answer', 'docs'].map((step) => ({ step, n: theirs.filter((c) => c.step === step).length })).filter((x) => x.n),
+    // Kept for anything that still reads the old shape.
+    attention: rows.filter((c) => c.unread_admin > 0 || c.status === 'received' || c.payment_status === 'reported').sort(byRecent).slice(0, 25),
+    clients: get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n,
+    misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
+    others: rows.filter((c) => c.service_id === 'otro').length,
+  });
+});
+
+// ---------- clients ----------
+const CLIENT_SORTS = {
+  pendiente: b('Con algo pendiente de usted primero', 'With something waiting on you first'),
+  nombre: b('Nombre (A–Z)', 'Name (A–Z)'),
+  reciente: b('Actividad más reciente', 'Latest activity'),
+  nuevo: b('Clientes más nuevos', 'Newest clients'),
+};
+r.get('/clientes', (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 80) : '';
+  const cookieSort = req.cookies && req.cookies.ux5_clientes;
+  const orden = CLIENT_SORTS[req.query.orden] ? req.query.orden : CLIENT_SORTS[cookieSort] ? cookieSort : 'pendiente';
+  if (CLIENT_SORTS[req.query.orden]) res.cookie('ux5_clientes', orden, sec.cookieOpts({ path: '/admin', maxAge: 90 * 864e5 }));
+  const users = all(
+    `SELECT u.*, (SELECT GROUP_CONCAT(a.name || ' (' || a.relation || ', ' || a.contact || ')', '; ') FROM authorized_contacts a WHERE a.user_id = u.id) AS authorized
+       FROM users u WHERE u.role = 'client'`
+  );
+  const byUser = new Map();
+  for (const c of loadCases().sort(byPriority)) byUser.set(c.user_id, (byUser.get(c.user_id) || []).concat(c));
+  for (const u of users) {
+    u.cases = byUser.get(u.id) || [];
+    u.n_cases = u.cases.length;
+    u.open = u.cases.filter((c) => c.turn !== 'done');
+    u.mine = u.cases.filter((c) => c.turn === 'me' || c.news).length;
+    u.last = u.cases.reduce((m, c) => (c.updated_at > m ? c.updated_at : m), u.created_at);
+    u.hay = norm([u.name, u.email, u.phone, u.country, u.authorized, u.cases.map((c) => c.ref).join(' ')].join(' ')) + ' ' + String(u.phone || '').replace(/\D/g, '');
+  }
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const rows = users.filter((u) => words.every((w) => u.hay.includes(w)));
+  const name = (a, c) => norm(a.name).localeCompare(norm(c.name));
+  rows.sort({
+    pendiente: (a, c) => (c.mine - a.mine) || (c.open.length - a.open.length) || name(a, c),
+    nombre: name,
+    reciente: (a, c) => (a.last < c.last ? 1 : a.last > c.last ? -1 : 0),
+    nuevo: (a, c) => c.id - a.id,
+  }[orden]);
+  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
+});
+
 module.exports = r;

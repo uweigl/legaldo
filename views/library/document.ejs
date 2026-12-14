@@ -10,17 +10,19 @@
         <% if (t && (t.published || user.role === 'admin')) { %><a class="btn btn-ghost" href="/documentos/<%= d.id %>/editar"><%= tr('Editar respuestas', 'Edit answers') %></a><% } %>
       </p>
     </div>
+    <p class="hint ux7-doc-meta"><%= tr('Guardado en su cuenta', 'Saved in your account') %> · <%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %><% if (user.role !== 'admin') { %> · <%= tr('Lo encuentra siempre en', 'You will always find it under') %> <a href="/portal#documentos"><%= tr('Mi portal › Mis documentos', 'My portal › My documents') %></a><% } %></p>
+    <p class="hint ux7-print-tip"><%= tr('Para guardarlo como PDF: pulse «Imprimir o guardar PDF» y elija «Guardar como PDF» como impresora. Desactive «Encabezados y pies de página» para que no salga la dirección web.', 'To save it as a PDF: press “Print or save PDF” and choose “Save as PDF” as the printer. Turn off “Headers and footers” so the web address is not printed.') %></p>
     <% if (t && t.notary) { %><p class="flash flash-warn"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario para surtir todos sus efectos.', 'This kind of document usually needs the signatures to be legalized by a notary to be fully effective.') %></p><% } %>
   </div>
 
   <div class="two-col doc-layout">
-    <article class="paper" lang="es"><%- d.html %></article>
+    <article class="paper ux7-doc" lang="es" data-ux7-doc><%- d.html %></article>
     <aside class="col-side no-print">
       <% if (user.role !== 'admin') { %>
       <section class="panel panel-accent">
         <h2><%= tr('¿Quiere que un abogado lo revise?', 'Want a lawyer to review it?') %></h2>
         <p><%= tr('Le enviamos este documento a un abogado, que le dirá si se ajusta a su caso y qué cambiar.', 'We send this document to a lawyer, who will tell you whether it fits your case and what to change.') %></p>
-        <form method="post" action="/documentos/<%= d.id %>/revision"><%- csrfField %><button class="btn" type="submit"><%= tr('Pedir revisión', 'Request review') %></button></form>
+        <form method="post" action="/documentos/<%= d.id %>/revision"><%- csrfField %><button class="btn" type="submit" data-confirm="<%= tr('Se abrirá un caso y un abogado recibirá este documento para cotizarle la revisión. ¿Enviarlo?', 'A case will be opened and a lawyer will receive this document to quote the review. Send it?') %>"><%= tr('Pedir revisión', 'Request review') %></button></form>
         <p class="hint"><%= tr('Recibirá una cotización antes de pagar nada.', 'You will get a quote before paying anything.') %></p>
       </section>
       <% } %>
@@ -33,7 +35,8 @@
         </ul>
         <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado.', 'This is a general form and does not replace a lawyer’s advice.') %></p>
       </section>
-      <form method="post" action="/documentos/<%= d.id %>/eliminar"><%- csrfField %><button class="link" type="submit"><%= tr('Eliminar este documento', 'Delete this document') %></button></form>
+      <form method="post" action="/documentos/<%= d.id %>/eliminar"><%- csrfField %><button class="link ux7-danger" type="submit" data-confirm="<%= tr('¿Eliminar este documento y sus respuestas? No se puede deshacer.', 'Delete this document and its answers? This cannot be undone.') %>"><%= tr('Eliminar este documento', 'Delete this document') %></button></form>
+      <p><a href="/plantillas"><%= tr('Crear otro documento', 'Create another document') %> →</a></p>
     </aside>
   </div>
 </section>

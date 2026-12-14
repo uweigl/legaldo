@@ -32,6 +32,7 @@ function readAccount(body) {
   if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
     errors.push({
       field: 'email',
+      exists: true,
       es: 'Ya existe una cuenta con ese correo. Ingrese a su portal para continuar.',
       en: 'An account with that email already exists. Sign in to your portal to continue.',
     });
@@ -93,7 +94,9 @@ r.get('/herramientas/tipo-de-empresa', (req, res) => {
 // ---------- sign in / register ----------
 r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
-  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next: clean(req.query.next, 300), email: '', errors: [] });
+  // `correo` only pre-fills the box (the intake form sends people here when their email already has an account).
+  const email = clean(req.query.correo, 200).toLowerCase();
+  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next: clean(req.query.next, 300), email: EMAIL_RE.test(email) ? email : '', errors: [] });
 });
 
 // Anyone holding a signed file can check it against the fingerprint kept at signing. Nothing about the
@@ -160,12 +163,22 @@ r.post('/salir', (req, res) => {
 });
 
 // ---------- case intake (creates the account too when needed) ----------
-const intakeView = (req, res, status, form, errors) =>
-  res.status(status).render('intake', { title: res.locals.tr('Empezar mi caso', 'Start my case'), services, form, errors });
+// `extra.area` opens one area of the picker; `extra.existing` offers the sign-in detour when the email already has an account.
+const intakeView = (req, res, status, form, errors, extra = {}) =>
+  res.status(status).render('intake', {
+    title: res.locals.tr('Empezar mi caso', 'Start my case'),
+    services,
+    form,
+    errors,
+    intents: require('../personal').INTENTS,
+    area: extra.area || '',
+    existing: Boolean(extra.existing),
+  });
 
 r.get('/empezar', (req, res) => {
-  const service = services.byId[req.query.servicio] ? req.query.servicio : '';
-  intakeView(req, res, 200, { service }, []);
+  const service = services.byId[req.query.servicio] ? String(req.query.servicio) : '';
+  const area = services.areas.some((a) => a.id === req.query.area) ? String(req.query.area) : '';
+  intakeView(req, res, 200, { service }, [], { area });
 });
 
 r.post('/empezar', (req, res) => {
@@ -187,7 +200,11 @@ r.post('/empezar', (req, res) => {
     if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
       errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
   }
-  if (errors.length) return intakeView(req, res, 400, form, errors);
+  if (errors.length) {
+    // An email that already has an account is the one error the visitor cannot fix in place: offer the way through.
+    const existing = Boolean(account && account.errors.some((e) => e.exists));
+    return intakeView(req, res, 400, form, errors, { existing });
+  }
 
   let user = req.user;
   if (!user) {

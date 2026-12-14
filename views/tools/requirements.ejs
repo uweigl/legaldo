@@ -1,23 +1,29 @@
 <%- include('../partials/top') %>
-<section class="wrap narrow section">
-  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
   <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
   <h1><%= L(tool.name) %></h1>
   <p class="lead"><%= L(tool.text) %></p>
 
-  <nav class="filters" aria-label="<%= tr('Tipo de empresa', 'Company type') %>">
+  <p class="no-print"><strong><%= tr('Elija el tipo de empresa:', 'Choose the company type:') %></strong></p>
+  <nav class="filters no-print" aria-label="<%= tr('Tipo de empresa', 'Company type') %>">
     <% Object.entries(formation).forEach(([id, f]) => { %><a href="?tipo=<%= id %>#resultado" <%- pick === id ? 'aria-current="true"' : '' %>><%= L(f.name).replace(/ \(.*/, '') %></a><% }) %>
   </nav>
-  <% if (!pick) { %><p><%= tr('Elija un tipo de empresa.', 'Choose a company type.') %> <a href="/herramientas/tipo-de-empresa"><%= tr('¿No sabe cuál? Responda cinco preguntas', 'Not sure? Answer five questions') %></a>.</p><% } else { const f = formation[pick]; const s = services.byId[f.service]; %>
-  <div class="panel panel-accent" id="resultado">
+  <% if (!pick) { %><p><a href="/herramientas/tipo-de-empresa"><%= tr('¿No sabe cuál? Responda cinco preguntas', 'Not sure? Answer five questions') %></a>.</p><% } else { const f = formation[pick]; const s = services.byId[f.service]; %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
     <h2><%= L(f.name) %></h2>
     <p><%= L(f.who) %></p>
     <h3><%= tr('Lo que debe tener a mano', 'What to have ready') %></h3>
     <ul><% f.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %></ul>
     <h3><%= tr('Los pasos', 'The steps') %></h3>
     <ol><% f.steps.forEach((d) => { %><li><%= L(d) %></li><% }) %></ol>
-    <% if (s) { %><p><strong><%= s.price ? price(s.price) : '' %></strong> <%= L(s.time) %></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Que lo haga un abogado', 'Have a lawyer do it') %></a></p><% } %>
+    <p class="hint"><%= tr('Es una lista general: según su actividad pueden pedirle permisos o documentos adicionales.', 'This is a general list: depending on your activity, extra permits or documents may be required.') %></p>
+    <% if (s) { %><div class="t8-offer"><p class="eyebrow"><%= tr('Si prefiere que lo hagamos nosotros', 'If you would rather we do it') %></p>
+    <p><strong><%= L(s.name) %></strong><br><%= s.price ? tr('Desde', 'From') + ' ' + price(s.price) : price(s.price) %><% if (L(s.time)) { %> · <%= L(s.time) %><% } %></p>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Que lo haga un abogado', 'Have a lawyer do it') %></a> <a class="btn btn-ghost" href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye', 'See what is included') %></a></p></div><% } %>
+    <%- include('_share') %>
+    <p class="no-print"><% if (pick !== 'asfl') { %><a href="/herramientas/nombre-empresa<%= ['srl', 'eirl', 'sas'].includes(pick) ? '?tipo=' + pick : '' %>"><%= tr('¿Aún sin nombre? Genere ideas y verifíquelas', 'No name yet? Generate ideas and check them') %> →</a><br><% } %>
+    <a href="/herramientas/tipo-de-empresa"><%= tr('¿No está seguro del tipo? Responda cinco preguntas', 'Not sure about the type? Answer five questions') %> →</a></p>
   </div>
   <% } %>
   <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>

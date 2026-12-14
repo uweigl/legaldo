@@ -24,7 +24,7 @@
   <%
     // The 13 practice areas, in catalog order. Pages that already carry the catalog pass their own list;
     // elsewhere this copy is used (ids and names from config/services.js).
-    const footAreas = locals.footerAreas || (locals.services && services.areas) || [
+    const footAreas = locals.footerAreas || (locals.services && Array.isArray(services.areas) && services.areas) || [
       ['formar', 'Crear su empresa', 'Start a business'], ['operar', 'Operar y cumplir', 'Run and stay compliant'], ['pi', 'Marcas y propiedad intelectual', 'Trademarks & intellectual property'],
       ['contratos', 'Contratos y cobros', 'Contracts & collections'], ['inmobiliario', 'Inmobiliario', 'Real estate'], ['familia', 'Familia y estado civil', 'Family & civil status'],
       ['patrimonio', 'Herencias y patrimonio', 'Wills, estates & planning'], ['migracion', 'Migración y ciudadanía', 'Immigration & citizenship'], ['trabajo', 'Derechos del trabajador', 'Employee rights'],
@@ -73,7 +73,7 @@
         <li><a href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></li>
         <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi portal', 'My portal') : tr('Ingresar a mi portal', 'Sign in to my portal') %></a></li>
         <% } %>
-        <li><a href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(url) %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a></li>
+        <li><a href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a></li>
       </ul>
     </div>
   </nav>

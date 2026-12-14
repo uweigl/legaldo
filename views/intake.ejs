@@ -6,43 +6,94 @@
 
   <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.'), live: true, lines: {area: ['guia', tr('Muy bien. Ahora toque el servicio exacto que necesita.', 'Good. Now tap the exact service you need.')], service: ['ok', tr('¡Buena elección! Ahora cuénteme su situación.', 'Good choice! Now tell me your situation.')], writing: ['firma', tr('Le leo… escriba con sus palabras, sin apuro.', 'I am reading… write in your own words, no rush.')], written: ['ok', tr('¡Perfecto! Con eso basta. Ahora sus datos.', 'Perfect! That is enough. Now your details.')], password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], consent: ['fiesta', tr('¡Todo listo! Toque «Enviar mi caso».', 'All set! Tap “Send my case”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su caso…', 'Sending your case…')]} }) %>
   <%- include('partials/errors') %>
+  <% if (locals.existing) { %>
+  <div class="panel pk-existing">
+    <p><strong><%= tr('Ese correo ya tiene una cuenta.', 'That email already has an account.') %></strong> <%= tr('Ingrese y volverá a este formulario con el servicio elegido; lo que escribió se conserva en este dispositivo.', 'Sign in and you will come back to this form with the service chosen; what you wrote is kept on this device.') %></p>
+    <p class="pk-existing-acts"><a class="btn" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&amp;next=<%= encodeURIComponent('/empezar' + (services.byId[form.service] ? '?servicio=' + form.service : '')) %>" data-pk-signin><%= tr('Ingresar y continuar', 'Sign in and continue') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password') %></a></p>
+  </div>
+  <% } %>
 
-  <form method="post" action="/empezar" class="form">
+  <form method="post" action="/empezar" class="form" data-pk-form>
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Su caso', '1. Your case') %></legend>
-      <% const AREA_ICON = { formar: '🚀', operar: '🗂️', pi: '💡', contratos: '🤝', inmobiliario: '🏠', familia: '👨‍👩‍👧', patrimonio: '🌳', planes: '⭐' };
-         const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : '';
+      <% const AREA_ICON = { formar: '🚀', operar: '🗂️', pi: '💡', contratos: '🤝', inmobiliario: '🏠', familia: '👨‍👩‍👧', patrimonio: '🌳', migracion: '🛂', trabajo: '👷', reclamos: '⚖️', inversion: '📈', exterior: '✈️', planes: '⭐' };
+         const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : (locals.area || '');
+         const hints = locals.intents || {};
+         const featured = (locals.profile && profile.featured ? profile.featured : []).slice(0, 4);
          const priceOf = (s) => s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : tr('Se cotiza', 'By quote'); %>
-      <div class="field picker" id="svc-picker" data-picker data-open="<%= openArea %>">
+      <%# The picker works as plain radio buttons without JavaScript; public/js/ux/1.js turns it into search + areas + a collapsed summary. %>
+      <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"
+        data-t-results="<%= tr('{n} resultados', '{n} results') %>" data-t-one="<%= tr('1 resultado', '1 result') %>" data-t-none="<%= tr('Sin resultados para «{q}».', 'No results for “{q}”.') %>"
+        data-t-more="<%= tr('Ver {n} resultados más', 'Show {n} more results') %>" data-t-recent="<%= tr('Visto antes en este dispositivo', 'Seen before on this device') %>"
+        data-t-need="<%= tr('Elija el servicio que necesita, o toque «No sé cuál elegir».', 'Choose the service you need, or tap “I am not sure which one”.') %>"
+        data-t-in="<%= tr('{n} servicios en {a}. Toque uno para elegirlo.', '{n} services in {a}. Tap one to choose it.') %>"
+        data-t-picked="<%= tr('Eligió: {s}. Ahora cuéntenos su situación.', 'You chose: {s}. Now tell us your situation.') %>">
         <span class="label" id="svc-label"><%= tr('¿Qué necesita?', 'What do you need?') %></span>
-        <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar servicio', 'Search services') %></span>
-          <input type="search" data-filter-input="#svc-picker" placeholder="<%= tr('Escriba, por ejemplo: divorcio, marca, SRL…', 'Type, for example: divorce, trademark, SRL…') %>"></label>
-        <div class="area-tiles" hidden data-area-tiles>
-          <% services.areas.forEach((a) => { %>
-            <button type="button" class="area-tile" data-area="<%= a.id %>" aria-pressed="false"><img src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56"><span><%= L(a.name) %></span></button>
-          <% }) %>
+
+        <div class="pk-chosen" data-pk-chosen hidden tabindex="-1" role="group" aria-labelledby="pk-chosen-h">
+          <p class="pk-chosen-k" id="pk-chosen-h"><span aria-hidden="true">✅</span> <%= tr('Servicio elegido', 'Service chosen') %></p>
+          <p class="pk-chosen-name"><strong data-pk-name></strong></p>
+          <p class="pk-chosen-meta"><span data-pk-price></span><span data-pk-time></span></p>
+          <p class="pk-chosen-sum" data-pk-sum></p>
+          <button type="button" class="btn btn-ghost btn-small" data-pk-change><%= tr('Cambiar servicio', 'Change service') %></button>
         </div>
-        <% services.areas.forEach((a) => { %>
-          <div class="svc-group" data-area="<%= a.id %>" data-filter-group role="radiogroup" aria-labelledby="svc-label">
-            <h3><%= AREA_ICON[a.id] || '' %> <%= L(a.name) %></h3>
-            <div class="svc-cards">
-              <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-                <label class="svc-card" data-filter-item data-keywords="<%= kw(s) %>">
-                  <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %>>
-                  <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
-                </label>
-              <% }) %>
+
+        <div class="pk-body" data-pk-body>
+          <div class="pk-find" data-pk-find hidden>
+            <label class="big-search pk-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre los', 'Search the') %> <%= services.list.length %> <%= tr('servicios', 'services') %></span>
+              <input type="search" data-pk-input autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="pk-status" placeholder="<%= tr('Buscar: divorcio, marca…', 'Search: divorce, trademark…') %>">
+              <button type="button" class="pk-clear" data-pk-clear hidden aria-label="<%= tr('Borrar búsqueda', 'Clear search') %>">✕</button></label>
+            <p class="pk-status" id="pk-status" data-pk-status role="status"></p>
+            <div class="pk-quick" data-pk-quick>
+              <% if (featured.length) { %>
+              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Para su perfil:', 'For your profile:') %></span>
+                <% featured.forEach((s) => { %><button type="button" class="chip pk-chip" data-pk-pick="<%= s.id %>"><%= L(s.name) %></button><% }) %></p>
+              <% } else { %>
+              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Por ejemplo:', 'For example:') %></span>
+                <% [['crear empresa', 'start a company'], ['divorcio', 'divorce'], ['herencia', 'inheritance'], ['marca', 'trademark'], ['despido', 'dismissal'], ['residencia', 'residency'], ['título', 'title']].forEach((q) => { %><button type="button" class="chip pk-chip" data-pk-q="<%= tr(q[0], q[1]) %>"><%= tr(q[0], q[1]) %></button><% }) %></p>
+              <% } %>
+              <p class="pk-quick-row" data-pk-recent hidden></p>
             </div>
           </div>
-        <% }) %>
-        <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio. Elija «Otro asunto» y cuéntenos.', 'We could not find that service. Choose “Something else” and tell us.') %></p>
-        <label class="svc-card svc-other">
-          <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %>>
-          <span><strong>🤔 <%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %></strong><em><%= tr('Le orientamos', 'We will guide you') %></em></span>
-        </label>
+
+          <label class="svc-card svc-other pk-other">
+            <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %>" data-price="<%= tr('Le orientamos', 'We will guide you') %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado le dirá qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer will tell you which service applies and what it costs before you decide.') %>">
+            <span><strong><span aria-hidden="true">🤔</span> <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %></em></span>
+          </label>
+
+          <div class="area-tiles pk-tiles" hidden data-pk-tiles>
+            <p class="pk-or" id="pk-or"><%= tr('O elija por área:', 'Or browse by area:') %></p>
+            <% services.areas.forEach((a) => { const n = services.list.filter((s) => s.area === a.id).length; %>
+              <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>" aria-expanded="false" aria-controls="pk-g-<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services') %></small></span></button>
+            <% }) %>
+          </div>
+
+          <div class="pk-results" data-pk-results hidden role="radiogroup" aria-label="<%= tr('Resultados de la búsqueda', 'Search results') %>">
+            <div class="svc-cards" data-pk-list></div>
+            <button type="button" class="btn btn-ghost btn-small pk-more" data-pk-more hidden></button>
+            <div class="pk-none" data-pk-none hidden>
+              <p><strong data-pk-none-text></strong> <%= tr('Pruebe con otra palabra, mire las áreas, o deje que el abogado lo decida por usted.', 'Try another word, browse the areas, or let the lawyer decide for you.') %></p>
+              <p class="pk-none-acts"><button type="button" class="btn btn-small" data-pk-pick="otro"><%= tr('No sé cuál elegir: lo cuento con mis palabras', 'Not sure: I will describe it in my words') %></button> <button type="button" class="btn btn-ghost btn-small" data-pk-back><%= tr('Ver las áreas', 'Browse the areas') %></button></p>
+            </div>
+          </div>
+
+          <% services.areas.forEach((a) => { %>
+            <div class="svc-group pk-group" id="pk-g-<%= a.id %>" data-area="<%= a.id %>" role="radiogroup" aria-labelledby="pk-h-<%= a.id %>">
+              <button type="button" class="btn btn-ghost btn-small pk-back" data-pk-back hidden><span aria-hidden="true">←</span> <%= tr('Todas las áreas', 'All areas') %></button>
+              <h3 id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h3>
+              <div class="svc-cards">
+                <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
+                  <label class="svc-card pk-card" data-kw="<%= kw(s) %>"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
+                    <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
+                    <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
+                  </label>
+                <% }) %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
       </div>
-      <p class="chosen" data-chosen hidden data-text="<%= tr('Eligió', 'You chose') %>"><span aria-hidden="true">✅</span> <span data-chosen-text></span> <a href="#svc-label"><%= tr('Cambiar', 'Change') %></a></p>
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
         <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
@@ -54,7 +105,7 @@
     <% if (!user) { %>
     <fieldset>
       <legend><%= tr('2. Sus datos', '2. Your details') %></legend>
-      <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar?next=%2Fempezar"><%= tr('Ingrese primero', 'Sign in first') %></a>.</p>
+      <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar?next=<%= encodeURIComponent('/empezar' + (picked ? '?servicio=' + picked.id : '')) %>" data-pk-signin><%= tr('Ingrese primero', 'Sign in first') %></a>. <%= tr('Lo que ya escribió se conserva en este dispositivo.', 'What you already wrote is kept on this device.') %></p>
       <%- include('partials/account-fields') %>
     </fieldset>
     <% } %>

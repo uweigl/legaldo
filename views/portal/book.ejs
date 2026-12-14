@@ -1,21 +1,47 @@
 <%- include('../partials/top') %>
-<section class="wrap narrow section">
+<% const rs = locals.resched || null;
+   const fromQuery = /[?&](modo|tema)=/.test(locals.url || '');
+   const preMode = rs && !fromQuery ? rs.mode : (locals.prefill ? prefill.mode : 'video');
+   const preTopic = rs && !fromQuery ? rs.topic : (locals.prefill ? prefill.topic : '');
+   const drHour = (iso) => (new Date(iso).getUTCHours() + firm.utcOffsetHours + 24) % 24;
+   const fmtDayLong = (ymd) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ymd + 'T12:00:00Z')); %>
+<section class="wrap narrow section ux4-book">
   <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
-  <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= tr('Agendar consulta', 'Book a consultation') %></h1>
-  <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada o teléfono.', 'minutes with a lawyer, by video call or phone.') %>
+  <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= rs ? tr('Cambiar mi consulta', 'Change my consultation') : tr('Agendar consulta', 'Book a consultation') %></h1>
+  <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada, WhatsApp o teléfono.', 'minutes with a lawyer, by video call, WhatsApp or phone.') %>
     <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %>.</p>
 
   <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su portal.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your portal.'), live: true, lines: {slot: ['ok', tr('Anotado: {x}, hora de Santo Domingo. Ahora dígame cómo prefiere la consulta y el tema.', 'Noted: {x}, Santo Domingo time. Now tell me how you want to meet and the topic.')], writing: ['firma', tr('Le leo… con una o dos frases basta.', 'I am reading… one or two sentences are enough.')], written: ['fiesta', tr('¡Listo! Toque «Solicitar consulta».', 'Done! Tap “Request consultation”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su solicitud…', 'Sending your request…')]} }) %>
+  <% if (rs) { %>
+    <div class="panel ux4-resched" role="status">
+      <h2><%= tr('Su consulta actual', 'Your current consultation') %></h2>
+      <p><strong><time datetime="<%= rs.starts_at %>" data-ux4-local="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(rs.starts_at) %></time></strong> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>) · <%= modeLabel(rs.mode) %></p>
+      <p class="hint"><%= tr('Sigue reservada hasta que usted confirme el cambio abajo. Al cambiarla, ese horario queda libre y el abogado debe confirmar el nuevo.', 'It stays booked until you confirm the change below. When you change it, that time is freed and the lawyer has to confirm the new one.') %></p>
+      <p><a href="/portal"><%= tr('No cambiar nada y volver a mi portal', 'Change nothing and go back to my portal') %></a></p>
+    </div>
+  <% } %>
   <% if (!days.length) { %>
-    <p class="flash flash-warn"><%= tr('No hay horarios disponibles en las próximas semanas. Escríbanos por WhatsApp.', 'There are no times available in the coming weeks. Message us on WhatsApp.') %></p>
+    <div class="panel ux4-empty" role="status">
+      <h2><%= tr('Por ahora no hay horarios libres', 'There are no open times right now') %></h2>
+      <p><%= tr('Todas las consultas de las próximas ' + Math.round(firm.hours.horizonDays / 7) + ' semanas están ocupadas. No tiene que esperar para avanzar: escriba al abogado y le responde por escrito.', 'Every consultation in the next ' + Math.round(firm.hours.horizonDays / 7) + ' weeks is taken. You do not have to wait to move forward: write to the lawyer and you will get a written answer.') %></p>
+      <p class="actions">
+        <% if (myCases.length) { %><a class="btn" href="/portal/casos/<%= myCases[0].id %>#mensajes">💬 <%= tr('Escribir al abogado', 'Message the lawyer') %></a><% } else { %><a class="btn" href="/contacto">💬 <%= tr('Escribirnos', 'Write to us') %></a><% } %>
+        <% if (has.phone) { %><a class="btn btn-ghost" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><% } %>
+      </p>
+      <p class="hint"><%= tr('Los horarios se liberan cuando alguien cancela: vuelva a mirar más tarde.', 'Times open up when someone cancels: check again later.') %></p>
+    </div>
   <% } else { %>
-  <form method="post" action="/portal/consulta" class="form">
+  <form method="post" action="<%= rs ? '/portal/consultas/' + rs.id + '/reprogramar' : '/portal/consulta' %>" class="form" data-ux4-book>
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Día y hora', '1. Day and time') %></legend>
       <p class="safe-note">📅 <%= tr('Las consultas con el abogado se agendan de lunes a viernes, de 9:00 a. m. a 5:00 p. m., con 12 horas de anticipación. Su portal recibe casos, documentos y mensajes las 24 horas.', 'Consultations with the lawyer are booked Monday to Friday, 9:00 am to 5:00 pm, with 12 hours’ notice. Your portal takes cases, documents and messages 24 hours a day.') %></p>
-      <p class="hint"><%= tr('Horarios en hora de Santo Domingo (UTC−4).', 'Times shown in Santo Domingo time (UTC−4).') %> <span id="tz-note" hidden><%= tr('Entre paréntesis, la hora en su ubicación.', 'In parentheses, the time where you are.') %></span></p>
-      <div class="day-tabs" id="day-tabs" hidden>
+      <p class="ux4-tz" id="ux4-tz" role="note"
+         data-same="<%= tr('Su dispositivo tiene la misma hora que Santo Domingo: los horarios son su hora local.', 'Your device is on the same time as Santo Domingo: these are your local times.') %>"
+         data-ahead="<%= tr('Usted va {d} por delante de Santo Domingo (zona horaria de su dispositivo: {z}). Cada horario muestra la hora dominicana y, debajo, su hora.', 'You are {d} ahead of Santo Domingo (your device’s time zone: {z}). Each time shows Dominican time and, below it, your time.') %>"
+         data-behind="<%= tr('Usted va {d} por detrás de Santo Domingo (zona horaria de su dispositivo: {z}). Cada horario muestra la hora dominicana y, debajo, su hora.', 'You are {d} behind Santo Domingo (your device’s time zone: {z}). Each time shows Dominican time and, below it, your time.') %>"
+         data-mine="<%= tr('su hora', 'your time') %>">🌎 <%= tr('Los horarios están en hora de Santo Domingo, República Dominicana (UTC−4).', 'Times are shown in Santo Domingo time, Dominican Republic (UTC−4).') %></p>
+      <div class="day-tabs" id="day-tabs" hidden data-more="<%= tr('Ver más días', 'Show more days') %>" aria-label="<%= tr('Días disponibles', 'Available days') %>" role="group">
         <% days.forEach((d, i) => { %>
           <button type="button" class="day-tab" data-day="<%= d.date %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>"><%= fmtDay(d.date) %></button>
         <% }) %>
@@ -23,14 +49,17 @@
       <% days.forEach((d) => { %>
         <div class="day" data-day="<%= d.date %>">
           <h3><%= fmtDay(d.date) %></h3>
+          <% [[tr('Mañana', 'Morning'), d.slots.filter((s) => drHour(s) < 12)], [tr('Tarde', 'Afternoon'), d.slots.filter((s) => drHour(s) >= 12)]].forEach(([part, list]) => { if (!list.length) return; %>
+          <p class="ux4-part"><%= part %></p>
           <div class="slot-grid">
-            <% d.slots.forEach((s) => { %>
+            <% list.forEach((s) => { %>
               <label class="slot">
-                <input type="radio" name="slot" value="<%= s %>" required data-slot-label="<%= fmtDay(d.date) %>, <%= fmtTime(s) %>">
-                <span><%= fmtTime(s) %> <small class="slot-local" data-iso="<%= s %>"></small></span>
+                <input type="radio" name="slot" value="<%= s %>" required data-slot-label="<%= fmtDayLong(d.date) %>, <%= fmtTime(s) %>">
+                <span><%= fmtTime(s) %> <small class="ux4-mine" data-iso="<%= s %>"></small></span>
               </label>
             <% }) %>
           </div>
+          <% }) %>
         </div>
       <% }) %>
     </fieldset>
@@ -41,9 +70,10 @@
         <span class="label" id="mode-label"><%= tr('¿Cómo prefiere la consulta?', 'How would you like to meet?') %></span>
         <div class="status-grid" role="radiogroup" aria-labelledby="mode-label">
           <% Object.keys(MODES).forEach((m, i) => { %>
-            <label><input type="radio" name="mode" value="<%= m %>" <%= (locals.prefill ? prefill.mode === m : i === 0) ? 'checked' : '' %>><span><b aria-hidden="true"><%= ({ video: '🎥', whatsapp: '💬', phone: '📞' })[m] || '📅' %></b><%= modeLabel(m) %></span></label>
+            <label><input type="radio" name="mode" value="<%= m %>" <%= preMode === m ? 'checked' : '' %>><span><b aria-hidden="true"><%= ({ video: '🎥', whatsapp: '💬', phone: '📞' })[m] || '📅' %></b><%= modeLabel(m) %></span></label>
           <% }) %>
         </div>
+        <p class="hint"><%= tr('Videollamada: el enlace aparece en su portal cuando el abogado confirma. WhatsApp o teléfono: el abogado le llama a la hora acordada.', 'Video call: the link appears in your portal once the lawyer confirms. WhatsApp or phone: the lawyer calls you at the agreed time.') %></p>
       </div>
       <div class="field" data-phone-for="whatsapp phone" hidden>
         <label for="book-phone"><%= tr('¿A qué número le llamamos?', 'Which number should we call?') %></label>
@@ -53,22 +83,32 @@
       <% if (myCases.length) { %>
       <div class="field">
         <label for="case_id"><%= tr('¿Es sobre un caso existente?', 'Is it about an existing case?') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
-        <select id="case_id" name="case_id">
+        <select id="case_id" name="case_id"<%= rs ? ' disabled' : '' %>>
           <option value=""><%= tr('No, es un tema nuevo', 'No, it is a new topic') %></option>
           <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
-            <option value="<%= c.id %>"><%= c.ref %> · <%= s ? L(s.name) : '' %></option>
+            <option value="<%= c.id %>"<%= rs && rs.case_id === c.id ? ' selected' : '' %>><%= c.ref %> · <%= s ? L(s.name) : '' %></option>
           <% }) %>
         </select>
       </div>
       <% } %>
       <div class="field">
         <label for="topic"><%= tr('¿De qué quiere hablar?', 'What would you like to discuss?') %></label>
-        <textarea id="topic" name="topic" rows="3" required minlength="5" maxlength="1000"><%= locals.prefill ? prefill.topic : '' %></textarea>
+        <textarea id="topic" name="topic" rows="3" required minlength="5" maxlength="1000" aria-describedby="topic-hint"><%= preTopic %></textarea>
+        <p class="hint" id="topic-hint"><%= tr('Con una o dos frases basta. Así el abogado llega preparado.', 'One or two sentences are enough. It lets the lawyer come prepared.') %></p>
       </div>
     </fieldset>
-    <p class="hint"><%= tr('Le confirmaremos la consulta y el enlace de la reunión en su portal.', 'We will confirm the consultation and the meeting link in your portal.') %></p>
-    <p class="big-ok" id="slot-summary" hidden aria-live="polite">📅 <%= tr('Su consulta', 'Your consultation') %>: <strong></strong></p>
-    <div><button class="btn btn-xl btn-block" type="submit">📅 <%= tr('Solicitar consulta', 'Request consultation') %></button></div>
+    <div class="ux4-summary" id="ux4-summary" hidden aria-live="polite" data-dr="<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>" data-mine="<%= tr('Su hora', 'Your time') %>">
+      <p class="ux4-summary-head">📅 <%= rs ? tr('Nuevo horario', 'New time') : tr('Su consulta', 'Your consultation') %></p>
+      <p><strong data-when></strong> <span data-dr-label></span></p>
+      <p class="ux4-summary-mine" data-mine-line hidden></p>
+      <p data-mode-line></p>
+    </div>
+    <ol class="ux4-next">
+      <li><%= rs ? tr('Usted confirma el cambio aquí.', 'You confirm the change here.') : tr('Usted envía la solicitud aquí.', 'You send the request here.') %></li>
+      <li><%= tr('El abogado la confirma y le llega un correo.', 'The lawyer confirms it and you get an email.') %></li>
+      <li><%= tr('La consulta queda en su portal, en «Próximas consultas». Desde allí puede cambiarla o cancelarla.', 'The consultation stays in your portal under “Upcoming consultations”. You can change or cancel it from there.') %></li>
+    </ol>
+    <div><button class="btn btn-xl btn-block" type="submit">📅 <%= rs ? tr('Confirmar el cambio', 'Confirm the change') : tr('Solicitar consulta', 'Request consultation') %></button></div>
   </form>
   <% } %>
 </section>
