@@ -931,3 +931,59 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     radios.forEach((r) => r.addEventListener('change', () => { if (!dismissed) box.hidden = true; }));
   }
 })();
+
+// ---------- Live conversation on the case page ----------
+(function () {
+  const list = document.querySelector('[data-thread]');
+  if (!list || !window.fetch) return;
+  const form = list.parentNode.querySelector('form'), box = form && form.querySelector('textarea'), send = form && form.querySelector('button[type=submit]');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  let last = Number(list.dataset.last) || 0, rev = null, busy = false, pill = null, wait = 12000;
+  const live = el('p', 'live-dot'); live.append(el('i'), document.createTextNode(list.dataset.live)); list.before(live);
+  const seen = () => { const r = list.getBoundingClientRect(); return r.bottom > 80 && r.bottom < innerHeight + 40; };
+  const add = (m) => {
+    if (m.id <= last) return; last = m.id;
+    const empty = list.parentNode.querySelector('.empty'); if (empty) empty.remove();
+    const li = el('li', 'msg msg-new' + (m.mine ? ' msg-mine' : '')); li.dataset.id = m.id;
+    const meta = el('p', 'msg-meta'); meta.append(el('strong', '', m.who), document.createTextNode(' · ' + m.when));
+    li.append(meta, el('p', 'msg-body', m.body)); list.appendChild(li);
+    if (!m.mine) {
+      if (typeof snd === 'function') snd('ok');
+      if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
+    }
+  };
+  const news = () => {
+    if (document.querySelector('.case-news')) return;
+    const p = el('p', 'case-news'); const a = el('a', 'btn btn-small', list.dataset.reload); a.href = location.pathname;
+    p.append(document.createTextNode('🔔 ' + list.dataset.changed + ' '), a); (document.querySelector('.next') || list.parentNode).before(p);
+    if (typeof snd === 'function') snd('ok');
+  };
+  const poll = () => {
+    if (busy || document.hidden) return Promise.resolve();
+    busy = true;
+    return fetch(list.dataset.thread + '?after=' + last, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then((r) => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw 0; return r.json(); })
+      .then((j) => { j.messages.forEach(add); if (rev !== null && j.rev !== rev) news(); rev = j.rev; live.classList.remove('off'); wait = 12000; })
+      .catch(() => { live.classList.add('off'); wait = Math.min(wait * 2, 120000); })
+      .then(() => { busy = false; });
+  };
+  const loop = () => setTimeout(() => poll().then(loop), wait);
+  poll().then(loop);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+  addEventListener('scroll', () => { if (pill && seen()) { pill.remove(); pill = null; } }, { passive: true });
+
+  // Sending keeps the reader on the page; if anything fails the form is sent the ordinary way
+  if (form && box && send) {
+    form.addEventListener('submit', (e) => {
+      if (e.defaultPrevented || !box.value.trim()) return;
+      e.preventDefault();
+      const label = send.textContent; send.disabled = true; send.textContent = list.dataset.sending;
+      fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
+        .then((r) => { if (!r.ok) throw 0; box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll(); })
+        .then(() => { send.disabled = false; send.textContent = label; const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
+        .catch(() => { send.disabled = false; send.textContent = label; form.submit(); });
+    });
+    // Enter with Ctrl or ⌘ sends
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+  }
+})();

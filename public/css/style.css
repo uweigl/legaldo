@@ -1358,3 +1358,15 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .suggest .x { margin-left: auto; border: 0; background: none; font-size: 1rem; cursor: pointer; min-width: 40px; min-height: 40px; color: #6b7280; }
 @media (prefers-reduced-motion: reduce) { .term-pop.in, .save-btn.pop, .suggest.in { animation: none; } }
 .suggest[hidden], .saved-row[hidden], .term-pop[hidden], .save-btn[hidden] { display: none; }
+
+/* ---------- Live conversation ---------- */
+.live-dot { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; font-size: .85rem; color: #4a6b57; font-weight: 600; }
+.live-dot i { width: 9px; height: 9px; border-radius: 50%; background: #11aa5e; animation: open-pulse 2s ease-out infinite; }
+.live-dot.off { color: #8a8f98; } .live-dot.off i { background: #b5bac4; animation: none; }
+.msg-new { animation: msg-in .45s cubic-bezier(.2, 1.4, .4, 1); transform-origin: 0 100%; }
+.msg-new.msg-mine { transform-origin: 100% 100%; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(14px) scale(.9); } }
+.new-pill { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 20; border: 0; border-radius: 999px; padding: .7rem 1.2rem; min-height: 44px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; box-shadow: 0 12px 30px -8px rgba(0, 20, 50, .6); cursor: pointer; animation: pill-in .4s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes pill-in { from { opacity: 0; transform: translate(-50%, 20px); } }
+.case-news { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
+@media (prefers-reduced-motion: reduce) { .msg-new, .new-pill, .case-news, .live-dot i { animation: none; } }

@@ -65,6 +65,8 @@ r.get('/casos/:id', ownCase, (req, res) => {
   res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist) });
 });
 
+r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);
+
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);

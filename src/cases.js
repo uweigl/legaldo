@@ -122,4 +122,20 @@ function markRead(c, user) {
   if (c[col]) run(`UPDATE cases SET ${col} = 0 WHERE id = ?`, c.id);
 }
 
-module.exports = { receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };
+// The open case page asks for this every few seconds: messages newer than the last one it shows, plus a
+// short fingerprint of the case so the page can tell when something else changed.
+function threadJson(req, res) {
+  const c = req.case, after = Number(req.query.after) || 0;
+  const messages = c.messages.filter((m) => m.id > after).map((m) => ({
+    id: m.id,
+    mine: m.author_id === req.user.id,
+    who: m.author_role === 'admin' ? firm.name : m.author_name,
+    when: res.locals.fmtDateTime(m.created_at),
+    body: m.body,
+  }));
+  if (messages.some((m) => !m.mine)) markRead(c, req.user);
+  const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ?', c.id);
+  res.set('Cache-Control', 'no-store').json({ messages, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
+}
+
+module.exports = { threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };

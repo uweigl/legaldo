@@ -171,3 +171,7 @@ The 🔎 button in the header (or `/`, or Ctrl/⌘+K) opens one search box over 
 - Glossary terms found in service descriptions, guides and FAQ answers become tappable and open their definition on the spot (up to eight per page, each term once).
 - 🔖 on a service card saves it on the visitor's device only (`localStorage`); saved services appear on the home page and in the quick search.
 - On the intake form, if no service is chosen, Leo proposes one from what the person writes. It only uses the curated phrases in `INTENTS` (`src/personal.js`) and stays silent on a tie or no match. The lawyer should review that list.
+
+## Live conversation
+
+An open case page (client or lawyer) asks `…/casos/:id/mensajes.json` every 12 seconds while the tab is visible. New messages appear on their own, sending no longer reloads the page, and when something else on the case changes (status, fee, payment, documents) a "Hay novedades" notice offers a refresh. If the check fails it backs off up to two minutes and the page still works by ordinary form posts. The lawyer gets quick replies that depend on where the case stands.

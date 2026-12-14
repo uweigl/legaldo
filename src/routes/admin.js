@@ -176,6 +176,8 @@ r.post('/casos/:id/notas', anyCase, (req, res) => {
   res.redirect(back(req, '#notas'));
 });
 
+r.get('/casos/:id/mensajes.json', anyCase, cases.threadJson);
+
 r.post('/casos/:id/mensajes', anyCase, (req, res) => {
   if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   res.redirect(back(req, '#mensajes'));
