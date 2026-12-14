@@ -1,5 +1,5 @@
 <% if (errors && errors.length) { %>
-<div class="flash flash-error" role="alert">
+<div class="flash flash-error" role="alert" data-errors tabindex="-1">
   <ul>
     <% errors.forEach((e) => { %><li><%= lang === 'en' ? e.en : e.es %></li><% }) %>
   </ul>

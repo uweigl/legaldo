@@ -98,11 +98,15 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
 
 r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   const c = req.case;
-  const amount = Math.round(Number(String(req.body.amount || '').replace(/[,\s]/g, '')));
+  // Accept what people actually type: "50,000", "50.000", "RD$ 50 000", "1,250.50".
+  let raw = String(req.body.amount || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
+  else raw = raw.replace(/,/g, '');
+  const amount = /^\d+(\.\d+)?$/.test(raw) ? Math.round(Number(raw)) : NaN;
   const currency = req.body.currency === 'USD' ? 'USD' : 'DOP';
   const note = String(req.body.note || '').trim().slice(0, 2000);
   if (!Number.isFinite(amount) || amount <= 0 || amount > 1e9) {
-    res.flash('error', 'Monto no válido.', 'Invalid amount.');
+    res.flash('error', 'No entendimos el monto. Escríbalo solo con números, por ejemplo 50000. No se envió nada al cliente.', 'We could not read the amount. Type digits only, for example 50000. Nothing was sent to the client.');
     return res.redirect(back(req, '#honorarios'));
   }
   if (c.payment_status === 'paid') {
@@ -127,6 +131,10 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
 
 r.post('/casos/:id/pago', anyCase, (req, res) => {
   const c = req.case;
+  if (!c.quote_accepted_at) {
+    res.flash('error', 'El cliente aún no ha contratado; no hay pago que confirmar.', 'The client has not hired yet; there is no payment to confirm.');
+    return res.redirect(back(req, '#honorarios'));
+  }
   if (c.quote_amount && c.payment_status !== 'paid') {
     run(
       `UPDATE cases SET payment_status = 'paid', status = CASE WHEN status = 'quoted' THEN 'in_progress' ELSE status END,
@@ -139,6 +147,30 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     res.flash('ok', 'Pago confirmado.', 'Payment confirmed.');
   }
   res.redirect(back(req, '#honorarios'));
+});
+
+// Undo a payment confirmed by mistake. The case status is left as it is; the lawyer can change it if needed.
+r.post('/casos/:id/pago/deshacer', anyCase, (req, res) => {
+  const c = req.case;
+  if (c.payment_status === 'paid') {
+    const proof = c.documents.some((d) => d.label === 'payment');
+    run('UPDATE cases SET payment_status = ?, unread_client = unread_client + 1 WHERE id = ?', proof ? 'reported' : 'none', c.id);
+    cases.addEvent(c.id, 'unpaid');
+    res.flash('ok', 'Confirmación de pago retirada. El cliente lo verá en su historial.', 'Payment confirmation withdrawn. The client will see it in their history.');
+  }
+  res.redirect(back(req, '#honorarios'));
+});
+
+// Withdraw a document the firm shared by mistake, as long as it has not been signed.
+r.post('/casos/:id/documentos/:docId/retirar', anyCase, (req, res) => {
+  const d = req.case.documents.find((x) => x.id === Number(req.params.docId));
+  if (d && d.uploader_role === 'admin' && !d.signed_at) {
+    run('DELETE FROM documents WHERE id = ?', d.id);
+    require('fs').rm(require('path').join(require('../db').UPLOAD_DIR, require('path').basename(d.stored_name)), { force: true }, () => {});
+    cases.addEvent(req.case.id, 'withdrawn', { body: d.original_name });
+    res.flash('ok', 'Documento retirado. El cliente ya no lo ve.', 'Document withdrawn. The client no longer sees it.');
+  } else res.flash('error', 'Ese documento no se puede retirar.', 'That document cannot be withdrawn.');
+  res.redirect(back(req, '#documentos'));
 });
 
 r.post('/casos/:id/notas', anyCase, (req, res) => {
@@ -161,8 +193,9 @@ r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
   else {
     const sign = req.body.sign === 'on';
     cases.addDocument(req.case, req.user, req.file, 'firm', sign);
+    cases.addEvent(req.case.id, 'shared', { body: Buffer.from(req.file.originalname, 'latin1').toString('utf8').slice(0, 200) });
     notify(req.case.client_email, sign ? 'sign_request' : 'new_document', { ref: req.case.ref, caseId: req.case.id });
-    res.flash('ok', 'Documento compartido con el cliente.', 'Document shared with the client.');
+    res.flash('ok', sign ? 'Documento enviado al cliente para su firma. Se le avisó por correo.' : 'Documento compartido con el cliente. Se le avisó por correo.', sign ? 'Document sent to the client for signature. They were notified by email.' : 'Document shared with the client. They were notified by email.');
   }
   res.redirect(back(req, '#documentos'));
 });

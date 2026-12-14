@@ -38,10 +38,13 @@ app.use((req, res, next) => {
   req.cookies = sec.parseCookies(req.headers.cookie);
   req.user = sec.loadUser(req);
   // A visit starts after 30 quiet minutes; the previous visit's time is what "since your last visit" compares against.
-  if (req.user && (!req.user.last_seen_at || Date.now() - Date.parse(req.user.last_seen_at) > 30 * 60e3)) {
+  if (req.user) {
+    const quiet = req.user.last_seen_at ? Date.now() - Date.parse(req.user.last_seen_at) : Infinity;
     const nowIso = new Date().toISOString();
-    require('./src/db').run('UPDATE users SET prev_seen_at = last_seen_at, last_seen_at = ? WHERE id = ?', nowIso, req.user.id);
-    req.user.prev_seen_at = req.user.last_seen_at; req.user.last_seen_at = nowIso;
+    if (quiet > 30 * 60e3) {
+      require('./src/db').run('UPDATE users SET prev_seen_at = last_seen_at, last_seen_at = ? WHERE id = ?', nowIso, req.user.id);
+      req.user.prev_seen_at = req.user.last_seen_at; req.user.last_seen_at = nowIso;
+    } else if (quiet > 60e3) require('./src/db').run('UPDATE users SET last_seen_at = ? WHERE id = ?', nowIso, req.user.id);
   }
   const personal = require('./src/personal');
   req.profileKey = (req.user && req.user.profile) || (personal.PROFILES[req.cookies.perfil] ? req.cookies.perfil : null);
@@ -67,6 +70,8 @@ app.use((req, res, next) => {
     quotes: require('./config/quotes'),
     profile: personal.profile(req.profileKey),
     profiles: personal.PROFILES,
+    kw: personal.keywords,
+    url: req.originalUrl,
     office: require('./src/office').status(),
     secureConn: req.secure,
     patria: require('./config/fechas').today(),
@@ -84,6 +89,19 @@ app.use((req, res, next) => {
   });
   // Pages with personal data must never be cached by shared caches.
   res.set('Cache-Control', 'no-store');
+  // Labels read differently for the lawyer and for the client.
+  const isAdmin = !!req.user && req.user.role === 'admin';
+  const { L: LL, tr: TT } = res.locals;
+  if (isAdmin) res.locals.STATUSES = { ...res.locals.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client' } };
+  res.locals.statusLabel = (s) => LL(res.locals.STATUSES[s]) || s;
+  // Between hiring and the lawyer confirming payment the stored status is still "quoted"; say what is really happening.
+  res.locals.caseLabel = (c) =>
+    c.status === 'quoted' && c.quote_accepted_at
+      ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified') : TT('Contratado · falta el pago', 'Hired · payment pending')
+      : res.locals.statusLabel(c.status);
+  const baseEvent = res.locals.eventLabel;
+  const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document' } };
+  res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? LL(MINE[e.kind]) : baseEvent(e));
   const cur = (req.user && req.user.currency) || (res.locals.profile && res.locals.profile.currency) || 'dop';
   res.locals.currency = cur;
   if (cur === 'usd') {

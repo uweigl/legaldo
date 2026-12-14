@@ -43,7 +43,7 @@ r.get('/', (req, res) => {
   if (req.user.prev_seen_at && myCases.length) {
     news = all(
       `SELECT e.kind, e.status, e.body, e.created_at, c.id AS case_id, c.ref, c.service_id FROM case_events e JOIN cases c ON c.id = e.case_id
-        WHERE c.user_id = ? AND e.created_at > ? ORDER BY e.created_at DESC LIMIT 4`,
+        WHERE c.user_id = ? AND e.created_at > ? AND e.kind NOT IN ('created','price','accepted','payment_reported','signed') ORDER BY e.created_at DESC LIMIT 4`,
       req.user.id, req.user.prev_seen_at
     ).concat(
       all(
@@ -86,12 +86,17 @@ function nextStep(c, checklist) {
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
   if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
-  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), '#honorarios', b('Ver precio y contratar', 'See price and hire'));
-  if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), '#honorarios', b('Ver cómo pagar', 'See how to pay'));
-  if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
-  if (c.status === 'waiting_client') return act('💬', b('Necesitamos algo de usted', 'We need something from you'), b('Su abogado le dejó un mensaje con lo que hace falta para continuar.', 'Your lawyer left you a message with what is needed to continue.'), '#mensajes', b('Leer el mensaje', 'Read the message'));
+  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
+  if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   const missing = checklist.filter((x) => !x.files.length).length;
-  if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.'), '#documentos', b('Subir documentos', 'Upload documents'));
+  if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
+  if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
+  if (c.status === 'waiting_client') {
+    // The lawyer's request travels with the status change; show it right here instead of sending the client to look for it.
+    const ask = c.events.find((e) => (e.kind === 'status' || e.kind === 'note') && e.body);
+    return act('💬', b('Necesitamos algo de usted', 'We need something from you'), ask ? b(`Su abogado le pide: «${ask.body}»`, `Your lawyer asks: “${ask.body}”`) : b('Su abogado necesita algo de usted para continuar. Escríbale y le dice qué hace falta.', 'Your lawyer needs something from you to continue. Send a message and they will tell you what is missing.'), `${base}#mensajes`, b('Responder al abogado', 'Reply to the lawyer'));
+  }
+  if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.'));
 }
 
@@ -179,6 +184,7 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   if (norm(name) !== norm(req.user.name))
     errors.push({ es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.` });
   if (req.body.agree !== 'on') errors.push({ es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.' });
+  res.locals.typed = { name, agree: req.body.agree === 'on' };
   if (errors.length) return signView(req, res, 400, errors);
   run('UPDATE documents SET signed_at = ?, signed_name = ?, signed_ip = ? WHERE id = ? AND signed_at IS NULL', now(), name, req.ip || null, d.id);
   run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
@@ -209,6 +215,7 @@ r.get('/archivos/:id', (req, res) => {
 
 // ---------- consultations ----------
 r.get('/consulta', (req, res) => {
+  res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video' };
   const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
   res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation'), days: listSlots(), myCases, services });
 });
@@ -220,8 +227,11 @@ r.post('/consulta', (req, res) => {
   const caseId = Number(req.body.case_id) || null;
   const fail = (es, en) => {
     res.flash('error', es, en);
-    res.redirect('/portal/consulta');
+    res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));
   };
+  // A call by WhatsApp or phone needs a number to call.
+  const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
+  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return fail('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.');
 
   if (topic.length < 5) return fail('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
   if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id)) return fail('Caso no válido.', 'Invalid case.');
@@ -241,8 +251,10 @@ r.post('/consulta', (req, res) => {
     // Unique index: someone took the slot between page load and submit.
     return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.');
   }
+  if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
   notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
-  res.flash('ok', 'Solicitud enviada. Le confirmaremos la consulta en su portal.', 'Request sent. We will confirm the consultation in your portal.');
+  const when = (lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
+  res.flash('ok', `Solicitud enviada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado la confirma y usted recibe un correo; la verá aquí, en «Próximas consultas».`, `Request sent: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms it and you get an email; you will see it here under “Upcoming consultations”.`);
   res.redirect('/portal');
 });
 

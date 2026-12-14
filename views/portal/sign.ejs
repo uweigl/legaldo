@@ -18,11 +18,11 @@
       <legend><%= tr('Su firma electrónica', 'Your electronic signature') %></legend>
       <div class="field">
         <label for="name"><%= tr('Escriba su nombre completo', 'Type your full name') %></label>
-        <input id="name" name="name" required maxlength="120" autocomplete="name" aria-describedby="name-hint">
+        <input id="name" name="name" required maxlength="120" autocomplete="name" aria-describedby="name-hint" value="<%= locals.typed ? typed.name : '' %>">
         <p class="hint" id="name-hint"><%= tr('Tal como aparece en su cuenta:', 'As it appears on your account:') %> <%= user.name %></p>
       </div>
       <label class="check">
-        <input type="checkbox" name="agree" required>
+        <input type="checkbox" name="agree" required <%= locals.typed && typed.agree ? 'checked' : '' %>>
         <span><%= tr('Leí el documento, lo acepto y entiendo que escribir mi nombre aquí equivale a firmarlo electrónicamente.', 'I have read the document, I accept it, and I understand that typing my name here is my electronic signature.') %></span>
       </label>
     </fieldset>

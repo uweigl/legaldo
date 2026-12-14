@@ -28,7 +28,7 @@
           <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Actualizar enlace', 'Update link') : '✅ ' + tr('Confirmar consulta', 'Confirm consultation') %></button>
           <div class="actions">
             <% if (k.status === 'confirmed') { %><button class="btn btn-ghost" name="action" value="done" type="submit">🎉 <%= tr('Realizada', 'Completed') %></button><% } %>
-            <button class="btn btn-ghost" name="action" value="cancel" type="submit"><%= tr('Cancelar', 'Cancel') %></button>
+            <button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo y no se puede reabrir.', 'Cancel this consultation with ' + k.client_name + '? They are notified by email and it cannot be reopened.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button>
           </div>
         </form>
         <% } %>

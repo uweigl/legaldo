@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= locals.title ? title + ' · ' : '' %><%= firm.name %></title>
-  <meta name="description" content="<%= tr('La primera oficina de abogados 100% digital de la República Dominicana. Precios claros, seguimiento en línea y atención desde cualquier país.', 'The first fully digital law office in the Dominican Republic. A fully digital law firm in the Dominican Republic. Clear pricing, online case tracking and service from any country.') %>">
+  <meta name="description" content="<%= tr('La primera oficina de abogados 100% digital de la República Dominicana. Precios claros, seguimiento en línea y atención desde cualquier país.', 'The first fully digital law office in the Dominican Republic. Clear pricing, online case tracking and service from any country.') %>">
   <meta property="og:title" content="<%= locals.title ? title + ' · ' : '' %><%= firm.name %>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'es_DO' %>">
@@ -38,7 +38,7 @@
           <a href="/ingresar"><%= tr('Ingresar', 'Sign in') %></a>
         <% } %>
       <% } %>
-      <a class="lang" href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(path) %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a>
+      <a class="lang" href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(url) %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a>
       <% if (user) { %>
         <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account') %></a>
         <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out') %></button></form>
@@ -48,7 +48,7 @@
     </nav>
   </div>
 </header>
-<% if (lang === 'es') { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>👋 Prefer to read this in English?</span> <a class="btn btn-small" href="/lang/en">Switch to English</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
+<% if (lang === 'es') { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>👋 Prefer to read this in English?</span> <a class="btn btn-small" href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>

@@ -6,7 +6,7 @@
    const todayCalls = consultations.filter((k) => localDay(k.starts_at) === today);
    const n = attention.length + toConfirm.length;
    const reason = (c) => c.payment_status === 'reported' ? ['💳', tr('Verifique el pago', 'Verify the payment'), '#honorarios', tr('Confirmar pago', 'Confirm payment')]
-     : c.unread_admin ? ['💬', tr('Responda al cliente', 'Reply to the client'), '#mensajes', tr('Leer y responder', 'Read and reply')]
+     : c.unread_admin ? ['🔔', tr('Hay novedades del cliente', 'News from the client'), '', tr('Ver qué hizo', 'See what they did')]
      : !c.quote_amount ? ['🧮', tr('Envíe los honorarios', 'Send the fee'), '#honorarios', tr('Poner precio', 'Set the price')]
      : ['📥', tr('Caso nuevo: revíselo', 'New case: review it'), '', tr('Abrir caso', 'Open case')]; %>
 <section class="wrap section">
@@ -19,7 +19,7 @@
   <ul class="stats stats-big">
     <li><a href="/admin/casos?estado=received"><b aria-hidden="true">📥</b><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
     <li><a href="/admin/casos?estado=quoted"><b aria-hidden="true">🤝</b><strong><%= counts.quoted || 0 %></strong><%= tr('Por contratar', 'Ready to hire') %></a></li>
-    <li><a href="/admin/casos?estado=in_progress"><b aria-hidden="true">⚖️</b><strong><%= (counts.in_progress || 0) + (counts.waiting_client || 0) %></strong><%= tr('En proceso', 'In progress') %></a></li>
+    <li><a href="/admin/casos?estado=in_progress"><b aria-hidden="true">⚖️</b><strong><%= counts.in_progress || 0 %></strong><%= tr('En proceso', 'In progress') %></a></li>
     <li><a href="/admin/casos?estado=completed"><b aria-hidden="true">🎉</b><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
     <li><a href="/admin/clientes"><b aria-hidden="true">👥</b><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>
   </ul>

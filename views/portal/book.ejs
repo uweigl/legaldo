@@ -13,6 +13,7 @@
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Día y hora', '1. Day and time') %></legend>
+      <p class="safe-note">📅 <%= tr('Las consultas con el abogado se agendan de lunes a viernes, de 9:00 a. m. a 5:00 p. m., con 12 horas de anticipación. Su portal recibe casos, documentos y mensajes las 24 horas.', 'Consultations with the lawyer are booked Monday to Friday, 9:00 am to 5:00 pm, with 12 hours’ notice. Your portal takes cases, documents and messages 24 hours a day.') %></p>
       <p class="hint"><%= tr('Horarios en hora de Santo Domingo (UTC−4).', 'Times shown in Santo Domingo time (UTC−4).') %> <span id="tz-note" hidden><%= tr('Entre paréntesis, la hora en su ubicación.', 'In parentheses, the time where you are.') %></span></p>
       <div class="day-tabs" id="day-tabs" hidden>
         <% days.forEach((d, i) => { %>
@@ -40,9 +41,14 @@
         <span class="label" id="mode-label"><%= tr('¿Cómo prefiere la consulta?', 'How would you like to meet?') %></span>
         <div class="status-grid" role="radiogroup" aria-labelledby="mode-label">
           <% Object.keys(MODES).forEach((m, i) => { %>
-            <label><input type="radio" name="mode" value="<%= m %>" <%= i === 0 ? 'checked' : '' %>><span><b aria-hidden="true"><%= ({ video: '🎥', whatsapp: '💬', phone: '📞' })[m] || '📅' %></b><%= modeLabel(m) %></span></label>
+            <label><input type="radio" name="mode" value="<%= m %>" <%= (locals.prefill ? prefill.mode === m : i === 0) ? 'checked' : '' %>><span><b aria-hidden="true"><%= ({ video: '🎥', whatsapp: '💬', phone: '📞' })[m] || '📅' %></b><%= modeLabel(m) %></span></label>
           <% }) %>
         </div>
+      </div>
+      <div class="field" data-phone-for="whatsapp phone" hidden>
+        <label for="book-phone"><%= tr('¿A qué número le llamamos?', 'Which number should we call?') %></label>
+        <input id="book-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" value="<%= user.phone || '' %>" placeholder="+1 809 555 0000">
+        <p class="hint"><%= tr('Con código de país si está fuera de la República Dominicana.', 'With country code if you are outside the Dominican Republic.') %></p>
       </div>
       <% if (myCases.length) { %>
       <div class="field">
@@ -57,7 +63,7 @@
       <% } %>
       <div class="field">
         <label for="topic"><%= tr('¿De qué quiere hablar?', 'What would you like to discuss?') %></label>
-        <textarea id="topic" name="topic" rows="3" required minlength="5" maxlength="1000"></textarea>
+        <textarea id="topic" name="topic" rows="3" required minlength="5" maxlength="1000"><%= locals.prefill ? prefill.topic : '' %></textarea>
       </div>
     </fieldset>
     <p class="hint"><%= tr('Le confirmaremos la consulta y el enlace de la reunión en su portal.', 'We will confirm the consultation and the meeting link in your portal.') %></p>

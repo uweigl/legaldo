@@ -260,8 +260,30 @@ document.addEventListener('DOMContentLoaded', () => {
       ta.after(b);
     }
     ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => (ta.value.trim() ? store.set(key, { v: ta.value, t: Date.now() }) : store.del(key)), 500); });
-    if (ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); store.del(key); store.del('ld-last-service'); });
+    // The draft is kept through sign-in or an error; it is cleared once the case exists (see below)
+    if (ta.value.trim()) store.set(key, { v: ta.value, t: Date.now() });
+    const lastSvc = store.get('ld-last-service'), radios = document.querySelectorAll('input[name="service"]');
+    if (radios.length && ![...radios].some((r) => r.checked) && fresh(lastSvc, 14)) { const r = [...radios].find((x) => x.value === lastSvc.id); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }
   });
+
+  if (/^\/portal\/casos\/\d+/.test(location.pathname)) { store.del('ld-draft-intake'); store.del('ld-last-service'); }
+
+  // Intake: the chosen service is always in sight above the description, and Leo acknowledges a preselected one
+  const chosen = document.querySelector('[data-chosen]');
+  if (chosen) {
+    const show = (say) => {
+      const r = document.querySelector('input[name="service"]:checked'); chosen.hidden = !r; if (!r) return;
+      const s = r.parentNode.querySelector('strong'), em = r.parentNode.querySelector('em');
+      chosen.querySelector('[data-chosen-text]').textContent = chosen.dataset.text + ': ' + s.textContent.trim() + (em ? ' · ' + em.textContent.trim() : '');
+      if (say) liaLine(guideLive, 'service', s.textContent.trim());
+    };
+    document.querySelectorAll('input[name="service"]').forEach((r) => r.addEventListener('change', () => show(false)));
+    show(true);
+  }
+
+  // Errors sent back by the server are brought into view
+  const errs = document.querySelector('[data-errors]');
+  if (errs) { errs.scrollIntoView({ block: 'center' }); errs.focus({ preventScroll: true }); }
 
   // Visitors whose clock is not on Santo Domingo time are told both times
   const abroad = document.querySelector('[data-abroad]');
@@ -278,6 +300,23 @@ document.addEventListener('DOMContentLoaded', () => {
     offer.querySelector('.x').addEventListener('click', () => { store.set('ld-lang-offer', 1); offer.hidden = true; });
     offer.querySelector('a').addEventListener('click', () => store.set('ld-lang-offer', 1));
   }
+
+  // Actions the other person is told about, or that cannot be undone, ask first
+  document.addEventListener('submit', (e) => {
+    const q = (e.submitter && e.submitter.dataset.confirm) || e.target.dataset.confirm;
+    if (q && !window.confirm(q)) { e.preventDefault(); e.stopImmediatePropagation(); document.querySelectorAll('.nav-prog').forEach((x) => x.remove()); }
+  }, true);
+  // Result messages stay in view wherever the page lands, and can be closed
+  document.querySelectorAll('.flash-toast').forEach((t) => {
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar');
+    x.addEventListener('click', () => t.remove()); t.appendChild(x);
+    if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 9000);
+  });
+  // A call by WhatsApp or phone asks for the number; a video call does not
+  document.querySelectorAll('[data-phone-for]').forEach((box) => {
+    const input = box.querySelector('input'), sync = () => { const m = document.querySelector('input[name="mode"]:checked'); const on = !!m && box.dataset.phoneFor.split(' ').includes(m.value); box.hidden = !on; input.required = on; };
+    document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener('change', sync)); sync();
+  });
 
   // The office clock: Santo Domingo time, kept current for clients abroad
   const rdClock = document.querySelector('[data-rd-clock]');
@@ -360,9 +399,15 @@ document.addEventListener('DOMContentLoaded', () => {
     box.addEventListener('input', () => {
       const q = norm(box.value.trim());
       let shown = 0;
-      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent).includes(q); el.hidden = !hit; if (hit) shown++; });
+      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent + ' ' + (el.dataset.keywords || '')).includes(q); el.hidden = !hit; if (hit) shown++; });
       scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
       scope.classList.toggle('searching', !!q);
+      // While searching, the browsing tiles step aside and a count sits right under the box
+      document.body.classList.toggle('is-searching', !!q);
+      let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
+      if (!count) { count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('aria-live', 'polite'); box.closest('label, .field, div').after(count); }
+      const en = document.documentElement.lang === 'en';
+      count.textContent = !q ? '' : shown === 0 ? (en ? 'No results. Try another word.' : 'Sin resultados. Pruebe con otra palabra.') : shown === 1 ? (en ? '1 result' : '1 resultado') : shown + (en ? ' results' : ' resultados');
       if (none) none.hidden = shown > 0;
     });
   });
@@ -384,6 +429,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
       if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
       error.hidden = true;
+      // Sharing with a client is announced by email, so the lawyer confirms the file first
+      if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
       form.classList.add('busy');
       form.querySelector('.drop-icon').textContent = '⏳';
       title.textContent = (lang === 'en' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
@@ -438,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
       groups.forEach((g) => g.classList.toggle('active', g.dataset.area === area));
       const g = groups.find((x) => x.dataset.area === area);
-      if (g && scroll) g.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (g && scroll) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     tiles.hidden = false;
     picker.classList.add('js');
@@ -508,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const box = document.querySelector(row.dataset.quick);
     if (!box) return;
     row.hidden = false;
-    row.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; box.value = b.textContent; box.focus(); box.setSelectionRange(box.value.length, box.value.length); });
+    row.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; box.value = box.value.trim() ? box.value.replace(/\s*$/, ' ') + b.textContent : b.textContent; box.focus(); box.setSelectionRange(box.value.length, box.value.length); });
   });
 
   // Leo's help bubble: close with Escape or a tap outside
@@ -542,7 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.slot-local').forEach((el) => {
     const d = new Date(el.dataset.iso);
     if (d.getTimezoneOffset() !== DR_OFFSET_MIN) {
-      el.textContent = '(' + localFmt.format(d) + ')';
+      // If it is already another day where the client is, say which
+      const drDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(d), myDay = new Intl.DateTimeFormat('en-CA').format(d);
+      el.textContent = '(' + (drDay !== myDay ? new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short' }).format(d) + ' ' : '') + localFmt.format(d) + ')';
       differs = true;
     }
   });
@@ -553,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const fullFmt = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
   document.querySelectorAll('time[data-local]').forEach((el) => {
     const d = new Date(el.dateTime);
-    if (d.getTimezoneOffset() !== DR_OFFSET_MIN) el.title = fullFmt.format(d);
+    if (d.getTimezoneOffset() !== DR_OFFSET_MIN) { el.title = fullFmt.format(d); if (el.dataset.localLabel) { const s = document.createElement('span'); s.className = 'hint'; s.textContent = ' · ' + el.dataset.localLabel + ': ' + fullFmt.format(d); el.parentNode.appendChild(s); } }
   });
 });
 

@@ -1201,3 +1201,55 @@ main { animation: page-in 0.5s var(--settle) backwards; }
 @media (prefers-reduced-motion: reduce) { .claim-n { animation: none; } }
 /* White on flag red wherever the old palette put dark text on its accent colour */
 .trust-list li::before, .steps li::before, .badge-new, .avatar-1, .slot input:checked + span, .dot-count { color: #fff; }
+
+/* ---- Fixes from the ease-of-use audit ---- */
+/* Result messages float under the header, so they are seen wherever the page lands */
+.flash-toast { position: fixed; top: 5.6rem; left: 50%; width: min(42rem, calc(100% - 1.5rem)); z-index: 70; margin: 0; animation: toast-in 0.45s var(--spring) both; box-shadow: var(--depth-2); padding-right: 3rem; background-color: #fff; }
+.flash-toast .x { position: absolute; right: 0.4rem; top: 0.4rem; min-width: 44px; min-height: 44px; }
+.flash-toast.is-leaving { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media print { .flash-toast { position: static; transform: none; } }
+/* The help bubble is not an accordion */
+details.lia { border: 0; padding: 0; } details.lia > summary { margin: 0; }
+main { padding-bottom: 4.5rem; }
+[id] { scroll-margin-top: 6.5rem; }
+.link { color: var(--teal); }
+.btn-danger { color: var(--err); border-color: var(--err); box-shadow: 0 1px 0 #fff inset, 0 4px 0 #6d0d24; }
+.since-list em { color: var(--muted); font-style: normal; }
+.file { flex-wrap: wrap; } .file-info { flex: 1 1 12rem; }
+@media (max-width: 640px) {
+  .stamps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem; } .stamps li { font-size: 0.7rem; overflow-wrap: anywhere; } .stamps b { width: 2.6rem; height: 2.6rem; }
+  .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tpl-bulk { bottom: 4.7rem; }
+  .file .btn { flex: 1 1 100%; text-align: center; }
+}
+/* Finger-sized targets on touch screens */
+@media (pointer: coarse) {
+  .btn-small, .copy, .chip, .pw-toggle, summary, .day-tab, .x { min-height: 44px; }
+  .pw-toggle { min-width: 44px; }
+  .btn-small, .copy, .chip { display: inline-flex; align-items: center; justify-content: center; }
+  main p > a:only-child, .site-footer a { display: inline-block; padding-block: 0.55rem; }
+  .site-footer br { display: none; } .site-footer p > a { display: block; }
+}
+
+/* ---- Audit fixes, part two: searching, choosing and booking ---- */
+body.is-searching .area-links, body.is-searching .tool-callout, body.is-searching [data-area-tiles] { display: none !important; }
+.filter-count { margin: 0.4rem 0 1rem; font-weight: 700; color: var(--teal); min-height: 1.4rem; }
+[data-tpl-filter]:has(input:not(:placeholder-shown)) .filters { display: none; }
+.svc-group { scroll-margin-top: 13rem; }
+.chosen { margin: 0 0 1.2rem; padding: 0.8rem 1rem; border-radius: 14px; background: var(--ok-soft); border: 2px solid #9ed0b4; font-weight: 700; display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; }
+.chosen[hidden] { display: none; } .chosen a { margin-left: auto; }
+.book-intro { border-left: 6px solid var(--ambar); } .book-intro h2 { font-size: 1.35rem; } .book-intro ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+.day-tabs { flex-wrap: wrap; overflow: visible; }
+/* Leo's service commentary: tucked in the corner on desktop, part of the page on touch screens */
+.svc-guide { position: fixed; top: auto; left: 1rem; bottom: 1rem; width: min(26rem, calc(100% - 2rem)); padding: 0; z-index: 25; }
+.svc-guide .guide { margin: 0; max-width: none; }
+@media (max-width: 900px), (hover: none) { .svc-guide { position: static; width: auto; margin: 0 auto 1rem; padding-inline: 1.25rem; pointer-events: auto; } }
+/* On phones the live guide stays out of the way: one compact line under the header */
+@media (max-width: 700px) {
+  .guide-live { gap: 0.5rem; padding-block: 0.3rem; }
+  .guide-live .guide-bird { width: 52px; height: 52px; }
+  .guide-live .guide-say { font-size: 0.92rem; padding: 0.5rem 0.8rem; min-height: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lia > summary span { display: inline; font-size: 0.8rem; } 
+}
+@media (max-width: 900px) { body.is-searching .svc-guide, body.is-searching .para-usted { display: none; } }

@@ -32,6 +32,9 @@ const EVENT_LABELS = {
   accepted: { es: 'Contratación confirmada por el cliente', en: 'Engagement confirmed by the client' },
   payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client' },
   paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
+  unpaid: { es: 'Confirmación de pago retirada', en: 'Payment confirmation withdrawn' },
+  shared: { es: 'Documento nuevo de la firma', en: 'New document from the firm' },
+  withdrawn: { es: 'Documento retirado por la firma', en: 'Document withdrawn by the firm' },
   signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client' },
 };
 

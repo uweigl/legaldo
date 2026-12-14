@@ -4,7 +4,7 @@
   <h1><%= tr('Una firma de abogados que trabaja donde usted está', 'A law firm that works wherever you are') %></h1>
   <p class="lead"><%= tr(`${firm.name} es una firma dominicana que presta sus servicios en línea: usted explica su caso, recibe un precio por escrito y sigue cada paso desde su portal.`, `${firm.name} is a Dominican law firm that works online: you explain your case, get a written price and follow every step from your portal.`) %></p>
   <div class="first-box">
-    <p class="claim"><span class="claim-n" aria-hidden="true">1.ª</span><%= L(firm.claim) %></p>
+    <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st') %></span><%= L(firm.claim) %></p>
     <p><%= tr('Aquí no hay sala de espera ni turnos: la oficina es su portal. Desde la primera consulta hasta el documento firmado, todo ocurre en línea, con un abogado colegiado que responde por su caso.', 'There is no waiting room and no queue here: the office is your portal. From the first consultation to the signed document, everything happens online, with a licensed lawyer answerable for your case.') %></p>
     <ul class="first-list">
       <li>💻 <%= tr('Consulta por videollamada o teléfono', 'Consultation by video call or phone') %></li>

@@ -28,7 +28,7 @@
             <h3><%= AREA_ICON[a.id] || '' %> <%= L(a.name) %></h3>
             <div class="svc-cards">
               <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-                <label class="svc-card" data-filter-item>
+                <label class="svc-card" data-filter-item data-keywords="<%= kw(s) %>">
                   <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %>>
                   <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
                 </label>
@@ -42,6 +42,7 @@
           <span><strong>🤔 <%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %></strong><em><%= tr('Le orientamos', 'We will guide you') %></em></span>
         </label>
       </div>
+      <p class="chosen" data-chosen hidden data-text="<%= tr('Eligió', 'You chose') %>"><span aria-hidden="true">✅</span> <span data-chosen-text></span> <a href="#svc-label"><%= tr('Cambiar', 'Change') %></a></p>
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
         <textarea id="description" name="description" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>

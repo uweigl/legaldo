@@ -12,6 +12,6 @@
     <h1><%= tr('Algo falló de nuestro lado', 'Something went wrong on our side') %></h1>
     <p><%= tr('Intente de nuevo en unos minutos. Si continúa, escríbanos por WhatsApp.', 'Try again in a few minutes. If it continues, message us on WhatsApp.') %></p>
   <% } %>
-  <p><a class="btn" href="/"><%= tr('Ir al inicio', 'Go to the home page') %></a></p>
+  <p class="actions"><a class="btn" href="/"><%= tr('Ir al inicio', 'Go to the home page') %></a> <a class="btn btn-ghost" href="/servicios"><%= tr('Ver servicios', 'See services') %></a> <a class="btn btn-ghost" href="/contacto"><%= tr('Contacto', 'Contact') %></a></p>
 </section>
 <%- include('partials/bottom') %>

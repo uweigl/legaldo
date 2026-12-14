@@ -23,7 +23,7 @@
               <% if (c.payment_status === 'reported') { %><span class="badge badge-new">💳 <%= tr('Pago por verificar', 'Payment to verify') %></span><% } %>
               <% if (c.unread_admin) { %><span class="badge badge-new">💬 <%= tr('Sin leer', 'Unread') %></span><% } %>
             </span>
-            <span class="badge badge-<%= c.status %>"><%= STATUS_ICON[c.status] %> <%= L(STATUSES[c.status]) %></span>
+            <span class="badge badge-<%= c.status %>"><%= STATUS_ICON[c.status] %> <%= caseLabel(c) %></span>
             <span class="case-date"><%= fmtDate(c.updated_at) %></span>
           </a>
         </li>

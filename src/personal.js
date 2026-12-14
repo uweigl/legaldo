@@ -60,6 +60,22 @@ const NEXT = {
   contrato: ['confidencialidad', 'cobro'],
 };
 
+// Everyday words people search with, per area. Matched in addition to each service's own name and summary.
+const WORDS = {
+  formar: 'empresa compañia compania negocio sociedad emprender abrir company business startup incorporate llc',
+  operar: 'empresa impuestos dgii tss asamblea socios cierre cerrar permisos tax compliance company',
+  pi: 'marca logo nombre invento libro cancion obra brand trademark copyright patent',
+  contratos: 'contrato deuda deben cobrar prestamo dinero empleado despido trabajo vender carro debt loan employee contract',
+  inmobiliario: 'casa apartamento terreno solar finca propiedad inmueble alquilar inquilino comprar vender house land property rent tenant buy',
+  familia: 'divorcio matrimonio casarse esposo esposa hijos pension custodia acta nacimiento divorce marriage children custody birth certificate',
+  patrimonio: 'herencia heredar herederos fallecio muerte testamento poder bienes inheritance heir will estate power of attorney death',
+  planes: 'mensual suscripcion plan abogado fijo retainer subscription monthly',
+};
+const keywords = (s) => {
+  const area = services.areas.find((x) => x.id === s.area);
+  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, WORDS[s.area] || ''].join(' ');
+};
+
 const pick = (ids) => ids.map((id) => services.byId[id]).filter(Boolean);
 
 function profile(key) {
@@ -77,4 +93,4 @@ function suggestFor(cases, profileKey, max = 3) {
   return pick(out.slice(0, max));
 }
 
-module.exports = { PROFILES, profile, suggestFor, keys: Object.keys(PROFILES) };
+module.exports = { PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };

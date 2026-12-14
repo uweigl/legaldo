@@ -7,11 +7,11 @@
       <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %> · <%= tr('abierto el', 'opened') %> <%= fmtDate(c.created_at) %></p>
       <h1><%= service ? L(service.name) : c.service_id %></h1>
     </div>
-    <span class="badge badge-large badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
+    <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
 
   <% const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx';
-     const dropzone = (sign) => `<form method="post" action="${base}/documentos" enctype="multipart/form-data" class="drop" data-drop data-max="15">
+     const dropzone = (sign) => `<form method="post" action="${base}/documentos" enctype="multipart/form-data" class="drop" data-drop data-max="15" data-confirm-upload="${sign ? tr('¿Enviar «{f}» a ' + c.client_name + ' para que lo firme? Se le avisa por correo.', 'Send “{f}” to ' + c.client_name + ' for signature? They are notified by email.') : tr('¿Compartir «{f}» con ' + c.client_name + '? Se le avisa por correo.', 'Share “{f}” with ' + c.client_name + '? They are notified by email.')}">
         ${csrfField}${sign ? '<input type="hidden" name="sign" value="on">' : ''}
         <label class="drop-zone"><span class="drop-icon" aria-hidden="true">${sign ? '✍️' : '📎'}</span>
           <strong class="drop-title">${sign ? tr('Enviar para firma del cliente', 'Send for the client’s signature') : tr('Compartir un documento', 'Share a document')}</strong>
@@ -51,10 +51,15 @@
           <% } else if (c.quote_accepted_at) { %><p class="big-wait">⏳ <%= tr('Contratado el', 'Hired on') %> <%= fmtDate(c.quote_accepted_at) %>. <%= tr('Pendiente de pago.', 'Awaiting payment.') %></p>
           <% } else { %><p class="big-wait">⏳ <%= tr('El cliente aún no contrata.', 'The client has not hired yet.') %></p><% } %>
           <% if (c.quote_accepted_at) { %><p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p><% } %>
-          <% if (c.payment_status !== 'paid') { %>
-            <form method="post" action="<%= base %>/pago">
+          <% if (c.payment_status !== 'paid' && c.quote_accepted_at) { %>
+            <form method="post" action="<%= base %>/pago" data-confirm="<%= tr('¿Confirmar que recibió ' + money(c.quote_amount, c.quote_currency) + ' de ' + c.client_name + '? El caso pasa a «En proceso» y se le avisa por correo.', 'Confirm you received ' + money(c.quote_amount, c.quote_currency) + ' from ' + c.client_name + '? The case moves to “In progress” and they are notified by email.') %>">
               <%- csrfField %>
               <button class="btn btn-xl" type="submit">✅ <%= tr('Confirmar pago recibido', 'Confirm payment received') %></button>
+            </form>
+          <% } else if (c.payment_status === 'paid') { %>
+            <form method="post" action="<%= base %>/pago/deshacer" data-confirm="<%= tr('¿Retirar la confirmación de pago? El cliente lo verá en su historial.', 'Withdraw the payment confirmation? The client will see it in their history.') %>">
+              <%- csrfField %>
+              <button class="link" type="submit"><%= tr('Lo confirmé por error: deshacer', 'Confirmed by mistake: undo') %></button>
             </form>
           <% } %>
         <% } %>
@@ -128,6 +133,7 @@
                 <% } else if (d.sign_requested) { %><small>✍️ <%= tr('Pendiente de firma del cliente', 'Awaiting the client’s signature') %></small><% } %>
               </span>
               <a class="btn btn-ghost btn-small" href="/portal/archivos/<%= d.id %>"><%= tr('Abrir', 'Open') %></a>
+              <% if (fromFirm && !d.signed_at) { %><form method="post" action="<%= base %>/documentos/<%= d.id %>/retirar" data-confirm="<%= tr('¿Retirar «' + d.original_name + '»? El cliente dejará de verlo.', 'Withdraw “' + d.original_name + '”? The client will no longer see it.') %>"><%- csrfField %><button class="link" type="submit"><%= tr('Retirar', 'Withdraw') %></button></form><% } %>
             </li>
           <% }) %>
         </ul>
@@ -142,6 +148,7 @@
         <ul class="client-prefs">
           <% if (c.client_profile && profiles[c.client_profile]) { %><li>🧭 <%= L(profiles[c.client_profile].name) %></li><% } %>
           <li>🗣 <%= c.client_lang === 'en' ? 'English' : 'Español' %></li>
+          <% if (!c.client_contact_pref) { %><li>📣 <%= tr('Sin preferencia de contacto', 'No contact preference') %></li><% } %>
           <% if (c.client_contact_pref) { %><li>📣 <%= tr('Prefiere', 'Prefers') %>: <strong><%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en el portal', 'portal messages') }[c.client_contact_pref] %></strong></li><% } %>
           <% if (c.client_currency) { %><li>💱 <%= c.client_currency === 'usd' ? 'US$' : 'RD$' %></li><% } %>
         </ul>

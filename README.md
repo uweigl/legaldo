@@ -141,3 +141,16 @@ Paper grain, card-stock edges, carved form fields, press-down cards, key-like ch
 - **Since your last visit**: the portal lists what the firm did on the client's cases since their previous visit (a visit starts after 30 quiet minutes).
 - **Also useful for you**: up to three services that usually follow the client's existing cases (`NEXT` in `src/personal.js`). Review that map: it is a suggestion list, not legal advice.
 - **Open 24/7**: `firm.alwaysOpen` makes every status line say the digital office is open around the clock. `firm.hours` is only the calendar for booking consultation calls.
+
+## Ease-of-use audit
+
+Four reviewers used the public site, the new-client journey, the client portal and the Oficina Digital on phone and desktop sizes. What changed as a result:
+
+- Result messages float under the header, so they are seen wherever the page lands, and can be closed.
+- The lawyer confirms before anything the client is told about or that cannot be undone: confirming a payment (only offered once the client has hired, and it can be undone), cancelling a consultation, sharing a file. Shared files that are not signed can be withdrawn.
+- Fee amounts accept "50,000", "50.000" and "RD$ 50 000"; anything unclear is rejected and nothing is sent.
+- Status wording depends on the reader ("Esperando al cliente" for the lawyer, "Esperando por usted" for the client), and a hired-but-unpaid case says so.
+- Portal to-do items open the right case; the lawyer's request is quoted in the next-step card; "since your last visit" lists only what the firm did.
+- Search matches everyday words (`WORDS` in `src/personal.js`), hides the browsing tiles while searching and shows a result count.
+- A new visitor who asks for a consultation is shown what it costs and when, and creates an account, instead of meeting a sign-in wall. A call by WhatsApp or phone asks for the number.
+- Intake: the chosen service stays in sight, a draft survives sign-in or an error, the consent box stays ticked after an error.

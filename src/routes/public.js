@@ -135,12 +135,14 @@ r.post('/registro', (req, res) => {
   const { v, password, errors } = readAccount(req.body);
   if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
     errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
+  res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
     errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
   if (errors.length)
     return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next, form: v, errors });
   const u = insertUser(v, password, req.lang);
   sec.createSession(res, u.id);
+  res.flash('ok', 'Su cuenta está creada. Bienvenido a su portal.', 'Your account is created. Welcome to your portal.');
   res.redirect(sec.safeNext(next, '/portal'));
 });
 
@@ -166,6 +168,7 @@ r.post('/empezar', (req, res) => {
   if (!services.byId[form.service]) errors.push({ es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
   if (form.description.length < 20)
     errors.push({ es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
+  res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
     errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
 
