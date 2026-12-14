@@ -73,6 +73,7 @@
     fanfare: () => { [D5, Fs5, A5, D6, Fs6].forEach((f, i) => note(f, i * 0.1, 1.6, 0.085)); [D4, A4, D5, Fs5].forEach((f) => note(f, 0.62, 2.4, 0.05, { attack: 0.05 })); air(0.5, 1.2, 0.025, 3000, 9000); },
     error: () => { note(B4, 0, 0.45, 0.08, { bright: 1500 }); note(A4 * 0.84, 0.13, 0.7, 0.08, { bright: 1300 }); },
     drop: () => { note(D4 / 2, 0, 0.18, 0.12, { wet: 0.05 }); note(E5, 0.02, 0.4, 0.05); },
+    hoot: () => { [0, 0.34].forEach((at, i) => { note(i ? 370 : 392, at, i ? 0.5 : 0.26, 0.11, { glide: 0.9, bright: 900, attack: 0.05, wet: 0.45 }); note(i ? 185 : 196, at, i ? 0.5 : 0.26, 0.05, { glide: 0.9, bright: 600, attack: 0.05, wet: 0.3 }); }); },
     chirp: () => { note(B5 * 2, 0, 0.09, 0.05, { glide: 1.5, wet: 0.25 }); note(B5 * 2.2, 0.11, 0.1, 0.05, { glide: 1.35, wet: 0.25 }); note(D6 * 2, 0.24, 0.14, 0.04, { glide: 0.8, wet: 0.3 }); },
     stamp: () => { note(D4 / 2, 0, 0.16, 0.14, { wet: 0.05, type: 'triangle' }); note(A5, 0.03, 0.8, 0.07); },
   };

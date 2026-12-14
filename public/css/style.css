@@ -775,14 +775,14 @@ a.area-tile { text-decoration: none; }
 }
 @media print { .tabbar { display: none; } }
 
-/* Lía speaks the confirmations */
+/* Leo speaks the confirmations */
 .flash-lia { display: flex; align-items: center; gap: 0.9rem; border-width: 2px; border-radius: 20px; }
 .flash-lia img { flex: none; width: 72px; height: 72px; }
 .flash-lia p { margin: 0; }
-/* Lía walks along the case progress */
+/* Leo walks along the case progress */
 .stepper:has(.stepper-lia) { margin-top: 3.4rem; }
 .stepper-lia { position: absolute; top: -2.9rem; left: 50%; margin-left: -22px; width: 44px; height: 44px; animation: bob 3.2s ease-in-out infinite; }
-/* Lía's help bubble, on every page */
+/* Leo's help bubble, on every page */
 .lia { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; }
 .lia summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; background: var(--teal); color: #fff; font-weight: 700; border-radius: 999px; padding: 0.35rem 1.1rem 0.35rem 0.4rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); transition: transform 0.15s ease; }
 .lia summary::-webkit-details-marker { display: none; }
@@ -876,7 +876,7 @@ main { animation: page-in 0.4s ease-out both; }
 .stamp-on b { border: 3px solid var(--coral); background: #fff4ef; filter: none; opacity: 1; box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(244, 90, 39, 0.35); animation: stamp 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
 .stamp-on:nth-child(2) b { animation-delay: 0.15s; } .stamp-on:nth-child(3) b { animation-delay: 0.3s; } .stamp-on:nth-child(4) b { animation-delay: 0.45s; } .stamp-on:nth-child(5) b { animation-delay: 0.6s; }
 @keyframes stamp { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 100% { transform: rotate(-6deg); opacity: 1; } }
-/* Home hero: Lía takes more room */
+/* Home hero: Leo takes more room */
 .hero .guide { margin-top: 1.4rem; }
 .hero .guide-bird { width: 132px; height: 132px; }
 .hero .guide-say { min-height: 4.6rem; }
@@ -929,7 +929,7 @@ main { animation: page-in 0.4s ease-out both; }
 .lia summary { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.2)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 5px 0 #0a181c, 0 14px 22px -6px rgba(0, 0, 0, 0.5); }
 .lia summary:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 0 #0a181c, 0 6px 10px -4px rgba(0, 0, 0, 0.5); }
 .tabbar a[aria-current] { box-shadow: 0 2px 5px rgba(184, 57, 13, 0.22) inset; }
-/* Lía turns to face the visitor when she changes */
+/* Leo turns to face the visitor when he changes */
 .guide-pop .guide-bird { animation: turn 0.55s cubic-bezier(0.3, 1.3, 0.5, 1), bob 3.2s ease-in-out 0.55s infinite; }
 @keyframes turn { 0% { transform: perspective(400px) rotateY(80deg) scale(0.85); } 100% { transform: perspective(400px) rotateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .tilt { transform: none !important; } .hero::before, .hero::after, .next-act .btn-xl::before, .guide-pop .guide-bird { animation: none !important; } .btn, .btn:hover { transform: none; } }
@@ -964,7 +964,7 @@ main { animation: page-in 0.4s ease-out both; }
 .tabbar a[aria-current] b { animation: tab-hop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 @keyframes tab-hop { 0% { transform: translateY(8px) scale(0.7); } 100% { transform: none; } }
 .tabbar a:active b { transform: scale(0.85); }
-/* Lía's fly-by */
+/* Leo's fly-by */
 .fly-by { position: fixed; z-index: 70; left: 0; top: 0; width: 150px; height: 150px; pointer-events: none; filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.3)); animation: fly 3s cubic-bezier(0.4, 0, 0.6, 1) both; }
 @keyframes fly { 0% { transform: translate(-180px, 60vh) rotate(-18deg) scale(0.7); } 30% { transform: translate(28vw, 22vh) rotate(8deg) scale(1.1); } 55% { transform: translate(52vw, 38vh) rotate(-8deg) scale(1.25); } 80% { transform: translate(78vw, 14vh) rotate(10deg) scale(1); } 100% { transform: translate(110vw, -10vh) rotate(18deg) scale(0.7); } }
 @media (max-width: 900px) { .float { width: 46px !important; height: 46px !important; } .float img { width: 28px; height: 28px; } .f1 { left: -8px; top: -22px; } .f2 { right: 18px; top: -22px; } .f3 { left: -10px; } .f5 { display: none; } }
@@ -1001,3 +1001,32 @@ main { animation: page-in 0.4s ease-out both; }
 .stamp-toast { position: absolute; left: 1.2rem; top: -1.1rem; background: var(--teal); color: #fff; font-weight: 700; border-radius: 999px; padding: 0.3rem 1rem; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); animation: toast 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.7s both; }
 @media (max-width: 640px) { .todo-go { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dot-count, .goal-bar i, .stamp-new b, .stamp-toast { animation: none !important; } }
+
+/* ---- Leo, deeper scenes and small surprises ---- */
+.brand-mark { animation: logo-in 0.9s cubic-bezier(0.2, 1.2, 0.4, 1) both; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.brand:hover .brand-mark { transform: perspective(300px) rotateY(360deg); }
+@keyframes logo-in { 0% { transform: perspective(300px) rotateY(-180deg) scale(0.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.hero::before { translate: 0 calc(var(--sy, 0px) * 0.35); }
+.hero::after { translate: 0 calc(var(--sy, 0px) * -0.2); }
+.hero .stage { translate: 0 calc(var(--sy, 0px) * -0.08); }
+/* Leo hops from one step to the next on the home page */
+.steps-wrap { position: relative; padding-top: 4.6rem; }
+.steps-wrap .steps { margin-top: 0; }
+.steps-leo { position: absolute; top: 0; left: 1%; width: 84px; height: 84px; cursor: pointer; filter: drop-shadow(0 10px 8px rgba(37, 36, 36, 0.22)); animation: step-walk 12s ease-in-out infinite; }
+@keyframes step-walk {
+  0%, 18% { left: 1%; transform: none; } 21% { transform: translateY(-26px) rotate(8deg); } 25%, 43% { left: 26.5%; transform: none; }
+  46% { transform: translateY(-26px) rotate(8deg); } 50%, 68% { left: 52%; transform: none; } 71% { transform: translateY(-26px) rotate(8deg); }
+  75%, 93% { left: 77.5%; transform: none; } 96% { transform: translateY(-30px) scale(0.9); opacity: 1; } 98% { opacity: 0; left: 77.5%; } 99% { opacity: 0; left: 1%; } 100% { opacity: 1; left: 1%; } }
+.steps .step-icon { animation: step-glow 12s ease-in-out infinite; }
+.steps li:nth-child(2) .step-icon { animation-delay: 3s; } .steps li:nth-child(3) .step-icon { animation-delay: 6s; } .steps li:nth-child(4) .step-icon { animation-delay: 9s; }
+@keyframes step-glow { 0%, 18% { filter: drop-shadow(0 8px 10px rgba(244, 90, 39, 0.5)); scale: 1.15; } 25%, 100% { filter: none; scale: 1; } }
+/* Leo peeks over the top of the footer and watches the pointer */
+.site-footer { position: relative; }
+.peek { position: absolute; right: clamp(1rem, 8vw, 7rem); top: 0; width: 92px; height: 92px; overflow: hidden; transform: translateY(-100%); pointer-events: none; }
+.peek .lia-face { width: 92px; height: 92px; background: none; border-radius: 0; transform: translateY(100%); transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s; }
+.peek-up .lia-face { transform: translateY(34%); }
+/* A file being stored turns over like a page */
+.drop.busy .drop-icon { display: inline-block; animation: page-flip 0.9s ease-in-out infinite; }
+@keyframes page-flip { 0% { transform: perspective(200px) rotateY(0); } 100% { transform: perspective(200px) rotateY(360deg); } }
+@media (max-width: 900px) { .steps-leo { display: none; } .steps-wrap { padding-top: 0; } .steps .step-icon { animation: none; } .peek { width: 68px; height: 68px; } .peek .lia-face { width: 68px; height: 68px; } }
+@media (prefers-reduced-motion: reduce) { .brand-mark, .steps-leo, .steps .step-icon, .drop.busy .drop-icon { animation: none !important; } .peek .lia-face { transition: none; transform: translateY(34%); } .hero::before, .hero::after, .hero .stage { translate: none; } }

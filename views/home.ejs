@@ -11,7 +11,7 @@
         <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
       </p>
       <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Respuesta en un día laborable.', 'Sending your case is free and without obligation. Reply within one business day.') %></p>
-      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', la cigua de LegalDO. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the LegalDO palmchat. I walk with you step by step, from your first question to your final document.'), rotate: [['guia', tr('¿Vive fuera del país? Todo se hace en línea, sin viajar.', 'Living abroad? Everything is done online, no travel.')], ['pago', tr('El precio se ve antes de empezar. Sin sorpresas.', 'You see the price before you start. No surprises.')], ['docs', tr('Sus documentos se suben con una foto desde el teléfono.', 'You upload your documents with a photo from your phone.')], ['lupa', tr('Y en su portal ve cada avance de su caso.', 'And in your portal you see every update on your case.')], ['hola', tr('Soy ' + firm.mascot + '. Le acompaño paso a paso, de su primera pregunta a su documento final.', 'I am ' + firm.mascot + '. I walk with you step by step, from your first question to your final document.')]] }) %>
+      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de LegalDO. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the LegalDO owl. I walk with you step by step, from your first question to your final document.'), rotate: [['guia', tr('¿Vive fuera del país? Todo se hace en línea, sin viajar.', 'Living abroad? Everything is done online, no travel.')], ['pago', tr('El precio se ve antes de empezar. Sin sorpresas.', 'You see the price before you start. No surprises.')], ['docs', tr('Sus documentos se suben con una foto desde el teléfono.', 'You upload your documents with a photo from your phone.')], ['lupa', tr('Y en su portal ve cada avance de su caso.', 'And in your portal you see every update on your case.')], ['hola', tr('Soy ' + firm.mascot + '. Le acompaño paso a paso, de su primera pregunta a su documento final.', 'I am ' + firm.mascot + '. I walk with you step by step, from your first question to your final document.')]] }) %>
     </div>
 
     <div class="stage" data-stage>
@@ -70,6 +70,7 @@
     <h2><%= tr('Cómo funciona', 'How it works') %></h2>
     <p class="lead"><%= tr('Cuatro pasos, todos desde su teléfono o computadora.', 'Four steps, all from your phone or computer.') %></p></div>
     <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320" loading="lazy"></div>
+    <div class="steps-wrap"><img class="steps-leo" src="/img/mascota-guia.svg" alt="" width="84" height="84" loading="lazy">
     <ol class="steps">
       <li>
         <img class="step-icon" src="/img/paso-1.svg" alt="" width="56" height="56" loading="lazy">
@@ -91,7 +92,7 @@
         <h3><%= tr('Siga cada avance', 'Follow every step') %></h3>
         <p><%= tr('Vea el estado de su caso y escriba a su abogado cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your lawyer whenever you want, with no missed calls.') %></p>
       </li>
-    </ol>
+    </ol></div>
   </div>
 </section>
 

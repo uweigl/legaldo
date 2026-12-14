@@ -1,4 +1,4 @@
-// What Lía, the guide, explains on each page. First matching entry wins.
+// What Leo, the guide, explains on each page. First matching entry wins.
 const b = (es, en) => ({ es, en });
 const pages = [
   [/^\/admin\/casos\/\d+/, b('Este caso', 'This case'), [

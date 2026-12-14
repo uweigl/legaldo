@@ -1,4 +1,4 @@
-// Lía, the LegalDO guide. Original artwork; every pose carries its own animation.
+// Leo, the LegalDO guide. Original artwork; every pose carries its own animation.
 // Usage: node scripts/mascot-art.js public/img
 const fs = require('fs'), out = process.argv[2];
 const B = '#8a6a3b', BD = '#6d5230', C = '#fff2d2', CO = '#f45a27', T = '#193138', INK = '#252424', G = '#11aa5e';
@@ -22,7 +22,7 @@ const cheeks = `<circle cx="66" cy="92" r="6" fill="${CO}" opacity=".28"/><circl
 const beak = (open) => open ? `<path d="M90 92q10-6 20 0l-10 9z" fill="url(#gK)"/><path class="jaw" d="M93 97q7 3 14 0l-7 10z" fill="#a8320b"/><path d="M94 92q6-3 11-1" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/>` : `<path d="M90 92q10-6 20 0l-10 12z" fill="url(#gK)"/><path d="M94 92q6-3 11-1" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/>`;
 // A wing drawn from the shoulder, with three feather tips. `cls` names it for animation.
 const wing = (x, y, rot, cls, flip) => `<g class="${cls}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)"><path d="M-4 -8q22-12 40-2q6 4 2 9q6 3 1 9q5 4-2 9q-22 8-38-4q-8-10-3-21z" fill="url(#gW)" filter="url(#fD)"/><path d="M0 -6q16-8 30-2" stroke="#b3905a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/><path d="M6 2q14 3 26-1M5 11q13 4 25 1" stroke="${B}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
-const head = (eyes, beakOpen) => `<g class="head"><path class="tuft" d="M90 40q2-16 11-15q-2 8 2 11q7-10 14-5q-9 5-9 15z" fill="${BD}"/><circle cx="100" cy="78" r="42" fill="url(#gB)"/><ellipse cx="82" cy="50" rx="16" ry="7" fill="#fff" opacity=".16" transform="rotate(-24 82 50)"/>${eyes}${glasses}${cheeks}${beak(beakOpen)}</g>`;
+const head = (eyes, beakOpen) => `<g class="head"><path class="tuft tl" d="M64 58q-10-22-2-34q8 8 22 14z" fill="url(#gW)"/><path class="tuft tr" d="M136 58q10-22 2-34q-8 8-22 14z" fill="url(#gW)"/><path d="M66 50q-4-12-1-20M134 50q4-12 1-20" stroke="#b3905a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="78" r="42" fill="url(#gB)"/><ellipse cx="82" cy="50" rx="16" ry="7" fill="#fff" opacity=".16" transform="rotate(-24 82 50)"/>${eyes}${glasses}${cheeks}${beak(beakOpen)}</g>`;
 const body = `
 <path class="tail" d="M58 148l-30 12l8 6l-6 6l32-8z" fill="${BD}"/>
 <path d="M88 172v10m-7 1h14M112 172v10m-7 1h14" stroke="${CO}" stroke-width="4" stroke-linecap="round" fill="none"/>
@@ -43,7 +43,7 @@ const common = `
 @keyframes tail{50%{transform:rotate(7deg)}}
 .knot{transform-origin:116px 113px;animation:knot 3.4s ease-in-out infinite}
 @keyframes knot{50%{transform:rotate(-6deg)}}
-.tuft{transform-origin:100px 42px;animation:knot 2.6s ease-in-out infinite}`;
+.tl{transform-origin:70px 52px;animation:earl 3.8s ease-in-out infinite}.tr{transform-origin:130px 52px;animation:earr 3.8s ease-in-out infinite}@keyframes earl{0%,80%,100%{transform:none}86%,94%{transform:rotate(-12deg)}90%{transform:rotate(4deg)}}@keyframes earr{0%,80%,100%{transform:none}86%,94%{transform:rotate(12deg)}90%{transform:rotate(-4deg)}}`;
 const svg = (css, inner, over = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><style>@media (prefers-reduced-motion:no-preference){${(common + css).replace(/\n/g, '')}}</style>${defs}${shadow}<g class="bird">${inner}</g>${over}</svg>\n`;
 const bird = (eyes, beakOpen, wings, front = '') => body + head(eyes, beakOpen) + scarf + wings + front;
 const poses = {
@@ -89,6 +89,6 @@ const poses = {
 for (const [k, v] of Object.entries(poses)) fs.writeFileSync(`${out}/mascota-${k}.svg`, v);
 // The same face as inline markup, so the page can make the eyes follow the pointer (styled in style.css).
 fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia-face.ejs'),
-  `<svg class="lia-face" viewBox="46 22 108 108" width="44" height="44" aria-hidden="true" focusable="false">${defs}${head(eyesOpen(), true).replace('class="pu"', 'class="pu" data-lia-eyes')}</svg>\n`);
+  `<svg class="lia-face" viewBox="44 16 112 112" width="44" height="44" aria-hidden="true" focusable="false">${defs}${head(eyesOpen(), true).replace('class="pu"', 'class="pu" data-lia-eyes')}</svg>\n`);
 // Just the face, for small buttons: it blinks and looks around.
-fs.writeFileSync(`${out}/mascota-cara.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 22 108 108"><style>@media (prefers-reduced-motion:no-preference){.lid{animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}.pu{animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:none}50%,60%{transform:translateX(-3px)}70%,85%{transform:translateX(3px)}}}</style>${defs}${head(eyesOpen(), true)}</svg>\n`);
+fs.writeFileSync(`${out}/mascota-cara.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 16 112 112"><style>@media (prefers-reduced-motion:no-preference){.lid{animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}.pu{animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:none}50%,60%{transform:translateX(-3px)}70%,85%{transform:translateX(3px)}}}</style>${defs}${head(eyesOpen(), true)}</svg>\n`);

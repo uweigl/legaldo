@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
   document.addEventListener('pointerdown', (e) => {
     const t = e.target;
-    if (t.closest('.guide-bird, .next-mascot, .guide-solo')) return snd('chirp');
+    if (t.closest('.guide-bird, .next-mascot, .guide-solo, .steps-leo')) return snd('hoot');
     if (t.closest('[data-lia] summary')) return;
     if (t.closest('.btn-xl, .btn-large, button[type=submit]')) return snd('select');
     if (t.closest('a, button, summary, .copy')) snd('tap');
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   else if (flashEl) snd(flashEl.classList.contains('flash-error') ? 'error' : 'success');
   else if (document.querySelector('.flash-error')) snd('error');
 
-  // ---- Lía reacts to what the visitor is doing ----
+  // ---- Leo reacts to what the visitor is doing ----
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const liaSet = (guide, pose, text) => {
     if (!guide) return;
@@ -109,16 +109,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const dot = document.querySelector('.dot-count');
   if (dot && !/^\(/.test(document.title)) document.title = '(' + parseInt(dot.textContent, 10) + ') ' + document.title;
 
-  // Tap Lía and she celebrates for a moment
+  // Tap Leo and he celebrates for a moment
   document.addEventListener('click', (e) => {
-    const bird = e.target.closest('.guide-bird, .next-mascot, .guide-solo');
+    const bird = e.target.closest('.guide-bird, .next-mascot, .guide-solo, .steps-leo');
     if (!bird || bird._busy) return;
     const was = bird.getAttribute('src'); bird._busy = true;
     bird.src = '/img/mascota-fiesta.svg'; burst(bird, 14);
     setTimeout(() => { if (bird.getAttribute('src') === '/img/mascota-fiesta.svg') bird.src = was; bird._busy = false; }, 1600);
   });
 
-  // On the home page Lía cycles through what the firm offers
+  // On the home page Leo cycles through what the firm offers
   document.querySelectorAll('[data-lia-guide][data-rotate]').forEach((guide) => {
     if (calm) return;
     const lines = JSON.parse(guide.dataset.rotate); let i = 0, paused = false;
@@ -127,19 +127,31 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // The help button's eyes follow the pointer
-  const eyes = document.querySelector('[data-lia-eyes]');
-  if (eyes && !calm) {
+  const eyeSets = [...document.querySelectorAll('[data-lia-eyes]')];
+  if (eyeSets.length && !calm) {
     let raf = 0;
     document.addEventListener('pointermove', (e) => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const r = eyes.ownerSVGElement.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120);
-        eyes.setAttribute('transform', 'translate(' + (dx / d * 4 * k).toFixed(1) + ' ' + (dy / d * 3.5 * k).toFixed(1) + ')');
+        eyeSets.forEach((eyes) => {
+          const r = eyes.ownerSVGElement.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120);
+          eyes.setAttribute('transform', 'translate(' + (dx / d * 4 * k).toFixed(1) + ' ' + (dy / d * 3.5 * k).toFixed(1) + ')');
+        });
       });
     }, { passive: true });
   }
+
+  // The page has depth as it scrolls: background shapes move slower than the content
+  const hero = document.querySelector('.hero');
+  if (hero && !calm) {
+    let rafS = 0;
+    addEventListener('scroll', () => { if (rafS) return; rafS = requestAnimationFrame(() => { rafS = 0; hero.style.setProperty('--sy', Math.min(scrollY, 900) + 'px'); }); }, { passive: true });
+  }
+  // Leo peeks over the footer when it comes into view
+  const peek = document.querySelector('.peek');
+  if (peek && 'IntersectionObserver' in window) new IntersectionObserver((en) => en.forEach((x) => peek.classList.toggle('peek-up', x.isIntersecting)), { threshold: 0.2 }).observe(peek.parentNode);
 
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {
@@ -154,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Lía turns toward the pointer, and the floating icons on the home page shift with depth
+  // Leo turns toward the pointer, and the floating icons on the home page shift with depth
   const birds = [...document.querySelectorAll('[data-bird-3d]')], stage = document.querySelector('[data-stage]');
   if (!calm && matchMedia('(hover: hover)').matches && (birds.length || stage)) {
     let raf3 = 0;
@@ -172,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // For the biggest moments Lía flies across the screen
+  // For the biggest moments Leo flies across the screen
   const flyBy = () => {
     if (calm) return;
     const f = document.createElement('img'); f.src = '/img/mascota-fiesta.svg'; f.alt = ''; f.className = 'fly-by'; f.setAttribute('aria-hidden', 'true');
@@ -201,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el.textContent = '0'; requestAnimationFrame(tick);
   });
 
-  // If the visitor has been still for a while, Lía offers help once
+  // If the visitor has been still for a while, Leo offers help once
   const liaBtn = document.querySelector('[data-lia]');
   if (liaBtn) {
     let timer = setTimeout(() => { if (!liaBtn.open) liaBtn.classList.add('lia-nudge'); }, 25000);
@@ -370,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
     row.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; box.value = b.textContent; box.focus(); box.setSelectionRange(box.value.length, box.value.length); });
   });
 
-  // Lía's help bubble: close with Escape or a tap outside
+  // Leo's help bubble: close with Escape or a tap outside
   const lia = document.querySelector('[data-lia]');
   if (lia) {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lia.open) { lia.open = false; lia.querySelector('summary').focus(); } });
