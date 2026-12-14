@@ -1161,3 +1161,13 @@ input[type='checkbox']:focus-visible { outline: 3px solid var(--coral); outline-
 .service { scroll-margin-top: 12rem; }
 @media (prefers-reduced-motion: reduce) { .office-chip.is-open i { animation: none; } }
 .svc-guide { position: sticky; top: 4.8rem; z-index: 3; pointer-events: none; } .svc-guide .guide { position: static; max-width: 34rem; margin-left: auto; margin-bottom: 0; } @media (max-width: 700px) { .svc-guide { top: 4.5rem; } }
+
+/* ---- Motion quality: one springy curve for things that move toward the pointer, one calm curve for things settling ---- */
+:root { --spring: cubic-bezier(0.2, 0.9, 0.3, 1.35); --settle: cubic-bezier(0.2, 0.7, 0.2, 1); }
+.case-row, .task, .area-tile, .client-card, .consult-card, .tile-filters a, .stats a, .svc-card span, .slot span, .service, .tool-card, .card, .tpl-card { transition: transform 0.28s var(--spring), box-shadow 0.28s var(--settle), border-color 0.2s ease; }
+.area-tile img, .card-icon, .area-icon, .step-icon, .tool-card img, .icon-head img { transition: transform 0.45s var(--spring); }
+.area-tile:hover img, .tool-card:hover img, .card:hover .area-icon { transform: translateY(-4px) rotate(-7deg) scale(1.12); }
+.guide-pop .guide-say { animation: say-pop 0.45s var(--spring); transform-origin: 0 50%; }
+@keyframes say-pop { 0% { transform: scale(0.94); opacity: 0.4; } }
+main { animation: page-in 0.5s var(--settle) backwards; }
+@media (prefers-reduced-motion: reduce) { .guide-pop .guide-say { animation: none; } }
