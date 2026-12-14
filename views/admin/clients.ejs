@@ -1,37 +1,25 @@
 <%- include('../partials/top') %>
 <section class="wrap section">
-  <h1><%= tr('Clientes', 'Clients') %></h1>
+  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <h1>👥 <%= tr('Clientes', 'Clients') %> <span class="count"><%= rows.length %></span></h1>
   <% if (!rows.length) { %>
-    <p class="empty"><%= tr('Aún no hay clientes registrados.', 'No clients registered yet.') %></p>
+    <div class="panel empty-state"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320"><p><%= tr('Aún no hay clientes registrados.', 'No clients registered yet.') %></p></div>
   <% } else { %>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th><%= tr('Nombre', 'Name') %></th>
-          <th><%= tr('Correo', 'Email') %></th>
-          <th><%= tr('Teléfono', 'Phone') %></th>
-          <th><%= tr('País', 'Country') %></th>
-          <th><%= tr('Personas autorizadas', 'Authorized people') %></th>
-          <th class="num"><%= tr('Casos', 'Cases') %></th>
-          <th><%= tr('Desde', 'Since') %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% rows.forEach((u) => { %>
-          <tr>
-            <td><%= u.name %></td>
-            <td><a href="mailto:<%= u.email %>"><%= u.email %></a></td>
-            <td><%= u.phone || '—' %></td>
-            <td><%= u.country || '—' %></td>
-            <td class="wrap-cell"><%= u.authorized || '—' %></td>
-            <td class="num"><%= u.n_cases %></td>
-            <td><%= fmtDate(u.created_at) %></td>
-          </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  </div>
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente', 'Search clients') %></span>
+    <input type="search" data-filter-input="#client-cards" placeholder="<%= tr('Buscar por nombre, correo o país…', 'Search by name, email or country…') %>"></label>
+  <ul class="client-cards" id="client-cards">
+    <% rows.forEach((u, i) => { const wa = (u.phone || '').replace(/\D/g, ''); %>
+      <li class="client-card" data-filter-item>
+        <div class="client-head"><span class="avatar avatar-<%= i % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
+          <div><h2><%= u.name %></h2><p class="hint">🌎 <%= u.country || '—' %> · <%= tr('desde', 'since') %> <%= fmtDate(u.created_at) %></p></div>
+          <span class="client-count"><strong><%= u.n_cases %></strong><%= u.n_cases === 1 ? tr('caso', 'case') : tr('casos', 'cases') %></span></div>
+        <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a>
+          <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 <%= u.phone %></a><% } else if (u.phone) { %><span>📞 <%= u.phone %></span><% } %></p>
+        <% if (u.authorized) { %><p class="hint">🤝 <%= tr('Autorizó a', 'Authorized') %>: <%= u.authorized %></p><% } %>
+      </li>
+    <% }) %>
+  </ul>
+  <p class="empty" data-filter-none hidden><%= tr('Ningún cliente coincide con la búsqueda.', 'No client matches your search.') %></p>
   <% } %>
 </section>
 <%- include('../partials/bottom') %>

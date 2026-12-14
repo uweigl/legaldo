@@ -1,29 +1,35 @@
 <%- include('../partials/top') %>
+<% const STATUS_ICON = { received: '📥', reviewing: '🔎', quoted: '🤝', in_progress: '⚖️', waiting_client: '🙋', completed: '🎉', closed: '📦' }; const total = Object.values(counts).reduce((a, b) => a + b, 0); %>
 <section class="wrap section">
-  <h1><%= tr('Casos', 'Cases') %></h1>
-  <nav class="filters" aria-label="<%= tr('Filtrar por estado', 'Filter by status') %>">
-    <a href="/admin/casos" <%- !status ? 'aria-current="true"' : '' %>><%= tr('Todos', 'All') %></a>
+  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <h1>🗂️ <%= tr('Casos', 'Cases') %></h1>
+  <nav class="tile-filters" aria-label="<%= tr('Filtrar por estado', 'Filter by status') %>">
+    <a href="/admin/casos" <%- !status ? 'aria-current="true"' : '' %>><b aria-hidden="true">🗂️</b><strong><%= total %></strong><span><%= tr('Todos', 'All') %></span></a>
     <% Object.keys(STATUSES).forEach((s) => { %>
-      <a href="/admin/casos?estado=<%= s %>" <%- status === s ? 'aria-current="true"' : '' %>><%= s === 'waiting_client' ? tr('Esperando al cliente', 'Waiting on client') : L(STATUSES[s]) %></a>
+      <a href="/admin/casos?estado=<%= s %>" <%- status === s ? 'aria-current="true"' : '' %>><b aria-hidden="true"><%= STATUS_ICON[s] %></b><strong><%= counts[s] || 0 %></strong><span><%= s === 'waiting_client' ? tr('Esperando al cliente', 'Waiting on client') : L(STATUSES[s]) %></span></a>
     <% }) %>
   </nav>
   <% if (!rows.length) { %>
-    <p class="empty"><%= tr('No hay casos con este filtro.', 'No cases match this filter.') %></p>
+    <div class="panel empty-state"><img class="illus" src="/img/ilustracion-404.svg" alt="" width="360" height="240"><p><%= tr('No hay casos con este filtro.', 'No cases match this filter.') %></p></div>
   <% } else { %>
-    <ul class="case-list">
+    <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar caso', 'Search cases') %></span>
+      <input type="search" data-filter-input="#case-rows" placeholder="<%= tr('Buscar por cliente, servicio o número…', 'Search by client, service or number…') %>"></label>
+    <ul class="case-list big-rows" id="case-rows">
       <% rows.forEach((c) => { const s = services.byId[c.service_id]; %>
-        <li>
+        <li data-filter-item>
           <a class="case-row" href="/admin/casos/<%= c.id %>">
-            <span class="case-ref"><%= c.ref %></span>
-            <span class="case-name"><%= c.client_name %> · <%= s ? L(s.name) : c.service_id %>
-              <% if (c.unread_admin) { %><span class="badge badge-new"><%= tr('Sin leer', 'Unread') %></span><% } %>
+            <span class="case-ref"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40"><%= c.ref %></span>
+            <span class="case-name"><strong><%= c.client_name %></strong><br><%= s ? L(s.name) : c.service_id %>
+              <% if (c.payment_status === 'reported') { %><span class="badge badge-new">💳 <%= tr('Pago por verificar', 'Payment to verify') %></span><% } %>
+              <% if (c.unread_admin) { %><span class="badge badge-new">💬 <%= tr('Sin leer', 'Unread') %></span><% } %>
             </span>
-            <span class="badge badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
+            <span class="badge badge-<%= c.status %>"><%= STATUS_ICON[c.status] %> <%= L(STATUSES[c.status]) %></span>
             <span class="case-date"><%= fmtDate(c.updated_at) %></span>
           </a>
         </li>
       <% }) %>
     </ul>
+    <p class="empty" data-filter-none hidden><%= tr('Ningún caso coincide con la búsqueda.', 'No case matches your search.') %></p>
   <% } %>
 </section>
 <%- include('../partials/bottom') %>

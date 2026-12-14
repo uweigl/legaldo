@@ -1,22 +1,28 @@
 <%- include('../partials/top') %>
 <section class="wrap section">
-  <h1><%= tr('Plantillas', 'Templates') %></h1>
+  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <h1>📄 <%= tr('Plantillas', 'Templates') %></h1>
   <p class="lead"><%= tr('Los clientes solo ven las plantillas que usted publica. Lea cada texto, corríjalo si hace falta y publíquelo cuando lo apruebe.', 'Clients only see the templates you publish. Read each text, correct it if needed and publish it once you approve.') %></p>
-  <p><%= templates.filter((t) => t.published).length %> <%= tr('de', 'of') %> <%= templates.length %> <%= tr('publicadas', 'published') %> · <a href="/plantillas"><%= tr('Ver la biblioteca como la ve un cliente', 'See the library as a client does') %></a></p>
-  <form method="post" action="/admin/plantillas">
+  <% const pub = templates.filter((t) => t.published).length; const pct = templates.length ? Math.round(pub / templates.length * 100) : 0; %>
+  <div class="pub-progress"><strong><%= pub %> <%= tr('de', 'of') %> <%= templates.length %></strong> <%= tr('publicadas', 'published') %> (<%= pct %>%)
+    <progress max="<%= templates.length %>" value="<%= pub %>"></progress></div>
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar plantilla', 'Search templates') %></span>
+    <input type="search" data-filter-input="#tpl-admin" placeholder="<%= tr('Buscar plantilla…', 'Search templates…') %>"></label>
+  <p><a href="/plantillas"><%= tr('Ver la biblioteca como la ve un cliente', 'See the library as a client does') %></a></p>
+  <form method="post" action="/admin/plantillas" id="tpl-admin">
     <%- csrfField %>
     <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
       <fieldset class="tpl-admin-group" data-check-group>
-        <legend><%= L(c.name) %> <span class="count"><%= items.filter((t) => t.published).length %>/<%= items.length %></span></legend>
+        <legend class="icon-head"><img src="/img/cat-<%= c.id %>.svg" alt="" width="48" height="48"><%= L(c.name) %> <span class="count"><%= items.filter((t) => t.published).length %>/<%= items.length %></span></legend>
         <p><button class="link" type="button" data-check-all><%= tr('Marcar todas las de esta categoría', 'Select all in this category') %></button></p>
         <ul class="case-list">
           <% items.forEach((t) => { %>
-            <li class="tpl-admin-row">
+            <li class="tpl-admin-row" data-filter-item>
               <input type="checkbox" name="ids" value="<%= t.id %>" id="t-<%= t.id %>" aria-label="<%= L(t.title) %>">
               <a class="case-row" href="/admin/plantillas/<%= t.id %>">
                 <span class="case-ref"><%= usage[t.id] || 0 %> <%= tr('usos', 'uses') %></span>
                 <span class="case-name"><%= L(t.title) %><% if (t.edited) { %> <span class="badge"><%= tr('Texto editado', 'Text edited') %></span><% } %></span>
-                <span class="badge <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
+                <span class="badge <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? '✅ ' + tr('Publicada', 'Published') : '⏸️ ' + tr('Sin publicar', 'Not published') %></span>
                 <span class="case-date"><%= t.updated_at ? fmtDate(t.updated_at) : '' %></span>
               </a>
             </li>
@@ -25,8 +31,8 @@
       </fieldset>
     <% }) %>
     <div class="actions tpl-bulk">
-      <button class="btn" name="action" value="publish" type="submit"><%= tr('Aprobar y publicar las marcadas', 'Approve and publish selected') %></button>
-      <button class="btn btn-ghost" name="action" value="unpublish" type="submit"><%= tr('Retirar las marcadas', 'Unpublish selected') %></button>
+      <button class="btn btn-large" name="action" value="publish" type="submit">✅ <%= tr('Aprobar y publicar las marcadas', 'Approve and publish selected') %></button>
+      <button class="btn btn-ghost btn-large" name="action" value="unpublish" type="submit"><%= tr('Retirar las marcadas', 'Unpublish selected') %></button>
     </div>
     <p class="hint"><%= tr('Publicar una plantilla significa que usted aprobó su texto. Ábrala para leerla antes de marcarla.', 'Publishing a template means you approved its text. Open it to read it before selecting it.') %></p>
   </form>

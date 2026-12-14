@@ -2,6 +2,21 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Search boxes that filter a list on the page
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  document.querySelectorAll('[data-filter-input]').forEach((box) => {
+    const scope = document.querySelector(box.dataset.filterInput);
+    if (!scope) return;
+    const none = document.querySelector('[data-filter-none]');
+    box.addEventListener('input', () => {
+      const q = norm(box.value.trim());
+      let shown = 0;
+      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent).includes(q); el.hidden = !hit; if (hit) shown++; });
+      scope.querySelectorAll('[data-check-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
+      if (none) none.hidden = shown > 0;
+    });
+  });
+
   // Uploads: tap or drop a file and it sends itself
   const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
   const okExt = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i;

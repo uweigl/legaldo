@@ -41,7 +41,8 @@ r.get('/casos', (req, res) => {
       ${status ? 'WHERE c.status = ?' : ''} ORDER BY c.updated_at DESC`,
     ...(status ? [status] : [])
   );
-  res.render('admin/cases', { title: res.locals.tr('Casos', 'Cases'), rows, status, services });
+  const counts = Object.fromEntries(all('SELECT status, COUNT(*) AS n FROM cases GROUP BY status').map((x) => [x.status, x.n]));
+  res.render('admin/cases', { title: res.locals.tr('Casos', 'Cases'), rows, status, services, counts });
 });
 
 // What the lawyer should do on this case now, or who the case is waiting on.
