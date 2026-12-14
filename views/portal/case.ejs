@@ -95,6 +95,7 @@
           <% if (c.payment_status === 'reported') { %>
             <p class="big-ok">📨 <%= tr('Comprobante recibido. Lo estamos verificando.', 'Receipt received. We are verifying it.') %></p>
           <% } %>
+          <% if (has.bank) { %>
           <h3>1. <%= tr('Transfiera a esta cuenta', 'Transfer to this account') %></h3>
           <ul class="copy-list">
             <% [[tr('Banco', 'Bank'), firm.bank.bank], [tr('Titular', 'Account holder'), firm.bank.accountName], [tr('Cuenta', 'Account'), firm.bank.accountNumber, L(firm.bank.accountType)], [tr('Monto', 'Amount'), money(c.quote_amount, c.quote_currency)], [tr('Concepto', 'Reference'), c.ref]].forEach(([k, v, extra]) => { %>
@@ -102,6 +103,11 @@
                 <button type="button" class="btn btn-ghost btn-small copy" data-copy="<%= v %>" data-done="<%= tr('¡Copiado!', 'Copied!') %>" hidden><%= tr('Copiar', 'Copy') %></button></li>
             <% }) %>
           </ul>
+          <% } else { %>
+          <h3>1. <%= tr('Datos para la transferencia', 'Transfer details') %></h3>
+          <p><%= tr('Su abogado le enviará los datos de la cuenta por mensaje en este portal. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Your lawyer will send the account details by message in this portal. For your safety, do not pay to accounts you receive any other way.') %> <a href="#mensajes"><%= tr('Ir a los mensajes', 'Go to messages') %></a></p>
+          <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount') %></small><strong><%= money(c.quote_amount, c.quote_currency) %></strong></span></li><li><span><small><%= tr('Concepto', 'Reference') %></small><strong><%= c.ref %></strong></span></li></ul>
+          <% } %>
           <h3>2. <%= c.payment_status === 'reported' ? tr('¿Envió otro pago? Suba el comprobante', 'Sent another payment? Upload the receipt') : tr('Suba una foto del comprobante', 'Upload a photo of the receipt') %></h3>
           <%- dropzone(base + '/pago', null, true) %>
         <% } %>
@@ -164,7 +170,7 @@
         <p class="pre"><%= c.description %></p>
       </section>
       <p><a class="btn btn-ghost btn-block" href="/portal/consulta">📅 <%= tr('Agendar consulta sobre este caso', 'Book a consultation about this case') %></a></p>
-      <p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a></p>
+      <% if (has.phone) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a></p><% } %>
     </aside>
   </div>
 </section>

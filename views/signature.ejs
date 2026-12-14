@@ -16,6 +16,7 @@
       <dt><%= tr('Firmado el', 'Signed on') %></dt><dd><%= fmtDateTime(d.signed_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
       <% if (d.signed_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= d.signed_ip %></dd><% } %>
     </dl>
+    <p><a class="btn btn-ghost btn-small" href="/verificar?huella=<%= d.sha256 %>#resultado">🔎 <%= tr('Comprobar esta huella en el verificador público', 'Check this fingerprint in the public verifier') %></a></p>
     <p class="hint"><%= tr('Cualquier cambio en el archivo produce una huella distinta, por lo que esta constancia corresponde únicamente al archivo original conservado por la firma.', 'Any change to the file produces a different fingerprint, so this record corresponds only to the original file kept by the firm.') %></p>
   </article>
 </section>

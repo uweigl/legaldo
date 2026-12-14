@@ -52,8 +52,25 @@ r.post('/restablecer/:token', (req, res) => {
 });
 
 // ---------- account settings ----------
+// "iPhone · Safari" from a user-agent string; null when it says nothing useful.
+function device(ua) {
+  ua = String(ua || '');
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : null;
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : null;
+  return [os, br].filter(Boolean).join(' · ') || null;
+}
+
+r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
+  const keep = req.cookies.sid ? require('crypto').createHash('sha256').update(req.cookies.sid).digest('hex') : '';
+  const n = run('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', req.user.id, keep).changes;
+  res.flash('ok', n ? 'Listo: se cerró la sesión en los demás dispositivos. Solo este sigue abierto.' : 'No había otras sesiones abiertas. Solo este dispositivo está conectado.', n ? 'Done: all other devices were signed out. Only this one stays open.' : 'There were no other open sessions. Only this device is signed in.');
+  res.redirect('/cuenta#actividad');
+});
+
 const accountView = (req, res, status, errors) =>
-  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account'), errors, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id) });
+  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account'), errors, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
+    logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
+    sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
 
 r.get('/cuenta', sec.requireAuth, (req, res) => accountView(req, res, 200, []));
 

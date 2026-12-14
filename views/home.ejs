@@ -41,7 +41,7 @@
 
 <section class="trust">
   <ul class="wrap trust-list">
-    <li><strong><%= tr('Abogado colegiado', 'Licensed attorney') %></strong><%= firm.lawyer.bar %></li>
+    <li><strong><%= tr('Abogado colegiado', 'Licensed attorney') %></strong><%= has.bar ? firm.lawyer.bar : firm.lawyer.name %></li>
     <li><strong><%= tr('Precios publicados', 'Published prices') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire') %></li>
     <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su portal', 'Documents, messages and progress in your portal') %></li>
     <li><strong><%= tr('Confidencial', 'Confidential') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data') %></li>
@@ -121,6 +121,17 @@
   </div>
 </section>
 
+
+<section class="section wrap" id="compromisos">
+  <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises') %></p>
+  <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself') %></h2>
+  <ul class="pledges">
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first') %></strong><span><%= tr('Ve los honorarios en su portal y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your portal and accept it or not. Nothing starts or is charged without your acceptance.') %></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.') %></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a></span></li>
+  </ul>
+</section>
 
 <%- include('partials/quotes') %>
 

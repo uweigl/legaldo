@@ -154,3 +154,10 @@ Four reviewers used the public site, the new-client journey, the client portal a
 - Search matches everyday words (`WORDS` in `src/personal.js`), hides the browsing tiles while searching and shows a result count.
 - A new visitor who asks for a consultation is shown what it costs and when, and creates an account, instead of meeting a sign-in wall. A call by WhatsApp or phone asks for the number.
 - Intake: the chosen service stays in sight, a draft survives sign-in or an error, the consent box stays ticked after an error.
+
+## Trust
+
+- **No placeholders in public.** `src/ready.js` decides which firm details in `config/firm.js` are real. A bar number, phone, email or bank account still holding its placeholder is not shown to visitors; the lawyer's dashboard lists what is missing. Without a bank account, clients are told the lawyer sends payment details by portal message.
+- **Document verifier** at `/verificar`. The browser computes the file's SHA-256 and sends only the fingerprint; the answer says whether that exact file was signed here and when, never who signed or for which case. Limited to 30 checks an hour per address.
+- **Account activity** on `/cuenta`: the last five sign-ins (time, device, IP) and a button that signs out every other device.
+- **"What you can check for yourself"** on the home page lists only things the product really does. Keep it that way: no testimonials, counters or badges that are not real.

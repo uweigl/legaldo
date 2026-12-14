@@ -109,6 +109,22 @@ r.get('/ingresar', (req, res) => {
   res.render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next: clean(req.query.next, 300), email: '', errors: [] });
 });
 
+// Anyone holding a signed file can check it against the fingerprint kept at signing. Nothing about the
+// signer or the case is revealed: only whether that exact file was signed here, and when.
+r.get('/verificar', (req, res) => {
+  const raw = clean(req.query.huella, 80).toLowerCase().replace(/\s/g, '');
+  let result = null, doc = null;
+  if (raw) {
+    if (!/^[0-9a-f]{64}$/.test(raw)) result = 'bad';
+    else if (sec.rateLimited('verify:' + ip(req), 30, 60 * 60e3)) result = 'limit';
+    else {
+      doc = get('SELECT signed_at FROM documents WHERE sha256 = ? AND signed_at IS NOT NULL ORDER BY signed_at LIMIT 1', raw);
+      result = doc ? 'ok' : 'no';
+    }
+  }
+  res.status(result === 'limit' ? 429 : 200).render('verify', { title: res.locals.tr('Verificar un documento firmado', 'Verify a signed document'), result, doc, huella: raw });
+});
+
 r.post('/ingresar', (req, res) => {
   const email = clean(req.body.email).toLowerCase();
   const next = clean(req.body.next, 300);
@@ -124,6 +140,9 @@ r.post('/ingresar', (req, res) => {
 
   sec.destroySession(req, res);
   sec.createSession(res, u.id);
+  // Kept so the account page can show the owner when and from where the account was opened.
+  run('INSERT INTO logins (user_id, at, ip, agent) VALUES (?,?,?,?)', u.id, new Date().toISOString(), ip(req) || null, String(req.get('user-agent') || '').slice(0, 300));
+  run('DELETE FROM logins WHERE user_id = ? AND id NOT IN (SELECT id FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20)', u.id, u.id);
   res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
 });
 

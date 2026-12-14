@@ -7,14 +7,15 @@
     <div>
       <p class="brand"><img class="brand-mark" src="/img/logo-mark-light.svg" alt="" width="34" height="34"><% if (firm.name === 'LegalDO') { %><span class="brand-word">Legal<span>DO</span></span><% } else { %><%= firm.name %><% } %></p>
       <p class="footer-claim"><%= L(firm.claim) %>.</p>
-      <p><%= firm.lawyer.name %><br><%= firm.lawyer.bar %></p>
+      <p><%= firm.lawyer.name %><% if (has.bar) { %><br><%= firm.lawyer.bar %><% } %></p>
       <p><%= firm.address %></p>
     </div>
     <div>
       <h2><%= tr('Contacto', 'Contact') %></h2>
       <p>
-        <a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br>
-        <a href="mailto:<%= firm.email %>"><%= firm.email %></a>
+        <% if (has.phone) { %><a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br><% } %>
+        <% if (has.email) { %><a href="mailto:<%= firm.email %>"><%= firm.email %></a><% } %>
+        <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su portal', 'Write to us from your portal') %></a><% } %>
       </p>
       <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %></p>
       <p class="rd-clock">🕒 <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
@@ -29,6 +30,7 @@
         <a href="/glosario"><%= tr('Glosario', 'Glossary') %></a><br>
         <a href="/nosotros"><%= tr('Sobre la firma', 'About the firm') %></a><br>
         <a href="/seguridad"><%= tr('Seguridad', 'Security') %></a><br>
+        <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a><br>
         <a href="/contacto"><%= tr('Contacto', 'Contact') %></a><br>
         <a href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a><br>
         <a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a><br>
@@ -49,7 +51,7 @@
     <ol><% liaHelp.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>
     <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
     <p class="lia-links">
-      <a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a>
+      <% if (has.phone) { %><a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a><% } %>
       <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost btn-small" href="<%= user ? '/portal/consulta' : '/contacto' %>">📅 <%= tr('Hablar con un abogado', 'Talk to a lawyer') %></a><% } %>
     </p>
   </div>

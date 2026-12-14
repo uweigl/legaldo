@@ -7,11 +7,11 @@
   <div class="tpl-grid">
     <a class="tpl-card" href="/empezar"><strong><%= tr('Enviar mi caso', 'Send my case') %></strong><span><%= tr('Elija el servicio, vea el precio y contrate.', 'Pick the service, see the price and hire.') %></span></a>
     <a class="tpl-card" href="/portal/consulta"><strong><%= tr('Agendar una consulta', 'Book a consultation') %></strong><span><%= tr('Por videollamada o teléfono, con un abogado.', 'By video call or phone, with a lawyer.') %></span></a>
-    <a class="tpl-card" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener"><strong>WhatsApp</strong><span><%= firm.phoneDisplay %></span></a>
-    <a class="tpl-card" href="mailto:<%= firm.email %>"><strong><%= tr('Correo', 'Email') %></strong><span><%= firm.email %></span></a>
+    <% if (has.phone) { %><a class="tpl-card" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener"><strong>WhatsApp</strong><span><%= firm.phoneDisplay %></span></a><% } %>
+    <% if (has.email) { %><a class="tpl-card" href="mailto:<%= firm.email %>"><strong><%= tr('Correo', 'Email') %></strong><span><%= firm.email %></span></a><% } %>
   </div>
   <h2><%= tr('Horario y oficina', 'Hours and office') %></h2>
   <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %><br><%= firm.address %></p>
-  <p><%= firm.lawyer.name %> · <%= firm.lawyer.bar %></p>
+  <p><%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></p>
 </section>
 <%- include('partials/bottom') %>

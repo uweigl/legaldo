@@ -12,6 +12,17 @@
 <section class="wrap section">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
+  <% if (!has.all) { %>
+  <div class="panel setup-list">
+    <h2>🧾 <%= tr('Datos de la firma por completar', 'Firm details still to complete') %></h2>
+    <p><%= tr('Mientras falten, el sitio no los muestra al público (antes se veían como «[Banco]» o «000-0000»). Se completan en config/firm.js.', 'While they are missing the site does not show them to the public (they used to appear as “[Banco]” or “000-0000”). They are filled in config/firm.js.') %></p>
+    <ul class="plain">
+      <% [[has.bar, tr('Matrícula del Colegio de Abogados', 'Bar Association number')], [has.phone, tr('WhatsApp y teléfono', 'WhatsApp and phone')], [has.email, tr('Correo de contacto', 'Contact email')], [has.bank, tr('Cuenta bancaria para los pagos (sin ella, usted envía los datos por mensaje en cada caso)', 'Bank account for payments (without it, you send the details by message in each case)')]].forEach(([ok, t]) => { %>
+        <li class="<%= ok ? 'is-done' : 'is-missing' %>"><span aria-hidden="true"><%= ok ? '✅' : '⬜' %></span> <%= t %> <% if (!ok) { %><small>· <%= tr('falta', 'missing') %></small><% } %></li>
+      <% }) %>
+    </ul>
+  </div>
+  <% } %>
   <%- include('../partials/guide', { pose: n ? 'guia' : 'fiesta', say: n
     ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención.', 'There is 1 item that needs your attention today.') : tr('Hoy hay ' + n + ' asuntos que requieren su atención.', 'There are ' + n + ' items that need your attention today.')) + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '')
     : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '') }) %>

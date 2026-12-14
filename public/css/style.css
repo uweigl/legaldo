@@ -1274,3 +1274,20 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
   .jump a { flex: none; padding: .5rem .85rem; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 45, 98, .18); color: var(--teal); font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; }
   #honorarios, #estado, #documentos, #mensajes, #notas { scroll-margin-top: 140px; }
 }
+
+/* ---------- Trust: verifier, pledges, account activity, setup list ---------- */
+.verify { display: flex; gap: 1.1rem; align-items: flex-start; border-left: 6px solid var(--teal); }
+.verify h2 { margin-top: 0; }
+.verify-ok { border-left-color: #1c7c54; background: #f1faf5; }
+.verify-no { border-left-color: var(--coral); background: #fdf3f4; }
+.verify img { flex: none; }
+.pledges { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.pledges li { background: #fff; border: 1px solid rgba(0, 45, 98, .12); border-radius: 16px; padding: 1.2rem; box-shadow: var(--depth-1, 0 2px 6px rgba(0, 0, 0, .06)); display: flex; flex-direction: column; gap: .45rem; }
+.pledges strong { color: var(--teal); font-size: 1.05rem; }
+.pledges span { color: #4a4f58; font-size: .95rem; }
+.login-list li { display: flex; gap: .7rem; align-items: flex-start; padding: .6rem 0; border-bottom: 1px solid rgba(0, 45, 98, .1); }
+.login-list li:last-child { border-bottom: 0; }
+.setup-list { border-left: 6px solid var(--ambar, #e6a23c); margin-bottom: 1.2rem; }
+.setup-list li { padding: .25rem 0; }
+.setup-list .is-missing small { color: var(--coral-dark); font-weight: 600; }
+@media (max-width: 560px) { .verify { flex-direction: column; } }

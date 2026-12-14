@@ -1,0 +1,39 @@
+<%- include('partials/top') %>
+<section class="wrap narrow section">
+  <p class="eyebrow"><%= tr('Transparencia', 'Transparency') %></p>
+  <h1><%= tr('Verificar un documento firmado', 'Verify a signed document') %></h1>
+  <%- include('partials/guide', { pose: 'lupa', say: tr('¿Recibió un documento firmado a través de ' + firm.name + '? Compruebe aquí que es el mismo archivo que se firmó, sin cambios.', 'Did you receive a document signed through ' + firm.name + '? Check here that it is the same file that was signed, unchanged.') }) %>
+  <% if (result === 'ok') { %>
+    <div class="panel verify verify-ok" id="resultado" role="status"><img src="/img/sello.svg" alt="" width="84" height="84">
+      <div><h2><%= tr('Coincide: el archivo es auténtico', 'Match: the file is authentic') %></h2>
+      <p><%= tr('Este archivo se firmó electrónicamente a través de ' + firm.name + ' el', 'This file was signed electronically through ' + firm.name + ' on') %> <strong><%= fmtDateTime(doc.signed_at) %></strong> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>) <%= tr('y no ha cambiado desde entonces.', 'and has not changed since.') %></p>
+      <p class="hint"><%= tr('Por confidencialidad no mostramos quién lo firmó ni de qué caso es.', 'For confidentiality we do not show who signed it or which case it belongs to.') %></p></div></div>
+  <% } else if (result === 'no') { %>
+    <div class="panel verify verify-no" id="resultado" role="status">
+      <div><h2><%= tr('No coincide con ningún documento firmado aquí', 'No match with any document signed here') %></h2>
+      <p><%= tr('El archivo fue modificado después de la firma, o no se firmó a través de ' + firm.name + '. Un solo carácter distinto cambia la huella. Pida a quien se lo envió el archivo original.', 'The file was changed after signing, or was not signed through ' + firm.name + '. A single different character changes the fingerprint. Ask the sender for the original file.') %></p></div></div>
+  <% } else if (result === 'bad') { %>
+    <p class="flash flash-error" id="resultado"><%= tr('Esa huella no es válida: debe tener 64 caracteres (números y letras de la a a la f).', 'That fingerprint is not valid: it must be 64 characters (digits and letters a to f).') %></p>
+  <% } else if (result === 'limit') { %>
+    <p class="flash flash-error" id="resultado"><%= tr('Demasiadas verificaciones. Intente de nuevo en una hora.', 'Too many checks. Try again in an hour.') %></p>
+  <% } %>
+  <form method="get" action="/verificar#resultado" class="form" data-verify data-working="<%= tr('Calculando la huella en su dispositivo…', 'Computing the fingerprint on your device…') %>">
+    <fieldset>
+      <legend><%= tr('Elija el archivo', 'Choose the file') %></legend>
+      <div class="field" data-verify-file hidden>
+        <label for="v-file"><%= tr('Archivo firmado (PDF, imagen, Word…)', 'Signed file (PDF, image, Word…)') %></label>
+        <input id="v-file" type="file">
+        <p class="safe-note">🔒 <%= tr('El archivo no sale de su dispositivo: aquí mismo se calcula su huella y solo la huella se envía.', 'The file never leaves your device: its fingerprint is computed right here and only the fingerprint is sent.') %></p>
+        <p class="hint" data-verify-status role="status"></p>
+      </div>
+      <div class="field">
+        <label for="huella"><%= tr('O pegue la huella SHA-256 del archivo', 'Or paste the file’s SHA-256 fingerprint') %></label>
+        <input id="huella" name="huella" maxlength="64" autocomplete="off" spellcheck="false" value="<%= huella %>">
+      </div>
+    </fieldset>
+    <div><button class="btn btn-large" type="submit"><%= tr('Verificar', 'Verify') %></button></div>
+  </form>
+  <h2><%= tr('Cómo funciona', 'How it works') %></h2>
+  <p><%= tr('Cuando alguien firma un documento en el portal, guardamos su huella digital (SHA-256): un código de 64 caracteres que solo corresponde a ese archivo exacto. Si el archivo cambia, aunque sea una coma, la huella es otra. Por eso cualquiera que tenga el archivo puede comprobar que es el que se firmó.', 'When someone signs a document in the portal, we store its digital fingerprint (SHA-256): a 64-character code that matches only that exact file. If the file changes, even by a comma, the fingerprint is different. That is why anyone holding the file can check that it is the one that was signed.') %></p>
+</section>
+<%- include('partials/bottom') %>

@@ -688,3 +688,21 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   document.querySelectorAll(`input[name="${parent}"]`).forEach((i) => i.addEventListener('change', sync));
   sync();
 });
+
+// Document verifier: the fingerprint is computed in the browser, so the file itself is never uploaded.
+(function () {
+  const form = document.querySelector('[data-verify]');
+  if (!form || !window.crypto || !crypto.subtle || !window.FileReader) return;
+  const wrap = form.querySelector('[data-verify-file]'), status = form.querySelector('[data-verify-status]'), out = form.querySelector('[name=huella]');
+  wrap.hidden = false;
+  wrap.querySelector('input').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    status.textContent = form.dataset.working;
+    try {
+      const hash = await crypto.subtle.digest('SHA-256', await f.arrayBuffer());
+      out.value = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      form.submit();
+    } catch (_) { status.textContent = ''; }
+  });
+})();

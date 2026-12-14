@@ -107,5 +107,16 @@
     </fieldset>
   </div>
   <% } %>
+  <div class="form" id="actividad">
+    <fieldset>
+      <legend><%= tr('Actividad de su cuenta', 'Your account activity') %></legend>
+      <p class="hint"><%= tr('Aquí ve cuándo y desde dónde se abrió su cuenta. Si algo no es suyo, cambie la contraseña y cierre las demás sesiones.', 'Here you see when and from where your account was opened. If something is not yours, change your password and sign out the other sessions.') %></p>
+      <% if (logins.length) { %><ul class="plain login-list"><% logins.forEach((l, i) => { %>
+        <li><span aria-hidden="true"><%= /iPhone|Android|iPad/.test(l.device || '') ? '📱' : '💻' %></span><span><strong><%= fmtDateTime(l.at) %></strong><% if (i === 0) { %> <span class="badge badge-new"><%= tr('este ingreso', 'this sign-in') %></span><% } %><br><small><%= l.device || tr('Dispositivo no identificado', 'Unidentified device') %><% if (l.ip) { %> · IP <%= l.ip %><% } %></small></span></li>
+      <% }) %></ul><% } else { %><p><%= tr('Los ingresos a su cuenta aparecerán aquí a partir de la próxima vez que entre.', 'Sign-ins to your account will appear here from the next time you sign in.') %></p><% } %>
+      <p><%= sessionCount > 1 ? tr('Su cuenta está abierta en ' + sessionCount + ' dispositivos o navegadores.', 'Your account is open on ' + sessionCount + ' devices or browsers.') : tr('Su cuenta solo está abierta en este dispositivo.', 'Your account is open on this device only.') %></p>
+      <% if (sessionCount > 1) { %><form method="post" action="/cuenta/sesiones"><%- csrfField %><button class="btn btn-ghost" type="submit">🔒 <%= tr('Cerrar sesión en los demás dispositivos', 'Sign out all other devices') %></button></form><% } %>
+    </fieldset>
+  </div>
 </section>
 <%- include('partials/bottom') %>

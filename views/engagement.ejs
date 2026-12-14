@@ -12,7 +12,7 @@
       <dt><%= tr('Caso', 'Case') %></dt><dd><%= c.ref %></dd>
       <dt><%= tr('Servicio', 'Service') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
       <dt><%= tr('Cliente', 'Client') %></dt><dd><%= c.client_name %> · <%= c.client_email %></dd>
-      <dt><%= tr('Firma', 'Firm') %></dt><dd><%= firm.name %> · <%= firm.lawyer.name %> · <%= firm.lawyer.bar %></dd>
+      <dt><%= tr('Firma', 'Firm') %></dt><dd><%= firm.name %> · <%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></dd>
       <dt><%= tr('Honorarios', 'Fees') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong></dd>
       <dt><%= tr('Aceptada el', 'Accepted on') %></dt><dd><%= fmtDateTime(c.quote_accepted_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
       <% if (c.quote_accepted_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= c.quote_accepted_ip %></dd><% } %>
