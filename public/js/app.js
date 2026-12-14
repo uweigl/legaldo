@@ -210,6 +210,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('submit', (e) => { if (!e.defaultPrevented) startNav(); });
   addEventListener('pageshow', () => document.querySelectorAll('.nav-prog').forEach((x) => x.remove()));
 
+  // Touch: buttons ripple from the exact point pressed, and phones that can, answer with a short tick
+  const buzz = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* not supported */ } };
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.btn, .tabbar a, .area-tile, .svc-card span, .slot span, .case-row, .task');
+    if (!b) return;
+    buzz(8);
+    if (!b.classList.contains('btn')) return;
+    const r = b.getBoundingClientRect(), w = document.createElement('span'), d = document.createElement('i');
+    w.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+    w.appendChild(d); b.appendChild(w); setTimeout(() => w.remove(), 650);
+  }, { passive: true });
+  if (document.querySelector('.flash-ok')) buzz([12, 60, 18]);
+  if (document.querySelector('.flash-error')) buzz([40, 50, 40]);
+  // The seal is pressed onto a signature record when it comes into view
+  document.querySelectorAll('[data-seal]').forEach((s) => setTimeout(() => { s.classList.add('is-pressed'); snd('stamp'); buzz(25); }, 500));
+
   // The office clock: Santo Domingo time, kept current for clients abroad
   const rdClock = document.querySelector('[data-rd-clock]');
   if (rdClock) {

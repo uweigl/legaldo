@@ -3,6 +3,7 @@
   <p class="no-print actions"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %></a>
     <button class="btn btn-ghost btn-small" type="button" data-print><%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
   <article class="record">
+    <img class="record-seal no-print" src="/img/sello.svg" alt="" width="150" height="150" data-seal>
     <p class="eyebrow"><%= firm.name %></p>
     <h1><%= tr('Constancia de firma electrónica', 'Electronic signature record') %></h1>
     <p><%= tr('Este documento deja constancia de que el firmante aceptó por medios electrónicos, desde su cuenta protegida con contraseña, el archivo identificado abajo.', 'This document records that the signer accepted the file identified below by electronic means, from their password-protected account.') %></p>

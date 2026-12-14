@@ -121,3 +121,7 @@ The portal uses behavioural design that tells the truth: a to-do panel with only
 - **Coast scene**: an animated strip above the footer (`views/partials/paisaje.ejs`) with the Cordillera, a colonial-city skyline, palms and the sea. It is a drawing, not a depiction of specific buildings.
 - **Fechas patrias**: `config/fechas.js` lists civic dates; on those days a greeting banner appears under the header (Santo Domingo time). Preview one locally with `PREVIEW_FECHA=02-27`.
 - **Santo Domingo clock** in the footer, for clients abroad. Larimar and amber are the accent colours.
+
+## Touch and security cues
+
+Paper grain, card-stock edges, carved form fields, press-down cards, key-like checkboxes, a ripple from the point pressed and a short vibration on phones that support it (`navigator.vibrate`; iPhones do not). Logged-in pages carry a "private area" plate; it mentions the encrypted connection only when the request really arrived over HTTPS. The signature record shows a pressed "firma electrónica registrada" seal on screen only (never printed), so it cannot be mistaken for a notarial seal.

@@ -1100,3 +1100,48 @@ main { animation: page-in 0.4s ease-out both; }
 .patria-day { background: linear-gradient(90deg, #002d62, #1d4a8a 50%, #ce1126); color: #fff; font-weight: 700; }
 .patria-day .wrap { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.5rem; } .patria-day p { margin: 0; } .patria-day img { flex: none; }
 @media (prefers-reduced-motion: reduce) { .paisaje * { animation: none !important; } }
+
+/* ---- Tactile and secure: paper grain, card stock with edges, carved fields, pressable things, locks and seals ---- */
+body { background-image: url(/img/grano.svg); }
+:root { --depth-1: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 2px 0 #e6dfd2, 0 3px 0 #d6ccb9, 0 4px 5px rgba(37, 36, 36, 0.08), 0 12px 20px -8px rgba(37, 36, 36, 0.2); --depth-2: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 3px 0 #e6dfd2, 0 5px 0 #d6ccb9, 0 8px 8px rgba(37, 36, 36, 0.08), 0 22px 36px -12px rgba(37, 36, 36, 0.32); }
+/* Things you can press go down under the finger */
+.case-row, .task, .area-tile, .client-card, .consult-card, .tile-filters a, .stats a, .svc-card span, .slot span, .service { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.case-row:active, .task:active, .area-tile:active, .client-card:active, .tile-filters a:active, .stats a:active, .svc-card input:active + span, .slot input:active + span { transform: translateY(3px) scale(0.995) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 1px 0 #d6ccb9, 0 2px 4px rgba(37, 36, 36, 0.12) !important; }
+/* Fields are carved into the page; the one in use lifts and lights up */
+input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea { background-color: #fbf9f5; box-shadow: 0 3px 5px rgba(37, 36, 36, 0.13) inset, 0 1px 0 rgba(37, 36, 36, 0.05) inset, 0 1px 0 #fff; transition: box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease; }
+input:not([type='checkbox']):not([type='radio']):not([type='file']):focus, select:focus, textarea:focus { background-color: #fff; box-shadow: 0 1px 2px rgba(37, 36, 36, 0.08) inset, 0 0 0 4px rgba(0, 45, 98, 0.14), 0 8px 16px -8px rgba(0, 45, 98, 0.4); }
+/* Checkboxes are little keys that click in and show a tick */
+input[type='checkbox'] { appearance: none; -webkit-appearance: none; width: 1.7rem; height: 1.7rem; flex: none; border: 2px solid #b9ae98; border-radius: 8px; background: linear-gradient(180deg, #fff, #efe9de); box-shadow: 0 3px 0 #c9bea7, 0 5px 7px rgba(37, 36, 36, 0.18); cursor: pointer; position: relative; top: -2px; transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease; vertical-align: middle; }
+input[type='checkbox']:active { transform: translateY(3px); box-shadow: 0 0 0 #c9bea7, 0 1px 2px rgba(37, 36, 36, 0.2); }
+input[type='checkbox']:checked { background: linear-gradient(180deg, #1d4a8a, #002d62); border-color: #002d62; box-shadow: 0 1px 0 #001a3d, 0 2px 3px rgba(37, 36, 36, 0.25), 0 2px 4px rgba(0, 0, 0, 0.4) inset; transform: translateY(2px); }
+input[type='checkbox']:checked::after { content: ""; position: absolute; left: 30%; top: 10%; width: 32%; height: 58%; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(42deg); animation: tick-in 0.2s ease-out; }
+@keyframes tick-in { from { opacity: 0; transform: rotate(42deg) scale(0.3); } }
+input[type='checkbox']:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.check input { width: 1.7rem; height: 1.7rem; margin-top: 0.15rem; }
+/* Ripple from the point of touch */
+.btn { position: relative; }
+.ripple { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.ripple i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); animation: ripple 0.6s ease-out forwards; }
+.btn-ghost .ripple i, .btn-light .ripple i { background: rgba(0, 45, 98, 0.22); }
+@keyframes ripple { to { transform: scale(26); opacity: 0; } }
+/* The upload tray is a recess; a file held over it raises the rim */
+.drop-zone { box-shadow: 0 4px 8px rgba(37, 36, 36, 0.12) inset, 0 1px 0 #fff; transition: box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+.drop-zone:hover, .drop.over .drop-zone { box-shadow: 0 1px 2px rgba(37, 36, 36, 0.06) inset, 0 10px 20px -8px rgba(150, 9, 28, 0.4); }
+/* Private areas say so on a steel plate with a padlock that clicks shut */
+.secure-strip { background: linear-gradient(180deg, #f4f6f9, #d9dee6 48%, #c6ccd6 52%, #e3e7ed); border-bottom: 1px solid #a9b1be; box-shadow: 0 1px 0 #fff inset, 0 4px 8px -4px rgba(37, 36, 36, 0.3); font-size: 0.92rem; color: #1b2a44; position: relative; z-index: 2; }
+.secure-strip .wrap { display: flex; align-items: center; gap: 0.7rem; padding-block: 0.4rem; } .secure-strip p { margin: 0; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); }
+.padlock { position: relative; flex: none; width: 18px; height: 14px; margin-top: 8px; border-radius: 3px; background: linear-gradient(180deg, #f3c96a, #c98f1a); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 3px rgba(0, 0, 0, 0.35); }
+.padlock::after { content: ""; position: absolute; left: 50%; top: 4px; width: 4px; height: 5px; margin-left: -2px; border-radius: 2px; background: #5c430d; }
+.padlock i { position: absolute; left: 3px; top: -9px; width: 12px; height: 12px; border: 3px solid #6b7686; border-bottom: 0; border-radius: 7px 7px 0 0; transform-origin: 100% 100%; animation: lock-shut 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s backwards; }
+@keyframes lock-shut { 0% { transform: translateY(-5px) rotateY(60deg); } 60% { transform: translateY(-5px); } 100% { transform: none; } }
+.safe-note { background: linear-gradient(180deg, #f4f6f9, #d9dee6 48%, #c9cfd9 52%, #e3e7ed); border: 1px solid #a9b1be; color: #1b2a44; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8); box-shadow: 0 1px 0 #fff inset, 0 3px 6px -2px rgba(37, 36, 36, 0.3); background-repeat: no-repeat; position: relative; padding-inline: 1.6rem; }
+.safe-note::before, .safe-note::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8a93a2 70%); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4); }
+.safe-note::before { left: 0.5rem; } .safe-note::after { right: 0.5rem; }
+/* The signature record is security paper with a pressed seal */
+.record { position: relative; background-color: #fffdf8; background-image: repeating-linear-gradient(45deg, rgba(0, 45, 98, 0.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(206, 17, 38, 0.03) 0 1px, transparent 1px 7px); border: 1px solid #c9bea7; outline: 4px double rgba(0, 45, 98, 0.35); outline-offset: -12px; padding: clamp(1.6rem, 4vw, 2.8rem); border-radius: 6px; box-shadow: var(--depth-2); }
+.record code { background: #f3ece0; padding: 0.15rem 0.4rem; border-radius: 4px; box-shadow: 0 1px 2px rgba(37, 36, 36, 0.2) inset; overflow-wrap: anywhere; }
+.record-seal { position: absolute; right: 1.4rem; top: 1.2rem; width: clamp(84px, 16vw, 150px); height: auto; opacity: 0; transform: scale(2.4) rotate(-24deg); }
+.record-seal.is-pressed { opacity: 1; transform: rotate(-9deg); transition: transform 0.28s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.12s linear; }
+.record h1 { padding-right: clamp(90px, 17vw, 160px); }
+@media print { .record { box-shadow: none; outline: none; background: #fff; } .record h1 { padding-right: 0; } body { background-image: none; } }
+@media (prefers-reduced-motion: reduce) { .padlock i, .ripple i, input[type='checkbox']:checked::after { animation: none !important; } .ripple { display: none; } .record-seal { transform: rotate(-9deg); } }

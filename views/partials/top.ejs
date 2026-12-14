@@ -50,6 +50,9 @@
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>
+<% if (user && /^\/(portal|admin)/.test(path)) { %>
+<div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><strong><%= tr('Área privada', 'Private area') %></strong> · <%= user.role === 'admin' ? tr('Solo la firma entra aquí', 'Only the firm can enter here') : tr('Solo usted y su abogado ven lo que hay aquí', 'Only you and your lawyer can see what is here') %><% if (secureConn) { %> · <%= tr('Conexión cifrada', 'Encrypted connection') %><% } %></p></div></div>
+<% } %>
 <main id="contenido">
 <% if (flash) { %>
   <div class="wrap"><div class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast flash-lia" role="status"><img src="/img/mascota-<%= flash.type === 'error' ? 'ups' : 'ok' %>.svg" alt="" width="72" height="72"><p><%= lang === 'en' ? flash.en : flash.es %></p></div></div>
