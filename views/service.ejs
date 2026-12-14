@@ -1,0 +1,124 @@
+<%- include('partials/top') %>
+<% const s = service; const name = L(s.name); const nDocs = s.docs.length; const lower = (x) => x.charAt(0).toLowerCase() + x.slice(1); %>
+<article>
+<section class="wrap narrow section page-head">
+  <p><a href="/servicios">← <%= tr('Servicios y precios', 'Services & pricing') %></a></p>
+  <p class="eyebrow"><a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
+  <h1><%= name %></h1>
+  <p class="lead"><%= L(s.summary) %></p>
+  <p class="actions">
+    <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar ahora', 'Start now') %> →</a>
+    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+  </p>
+</section>
+
+<section class="wrap narrow section-tight">
+  <div class="panel panel-accent">
+    <h2><%= tr('Honorarios y tiempo', 'Fee and timing') %></h2>
+    <p class="price"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+    <% if (s.price) { %>
+      <p><%= tr('Ese es el precio de los honorarios de la firma por este servicio. Los impuestos y tasas del Estado son aparte y se los indicamos antes de pagarlos.', 'That is the firm’s fee for this service. Government taxes and fees are separate, and we tell you what they are before they are paid.') %></p>
+    <% } else { %>
+      <p><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata. Los impuestos y tasas del Estado son aparte.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire. Government taxes and fees are separate.') %></p>
+    <% } %>
+    <p><strong><%= tr('Tiempo estimado', 'Estimated time') %>:</strong> <%= L(s.time) %>. <span class="hint"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.') %></span></p>
+    <p><strong><%= tr('Área', 'Practice area') %>:</strong> <a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
+  </div>
+</section>
+
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Qué necesitamos de usted', 'What we need from you') %></h2>
+  <% if (nDocs) { %>
+    <p><%= tr('Para empezar le pediremos lo siguiente. Puede subirlo desde su teléfono, con una foto o un PDF.', 'To get started we will ask you for the following. You can upload it from your phone, as a photo or a PDF.') %></p>
+    <ul>
+      <% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
+    </ul>
+    <p class="hint"><%= tr('Si su caso requiere algo más, se lo decimos al revisarlo.', 'If your case calls for anything else, we tell you when we review it.') %></p>
+  <% } else { %>
+    <p><%= tr('Los documentos dependen de su situación. Cuéntenos su caso y le indicamos exactamente qué hace falta al revisarlo.', 'The documents depend on your situation. Tell us about your case and we will let you know exactly what is needed when we review it.') %></p>
+  <% } %>
+</section>
+
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Cómo funciona con ' + firm.name, 'How it works with ' + firm.name) %></h2>
+  <ol>
+    <li><strong><%= tr('Cuéntenos su caso en línea.', 'Tell us about your case online.') %></strong> <%= tr('Llene un formulario corto y se crea su portal privado al instante.', 'Fill in a short form and your private portal is created instantly.') %></li>
+    <% if (s.price) { %>
+    <li><strong><%= tr('Confirme el precio.', 'Confirm the price.') %></strong> <%= tr('Los honorarios publicados en esta página son los que paga; los ve por escrito antes de contratar.', 'The fee published on this page is the fee you pay; you see it in writing before you hire.') %></li>
+    <% } else { %>
+    <li><strong><%= tr('Reciba el precio por escrito.', 'Get the fee in writing.') %></strong> <%= tr('Un abogado revisa su caso y le envía los honorarios a su portal. No hay compromiso hasta que usted acepte.', 'A lawyer reviews your case and sends the fee to your portal. There is no commitment until you accept.') %></li>
+    <% } %>
+    <li><strong><%= tr('Suba y firme sus documentos en el portal.', 'Upload and sign your documents in the portal.') %></strong> <%= tr('Le decimos exactamente qué hace falta y usted lo envía desde su teléfono o computadora.', 'We tell you exactly what is needed and you send it from your phone or computer.') %></li>
+    <li><strong><%= tr('Siga cada avance.', 'Follow every step.') %></strong> <%= tr('Vea el estado de su caso y escriba a su abogado cuando quiera.', 'See the status of your case and message your lawyer whenever you want.') %></li>
+  </ol>
+</section>
+
+<% if (guides.length || terms.length) { %>
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Para entender mejor este trámite', 'To understand this service better') %></h2>
+  <% if (guides.length) { %>
+  <div class="tpl-grid">
+    <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
+  </div>
+  <% } %>
+  <% if (terms.length) { %>
+  <h3><%= tr('Términos que verá en el proceso', 'Terms you will come across') %></h3>
+  <ul class="plain">
+    <% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %>
+  </ul>
+  <% } %>
+</section>
+<% } %>
+
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></h2>
+  <details>
+    <summary><%= tr('¿Cuánto cuesta ' + name + '?', 'How much does ' + name + ' cost?') %></summary>
+    <% if (s.price) { %>
+      <p><%= tr('Los honorarios de la firma son ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. Los impuestos y tasas del Estado se pagan aparte. Usted ve el precio por escrito antes de contratar.', 'The firm’s fee is ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. Government taxes and fees are paid separately. You see the price in writing before you hire.') %></p>
+    <% } else { %>
+      <p><%= tr('Depende de su caso, por eso no publicamos un precio fijo. Cuéntenos su situación y le enviamos los honorarios por escrito antes de que usted decida contratar. Los impuestos y tasas del Estado se pagan aparte.', 'It depends on your case, which is why we do not publish a fixed price. Tell us your situation and we send you the fee in writing before you decide to hire. Government taxes and fees are paid separately.') %></p>
+    <% } %>
+  </details>
+  <details>
+    <summary><%= tr('¿Puedo hacerlo si vivo fuera del país?', 'Can I do this if I live abroad?') %></summary>
+    <p><%= tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su portal. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your portal. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('¿Cómo entrego mis documentos?', 'How do I send my documents?') %></summary>
+    <p><%= nDocs
+      ? tr('Los sube a su portal privado, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private portal, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
+      : tr('Los sube a su portal privado, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private portal, as a photo or a PDF. When we review your case we tell you which documents are needed.') %></p>
+  </details>
+  <details>
+    <summary><%= tr('¿Cuánto tarda?', 'How long does it take?') %></summary>
+    <p><%= tr('Nuestra estimación para este servicio es: ' + lower(L(s.time)) + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su portal ve en qué etapa está.', 'Our estimate for this service is: ' + lower(L(s.time)) + '. The actual time depends on your case and on the public offices or courts involved; your portal shows which stage it is at.') %></p>
+  </details>
+</section>
+
+<section class="wrap narrow section-tight">
+  <div class="panel panel-accent">
+    <h2><%= tr('¿Empezamos?', 'Ready to start?') %></h2>
+    <p><%= tr('Cuéntenos su caso en línea. Si prefiere hablar primero con un abogado, agende una consulta.', 'Tell us about your case online. If you would rather talk to a lawyer first, book a consultation.') %></p>
+    <p class="actions">
+      <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start') %>: <%= name %> →</a>
+      <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+    </p>
+  </div>
+</section>
+</article>
+
+<% if (related.length) { %>
+<section class="wrap section-tight">
+  <h2><%= tr('Servicios relacionados', 'Related services') %></h2>
+  <div class="tpl-grid">
+    <% related.forEach((x) => { %><a class="tpl-card" href="/servicios/<%= x.id %>"><strong><%= L(x.name) %></strong><span><%= L(x.summary) %></span></a><% }) %>
+  </div>
+  <p><a href="/areas/<%= area.id %>"><%= tr('Ver todo en', 'See everything in') %> <%= L(area.name) %></a> · <a href="/servicios"><%= tr('Todos los servicios y precios', 'All services and prices') %></a></p>
+</section>
+<% } %>
+
+<section class="wrap narrow section-tight">
+  <p class="hint"><%= tr('Información general sobre el servicio; no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information about the service; it does not replace a lawyer’s advice for your case. Requirements and deadlines may change.') %></p>
+</section>
+<%- include('partials/bottom') %>

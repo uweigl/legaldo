@@ -1,0 +1,2 @@
+<%# schema.org JSON-LD: a data block, allowed by the strict CSP. Built in src/schema.js; empty on private and error pages. -%>
+<%- (locals.schemaScript || process.getBuiltinModule('module').createRequire(settings.views + '/')('../src/schema').script)(locals) %>

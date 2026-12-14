@@ -1,4 +1,75 @@
-// Placeholder: filled in by the SEO work.
+// One indexable landing page per service: /servicios/:id. Everything is generated from the catalog
+// (config/services.js) plus the guides and glossary entries that point at the service.
 const express = require('express');
+const services = require('../../config/services');
+const guides = require('../../config/guides');
+const glossary = require('../../config/glossary');
+
 const r = express.Router();
+
+// "What usually comes next" lives in src/personal.js; it is used only if that module exports it.
+const NEXT = require('../personal').NEXT || {};
+
+const RELATED_MAX = 6;
+
+// Other services worth showing: suggested next steps first, then neighbours from the same practice area
+// (the ones listed right after this one in the catalog, wrapping around, so links spread evenly).
+function related(s) {
+  const out = [];
+  const add = (x) => {
+    if (x && x.id !== s.id && x.id !== 'otro' && x.area && !out.includes(x) && out.length < RELATED_MAX) out.push(x);
+  };
+  (NEXT[s.id] || []).forEach((id) => add(services.byId[id]));
+  const same = services.list.filter((x) => x.area === s.area);
+  const at = same.indexOf(s);
+  for (let i = 1; i < same.length; i++) add(same[(at + i) % same.length]);
+  return out;
+}
+
+// Meta description: the service summary plus a short true sentence about how the firm works, 120-160 characters.
+function describe(s, lang) {
+  const sum = s.summary[lang].trim();
+  const tails = lang === 'en'
+    ? [
+        s.price ? 'Fee published up front; 100% online in the Dominican Republic.' : 'Fee quoted in writing before you hire; 100% online in the Dominican Republic.',
+        '100% online in the Dominican Republic.',
+        'Lawyers in the Dominican Republic.',
+        'Dominican Republic.',
+      ]
+    : [
+        s.price ? 'Honorarios publicados de antemano; 100% en línea en República Dominicana.' : 'Honorarios por escrito antes de contratar; 100% en línea en República Dominicana.',
+        '100% en línea en República Dominicana.',
+        'Abogados en República Dominicana.',
+        'República Dominicana.',
+      ];
+  let out = sum;
+  for (const t of tails) {
+    if (`${sum} ${t}`.length <= 160) {
+      out = `${sum} ${t}`;
+      break;
+    }
+  }
+  if (out.length > 160) out = out.slice(0, 160).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…';
+  return out;
+}
+
+r.get('/servicios/:id', (req, res, next) => {
+  const s = services.byId[req.params.id];
+  // Unknown ids and the catch-all "otro" fall through to the normal 404.
+  if (!s || s.id === 'otro' || !s.area) return next();
+  const { L, lang } = res.locals;
+  const name = L(s.name);
+  const place = lang === 'en' ? 'in the Dominican Republic' : 'en República Dominicana';
+  const named = /dominican/i.test(name);
+  res.render('service', {
+    title: named ? name : `${name} ${place}`,
+    description: describe(s, lang === 'en' ? 'en' : 'es'),
+    service: s,
+    area: services.areas.find((a) => a.id === s.area),
+    related: related(s),
+    guides: guides.filter((g) => g.service === s.id),
+    terms: glossary.filter((t) => t.service === s.id),
+  });
+});
+
 module.exports = r;

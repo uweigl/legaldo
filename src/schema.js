@@ -1,0 +1,199 @@
+// schema.org structured data (JSON-LD). Pure functions: they take the view's locals and return plain objects.
+// Honesty rules apply here as everywhere: nothing is stated that the page itself does not show, placeholders in
+// config/firm.js are never emitted, and there are no ratings, reviews or opening-hours claims.
+const firm = require('../config/firm');
+const services = require('../config/services');
+const ready = require('./ready');
+const { BASE_URL } = require('./notify');
+
+const PRIVATE = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
+// Sections that have a page of their own, so a crumb can link to them. /areas and /abogados have no index page.
+const SECTIONS = {
+  servicios: { es: 'Servicios y precios', en: 'Services & pricing' },
+  guias: { es: 'Guías legales', en: 'Legal guides' },
+  glosario: { es: 'Glosario legal', en: 'Legal glossary' },
+  herramientas: { es: 'Herramientas gratuitas', en: 'Free tools' },
+  plantillas: { es: 'Plantillas de documentos', en: 'Document templates' },
+  preguntas: { es: 'Preguntas frecuentes', en: 'Common questions' },
+};
+
+const FIRM_ID = `${BASE_URL}/#firma`;
+const SITE_ID = `${BASE_URL}/#sitio`;
+const COUNTRY = { '@type': 'Country', name: 'República Dominicana', identifier: 'DO' };
+
+// A bilingual {es, en} value or a plain string, as text in the page's language. Empty string when there is nothing.
+const text = (v, lang) => {
+  if (v == null) return '';
+  if (typeof v === 'string' || typeof v === 'number') return String(v).trim();
+  if (typeof v === 'object') return String(v[lang] || v.es || v.en || '').trim();
+  return '';
+};
+// Drops undefined, null, '' and empty arrays so no property is emitted without a value.
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)));
+const absolute = (path) => BASE_URL + (path === '/' ? '/' : String(path || '/').replace(/\/+$/, ''));
+
+function lawyer(has) {
+  const full = String((firm.lawyer && firm.lawyer.name) || '').trim();
+  if (!full) return undefined;
+  const m = /^(Lic(?:da|do)?\.|Dra?\.)\s+(.+)$/i.exec(full);
+  return clean({
+    '@type': 'Person',
+    name: m ? m[2] : full,
+    honorificPrefix: m ? m[1] : undefined,
+    worksFor: { '@id': FIRM_ID },
+    identifier: has.bar ? firm.lawyer.bar : undefined,
+  });
+}
+
+function legalService(lang, has, place) {
+  const areaServed = [COUNTRY];
+  const placeName = place && text(place.name || place.title, lang);
+  if (placeName) areaServed.push({ '@type': 'Place', name: placeName });
+  return clean({
+    '@type': 'LegalService',
+    '@id': FIRM_ID,
+    name: firm.name,
+    url: `${BASE_URL}/`,
+    slogan: text(firm.claim, lang),
+    logo: `${BASE_URL}/img/logo-mark.svg`,
+    image: `${BASE_URL}/img/logo-mark.svg`,
+    areaServed,
+    availableLanguage: ['es', 'en'],
+    // Only the country: the firm is digital and config/firm.js holds no verified street address.
+    address: { '@type': 'PostalAddress', addressCountry: 'DO' },
+    telephone: has.phone ? `+${String(firm.whatsapp).replace(/\D/g, '')}` : undefined,
+    email: has.email ? firm.email : undefined,
+    employee: lawyer(has),
+  });
+}
+
+const webSite = () => ({
+  '@type': 'WebSite',
+  '@id': SITE_ID,
+  url: `${BASE_URL}/`,
+  name: firm.name,
+  inLanguage: ['es', 'en'],
+  publisher: { '@id': FIRM_ID },
+});
+
+// Home > section (when it has its own page) > this page. Nothing on the home page itself.
+function breadcrumbs(path, lang, title) {
+  const parts = String(path || '/').split('/').filter(Boolean);
+  if (!parts.length) return null;
+  const items = [{ name: lang === 'en' ? 'Home' : 'Inicio', url: `${BASE_URL}/` }];
+  parts.forEach((seg, i) => {
+    const url = absolute('/' + parts.slice(0, i + 1).join('/'));
+    const last = i === parts.length - 1;
+    if (i === 0 && SECTIONS[seg] && !last) items.push({ name: text(SECTIONS[seg], lang), url });
+    else if (last) {
+      const name = text(title, lang) || (i === 0 && SECTIONS[seg] ? text(SECTIONS[seg], lang) : '');
+      if (name) items.push({ name, url });
+    }
+  });
+  if (items.length < 2) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${absolute(path)}#migas`,
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+function service(s, lang, url) {
+  if (!s || !s.id || !text(s.name, lang)) return null;
+  const area = services.areas.find((a) => a.id === s.area);
+  const dop = s.price && Number(s.price.dop);
+  const per = text(s.per, lang);
+  return clean({
+    '@type': 'Service',
+    '@id': `${url}#servicio`,
+    name: text(s.name, lang),
+    description: text(s.summary, lang),
+    serviceType: area ? text(area.name, lang) : undefined,
+    url,
+    provider: { '@id': FIRM_ID },
+    areaServed: COUNTRY,
+    // Only a published fee becomes an offer; "by quote" services carry none. Government fees are billed apart.
+    offers: dop > 0 ? clean({
+      '@type': 'Offer',
+      url,
+      price: dop,
+      priceCurrency: 'DOP',
+      priceSpecification: per ? { '@type': 'UnitPriceSpecification', price: dop, priceCurrency: 'DOP', unitText: per } : undefined,
+    }) : undefined,
+  });
+}
+
+// No dates and no personal author: the guides carry neither, so none is claimed.
+function article(g, lang, url) {
+  if (!g || !text(g.title, lang)) return null;
+  return clean({
+    '@type': 'Article',
+    '@id': `${url}#articulo`,
+    headline: text(g.title, lang).slice(0, 110),
+    description: text(g.summary, lang),
+    inLanguage: lang,
+    url,
+    mainEntityOfPage: url,
+    image: `${BASE_URL}/img/logo-mark.svg`,
+    articleSection: Array.isArray(g.sections) ? g.sections.map((sec) => text(Array.isArray(sec) ? sec[0] : sec && sec.title, lang)).filter(Boolean) : undefined,
+    author: { '@id': FIRM_ID },
+    publisher: { '@id': FIRM_ID },
+    isPartOf: { '@id': SITE_ID },
+  });
+}
+
+function faqPage(faqs, lang, url) {
+  if (!Array.isArray(faqs)) return null;
+  const mainEntity = faqs
+    .map((f) => ({ q: f && text(f.q, lang), a: f && text(f.a, lang) }))
+    .filter((f) => f.q && f.a)
+    .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }));
+  if (!mainEntity.length) return null;
+  return { '@type': 'FAQPage', '@id': `${url}#preguntas`, inLanguage: lang, mainEntity };
+}
+
+function termSet(terms, lang, url, title) {
+  if (!Array.isArray(terms)) return null;
+  const set = `${url}#glosario`;
+  const hasDefinedTerm = terms
+    .filter((t) => t && t.term && text(t.def, lang))
+    .map((t) => clean({
+      '@type': 'DefinedTerm',
+      // The Spanish term is the legal one; in English it is shown with its translation.
+      name: lang === 'en' && t.en ? t.en : t.term,
+      alternateName: lang === 'en' && t.en ? t.term : undefined,
+      description: text(t.def, lang),
+      url: `${url}#${encodeURIComponent(t.term)}`,
+      inDefinedTermSet: set,
+    }));
+  if (!hasDefinedTerm.length) return null;
+  return clean({ '@type': 'DefinedTermSet', '@id': set, name: text(title, lang) || text(SECTIONS.glosario, lang), inLanguage: lang, url, hasDefinedTerm });
+}
+
+// The whole graph for one page, or null when the page must carry no structured data (private areas, error pages).
+function graph(locals = {}) {
+  const path = String(locals.path || '/');
+  if (PRIVATE.test(path) || locals.code) return null;
+  const lang = locals.lang === 'en' ? 'en' : 'es';
+  const has = locals.has || ready();
+  const url = absolute(path);
+  const place = /^\/abogados\/[^/]+\/?$/.test(path) ? locals.place : null;
+  const nodes = [legalService(lang, has, place), webSite(), breadcrumbs(path, lang, locals.title)];
+  if (/^\/servicios\/[^/]+\/?$/.test(path)) nodes.push(service(locals.service, lang, url));
+  if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
+  if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
+  // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
+  if (path === '/' || /^\/preguntas\/?$/.test(path)) nodes.push(faqPage(locals.faqs, lang, url));
+  return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
+}
+
+// Safe inside <script>: no "<" survives, so "</script>" and "<!--" cannot end or confuse the block.
+const serialize = (obj) => JSON.stringify(obj).replace(/[<\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+
+function script(locals) {
+  let g = null;
+  try { g = graph(locals); } catch { g = null; }
+  return g ? `<script type="application/ld+json">${serialize(g)}</script>` : '';
+}
+
+module.exports = { graph, script, serialize, breadcrumbs, legalService, webSite, service, article, faqPage, termSet };

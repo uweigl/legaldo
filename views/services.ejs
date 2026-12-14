@@ -26,7 +26,7 @@
     <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
       <article class="service" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= L(s.name) %> · <%= L(s.time) %>. <%= s.docs.length ? tr('Le pediremos ' + s.docs.length + (s.docs.length === 1 ? ' documento' : ' documentos') + '; ábralo para ver la lista.', 'We will ask for ' + s.docs.length + (s.docs.length === 1 ? ' document' : ' documents') + '; open it to see the list.') : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.') %>">
         <div class="service-main">
-          <h3><%= L(s.name) %></h3>
+          <h3><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h3>
           <p><%= L(s.summary) %></p>
           <details>
             <summary><%= tr('Qué necesitamos de usted', 'What we need from you') %></summary>
