@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calm || !from) return;
     const r = from.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
     const x = seen ? r.left + r.width / 2 : innerWidth / 2, y = seen ? r.top + r.height / 2 : innerHeight * 0.3;
-    const colors = ['#ce1126', '#002d62', '#f2b400', '#11aa5e', '#2f6fc4'];
+    const colors = ['#ce1126', '#002d62', '#ffffff', '#5fc4d6', '#e6a23c'];
     for (let i = 0; i < n; i++) {
       const b = document.createElement('i'); b.className = 'bit'; b.setAttribute('aria-hidden', 'true');
       const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 180;
@@ -209,6 +209,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.addEventListener('submit', (e) => { if (!e.defaultPrevented) startNav(); });
   addEventListener('pageshow', () => document.querySelectorAll('.nav-prog').forEach((x) => x.remove()));
+
+  // The office clock: Santo Domingo time, kept current for clients abroad
+  const rdClock = document.querySelector('[data-rd-clock]');
+  if (rdClock) {
+    const f = new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' });
+    const tick = () => { rdClock.textContent = f.format(new Date()); };
+    tick(); setInterval(tick, 20000);
+  }
 
   // Founding fathers' quotes take turns; they hold still while read (hover, focus) and for reduced motion
   document.querySelectorAll('[data-quotes]').forEach((stage) => {

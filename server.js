@@ -57,6 +57,8 @@ app.use((req, res, next) => {
   Object.assign(res.locals, helpers(lang), {
     liaHelp: require('./src/help').forPath(req.path),
     quotes: require('./config/quotes'),
+    patria: require('./config/fechas').today(),
+    rdTime: new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
     quoteOfDay: require('./config/quotes')[Math.floor(Date.now() / 864e5) % require('./config/quotes').length],
     lang,
     firm,

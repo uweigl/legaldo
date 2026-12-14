@@ -1,4 +1,5 @@
 </main>
+<%- include('paisaje') %>
 <footer class="site-footer">
   <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
@@ -15,6 +16,7 @@
         <a href="mailto:<%= firm.email %>"><%= firm.email %></a>
       </p>
       <p><%= tr('Lunes a viernes, 9:00 a. m. a 5:00 p. m. (hora de Santo Domingo)', 'Monday to Friday, 9:00 am – 5:00 pm (Santo Domingo time)') %></p>
+      <p class="rd-clock">🕒 <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
     </div>
     <div>
       <h2><%= tr('La firma', 'The firm') %></h2>
@@ -35,7 +37,7 @@
   </div>
   <div class="wrap fineprint">
     <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.') %></p>
-    <p>© <%= year %> <%= firm.name %></p>
+    <p>© <%= year %> <%= firm.name %> · <%= tr('Hecho en República Dominicana', 'Made in the Dominican Republic') %> 🇩🇴</p>
   </div>
 </footer>
 <% if (locals.liaHelp) { %>

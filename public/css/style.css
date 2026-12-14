@@ -1075,3 +1075,28 @@ main { animation: page-in 0.4s ease-out both; }
 .patria-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transition: background-color 0.3s ease, transform 0.3s ease; } .patria-dots i.is-on { background: #fff; transform: scale(1.35); }
 .footer-quote { margin: 0 auto 2rem; padding-bottom: 1.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-size: 1.05rem; color: #fff; } .footer-quote em { color: #9db4d6; margin-left: 0.5rem; white-space: nowrap; }
 .site-footer { background: #00142e; }
+
+/* ---- More Dominican: a living coast above the footer, larimar and amber accents, fechas patrias ---- */
+:root { --larimar: #5fc4d6; --ambar: #e6a23c; }
+.paisaje { height: clamp(90px, 13vw, 170px); margin-top: 3rem; overflow: hidden; line-height: 0; }
+.paisaje svg { width: 100%; height: 100%; display: block; }
+.pj-wave1 { animation: pj-wave 7s linear infinite; } .pj-wave2 { animation: pj-wave 5s linear infinite reverse; }
+@keyframes pj-wave { to { transform: translateX(100px); } }
+.pj-fronds { transform-box: fill-box; transform-origin: 50% 100%; animation: pj-sway 4s ease-in-out infinite; }
+.pj-palm1 .pj-fronds { animation-duration: 5s; animation-delay: -1s; } .pj-palm2 .pj-fronds { animation-duration: 4.6s; animation-delay: -2s; }
+@keyframes pj-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.pj-cloud { animation: pj-drift 60s linear infinite; } .pj-cloud2 { animation-duration: 85s; animation-delay: -30s; }
+@keyframes pj-drift { from { transform: translateX(-300px); } to { transform: translateX(1300px); } }
+.pj-sun { transform-box: fill-box; transform-origin: center; animation: pj-sun 6s ease-in-out infinite; }
+@keyframes pj-sun { 50% { transform: scale(1.08); } }
+.pj-bird { animation: pj-fly 26s linear infinite; }
+@keyframes pj-fly { 0% { transform: translate(-40px, 70px); } 25% { transform: translate(300px, 44px); } 50% { transform: translate(620px, 60px); } 75% { transform: translate(940px, 34px); } 100% { transform: translate(1260px, 56px); } }
+.pj-flagcloth { transform-box: fill-box; transform-origin: 0 50%; animation: pj-flag 1.6s ease-in-out infinite; }
+@keyframes pj-flag { 50% { transform: skewY(-8deg) scaleX(0.92); } }
+.site-footer { margin-top: 0; }
+.rd-clock strong { color: #fff; font-variant-numeric: tabular-nums; }
+.hero::after { background: radial-gradient(circle at 32% 28%, #d9f3f7, var(--larimar) 60%, #2f8fa5); opacity: 0.4; }
+.stamp.is-won .stamp-icon, .stamps .is-won i { background-image: radial-gradient(circle at 30% 25%, #fff6dc, var(--ambar) 70%); }
+.patria-day { background: linear-gradient(90deg, #002d62, #1d4a8a 50%, #ce1126); color: #fff; font-weight: 700; }
+.patria-day .wrap { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.5rem; } .patria-day p { margin: 0; } .patria-day img { flex: none; }
+@media (prefers-reduced-motion: reduce) { .paisaje * { animation: none !important; } }

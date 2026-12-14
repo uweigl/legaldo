@@ -117,4 +117,7 @@ The portal uses behavioural design that tells the truth: a to-do panel with only
 
 - **Colours**: the palette is the flag's blue (`#002d62`), red (`#ce1126`) and white, with a tricolour ribbon across the top of every page. The art (Leo, icons, logo) uses the same colours; Leo is regenerated with `node scripts/mascot-art.js public/img`.
 - **Words of the Padres de la Patria**: `config/quotes.js` holds quotes from Duarte and Sánchez with their sources. The home page rotates through them and the footer shows one per day. They are quoted in Spanish; the English site adds our own translation beneath. Check wording against the *Ideario de Duarte* before adding or editing any, and do not add a quote without a source.
-- The site uses the flag's colours, not the flag or the coat of arms themselves.
+- The site uses the flag's colours and one tiny drawn flag on the fort in the coast scene; it does not use the coat of arms.
+- **Coast scene**: an animated strip above the footer (`views/partials/paisaje.ejs`) with the Cordillera, a colonial-city skyline, palms and the sea. It is a drawing, not a depiction of specific buildings.
+- **Fechas patrias**: `config/fechas.js` lists civic dates; on those days a greeting banner appears under the header (Santo Domingo time). Preview one locally with `PREVIEW_FECHA=02-27`.
+- **Santo Domingo clock** in the footer, for clients abroad. Larimar and amber are the accent colours.
