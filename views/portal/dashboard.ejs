@@ -14,6 +14,17 @@
 
   <% const todo = myCases.filter((c) => c.unread_client || (nexts[c.id] && !nexts[c.id].wait)).length; %>
   <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : (hr >= 21 || hr < 6) ? 'duerme' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Hay algo que le toca a usted. Abra el caso marcado con 👉 y le muestro qué hacer.', 'There is something for you to do. Open the case marked with 👉 and I will show you what to do.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
+  <% if (news.length) { %>
+  <section class="panel since" aria-label="<%= tr('Desde su última visita', 'Since your last visit') %>">
+    <h2>🔔 <%= tr('Desde su última visita', 'Since your last visit') %> <small><%= fmtDateTime(prevSeen) %></small></h2>
+    <ul class="since-list">
+      <% news.forEach((e) => { %>
+      <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= e.kind === 'message' ? tr('Nuevo mensaje de su abogado', 'New message from your lawyer') : eventLabel(e) %></strong>
+        <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= e.ref %> · <%= fmtDateTime(e.created_at) %></span></a></li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
   <% const todos = myCases.filter((c) => nexts[c.id] && !nexts[c.id].wait); const active = myCases.filter((c) => !['closed', 'completed'].includes(c.status)); %>
   <% if (myCases.length) { %>
   <section class="todo <%= todos.length ? '' : 'todo-clear' %>" aria-label="<%= tr('Lo que le toca a usted', 'What is yours to do') %>">
@@ -93,4 +104,15 @@
     </ul>
   <% } %>
 </section>
+<% if (suggestions.length) { %>
+<section class="wrap section also">
+  <h2>💡 <%= tr('También le puede servir', 'Also useful for you') %></h2>
+  <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.') %></p>
+  <div class="pu-grid">
+    <% suggestions.forEach((s) => { %>
+    <a class="pu-card" href="/empezar?servicio=<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><em><%= price(s.price) %></em><small>⏱ <%= L(s.time) %></small></a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
 <%- include('../partials/bottom') %>

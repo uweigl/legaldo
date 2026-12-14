@@ -1,0 +1,24 @@
+<% if (profile) { %>
+<section class="section wrap para-usted" id="para-usted">
+  <div class="pu-head">
+    <img src="/img/<%= profile.icon %>.svg" alt="" width="72" height="72">
+    <div>
+      <p class="eyebrow"><%= tr('Para usted', 'For you') %> · <%= L(profile.name) %></p>
+      <h2><%= L(profile.lead) %></h2>
+    </div>
+    <form method="post" action="/perfil"><%- csrfField %><input type="hidden" name="perfil" value=""><button class="btn btn-ghost btn-small" type="submit"><%= tr('Cambiar', 'Change') %></button></form>
+  </div>
+  <%- include('guide', { pose: 'idea', small: true, say: L(profile.leo) }) %>
+  <div class="pu-grid">
+    <% profile.featured.forEach((s) => { %>
+    <a class="pu-card" href="/empezar?servicio=<%= s.id %>">
+      <strong><%= L(s.name) %></strong>
+      <span><%= L(s.summary) %></span>
+      <em><%= price(s.price) %></em>
+      <small>⏱ <%= L(s.time) %></small>
+    </a>
+    <% }) %>
+  </div>
+  <p><a href="/servicios"><strong><%= tr('Ver todos los servicios y precios', 'See all services and prices') %> →</strong></a></p>
+</section>
+<% } %>

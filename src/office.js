@@ -1,11 +1,15 @@
 const firm = require('../config/firm');
 
-// Is the office open right now, in Dominican time? Used for the status line on the home, contact and help panels.
-// It reads the same hours the booking calendar uses; it does not know about one-off closed days.
+// The status line shown on the home page, the contact page and Leo's help panel.
+// The digital office is open around the clock (firm.alwaysOpen). If that is ever switched off,
+// the line falls back to the consultation calendar's hours.
 const DAYS = { es: ['el domingo', 'el lunes', 'el martes', 'el miércoles', 'el jueves', 'el viernes', 'el sábado'], en: ['on Sunday', 'on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Saturday'] };
-const hour = (h, lang) => (lang === 'en' ? `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'am' : 'pm'}` : `${((h + 11) % 12) + 1}:00 ${h < 12 ? 'a. m.' : 'p. m.'}`);
+const hour = (h, lang) => `${((h + 11) % 12) + 1}:00 ${lang === 'en' ? (h < 12 ? 'am' : 'pm') : h < 12 ? 'a. m.' : 'p. m.'}`;
 
 function status(now = new Date()) {
+  if (firm.alwaysOpen) {
+    return { open: true, always: true, es: 'Oficina digital abierta 24/7: envíe su caso a cualquier hora', en: 'Digital office open 24/7: send your case at any hour' };
+  }
   const h = firm.hours;
   const local = new Date(now.getTime() + firm.utcOffsetHours * 3600e3);
   const day = local.getUTCDay(), hr = local.getUTCHours();

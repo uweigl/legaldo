@@ -143,6 +143,12 @@ function addColumn(table, column, type) {
   if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
 }
 addColumn('cases', 'quote_accepted_ip', 'TEXT');
+// Personalisation: what the client told us about themselves, and when they were last here.
+addColumn('users', 'profile', 'TEXT');
+addColumn('users', 'currency', 'TEXT');
+addColumn('users', 'contact_pref', 'TEXT');
+addColumn('users', 'last_seen_at', 'TEXT');
+addColumn('users', 'prev_seen_at', 'TEXT');
 // Electronic signature of documents shared by the firm.
 addColumn('documents', 'sign_requested', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('documents', 'sha256', 'TEXT');

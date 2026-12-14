@@ -37,6 +37,14 @@ app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use((req, res, next) => {
   req.cookies = sec.parseCookies(req.headers.cookie);
   req.user = sec.loadUser(req);
+  // A visit starts after 30 quiet minutes; the previous visit's time is what "since your last visit" compares against.
+  if (req.user && (!req.user.last_seen_at || Date.now() - Date.parse(req.user.last_seen_at) > 30 * 60e3)) {
+    const nowIso = new Date().toISOString();
+    require('./src/db').run('UPDATE users SET prev_seen_at = last_seen_at, last_seen_at = ? WHERE id = ?', nowIso, req.user.id);
+    req.user.prev_seen_at = req.user.last_seen_at; req.user.last_seen_at = nowIso;
+  }
+  const personal = require('./src/personal');
+  req.profileKey = (req.user && req.user.profile) || (personal.PROFILES[req.cookies.perfil] ? req.cookies.perfil : null);
 
   let lang = req.cookies.lang;
   if (lang !== 'es' && lang !== 'en') lang = /^en/i.test(req.headers['accept-language'] || '') ? 'en' : 'es';
@@ -57,6 +65,8 @@ app.use((req, res, next) => {
   Object.assign(res.locals, helpers(lang), {
     liaHelp: require('./src/help').forPath(req.path),
     quotes: require('./config/quotes'),
+    profile: personal.profile(req.profileKey),
+    profiles: personal.PROFILES,
     office: require('./src/office').status(),
     secureConn: req.secure,
     patria: require('./config/fechas').today(),
@@ -74,6 +84,12 @@ app.use((req, res, next) => {
   });
   // Pages with personal data must never be cached by shared caches.
   res.set('Cache-Control', 'no-store');
+  const cur = (req.user && req.user.currency) || (res.locals.profile && res.locals.profile.currency) || 'dop';
+  res.locals.currency = cur;
+  if (cur === 'usd') {
+    const n = (v) => new Intl.NumberFormat('en-US').format(v);
+    res.locals.price = (p) => (p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : res.locals.tr('Por cotización', 'By quote'));
+  }
   next();
 });
 

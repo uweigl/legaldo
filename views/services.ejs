@@ -15,6 +15,7 @@
   <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
 </div>
 
+<%- include('partials/para-usted') %>
 <div id="svc-all">
 <div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase por un servicio o tóquelo y le digo cuánto tarda y qué le vamos a pedir.', 'Hover over or tap a service and I will tell you how long it takes and what we will ask for.') }) %></div>
 <% services.areas.forEach((a) => { %>

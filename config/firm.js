@@ -4,6 +4,8 @@ module.exports = {
   name: 'LegalDO',
   // The guide character shown across the site: Leo, an owl in round glasses.
   mascot: 'Leo',
+  // The firm's positioning line. It is a factual claim: keep it only while it is true and the firm can support it.
+  claim: { es: 'La primera oficina de abogados 100% digital de la República Dominicana', en: 'The first fully digital law office in the Dominican Republic' },
   casePrefix: 'LD',
   lawyer: {
     name: 'Lic. Alanna Estrella Sanchez',
@@ -19,7 +21,10 @@ module.exports = {
   timezone: 'America/Santo_Domingo',
   utcOffsetHours: -4,
 
-  // Consultation availability, in Dominican time.
+  // The digital office never closes: cases, documents, signatures, payments and messages are taken at any hour.
+  alwaysOpen: true,
+
+  // When consultation calls can be booked, in Dominican time. This is the lawyer's calendar, not the office's opening hours.
   hours: {
     weekdays: [1, 2, 3, 4, 5], // 0 = Sunday
     startHour: 9,

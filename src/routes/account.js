@@ -61,7 +61,12 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
   const name = clean(req.body.name, 120);
   if (name.length < 3) return accountView(req, res, 400, [{ es: 'Escriba su nombre completo.', en: 'Enter your full name.' }]);
   const lang = req.body.lang === 'en' ? 'en' : 'es';
-  run('UPDATE users SET name = ?, phone = ?, country = ?, lang = ? WHERE id = ?', name, clean(req.body.phone, 40), clean(req.body.country, 80), lang, req.user.id);
+  const personal = require('../personal');
+  const profile = personal.PROFILES[req.body.profile] ? req.body.profile : null;
+  const currency = ['dop', 'usd'].includes(req.body.currency) ? req.body.currency : null;
+  const contact = ['whatsapp', 'email', 'portal'].includes(req.body.contact_pref) ? req.body.contact_pref : null;
+  run('UPDATE users SET name = ?, phone = ?, country = ?, lang = ?, profile = ?, currency = ?, contact_pref = ? WHERE id = ?', name, clean(req.body.phone, 40), clean(req.body.country, 80), lang, profile, currency, contact, req.user.id);
+  if (profile) res.cookie('perfil', profile, sec.cookieOpts({ maxAge: 365 * 864e5 })); else res.clearCookie('perfil', sec.cookieOpts());
   res.cookie('lang', lang, sec.cookieOpts({ maxAge: 365 * 864e5 }));
   res.flash('ok', 'Datos actualizados.', 'Details updated.');
   res.redirect('/cuenta');

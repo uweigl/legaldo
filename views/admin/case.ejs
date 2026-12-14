@@ -139,6 +139,12 @@
       <section class="panel">
         <h2>👤 <%= c.client_name %></h2>
         <p class="hint"><%= c.client_country || '' %></p>
+        <ul class="client-prefs">
+          <% if (c.client_profile && profiles[c.client_profile]) { %><li>🧭 <%= L(profiles[c.client_profile].name) %></li><% } %>
+          <li>🗣 <%= c.client_lang === 'en' ? 'English' : 'Español' %></li>
+          <% if (c.client_contact_pref) { %><li>📣 <%= tr('Prefiere', 'Prefers') %>: <strong><%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en el portal', 'portal messages') }[c.client_contact_pref] %></strong></li><% } %>
+          <% if (c.client_currency) { %><li>💱 <%= c.client_currency === 'usd' ? 'US$' : 'RD$' %></li><% } %>
+        </ul>
         <p><a class="btn btn-ghost btn-block" href="mailto:<%= c.client_email %>">✉️ <%= c.client_email %></a></p>
         <% if (wa.length >= 10) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= c.client_phone %></a></p>
         <% } else if (c.client_phone) { %><p>📞 <%= c.client_phone %></p><% } %>

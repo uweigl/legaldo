@@ -33,6 +33,36 @@
           <option value="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
         </select>
       </div>
+      <% if (user.role !== 'admin') { %>
+      <h3><%= tr('Hágalo suyo', 'Make it yours') %></h3>
+      <p class="hint"><%= tr('Con esto el portal le muestra primero lo que le sirve y la firma sabe cómo prefiere que le contacten. Todo es opcional.', 'With this the portal shows what suits you first and the firm knows how you prefer to be contacted. All optional.') %></p>
+      <div class="field">
+        <label for="profile"><%= tr('¿Cuál le describe mejor?', 'Which describes you best?') %></label>
+        <select id="profile" name="profile">
+          <option value=""><%= tr('Prefiero no decir', 'I would rather not say') %></option>
+          <% Object.keys(profiles).forEach((k) => { %><option value="<%= k %>" <%= user.profile === k ? 'selected' : '' %>><%= L(profiles[k].name) %></option><% }) %>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="currency"><%= tr('Ver los precios primero en', 'Show prices first in') %></label>
+          <select id="currency" name="currency">
+            <option value=""><%= tr('Automático', 'Automatic') %></option>
+            <option value="dop" <%= user.currency === 'dop' ? 'selected' : '' %>><%= tr('Pesos dominicanos (RD$)', 'Dominican pesos (RD$)') %></option>
+            <option value="usd" <%= user.currency === 'usd' ? 'selected' : '' %>><%= tr('Dólares (US$)', 'US dollars (US$)') %></option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contact_pref"><%= tr('Prefiero que me contacten por', 'I prefer to be contacted by') %></label>
+          <select id="contact_pref" name="contact_pref">
+            <option value=""><%= tr('Sin preferencia', 'No preference') %></option>
+            <option value="whatsapp" <%= user.contact_pref === 'whatsapp' ? 'selected' : '' %>>WhatsApp</option>
+            <option value="email" <%= user.contact_pref === 'email' ? 'selected' : '' %>><%= tr('Correo electrónico', 'Email') %></option>
+            <option value="portal" <%= user.contact_pref === 'portal' ? 'selected' : '' %>><%= tr('Solo mensajes en el portal', 'Portal messages only') %></option>
+          </select>
+        </div>
+      </div>
+      <% } %>
       <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details') %></button></div>
     </fieldset>
   </form>

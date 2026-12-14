@@ -56,6 +56,15 @@ r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr(
 r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy'), doc: 'privacy' }));
 r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service'), doc: 'terms' }));
 
+// The visitor says who they are; the site then shows what fits them first. Clearing it is the same form with no value.
+r.post('/perfil', (req, res) => {
+  const key = require('../personal').PROFILES[req.body.perfil] ? req.body.perfil : '';
+  if (key) res.cookie('perfil', key, sec.cookieOpts({ maxAge: 365 * 864e5 }));
+  else res.clearCookie('perfil', sec.cookieOpts());
+  if (req.user) run('UPDATE users SET profile = ? WHERE id = ?', key || null, req.user.id);
+  res.redirect(key ? '/#para-usted' : '/#quien');
+});
+
 r.get('/lang/:code', (req, res) => {
   if (['es', 'en'].includes(req.params.code)) {
     res.cookie('lang', req.params.code, sec.cookieOpts({ maxAge: 365 * 864e5 }));

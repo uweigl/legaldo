@@ -38,7 +38,23 @@ r.get('/', (req, res) => {
     const n = c && nextStep(c, checklistFor(c));
     if (n) nexts[row.id] = n;
   }
-  res.render('portal/dashboard', { nexts, title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
+  // What the firm did on this client's cases since their previous visit.
+  let news = [];
+  if (req.user.prev_seen_at && myCases.length) {
+    news = all(
+      `SELECT e.kind, e.status, e.body, e.created_at, c.id AS case_id, c.ref, c.service_id FROM case_events e JOIN cases c ON c.id = e.case_id
+        WHERE c.user_id = ? AND e.created_at > ? ORDER BY e.created_at DESC LIMIT 4`,
+      req.user.id, req.user.prev_seen_at
+    ).concat(
+      all(
+        `SELECT 'message' AS kind, NULL AS status, NULL AS body, m.created_at, c.id AS case_id, c.ref, c.service_id FROM messages m JOIN cases c ON c.id = m.case_id
+          WHERE c.user_id = ? AND m.author_id != ? AND m.created_at > ? ORDER BY m.created_at DESC LIMIT 6`,
+        req.user.id, req.user.id, req.user.prev_seen_at
+      )
+    ).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
+  }
+  const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
+  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {

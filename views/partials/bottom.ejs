@@ -6,6 +6,7 @@
   <div class="wrap footer-grid">
     <div>
       <p class="brand"><img class="brand-mark" src="/img/logo-mark-light.svg" alt="" width="34" height="34"><% if (firm.name === 'LegalDO') { %><span class="brand-word">Legal<span>DO</span></span><% } else { %><%= firm.name %><% } %></p>
+      <p class="footer-claim"><%= L(firm.claim) %>.</p>
       <p><%= firm.lawyer.name %><br><%= firm.lawyer.bar %></p>
       <p><%= firm.address %></p>
     </div>
@@ -15,7 +16,7 @@
         <a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br>
         <a href="mailto:<%= firm.email %>"><%= firm.email %></a>
       </p>
-      <p><%= tr('Lunes a viernes, 9:00 a. m. a 5:00 p. m. (hora de Santo Domingo)', 'Monday to Friday, 9:00 am – 5:00 pm (Santo Domingo time)') %></p>
+      <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %></p>
       <p class="rd-clock">🕒 <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
     </div>
     <div>
@@ -41,8 +42,8 @@
   </div>
 </footer>
 <% if (locals.liaHelp) { %>
-<details class="lia no-print" data-lia>
-  <summary><%- include('lia-face') %><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
+<details class="lia no-print" data-lia aria-label="<%= tr('Ayuda de ' + firm.mascot, firm.mascot + ' help') %>">
+  <summary aria-label="<%= tr('Ayuda', 'Help') %>"><%- include('lia-face') %><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
   <div class="lia-panel">
     <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(liaHelp.title) %></strong></p>
     <ol><% liaHelp.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>

@@ -128,7 +128,16 @@ Paper grain, card-stock edges, carved form fields, press-down cards, key-like ch
 
 ## Context
 
-- **Office status** (`src/office.js`): "open now / opens tomorrow at 9" on the home page, contact page and Leo's help panel, from the same hours as the booking calendar. It does not know about one-off closed days.
+- **Office status** (`src/office.js`): "Oficina digital abierta 24/7" on the home page, contact page and Leo's help panel while `firm.alwaysOpen` is true.
 - **On the visitor's device only** (localStorage, never sent to the server): the last service they looked at (offered again on the home page for 14 days), a half-written case description (restored for 7 days, cleared on sending, with a button to clear it), and whether they dismissed the English offer.
 - Visitors whose clock differs from Santo Domingo see both times; a device set to English is offered the English site once.
 - On the services page Leo describes the service under the pointer (time and number of documents).
+
+## Positioning and personalisation
+
+- **The claim**: `config/firm.js` `claim` ("La primera oficina de abogados 100% digital de la República Dominicana") appears in the hero, the about page, the footer and the page description. It is a factual advertising claim; the firm must be able to support it.
+- **Who are you**: on the home page a visitor can say which of four profiles fits them (`src/personal.js`). The choice is kept in a cookie (and on the account once signed in) and puts matching services first, changes Leo's line and sets which currency is shown first. "Cambiar" clears it. Nothing is inferred without the visitor choosing.
+- **Account preferences**: profile, currency shown first, and preferred contact channel. The lawyer sees them on the case screen.
+- **Since your last visit**: the portal lists what the firm did on the client's cases since their previous visit (a visit starts after 30 quiet minutes).
+- **Also useful for you**: up to three services that usually follow the client's existing cases (`NEXT` in `src/personal.js`). Review that map: it is a suggestion list, not legal advice.
+- **Open 24/7**: `firm.alwaysOpen` makes every status line say the digital office is open around the clock. `firm.hours` is only the calendar for booking consultation calls.

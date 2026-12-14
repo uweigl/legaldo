@@ -68,7 +68,7 @@ function addEvent(caseId, kind, { status = null, body = null } = {}) {
 
 function loadCase(id) {
   const c = get(
-    `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country
+    `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country, u.profile AS client_profile, u.currency AS client_currency, u.contact_pref AS client_contact_pref, u.lang AS client_lang
        FROM cases c JOIN users u ON u.id = c.user_id WHERE c.id = ?`,
     id
   );
