@@ -42,7 +42,7 @@ r.get('/buscar/falta', (req, res) => {
   res.status(204).end();
 });
 
-r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, aiEnabled: ai.enabled() }));
+r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, groups: T.GROUPS, aiEnabled: ai.enabled() }));
 
 r.get('/herramientas/requisitos-constitucion', (req, res) =>
   render(res, 'requisitos-constitucion', 'tools/requirements', { formation: T.formation, pick: T.formation[req.query.tipo] ? req.query.tipo : null }));
@@ -67,10 +67,16 @@ r.get('/herramientas/estatutos-socios', check('estatutos-socios', T.bylawsCheck,
 r.get('/herramientas/formalidades-societarias', check('formalidades-societarias', T.formalitiesCheck, { es: 'Ocho hábitos que protegen la responsabilidad limitada.', en: 'Eight habits that protect limited liability.' }));
 r.get('/herramientas/registro-empleador', check('registro-empleador', T.employerCheck, { es: 'Marque lo que ya tiene resuelto.', en: 'Mark what you already have in place.' }));
 r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es: 'Responda pensando en los últimos doce meses.', en: 'Answer with the last twelve months in mind.' }));
-r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar }));
+r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
-r.get('/herramientas/prestaciones-laborales', (req, res) =>
-  render(res, 'prestaciones-laborales', 'tools/severance', { q: req.query, result: req.query.salario ? T.severance(req.query) : null, tried: Boolean(req.query.salario) }));
+r.get('/herramientas/prestaciones-laborales', (req, res) => {
+  const str = (v) => (typeof v === 'string' ? v.slice(0, 40) : '');
+  const q = { salario: str(req.query.salario), inicio: str(req.query.inicio), fin: str(req.query.fin), causa: str(req.query.causa) };
+  const tried = Boolean(q.salario || q.inicio || q.fin);
+  const errors = tried ? T.severanceErrors(q) : [];
+  const result = tried && !errors.length ? T.severance(q) : null;
+  render(res, 'prestaciones-laborales', 'tools/severance', { salary: require('../format').parseAmount(q.salario), q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, result, tried, errors });
+});
 
 // ---------- AI document review (optional) ----------
 const reviewPage = (res, status, data) => res.status(status).render('tools/ai-review', { title: tr(res)('Revisión de documento con IA', 'AI document review'), max: ai.MAX_CHARS, text: '', errors: [], result: null, ...data });
@@ -97,13 +103,13 @@ r.post('/herramientas/revisar-documento', sec.requireAuth, async (req, res) => {
 });
 
 // ---------- guides and contact ----------
-r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías legales', 'Legal guides'), guides, guide: null, services }));
+r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías legales', 'Legal guides'), description: tr(res)('Guías en lenguaje sencillo sobre los trámites legales más comunes en República Dominicana, escritas por áreas.', 'Plain-language guides to the most common legal procedures in the Dominican Republic, by area.'), guides, guide: null, services }));
 r.get('/guias/:id', (req, res) => {
   const guide = guides.find((x) => x.id === req.params.id);
   if (!guide) return res.status(404).render('error', { title: '404', code: 404 });
-  res.render('guides', { title: res.locals.L(guide.title), guides, guide, services });
+  res.render('guides', { title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services });
 });
-r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), terms: glossary, services }));
+r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), description: tr(res)('Términos legales dominicanos explicados en una línea, de la A a la Z.', 'Dominican legal terms explained in one line, A to Z.'), terms: glossary, services }));
 // Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.
 const photo = (name) => ['jpg', 'webp', 'png'].map((e) => `${name}.${e}`).find((f) => fs.existsSync(path.join(__dirname, '../../public/img', f)));
 const photos = () => ({ lawyer: photo('abogada') && `/img/${photo('abogada')}`, office: photo('oficina') && `/img/${photo('oficina')}` });

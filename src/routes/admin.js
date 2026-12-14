@@ -4,6 +4,8 @@ const sec = require('../security');
 const { get, all, run, now } = require('../db');
 const cases = require('../cases');
 const { STATUSES, parseAmount } = require('../format');
+const firm = require('../../config/firm');
+const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(amount);
 const { notify } = require('../notify');
 const { todayDR, dayStartUtc } = require('../slots');
 
@@ -100,8 +102,43 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
     cases.addEvent(c.id, 'note', { body: note });
     notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
   }
-  res.flash('ok', 'Caso actualizado.', 'Case updated.');
-  res.redirect(back(req));
+  // Say exactly what happened, so the lawyer knows whether the client was told.
+  if (status !== c.status) res.flash('ok', `Estado cambiado a «${STATUSES[status].es}». Se avisó al cliente por correo.`, `Status changed to “${STATUSES[status].en}”. The client was notified by email.`);
+  else if (note) res.flash('ok', 'Nota publicada en el historial del cliente. Se le avisó por correo.', 'Note posted to the client’s history. They were notified by email.');
+  else res.flash('error', 'No cambió nada: el estado es el mismo y no escribió una nota. No se avisó al cliente.', 'Nothing changed: the status is the same and there was no note. The client was not notified.');
+  res.redirect(back(req, '#estado'));
+});
+
+// Ask the client for a document or a piece of information in one step: the case moves to "waiting on client"
+// and the request is what the client's next-step card quotes.
+r.post('/casos/:id/pedir', anyCase, (req, res) => {
+  const c = req.case;
+  const service = services.byId[c.service_id];
+  const picked = [].concat(req.body.items || []).map(Number).filter((i) => service && service.docs[i]);
+  const lang = c.client_lang === 'en' ? 'en' : 'es';
+  const what = String(req.body.what || '').trim().slice(0, 1500);
+  const parts = picked.map((i) => service.docs[i][lang] || service.docs[i].es);
+  if (what) parts.push(what);
+  if (!parts.length) {
+    res.flash('error', 'Marque un documento o escriba qué necesita. No se envió nada al cliente.', 'Tick a document or write what you need. Nothing was sent to the client.');
+    return res.redirect(back(req, '#pedir'));
+  }
+  if (c.status === 'closed' || c.status === 'completed') {
+    res.flash('error', 'Este caso está terminado. Cambie el estado antes de pedir algo al cliente.', 'This case is finished. Change the status before asking the client for something.');
+    return res.redirect(back(req, '#pedir'));
+  }
+  const body = parts.join(' · ').slice(0, 2000);
+  if (c.status !== 'waiting_client') {
+    run(`UPDATE cases SET status = 'waiting_client', unread_client = unread_client + 1 WHERE id = ?`, c.id);
+    cases.addEvent(c.id, 'status', { status: 'waiting_client', body });
+    notify(c.client_email, 'case_status', { ref: c.ref, caseId: c.id });
+  } else {
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    cases.addEvent(c.id, 'note', { body });
+    notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
+  }
+  res.flash('ok', 'Solicitud enviada. El cliente la ve arriba en su portal y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it at the top of their portal and was notified by email. The case is now “Waiting on client”.');
+  res.redirect(back(req, '#documentos'));
 });
 
 r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
@@ -118,6 +155,11 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
     res.flash('error', 'Este caso ya fue pagado; los honorarios no se pueden cambiar.', 'This case is already paid; the fee cannot be changed.');
     return res.redirect(back(req, '#honorarios'));
   }
+  // Sending the very same fee again would only wipe the client's acceptance and email them for nothing.
+  if (c.quote_amount === amount && (c.quote_currency || 'DOP') === currency && (c.quote_note || '') === note) {
+    res.flash('error', 'Esos honorarios son los mismos que ya tiene el cliente. No se envió nada.', 'That fee is the same one the client already has. Nothing was sent.');
+    return res.redirect(back(req, '#honorarios'));
+  }
   // A new quote always needs fresh acceptance from the client.
   run(
     `UPDATE cases SET quote_amount = ?, quote_currency = ?, quote_note = ?, quote_accepted_at = NULL, quote_accepted_ip = NULL, payment_status = 'none',
@@ -130,7 +172,8 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   );
   cases.addEvent(c.id, 'quote');
   notify(c.client_email, 'quote_ready', { ref: c.ref, caseId: c.id });
-  res.flash('ok', 'Honorarios enviados al cliente.', 'Fee sent to the client.');
+  const shown = fmtMoney(amount, currency);
+  res.flash('ok', `Honorarios enviados al cliente: ${shown}. Se le avisó por correo${c.quote_accepted_at ? ' y debe aceptar de nuevo' : ''}.`, `Fee sent to the client: ${shown}. They were notified by email${c.quote_accepted_at ? ' and must accept again' : ''}.`);
   res.redirect(back(req, '#honorarios'));
 });
 
@@ -149,7 +192,7 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     cases.addEvent(c.id, 'paid');
     if (c.status === 'quoted') cases.addEvent(c.id, 'status', { status: 'in_progress' });
     notify(c.client_email, 'payment_confirmed', { ref: c.ref, caseId: c.id });
-    res.flash('ok', 'Pago confirmado.', 'Payment confirmed.');
+    res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo aquí mismo.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it right here.');
   }
   res.redirect(back(req, '#honorarios'));
 });
@@ -207,20 +250,39 @@ r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
   res.redirect(back(req, '#documentos'));
 });
 
+// Dominican calendar day of an instant, as YYYY-MM-DD.
+const dayDR = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10);
+
 r.get('/consultas', (req, res) => {
   const rows = all(
-    `SELECT k.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, c.ref AS case_ref
+    `SELECT k.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country, u.lang AS client_lang, u.contact_pref AS client_contact_pref, c.ref AS case_ref
        FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases c ON c.id = k.case_id
-      ORDER BY (k.status IN ('requested','confirmed')) DESC, k.starts_at DESC LIMIT 200`
+      ORDER BY k.starts_at LIMIT 400`
   );
-  const blocked = all('SELECT * FROM blocked_days WHERE date >= ? ORDER BY date', todayDR());
-  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, blocked, today: todayDR() });
+  const today = todayDR(), nowMs = Date.now();
+  const live = rows.filter((k) => k.status === 'requested' || k.status === 'confirmed');
+  rows.forEach((k) => { k.day = dayDR(k.starts_at); k.minutes = Math.round((Date.parse(k.starts_at) - nowMs) / 60e3); });
+  const groups = {
+    // Today's agenda, in order; then what is still to come; then calls whose time passed without being closed.
+    today: live.filter((k) => k.day === today),
+    upcoming: live.filter((k) => k.day > today),
+    overdue: live.filter((k) => k.day < today).reverse(),
+    past: rows.filter((k) => !live.includes(k)).reverse().slice(0, 100),
+  };
+  const blocked = all('SELECT * FROM blocked_days WHERE date >= ? ORDER BY date', today);
+  // After a rejected link the lawyer gets back what she typed, on the right card.
+  const retry = { id: Number(req.query.k) || 0, link: String(req.query.link || '').slice(0, 500) };
+  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, groups, blocked, today, retry, blockedToday: blocked.some((b) => b.date === today) });
 });
 
 // Days off: no consultation slots are offered on blocked dates.
 r.post('/consultas/bloqueos', (req, res) => {
   const date = String(req.body.date || '');
-  if (req.body.action === 'remove') run('DELETE FROM blocked_days WHERE date = ?', date);
+  if (req.body.action === 'remove') {
+    run('DELETE FROM blocked_days WHERE date = ?', date);
+    res.flash('ok', 'Día desbloqueado: vuelve a ofrecerse a los clientes.', 'Day unblocked: it is offered to clients again.');
+    return res.redirect('/admin/consultas#disponibilidad');
+  }
   else if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && date >= todayDR()) {
     run('INSERT OR REPLACE INTO blocked_days (date, note) VALUES (?,?)', date, String(req.body.note || '').trim().slice(0, 120));
     const n = get(`SELECT COUNT(*) AS n FROM consultations WHERE status IN ('requested','confirmed') AND starts_at >= ? AND starts_at < ?`, dayStartUtc(date, 0), dayStartUtc(date, 1)).n;
@@ -232,30 +294,60 @@ r.post('/consultas/bloqueos', (req, res) => {
     res.flash('error', 'Fecha no válida.', 'Invalid date.');
     return res.redirect('/admin/consultas#disponibilidad');
   }
-  res.flash('ok', 'Disponibilidad actualizada.', 'Availability updated.');
+  res.flash('ok', 'Día bloqueado: los clientes ya no pueden reservar esa fecha.', 'Day blocked: clients can no longer book that date.');
   res.redirect('/admin/consultas#disponibilidad');
 });
 
+// A meeting link the client can actually open: https, a real host, no spaces or credentials.
+function cleanLink(raw) {
+  let v = String(raw || '').trim().slice(0, 500);
+  if (!v) return { link: null };
+  // People paste "meet.google.com/abc-defg-hij" or "zoom.us/j/123" without the scheme.
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[\w-]+(\.[\w-]+)+(\/|$|\?)/.test(v)) v = 'https://' + v;
+  let u;
+  try { u = new URL(v); } catch { return { bad: true }; }
+  if (u.protocol !== 'https:' || !u.hostname.includes('.') || u.username || u.password || /\s/.test(v)) return { bad: true };
+  return { link: u.href };
+}
+
 r.post('/consultas/:id', (req, res) => {
-  const k = get('SELECT k.*, u.email AS client_email FROM consultations k JOIN users u ON u.id = k.user_id WHERE k.id = ?', Number(req.params.id));
+  const k = get('SELECT k.*, u.email AS client_email, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id WHERE k.id = ?', Number(req.params.id));
   if (!k) return res.status(404).render('error', { title: '404', code: 404 });
   const action = req.body.action;
-  if (action === 'confirm' && ['requested', 'confirmed'].includes(k.status)) {
-    const link = String(req.body.meeting_link || '').trim().slice(0, 500);
-    if (link && !/^https:\/\//i.test(link)) {
-      res.flash('error', 'El enlace debe empezar con https://', 'The link must start with https://');
-      return res.redirect('/admin/consultas');
+  const here = `/admin/consultas#k-${k.id}`;
+  const liveNow = ['requested', 'confirmed'].includes(k.status);
+  if (action === 'confirm' && liveNow) {
+    const { link, bad } = cleanLink(req.body.meeting_link);
+    if (bad) {
+      res.flash('error', 'Ese enlace no parece válido. Debe ser una dirección completa que empiece con https://, por ejemplo https://meet.google.com/abc-defg-hij. No se cambió nada ni se avisó al cliente.', 'That link does not look valid. It must be a full address starting with https://, for example https://meet.google.com/abc-defg-hij. Nothing was changed and the client was not notified.');
+      return res.redirect(`/admin/consultas?k=${k.id}&link=${encodeURIComponent(String(req.body.meeting_link || '').slice(0, 500))}#k-${k.id}`);
     }
-    run(`UPDATE consultations SET status = 'confirmed', meeting_link = ? WHERE id = ?`, link || null, k.id);
+    if (k.status === 'confirmed' && (k.meeting_link || null) === link) {
+      res.flash('error', 'El enlace es el mismo que ya tenía. No se cambió nada ni se avisó al cliente.', 'The link is the same as before. Nothing was changed and the client was not notified.');
+      return res.redirect(here);
+    }
+    run(`UPDATE consultations SET status = 'confirmed', meeting_link = ? WHERE id = ?`, link, k.id);
     notify(k.client_email, 'consult_confirmed');
-  } else if (action === 'cancel' && ['requested', 'confirmed'].includes(k.status)) {
+    if (k.status === 'confirmed') res.flash('ok', link ? 'Enlace actualizado. El cliente lo ve en su portal y se le avisó por correo.' : 'Enlace quitado. Se avisó al cliente por correo.', link ? 'Link updated. The client sees it in their portal and was notified by email.' : 'Link removed. The client was notified by email.');
+    else if (link || k.mode !== 'video') res.flash('ok', `Consulta con ${k.client_name} confirmada. Se le avisó por correo.`, `Consultation with ${k.client_name} confirmed. They were notified by email.`);
+    else res.flash('ok', `Consulta con ${k.client_name} confirmada y avisada por correo. Falta el enlace de la videollamada: agréguelo aquí cuando lo tenga.`, `Consultation with ${k.client_name} confirmed and notified by email. The video link is still missing: add it here when you have it.`);
+  } else if (action === 'cancel' && liveNow) {
     run(`UPDATE consultations SET status = 'cancelled' WHERE id = ?`, k.id);
     notify(k.client_email, 'consult_cancelled');
+    res.flash('ok', `Consulta con ${k.client_name} cancelada. Se le avisó por correo y el horario volvió a quedar libre.`, `Consultation with ${k.client_name} cancelled. They were notified by email and the time is free again.`);
   } else if (action === 'done' && k.status === 'confirmed') {
     run(`UPDATE consultations SET status = 'done' WHERE id = ?`, k.id);
-  }
-  res.flash('ok', 'Consulta actualizada.', 'Consultation updated.');
-  res.redirect('/admin/consultas');
+    res.flash('ok', 'Consulta marcada como realizada. No se envía correo al cliente.', 'Consultation marked as completed. No email is sent to the client.');
+  } else if (action === 'undone' && k.status === 'done') {
+    // Marked as completed by mistake: put it back, unless the slot was booked again meanwhile.
+    const clash = get(`SELECT id FROM consultations WHERE starts_at = ? AND status IN ('requested','confirmed') AND id <> ?`, k.starts_at, k.id);
+    if (clash) res.flash('error', 'Ese horario ya tiene otra consulta; no se puede reabrir.', 'That time already has another consultation; it cannot be reopened.');
+    else {
+      run(`UPDATE consultations SET status = 'confirmed' WHERE id = ?`, k.id);
+      res.flash('ok', 'Consulta reabierta como confirmada. No se envía correo al cliente.', 'Consultation reopened as confirmed. No email is sent to the client.');
+    }
+  } else res.flash('error', 'Esa consulta ya no admite ese cambio.', 'That consultation no longer allows that change.');
+  res.redirect(here);
 });
 
 r.get('/clientes', (req, res) => {

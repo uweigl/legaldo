@@ -1,35 +1,81 @@
 <%- include('../partials/top') %>
-<section class="wrap narrow section">
-  <p><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
   <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
   <h1><%= L(tool.name) %></h1>
-  <p class="lead"><%= L(tool.text) %></p>
+  <p class="lead"><%= tr('Estime preaviso, cesantía, vacaciones y salario de Navidad al terminar un contrato de trabajo. Sirve tanto si usted es el trabajador como el empleador.', 'Estimate notice, severance, vacation and Christmas salary when an employment contract ends. It works whether you are the worker or the employer.') %></p>
 
-  <% if (result) { const labels = { preaviso: tr('Preaviso', 'Notice pay'), cesantia: tr('Auxilio de cesantía', 'Severance'), vacaciones: tr('Vacaciones proporcionales', 'Pro-rated vacation'), navidad: tr('Salario de Navidad proporcional', 'Pro-rated Christmas salary') }; %>
-  <div class="panel panel-accent" id="resultado">
+  <%
+    const causes = [
+      ['desahucio', tr('El empleador terminó el contrato sin alegar una causa', 'The employer ended the contract without stating a cause'), tr('Se llama «desahucio».', 'Known as “desahucio”.')],
+      ['dimision', tr('El trabajador se fue por una falta del empleador', 'The worker left because of a fault by the employer'), tr('Se llama «dimisión justificada».', 'Known as “dimisión justificada”.')],
+      ['renuncia', tr('El trabajador renunció por decisión propia', 'The worker resigned by their own choice'), tr('Renuncia voluntaria.', 'Voluntary resignation.')],
+      ['despido', tr('El empleador lo despidió por una falta del trabajador', 'The employer dismissed the worker for a fault by the worker'), tr('Se llama «despido justificado».', 'Known as “despido justificado”.')],
+    ];
+    const causa = causes.some((c) => c[0] === q.causa) ? q.causa : 'desahucio';
+    const bad = (f) => errors.some((e) => e.field === f);
+  %>
+  <% if (result) {
+    const labels = { preaviso: tr('Preaviso', 'Notice pay'), cesantia: tr('Auxilio de cesantía', 'Severance'), vacaciones: tr('Vacaciones proporcionales', 'Pro-rated vacation'), navidad: tr('Salario de Navidad proporcional', 'Pro-rated Christmas salary') };
+    const plainText = {
+      preaviso: tr('Pago en lugar del aviso anticipado de la terminación.', 'Payment in place of advance notice of the termination.'),
+      cesantia: tr('Indemnización según el tiempo trabajado.', 'Compensation based on time worked.'),
+      vacaciones: tr('Vacaciones del último período que no se disfrutaron.', 'Vacation from the last period that was not taken.'),
+      navidad: tr('La parte del «doble sueldo» que corresponde al año de la salida.', 'The share of the “thirteenth salary” for the year of departure.'),
+    };
+    const noIndemnity = causa === 'renuncia' || causa === 'despido';
+    const fmtDate = (iso) => { const [y, m, d] = String(iso).split('-'); return `${d}/${m}/${y}`; };
+  %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
     <p class="eyebrow"><%= tr('Estimado', 'Estimate') %></p>
-    <h2><%= money(result.total, 'DOP') %></h2>
-    <p><%= tr('Tiempo trabajado', 'Time worked') %>: <%= result.years %> <%= tr('años y', 'years and') %> <%= result.rest %> <%= tr('meses', 'months') %> · <%= tr('Salario diario promedio', 'Average daily salary') %>: <%= money(result.daily, 'DOP') %></p>
-    <table class="calc"><tbody>
-      <% result.items.forEach((i) => { %><tr><th scope="row"><%= labels[i.key] %></th><td><%= i.days === null ? '' : i.days + ' ' + tr('días', 'days') %></td><td class="num"><%= money(i.amount, 'DOP') %></td></tr><% }) %>
-    </tbody></table>
-    <% if (result.fullVacation) { %><p class="hint"><%= tr('Si además no disfrutó las vacaciones del último año completo, sume', 'If the last full year’s vacation was also not taken, add') %> <%= result.fullVacation %> <%= tr('días de salario.', 'days of salary.') %></p><% } %>
-    <p class="hint"><%= tr('Cálculo simplificado según los artículos 76, 80, 177-180 y 219 del Código de Trabajo, con el salario mensual indicado. No incluye la participación en los beneficios, comisiones, horas extras ni salarios pendientes.', 'Simplified calculation under articles 76, 80, 177-180 and 219 of the Labor Code, using the monthly salary given. It excludes profit sharing, commissions, overtime and unpaid wages.') %></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('Consultar mi caso laboral', 'Ask about my employment case') %></a></p>
+    <h2 class="t8-total"><%= money(result.total, 'DOP') %></h2>
+    <p class="t8-sub"><%= tr('Es un cálculo aproximado, no una liquidación oficial.', 'This is an approximate figure, not an official settlement.') %></p>
+    <dl class="t8-facts">
+      <div><dt><%= tr('Salario mensual', 'Monthly salary') %></dt><dd><%= money(salary, 'DOP') %></dd></div>
+      <div><dt><%= tr('Ingreso y salida', 'Start and end') %></dt><dd><%= fmtDate(q.inicio) %> – <%= fmtDate(q.fin) %></dd></div>
+      <div><dt><%= tr('Tiempo trabajado', 'Time worked') %></dt><dd><%= result.years %> <%= tr('años y', 'years and') %> <%= result.rest %> <%= tr('meses', 'months') %></dd></div>
+      <div><dt><%= tr('Salario diario promedio', 'Average daily salary') %></dt><dd><%= money(result.daily, 'DOP') %></dd></div>
+      <div><dt><%= tr('Forma de terminación', 'How it ended') %></dt><dd><%= causes.find((c) => c[0] === causa)[1] %></dd></div>
+    </dl>
+    <h3 class="t8-h"><%= tr('Cómo se compone', 'How it adds up') %></h3>
+    <ul class="t8-lines">
+      <% result.items.forEach((i) => { %><li>
+        <span class="t8-line-name"><strong><%= labels[i.key] %></strong><small><%= plainText[i.key] %></small></span>
+        <span class="t8-line-days"><%= i.days === null ? '' : i.days + ' ' + tr('días', 'days') %></span>
+        <span class="t8-line-amount"><%= money(i.amount, 'DOP') %></span>
+      </li><% }) %>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total estimado', 'Estimated total') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.total, 'DOP') %></span></li>
+    </ul>
+    <% if (noIndemnity) { %><p class="t8-note"><%= tr('Con esta forma de terminación, la calculadora no incluye preaviso ni cesantía; por eso aparecen en cero. Si no está de acuerdo con la causa que le alegaron, un abogado puede revisarla.', 'With this type of ending, the calculator does not include notice pay or severance; that is why they show as zero. If you disagree with the cause given, a lawyer can review it.') %></p><% } %>
+    <% if (result.fullVacation) { %><p class="hint"><%= tr('Si además no disfrutó las vacaciones del último año completo, sume', 'If the last full year’s vacation was also not taken, add') %> <%= result.fullVacation %> <%= tr('días de salario', 'days of salary') %> (<%= money(Math.round(result.fullVacation * result.daily * 100) / 100, 'DOP') %>).</p><% } %>
+    <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out') %></summary>
+      <p class="hint"><%= tr('Cálculo simplificado según los artículos 76, 80, 177-180 y 219 del Código de Trabajo, con el salario mensual indicado. No incluye la participación en los beneficios, comisiones, horas extras ni salarios pendientes.', 'Simplified calculation under articles 76, 80, 177-180 and 219 of the Labor Code, using the monthly salary given. It excludes profit sharing, commissions, overtime and unpaid wages.') %></p>
+    </details>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= causa === 'despido' ? 'despido-revision' : 'prestaciones-reclamo' %>"><%= causa === 'despido' ? tr('Que un abogado revise mi despido', 'Have a lawyer review my dismissal') : tr('Reclamar mis prestaciones', 'Claim my severance') %></a>
+      <a class="btn btn-ghost" href="/empezar?servicio=cartas-laborales"><%= tr('Soy empleador: preparar la terminación', 'I am the employer: prepare the termination') %></a></p>
+    <%- include('_share', { shareNote: tr('El enlace incluye el salario y las fechas que escribió. Nosotros no los guardamos.', 'The link includes the salary and dates you entered. We do not store them.') }) %>
   </div>
-  <% } else if (tried) { %><p class="flash flash-error"><%= tr('Revise el salario y las fechas: la salida debe ser posterior al ingreso.', 'Check the salary and dates: the end date must be after the start date.') %></p><% } %>
-  <form method="get" action="/herramientas/prestaciones-laborales#resultado" class="form">
-    <div class="field"><label for="salario"><%= tr('Salario mensual promedio del último año (RD$)', 'Average monthly salary over the last year (RD$)') %></label><input id="salario" name="salario" inputmode="decimal" required value="<%= q.salario || '' %>"></div>
+  <% } %>
+
+  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('No pudimos calcular todavía. Revise lo siguiente:', 'We could not calculate yet. Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
+
+  <% if (result) { %><h2 class="t8-again no-print"><%= tr('Cambiar los datos', 'Change the figures') %></h2><% } %>
+  <form method="get" action="/herramientas/prestaciones-laborales#resultado" class="form no-print" data-t8-severance>
+    <div class="field"><label for="salario"><%= tr('Salario mensual promedio del último año (RD$)', 'Average monthly salary over the last year (RD$)') %></label>
+      <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 45,000', 'E.g.: 45,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
+      <p class="hint" id="salario-ayuda"><%= tr('El salario bruto de un mes, antes de descuentos. Puede escribirlo con comas o con «RD$». Si varía, use el promedio de los últimos 12 meses.', 'One month’s gross salary, before deductions. You may type it with commas or “RD$”. If it varies, use the average of the last 12 months.') %> <span data-t8-echo aria-live="polite"></span></p></div>
     <div class="field-row">
-      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %></label><input id="inicio" name="inicio" type="date" required value="<%= q.inicio || '' %>"></div>
-      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date') %></label><input id="fin" name="fin" type="date" required value="<%= q.fin || '' %>"></div>
+      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %></label><input id="inicio" name="inicio" type="date" required min="1950-01-01" max="2100-12-31" value="<%= q.inicio || '' %>" aria-describedby="inicio-ayuda" <%- bad('inicio') ? 'aria-invalid="true"' : '' %>>
+        <p class="hint" id="inicio-ayuda"><%= tr('El día en que empezó a trabajar.', 'The day the job started.') %></p></div>
+      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date') %></label><input id="fin" name="fin" type="date" required min="1950-01-01" max="2100-12-31" value="<%= q.fin || '' %>" aria-describedby="fin-ayuda" <%- bad('fin') ? 'aria-invalid="true"' : '' %>>
+        <p class="hint" id="fin-ayuda"><%= tr('El último día de trabajo. Si aún no ha salido, ponga la fecha prevista.', 'The last day of work. If it has not ended yet, enter the expected date.') %></p></div>
     </div>
-    <fieldset><legend><%= tr('¿Cómo terminó el contrato?', 'How did the contract end?') %></legend>
-      <% [['desahucio', tr('Desahucio: el empleador lo terminó sin alegar causa', 'Termination by the employer without cause (desahucio)')], ['dimision', tr('Dimisión justificada: el trabajador se fue por falta del empleador', 'Justified resignation due to employer’s fault (dimisión)')], ['renuncia', tr('Renuncia voluntaria del trabajador', 'Voluntary resignation')], ['despido', tr('Despido justificado por falta del trabajador', 'Justified dismissal for employee’s fault')]].forEach(([v, l], i) => { %>
-        <label class="check"><input type="radio" name="causa" value="<%= v %>" required <%= (q.causa || 'desahucio') === v ? 'checked' : '' %>> <span><%= l %></span></label>
+    <fieldset class="t8-causes"><legend><%= tr('¿Cómo terminó el contrato?', 'How did the contract end?') %></legend>
+      <% causes.forEach(([v, l, sub]) => { %>
+        <label class="check"><input type="radio" name="causa" value="<%= v %>" required <%= causa === v ? 'checked' : '' %>> <span><%= l %><small><%= sub %></small></span></label>
       <% }) %></fieldset>
     <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
   </form>
-  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'We do not store what you enter. This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
 </section>
 <%- include('../partials/bottom') %>

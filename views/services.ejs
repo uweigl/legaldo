@@ -1,50 +1,55 @@
 <%- include('partials/top') %>
-<section class="wrap section page-head">
+<%
+  const byArea = (id) => services.list.filter((s) => s.area === id);
+  const total = services.list.filter((s) => s.area).length;
+  const PEEK = 3; // services shown per area before "ver los N servicios"
+%>
+<section class="wrap section page-head cat-head">
   <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing') %></p>
   <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire') %></h1>
   <p class="lead"><%= tr('El precio que ve es el que paga por los honorarios: contrate sin esperar cotización. Los impuestos y tasas del Estado son aparte.', 'The price you see is the fee you pay: hire without waiting for a quote. Government taxes and fees are separate.') %></p>
 </section>
 
-<div class="wrap">
-  <p class="flash flash-warn tool-callout"><%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you') %></a>.</p>
-  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar servicio', 'Search services') %></span>
-    <input type="search" data-filter-input="#svc-all" placeholder="<%= tr('Busque un servicio: divorcio, marca, SRL, título…', 'Search a service: divorce, trademark, SRL, title…') %>"></label>
-  <nav class="area-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
-    <% services.areas.forEach((a) => { %><a class="area-tile" href="#<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56"><span><%= L(a.name) %></span></a><% }) %>
-  </nav>
+<div class="wrap cat-find">
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre ' + total + ' servicios', 'Search ' + total + ' services') %></span>
+    <input type="search" id="cat-q" data-filter-input="#svc-all" enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Busque: divorcio, marca, SRL, título…', 'Search: divorce, trademark, SRL, title…') %>"></label>
+  <p class="cat-try" data-cat-try hidden><span><%= tr('Pruebe con:', 'Try:') %></span>
+    <% [['divorcio', 'divorce'], ['marca', 'trademark'], ['SRL', 'SRL'], ['herencia', 'inheritance'], ['título', 'title'], ['residencia', 'residency']].forEach(([es, en]) => { %><button type="button" class="chip" data-cat-q="<%= tr(es, en) %>"><%= tr(es, en) %></button><% }) %>
+  </p>
   <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
+  <p class="saved-row cat-saved" data-saved-row data-cat-saved hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
+  <h2 class="cat-sub area-links"><%= tr('O elija un área', 'Or pick an area') %></h2>
+  <nav class="cat-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
+    <% services.areas.forEach((a) => { %><a class="cat-tile" href="#<%= a.id %>" data-cat-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><b><%= L(a.name) %></b><small><%= byArea(a.id).length %> <%= tr('servicios', 'services') %></small></span></a><% }) %>
+  </nav>
+  <p class="cat-tool tool-callout"><span aria-hidden="true">🧭</span> <%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you') %></a>.</p>
 </div>
 
 <%- include('partials/para-usted') %>
-<div id="svc-all">
-<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Elija un servicio y le digo cuánto tarda y qué le vamos a pedir.', 'Pick a service and I will tell you how long it takes and what we will ask for.') }) %></div>
-<% services.areas.forEach((a) => { %>
-<section class="wrap section-tight" id="<%= a.id %>" data-filter-group>
-  <h2 class="icon-head"><img src="/img/area-<%= a.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(a.name) %></h2>
-  <p class="area-blurb"><%= L(a.blurb) %></p>
-  <div class="service-list">
-    <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-      <article class="service" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= L(s.name) %> · <%= L(s.time) %>. <%= s.docs.length ? tr('Le pediremos ' + s.docs.length + (s.docs.length === 1 ? ' documento' : ' documentos') + '; ábralo para ver la lista.', 'We will ask for ' + s.docs.length + (s.docs.length === 1 ? ' document' : ' documents') + '; open it to see the list.') : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.') %>">
-        <div class="service-main">
-          <h3><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h3>
-          <p><%= L(s.summary) %></p>
-          <details>
-            <summary><%= tr('Qué necesitamos de usted', 'What we need from you') %></summary>
-            <% if (!s.docs.length) { %><p><%= tr('Se lo indicamos al revisar su caso.', 'We will tell you when we review your case.') %></p><% } %>
-            <ul>
-              <% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
-            </ul>
-          </details>
-        </div>
-        <div class="service-side">
-          <button type="button" class="save-btn" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><span aria-hidden="true">🔖</span> <b><%= tr('Guardar', 'Save') %></b></button>
-          <p class="price"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
-          <p class="time"><%= L(s.time) %></p>
-          <a class="btn" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %> →</a>
-        </div>
-      </article>
-    <% }) %>
+<div id="svc-all" class="cat" data-cat data-open-label="<%= tr('Ver menos', 'Show fewer') %>">
+<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase por un servicio y le digo cuánto tarda y qué le vamos a pedir.', 'Hover a service and I will tell you how long it takes and what we will ask for.') }) %></div>
+<% services.areas.forEach((a) => { const list = byArea(a.id); %>
+<section class="wrap cat-area" id="<%= a.id %>" data-filter-group data-cat-group aria-labelledby="h-<%= a.id %>">
+  <div class="cat-area-head">
+    <img src="/img/area-<%= a.id %>.svg" alt="" width="44" height="44" loading="lazy">
+    <div>
+      <h2 id="h-<%= a.id %>"><%= L(a.name) %> <small><%= list.length %></small></h2>
+      <p class="cat-blurb"><%= L(a.blurb) %> <a href="/areas/<%= a.id %>"><%= tr('Conozca esta área', 'About this area') %> →</a></p>
+    </div>
   </div>
+  <ul class="cat-list">
+    <% list.forEach((s) => { %>
+    <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= L(s.name) %> · <%= L(s.time) %>. <%= s.docs.length ? tr('Le pediremos ' + s.docs.length + (s.docs.length === 1 ? ' documento' : ' documentos') + '; la lista está en la página del servicio.', 'We will ask for ' + s.docs.length + (s.docs.length === 1 ? ' document' : ' documents') + '; the list is on the service page.') : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.') %>">
+      <a class="cat-main" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></a>
+      <p class="cat-meta"><b><%= price(s.price) %></b><% if (s.price && s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
+      <p class="cat-act">
+        <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><span aria-hidden="true">🔖</span><b class="sr-only"><%= tr('Guardar', 'Save') %></b><span class="sr-only">: <%= L(s.name) %></span></button>
+        <a class="btn btn-small" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %> →</a>
+      </p>
+    </li>
+    <% }) %>
+  </ul>
+  <% if (list.length > PEEK) { %><p class="cat-more"><button type="button" class="btn btn-ghost" data-cat-more aria-expanded="false" aria-controls="<%= a.id %>" data-closed="<%= tr('Ver los ' + list.length + ' servicios', 'See all ' + list.length + ' services') %>" data-opened="<%= tr('Ver menos', 'Show fewer') %>" hidden><%= tr('Ver los ' + list.length + ' servicios', 'See all ' + list.length + ' services') %></button></p><% } %>
 </section>
 <% }) %>
 </div>

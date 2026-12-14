@@ -4,18 +4,26 @@ const b = (es, en) => ({ es, en });
 
 // ---------- catalog ----------
 const catalog = [
-  { id: 'tipo-de-empresa', name: b('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), text: b('Cinco preguntas para elegir entre SRL, EIRL, SAS y otras.', 'Five questions to choose between SRL, EIRL, SAS and others.') },
-  { id: 'requisitos-constitucion', name: b('Requisitos para constituir su empresa', 'What you need to form your company'), text: b('Documentos, pasos e instituciones según el tipo de empresa.', 'Documents, steps and agencies by company type.') },
-  { id: 'nombre-empresa', name: b('Generador y verificador de nombres', 'Business name generator and checker'), text: b('Ideas de nombre y revisión de las reglas básicas antes de solicitarlo.', 'Name ideas and a check of the basic rules before you apply.') },
-  { id: 'clase-marca', name: b('Buscador de clase de marca', 'Trademark class finder'), text: b('Encuentre en cuál de las 45 clases debe registrar su marca.', 'Find which of the 45 classes your trademark belongs in.') },
-  { id: 'salud-empresa', name: b('Chequeo legal de su empresa', 'Business legal health check'), text: b('Doce preguntas para detectar pendientes de cumplimiento.', 'Twelve questions to spot compliance gaps.') },
-  { id: 'plan-patrimonial', name: b('Chequeo de planificación patrimonial', 'Estate plan check'), text: b('¿Su familia está protegida? Revise lo esencial.', 'Is your family protected? Review the essentials.') },
-  { id: 'prestaciones-laborales', name: b('Calculadora de prestaciones laborales', 'Severance calculator'), text: b('Estime preaviso, cesantía, vacaciones y salario de Navidad.', 'Estimate notice, severance, vacation and Christmas salary.') },
-  { id: 'estatutos-socios', name: b('Chequeo de estatutos y acuerdo de socios', 'Bylaws and partner agreement check'), text: b('¿Sus reglas internas cubren lo que suele causar conflictos?', 'Do your internal rules cover what usually causes disputes?') },
-  { id: 'formalidades-societarias', name: b('Chequeo de formalidades societarias', 'Corporate formalities check'), text: b('Lo que mantiene separada su empresa de su patrimonio personal.', 'What keeps your company separate from your personal assets.') },
-  { id: 'registro-empleador', name: b('Lista para contratar empleados', 'Employer registration checklist'), text: b('Registros y obligaciones antes y después de su primera contratación.', 'Registrations and duties before and after your first hire.') },
-  { id: 'salud-contable', name: b('Chequeo de orden contable y fiscal', 'Bookkeeping health check'), text: b('Ocho preguntas sobre sus registros, comprobantes y declaraciones.', 'Eight questions on your records, receipts and returns.') },
-  { id: 'calendario-cumplimiento', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
+  { id: 'tipo-de-empresa', group: 'empezar', name: b('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), text: b('Cinco preguntas para elegir entre SRL, EIRL, SAS y otras.', 'Five questions to choose between SRL, EIRL, SAS and others.') },
+  { id: 'requisitos-constitucion', group: 'empezar', name: b('Requisitos para constituir su empresa', 'What you need to form your company'), text: b('Documentos, pasos e instituciones según el tipo de empresa.', 'Documents, steps and agencies by company type.') },
+  { id: 'nombre-empresa', group: 'empezar', name: b('Generador y verificador de nombres', 'Business name generator and checker'), text: b('Ideas de nombre y revisión de las reglas básicas antes de solicitarlo.', 'Name ideas and a check of the basic rules before you apply.') },
+  { id: 'clase-marca', group: 'empezar', name: b('Buscador de clase de marca', 'Trademark class finder'), text: b('Encuentre en cuál de las 45 clases debe registrar su marca.', 'Find which of the 45 classes your trademark belongs in.') },
+  { id: 'salud-empresa', group: 'operar', name: b('Chequeo legal de su empresa', 'Business legal health check'), text: b('Doce preguntas para detectar pendientes de cumplimiento.', 'Twelve questions to spot compliance gaps.') },
+  { id: 'plan-patrimonial', group: 'familia', name: b('Chequeo de planificación patrimonial', 'Estate plan check'), text: b('¿Su familia está protegida? Revise lo esencial.', 'Is your family protected? Review the essentials.') },
+  { id: 'prestaciones-laborales', group: 'empleo', name: b('Calculadora de prestaciones laborales', 'Severance calculator'), text: b('Estime preaviso, cesantía, vacaciones y salario de Navidad.', 'Estimate notice, severance, vacation and Christmas salary.') },
+  { id: 'estatutos-socios', group: 'operar', name: b('Chequeo de estatutos y acuerdo de socios', 'Bylaws and partner agreement check'), text: b('¿Sus reglas internas cubren lo que suele causar conflictos?', 'Do your internal rules cover what usually causes disputes?') },
+  { id: 'formalidades-societarias', group: 'operar', name: b('Chequeo de formalidades societarias', 'Corporate formalities check'), text: b('Lo que mantiene separada su empresa de su patrimonio personal.', 'What keeps your company separate from your personal assets.') },
+  { id: 'registro-empleador', group: 'empleo', name: b('Lista para contratar empleados', 'Employer registration checklist'), text: b('Registros y obligaciones antes y después de su primera contratación.', 'Registrations and duties before and after your first hire.') },
+  { id: 'salud-contable', group: 'operar', name: b('Chequeo de orden contable y fiscal', 'Bookkeeping health check'), text: b('Ocho preguntas sobre sus registros, comprobantes y declaraciones.', 'Eight questions on your records, receipts and returns.') },
+  { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
+];
+
+// How the tools index groups the catalog (presentation only).
+const GROUPS = [
+  { id: 'empezar', title: b('Para empezar un negocio', 'Starting a business') },
+  { id: 'operar', title: b('Para un negocio en marcha', 'Running a business') },
+  { id: 'empleo', title: b('Empleo: trabajadores y empleadores', 'Employment: workers and employers') },
+  { id: 'familia', title: b('Familia y patrimonio', 'Family and estate') },
 ];
 
 // ---------- formation requirements ----------
@@ -158,7 +166,7 @@ const estateCheck = [
   q('testamento', '¿Tiene un testamento vigente?', 'Do you have a current will?', 'Otorgue un testamento para decidir sobre la parte de sus bienes de la que la ley le permite disponer.', 'Make a will to decide on the portion of your assets the law lets you dispose of.', 'testamento'),
   q('poder', '¿Alguien de confianza tiene un poder para actuar por usted si no puede hacerlo?', 'Does someone you trust hold a power of attorney in case you cannot act?', 'Otorgue un poder a una persona de confianza.', 'Grant a power of attorney to someone you trust.', 'poder'),
   q('salud', '¿Dejó por escrito sus decisiones médicas?', 'Have you put your medical wishes in writing?', 'Deje instrucciones médicas por escrito.', 'Put medical instructions in writing.', 'voluntad-anticipada'),
-  q('titulos', '¿Sus propiedades tienen título a su nombre y deslinde?', 'Are your properties titled in your name and surveyed (deslinde)?', 'Regularice sus títulos; sin ellos la herencia se complica.', 'Regularize your titles; without them inheritance becomes harder.', 'titulo'),
+  q('titulos', '¿Sus propiedades tienen título a su nombre y deslinde?', 'Are your properties titled in your name and surveyed (deslinde)?', 'Regularice sus títulos; sin ellos la herencia se complica.', 'Regularize your titles; without them inheritance becomes harder.', 'deslinde'),
   q('regimen', '¿Sabe cuál es su régimen matrimonial y está conforme con él?', 'Do you know your marital property regime and agree with it?', 'Revise su régimen matrimonial.', 'Review your marital property regime.', 'regimen-matrimonial'),
   q('herencias', '¿Están cerradas las sucesiones de familiares fallecidos de los que hereda?', 'Have the estates of deceased relatives you inherit from been settled?', 'Tramite la determinación de herederos y el impuesto sucesoral pendientes.', 'Complete the pending heirship determination and inheritance tax.', 'sucesion'),
   q('exterior', '¿Sus bienes en el extranjero y en el país están coordinados en un mismo plan?', 'Are your assets abroad and in the country coordinated in one plan?', 'Coordine un plan patrimonial que cubra ambos países.', 'Coordinate an estate plan covering both countries.', 'plan-patrimonial'),
@@ -183,7 +191,7 @@ const bylawsCheck = [
   q('competencia', '¿Los socios y gerentes tienen deberes de confidencialidad y no competencia por escrito?', 'Do partners and managers have written confidentiality and non-compete duties?', 'Incorpore confidencialidad y no competencia.', 'Add confidentiality and non-compete duties.', 'acuerdo-socios'),
 ];
 const formalitiesCheck = [
-  q('cuenta', '¿La empresa tiene cuenta bancaria propia y no se mezcla con sus gastos personales?', 'Does the company have its own bank account, unmixed with your personal spending?', 'Separe las cuentas; mezclar fondos debilita la responsabilidad limitada.', 'Separate the accounts; mixing funds weakens limited liability.', 'fiscal'),
+  q('cuenta', '¿La empresa tiene cuenta bancaria propia y no se mezcla con sus gastos personales?', 'Does the company have its own bank account, unmixed with your personal spending?', 'Separe las cuentas; mezclar fondos debilita la responsabilidad limitada.', 'Separate the accounts; mixing funds weakens limited liability.', 'contabilidad'),
   q('nombre', '¿Los contratos y facturas se firman a nombre de la empresa, con su RNC?', 'Are contracts and invoices signed in the company’s name, with its RNC?', 'Contrate siempre a nombre de la sociedad.', 'Always contract in the company’s name.', 'contrato'),
   q('asamblea', '¿Celebra la asamblea anual que aprueba las cuentas?', 'Do you hold the annual meeting that approves the accounts?', 'Celebre y registre la asamblea ordinaria anual.', 'Hold and file the annual ordinary meeting.', 'actas'),
   q('decisiones', '¿Las decisiones importantes (préstamos, ventas de activos, nuevos gerentes) constan en actas?', 'Are major decisions (loans, asset sales, new managers) recorded in minutes?', 'Documente las decisiones en actas.', 'Record decisions in minutes.', 'actas'),
@@ -196,19 +204,19 @@ const employerCheck = [
   q('rnc', '¿La empresa o el negocio tiene RNC activo?', 'Does the company or business have an active RNC?', 'Obtenga el RNC antes de contratar.', 'Get the RNC before hiring.', 'rnc'),
   q('tss', '¿Está inscrito como empleador en la Tesorería de la Seguridad Social (TSS)?', 'Are you registered as an employer with the Social Security Treasury (TSS)?', 'Inscríbase en la TSS y registre a cada trabajador desde su ingreso.', 'Register with TSS and enrol each worker from the start date.', 'empleador'),
   q('mt', '¿Está registrado en el Ministerio de Trabajo y presenta la planilla de personal fijo?', 'Are you registered with the Ministry of Labour and filing the permanent staff roster?', 'Regístrese en el Ministerio de Trabajo y presente sus planillas.', 'Register with the Ministry of Labour and file your rosters.', 'empleador'),
-  q('retenciones', '¿Declara y paga cada mes las retenciones de impuesto sobre la renta de sus empleados?', 'Do you file and pay employee income tax withholdings every month?', 'Presente la declaración mensual de retenciones de asalariados.', 'File the monthly employee withholding return.', 'fiscal'),
+  q('retenciones', '¿Declara y paga cada mes las retenciones de impuesto sobre la renta de sus empleados?', 'Do you file and pay employee income tax withholdings every month?', 'Presente la declaración mensual de retenciones de asalariados.', 'File the monthly employee withholding return.', 'contabilidad'),
   q('contratos', '¿Cada empleado tiene contrato escrito?', 'Does each employee have a written contract?', 'Firme contratos de trabajo escritos.', 'Sign written employment contracts.', 'laboral'),
   q('independientes', '¿Sus contratistas independientes realmente lo son (sin horario ni subordinación)?', 'Are your independent contractors truly independent (no schedule or subordination)?', 'Revise si sus contratistas deben ser empleados.', 'Review whether your contractors should be employees.', 'laboral'),
-  q('extranjeros', '¿Respeta la proporción de trabajadores dominicanos y los permisos de los extranjeros?', 'Do you respect the ratio of Dominican workers and foreigners’ work permits?', 'Revise la proporción de nacionales y los permisos de trabajo.', 'Review the nationals ratio and work permits.', 'laboral'),
+  q('extranjeros', '¿Respeta la proporción de trabajadores dominicanos y los permisos de los extranjeros?', 'Do you respect the ratio of Dominican workers and foreigners’ work permits?', 'Revise la proporción de nacionales y los permisos de trabajo.', 'Review the nationals ratio and work permits.', 'permiso-trabajo'),
   q('reglamento', '¿Tiene reglamento interno y políticas de personal?', 'Do you have internal rules and staff policies?', 'Adopte un reglamento interno y políticas.', 'Adopt internal rules and policies.', 'politicas-empresa'),
-  q('navidad', '¿Tiene presupuestados el salario de Navidad, las vacaciones y la participación en los beneficios?', 'Have you budgeted Christmas salary, vacation and profit sharing?', 'Planifique los pagos anuales obligatorios.', 'Plan for the mandatory yearly payments.', 'laboral'),
+  q('navidad', '¿Tiene presupuestados el salario de Navidad, las vacaciones y la participación en los beneficios?', 'Have you budgeted Christmas salary, vacation and profit sharing?', 'Planifique los pagos anuales obligatorios.', 'Plan for the mandatory yearly payments.', 'auditoria-laboral'),
 ];
 const booksCheck = [
   q('contador', '¿Un contador registra sus operaciones al menos una vez al mes?', 'Does an accountant record your transactions at least monthly?', 'Contrate un servicio de contabilidad mensual.', 'Engage a monthly bookkeeping service.', 'contabilidad'),
   q('ncf', '¿Todas sus ventas se facturan con comprobante fiscal?', 'Are all your sales invoiced with a tax receipt (NCF)?', 'Emita comprobantes fiscales en todas sus ventas.', 'Issue tax receipts for all sales.', 'ncf'),
-  q('gastos', '¿Pide comprobante fiscal válido por sus compras y gastos?', 'Do you ask for a valid tax receipt for purchases and expenses?', 'Exija comprobantes válidos; sin ellos el gasto no es deducible.', 'Require valid receipts; without them the expense is not deductible.', 'fiscal'),
+  q('gastos', '¿Pide comprobante fiscal válido por sus compras y gastos?', 'Do you ask for a valid tax receipt for purchases and expenses?', 'Exija comprobantes válidos; sin ellos el gasto no es deducible.', 'Require valid receipts; without them the expense is not deductible.', 'contabilidad'),
   q('itbis', '¿Presenta el ITBIS y los reportes de compras y ventas cada mes, aun sin operaciones?', 'Do you file ITBIS and the purchase and sales reports monthly, even with no activity?', 'Póngase al día con sus declaraciones mensuales.', 'Catch up on your monthly returns.', 'regularizacion'),
-  q('anual', '¿Presentó la declaración jurada anual de renta del último año?', 'Did you file last year’s annual income tax return?', 'Presente la declaración anual pendiente.', 'File the pending annual return.', 'fiscal'),
+  q('anual', '¿Presentó la declaración jurada anual de renta del último año?', 'Did you file last year’s annual income tax return?', 'Presente la declaración anual pendiente.', 'File the pending annual return.', 'contabilidad'),
   q('conciliacion', '¿Concilia sus cuentas bancarias con la contabilidad?', 'Do you reconcile bank accounts against the books?', 'Concilie sus cuentas cada mes.', 'Reconcile your accounts monthly.', 'contabilidad'),
   q('deudas', '¿Está libre de deudas, multas o acuerdos de pago atrasados con la DGII?', 'Are you free of debts, fines or overdue payment plans with DGII?', 'Regularice sus deudas con la DGII.', 'Regularize your DGII debts.', 'fiscal'),
   q('respaldo', '¿Conserva facturas y soportes de forma ordenada por el plazo legal?', 'Do you keep invoices and supporting documents in order for the legal period?', 'Organice y conserve sus soportes contables.', 'Organize and keep your accounting records.', 'contabilidad'),
@@ -219,16 +227,16 @@ const c = (whenEs, whenEn, es, en, who, service) => ({ when: b(whenEs, whenEn), 
 const calendar = [
   { title: b('Cada mes', 'Every month'), items: [
     c('Primeros días hábiles', 'First business days', 'Pago de las cotizaciones de seguridad social de sus empleados.', 'Payment of your employees’ social security contributions.', 'TSS', 'empleador'),
-    c('Día 10', '10th', 'Retenciones a asalariados (IR-3) y otras retenciones (IR-17).', 'Employee withholdings (IR-3) and other withholdings (IR-17).', 'DGII', 'fiscal'),
-    c('Día 15', '15th', 'Reportes de compras y ventas (formatos 606 y 607) y anticipos del impuesto sobre la renta.', 'Purchase and sales reports (formats 606 and 607) and income tax advance payments.', 'DGII', 'fiscal'),
-    c('Día 20', '20th', 'Declaración y pago del ITBIS (IT-1), aunque no haya tenido operaciones.', 'ITBIS return and payment (IT-1), even with no activity.', 'DGII', 'fiscal'),
+    c('Día 10', '10th', 'Retenciones a asalariados (IR-3) y otras retenciones (IR-17).', 'Employee withholdings (IR-3) and other withholdings (IR-17).', 'DGII', 'contabilidad'),
+    c('Día 15', '15th', 'Reportes de compras y ventas (formatos 606 y 607) y anticipos del impuesto sobre la renta.', 'Purchase and sales reports (formats 606 and 607) and income tax advance payments.', 'DGII', 'contabilidad'),
+    c('Día 20', '20th', 'Declaración y pago del ITBIS (IT-1), aunque no haya tenido operaciones.', 'ITBIS return and payment (IT-1), even with no activity.', 'DGII', 'contabilidad'),
   ] },
   { title: b('Cada año', 'Every year'), items: [
     c('Enero', 'January', 'Planilla de personal fijo ante el Ministerio de Trabajo.', 'Permanent staff roster filed with the Ministry of Labour.', 'MT', 'empleador'),
-    c('Hasta el 31 de marzo', 'By 31 March', 'Declaración jurada de renta de personas físicas (IR-1).', 'Individual income tax return (IR-1).', 'DGII', 'fiscal'),
+    c('Hasta el 31 de marzo', 'By 31 March', 'Declaración jurada de renta de personas físicas (IR-1).', 'Individual income tax return (IR-1).', 'DGII', 'impuestos-personales'),
     c('120 días tras el cierre fiscal', '120 days after fiscal year end', 'Declaración jurada de renta de sociedades (IR-2), impuesto a los activos y asamblea ordinaria anual que aprueba las cuentas.', 'Corporate income tax return (IR-2), asset tax and the annual ordinary meeting approving the accounts.', 'DGII', 'actas'),
-    c('90 a 120 días tras el cierre fiscal', '90 to 120 days after fiscal year end', 'Pago de la participación de los trabajadores en los beneficios, si hubo utilidades.', 'Payment of employee profit sharing, if there were profits.', 'MT', 'laboral'),
-    c('Hasta el 20 de diciembre', 'By 20 December', 'Pago del salario de Navidad.', 'Payment of the Christmas salary.', 'MT', 'laboral'),
+    c('90 a 120 días tras el cierre fiscal', '90 to 120 days after fiscal year end', 'Pago de la participación de los trabajadores en los beneficios, si hubo utilidades.', 'Payment of employee profit sharing, if there were profits.', 'MT', 'auditoria-laboral'),
+    c('Hasta el 20 de diciembre', 'By 20 December', 'Pago del salario de Navidad.', 'Payment of the Christmas salary.', 'MT', 'auditoria-laboral'),
     c('Con la declaración anual', 'With the annual return', 'Actualización de la declaración de beneficiario final.', 'Update of the beneficial owner declaration.', 'DGII', 'beneficiario-final'),
   ] },
   { title: b('Cada varios años', 'Every few years'), items: [
@@ -236,12 +244,43 @@ const calendar = [
     c('Cada 10 años', 'Every 10 years', 'Renovación de marcas y nombres comerciales en ONAPI.', 'Renewal of trademarks and trade names at ONAPI.', 'ONAPI', 'marca-gestion'),
   ] },
 ];
+const AGENCIES = {
+  TSS: b('Tesorería de la Seguridad Social', 'Social Security Treasury'),
+  DGII: b('Dirección General de Impuestos Internos (impuestos)', 'Tax administration (Dirección General de Impuestos Internos)'),
+  MT: b('Ministerio de Trabajo', 'Ministry of Labour'),
+  CCP: b('Cámara de Comercio y Producción (Registro Mercantil)', 'Chamber of Commerce (Mercantile Registry)'),
+  ONAPI: b('Oficina Nacional de la Propiedad Industrial (marcas y nombres)', 'National Industrial Property Office (trademarks and names)'),
+};
 const SECTORS = ['Restaurante', 'Cafetería', 'Colmado', 'Salón de belleza', 'Constructora', 'Inmobiliaria', 'Consultoría', 'Tecnología', 'Transporte', 'Turismo', 'Boutique', 'Repostería', 'Limpieza', 'Fotografía', 'Gimnasio', 'Farmacia', 'Ferretería', 'Eventos'];
 
 // ---------- severance (Código de Trabajo, arts. 76, 80, 177-180, 219) ----------
 const DAYS_PER_MONTH = 23.83;
+// People type dates as 10/01/2023 or 10-1-2023 (day first, as in the DR); the date picker sends 2023-01-10.
+function isoDate(v) {
+  const t = String(v || '').trim();
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t), y, mo, d;
+  if (m) [y, mo, d] = [m[1], m[2], m[3]];
+  else if ((m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(t))) [d, mo, y] = [m[1], m[2], m[3]];
+  else return '';
+  const iso = `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const dt = new Date(`${iso}T00:00:00Z`);
+  return !Number.isNaN(dt.getTime()) && dt.getUTCDate() === Number(d) && Number(y) > 1900 ? iso : '';
+}
+// Says which field is wrong and how to fix it, instead of one generic message.
+function severanceErrors({ salario, inicio, fin }) {
+  const errors = [];
+  const s = require('./format').parseAmount(salario);
+  if (!Number.isFinite(s) || s <= 0) errors.push({ field: 'salario', es: 'No pudimos leer el salario. Escriba solo el monto mensual, por ejemplo 45,000 o RD$45,000.00.', en: 'We could not read the salary. Enter just the monthly amount, for example 45,000 or RD$45,000.00.' });
+  else if (s > 1e8) errors.push({ field: 'salario', es: 'El salario es demasiado alto para esta calculadora. Revise que sea el monto de un mes.', en: 'The salary is too high for this calculator. Check that it is the amount for one month.' });
+  const a = isoDate(inicio), z = isoDate(fin);
+  if (!a) errors.push({ field: 'inicio', es: 'Indique la fecha de ingreso (día, mes y año), por ejemplo 10/01/2023.', en: 'Enter the start date (day, month and year), for example 10/01/2023.' });
+  if (!z) errors.push({ field: 'fin', es: 'Indique la fecha de salida (día, mes y año), por ejemplo 15/03/2026.', en: 'Enter the end date (day, month and year), for example 15/03/2026.' });
+  if (a && z && z <= a) errors.push({ field: 'fin', es: 'La fecha de salida debe ser posterior a la de ingreso. Revise que no estén invertidas.', en: 'The end date must be after the start date. Check they are not swapped.' });
+  return errors;
+}
 function severance({ salario, inicio, fin, causa }) {
   const s = require('./format').parseAmount(salario);
+  inicio = isoDate(inicio); fin = isoDate(fin);
   const a = new Date(`${inicio}T00:00:00Z`), z = new Date(`${fin}T00:00:00Z`);
   if (!Number.isFinite(s) || s <= 0 || s > 1e8 || Number.isNaN(a.getTime()) || Number.isNaN(z.getTime()) || z <= a) return null;
   let months = (z.getUTCFullYear() - a.getUTCFullYear()) * 12 + z.getUTCMonth() - a.getUTCMonth();
@@ -265,4 +304,4 @@ function severance({ salario, inicio, fin, causa }) {
   return { years, rest, daily: r(daily), items, total: r(items.reduce((t, i) => t + i.amount, 0)), fullVacation: years >= 1 ? (years >= 5 ? 18 : 14) : 0 };
 }
 
-module.exports = { catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+module.exports = { GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

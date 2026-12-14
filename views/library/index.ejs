@@ -6,14 +6,41 @@
   <% if (lang === 'en') { %><p class="hint">Documents are generated in Spanish, the language of Dominican courts, notaries and registries.</p><% } %>
 </section>
 
+<% if (myDocs.length) { %>
+<section class="wrap section-tight ux7-mine" aria-labelledby="ux7-mine-h">
+  <h2 id="ux7-mine-h"><%= tr('Sus documentos', 'Your documents') %></h2>
+  <ul class="case-list">
+    <% myDocs.forEach((d) => { %>
+      <li><a class="case-row doc-row" href="/documentos/<%= d.id %>"><span class="case-name"><%= d.title %></span><span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %></span></a></li>
+    <% }) %>
+  </ul>
+  <% if (myCount > myDocs.length && user.role !== 'admin') { %><p><a href="/portal#documentos"><%= tr('Ver los ' + myCount + ' documentos', 'See all ' + myCount + ' documents') %> →</a></p><% } %>
+</section>
+<% } %>
+<%# Answers kept on this device for a template that was started and not finished (filled in by the script) %>
+<section class="wrap section-tight ux7-resume" data-ux7-resume hidden
+  data-title="<%= tr('Continúe donde lo dejó', 'Pick up where you left off') %>"
+  data-note="<%= tr('Respuestas guardadas solo en este dispositivo.', 'Answers saved on this device only.') %>"
+  data-go="<%= tr('Continuar', 'Continue') %>" data-drop="<%= tr('Descartar', 'Discard') %>"></section>
+
 <% if (templates.length > 12) { %>
 <section class="wrap section-tight tpl-tools" data-tpl-filter>
-  <label class="sr-only" for="tpl-q"><%= tr('Buscar plantilla', 'Search templates') %></label>
-  <input id="tpl-q" type="search" placeholder="<%= tr('Buscar entre ' + templates.length + ' plantillas…', 'Search ' + templates.length + ' templates…') %>" autocomplete="off">
-  <nav class="filters" aria-label="<%= tr('Categorías', 'Categories') %>">
+  <form method="get" action="/plantillas" role="search" class="ux7-search">
+    <label for="tpl-q"><%= tr('¿Qué documento necesita?', 'Which document do you need?') %></label>
+    <div class="ux7-search-row">
+      <input id="tpl-q" name="q" type="search" value="<%= q %>" placeholder="<%= tr('Buscar entre ' + templates.length + ' plantillas…', 'Search ' + templates.length + ' templates…') %>" autocomplete="off" enterkeyhint="search" aria-describedby="ux7-count">
+      <button class="btn ux7-search-go" type="submit"><%= tr('Buscar', 'Search') %></button>
+    </div>
+  </form>
+  <p class="ux7-try" data-ux7-try><span><%= tr('Por ejemplo:', 'For example:') %></span>
+    <% [['alquiler', 'lease'], ['pagaré', 'promissory note'], ['poder', 'power of attorney'], ['contrato de trabajo', 'employment'], ['venta de vehículo', 'vehicle sale'], ['confidencialidad', 'NDA'], ['recibo', 'receipt']].forEach(([es, en]) => { %><a class="chip" href="/plantillas?q=<%= encodeURIComponent(tr(es, en)) %>" data-ux7-q="<%= tr(es, en) %>"><%= tr(es, en) %></a><% }) %>
+  </p>
+  <p class="filter-count" id="ux7-count" role="status" aria-live="polite" data-ux7-count
+    data-one="<%= tr('1 plantilla coincide', '1 template matches') %>" data-many="<%= tr('{n} plantillas coinciden', '{n} templates match') %>"><% if (q) { %><%= shown.size === 1 ? tr('1 plantilla coincide', '1 template matches') : tr(shown.size + ' plantillas coinciden', shown.size + ' templates match') %> · <a href="/plantillas"><%= tr('Ver todas', 'Show all') %></a><% } %></p>
+  <nav class="filters" aria-label="<%= tr('Categorías', 'Categories') %>"<%= q ? ' hidden' : '' %>>
     <% categories.forEach((c) => { const n = templates.filter((t) => t.category === c.id).length; if (!n) return; %><a href="#<%= c.id %>"><%= L(c.name) %> <span class="count"><%= n %></span></a><% }) %>
   </nav>
-  <p class="empty" data-tpl-none hidden><%= tr('Ninguna plantilla coincide. Un abogado puede redactar lo que necesita.', 'No template matches. A lawyer can draft what you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p>
+  <p class="empty" data-tpl-none<%= q && !shown.size ? '' : ' hidden' %>><%= tr('Ninguna plantilla coincide. Pruebe con otra palabra (por ejemplo «alquiler» en vez de «arriendo»), o pida que un abogado redacte lo que necesita.', 'No template matches. Try another word, or have a lawyer draft what you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p>
 </section>
 <% } %>
 
@@ -21,15 +48,17 @@
   <section class="wrap section-tight"><p class="panel empty-state"><%= tr('Estamos preparando la biblioteca de plantillas. Mientras tanto, un abogado puede redactar el documento que necesita.', 'We are preparing the template library. Meanwhile, a lawyer can draft the document you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p></section>
 <% } %>
 
-<% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
-<section class="wrap section-tight tpl-section" id="<%= c.id %>">
+<% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; const vis = items.filter((t) => shown.has(t.id)).length; %>
+<section class="wrap section-tight tpl-section" id="<%= c.id %>"<%= vis ? '' : ' hidden' %>>
   <h2 class="icon-head"><img src="/img/cat-<%= c.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(c.name) %></h2>
   <div class="tpl-grid">
     <% items.forEach((t) => { %>
-      <a class="tpl-card" href="/plantillas/<%= t.id %>">
+      <a class="tpl-card" href="/plantillas/<%= t.id %>"<%= shown.has(t.id) ? '' : ' hidden' %>>
         <strong><%= L(t.title) %></strong>
         <span><%= L(t.summary) %></span>
+        <% if (t.notary) { %><span class="ux7-tag"><%= tr('Suele requerir notario', 'Usually needs a notary') %></span><% } %>
         <% if (!t.published) { %><span class="badge badge-received"><%= tr('Borrador, no publicada', 'Draft, not published') %></span><% } %>
+        <span hidden> <%= t.keywords %></span>
       </a>
     <% }) %>
   </div>

@@ -5,12 +5,15 @@
 //   node scripts/perf-check.js                       # against http://localhost:3000
 //   node scripts/perf-check.js http://localhost:4409 /servicios /guias
 //   node scripts/perf-check.js --json                # machine-readable
+//   node scripts/perf-check.js --phone               # also emulate a mid-range phone on a slow 4G connection
+//                                                    # (1.6 Mbit/s down, 150 ms round trip, CPU slowed 4x)
 //
 // Needs a running server and the preinstalled Playwright Chromium. Nothing is written to disk.
 const { chromium } = require('playwright');
 
 const args = process.argv.slice(2);
 const asJson = args.includes('--json');
+const slow = args.includes('--phone');
 const rest = args.filter((a) => !a.startsWith('--'));
 const base = (rest.find((a) => /^https?:\/\//.test(a)) || process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const paths = rest.filter((a) => a.startsWith('/'));
@@ -18,7 +21,7 @@ const PAGES = paths.length ? paths : ['/', '/servicios', '/empezar', '/guias'];
 const PHONE = { width: 390, height: 844 };
 
 const TYPES = ['document', 'stylesheet', 'script', 'font', 'image', 'other'];
-const kindOf = (t) => (TYPES.includes(t) ? t : t === 'fetch' || t === 'xhr' ? 'other' : 'other');
+const kindOf = (t) => (TYPES.includes(t) ? t : 'other'); // fetch/XHR (the search index) count as "other"
 const kb = (n) => (n / 1024).toFixed(1).padStart(7) + ' kB';
 
 // Runs in the page before any of its own code: collects LCP, CLS and long tasks.
@@ -52,6 +55,10 @@ async function measure(browser, url) {
   await page.addInitScript(observe);
   const cdp = await context.newCDPSession(page);
   await cdp.send('Network.enable');
+  if (slow) {
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  }
 
   // Bytes on the wire come from the DevTools protocol: the Resource Timing sizes are less reliable for cached or redirected entries.
   const reqs = new Map();

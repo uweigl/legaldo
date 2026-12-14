@@ -22,13 +22,78 @@ function usable(req, id) {
 // ---------- public ----------
 const pub = express.Router();
 
+// Everyday words people search with that the formal titles do not contain.
+// Each row: a pattern tested against the Spanish title, and the extra words.
+const SYNONYMS = [
+  [/alquiler|subalquiler|inquilin/i, 'arrendamiento arrendar renta rentar inquilino casero casa apartamento lease rent rental tenant landlord'],
+  [/pagaré|préstamo|reconocimiento de deuda/i, 'pagare prestamo prestar deuda deber dinero credito promissory note loan debt iou'],
+  [/^poder|poder /i, 'apoderado representacion representar autorizacion power of attorney proxy'],
+  [/venta|compraventa/i, 'vender comprar compra traspaso sale purchase bill of sale'],
+  [/vehículo|vehiculo/i, 'carro auto automovil motor motocicleta jeepeta car vehicle'],
+  [/trabajo|emplead|laboral/i, 'empleo empleado trabajador contratar personal job employment employee hire'],
+  [/confidencialidad/i, 'nda secreto privacidad non-disclosure confidentiality'],
+  [/renuncia|despido|desahucio|terminación/i, 'terminar cancelar rescindir salir resignation termination dismissal'],
+  [/recibo|factura|cotización/i, 'comprobante cobro receipt invoice quote estimate'],
+  [/intimación|cobro|mora/i, 'cobrar deuda atraso requerimiento demand letter collection overdue'],
+  [/testamento|herenc/i, 'herencia heredero bienes will inheritance'],
+  [/autorización.*(viaje|menor)|menor/i, 'hijo hija niño permiso viajar child minor travel consent'],
+  [/servicios/i, 'freelance independiente contratista services contractor'],
+  [/socios|sociedad|accion/i, 'socio empresa compañia partner shareholder company'],
+  [/carta/i, 'letter comunicacion'],
+];
+const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// Hidden search words for a card: the title in the other language plus everyday synonyms.
+function keywords(t, lang) {
+  const extra = SYNONYMS.filter(([re]) => re.test(t.title.es)).map(([, w]) => w);
+  return [lang === 'en' ? t.title.es : t.title.en, ...extra].join(' ');
+}
+
 pub.get('/plantillas', (req, res) => {
-  const templates = tpl.listTemplates({ publishedOnly: !isAdmin(req) });
-  res.render('library/index', { title: res.locals.tr('Plantillas de documentos', 'Document templates'), templates, categories: tpl.categories });
+  const templates = tpl.listTemplates({ publishedOnly: !isAdmin(req) }).map((t) => ({ ...t, keywords: keywords(t, res.locals.lang) }));
+  const myDocs = req.user ? all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC LIMIT 3', req.user.id) : [];
+  const myCount = req.user ? get('SELECT COUNT(*) AS n FROM generated_docs WHERE user_id = ?', req.user.id).n : 0;
+  // The search also works without JavaScript (?q=), and a search can be shared or bookmarked.
+  const q = String(req.query.q || '').trim().slice(0, 80);
+  const words = fold(q).split(/\s+/).filter(Boolean);
+  const shown = words.length
+    ? templates.filter((t) => { const hay = fold(`${t.title.es} ${t.title.en} ${t.summary.es} ${t.summary.en} ${t.keywords}`); return words.every((w) => hay.includes(w)); })
+    : templates;
+  res.render('library/index', { title: res.locals.tr('Plantillas de documentos', 'Document templates'), templates, shown: new Set(shown.map((t) => t.id)), q, categories: tpl.categories, myDocs, myCount });
 });
 
+// Validation errors, each tied to its field so the form can show it in place.
+function validateFields(t, body) {
+  const values = {};
+  const errors = [];
+  for (const f of tpl.fieldsOf(t)) {
+    const r = tpl.validate({ sections: [{ fields: [f] }] }, body);
+    values[f.name] = r.values[f.name];
+    for (const e of r.errors) errors.push({ ...e, field: f.name });
+  }
+  return { values, errors };
+}
+
+// Up to three other templates of the same category whose titles share a word.
+function related(req, t) {
+  const stop = new Set(['contrato', 'acuerdo', 'carta', 'para', 'entre', 'con', 'del', 'por', 'los', 'las', 'una', 'the', 'and', 'for']);
+  const words = fold(t.title.es).split(/[^a-z]+/).filter((w) => w.length > 3 && !stop.has(w));
+  return tpl
+    .listTemplates({ publishedOnly: !isAdmin(req) })
+    .filter((o) => o.id !== t.id && o.category === t.category)
+    .map((o) => ({ o, n: words.filter((w) => fold(o.title.es).includes(w)).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 3)
+    .map((x) => x.o);
+}
+
 const formView = (req, res, status, t, values, errors, doc = null) =>
-  res.status(status).render('library/template', { title: res.locals.L(t.title), t, values, errors, doc });
+  res.status(status).render('library/template', {
+    title: res.locals.L(t.title), t, values, errors, doc,
+    sample: doc ? '' : tpl.renderHtml(t, tpl.sampleValues(t)),
+    related: doc ? [] : related(req, t),
+    today: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date()),
+  });
 
 pub.get('/plantillas/:id', (req, res) => {
   const t = usable(req, req.params.id);
@@ -39,7 +104,7 @@ pub.get('/plantillas/:id', (req, res) => {
 pub.post('/plantillas/:id', sec.requireAuth, (req, res) => {
   const t = usable(req, req.params.id);
   if (!t) return notFound(res);
-  const { values, errors } = tpl.validate(t, req.body);
+  const { values, errors } = validateFields(t, req.body);
   if (get('SELECT COUNT(*) AS n FROM generated_docs WHERE user_id = ?', req.user.id).n >= MAX_DOCS_PER_USER)
     errors.push({ es: 'Alcanzó el máximo de documentos guardados. Elimine alguno para continuar.', en: 'You reached the maximum number of saved documents. Delete one to continue.' });
   if (errors.length) return formView(req, res, 400, t, values, errors);
@@ -70,6 +135,9 @@ docs.use(sec.requireAuth);
 
 docs.get('/:id', ownDoc, (req, res) => res.render('library/document', { title: req.doc.title, d: req.doc, t: req.tpl }));
 
+// All of the user's documents, newest first.
+docs.get('/', (req, res) => res.redirect(isAdmin(req) ? '/plantillas' : '/portal#documentos'));
+
 docs.get('/:id/word', ownDoc, (req, res) => {
   const name = req.doc.title.replace(/[^\p{L}\p{N} ·_-]/gu, '').trim() || 'documento';
   res.attachment(`${name}.doc`).type('application/msword').send(tpl.wordFile(req.doc.title, req.doc.html));
@@ -83,7 +151,7 @@ docs.get('/:id/editar', ownDoc, (req, res) => {
 docs.post('/:id/editar', ownDoc, (req, res) => {
   const t = req.tpl;
   if (!t || !(t.published || isAdmin(req))) return notFound(res);
-  const { values, errors } = tpl.validate(t, req.body);
+  const { values, errors } = validateFields(t, req.body);
   if (errors.length) return formView(req, res, 400, t, values, errors, req.doc);
   run('UPDATE generated_docs SET title = ?, data = ?, html = ?, updated_at = ? WHERE id = ?', tpl.docTitle(t, values), JSON.stringify(values), tpl.renderHtml(t, values), now(), req.doc.id);
   res.flash('ok', 'Documento actualizado.', 'Document updated.');
@@ -134,12 +202,52 @@ admin.post('/plantillas', (req, res) => {
     tpl.saveState(id, { published: publish, body: t.edited ? t.body : null }, req.user.id);
     n++;
   }
-  res.flash('ok', `${n} ${publish ? 'plantillas publicadas' : 'plantillas retiradas'}.`, `${n} templates ${publish ? 'published' : 'unpublished'}.`);
+  if (!n) res.flash('warn', 'No marcó ninguna plantilla. Marque las casillas de las que quiere publicar o retirar.', 'No template was selected. Tick the ones you want to publish or unpublish.');
+  else if (n === 1) res.flash('ok', publish ? '1 plantilla publicada.' : '1 plantilla retirada.', publish ? '1 template published.' : '1 template unpublished.');
+  else res.flash('ok', `${n} ${publish ? 'plantillas publicadas' : 'plantillas retiradas'}.`, `${n} templates ${publish ? 'published' : 'unpublished'}.`);
   res.redirect('/admin/plantillas');
 });
 
-const editView = (req, res, status, t, body, errors) =>
-  res.status(status).render('admin/template', { title: t.title.es, t, body, errors, preview: tpl.renderHtml(t, tpl.sampleValues(t), body), fields: tpl.fieldsOf(t) });
+// Sample answers with the optional fields left empty, to read the text both ways.
+function sampleRequiredOnly(t) {
+  const v = tpl.sampleValues(t);
+  for (const f of tpl.fieldsOf(t)) if (!f.required) v[f.name] = '';
+  return v;
+}
+
+// Mistakes in an edited text that would reach a client's document as stray symbols.
+function syntaxErrors(body) {
+  const errors = [];
+  const opens = (body.match(/\{\{#if \w+\}\}/g) || []).length;
+  const closes = (body.match(/\{\{\/if\}\}/g) || []).length;
+  if (opens !== closes)
+    errors.push({ es: `Hay ${opens} «{{#if …}}» y ${closes} «{{/if}}»: cada pasaje condicional debe abrirse y cerrarse.`, en: `There are ${opens} "{{#if …}}" and ${closes} "{{/if}}": every conditional passage must be opened and closed.` });
+  const left = body.replace(/\{\{#if \w+\}\}|\{\{\/if\}\}|\{\{\w+(\|upper)?\}\}/g, '');
+  const stray = left.match(/\{\{[^}]{0,30}\}?\}?|\}\}/);
+  if (stray) errors.push({ es: `Hay llaves mal escritas cerca de «${stray[0]}». Un campo se escribe así: {{campo}}.`, en: `There are malformed braces near "${stray[0]}". A field is written like this: {{field}}.` });
+  return errors;
+}
+
+// Required answers the text never prints: the client would be asked for nothing.
+function unusedFields(t, body) {
+  const used = new Set([...body.matchAll(/\{\{(?:#if )?(\w+)(?:\|upper)?\}\}/g)].map((m) => m[1]));
+  const implied = new Set(tpl.fieldsOf(t).filter((f) => f.type === 'money').map((f) => f.currencyField || 'moneda'));
+  const signed = new Set((t.signatures || []).map(([f]) => f));
+  return tpl.fieldsOf(t).filter((f) => f.required && !used.has(f.name) && !implied.has(f.name) && !signed.has(f.name));
+}
+
+const editView = (req, res, status, t, body, errors, unsaved = false) => {
+  const hasOptional = tpl.fieldsOf(t).some((f) => !f.required);
+  let preview = '', previewBare = '';
+  try {
+    preview = tpl.renderHtml(t, tpl.sampleValues(t), body);
+    if (hasOptional) previewBare = tpl.renderHtml(t, sampleRequiredOnly(t), body);
+  } catch (_) { /* a broken text still opens in the editor */ }
+  res.status(status).render('admin/template', {
+    title: t.title.es, t, body, errors, preview, previewBare, fields: tpl.fieldsOf(t), unsaved,
+    unused: unusedFields(t, body), uses: get('SELECT COUNT(*) AS n FROM generated_docs WHERE template_id = ?', t.id).n,
+  });
+};
 
 admin.get('/plantillas/:id', (req, res) => {
   const t = tpl.getTemplate(req.params.id);
@@ -161,7 +269,10 @@ admin.post('/plantillas/:id', (req, res) => {
   const errors = [];
   if (body.length < 50) errors.push({ es: 'El texto está vacío o es demasiado corto.', en: 'The text is empty or too short.' });
   if (unknown.length) errors.push({ es: `Campos que no existen en esta plantilla: ${unknown.join(', ')}.`, en: `Fields that do not exist in this template: ${unknown.join(', ')}.` });
-  if (errors.length) return editView(req, res, 400, t, body, errors);
+  errors.push(...syntaxErrors(body));
+  if (errors.length) return editView(req, res, 400, t, body, errors, true);
+  // Preview only: nothing is saved and clients keep seeing the current text.
+  if (req.body.action === 'preview') return editView(req, res, 200, t, body, [], body !== t.body.trim());
   const published = req.body.action === 'publish' ? true : req.body.action === 'unpublish' ? false : t.published;
   tpl.saveState(t.id, { published, body: body === original.trim() ? null : body }, req.user.id);
   res.flash('ok', published ? 'Guardada. La plantilla está publicada.' : 'Guardada. La plantilla no está publicada.', published ? 'Saved. The template is published.' : 'Saved. The template is not published.');

@@ -1,4 +1,66 @@
-// Placeholder: filled in by the UX work.
+// Portal additions from the UX work. Mounted at /portal before the main portal router, behind sign-in.
 const express = require('express');
+const { get, run } = require('../db');
+const { isOpenSlot } = require('../slots');
+const { MODES } = require('../format');
+const { notify } = require('../notify');
+const cases = require('../cases');
 const r = express.Router();
+
+// A consultation the client may still move: theirs, live, and still in the future.
+const movable = (id, userId) =>
+  get(
+    `SELECT * FROM consultations WHERE id = ? AND user_id = ? AND status IN ('requested','confirmed') AND starts_at > ?`,
+    Number(id),
+    userId,
+    new Date().toISOString()
+  );
+
+// Rescheduling reuses the booking page: /portal/consulta?cambiar=ID shows it in "change" mode.
+// The main router renders the page; this only hands the view the consultation being moved.
+r.get('/consulta', (req, res, next) => {
+  if (req.query.cambiar) {
+    const k = movable(req.query.cambiar, req.user.id);
+    if (!k) {
+      res.flash('error', 'Esa consulta ya no se puede cambiar. Puede agendar una nueva aquí.', 'That consultation can no longer be changed. You can book a new one here.');
+      return res.redirect('/portal/consulta');
+    }
+    res.locals.resched = k;
+  }
+  next();
+});
+
+// Move a consultation to another open time. The old time is freed in the same statement,
+// and the lawyer has to confirm the new one (so any earlier meeting link is dropped).
+r.post('/consultas/:id/reprogramar', (req, res) => {
+  const k = movable(req.params.id, req.user.id);
+  if (!k) {
+    res.flash('error', 'Esa consulta ya no se puede cambiar.', 'That consultation can no longer be changed.');
+    return res.redirect('/portal');
+  }
+  const slot = String(req.body.slot || '');
+  const mode = MODES[req.body.mode] ? req.body.mode : k.mode;
+  const topic = String(req.body.topic || '').trim().slice(0, 1000);
+  const back = (es, en) => {
+    res.flash('error', es, en);
+    res.redirect('/portal/consulta?cambiar=' + k.id + '&modo=' + mode + '&tema=' + encodeURIComponent(topic));
+  };
+  const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
+  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return back('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.');
+  if (topic.length < 5) return back('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
+  if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su portal si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your portal to keep it.');
+  if (!isOpenSlot(slot)) return back('Ese horario ya no está disponible. Elija otro; su consulta actual sigue en pie.', 'That time is no longer available. Choose another; your current consultation still stands.');
+  try {
+    run(`UPDATE consultations SET starts_at = ?, mode = ?, topic = ?, status = 'requested', meeting_link = NULL WHERE id = ?`, slot, mode, topic, k.id);
+  } catch (e) {
+    // Unique index: someone took the slot between page load and submit. Nothing was changed.
+    return back('Ese horario acaba de ser reservado. Elija otro; su consulta actual sigue en pie.', 'That time was just taken. Choose another; your current consultation still stands.');
+  }
+  if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
+  notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  const when = (lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
+  res.flash('ok', `Consulta cambiada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado confirma el nuevo horario y usted recibe un correo.`, `Consultation moved: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms the new time and you get an email.`);
+  res.redirect('/portal');
+});
+
 module.exports = r;
