@@ -824,7 +824,7 @@ main { animation: page-in 0.4s ease-out both; }
 @keyframes beckon { 0%, 100% { transform: none; } 8% { transform: translateY(-4px) scale(1.03); } 16% { transform: none; } 24% { transform: translateY(-2px); } 32% { transform: none; } }
 .next-wait { background-size: 200% 100%; }
 /* Cards and tiles arrive in sequence */
-.task, .client-card, .tile-filters a, .area-tile, .svc-group.active .svc-card, .req { animation: rise 0.45s ease-out both; }
+.task, .client-card, .tile-filters a, .area-tile, .svc-group.active .svc-card, .req { animation: rise 0.45s ease-out backwards; }
 .task:nth-child(2), .client-card:nth-child(2), .tile-filters a:nth-child(2), .area-tile:nth-child(2), .svc-card:nth-child(2), .req:nth-child(2) { animation-delay: 0.06s; }
 .task:nth-child(3), .client-card:nth-child(3), .tile-filters a:nth-child(3), .area-tile:nth-child(3), .svc-card:nth-child(3), .req:nth-child(3) { animation-delay: 0.12s; }
 .task:nth-child(4), .client-card:nth-child(4), .tile-filters a:nth-child(4), .area-tile:nth-child(4), .svc-card:nth-child(4), .req:nth-child(4) { animation-delay: 0.18s; }
@@ -833,7 +833,7 @@ main { animation: page-in 0.4s ease-out both; }
 /* Choosing something gives a small bounce; a finished upload slot glows */
 .svc-card input:checked + span, .status-grid input:checked + span, .slot input:checked + span, .choice-row input:checked + span { animation: chosen 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
 @keyframes chosen { 0% { transform: scale(0.96); } 60% { transform: scale(1.04); } }
-.req-done { animation: rise 0.45s ease-out both, glow 1.6s ease-out 0.3s 1; }
+.req-done { animation: rise 0.45s ease-out backwards, glow 1.6s ease-out 0.3s 1; }
 @keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(17, 170, 94, 0.5); } 100% { box-shadow: 0 0 0 16px rgba(17, 170, 94, 0); } }
 .drop.over .drop-zone { animation: wobble 0.5s ease-in-out infinite; }
 @keyframes wobble { 0%, 100% { transform: rotate(-0.6deg) scale(1.01); } 50% { transform: rotate(0.6deg) scale(1.02); } }
@@ -879,7 +879,58 @@ main { animation: page-in 0.4s ease-out both; }
 /* Home hero: Lía takes more room */
 .hero .guide { margin-top: 1.4rem; }
 .hero .guide-bird { width: 132px; height: 132px; }
-.hero .guide-say { min-height: 4.6rem; display: flex; align-items: center; }
+.hero .guide-say { min-height: 4.6rem; }
 .hero .guide-say strong { margin-right: 0.35rem; }
 @media (max-width: 640px) { .stamps { gap: 0.3rem; } .stamps b { width: 2.9rem; height: 2.9rem; font-size: 1.2rem; } .stamps li { font-size: 0.78rem; } .hero .guide-bird { width: 92px; height: 92px; } }
 @media (prefers-reduced-motion: reduce) { .is-busy::after { animation-duration: 2s; } .stamp-on b, .lia-face .lid, .lia summary:hover .lia-face { animation: none !important; } .btn:active { transform: none; } }
+
+/* ---- Depth: the interface as soft, solid objects lit from above ---- */
+:root { --depth-1: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 3px rgba(37, 36, 36, 0.06), 0 8px 18px -6px rgba(37, 36, 36, 0.16); --depth-2: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 4px 6px rgba(37, 36, 36, 0.07), 0 18px 34px -10px rgba(37, 36, 36, 0.28); }
+.site-header { box-shadow: 0 6px 18px -10px rgba(37, 36, 36, 0.25); }
+.panel, .case-row, .task, .client-card, .consult-card, .stamps-box, .tile-filters a, .stats a, .area-tile, .svc-card span, .slot span, .status-grid span, .service, .form fieldset, .big-search, .guide-say, .form-progress, .tool-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%), linear-gradient(0deg, rgba(120, 100, 70, 0.07), rgba(120, 100, 70, 0) 45%); box-shadow: var(--depth-1); }
+.case-row:hover, .client-card:hover, .tile-filters a:hover, .stats a:hover, .area-tile:hover, .svc-card span:hover, .task:hover, .service:hover { box-shadow: var(--depth-2); }
+/* Buttons are raised keys that press down */
+.btn { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 4px 0 var(--coral-dark), 0 10px 16px -6px rgba(184, 57, 13, 0.5); transform: translateY(-2px); transition: transform 0.08s ease, box-shadow 0.08s ease; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 0 0 var(--coral-dark), 0 3px 6px -2px rgba(184, 57, 13, 0.5); }
+.btn-ghost { box-shadow: 0 1px 0 #fff inset, 0 4px 0 #0c1d22, 0 10px 16px -8px rgba(25, 49, 56, 0.45); }
+.btn-ghost:active { box-shadow: 0 1px 0 #fff inset, 0 0 0 #0c1d22, 0 3px 6px -2px rgba(25, 49, 56, 0.4); }
+.next-act .btn-xl { animation: none; }
+.next-act .btn-xl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: ring 2s ease-out infinite; pointer-events: none; }
+.next .btn-xl { position: relative; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 85, 0.75); } 100% { box-shadow: 0 0 0 18px rgba(255, 138, 85, 0); } }
+/* Chosen cards sink in, like a pressed key */
+.svc-card input:checked + span, .status-grid input:checked + span, .slot input:checked + span, .area-tile[aria-pressed='true'], .tile-filters a[aria-current] { box-shadow: 0 3px 8px rgba(184, 57, 13, 0.28) inset, 0 1px 0 #fff; background-image: none; }
+/* Pointer tilt with a moving highlight */
+.tilt { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.18s ease; position: relative; will-change: transform; }
+.tilt:hover { box-shadow: var(--depth-2); z-index: 1; }
+.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%); }
+.tilt:hover::after { opacity: 1; }
+.tilt > img, .tilt > b, .tilt > strong { transform: translateZ(26px); }
+.case-card.tilt { transform: perspective(900px) rotateX(calc(var(--rx, 0deg) + 4deg)) rotateY(calc(var(--ry, 0deg) - 8deg)) rotate(1.5deg) !important; box-shadow: -18px 30px 50px -18px rgba(0, 0, 0, 0.5); }
+/* Round things become spheres and medals */
+.area-tile img, .icon-head img, .case-ref img, .task-icon, .avatar, .req-num, .next-icon { border-radius: 50%; background-image: radial-gradient(circle at 32% 26%, #fff, rgba(255, 255, 255, 0) 60%); box-shadow: 0 -5px 8px rgba(120, 100, 70, 0.14) inset, 0 4px 8px -2px rgba(37, 36, 36, 0.25); }
+.area-tile img, .icon-head img, .case-ref img { background-color: #f5f0e7; }
+.stamps b { background-image: radial-gradient(circle at 32% 26%, #fff, rgba(255, 255, 255, 0) 55%); box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.08) inset; }
+.stamp-on b { background-color: #ffd9b0; background-image: radial-gradient(circle at 32% 26%, #fff8ec, rgba(255, 255, 255, 0) 55%); border-color: #e0811f; box-shadow: 0 -6px 8px rgba(184, 57, 13, 0.28) inset, 0 0 0 4px #fff, 0 0 0 6px #e0a23a, 0 8px 12px -2px rgba(37, 36, 36, 0.35); }
+.stepper li::before { height: 8px; top: 0.22rem; border-radius: 4px; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.18) inset; }
+.stepper li::after { width: 1.25rem; height: 1.25rem; margin-left: -0.62rem; top: -0.12rem; background-image: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3); }
+.mini-bar i { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) inset; }
+.mini-bar i.on { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 60%); }
+.badge { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 2px 4px -1px rgba(37, 36, 36, 0.2); }
+/* The big dark card and the hero get real depth */
+.next { background-image: radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.22)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 24px 40px -18px rgba(12, 29, 34, 0.7); }
+.hero::before { background: radial-gradient(circle at 32% 28%, #fff1c4, #ffd470 55%, #e9b13c); opacity: 0.75; box-shadow: 0 30px 60px -20px rgba(233, 177, 60, 0.6); animation: drift 9s ease-in-out infinite; }
+.hero::after { background: radial-gradient(circle at 32% 28%, #ffb394, #f45a27 60%, #c9441a); opacity: 0.3; animation: drift 11s ease-in-out infinite reverse; }
+@keyframes drift { 50% { transform: translate(-14px, 18px) scale(1.04); } }
+.guide-bird, .next-mascot, .guide-solo, .stepper-lia { filter: drop-shadow(0 10px 8px rgba(37, 36, 36, 0.22)); }
+.guide-say { border-width: 2px; }
+.lia summary { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.2)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 5px 0 #0a181c, 0 14px 22px -6px rgba(0, 0, 0, 0.5); }
+.lia summary:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 0 #0a181c, 0 6px 10px -4px rgba(0, 0, 0, 0.5); }
+.tabbar a[aria-current] { box-shadow: 0 2px 5px rgba(184, 57, 13, 0.22) inset; }
+/* Lía turns to face the visitor when she changes */
+.guide-pop .guide-bird { animation: turn 0.55s cubic-bezier(0.3, 1.3, 0.5, 1), bob 3.2s ease-in-out 0.55s infinite; }
+@keyframes turn { 0% { transform: perspective(400px) rotateY(80deg) scale(0.85); } 100% { transform: perspective(400px) rotateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tilt { transform: none !important; } .hero::before, .hero::after, .next-act .btn-xl::before, .guide-pop .guide-bird { animation: none !important; } .btn, .btn:hover { transform: none; } }
+.hero { overflow: clip; }

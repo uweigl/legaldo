@@ -2,6 +2,26 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  // ---- Sound: every kind of interaction has its own soft tone (see sound.js) ----
+  const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target;
+    if (t.closest('.guide-bird, .next-mascot, .guide-solo')) return snd('chirp');
+    if (t.closest('[data-lia] summary')) return;
+    if (t.closest('.btn-xl, .btn-large, button[type=submit]')) return snd('select');
+    if (t.closest('a, button, summary, .copy')) snd('tap');
+  }, { passive: true });
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.type === 'radio' || t.type === 'checkbox' || t.tagName === 'SELECT') snd(t.type === 'checkbox' && !t.checked ? 'close' : 'select');
+  });
+  document.addEventListener('submit', (e) => { if (!e.defaultPrevented) snd('send'); });
+  document.addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details')) snd(e.target.open ? 'pop' : 'close'); }, true);
+  const flashEl = document.querySelector('.flash-lia');
+  if (document.querySelector('.celebrate')) snd('fanfare');
+  else if (flashEl) snd(flashEl.classList.contains('flash-error') ? 'error' : 'success');
+  else if (document.querySelector('.flash-error')) snd('error');
+
   // ---- Lía reacts to what the visitor is doing ----
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const liaSet = (guide, pose, text) => {
@@ -17,6 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const line = (guide._lines = guide._lines || JSON.parse(guide.dataset.lines))[key];
     if (!line) return false;
     liaSet(guide, line[0], line[1].replace('{x}', x || ''));
+    const tone = { invalid: 'error', badfile: 'error', consent: 'good', written: 'good', over: 'pop', uploading: 'send', password: 'lock' }[key];
+    if (tone) snd(tone);
     guide._key = key;
     return true;
   };
@@ -99,6 +121,19 @@ document.addEventListener('DOMContentLoaded', () => {
         eyes.setAttribute('transform', 'translate(' + (dx / d * 4 * k).toFixed(1) + ' ' + (dy / d * 3.5 * k).toFixed(1) + ')');
       });
     }, { passive: true });
+  }
+
+  // Cards lean toward the pointer, like objects with depth
+  if (!calm && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card').forEach((el) => {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (px * 12).toFixed(1) + 'deg'); el.style.setProperty('--rx', (-py * 12).toFixed(1) + 'deg');
+        el.style.setProperty('--gx', ((px + 0.5) * 100).toFixed(0) + '%'); el.style.setProperty('--gy', ((py + 0.5) * 100).toFixed(0) + '%');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
   }
 
   // A sent form shows it is working and cannot be sent twice
@@ -187,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     b.hidden = false;
     const label = b.textContent;
     b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => {
-      b.textContent = b.dataset.done; b.classList.add('copied');
+      b.textContent = b.dataset.done; b.classList.add('copied'); snd('good');
       setTimeout(() => { b.textContent = label; b.classList.remove('copied'); }, 1800);
     }));
   });
@@ -258,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const done = fields.filter((f) => f.value.trim()).length;
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
-      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) burst(box, 30);
+      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { burst(box, 30); snd('success'); }
       box._seen = true;
       box.classList.toggle('form-progress-done', done === fields.length);
       const face = box.querySelector('[data-progress-lia]');

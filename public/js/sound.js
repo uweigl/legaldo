@@ -1,0 +1,90 @@
+// Interface sounds, synthesised in the browser (no audio files): soft bell and felt-mallet tones
+// in one key, through a gentle hall reverb, so every interaction sounds calm and related. Anything that
+// stores or protects something (signing in, uploading, paying, signing) adds a soft latch, like a well-made
+// door closing. The site offers no switch for these; the visitor's own device volume still applies.
+(() => {
+  'use strict';
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, out = null, wet = null;
+
+  const setup = () => {
+    if (ctx || !AC) return;
+    ctx = new AC();
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 3;
+    out = ctx.createGain(); out.gain.value = 0.55;
+    // A small hall: decaying filtered noise as the impulse response.
+    const len = Math.floor(ctx.sampleRate * 1.8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let last = 0;
+      for (let i = 0; i < len; i++) { const white = Math.random() * 2 - 1; last = last * 0.82 + white * 0.18; d[i] = last * Math.pow(1 - i / len, 3.2); } }
+    const verb = ctx.createConvolver(); verb.buffer = ir;
+    wet = ctx.createGain(); wet.gain.value = 0.9;
+    out.connect(comp); wet.connect(verb); verb.connect(comp); comp.connect(ctx.destination);
+  };
+
+  // One note: a sine with a quiet octave and fifth above it, a fast soft attack and a long tail.
+  const note = (freq, at, dur, vol, opts = {}) => {
+    const t = ctx.currentTime + at, g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + (opts.attack || 0.012));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = opts.bright || 3200;
+    [[1, 1], [2, 0.22], [3, 0.07], [1.003, 0.5]].forEach(([mult, level]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = opts.type || 'sine'; o.frequency.setValueAtTime(freq * mult, t);
+      if (opts.glide) o.frequency.exponentialRampToValueAtTime(freq * mult * opts.glide, t + dur * 0.6);
+      og.gain.value = level; o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
+    });
+    g.connect(lp); lp.connect(out);
+    const send = ctx.createGain(); send.gain.value = opts.wet === undefined ? 0.35 : opts.wet; lp.connect(send); send.connect(wet);
+  };
+  // A breath of air, for things being sent on their way.
+  const air = (at, dur, vol, from, to) => {
+    const t = ctx.currentTime + at, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(from, t); bp.frequency.exponentialRampToValueAtTime(to, t + dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(out); g.connect(wet); src.start(t);
+  };
+
+  // A well-damped latch: two soft mechanical clicks over a low, felt thump.
+  const latch = (at) => {
+    const click = (t0, f) => { const t = ctx.currentTime + t0, n = Math.floor(ctx.sampleRate * 0.03), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+      const src = ctx.createBufferSource(); src.buffer = buf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 2.5;
+      const g = ctx.createGain(); g.gain.value = 0.16; src.connect(bp); bp.connect(g); g.connect(out); src.start(t); };
+    click(at, 1400); click(at + 0.07, 900);
+    note(73.42, at + 0.07, 0.28, 0.2, { wet: 0.08, bright: 400 });
+  };
+
+  // D major pentatonic: every sound is consonant with every other.
+  const D4 = 293.66, A4 = 440, B4 = 493.88, D5 = 587.33, E5 = 659.25, Fs5 = 739.99, A5 = 880, B5 = 987.77, D6 = 1174.66, Fs6 = 1479.98;
+  const sounds = {
+    tap: () => { note(D5, 0, 0.09, 0.05, { wet: 0.12, bright: 2200 }); note(D4 / 2, 0, 0.07, 0.06, { wet: 0 }); },
+    select: () => { note(A5, 0, 0.5, 0.09); note(D4, 0, 0.12, 0.05, { wet: 0 }); },
+    good: () => { note(Fs5, 0, 0.5, 0.08); note(A5, 0.07, 0.7, 0.08); },
+    pop: () => note(A4, 0, 0.16, 0.09, { glide: 1.8, wet: 0.2 }),
+    close: () => note(A5, 0, 0.14, 0.06, { glide: 0.55, wet: 0.2 }),
+    send: () => { air(0, 0.5, 0.05, 500, 4200); note(D5, 0.05, 0.6, 0.06); note(A5, 0.16, 0.9, 0.07); },
+    lock: () => { latch(0); note(A4, 0.1, 0.9, 0.05, { bright: 1800 }); note(D5, 0.1, 1.1, 0.05, { bright: 1800 }); },
+    success: () => { latch(0); note(D5, 0.12, 0.9, 0.09); note(Fs5, 0.21, 0.9, 0.09); note(A5, 0.3, 1.1, 0.09); note(D6, 0.42, 1.6, 0.08); note(D4, 0.12, 1.4, 0.06, { wet: 0.1 }); },
+    fanfare: () => { [D5, Fs5, A5, D6, Fs6].forEach((f, i) => note(f, i * 0.1, 1.6, 0.085)); [D4, A4, D5, Fs5].forEach((f) => note(f, 0.62, 2.4, 0.05, { attack: 0.05 })); air(0.5, 1.2, 0.025, 3000, 9000); },
+    error: () => { note(B4, 0, 0.45, 0.08, { bright: 1500 }); note(A4 * 0.84, 0.13, 0.7, 0.08, { bright: 1300 }); },
+    drop: () => { note(D4 / 2, 0, 0.18, 0.12, { wet: 0.05 }); note(E5, 0.02, 0.4, 0.05); },
+    chirp: () => { note(B5 * 2, 0, 0.09, 0.05, { glide: 1.5, wet: 0.25 }); note(B5 * 2.2, 0.11, 0.1, 0.05, { glide: 1.35, wet: 0.25 }); note(D6 * 2, 0.24, 0.14, 0.04, { glide: 0.8, wet: 0.3 }); },
+    stamp: () => { note(D4 / 2, 0, 0.16, 0.14, { wet: 0.05, type: 'triangle' }); note(A5, 0.03, 0.8, 0.07); },
+  };
+
+  const play = (name) => {
+    if (!AC || !sounds[name]) return;
+    setup();
+    const go = () => { try { sounds[name](); } catch (e) { /* never let a sound break the page */ } };
+    if (ctx.state === 'running') return go();
+    // Browsers hold audio until the visitor has interacted; play only if that is granted right away.
+    const asked = performance.now();
+    ctx.resume().then(() => { if (performance.now() - asked < 600) go(); }).catch(() => {});
+  };
+  window.LegalSound = { play };
+})();
