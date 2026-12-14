@@ -1,55 +1,75 @@
 <%- include('../partials/top') %>
+<% const hr = (new Date().getUTCHours() + firm.utcOffsetHours + 24) % 24;
+   const hi = hr < 12 ? tr('Buenos días', 'Good morning') : hr < 19 ? tr('Buenas tardes', 'Good afternoon') : tr('Buenas noches', 'Good evening');
+   const toConfirm = consultations.filter((k) => k.status === 'requested');
+   const localDay = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10);
+   const todayCalls = consultations.filter((k) => localDay(k.starts_at) === today);
+   const n = attention.length + toConfirm.length;
+   const reason = (c) => c.payment_status === 'reported' ? ['💳', tr('Verifique el pago', 'Verify the payment'), '#honorarios', tr('Confirmar pago', 'Confirm payment')]
+     : c.unread_admin ? ['💬', tr('Responda al cliente', 'Reply to the client'), '#mensajes', tr('Leer y responder', 'Read and reply')]
+     : !c.quote_amount ? ['🧮', tr('Envíe los honorarios', 'Send the fee'), '#honorarios', tr('Poner precio', 'Set the price')]
+     : ['📥', tr('Caso nuevo: revíselo', 'New case: review it'), '', tr('Abrir caso', 'Open case')]; %>
 <section class="wrap section">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
-  <h1><%= tr('Resumen de la firma', 'Firm overview') %></h1>
+  <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
+  <%- include('../partials/guide', { pose: n ? 'guia' : 'fiesta', say: n
+    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención.', 'There is 1 item that needs your attention today.') : tr('Hoy hay ' + n + ' asuntos que requieren su atención.', 'There are ' + n + ' items that need your attention today.')) + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '')
+    : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '') }) %>
 
-  <ul class="stats">
-    <li><a href="/admin/casos?estado=received"><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
-    <li><a href="/admin/casos?estado=quoted"><strong><%= counts.quoted || 0 %></strong><%= tr('Por contratar', 'Ready to hire') %></a></li>
-    <li><a href="/admin/casos?estado=in_progress"><strong><%= (counts.in_progress || 0) + (counts.waiting_client || 0) %></strong><%= tr('En proceso', 'In progress') %></a></li>
-    <li><a href="/admin/casos?estado=completed"><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
-    <li><a href="/admin/clientes"><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>
+  <ul class="stats stats-big">
+    <li><a href="/admin/casos?estado=received"><b aria-hidden="true">📥</b><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
+    <li><a href="/admin/casos?estado=quoted"><b aria-hidden="true">🤝</b><strong><%= counts.quoted || 0 %></strong><%= tr('Por contratar', 'Ready to hire') %></a></li>
+    <li><a href="/admin/casos?estado=in_progress"><b aria-hidden="true">⚖️</b><strong><%= (counts.in_progress || 0) + (counts.waiting_client || 0) %></strong><%= tr('En proceso', 'In progress') %></a></li>
+    <li><a href="/admin/casos?estado=completed"><b aria-hidden="true">🎉</b><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
+    <li><a href="/admin/clientes"><b aria-hidden="true">👥</b><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>
   </ul>
 
   <div class="two-col">
     <div class="col-main">
-      <h2><%= tr('Requieren su atención', 'Needs your attention') %></h2>
-      <% if (!attention.length) { %>
-        <p class="empty"><%= tr('Todo al día. No hay casos pendientes de respuesta.', 'All caught up. No cases are waiting on a reply.') %></p>
-      <% } else { %>
-        <ul class="case-list">
-          <% attention.forEach((c) => { const s = services.byId[c.service_id]; %>
-            <li>
-              <a class="case-row" href="/admin/casos/<%= c.id %>">
-                <span class="case-ref"><%= c.ref %></span>
-                <span class="case-name"><%= c.client_name %> · <%= s ? L(s.name) : c.service_id %>
-                  <% if (c.payment_status === 'reported') { %><span class="badge badge-new"><%= tr('Pago por verificar', 'Payment to verify') %></span><% } %>
-                  <% if (c.unread_admin) { %><span class="badge badge-new"><%= tr('Sin leer', 'Unread') %></span><% } %>
-                </span>
-                <span class="badge badge-<%= c.status %>"><%= L(STATUSES[c.status]) %></span>
-                <span class="case-date"><%= fmtDate(c.updated_at) %></span>
-              </a>
-            </li>
-          <% }) %>
-        </ul>
+      <h2>🔔 <%= tr('Requieren su atención', 'Needs your attention') %> <% if (n) { %><span class="count"><%= n %></span><% } %></h2>
+      <% if (!n) { %>
+        <div class="panel big-ok"><%= tr('Todo al día. No hay casos pendientes de respuesta.', 'All caught up. No cases are waiting on a reply.') %></div>
       <% } %>
+      <ul class="task-list">
+        <% toConfirm.forEach((k) => { %>
+          <li class="task">
+            <span class="task-icon" aria-hidden="true">📅</span>
+            <div class="task-body"><h3><%= tr('Confirme la consulta', 'Confirm the consultation') %></h3>
+              <p><strong><%= k.client_name %></strong> · <%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %></p></div>
+            <a class="btn btn-large" href="/admin/consultas"><%= tr('Confirmar', 'Confirm') %> →</a>
+          </li>
+        <% }) %>
+        <% attention.forEach((c) => { const s = services.byId[c.service_id]; const [icon, title, hash, cta] = reason(c); %>
+          <li class="task">
+            <span class="task-icon" aria-hidden="true"><%= icon %></span>
+            <div class="task-body"><h3><%= title %></h3>
+              <p><strong><%= c.client_name %></strong> · <%= s ? L(s.name) : c.service_id %> · <span class="case-ref"><%= c.ref %></span></p></div>
+            <a class="btn btn-large" href="/admin/casos/<%= c.id %><%= hash %>"><%= cta %> →</a>
+          </li>
+        <% }) %>
+      </ul>
+      <p class="quick-links">
+        <a class="btn btn-ghost btn-large" href="/admin/casos">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
+        <a class="btn btn-ghost btn-large" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
+        <a class="btn btn-ghost btn-large" href="/admin/clientes">👥 <%= tr('Clientes', 'Clients') %></a>
+      </p>
     </div>
     <aside class="col-side">
-      <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
+      <h2>📅 <%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
       <% if (!consultations.length) { %>
         <p class="empty"><%= tr('No hay consultas agendadas.', 'No consultations booked.') %></p>
       <% } else { %>
-        <ul class="plain agenda">
-          <% consultations.forEach((k) => { %>
-            <li class="panel">
-              <strong><%= fmtDateTime(k.starts_at) %></strong><br>
-              <%= k.client_name %> · <%= modeLabel(k.mode) %><br>
-              <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span>
+        <ul class="plain agenda-big">
+          <% consultations.forEach((k) => { const isToday = localDay(k.starts_at) === today; %>
+            <li class="<%= isToday ? 'agenda-today' : '' %>">
+              <div class="consult-date"><span><%= isToday ? tr('Hoy', 'Today') : fmtDay(localDay(k.starts_at)) %></span><strong><%= fmtTime(k.starts_at) %></strong></div>
+              <div><strong><%= k.client_name %></strong><br><%= modeLabel(k.mode) %><br>
+                <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></div>
             </li>
           <% }) %>
         </ul>
-        <p><a href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
       <% } %>
+      <p><a class="btn btn-ghost btn-block" href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
     </aside>
   </div>
 </section>

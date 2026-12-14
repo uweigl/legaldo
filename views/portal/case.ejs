@@ -12,7 +12,7 @@
 
   <% if (c.status === 'completed') { %>
   <div class="celebrate" role="status">
-    <img src="/img/ilustracion-logro.svg" alt="" width="180" height="120">
+    <img src="/img/mascota-fiesta.svg" alt="" width="150" height="150">
     <div><h2><%= tr('¡Caso completado!', 'Case completed!') %></h2><p><%= tr('Su trámite terminó. Los documentos finales quedan guardados aquí, en su portal.', 'Your matter is finished. The final documents stay saved here in your portal.') %></p></div>
     <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
@@ -37,7 +37,7 @@
 
   <% if (next) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step') %>">
-    <span class="next-icon" aria-hidden="true"><%= next.icon %></span>
+    <img class="next-mascot" src="/img/mascota-<%= next.wait ? 'espera' : 'guia' %>.svg" alt="" width="120" height="120">
     <div class="next-body">
       <p class="eyebrow"><%= next.wait ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Su siguiente paso', 'Your next step') %></p>
       <h2><%= L(next.title) %></h2>
@@ -93,6 +93,7 @@
 
       <section class="panel" id="documentos">
         <h2>📁 <%= tr('Sus documentos', 'Your documents') %></h2>
+        <%- include('../partials/guide', { pose: 'docs', small: true, say: tr('Toque cada recuadro y elija el archivo, o tómele una foto con su teléfono. Yo lo guardo al instante.', 'Tap each box and choose the file, or take a photo with your phone. I save it right away.') }) %>
         <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
         <% if (checklist.length) { const done = checklist.filter((x) => x.files.length).length; %>
         <div class="doc-progress"><strong><%= done %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>

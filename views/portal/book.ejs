@@ -5,6 +5,7 @@
   <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada o teléfono.', 'minutes with a lawyer, by video call or phone.') %>
     <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %>.</p>
 
+  <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su portal.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your portal.') }) %>
   <% if (!days.length) { %>
     <p class="flash flash-warn"><%= tr('No hay horarios disponibles en las próximas semanas. Escríbanos por WhatsApp.', 'There are no times available in the coming weeks. Message us on WhatsApp.') %></p>
   <% } else { %>

@@ -8,6 +8,7 @@
   <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.') %></p><% } %>
   <% if (lang === 'en') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
 
+  <%- include('../partials/guide', { pose: 'docs', say: tr('Complete los espacios y yo armo el documento. Puede editarlo después cuantas veces quiera.', 'Fill in the blanks and I will put the document together. You can edit it later as many times as you like.') }) %>
   <%- include('../partials/errors') %>
 
   <% if (!user) { %>

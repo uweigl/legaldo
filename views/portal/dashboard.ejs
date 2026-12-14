@@ -12,10 +12,11 @@
     </p>
   </div>
 
+  <% const todo = myCases.filter((c) => c.unread_client).length; %>
+  <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Tiene novedades. Abra el caso marcado y le muestro su siguiente paso.', 'You have news. Open the marked case and I will show you your next step.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
   <h2><%= tr('Mis casos', 'My cases') %></h2>
   <% if (!myCases.length) { %>
     <div class="panel empty-state">
-      <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320">
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
       <p><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
     </div>

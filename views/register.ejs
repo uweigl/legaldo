@@ -1,9 +1,9 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section">
-  <img class="illus illus-small" src="/img/ilustracion-distancia.svg" alt="" width="260" height="173">
   <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
   <p class="lead"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
   <%- include('partials/errors') %>
+  <%- include('partials/guide', { pose: 'guia', say: tr('Con su cuenta tendrá un portal privado. Ahí le iré diciendo qué sigue en cada paso.', 'Your account gives you a private portal. There I will tell you what comes next at every step.'), small: true }) %>
   <form method="post" action="/registro" class="form">
     <%- csrfField %>
     <input type="hidden" name="next" value="<%= next %>">

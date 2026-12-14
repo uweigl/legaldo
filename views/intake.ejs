@@ -1,10 +1,10 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section">
-  <img class="illus illus-small illus-right" src="/img/ilustracion-portal.svg" alt="" width="260" height="173">
   <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation') %></p>
   <h1><%= tr('Empezar mi caso', 'Start my case') %></h1>
   <p class="lead"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su portal privado se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private portal is created instantly.') %></p>
 
+  <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.') }) %>
   <%- include('partials/errors') %>
 
   <form method="post" action="/empezar" class="form">

@@ -2,6 +2,8 @@
 // (marked with [brackets]) before going live.
 module.exports = {
   name: 'LegalDO',
+  // The guide character shown across the site (a cigua palmera, the national bird).
+  mascot: 'Lía',
   casePrefix: 'LD',
   lawyer: {
     name: 'Lic. Alanna Estrella Sanchez',

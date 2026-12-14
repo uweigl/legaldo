@@ -12,7 +12,7 @@
   <ul class="consult-list">
     <% list.forEach((k) => { const live = isLive(k); const wa = (k.client_phone || '').replace(/\D/g, ''); %>
       <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : 'muted' %>">
-        <div class="consult-date"><span><%= fmtDay(k.starts_at.slice(0, 10)) %></span><strong><%= fmtDateTime(k.starts_at).split(',').pop().trim() %></strong></div>
+        <div class="consult-date"><span><%= fmtDay(k.starts_at.slice(0, 10)) %></span><strong><%= fmtTime(k.starts_at) %></strong></div>
         <div class="consult-info">
           <p class="consult-when"><%= MODE_ICON[k.mode] || '📅' %> <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
           <p><strong><%= k.client_name %></strong><% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= k.case_ref %></a><% } %></p>
