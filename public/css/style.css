@@ -617,3 +617,25 @@ input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
 .timeline li:first-child .tl-head strong { color: var(--coral-dark); }
 @media (max-width: 600px) { .choice-row { grid-template-columns: 1fr; } .next .btn-xl { width: 100%; text-align: center; } .file { flex-wrap: wrap; } .copy-list li { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .next-icon, .flash-toast, .drop.busy .drop-icon { animation: none; } }
+
+/* Oficina Digital, large format */
+.big-quote { font-size: 1.2rem; }
+.big-warn, .big-wait { font-size: 1.15rem; font-weight: 600; border-radius: 12px; padding: 0.8rem 1rem; }
+.big-warn { background: #fff4ef; border: 2px solid var(--coral); }
+.big-wait { background: var(--gold-soft); }
+.status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; margin-bottom: 0.8rem; }
+.status-grid label { cursor: pointer; font-weight: 600; }
+.status-grid input { position: absolute; opacity: 0; }
+.status-grid span { display: grid; justify-items: center; gap: 0.2rem; text-align: center; border: 3px solid var(--line); border-radius: 16px; padding: 0.9rem 0.5rem; background: var(--paper); transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease; }
+.status-grid b { font-size: 1.8rem; line-height: 1; }
+.status-grid span:hover { border-color: var(--teal); }
+.status-grid input:checked + span { border-color: var(--coral); background: #fff4ef; transform: scale(1.03); }
+.status-grid input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+.req-compact .req { padding: 0.6rem 0.9rem; align-items: center; }
+.req-compact .req-mark { width: 2.2rem; height: 2.2rem; font-size: 1.05rem; }
+.req-compact h3 { margin: 0; font-size: 1.05rem; }
+.req-compact .req-files { margin: 0; font-size: 0.95rem; }
+.drop-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.2rem; }
+.stats strong { font-size: 2.6rem; }
+.stats a { font-size: 1.05rem; padding: 1.2rem; }
+@media (max-width: 600px) { .drop-pair { grid-template-columns: 1fr; } }

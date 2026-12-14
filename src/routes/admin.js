@@ -44,9 +44,32 @@ r.get('/casos', (req, res) => {
   res.render('admin/cases', { title: res.locals.tr('Casos', 'Cases'), rows, status, services });
 });
 
+// What the lawyer should do on this case now, or who the case is waiting on.
+function nextAction(c, checklist) {
+  const b = (es, en) => ({ es, en });
+  const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
+  const wait = (icon, title, text) => ({ icon, title, text, wait: true });
+  if (c.status === 'closed' || c.status === 'completed') return null;
+  if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
+  if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin') return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
+  if (!c.quote_amount) return act('🧮', b('Envíe los honorarios', 'Send the fee'), b('Este servicio se cotiza a la medida. El cliente espera su precio.', 'This service is priced case by case. The client is waiting for your price.'), '#honorarios', b('Poner precio', 'Set the price'));
+  if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su portal. Puede escribirle si tarda.', 'They can see the price in their portal. You can message them if it takes long.'));
+  if (c.payment_status === 'none') return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
+  const unsigned = c.documents.filter((d) => d.sign_requested && !d.signed_at).length;
+  if (unsigned) return wait('✍️', b('Esperando la firma del cliente', 'Waiting for the client’s signature'), b(`${unsigned} documento(s) pendiente(s) de firma.`, `${unsigned} document(s) awaiting signature.`));
+  const missing = checklist.filter((x) => !x.files.length).length;
+  if (missing) return wait('📤', b(`Faltan ${missing} documento(s) del cliente`, `${missing} client document(s) missing`), b('Puede empezar con lo recibido o recordárselo por mensaje.', 'You can start with what you have or remind them by message.'));
+  return act('⚖️', b('Trabaje el caso', 'Work the case'), b('Tiene pago y documentos. Cuando avance, actualice el estado para que el cliente lo vea.', 'Payment and documents are in. As you progress, update the status so the client sees it.'), '#estado', b('Actualizar estado', 'Update status'));
+}
+
 r.get('/casos/:id', anyCase, (req, res) => {
   cases.markRead(req.case, req.user);
-  res.render('admin/case', { title: req.case.ref, c: req.case, service: services.byId[req.case.service_id] });
+  const c = req.case;
+  const service = services.byId[c.service_id];
+  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', c.user_id);
+  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, next: nextAction(c, checklist) });
 });
 
 r.get('/casos/:id/contratacion', anyCase, (req, res) => {

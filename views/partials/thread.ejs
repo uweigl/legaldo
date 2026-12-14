@@ -1,5 +1,5 @@
 <section class="panel" id="mensajes">
-  <h2>💬 <%= tr('Mensajes con su abogado', 'Messages with your lawyer') %></h2>
+  <h2>💬 <%= user.role === 'admin' ? tr('Mensajes con el cliente', 'Messages with the client') : tr('Mensajes con su abogado', 'Messages with your lawyer') %></h2>
   <% if (!c.messages.length) { %>
     <p class="empty"><%= tr('Aún no hay mensajes en este caso.', 'No messages on this case yet.') %></p>
   <% } %>
