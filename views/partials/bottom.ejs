@@ -55,7 +55,7 @@
   : [['/portal', '🏠', tr('Mi portal', 'My portal')], ['/empezar', '➕', tr('Nuevo caso', 'New case')], ['/portal/consulta', '📅', tr('Consulta', 'Book')], ['/plantillas', '📄', tr('Plantillas', 'Templates')]];
   const here = tabs.map((t) => t[0]).filter((h) => path === h || path.startsWith(h + '/')).sort((a, b) => b.length - a.length)[0]; %>
 <nav class="tabbar no-print" aria-label="<%= tr('Accesos rápidos', 'Quick access') %>">
-  <% tabs.forEach(([href, icon, label]) => { %><a href="<%= href %>" <%- here === href ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %></a><% }) %>
+  <% tabs.forEach(([href, icon, label]) => { %><a href="<%= href %>" <%- here === href ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (pending && href === tabs[0][0]) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending') %></span></span><% } %></a><% }) %>
 </nav>
 <% } %>
 

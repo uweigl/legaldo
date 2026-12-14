@@ -108,3 +108,7 @@ Each pose file carries its own animation in a `<style>` block (waving, signing, 
 ## Sound
 
 `public/js/sound.js` synthesises every interface sound in the browser with the Web Audio API (no audio files): soft bell tones in one key through a short hall reverb, plus a damped "latch" on anything that stores or protects something (signing in, uploading, paying). `public/js/app.js` maps interactions to sounds (`tap`, `select`, `good`, `pop`, `close`, `send`, `lock`, `success`, `fanfare`, `error`, `drop`, `chirp`, `stamp`). By the owner's decision there is no on-site switch to turn sounds off; the visitor's device volume still applies. Browsers only allow audio after the visitor has interacted with the page, so a sound tied to a page load (for example the success chime after a redirect) may be skipped.
+
+## Motivation design (what is and is not used)
+
+The portal uses behavioural design that tells the truth: a to-do panel with only what is really waiting on the client, a pending count in the navigation and browser tab (computed in `pendingFor` in `server.js`), a goal bar and milestone stamps per case, a reveal when a stamp was earned since the last visit, the service's usual time while the firm is working, and an explicit "you are all caught up, you can close this page" state. Deliberately not used: countdowns or invented deadlines, scarcity or social-proof numbers, streaks, guilt messages, or random rewards.

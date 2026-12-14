@@ -969,3 +969,35 @@ main { animation: page-in 0.4s ease-out both; }
 @keyframes fly { 0% { transform: translate(-180px, 60vh) rotate(-18deg) scale(0.7); } 30% { transform: translate(28vw, 22vh) rotate(8deg) scale(1.1); } 55% { transform: translate(52vw, 38vh) rotate(-8deg) scale(1.25); } 80% { transform: translate(78vw, 14vh) rotate(10deg) scale(1); } 100% { transform: translate(110vw, -10vh) rotate(18deg) scale(0.7); } }
 @media (max-width: 900px) { .float { width: 46px !important; height: 46px !important; } .float img { width: 28px; height: 28px; } .f1 { left: -8px; top: -22px; } .f2 { right: 18px; top: -22px; } .f3 { left: -10px; } .f5 { display: none; } }
 @media (prefers-reduced-motion: reduce) { .float, .tabbar a[aria-current] b, .btn-xl::after, .btn-large::after { animation: none !important; } .bird-3d { transform: none; } .js .reveal { transform: none; } .stamp-on:hover b { transform: none; } }
+
+/* ---- Honest motivation: what is left, what is yours to do, and when you are done ---- */
+.dot-count { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; border-radius: 999px; background: var(--coral); color: var(--ink); font-size: 0.78rem; font-weight: 800; box-shadow: 0 2px 4px rgba(184, 57, 13, 0.45); animation: dot-in 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+.tabbar a { position: relative; }
+.tabbar .dot-count { position: absolute; top: 0.1rem; left: 55%; }
+.dot-inline { vertical-align: 0.1em; }
+@keyframes dot-in { 0% { transform: scale(0); } 100% { transform: none; } }
+.todo { background: var(--paper); border: 3px solid var(--coral); border-radius: 22px; padding: 1.2rem 1.3rem; margin: 0 0 1.6rem; box-shadow: var(--depth-2); background-image: linear-gradient(180deg, #fff, #fff7f3); }
+.todo h2 { margin: 0 0 0.3rem; }
+.todo .hint { margin: 0 0 0.8rem; }
+.todo-clear { border-color: #11aa5e; background-image: linear-gradient(180deg, #fff, #effaf3); }
+.todo-clear p { margin: 0; font-size: 1.08rem; }
+.todo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.todo-list a { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 0.8rem 1rem; box-shadow: var(--depth-1); transition: transform 0.15s ease, border-color 0.15s ease; }
+.todo-list a:hover { transform: translateX(5px); border-color: var(--coral); color: var(--ink); }
+.todo-n { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 1.2rem; background: var(--coral); background-image: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%); box-shadow: 0 -3px 5px rgba(184, 57, 13, 0.35) inset, 0 3px 6px rgba(37, 36, 36, 0.25); }
+.todo-t { flex: 1; min-width: 0; display: grid; }
+.todo-t strong { font-size: 1.12rem; }
+.todo-t small { color: var(--muted); }
+.todo-go { font-weight: 700; color: var(--coral-dark); white-space: nowrap; }
+.stamps-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; }
+.stamps-left { margin-left: auto; font-weight: 700; color: var(--coral-dark); background: #fff4ef; border-radius: 999px; padding: 0.15rem 0.8rem; font-size: 0.95rem; }
+.goal-bar { height: 14px; border-radius: 7px; background: #e9e3d8; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.18) inset; margin: 0 0 1rem; overflow: hidden; }
+.goal-bar i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(180deg, #ff9a6b, var(--coral)); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset; transform-origin: left; animation: goal 1s cubic-bezier(0.2, 0.9, 0.3, 1) 0.2s backwards; }
+.goal-0 { width: 4%; } .goal-1 { width: 20%; } .goal-2 { width: 40%; } .goal-3 { width: 60%; } .goal-4 { width: 80%; } .goal-5 { width: 100%; background: linear-gradient(180deg, #4fd38f, #11aa5e) !important; }
+@keyframes goal { 0% { transform: scaleX(0); } }
+.stamps-box { position: relative; }
+.stamp-new b { animation: stamp-big 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) 0.6s backwards !important; }
+@keyframes stamp-big { 0% { transform: scale(4) rotate(-30deg); opacity: 0; } 60% { transform: scale(0.9) rotate(-6deg); opacity: 1; } 100% { transform: rotate(-6deg); } }
+.stamp-toast { position: absolute; left: 1.2rem; top: -1.1rem; background: var(--teal); color: #fff; font-weight: 700; border-radius: 999px; padding: 0.3rem 1rem; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); animation: toast 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.7s both; }
+@media (max-width: 640px) { .todo-go { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dot-count, .goal-bar i, .stamp-new b, .stamp-toast { animation: none !important; } }

@@ -31,8 +31,9 @@
        ['📁', tr('Documentos completos', 'Documents complete'), checklist.length > 0 && checklist.every((x) => x.files.length)],
        ['🏆', tr('Caso completado', 'Case completed'), c.status === 'completed'],
      ]; const earned = stamps.filter((x) => x[2]).length; %>
-  <section class="stamps-box" aria-label="<%= tr('Sus logros en este caso', 'Your milestones on this case') %>">
-    <p class="stamps-title">⭐ <strong><%= earned %> <%= tr('de', 'of') %> <%= stamps.length %></strong> <%= tr('sellos ganados', 'stamps earned') %></p>
+  <section class="stamps-box" data-stamps="<%= c.id %>" data-earned="<%= earned %>" data-new="<%= tr('¡Nuevo sello ganado!', 'New stamp earned!') %>" aria-label="<%= tr('Sus logros en este caso', 'Your milestones on this case') %>">
+    <p class="stamps-title">⭐ <strong><%= earned %> <%= tr('de', 'of') %> <%= stamps.length %></strong> <%= tr('sellos ganados', 'stamps earned') %><% const leftN = stamps.length - earned; %><span class="stamps-left"><%= leftN === 0 ? tr('¡Completo!', 'Complete!') : leftN === 1 ? tr('Solo falta 1', 'Just 1 to go') : tr('Faltan ' + leftN, leftN + ' to go') %></span></p>
+    <div class="goal-bar" role="img" aria-label="<%= Math.round(earned / stamps.length * 100) %>%"><i class="goal-<%= earned %>"></i></div>
     <ol class="stamps">
       <% stamps.forEach(([icon, label, on]) => { %>
         <li class="<%= on ? 'stamp-on' : '' %>"><b aria-hidden="true"><%= on ? icon : '🔒' %></b><span><%= label %></span><span class="sr-only"> — <%= on ? tr('ganado', 'earned') : tr('pendiente', 'pending') %></span></li>
@@ -57,6 +58,7 @@
       <p class="eyebrow"><%= next.wait ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Su siguiente paso', 'Your next step') %></p>
       <h2><%= L(next.title) %></h2>
       <p><%= L(next.text) %></p>
+      <% if (next.wait && service && service.time) { %><p class="next-last">⏱ <%= tr('Plazo habitual de este servicio', 'Usual time for this service') %>: <strong><%= L(service.time) %></strong></p><% } %>
       <% if (last) { %><p class="next-last">🔔 <%= tr('Última novedad', 'Latest update') %>: <strong><%= eventLabel(last) %></strong> · <%= fmtDateTime(last.created_at) %></p><% } %>
     </div>
     <% if (next.href) { %><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>

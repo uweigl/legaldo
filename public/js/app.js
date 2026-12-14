@@ -91,6 +91,24 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   setTimeout(() => { burst(document.querySelector('.flash-ok.flash-lia img'), 26); burst(document.querySelector('.celebrate img'), 70); }, 350);
 
+  // A stamp earned since the last visit is revealed with its own moment. Only the count is remembered on this device.
+  const stampBox = document.querySelector('[data-stamps]');
+  if (stampBox) {
+    const key = 'ld-stamps-' + stampBox.dataset.stamps, earned = Number(stampBox.dataset.earned);
+    let seen = null;
+    try { seen = localStorage.getItem(key); localStorage.setItem(key, String(earned)); } catch (e) { /* private mode */ }
+    if (seen !== null && earned > Number(seen)) {
+      const fresh = [...stampBox.querySelectorAll('.stamp-on')].slice(Number(seen));
+      fresh.forEach((li) => li.classList.add('stamp-new'));
+      const tag = document.createElement('span'); tag.className = 'stamp-toast'; tag.setAttribute('role', 'status'); tag.textContent = '⭐ ' + stampBox.dataset.new;
+      stampBox.appendChild(tag);
+      setTimeout(() => { snd('stamp'); burst(fresh[fresh.length - 1].querySelector('b'), 22); }, 700);
+    }
+  }
+  // Show the number of pending items in the browser tab too
+  const dot = document.querySelector('.dot-count');
+  if (dot && !/^\(/.test(document.title)) document.title = '(' + parseInt(dot.textContent, 10) + ') ' + document.title;
+
   // Tap Lía and she celebrates for a moment
   document.addEventListener('click', (e) => {
     const bird = e.target.closest('.guide-bird, .next-mascot, .guide-solo');

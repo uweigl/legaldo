@@ -15,6 +15,21 @@ app.disable('x-powered-by');
 if (sec.PROD) app.set('trust proxy', 1);
 
 app.use(sec.securityHeaders);
+
+// How many things are genuinely waiting on this person right now. Shown as a badge; never inflated.
+function pendingFor(user) {
+  if (!user) return 0;
+  const { get } = require('./src/db');
+  if (user.role === 'admin') {
+    return get(`SELECT (SELECT COUNT(*) FROM cases WHERE unread_admin > 0 OR status = 'received' OR payment_status = 'reported')
+                     + (SELECT COUNT(*) FROM consultations WHERE status = 'requested' AND starts_at > ?) AS n`, new Date().toISOString()).n;
+  }
+  return get(`SELECT COUNT(*) AS n FROM cases c WHERE c.user_id = ? AND c.status NOT IN ('closed','completed') AND (
+      (c.quote_amount IS NOT NULL AND c.quote_accepted_at IS NULL)
+      OR (c.quote_accepted_at IS NOT NULL AND c.payment_status = 'none')
+      OR c.status = 'waiting_client' OR c.unread_client > 0
+      OR EXISTS (SELECT 1 FROM documents d WHERE d.case_id = c.id AND d.sign_requested = 1 AND d.signed_at IS NULL))`, user.id).n;
+}
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: sec.PROD ? '1d' : 0 }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 
@@ -49,6 +64,7 @@ app.use((req, res, next) => {
     csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
     year: new Date().getFullYear(),
     hasTemplates: anyPublished(),
+    pending: pendingFor(req.user),
   });
   // Pages with personal data must never be cached by shared caches.
   res.set('Cache-Control', 'no-store');

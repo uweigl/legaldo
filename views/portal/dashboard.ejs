@@ -14,6 +14,23 @@
 
   <% const todo = myCases.filter((c) => c.unread_client || (nexts[c.id] && !nexts[c.id].wait)).length; %>
   <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : (hr >= 21 || hr < 6) ? 'duerme' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Hay algo que le toca a usted. Abra el caso marcado con 👉 y le muestro qué hacer.', 'There is something for you to do. Open the case marked with 👉 and I will show you what to do.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
+  <% const todos = myCases.filter((c) => nexts[c.id] && !nexts[c.id].wait); const active = myCases.filter((c) => !['closed', 'completed'].includes(c.status)); %>
+  <% if (myCases.length) { %>
+  <section class="todo <%= todos.length ? '' : 'todo-clear' %>" aria-label="<%= tr('Lo que le toca a usted', 'What is yours to do') %>">
+    <% if (todos.length) { %>
+      <h2>👉 <%= todos.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do') : tr('Hoy le tocan ' + todos.length + ' cosas', 'You have ' + todos.length + ' things to do') %></h2>
+      <p class="hint"><%= tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.') %></p>
+      <ol class="todo-list">
+        <% todos.forEach((c, i) => { const nx = nexts[c.id]; const s = services.byId[c.service_id]; %>
+          <li><a href="<%= nx.href || '/portal/casos/' + c.id %>"><span class="todo-n"><%= i + 1 %></span><span class="todo-t"><strong><%= L(nx.title) %></strong><small><%= s ? L(s.name) : c.ref %></small></span><span class="todo-go"><%= L(nx.cta || { es: 'Abrir', en: 'Open' }) %> →</span></a></li>
+        <% }) %>
+      </ol>
+    <% } else { %>
+      <h2>✅ <%= tr('Usted está al día', 'You are all caught up') %></h2>
+      <p><%= active.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.') %></p>
+    <% } %>
+  </section>
+  <% } %>
   <h2><%= tr('Mis casos', 'My cases') %></h2>
   <% if (!myCases.length) { %>
     <div class="panel empty-state">
