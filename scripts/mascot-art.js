@@ -75,5 +75,8 @@ const poses = {
     `<g fill="${T}" font-family="Georgia,serif" font-weight="700"><text class="z1" x="146" y="52" font-size="16">z</text><text class="z2" x="160" y="38" font-size="20">z</text><text class="z3" x="176" y="22" font-size="24">Z</text></g>`),
 };
 for (const [k, v] of Object.entries(poses)) fs.writeFileSync(`${out}/mascota-${k}.svg`, v);
+// The same face as inline markup, so the page can make the eyes follow the pointer (styled in style.css).
+fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia-face.ejs'),
+  `<svg class="lia-face" viewBox="46 22 108 108" width="44" height="44" aria-hidden="true" focusable="false">${head(eyesOpen(), true).replace('class="pu"', 'class="pu" data-lia-eyes')}</svg>\n`);
 // Just the face, for small buttons: it blinks and looks around.
 fs.writeFileSync(`${out}/mascota-cara.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 22 108 108"><style>@media (prefers-reduced-motion:no-preference){.lid{animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}.pu{animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:none}50%,60%{transform:translateX(-3px)}70%,85%{transform:translateX(3px)}}}</style>${head(eyesOpen(), true)}</svg>\n`);

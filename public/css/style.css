@@ -850,3 +850,36 @@ main { animation: page-in 0.4s ease-out both; }
   .guide-pop .guide-say, .guide-pop .guide-bird, .stepper-lia, .stepper .current::after, .mini-bar i.on, .next-act .btn-xl, .task, .client-card, .tile-filters a, .area-tile, .svc-card, .req, .req-done, .drop.over .drop-zone, .fieldset-done > legend, .lia summary:hover img, .lia-nudge summary,
   .svc-card input:checked + span, .status-grid input:checked + span, .slot input:checked + span, .choice-row input:checked + span { animation: none !important; }
 }
+
+/* ---- More play ---- */
+.bit { position: fixed; z-index: 60; width: 9px; height: 13px; margin: -6px 0 0 -4px; border-radius: 2px; pointer-events: none; animation: bit 1.5s cubic-bezier(0.15, 0.7, 0.3, 1) both; }
+@keyframes bit { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), calc(var(--dy) + 220px)) rotate(var(--rot)); opacity: 0; } }
+.guide-bird, .next-mascot, .guide-solo { cursor: pointer; }
+.btn:active { transform: scale(0.96); }
+.is-busy { position: relative; color: transparent !important; pointer-events: none; }
+.is-busy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.4rem; height: 1.4rem; margin: -0.7rem 0 0 -0.7rem; border-radius: 50%; border: 3px solid var(--ink); border-right-color: transparent; animation: spin 0.7s linear infinite; }
+.btn-ghost.is-busy::after { border-color: var(--teal); border-right-color: transparent; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Inline face in the help button */
+.lia-face { width: 44px; height: 44px; background: var(--sand); border-radius: 50%; flex: none; }
+.lia-face .lid { animation: lia-blink 4.6s infinite; }
+.lia-face .pu { transition: transform 0.12s ease-out; }
+@keyframes lia-blink { 0%, 92%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
+.lia summary:hover .lia-face { animation: wiggle 0.6s ease-in-out; }
+/* Milestone stamps on a case */
+.stamps-box { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.2rem; margin: 1rem 0 1.5rem; }
+.stamps-title { margin: 0 0 0.7rem; font-size: 1.1rem; }
+.stamps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+.stamps li { display: grid; justify-items: center; gap: 0.3rem; text-align: center; font-size: 0.92rem; color: var(--muted); }
+.stamps b { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 3px dashed #c9bea7; font-size: 1.5rem; filter: grayscale(1); opacity: 0.6; }
+.stamp-on { color: var(--ink) !important; font-weight: 700; }
+.stamp-on b { border: 3px solid var(--coral); background: #fff4ef; filter: none; opacity: 1; box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(244, 90, 39, 0.35); animation: stamp 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+.stamp-on:nth-child(2) b { animation-delay: 0.15s; } .stamp-on:nth-child(3) b { animation-delay: 0.3s; } .stamp-on:nth-child(4) b { animation-delay: 0.45s; } .stamp-on:nth-child(5) b { animation-delay: 0.6s; }
+@keyframes stamp { 0% { transform: scale(2.2) rotate(-20deg); opacity: 0; } 100% { transform: rotate(-6deg); opacity: 1; } }
+/* Home hero: Lía takes more room */
+.hero .guide { margin-top: 1.4rem; }
+.hero .guide-bird { width: 132px; height: 132px; }
+.hero .guide-say { min-height: 4.6rem; display: flex; align-items: center; }
+.hero .guide-say strong { margin-right: 0.35rem; }
+@media (max-width: 640px) { .stamps { gap: 0.3rem; } .stamps b { width: 2.9rem; height: 2.9rem; font-size: 1.2rem; } .stamps li { font-size: 0.78rem; } .hero .guide-bird { width: 92px; height: 92px; } }
+@media (prefers-reduced-motion: reduce) { .is-busy::after { animation-duration: 2s; } .stamp-on b, .lia-face .lid, .lia summary:hover .lia-face { animation: none !important; } .btn:active { transform: none; } }

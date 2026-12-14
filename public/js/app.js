@@ -51,6 +51,68 @@ document.addEventListener('DOMContentLoaded', () => {
     scope.addEventListener('submit', (e) => { if (!e.target.matches('[data-drop]')) liaLine(guide, 'sending'); });
   });
 
+  // A burst of confetti from an element, for moments worth celebrating
+  const burst = (from, n) => {
+    if (calm || !from) return;
+    const r = from.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
+    const x = seen ? r.left + r.width / 2 : innerWidth / 2, y = seen ? r.top + r.height / 2 : innerHeight * 0.3;
+    const colors = ['#f45a27', '#193138', '#f2b400', '#11aa5e', '#2a8fa5'];
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('i'); b.className = 'bit'; b.setAttribute('aria-hidden', 'true');
+      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 180;
+      b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.background = colors[i % colors.length];
+      b.style.setProperty('--dx', Math.cos(ang) * dist + 'px'); b.style.setProperty('--dy', Math.sin(ang) * dist - 80 + 'px');
+      b.style.setProperty('--rot', Math.random() * 720 - 360 + 'deg'); b.style.animationDelay = Math.random() * 120 + 'ms';
+      if (i % 3 === 0) b.style.borderRadius = '50%';
+      document.body.appendChild(b); setTimeout(() => b.remove(), 1700);
+    }
+  };
+  setTimeout(() => { burst(document.querySelector('.flash-ok.flash-lia img'), 26); burst(document.querySelector('.celebrate img'), 70); }, 350);
+
+  // Tap Lía and she celebrates for a moment
+  document.addEventListener('click', (e) => {
+    const bird = e.target.closest('.guide-bird, .next-mascot, .guide-solo');
+    if (!bird || bird._busy) return;
+    const was = bird.getAttribute('src'); bird._busy = true;
+    bird.src = '/img/mascota-fiesta.svg'; burst(bird, 14);
+    setTimeout(() => { if (bird.getAttribute('src') === '/img/mascota-fiesta.svg') bird.src = was; bird._busy = false; }, 1600);
+  });
+
+  // On the home page Lía cycles through what the firm offers
+  document.querySelectorAll('[data-lia-guide][data-rotate]').forEach((guide) => {
+    if (calm) return;
+    const lines = JSON.parse(guide.dataset.rotate); let i = 0, paused = false;
+    guide.addEventListener('pointerenter', () => { paused = true; }); guide.addEventListener('pointerleave', () => { paused = false; });
+    setInterval(() => { if (paused || document.hidden) return; const l = lines[i++ % lines.length]; liaSet(guide, l[0], l[1]); }, 4500);
+  });
+
+  // The help button's eyes follow the pointer
+  const eyes = document.querySelector('[data-lia-eyes]');
+  if (eyes && !calm) {
+    let raf = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = eyes.ownerSVGElement.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120);
+        eyes.setAttribute('transform', 'translate(' + (dx / d * 4 * k).toFixed(1) + ' ' + (dy / d * 3.5 * k).toFixed(1) + ')');
+      });
+    }, { passive: true });
+  }
+
+  // A sent form shows it is working and cannot be sent twice
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (form.matches('[data-drop]')) return;
+    if (form._sent) { e.preventDefault(); return; }
+    form._sent = true;
+    const btn = e.submitter || form.querySelector('button[type=submit]');
+    if (btn) btn.classList.add('is-busy');
+    setTimeout(() => { form._sent = false; if (btn) btn.classList.remove('is-busy'); }, 8000);
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted) document.querySelectorAll('.is-busy').forEach((b) => b.classList.remove('is-busy')); });
+
   // Numbers count up when a page opens
   if (!calm) document.querySelectorAll('.stats strong, .tile-filters strong, .client-count strong').forEach((el) => {
     const n = Number(el.textContent.trim());
@@ -196,6 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const done = fields.filter((f) => f.value.trim()).length;
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
+      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) burst(box, 30);
+      box._seen = true;
       box.classList.toggle('form-progress-done', done === fields.length);
       const face = box.querySelector('[data-progress-lia]');
       if (face) { const src = '/img/mascota-' + (done === fields.length ? 'fiesta' : done ? 'firma' : 'docs') + '.svg'; if (!face.src.endsWith(src)) face.src = src; }

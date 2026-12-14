@@ -1,4 +1,4 @@
-<div class="guide<%= locals.small ? ' guide-small' : '' %><%= locals.live ? ' guide-live' : '' %>" data-lia-guide<% if (locals.lines) { %> data-lines="<%= JSON.stringify(lines) %>"<% } %>>
+<div class="guide<%= locals.small ? ' guide-small' : '' %><%= locals.live ? ' guide-live' : '' %>" data-lia-guide<% if (locals.rotate) { %> data-rotate="<%= JSON.stringify(rotate) %>"<% } %><% if (locals.lines) { %> data-lines="<%= JSON.stringify(lines) %>"<% } %>>
   <img class="guide-bird" src="/img/mascota-<%= locals.pose || 'guia' %>.svg" alt="" width="120" height="120">
   <p class="guide-say" aria-live="polite"><strong><%= firm.mascot %>:</strong> <span data-lia-text><%= say %></span></p>
 </div>

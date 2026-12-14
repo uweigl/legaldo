@@ -38,7 +38,7 @@
 </footer>
 <% if (locals.liaHelp) { %>
 <details class="lia no-print" data-lia>
-  <summary><img src="/img/mascota-cara.svg" alt="" width="44" height="44"><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
+  <summary><%- include('lia-face') %><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
   <div class="lia-panel">
     <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(liaHelp.title) %></strong></p>
     <ol><% liaHelp.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>

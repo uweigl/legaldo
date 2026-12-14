@@ -24,6 +24,21 @@
     <% }) %>
   </ol>
   <% } %>
+  <% const stamps = [
+       ['📨', tr('Caso enviado', 'Case sent'), true],
+       ['🤝', tr('Contratado', 'Hired'), !!c.quote_accepted_at],
+       ['💳', tr('Pago confirmado', 'Payment confirmed'), c.payment_status === 'paid'],
+       ['📁', tr('Documentos completos', 'Documents complete'), checklist.length > 0 && checklist.every((x) => x.files.length)],
+       ['🏆', tr('Caso completado', 'Case completed'), c.status === 'completed'],
+     ]; const earned = stamps.filter((x) => x[2]).length; %>
+  <section class="stamps-box" aria-label="<%= tr('Sus logros en este caso', 'Your milestones on this case') %>">
+    <p class="stamps-title">⭐ <strong><%= earned %> <%= tr('de', 'of') %> <%= stamps.length %></strong> <%= tr('sellos ganados', 'stamps earned') %></p>
+    <ol class="stamps">
+      <% stamps.forEach(([icon, label, on]) => { %>
+        <li class="<%= on ? 'stamp-on' : '' %>"><b aria-hidden="true"><%= on ? icon : '🔒' %></b><span><%= label %></span><span class="sr-only"> — <%= on ? tr('ganado', 'earned') : tr('pendiente', 'pending') %></span></li>
+      <% }) %>
+    </ol>
+  </section>
   <% const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx'; const last = c.events[0];
      const dropzone = (action, slot, big) => `<form method="post" action="${action}" enctype="multipart/form-data" class="drop${big ? ' drop-big' : ''}" data-drop data-max="15">
         ${csrfField}${slot === null ? '' : `<input type="hidden" name="slot" value="${slot}">`}
