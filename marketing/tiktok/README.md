@@ -1,6 +1,7 @@
 # Anuncio de TikTok · LegalDO (21 s, vertical 1080×1920)
 
-- `legaldo-tiktok-21s.mp4`: el video listo para subir. La pista de audio está en silencio: añada música o la locución de abajo al publicarlo.
+- `legaldo-tiktok-21s.mp4`: el video listo para subir, con música y efectos originales. No tiene locución: puede grabar la de abajo encima al publicarlo.
+- `make-audio.py` y `soundtrack.wav`: la banda sonora, generada por código (sin muestras ni música de terceros).
 - `ad.html`: la fuente. Cambie un texto ahí y vuelva a generar el video.
 
 ## Guion y locución (voz cercana, sin prisa)
