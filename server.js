@@ -40,6 +40,7 @@ app.use((req, res, next) => {
 
   const csrf = sec.ensureCsrf(req, res);
   Object.assign(res.locals, helpers(lang), {
+    liaHelp: require('./src/help').forPath(req.path),
     lang,
     firm,
     user: req.user,

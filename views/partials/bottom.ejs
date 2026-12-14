@@ -36,6 +36,20 @@
     <p>© <%= year %> <%= firm.name %></p>
   </div>
 </footer>
+<% if (locals.liaHelp) { %>
+<details class="lia no-print" data-lia>
+  <summary><img src="/img/mascota-cara.svg" alt="" width="44" height="44"><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
+  <div class="lia-panel">
+    <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(liaHelp.title) %></strong></p>
+    <ol><% liaHelp.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>
+    <p class="lia-links">
+      <a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a>
+      <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost btn-small" href="<%= user ? '/portal/consulta' : '/contacto' %>">📅 <%= tr('Hablar con un abogado', 'Talk to a lawyer') %></a><% } %>
+    </p>
+  </div>
+</details>
+<% } %>
+
 <% if (user) { const tabs = user.role === 'admin'
   ? [['/admin', '🏛️', tr('Oficina', 'Office')], ['/admin/casos', '🗂️', tr('Casos', 'Cases')], ['/admin/consultas', '📅', tr('Consultas', 'Calls')], ['/admin/clientes', '👥', tr('Clientes', 'Clients')]]
   : [['/portal', '🏠', tr('Mi portal', 'My portal')], ['/empezar', '➕', tr('Nuevo caso', 'New case')], ['/portal/consulta', '📅', tr('Consulta', 'Book')], ['/plantillas', '📄', tr('Plantillas', 'Templates')]];

@@ -20,7 +20,7 @@
   <% if (c.status !== 'closed') { %>
   <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress') %>">
     <% STEPS.forEach((s, i) => { %>
-      <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><span><%= L(STATUSES[s]) %></span></li>
+      <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><% if (i === step && c.status !== 'completed') { %><img class="stepper-lia" src="/img/mascota-cara.svg" alt="" width="44" height="44"><% } %><span><%= L(STATUSES[s]) %></span></li>
     <% }) %>
   </ol>
   <% } %>
@@ -37,7 +37,7 @@
 
   <% if (next) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step') %>">
-    <img class="next-mascot" src="/img/mascota-<%= next.wait ? 'espera' : 'guia' %>.svg" alt="" width="120" height="120">
+    <img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120">
     <div class="next-body">
       <p class="eyebrow"><%= next.wait ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Su siguiente paso', 'Your next step') %></p>
       <h2><%= L(next.title) %></h2>

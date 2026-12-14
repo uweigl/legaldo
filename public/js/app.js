@@ -156,6 +156,13 @@ document.addEventListener('DOMContentLoaded', () => {
     row.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; box.value = b.textContent; box.focus(); box.setSelectionRange(box.value.length, box.value.length); });
   });
 
+  // Lía's help bubble: close with Escape or a tap outside
+  const lia = document.querySelector('[data-lia]');
+  if (lia) {
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lia.open) { lia.open = false; lia.querySelector('summary').focus(); } });
+    document.addEventListener('click', (e) => { if (lia.open && !lia.contains(e.target)) lia.open = false; });
+  }
+
   // Booking: show one day at a time
   const tabs = document.getElementById('day-tabs');
   if (tabs) {

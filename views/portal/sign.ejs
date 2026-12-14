@@ -2,7 +2,7 @@
 <section class="wrap narrow section">
   <p><a href="/portal/casos/<%= c.id %>#documentos">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
   <h1><%= tr('Firmar documento', 'Sign document') %></h1>
-  <%- include('../partials/guide', { pose: 'docs', say: tr('Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.') }) %>
+  <%- include('../partials/guide', { pose: 'firma', say: tr('Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.') }) %>
   <%- include('../partials/errors') %>
   <div class="panel">
     <h2><%= d.original_name %></h2>
