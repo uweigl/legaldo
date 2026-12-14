@@ -32,15 +32,20 @@ r.get('/', (req, res) => {
     new Date(Date.now() - 3600e3).toISOString()
   );
   const myDocs = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
-  res.render('portal/dashboard', { title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
+  const nexts = {};
+  for (const row of myCases.slice(0, 20)) {
+    const c = cases.loadCase(row.id);
+    const n = c && nextStep(c, checklistFor(c));
+    if (n) nexts[row.id] = n;
+  }
+  res.render('portal/dashboard', { nexts, title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {
   cases.markRead(req.case, req.user);
   const c = req.case;
   const service = services.byId[c.service_id];
-  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const checklist = checklistFor(c);
   res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist) });
 });
 
@@ -48,6 +53,12 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
+
+function checklistFor(c) {
+  const service = services.byId[c.service_id];
+  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  return (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+}
 
 // The one thing the client should do now (or a reassurance that nothing is needed).
 function nextStep(c, checklist) {

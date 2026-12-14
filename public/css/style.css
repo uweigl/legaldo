@@ -538,7 +538,7 @@ body { font-size: 1.125rem; }
 .btn-xl { padding: 1.15rem 2.2rem; font-size: 1.25rem; font-weight: 700; border-radius: 14px; box-shadow: 0 6px 0 var(--coral-dark); }
 .btn-xl:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--coral-dark); }
 .btn-xl:active { transform: translateY(6px); box-shadow: none; }
-.btn-block { display: block; text-align: center; }
+.btn-block { display: block; width: 100%; text-align: center; }
 input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea { font-size: 1.1rem; min-height: 3.3rem; border-radius: 12px; border-width: 2px; }
 label, .label { font-size: 1.05rem; }
 input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
@@ -709,3 +709,34 @@ h1 .count, h2 .count { font-family: var(--sans); font-size: 1rem; font-weight: 6
 .agenda-big .consult-date strong { font-size: 1.2rem; }
 .agenda-today { border-color: var(--coral) !important; background: #fff4ef !important; }
 @media (max-width: 640px) { .task { flex-wrap: wrap; } .task .btn { width: 100%; text-align: center; } }
+
+/* Visual service picker */
+.area-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin: 0.4rem 0 1rem; }
+.area-tile { font: inherit; font-weight: 600; cursor: pointer; display: grid; justify-items: center; gap: 0.4rem; text-align: center; background: var(--paper); color: var(--ink); border: 3px solid var(--line); border-radius: 18px; padding: 0.9rem 0.4rem; line-height: 1.25; transition: transform 0.15s ease, border-color 0.15s ease; }
+.area-tile:hover { transform: translateY(-3px); border-color: var(--teal); }
+.area-tile[aria-pressed='true'] { border-color: var(--coral); background: #fff4ef; }
+.svc-group h3 { margin: 1rem 0 0.5rem; }
+.picker.js:not(.searching) .svc-group:not(.active) { display: none; }
+.picker.searching .area-tiles { display: none; }
+.svc-cards { display: grid; gap: 0.5rem; }
+.svc-card { position: relative; display: block; cursor: pointer; font-weight: 400; }
+.svc-card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.svc-card span { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); padding: 0.85rem 1rem 0.85rem 3rem; font-size: 1.05rem; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.svc-card span::before { content: ""; position: absolute; left: 1rem; top: 50%; width: 1.3rem; height: 1.3rem; margin-top: -0.65rem; border-radius: 50%; border: 2px solid #b9ae98; background: #fff; }
+.svc-card em { font-style: normal; font-weight: 700; white-space: nowrap; color: var(--coral-dark); }
+.svc-card span:hover { border-color: var(--teal); }
+.svc-card input:checked + span { border-color: var(--coral); background: #fff4ef; }
+.svc-card input:checked + span::before { border-color: var(--coral); background: var(--coral); box-shadow: inset 0 0 0 4px #fff; }
+.svc-card input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+.svc-other { margin-top: 1rem; }
+.cheer { margin: 0.4rem 0 0; font-weight: 600; color: var(--muted); }
+.cheer-ok { color: #0c7a43; }
+/* Bigger booking controls */
+.day-tab { font-size: 1.05rem; padding: 0.7rem 1.1rem; border-radius: 12px; border-width: 2px; }
+.slot span { padding: 0.8rem 0.4rem; border-radius: 12px; border-width: 2px; font-size: 1.08rem; }
+.slot input:checked + span { background: var(--coral); border-color: var(--coral); color: var(--ink); transform: scale(1.04); }
+.slot input:checked + span small { color: var(--ink); }
+/* Next step on portal case rows */
+.row-next { display: block; margin-top: 0.4rem; font-weight: 700; color: var(--coral-dark); }
+.row-wait { color: var(--muted); font-weight: 500; }
+@media (max-width: 640px) { .area-tiles { grid-template-columns: repeat(2, 1fr); } .svc-card span { flex-direction: column; align-items: flex-start; gap: 0.2rem; } }

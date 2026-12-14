@@ -11,24 +11,42 @@
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Su caso', '1. Your case') %></legend>
-      <div class="field">
-        <label for="service"><%= tr('¿Qué necesita?', 'What do you need?') %></label>
-        <select id="service" name="service" required>
-          <option value=""><%= tr('Elija un servicio', 'Choose a service') %></option>
+      <% const AREA_ICON = { formar: '🚀', operar: '🗂️', pi: '💡', contratos: '🤝', inmobiliario: '🏠', familia: '👨‍👩‍👧', patrimonio: '🌳', planes: '⭐' };
+         const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : '';
+         const priceOf = (s) => s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : tr('Se cotiza', 'By quote'); %>
+      <div class="field picker" id="svc-picker" data-picker data-open="<%= openArea %>">
+        <span class="label" id="svc-label"><%= tr('¿Qué necesita?', 'What do you need?') %></span>
+        <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar servicio', 'Search services') %></span>
+          <input type="search" data-filter-input="#svc-picker" placeholder="<%= tr('Escriba, por ejemplo: divorcio, marca, SRL…', 'Type, for example: divorce, trademark, SRL…') %>"></label>
+        <div class="area-tiles" hidden data-area-tiles>
           <% services.areas.forEach((a) => { %>
-            <optgroup label="<%= L(a.name) %>">
-              <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-                <option value="<%= s.id %>" <%= form.service === s.id ? 'selected' : '' %>><%= L(s.name) %> · <%= s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : tr('se cotiza', 'by quote') %></option>
-              <% }) %>
-            </optgroup>
+            <button type="button" class="area-tile" data-area="<%= a.id %>" aria-pressed="false"><img src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56"><span><%= L(a.name) %></span></button>
           <% }) %>
-          <option value="otro" <%= form.service === 'otro' ? 'selected' : '' %>><%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %></option>
-        </select>
+        </div>
+        <% services.areas.forEach((a) => { %>
+          <div class="svc-group" data-area="<%= a.id %>" data-filter-group role="radiogroup" aria-labelledby="svc-label">
+            <h3><%= AREA_ICON[a.id] || '' %> <%= L(a.name) %></h3>
+            <div class="svc-cards">
+              <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
+                <label class="svc-card" data-filter-item>
+                  <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %>>
+                  <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
+                </label>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+        <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio. Elija «Otro asunto» y cuéntenos.', 'We could not find that service. Choose “Something else” and tell us.') %></p>
+        <label class="svc-card svc-other">
+          <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %>>
+          <span><strong>🤔 <%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %></strong><em><%= tr('Le orientamos', 'We will guide you') %></em></span>
+        </label>
       </div>
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
-        <textarea id="description" name="description" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint"><%= form.description || '' %></textarea>
+        <textarea id="description" name="description" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
         <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su portal.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your portal.') %></p>
+        <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.') %>"></p>
       </div>
     </fieldset>
 
@@ -42,7 +60,7 @@
 
     <%- include('partials/consent') %>
     <p class="hint"><%= tr('El precio que ve junto al servicio son los honorarios de la firma; lo confirma en el siguiente paso, sin esperar cotización. Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'The price shown next to the service is the firm’s fee; you confirm it in the next step, with no quote to wait for. Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>
-    <div><button class="btn btn-large" type="submit"><%= tr('Enviar mi caso', 'Send my case') %></button></div>
+    <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case') %></button></div>
   </form>
 </section>
 <%- include('partials/bottom') %>

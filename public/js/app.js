@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const q = norm(box.value.trim());
       let shown = 0;
       scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent).includes(q); el.hidden = !hit; if (hit) shown++; });
-      scope.querySelectorAll('[data-check-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
+      scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
+      scope.classList.toggle('searching', !!q);
       if (none) none.hidden = shown > 0;
     });
   });
@@ -76,6 +77,44 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-expanded', String(open));
     });
   }
+
+  // Intake: pick an area tile first, then a service card
+  document.querySelectorAll('[data-picker]').forEach((picker) => {
+    const tiles = picker.querySelector('[data-area-tiles]');
+    const buttons = [...tiles.querySelectorAll('.area-tile')];
+    const groups = [...picker.querySelectorAll('.svc-group')];
+    const open = (area, scroll) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+      groups.forEach((g) => g.classList.toggle('active', g.dataset.area === area));
+      const g = groups.find((x) => x.dataset.area === area);
+      if (g && scroll) g.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    tiles.hidden = false;
+    picker.classList.add('js');
+    buttons.forEach((b) => b.addEventListener('click', () => open(b.dataset.area, true)));
+    if (picker.dataset.open) open(picker.dataset.open, false);
+  });
+
+  // Encouragement under a text box as the visitor writes
+  document.querySelectorAll('[data-encourage]').forEach((box) => {
+    const out = document.getElementById(box.dataset.encourage);
+    if (!out) return;
+    const upd = () => {
+      const n = box.value.trim().length, min = Number(box.getAttribute('minlength')) || 1;
+      out.hidden = n === 0;
+      out.textContent = n >= min ? '✅ ' + out.dataset.ok : '✍️ ' + out.dataset.short;
+      out.classList.toggle('cheer-ok', n >= min);
+    };
+    box.addEventListener('input', upd); upd();
+  });
+
+  // Booking: confirm the chosen day and time in words
+  const slotSummary = document.getElementById('slot-summary');
+  if (slotSummary) document.addEventListener('change', (e) => {
+    if (e.target.name !== 'slot') return;
+    slotSummary.querySelector('strong').textContent = e.target.dataset.slotLabel;
+    slotSummary.hidden = false;
+  });
 
   // Booking: show one day at a time
   const tabs = document.getElementById('day-tabs');

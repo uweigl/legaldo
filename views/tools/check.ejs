@@ -5,6 +5,7 @@
   <h1><%= L(tool.name) %></h1>
   <p class="lead"><%= L(tool.text) %></p>
 
+  <% if (!result) { %><%- include('../partials/guide', { pose: 'guia', small: true, say: tr('Responda con calma; no hay respuestas malas. Al final le doy su resultado y qué hacer.', 'Take your time; there are no wrong answers. At the end I give you your result and what to do.') }) %><% } %>
   <% if (result) { %>
   <div class="panel panel-accent" id="resultado">
     <% const pct = result.total ? Math.round((result.ok / result.total) * 100) : 100; const tone = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'; %>

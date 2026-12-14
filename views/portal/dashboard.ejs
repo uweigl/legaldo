@@ -12,8 +12,8 @@
     </p>
   </div>
 
-  <% const todo = myCases.filter((c) => c.unread_client).length; %>
-  <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Tiene novedades. Abra el caso marcado y le muestro su siguiente paso.', 'You have news. Open the marked case and I will show you your next step.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
+  <% const todo = myCases.filter((c) => c.unread_client || (nexts[c.id] && !nexts[c.id].wait)).length; %>
+  <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Hay algo que le toca a usted. Abra el caso marcado con 👉 y le muestro qué hacer.', 'There is something for you to do. Open the case marked with 👉 and I will show you what to do.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
   <h2><%= tr('Mis casos', 'My cases') %></h2>
   <% if (!myCases.length) { %>
     <div class="panel empty-state">
@@ -21,14 +21,15 @@
       <p><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
     </div>
   <% } else { %>
-    <ul class="case-list">
-      <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
+    <ul class="case-list big-rows">
+      <% myCases.forEach((c) => { const s = services.byId[c.service_id]; const nx = nexts[c.id]; %>
         <li>
           <a class="case-row" href="/portal/casos/<%= c.id %>">
             <span class="case-ref"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40"><%= c.ref %></span>
             <span class="case-name"><%= s ? L(s.name) : c.service_id %>
               <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
-              <% if (c.unread_client) { %><span class="badge badge-new"><%= tr('Novedades', 'New activity') %></span><% } %>
+              <% if (nx) { %><span class="row-next <%= nx.wait ? 'row-wait' : '' %>"><%= nx.wait ? '⏳' : '👉' %> <%= nx.wait ? '' : tr('Su siguiente paso: ', 'Your next step: ') %><%= L(nx.title) %></span><% } else if (c.status === 'completed') { %><span class="row-next row-wait">🎉 <%= tr('¡Completado!', 'Completed!') %></span><% } %>
+              <% if (c.unread_client) { %><span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %>
             </span>
             <span class="badge badge-<%= c.status %>"><%= statusLabel(c.status) %></span>
             <span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(c.updated_at) %></span>

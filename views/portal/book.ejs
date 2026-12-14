@@ -25,7 +25,7 @@
           <div class="slot-grid">
             <% d.slots.forEach((s) => { %>
               <label class="slot">
-                <input type="radio" name="slot" value="<%= s %>" required>
+                <input type="radio" name="slot" value="<%= s %>" required data-slot-label="<%= fmtDay(d.date) %>, <%= fmtTime(s) %>">
                 <span><%= fmtTime(s) %> <small class="slot-local" data-iso="<%= s %>"></small></span>
               </label>
             <% }) %>
@@ -38,9 +38,9 @@
       <legend><%= tr('2. Detalles', '2. Details') %></legend>
       <div class="field">
         <span class="label" id="mode-label"><%= tr('¿Cómo prefiere la consulta?', 'How would you like to meet?') %></span>
-        <div class="radio-row" role="radiogroup" aria-labelledby="mode-label">
+        <div class="status-grid" role="radiogroup" aria-labelledby="mode-label">
           <% Object.keys(MODES).forEach((m, i) => { %>
-            <label class="check"><input type="radio" name="mode" value="<%= m %>" <%= i === 0 ? 'checked' : '' %>> <span><%= modeLabel(m) %></span></label>
+            <label><input type="radio" name="mode" value="<%= m %>" <%= i === 0 ? 'checked' : '' %>><span><b aria-hidden="true"><%= ({ video: '🎥', whatsapp: '💬', phone: '📞' })[m] || '📅' %></b><%= modeLabel(m) %></span></label>
           <% }) %>
         </div>
       </div>
@@ -61,7 +61,8 @@
       </div>
     </fieldset>
     <p class="hint"><%= tr('Le confirmaremos la consulta y el enlace de la reunión en su portal.', 'We will confirm the consultation and the meeting link in your portal.') %></p>
-    <div><button class="btn btn-large" type="submit"><%= tr('Solicitar consulta', 'Request consultation') %></button></div>
+    <p class="big-ok" id="slot-summary" hidden aria-live="polite">📅 <%= tr('Su consulta', 'Your consultation') %>: <strong></strong></p>
+    <div><button class="btn btn-xl btn-block" type="submit">📅 <%= tr('Solicitar consulta', 'Request consultation') %></button></div>
   </form>
   <% } %>
 </section>
