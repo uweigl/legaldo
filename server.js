@@ -15,6 +15,7 @@ app.disable('x-powered-by');
 if (sec.PROD) app.set('trust proxy', 1);
 
 app.use(sec.securityHeaders);
+app.use(require('./src/perf'));
 
 // How many things are genuinely waiting on this person right now. Shown as a badge; never inflated.
 function pendingFor(user) {
@@ -112,6 +113,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(require('./src/seo'));
 app.use(sec.csrfProtect);
 
 // Private and account pages must stay out of search engines.
@@ -120,6 +122,11 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/', require('./src/routes/sitemap'));
+app.use('/', require('./src/routes/service-pages'));
+app.use('/', require('./src/routes/area-pages'));
+app.use('/', require('./src/routes/place-pages'));
+app.use('/', require('./src/routes/faq'));
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));
 app.use('/', library.pub);
