@@ -226,6 +226,59 @@ document.addEventListener('DOMContentLoaded', () => {
   // The seal is pressed onto a signature record when it comes into view
   document.querySelectorAll('[data-seal]').forEach((s) => setTimeout(() => { s.classList.add('is-pressed'); snd('stamp'); buzz(25); }, 500));
 
+  // ---- Context: what this visitor was doing, where their clock is, what language their device speaks ----
+  // Everything here stays on the device (localStorage); nothing is sent to the server.
+  const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } } };
+  const fresh = (o, days) => o && o.t && Date.now() - o.t < days * 864e5;
+  const guideLive = document.querySelector('[data-lia-guide]');
+
+  // The services page: Leo talks about the service under the pointer, and the last one looked at is remembered
+  document.querySelectorAll('[data-svc-say]').forEach((card) => {
+    const tell = () => liaSet(guideLive, 'idea', card.dataset.svcSay);
+    card.addEventListener('pointerenter', tell); card.addEventListener('focusin', tell);
+    card.addEventListener('click', () => { tell(); store.set('ld-last-service', { id: card.id, name: card.dataset.svcName, t: Date.now() }); });
+  });
+  document.querySelectorAll('.svc-card input[name="service"]').forEach((r) => r.addEventListener('change', () => {
+    const name = r.parentNode.querySelector('strong'); if (name && r.value) store.set('ld-last-service', { id: r.value, name: name.textContent, t: Date.now() });
+  }));
+  const cont = document.querySelector('[data-continue]'), last = store.get('ld-last-service');
+  if (cont && fresh(last, 14)) {
+    cont.querySelector('span').textContent = cont.dataset.text.replace('{s}', last.name);
+    cont.querySelector('a').href = '/empezar?servicio=' + encodeURIComponent(last.id);
+    cont.querySelector('.x').addEventListener('click', () => { store.del('ld-last-service'); cont.hidden = true; });
+    cont.hidden = false;
+  }
+
+  // A half-written case description survives a closed tab for a week, on this device only
+  document.querySelectorAll('textarea[data-draft]').forEach((ta) => {
+    const key = 'ld-draft-' + ta.dataset.draft, saved = store.get(key); let timer;
+    if (!ta.value && fresh(saved, 7) && saved.v) {
+      ta.value = saved.v; ta.dispatchEvent(new Event('input', { bubbles: true }));
+      liaSet(guideLive, 'ok', ta.dataset.draftSay);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-small draft-clear'; b.textContent = ta.dataset.draftClear;
+      b.addEventListener('click', () => { store.del(key); ta.value = ''; ta.dispatchEvent(new Event('input', { bubbles: true })); b.remove(); ta.focus(); });
+      ta.after(b);
+    }
+    ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => (ta.value.trim() ? store.set(key, { v: ta.value, t: Date.now() }) : store.del(key)), 500); });
+    if (ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); store.del(key); store.del('ld-last-service'); });
+  });
+
+  // Visitors whose clock is not on Santo Domingo time are told both times
+  const abroad = document.querySelector('[data-abroad]');
+  if (abroad) {
+    const loc = document.documentElement.lang === 'en' ? 'en-US' : 'es-DO', o = { hour: 'numeric', minute: '2-digit' }, now = new Date();
+    const rd = new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'America/Santo_Domingo' }, o)).format(now), mine = new Intl.DateTimeFormat(loc, o).format(now);
+    if (rd !== mine) { abroad.querySelector('span').textContent = abroad.dataset.text.replace('{local}', mine).replace('{rd}', rd); abroad.hidden = false; }
+  }
+
+  // A device set to English is offered the English site once
+  const offer = document.querySelector('[data-lang-offer]');
+  if (offer && /^en\b/i.test(navigator.language || '') && !store.get('ld-lang-offer')) {
+    offer.hidden = false;
+    offer.querySelector('.x').addEventListener('click', () => { store.set('ld-lang-offer', 1); offer.hidden = true; });
+    offer.querySelector('a').addEventListener('click', () => store.set('ld-lang-offer', 1));
+  }
+
   // The office clock: Santo Domingo time, kept current for clients abroad
   const rdClock = document.querySelector('[data-rd-clock]');
   if (rdClock) {

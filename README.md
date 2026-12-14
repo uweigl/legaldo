@@ -125,3 +125,10 @@ The portal uses behavioural design that tells the truth: a to-do panel with only
 ## Touch and security cues
 
 Paper grain, card-stock edges, carved form fields, press-down cards, key-like checkboxes, a ripple from the point pressed and a short vibration on phones that support it (`navigator.vibrate`; iPhones do not). Logged-in pages carry a "private area" plate; it mentions the encrypted connection only when the request really arrived over HTTPS. The signature record shows a pressed "firma electrónica registrada" seal on screen only (never printed), so it cannot be mistaken for a notarial seal.
+
+## Context
+
+- **Office status** (`src/office.js`): "open now / opens tomorrow at 9" on the home page, contact page and Leo's help panel, from the same hours as the booking calendar. It does not know about one-off closed days.
+- **On the visitor's device only** (localStorage, never sent to the server): the last service they looked at (offered again on the home page for 14 days), a half-written case description (restored for 7 days, cleared on sending, with a button to clear it), and whether they dismissed the English offer.
+- Visitors whose clock differs from Santo Domingo see both times; a device set to English is offered the English site once.
+- On the services page Leo describes the service under the pointer (time and number of documents).

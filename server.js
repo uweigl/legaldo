@@ -57,6 +57,7 @@ app.use((req, res, next) => {
   Object.assign(res.locals, helpers(lang), {
     liaHelp: require('./src/help').forPath(req.path),
     quotes: require('./config/quotes'),
+    office: require('./src/office').status(),
     secureConn: req.secure,
     patria: require('./config/fechas').today(),
     rdTime: new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),

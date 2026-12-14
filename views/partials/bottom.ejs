@@ -46,6 +46,7 @@
   <div class="lia-panel">
     <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(liaHelp.title) %></strong></p>
     <ol><% liaHelp.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>
+    <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
     <p class="lia-links">
       <a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a>
       <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost btn-small" href="<%= user ? '/portal/consulta' : '/contacto' %>">📅 <%= tr('Hablar con un abogado', 'Talk to a lawyer') %></a><% } %>

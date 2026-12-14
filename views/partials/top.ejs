@@ -47,6 +47,7 @@
     </nav>
   </div>
 </header>
+<% if (lang === 'es') { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>👋 Prefer to read this in English?</span> <a class="btn btn-small" href="/lang/en">Switch to English</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>

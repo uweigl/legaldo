@@ -44,7 +44,7 @@
       </div>
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
-        <textarea id="description" name="description" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
+        <textarea id="description" name="description" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
         <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su portal.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your portal.') %></p>
         <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.') %>"></p>
       </div>

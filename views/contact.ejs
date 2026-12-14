@@ -2,6 +2,7 @@
 <section class="wrap narrow section">
   <p class="eyebrow"><%= tr('Contacto', 'Contact') %></p>
   <h1><%= tr('Hable con la firma', 'Talk to the firm') %></h1>
+  <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
   <p class="lead"><%= tr('Respondemos en un día laborable. Para proteger su confidencialidad, los detalles de su caso se tratan dentro del portal.', 'We reply within one business day. To protect your confidentiality, case details are handled inside the portal.') %></p>
   <div class="tpl-grid">
     <a class="tpl-card" href="/empezar"><strong><%= tr('Enviar mi caso', 'Send my case') %></strong><span><%= tr('Elija el servicio, vea el precio y contrate.', 'Pick the service, see the price and hire.') %></span></a>
