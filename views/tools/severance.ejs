@@ -15,7 +15,7 @@
     </tbody></table>
     <% if (result.fullVacation) { %><p class="hint"><%= tr('Si además no disfrutó las vacaciones del último año completo, sume', 'If the last full year’s vacation was also not taken, add') %> <%= result.fullVacation %> <%= tr('días de salario.', 'days of salary.') %></p><% } %>
     <p class="hint"><%= tr('Cálculo simplificado según los artículos 76, 80, 177-180 y 219 del Código de Trabajo, con el salario mensual indicado. No incluye la participación en los beneficios, comisiones, horas extras ni salarios pendientes.', 'Simplified calculation under articles 76, 80, 177-180 and 219 of the Labor Code, using the monthly salary given. It excludes profit sharing, commissions, overtime and unpaid wages.') %></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=laboral"><%= tr('Consultar mi caso laboral', 'Ask about my employment case') %></a></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('Consultar mi caso laboral', 'Ask about my employment case') %></a></p>
   </div>
   <% } else if (tried) { %><p class="flash flash-error"><%= tr('Revise el salario y las fechas: la salida debe ser posterior al ingreso.', 'Check the salary and dates: the end date must be after the start date.') %></p><% } %>
   <form method="get" action="/herramientas/prestaciones-laborales#resultado" class="form">

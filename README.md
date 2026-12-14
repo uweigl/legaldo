@@ -175,3 +175,7 @@ The 🔎 button in the header (or `/`, or Ctrl/⌘+K) opens one search box over 
 ## Live conversation
 
 An open case page (client or lawyer) asks `…/casos/:id/mensajes.json` every 12 seconds while the tab is visible. New messages appear on their own, sending no longer reloads the page, and when something else on the case changes (status, fee, payment, documents) a "Hay novedades" notice offers a refresh. If the check fails it backs off up to two minutes and the page still works by ordinary form posts. The lawyer gets quick replies that depend on where the case stands.
+
+## Wider catalog
+
+The catalog now has 119 services in 13 areas. Added areas: immigration and citizenship, employee rights, claims and disputes, foreign investment and tourism, and documents and errands from a distance; plus compliance, family and real-estate additions. Every added service is "by quote" until the firm sets its fee. **Before launch the lawyer must confirm the firm takes each kind of matter** (criminal, labor litigation and immigration in particular) and check each description and the laws it names; remove from `config/services.js` whatever the firm does not offer.
