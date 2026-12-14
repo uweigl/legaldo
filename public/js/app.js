@@ -630,6 +630,31 @@ document.addEventListener('click', (e) => {
 
 // Template library: live search, and "select all" in the lawyer's list.
 (function () {
+  // On a phone each category opens with four templates; one tap shows the rest
+  document.querySelectorAll('[data-tpl-more]').forEach((btn) => {
+    const sec = btn.closest('.tpl-section'), more = btn.textContent;
+    sec.classList.add('is-short');
+    btn.addEventListener('click', () => {
+      const open = sec.classList.toggle('is-short') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? btn.dataset.less : more;
+      if (!open) sec.scrollIntoView({ block: 'start' });
+    });
+  });
+  // A category reached from a link opens in full
+  const openHash = () => { const s = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); const b = s && s.classList.contains('is-short') && s.querySelector('[data-tpl-more]'); if (b) b.click(); };
+  openHash(); addEventListener('hashchange', openHash);
+
+  // The lawyer's case page: unsaved internal notes are saved when another form on the page is sent
+  const notes = document.getElementById('notes');
+  if (notes && notes.form) {
+    const first = notes.value;
+    document.addEventListener('submit', (e) => {
+      if (e.defaultPrevented || e.target === notes.form || notes.value === first) return;
+      try { fetch(notes.form.action, { method: 'POST', body: new URLSearchParams(new FormData(notes.form)), keepalive: true, credentials: 'same-origin' }); } catch (_) {}
+    });
+  }
+
   const box = document.querySelector('[data-tpl-filter]');
   if (box) {
     const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -640,6 +665,7 @@ document.addEventListener('click', (e) => {
       cards.forEach((c) => { c.el.hidden = !words.every((w) => c.text.includes(w)); if (!c.el.hidden) shown++; });
       document.querySelectorAll('.tpl-section').forEach((s) => { s.hidden = !s.querySelector('.tpl-card:not([hidden])'); });
       box.querySelector('[data-tpl-none]').hidden = shown > 0;
+      document.body.classList.toggle('tpl-searching', words.length > 0);
     });
   }
   document.addEventListener('click', (e) => {

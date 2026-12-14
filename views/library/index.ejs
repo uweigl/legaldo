@@ -33,6 +33,7 @@
       </a>
     <% }) %>
   </div>
+  <% if (items.length > 4) { %><p class="tpl-more"><button class="btn btn-ghost" type="button" data-tpl-more aria-expanded="false" data-less="<%= tr('Ver menos', 'Show fewer') %>"><%= tr('Ver las ' + items.length + ' plantillas', 'Show all ' + items.length + ' templates') %></button></p><% } %>
 </section>
 <% }) %>
 
