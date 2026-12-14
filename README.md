@@ -112,3 +112,9 @@ Each pose file carries its own animation in a `<style>` block (waving, signing, 
 ## Motivation design (what is and is not used)
 
 The portal uses behavioural design that tells the truth: a to-do panel with only what is really waiting on the client, a pending count in the navigation and browser tab (computed in `pendingFor` in `server.js`), a goal bar and milestone stamps per case, a reveal when a stamp was earned since the last visit, the service's usual time while the firm is working, and an explicit "you are all caught up, you can close this page" state. Deliberately not used: countdowns or invented deadlines, scarcity or social-proof numbers, streaks, guilt messages, or random rewards.
+
+## Dominican identity
+
+- **Colours**: the palette is the flag's blue (`#002d62`), red (`#ce1126`) and white, with a tricolour ribbon across the top of every page. The art (Leo, icons, logo) uses the same colours; Leo is regenerated with `node scripts/mascot-art.js public/img`.
+- **Words of the Padres de la Patria**: `config/quotes.js` holds quotes from Duarte and Sánchez with their sources. The home page rotates through them and the footer shows one per day. They are quoted in Spanish; the English site adds our own translation beneath. Check wording against the *Ideario de Duarte* before adding or editing any, and do not add a quote without a source.
+- The site uses the flag's colours, not the flag or the coat of arms themselves.

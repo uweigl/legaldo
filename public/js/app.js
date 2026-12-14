@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calm || !from) return;
     const r = from.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
     const x = seen ? r.left + r.width / 2 : innerWidth / 2, y = seen ? r.top + r.height / 2 : innerHeight * 0.3;
-    const colors = ['#f45a27', '#193138', '#f2b400', '#11aa5e', '#2a8fa5'];
+    const colors = ['#ce1126', '#002d62', '#f2b400', '#11aa5e', '#2f6fc4'];
     for (let i = 0; i < n; i++) {
       const b = document.createElement('i'); b.className = 'bit'; b.setAttribute('aria-hidden', 'true');
       const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 180;
@@ -187,10 +187,62 @@ document.addEventListener('DOMContentLoaded', () => {
   // For the biggest moments Leo flies across the screen
   const flyBy = () => {
     if (calm) return;
-    const f = document.createElement('img'); f.src = '/img/mascota-fiesta.svg'; f.alt = ''; f.className = 'fly-by'; f.setAttribute('aria-hidden', 'true');
+    const f = document.createElement('img'); f.src = '/img/mascota-vuela.svg'; f.alt = ''; f.className = 'fly-by'; f.setAttribute('aria-hidden', 'true');
     document.body.appendChild(f); setTimeout(() => f.remove(), 3200);
   };
   if (document.querySelector('.celebrate')) setTimeout(flyBy, 500);
+
+  // While the next page loads, Leo flies along a bar at the top so a slow connection never looks frozen
+  const startNav = () => {
+    if (document.querySelector('.nav-prog')) return;
+    const bar = document.createElement('div'); bar.className = 'nav-prog'; bar.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('i'), leo = document.createElement('img'); leo.src = '/img/mascota-vuela.svg'; leo.alt = '';
+    bar.appendChild(fill); bar.appendChild(leo); document.body.appendChild(bar);
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    if (/^\/(portal\/archivos|admin\/archivos)/.test(u.pathname)) return;
+    startNav();
+  });
+  document.addEventListener('submit', (e) => { if (!e.defaultPrevented) startNav(); });
+  addEventListener('pageshow', () => document.querySelectorAll('.nav-prog').forEach((x) => x.remove()));
+
+  // Founding fathers' quotes take turns; they hold still while read (hover, focus) and for reduced motion
+  document.querySelectorAll('[data-quotes]').forEach((stage) => {
+    const qs = [...stage.children], dots = [...stage.parentNode.querySelectorAll('.patria-dots i')];
+    if (qs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = Math.max(0, qs.findIndex((q) => q.classList.contains('is-on'))), hold = false;
+    stage.addEventListener('pointerenter', () => { hold = true; }); stage.addEventListener('pointerleave', () => { hold = false; });
+    setInterval(() => {
+      if (hold || document.hidden) return;
+      qs[i].classList.remove('is-on'); if (dots[i]) dots[i].classList.remove('is-on');
+      i = (i + 1) % qs.length;
+      qs[i].classList.add('is-on'); if (dots[i]) dots[i].classList.add('is-on');
+    }, 8000);
+  });
+
+  // The dark next-step card is lit from wherever the pointer is
+  document.querySelectorAll('.next').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(0) + '%'); el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(0) + '%');
+  }, { passive: true }));
+
+  // New passwords get an honest strength bar (length and variety), and Leo reacts to it
+  document.querySelectorAll('input[autocomplete="new-password"]').forEach((input) => {
+    const meter = document.createElement('div'); meter.className = 'pw-meter'; meter.setAttribute('aria-live', 'polite');
+    const bar = document.createElement('i'), label = document.createElement('span'); meter.appendChild(bar); meter.appendChild(label);
+    (input.closest('.pw-wrap') || input).after(meter);
+    const en = document.documentElement.lang === 'en', min = Number(input.getAttribute('minlength')) || 10;
+    input.addEventListener('input', () => {
+      const v = input.value, kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]/].filter((re) => re.test(v)).length;
+      const level = !v ? 0 : v.length < min ? 1 : (v.length >= 14 && kinds >= 2) || (v.length >= 12 && kinds >= 3) ? 3 : 2;
+      meter.className = 'pw-meter pw-' + level;
+      label.textContent = ['', en ? 'Too short: ' + (min - v.length) + ' more' : 'Muy corta: faltan ' + (min - v.length), en ? 'Good' : 'Bien', en ? 'Strong' : 'Fuerte'][level];
+    });
+  });
 
   // A sent form shows it is working and cannot be sent twice
   document.addEventListener('submit', (e) => {

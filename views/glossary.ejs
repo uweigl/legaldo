@@ -2,6 +2,7 @@
 <section class="wrap narrow section">
   <p class="eyebrow"><%= tr('Glosario', 'Glossary') %></p>
   <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
+  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.') }) %>
   <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const letters = [...new Set(sorted.map((t) => t.term[0].toUpperCase()))]; %>
   <nav class="filters" aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
   <% letters.forEach((l) => { %>

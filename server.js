@@ -56,6 +56,8 @@ app.use((req, res, next) => {
   const csrf = sec.ensureCsrf(req, res);
   Object.assign(res.locals, helpers(lang), {
     liaHelp: require('./src/help').forPath(req.path),
+    quotes: require('./config/quotes'),
+    quoteOfDay: require('./config/quotes')[Math.floor(Date.now() / 864e5) % require('./config/quotes').length],
     lang,
     firm,
     user: req.user,

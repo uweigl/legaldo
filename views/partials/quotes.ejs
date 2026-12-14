@@ -1,0 +1,15 @@
+<section class="patria" aria-label="<%= tr('Palabras de los Padres de la Patria', 'Words of the Founding Fathers') %>">
+  <div class="wrap narrow">
+    <p class="patria-kicker"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><%= tr('Palabras de los Padres de la Patria', 'Words of the Dominican Founding Fathers') %></p>
+    <div class="patria-stage" data-quotes>
+      <% quotes.forEach((q, i) => { %>
+      <figure class="patria-q<%= q === quoteOfDay ? ' is-on' : '' %>">
+        <blockquote lang="es">“<%= q.es %>”</blockquote>
+        <% if (lang === 'en') { %><p class="patria-tr"><%= q.en %></p><% } %>
+        <figcaption><strong><%= q.who %></strong> · <%= L(q.src) %></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+    <p class="patria-dots" aria-hidden="true"><% quotes.forEach((q) => { %><i class="<%= q === quoteOfDay ? 'is-on' : '' %>"></i><% }) %></p>
+  </div>
+</section>

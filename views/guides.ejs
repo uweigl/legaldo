@@ -3,6 +3,7 @@
 <section class="wrap section page-head">
   <p class="eyebrow"><%= tr('Guías legales', 'Legal guides') %></p>
   <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
+  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('Elija un tema y se lo explico paso a paso, sin palabras raras.', 'Pick a topic and I will explain it step by step, without jargon.') }) %>
 </section>
 <section class="wrap section-tight"><div class="tpl-grid">
   <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>

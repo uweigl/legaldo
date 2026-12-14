@@ -7,6 +7,7 @@
 
   <% if (!result) { %><%- include('../partials/guide', { pose: 'guia', small: true, say: tr('Responda con calma; no hay respuestas malas. Al final le doy su resultado y qué hacer.', 'Take your time; there are no wrong answers. At the end I give you your result and what to do.') }) %><% } %>
   <% if (result) { %>
+  <%- include('../partials/guide', { pose: 'idea', small: true, say: tr('Aquí está su resultado. Lo marcado abajo es lo que conviene atender primero.', 'Here is your result. What is flagged below is worth dealing with first.') }) %>
   <div class="panel panel-accent" id="resultado">
     <% const pct = result.total ? Math.round((result.ok / result.total) * 100) : 100; const tone = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'; %>
     <div class="score">
