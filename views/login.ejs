@@ -1,7 +1,7 @@
 <%- include('partials/top') %>
 <section class="wrap tiny section">
   <h1><%= tr('Ingresar a su portal', 'Sign in to your portal') %></h1>
-  <%- include('partials/guide', { pose: 'hola', say: tr('¡Qué bueno verle de nuevo! Entre con su correo y su contraseña.', 'Good to see you again! Sign in with your email and password.'), small: true }) %>
+  <%- include('partials/guide', { pose: 'hola', say: tr('¡Qué bueno verle de nuevo! Entre con su correo y su contraseña.', 'Good to see you again! Sign in with your email and password.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['guia', tr('Un momento…', 'One moment…')]} }) %>
   <%- include('partials/errors') %>
   <form method="post" action="/ingresar" class="form">
     <%- csrfField %>

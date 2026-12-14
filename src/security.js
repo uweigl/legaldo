@@ -134,6 +134,9 @@ function securityHeaders(req, res, next) {
     'Referrer-Policy': 'same-origin',
     'X-Frame-Options': 'DENY',
   });
+  // The site's own SVG artwork animates with a style block inside the file. Those files get a policy
+  // that allows only that: no scripts, no network, nothing else.
+  if (/^\/img\/[\w-]+\.svg$/.test(req.path)) res.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'");
   if (PROD) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   next();
 }

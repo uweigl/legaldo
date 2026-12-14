@@ -8,7 +8,7 @@
   <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.') %></p><% } %>
   <% if (lang === 'en') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
 
-  <%- include('../partials/guide', { pose: 'docs', say: tr('Complete los espacios y yo armo el documento. Puede editarlo después cuantas veces quiera.', 'Fill in the blanks and I will put the document together. You can edit it later as many times as you like.') }) %>
+  <%- include('../partials/guide', { pose: 'docs', say: tr('Complete los espacios y yo armo el documento. Puede editarlo después cuantas veces quiera.', 'Fill in the blanks and I will put the document together. You can edit it later as many times as you like.'), lines: {invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['firma', tr('Armando su documento…', 'Putting your document together…')]} }) %>
   <%- include('../partials/errors') %>
 
   <% if (!user) { %>
@@ -26,7 +26,7 @@
   <form method="post" action="<%= doc ? '/documentos/' + doc.id + '/editar' : '/plantillas/' + t.id %>" class="form" data-progress-form>
     <%- csrfField %>
     <div class="form-progress" hidden data-progress aria-live="polite" data-done="<%= tr('¡Todo listo! Ya puede crear su documento.', 'All set! You can create your document now.') %>" data-of="<%= tr('de', 'of') %>" data-left="<%= tr('datos completos', 'details filled in') %>">
-      <img src="/img/mascota-docs.svg" alt="" width="48" height="48"><div><p><strong data-progress-text></strong></p><progress max="1" value="0"></progress></div>
+      <img data-progress-lia src="/img/mascota-docs.svg" alt="" width="56" height="56"><div><p><strong data-progress-text></strong></p><progress max="1" value="0"></progress></div>
     </div>
     <% t.sections.forEach((s) => { %>
       <fieldset>

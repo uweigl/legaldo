@@ -93,7 +93,7 @@
 
       <section class="panel" id="documentos">
         <h2>📁 <%= tr('Sus documentos', 'Your documents') %></h2>
-        <%- include('../partials/guide', { pose: 'docs', small: true, say: tr('Toque cada recuadro y elija el archivo, o tómele una foto con su teléfono. Yo lo guardo al instante.', 'Tap each box and choose the file, or take a photo with your phone. I save it right away.') }) %>
+        <%- include('../partials/guide', { pose: 'docs', small: true, say: tr('Toque cada recuadro y elija el archivo, o tómele una foto con su teléfono. Yo lo guardo al instante.', 'Tap each box and choose the file, or take a photo with your phone. I save it right away.'), lines: {over: ['hola', tr('¡Suéltelo aquí!', 'Drop it here!')], uploading: ['docs', tr('Subiendo {x}… no cierre la página.', 'Uploading {x}… do not close the page.')], badfile: ['ups', tr('Ese archivo no me sirve. Pruebe con una foto o un PDF de menos de 15 MB.', 'I cannot use that file. Try a photo or a PDF under 15 MB.')]} }) %>
         <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
         <% if (checklist.length) { const done = checklist.filter((x) => x.files.length).length; %>
         <div class="doc-progress"><strong><%= done %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>

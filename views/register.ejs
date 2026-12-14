@@ -3,7 +3,7 @@
   <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
   <p class="lead"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
   <%- include('partials/errors') %>
-  <%- include('partials/guide', { pose: 'guia', say: tr('Con su cuenta tendrá un portal privado. Ahí le iré diciendo qué sigue en cada paso.', 'Your account gives you a private portal. There I will tell you what comes next at every step.'), small: true }) %>
+  <%- include('partials/guide', { pose: 'guia', say: tr('Con su cuenta tendrá un portal privado. Ahí le iré diciendo qué sigue en cada paso.', 'Your account gives you a private portal. There I will tell you what comes next at every step.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['guia', tr('Un momento…', 'One moment…')]} }) %>
   <form method="post" action="/registro" class="form">
     <%- csrfField %>
     <input type="hidden" name="next" value="<%= next %>">

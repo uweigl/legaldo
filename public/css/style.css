@@ -799,3 +799,54 @@ a.area-tile { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .stepper-lia, .lia-panel { animation: none; } }
 @media print { .lia { display: none; } }
 .lia summary, .lia[open] summary, .lia summary:hover { color: #fff; }
+
+/* ---- Motion that depends on context ---- */
+main { animation: page-in 0.4s ease-out both; }
+@keyframes page-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+.guide-live { position: sticky; top: 4.8rem; z-index: 4; }
+.guide-live .guide-say { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+.guide-pop .guide-say { animation: say-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.guide-pop .guide-bird { animation: bird-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), bob 3.2s ease-in-out 0.5s infinite; }
+@keyframes say-pop { 0% { transform: scale(0.92) translateX(-8px); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
+@keyframes bird-pop { 0% { transform: scale(0.8) rotate(-8deg); } 100% { transform: none; } }
+.form-progress img { width: 56px; height: 56px; flex: none; }
+/* The progress marker walks in to the current step */
+.stepper-lia { animation: walk-in 1s cubic-bezier(0.3, 1.2, 0.5, 1) both, bob 3.2s ease-in-out 1s infinite; }
+@keyframes walk-in { 0% { transform: translateX(-160px) rotate(-10deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.stepper .current::after { animation: dot-pulse 1.8s ease-in-out infinite; }
+@keyframes dot-pulse { 50% { box-shadow: 0 0 0 9px rgba(244, 90, 39, 0.12); } }
+/* Bars fill one segment after another */
+.mini-bar i.on { animation: seg 0.45s ease-out both; transform-origin: left; }
+.mini-bar i:nth-child(2) { animation-delay: 0.12s; } .mini-bar i:nth-child(3) { animation-delay: 0.24s; } .mini-bar i:nth-child(4) { animation-delay: 0.36s; } .mini-bar i:nth-child(n+5) { animation-delay: 0.48s; }
+@keyframes seg { 0% { transform: scaleX(0); } 100% { transform: none; } }
+/* When it is the visitor's turn the button beckons; when the firm is working the card stays calm */
+.next-act .btn-xl { animation: beckon 2.4s ease-in-out 1.2s infinite; }
+@keyframes beckon { 0%, 100% { transform: none; } 8% { transform: translateY(-4px) scale(1.03); } 16% { transform: none; } 24% { transform: translateY(-2px); } 32% { transform: none; } }
+.next-wait { background-size: 200% 100%; }
+/* Cards and tiles arrive in sequence */
+.task, .client-card, .tile-filters a, .area-tile, .svc-group.active .svc-card, .req { animation: rise 0.45s ease-out both; }
+.task:nth-child(2), .client-card:nth-child(2), .tile-filters a:nth-child(2), .area-tile:nth-child(2), .svc-card:nth-child(2), .req:nth-child(2) { animation-delay: 0.06s; }
+.task:nth-child(3), .client-card:nth-child(3), .tile-filters a:nth-child(3), .area-tile:nth-child(3), .svc-card:nth-child(3), .req:nth-child(3) { animation-delay: 0.12s; }
+.task:nth-child(4), .client-card:nth-child(4), .tile-filters a:nth-child(4), .area-tile:nth-child(4), .svc-card:nth-child(4), .req:nth-child(4) { animation-delay: 0.18s; }
+.task:nth-child(n+5), .client-card:nth-child(n+5), .tile-filters a:nth-child(n+5), .area-tile:nth-child(n+5), .svc-card:nth-child(n+5), .req:nth-child(n+5) { animation-delay: 0.24s; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+/* Choosing something gives a small bounce; a finished upload slot glows */
+.svc-card input:checked + span, .status-grid input:checked + span, .slot input:checked + span, .choice-row input:checked + span { animation: chosen 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes chosen { 0% { transform: scale(0.96); } 60% { transform: scale(1.04); } }
+.req-done { animation: rise 0.45s ease-out both, glow 1.6s ease-out 0.3s 1; }
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(17, 170, 94, 0.5); } 100% { box-shadow: 0 0 0 16px rgba(17, 170, 94, 0); } }
+.drop.over .drop-zone { animation: wobble 0.5s ease-in-out infinite; }
+@keyframes wobble { 0%, 100% { transform: rotate(-0.6deg) scale(1.01); } 50% { transform: rotate(0.6deg) scale(1.02); } }
+.fieldset-done > legend { animation: chosen 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+/* The help button: a wiggle on hover, a bounce and a label when the visitor seems stuck */
+.lia summary:hover img { animation: wiggle 0.6s ease-in-out; }
+@keyframes wiggle { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.lia-nudge summary { animation: nudge 1.2s ease-in-out 3; }
+.lia-nudge summary span { display: inline !important; padding-right: 0.6rem; }
+@keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 60% { transform: translateY(0); } 80% { transform: translateY(-4px); } }
+@media (max-width: 640px) { .guide-live { top: 4.5rem; } .guide-live .guide-bird { width: 60px; height: 60px; } .guide-live .guide-say { font-size: 0.95rem; padding: 0.55rem 0.8rem; } }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none !important; }
+  .guide-pop .guide-say, .guide-pop .guide-bird, .stepper-lia, .stepper .current::after, .mini-bar i.on, .next-act .btn-xl, .task, .client-card, .tile-filters a, .area-tile, .svc-card, .req, .req-done, .drop.over .drop-zone, .fieldset-done > legend, .lia summary:hover img, .lia-nudge summary,
+  .svc-card input:checked + span, .status-grid input:checked + span, .slot input:checked + span, .choice-row input:checked + span { animation: none !important; }
+}

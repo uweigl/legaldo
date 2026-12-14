@@ -2,6 +2,73 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  // ---- Lía reacts to what the visitor is doing ----
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const liaSet = (guide, pose, text) => {
+    if (!guide) return;
+    const img = guide.querySelector('.guide-bird'), out = guide.querySelector('[data-lia-text]');
+    const src = '/img/mascota-' + pose + '.svg';
+    if (text && out.textContent !== text) out.textContent = text;
+    if (!img.src.endsWith(src)) img.src = src;
+    guide.classList.remove('guide-pop'); void guide.offsetWidth; guide.classList.add('guide-pop');
+  };
+  const liaLine = (guide, key, x) => {
+    if (!guide || !guide.dataset.lines) return false;
+    const line = (guide._lines = guide._lines || JSON.parse(guide.dataset.lines))[key];
+    if (!line) return false;
+    liaSet(guide, line[0], line[1].replace('{x}', x || ''));
+    guide._key = key;
+    return true;
+  };
+  document.querySelectorAll('[data-lia-guide][data-lines]').forEach((guide) => {
+    const scope = guide.closest('section') || document;
+    const img = guide.querySelector('.guide-bird'), out = guide.querySelector('[data-lia-text]');
+    let before = null;
+    scope.addEventListener('click', (e) => { if (e.target.closest('.area-tile')) liaLine(guide, 'area'); });
+    scope.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.name === 'service') liaLine(guide, 'service');
+      if (t.name === 'slot') liaLine(guide, 'slot', t.dataset.slotLabel);
+      if (t.name === 'consent' && t.checked) liaLine(guide, 'consent');
+    });
+    scope.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.tagName !== 'TEXTAREA') return;
+      const ok = t.value.trim().length >= (Number(t.getAttribute('minlength')) || 1);
+      const key = ok ? 'written' : 'writing';
+      if (guide._key !== key) liaLine(guide, key);
+    });
+    scope.addEventListener('focusin', (e) => {
+      if (!e.target.closest('.pw-wrap input')) return;
+      before = { src: img.getAttribute('src'), text: out.textContent, key: guide._key };
+      liaLine(guide, 'password');
+    });
+    scope.addEventListener('focusout', (e) => {
+      if (!e.target.closest('.pw-wrap input') || !before) return;
+      img.src = before.src; out.textContent = before.text; guide._key = before.key; before = null;
+    });
+    scope.addEventListener('invalid', () => liaLine(guide, 'invalid'), true);
+    scope.addEventListener('submit', (e) => { if (!e.target.matches('[data-drop]')) liaLine(guide, 'sending'); });
+  });
+
+  // Numbers count up when a page opens
+  if (!calm) document.querySelectorAll('.stats strong, .tile-filters strong, .client-count strong').forEach((el) => {
+    const n = Number(el.textContent.trim());
+    if (!Number.isInteger(n) || n < 2) return;
+    const t0 = performance.now(), dur = Math.min(900, 300 + n * 40);
+    const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  });
+
+  // If the visitor has been still for a while, Lía offers help once
+  const liaBtn = document.querySelector('[data-lia]');
+  if (liaBtn) {
+    let timer = setTimeout(() => { if (!liaBtn.open) liaBtn.classList.add('lia-nudge'); }, 25000);
+    const stop = () => { clearTimeout(timer); liaBtn.classList.remove('lia-nudge'); };
+    liaBtn.addEventListener('toggle', stop);
+    ['keydown', 'pointerdown'].forEach((t) => document.addEventListener(t, () => { clearTimeout(timer); }, { once: true, passive: true }));
+  }
+
   // Search boxes that filter a list on the page
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   document.querySelectorAll('[data-filter-input]').forEach((box) => {
@@ -32,15 +99,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const bad = !okExt.test(f.name)
         ? (lang === 'en' ? 'That file type is not accepted. Use a photo, PDF, Word or Excel file.' : 'Ese tipo de archivo no se acepta. Use una foto, PDF, Word o Excel.')
         : f.size > max ? (lang === 'en' ? 'That file is over 15 MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de 15 MB. Pruebe con una foto más pequeña o un PDF.') : '';
-      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; return; }
+      const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
+      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
       error.hidden = true;
       form.classList.add('busy');
       form.querySelector('.drop-icon').textContent = '⏳';
       title.textContent = (lang === 'en' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
+      liaLine(guide, 'uploading', f.name);
       form.submit();
     };
     input.addEventListener('change', send);
-    ['dragenter', 'dragover'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.add('over'); }));
+    ['dragenter', 'dragover'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.add('over'); const g = (form.closest('.panel') || document).querySelector('[data-lia-guide]'); if (g && g._key !== 'over') liaLine(g, 'over'); }));
     ['dragleave', 'drop'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.remove('over'); }));
     form.addEventListener('drop', (e) => {
       if (!e.dataTransfer || !e.dataTransfer.files.length) return;
@@ -128,6 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
       box.classList.toggle('form-progress-done', done === fields.length);
+      const face = box.querySelector('[data-progress-lia]');
+      if (face) { const src = '/img/mascota-' + (done === fields.length ? 'fiesta' : done ? 'firma' : 'docs') + '.svg'; if (!face.src.endsWith(src)) face.src = src; }
       form.querySelectorAll('fieldset').forEach((fs) => {
         const req = [...fs.querySelectorAll('[required]')];
         fs.classList.toggle('fieldset-done', req.length > 0 && req.every((f) => f.value.trim()));
