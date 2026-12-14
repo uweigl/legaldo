@@ -1370,3 +1370,8 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 20px); } }
 .case-news { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
 @media (prefers-reduced-motion: reduce) { .msg-new, .new-pill, .case-news, .live-dot i { animation: none; } }
+
+/* ---------- Demand list on the lawyer's dashboard ---------- */
+.demand { margin-top: 1.4rem; border-left: 6px solid var(--larimar, #5fc4d6); }
+.demand-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid rgba(0, 45, 98, .1); }
+.demand-list small { color: #6b7280; }

@@ -28,6 +28,20 @@ r.get('/buscar.json', (req, res) => {
   res.set('Cache-Control', 'private, max-age=300').json(items);
 });
 
+// A search that found nothing is the best hint of a missing service. Only the words are kept, with a count:
+// no account, no address, and nothing that looks like a name, number or email.
+r.get('/buscar/falta', (req, res) => {
+  const q = String(req.query.q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const ipKey = 'miss:' + (req.ip || '');
+  // Anything carrying a number or an address is dropped whole rather than cleaned
+  if (!/[\d@]/.test(String(req.query.q || '')) && q.length >= 4 && q.length <= 50 && q.split(' ').length <= 6 && !sec.rateLimited(ipKey, 15, 60 * 60e3)) {
+    const { run, get } = require('../db');
+    if (get('SELECT 1 AS x FROM search_misses WHERE q = ?', q) || get('SELECT COUNT(*) AS n FROM search_misses').n < 500)
+      run('INSERT INTO search_misses (q, n, last_at) VALUES (?, 1, ?) ON CONFLICT(q) DO UPDATE SET n = n + 1, last_at = excluded.last_at', q, new Date().toISOString());
+  }
+  res.status(204).end();
+});
+
 r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, aiEnabled: ai.enabled() }));
 
 r.get('/herramientas/requisitos-constitucion', (req, res) =>

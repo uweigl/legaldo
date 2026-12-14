@@ -83,5 +83,17 @@
       <p><a class="btn btn-ghost btn-block" href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
     </aside>
   </div>
+  <div class="panel demand" id="demanda">
+    <h2>🔭 <%= tr('Lo que buscan y no encuentran', 'What people search for and do not find') %></h2>
+    <p class="hint"><%= tr('Búsquedas del sitio que no dieron ningún resultado. Son pistas de servicios que faltan o de palabras que los clientes usan y el catálogo no. Solo se guardan las palabras, sin datos de quién buscó.', 'Site searches that returned nothing. They hint at missing services, or at words clients use and the catalog does not. Only the words are kept, with nothing about who searched.') %></p>
+    <% if (misses.length) { %>
+      <ul class="plain demand-list"><% misses.forEach((m) => { %>
+        <li><span><strong>«<%= m.q %>»</strong> <small>· <%= m.n %> <%= m.n === 1 ? tr('vez', 'time') : tr('veces', 'times') %> · <%= fmtDate(m.last_at) %></small></span>
+          <form method="post" action="/admin/busquedas/quitar"><%- csrfField %><input type="hidden" name="q" value="<%= m.q %>"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Atendido', 'Handled') %></button></form></li>
+      <% }) %></ul>
+      <form method="post" action="/admin/busquedas/vaciar" data-confirm="<%= tr('¿Vaciar toda la lista?', 'Clear the whole list?') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Vaciar lista', 'Clear list') %></button></form>
+    <% } else { %><p class="empty"><%= tr('Todavía no hay búsquedas sin resultado.', 'No empty searches yet.') %></p><% } %>
+    <% if (others) { %><p><%= tr('Además, ' + others + (others === 1 ? ' caso entró' : ' casos entraron') + ' como «Otro asunto»:', 'Also, ' + others + (others === 1 ? ' case came in' : ' cases came in') + ' as “Something else”:') %> <a href="/admin/casos"><%= tr('revíselos para ver qué pedían', 'review them to see what was asked') %></a>.</p><% } %>
+  </div>
 </section>
 <%- include('../partials/bottom') %>

@@ -178,4 +178,8 @@ An open case page (client or lawyer) asks `…/casos/:id/mensajes.json` every 12
 
 ## Wider catalog
 
-The catalog now has 153 services in 13 areas (two widenings: 49, then 34 gap services). Added areas: immigration and citizenship, employee rights, claims and disputes, foreign investment and tourism, and documents and errands from a distance; plus compliance, family and real-estate additions. Every added service is "by quote" until the firm sets its fee. **Before launch the lawyer must confirm the firm takes each kind of matter** (criminal, labor litigation and immigration in particular) and check each description and the laws it names; remove from `config/services.js` whatever the firm does not offer.
+The catalog now has 173 services in 13 areas (three widenings: 49, 34 and 20 gap services). Added areas: immigration and citizenship, employee rights, claims and disputes, foreign investment and tourism, and documents and errands from a distance; plus compliance, family and real-estate additions. Every added service is "by quote" until the firm sets its fee. **Before launch the lawyer must confirm the firm takes each kind of matter** (criminal, labor litigation and immigration in particular) and check each description and the laws it names; remove from `config/services.js` whatever the firm does not offer.
+
+## Finding gaps from real demand
+
+When the quick search finds nothing, the words searched are noted (`/buscar/falta`, table `search_misses`): no account, no address, and any query containing a digit or `@` is dropped whole. The lawyer's dashboard lists them under "Lo que buscan y no encuentran", with the count of cases filed as "Otro asunto". This, not guesswork, should drive further additions to the catalog.

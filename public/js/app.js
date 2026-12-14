@@ -735,7 +735,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   // Quick search: one box for services, tools, guides, templates and legal terms
   const btn = document.querySelector('[data-find]');
   if (btn && window.HTMLDialogElement) {
-    const T = btn.dataset; let items = null, rows = [], at = -1;
+    const T = btn.dataset; let items = null, rows = [], at = -1, missT = 0;
     const dlg = el('dialog', 'find');
     const head = el('div', 'find-head');
     const face = el('img'); face.src = '/img/mascota-lupa.svg'; face.alt = ''; face.width = 56; face.height = 56;
@@ -773,7 +773,10 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
         if (!found.length) {
           const none = el('div', 'find-none'); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
           const a = el('a', 'btn', T.findStart); a.href = '/empezar';
-          none.append(im, el('p', '', T.findNone), a); list.append(none); rows = [a]; at = -1; return;
+          none.append(im, el('p', '', T.findNone), a); list.append(none); rows = [a]; at = -1;
+          // After a pause, the words (nothing else) are noted so the firm learns what is missing
+          clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
+          return;
         }
       }
       found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); });

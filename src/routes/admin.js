@@ -32,7 +32,15 @@ r.get('/', (req, res) => {
   );
   const clients = get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n;
   const today = todayDR();
-  res.render('admin/dashboard', { today, title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services });
+  res.render('admin/dashboard', { today, title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services,
+    misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
+    others: get(`SELECT COUNT(*) AS n FROM cases WHERE service_id = 'otro'`).n });
+});
+
+r.post('/busquedas/:accion', (req, res) => {
+  if (req.params.accion === 'vaciar') run('DELETE FROM search_misses');
+  else run('DELETE FROM search_misses WHERE q = ?', String(req.body.q || ''));
+  res.redirect('/admin#demanda');
 });
 
 r.get('/casos', (req, res) => {
