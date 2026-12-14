@@ -72,4 +72,12 @@ function helpers(lang) {
   };
 }
 
-module.exports = { helpers, STATUSES, STEPS, MODES, CONSULT_STATUSES };
+// Read an amount the way people type it: "50,000", "50.000", "RD$ 50 000", "1,250.50". NaN when unclear.
+function parseAmount(v) {
+  let raw = String(v || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
+  else raw = raw.replace(/,/g, '');
+  return /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+}
+
+module.exports = { parseAmount, helpers, STATUSES, STEPS, MODES, CONSULT_STATUSES };

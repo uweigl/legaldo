@@ -169,8 +169,10 @@ function signable(req, res, next) {
   req.doc = d;
   next();
 }
+const VIEWABLE = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+const viewKind = (name) => { const t = VIEWABLE[path.extname(name || '').toLowerCase()]; return !t ? null : t === 'application/pdf' ? 'pdf' : 'img'; };
 const signView = (req, res, status, errors) =>
-  res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document'), c: req.case, d: req.doc, errors });
+  res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document'), c: req.case, d: req.doc, errors, kind: viewKind(req.doc.original_name) });
 
 r.get('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => signView(req, res, 200, []));
 
@@ -182,8 +184,8 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   // The typed name must be the account holder's name (ignoring case, accents and extra spaces).
   const norm = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   if (norm(name) !== norm(req.user.name))
-    errors.push({ es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.` });
-  if (req.body.agree !== 'on') errors.push({ es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.' });
+    errors.push({ field: 'name', es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.` });
+  if (req.body.agree !== 'on') errors.push({ field: 'agree', es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.' });
   res.locals.typed = { name, agree: req.body.agree === 'on' };
   if (errors.length) return signView(req, res, 400, errors);
   run('UPDATE documents SET signed_at = ?, signed_name = ?, signed_ip = ? WHERE id = ? AND signed_at IS NULL', now(), name, req.ip || null, d.id);
@@ -210,7 +212,15 @@ r.get('/archivos/:id/constancia', (req, res) => {
 r.get('/archivos/:id', (req, res) => {
   const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
   if (!d || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
-  res.download(path.join(UPLOAD_DIR, path.basename(d.stored_name)), d.original_name);
+  const file = path.join(UPLOAD_DIR, path.basename(d.stored_name));
+  // ?ver=1 shows PDFs and photos inside our own pages. The type comes from our list, never from the upload,
+  // and the response may run nothing and load nothing.
+  const type = VIEWABLE[path.extname(d.original_name).toLowerCase()];
+  if (req.query.ver && type) {
+    res.set({ 'Content-Type': type, 'Content-Disposition': 'inline', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'", 'X-Frame-Options': 'SAMEORIGIN', 'Cache-Control': 'private, no-store' });
+    return res.sendFile(file);
+  }
+  res.download(file, d.original_name);
 });
 
 // ---------- consultations ----------

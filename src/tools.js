@@ -241,7 +241,7 @@ const SECTORS = ['Restaurante', 'Cafetería', 'Colmado', 'Salón de belleza', 'C
 // ---------- severance (Código de Trabajo, arts. 76, 80, 177-180, 219) ----------
 const DAYS_PER_MONTH = 23.83;
 function severance({ salario, inicio, fin, causa }) {
-  const s = Number(String(salario || '').replace(/[,\s]/g, ''));
+  const s = require('./format').parseAmount(salario);
   const a = new Date(`${inicio}T00:00:00Z`), z = new Date(`${fin}T00:00:00Z`);
   if (!Number.isFinite(s) || s <= 0 || s > 1e8 || Number.isNaN(a.getTime()) || Number.isNaN(z.getTime()) || z <= a) return null;
   let months = (z.getUTCFullYear() - a.getUTCFullYear()) * 12 + z.getUTCMonth() - a.getUTCMonth();

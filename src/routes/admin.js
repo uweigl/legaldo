@@ -3,7 +3,7 @@ const services = require('../../config/services');
 const sec = require('../security');
 const { get, all, run, now } = require('../db');
 const cases = require('../cases');
-const { STATUSES } = require('../format');
+const { STATUSES, parseAmount } = require('../format');
 const { notify } = require('../notify');
 const { todayDR, dayStartUtc } = require('../slots');
 
@@ -99,10 +99,7 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
 r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   const c = req.case;
   // Accept what people actually type: "50,000", "50.000", "RD$ 50 000", "1,250.50".
-  let raw = String(req.body.amount || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
-  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
-  else raw = raw.replace(/,/g, '');
-  const amount = /^\d+(\.\d+)?$/.test(raw) ? Math.round(Number(raw)) : NaN;
+  const amount = Math.round(parseAmount(req.body.amount));
   const currency = req.body.currency === 'USD' ? 'USD' : 'DOP';
   const note = String(req.body.note || '').trim().slice(0, 2000);
   if (!Number.isFinite(amount) || amount <= 0 || amount > 1e9) {

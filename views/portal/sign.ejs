@@ -2,11 +2,17 @@
 <section class="wrap narrow section">
   <p><a href="/portal/casos/<%= c.id %>#documentos">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
   <h1><%= tr('Firmar documento', 'Sign document') %></h1>
-  <%- include('../partials/guide', { pose: 'firma', say: tr('Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.') }) %>
+  <%- include('../partials/guide', { pose: 'firma', say: tr(kind ? 'Lea el documento con calma aquí mismo.' : 'Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', kind ? 'Read the document calmly right here.' : 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.') }) %>
   <%- include('../partials/errors') %>
   <div class="panel">
     <h2><%= d.original_name %></h2>
-    <p><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>"><%= tr('Descargar y leer el documento', 'Download and read the document') %></a></p>
+    <% if (kind === 'img') { %>
+      <div class="doc-view"><img src="/portal/archivos/<%= d.id %>?ver=1" alt="<%= d.original_name %>"></div>
+    <% } else if (kind === 'pdf') { %>
+      <div class="doc-view"><iframe src="/portal/archivos/<%= d.id %>?ver=1" title="<%= d.original_name %>" loading="lazy"></iframe></div>
+      <p class="hint"><%= tr('¿No ve el documento aquí? Algunos teléfonos no lo muestran dentro de la página: ábralo con el botón.', 'Can’t see the document here? Some phones don’t show it inside the page: open it with the button.') %></p>
+    <% } %>
+    <p class="actions"><% if (kind) { %><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener"><%= tr('Abrir en otra pestaña', 'Open in a new tab') %></a> <% } %><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>"><%= tr('Descargar el documento', 'Download the document') %></a></p>
     <p class="hint"><%= tr('Huella digital del archivo (SHA-256):', 'File fingerprint (SHA-256):') %> <code><%= d.sha256 %></code></p>
   </div>
   <% if (d.signed_at) { %>

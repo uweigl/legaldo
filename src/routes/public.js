@@ -21,15 +21,17 @@ function readAccount(body) {
   };
   const password = String(body.password || '');
   const errors = [];
-  if (v.name.length < 3) errors.push({ es: 'Escriba su nombre completo.', en: 'Enter your full name.' });
-  if (!EMAIL_RE.test(v.email)) errors.push({ es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.' });
+  if (v.name.length < 3) errors.push({ field: 'name', es: 'Escriba su nombre completo.', en: 'Enter your full name.' });
+  if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.' });
   if (password.length < MIN_PASSWORD)
     errors.push({
+      field: 'password',
       es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`,
       en: `The password must be at least ${MIN_PASSWORD} characters.`,
     });
   if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
     errors.push({
+      field: 'email',
       es: 'Ya existe una cuenta con ese correo. Ingrese a su portal para continuar.',
       en: 'An account with that email already exists. Sign in to your portal to continue.',
     });
@@ -137,7 +139,7 @@ r.post('/registro', (req, res) => {
     errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
   if (errors.length)
     return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next, form: v, errors });
   const u = insertUser(v, password, req.lang);
@@ -165,12 +167,12 @@ r.post('/empezar', (req, res) => {
   let errors = [];
   let account = null;
 
-  if (!services.byId[form.service]) errors.push({ es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
+  if (!services.byId[form.service]) errors.push({ field: 'service', es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
   if (form.description.length < 20)
-    errors.push({ es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
+    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
 
   if (!req.user) {
     account = readAccount(req.body);

@@ -282,6 +282,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Errors sent back by the server are brought into view
+  // Each error also appears under its own field, and the first wrong field takes focus.
+  document.querySelectorAll('[data-errors] li[data-field]').forEach((li, n) => {
+    const el = document.querySelector('form [name="' + li.dataset.field + '"]');
+    if (!el) return;
+    const host = el.closest('.field, .check, fieldset') || el.parentNode;
+    if (host.querySelector('.field-error') || (host.nextElementSibling && host.nextElementSibling.classList.contains('field-error'))) return;
+    const p = document.createElement('p');
+    p.className = 'field-error'; p.id = 'err-' + li.dataset.field; p.textContent = li.textContent;
+    if (host.classList.contains('check')) host.after(p); else host.appendChild(p);
+    host.classList.add('has-error');
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+    const clear = () => { p.remove(); host.classList.remove('has-error'); el.removeAttribute('aria-invalid'); };
+    (el.type === 'radio' ? host : el).addEventListener(el.type === 'radio' || el.type === 'checkbox' ? 'change' : 'input', clear, { once: true });
+  });
   const errs = document.querySelector('[data-errors]');
   if (errs) { errs.scrollIntoView({ block: 'center' }); errs.focus({ preventScroll: true }); }
 
@@ -474,6 +489,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
+    const shut = (focus) => { if (!nav.classList.contains('open')) return; nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); if (focus) toggle.focus(); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !toggle.contains(e.target)) shut(false); });
   }
 
   // Intake: pick an area tile first, then a service card
