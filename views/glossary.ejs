@@ -3,15 +3,16 @@
   <p class="eyebrow"><%= tr('Glosario', 'Glossary') %></p>
   <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.') }) %>
-  <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const letters = [...new Set(sorted.map((t) => t.term[0].toUpperCase()))]; %>
-  <nav class="filters" aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
+  <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const initial = (t) => t.term.normalize('NFD').replace(/[^A-Za-z]/g, '')[0].toUpperCase(); const letters = [...new Set(sorted.map(initial))]; %>
+  <nav class="filters" id="letras" aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
   <% letters.forEach((l) => { %>
   <h2 id="letra-<%= l %>"><%= l %></h2>
-  <dl class="glossary"><% sorted.filter((t) => t.term[0].toUpperCase() === l).forEach((t) => { const s = services.byId[t.service]; %>
+  <dl class="glossary"><% sorted.filter((t) => initial(t) === l).forEach((t) => { const s = services.byId[t.service]; %>
     <dt id="<%= encodeURIComponent(t.term) %>"><%= t.term %><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %></dt>
-    <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios#<%= s.id %>"><%= L(s.name) %> →</a><% } %></dd>
+    <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios/<%= s.id %>"><%= L(s.name) %> →</a><% } %></dd>
   <% }) %></dl>
   <% }) %>
-  <p class="hint"><%= tr('Definiciones generales con fines informativos.', 'General definitions for information only.') %></p>
+  <p><a href="#letras"><%= tr('Volver al índice de letras', 'Back to the letter index') %> ↑</a></p>
+  <p class="hint"><%= tr('Definiciones generales con fines informativos; no sustituyen el consejo de un abogado sobre su caso.', 'General definitions for information only; they do not replace a lawyer’s advice on your case.') %> <a href="/preguntas"><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></a></p>
 </section>
 <%- include('partials/bottom') %>

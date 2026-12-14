@@ -183,7 +183,7 @@ function graph(locals = {}) {
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
-  if (path === '/' || /^\/preguntas\/?$/.test(path)) nodes.push(faqPage(locals.faqs, lang, url));
+  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
 }
 

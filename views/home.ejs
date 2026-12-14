@@ -77,14 +77,14 @@
     <% services.areas.forEach((a) => { %>
       <article class="card">
         <img class="area-icon" src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= L(a.name) %></h3>
+        <h3><a href="/areas/<%= a.id %>"><%= L(a.name) %></a></h3>
         <p><%= L(a.blurb) %></p>
         <ul class="plain">
           <% services.list.filter((s) => s.area === a.id).slice(0, 4).forEach((s) => { %>
-            <li><a href="/servicios#<%= s.id %>"><%= L(s.name) %></a></li>
+            <li><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></li>
           <% }) %>
         </ul>
-        <p><a class="more" href="/servicios#<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices') %> →</a></p>
+        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices') %> →</a></p>
       </article>
     <% }) %>
   </div>

@@ -1,0 +1,94 @@
+<%- include('partials/top') %>
+<% const abroad = place.kind === 'exterior'; const nm = L(place.name); %>
+<article>
+<section class="wrap narrow section page-head">
+  <p><a href="/abogados">← <%= tr('Dónde atendemos', 'Where we serve') %></a></p>
+  <p class="eyebrow"><%= abroad ? tr('Desde el exterior · 100% en línea', 'From abroad · fully online') : tr('República Dominicana · 100% en línea', 'Dominican Republic · fully online') %></p>
+  <h1><%= L(place.h1) %></h1>
+  <% place.intro.forEach((p, i) => { %><p<%- i === 0 ? ' class="lead"' : '' %>><%= L(p) %></p><% }) %>
+  <p class="actions">
+    <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
+    <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+  </p>
+</section>
+
+<section class="wrap narrow section-tight">
+  <div class="panel panel-accent">
+    <h2><%= tr('Para que no haya dudas', 'So there is no doubt') %></h2>
+    <ul>
+      <% if (place.slug === 'santo-domingo') { %>
+        <li><%= tr(`${firm.name} tiene su base en Santo Domingo y presta sus servicios en línea: no necesita visitar una oficina para contratar ni para seguir su caso.`, `${firm.name} is based in Santo Domingo and provides its services online: you do not need to visit an office to hire us or to follow your case.`) %></li>
+      <% } else { %>
+        <li><%= tr(`${firm.name} no tiene oficina, teléfono local ni personal en ${nm}. La firma tiene su base en Santo Domingo, República Dominicana, y el servicio es en línea.`, `${firm.name} has no office, local phone number or staff in ${nm}. The firm is based in Santo Domingo, Dominican Republic, and the service is online.`) %></li>
+      <% } %>
+      <li><%= tr('Atendemos asuntos de derecho dominicano: trámites, contratos, bienes y procesos en la República Dominicana.', 'We handle Dominican-law matters: procedures, contracts, assets and proceedings in the Dominican Republic.') %></li>
+      <% if (abroad) { %>
+        <li><%= tr(`Nuestra abogada está habilitada para ejercer únicamente en la República Dominicana. No ejercemos ${L(place.foreignLaw)}, y no le representamos ante tribunales ni autoridades fuera de la República Dominicana. Si su asunto tiene una parte que depende de las leyes de ${L(place.country)}, para esa parte necesitará un abogado habilitado allí.`, `Our lawyer is licensed to practise in the Dominican Republic only. We do not practise ${L(place.foreignLaw)}, and we do not represent you before courts or authorities outside the Dominican Republic. If part of your matter depends on the laws of ${L(place.country)}, you will need a lawyer licensed there for that part.`) %></li>
+      <% } else { %>
+        <li><%= tr('Nuestra abogada está habilitada para ejercer en la República Dominicana. Si su caso llegara a requerir una actuación presencial, se lo decimos antes de que contrate, junto con la forma de cubrirla y su costo.', 'Our lawyer is licensed to practise in the Dominican Republic. If your case turned out to require a step in person, we tell you before you hire, along with how it would be covered and what it would cost.') %></li>
+      <% } %>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap narrow section-tight">
+  <h2><%= abroad ? tr(`Lo que suelen necesitar quienes nos escriben desde ${nm}`, `What people writing to us from ${nm} usually need`) : tr(`Lo que más se consulta desde ${nm}`, `What people in ${nm} ask about most`) %></h2>
+  <ul>
+    <% place.needs.forEach((n) => { %><li><%= L(n) %></li><% }) %>
+  </ul>
+</section>
+
+<% if (placeServices.length) { %>
+<section class="wrap section-tight">
+  <h2><%= tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`) %></h2>
+  <div class="tpl-grid">
+    <% placeServices.forEach((s) => { %>
+      <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price) %></span></a>
+    <% }) %>
+  </div>
+  <p class="hint"><%= tr('Los precios son honorarios; los impuestos y tasas del Estado son aparte.', 'Prices are fees; government taxes and fees are separate.') %> <a href="/servicios"><%= tr('Ver todos los servicios y precios', 'See all services and prices') %></a></p>
+</section>
+<% } %>
+
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Cómo funciona en línea', 'How it works online') %></h2>
+  <ol>
+    <li><strong><%= tr('Cuéntenos su caso a cualquier hora.', 'Tell us about your case at any hour.') %></strong> <%= tr('El formulario de inicio está disponible las 24 horas, todos los días, así que la diferencia horaria no importa: escríbalo cuando le convenga y un abogado lo revisa.', 'The intake form is available 24 hours a day, every day, so the time difference does not matter: write when it suits you and a lawyer reviews it.') %></li>
+    <li><strong><%= tr('Reciba el precio por escrito.', 'Get the price in writing.') %></strong> <%= tr('Los servicios con precio publicado se contratan sin esperar; los demás se cotizan después de revisar su caso. Usted decide si sigue.', 'Services with a published price can be hired without waiting; the rest are quoted after we review your case. You decide whether to go ahead.') %></li>
+    <li><strong><%= tr('Envíe y firme documentos desde su portal.', 'Send and sign documents from your portal.') %></strong> <%= tr('Sube sus documentos y firma lo que pueda firmarse electrónicamente. Algunos actos, como los poderes, deben firmarse ante notario o ante un consulado dominicano; le decimos cuáles y le preparamos el texto.', 'You upload your documents and sign whatever can be signed electronically. Some instruments, such as powers of attorney, must be signed before a notary or a Dominican consulate; we tell you which ones and prepare the text.') %></li>
+    <li><strong><%= tr('Siga cada paso.', 'Follow every step.') %></strong> <%= tr('Su portal muestra en qué etapa está el caso y guarda los mensajes con su abogado.', 'Your portal shows what stage the case is at and keeps your messages with your lawyer.') %></li>
+  </ol>
+  <p><%= tr('Las consultas son por videollamada o teléfono y se reservan en línea.', 'Consultations are by video call or phone and are booked online.') %> <% if (place.tz) { %><%= L(place.tz) %><% } else { %><%= tr('Elige el horario disponible que le convenga, sin trasladarse.', 'You pick the available slot that suits you, with no travel.') %><% } %></p>
+</section>
+
+<% if (placeAreas.length) { %>
+<section class="wrap narrow section-tight">
+  <h2><%= tr('Áreas relacionadas', 'Related practice areas') %></h2>
+  <ul>
+    <% placeAreas.forEach((a) => { %><li><a href="/areas/<%= a.id %>"><%= L(a.name) %></a>: <%= L(a.blurb) %></li><% }) %>
+  </ul>
+</section>
+<% } %>
+
+<section class="wrap narrow section-tight">
+  <p class="hint"><%= tr('Esta página ofrece información general y no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'This page gives general information and does not replace a lawyer’s advice for your case. Requirements and timelines may change.') %></p>
+</section>
+
+<section class="wrap section narrow center">
+  <h2><%= tr('Cuéntenos su situación', 'Tell us your situation') %></h2>
+  <p><%= tr('Si podemos ayudarle se lo decimos, y si no, también.', 'If we can help, we will say so, and if we cannot, we will say that too.') %></p>
+  <p class="actions center">
+    <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
+    <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+  </p>
+</section>
+</article>
+
+<% if (others.length) { %>
+<nav class="wrap narrow section-tight" aria-label="<%= tr('Otros lugares', 'Other places') %>">
+  <h2><%= abroad ? tr('También atendemos en línea desde', 'We also serve online from') : tr('También atendemos en línea en', 'We also serve online in') %></h2>
+  <p><% others.forEach((o, i) => { %><%= i ? ' · ' : '' %><a href="/abogados/<%= o.slug %>"><%= L(o.name) %></a><% }) %></p>
+  <p><a href="/abogados"><%= tr('Ver todos los lugares', 'See all places') %></a></p>
+</nav>
+<% } %>
+<%- include('partials/bottom') %>

@@ -57,6 +57,7 @@ function entries() {
     '/servicios',
     ...services.list.filter((s) => s.id !== 'otro').map((s) => `/servicios/${s.id}`),
     ...services.areas.map((a) => `/areas/${a.id}`),
+    ...(places().length ? ['/abogados'] : []),
     ...places().map((p) => `/abogados/${p.slug}`),
     '/preguntas',
     '/guias',

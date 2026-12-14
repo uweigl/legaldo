@@ -160,4 +160,4 @@ const INTENTS = {
   disolucion: ['cerrar la empresa', 'cerrar mi empresa', 'disolver', 'close my company', 'dissolve'],
 };
 
-module.exports = { INTENTS, PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };
+module.exports = { NEXT, INTENTS, PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };

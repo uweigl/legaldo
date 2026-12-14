@@ -90,19 +90,6 @@ r.get('/herramientas/tipo-de-empresa', (req, res) => {
   res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), q: req.query, result: id ? services.byId[id] : null });
 });
 
-// ---------- search engines ----------
-const PUBLIC_PATHS = ['/', '/servicios', '/plantillas', '/herramientas/tipo-de-empresa', '/empezar', '/privacidad', '/terminos'];
-r.get('/robots.txt', (req, res) =>
-  res.type('text/plain').send(`User-agent: *\nDisallow: /portal\nDisallow: /admin\nDisallow: /cuenta\nSitemap: ${BASE_URL}/sitemap.xml\n`)
-);
-r.get('/sitemap.xml', (req, res) =>
-  res
-    .type('application/xml')
-    .send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PUBLIC_PATHS, ...require('./tools').paths].map((p) => `  <url><loc>${BASE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`
-    )
-);
-
 // ---------- sign in / register ----------
 r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
