@@ -1,13 +1,31 @@
 <!doctype html>
+<%
+  // Built by src/seo.js at render time. The fallback only serves an error raised before that middleware ran.
+  const S = locals.seo || { title: (locals.title ? title + ' · ' : '') + firm.name, description: '', noindex: true, robots: 'noindex, nofollow', canonical: null, alternates: [], og: { type: 'website', siteName: firm.name, locale: lang === 'en' ? 'en_US' : 'es_DO' }, twitterCard: 'summary' };
+%>
 <html lang="<%= lang %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= locals.title ? title + ' · ' : '' %><%= firm.name %></title>
-  <meta name="description" content="<%= tr('La primera oficina de abogados 100% digital de la República Dominicana. Precios claros, seguimiento en línea y atención desde cualquier país.', 'The first fully digital law office in the Dominican Republic. Clear pricing, online case tracking and service from any country.') %>">
-  <meta property="og:title" content="<%= locals.title ? title + ' · ' : '' %><%= firm.name %>">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'es_DO' %>">
+  <title><%= S.title %></title>
+  <% if (S.description) { %><meta name="description" content="<%= S.description %>"><% } %>
+  <% if (S.robots) { %><meta name="robots" content="<%= S.robots %>"><% } %>
+  <% if (S.canonical) { %><link rel="canonical" href="<%= S.canonical %>"><% } %>
+  <% S.alternates.forEach((a) => { %><link rel="alternate" hreflang="<%= a.hreflang %>" href="<%= a.href %>">
+  <% }) %><meta property="og:site_name" content="<%= S.og.siteName %>">
+  <meta property="og:type" content="<%= S.og.type %>">
+  <meta property="og:title" content="<%= S.title %>">
+  <% if (S.description) { %><meta property="og:description" content="<%= S.description %>"><% } %>
+  <% if (S.canonical) { %><meta property="og:url" content="<%= S.canonical %>"><% } %>
+  <meta property="og:locale" content="<%= S.og.locale %>">
+  <% if (S.og.localeAlternate) { %><meta property="og:locale:alternate" content="<%= S.og.localeAlternate %>"><% } %>
+  <% if (S.og.image) { %><meta property="og:image" content="<%= S.og.image %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630"><% } %>
+  <meta name="twitter:card" content="<%= S.twitterCard %>">
+  <meta name="twitter:title" content="<%= S.title %>">
+  <% if (S.description) { %><meta name="twitter:description" content="<%= S.description %>"><% } %>
+  <% if (S.og.image) { %><meta name="twitter:image" content="<%= S.og.image %>"><% } %>
   <meta name="theme-color" content="#002d62">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">

@@ -132,7 +132,9 @@ app.use('/', require('./src/routes/account'));
 app.use('/', library.pub);
 app.use('/', tools.router);
 app.use('/documentos', library.docs);
+app.use('/portal', sec.requireAuth, require('./src/routes/portal-extra'));
 app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
+app.use('/admin', sec.requireAdmin, require('./src/routes/admin-extra'));
 app.use('/admin', sec.requireAdmin, library.admin);
 app.use('/admin', sec.requireAdmin, require('./src/routes/admin'));
 

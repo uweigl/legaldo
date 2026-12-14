@@ -1,2 +1,297 @@
-// Placeholder: filled in by the SEO work.
-module.exports = (req, res, next) => next();
+// Everything the <head> needs for search engines and link previews: title, description, canonical URL,
+// hreflang alternates, robots and social tags. views/partials/top.ejs only prints what this builds.
+//
+// How a page uses it: nothing is required. `res.render(view, { title })` is enough. A page may also pass
+//   description  { es, en } or a string already in the request language (120-160 characters reads best)
+//   metaTitle    the full <title> when "title · LegalDO" is not what the page wants
+//   canonical    a path (with any content-defining query) when it differs from the requested path
+//   noindex      true to keep the page out of search engines
+//   ogType       'article' for guides and similar (default 'website')
+//   ogImage      a path to a raster image for link previews
+//
+// Language: the same URL serves Spanish or English by cookie, which a search engine cannot index twice.
+// `?hl=en` / `?hl=es` fixes the language for that request, so each language has an address of its own:
+//   Spanish  -> /ruta            (also x-default: without ?hl the visitor's own preference decides)
+//   English  -> /ruta?hl=en
+// The canonical follows the language actually rendered, so the two versions never compete.
+const fs = require('node:fs');
+const path = require('node:path');
+const firm = require('../config/firm');
+const sec = require('./security');
+const { helpers } = require('./format');
+const { BASE_URL } = require('./notify');
+const T = require('./tools');
+
+const b = (es, en) => ({ es, en });
+const TITLE_MAX = 60;
+const DESC_MAX = 160;
+
+const HOME_TITLE = b('Abogados en República Dominicana 100% en línea', 'Online lawyers in the Dominican Republic');
+const DEFAULT_DESCRIPTION = b(
+  'Oficina de abogados 100% digital en la República Dominicana. Precios claros, seguimiento en línea de su caso y atención desde cualquier país.',
+  'A fully digital law office in the Dominican Republic. Clear pricing, online case tracking and service from any country you live in.'
+);
+
+// Used when the page does not pass its own description. Keep each between 120 and 160 characters.
+const DESCRIPTIONS = {
+  '/': b(
+    'Oficina de abogados 100% digital en la República Dominicana: empresas, marcas, inmuebles, familia y herencias. Precios claros y su caso siempre en línea.',
+    'A fully digital law office in the Dominican Republic: companies, trademarks, real estate, family and estates. Clear pricing and your case always online.'
+  ),
+  '/servicios': b(
+    'Servicios legales en la República Dominicana con el precio a la vista: constitución de empresas, marcas, contratos, inmuebles, familia, herencias y más.',
+    'Legal services in the Dominican Republic with the price in plain view: company formation, trademarks, contracts, real estate, family, estates and more.'
+  ),
+  '/herramientas': b(
+    'Herramientas legales gratuitas para la República Dominicana: tipo de empresa, nombre comercial, clase de marca, prestaciones laborales y chequeos.',
+    'Free legal tools for the Dominican Republic: company type, business name, trademark class, severance estimate and compliance checks. No sign-up.'
+  ),
+  '/herramientas/tipo-de-empresa': b(
+    'Responda cinco preguntas y vea qué tipo de empresa dominicana se ajusta a su negocio: SRL, EIRL, SAS, sucursal, persona física o asociación sin fines de lucro.',
+    'Answer five questions and see which Dominican company type fits your business: SRL, EIRL, SAS, a branch, sole proprietorship or a nonprofit association.'
+  ),
+  '/herramientas/requisitos-constitucion': b(
+    'Documentos, pasos e instituciones para constituir una empresa en la República Dominicana, según el tipo: SRL, EIRL, SAS, persona física o asociación.',
+    'Documents, steps and agencies involved in forming a company in the Dominican Republic, by type: SRL, EIRL, SAS, sole proprietorship or nonprofit.'
+  ),
+  '/herramientas/nombre-empresa': b(
+    'Genere ideas de nombre para su empresa y revise las reglas básicas de un nombre comercial en la República Dominicana antes de solicitarlo. Gratis.',
+    'Generate name ideas for your company and check the basic rules for a business name in the Dominican Republic before you apply. Free to use.'
+  ),
+  '/herramientas/clase-marca': b(
+    'Escriba su producto o servicio y encuentre en cuál de las 45 clases de la Clasificación de Niza corresponde registrar su marca. Herramienta gratuita.',
+    'Type your product or service and find which of the 45 Nice Classification classes your trademark belongs in. A free tool, no sign-up needed.'
+  ),
+  '/herramientas/salud-empresa': b(
+    'Doce preguntas para detectar pendientes legales y de cumplimiento en su empresa dominicana: registros, asambleas, impuestos, empleados y contratos.',
+    'Twelve questions to spot legal and compliance gaps in your Dominican company: registrations, meetings, taxes, employees and contracts. Free.'
+  ),
+  '/herramientas/plan-patrimonial': b(
+    'Revise lo esencial de su planificación patrimonial en la República Dominicana: testamento, poderes, bienes y familia. Chequeo gratuito y orientativo.',
+    'Review the essentials of your estate plan in the Dominican Republic: will, powers of attorney, assets and family. A free, informational check.'
+  ),
+  '/herramientas/prestaciones-laborales': b(
+    'Calculadora orientativa de prestaciones laborales en la República Dominicana: preaviso, cesantía, vacaciones y salario de Navidad. Gratis y sin registro.',
+    'An indicative severance calculator for the Dominican Republic: notice, severance pay, vacation and Christmas salary. Free, with no sign-up needed.'
+  ),
+  '/herramientas/estatutos-socios': b(
+    'Compruebe si los estatutos y el acuerdo de socios de su empresa cubren lo que suele causar conflictos: salidas, decisiones, aportes y dividendos.',
+    'Check whether your bylaws and partner agreement cover what usually causes disputes: exits, decision-making, contributions and dividends. Free.'
+  ),
+  '/herramientas/formalidades-societarias': b(
+    'Chequeo de las formalidades que mantienen separada su empresa de su patrimonio personal: asambleas, libros, registros y cuentas. Gratis y orientativo.',
+    'A check of the formalities that keep your company separate from your personal assets: meetings, books, registrations and accounts. Free to use.'
+  ),
+  '/herramientas/registro-empleador': b(
+    'Lista de registros y obligaciones antes y después de contratar a su primer empleado en la República Dominicana. Herramienta gratuita y orientativa.',
+    'A checklist of registrations and duties before and after hiring your first employee in the Dominican Republic. A free, informational tool.'
+  ),
+  '/herramientas/salud-contable': b(
+    'Ocho preguntas sobre los registros, comprobantes y declaraciones de su negocio para saber si su orden contable y fiscal está al día. Chequeo gratuito.',
+    'Eight questions about your business records, receipts and returns to see whether your bookkeeping and tax housekeeping are in order. Free check.'
+  ),
+  '/herramientas/calendario-cumplimiento': b(
+    'Calendario de obligaciones recurrentes de una empresa dominicana ante la DGII, la TSS, el Ministerio de Trabajo y la Cámara de Comercio. Gratis.',
+    'A calendar of the recurring obligations of a Dominican company with the DGII, the TSS, the Ministry of Labour and the Chamber of Commerce. Free.'
+  ),
+  '/guias': b(
+    'Guías legales en lenguaje claro sobre la República Dominicana: constituir una empresa, registrar una marca, comprar una propiedad, herencias y divorcio.',
+    'Plain-language legal guides to the Dominican Republic: forming a company, registering a trademark, buying property, inheritance and divorce.'
+  ),
+  '/glosario': b(
+    'Glosario de términos legales dominicanos explicados en lenguaje sencillo, con su equivalente en inglés: RNC, SRL, registro mercantil, poder y más.',
+    'A glossary of Dominican legal terms explained in plain language, with the Spanish original: RNC, SRL, mercantile registry, power of attorney and more.'
+  ),
+  '/plantillas': b(
+    'Plantillas de documentos legales para la República Dominicana: complete un formulario en línea y obtenga su contrato, carta o acuerdo listo para usar.',
+    'Legal document templates for the Dominican Republic: fill in an online form and get your contract, letter or agreement ready to use.'
+  ),
+  '/nosotros': b(
+    'Conozca la firma: quién responde por su caso, cómo trabaja una oficina de abogados 100% digital y por qué puede atenderle desde cualquier país.',
+    'Meet the firm: who is responsible for your case, how a fully digital law office works and why it can serve you from any country you live in.'
+  ),
+  '/seguridad': b(
+    'Cómo protegemos su información: conexión cifrada, portal privado, documentos con huella digital verificable y confidencialidad entre abogado y cliente.',
+    'How we protect your information: encrypted connection, a private portal, documents with a verifiable fingerprint and lawyer-client confidentiality.'
+  ),
+  '/contacto': b(
+    'Escriba a la firma, agende una consulta por video, teléfono o WhatsApp o empiece su caso en línea. Atendemos desde la República Dominicana a cualquier país.',
+    'Write to the firm, book a consultation by video, phone or WhatsApp, or start your case online. We serve clients in any country from the Dominican Republic.'
+  ),
+  '/verificar': b(
+    'Compruebe que un documento firmado en la plataforma es auténtico: pegue su huella digital y sepa si ese archivo exacto fue firmado aquí y cuándo.',
+    'Check that a document signed on the platform is authentic: paste its fingerprint to see whether that exact file was signed here, and when.'
+  ),
+  '/empezar': b(
+    'Cuente su situación en línea y reciba el precio antes de contratar. Un abogado dominicano revisa su caso y usted lo sigue paso a paso en su portal.',
+    'Describe your situation online and get the price before you hire. A Dominican lawyer reviews your case and you follow each step in your portal.'
+  ),
+  '/registro': b(
+    'Cree su cuenta para empezar un caso, agendar una consulta, firmar documentos y seguir cada paso en su portal privado. Solo toma un par de minutos.',
+    'Create your account to start a case, book a consultation, sign documents and follow every step in your private portal. It takes a couple of minutes.'
+  ),
+  '/ingresar': b(
+    'Ingrese a su portal privado para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado ven lo que hay en su portal.',
+    'Sign in to your private portal to see your case status, documents, messages and payments. Only you and your lawyer can see what is in your portal.'
+  ),
+  '/privacidad': b(
+    'Política de privacidad: qué datos personales recogemos, para qué los usamos, con quién se comparten y cómo puede ejercer sus derechos sobre ellos.',
+    'Privacy policy: which personal data we collect, what we use it for, who it is shared with and how you can exercise your rights over it.'
+  ),
+  '/terminos': b(
+    'Términos de servicio: cómo funciona la contratación en línea, los honorarios, los pagos, la firma de documentos y las responsabilidades de cada parte.',
+    'Terms of service: how online engagement works, fees, payments, document signing and the responsibilities of each party when you use the platform.'
+  ),
+};
+
+// Same rule as the X-Robots-Tag middleware in server.js, which already sends the header for these paths.
+const PRIVATE = /^\/(portal|admin|documentos|cuenta|ingresar|registro|recuperar|restablecer)(\/|$)/;
+
+// Query parameters that define what the page shows: kept in the canonical, and the page stays indexable.
+const CONTENT_QUERY = {
+  '/herramientas/requisitos-constitucion': { tipo: (v) => Object.hasOwn(T.formation, v) },
+};
+// Parameters that change nothing a search engine cares about: dropped from the canonical, page stays indexable.
+const NEUTRAL = /^(hl|utm_\w+|fbclid|gclid|msclkid|ref)$/;
+const NEUTRAL_AT = { '/empezar': ['servicio'] };
+// Any other parameter means a search or a result (a tool that was filled in, a fingerprint check): noindex.
+
+// Link previews need a raster image; the site's artwork is all SVG, which the large networks do not render.
+// Drop a 1200x630 PNG or JPG at one of these paths and it is picked up on the next start.
+const SOCIAL_IMAGE = ['/img/social.png', '/img/social.jpg'].find((p) => fs.existsSync(path.join(__dirname, '..', 'public', p))) || null;
+
+const validLang = (v) => v === 'es' || v === 'en';
+
+function clamp(text, max) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 30)).replace(/[\s,;:.·—-]+$/, '') + '…';
+}
+
+// `?hl=` arrives after server.js has built the language-dependent locals, so they are built again here
+// with the same helpers and the same adjustments server.js makes (admin labels, client wording, currency).
+function applyLang(req, res, lang) {
+  req.lang = lang;
+  const isAdmin = !!req.user && req.user.role === 'admin';
+  const h = helpers(lang);
+  Object.assign(res.locals, h, {
+    lang,
+    rdTime: new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
+  });
+  const { L, tr } = h;
+  if (isAdmin) res.locals.STATUSES = { ...h.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client' } };
+  res.locals.statusLabel = (s) => L(res.locals.STATUSES[s]) || s;
+  res.locals.caseLabel = (c) =>
+    c.status === 'quoted' && c.quote_accepted_at
+      ? c.payment_status === 'reported' ? tr('Pago en verificación', 'Payment being verified') : tr('Contratado · falta el pago', 'Hired · payment pending')
+      : res.locals.statusLabel(c.status);
+  const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document' } };
+  res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? L(MINE[e.kind]) : h.eventLabel(e));
+  if (res.locals.currency === 'usd') {
+    const n = (v) => new Intl.NumberFormat('en-US').format(v);
+    res.locals.price = (p) => (p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : tr('Por cotización', 'By quote'));
+  }
+}
+
+// The requested URL without `hl`, for links that must not pin the language (the language switch above all).
+function withoutHl(req) {
+  const [p, qs = ''] = req.originalUrl.split('?');
+  const params = new URLSearchParams(qs);
+  params.delete('hl');
+  const rest = params.toString();
+  return rest ? `${p}?${rest}` : p;
+}
+
+// Reads the query once: what belongs in the canonical, and whether the rest makes this a result page.
+function readQuery(req, pathname) {
+  const content = CONTENT_QUERY[pathname] || {};
+  const neutralHere = NEUTRAL_AT[pathname] || [];
+  const kept = new URLSearchParams();
+  let result = false;
+  for (const [k, v] of Object.entries(req.query || {})) {
+    if (NEUTRAL.test(k) || neutralHere.includes(k)) continue;
+    if (content[k] && typeof v === 'string' && content[k](v)) kept.append(k, v);
+    else result = true;
+  }
+  kept.sort();
+  return { kept: kept.toString(), result };
+}
+
+function build(req, res, opts) {
+  const lang = res.locals.lang === 'en' ? 'en' : 'es';
+  const pick = (v) => (v && typeof v === 'object' ? v[lang] || v.es : v) || '';
+  const pathname = req.path.length > 1 ? req.path.replace(/\/+$/, '') || '/' : '/';
+  const q = readQuery(req, pathname);
+  const failed = res.statusCode >= 400 || Boolean(opts.code && opts.code >= 400);
+  const noindex = Boolean(opts.noindex) || failed || PRIVATE.test(pathname) || q.result;
+
+  // Title: "page · LegalDO"; the brand is dropped only when it would push the title past what results show.
+  const base = pick(opts.title) || (pathname === '/' ? pick(HOME_TITLE) : '');
+  const branded = base ? `${base} · ${firm.name}` : firm.name;
+  const title = pick(opts.metaTitle) || (branded.length <= TITLE_MAX || !base ? branded : base);
+
+  const own = pick(opts.description);
+  const mapped = pick(DESCRIPTIONS[pathname]);
+  const description = clamp(own || mapped || (base ? `${base}. ${pick(DEFAULT_DESCRIPTION)}` : pick(DEFAULT_DESCRIPTION)), DESC_MAX);
+
+  // A page may name its own canonical path; otherwise it is the requested path plus content-defining query.
+  const canonPath = typeof opts.canonical === 'string' && opts.canonical.startsWith('/') ? opts.canonical : pathname + (q.kept ? `?${q.kept}` : '');
+  const abs = (p) => BASE_URL + (p === '/' ? '/' : p);
+  const withHl = (p, l) => (l === 'en' ? p + (p.includes('?') ? '&' : '?') + 'hl=en' : p);
+  const image = opts.ogImage || SOCIAL_IMAGE;
+
+  return {
+    title,
+    description,
+    noindex,
+    robots: noindex ? 'noindex, nofollow' : null,
+    // Pages kept out of the index get no canonical and no alternates: there is nothing to consolidate.
+    canonical: noindex ? null : abs(withHl(canonPath, lang)),
+    alternates: noindex ? [] : [
+      { hreflang: 'es', href: abs(canonPath) },
+      { hreflang: 'en', href: abs(withHl(canonPath, 'en')) },
+      { hreflang: 'x-default', href: abs(canonPath) },
+    ],
+    og: {
+      type: opts.ogType || 'website',
+      siteName: firm.name,
+      locale: lang === 'en' ? 'en_US' : 'es_DO',
+      localeAlternate: lang === 'en' ? 'es_DO' : 'en_US',
+      image: image ? (/^https?:/.test(image) ? image : BASE_URL + image) : null,
+    },
+    twitterCard: image ? 'summary_large_image' : 'summary',
+  };
+}
+
+function seo(req, res, next) {
+  const hl = typeof req.query.hl === 'string' ? req.query.hl.toLowerCase() : null;
+  if (validLang(hl)) {
+    if (res.locals.lang !== hl) applyLang(req, res, hl);
+    // Someone arriving from a search result keeps that language on the next page, unless they already chose one.
+    if (req.method === 'GET' && !validLang(req.cookies && req.cookies.lang)) res.cookie('lang', hl, sec.cookieOpts({ maxAge: 365 * 864e5 }));
+    // The language switch sends people back to this URL; with `hl` still in it the switch would do nothing.
+    res.locals.url = withoutHl(req);
+  }
+
+  // Helpers for views and routes that build links or structured data.
+  res.locals.seoUrl = (p, lang = res.locals.lang) => BASE_URL + (lang === 'en' ? p + (p.includes('?') ? '&' : '?') + 'hl=en' : p);
+  res.locals.baseUrl = BASE_URL;
+
+  // Built at render time: only then are the page's own title/description and the response status known.
+  const render = res.render.bind(res);
+  res.render = (view, opts, cb) => {
+    if (typeof opts === 'function') { cb = opts; opts = {}; }
+    opts = opts || {};
+    res.locals.seo = build(req, res, opts);
+    // server.js already sends this header for private paths; add it only where it is missing.
+    if (res.locals.seo.noindex && !res.get('X-Robots-Tag')) res.set('X-Robots-Tag', 'noindex, nofollow');
+    return render(view, opts, cb);
+  };
+  next();
+}
+
+module.exports = seo;
+module.exports.build = build;
+module.exports.DESCRIPTIONS = DESCRIPTIONS;
+module.exports.clamp = clamp;

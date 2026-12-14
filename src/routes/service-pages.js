@@ -29,17 +29,23 @@ function related(s) {
 // Meta description: the service summary plus a short true sentence about how the firm works, 120-160 characters.
 function describe(s, lang) {
   const sum = s.summary[lang].trim();
+  const fee = lang === 'en'
+    ? (s.price ? 'Fee published up front.' : 'Fee quoted in writing before you hire.')
+    : (s.price ? 'Honorarios publicados de antemano.' : 'Honorarios por escrito antes de contratar.');
+  // Longest first: the first one that fits is used.
   const tails = lang === 'en'
     ? [
-        s.price ? 'Fee published up front; 100% online in the Dominican Republic.' : 'Fee quoted in writing before you hire; 100% online in the Dominican Republic.',
-        '100% online in the Dominican Republic.',
-        'Lawyers in the Dominican Republic.',
+        `${fee} Online lawyers in the Dominican Republic, with progress you can follow in your portal.`,
+        `${fee} Online lawyers in the Dominican Republic.`,
+        'Online lawyers in the Dominican Republic, with progress you can follow in your portal.',
+        'Online lawyers in the Dominican Republic.',
         'Dominican Republic.',
       ]
     : [
-        s.price ? 'Honorarios publicados de antemano; 100% en línea en República Dominicana.' : 'Honorarios por escrito antes de contratar; 100% en línea en República Dominicana.',
-        '100% en línea en República Dominicana.',
-        'Abogados en República Dominicana.',
+        `${fee} Abogados en línea en República Dominicana, con seguimiento desde su portal.`,
+        `${fee} Abogados en línea en República Dominicana.`,
+        'Abogados en línea en República Dominicana, con seguimiento desde su portal.',
+        'Abogados en línea en República Dominicana.',
         'República Dominicana.',
       ];
   let out = sum;
@@ -59,10 +65,15 @@ r.get('/servicios/:id', (req, res, next) => {
   if (!s || s.id === 'otro' || !s.area) return next();
   const { L, lang } = res.locals;
   const name = L(s.name);
-  const place = lang === 'en' ? 'in the Dominican Republic' : 'en República Dominicana';
+  // "X en República Dominicana" reads well for short names; long names, or names that already speak of
+  // another country, take the country after a comma instead.
   const named = /dominican/i.test(name);
+  const awkward = name.length > 48 || /pa[ií]s|exterior|extranjer|abroad|country|foreign|overseas/i.test(name);
+  const title = named ? name
+    : awkward ? `${name}, ${lang === 'en' ? 'Dominican Republic' : 'República Dominicana'}`
+    : `${name} ${lang === 'en' ? 'in the Dominican Republic' : 'en República Dominicana'}`;
   res.render('service', {
-    title: named ? name : `${name} ${place}`,
+    title,
     description: describe(s, lang === 'en' ? 'en' : 'es'),
     service: s,
     area: services.areas.find((a) => a.id === s.area),

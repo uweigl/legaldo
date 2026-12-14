@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<% const s = service; const name = L(s.name); const nDocs = s.docs.length; const lower = (x) => x.charAt(0).toLowerCase() + x.slice(1); %>
+<% const s = service; const name = L(s.name); const nDocs = s.docs.length; const lower = (x) => x.charAt(0).toLowerCase() + x.slice(1); const timed = /\d/.test(s.time.es); %>
 <article>
 <section class="wrap narrow section page-head">
   <p><a href="/servicios">← <%= tr('Servicios y precios', 'Services & pricing') %></a></p>
@@ -21,7 +21,7 @@
     <% } else { %>
       <p><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata. Los impuestos y tasas del Estado son aparte.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire. Government taxes and fees are separate.') %></p>
     <% } %>
-    <p><strong><%= tr('Tiempo estimado', 'Estimated time') %>:</strong> <%= L(s.time) %>. <span class="hint"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.') %></span></p>
+    <p><strong><%= timed ? tr('Tiempo estimado', 'Estimated time') : tr('Tiempo', 'Timing') %>:</strong> <%= L(s.time) %>.<% if (timed) { %> <span class="hint"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.') %></span><% } %></p>
     <p><strong><%= tr('Área', 'Practice area') %>:</strong> <a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
   </div>
 </section>
@@ -90,10 +90,12 @@
       ? tr('Los sube a su portal privado, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private portal, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
       : tr('Los sube a su portal privado, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private portal, as a photo or a PDF. When we review your case we tell you which documents are needed.') %></p>
   </details>
+  <% if (timed) { %>
   <details>
     <summary><%= tr('¿Cuánto tarda?', 'How long does it take?') %></summary>
     <p><%= tr('Nuestra estimación para este servicio es: ' + lower(L(s.time)) + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su portal ve en qué etapa está.', 'Our estimate for this service is: ' + lower(L(s.time)) + '. The actual time depends on your case and on the public offices or courts involved; your portal shows which stage it is at.') %></p>
   </details>
+  <% } %>
 </section>
 
 <section class="wrap narrow section-tight">
