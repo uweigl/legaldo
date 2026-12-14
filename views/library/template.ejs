@@ -23,8 +23,11 @@
       <% t.sections.forEach((s) => { %><li><strong><%= L(s.title) %>:</strong> <%= s.fields.map((f) => L(f.label).toLowerCase()).join(', ') %>.</li><% }) %>
     </ul>
   <% } else { %>
-  <form method="post" action="<%= doc ? '/documentos/' + doc.id + '/editar' : '/plantillas/' + t.id %>" class="form">
+  <form method="post" action="<%= doc ? '/documentos/' + doc.id + '/editar' : '/plantillas/' + t.id %>" class="form" data-progress-form>
     <%- csrfField %>
+    <div class="form-progress" hidden data-progress aria-live="polite" data-done="<%= tr('¡Todo listo! Ya puede crear su documento.', 'All set! You can create your document now.') %>" data-of="<%= tr('de', 'of') %>" data-left="<%= tr('datos completos', 'details filled in') %>">
+      <img src="/img/mascota-docs.svg" alt="" width="48" height="48"><div><p><strong data-progress-text></strong></p><progress max="1" value="0"></progress></div>
+    </div>
     <% t.sections.forEach((s) => { %>
       <fieldset>
         <legend><%= L(s.title) %></legend>
@@ -47,7 +50,7 @@
       </fieldset>
     <% }) %>
     <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado para su caso. Podrá revisarlo y editarlo antes de usarlo.', 'This is a general form and does not replace a lawyer’s advice for your case. You can review and edit it before using it.') %></p>
-    <div><button class="btn btn-large" type="submit"><%= doc ? tr('Guardar cambios', 'Save changes') : tr('Crear documento', 'Create document') %></button></div>
+    <div><button class="btn btn-xl btn-block" type="submit"><%= doc ? '💾 ' + tr('Guardar cambios', 'Save changes') : '✨ ' + tr('Crear documento', 'Create document') %></button></div>
   </form>
   <% } %>
 </section>

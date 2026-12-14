@@ -36,5 +36,14 @@
     <p>© <%= year %> <%= firm.name %></p>
   </div>
 </footer>
+<% if (user) { const tabs = user.role === 'admin'
+  ? [['/admin', '🏛️', tr('Oficina', 'Office')], ['/admin/casos', '🗂️', tr('Casos', 'Cases')], ['/admin/consultas', '📅', tr('Consultas', 'Calls')], ['/admin/clientes', '👥', tr('Clientes', 'Clients')]]
+  : [['/portal', '🏠', tr('Mi portal', 'My portal')], ['/empezar', '➕', tr('Nuevo caso', 'New case')], ['/portal/consulta', '📅', tr('Consulta', 'Book')], ['/plantillas', '📄', tr('Plantillas', 'Templates')]];
+  const here = tabs.map((t) => t[0]).filter((h) => path === h || path.startsWith(h + '/')).sort((a, b) => b.length - a.length)[0]; %>
+<nav class="tabbar no-print" aria-label="<%= tr('Accesos rápidos', 'Quick access') %>">
+  <% tabs.forEach(([href, icon, label]) => { %><a href="<%= href %>" <%- here === href ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %></a><% }) %>
+</nav>
+<% } %>
+
 </body>
 </html>

@@ -116,6 +116,46 @@ document.addEventListener('DOMContentLoaded', () => {
     slotSummary.hidden = false;
   });
 
+  // Long forms: show how much is filled in and tick finished sections
+  document.querySelectorAll('[data-progress-form]').forEach((form) => {
+    const box = form.querySelector('[data-progress]');
+    const fields = [...form.querySelectorAll('input[required], textarea[required], select[required]')].filter((f) => f.type !== 'hidden');
+    if (!box || !fields.length) return;
+    const bar = box.querySelector('progress'), text = box.querySelector('[data-progress-text]');
+    bar.max = fields.length;
+    const upd = () => {
+      const done = fields.filter((f) => f.value.trim()).length;
+      bar.value = done;
+      text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
+      box.classList.toggle('form-progress-done', done === fields.length);
+      form.querySelectorAll('fieldset').forEach((fs) => {
+        const req = [...fs.querySelectorAll('[required]')];
+        fs.classList.toggle('fieldset-done', req.length > 0 && req.every((f) => f.value.trim()));
+      });
+    };
+    box.hidden = false;
+    form.addEventListener('input', upd); form.addEventListener('change', upd); upd();
+  });
+
+  // Password boxes: a button to show what was typed
+  const es = document.documentElement.lang !== 'en';
+  document.querySelectorAll('input[type=password]').forEach((input) => {
+    const wrap = document.createElement('div'); wrap.className = 'pw-wrap';
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pw-toggle';
+    const set = (shown) => { input.type = shown ? 'text' : 'password'; b.textContent = shown ? '🙈' : '👁️'; b.setAttribute('aria-label', shown ? (es ? 'Ocultar contraseña' : 'Hide password') : (es ? 'Mostrar contraseña' : 'Show password')); b.setAttribute('aria-pressed', String(shown)); };
+    b.addEventListener('click', () => set(input.type === 'password')); set(false);
+    wrap.appendChild(b);
+  });
+
+  // Message box: tap a suggestion to start writing
+  document.querySelectorAll('[data-quick]').forEach((row) => {
+    const box = document.querySelector(row.dataset.quick);
+    if (!box) return;
+    row.hidden = false;
+    row.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; box.value = b.textContent; box.focus(); box.setSelectionRange(box.value.length, box.value.length); });
+  });
+
   // Booking: show one day at a time
   const tabs = document.getElementById('day-tabs');
   if (tabs) {

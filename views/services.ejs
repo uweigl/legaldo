@@ -7,18 +7,22 @@
 
 <div class="wrap">
   <p class="flash flash-warn tool-callout"><%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you') %></a>.</p>
-  <nav class="filters" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
-    <% services.areas.forEach((a) => { %><a href="#<%= a.id %>"><%= L(a.name) %></a><% }) %>
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar servicio', 'Search services') %></span>
+    <input type="search" data-filter-input="#svc-all" placeholder="<%= tr('Busque un servicio: divorcio, marca, SRL, título…', 'Search a service: divorce, trademark, SRL, title…') %>"></label>
+  <nav class="area-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
+    <% services.areas.forEach((a) => { %><a class="area-tile" href="#<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56"><span><%= L(a.name) %></span></a><% }) %>
   </nav>
+  <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
 </div>
 
+<div id="svc-all">
 <% services.areas.forEach((a) => { %>
-<section class="wrap section-tight" id="<%= a.id %>">
+<section class="wrap section-tight" id="<%= a.id %>" data-filter-group>
   <h2 class="icon-head"><img src="/img/area-<%= a.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(a.name) %></h2>
   <p class="area-blurb"><%= L(a.blurb) %></p>
   <div class="service-list">
     <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
-      <article class="service" id="<%= s.id %>">
+      <article class="service" id="<%= s.id %>" data-filter-item>
         <div class="service-main">
           <h3><%= L(s.name) %></h3>
           <p><%= L(s.summary) %></p>
@@ -33,13 +37,14 @@
         <div class="service-side">
           <p class="price"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
           <p class="time"><%= L(s.time) %></p>
-          <a class="btn btn-small" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %></a>
+          <a class="btn" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %> →</a>
         </div>
       </article>
     <% }) %>
   </div>
 </section>
 <% }) %>
+</div>
 
 <section class="wrap section narrow center">
   <h2><%= tr('¿No ve lo que necesita?', 'Don’t see what you need?') %></h2>
