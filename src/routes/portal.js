@@ -37,13 +37,36 @@ r.get('/', (req, res) => {
 
 r.get('/casos/:id', ownCase, (req, res) => {
   cases.markRead(req.case, req.user);
-  res.render('portal/case', { title: req.case.ref, c: req.case, service: services.byId[req.case.service_id] });
+  const c = req.case;
+  const service = services.byId[c.service_id];
+  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist) });
 });
 
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
+
+// The one thing the client should do now (or a reassurance that nothing is needed).
+function nextStep(c, checklist) {
+  const b = (es, en) => ({ es, en });
+  const base = `/portal/casos/${c.id}`;
+  const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
+  const wait = (icon, title, text) => ({ icon, title, text, wait: true });
+  if (c.status === 'closed' || c.status === 'completed') return null;
+  const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
+  if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
+  if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
+  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), '#honorarios', b('Ver precio y contratar', 'See price and hire'));
+  if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), '#honorarios', b('Ver cómo pagar', 'See how to pay'));
+  if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
+  if (c.status === 'waiting_client') return act('💬', b('Necesitamos algo de usted', 'We need something from you'), b('Su abogado le dejó un mensaje con lo que hace falta para continuar.', 'Your lawyer left you a message with what is needed to continue.'), '#mensajes', b('Leer el mensaje', 'Read the message'));
+  const missing = checklist.filter((x) => !x.files.length).length;
+  if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.'), '#documentos', b('Subir documentos', 'Upload documents'));
+  return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.'));
+}
 
 function handleUpload(req, res, label) {
   const back = `/portal/casos/${req.case.id}#documentos`;
@@ -64,8 +87,11 @@ function handleUpload(req, res, label) {
 }
 
 r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
-  if (handleUpload(req, res, null) !== null) return;
-  res.flash('ok', 'Documento recibido.', 'Document received.');
+  const svc = services.byId[req.case.service_id];
+  const slot = Number(req.body && req.body.slot);
+  const label = svc && Number.isInteger(slot) && slot >= 0 && slot < svc.docs.length && String(req.body.slot).trim() !== '' ? `req:${slot}` : null;
+  if (handleUpload(req, res, label) !== null) return;
+  res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
   res.redirect(`/portal/casos/${req.case.id}#documentos`);
 });
 

@@ -155,10 +155,11 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, /RD\$35,000/);
   assert.match(html, /Revisando sus documentos\./);
   assert.doesNotMatch(html, /NOTA-SECRETA-INTERNA/);
-  assert.doesNotMatch(html, /Instrucciones de pago/);
+  assert.doesNotMatch(html, /Transfiera a esta cuenta/);
   await ana.post(`${caseUrl}/aceptar`);
   html = await (await ana.get(caseUrl)).text();
-  assert.match(html, /Instrucciones de pago/);
+  assert.match(html, /Transfiera a esta cuenta/);
+  assert.match(html, /Haga su pago/); // the next-step card follows the case
   await ana.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
   assert.equal(get('SELECT payment_status AS p FROM cases WHERE id = ?', caseId).p, 'reported');
 

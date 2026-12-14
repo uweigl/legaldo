@@ -2,6 +2,49 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Uploads: tap or drop a file and it sends itself
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const okExt = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i;
+  document.querySelectorAll('form[data-drop]').forEach((form) => {
+    const input = form.querySelector('input[type=file]');
+    const title = form.querySelector('.drop-title');
+    const error = form.querySelector('.drop-error');
+    const max = Number(form.dataset.max || 15) * 1024 * 1024;
+    const send = () => {
+      const f = input.files[0];
+      if (!f) return;
+      const bad = !okExt.test(f.name)
+        ? (lang === 'en' ? 'That file type is not accepted. Use a photo, PDF, Word or Excel file.' : 'Ese tipo de archivo no se acepta. Use una foto, PDF, Word o Excel.')
+        : f.size > max ? (lang === 'en' ? 'That file is over 15 MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de 15 MB. Pruebe con una foto más pequeña o un PDF.') : '';
+      if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; return; }
+      error.hidden = true;
+      form.classList.add('busy');
+      form.querySelector('.drop-icon').textContent = '⏳';
+      title.textContent = (lang === 'en' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
+      form.submit();
+    };
+    input.addEventListener('change', send);
+    ['dragenter', 'dragover'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.remove('over'); }));
+    form.addEventListener('drop', (e) => {
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      const dt = new DataTransfer();
+      dt.items.add(e.dataTransfer.files[0]);
+      input.files = dt.files;
+      send();
+    });
+  });
+
+  // Copy buttons for bank details
+  if (navigator.clipboard) document.querySelectorAll('.copy').forEach((b) => {
+    b.hidden = false;
+    const label = b.textContent;
+    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      b.textContent = b.dataset.done; b.classList.add('copied');
+      setTimeout(() => { b.textContent = label; b.classList.remove('copied'); }, 1800);
+    }));
+  });
+
   // Fade sections in as they scroll into view
   const items = document.querySelectorAll('.grid-4 > *, .steps > li, .tpl-grid > *, .service, main h2');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && items.length < 400) {

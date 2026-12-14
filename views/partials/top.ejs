@@ -48,5 +48,5 @@
 </header>
 <main id="contenido">
 <% if (flash) { %>
-  <div class="wrap"><p class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %>" role="status"><%= lang === 'en' ? flash.en : flash.es %></p></div>
+  <div class="wrap"><p class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast" role="status"><span aria-hidden="true"><%= flash.type === 'error' ? '⚠️' : '✅' %></span> <%= lang === 'en' ? flash.en : flash.es %></p></div>
 <% } %>

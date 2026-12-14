@@ -8,7 +8,7 @@
         <li>
           <a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
           <span class="doc-meta">
-            <%= d.uploader_role === 'admin' ? tr('De la firma', 'From the firm') : (d.label === 'payment' ? tr('Comprobante de pago', 'Proof of payment') : tr('Del cliente', 'From the client')) %>
+            <%= d.uploader_role === 'admin' ? tr('De la firma', 'From the firm') : (d.label === 'payment' ? tr('Comprobante de pago', 'Proof of payment') : (/^req:\d+$/.test(d.label || '') && locals.service && service.docs[d.label.slice(4)] ? L(service.docs[d.label.slice(4)]) : tr('Del cliente', 'From the client'))) %>
             · <%= fileSize(d.size) %> · <%= fmtDate(d.created_at) %>
           </span>
           <% if (d.sign_requested && d.signed_at) { %>
