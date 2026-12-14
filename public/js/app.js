@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card').forEach((el) => {
+    document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card, .card, .task, .steps li').forEach((el) => {
       el.classList.add('tilt');
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
@@ -135,6 +135,32 @@ document.addEventListener('DOMContentLoaded', () => {
       el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
     });
   }
+
+  // Lía turns toward the pointer, and the floating icons on the home page shift with depth
+  const birds = [...document.querySelectorAll('[data-bird-3d]')], stage = document.querySelector('[data-stage]');
+  if (!calm && matchMedia('(hover: hover)').matches && (birds.length || stage)) {
+    let raf3 = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (raf3) return;
+      raf3 = requestAnimationFrame(() => {
+        raf3 = 0;
+        birds.forEach((el) => {
+          const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+          const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+          el.style.setProperty('--by', (Math.max(-1, Math.min(1, dx * 2)) * 22).toFixed(1) + 'deg'); el.style.setProperty('--bx', (Math.max(-1, Math.min(1, dy * 2)) * -12).toFixed(1) + 'deg');
+        });
+        if (stage) { stage.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3)); stage.style.setProperty('--py', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3)); }
+      });
+    }, { passive: true });
+  }
+
+  // For the biggest moments Lía flies across the screen
+  const flyBy = () => {
+    if (calm) return;
+    const f = document.createElement('img'); f.src = '/img/mascota-fiesta.svg'; f.alt = ''; f.className = 'fly-by'; f.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(f); setTimeout(() => f.remove(), 3200);
+  };
+  if (document.querySelector('.celebrate')) setTimeout(flyBy, 500);
 
   // A sent form shows it is working and cannot be sent twice
   document.addEventListener('submit', (e) => {
@@ -293,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const done = fields.filter((f) => f.value.trim()).length;
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
-      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { burst(box, 30); snd('success'); }
+      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { burst(box, 30); snd('success'); flyBy(); }
       box._seen = true;
       box.classList.toggle('form-progress-done', done === fields.length);
       const face = box.querySelector('[data-progress-lia]');

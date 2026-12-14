@@ -52,7 +52,7 @@
 
   <% if (next) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step') %>">
-    <img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120">
+    <span class="bird-3d" data-bird-3d><img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120"></span>
     <div class="next-body">
       <p class="eyebrow"><%= next.wait ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Su siguiente paso', 'Your next step') %></p>
       <h2><%= L(next.title) %></h2>

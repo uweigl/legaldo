@@ -1,6 +1,6 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section center">
-  <img class="guide-solo" src="/img/mascota-ups.svg" alt="" width="200" height="200">
+  <span class="bird-3d" data-bird-3d><img class="guide-solo" src="/img/mascota-ups.svg" alt="" width="200" height="200"></span>
   <p class="eyebrow">Error <%= code %></p>
   <% if (code === 404) { %>
     <h1><%= tr('No encontramos esa página', 'We could not find that page') %></h1>
