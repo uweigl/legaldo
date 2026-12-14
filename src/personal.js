@@ -93,4 +93,30 @@ function suggestFor(cases, profileKey, max = 3) {
   return pick(out.slice(0, max));
 }
 
-module.exports = { PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };
+// Everyday words (already without accents, cut to their stem) that point to one service. The intake form uses
+// them to propose a service from what the person writes. Keep each list short and unmistakable: a wrong
+// proposal is worse than none.
+const INTENTS = {
+  sucesion: ['fallec', 'murio', 'herenc', 'hereder', 'difunt', 'inheritance', 'passed away', 'died', 'heir'],
+  testamento: ['testament', 'my will', 'a will'],
+  divorcio: ['divorci', 'separarme', 'separarnos', 'divorce'],
+  hijos: ['pension aliment', 'manutencion', 'custodia', 'guarda de', 'visitas', 'child support', 'custody'],
+  desalojo: ['desaloj', 'inquilino no paga', 'no paga el alquiler', 'evict'],
+  alquiler: ['contrato de alquiler', 'alquilar', 'arrendar', 'lease', 'rental agreement'],
+  compraventa: ['comprar una casa', 'comprar un apartamento', 'comprar un solar', 'comprar un terreno', 'vender mi casa', 'vender una casa', 'buy a house', 'buy an apartment', 'buying property', 'sell my house'],
+  titulo: ['titulo de propiedad', 'certificado de titulo', 'title search'],
+  deslinde: ['deslind'],
+  srl: ['abrir una empresa', 'crear una empresa', 'constituir una empresa', 'formar una empresa', 'montar un negocio', 'abrir un negocio', 'srl', 'start a company', 'form a company', 'open a business'],
+  marca: ['registrar mi marca', 'registrar una marca', 'registrar la marca', 'mi logo', 'trademark'],
+  'cartas-laborales': ['despedir a', 'carta de despido', 'terminar el contrato de un empleado', 'dismiss an employee'],
+  cobro: ['me deben', 'me debe', 'no me paga', 'cobrar una deuda', 'owes me', 'collect a debt'],
+  pagare: ['pagare', 'prestar dinero', 'prestamo a', 'promissory'],
+  vehiculo: ['traspaso de vehiculo', 'vender mi carro', 'vender un carro', 'comprar un carro', 'vender mi vehiculo', 'matricula del carro', 'sell my car'],
+  poder: ['poder notarial', 'un poder', 'apoderad', 'power of attorney'],
+  'actas-civil': ['acta de nacimiento', 'acta de matrimonio', 'acta de defuncion', 'rectificar', 'birth certificate'],
+  'cambio-nombre': ['cambiar mi nombre', 'cambio de nombre', 'cambiar mi apellido', 'change my name'],
+  fiscal: ['dgii', 'impuestos atrasados', 'multa de impuestos'],
+  disolucion: ['cerrar la empresa', 'cerrar mi empresa', 'disolver', 'close my company', 'dissolve'],
+};
+
+module.exports = { INTENTS, PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };

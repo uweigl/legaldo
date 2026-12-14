@@ -729,6 +729,9 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     if (msg) { chip.lastChild.textContent = msg; chip.classList.add('is-live'); }
   }
 
+  let idx = null;
+  window.ldIndex = () => idx || (idx = fetch('/buscar.json', { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw 0; return r.json(); }));
+
   // Quick search: one box for services, tools, guides, templates and legal terms
   const btn = document.querySelector('[data-find]');
   if (btn && window.HTMLDialogElement) {
@@ -760,6 +763,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
         const pickSvc = (id) => items.find((x) => x.u === '/servicios#' + id);
         const lastIt = last && pickSvc(last.id);
         if (lastIt) { list.append(el('p', 'find-group', T.findLast)); const r = row(lastIt, 0); list.append(r); rows.push(r); }
+        const saved = (lsGet('ld-saved') || []).map((x) => pickSvc(x.id)).filter((x) => x && x !== lastIt);
+        if (saved.length) { list.append(el('p', 'find-group', T.findSaved)); saved.slice(0, 4).forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); }); }
         list.append(el('p', 'find-group', T.findSug));
         found = prof.map(pickSvc).filter(Boolean).filter((x) => x !== lastIt).concat(items.filter((x) => ['/empezar', '/portal/consulta', '/herramientas/prestaciones-laborales'].includes(x.u)));
       } else {
@@ -779,7 +784,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       dlg.showModal(); input.value = ''; input.focus();
       if (items) return draw();
       list.append(el('p', 'find-load', '…'));
-      fetch('/buscar.json', { credentials: 'same-origin' }).then((r) => r.json()).then((j) => { items = j; draw(); }).catch(() => { location.href = btn.href; });
+      window.ldIndex().then((j) => { items = j; draw(); }).catch(() => { location.href = btn.href; });
     };
     btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
     close.addEventListener('click', () => dlg.close());
@@ -811,5 +816,118 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     let tick = false;
     const set = () => { tick = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true }); set();
+  }
+})();
+
+// ---------- Legal terms explained in place, saved services, and a service suggested from what is typed ----------
+(function () {
+  const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
+
+  // Saved services stay on this device only
+  const saved = () => ls.get('ld-saved') || [];
+  document.querySelectorAll('[data-save]').forEach((b) => {
+    const paint = () => { const on = saved().some((x) => x.id === b.dataset.save); b.setAttribute('aria-pressed', String(on)); b.querySelector('b').textContent = on ? b.dataset.on : b.dataset.off; };
+    b.hidden = false; paint();
+    b.addEventListener('click', () => {
+      const cur = saved(), on = cur.some((x) => x.id === b.dataset.save);
+      ls.set('ld-saved', on ? cur.filter((x) => x.id !== b.dataset.save) : [{ id: b.dataset.save, name: b.dataset.name }].concat(cur).slice(0, 12));
+      paint(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      if (!on && typeof snd === 'function') snd('ok');
+    });
+  });
+  const rowS = document.querySelector('[data-saved-row]');
+  if (rowS && saved().length) {
+    saved().slice(0, 4).forEach((x) => { const a = el('a', 'saved-chip', x.name); a.href = '/servicios#' + encodeURIComponent(x.id); rowS.append(a, ' '); });
+    rowS.hidden = false;
+  }
+
+  // Legal words in service descriptions, guides and answers open a short definition where they stand
+  const zones = document.querySelectorAll('.service p, article.wrap.narrow > p, #preguntas details p, .case-next p');
+  if (zones.length && !location.pathname.startsWith('/glosario') && window.ldIndex) {
+    window.ldIndex().then((items) => {
+      const terms = items.filter((x) => x.u.startsWith('/glosario#') && x.t.length > 4).sort((a, b) => b.t.length - a.t.length);
+      let made = 0; const used = new Set();
+      const pop = el('div', 'term-pop'); pop.setAttribute('role', 'tooltip'); pop.id = 'term-pop'; pop.hidden = true; document.body.appendChild(pop);
+      let cur = null;
+      const hide = () => { if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; pop.hidden = true; };
+      const show = (b) => {
+        if (cur === b) return hide();
+        hide(); cur = b; b.setAttribute('aria-expanded', 'true');
+        pop.textContent = ''; const more = el('a', '', '→'); more.href = b.dataset.u; more.setAttribute('aria-label', b.dataset.t);
+        pop.append(el('strong', '', b.dataset.t), el('span', '', b.dataset.s), more);
+        pop.hidden = false;
+        const place = () => {
+          if (cur !== b) return;
+          const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+          const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+          const above = r.top > h + 90;
+          pop.style.left = left + scrollX + 'px'; pop.style.top = (above ? r.top - h - 10 : r.bottom + 10) + scrollY + 'px';
+          pop.classList.toggle('below', !above);
+        };
+        // The page can still be settling (a card opening, a smooth scroll), so the place is checked again
+        place(); setTimeout(place, 260); setTimeout(place, 700);
+        pop.classList.remove('in'); void pop.offsetWidth; pop.classList.add('in');
+      };
+      for (const zone of zones) {
+        if (made >= 8) break;
+        const walker = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode.closest('a, button, .term, h1, h2, h3, summary') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+          if (made >= 8) break;
+          const hay = plain(node.nodeValue);
+          if (hay.length !== node.nodeValue.length) continue; // accents changed the length: positions would not line up
+          for (const t of terms) {
+            if (used.has(t.t)) continue;
+            const needle = plain(t.t), i = hay.indexOf(needle);
+            if (i < 0 || /[a-z0-9]/.test(hay[i - 1] || ' ') || /[a-z0-9]/.test(hay[i + needle.length] || ' ')) continue;
+            const mid = node.splitText(i); mid.splitText(needle.length);
+            const b = el('button', 'term', mid.nodeValue); b.type = 'button'; b.dataset.t = t.t; b.dataset.s = t.s; b.dataset.u = t.u; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-describedby', 'term-pop');
+            mid.parentNode.replaceChild(b, mid); used.add(t.t); made++;
+            b.addEventListener('click', (e) => { e.stopPropagation(); show(b); });
+            break;
+          }
+        }
+      }
+      if (!made) return pop.remove();
+      document.addEventListener('click', (e) => { if (!pop.contains(e.target)) hide(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+      addEventListener('resize', hide);
+    }).catch(() => {});
+  }
+
+  // Intake: when no service is chosen yet, Leo proposes one from the words typed
+  const ta = document.querySelector('textarea[data-suggest]');
+  if (ta && window.ldIndex) {
+    const radios = [...document.querySelectorAll('input[name="service"]')];
+    const box = el('p', 'suggest'); box.hidden = true; box.setAttribute('aria-live', 'polite'); ta.after(box);
+    const STOP = new Set('para como pero porque tengo quiero necesito sobre desde hasta entre cuando donde tiene tener hacer puede puedo mucho ellos ellas nuestro nuestra estoy esta este esto estos estas with that this have need want from about what when where there their would could should'.split(' '));
+    let svc = null, timer = 0, dismissed = false;
+    const think = () => {
+      if (dismissed || radios.some((r) => r.checked) || !svc) { box.hidden = true; return; }
+      const text = ' ' + plain(ta.value).replace(/[^a-z0-9]+/g, ' ') + ' ';
+      if (text.length < 22) { box.hidden = true; return; }
+      // Only unmistakable everyday phrases count, and two services tied for first means no proposal
+      const scored = svc.map((it) => ({ it, sc: it.h.filter((w) => text.includes(w.includes(' ') ? ' ' + w : w)).length })).filter((x) => x.sc).sort((a, b) => b.sc - a.sc);
+      const best = scored[0];
+      if (!best || (scored[1] && scored[1].sc === best.sc)) { box.hidden = true; return; }
+      const id = best.it.u.split('#')[1], radio = radios.find((r) => r.value === id);
+      if (!radio || box.dataset.id === id && !box.hidden) return;
+      box.dataset.id = id; box.textContent = '';
+      const pick = el('button', 'btn btn-small', ta.dataset.suggestPick); pick.type = 'button';
+      const no = el('button', 'x', '✕'); no.type = 'button'; no.setAttribute('aria-label', 'OK');
+      box.append(el('span', '', '💡 ' + ta.dataset.suggest + ' '), el('strong', '', best.it.t), ' ', pick, no);
+      box.hidden = false; box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+      pick.addEventListener('click', () => {
+        radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true }));
+        box.textContent = '✅ ' + ta.dataset.suggestDone.replace('{s}', best.it.t); dismissed = true;
+        if (typeof snd === 'function') snd('ok');
+      });
+      no.addEventListener('click', () => { dismissed = true; box.hidden = true; });
+    };
+    window.ldIndex().then((items) => { svc = items.filter((x) => x.u.startsWith('/servicios#') && x.h); think(); }).catch(() => {});
+    ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(think, 600); });
+    radios.forEach((r) => r.addEventListener('change', () => { if (!dismissed) box.hidden = true; }));
   }
 })();

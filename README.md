@@ -165,3 +165,9 @@ Four reviewers used the public site, the new-client journey, the client portal a
 ## Quick search
 
 The 🔎 button in the header (or `/`, or Ctrl/⌘+K) opens one search box over services, free tools, guides, published templates, glossary terms and key pages. It reads `/buscar.json` once per visit. Before anything is typed it suggests the visitor's last viewed service and their profile's services. Without JavaScript the button is a plain link to `/servicios`.
+
+## Terms in place, saved services, suggested service
+
+- Glossary terms found in service descriptions, guides and FAQ answers become tappable and open their definition on the spot (up to eight per page, each term once).
+- 🔖 on a service card saves it on the visitor's device only (`localStorage`); saved services appear on the home page and in the quick search.
+- On the intake form, if no service is chosen, Leo proposes one from what the person writes. It only uses the curated phrases in `INTENTS` (`src/personal.js`) and stays silent on a tie or no match. The lawyer should review that list.
