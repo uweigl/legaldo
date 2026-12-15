@@ -21,6 +21,52 @@
   var plain = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
 
+  // ---- 0. Hearing ---------------------------------------------------------------------------------
+  // People write as they text: "xq me botaron d mi trabajo", "alkiler", "divorsio", "ayudaaaa".
+  // norm() turns that into the plain words the rest of the mind knows. It never guesses meaning; it only
+  // repairs spelling, and only towards a short list of words that matter here.
+  var SMS = { q: 'que', k: 'que', xq: 'porque', pq: 'porque', porq: 'porque', xk: 'porque', x: 'por', d: 'de', tb: 'tambien', tmb: 'tambien', tbn: 'tambien', dsp: 'despues', bn: 'bien', tng: 'tengo', toy: 'estoy', ta: 'esta', pa: 'para', dnd: 'donde', cdo: 'cuando', msj: 'mensaje', aki: 'aqui', ke: 'que', kiero: 'quiero', nesesito: 'necesito', nececito: 'necesito', ase: 'hace', asen: 'hacen', aser: 'hacer', ise: 'hice', iso: 'hizo', ay: 'hay', ba: 'va', boy: 'voy', bamos: 'vamos', u: 'you', ur: 'your', pls: 'please', plz: 'please', thx: 'thanks', bc: 'because', cuz: 'because', idk: 'i do not know', dont: "don't", didnt: "didn't", cant: "can't", deve: 'debe', deven: 'deben', devia: 'debia', devo: 'debo' };
+  var VOCAB = ['despidieron', 'despido', 'prestaciones', 'cesantia', 'liquidacion', 'desahucio', 'trabajo', 'trabajaba', 'salario', 'sueldo', 'empleador', 'alquiler', 'inquilino', 'casero', 'desalojo', 'desalojar', 'desalojaron', 'deposito', 'contrato', 'divorcio', 'divorciarme', 'pension', 'manutencion', 'custodia', 'herencia', 'testamento', 'sucesion', 'herederos', 'fallecio', 'deuda', 'prestamo', 'accidente', 'choque', 'titulo', 'terreno', 'apartamento', 'hipoteca', 'compraventa', 'empresa', 'negocio', 'sociedad', 'residencia', 'ciudadania', 'migracion', 'violencia', 'amenaza', 'abogado', 'abogada', 'demanda', 'audiencia', 'notificacion', 'alguacil', 'embargo', 'severance', 'landlord', 'tenant', 'divorce', 'custody', 'inheritance', 'accident', 'mortgage', 'residency', 'citizenship', 'lawyer'];
+  // Real words that sit one letter away from a word above and must be left alone.
+  var LEAVE = { cheque: 1, cheques: 1, gerencia: 1, presidencia: 1, contrata: 1, titular: 1, demando: 1, trabaja: 1, trabaje: 1, casera: 1, caseros: 1, deudas: 1, deudor: 1, negocie: 1, salarios: 1, tenants: 1, lawyers: 1, accidents: 1 };
+  var inVocab = {}; VOCAB.forEach(function (w) { inVocab[w] = 1; });
+  // Edit distance, stopping early once it passes `max`.
+  function near(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i], low = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], (prev.pp ? prev.pp[j - 2] : 99) + 1);   // swapped letters
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > max) return false;
+      cur.pp = prev; prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  var fixed = {};
+  function fixWord(w) {
+    if (SMS[w]) return SMS[w];
+    if (w.length < 5 || /\d/.test(w)) return w;
+    if (fixed[w] !== undefined) return fixed[w];
+    var out = w.replace(/(.)\1{2,}/g, '$1').replace(/k(?=[ei])/g, 'qu').replace(/k/g, 'c');   // ayudaaaa, alkiler
+    if (!inVocab[out] && !LEAVE[out] && out.length >= 6) {
+      var max = out.length >= 9 ? 2 : 1;
+      for (var i = 0; i < VOCAB.length; i++) {
+        var v = VOCAB[i];
+        // same first letter, or a dropped h ("erencia"); the ear gets the start of a word right
+        if ((v[0] === out[0] || (v[0] === 'h' && v[1] === out[0])) && near(out, v, max)) { out = v; break; }
+      }
+    }
+    return (fixed[w] = out);
+  }
+  function norm(text) {
+    return plain(text).replace(/[a-z0-9']+/g, fixWord);
+  }
+
   // ---- 1. Reading -------------------------------------------------------------------------------
   // feeling, weight, pattern (stems, no accents). A feeling is about the writer, not about Leo.
   var LEXICON = [
@@ -44,7 +90,7 @@
   var NEGATION_FREE = { confusion: true, anger: true, fear: false };
 
   function analyze(text) {
-    var raw = String(text || ''), t = plain(raw), feelings = {}, total = 0;
+    var raw = String(text || ''), t = norm(raw), feelings = {}, total = 0;
     LEXICON.forEach(function (row) {
       var name = row[0], w = row[1], re = row[2], m, score = 0;
       re.lastIndex = 0;
@@ -100,12 +146,121 @@
     { id: 'migracion', re: /\b(residencia|visa|visado|naturaliz\w*|ciudadania|migracion|deport\w*|permiso de trabajo|residency|citizenship|immigration|work permit)\b/, facts: [
       ['nacionalidad', /\b(soy (de|estadounidense|american\w*|haitian\w*|venezolan\w*|colombian\w*|cuban\w*|espanol\w*|canadiense|italian\w*|frances\w*|aleman\w*|rus[oa]|chin[oa])|nacionalidad|i am (from|american|canadian|haitian|venezuelan|british|german|french|italian)|citizen of)\b/], ['estatus', /\b(vencid\w*|turista|irregular|sin papeles|residencia (temporal|permanente)|expired|tourist|overstay\w*|undocumented|temporary|permanent)\b/]] }
   ];
-  function understand(text) {
-    var t = plain(text), topic = null, at = Infinity;
+  // ---- 1c. The actual values ------------------------------------------------------------------------
+  // Not only "a duration was mentioned" but which one: 8 years, RD$45,000, yesterday. All arithmetic, no guessing:
+  // a value is returned only when the words give it.
+  var NUMW = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, treinta: 30, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, a: 1, an: 1 };
+  var MONTHS = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12, january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+  var UNIT = function (u) { return /^(an|year)/.test(u) ? 365 : /^(mes|month)/.test(u) ? 30 : /^(sem|week)/.test(u) ? 7 : 1; };
+  var NW = Object.keys(NUMW).join('|');
+  var num = function (s) { return NUMW[s] !== undefined ? NUMW[s] : parseFloat(s); };
+  var iso = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  function amount(t) {
+    // "45,000 pesos", "rd$ 45.000", "45 mil", "1.5 millones", "us$2,000"
+    var re = /(rd|us)?\$\s*(\d[\d.,]*)\s*(mil\b|millon\w*|thousand|million)?|(\d[\d.,]*)\s*(mil\b|millon\w*|thousand|million)\s*(de\s+)?(pesos|dolares|dollars)?|(\d[\d.,]*)\s*(pesos|dolares|dollars)|\b(\d{1,3}(?:[.,]\d{3})+|\d{4,7})\b(?!\s*(anos?|years?))/g, m;
+    while ((m = re.exec(t))) {
+      var d0 = m[2] || m[4] || m[8] || m[10];
+      if (m[10] && (/^(19|20)\d\d$/.test(d0) || /[\/-]$/.test(t.slice(0, m.index)))) continue;   // a year or part of a date, not a sum
+      break;
+    }
+    if (!m) return null;
+    var digits = m[2] || m[4] || m[8] || m[10], mult = m[3] || m[5] || '';
+    // 45,000 and 45.000 are thousands; 1.5 or 1,5 before "millones" is a decimal
+    var n = /[.,]\d{3}(\D|$)/.test(digits) ? parseFloat(digits.replace(/[.,]/g, '')) : parseFloat(digits.replace(',', '.'));
+    if (/^(mil$|thousand)/.test(mult)) n *= 1e3; else if (mult) n *= 1e6;
+    var usd = m[1] === 'us' || /dolares|dollars/.test(m[0]);
+    return isFinite(n) && n > 0 ? { n: Math.round(n), cur: usd ? 'USD' : 'DOP' } : null;
+  }
+  function span(t) {
+    // "8 años", "tres meses", "año y medio" is left alone. "hace 2 semanas" is a date, not a length of time.
+    var re = new RegExp('(hace\\s+|\\b)(\\d+(?:[.,]\\d+)?|' + NW + ')\\s+(anos?|meses|mes|semanas?|dias?|years?|months?|weeks?|days?)\\b(\\s+ago)?', 'g'), m;
+    while ((m = re.exec(t))) {
+      if (/^hace/.test(m[1]) || m[4]) continue;
+      var n = num(m[2]), days = n * UNIT(m[3]);
+      if (n > 0) return { n: n, unit: /^(an|year)/.test(m[3]) ? 'y' : /^(mes|month)/.test(m[3]) ? 'm' : /^(sem|week)/.test(m[3]) ? 'w' : 'd', days: Math.round(days) };
+    }
+    return null;
+  }
+  function when(t, now) {
+    var d = new Date(now), y = d.getFullYear(), m, mk = function (yy, mm, dd) { var x = new Date(yy, mm - 1, dd); return x.getMonth() === mm - 1 && x <= d ? x : (x.getMonth() === mm - 1 && new Date(yy - 1, mm - 1, dd)); };
+    var back = function (days) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - days); };
+    if ((m = /\b(\d{1,2})\s*de\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(\s*(de|del)?\s*((19|20)\d{2}))?/.exec(t))) { var a = m[5] ? new Date(+m[5], MONTHS[m[2]] - 1, +m[1]) : mk(y, MONTHS[m[2]], +m[1]); return a ? iso(a) : null; }
+    if ((m = /\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(,?\s*((19|20)\d{2}))?/.exec(t))) { var b = m[4] ? new Date(+m[4], MONTHS[m[1]] - 1, +m[2]) : mk(y, MONTHS[m[1]], +m[2]); return b ? iso(b) : null; }
+    if ((m = /\b(\d{1,2})[\/-](\d{1,2})[\/-]((19|20)?\d{2})\b/.exec(t))) { var yy = +m[3] < 100 ? 2000 + +m[3] : +m[3]; var c = new Date(yy, +m[2] - 1, +m[1]); return +m[2] <= 12 && +m[1] <= 31 && c.getMonth() === +m[2] - 1 ? iso(c) : null; }   // day first, as written here
+    if (/\b(anteayer)\b/.test(t)) return iso(back(2));
+    if (/\b(ayer|anoche|yesterday|last night)\b/.test(t)) return iso(back(1));
+    if (/\b(hoy|today|esta manana|this morning)\b/.test(t)) return iso(back(0));
+    if ((m = new RegExp('\\bhace\\s+(\\d+|' + NW + ')\\s+(dias?|semanas?|meses|mes|anos?)').exec(t))) return iso(back(num(m[1]) * UNIT(m[2])));
+    if ((m = new RegExp('\\b(\\d+|' + NW + ')\\s+(days?|weeks?|months?|years?)\\s+ago').exec(t))) return iso(back(num(m[1]) * UNIT(m[2])));
+    if (/\b(la semana pasada|last week)\b/.test(t)) return iso(back(7));
+    if (/\b(el mes pasado|last month)\b/.test(t)) return iso(back(30));
+    return null;
+  }
+  function values(text, now) {
+    var t = norm(text), out = {}, a = amount(t), s = span(t), w = when(t, now === undefined ? Date.now() : now);
+    if (a) out.money = a; if (s) out.span = s; if (w) out.date = w;
+    if (/\b(renunci\w*|resign\w*|i quit)\b/.test(t)) out.quit = true;
+    return out;
+  }
+
+  // given: facts the person has already answered in conversation ("¿tienen hijos?" - "no"), which count as known
+  // even though the words alone would not show it.
+  function understand(text, given, now) {
+    var t = norm(text), topic = null, at = Infinity;
     TOPICS.forEach(function (tp) { var m = tp.re.exec(t); if (m && (tp.id === 'violencia' || m.index < at) && !(topic && topic.id === 'violencia')) { topic = tp; at = m.index; } });
     var known = [], missing = [];
-    if (topic) topic.facts.forEach(function (f) { (f[1].test(t) ? known : missing).push(f[0]); });
-    return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), complete: !!topic && topic.facts.length > 0 && !missing.length };
+    if (topic) topic.facts.forEach(function (f) { (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
+    return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), values: values(text, now), complete: !!topic && topic.facts.length > 0 && !missing.length };
+  }
+
+  // ---- 1d. Saying back what he understood -----------------------------------------------------------
+  var TOPIC_NAME = { trabajo: ['un asunto de trabajo', 'a work matter'], alquiler: ['un alquiler', 'a rental'], familia: ['un asunto de familia', 'a family matter'], herencia: ['una herencia', 'an inheritance'], deuda: ['una deuda', 'a debt'], accidente: ['un accidente', 'an accident'], inmueble: ['un inmueble', 'a property'], empresa: ['una empresa o marca', 'a company or brand'], migracion: ['un trámite migratorio', 'an immigration matter'], violencia: ['una situación de violencia', 'a situation of violence'] };
+  var money = function (a) { return (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  function describe(u, en) {
+    if (!u || !u.topic) return '';
+    var i = en ? 1 : 0, v = u.values || {}, bits = [TOPIC_NAME[u.topic][i]];
+    if (v.span) { var un = { y: ['año', 'year'], m: ['mes', 'month'], w: ['semana', 'week'], d: ['día', 'day'] }[v.span.unit][i]; bits.push(v.span.n + ' ' + un + (v.span.n === 1 ? '' : (un === 'mes' ? 'es' : 's'))); }
+    if (v.money) bits.push(money(v.money));
+    if (v.date) bits.push((en ? 'date ' : 'fecha ') + v.date.split('-').reverse().join('/'));
+    if (u.deadline) bits.push(en ? 'there is a deadline or hearing' : 'hay un plazo o una audiencia');
+    return bits.join(' · ');
+  }
+  // For a work matter with a salary, a length of service and an end date, the firm's own calculator can already
+  // give an estimate. Returns its address with the numbers filled in, or null.
+  function calculator(u) {
+    var v = u && u.values;
+    if (!u || u.topic !== 'trabajo' || !v || !v.money || !v.span || !v.date || v.money.cur !== 'DOP' || v.span.days < 90) return null;
+    var end = new Date(v.date + 'T12:00:00'), start = new Date(end);
+    if (v.span.unit === 'y') start.setFullYear(end.getFullYear() - Math.floor(v.span.n), end.getMonth() - Math.round((v.span.n % 1) * 12));
+    else if (v.span.unit === 'm') start.setMonth(end.getMonth() - Math.round(v.span.n));
+    else start.setDate(end.getDate() - v.span.days);
+    return '/herramientas/prestaciones-laborales?salario=' + v.money.n + '&inicio=' + iso(start) + '&fin=' + v.date + '&causa=' + (v.quit ? 'renuncia' : 'desahucio');
+  }
+
+  // ---- 1e. Finding an answer the firm has already written ----------------------------------------------
+  // docs: [{ q, a, ... }]. Scores each by the rare words it shares with the question (words in the stored
+  // question count double) and returns the best one only when most of what was asked is covered.
+  var STOPW = {}; 'que como cuando donde cual cuales quien para por con sin los las una uno unos unas del al es son esta estan este esto esa ese eso hay puedo puede pueden tengo tiene tienen debo debe hace hacer hago ser mi mis su sus me se le lo la el en de y o a si no mas muy ya pero porque sobre entre desde hasta tambien necesito quiero quisiera saber usted ustedes the a an and or of to in on for with is are do does can i my me you your it this that what how when where which who if not be have has need want know about'.split(' ').forEach(function (w) { STOPW[w] = 1; });
+  var stem = function (w) { return w.length > 6 ? w.slice(0, 6) : w.length > 4 ? w.replace(/(es|s|a|o)$/, '') : w; };
+  var terms = function (text) { return norm(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(stem); };
+  function rank(query, docs) {
+    var qt = terms(query), uniq = {}; qt.forEach(function (w) { uniq[w] = 1; }); qt = Object.keys(uniq);
+    if (!qt.length || !docs || !docs.length) return null;
+    if (!docs._ix) {
+      var df = {}; docs._ix = docs.map(function (d) { var q = {}, a = {}; terms(d.q).forEach(function (w) { q[w] = 1; }); terms((d.k || '') + ' ' + d.a).forEach(function (w) { a[w] = 1; }); Object.keys(Object.assign({}, a, q)).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); return { q: q, a: a }; });
+      docs._df = df;
+    }
+    var idf = function (w) { return Math.log(1 + docs.length / (1 + (docs._df[w] || 0))); };
+    var total = 0; qt.forEach(function (w) { total += idf(w); });
+    var best = null, bestScore = 0, second = 0;
+    docs._ix.forEach(function (ix, n) {
+      var got = 0, inQ = 0, hits = 0;
+      qt.forEach(function (w) { if (ix.q[w]) { got += idf(w); inQ += idf(w); hits++; } else if (ix.a[w]) { got += idf(w) * 0.6; hits++; } });
+      var qsize = Object.keys(ix.q).length || 1, cover = got / total, score = cover + 0.5 * (inQ / total) * Math.min(1, qt.length / qsize);
+      if ((hits >= 2 || qsize <= 2) && cover >= 0.55 && inQ > 0 && score > bestScore) { second = bestScore; bestScore = score; best = docs[n]; }
+      else if (score > second && score <= bestScore) second = score;
+    });
+    return best ? { doc: best, score: bestScore, sure: bestScore - second > 0.08 } : null;
   }
 
   // ---- 3. Response (declared before the state that uses it) -------------------------------------
@@ -278,5 +433,5 @@
     };
   }
 
-  return { analyze: analyze, understand: understand, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
+  return { analyze: analyze, understand: understand, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
 });

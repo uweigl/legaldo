@@ -28,6 +28,15 @@ r.get('/buscar.json', (req, res) => {
   res.set('Cache-Control', 'private, max-age=300').json(items);
 });
 
+// What Leo can answer on his own: the questions and glossary the firm has already written and the lawyer reviews.
+// He matches a visitor's question against these in the browser; the visitor's words are never sent here.
+r.get('/leo.json', (req, res) => {
+  const L = res.locals.L, docs = [];
+  require('../../config/faq').groups.forEach((g) => g.items.forEach((it) => docs.push({ q: L(it.q), a: L(it.a), u: '/preguntas#' + g.id, l: (it.links || []).map((x) => ({ u: x.href, t: L(x.label) })) })));
+  glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en || g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
+  res.set('Cache-Control', 'private, max-age=300').json(docs);
+});
+
 // A search that found nothing is the best hint of a missing service. Only the words are kept, with a count:
 // no account, no address, and nothing that looks like a name, number or email.
 r.get('/buscar/falta', (req, res) => {
@@ -71,7 +80,8 @@ r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calend
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {
   const str = (v) => (typeof v === 'string' ? v.slice(0, 40) : '');
-  const q = { salario: str(req.query.salario), inicio: str(req.query.inicio), fin: str(req.query.fin), causa: str(req.query.causa) };
+  // A link without a cause is worked out as the page shows it: ended by the employer without stating a cause.
+  const q = { salario: str(req.query.salario), inicio: str(req.query.inicio), fin: str(req.query.fin), causa: ['desahucio', 'dimision', 'renuncia', 'despido'].includes(req.query.causa) ? req.query.causa : 'desahucio' };
   const tried = Boolean(q.salario || q.inicio || q.fin);
   const errors = tried ? T.severanceErrors(q) : [];
   const result = tried && !errors.length ? T.severance(q) : null;

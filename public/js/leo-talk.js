@@ -2,7 +2,9 @@
  *
  * Leo is not a lawyer and not a language model. He works from rules (leo-mind.js): he recognises the feeling
  * and the kind of matter, shows the service that fits with its published price, asks for the next fact a lawyer
- * would need, and offers to pass everything on. Nothing written here leaves the browser until the person
+ * would need, takes a short reply as the answer to what he just asked, says back what he understood, answers
+ * general questions from the firm's own written answers (/leo.json, matched here in the browser), and offers
+ * to pass everything on. Nothing written here leaves the browser until the person
  * chooses to send it; the conversation is kept only for this visit (sessionStorage).
  */
 (function () {
@@ -19,7 +21,14 @@
 
   var saved = null; try { saved = JSON.parse(sessionStorage.getItem('ld-leo-chat') || 'null'); } catch (e) { /* ignore */ }
   var turns = (saved && saved.turns) || [], story = (saved && saved.story) || [], asked = (saved && saved.asked) || {};
-  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.slice(-30), story: story, asked: asked })); } catch (e) { /* private mode */ } };
+  // given: facts answered in conversation; pending: the fact he asked for last; brief: what goes to the lawyer
+  var given = (saved && saved.given) || [], pending = (saved && saved.pending) || null, brief = (saved && saved.brief) || [];
+  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.slice(-30), story: story, asked: asked, given: given, pending: pending, brief: brief })); } catch (e) { /* private mode */ } };
+
+  // The firm's written answers, fetched once and only when someone asks a question
+  var docs = null;
+  var library = function () { return docs || (docs = fetch('/leo.json', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return []; })); };
+  var QUESTION = /[?¿]|^(como|que|cual|cuales|cuanto|cuanta|cuantos|cuando|donde|quien|puedo|puede|pueden|es|son|hay|tienen|aceptan|atienden|trabajan|how|what|which|when|where|who|can|do|does|is|are|will)\b/;
 
   var draw = function (t, fresh) {
     var li = el('li', 'chat-' + t.who + (fresh ? ' chat-new' : ''));
@@ -70,9 +79,35 @@
 
   var answer = function (text) {
     var p = plain(text).trim();
-    for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) return leoSays(INTENTS[i][1]());
+    var quick = function () { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) { leoSays(INTENTS[i][1]()); return true; } return false; };
+    var define = /\b(que (es|son|significa)|what (is|are|does))\b/.test(p);
+    // A general question ("¿cómo pago?", "¿qué es un pagaré?") gets the firm's own written answer, unless it is
+    // the reply to something he just asked or it tells the story of a case.
+    if (!pending && p.length < 110 && QUESTION.test(p) && (define || !Mind.understand(text).topic)) {
+      return library().then(function (list) {
+        var hit = Mind.rank(text, list);
+        if (!hit || !hit.sure) {
+          // Asked what a word means and he has nothing written: say so, and do not take it for their story
+          if (define && !quick()) leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary') }] }]);
+          else if (!define) quick() || tell(text);
+          return;
+        }
+        var d = hit.doc, links = (d.l || []).slice(0, 2);
+        links.push({ u: d.u, t: d.g ? T('Ver en el glosario', 'See it in the glossary') : T('Ver más preguntas', 'See more questions') });
+        leoSays([{ text: (d.g ? d.t + ': ' : '') + d.a, links: links }]);
+      });
+    }
+    if (!quick()) tell(text);
+  };
+
+  var tell = function (text) {
+    // What he asked last is what a short reply answers: "no", "8 años", "de palabra"
+    if (pending) {
+      if (text.length < 90) { if (given.indexOf(pending.fact) < 0) given.push(pending.fact); brief.push(pending.q + ' — ' + text); } else brief.push(text);
+      pending = null;
+    } else brief.push(text);
     story.push(text); keep();
-    var all = story.join('. '), feel = Mind.analyze(text), u = Mind.understand(all), parts = [];
+    var all = story.join('. '), feel = Mind.analyze(text), u = Mind.understand(all, given), parts = [];
     if (window.Leo && window.Leo.hear) window.Leo.hear(text);
     // 1. the person first: what they feel, and safety
     if (u.topic === 'violencia' && !asked.safety) { asked.safety = 1; parts.push({ text: T('Si está en peligro ahora, llame al 911.', 'If you are in danger right now, call 911.') }); }
@@ -83,9 +118,19 @@
       if (found.length && asked.svc !== (u.topic || found[0].u)) { asked.svc = u.topic || found[0].u; parts.push({ text: T('Por lo que me cuenta, esto es lo que más se parece:', 'From what you tell me, this is the closest:'), links: found }); }
       // 3. the next thing a lawyer would ask, or the offer to pass it on
       var q = null;
-      for (var j = 0; j < u.missing.length; j++) { var id = 'q_' + u.topic + '_' + u.missing[j]; if (!asked[id] && say(id)) { asked[id] = 1; q = say(id); break; } }
-      if (q && Object.keys(asked).filter(function (k) { return /^q_/.test(k); }).length <= 3) parts.push({ text: q });
-      else if (u.topic || all.length > 60) parts.push({ text: u.complete ? say('complete') : T('Con esto un abogado ya puede orientarle. ¿Se lo paso tal como lo escribió? Usted lo revisa antes de enviarlo.', 'With this a lawyer can already guide you. Shall I pass it on just as you wrote it? You review it before sending.'), send: true });
+      var count = Object.keys(asked).filter(function (k) { return /^q_/.test(k); }).length;
+      for (var j = 0; j < u.missing.length && count < 4; j++) { var id = 'q_' + u.topic + '_' + u.missing[j]; if (!asked[id] && say(id)) { asked[id] = 1; q = say(id); pending = { fact: u.missing[j], q: q }; break; } }
+      // The firm's calculator can already give a figure once he has the salary, the time and the end date
+      var calc = Mind.calculator(u);
+      if (calc && !asked.calc) { asked.calc = 1; parts.push({ text: T('Con esos datos ya puedo enseñarle un estimado de sus prestaciones. Es un cálculo orientativo, no una promesa.', 'With those details I can already show you an estimate of your severance. It is a guide, not a promise.'), links: [{ u: calc, t: T('Ver mi estimado', 'See my estimate'), s: T('Calculadora de prestaciones, con sus datos →', 'Severance calculator, with your details →') }] }); }
+      if (q) parts.push({ text: q });
+      else if (u.topic || all.length > 60) {
+        // Say back what he understood, so the person can correct him before it reaches a lawyer
+        var sum = Mind.describe(u, en);
+        if (sum && asked.sum !== sum) { asked.sum = sum; parts.push({ text: T('Esto entendí: ', 'This is what I understood: ') + sum + T('. Si algo no es así, corríjame.', '. If anything is off, correct me.') }); }
+        var done = u.complete && !asked.complete; if (done) asked.complete = 1;
+        parts.push({ text: done ? say('complete') : u.complete ? T('Anotado. Cuando quiera, se lo paso al abogado.', 'Noted. Whenever you like, I will pass it to the lawyer.') : T('Con esto un abogado ya puede orientarle. ¿Se lo paso tal como lo escribió? Usted lo revisa antes de enviarlo.', 'With this a lawyer can already guide you. Shall I pass it on just as you wrote it? You review it before sending.'), send: true });
+      }
       else if (!parts.length) parts.push({ text: T('Cuénteme un poco más: qué pasó, con quién y qué quiere lograr. No hacen falta palabras legales.', 'Tell me a little more: what happened, with whom, and what you want to achieve. No legal words needed.') });
       if (parts.length && !parts[parts.length - 1].send && story.join(' ').length > 40) parts[parts.length - 1].send = true;   // the way to a lawyer is always one tap away
       keep(); leoSays(parts);
@@ -106,10 +151,10 @@
     if (chip) { input.value = chip.textContent; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); return; }
     if (e.target.closest('[data-chat-send]')) {
       // Everything they told him goes to the intake form, where they review it and choose to send
-      try { localStorage.setItem('ld-draft-intake', JSON.stringify({ v: story.join('\n'), t: Date.now() })); } catch (err) { /* private mode */ }
+      try { localStorage.setItem('ld-draft-intake', JSON.stringify({ v: brief.join('\n'), t: Date.now() })); } catch (err) { /* private mode */ }
       location.href = '/empezar#description';
     }
-    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
+    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; given = []; pending = null; brief = []; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
   });
   if (turns.length > 1) box.classList.add('chat-started');
 

@@ -1,7 +1,7 @@
 // Leo's mind: reading feelings, keeping a mood, choosing what to do.
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyze, understand, createMind, REACTIONS } = require('../public/js/leo-mind');
+const { analyze, understand, createMind, REACTIONS, norm, values, describe, calculator, rank } = require('../public/js/leo-mind');
 
 test('leo reads what a person may be feeling', () => {
   const top = (t) => analyze(t).top;
@@ -114,4 +114,51 @@ test('leo says the one most useful thing: safety first, then deadlines, then the
   assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 90000), null, 'three questions at most');
   const m3 = createMind({ now: 0 });
   assert.equal(m3.advise('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales', 10000).line, 'complete');
+});
+
+test('leo reads the way people really type: texting shortcuts and misspellings', () => {
+  assert.equal(norm('xq me botaron d mi trabago'), 'porque me botaron de mi trabajo');
+  assert.equal(understand('mi kasero me kiere desalogar del alkiler').topic, 'alquiler');
+  assert.equal(understand('kiero el divorsio').topic, 'familia');
+  assert.equal(understand('mi papa fallesio y dejo una erencia').topic, 'herencia');
+  assert.equal(analyze('mi papa fallesio').top, 'grief');
+  // real words one letter away from a legal word are left alone
+  assert.equal(norm('el cheque de la gerencia'), 'el cheque de la gerencia');
+  assert.equal(understand('sin embargo todo bien').topic, null);
+});
+
+test('leo takes the actual figures out of a story, and only when the words give them', () => {
+  const now = new Date(2026, 11, 15, 10).getTime();
+  let v = values('Me despidieron ayer después de 8 años, ganaba 45 mil pesos', now);
+  assert.deepEqual(v.money, { n: 45000, cur: 'DOP' });
+  assert.equal(v.span.days, 2920);
+  assert.equal(v.date, '2026-12-14');
+  assert.equal(values('Me deben US$2,500 desde el 3 de marzo', now).money.cur, 'USD');
+  assert.equal(values('Me deben US$2,500 desde el 3 de marzo', now).date, '2026-03-03');
+  assert.equal(values('trabajé desde 2019 y vale 1.5 millones', now).money.n, 1500000);
+  assert.equal(values('pasó el 15/11/2026', now).date, '2026-11-15');
+  assert.equal(values('hace 2 semanas', now).date, '2026-12-01');
+  assert.equal(values('hace 2 semanas', now).span, undefined);          // a date, not a length of time
+  assert.deepEqual(values('no sé qué hacer', now), {});
+  const u = understand('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales', null, now);
+  assert.equal(describe(u), 'un asunto de trabajo · 8 años · RD$45,000 · fecha 14/12/2026');
+  assert.equal(calculator(u), '/herramientas/prestaciones-laborales?salario=45000&inicio=2018-12-14&fin=2026-12-14&causa=desahucio');
+  assert.equal(calculator(understand('Me despidieron ayer', null, now)), null);
+});
+
+test('a short reply counts as the answer to what leo asked', () => {
+  assert.deepEqual(understand('Quiero divorciarme. no').missing, ['hijos', 'acuerdo', 'tiempo']);
+  const u = understand('Quiero divorciarme. no. sí, de acuerdo. 5 años', ['hijos']);
+  assert.equal(u.complete, true);
+});
+
+test('leo finds the written answer to a general question, or stays quiet', () => {
+  const docs = require('../config/faq').flat.map((x) => ({ q: x.q.es, a: x.a.es }));
+  assert.match(rank('como pago', docs).doc.q, /pago/i);
+  assert.match(rank('cuanto cuesta la consulta?', docs).doc.q, /consulta/i);
+  assert.match(rank('vivo fuera del pais, me pueden atender?', docs).doc.q, /fuera/i);
+  assert.equal(rank('hola como estas', docs), null);
+  assert.equal(rank('me despidieron ayer', docs), null);
+  const en = require('../config/faq').flat.map((x) => ({ q: x.q.en, a: x.a.en }));
+  assert.match(rank('how do I pay?', en).doc.q, /pay/i);
 });

@@ -223,3 +223,16 @@ Leo". Both open a short conversation (`public/js/leo-talk.js`): the visitor writ
 feeling, shows the service that fits with a link to its price, asks for the next fact a lawyer would need, and offers
 to pass everything to the intake form, where the visitor reviews it before sending. It is rule-based: he says he is
 not a lawyer, and nothing written leaves the browser until the visitor sends it. The conversation lasts for the visit.
+
+### What Leo understands (all in the browser)
+
+Leo stays local: no language model and nothing a visitor writes is sent anywhere until they choose to send it.
+Within that limit, `public/js/leo-mind.js` gives him:
+
+- **Hearing**: `norm()` repairs texting shortcuts and misspellings ("xq me botaron d mi trabago", "alkiler", "divorsio") towards a short list of words that matter, and leaves real look-alikes ("cheque", "gerencia") alone.
+- **Figures**: `values()` takes the amount, the length of time and the date out of a story ("45 mil pesos", "8 años", "ayer", "15/11/2026").
+- **Answers**: a short reply counts as the answer to the question he just asked, so he does not ask twice.
+- **Saying it back**: `describe()` lets him tell the person what he understood before it goes to the lawyer; the hand-over to the intake form includes his questions with their answers.
+- **The calculator**: for a work matter with salary, time and end date he links the firm's severance calculator with the numbers filled in.
+- **Written answers**: general questions ("¿cómo pago?", "¿qué es un pagaré?") are matched in the browser by `rank()` against `/leo.json` (the FAQ and glossary the lawyer reviews). If nothing matches clearly, he says so instead of guessing.
+
