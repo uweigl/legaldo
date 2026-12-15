@@ -151,7 +151,7 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
   else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.');
   else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
-  res.redirect(`/portal/casos/${req.case.id}#documentos`);
+  res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
 
 r.post('/casos/:id/aceptar', ownCase, (req, res) => {

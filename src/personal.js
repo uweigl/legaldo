@@ -82,7 +82,7 @@ try { PHRASES = require('../config/service-phrases.json'); } catch (e) { PHRASES
 
 const keywords = (s) => {
   const area = services.areas.find((x) => x.id === s.area);
-  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, WORDS[s.area] || '', (PHRASES[s.id] || []).join(' ')].join(' ');
+  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, (PHRASES[s.id] || []).join(' ')].join(' ');   // the area's general words are left out: they made every service of an area match one word
 };
 
 const pick = (ids) => ids.map((id) => services.byId[id]).filter(Boolean);

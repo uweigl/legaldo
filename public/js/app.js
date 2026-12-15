@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scope.addEventListener('submit', (e) => { if (!e.target.matches('[data-drop]')) liaLine(guide, 'sending'); });
   });
 
-  // A burst of confetti from an element, for moments worth celebrating
+  // A burst of confetti from an element. Kept for one moment only: a finished case.
   const burst = (from, n) => {
     if (calm || !from) return;
     const r = from.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(b); setTimeout(() => b.remove(), 1700);
     }
   };
-  setTimeout(() => { burst(document.querySelector('.flash-ok.flash-lia img'), 26); burst(document.querySelector('.celebrate img'), 70); }, 350);
+  setTimeout(() => { burst(document.querySelector('.celebrate img'), 70); }, 350);
 
   // A stamp earned since the last visit is revealed with its own moment. Only the count is remembered on this device.
   const stampBox = document.querySelector('[data-stamps]');
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fresh.forEach((li) => li.classList.add('stamp-new'));
       const tag = document.createElement('span'); tag.className = 'stamp-toast'; tag.setAttribute('role', 'status'); tag.textContent = '⭐ ' + stampBox.dataset.new;
       stampBox.appendChild(tag);
-      setTimeout(() => { snd('stamp'); burst(fresh[fresh.length - 1].querySelector('b'), 22); }, 700);
+      setTimeout(() => { snd('stamp'); }, 700);
     }
   }
   // Show the number of pending items in the browser tab too
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bird = e.target.closest('.guide-bird, .next-mascot, .guide-solo, .steps-leo');
     if (!bird || bird._busy) return;
     const was = bird.getAttribute('src'); bird._busy = true;
-    bird.src = '/img/mascota-fiesta.svg'; burst(bird, 14);
+    bird.src = '/img/mascota-fiesta.svg';
     setTimeout(() => { if (bird.getAttribute('src') === '/img/mascota-fiesta.svg') bird.src = was; bird._busy = false; }, 1600);
   });
 
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.flash-toast').forEach((t) => {
     const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar');
     x.addEventListener('click', () => t.remove()); t.appendChild(x);
-    if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 9000);
+    if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 6000);
   });
   // A call by WhatsApp or phone asks for the number; a video call does not
   document.querySelectorAll('[data-phone-for]').forEach((box) => {
@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const done = fields.filter((f) => f.value.trim()).length;
       bar.value = done;
       text.textContent = done === fields.length ? '🎉 ' + box.dataset.done : done + ' ' + box.dataset.of + ' ' + fields.length + ' ' + box.dataset.left;
-      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { burst(box, 30); snd('success'); flyBy(); }
+      if (done === fields.length && !box.classList.contains('form-progress-done') && box._seen) { snd('success'); }
       box._seen = true;
       box.classList.toggle('form-progress-done', done === fields.length);
       const face = box.querySelector('[data-progress-lia]');

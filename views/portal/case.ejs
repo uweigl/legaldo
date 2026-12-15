@@ -20,7 +20,7 @@
   <% if (c.status !== 'closed') { %>
   <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress') %>">
     <% STEPS.forEach((s, i) => { %>
-      <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><% if (i === step && c.status !== 'completed') { %><img class="stepper-lia" src="/img/mascota-cara.svg" alt="" width="44" height="44"><% } %><span><%= L(STATUSES[s]) %></span></li>
+      <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><% if (i === step && c.status !== 'completed') { %><img class="stepper-lia" src="/img/mascota-cara.svg" alt="" width="44" height="44"><% } %><span><%= i === step && c.status !== 'completed' ? caseLabel(c) : L(STATUSES[s]) %></span></li>
     <% }) %>
   </ol>
   <% } %>
@@ -61,7 +61,7 @@
      const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
   <nav class="case-jump" data-calm4-tab="<%= tab0 %>" aria-label="<%= tr('Secciones de este caso', 'Sections of this case') %>">
     <% if (c.quote_amount) { %><a href="#honorarios">💰 <%= c.payment_status === 'paid' ? tr('Pago', 'Payment') : c.quote_accepted_at ? tr('Pago', 'Payment') : tr('Precio', 'Price') %><% if (c.payment_status === 'paid') { %> <b class="jump-ok" aria-hidden="true">✓</b><span class="sr-only"> (<%= tr('confirmado', 'confirmed') %>)</span><% } %></a><% } %>
-    <a href="#documentos">📁 <%= tr('Documentos', 'Documents') %><% if (signPending.length) { %> <b class="jump-attn"><%= tr('firmar', 'sign') %></b><% } else if (checklist.length) { %> <b><%= docsDone %>/<%= checklist.length %></b><% } else if (c.documents.length) { %> <b><%= c.documents.length %></b><% } %></a>
+    <a href="#documentos">📁 <%= tr('Documentos', 'Documents') %><% if (signPending.length) { %> <b class="jump-attn"><%= tr('firmar', 'sign') %></b><% } else if (checklist.length) { %> <b><%= locals.leoFile && leoFile.docs ? leoFile.docs.settled : docsDone %>/<%= checklist.length %></b><% } else if (c.documents.length) { %> <b><%= c.documents.length %></b><% } %></a>
     <a href="#mensajes">💬 <%= tr('Mensajes', 'Messages') %><% if (c.messages.length) { %> <b><%= c.messages.length %></b><% } %></a>
     <a href="#historial">🕘 <%= tr('Historial', 'History') %></a>
   </nav>

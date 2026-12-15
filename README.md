@@ -288,3 +288,13 @@ Merged as "Calm layer 1–6" at the end of `style.css` and `app.js`:
 6. **Lawyer's office and firm pages:** the case opens on what needs her now, with the rest folded or in tabs on a phone; templates start folded; contact, security and place pages are shorter.
 
 Every fold is progressive: without JavaScript the full page shows.
+
+### Calm, third pass
+
+- Confetti is kept for one moment only: a finished case. Hiring, answering, earning a stamp and completing a form no longer throw it.
+- Result messages stay six seconds and are a slim line on a phone.
+- On a phone Leo's floating button peeks in from the right edge instead of sitting on the text.
+- The case stepper's current step reads the same as the status badge; the Documents tab counts what Leo counts (delivered plus "no lo tengo").
+- After uploading a listed document with more still to deliver, the client returns to Leo's card (`#expediente`), where the next one waits.
+- Service search no longer matches on an area's general words, so "divorcio" finds the divorce services, not every family service.
+- The phone footer drops the quote and tightens its spacing.
