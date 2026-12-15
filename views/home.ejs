@@ -1,6 +1,9 @@
 <%- include('partials/top') %>
 
 <section class="hero c1-hero">
+  <%# The larimar sky: the sun by day and the moon by night, by the hour in Santo Domingo; app.js turns it to the visitor's own hour %>
+  <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
+  <img class="c1-sky" src="/img/cielo-<%= sky %>.svg" alt="" aria-hidden="true" width="640" height="640" decoding="async" data-sky="<%= sky %>">
   <div class="wrap hero-grid">
     <div>
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st') %></span><%= L(firm.claim) %></p>

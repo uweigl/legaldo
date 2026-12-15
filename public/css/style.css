@@ -4273,3 +4273,9 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
   .pg-side-art .pg-art { display: block; position: absolute; left: calc(100% + 1.5rem); top: 4.5rem; width: clamp(220px, calc((100vw - 760px) / 2 - 3rem), 320px); max-width: none; margin: 0; }
 }
 @media (max-width: 520px) { .pg-art { max-width: 230px; } }
+
+/* The larimar sky on the home hero (public/img/cielo-*.svg): it takes the place of the gold circle */
+.c1-hero::before { display: none; }
+.c1-sky { position: absolute; z-index: 0; width: 640px; height: 640px; max-width: none; right: -230px; top: -270px; pointer-events: none; translate: 0 calc(var(--sy, 0px) * 0.35); }
+@media (max-width: 640px) { .c1-sky { width: 360px; height: 360px; right: -196px; top: -178px; opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .c1-sky { translate: none; } }

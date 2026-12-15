@@ -147,6 +147,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The page has depth as it scrolls: background shapes move slower than the content
   const hero = document.querySelector('.hero');
+  // The larimar sky over the home page follows the visitor's own hour: dawn, day, sunset, night
+  const sky = document.querySelector('.c1-sky');
+  if (sky) {
+    const phase = () => { const h = new Date().getHours(); return h >= 5 && h < 7 ? 'alba' : h >= 7 && h < 17 ? 'dia' : h >= 17 && h < 19 ? 'tarde' : 'noche'; };
+    const set = () => { const p = phase(); if (sky.dataset.sky !== p) { sky.src = `/img/cielo-${p}.svg`; sky.dataset.sky = p; } };
+    set(); setInterval(set, 10 * 60e3);
+  }
   if (hero && !calm) {
     let rafS = 0;
     addEventListener('scroll', () => { if (rafS) return; rafS = requestAnimationFrame(() => { rafS = 0; hero.style.setProperty('--sy', Math.min(scrollY, 900) + 'px'); }); }, { passive: true });
