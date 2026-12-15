@@ -13,6 +13,7 @@
   </div>
     <% if (s.price) { %>
       <p class="hint s2-note"><%= tr('Ese es el precio de los honorarios de la firma por este servicio. Los impuestos y tasas del Estado son aparte y se los indicamos antes de pagarlos.', 'That is the firm’s fee for this service. Government taxes and fees are separate, and we tell you what they are before they are paid.') %></p>
+      <% if (s.per && s.per.stage) { %><p class="hint s2-note"><%= tr('El precio cubre una instancia. Si el caso sigue en apelación u otra instancia, esa etapa se contrata aparte, al precio publicado, y usted decide si continúa.', 'The price covers one stage. If the case goes on to an appeal or another stage, that stage is hired separately, at the published price, and you decide whether to continue.') %></p><% } %>
     <% } else if (s.pct) { %>
       <p class="hint s2-note"><%= tr('Los honorarios de la firma por este servicio son un porcentaje: ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. Los impuestos y tasas del Estado son aparte.', 'The firm’s fee for this service is a percentage: ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. Government taxes and fees are separate.') %></p>
     <% } else { %>

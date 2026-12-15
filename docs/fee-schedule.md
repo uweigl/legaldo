@@ -15,24 +15,23 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Obtención de RNC | rnc | RD$6,000 · US$100 |
 | Acuerdo de socios | acuerdo-socios | RD$40,000 · US$680 |
 | Registro de sociedad extranjera o sucursal | sucursal | RD$95,000 · US$1,610 |
-| Constitución de cooperativa | cooperativa | RD$45,000 · US$765 |
-| Sociedad holding y patrimonial familiar | holding-familiar | RD$35,000 · US$595 |
+| Constitución de cooperativa | cooperativa | RD$60,000 · US$1,015 |
+| Sociedad holding y patrimonial familiar | holding-familiar | RD$60,000 · US$1,015 |
 | Consorcio para licitaciones y proyectos | consorcio | RD$95,000 · US$1,610 |
-| Formalización de un negocio que ya opera | formalizacion-negocio | RD$35,000 · US$595 |
+| Formalización de un negocio que ya opera | formalizacion-negocio | RD$50,000 · US$845 |
 | Régimen Simplificado de Tributación (RST) | regimen-simplificado | RD$35,000 · US$595 |
-| Sociedad para profesionales y despachos | sociedad-profesional | RD$35,000 · US$595 |
-| Constitución de sociedad en el exterior | sociedad-exterior | RD$45,000 · US$765 |
-| Traslado de una sociedad extranjera al país | redomiciliacion | RD$35,000 · US$595 |
-| Registro de ONG o fundación extranjera | ong-extranjera | RD$45,000 · US$765 |
-| Juntas de vecinos, clubes, gremios y cámaras | asociaciones-gremios | RD$35,000 · US$595 |
-| Empresa en el exterior para vender y cobrar en línea | empresa-exterior-digital | RD$35,000 · US$595 |
+| Sociedad para profesionales y despachos | sociedad-profesional | RD$50,000 · US$845 |
+| Constitución de sociedad en el exterior | sociedad-exterior | RD$60,000 · US$1,015 |
+| Traslado de una sociedad extranjera al país | redomiciliacion | RD$95,000 · US$1,610 |
+| Registro de ONG o fundación extranjera | ong-extranjera | RD$75,000 · US$1,270 |
+| Juntas de vecinos, clubes, gremios y cámaras | asociaciones-gremios | RD$60,000 · US$1,015 |
+| Empresa en el exterior para vender y cobrar en línea | empresa-exterior-digital | RD$60,000 · US$1,015 |
 
-## Operar y cumplir (107)
+## Operar y cumplir (105)
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Cumplimiento societario anual | cumplimiento | RD$25,000 · US$425 al año |
-| Domicilio social y agente de notificaciones | domicilio | RD$24,000 · US$405 al año |
+| Cumplimiento societario anual | cumplimiento | RD$25,000 · US$425 por el año que contrata; no se renueva solo |
 | Modificación de estatutos y cambios societarios | modificacion | RD$25,000 · US$425 |
 | Actas de asamblea y resoluciones | actas | RD$8,500 · US$145 |
 | Declaración de beneficiario final | beneficiario-final | RD$7,500 · US$125 |
@@ -44,8 +43,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Transformación de sociedad | transformacion | RD$50,000 · US$845 |
 | Regularización de empresa inactiva o vencida | regularizacion | RD$35,000 · US$595 |
 | Libros societarios, sello y certificados de cuotas | libros | RD$7,500 · US$125 |
-| Asesoría fiscal y defensa ante la DGII | fiscal | RD$85,000 · US$1,440 |
-| Contabilidad y declaraciones de impuestos | contabilidad | RD$45,000 · US$765 al mes |
+| Asesoría fiscal y defensa ante la DGII | fiscal | RD$85,000 · US$1,440 por instancia |
 | Protección de datos personales | datos-personales | RD$45,000 · US$765 |
 | Programa de prevención de lavado de activos | lavado | RD$95,000 · US$1,610 |
 | Reestructuración y liquidación judicial de empresas | reestructuracion | RD$95,000 · US$1,610 |
@@ -59,7 +57,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Cumplimiento anual de fundaciones y ASFL | asfl-cumplimiento | RD$95,000 · US$1,610 |
 | Gobierno corporativo y protocolo de empresa familiar | gobierno-corporativo | RD$95,000 · US$1,610 |
 | Auditoría de cumplimiento laboral | auditoria-laboral | RD$95,000 · US$1,610 |
-| Defensa ante inspecciones y multas del Ministerio de Trabajo | inspeccion-trabajo | RD$85,000 · US$1,440 |
+| Defensa ante inspecciones y multas del Ministerio de Trabajo | inspeccion-trabajo | RD$85,000 · US$1,440 por instancia |
 | Cumplimiento de consumo, publicidad y etiquetado | consumo-empresas | RD$95,000 · US$1,610 |
 | Comercio electrónico y pagos en línea | comercio-electronico | RD$45,000 · US$765 |
 | Telecomunicaciones, energía y minería: permisos | telecom-energia | RD$95,000 · US$1,610 |
@@ -99,7 +97,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Registro como sujeto obligado y defensa en inspecciones de lavado | lavado-inspecciones | RD$95,000 · US$1,610 |
 | FATCA, intercambio de información y sanciones internacionales | sanciones-internacionales | RD$175,000 · US$2,965 |
 | Cumplimiento ambiental y defensa ante sanciones | cumplimiento-ambiental | RD$95,000 · US$1,610 |
-| Defensa de empresas ante Pro Consumidor | defensa-proconsumidor | RD$85,000 · US$1,440 |
+| Defensa de empresas ante Pro Consumidor | defensa-proconsumidor | RD$85,000 · US$1,440 por instancia |
 | Seguridad y salud en el trabajo | seguridad-salud-trabajo | RD$45,000 · US$765 |
 | Registro de plaguicidas, fertilizantes y productos veterinarios | agroquimicos-veterinarios | RD$45,000 · US$765 |
 | Drones y operaciones aéreas comerciales | drones | RD$45,000 · US$765 |
@@ -114,7 +112,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Expediente de origen de fondos | origen-fondos | RD$45,000 · US$765 |
 | Empresas de transporte, carga, courier y agencias de aduanas | empresa-transporte | RD$45,000 · US$765 |
 | Importación de vehículos | importacion-vehiculo | RD$45,000 · US$765 |
-| Antidumping, salvaguardias y defensa comercial | defensa-comercial | RD$85,000 · US$1,440 |
+| Antidumping, salvaguardias y defensa comercial | defensa-comercial | RD$85,000 · US$1,440 por instancia |
 | Certificación MIPYMES y compras públicas para pequeñas empresas | certificacion-mipymes | RD$15,000 · US$255 |
 | Contratos de adhesión: revisión y registro ante Pro Consumidor | contrato-adhesion | RD$45,000 · US$765 |
 | Acompañamiento en auditorías y fiscalizaciones de la DGII | fiscalizacion-dgii | RD$85,000 · US$1,440 |
@@ -136,16 +134,15 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Qué hacer cuando un empleado se accidenta | accidente-empleador | RD$35,000 · US$595 |
 | Investigación de quejas de acoso y faltas del personal | investigacion-queja-acoso | RD$45,000 · US$765 |
 | Robo, fraude o desfalco cometido por un empleado | fraude-empleado | RD$45,000 · US$765 |
-| Embargos y descuentos sobre el salario de un empleado | embargo-salario-empleador | RD$85,000 · US$1,440 |
-| Suspensión de la ejecución de una sentencia laboral | suspension-sentencia-laboral | RD$85,000 · US$1,440 |
+| Embargos y descuentos sobre el salario de un empleado | embargo-salario-empleador | RD$85,000 · US$1,440 por instancia |
+| Suspensión de la ejecución de una sentencia laboral | suspension-sentencia-laboral | RD$85,000 · US$1,440 por instancia |
 
-## Marcas y propiedad intelectual (36)
+## Marcas y propiedad intelectual (35)
 
 | Servicio | Id | Honorarios |
 |---|---|---|
 | Búsqueda de marca | busqueda-marca | RD$6,000 · US$100 |
-| Registro de marca (ONAPI) | marca | RD$45,000 · US$765 |
-| Vigilancia de marca | vigilancia-marca | RD$9,000 · US$155 al año |
+| Registro de marca (ONAPI) | marca | RD$45,000 · US$765 por clase |
 | Renovación, cesión y oposición de marca | marca-gestion | RD$25,000 · US$425 |
 | Registro de derecho de autor (ONDA) | derecho-autor | RD$15,000 · US$255 |
 | Patente, modelo de utilidad o diseño industrial | patente | RD$45,000 · US$765 |
@@ -153,18 +150,18 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Cesión y licencia de propiedad intelectual | cesion-pi | RD$15,000 · US$255 |
 | Nombres de dominio y cuentas en redes | dominio | RD$30,000 · US$510 |
 | Protección de software, apps y secretos comerciales | software | RD$30,000 · US$510 |
-| Falsificación y litigios de propiedad intelectual | litigio-pi | RD$85,000 · US$1,440 |
+| Falsificación y litigios de propiedad intelectual | litigio-pi | RD$85,000 · US$1,440 por instancia |
 | Registro de marca en otros países | marca-internacional | RD$95,000 · US$1,610 |
 | Indicaciones geográficas y denominaciones de origen | indicacion-geografica | RD$30,000 · US$510 |
 | Música, cine y entretenimiento | musica-entretenimiento | RD$30,000 · US$510 |
 | Derecho de imagen y publicidad | publicidad-imagen | RD$30,000 · US$510 |
 | Registro de lema comercial, rótulo y emblema | lema-rotulo | RD$45,000 · US$765 |
 | Marca objetada o negada por ONAPI | marca-objecion | RD$45,000 · US$765 |
-| Cancelación por falta de uso y nulidad de marca | marca-cancelacion | RD$85,000 · US$1,440 |
+| Cancelación por falta de uso y nulidad de marca | marca-cancelacion | RD$85,000 · US$1,440 por instancia |
 | Marcas colectivas y de certificación | marca-colectiva | RD$45,000 · US$765 |
 | Nombre artístico y marca personal | marca-personal | RD$45,000 · US$765 |
 | Registro de marca en Aduanas y retención de falsificaciones | medidas-frontera | RD$45,000 · US$765 |
-| Defensa si le reclaman por usar una marca u obra | defensa-infraccion-pi | RD$85,000 · US$1,440 |
+| Defensa si le reclaman por usar una marca u obra | defensa-infraccion-pi | RD$85,000 · US$1,440 por instancia |
 | Inventario y auditoría de propiedad intelectual | auditoria-pi | RD$35,000 · US$595 |
 | Patente en otros países | patente-exterior | RD$95,000 · US$1,610 |
 | Protección de variedades vegetales | variedades-vegetales | RD$30,000 · US$510 |
@@ -213,12 +210,12 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Convertir su negocio en franquicia | franquicia-expansion | RD$75,000 · US$1,270 |
 | Revisión de pólizas y contratos de seguro | seguros-contratos | RD$15,000 · US$255 |
 | Contratos y cobros al Estado | contratos-estado | 30% de lo que se recupere |
-| Plan de acciones o participación para empleados clave | plan-acciones-empleados | RD$15,000 · US$255 al mes |
+| Plan de acciones o participación para empleados clave | plan-acciones-empleados | RD$75,000 · US$1,270 |
 | Firma electrónica y contratos digitales | firma-digital | RD$15,000 · US$255 |
 | Compra o venta de un negocio digital | negocio-digital-venta | 1.5% del valor de la operación (mínimo RD$60,000) |
 | Terminación o salida de un contrato | terminacion-contrato | RD$15,000 · US$255 |
 | Contratos modelo y condiciones generales para su negocio | contratos-modelo | RD$35,000 · US$595 |
-| Fiador, garante o codeudor: revisión y defensa | fiador | RD$85,000 · US$1,440 |
+| Fiador, garante o codeudor: revisión y defensa | fiador | RD$85,000 · US$1,440 por instancia |
 | Fianzas, garantías bancarias y cartas de crédito | fianzas-garantias-bancarias | RD$95,000 · US$1,610 |
 | Factoring, descuento de facturas y cesión de créditos | factoring | RD$18,000 · US$305 |
 | Gestión de cobros y política de crédito para empresas | cartera-cobros | RD$45,000 · US$765 |
@@ -229,7 +226,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Contrato de consignación y comisión mercantil | consignacion | RD$15,000 · US$255 |
 | Contratos de tercerización, maquila y fabricación por encargo | outsourcing | RD$15,000 · US$255 |
 | Alquiler de vehículos: contratos y reclamos | rent-car | RD$25,000 · US$425 |
-| Ejecución de contratos públicos: adendas, reajustes y rescisión | ejecucion-contrato-estado | RD$85,000 · US$1,440 |
+| Ejecución de contratos públicos: adendas, reajustes y rescisión | ejecucion-contrato-estado | RD$85,000 · US$1,440 por instancia |
 | Compra o venta de un negocio en marcha o punto comercial | punto-comercial | 1.5% del valor de la operación (mínimo RD$60,000) |
 | Inversión en el negocio de otra persona | socio-inversionista | RD$18,000 · US$305 |
 | Notificación por acto de alguacil | acto-alguacil | RD$15,000 · US$255 |
@@ -244,7 +241,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Compraventa y transferencia de título | compraventa | 1.5% del precio de compra (mínimo RD$60,000) |
 | Contrato de alquiler residencial o comercial | alquiler | RD$15,000 · US$255 |
 | Donación o traspaso de inmueble entre familiares | donacion-inmueble | RD$60,000 · US$1,015 |
-| Deslinde y saneamiento | deslinde | RD$85,000 · US$1,440 |
+| Deslinde y saneamiento | deslinde | RD$85,000 · US$1,440 por instancia |
 | Desalojo y cobro de alquileres | desalojo | 30% de lo que se recupere |
 | Cesión, subarriendo, renovación y terminación de alquiler | alquiler-gestion | RD$10,000 · US$170 |
 | Contrato de administración de propiedad | admin-propiedad | RD$15,000 · US$255 |
@@ -252,8 +249,8 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Constitución de condominio y reglamento | condominio | RD$45,000 · US$765 |
 | Promesa de venta y opción a compra | promesa-venta | RD$15,000 · US$255 |
 | Pérdida o deterioro del certificado de título | duplicado-titulo | RD$25,000 · US$425 |
-| Litigios sobre terrenos y derechos registrados | litis-tierras | RD$85,000 · US$1,440 |
-| Partición de un inmueble entre copropietarios | particion-inmueble | RD$85,000 · US$1,440 |
+| Litigios sobre terrenos y derechos registrados | litis-tierras | RD$85,000 · US$1,440 por instancia |
+| Partición de un inmueble entre copropietarios | particion-inmueble | RD$85,000 · US$1,440 por instancia |
 | Titulación de terrenos del Estado o sin título | titulacion-estado | RD$45,000 · US$765 |
 | Subdivisión, refundición y urbanización | subdivision | RD$40,000 · US$680 |
 | Defensa del inquilino y devolución del depósito | inquilino | 30% de lo que se recupere |
@@ -268,7 +265,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Asesoría a juntas y administradores de condominio | administracion-condominio | RD$45,000 · US$765 |
 | Compra en proyectos turísticos y fraccionados | turismo-inmobiliario | RD$40,000 · US$680 |
 | Ocupación ilegal e invasión de terrenos | invasion | RD$40,000 · US$680 |
-| Certificación de estado jurídico y otros certificados del inmueble | certificacion-inmueble | RD$8,500 · US$145 |
+| Certificación de estado jurídico y otros certificados del inmueble | certificacion-inmueble | RD$8,500 · US$145 por documento |
 | Compra antigua que nunca se pasó a su nombre | venta-no-transferida | RD$40,000 · US$680 |
 | Cancelar una compra y recuperar lo pagado | rescision-compra | 30% de lo que se recupere |
 | Comprador que dejó de pagar: resolución de la venta | comprador-incumplido | RD$40,000 · US$680 |
@@ -283,15 +280,15 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Alquiler con opción a compra | alquiler-opcion-compra | RD$40,000 · US$680 |
 | Registro del alquiler y depósito en el Banco Agrícola | registro-alquiler | RD$45,000 · US$765 |
 | Fiador de un alquiler: obligaciones y liberación | fiador-alquiler | RD$40,000 · US$680 |
-| Desalojo de familiares u ocupantes sin contrato | ocupante-sin-contrato | RD$85,000 · US$1,440 |
+| Desalojo de familiares u ocupantes sin contrato | ocupante-sin-contrato | RD$85,000 · US$1,440 por instancia |
 | Reclamación al administrador de su propiedad | reclamo-administrador | 30% de lo que se recupere |
 | Solares del ayuntamiento: arrendamiento y compra | terreno-municipal | RD$40,000 · US$680 |
 | Tierras de la reforma agraria (IAD) | reforma-agraria | RD$40,000 · US$680 |
 | Propiedades frente al mar y en áreas protegidas | frente-mar-areas-protegidas | RD$40,000 · US$680 |
 | Inmuebles históricos y Ciudad Colonial | ciudad-colonial | RD$40,000 · US$680 |
-| Residenciales cerrados y asociaciones de propietarios | asociacion-residencial | RD$75,000 · US$1,270 |
+| Residenciales cerrados y asociaciones de propietarios | asociacion-residencial | RD$75,000 · US$1,270 por persona |
 | Modificación de condominio y de su reglamento | modificacion-condominio | RD$45,000 · US$765 |
-| Alquileres cortos en condominios: reglas y conflictos | airbnb-condominio | RD$85,000 · US$1,440 |
+| Alquileres cortos en condominios: reglas y conflictos | airbnb-condominio | RD$85,000 · US$1,440 por instancia |
 | Filtraciones y daños entre apartamentos o casas vecinas | filtraciones | 30% de lo que se recupere |
 | Daños u oposición por una construcción vecina | obra-vecina | 30% de lo que se recupere |
 | Obra paralizada o construida sin permiso | obra-paralizada | RD$45,000 · US$765 |
@@ -312,7 +309,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Alquiler de terreno o azotea para antenas, vallas o paneles solares | antenas-vallas-solar | RD$40,000 · US$680 |
 | Tendido eléctrico, tuberías u obras públicas en su terreno | obras-publicas-terreno | RD$40,000 · US$680 |
 | Acta de comprobación y entrega de un inmueble | acta-comprobacion-inmueble | RD$15,000 · US$255 |
-| Inmueble a nombre de un fallecido: pasarlo a los herederos | inmueble-fallecido | RD$45,000 · US$765 |
+| Inmueble a nombre de un fallecido: pasarlo a los herederos | inmueble-fallecido | RD$75,000 · US$1,270 |
 | Propiedad comprada en pareja: derechos de cada uno | inmueble-pareja | RD$40,000 · US$680 |
 | Parcelas de reforma agraria (IAD): título y traspaso | parceleros-iad | RD$45,000 · US$765 |
 | Registro del contrato de alquiler y consignación del depósito | alquiler-registro-deposito | RD$45,000 · US$765 |
@@ -322,7 +319,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Servicio | Id | Honorarios |
 |---|---|---|
 | Divorcio por mutuo consentimiento | divorcio | RD$75,000 · US$1,270 |
-| Divorcio contencioso | divorcio-contencioso | RD$85,000 · US$1,440 |
+| Divorcio contencioso | divorcio-contencioso | RD$150,000 · US$2,540 por instancia |
 | Acuerdo prematrimonial y separación de bienes | regimen-matrimonial | RD$35,000 · US$595 |
 | Guarda, visitas y pensión alimenticia | hijos | RD$45,000 · US$765 |
 | Cambio de nombre | cambio-nombre | RD$30,000 · US$510 |
@@ -331,13 +328,13 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Adopción | adopcion | RD$45,000 · US$765 |
 | Reconocimiento e investigación de paternidad | paternidad | RD$45,000 · US$765 |
 | Tutela e interdicción | tutela | RD$45,000 · US$765 |
-| Violencia intrafamiliar y órdenes de protección | violencia | RD$200,000 · US$3,390 |
+| Violencia intrafamiliar y órdenes de protección | violencia | RD$200,000 · US$3,390 por instancia |
 | Permiso de viaje para menores | viaje-menor | RD$45,000 · US$765 |
 | Declaración tardía de nacimiento | declaracion-tardia | RD$40,000 · US$680 |
-| Nulidad de matrimonio | nulidad-matrimonio | RD$85,000 · US$1,440 |
+| Nulidad de matrimonio | nulidad-matrimonio | RD$85,000 · US$1,440 por instancia |
 | Traslado o retención de un menor en otro país | restitucion-menores | RD$40,000 · US$680 |
 | Emancipación y autorizaciones para menores | emancipacion | RD$45,000 · US$765 |
-| Partición de bienes tras el divorcio | particion-divorcio | RD$85,000 · US$1,440 |
+| Partición de bienes tras el divorcio | particion-divorcio | RD$85,000 · US$1,440 por instancia |
 | Cobro de pensión alimenticia cuando el padre vive en otro país | pension-exterior | 30% de lo que se recupere |
 | Matrimonio civil: requisitos y celebración | matrimonio-civil | RD$40,000 · US$680 |
 | Protección legal de adultos mayores | adultos-mayores | RD$40,000 · US$680 |
@@ -346,18 +343,18 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Cambio y orden de apellidos | apellidos | RD$40,000 · US$680 |
 | Derechos de personas con discapacidad | discapacidad | RD$40,000 · US$680 |
 | Aumento o rebaja de la pensión alimenticia | revision-pension | RD$45,000 · US$765 |
-| Defensa del padre o madre demandado por pensión alimenticia | defensa-pension | RD$85,000 · US$1,440 |
+| Defensa del padre o madre demandado por pensión alimenticia | defensa-pension | RD$85,000 · US$1,440 por instancia |
 | Cambio de guarda e incumplimiento de visitas | cambio-guarda | RD$95,000 · US$1,610 |
 | Visitas de abuelos y otros familiares | visitas-abuelos | RD$40,000 · US$680 |
 | Guarda de un menor a cargo de abuelos o familiares | guarda-familiar | RD$45,000 · US$765 |
 | Suspensión o pérdida de la autoridad parental | autoridad-parental | RD$40,000 · US$680 |
 | Cuando el otro padre se llevó al niño y no lo devuelve | retencion-menor-local | RD$40,000 · US$680 |
-| Autorización judicial para viaje, pasaporte o visa de un menor | permiso-judicial-menor | RD$75,000 · US$1,270 |
+| Autorización judicial para viaje, pasaporte o visa de un menor | permiso-judicial-menor | RD$75,000 · US$1,270 por persona |
 | Mudarse a otro país con un hijo | reubicacion-menor | RD$40,000 · US$680 |
 | Impedimento de salida de un menor | impedimento-salida-menor | RD$40,000 · US$680 |
 | Desacuerdos entre padres: colegio, salud y crianza | desacuerdo-padres | RD$35,000 · US$595 |
 | Maltrato, abuso o abandono de un niño | proteccion-menores | RD$40,000 · US$680 |
-| Defensa de adolescentes en conflicto con la ley | adolescente-penal | RD$200,000 · US$3,390 |
+| Defensa de adolescentes en conflicto con la ley | adolescente-penal | RD$200,000 · US$3,390 por instancia |
 | Acoso escolar (bullying), sanciones y expulsiones | acoso-escolar | RD$40,000 · US$680 |
 | Convalidación de estudios hechos en el exterior | convalidacion-estudios | RD$40,000 · US$680 |
 | Imagen y privacidad de menores en internet | menores-redes | RD$40,000 · US$680 |
@@ -365,9 +362,9 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Pensión alimenticia para padres mayores y entre cónyuges | alimentos-padres | RD$45,000 · US$765 |
 | Medidas urgentes durante la separación o el divorcio | medidas-provisionales-divorcio | RD$45,000 · US$765 |
 | Acuerdo de separación sin divorcio | acuerdo-separacion | RD$45,000 · US$765 |
-| Divorcio cuando no sabe dónde está su cónyuge | divorcio-conyuge-ausente | RD$45,000 · US$765 |
+| Divorcio cuando no sabe dónde está su cónyuge | divorcio-conyuge-ausente | RD$150,000 · US$2,540 |
 | Divorcio que nunca se pronunció o no aparece registrado | divorcio-no-registrado | RD$45,000 · US$765 |
-| Divorcio en el país para extranjeros y no residentes | divorcio-extranjeros | RD$45,000 · US$765 |
+| Divorcio en el país para extranjeros y no residentes | divorcio-extranjeros | RD$75,000 · US$1,270 |
 | Separación judicial de bienes y deudas del cónyuge | proteccion-bienes-conyuge | RD$40,000 · US$680 |
 | Vivienda familiar: venta o hipoteca sin su firma | vivienda-familiar | RD$45,000 · US$765 |
 | Reparto de bienes al terminar una unión libre | bienes-union-libre | RD$40,000 · US$680 |
@@ -375,8 +372,8 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Protección legal para parejas del mismo sexo | parejas-mismo-sexo | RD$40,000 · US$680 |
 | Matrimonio religioso: inscripción y efectos civiles | matrimonio-religioso | RD$45,000 · US$765 |
 | Mediación familiar | mediacion-familiar | RD$40,000 · US$680 |
-| Defensa ante una denuncia de violencia intrafamiliar | defensa-violencia | RD$200,000 · US$3,390 |
-| Acompañamiento a víctimas de agresión o acoso sexual | agresion-sexual | RD$200,000 · US$3,390 |
+| Defensa ante una denuncia de violencia intrafamiliar | defensa-violencia | RD$200,000 · US$3,390 por instancia |
+| Acompañamiento a víctimas de agresión o acoso sexual | agresion-sexual | RD$200,000 · US$3,390 por instancia |
 | Adopción del hijo de su cónyuge o pareja | adopcion-hijo-conyuge | RD$45,000 · US$765 |
 | Adopción internacional | adopcion-internacional | RD$175,000 · US$2,965 |
 | Filiación y herencia cuando el padre falleció sin reconocerle | paternidad-post-mortem | RD$45,000 · US$765 |
@@ -384,17 +381,17 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Cuentas, cambio o remoción de un tutor | rendicion-tutor | RD$40,000 · US$680 |
 | Salud mental y adicciones: internamiento y decisiones | salud-mental | RD$40,000 · US$680 |
 | Acceso a su expediente médico y decisiones de salud | expediente-clinico | RD$40,000 · US$680 |
-| Contratos con residencias y cuidadores de adultos mayores | residencia-mayores | RD$75,000 · US$1,270 |
+| Contratos con residencias y cuidadores de adultos mayores | residencia-mayores | RD$75,000 · US$1,270 por persona |
 | Persona desaparecida: declaración de ausencia | ausencia | RD$40,000 · US$680 |
 | Declaración tardía de defunción | defuncion-tardia | RD$40,000 · US$680 |
 | Registro de nacimiento de hijos de padres extranjeros | nacimiento-extranjeros | RD$45,000 · US$765 |
-| Actas duplicadas, anuladas o destruidas | nulidad-acta | RD$85,000 · US$1,440 |
+| Actas duplicadas, anuladas o destruidas | nulidad-acta | RD$85,000 · US$1,440 por instancia |
 | Cédula cancelada, bloqueada o con datos errados | cedula-problemas | RD$40,000 · US$680 |
 | Suplantación de identidad | suplantacion-identidad | RD$40,000 · US$680 |
 | Acto de notoriedad: una y la misma persona | notoriedad | RD$40,000 · US$680 |
 | Nombre y documentos de personas trans | identidad-genero | RD$40,000 · US$680 |
 | Inclusión de pareja, hijos o padres en el seguro de salud y pensión | dependientes-seguro | RD$40,000 · US$680 |
-| Demandado o apresado por pensión alimenticia | demandado-pension | RD$85,000 · US$1,440 |
+| Demandado o apresado por pensión alimenticia | demandado-pension | RD$85,000 · US$1,440 por instancia |
 
 ## Herencias y patrimonio (39)
 
@@ -405,24 +402,24 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Poder notarial o consular | poder | RD$8,500 · US$145 |
 | Declaración de voluntad anticipada | voluntad-anticipada | RD$12,000 · US$205 |
 | Fideicomiso y planificación sucesoral | fideicomiso | RD$95,000 · US$1,610 |
-| Sucesión y determinación de herederos | sucesion | RD$45,000 · US$765 |
+| Sucesión y determinación de herederos | sucesion | RD$75,000 · US$1,270 |
 | Impuesto sucesoral y de donaciones | impuesto-sucesoral | RD$45,000 · US$765 |
 | Aceptación o renuncia de herencia | renuncia-herencia | RD$45,000 · US$765 |
 | Cuentas bancarias, seguros y pensión de un fallecido | bienes-fallecido | RD$95,000 · US$1,610 |
-| Partición amigable de herencia | particion-amigable | RD$85,000 · US$1,440 |
-| Impugnación de testamento y pleitos entre herederos | impugnacion-testamento | RD$85,000 · US$1,440 |
+| Partición amigable de herencia | particion-amigable | RD$85,000 · US$1,440 por instancia |
+| Impugnación de testamento y pleitos entre herederos | impugnacion-testamento | RD$85,000 · US$1,440 por instancia |
 | Donación en vida | donacion | RD$45,000 · US$765 |
 | Localización de bienes de un familiar | localizacion-bienes | RD$45,000 · US$765 |
 | Planificación legal para la vejez | planificacion-mayores | RD$30,000 · US$510 |
 | Fideicomiso para hijos menores o con necesidades especiales | fideicomiso-testamentario | RD$95,000 · US$1,610 |
-| Herencia de negocios y empresas familiares | herencia-empresa | RD$45,000 · US$765 |
+| Herencia de negocios y empresas familiares | herencia-empresa | RD$75,000 · US$1,270 |
 | Herencia digital: cuentas, redes y criptoactivos | herencia-digital | RD$45,000 · US$765 |
 | Poner a su nombre un inmueble heredado | traspaso-inmueble-heredado | RD$45,000 · US$765 |
-| Sucesiones antiguas que nunca se hicieron | sucesion-antigua | RD$45,000 · US$765 |
-| Partición judicial de herencia | particion-judicial | RD$85,000 · US$1,440 |
+| Sucesiones antiguas que nunca se hicieron | sucesion-antigua | RD$120,000 · US$2,035 |
+| Partición judicial de herencia | particion-judicial | RD$85,000 · US$1,440 por instancia |
 | Búsqueda y apertura de testamento | busqueda-testamento | RD$15,000 · US$255 |
 | Testamento hecho en el exterior con bienes en el país | testamento-extranjero | RD$30,000 · US$510 |
-| Albacea y administración de la sucesión | albacea | RD$45,000 · US$765 |
+| Albacea y administración de la sucesión | albacea | RD$75,000 · US$1,270 |
 | Acuerdo de indivisión y administración de bienes heredados | indivision | RD$35,000 · US$595 |
 | Inventario y protección de los bienes tras un fallecimiento | inventario-sellos | RD$45,000 · US$765 |
 | Venta o cesión de derechos sucesorales | cesion-derechos-sucesorales | RD$45,000 · US$765 |
@@ -444,35 +441,35 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Residencia temporal | residencia-temporal | RD$150,000 · US$2,540 |
-| Residencia por inversión, pensión o renta | residencia-inversion | RD$175,000 · US$2,965 |
-| Renovación de residencia y residencia permanente | residencia-renovacion | RD$75,000 · US$1,270 |
-| Nacionalidad dominicana por naturalización o matrimonio | nacionalidad | RD$175,000 · US$2,965 |
-| Nacionalidad para hijos de dominicanos nacidos en el exterior | nacionalidad-descendencia | RD$75,000 · US$1,270 |
-| Visa y permiso de trabajo para empleados extranjeros | permiso-trabajo | RD$150,000 · US$2,540 |
-| Matrimonio con extranjero y transcripción de matrimonio | matrimonio-extranjero | RD$75,000 · US$1,270 |
-| Prórrogas de estadía, regularización y recursos migratorios | recurso-migratorio | RD$85,000 · US$1,440 |
-| Residencia para cónyuge e hijos (reunificación familiar) | reunificacion | RD$120,000 · US$2,035 |
-| Visas de negocios, estudiante y otras | visa-negocios | RD$75,000 · US$1,270 |
-| Deportación, impedimentos de entrada y salida | deportacion | RD$75,000 · US$1,270 |
-| Solicitud de refugio y protección | refugio | RD$75,000 · US$1,270 |
-| Certificaciones migratorias y carnet perdido | certificacion-migratoria | RD$8,500 · US$145 |
-| Búsqueda de actas para ciudadanía por ascendencia | ascendencia | RD$75,000 · US$1,270 |
-| Cambio de categoría migratoria | cambio-categoria-migratoria | RD$95,000 · US$1,610 |
-| Permiso de reentrada y residencia vencida por ausencia | permiso-reentrada | RD$75,000 · US$1,270 |
+| Residencia temporal | residencia-temporal | RD$150,000 · US$2,540 por persona |
+| Residencia por inversión, pensión o renta | residencia-inversion | RD$175,000 · US$2,965 por persona |
+| Renovación de residencia y residencia permanente | residencia-renovacion | RD$75,000 · US$1,270 por persona |
+| Nacionalidad dominicana por naturalización o matrimonio | nacionalidad | RD$175,000 · US$2,965 por persona |
+| Nacionalidad para hijos de dominicanos nacidos en el exterior | nacionalidad-descendencia | RD$75,000 · US$1,270 por persona |
+| Visa y permiso de trabajo para empleados extranjeros | permiso-trabajo | RD$150,000 · US$2,540 por persona |
+| Matrimonio con extranjero y transcripción de matrimonio | matrimonio-extranjero | RD$75,000 · US$1,270 por persona |
+| Prórrogas de estadía, regularización y recursos migratorios | recurso-migratorio | RD$85,000 · US$1,440 por instancia |
+| Residencia para cónyuge e hijos (reunificación familiar) | reunificacion | RD$120,000 · US$2,035 por persona |
+| Visas de negocios, estudiante y otras | visa-negocios | RD$75,000 · US$1,270 por persona |
+| Deportación, impedimentos de entrada y salida | deportacion | RD$75,000 · US$1,270 por persona |
+| Solicitud de refugio y protección | refugio | RD$75,000 · US$1,270 por persona |
+| Certificaciones migratorias y carnet perdido | certificacion-migratoria | RD$8,500 · US$145 por documento |
+| Búsqueda de actas para ciudadanía por ascendencia | ascendencia | RD$75,000 · US$1,270 por persona |
+| Cambio de categoría migratoria | cambio-categoria-migratoria | RD$95,000 · US$1,610 por persona |
+| Permiso de reentrada y residencia vencida por ausencia | permiso-reentrada | RD$75,000 · US$1,270 por persona |
 | Permisos para trabajadores temporeros extranjeros | trabajadores-temporeros | RD$45,000 · US$765 |
 | Cumplimiento migratorio para empleadores | cumplimiento-migratorio-empresa | RD$95,000 · US$1,610 |
-| Extranjeros que trabajan en remoto desde el país | trabajo-remoto-extranjeros | RD$150,000 · US$2,540 |
-| Residencia para religiosos, misioneros y voluntarios | residencia-religiosos-voluntarios | RD$150,000 · US$2,540 |
-| Visa de turista y carta de invitación para un familiar o pareja | visa-turista-invitacion | RD$75,000 · US$1,270 |
-| Venezolanos: permisos de normalización y paso a residencia | venezolanos-normalizacion | RD$75,000 · US$1,270 |
+| Extranjeros que trabajan en remoto desde el país | trabajo-remoto-extranjeros | RD$150,000 · US$2,540 por persona |
+| Residencia para religiosos, misioneros y voluntarios | residencia-religiosos-voluntarios | RD$150,000 · US$2,540 por persona |
+| Visa de turista y carta de invitación para un familiar o pareja | visa-turista-invitacion | RD$75,000 · US$1,270 por persona |
+| Venezolanos: permisos de normalización y paso a residencia | venezolanos-normalizacion | RD$75,000 · US$1,270 por persona |
 | Acta o cédula suspendida, anulada o en investigación por la JCE | acta-cedula-suspendida | RD$35,000 · US$595 |
 | Registro del nacimiento de un hijo de extranjeros nacido en el país | nacimiento-hijo-extranjeros | RD$45,000 · US$765 |
-| Renuncia y recuperación de la nacionalidad dominicana | renuncia-recuperacion-nacionalidad | RD$75,000 · US$1,270 |
-| Doble nacionalidad: efectos en la República Dominicana | doble-nacionalidad | RD$75,000 · US$1,270 |
-| Cédula de identidad para extranjeros residentes | cedula-extranjero | RD$75,000 · US$1,270 |
-| Detención por Migración: asistencia inmediata | detencion-migratoria | RD$75,000 · US$1,270 |
-| Dominicanos deportados o repatriados: documentos y ficha | deportados-reinsercion | RD$75,000 · US$1,270 |
+| Renuncia y recuperación de la nacionalidad dominicana | renuncia-recuperacion-nacionalidad | RD$75,000 · US$1,270 por persona |
+| Doble nacionalidad: efectos en la República Dominicana | doble-nacionalidad | RD$75,000 · US$1,270 por persona |
+| Cédula de identidad para extranjeros residentes | cedula-extranjero | RD$75,000 · US$1,270 por persona |
+| Detención por Migración: asistencia inmediata | detencion-migratoria | RD$75,000 · US$1,270 por persona |
+| Dominicanos deportados o repatriados: documentos y ficha | deportados-reinsercion | RD$75,000 · US$1,270 por persona |
 | Visas para viajar a otros países: preparación del expediente | visas-otros-paises | RD$45,000 · US$765 |
 
 ## Derechos del trabajador (40)
@@ -484,7 +481,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Revisión de oferta o contrato de trabajo | contrato-empleado | RD$15,000 · US$255 |
 | Acoso, discriminación y condiciones de trabajo | acoso-laboral | RD$35,000 · US$595 |
 | Accidente de trabajo y seguridad social | accidente-trabajo | 30% de lo que se recupere |
-| Demanda laboral ante el tribunal | demanda-laboral | RD$85,000 · US$1,440 |
+| Demanda laboral ante el tribunal | demanda-laboral | RD$85,000 · US$1,440 por instancia |
 | Pensiones, AFP y seguridad social | pension-afp | RD$35,000 · US$595 |
 | Trabajo doméstico: contrato y derechos | trabajo-domestico | RD$15,000 · US$255 |
 | Negociación de su salida del empleo | acuerdo-salida | RD$15,000 · US$255 |
@@ -503,7 +500,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | La empresa cerró, quebró o desapareció y le debe | cierre-empresa-trabajadores | RD$35,000 · US$595 |
 | Contratista o empleado: reconocimiento de la relación de trabajo | falso-independiente | RD$35,000 · US$595 |
 | No competencia y confidencialidad al cambiar de empleo | no-competencia-salida | RD$35,000 · US$595 |
-| Defensa del empleado acusado o investigado en su trabajo | defensa-disciplinaria-empleado | RD$85,000 · US$1,440 |
+| Defensa del empleado acusado o investigado en su trabajo | defensa-disciplinaria-empleado | RD$85,000 · US$1,440 por instancia |
 | Denuncia y solicitud de inspección ante el Ministerio de Trabajo | denuncia-ministerio-trabajo | RD$35,000 · US$595 |
 | Citación y conciliación en el Ministerio de Trabajo | citacion-ministerio-trabajo | RD$35,000 · US$595 |
 | Formación y registro de un sindicato | sindicato-trabajadores | RD$45,000 · US$765 |
@@ -512,7 +509,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Propina legal en hoteles, bares y restaurantes | propina-legal | RD$35,000 · US$595 |
 | Choferes y repartidores de aplicaciones | trabajo-plataformas | RD$35,000 · US$595 |
 | Pasantías, aprendizaje y trabajo de adolescentes | pasantias-menores | RD$35,000 · US$595 |
-| Cámaras, correos, pruebas médicas y antecedentes en el trabajo | privacidad-trabajo | RD$8,500 · US$145 |
+| Cámaras, correos, pruebas médicas y antecedentes en el trabajo | privacidad-trabajo | RD$25,000 · US$425 |
 | Contratos y salida de ejecutivos y gerentes | ejecutivos | RD$35,000 · US$595 |
 | Teletrabajo: acuerdo y reglas | teletrabajo | RD$15,000 · US$255 |
 | Servidores públicos: procesos disciplinarios, traslados y derechos | carrera-administrativa | RD$35,000 · US$595 |
@@ -527,32 +524,32 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Reclamación de consumidor | consumidor | RD$85,000 · US$1,440 |
 | Reclamación a una aseguradora | seguro-reclamo | 30% de lo que se recupere |
 | Accidente de tránsito: reclamación y defensa | accidente-transito | 30% de lo que se recupere |
-| Demanda civil o comercial | demanda-civil | RD$85,000 · US$1,440 |
-| Defensa ante una demanda, intimación o embargo | defensa-demanda | RD$85,000 · US$1,440 |
-| Negociación de deudas y defensa del deudor | deudas | RD$85,000 · US$1,440 |
-| Querella, denuncia y asistencia penal | querella | RD$200,000 · US$3,390 |
+| Demanda civil o comercial | demanda-civil | RD$85,000 · US$1,440 por instancia |
+| Defensa ante una demanda, intimación o embargo | defensa-demanda | RD$85,000 · US$1,440 por instancia |
+| Negociación de deudas y defensa del deudor | deudas | RD$85,000 · US$1,440 por instancia |
+| Querella, denuncia y asistencia penal | querella | RD$200,000 · US$3,390 por instancia |
 | Mediación y arbitraje | mediacion | RD$175,000 · US$2,965 |
-| Conflictos de condominio y vecinos | vecinos | RD$85,000 · US$1,440 |
-| Recursos ante la administración pública | recurso-administrativo | RD$85,000 · US$1,440 |
+| Conflictos de condominio y vecinos | vecinos | RD$85,000 · US$1,440 por instancia |
+| Recursos ante la administración pública | recurso-administrativo | RD$85,000 · US$1,440 por instancia |
 | Reclamación a un banco o financiera | banco-reclamo | 30% de lo que se recupere |
 | Corrección de su historial en el buró de crédito | buro-credito | RD$85,000 · US$1,440 |
 | Difamación, estafas y delitos en internet | delitos-digitales | RD$150,000 · US$2,540 |
 | Responsabilidad médica | negligencia-medica | 30% de lo que se recupere |
-| Ejecución de sentencias y embargos | ejecucion | RD$85,000 · US$1,440 |
+| Ejecución de sentencias y embargos | ejecucion | RD$85,000 · US$1,440 por instancia |
 | Multas de tránsito y licencia de conducir | multas-transito | RD$45,000 · US$765 |
 | Reclamación al seguro de salud (ARS) | ars-reclamo | 30% de lo que se recupere |
 | Reclamación por luz, agua, teléfono o internet | servicios-publicos | RD$85,000 · US$1,440 |
-| Retiro de ficha y antecedentes | retiro-ficha | RD$8,500 · US$145 |
-| Vehículos: matrícula perdida, oposiciones y traspasos pendientes | vehiculo-tramites | RD$85,000 · US$1,440 |
-| Acción de amparo y derechos fundamentales | amparo | RD$85,000 · US$1,440 |
-| Defensa penal | defensa-penal | RD$200,000 · US$3,390 |
+| Retiro de ficha y antecedentes | retiro-ficha | RD$8,500 · US$145 por documento |
+| Vehículos: matrícula perdida, oposiciones y traspasos pendientes | vehiculo-tramites | RD$85,000 · US$1,440 por instancia |
+| Acción de amparo y derechos fundamentales | amparo | RD$85,000 · US$1,440 por instancia |
+| Defensa penal | defensa-penal | RD$200,000 · US$3,390 por instancia |
 | Representación de víctimas y actor civil | victimas | RD$85,000 · US$1,440 |
 | Apelación, casación y revisión constitucional | apelacion | RD$175,000 · US$2,965 |
-| Litigios tributarios | contencioso-tributario | RD$85,000 · US$1,440 |
+| Litigios tributarios | contencioso-tributario | RD$85,000 · US$1,440 por instancia |
 | Daños y perjuicios: caídas, productos y otros accidentes | responsabilidad-civil | 30% de lo que se recupere |
 | Reclamación a aerolíneas y agencias de viaje | aerolineas | 30% de lo que se recupere |
-| Levantamiento de embargos y oposiciones | levantamiento-embargo | RD$85,000 · US$1,440 |
-| Competencia desleal y conflictos entre socios | competencia-desleal | RD$85,000 · US$1,440 |
+| Levantamiento de embargos y oposiciones | levantamiento-embargo | RD$85,000 · US$1,440 por instancia |
+| Competencia desleal y conflictos entre socios | competencia-desleal | RD$85,000 · US$1,440 por instancia |
 | Extradición y cooperación judicial internacional | extradicion | RD$175,000 · US$2,965 |
 | Apoyo local para abogados y empresas del exterior | apoyo-abogados-extranjeros | RD$85,000 · US$1,440 |
 | Derechos humanos y sistema interamericano | derechos-humanos | RD$175,000 · US$2,965 |
@@ -564,18 +561,18 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Asuntos municipales: arbitrios, permisos y clausuras | municipal | RD$45,000 · US$765 |
 | Derechos del socio minoritario y bloqueos entre socios | socio-minoritario | RD$85,000 · US$1,440 |
 | Terminación de contratos de distribución y agencia | terminacion-distribucion | RD$85,000 · US$1,440 |
-| Defensa de periodistas, comunicadores y medios | defensa-periodistas | RD$85,000 · US$1,440 |
+| Defensa de periodistas, comunicadores y medios | defensa-periodistas | RD$85,000 · US$1,440 por instancia |
 | Rectificación y derecho de respuesta ante un medio | rectificacion-medios | RD$45,000 · US$765 |
 | Solicitud de acceso a la información pública | acceso-informacion | RD$85,000 · US$1,440 |
 | Eliminación de información suya de internet y buscadores | derecho-olvido | RD$85,000 · US$1,440 |
 | Acceso, corrección y eliminación de sus datos personales | derechos-datos | RD$85,000 · US$1,440 |
 | Difusión de imágenes íntimas sin consentimiento | imagenes-intimas | RD$85,000 · US$1,440 |
-| Certificación de chats, páginas y publicaciones como prueba | prueba-digital | RD$8,500 · US$145 |
+| Certificación de chats, páginas y publicaciones como prueba | prueba-digital | RD$8,500 · US$145 por documento |
 | Estafas de inversión, pirámides y plataformas falsas | estafa-inversion | 30% de lo que se recupere |
 | Préstamos por aplicaciones: cobros abusivos y acoso | prestamos-apps | RD$35,000 · US$595 |
 | Cuenta o fondos bloqueados en una plataforma de pagos | fondos-bloqueados | RD$85,000 · US$1,440 |
 | Compras por internet y paquetes de courier | compras-internet | RD$85,000 · US$1,440 |
-| Disputas deportivas, sanciones y dopaje | disputas-deportivas | RD$85,000 · US$1,440 |
+| Disputas deportivas, sanciones y dopaje | disputas-deportivas | RD$85,000 · US$1,440 por instancia |
 | Cheque sin fondos: cobro y defensa | cheque-sin-fondos | 30% de lo que se recupere |
 | Medidas para asegurar el cobro antes de la sentencia | embargo-conservatorio | RD$85,000 · US$1,440 |
 | Cobro de deudas entre países | cobro-internacional | 30% de lo que se recupere |
@@ -594,32 +591,32 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Mercancía retenida, multas y fiscalización de Aduanas | mercancia-retenida | RD$85,000 · US$1,440 |
 | Dinero o bienes retenidos en aeropuertos y puertos | efectivo-retenido | RD$85,000 · US$1,440 |
 | Sanciones e inhabilitación de proveedores del Estado | inhabilitacion-proveedor | RD$45,000 · US$765 |
-| Recibió un embargo sobre el dinero de otra persona | tercero-embargado | RD$85,000 · US$1,440 |
+| Recibió un embargo sobre el dinero de otra persona | tercero-embargado | RD$85,000 · US$1,440 por instancia |
 | Le embargaron bienes suyos por la deuda de otro | bienes-embargados-tercero | RD$85,000 · US$1,440 |
 | Cancelación de tiempo compartido o club vacacional | tiempo-compartido | RD$85,000 · US$1,440 |
 | Dinero o valores retenidos en el aeropuerto o la frontera | efectivo-aduanas | RD$85,000 · US$1,440 |
 | Embargos, oposiciones y clausuras de la DGII | cobro-coactivo-dgii | RD$85,000 · US$1,440 |
 | Prescripción de deudas tributarias | prescripcion-fiscal | RD$85,000 · US$1,440 |
 | Deudas fiscales de la empresa reclamadas a socios o gerentes | responsabilidad-fiscal-socios | RD$85,000 · US$1,440 |
-| Defensa en casos de delito tributario y aduanero | delito-tributario | RD$200,000 · US$3,390 |
+| Defensa en casos de delito tributario y aduanero | delito-tributario | RD$200,000 · US$3,390 por instancia |
 | Hábeas data: acceso y corrección de sus datos | habeas-data | RD$85,000 · US$1,440 |
-| Hábeas corpus y detención ilegal | habeas-corpus | RD$200,000 · US$3,390 |
-| Familiar arrestado: asistencia inmediata | familiar-detenido | RD$200,000 · US$3,390 |
-| Revisión de prisión preventiva y garantía económica | revision-coercion | RD$200,000 · US$3,390 |
-| Acuerdos y salidas alternas en un caso penal | salidas-alternas | RD$200,000 · US$3,390 |
-| Personas condenadas: libertad condicional y derechos en prisión | ejecucion-pena | RD$200,000 · US$3,390 |
-| Revisión de una condena penal firme | revision-penal | RD$200,000 · US$3,390 |
-| Su querella no avanza o fue archivada | querella-archivada | RD$200,000 · US$3,390 |
-| Acusado de violencia de género o intrafamiliar: defensa | acusado-violencia | RD$200,000 · US$3,390 |
+| Hábeas corpus y detención ilegal | habeas-corpus | RD$200,000 · US$3,390 por instancia |
+| Familiar arrestado: asistencia inmediata | familiar-detenido | RD$200,000 · US$3,390 por instancia |
+| Revisión de prisión preventiva y garantía económica | revision-coercion | RD$200,000 · US$3,390 por instancia |
+| Acuerdos y salidas alternas en un caso penal | salidas-alternas | RD$200,000 · US$3,390 por instancia |
+| Personas condenadas: libertad condicional y derechos en prisión | ejecucion-pena | RD$200,000 · US$3,390 por instancia |
+| Revisión de una condena penal firme | revision-penal | RD$200,000 · US$3,390 por instancia |
+| Su querella no avanza o fue archivada | querella-archivada | RD$200,000 · US$3,390 por instancia |
+| Acusado de violencia de género o intrafamiliar: defensa | acusado-violencia | RD$200,000 · US$3,390 por instancia |
 | Amenazas, acoso y hostigamiento | amenazas-acoso | RD$85,000 · US$1,440 |
 | Estafa y abuso de confianza: recuperar su dinero | estafa-abuso-confianza | 30% de lo que se recupere |
 | Fraude de inversiones y esquemas piramidales | fraude-inversiones | RD$85,000 · US$1,440 |
 | Dinero atrapado en una cooperativa o entidad intervenida | entidad-intervenida | RD$85,000 · US$1,440 |
 | Falsificación de firma o de documentos | falsificacion-firma | RD$85,000 · US$1,440 |
-| Difamación e injuria: querella y defensa | difamacion-injuria | RD$200,000 · US$3,390 |
-| Delitos económicos y defensa penal de empresas | penal-economico | RD$200,000 · US$3,390 |
-| Devolución de bienes incautados y extinción de dominio | bienes-incautados | RD$200,000 · US$3,390 |
-| Caso penal u orden de arresto pendiente viviendo fuera | caso-pendiente-exterior | RD$200,000 · US$3,390 |
+| Difamación e injuria: querella y defensa | difamacion-injuria | RD$200,000 · US$3,390 por instancia |
+| Delitos económicos y defensa penal de empresas | penal-economico | RD$200,000 · US$3,390 por instancia |
+| Devolución de bienes incautados y extinción de dominio | bienes-incautados | RD$200,000 · US$3,390 por instancia |
+| Caso penal u orden de arresto pendiente viviendo fuera | caso-pendiente-exterior | RD$200,000 · US$3,390 por instancia |
 | Turistas y extranjeros: arrestos, accidentes y emergencias legales | turistas-emergencia | RD$85,000 · US$1,440 |
 | Abuso policial, allanamientos y detenciones arbitrarias | abuso-policial | RD$85,000 · US$1,440 |
 | Indemnización por prisión injusta o error judicial | prision-injusta | 30% de lo que se recupere |
@@ -627,10 +624,10 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Robo de vehículo o de bienes: denuncia y recuperación | robo-recuperacion | RD$85,000 · US$1,440 |
 | Armas de fuego: licencia, porte y devolución | armas-fuego | RD$45,000 · US$765 |
 | Reclamación de daños contra el Estado o un ayuntamiento | responsabilidad-estado | 30% de lo que se recupere |
-| Demanda contra el Estado ante el Tribunal Superior Administrativo | contencioso-administrativo | RD$85,000 · US$1,440 |
+| Demanda contra el Estado ante el Tribunal Superior Administrativo | contencioso-administrativo | RD$85,000 · US$1,440 por instancia |
 | Cobro de una sentencia contra el Estado o un ayuntamiento | cobro-sentencia-estado | 30% de lo que se recupere |
 | Acción de inconstitucionalidad y conflictos constitucionales | inconstitucionalidad | RD$175,000 · US$2,965 |
-| Medicamentos de alto costo y atención médica negada | amparo-salud | RD$85,000 · US$1,440 |
+| Medicamentos de alto costo y atención médica negada | amparo-salud | RD$85,000 · US$1,440 por instancia |
 | Quejas y denuncias contra funcionarios, jueces y fiscales | queja-funcionarios | RD$85,000 · US$1,440 |
 | Cédula cancelada, duplicada o inhabilitada | cedula-jce | RD$85,000 · US$1,440 |
 | Accidentes eléctricos y daños por cables o apagones | accidente-electrico | 30% de lo que se recupere |
@@ -638,7 +635,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Medidas urgentes ante el juez (referimiento) | referimiento | RD$85,000 · US$1,440 |
 | Localización de bienes del deudor | investigacion-bienes-deudor | RD$15,000 · US$255 |
 | Sentencia dictada sin que usted se enterara | sentencia-en-defecto | RD$85,000 · US$1,440 |
-| Suspensión de la ejecución de una sentencia | suspension-ejecucion | RD$85,000 · US$1,440 |
+| Suspensión de la ejecución de una sentencia | suspension-ejecucion | RD$85,000 · US$1,440 por instancia |
 | Compra en subasta judicial | subasta-judicial | RD$85,000 · US$1,440 |
 | Cambio de abogado y rescate de un caso estancado | cambio-abogado | RD$85,000 · US$1,440 |
 | Reclamación contra un abogado, notario u otro profesional | reclamo-profesional | 30% de lo que se recupere |
@@ -653,15 +650,15 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Procesos disciplinarios ante colegios profesionales | colegios-profesionales | RD$85,000 · US$1,440 |
 | Fallecimiento de un familiar por accidente o negligencia | muerte-por-accidente | 30% de lo que se recupere |
 | Préstamos informales, prestamistas y usura | prestamistas-usura | RD$85,000 · US$1,440 |
-| Fiadores y garantes: defensa y recuperación de lo pagado | fiador-garante | RD$85,000 · US$1,440 |
+| Fiadores y garantes: defensa y recuperación de lo pagado | fiador-garante | RD$85,000 · US$1,440 por instancia |
 | Incautación de vehículo financiado | incautacion-vehiculo | RD$85,000 · US$1,440 |
 | Reclamación de socios a una cooperativa | cooperativa-socios | RD$85,000 · US$1,440 |
-| Mascotas y animales: mordidas, maltrato y disputas | animales-mascotas | RD$85,000 · US$1,440 |
+| Mascotas y animales: mordidas, maltrato y disputas | animales-mascotas | RD$85,000 · US$1,440 por instancia |
 | Facturas de clínicas y retención de pacientes | clinicas-facturas | RD$85,000 · US$1,440 |
 | Asistencia legal a turistas y visitantes | asistencia-turistas | RD$85,000 · US$1,440 |
-| Fianza, garantía económica y variación de medidas | fianza-penal | RD$200,000 · US$3,390 |
-| Adolescentes acusados de un delito | adolescentes-penal | RD$200,000 · US$3,390 |
-| Sanciones deportivas y disputas con ligas y federaciones | sanciones-deportivas | RD$85,000 · US$1,440 |
+| Fianza, garantía económica y variación de medidas | fianza-penal | RD$200,000 · US$3,390 por instancia |
+| Adolescentes acusados de un delito | adolescentes-penal | RD$200,000 · US$3,390 por instancia |
+| Sanciones deportivas y disputas con ligas y federaciones | sanciones-deportivas | RD$85,000 · US$1,440 por instancia |
 | Vendedores ambulantes y uso del espacio público | vendedores-espacio-publico | RD$85,000 · US$1,440 |
 
 ## Inversión extranjera y turismo (38)
@@ -711,25 +708,25 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Apostilla y legalización de documentos dominicanos | apostilla | RD$8,500 · US$145 |
+| Apostilla y legalización de documentos dominicanos | apostilla | RD$8,500 · US$145 por documento |
 | Documentos extranjeros para usar en el país | documento-extranjero | RD$20,000 · US$340 |
-| Traducción legal por intérprete judicial | traduccion | RD$8,500 · US$145 |
-| Certificado de no antecedentes penales | antecedentes | RD$8,500 · US$145 |
+| Traducción legal por intérprete judicial | traduccion | RD$8,500 · US$145 por documento de hasta 3 páginas |
+| Certificado de no antecedentes penales | antecedentes | RD$8,500 · US$145 por documento |
 | Reconocimiento de sentencia extranjera (exequátur) | exequatur | RD$20,000 · US$340 |
-| Certificado de soltería y documentos para casarse fuera | solteria | RD$8,500 · US$145 |
-| Legalización de títulos y documentos académicos | titulos-academicos | RD$8,500 · US$145 |
+| Certificado de soltería y documentos para casarse fuera | solteria | RD$8,500 · US$145 por documento |
+| Legalización de títulos y documentos académicos | titulos-academicos | RD$8,500 · US$145 por documento |
 | Gestión ante oficinas públicas en su nombre | gestion-oficina | RD$20,000 · US$340 |
 | Registro de una defunción ocurrida en el exterior | defuncion-exterior | RD$45,000 · US$765 |
 | Regreso al país: mudanza y vehículo | retorno | RD$20,000 · US$340 |
-| Legalización de firmas y actos notariales | notarial | RD$8,500 · US$145 |
-| Fe de vida y certificaciones para pensionados | fe-de-vida | RD$8,500 · US$145 |
-| Copias de sentencias, expedientes y documentos antiguos | copias-expedientes | RD$8,500 · US$145 |
+| Legalización de firmas y actos notariales | notarial | RD$8,500 · US$145 por documento |
+| Fe de vida y certificaciones para pensionados | fe-de-vida | RD$8,500 · US$145 por documento |
+| Copias de sentencias, expedientes y documentos antiguos | copias-expedientes | RD$8,500 · US$145 por documento |
 | Orientación sobre cédula y pasaporte para dominicanos en el exterior | cedula-pasaporte | RD$12,000 · US$205 |
 | Herencias con bienes o herederos en varios países | sucesion-internacional | RD$175,000 · US$2,965 |
 | Declaraciones y pruebas para un caso en otro país | pruebas-exterior | RD$20,000 · US$340 |
 | Trámites por fallecimiento de un familiar en el país o fuera | repatriacion-restos | RD$20,000 · US$340 |
 | Licencia de conducir y documentos de vehículo desde el exterior | licencia-conducir | RD$45,000 · US$765 |
-| Documentos dominicanos para su trámite migratorio en otro país | expediente-migratorio-exterior | RD$75,000 · US$1,270 |
+| Documentos dominicanos para su trámite migratorio en otro país | expediente-migratorio-exterior | RD$75,000 · US$1,270 por persona |
 | Mudarse a la República Dominicana: asesoría legal completa | relocalizacion | RD$45,000 · US$765 |
 | Licencia de conducir extranjera: validez y cambio por la dominicana | licencia-extranjera | RD$45,000 · US$765 |
 | Reconocimiento de título extranjero y exequátur para ejercer | titulo-extranjero-exequatur | RD$45,000 · US$765 |
@@ -738,47 +735,29 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Bienes comprados con su dinero y puestos a nombre de otra persona | bienes-a-nombre-tercero | RD$20,000 · US$340 |
 | Emergencia legal de un turista o extranjero en el país | emergencia-extranjero | RD$20,000 · US$340 |
 | Pensión con años trabajados en el país y en el exterior | convenio-seguridad-social | RD$45,000 · US$765 |
-| Guarda y autorizaciones para que un menor emigre con usted | guarda-emigracion-menor | RD$75,000 · US$1,270 |
+| Guarda y autorizaciones para que un menor emigre con usted | guarda-emigracion-menor | RD$75,000 · US$1,270 por persona |
 | Matrimonio por poder o con un contrayente en el exterior | matrimonio-por-poder | RD$35,000 · US$595 |
 | Verificación de una persona, empresa o documento en el país | verificacion-persona-empresa | RD$12,000 · US$205 |
 | Diferencias de nombre entre sus documentos dominicanos y extranjeros | misma-persona | RD$20,000 · US$340 |
 | Registro en el país de un cambio de nombre hecho en el exterior | cambio-nombre-exterior | RD$45,000 · US$765 |
-| Certificación de la ley dominicana para autoridades de otro país | certificado-ley-dominicana | RD$8,500 · US$145 |
+| Certificación de la ley dominicana para autoridades de otro país | certificado-ley-dominicana | RD$8,500 · US$145 por documento |
 | Carta de no objeción y documentos del Estado para becarios y visitantes de intercambio | no-objecion-estudios | RD$15,000 · US$255 |
 | Testamento para extranjeros con bienes en el país | testamento-extranjeros | RD$30,000 · US$510 |
-| Demanda de pensión o impedimento de salida contra quien vive fuera | pension-demandado-exterior | RD$85,000 · US$1,440 |
-| Dominicanos presos en el exterior: traslado y gestiones en el país | traslado-condenados | RD$200,000 · US$3,390 |
+| Demanda de pensión o impedimento de salida contra quien vive fuera | pension-demandado-exterior | RD$85,000 · US$1,440 por instancia |
+| Dominicanos presos en el exterior: traslado y gestiones en el país | traslado-condenados | RD$200,000 · US$3,390 por instancia |
 | Cuentas inactivas, bloqueadas o abandonadas de quien vive fuera | cuenta-inactiva | RD$20,000 · US$340 |
 | Intérprete judicial para firmas, audiencias y bodas | interprete | RD$20,000 · US$340 |
 | Estafas con visas, viajes y ofertas de trabajo en el exterior | estafa-visas | 30% de lo que se recupere |
 | Nichos, panteones, exhumaciones y traslado de restos | cementerio-exhumacion | RD$20,000 · US$340 |
-| Dominicanos detenidos o deportados: apoyo a la familia | detenidos-exterior | RD$200,000 · US$3,390 |
+| Dominicanos detenidos o deportados: apoyo a la familia | detenidos-exterior | RD$200,000 · US$3,390 por instancia |
 
-## Planes y suscripciones (24)
+## Consultas y acompañamiento (6)
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Plan de abogado para negocios | plan-negocio | RD$15,000 · US$255 al mes |
-| Plan de abogado personal y familiar | plan-personal | RD$4,500 · US$75 al mes |
-| Dirección y recepción de correspondencia | correspondencia | RD$1,500 · US$25 al mes |
 | Segunda opinión legal | segunda-opinion | RD$12,000 · US$205 |
 | Consulta urgente | consulta-urgente | RD$12,000 · US$205 |
-| Plan para propietarios en el exterior | plan-propietario | RD$15,000 · US$255 al mes |
-| Plan para startups | plan-startup | RD$15,000 · US$255 al mes |
-| Plan para inmobiliarias y constructoras | plan-inmobiliaria | RD$15,000 · US$255 al mes |
-| Plan para médicos y centros de salud | plan-salud | RD$15,000 · US$255 al mes |
-| Plan laboral para empleadores | plan-laboral | RD$15,000 · US$255 al mes |
 | Consulta legal por videollamada | consulta-inicial | RD$2,500 · US$45 por sesión de 30 minutos |
 | Acompañamiento a una firma, reunión o negociación | acompanamiento-firma | RD$15,000 · US$255 |
-| Departamento legal externo para su empresa | abogado-externo | RD$60,000 · US$1,015 al mes |
-| Plan de cobranza para empresas | plan-cobros | RD$15,000 · US$255 al mes |
-| Plan para dominicanos en el exterior | plan-diaspora | RD$15,000 · US$255 al mes |
-| Plan para extranjeros que viven en el país | plan-extranjeros-residentes | RD$15,000 · US$255 al mes |
-| Plan para condominios y juntas de vecinos | plan-condominio | RD$15,000 · US$255 al mes |
-| Plan para propietarios con inmuebles alquilados | plan-arrendadores | RD$15,000 · US$255 al mes |
-| Plan para fundaciones, iglesias y asociaciones | plan-asfl-iglesias | RD$15,000 · US$255 al mes |
-| Plan para artistas, deportistas y creadores de contenido | plan-creadores | RD$15,000 · US$255 al mes |
-| Plan de asistencia legal para conductores y flotas | plan-conductores | RD$15,000 · US$255 al mes |
-| Oficial de cumplimiento y de datos externo | plan-cumplimiento | RD$45,000 · US$765 al mes |
 | Charlas y capacitaciones legales para su equipo | capacitaciones | RD$35,000 · US$595 por taller |
 | Chequeo legal de su negocio | chequeo-legal | RD$45,000 · US$765 |

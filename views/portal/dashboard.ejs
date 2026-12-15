@@ -7,7 +7,7 @@
   const mine = myCases.filter((c) => nexts[c.id] && !nexts[c.id].wait);
   const ours = myCases.filter((c) => !DONE.includes(c.status) && !(nexts[c.id] && !nexts[c.id].wait));
   const finished = myCases.filter((c) => DONE.includes(c.status));
-  const svc = (c) => services.byId[c.service_id];
+  const svc = (c) => services.allById[c.service_id];
   const svcName = (c) => (svc(c) ? L(svc(c).name) : c.ref);
   const today = fmtDate(new Date().toISOString()), yesterday = fmtDate(new Date(Date.now() - 864e5).toISOString()), tomorrow = fmtDate(new Date(Date.now() + 864e5).toISOString());
   const dayWord = (iso) => { const d = fmtDate(iso); return d === today ? tr('hoy', 'today') : d === yesterday ? tr('ayer', 'yesterday') : d === tomorrow ? tr('mañana', 'tomorrow') : d; };
@@ -81,7 +81,7 @@
       <ul class="since-list">
         <% news.forEach((e) => { %>
         <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= newsTitle(e) %></strong><% if (e.body && e.kind !== 'message') { %> <em>«<%= e.body.length > 110 ? e.body.slice(0, 110) + '…' : e.body %>»</em><% } %>
-          <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= dayWord(e.created_at) %></span></a></li>
+          <span><%= L((services.allById[e.service_id] || {}).name) %> · <%= dayWord(e.created_at) %></span></a></li>
         <% }) %>
       </ul>
     </section>

@@ -21,7 +21,7 @@ const areas = [
   { id: 'reclamos', name: b('Reclamaciones y litigios', 'Claims & disputes'), blurb: b('Cuando algo salió mal: consumo, seguros, accidentes, deudas, demandas y conflictos, primero por acuerdo y, si hace falta, ante el tribunal.', 'When something went wrong: consumer issues, insurance, accidents, debts, lawsuits and conflicts, first by agreement and, if needed, in court.') },
   { id: 'inversion', name: b('Inversión extranjera y turismo', 'Foreign investment & tourism'), blurb: b('Invierta en el país con la estructura, los registros y los incentivos correctos.', 'Invest in the country with the right structure, registrations and incentives.') },
   { id: 'exterior', name: b('Documentos y trámites a distancia', 'Documents & errands from anywhere'), blurb: b('Apostillas, legalizaciones, traducciones y gestiones ante oficinas públicas, sin viajar.', 'Apostilles, legalizations, translations and errands at public offices, without travelling.') },
-  { id: 'planes', name: b('Planes y suscripciones', 'Plans & subscriptions'), blurb: b('Un abogado disponible todo el año por una cuota fija, y servicios continuos para quien vive fuera.', 'A lawyer on call all year for a flat fee, and ongoing services for people living abroad.') },
+  { id: 'planes', name: b('Consultas y acompañamiento', 'Consultations & support'), blurb: b('Una consulta, una segunda opinión o un abogado a su lado en una firma, sin cuotas ni suscripciones.', 'A consultation, a second opinion or a lawyer by your side at a signing, with no fees to keep paying.') },
 ];
 
 const D = {
@@ -38,8 +38,10 @@ const days = (a, z) => b(`${a} a ${z} días laborables`, `${a}–${z} business d
 const weeks = (a, z) => b(`${a} a ${z} semanas`, `${a}–${z} weeks`);
 const p = (dop) => ({ dop, usd: Math.round(dop / 59 / 5) * 5 });
 const CASE = b('Según el caso; se lo decimos al revisarlo', 'Depends on the case; we tell you once we review it');
-const MONTH = b('al mes', 'per month');
-const YEAR = b('al año', 'per year');
+// `every` marks a recurring fee (not paid in halves); other units (per class, per person) are one-off.
+const MONTH = Object.assign(b('al mes', 'per month'), { every: true });
+const YEAR = Object.assign(b('al año', 'per year'), { every: true });
+const CLASS = b('por clase', 'per class');
 
 // svc(id, area, [name es, en], [summary es, en], price, time, docs, per)
 const svc = (id, area, name, summary, price, time, docs = [], per = null) => ({ id, area, name: b(...name), summary: b(...summary), price, time, docs, per });
@@ -77,7 +79,7 @@ const list = [
   // ---------- Operar y cumplir ----------
   svc('cumplimiento', 'operar', ['Cumplimiento societario anual', 'Annual corporate compliance'],
     ['Asamblea anual, actas, renovación del Registro Mercantil y calendario de vencimientos.', 'Annual meeting, minutes, Mercantile Registry renewal and a calendar of deadlines.'],
-    p(25000), b('Según calendario', 'Scheduled'), [D.rm, b('Últimas actas y lista de socios', 'Latest minutes and list of partners')], YEAR),
+    p(25000), b('Según calendario', 'Scheduled'), [D.rm, b('Últimas actas y lista de socios', 'Latest minutes and list of partners')], b('por el año que contrata; no se renueva solo', 'for the year you hire it for; it does not renew by itself')),
   svc('domicilio', 'operar', ['Domicilio social y agente de notificaciones', 'Registered office and agent'],
     ['Dirección legal en Santo Domingo y recepción de notificaciones oficiales, con aviso el mismo día.', 'A legal address in Santo Domingo and receipt of official notices, with same-day alerts.'],
     p(24000), b('Activo en 2 días laborables', 'Active in 2 business days'), [D.rm], YEAR),
@@ -128,7 +130,7 @@ const list = [
     p(6000), days(2, 3), [b('Nombre o logo y a qué se dedica', 'Name or logo and what you do')]),
   svc('marca', 'pi', ['Registro de marca (ONAPI)', 'Trademark registration (ONAPI)'],
     ['Búsqueda de disponibilidad, solicitud y seguimiento hasta el certificado.', 'Availability search, filing and follow-up through to the certificate.'],
-    p(45000), weeks(6, 10), [b('Cédula, pasaporte o Registro Mercantil del titular', 'Owner ID, passport or Mercantile Registry'), b('Logo (si aplica) y descripción de productos o servicios', 'Logo (if any) and description of goods or services')]),
+    p(45000), weeks(6, 10), [b('Cédula, pasaporte o Registro Mercantil del titular', 'Owner ID, passport or Mercantile Registry'), b('Logo (si aplica) y descripción de productos o servicios', 'Logo (if any) and description of goods or services')], CLASS),
   svc('vigilancia-marca', 'pi', ['Vigilancia de marca', 'Trademark monitoring'],
     ['Revisamos las publicaciones de ONAPI y le avisamos si alguien solicita una marca parecida.', 'We watch ONAPI publications and alert you if someone applies for a similar mark.'],
     p(9000), b('Continuo', 'Ongoing'), [b('Certificado de registro de su marca', 'Your trademark certificate')], YEAR),
@@ -2290,6 +2292,12 @@ for (const s of list) {
   else { s.price = p(f.dop); if (f.per && !s.per) s.per = f.per; }
 }
 
-const byId = Object.fromEntries(list.map((s) => [s.id, s]));
+// No subscriptions for now: Dominican clients prefer to pay for each matter. A service with a monthly or
+// yearly fee is retired: it leaves every public list and page (its old address redirects), and stays known
+// only to cases opened before (allById).
+for (const s of list) if (s.per && s.per.every) s.retired = true;
+const allById = Object.fromEntries(list.map((s) => [s.id, s]));
+const offered = list.filter((s) => !s.retired);
+const byId = Object.fromEntries(offered.map((s) => [s.id, s]));
 
-module.exports = { areas, list, byId };
+module.exports = { areas, list: offered, byId, allById };

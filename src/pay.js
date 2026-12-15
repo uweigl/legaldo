@@ -9,7 +9,7 @@ const enabled = !firm.split || firm.split.enabled !== false;
 // Is a fee of this size, for this service, paid in two halves?
 function splits(service, amount, currency) {
   if (!enabled || !amount) return false;
-  if (service && (service.per || service.pct)) return false;
+  if (service && ((service.per && service.per.every) || service.pct)) return false;   // a monthly or yearly fee, or a percentage
   return amount >= (MIN[currency] || MIN.DOP);
 }
 

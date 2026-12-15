@@ -713,9 +713,8 @@ const places = [
       b('Poder notarial o consular', 'A notarial or consular power of attorney'),
       b('Apostillar documentos dominicanos', 'Apostilling Dominican documents'),
       b('Hacer valer en el país un documento o una sentencia del exterior', 'Giving effect in the country to a foreign document or judgment'),
-      b('Recibir correspondencia y notificaciones en el país', 'Receiving mail and notices in the country'),
     ],
-    services: ['gestion-oficina', 'poder', 'apostilla', 'documento-extranjero', 'exequatur', 'sucesion', 'titulo', 'correspondencia'],
+    services: ['gestion-oficina', 'poder', 'apostilla', 'documento-extranjero', 'exequatur', 'sucesion', 'titulo'],
     areas: ['exterior', 'patrimonio', 'inmobiliario', 'familia', 'migracion', 'inversion'],
   },
 ];

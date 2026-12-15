@@ -92,7 +92,7 @@ function loadCases() {
        FROM cases c JOIN users u ON u.id = c.user_id`
   );
   for (const c of rows) {
-    const s = services.byId[c.service_id];
+    const s = services.allById[c.service_id];
     c.service = s || null;
     c.area = s ? s.area : '';
     c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) - c.req_done);

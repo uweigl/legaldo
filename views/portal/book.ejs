@@ -87,7 +87,7 @@
         <label for="case_id"><%= tr('¿Es sobre un caso existente?', 'Is it about an existing case?') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
         <select id="case_id" name="case_id"<%= rs ? ' disabled' : '' %>>
           <option value=""><%= tr('No, es un tema nuevo', 'No, it is a new topic') %></option>
-          <% myCases.forEach((c) => { const s = services.byId[c.service_id]; %>
+          <% myCases.forEach((c) => { const s = services.allById[c.service_id]; %>
             <option value="<%= c.id %>"<%= rs && rs.case_id === c.id ? ' selected' : '' %>><%= c.ref %> · <%= s ? L(s.name) : '' %></option>
           <% }) %>
         </select>

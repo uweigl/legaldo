@@ -61,6 +61,46 @@ official tariff. Ley 302-64 on lawyers' fees has minimums by act, but its peso f
 - 1.5% with a RD$60,000 minimum also applies to low-cost housing (`vivienda-bajo-costo`); a lower minimum may suit those buyers.
 - Litigation per instance (RD$85,000), the highest courts and arbitration (RD$175,000) and company projects (RD$95,000) were left as they were: no public figure was found.
 
+## Second pass
+
+**No subscriptions for now.** Dominican clients prefer to pay for each matter, so the 21 services charged monthly or
+yearly are no longer offered: the lawyer plans, the outsourced legal department and compliance officer,
+bookkeeping, the registered office, trademark watch and the mail address. Their pages redirect to `/servicios`, and
+cases opened under them still work (`allById` in `config/services.js`). The "Planes" area is now "Consultas y
+acompañamiento": video and urgent consultations, second opinions, a lawyer at a signing, the legal health check
+and team workshops, each paid once. Annual corporate compliance stays as a one-off for the year hired, with no
+automatic renewal. The employee equity plan had been charged monthly by mistake; it is a one-off RD$75,000 project.
+
+**What a fee covers is now stated**:
+- per court stage for litigation, criminal defence and contested divorce; the service page explains that an appeal is hired separately
+- per person for immigration
+- per class for trademarks
+- per document for certificates, apostilles and notarial acts
+- per document of up to 3 pages for translations
+
+These one-off units still pay in two halves; only monthly or yearly fees did not.
+
+**Raised:**
+- **Contested divorce:** RD$85,000 → RD$150,000 per stage. The market is RD$120,000–400,000+ (cuantomecuesta.com, April 2026).
+- **Divorce when the spouse cannot be found:** RD$45,000 → RD$150,000.
+- **Divorce for foreigners:** RD$45,000 → RD$75,000, the same as the uncontested divorce.
+- **Company formations priced below the plain SRL:**
+  - foreign company moving here: RD$35,000 → 95,000
+  - foreign NGO: RD$45,000 → 75,000
+  - family holding, cooperative, company abroad, online company abroad and associations: RD$35,000–45,000 → 60,000
+  - professional company and formalizing a running business: RD$35,000 → 50,000
+- **Estates, judgment, no public figure found:**
+  - estate and heirs: RD$45,000 → 75,000
+  - estates left undone for generations: RD$45,000 → 120,000
+  - a deceased owner's property, executor, inherited business: RD$45,000 → 75,000
+- **Workplace privacy advice:** RD$8,500 → RD$25,000. The certificate tier had priced it as one document.
+
+**For the lawyer:** "Violencia intrafamiliar y órdenes de protección" serves victims but falls in the
+criminal tier (RD$200,000 per stage); a lower fee for victims may be wanted. No change was made.
+
+Added sources: cuantomecuesta.com, divorce (April 2026), https://cuantomecuesta.com/rd/divorcio/ (search-result
+excerpt; the page could not be opened from this environment).
+
 ## Sources
 
 - Expat Focus, buying property in the Dominican Republic: https://www.expatfocus.com/dominican-republic/guide/dominican-republic-buying-property

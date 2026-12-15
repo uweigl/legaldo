@@ -350,7 +350,7 @@ const bylawsCheck = [
   q('competencia', '¿Los socios y gerentes tienen deberes de confidencialidad y no competencia por escrito?', 'Do partners and managers have written confidentiality and non-compete duties?', 'Incorpore confidencialidad y no competencia.', 'Add confidentiality and non-compete duties.', 'acuerdo-socios'),
 ];
 const formalitiesCheck = [
-  q('cuenta', '¿La empresa tiene cuenta bancaria propia y no se mezcla con sus gastos personales?', 'Does the company have its own bank account, unmixed with your personal spending?', 'Separe las cuentas; mezclar fondos debilita la responsabilidad limitada.', 'Separate the accounts; mixing funds weakens limited liability.', 'contabilidad'),
+  q('cuenta', '¿La empresa tiene cuenta bancaria propia y no se mezcla con sus gastos personales?', 'Does the company have its own bank account, unmixed with your personal spending?', 'Separe las cuentas; mezclar fondos debilita la responsabilidad limitada.', 'Separate the accounts; mixing funds weakens limited liability.', 'fiscal'),
   q('nombre', '¿Los contratos y facturas se firman a nombre de la empresa, con su RNC?', 'Are contracts and invoices signed in the company’s name, with its RNC?', 'Contrate siempre a nombre de la sociedad.', 'Always contract in the company’s name.', 'contrato'),
   q('asamblea', '¿Celebra la asamblea anual que aprueba las cuentas?', 'Do you hold the annual meeting that approves the accounts?', 'Celebre y registre la asamblea ordinaria anual.', 'Hold and file the annual ordinary meeting.', 'actas'),
   q('decisiones', '¿Las decisiones importantes (préstamos, ventas de activos, nuevos gerentes) constan en actas?', 'Are major decisions (loans, asset sales, new managers) recorded in minutes?', 'Documente las decisiones en actas.', 'Record decisions in minutes.', 'actas'),
@@ -363,7 +363,7 @@ const employerCheck = [
   q('rnc', '¿La empresa o el negocio tiene RNC activo?', 'Does the company or business have an active RNC?', 'Obtenga el RNC antes de contratar.', 'Get the RNC before hiring.', 'rnc'),
   q('tss', '¿Está inscrito como empleador en la Tesorería de la Seguridad Social (TSS)?', 'Are you registered as an employer with the Social Security Treasury (TSS)?', 'Inscríbase en la TSS y registre a cada trabajador desde su ingreso.', 'Register with TSS and enrol each worker from the start date.', 'empleador'),
   q('mt', '¿Está registrado en el Ministerio de Trabajo y presenta la planilla de personal fijo?', 'Are you registered with the Ministry of Labour and filing the permanent staff roster?', 'Regístrese en el Ministerio de Trabajo y presente sus planillas.', 'Register with the Ministry of Labour and file your rosters.', 'empleador'),
-  q('retenciones', '¿Declara y paga cada mes las retenciones de impuesto sobre la renta de sus empleados?', 'Do you file and pay employee income tax withholdings every month?', 'Presente la declaración mensual de retenciones de asalariados.', 'File the monthly employee withholding return.', 'contabilidad'),
+  q('retenciones', '¿Declara y paga cada mes las retenciones de impuesto sobre la renta de sus empleados?', 'Do you file and pay employee income tax withholdings every month?', 'Presente la declaración mensual de retenciones de asalariados.', 'File the monthly employee withholding return.', 'fiscal'),
   q('contratos', '¿Cada empleado tiene contrato escrito?', 'Does each employee have a written contract?', 'Firme contratos de trabajo escritos.', 'Sign written employment contracts.', 'laboral'),
   q('independientes', '¿Sus contratistas independientes realmente lo son (sin horario ni subordinación)?', 'Are your independent contractors truly independent (no schedule or subordination)?', 'Revise si sus contratistas deben ser empleados.', 'Review whether your contractors should be employees.', 'laboral'),
   q('extranjeros', '¿Respeta la proporción de trabajadores dominicanos y los permisos de los extranjeros?', 'Do you respect the ratio of Dominican workers and foreigners’ work permits?', 'Revise la proporción de nacionales y los permisos de trabajo.', 'Review the nationals ratio and work permits.', 'permiso-trabajo'),
@@ -371,14 +371,14 @@ const employerCheck = [
   q('navidad', '¿Tiene presupuestados el salario de Navidad, las vacaciones y la participación en los beneficios?', 'Have you budgeted Christmas salary, vacation and profit sharing?', 'Planifique los pagos anuales obligatorios.', 'Plan for the mandatory yearly payments.', 'auditoria-laboral'),
 ];
 const booksCheck = [
-  q('contador', '¿Un contador registra sus operaciones al menos una vez al mes?', 'Does an accountant record your transactions at least monthly?', 'Contrate un servicio de contabilidad mensual.', 'Engage a monthly bookkeeping service.', 'contabilidad'),
+  q('contador', '¿Un contador registra sus operaciones al menos una vez al mes?', 'Does an accountant record your transactions at least monthly?', 'Contrate a un contador; nosotros revisamos que sus declaraciones estén en regla.', 'Engage a monthly bookkeeping service.', 'fiscal'),
   q('ncf', '¿Todas sus ventas se facturan con comprobante fiscal?', 'Are all your sales invoiced with a tax receipt (NCF)?', 'Emita comprobantes fiscales en todas sus ventas.', 'Issue tax receipts for all sales.', 'ncf'),
-  q('gastos', '¿Pide comprobante fiscal válido por sus compras y gastos?', 'Do you ask for a valid tax receipt for purchases and expenses?', 'Exija comprobantes válidos; sin ellos el gasto no es deducible.', 'Require valid receipts; without them the expense is not deductible.', 'contabilidad'),
+  q('gastos', '¿Pide comprobante fiscal válido por sus compras y gastos?', 'Do you ask for a valid tax receipt for purchases and expenses?', 'Exija comprobantes válidos; sin ellos el gasto no es deducible.', 'Require valid receipts; without them the expense is not deductible.', 'fiscal'),
   q('itbis', '¿Presenta el ITBIS y los reportes de compras y ventas cada mes, aun sin operaciones?', 'Do you file ITBIS and the purchase and sales reports monthly, even with no activity?', 'Póngase al día con sus declaraciones mensuales.', 'Catch up on your monthly returns.', 'regularizacion'),
-  q('anual', '¿Presentó la declaración jurada anual de renta del último año?', 'Did you file last year’s annual income tax return?', 'Presente la declaración anual pendiente.', 'File the pending annual return.', 'contabilidad'),
-  q('conciliacion', '¿Concilia sus cuentas bancarias con la contabilidad?', 'Do you reconcile bank accounts against the books?', 'Concilie sus cuentas cada mes.', 'Reconcile your accounts monthly.', 'contabilidad'),
+  q('anual', '¿Presentó la declaración jurada anual de renta del último año?', 'Did you file last year’s annual income tax return?', 'Presente la declaración anual pendiente.', 'File the pending annual return.', 'fiscal'),
+  q('conciliacion', '¿Concilia sus cuentas bancarias con la contabilidad?', 'Do you reconcile bank accounts against the books?', 'Concilie sus cuentas cada mes.', 'Reconcile your accounts monthly.', 'fiscal'),
   q('deudas', '¿Está libre de deudas, multas o acuerdos de pago atrasados con la DGII?', 'Are you free of debts, fines or overdue payment plans with DGII?', 'Regularice sus deudas con la DGII.', 'Regularize your DGII debts.', 'fiscal'),
-  q('respaldo', '¿Conserva facturas y soportes de forma ordenada por el plazo legal?', 'Do you keep invoices and supporting documents in order for the legal period?', 'Organice y conserve sus soportes contables.', 'Organize and keep your accounting records.', 'contabilidad'),
+  q('respaldo', '¿Conserva facturas y soportes de forma ordenada por el plazo legal?', 'Do you keep invoices and supporting documents in order for the legal period?', 'Organice y conserve sus soportes contables.', 'Organize and keep your accounting records.', 'fiscal'),
 ];
 
 // ---------- compliance calendar ----------
@@ -386,9 +386,9 @@ const c = (whenEs, whenEn, es, en, who, service) => ({ when: b(whenEs, whenEn), 
 const calendar = [
   { title: b('Cada mes', 'Every month'), items: [
     c('Primeros días hábiles', 'First business days', 'Pago de las cotizaciones de seguridad social de sus empleados.', 'Payment of your employees’ social security contributions.', 'TSS', 'empleador'),
-    c('Día 10', '10th', 'Retenciones a asalariados (IR-3) y otras retenciones (IR-17).', 'Employee withholdings (IR-3) and other withholdings (IR-17).', 'DGII', 'contabilidad'),
-    c('Día 15', '15th', 'Reportes de compras y ventas (formatos 606 y 607) y anticipos del impuesto sobre la renta.', 'Purchase and sales reports (formats 606 and 607) and income tax advance payments.', 'DGII', 'contabilidad'),
-    c('Día 20', '20th', 'Declaración y pago del ITBIS (IT-1), aunque no haya tenido operaciones.', 'ITBIS return and payment (IT-1), even with no activity.', 'DGII', 'contabilidad'),
+    c('Día 10', '10th', 'Retenciones a asalariados (IR-3) y otras retenciones (IR-17).', 'Employee withholdings (IR-3) and other withholdings (IR-17).', 'DGII', 'fiscal'),
+    c('Día 15', '15th', 'Reportes de compras y ventas (formatos 606 y 607) y anticipos del impuesto sobre la renta.', 'Purchase and sales reports (formats 606 and 607) and income tax advance payments.', 'DGII', 'fiscal'),
+    c('Día 20', '20th', 'Declaración y pago del ITBIS (IT-1), aunque no haya tenido operaciones.', 'ITBIS return and payment (IT-1), even with no activity.', 'DGII', 'fiscal'),
   ] },
   { title: b('Cada año', 'Every year'), items: [
     c('Enero', 'January', 'Planilla de personal fijo ante el Ministerio de Trabajo.', 'Permanent staff roster filed with the Ministry of Labour.', 'MT', 'empleador'),
@@ -519,13 +519,13 @@ const ABROAD_TASKS = [
   { id: 'divorcio', name: b('Divorciarme', 'Get divorced'), services: ['divorcio'] },
   { id: 'casarme', name: b('Casarme con alguien que está en el país', 'Marry someone who is in the DR'), services: ['matrimonio-por-poder'] },
   { id: 'hijos', name: b('Dar la nacionalidad dominicana a mis hijos nacidos fuera', 'Get Dominican nationality for my children born abroad'), services: ['nacionalidad-descendencia'] },
-  { id: 'propiedad', name: b('Cuidar mi propiedad o cobrar el alquiler', 'Look after my property or collect the rent'), services: ['plan-propietario'] },
+  { id: 'propiedad', name: b('Cuidar mi propiedad o cobrar el alquiler', 'Look after my property or collect the rent'), services: ['admin-propiedad', 'poder'] },
   { id: 'pension', name: b('Cobrar la pensión alimenticia de mis hijos', 'Collect child support'), services: ['pension-exterior'] },
-  { id: 'documentos', name: b('Sacar o apostillar actas, títulos y documentos dominicanos', 'Get or apostille Dominican certificates and documents'), services: ['apostilla', 'plan-diaspora'] },
+  { id: 'documentos', name: b('Sacar o apostillar actas, títulos y documentos dominicanos', 'Get or apostille Dominican certificates and documents'), services: ['apostilla', 'copias-expedientes'] },
   { id: 'licencia', name: b('Renovar licencia o hacer gestiones del vehículo', 'Renew a licence or handle vehicle paperwork'), services: ['licencia-conducir'] },
   { id: 'cedula', name: b('Cédula o pasaporte dominicano', 'Dominican ID card or passport'), services: ['cedula-pasaporte'], inPerson: true },
   { id: 'testamento', name: b('Hacer o usar un testamento con bienes en el país', 'Make or use a will with property in the DR'), services: ['testamento-extranjero'] },
-  { id: 'otro', name: b('Otra cosa', 'Something else'), services: ['plan-diaspora', 'poder'] },
+  { id: 'otro', name: b('Otra cosa', 'Something else'), services: ['consulta-inicial', 'poder'] },
 ];
 // How a power signed before a notary abroad becomes valid here. The DR is party to the Hague Apostille Convention;
 // Germany, Austria, Belgium and the Netherlands objected to its accession, so between them it still takes

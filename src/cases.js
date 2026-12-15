@@ -55,7 +55,7 @@ function createCase(user, serviceId, description) {
   if (lawyer) run('UPDATE cases SET lawyer_id = ? WHERE id = ?', lawyer.id, id);
   addEvent(id, 'created');
   // A service with a published price needs no quote: the client can hire right away.
-  const svc = services.byId[serviceId];
+  const svc = services.allById[serviceId];
   if (svc && svc.price) {
     run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', status = 'quoted' WHERE id = ?`, svc.price.dop, id);
     addEvent(id, 'price');

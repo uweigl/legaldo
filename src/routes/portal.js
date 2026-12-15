@@ -62,7 +62,7 @@ r.get('/', (req, res) => {
 r.get('/casos/:id', ownCase, (req, res) => {
   cases.markRead(req.case, req.user);
   const c = req.case;
-  const service = services.byId[c.service_id];
+  const service = services.allById[c.service_id];
   const checklist = checklistFor(c);
   const leo = require('../leo-file'), leoFile = leo.prepare(c, service, checklist);
   leo.announce(c, leoFile);                       // the lawyer hears, once, when the client has brought everything
@@ -73,7 +73,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
 r.post('/casos/:id/datos', ownCase, (req, res) => {
   const key = String(req.body.key || '');
-  const out = require('../leo-file').saveAnswer(req.case, key, req.body.value, services.byId[req.case.service_id], req.body.force === '1');
+  const out = require('../leo-file').saveAnswer(req.case, key, req.body.value, services.allById[req.case.service_id], req.body.force === '1');
   if (out.retry && out.hint) {
     // Ask once more, with an example, keeping what they wrote; a second "save" files it as written.
     res.flash('error', out.hint.es, out.hint.en);
@@ -89,7 +89,7 @@ r.post('/casos/:id/datos', ownCase, (req, res) => {
 
 // "No lo tengo": the client cannot provide one of the listed documents. Leo notes why and stops asking.
 r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
-  if (require('../leo-file').skipDocument(req.case, services.byId[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogada y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.');
+  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogada y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.');
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
@@ -100,7 +100,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
   else {
     // Leo answers at once what he can answer from the case and the firm's own written answers.
-    const c = req.case, service = services.byId[c.service_id];
+    const c = req.case, service = services.allById[c.service_id];
     const leo = require('../leo-file');
     const filed = leo.fileFromMessage(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
     let reply = require('../leo-reply').replyTo(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
@@ -115,7 +115,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
 });
 
 function checklistFor(c) {
-  const service = services.byId[c.service_id];
+  const service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
   return (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
 }
@@ -137,7 +137,7 @@ function nextStep(c, checklist) {
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
   if (!c.quote_amount) {
-    const pct = (services.byId[c.service_id] || {}).pct;
+    const pct = (services.allById[c.service_id] || {}).pct;
     const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `) : b('', '');
     return wait('🧮', b('Su abogada prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}En un día laborable le confirma aquí sobre qué suma se calcula. Mientras tanto puede subir sus documentos.`, `${fee.en}Within one business day she confirms here the sum it is calculated on. Meanwhile you can upload your documents.`));
   }
@@ -145,7 +145,7 @@ function nextStep(c, checklist) {
   const missing = checklist.filter((x) => !x.files.length).length;
   // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.
   if (c.payment_status === 'none' && c.status !== 'waiting_client') {
-    const lf = require('../leo-file').prepare(c, services.byId[c.service_id], checklist);
+    const lf = require('../leo-file').prepare(c, services.allById[c.service_id], checklist);
     const open = lf.info.facts.filter((f) => !f.done).length;
     if (lf.step && lf.step.kind === 'ask' && open) return act('📝', b(open === 1 ? 'Leo tiene 1 pregunta' : `Leo tiene ${open} preguntas`, open === 1 ? 'Leo has 1 question' : `Leo has ${open} questions`), b('Respóndalas con sus palabras; si no sabe algo, escriba «no sé».', 'Answer in your own words; if you do not know something, write “I don’t know”.'), `${base}#expediente`, b('Responder', 'Answer'));
   }
@@ -194,7 +194,7 @@ function handleUpload(req, res, label, hash = '#documentos') {
 }
 
 r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
-  const svc = services.byId[req.case.service_id];
+  const svc = services.allById[req.case.service_id];
   const slot = Number(req.body && req.body.slot);
   const label = svc && Number.isInteger(slot) && slot >= 0 && slot < svc.docs.length && String(req.body.slot).trim() !== '' ? `req:${slot}` : null;
   if (handleUpload(req, res, label) !== null) return;
@@ -225,11 +225,11 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
   const c = req.case;
   if (c.quote_amount && !c.quote_accepted_at) {
     // At the published price the client may choose to pay in US dollars.
-    const p = (services.byId[c.service_id] || {}).price;
+    const p = (services.allById[c.service_id] || {}).price;
     if (p && req.body.currency === 'USD' && c.quote_currency === 'DOP' && c.quote_amount === p.dop)
       run(`UPDATE cases SET quote_amount = ?, quote_currency = 'USD' WHERE id = ?`, p.usd, c.id);
     const fee = get('SELECT quote_amount, quote_currency FROM cases WHERE id = ?', c.id);
-    const split = pay.splits(services.byId[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
+    const split = pay.splits(services.allById[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
@@ -256,7 +256,7 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
 // Printable record of the engagement, once the quote has been accepted.
 r.get('/casos/:id/contratacion', ownCase, (req, res) => {
   if (!req.case.quote_accepted_at) return res.redirect(`/portal/casos/${req.case.id}`);
-  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.byId[req.case.service_id], back: `/portal/casos/${req.case.id}` });
+  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.allById[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
 // ---------- electronic signature ----------

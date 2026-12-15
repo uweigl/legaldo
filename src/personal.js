@@ -35,7 +35,7 @@ const PROFILES = {
     name: b('Tengo o quiero un negocio', 'I have or want a business'),
     lead: b('Su empresa constituida y al día, con un abogado disponible por mensaje.', 'Your company formed and compliant, with a lawyer one message away.'),
     leo: b('Para su negocio, le muestro primero cómo constituirlo, registrar su marca y mantenerlo al día.', 'For your business, I am showing first how to form it, register your trademark and keep it compliant.'),
-    services: ['srl', 'marca', 'cumplimiento', 'laboral', 'ncf', 'plan-negocio'],
+    services: ['srl', 'marca', 'cumplimiento', 'laboral', 'ncf', 'contrato'],
     currency: 'dop',
   },
 };
@@ -48,11 +48,11 @@ const NEXT = {
   'persona-fisica': ['ncf', 'nombre-comercial', 'contrato'],
   'nombre-comercial': ['marca', 'srl'],
   'busqueda-marca': ['marca'],
-  marca: ['vigilancia-marca', 'terminos-web'],
+  marca: ['marca-gestion', 'terminos-web'],
   titulo: ['compraventa', 'deslinde'],
   compraventa: ['alquiler', 'admin-propiedad', 'testamento'],
   alquiler: ['alquiler-gestion', 'desalojo'],
-  poder: ['admin-propiedad', 'testamento', 'correspondencia'],
+  poder: ['admin-propiedad', 'testamento', 'revocacion-poder'],
   sucesion: ['titulo', 'plan-patrimonial', 'poder'],
   testamento: ['plan-patrimonial', 'poder', 'voluntad-anticipada'],
   divorcio: ['hijos', 'actas-civil', 'testamento'],
@@ -74,7 +74,7 @@ const WORDS = {
   reclamos: 'demanda demandar reclamar reclamo queja seguro aseguradora accidente choque deuda banco embargo alguacil tribunal juicio denuncia querella vecino lawsuit sue claim complaint insurance accident debt court',
   inversion: 'invertir inversion inversionista extranjero turismo hotel proyecto airbnb banco cuenta comprar empresa invest investor tourism hotel bank account',
   exterior: 'apostilla apostillar legalizar legalizacion traduccion traducir documento certificado antecedentes papeles exterior apostille legalize translation certificate police record',
-  planes: 'mensual suscripcion plan abogado fijo retainer subscription monthly',
+  planes: 'consulta videollamada segunda opinion urgente acompanamiento firma reunion chequeo consultation second opinion urgent signing',
 };
 // Phrases a client might type for a service; they widen the quick search only.
 let PHRASES = {};

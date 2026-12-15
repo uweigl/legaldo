@@ -8,7 +8,11 @@
 const b = (es, en) => ({ es, en });
 const RECOVERED = b('de lo que se recupere', 'of the amount recovered');
 const DEAL = b('del valor de la operación (mínimo RD$60,000)', 'of the value of the transaction (minimum RD$60,000)');
-const MONTH = b('al mes', 'per month');
+const MONTH = Object.assign(b('al mes', 'per month'), { every: true });   // recurring: not paid in halves
+// Units for one-off fees that grow with the matter: the client sees what the published fee covers.
+const DOC = b('por documento', 'per document');
+const PERSON = b('por persona', 'per person');
+const STAGE = Object.assign(b('por instancia', 'per stage'), { stage: true });   // first instance, appeal...
 const WORKSHOP = b('por taller', 'per workshop');
 // The purchase of a property: the lawyer's fee in the country is usually a share of the price. Here 1.5% with a floor,
 // so a small purchase still pays for the title check, the contracts and the transfer.
@@ -18,17 +22,17 @@ const PURCHASE = b('del precio de compra (mínimo RD$60,000)', 'of the purchase 
 const BY_ID = {
   'compraventa': { pct: 1.5, of: PURCHASE, min: 60000 },
   // Residency and nationality: market legal fees are in the low-to-mid thousands of US dollars (docs/price-review.md).
-  'residencia-inversion': { dop: 175000 },
-  'residencia-temporal': { dop: 150000 },
-  'permiso-trabajo': { dop: 150000 },
-  'trabajo-remoto-extranjeros': { dop: 150000 },
-  'residencia-religiosos-voluntarios': { dop: 150000 },
-  'nacionalidad': { dop: 175000 },
-  'reunificacion': { dop: 120000 },
-  'cambio-categoria-migratoria': { dop: 95000 },
-  'residencia-renovacion': { dop: 75000 },
-  'permiso-reentrada': { dop: 75000 },
-  'venezolanos-normalizacion': { dop: 75000 },
+  'residencia-inversion': { dop: 175000, per: PERSON },
+  'residencia-temporal': { dop: 150000, per: PERSON },
+  'permiso-trabajo': { dop: 150000, per: PERSON },
+  'trabajo-remoto-extranjeros': { dop: 150000, per: PERSON },
+  'residencia-religiosos-voluntarios': { dop: 150000, per: PERSON },
+  'nacionalidad': { dop: 175000, per: PERSON },
+  'reunificacion': { dop: 120000, per: PERSON },
+  'cambio-categoria-migratoria': { dop: 95000, per: PERSON },
+  'residencia-renovacion': { dop: 75000, per: PERSON },
+  'permiso-reentrada': { dop: 75000, per: PERSON },
+  'venezolanos-normalizacion': { dop: 75000, per: PERSON },
   // Plans and one-off services that the area's monthly default priced wrongly.
   'abogado-externo': { dop: 60000, per: MONTH },
   'plan-cumplimiento': { dop: 45000, per: MONTH },
@@ -78,6 +82,26 @@ const BY_ID = {
   'constancia-anotada-compra': { dop: 60000 },
   'duplicado-titulo': { dop: 25000 },
   'acta-cedula-suspendida': { dop: 35000 },
+  'traduccion': { dop: 8500, per: b('por documento de hasta 3 páginas', 'per document of up to 3 pages') },
+  'privacidad-trabajo': { dop: 25000 },
+  'divorcio-contencioso': { dop: 150000, per: STAGE },
+  'divorcio-conyuge-ausente': { dop: 150000 },
+  'divorcio-extranjeros': { dop: 75000 },
+  'holding-familiar': { dop: 60000 },
+  'cooperativa': { dop: 60000 },
+  'sociedad-profesional': { dop: 50000 },
+  'sociedad-exterior': { dop: 60000 },
+  'redomiciliacion': { dop: 95000 },
+  'ong-extranjera': { dop: 75000 },
+  'asociaciones-gremios': { dop: 60000 },
+  'empresa-exterior-digital': { dop: 60000 },
+  'formalizacion-negocio': { dop: 50000 },
+  'sucesion': { dop: 75000 },
+  'sucesion-antigua': { dop: 120000 },
+  'inmueble-fallecido': { dop: 75000 },
+  'albacea': { dop: 75000 },
+  'herencia-empresa': { dop: 75000 },
+  'plan-acciones-empleados': { dop: 75000 },   // a one-off project, not a monthly plan
   'habeas-data': { dop: 85000 },
   'visas-otros-paises': { dop: 45000 },
   'marca-internacional': { dop: 95000 },
@@ -98,7 +122,7 @@ const BY_ID = {
 // First match wins. Tested against the id and the Spanish name, lower case, without accents.
 const TIERS = [
   // --- Certificates, legalisations, copies ---
-  [/certific|apostilla|legaliz|\bcopias?\b|traduccion|constancia|duplicado|fe de vida|antecedentes/, { dop: 8500 }],
+  [/certific|apostilla|legaliz|\bcopias?\b|traduccion|constancia|duplicado|fe de vida|antecedentes/, { dop: 8500, per: DOC }],
   // --- Percentage of what is recovered: money claims and collections ---
   [/\bcobros?\b|cobranza|recuperar (su|lo|el) (dinero|pagado)|recuperacion de dinero|indemniz|accidente|\bdanos\b|prestaciones laborales|reclamacion (a|al|de danos|contra)|responsabilidad medica|mala practica|negligencia|devolucion del deposito|reembolso|salarios? atrasad|\bestafas?\b|sentencia contra el estado/, { pct: 30, of: RECOVERED }],
   // --- Percentage of the deal: purchases, sales, mergers ---
@@ -108,13 +132,13 @@ const TIERS = [
   // --- Highest courts, arbitration, cross-border ---
   [/casacion|constitucional|arbitraje|extradicion|interamerican|derechos humanos|internacional|varios paises|otros paises|dos paises/, { dop: 175000 }],
   // --- Criminal ---
-  [/\bpenal(es)?\b|querella|coercion|imputad|arrest|detenid|\bpres[oa]s?\b|habeas|\bdelitos?\b|extincion de dominio|agresion|violencia|condenad|conflicto con la ley/, { dop: 200000 }],
+  [/\bpenal(es)?\b|querella|coercion|imputad|arrest|detenid|\bpres[oa]s?\b|habeas|\bdelitos?\b|extincion de dominio|agresion|violencia|condenad|conflicto con la ley/, { dop: 200000, per: STAGE }],
   // --- Company and regulatory projects ---
   [/reestructuracion|quiebra|insolvencia|liquidacion judicial|due diligence|debida diligencia|cumplimiento|programa de|gobierno corporativo|concesion|licitacion|zona franca|confotur|incentivo|energia|mineria|telecom|bancari|fintech|mercado de valores|fideicomiso|inversion extranjera|lavado/, { dop: 95000 }],
   // --- Litigation and contested matters (per instance) ---
-  [/\bdemanda|litigio|\blitis\b|juicio|tribunal|recurso|apelacion|amparo|contencioso|impugnacion|desalojo|embargo|ejecucion de|\bdefensa\b|oposicion|nulidad|conflicto|disputa|particion|reivindic|saneamiento|deslinde|expropiacion/, { dop: 85000 }],
+  [/\bdemanda|litigio|\blitis\b|juicio|tribunal|recurso|apelacion|amparo|contencioso|impugnacion|desalojo|embargo|ejecucion de|\bdefensa\b|oposicion|nulidad|conflicto|disputa|particion|reivindic|saneamiento|deslinde|expropiacion/, { dop: 85000, per: STAGE }],
   // --- Immigration and nationality ---
-  [/residencia|\bvisas?\b|naturalizacion|nacionalidad|ciudadania|permiso de trabajo|migra|deportacion/, { dop: 75000 }],
+  [/residencia|\bvisas?\b|naturalizacion|nacionalidad|ciudadania|permiso de trabajo|migra|deportacion/, { dop: 75000, per: PERSON }],
   // --- Registrations, permits, licences, filings, family and estate procedures ---
   [/registro|licencia|permiso|autorizacion|habilitacion|inscripcion|constitucion de|incorporacion|transformacion|aumento de capital|disolucion|\bmarca|patente|derecho de autor|nombre comercial|adopcion|divorcio|sucesion|herencia|herederos|titulo|transferencia|hipoteca|condominio|tutela|interdiccion|filiacion|paternidad|guarda|custodia|pension alimenticia|manutencion|cambio de nombre|rectificacion/, { dop: 45000 }],
   // --- Contracts and formal documents ---
@@ -126,7 +150,7 @@ const TIERS = [
 // When no tier matches, the area decides.
 const BY_AREA = {
   formar: { dop: 35000 }, operar: { dop: 45000 }, pi: { dop: 30000 }, contratos: { dop: 18000 },
-  inmobiliario: { dop: 40000 }, familia: { dop: 40000 }, patrimonio: { dop: 45000 }, migracion: { dop: 75000 },
+  inmobiliario: { dop: 40000 }, familia: { dop: 40000 }, patrimonio: { dop: 45000 }, migracion: { dop: 75000, per: PERSON },
   trabajo: { dop: 35000 }, reclamos: { dop: 85000 }, inversion: { dop: 95000 }, exterior: { dop: 20000 },
   planes: { dop: 15000, per: MONTH },
 };

@@ -80,7 +80,7 @@ function nextAction(c, checklist) {
 
 // Leo's brief: everything he gathered on one printable page, flags first.
 r.get('/casos/:id/informe-leo', anyCase, (req, res) => {
-  const c = req.case, service = services.byId[c.service_id];
+  const c = req.case, service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
   const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
   res.render('admin/leo-brief', { title: res.locals.tr('Informe de Leo', 'Leo’s brief') + ' · ' + c.ref, c, service, leoFile: require('../leo-file').prepare(c, service, checklist) });
@@ -89,7 +89,7 @@ r.get('/casos/:id/informe-leo', anyCase, (req, res) => {
 r.get('/casos/:id', anyCase, (req, res) => {
   cases.markRead(req.case, req.user);
   const c = req.case;
-  const service = services.byId[c.service_id];
+  const service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
   const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', c.user_id);
@@ -101,7 +101,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
 
 r.get('/casos/:id/contratacion', anyCase, (req, res) => {
   if (!req.case.quote_accepted_at) return res.redirect(back(req));
-  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.byId[req.case.service_id], back: back(req) });
+  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.allById[req.case.service_id], back: back(req) });
 });
 
 r.post('/casos/:id/estado', anyCase, (req, res) => {
@@ -126,7 +126,7 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
 
 // The lawyer asks Leo to remind the client of what is still missing. The email names no details.
 r.post('/casos/:id/recordar', anyCase, (req, res) => {
-  const c = req.case, service = services.byId[c.service_id], leo = require('../leo-file');
+  const c = req.case, service = services.allById[c.service_id], leo = require('../leo-file');
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
   const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
   const out = leo.remind(c, leo.prepare(c, service, checklist));
@@ -140,7 +140,7 @@ r.post('/casos/:id/recordar', anyCase, (req, res) => {
 // and the request is what the client's next-step card quotes.
 r.post('/casos/:id/pedir', anyCase, (req, res) => {
   const c = req.case;
-  const service = services.byId[c.service_id];
+  const service = services.allById[c.service_id];
   const picked = [].concat(req.body.items || []).map(Number).filter((i) => service && service.docs[i]);
   const lang = c.client_lang === 'en' ? 'en' : 'es';
   const what = String(req.body.what || '').trim().slice(0, 1500);

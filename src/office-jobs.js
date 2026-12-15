@@ -55,7 +55,7 @@ function tick(at = new Date()) {
   if (localHour >= 9 && localHour < 19) {
     const services = require('../config/services'), cases = require('./cases'), leo = require('./leo-file');
     for (const row of all(`SELECT id FROM cases WHERE status NOT IN ('closed','completed')`)) {
-      const c = cases.loadCase(row.id), service = services.byId[c.service_id];
+      const c = cases.loadCase(row.id), service = services.allById[c.service_id];
       const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
       const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
       if (leo.autoRemind(c, leo.prepare(c, service, checklist), at.getTime()) === 'sent') sent.nudges = (sent.nudges || 0) + 1;

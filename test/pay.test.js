@@ -7,7 +7,8 @@ test('fees split in two halves only when fixed and at or above the minimum', () 
   assert.equal(pay.splits({}, pay.MIN.DOP, 'DOP'), true);
   assert.equal(pay.splits({}, pay.MIN.DOP - 1, 'DOP'), false);
   assert.equal(pay.splits({}, 100, 'USD'), false);
-  assert.equal(pay.splits({ per: { es: 'al mes', en: 'a month' } }, 35000, 'DOP'), false);   // plans
+  assert.equal(pay.splits({ per: { es: 'al mes', en: 'a month', every: true } }, 35000, 'DOP'), false);   // plans
+  assert.equal(pay.splits({ per: { es: 'por persona', en: 'per person' } }, 150000, 'DOP'), true);   // a one-off fee per person still splits
   assert.equal(pay.splits({ pct: { es: '20%', en: '20%' } }, 35000, 'DOP'), false);           // percentage fees
   assert.equal(pay.splits({}, 0, 'DOP'), false);
 });

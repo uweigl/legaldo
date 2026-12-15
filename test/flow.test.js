@@ -592,3 +592,12 @@ test('a message that answers the question Leo is waiting on goes into the case f
   const r = JSON.parse(get('SELECT leo_reply FROM messages WHERE case_id = ? ORDER BY id DESC LIMIT 1', caseId).leo_reply);
   assert.match(r.es, /Lo anoté en su expediente \(Fecha:/);
 });
+
+test('no subscriptions: monthly and yearly services are not offered, and their old pages redirect', async () => {
+  const services = require('../config/services');
+  assert.ok(services.list.every((s) => !(s.per && s.per.every)));
+  assert.ok(services.allById['plan-negocio'] && !services.byId['plan-negocio']);
+  const res = await browser().get('/servicios/plan-negocio');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), '/servicios');
+});
