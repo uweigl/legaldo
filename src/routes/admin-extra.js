@@ -55,7 +55,7 @@ function stepOf(c) {
 
 function newsOf(c, step) {
   if (!c.unread_admin || step === 'pay' || step === 'reply') return null;
-  if (c.last_event === 'created') return step === 'price' ? null : 'created';
+  if (c.last_event === 'created' || c.last_event === 'price') return step === 'price' ? null : 'created';
   if (c.last_event === 'accepted') return 'accepted';
   if (c.last_event === 'signed') return 'signed';
   if (c.last_client_doc && c.last_client_doc >= (c.last_event_at || '')) return 'upload';

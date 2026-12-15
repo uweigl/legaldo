@@ -3,6 +3,12 @@
   <h1><%= tr('Ingresar a su portal', 'Sign in to your portal') %></h1>
   <%- include('partials/guide', { pose: 'hola', say: tr('¡Qué bueno verle de nuevo! Entre con su correo y su contraseña.', 'Good to see you again! Sign in with your email and password.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['guia', tr('Un momento…', 'One moment…')]} }) %>
   <%- include('partials/errors') %>
+  <% if (locals.next && next.startsWith('/empezar')) { %>
+  <div class="ux1-note"><p><%= tr('Al ingresar volverá a su caso en preparación. Lo que escribió se conserva en este dispositivo.', 'After signing in you will return to the case you were preparing. What you wrote is kept on this device.') %></p></div>
+  <% } %>
+  <% if (errors && errors.length) { %>
+  <div class="ux1-note"><p><%= tr('¿No recuerda su contraseña?', 'Cannot remember your password?') %> <a href="/recuperar"><strong><%= tr('Cree una nueva con un enlace a su correo', 'Create a new one with a link sent to your email') %></strong></a>.</p></div>
+  <% } %>
   <form method="post" action="/ingresar" class="form">
     <%- csrfField %>
     <input type="hidden" name="next" value="<%= next %>">
@@ -16,7 +22,7 @@
     </div>
     <div><button class="btn btn-large" type="submit"><%= tr('Ingresar', 'Sign in') %></button></div>
   </form>
-  <p><%= tr('¿Primera vez aquí?', 'First time here?') %> <a href="/registro<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Cree su cuenta', 'Create your account') %></a> <%= tr('o', 'or') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case') %></a>.</p>
+  <p><%= tr('¿Primera vez aquí?', 'First time here?') %> <a href="/registro<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Cree su cuenta', 'Create your account') %></a> <%= tr('o', 'or') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case') %></a> <%= tr('(la cuenta se crea en el mismo paso)', '(the account is created in the same step)') %>.</p>
   <p><a href="/recuperar"><%= tr('¿Olvidó su contraseña?', 'Forgot your password?') %></a></p>
 </section>
 <%- include('partials/bottom') %>

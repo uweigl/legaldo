@@ -67,7 +67,7 @@
       pk.dataset.mode = m;
       tiles.hidden = m !== 'browse';
       results.hidden = m !== 'search';
-      if (quick) quick.hidden = m === 'search';
+      if (quick) quick.hidden = m !== 'browse';
       groups.forEach(function (g) {
         var on = m === 'area' && g.dataset.area === area;
         g.classList.toggle('is-open', on);
@@ -194,7 +194,7 @@
       if (b.matches('.pk-tile')) {
         setMode('area', b.dataset.area);
         var g = groups.filter(function (x) { return x.dataset.area === b.dataset.area; })[0], h = g && g.querySelector('h3');
-        if (h) { say(T.tIn.replace('{n}', g.querySelectorAll('.pk-card').length).replace('{a}', h.textContent.trim())); h.focus({ preventScroll: true }); goTo(pk); }
+        if (h) { say(T.tIn.replace('{n}', g.querySelectorAll('.pk-card').length).replace('{a}', h.textContent.trim())); h.focus({ preventScroll: true }); goTo(g); }
       } else if (b.hasAttribute('data-pk-back')) {
         var was = openArea; input.value = ''; clear.hidden = true; setMode('browse');
         var tile = was && tiles.querySelector('.pk-tile[data-area="' + was + '"]');

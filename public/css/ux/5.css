@@ -126,9 +126,10 @@
 
 @media (max-width: 900px) {
   .ux5-row:not(.ux5-compact) a { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+  .ux5-row:not(.ux5-compact) .ux5-who { grid-column: 2 / -1; }
   .ux5-row:not(.ux5-compact) .ux5-next { grid-column: 1 / -1; }
-  .ux5-row:not(.ux5-compact) .ux5-meta { grid-column: 3; grid-row: 1; }
-  .ux5-row:not(.ux5-compact) .ux5-cta { grid-column: 1 / -1; justify-self: end; }
+  .ux5-row:not(.ux5-compact) .ux5-meta { grid-column: 1 / 3; grid-row: 3; justify-items: start; text-align: left; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
+  .ux5-row:not(.ux5-compact) .ux5-cta { grid-column: 3; grid-row: 3; justify-self: end; }
   .ux5-turns { grid-template-columns: 1fr; gap: 0.5rem; }
   .ux5-turncard { min-height: 60px; padding: 0.55rem 0.9rem; border-top-width: 1px; border-left: 6px solid var(--teal); }
   .ux5-turncard-me { border-left-color: var(--ux5-me); }

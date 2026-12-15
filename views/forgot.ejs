@@ -4,15 +4,23 @@
   <h1><%= tr('Recuperar contraseña', 'Recover password') %></h1>
   <% if (sent) { %>
     <p class="flash flash-ok" role="status"><%= tr('Si existe una cuenta con ese correo, le enviamos un enlace para crear una contraseña nueva. Vence en una hora.', 'If an account exists for that email, we sent a link to create a new password. It expires in one hour.') %></p>
-    <p><%= tr('¿No le llega? Revise la carpeta de spam o escríbanos por WhatsApp.', 'Not arriving? Check your spam folder or message us on WhatsApp.') %></p>
-    <p><a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in') %></a></p>
+    <p class="ux1-sent-to" data-ux1-sent hidden><%= tr('Correo indicado:', 'Email entered:') %> <strong></strong></p>
+    <h2><%= tr('Qué hacer ahora', 'What to do now') %></h2>
+    <ol class="ux1-steps">
+      <li><%= tr('Abra su correo y busque el mensaje de', 'Open your email and look for the message from') %> <%= firm.name %>. <%= tr('Puede tardar unos minutos.', 'It can take a few minutes.') %></li>
+      <li><%= tr('Toque el enlace y escriba una contraseña nueva (mínimo 10 caracteres).', 'Tap the link and type a new password (at least 10 characters).') %></li>
+      <li><%= tr('Ingrese con la contraseña nueva. Las sesiones abiertas en otros dispositivos se cierran.', 'Sign in with the new password. Sessions open on other devices are closed.') %></li>
+    </ol>
+    <p><%= tr('¿No le llega? Revise la carpeta de spam y que el correo sea el mismo con el que creó su cuenta.', 'Not arriving? Check your spam folder, and that the email is the one you created your account with.') %><% if (has.phone || has.email) { %> <%= tr('Si sigue sin llegar,', 'If it still does not arrive,') %> <a href="/contacto"><%= tr('escríbanos', 'contact us') %></a>.<% } %></p>
+    <p class="ux1-links"><a href="/recuperar"><%= tr('Probar con otro correo', 'Try another email') %></a> <a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in') %></a></p>
   <% } else { %>
     <p><%= tr('Escriba el correo de su cuenta y le enviaremos un enlace para crear una contraseña nueva.', 'Enter your account email and we will send you a link to create a new password.') %></p>
     <form method="post" action="/recuperar" class="form">
       <%- csrfField %>
       <div class="field">
         <label for="email"><%= tr('Correo electrónico', 'Email') %></label>
-        <input id="email" name="email" type="email" required autocomplete="email">
+        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" aria-describedby="forgot-hint">
+        <p class="hint" id="forgot-hint"><%= tr('El enlace vence en una hora y sirve una sola vez.', 'The link expires in one hour and works once.') %></p>
       </div>
       <div><button class="btn btn-large" type="submit"><%= tr('Enviar enlace', 'Send link') %></button></div>
     </form>

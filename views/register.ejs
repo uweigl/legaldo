@@ -3,6 +3,9 @@
   <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
   <p class="lead"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
   <%- include('partials/errors') %>
+  <% if (errors && errors.some((e) => e.exists)) { %>
+  <div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %><%= next ? '&next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar con ese correo', 'Sign in with that email') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password') %></a></p></div>
+  <% } %>
   <% if (locals.next && next.startsWith('/portal/consulta')) { %>
   <div class="panel book-intro">
     <h2>📅 <%= tr('Para agendar su consulta, cree su cuenta gratis', 'To book your consultation, create your free account') %></h2>
@@ -23,5 +26,6 @@
     <div><button class="btn btn-large" type="submit"><%= tr('Crear cuenta', 'Create account') %></button></div>
   </form>
   <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar', 'Sign in') %></a></p>
+  <% if (!(locals.next && next)) { %><p><%= tr('¿Ya sabe qué necesita?', 'Already know what you need?') %> <a href="/empezar"><%= tr('Empiece su caso', 'Start your case') %></a>: <%= tr('la cuenta se crea en el mismo paso.', 'the account is created in the same step.') %></p><% } %>
 </section>
 <%- include('partials/bottom') %>
