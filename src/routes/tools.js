@@ -122,6 +122,22 @@ r.get('/herramientas/cartas', (req, res) => {
   const tried = Boolean(type) && T.LETTERS[type].fields.some(([k]) => req.query[k] !== undefined);
   render(res, 'cartas', 'tools/letters', { letters: T.LETTERS, type, q: req.query, out: tried ? T.letterFor(type, req.query) : null });
 });
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date());
+r.get('/herramientas/vacaciones-preaviso', (req, res) => {
+  const q = req.query, tried = q.salario !== undefined;
+  const result = tried ? T.vacationNotice({ ...q, fin: q.fin || today() }) : null;
+  render(res, 'vacaciones-preaviso', 'tools/vacation', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, tried, result });
+});
+r.get('/herramientas/plazos-para-reclamar', (req, res) => {
+  const pick = T.DEADLINES.find((x) => x.id === req.query.caso) || null;
+  render(res, 'plazos-para-reclamar', 'tools/deadlines', { deadlines: T.DEADLINES, pick, q: req.query, result: pick && req.query.fecha ? T.deadlineFor(pick.id, req.query.fecha, today()) : null });
+});
+r.get('/herramientas/pension-alimentaria', (req, res) =>
+  render(res, 'pension-alimentaria', 'tools/support', { cases: T.SUPPORT_CASES, pick: T.SUPPORT_CASES.find((x) => x.id === req.query.caso) || null }));
+r.get('/herramientas/quien-hereda', (req, res) =>
+  render(res, 'quien-hereda', 'tools/heirs', { q: req.query, result: req.query.hijos !== undefined ? T.heirs(req.query) : null }));
+r.get('/herramientas/requisitos-tramites', (req, res) =>
+  render(res, 'requisitos-tramites', 'tools/procedures', { procedures: T.PROCEDURES, pick: T.PROCEDURES.find((x) => x.id === req.query.tramite) || null }));
 r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {

@@ -1,0 +1,23 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= pick ? L(pick.name) : L(tool.name) %></h1>
+  <% if (!pick) { %><p class="lead"><%= tr('Elija el trámite. Le damos lo que debe llevar, el costo y el enlace oficial.', 'Choose the procedure. We give you what to bring, the cost and the official link.') %></p><% } %>
+  <nav class="filters no-print" aria-label="<%= tr('Trámites', 'Procedures') %>"><% procedures.forEach((p) => { %><a href="/herramientas/requisitos-tramites?tramite=<%= p.id %>#resultado" <%- pick && pick.id === p.id ? 'aria-current="true"' : '' %>><%= L(p.name) %></a><% }) %></nav>
+  <% if (pick) { %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= L(pick.office) %></p>
+    <h2 class="t8-h"><%= tr('Costo', 'Cost') %></h2>
+    <p><%= L(pick.fee) %></p>
+    <h2 class="t8-h"><%= tr('Qué necesita', 'What you need') %></h2>
+    <ul class="t8-facts-list"><% pick.needs.forEach((n) => { %><li>✓ <%= L(n) %></li><% }) %></ul>
+    <p><a href="<%= pick.url %>" rel="noopener noreferrer" target="_blank"><%= tr('Página oficial', 'Official page') %> →</a></p>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= pick.id === 'apostilla' ? 'apostilla' : 'cedula-pasaporte' %>"><%= pick.id === 'apostilla' ? tr('Que lo apostillemos por usted', 'Have us apostille it for you') : tr('Me falta un acta o hay un error', 'A certificate is missing or wrong') %></a> <a class="btn btn-ghost" href="/herramientas/desde-el-exterior"><%= tr('Vivo fuera del país', 'I live abroad') %></a></p>
+    <%- include('_share') %>
+  </div>
+  <% } %>
+  <p class="hint"><%= tr('Datos tomados de las páginas oficiales de la DGP, la JCE y el MIREX. Los costos y requisitos pueden cambiar: confirme en el enlace oficial antes de ir.', 'Taken from the official DGP, JCE and MIREX pages. Fees and requirements can change: confirm at the official link before you go.') %></p>
+  <%- include('_questions') %>
+</section>
+<%- include('../partials/bottom') %>

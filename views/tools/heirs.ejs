@@ -1,0 +1,38 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= tr('Cinco preguntas sobre la persona que falleció y le decimos quiénes heredan según la ley.', 'Five questions about the person who died and we tell you who inherits by law.') %></p>
+  <% const yes = (k) => q[k] === 'si'; %>
+  <% if (result) { %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= tr('Quiénes heredan', 'Who inherits') %></p>
+    <h2><%= result.group === 'hijos' ? (result.n === 1 ? tr('Su hijo o hija hereda todo', 'Their child inherits everything') : tr(`Los ${result.n} hijos, en partes iguales`, `The ${result.n} children, in equal shares`)) : tr('Sin hijos: heredan los parientes más cercanos', 'No children: the closest relatives inherit') %></h2>
+    <ul class="t8-facts-list">
+      <% if (result.group === 'hijos') { %><li>👨‍👩‍👧 <%= result.n > 1 ? tr(`A cada hijo le toca ${result.perChild} de la herencia.`, `Each child gets ${result.perChild} of the estate.`) + ' ' : '' %><%= tr('Todos los hijos son iguales ante la ley, nacidos dentro o fuera del matrimonio (Constitución, art. 55.9). Si un hijo falleció antes, sus propios hijos ocupan su lugar.', 'All children are equal before the law, born inside or outside marriage (Constitution, art. 55.9). If a child died first, their own children take their place.') %></li>
+      <% } else { %><li>🌳 <%= tr('Sin hijos ni nietos, la ley llama primero a los ascendientes y después a los colaterales (hermanos, sobrinos…) (Código Civil, art. 731). Cómo se reparte entre ellos depende de quiénes vivan: su abogada lo calcula.', 'With no children or grandchildren, the law calls the ascendants first and then the collaterals (siblings, nephews…) (Civil Code, art. 731). How it is split between them depends on who is alive: your lawyer works it out.') %></li><% } %>
+      <% if (result.married) { %><li>💍 <%= tr('Estaba casado(a): primero se separa lo que le corresponde al cónyuge por el régimen del matrimonio. Además, desde la sentencia TC/0267/23 del Tribunal Constitucional, el derecho del cónyuge a heredar está en revisión. Su parte exacta se la calcula un abogado.', 'They were married: first, what belongs to the spouse under the marriage regime is set aside. Also, since Constitutional Court ruling TC/0267/23, the spouse’s right to inherit is under review. A lawyer works out their exact share.') %></li><% } %>
+      <% if (result.will && result.free) { %><li>📜 <%= tr(`Con testamento: con ${result.n === 1 ? 'un hijo' : result.n === 2 ? 'dos hijos' : 'tres o más hijos'}, el testamento solo puede disponer libremente de ${result.free} de los bienes; el resto les corresponde a los hijos por ley (Código Civil, art. 913).`, `With a will: with ${result.n === 1 ? 'one child' : result.n === 2 ? 'two children' : 'three or more children'}, the will can freely dispose of only ${result.free} of the estate; the rest belongs to the children by law (Civil Code, art. 913).`) %></li>
+      <% } else if (result.will) { %><li>📜 <%= tr('Con testamento: hay que leerlo para saber a quién deja los bienes.', 'With a will: it must be read to know who it leaves the property to.') %></li><% } %>
+      <li>🧾 <%= tr('Impuesto sucesoral: 3% sobre el patrimonio neto. La declaración ante la DGII se presenta dentro de los 90 días hábiles después del fallecimiento.', 'Inheritance tax: 3% of the net estate. The return is filed with the DGII within 90 business days after the death.') %></li>
+    </ul>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=sucesion"><%= tr('Que un abogado haga la sucesión', 'Have a lawyer handle the estate') %></a> <a class="btn btn-ghost" href="/servicios/impuesto-sucesoral"><%= tr('Declarar el impuesto', 'File the tax') %></a></p>
+    <%- include('_share') %>
+  </div>
+  <details class="c5-again no-print"><summary><%= tr('Cambiar las respuestas', 'Change the answers') %></summary>
+  <% } %>
+  <form method="get" action="/herramientas/quien-hereda#resultado" class="form no-print">
+    <div class="field"><label for="hijos"><%= tr('¿Cuántos hijos tenía? (vivos, o fallecidos con hijos)', 'How many children did they have? (alive, or deceased with children)') %></label><input id="hijos" name="hijos" type="number" min="0" max="30" required value="<%= q.hijos || '' %>"></div>
+    <% [['casado', tr('¿Estaba casado(a)?', 'Were they married?')], ['padres', tr('¿Vive alguno de sus padres?', 'Is either parent alive?')], ['hermanos', tr('¿Tenía hermanos?', 'Did they have siblings?')], ['testamento', tr('¿Dejó testamento?', 'Did they leave a will?')]].forEach(([k, l]) => { %>
+    <fieldset><legend><%= l %></legend><div class="radio-row">
+      <label class="check"><input type="radio" name="<%= k %>" value="si" required <%= yes(k) ? 'checked' : '' %>> <span><%= tr('Sí', 'Yes') %></span></label>
+      <label class="check"><input type="radio" name="<%= k %>" value="no" <%= q[k] === 'no' ? 'checked' : '' %>> <span>No</span></label></div></fieldset>
+    <% }) %>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ver quién hereda', 'See who inherits') %></button></div>
+  </form>
+  <% if (result) { %></details><% } %>
+  <p class="hint"><%= tr('Fuentes: Código Civil, artículos 731 y 913; Constitución, artículo 55.9; sentencia TC/0267/23; DGII, impuesto sobre sucesiones (Ley 2569). Orientación general, no asesoría legal.', 'Sources: Civil Code, articles 731 and 913; Constitution, article 55.9; ruling TC/0267/23; DGII, inheritance tax (Law 2569). General guidance, not legal advice.') %></p>
+  <%- include('_questions') %>
+</section>
+<%- include('../partials/bottom') %>

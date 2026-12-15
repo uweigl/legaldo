@@ -21,6 +21,11 @@ const catalog = [
   { id: 'revisar-alquiler', group: 'vivienda', name: b('¿Mi contrato de alquiler está completo?', 'Is my lease complete?'), text: b('Diez preguntas antes de firmar o renovar, para inquilinos y propietarios.', 'Ten questions before you sign or renew, for tenants and landlords.') },
   { id: 'revisar-contrato-trabajo', group: 'empleo', name: b('¿Mi contrato de trabajo está completo?', 'Is my employment contract complete?'), text: b('Ocho preguntas para el trabajador o el empleador antes de firmar.', 'Eight questions for the worker or employer before signing.') },
   { id: 'cartas', group: 'empleo', name: b('Cartas gratis: renuncia, cobro de alquiler y regalía', 'Free letters: resignation, rent demand and Christmas pay'), text: b('Llene unos datos y reciba la carta lista para imprimir y entregar.', 'Fill in a few details and get the letter ready to print and hand over.') },
+  { id: 'vacaciones-preaviso', checked: '2026-12-15', group: 'empleo', name: b('Calculadora de vacaciones y preaviso', 'Vacation and notice calculator'), text: b('Cuántos días de vacaciones le tocan y cuánto preaviso debe dar o recibir.', 'How many vacation days you get and how much notice you must give or receive.') },
+  { id: 'plazos-para-reclamar', checked: '2026-12-15', group: 'tramites', name: b('¿Hasta cuándo puedo reclamar?', 'How long do I have to claim?'), text: b('El plazo legal para reclamar un despido, unas horas extra o un daño, y la fecha límite.', 'The legal deadline to claim for a dismissal, overtime or damage, and the last day.') },
+  { id: 'pension-alimentaria', checked: '2026-12-15', group: 'familia', name: b('Pensión alimentaria: cómo pedirla o cobrarla', 'Child support: how to ask for it or collect it'), text: b('Qué cubre, cómo se fija el monto y qué hacer si no le pagan.', 'What it covers, how the amount is set and what to do if it is not paid.') },
+  { id: 'quien-hereda', checked: '2026-12-15', group: 'familia', name: b('¿Quién hereda?', 'Who inherits?'), text: b('Quiénes son los herederos según la ley, qué parte puede dejar un testamento y el impuesto.', 'Who the heirs are by law, what share a will can leave and the tax.') },
+  { id: 'requisitos-tramites', checked: '2026-12-15', group: 'tramites', name: b('Requisitos de pasaporte, cédula, actas y apostilla', 'Requirements for passport, ID card, certificates and apostille'), text: b('Qué llevar, cuánto cuesta y dónde se hace, con el enlace oficial.', 'What to bring, what it costs and where to go, with the official link.') },
   { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
 ];
 
@@ -30,6 +35,7 @@ const GROUPS = [
   { id: 'operar', title: b('Para un negocio en marcha', 'Running a business') },
   { id: 'empleo', title: b('Empleo: trabajadores y empleadores', 'Employment: workers and employers') },
   { id: 'familia', title: b('Familia y patrimonio', 'Family and estate') },
+  { id: 'tramites', title: b('Trámites y plazos', 'Procedures and deadlines') },
   { id: 'vivienda', title: b('Propiedades y trámites desde el exterior', 'Property and procedures from abroad') },
 ];
 
@@ -246,6 +252,81 @@ function letterFor(type, query) {
   const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return `${dd} de ${months[m - 1]} de ${y}`; };
   return { text: L0.body(v, d).join('\n\n') };
 }
+
+// ---------- vacation and notice (Código de Trabajo arts. 75-79, 177-180) ----------
+// Vacation: 14 working days a year from 1 to 5 years of service, 18 from 5 years; under a year, only after more
+// than 5 months, on the scale below. Notice (art. 76): 7, 14 or 28 days; owed by whichever side ends the
+// contract without cause (art. 75); whoever skips it pays its value (art. 79). Daily salary: monthly / 23.83.
+function vacationNotice({ salario, inicio, fin }) {
+  const s = require('./format').parseAmount(salario);
+  const a = isoDate(inicio), z = isoDate(fin) || new Date().toISOString().slice(0, 10);
+  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !a || z <= a) return null;
+  const A = new Date(`${a}T00:00:00Z`), Z = new Date(`${z}T00:00:00Z`);
+  let months = (Z.getUTCFullYear() - A.getUTCFullYear()) * 12 + Z.getUTCMonth() - A.getUTCMonth();
+  if (Z.getUTCDate() < A.getUTCDate()) months--;
+  const years = Math.floor(months / 12), daily = s / DAYS_PER_MONTH, r = (n) => Math.round(n * 100) / 100;
+  const scale = [0, 0, 0, 0, 0, 6, 7, 8, 9, 10, 11, 12];
+  const vacDays = years >= 5 ? 18 : years >= 1 ? 14 : scale[Math.min(months, 11)];
+  const noticeDays = months >= 12 ? 28 : months >= 6 ? 14 : months >= 3 ? 7 : 0;
+  return { months, years, rest: months % 12, daily: r(daily), vacDays, vacFull: years >= 1, vacValue: r(vacDays * daily), noticeDays, noticeValue: r(noticeDays * daily), z };
+}
+
+// ---------- deadlines to claim ----------
+// Labour: arts. 701-704 (counted from the day after the contract ends, or the event); civil: arts. 2262, 2271, 2272.
+const DEADLINES = [
+  { id: 'despido', months: 2, art: b('Código de Trabajo, art. 702', 'Labour Code, art. 702'), name: b('Me despidieron, renuncié por una falta del empleador o me desahuciaron', 'I was dismissed, quit because of the employer’s fault, or was let go without cause'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended'), service: 'prestaciones-reclamo' },
+  { id: 'horas-extra', months: 1, art: b('Código de Trabajo, art. 701', 'Labour Code, art. 701'), name: b('Me deben horas extra', 'I am owed overtime'), from: b('el día en que trabajó esas horas', 'the day those hours were worked'), service: 'prestaciones-reclamo' },
+  { id: 'laboral-otro', months: 3, art: b('Código de Trabajo, art. 703', 'Labour Code, art. 703'), name: b('Otro reclamo de mi trabajo (vacaciones, regalía, salarios)', 'Another work claim (vacation, Christmas pay, wages)'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended'), service: 'prestaciones-reclamo' },
+  { id: 'accidente', months: 6, art: b('Código Civil, art. 2271', 'Civil Code, art. 2271'), name: b('Un accidente o daño por descuido de otro (tránsito, caída, negligencia)', 'An accident or harm through someone’s carelessness (traffic, fall, negligence)'), from: b('el día en que ocurrió el daño', 'the day the harm happened'), service: 'accidente-transito' },
+  { id: 'dano-intencional', months: 12, art: b('Código Civil, art. 2272', 'Civil Code, art. 2272'), name: b('Un daño causado a propósito', 'Harm caused on purpose'), from: b('el día en que ocurrió el daño', 'the day the harm happened'), service: 'accidente-transito' },
+  { id: 'civil', months: 240, art: b('Código Civil, art. 2262', 'Civil Code, art. 2262'), name: b('Otra acción civil (regla general)', 'Another civil action (general rule)'), from: b('el día en que nació el derecho a reclamar', 'the day the right to claim arose'), service: 'demanda-civil' },
+];
+function deadlineFor(id, fecha, today) {
+  const d = DEADLINES.find((x) => x.id === id), start = isoDate(fecha);
+  if (!d || !start) return null;
+  const S = new Date(`${start}T00:00:00Z`);
+  if (/^(despido|laboral-otro)$/.test(id)) S.setUTCDate(S.getUTCDate() + 1);
+  const E = new Date(S); E.setUTCMonth(E.getUTCMonth() + d.months);
+  const end = E.toISOString().slice(0, 10);
+  const left = Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5);
+  return { d, start, end, left };
+}
+
+// ---------- child support (Ley 136-03) ----------
+const SUPPORT_CASES = [
+  { id: 'pedir', name: b('Quiero pedir la pensión por primera vez', 'I want to ask for support for the first time'), service: 'hijos' },
+  { id: 'no-paga', name: b('Ya hay pensión, pero no me pagan', 'Support is set, but it is not being paid'), service: 'hijos' },
+  { id: 'cambiar', name: b('Quiero que suba o baje el monto', 'I want the amount raised or lowered'), service: 'revision-pension' },
+  { id: 'exterior', name: b('El otro padre o madre vive en otro país', 'The other parent lives abroad'), service: 'pension-exterior' },
+  { id: 'demandado', name: b('Me demandaron o me citaron por pensión', 'I was sued or summoned over child support'), service: 'defensa-pension' },
+];
+
+// ---------- who inherits (Código Civil) ----------
+// Order (art. 731): descendants, then ascendants, then collaterals. All children equal (Constitution art. 55.9).
+// Free share for a will or gifts (art. 913): 1/2 with one child, 1/3 with two, 1/4 with three or more.
+// The surviving spouse's share is unsettled since TC/0267/23 struck down art. 767: never computed here.
+function heirs({ hijos, padres, hermanos, casado, testamento }) {
+  const n = Math.max(0, Math.min(30, parseInt(hijos, 10) || 0));
+  const group = n ? 'hijos' : padres === 'si' ? 'padres' : hermanos === 'si' ? 'hermanos' : 'otros';
+  const free = n ? (n === 1 ? '1/2' : n === 2 ? '1/3' : '1/4') : null;
+  return { n, group, perChild: n ? `1/${n}` : null, free, married: casado === 'si', will: testamento === 'si' };
+}
+
+// ---------- state procedures (official pages, checked 15 Dec 2026) ----------
+const PROCEDURES = [
+  { id: 'pasaporte', name: b('Renovar el pasaporte (adulto)', 'Renew a passport (adult)'), office: b('Dirección General de Pasaportes', 'Passport Office (DGP)'), url: 'https://pasaportes.gob.do/servicios/renovacion-de-pasaporte-para-adultos-por-vencimiento/',
+    fee: b('RD$6,700 (pasaporte electrónico, 10 años). Servicio urgente: RD$4,000 más.', 'RD$6,700 (electronic passport, 10 years). Urgent service: RD$4,000 extra.'),
+    needs: [b('Acta de nacimiento original con código QR, y copia', 'Original birth certificate with QR code, and a copy'), b('Cédula vigente original, y copia', 'Valid original ID card, and a copy'), b('El pasaporte vencido o con un año o menos de vigencia', 'The expired passport, or one with a year or less left'), b('La cita impresa', 'The printed appointment'), b('La foto: se toma en la oficina o se sube en línea', 'The photo: taken at the office or uploaded online')] },
+  { id: 'acta', name: b('Acta de nacimiento, matrimonio o defunción', 'Birth, marriage or death certificate'), office: b('Junta Central Electoral (JCE)', 'Central Electoral Board (JCE)'), url: 'https://jce.gob.do/Servicios-y-Requisitos-Registro-Civil',
+    fee: b('RD$600 por acta. Las boletas para la escuela y para la cédula no tienen costo.', 'RD$600 per certificate. Copies for school and for the ID card are free.'),
+    needs: [b('Desde el 1 de julio de 2025 hay un solo formato: ya no existen el «extracto» ni la «inextensa» (Resolución 9-2025 de la JCE).', 'Since 1 July 2025 there is a single format: the “extracto” and “inextensa” no longer exist (JCE Resolution 9-2025).'), b('Las actas anteriores con código QR siguen siendo válidas.', 'Older certificates with a QR code remain valid.')] },
+  { id: 'cedula', name: b('Renovar la cédula (cédula nueva)', 'Renew the ID card (new cédula)'), office: b('Junta Central Electoral (JCE)', 'Central Electoral Board (JCE)'), url: 'https://nuevacedula.jce.gob.do/conoce-tu-cedula/servicios-y-requisitos',
+    fee: b('Gratis.', 'Free.'),
+    needs: [b('Su cédula actual o vencida, o su número de cédula', 'Your current or expired ID card, or its number'), b('Documentos de soporte solo si cambia datos (estado civil, dirección)', 'Supporting documents only if you change details (marital status, address)'), b('En el país, el plazo vence el 31 de marzo de 2027, sin prórroga. En el exterior, hasta enero de 2028, con cita.', 'In the country, the deadline is 31 March 2027, with no extension. Abroad, until January 2028, by appointment.')] },
+  { id: 'apostilla', name: b('Apostillar un documento dominicano', 'Apostille a Dominican document'), office: b('Ministerio de Relaciones Exteriores (MIREX)', 'Ministry of Foreign Affairs (MIREX)'), url: 'https://servicios360.mirex.gob.do/apostillas-legalizaciones/',
+    fee: b('RD$620 por documento según la guía de usuario de MIREX; confirme la tarifa vigente en el enlace oficial.', 'RD$620 per document according to the MIREX user guide; confirm the current fee at the official link.'),
+    needs: [b('El documento original emitido en el país', 'The original document issued in the country'), b('Sentencias, actos notariales y certificados de antecedentes se legalizan antes en la Procuraduría General de la República', 'Judgments, notarial acts and police certificates are first legalized at the Attorney General’s Office (PGR)'), b('En línea tarda unas 24 horas laborables; en persona, de minutos a dos horas', 'Online it takes about 24 working hours; in person, minutes to two hours')] },
+];
 
 function runCheck(questions, answers) {
   const asked = questions.filter((x) => !x.onlyIf || answers[x.onlyIf] === 'si');
@@ -474,4 +555,4 @@ function questionPages() {
   ];
 }
 
-module.exports = { LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+module.exports = { vacationNotice, DEADLINES, deadlineFor, SUPPORT_CASES, heirs, PROCEDURES, LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

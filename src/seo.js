@@ -82,6 +82,26 @@ const DESCRIPTIONS = {
     'Modelos gratis de carta de renuncia, carta de cobro de alquiler y carta para reclamar el salario de Navidad en República Dominicana. Llene sus datos e imprima.',
     'Free Dominican letter models: resignation, rent demand and Christmas salary claim. Fill in your details and print.'
   ),
+  '/herramientas/vacaciones-preaviso': b(
+    'Calcule cuántos días de vacaciones le tocan y el preaviso que debe dar o recibir en República Dominicana, con su valor en pesos. Gratis.',
+    'Work out your vacation days and the notice you must give or receive in the Dominican Republic, with its value in pesos. Free.'
+  ),
+  '/herramientas/plazos-para-reclamar': b(
+    '¿Hasta cuándo puede reclamar un despido, horas extra o un accidente en República Dominicana? Vea el plazo legal y su fecha límite.',
+    'How long do you have to claim for a dismissal, overtime or an accident in the Dominican Republic? See the legal deadline and your last day.'
+  ),
+  '/herramientas/pension-alimentaria': b(
+    'Pensión alimentaria en República Dominicana: qué cubre, cómo se fija el monto, dónde se pide y qué hacer si no le pagan. Guía gratis paso a paso.',
+    'Child support in the Dominican Republic: what it covers, how the amount is set, where to file and what to do if it is not paid.'
+  ),
+  '/herramientas/quien-hereda': b(
+    '¿Quién hereda en República Dominicana? Orden de herederos, partes iguales entre hijos, cuánto puede dejar un testamento y el impuesto sucesoral.',
+    'Who inherits in the Dominican Republic? Order of heirs, equal shares among children, what a will can leave and the inheritance tax.'
+  ),
+  '/herramientas/requisitos-tramites': b(
+    'Requisitos y costos 2026 para renovar pasaporte y cédula, sacar actas de la JCE y apostillar documentos en República Dominicana, con enlace oficial.',
+    '2026 requirements and fees to renew a Dominican passport and ID card, get JCE certificates and apostille documents, with official links.'
+  ),
   '/herramientas/salario-de-navidad': b(
     'Calculadora de salario de Navidad (doble sueldo o regalía pascual) en República Dominicana: cuánto le toca, proporcional si no trabajó todo el año, y fecha límite de pago.',
     'Christmas salary (double pay) calculator for the Dominican Republic: how much you are owed, pro rata if you did not work the whole year, and the payment deadline.'
