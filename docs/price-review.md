@@ -113,7 +113,7 @@ excerpt; the page could not be opened from this environment).
 - **Checked, no change:**
   - Dollar prices use RD$59 per US$, while the Central Bank rate was RD$62.79 at the end of 2025 (elCaribe, 19 and 29 Dec 2025), so dollar clients pay about 6% more than peso clients, not less.
   - The 323 document templates are free with an account but unpublished until the lawyer publishes them. Many overlap with paid services (NDAs, contracts, letters); decide which to publish with that in mind.
-- **For the lawyer:** percentage fees on what is recovered (30%) have no floor, so a small claim earns little; Ley 302-64 says an agreed share may not fall below the law's minimum fee for the work.
+- **Minimum on shares of what is recovered:** 30% now carries a minimum of RD$35,000, and the lawyer cannot quote below it. The labour price guide shows RD$15,000–50,000 fixed on top of a 30–40% share, and Ley 302-64 says an agreed share may not fall below the law's minimum fee. Claims worth less than about RD$117,000 now pay more than 30%; a very small claim may not be worth bringing at this fee.
 
 ## Sources
 
