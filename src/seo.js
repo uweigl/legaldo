@@ -190,7 +190,7 @@ function applyLang(req, res, lang) {
   res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? L(MINE[e.kind]) : h.eventLabel(e));
   if (res.locals.currency === 'usd') {
     const n = (v) => new Intl.NumberFormat('en-US').format(v);
-    res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : tr('Por cotización', 'By quote'));
+    res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : tr('Le orientamos', 'We will guide you'));
   }
 }
 

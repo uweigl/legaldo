@@ -3236,3 +3236,10 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .cat-row > .btn.btn-quiet, a.btn.btn-quiet { color: #002d62; }
 .site-footer .foot-fold > summary h2 { margin-top: 0; }
 .site-footer .foot-fold > summary { margin: 0; }
+
+/* The offer to switch language is one quiet line, not a banner with a button */
+.lang-offer { font-size: 0.88rem; } .lang-offer .wrap { flex-wrap: nowrap; padding-block: 0.15rem; gap: 0.5rem; }
+.lang-offer a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.lang-offer .x { margin-left: auto; min-width: 44px; min-height: 44px; }
+/* A page that already shows the Founders' words does not repeat one in the footer */
+body:has(main .patria) .footer-quote { display: none; }

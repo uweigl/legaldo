@@ -127,3 +127,4 @@
   .c6-file-more > summary small { display: none; }
   [data-c6-pane] [id], [data-c6-pane][id] { scroll-margin-top: 9rem; }
 }
+.ux5-dash .col-side > h2 { font-size: 1.25rem; }

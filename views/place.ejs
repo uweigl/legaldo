@@ -46,7 +46,7 @@
   <h2><%= tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`) %></h2>
   <% const svcCard = (s) => { %>
       <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price || s.pct) %></span></a>
-  <% }; const SVC_FIRST = 3; %>
+  <% }; const SVC_FIRST = 4; %>
   <div class="tpl-grid c6-svc">
     <% placeServices.slice(0, SVC_FIRST).forEach(svcCard) %>
   </div>
