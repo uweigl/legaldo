@@ -42,7 +42,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h2><%= tr('Recursos gratuitos', 'Free resources') %></h2>
+      <details class="foot-fold" open><summary><h2><%= tr('Recursos gratuitos', 'Free resources') %></h2></summary>
       <ul>
         <li><a href="/guias"><%= tr('Guías legales', 'Legal guides') %></a></li>
         <li><a href="/herramientas"><%= tr('Herramientas y calculadoras', 'Tools & calculators') %></a></li>
@@ -50,10 +50,10 @@
         <li><a href="/preguntas"><%= tr('Preguntas frecuentes', 'Common questions') %></a></li>
         <li><a href="/glosario"><%= tr('Glosario legal', 'Legal glossary') %></a></li>
         <li><a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a></li>
-      </ul>
+      </ul></details>
     </div>
     <div class="foot-col">
-      <h2><%= tr('La firma', 'The firm') %></h2>
+      <details class="foot-fold" open><summary><h2><%= tr('La firma', 'The firm') %></h2></summary>
       <ul>
         <li><a href="/nosotros"><%= tr('Sobre la firma', 'About the firm') %></a></li>
         <li><a href="/abogados"><%= tr('Dónde atendemos', 'Where we serve') %></a></li>
@@ -61,10 +61,10 @@
         <li><a href="/contacto"><%= tr('Contacto', 'Contact') %></a></li>
         <li><a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a></li>
         <li><a href="/terminos"><%= tr('Términos de servicio', 'Terms of service') %></a></li>
-      </ul>
+      </ul></details>
     </div>
     <div class="foot-col">
-      <h2><%= tr('Su caso', 'Your case') %></h2>
+      <details class="foot-fold" open><summary><h2><%= tr('Su caso', 'Your case') %></h2></summary>
       <ul>
         <% if (isAdminUser) { %>
         <li><a href="/admin"><%= tr('Oficina Digital', 'Digital Office') %></a></li>
@@ -74,7 +74,7 @@
         <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi portal', 'My portal') : tr('Ingresar a mi portal', 'Sign in to my portal') %></a></li>
         <% } %>
         <li><a href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a></li>
-      </ul>
+      </ul></details>
     </div>
   </nav>
   <div class="wrap fineprint">

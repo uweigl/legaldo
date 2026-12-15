@@ -152,6 +152,8 @@
     var VOICE = { cheer: 'flutter', excited: 'flutter', miss: 'whimper', thinking: 'hmm', confused: 'hmm', relieved: 'sigh', grateful: 'coo', love: 'coo', determined: 'flap', shy: 'giggle' };
     // Moments that surprise him get a "take": he ducks, then pops up wide-eyed
     var TAKE = { 'thread:message': 1, 'tab:back': 1, 'visit:return': 1, 'visit:missed': 1, 'visit:remember': 1, 'self:wake': 1, 'case:milestone': 1 };
+    var HEART = { 'feel:grief': 1, 'feel:harm': 1, 'feel:shame': 1, 'feel:gratitude': 1, 'write:erasing': 1 };
+    var BREATHE = { 'feel:grief': 1, 'feel:harm': 1, 'feel:fear': 1 }, breathing;
     var FX = { cheer: ['spark', 8, 60], proud: ['spark', 5, 54], excited: ['spark', 4, 50], love: ['heart', 5, 44], grateful: ['heart', 3, 36], content: ['note', 2, 40] };
     var show = function (expr) {
       lastExpr = expr || '';
@@ -204,6 +206,9 @@
       if (expr) { stage.classList.add('is-feeling'); clearTimeout(feeling); feeling = setTimeout(function () { stage.classList.remove('is-feeling'); }, r.ms + (r.lead ? r.lead[1] : 0)); }
       if (r.lead) { show(r.lead[0]); lead = setTimeout(function () { lead = null; show(expr); if (r.sound) snd(r.sound); }, r.lead[1]); }
       else { if (expr) show(expr); if (r.sound) snd(r.sound); }
+      // Wing over his heart for the things that are hard to say; then he breathes slowly, so the person can too
+      if (HEART[r.key] && !calm) setTimeout(function () { pulse('do-heart', 3200); }, (r.lead ? r.lead[1] : 0) + 250);
+      if (BREATHE[r.key]) { stage.classList.add('is-breathing'); clearTimeout(breathing); breathing = setTimeout(function () { stage.classList.remove('is-breathing'); }, 18000); }
       if (r.line === 'remember' && r.data) r.line = 'remember_' + r.data.k;
       if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name, r.data), r.ms); }, r.lead ? r.lead[1] : 0);
       setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
@@ -310,7 +315,7 @@
     clearTimeout(readTimer);
     readTimer = setTimeout(function () {
       var r = mind.read(f.value, now());
-      if (r) { if (r.data && r.data.intensity) r.ms = Math.round(r.ms * (0.8 + 0.4 * r.data.intensity)); bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, r, { line: null, sound: null }) : r); }); return; }
+      if (r) { if (r.data && r.data.intensity) r.ms = Math.round(r.ms * (0.8 + 0.4 * r.data.intensity)); bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, r, { line: null, sound: null }) : r); }); attend(); return; }
       if (!longSaid && f.value.trim().split(/\s+/).length > 60) { longSaid = true; fire('write:long'); }
       else if (len > 30 && !mind.look(now()).reacting) bodies.forEach(function (b) { b.show('focused'); });
     }, 350);
@@ -321,6 +326,18 @@
     stuckTimer = setTimeout(function () { if (document.activeElement === f && f.value.length <= 15) fire('write:stuck'); }, 25000);
   });
   document.addEventListener('focusout', function (e) { if (isStory(e.target)) { clearTimeout(stuckTimer); bodies.forEach(function (b) { b.render(); }); } });
+  // While someone is telling him something he leans in. If they are hurting he makes himself a little
+  // smaller and looks up at them, the way one crouches beside a person who is upset.
+  var attend = function () {
+    var f = document.activeElement, on = !!f && f.matches && f.matches('textarea, input[type=text], input:not([type])') && !office;
+    bodies.forEach(function (b) {
+      b.leo.style.setProperty('--near', !on ? '1' : mind.gentle() ? '0.96' : '1.05');
+      b.leo.classList.toggle('is-attending', on);
+      b.leo.classList.toggle('is-gentle', mind.gentle());
+    });
+  };
+  document.addEventListener('focusin', attend); document.addEventListener('focusout', function () { setTimeout(attend, 60); });
+  setInterval(attend, 2500);
 
   // ---- Forms ----
   document.addEventListener('change', function (e) {
@@ -385,19 +402,20 @@
     // Heading for the tab bar or the address bar: a wave, and a word that their work is safe
     document.addEventListener('mouseout', function (e) {
       if (e.relatedTarget || e.clientY > 0) return;
-      fire(started() ? 'leave:unfinished' : 'leave:intent');
+      if (started()) fire('leave:unfinished');   // only to say their words are safe; he never asks anyone to stay
     });
-    // Away in another tab: the title calls them back, and he is glad when they return
-    var title = document.title, awayAt = 0;
+    // Away in another tab: he does not call after them; he is simply glad when they return
+    var awayAt = 0;
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { awayAt = now(); save(); if (!mind.gentle()) document.title = T('🦉 Leo le espera…', '🦉 Leo is waiting for you…'); }
-      else { document.title = title; if (awayAt && now() - awayAt > 20000) setTimeout(function () { fire('tab:back'); }, 500); }
+      if (document.hidden) { awayAt = now(); save(); }
+      else { if (awayAt && now() - awayAt > 20000) setTimeout(function () { fire('tab:back'); }, 500); }
     });
     // Quiet for a while: he encourages the next step
-    var lastAct = now(), act = function () { lastAct = now(); };
+    var lastAct = now(), act = function () { lastAct = now(); }, nudges = 0;
     ['input', 'pointerdown', 'keydown', 'scroll'].forEach(function (ev) { document.addEventListener(ev, act, { passive: true, capture: true }); });
     setInterval(function () {
-      if (document.hidden || now() - lastAct < 40000) return;
+      if (document.hidden || now() - lastAct < 90000 || nudges >= 1 || mind.gentle()) return;
+      nudges++;
       if (form) fire(almost() ? 'nudge:almost' : started() ? 'nudge:continue' : 'nudge:start');
       else if (document.querySelector('main a[href^="/empezar"]')) fire('nudge:start');
       lastAct = now() - 10000;
@@ -418,7 +436,9 @@
         var c = b.leo.classList, r = b.leo.getBoundingClientRect();
         if (c.contains('is-asleep') || c.contains('is-sleepy') || c.contains('is-drag') || c.contains('is-cover') || c.contains('is-happy') || !b.stage.classList.contains('is-live')) return;
         if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
-        var pool = IDLE.filter(function (k) { return recent.indexOf(k) < 0 && (k !== 'wink' || l.v > 0.2) && (k !== 'stretch' || l.a < 0.6); });
+        // No clowning while someone is writing to him, and none at all while they are hurting
+        var quiet = mind.gentle() || c.contains('is-attending');
+        var pool = (quiet ? ['tilt', 'sway'] : IDLE).filter(function (k) { return recent.indexOf(k) < 0 && (k !== 'wink' || l.v > 0.2) && (k !== 'stretch' || l.a < 0.6); });
         var k = pool[Math.floor(Math.random() * pool.length)]; if (!k) return;
         recent.push(k); if (recent.length > 3) recent.shift();
         if (k === 'peekbtn') {

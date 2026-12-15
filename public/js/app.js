@@ -2639,7 +2639,10 @@ try {
         return;
       }
       if (calm) return;
-      keys++; if (keys % 12 === 0) flash('is-nod', 500);
+      // He nods when a thought lands (the end of a sentence, or a pause), not to the rhythm of the keys
+      keys++; clearTimeout(timers.beat);
+      if (/[.!?…\n]/.test(e.data || '') || e.inputType === 'insertLineBreak') { if (keys > 8) flash('is-nod', 520); keys = 0; }
+      else timers.beat = setTimeout(function () { if (keys > 14) { flash('is-nod', 520); keys = 0; } }, 1300);
       var r = f.getBoundingClientRect(), frac = Math.min(1, (f.value || '').length / 40);
       look(r.left + r.width * (0.15 + 0.7 * frac), r.top + r.height / 2);
     });
@@ -2659,4 +2662,82 @@ try {
       }, { passive: true });
     }
   });
+})();
+
+/* ===== Calm: show only what is needed, when it is needed ===== */
+(function () {
+  'use strict';
+  var doc = document, phone = matchMedia('(max-width: 760px)').matches;
+
+  // The footer's link lists fold away on a phone (the tab bar already takes people where they go most)
+  if (matchMedia('(max-width: 640px)').matches) [].forEach.call(doc.querySelectorAll('details.foot-fold'), function (d) { d.open = false; });
+
+  // One Leo at a time: while he is on the page ready to talk, his floating button steps aside
+  var pill = doc.querySelector('[data-lia]');
+  if (pill && 'IntersectionObserver' in window) {
+    var seen = 0, away = function () { pill.classList.toggle('is-away', seen > 0 && !pill.open); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var was = !!e.target._seen; e.target._seen = e.isIntersecting; seen += (e.isIntersecting ? 1 : 0) - (was ? 1 : 0); }); away(); }, { threshold: 0.6 });
+    [].forEach.call(doc.querySelectorAll('[data-lia-guide]'), function (g) { if (g.querySelector('[data-leo-talk]')) io.observe(g); });
+    pill.addEventListener('toggle', away);
+  }
+
+  // A case on a phone: its sections become tabs, one on screen at a time, opening on the one that matters now
+  var jump = doc.querySelector('.case-jump');
+  if (jump && phone) {
+    var links = [].slice.call(jump.querySelectorAll('a[href^="#"]'));
+    var panels = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+    if (links.length > 1 && panels.every(Boolean)) {
+      jump.classList.add('is-tabs');
+      var show = function (i) {
+        panels.forEach(function (p, j) { p.classList.toggle('calm-off', j !== i); });
+        links.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      };
+      var find = function (hash) {
+        var t = hash && hash.length > 1 && doc.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!t) return -1;
+        for (var i = 0; i < panels.length; i++) if (panels[i] === t || panels[i].contains(t)) return i;
+        return -1;
+      };
+      var first = find(location.hash);
+      if (first < 0) { var lead = doc.querySelector('.leo-now a[href^="#"]'); first = lead ? find(lead.getAttribute('href')) : -1; }
+      show(first < 0 ? 0 : first);
+      if (find(location.hash) >= 0) setTimeout(function () { var t = doc.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }, 0);
+      doc.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+        var i = find(a.getAttribute('href')); if (i < 0) return;
+        show(i);
+        if (jump.contains(a)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+      });
+      addEventListener('hashchange', function () { var i = find(location.hash); if (i >= 0) show(i); });
+    }
+  }
+
+  // Starting a case: first the case, then (one tap later) the person's details. Nothing is hidden if there
+  // is anything there to see: an error, something already filled in, or no second part at all.
+  var form = doc.querySelector('form[data-calm-steps]');
+  if (form) {
+    var sets = form.querySelectorAll('fieldset');
+    var rest = sets.length > 1 ? [].filter.call(form.children, function (el) { return el !== sets[0] && el.tagName !== 'INPUT' && (sets[0].compareDocumentPosition(el) & 4); }) : [];
+    var filled = rest.some(function (el) { return [].some.call(el.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select'), function (f) { return f.value; }) || el.querySelector('input[type=checkbox]:checked'); });
+    if (rest.length && !filled && !doc.querySelector('.errors, .pk-existing, .field-error')) {
+      var bar = doc.createElement('div'); bar.className = 'calm-next';
+      var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-block'; btn.textContent = form.dataset.calmNext + ' →';
+      var note = doc.createElement('p'); note.className = 'hint'; note.textContent = form.dataset.calmThen;
+      bar.append(btn, note); sets[0].after(bar);
+      rest.forEach(function (el) { el.classList.add('calm-off'); });
+      var reveal = function (focus) {
+        if (!bar.parentNode) return;
+        bar.remove(); rest.forEach(function (el) { el.classList.remove('calm-off'); el.classList.add('calm-in'); });
+        if (focus) { var f = rest[0].querySelector('input, select, textarea'); if (f) f.focus({ preventScroll: true }); rest[0].scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      };
+      btn.addEventListener('click', function () {
+        // the case comes first: if no service is chosen yet, the form's own message says so
+        var need = sets[0].querySelector(':invalid');
+        if (need && need.reportValidity && !need.reportValidity()) return;
+        reveal(true);
+      });
+      form.addEventListener('invalid', function (e) { if (!sets[0].contains(e.target)) reveal(false); }, true);
+      form.addEventListener('submit', function () { reveal(false); }, true);
+    }
+  }
 })();

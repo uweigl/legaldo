@@ -13,7 +13,7 @@
   </div>
   <% } %>
 
-  <form method="post" action="/empezar" class="form" data-pk-form>
+  <form method="post" action="/empezar" class="form" data-pk-form data-calm-steps data-calm-next="<%= tr('Continuar', 'Continue') %>" data-calm-then="<%= tr('Sigue: sus datos y enviar.', 'Next: your details, then send.') %>">
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Su caso', '1. Your case') %></legend>

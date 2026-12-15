@@ -252,3 +252,26 @@ Leo collects and orders; he does not assess the case. Facts come from rules, not
 - **"No tengo este documento"**: the client can say so, with a note. Leo stops asking for it and the lawyer sees the note in the file (`POST /portal/casos/:id/no-tengo`).
 - **The lawyer hears once** when the client has delivered everything (email `file_ready`), and can press **"Que Leo se lo recuerde"** to send the client a reminder (`POST /admin/casos/:id/recordar`, at most once every 20 hours). Like every email, these name no case details.
 - On phones the home page lists the thirteen areas as one short list of names, and the footer is shorter.
+
+## Leo, sympathy
+
+What makes him feel like he cares (all in `public/js/leo.js`, `public/js/app.js` and the "Leo, sympathy" block of `style.css`):
+
+- **Eyes with depth.** The light on his eyes stays put while the eye turns beneath it; the upper lid follows his gaze; when he is moved his eyes fill and glisten.
+- **He leans in to listen** while someone writes to him, and nods when a sentence ends or the person pauses, not to the rhythm of the keys.
+- **Beside someone who is hurting he gets smaller**, raises his brows, puts a wing over his heart and breathes slowly inside a soft ring (four seconds in, six out).
+- **Restraint.** No comic business while someone is writing to him, and none at all once they have written about grief, harm or fear.
+- **He never asks anyone to stay.** The tab title no longer calls people back, he says nothing when the pointer leaves the page unless there is unsent writing (then only that it is saved), and he encourages the next step at most once per page, after 90 seconds, never when the person is hurting.
+
+## Calm
+
+Rules the pages follow, and where they live ("Calm" blocks at the end of `app.js` and `style.css`):
+
+- **One loud button per screen.** Buttons that repeat down a list use `.btn-quiet`.
+- **Services on a phone:** each area is one line until opened; search still looks through all of them. Prices are one tap away and on every area and service page.
+- **Starting a case:** the case first; the person's details, consent and the send button appear after "Continuar". Nothing is hidden when there is an error, something already filled in, or the visitor is signed in. Without JavaScript the whole form shows.
+- **A case on a phone:** price, documents, messages and history are tabs; the one that matters for the current step opens first. Links and `#anchors` into a hidden tab open it.
+- **Dashboard:** no offers of other services while the client has something to do; no empty "my documents" block.
+- **One Leo at a time:** his floating button steps aside while he is on the page with his reply button.
+- **Footer on a phone:** link lists fold.
+- **Motion:** decoration (button shine, badge shine, bobbing pictures) plays two or three times and rests; only "live" indicators and Leo keep moving.

@@ -170,7 +170,7 @@
   </div>
   <% } %>
 
-  <% if (myDocs.length || hasTemplates) { %>
+  <% if (myDocs.length) { %>
   <div class="pd-main pd-docs">
     <h2 id="documentos"><%= tr('Mis documentos', 'My documents') %></h2>
     <% if (!myDocs.length) { %>
@@ -188,7 +188,7 @@
   <% if (!sideFirst) side(); %>
   </div>
 </section>
-<% if (suggestions.length) { %>
+<% if (suggestions.length && !mine.length) { %>
 <section class="wrap section also pd-also">
   <h2>💡 <%= tr('También le puede servir', 'Also useful for you') %></h2>
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.') %></p>
