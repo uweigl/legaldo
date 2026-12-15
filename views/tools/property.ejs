@@ -4,7 +4,8 @@
   <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
   <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Sepa antes de firmar cuánto pagará de impuesto de transferencia y qué otros gastos tendrá al comprar en la República Dominicana.', 'Know before you sign how much transfer tax you will pay and what other costs come with buying in the Dominican Republic.') %></p>
-  <% const bad = (f) => errors.some((e) => e.field === f); const fee = services.byId['compraventa']; const pct = Math.round(rate * 100); %>
+  <% const bad = (f) => errors.some((e) => e.field === f); const fee = services.byId['compraventa']; const pct = Math.round(rate * 100);
+     const feeDop = !result ? 0 : fee.pct ? Math.max(fee.pct.min || 0, Math.round(result.price * fee.pct.n / 100)) : fee.price.dop; %>
 
   <% if (result) { %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
@@ -15,8 +16,8 @@
     <ul class="t8-lines">
       <li><span class="t8-line-name"><strong><%= tr('Precio de compra', 'Purchase price') %></strong><small><%= tr('Al vendedor.', 'To the seller.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price, 'DOP') %></span></li>
       <li><span class="t8-line-name"><strong><%= tr('Impuesto de transferencia', 'Transfer tax') %> (<%= pct %>%)</strong><small><%= tr('A la DGII. Lo paga el comprador.', 'To the DGII. Paid by the buyer.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.tax, 'DOP') %></span></li>
-      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LegalDO', 'LegalDO fee') %></strong><small><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(fee.price.dop, 'DOP') %></span></li>
-      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total sin las tasas de registro', 'Total before registration fees') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price + result.tax + fee.price.dop, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LegalDO', 'LegalDO fee') %></strong><small><%= fee.pct ? price(fee.pct) + '. ' : '' %><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(feeDop, 'DOP') %></span></li>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total sin las tasas de registro', 'Total before registration fees') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price + result.tax + feeDop, 'DOP') %></span></li>
     </ul>
     <ul class="t8-facts-list">
       <li>🏛️ <%= tr('Además hay tasas del Registro de Títulos y gastos de notario. Se los detallamos por escrito antes de pagar.', 'There are also Title Registry fees and notary costs. We itemize them in writing before you pay.') %></li>

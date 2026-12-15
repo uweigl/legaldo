@@ -103,7 +103,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, /LD-\d{4}-\d{4}/);
   assert.match(html, /Constitución de SRL/);
   // Published price: no quote to wait for
-  assert.match(html, /RD\$35,000/);
+  assert.match(html, /RD\$50,000/);
   assert.match(html, /Contratar no cobra nada/);
   assert.equal(get('SELECT status AS s FROM cases WHERE id = ?', caseId).s, 'quoted');
 
@@ -152,15 +152,15 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
 
   // Client sees the quote (never the internal notes), accepts, reports payment
   html = await (await ana.get(caseUrl)).text();
-  assert.match(html, /RD\$35,000/);
+  assert.match(html, /RD\$50,000/);
   assert.match(html, /Revisando sus documentos\./);
   assert.doesNotMatch(html, /NOTA-SECRETA-INTERNA/);
   assert.doesNotMatch(html, /Transfiera a esta cuenta|Datos para la transferencia/);
   await ana.post(`${caseUrl}/aceptar`);
   html = await (await ana.get(caseUrl)).text();
   assert.match(html, /Transfiera a esta cuenta|Datos para la transferencia/);
-  assert.match(html, /Para empezar · 50%/);   // RD$35,000 goes in two halves
-  assert.match(html, /RD\$17,500/);
+  assert.match(html, /Para empezar · 50%/);   // RD$50,000 goes in two halves
+  assert.match(html, /RD\$25,000/);
   assert.equal(get('SELECT pay_split AS s FROM cases WHERE id = ?', caseId).s, 1);
   await ana.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
   assert.equal(get('SELECT payment_status AS p FROM cases WHERE id = ?', caseId).p, 'reported');
@@ -333,7 +333,7 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302); // nothing accepted yet
   await c.post(`${caseUrl}/aceptar`, { currency: 'USD' });
   let html = await (await c.get(`${caseUrl}/contratacion`)).text();
-  assert.match(html, /US\$595/); // published price, paid in dollars
+  assert.match(html, /US\$845/); // published price, paid in dollars
   // The lawyer can still change the fee before payment; it needs fresh acceptance
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '20000', currency: 'USD' });
   assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302);
@@ -571,7 +571,7 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   const caseId = Number(caseUrl.split('/').pop());
   const last = () => get('SELECT body, leo_reply FROM messages WHERE case_id = ? ORDER BY id DESC LIMIT 1', caseId);
   await c.post(`${caseUrl}/mensajes`, { body: '¿Cómo le pago?' });
-  assert.match(JSON.parse(last().leo_reply).es, /RD\$35,000/);                  // the published price, and how to hire first
+  assert.match(JSON.parse(last().leo_reply).es, /RD\$50,000/);                  // the published price, and how to hire first
   await c.post(`${caseUrl}/mensajes`, { body: '¿Puedo demandar a mi socio?' });
   assert.match(JSON.parse(last().leo_reply).es, /pregunta para su abogada/);
   await c.post(`${caseUrl}/mensajes`, { body: 'Gracias!' });
@@ -579,7 +579,7 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   const html = await (await c.get(caseUrl)).text();
   assert.match(html, /🦉 Leo:/);
   const j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
-  assert.ok(j.messages.some((m) => m.leo && /RD\$35,000/.test(m.leo)));
+  assert.ok(j.messages.some((m) => m.leo && /RD\$50,000/.test(m.leo)));
 });
 
 test('a message that answers the question Leo is waiting on goes into the case file, and Leo says so', async () => {

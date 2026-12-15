@@ -1,0 +1,79 @@
+# Price review (December 2026)
+
+The firm's policy: compete on convenience and quality, not on the lowest price. When in doubt, the fee is set
+toward the upper part of what the market charges. Published fees never include government taxes and fees
+(DGII, ONAPI, Registro Mercantil, Registro de Títulos, Migración and others); every service page says so.
+
+All figures are proposals for the lawyer to confirm. The full list is in `docs/fee-schedule.md`
+(regenerate it with `node scripts/fee-schedule.js`). Fees live in `config/services.js` (a service's own
+price) and `config/fees.js` (fees by id, tiers by keyword, defaults by area).
+
+## What the market charges, and where we now stand
+
+Public sources on Dominican legal fees are thin: mostly price guides, law-firm blogs and expat forums, not an
+official tariff. Ley 302-64 on lawyers' fees has minimums by act, but its peso figures date from 1964/1988.
+
+| Service | Market (source) | Before | Now |
+|---|---|---|---|
+| Property purchase and transfer | Lawyer about 1–1.5% of the price, sometimes 1.5–2.5% with notary; US$2,000–3,000 on a US$200,000 property (Expat Focus, The LatinVestor, Dominican Today) | RD$45,000 flat | 1.5% of the price, minimum RD$60,000 |
+| Other purchases and sales of a business or property (1.5% tier) | as above | 1.5%, no minimum | 1.5%, minimum RD$60,000 |
+| Residency by investment, pension or income | Legal fees US$3,000–4,000 (relocation lawyer's blog); US$3,500–3,800 all-in including about US$800–1,100 government fees (expat.com forum quotes) | RD$45,000 | RD$175,000 (US$2,965) |
+| Temporary residency, work permit, remote-work and religious residency | as above | RD$45,000 | RD$150,000 |
+| Naturalization | no figure found; longer and harder than residency | RD$45,000 | RD$175,000 |
+| Family reunification | no figure found | RD$45,000 | RD$120,000 |
+| Renewal / permanent residency, re-entry permit, Venezuelan normalization | no figure found; less work than a first residency | RD$45,000 | RD$75,000 |
+| Other immigration matters (tier and area default) | no figure found | RD$45,000 | RD$75,000 |
+| SRL formation | Lawyer RD$25,000–65,000 (cuantomecuesta.com, 2026); RD$15,000–50,000 for bylaws and filings (other guides) | RD$35,000 | RD$50,000 |
+| SAS / SA, EIRL, foreign branch | no separate figure; scaled from the SRL | 55,000 / 30,000 / 70,000 | 75,000 / 40,000 / 95,000 |
+| Uncontested divorce | About RD$60,000 lawyer's fee (cuantomecuesta.com, 2026) | RD$35,000 | RD$75,000 |
+| Trademark registration | US$650 first class (Igerent); US$899 legal fee (Trademark Elite); EUR 800 (Trademarkhost) | RD$12,000 (US$205) | RD$45,000 (US$765) |
+| Monthly retainer for a business | RD$15,000–100,000 a month (cuantomecuesta.com, 2026) | RD$4,500 a month, unlimited 30-minute consultations | RD$15,000 a month |
+| Personal and family plan | no figure found; one consultation costs RD$2,500 | RD$1,800 a month | RD$4,500 a month |
+| Outsourced legal department | top of the retainer range above | RD$15,000 a month | RD$60,000 a month |
+| Contingency (share of what is recovered) | Ley 302-64 art. 3: agreed share up to 30%; price guides show 30–40% for labour | 25% | 30% |
+| Criminal defence | Serious matters RD$150,000–1,500,000+ (cuantomecuesta.com, 2026) | RD$150,000 | RD$200,000 |
+| Consultation (30 minutes) | First hour RD$1,500–5,000 (cuantomecuesta.com, 2026) | RD$2,500 | unchanged: already at the top of the range per hour |
+
+## Changes made on judgment (no public figure found)
+
+- **Documents and contracts priced below the firm's own contract fee:** contract drafting RD$8,000 → 15,000; NDA 5,000 → 8,000; employment contracts 6,500 → 10,000; website terms 12,000 → 25,000; promissory note and vehicle sale 6,000 → 10,000; demand letter 5,000 → 8,000; joint venture 15,000 → 35,000; company policies 18,000 → 35,000; settlement 9,000 → 15,000; sworn statement 3,500 → 5,000; employment letters and sale of goods 4,500 → 8,000.
+- **Real estate:** title search 15,000 → 25,000; lease 7,500 → 15,000; lease changes 5,000 → 10,000; property management contract 9,000 → 15,000; gift of property between relatives 35,000 → 60,000.
+- **Company upkeep:** annual compliance 15,000 → 25,000 a year; registered address 18,000 → 24,000 a year; bylaw changes 18,000 → 25,000; minutes 6,000 → 8,500; certified copies 4,500 → 6,000; dissolution 45,000 → 75,000; conversion 30,000 → 50,000; reinstating an inactive company 20,000 → 35,000; partners' agreement 25,000 → 40,000.
+- **IP:** trademark search 3,500 → 6,000; renewal, assignment or opposition 10,000 → 25,000; copyright registration and IP licences 9,000 → 15,000.
+- **Family and estates:** prenuptial agreement 20,000 → 35,000; civil records 9,000 → 12,000; cohabitation agreement 12,000 → 20,000; will 15,000 → 30,000; full estate plan 30,000 → 75,000; power of attorney 6,000 → 8,500; advance directive 8,000 → 12,000. The registrations-and-family-procedures tier (estates, adoption, custody and others) 35,000 → 45,000.
+- **Matters a keyword tier priced as a single document**, now priced as the project or dispute they are. Examples:
+  - turning a business into a franchise: 18,000 → 75,000
+  - startup investment round: 18,000 → 60,000
+  - creditor negotiation, anti-corruption programme, AEO customs status: 15,000 or less → 95,000
+  - DGII audit, collective bargaining, ending a distribution contract: 15,000 or less → 85,000
+  - surrogacy and assisted reproduction agreements: 15,000 → 75,000
+  - buying land held under a carta constancia: 8,500 → 60,000
+  - collective trademarks: 8,500 → 45,000
+
+  The full list is under "Matters whose name matched a document tier" in `config/fees.js`.
+- **Plans that were priced wrongly:** an accompaniment to a signing was charged monthly (now RD$15,000 once); the legal health check was monthly (now RD$45,000 once); team training was monthly (now RD$35,000 per workshop); the outsourced compliance officer was a one-off RD$95,000 for ongoing work (now RD$45,000 a month).
+- **Consultation by video call** was RD$12,000 while the same 30-minute consultation books at RD$2,500; it now uses the firm's consultation fee.
+
+## For the lawyer to decide
+
+- Every figure above, above all those changed on judgment.
+- 30% contingency is the legal maximum under Ley 302-64; some lawyers stay below it for labour claims.
+- 1.5% with a RD$60,000 minimum also applies to low-cost housing (`vivienda-bajo-costo`); a lower minimum may suit those buyers.
+- Litigation per instance (RD$85,000), the highest courts and arbitration (RD$175,000) and company projects (RD$95,000) were left as they were: no public figure was found.
+
+## Sources
+
+- Expat Focus, buying property in the Dominican Republic: https://www.expatfocus.com/dominican-republic/guide/dominican-republic-buying-property
+- The LatinVestor, Santo Domingo property taxes and fees: https://thelatinvestor.com/blogs/news/santo-domingo-property-taxes-fees
+- Dominican Today, Expats' Corner (13 Dec 2023): https://dominicantoday.com/?p=199479
+- expat.com forum, legal fees on purchase: https://www.expat.com/en/forum/central-america/dominican-republic/700130-legal-fees-on-purchase.html
+- expat.com forum, retirement visas: https://www.expat.com/en/forum/central-america/dominican-republic/1043477-retirement-visas.html
+- expat.com forum, residency visa: https://www.expat.com/en/forum/central-america/dominican-republic/708285-residency-visa.html
+- Dominican Republic real estate residency route (lawyer's blog): https://www.borderpilot.com/blog/dominican-republic-real-estate-residency-route
+- cuantomecuesta.com, lawyers' fees, SRL formation and divorce (April 2026): https://cuantomecuesta.com/rd/abogado-honorarios/ · https://cuantomecuesta.com/rd/constitucion-empresa-srl-sas/ · https://cuantomecuesta.com/rd/divorcio/
+- Igerent, trademark registration in the Dominican Republic: https://igerent.com/trademark-registration-dominican-republic
+- Trademark Elite, Dominican Republic: https://www.trademarkelite.com/trademark/trademark-service/DO
+- Ley 302 de 1964 sobre honorarios de los abogados (text): https://drlawyer.com/espanol/leyes/ley-302-de-1964-sobre-honorarios-de-los-abogados/
+
+The figures from these pages were read from search-result excerpts; the pages themselves could not be opened from
+this environment, so check them before quoting.
