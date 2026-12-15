@@ -1,7 +1,7 @@
 // Leo answers a client's message at once, while the lawyer reads it. He only says what is already true and
 // written: the state of this case (from his own file), the service's published time and fee, the firm's own
 // reviewed answers (config/faq.js). He never answers a legal question: those he leaves, clearly, to the lawyer.
-// The message always reaches the lawyer as before; Leo's reply is kept under it so she sees what he said.
+// The message always reaches the lawyer as before; Leo's reply is kept under it so the lawyer sees what he said.
 const Mind = require('../public/js/leo-mind');
 const pay = require('./pay');
 
@@ -43,15 +43,15 @@ const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\
 function replyTo(c, f, service, text) {
   const { intent, legal } = intentOf(text);
   const base = `/portal/casos/${c.id}`;
-  const lawyer = b('Su abogada ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.');
+  const lawyer = b('Su abogado ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.');
   const join = (x) => b(`${x.es} ${lawyer.es}`, `${x.en} ${lawyer.en}`);
   if (intent === 'thanks') return null;
   if (intent === 'pay') {
     const p = pay.plan(c);
-    if (!c.quote_amount) return join(b('Todavía no hay precio que pagar: su abogada lo está fijando.', 'There is nothing to pay yet: your lawyer is setting the price.'));
+    if (!c.quote_amount) return join(b('Todavía no hay precio que pagar: su abogado lo está fijando.', 'There is nothing to pay yet: your lawyer is setting the price.'));
     const pub = service && service.price && !service.price.n && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? b(` (o ${money(service.price.usd, 'USD')} si prefiere pagar en dólares: lo elige al contratar)`, ` (or ${money(service.price.usd, 'USD')} if you prefer to pay in dollars: you choose when hiring)`) : b('', '');
     if (!c.quote_accepted_at) return join(b(`Su precio es ${money(c.quote_amount, c.quote_currency)}${pub.es}. Primero se contrata con un toque en «Honorarios» (${base}#honorarios); después le enseño cómo pagar.`, `Your price is ${money(c.quote_amount, c.quote_currency)}${pub.en}. First you hire with one tap under “Fee” (${base}#honorarios); then I show you how to pay.`));
-    if (p.state === 'reported' || c.payment_status === 'reported') return join(b('Ya recibí su comprobante; su abogada lo está verificando. No tiene que hacer nada más.', 'I already have your receipt; your lawyer is verifying it. There is nothing else to do.'));
+    if (p.state === 'reported' || c.payment_status === 'reported') return join(b('Ya recibí su comprobante; su abogado lo está verificando. No tiene que hacer nada más.', 'I already have your receipt; your lawyer is verifying it. There is nothing else to do.'));
     if (p.due) return join(b(`Lo que corresponde ahora es ${money(p.due, c.quote_currency)}${p.split ? ' (la mitad de los honorarios)' : p.advance && p.phase === 'first' ? ' (el anticipo, que se descuenta de su ' + p.pct + '%)' : p.advance ? ' (su ' + p.pct + '% de lo recuperado, menos el anticipo)' : ''}. Los datos de la cuenta y dónde subir el comprobante están en «Honorarios»: ${base}#honorarios`, `What is due now is ${money(p.due, c.quote_currency)}${p.split ? ' (half of the fee)' : p.advance && p.phase === 'first' ? ' (the advance, deducted from your ' + p.pct + '%)' : p.advance ? ' (your ' + p.pct + '% of the amount recovered, less the advance)' : ''}. The account details and where to upload the receipt are under “Fee”: ${base}#honorarios`));
     return join(b('Su pago está al día. No hay nada pendiente.', 'Your payment is up to date. Nothing is pending.'));
   }
@@ -64,18 +64,18 @@ function replyTo(c, f, service, text) {
   if (intent === 'when') {
     const t = service && service.time;
     const started = c.status === 'in_progress' || f.ready;
-    if (!t || /^(segun|según|depends)/i.test(t.es)) return join(b('Este servicio no tiene un tiempo fijo publicado: depende de cada caso y su abogada se lo dice al revisarlo.', 'This service has no fixed published time: it depends on each case and your lawyer tells you when she reviews it.'));
+    if (!t || /^(segun|según|depends)/i.test(t.es)) return join(b('Este servicio no tiene un tiempo fijo publicado: depende de cada caso y su abogado se lo dice al revisarlo.', 'This service has no fixed published time: it depends on each case and your lawyer tells you when reviewing it.'));
     return join(b(`El tiempo publicado para este servicio es: ${t ? t.es : 'según el caso'}.${started ? '' : ' Se cuenta desde que el expediente está completo y el pago verificado.'}`, `The published time for this service is: ${t ? t.en : 'depends on the case'}.${started ? '' : ' It counts from when the file is complete and the payment verified.'}`));
   }
   if (intent === 'status') {
     const st = f.step;
-    const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogada está fijando el precio', 'your lawyer is setting the price') : f.pay.state === 'reported' ? b('su abogada está verificando el pago', 'your lawyer is verifying the payment') : b('su abogada está trabajando en su caso', 'your lawyer is working on your case')) : b('falta un paso suyo', 'one step is yours');
+    const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogado está fijando el precio', 'your lawyer is setting the price') : f.pay.state === 'reported' ? b('su abogado está verificando el pago', 'your lawyer is verifying the payment') : b('su abogado está trabajando en su caso', 'your lawyer is working on your case')) : b('falta un paso suyo', 'one step is yours');
     return join(b(`Ahora mismo ${now.es}.`, `Right now ${now.en}.`));
   }
   const answered = !legal && writtenAnswer(text);
   if (answered) return join(answered);
   if (intent === 'call') return join(b('Si quiere hablar en vivo, puede agendar una consulta pagada aquí: /portal/consulta', 'If you want to talk live, you can book a paid consultation here: /portal/consulta'));
-  if (legal) return b('Esa es una pregunta para su abogada: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. She already has your message and replies here.');
+  if (legal) return b('Esa es una pregunta para su abogado: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. Your lawyer already has your message and replies here.');
   return null;
 }
 

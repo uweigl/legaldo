@@ -35,7 +35,7 @@ const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migraci
 const AREA_INTAKE = { contratos: 'contratos', reclamos: 'reclamos', pi: 'pi', exterior: 'exterior', inversion: 'inversion', operar: 'operar' };
 // Facts whose answer is a figure or a date, so Leo can read it and say back what he understood.
 const RETRY = {
-  money: b('Para su abogada sirve una cifra, aunque sea aproximada. Por ejemplo: «RD$25,000» o «unos 40 mil pesos». Si no la sabe, escriba «no sé».', 'A figure helps your lawyer, even a rough one. For example: “RD$25,000” or “about 40 thousand pesos”. If you do not know, write “I do not know”.'),
+  money: b('Para su abogado sirve una cifra, aunque sea aproximada. Por ejemplo: «RD$25,000» o «unos 40 mil pesos». Si no la sabe, escriba «no sé».', 'A figure helps your lawyer, even a rough one. For example: “RD$25,000” or “about 40 thousand pesos”. If you do not know, write “I do not know”.'),
   span: b('¿Cuánto tiempo fue? Por ejemplo: «3 años», «8 meses» o «desde 2019».', 'How long was it? For example: “3 years”, “8 months” or “since 2019”.'),
   unit: b('¿Años, meses o semanas? Por ejemplo: «3 años».', 'Years, months or weeks? For example: “3 years”.'),
   date: b('¿Qué fecha fue? Por ejemplo: «3 de noviembre», «15/10/2026» o «hace dos semanas». Si no la recuerda exacta, el mes basta.', 'What date was it? For example: “3 November”, “15/10/2026” or “two weeks ago”. If you do not remember exactly, the month is enough.'),

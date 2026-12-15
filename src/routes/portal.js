@@ -68,7 +68,9 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const leo = require('../leo-file'), leoFile = leo.prepare(c, service, checklist);
   leo.announce(c, leoFile);                       // the lawyer hears, once, when the client has brought everything
   const askAgain = req.query.dato ? { key: String(req.query.dato), value: String(req.query.v || '').slice(0, 400) } : null;
-  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain });
+  // the client sees the name of the lawyer the case is assigned to; until then, the firm's promise
+  const lawyer = c.lawyer_id && get("SELECT name FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
@@ -90,7 +92,7 @@ r.post('/casos/:id/datos', ownCase, (req, res) => {
 
 // "No lo tengo": the client cannot provide one of the listed documents. Leo notes why and stops asking.
 r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
-  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogada y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.');
+  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogado y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.');
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
@@ -108,7 +110,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     if (filed) {
       const got = (l) => [`${filed.label[l]}: ${filed.value}`].concat(filed.extra.map((x) => `${x.label[l]}: ${x.value}`)).join('; ');
       const note = { es: `Lo anoté en su expediente (${got('es')}), así que no se lo vuelvo a preguntar.`, en: `I noted it in your file (${got('en')}), so I will not ask again.` };
-      reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en } : { es: note.es + ' Su abogada también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.' };
+      reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en } : { es: note.es + ' Su abogado también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.' };
     }
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
@@ -142,7 +144,7 @@ function nextStep(c, checklist) {
   if (!c.quote_amount) {
     const pct = (services.allById[c.service_id] || {}).pct;
     const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `) : b('', '');
-    return wait('🧮', b('Su abogada prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}Ella le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}She confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`));
+    return wait('🧮', b('Su abogado prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}Su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}Your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`));
   }
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
   const missing = checklist.filter((x) => !x.files.length).length;
@@ -218,9 +220,9 @@ r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
   const out = require('../leo-file').reportPaid(c, req.body.amount);
   const fmt = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   if (!out.ok) res.flash('error', 'Escriba el monto con números, por ejemplo «RD$12,500».', 'Write the amount in figures, for example “RD$12,500”.');
-  else if (out.short) res.flash('error', `Anotado: ${fmt(out.n, out.cur)}. Lo que corresponde ahora es ${fmt(out.due, c.quote_currency)}: faltarían ${fmt(out.short, c.quote_currency)}. Puede transferir la diferencia y subir ese comprobante también. Su abogada lo verá.`, `Noted: ${fmt(out.n, out.cur)}. What is due now is ${fmt(out.due, c.quote_currency)}: ${fmt(out.short, c.quote_currency)} would be missing. You can transfer the difference and upload that receipt too. Your lawyer will see it.`);
-  else if (out.other) res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Como pagó en otra moneda, su abogada confirma la equivalencia al verificar.`, `Noted: ${fmt(out.n, out.cur)}. As you paid in another currency, your lawyer confirms the equivalent when verifying.`);
-  else res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Coincide con lo que corresponde. Su abogada lo verifica y le confirmo aquí.`, `Noted: ${fmt(out.n, out.cur)}. It matches what is due. Your lawyer verifies it and I confirm here.`);
+  else if (out.short) res.flash('error', `Anotado: ${fmt(out.n, out.cur)}. Lo que corresponde ahora es ${fmt(out.due, c.quote_currency)}: faltarían ${fmt(out.short, c.quote_currency)}. Puede transferir la diferencia y subir ese comprobante también. Su abogado lo verá.`, `Noted: ${fmt(out.n, out.cur)}. What is due now is ${fmt(out.due, c.quote_currency)}: ${fmt(out.short, c.quote_currency)} would be missing. You can transfer the difference and upload that receipt too. Your lawyer will see it.`);
+  else if (out.other) res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Como pagó en otra moneda, su abogado confirma la equivalencia al verificar.`, `Noted: ${fmt(out.n, out.cur)}. As you paid in another currency, your lawyer confirms the equivalent when verifying.`);
+  else res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Coincide con lo que corresponde. Su abogado lo verifica y le confirmo aquí.`, `Noted: ${fmt(out.n, out.cur)}. It matches what is due. Your lawyer verifies it and I confirm here.`);
   res.redirect(back);
 });
 

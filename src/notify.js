@@ -23,7 +23,6 @@ if (process.env.SMTP_HOST) {
     auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
   });
 }
-const HAS_BAR = !/\[/.test(firm.lawyer.bar || '');
 const FROM = process.env.MAIL_FROM || `${firm.name} <${firm.email}>`;
 
 // key: { es: [subject, body], en: [subject, body] }, each a function of params.
@@ -58,7 +57,7 @@ const T = {
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
   leo_reminder: {
-    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogada pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
+    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
     en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your portal and I will tell you what; it takes a few minutes.`],
   },
   file_ready: {
@@ -137,7 +136,7 @@ function notify(to, key, p = {}) {
     (lang === 'en' ? 'Open: ' : 'Abrir: ') + url,
     '',
     '—',
-    `${firm.name} · ${firm.lawyer.name}, ${lang === 'en' ? 'licensed Dominican lawyer' : 'abogada dominicana colegiada'}${HAS_BAR ? ` · ${firm.lawyer.bar}` : ''}`,
+    `${firm.name} · ${lang === 'en' ? 'Licensed Dominican lawyers, Santo Domingo' : 'Abogados dominicanos colegiados, Santo Domingo'}`,
     lang === 'en'
       ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the portal.'
       : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use el portal.',
