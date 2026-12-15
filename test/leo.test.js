@@ -87,7 +87,7 @@ test('leo asks people to stay and finish, but never presses someone who is hurti
 
 test('leo understands what a matter is about, what is already told and what is missing', () => {
   let u = understand('Me despidieron de la empresa donde trabajé 8 años');
-  assert.equal(u.topic, 'trabajo'); assert.deepEqual(u.known, ['tiempo']); assert.deepEqual(u.missing, ['salario', 'fecha', 'motivo']);
+  assert.equal(u.topic, 'trabajo'); assert.deepEqual(u.known, ['tiempo']); assert.deepEqual(u.missing, ['fecha', 'salario', 'motivo']);
   u = understand('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales');
   assert.equal(u.topic, 'trabajo'); assert.ok(u.complete);
   assert.equal(understand('Mi casero no me devuelve el depósito').topic, 'alquiler');
@@ -108,9 +108,9 @@ test('leo says the one most useful thing: safety first, then deadlines, then the
   const m2 = createMind({ now: 0 });
   assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 10000).line, 'deadline');
   assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 12000), null, 'he waits before speaking again');
-  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 30000).line, 'q_trabajo_tiempo');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 30000).line, 'q_trabajo_fecha');
   assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 50000).line, 'q_trabajo_salario');
-  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 70000).line, 'q_trabajo_fecha', 'he does not repeat a question');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 70000).line, 'q_trabajo_motivo', 'he does not repeat a question');
   assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 90000), null, 'three questions at most');
   const m3 = createMind({ now: 0 });
   assert.equal(m3.advise('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales', 10000).line, 'complete');

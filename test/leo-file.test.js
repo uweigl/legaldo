@@ -23,7 +23,7 @@ test('leo knows what a new case still needs: facts, documents, payment', () => {
   const f = file.prepare(c, svc, list());
   assert.equal(f.info.topic, 'trabajo');
   assert.deepEqual(f.info.facts.map((x) => x.done), [false, false, false, false]);
-  assert.match(f.info.facts[0].q.es, /Cuánto tiempo/);                     // his own question, read from leo.js
+  assert.match(f.info.facts[0].q.es, /Qué día terminó/);      // the end date first: the time limit runs from it                     // his own question, read from leo.js
   assert.equal(f.docs.done, 0);
   assert.equal(f.pay.state, 'price');
   assert.equal(f.ready, false);
@@ -176,4 +176,23 @@ test('leo flags for the lawyer what the story and the answers disagree on, a nea
   assert.equal(f.world.urgent.what, 'audiencia');
   const rent = mkCase('Mi casero no me devuelve el depósito del apartamento');
   assert.equal(file.prepare(rent, svc, list()).world.mismatch.story.es, 'Alquiler');
+});
+
+test('leo checks uploads and the amount the client says they paid', () => {
+  const tmp = path.join(os.tmpdir(), 'leo-up-' + Date.now());
+  fs.writeFileSync(tmp, 'same-bytes');
+  const c = mkCase('Me despidieron, tengo los mensajes de WhatsApp y la carta', { client_phone: '8095550100' });
+  let seen = file.checkUpload(c, { path: tmp, mimetype: 'image/jpeg', size: 9000 });
+  assert.equal(seen.dup, null); assert.equal(seen.small, true);
+  const hash = require('node:crypto').createHash('sha256').update('same-bytes').digest('hex');
+  run(`INSERT INTO documents (case_id, uploader_id, original_name, stored_name, mime, size, created_at, sha256) VALUES (?, 1, 'cedula.jpg', 'x', 'image/jpeg', 9000, ?, ?)`, c.id, now(), hash);
+  seen = file.checkUpload(c, { path: tmp, mimetype: 'application/pdf', size: 90000 });
+  assert.equal(seen.dup.original_name, 'cedula.jpg'); assert.equal(seen.small, false);
+  assert.deepEqual(file.prepare(c, svc, list()).evidence.map((e) => e.key), ['chat', 'carta']);
+
+  Object.assign(c, { quote_amount: 40000, quote_currency: 'DOP', quote_accepted_at: 'x', pay_split: 1, payment_status: 'reported' });
+  assert.equal(file.reportPaid(c, 'no sé').ok, false);
+  const out = file.reportPaid(c, 'RD$15,000');
+  assert.equal(out.due, 20000); assert.equal(out.short, 5000);
+  assert.equal(file.prepare(c, svc, list()).pay.told.n, 15000);
 });

@@ -168,7 +168,14 @@ function handleUpload(req, res, label, hash = '#documentos') {
     else res.flash('error', `Ese tipo de archivo no se acepta y no se guardó. Use una foto, PDF, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`, `That file type is not accepted and was not saved. Use a photo, PDF, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`);
     return res.redirect(back);
   }
+  const seen = require('../leo-file').checkUpload(req.case, req.file);
+  if (seen.dup && label !== 'payment') {
+    cases.discardFile(req);
+    res.flash('ok', `Ese archivo ya me lo había enviado («${seen.dup.original_name}»), así que no lo guardé dos veces. Si quería enviar otro, elíjalo de nuevo.`, `You had already sent me that file (“${seen.dup.original_name}”), so I did not keep it twice. If you meant another one, choose it again.`);
+    return res.redirect(back);
+  }
   cases.addDocument(req.case, req.user, req.file, label);
+  req.leoSmall = seen.small;
   return null;
 }
 
@@ -182,7 +189,22 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
   else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.');
   else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
+  // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
+  if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
+});
+
+// After the receipt: how much was sent. Leo checks it against what is due and tells the client right away.
+r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
+  const c = req.case, back = `/portal/casos/${c.id}#expediente`;
+  if (c.payment_status !== 'reported' && c.balance_status !== 'reported') return res.redirect(back);
+  const out = require('../leo-file').reportPaid(c, req.body.amount);
+  const fmt = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (!out.ok) res.flash('error', 'Escriba el monto con números, por ejemplo «RD$12,500».', 'Write the amount in figures, for example “RD$12,500”.');
+  else if (out.short) res.flash('error', `Anotado: ${fmt(out.n, out.cur)}. Lo que corresponde ahora es ${fmt(out.due, c.quote_currency)}: faltarían ${fmt(out.short, c.quote_currency)}. Puede transferir la diferencia y subir ese comprobante también. Su abogada lo verá.`, `Noted: ${fmt(out.n, out.cur)}. What is due now is ${fmt(out.due, c.quote_currency)}: ${fmt(out.short, c.quote_currency)} would be missing. You can transfer the difference and upload that receipt too. Your lawyer will see it.`);
+  else if (out.other) res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Como pagó en otra moneda, su abogada confirma la equivalencia al verificar.`, `Noted: ${fmt(out.n, out.cur)}. As you paid in another currency, your lawyer confirms the equivalent when verifying.`);
+  else res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Coincide con lo que corresponde. Su abogada lo verifica y le confirmo aquí.`, `Noted: ${fmt(out.n, out.cur)}. It matches what is due. Your lawyer verifies it and I confirm here.`);
+  res.redirect(back);
 });
 
 r.post('/casos/:id/aceptar', ownCase, (req, res) => {

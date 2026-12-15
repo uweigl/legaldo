@@ -105,7 +105,9 @@ function prepare(c, service, checklist) {
   const docs = { items, done: items.filter((x) => x.files.length).length, settled: items.filter((x) => x.files.length || x.skipped).length, total: items.length, skipped: items.filter((x) => x.skipped) };
   const payState = c.payment_status === 'paid' ? 'paid' : c.payment_status === 'reported' ? 'reported' : c.quote_accepted_at ? 'due' : c.quote_amount ? 'hire' : 'price';
   const plan = require('./pay').plan(c);
-  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported', split: plan.split, first: plan.first, balance: plan.balance };
+  let told = null; try { told = answers._paid_amount ? JSON.parse(answers._paid_amount) : null; } catch (e) { told = null; }
+  if (told && told.phase !== plan.phase) told = null;   // said for an earlier payment
+  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported', split: plan.split, first: plan.first, balance: plan.balance, due: plan.due, told };
   // What Leo still has to bring, in the order he asks for it
   const missing = [];
   facts.filter((f) => !f.done).forEach((f) => missing.push({ kind: 'info', label: f.label }));
@@ -137,6 +139,7 @@ function prepare(c, service, checklist) {
     deadline: u.deadline || as.deadline,
     claim: claimDeadline(topic, service, answers, as, at),
     world: worldFor(c, u, topic, answers, at, service),
+    evidence: evidenceIn(c.description || ''),
   };
 }
 
@@ -161,6 +164,21 @@ function worldFor(c, u, topic, answers, at, service) {
     events: w.events,
     ahead, urgent, conflicts, mismatch, safety: u.topic === 'violencia',
     empty: !w.people.length && !w.orgs.length && !w.places.length && w.children === null && !w.amounts.length && !w.events.length };
+}
+
+// Proof the client mentions in their story that can be uploaded: Leo asks for it, as optional, once the listed
+// documents are in. Witnesses are not a file, so they are left to the lawyer.
+const EVIDENCE = [
+  ['chat', /\b(whatsapp|mensajes?|chats?|messages?|texts?)\b/, b('los mensajes o chats (capturas de pantalla)', 'the messages or chats (screenshots)')],
+  ['carta', /\b(carta|comunicacion|notificacion|aviso|letter|notice)\b/, b('la carta o notificación que recibió', 'the letter or notice you received')],
+  ['contrato', /\b(contrato|acuerdo firmado|pagare|contract|agreement)\b/, b('el contrato o acuerdo', 'the contract or agreement')],
+  ['recibos', /\b(recibos?|facturas?|comprobantes?|transferencias?|volantes?|receipts?|invoices?|pay ?slips?)\b/, b('los recibos, facturas o transferencias', 'the receipts, invoices or transfers')],
+  ['fotos', /\b(fotos?|videos?|grabacion\w*|audio|photos?|pictures?|recording)\b/, b('las fotos, videos o grabaciones', 'the photos, videos or recordings')],
+  ['correo', /\b(correos?|emails?|e-mails?)\b/, b('los correos', 'the emails')],
+];
+function evidenceIn(text) {
+  const t = Mind.norm(text);
+  return EVIDENCE.filter((e) => e[1].test(t)).map((e) => ({ key: e[0], label: e[2] }));
 }
 
 // For a dismissal, the time to claim is counted from the end of the job (Labour Code art. 702, two months).
@@ -205,4 +223,23 @@ function remind(c, f) {
   return 'sent';
 }
 
-module.exports = { worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+// Leo looks at a file before he files it: the same file sent twice is not kept twice; a photo so small it
+// may not be readable is kept, and the client is asked to check it.
+function checkUpload(c, file) {
+  const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(file.path)).digest('hex');
+  const dup = require('./db').get('SELECT original_name, label FROM documents WHERE case_id = ? AND sha256 = ?', c.id, hash) || null;
+  const small = /^image\//.test(file.mimetype || '') && file.size < 25 * 1024;
+  return { dup, small };
+}
+
+// The client says how much they transferred. Leo compares it with what is due, in the case's currency.
+function reportPaid(c, text) {
+  const v = Mind.values(String(text || ''));
+  if (!v.money) return { ok: false };
+  const plan = require('./pay').plan(c);
+  put(c, '_paid_amount', JSON.stringify({ n: v.money.n, cur: v.money.cur, due: plan.due, dueCur: c.quote_currency, phase: plan.phase, at: now() }));
+  const same = v.money.cur === c.quote_currency;
+  return { ok: true, n: v.money.n, cur: v.money.cur, due: plan.due, short: same && v.money.n < plan.due ? plan.due - v.money.n : 0, other: !same };
+}
+
+module.exports = { checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

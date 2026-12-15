@@ -53,7 +53,24 @@
       <p><a class="btn" href="/cuenta"><%= tr('Añadir mi teléfono', 'Add my phone') %> →</a></p>
     <% } else { %>
       <h3><%= f.pay.state === 'price' ? tr('Su abogada está fijando el precio', 'Your lawyer is setting the price') : f.pay.state === 'reported' ? tr('Su abogada está verificando el pago', 'Your lawyer is verifying the payment') : tr('Su abogada tiene todo para trabajar', 'Your lawyer has everything to work') %></h3>
+      <% const fmtM = (n, cur) => money(n, cur); %>
+      <% if (f.pay.state === 'reported' && !f.pay.told) { %>
+        <form method="post" action="<%= base0 %>/monto-pagado" class="leo-ask">
+          <%- csrfField %>
+          <label for="paid-now"><%= tr('Mientras tanto, ¿cuánto transfirió? Así lo comparo con lo que corresponde', 'Meanwhile, how much did you transfer? I will compare it with what is due') %> (<%= fmtM(f.pay.due, c.quote_currency) %>).</label>
+          <div class="leo-ask-row"><input id="paid-now" name="amount" maxlength="40" inputmode="decimal" autocomplete="off" placeholder="<%= c.quote_currency === 'USD' ? 'US$' : 'RD$' %>"><button class="btn" type="submit"><%= tr('Guardar', 'Save') %></button></div>
+        </form>
+      <% } else if (f.pay.state === 'reported' && f.pay.told && f.pay.told.cur === c.quote_currency && f.pay.told.n < f.pay.due) { %>
+        <p class="leo-file-sum leo-world-note"><%= tr('Me dijo que transfirió', 'You told me you transferred') %> <%= fmtM(f.pay.told.n, f.pay.told.cur) %>; <%= tr('faltarían', 'still missing') %> <%= fmtM(f.pay.due - f.pay.told.n, c.quote_currency) %>. <%= tr('Si ya transfirió la diferencia, suba ese comprobante también.', 'If you already sent the difference, upload that receipt too.') %> <a href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay') %></a></p>
+      <% } else { %>
       <p><%= tr('No tiene que hacer nada ahora. Le aviso aquí y por correo en cuanto haya novedad.', 'There is nothing for you to do now. I will tell you here and by email as soon as there is news.') %></p>
+      <% } %>
+    <% } %>
+    <% const extras = (c.documents || []).some((d) => d.uploader_role !== 'admin' && !d.label);
+       if (f.evidence.length && !extras && ['pay', 'wait', 'phone'].includes(st.kind) && c.quote_accepted_at) { %>
+      <details class="leo-skip leo-evidence"><summary>📎 <%= tr('En su relato menciona', 'In your story you mention') %> <%= f.evidence.map((e) => L(e.label)).join(', ') %>. <%= tr('Si los tiene, súbalos (opcional).', 'If you have them, upload them (optional).') %></summary>
+        <%- dropzone(base0 + '/documentos', null, false) %>
+      </details>
     <% } %>
   </div>
 
