@@ -3059,3 +3059,20 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-file-facts .is-missing dd { font-weight: 400; font-style: italic; }
 .leo-file-left { margin: 1rem 0 0.2rem; padding: 0.6rem 0.8rem; background: var(--gold-soft); border-radius: 0.6rem; }
 @media (max-width: 640px) { .leo-file-head img { width: 56px; height: 56px; } .leo-file-head h2 { font-size: 1.15rem; } }
+
+/* ---- Rendering fixes from the phone audit ---- */
+@media (max-width: 760px) {
+  /* Long prices ran under the round save button */
+  .cat-meta b { white-space: normal; }
+}
+@media (max-width: 700px) {
+  /* Leo's sticky bubble sliced its third line and hid the reply button: clamp the words, not the bubble */
+  .guide-live .guide-say { display: block; overflow: visible; -webkit-line-clamp: unset; }
+  .guide-live .guide-say [data-lia-text] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .guide-live .guide-say .leo-talk-btn { margin-top: 0.35rem; }
+}
+@media (max-width: 620px) {
+  /* Stacked form rows: the next label sat on the bottom of the field above */
+  .field-row { row-gap: 0; }
+  .field-row > .field:last-child { margin-bottom: 1rem; }
+}
