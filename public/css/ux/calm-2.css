@@ -1,0 +1,105 @@
+/* ===== Calm 2: finding and reading about a service (/servicios, /areas/:id, /servicios/:id) ===== */
+
+/* The second action on a screen is a plain link, so only one button asks for attention */
+.c2-alt { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.4rem; font-weight: 600; color: #002d62; text-underline-offset: 4px; }
+.c2-alt::after { content: " →"; white-space: pre; }
+
+/* Folded sections: the heading is the switch */
+.c2-fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; list-style: none; }
+.c2-fold > summary::-webkit-details-marker { display: none; }
+.c2-fold > summary::after { content: "+"; margin-left: auto; flex: none; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; font-weight: 400; font-size: 1.2rem; line-height: 1; color: var(--teal); background: #fff; }
+.c2-fold[open] > summary::after { content: "–"; }
+.c2-fold > summary h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.4rem); color: inherit; }
+.c2-fold > summary small { font-size: 0.8rem; font-weight: 700; color: var(--muted); background: #ebe7e0; border-radius: 999px; padding: 0.1rem 0.55rem; }
+.c2-fold[open] > summary { color: inherit; margin-bottom: 0.4rem; }
+.c2-fold > .tpl-grid { margin-block: 0.4rem 0.6rem; }
+.c2-fold > ol, .c2-fold > ul { margin-top: 0.4rem; }
+details.c2-fold-quiet { border: 0; padding: 0; }
+.c2-fold-quiet > summary { display: inline-flex; font-weight: 600; color: #002d62; text-decoration: underline; text-underline-offset: 4px; }
+.c2-fold-quiet > summary::after { border: 0; background: none; width: auto; height: auto; margin-left: 0; font-size: 1rem; }
+.c2-fold-quiet[open] > summary { color: #002d62; }
+
+/* ---------- A calm list of services: name, one line, price ---------- */
+.a2-list { list-style: none; margin: 0.8rem 0 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.a2-row { border-top: 1px solid var(--line); }
+.a2-row:first-child { border-top: 0; }
+.a2-row[hidden] { display: none; }
+.a2-row > a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); align-items: center; gap: 0.2rem 1.2rem; min-height: 44px; padding: 0.7rem 1rem; color: var(--ink); text-decoration: none; }
+.a2-row > a:hover { background: #fbf9f5; }
+.a2-row > a:focus-visible { outline-offset: -3px; }
+.a2-main { display: grid; gap: 0.1rem; min-width: 0; }
+.a2-main strong { font-weight: 600; color: var(--teal); text-decoration: underline; text-decoration-color: rgba(0, 45, 98, 0.25); text-underline-offset: 3px; }
+.a2-row > a:hover strong { text-decoration-color: currentColor; }
+.a2-main span { color: var(--muted); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a2-meta { font-size: 0.92rem; text-align: right; line-height: 1.35; }
+.a2-meta b { font-weight: 700; white-space: nowrap; }
+.a2-meta small, .a2-meta i { color: var(--muted); font-style: normal; font-size: 0.85rem; }
+.a2-meta i { display: block; }
+/* Only the first few until asked (or until a search is typed) */
+.a2-list.is-ready:not(.searching):not(.is-open) .a2-row:nth-child(n+7) { display: none; }
+.a2-list.searching ~ .a2-more { display: none; }
+.a2-search { margin: 0.8rem 0 0; }
+.a2-search input { min-width: 0; text-overflow: ellipsis; }
+.a2-search ~ .filter-count { margin: 0.5rem 0 0; min-height: 0; }
+.a2-search ~ .filter-count:empty { display: none; }
+.a2-catalog { margin: 0.9rem 0 0; }
+.a2-catalog a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Area page ---------- */
+.a2-head { padding-bottom: 0.4rem; }
+.a2-intro { padding-bottom: 1.2rem; }
+.a2-intro > p, .a2-intro > details { max-width: 62ch; }
+.a2-intro > p { margin-bottom: 0.3rem; }
+.a2-extras { padding-top: 1.2rem; }
+.s2-faq.a2-faq { padding-top: 1.5rem; }
+.a2-faq .panel { margin-top: 1.6rem; }
+.a2-others { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+
+/* ---------- Service page: price and time first, then one button ---------- */
+.s2-head { padding-bottom: 0.6rem; }
+.s2-facts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.6rem; }
+.s2-facts p { margin: 0; }
+.s2-facts .price { font-size: 1.3rem; margin: 0; }
+.s2-time { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.s2-time small { display: block; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.s2-note { max-width: 62ch; margin: 0 0 1rem; }
+.s2-est { margin: 0.7rem 0 0; max-width: 62ch; }
+.s2-folds { padding-top: 1rem; }
+.s2-faq { padding-top: 0.6rem; }
+.s2-faq > details > summary { margin: 0.4rem 0; min-height: 44px; display: flex; align-items: center; list-style: none; gap: 0.6rem; }
+.s2-faq > details > summary::-webkit-details-marker { display: none; }
+.s2-faq > details > summary::before { content: "+"; flex: none; width: 1rem; color: var(--muted); font-weight: 400; }
+.s2-faq > details[open] > summary::before { content: "–"; }
+.s2-related .a2-list { margin-bottom: 0.9rem; }
+
+@media (max-width: 640px) {
+  /* Catalogue: a closed area still shows its first service and price */
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-list { display: block; }
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-row:nth-child(n+2) { display: none; }
+  .cat.is-ready:not(.searching) .cat-area { padding-block: 0.7rem 0.5rem; }
+  /* The peeked row is for reading the price: its buttons come back when the area is opened */
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-row > .btn,
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-row > .cat-save { display: none; }
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-row { grid-template-columns: minmax(0, 1fr); padding-block: 0.4rem 0.6rem; }
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-main span { white-space: nowrap; display: block; }
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-meta i { display: inline; }
+  .cat.is-ready:not(.searching) .cat-area-head { margin-bottom: 0.45rem; }
+  /* ...and "see the rest" is a quiet line under it, not fourteen heavy buttons */
+  .cat.is-ready:not(.searching) .cat-more { margin-top: 0; }
+  .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-more .btn { background: transparent; background-image: none; border-color: transparent; box-shadow: none; transform: none; justify-content: flex-start; padding-inline: 0.85rem; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(0, 45, 98, 0.3); text-underline-offset: 4px; }
+
+  .a2-row > a { grid-template-columns: minmax(0, 1fr); padding: 0.65rem 0.9rem; }
+  .a2-main span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .a2-meta { text-align: left; }
+  .a2-meta i { display: inline; }
+  .a2-list.is-ready:not(.searching):not(.is-open) .a2-row:nth-child(n+5) { display: none; }
+  .a2-head .icon-head { display: block; }
+  .a2-head .icon-head img { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 0.6rem; }
+  .a2-head .actions, .s2-head .actions { gap: 0.2rem 0.75rem; }
+  .c2-alt { width: 100%; justify-content: center; }
+  .panel .c2-alt { width: auto; }
+  .s2-facts .price, .s2-time { font-size: 1.1rem; }
+}
+@media print {
+  .a2-list .a2-row { display: block !important; }
+}

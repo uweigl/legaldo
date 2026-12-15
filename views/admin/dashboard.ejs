@@ -28,7 +28,7 @@
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
   <%- include('../partials/guide', { small: true, pose: n ? 'guia' : 'fiesta', say: n
-    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención', 'There is 1 item that needs your attention today') : tr('Hoy hay ' + n + ' asuntos que requieren su atención', 'There are ' + n + ' items that need your attention today')) + ': ' + parts.join(', ') + '.' + callsLine
+    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención', 'There is 1 item that needs your attention today') : tr('Hoy hay ' + n + ' asuntos que requieren su atención', 'There are ' + n + ' items that need your attention today')) + '.' + callsLine
     : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + callsLine }) %>
 
   <ul class="ux5-turns">
@@ -81,7 +81,7 @@
         </section>
       <% } %>
 
-      <h2 id="en-curso">⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
+      <h2 id="en-curso"<%- work.length ? '' : ' class="c6-zero"' %>>⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
       <% if (!work.length) { %>
         <p class="empty"><%= tr('Ningún caso pagado y con documentos espera trabajo de la firma.', 'No paid case with its documents in is waiting on the firm’s work.') %></p>
       <% } else { %>
@@ -92,7 +92,7 @@
         <% if (work.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=work"><%= tr('Ver los ' + work.length, 'See all ' + work.length) %> →</a></p><% } %>
       <% } %>
 
-      <h2 id="cliente">⏳ <%= tr('Le toca al cliente', 'Client’s turn') %> <span class="count"><%= theirs %></span></h2>
+      <h2 id="cliente"<%- theirs ? '' : ' class="c6-zero"' %>>⏳ <%= tr('Le toca al cliente', 'Client’s turn') %> <span class="count"><%= theirs %></span></h2>
       <% if (!theirs) { %>
         <p class="empty"><%= tr('Ningún caso está esperando al cliente.', 'No case is waiting on the client.') %></p>
       <% } else { %>
@@ -127,7 +127,7 @@
       <% } %>
       <p><a class="btn btn-ghost btn-block" href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
 
-      <h2 class="ux5-side-h">📊 <%= tr('Resumen de la oficina', 'Office summary') %></h2>
+      <details class="c6-fold c6-side-fold" open data-c6-phone-shut><summary><h2 class="ux5-side-h">📊 <%= tr('Resumen de la oficina', 'Office summary') %></h2></summary>
       <ul class="ux5-summary-list">
         <li><a href="/admin/casos?ver=todos&amp;estado=received"><span><span aria-hidden="true">📥</span> <%= tr('Casos nuevos', 'New cases') %></span><strong><%= counts.received || 0 %></strong></a></li>
         <li><a href="/admin/casos?ver=todos&amp;estado=quoted"><span><span aria-hidden="true">🤝</span> <%= tr('Por contratar', 'Ready to hire') %></span><strong><%= counts.quoted || 0 %></strong></a></li>
@@ -139,11 +139,12 @@
         <a class="btn btn-ghost" href="/admin/casos?limpiar=1">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
         <a class="btn btn-ghost" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
       </p>
+      </details>
     </aside>
   </div>
 
-  <div class="panel demand" id="demanda">
-    <h2>🔭 <%= tr('Lo que buscan y no encuentran', 'What people search for and do not find') %> <% if (misses.length) { %><span class="count"><%= misses.length %></span><% } %></h2>
+  <details class="panel demand c6-panel-fold" id="demanda">
+    <summary><span aria-hidden="true">🔭</span> <%= tr('Lo que buscan y no encuentran', 'What people search for and do not find') %> <span class="count"><%= misses.length %></span></summary>
     <% if (misses.length) { %>
       <p class="hint"><%= tr('Búsquedas del sitio que no dieron ningún resultado. Son pistas de servicios que faltan o de palabras que los clientes usan y el catálogo no. Solo se guardan las palabras, sin datos de quién buscó.', 'Site searches that returned nothing. They hint at missing services, or at words clients use and the catalog does not. Only the words are kept, with nothing about who searched.') %></p>
       <ul class="plain demand-list"><% misses.forEach((m) => { %>
@@ -153,10 +154,10 @@
       <form method="post" action="/admin/busquedas/vaciar" data-confirm="<%= tr('¿Vaciar toda la lista?', 'Clear the whole list?') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Vaciar lista', 'Clear list') %></button></form>
     <% } else { %><p class="empty"><%= tr('Todavía no hay búsquedas sin resultado.', 'No empty searches yet.') %> <%= tr('Aquí aparecerán las palabras que los visitantes buscan en el sitio y no dan resultado.', 'Words that visitors search for on the site without a result will appear here.') %></p><% } %>
     <% if (others) { %><p><%= tr('Además, ' + others + (others === 1 ? ' caso entró' : ' casos entraron') + ' como «Otro asunto»:', 'Also, ' + others + (others === 1 ? ' case came in' : ' cases came in') + ' as “Something else”:') %> <a href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(L(services.byId.otro ? services.byId.otro.name : { es: 'otro', en: 'other' })) %>"><%= tr('revíselos para ver qué pedían', 'review them to see what was asked') %></a>.</p><% } %>
-  </div>
+  </details>
 
   <% if (!has.all) { %>
-  <details class="panel setup-list ux5-setup" id="datos-firma">
+  <details class="panel setup-list ux5-setup c6-panel-fold" id="datos-firma">
     <summary><span aria-hidden="true">🧾</span> <%= tr('Datos de la firma por completar', 'Firm details still to complete') %> <span class="count"><%= nMissing %></span></summary>
     <p><%= tr('Mientras falten, el sitio no los muestra al público (antes se veían como «[Banco]» o «000-0000»). Se completan en config/firm.js.', 'While they are missing the site does not show them to the public (they used to appear as “[Banco]” or “000-0000”). They are filled in config/firm.js.') %></p>
     <ul class="plain">

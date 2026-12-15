@@ -2,7 +2,7 @@
 <section class="wrap narrow section">
   <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation') %></p>
   <h1><%= tr('Empezar mi caso', 'Start my case') %></h1>
-  <p class="lead"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su portal privado se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private portal is created instantly.') %></p>
+  <p class="lead calm3-desk"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su portal privado se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private portal is created instantly.') %></p>
 
   <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.'), live: true, lines: {area: ['guia', tr('Muy bien. Ahora toque el servicio exacto que necesita.', 'Good. Now tap the exact service you need.')], service: ['ok', tr('¡Buena elección! Ahora cuénteme su situación.', 'Good choice! Now tell me your situation.')], writing: ['firma', tr('Le leo… escriba con sus palabras, sin apuro.', 'I am reading… write in your own words, no rush.')], written: ['ok', tr('¡Perfecto! Con eso basta. Ahora sus datos.', 'Perfect! That is enough. Now your details.')], password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], consent: ['fiesta', tr('¡Todo listo! Toque «Enviar mi caso».', 'All set! Tap “Send my case”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su caso…', 'Sending your case…')]} }) %>
   <%- include('partials/errors') %>
@@ -64,6 +64,8 @@
 
           <div class="area-tiles pk-tiles" hidden data-pk-tiles>
             <p class="pk-or" id="pk-or"><%= tr('O elija por área:', 'Or browse by area:') %></p>
+            <%# On a phone the 13 areas wait behind this one control (public/js/ux/calm-3.js); wider screens show the grid. %>
+            <button type="button" class="calm3-areas" data-calm3-areas aria-expanded="false" hidden><span><%= tr('O elija por área', 'Or browse by area') %></span> <small><%= services.areas.length %> <%= tr('áreas', 'areas') %></small></button>
             <% services.areas.forEach((a) => { const n = services.list.filter((s) => s.area === a.id).length; %>
               <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services') %></small></span></button>
             <% }) %>

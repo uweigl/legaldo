@@ -1,0 +1,95 @@
+/* ===== Calm 4: the signed-in client's portal (case, booking, account) ===== */
+
+/* ---------- Case page ---------- */
+/* the four steps fill the bar (it was laid out for five) and nothing pulses forever */
+section:has(> .leo-file) > .stepper, section:has(> .case-jump) > .stepper { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+section:has(> .case-jump) > .stepper .current::after { animation: none; }
+@media (max-width: 760px) {
+  /* a phone: the badge and Leo's own bar already say where the case is */
+  section:has(> .leo-file) > .stepper { display: none; }
+  section:has(> .leo-file) > .head-row { margin-bottom: 0.2rem; gap: 0.5rem; }
+  section:has(> .leo-file) > .leo-file { margin-top: 0.9rem; }
+  /* the result message leaves room to see what comes next */
+  body:has(.case-jump) .flash-toast { font-size: 1rem; padding: 0.6rem 3rem 0.6rem 0.8rem; top: 4.9rem; }
+  body:has(.case-jump) .flash-toast img { width: 44px; height: 44px; }
+}
+
+/* Leo's three counters: slim rows on a phone, one line on a wide screen */
+.leo-parts summary { margin: 0; padding: 0.15rem 0; }
+.leo-parts details:last-of-type { border-bottom: 1px solid var(--line); }
+@media (min-width: 761px) { .leo-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0.6rem; } }
+
+/* the one thing to do now: room to write on a phone */
+.leo-now .leo-ask-row input { min-height: 48px; }
+@media (max-width: 560px) {
+  .leo-now .leo-ask-row { flex-direction: column; align-items: stretch; }
+  .leo-now .leo-ask-row .btn { width: 100%; min-height: 48px; }
+}
+.leo-skip, .leo-skip:last-of-type { border: 0; padding: 0; margin-top: 0.5rem; }
+.leo-skip summary { margin: 0; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+.leo-skip summary::-webkit-details-marker { display: none; }
+.leo-skip[open] { border-top: 1px solid var(--line); margin-top: 0.9rem; }
+.leo-skip form { margin-top: 0.2rem; }
+.leo-skip form > label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.leo-skip form > .hint { margin: 0.5rem 0 0; }
+
+/* sections as tabs on every screen (the script adds .is-tabs); the history stays beside them on a wide screen */
+.case-jump .calm4-side { display: none; }
+@media (min-width: 761px) {
+  .case-jump.is-tabs { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .case-jump.is-tabs + .two-col { margin-top: 0.9rem; }
+}
+
+/* documents: one upload box open at a time, the rest one tap away */
+.calm4-more, .calm4-more:last-of-type { border: 0; border-top: 1px solid var(--line); padding: 0; margin-top: 0.8rem; }
+.calm4-more + .calm4-more { margin-top: 0; }
+.calm4-more > summary { margin: 0; min-height: 48px; display: flex; align-items: center; gap: 0.4rem; color: var(--teal); }
+.calm4-more > summary::-webkit-details-marker { display: none; }
+.calm4-more > summary small { font-weight: 400; color: var(--muted); }
+.calm4-more > summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+.calm4-more[open] > summary::after { content: "▴"; }
+.calm4-more[open] { padding-bottom: 0.9rem; }
+.calm4-more > .file-list { margin-top: 0.2rem; }
+.calm4-skipped .req-mark { color: var(--muted); }
+.calm4-skip-note, .calm4-now-link { margin: 0.2rem 0 0; }
+.calm4-now-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* messages: the open-office line is a quiet note, not another pill */
+#mensajes .office-chip { display: flex; background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+#mensajes .office-chip.is-open i { animation: none; }
+
+/* ---------- Booking ---------- */
+.calm4-note, .calm4-note:last-of-type { border: 0; padding: 0; margin: 0 0 0.4rem; }
+.calm4-note > summary { margin: 0; min-height: 44px; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.calm4-note > summary::-webkit-details-marker { display: none; }
+.calm4-note > summary::after { content: "▾"; color: var(--muted); }
+.calm4-note[open] > summary::after { content: "▴"; }
+.calm4-note > p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.ux4-book .ux4-tz { font-weight: 400; font-size: 0.95rem; padding: 0.55rem 0.8rem; margin-top: 0; }
+.calm4-pick { margin: 0.9rem 0 0; text-align: center; }
+.calm4-pick[hidden] { display: none; }
+@media (max-width: 640px) {
+  /* three times across: half the scrolling */
+  .ux4-book .slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .ux4-book .slot span { font-size: 0.95rem; padding: 0.4rem 0.1rem; min-height: 52px; white-space: nowrap; }
+  .ux4-book .slot small { font-size: 0.72rem; }
+  .ux4-book .ux4-part { margin-top: 0.7rem; }
+  /* the three ways to meet: slim rows instead of tall tiles */
+  .ux4-book .status-grid { grid-template-columns: 1fr; gap: 0.4rem; }
+  .ux4-book .status-grid span { display: flex; align-items: center; justify-items: start; gap: 0.7rem; text-align: left; padding: 0.5rem 0.9rem; min-height: 50px; border-width: 2px; border-radius: 12px; }
+  .ux4-book .status-grid b { font-size: 1.35rem; }
+  .ux4-book .status-grid input:checked + span { transform: none; }
+}
+
+/* ---------- Account: one section open at a time ---------- */
+.calm4-acc .form { margin-bottom: 0.6rem; }
+.calm4-acc .form > fieldset, .calm4-acc.acct fieldset { padding-block: 0; }
+.calm4-acc legend { float: left; width: 100%; padding: 0; }
+.calm4-acc legend h2 { display: block; }
+.calm4-acc-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; min-height: 58px; padding: 0; margin: 0; background: none; border: 0; border-radius: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.calm4-acc-btn::after { content: "▾"; color: var(--muted); font-family: var(--sans, inherit); font-size: 1rem; }
+.calm4-acc-btn[aria-expanded='true']::after { content: "▴"; }
+.calm4-acc-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.calm4-acc-body { clear: both; padding: 0.4rem 0 1.3rem; }
+.calm4-acc-body > :first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .calm-in { animation: none; } }

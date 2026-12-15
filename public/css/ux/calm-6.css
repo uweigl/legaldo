@@ -1,0 +1,129 @@
+/* calm-6: lawyer's Digital Office + firm information pages. Fold, do not delete. */
+
+/* ---------- Shared fold (native <details>, works without JS) ---------- */
+.c6-fold { border: 0; padding: 0; margin: 0; }
+.c6-fold:last-of-type { border-bottom: 0; }
+.c6-fold > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; min-height: 48px; margin: 0; padding: 0.4rem 0; cursor: pointer; font-weight: 600; color: var(--teal); border-top: 1px solid var(--line); }
+.c6-fold > summary::-webkit-details-marker { display: none; }
+.c6-fold > summary::after, .c6-panel-fold > summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin: 0 0.35rem 0.2rem auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; }
+.c6-fold[open] > summary::after, .c6-panel-fold[open] > summary::after { transform: rotate(-135deg); margin-bottom: -0.2rem; }
+.c6-fold[open] > summary, .c6-panel-fold[open] > summary { color: var(--teal); }
+.c6-fold > summary:focus-visible, .c6-panel-fold > summary:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; border-radius: 8px; }
+.c6-fold > summary h2 { margin: 0; font-size: 1.25rem; color: var(--ink); }
+.c6-fold > summary small { font-weight: 500; color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+.c6-fold[open] { padding-bottom: 0.9rem; }
+.c6-fold p, .c6-fold ul { color: inherit; }
+.c6-fold > :nth-child(2) { margin-top: 0.3rem; }
+
+/* A whole panel that folds */
+.c6-panel-fold { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.c6-panel-fold > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; min-height: 48px; margin: 0; cursor: pointer; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.c6-panel-fold > summary::-webkit-details-marker { display: none; }
+.c6-panel-fold[open] > summary { margin-bottom: 0.5rem; color: var(--ink); }
+.c6-panel-fold[open] { padding-bottom: 1.2rem; }
+.c6-off { display: none !important; }
+
+/* ---------- Lawyer: one case ---------- */
+.c6-next { margin-top: 0.4rem; }
+.c6-next .btn-xl::before, .c6-next .btn-xl { animation: none; }
+.c6-next .next-icon { animation: none; }
+.c6-next h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+.leo-file-admin { margin: 1.2rem 0; }
+.leo-file-admin .leo-file-sum { margin-top: 0.7rem; }
+.leo-file-admin .leo-file-left { margin: 0.8rem 0 0; }
+.leo-file-admin .leo-remind { margin: 0.7rem 0 0.9rem; }
+.leo-file-admin .leo-remind .btn { min-height: 44px; }
+.leo-file-admin .leo-remind .hint { margin: 0; flex: 1 1 14rem; }
+.leo-file-admin .c6-skipped { margin: 0.6rem 0 0; }
+.leo-file-admin .c6-file-more { margin-top: 0.9rem; }
+.leo-file-admin .c6-file-more[open] { padding-bottom: 0; }
+.leo-file-admin .leo-file-cols { margin-top: 0.2rem; }
+.c6-state { margin: 0 0 0.8rem; }
+.c6-case #estado .c6-fold[open], .c6-ask[open] { padding-bottom: 0; }
+.c6-ask { margin: 0 0 1rem; }
+.c6-ask .ux6-ask { margin: 0.4rem 0 1.2rem; }
+.c6-tabs a[aria-current] { background: var(--teal); color: #fff; border-color: var(--teal); }
+.c6-tabs a:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .c6-next { padding: 1rem; gap: 0.7rem 1rem; border-radius: 18px; }
+  .c6-next .next-icon { font-size: 2.2rem; }
+  .c6-next .next-body { flex-basis: 12rem; }
+  .c6-tabs.is-on + .c6-next, .c6-tabs.is-on ~ [data-c6-pane] .leo-file-admin { margin-top: 0.6rem; }
+  .c6-tabs.is-on ~ .c6-case { margin-top: 0.8rem; }
+  .c6-tabs.is-on ~ .c6-case .panel { margin-top: 0; }
+}
+
+/* ---------- Lawyer: dashboard ---------- */
+.ux5-dash .col-main h2.c6-zero { font-size: 1.05rem; font-family: inherit; font-weight: 600; color: var(--muted); margin: 1.4rem 0 0; }
+.ux5-dash .col-main h2.c6-zero + .empty { font-size: 0.92rem; margin: 0.1rem 0 0; }
+.c6-side-fold { margin-top: 1.2rem; }
+.c6-side-fold > summary { border-top: 0; }
+.c6-side-fold > summary h2 { margin: 0; }
+.c6-side-fold[open] { padding-bottom: 0; }
+.c6-side-fold .ux5-summary-list { margin-top: 0.3rem; }
+.ux5-dash .c6-panel-fold .count, #disponibilidad .count { font-family: var(--sans, inherit); }
+@media (max-width: 640px) {
+  .ux5-dash .ux5-turns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .ux5-dash .ux5-turncard { flex-direction: column; justify-content: center; gap: 0.2rem; min-height: 84px; padding: 0.55rem 0.3rem; text-align: center; border-radius: 14px; }
+  .ux5-dash .ux5-turncard > strong { font-size: 1.7rem; min-width: 0; }
+  .ux5-dash .ux5-turncard b { font-size: 0.82rem; line-height: 1.2; }
+  .ux5-dash .ux5-turncard small { display: none; }
+}
+
+/* ---------- Lawyer: consultations, templates ---------- */
+.c6-tz { font-size: 0.88rem; color: var(--muted); margin: 1.6rem 0 0.8rem; }
+#disponibilidad.c6-panel-fold { margin-top: 0.8rem; }
+/* The publish / unpublish bar appears once something is ticked */
+#tpl-admin:not(:has(input[name="ids"]:checked)) .tpl-bulk { display: none; }
+
+/* ---------- Firm pages ---------- */
+.c6-contact .office-chip.is-open i { animation-iteration-count: 3; }
+.c6-contact .lead { margin-bottom: 0.4rem; }
+.c6-contact .contact-ways { margin: 0.9rem 0; gap: 0.6rem; }
+.c6-contact .contact-ways .tpl-card { padding: 0.8rem 1.1rem; gap: 0.15rem; min-height: 48px; align-content: center; }
+.c6-contact .contact-ways .tpl-card span { font-size: 0.92rem; }
+.c6-hours { margin: 1.2rem 0 0; }
+.c6-hours .contact-facts { margin: 0; }
+.c6-hours .contact-facts > div:last-child { border-bottom: 0; }
+.c6-hours + p { margin-top: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.c6-about .c6-fold, .c6-security .c6-fold:first-of-type { margin-top: 1.4rem; }
+.c6-about .c6-fold + .actions { margin-top: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.c6-security .c6-fold:last-of-type + p { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.c6-err-alt { margin: 0.6rem 0 0; }
+.c6-err-alt a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.6rem; }
+
+/* Where we serve: the list is a list of names; the detail lives on each page */
+.c6-places .tpl-card span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 640px) {
+  .c6-places .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .c6-places .tpl-card { padding: 0.65rem 0.8rem; min-height: 52px; align-content: center; }
+  .c6-places .tpl-card strong { font-size: 0.98rem; line-height: 1.25; }
+  .c6-places .tpl-card span { display: none; }
+}
+
+/* One place */
+.c6-readmore { margin: 0 0 1.2rem; }
+.c6-readmore > summary { border-top: 0; justify-content: flex-start; }
+.c6-readmore > summary::after { margin-left: 0.2rem; }
+.c6-readmore[open] { padding-bottom: 0; }
+.c6-svc-more { margin-top: 0.9rem; }
+.c6-svc-more > summary { border-top: 0; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0.4rem 1rem; }
+.c6-svc-more > summary::after { margin-left: 0.3rem; }
+.c6-svc-more[open] > summary { margin-bottom: 0.9rem; }
+.c6-svc-more[open] { padding-bottom: 0; }
+.c6-steps { list-style: none; padding: 0; margin: 0.6rem 0 1rem; counter-reset: c6step; border-bottom: 1px solid var(--line); }
+.c6-steps > li { counter-increment: c6step; }
+.c6-steps summary::before { content: counter(c6step); flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.9rem; font-weight: 700; }
+.c6-steps summary { color: var(--ink); }
+.c6-steps .c6-fold > p { margin: 0 0 0 2.2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c6-fold > summary::after, .c6-panel-fold > summary::after { transition: none; }
+  .c6-contact .office-chip.is-open i { animation: none; }
+}
+
+/* Small corrections */
+@media (max-width: 700px) {
+  .c6-file-more > summary small { display: none; }
+  [data-c6-pane] [id], [data-c6-pane][id] { scroll-margin-top: 9rem; }
+}

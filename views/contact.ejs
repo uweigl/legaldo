@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section contact-page">
+<section class="wrap narrow section contact-page c6-contact">
   <p class="eyebrow"><%= tr('Contacto', 'Contact') %></p>
   <h1><%= tr('Hable con la firma', 'Talk to the firm') %></h1>
   <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
@@ -7,18 +7,20 @@
   <ul class="tpl-grid plain contact-ways">
     <% if (user && user.role !== 'admin') { %><li><a class="tpl-card" href="/portal"><strong><span aria-hidden="true">💬 </span><%= tr('Escribir a mi abogado', 'Write to my lawyer') %></strong><span><%= tr('Abra su caso en el portal y use Mensajes.', 'Open your case in the portal and use Messages.') %></span></a></li><% } %>
     <li><a class="tpl-card" href="/empezar"><strong><span aria-hidden="true">📝 </span><%= user ? tr('Enviar un caso nuevo', 'Send a new case') : tr('Enviar mi caso', 'Send my case') %></strong><span><%= tr('Elija el servicio, vea el precio y cuéntenos qué necesita.', 'Pick the service, see the price and tell us what you need.') %></span></a></li>
-    <li><a class="tpl-card" href="/portal/consulta"><strong><span aria-hidden="true">📅 </span><%= tr('Agendar una consulta', 'Book a consultation') %></strong><span><%= tr('Por videollamada o teléfono, con un abogado. De lunes a viernes, de 9:00 a. m. a 5:00 p. m., hora dominicana.', 'By video call or phone, with a lawyer. Monday to Friday, 9:00 a.m. to 5:00 p.m., Dominican time.') %></span></a></li>
+    <li><a class="tpl-card" href="/portal/consulta"><strong><span aria-hidden="true">📅 </span><%= tr('Agendar una consulta', 'Book a consultation') %></strong><span><%= tr('Por videollamada o teléfono, con un abogado.', 'By video call or phone, with a lawyer.') %></span></a></li>
     <% if (has.phone) { %><li><a class="tpl-card" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener"><strong><span aria-hidden="true">🟢 </span>WhatsApp</strong><span><%= firm.phoneDisplay %> · <%= tr('abre la aplicación de WhatsApp', 'opens the WhatsApp app') %></span></a></li><% } %>
     <% if (has.email) { %><li><a class="tpl-card" href="mailto:<%= firm.email %>"><strong><span aria-hidden="true">✉️ </span><%= tr('Correo', 'Email') %></strong><span><%= firm.email %></span></a></li><% } %>
   </ul>
   <p class="safe-note"><span aria-hidden="true">🔒 </span><%= tr('Para proteger su confidencialidad, los detalles y documentos de su caso se tratan solo dentro del portal.', 'To protect your confidentiality, the details and documents of your case are handled only inside the portal.') %><% if (has.phone || has.email) { %> <%= tr('No los envíe por WhatsApp ni por correo.', 'Please do not send them by WhatsApp or email.') %><% } %></p>
-  <h2><%= tr('Horario', 'Hours') %></h2>
+  <details class="c6-fold c6-hours">
+  <summary><h2><%= tr('Horario y ubicación', 'Hours and location') %></h2></summary>
   <dl class="contact-facts">
     <div><dt><%= tr('Oficina digital', 'Digital office') %></dt><dd><%= tr('Abierta las 24 horas, los 7 días de la semana: puede enviar su caso, documentos y mensajes a cualquier hora.', 'Open 24 hours a day, 7 days a week: you can send your case, documents and messages at any time.') %></dd></div>
     <div><dt><%= tr('Consultas con un abogado', 'Consultations with a lawyer') %></dt><dd><%= tr('De lunes a viernes, de 9:00 a. m. a 5:00 p. m., hora de Santo Domingo. Al agendar verá las horas también en su hora local.', 'Monday to Friday, 9:00 a.m. to 5:00 p.m., Santo Domingo time. When booking you also see the times in your local time.') %></dd></div>
     <div><dt><%= tr('Dónde estamos', 'Where we are') %></dt><dd><%= firm.address %>. <%= tr('Todo se hace en línea; no necesita visitar una oficina.', 'Everything is done online; you do not need to visit an office.') %></dd></div>
     <div><dt><%= tr('Abogado responsable', 'Responsible lawyer') %></dt><dd><%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></dd></div>
   </dl>
+  </details>
   <p><a href="/preguntas"><%= tr('Ver las preguntas frecuentes', 'See the frequently asked questions') %></a></p>
 </section>
 <%- include('partials/bottom') %>

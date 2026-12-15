@@ -37,7 +37,7 @@
   </p>
   <p class="filter-count" id="ux7-count" role="status" aria-live="polite" data-ux7-count
     data-one="<%= tr('1 plantilla coincide', '1 template matches') %>" data-many="<%= tr('{n} plantillas coinciden', '{n} templates match') %>"><% if (q) { %><%= shown.size === 1 ? tr('1 plantilla coincide', '1 template matches') : tr(shown.size + ' plantillas coinciden', shown.size + ' templates match') %> · <a href="/plantillas"><%= tr('Ver todas', 'Show all') %></a><% } %></p>
-  <nav class="filters" aria-label="<%= tr('Categorías', 'Categories') %>"<%= q ? ' hidden' : '' %>>
+  <nav class="filters c5-topics" data-c5-tabs="tpl" aria-label="<%= tr('Categorías', 'Categories') %>"<%= q ? ' hidden' : '' %>>
     <% categories.forEach((c) => { const n = templates.filter((t) => t.category === c.id).length; if (!n) return; %><a href="#<%= c.id %>"><%= L(c.name) %> <span class="count"><%= n %></span></a><% }) %>
   </nav>
   <p class="empty" data-tpl-none<%= q && !shown.size ? '' : ' hidden' %>><%= tr('Ninguna plantilla coincide. Pruebe con otra palabra (por ejemplo «alquiler» en vez de «arriendo»), o pida que un abogado redacte lo que necesita.', 'No template matches. Try another word, or have a lawyer draft what you need.') %> <a href="/empezar?servicio=contrato"><%= tr('Pedir un documento', 'Request a document') %></a></p>
@@ -49,7 +49,7 @@
 <% } %>
 
 <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; const vis = items.filter((t) => shown.has(t.id)).length; %>
-<section class="wrap section-tight tpl-section" id="<%= c.id %>"<%= vis ? '' : ' hidden' %>>
+<section class="wrap section-tight tpl-section c5-panel" id="<%= c.id %>"<%= vis ? '' : ' hidden' %>>
   <h2 class="icon-head"><img src="/img/cat-<%= c.id %>.svg" alt="" width="48" height="48" loading="lazy"><%= L(c.name) %></h2>
   <div class="tpl-grid">
     <% items.forEach((t) => { %>

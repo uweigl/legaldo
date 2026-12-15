@@ -4,15 +4,24 @@
   <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.') }) %>
   <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const initial = (t) => t.term.normalize('NFD').replace(/[^A-Za-z]/g, '')[0].toUpperCase(); const letters = [...new Set(sorted.map(initial))]; %>
-  <nav class="filters" id="letras" aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
+  <div class="c5-find" data-c5-find hidden>
+    <label for="c5-q"><%= tr('Busque una palabra', 'Find a word') %></label>
+    <input id="c5-q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="c5-terms">
+  </div>
+  <nav class="filters c5-letters" id="letras" data-c5-tabs aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
+  <p class="empty" data-c5-none role="status" hidden><%= tr('Ningún término coincide. Pruebe con otra palabra.', 'No term matches. Try another word.') %></p>
+  <div id="c5-terms">
   <% letters.forEach((l) => { %>
-  <h2 id="letra-<%= l %>"><%= l %></h2>
+  <div class="c5-panel" id="letra-<%= l %>">
+  <h2><%= l %></h2>
   <dl class="glossary"><% sorted.filter((t) => initial(t) === l).forEach((t) => { const s = services.byId[t.service]; %>
     <dt id="<%= encodeURIComponent(t.term) %>"><%= t.term %><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %></dt>
     <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios/<%= s.id %>"><%= L(s.name) %>&nbsp;→</a><% } %></dd>
   <% }) %></dl>
+  </div>
   <% }) %>
-  <p><a href="#letras"><%= tr('Volver al índice de letras', 'Back to the letter index') %> ↑</a></p>
+  </div>
+  <p class="c5-nojs"><a href="#letras"><%= tr('Volver al índice de letras', 'Back to the letter index') %> ↑</a></p>
   <p class="hint"><%= tr('Definiciones generales con fines informativos; no sustituyen el consejo de un abogado sobre su caso.', 'General definitions for information only; they do not replace a lawyer’s advice on your case.') %> <a href="/preguntas"><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></a></p>
 </section>
 <%- include('partials/bottom') %>

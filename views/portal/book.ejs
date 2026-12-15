@@ -35,7 +35,8 @@
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Día y hora', '1. Day and time') %></legend>
-      <p class="safe-note">📅 <%= tr('Las consultas con el abogado se agendan de lunes a viernes, de 9:00 a. m. a 5:00 p. m., con 12 horas de anticipación. Su portal recibe casos, documentos y mensajes las 24 horas.', 'Consultations with the lawyer are booked Monday to Friday, 9:00 am to 5:00 pm, with 12 hours’ notice. Your portal takes cases, documents and messages 24 hours a day.') %></p>
+      <details class="calm4-note"><summary>📅 <%= tr('Lunes a viernes, de 9:00 a. m. a 5:00 p. m.', 'Monday to Friday, 9:00 am to 5:00 pm') %></summary>
+        <p><%= tr('Las consultas con el abogado se agendan de lunes a viernes, de 9:00 a. m. a 5:00 p. m., con 12 horas de anticipación. Su portal recibe casos, documentos y mensajes las 24 horas.', 'Consultations with the lawyer are booked Monday to Friday, 9:00 am to 5:00 pm, with 12 hours’ notice. Your portal takes cases, documents and messages 24 hours a day.') %></p></details>
       <p class="ux4-tz" id="ux4-tz" role="note"
          data-same="<%= tr('Su dispositivo tiene la misma hora que Santo Domingo: los horarios son su hora local.', 'Your device is on the same time as Santo Domingo: these are your local times.') %>"
          data-ahead="<%= tr('Usted va {d} por delante de Santo Domingo (zona horaria de su dispositivo: {z}). Cada horario muestra la hora dominicana y, debajo, su hora.', 'You are {d} ahead of Santo Domingo (your device’s time zone: {z}). Each time shows Dominican time and, below it, your time.') %>"
@@ -63,8 +64,9 @@
         </div>
       <% }) %>
     </fieldset>
+    <p class="hint calm4-pick" data-calm4-pick hidden><%= tr('Elija una hora para continuar.', 'Pick a time to continue.') %></p>
 
-    <fieldset>
+    <fieldset data-calm4-later>
       <legend><%= tr('2. Detalles', '2. Details') %></legend>
       <div class="field">
         <span class="label" id="mode-label"><%= tr('¿Cómo prefiere la consulta?', 'How would you like to meet?') %></span>
@@ -103,12 +105,12 @@
       <p class="ux4-summary-mine" data-mine-line hidden></p>
       <p data-mode-line></p>
     </div>
-    <ol class="ux4-next">
+    <ol class="ux4-next" data-calm4-later>
       <li><%= rs ? tr('Usted confirma el cambio aquí.', 'You confirm the change here.') : tr('Usted envía la solicitud aquí.', 'You send the request here.') %></li>
       <li><%= tr('El abogado la confirma y le llega un correo.', 'The lawyer confirms it and you get an email.') %></li>
       <li><%= tr('La consulta queda en su portal, en «Próximas consultas». Desde allí puede cambiarla o cancelarla.', 'The consultation stays in your portal under “Upcoming consultations”. You can change or cancel it from there.') %></li>
     </ol>
-    <div><button class="btn btn-xl btn-block" type="submit">📅 <%= rs ? tr('Confirmar el cambio', 'Confirm the change') : tr('Solicitar consulta', 'Request consultation') %></button></div>
+    <div data-calm4-later><button class="btn btn-xl btn-block" type="submit">📅 <%= rs ? tr('Confirmar el cambio', 'Confirm the change') : tr('Solicitar consulta', 'Request consultation') %></button></div>
   </form>
   <% } %>
 </section>

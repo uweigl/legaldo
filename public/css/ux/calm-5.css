@@ -1,0 +1,93 @@
+/* Calm layer 5: free resources (tools, templates, guides, glossary, questions, verifier). */
+
+/* Folded by the script; printing shows every group again */
+.c5-off { display: none !important; }
+@media print { .c5-panel.c5-off, .glossary .c5-off { display: revert !important; } }
+.c5-js .c5-nojs { display: none; }
+
+/* ---------- Chips that choose one group ---------- */
+nav.c5-tabs { margin: 1rem 0 1.25rem; }
+nav.c5-tabs a, .c5-topics a { min-height: 44px; display: inline-flex; align-items: center; padding: 0.4rem 1rem; }
+nav.c5-tabs a[aria-current] { background: var(--teal); border-color: var(--teal); color: #fff; }
+nav.c5-tabs a[aria-current]:hover { background: var(--teal); color: #fff; transform: none; }
+nav.c5-tabs a:focus-visible { outline: 3px solid var(--gold, #c9a227); outline-offset: 2px; }
+.c5-letters a { min-width: 44px; justify-content: center; padding: 0.4rem 0.5rem; }
+.c5-js .c5-letters { gap: 0.35rem; }
+/* The chosen chip already names the group */
+.c5-js .c5-panel > h2:first-child { margin-top: 0.5rem; }
+@media (max-width: 640px) {
+  /* Many chips: one row that scrolls sideways instead of a wall of pills */
+  nav.c5-tabs.c5-topics { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0.3rem 1.25rem 0.6rem; scrollbar-width: thin; }
+  nav.c5-tabs.c5-topics a { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+}
+
+/* ---------- Glossary ---------- */
+.c5-find { margin: 1.25rem 0 0.25rem; display: grid; gap: 0.35rem; }
+.c5-find label { font-weight: 600; }
+.c5-find input { width: 100%; min-height: 48px; padding: 0.6rem 0.9rem; font: inherit; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); }
+.c5-find input:focus-visible { outline: 3px solid var(--gold, #c9a227); outline-offset: 2px; }
+.glossary dt { scroll-margin-top: 6rem; }
+.glossary dt.c5-hit, .glossary dt.c5-hit + dd { background: var(--gold-soft); box-shadow: -0.6rem 0 0 var(--gold-soft), 0.6rem 0 0 var(--gold-soft); }
+.glossary dt.c5-hit { border-radius: 8px 8px 0 0; padding-top: 0.3rem; }
+.glossary dt.c5-hit + dd { border-radius: 0 0 8px 8px; padding-bottom: 0.4rem; }
+
+/* ---------- Questions ---------- */
+.c5-faq > details > summary { min-height: 44px; display: list-item; padding: 0.55rem 0; margin: 0; }
+.c5-faq > details { padding: 0.3rem 0; }
+.c5-faq > details[open] { padding-bottom: 1rem; }
+.c5-faq + .panel, .c5-faq:last-of-type { margin-bottom: 2rem; }
+
+/* ---------- Guides index ---------- */
+.c5-guides-head { padding-bottom: 0; }
+.c5-guides .card-icon { display: none; }
+.c5-guides .tpl-card { padding: 0.9rem 1.1rem; }
+.c5-js .c5-guides.c5-panel { padding-top: 0.5rem; }
+
+/* ---------- Tools index: compact rows on a phone ---------- */
+@media (max-width: 640px) {
+  .t8-index .filters { display: none; }
+  .t8-index .tpl-grid { gap: 0.6rem; }
+  .t8-index .tpl-card { grid-template-columns: 40px 1fr; column-gap: 0.85rem; row-gap: 0.15rem; padding: 0.85rem 1rem; align-items: start; }
+  .t8-index .tpl-card .card-icon { grid-row: 1 / span 2; width: 40px; height: 40px; margin: 0; }
+  .t8-index .tpl-card strong { font-size: 1.02rem; line-height: 1.3; }
+  .t8-index .tpl-card span { font-size: 0.9rem; line-height: 1.4; }
+  .t8-index .t8-group { margin: 1.6rem 0 0.7rem; font-size: 1.2rem; }
+}
+
+/* ---------- Tool results: folds ---------- */
+details.c5-again, details.c5-fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 0 1.1rem; margin: 1.5rem 0 1rem; }
+details.c5-again > summary, details.c5-fold > summary { min-height: 48px; display: flex; align-items: center; gap: 0.5rem; margin: 0; list-style: none; }
+details.c5-again > summary::-webkit-details-marker, details.c5-fold > summary::-webkit-details-marker { display: none; }
+details.c5-again > summary::before, details.c5-fold > summary::before { content: "▸"; color: var(--muted); transition: transform 0.2s ease; }
+details.c5-again[open] > summary::before, details.c5-fold[open] > summary::before { transform: rotate(90deg); }
+details.c5-again[open], details.c5-fold[open] { padding-bottom: 1.1rem; }
+details.c5-again > summary:focus-visible, details.c5-fold > summary:focus-visible { outline: 3px solid var(--gold, #c9a227); outline-offset: 2px; border-radius: 8px; }
+details.c5-facts > summary { margin: 0; padding: 0.6rem 0; }
+details.c5-facts .t8-facts { margin-top: 0.3rem; }
+/* The figure is the answer: it leads the panel */
+.t8-tool .t8-total { font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.15; margin: 0.2rem 0 0.4rem; overflow-wrap: anywhere; }
+nav.c5-tabs .count { margin-left: 0.4rem; }
+@media (prefers-reduced-motion: reduce) { details.c5-again > summary::before, details.c5-fold > summary::before { transition: none; } }
+/* Print and share sit quietly under the result */
+.t8-tool .t8-share { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+
+/* ---------- One question at a time ---------- */
+.c5-stepping .t8-progress { display: none; }
+.c5-step-bar { display: grid; gap: 0.4rem; margin: 0 0 0.5rem; }
+.c5-step-label { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.c5-step-meter { width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); appearance: none; -webkit-appearance: none; }
+.c5-step-meter::-webkit-progress-bar { background: var(--line); border-radius: 999px; }
+.c5-step-meter::-webkit-progress-value { background: var(--teal); border-radius: 999px; }
+.c5-step-meter::-moz-progress-bar { background: var(--teal); border-radius: 999px; }
+.c5-stepping fieldset { min-height: 9.5rem; }
+.c5-stepping fieldset legend { font-size: 1.15rem; line-height: 1.4; }
+.c5-step-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.c5-step-nav .btn { min-height: 48px; }
+
+/* ---------- Template library: a wide screen also opens each category with two rows ---------- */
+@media (min-width: 641px) {
+  .tpl-section.is-short .tpl-more { display: block; margin: 1rem 0 0; text-align: center; }
+  body.tpl-searching .tpl-more { display: none; }
+  body:not(.tpl-searching) .tpl-section.is-short .tpl-card:nth-child(n+9) { display: none; }
+  .tpl-section:not(.is-short) .tpl-more { display: block; margin: 1rem 0 0; text-align: center; }
+}

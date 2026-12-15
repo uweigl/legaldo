@@ -10,6 +10,19 @@
     </div>
   </div>
   <% if (L(f.summary)) { %><p class="leo-file-sum"><strong><%= tr('En una línea:', 'In one line:') %></strong> <%= L(f.summary) %><% if (f.deadline) { %> <span class="badge badge-waiting_client">⏰ <%= tr('menciona un plazo o audiencia', 'mentions a deadline or hearing') %></span><% } %></p><% } %>
+  <% if (f.missing.length) { %>
+    <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
+    <% if (f.clientLeft) { %>
+      <form method="post" action="/admin/casos/<%= c.id %>/recordar" class="leo-remind">
+        <%- csrfField %>
+        <button class="btn btn-small btn-ghost" type="submit">🦉 <%= tr('Que Leo se lo recuerde', 'Have Leo remind them') %></button>
+        <span class="hint"><%= f.reminded ? tr('Último recordatorio: ', 'Last reminder: ') + fmtDateTime(f.reminded) + '. ' : '' %><%= tr('Leo se lo sigue pidiendo en su portal; el correo no menciona detalles del caso.', 'Leo keeps asking in their portal; the email mentions no case details.') %></span>
+      </form>
+    <% } %>
+  <% } %>
+  <% f.docs.items.filter((x) => x.skipped).forEach((x) => { %><p class="c6-skipped">⚠️ <%= L(x.label) %>: <strong class="leo-flag"><%= tr('El cliente dice que no lo tiene', 'The client says they do not have it') %><%= x.skipped !== '-' ? ': «' + x.skipped + '»' : '' %></strong></p><% }) %>
+  <details class="c6-fold c6-file-more">
+  <summary><%= tr('Ver el expediente completo', 'See the full file') %> <small>📝 <%= f.info.done %>/<%= f.info.total %> · 📁 <%= f.docs.done %>/<%= f.docs.total %> · 💳 <%= f.pay.done ? '✓' : '○' %></small></summary>
   <div class="leo-file-cols">
     <div>
       <h3>📝 <%= tr('Información', 'Information') %> <small><%= f.info.done %>/<%= f.info.total %></small></h3>
@@ -27,14 +40,5 @@
       <p class="<%= f.pay.done ? '' : 'is-missing' %>"><%= f.pay.done ? '✓' : '○' %> <%= payName %></p>
     </div>
   </div>
-  <% if (f.missing.length) { %>
-    <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
-    <% if (f.clientLeft) { %>
-      <form method="post" action="/admin/casos/<%= c.id %>/recordar" class="leo-remind">
-        <%- csrfField %>
-        <button class="btn btn-small btn-secondary" type="submit">🦉 <%= tr('Que Leo se lo recuerde', 'Have Leo remind them') %></button>
-        <span class="hint"><%= f.reminded ? tr('Último recordatorio: ', 'Last reminder: ') + fmtDateTime(f.reminded) + '. ' : '' %><%= tr('Leo se lo sigue pidiendo en su portal; el correo no menciona detalles del caso.', 'Leo keeps asking in their portal; the email mentions no case details.') %></span>
-      </form>
-    <% } %>
-  <% } %>
+  </details>
 </section>

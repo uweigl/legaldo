@@ -1,52 +1,69 @@
 <%- include('partials/top') %>
-<section class="wrap section page-head">
+<% const PEEK = 6; const nSvc = areaServices.length; %>
+<section class="wrap section page-head a2-head">
   <p class="eyebrow"><a href="/servicios"><%= tr('Servicios', 'Services') %></a> · <%= L(area.name) %></p>
   <h1 class="icon-head"><img src="/img/area-<%= area.id %>.svg" alt="" width="48" height="48"><%= L(copy.h1) %></h1>
   <p class="lead"><%= L(area.blurb) %></p>
   <p class="actions">
     <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
-    <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+    <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
   </p>
 </section>
 
-<section class="wrap narrow section-tight">
-  <% copy.intro.forEach((p) => { %><p><%= L(p) %></p><% }) %>
+<section class="wrap section-tight a2-intro">
+  <p><%= L(copy.intro[0]) %></p>
+  <% if (copy.intro.length > 1) { %>
+  <details class="c2-fold c2-fold-quiet">
+    <summary><%= tr('Más sobre esta área', 'More about this area') %></summary>
+    <% copy.intro.slice(1).forEach((p) => { %><p><%= L(p) %></p><% }) %>
+  </details>
+  <% } %>
 </section>
 
 <section class="wrap section-tight" id="servicios">
   <h2><%= tr('Servicios y honorarios', 'Services and fees') %></h2>
   <p class="hint"><%= tr('Los honorarios publicados son los de la firma; los impuestos y tasas del Estado son aparte. Cuando los honorarios son un porcentaje, usted recibe por escrito, antes de contratar, sobre qué suma se calcula.', 'Published fees are the firm’s; government taxes and fees are separate. When the fee is a percentage, you receive in writing, before you hire, the sum it is calculated on.') %></p>
-  <div class="tpl-grid">
+  <% if (nSvc > 12) { %>
+  <label class="big-search a2-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar en esta área', 'Search this area') %></span>
+    <input type="search" data-filter-input="#area-svc" enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Buscar en esta área', 'Search this area') %>"></label>
+  <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
+  <% } %>
+  <ul class="a2-list" id="area-svc" data-a2-list>
     <% areaServices.forEach((s) => { %>
-      <a class="tpl-card" href="/servicios/<%= s.id %>">
-        <strong><%= L(s.name) %></strong>
-        <span><%= L(s.summary) %></span>
-        <span><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee') %>: <% } %><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <%= L(s.per) %><% } %><% if (s.time) { %> · <%= L(s.time) %><% } %></span>
+    <li class="a2-row" data-filter-item data-keywords="<%= s.name.es %> <%= s.name.en %> <%= s.summary.es %> <%= s.summary.en %>">
+      <a href="/servicios/<%= s.id %>">
+        <span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span>
+        <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee') %>: <% } %></span><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></span>
       </a>
+    </li>
     <% }) %>
-  </div>
-  <p><a class="more" href="/servicios#<%= area.id %>"><%= tr('Ver esta área en el catálogo completo', 'See this area in the full catalog') %> →</a></p>
+  </ul>
+  <% if (nSvc > PEEK) { %><p class="cat-more a2-more"><button type="button" class="btn btn-ghost" data-a2-more aria-expanded="false" aria-controls="area-svc" data-closed="<%= tr('Ver los ' + nSvc + ' servicios y sus precios', 'See all ' + nSvc + ' services and prices') %>" data-opened="<%= tr('Ver menos', 'Show fewer') %>" hidden><%= tr('Ver los ' + nSvc + ' servicios y sus precios', 'See all ' + nSvc + ' services and prices') %></button></p><% } %>
+  <p class="a2-catalog"><a class="more" href="/servicios#<%= area.id %>"><%= tr('Ver esta área en el catálogo completo', 'See this area in the full catalog') %> →</a></p>
 </section>
 
+<% if (areaGuides.length || areaTools.length) { %>
+<section class="wrap section-tight a2-extras">
 <% if (areaGuides.length) { %>
-<section class="wrap section-tight" id="guias">
-  <h2><%= tr('Guías relacionadas', 'Related guides') %></h2>
+<details class="c2-fold" id="guias">
+  <summary><h2><%= tr('Guías relacionadas', 'Related guides') %></h2> <small><%= areaGuides.length %></small></summary>
   <div class="tpl-grid">
     <% areaGuides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
   </div>
-</section>
+</details>
 <% } %>
-
 <% if (areaTools.length) { %>
-<section class="wrap section-tight" id="herramientas">
-  <h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2>
+<details class="c2-fold" id="herramientas">
+  <summary><h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2> <small><%= areaTools.length %></small></summary>
   <div class="tpl-grid">
     <% areaTools.forEach((t) => { %><a class="tpl-card" href="/herramientas/<%= t.id %>"><img class="card-icon" src="/img/tool-<%= t.id %>.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(t.name) %></strong><span><%= L(t.text) %></span></a><% }) %>
   </div>
+</details>
+<% } %>
 </section>
 <% } %>
 
-<section class="wrap narrow section" id="preguntas">
+<section class="wrap narrow section a2-faq s2-faq" id="preguntas">
   <h2><%= tr('Preguntas frecuentes', 'Common questions') %></h2>
   <% faqs.forEach((f) => { %>
   <details>
@@ -58,14 +75,14 @@
   <div class="panel panel-accent">
     <h2><%= tr('Cuéntenos su caso', 'Tell us about your case') %></h2>
     <p><%= tr('Enviar su caso no tiene costo ni compromiso. Un abogado lo revisa y le responde por su portal.', 'Sending your case is free and without obligation. A lawyer reviews it and replies through your portal.') %></p>
-    <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></p>
+    <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a> <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></p>
   </div>
 </section>
 
 <section class="wrap section-tight" id="otras-areas">
   <h2><%= tr('Otras áreas', 'Other areas') %></h2>
-  <div class="tpl-grid">
-    <% otherAreas.forEach((a) => { %><a class="tpl-card" href="/areas/<%= a.id %>"><img class="card-icon" src="/img/area-<%= a.id %>.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(a.name) %></strong><span><%= L(a.blurb) %></span></a><% }) %>
-  </div>
+  <nav class="cat-tiles a2-others" aria-label="<%= tr('Otras áreas', 'Other areas') %>">
+    <% otherAreas.forEach((a) => { %><a class="cat-tile" href="/areas/<%= a.id %>" title="<%= L(a.blurb) %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40" loading="lazy"><span><b><%= L(a.name) %></b></span></a><% }) %>
+  </nav>
 </section>
 <%- include('partials/bottom') %>

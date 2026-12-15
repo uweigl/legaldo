@@ -1,0 +1,72 @@
+/* Calm 3: starting a case and getting in (intake, sign in, register, password recovery).
+   Loaded after style.css, so same-specificity rules here win. */
+
+/* ---- Text Leo already says: one voice at a time on a phone ---- */
+@media (max-width: 640px) { html.js .calm3-desk { display: none; } }
+.calm3-dup { display: none; }
+
+/* ---- Leo's live bubble on /empezar ---- */
+.calm3-mark { display: block; height: 0; }
+/* Without JavaScript he cannot react to the form, so he does not follow the reader */
+html:not(.js) .guide-live { position: static; }
+/* Where he is introduced, he says his whole sentence (it was cut to two lines on a phone) */
+.guide-live:not(.is-stuck) .guide-say [data-lia-text] { display: inline; overflow: visible; -webkit-line-clamp: unset; }
+/* Once stuck to the top: a slim strip with its own background, so nothing shows through or hides behind the owl */
+.guide-live.is-stuck { align-items: center; gap: 0.6rem; padding-block: 0.3rem; }
+.guide-live.is-stuck::before { content: ""; position: absolute; inset: -8px 0 0; z-index: -1; background: #f2efea; box-shadow: 0 0 0 100vmax #f2efea; clip-path: inset(0 -100vmax -1px); border-bottom: 1px solid var(--line); }
+.guide-live.is-stuck .leo-live, .guide-live.is-stuck .guide-bird { width: 44px; height: 44px; animation: none; }
+.guide-live.is-stuck .guide-say { display: flex; align-items: center; gap: 0.4rem; flex: 1; max-width: none; min-height: 0; padding: 0.15rem 0.25rem 0.15rem 0.8rem; font-size: 0.9rem; line-height: 1.3; border-radius: 14px; box-shadow: none; overflow: visible; -webkit-line-clamp: unset; animation: none; }
+.guide-live.is-stuck .guide-say::before { top: 50%; width: 12px; height: 12px; margin-top: -6px; left: -8px; }
+.guide-live.is-stuck .guide-say > strong { display: none; }
+.guide-live.is-stuck .guide-say [data-lia-text] { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* "Reply to Leo" stays one tap away as a round icon (its name is still read out) */
+.guide-live.is-stuck .guide-say .leo-talk-btn { flex: none; width: 44px; height: 44px; margin: 0; padding: 0 0 0 0.72rem; border-radius: 50%; font-size: 1.05rem; line-height: 44px; overflow: hidden; white-space: pre; word-spacing: 3rem; text-align: left; }
+/* Fields, legends and the picker stop below the strip instead of under it */
+html:has(.guide-live) { scroll-padding-top: 9.5rem; }
+html:has(.guide-live) .pk, html:has(.guide-live) .pk .pk-group { scroll-margin-top: 0.5rem; }
+html:has(.guide-live) .form fieldset { scroll-margin-top: 1rem; }
+
+/* ---- The service picker ---- */
+/* "I am not sure" stays easy to find but stops shouting: no red next to the gold */
+.pk .pk-other em { color: var(--muted); font-weight: 500; white-space: normal; }
+.calm3-areas { display: none; }
+@media (min-width: 641px) {
+  /* examples: one tidy row */
+  .pk-quick-row .pk-chip[data-pk-q]:nth-of-type(n+7) { display: none; }
+}
+@media (max-width: 640px) {
+  /* examples and remembered services: one row that slides sideways instead of three stacked rows */
+  .pk-js .pk-quick-row { flex-wrap: nowrap; overflow-x: auto; overflow-wrap: normal; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; margin: 0 0 0.3rem; padding: 4px 2.2rem 4px 3px; min-width: 0; max-width: 100%; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.4rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.4rem), transparent); }
+  .pk-js .pk-quick { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .pk-js .pk-quick[hidden] { display: none; }
+  [data-pk-form] fieldset { min-width: 0; }
+  .pk-js .pk-quick-row::-webkit-scrollbar { display: none; }
+  .pk-js .pk-quick-row > * { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  /* areas: one control, then the grid */
+  .pk-tiles.calm3-fold > .pk-or { display: none; }
+  .pk-tiles.calm3-fold > .calm3-areas:not([hidden]) { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; min-height: 48px; padding: 0.5rem 0.9rem; font: inherit; font-weight: 600; color: var(--teal); text-align: left; background: var(--paper); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
+  .calm3-areas small { margin-left: auto; font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+  .calm3-areas::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin: -0.2rem 0.2rem 0 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; }
+  .calm3-areas[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 0.25rem; }
+  .calm3-areas:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .pk-tiles.calm3-fold:not(.is-open) > .pk-tile { display: none; }
+  .pk-tiles.calm3-fold.is-open > .pk-tile { animation: calm3-in 0.3s ease-out backwards; }
+}
+@keyframes calm3-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pk-tiles.calm3-fold.is-open > .pk-tile { animation: none; }
+  .calm3-areas::after { transition: none; }
+}
+
+/* ---- Password recovery ---- */
+@media (max-width: 640px) { .calm3-illus { max-width: 120px; margin-bottom: 0.4rem; } }
+details.calm3-more { border: 0; padding: 0; margin: 1rem 0; }
+details.calm3-more > summary { margin: 0; min-height: 44px; display: flex; align-items: center; gap: 0.5rem; list-style: none; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+details.calm3-more > summary::-webkit-details-marker { display: none; }
+details.calm3-more > summary::after { content: "+"; display: inline-block; font-weight: 700; text-decoration: none; }
+details.calm3-more[open] > summary::after { content: "−"; }
+details.calm3-more > summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+details.calm3-more > p { margin: 0.2rem 0 0; }
+
+/* "No results" already offers "I am not sure" as a button: the card below would say it twice */
+.pk-results:has(.pk-none:not([hidden])) + .pk-other { display: none; }

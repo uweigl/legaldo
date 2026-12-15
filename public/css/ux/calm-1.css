@@ -1,0 +1,147 @@
+/* calm-1: the home page says one thing at a time */
+
+/* ---- Folding helpers (built by calm-1.js; without JS nothing is folded) ---- */
+.c1-fold-btn { display: none; }
+.c1-fold-btn, .c1-more-btn, .c1-acc-btn { font: inherit; color: inherit; cursor: pointer; }
+.c1-acc-btn { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; width: 100%; min-height: 44px; padding: 0; background: none; border: 0; text-align: left; font-weight: inherit; }
+.c1-acc-btn::after { content: "+"; flex: none; font-weight: 400; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+.c1-acc-btn[aria-expanded="true"]::after { content: "–"; }
+.c1-acc-btn:focus-visible, .c1-fold-btn:focus-visible, .c1-more-btn:focus-visible, .c1-quote-btn:focus-visible { outline: 3px solid var(--ambar, #e9b13c); outline-offset: 3px; border-radius: 8px; }
+.c1-acc-closed > span { display: none; }
+
+/* ---- Hero: quieter chips, decoration at rest (all widths) ---- */
+.c1-hero::before, .c1-hero::after { animation: none; }
+.c1-hero::before { opacity: 0.5; }
+.c1-hero .stage .float { animation-name: none; }
+.c1-hero .office-chip { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+.c1-hero .office-chip.is-open i { animation-iteration-count: 3; }
+.c1-hero .abroad-chip { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 0.6rem; font-size: 0.92rem; color: var(--muted); max-width: 46ch; }
+.c1-hero .hero-note { margin-bottom: 0.5rem; }
+.c1-hero .guide-say { min-height: 0; }
+
+/* ---- Areas on a wide screen: what each area is, then one link in ---- */
+.c1-more-btn { display: flex; justify-content: center; align-items: center; min-height: 48px; margin: 1.25rem auto 0; padding: 0.6rem 1.6rem; border-radius: 14px; border: 1px solid var(--line); background: none; font-weight: 600; color: var(--teal); }
+.c1-more-btn:hover { background: #fff; border-color: var(--teal); }
+.c1-more-btn[hidden] { display: none; }
+@media (min-width: 641px) {
+  #areas .c1-more-ready:not(.c1-all) > .card:nth-child(n+9) { display: none; }
+  .c1-areas .card > ul.plain { display: none; }
+  .c1-areas .card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; column-gap: 0.75rem; align-items: center; }
+  .c1-areas .card > .area-icon { width: 2.75rem; height: 2.75rem; margin: 0; }
+  .c1-areas .card > h3 { margin: 0; }
+  .c1-areas .card > p { grid-column: 1 / -1; margin: 0.8rem 0 0; align-self: start; }
+  .c1-areas .card > p:last-child { align-self: end; }
+}
+
+/* ---- Founding fathers' quote: one at a time, changed by hand ---- */
+.patria-stage[data-c1-quotes] .patria-q:not(.is-on) { display: none; }
+.patria-stage[data-c1-quotes] .patria-q.is-on { transition: none; }
+.c1-quote-nav { align-items: center; gap: 0.4rem; }
+.c1-dots { display: flex; gap: 0.5rem; align-items: center; }
+.c1-quote-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: #cfdcf2; font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.c1-quote-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.c1-quote-btn[hidden] { display: none; }
+
+/* ---- Landscape: it moves a little and then rests ---- */
+.paisaje .pj-cloud { animation: none; }
+.paisaje .pj-bird { animation: none; transform: translate(300px, 44px); }
+.paisaje .pj-wave1, .paisaje .pj-wave2, .paisaje .pj-fronds, .paisaje .pj-sun, .paisaje .pj-flagcloth { animation-iteration-count: 2; }
+
+/* ---- Phone ---- */
+@media (max-width: 640px) {
+  /* First screen: headline, one sentence, one button */
+  .c1-hero { padding-block: 1.4rem 1.6rem; }
+  .c1-hero::before { width: 260px; height: 260px; right: -110px; top: -120px; opacity: 0.35; }
+  .c1-hero .hero-grid { gap: 1.2rem; }
+  .c1-hero .claim { display: block; padding: 0; margin: 0 0 0.5rem; background: none; border: 0; box-shadow: none; border-radius: 0; font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+  .c1-hero .claim-n { display: none; }
+  .c1-hero h1 { margin-bottom: 0.6rem; }
+  .c1-hero .lead { font-size: 1.05rem; margin-bottom: 1rem; }
+  .c1-hero .c1-wide { display: none; }
+  .c1-actions { gap: 0.25rem; margin-bottom: 0.4rem; }
+  .c1-actions .btn.c1-second { width: 100%; min-height: 44px; padding: 0.5rem; border: 0; background: none; box-shadow: none; transform: none; color: var(--teal); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .c1-actions .btn.c1-second:hover, .c1-actions .btn.c1-second:active { background: none; color: var(--teal); box-shadow: none; }
+  .c1-hero .hero-note { text-align: center; font-size: 0.9rem; margin-bottom: 1rem; }
+  .c1-hero .office-chip { display: flex; font-size: 0.9rem; }
+  .c1-hero .guide { margin: 1rem 0 0; gap: 0.6rem; }
+  .c1-hero .guide .leo-live, .c1-hero .guide .guide-bird { width: 60px; height: 60px; }
+  .c1-hero .guide-say { font-size: 0.95rem; padding: 0.6rem 0.8rem; }
+  .c1-hero .stage .float { display: none; }
+  .c1-hero .stage { translate: none; }
+  .c1-hero .case-card.tilt { transform: none !important; box-shadow: 0 12px 28px rgba(0, 45, 98, 0.22); }
+  .c1-fold-btn { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.6rem 1rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; text-align: left; font-weight: 600; color: var(--teal); }
+  .c1-fold-btn::after { content: "+"; flex: none; font-size: 1.3rem; font-weight: 400; line-height: 1; }
+  .c1-fold-btn[aria-expanded="true"]::after { content: "–"; }
+  .c1-fold-btn[aria-expanded="true"] { margin-bottom: 0.8rem; }
+  .c1-folded { display: none; }
+
+  /* Trust: four short facts, two by two */
+  .c1-trust .trust-list { grid-template-columns: 1fr 1fr; gap: 1rem 0.9rem; padding-block: 1.1rem; font-size: 0.82rem; line-height: 1.35; }
+  .c1-trust .trust-list strong { font-size: 0.98rem; line-height: 1.25; margin-bottom: 0.15rem; }
+  .c1-trust .trust-list li { padding-left: 1.75rem; }
+  .c1-trust .trust-list li::before { width: 1.25rem; height: 1.25rem; font-size: 0.7rem; }
+
+  /* Sections breathe less on a small screen */
+  .c1-who, .c1-areas, .c1-how, .c1-pledges { padding-block: 2rem; }
+
+  /* Who are you: four plain rows */
+  .c1-who .split { margin-bottom: 1rem; }
+  .c1-who .split .illus { display: none; }
+  .c1-who .lead { font-size: 1.02rem; margin-bottom: 0; }
+  .c1-who .grid-4 { gap: 0.5rem; }
+  .c1-who .who-card { flex-direction: row; align-items: center; gap: 0.8rem; padding: 0.6rem 0.9rem; min-height: 60px; }
+  .c1-who .who-card .area-icon { width: 2.4rem; height: 2.4rem; margin: 0; flex: none; }
+  .c1-who .who-name { flex: 1; font-size: 1.05rem; }
+  .c1-who .who-lead { display: none; }
+  .c1-who .who-pick { margin: 0; padding: 0; font-size: 0; }
+  .c1-who .who-pick::after { content: "→"; font-size: 1rem; color: var(--muted); font-weight: 400; }
+  .c1-who .who-card.is-me .who-pick::after { content: "✓"; color: var(--ok); font-weight: 700; }
+
+  /* Once chosen, the answer (below) replaces the question; "Cambiar" brings it back */
+  .c1-who.c1-who-set { display: none; }
+
+  /* For you: one short row per service, price in view */
+  .para-usted { padding-block: 2rem; }
+  .para-usted .pu-head { gap: 0.6rem; margin-bottom: 0.6rem; }
+  .para-usted .pu-head > img { display: none; }
+  .para-usted .pu-head h2 { font-size: 1.2rem; }
+  .para-usted > .guide { display: none; }
+  .para-usted .pu-grid { grid-template-columns: 1fr; gap: 0.5rem; margin: 0.8rem 0; }
+  .para-usted .pu-card { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; row-gap: 0.15rem; align-items: baseline; padding: 0.7rem 0.9rem; min-height: 60px; border-top-width: 3px; }
+  .para-usted .pu-card strong { grid-column: 1 / -1; font-size: 1.02rem; line-height: 1.3; }
+  .para-usted .pu-card span { display: none; }
+  .para-usted .pu-card em { margin: 0; padding: 0; font-size: 0.92rem; white-space: nowrap; }
+  .para-usted .pu-card small { font-size: 0.8rem; text-align: right; }
+
+  /* Areas: the first six, the rest one tap away */
+  #areas .c1-more-ready:not(.c1-all) > .card:nth-child(n+7) { display: none; }
+  .c1-more-btn { width: 100%; margin-top: 0.6rem; }
+
+  /* How it works: four rows, icon beside the text */
+  .c1-how .split { margin-bottom: 0.4rem; }
+  .c1-how .split .illus { display: none; }
+  .c1-how .lead { font-size: 1.02rem; }
+  .c1-how .steps { gap: 1rem; margin-top: 0.8rem; }
+  .c1-how .steps li { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.8rem; align-items: start; }
+  .c1-how .steps .step-icon { grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; margin: 0; }
+  .c1-how .steps h3 { margin: 0.1rem 0 0.15rem; font-size: 1.05rem; }
+  .c1-how .steps p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+
+  /* Pledges: titles first, detail on tap */
+  .c1-pledges .pledges { gap: 0; margin-top: 0.8rem; background: #fff; border: 1px solid rgba(0, 45, 98, 0.12); border-radius: 16px; padding: 0.2rem 1rem; }
+  .c1-pledges .pledges li { display: grid; grid-template-columns: 1.75rem 1fr; column-gap: 0.7rem; align-items: center; padding: 0.35rem 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .c1-pledges .pledges li + li { border-top: 1px solid var(--line); }
+  .c1-pledges .pledges li img { width: 1.75rem; height: 1.75rem; }
+  .c1-pledges .pledges li > span { grid-column: 2; padding-bottom: 0.6rem; }
+  .c1-pledges .pledges li:not(:has(.c1-acc-btn)) { padding-block: 0.8rem; }
+
+  /* Quote */
+  .patria { padding-block: 2rem 1.2rem; }
+  .patria .patria-kicker { margin-bottom: 0.9rem; font-size: 0.75rem; }
+  .patria .patria-q figcaption { margin-top: 0.8rem; font-size: 0.92rem; }
+  .patria .patria-dots { margin-top: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paisaje .pj-bird { transform: translate(300px, 44px); }
+}

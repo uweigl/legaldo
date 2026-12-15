@@ -16,8 +16,9 @@
     <% if (code === 403) { %><a class="btn" href="<%= url %>"><%= tr('Recargar esta página', 'Reload this page') %></a><% } %>
     <a class="btn<%= code === 403 ? ' btn-ghost' : '' %>" href="<%= home %>"><%= user ? (user.role === 'admin' ? tr('Ir a la Oficina Digital', 'Go to the Digital Office') : tr('Ir a mi portal', 'Go to my portal')) : tr('Ir al inicio', 'Go to the home page') %></a>
     <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost" href="/servicios"<% if (code === 404) { %> data-open-find<% } %>><%= code === 404 ? tr('Buscar en el sitio', 'Search the site') : tr('Ver servicios', 'See services') %></a>
-    <a class="btn btn-ghost" href="/contacto"><%= tr('Contacto', 'Contact') %></a><% } %>
+<% } %>
   </p>
+  <% if (!user || user.role !== 'admin') { %><p class="c6-err-alt"><a href="/contacto"><%= tr('Contacto', 'Contact') %></a></p><% } %>
   <p class="hint err-code"><%= tr('Código de referencia', 'Reference code') %>: <%= code %></p>
 </section>
 <%- include('partials/bottom') %>
