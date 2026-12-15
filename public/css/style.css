@@ -2954,3 +2954,13 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @keyframes leo-slip-blush { 0%, 60% { opacity: var(--warm, 0.28); } 72%, 90% { opacity: 0.85; } 100% { opacity: var(--warm, 0.28); } }
 @keyframes leo-slip-head { 0%, 22%, 100% { transform: rotate(var(--hr, 0deg)); } 30%, 54% { transform: rotate(3deg) translateY(2px); } 66%, 86% { transform: rotate(-6deg) translateY(3px); } }
 @keyframes leo-weight { 0%, 100% { transform: none; } 30% { transform: rotate(-2.6deg) translateX(-1.5px); } 70% { transform: rotate(2.6deg) translateX(1.5px); } }
+/* Goodbye: a warm wave and a smile, nothing more */
+.leo-live.mood-bye .pu { opacity: 0; }
+.leo-live.mood-bye .happy { opacity: 1; }
+.leo-live.mood-bye .cheek { opacity: 0.55; }
+.leo-live.mood-bye .head { transform: rotate(5deg); }
+.leo-live.mood-bye .wr { transform: rotate(-88deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .leo-live.mood-bye .wr { animation: leo-wave 0.6s ease-in-out infinite; }
+  .leo-live.mood-bye .head { animation: leo-hum 2.4s ease-in-out infinite; }
+}

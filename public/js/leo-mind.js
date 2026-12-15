@@ -120,8 +120,9 @@
     'visit:remember': { expr: 'content bright', line: 'remember', pri: 6, ms: 5600, push: [0.5, 0.2], bond: 0.03, every: 0 },
     'visit:unfinished': { expr: 'excited', line: 'unfinished', pri: 6, ms: 6000, push: [0.3, 0.4], sound: 'chirp', every: 0, push_: true },
     'tab:back': { expr: 'excited', line: 'tabBack', pri: 5, ms: 4200, push: [0.4, 0.4], sound: 'chirp', bond: 0.01, every: 60, push_: true },
-    'leave:intent': { expr: 'miss', line: 'leaving', pri: 6, ms: 6000, push: [-0.3, 0.2], every: 180, push_: true },
-    'leave:unfinished': { expr: 'miss', line: 'leavingUnfinished', pri: 7, ms: 7000, push: [-0.35, 0.3], sound: 'hoot', every: 180, push_: true },
+    // Leaving is met with a warm goodbye, never with guilt; these are for everyone, so they are not held back
+    'leave:intent': { expr: 'bye', line: 'leaving', pri: 5, ms: 5000, push: [0.1, 0.1], sound: 'coo', every: 180 },
+    'leave:unfinished': { expr: 'bye', line: 'leavingUnfinished', pri: 6, ms: 6500, push: [0.1, 0.1], sound: 'coo', every: 180 },
     'nudge:start': { expr: 'excited', line: 'nudgeStart', pri: 4, ms: 5500, push: [0.2, 0.4], every: 150, push_: true },
     'nudge:continue': { expr: 'determined', line: 'nudgeContinue', pri: 4, ms: 5500, push: [0.1, 0.4], every: 90, push_: true },
     'nudge:almost': { expr: 'cheer', line: 'nudgeAlmost', pri: 5, ms: 5500, push: [0.4, 0.5], every: 120, push_: true }

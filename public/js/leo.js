@@ -1,6 +1,6 @@
 /* Leo's body: connects what happens on the page to his mind (leo-mind.js) and shows what he feels.
  *
- * He rejoices, steadies, and stays beside the person. He also asks them to stay, encourages them to finish
+ * He rejoices, steadies, and stays beside the person. He says a warm goodbye, encourages them to finish
  * and celebrates when they come back (owner's decision). Two rules remain: every line must be true (no invented
  * deadlines or scarcity), and none of that pressing happens while someone is writing about loss, harm or fear.
  * Add ?leo=debug to any page with Leo on it to see his state and try every expression.
@@ -19,7 +19,7 @@
   var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
 
   var EXPR = ['night', 'focused', 'love', 'proud', 'joy', 'excited', 'tender', 'steady', 'shy', 'relieved', 'sorry',
-    'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer', 'miss'];
+    'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer', 'miss', 'bye'];
   var T = function (es, eng) { return en ? eng : es; };
   // What he says. `close` lines are for someone he already knows well.
   var LINES = {
@@ -56,8 +56,8 @@
     missed: { any: T(['¡Le extrañé! Hacía {n} días que no le veía.', '¡Por fin! {n} días sin verle; ya me hacía falta.'], ['I missed you! I had not seen you for {n} days.', 'At last! {n} days without you; I was missing you.']) },
     unfinished: { any: T(['Dejó su caso a medias y se lo guardé. ¿Lo terminamos ahora?', 'Su caso sigue aquí, esperándole. Terminémoslo hoy.'], ['You left your case half done and I kept it for you. Shall we finish it now?', 'Your case is still here, waiting for you. Let us finish it today.']) },
     tabBack: { any: T(['¡Volvió! Aquí seguía, esperándole.', '¡Qué bueno que regresó! Sigamos.'], ['You are back! I was right here, waiting.', 'So glad you came back! Let us go on.']) },
-    leaving: { any: T(['¿Ya se va? Quédese un momento más conmigo.', 'No se vaya todavía… me gusta su compañía.'], ['Leaving already? Stay with me a little longer.', 'Do not go just yet… I like your company.']) },
-    leavingUnfinished: { any: T(['¡Espere! Le falta muy poco. No me deje con su caso a medias.', '¿Se va sin terminar? Quédese; lo acabamos juntos ahora.'], ['Wait! You are almost there. Do not leave me with your case half done.', 'Leaving without finishing? Stay; we will finish it together now.']) },
+    leaving: { any: T(['Hasta pronto. Aquí estaré cuando vuelva.', 'Que le vaya bien. Vuelva cuando quiera; yo no me muevo de aquí.'], ['See you soon. I will be here when you come back.', 'Take care. Come back whenever you like; I am not going anywhere.']) },
+    leavingUnfinished: { any: T(['Vaya tranquilo. Lo que escribió queda guardado en este dispositivo; seguimos cuando quiera.', 'Sin apuro. Su texto queda guardado aquí y lo retomamos donde lo dejó.'], ['Go ahead, no worries. What you wrote stays saved on this device; we go on whenever you like.', 'No rush. Your text stays saved here and we pick up where you left off.']) },
     nudgeStart: { any: T(['¿Empezamos ya? Mientras antes lo cuente, antes lo lee su abogado.', 'No lo deje para después. Dé el primer paso ahora, yo le acompaño.'], ['Shall we start now? The sooner you tell us, the sooner your lawyer reads it.', 'Do not put it off. Take the first step now; I am with you.']) },
     nudgeContinue: { any: T(['¡Siga, no se detenga! Va muy bien.', 'No lo deje a medias. Un poco más y queda enviado.'], ['Keep going, do not stop! You are doing great.', 'Do not leave it half done. A little more and it is sent.']) },
     nudgeAlmost: { any: T(['¡Ya casi! Solo falta enviar. ¡Hágalo ahora!', '¡Un clic más y su abogado lo recibe!'], ['Almost there! All that is left is to send. Do it now!', 'One more click and your lawyer has it!']) },
@@ -336,7 +336,7 @@
       var need = [].filter.call(form.querySelectorAll('[required]'), function (f) { return f.type !== 'hidden' && f.offsetParent !== null; });
       return need.length > 0 && need.every(function (f) { return f.type === 'checkbox' || f.type === 'radio' ? form.querySelector('[name="' + f.name + '"]:checked') : f.value.trim(); });
     };
-    // Heading for the tab bar or the address bar: he asks them to stay
+    // Heading for the tab bar or the address bar: a wave, and a word that their work is safe
     document.addEventListener('mouseout', function (e) {
       if (e.relatedTarget || e.clientY > 0) return;
       fire(started() ? 'leave:unfinished' : 'leave:intent');
