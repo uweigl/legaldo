@@ -25,9 +25,22 @@ jobs:
       APP: legaldo-rd
       REGION: iad
     steps:
+      - name: Which settings this run can see (yes or no only, never a value)
+        env:
+          V_FLY: ${{ vars.FLY_API_TOKEN != '' }}
+          V_PREVIEW: ${{ vars.PREVIEW_PASSWORD != '' }}
+          V_ADMIN: ${{ vars.ADMIN_EMAIL != '' }}
+        run: |
+          yn() { if [ -n "$1" ]; then echo yes; else echo no; fi; }
+          echo "secret FLY_API_TOKEN:    $(yn "$FLY_API_TOKEN")"
+          echo "secret PREVIEW_PASSWORD: $(yn "$PREVIEW_PASSWORD")"
+          echo "secret ADMIN_EMAIL:      $(yn "$ADMIN_EMAIL")"
+          echo "secret ADMIN_PASSWORD:   $(yn "$ADMIN_PASSWORD")"
+          echo "variable (not secret) FLY_API_TOKEN: $V_FLY · PREVIEW_PASSWORD: $V_PREVIEW · ADMIN_EMAIL: $V_ADMIN"
+
       - name: Skip when Fly is not set up yet
         if: env.FLY_API_TOKEN == ''
-        run: echo "::notice::FLY_API_TOKEN is not set in the repository secrets; nothing deployed."
+        run: echo "::notice::FLY_API_TOKEN is not set as a repository secret for Actions; nothing deployed."
 
       - uses: actions/checkout@v4
         if: env.FLY_API_TOKEN != ''
