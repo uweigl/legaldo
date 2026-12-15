@@ -74,34 +74,23 @@
 <% } %>
 </section>
 
+<% if (tools.length) { %>
+<section class="wrap narrow section-tight s2-tools">
+  <h2><%= tr('Herramientas gratuitas para este trámite', 'Free tools for this matter') %></h2>
+  <div class="tpl-grid">
+    <% tools.forEach((t) => { %><a class="tpl-card" href="/herramientas/<%= t.id %>"><img class="card-icon" src="/img/tool-<%= t.id %>.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(t.name) %></strong><span><%= L(t.text) %></span></a><% }) %>
+  </div>
+</section>
+<% } %>
+
 <section class="wrap narrow section-tight s2-faq">
   <h2><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></h2>
+  <% faqs.forEach((f) => { %>
   <details>
-    <summary><%= tr('¿Cuánto cuesta ' + name + '?', 'How much does ' + name + ' cost?') %></summary>
-    <% if (s.price) { %>
-      <p><%= tr('Los honorarios de la firma son ' + price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '') + '. Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte. Usted ve el precio por escrito antes de contratar.', 'The firm’s fee is ' + price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '') + '. Government taxes and fees and third-party costs (notary, process server, publications) are paid separately. You see the price in writing before you hire.') %></p>
-    <% } else if (s.pct) { %>
-      <p><%= tr('Los honorarios de la firma son ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'The firm’s fee is ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.') %></p>
-    <% } else { %>
-      <p><%= tr('Depende de su caso, por eso no publicamos un precio fijo. Cuéntenos su situación y le enviamos los honorarios por escrito antes de que usted decida contratar. Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'It depends on your case, which is why we do not publish a fixed price. Tell us your situation and we send you the fee in writing before you decide to hire. Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.') %></p>
-    <% } %>
+    <summary><%= f.q %></summary>
+    <p><%= f.a %></p>
   </details>
-  <details>
-    <summary><%= tr('¿Puedo hacerlo si vivo fuera del país?', 'Can I do this if I live abroad?') %></summary>
-    <p><%= tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su portal. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your portal. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.') %></p>
-  </details>
-  <details>
-    <summary><%= tr('¿Cómo entrego mis documentos?', 'How do I send my documents?') %></summary>
-    <p><%= nDocs
-      ? tr('Los sube a su portal privado, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private portal, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
-      : tr('Los sube a su portal privado, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private portal, as a photo or a PDF. When we review your case we tell you which documents are needed.') %></p>
-  </details>
-  <% if (timed) { %>
-  <details>
-    <summary><%= tr('¿Cuánto tarda?', 'How long does it take?') %></summary>
-    <p><%= tr('Nuestra estimación para este servicio es: ' + lower(L(s.time)) + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su portal ve en qué etapa está.', 'Our estimate for this service is: ' + lower(L(s.time)) + '. The actual time depends on your case and on the public offices or courts involved; your portal shows which stage it is at.') %></p>
-  </details>
-  <% } %>
+  <% }) %>
 </section>
 
 <section class="wrap narrow section-tight">

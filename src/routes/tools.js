@@ -239,7 +239,10 @@ r.get('/guias', (req, res) => res.render('guides', { title: tr(res)('Guías lega
 r.get('/guias/:id', (req, res) => {
   const guide = guides.find((x) => x.id === req.params.id);
   if (!guide) return res.status(404).render('error', { title: '404', code: 404 });
-  res.render('guides', { title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services });
+  // Free tools: the ones the guide names, else those whose next step is the guide's service (src/tools.js RELATED).
+  const own = (guide.tools || []).map(([href, label]) => ({ href, label }));
+  const derived = T.catalog.filter((t) => T.RELATED[t.id] && T.RELATED[t.id].service === guide.service).map((t) => ({ href: `/herramientas/${t.id}`, label: t.name }));
+  res.render('guides', { title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services, guideTools: own.length ? own : derived, terms: glossary.filter((t) => t.service === guide.service) });
 });
 r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), description: tr(res)('Términos legales dominicanos explicados en una línea, de la A a la Z.', 'Dominican legal terms explained in one line, A to Z.'), terms: glossary, services }));
 // Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.

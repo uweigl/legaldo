@@ -25,10 +25,14 @@
   <h1><%= L(guide.title) %></h1>
   <p class="lead"><%= L(guide.summary) %></p>
   <% guide.sections.forEach(([h, t]) => { %><h2><%= L(h) %></h2><p><%= L(t) %></p><% }) %>
-  <% if (guide.tools && guide.tools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2>
-  <ul class="plain"><% guide.tools.forEach(([href, label]) => { %><li><a href="<%= href %>"><%= L(label) %></a></li><% }) %></ul><% } %>
+  <% if (guideTools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2>
+  <ul class="plain"><% guideTools.forEach((x) => { %><li><a href="<%= x.href %>"><%= L(x.label) %></a></li><% }) %></ul><% } %>
+  <% if (terms.length) { %><h2><%= tr('Términos que conviene conocer', 'Terms worth knowing') %></h2>
+  <ul class="plain"><% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %></ul><% } %>
   <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.') %></p>
   <% if (s) { %><div class="panel panel-accent"><h2><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h2><p><%= L(s.summary) %></p>
+    <p class="price"><small><%= tr('Honorarios', 'Fee') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+    <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.') %></p>
     <p><a href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye este servicio', 'See what this service includes') %> →</a></p>
     <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></p></div><% } %>
   <% if (related.length) { %><h2><%= tr('Guías relacionadas', 'Related guides') %></h2>

@@ -192,7 +192,7 @@ function graph(locals = {}) {
   if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
-  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
+  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
 }
 

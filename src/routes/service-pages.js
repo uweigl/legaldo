@@ -4,6 +4,7 @@ const express = require('express');
 const services = require('../../config/services');
 const guides = require('../../config/guides');
 const glossary = require('../../config/glossary');
+const T = require('../tools');
 
 const r = express.Router();
 
@@ -59,6 +60,48 @@ function describe(s, lang) {
   return out;
 }
 
+// Free tools whose "next step" is this service (src/tools.js RELATED), so the two link both ways.
+function toolsFor(s) {
+  return T.catalog.filter((t) => T.RELATED[t.id] && T.RELATED[t.id].service === s.id);
+}
+
+// The questions shown on the page, in the page's language. The same list is marked up as FAQPage (src/schema.js),
+// so the markup never says more than the page.
+function faqs(s, name, locals) {
+  const { tr, L, price } = locals;
+  const third = tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.');
+  const out = [];
+  // "el servicio de constitución de SRL": lower case only when the name does not start with an acronym.
+  const inSentence = /^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+  out.push({
+    q: tr('¿Cuánto cuesta el servicio de ' + inSentence + '?', 'How much does ' + name + ' cost?'),
+    a: s.price
+      ? tr('Los honorarios de la firma son ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. ', 'The firm’s fee is ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. ') + third + tr(' Usted ve el precio por escrito antes de contratar.', ' You see the price in writing before you hire.')
+      : s.pct
+        ? tr('Los honorarios de la firma son ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. ', 'The firm’s fee is ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. ') + third
+        : tr('Depende de su caso, por eso no publicamos un precio fijo. Cuéntenos su situación y le enviamos los honorarios por escrito antes de que usted decida contratar. ', 'It depends on your case, which is why we do not publish a fixed price. Tell us your situation and we send you the fee in writing before you decide to hire. ') + third,
+  });
+  out.push({
+    q: tr('¿Puedo hacerlo si vivo fuera del país?', 'Can I do this if I live abroad?'),
+    a: tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su portal. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your portal. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.'),
+  });
+  out.push({
+    q: tr('¿Cómo entrego mis documentos?', 'How do I send my documents?'),
+    a: s.docs.length
+      ? tr('Los sube a su portal privado, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private portal, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
+      : tr('Los sube a su portal privado, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private portal, as a photo or a PDF. When we review your case we tell you which documents are needed.'),
+  });
+  const time = L(s.time);
+  if (/\d/.test(s.time.es)) {
+    const lower = time.charAt(0).toLowerCase() + time.slice(1);
+    out.push({
+      q: tr('¿Cuánto tarda?', 'How long does it take?'),
+      a: tr('Nuestra estimación para este servicio es: ' + lower + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su portal ve en qué etapa está.', 'Our estimate for this service is: ' + lower + '. The actual time depends on your case and on the public offices or courts involved; your portal shows which stage it is at.'),
+    });
+  }
+  return out;
+}
+
 r.get('/servicios/:id', (req, res, next) => {
   const s = services.byId[req.params.id];
   if (!s && services.allById[req.params.id]) return res.redirect(301, '/servicios');   // retired (no subscriptions for now)
@@ -81,6 +124,8 @@ r.get('/servicios/:id', (req, res, next) => {
     related: related(s),
     guides: guides.filter((g) => g.service === s.id),
     terms: glossary.filter((t) => t.service === s.id),
+    tools: toolsFor(s),
+    faqs: faqs(s, L(s.name), res.locals),
   });
 });
 
