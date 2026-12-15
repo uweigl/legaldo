@@ -115,6 +115,8 @@ r.get('/herramientas/desde-el-exterior', (req, res) => {
   const country = T.ABROAD_COUNTRIES.find((c) => c.id === req.query.pais) || null;
   render(res, 'desde-el-exterior', 'tools/abroad', { tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country });
 });
+r.get('/herramientas/revisar-alquiler', check('revisar-alquiler', T.leaseCheck, { es: 'Tenga el contrato a mano. Sirve para inquilinos y propietarios.', en: 'Have the contract at hand. It works for tenants and landlords.' }));
+r.get('/herramientas/revisar-contrato-trabajo', check('revisar-contrato-trabajo', T.jobContractCheck, { es: 'Tenga el contrato a mano. Sirve para el trabajador y el empleador.', en: 'Have the contract at hand. It works for the worker and the employer.' }));
 r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {

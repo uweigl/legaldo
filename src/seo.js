@@ -70,6 +70,14 @@ const DESCRIPTIONS = {
     'Revise lo esencial de su planificación patrimonial en la República Dominicana: testamento, poderes, bienes y familia. Chequeo gratuito y orientativo.',
     'Review the essentials of your estate plan in the Dominican Republic: will, powers of attorney, assets and family. A free, informational check.'
   ),
+  '/herramientas/revisar-alquiler': b(
+    'Revise su contrato de alquiler antes de firmar o renovar: depósito, aumentos, reparaciones, fiador y registro. Diez preguntas, gratis y sin registro.',
+    'Check your lease before you sign or renew: deposit, rent increases, repairs, guarantor and registration. Ten free questions, no sign-up.'
+  ),
+  '/herramientas/revisar-contrato-trabajo': b(
+    'Revise su contrato de trabajo en República Dominicana: salario, horario, tipo de contrato, TSS y cláusulas de renuncia. Ocho preguntas, gratis.',
+    'Check your Dominican employment contract: salary, hours, contract type, social security and waiver clauses. Eight free questions.'
+  ),
   '/herramientas/salario-de-navidad': b(
     'Calculadora de salario de Navidad (doble sueldo o regalía pascual) en República Dominicana: cuánto le toca, proporcional si no trabajó todo el año, y fecha límite de pago.',
     'Christmas salary (double pay) calculator for the Dominican Republic: how much you are owed, pro rata if you did not work the whole year, and the payment deadline.'
