@@ -4,10 +4,11 @@
  *  1. Reading. analyze(text) estimates what the person may be feeling from what they write
  *     (Spanish and English, accents ignored, negation and emphasis taken into account).
  *  2. State. Leo carries a mood of his own in two numbers, warmth (-1..1) and energy (0..1), that events
- *     push and time settles; and a bond (0..1) that only ever grows. Nothing here punishes absence.
+ *     push and time settles; and a bond (0..1) that only ever grows.
  *  3. Response. Leo does not mirror a person's distress: he answers it. Fear is met with steadiness,
  *     loss with sorrow, harm with tenderness, good news with joy. Reactions have priorities and
- *     cooldowns so he never flickers or chatters.
+ *     cooldowns so he never flickers or chatters. He also wants people to stay, finish and return, and says so;
+ *     that side of him is switched off while someone is writing about loss, harm or fear.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -111,7 +112,18 @@
     'visit:first': { expr: 'wave', line: 'hello', pri: 4, ms: 4200, push: [0.3, 0.3], every: 0 },
     'visit:return': { expr: 'excited', line: 'back', pri: 5, ms: 4400, push: [0.5, 0.3], sound: 'chirp', bond: 0.02, every: 0 },
     'visit:night': { line: 'night', pri: 2, ms: 5000, push: [0.05, -0.2], every: 0 },
-    'visit:morning': { line: 'morning', pri: 2, ms: 4200, push: [0.15, 0.15], every: 0 }
+    'visit:morning': { line: 'morning', pri: 2, ms: 4200, push: [0.15, 0.15], every: 0 },
+    // He wants the person to stay, to finish, and to come back (owner's decision). What he says must be true:
+    // no invented deadlines or scarcity. These are held back while someone is writing about loss, harm or fear.
+    'visit:streak': { expr: 'cheer', line: 'streak', pri: 6, ms: 5000, push: [0.6, 0.5], sound: 'fanfare', bond: 0.05, every: 0, push_: true },
+    'visit:missed': { expr: 'love', line: 'missed', pri: 6, ms: 5200, push: [0.5, 0.3], sound: 'chirp', bond: 0.04, every: 0, push_: true },
+    'visit:unfinished': { expr: 'excited', line: 'unfinished', pri: 6, ms: 6000, push: [0.3, 0.4], sound: 'chirp', every: 0, push_: true },
+    'tab:back': { expr: 'excited', line: 'tabBack', pri: 5, ms: 4200, push: [0.4, 0.4], sound: 'chirp', bond: 0.01, every: 60, push_: true },
+    'leave:intent': { expr: 'miss', line: 'leaving', pri: 6, ms: 6000, push: [-0.3, 0.2], every: 180, push_: true },
+    'leave:unfinished': { expr: 'miss', line: 'leavingUnfinished', pri: 7, ms: 7000, push: [-0.35, 0.3], sound: 'hoot', every: 180, push_: true },
+    'nudge:start': { expr: 'excited', line: 'nudgeStart', pri: 4, ms: 5500, push: [0.2, 0.4], every: 150, push_: true },
+    'nudge:continue': { expr: 'determined', line: 'nudgeContinue', pri: 4, ms: 5500, push: [0.1, 0.4], every: 90, push_: true },
+    'nudge:almost': { expr: 'cheer', line: 'nudgeAlmost', pri: 5, ms: 5500, push: [0.4, 0.5], every: 120, push_: true }
   };
 
   // ---- 2. State ---------------------------------------------------------------------------------
@@ -120,7 +132,7 @@
     var base = { v: opts.baseV == null ? 0.25 : opts.baseV, a: opts.baseA == null ? 0.45 : opts.baseA };
     var st = { v: base.v, a: base.a, bond: clamp(opts.bond || 0, 0, 1), at: opts.now || 0 };
     var current = null;           // the reaction on stage: { key, expr, until, pri }
-    var lastSpoke = -1e9, spoken = 0, lastByKey = {}, felt = {};
+    var lastSpoke = -1e9, spoken = 0, lastByKey = {}, felt = {}, gentle = !!opts.gentle;
     var HALF = 40000;             // ms for a mood to settle halfway back
     var MAX_LINES = opts.maxLines || 10, GAP = 6000;
 
@@ -150,6 +162,7 @@
     // Something happened. Returns what Leo does about it, or null if he lets it pass.
     function event(key, now, data) {
       var r = REACTIONS[key]; if (!r) return null;
+      if (r.push_ && gentle) return null;   // never press someone who is hurting
       settle(now);
       if (r.push) { st.v = clamp(st.v + r.push[0], -1, 1); st.a = clamp(st.a + r.push[1], 0, 1); }
       if (r.bond) st.bond = clamp(st.bond + r.bond, 0, 1);
@@ -171,6 +184,7 @@
       for (var i = 0; i < order.length; i++) {
         if (felt[order[i]]) continue;
         felt[order[i]] = true;
+        if (order[i] === 'grief' || order[i] === 'harm' || order[i] === 'fear') gentle = true;
         var out = event('feel:' + order[i], now, { intensity: an.intensity });
         if (out) { out.analysis = an; return out; }
       }
@@ -179,9 +193,11 @@
     return {
       look: look, event: event, read: read,
       setBase: function (v, a) { base.v = v; base.a = a; },
-      snapshot: function (now) { settle(now); return { v: st.v, a: st.a, bond: st.bond, at: now }; },
+      gentle: function () { return gentle; },
+      snapshot: function (now) { settle(now); return { v: st.v, a: st.a, bond: st.bond, at: now, gentle: gentle }; },
       restore: function (snap, now) {
         if (!snap) return;
+        if (snap.gentle && typeof snap.at === 'number' && now - snap.at < 60 * 60000) gentle = true;
         if (typeof snap.bond === 'number') st.bond = clamp(Math.max(st.bond, snap.bond), 0, 1);
         if (typeof snap.v === 'number' && typeof snap.at === 'number' && now - snap.at < 15 * 60000) { st.v = clamp(snap.v, -1, 1); st.a = clamp(snap.a, 0, 1); st.at = snap.at; settle(now); }
       },

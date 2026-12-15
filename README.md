@@ -205,4 +205,7 @@ Leo's feelings are driven by two files:
   cheeks, ears and eyelids continuously. It also gives him small things to do on his own.
 
 Add `?leo=debug` to any page with Leo on it to see his state and try every expression and event.
-Boundaries, on purpose: nothing hurries the visitor, nothing reacts to them leaving, nothing rewards coming back.
+Leo asks people to stay when they head for the tab bar, encourages them to start and finish, calls them back from
+another tab, and celebrates return visits (streaks, "I missed you", an unfinished case). Two rules remain: every line
+must be true (no invented deadlines or scarcity), and all of this is switched off for anyone writing about loss, harm
+or fear.

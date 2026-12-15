@@ -2797,3 +2797,17 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-debug pre { margin: 0.3rem 0; font-size: 0.75rem; white-space: pre-wrap; }
 .leo-debug-row { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.4rem; }
 .leo-debug button { font: inherit; background: #24424d; color: inherit; border: 0; border-radius: 5px; padding: 0.15rem 0.45rem; cursor: pointer; min-height: 0; }
+/* Missing someone: sad brows, big upturned eyes, a small wave that asks them to stay */
+.leo-live.mood-miss .brows { opacity: 1; }
+.leo-live.mood-miss .brl { transform: rotate(-15deg); transform-origin: 80px 56px; }
+.leo-live.mood-miss .brr { transform: rotate(15deg); transform-origin: 120px 56px; }
+.leo-live.mood-miss .head { transform: rotate(8deg) translateY(3px); }
+.leo-live.mood-miss .pu { transform: translate(0, -2.6px) scale(1.08); transform-origin: 100px 77px; }
+.leo-live.mood-miss .tl { transform: rotate(12deg); }
+.leo-live.mood-miss .tr { transform: rotate(-12deg); }
+.leo-live.mood-miss .wr { transform: rotate(-80deg); }
+.leo-live.mood-miss .tear { opacity: 0.9; }
+@media (prefers-reduced-motion: no-preference) {
+  .leo-live.mood-miss .wr { animation: leo-wave 0.9s ease-in-out infinite; }
+  .leo-live.mood-miss .tear { animation: leo-tear 2.8s ease-in infinite; }
+}

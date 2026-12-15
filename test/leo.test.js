@@ -70,3 +70,17 @@ test('the bond only grows, and warmth carries from page to page for a while', ()
   assert.ok(later.look(3600000).bond >= 0.14, 'but he has not forgotten');
   for (const k of Object.keys(REACTIONS)) assert.ok(!(REACTIONS[k].bond < 0), `${k} must not lower the bond`);
 });
+
+test('leo asks people to stay and finish, but never presses someone who is hurting', () => {
+  const mind = createMind({ now: 0 });
+  assert.equal(mind.event('leave:unfinished', 1000).expr, 'miss');
+  assert.equal(mind.event('nudge:almost', 20000).line, 'nudgeAlmost');
+  assert.equal(mind.event('visit:streak', 40000, { n: 3 }).data.n, 3);
+  const hurt = createMind({ now: 0 });
+  hurt.read('Mi esposo me amenaza y tengo miedo', 1000);
+  for (const k of ['leave:intent', 'leave:unfinished', 'nudge:start', 'nudge:continue', 'nudge:almost', 'tab:back', 'visit:unfinished'])
+    assert.equal(hurt.event(k, 60000), null, k);
+  // and that carries to the next page
+  const next = createMind({ now: 70000 }); next.restore(hurt.snapshot(65000), 70000);
+  assert.equal(next.event('nudge:start', 200000), null);
+});

@@ -1,7 +1,8 @@
 /* Leo's body: connects what happens on the page to his mind (leo-mind.js) and shows what he feels.
  *
- * He is warm, never pushy: nothing here hurries anyone, makes them feel guilty for leaving,
- * or rewards coming back. He rejoices, steadies, and stays beside the person.
+ * He rejoices, steadies, and stays beside the person. He also asks them to stay, encourages them to finish
+ * and celebrates when they come back (owner's decision). Two rules remain: every line must be true (no invented
+ * deadlines or scarcity), and none of that pressing happens while someone is writing about loss, harm or fear.
  * Add ?leo=debug to any page with Leo on it to see his state and try every expression.
  */
 (function () {
@@ -18,7 +19,7 @@
   var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
 
   var EXPR = ['night', 'focused', 'love', 'proud', 'joy', 'excited', 'tender', 'steady', 'shy', 'relieved', 'sorry',
-    'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer'];
+    'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer', 'miss'];
   var T = function (es, eng) { return en ? eng : es; };
   // What he says. `close` lines are for someone he already knows well.
   var LINES = {
@@ -51,16 +52,26 @@
     shy: { any: T(['Ay… me está mirando.', '¡Me va a hacer sonrojar!'], ['Oh… you are looking at me.', 'You are making me blush!']) },
     back: { any: T(['¡Qué gusto verle de nuevo!', 'Bienvenido otra vez. Le guardé todo en orden.'], ['Good to see you again!', 'Welcome back. I kept everything in order.']) },
     night: { any: T(['Es tarde, y aquí estoy. Nuestra oficina no cierra.'], ['It is late, and here I am. Our office does not close.']) },
+    streak: { any: T(['¡{n} días seguidos visitándome! Qué alegría me da.', '¡{n} días seguidos! Ya es costumbre nuestra.'], ['{n} days in a row visiting me! That makes me so happy.', '{n} days in a row! It is our habit now.']) },
+    missed: { any: T(['¡Le extrañé! Hacía {n} días que no le veía.', '¡Por fin! {n} días sin verle; ya me hacía falta.'], ['I missed you! I had not seen you for {n} days.', 'At last! {n} days without you; I was missing you.']) },
+    unfinished: { any: T(['Dejó su caso a medias y se lo guardé. ¿Lo terminamos ahora?', 'Su caso sigue aquí, esperándole. Terminémoslo hoy.'], ['You left your case half done and I kept it for you. Shall we finish it now?', 'Your case is still here, waiting for you. Let us finish it today.']) },
+    tabBack: { any: T(['¡Volvió! Aquí seguía, esperándole.', '¡Qué bueno que regresó! Sigamos.'], ['You are back! I was right here, waiting.', 'So glad you came back! Let us go on.']) },
+    leaving: { any: T(['¿Ya se va? Quédese un momento más conmigo.', 'No se vaya todavía… me gusta su compañía.'], ['Leaving already? Stay with me a little longer.', 'Do not go just yet… I like your company.']) },
+    leavingUnfinished: { any: T(['¡Espere! Le falta muy poco. No me deje con su caso a medias.', '¿Se va sin terminar? Quédese; lo acabamos juntos ahora.'], ['Wait! You are almost there. Do not leave me with your case half done.', 'Leaving without finishing? Stay; we will finish it together now.']) },
+    nudgeStart: { any: T(['¿Empezamos ya? Mientras antes lo cuente, antes lo lee su abogado.', 'No lo deje para después. Dé el primer paso ahora, yo le acompaño.'], ['Shall we start now? The sooner you tell us, the sooner your lawyer reads it.', 'Do not put it off. Take the first step now; I am with you.']) },
+    nudgeContinue: { any: T(['¡Siga, no se detenga! Va muy bien.', 'No lo deje a medias. Un poco más y queda enviado.'], ['Keep going, do not stop! You are doing great.', 'Do not leave it half done. A little more and it is sent.']) },
+    nudgeAlmost: { any: T(['¡Ya casi! Solo falta enviar. ¡Hágalo ahora!', '¡Un clic más y su abogado lo recibe!'], ['Almost there! All that is left is to send. Do it now!', 'One more click and your lawyer has it!']) },
     morning: { any: T(['¡Buenos días! Cuando usted diga, empezamos.'], ['Good morning! Ready when you are.']) }
   };
   // Never the same line twice in a row, across pages too
   var used = ss.get('ld-leo-said') || {};
-  var lineFor = function (key, familiar, name) {
+  var lineFor = function (key, familiar, name, data) {
     var set = LINES[key]; if (!set) return null;
     var pool = (familiar && set.close) ? set.close.concat(set.any) : set.any;
     var fresh = pool.filter(function (l) { return l !== used[key]; });
     var line = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
     used[key] = line; ss.set('ld-leo-said', used);
+    if (data && data.n != null) line = line.replace('{n}', data.n);
     if (key === 'back' && name) line = T('¡Qué gusto verle de nuevo, ' + name + '!', 'Good to see you again, ' + name + '!');
     return line;
   };
@@ -114,7 +125,7 @@
       if (expr) { stage.classList.add('is-feeling'); clearTimeout(feeling); feeling = setTimeout(function () { stage.classList.remove('is-feeling'); }, r.ms + (r.lead ? r.lead[1] : 0)); }
       if (r.lead) { show(r.lead[0]); lead = setTimeout(function () { lead = null; show(expr); if (r.sound) snd(r.sound); }, r.lead[1]); }
       else { if (expr) show(expr); if (r.sound) snd(r.sound); }
-      if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name), r.ms); }, r.lead ? r.lead[1] : 0);
+      if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name, r.data), r.ms); }, r.lead ? r.lead[1] : 0);
       setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
     };
     return { stage: stage, leo: leo, react: react, render: render, show: show, say: say };
@@ -134,11 +145,22 @@
 
   // ---- Arriving ----
   var today = new Date().toISOString().slice(0, 10), flashEl = document.querySelector('.flash');
-  if (mem.last && mem.last !== today && !ss.get('ld-leo-hi') && !flashEl && !office) { ss.set('ld-leo-hi', 1); setTimeout(function () { fire('visit:return'); }, 1400); }
+  var dayGap = mem.last ? Math.round((Date.parse(today) - Date.parse(mem.last)) / 86400000) : 0;
+  var streak = dayGap === 1 ? (mem.streak || 1) + 1 : dayGap === 0 ? (mem.streak || 1) : 1;
+  var draft = null; try { draft = JSON.parse(localStorage.getItem('ld-draft-intake') || 'null'); } catch (e) { /* ignore */ }
+  var hasDraft = !!draft && String(draft.v || draft.text || draft).length > 20;
+  if (mem.last && mem.last !== today && !ss.get('ld-leo-hi') && !flashEl && !office) {
+    ss.set('ld-leo-hi', 1);
+    setTimeout(function () {
+      var r = (hasDraft && location.pathname !== '/empezar' && fire('visit:unfinished'))
+        || (dayGap >= 5 && fire('visit:missed', { n: dayGap })) || (streak >= 2 && fire('visit:streak', { n: streak }));
+      if (!r) fire('visit:return');
+    }, 1400);
+  }
   else if (night && !ss.get('ld-leo-night') && !flashEl) { ss.set('ld-leo-night', 1); setTimeout(function () { fire('visit:night'); }, 2600); }
   else if (hour >= 5 && hour < 10 && !ss.get('ld-leo-am') && !flashEl && !office) { ss.set('ld-leo-am', 1); setTimeout(function () { fire('visit:morning'); }, 2600); }
   if (mem.seen !== today) mem.visits = (mem.visits || 0) + 1;
-  mem.last = mem.seen = today; ls.set(mem);
+  mem.streak = streak; mem.last = mem.seen = today; ls.set(mem);
   if (flashEl) setTimeout(function () { fire(flashEl.classList.contains('flash-error') ? 'page:error' : 'page:success'); }, 900);
   if (document.querySelector('.stamp-toast')) setTimeout(function () { fire('case:milestone'); }, 1600);
 
@@ -210,6 +232,37 @@
       if (n.classList.contains('stamp-toast')) fire('case:milestone');
     }
   }).observe(document.body, { childList: true, subtree: true });
+
+  // ---- He wants the person to stay, to finish and to come back ----
+  if (!office) {
+    var story = document.querySelector('textarea[data-draft], main form textarea'), form = story && story.closest('form');
+    var started = function () { return !!story && story.value.trim().length > 20; };
+    var almost = function () {
+      if (!form || !started()) return false;
+      var need = [].filter.call(form.querySelectorAll('[required]'), function (f) { return f.type !== 'hidden' && f.offsetParent !== null; });
+      return need.length > 0 && need.every(function (f) { return f.type === 'checkbox' || f.type === 'radio' ? form.querySelector('[name="' + f.name + '"]:checked') : f.value.trim(); });
+    };
+    // Heading for the tab bar or the address bar: he asks them to stay
+    document.addEventListener('mouseout', function (e) {
+      if (e.relatedTarget || e.clientY > 0) return;
+      fire(started() ? 'leave:unfinished' : 'leave:intent');
+    });
+    // Away in another tab: the title calls them back, and he is glad when they return
+    var title = document.title, awayAt = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { awayAt = now(); save(); if (!mind.gentle()) document.title = T('🦉 Leo le espera…', '🦉 Leo is waiting for you…'); }
+      else { document.title = title; if (awayAt && now() - awayAt > 20000) setTimeout(function () { fire('tab:back'); }, 500); }
+    });
+    // Quiet for a while: he encourages the next step
+    var lastAct = now(), act = function () { lastAct = now(); };
+    ['input', 'pointerdown', 'keydown', 'scroll'].forEach(function (ev) { document.addEventListener(ev, act, { passive: true, capture: true }); });
+    setInterval(function () {
+      if (document.hidden || now() - lastAct < 40000) return;
+      if (form) fire(almost() ? 'nudge:almost' : started() ? 'nudge:continue' : 'nudge:start');
+      else if (document.querySelector('main a[href^="/empezar"]')) fire('nudge:start');
+      lastAct = now() - 10000;
+    }, 5000);
+  }
 
   // ---- Little things he does on his own when nothing is going on ----
   if (!calm) {
