@@ -87,10 +87,21 @@ function related(req, t) {
     .map((x) => x.o);
 }
 
+// People search for "modelo de contrato de alquiler" or "lease template": the public page is named that way,
+// which also keeps it apart from a service or a site page with the same name (the privacy policy).
+function searchTitle(t, L, lang) {
+  const name = L(t.title);
+  if (lang === 'en') return /template|form/i.test(name) ? name : `${name} template`;
+  if (/^(modelo|plantilla|formulario)\b/i.test(name)) return name;
+  return `Modelo de ${/^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name}`;
+}
+// The sample's own heading is the document title, not the page's: shown as a styled paragraph so the page keeps one h1.
+const sampleHtml = (t) => tpl.renderHtml(t, tpl.sampleValues(t)).replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, '<p class="paper-title"$1>$2</p>');
+
 const formView = (req, res, status, t, values, errors, doc = null) =>
   res.status(status).render('library/template', {
-    title: res.locals.L(t.title), t, values, errors, doc,
-    sample: doc ? '' : tpl.renderHtml(t, tpl.sampleValues(t)),
+    title: doc ? res.locals.L(t.title) : searchTitle(t, res.locals.L, res.locals.lang), t, values, errors, doc,
+    sample: doc ? '' : sampleHtml(t),
     related: doc ? [] : related(req, t),
     today: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date()),
   });

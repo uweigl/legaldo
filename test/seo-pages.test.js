@@ -46,3 +46,38 @@ test('the sitemap names the same Spanish address the page declares as its altern
   const page = await (await get('/servicios/srl')).text();
   assert.match(page, /<link rel="alternate" hreflang="es" href="[^"]*\/servicios\/srl">/);
 });
+
+test('a service page marks up the questions it shows and links the free tools that lead to it', async () => {
+  const html = await (await get('/servicios/prestaciones-reclamo')).text();
+  const faq = ld(html).find((n) => n['@type'] === 'FAQPage');
+  assert.ok(faq && faq.mainEntity.length >= 3);
+  for (const q of faq.mainEntity) {
+    assert.ok(html.includes(`<summary>${q.name}</summary>`), q.name);
+    assert.ok(html.includes(q.acceptedAnswer.text), q.acceptedAnswer.text);
+  }
+  assert.match(html, /href="\/herramientas\/prestaciones-laborales"/);
+  const srl = await (await get('/servicios/srl')).text();
+  assert.match(srl, /¿Cuánto cuesta el servicio de constitución de SRL\?/);
+  assert.match(srl, /href="\/herramientas\/tipo-de-empresa"/);
+});
+
+test('a guide shows the fee of its service, its free tools and its glossary terms', async () => {
+  const services = require('../config/services');
+  const html = await (await get('/guias/constituir-srl')).text();
+  assert.ok(html.includes(`RD$${new Intl.NumberFormat('en-US').format(services.byId.srl.price.dop)}`));
+  assert.match(html, /href="\/herramientas\/tipo-de-empresa"/);
+  assert.match(html, /href="\/glosario#SRL"/);
+  // A guide that names its own tools keeps them.
+  assert.match(await (await get('/guias/prestaciones-por-despido')).text(), /href="\/herramientas\/prestaciones-laborales"/);
+});
+
+test('a published template page has one h1 and a title of its own', async () => {
+  require('../src/templates').saveState('politica-privacidad', { published: true, body: null }, null);
+  const html = await (await get('/plantillas/politica-privacidad')).text();
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(html, /<title>Modelo de política de privacidad/);
+  assert.match(html, /class="paper-title"/);
+  const site = await (await get('/privacidad')).text();
+  assert.notEqual(/<title>([^<]*)/.exec(site)[1], /<title>([^<]*)/.exec(html)[1]);
+  assert.match(await (await get('/plantillas/politica-privacidad?hl=en')).text(), /<title>[^<]*template/i);
+});
