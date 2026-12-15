@@ -1,0 +1,2218 @@
+{
+"formalizacion-negocio": [
+"tengo un negocio informal y quiero ponerlo legal",
+"cómo formalizo mi colmado",
+"vendo por Instagram y no tengo RNC"
+],
+"regimen-simplificado": [
+"quiero acogerme al RST",
+"pagar menos impuestos como negocio pequeño",
+"qué régimen de la DGII me conviene"
+],
+"sociedad-profesional": [
+"queremos abrir un consultorio entre varios médicos",
+"sociedad para una firma de contadores",
+"cómo facturar como profesional con una empresa"
+],
+"sociedad-exterior": [
+"quiero una LLC en Estados Unidos",
+"abrir una empresa en Panamá desde República Dominicana",
+"necesito una empresa fuera para cobrar en dólares"
+],
+"redomiciliacion": [
+"quiero traer mi empresa de Panamá a República Dominicana",
+"cambiar el domicilio de una sociedad extranjera",
+"convertir mi offshore en empresa dominicana"
+],
+"ong-extranjera": [
+"nuestra ONG de Estados Unidos quiere trabajar en República Dominicana",
+"registrar una fundación extranjera",
+"misión o proyecto de cooperación en el país"
+],
+"asociaciones-gremios": [
+"queremos registrar la junta de vecinos",
+"formar una asociación de comerciantes",
+"legalizar un club deportivo"
+],
+"fusion-escision": [
+"quiero unir mis dos empresas en una",
+"separar una parte del negocio en otra sociedad",
+"reorganizar el grupo de empresas"
+],
+"responsabilidad-gerentes": [
+"la empresa tiene deudas, ¿me pueden embargar a mí?",
+"soy gerente y no quiero responder por lo que firmo",
+"renunciar como gerente de una sociedad"
+],
+"cese-temporal": [
+"la empresa no está operando y me siguen llegando multas",
+"quiero pausar mi negocio sin cerrarlo",
+"suspender el RNC por un tiempo"
+],
+"acuerdo-acreedores": [
+"mi empresa no puede pagar a los suplidores",
+"renegociar el préstamo de la empresa con el banco",
+"evitar la quiebra del negocio"
+],
+"mipymes-certificacion": [
+"necesito la certificación MIPYMES",
+"certificado del Ministerio de Industria y Comercio",
+"quiero venderle al Estado como pequeña empresa"
+],
+"registro-industrial": [
+"tengo una fábrica y quiero el registro industrial",
+"incentivos de PROINDUSTRIA",
+"exención para importar maquinaria"
+],
+"exequatur-profesional": [
+"necesito el exequátur para ejercer",
+"soy médico graduado fuera y quiero trabajar en el país",
+"inscribirme en el CODIA"
+],
+"restaurantes-bares": [
+"qué permisos necesito para abrir un restaurante",
+"me cerraron el bar por ruido",
+"licencia para vender alcohol"
+],
+"fabrica-alimentos": [
+"quiero poner una planta de agua",
+"permisos para una panadería industrial",
+"fábrica de embutidos o de jugos"
+],
+"alcohol-tabaco": [
+"quiero importar vinos",
+"licencia para una fábrica de cigarros",
+"destilería o cerveza artesanal"
+],
+"turismo-operadores": [
+"quiero abrir una agencia de viajes",
+"licencia para hacer excursiones con turistas",
+"negocio de alquiler de vehículos"
+],
+"transporte-permisos": [
+"permiso del INTRANT para mi empresa de transporte",
+"quiero operar autobuses turísticos",
+"contratos con choferes y dueños de camiones"
+],
+"logistica-courier": [
+"quiero abrir un courier",
+"licencia de almacén o depósito",
+"negocio de envíos desde Estados Unidos"
+],
+"seguridad-privada": [
+"quiero abrir una compañía de seguridad",
+"permiso para empresa de vigilantes",
+"contrato de servicio de seguridad"
+],
+"licencia-armas": [
+"renovar la licencia de mi arma",
+"heredé un arma y quiero ponerla a mi nombre",
+"me retuvieron el arma"
+],
+"combustibles": [
+"quiero poner una bomba de gasolina",
+"permiso para envasadora de gas",
+"comprar o traspasar una estación de combustible"
+],
+"mineria-agregados": [
+"permiso para extraer arena o grava",
+"tengo una mina en mi terreno",
+"me paralizaron la grancera"
+],
+"seguros-intermediarios": [
+"quiero ser corredor de seguros",
+"licencia de la Superintendencia de Seguros",
+"abrir una agencia de seguros"
+],
+"casas-empeno-prestamos": [
+"presto dinero y quiero hacerlo legal",
+"abrir una compraventa",
+"contrato para préstamos con garantía de vehículo"
+],
+"cooperativa-operacion": [
+"problemas en la asamblea de la cooperativa",
+"el IDECOOP nos pidió documentos",
+"un socio reclama sus ahorros a la cooperativa"
+],
+"libre-competencia": [
+"un competidor grande nos quiere sacar del mercado",
+"ProCompetencia nos abrió una investigación",
+"los suplidores se pusieron de acuerdo en los precios"
+],
+"lavado-inspecciones": [
+"la DGII me multó por no tener oficial de cumplimiento",
+"soy inmobiliaria y me piden registrarme como sujeto obligado",
+"cómo hago un reporte de operación sospechosa"
+],
+"sanciones-internacionales": [
+"el banco me pide un formulario W-8 o W-9",
+"mi cliente aparece en una lista de sancionados",
+"me cerraron la cuenta por cumplimiento"
+],
+"cumplimiento-ambiental": [
+"Medio Ambiente me puso una multa",
+"tengo que entregar el informe de cumplimiento ambiental",
+"me cerraron el negocio por contaminación"
+],
+"defensa-proconsumidor": [
+"un cliente me denunció en Pro Consumidor",
+"Pro Consumidor me decomisó mercancía",
+"me citaron a una conciliación"
+],
+"seguridad-salud-trabajo": [
+"me piden el programa de seguridad y salud",
+"hubo un accidente en mi empresa",
+"certificación de seguridad para un contrato"
+],
+"agroquimicos-veterinarios": [
+"quiero importar un fertilizante",
+"registrar un medicamento veterinario",
+"permiso para vender agroquímicos"
+],
+"drones": [
+"permiso para volar un dron",
+"quiero un negocio de fotos con dron",
+"me retuvieron el dron en aduanas"
+],
+"guarderias-hogares": [
+"quiero abrir una guardería",
+"permisos para un hogar de ancianos",
+"contrato con los padres de la estancia infantil"
+],
+"plan-acciones-empleados": [
+"quiero dar acciones a mis empleados",
+"vesting para un cofundador",
+"bono por participación en la empresa"
+],
+"socio-minoritario": [
+"mi socio no me enseña las cuentas",
+"hicieron una asamblea sin convocarme",
+"no reparten dividendos"
+],
+"terminacion-distribucion": [
+"la marca me quitó la representación",
+"quiero cambiar de distribuidor en República Dominicana",
+"indemnización por terminar la exclusividad"
+],
+"venta-negocio": [
+"quiero comprar un colmado",
+"vender el punto comercial",
+"traspaso de un restaurante funcionando"
+],
+"preparar-venta": [
+"quiero vender mi empresa y no sé por dónde empezar",
+"un fondo quiere invertir y me pide documentos",
+"poner la empresa en orden para venderla"
+],
+"verificacion-contraparte": [
+"quiero saber si esta empresa es real",
+"investigar a un socio antes de invertir",
+"verificar a un suplidor dominicano"
+],
+"fideicomiso-negocios": [
+"el banco me pide un fideicomiso de garantía",
+"fideicomiso para un proyecto de apartamentos",
+"poner los fondos del negocio en un fideicomiso"
+],
+"escrow": [
+"no quiero pagar hasta que me traspasen",
+"necesito un escrow en República Dominicana",
+"quién guarda el dinero mientras se firma"
+],
+"lema-rotulo": [
+"quiero registrar mi eslogan",
+"cómo protejo el letrero de mi negocio",
+"registrar un lema comercial"
+],
+"marca-objecion": [
+"ONAPI me negó la marca",
+"me objetaron la solicitud de marca",
+"qué hago si rechazan mi marca"
+],
+"marca-cancelacion": [
+"alguien registró mi marca antes que yo",
+"la marca está registrada pero no la usan",
+"quieren cancelar mi marca"
+],
+"marca-colectiva": [
+"marca para nuestra asociación de productores",
+"sello de calidad para un gremio",
+"marca colectiva de la cooperativa"
+],
+"marca-personal": [
+"quiero registrar mi nombre artístico",
+"proteger el nombre de mi canal",
+"alguien usa mi nombre de artista"
+],
+"medidas-frontera": [
+"están importando copias de mi producto",
+"aduanas detuvo mercancía con mi marca",
+"cómo paro contenedores con falsificaciones"
+],
+"defensa-infraccion-pi": [
+"me mandaron una carta por usar una marca",
+"me acusan de copiar un diseño",
+"me reclaman por usar una foto"
+],
+"auditoria-pi": [
+"no sé a nombre de quién está la marca",
+"revisar la propiedad intelectual antes de vender la empresa",
+"qué debo registrar de mi negocio"
+],
+"patente-exterior": [
+"patentar mi invento en Estados Unidos",
+"solicitud internacional de patente",
+"proteger mi invención fuera del país"
+],
+"variedades-vegetales": [
+"desarrollé una nueva variedad de planta",
+"registrar una semilla",
+"derecho de obtentor"
+],
+"musica-en-negocios": [
+"me están cobrando por poner música en mi negocio",
+"licencia para música en mi bar",
+"una sociedad de autores me envió una factura"
+],
+"regalias-gestion-colectiva": [
+"no me pagan mis regalías",
+"cómo me afilio a una sociedad de autores",
+"suenan mi canción y no cobro"
+],
+"retiro-contenido": [
+"subieron mi video sin permiso",
+"están vendiendo mi curso pirateado",
+"copiaron las fotos de mi tienda"
+],
+"permisos-uso-obras": [
+"puedo usar esta canción en mi video",
+"necesito permiso para usar una foto",
+"usar un personaje en mi producto"
+],
+"contrato-editorial": [
+"una editorial me ofreció un contrato",
+"quiero publicar mi libro",
+"derechos de traducción de mi obra"
+],
+"creativos-encargos": [
+"el cliente usa mis fotos sin pagarme",
+"de quién es el logo que diseñé",
+"contrato para fotógrafo"
+],
+"cuenta-suspendida": [
+"me cerraron la cuenta de Instagram del negocio",
+"me quitaron la monetización",
+"suspendieron mi cuenta de vendedor"
+],
+"licencias-software-auditoria": [
+"me llegó una carta por software sin licencia",
+"puedo vender un programa hecho con código abierto",
+"auditoría de licencias en mi empresa"
+],
+"videojuegos-esports": [
+"contrato para mi equipo de esports",
+"quiero publicar mi videojuego",
+"organizar un torneo con premios"
+],
+"ia-empresa": [
+"de quién es lo que genero con inteligencia artificial",
+"política de uso de IA para mis empleados",
+"usaron mi obra para entrenar una IA"
+],
+"rodaje": [
+"permiso para filmar en la República Dominicana",
+"contratos para mi película",
+"productora extranjera que viene a grabar"
+],
+"medios-comunicacion": [
+"quiero abrir una emisora",
+"contrato de alquiler de espacio en televisión",
+"legalizar mi periódico digital"
+],
+"cable-internet-contenidos": [
+"contrato con canales para mi compañía de cable",
+"me reclaman por retransmitir un canal",
+"están pirateando mi señal"
+],
+"defensa-periodistas": [
+"me querellaron por difamación por un reportaje",
+"me demandaron por lo que dije en mi programa",
+"revisar una investigación antes de publicarla"
+],
+"rectificacion-medios": [
+"un periódico publicó algo falso sobre mí",
+"quiero que el programa se retracte",
+"salió una noticia falsa de mi empresa"
+],
+"acceso-informacion": [
+"una institución no me entrega la información",
+"solicitar documentos públicos",
+"no me responden una solicitud de información"
+],
+"derecho-olvido": [
+"sale una noticia vieja cuando buscan mi nombre",
+"quiero borrar mis datos de una página",
+"mi caso se cerró y sigue en internet"
+],
+"derechos-datos": [
+"una empresa usa mis datos sin permiso",
+"quiero saber qué información tienen de mí",
+"me siguen llamando aunque pedí que me borraran"
+],
+"imagenes-intimas": [
+"publicaron fotos íntimas mías",
+"me amenazan con difundir un video",
+"mi expareja compartió mis fotos"
+],
+"prueba-digital": [
+"cómo uso un chat de WhatsApp como prueba",
+"certificar una publicación antes de que la borren",
+"capturas de pantalla para un juicio"
+],
+"estafa-inversion": [
+"invertí en una plataforma y no me devuelven el dinero",
+"me estafaron con criptomonedas",
+"caí en una pirámide"
+],
+"prestamos-apps": [
+"una app de préstamos me amenaza",
+"le escriben a mis contactos por una deuda",
+"me cobran intereses exagerados en una aplicación"
+],
+"fondos-bloqueados": [
+"me bloquearon la cuenta con mi dinero dentro",
+"la pasarela me retiene los pagos",
+"no puedo retirar mis fondos de la plataforma"
+],
+"compras-internet": [
+"compré por internet y no me llegó",
+"el courier perdió mi paquete",
+"la tienda en línea no me devuelve el dinero"
+],
+"herencia-digital": [
+"acceder a las cuentas de un familiar fallecido",
+"quién hereda mis criptomonedas",
+"cerrar el Facebook de mi padre fallecido"
+],
+"firma-digital": [
+"es válido un contrato firmado por internet",
+"quiero que mis clientes firmen en línea",
+"firma digital para mi empresa"
+],
+"negocio-digital-venta": [
+"quiero vender mi tienda en línea",
+"comprar una cuenta de Instagram con seguidores",
+"vender mi aplicación"
+],
+"plataformas-intermediacion": [
+"quiero lanzar una app de delivery",
+"contrato con los repartidores de mi plataforma",
+"responsabilidad de un marketplace"
+],
+"videovigilancia-empleados": [
+"puedo poner cámaras en mi negocio",
+"revisar el correo de un empleado",
+"grabar las llamadas con clientes"
+],
+"marketing-directo": [
+"puedo enviar promociones por WhatsApp",
+"compré una base de datos de clientes",
+"me denunciaron por enviar mensajes"
+],
+"espectaculos-permisos": [
+"permisos para hacer un concierto",
+"traer un artista extranjero",
+"qué impuestos paga un espectáculo"
+],
+"clubes-deportivos": [
+"quiero formalizar mi academia de béisbol",
+"estatutos para un club deportivo",
+"contrato con los padres de un prospecto"
+],
+"disputas-deportivas": [
+"la federación me sancionó",
+"mi entrenador me reclama un porcentaje de la firma",
+"me suspendieron por dopaje"
+],
+"empresa-exterior-digital": [
+"quiero abrir una LLC desde República Dominicana",
+"necesito una empresa americana para cobrar por Stripe",
+"vender en Amazon desde RD"
+],
+"terminacion-contrato": [
+"quiero cancelar un contrato que firmé",
+"cómo salgo de un contrato",
+"la otra parte quiere rescindir el contrato"
+],
+"contratos-modelo": [
+"necesito un contrato tipo para mis clientes",
+"condiciones generales de venta",
+"quiero plantillas de contratos para mi empresa"
+],
+"fiador": [
+"firmé como fiador y ahora me cobran a mí",
+"me pidieron ser garante de un préstamo",
+"quiero dejar de ser codeudor"
+],
+"fianzas-garantias-bancarias": [
+"me piden una fianza de cumplimiento",
+"quiero ejecutar la fianza del contratista",
+"necesito una carta de crédito para importar"
+],
+"factoring": [
+"quiero vender mis facturas por cobrar",
+"contrato de factoring",
+"me cedieron una deuda y quiero cobrarla",
+"comprar una cartera de deudas"
+],
+"cheque-sin-fondos": [
+"me dieron un cheque sin fondos",
+"el banco me devolvió un cheque",
+"me denunciaron por un cheque sin fondos"
+],
+"cartera-cobros": [
+"tengo muchos clientes que no me pagan",
+"necesito un abogado para cobrar las facturas de mi empresa",
+"qué debo hacer firmar al dar crédito"
+],
+"embargo-conservatorio": [
+"mi deudor está vendiendo sus bienes",
+"quiero embargar la cuenta de quien me debe",
+"cómo aseguro que me paguen mientras dura el juicio"
+],
+"cobro-internacional": [
+"mi deudor vive en República Dominicana y yo fuera",
+"una empresa dominicana no me paga la mercancía",
+"la persona que me debe se fue del país"
+],
+"prescripcion-deuda": [
+"me están cobrando una deuda de hace muchos años",
+"cuándo prescribe una deuda",
+"tengo un pagaré viejo y quiero cobrarlo"
+],
+"cobros-abusivos": [
+"los cobradores llaman a mi trabajo y a mi familia",
+"me amenazan por una deuda",
+"publicaron mi foto por una deuda"
+],
+"carta-saldo": [
+"pagué y no me dan la carta de saldo",
+"terminé de pagar y el vehículo sigue con oposición",
+"necesito un descargo de la deuda"
+],
+"oferta-real-pago": [
+"el acreedor no quiere recibirme el pago",
+"el dueño no me acepta el alquiler",
+"quiero pagar y no encuentro a quién"
+],
+"vehiculo-financiado": [
+"me incautaron el carro por atraso",
+"quiero devolver el vehículo al banco",
+"el dealer me quitó el motor",
+"cómo recupero un vehículo que vendí financiado"
+],
+"prestamo-usura": [
+"un prestamista me cobra intereses muy altos",
+"me retuvieron la tarjeta y la cédula por un préstamo",
+"ya pagué el doble y sigo debiendo"
+],
+"san-dinero-informal": [
+"no me entregaron mi número del san",
+"presté dinero sin papeles y no me pagan",
+"le di dinero a un amigo para un negocio y desapareció"
+],
+"reconocimiento-deuda": [
+"quiero que mi deudor firme lo que me debe",
+"hacer un acuerdo de pago por escrito",
+"presté dinero de palabra y quiero documentarlo"
+],
+"revision-prestamo": [
+"voy a financiar un vehículo y quiero que revisen el contrato",
+"qué estoy firmando con la financiera",
+"puedo saldar antes sin penalidad"
+],
+"financiamiento-empresa": [
+"el banco me ofrece una línea de crédito para mi empresa",
+"qué garantías me pide el banco",
+"quiero renegociar el préstamo de mi negocio"
+],
+"cuenta-bloqueada": [
+"el banco me bloqueó la cuenta sin explicación",
+"me cerraron la cuenta y no me entregan el dinero",
+"me retuvieron una transferencia del exterior"
+],
+"transferencia-error": [
+"transferí a una cuenta equivocada",
+"pagué dos veces y no me devuelven",
+"me depositaron dinero por error y me lo reclaman"
+],
+"entidad-en-liquidacion": [
+"la cooperativa no me devuelve mis ahorros",
+"el banco donde tenía mi certificado quebró",
+"intervinieron la financiera donde invertí"
+],
+"origen-fondos": [
+"el banco me pide justificar el origen de los fondos",
+"cómo demuestro de dónde viene el dinero para comprar",
+"me piden documentos por una transferencia grande"
+],
+"inversionista-reclamo": [
+"el puesto de bolsa hizo operaciones sin mi permiso",
+"perdí dinero en un fondo y no me lo explicaron",
+"no me dejan retirar mi inversión"
+],
+"consignacion": [
+"dejé mercancía a consignación y no me pagan",
+"quiero vender mis productos en tiendas",
+"contrato para vendedores por comisión"
+],
+"outsourcing": [
+"voy a subcontratar la seguridad y la limpieza",
+"otra fábrica va a producir mi marca",
+"contrato con un call center"
+],
+"carga-reclamo": [
+"el courier perdió mi paquete",
+"mi contenedor llegó con la mercancía dañada",
+"el transportista no entregó la carga"
+],
+"empresa-transporte": [
+"quiero poner un courier",
+"permisos para una empresa de transporte de carga",
+"licencia de agente de aduanas o consolidador"
+],
+"rent-car": [
+"el rent car me cobró daños que no hice",
+"no me devuelven el depósito del carro alquilado",
+"contrato para mi negocio de alquiler de vehículos"
+],
+"proveedor-exterior-reclamo": [
+"pagué a un proveedor de China y no me envió",
+"la mercancía importada no es la que pedí",
+"exporté y el comprador no me paga"
+],
+"mercancia-retenida": [
+"me retuvieron la mercancía en aduanas",
+"aduanas me puso una multa",
+"me subieron el valor de lo que importé",
+"mi paquete está retenido en aduanas"
+],
+"importacion-vehiculo": [
+"quiero traer un carro de Estados Unidos",
+"cuánto se paga por importar un vehículo",
+"sacar un vehículo del puerto"
+],
+"efectivo-retenido": [
+"me retuvieron dinero en el aeropuerto",
+"no declaré el efectivo y me lo quitaron",
+"aduanas me retuvo mis equipos al llegar"
+],
+"defensa-comercial": [
+"están entrando productos importados a precios imposibles",
+"abrieron una investigación antidumping contra lo que importo",
+"quieren poner una salvaguardia"
+],
+"inhabilitacion-proveedor": [
+"me inhabilitaron como proveedor del Estado",
+"me suspendieron el registro de proveedor",
+"me descalificaron de una licitación"
+],
+"certificacion-mipymes": [
+"cómo saco la certificación mipymes",
+"quiero venderle al Estado siendo pequeña empresa",
+"certificación de empresa de mujer"
+],
+"ejecucion-contrato-estado": [
+"la institución quiere rescindir mi contrato",
+"necesito un reajuste de precios en una obra pública",
+"me quieren ejecutar la fianza de un contrato con el Estado"
+],
+"punto-comercial": [
+"quiero comprar un negocio que ya funciona",
+"vendo mi punto comercial",
+"traspaso de un colmado"
+],
+"socio-inversionista": [
+"voy a invertir en el negocio de un amigo",
+"un familiar quiere poner dinero en mi negocio",
+"socio capitalista sin aparecer en la empresa"
+],
+"tercero-embargado": [
+"me llegó un embargo retentivo contra un empleado",
+"me notificaron una oposición por una deuda de mi proveedor",
+"qué hago con un embargo que no es contra mí"
+],
+"bienes-embargados-tercero": [
+"embargaron mis muebles por una deuda de mi inquilino",
+"se llevaron mi vehículo por una deuda de mi hermano",
+"embargaron cosas que no son del deudor"
+],
+"contrato-adhesion": [
+"Pro Consumidor me pide registrar mi contrato",
+"contrato de adhesión para mi gimnasio o financiera",
+"cláusulas abusivas en mis contratos con clientes"
+],
+"acto-alguacil": [
+"necesito notificar un acto de alguacil",
+"quiero poner en mora a alguien",
+"cómo notifico formalmente que termino el contrato"
+],
+"certificacion-inmueble": [
+"necesito una certificación de estado jurídico",
+"el banco me pide un certificado del inmueble",
+"certificación de que el IPI está al día"
+],
+"venta-no-transferida": [
+"compré hace años y nunca hice el traspaso",
+"el vendedor murió y el título sigue a su nombre",
+"solo tengo el acto de venta"
+],
+"rescision-compra": [
+"quiero que me devuelvan el inicial",
+"ya no quiero comprar el apartamento",
+"la constructora no me devuelve la separación"
+],
+"comprador-incumplido": [
+"vendí a plazos y no me pagan",
+"el comprador no completó el pago",
+"quiero anular la venta por falta de pago"
+],
+"ganancia-capital-inmueble": [
+"cuánto pago de impuestos si vendo mi casa",
+"ganancia de capital por venta de inmueble",
+"la DGII me reclama por una venta"
+],
+"avaluo-dgii": [
+"la DGII tasó mi casa muy alto",
+"no estoy de acuerdo con el avalúo de la DGII",
+"el impuesto de transferencia salió más caro que el precio"
+],
+"mejoras": [
+"mi título dice solar y ya hay una casa",
+"construí en el terreno de mi suegra",
+"quiero registrar la mejora"
+],
+"rectificacion-titulo": [
+"mi nombre está mal en el título",
+"el título tiene un error en la cédula",
+"aparezco como casado en el título y soy divorciado"
+],
+"actualizacion-mensura": [
+"mi terreno mide menos de lo que dice el título",
+"quiero saber dónde están mis linderos",
+"el plano no coincide con el terreno"
+],
+"bien-de-familia": [
+"mi título dice bien de familia y no puedo vender",
+"quiero proteger mi casa de embargos",
+"levantar el bien de familia"
+],
+"vivienda-estado": [
+"apartamento del INVI sin título",
+"compré un apartamento de un proyecto del gobierno",
+"quiero el título de mi casa del plan de viviendas"
+],
+"vivienda-bajo-costo": [
+"bono de primera vivienda",
+"compré en un proyecto de bajo costo",
+"no me han entregado el bono ITBIS"
+],
+"alquiler-opcion-compra": [
+"alquiler con opción a compra",
+"quiero alquilar y después comprar la casa",
+"rent to own"
+],
+"registro-alquiler": [
+"depositar el depósito en el Banco Agrícola",
+"registrar mi contrato de alquiler",
+"me piden la certificación del Banco Agrícola"
+],
+"fiador-alquiler": [
+"firmé como fiador y me están cobrando",
+"quiero dejar de ser garante de un alquiler",
+"cobrarle al fiador del inquilino"
+],
+"ocupante-sin-contrato": [
+"mi hermano no quiere salir de mi casa",
+"le presté la casa y no me la devuelve",
+"el cuidador se quedó con la finca"
+],
+"reclamo-administrador": [
+"el administrador no me entrega los alquileres",
+"mi familiar alquila mi casa y se queda con el dinero",
+"la inmobiliaria no me rinde cuentas"
+],
+"terreno-municipal": [
+"mi casa está en terreno del ayuntamiento",
+"solar arrendado al ayuntamiento",
+"quiero comprarle el solar al ayuntamiento"
+],
+"reforma-agraria": [
+"soy parcelero del IAD",
+"parcela de reforma agraria sin título definitivo",
+"heredé una parcela del IAD"
+],
+"frente-mar-areas-protegidas": [
+"quiero comprar un terreno frente a la playa",
+"mi terreno quedó dentro de un parque nacional",
+"los 60 metros de la playa"
+],
+"ciudad-colonial": [
+"quiero remodelar una casa en la Zona Colonial",
+"permiso de Patrimonio Monumental",
+"comprar una casa colonial"
+],
+"asociacion-residencial": [
+"formar la junta de vecinos del residencial",
+"el residencial me cobra una cuota y no es condominio",
+"quién es dueño de las calles del residencial"
+],
+"modificacion-condominio": [
+"queremos cambiar el reglamento del condominio",
+"unir dos apartamentos",
+"quieren construir otro piso en el edificio"
+],
+"airbnb-condominio": [
+"el condominio me prohíbe alquilar por Airbnb",
+"los vecinos alquilan por días y hay mucho ruido",
+"regular los alquileres cortos en el edificio"
+],
+"filtraciones": [
+"tengo una filtración del apartamento de arriba",
+"el vecino me dañó la pared",
+"me reclaman por una filtración"
+],
+"obra-vecina": [
+"la construcción de al lado agrietó mi casa",
+"están construyendo una torre al lado sin permiso",
+"un vecino quiere paralizar mi obra"
+],
+"obra-paralizada": [
+"el ayuntamiento me paralizó la obra",
+"construí sin permiso y quiero legalizar",
+"me pusieron una multa por construir"
+],
+"cobro-obra": [
+"terminé la obra y no me pagan",
+"el cliente no me paga las cubicaciones",
+"cobrar materiales que entregué a una construcción"
+],
+"due-diligence-terreno": [
+"quiero comprar un solar para construir",
+"puedo construir un edificio en este terreno",
+"verificar el uso de suelo antes de comprar"
+],
+"constancia-anotada-compra": [
+"me venden un terreno con carta constancia",
+"comprar una porción de terreno dentro de una parcela",
+"el terreno no está deslindado"
+],
+"permuta-aporte-terreno": [
+"un constructor me ofrece apartamentos por mi solar",
+"quiero cambiar mi casa por otra",
+"aportar mi terreno a un proyecto"
+],
+"aporte-inmueble-sociedad": [
+"quiero poner mi casa a nombre de mi compañía",
+"aportar un inmueble al capital",
+"pasar a mi nombre un inmueble de la empresa"
+],
+"proteccion-registral": [
+"temo que vendan mi terreno con papeles falsos",
+"quiero bloquear mi título",
+"poner una oposición a un inmueble"
+],
+"limpieza-titulo": [
+"mi título tiene una oposición vieja",
+"el acreedor murió y la hipoteca sigue inscrita",
+"no puedo vender porque aparece un embargo"
+],
+"expediente-rechazado-registro": [
+"el Registro de Títulos rechazó mi expediente",
+"mi trámite lleva meses detenido en Mensuras",
+"me devolvieron el expediente con observaciones"
+],
+"venta-simulada-prestamo": [
+"firmé una venta por un préstamo",
+"el prestamista quiere quedarse con mi casa",
+"venta con pacto de retro"
+],
+"inmueble-hipotecado-venta": [
+"quiero vender mi casa y todavía debo al banco",
+"comprar un apartamento que tiene hipoteca",
+"traspasar mi préstamo hipotecario"
+],
+"subasta-inmueble": [
+"quiero comprar una casa en subasta",
+"inmuebles adjudicados por el banco",
+"gané una subasta y no me entregan la casa"
+],
+"custodia-fondos": [
+"no quiero pagar hasta tener el título",
+"escrow para comprar en República Dominicana",
+"cómo pago seguro desde el exterior"
+],
+"comision-inmobiliaria": [
+"vendí la propiedad y no me pagan la comisión",
+"un corredor me reclama comisión",
+"el dueño cerró la venta a mis espaldas"
+],
+"estafa-inmobiliaria": [
+"me estafaron con un terreno",
+"pagué un apartamento y el proyecto no existe",
+"falsificaron mi firma para vender mi casa"
+],
+"antenas-vallas-solar": [
+"una telefónica quiere poner una antena en mi terreno",
+"alquilar mi techo para una valla",
+"alquilar mi finca para un parque solar"
+],
+"obras-publicas-terreno": [
+"pusieron torres eléctricas en mi finca",
+"la carretera dañó mi propiedad",
+"pasaron una tubería por mi terreno sin pagarme"
+],
+"acta-comprobacion-inmueble": [
+"quiero dejar constancia de cómo entrego la casa",
+"el inquilino dejó el apartamento destruido",
+"recibir mi apartamento nuevo con un abogado"
+],
+"inmueble-fallecido": [
+"la casa sigue a nombre de mi papá que murió",
+"poner el terreno a nombre de los herederos",
+"queremos vender la casa de mi mamá fallecida"
+],
+"inmueble-pareja": [
+"la casa está solo a nombre de mi esposo",
+"compramos juntos y no estamos casados",
+"necesito la firma de mi esposa para vender"
+],
+"tiempo-compartido": [
+"firmé un tiempo compartido y me arrepentí",
+"quiero cancelar mi club vacacional",
+"timeshare cancellation Punta Cana"
+],
+"confotur-comprador": [
+"el proyecto dice que tiene CONFOTUR",
+"no quiero pagar el 3% de transferencia",
+"exención de IPI por proyecto turístico"
+],
+"revision-pension": [
+"quiero que me suban la pensión de mi hijo",
+"me quedé sin trabajo y no puedo pagar la pensión",
+"la pensión ya no alcanza"
+],
+"defensa-pension": [
+"me demandaron por manutención",
+"me citaron a la fiscalía por la pensión",
+"me quieren meter preso por pensión"
+],
+"cambio-guarda": [
+"la mamá no me deja ver a mi hijo",
+"quiero la guarda de mi hija",
+"el papá no cumple con las visitas"
+],
+"visitas-abuelos": [
+"no me dejan ver a mis nietos",
+"soy abuela y quiero visitas",
+"murió mi hijo y no me dejan ver al niño"
+],
+"guarda-familiar": [
+"crío a mi nieto y los padres viven fuera",
+"necesito un papel de guarda para el colegio",
+"mi sobrino vive conmigo"
+],
+"autoridad-parental": [
+"el padre abandonó a mi hijo hace años",
+"quiero quitarle la patria potestad",
+"me quieren quitar los derechos sobre mi hijo"
+],
+"retencion-menor-local": [
+"el papá se llevó a mi hijo y no me lo entrega",
+"no me devuelven a mi hija después de la visita",
+"se llevaron al niño para otra provincia"
+],
+"permiso-judicial-menor": [
+"el papá no quiere firmar el permiso de salida",
+"no encuentro al padre para sacar el pasaporte",
+"necesito autorización del juez para viajar con mi hijo"
+],
+"reubicacion-menor": [
+"me voy a vivir fuera y quiero llevarme a mi hijo",
+"la mamá se quiere llevar a mi hijo del país",
+"cambio de residencia del menor"
+],
+"impedimento-salida-menor": [
+"temo que se lleven a mi hijo del país",
+"quiero poner un impedimento de salida",
+"mi hijo tiene impedimento de salida"
+],
+"desacuerdo-padres": [
+"el padre no autoriza la operación de mi hijo",
+"no nos ponemos de acuerdo con el colegio",
+"quién decide el tratamiento del niño"
+],
+"proteccion-menores": [
+"están maltratando a un niño",
+"abusaron de mi hija",
+"CONANI se llevó a mi hijo",
+"quiero denunciar abuso infantil"
+],
+"adolescente-penal": [
+"detuvieron a mi hijo menor de edad",
+"acusan a mi hijo de 16 años",
+"mi hijo está en un centro de menores"
+],
+"acoso-escolar": [
+"le hacen bullying a mi hijo en el colegio",
+"expulsaron a mi hija injustamente",
+"el colegio no hace nada con el acoso"
+],
+"convalidacion-estudios": [
+"mi hijo estudió en Estados Unidos y lo quiero inscribir aquí",
+"convalidar el bachillerato",
+"no me aceptan las notas de fuera"
+],
+"menores-redes": [
+"publicaron fotos de mi hija sin permiso",
+"están acosando a mi hijo por redes",
+"difundieron un video de un menor"
+],
+"alimentos-embarazo": [
+"estoy embarazada y el padre no ayuda",
+"quién paga el parto",
+"manutención durante el embarazo"
+],
+"alimentos-padres": [
+"mis hermanos no ayudan con mamá",
+"mi papá me demandó por manutención",
+"mi esposo me dejó sin dinero"
+],
+"medidas-provisionales-divorcio": [
+"me quiere sacar de la casa",
+"está vendiendo todo antes del divorcio",
+"quién se queda con los niños mientras tanto"
+],
+"acuerdo-separacion": [
+"nos separamos pero no nos queremos divorciar todavía",
+"acuerdo de separación",
+"estamos separados y quiero algo por escrito"
+],
+"divorcio-conyuge-ausente": [
+"no sé dónde vive mi esposo",
+"mi esposa se fue del país hace años",
+"quiero divorciarme y no lo encuentro"
+],
+"divorcio-no-registrado": [
+"me divorcié pero sigo apareciendo casada",
+"nunca pronunciaron el divorcio",
+"necesito el acta de divorcio y no aparece"
+],
+"divorcio-extranjeros": [
+"soy extranjero y quiero divorciarme en República Dominicana",
+"nos casamos aquí y vivimos fuera",
+"divorcio rápido para extranjeros"
+],
+"proteccion-bienes-conyuge": [
+"mi esposo está endeudando todo",
+"respondo yo por las deudas de mi esposa",
+"mi marido puso los bienes a nombre de otro"
+],
+"vivienda-familiar": [
+"mi esposo vendió la casa sin mi firma",
+"hipotecó la casa sin avisarme",
+"mi esposa no quiere firmar la venta"
+],
+"bienes-union-libre": [
+"vivimos juntos 15 años y la casa está a su nombre",
+"qué me toca si no estábamos casados",
+"mi pareja me dejó sin nada"
+],
+"conviviente-sobreviviente": [
+"murió mi marido y no estábamos casados",
+"la familia me quiere sacar de la casa",
+"pensión de sobreviviente por unión libre"
+],
+"parejas-mismo-sexo": [
+"nos casamos fuera y aquí no nos reconocen",
+"cómo protejo a mi pareja del mismo sexo",
+"quiero que mi pareja herede"
+],
+"matrimonio-religioso": [
+"me casé por la iglesia y no aparece en la JCE",
+"el matrimonio religioso vale como civil",
+"transcribir matrimonio canónico"
+],
+"mediacion-familiar": [
+"queremos llegar a un acuerdo sin pelear",
+"mediación para el divorcio",
+"mis hermanos y yo no nos ponemos de acuerdo con el cuidado de mamá"
+],
+"defensa-violencia": [
+"me pusieron una orden de alejamiento",
+"me denunciaron por violencia y es falso",
+"me citaron a la unidad de violencia de género"
+],
+"agresion-sexual": [
+"fui víctima de una violación",
+"me están acosando sexualmente",
+"abusaron de mí y no sé qué hacer"
+],
+"adopcion-hijo-conyuge": [
+"quiero adoptar al hijo de mi esposa",
+"que mi hijastro lleve mi apellido",
+"adoptar a mi hijastra"
+],
+"adopcion-internacional": [
+"vivo en España y quiero adoptar un niño dominicano",
+"adoptar a mi sobrino y llevármelo",
+"mi adopción fue en otro país"
+],
+"paternidad-post-mortem": [
+"mi papá murió y nunca me reconoció",
+"prueba de ADN a un fallecido",
+"soy hijo y no aparezco en la herencia"
+],
+"tutor-testamentario": [
+"quién se queda con mis hijos si muero",
+"quiero nombrar un tutor",
+"soy madre soltera y quiero dejar todo arreglado"
+],
+"rendicion-tutor": [
+"el tutor se está gastando el dinero de mi hermano",
+"quiero cambiar al tutor",
+"levantar la interdicción"
+],
+"salud-mental": [
+"mi hijo adulto no quiere tratarse",
+"internaron a mi hermano contra su voluntad",
+"mi familiar tiene esquizofrenia y firma cualquier cosa"
+],
+"expediente-clinico": [
+"la clínica no me entrega mi expediente",
+"quiero copia de mi historia clínica",
+"no me dejan sacar a mi familiar de la clínica"
+],
+"residencia-mayores": [
+"vamos a poner a mamá en un hogar de ancianos",
+"acuerdo entre hermanos para cuidar a papá",
+"maltrataron a mi abuelo en el asilo"
+],
+"ausencia": [
+"mi esposo desapareció hace años",
+"no hay acta de defunción porque nunca apareció",
+"cómo vendo si el dueño está desaparecido"
+],
+"defuncion-tardia": [
+"mi abuelo murió y nunca lo declararon",
+"no existe acta de defunción",
+"necesito acta de defunción de hace muchos años"
+],
+"nacimiento-extranjeros": [
+"somos extranjeros y nuestro hijo nació aquí",
+"libro de extranjería",
+"qué nacionalidad tiene mi bebé nacido en República Dominicana"
+],
+"nulidad-acta": [
+"tengo dos actas de nacimiento",
+"me declararon dos veces",
+"el libro está deteriorado y no aparece mi acta"
+],
+"cedula-problemas": [
+"la JCE no me quiere dar la cédula",
+"mi cédula aparece cancelada",
+"mi cédula tiene el nombre mal",
+"mi acta está en investigación"
+],
+"suplantacion-identidad": [
+"alguien usó mi cédula para sacar un préstamo",
+"hay otra persona con mi nombre y mi acta",
+"aparezco casado y nunca me casé"
+],
+"notoriedad": [
+"mi nombre aparece distinto en dos documentos",
+"necesito un acto de notoriedad",
+"probar que somos la misma persona"
+],
+"identidad-genero": [
+"quiero cambiar mi nombre por mi identidad de género",
+"mi cédula no coincide con quien soy",
+"cambio de sexo en documentos"
+],
+"dependientes-seguro": [
+"no me dejan incluir a mi pareja en el seguro",
+"quiero poner a mi mamá en mi ARS",
+"mi hijastro como dependiente"
+],
+"traspaso-inmueble-heredado": [
+"la casa sigue a nombre de mi mamá que murió",
+"quiero poner a mi nombre el terreno de mi papá",
+"queremos vender la casa heredada"
+],
+"sucesion-antigua": [
+"mi abuelo murió hace 30 años y nunca se hizo la sucesión",
+"los herederos también murieron",
+"terreno de la familia sin repartir"
+],
+"particion-judicial": [
+"mi hermano no quiere repartir la herencia",
+"un heredero no firma",
+"demanda en partición"
+],
+"busqueda-testamento": [
+"no sé si mi papá dejó testamento",
+"dónde buscar un testamento",
+"el notario tiene el testamento"
+],
+"testamento-extranjero": [
+"mi padre hizo testamento en Estados Unidos",
+"will de Nueva York con casa en Santo Domingo",
+"testamento extranjero vale aquí"
+],
+"albacea": [
+"necesito un albacea",
+"quién administra los bienes mientras se reparte",
+"ejecutor de testamento"
+],
+"indivision": [
+"un hermano cobra los alquileres y no reparte",
+"quién paga el mantenimiento de la casa heredada",
+"no queremos vender todavía"
+],
+"inventario-sellos": [
+"se están llevando las cosas de la casa del difunto",
+"un familiar está vendiendo los bienes",
+"vaciaron la cuenta después de la muerte"
+],
+"cesion-derechos-sucesorales": [
+"quiero vender mi parte de la herencia",
+"me ofrecen comprar los derechos de un heredero",
+"ceder mi parte a mi hermano"
+],
+"conyuge-sobreviviente": [
+"murió mi esposo y sus hijos quieren sacarme de la casa",
+"vivíamos juntos sin casarnos",
+"qué me toca como viuda"
+],
+"heredero-no-reconocido": [
+"mi papá nunca me reconoció y murió",
+"soy hijo fuera del matrimonio",
+"apareció otro hijo reclamando la herencia"
+],
+"reserva-hereditaria": [
+"mi papá le pasó todo a un solo hijo antes de morir",
+"venta simulada para dejarnos sin herencia",
+"lo puso todo a nombre de la nueva esposa"
+],
+"revocacion-donacion": [
+"le doné la casa a mi hijo y ahora me quiere sacar",
+"quiero anular una donación",
+"no cumplió lo que prometió al recibir"
+],
+"acreedor-sucesion": [
+"la persona que me debía murió",
+"los herederos no quieren pagar",
+"tengo un pagaré de un fallecido"
+],
+"beneficiarios": [
+"mi ex sigue como beneficiaria del seguro",
+"a quién le toca mi AFP si muero",
+"cuenta mancomunada"
+],
+"revocacion-poder": [
+"quiero quitarle el poder a mi hermano",
+"mi apoderado está vendiendo sin avisarme",
+"cancelar un poder"
+],
+"abuso-poder": [
+"mi apoderado vendió mi casa",
+"el que me administra no rinde cuentas",
+"se quedó con el dinero de la venta"
+],
+"fideicomiso-reclamo": [
+"la fiduciaria no me da información",
+"quiero cambiar los beneficiarios del fideicomiso",
+"terminar un fideicomiso"
+],
+"legado-benefico": [
+"quiero dejarle algo a una fundación",
+"donar un terreno a la iglesia",
+"crear una beca con mi herencia"
+],
+"declaracion-patrimonio-funcionario": [
+"me nombraron en un cargo público",
+"declaración jurada de bienes",
+"me requirieron por no declarar"
+],
+"residencia-fiscal": [
+"vivo entre dos países",
+"me piden certificado de residencia fiscal",
+"cuándo soy residente para la DGII"
+],
+"impuestos-diaspora": [
+"vivo en Nueva York y tengo casas alquiladas allá",
+"tengo que declarar en la DGII si vivo fuera",
+"me llegó una deuda de la DGII y no vivo en el país"
+],
+"doble-tributacion": [
+"no quiero pagar impuestos dos veces",
+"mi contador en Estados Unidos pide una constancia",
+"vendí aquí y declaro allá"
+],
+"impuestos-pensionados": [
+"me jubilo y me mudo a República Dominicana",
+"mi pensión paga impuestos allá",
+"exoneración de mi vehículo y mis muebles"
+],
+"ganancia-capital": [
+"cuánto pago de impuestos si vendo mi casa",
+"vendí mis cuotas de la empresa",
+"la DGII me reclama ganancia de capital"
+],
+"regularizacion-fiscal": [
+"tengo años sin declarar",
+"mi RNC aparece con omisiones",
+"declaré mal y quiero corregirlo"
+],
+"cierre-rnc-personal": [
+"cerré mi negocio pero la DGII me sigue cobrando",
+"quiero dar de baja mi RNC",
+"ya no facturo"
+],
+"efectivo-aduanas": [
+"me quitaron el dinero en el aeropuerto",
+"no declaré el efectivo",
+"cómo recupero dólares retenidos"
+],
+"fiscalizacion-dgii": [
+"la DGII me está auditando",
+"me llegó un requerimiento de información",
+"citación de fiscalización"
+],
+"diagnostico-fiscal": [
+"quiero saber si estoy bien con la DGII",
+"miedo a una auditoría",
+"inconsistencias entre ITBIS y renta"
+],
+"precios-transferencia": [
+"mi empresa le compra a la casa matriz",
+"declaración de operaciones con relacionadas",
+"la DGII ajustó precios entre mis empresas"
+],
+"pagos-exterior": [
+"pago un software a una empresa extranjera",
+"tengo que retener al proveedor de fuera",
+"mi socio extranjero recibe dividendos"
+],
+"establecimiento-permanente": [
+"mi empresa de fuera tiene un contrato en República Dominicana",
+"tengo un vendedor en el país",
+"necesito RNC para un proyecto"
+],
+"dividendos-socios": [
+"cómo saco las ganancias de mi empresa",
+"la empresa me prestó dinero",
+"la DGII presume dividendos"
+],
+"anticipos-activos": [
+"los anticipos me están ahogando",
+"mi empresa tuvo pérdidas",
+"pago impuesto sobre activos sin ganar"
+],
+"reembolso-impuestos": [
+"tengo saldo a favor en la DGII",
+"me retuvieron de más",
+"soy exportador y acumulo ITBIS"
+],
+"consulta-dgii": [
+"no sé si esta operación paga ITBIS",
+"quiero la respuesta de la DGII por escrito",
+"opinión fiscal para mi banco"
+],
+"oea": [
+"Aduanas me está fiscalizando importaciones viejas",
+"quiero la certificación OEA",
+"reliquidación de impuestos de importación"
+],
+"cobro-coactivo-dgii": [
+"la DGII me embargó la cuenta",
+"me cerraron el negocio",
+"me bloquearon los comprobantes"
+],
+"prescripcion-fiscal": [
+"la DGII me cobra una deuda de hace muchos años",
+"deuda vieja de placa o propiedad",
+"ya eso prescribió"
+],
+"responsabilidad-fiscal-socios": [
+"la DGII me cobra a mí lo de la empresa",
+"fui gerente y ya salí",
+"empresa cerrada con deuda"
+],
+"delito-tributario": [
+"me citó el Ministerio Público por impuestos",
+"usaron comprobantes falsos",
+"acusación de contrabando"
+],
+"cambio-categoria-migratoria": [
+"tengo residencia de trabajo y me casé con una dominicana",
+"quiero cambiar mi tipo de residencia",
+"dejé el empleo que me dio la residencia"
+],
+"permiso-reentrada": [
+"estuve fuera más de un año y mi residencia se venció",
+"voy a salir del país por mucho tiempo y no quiero perder la residencia",
+"permiso de reentrada"
+],
+"trabajadores-temporeros": [
+"necesito regularizar a los obreros de mi finca",
+"carnet de trabajador temporero",
+"mis trabajadores haitianos no tienen permiso"
+],
+"cumplimiento-migratorio-empresa": [
+"Migración vino a inspeccionar mi empresa",
+"cuántos extranjeros puedo tener en nómina",
+"me multaron por tener empleados sin permiso"
+],
+"trabajo-remoto-extranjeros": [
+"soy nómada digital y quiero quedarme en RD",
+"trabajo en línea para una empresa de fuera y vivo aquí",
+"puedo trabajar remoto con visa de turista"
+],
+"residencia-religiosos-voluntarios": [
+"mi iglesia va a traer un pastor extranjero",
+"visa para misionero",
+"voluntarios extranjeros de una ONG"
+],
+"visa-turista-invitacion": [
+"quiero invitar a mi novia cubana a RD",
+"carta de invitación para mi familia",
+"le negaron la visa dominicana a mi suegra"
+],
+"venezolanos-normalizacion": [
+"soy venezolano y mi carnet se venció",
+"no entré al plan de normalización, qué puedo hacer",
+"pasar de permiso de no residente a residencia"
+],
+"acta-cedula-suspendida": [
+"la Junta no me quiere dar mi acta",
+"me cancelaron la cédula",
+"nací aquí de padres extranjeros y no me dan documentos"
+],
+"nacimiento-hijo-extranjeros": [
+"mi bebé nació en RD y somos extranjeros",
+"libro de extranjería",
+"mi hijo nacido aquí es dominicano"
+],
+"renuncia-recuperacion-nacionalidad": [
+"me piden renunciar a la nacionalidad dominicana",
+"renuncié hace años y quiero recuperarla",
+"certificado de renuncia de nacionalidad"
+],
+"doble-nacionalidad": [
+"me hice ciudadano americano, pierdo la dominicana",
+"puedo tener dos nacionalidades",
+"entré con pasaporte extranjero siendo dominicano"
+],
+"cedula-extranjero": [
+"ya tengo residencia y necesito la cédula",
+"mi cédula de extranjero se venció",
+"mi nombre salió mal en la cédula"
+],
+"detencion-migratoria": [
+"Migración se llevó a mi esposo",
+"detuvieron a mi empleado teniendo sus papeles",
+"tienen a un familiar en un centro de migración"
+],
+"deportados-reinsercion": [
+"me deportaron de Estados Unidos y no tengo cédula",
+"tengo ficha por deportado",
+"no me dan el papel de buena conducta por la deportación"
+],
+"expediente-migratorio-exterior": [
+"me pidieron mis papeles dominicanos para la petición",
+"necesito la sentencia de un caso viejo para la embajada",
+"documentos para la residencia en España"
+],
+"relocalizacion": [
+"quiero retirarme en República Dominicana",
+"nos mudamos a RD y no sabemos por dónde empezar",
+"qué necesito para vivir en el país"
+],
+"licencia-extranjera": [
+"puedo manejar con mi licencia de Nueva York",
+"cambiar mi licencia extranjera por una dominicana",
+"me multaron por conducir con licencia de otro país"
+],
+"titulo-extranjero-exequatur": [
+"estudié medicina fuera y quiero ejercer en RD",
+"homologar mi título de España",
+"necesito el exequátur"
+],
+"rendicion-cuentas-apoderado": [
+"mi familiar vendió mi casa con el poder y no me dio el dinero",
+"el que cobra mis alquileres no me entrega nada",
+"mandé dinero para construir y no hay nada"
+],
+"firma-desde-exterior": [
+"tengo que firmar una venta y no puedo viajar",
+"puedo firmar ante un notario de aquí",
+"cómo firmo un documento para RD desde fuera"
+],
+"bienes-a-nombre-tercero": [
+"la casa que pagué está a nombre de mi hermana",
+"mandé remesas para comprar un solar y no está a mi nombre",
+"mi ex puso el carro a su nombre"
+],
+"emergencia-extranjero": [
+"arrestaron a mi hijo de vacaciones en Punta Cana",
+"la clínica no deja salir a mi familiar hasta pagar",
+"perdí el pasaporte y mi vuelo es mañana"
+],
+"convenio-seguridad-social": [
+"coticé en España y en RD, cómo junto los años",
+"vivo fuera y quiero reclamar mi pensión dominicana",
+"certificación de cotizaciones para el seguro social de otro país"
+],
+"guarda-emigracion-menor": [
+"la embajada me pide la custodia de mi hijo",
+"el papá no quiere firmar para que el niño viaje",
+"quiero llevarme a mi nieto a vivir conmigo"
+],
+"matrimonio-por-poder": [
+"quiero casarme y mi pareja está fuera",
+"casarse por poder en RD",
+"no puedo viajar para la boda civil"
+],
+"verificacion-persona-empresa": [
+"quiero saber si la persona con quien me voy a casar es soltera",
+"este título de propiedad es real",
+"verificar una empresa dominicana antes de pagar"
+],
+"misma-persona": [
+"en mi pasaporte americano tengo un solo apellido",
+"mi nombre no coincide en el acta y la residencia",
+"me piden probar que soy la misma persona"
+],
+"cambio-nombre-exterior": [
+"me cambié el nombre al hacerme ciudadano",
+"uso el apellido de mi esposo fuera y aquí no",
+"mi cédula tiene mi nombre viejo"
+],
+"certificado-ley-dominicana": [
+"me piden un certificado de costumbre",
+"el notario de España quiere saber qué dice la ley dominicana",
+"certificado de capacidad matrimonial"
+],
+"no-objecion-estudios": [
+"necesito la carta de no objeción",
+"terminé mi especialidad fuera y me exigen volver dos años",
+"carta del gobierno dominicano para mi visa"
+],
+"testamento-extranjeros": [
+"tengo un apartamento en RD y vivo en Canadá",
+"vale aquí mi testamento extranjero",
+"quién hereda mi propiedad dominicana si muero"
+],
+"pension-demandado-exterior": [
+"me pusieron impedimento de salida por pensión",
+"me demandaron en RD y yo vivo en Nueva York",
+"quiero arreglar la pensión para poder viajar"
+],
+"traslado-condenados": [
+"mi hijo está preso en España",
+"puede cumplir la condena en RD",
+"necesito un poder de un familiar que está preso fuera"
+],
+"cuenta-inactiva": [
+"mi cuenta en RD está inactiva y no puedo viajar",
+"el banco me bloqueó la cuenta por no actualizar datos",
+"dinero de una cuenta vieja de mi mamá"
+],
+"interprete": [
+"mi esposo no habla español y vamos a firmar",
+"necesito intérprete para una audiencia",
+"intérprete para casarnos"
+],
+"estafa-visas": [
+"pagué por una visa de trabajo y nunca salió",
+"una agencia me ofrece trabajo en Canadá",
+"me estafaron con un viaje"
+],
+"salarios-atrasados": [
+"tengo dos meses sin cobrar",
+"no me pagaron la regalía",
+"me descuentan del sueldo los faltantes",
+"no me dan vacaciones"
+],
+"cambio-condiciones": [
+"me bajaron el sueldo",
+"me quieren trasladar a otra provincia",
+"me cambiaron el horario sin avisar",
+"me quitaron mis funciones"
+],
+"suspension-contrato": [
+"me suspendieron sin sueldo",
+"la empresa quiere suspender empleados",
+"me mandaron para la casa hasta nuevo aviso"
+],
+"empleador-no-paga-tss": [
+"no tengo seguro médico en mi trabajo",
+"me descuentan la AFP pero no la pagan",
+"mi empleador nunca me puso en la TSS"
+],
+"historial-tss": [
+"me reportan con un sueldo menor",
+"me faltan cotizaciones",
+"aparezco en dos AFP",
+"no puedo cambiarme de ARS"
+],
+"retiro-fondos-afp": [
+"quiero sacar mi dinero de la AFP",
+"devolución de fondos por ingreso tardío",
+"la AFP me negó la devolución"
+],
+"pension-convenio-internacional": [
+"trabajé en España y en República Dominicana",
+"cómo sumo mis años cotizados fuera",
+"quiero mi pensión viviendo en el exterior"
+],
+"enfermedad-licencia-medica": [
+"me despidieron estando de licencia médica",
+"no me pagan la licencia",
+"tengo una enfermedad y no puedo hacer el mismo trabajo"
+],
+"muerte-trabajador": [
+"mi esposo murió y la empresa no quiere pagar",
+"qué le toca a la familia de un empleado fallecido",
+"pensión de sobrevivencia"
+],
+"cierre-empresa-trabajadores": [
+"cerraron el negocio y no nos liquidaron",
+"el dueño se fue del país",
+"la empresa cambió de nombre para no pagarnos"
+],
+"falso-independiente": [
+"me pagan por factura pero cumplo horario",
+"trabajo sin contrato",
+"me tienen como independiente para no darme prestaciones",
+"riesgo de mis contratistas"
+],
+"no-competencia-salida": [
+"firmé una cláusula de no competencia",
+"mi exempleador me amenaza con demandarme",
+"puedo llevarme mis clientes"
+],
+"defensa-disciplinaria-empleado": [
+"me acusan de robo en el trabajo",
+"me quieren hacer firmar una confesión",
+"me citaron a una investigación interna"
+],
+"denuncia-ministerio-trabajo": [
+"quiero denunciar a mi empleador",
+"cómo pido una inspección de trabajo",
+"en mi trabajo no cumplen la ley"
+],
+"citacion-ministerio-trabajo": [
+"me citaron al Ministerio de Trabajo",
+"un exempleado me citó en Trabajo",
+"quiero conciliar antes de demandar"
+],
+"sindicato-trabajadores": [
+"queremos formar un sindicato",
+"me despidieron por organizar a mis compañeros",
+"fuero sindical"
+],
+"trabajador-extranjero-derechos": [
+"soy extranjero y no me quieren pagar",
+"trabajo sin residencia",
+"me despidieron y no tengo papeles"
+],
+"trabajo-exterior-oferta": [
+"me ofrecen trabajo en otro país",
+"pagué a una agencia y no me llevaron",
+"contrato para trabajar en un crucero"
+],
+"propina-legal": [
+"no nos reparten el 10%",
+"cómo debo repartir la propina",
+"el hotel se queda con la propina"
+],
+"trabajo-plataformas": [
+"me bloquearon la cuenta de la aplicación",
+"tuve un accidente haciendo delivery",
+"la plataforma no me paga"
+],
+"pasantias-menores": [
+"quiero tener pasantes en mi empresa",
+"mi hijo de 16 años quiere trabajar",
+"contrato de aprendizaje"
+],
+"privacidad-trabajo": [
+"me piden prueba de embarazo",
+"puedo revisar el correo de mis empleados",
+"me exigen el polígrafo",
+"pusieron cámaras en la oficina"
+],
+"ejecutivos": [
+"me ofrecen un puesto de gerente general",
+"cómo negocio mi bono y mis acciones",
+"quieren sacar a un director"
+],
+"teletrabajo": [
+"quiero poner a mis empleados en teletrabajo",
+"me obligan a volver a la oficina",
+"quién paga el internet y la computadora"
+],
+"carrera-administrativa": [
+"me abrieron un proceso disciplinario",
+"me trasladaron sin motivo",
+"no me han pagado mis vacaciones en el gobierno",
+"carrera administrativa"
+],
+"pension-servidor-publico": [
+"tengo años esperando mi pensión del Estado",
+"me calcularon mal la pensión",
+"quiero jubilarme del gobierno"
+],
+"docentes-salud-publica": [
+"gané el concurso y no me nombran",
+"me quitaron un incentivo",
+"soy maestra y me quieren trasladar"
+],
+"reduccion-personal": [
+"tengo que despedir a varios empleados",
+"voy a cerrar una sucursal",
+"cuánto me cuesta liquidar mi personal"
+],
+"sustitucion-empleador": [
+"compré un negocio con sus empleados",
+"quién paga las prestaciones si vendo la empresa",
+"pasar empleados a otra compañía"
+],
+"tercerizacion": [
+"los empleados de mi contratista me demandaron",
+"quiero tercerizar la limpieza y la seguridad",
+"personal suplido por una agencia"
+],
+"deuda-tss": [
+"tengo una deuda con la TSS",
+"me llegó una notificación de la TSS",
+"quiero un acuerdo de pago",
+"recargos de la seguridad social"
+],
+"personal-extranjero-8020": [
+"tengo empleados extranjeros sin papeles",
+"regla del 80/20",
+"cómo inscribo a un extranjero en la TSS"
+],
+"empleador-extranjero-sin-entidad": [
+"quiero contratar un empleado en República Dominicana desde fuera",
+"necesito un empleador de registro",
+"trasladar un empleado al país"
+],
+"planes-compensacion": [
+"quiero pagar por comisión",
+"cómo doy un bono sin que cuente para prestaciones",
+"participación en los beneficios de la empresa"
+],
+"accidente-empleador": [
+"un empleado se accidentó en la empresa",
+"me están demandando por un accidente de trabajo",
+"cómo reporto un accidente laboral"
+],
+"investigacion-queja-acoso": [
+"una empleada denunció a su supervisor",
+"cómo investigo una queja de acoso",
+"quiero sancionar a un empleado sin que me demande"
+],
+"fraude-empleado": [
+"un empleado me robó",
+"descubrí un desfalco en caja",
+"mi contable desvió dinero"
+],
+"embargo-salario-empleador": [
+"me notificaron un embargo contra un empleado",
+"debo descontar la pensión alimenticia",
+"puedo descontarle un préstamo al empleado"
+],
+"suspension-sentencia-laboral": [
+"me condenaron en el tribunal de trabajo",
+"me van a embargar por una demanda laboral",
+"perdí un caso laboral y quiero apelar"
+],
+"plan-laboral": [
+"necesito un abogado laboral fijo para mi empresa",
+"iguala laboral",
+"asesoría de recursos humanos"
+],
+"habeas-data": [
+"quiero saber qué datos tienen de mí",
+"aparezco con datos falsos en un registro",
+"no me quieren borrar mis datos"
+],
+"habeas-corpus": [
+"tienen a mi hijo preso sin orden",
+"lleva días detenido y no lo presentan al juez",
+"detención ilegal"
+],
+"familiar-detenido": [
+"se llevaron preso a mi esposo",
+"arrestaron a mi hermano y no sé dónde está",
+"necesito un abogado para una medida de coerción"
+],
+"revision-coercion": [
+"mi familiar lleva meses en prisión preventiva",
+"quiero que le cambien la medida de coerción",
+"cómo recupero la fianza que pagué"
+],
+"salidas-alternas": [
+"quiero llegar a un acuerdo con la víctima",
+"puedo evitar ir a juicio",
+"me ofrecieron un acuerdo en la fiscalía"
+],
+"ejecucion-pena": [
+"mi familiar ya cumplió la mitad de la pena",
+"quiero pedir libertad condicional",
+"traslado de un preso a otra cárcel"
+],
+"revision-penal": [
+"lo condenaron siendo inocente",
+"aparecieron pruebas nuevas después de la sentencia",
+"revisar una condena vieja"
+],
+"querella-archivada": [
+"puse una querella y la fiscalía no hace nada",
+"archivaron mi caso",
+"el fiscal no me atiende"
+],
+"acusado-violencia": [
+"mi expareja me puso una denuncia",
+"me pusieron una orden de alejamiento",
+"me acusan de violencia de género"
+],
+"amenazas-acoso": [
+"me están amenazando de muerte",
+"una persona me persigue y me acosa",
+"quiero una orden de alejamiento contra un vecino"
+],
+"estafa-abuso-confianza": [
+"me estafaron con la venta de un solar",
+"le di dinero a alguien para un negocio y desapareció",
+"me vendieron algo que no era suyo"
+],
+"fraude-inversiones": [
+"invertí en una empresa que no me devuelve el dinero",
+"caí en una pirámide",
+"me prometieron intereses y desaparecieron"
+],
+"entidad-intervenida": [
+"la cooperativa no me entrega mis ahorros",
+"el banco donde tenía mi dinero fue intervenido",
+"cómo reclamo mi certificado financiero"
+],
+"falsificacion-firma": [
+"falsificaron mi firma",
+"vendieron mi propiedad con un poder falso",
+"apareció un contrato que nunca firmé"
+],
+"difamacion-injuria": [
+"me difamaron en la radio",
+"andan diciendo mentiras de mí",
+"me pusieron una querella por difamación"
+],
+"penal-economico": [
+"la fiscalía investiga a mi empresa",
+"allanaron mi oficina",
+"me acusan de lavado de activos"
+],
+"bienes-incautados": [
+"la fiscalía tiene mi vehículo retenido",
+"incautaron mi casa por un caso de otra persona",
+"cómo recupero el dinero que me ocuparon"
+],
+"caso-pendiente-exterior": [
+"quiero saber si tengo una orden de arresto en RD",
+"tengo un caso viejo y quiero viajar al país",
+"me declararon en rebeldía"
+],
+"turistas-emergencia": [
+"soy turista y tuve un accidente",
+"arrestaron a un familiar que está de vacaciones",
+"me robaron en el hotel"
+],
+"abuso-policial": [
+"la policía me golpeó",
+"allanaron mi casa sin orden",
+"un agente me quitó dinero"
+],
+"prision-injusta": [
+"estuve preso y salí absuelto",
+"me apresaron por error",
+"quiero reclamar por el tiempo que pasé en la cárcel"
+],
+"muerte-familiar": [
+"mataron a mi hijo en un accidente",
+"mi esposo murió por culpa de una empresa",
+"quiero reclamar por la muerte de mi madre"
+],
+"robo-recuperacion": [
+"me robaron el carro",
+"apareció mi vehículo y no me lo entregan",
+"necesito la certificación del robo para el seguro"
+],
+"armas-fuego": [
+"me retuvieron mi arma",
+"se me venció la licencia de porte",
+"heredé un arma de mi padre"
+],
+"responsabilidad-estado": [
+"caí en un hoyo de la calle",
+"un vehículo del gobierno chocó el mío",
+"quiero demandar a un hospital público"
+],
+"contencioso-administrativo": [
+"la institución rechazó mi recurso",
+"quiero demandar a un ministerio",
+"la institución nunca me respondió"
+],
+"cobro-sentencia-estado": [
+"gané una demanda contra el Estado y no me pagan",
+"el ayuntamiento no cumple la sentencia",
+"cómo cobro una condena contra una institución"
+],
+"inconstitucionalidad": [
+"una ley nueva perjudica a mi sector",
+"quiero impugnar una resolución general",
+"una ordenanza municipal es inconstitucional"
+],
+"amparo-salud": [
+"no me entregan el medicamento de alto costo",
+"el hospital no quiere operar a mi madre",
+"necesito un tratamiento urgente y me lo niegan"
+],
+"queja-funcionarios": [
+"un funcionario me pidió dinero",
+"quiero quejarme de un juez",
+"denunciar corrupción en una institución"
+],
+"cedula-jce": [
+"la junta me canceló la cédula",
+"aparezco con dos cédulas",
+"mi cédula sale inhabilitada"
+],
+"accidente-electrico": [
+"un cable de alta tensión mató a mi familiar",
+"un alto voltaje me quemó los electrodomésticos",
+"se incendió mi casa por un cable"
+],
+"fraude-electrico": [
+"me acusan de fraude eléctrico",
+"me pusieron una multa por el medidor",
+"la EDE me cobra una energía que no consumí"
+],
+"referimiento": [
+"necesito que un juez pare una construcción ya",
+"urgente que me entreguen mis cosas",
+"quiero un administrador judicial para la empresa"
+],
+"investigacion-bienes-deudor": [
+"no sé si el deudor tiene bienes",
+"quiero saber qué propiedades tiene quien me debe",
+"vale la pena demandarlo"
+],
+"sentencia-en-defecto": [
+"me condenaron y nunca me notificaron",
+"salió una sentencia en mi contra y no sabía del caso",
+"una sentencia de otros afecta mi propiedad"
+],
+"suspension-ejecucion": [
+"me van a ejecutar una sentencia y ya apelé",
+"quiero parar un desalojo",
+"suspender un embargo mientras recurro"
+],
+"subasta-judicial": [
+"quiero comprar una propiedad en pública subasta",
+"cómo participo en una venta en pública subasta",
+"compré en subasta y no me entregan"
+],
+"cambio-abogado": [
+"mi abogado no me responde",
+"no sé en qué está mi caso",
+"quiero cambiar de abogado"
+],
+"reclamo-profesional": [
+"mi abogado se quedó con mi dinero",
+"el notario hizo mal el acto",
+"un ingeniero me dejó la obra tirada"
+],
+"preservacion-pruebas": [
+"quiero dejar constancia de unos mensajes antes de que los borren",
+"un notario que certifique los daños",
+"cómo guardo las pruebas"
+],
+"accion-colectiva": [
+"somos varios vecinos afectados",
+"muchos clientes tenemos el mismo problema",
+"queremos demandar juntos"
+],
+"acoso-cobradores": [
+"me llaman todo el día para cobrarme",
+"llaman a mi trabajo y a mi familia",
+"me cobran una deuda que no es mía"
+],
+"vehiculo-defectuoso": [
+"el dealer me vendió un carro dañado",
+"no me entregan la matrícula del vehículo que compré",
+"el carro salió con el millaje alterado"
+],
+"courier-envios": [
+"el courier perdió mi paquete",
+"me cobraron impuestos de más por un paquete",
+"mi envío llegó roto"
+],
+"cirugia-estetica": [
+"me hice una cirugía plástica y quedé mal",
+"mi familiar murió en una cirugía estética",
+"el cirujano no me responde"
+],
+"retencion-clinica": [
+"no dejan salir a mi familiar de la clínica por la cuenta",
+"no me entregan el cuerpo de mi padre",
+"no lo atienden en emergencia si no deposito"
+],
+"accidente-sin-seguro": [
+"me chocaron y se dio a la fuga",
+"el que me chocó no tiene seguro",
+"me atropelló un motorista"
+],
+"demandado-pension": [
+"me metieron preso por la manutención",
+"no puedo pagar la pensión que me pusieron",
+"quiero que me rebajen la pensión"
+],
+"proindustria": [
+"tengo una fábrica y quiero los incentivos de proindustria",
+"registro industrial",
+"exención para comprar maquinaria"
+],
+"zona-franca-servicios": [
+"quiero abrir un call center en santo domingo",
+"empresa de servicios para clientes de fuera",
+"bpo en zona franca"
+],
+"terrenos-costa-areas-protegidas": [
+"quiero comprar un terreno frente a la playa",
+"el terreno está dentro de un parque nacional",
+"me dicen que no puedo construir cerca del mar"
+],
+"proteccion-inversion-tratados": [
+"el gobierno me canceló el permiso de mi proyecto",
+"soy inversionista extranjero y el Estado no me cumple",
+"arbitraje de inversión"
+],
+"proyecto-paralizado": [
+"compré un apartamento en planos y la obra está parada",
+"la constructora no me devuelve mi dinero",
+"pagué el inicial y el proyecto nunca empezó"
+],
+"representante-local": [
+"mi empresa necesita un representante en república dominicana",
+"no vivo en el país y alguien debe firmar por la empresa",
+"gerente local para sociedad extranjera"
+],
+"empresa-en-el-exterior": [
+"quiero abrir una llc en estados unidos desde aquí",
+"cómo declaro aquí mi empresa de fuera",
+"necesito una empresa en el exterior para cobrar"
+],
+"consulta-inicial": [
+"quiero hablar con un abogado",
+"necesito una orientación antes de decidir",
+"no sé qué tipo de servicio necesito"
+],
+"acompanamiento-firma": [
+"tengo que firmar mañana en el banco y quiero un abogado conmigo",
+"necesito que un abogado vaya a la reunión",
+"me citaron para negociar y no quiero ir solo"
+],
+"abogado-externo": [
+"mi empresa necesita un abogado fijo pero no a tiempo completo",
+"quiero tercerizar el área legal",
+"abogado corporativo por iguala"
+],
+"plan-cobros": [
+"tengo muchos clientes que me deben",
+"necesito alguien que me cobre las facturas vencidas todos los meses",
+"cobros compulsivos para mi empresa"
+],
+"plan-diaspora": [
+"vivo en nueva york y siempre necesito algo de allá",
+"quiero un abogado de confianza en rd",
+"no puedo viajar cada vez que hay un trámite"
+],
+"plan-extranjeros-residentes": [
+"soy extranjero y vivo aquí, necesito un abogado que hable inglés",
+"quién me avisa cuando vence mi residencia",
+"expat lawyer"
+],
+"plan-condominio": [
+"somos la junta del condominio y necesitamos abogado fijo",
+"cobrar el mantenimiento atrasado cada mes",
+"asesoría permanente para el residencial"
+],
+"plan-arrendadores": [
+"tengo varios apartamentos alquilados",
+"quiero que un abogado maneje mis contratos de alquiler",
+"los inquilinos siempre se atrasan"
+],
+"plan-asfl-iglesias": [
+"nuestra fundación necesita un abogado todo el año",
+"la iglesia quiere estar al día con sus papeles",
+"asesoría para ong"
+],
+"plan-creadores": [
+"me llegan contratos de marcas y no sé qué firmo",
+"soy artista y necesito un abogado de cabecera",
+"influencer abogado"
+],
+"plan-conductores": [
+"manejo taxi y quiero un abogado por si choco",
+"tengo una flotilla de camiones",
+"asistencia legal para motoristas de mi empresa"
+],
+"plan-cumplimiento": [
+"necesito un oficial de cumplimiento pero no puedo contratar uno",
+"soy sujeto obligado y me piden reportes",
+"quién lleva el cumplimiento de mi inmobiliaria"
+],
+"capacitaciones": [
+"quiero una charla sobre acoso laboral para mis empleados",
+"capacitación legal para gerentes",
+"taller de prevención de lavado"
+],
+"chequeo-legal": [
+"no sé si mi negocio tiene todo en regla",
+"quiero una revisión general antes de buscar inversionistas",
+"auditoría legal de mi empresa"
+],
+"colegios-profesionales": [
+"me abrieron un proceso en el colegio médico",
+"quiero denunciar a un ingeniero ante el codia",
+"me quieren suspender el exequátur"
+],
+"tutor-para-hijos": [
+"si me pasa algo quién se queda con mis hijos",
+"quiero nombrar a mi hermana tutora",
+"soy madre soltera y quiero dejar todo organizado"
+],
+"renta-vitalicia": [
+"quiero dejarle la casa a quien me cuide",
+"vender mi casa y seguir viviendo en ella con una mensualidad",
+"contrato con un hogar de ancianos"
+],
+"muerte-por-accidente": [
+"mataron a mi hijo en un accidente",
+"mi esposo murió en el trabajo",
+"quién responde por la muerte de mi madre"
+],
+"cementerio-exhumacion": [
+"quiero trasladar los restos de mi padre a otro cementerio",
+"nos quieren quitar el panteón de la familia",
+"permiso de exhumación"
+],
+"prestamistas-usura": [
+"el prestamista se quedó con mi tarjeta de cobro",
+"pago intereses y la deuda nunca baja",
+"firmé un pagaré en blanco"
+],
+"fiador-garante": [
+"fui garante de un préstamo y ahora me cobran a mí",
+"cómo dejo de ser fiador",
+"pagué la deuda de mi hermano y no me devuelve"
+],
+"incautacion-vehiculo": [
+"la financiera me incautó el carro",
+"me atrasé con el préstamo del vehículo",
+"ya pagué y no me entregan la matrícula"
+],
+"cooperativa-socios": [
+"la cooperativa no me devuelve mis ahorros",
+"me siguen descontando después de renunciar",
+"la cooperativa quebró"
+],
+"animales-mascotas": [
+"el perro del vecino mordió a mi hijo",
+"quiero denunciar maltrato animal",
+"mi expareja se quedó con mi perro",
+"las vacas del vecino dañaron mi siembra"
+],
+"clinicas-facturas": [
+"la clínica no me da de alta hasta que pague",
+"no nos entregan el cadáver por la cuenta",
+"me cobraron el triple de lo cotizado",
+"exigen depósito para atender una emergencia"
+],
+"asistencia-turistas": [
+"I was arrested on vacation in Punta Cana",
+"el rent car me cobra daños que no hice",
+"me robaron el pasaporte y pierdo el vuelo",
+"mi familiar turista está detenido"
+],
+"detenidos-exterior": [
+"mi hijo está preso en estados unidos",
+"lo van a deportar y necesita papeles de aquí",
+"mi hermano llegó deportado y no tiene documentos"
+],
+"fianza-penal": [
+"le pusieron una garantía económica y no sé cómo pagarla",
+"lleva meses en preventiva",
+"cómo recupero el dinero de la fianza"
+],
+"adolescentes-penal": [
+"arrestaron a mi hijo menor de edad",
+"mi hija tiene un caso en el tribunal de menores",
+"acusan a mi hijo de 16 años"
+],
+"sanciones-deportivas": [
+"me suspendieron por dopaje",
+"la liga no me da mi carta de libertad",
+"problemas con la edad de un prospecto de béisbol"
+],
+"parceleros-iad": [
+"mi papá era parcelero y murió sin título",
+"quiero el título de mi parcela del iad",
+"me quieren sacar del asentamiento"
+],
+"conductores-plataformas": [
+"me desactivaron la cuenta de uber",
+"soy delivery y tuve un accidente trabajando",
+"la aplicación no me paga"
+],
+"vendedores-espacio-publico": [
+"el ayuntamiento me quitó la mercancía",
+"quiero un permiso para mi puesto de comida",
+"me quieren sacar de donde vendo hace años"
+],
+"convenios-donaciones": [
+"una empresa quiere donar a nuestra fundación",
+"convenio con un ministerio",
+"contrato para voluntarios extranjeros"
+],
+"visas-otros-paises": [
+"quiero sacar la visa americana",
+"documentos para visa schengen",
+"me negaron la visa y quiero volver a aplicar",
+"mi hijo me pidió y necesito papeles"
+],
+"compra-vehiculo-verificacion": [
+"voy a comprar un carro usado y quiero saber si tiene problemas",
+"el vendedor no es el dueño de la matrícula",
+"cómo sé si el vehículo tiene oposición"
+],
+"alquiler-registro-deposito": [
+"me dicen que debo depositar el alquiler en el banco agrícola",
+"el inquilino quiere consignar los pagos",
+"no registré el contrato y ahora quiero desalojar"
+]
+}

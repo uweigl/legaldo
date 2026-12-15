@@ -1,1 +1,68 @@
-/* UX agent 6 */
+/* UX agent 6: the lawyer's working screens (one case, consultations) */
+
+/* --- One case: who the client is, in sight where she writes --- */
+.ux6-who { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; align-items: center; margin: 0.2rem 0 1rem; font-size: 0.95rem; }
+.ux6-who > * { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.16); color: var(--ink); }
+.ux6-who a { text-decoration: none; color: var(--teal); min-height: 44px; }
+.ux6-who .ux6-flag, .ux6-kprefs .ux6-flag { background: var(--gold-soft); border-color: #f2b400; font-weight: 600; }
+.ux6-writeto { margin: 0 0 0.6rem; padding: 0.7rem 1rem; border-radius: 14px; background: #eaf3fb; border: 1px solid rgba(0, 45, 98, 0.14); font-size: 0.95rem; line-height: 1.5; }
+.ux6-writeto .ux6-flag, .ux6-ask .ux6-flag { display: block; margin-top: 0.3rem; font-weight: 600; color: #5c430d; }
+.ux6-writeto + .panel { margin-top: 0; }
+
+/* Sticky section bar: where am I */
+.ux6-jump a[aria-current] { background: var(--teal); color: #fff; border-color: var(--teal); }
+@media (max-width: 900px) { .ux6-who { margin-bottom: 0.6rem; } }
+
+/* Fee form */
+.ux6-fee-preview { margin: 0; padding: 0.7rem 1rem; border-radius: 12px; background: #eef7ee; border: 2px solid #9ccf9c; font-size: 1.05rem; }
+.ux6-fee-preview strong { font-family: var(--serif); font-size: 1.35rem; white-space: nowrap; }
+.ux6-fee-preview.is-warn { background: var(--gold-soft); border-color: #f2b400; }
+.ux6-fee-preview.is-bad { background: #fdeef0; border-color: var(--coral); font-weight: 600; }
+.ux6-fee-warn { display: block; margin-top: 0.35rem; font-size: 0.95rem; font-weight: 600; }
+.ux6-warn { margin: 0; padding: 0.7rem 1rem; border-radius: 12px; background: var(--gold-soft); border: 2px solid #f2b400; font-weight: 600; font-size: 0.97rem; }
+.ux6-restored { margin: 0; padding: 0.5rem 0.9rem; border-radius: 10px; background: #eaf3fb; border: 1px dashed rgba(0, 45, 98, 0.35); font-size: 0.92rem; }
+.ux6-restored .link { min-height: 44px; padding: 0 0.4rem; }
+[data-ux6-status] button[disabled], .ux6-ask button[disabled], [data-ux6-consult] button[disabled] { opacity: 0.5; cursor: not-allowed; }
+.ux6-status-hint { margin: 0; }
+
+/* Ask for a document */
+.ux6-ask { margin: 0 0 1.4rem; padding: 1rem; border-radius: 16px; background: #fffaf0; border: 2px solid #f6dfa0; }
+.ux6-ask h3 { margin: 0; }
+.ux6-picks { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ux6-picks legend { padding: 0; margin-bottom: 0.5rem; font-size: 0.92rem; color: var(--muted); }
+.ux6-picks label { position: relative; cursor: pointer; }
+.ux6-picks input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ux6-picks span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.95rem; border-radius: 999px; background: #fff; border: 2px solid var(--line); font-weight: 600; font-size: 0.95rem; transition: background-color 0.15s ease, border-color 0.15s ease; }
+.ux6-picks span::before { content: "+"; margin-right: 0.4rem; font-weight: 700; color: var(--muted); }
+.ux6-picks input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; }
+.ux6-picks input:checked + span::before { content: "✓"; color: #fff; }
+.ux6-picks input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* --- Consultations --- */
+.ux6-consults .ux6-tz { margin: 0 0 1rem; font-size: 0.95rem; color: var(--muted); }
+.ux6-summary { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0 0 1.4rem; }
+.ux6-summary a { display: inline-flex; align-items: baseline; gap: 0.4rem; min-height: 44px; padding: 0.5rem 1rem; border-radius: 14px; background: #fff; border: 2px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.ux6-summary strong { font-family: var(--serif); font-size: 1.35rem; color: var(--teal); }
+.ux6-summary .is-attn a { border-color: var(--coral); background: #fdeef0; }
+.ux6-summary .is-attn strong { color: var(--coral); }
+.ux6-consults h2 { margin-top: 1.6rem; }
+.ux6-consults .consult-card { scroll-margin-top: 6.5rem; }
+.ux6-consults .consult-card:target { outline: 3px solid var(--teal); outline-offset: 3px; }
+.ux6-consults .consult-date em { font-style: normal; font-size: 0.85rem; margin-top: 0.2rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
+.ux6-kprefs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.92rem; color: var(--muted); }
+.ux6-none { margin: 0 0 0.9rem; color: var(--muted); }
+.ux6-linkhelp { margin: 0; }
+.ux6-linkhelp.is-bad { color: var(--err, #96091c); font-weight: 600; }
+.ux6-consults input[aria-invalid="true"] { border-color: var(--coral); }
+.ux6-past { margin: 1.6rem 0; }
+.ux6-past > summary { cursor: pointer; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.6rem; color: var(--teal); }
+.ux6-past > summary::before { content: "▸"; }
+.ux6-past[open] > summary::before { content: "▾"; }
+.ux6-past > summary::-webkit-details-marker { display: none; }
+.ux6-past .consult-list { margin-top: 0.8rem; }
+.ux6-consults .consult-actions .link { min-height: 44px; }
+@media (max-width: 520px) {
+  .ux6-consults .consult-date { grid-auto-flow: column; justify-content: space-between; align-items: center; gap: 0.6rem; }
+  .ux6-consults .consult-actions .actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ux6-picks span { transition: none; } }

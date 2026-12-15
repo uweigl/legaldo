@@ -3,7 +3,7 @@
   <% if (!c.messages.length) { %>
     <p class="empty"><%= tr('Aún no hay mensajes en este caso.', 'No messages on this case yet.') %></p>
   <% } %>
-  <ol class="thread" data-thread="<%= base %>/mensajes.json" data-last="<%= c.messages.length ? c.messages[c.messages.length - 1].id : 0 %>" data-new="<%= tr('Mensaje nuevo', 'New message') %>" data-changed="<%= tr('Hay novedades en este caso.', 'There is news on this case.') %>" data-reload="<%= tr('Actualizar', 'Refresh') %>" data-sending="<%= tr('Enviando…', 'Sending…') %>" data-live="<%= tr('En vivo: los mensajes nuevos aparecen solos', 'Live: new messages appear on their own') %>">
+  <ol class="thread" tabindex="-1" aria-label="<%= tr('Conversación', 'Conversation') %>" data-ux3-earlier="<%= tr('Está viendo los mensajes más recientes. Deslice hacia arriba dentro del recuadro para ver los anteriores.', 'You are seeing the latest messages. Scroll up inside the box for earlier ones.') %>" data-thread="<%= base %>/mensajes.json" data-last="<%= c.messages.length ? c.messages[c.messages.length - 1].id : 0 %>" data-new="<%= tr('Mensaje nuevo', 'New message') %>" data-changed="<%= tr('Hay novedades en este caso.', 'There is news on this case.') %>" data-reload="<%= tr('Actualizar', 'Refresh') %>" data-sending="<%= tr('Enviando…', 'Sending…') %>" data-live="<%= tr('En vivo: los mensajes nuevos aparecen solos', 'Live: new messages appear on their own') %>">
     <% c.messages.forEach((m) => { %>
       <li data-id="<%= m.id %>" class="msg <%= m.author_id === user.id ? 'msg-mine' : '' %>">
         <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : m.author_name %></strong> · <%= fmtDateTime(m.created_at) %></p>
@@ -14,7 +14,8 @@
   <form method="post" action="<%= base %>/mensajes" class="stack">
     <%- csrfField %>
     <label for="msg-body"><%= tr('Escribir mensaje', 'Write a message') %></label>
-    <textarea id="msg-body" name="body" rows="3" required maxlength="5000"></textarea>
+    <textarea id="msg-body" name="body" rows="3" required maxlength="5000" aria-describedby="msg-count" data-ux3-count="<%= tr('Quedan {n} caracteres', '{n} characters left') %>"></textarea>
+    <p class="hint msg-count" id="msg-count" aria-live="polite" hidden></p>
     <% if (user.role !== 'admin') { %>
     <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Toque para empezar:', 'Tap to start:') %></span>
       <% [tr('¿Cómo va mi caso?', 'How is my case going?'), tr('Ya realicé el pago.', 'I have made the payment.'), tr('Tengo una pregunta sobre los documentos: ', 'I have a question about the documents: '), tr('¿Podemos agendar una llamada?', 'Can we schedule a call?')].forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %></p>

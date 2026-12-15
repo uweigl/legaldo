@@ -65,7 +65,7 @@
           <div class="area-tiles pk-tiles" hidden data-pk-tiles>
             <p class="pk-or" id="pk-or"><%= tr('O elija por área:', 'Or browse by area:') %></p>
             <% services.areas.forEach((a) => { const n = services.list.filter((s) => s.area === a.id).length; %>
-              <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>" aria-expanded="false" aria-controls="pk-g-<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services') %></small></span></button>
+              <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services') %></small></span></button>
             <% }) %>
           </div>
 

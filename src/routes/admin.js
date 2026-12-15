@@ -137,7 +137,7 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
     cases.addEvent(c.id, 'note', { body });
     notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
   }
-  res.flash('ok', 'Solicitud enviada. El cliente la ve arriba en su portal y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it at the top of their portal and was notified by email. The case is now “Waiting on client”.');
+  res.flash('ok', 'Solicitud enviada. El cliente la ve en su portal y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it in their portal and was notified by email. The case is now “Waiting on client”.');
   res.redirect(back(req, '#documentos'));
 });
 

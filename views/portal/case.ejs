@@ -61,9 +61,22 @@
       <% if (next.wait && service && service.time && c.payment_status !== 'reported') { %><p class="next-last">⏱ <%= tr('Plazo habitual de este servicio', 'Usual time for this service') %>: <strong><%= L(service.time) %></strong></p><% } %>
       <% if (last) { %><p class="next-last">🔔 <%= tr('Última novedad', 'Latest update') %>: <strong><%= eventLabel(last) %></strong> · <%= fmtDateTime(last.created_at) %></p><% } %>
     </div>
-    <% if (next.href) { %><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>
+    <% if (next.href) { %><div class="next-actions"><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a>
+      <% if (next.alt) { %><a class="next-alt" href="<%= next.alt.href %>"><%= L(next.alt.cta) %></a><% } %></div><% } %>
   </section>
   <% } %>
+
+  <% if (c.status === 'closed') { %>
+  <p class="case-closed-note" role="status">📁 <%= tr('Este caso está cerrado. Sus documentos y mensajes siguen aquí para consultarlos. Si necesita retomarlo, escriba un mensaje a su abogado.', 'This case is closed. Your documents and messages remain here for reference. If you need to reopen it, send your lawyer a message.') %></p>
+  <% } %>
+  <% const signPending = c.documents.filter((d) => d.sign_requested && !d.signed_at); const receipts = c.documents.filter((d) => d.label === 'payment' && d.uploader_role !== 'admin');
+     const docsDone = checklist.filter((x) => x.files.length).length; const finished = c.status === 'completed' || c.status === 'closed'; %>
+  <nav class="case-jump" aria-label="<%= tr('Secciones de este caso', 'Sections of this case') %>">
+    <% if (c.quote_amount) { %><a href="#honorarios">💰 <%= c.payment_status === 'paid' ? tr('Pago', 'Payment') : c.quote_accepted_at ? tr('Pago', 'Payment') : tr('Precio', 'Price') %><% if (c.payment_status === 'paid') { %> <b class="jump-ok" aria-hidden="true">✓</b><span class="sr-only"> (<%= tr('confirmado', 'confirmed') %>)</span><% } %></a><% } %>
+    <a href="#documentos">📁 <%= tr('Documentos', 'Documents') %><% if (signPending.length) { %> <b class="jump-attn"><%= tr('firmar', 'sign') %></b><% } else if (checklist.length) { %> <b><%= docsDone %>/<%= checklist.length %></b><% } else if (c.documents.length) { %> <b><%= c.documents.length %></b><% } %></a>
+    <a href="#mensajes">💬 <%= tr('Mensajes', 'Messages') %><% if (c.messages.length) { %> <b><%= c.messages.length %></b><% } %></a>
+    <a href="#historial">🕘 <%= tr('Historial', 'History') %></a>
+  </nav>
 
   <div class="two-col">
     <div class="col-main">
@@ -91,10 +104,7 @@
             <button class="btn btn-xl" type="submit"><%= tr('Contratar y ver cómo pagar', 'Hire and see how to pay') %> →</button>
           </form>
         <% } else { %>
-          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
-          <% if (c.payment_status === 'reported') { %>
-            <p class="big-ok">📨 <%= tr('Comprobante recibido. Lo estamos verificando.', 'Receipt received. We are verifying it.') %></p>
-          <% } %>
+          <% const payHow = () => { %>
           <% if (has.bank) { %>
           <h3>1. <%= tr('Transfiera a esta cuenta', 'Transfer to this account') %></h3>
           <ul class="copy-list">
@@ -105,28 +115,86 @@
           </ul>
           <% } else { %>
           <h3>1. <%= tr('Datos para la transferencia', 'Transfer details') %></h3>
-          <p><%= tr('Su abogado le enviará los datos de la cuenta por mensaje en este portal. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Your lawyer will send the account details by message in this portal. For your safety, do not pay to accounts you receive any other way.') %> <a href="#mensajes"><%= tr('Ir a los mensajes', 'Go to messages') %></a></p>
-          <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount') %></small><strong><%= money(c.quote_amount, c.quote_currency) %></strong></span></li><li><span><small><%= tr('Concepto', 'Reference') %></small><strong><%= c.ref %></strong></span></li></ul>
+          <p><%= tr('Su abogado le envía los datos de la cuenta por mensaje, aquí en su portal. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Your lawyer sends the account details by message, here in your portal. For your safety, do not pay to accounts you receive any other way.') %></p>
+          <% if (c.payment_status === 'none') { %>
+          <form method="post" action="<%= base %>/mensajes" class="pay-ask">
+            <%- csrfField %>
+            <input type="hidden" name="body" value="<%= tr('Ya contraté. Por favor envíeme los datos de la cuenta para hacer la transferencia.', 'I have hired the firm. Please send me the account details so I can make the transfer.') %>">
+            <button class="btn" type="submit">💬 <%= tr('Pedir los datos por mensaje', 'Ask for the details by message') %></button>
+            <a href="#mensajes"><%= tr('Ver mis mensajes', 'See my messages') %></a>
+          </form>
           <% } %>
-          <h3>2. <%= c.payment_status === 'reported' ? tr('¿Envió otro pago? Suba el comprobante', 'Sent another payment? Upload the receipt') : tr('Suba una foto del comprobante', 'Upload a photo of the receipt') %></h3>
-          <%- dropzone(base + '/pago', null, true) %>
+          <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount') %></small><strong><%= money(c.quote_amount, c.quote_currency) %></strong></span></li><li><span><small><%= tr('Concepto (escríbalo en la transferencia)', 'Reference (write it on the transfer)') %></small><strong><%= c.ref %></strong></span></li></ul>
+          <% } %>
+          <h3>2. <%= c.payment_status === 'reported' ? tr('Suba el otro comprobante', 'Upload the other receipt') : has.bank ? tr('Suba una foto del comprobante', 'Upload a photo of the receipt') : tr('Cuando haya transferido, suba una foto del comprobante', 'Once you have transferred, upload a photo of the receipt') %></h3>
+          <%- dropzone(base + '/pago', null, c.payment_status !== 'reported') %>
+          <% if (c.payment_status !== 'reported') { %><p class="hint pay-then">3. <%= tr('La firma verifica el pago y se lo confirma aquí. Entonces empieza el trabajo en su caso.', 'The firm verifies the payment and confirms it here. Work on your case starts then.') %></p><% } %>
+          <% }; %>
+          <% if (c.payment_status === 'reported') { %>
+            <div class="pay-status" role="status">
+              <p class="big-ok">📨 <%= tr('Comprobante recibido. Lo estamos verificando.', 'Receipt received. We are verifying it.') %></p>
+              <ol class="pay-steps">
+                <li class="is-done"><span aria-hidden="true">✓</span> <%= tr('Usted contrató', 'You hired the firm') %> · <%= fmtDate(c.quote_accepted_at) %></li>
+                <li class="is-done"><span aria-hidden="true">✓</span> <%= tr('Usted subió el comprobante', 'You uploaded the receipt') %><% if (receipts[0]) { %>: <a href="/portal/archivos/<%= receipts[0].id %>"><%= receipts[0].original_name %></a> · <%= fmtDate(receipts[0].created_at) %><% } %></li>
+                <li class="is-now"><span aria-hidden="true">⏳</span> <%= tr('La firma verifica el pago y se lo confirma aquí. No tiene que hacer nada más para el pago.', 'The firm verifies the payment and confirms it here. There is nothing else you need to do for the payment.') %></li>
+              </ol>
+            </div>
+            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
+            <details class="pay-again"><summary><%= tr('¿Envió otro pago o subió el archivo equivocado?', 'Sent another payment or uploaded the wrong file?') %></summary>
+              <% payHow(); %>
+            </details>
+          <% } else { %>
+            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
+            <% payHow(); %>
+          <% } %>
         <% } %>
       </section>
       <% } %>
 
       <section class="panel" id="documentos">
         <h2>📁 <%= tr('Sus documentos', 'Your documents') %></h2>
+        <% const fileRow = (d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; %>
+            <li class="file <%= d.sign_requested && !d.signed_at ? 'file-attn' : '' %>">
+              <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
+              <span class="file-info"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
+                <small><%= fromFirm ? '⚖️ ' + tr('De la firma', 'From the firm') : d.label === 'payment' ? '💳 ' + tr('Comprobante de pago', 'Proof of payment') : '👤 ' + tr('Subido por usted', 'Uploaded by you') %> · <%= fileSize(d.size) %> · <%= fmtDate(d.created_at) %></small>
+                <% if (d.sign_requested && d.signed_at) { %><small>✅ <%= tr('Firmado el', 'Signed on') %> <%= fmtDate(d.signed_at) %> · <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></small><% } %>
+              </span>
+              <% if (d.sign_requested && !d.signed_at) { %><a class="btn" href="<%= base %>/firmar/<%= d.id %>">✍️ <%= tr('Revisar y firmar', 'Review and sign') %></a>
+              <% } else { %><a class="btn btn-ghost btn-small" href="/portal/archivos/<%= d.id %>"><%= tr('Abrir', 'Open') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
+            </li>
+        <% }; %>
+        <% if (signPending.length) { %>
+        <div class="sign-first">
+          <h3>✍️ <%= signPending.length === 1 ? tr('Su abogado le envió un documento para firmar', 'Your lawyer sent you a document to sign') : tr('Su abogado le envió documentos para firmar', 'Your lawyer sent you documents to sign') %></h3>
+          <p class="hint"><%= tr('Lo lee en pantalla y firma escribiendo su nombre. Toma un minuto y recibe una constancia.', 'You read it on screen and sign by typing your name. It takes a minute and you get a record.') %></p>
+          <ul class="file-list"><% signPending.forEach(fileRow) %></ul>
+        </div>
+        <% } %>
+        <% const others = c.documents.filter((d) => !(d.sign_requested && !d.signed_at)); const fromFirmN = others.filter((d) => d.uploader_role === 'admin').length;
+           const filesBlock = () => { if (!others.length) return; %>
+        <h3 class="files-title"><%= signPending.length ? tr('Los demás archivos del caso', 'The other files in this case') : tr('Todos los archivos del caso', 'All files in this case') %> <small>(<%= others.length %>)</small></h3>
+        <ul class="file-list"><% others.forEach(fileRow) %></ul>
+        <% }; %>
+        <% if (finished) { %>
+          <% if (!c.documents.length) { %><p class="empty"><%= tr('Este caso no tiene archivos.', 'This case has no files.') %></p><% } %>
+          <% if (fromFirmN) { %><p class="hint"><%= tr('Los documentos que le entregó la firma están marcados «De la firma». Puede abrirlos y guardarlos cuando quiera.', 'The documents the firm delivered are marked “From the firm”. You can open and save them whenever you like.') %></p><% } %>
+          <% filesBlock(); %>
+          <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
+          <details class="req-more doc-extra"><summary><%= tr('Subir un documento a este caso', 'Upload a document to this case') %></summary><%- dropzone(base + '/documentos', null, false) %></details>
+        <% } else { %>
         <%- include('../partials/guide', { pose: 'docs', small: true, say: tr('Toque cada recuadro y elija el archivo, o tómele una foto con su teléfono. Yo lo guardo al instante.', 'Tap each box and choose the file, or take a photo with your phone. I save it right away.'), lines: {over: ['hola', tr('¡Suéltelo aquí!', 'Drop it here!')], uploading: ['docs', tr('Subiendo {x}… no cierre la página.', 'Uploading {x}… do not close the page.')], badfile: ['ups', tr('Ese archivo no me sirve. Pruebe con una foto o un PDF de menos de 15 MB.', 'I cannot use that file. Try a photo or a PDF under 15 MB.')]} }) %>
         <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
-        <% if (checklist.length) { const done = checklist.filter((x) => x.files.length).length; %>
-        <div class="doc-progress"><strong><%= done %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>
+        <% if (checklist.length) { %>
+        <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>
           <span class="mini-bar mini-bar-wide" aria-hidden="true"><% checklist.forEach((x) => { %><i class="<%= x.files.length ? 'on' : '' %>"></i><% }) %></span></div>
+        <% if (docsDone === checklist.length) { %><p class="docs-all" role="status">✅ <%= tr('Entregó todo lo que pedimos. Si su abogado necesita algo más, se lo pedirá por mensaje.', 'You have delivered everything we asked for. If your lawyer needs anything else, they will ask by message.') %></p><% } %>
         <ol class="req-list">
           <% checklist.forEach((x) => { %>
           <li class="req <%= x.files.length ? 'req-done' : '' %>">
             <span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : x.i + 1 %></span>
             <div class="req-body">
-              <h3><%= L(x.label) %></h3>
+              <h3><%= L(x.label) %><span class="sr-only"> — <%= x.files.length ? tr('entregado', 'delivered') : tr('pendiente', 'pending') %></span></h3>
               <% if (x.files.length) { %>
                 <p class="req-files"><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
                 <details class="req-more"><summary><%= tr('Subir otra versión', 'Upload another version') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
@@ -141,22 +209,7 @@
 
         <h3><%= checklist.length ? tr('¿Tiene otro documento?', 'Have another document?') : tr('Suba un documento', 'Upload a document') %></h3>
         <%- dropzone(base + '/documentos', null, !checklist.length) %>
-
-        <% if (c.documents.length) { %>
-        <h3><%= tr('Todos los archivos del caso', 'All files in this case') %></h3>
-        <ul class="file-list">
-          <% c.documents.forEach((d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; %>
-            <li class="file <%= d.sign_requested && !d.signed_at ? 'file-attn' : '' %>">
-              <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
-              <span class="file-info"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
-                <small><%= fromFirm ? '⚖️ ' + tr('De la firma', 'From the firm') : d.label === 'payment' ? '💳 ' + tr('Comprobante de pago', 'Proof of payment') : '👤 ' + tr('Subido por usted', 'Uploaded by you') %> · <%= fileSize(d.size) %> · <%= fmtDate(d.created_at) %></small>
-                <% if (d.sign_requested && d.signed_at) { %><small>✅ <%= tr('Firmado el', 'Signed on') %> <%= fmtDate(d.signed_at) %> · <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></small><% } %>
-              </span>
-              <% if (d.sign_requested && !d.signed_at) { %><a class="btn" href="<%= base %>/firmar/<%= d.id %>">✍️ <%= tr('Firmar', 'Sign') %></a>
-              <% } else { %><a class="btn btn-ghost btn-small" href="/portal/archivos/<%= d.id %>"><%= tr('Abrir', 'Open') %></a><% } %>
-            </li>
-          <% }) %>
-        </ul>
+        <% filesBlock(); %>
         <% } %>
       </section>
 

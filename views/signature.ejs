@@ -1,23 +1,35 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section">
-  <p class="no-print actions"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %></a>
-    <button class="btn btn-ghost btn-small" type="button" data-print><%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
-  <article class="record">
-    <img class="record-seal no-print" src="/img/sello.svg" alt="" width="150" height="150" data-seal>
+<% const mine = user && user.role !== 'admin'; const verifyUrl = (locals.baseUrl || '') + '/verificar'; %>
+<section class="wrap narrow section ux4-record-page">
+  <p class="no-print"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %> <%= d.ref %></a></p>
+  <% if (mine) { %>
+  <div class="panel no-print ux4-done">
+    <h2>✅ <%= tr('Su firma quedó registrada', 'Your signature is recorded') %></h2>
+    <p><%= tr('No tiene que hacer nada más con este documento: el abogado ya recibió el aviso. Esta constancia queda guardada en su caso y puede volver a verla cuando quiera.', 'There is nothing else to do with this document: the lawyer has been notified. This record is kept in your case and you can come back to it at any time.') %></p>
+  </div>
+  <% } %>
+  <p class="no-print actions ux4-record-actions">
+    <button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button>
+    <a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>">⬇️ <%= tr('Descargar el documento firmado', 'Download the signed document') %></a>
+  </p>
+  <article class="record ux4-record">
+    <img class="record-seal" src="/img/sello.svg" alt="" width="150" height="150" data-seal>
     <p class="eyebrow"><%= firm.name %></p>
     <h1><%= tr('Constancia de firma electrónica', 'Electronic signature record') %></h1>
     <p><%= tr('Este documento deja constancia de que el firmante aceptó por medios electrónicos, desde su cuenta protegida con contraseña, el archivo identificado abajo.', 'This document records that the signer accepted the file identified below by electronic means, from their password-protected account.') %></p>
     <dl class="kv">
       <dt><%= tr('Caso', 'Case') %></dt><dd><%= d.ref %></dd>
       <dt><%= tr('Documento', 'Document') %></dt><dd><%= d.original_name %></dd>
-      <dt><%= tr('Huella SHA-256', 'SHA-256 fingerprint') %></dt><dd><code><%= d.sha256 %></code></dd>
-      <dt><%= tr('Firmante', 'Signer') %></dt><dd><%= d.signed_name %></dd>
-      <dt><%= tr('Cuenta', 'Account') %></dt><dd><%= d.client_name %> · <%= d.client_email %></dd>
+      <dt><%= tr('Firmante', 'Signer') %></dt><dd><span class="ux4-signed-name"><%= d.signed_name %></span></dd>
+      <dt><%= tr('Cuenta', 'Account') %></dt><dd><%= d.client_name %><br><%= d.client_email %></dd>
       <dt><%= tr('Firmado el', 'Signed on') %></dt><dd><%= fmtDateTime(d.signed_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
       <% if (d.signed_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= d.signed_ip %></dd><% } %>
+      <dt><%= tr('Huella SHA-256', 'SHA-256 fingerprint') %></dt><dd><code><%= d.sha256 %></code></dd>
     </dl>
-    <p><a class="btn btn-ghost btn-small" href="/verificar?huella=<%= d.sha256 %>#resultado">🔎 <%= tr('Comprobar esta huella en el verificador público', 'Check this fingerprint in the public verifier') %></a></p>
+    <p class="no-print"><a class="btn btn-ghost btn-small" href="/verificar?huella=<%= d.sha256 %>#resultado">🔎 <%= tr('Comprobar esta huella en el verificador público', 'Check this fingerprint in the public verifier') %></a></p>
     <p class="hint"><%= tr('Cualquier cambio en el archivo produce una huella distinta, por lo que esta constancia corresponde únicamente al archivo original conservado por la firma.', 'Any change to the file produces a different fingerprint, so this record corresponds only to the original file kept by the firm.') %></p>
+    <p class="hint ux4-verify-line"><%= tr('Cualquier persona que tenga el archivo puede comprobar que es el que se firmó en', 'Anyone holding the file can check that it is the one that was signed at') %> <span class="ux4-url"><%= verifyUrl %></span></p>
+    <p class="ux4-print-only hint"><%= firm.name %> · <%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></p>
   </article>
 </section>
 <%- include('partials/bottom') %>

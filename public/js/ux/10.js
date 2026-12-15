@@ -104,6 +104,22 @@
     });
   }
 
+  // ---------- Phone: scrolling down tucks the help bubble into the edge; scrolling up brings it back ----------
+  if (lia) {
+    var lastY = scrollY, tick = false;
+    addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var y = scrollY, d = y - lastY;
+        if (Math.abs(d) < 8) return;
+        body.classList.toggle('ux10-down', d > 0 && y > 200);
+        lastY = y;
+      });
+    }, { passive: true });
+    lia.addEventListener('toggle', function () { if (lia.open) body.classList.remove('ux10-down'); });
+  }
+
   // ---------- Phone: while the keyboard is up, the fixed bar and bubble step aside ----------
   var typing = function (el) { return el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=button]), textarea, select'); };
   doc.addEventListener('focusin', function (e) { if (typing(e.target)) body.classList.add('ux10-typing'); });

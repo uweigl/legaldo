@@ -1,35 +1,96 @@
 <%- include('../partials/top') %>
-<% const STATUS_ICON = { received: '📥', reviewing: '🔎', quoted: '🤝', in_progress: '⚖️', waiting_client: '🙋', completed: '🎉', closed: '📦' }; const total = Object.values(counts).reduce((a, b) => a + b, 0); %>
-<section class="wrap section">
+<% const STATUS_ICON = { received: '📥', reviewing: '🔎', quoted: '🤝', in_progress: '⚖️', waiting_client: '🙋', completed: '🎉', closed: '📦' };
+   const areaName = (id) => { const a = services.areas.find((x) => x.id === id); return a ? L(a.name) : id; };
+   const paso = f.paso === 'novedad' ? tr('Novedades sin ver', 'Unseen updates') : f.paso === 'quieto' ? tr('Sin movimiento hace ' + QUIET_DAYS + ' días o más', 'No activity for ' + QUIET_DAYS + ' days or more') : f.paso ? L(STEPS[f.paso].group) : '';
+   const nSel = [f.estado, f.area, f.orden && f.orden !== 'prioridad'].filter(Boolean).length; %>
+<section class="wrap section ux5 ux5-cases">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
-  <h1>🗂️ <%= tr('Casos', 'Cases') %></h1>
-  <nav class="tile-filters" aria-label="<%= tr('Filtrar por estado', 'Filter by status') %>">
-    <a href="/admin/casos" <%- !status ? 'aria-current="true"' : '' %>><b aria-hidden="true">🗂️</b><strong><%= total %></strong><span><%= tr('Todos', 'All') %></span></a>
-    <% Object.keys(STATUSES).forEach((s) => { %>
-      <a href="/admin/casos?estado=<%= s %>" <%- status === s ? 'aria-current="true"' : '' %>><b aria-hidden="true"><%= STATUS_ICON[s] %></b><strong><%= counts[s] || 0 %></strong><span><%= s === 'waiting_client' ? tr('Esperando al cliente', 'Waiting on client') : L(STATUSES[s]) %></span></a>
-    <% }) %>
-  </nav>
-  <% if (!rows.length) { %>
-    <div class="panel empty-state"><img class="illus" src="/img/ilustracion-404.svg" alt="" width="360" height="240"><p><%= tr('No hay casos con este filtro.', 'No cases match this filter.') %></p></div>
-  <% } else { %>
-    <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar caso', 'Search cases') %></span>
-      <input type="search" data-filter-input="#case-rows" placeholder="<%= tr('Buscar por cliente, servicio o número…', 'Search by client, service or number…') %>"></label>
-    <ul class="case-list big-rows" id="case-rows">
-      <% rows.forEach((c) => { const s = services.byId[c.service_id]; %>
-        <li data-filter-item>
-          <a class="case-row" href="/admin/casos/<%= c.id %>">
-            <span class="case-ref"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40"><%= c.ref %></span>
-            <span class="case-name"><strong><%= c.client_name %></strong><br><%= s ? L(s.name) : c.service_id %>
-              <% if (c.payment_status === 'reported') { %><span class="badge badge-new">💳 <%= tr('Pago por verificar', 'Payment to verify') %></span><% } %>
-              <% if (c.unread_admin) { %><span class="badge badge-new">💬 <%= tr('Sin leer', 'Unread') %></span><% } %>
-            </span>
-            <span class="badge badge-<%= c.status %>"><%= STATUS_ICON[c.status] %> <%= caseLabel(c) %></span>
-            <span class="case-date"><%= fmtDate(c.updated_at) %></span>
-          </a>
-        </li>
+  <div class="ux5-head">
+    <h1>🗂️ <%= tr('Casos', 'Cases') %></h1>
+    <a class="btn btn-ghost btn-small ux5-export" href="<%= csv %>" download>⬇️ <%= tr('Descargar esta lista (CSV)', 'Download this list (CSV)') %></a>
+  </div>
+
+  <form class="ux5-bar" method="get" action="/admin/casos" role="search" data-ux5-form>
+    <input type="hidden" name="ver" value="<%= ver %>">
+    <% if (f.paso) { %><input type="hidden" name="paso" value="<%= f.paso %>"><% } %>
+    <div class="ux5-search">
+      <label class="big-search" for="ux5-q"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar caso por cliente, número o servicio', 'Search cases by client, number or service') %></span>
+        <input id="ux5-q" type="search" name="q" value="<%= f.q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Cliente, número o servicio…', 'Client, number or service…') %>"></label>
+      <button class="btn ux5-go" type="submit"><%= tr('Buscar', 'Search') %></button>
+    </div>
+
+    <nav class="ux5-tabs" aria-label="<%= tr('Ver casos según a quién le toca', 'Show cases by whose turn it is') %>">
+      <% Object.keys(VIEWS).forEach((v) => { %>
+        <a href="<%= link({ ver: v, paso: '' }) %>" class="ux5-tab ux5-tab-<%= v %>" <%- ver === v ? 'aria-current="true"' : '' %>><span><%= L(VIEWS[v].label) %></span> <strong><%= tabCounts[v] %></strong></a>
       <% }) %>
-    </ul>
-    <p class="empty" data-filter-none hidden><%= tr('Ningún caso coincide con la búsqueda.', 'No case matches your search.') %></p>
-  <% } %>
+    </nav>
+
+    <details class="ux5-more" data-ux5-more <%= nSel ? 'open' : '' %>>
+      <summary><span aria-hidden="true">🎚️</span> <%= tr('Filtros y orden', 'Filters and sorting') %><% if (nSel) { %> <span class="count"><%= nSel %></span><% } %></summary>
+      <div class="ux5-selects">
+        <label><span><%= tr('Estado', 'Status') %></span>
+          <select name="estado" data-ux5-auto>
+            <option value=""><%= tr('Cualquier estado', 'Any status') %></option>
+            <% Object.keys(STATUSES).forEach((s) => { %><option value="<%= s %>" <%= f.estado === s ? 'selected' : '' %>><%= L(STATUSES[s]) %> (<%= statusCounts[s] || 0 %>)</option><% }) %>
+          </select></label>
+        <label><span><%= tr('Área', 'Area') %></span>
+          <select name="area" data-ux5-auto>
+            <option value=""><%= tr('Todas las áreas', 'All areas') %></option>
+            <% services.areas.filter((a) => areaCounts[a.id] || f.area === a.id).forEach((a) => { %><option value="<%= a.id %>" <%= f.area === a.id ? 'selected' : '' %>><%= L(a.name) %> (<%= areaCounts[a.id] || 0 %>)</option><% }) %>
+          </select></label>
+        <label><span><%= tr('Ordenar por', 'Sort by') %></span>
+          <select name="orden" data-ux5-auto>
+            <% Object.keys(SORTS).forEach((s) => { %><option value="<%= s %>" <%= (f.orden || 'prioridad') === s ? 'selected' : '' %>><%= L(SORTS[s].label) %></option><% }) %>
+          </select></label>
+        <button class="btn btn-ghost ux5-apply" type="submit" data-ux5-apply><%= tr('Aplicar', 'Apply') %></button>
+      </div>
+    </details>
+  </form>
+
+  <div id="ux5-results" data-ux5-results>
+    <p class="ux5-summary" role="status" aria-live="polite">
+      <strong><%= total %></strong> <%= total === 1 ? tr('caso', 'case') : tr('casos', 'cases') %><% if (total !== grand) { %> <%= tr('de', 'of') %> <%= grand %><% } %>
+      <% if (f.q) { %><a class="ux5-chip" href="<%= link({ q: '' }) %>" aria-label="<%= tr('Quitar la búsqueda', 'Remove the search') %>">«<%= f.q %>» <b aria-hidden="true">✕</b></a><% } %>
+      <% if (paso) { %><a class="ux5-chip" href="<%= link({ paso: '' }) %>" aria-label="<%= tr('Quitar el filtro', 'Remove the filter') %>: <%= paso %>"><%= paso %> <b aria-hidden="true">✕</b></a><% } %>
+      <% if (f.estado) { %><a class="ux5-chip" href="<%= link({ estado: '' }) %>" aria-label="<%= tr('Quitar el filtro', 'Remove the filter') %>: <%= L(STATUSES[f.estado]) %>"><%= L(STATUSES[f.estado]) %> <b aria-hidden="true">✕</b></a><% } %>
+      <% if (f.area) { %><a class="ux5-chip" href="<%= link({ area: '' }) %>" aria-label="<%= tr('Quitar el filtro', 'Remove the filter') %>: <%= areaName(f.area) %>"><%= areaName(f.area) %> <b aria-hidden="true">✕</b></a><% } %>
+      <% if (filtered) { %><a class="ux5-clear" href="/admin/casos?limpiar=1"><%= tr('Quitar todos los filtros', 'Clear all filters') %></a><% } %>
+      <% if (restored) { %><span class="ux5-note"><%= tr('Se muestra como usted la dejó la última vez.', 'Shown the way you left it last time.') %></span><% } %>
+    </p>
+
+    <% if (!rows.length) { %>
+      <div class="panel empty-state">
+        <img class="illus" src="/img/ilustracion-404.svg" alt="" width="360" height="240">
+        <p><%= f.q ? tr('Ningún caso coincide con «' + f.q + '».', 'No case matches “' + f.q + '”.') : ver === 'mio' && !filtered ? tr('Nada pendiente de su parte. Todo al día.', 'Nothing is waiting on you. All caught up.') : tr('No hay casos con estos filtros.', 'No cases match these filters.') %></p>
+        <% if (grand) { %><p><a class="btn btn-ghost" href="/admin/casos?limpiar=1"><%= tr('Ver todos los casos activos', 'See all active cases') %></a></p><% } %>
+      </div>
+    <% } else { %>
+      <ul class="ux5-list">
+        <% rows.forEach((c) => { const st = STEPS[c.step]; const remind = c.quiet; %>
+          <li class="ux5-row ux5-turn-<%= c.turn %><%= c.news ? ' ux5-has-news' : '' %>">
+            <a href="<%= remind ? '/admin/casos/' + c.id + '#mensajes' : c.href %>">
+              <img class="ux5-ico" src="<%= areaIcon(c) %>" alt="" width="40" height="40" loading="lazy">
+              <span class="ux5-who"><strong><%= c.client_name %></strong>
+                <span class="ux5-svc"><%= svcName(c) %> · <span class="ux5-ref"><%= c.ref %></span></span></span>
+              <span class="ux5-next">
+                <span class="ux5-turn"><%= turnText(c) %></span>
+                <% if (c.turn !== 'done') { %><span class="ux5-step"><span aria-hidden="true"><%= st.icon %></span> <%= stepText(c) %></span><% } %>
+                <% if (c.news) { %><span class="ux5-news"><span aria-hidden="true">🔔</span> <%= tr('Sin ver', 'Unseen') %>: <%= L(NEWS[c.news]) %></span><% } %>
+              </span>
+              <span class="ux5-meta">
+                <span class="badge badge-<%= c.status %>"><span aria-hidden="true"><%= STATUS_ICON[c.status] %></span> <%= caseLabel(c) %></span>
+                <span class="ux5-age<%= remind ? ' ux5-quiet' : '' %>"><span class="sr-only"><%= tr('Última actividad', 'Last activity') %>: </span><%= remind ? tr('Sin movimiento ', 'No activity ') : '' %><%= ago(c) %></span>
+              </span>
+              <span class="ux5-cta"><%= remind ? tr('Recordarle', 'Remind them') : c.news ? tr('Ver la novedad', 'See the update') : L(st.cta) %> <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+      <% if (total > rows.length) { %>
+        <p class="ux5-morelink"><a class="btn btn-ghost btn-large" href="<%= link({ mostrar: limit + PAGE }) %>" data-ux5-swap><%= tr('Mostrar más', 'Show more') %> (<%= tr('faltan', 'remaining') %> <%= total - rows.length %>)</a></p>
+      <% } %>
+    <% } %>
+  </div>
+  <p class="ux5-export-foot"><a href="<%= csv %>" download>⬇️ <%= tr('Descargar esta lista (CSV)', 'Download this list (CSV)') %></a></p>
 </section>
 <%- include('../partials/bottom') %>

@@ -8,8 +8,24 @@
     <progress max="<%= templates.length %>" value="<%= pub %>"></progress></div>
   <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar plantilla', 'Search templates') %></span>
     <input type="search" data-filter-input="#tpl-admin" placeholder="<%= tr('Buscar plantilla…', 'Search templates…') %>"></label>
+  <% const edited = templates.filter((t) => t.edited).length; %>
+  <div class="ux7-status" data-ux7-status role="group" aria-label="<%= tr('Mostrar', 'Show') %>" hidden>
+    <button type="button" class="chip" data-ux7-show="all" aria-pressed="true"><%= tr('Todas', 'All') %> <span class="count"><%= templates.length %></span></button>
+    <button type="button" class="chip" data-ux7-show="off" aria-pressed="false"><%= tr('Sin publicar', 'Not published') %> <span class="count"><%= templates.length - pub %></span></button>
+    <button type="button" class="chip" data-ux7-show="on" aria-pressed="false"><%= tr('Publicadas', 'Published') %> <span class="count"><%= pub %></span></button>
+    <% if (edited) { %><button type="button" class="chip" data-ux7-show="edited" aria-pressed="false"><%= tr('Con texto editado', 'Text edited') %> <span class="count"><%= edited %></span></button><% } %>
+  </div>
+  <p class="empty" data-ux7-none hidden><%= tr('Ninguna plantilla coincide con el filtro.', 'No template matches the filter.') %></p>
   <p><a href="/plantillas"><%= tr('Ver la biblioteca como la ve un cliente', 'See the library as a client does') %></a></p>
-  <form method="post" action="/admin/plantillas" id="tpl-admin">
+  <form method="post" action="/admin/plantillas" id="tpl-admin" data-ux7-bulk
+    data-open="<%= tr('Ver plantillas', 'Show templates') %>" data-close="<%= tr('Ocultar', 'Hide') %>"
+    data-none="<%= tr('Marque las plantillas que quiere publicar o retirar.', 'Tick the templates you want to publish or unpublish.') %>"
+    data-one="<%= tr('1 plantilla marcada', '1 template selected') %>" data-many="<%= tr('{n} plantillas marcadas', '{n} templates selected') %>"
+    data-hidden="<%= tr('({n} no se ven con el filtro actual)', '({n} are hidden by the current filter)') %>"
+    data-uncheck="<%= tr('Desmarcar todas', 'Clear selection') %>"
+    data-visible="<%= tr('Marcar las {n} que se ven', 'Select the {n} shown') %>"
+    data-ask-publish="<%= tr('Va a publicar {n} plantillas. Publicar significa que usted aprobó el texto de cada una. ¿Continuar?', 'You are about to publish {n} templates. Publishing means you approved the text of each one. Continue?') %>"
+    data-ask-unpublish="<%= tr('Va a retirar {n} plantillas de la biblioteca. Los clientes dejarán de verlas; los documentos ya creados no cambian. ¿Continuar?', 'You are about to unpublish {n} templates. Clients will stop seeing them; documents already created do not change. Continue?') %>">
     <%- csrfField %>
     <% categories.forEach((c) => { const items = templates.filter((t) => t.category === c.id); if (!items.length) return; %>
       <fieldset class="tpl-admin-group" data-check-group>
@@ -17,7 +33,7 @@
         <p><button class="link" type="button" data-check-all><%= tr('Marcar todas las de esta categoría', 'Select all in this category') %></button></p>
         <ul class="case-list">
           <% items.forEach((t) => { %>
-            <li class="tpl-admin-row" data-filter-item>
+            <li class="tpl-admin-row" data-filter-item data-ux7-state="<%= t.published ? 'on' : 'off' %>"<%= t.edited ? ' data-ux7-edited' : '' %>>
               <input type="checkbox" name="ids" value="<%= t.id %>" id="t-<%= t.id %>" aria-label="<%= L(t.title) %>">
               <a class="case-row" href="/admin/plantillas/<%= t.id %>">
                 <span class="case-ref"><%= usage[t.id] || 0 %> <%= tr('usos', 'uses') %></span>
@@ -31,6 +47,7 @@
       </fieldset>
     <% }) %>
     <div class="actions tpl-bulk">
+      <p class="ux7-bulk-count" data-ux7-count role="status" aria-live="polite"></p>
       <button class="btn btn-large" name="action" value="publish" type="submit">✅ <%= tr('Aprobar y publicar las marcadas', 'Approve and publish selected') %></button>
       <button class="btn btn-ghost btn-large" name="action" value="unpublish" type="submit"><%= tr('Retirar las marcadas', 'Unpublish selected') %></button>
     </div>

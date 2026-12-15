@@ -250,14 +250,13 @@ r.get('/', (req, res) => {
   const of = (step) => rows.filter((c) => c.step === step).sort(byOldest);
   const groups = ['pay', 'reply', 'price'].map((step) => ({ step, rows: of(step) })).filter((g) => g.rows.length);
   const news = rows.filter((c) => c.news).sort(byRecent);
-  const mine = rows.filter((c) => c.turn === 'me');
   const theirs = rows.filter((c) => c.turn === 'client');
   res.render('admin/dashboard', {
     title: res.locals.tr('Oficina Digital', 'Digital Office'),
     today: todayDR(), counts, consultations, ...viewHelpers(res),
     groups, news,
     work: of('work'),
-    mine: mine.length, theirs: theirs.length,
+    mine: rows.filter(VIEWS.mio.test).length, theirs: theirs.length,
     quiet: theirs.filter((c) => c.quiet).sort(byOldest),
     waitingBy: ['hire', 'payment', 'sign', 'answer', 'docs'].map((step) => ({ step, n: theirs.filter((c) => c.step === step).length })).filter((x) => x.n),
     // Kept for anything that still reads the old shape.

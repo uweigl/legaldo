@@ -4,7 +4,7 @@
 .cat-head { padding-block: clamp(1.2rem, 4vw, 2.6rem) 0.4rem; }
 .cat-head h1 { margin-bottom: 0.5rem; }
 .cat-head .lead { margin-bottom: 0; }
-.cat-find .big-search { margin: 0.9rem 0 0.5rem; position: sticky; top: 4.6rem; z-index: 4; box-shadow: var(--depth-2, 0 8px 20px rgba(0, 0, 0, 0.12)); }
+.cat-find .big-search { margin: 0.9rem 0 0.5rem; }
 .cat-find .big-search input { min-width: 0; text-overflow: ellipsis; }
 .cat-find .filter-count { margin: 0.3rem 0 0.6rem; min-height: 0; }
 .cat-find .filter-count:empty { display: none; }
@@ -35,7 +35,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .cat-blurb { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
 .cat-blurb a { white-space: nowrap; }
 .cat-list { list-style: none; margin: 0; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, 0.06)); overflow: hidden; }
-.cat-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) auto; align-items: center; gap: 0.3rem 1.2rem; padding: 0.6rem 1rem; border-top: 1px solid var(--line); scroll-margin-top: 9.5rem; transition: background-color 0.2s ease; }
+.cat-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) 44px auto; align-items: center; gap: 0.3rem 1.2rem; padding: 0.6rem 1rem; border-top: 1px solid var(--line); scroll-margin-top: 9.5rem; transition: background-color 0.2s ease; }
 .cat-row:first-child { border-top: 0; }
 .cat-row[hidden] { display: none; }
 .cat-row:hover { background: #fbf9f5; }
@@ -48,8 +48,8 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .cat-meta b { font-weight: 700; white-space: nowrap; }
 .cat-meta small, .cat-meta i { color: var(--muted); font-style: normal; font-size: 0.85rem; }
 .cat-meta i { display: block; }
-.cat-act { margin: 0; display: flex; align-items: center; gap: 0.4rem; }
-.cat-act .btn { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.cat-row > .btn { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.cat-save::before { content: "🔖"; }
 .cat-save { flex: none; width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(0, 45, 98, 0.22); background: #fff; font: inherit; font-size: 1.05rem; cursor: pointer; filter: grayscale(1); opacity: 0.75; transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease; }
 .cat-save[hidden] { display: none; }
 .cat-save:hover { opacity: 1; }
@@ -78,13 +78,12 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 
 @media (max-width: 760px) {
   .cat-head .lead { font-size: 1rem; }
-  .cat-find .big-search { top: 4.3rem; }
   .cat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
   .cat-tile { padding: 0.4rem 0.55rem; gap: 0.5rem; }
   .cat-tile img { width: 32px; height: 32px; }
   .cat-tile b { font-size: 0.88rem; overflow-wrap: anywhere; }
   .cat-tile small { font-size: 0.76rem; }
-  .cat-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0.5rem 0.8rem 0.6rem; }
+  .cat-row { grid-template-columns: minmax(0, 1fr) 44px auto; gap: 0.3rem 0.5rem; padding: 0.5rem 0.8rem 0.6rem; }
   .cat-main { grid-column: 1 / -1; }
   .cat-meta { text-align: left; }
   .cat-area-head img { width: 36px; height: 36px; }
@@ -139,15 +138,18 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .lia > summary { padding: 0.3rem; }
   .lia[open] > summary span, .lia-nudge > summary span { display: inline; padding-right: 0.6rem; font-size: 0.9rem; }
   .lia { right: 0.6rem; }
-  .lia:not([open]) > summary { opacity: 0.94; }
+  .lia { transition: transform 0.25s ease, opacity 0.25s ease; }
+  .lia:not([open]) .lia-face { width: 40px; height: 40px; }
+  /* Reading down the page: the bubble tucks into the edge so it does not sit on buttons; scrolling up brings it back */
+  body.ux10-down .lia:not([open]):not(:focus-within) { transform: translateX(62%); opacity: 0.8; }
   body:has(.tabbar) .lia { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
-  .lia-panel { max-height: min(62vh, 30rem); }
   /* The "new message" pill takes the centre; the bubble keeps the corner above it */
   .new-pill { max-width: calc(100% - 9rem); }
   body.ux10-pill .lia:not([open]) { bottom: calc(9.2rem + env(safe-area-inset-bottom)); }
 }
 .ux10-note { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; width: max-content; max-width: calc(100% - 2rem); margin: 0; padding: 0.7rem 1.1rem; border-radius: 14px; background: var(--ink); color: #fff; font-size: 0.95rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
 @media print { .ux10-note { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lia { transition: none !important; } }
 
 /* ---------- Leo's guide: two sizes, and the bubble always fits the screen ---------- */
 .guide { min-width: 0; }

@@ -1,45 +1,97 @@
 <%- include('../partials/top') %>
-<section class="wrap section">
+<section class="wrap section ux6-consults">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
   <h1>📅 <%= tr('Consultas', 'Consultations') %></h1>
-  <% const MODE_ICON = { video: '🎥', whatsapp: '💬', phone: '📞' }; const isLive = (k) => k.status === 'requested' || k.status === 'confirmed';
-     const groups = [[tr('Próximas', 'Upcoming'), rows.filter(isLive)], [tr('Anteriores', 'Past'), rows.filter((k) => !isLive(k))]]; %>
-  <% if (!rows.length) { %>
+  <% const MODE_ICON = { video: '🎥', whatsapp: '💬', phone: '📞' };
+     const until = (m) => m <= 0 ? '' : m < 60 ? tr('en ' + m + ' min', 'in ' + m + ' min') : m < 1440 ? tr('en ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''), 'in ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '')) : '';
+     const toConfirm = groups.today.concat(groups.upcoming).filter((k) => k.status === 'requested').length;
+     const noLink = groups.today.concat(groups.upcoming).filter((k) => k.status === 'confirmed' && k.mode === 'video' && !k.meeting_link).length; %>
+  <p class="ux6-tz">🕓 <%= tr('Todas las horas son de Santo Domingo (hora dominicana). Cada cliente ve además la hora de su propio dispositivo al reservar.', 'All times are Santo Domingo time (Dominican time). Each client also sees their own device’s time when booking.') %></p>
+
+  <% if (rows.length) { %>
+  <ul class="ux6-summary" aria-label="<%= tr('Resumen', 'Summary') %>">
+    <li><a href="#hoy"><strong><%= groups.today.length %></strong> <%= tr('hoy', 'today') %></a></li>
+    <li class="<%= toConfirm ? 'is-attn' : '' %>"><a href="#<%= groups.today.some((k) => k.status === 'requested') ? 'hoy' : 'proximas' %>"><strong><%= toConfirm %></strong> <%= tr('por confirmar', 'to confirm') %></a></li>
+    <li class="<%= noLink ? 'is-attn' : '' %>"><a href="#<%= groups.today.some((k) => k.status === 'confirmed' && k.mode === 'video' && !k.meeting_link) ? 'hoy' : 'proximas' %>"><strong><%= noLink %></strong> <%= tr('sin enlace', 'without a link') %></a></li>
+    <% if (groups.overdue.length) { %><li class="is-attn"><a href="#sin-cerrar"><strong><%= groups.overdue.length %></strong> <%= tr('sin cerrar', 'not closed') %></a></li><% } %>
+  </ul>
+  <% } else { %>
     <div class="panel empty-state"><img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320"><p><%= tr('Aún no hay solicitudes de consulta.', 'No consultation requests yet.') %></p></div>
   <% } %>
-  <% groups.forEach(([title, list], gi) => { if (!list.length) return; %>
-  <h2><%= title %> <span class="count"><%= list.length %></span></h2>
-  <ul class="consult-list">
-    <% list.forEach((k) => { const live = isLive(k); const wa = (k.client_phone || '').replace(/\D/g, ''); %>
-      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : 'muted' %>">
-        <div class="consult-date"><span><%= fmtDay(k.starts_at.slice(0, 10)) %></span><strong><%= fmtTime(k.starts_at) %></strong></div>
+
+  <% const card = (k, live) => { const wa = (k.client_phone || '').replace(/\D/g, ''); const passed = live && k.minutes < -30; const typed = retry.id === k.id ? retry.link : null; %>
+      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : 'muted' %>" id="k-<%= k.id %>">
+        <div class="consult-date"><span><%= fmtDay(k.day) %></span><strong><%= fmtTime(k.starts_at) %></strong><% if (live && until(k.minutes)) { %><em><%= until(k.minutes) %></em><% } else if (passed && k.day === today) { %><em><%= tr('ya pasó', 'time passed') %></em><% } %></div>
         <div class="consult-info">
           <p class="consult-when"><%= MODE_ICON[k.mode] || '📅' %> <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
-          <p><strong><%= k.client_name %></strong><% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= k.case_ref %></a><% } %></p>
+          <p><strong><%= k.client_name %></strong><% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= tr('Caso', 'Case') %> <%= k.case_ref %></a><% } %></p>
+          <% if (live) { %><p class="ux6-kprefs">
+            <span>🗣 <%= k.client_lang === 'en' ? tr('Habla inglés', 'Speaks English') : tr('Habla español', 'Speaks Spanish') %></span>
+            <% if (k.client_country) { %><span>🌎 <%= k.client_country %></span><% } %>
+            <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('el portal', 'the portal') }[k.client_contact_pref] %></span><% } %>
+          </p><% } %>
           <p class="pre"><%= k.topic %></p>
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
-            <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %></p>
+            <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
+            <% if (k.mode === 'phone' && k.client_phone) { %><a class="btn btn-ghost btn-small" href="tel:<%= k.client_phone.replace(/[^\d+]/g, '') %>">📞 <%= k.client_phone %></a><% } %>
+            <% if (live && k.status === 'confirmed' && k.meeting_link) { %><a class="btn btn-small" href="<%= k.meeting_link %>" target="_blank" rel="noopener noreferrer">🎥 <%= tr('Entrar a la reunión', 'Join the meeting') %></a><% } %></p>
         </div>
         <% if (live) { %>
-        <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions">
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions" data-ux6-consult data-mode="<%= k.mode %>" data-status="<%= k.status %>" data-client="<%= k.client_name %>">
           <%- csrfField %>
-          <label for="link-<%= k.id %>"><%= tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
-          <input id="link-<%= k.id %>" name="meeting_link" type="url" placeholder="https://" value="<%= k.meeting_link || '' %>">
-          <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Actualizar enlace', 'Update link') : '✅ ' + tr('Confirmar consulta', 'Confirm consultation') %></button>
+          <% if (k.mode !== 'video' && !k.meeting_link && typed === null) { %>
+            <p class="hint">📞 <%= k.client_phone ? tr('Llamada al número del cliente: ', 'Call to the client’s number: ') + k.client_phone : tr('El cliente no dejó un número: escríbale para pedirlo.', 'The client left no number: write to ask for it.') %></p>
+            <input type="hidden" name="meeting_link" value="">
+          <% } else { %>
+          <label for="link-<%= k.id %>"><%= tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= k.mode === 'video' ? tr('(Meet, Zoom, Teams…)', '(Meet, Zoom, Teams…)') : tr('(opcional)', '(optional)') %></span></label>
+          <input id="link-<%= k.id %>" name="meeting_link" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" placeholder="https://meet.google.com/…" value="<%= typed !== null ? typed : (k.meeting_link || '') %>" data-saved="<%= k.meeting_link || '' %>" aria-describedby="linkhelp-<%= k.id %>" <%= typed !== null ? 'aria-invalid=true' : '' %>>
+          <p class="hint ux6-linkhelp" id="linkhelp-<%= k.id %>" aria-live="polite"><%= k.status === 'confirmed' && !k.meeting_link && k.mode === 'video' ? '⚠️ ' + tr('Confirmada sin enlace: el cliente aún no tiene dónde entrar.', 'Confirmed without a link: the client has nowhere to join yet.') : tr('Pegue el enlace completo. El cliente lo ve en su portal, no en el correo.', 'Paste the full link. The client sees it in their portal, not in the email.') %></p>
+          <% } %>
+          <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Guardar enlace y avisar', 'Save link and notify') : '✅ ' + tr('Confirmar y avisar al cliente', 'Confirm and notify the client') %></button>
           <div class="actions">
-            <% if (k.status === 'confirmed') { %><button class="btn btn-ghost" name="action" value="done" type="submit">🎉 <%= tr('Realizada', 'Completed') %></button><% } %>
-            <button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo y no se puede reabrir.', 'Cancel this consultation with ' + k.client_name + '? They are notified by email and it cannot be reopened.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button>
+            <% if (k.status === 'confirmed') { %><button class="btn btn-ghost" name="action" value="done" type="submit" formnovalidate>🎉 <%= tr('Realizada', 'Completed') %></button><% } %>
+            <button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" formnovalidate data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo, el horario queda libre y no se puede reabrir.', 'Cancel this consultation with ' + k.client_name + '? They are notified by email, the time becomes free and it cannot be reopened.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button>
           </div>
+        </form>
+        <% } else if (k.status === 'done') { %>
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="consult-actions">
+          <%- csrfField %>
+          <button class="link" name="action" value="undone" type="submit"><%= tr('La marqué por error: reabrir', 'Marked by mistake: reopen') %></button>
         </form>
         <% } %>
       </li>
-    <% }) %>
-  </ul>
-  <% }) %>
+  <% }; %>
+
+  <% if (rows.length) { %>
+  <h2 id="hoy"><%= tr('Hoy', 'Today') %>, <%= fmtDay(today) %> <span class="count"><%= groups.today.length %></span></h2>
+  <% if (groups.today.length) { %>
+    <ul class="consult-list"><% groups.today.forEach((k) => card(k, true)) %></ul>
+  <% } else { %>
+    <p class="panel ux6-none">☕ <%= blockedToday ? tr('Hoy está bloqueado: no se ofrecen horarios.', 'Today is blocked: no times are offered.') : tr('No tiene consultas hoy.', 'You have no consultations today.') %></p>
+  <% } %>
+
+  <% if (groups.overdue.length) { %>
+  <h2 id="sin-cerrar"><%= tr('Sin cerrar', 'Not closed') %> <span class="count"><%= groups.overdue.length %></span></h2>
+  <p class="hint"><%= tr('Su fecha ya pasó. Márquelas como realizadas o cancélelas para que el cliente vea lo correcto.', 'Their date has passed. Mark them completed or cancel them so the client sees the right thing.') %></p>
+  <ul class="consult-list"><% groups.overdue.forEach((k) => card(k, true)) %></ul>
+  <% } %>
+
+  <h2 id="proximas"><%= tr('Próximas', 'Upcoming') %> <span class="count"><%= groups.upcoming.length %></span></h2>
+  <% if (groups.upcoming.length) { %>
+    <ul class="consult-list"><% groups.upcoming.forEach((k) => card(k, true)) %></ul>
+  <% } else { %><p class="panel ux6-none"><%= tr('Nada más en agenda por ahora.', 'Nothing else scheduled for now.') %></p><% } %>
+
+  <% if (groups.past.length) { %>
+  <details class="ux6-past">
+    <summary><%= tr('Anteriores', 'Past') %> <span class="count"><%= groups.past.length %></span></summary>
+    <ul class="consult-list"><% groups.past.forEach((k) => card(k, false)) %></ul>
+  </details>
+  <% } %>
+  <% } %>
 
   <section class="panel" id="disponibilidad">
     <h2>🏖️ <%= tr('Días no disponibles', 'Days off') %></h2>
-    <p class="hint"><%= tr('En estas fechas no se ofrecen horarios de consulta (feriados, audiencias, vacaciones). El horario habitual es de lunes a viernes, 9:00 a. m. a 5:00 p. m.', 'No consultation times are offered on these dates (holidays, hearings, vacation). Regular hours are Monday to Friday, 9:00 am to 5:00 pm.') %></p>
+    <p class="hint"><%= tr('En estas fechas no se ofrecen horarios de consulta (feriados, audiencias, vacaciones). El horario habitual es de lunes a viernes, 9:00 a. m. a 5:00 p. m., hora dominicana. Bloquear un día no cancela las consultas que ya estén reservadas.', 'No consultation times are offered on these dates (holidays, hearings, vacation). Regular hours are Monday to Friday, 9:00 am to 5:00 pm, Dominican time. Blocking a day does not cancel consultations already booked.') %></p>
     <% if (blocked.length) { %>
       <ul class="doc-list">
         <% blocked.forEach((b) => { %>

@@ -81,6 +81,7 @@ function checklistFor(c) {
 // The one thing the client should do now (or a reassurance that nothing is needed).
 function nextStep(c, checklist) {
   const b = (es, en) => ({ es, en });
+  const has = require('../ready')();
   const base = `/portal/casos/${c.id}`;
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
@@ -89,6 +90,8 @@ function nextStep(c, checklist) {
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
   if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
+  // Without bank details on file the lawyer sends them by message: never point the client at an account that is not there.
+  if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment'), b('Su abogado le envía los datos de la cuenta por mensaje en este portal. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   const missing = checklist.filter((x) => !x.files.length).length;
   if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
@@ -96,24 +99,27 @@ function nextStep(c, checklist) {
   if (c.status === 'waiting_client') {
     // The lawyer's request travels with the status change; show it right here instead of sending the client to look for it.
     const ask = c.events.find((e) => (e.kind === 'status' || e.kind === 'note') && e.body);
-    return act('💬', b('Necesitamos algo de usted', 'We need something from you'), ask ? b(`Su abogado le pide: «${ask.body}»`, `Your lawyer asks: “${ask.body}”`) : b('Su abogado necesita algo de usted para continuar. Escríbale y le dice qué hace falta.', 'Your lawyer needs something from you to continue. Send a message and they will tell you what is missing.'), `${base}#mensajes`, b('Responder al abogado', 'Reply to the lawyer'));
+    const step = act('💬', b('Necesitamos algo de usted', 'We need something from you'), ask ? b(`Su abogado le pide: «${ask.body}»`, `Your lawyer asks: “${ask.body}”`) : b('Su abogado necesita algo de usted para continuar. Escríbale y le dice qué hace falta.', 'Your lawyer needs something from you to continue. Send a message and they will tell you what is missing.'), `${base}#mensajes`, b('Responder al abogado', 'Reply to the lawyer'));
+    // Most requests are answered with a file, so the upload is one tap away too.
+    step.alt = { href: `${base}#documentos`, cta: b('o subir un documento', 'or upload a document') };
+    return step;
   }
   if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.'));
 }
 
-function handleUpload(req, res, label) {
-  const back = `/portal/casos/${req.case.id}#documentos`;
+function handleUpload(req, res, label, hash = '#documentos') {
+  const back = `/portal/casos/${req.case.id}${hash}`;
   if (!sec.csrfValid(req)) {
     cases.discardFile(req);
     return res.status(403).render('error', { title: '403', code: 403 });
   }
   if (req.uploadError || !req.file) {
-    res.flash(
-      'error',
-      `No pudimos recibir el archivo. Use PDF, imagen, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`,
-      `We could not accept that file. Use a PDF, image, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`
-    );
+    // Say which rule the file broke, so the client knows what to change.
+    const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
+    if (tooBig) res.flash('error', `Ese archivo pasa de ${cases.MAX_FILE_MB} MB y no se guardó. Pruebe con una foto más pequeña o un PDF.`, `That file is over ${cases.MAX_FILE_MB} MB and was not saved. Try a smaller photo or a PDF.`);
+    else if (req.uploadError) res.flash('error', 'No pudimos recibir el archivo y no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'We could not receive the file and it was not saved. Please try again; if it happens again, send your lawyer a message.');
+    else res.flash('error', `Ese tipo de archivo no se acepta y no se guardó. Use una foto, PDF, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`, `That file type is not accepted and was not saved. Use a photo, PDF, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`);
     return res.redirect(back);
   }
   cases.addDocument(req.case, req.user, req.file, label);
@@ -125,7 +131,11 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   const slot = Number(req.body && req.body.slot);
   const label = svc && Number.isInteger(slot) && slot >= 0 && slot < svc.docs.length && String(req.body.slot).trim() !== '' ? `req:${slot}` : null;
   if (handleUpload(req, res, label) !== null) return;
-  res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
+  // Tell the client how much of the list is left, so the next move is obvious.
+  const left = label ? checklistFor(cases.loadCase(req.case.id)).filter((x) => !x.files.length).length : null;
+  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
+  else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.');
+  else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
   res.redirect(`/portal/casos/${req.case.id}#documentos`);
 });
 
@@ -150,11 +160,11 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
     cases.discardFile(req);
     return res.redirect(`/portal/casos/${c.id}`);
   }
-  if (handleUpload(req, res, 'payment') !== null) return;
+  if (handleUpload(req, res, 'payment', '#honorarios') !== null) return;
   run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id);
   cases.addEvent(c.id, 'payment_reported');
   notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
-  res.flash('ok', 'Recibimos su comprobante. Le confirmaremos el pago en breve.', 'We received your proof of payment and will confirm it shortly.');
+  res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su portal.', 'We received your receipt. We will verify it and confirm the payment here in your portal.');
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 

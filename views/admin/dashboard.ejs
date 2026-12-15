@@ -4,67 +4,112 @@
    const toConfirm = consultations.filter((k) => k.status === 'requested');
    const localDay = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10);
    const todayCalls = consultations.filter((k) => localDay(k.starts_at) === today);
-   const n = attention.length + toConfirm.length;
-   const reason = (c) => c.payment_status === 'reported' ? ['💳', tr('Verifique el pago', 'Verify the payment'), '#honorarios', tr('Confirmar pago', 'Confirm payment')]
-     : c.unread_admin ? ['🔔', tr('Hay novedades del cliente', 'News from the client'), '', tr('Ver qué hizo', 'See what they did')]
-     : !c.quote_amount ? ['🧮', tr('Envíe los honorarios', 'Send the fee'), '#honorarios', tr('Poner precio', 'Set the price')]
-     : ['📥', tr('Caso nuevo: revíselo', 'New case: review it'), '', tr('Abrir caso', 'Open case')]; %>
-<section class="wrap section">
+   const acts = groups.reduce((a, g) => a + g.rows.length, 0);
+   const n = acts + news.length + toConfirm.length;
+   const SHOW = 5;
+   const missing = [[has.bar, tr('Matrícula del Colegio de Abogados', 'Bar Association number')], [has.phone, tr('WhatsApp y teléfono', 'WhatsApp and phone')], [has.email, tr('Correo de contacto', 'Contact email')], [has.bank, tr('Cuenta bancaria para los pagos (sin ella, usted envía los datos por mensaje en cada caso)', 'Bank account for payments (without it, you send the details by message in each case)')]];
+   const nMissing = missing.filter((m) => !m[0]).length;
+   const parts = groups.map((g) => g.rows.length + ' ' + L(STEPS[g.step].group).toLowerCase());
+   if (toConfirm.length) parts.unshift(toConfirm.length + ' ' + tr(toConfirm.length === 1 ? 'consulta por confirmar' : 'consultas por confirmar', toConfirm.length === 1 ? 'consultation to confirm' : 'consultations to confirm'));
+   if (news.length) parts.push(news.length + ' ' + tr(news.length === 1 ? 'novedad sin ver' : 'novedades sin ver', news.length === 1 ? 'unseen update' : 'unseen updates'));
+   const callsLine = todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '';
+   const row = (c, o) => { %>
+     <li class="ux5-row ux5-compact ux5-turn-<%= c.turn %>">
+       <a href="<%= o.href || c.href %>">
+         <span class="ux5-who"><strong><%= c.client_name %></strong>
+           <span class="ux5-svc"><%= svcName(c) %> · <span class="ux5-ref"><%= c.ref %></span></span></span>
+         <span class="ux5-meta"><% if (o.detail) { %><span class="ux5-step"><%= o.detail %></span><% } %>
+           <span class="ux5-age<%= o.quiet ? ' ux5-quiet' : '' %>"><span class="sr-only"><%= tr('Última actividad', 'Last activity') %>: </span><%= ago(c) %></span></span>
+         <span class="ux5-cta"><%= o.cta %> <span aria-hidden="true">→</span></span>
+       </a>
+     </li>
+<% }; %>
+<section class="wrap section ux5 ux5-dash">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
-  <% if (!has.all) { %>
-  <div class="panel setup-list">
-    <h2>🧾 <%= tr('Datos de la firma por completar', 'Firm details still to complete') %></h2>
-    <p><%= tr('Mientras falten, el sitio no los muestra al público (antes se veían como «[Banco]» o «000-0000»). Se completan en config/firm.js.', 'While they are missing the site does not show them to the public (they used to appear as “[Banco]” or “000-0000”). They are filled in config/firm.js.') %></p>
-    <ul class="plain">
-      <% [[has.bar, tr('Matrícula del Colegio de Abogados', 'Bar Association number')], [has.phone, tr('WhatsApp y teléfono', 'WhatsApp and phone')], [has.email, tr('Correo de contacto', 'Contact email')], [has.bank, tr('Cuenta bancaria para los pagos (sin ella, usted envía los datos por mensaje en cada caso)', 'Bank account for payments (without it, you send the details by message in each case)')]].forEach(([ok, t]) => { %>
-        <li class="<%= ok ? 'is-done' : 'is-missing' %>"><span aria-hidden="true"><%= ok ? '✅' : '⬜' %></span> <%= t %> <% if (!ok) { %><small>· <%= tr('falta', 'missing') %></small><% } %></li>
-      <% }) %>
-    </ul>
-  </div>
-  <% } %>
-  <%- include('../partials/guide', { pose: n ? 'guia' : 'fiesta', say: n
-    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención.', 'There is 1 item that needs your attention today.') : tr('Hoy hay ' + n + ' asuntos que requieren su atención.', 'There are ' + n + ' items that need your attention today.')) + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '')
-    : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + (todayCalls.length ? ' ' + tr('Consultas hoy: ', 'Consultations today: ') + todayCalls.length + '.' : '') }) %>
+  <%- include('../partials/guide', { small: true, pose: n ? 'guia' : 'fiesta', say: n
+    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención', 'There is 1 item that needs your attention today') : tr('Hoy hay ' + n + ' asuntos que requieren su atención', 'There are ' + n + ' items that need your attention today')) + ': ' + parts.join(', ') + '.' + callsLine
+    : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + callsLine }) %>
 
-  <ul class="stats stats-big">
-    <li><a href="/admin/casos?estado=received"><b aria-hidden="true">📥</b><strong><%= counts.received || 0 %></strong><%= tr('Casos nuevos', 'New cases') %></a></li>
-    <li><a href="/admin/casos?estado=quoted"><b aria-hidden="true">🤝</b><strong><%= counts.quoted || 0 %></strong><%= tr('Por contratar', 'Ready to hire') %></a></li>
-    <li><a href="/admin/casos?estado=in_progress"><b aria-hidden="true">⚖️</b><strong><%= counts.in_progress || 0 %></strong><%= tr('En proceso', 'In progress') %></a></li>
-    <li><a href="/admin/casos?estado=completed"><b aria-hidden="true">🎉</b><strong><%= counts.completed || 0 %></strong><%= tr('Completados', 'Completed') %></a></li>
-    <li><a href="/admin/clientes"><b aria-hidden="true">👥</b><strong><%= clients %></strong><%= tr('Clientes', 'Clients') %></a></li>
+  <ul class="ux5-turns">
+    <li><a class="ux5-turncard ux5-turncard-me" href="/admin/casos?ver=mio"><strong><%= mine %></strong><span><b><%= tr('Le toca a usted', 'Your turn') %></b><small><%= tr('casos que esperan algo de la firma', 'cases waiting on the firm') %></small></span></a></li>
+    <li><a class="ux5-turncard ux5-turncard-client" href="/admin/casos?ver=cliente"><strong><%= theirs %></strong><span><b><%= tr('Le toca al cliente', 'Client’s turn') %></b><small><%= quiet.length ? tr(quiet.length + ' sin movimiento hace ' + QUIET_DAYS + ' días o más', quiet.length + ' with no activity for ' + QUIET_DAYS + '+ days') : tr('casos que esperan al cliente', 'cases waiting on the client') %></small></span></a></li>
+    <li><a class="ux5-turncard ux5-turncard-calls" href="/admin/consultas#hoy"><strong><%= todayCalls.length %></strong><span><b><%= tr('Consultas hoy', 'Consultations today') %></b><small><%= todayCalls.length ? todayCalls.map((k) => fmtTime(k.starts_at)).join(' · ') : consultations.length ? tr('próxima: ', 'next: ') + fmtDay(localDay(consultations[0].starts_at)) + ' ' + fmtTime(consultations[0].starts_at) : tr('ninguna agendada', 'none booked') %></small></span></a></li>
   </ul>
 
   <div class="two-col">
     <div class="col-main">
-      <h2>🔔 <%= tr('Requieren su atención', 'Needs your attention') %> <% if (n) { %><span class="count"><%= n %></span><% } %></h2>
+      <h2 id="hoy">🔔 <%= tr('Requieren su atención', 'Needs your attention') %> <% if (n) { %><span class="count"><%= n %></span><% } %></h2>
       <% if (!n) { %>
         <div class="panel big-ok"><%= tr('Todo al día. No hay casos pendientes de respuesta.', 'All caught up. No cases are waiting on a reply.') %></div>
       <% } %>
-      <ul class="task-list">
-        <% toConfirm.forEach((k) => { %>
-          <li class="task">
-            <span class="task-icon" aria-hidden="true">📅</span>
-            <div class="task-body"><h3><%= tr('Confirme la consulta', 'Confirm the consultation') %></h3>
-              <p><strong><%= k.client_name %></strong> · <%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %></p></div>
-            <a class="btn btn-large" href="/admin/consultas"><%= tr('Confirmar', 'Confirm') %> →</a>
-          </li>
-        <% }) %>
-        <% attention.forEach((c) => { const s = services.byId[c.service_id]; const [icon, title, hash, cta] = reason(c); %>
-          <li class="task">
-            <span class="task-icon" aria-hidden="true"><%= icon %></span>
-            <div class="task-body"><h3><%= title %></h3>
-              <p><strong><%= c.client_name %></strong> · <%= s ? L(s.name) : c.service_id %> · <span class="case-ref"><%= c.ref %></span></p></div>
-            <a class="btn btn-large" href="/admin/casos/<%= c.id %><%= hash %>"><%= cta %> →</a>
-          </li>
-        <% }) %>
-      </ul>
-      <p class="quick-links">
-        <a class="btn btn-ghost btn-large" href="/admin/casos">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
-        <a class="btn btn-ghost btn-large" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
-        <a class="btn btn-ghost btn-large" href="/admin/clientes">👥 <%= tr('Clientes', 'Clients') %></a>
-      </p>
+
+      <% if (toConfirm.length) { %>
+        <section class="ux5-group" aria-labelledby="ux5-g-consultas">
+          <h3 id="ux5-g-consultas"><span aria-hidden="true">📅</span> <%= tr('Consultas por confirmar', 'Consultations to confirm') %> <span class="count"><%= toConfirm.length %></span></h3>
+          <ul class="ux5-list">
+            <% toConfirm.forEach((k) => { %>
+              <li class="ux5-row ux5-compact ux5-turn-me">
+                <a href="/admin/consultas">
+                  <span class="ux5-who"><strong><%= k.client_name %></strong><span class="ux5-svc"><%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %></span></span>
+                  <span class="ux5-cta"><%= tr('Confirmar', 'Confirm') %> <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <% groups.forEach((g) => { const st = STEPS[g.step]; %>
+        <section class="ux5-group" aria-labelledby="ux5-g-<%= g.step %>">
+          <h3 id="ux5-g-<%= g.step %>"><span aria-hidden="true"><%= st.icon %></span> <%= L(st.group) %> <span class="count"><%= g.rows.length %></span></h3>
+          <ul class="ux5-list">
+            <% g.rows.slice(0, SHOW).forEach((c) => row(c, { cta: L(st.cta), detail: g.step === 'pay' && c.quote_amount ? money(c.quote_amount, c.quote_currency) : '' })) %>
+          </ul>
+          <% if (g.rows.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=<%= g.step %>"><%= tr('Ver los ' + g.rows.length, 'See all ' + g.rows.length) %> →</a></p><% } %>
+        </section>
+      <% }) %>
+
+      <% if (news.length) { %>
+        <section class="ux5-group" aria-labelledby="ux5-g-news">
+          <h3 id="ux5-g-news"><span aria-hidden="true">👀</span> <%= tr('Novedades sin ver', 'Unseen updates') %> <span class="count"><%= news.length %></span></h3>
+          <p class="hint"><%= tr('Algo cambió en estos casos y usted aún no los ha abierto. Al abrirlos quedan vistos.', 'Something changed on these cases and you have not opened them yet. Opening one marks it as seen.') %></p>
+          <ul class="ux5-list">
+            <% news.slice(0, SHOW).forEach((c) => row(c, { cta: tr('Ver', 'See'), detail: L(NEWS[c.news]) })) %>
+          </ul>
+          <% if (news.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=novedad"><%= tr('Ver las ' + news.length, 'See all ' + news.length) %> →</a></p><% } %>
+        </section>
+      <% } %>
+
+      <h2 id="en-curso">⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
+      <% if (!work.length) { %>
+        <p class="empty"><%= tr('Ningún caso pagado y con documentos espera trabajo de la firma.', 'No paid case with its documents in is waiting on the firm’s work.') %></p>
+      <% } else { %>
+        <p class="hint"><%= tr('Casos pagados y con sus documentos: el trámite depende de la firma. Primero el que lleva más tiempo sin movimiento.', 'Paid cases with their documents in: the work is with the firm. The one longest without activity comes first.') %></p>
+        <ul class="ux5-list">
+          <% work.slice(0, SHOW).forEach((c) => row(c, { cta: L(STEPS.work.cta) })) %>
+        </ul>
+        <% if (work.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=work"><%= tr('Ver los ' + work.length, 'See all ' + work.length) %> →</a></p><% } %>
+      <% } %>
+
+      <h2 id="cliente">⏳ <%= tr('Le toca al cliente', 'Client’s turn') %> <span class="count"><%= theirs %></span></h2>
+      <% if (!theirs) { %>
+        <p class="empty"><%= tr('Ningún caso está esperando al cliente.', 'No case is waiting on the client.') %></p>
+      <% } else { %>
+        <ul class="ux5-waits">
+          <% waitingBy.forEach((w) => { %><li><a href="/admin/casos?ver=cliente&amp;paso=<%= w.step %>"><span aria-hidden="true"><%= STEPS[w.step].icon %></span> <%= L(STEPS[w.step].group) %> <strong><%= w.n %></strong></a></li><% }) %>
+        </ul>
+        <% if (quiet.length) { %>
+          <h3 class="ux5-sub"><%= tr('Sin movimiento hace ' + QUIET_DAYS + ' días o más', 'No activity for ' + QUIET_DAYS + ' days or more') %> <span class="count"><%= quiet.length %></span></h3>
+          <p class="hint"><%= tr('Quizá convenga escribirles. Usted decide.', 'A message may help. Your call.') %></p>
+          <ul class="ux5-list">
+            <% quiet.slice(0, SHOW).forEach((c) => row(c, { cta: tr('Recordarle', 'Remind them'), detail: stepText(c), quiet: true, href: '/admin/casos/' + c.id + '#mensajes' })) %>
+          </ul>
+          <% if (quiet.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=cliente&amp;paso=quieto&amp;orden=antiguo"><%= tr('Ver los ' + quiet.length, 'See all ' + quiet.length) %> →</a></p><% } %>
+        <% } %>
+      <% } %>
     </div>
+
     <aside class="col-side">
       <h2>📅 <%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
       <% if (!consultations.length) { %>
@@ -81,19 +126,45 @@
         </ul>
       <% } %>
       <p><a class="btn btn-ghost btn-block" href="/admin/consultas"><%= tr('Gestionar consultas', 'Manage consultations') %> →</a></p>
+
+      <h2 class="ux5-side-h">📊 <%= tr('Resumen de la oficina', 'Office summary') %></h2>
+      <ul class="ux5-summary-list">
+        <li><a href="/admin/casos?ver=todos&amp;estado=received"><span><span aria-hidden="true">📥</span> <%= tr('Casos nuevos', 'New cases') %></span><strong><%= counts.received || 0 %></strong></a></li>
+        <li><a href="/admin/casos?ver=todos&amp;estado=quoted"><span><span aria-hidden="true">🤝</span> <%= tr('Por contratar', 'Ready to hire') %></span><strong><%= counts.quoted || 0 %></strong></a></li>
+        <li><a href="/admin/casos?ver=todos&amp;estado=in_progress"><span><span aria-hidden="true">⚖️</span> <%= tr('En proceso', 'In progress') %></span><strong><%= counts.in_progress || 0 %></strong></a></li>
+        <li><a href="/admin/casos?ver=todos&amp;estado=completed"><span><span aria-hidden="true">🎉</span> <%= tr('Completados', 'Completed') %></span><strong><%= counts.completed || 0 %></strong></a></li>
+        <li><a href="/admin/clientes"><span><span aria-hidden="true">👥</span> <%= tr('Clientes', 'Clients') %></span><strong><%= clients %></strong></a></li>
+      </ul>
+      <p class="quick-links">
+        <a class="btn btn-ghost" href="/admin/casos?limpiar=1">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
+        <a class="btn btn-ghost" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
+      </p>
     </aside>
   </div>
+
   <div class="panel demand" id="demanda">
-    <h2>🔭 <%= tr('Lo que buscan y no encuentran', 'What people search for and do not find') %></h2>
-    <p class="hint"><%= tr('Búsquedas del sitio que no dieron ningún resultado. Son pistas de servicios que faltan o de palabras que los clientes usan y el catálogo no. Solo se guardan las palabras, sin datos de quién buscó.', 'Site searches that returned nothing. They hint at missing services, or at words clients use and the catalog does not. Only the words are kept, with nothing about who searched.') %></p>
+    <h2>🔭 <%= tr('Lo que buscan y no encuentran', 'What people search for and do not find') %> <% if (misses.length) { %><span class="count"><%= misses.length %></span><% } %></h2>
     <% if (misses.length) { %>
+      <p class="hint"><%= tr('Búsquedas del sitio que no dieron ningún resultado. Son pistas de servicios que faltan o de palabras que los clientes usan y el catálogo no. Solo se guardan las palabras, sin datos de quién buscó.', 'Site searches that returned nothing. They hint at missing services, or at words clients use and the catalog does not. Only the words are kept, with nothing about who searched.') %></p>
       <ul class="plain demand-list"><% misses.forEach((m) => { %>
         <li><span><strong>«<%= m.q %>»</strong> <small>· <%= m.n %> <%= m.n === 1 ? tr('vez', 'time') : tr('veces', 'times') %> · <%= fmtDate(m.last_at) %></small></span>
-          <form method="post" action="/admin/busquedas/quitar"><%- csrfField %><input type="hidden" name="q" value="<%= m.q %>"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Atendido', 'Handled') %></button></form></li>
+          <form method="post" action="/admin/busquedas/quitar"><%- csrfField %><input type="hidden" name="q" value="<%= m.q %>"><button class="btn btn-ghost btn-small" type="submit" aria-label="<%= tr('Marcar como atendido', 'Mark as handled') %>: <%= m.q %>"><%= tr('Atendido', 'Handled') %></button></form></li>
       <% }) %></ul>
       <form method="post" action="/admin/busquedas/vaciar" data-confirm="<%= tr('¿Vaciar toda la lista?', 'Clear the whole list?') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Vaciar lista', 'Clear list') %></button></form>
-    <% } else { %><p class="empty"><%= tr('Todavía no hay búsquedas sin resultado.', 'No empty searches yet.') %></p><% } %>
-    <% if (others) { %><p><%= tr('Además, ' + others + (others === 1 ? ' caso entró' : ' casos entraron') + ' como «Otro asunto»:', 'Also, ' + others + (others === 1 ? ' case came in' : ' cases came in') + ' as “Something else”:') %> <a href="/admin/casos"><%= tr('revíselos para ver qué pedían', 'review them to see what was asked') %></a>.</p><% } %>
+    <% } else { %><p class="empty"><%= tr('Todavía no hay búsquedas sin resultado.', 'No empty searches yet.') %> <%= tr('Aquí aparecerán las palabras que los visitantes buscan en el sitio y no dan resultado.', 'Words that visitors search for on the site without a result will appear here.') %></p><% } %>
+    <% if (others) { %><p><%= tr('Además, ' + others + (others === 1 ? ' caso entró' : ' casos entraron') + ' como «Otro asunto»:', 'Also, ' + others + (others === 1 ? ' case came in' : ' cases came in') + ' as “Something else”:') %> <a href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(L(services.byId.otro ? services.byId.otro.name : { es: 'otro', en: 'other' })) %>"><%= tr('revíselos para ver qué pedían', 'review them to see what was asked') %></a>.</p><% } %>
   </div>
+
+  <% if (!has.all) { %>
+  <details class="panel setup-list ux5-setup" id="datos-firma">
+    <summary><span aria-hidden="true">🧾</span> <%= tr('Datos de la firma por completar', 'Firm details still to complete') %> <span class="count"><%= nMissing %></span></summary>
+    <p><%= tr('Mientras falten, el sitio no los muestra al público (antes se veían como «[Banco]» o «000-0000»). Se completan en config/firm.js.', 'While they are missing the site does not show them to the public (they used to appear as “[Banco]” or “000-0000”). They are filled in config/firm.js.') %></p>
+    <ul class="plain">
+      <% missing.forEach(([ok, t]) => { %>
+        <li class="<%= ok ? 'is-done' : 'is-missing' %>"><span aria-hidden="true"><%= ok ? '✅' : '⬜' %></span> <%= t %> <% if (!ok) { %><small>· <%= tr('falta', 'missing') %></small><% } else { %><span class="sr-only">· <%= tr('listo', 'done') %></span><% } %></li>
+      <% }) %>
+    </ul>
+  </details>
+  <% } %>
 </section>
 <%- include('../partials/bottom') %>

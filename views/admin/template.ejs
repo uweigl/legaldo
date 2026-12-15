@@ -5,35 +5,48 @@
     <h1><%= t.title.es %></h1>
     <span class="badge badge-large <%= t.published ? 'badge-completed' : 'badge-received' %>"><%= t.published ? tr('Publicada', 'Published') : tr('Sin publicar', 'Not published') %></span>
   </div>
+  <p class="hint"><%= uses === 1 ? tr('1 documento creado con esta plantilla.', '1 document created with this template.') : tr(uses + ' documentos creados con esta plantilla.', uses + ' documents created with this template.') %> <%= tr('Los documentos ya creados no cambian cuando usted edita el texto.', 'Documents already created do not change when you edit the text.') %><% if (t.edited) { %> · <span class="badge"><%= tr('Texto editado', 'Text edited') %></span><% } %></p>
   <%- include('../partials/errors') %>
+  <% if (unsaved) { %><p class="flash flash-warn" role="status"><strong><%= tr('Vista previa sin guardar.', 'Unsaved preview.') %></strong> <%= errors.length ? tr('Corrija lo indicado y vuelva a intentarlo; nada cambió todavía.', 'Fix what is listed and try again; nothing has changed yet.') : tr('La vista previa muestra sus cambios, pero todavía no están guardados. Los clientes siguen viendo el texto anterior.', 'The preview shows your changes, but they are not saved yet. Clients still see the previous text.') %></p><% } %>
+  <% if (unused.length) { %><p class="flash flash-warn"><%= tr('El formulario pide estos datos pero el texto no los usa:', 'The form asks for these details but the text does not use them:') %> <%= unused.map((f) => '{{' + f.name + '}} ' + f.label.es).join('; ') %>.</p><% } %>
   <div class="two-col doc-layout">
     <div>
-      <form method="post" action="/admin/plantillas/<%= t.id %>" class="stack">
+      <form method="post" action="/admin/plantillas/<%= t.id %>" class="stack" data-ux7-editor data-unsaved="<%= unsaved ? '1' : '' %>" data-leave="<%= tr('Tiene cambios sin guardar.', 'You have unsaved changes.') %>" data-dirty="<%= tr('Cambios sin guardar', 'Unsaved changes') %>" data-unknown="<%= tr('Campo que no existe en esta plantilla:', 'Field that does not exist in this template:') %>" data-names="<%= fields.map((f) => f.name).join(' ') %>">
         <%- csrfField %>
         <label for="body"><%= tr('Texto de la plantilla', 'Template text') %></label>
         <textarea id="body" name="body" rows="28" class="mono" spellcheck="true" lang="es"><%= body %></textarea>
         <p class="hint"><%= tr('Línea en blanco = párrafo nuevo. "# " título. "## " encabezado de cláusula. {{campo}} inserta una respuesta; {{campo|upper}} en mayúsculas; {{#if campo}}…{{/if}} conserva el pasaje solo si el campo se llenó.', 'Blank line = new paragraph. "# " title. "## " clause heading. {{field}} inserts an answer; {{field|upper}} in capitals; {{#if field}}…{{/if}} keeps the passage only if the field was filled in.') %></p>
-        <div class="actions">
-          <button class="btn btn-ghost" name="action" value="save" type="submit"><%= tr('Guardar texto', 'Save text') %></button>
+        <p class="ux7-live" data-ux7-live role="status" aria-live="polite"></p>
+        <div class="actions ux7-editor-actions">
+          <button class="btn btn-ghost" name="action" value="preview" type="submit" formaction="/admin/plantillas/<%= t.id %>#vista-previa">👁 <%= tr('Vista previa (sin guardar)', 'Preview (without saving)') %></button>
           <% if (t.published) { %>
+            <button class="btn" name="action" value="save" type="submit" data-confirm="<%= tr('Esta plantilla está publicada: los clientes verán el texto nuevo de inmediato. ¿Guardar?', 'This template is published: clients will see the new text immediately. Save?') %>"><%= tr('Guardar (sigue publicada)', 'Save (stays published)') %></button>
             <button class="btn btn-ghost" name="action" value="unpublish" type="submit"><%= tr('Guardar y retirar de la biblioteca', 'Save and unpublish') %></button>
           <% } else { %>
-            <button class="btn" name="action" value="publish" type="submit"><%= tr('Aprobar y publicar', 'Approve and publish') %></button>
+            <button class="btn btn-ghost" name="action" value="save" type="submit"><%= tr('Guardar sin publicar', 'Save without publishing') %></button>
+            <button class="btn" name="action" value="publish" type="submit" data-confirm="<%= tr('Publicar significa que usted aprobó este texto y los clientes podrán usarlo. ¿Publicar?', 'Publishing means you approved this text and clients will be able to use it. Publish?') %>"><%= tr('Aprobar y publicar', 'Approve and publish') %></button>
           <% } %>
-          <% if (t.edited) { %><button class="link" name="action" value="reset" type="submit"><%= tr('Restaurar texto original', 'Restore original text') %></button><% } %>
+          <% if (t.edited) { %><button class="link ux7-danger" name="action" value="reset" type="submit" data-confirm="<%= tr('Se descartará su texto editado, volverá el original y la plantilla quedará sin publicar. ¿Restaurar?', 'Your edited text will be discarded, the original restored and the template left unpublished. Restore?') %>"><%= tr('Restaurar texto original', 'Restore original text') %></button><% } %>
         </div>
       </form>
       <section class="panel">
         <h2><%= tr('Campos disponibles', 'Available fields') %></h2>
+        <p class="hint" data-ux7-insert-hint hidden><%= tr('Toque un campo para insertarlo donde está el cursor.', 'Tap a field to insert it at the cursor.') %></p>
         <ul class="plain field-list">
-          <% fields.forEach((f) => { %><li><code>{{<%= f.name %>}}</code> <%= f.label.es %><%= f.required ? '' : ' · ' + tr('opcional', 'optional') %></li><% }) %>
+          <% fields.forEach((f) => { %><li><code data-ux7-field="<%= f.name %>">{{<%= f.name %>}}</code> <%= f.label.es %><%= f.required ? '' : ' · ' + tr('opcional', 'optional') %></li><% }) %>
         </ul>
         <p><a href="/plantillas/<%= t.id %>"><%= tr('Probar el formulario como cliente', 'Try the form as a client') %> →</a></p>
       </section>
     </div>
-    <div>
-      <p class="label"><%= tr('Vista previa con datos de ejemplo', 'Preview with sample data') %></p>
+    <div id="vista-previa" class="ux7-preview">
+      <p class="label"><%= tr('Vista previa con datos de ejemplo', 'Preview with sample data') %><% if (unsaved && !errors.length) { %> · <%= tr('sin guardar', 'not saved') %><% } %></p>
       <article class="paper" lang="es"><%- preview %></article>
+      <% if (previewBare) { %>
+      <details class="ux7-sample">
+        <summary><%= tr('Ver cómo queda si el cliente deja en blanco los datos opcionales', 'See it when the client leaves the optional details blank') %></summary>
+        <article class="paper" lang="es"><%- previewBare %></article>
+      </details>
+      <% } %>
     </div>
   </div>
 </section>

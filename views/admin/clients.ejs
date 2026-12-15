@@ -1,25 +1,70 @@
 <%- include('../partials/top') %>
-<section class="wrap section">
+<section class="wrap section ux5 ux5-clients">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
-  <h1>👥 <%= tr('Clientes', 'Clients') %> <span class="count"><%= rows.length %></span></h1>
-  <% if (!rows.length) { %>
+  <h1>👥 <%= tr('Clientes', 'Clients') %> <span class="count"><%= total %></span></h1>
+  <% if (!total) { %>
     <div class="panel empty-state"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320"><p><%= tr('Aún no hay clientes registrados.', 'No clients registered yet.') %></p></div>
   <% } else { %>
-  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente', 'Search clients') %></span>
-    <input type="search" data-filter-input="#client-cards" placeholder="<%= tr('Buscar por nombre, correo o país…', 'Search by name, email or country…') %>"></label>
-  <ul class="client-cards" id="client-cards">
-    <% rows.forEach((u, i) => { const wa = (u.phone || '').replace(/\D/g, ''); %>
-      <li class="client-card" data-filter-item>
-        <div class="client-head"><span class="avatar avatar-<%= i % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
-          <div><h2><%= u.name %></h2><p class="hint">🌎 <%= u.country || '—' %> · <%= tr('desde', 'since') %> <%= fmtDate(u.created_at) %></p></div>
-          <span class="client-count"><strong><%= u.n_cases %></strong><%= u.n_cases === 1 ? tr('caso', 'case') : tr('casos', 'cases') %></span></div>
-        <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a>
-          <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 <%= u.phone %></a><% } else if (u.phone) { %><span>📞 <%= u.phone %></span><% } %></p>
-        <% if (u.authorized) { %><p class="hint">🤝 <%= tr('Autorizó a', 'Authorized') %>: <%= u.authorized %></p><% } %>
-      </li>
-    <% }) %>
-  </ul>
-  <p class="empty" data-filter-none hidden><%= tr('Ningún cliente coincide con la búsqueda.', 'No client matches your search.') %></p>
+  <form class="ux5-bar" method="get" action="/admin/clientes" role="search" data-ux5-form>
+    <div class="ux5-search">
+      <label class="big-search" for="ux5-q"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar cliente por nombre, correo, teléfono, país o número de caso', 'Search clients by name, email, phone, country or case number') %></span>
+        <input id="ux5-q" type="search" name="q" value="<%= q %>" autocomplete="off" enterkeyhint="search" data-ux5-q placeholder="<%= tr('Nombre, correo, teléfono o país…', 'Name, email, phone or country…') %>"></label>
+      <button class="btn ux5-go" type="submit"><%= tr('Buscar', 'Search') %></button>
+    </div>
+    <div class="ux5-selects ux5-selects-one">
+      <label><span><%= tr('Ordenar por', 'Sort by') %></span>
+        <select name="orden" data-ux5-auto>
+          <% Object.keys(CLIENT_SORTS).forEach((s) => { %><option value="<%= s %>" <%= orden === s ? 'selected' : '' %>><%= L(CLIENT_SORTS[s]) %></option><% }) %>
+        </select></label>
+      <button class="btn btn-ghost ux5-apply" type="submit" data-ux5-apply><%= tr('Aplicar', 'Apply') %></button>
+    </div>
+  </form>
+
+  <div id="ux5-results" data-ux5-results>
+    <p class="ux5-summary" role="status" aria-live="polite">
+      <strong><%= rows.length %></strong> <%= rows.length === 1 ? tr('cliente', 'client') : tr('clientes', 'clients') %><% if (rows.length !== total) { %> <%= tr('de', 'of') %> <%= total %><% } %>
+      <% if (q) { %><a class="ux5-chip" href="/admin/clientes" aria-label="<%= tr('Quitar la búsqueda', 'Remove the search') %>">«<%= q %>» <b aria-hidden="true">✕</b></a><% } %>
+    </p>
+    <% if (!rows.length) { %>
+      <div class="panel empty-state"><p><%= tr('Ningún cliente coincide con «' + q + '».', 'No client matches “' + q + '”.') %></p><p><a class="btn btn-ghost" href="/admin/clientes"><%= tr('Ver todos los clientes', 'See all clients') %></a></p></div>
+    <% } %>
+    <ul class="ux5-clientlist">
+      <% rows.forEach((u) => { const wa = (u.phone || '').replace(/\D/g, ''); const shown = u.open.slice(0, 3); %>
+        <li class="ux5-client<%= u.mine ? ' ux5-client-me' : '' %>">
+          <div class="ux5-client-head">
+            <span class="avatar avatar-<%= u.id % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
+            <div class="ux5-client-id">
+              <h2><%= u.name %></h2>
+              <p class="hint"><% if (u.country) { %><span aria-hidden="true">🌎</span> <%= u.country %> · <% } %><%= tr('cliente desde', 'client since') %> <%= fmtDate(u.created_at) %></p>
+            </div>
+          </div>
+          <p class="ux5-client-state">
+            <% if (u.mine) { %><span class="ux5-pill ux5-pill-me"><%= u.mine === 1 ? tr('1 caso espera algo de usted', '1 case is waiting on you') : tr(u.mine + ' casos esperan algo de usted', u.mine + ' cases are waiting on you') %></span>
+            <% } else if (u.open.length) { %><span class="ux5-pill ux5-pill-client"><%= tr('Nada pendiente de usted', 'Nothing waiting on you') %></span>
+            <% } else if (u.n_cases) { %><span class="ux5-pill"><%= tr('Sin casos abiertos', 'No open cases') %></span>
+            <% } else { %><span class="ux5-pill"><%= tr('Cuenta creada, aún sin casos', 'Account created, no cases yet') %></span><% } %>
+          </p>
+          <% if (shown.length) { %>
+            <ul class="ux5-minicases" aria-label="<%= tr('Casos abiertos de', 'Open cases of') %> <%= u.name %>">
+              <% shown.forEach((c) => { %>
+                <li class="ux5-turn-<%= c.turn %>"><a href="<%= c.href %>">
+                  <span class="ux5-mini-main"><strong><%= svcName(c) %></strong><span class="ux5-ref"><%= c.ref %></span></span>
+                  <span class="ux5-mini-next"><span class="ux5-turn"><%= turnText(c) %></span> <span aria-hidden="true"><%= STEPS[c.step].icon %></span> <%= c.news ? L(NEWS[c.news]) : stepText(c) %> · <%= ago(c) %></span>
+                </a></li>
+              <% }) %>
+            </ul>
+          <% } %>
+          <p class="ux5-client-actions">
+            <% if (u.n_cases) { %><a class="btn btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
+            <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener" aria-label="WhatsApp: <%= u.phone %>">💬 WhatsApp</a><% } %>
+            <a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>" aria-label="<%= tr('Enviar correo a', 'Email') %> <%= u.email %>">✉️ <%= tr('Correo', 'Email') %></a>
+          </p>
+          <p class="ux5-client-contact"><span><%= u.email %></span><% if (u.phone) { %> · <a href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>"><%= u.phone %></a><% } %></p>
+          <% if (u.authorized) { %><p class="hint">🤝 <%= tr('Autorizó a', 'Authorized') %>: <%= u.authorized %></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
   <% } %>
 </section>
 <%- include('../partials/bottom') %>

@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section">
+<section class="wrap narrow section ux4-verify">
   <p class="eyebrow"><%= tr('Transparencia', 'Transparency') %></p>
   <h1><%= tr('Verificar un documento firmado', 'Verify a signed document') %></h1>
   <%- include('partials/guide', { pose: 'lupa', say: tr('¿Recibió un documento firmado a través de ' + firm.name + '? Compruebe aquí que es el mismo archivo que se firmó, sin cambios.', 'Did you receive a document signed through ' + firm.name + '? Check here that it is the same file that was signed, unchanged.') }) %>
@@ -11,7 +11,14 @@
   <% } else if (result === 'no') { %>
     <div class="panel verify verify-no" id="resultado" role="status">
       <div><h2><%= tr('No coincide con ningún documento firmado aquí', 'No match with any document signed here') %></h2>
-      <p><%= tr('El archivo fue modificado después de la firma, o no se firmó a través de ' + firm.name + '. Un solo carácter distinto cambia la huella. Pida a quien se lo envió el archivo original.', 'The file was changed after signing, or was not signed through ' + firm.name + '. A single different character changes the fingerprint. Ask the sender for the original file.') %></p></div></div>
+      <p><%= tr('El archivo fue modificado después de la firma, o no se firmó a través de ' + firm.name + '. Un solo carácter distinto cambia la huella.', 'The file was changed after signing, or was not signed through ' + firm.name + '. A single different character changes the fingerprint.') %></p>
+      <p><strong><%= tr('Antes de preocuparse, revise esto:', 'Before you worry, check this:') %></strong></p>
+      <ul>
+        <li><%= tr('Que sea el archivo original y no una foto, una captura o una copia escaneada o impresa de nuevo.', 'That it is the original file, not a photo, a screenshot, or a copy that was scanned or printed again.') %></li>
+        <li><%= tr('Que no lo hayan abierto y guardado de nuevo, ni reenviado por una aplicación que comprime los archivos.', 'That it was not opened and saved again, or forwarded through an app that compresses files.') %></li>
+        <li><%= tr('Si pegó la huella a mano, que estén los 64 caracteres.', 'If you pasted the fingerprint by hand, that all 64 characters are there.') %></li>
+      </ul>
+      <p><%= tr('Si sigue sin coincidir, pida el archivo original a quien se lo envió.', 'If it still does not match, ask the sender for the original file.') %></p></div></div>
   <% } else if (result === 'bad') { %>
     <p class="flash flash-error" id="resultado"><%= tr('Esa huella no es válida: debe tener 64 caracteres (números y letras de la a a la f).', 'That fingerprint is not valid: it must be 64 characters (digits and letters a to f).') %></p>
   <% } else if (result === 'limit') { %>
@@ -28,10 +35,11 @@
       </div>
       <div class="field">
         <label for="huella"><%= tr('O pegue la huella SHA-256 del archivo', 'Or paste the file’s SHA-256 fingerprint') %></label>
-        <input id="huella" name="huella" maxlength="64" autocomplete="off" spellcheck="false" value="<%= huella %>">
+        <input id="huella" name="huella" required maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="huella-hint" value="<%= huella %>">
+        <p class="hint" id="huella-hint"><%= tr('Son 64 letras y números. Aparece en la constancia de firma, junto a «Huella SHA-256».', 'It is 64 letters and digits. You will find it on the signature record, next to “SHA-256 fingerprint”.') %> <span data-ux4-count data-tpl="<%= tr('Lleva {n} de 64.', '{n} of 64 so far.') %>" aria-live="polite"></span></p>
       </div>
     </fieldset>
-    <div><button class="btn btn-large" type="submit"><%= tr('Verificar', 'Verify') %></button></div>
+    <div><button class="btn btn-large" type="submit">🔎 <%= tr('Verificar', 'Verify') %></button></div>
   </form>
   <h2><%= tr('Cómo funciona', 'How it works') %></h2>
   <p><%= tr('Cuando alguien firma un documento en el portal, guardamos su huella digital (SHA-256): un código de 64 caracteres que solo corresponde a ese archivo exacto. Si el archivo cambia, aunque sea una coma, la huella es otra. Por eso cualquiera que tenga el archivo puede comprobar que es el que se firmó.', 'When someone signs a document in the portal, we store its digital fingerprint (SHA-256): a 64-character code that matches only that exact file. If the file changes, even by a comma, the fingerprint is different. That is why anyone holding the file can check that it is the one that was signed.') %></p>

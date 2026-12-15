@@ -1,11 +1,20 @@
-<section class="panel">
+<section class="panel" id="historial">
   <h2><%= tr('Historial', 'History') %></h2>
-  <ol class="timeline">
-    <% c.events.forEach((e) => { %>
+  <% const tlKeep = user.role === 'admin' || c.events.length <= 6 ? c.events.length : 4;
+     const tlRow = (e) => { %>
       <li>
         <p class="tl-head"><strong><%= eventLabel(e) %></strong> <span><%= fmtDateTime(e.created_at) %></span></p>
         <% if (e.body) { %><p class="tl-body"><%= e.body %></p><% } %>
       </li>
-    <% }) %>
+  <% }; %>
+  <% if (!c.events.length) { %><p class="empty"><%= tr('Aún no hay movimientos.', 'Nothing here yet.') %></p><% } %>
+  <ol class="timeline">
+    <% c.events.slice(0, tlKeep).forEach(tlRow) %>
   </ol>
+  <% if (c.events.length > tlKeep) { %>
+  <details class="timeline-more">
+    <summary><%= tr('Ver los ' + (c.events.length - tlKeep) + ' movimientos anteriores', 'Show the ' + (c.events.length - tlKeep) + ' earlier entries') %></summary>
+    <ol class="timeline"><% c.events.slice(tlKeep).forEach(tlRow) %></ol>
+  </details>
+  <% } %>
 </section>

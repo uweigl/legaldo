@@ -76,9 +76,13 @@ const WORDS = {
   exterior: 'apostilla apostillar legalizar legalizacion traduccion traducir documento certificado antecedentes papeles exterior apostille legalize translation certificate police record',
   planes: 'mensual suscripcion plan abogado fijo retainer subscription monthly',
 };
+// Phrases a client might type for a service; they widen the quick search only.
+let PHRASES = {};
+try { PHRASES = require('../config/service-phrases.json'); } catch (e) { PHRASES = {}; }
+
 const keywords = (s) => {
   const area = services.areas.find((x) => x.id === s.area);
-  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, WORDS[s.area] || ''].join(' ');
+  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, WORDS[s.area] || '', (PHRASES[s.id] || []).join(' ')].join(' ');
 };
 
 const pick = (ids) => ids.map((id) => services.byId[id]).filter(Boolean);
