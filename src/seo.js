@@ -78,6 +78,10 @@ const DESCRIPTIONS = {
     'Revise su contrato de trabajo en República Dominicana: salario, horario, tipo de contrato, TSS y cláusulas de renuncia. Ocho preguntas, gratis.',
     'Check your Dominican employment contract: salary, hours, contract type, social security and waiver clauses. Eight free questions.'
   ),
+  '/herramientas/cartas': b(
+    'Modelos gratis de carta de renuncia, carta de cobro de alquiler y carta para reclamar el salario de Navidad en República Dominicana. Llene sus datos e imprima.',
+    'Free Dominican letter models: resignation, rent demand and Christmas salary claim. Fill in your details and print.'
+  ),
   '/herramientas/salario-de-navidad': b(
     'Calculadora de salario de Navidad (doble sueldo o regalía pascual) en República Dominicana: cuánto le toca, proporcional si no trabajó todo el año, y fecha límite de pago.',
     'Christmas salary (double pay) calculator for the Dominican Republic: how much you are owed, pro rata if you did not work the whole year, and the payment deadline.'

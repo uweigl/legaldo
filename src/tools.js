@@ -20,6 +20,7 @@ const catalog = [
   { id: 'desde-el-exterior', checked: '2026-12-15', group: 'vivienda', name: b('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?'), text: b('Qué trámites hacemos por usted con un poder y cómo validar ese poder donde vive.', 'Which procedures we handle for you with a power of attorney, and how to validate it where you live.') },
   { id: 'revisar-alquiler', group: 'vivienda', name: b('¿Mi contrato de alquiler está completo?', 'Is my lease complete?'), text: b('Diez preguntas antes de firmar o renovar, para inquilinos y propietarios.', 'Ten questions before you sign or renew, for tenants and landlords.') },
   { id: 'revisar-contrato-trabajo', group: 'empleo', name: b('¿Mi contrato de trabajo está completo?', 'Is my employment contract complete?'), text: b('Ocho preguntas para el trabajador o el empleador antes de firmar.', 'Eight questions for the worker or employer before signing.') },
+  { id: 'cartas', group: 'empleo', name: b('Cartas gratis: renuncia, cobro de alquiler y regalía', 'Free letters: resignation, rent demand and Christmas pay'), text: b('Llene unos datos y reciba la carta lista para imprimir y entregar.', 'Fill in a few details and get the letter ready to print and hand over.') },
   { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
 ];
 
@@ -201,6 +202,50 @@ const jobContractCheck = [
   q('renuncias', '¿El contrato está libre de cláusulas en las que usted renuncia por adelantado a prestaciones o derechos?', 'Is the contract free of clauses where you waive severance or rights in advance?', 'Pida que se quiten; un abogado le dice si esa cláusula tiene efecto.', 'Ask for them to be removed; a lawyer can tell you whether such a clause has any effect.', 'despido-revision'),
   q('firmado-blanco', '¿Está seguro de que no firmó documentos en blanco ni una renuncia sin fecha?', 'Are you sure you did not sign blank documents or an undated resignation?', 'Si lo hizo, hable con un abogado cuanto antes.', 'If you did, speak to a lawyer as soon as possible.', 'despido-revision'),
 ];
+
+// ---------- letters ----------
+// Plain letters people write themselves. The text is in Spanish because that is how it is handed over in the
+// country. Nothing typed is stored; the letter is built from the query and shown once.
+const LETTERS = {
+  renuncia: {
+    name: b('Carta de renuncia', 'Resignation letter'),
+    fields: [['nombre', b('Su nombre completo', 'Your full name')], ['cedula', b('Su cédula', 'Your ID number')], ['empresa', b('Nombre de la empresa', 'Company name')], ['puesto', b('Su puesto', 'Your job')], ['ultimo', b('Último día de trabajo', 'Last working day'), 'date'], ['ciudad', b('Ciudad', 'City')]],
+    body: (v, d) => [`${v.ciudad}, ${d(new Date().toISOString().slice(0, 10))}`, `Señores\n${v.empresa}`, 'Asunto: Renuncia', `Por medio de la presente, yo, ${v.nombre}, portador(a) de la cédula ${v.cedula}, comunico mi renuncia voluntaria al puesto de ${v.puesto} en ${v.empresa}. Mi último día de trabajo será el ${d(v.ultimo)}.`, 'Agradezco la oportunidad y les solicito que me indiquen la fecha de pago de los derechos que me correspondan al terminar la relación de trabajo.', 'Atentamente,', `\n\n_____________________________\n${v.nombre}\nCédula ${v.cedula}`],
+    tip: b('Quien renuncia también debe dar preaviso: 7, 14 o 28 días según el tiempo trabajado; si no lo da, debe su equivalente en salario (arts. 75, 76 y 79 del Código de Trabajo). Entregue dos copias y pida que le firmen una como recibida.', 'A worker who resigns must also give notice: 7, 14 or 28 days depending on time worked; without it, they owe the equivalent in salary (Labour Code arts. 75, 76 and 79). Hand over two copies and ask them to sign one as received.'),
+    next: { href: '/herramientas/prestaciones-laborales', label: b('Calcular lo que me corresponde', 'Work out what I am owed') },
+  },
+  alquiler: {
+    name: b('Carta de cobro amistoso de alquiler', 'Friendly rent demand letter'),
+    fields: [['propietario', b('Nombre del propietario', 'Landlord’s name')], ['inquilino', b('Nombre del inquilino', 'Tenant’s name')], ['direccion', b('Dirección del inmueble', 'Property address')], ['meses', b('Meses que debe (ej.: octubre y noviembre)', 'Months owed (e.g. October and November)')], ['monto', b('Monto total adeudado (RD$)', 'Total owed (RD$)'), 'money'], ['plazo', b('Días para pagar', 'Days to pay'), 'days'], ['ciudad', b('Ciudad', 'City')]],
+    body: (v, d) => [`${v.ciudad}, ${d(new Date().toISOString().slice(0, 10))}`, `Señor(a)\n${v.inquilino}\n${v.direccion}`, 'Asunto: Alquileres pendientes', `Le escribo como propietario(a) del inmueble ubicado en ${v.direccion}, que usted ocupa en alquiler. A la fecha, según mis registros, están pendientes de pago los alquileres de ${v.meses}, por un total de RD$${v.monto}.`, `Le pido amablemente que regularice el pago dentro de los próximos ${v.plazo} días. Si ya pagó, le agradezco que me envíe el comprobante para corregir mis registros. Si está pasando por una dificultad, le invito a conversar para acordar una forma de pago.`, 'Atentamente,', `\n\n_____________________________\n${v.propietario}`],
+    tip: b('Entréguela con acuse de recibo o envíela por un medio que deje constancia. Si no paga, el siguiente paso es la intimación formal.', 'Deliver it with proof of receipt or send it in a way that leaves a record. If the rent is still unpaid, the next step is a formal notice.'),
+    next: { href: '/servicios/desalojo', label: b('Ver el servicio de cobro y desalojo', 'See the collection and eviction service') },
+  },
+  regalia: {
+    name: b('Carta para reclamar el salario de Navidad', 'Letter to claim the Christmas salary'),
+    fields: [['nombre', b('Su nombre completo', 'Your full name')], ['cedula', b('Su cédula', 'Your ID number')], ['empresa', b('Nombre de la empresa', 'Company name')], ['anio', b('Año', 'Year'), 'year'], ['monto', b('Monto que le corresponde (RD$)', 'Amount owed (RD$)'), 'money'], ['ciudad', b('Ciudad', 'City')]],
+    body: (v, d) => [`${v.ciudad}, ${d(new Date().toISOString().slice(0, 10))}`, `Señores\n${v.empresa}`, `Asunto: Salario de Navidad ${v.anio}`, `Yo, ${v.nombre}, portador(a) de la cédula ${v.cedula}, les solicito el pago de mi salario de Navidad correspondiente al año ${v.anio}, que según mi cálculo asciende a RD$${v.monto}.`, 'El artículo 219 del Código de Trabajo establece que este salario debe pagarse a más tardar el 20 de diciembre. Les agradeceré que me indiquen la fecha en que será pagado.', 'Atentamente,', `\n\n_____________________________\n${v.nombre}\nCédula ${v.cedula}`],
+    tip: b('Guarde una copia firmada como recibida. Si no le pagan, un abogado puede reclamarlo por usted.', 'Keep a copy signed as received. If they do not pay, a lawyer can claim it for you.'),
+    next: { href: '/herramientas/salario-de-navidad', label: b('Calcular cuánto me toca', 'Work out how much I am owed') },
+  },
+};
+function letterFor(type, query) {
+  const L0 = LETTERS[type];
+  if (!L0) return null;
+  const v = {}, missing = [];
+  L0.fields.forEach(([key, , kind]) => {
+    let x = String(query[key] || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (kind === 'date') x = isoDate(x);
+    if (kind === 'money') { const n = require('./format').parseAmount(x); x = Number.isFinite(n) && n > 0 ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ''; }
+    if (kind === 'days' || kind === 'year') x = /^\d{1,4}$/.test(x) ? x : '';
+    if (!x) missing.push(key);
+    v[key] = x;
+  });
+  if (missing.length) return { missing };
+  const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return `${dd} de ${months[m - 1]} de ${y}`; };
+  return { text: L0.body(v, d).join('\n\n') };
+}
 
 function runCheck(questions, answers) {
   const asked = questions.filter((x) => !x.onlyIf || answers[x.onlyIf] === 'si');
@@ -429,4 +474,4 @@ function questionPages() {
   ];
 }
 
-module.exports = { leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+module.exports = { LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

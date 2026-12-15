@@ -1,0 +1,35 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow no-print"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1 class="no-print"><%= type ? L(letters[type].name) : L(tool.name) %></h1>
+  <% if (!type) { %>
+  <p class="lead"><%= tr('Elija la carta que necesita. Sale en español, lista para imprimir.', 'Choose the letter you need. It comes out in Spanish, ready to print.') %></p>
+  <div class="tpl-grid">
+    <% Object.entries(letters).forEach(([id, x]) => { %><a class="tpl-card" href="/herramientas/cartas?tipo=<%= id %>"><strong><%= L(x.name) %></strong><span><%= L(x.tip).split('. ')[0] %>.</span></a><% }) %>
+  </div>
+  <% } else { const x = letters[type]; %>
+  <% if (out && out.text) { %>
+  <div class="panel t8-letter" id="resultado" tabindex="-1"><pre class="t8-letter-text"><%= out.text %></pre></div>
+  <p class="hint no-print">💡 <%= L(x.tip) %></p>
+  <p class="actions no-print"><a class="btn btn-ghost" href="<%= x.next.href %>"><%= L(x.next.label) %></a></p>
+  <%- include('_share', { shareNote: tr('El enlace incluye los datos que escribió. Nosotros no los guardamos.', 'The link includes the details you entered. We do not store them.') }) %>
+  <details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the details') %></summary>
+  <% } else { %>
+  <p class="lead"><%= tr('Llene los datos. La carta sale en español, que es como se entrega en el país.', 'Fill in the details. The letter comes out in Spanish, which is how it is handed over in the country.') %></p>
+  <% } %>
+  <% if (out && out.missing) { %><div class="flash flash-error" role="alert"><p><%= tr('Faltan algunos datos. Revise los campos marcados.', 'Some details are missing. Check the marked fields.') %></p></div><% } %>
+  <form method="get" action="/herramientas/cartas#resultado" class="form no-print">
+    <input type="hidden" name="tipo" value="<%= type %>">
+    <% x.fields.forEach(([k, label, kind]) => { const badF = out && out.missing && out.missing.includes(k); %>
+    <div class="field"><label for="f-<%= k %>"><%= L(label) %></label>
+      <input id="f-<%= k %>" name="<%= k %>" required maxlength="140" autocomplete="off" value="<%= q[k] || '' %>" <%- kind === 'date' ? 'type="date"' : kind === 'money' ? 'inputmode="decimal"' : kind === 'days' || kind === 'year' ? 'inputmode="numeric"' : '' %> <%- badF ? 'aria-invalid="true"' : '' %>></div>
+    <% }) %>
+    <div><button class="btn btn-large" type="submit"><%= tr('Crear mi carta', 'Create my letter') %></button></div>
+  </form>
+  <% if (out && out.text) { %></details><% } %>
+  <p class="hint no-print"><a href="/herramientas/cartas"><%= tr('Ver las otras cartas', 'See the other letters') %></a></p>
+  <% } %>
+  <p class="hint no-print"><%= tr('No guardamos lo que escriba. Son modelos generales; si su caso es delicado, un abogado la revisa.', 'We do not store what you enter. These are general models; if your case is delicate, a lawyer can review it.') %></p>
+</section>
+<%- include('../partials/bottom') %>

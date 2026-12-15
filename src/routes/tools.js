@@ -117,6 +117,11 @@ r.get('/herramientas/desde-el-exterior', (req, res) => {
 });
 r.get('/herramientas/revisar-alquiler', check('revisar-alquiler', T.leaseCheck, { es: 'Tenga el contrato a mano. Sirve para inquilinos y propietarios.', en: 'Have the contract at hand. It works for tenants and landlords.' }));
 r.get('/herramientas/revisar-contrato-trabajo', check('revisar-contrato-trabajo', T.jobContractCheck, { es: 'Tenga el contrato a mano. Sirve para el trabajador y el empleador.', en: 'Have the contract at hand. It works for the worker and the employer.' }));
+r.get('/herramientas/cartas', (req, res) => {
+  const type = T.LETTERS[req.query.tipo] ? req.query.tipo : null;
+  const tried = Boolean(type) && T.LETTERS[type].fields.some(([k]) => req.query[k] !== undefined);
+  render(res, 'cartas', 'tools/letters', { letters: T.LETTERS, type, q: req.query, out: tried ? T.letterFor(type, req.query) : null });
+});
 r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {

@@ -4061,3 +4061,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .t8-qlist { columns: 2 18rem; padding-left: 1.1rem; margin: .6rem 0; }
 .t8-qlist li { break-inside: avoid; margin-bottom: .4rem; }
 .t8-checked { margin-top: .4rem; }
+
+.t8-letter { background: #fff; }
+.t8-letter-text { white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; line-height: 1.65; margin: 0; color: #111; }
+@media print { .t8-letter { border: 0; box-shadow: none; padding: 0; } }
