@@ -110,8 +110,20 @@ fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia
   const happy = `<g class="happy"><path d="M75 78q7-9 14 0M111 78q7-9 14 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g>`;
   const zzz = `<g class="zzz" fill="${T}" font-family="Georgia,serif" font-weight="700"><text class="z1" x="146" y="52" font-size="16">z</text><text class="z2" x="160" y="38" font-size="20">z</text><text class="z3" x="176" y="22" font-size="24">Z</text></g>`;
   const brows = `<g class="brows" fill="none" stroke="#4f3a1c" stroke-width="3.2" stroke-linecap="round"><path class="brl" d="M68 57q10-6 22-2"/><path class="brr" d="M132 57q-10-6-22-2"/></g>`;
-  let live = shadow + '<g class="bird">' + body + head(eyesOpen() + happy, false).replace('</g>' + glasses, '</g>' + glasses).replace(cheeks, cheeks.replace(/<circle /g, '<circle class="cheek" ') + brows)
-    + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz;
+  // Mood parts, all hidden until a mood shows them.
+  const heartD = 'M0 4c-6-5-8-8-5-11c2-2 4-1 5 1c1-2 3-3 5-1c3 3 1 6-5 11z';
+  const soft = `<path class="soft" d="M68 75a14 14 0 0 1 28 0zM104 75a14 14 0 0 1 28 0z" fill="#98773f"/>`;
+  const hearts = `<g class="hearts" fill="${CO}"><path transform="translate(82 79) scale(1.5)" d="${heartD}"/><path transform="translate(118 79) scale(1.5)" d="${heartD}"/></g>`;
+  const tear = `<path class="tear" d="M133 84q5 8 0 12q-5-4 0-12z" fill="#7cc4f0" stroke="#fff" stroke-width=".8"/>`;
+  const sweat = `<path class="sweat" d="M146 46q6 9 0 14q-6-5 0-14z" fill="#7cc4f0" stroke="#fff" stroke-width=".8"/>`;
+  const cap = `<g class="cap"><path d="M62 48q10-40 44-40q30 0 38 34q-42-12-82 6z" fill="url(#gT)"/><path d="M112 9q34-4 44 34" stroke="url(#gT)" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="157" cy="47" r="8" fill="#fff"/><path d="M61 49q41-18 84-6" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+  const star = (x, y, k, c) => `<path class="spark ${c}" transform="translate(${x} ${y}) scale(${k})" d="M0-8l2.2 5.8l5.8 2.2l-5.8 2.2l-2.2 5.8l-2.2-5.8l-5.8-2.2l5.8-2.2z" fill="#f5b301"/>`;
+  const sparkles = `<g class="sparkles">${star(30, 58, 1.2, 's1')}${star(170, 40, 1.5, 's2')}${star(176, 108, 1, 's3')}${star(22, 112, 0.9, 's2')}</g>`;
+  const chest = `<g class="chest-heart"><path transform="translate(100 138) scale(2)" d="${heartD}" fill="${CO}"/><path transform="translate(96.5 131) scale(.5)" d="M0 0q3-3 6-1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+  let h = head(eyesOpen() + happy, false).replace(cheeks, cheeks.replace(/<circle /g, '<circle class="cheek" ') + brows);
+  h = h.slice(0, h.lastIndexOf('</g>')) + soft + hearts + tear + sweat + cap + '</g>';
+  let live = shadow + '<g class="bird">' + body + chest + h
+    + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz + sparkles;
   live = (defs + live).replace(/ style="[^"]*"/g, '').replace(/id="([gf][A-Z])"/g, 'id="L$1"').replace(/url\(#([gf][A-Z])\)/g, 'url(#L$1)').replace(/\n/g, '');
   fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'leo-live.ejs'),
     `<svg class="leo-live" viewBox="0 0 200 200" width="120" height="120" aria-hidden="true" focusable="false">${live}</svg>\n`);

@@ -2657,3 +2657,143 @@ try {
     }
   });
 })();
+
+
+/* ===== Leo's moods: what he feels follows what is happening to the visitor =====
+   He is warm, never pushy: no mood is used to hurry anyone, to make them feel guilty for leaving,
+   or to reward coming back. He rejoices, steadies, and stays beside the person. */
+(function () {
+  'use strict';
+  var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
+  if (!stages.length) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var en = document.documentElement.lang === 'en';
+  var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var plain = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var store = { get: function () { try { return JSON.parse(localStorage.getItem('ld-leo') || '{}'); } catch (e) { return {}; } }, set: function (v) { try { localStorage.setItem('ld-leo', JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+
+  var MOODS = ['night', 'focused', 'love', 'proud', 'joy', 'excited', 'tender', 'steady', 'shy', 'relieved', 'sorry'];
+  var LINES = {
+    // What a person writes tells him how they may be feeling
+    grief: en ? ['I am so sorry for your loss. Take all the time you need; I am right here.', 'That is a lot to carry. We will go one step at a time, together.']
+      : ['Lamento mucho su pérdida. Tómese el tiempo que necesite; aquí estoy.', 'Eso pesa mucho. Vamos un paso a la vez, juntos.'],
+    fear: en ? ['Breathe. You are not alone in this; a lawyer will read every word you write.', 'I am staying right beside you. Tell me what happened, in your own words.']
+      : ['Respire. No está solo en esto; un abogado leerá cada palabra que escriba.', 'Me quedo a su lado. Cuénteme qué pasó, con sus propias palabras.'],
+    harm: en ? ['I am sorry that happened to you. Thank you for trusting us with it.', 'You did the right thing by writing. What you tell us stays between you and your lawyer.']
+      : ['Siento mucho que le haya pasado eso. Gracias por confiarnos algo así.', 'Hizo bien en escribir. Lo que nos cuente queda entre usted y su abogado.'],
+    joy: en ? ['What wonderful news! Congratulations. Let us do this properly.', 'That makes me so happy! Let us get it right from the start.']
+      : ['¡Qué buena noticia! Felicidades. Vamos a hacerlo bien.', '¡Cuánto me alegra! Hagámoslo bien desde el principio.'],
+    dream: en ? ['Your own business! I love being there at the beginning.', 'A new project. I am excited for you!']
+      : ['¡Su propio negocio! Me encanta estar en el comienzo.', 'Un proyecto nuevo. ¡Me emociona por usted!'],
+    family: en ? ['Family matters deserve care. I will be gentle and clear.'] : ['Los temas de familia merecen cuidado. Seré claro y delicado.'],
+    long: en ? ['I am reading every word. Go on, there is no hurry.', 'Thank you for explaining it so well.'] : ['Leo cada palabra. Siga, no hay prisa.', 'Gracias por explicarlo tan bien.'],
+    // Moments in the visit
+    done: en ? ['Done! I am proud of you.', 'That went through. Well done!'] : ['¡Listo! Estoy orgulloso de usted.', 'Ya quedó. ¡Muy bien hecho!'],
+    oops: en ? ['It is all right, these things happen. We fix it together.'] : ['Tranquilo, estas cosas pasan. Lo arreglamos juntos.'],
+    night: en ? ['It is late, and here I am. Our office does not close.'] : ['Es tarde, y aquí estoy. Nuestra oficina no cierra.'],
+    shy: en ? ['Oh… you are looking at me.', 'You are making me blush!'] : ['Ay… me está mirando.', '¡Me va a hacer sonrojar!'],
+    love: en ? ['You are so kind to me.'] : ['Qué bien me trata usted.'],
+    back: en ? ['Good to see you again!', 'Welcome back. I kept everything in order.'] : ['¡Qué gusto verle de nuevo!', 'Bienvenido otra vez. Le guardé todo en orden.'],
+    morning: en ? ['Good morning! Ready when you are.'] : ['¡Buenos días! Cuando usted diga, empezamos.']
+  };
+  // Words in a description that say something about the moment. Stems, without accents.
+  var FEEL = [
+    ['grief', 'sorry', /fallec|murio|muerte|difunt|enterr|funeral|passed away|died|death of|lost my/],
+    ['harm', 'tender', /violenc|golpe|maltrat|abus|acos|amenaz|agred|viol[oa]|me pego|assault|abuse|harass|threat|beat me/],
+    ['fear', 'steady', /arrest|preso|deten|carcel|desaloj|embarg|demandar?on|me demand|deport|despidi|me botaron|estaf|me robaron|deuda|no puedo pagar|evict|sued|fired|scam|debt|afraid|miedo|asustad|desesper|urgente/],
+    ['joy', 'excited', /casar|boda|matrimonio|bebe|nacio|embaraz|adop|mi primera casa|comprar (mi|una|nuestra) casa|wedding|getting married|baby|adopt|first home/],
+    ['dream', 'proud', /mi (propia )?empresa|mi negocio|emprend|abrir un|mi marca|startup|my (own )?business|my company|my brand/],
+    ['family', 'tender', /mi hij[oa]|mis hijos|mi mama|mi papa|mi madre|mi padre|mi abuel|my (son|daughter|kids|children|mother|father)/]
+  ];
+
+  stages.forEach(function (stage) {
+    var leo = stage.querySelector('.leo-live'); if (!leo) return;
+    var guide = stage.closest('[data-lia-guide]'), text = guide && guide.querySelector('[data-lia-text]');
+    var base = null, timer = null, original = null, saidAt = 0;
+    var apply = function (mood) { MOODS.forEach(function (m) { leo.classList.toggle('mood-' + m, !!mood && mood.split(' ').indexOf(m) >= 0); }); };
+    // While he is saying something heartfelt, the page's routine hints wait their turn.
+    var holding = null;
+    if (text) new MutationObserver(function () {
+      if (holding && text.textContent !== holding) { original = text.textContent; text.textContent = holding; }
+    }).observe(text, { childList: true, characterData: true, subtree: true });
+    var say = function (line, ms) {
+      if (!text || !line) return;
+      if (original === null) original = text.textContent;
+      holding = line; text.textContent = line; saidAt = Date.now();
+      setTimeout(function () { if (holding === line) { holding = null; text.textContent = original; original = null; } }, ms || 5200);
+    };
+    // A feeling for a while, then back to how he was
+    var feel = function (mood, key, ms, sound) {
+      apply(mood); clearTimeout(timer);
+      if (key && LINES[key]) say(pick(LINES[key]), ms);
+      if (sound) snd(sound);
+      timer = setTimeout(function () { apply(base); }, ms || 5200);
+    };
+    stage.leoFeel = feel;
+
+    // --- How the page says he should feel (set by the server on moments that matter) ---
+    if (stage.dataset.mood) { base = stage.dataset.mood; apply(base); }
+
+    // --- The hour where the visitor is ---
+    var hour = new Date().getHours(), mem = store.get(), today = new Date().toISOString().slice(0, 10);
+    if (!base && (hour >= 22 || hour < 5)) {
+      base = 'night'; apply(base);
+      if (!sessionStorage.getItem('ld-leo-night')) { try { sessionStorage.setItem('ld-leo-night', '1'); } catch (e) { /* ignore */ } setTimeout(function () { say(pick(LINES.night), 5000); }, 2600); }
+    }
+
+    // --- He remembers a face: a warm word on another day, nothing more ---
+    if (mem.last && mem.last !== today && !sessionStorage.getItem('ld-leo-hi')) {
+      try { sessionStorage.setItem('ld-leo-hi', '1'); } catch (e) { /* ignore */ }
+      var name = stage.dataset.name, line = pick(LINES.back);
+      if (name) line = (en ? 'Good to see you again, ' : '¡Qué gusto verle de nuevo, ') + name + (en ? '!' : '!');
+      setTimeout(function () { apply((mem.pets || 0) >= 3 ? 'love' : 'excited'); say(line, 4200); snd('chirp'); setTimeout(function () { apply(base); }, 4200); }, 1400);
+    }
+    mem.last = today; mem.visits = (mem.visits || 0) + (mem.last === today && mem.seen === today ? 0 : 1); mem.seen = today; store.set(mem);
+
+    // --- Petting adds up: after a few times he greets with heart eyes ---
+    new MutationObserver(function () {
+      if (leo.classList.contains('is-happy') && !leo._petCounted) {
+        leo._petCounted = true; var m = store.get(); m.pets = (m.pets || 0) + 1; store.set(m);
+        if (m.pets >= 3) setTimeout(function () { feel('love', 'love', 3600); }, 1200);
+        setTimeout(function () { leo._petCounted = false; }, 6000);
+      }
+    }).observe(leo, { attributes: true, attributeFilter: ['class'] });
+
+    // --- Looked at for a long moment, he turns shy ---
+    var stare;
+    leo.addEventListener('pointerenter', function () { if (calm) return; stare = setTimeout(function () { if (!leo.classList.contains('is-happy') && !leo.classList.contains('is-drag')) feel('shy', 'shy', 3200); }, 2400); });
+    leo.addEventListener('pointerleave', function () { clearTimeout(stare); });
+    leo.addEventListener('pointerdown', function () { clearTimeout(stare); });
+
+    // --- What happened on arriving at this page ---
+    var flash = document.querySelector('.flash');
+    if (flash) setTimeout(function () {
+      if (flash.classList.contains('flash-error')) feel('sorry', 'oops', 4800);
+      else { feel('relieved', null, 1800); setTimeout(function () { feel('proud joy', 'done', 4600, 'success'); }, 1800); }
+    }, 900);
+
+    // --- He listens to what the person writes about their situation ---
+    var felt = {}, longSaid = false;
+    document.addEventListener('input', function (e) {
+      var f = e.target; if (!f.matches || !f.matches('textarea')) return;
+      var v = plain(f.value);
+      if (v.length > 30 && !base) apply('focused');
+      for (var i = 0; i < FEEL.length; i++) {
+        var k = FEEL[i][0];
+        if (!felt[k] && FEEL[i][2].test(v)) { felt[k] = true; feel(FEEL[i][1], k, 7000, FEEL[i][1] === 'excited' ? 'chirp' : null); return; }
+      }
+      if (!longSaid && v.length > 280 && Date.now() - saidAt > 8000) { longSaid = true; feel('tender', 'long', 4200); }
+    });
+    document.addEventListener('focusout', function (e) { if (e.target.matches && e.target.matches('textarea') && leo.classList.contains('mood-focused')) apply(base); });
+
+    // --- Choosing something makes him glad; sending a form, he holds his breath with you ---
+    document.addEventListener('change', function (e) {
+      var f = e.target; if (!f.matches) return;
+      if (f.matches('input[type=file]') && f.files && f.files.length) feel('proud', null, 2600);
+      if (f.matches('input[type=checkbox][name=consent]') && f.checked) feel('proud', null, 2200);
+    });
+    document.addEventListener('submit', function () { apply('steady'); }, true);
+  });
+  window.Leo = { feel: function (mood, key, ms) { stages.forEach(function (s) { if (s.leoFeel) s.leoFeel(mood, key, ms); }); } };
+})();
