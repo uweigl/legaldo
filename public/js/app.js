@@ -2507,11 +2507,12 @@ try {
       setTimeout(function () { if (text.textContent === mine) { text.textContent = original; } original = null; }, 3200);
     };
 
-    // Other code swaps the picture for a special pose (celebrating, reading…): show that picture meanwhile.
+    // Other code swaps the picture for a special pose (celebrating, reading…).
     if (img) {
       new MutationObserver(function () {
-        var live = /mascota-(hola|guia)\.svg/.test(img.getAttribute('src') || '');
-        stage.classList.toggle('is-live', live);
+        // He stays alive: the pose becomes an expression (leo.js reads data-pose)
+        var m = /mascota-([a-z]+)\.svg/.exec(img.getAttribute('src') || '');
+        if (m) stage.dataset.pose = m[1];
       }).observe(img, { attributes: true, attributeFilter: ['src'] });
     }
 

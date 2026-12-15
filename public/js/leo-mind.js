@@ -117,6 +117,7 @@
     // no invented deadlines or scarcity. These are held back while someone is writing about loss, harm or fear.
     'visit:streak': { expr: 'cheer', line: 'streak', pri: 6, ms: 5000, push: [0.6, 0.5], sound: 'fanfare', bond: 0.05, every: 0, push_: true },
     'visit:missed': { expr: 'love', line: 'missed', pri: 6, ms: 5200, push: [0.5, 0.3], sound: 'chirp', bond: 0.04, every: 0, push_: true },
+    'visit:remember': { expr: 'content bright', line: 'remember', pri: 6, ms: 5600, push: [0.5, 0.2], bond: 0.03, every: 0 },
     'visit:unfinished': { expr: 'excited', line: 'unfinished', pri: 6, ms: 6000, push: [0.3, 0.4], sound: 'chirp', every: 0, push_: true },
     'tab:back': { expr: 'excited', line: 'tabBack', pri: 5, ms: 4200, push: [0.4, 0.4], sound: 'chirp', bond: 0.01, every: 60, push_: true },
     'leave:intent': { expr: 'miss', line: 'leaving', pri: 6, ms: 6000, push: [-0.3, 0.2], every: 180, push_: true },

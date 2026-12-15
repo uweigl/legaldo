@@ -61,8 +61,15 @@
     nudgeStart: { any: T(['¿Empezamos ya? Mientras antes lo cuente, antes lo lee su abogado.', 'No lo deje para después. Dé el primer paso ahora, yo le acompaño.'], ['Shall we start now? The sooner you tell us, the sooner your lawyer reads it.', 'Do not put it off. Take the first step now; I am with you.']) },
     nudgeContinue: { any: T(['¡Siga, no se detenga! Va muy bien.', 'No lo deje a medias. Un poco más y queda enviado.'], ['Keep going, do not stop! You are doing great.', 'Do not leave it half done. A little more and it is sent.']) },
     nudgeAlmost: { any: T(['¡Ya casi! Solo falta enviar. ¡Hágalo ahora!', '¡Un clic más y su abogado lo recibe!'], ['Almost there! All that is left is to send. Do it now!', 'One more click and your lawyer has it!']) },
+    remember_upload: { any: T(['La última vez me dejó sus documentos. Siguen aquí, bien guardados.'], ['Last time you left me your documents. They are still here, safely kept.']) },
+    remember_done: { any: T(['Me acuerdo de la última vez: dio un paso importante. Hoy seguimos desde ahí.'], ['I remember last time: you took an important step. Today we go on from there.']) },
+    remember_milestone: { any: T(['Me acuerdo: su caso avanzó la última vez. Veamos cómo va hoy.'], ['I remember: your case moved forward last time. Let us see how it is going today.']) },
+    remember_joy: { any: T(['¡Me acordé de su buena noticia! Me alegró el día.'], ['I remembered your good news! It made my day.']) },
+    remember_dream: { any: T(['Me quedé pensando en su proyecto. ¿Seguimos con él?'], ['I kept thinking about your project. Shall we go on with it?']) },
     morning: { any: T(['¡Buenos días! Cuando usted diga, empezamos.'], ['Good morning! Ready when you are.']) }
   };
+  // In the moments that matter he speaks to the person by name
+  var NAMED = { grief: 1, harm: 1, fear: 1, shame: 1, done: 1, milestone: 1, remember_upload: 1, remember_done: 1, remember_milestone: 1 };
   // Never the same line twice in a row, across pages too
   var used = ss.get('ld-leo-said') || {};
   var lineFor = function (key, familiar, name, data) {
@@ -72,6 +79,7 @@
     var line = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
     used[key] = line; ss.set('ld-leo-said', used);
     if (data && data.n != null) line = line.replace('{n}', data.n);
+    if (name && NAMED[key]) line = name + ', ' + line.charAt(0).toLowerCase() + line.slice(1);
     if (key === 'back' && name) line = T('¡Qué gusto verle de nuevo, ' + name + '!', 'Good to see you again, ' + name + '!');
     return line;
   };
@@ -86,7 +94,10 @@
   var bodies = stages.map(function (stage) {
     var leo = stage.querySelector('.leo-live'); if (!leo) return null;
     var guide = stage.closest('[data-lia-guide]'), text = guide && guide.querySelector('[data-lia-text]');
-    var overlay = (stage.dataset.mood || '') + (night && !stage.dataset.mood ? ' night' : '');
+    // The pose a page asks for is something he does with his own face and body, not a different picture
+    var POSE = { lee: 'focused', docs: 'focused', idea: 'bright content', lupa: 'thinking', firma: 'steady', fiesta: 'cheer', ok: 'proud', pago: 'proud', ups: 'sorry', espera: 'thinking', vuela: 'excited', duerme: 'night' };
+    var base = function () { return (stage.dataset.mood || '') + (night && !stage.dataset.mood ? ' night' : '') + ' ' + (POSE[stage.dataset.pose] || ''); };
+    var overlay = base(), lastExpr = '';
     var shown = null, lead = null, lastBreath = 0, feeling = null, lastWag = '';
     var pulse = function (cls, ms) { leo.classList.remove(cls); void leo.getBoundingClientRect(); leo.classList.add(cls); setTimeout(function () { leo.classList.remove(cls); }, ms); };
     // Small things that fly off him: sparks, feathers, dust, notes
@@ -106,13 +117,16 @@
     };
     var FX = { cheer: ['spark', 8, 60], proud: ['spark', 5, 54], excited: ['spark', 4, 50], love: ['heart', 5, 44], grateful: ['heart', 3, 36], content: ['note', 2, 40] };
     var show = function (expr) {
-      var want = (overlay + ' ' + (expr || '')).split(' ').filter(Boolean), key = want.join(' ');
+      lastExpr = expr || '';
+      // a strong feeling takes over from the pose; a mild one adds to it
+      var want = ((mind.look(now()).reacting ? base().replace(POSE[stage.dataset.pose] || '', '') : overlay) + ' ' + (expr || '')).split(' ').filter(Boolean), key = want.join(' ');
       if (key === shown) return;
       // A change of feeling passes through his whole body: a blink, a small squash, then the new face
       if (shown !== null && !calm) { pulse('blink', 140); pulse('is-shift', 380); (expr || '').split(' ').forEach(function (x) { if (FX[x]) emit.apply(null, FX[x]); }); }
       shown = key;
       EXPR.forEach(function (m) { leo.classList.toggle('mood-' + m, want.indexOf(m) >= 0); });
     };
+    new MutationObserver(function () { overlay = base(); show(lastExpr); }).observe(stage, { attributes: true, attributeFilter: ['data-pose'] });
     // While he is saying something heartfelt, the page's routine hints wait their turn.
     var holding = null, original = null;
     if (text) new MutationObserver(function () {
@@ -150,6 +164,7 @@
       if (expr) { stage.classList.add('is-feeling'); clearTimeout(feeling); feeling = setTimeout(function () { stage.classList.remove('is-feeling'); }, r.ms + (r.lead ? r.lead[1] : 0)); }
       if (r.lead) { show(r.lead[0]); lead = setTimeout(function () { lead = null; show(expr); if (r.sound) snd(r.sound); }, r.lead[1]); }
       else { if (expr) show(expr); if (r.sound) snd(r.sound); }
+      if (r.line === 'remember' && r.data) r.line = 'remember_' + r.data.k;
       if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name, r.data), r.ms); }, r.lead ? r.lead[1] : 0);
       setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
     };
@@ -161,6 +176,9 @@
   // Something happened: the mind decides, every drawing of him shows it, only the first one speaks.
   var fire = function (key, data) {
     var r = mind.event(key, now(), data);
+    // What mattered today is what he will remember next time (the kind of moment only, never what was written)
+    var MOMENT = { 'form:upload': 'upload', 'page:success': 'done', 'case:milestone': 'milestone', 'feel:joy': 'joy', 'feel:dream': 'dream' };
+    if (r && MOMENT[key]) { var mm = ls.get(); mm.moment = { k: MOMENT[key], d: new Date().toISOString().slice(0, 10) }; ls.set(mm); }
     if (r) bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, r, { line: null, sound: null }) : r); });
     else bodies.forEach(function (b) { b.render(); });
     return r;
@@ -178,7 +196,10 @@
     ss.set('ld-leo-hi', 1);
     setTimeout(function () {
       var r = (hasDraft && location.pathname !== '/empezar' && fire('visit:unfinished'))
-        || (dayGap >= 5 && fire('visit:missed', { n: dayGap })) || (streak >= 2 && fire('visit:streak', { n: streak }));
+        || (dayGap >= 5 && fire('visit:missed', { n: dayGap }))
+        || (mem.moment && mem.moment.d !== today && LINES['remember_' + mem.moment.k] && fire('visit:remember', { k: mem.moment.k }))
+        || (streak >= 2 && fire('visit:streak', { n: streak }));
+      if (r && r.key === 'visit:remember') { var m3 = ls.get(); delete m3.moment; ls.set(m3); }   // said once, not every day
       if (!r) fire('visit:return');
     }, 1400);
   }

@@ -26,6 +26,11 @@
         <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands') %></a><% } %>
         <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas">📅 <%= tr('Consulta', 'Consultation') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
       </p>
+      <%# Leo is here every time the client comes in, and says what is true about their cases today %>
+      <%- include('../partials/guide', { small: true, pose: mine.length ? 'guia' : ours.length ? 'hola' : 'ok', say:
+        mine.length ? (mine.length === 1 ? tr('Hoy le toca una cosa. Yo le acompaño; empiece cuando quiera.', 'There is one thing for you to do today. I am with you; start when you like.') : tr('Hoy le tocan ' + mine.length + ' cosas. Empiece por la primera; yo le acompaño.', 'There are ' + mine.length + ' things for you to do today. Start with the first; I am with you.'))
+        : ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.')
+        : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.') }) %>
       <% } %>
     </div>
     <p class="actions<%= myCases.length ? '' : ' pd-hide' %>">
