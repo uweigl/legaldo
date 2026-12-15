@@ -15,7 +15,7 @@
     <h2>How long we keep it</h2>
     <p>For as long as your matter is open and afterwards for the periods required by law and professional rules.</p>
     <h2>Your rights</h2>
-    <p>You may request access, correction or deletion of your data, where the law allows, by writing to <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.</p>
+    <p>You may request access, correction or deletion of your data, where the law allows, <% if (has.email) { %>by writing to <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>by writing to the firm from the <a href="/contacto">contact page</a>.<% } %></p>
   <% } else { %>
     <p><%= firm.name %> (“la firma”) trata sus datos personales conforme a la Ley núm. 172-13 sobre Protección de Datos de Carácter Personal de la República Dominicana y al deber de secreto profesional que obliga a sus abogados.</p>
     <h2>Qué datos recogemos</h2>
@@ -29,7 +29,7 @@
     <h2>Por cuánto tiempo</h2>
     <p>Mientras su asunto esté abierto y, después, por los plazos que exigen la ley y las normas profesionales.</p>
     <h2>Sus derechos</h2>
-    <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.</p>
+    <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, <% if (has.email) { %>escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>escribiendo a la firma desde la <a href="/contacto">página de contacto</a>.<% } %></p>
   <% } %>
 <% } else { %>
   <h1><%= tr('Términos de servicio', 'Terms of service') %></h1>
@@ -61,5 +61,6 @@
     <p>Estos términos se rigen por las leyes de la República Dominicana.</p>
   <% } %>
 <% } %>
+  <p class="legal-more"><% if (doc === 'privacy') { %><a href="/terminos"><%= tr('Leer los términos de servicio', 'Read the terms of service') %></a> · <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a><% } else { %><a href="/privacidad"><%= tr('Leer la política de privacidad', 'Read the privacy policy') %></a><% } %></p>
 </article>
 <%- include('partials/bottom') %>

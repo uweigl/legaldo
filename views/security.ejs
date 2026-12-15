@@ -21,5 +21,12 @@
   <p><%= tr('Las herramientas gratuitas no guardan lo que usted escribe.', 'The free tools do not store what you enter.') %> <a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a></p>
   <h2><%= tr('Cuídese del fraude', 'Beware of fraud') %></h2>
   <p><%= tr('La firma nunca le pedirá su contraseña. Los datos bancarios para pagar solo aparecen dentro de su portal; desconfíe de cuentas distintas enviadas por correo o mensaje y confírmelas con nosotros.', 'The firm will never ask for your password. Bank details for payment appear only inside your portal; distrust different accounts sent by email or message and confirm them with us.') %></p>
+  <h2><%= tr('Lo que usted puede hacer', 'What you can do') %></h2>
+  <ul>
+    <li><%= tr('Use una contraseña que no use en otro sitio.', 'Use a password you do not use anywhere else.') %></li>
+    <li><%= tr('En un dispositivo compartido, cierre la sesión al terminar.', 'On a shared device, sign out when you finish.') %></li>
+    <li><%= tr('Revise de vez en cuando los ingresos a su cuenta', 'Check the sign-ins to your account from time to time') %><% if (user) { %>: <a href="/cuenta#actividad"><%= tr('ver la actividad de mi cuenta', 'see my account activity') %></a><% } else { %> <%= tr('en «Mi cuenta».', 'under “My account”.') %><% } %></li>
+  </ul>
+  <p><%= tr('¿Recibió algo sospechoso a nombre de la firma?', 'Did you receive something suspicious in the firm’s name?') %> <a href="/contacto"><%= tr('Avísenos por la página de contacto', 'Tell us through the contact page') %></a>.</p>
 </section>
 <%- include('partials/bottom') %>

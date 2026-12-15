@@ -1,111 +1,186 @@
 <%- include('../partials/top') %>
-<section class="wrap section">
-  <div class="head-row">
+<%
+  const hr = (new Date().getUTCHours() + firm.utcOffsetHours + 24) % 24;
+  const hi = hr < 12 ? tr('Buenos días', 'Good morning') : hr < 19 ? tr('Buenas tardes', 'Good afternoon') : tr('Buenas noches', 'Good evening');
+  const DONE = ['closed', 'completed'];
+  // Three groups, most urgent first: what the client must do, what the firm is doing, what is finished.
+  const mine = myCases.filter((c) => nexts[c.id] && !nexts[c.id].wait);
+  const ours = myCases.filter((c) => !DONE.includes(c.status) && !(nexts[c.id] && !nexts[c.id].wait));
+  const finished = myCases.filter((c) => DONE.includes(c.status));
+  const svc = (c) => services.byId[c.service_id];
+  const svcName = (c) => (svc(c) ? L(svc(c).name) : c.ref);
+  const today = fmtDate(new Date().toISOString()), yesterday = fmtDate(new Date(Date.now() - 864e5).toISOString()), tomorrow = fmtDate(new Date(Date.now() + 864e5).toISOString());
+  const dayWord = (iso) => { const d = fmtDate(iso); return d === today ? tr('hoy', 'today') : d === yesterday ? tr('ayer', 'yesterday') : d === tomorrow ? tr('mañana', 'tomorrow') : d; };
+  const stepText = (c) => tr('Paso ' + (stepIndex(c.status) + 1) + ' de ' + STEPS.length, 'Step ' + (stepIndex(c.status) + 1) + ' of ' + STEPS.length);
+  const newsTitle = (e) => e.kind === 'message' ? tr('Nuevo mensaje de su abogado', 'New message from your lawyer') : e.kind === 'status' ? tr('Su caso pasó a: ', 'Your case moved to: ') + eventLabel(e) : eventLabel(e);
+  const sideFirst = consultations.length || news.length;
+%>
+<section class="wrap section pd" data-pd>
+  <div class="head-row pd-head">
     <div>
       <p class="eyebrow"><%= tr('Mi portal', 'My portal') %></p>
-      <% const hr = (new Date().getUTCHours() + firm.utcOffsetHours + 24) % 24; const hi = hr < 12 ? tr('Buenos días', 'Good morning') : hr < 19 ? tr('Buenas tardes', 'Good afternoon') : tr('Buenas noches', 'Good evening'); %>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
+      <% if (myCases.length) { %>
+      <p class="pd-sum">
+        <% if (mine.length) { %><a class="pd-chip pd-chip-you" href="#le-toca"><b><%= mine.length %></b> <%= mine.length === 1 ? tr('le toca a usted', 'is yours to do') : tr('le tocan a usted', 'are yours to do') %></a><% } else { %><span class="pd-chip pd-chip-ok">✅ <%= tr('Nada pendiente de su parte', 'Nothing pending on your side') %></span><% } %>
+        <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands') %></a><% } %>
+        <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas">📅 <%= tr('Consulta', 'Consultation') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
+      </p>
+      <% } %>
     </div>
-    <p class="actions">
+    <p class="actions<%= myCases.length ? '' : ' pd-hide' %>">
       <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case') %></a>
       <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
     </p>
   </div>
 
-  <% const todo = myCases.filter((c) => c.unread_client || (nexts[c.id] && !nexts[c.id].wait)).length; %>
-  <%- include('../partials/guide', { pose: !myCases.length ? 'hola' : todo ? 'guia' : (hr >= 21 || hr < 6) ? 'duerme' : 'espera', say: !myCases.length ? tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') : todo ? tr('Hay algo que le toca a usted. Abra el caso marcado con 👉 y le muestro qué hacer.', 'There is something for you to do. Open the case marked with 👉 and I will show you what to do.') : tr('Todo en orden. Abra cualquier caso para ver en qué va y qué sigue.', 'All in order. Open any case to see where it stands and what comes next.') }) %>
-  <% const todos = myCases.filter((c) => nexts[c.id] && !nexts[c.id].wait); const active = myCases.filter((c) => !['closed', 'completed'].includes(c.status)); %>
-  <% if (myCases.length) { %>
-  <section class="todo <%= todos.length ? '' : 'todo-clear' %>" aria-label="<%= tr('Lo que le toca a usted', 'What is yours to do') %>">
-    <% if (todos.length) { %>
-      <h2>👉 <%= todos.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do') : tr('Hoy le tocan ' + todos.length + ' cosas', 'You have ' + todos.length + ' things to do') %></h2>
-      <p class="hint"><%= tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.') %></p>
-      <ol class="todo-list">
-        <% todos.forEach((c, i) => { const nx = nexts[c.id]; const s = services.byId[c.service_id]; %>
-          <li><a href="<%= nx.href || '/portal/casos/' + c.id %>"><span class="todo-n"><%= i + 1 %></span><span class="todo-t"><strong><%= L(nx.title) %></strong><small><%= s ? L(s.name) : c.ref %></small></span><span class="todo-go"><%= L(nx.cta || { es: 'Abrir', en: 'Open' }) %> →</span></a></li>
+  <div class="pd-grid">
+  <div class="pd-main">
+  <% if (!myCases.length) { %>
+    <section class="panel pd-first" aria-labelledby="pd-first-h">
+      <%- include('../partials/guide', { small: true, pose: 'hola', say: tr('Soy su guía en LegalDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LegalDO. Start your first case and I will tell you what comes next at each step.') }) %>
+      <h2 id="pd-first-h"><%= tr('Empiece su primer caso', 'Start your first case') %></h2>
+      <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
+      <ol class="pd-how">
+        <li><strong><%= tr('Usted nos cuenta', 'You tell us') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras.', 'Choose the service and describe your situation in your own words.') %></span></li>
+        <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring') %></strong> <span><%= tr('El publicado, o el que le envíe el abogado si su caso se cotiza a la medida.', 'The published one, or the one the lawyer sends if your case is priced individually.') %></span></li>
+        <li><strong><%= tr('Lo sigue desde aquí', 'You follow it from here') %></strong> <span><%= tr('Esta página le dirá siempre qué le toca a usted y qué estamos haciendo nosotros.', 'This page will always tell you what is yours to do and what we are doing.') %></span></li>
+      </ol>
+      <p><a class="btn btn-xl btn-block" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
+      <p class="pd-alt"><%= tr('¿No sabe qué servicio necesita?', 'Not sure which service you need?') %> <a href="/portal/consulta"><%= tr('Agende una consulta', 'Book a consultation') %></a> <%= tr('o', 'or') %> <a href="/servicios"><%= tr('vea los servicios y precios', 'see services and prices') %></a>.</p>
+    </section>
+  <% } else if (mine.length) { %>
+    <section class="todo pd-todo" id="le-toca" aria-labelledby="pd-todo-h">
+      <h2 id="pd-todo-h">👉 <%= mine.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do') : tr('Hoy le tocan ' + mine.length + ' cosas', 'You have ' + mine.length + ' things to do') %></h2>
+      <p class="hint"><%= mine.length === 1 ? tr('Al terminar, el resto lo hacemos nosotros.', 'Once done, we take care of the rest.') : tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.') %></p>
+      <ol class="todo-list pd-todo-list">
+        <% mine.forEach((c, i) => { const nx = nexts[c.id]; %>
+          <li class="<%= i === 0 ? 'pd-lead' : '' %>">
+            <a href="<%= nx.href || '/portal/casos/' + c.id %>">
+              <span class="todo-n" aria-hidden="true"><%= i + 1 %></span>
+              <span class="todo-t">
+                <strong><%= L(nx.title) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></strong>
+                <small><%= svcName(c) %> · <span class="pd-ref"><%= c.ref %></span></small>
+                <% if (i === 0 && nx.text) { %><span class="pd-why"><%= L(nx.text) %></span><% } %>
+              </span>
+              <span class="pd-go"><%= L(nx.cta || { es: 'Abrir', en: 'Open' }) %> <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
         <% }) %>
       </ol>
-    <% } else { %>
-      <h2>✅ <%= tr('Usted está al día', 'You are all caught up') %></h2>
-      <p><%= active.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.') %></p>
-    <% } %>
-  </section>
-  <% } %>
-  <% if (news.length) { %>
-  <section class="panel since" aria-label="<%= tr('Desde su última visita', 'Since your last visit') %>">
-    <h2>🔔 <%= tr('Desde su última visita', 'Since your last visit') %> <small><%= fmtDateTime(prevSeen) %></small></h2>
-    <ul class="since-list">
-      <% news.forEach((e) => { %>
-      <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= e.kind === 'message' ? tr('Nuevo mensaje de su abogado', 'New message from your lawyer') : eventLabel(e) %></strong><% if (e.body && e.kind !== 'message') { %> <em>«<%= e.body %>»</em><% } %>
-        <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= e.ref %> · <%= fmtDateTime(e.created_at) %></span></a></li>
-      <% }) %>
-    </ul>
-  </section>
-  <% } %>
-  <h2><%= tr('Mis casos', 'My cases') %></h2>
-  <% if (!myCases.length) { %>
-    <div class="panel empty-state">
-      <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
-      <p><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
-    </div>
+    </section>
   <% } else { %>
-    <ul class="case-list big-rows">
-      <% myCases.forEach((c) => { const s = services.byId[c.service_id]; const nx = nexts[c.id]; %>
-        <li>
-          <a class="case-row" href="/portal/casos/<%= c.id %>">
-            <span class="case-ref"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40"><%= c.ref %></span>
-            <span class="case-name"><%= s ? L(s.name) : c.service_id %>
+    <section class="todo todo-clear pd-todo" aria-labelledby="pd-todo-h">
+      <h2 id="pd-todo-h">✅ <%= tr('Usted está al día', 'You are all caught up') %></h2>
+      <p><%= ours.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.') %></p>
+    </section>
+  <% } %>
+  </div>
+
+  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Consultas y novedades', 'Consultations and news') %>">
+    <section id="consultas" class="pd-block">
+      <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
+      <% if (!consultations.length) { %>
+        <p class="empty pd-quiet"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %> <a href="/portal/consulta"><%= tr('Agendar una con el abogado', 'Book one with the lawyer') %></a></p>
+      <% } else { %>
+        <ul class="pd-consults">
+          <% consultations.forEach((k) => { const d = dayWord(k.starts_at); const near = d !== fmtDate(k.starts_at); %>
+            <li class="panel pd-consult pd-consult-<%= k.status %>">
+              <p class="consult-when"><% if (near) { %><span class="pd-day"><%= d %></span> <% } %><time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(k.starts_at) %></time></p>
+              <p class="pd-meta"><%= modeLabel(k.mode) %> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %></p>
+              <% if (k.topic) { %><p class="pd-topic">«<%= k.topic.length > 90 ? k.topic.slice(0, 90) + '…' : k.topic %>»</p><% } %>
+              <% if (k.status === 'confirmed') { %>
+                <p class="pd-state"><span class="badge badge-confirmed">✓ <%= consultStatus(k.status) %></span>
+                  <% if (!k.meeting_link) { %><%= k.mode === 'video' ? tr('El enlace de la reunión aparecerá aquí.', 'The meeting link will appear here.') : tr('El abogado le llamará a esa hora.', 'The lawyer will call you at that time.') %><% } %></p>
+                <% if (k.meeting_link) { %><p><a class="btn btn-block" href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p><% } %>
+              <% } else { %>
+                <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'The lawyer confirms it and you get an email. There is nothing else for you to do.') %></p>
+              <% } %>
+              <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta consulta? El horario quedará libre para otra persona.', 'Cancel this consultation? The time slot will be freed for someone else.') %>">
+                <%- csrfField %>
+                <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation') %></button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+        <p class="pd-more"><a href="/portal/consulta"><%= tr('Agendar otra consulta', 'Book another consultation') %> →</a></p>
+      <% } %>
+    </section>
+    <% if (news.length) { %>
+    <section class="panel since pd-block pd-since" aria-labelledby="pd-since-h">
+      <h2 id="pd-since-h">🔔 <%= tr('Desde su última visita', 'Since your last visit') %></h2>
+      <p class="hint"><%= tr('Lo que hicimos desde el', 'What we did since') %> <%= fmtDateTime(prevSeen) %></p>
+      <ul class="since-list">
+        <% news.forEach((e) => { %>
+        <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= newsTitle(e) %></strong><% if (e.body && e.kind !== 'message') { %> <em>«<%= e.body.length > 110 ? e.body.slice(0, 110) + '…' : e.body %>»</em><% } %>
+          <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= dayWord(e.created_at) %></span></a></li>
+        <% }) %>
+      </ul>
+    </section>
+    <% } %>
+  </aside>
+
+  <% if (myCases.length) { %>
+  <div class="pd-main pd-cases">
+    <% if (ours.length) { %>
+    <section id="en-nuestras-manos" aria-labelledby="pd-ours-h">
+      <h2 id="pd-ours-h">⚖️ <%= tr('En nuestras manos', 'In our hands') %> <small class="pd-count"><%= ours.length %></small></h2>
+      <p class="hint pd-sub"><%= tr('Aquí no tiene que hacer nada: le avisamos por correo en cuanto haya un avance.', 'Nothing for you to do here: we email you as soon as there is progress.') %></p>
+      <ul class="pd-list">
+        <% ours.forEach((c) => { const nx = nexts[c.id]; const s = svc(c); %>
+          <li><a class="pd-row" href="/portal/casos/<%= c.id %>">
+            <img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40">
+            <span class="pd-row-t">
+              <strong><%= svcName(c) %></strong>
+              <span class="pd-doing">⏳ <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></span>
               <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
-              <% if (nx) { %><span class="row-next <%= nx.wait ? 'row-wait' : '' %>"><%= nx.wait ? '⏳' : '👉' %> <%= nx.wait ? '' : tr('Su siguiente paso: ', 'Your next step: ') %><%= L(nx.title) %></span><% } else if (c.status === 'completed') { %><span class="row-next row-wait">🎉 <%= tr('¡Completado!', 'Completed!') %></span><% } %>
-              <% if (c.unread_client) { %><span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %>
+              <small><span class="pd-ref"><%= c.ref %></span> · <%= stepText(c) %><% if (s && s.time && ['in_progress'].includes(c.status)) { %> · <%= tr('suele tomar', 'usually takes') %> <%= L(s.time).toLowerCase() %><% } %> · <%= tr('actualizado', 'updated') %> <%= dayWord(c.updated_at) %></small>
             </span>
             <span class="badge badge-<%= c.status %>"><%= caseLabel(c) %></span>
-            <span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(c.updated_at) %></span>
-          </a>
-        </li>
-      <% }) %>
-    </ul>
+          </a></li>
+        <% }) %>
+      </ul>
+    </section>
+    <% } %>
+    <% if (finished.length) { %>
+    <details class="pd-done"<%= finished.length <= 2 || !(mine.length + ours.length) ? ' open' : '' %>>
+      <summary><h2>🎉 <%= tr('Terminados', 'Finished') %> <small class="pd-count"><%= finished.length %></small></h2></summary>
+      <ul class="pd-list">
+        <% finished.forEach((c) => { const s = svc(c); %>
+          <li><a class="pd-row pd-row-done" href="/portal/casos/<%= c.id %>">
+            <img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40">
+            <span class="pd-row-t">
+              <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></strong>
+              <small><span class="pd-ref"><%= c.ref %></span> · <%= tr('actualizado', 'updated') %> <%= dayWord(c.updated_at) %> · <%= tr('sus documentos siguen disponibles', 'your documents remain available') %></small>
+            </span>
+            <span class="badge badge-<%= c.status %>"><%= caseLabel(c) %></span>
+          </a></li>
+        <% }) %>
+      </ul>
+    </details>
+    <% } %>
+  </div>
   <% } %>
 
   <% if (myDocs.length || hasTemplates) { %>
-  <h2 id="documentos"><%= tr('Mis documentos', 'My documents') %></h2>
-  <% if (!myDocs.length) { %>
-    <p class="empty"><%= tr('Aún no ha creado documentos.', 'You have not created any documents yet.') %> <a href="/plantillas"><%= tr('Ver plantillas', 'Browse templates') %></a></p>
-  <% } else { %>
-    <ul class="case-list">
-      <% myDocs.forEach((d) => { %>
-        <li><a class="case-row doc-row" href="/documentos/<%= d.id %>"><span class="case-name"><%= d.title %></span><span class="case-date"><%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %></span></a></li>
-      <% }) %>
-    </ul>
-    <p><a href="/plantillas"><%= tr('Crear otro documento', 'Create another document') %> →</a></p>
+  <div class="pd-main pd-docs">
+    <h2 id="documentos"><%= tr('Mis documentos', 'My documents') %></h2>
+    <% if (!myDocs.length) { %>
+      <p class="empty pd-quiet"><%= tr('Aún no ha creado documentos.', 'You have not created any documents yet.') %> <a href="/plantillas"><%= tr('Ver plantillas', 'Browse templates') %></a></p>
+    <% } else { %>
+      <ul class="pd-list">
+        <% myDocs.forEach((d) => { %>
+          <li><a class="pd-row pd-row-doc" href="/documentos/<%= d.id %>"><span class="pd-row-t"><strong>📄 <%= d.title %></strong><small><%= tr('actualizado', 'updated') %> <%= dayWord(d.updated_at) %></small></span></a></li>
+        <% }) %>
+      </ul>
+      <p class="pd-more"><a href="/plantillas"><%= tr('Crear otro documento', 'Create another document') %> →</a></p>
+    <% } %>
+  </div>
   <% } %>
-  <% } %>
-
-  <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
-  <% if (!consultations.length) { %>
-    <p class="empty"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %></p>
-  <% } else { %>
-    <ul class="consult-list">
-      <% consultations.forEach((k) => { %>
-        <li class="panel">
-          <div>
-            <p class="consult-when"><time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(k.starts_at) %></time> <span class="hint">(<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</span></p>
-            <p><%= modeLabel(k.mode) %> · <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
-            <% if (k.status === 'confirmed' && k.meeting_link) { %>
-              <p><a href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p>
-            <% } %>
-          </div>
-          <form method="post" action="/portal/consultas/<%= k.id %>/cancelar">
-            <%- csrfField %>
-            <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation') %></button>
-          </form>
-        </li>
-      <% }) %>
-    </ul>
-  <% } %>
+  </div>
 </section>
 <% if (suggestions.length) { %>
-<section class="wrap section also">
+<section class="wrap section also pd-also">
   <h2>💡 <%= tr('También le puede servir', 'Also useful for you') %></h2>
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.') %></p>
   <div class="pu-grid">

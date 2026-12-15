@@ -59,7 +59,7 @@
 
           <label class="svc-card svc-other pk-other">
             <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %>" data-price="<%= tr('Le orientamos', 'We will guide you') %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado le dirá qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer will tell you which service applies and what it costs before you decide.') %>">
-            <span><strong><span aria-hidden="true">🤔</span> <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %></em></span>
+            <span><strong>🤔 <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %></em></span>
           </label>
 
           <div class="area-tiles pk-tiles" hidden data-pk-tiles>

@@ -81,7 +81,7 @@
       var total = 0, hint = false;
       for (var h = 0; h < it.hints.length; h++) {
         var w = it.hints[h];
-        if (whole.indexOf(w) > -1 || (whole.length >= 4 && w.indexOf(whole) === 0)) { hint = true; break; }
+        if (whole.indexOf(w) > -1 || (whole.length >= 4 && w.indexOf(whole) === 0) || (tokens.length > 1 && tokens.every(function (x) { return x.length > 3 && w.indexOf(x) > -1; }))) { hint = true; break; }
       }
       for (var t = 0; t < tokens.length; t++) {
         var tok = tokens[t], alt = tok.length > 4 && /s$/.test(tok) ? tok.replace(/e?s$/, '') : tok, best = 0;
@@ -145,8 +145,8 @@
 
     var unfold = function () {
       chosen.hidden = true; body.hidden = false; pk.classList.remove('is-chosen');
+      input.value = ''; clear.hidden = true; showAll = false; sendHome();
       var r = checked(), g = r && r.closest('.pk-group');
-      input.value = ''; clear.hidden = true; showAll = false;
       if (g) { setMode('area', g.dataset.area); r.focus(); }
       else { setMode('browse'); input.focus(); }
     };

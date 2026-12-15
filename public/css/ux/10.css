@@ -144,7 +144,6 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   body.ux10-down .lia:not([open]):not(:focus-within) { transform: translateX(62%); opacity: 0.8; }
   body:has(.tabbar) .lia { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
   /* The "new message" pill takes the centre; the bubble keeps the corner above it */
-  .new-pill { max-width: calc(100% - 9rem); }
   body.ux10-pill .lia:not([open]) { bottom: calc(9.2rem + env(safe-area-inset-bottom)); }
 }
 .ux10-note { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; width: max-content; max-width: calc(100% - 2rem); margin: 0; padding: 0.7rem 1.1rem; border-radius: 14px; background: var(--ink); color: #fff; font-size: 0.95rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }

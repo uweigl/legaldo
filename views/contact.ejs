@@ -11,7 +11,7 @@
     <% if (has.phone) { %><li><a class="tpl-card" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener"><strong><span aria-hidden="true">🟢 </span>WhatsApp</strong><span><%= firm.phoneDisplay %> · <%= tr('abre la aplicación de WhatsApp', 'opens the WhatsApp app') %></span></a></li><% } %>
     <% if (has.email) { %><li><a class="tpl-card" href="mailto:<%= firm.email %>"><strong><span aria-hidden="true">✉️ </span><%= tr('Correo', 'Email') %></strong><span><%= firm.email %></span></a></li><% } %>
   </ul>
-  <p class="safe-line"><span aria-hidden="true">🔒 </span><%= tr('Para proteger su confidencialidad, los detalles y documentos de su caso se tratan solo dentro del portal.', 'To protect your confidentiality, the details and documents of your case are handled only inside the portal.') %><% if (has.phone || has.email) { %> <%= tr('No los envíe por WhatsApp ni por correo.', 'Please do not send them by WhatsApp or email.') %><% } %></p>
+  <p class="safe-note"><span aria-hidden="true">🔒 </span><%= tr('Para proteger su confidencialidad, los detalles y documentos de su caso se tratan solo dentro del portal.', 'To protect your confidentiality, the details and documents of your case are handled only inside the portal.') %><% if (has.phone || has.email) { %> <%= tr('No los envíe por WhatsApp ni por correo.', 'Please do not send them by WhatsApp or email.') %><% } %></p>
   <h2><%= tr('Horario', 'Hours') %></h2>
   <dl class="contact-facts">
     <div><dt><%= tr('Oficina digital', 'Digital office') %></dt><dd><%= tr('Abierta las 24 horas, los 7 días de la semana: puede enviar su caso, documentos y mensajes a cualquier hora.', 'Open 24 hours a day, 7 days a week: you can send your case, documents and messages at any time.') %></dd></div>

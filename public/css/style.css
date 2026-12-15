@@ -307,6 +307,8 @@ tr:last-child td { border-bottom: 0; }
   html:not(.js) .nav { position: static; box-shadow: none; border: 0; padding: 0 0 1rem; }
   html:not(.js) .bar { flex-wrap: wrap; }
   html:not(.js) .nav-toggle { display: none; }
+  /* Scripts on but not yet run: keep the menu closed so the page does not jump when they start. */
+  @media (scripting: enabled) { html:not(.js) .nav { display: none; } html:not(.js) .nav-toggle { display: inline-block; } html:not(.js) .bar { flex-wrap: nowrap; } }
   .nav a:not(.btn), .nav .link { padding: 0.8rem 0; border-bottom: 1px solid var(--line); text-align: left; text-decoration: none; display: block; width: 100%; }
   .nav .btn { margin-top: 1rem; }
 }
@@ -802,7 +804,7 @@ a.area-tile { text-decoration: none; }
 
 /* ---- Motion that depends on context ---- */
 main { animation: page-in 0.4s ease-out both; }
-@keyframes page-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes page-in { 0% { transform: translateY(8px); } 100% { transform: none; } }
 .guide-live { position: sticky; top: 4.8rem; z-index: 4; }
 .guide-live .guide-say { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
 .guide-pop .guide-say { animation: say-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }

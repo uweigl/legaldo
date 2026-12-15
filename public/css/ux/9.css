@@ -1,1 +1,66 @@
-/* UX agent 9 */
+/* UX agent 9: accessibility across the product, account and information pages */
+
+/* ---- Visible focus where the main sheet removes it ---- */
+.big-search:focus-within { outline: 3px solid var(--coral); outline-offset: 2px; }
+.find-head input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+.find-row.on { outline: 2px solid var(--teal); outline-offset: -2px; }
+/* A focused element is never hidden under the sticky header or the phone tab bar */
+html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
+
+/* ---- Reflow at 320px (200% zoom on a phone) ---- */
+@media (max-width: 360px) {
+  .case-row, .case-row > *, .big-search, .big-search input, .svc-card, .svc-card span, [data-verify] label, [data-verify] input { min-width: 0; max-width: 100%; }
+  .case-row .badge, .badge { white-space: normal; }
+  input[type='file'] { max-width: 100%; }
+  .safe-note, .hint { overflow-wrap: anywhere; }
+}
+
+/* ---- Reduced motion: nothing glides ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .abroad-chip { animation: none !important; }
+}
+
+/* ---- Forced colours (Windows high contrast): states drawn with background only get a border ---- */
+@media (forced-colors: active) {
+  [aria-pressed='true'], [aria-current='page'], .find-row.on, .slot input:checked + span, .svc-card input:checked + span, .choice-row input:checked + span, .status-grid input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; }
+  .btn, .chip, .badge, .panel, .tpl-card, .flash, .lia summary, .term { border: 1px solid ButtonText; }
+  .office-chip i, .live-dot i { forced-color-adjust: none; }
+  .term-pop, .find { border: 2px solid CanvasText; }
+}
+
+/* ---- Screen-reader-only live region made by 9.js ---- */
+.a11y9-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Account ---- */
+.acct legend h2, .acct legend h2 * { font: inherit; margin: 0; display: inline; }
+.acct fieldset h3 { font-size: 1.05rem; margin: 1.3rem 0 0.5rem; }
+.acct .form { margin-bottom: 1.4rem; scroll-margin-top: 6rem; }
+.acct-who { margin: 0 0 1rem; }
+.acct-mail { overflow-wrap: anywhere; }
+.acct-jump ul { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.acct-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.95rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--teal); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.acct-jump a:hover { border-color: var(--teal); }
+.acct-fixed { margin: 0 0 1.1rem; }
+.acct-fixed dt { font-weight: 600; }
+.acct-fixed dd { margin: 0.2rem 0 0; }
+.acct-fixed .hint { display: block; margin-top: 0.2rem; }
+.acct-note { background: var(--teal-soft, #eef3f9); border-radius: 12px; padding: 0.7rem 1rem; font-size: 0.95rem; }
+.acct-person { display: grid; gap: 0.1rem; min-width: 0; overflow-wrap: anywhere; }
+.acct-person span { color: var(--muted); font-size: 0.95rem; }
+.acct-count { font-weight: 400; color: var(--muted); }
+.acct .contact-list .btn { min-height: 44px; }
+.acct-add { margin-top: 0.4rem; }
+.acct-open { margin-top: 0; }
+.acct-out { margin-top: 0.5rem; }
+.acct abbr { text-decoration: none; }
+
+/* ---- Contact, legal, error ---- */
+.contact-ways { padding: 0; margin: 1.2rem 0; }
+.contact-ways li { display: grid; }
+.contact-facts { margin: 0 0 1.2rem; }
+.contact-facts > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.contact-facts dt { font-weight: 700; }
+.contact-facts dd { margin: 0.15rem 0 0; max-width: 62ch; }
+.legal-more { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.err-code { margin-top: 1.5rem; }

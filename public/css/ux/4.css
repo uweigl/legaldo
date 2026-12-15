@@ -57,17 +57,18 @@
   .ux4-record .kv dt:first-child { margin-top: 0; }
 }
 @media print {
-  @page ux4record { size: auto; margin: 18mm 16mm; }
-  .ux4-record-page { page: ux4record; width: 100%; max-width: none; padding: 0; }
-  .ux4-record-page .ux4-record { border: 1.5pt solid #002d62; outline: 0.5pt solid #002d62; outline-offset: -5pt; border-radius: 0; padding: 14mm 12mm; background: #fff; box-shadow: none; overflow: visible; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .ux4-record .record-seal { opacity: 1 !important; transform: rotate(-9deg) !important; transition: none !important; width: 30mm; right: 10mm; top: 9mm; }
-  .ux4-record-page .ux4-record h1 { padding-right: 34mm; font-size: 20pt; }
-  .ux4-record .eyebrow { padding-right: 34mm; }
-  .ux4-record .kv { grid-template-columns: 38mm 1fr; gap: 3mm 6mm; margin-block: 8mm; }
+  .ux4-record-page { width: 100%; max-width: none; padding: 0; }
+  .ux4-record-page .ux4-record { border: 1.5pt solid #002d62; outline: 0.5pt solid #002d62; outline-offset: -5pt; border-radius: 0; padding: 8mm 9mm; background: #fff; box-shadow: none; overflow: visible; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ux4-record .record-seal { opacity: 1 !important; transform: rotate(-9deg) !important; transition: none !important; width: 26mm; right: 8mm; top: 6mm; }
+  .ux4-record-page .ux4-record h1 { padding-right: 30mm; font-size: 18pt; margin-top: 0; }
+  .ux4-record .eyebrow, .ux4-record h1 + p { padding-right: 30mm; }
+  .ux4-record-page .ux4-record p { margin-block: 0 2.5mm; }
+  main, body { min-height: 0 !important; }
+  .ux4-record .kv { grid-template-columns: 38mm 1fr; gap: 2mm 6mm; margin-block: 5mm; }
   .ux4-record .kv dt { color: #333; }
   .ux4-record .kv dd code { background: none; box-shadow: none; padding: 0; font-size: 9.5pt; }
   .ux4-record .hint { color: #333; font-size: 9.5pt; }
-  .ux4-print-only { display: block; margin-top: 8mm; padding-top: 3mm; border-top: 0.5pt solid #999; }
+  .ux4-print-only { display: block; margin-top: 4mm; padding-top: 2mm; border-top: 0.5pt solid #999; }
   .lia, .tabbar, .private-bar, [data-lia], .flash-toast { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .ux4-book .slot span, .ux4-book .day-tab { transition: none; } }
