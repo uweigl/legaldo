@@ -41,11 +41,10 @@
 
   <% const side = () => { %>
   <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Consultas y novedades', 'Consultations and news') %>">
+    <% if (consultations.length) { %>
     <section id="consultas" class="pd-block">
       <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
-      <% if (!consultations.length) { %>
-        <p class="empty pd-quiet"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %> <a href="/portal/consulta"><%= tr('Agendar una con el abogado', 'Book one with the lawyer') %></a></p>
-      <% } else { %>
+      <% { %>
         <ul class="pd-consults">
           <% consultations.forEach((k) => { const d = dayWord(k.starts_at); const near = d !== fmtDate(k.starts_at); %>
             <li class="panel pd-consult pd-consult-<%= k.status %>">
@@ -69,6 +68,7 @@
         <p class="pd-more"><a href="/portal/consulta"><%= tr('Agendar otra consulta', 'Book another consultation') %> →</a></p>
       <% } %>
     </section>
+    <% } %>
     <% if (news.length) { %>
     <section class="panel since pd-block pd-since" aria-labelledby="pd-since-h">
       <h2 id="pd-since-h">🔔 <%= tr('Desde su última visita', 'Since your last visit') %></h2>
@@ -92,7 +92,7 @@
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita y un abogado le responderá en un día laborable.', 'You have no cases yet. Tell us what you need and a lawyer will reply within one business day.') %></p>
       <ol class="pd-how">
         <li><strong><%= tr('Usted nos cuenta', 'You tell us') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras.', 'Choose the service and describe your situation in your own words.') %></span></li>
-        <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring') %></strong> <span><%= tr('El publicado, o el que le envíe el abogado si su caso se cotiza a la medida.', 'The published one, or the one the lawyer sends if your case is priced individually.') %></span></li>
+        <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring') %></strong> <span><%= tr('Cada servicio tiene su precio publicado: un monto fijo o un porcentaje.', 'Every service has its price published: a fixed amount or a percentage.') %></span></li>
         <li><strong><%= tr('Lo sigue desde aquí', 'You follow it from here') %></strong> <span><%= tr('Esta página le dirá siempre qué le toca a usted y qué estamos haciendo nosotros.', 'This page will always tell you what is yours to do and what we are doing.') %></span></li>
       </ol>
       <p><a class="btn btn-xl btn-block" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>

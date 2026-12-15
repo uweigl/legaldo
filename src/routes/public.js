@@ -213,13 +213,14 @@ r.post('/empezar', (req, res) => {
   }
   const id = cases.createCase(user, form.service, form.description);
   if (services.byId[form.service].price) {
-    res.flash('ok', 'Su caso está creado. Confirme la contratación para ver las instrucciones de pago.', 'Your case is created. Confirm to see the payment instructions.');
+    res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.');
     return res.redirect(`/portal/casos/${id}`);
   }
+  const pct = services.byId[form.service].pct;
   res.flash(
     'ok',
-    'Recibimos su caso. Este servicio se cotiza a la medida: un abogado le enviará el precio aquí mismo en un día laborable.',
-    'We received your case. This service is priced case by case: a lawyer will send you the price right here within one business day.'
+    `Recibimos su caso. Sus honorarios son el ${pct.n}% ${pct.of.es}; en un día laborable su abogada le confirma aquí sobre qué suma se calcula.`,
+    `We received your case. Your fee is ${pct.n}% ${pct.of.en}; within one business day your lawyer confirms here the sum it is calculated on.`
   );
   res.redirect(`/portal/casos/${id}`);
 });

@@ -102,3 +102,12 @@ test('the lawyer is told once when the file is complete, and reminders are not r
   assert.equal(file.announce(c, f), false);                               // only once
   assert.equal(file.remind(c, f), 'nothing');
 });
+
+test('the chosen service decides Leo questions: a trade name never gets asked about a house price', () => {
+  const tn = services.byId['nombre-comercial'];
+  const c = mkCase('Compré una casa y quiero registrar el nombre comercial de mi negocio');
+  const f = file.prepare(c, tn, tn.docs.map((label, i) => ({ i, label, files: [] })));
+  assert.equal(f.info.topic, 'empresa');
+  assert.deepEqual(f.info.facts.map((x) => x.key), ['actividad', 'socios']);
+  assert.ok(!f.info.facts.some((x) => /precio|price/i.test(x.q.es + x.q.en)));
+});

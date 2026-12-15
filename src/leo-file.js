@@ -24,7 +24,8 @@ const LABEL = {
   actividad: b('Actividad del negocio', 'Business activity'), socios: b('Socios', 'Partners'), nacionalidad: b('Nacionalidad', 'Nationality'), estatus: b('Estatus migratorio', 'Immigration status'),
 };
 const TOPIC = { trabajo: b('Trabajo', 'Work'), alquiler: b('Alquiler', 'Rental'), familia: b('Familia', 'Family'), herencia: b('Herencia', 'Inheritance'), deuda: b('Deuda', 'Debt'), accidente: b('Accidente', 'Accident'), inmueble: b('Inmueble', 'Property'), empresa: b('Empresa', 'Company'), migracion: b('Migración', 'Immigration'), violencia: b('Violencia', 'Violence') };
-// When the client's words do not show the kind of matter, the service's area does.
+// The service the client chose decides the kind of matter when its area says it; the client's words only decide
+// for areas that cover many kinds (claims, contracts...). Otherwise a trade name could get questions about a house sale.
 const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migracion', formar: 'empresa', inmobiliario: 'inmueble', patrimonio: 'herencia' };
 const FACTS = { trabajo: ['tiempo', 'salario', 'fecha', 'motivo'], alquiler: ['contrato', 'tiempo', 'monto'], familia: ['hijos', 'acuerdo', 'tiempo'], herencia: ['testamento', 'bienes', 'herederos'], deuda: ['monto', 'documento', 'tiempo'], accidente: ['fecha', 'acta', 'seguro'], inmueble: ['titulo', 'monto', 'donde'], empresa: ['actividad', 'socios'], migracion: ['nacionalidad', 'estatus'] };
 
@@ -54,7 +55,7 @@ function prepare(c, service, checklist) {
   const answers = answersFor(c.id);
   const at = Date.parse(c.created_at) || Date.now();
   const u = Mind.understand(c.description, null, at);
-  const topic = u.topic || AREA_TOPIC[service && service.area] || null;
+  const topic = AREA_TOPIC[service && service.area] || u.topic || null;
   const facts = (FACTS[topic] || []).map((key) => {
     const told = u.topic === topic && u.known.indexOf(key) >= 0;
     const value = answers[key] ? b(answers[key], answers[key]) : told ? fromStory(key, u.values) : null;

@@ -110,7 +110,11 @@ function nextStep(c, checklist) {
   if (c.status === 'closed' || c.status === 'completed') return null;
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
-  if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
+  if (!c.quote_amount) {
+    const pct = (services.byId[c.service_id] || {}).pct;
+    const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `) : b('', '');
+    return wait('🧮', b('Su abogada prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}En un día laborable le confirma aquí sobre qué suma se calcula. Mientras tanto puede subir sus documentos.`, `${fee.en}Within one business day she confirms here the sum it is calculated on. Meanwhile you can upload your documents.`));
+  }
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
   const missing = checklist.filter((x) => !x.files.length).length;
   // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.

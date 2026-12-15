@@ -9,8 +9,8 @@
     <img src="/img/mascota-<%= f.clientLeft === 0 ? 'ok' : 'docs' %>.svg" alt="" width="84" height="84">
     <div>
       <p class="eyebrow"><%= tr('Leo prepara su expediente', 'Leo is preparing your file') %></p>
-      <h2 id="expediente-t"><%= f.clientLeft === 0 ? tr('Ya le llevé todo a su abogada.', 'I have taken everything to your lawyer.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para que su abogada pueda empezar.', 'I need 1 more thing so your lawyer can start.') : tr(`Me faltan ${f.clientLeft} cosas para que su abogada pueda empezar.`, `I need ${f.clientLeft} more things so your lawyer can start.`) %></h2>
-      <progress class="leo-file-bar" value="<%= f.pct %>" max="100" aria-label="<%= tr('Expediente completo al', 'File complete to') %> <%= f.pct %>%"><%= f.pct %>%</progress>
+      <h2 id="expediente-t"><%= st.kind === 'hire' ? tr('Primero, su precio. Lo demás se lo pido después.', 'First, your price. I ask for the rest afterwards.') : f.clientLeft === 0 ? tr('Ya le llevé todo a su abogada.', 'I have taken everything to your lawyer.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para que su abogada pueda empezar.', 'I need 1 more thing so your lawyer can start.') : tr(`Me faltan ${f.clientLeft} cosas para que su abogada pueda empezar.`, `I need ${f.clientLeft} more things so your lawyer can start.`) %></h2>
+      <% if (st.kind !== 'hire') { %><progress class="leo-file-bar" value="<%= f.pct %>" max="100" aria-label="<%= tr('Expediente completo al', 'File complete to') %> <%= f.pct %>%"><%= f.pct %>%</progress><% } %>
     </div>
   </div>
 
@@ -53,6 +53,7 @@
     <% } %>
   </div>
 
+  <% if (st.kind !== 'hire') { %>
   <div class="leo-parts">
     <details>
       <summary><span aria-hidden="true">📝</span> <%= tr('Información', 'Information') %> <b class="<%= f.info.done >= f.info.total ? 'ok' : '' %>"><%= part(f.info.done, f.info.total) %></b></summary>
@@ -74,5 +75,6 @@
       <% if (c.quote_amount) { %><p><a href="#honorarios"><%= tr('Ver honorarios y pago', 'See fees and payment') %> →</a></p><% } %>
     </details>
   </div>
+  <% } %>
 </section>
 <% } %>
