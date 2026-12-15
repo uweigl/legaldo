@@ -55,6 +55,15 @@ const T = {
     es: [(p) => `Novedades en su caso ${p.ref}`, (p) => `Su abogado dejó una actualización en el caso ${p.ref}.`],
     en: [(p) => `News on your case ${p.ref}`, (p) => `Your lawyer left an update on case ${p.ref}.`],
   },
+  // Leo's two messages. Like every other email, they say that something is waiting, never what.
+  leo_reminder: {
+    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LegalDO. Para que su abogada pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
+    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LegalDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your portal and I will tell you what; it takes a few minutes.`],
+  },
+  file_ready: {
+    es: [(p) => `Expediente completo: ${p.ref}`, (p) => `Leo terminó de reunir lo que el cliente debía entregar en el caso ${p.ref}. El expediente está preparado para usted.`],
+    en: [(p) => `File complete: ${p.ref}`, (p) => `Leo has finished gathering what the client had to deliver on case ${p.ref}. The file is prepared for you.`],
+  },
   quote_ready: {
     es: [(p) => `Su cotización para el caso ${p.ref} está lista`, (p) => `Ya puede ver y aceptar la cotización de su caso ${p.ref}.`],
     en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],

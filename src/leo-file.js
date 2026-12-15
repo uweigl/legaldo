@@ -28,6 +28,8 @@ const TOPIC = { trabajo: b('Trabajo', 'Work'), alquiler: b('Alquiler', 'Rental')
 const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migracion', formar: 'empresa', inmobiliario: 'inmueble', patrimonio: 'herencia' };
 const FACTS = { trabajo: ['tiempo', 'salario', 'fecha', 'motivo'], alquiler: ['contrato', 'tiempo', 'monto'], familia: ['hijos', 'acuerdo', 'tiempo'], herencia: ['testamento', 'bienes', 'herederos'], deuda: ['monto', 'documento', 'tiempo'], accidente: ['fecha', 'acta', 'seguro'], inmueble: ['titulo', 'monto', 'donde'], empresa: ['actividad', 'socios'], migracion: ['nacionalidad', 'estatus'] };
 
+// Besides answers to facts, the same table keeps: "doc:<n>" = the client says they do not have that document
+// (with their note), "_gathered" = the lawyer was told the file is complete, "_reminded" = last reminder sent.
 const answersFor = (caseId) => { const out = {}; all('SELECT key, value FROM case_facts WHERE case_id = ?', caseId).forEach((r) => { out[r.key] = r.value; }); return out; };
 
 function saveAnswer(c, key, value) {
@@ -61,22 +63,28 @@ function prepare(c, service, checklist) {
   // A way to reach the client is part of the file too.
   const contact = { key: 'telefono', label: b('Teléfono de contacto', 'Contact phone'), done: Boolean(c.client_phone), value: c.client_phone ? b(c.client_phone, c.client_phone) : null };
   const info = { topic, topicName: topic ? TOPIC[topic] : null, facts, contact, done: facts.filter((f) => f.done).length + (contact.done ? 1 : 0), total: facts.length + 1 };
-  const docs = { items: checklist, done: checklist.filter((x) => x.files.length).length, total: checklist.length };
+  // A document the client says they do not have is settled for Leo (he stops asking) and flagged for the lawyer.
+  const items = checklist.map((x) => Object.assign({}, x, { skipped: !x.files.length && answers['doc:' + x.i] ? answers['doc:' + x.i] : null }));
+  const docs = { items, done: items.filter((x) => x.files.length).length, settled: items.filter((x) => x.files.length || x.skipped).length, total: items.length, skipped: items.filter((x) => x.skipped) };
   const payState = c.payment_status === 'paid' ? 'paid' : c.payment_status === 'reported' ? 'reported' : c.quote_accepted_at ? 'due' : c.quote_amount ? 'hire' : 'price';
   const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported' };
   // What Leo still has to bring, in the order he asks for it
   const missing = [];
   facts.filter((f) => !f.done).forEach((f) => missing.push({ kind: 'info', label: f.label }));
   if (!contact.done) missing.push({ kind: 'info', label: contact.label });
-  checklist.filter((x) => !x.files.length).forEach((x) => missing.push({ kind: 'doc', label: x.label }));
+  items.filter((x) => !x.files.length && !x.skipped).forEach((x) => missing.push({ kind: 'doc', label: x.label, i: x.i }));
   if (payState === 'hire') missing.push({ kind: 'pay', label: b('Que el cliente contrate', 'Client to hire') });
   if (payState === 'due') missing.push({ kind: 'pay', label: b('Pago', 'Payment') });
   if (payState === 'reported') missing.push({ kind: 'check', label: b('Verificar el comprobante de pago (le toca a usted)', 'Verify the payment receipt (yours to do)') });
   if (payState === 'price') missing.push({ kind: 'check', label: b('Fijar el precio del caso (le toca a usted)', 'Set the price for the case (yours to do)') });
-  const total = info.total + docs.total + 1, got = info.done + docs.done + (pay.done ? 1 : pay.inHand ? 0.5 : 0);
+  const total = info.total + docs.total + 1, got = info.done + docs.settled + (pay.done ? 1 : pay.inHand ? 0.5 : 0);
+  // The one thing to do now. Hiring and paying come first once there is a price (nothing starts without them),
+  // then Leo's questions, then the documents.
+  const ask = facts.find((x) => !x.done), nextDoc = items.find((x) => !x.files.length && !x.skipped);
+  const step = payState === 'hire' ? { kind: 'hire' } : payState === 'due' ? { kind: 'pay' } : ask ? { kind: 'ask', fact: ask } : nextDoc ? { kind: 'doc', item: nextDoc } : !contact.done ? { kind: 'phone' } : { kind: 'wait', why: payState };
   const clientLeft = missing.filter((m) => m.kind !== 'check').length;
   return {
-    info, docs, pay, missing, clientLeft,
+    info, docs, pay, missing, clientLeft, step, reminded: answers._reminded || null,
     pct: Math.round((got / total) * 100),
     ready: missing.length === 0,                     // everything in and the payment verified
     gathered: clientLeft === 0,                      // the client has brought everything; the rest is the lawyer's
@@ -86,4 +94,33 @@ function prepare(c, service, checklist) {
   };
 }
 
-module.exports = { prepare, saveAnswer, QUESTIONS, LABEL };
+const put = (c, key, value) => run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(case_id, key) DO UPDATE SET value = excluded.value, created_at = excluded.created_at`, c.id, key, value, now());
+
+// "No lo tengo": Leo stops asking for that document and tells the lawyer what the client said about it.
+function skipDocument(c, service, slot, note) {
+  const i = Number(slot);
+  if (!service || !Number.isInteger(i) || !service.docs[i]) return false;
+  put(c, 'doc:' + i, String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) || '-');
+  return true;
+}
+
+// Tell the lawyer, once, that the client has delivered everything.
+function announce(c, f) {
+  if (!f.gathered || answersFor(c.id)._gathered) return false;
+  put(c, '_gathered', now());
+  const { notify } = require('./notify');
+  notify(require('./cases').adminEmail(), 'file_ready', { ref: c.ref, caseId: c.id });
+  return true;
+}
+
+// The lawyer asks Leo to nudge the client. At most once every 20 hours per case.
+function remind(c, f) {
+  if (!f.clientLeft) return 'nothing';
+  const last = Date.parse(answersFor(c.id)._reminded || '') || 0;
+  if (Date.now() - last < 20 * 3600e3) return 'recent';
+  put(c, '_reminded', new Date().toISOString());
+  require('./notify').notify(c.client_email, 'leo_reminder', { ref: c.ref, caseId: c.id });
+  return 'sent';
+}
+
+module.exports = { prepare, saveAnswer, skipDocument, announce, remind, QUESTIONS, LABEL };

@@ -60,3 +60,44 @@ test('the file is ready only when everything is in and the payment is verified',
   f = file.prepare(c, svc, list(all));
   assert.equal(f.ready, true); assert.equal(f.pct, 100);
 });
+
+test('leo asks for one thing at a time: hiring and payment first, then his questions, then documents', () => {
+  const c = mkCase('Me despidieron de la empresa', { client_phone: '8095550100', client_email: 'c@test.local', ref: 'T-1' });
+  assert.equal(file.prepare(c, svc, list()).step.kind, 'ask');            // no price yet: he uses the time to ask
+  c.quote_amount = 1000;
+  assert.equal(file.prepare(c, svc, list()).step.kind, 'hire');
+  c.quote_accepted_at = 'x';
+  assert.equal(file.prepare(c, svc, list()).step.kind, 'pay');
+  c.payment_status = 'reported';
+  assert.equal(file.prepare(c, svc, list()).step.kind, 'ask');
+  ['tiempo', 'salario', 'fecha', 'motivo'].forEach((k) => file.saveAnswer(c, k, 'no sé'));
+  const f = file.prepare(c, svc, list());
+  assert.equal(f.step.kind, 'doc'); assert.equal(f.step.item.i, 0);
+});
+
+test('"no lo tengo" settles a document for leo and flags it for the lawyer', () => {
+  const c = mkCase('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales', { client_phone: '8095550100', client_email: 'c@test.local', ref: 'T-2', quote_amount: 1, quote_accepted_at: 'x', payment_status: 'paid' });
+  const rest = svc.docs.map((x, i) => i).slice(1);
+  assert.equal(file.prepare(c, svc, list(rest)).clientLeft, 1);
+  assert.equal(file.skipDocument(c, svc, 99, 'x'), false);
+  assert.equal(file.skipDocument(c, svc, 0, 'La perdí en una mudanza'), true);
+  const f = file.prepare(c, svc, list(rest));
+  assert.equal(f.clientLeft, 0); assert.equal(f.gathered, true);
+  assert.equal(f.docs.skipped[0].skipped, 'La perdí en una mudanza');
+  assert.equal(f.step.kind, 'wait');
+});
+
+test('the lawyer is told once when the file is complete, and reminders are not repeated within a day', () => {
+  process.env.NODE_ENV = 'test';
+  const c = mkCase('Me despidieron de la empresa', { client_phone: '8095550100', client_email: 'c@test.local', ref: 'T-3' });
+  let f = file.prepare(c, svc, list());
+  assert.equal(file.announce(c, f), false);                               // not complete: nothing sent
+  assert.equal(file.remind(c, f), 'sent');
+  assert.equal(file.remind(c, file.prepare(c, svc, list())), 'recent');
+  ['tiempo', 'salario', 'fecha', 'motivo'].forEach((k) => file.saveAnswer(c, k, 'x'));
+  Object.assign(c, { quote_amount: 1, quote_accepted_at: 'x', payment_status: 'reported' });
+  f = file.prepare(c, svc, list(svc.docs.map((x, i) => i)));
+  assert.equal(file.announce(c, f), true);
+  assert.equal(file.announce(c, f), false);                               // only once
+  assert.equal(file.remind(c, f), 'nothing');
+});

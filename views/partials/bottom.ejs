@@ -1,6 +1,6 @@
 </main>
 <%- include('paisaje') %>
-<footer class="site-footer">
+<footer class="site-footer<%= locals.user ? " is-in" : "" %>">
   <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
   <div class="wrap footer-grid foot-top">

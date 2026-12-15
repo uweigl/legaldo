@@ -3100,3 +3100,50 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 }
 /* A section that hides its overflow must not be scrollable inside */
 .cta.cta-fun, .hero { overflow: clip; }
+
+/* Leo's list, one thing at a time: the action for now in the open, the rest folded */
+.leo-now { margin-top: 1.1rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: #fff; border: 2px solid var(--teal); }
+.leo-now-wait { border-color: var(--line); background: #fbf9f5; }
+.leo-now-tag { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
+.leo-now h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+.leo-now > p:last-child, .leo-now .leo-ask { margin-bottom: 0; }
+.leo-now .leo-ask label { font-family: var(--serif); font-size: 1.15rem; }
+.leo-skip { margin-top: 0.8rem; }
+.leo-skip summary { cursor: pointer; color: var(--muted); text-decoration: underline; width: max-content; max-width: 100%; }
+.leo-skip form { margin-top: 0.6rem; }
+.leo-parts { margin-top: 0.9rem; display: grid; gap: 0.4rem; }
+.leo-parts details { border: 1px solid var(--line); border-radius: 0.8rem; background: #fff; padding: 0 0.9rem; }
+.leo-parts summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0; font-weight: 600; min-height: 44px; }
+.leo-parts summary::-webkit-details-marker { display: none; }
+.leo-parts summary::after { content: "▾"; color: var(--muted); }
+.leo-parts details[open] summary::after { content: "▴"; }
+.leo-parts summary b { margin-left: auto; color: var(--muted); }
+.leo-parts summary b.ok { color: var(--ok); }
+.leo-parts details > :last-child { margin-bottom: 0.8rem; }
+.fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 0 1rem; margin-bottom: 1rem; }
+.fold > summary { cursor: pointer; padding: 0.8rem 0; font-weight: 600; min-height: 44px; }
+.fold > :last-child { margin-bottom: 1rem; }
+.fold .stamps-box { box-shadow: none; border: 0; padding: 0; margin: 0 0 1rem; background: transparent; }
+.leo-remind { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; margin-top: 0.7rem; }
+.leo-flag { color: var(--coral-dark); font-weight: 600; }
+
+/* ---- Less to take in on a phone ---- */
+@media (max-width: 640px) {
+  /* Home: the thirteen areas become one short list of names; each opens its own page with services and prices */
+  #areas .grid-4 { gap: 0.5rem; }
+  #areas .card { position: relative; display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem; min-height: 60px; }
+  #areas .card > p, #areas .card > ul { display: none; }
+  #areas .card .area-icon { width: 2.4rem; height: 2.4rem; margin: 0; flex: none; }
+  #areas .card h3 { margin: 0; font-size: 1.05rem; flex: 1; }
+  #areas .card h3 a { text-decoration: none; }
+  #areas .card h3 a::before { content: ""; position: absolute; inset: 0; }
+  #areas .card h3::after { content: "→"; float: right; color: var(--muted); }
+  /* Footer: the list of areas repeats the menu; keep only the way to all of them */
+  .foot-areas li:not(.foot-all) { display: none; }
+  /* Signed in, the footer is not where people navigate: keep it short */
+  .site-footer.is-in .footer-quote, .site-footer.is-in .foot-areas, .site-footer.is-in .peek { display: none; }
+}
+@media (max-width: 640px) {
+  #areas .card { flex-direction: row; text-align: left; justify-content: flex-start; }
+  #areas .card h3 { text-align: left; }
+}

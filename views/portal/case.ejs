@@ -24,22 +24,6 @@
     <% }) %>
   </ol>
   <% } %>
-  <% const stamps = [
-       ['📨', tr('Caso enviado', 'Case sent'), true],
-       ['🤝', tr('Contratado', 'Hired'), !!c.quote_accepted_at],
-       ['💳', tr('Pago confirmado', 'Payment confirmed'), c.payment_status === 'paid'],
-       ['📁', tr('Documentos completos', 'Documents complete'), checklist.length > 0 && checklist.every((x) => x.files.length)],
-       ['🏆', tr('Caso completado', 'Case completed'), c.status === 'completed'],
-     ]; const earned = stamps.filter((x) => x[2]).length; %>
-  <section class="stamps-box" data-stamps="<%= c.id %>" data-earned="<%= earned %>" data-new="<%= tr('¡Nuevo sello ganado!', 'New stamp earned!') %>" aria-label="<%= tr('Sus logros en este caso', 'Your milestones on this case') %>">
-    <p class="stamps-title">⭐ <strong><%= earned %> <%= tr('de', 'of') %> <%= stamps.length %></strong> <%= tr('sellos ganados', 'stamps earned') %><% const leftN = stamps.length - earned; %><span class="stamps-left"><%= leftN === 0 ? tr('¡Completo!', 'Complete!') : leftN === 1 ? tr('Solo falta 1', 'Just 1 to go') : tr('Faltan ' + leftN, leftN + ' to go') %></span></p>
-    <div class="goal-bar" role="img" aria-label="<%= Math.round(earned / stamps.length * 100) %>%"><i class="goal-<%= earned %>"></i></div>
-    <ol class="stamps">
-      <% stamps.forEach(([icon, label, on]) => { %>
-        <li class="<%= on ? 'stamp-on' : '' %>"><b aria-hidden="true"><%= on ? icon : '🔒' %></b><span><%= label %></span><span class="sr-only"> — <%= on ? tr('ganado', 'earned') : tr('pendiente', 'pending') %></span></li>
-      <% }) %>
-    </ol>
-  </section>
   <% const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx'; const last = c.events[0];
      const dropzone = (action, slot, big) => `<form method="post" action="${action}" enctype="multipart/form-data" class="drop${big ? ' drop-big' : ''}" data-drop data-max="15">
         ${csrfField}${slot === null ? '' : `<input type="hidden" name="slot" value="${slot}">`}
@@ -51,8 +35,8 @@
         <button class="btn" type="submit">${tr('Subir archivo', 'Upload file')}</button></form>`;
      const fileIcon = (n) => /\.pdf$/i.test(n) ? ['PDF', 'pdf'] : /\.(jpe?g|png|webp|heic)$/i.test(n) ? [tr('FOTO', 'PHOTO'), 'img'] : /\.xlsx?$/i.test(n) ? ['XLS', 'xls'] : ['DOC', 'doc']; %>
 
-  <%- include('../partials/leo-file-client') %>
-  <% if (next) { %>
+  <%- include('../partials/leo-file-client', { dropzone }) %>
+  <% if (next && (next.icon === '✍️' || next.icon === '💬')) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step') %>">
     <span class="bird-3d" data-bird-3d><img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120"></span>
     <div class="next-body">
@@ -184,12 +168,12 @@
           <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
           <details class="req-more doc-extra"><summary><%= tr('Subir un documento a este caso', 'Upload a document to this case') %></summary><%- dropzone(base + '/documentos', null, false) %></details>
         <% } else { %>
-        <%- include('../partials/guide', { pose: 'docs', small: true, say: tr('Toque cada recuadro y elija el archivo, o tómele una foto con su teléfono. Yo lo guardo al instante.', 'Tap each box and choose the file, or take a photo with your phone. I save it right away.'), lines: {over: ['hola', tr('¡Suéltelo aquí!', 'Drop it here!')], uploading: ['docs', tr('Subiendo {x}… no cierre la página.', 'Uploading {x}… do not close the page.')], badfile: ['ups', tr('Ese archivo no me sirve. Pruebe con una foto o un PDF de menos de 15 MB.', 'I cannot use that file. Try a photo or a PDF under 15 MB.')]} }) %>
         <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.') %></p>
         <% if (checklist.length) { %>
         <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>
           <span class="mini-bar mini-bar-wide" aria-hidden="true"><% checklist.forEach((x) => { %><i class="<%= x.files.length ? 'on' : '' %>"></i><% }) %></span></div>
         <% if (docsDone === checklist.length) { %><p class="docs-all" role="status">✅ <%= tr('Entregó todo lo que pedimos. Si su abogado necesita algo más, se lo pedirá por mensaje.', 'You have delivered everything we asked for. If your lawyer needs anything else, they will ask by message.') %></p><% } %>
+        <% const firstOpen = (checklist.find((x) => !x.files.length) || {}).i; %>
         <ol class="req-list">
           <% checklist.forEach((x) => { %>
           <li class="req <%= x.files.length ? 'req-done' : '' %>">
@@ -199,8 +183,10 @@
               <% if (x.files.length) { %>
                 <p class="req-files"><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
                 <details class="req-more"><summary><%= tr('Subir otra versión', 'Upload another version') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
-              <% } else { %>
+              <% } else if (x.i === firstOpen) { %>
                 <%- dropzone(base + '/documentos', x.i, false) %>
+              <% } else { %>
+                <details class="req-more"><summary><%= tr('Subir este documento', 'Upload this document') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
               <% } %>
             </div>
           </li>
@@ -218,11 +204,28 @@
     </div>
 
     <aside class="col-side">
+      <details class="fold"><summary>⭐ <%= tr('Sus logros en este caso', 'Your milestones on this case') %></summary>
+  <% const stamps = [
+       ['📨', tr('Caso enviado', 'Case sent'), true],
+       ['🤝', tr('Contratado', 'Hired'), !!c.quote_accepted_at],
+       ['💳', tr('Pago confirmado', 'Payment confirmed'), c.payment_status === 'paid'],
+       ['📁', tr('Documentos completos', 'Documents complete'), checklist.length > 0 && checklist.every((x) => x.files.length)],
+       ['🏆', tr('Caso completado', 'Case completed'), c.status === 'completed'],
+     ]; const earned = stamps.filter((x) => x[2]).length; %>
+  <section class="stamps-box" data-stamps="<%= c.id %>" data-earned="<%= earned %>" data-new="<%= tr('¡Nuevo sello ganado!', 'New stamp earned!') %>" aria-label="<%= tr('Sus logros en este caso', 'Your milestones on this case') %>">
+    <p class="stamps-title">⭐ <strong><%= earned %> <%= tr('de', 'of') %> <%= stamps.length %></strong> <%= tr('sellos ganados', 'stamps earned') %><% const leftN = stamps.length - earned; %><span class="stamps-left"><%= leftN === 0 ? tr('¡Completo!', 'Complete!') : leftN === 1 ? tr('Solo falta 1', 'Just 1 to go') : tr('Faltan ' + leftN, leftN + ' to go') %></span></p>
+    <div class="goal-bar" role="img" aria-label="<%= Math.round(earned / stamps.length * 100) %>%"><i class="goal-<%= earned %>"></i></div>
+    <ol class="stamps">
+      <% stamps.forEach(([icon, label, on]) => { %>
+        <li class="<%= on ? 'stamp-on' : '' %>"><b aria-hidden="true"><%= on ? icon : '🔒' %></b><span><%= label %></span><span class="sr-only"> — <%= on ? tr('ganado', 'earned') : tr('pendiente', 'pending') %></span></li>
+      <% }) %>
+    </ol>
+  </section>
+      </details>
       <%- include('../partials/timeline') %>
-      <section class="panel">
-        <h2><%= tr('Lo que nos contó', 'What you told us') %></h2>
+      <details class="fold"><summary>📝 <%= tr('Lo que nos contó', 'What you told us') %></summary>
         <p class="pre"><%= c.description %></p>
-      </section>
+      </details>
       <p><a class="btn btn-ghost btn-block" href="/portal/consulta">📅 <%= tr('Agendar consulta sobre este caso', 'Book a consultation about this case') %></a></p>
       <% if (has.phone) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a></p><% } %>
     </aside>

@@ -1,46 +1,76 @@
-<%# Leo's list of what he still needs to bring the lawyer: facts, documents, payment. %>
-<% if (c.status !== 'closed' && c.status !== 'completed') { const f = leoFile; const base0 = '/portal/casos/' + c.id;
+<%# Leo's one list of what he still needs to bring the lawyer. One thing to do now; the rest folded away. %>
+<% if (c.status !== 'closed' && c.status !== 'completed') { const f = leoFile; const base0 = '/portal/casos/' + c.id; const st = f.step;
    const payText = { price: tr('Su abogada está fijando el precio. No tiene que hacer nada todavía.', 'Your lawyer is setting the price. Nothing to do yet.'), hire: tr('Revise el precio y contrate.', 'Check the price and hire.'), due: tr('Transfiera y suba el comprobante.', 'Transfer and upload the receipt.'), reported: tr('Recibí su comprobante. Su abogada lo está verificando.', 'I have your receipt. Your lawyer is verifying it.'), paid: tr('Pago confirmado.', 'Payment confirmed.') }[f.pay.state];
-   const open = f.info.facts.filter((x) => !x.done); %>
+   const open = f.info.facts.filter((x) => !x.done), told = f.info.facts.filter((x) => x.done);
+   const part = (n, t) => n >= t ? '✓' : `${n}/${t}`; %>
 <section class="panel leo-file" id="expediente" aria-labelledby="expediente-t">
   <div class="leo-file-head">
-    <img src="/img/mascota-docs.svg" alt="" width="84" height="84">
+    <img src="/img/mascota-<%= f.clientLeft === 0 ? 'ok' : 'docs' %>.svg" alt="" width="84" height="84">
     <div>
       <p class="eyebrow"><%= tr('Leo prepara su expediente', 'Leo is preparing your file') %></p>
-      <h2 id="expediente-t"><%= f.clientLeft === 0 ? tr('Ya le llevé todo a su abogada.', 'I have taken everything to your lawyer.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para dejarle todo listo a su abogada.', 'I need 1 more thing to have everything ready for your lawyer.') : tr(`Me faltan ${f.clientLeft} cosas para dejarle todo listo a su abogada.`, `I need ${f.clientLeft} more things to have everything ready for your lawyer.`) %></h2>
+      <h2 id="expediente-t"><%= f.clientLeft === 0 ? tr('Ya le llevé todo a su abogada.', 'I have taken everything to your lawyer.') : f.clientLeft === 1 ? tr('Me falta 1 cosa para que su abogada pueda empezar.', 'I need 1 more thing so your lawyer can start.') : tr(`Me faltan ${f.clientLeft} cosas para que su abogada pueda empezar.`, `I need ${f.clientLeft} more things so your lawyer can start.`) %></h2>
       <progress class="leo-file-bar" value="<%= f.pct %>" max="100" aria-label="<%= tr('Expediente completo al', 'File complete to') %> <%= f.pct %>%"><%= f.pct %>%</progress>
     </div>
   </div>
-  <ol class="leo-file-steps">
-    <li class="<%= f.info.done === f.info.total ? 'is-done' : '' %>">
-      <h3><span aria-hidden="true">📝</span> <%= tr('Información', 'Information') %> <small><%= f.info.done %>/<%= f.info.total %></small></h3>
-      <% if (!open.length && f.info.contact.done) { %><p class="hint"><%= tr('Tengo lo que su abogada necesita saber para empezar.', 'I have what your lawyer needs to know to start.') %></p><% } %>
-      <% open.slice(0, 2).forEach((x) => { %>
-        <form method="post" action="<%= base0 %>/datos" class="leo-ask">
-          <%- csrfField %><input type="hidden" name="key" value="<%= x.key %>">
-          <label for="dato-<%= x.key %>"><%= L(x.q) %></label>
-          <div class="leo-ask-row"><input id="dato-<%= x.key %>" name="value" maxlength="400" required autocomplete="off"><button class="btn btn-small" type="submit"><%= tr('Guardar', 'Save') %></button></div>
+
+  <div class="leo-now <%= st.kind === 'wait' ? 'leo-now-wait' : '' %>">
+    <p class="leo-now-tag"><%= st.kind === 'wait' ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Ahora, solo esto', 'Right now, just this') %></p>
+    <% if (st.kind === 'ask') { %>
+      <form method="post" action="<%= base0 %>/datos" class="leo-ask">
+        <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>">
+        <label for="dato-now"><%= L(st.fact.q) %></label>
+        <div class="leo-ask-row"><input id="dato-now" name="value" maxlength="400" required autocomplete="off"><button class="btn" type="submit"><%= tr('Guardar', 'Save') %></button></div>
+        <p class="hint"><%= tr('Con sus palabras. Si no lo sabe, escriba «no sé».', 'In your own words. If you do not know, write “I do not know”.') %></p>
+      </form>
+    <% } else if (st.kind === 'hire') { %>
+      <h3><%= tr('Su precio está listo', 'Your price is ready') %>: <%= money(c.quote_amount, c.quote_currency) %></h3>
+      <p><%= tr('Revíselo y contrate con un toque. Después le enseño cómo pagar.', 'Check it and hire with one tap. Then I show you how to pay.') %></p>
+      <p><a class="btn btn-xl" href="#honorarios"><%= tr('Ver precio y contratar', 'See price and hire') %> →</a></p>
+    <% } else if (st.kind === 'pay') { %>
+      <h3><%= tr('Haga su pago', 'Make your payment') %>: <%= money(c.quote_amount, c.quote_currency) %></h3>
+      <p><%= has.bank ? tr('Transfiera a la cuenta de la firma y súbame una foto del comprobante. Yo se lo llevo a su abogada.', 'Transfer to the firm’s account and upload a photo of the receipt. I take it to your lawyer.') : tr('Su abogada le envía los datos de la cuenta por mensaje. Cuando transfiera, súbame una foto del comprobante.', 'Your lawyer sends you the account details by message. Once you transfer, upload a photo of the receipt.') %></p>
+      <p><a class="btn btn-xl" href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay') %> →</a></p>
+    <% } else if (st.kind === 'doc') { %>
+      <h3>📄 <%= L(st.item.label) %></h3>
+      <p class="hint"><%= tr('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.') %><% if (f.docs.total - f.docs.settled > 1) { %> <%= tr(`Después de este ${f.docs.total - f.docs.settled - 1 === 1 ? 'queda 1 más' : 'quedan ' + (f.docs.total - f.docs.settled - 1) + ' más'}.`, `After this one, ${f.docs.total - f.docs.settled - 1} more to go.`) %><% } %></p>
+      <%- dropzone(base0 + '/documentos', st.item.i, true) %>
+      <details class="leo-skip"><summary><%= tr('No tengo este documento', 'I do not have this document') %></summary>
+        <form method="post" action="<%= base0 %>/no-tengo">
+          <%- csrfField %><input type="hidden" name="slot" value="<%= st.item.i %>">
+          <label for="skip-note"><%= tr('Cuénteme por qué, o qué tiene en su lugar', 'Tell me why, or what you have instead') %> <span class="hint">(<%= tr('opcional', 'optional') %>)</span></label>
+          <div class="leo-ask-row"><input id="skip-note" name="note" maxlength="300" autocomplete="off"><button class="btn btn-small btn-secondary" type="submit"><%= tr('Seguir sin él', 'Carry on without it') %></button></div>
+          <p class="hint"><%= tr('Se lo digo a su abogada. Ella le dirá si hace falta conseguirlo.', 'I will tell your lawyer. She will say whether it needs to be obtained.') %></p>
         </form>
-      <% }) %>
-      <% if (open.length > 2) { %><p class="hint"><%= tr(`Después le hago ${open.length - 2 === 1 ? '1 pregunta más' : (open.length - 2) + ' preguntas más'}.`, `Then I have ${open.length - 2} more question${open.length - 2 === 1 ? '' : 's'}.`) %></p><% } %>
-      <% if (!f.info.contact.done) { %><p><a href="/cuenta"><%= tr('Añada un teléfono para que su abogada pueda llamarle →', 'Add a phone number so your lawyer can call you →') %></a></p><% } %>
-      <% const told = f.info.facts.filter((x) => x.done); if (told.length) { %>
-        <ul class="leo-file-got"><% told.forEach((x) => { %><li>✓ <strong><%= L(x.label) %>:</strong> <%= x.value ? L(x.value) : tr('lo contó en su descripción', 'you told it in your description') %></li><% }) %></ul>
-      <% } %>
-    </li>
-    <li class="<%= f.docs.total && f.docs.done === f.docs.total ? 'is-done' : '' %>">
-      <h3><span aria-hidden="true">📁</span> <%= tr('Documentos', 'Documents') %> <small><%= f.docs.done %>/<%= f.docs.total %></small></h3>
-      <% if (!f.docs.total) { %><p class="hint"><%= tr('Este servicio no pide documentos de entrada. Si su abogada necesita alguno, se lo pido yo.', 'This service needs no documents up front. If your lawyer needs one, I will ask you.') %></p>
-      <% } else { %>
-        <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : '○' %> <%= L(x.label) %></li><% }) %></ul>
-        <% if (f.docs.done < f.docs.total) { %><p><a class="btn btn-small btn-secondary" href="#documentos"><%= tr('Subir documentos', 'Upload documents') %></a></p><% } %>
-      <% } %>
-    </li>
-    <li class="<%= f.pay.done ? 'is-done' : '' %>">
-      <h3><span aria-hidden="true">💳</span> <%= tr('Pago', 'Payment') %> <small><%= f.pay.done ? '1/1' : '0/1' %></small></h3>
+      </details>
+    <% } else if (st.kind === 'phone') { %>
+      <h3><%= tr('Un teléfono para que su abogada pueda llamarle', 'A phone number so your lawyer can call you') %></h3>
+      <p><a class="btn" href="/cuenta"><%= tr('Añadir mi teléfono', 'Add my phone') %> →</a></p>
+    <% } else { %>
+      <h3><%= f.pay.state === 'price' ? tr('Su abogada está fijando el precio', 'Your lawyer is setting the price') : f.pay.state === 'reported' ? tr('Su abogada está verificando el pago', 'Your lawyer is verifying the payment') : tr('Su abogada tiene todo para trabajar', 'Your lawyer has everything to work') %></h3>
+      <p><%= tr('No tiene que hacer nada ahora. Le aviso aquí y por correo en cuanto haya novedad.', 'There is nothing for you to do now. I will tell you here and by email as soon as there is news.') %></p>
+    <% } %>
+  </div>
+
+  <div class="leo-parts">
+    <details>
+      <summary><span aria-hidden="true">📝</span> <%= tr('Información', 'Information') %> <b class="<%= f.info.done >= f.info.total ? 'ok' : '' %>"><%= part(f.info.done, f.info.total) %></b></summary>
+      <ul class="leo-file-got">
+        <% told.forEach((x) => { %><li>✓ <strong><%= L(x.label) %>:</strong> <%= x.value ? L(x.value) : tr('lo contó en su descripción', 'you told it in your description') %></li><% }) %>
+        <% open.forEach((x) => { %><li class="is-missing">○ <%= L(x.label) %></li><% }) %>
+        <li class="<%= f.info.contact.done ? '' : 'is-missing' %>"><%= f.info.contact.done ? '✓' : '○' %> <%= L(f.info.contact.label) %><% if (!f.info.contact.done) { %> · <a href="/cuenta"><%= tr('añadir', 'add') %></a><% } %></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span aria-hidden="true">📁</span> <%= tr('Documentos', 'Documents') %> <b class="<%= f.docs.settled >= f.docs.total ? 'ok' : '' %>"><%= f.docs.total ? part(f.docs.settled, f.docs.total) : '✓' %></b></summary>
+      <% if (!f.docs.total) { %><p class="hint"><%= tr('Este servicio no pide documentos de entrada. Si su abogada necesita alguno, se lo pido yo.', 'This service needs no documents up front. If your lawyer needs one, I will ask you.') %></p><% } %>
+      <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : x.skipped ? '–' : '○' %> <%= L(x.label) %><% if (x.skipped) { %> <small>(<%= tr('usted dijo que no lo tiene', 'you said you do not have it') %>)</small><% } %></li><% }) %></ul>
+      <p><a href="#documentos"><%= tr('Ver y subir documentos', 'See and upload documents') %> →</a></p>
+    </details>
+    <details>
+      <summary><span aria-hidden="true">💳</span> <%= tr('Pago', 'Payment') %> <b class="<%= f.pay.done ? 'ok' : '' %>"><%= f.pay.done ? '✓' : f.pay.state === 'reported' ? '⏳' : '0/1' %></b></summary>
       <p class="hint"><%= payText %></p>
-      <% if (f.pay.state === 'hire' || f.pay.state === 'due') { %><p><a class="btn btn-small btn-secondary" href="#honorarios"><%= f.pay.state === 'hire' ? tr('Ver precio y contratar', 'See price and hire') : tr('Ver cómo pagar', 'See how to pay') %></a></p><% } %>
-    </li>
-  </ol>
+      <% if (c.quote_amount) { %><p><a href="#honorarios"><%= tr('Ver honorarios y pago', 'See fees and payment') %> →</a></p><% } %>
+    </details>
+  </div>
 </section>
 <% } %>

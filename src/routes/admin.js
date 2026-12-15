@@ -109,6 +109,18 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
   res.redirect(back(req, '#estado'));
 });
 
+// The lawyer asks Leo to remind the client of what is still missing. The email names no details.
+r.post('/casos/:id/recordar', anyCase, (req, res) => {
+  const c = req.case, service = services.byId[c.service_id], leo = require('../leo-file');
+  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const out = leo.remind(c, leo.prepare(c, service, checklist));
+  if (out === 'sent') res.flash('ok', 'Leo le escribió al cliente para recordarle lo que falta.', 'Leo wrote to the client to remind them of what is missing.');
+  else if (out === 'recent') res.flash('error', 'Leo ya le recordó hace menos de un día. Mejor no insistir todavía.', 'Leo reminded them less than a day ago. Better not to insist yet.');
+  else res.flash('error', 'Al cliente no le falta nada por entregar.', 'The client has nothing left to deliver.');
+  res.redirect(`/admin/casos/${c.id}#expediente`);
+});
+
 // Ask the client for a document or a piece of information in one step: the case moves to "waiting on client"
 // and the request is what the client's next-step card quotes.
 r.post('/casos/:id/pedir', anyCase, (req, res) => {

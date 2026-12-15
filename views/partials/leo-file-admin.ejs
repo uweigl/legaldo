@@ -22,13 +22,19 @@
     <div>
       <h3>📁 <%= tr('Documentos', 'Documents') %> <small><%= f.docs.done %>/<%= f.docs.total %></small></h3>
       <% if (!f.docs.total) { %><p class="hint"><%= tr('El servicio no pide documentos de entrada.', 'The service asks for no documents up front.') %></p><% } %>
-      <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : '○' %> <%= L(x.label) %><% if (x.files.length > 1) { %> <small>(<%= x.files.length %>)</small><% } %></li><% }) %></ul>
+      <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : x.skipped ? '⚠️' : '○' %> <%= L(x.label) %><% if (x.files.length > 1) { %> <small>(<%= x.files.length %>)</small><% } %><% if (x.skipped) { %> <strong class="leo-flag"><%= tr('El cliente dice que no lo tiene', 'The client says they do not have it') %><%= x.skipped !== '-' ? ': «' + x.skipped + '»' : '' %></strong><% } %></li><% }) %></ul>
       <h3>💳 <%= tr('Pago', 'Payment') %></h3>
       <p class="<%= f.pay.done ? '' : 'is-missing' %>"><%= f.pay.done ? '✓' : '○' %> <%= payName %></p>
     </div>
   </div>
   <% if (f.missing.length) { %>
     <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
-    <% if (f.clientLeft) { %><p class="hint"><%= tr('Leo se lo sigue pidiendo al cliente en su portal. Usted no tiene que perseguirlo.', 'Leo keeps asking the client for it in their portal. You do not have to chase it.') %></p><% } %>
+    <% if (f.clientLeft) { %>
+      <form method="post" action="/admin/casos/<%= c.id %>/recordar" class="leo-remind">
+        <%- csrfField %>
+        <button class="btn btn-small btn-secondary" type="submit">🦉 <%= tr('Que Leo se lo recuerde', 'Have Leo remind them') %></button>
+        <span class="hint"><%= f.reminded ? tr('Último recordatorio: ', 'Last reminder: ') + fmtDateTime(f.reminded) + '. ' : '' %><%= tr('Leo se lo sigue pidiendo en su portal; el correo no menciona detalles del caso.', 'Leo keeps asking in their portal; the email mentions no case details.') %></span>
+      </form>
+    <% } %>
   <% } %>
 </section>

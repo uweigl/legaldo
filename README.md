@@ -245,3 +245,10 @@ Leo's work on a case is to gather everything the lawyer needs and hand over a pr
 - **Lawyer** (`/admin/casos/:id`, section "Expediente preparado por Leo"): a one-line summary, each fact with its value (taken from the client's own words or from their answer to Leo), documents received and missing, the payment state, a link to the severance estimate when the figures allow it, and a single "Falta:" line. The file is marked ready only when everything is in and the payment is verified.
 
 Leo collects and orders; he does not assess the case. Facts come from rules, not a language model, and nothing leaves the server.
+
+### One thing at a time
+
+- The client's case page opens with Leo's list and a single **"Ahora, solo esto"** card: the price to accept, the payment to make, one question, or one document with its upload box right there. Hiring and payment come first once there is a price; then his questions; then the documents. The three parts (information, documents, payment) are folded underneath, and the milestones and the original description are folded in the side column.
+- **"No tengo este documento"**: the client can say so, with a note. Leo stops asking for it and the lawyer sees the note in the file (`POST /portal/casos/:id/no-tengo`).
+- **The lawyer hears once** when the client has delivered everything (email `file_ready`), and can press **"Que Leo se lo recuerde"** to send the client a reminder (`POST /admin/casos/:id/recordar`, at most once every 20 hours). Like every email, these name no case details.
+- On phones the home page lists the thirteen areas as one short list of names, and the footer is shorter.
