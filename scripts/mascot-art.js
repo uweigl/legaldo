@@ -120,10 +120,14 @@ fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia
   const star = (x, y, k, c) => `<path class="spark ${c}" transform="translate(${x} ${y}) scale(${k})" d="M0-8l2.2 5.8l5.8 2.2l-5.8 2.2l-2.2 5.8l-2.2-5.8l-5.8-2.2l5.8-2.2z" fill="#f5b301"/>`;
   const sparkles = `<g class="sparkles">${star(30, 58, 1.2, 's1')}${star(170, 40, 1.5, 's2')}${star(176, 108, 1, 's3')}${star(22, 112, 0.9, 's2')}</g>`;
   const chest = `<g class="chest-heart"><path transform="translate(100 138) scale(2)" d="${heartD}" fill="${CO}"/><path transform="translate(96.5 131) scale(.5)" d="M0 0q3-3 6-1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+  // More of his face: a wink, a question mark when he is puzzled, thought bubbles when he is working something out.
+  const wink = `<g class="wink"><circle cx="118" cy="76" r="13.5" fill="#98773f"/><path d="M110 77q8 6 16 0" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/></g>`;
+  const qm = `<text class="qm" x="150" y="46" font-size="34" font-family="Georgia,serif" font-weight="700" fill="${T}">?</text>`;
+  const think = `<g class="think" fill="${T}"><circle class="d1" cx="150" cy="38" r="4.5"/><circle class="d2" cx="165" cy="27" r="6"/><circle class="d3" cx="183" cy="15" r="8"/></g>`;
   let h = head(eyesOpen() + happy, false).replace(cheeks, cheeks.replace(/<circle /g, '<circle class="cheek" ') + brows);
-  h = h.slice(0, h.lastIndexOf('</g>')) + soft + hearts + tear + sweat + cap + '</g>';
+  h = h.slice(0, h.lastIndexOf('</g>')) + soft + hearts + wink + tear + sweat + cap + '</g>';
   let live = shadow + '<g class="bird">' + body + chest + h
-    + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz + sparkles;
+    + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz + sparkles + qm + think;
   live = (defs + live).replace(/ style="[^"]*"/g, '').replace(/id="([gf][A-Z])"/g, 'id="L$1"').replace(/url\(#([gf][A-Z])\)/g, 'url(#L$1)').replace(/\n/g, '');
   fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'leo-live.ejs'),
     `<svg class="leo-live" viewBox="0 0 200 200" width="120" height="120" aria-hidden="true" focusable="false">${live}</svg>\n`);

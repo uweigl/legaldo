@@ -1,0 +1,265 @@
+/* Leo's body: connects what happens on the page to his mind (leo-mind.js) and shows what he feels.
+ *
+ * He is warm, never pushy: nothing here hurries anyone, makes them feel guilty for leaving,
+ * or rewards coming back. He rejoices, steadies, and stays beside the person.
+ * Add ?leo=debug to any page with Leo on it to see his state and try every expression.
+ */
+(function () {
+  'use strict';
+  var Mind = window.LeoMind;
+  var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
+  if (!Mind || !stages.length) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var en = document.documentElement.lang === 'en';
+  var office = /^\/admin/.test(location.pathname);   // the lawyer's side: he keeps quiet company
+  var now = function () { return Date.now(); };
+  var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
+  var ls = { get: function () { try { return JSON.parse(localStorage.getItem('ld-leo') || '{}') || {}; } catch (e) { return {}; } }, set: function (v) { try { localStorage.setItem('ld-leo', JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+  var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+
+  var EXPR = ['night', 'focused', 'love', 'proud', 'joy', 'excited', 'tender', 'steady', 'shy', 'relieved', 'sorry',
+    'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer'];
+  var T = function (es, eng) { return en ? eng : es; };
+  // What he says. `close` lines are for someone he already knows well.
+  var LINES = {
+    grief: { any: T(['Lamento mucho su pérdida. Tómese el tiempo que necesite; aquí estoy.', 'Eso pesa mucho. Vamos un paso a la vez, juntos.'], ['I am so sorry for your loss. Take all the time you need; I am right here.', 'That is a lot to carry. We will go one step at a time, together.']) },
+    harm: { any: T(['Siento mucho que le haya pasado eso. Gracias por confiarnos algo así.', 'Hizo bien en escribir. Lo que nos cuente queda entre usted y su abogado.'], ['I am sorry that happened to you. Thank you for trusting us with it.', 'You did the right thing by writing. What you tell us stays between you and your lawyer.']) },
+    fear: { any: T(['Respire. No está solo en esto; un abogado leerá cada palabra que escriba.', 'Me quedo a su lado. Cuénteme qué pasó, con sus propias palabras.'], ['Breathe. You are not alone in this; a lawyer will read every word you write.', 'I am staying right beside you. Tell me what happened, in your own words.']) },
+    anger: { any: T(['Tiene razón en molestarse. Cuénteme todo; para esto estamos.', 'Eso no está bien. Vamos a ponerlo por escrito, con calma y con fuerza.'], ['You have every reason to be upset. Tell me everything; this is what we are here for.', 'That is not right. Let us put it in writing, calmly and firmly.']) },
+    shame: { any: T(['Aquí nadie le juzga. A todos nos pasa; lo importante es que ya está aquí.', 'No tiene de qué apenarse. Los abogados hemos visto de todo.'], ['Nobody here judges you. It happens to everyone; what matters is that you are here.', 'There is nothing to be embarrassed about. Lawyers have seen it all.']) },
+    confusion: { any: T(['No tiene que saberlo; para eso estamos. Cuénteme qué pasó y nosotros lo ordenamos.', 'No hace falta usar palabras legales. Dígalo como se lo diría a un amigo.'], ['You do not need to know; that is our job. Tell me what happened and we will sort it out.', 'No legal words needed. Say it the way you would tell a friend.']) },
+    joy: { any: T(['¡Qué buena noticia! Felicidades. Vamos a hacerlo bien.', '¡Cuánto me alegra! Hagámoslo bien desde el principio.'], ['What wonderful news! Congratulations. Let us do this properly.', 'That makes me so happy! Let us get it right from the start.']) },
+    dream: { any: T(['¡Su propio negocio! Me encanta estar en el comienzo.', 'Un proyecto nuevo. ¡Me emociona por usted!'], ['Your own business! I love being there at the beginning.', 'A new project. I am excited for you!']) },
+    gratitude: { any: T(['Con mucho gusto. Para eso estoy.', 'Gracias a usted por confiar.'], ['My pleasure. That is what I am here for.', 'Thank you for trusting us.']) },
+    hope: { any: T(['Yo también lo espero. Vamos a hacer todo lo que esté de nuestra parte.'], ['I hope so too. We will do everything on our side.']) },
+    family: { any: T(['Los temas de familia merecen cuidado. Seré claro y delicado.'], ['Family matters deserve care. I will be gentle and clear.']) },
+    long: { any: T(['Leo cada palabra. Siga, no hay prisa.', 'Gracias por explicarlo tan bien.'], ['I am reading every word. Go on, there is no hurry.', 'Thank you for explaining it so well.']) },
+    stuck: { any: T(['No hay respuesta incorrecta. Empiece por lo que pasó, aunque sea una sola frase.', 'Tómese su tiempo. Puede empezar por "Necesito ayuda con…".'], ['There is no wrong answer. Start with what happened, even one sentence.', 'Take your time. You can start with "I need help with…".']) },
+    erasing: { any: T(['No tiene que quedar perfecto. Su abogado le preguntará lo que falte.'], ['It does not have to be perfect. Your lawyer will ask for anything missing.']) },
+    done: { any: T(['¡Listo! Estoy orgulloso de usted.', 'Ya quedó. ¡Muy bien hecho!'], ['Done! I am proud of you.', 'That went through. Well done!']), close: T(['¡Listo! Sabía que lo lograría.', 'Otro paso dado, juntos.'], ['Done! I knew you would.', 'Another step taken, together.']) },
+    oops: { any: T(['Tranquilo, estas cosas pasan. Lo arreglamos juntos.'], ['It is all right, these things happen. We fix it together.']) },
+    worry: { any: T(['Falta algo. Mire el campo marcado en rojo.'], ['Something is missing. Look at the field marked in red.']) },
+    upload: { any: T(['Recibido. Lo guardo con cuidado.', '¡Gracias! Eso nos ayuda mucho.'], ['Got it. I will keep it safe.', 'Thank you! That helps a lot.']) },
+    message: { any: T(['¡Le respondieron! Mire abajo.', 'Llegó un mensaje para usted.'], ['You have a reply! Look below.', 'A message just came in for you.']) },
+    milestone: { any: T(['¡Un paso más! Esto avanza.', '¡Mire eso! Su caso sigue adelante.'], ['One more step! This is moving.', 'Look at that! Your case is moving forward.']) },
+    searchEmpty: { any: T(['Mmm… no lo encuentro con esas palabras. Pruebe con otras, o cuéntemelo y lo vemos.'], ['Hmm… I cannot find it with those words. Try others, or tell me about it and we will see.']) },
+    pet: { any: T(['Uh-uh… ¡gracias!', 'Justo ahí.', 'Qué amable. Ahora dígame, ¿en qué le ayudo?'], ['Hoo-hoo… thank you!', 'That is the spot.', 'You are kind. Now, how can I help?']), close: T(['Qué bien me trata usted.', 'Ya somos amigos, ¿verdad?'], ['You are so kind to me.', 'We are friends by now, are we not?']) },
+    wake: { any: T(['¡Solo descansaba los ojos!', '¡Despierto! Nuestra oficina nunca cierra.'], ['I was only resting my eyes!', 'Awake! Our office never closes.']) },
+    dizzy: { any: T(['Uy… todo me da vueltas.', '¡Una más y salgo volando!'], ['Whoa… everything is spinning.', 'One more and I take off!']) },
+    pass: { any: T(['No miro. Su contraseña es solo suya.'], ['I am not looking. Your password is yours alone.']) },
+    drag: { any: T(['¡Eh, que yo vuelo solo!', 'Bájeme con cuidado, por favor.'], ['Hey, I can fly on my own!', 'Put me down gently, please.']) },
+    shy: { any: T(['Ay… me está mirando.', '¡Me va a hacer sonrojar!'], ['Oh… you are looking at me.', 'You are making me blush!']) },
+    back: { any: T(['¡Qué gusto verle de nuevo!', 'Bienvenido otra vez. Le guardé todo en orden.'], ['Good to see you again!', 'Welcome back. I kept everything in order.']) },
+    night: { any: T(['Es tarde, y aquí estoy. Nuestra oficina no cierra.'], ['It is late, and here I am. Our office does not close.']) },
+    morning: { any: T(['¡Buenos días! Cuando usted diga, empezamos.'], ['Good morning! Ready when you are.']) }
+  };
+  // Never the same line twice in a row, across pages too
+  var used = ss.get('ld-leo-said') || {};
+  var lineFor = function (key, familiar, name) {
+    var set = LINES[key]; if (!set) return null;
+    var pool = (familiar && set.close) ? set.close.concat(set.any) : set.any;
+    var fresh = pool.filter(function (l) { return l !== used[key]; });
+    var line = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+    used[key] = line; ss.set('ld-leo-said', used);
+    if (key === 'back' && name) line = T('¡Qué gusto verle de nuevo, ' + name + '!', 'Good to see you again, ' + name + '!');
+    return line;
+  };
+
+  // ---- One mind for the page (there is one Leo, even if he is drawn twice) ----
+  var mem = ls.get(), hour = new Date().getHours(), night = hour >= 22 || hour < 5;
+  var mind = Mind.createMind({ now: now(), bond: Math.max(mem.bond || 0, Math.min(0.3, (mem.pets || 0) * 0.03)), baseV: office ? 0.2 : 0.25, baseA: office ? 0.3 : night ? 0.3 : 0.45, maxLines: office ? 4 : 10 });
+  mind.restore(ss.get('ld-leo-state'), now());
+  var save = function () { var s = mind.snapshot(now()); ss.set('ld-leo-state', s); var m = ls.get(); m.bond = Math.max(m.bond || 0, s.bond); ls.set(m); };
+  addEventListener('pagehide', save);
+
+  var bodies = stages.map(function (stage) {
+    var leo = stage.querySelector('.leo-live'); if (!leo) return null;
+    var guide = stage.closest('[data-lia-guide]'), text = guide && guide.querySelector('[data-lia-text]');
+    var overlay = (stage.dataset.mood || '') + (night && !stage.dataset.mood ? ' night' : '');
+    var shown = null, lead = null, lastBreath = 0, feeling = null;
+    var show = function (expr) {
+      var want = (overlay + ' ' + (expr || '')).split(' ').filter(Boolean), key = want.join(' ');
+      if (key === shown) return; shown = key;
+      EXPR.forEach(function (m) { leo.classList.toggle('mood-' + m, want.indexOf(m) >= 0); });
+    };
+    // While he is saying something heartfelt, the page's routine hints wait their turn.
+    var holding = null, original = null;
+    if (text) new MutationObserver(function () {
+      if (holding && text.textContent !== holding) { original = text.textContent; text.textContent = holding; }
+    }).observe(text, { childList: true, characterData: true, subtree: true });
+    var say = function (line, ms) {
+      if (!text || !line) return;
+      if (original === null) original = text.textContent;
+      holding = line; text.textContent = line;
+      if (guide) { guide.classList.remove('leo-speaks'); void guide.offsetWidth; guide.classList.add('leo-speaks'); }
+      setTimeout(function () { if (holding === line) { holding = null; text.textContent = original; original = null; if (guide) guide.classList.remove('leo-speaks'); } }, Math.max(ms || 0, 3200 + line.length * 45));
+    };
+    // The body follows the mind: expression, breathing, warmth in the cheeks, ears, eyelids
+    var render = function () {
+      var l = mind.look(now());
+      if (!lead) show(l.expr);
+      leo.style.setProperty('--warm', l.warm);
+      leo.style.setProperty('--perk', l.perk + 'deg');
+      leo.style.setProperty('--lid', l.lid);
+      if (Math.abs(l.breath - lastBreath) >= 0.4) { lastBreath = l.breath; leo.style.setProperty('--breath', l.breath + 's'); }
+      return l;
+    };
+    var react = function (r) {
+      if (!r) return;
+      var expr = r.expr;
+      if (r.key === 'touch:pet' && r.familiar) expr = 'love';
+      if (r.key === 'visit:return' && r.familiar) expr = 'love';
+      clearTimeout(lead); lead = null;
+      // A page may be showing one of his still poses; while he feels something, the living owl steps forward.
+      if (expr) { stage.classList.add('is-feeling'); clearTimeout(feeling); feeling = setTimeout(function () { stage.classList.remove('is-feeling'); }, r.ms + (r.lead ? r.lead[1] : 0)); }
+      if (r.lead) { show(r.lead[0]); lead = setTimeout(function () { lead = null; show(expr); if (r.sound) snd(r.sound); }, r.lead[1]); }
+      else { if (expr) show(expr); if (r.sound) snd(r.sound); }
+      if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name), r.ms); }, r.lead ? r.lead[1] : 0);
+      setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
+    };
+    return { stage: stage, leo: leo, react: react, render: render, show: show, say: say };
+  }).filter(Boolean);
+  if (!bodies.length) return;
+  var main = bodies[0];
+
+  // Something happened: the mind decides, every drawing of him shows it, only the first one speaks.
+  var fire = function (key, data) {
+    var r = mind.event(key, now(), data);
+    if (r) bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, r, { line: null, sound: null }) : r); });
+    else bodies.forEach(function (b) { b.render(); });
+    return r;
+  };
+  bodies.forEach(function (b) { b.render(); });
+  setInterval(function () { if (!document.hidden) bodies.forEach(function (b) { b.render(); }); }, 2500);
+
+  // ---- Arriving ----
+  var today = new Date().toISOString().slice(0, 10), flashEl = document.querySelector('.flash');
+  if (mem.last && mem.last !== today && !ss.get('ld-leo-hi') && !flashEl && !office) { ss.set('ld-leo-hi', 1); setTimeout(function () { fire('visit:return'); }, 1400); }
+  else if (night && !ss.get('ld-leo-night') && !flashEl) { ss.set('ld-leo-night', 1); setTimeout(function () { fire('visit:night'); }, 2600); }
+  else if (hour >= 5 && hour < 10 && !ss.get('ld-leo-am') && !flashEl && !office) { ss.set('ld-leo-am', 1); setTimeout(function () { fire('visit:morning'); }, 2600); }
+  if (mem.seen !== today) mem.visits = (mem.visits || 0) + 1;
+  mem.last = mem.seen = today; ls.set(mem);
+  if (flashEl) setTimeout(function () { fire(flashEl.classList.contains('flash-error') ? 'page:error' : 'page:success'); }, 900);
+  if (document.querySelector('.stamp-toast')) setTimeout(function () { fire('case:milestone'); }, 1600);
+
+  // ---- How he is treated (the "alive" layer in app.js moves him; here he feels it) ----
+  bodies.forEach(function (b) {
+    var leo = b.leo, had = {};
+    var WATCH = { 'is-happy': 'touch:pet', 'is-hop': 'touch:tap', 'is-spin': 'touch:spin', 'is-drag': 'touch:carry', 'is-cover': 'self:password' };
+    new MutationObserver(function () {
+      Object.keys(WATCH).forEach(function (c) {
+        var on = leo.classList.contains(c);
+        if (on && !had[c]) { fire(WATCH[c]); if (c === 'is-happy') { var m = ls.get(); m.pets = (m.pets || 0) + 1; ls.set(m); } }
+        had[c] = on;
+      });
+      var asleep = leo.classList.contains('is-asleep');
+      if (had.asleep && !asleep) fire('self:wake');
+      had.asleep = asleep;
+    }).observe(leo, { attributes: true, attributeFilter: ['class'] });
+    var stare;
+    leo.addEventListener('pointerenter', function () { if (calm) return; stare = setTimeout(function () { if (!leo.classList.contains('is-happy') && !leo.classList.contains('is-drag')) fire('touch:stare'); }, 2400); });
+    leo.addEventListener('pointerleave', function () { clearTimeout(stare); });
+    leo.addEventListener('pointerdown', function () { clearTimeout(stare); });
+  });
+
+  // ---- He listens to what the person writes, and to how they write it ----
+  var readTimer, longSaid = false, peak = 0, erased = 0, stuckTimer;
+  var isStory = function (f) { return f && f.matches && f.matches('textarea'); };
+  document.addEventListener('input', function (e) {
+    var f = e.target; if (!isStory(f)) return;
+    clearTimeout(stuckTimer);
+    var len = f.value.length;
+    if (len > peak) peak = len;
+    else if (peak - len > 25) { peak = len; if (++erased >= 3) { erased = 0; fire('write:erasing'); } }
+    clearTimeout(readTimer);
+    readTimer = setTimeout(function () {
+      var r = mind.read(f.value, now());
+      if (r) { if (r.data && r.data.intensity) r.ms = Math.round(r.ms * (0.8 + 0.4 * r.data.intensity)); bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, r, { line: null, sound: null }) : r); }); return; }
+      if (!longSaid && f.value.trim().split(/\s+/).length > 60) { longSaid = true; fire('write:long'); }
+      else if (len > 30 && !mind.look(now()).reacting) bodies.forEach(function (b) { b.show('focused'); });
+    }, 350);
+  });
+  document.addEventListener('focusin', function (e) {
+    var f = e.target; if (!isStory(f) || f.value.length > 15) return;
+    clearTimeout(stuckTimer);
+    stuckTimer = setTimeout(function () { if (document.activeElement === f && f.value.length <= 15) fire('write:stuck'); }, 25000);
+  });
+  document.addEventListener('focusout', function (e) { if (isStory(e.target)) { clearTimeout(stuckTimer); bodies.forEach(function (b) { b.render(); }); } });
+
+  // ---- Forms ----
+  document.addEventListener('change', function (e) {
+    var f = e.target; if (!f.matches) return;
+    if (f.matches('input[type=file]')) { if (f.files && f.files.length) fire('form:upload'); }
+    else if (f.matches('input[type=checkbox][name=consent]')) { if (f.checked) fire('form:consent'); }
+    else if (f.matches('input[type=radio], select')) fire('form:choice');
+  });
+  document.addEventListener('invalid', function () { fire('form:invalid'); }, true);
+  document.addEventListener('submit', function () { fire('form:submit'); save(); }, true);
+
+  // ---- The conversation and the search box ----
+  var thread = document.querySelector('[data-thread]');
+  if (thread) new MutationObserver(function (list) {
+    list.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.classList.contains('msg') && !n.classList.contains('msg-mine')) fire('thread:message'); }); });
+  }).observe(thread, { childList: true });
+  var emptyTimer;
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+      var n = list[i].addedNodes[j];
+      if (n.nodeType !== 1) continue;
+      if (n.classList.contains('find-none') || (n.querySelector && n.querySelector('.find-none'))) { clearTimeout(emptyTimer); emptyTimer = setTimeout(function () { if (document.querySelector('.find-none')) fire('search:empty'); }, 1200); }
+      if (n.classList.contains('stamp-toast')) fire('case:milestone');
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
+  // ---- Little things he does on his own when nothing is going on ----
+  if (!calm) {
+    var IDLE = office ? ['glance', 'earflick'] : ['glance', 'preen', 'stretch', 'glasses', 'wink', 'earflick', 'shake', 'peekbtn', 'tilt'];
+    var recent = [], lastPointer = now();
+    document.addEventListener('pointermove', function () { lastPointer = now(); }, { passive: true });
+    document.addEventListener('keydown', function () { lastPointer = now(); }, true);
+    var idle = function () {
+      var l = mind.look(now()), wait = (office ? 16000 : 8000) + Math.random() * 7000 + (1 - l.a) * 6000;
+      setTimeout(idle, wait);
+      if (document.hidden || l.reacting || now() - lastPointer < 2500) return;
+      bodies.forEach(function (b) {
+        var c = b.leo.classList, r = b.leo.getBoundingClientRect();
+        if (c.contains('is-asleep') || c.contains('is-sleepy') || c.contains('is-drag') || c.contains('is-cover') || c.contains('is-happy') || !b.stage.classList.contains('is-live')) return;
+        if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
+        var pool = IDLE.filter(function (k) { return recent.indexOf(k) < 0 && (k !== 'wink' || l.v > 0.2) && (k !== 'stretch' || l.a < 0.6); });
+        var k = pool[Math.floor(Math.random() * pool.length)]; if (!k) return;
+        recent.push(k); if (recent.length > 3) recent.shift();
+        if (k === 'peekbtn') {
+          // A glance at the main button, as if to say "whenever you are ready"
+          var btn = [].filter.call(document.querySelectorAll('main .btn:not(.btn-ghost), main button[type=submit]'), function (x) { var q = x.getBoundingClientRect(); return q.width && q.top > 0 && q.bottom < innerHeight; })[0];
+          if (!btn) return;
+          var q = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.38, dx = q.left + q.width / 2 - cx, dy = q.top + q.height / 2 - cy, d = Math.hypot(dx, dy) || 1;
+          b.leo.style.setProperty('--px', (dx / d * 3.4).toFixed(2) + 'px'); b.leo.style.setProperty('--py', (dy / d * 2.6).toFixed(2) + 'px');
+          b.leo.style.setProperty('--hr', (Math.max(-1, Math.min(1, dx / 260)) * 6).toFixed(2) + 'deg');
+          setTimeout(function () { if (now() - lastPointer > 1500) { b.leo.style.setProperty('--px', '0px'); b.leo.style.setProperty('--py', '0px'); b.leo.style.setProperty('--hr', '0deg'); } }, 1800);
+          return;
+        }
+        var cls = 'do-' + k; c.remove(cls); void b.leo.getBoundingClientRect(); c.add(cls);
+        setTimeout(function () { c.remove(cls); }, 2600);
+      });
+    };
+    setTimeout(idle, 6000);
+  }
+
+  // ---- For other scripts, and for trying him out ----
+  window.Leo = {
+    event: fire,
+    feel: function (expr, key, ms) { bodies.forEach(function (b, i) { b.react({ key: 'manual', expr: expr, ms: ms || 5000, line: i ? null : key, familiar: mind.look(now()).bond >= 0.4 }); }); },
+    read: function (t) { return Mind.analyze(t); },
+    state: function () { return mind.look(now()); }
+  };
+
+  if (/[?&]leo=debug\b/.test(location.search)) {
+    var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+    var panel = el('aside', 'leo-debug'), out = el('pre', '', ''), row = el('div', 'leo-debug-row'), row2 = el('div', 'leo-debug-row');
+    panel.append(el('strong', '', 'Leo'), out, row, row2);
+    EXPR.forEach(function (x) { var b = el('button', '', x); b.type = 'button'; b.addEventListener('click', function () { bodies.forEach(function (bd) { bd.show(x); }); }); row.append(b); });
+    Object.keys(Mind.REACTIONS).forEach(function (k) { var b = el('button', '', k); b.type = 'button'; b.addEventListener('click', function () { fire(k); }); row2.append(b); });
+    document.body.append(panel);
+    setInterval(function () { var l = mind.look(now()); out.textContent = 'expr ' + (l.expr || '—') + '\nwarmth ' + l.v + '  energy ' + l.a + '\nbond ' + l.bond + '  breath ' + l.breath + 's'; }, 400);
+  }
+})();

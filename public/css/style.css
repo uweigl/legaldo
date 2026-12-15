@@ -2490,6 +2490,8 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-stage .leo-live { display: none; width: 120px; height: 120px; overflow: visible; cursor: grab; filter: drop-shadow(0 10px 8px rgba(37, 36, 36, 0.22)); -webkit-tap-highlight-color: transparent; user-select: none; }
 .leo-stage.is-live .leo-live { display: block; }
 .leo-stage.is-live > .guide-bird { display: none; }
+.leo-stage.is-feeling .leo-live { display: block; }
+.leo-stage.is-feeling > .guide-bird { display: none; }
 .guide-small .leo-live { width: 84px; height: 84px; }
 .hero .leo-live { width: 132px; height: 132px; }
 .guide-live .leo-live { width: 52px; height: 52px; }
@@ -2643,8 +2645,8 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-live.mood-relieved .wr { transform: rotate(-118deg) scale(1.1); }
 /* Sad with the visitor for a moment, never at them */
 .leo-live.mood-sorry .brows { opacity: 1; }
-.leo-live.mood-sorry .brl { transform: rotate(14deg); transform-origin: 80px 56px; }
-.leo-live.mood-sorry .brr { transform: rotate(-14deg); transform-origin: 120px 56px; }
+.leo-live.mood-sorry .brl { transform: rotate(-13deg); transform-origin: 80px 56px; }
+.leo-live.mood-sorry .brr { transform: rotate(13deg); transform-origin: 120px 56px; }
 .leo-live.mood-sorry .head { transform: rotate(6deg) translateY(4px); }
 .leo-live.mood-sorry .tl { transform: rotate(10deg); }
 .leo-live.mood-sorry .tr { transform: rotate(-10deg); }
@@ -2679,3 +2681,119 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @keyframes leo-sweat { 0% { transform: none; opacity: 1; } 100% { transform: translateY(30px); opacity: 0; } }
 @keyframes leo-sigh { 0% { transform: scale(1.07, 1.05); } 60% { transform: scale(0.97, 0.96); } 100% { transform: none; } }
 @keyframes leo-fidget { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+
+
+/* ===== Leo's mood engine: his body follows a continuous state, plus more expressions ===== */
+.leo-live .wink, .leo-live .qm, .leo-live .think { opacity: 0; transition: opacity 0.25s; }
+.leo-live .qm { transform-origin: 158px 36px; }
+/* Continuous signals set from leo.js: warmth in the cheeks, ears, eyelids, breathing pace */
+.leo-live .cheek { opacity: var(--warm, 0.28); }
+.leo-live .tl { transform: rotate(calc(var(--perk, 0deg) * -1)); }
+.leo-live .tr { transform: rotate(var(--perk, 0deg)); }
+.leo-live .soft { opacity: var(--lid, 0); }
+/* Content: soft smile in the eyes, warm cheeks. Bright: the same, standing a little taller */
+.leo-live.mood-content .cheek { opacity: 0.55; }
+.leo-live.mood-content .head { transform: rotate(calc(var(--hr, 0deg) + 3deg)) translateY(var(--hy, 0px)); }
+.leo-live.mood-bright .tl { transform: rotate(-8deg) translateY(-2px); }
+.leo-live.mood-bright .tr { transform: rotate(8deg) translateY(-2px); }
+/* Listening: head tilted toward the person, one ear up, leaning in */
+.leo-live.mood-listening .head { transform: rotate(-9deg) translateY(1px); }
+.leo-live.mood-listening .tl { transform: rotate(-14deg) translateY(-3px); }
+.leo-live.mood-listening .tr { transform: rotate(4deg); }
+.leo-live.mood-listening .bird { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(-3deg); }
+.leo-live.mood-listening .soft { opacity: 0.2; }
+/* Thinking: eyes up, wing at the chin, thought bubbles */
+.leo-live.mood-thinking .pu { transform: translate(2.6px, -3px); }
+.leo-live.mood-thinking .wr { transform: rotate(-112deg) scale(1.05); }
+.leo-live.mood-thinking .head { transform: rotate(5deg); }
+.leo-live.mood-thinking .think { opacity: 1; }
+/* Confused: a question mark, one brow up, head to the side */
+.leo-live.mood-confused .qm { opacity: 1; }
+.leo-live.mood-confused .head { transform: rotate(11deg) translateY(2px); }
+.leo-live.mood-confused .brows { opacity: 1; }
+.leo-live.mood-confused .brl { transform: translateY(-4px) rotate(-8deg); transform-origin: 80px 56px; }
+.leo-live.mood-confused .tl { transform: rotate(-12deg); }
+/* Grateful: a small bow, eyes closed in a smile, wing on the heart */
+.leo-live.mood-grateful .pu { opacity: 0; }
+.leo-live.mood-grateful .happy { opacity: 1; }
+.leo-live.mood-grateful .head { transform: rotate(0deg) translateY(9px); }
+.leo-live.mood-grateful .wl { transform: rotate(-128deg) scale(0.9); }
+.leo-live.mood-grateful .cheek { opacity: 0.6; }
+.leo-live.mood-grateful .chest-heart { opacity: 1; }
+/* Determined: brows down, chest out, wings set. "We will sort this out." */
+.leo-live.mood-determined .brows { opacity: 1; }
+.leo-live.mood-determined .brl { transform: rotate(13deg); transform-origin: 80px 56px; }
+.leo-live.mood-determined .brr { transform: rotate(-13deg); transform-origin: 120px 56px; }
+.leo-live.mood-determined .head { transform: rotate(0deg) translateY(-3px); }
+.leo-live.mood-determined .wl { transform: rotate(18deg); }
+.leo-live.mood-determined .wr { transform: rotate(-18deg); }
+.leo-live.mood-determined .soft { opacity: 0.35; }
+/* Cheer: both wings up, eyes smiling, stars */
+.leo-live.mood-cheer .pu { opacity: 0; }
+.leo-live.mood-cheer .happy { opacity: 1; }
+.leo-live.mood-cheer .sparkles { opacity: 1; }
+.leo-live.mood-cheer .cheek { opacity: 0.6; }
+.leo-live.mood-cheer .wl { transform: rotate(52deg); }
+.leo-live.mood-cheer .wr { transform: rotate(-52deg); }
+.leo-live.mood-cheer .head { transform: rotate(0deg) translateY(-4px); }
+/* When he speaks from the heart, his words arrive gently */
+.guide.leo-speaks .guide-say [data-lia-text] { animation: leo-words 0.5s ease-out; }
+@keyframes leo-words { from { opacity: 0.2; } }
+@media (prefers-reduced-motion: no-preference) {
+  .leo-live .torso { animation-duration: var(--breath, 3.4s); }
+  .leo-live .shadow { animation-duration: var(--breath, 3.4s); }
+  .leo-live.mood-content .tail { animation-duration: 1.8s; }
+  .leo-live.mood-listening .head { animation: leo-listen 2.8s ease-in-out infinite; }
+  .leo-live.mood-thinking .d1, .leo-live.mood-thinking .d2, .leo-live.mood-thinking .d3 { animation: leo-twinkle 1.8s ease-in-out infinite; }
+  .leo-live.mood-thinking .d2 { animation-delay: 0.3s; }
+  .leo-live.mood-thinking .d3 { animation-delay: 0.6s; }
+  .leo-live.mood-confused .qm { animation: leo-qm 1.2s ease-in-out infinite; }
+  .leo-live.mood-grateful .head { animation: leo-bow 1.6s ease-in-out; }
+  .leo-live.mood-grateful .chest-heart { animation: leo-beat 1.4s ease-in-out infinite; }
+  .leo-live.mood-determined .torso { animation: leo-puff 2.6s ease-in-out infinite; }
+  .leo-live.mood-determined .head { animation: leo-nod 0.5s ease-in-out 1 0.3s; }
+  .leo-live.mood-cheer .bird { animation: leo-bounce 0.55s ease-in-out infinite; }
+  .leo-live.mood-cheer .wl { animation: leo-cheer-l 0.4s ease-in-out infinite; }
+  .leo-live.mood-cheer .wr { animation: leo-cheer-r 0.4s ease-in-out infinite; }
+  .leo-live.mood-cheer .s1 { animation: leo-twinkle 0.9s ease-in-out infinite; }
+  .leo-live.mood-cheer .s2 { animation: leo-twinkle 0.9s ease-in-out 0.3s infinite; }
+  .leo-live.mood-cheer .s3 { animation: leo-twinkle 0.9s ease-in-out 0.6s infinite; }
+  /* Things he does by himself now and then */
+  .leo-live.do-glance .pu { animation: leo-glance 2.2s ease-in-out; }
+  .leo-live.do-preen .head { animation: leo-preen 2.2s ease-in-out; }
+  .leo-live.do-preen .wl { animation: leo-preen-wing 2.2s ease-in-out; }
+  .leo-live.do-stretch .wl { animation: leo-stretch-l 2s ease-in-out; }
+  .leo-live.do-stretch .wr { animation: leo-stretch-r 2s ease-in-out; }
+  .leo-live.do-stretch .bird { animation: leo-rise 2s ease-in-out; }
+  .leo-live.do-glasses .wr { animation: leo-glasses 1.6s ease-in-out; }
+  .leo-live.do-glasses .head { animation: leo-nod 0.5s ease-in-out 0.5s; }
+  .leo-live.do-wink .wink { animation: leo-wink 0.9s ease-in-out; }
+  .leo-live.do-wink .head { animation: leo-tilt 0.9s ease-in-out; }
+  .leo-live.do-earflick .tl { animation: leo-flick-l 0.7s ease-in-out; }
+  .leo-live.do-earflick .tr { animation: leo-flick-r 0.7s ease-in-out 0.12s; }
+  .leo-live.do-shake .bird { animation: leo-shake 0.7s ease-in-out; }
+  .leo-live.do-shake .tl, .leo-live.do-shake .tr { animation: leo-ruffle 0.18s ease-in-out 4; }
+  .leo-live.do-tilt .head { animation: leo-tilt 2.2s ease-in-out; }
+}
+@keyframes leo-listen { 0%, 100% { transform: rotate(-9deg) translateY(1px); } 50% { transform: rotate(-11deg) translateY(2px); } }
+@keyframes leo-qm { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg) translateY(-3px); } }
+@keyframes leo-bow { 0% { transform: none; } 35%, 70% { transform: translateY(13px) rotate(2deg); } 100% { transform: translateY(9px); } }
+@keyframes leo-cheer-l { 0%, 100% { transform: rotate(46deg); } 50% { transform: rotate(64deg); } }
+@keyframes leo-cheer-r { 0%, 100% { transform: rotate(-46deg); } 50% { transform: rotate(-64deg); } }
+@keyframes leo-glance { 0%, 100% { transform: translate(var(--px, 0px), var(--py, 0px)); } 20%, 42% { transform: translate(-3.4px, -0.6px); } 58%, 80% { transform: translate(3.4px, -0.6px); } }
+@keyframes leo-preen { 0%, 100% { transform: rotate(var(--hr, 0deg)); } 25%, 75% { transform: rotate(-16deg) translateY(7px); } 40% { transform: rotate(-19deg) translateY(9px); } 55% { transform: rotate(-14deg) translateY(6px); } }
+@keyframes leo-preen-wing { 0%, 100% { transform: none; } 25%, 75% { transform: rotate(-30deg) scale(1.08); } 50% { transform: rotate(-38deg) scale(1.08); } }
+@keyframes leo-stretch-l { 0%, 100% { transform: none; } 35%, 65% { transform: rotate(58deg) scale(1.12); } }
+@keyframes leo-stretch-r { 0%, 100% { transform: none; } 35%, 65% { transform: rotate(-58deg) scale(1.12); } }
+@keyframes leo-rise { 0%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); } 35%, 65% { transform: translateY(-5px) scale(0.98, 1.04); } }
+@keyframes leo-glasses { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-124deg) scale(1.2); } 50% { transform: rotate(-130deg) scale(1.2); } }
+@keyframes leo-wink { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+@keyframes leo-tilt { 0%, 100% { transform: rotate(var(--hr, 0deg)); } 30%, 70% { transform: rotate(9deg) translateY(1px); } }
+@keyframes leo-flick-l { 30% { transform: rotate(-18deg); } 60% { transform: rotate(6deg); } }
+@keyframes leo-flick-r { 30% { transform: rotate(18deg); } 60% { transform: rotate(-6deg); } }
+@keyframes leo-shake { 0%, 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); } 15%, 45%, 75% { transform: rotate(-4deg); } 30%, 60%, 90% { transform: rotate(4deg); } }
+/* ?leo=debug */
+.leo-debug { position: fixed; right: 0.5rem; bottom: 0.5rem; z-index: 60; width: min(24rem, 92vw); max-height: 60vh; overflow: auto; background: #10222a; color: #e8f1f1; border-radius: 10px; padding: 0.7rem; font-size: 0.75rem; box-shadow: var(--shadow); }
+.leo-debug pre { margin: 0.3rem 0; font-size: 0.75rem; white-space: pre-wrap; }
+.leo-debug-row { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.4rem; }
+.leo-debug button { font: inherit; background: #24424d; color: inherit; border: 0; border-radius: 5px; padding: 0.15rem 0.45rem; cursor: pointer; min-height: 0; }

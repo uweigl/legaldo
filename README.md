@@ -191,3 +191,18 @@ Each service (`/servicios/:id`), practice area (`/areas/:id`) and place (`/aboga
 ## Speed
 
 `src/perf.js` compresses public text responses, sets cache lifetimes and sends preload headers. `PERF=off` turns it off. `node scripts/perf-check.js` measures the main pages.
+
+## Leo's mood engine
+
+Leo's feelings are driven by two files:
+
+- `public/js/leo-mind.js` is his mind, with no page access so it can be tested (`test/leo.test.js`). It reads what a
+  person writes (Spanish and English, with negation and emphasis), keeps his own mood as warmth and energy that settle
+  over time, keeps a bond that only grows, and decides how he answers each event, with priorities and cooldowns so he
+  never flickers or chatters. He answers feelings rather than mirroring them: fear is met with steadiness, loss with
+  sorrow, anger with resolve.
+- `public/js/leo.js` is his body. It turns page events into feelings, shows the expression, and adjusts breathing,
+  cheeks, ears and eyelids continuously. It also gives him small things to do on his own.
+
+Add `?leo=debug` to any page with Leo on it to see his state and try every expression and event.
+Boundaries, on purpose: nothing hurries the visitor, nothing reacts to them leaving, nothing rewards coming back.
