@@ -43,6 +43,14 @@ r.get('/leo.json', (req, res) => {
   res.set('Cache-Control', 'private, max-age=300').json(docs);
 });
 
+// The step-by-step of one service, for Leo (src/service-steps.js). Only the service id comes in, never the visitor's words.
+r.get('/leo-pasos/:id', (req, res) => {
+  const st = require('../service-steps'), id = String(req.params.id);
+  const out = id === 'general' ? st.general(tr(res)) : st.stepsFor(id, tr(res), res.locals.L);
+  if (!out) return res.status(404).json(null);
+  res.set('Cache-Control', 'private, max-age=300').json(out);
+});
+
 // A search that found nothing is the best hint of a missing service. Only the words are kept, with a count:
 // no account, no address, and nothing that looks like a name, number or email.
 r.get('/buscar/falta', (req, res) => {

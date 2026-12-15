@@ -4187,3 +4187,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 /* In the chat header his breathing ring and glow stay inside the box */
 .chat-leo-stage.is-breathing::after { inset: 6%; }
 .chat-leo-stage.is-feeling::before { inset: 0; }
+/* Leo's step-by-step of a service, in the chat */
+.chat-steps { margin: 0.4rem 0 0.1rem; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 0.45rem; }
+.chat-steps li { counter-increment: st; position: relative; padding-left: 2rem; line-height: 1.45; }
+.chat-steps li::before { content: counter(st); position: absolute; left: 0; top: 0.05rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; color: #fff; background: linear-gradient(160deg, #2b5aa0, #002d62); box-shadow: 0 1px 3px rgba(0, 45, 98, 0.3); }
+/* The landscape's height is a fraction of the width, so its bottom can land between pixels and leave a hairline of
+   page background above the footer: the footer (same navy) tucks 2px under it */
+.paisaje + .site-footer { margin-top: -2px; }
