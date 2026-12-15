@@ -36,7 +36,7 @@ const D = {
 };
 const days = (a, z) => b(`${a} a ${z} días laborables`, `${a}–${z} business days`);
 const weeks = (a, z) => b(`${a} a ${z} semanas`, `${a}–${z} weeks`);
-const p = (dop) => ({ dop, usd: Math.round(dop / 59 / 5) * 5 });
+const p = (dop) => ({ dop, usd: Math.round(dop / require('./firm').usdRate / 5) * 5 });
 const CASE = b('Según el caso; se lo decimos al revisarlo', 'Depends on the case; we tell you once we review it');
 // `every` marks a recurring fee (not paid in halves); other units (per class, per person) are one-off.
 const MONTH = Object.assign(b('al mes', 'per month'), { every: true });

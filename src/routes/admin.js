@@ -185,7 +185,7 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   // The published fee is a promise: a percentage's minimum is never undercut, and charging less than a fixed
   // published price takes a deliberate tick.
   const svc = services.allById[c.service_id];
-  const inCur = (dop) => (currency === 'USD' ? Math.round(dop / 59 / 5) * 5 : dop);
+  const inCur = (dop) => (currency === 'USD' ? Math.round(dop / require('../../config/firm').usdRate / 5) * 5 : dop);
   const fmt = (n) => (currency === 'USD' ? 'US$' : 'RD$') + n.toLocaleString('en-US');
   if (svc && svc.pct && svc.pct.min && amount < inCur(svc.pct.min)) {
     res.flash('error', `Este servicio tiene un mínimo publicado de ${fmt(inCur(svc.pct.min))}. No se envió nada al cliente.`, `This service has a published minimum of ${fmt(inCur(svc.pct.min))}. Nothing was sent to the client.`);

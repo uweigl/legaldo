@@ -1,5 +1,10 @@
 // Everything that identifies the firm lives here. Replace the placeholders
 // (marked with [brackets]) before going live.
+
+// Pesos per US dollar for every dollar price (rounded to US$5). Kept fixed on purpose: change it only when the
+// Central Bank rate moves more than 10% away from it (54 or below, 66 or above).
+const USD_RATE = 60;
+
 module.exports = {
   name: 'LegalDO',
   // The guide character shown across the site: Leo, an owl in round glasses.
@@ -34,8 +39,10 @@ module.exports = {
     minNoticeHours: 12,
   },
 
+  usdRate: USD_RATE,
+
   // The fee is paid to book: an unpaid booking holds its time for holdHours, then frees it.
-  consultation: { minutes: 30, dop: 2500, usd: 45, holdHours: 24 },
+  consultation: { minutes: 30, dop: 2500, usd: Math.round(2500 / USD_RATE / 5) * 5, holdHours: 24 },
 
   // Fixed fees at or above this amount are paid half to start and half when the case is finished.
   // Monthly plans and percentage fees are never split. Set enabled to false to charge everything up front.

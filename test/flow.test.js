@@ -333,7 +333,7 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302); // nothing accepted yet
   await c.post(`${caseUrl}/aceptar`, { currency: 'USD' });
   let html = await (await c.get(`${caseUrl}/contratacion`)).text();
-  assert.match(html, /US\$845/); // published price, paid in dollars
+  assert.match(html, /US\$835/); // published price, paid in dollars (RD$50,000 at 60 per dollar)
   // The lawyer can still change the fee before payment; it needs fresh acceptance
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '20000', currency: 'USD' });
   assert.equal((await c.get(`${caseUrl}/contratacion`)).status, 302);

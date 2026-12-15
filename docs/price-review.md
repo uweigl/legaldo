@@ -17,7 +17,7 @@ official tariff. Ley 302-64 on lawyers' fees has minimums by act, but its peso f
 |---|---|---|---|
 | Property purchase and transfer | Lawyer about 1–1.5% of the price, sometimes 1.5–2.5% with notary; US$2,000–3,000 on a US$200,000 property (Expat Focus, The LatinVestor, Dominican Today) | RD$45,000 flat | 1.5% of the price, minimum RD$60,000 |
 | Other purchases and sales of a business or property (1.5% tier) | as above | 1.5%, no minimum | 1.5%, minimum RD$60,000 |
-| Residency by investment, pension or income | Legal fees US$3,000–4,000 (relocation lawyer's blog); US$3,500–3,800 all-in including about US$800–1,100 government fees (expat.com forum quotes) | RD$45,000 | RD$175,000 (US$2,965) |
+| Residency by investment, pension or income | Legal fees US$3,000–4,000 (relocation lawyer's blog); US$3,500–3,800 all-in including about US$800–1,100 government fees (expat.com forum quotes) | RD$45,000 | RD$175,000 (US$2,915) |
 | Temporary residency, work permit, remote-work and religious residency | as above | RD$45,000 | RD$150,000 |
 | Naturalization | no figure found; longer and harder than residency | RD$45,000 | RD$175,000 |
 | Family reunification | no figure found | RD$45,000 | RD$120,000 |
@@ -26,7 +26,7 @@ official tariff. Ley 302-64 on lawyers' fees has minimums by act, but its peso f
 | SRL formation | Lawyer RD$25,000–65,000 (cuantomecuesta.com, 2026); RD$15,000–50,000 for bylaws and filings (other guides) | RD$35,000 | RD$50,000 |
 | SAS / SA, EIRL, foreign branch | no separate figure; scaled from the SRL | 55,000 / 30,000 / 70,000 | 75,000 / 40,000 / 95,000 |
 | Uncontested divorce | About RD$60,000 lawyer's fee (cuantomecuesta.com, 2026) | RD$35,000 | RD$75,000 |
-| Trademark registration | US$650 first class (Igerent); US$899 legal fee (Trademark Elite); EUR 800 (Trademarkhost) | RD$12,000 (US$205) | RD$45,000 (US$765) |
+| Trademark registration | US$650 first class (Igerent); US$899 legal fee (Trademark Elite); EUR 800 (Trademarkhost) | RD$12,000 (US$205) | RD$45,000 (US$750) |
 | Monthly retainer for a business | RD$15,000–100,000 a month (cuantomecuesta.com, 2026) | RD$4,500 a month, unlimited 30-minute consultations | RD$15,000 a month |
 | Personal and family plan | no figure found; one consultation costs RD$2,500 | RD$1,800 a month | RD$4,500 a month |
 | Outsourced legal department | top of the retainer range above | RD$15,000 a month | RD$60,000 a month |
@@ -111,7 +111,7 @@ excerpt; the page could not be opened from this environment).
 - **Third-party costs** (notary, process server, publications) are now named as separate next to every price, not only in the FAQ and the engagement terms.
 - **Quotes can no longer undercut what is published.** On a percentage service the lawyer cannot send a fee below its published minimum. On a fixed-price service, charging less than the published price needs the "Charge less than the published price" box ticked.
 - **Checked, no change:**
-  - Dollar prices use RD$59 per US$, while the Central Bank rate was RD$62.79 at the end of 2025 (elCaribe, 19 and 29 Dec 2025), so dollar clients pay about 6% more than peso clients, not less.
+  - Dollar prices use a fixed RD$60 per US$ (`usdRate` in `config/firm.js`), changed only if the Central Bank rate moves more than 10% away (RD$54 or below, RD$66 or above). The rate was RD$62.79 at the end of 2025 (elCaribe, 29 Dec 2025).
   - The 323 document templates are free with an account but unpublished until the lawyer publishes them. Many overlap with paid services (NDAs, contracts, letters); decide which to publish with that in mind.
 - **Minimum on shares of what is recovered:** 30% now carries a minimum of RD$35,000, and the lawyer cannot quote below it. The labour price guide shows RD$15,000–50,000 fixed on top of a 30–40% share, and Ley 302-64 says an agreed share may not fall below the law's minimum fee. Claims worth less than about RD$117,000 now pay more than 30%; a very small claim may not be worth bringing at this fee.
 
