@@ -196,3 +196,37 @@ test('leo checks uploads and the amount the client says they paid', () => {
   assert.equal(out.due, 20000); assert.equal(out.short, 5000);
   assert.equal(file.prepare(c, svc, list()).pay.told.n, 15000);
 });
+
+test('a short message that answers the question Leo is waiting on is filed in the case', () => {
+  const c = mkCase('Me despidieron de la empresa', { quote_amount: 40000, quote_accepted_at: now(), quote_currency: 'DOP' });
+  let f = file.prepare(c, svc, list());
+  assert.equal(f.step.fact.key, 'fecha');
+  assert.equal(file.fileFromMessage(c, f, svc, '¿Cuánto tarda el caso?'), null);      // a question is not an answer
+  assert.equal(file.fileFromMessage(c, f, svc, 'Gracias'), null);                    // nothing that reads as a date
+  const got = file.fileFromMessage(c, f, svc, 'fue el 3 de noviembre');
+  assert.equal(got.key, 'fecha');
+  f = file.prepare(c, svc, list());
+  assert.notEqual(f.step.fact.key, 'fecha');                                         // and Leo does not ask it again
+  assert.equal(file.fileFromMessage(c, f, svc, 'Me despidió el gerente porque sí, sin carta ni nada'), null);  // a reason is not read from free text
+});
+
+test('Leo follows up on his own with a quiet client, spaced out and only a few times', () => {
+  const { outbox } = require('../src/notify');
+  run(`INSERT OR IGNORE INTO users (id, email, password_hash, name, created_at) VALUES (2, 'quiet@test.local', 'x', 'Luis', ?)`, now());
+  const t0 = Date.parse('2026-12-01T14:00:00.000Z'), day = 864e5;
+  run(`INSERT INTO cases (user_id, service_id, description, created_at, updated_at, quote_amount, quote_currency, quote_accepted_at) VALUES (2, ?, 'Me despidieron', ?, ?, 40000, 'DOP', ?)`, svc.id, new Date(t0).toISOString(), now(), new Date(t0).toISOString());
+  const c = require('../src/cases').loadCase(get('SELECT MAX(id) AS id FROM cases').id);
+  const f = () => file.prepare(c, svc, list());
+  const mails = () => outbox.filter((m) => m.to === 'quiet@test.local').length;
+  assert.equal(file.autoRemind(c, f(), t0 + 2 * day), 'wait');                       // not before three quiet days
+  assert.equal(file.autoRemind(c, f(), t0 + 3.1 * day), 'sent');
+  assert.equal(mails(), 1);
+  assert.doesNotMatch(outbox[outbox.length - 1].text, /despid/i);                    // no case details in the email
+  assert.equal(file.autoRemind(c, f(), t0 + 5 * day), 'wait');                       // spaced out
+  assert.equal(file.autoRemind(c, f(), t0 + 7.2 * day), 'sent');
+  assert.equal(file.autoRemind(c, f(), t0 + 11.3 * day), 'sent');
+  assert.equal(file.autoRemind(c, f(), t0 + 20 * day), 'max');                       // three times at most
+  assert.equal(mails(), 3);
+  const fresh = mkCase('Me despidieron', { status: 'received' });                    // not hired yet: no follow-ups
+  assert.equal(file.autoRemind(fresh, file.prepare(fresh, svc, list()), Date.now() + 10 * day), 'no');
+});

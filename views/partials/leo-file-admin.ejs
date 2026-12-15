@@ -36,7 +36,7 @@
       <form method="post" action="/admin/casos/<%= c.id %>/recordar" class="leo-remind">
         <%- csrfField %>
         <button class="btn btn-small btn-ghost" type="submit">🦉 <%= tr('Que Leo se lo recuerde', 'Have Leo remind them') %></button>
-        <span class="hint"><%= f.reminded ? tr('Último recordatorio: ', 'Last reminder: ') + fmtDateTime(f.reminded) + '. ' : '' %><%= tr('Leo se lo sigue pidiendo en su portal; el correo no menciona detalles del caso.', 'Leo keeps asking in their portal; the email mentions no case details.') %></span>
+        <span class="hint"><%= f.reminded ? tr('Último recordatorio: ', 'Last reminder: ') + fmtDateTime(f.reminded) + ' · ' : '' %><%= tr('Leo se lo sigue pidiendo en su portal y, si el cliente no responde en 3 días, le escribe solo (hasta 3 veces). El correo no menciona detalles del caso.', 'Leo keeps asking in their portal and, if the client is quiet for 3 days, writes to them on his own (up to 3 times). The email mentions no case details.') + (f.autoReminders ? tr(' Recordatorios automáticos enviados: ', ' Automatic reminders sent: ') + f.autoReminders + '.' : '') %></span>
       </form>
     <% } %>
   <% } %>

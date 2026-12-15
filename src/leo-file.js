@@ -124,7 +124,7 @@ function prepare(c, service, checklist) {
   const step = payState === 'hire' ? { kind: 'hire' } : ask ? { kind: 'ask', fact: ask } : nextDoc ? { kind: 'doc', item: nextDoc } : !contact.done ? { kind: 'phone' } : payState === 'due' ? { kind: 'pay' } : { kind: 'wait', why: payState };
   const clientLeft = missing.filter((m) => m.kind !== 'check').length;
   return {
-    info, docs, pay, missing, clientLeft, step, reminded: answers._reminded || null,
+    info, docs, pay, missing, clientLeft, step, reminded: answers._reminded || null, autoReminders: Number(answers._auto_reminders || 0),
     pct: Math.round((got / total) * 100),
     ready: missing.length === 0,                     // everything in and the payment verified
     gathered: clientLeft === 0,                      // the client has brought everything; the rest is the lawyer's
@@ -242,4 +242,48 @@ function reportPaid(c, text) {
   return { ok: true, n: v.money.n, cur: v.money.cur, due: plan.due, short: same && v.money.n < plan.due ? plan.due - v.money.n : 0, other: !same };
 }
 
-module.exports = { checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+// A client's message that answers the question Leo is waiting on ("trabajé 5 años", "unos 30 mil") is filed
+// in the case too. Only for figures, lengths of time and dates, where Leo can tell the message really answers.
+function fileFromMessage(c, f, service, text) {
+  const t = String(text || '').trim();
+  const ask = f.info.facts.find((x) => !x.done);
+  if (!ask || t.length > 160 || /\?/.test(t)) return null;
+  const key = ask.key, topic = f.info.topic;
+  const kind = { salario: 'money', monto: 'money', tiempo: 'span', fecha: 'date' }[key];
+  if (!kind) return null;
+  const v = Mind.values(t);
+  if ((kind === 'money' && !v.money) || (kind === 'span' && !v.span) || (kind === 'date' && !v.date)) return null;
+  const read = Mind.readAnswer(topic, key, t);
+  if (read.retry) return null;
+  const out = saveAnswer(c, key, t, service);
+  return out.ok ? { key, label: LABEL[key], value: out.value, extra: out.extra } : null;
+}
+
+// Leo follows up on his own when the client has gone quiet with something still to bring (an answer, a
+// document, the starting payment): after 3 quiet days, then at most every 4 days, at most 3 times. Not while
+// the client is still deciding whether to hire, and not when nothing is theirs to do. The email names no
+// case details, like every email the firm sends.
+const NUDGE = { quietDays: 3, everyDays: 4, max: 3 };
+function lastClientActivity(c) {
+  const r = require('./db').get(`SELECT MAX(t) AS t FROM (
+      SELECT m.created_at AS t FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? AND u.role <> 'admin'
+      UNION ALL SELECT d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND u.role <> 'admin'
+      UNION ALL SELECT created_at FROM case_facts WHERE case_id = ? AND substr(key, 1, 1) <> '_'
+      UNION ALL SELECT ? )`, c.id, c.id, c.id, c.created_at);
+  return r && r.t ? r.t : c.created_at;
+}
+function autoRemind(c, f, at = Date.now()) {
+  if (c.status === 'closed' || c.status === 'completed' || !c.quote_accepted_at || !f.clientLeft || f.step.kind === 'hire' || f.step.kind === 'wait') return 'no';
+  const answers = answersFor(c.id);
+  const count = Number(answers._auto_reminders || 0);
+  if (count >= NUDGE.max) return 'max';
+  const quiet = (at - Date.parse(lastClientActivity(c))) / 864e5;
+  const since = (at - (Date.parse(answers._reminded || '') || 0)) / 864e5;
+  if (quiet < NUDGE.quietDays || since < NUDGE.everyDays) return 'wait';
+  put(c, '_reminded', new Date(at).toISOString());
+  put(c, '_auto_reminders', String(count + 1));
+  require('./notify').notify(c.client_email, 'leo_reminder', { ref: c.ref, caseId: c.id });
+  return 'sent';
+}
+
+module.exports = { fileFromMessage, autoRemind, lastClientActivity, NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

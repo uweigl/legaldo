@@ -581,3 +581,14 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   const j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
   assert.ok(j.messages.some((m) => m.leo && /RD\$35,000/.test(m.leo)));
 });
+
+test('a message that answers the question Leo is waiting on goes into the case file, and Leo says so', async () => {
+  const c = browser();
+  const res = await c.post('/empezar', { ...account('leofact@test.local'), service: 'prestaciones-reclamo', description: 'Me despidieron de la empresa donde trabajaba.' });
+  const caseUrl = res.headers.get('location').split('#')[0];
+  const caseId = Number(caseUrl.split('/').pop());
+  await c.post(`${caseUrl}/mensajes`, { body: 'Fue el 3 de noviembre' });
+  assert.ok(get("SELECT value FROM case_facts WHERE case_id = ? AND key = 'fecha'", caseId));
+  const r = JSON.parse(get('SELECT leo_reply FROM messages WHERE case_id = ? ORDER BY id DESC LIMIT 1', caseId).leo_reply);
+  assert.match(r.es, /Lo anoté en su expediente \(Fecha:/);
+});

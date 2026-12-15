@@ -1,7 +1,8 @@
 // Leo's automatic reminders for the lawyers. Runs every few minutes inside the server:
 //   - each working morning from 7:00 (Dominican time), one email per lawyer with how many tasks today's plan has;
 //   - half an hour before a confirmed consultation, an email to the lawyers it concerns;
-//   - half an hour before a reminder the lawyer gave a time, an email to that lawyer.
+//   - half an hour before a reminder the lawyer gave a time, an email to that lawyer;
+//   - Leo's follow-up to a client who went quiet with something still to bring (see leo-file autoRemind).
 // The emails carry no case details (counts and times only), like every email the firm sends.
 const firm = require('../config/firm');
 const { get, all, run, now } = require('./db');
@@ -49,6 +50,16 @@ function tick(at = new Date()) {
     run('UPDATE reminders SET notified_at = ? WHERE id = ?', now(), r.id);
     notify(r.email, 'reminder_due', { time: r.at_time, path: '/admin#plan' });
     sent.reminders++;
+  }
+  // Leo's own follow-ups to quiet clients, in the daytime only.
+  if (localHour >= 9 && localHour < 19) {
+    const services = require('../config/services'), cases = require('./cases'), leo = require('./leo-file');
+    for (const row of all(`SELECT id FROM cases WHERE status NOT IN ('closed','completed')`)) {
+      const c = cases.loadCase(row.id), service = services.byId[c.service_id];
+      const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+      const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+      if (leo.autoRemind(c, leo.prepare(c, service, checklist), at.getTime()) === 'sent') sent.nudges = (sent.nudges || 0) + 1;
+    }
   }
   return sent;
 }

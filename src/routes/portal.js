@@ -101,7 +101,14 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   else {
     // Leo answers at once what he can answer from the case and the firm's own written answers.
     const c = req.case, service = services.byId[c.service_id];
-    const reply = require('../leo-reply').replyTo(c, require('../leo-file').prepare(c, service, checklistFor(c)), service, req.body.body);
+    const leo = require('../leo-file');
+    const filed = leo.fileFromMessage(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
+    let reply = require('../leo-reply').replyTo(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
+    if (filed) {
+      const got = (l) => [`${filed.label[l]}: ${filed.value}`].concat(filed.extra.map((x) => `${x.label[l]}: ${x.value}`)).join('; ');
+      const note = { es: `Lo anoté en su expediente (${got('es')}), así que no se lo vuelvo a preguntar.`, en: `I noted it in your file (${got('en')}), so I will not ask again.` };
+      reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en } : { es: note.es + ' Su abogada también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.' };
+    }
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
