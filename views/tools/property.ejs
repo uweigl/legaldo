@@ -16,7 +16,7 @@
     <ul class="t8-lines">
       <li><span class="t8-line-name"><strong><%= tr('Precio de compra', 'Purchase price') %></strong><small><%= tr('Al vendedor.', 'To the seller.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price, 'DOP') %></span></li>
       <li><span class="t8-line-name"><strong><%= tr('Impuesto de transferencia', 'Transfer tax') %> (<%= pct %>%)</strong><small><%= tr('A la DGII. Lo paga el comprador.', 'To the DGII. Paid by the buyer.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.tax, 'DOP') %></span></li>
-      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LegalDO', 'LegalDO fee') %></strong><small><%= fee.pct ? price(fee.pct) + '. ' : '' %><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(feeDop, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LeoDO', 'LeoDO fee') %></strong><small><%= fee.pct ? price(fee.pct) + '. ' : '' %><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(feeDop, 'DOP') %></span></li>
       <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total sin las tasas de registro', 'Total before registration fees') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price + result.tax + feeDop, 'DOP') %></span></li>
     </ul>
     <ul class="t8-facts-list">

@@ -57,8 +57,8 @@ const T = {
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
   leo_reminder: {
-    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LegalDO. Para que su abogada pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
-    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LegalDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your portal and I will tell you what; it takes a few minutes.`],
+    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogada pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
+    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your portal and I will tell you what; it takes a few minutes.`],
   },
   file_ready: {
     es: [(p) => `Expediente completo: ${p.ref}`, (p) => `Leo terminó de reunir lo que el cliente debía entregar en el caso ${p.ref}. El expediente está preparado para usted.`],

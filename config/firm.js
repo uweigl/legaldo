@@ -6,11 +6,14 @@
 const USD_RATE = 60;
 
 module.exports = {
-  name: 'LegalDO',
+  name: 'LeoDO',
+  // Said next to the name wherever the name alone would not tell people what the firm does: the header, the home title.
+  descriptor: { es: 'Firma de abogados digital', en: 'Digital law firm' },
   // The guide character shown across the site: Leo, an owl in round glasses.
   mascot: 'Leo',
   // The firm's positioning line. It is a factual claim: keep it only while it is true and the firm can support it.
   claim: { es: 'La primera oficina de abogados 100% digital de la República Dominicana', en: 'The first fully digital law office in the Dominican Republic' },
+  // Kept from the firm's first name (LegalDO) so case references already given out stay valid; it still reads as LeoDO.
   casePrefix: 'LD',
   lawyer: {
     name: 'Lic. Alanna Estrella Sanchez',

@@ -53,6 +53,7 @@ function legalService(lang, has, place) {
     '@type': 'LegalService',
     '@id': FIRM_ID,
     name: firm.name,
+    alternateName: `${firm.name} · ${text(firm.descriptor, lang)}`,
     url: `${BASE_URL}/`,
     slogan: text(firm.claim, lang),
     logo: `${BASE_URL}/img/logo-mark.svg`,

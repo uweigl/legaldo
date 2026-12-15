@@ -3,7 +3,7 @@
 //
 // How a page uses it: nothing is required. `res.render(view, { title })` is enough. A page may also pass
 //   description  { es, en } or a string already in the request language (120-160 characters reads best)
-//   metaTitle    the full <title> when "title · LegalDO" is not what the page wants
+//   metaTitle    the full <title> when "title · LeoDO" is not what the page wants
 //   canonical    a path (with any content-defining query) when it differs from the requested path
 //   noindex      true to keep the page out of search engines
 //   ogType       'article' for guides and similar (default 'website')
@@ -26,7 +26,8 @@ const b = (es, en) => ({ es, en });
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
 
-const HOME_TITLE = b('Abogados en República Dominicana 100% en línea', 'Online lawyers in the Dominican Republic');
+// The home page leads with the name and says what the firm is: "LeoDO · Firma de abogados digital en República Dominicana".
+const HOME_TITLE = b(`${firm.name} · ${firm.descriptor.es} en República Dominicana`, `${firm.name} · ${firm.descriptor.en} in the Dominican Republic`);
 const DEFAULT_DESCRIPTION = b(
   'Oficina de abogados 100% digital en la República Dominicana. Precios claros, seguimiento en línea de su caso y atención desde cualquier país.',
   'A fully digital law office in the Dominican Republic. Clear pricing, online case tracking and service from any country you live in.'
@@ -280,9 +281,9 @@ function build(req, res, opts) {
   const failed = res.statusCode >= 400 || Boolean(opts.code && opts.code >= 400);
   const noindex = Boolean(opts.noindex) || failed || PRIVATE.test(pathname) || q.result;
 
-  // Title: "page · LegalDO"; the brand is dropped only when it would push the title past what results show.
+  // Title: "page · LeoDO"; the brand is dropped only when it would push the title past what results show.
   const base = pick(opts.title) || (pathname === '/' ? pick(HOME_TITLE) : '');
-  const branded = base ? `${base} · ${firm.name}` : firm.name;
+  const branded = pathname === '/' && !pick(opts.title) ? base : base ? `${base} · ${firm.name}` : firm.name;
   const title = pick(opts.metaTitle) || (branded.length <= TITLE_MAX || !base ? branded : base);
 
   const own = pick(opts.description);

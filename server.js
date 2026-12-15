@@ -34,8 +34,8 @@ if (process.env.PREVIEW_PASSWORD) {
     const m = /^Basic (.+)$/i.exec(req.get('authorization') || '');
     const given = m ? Buffer.from(m[1], 'base64').toString('utf8').replace(/^[^:]*:/, '') : '';
     if (crypto.timingSafeEqual(crypto.createHash('sha256').update(given).digest(), want)) return next();
-    res.set('WWW-Authenticate', 'Basic realm="LegalDO (vista previa privada)", charset="UTF-8"');
-    res.status(401).type('text/plain').send('Vista previa privada de LegalDO. / Private preview of LegalDO.');
+    res.set('WWW-Authenticate', 'Basic realm="LeoDO (vista previa privada)", charset="UTF-8"');
+    res.status(401).type('text/plain').send('Vista previa privada de LeoDO. / Private preview of LeoDO.');
   });
 }
 app.use(require('./src/perf'));

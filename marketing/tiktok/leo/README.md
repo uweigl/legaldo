@@ -30,7 +30,7 @@ Todo el sonido se genera con `make-audio.py`. No hay muestras ni música de terc
 
 ## Texto para publicar
 
-> ¿Un problema legal no le deja dormir? Cuénteselo a Leo, el búho de LegalDO. Él le escucha a cualquier hora y una abogada colegiada lee su caso. Precio publicado antes de empezar. Enlace en el perfil. 🦉
+> ¿Un problema legal no le deja dormir? Cuénteselo a Leo, el búho de LeoDO. Él le escucha a cualquier hora y una abogada colegiada lee su caso. Precio publicado antes de empezar. Enlace en el perfil. 🦉
 >
 > #abogado #republicadominicana #derecholaboral #legaldo #santodomingo
 

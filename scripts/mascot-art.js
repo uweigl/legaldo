@@ -1,4 +1,4 @@
-// Leo, the LegalDO guide. Original artwork; every pose carries its own animation.
+// Leo, the LeoDO guide. Original artwork; every pose carries its own animation.
 // Usage: node scripts/mascot-art.js public/img
 const fs = require('fs'), out = process.argv[2];
 const B = '#8a6a3b', BD = '#6d5230', C = '#fff2d2', CO = '#ce1126', T = '#002d62', INK = '#252424', G = '#11aa5e';
