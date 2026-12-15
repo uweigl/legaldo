@@ -14,7 +14,8 @@
     return L(s.name) + ': ' + fee + '. ' + (s.time ? tr('Tiempo: ', 'Time: ') + low(L(s.time)) + '. ' : '') + asks;
   };
 %>
-<section class="wrap section page-head cat-head">
+<section class="wrap section page-head cat-head pg-head-art">
+  <img class="illus pg-art pg-art-wide" src="/img/ilustracion-precios.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing') %></p>
   <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire') %></h1>
   <p class="lead"><%= tr('El precio que ve es el que paga por los honorarios: contrate sin esperar cotización. Los impuestos y tasas del Estado son aparte.', 'The price you see is the fee you pay: hire without waiting for a quote. Government taxes and fees are separate.') %></p>

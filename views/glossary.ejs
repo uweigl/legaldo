@@ -1,8 +1,9 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section">
+<section class="wrap narrow section pg-side-art">
   <p class="eyebrow"><%= tr('Glosario', 'Glossary') %></p>
   <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.') }) %>
+  <img class="illus pg-art pg-art-wide" src="/img/ilustracion-glosario.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const initial = (t) => t.term.normalize('NFD').replace(/[^A-Za-z]/g, '')[0].toUpperCase(); const letters = [...new Set(sorted.map(initial))]; %>
   <div class="c5-find" data-c5-find hidden>
     <label for="c5-q"><%= tr('Busque una palabra', 'Find a word') %></label>

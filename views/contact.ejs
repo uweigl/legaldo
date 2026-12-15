@@ -1,9 +1,10 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section contact-page c6-contact">
+<section class="wrap narrow section contact-page c6-contact pg-side-art">
   <p class="eyebrow"><%= tr('Contacto', 'Contact') %></p>
   <h1><%= tr('Hable con la firma', 'Talk to the firm') %></h1>
   <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
   <p class="lead"><%= tr('Elija la vía que le quede más cómoda. La oficina digital está abierta las 24 horas, los 7 días de la semana.', 'Choose whichever way suits you. The digital office is open 24 hours a day, 7 days a week.') %></p>
+  <img class="illus pg-art" src="/img/ilustracion-contacto.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <ul class="tpl-grid plain contact-ways">
     <% if (user && user.role !== 'admin') { %><li><a class="tpl-card" href="/portal"><strong><span aria-hidden="true">💬 </span><%= tr('Escribir a mi abogado', 'Write to my lawyer') %></strong><span><%= tr('Abra su caso en el portal y use Mensajes.', 'Open your case in the portal and use Messages.') %></span></a></li><% } %>
     <li><a class="tpl-card" href="/empezar"><strong><span aria-hidden="true">📝 </span><%= user ? tr('Enviar un caso nuevo', 'Send a new case') : tr('Enviar mi caso', 'Send my case') %></strong><span><%= tr('Elija el servicio, vea el precio y cuéntenos qué necesita.', 'Pick the service, see the price and tell us what you need.') %></span></a></li>
