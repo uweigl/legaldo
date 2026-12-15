@@ -258,6 +258,18 @@ function withoutHl(req) {
   return rest ? `${p}?${rest}` : p;
 }
 
+// A page asked for with `?hl=en` is how a search engine (which keeps no cookie) reaches the English site. Its links
+// to other public pages keep `hl=en`, so a crawler that follows them stays in English and finds every English page
+// by links, not only through the sitemap. Private areas, the language switch and files are left as they are.
+const KEEP_HL_SKIP = /^\/(css|js|img|fonts|lang|portal|admin|documentos|cuenta|salir|ingresar|registro|recuperar|restablecer|buscar|leo\.json)(\/|\?|$)/;
+function keepHl(html, lang) {
+  return String(html).replace(/(<a\b[^>]*?\shref=")(\/(?!\/)[^"#]*)((?:#[^"]*)?")/g, (all, pre, href, tail) => {
+    const p = href.split('?')[0];
+    if (KEEP_HL_SKIP.test(href) || /\.[a-z0-9]+$/i.test(p) || /(^|[?&]|&amp;)hl=/.test(href)) return all;
+    return pre + href + (href.includes('?') ? '&amp;' : '?') + 'hl=' + lang + tail;
+  });
+}
+
 // Reads the query once: what belongs in the canonical, and whether the rest makes this a result page.
 function readQuery(req, pathname) {
   const content = CONTENT_QUERY[pathname] || {};
@@ -341,6 +353,7 @@ function seo(req, res, next) {
     res.locals.seo = build(req, res, opts);
     // server.js already sends this header for private paths; add it only where it is missing.
     if (res.locals.seo.noindex && !res.get('X-Robots-Tag')) res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (hl === 'en' && !cb) return render(view, opts, (err, html) => (err ? req.next(err) : res.send(keepHl(html, 'en'))));
     return render(view, opts, cb);
   };
   next();
@@ -350,3 +363,4 @@ module.exports = seo;
 module.exports.build = build;
 module.exports.DESCRIPTIONS = DESCRIPTIONS;
 module.exports.clamp = clamp;
+module.exports.keepHl = keepHl;

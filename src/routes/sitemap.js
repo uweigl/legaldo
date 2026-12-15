@@ -95,7 +95,8 @@ r.get('/sitemap.xml', (req, res) => {
         '  <url>',
         `    <loc>${xml(loc)}</loc>`,
         ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
-        alt('es', `${loc}?hl=es`),
+        // The same alternates the page itself prints (src/seo.js): Spanish is the bare address.
+        alt('es', loc),
         alt('en', `${loc}?hl=en`),
         alt('x-default', loc),
         '  </url>',
