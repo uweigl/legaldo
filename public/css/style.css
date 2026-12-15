@@ -4044,3 +4044,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 @media (max-width: 430px) { .secure-strip { font-size: 0.75rem; } .secure-strip .wrap { gap: 0.5rem; padding-block: 0.3rem; } }
 .dash-overview { margin: 0 0 1.5rem; } .dash-overview > summary { font-size: 1.05rem; } .dash-overview[open] > summary { margin-bottom: 0.6rem; }
 .two-col > .col-main, .two-col > .col-side { min-width: 0; }
+
+/* New tools: short fact list and numbered steps under a result */
+.t8-facts-list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .5rem; }
+.t8-facts-list li { padding: .6rem .8rem; border-radius: 12px; background: #f6f8fb; line-height: 1.5; }
+.t8-steps { margin: .6rem 0 1rem; padding-left: 1.4rem; display: grid; gap: .7rem; }
+.t8-steps li > strong { display: block; color: var(--teal); }
+.t8-steps li > span { color: #4b5563; line-height: 1.55; }

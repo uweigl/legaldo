@@ -1,0 +1,53 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= tr(`Calcule cuánto le toca de salario de Navidad en ${year}. Se paga a más tardar el 20 de diciembre.`, `Work out your ${year} Christmas salary. It must be paid by 20 December.`) %></p>
+  <% const bad = (f) => errors.some((e) => e.field === f); const fmt = (iso) => iso.split('-').reverse().join('/'); %>
+
+  <% if (result) { %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= tr('Su salario de Navidad', 'Your Christmas salary') %> <%= year %></p>
+    <h2 class="t8-total"><%= money(result.amount, 'DOP') %></h2>
+    <% if (!result.months) { %><p class="t8-sub"><%= tr(`Según las fechas, no trabajó en ${year}, así que no le corresponde regalía este año.`, `By these dates you did not work in ${year}, so no Christmas salary is due this year.`) %></p>
+    <% } else { %>
+    <p class="t8-sub"><%= result.full ? tr('Un mes de salario: trabajó todo el año.', 'One month of salary: you worked the whole year.') : tr(`Proporcional a ${String(result.months).replace('.', ',')} meses trabajados en ${year}.`, `Pro rata for ${result.months} months worked in ${year}.`) %></p>
+    <ul class="t8-lines">
+      <li><span class="t8-line-name"><strong><%= tr('Salario ganado en el año', 'Salary earned in the year') %></strong><small><%= money(result.monthly, 'DOP') %> × <%= String(result.months).replace('.', lang === 'en' ? '.' : ',') %> <%= tr('meses', 'months') %> (<%= fmt(result.a) %> – <%= fmt(result.z) %>)</small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.earned, 'DOP') %></span></li>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Dividido entre 12', 'Divided by 12') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.amount, 'DOP') %></span></li>
+    </ul>
+    <ul class="t8-facts-list">
+      <li>📅 <%= result.left ? tr('Aunque ya no trabaje allí, se le debe pagar a más tardar el 20 de diciembre (art. 219 del Código de Trabajo).', 'Even if you no longer work there, it must be paid by 20 December (Labour Code art. 219).') : tr(`Fecha límite de pago: 20 de diciembre de ${year} (art. 219 del Código de Trabajo).`, `Payment deadline: 20 December ${year} (Labour Code art. 219).`) %></li>
+      <li>🛡️ <%= tr('No se puede embargar ni ceder (art. 222).', 'It cannot be seized or assigned (art. 222).') %></li>
+      <li>🧾 <%= tr('La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario.', 'The DGII treats the part up to one twelfth of the ordinary salary as exempt from income tax.') %></li>
+    </ul>
+    <% } %>
+    <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out') %></summary>
+      <p class="hint"><%= tr('Según el artículo 219 del Código de Trabajo, el salario de Navidad es la duodécima parte del salario ordinario ganado en el año: sin horas extra. El cálculo usa el salario mensual que escribió para todo el período; si cambió durante el año, use el promedio. La ley le pone un tope de cinco salarios mínimos.', 'Under Labour Code article 219, the Christmas salary is one twelfth of the ordinary salary earned in the year, without overtime. The calculation uses the monthly salary you entered for the whole period; if it changed during the year, use the average. The law caps it at five minimum salaries.') %></p>
+    </details>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('No me la han pagado: reclamarla', 'It was not paid: claim it') %></a>
+      <a class="btn btn-ghost" href="/herramientas/prestaciones-laborales"><%= tr('Me fui de la empresa: calcular todo', 'I left the job: calculate everything') %></a></p>
+    <%- include('_share', { shareNote: tr('El enlace incluye el salario y las fechas que escribió. Nosotros no los guardamos.', 'The link includes the salary and dates you entered. We do not store them.') }) %>
+  </div>
+  <% } %>
+
+  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
+
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures') %></summary><% } %>
+  <form method="get" action="/herramientas/salario-de-navidad#resultado" class="form no-print">
+    <div class="field"><label for="salario"><%= tr('Salario mensual (RD$)', 'Monthly salary (RD$)') %></label>
+      <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 30,000', 'E.g.: 30,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
+      <p class="hint" id="salario-ayuda"><%= tr('Bruto, antes de descuentos y sin horas extra.', 'Gross, before deductions and without overtime.') %></p></div>
+    <details class="fold" <%= q.inicio || q.fin ? 'open' : '' %>><summary><%= tr(`¿No trabajó todo ${year}? Ponga las fechas`, `Did not work all of ${year}? Add the dates`) %></summary>
+    <div class="field-row">
+      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %> <span class="hint">(<%= tr('si empezó este año', 'if you started this year') %>)</span></label><input id="inicio" name="inicio" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.inicio || '' %>" <%- bad('inicio') ? 'aria-invalid="true"' : '' %>></div>
+      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date') %> <span class="hint">(<%= tr('si ya salió', 'if you already left') %>)</span></label><input id="fin" name="fin" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.fin || '' %>" <%- bad('fin') ? 'aria-invalid="true"' : '' %>></div>
+    </div></details>
+    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
+  </form>
+  <% if (result) { %></details><% } %>
+  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
+  <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 219 a 222; DGII, consulta técnica de 2023 sobre retención en el salario navideño.', 'Sources: Labour Code, articles 219 to 222; DGII technical ruling of 2023 on withholding on the Christmas salary.') %></p>
+</section>
+<%- include('../partials/bottom') %>

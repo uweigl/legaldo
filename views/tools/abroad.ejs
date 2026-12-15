@@ -1,0 +1,44 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= tr('Dos preguntas y le decimos cómo hacer su trámite en la República Dominicana sin viajar.', 'Two questions and we tell you how to get your Dominican procedure done without travelling.') %></p>
+
+  <% if (task && country) { const list = task.services.map((id) => services.byId[id]).filter(Boolean); %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= L(task.name) %> · <%= L(country.name) %></p>
+    <h2><%= task.inPerson ? tr('Una parte se hace en persona; lo demás lo preparamos desde aquí', 'One part is done in person; we prepare the rest from here') : tr('Sí: lo hacemos por usted con un poder', 'Yes: we do it for you with a power of attorney') %></h2>
+    <% if (task.inPerson) { %><p><%= tr('La foto y las huellas de la cédula o el pasaporte se toman en persona, en el país o en un consulado. Nosotros le decimos qué necesita y resolvemos antes las actas que falten o tengan errores.', 'The photo and fingerprints for the ID card or passport are taken in person, in the country or at a consulate. We tell you what you need and fix any missing or wrong certificates beforehand.') %></p><% } %>
+    <h3 class="t8-h"><%= tr('Cómo se hace', 'How it works') %></h3>
+    <ol class="t8-steps">
+      <li><strong><%= tr('Le preparamos el poder', 'We draft the power of attorney') %></strong> <span><%= tr('Con el texto exacto que pide el trámite.', 'With the exact wording the procedure needs.') %></span></li>
+      <li><strong><%= tr('Usted lo firma donde vive', 'You sign it where you live') %></strong> <span>
+        <% if (country.way === 'apostille') { %><%= tr(`Ante un notario de ${L(country.name)} y luego le pone la apostilla la autoridad de ese lugar. ${L(country.name)} y la República Dominicana son parte del Convenio de La Haya, así que no hace falta pasar por el consulado. También puede firmarlo en un consulado dominicano.`, `Before a notary in ${L(country.name)}, then the local authority adds the apostille. ${L(country.name)} and the Dominican Republic are both party to the Hague Convention, so no consulate visit is needed. You can also sign it at a Dominican consulate.`) %>
+        <% } else if (country.way === 'legalize') { %><%= tr(`En el consulado dominicano, o ante un notario de ${L(country.name)} y después legalizado por el consulado dominicano. Entre ${L(country.name)} y la República Dominicana la apostilla no vale: ${L(country.name)} objetó la adhesión dominicana al Convenio de La Haya.`, `At the Dominican consulate, or before a notary in ${L(country.name)} and then legalized by the Dominican consulate. Between ${L(country.name)} and the Dominican Republic an apostille is not valid: ${L(country.name)} objected to the Dominican accession to the Hague Convention.`) %>
+        <% } else { %><%= tr('En el consulado dominicano, que vale siempre. Si lo firma ante un notario local: con apostilla si su país es parte del Convenio de La Haya, o legalizado por el consulado dominicano si no lo es.', 'At the Dominican consulate, which always works. If you sign before a local notary: with an apostille if your country is party to the Hague Convention, or legalized by the Dominican consulate if it is not.') %> <a href="https://www.hcch.net/es/instruments/conventions/status-table/?cid=41" rel="noopener noreferrer" target="_blank"><%= tr('Ver la lista oficial de países', 'See the official list of countries') %></a><% } %></span></li>
+      <li><strong><%= tr('Nos envía el original', 'You send us the original') %></strong> <span><%= tr('Por courier. Si no está en español, debe traducirse aquí antes de usarlo.', 'By courier. If it is not in Spanish, it must be translated here before use.') %></span></li>
+      <li><strong><%= tr('Nosotros hacemos el trámite', 'We handle the procedure') %></strong> <span><%= tr('Y le avisamos en su portal en cada paso.', 'And keep you posted in your portal at every step.') %></span></li>
+    </ol>
+    <h3 class="t8-h"><%= tr('Con precio publicado', 'With a published price') %></h3>
+    <ul class="a2-list">
+      <% list.forEach((s) => { %><li class="a2-row"><a href="/servicios/<%= s.id %>"><span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span><span class="a2-meta"><b><%= price(s.price || s.pct) %></b></span></a></li><% }) %>
+    </ul>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= list[0].id %>"><%= tr('Empezar desde donde estoy', 'Start from where I am') %></a></p>
+    <%- include('_share') %>
+  </div>
+  <details class="c5-again no-print"><summary><%= tr('Cambiar las respuestas', 'Change the answers') %></summary>
+  <% } %>
+  <form method="get" action="/herramientas/desde-el-exterior#resultado" class="form no-print">
+    <div class="field"><label for="tramite"><%= tr('¿Qué necesita hacer en el país?', 'What do you need to do in the DR?') %></label>
+      <select id="tramite" name="tramite" required><option value=""><%= tr('Elija una opción', 'Choose one') %></option>
+        <% tasks.forEach((t) => { %><option value="<%= t.id %>" <%= task && task.id === t.id ? 'selected' : '' %>><%= L(t.name) %></option><% }) %></select></div>
+    <div class="field"><label for="pais"><%= tr('¿Dónde vive?', 'Where do you live?') %></label>
+      <select id="pais" name="pais" required><option value=""><%= tr('Elija un país', 'Choose a country') %></option>
+        <% countries.forEach((c) => { %><option value="<%= c.id %>" <%= country && country.id === c.id ? 'selected' : '' %>><%= L(c.name) %></option><% }) %></select></div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ver cómo se hace', 'See how it works') %></button></div>
+  </form>
+  <% if (task && country) { %></details><% } %>
+  <p class="hint"><%= tr('Orientación general, no asesoría legal. Fuente sobre la apostilla: Conferencia de La Haya (HCCH), tabla de estado del Convenio de 1961.', 'General guidance, not legal advice. Source on the apostille: Hague Conference (HCCH), status table of the 1961 Convention.') %></p>
+</section>
+<%- include('../partials/bottom') %>

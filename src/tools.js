@@ -15,6 +15,9 @@ const catalog = [
   { id: 'formalidades-societarias', group: 'operar', name: b('Chequeo de formalidades societarias', 'Corporate formalities check'), text: b('Lo que mantiene separada su empresa de su patrimonio personal.', 'What keeps your company separate from your personal assets.') },
   { id: 'registro-empleador', group: 'empleo', name: b('Lista para contratar empleados', 'Employer registration checklist'), text: b('Registros y obligaciones antes y después de su primera contratación.', 'Registrations and duties before and after your first hire.') },
   { id: 'salud-contable', group: 'operar', name: b('Chequeo de orden contable y fiscal', 'Bookkeeping health check'), text: b('Ocho preguntas sobre sus registros, comprobantes y declaraciones.', 'Eight questions on your records, receipts and returns.') },
+  { id: 'salario-de-navidad', group: 'empleo', name: b('Calculadora de salario de Navidad (doble sueldo)', 'Christmas salary calculator (double pay)'), text: b('Cuánto le toca de regalía este año y hasta cuándo deben pagársela.', 'How much Christmas pay you are owed this year and the deadline to pay it.') },
+  { id: 'costos-compra-inmueble', group: 'vivienda', name: b('Costos de comprar una casa o apartamento', 'Costs of buying a house or apartment'), text: b('Impuesto de transferencia y demás gastos antes de firmar.', 'Transfer tax and other costs before you sign.') },
+  { id: 'desde-el-exterior', group: 'vivienda', name: b('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?'), text: b('Qué trámites hacemos por usted con un poder y cómo validar ese poder donde vive.', 'Which procedures we handle for you with a power of attorney, and how to validate it where you live.') },
   { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
 ];
 
@@ -24,6 +27,7 @@ const GROUPS = [
   { id: 'operar', title: b('Para un negocio en marcha', 'Running a business') },
   { id: 'empleo', title: b('Empleo: trabajadores y empleadores', 'Employment: workers and employers') },
   { id: 'familia', title: b('Familia y patrimonio', 'Family and estate') },
+  { id: 'vivienda', title: b('Propiedades y trámites desde el exterior', 'Property and procedures from abroad') },
 ];
 
 // ---------- formation requirements ----------
@@ -304,4 +308,86 @@ function severance({ salario, inicio, fin, causa }) {
   return { years, rest, daily: r(daily), items, total: r(items.reduce((t, i) => t + i.amount, 0)), fullVacation: years >= 1 ? (years >= 5 ? 18 : 14) : 0 };
 }
 
-module.exports = { GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+// ---------- Christmas salary (Código de Trabajo, arts. 219-222) ----------
+// Art. 219: one twelfth of the ordinary salary earned in the calendar year, paid by 20 December, capped at five
+// minimum salaries; due pro rata when the contract ends earlier (art. 220). Ordinary salary: no overtime.
+function christmasErrors({ salario, inicio, fin }) {
+  const errors = [];
+  const v = require('./format').parseAmount(salario);
+  if (!Number.isFinite(v) || v <= 0) errors.push({ field: 'salario', es: 'No pudimos leer el salario. Escriba solo el monto mensual, por ejemplo 30,000.', en: 'We could not read the salary. Enter just the monthly amount, for example 30,000.' });
+  else if (v > 1e8) errors.push({ field: 'salario', es: 'Revise que sea el salario de un mes.', en: 'Check that it is the salary for one month.' });
+  if (inicio && !isoDate(inicio)) errors.push({ field: 'inicio', es: 'Escriba la fecha de ingreso como día/mes/año, por ejemplo 01/03/2026.', en: 'Enter the start date as day/month/year, for example 01/03/2026.' });
+  if (fin && !isoDate(fin)) errors.push({ field: 'fin', es: 'Escriba la fecha de salida como día/mes/año, por ejemplo 30/09/2026.', en: 'Enter the end date as day/month/year, for example 30/09/2026.' });
+  if (inicio && fin && isoDate(inicio) && isoDate(fin) && isoDate(fin) < isoDate(inicio)) errors.push({ field: 'fin', es: 'La salida debe ser después del ingreso.', en: 'The end date must be after the start date.' });
+  return errors;
+}
+function christmas({ salario, inicio, fin }, year) {
+  const v = require('./format').parseAmount(salario);
+  if (!Number.isFinite(v) || v <= 0 || v > 1e8) return null;
+  const y0 = `${year}-01-01`, y1 = `${year}-12-31`;
+  const a = isoDate(inicio) > y0 ? isoDate(inicio) : y0;
+  const z = isoDate(fin) && isoDate(fin) < y1 ? isoDate(fin) : y1;
+  const day = (iso) => Date.parse(`${iso}T00:00:00Z`) / 864e5;
+  const yearDays = day(y1) - day(y0) + 1;
+  const worked = Math.max(0, Math.min(yearDays, day(z) - day(a) + 1));
+  if (a > y1 || z < y0) return { amount: 0, months: 0, earned: 0, full: false, year, a, z };
+  const months = Math.round((worked / yearDays) * 12 * 100) / 100;
+  const r = (n) => Math.round(n * 100) / 100;
+  const earned = r(v * months);
+  return { amount: r(earned / 12), months, earned, full: worked >= yearDays, year, a, z, monthly: v, left: Boolean(isoDate(fin) && isoDate(fin) < y1) };
+}
+
+// ---------- property purchase costs ----------
+// Transfer tax: 3% of the property's value (Ley 173-07 art. 7, amending Ley 288-04 art. 20), on the higher of the
+// contract price and the DGII appraisal; the buyer pays it (DGII Normas 08-14 and 03-24).
+const TRANSFER_RATE = 0.03;
+function propertyErrors({ precio, tasacion }) {
+  const errors = [], parse = require('./format').parseAmount;
+  const p = parse(precio);
+  if (!Number.isFinite(p) || p <= 0) errors.push({ field: 'precio', es: 'Escriba el precio de compra en pesos, por ejemplo 6,500,000.', en: 'Enter the purchase price in pesos, for example 6,500,000.' });
+  else if (p > 1e11) errors.push({ field: 'precio', es: 'Revise el precio: parece demasiado alto.', en: 'Check the price: it looks too high.' });
+  if (tasacion && !(parse(tasacion) > 0)) errors.push({ field: 'tasacion', es: 'Escriba la tasación en pesos, o deje el campo vacío si no la sabe.', en: 'Enter the appraisal in pesos, or leave it empty if you do not know it.' });
+  return errors;
+}
+function propertyCosts({ precio, tasacion }) {
+  const parse = require('./format').parseAmount, p = parse(precio), t = tasacion ? parse(tasacion) : NaN;
+  if (!Number.isFinite(p) || p <= 0 || p > 1e11) return null;
+  const base = Number.isFinite(t) && t > p ? t : p;
+  return { price: p, appraisal: Number.isFinite(t) && t > 0 ? t : null, base, baseIsAppraisal: base !== p, tax: Math.round(base * TRANSFER_RATE * 100) / 100 };
+}
+
+// ---------- from abroad ----------
+// What people abroad most often need, mapped to the firm's own services (their text and price come from there).
+const ABROAD_TASKS = [
+  { id: 'vender', name: b('Vender o comprar una casa, apartamento o solar', 'Sell or buy a house, apartment or plot'), services: ['compraventa', 'firma-desde-exterior'] },
+  { id: 'herencia', name: b('Poner a mi nombre algo que heredé', 'Put an inheritance in my name'), services: ['traspaso-inmueble-heredado', 'poder'] },
+  { id: 'divorcio', name: b('Divorciarme', 'Get divorced'), services: ['divorcio'] },
+  { id: 'casarme', name: b('Casarme con alguien que está en el país', 'Marry someone who is in the DR'), services: ['matrimonio-por-poder'] },
+  { id: 'hijos', name: b('Dar la nacionalidad dominicana a mis hijos nacidos fuera', 'Get Dominican nationality for my children born abroad'), services: ['nacionalidad-descendencia'] },
+  { id: 'propiedad', name: b('Cuidar mi propiedad o cobrar el alquiler', 'Look after my property or collect the rent'), services: ['plan-propietario'] },
+  { id: 'pension', name: b('Cobrar la pensión alimenticia de mis hijos', 'Collect child support'), services: ['pension-exterior'] },
+  { id: 'documentos', name: b('Sacar o apostillar actas, títulos y documentos dominicanos', 'Get or apostille Dominican certificates and documents'), services: ['apostilla', 'plan-diaspora'] },
+  { id: 'licencia', name: b('Renovar licencia o hacer gestiones del vehículo', 'Renew a licence or handle vehicle paperwork'), services: ['licencia-conducir'] },
+  { id: 'cedula', name: b('Cédula o pasaporte dominicano', 'Dominican ID card or passport'), services: ['cedula-pasaporte'], inPerson: true },
+  { id: 'testamento', name: b('Hacer o usar un testamento con bienes en el país', 'Make or use a will with property in the DR'), services: ['testamento-extranjero'] },
+  { id: 'otro', name: b('Otra cosa', 'Something else'), services: ['plan-diaspora', 'poder'] },
+];
+// How a power signed before a notary abroad becomes valid here. The DR is party to the Hague Apostille Convention;
+// Germany, Austria, Belgium and the Netherlands objected to its accession, so between them it still takes
+// consular legalization (HCCH status table). Canada joined on 11 January 2024.
+const ABROAD_COUNTRIES = [
+  { id: 'us', name: b('Estados Unidos', 'United States'), way: 'apostille' },
+  { id: 'pr', name: b('Puerto Rico', 'Puerto Rico'), way: 'apostille' },
+  { id: 'es', name: b('España', 'Spain'), way: 'apostille' },
+  { id: 'it', name: b('Italia', 'Italy'), way: 'apostille' },
+  { id: 'fr', name: b('Francia', 'France'), way: 'apostille' },
+  { id: 'ca', name: b('Canadá', 'Canada'), way: 'apostille' },
+  { id: 'ch', name: b('Suiza', 'Switzerland'), way: 'apostille' },
+  { id: 'de', name: b('Alemania', 'Germany'), way: 'legalize' },
+  { id: 'at', name: b('Austria', 'Austria'), way: 'legalize' },
+  { id: 'be', name: b('Bélgica', 'Belgium'), way: 'legalize' },
+  { id: 'nl', name: b('Países Bajos', 'Netherlands'), way: 'legalize' },
+  { id: 'otro', name: b('Otro país', 'Another country'), way: 'check' },
+];
+
+module.exports = { christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

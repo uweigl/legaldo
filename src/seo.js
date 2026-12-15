@@ -70,6 +70,18 @@ const DESCRIPTIONS = {
     'Revise lo esencial de su planificación patrimonial en la República Dominicana: testamento, poderes, bienes y familia. Chequeo gratuito y orientativo.',
     'Review the essentials of your estate plan in the Dominican Republic: will, powers of attorney, assets and family. A free, informational check.'
   ),
+  '/herramientas/salario-de-navidad': b(
+    'Calculadora de salario de Navidad (doble sueldo o regalía pascual) en República Dominicana: cuánto le toca, proporcional si no trabajó todo el año, y fecha límite de pago.',
+    'Christmas salary (double pay) calculator for the Dominican Republic: how much you are owed, pro rata if you did not work the whole year, and the payment deadline.'
+  ),
+  '/herramientas/costos-compra-inmueble': b(
+    'Calcule el impuesto de transferencia inmobiliaria (3%) y los costos de comprar una casa, apartamento o solar en República Dominicana antes de firmar.',
+    'Work out the 3% property transfer tax and the costs of buying a house, apartment or plot in the Dominican Republic before you sign.'
+  ),
+  '/herramientas/desde-el-exterior': b(
+    'Dominicanos en el exterior: vea qué trámites puede hacer sin viajar con un poder, y si necesita apostilla o legalización consular según el país donde vive.',
+    'Dominicans abroad: see which procedures you can do without travelling using a power of attorney, and whether you need an apostille or consular legalization.'
+  ),
   '/herramientas/prestaciones-laborales': b(
     'Calculadora orientativa de prestaciones laborales en la República Dominicana: preaviso, cesantía, vacaciones y salario de Navidad. Gratis y sin registro.',
     'An indicative severance calculator for the Dominican Republic: notice, severance pay, vacation and Christmas salary. Free, with no sign-up needed.'

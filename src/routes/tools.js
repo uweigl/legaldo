@@ -76,6 +76,22 @@ r.get('/herramientas/estatutos-socios', check('estatutos-socios', T.bylawsCheck,
 r.get('/herramientas/formalidades-societarias', check('formalidades-societarias', T.formalitiesCheck, { es: 'Ocho hábitos que protegen la responsabilidad limitada.', en: 'Eight habits that protect limited liability.' }));
 r.get('/herramientas/registro-empleador', check('registro-empleador', T.employerCheck, { es: 'Marque lo que ya tiene resuelto.', en: 'Mark what you already have in place.' }));
 r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es: 'Responda pensando en los últimos doce meses.', en: 'Answer with the last twelve months in mind.' }));
+r.get('/herramientas/salario-de-navidad', (req, res) => {
+  const q = req.query, tried = q.salario !== undefined;
+  const errors = tried ? T.christmasErrors(q) : [];
+  const year = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
+  render(res, 'salario-de-navidad', 'tools/christmas', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, year, errors, result: tried && !errors.length ? T.christmas(q, year) : null });
+});
+r.get('/herramientas/costos-compra-inmueble', (req, res) => {
+  const q = req.query, tried = q.precio !== undefined;
+  const errors = tried ? T.propertyErrors(q) : [];
+  render(res, 'costos-compra-inmueble', 'tools/property', { q, errors, rate: T.TRANSFER_RATE, result: tried && !errors.length ? T.propertyCosts(q) : null });
+});
+r.get('/herramientas/desde-el-exterior', (req, res) => {
+  const task = T.ABROAD_TASKS.find((t) => t.id === req.query.tramite) || null;
+  const country = T.ABROAD_COUNTRIES.find((c) => c.id === req.query.pais) || null;
+  render(res, 'desde-el-exterior', 'tools/abroad', { tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country });
+});
 r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {
