@@ -32,8 +32,8 @@
   </div>
   <% } %>
 
-  <% if (result) { %><h2 class="t8-again no-print"><%= tr('Cambiar mis respuestas', 'Change my answers') %></h2><% } %>
-  <form method="get" action="/herramientas/tipo-de-empresa#resultado" class="form no-print">
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar mis respuestas', 'Change my answers') %></summary><% } %>
+  <form method="get" action="/herramientas/tipo-de-empresa#resultado" class="form no-print"<% if (!result) { %> data-c5-steps data-c5-of="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}') %>" data-c5-back="<%= tr('Anterior', 'Back') %>" data-c5-next="<%= tr('Siguiente', 'Next') %>"<% } %>>
     <fieldset><legend><%= tr('1. ¿Busca obtener ganancias?', '1. Is it for profit?') %></legend>
       <div class="radio-row"><%- opt('fin', 'si', 'Sí, es un negocio', 'Yes, it is a business') %><%- opt('fin', 'no', 'No, es una fundación u ONG', 'No, it is a foundation or NGO') %></div></fieldset>
     <fieldset><legend><%= tr('2. ¿Ya tiene una empresa constituida en otro país que operará aquí?', '2. Do you already have a company abroad that will operate here?') %></legend>
@@ -46,6 +46,7 @@
       <div class="radio-row"><%- opt('responsabilidad', 'si', 'Sí', 'Yes') %><%- opt('responsabilidad', 'no', 'No, prefiero lo más simple', 'No, I prefer the simplest option') %></div></fieldset>
     <div><button class="btn btn-large" type="submit"><%= tr('Ver recomendación', 'See recommendation') %></button></div>
   </form>
+  <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos sus respuestas. La recomendación se limita a las estructuras más usadas; hay otras opciones para casos especiales.', 'We do not store your answers. The recommendation covers only the most common structures; there are other options for special cases.') %></p>
 </section>
 <%- include('partials/bottom') %>

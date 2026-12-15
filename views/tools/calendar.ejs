@@ -5,11 +5,12 @@
   <h1><%= L(tool.name) %></h1>
   <p class="lead"><%= tr('Las fechas que un negocio en la República Dominicana debe recordar: impuestos, seguridad social, trabajo y registros.', 'The dates a business in the Dominican Republic has to remember: taxes, social security, labour and registries.') %></p>
   <p class="t8-note"><%= tr('No todas las obligaciones aplican a todos los negocios: por ejemplo, las de empleados solo si tiene personal. Las fechas son las habituales y pueden cambiar; confirme siempre en el calendario oficial de cada institución.', 'Not every obligation applies to every business: for example, the staff ones only if you have employees. These are the usual dates and may change; always confirm in each agency’s official calendar.') %></p>
-  <nav class="filters no-print" aria-label="<%= tr('Ir a', 'Jump to') %>">
+  <nav class="filters no-print" data-c5-tabs aria-label="<%= tr('Ir a', 'Jump to') %>">
     <% calendar.forEach((g, n) => { %><a href="#cal-<%= n %>"><%= L(g.title) %></a><% }) %><a href="#cal-siglas"><%= tr('Qué significan las siglas', 'What the acronyms mean') %></a>
   </nav>
   <% calendar.forEach((g, n) => { %>
-  <h2 id="cal-<%= n %>"><%= L(g.title) %></h2>
+  <div class="c5-panel" id="cal-<%= n %>">
+  <h2><%= L(g.title) %></h2>
   <ul class="t8-cal-list">
     <% g.items.forEach((i) => { const s = services.byId[i.service]; %>
     <li>
@@ -22,14 +23,17 @@
     </li>
     <% }) %>
   </ul>
+  </div>
   <% }) %>
-  <h2 id="cal-siglas" class="t8-h"><%= tr('Qué significan las siglas', 'What the acronyms mean') %></h2>
+  <div class="c5-panel" id="cal-siglas">
+  <h2 class="t8-h"><%= tr('Qué significan las siglas', 'What the acronyms mean') %></h2>
   <dl class="t8-legend">
     <% Object.entries(agencies).forEach(([k, v]) => { %><div><dt><%= k %></dt><dd><%= L(v) %></dd></div><% }) %>
     <div><dt>ITBIS</dt><dd><%= tr('Impuesto sobre las ventas de bienes y servicios (el «IVA» dominicano).', 'Tax on sales of goods and services (the Dominican “VAT”).') %></dd></div>
     <div><dt>IR-1, IR-2, IR-3, IR-17, IT-1, 606, 607</dt><dd><%= tr('Nombres de los formularios de la DGII para cada declaración.', 'Names of the DGII forms for each return.') %></dd></div>
     <div><dt><%= tr('Cierre fiscal', 'Fiscal year end') %></dt><dd><%= tr('El último día del año contable de su empresa; para muchas es el 31 de diciembre.', 'The last day of your company’s accounting year; for many it is 31 December.') %></dd></div>
   </dl>
+  </div>
   <p class="hint"><%= tr('Cuando la fecha cae en día no laborable pasa al siguiente día hábil. Es una orientación general, no asesoría legal.', 'A date falling on a non-working day moves to the next business day. This is general guidance, not legal advice.') %></p>
   <%- include('_share') %>
   <p class="actions no-print"><a class="btn" href="/empezar?servicio=cumplimiento"><%= tr('Que la firma lleve mi cumplimiento', 'Have the firm run my compliance') %></a> <a class="btn btn-ghost" href="/herramientas/salud-empresa"><%= tr('Hacer el chequeo legal', 'Take the legal checkup') %></a></p>

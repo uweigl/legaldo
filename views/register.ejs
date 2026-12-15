@@ -1,7 +1,7 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section">
   <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
-  <p class="lead"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
+  <p class="lead calm3-desk<%= locals.next && next.startsWith('/portal/consulta') ? ' calm3-dup' : '' %>"><%= tr('Su portal privado para agendar consultas, enviar documentos y seguir sus casos.', 'Your private portal to book consultations, send documents and follow your cases.') %></p>
   <%- include('partials/errors') %>
   <% if (errors && errors.some((e) => e.exists)) { %>
   <div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %><%= next ? '&next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar con ese correo', 'Sign in with that email') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password') %></a></p></div>

@@ -36,15 +36,12 @@
     <% if (c.client_currency === 'usd') { %><span>💱 <%= tr('Ve precios en US$', 'Sees prices in US$') %></span><% } %>
   </p>
 
-  <nav class="jump ux6-jump" aria-label="<%= tr('Secciones del caso', 'Case sections') %>">
-    <a href="#honorarios">💰 <%= tr('Honorarios', 'Fees') %></a><a href="#estado">🚦 <%= tr('Estado', 'Status') %></a><a href="#mensajes">💬 <%= tr('Mensajes', 'Messages') %></a><a href="#documentos">📁 <%= tr('Documentos', 'Documents') %></a><a href="#cliente">👤 <%= tr('Cliente', 'Client') %></a><a href="#notas">🔒 <%= tr('Notas', 'Notes') %></a>
+  <nav class="jump c6-tabs" data-c6-tabs aria-label="<%= tr('Secciones del caso', 'Case sections') %>">
+    <a href="#resumen" data-c6-tab="resumen">🦉 <%= tr('Resumen', 'Summary') %></a><a href="#mensajes" data-c6-tab="mensajes">💬 <%= tr('Mensajes', 'Messages') %></a><a href="#honorarios" data-c6-tab="honorarios">💰 <%= tr('Honorarios', 'Fees') %></a><a href="#estado" data-c6-tab="estado">🚦 <%= tr('Estado', 'Status') %></a><a href="#documentos" data-c6-tab="documentos">📁 <%= tr('Documentos', 'Documents') %></a><a href="#cliente" data-c6-tab="cliente">👤 <%= tr('Cliente y notas', 'Client and notes') %></a>
   </nav>
 
-  <%- include('../partials/leo-file-admin') %>
-
-
   <% if (next) { %>
-  <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>">
+  <section class="next c6-next <%= next.wait ? 'next-wait' : 'next-act' %>" id="resumen" data-c6-pane="resumen">
     <span class="next-icon" aria-hidden="true"><%= next.icon %></span>
     <div class="next-body">
       <p class="eyebrow"><%= next.wait ? tr('Le toca al cliente', 'The client’s turn') : tr('Le toca a usted', 'Your turn') %></p>
@@ -55,14 +52,18 @@
   </section>
   <% } %>
 
-  <div class="two-col">
+  <div data-c6-pane="resumen"<% if (!next) { %> id="resumen"<% } %>>
+  <%- include('../partials/leo-file-admin') %>
+  </div>
+
+  <div class="two-col c6-case">
     <div class="col-main">
-      <section class="panel">
+      <section class="panel" data-c6-pane="resumen">
         <h2>🗣️ <%= tr('Lo que pide el cliente', 'What the client asks') %></h2>
         <p class="pre big-quote"><%= c.description %></p>
       </section>
 
-      <section class="panel panel-accent" id="honorarios">
+      <section class="panel panel-accent" id="honorarios" data-c6-pane="honorarios">
         <h2>💰 <%= tr('Honorarios', 'Fees') %></h2>
         <% if (c.quote_amount) { const proof = c.documents.find((d) => d.label === 'payment'); %>
           <p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p>
@@ -111,8 +112,10 @@
         <% } %>
       </section>
 
-      <section class="panel" id="estado">
+      <section class="panel" id="estado" data-c6-pane="estado">
         <h2>🚦 <%= tr('Estado del caso', 'Case status') %></h2>
+        <p class="c6-state"><span class="badge badge-<%= c.status %>"><span aria-hidden="true"><%= STATUS_ICON[c.status] %></span> <%= caseLabel(c) %></span></p>
+        <details class="c6-fold" data-c6-auto><summary><%= tr('Cambiar el estado o dejar una nota', 'Change the status or leave a note') %></summary>
         <form method="post" action="<%= base %>/estado" class="stack" data-ux6-status data-current="<%= c.status %>" data-client="<%= c.client_name %>">
           <%- csrfField %>
           <div class="status-grid">
@@ -126,14 +129,17 @@
           <textarea id="note" name="note" rows="2" maxlength="2000"></textarea>
           <div><button class="btn btn-large" type="submit"><%= tr('Guardar y avisar al cliente', 'Save and notify the client') %></button></div>
         </form>
+        </details>
       </section>
 
+      <div data-c6-pane="mensajes">
       <p class="ux6-writeto">✍️ <%= tr('Le escribe a', 'You are writing to') %> <strong><%= c.client_name %></strong> · <%= tr('lee en', 'reads in') %> <strong><%= langName %></strong><% if (prefName) { %> · <%= tr('prefiere', 'prefers') %> <strong><%= prefName %></strong><% } %>.
         <%= tr('Cada mensaje le llega también como aviso por correo, sin el texto.', 'Each message also reaches them as an email notice, without the text.') %>
         <% if (clientLang !== lang) { %><span class="ux6-flag"><%= tr('Sus avisos por correo salen en ' + langName + '; lo que usted escribe no se traduce.', 'Their email notices go out in ' + langName + '; what you write is not translated.') %></span><% } %></p>
       <%- include('../partials/thread', { base }) %>
+      </div>
 
-      <section class="panel" id="documentos">
+      <section class="panel" id="documentos" data-c6-pane="documentos">
         <h2>📁 <%= tr('Documentos', 'Documents') %></h2>
         <% if (checklist.length) { const done = checklist.filter((x) => x.files.length).length; %>
         <div class="doc-progress"><strong><%= done %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos del cliente recibidos', 'client documents received') %>
@@ -147,9 +153,9 @@
         </ol>
         <% } %>
         <% if (!finished) { const pending = checklist.filter((x) => !x.files.length); %>
-        <form method="post" action="<%= base %>/pedir" class="stack ux6-ask" id="pedir" data-ux6-ask>
+        <details class="c6-fold c6-ask" id="pedir"><summary>🙋 <%= tr('Pedir un documento o un dato', 'Ask for a document or a detail') %></summary>
+        <form method="post" action="<%= base %>/pedir" class="stack ux6-ask" data-ux6-ask>
           <%- csrfField %>
-          <h3>🙋 <%= tr('Pedir un documento o un dato', 'Ask for a document or a detail') %></h3>
           <% if (pending.length) { %>
           <fieldset class="ux6-picks"><legend><%= tr('Pendientes de la lista (toque los que necesita ya)', 'Pending from the list (tap the ones you need now)') %></legend>
             <% pending.forEach((x) => { %><label><input type="checkbox" name="items" value="<%= x.i %>"><span><%= L(x.label) %></span></label><% }) %>
@@ -163,6 +169,7 @@
             <%= tr('El caso pasa a «Esperando al cliente»; cuando lo reciba, cambie el estado.', 'The case moves to “Waiting on client”; change the status once you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Pedir a ' + firstName, 'Ask ' + firstName) %></button></div>
         </form>
+        </details>
         <% } %>
         <h3><%= tr('Enviar al cliente', 'Send to the client') %></h3>
         <div class="drop-pair"><%- dropzone(false) %><%- dropzone(true) %></div>
@@ -186,7 +193,7 @@
       </section>
     </div>
 
-    <aside class="col-side">
+    <aside class="col-side" data-c6-pane="cliente">
       <section class="panel" id="cliente">
         <h2>👤 <%= c.client_name %></h2>
         <p class="hint"><%= c.client_country || '' %></p>

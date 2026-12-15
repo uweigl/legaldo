@@ -6,7 +6,6 @@
      const until = (m) => m <= 0 ? '' : m < 60 ? tr('en ' + m + ' min', 'in ' + m + ' min') : m < 1440 ? tr('en ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''), 'in ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '')) : '';
      const toConfirm = groups.today.concat(groups.upcoming).filter((k) => k.status === 'requested').length;
      const noLink = groups.today.concat(groups.upcoming).filter((k) => k.status === 'confirmed' && k.mode === 'video' && !k.meeting_link).length; %>
-  <p class="ux6-tz">🕓 <%= tr('Todas las horas son de Santo Domingo (hora dominicana). Cada cliente ve además la hora de su propio dispositivo al reservar.', 'All times are Santo Domingo time (Dominican time). Each client also sees their own device’s time when booking.') %></p>
 
   <% if (rows.length) { %>
   <ul class="ux6-summary" aria-label="<%= tr('Resumen', 'Summary') %>">
@@ -89,8 +88,10 @@
   <% } %>
   <% } %>
 
-  <section class="panel" id="disponibilidad">
-    <h2>🏖️ <%= tr('Días no disponibles', 'Days off') %></h2>
+  <p class="ux6-tz c6-tz">🕓 <%= tr('Todas las horas son de Santo Domingo (hora dominicana). Cada cliente ve además la hora de su propio dispositivo al reservar.', 'All times are Santo Domingo time (Dominican time). Each client also sees their own device’s time when booking.') %></p>
+
+  <details class="panel c6-panel-fold" id="disponibilidad">
+    <summary><span aria-hidden="true">🏖️</span> <%= tr('Días no disponibles', 'Days off') %> <span class="count"><%= blocked.length %></span></summary>
     <p class="hint"><%= tr('En estas fechas no se ofrecen horarios de consulta (feriados, audiencias, vacaciones). El horario habitual es de lunes a viernes, 9:00 a. m. a 5:00 p. m., hora dominicana. Bloquear un día no cancela las consultas que ya estén reservadas.', 'No consultation times are offered on these dates (holidays, hearings, vacation). Regular hours are Monday to Friday, 9:00 am to 5:00 pm, Dominican time. Blocking a day does not cancel consultations already booked.') %></p>
     <% if (blocked.length) { %>
       <ul class="doc-list">
@@ -120,6 +121,6 @@
       </div>
       <div><button class="btn btn-large" name="action" value="add" type="submit"><%= tr('Bloquear día', 'Block day') %></button></div>
     </form>
-  </section>
+  </details>
 </section>
 <%- include('../partials/bottom') %>

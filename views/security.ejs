@@ -1,32 +1,42 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section">
+<section class="wrap narrow section c6-security">
   <p class="eyebrow"><%= tr('Seguridad', 'Security') %></p>
   <h1><%= tr('Cómo protegemos su información', 'How we protect your information') %></h1>
   <p class="lead"><%= tr('Sus asuntos legales están cubiertos por el secreto profesional del abogado. Estas son las medidas técnicas que lo acompañan.', 'Your legal matters are covered by lawyer–client confidentiality. These are the technical measures behind it.') %></p>
-  <h2><%= tr('Su cuenta', 'Your account') %></h2>
+  <details class="c6-fold">
+  <summary><h2><%= tr('Su cuenta', 'Your account') %></h2></summary>
   <ul>
     <li><%= tr('Las contraseñas se guardan cifradas de forma irreversible; nadie en la firma puede verlas.', 'Passwords are stored with one-way hashing; nobody at the firm can see them.') %></li>
     <li><%= tr('Al cambiar la contraseña se cierran las sesiones en sus otros dispositivos.', 'Changing your password signs you out on your other devices.') %></li>
     <li><%= tr('Los intentos de ingreso están limitados para frenar ataques.', 'Sign-in attempts are limited to slow down attacks.') %></li>
   </ul>
-  <h2><%= tr('Sus documentos', 'Your documents') %></h2>
+  </details>
+  <details class="c6-fold">
+  <summary><h2><%= tr('Sus documentos', 'Your documents') %></h2></summary>
   <ul>
     <li><%= tr('Solo usted y la firma pueden abrir los archivos de su caso.', 'Only you and the firm can open the files in your case.') %></li>
     <li><%= tr('Los correos que enviamos no incluyen detalles del caso: solo avisan que hay algo nuevo en el portal.', 'Our emails never include case details: they only say something new is waiting in the portal.') %></li>
     <li><%= tr('Cada firma electrónica deja constancia de fecha, hora y huella del documento.', 'Each electronic signature records date, time and a fingerprint of the document.') %></li>
   </ul>
-  <h2><%= tr('Sin rastreadores', 'No trackers') %></h2>
+  </details>
+  <details class="c6-fold">
+  <summary><h2><%= tr('Sin rastreadores', 'No trackers') %></h2></summary>
   <p><%= tr('Este sitio no usa publicidad, redes de seguimiento ni programas de terceros.', 'This site uses no advertising, tracking networks or third-party scripts.') %></p>
   <p><%= tr('Si busca algo en el sitio y no hay resultados, guardamos solo las palabras buscadas, sin ningún dato suyo, para saber qué servicios hacen falta.', 'If you search the site and nothing is found, we keep only the words searched, with no data about you, to learn which services are missing.') %></p>
   <p><%= tr('Las herramientas gratuitas no guardan lo que usted escribe.', 'The free tools do not store what you enter.') %> <a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a></p>
-  <h2><%= tr('Cuídese del fraude', 'Beware of fraud') %></h2>
+  </details>
+  <details class="c6-fold" open>
+  <summary><h2><%= tr('Cuídese del fraude', 'Beware of fraud') %></h2></summary>
   <p><%= tr('La firma nunca le pedirá su contraseña. Los datos bancarios para pagar solo aparecen dentro de su portal; desconfíe de cuentas distintas enviadas por correo o mensaje y confírmelas con nosotros.', 'The firm will never ask for your password. Bank details for payment appear only inside your portal; distrust different accounts sent by email or message and confirm them with us.') %></p>
-  <h2><%= tr('Lo que usted puede hacer', 'What you can do') %></h2>
+  </details>
+  <details class="c6-fold">
+  <summary><h2><%= tr('Lo que usted puede hacer', 'What you can do') %></h2></summary>
   <ul>
     <li><%= tr('Use una contraseña que no use en otro sitio.', 'Use a password you do not use anywhere else.') %></li>
     <li><%= tr('En un dispositivo compartido, cierre la sesión al terminar.', 'On a shared device, sign out when you finish.') %></li>
     <li><%= tr('Revise de vez en cuando los ingresos a su cuenta', 'Check the sign-ins to your account from time to time') %><% if (user) { %>: <a href="/cuenta#actividad"><%= tr('ver la actividad de mi cuenta', 'see my account activity') %></a><% } else { %> <%= tr('en «Mi cuenta».', 'under “My account”.') %><% } %></li>
   </ul>
+  </details>
   <p><%= tr('¿Recibió algo sospechoso a nombre de la firma?', 'Did you receive something suspicious in the firm’s name?') %> <a href="/contacto"><%= tr('Avísenos por la página de contacto', 'Tell us through the contact page') %></a>.</p>
 </section>
 <%- include('partials/bottom') %>

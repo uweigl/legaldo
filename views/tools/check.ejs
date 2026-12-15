@@ -32,9 +32,9 @@
     <%- include('_share', { shareNote: tr('El enlace incluye sus respuestas. Nosotros no las guardamos.', 'The link includes your answers. We do not store them.') }) %>
   </div>
   <% } %>
-  <% if (result) { %><h2 class="t8-again no-print"><%= tr('Cambiar mis respuestas', 'Change my answers') %></h2><% } %>
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar mis respuestas', 'Change my answers') %></summary><% } %>
   <p class="no-print"><%= L(intro) %> <%= tr('Si no está seguro de algo, marque «No sé».', 'If you are unsure about something, choose “Not sure”.') %></p>
-  <form method="get" action="<%= path %>#resultado" class="form no-print" data-t8-check>
+  <form method="get" action="<%= path %>#resultado" class="form no-print" data-t8-check<% if (!result) { %> data-c5-steps data-c5-of="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}') %>" data-c5-back="<%= tr('Anterior', 'Back') %>" data-c5-next="<%= tr('Siguiente', 'Next') %>"<% } %>>
     <p class="t8-progress" data-t8-progress data-of="<%= tr('de', 'of') %>" data-label="<%= tr('respondidas', 'answered') %>" aria-live="polite" hidden></p>
     <% questions.forEach((x, i) => { %>
       <fieldset <%- x.onlyIf ? 'data-only-if="' + x.onlyIf + '"' : '' %>><legend><%= L(x.text) %></legend>
@@ -46,6 +46,7 @@
     <% }) %>
     <div><button class="btn btn-large" type="submit"><%= tr('Ver resultado', 'See result') %></button></div>
   </form>
+  <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos sus respuestas. ', 'We do not store your answers. ') %><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
 </section>
 <%- include('../partials/bottom') %>

@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<section class="wrap narrow section">
+<section class="wrap narrow section c6-about">
   <p class="eyebrow"><%= tr('Sobre la firma', 'About the firm') %></p>
   <h1><%= tr('Una firma de abogados que trabaja donde usted está', 'A law firm that works wherever you are') %></h1>
   <p class="lead"><%= tr(`${firm.name} es una firma dominicana que presta sus servicios en línea: usted explica su caso, recibe un precio por escrito y sigue cada paso desde su portal.`, `${firm.name} is a Dominican law firm that works online: you explain your case, get a written price and follow every step from your portal.`) %></p>
@@ -18,12 +18,14 @@
   <p><strong><%= firm.lawyer.name %></strong><br><% if (has.bar) { %><%= firm.lawyer.bar %><br><% } %><%= firm.address %></p>
   <p><%= tr('Cada caso lo dirige un abogado inscrito en el Colegio de Abogados de la República Dominicana, sujeto al secreto profesional.', 'Every case is led by a lawyer admitted to the Dominican Bar Association and bound by professional secrecy.') %></p>
   <% if (photos.office) { %><img class="photo" src="<%= photos.office %>" alt="<%= tr('Oficina de la firma', 'The firm’s office') %>" loading="lazy"><% } %>
-  <h2><%= tr('Cómo trabajamos', 'How we work') %></h2>
+  <details class="c6-fold">
+  <summary><h2><%= tr('Cómo trabajamos', 'How we work') %></h2></summary>
   <ul>
     <li><%= tr('Precios publicados: sabe lo que paga antes de contratar.', 'Published prices: you know what you pay before you hire.') %></li>
     <li><%= tr('Sin visitas a la oficina: documentos, firmas y mensajes en su portal.', 'No office visits: documents, signatures and messages in your portal.') %></li>
     <li><%= tr('Atención en español e inglés, también para quien vive fuera del país.', 'Service in Spanish and English, including for people living abroad.') %></li>
   </ul>
+  </details>
   <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a> <a class="btn btn-ghost" href="/contacto"><%= tr('Contacto', 'Contact') %></a></p>
 </section>
 <%- include('partials/bottom') %>

@@ -47,7 +47,7 @@ function helpers(lang) {
     tr,
     L,
     money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
-    price: (p) => (p && p.n ? `${p.n}% ${tr(p.of.es, p.of.en)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Por cotización', 'By quote')),
+    price: (p) => (p && p.n ? `${p.n}% ${tr(p.of.es, p.of.en)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you')),
     fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
     fmtDateTime: (iso) =>
       new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),

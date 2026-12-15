@@ -2741,3 +2741,594 @@ try {
     }
   }
 })();
+
+
+/* ===== Calm layer 1: home page ===== */
+/* calm-1: home page folds. Everything here only hides or reveals; without JS the page shows it all. */
+(() => {
+  'use strict';
+  const phone = matchMedia('(max-width: 640px)');
+
+  // A block that waits behind a button on a phone (the CSS only folds it there)
+  document.querySelectorAll('[data-c1-fold]').forEach((el, n) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'c1-fold-btn'; btn.textContent = el.dataset.c1Fold;
+    if (!el.id) el.id = 'c1-fold-' + n;
+    btn.setAttribute('aria-controls', el.id);
+    const set = (open) => { btn.setAttribute('aria-expanded', String(open)); el.classList.toggle('c1-folded', !open); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    el.before(btn); set(false);
+  });
+
+  // A long grid shows its first rows (six items on a phone, eight wider); one button brings the rest
+  document.querySelectorAll('[data-c1-more]').forEach((grid) => {
+    if (grid.children.length <= 9) return;
+    const folded = () => [...grid.children].filter((c) => getComputedStyle(c).display === 'none');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'c1-more-btn'; btn.textContent = grid.dataset.c1More;
+    btn.setAttribute('aria-expanded', 'false');
+    if (grid.id) btn.setAttribute('aria-controls', grid.id);
+    btn.addEventListener('click', () => {
+      const first = folded()[0];
+      grid.classList.add('c1-all'); btn.hidden = true;
+      const next = first && first.querySelector('a, button');
+      if (next) next.focus({ preventScroll: true });
+    });
+    grid.classList.add('c1-more-ready'); grid.after(btn);
+  });
+
+  // Title-first lists on a phone: the title is the button, the detail opens under it
+  const accs = [...document.querySelectorAll('[data-c1-acc] > li')].map((li, n) => ({ li, head: li.querySelector('strong'), body: li.querySelector('span'), n })).filter((a) => a.head && a.body);
+  const syncAcc = () => accs.forEach((a) => {
+    const btn = a.head.querySelector('.c1-acc-btn');
+    if (phone.matches && !btn) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'c1-acc-btn';
+      const label = document.createElement('span'); label.textContent = a.head.textContent; b.append(label);
+      if (!a.body.id) a.body.id = 'c1-acc-' + a.n;
+      b.setAttribute('aria-controls', a.body.id); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); a.li.classList.toggle('c1-acc-closed', !open); });
+      a.head.textContent = ''; a.head.append(b); a.li.classList.add('c1-acc-closed');
+    } else if (!phone.matches && btn) {
+      a.head.textContent = btn.textContent; a.li.classList.remove('c1-acc-closed');
+    }
+  });
+  if (accs.length) { syncAcc(); phone.addEventListener('change', syncAcc); }
+
+  // Quotes change only when the reader asks
+  document.querySelectorAll('[data-c1-quotes]').forEach((stage) => {
+    const qs = [...stage.children], nav = stage.parentNode.querySelector('.c1-quote-nav');
+    if (qs.length < 2 || !nav) return;
+    const dots = [...nav.querySelectorAll('.c1-dots i')];
+    let i = Math.max(0, qs.findIndex((q) => q.classList.contains('is-on')));
+    stage.setAttribute('aria-live', 'polite');
+    nav.querySelectorAll('[data-c1-quote-step]').forEach((btn) => {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        qs[i].classList.remove('is-on'); if (dots[i]) dots[i].classList.remove('is-on');
+        i = (i + Number(btn.dataset.c1QuoteStep) + qs.length) % qs.length;
+        qs[i].classList.add('is-on'); if (dots[i]) dots[i].classList.add('is-on');
+      });
+    });
+  });
+})();
+
+
+/* ===== Calm layer 2: services, areas and a service ===== */
+// Calm 2: finding and reading about a service.
+(function () {
+  'use strict';
+  var doc = document;
+  var phone = window.matchMedia ? matchMedia('(max-width: 640px)') : { matches: false };
+
+  // Catalogue on a phone: a closed area shows one service, so "show more" continues at the second
+  var cat = doc.querySelector('[data-cat]');
+  if (cat) {
+    cat.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-cat-more]');
+      if (!btn || !phone.matches) return;
+      var g = btn.closest('[data-cat-group]');
+      if (!g || !g.classList.contains('is-open')) return;
+      var next = g.querySelectorAll('.cat-row')[1];
+      var a = next && next.querySelector('a');
+      if (a) a.focus({ preventScroll: true });
+    });
+  }
+
+  // Area page: the first few services, the rest on request
+  var list = doc.querySelector('[data-a2-list]');
+  var more = doc.querySelector('[data-a2-more]');
+  if (list && more) {
+    list.classList.add('is-ready');
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      var open = !list.classList.contains('is-open');
+      var rows = [].slice.call(list.querySelectorAll('.a2-row'));
+      var firstNew = open ? rows.filter(function (r) { return !r.offsetParent; })[0] : null;
+      list.classList.toggle('is-open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? more.dataset.opened : more.dataset.closed;
+      if (open) { var a = firstNew && firstNew.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+      else if (list.getBoundingClientRect().top < 0) (doc.getElementById('servicios') || list).scrollIntoView({ block: 'start' });
+    });
+  }
+
+  // A link straight to a folded section opens it
+  var openHash = function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var t; try { t = doc.getElementById(id); } catch (e) { return; }
+    var d = t && t.closest('details.c2-fold');
+    if (d) d.open = true;
+  };
+  addEventListener('hashchange', openHash);
+  openHash();
+})();
+
+
+/* ===== Calm layer 3: starting a case and getting in ===== */
+/* Calm 3: starting a case and getting in. Loaded after app.js on every page; everything here is optional
+   polish (without it the pages show everything). */
+(function () {
+  'use strict';
+  var doc = document;
+
+  // ---- The service picker on a phone: the 13 areas wait behind one control ----
+  var tiles = doc.querySelector('[data-pk-tiles]'), fold = tiles && tiles.querySelector('[data-calm3-areas]');
+  var pk = tiles && tiles.closest('[data-pk]');
+  if (fold && pk && pk.classList.contains('pk-js')) {
+    var open = function (on) {
+      tiles.classList.toggle('is-open', on);
+      fold.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    fold.hidden = false;
+    tiles.classList.add('calm3-fold');
+    open(false);
+    fold.addEventListener('click', function () {
+      var on = fold.getAttribute('aria-expanded') !== 'true';
+      open(on);
+      if (on) { var first = tiles.querySelector('.pk-tile'); if (first && first.offsetParent) first.focus({ preventScroll: true }); }
+    });
+    // Coming back from an area or from "no results" lands on the grid (the picker focuses a tile there), so it must be open.
+    // Capture phase: this runs before the picker's own handler looks for the tile to focus.
+    pk.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-pk-back]');
+      if (b) open(true);
+    }, true);
+  }
+
+  // ---- Leo's live bubble: full size where he is introduced, a slim strip once it sticks to the top ----
+  var guide = doc.querySelector('.guide-live');
+  if (guide && 'IntersectionObserver' in window) {
+    var mark = doc.createElement('span'); mark.className = 'calm3-mark'; mark.setAttribute('aria-hidden', 'true');
+    guide.before(mark);
+    var stuck = false;
+    var set = function (on) {
+      if (on === stuck) return; stuck = on;
+      if (on) {
+        // keep the page from jumping: the room the full bubble took stays reserved below the slim one
+        var before = guide.offsetHeight, mb = parseFloat(getComputedStyle(guide).marginBottom) || 0;
+        guide.classList.add('is-stuck');
+        guide.style.setProperty('margin-bottom', (mb + before - guide.offsetHeight) + 'px');
+      } else {
+        guide.classList.remove('is-stuck');
+        guide.style.removeProperty('margin-bottom');
+      }
+    };
+    var top = parseFloat(getComputedStyle(guide).top) || 72;
+    var io = new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      set(!e.isIntersecting && e.boundingClientRect.top < top + 1);
+    }, { rootMargin: '-' + Math.round(top) + 'px 0px 0px 0px', threshold: 0 });
+    io.observe(mark);
+  }
+})();
+
+
+/* ===== Calm layer 4: the client portal ===== */
+/* ===== Calm 4: the signed-in client's portal (case, booking, account) ===== */
+(function () {
+  'use strict';
+  var doc = document;
+  var phone = matchMedia('(max-width: 760px)').matches;
+  var calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = (function () { try { return window.sessionStorage; } catch (_) { return null; } })();
+
+  // ---------- A case: its sections are tabs on every screen, opening on the one that matters now ----------
+  var jump = doc.querySelector('.case-jump');
+  if (jump) {
+    var all = [].slice.call(jump.querySelectorAll('a[href^="#"]'));
+    var links = all, panels;
+    if (!phone) {
+      // wide screen: the main column becomes tabs; what sits in the side column (the history) stays in view
+      links = all.filter(function (a) { var p = doc.getElementById(a.getAttribute('href').slice(1)); return p && p.closest('.col-main'); });
+      all.forEach(function (a) { if (links.indexOf(a) < 0) a.classList.add('calm4-side'); });
+    }
+    panels = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+    if (links.length > 1 && panels.every(Boolean)) {
+      var show = function (i) {
+        panels.forEach(function (p, j) { p.classList.toggle('calm-off', j !== i); });
+        links.forEach(function (a, j) { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      };
+      var find = function (hash) {
+        var t = null;
+        try { t = hash && hash.length > 1 && doc.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) { t = null; }
+        if (!t) return -1;
+        for (var i = 0; i < panels.length; i++) if (panels[i] === t || panels[i].contains(t)) return i;
+        return -1;
+      };
+      var fromHash = find(location.hash);
+      var wanted = find('#' + (jump.getAttribute('data-calm4-tab') || ''));
+      if (phone) {
+        // app.js already made the tabs here; it only needs to open on the right one
+        if (fromHash < 0 && wanted >= 0) show(wanted);
+      } else {
+        jump.classList.add('is-tabs');
+        show(fromHash >= 0 ? fromHash : wanted >= 0 ? wanted : 0);
+        if (fromHash >= 0) setTimeout(function () { var t = doc.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }, 0);
+        doc.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+          var i = find(a.getAttribute('href')); if (i < 0) return;
+          show(i);
+          if (jump.contains(a)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+        });
+        addEventListener('hashchange', function () { var i = find(location.hash); if (i >= 0) show(i); });
+      }
+    }
+
+    // A file given to Leo in his "right now" card: come back to that card, where the next thing is waiting
+    var KEY = 'calm4-now', now = doc.querySelector('.leo-now'), file = doc.getElementById('expediente');
+    if (now && store) {
+      var mark = function () { try { store.setItem(KEY, String(Date.now())); } catch (_) { /* private mode */ } };
+      now.addEventListener('change', function (e) { if (e.target.type === 'file') mark(); });
+      now.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form.drop')) mark(); }, true);
+    }
+    if (store && file) {
+      var at = 0;
+      try { at = Number(store.getItem(KEY)) || 0; store.removeItem(KEY); } catch (_) { at = 0; }
+      if (at && Date.now() - at < 2 * 60e3 && location.hash === '#documentos' && !doc.querySelector('.flash-error')) {
+        history.replaceState(null, '', '#expediente');
+        setTimeout(function () { file.scrollIntoView(); }, 60);
+      }
+    }
+  }
+
+  // ---------- Booking: first the time; how to meet and the topic come once a time is chosen ----------
+  var book = doc.querySelector('form[data-ux4-book]');
+  if (book) {
+    var later = [].slice.call(book.querySelectorAll('[data-calm4-later]'));
+    var pick = book.querySelector('[data-calm4-pick]');
+    var chosen = function () { return book.querySelector('input[name="slot"]:checked'); };
+    if (later.length && !chosen() && !doc.querySelector('.flash-error, [data-errors]')) {
+      later.forEach(function (el) { el.classList.add('calm-off'); });
+      if (pick) pick.hidden = false;
+      var reveal = function (move) {
+        if (!later[0].classList.contains('calm-off')) return;
+        later.forEach(function (el) { el.classList.remove('calm-off'); el.classList.add('calm-in'); });
+        if (pick) pick.hidden = true;
+        if (move) {
+          var r = later[0].getBoundingClientRect();
+          if (r.top > innerHeight * 0.55) later[0].scrollIntoView({ block: 'start', behavior: calmMotion ? 'auto' : 'smooth' });
+        }
+      };
+      book.addEventListener('change', function (e) { if (e.target.name === 'slot') reveal(true); });
+      book.addEventListener('submit', function () { reveal(false); }, true);
+      // a browser that restores a chosen time on "back" shows the rest at once
+      addEventListener('pageshow', function () { if (chosen()) reveal(false); });
+    }
+  }
+
+  // ---------- Account: one section open at a time ----------
+  var acct = doc.querySelector('.acct');
+  var parts = acct ? [].slice.call(acct.querySelectorAll('.form[id]')).filter(function (f) { return f.querySelector('fieldset > legend h2'); }) : [];
+  if (parts.length > 1) {
+    var rows = parts.map(function (part) {
+      var set = part.querySelector('fieldset'), legend = set.querySelector('legend'), h = legend.querySelector('h2');
+      var body = doc.createElement('div'); body.className = 'calm4-acc-body'; body.id = part.id + '-body';
+      [].slice.call(set.childNodes).forEach(function (n) { if (n !== legend) body.appendChild(n); });
+      set.appendChild(body);
+      var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'calm4-acc-btn'; btn.setAttribute('aria-controls', body.id);
+      var label = doc.createElement('span'); while (h.firstChild) label.appendChild(h.firstChild);
+      btn.appendChild(label); h.appendChild(btn);
+      return { part: part, body: body, btn: btn };
+    });
+    var open = function (i, anim) {
+      rows.forEach(function (r, j) {
+        var on = j === i;
+        r.btn.setAttribute('aria-expanded', String(on));
+        r.body.classList.toggle('calm-off', !on);
+        r.body.classList.toggle('calm-in', on && !!anim);
+      });
+    };
+    var which = function (hash) {
+      var t = null;
+      try { t = hash && hash.length > 1 && doc.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) { t = null; }
+      if (!t) return -1;
+      for (var i = 0; i < rows.length; i++) if (rows[i].part === t || rows[i].part.contains(t)) return i;
+      return -1;
+    };
+    // open on: the section with the error, else the one in the address, else the first
+    var start = -1, bad = doc.querySelector('[data-errors] li[data-field]');
+    if (bad) {
+      var field = acct.querySelector('[name="' + bad.getAttribute('data-field') + '"]');
+      if (field) for (var k = 0; k < rows.length; k++) if (rows[k].part.contains(field)) start = k;
+    }
+    if (start < 0) start = which(location.hash);
+    acct.classList.add('calm4-acc');
+    var nav = acct.querySelector('.acct-jump'); if (nav) nav.classList.add('calm-off'); // the section headings are the menu now
+    open(start < 0 ? 0 : start, false);
+    rows.forEach(function (r, i) {
+      r.btn.addEventListener('click', function () {
+        var isOpen = r.btn.getAttribute('aria-expanded') === 'true';
+        open(isOpen ? -1 : i, true);
+        if (!isOpen) {
+          var top = r.part.getBoundingClientRect().top;
+          if (top < 70 || top > innerHeight * 0.6) r.part.scrollIntoView({ block: 'start', behavior: calmMotion ? 'auto' : 'smooth' });
+        }
+      });
+    });
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var i = which(a.getAttribute('href')); if (i >= 0) open(i, true);
+    });
+    addEventListener('hashchange', function () { var i = which(location.hash); if (i >= 0) open(i, true); });
+    // a required field in a closed section can never block a form: each section is its own form
+  }
+})();
+
+
+/* ===== Calm layer 5: free resources ===== */
+// Calm layer 5: free resources (tools, templates, guides, glossary, questions, verifier).
+// Everything here only folds what the page already shows; without this script the pages show it all.
+(function () {
+  'use strict';
+  var OFF = 'c5-off';
+  var plain = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var byHash = function (hash) {
+    if (!hash || hash.length < 2) return null;
+    var raw = hash.slice(1), el = document.getElementById(raw);
+    if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (e) { el = null; } }
+    return el;
+  };
+  document.documentElement.classList.add('c5-js');
+
+  // ---------- One group at a time ----------
+  // A row of chips that used to jump down a long page now shows only the chosen group.
+  var tabsets = [];
+  document.querySelectorAll('nav[data-c5-tabs]').forEach(function (nav) {
+    if (nav.hidden) return; // a search made on the server is already showing its own results
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var panels = links.map(function (a) { return byHash(a.getAttribute('href')); });
+    if (links.length < 2 || panels.some(function (p) { return !p; })) return;
+    var set = { nav: nav, links: links, panels: panels, current: 0, paused: false };
+    set.draw = function () {
+      panels.forEach(function (p, i) { p.classList.toggle(OFF, !set.paused && i !== set.current); });
+      links.forEach(function (a, i) { if (!set.paused && i === set.current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    set.pick = function (i) { set.current = i; set.draw(); };
+    set.pause = function (on) { set.paused = on; set.draw(); };
+    // A link to a group, or to something inside one, opens that group
+    set.fromHash = function (scroll) {
+      var el = byHash(location.hash);
+      if (!el) return false;
+      var i = panels.findIndex(function (p) { return p === el || p.contains(el); });
+      if (i < 0) return false;
+      set.pick(i);
+      if (scroll && el !== panels[i]) {
+        el.classList.add('c5-hit');
+        el.scrollIntoView({ block: 'center' });
+      }
+      return true;
+    };
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        set.pick(i);
+        try { history.replaceState(null, '', a.getAttribute('href')); } catch (_) { /* stays on the same address */ }
+      });
+    });
+    nav.classList.add('c5-tabs');
+    if (!set.fromHash(true)) set.draw();
+    tabsets.push(set);
+  });
+  if (tabsets.length) addEventListener('hashchange', function () { tabsets.forEach(function (s) { s.fromHash(true); }); });
+  // Printing shows every group (the stylesheet does it); nothing to undo here.
+
+  // Template library: while a search is typed, every category with a match shows
+  var tplBox = document.querySelector('[data-tpl-filter]'), tplSet = tabsets.filter(function (s) { return s.nav.dataset.c5Tabs === 'tpl'; })[0];
+  if (tplBox && tplSet) {
+    var tplInput = tplBox.querySelector('input[type=search]');
+    var tplSync = function () { tplSet.pause(Boolean(tplInput.value.trim())); };
+    tplInput.addEventListener('input', tplSync); tplSync();
+  }
+
+  // ---------- Glossary: find a word ----------
+  var find = document.querySelector('[data-c5-find]');
+  if (find) {
+    var input = find.querySelector('input'), none = document.querySelector('[data-c5-none]');
+    var set = tabsets[0];
+    var rows = [].slice.call(document.querySelectorAll('.glossary dt')).map(function (dt) {
+      var dd = dt.nextElementSibling;
+      return { dt: dt, dd: dd, term: plain(dt.textContent), text: plain(dt.textContent + ' ' + (dd ? dd.textContent : '')) };
+    });
+    find.hidden = false;
+    input.addEventListener('input', function () {
+      var words = plain(input.value).split(/\s+/).filter(Boolean), shown = 0;
+      // A word in the term itself counts first; if no term has it, the definitions are searched
+      var inTerm = words.length && rows.some(function (r) { return words.every(function (w) { return r.term.indexOf(w) >= 0; }); });
+      rows.forEach(function (r) {
+        var hay = inTerm ? r.term : r.text;
+        var on = !words.length || words.every(function (w) { return hay.indexOf(w) >= 0; });
+        r.dt.classList.toggle(OFF, !on); if (r.dd) r.dd.classList.toggle(OFF, !on);
+        if (on) shown++;
+      });
+      if (set) {
+        set.pause(words.length > 0);
+        if (words.length) set.panels.forEach(function (p) { p.classList.toggle(OFF, !p.querySelector('dt:not(.' + OFF + ')')); });
+        set.nav.classList.toggle(OFF, words.length > 0);
+      }
+      if (none) none.hidden = shown > 0;
+    });
+  }
+
+  // ---------- Questionnaires: one question at a time ----------
+  document.querySelectorAll('form[data-c5-steps]').forEach(function (form) {
+    var all = [].slice.call(form.querySelectorAll('fieldset'));
+    var submit = form.querySelector('button[type=submit]');
+    if (all.length < 3 || !submit) return;
+    var submitRow = submit.parentNode, at = 0;
+    var live = function () { return all.filter(function (f) { return !f.hidden; }); };
+    var answered = function (f) { return Boolean(f.querySelector('input:checked')) || !f.querySelector('input[required]'); };
+
+    var bar = document.createElement('div'); bar.className = 'c5-step-bar';
+    var label = document.createElement('p'); label.className = 'c5-step-label'; label.setAttribute('aria-live', 'polite');
+    var meter = document.createElement('progress'); meter.className = 'c5-step-meter'; meter.setAttribute('aria-hidden', 'true');
+    bar.appendChild(label); bar.appendChild(meter);
+    form.insertBefore(bar, all[0]);
+
+    var nav = document.createElement('div'); nav.className = 'c5-step-nav';
+    var back = document.createElement('button'); back.type = 'button'; back.className = 'btn btn-ghost'; back.textContent = '← ' + form.dataset.c5Back;
+    var next = document.createElement('button'); next.type = 'button'; next.className = 'btn'; next.textContent = form.dataset.c5Next + ' →';
+    nav.appendChild(back); nav.appendChild(next);
+    form.insertBefore(nav, submitRow);
+    nav.appendChild(submitRow);
+    form.classList.add('c5-stepping');
+
+    var draw = function (focus) {
+      var list = live();
+      if (at > list.length - 1) at = list.length - 1;
+      all.forEach(function (f) { f.classList.toggle(OFF, f !== list[at]); });
+      var last = at === list.length - 1;
+      back.classList.toggle(OFF, at === 0);
+      next.classList.toggle(OFF, last);
+      submitRow.classList.toggle(OFF, !last);
+      label.textContent = form.dataset.c5Of.replace('{n}', at + 1).replace('{m}', list.length);
+      meter.max = list.length; meter.value = at + 1;
+      if (focus) {
+        var target = list[at].querySelector('input:checked') || list[at].querySelector('input');
+        if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
+      }
+    };
+    var go = function (n, focus) { at = Math.max(0, n); draw(focus); };
+    var firstOpen = function () { var list = live(); for (var i = 0; i < list.length; i++) if (!answered(list[i])) return i; return -1; };
+
+    back.addEventListener('click', function () { go(at - 1, true); });
+    next.addEventListener('click', function () {
+      var cur = live()[at];
+      if (!answered(cur)) { cur.querySelector('input').reportValidity(); return; }
+      go(at + 1, true);
+    });
+    // A tap on an answer moves on by itself; arrow keys only move between answers
+    var byPointer = false;
+    form.addEventListener('click', function (e) { byPointer = e.detail > 0 && Boolean(e.target.closest('fieldset label')); });
+    form.addEventListener('change', function (e) {
+      if (!e.target.matches('fieldset input[type=radio]')) return;
+      var tapped = byPointer; byPointer = false;
+      setTimeout(function () {
+        var list = live(), i = list.indexOf(e.target.closest('fieldset'));
+        if (tapped && i === at && i < list.length - 1) go(at + 1, true); else draw(false);
+      }, tapped ? 220 : 0);
+    });
+    // Sending with a question left open goes back to that question instead of failing silently
+    submit.addEventListener('click', function (e) {
+      var i = firstOpen();
+      if (i < 0) return;
+      e.preventDefault(); go(i, false);
+      live()[i].querySelector('input').reportValidity();
+    });
+    // Answers kept by the browser (back button): start at the first open question
+    var start = firstOpen();
+    go(start < 0 ? live().length - 1 : start, false);
+  });
+
+  // ---------- Results: the "change my answers" fold opens when a link points inside it ----------
+  var again = document.querySelector('details.c5-again');
+  if (again) {
+    var inside = byHash(location.hash);
+    if (inside && again.contains(inside)) again.open = true;
+    // Printing a result never needs the form; the fold stays as the visitor left it.
+  }
+})();
+
+
+/* ===== Calm layer 6: the lawyer office and the firm pages ===== */
+// calm-6: lawyer's Digital Office + firm information pages. Everything here only folds what the page
+// already shows without JavaScript.
+(function () {
+  'use strict';
+  var doc = document;
+  var byHash = function (hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return doc.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) { return null; }
+  };
+  // A link or address that points inside a fold opens it
+  var unfold = function (t) {
+    var opened = false;
+    [].forEach.call(t.querySelectorAll ? t.querySelectorAll('details[data-c6-auto]') : [], function (d) { if (!d.open) { d.open = true; opened = true; } });
+    for (var d = t; d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (d.tagName === 'DETAILS' && !d.open && (d.classList.contains('c6-fold') || d.classList.contains('c6-panel-fold'))) { d.open = true; opened = true; }
+    }
+    return opened;
+  };
+
+  // ---------- One case on a phone: its sections become tabs, one on screen at a time ----------
+  var nav = doc.querySelector('[data-c6-tabs]'), show = null, paneOf = function () { return null; };
+  if (nav && matchMedia('(max-width: 700px)').matches) {
+    var links = [].slice.call(nav.querySelectorAll('a[data-c6-tab]'));
+    var panes = [].slice.call(doc.querySelectorAll('[data-c6-pane]'));
+    var mark = doc.createElement('span'); nav.parentNode.insertBefore(mark, nav);
+    nav.classList.add('is-on');
+    paneOf = function (hash) { var t = byHash(hash), p = t && t.closest('[data-c6-pane]'); return p ? p.dataset.c6Pane : null; };
+    show = function (name) {
+      panes.forEach(function (p) {
+        var on = p.dataset.c6Pane === name;
+        p.classList.toggle('c6-off', !on);
+        if (on) [].forEach.call(p.querySelectorAll('details[data-c6-auto]'), function (d) { d.open = true; });
+      });
+      links.forEach(function (a) {
+        if (a.dataset.c6Tab === name) { a.setAttribute('aria-current', 'true'); if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2; }
+        else a.removeAttribute('aria-current');
+      });
+    };
+    var first = paneOf(location.hash);
+    show(first || 'resumen');
+    if (first) setTimeout(function () { var t = byHash(location.hash); if (t) { unfold(t); t.scrollIntoView(); } }, 0);
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-c6-tab]'); if (!a) return;
+      e.preventDefault();
+      show(a.dataset.c6Tab);
+      try { history.replaceState(null, '', a.getAttribute('href')); } catch (_) {}
+      // The new section starts at its top, right under the bar
+      var top = mark.getBoundingClientRect().top, bar = nav.getBoundingClientRect().top;
+      if (top < bar) window.scrollTo(0, window.pageYOffset + top - bar);
+    });
+  }
+
+  var go = function (hash) {
+    var t = byHash(hash); if (!t) return;
+    var name = show && paneOf(hash);
+    if (name) show(name);
+    return unfold(t);
+  };
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-c6-tab')) return;
+    go(a.getAttribute('href'));
+  });
+  addEventListener('hashchange', function () { go(location.hash); });
+  if (location.hash && !show) { if (go(location.hash)) setTimeout(function () { var t = byHash(location.hash); if (t) t.scrollIntoView(); }, 0); }
+
+  // ---------- Folds that start open on a wide screen and closed on a phone ----------
+  if (matchMedia('(max-width: 640px)').matches) {
+    [].forEach.call(doc.querySelectorAll('details[data-c6-phone-shut]'), function (d) { if (!d.querySelector(':target')) d.open = false; });
+  }
+
+  // ---------- Lawyer's template list: categories start folded on every screen ----------
+  var bulk = doc.querySelector('[data-ux7-bulk]');
+  if (bulk) {
+    var q = doc.querySelector('[data-filter-input="#tpl-admin"]');
+    if (!(q && q.value.trim())) [].forEach.call(bulk.querySelectorAll('.tpl-admin-group'), function (g) {
+      if (typeof g._set === 'function' && !g.classList.contains('ux7-shut') && !g.querySelector('input[name="ids"]:checked')) g._set(true);
+    });
+  }
+})();

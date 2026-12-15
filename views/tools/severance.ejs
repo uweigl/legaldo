@@ -30,6 +30,7 @@
     <p class="eyebrow"><%= tr('Estimado', 'Estimate') %></p>
     <h2 class="t8-total"><%= money(result.total, 'DOP') %></h2>
     <p class="t8-sub"><%= tr('Es un cálculo aproximado, no una liquidación oficial.', 'This is an approximate figure, not an official settlement.') %></p>
+    <details class="t8-limits c5-facts"><summary><%= tr('Datos usados en el cálculo', 'Figures used in the calculation') %></summary>
     <dl class="t8-facts">
       <div><dt><%= tr('Salario mensual', 'Monthly salary') %></dt><dd><%= money(salary, 'DOP') %></dd></div>
       <div><dt><%= tr('Ingreso y salida', 'Start and end') %></dt><dd><%= fmtDate(q.inicio) %> – <%= fmtDate(q.fin) %></dd></div>
@@ -37,6 +38,7 @@
       <div><dt><%= tr('Salario diario promedio', 'Average daily salary') %></dt><dd><%= money(result.daily, 'DOP') %></dd></div>
       <div><dt><%= tr('Forma de terminación', 'How it ended') %></dt><dd><%= causes.find((c) => c[0] === causa)[1] %></dd></div>
     </dl>
+    </details>
     <h3 class="t8-h"><%= tr('Cómo se compone', 'How it adds up') %></h3>
     <ul class="t8-lines">
       <% result.items.forEach((i) => { %><li>
@@ -59,7 +61,7 @@
 
   <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('No pudimos calcular todavía. Revise lo siguiente:', 'We could not calculate yet. Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
 
-  <% if (result) { %><h2 class="t8-again no-print"><%= tr('Cambiar los datos', 'Change the figures') %></h2><% } %>
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures') %></summary><% } %>
   <form method="get" action="/herramientas/prestaciones-laborales#resultado" class="form no-print" data-t8-severance>
     <div class="field"><label for="salario"><%= tr('Salario mensual promedio del último año (RD$)', 'Average monthly salary over the last year (RD$)') %></label>
       <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 45,000', 'E.g.: 45,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
@@ -76,6 +78,7 @@
       <% }) %></fieldset>
     <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
   </form>
+  <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'We do not store what you enter. This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
 </section>
 <%- include('../partials/bottom') %>

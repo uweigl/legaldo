@@ -56,7 +56,10 @@
   <% } %>
   <% const signPending = c.documents.filter((d) => d.sign_requested && !d.signed_at); const receipts = c.documents.filter((d) => d.label === 'payment' && d.uploader_role !== 'admin');
      const docsDone = checklist.filter((x) => x.files.length).length; const finished = c.status === 'completed' || c.status === 'closed'; %>
-  <nav class="case-jump" aria-label="<%= tr('Secciones de este caso', 'Sections of this case') %>">
+  <% const lf = !finished && locals.leoFile ? leoFile : null; const st0 = lf ? lf.step.kind : '';
+     const tab0 = signPending.length || finished || st0 === 'doc' ? 'documentos' : st0 === 'hire' || st0 === 'pay' ? 'honorarios' : 'mensajes';
+     const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
+  <nav class="case-jump" data-calm4-tab="<%= tab0 %>" aria-label="<%= tr('Secciones de este caso', 'Sections of this case') %>">
     <% if (c.quote_amount) { %><a href="#honorarios">💰 <%= c.payment_status === 'paid' ? tr('Pago', 'Payment') : c.quote_accepted_at ? tr('Pago', 'Payment') : tr('Precio', 'Price') %><% if (c.payment_status === 'paid') { %> <b class="jump-ok" aria-hidden="true">✓</b><span class="sr-only"> (<%= tr('confirmado', 'confirmed') %>)</span><% } %></a><% } %>
     <a href="#documentos">📁 <%= tr('Documentos', 'Documents') %><% if (signPending.length) { %> <b class="jump-attn"><%= tr('firmar', 'sign') %></b><% } else if (checklist.length) { %> <b><%= docsDone %>/<%= checklist.length %></b><% } else if (c.documents.length) { %> <b><%= c.documents.length %></b><% } %></a>
     <a href="#mensajes">💬 <%= tr('Mensajes', 'Messages') %><% if (c.messages.length) { %> <b><%= c.messages.length %></b><% } %></a>
@@ -158,8 +161,14 @@
         <% } %>
         <% const others = c.documents.filter((d) => !(d.sign_requested && !d.signed_at)); const fromFirmN = others.filter((d) => d.uploader_role === 'admin').length;
            const filesBlock = () => { if (!others.length) return; %>
+        <% if (!finished && checklist.length) { %>
+        <details class="calm4-more"><summary><%= signPending.length ? tr('Los demás archivos del caso', 'The other files in this case') : tr('Todos los archivos del caso', 'All files in this case') %> <small>(<%= others.length %>)</small></summary>
+          <ul class="file-list"><% others.forEach(fileRow) %></ul>
+        </details>
+        <% } else { %>
         <h3 class="files-title"><%= signPending.length ? tr('Los demás archivos del caso', 'The other files in this case') : tr('Todos los archivos del caso', 'All files in this case') %> <small>(<%= others.length %>)</small></h3>
         <ul class="file-list"><% others.forEach(fileRow) %></ul>
+        <% } %>
         <% }; %>
         <% if (finished) { %>
           <% if (!c.documents.length) { %><p class="empty"><%= tr('Este caso no tiene archivos.', 'This case has no files.') %></p><% } %>
@@ -173,11 +182,11 @@
         <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered') %>
           <span class="mini-bar mini-bar-wide" aria-hidden="true"><% checklist.forEach((x) => { %><i class="<%= x.files.length ? 'on' : '' %>"></i><% }) %></span></div>
         <% if (docsDone === checklist.length) { %><p class="docs-all" role="status">✅ <%= tr('Entregó todo lo que pedimos. Si su abogado necesita algo más, se lo pedirá por mensaje.', 'You have delivered everything we asked for. If your lawyer needs anything else, they will ask by message.') %></p><% } %>
-        <% const firstOpen = (checklist.find((x) => !x.files.length) || {}).i; %>
+        <% const nowDoc = st0 === 'doc' ? lf.step.item.i : -1; const firstOpen = nowDoc >= 0 ? -1 : (checklist.find((x) => !x.files.length && !skipped[x.i]) || {}).i; %>
         <ol class="req-list">
           <% checklist.forEach((x) => { %>
-          <li class="req <%= x.files.length ? 'req-done' : '' %>">
-            <span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : x.i + 1 %></span>
+          <li class="req <%= x.files.length ? 'req-done' : '' %><%= skipped[x.i] ? ' calm4-skipped' : '' %>">
+            <span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : skipped[x.i] ? '–' : x.i + 1 %></span>
             <div class="req-body">
               <h3><%= L(x.label) %><span class="sr-only"> — <%= x.files.length ? tr('entregado', 'delivered') : tr('pendiente', 'pending') %></span></h3>
               <% if (x.files.length) { %>
@@ -186,6 +195,8 @@
               <% } else if (x.i === firstOpen) { %>
                 <%- dropzone(base + '/documentos', x.i, false) %>
               <% } else { %>
+                <% if (skipped[x.i]) { %><p class="hint calm4-skip-note"><%= tr('Usted dijo que no lo tiene. Su abogada le dirá si hace falta conseguirlo.', 'You said you do not have it. Your lawyer will say whether it needs to be obtained.') %></p>
+                <% } else if (x.i === nowDoc) { %><p class="calm4-now-link"><a href="#expediente">↑ <%= tr('Leo se lo está pidiendo arriba', 'Leo is asking for it above') %></a></p><% } %>
                 <details class="req-more"><summary><%= tr('Subir este documento', 'Upload this document') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
               <% } %>
             </div>
@@ -194,8 +205,12 @@
         </ol>
         <% } %>
 
-        <h3><%= checklist.length ? tr('¿Tiene otro documento?', 'Have another document?') : tr('Suba un documento', 'Upload a document') %></h3>
-        <%- dropzone(base + '/documentos', null, !checklist.length) %>
+        <% if (checklist.length) { %>
+        <details class="calm4-more"><summary><%= tr('¿Tiene otro documento?', 'Have another document?') %></summary><%- dropzone(base + '/documentos', null, false) %></details>
+        <% } else { %>
+        <h3><%= tr('Suba un documento', 'Upload a document') %></h3>
+        <%- dropzone(base + '/documentos', null, true) %>
+        <% } %>
         <% filesBlock(); %>
         <% } %>
       </section>

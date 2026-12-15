@@ -1,11 +1,14 @@
 <%- include('partials/top') %>
 <% const abroad = place.kind === 'exterior'; const nm = L(place.name); %>
 <article>
-<section class="wrap narrow section page-head">
+<section class="wrap narrow section page-head c6-place-head">
   <p><a href="/abogados">← <%= tr('Dónde atendemos', 'Where we serve') %></a></p>
   <p class="eyebrow"><%= abroad ? tr('Desde el exterior · 100% en línea', 'From abroad · fully online') : tr('República Dominicana · 100% en línea', 'Dominican Republic · fully online') %></p>
   <h1><%= L(place.h1) %></h1>
-  <% place.intro.forEach((p, i) => { %><p<%- i === 0 ? ' class="lead"' : '' %>><%= L(p) %></p><% }) %>
+  <p class="lead"><%= L(place.intro[0]) %></p>
+  <% if (place.intro.length > 1) { %><details class="c6-fold c6-readmore"><summary><%= tr('Leer más', 'Read more') %></summary>
+  <% place.intro.slice(1).forEach((p) => { %><p><%= L(p) %></p><% }) %>
+  </details><% } %>
   <p class="actions">
     <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
     <a class="btn btn-ghost btn-large" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
@@ -41,22 +44,30 @@
 <% if (placeServices.length) { %>
 <section class="wrap section-tight">
   <h2><%= tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`) %></h2>
-  <div class="tpl-grid">
-    <% placeServices.forEach((s) => { %>
+  <% const svcCard = (s) => { %>
       <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price || s.pct) %></span></a>
-    <% }) %>
+  <% }; const SVC_FIRST = 4; %>
+  <div class="tpl-grid c6-svc">
+    <% placeServices.slice(0, SVC_FIRST).forEach(svcCard) %>
   </div>
+  <% if (placeServices.length > SVC_FIRST) { %>
+  <details class="c6-fold c6-svc-more"><summary><%= tr('Ver ' + (placeServices.length - SVC_FIRST) + ' servicios más', 'See ' + (placeServices.length - SVC_FIRST) + ' more services') %></summary>
+  <div class="tpl-grid c6-svc">
+    <% placeServices.slice(SVC_FIRST).forEach(svcCard) %>
+  </div>
+  </details>
+  <% } %>
   <p class="hint"><%= tr('Los precios son honorarios; los impuestos y tasas del Estado son aparte.', 'Prices are fees; government taxes and fees are separate.') %> <a href="/servicios"><%= tr('Ver todos los servicios y precios', 'See all services and prices') %></a></p>
 </section>
 <% } %>
 
 <section class="wrap narrow section-tight">
   <h2><%= tr('Cómo funciona en línea', 'How it works online') %></h2>
-  <ol>
-    <li><strong><%= tr('Cuéntenos su caso a cualquier hora.', 'Tell us about your case at any hour.') %></strong> <%= tr('El formulario de inicio está disponible las 24 horas, todos los días, así que la diferencia horaria no importa: escríbalo cuando le convenga y un abogado lo revisa.', 'The intake form is available 24 hours a day, every day, so the time difference does not matter: write when it suits you and a lawyer reviews it.') %></li>
-    <li><strong><%= tr('Reciba el precio por escrito.', 'Get the price in writing.') %></strong> <%= tr('Los servicios con precio publicado se contratan sin esperar; los demás se cotizan después de revisar su caso. Usted decide si sigue.', 'Services with a published price can be hired without waiting; the rest are quoted after we review your case. You decide whether to go ahead.') %></li>
-    <li><strong><%= tr('Envíe y firme documentos desde su portal.', 'Send and sign documents from your portal.') %></strong> <%= tr('Sube sus documentos y firma lo que pueda firmarse electrónicamente. Algunos actos, como los poderes, deben firmarse ante notario o ante un consulado dominicano; le decimos cuáles y le preparamos el texto.', 'You upload your documents and sign whatever can be signed electronically. Some instruments, such as powers of attorney, must be signed before a notary or a Dominican consulate; we tell you which ones and prepare the text.') %></li>
-    <li><strong><%= tr('Siga cada paso.', 'Follow every step.') %></strong> <%= tr('Su portal muestra en qué etapa está el caso y guarda los mensajes con su abogado.', 'Your portal shows what stage the case is at and keeps your messages with your lawyer.') %></li>
+  <ol class="c6-steps">
+    <li><details class="c6-fold"><summary><%= tr('Cuéntenos su caso a cualquier hora.', 'Tell us about your case at any hour.') %></summary><p><%= tr('El formulario de inicio está disponible las 24 horas, todos los días, así que la diferencia horaria no importa: escríbalo cuando le convenga y un abogado lo revisa.', 'The intake form is available 24 hours a day, every day, so the time difference does not matter: write when it suits you and a lawyer reviews it.') %></p></details></li>
+    <li><details class="c6-fold"><summary><%= tr('Reciba el precio por escrito.', 'Get the price in writing.') %></summary><p><%= tr('Los servicios con precio publicado se contratan sin esperar; los demás se cotizan después de revisar su caso. Usted decide si sigue.', 'Services with a published price can be hired without waiting; the rest are quoted after we review your case. You decide whether to go ahead.') %></p></details></li>
+    <li><details class="c6-fold"><summary><%= tr('Envíe y firme documentos desde su portal.', 'Send and sign documents from your portal.') %></summary><p><%= tr('Sube sus documentos y firma lo que pueda firmarse electrónicamente. Algunos actos, como los poderes, deben firmarse ante notario o ante un consulado dominicano; le decimos cuáles y le preparamos el texto.', 'You upload your documents and sign whatever can be signed electronically. Some instruments, such as powers of attorney, must be signed before a notary or a Dominican consulate; we tell you which ones and prepare the text.') %></p></details></li>
+    <li><details class="c6-fold"><summary><%= tr('Siga cada paso.', 'Follow every step.') %></summary><p><%= tr('Su portal muestra en qué etapa está el caso y guarda los mensajes con su abogado.', 'Your portal shows what stage the case is at and keeps your messages with your lawyer.') %></p></details></li>
   </ol>
   <p><%= tr('Las consultas son por videollamada o teléfono y se reservan en línea.', 'Consultations are by video call or phone and are booked online.') %> <% if (place.tz) { %><%= L(place.tz) %><% } else { %><%= tr('Elige el horario disponible que le convenga, sin trasladarse.', 'You pick the available slot that suits you, with no travel.') %><% } %></p>
 </section>

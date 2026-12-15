@@ -275,3 +275,16 @@ Rules the pages follow, and where they live ("Calm" blocks at the end of `app.js
 - **One Leo at a time:** his floating button steps aside while he is on the page with his reply button.
 - **Footer on a phone:** link lists fold.
 - **Motion:** decoration (button shine, badge shine, bobbing pictures) plays two or three times and rests; only "live" indicators and Leo keep moving.
+
+### Calm, second pass (six areas reviewed in parallel)
+
+Merged as "Calm layer 1–6" at the end of `style.css` and `app.js`:
+
+1. **Home:** one headline, one sentence and one button on a phone's first screen; areas, pledges and the example case fold; quotes change only by hand.
+2. **Services:** a phone shows one priced service per area before a tap; area pages list services compactly with "show all" and a search; the service page puts the price on the first screen and folds the detail.
+3. **Starting a case:** the area grid folds on a phone; Leo's sticky bubble is a slim strip that no longer covers labels.
+4. **Client portal:** one upload box at a time, skipped documents shown as such, desktop case sections as tabs, booking reveals its second step after a time is chosen, the account page is an accordion.
+5. **Free resources:** glossary, questions, guides and templates show one group at a time; questionnaires ask one question at a time; calculators lead with the result.
+6. **Lawyer's office and firm pages:** the case opens on what needs her now, with the rest folded or in tabs on a phone; templates start folded; contact, security and place pages are shorter.
+
+Every fold is progressive: without JavaScript the full page shows.

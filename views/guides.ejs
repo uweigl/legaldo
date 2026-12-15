@@ -1,21 +1,21 @@
 <%- include('partials/top') %>
 <% const areaOf = (g) => (services.byId[g.service] || {}).area; %>
 <% if (!guide) { const groups = services.areas.map((a) => ({ a, items: guides.filter((g) => areaOf(g) === a.id) })).filter((x) => x.items.length); const rest = guides.filter((g) => !services.areas.some((a) => a.id === areaOf(g))); %>
-<section class="wrap section page-head">
+<section class="wrap section page-head c5-guides-head">
   <p class="eyebrow"><%= tr('Guías legales', 'Legal guides') %></p>
   <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('Elija un tema y se lo explico paso a paso, sin palabras raras.', 'Pick a topic and I will explain it step by step, without jargon.') }) %>
-  <p class="hint"><%= tr('Por área:', 'By area:') %> <% groups.forEach((x, i) => { %><% if (i) { %> · <% } %><a href="#<%= x.a.id %>"><%= L(x.a.name) %></a><% }) %></p>
+  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Por área', 'By area') %>"><% groups.forEach((x) => { %><a href="#<%= x.a.id %>"><%= L(x.a.name) %></a><% }) %></nav>
 </section>
 <% groups.forEach((x) => { %>
-<section class="wrap section-tight" id="<%= x.a.id %>">
+<section class="wrap section-tight c5-panel c5-guides" id="<%= x.a.id %>">
   <h2><a href="/areas/<%= x.a.id %>"><%= L(x.a.name) %></a></h2>
   <div class="tpl-grid">
   <% x.items.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
   </div>
 </section>
 <% }) %>
-<% if (rest.length) { %><section class="wrap section-tight"><div class="tpl-grid">
+<% if (rest.length) { %><section class="wrap section-tight c5-guides"><div class="tpl-grid">
   <% rest.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
 </div></section><% } %>
 <% } else { const s = services.byId[guide.service]; const area = s && services.areas.find((a) => a.id === s.area); const related = area ? guides.filter((g) => g.id !== guide.id && areaOf(g) === area.id) : []; %>

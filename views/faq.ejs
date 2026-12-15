@@ -6,21 +6,20 @@
     <p class="lead"><%= tr('Cómo trabajamos, cuánto cuesta, cómo se protege su información y cómo se firma y se verifica un documento en línea.', 'How we work, what it costs, how your information is protected and how a document is signed and verified online.') %></p>
   </header>
 
-  <nav aria-label="<%= tr('Temas', 'Topics') %>">
-    <ul>
-      <% groups.forEach((g) => { %><li><a href="#<%= g.id %>"><%= L(g.title) %></a></li>
-      <% }) %>
-    </ul>
+  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Temas', 'Topics') %>">
+    <% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.title) %></a><% }) %>
   </nav>
 
   <% groups.forEach((g) => { %>
-  <h2 id="<%= g.id %>"><%= L(g.title) %></h2>
+  <div class="c5-panel c5-faq" id="<%= g.id %>">
+  <h2><%= L(g.title) %></h2>
   <% g.items.forEach((f) => { %>
   <details>
     <summary><%= L(f.q) %></summary>
     <p><%= L(f.a) %><% (f.links || []).forEach((l) => { %> <a href="<%= l.href %>"><%= L(l.label) %> →</a><% }) %></p>
   </details>
   <% }) %>
+  </div>
   <% }) %>
 
   <div class="panel panel-accent">
