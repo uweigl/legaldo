@@ -3,6 +3,16 @@
   const byArea = (id) => services.list.filter((s) => s.area === id);
   const total = services.list.filter((s) => s.area).length;
   const PEEK = 3; // services shown per area before "ver los N servicios"
+  // What Leo says when a service is pointed at or focused: the fee, how long it takes and the first things we will ask for
+  const low = (t) => (t && !/^.[A-ZÁÉÍÓÚ]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t || '');
+  const svcSay = (s) => {
+    const fee = price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '');
+    const docs = s.docs.map(L), first = docs.slice(0, 2).join('; '), more = docs.length - 2;
+    const asks = docs.length
+      ? tr('Le pediremos: ' + first + (more > 0 ? '; y ' + more + ' más' : '') + '.', 'We will ask for: ' + first + (more > 0 ? '; and ' + more + ' more' : '') + '.')
+      : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.');
+    return L(s.name) + ': ' + fee + '. ' + (s.time ? tr('Tiempo: ', 'Time: ') + low(L(s.time)) + '. ' : '') + asks;
+  };
 %>
 <section class="wrap section page-head cat-head">
   <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing') %></p>
@@ -27,7 +37,7 @@
 
 <%- include('partials/para-usted') %>
 <div id="svc-all" class="cat" data-cat data-open-label="<%= tr('Ver menos', 'Show fewer') %>">
-<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase por un servicio y le digo cuánto tarda y qué le vamos a pedir.', 'Hover a service and I will tell you how long it takes and what we will ask for.') }) %></div>
+<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase el cursor por un servicio y le digo cuánto cuesta, cuánto tarda y qué le vamos a pedir.', 'Point at a service and I will tell you what it costs, how long it takes and what we will ask for.') }) %></div>
 <% services.areas.forEach((a) => { const list = byArea(a.id); %>
 <section class="wrap cat-area" id="<%= a.id %>" data-filter-group data-cat-group aria-labelledby="h-<%= a.id %>">
   <div class="cat-area-head">
@@ -39,7 +49,7 @@
   </div>
   <ul class="cat-list">
     <% list.forEach((s) => { %>
-    <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= L(s.name) %> · <%= L(s.time) %>. <%= s.docs.length ? tr('Le pediremos ' + s.docs.length + (s.docs.length === 1 ? ' documento' : ' documentos') + '; la lista está en la página del servicio.', 'We will ask for ' + s.docs.length + (s.docs.length === 1 ? ' document' : ' documents') + '; the list is on the service page.') : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.') %>">
+    <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= svcSay(s) %>">
       <a class="cat-main" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></a>
       <p class="cat-meta"><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
       <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-label="<%= tr('Guardar', 'Save') %>: <%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><b class="sr-only"><%= tr('Guardar', 'Save') %></b></button>

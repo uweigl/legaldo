@@ -236,7 +236,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The services page: Leo talks about the service under the pointer, and the last one looked at is remembered
   document.querySelectorAll('[data-svc-say]').forEach((card) => {
-    const tell = () => liaSet(guideLive, 'idea', card.dataset.svcSay);
+    // What the person points at comes before his own chatter: the hint cuts in and keeps him quiet for a while
+    const tell = () => { if (!guideLive) return; guideLive._hintAt = Date.now(); guideLive.dispatchEvent(new CustomEvent('lia:hint')); liaSet(guideLive, 'idea', card.dataset.svcSay); };
     card.addEventListener('pointerenter', tell); card.addEventListener('focusin', tell);
     card.addEventListener('click', () => { tell(); store.set('ld-last-service', { id: card.id, name: card.dataset.svcName, t: Date.now() }); });
   });
@@ -2507,7 +2508,7 @@ try {
     var saidAt = 0, original = null;
     var say = function (kind) {
       if (window.Leo && window.Leo.event) return;   // his mind (leo.js) decides what he says
-      if (!text || Date.now() - saidAt < 3500) return;
+      if (!text || Date.now() - saidAt < 3500 || (guide && Date.now() - (guide._hintAt || 0) < 10000)) return;
       saidAt = Date.now();
       if (original === null) original = text.textContent;
       var mine = pick(SAY[kind]); text.textContent = mine;

@@ -194,8 +194,11 @@
     if (text) new MutationObserver(function () {
       if (holding && text.textContent !== holding) { original = text.textContent; text.textContent = holding; }
     }).observe(text, { childList: true, characterData: true, subtree: true });
+    // A hint about what the person is pointing at (a service in the list) wins: his line gives way and he waits his turn
+    if (guide) guide.addEventListener('lia:hint', function () { if (holding) { holding = null; original = null; guide.classList.remove('leo-speaks'); } });
     var say = function (line, ms) {
       if (!text || !line) return;
+      if (guide && Date.now() - (guide._hintAt || 0) < 10000) return;
       if (original === null) original = text.textContent;
       holding = line; text.textContent = line;
       // He looks straight at the person when he speaks to them

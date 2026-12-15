@@ -89,3 +89,14 @@ test('a service listed twice in the catalog points to one canonical page and is 
   assert.ok(!xml.includes('/servicios/conductores-plataformas<'));
   assert.ok(xml.includes('/servicios/trabajo-plataformas<'));
 });
+
+test('pointing at a service on /servicios, Leo tells its fee, time and the first documents', async () => {
+  const html = await (await get('/servicios')).text();
+  const say = (id) => new RegExp(`id="${id}"[^>]*data-svc-say="([^"]*)"`).exec(html)[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const srl = say('srl');
+  assert.match(srl, /RD\$50,000/);
+  assert.match(srl, /Tiempo: /);
+  assert.match(srl, /Le pediremos: /);
+  // A share of what is recovered says what is paid to start
+  assert.match(say('prestaciones-reclamo'), /30% .*RD\$35,000/);
+});
