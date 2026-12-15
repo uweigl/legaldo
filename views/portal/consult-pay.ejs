@@ -1,0 +1,46 @@
+<%- include('../partials/top') %>
+<% const fmt = (iso) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(iso));
+   const reported = k.pay_status === 'reported';
+   const amount = price(firm.consultation); %>
+<section class="wrap narrow section">
+  <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
+  <h1><%= reported ? tr('Estamos verificando su pago', 'We are verifying your payment') : tr('Pague para reservar su consulta', 'Pay to book your consultation') %></h1>
+  <p class="lead">📅 <strong><%= fmt(k.starts_at) %></strong> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %> · <%= modeLabel(k.mode) %></p>
+  <% if (reported) { %>
+  <%- include('../partials/guide', { pose: 'ok', say: tr('Recibí su comprobante. El abogado verifica el pago, confirma la consulta y usted recibe un correo. No tiene que hacer nada más.', 'I received your receipt. The lawyer verifies the payment, confirms the consultation and you get an email. There is nothing else for you to do.') }) %>
+  <p class="hint"><%= tr('¿Subió el comprobante equivocado? Puede subir otro abajo; reemplaza al anterior.', 'Uploaded the wrong receipt? You can upload another below; it replaces the previous one.') %></p>
+  <% } else { %>
+  <%- include('../partials/guide', { pose: 'guia', say: tr('Le guardo este horario hasta el ' + fmt(holdUntil) + '; pague ' + amount + ' y suba el comprobante para reservarlo.', 'I am holding this time until ' + fmt(holdUntil) + '; pay ' + amount + ' and upload the receipt to book it.') }) %>
+  <% } %>
+  <% if (!reported) { %>
+  <% if (has.bank) { %>
+  <h2>1. <%= tr('Transfiera a esta cuenta', 'Transfer to this account') %></h2>
+  <ul class="copy-list">
+    <% [[tr('Banco', 'Bank'), firm.bank.bank], [tr('Titular', 'Account holder'), firm.bank.accountName], [tr('Cuenta', 'Account'), firm.bank.accountNumber, L(firm.bank.accountType)], [tr('Monto', 'Amount'), amount], [tr('Concepto', 'Reference'), ref]].forEach(([key, v, extra]) => { %>
+      <li><span><small><%= key %></small><strong><%= v %></strong><% if (extra) { %> <small>(<%= extra %>)</small><% } %></span>
+        <button type="button" class="btn btn-ghost btn-small copy" data-copy="<%= v %>" data-done="<%= tr('¡Copiado!', 'Copied!') %>" hidden><%= tr('Copiar', 'Copy') %></button></li>
+    <% }) %>
+  </ul>
+  <% } else { %>
+  <h2>1. <%= tr('Datos para la transferencia', 'Transfer details') %></h2>
+  <p><%= tr('Escríbanos por mensaje desde su portal y le enviamos los datos de la cuenta. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Send us a message from your portal and we send you the account details. For your safety, do not pay to accounts you receive any other way.') %></p>
+  <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount') %></small><strong><%= amount %></strong></span></li><li><span><small><%= tr('Concepto (escríbalo en la transferencia)', 'Reference (write it on the transfer)') %></small><strong><%= ref %></strong></span></li></ul>
+  <% } %>
+  <h2>2. <%= tr('Suba una foto del comprobante', 'Upload a photo of the receipt') %></h2>
+  <% } %>
+  <form method="post" action="/portal/consultas/<%= k.id %>/pago" enctype="multipart/form-data" class="drop<%= reported ? '' : ' drop-big' %>" data-drop data-max="15">
+    <%- csrfField %>
+    <label class="drop-zone"><span class="drop-icon" aria-hidden="true">📷</span>
+      <strong class="drop-title"><%= tr('Toque para tomar foto o elegir archivo', 'Tap to take a photo or choose a file') %></strong>
+      <span class="drop-sub"><%= tr('o arrástrelo aquí · foto o PDF · hasta 15 MB', 'or drag it here · photo or PDF · up to 15 MB') %></span>
+      <input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic"></label>
+    <p class="drop-error" role="alert" hidden></p>
+    <button class="btn" type="submit"><%= tr('Subir comprobante', 'Upload receipt') %></button>
+  </form>
+  <% if (!reported) { %><p class="hint pay-then">3. <%= tr('El abogado verifica el pago y confirma la consulta. Le llega un correo y el enlace aparece en su portal.', 'The lawyer verifies the payment and confirms the consultation. You get an email and the link appears in your portal.') %></p><% } %>
+  <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta reserva? El horario quedará libre.', 'Cancel this booking? The time will be freed.') %>">
+    <%- csrfField %>
+    <button class="link" type="submit"><%= tr('Ya no la necesito: cancelar la reserva', 'I no longer need it: cancel the booking') %></button>
+  </form>
+</section>
+<%- include('../partials/bottom') %>

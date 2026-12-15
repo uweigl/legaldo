@@ -200,7 +200,7 @@ test('consultation booking: valid slots only, no double booking', async () => {
   assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 0);
 
   res = await a.post('/portal/consulta', { slot, mode: 'whatsapp', topic: 'Consulta sobre herencia' });
-  assert.equal(res.headers.get('location'), '/portal');
+  assert.match(res.headers.get('location'), /^\/portal\/consultas\/\d+\/pago$/);
   await b.post('/portal/consulta', { slot, mode: 'video', topic: 'Otra consulta' });
   assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 1);
   assert.ok(!listSlots().some((d) => d.slots.includes(slot)));
@@ -211,6 +211,43 @@ test('consultation booking: valid slots only, no double booking', async () => {
   assert.equal(get('SELECT status AS s FROM consultations WHERE id = ?', id).s, 'requested');
   await a.post(`/portal/consultas/${id}/cancelar`);
   assert.ok(listSlots().some((d) => d.slots.includes(slot)));
+});
+
+test('consultation is paid to book: hold, receipt, lawyer verifies, then confirms; unpaid holds expire', async () => {
+  const { expireHolds } = require('../src/slots');
+  const c = browser();
+  await c.post('/registro', account('pay@test.local'));
+  const slot = listSlots()[0].slots[1];
+  let res = await c.post('/portal/consulta', { slot, mode: 'video', topic: 'Consulta sobre un contrato' });
+  const payUrl = res.headers.get('location');
+  const k = get('SELECT * FROM consultations WHERE starts_at = ?', slot);
+  assert.equal(k.pay_status, 'due');
+  let html = await (await c.get(payUrl)).text();
+  assert.match(html, /Pague para reservar/);
+  assert.match(html, /C-\d+/);
+
+  // The lawyer is not asked to confirm an unpaid hold, and cannot confirm it.
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.post(`/admin/consultas/${k.id}`, { action: 'confirm', meeting_link: 'https://meet.google.com/abc-defg-hij' });
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', k.id).status, 'requested');
+
+  res = await c.upload(payUrl, 'comprobante.png', 'png');
+  assert.equal(get('SELECT pay_status FROM consultations WHERE id = ?', k.id).pay_status, 'reported');
+  res = await law.get(`/admin/consultas/${k.id}/comprobante`);
+  assert.equal(res.status, 200);
+  await law.post(`/admin/consultas/${k.id}`, { action: 'paid' });
+  await law.post(`/admin/consultas/${k.id}`, { action: 'confirm', meeting_link: 'https://meet.google.com/abc-defg-hij' });
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', k.id).status, 'confirmed');
+
+  // Another client's hold that is never paid frees its time after the hold period.
+  const d = browser();
+  await d.post('/registro', account('nopay@test.local'));
+  const slot2 = listSlots()[0].slots[1];
+  await d.post('/portal/consulta', { slot: slot2, mode: 'video', topic: 'Consulta que no se paga' });
+  assert.ok(!listSlots().some((x) => x.slots.includes(slot2)));
+  expireHolds(new Date(Date.now() + 25 * 3600e3));
+  assert.equal(get('SELECT status FROM consultations WHERE starts_at = ? ORDER BY id DESC', slot2).status, 'cancelled');
 });
 
 test('Leo plans the lawyer’s day: reminders in the plan and the calendar, done, and private to their author', async () => {

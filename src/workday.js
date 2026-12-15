@@ -101,6 +101,8 @@ function consultationTasks(k, today) {
   const day = dayOf(k.starts_at);
   const time = new Date(Date.parse(k.starts_at) + OFF).toISOString().slice(11, 16);
   const who = k.client_name;
+  if (k.status === 'requested' && k.pay_status === 'due') return [];
+  if (k.status === 'requested' && k.pay_status === 'reported') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '💳', title: b(`Verifique el pago y confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Verify the payment and confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: '/admin/consultas', due: today < day ? today : day, mins: 3, pri: 0, asap: true }];
   if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: '/admin/consultas', due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
   if (k.status === 'confirmed') return [{ key: `call:${k.id}`, kind: 'call', icon: '📞', title: b('Consulta', 'Consultation'), who, href: '/admin/consultas', due: day, mins: (firm.consultation && firm.consultation.minutes) || 30, pri: 0, time, timed: true }];
   return [];

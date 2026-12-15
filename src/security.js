@@ -80,7 +80,7 @@ function csrfValid(req) {
 
 // Multipart bodies are parsed inside the upload routes, which call csrfValid
 // themselves once multer has run. Only those routes are exempt here.
-const UPLOAD_ROUTE = /^\/(portal|admin)\/casos\/\d+\/(documentos|pago)$/;
+const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|pago))$/;
 
 function csrfProtect(req, res, next) {
   if (req.method === 'GET' || req.method === 'HEAD') return next();

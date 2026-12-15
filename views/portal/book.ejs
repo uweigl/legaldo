@@ -9,9 +9,9 @@
   <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
   <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= rs ? tr('Cambiar mi consulta', 'Change my consultation') : tr('Agendar consulta', 'Book a consultation') %></h1>
   <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada, WhatsApp o teléfono.', 'minutes with a lawyer, by video call, WhatsApp or phone.') %>
-    <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %>.</p>
+    <%= tr('Costo', 'Fee') %>: <%= price(firm.consultation) %><%= rs ? '' : tr(', se paga para reservar', ', paid to book') %>.</p>
 
-  <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su portal.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your portal.'), live: true, lines: {slot: ['ok', tr('Anotado: {x}, hora de Santo Domingo. Ahora dígame cómo prefiere la consulta y el tema.', 'Noted: {x}, Santo Domingo time. Now tell me how you want to meet and the topic.')], writing: ['firma', tr('Le leo… con una o dos frases basta.', 'I am reading… one or two sentences are enough.')], written: ['fiesta', tr('¡Listo! Toque «Solicitar consulta».', 'Done! Tap “Request consultation”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su solicitud…', 'Sending your request…')]} }) %>
+  <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su portal.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your portal.'), live: true, lines: {slot: ['ok', tr('Anotado: {x}, hora de Santo Domingo. Ahora dígame cómo prefiere la consulta y el tema.', 'Noted: {x}, Santo Domingo time. Now tell me how you want to meet and the topic.')], writing: ['firma', tr('Le leo… con una o dos frases basta.', 'I am reading… one or two sentences are enough.')], written: ['fiesta', tr('¡Listo! Toque «Reservar y pasar al pago».', 'Done! Tap “Hold the time and pay”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Guardando su horario…', 'Holding your time…')]} }) %>
   <% if (rs) { %>
     <div class="panel ux4-resched" role="status">
       <h2><%= tr('Su consulta actual', 'Your current consultation') %></h2>
@@ -106,11 +106,10 @@
       <p data-mode-line></p>
     </div>
     <ol class="ux4-next" data-calm4-later>
-      <li><%= rs ? tr('Usted confirma el cambio aquí.', 'You confirm the change here.') : tr('Usted envía la solicitud aquí.', 'You send the request here.') %></li>
-      <li><%= tr('El abogado la confirma y le llega un correo.', 'The lawyer confirms it and you get an email.') %></li>
+      <% if (rs) { %><li><%= tr('Usted confirma el cambio aquí.', 'You confirm the change here.') %></li><% } else { %><li><%= tr('Le guardamos el horario y usted paga ' + price(firm.consultation) + ' por transferencia.', 'We hold the time and you pay ' + price(firm.consultation) + ' by transfer.') %></li><li><%= tr('Sube el comprobante. El abogado verifica el pago, confirma y le llega un correo.', 'You upload the receipt. The lawyer verifies the payment, confirms and you get an email.') %></li><% } %>
       <li><%= tr('La consulta queda en su portal, en «Próximas consultas». Desde allí puede cambiarla o cancelarla.', 'The consultation stays in your portal under “Upcoming consultations”. You can change or cancel it from there.') %></li>
     </ol>
-    <div data-calm4-later><button class="btn btn-xl btn-block" type="submit">📅 <%= rs ? tr('Confirmar el cambio', 'Confirm the change') : tr('Solicitar consulta', 'Request consultation') %></button></div>
+    <div data-calm4-later><button class="btn btn-xl btn-block" type="submit">📅 <%= rs ? tr('Confirmar el cambio', 'Confirm the change') : tr('Reservar y pasar al pago', 'Hold the time and pay') %></button></div>
   </form>
   <% } %>
 </section>

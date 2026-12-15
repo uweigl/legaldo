@@ -34,7 +34,8 @@ module.exports = {
     minNoticeHours: 12,
   },
 
-  consultation: { minutes: 30, dop: 2500, usd: 45 },
+  // The fee is paid to book: an unpaid booking holds its time for holdHours, then frees it.
+  consultation: { minutes: 30, dop: 2500, usd: 45, holdHours: 24 },
 
   // Fixed fees at or above this amount are paid half to start and half when the case is finished.
   // Monthly plans and percentage fees are never split. Set enabled to false to charge everything up front.

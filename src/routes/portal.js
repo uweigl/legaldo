@@ -2,10 +2,11 @@ const path = require('node:path');
 const express = require('express');
 const pay = require('../pay');
 const services = require('../../config/services');
+const firm = require('../../config/firm');
 const sec = require('../security');
 const { get, all, run, now, UPLOAD_DIR } = require('../db');
 const cases = require('../cases');
-const { listSlots, isOpenSlot } = require('../slots');
+const { listSlots, isOpenSlot, expireHolds } = require('../slots');
 const { MODES } = require('../format');
 const { notify } = require('../notify');
 
@@ -24,8 +25,8 @@ function ownCase(req, res, next) {
   req.case = c;
   next();
 }
-
 r.get('/', (req, res) => {
+  expireHolds();
   const myCases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
   const consultations = all(
     `SELECT * FROM consultations WHERE user_id = ? AND status IN ('requested','confirmed') AND starts_at > ? ORDER BY starts_at`,
@@ -298,7 +299,7 @@ r.post('/consulta', (req, res) => {
 
   try {
     run(
-      'INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at) VALUES (?,?,?,?,?,?)',
+      `INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status) VALUES (?,?,?,?,?,?,'due')`,
       req.user.id,
       caseId,
       slot,
@@ -311,10 +312,50 @@ r.post('/consulta', (req, res) => {
     return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.');
   }
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
-  notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
-  const when = (lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
-  res.flash('ok', `Solicitud enviada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado la confirma y usted recibe un correo; la verá aquí, en «Próximas consultas».`, `Request sent: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms it and you get an email; you will see it here under “Upcoming consultations”.`);
-  res.redirect('/portal');
+  // The time is held, not booked: the client pays first, then the lawyer hears about it.
+  const k = get('SELECT id FROM consultations WHERE user_id = ? AND starts_at = ? AND status = ? ORDER BY id DESC', req.user.id, slot, 'requested');
+  res.redirect(`/portal/consultas/${k.id}/pago`);
+});
+
+const ownConsult = (req, res, next) => {
+  const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ?`, Number(req.params.id), req.user.id);
+  if (!k) { cases.discardFile(req); return res.status(404).render('error', { title: '404', code: 404 }); }
+  req.consult = k;
+  next();
+};
+
+r.get('/consultas/:id/pago', ownConsult, (req, res) => {
+  const k = req.consult;
+  if (k.status !== 'requested' && k.status !== 'confirmed') {
+    res.flash('error', 'Esa reserva ya no está activa: pasó el plazo para pagarla o se canceló. Elija un nuevo horario.', 'That booking is no longer active: the time to pay it ran out or it was cancelled. Choose a new time.');
+    return res.redirect('/portal/consulta');
+  }
+  if (k.pay_status === 'paid') return res.redirect('/portal#consultas');
+  const holdHours = (firm.consultation && firm.consultation.holdHours) || 24;
+  const holdUntil = new Date(Math.min(Date.parse(k.created_at) + holdHours * 3600e3, Date.parse(k.starts_at))).toISOString();
+  res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation'), k, holdUntil, ref: 'C-' + k.id });
+});
+
+r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
+  const k = req.consult;
+  const back = `/portal/consultas/${k.id}/pago`;
+  if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
+  if (k.status !== 'requested' || k.pay_status === 'paid') { cases.discardFile(req); return res.redirect(back); }
+  if (req.uploadError || !req.file) {
+    const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
+    if (tooBig) res.flash('error', `Ese archivo pasa de ${cases.MAX_FILE_MB} MB y no se guardó. Pruebe con una foto más pequeña o un PDF.`, `That file is over ${cases.MAX_FILE_MB} MB and was not saved. Try a smaller photo or a PDF.`);
+    else res.flash('error', 'No pudimos recibir el comprobante. Use una foto o un PDF e inténtelo de nuevo.', 'We could not receive the receipt. Use a photo or a PDF and try again.');
+    cases.discardFile(req);
+    return res.redirect(back);
+  }
+  // A second receipt replaces the first.
+  if (k.receipt_stored) require('node:fs').rm(path.join(UPLOAD_DIR, path.basename(k.receipt_stored)), { force: true }, () => {});
+  const name = Buffer.from(req.file.originalname, 'latin1').toString('utf8').slice(0, 200);
+  run(`UPDATE consultations SET pay_status = 'reported', receipt_stored = ?, receipt_name = ?, receipt_mime = ?, receipt_at = ? WHERE id = ?`, req.file.filename, name, req.file.mimetype, now(), k.id);
+  if (k.pay_status === 'due') notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  const when = (lang) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(k.starts_at));
+  res.flash('ok', `Recibimos su comprobante. Su horario (${when('es')}, hora de Santo Domingo) queda reservado: el abogado verifica el pago, confirma la consulta y usted recibe un correo.`, `We received your receipt. Your time (${when('en')}, Santo Domingo time) is held: the lawyer verifies the payment, confirms the consultation and you get an email.`);
+  res.redirect('/portal#consultas');
 });
 
 r.post('/consultas/:id/cancelar', (req, res) => {

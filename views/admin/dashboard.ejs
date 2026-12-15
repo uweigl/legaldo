@@ -1,7 +1,7 @@
 <%- include('../partials/top') %>
 <% const hr = (new Date().getUTCHours() + firm.utcOffsetHours + 24) % 24;
    const hi = hr < 12 ? tr('Buenos días', 'Good morning') : hr < 19 ? tr('Buenas tardes', 'Good afternoon') : tr('Buenas noches', 'Good evening');
-   const toConfirm = consultations.filter((k) => k.status === 'requested');
+   const toConfirm = consultations.filter((k) => k.status === 'requested' && k.pay_status !== 'due');
    const localDay = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10);
    const todayCalls = consultations.filter((k) => localDay(k.starts_at) === today);
    const acts = groups.reduce((a, g) => a + g.rows.length, 0);

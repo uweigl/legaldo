@@ -8,7 +8,7 @@ const { STATUSES, parseAmount } = require('../format');
 const firm = require('../../config/firm');
 const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(amount);
 const { notify } = require('../notify');
-const { todayDR, dayStartUtc } = require('../slots');
+const { todayDR, dayStartUtc, expireHolds } = require('../slots');
 
 const r = express.Router();
 
@@ -284,6 +284,7 @@ r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
 const dayDR = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10);
 
 r.get('/consultas', (req, res) => {
+  expireHolds();
   const rows = all(
     `SELECT k.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country, u.lang AS client_lang, u.contact_pref AS client_contact_pref, c.ref AS case_ref
        FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases c ON c.id = k.case_id
@@ -340,12 +341,30 @@ function cleanLink(raw) {
   return { link: u.href };
 }
 
+r.get('/consultas/:id/comprobante', (req, res) => {
+  const k = get('SELECT receipt_stored, receipt_name, receipt_mime FROM consultations WHERE id = ?', Number(req.params.id));
+  if (!k || !k.receipt_stored) return res.status(404).render('error', { title: '404', code: 404 });
+  const path = require('node:path');
+  const file = path.join(require('../db').UPLOAD_DIR, path.basename(k.receipt_stored));
+  if (/^image\/|^application\/pdf$/.test(k.receipt_mime || '')) { res.type(k.receipt_mime); res.set('Content-Disposition', 'inline'); return res.sendFile(file); }
+  res.download(file, k.receipt_name || 'comprobante');
+});
+
 r.post('/consultas/:id', (req, res) => {
   const k = get('SELECT k.*, u.email AS client_email, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id WHERE k.id = ?', Number(req.params.id));
   if (!k) return res.status(404).render('error', { title: '404', code: 404 });
   const action = req.body.action;
   const here = `/admin/consultas#k-${k.id}`;
   const liveNow = ['requested', 'confirmed'].includes(k.status);
+  if (action === 'paid' && liveNow && k.pay_status !== 'paid') {
+    run(`UPDATE consultations SET pay_status = 'paid' WHERE id = ?`, k.id);
+    res.flash('ok', `Pago de ${k.client_name} verificado. Ahora confirme la consulta.`, `${k.client_name}'s payment verified. Now confirm the consultation.`);
+    return res.redirect(here);
+  }
+  if (action === 'confirm' && liveNow && k.pay_status !== 'paid') {
+    res.flash('error', 'Primero verifique el pago de la consulta. No se confirmó nada ni se avisó al cliente.', 'Verify the consultation payment first. Nothing was confirmed and the client was not notified.');
+    return res.redirect(here);
+  }
   if (action === 'confirm' && liveNow) {
     const { link, bad } = cleanLink(req.body.meeting_link);
     if (bad) {

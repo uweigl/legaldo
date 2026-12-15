@@ -55,8 +55,13 @@
                 <p class="pd-state"><span class="badge badge-confirmed">✓ <%= consultStatus(k.status) %></span>
                   <% if (!k.meeting_link) { %><%= k.mode === 'video' ? tr('El enlace de la reunión aparecerá aquí.', 'The meeting link will appear here.') : tr('El abogado le llamará a esa hora.', 'The lawyer will call you at that time.') %><% } %></p>
                 <% if (k.meeting_link) { %><p><a class="btn btn-block" href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p><% } %>
+              <% } else if (k.pay_status === 'due') { %>
+                <p class="pd-state"><span class="badge badge-requested">💳 <%= tr('Falta el pago', 'Payment due') %></span> <%= tr('El horario está guardado por poco tiempo. Pague para reservarlo.', 'The time is held only briefly. Pay to book it.') %></p>
+                <p><a class="btn btn-block" href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar para reservar', 'Pay to book') %> · <%= price(firm.consultation) %></a></p>
+              <% } else if (k.pay_status === 'reported') { %>
+                <p class="pd-state"><span class="badge badge-requested">🔎 <%= tr('Verificando su pago', 'Verifying your payment') %></span> <%= tr('Recibimos su comprobante. El abogado confirma y usted recibe un correo. No tiene que hacer nada más.', 'We received your receipt. The lawyer confirms and you get an email. There is nothing else for you to do.') %></p>
               <% } else { %>
-                <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'The lawyer confirms it and you get an email. There is nothing else for you to do.') %></p>
+                <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('Pago recibido. El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'Payment received. The lawyer confirms it and you get an email. There is nothing else for you to do.') %></p>
               <% } %>
               <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta consulta? El horario quedará libre para otra persona.', 'Cancel this consultation? The time slot will be freed for someone else.') %>">
                 <%- csrfField %>

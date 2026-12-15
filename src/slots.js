@@ -1,10 +1,19 @@
 const firm = require('../config/firm');
-const { all } = require('./db');
+const { all, run } = require('./db');
+
+// An unpaid booking keeps its time only for a while; then the time is offered again.
+function expireHolds(nowDate = new Date()) {
+  const hours = (firm.consultation && firm.consultation.holdHours) || 24;
+  const cutoff = new Date(nowDate.getTime() - hours * 3600e3).toISOString();
+  run(`UPDATE consultations SET status = 'cancelled' WHERE status = 'requested' AND pay_status = 'due' AND (created_at < ? OR starts_at < ?)`, cutoff, nowDate.toISOString());
+}
+
 
 // Open consultation slots, grouped by Dominican calendar day.
 // Returns [{ date: 'YYYY-MM-DD', slots: [ISO UTC string, ...] }]
 function listSlots(nowDate = new Date()) {
   const h = firm.hours;
+  expireHolds(nowDate);
   const offsetMs = firm.utcOffsetHours * 3600e3;
   const earliest = nowDate.getTime() + h.minNoticeHours * 3600e3;
   const taken = new Set(
@@ -41,4 +50,4 @@ function isOpenSlot(iso) {
   return listSlots().some((d) => d.slots.includes(iso));
 }
 
-module.exports = { listSlots, isOpenSlot, todayDR, dayStartUtc };
+module.exports = { listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds };

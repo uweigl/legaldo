@@ -221,6 +221,12 @@ addColumn('documents', 'sha256', 'TEXT');
 addColumn('documents', 'signed_at', 'TEXT');
 addColumn('documents', 'signed_name', 'TEXT');
 addColumn('documents', 'signed_ip', 'TEXT');
+// Consultations are paid to book. Rows from before this rule count as paid.
+addColumn('consultations', 'pay_status', "TEXT NOT NULL DEFAULT 'paid'");
+addColumn('consultations', 'receipt_stored', 'TEXT');
+addColumn('consultations', 'receipt_name', 'TEXT');
+addColumn('consultations', 'receipt_mime', 'TEXT');
+addColumn('consultations', 'receipt_at', 'TEXT');
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);
