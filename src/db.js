@@ -166,6 +166,49 @@ addColumn('cases', 'quote_accepted_ip', 'TEXT');
 // Half to start, half at the end: whether this case's fee is split, and where the second half stands.
 addColumn('cases', 'pay_split', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('cases', 'balance_status', "TEXT NOT NULL DEFAULT 'none'");
+// Leo, the office manager: which lawyer a case belongs to (NULL: shared by all), the lawyers' own reminders,
+// what each lawyer's plan held on a day (to show progress), tasks moved to a later day, and the morning email.
+addColumn('cases', 'lawyer_id', 'INTEGER REFERENCES users(id)');
+db.exec(`
+CREATE TABLE IF NOT EXISTS reminders (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  case_id INTEGER REFERENCES cases(id) ON DELETE CASCADE,
+  due_on TEXT NOT NULL,
+  at_time TEXT,
+  text TEXT NOT NULL,
+  done_at TEXT,
+  notified_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS reminders_due ON reminders(user_id, due_on);
+CREATE TABLE IF NOT EXISTS day_tasks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  key TEXT NOT NULL,
+  icon TEXT, title TEXT, who TEXT, href TEXT,
+  added_at TEXT NOT NULL,
+  done_at TEXT,
+  moved INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day, key)
+);
+CREATE TABLE IF NOT EXISTS task_snoozes (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  key TEXT NOT NULL,
+  until_day TEXT NOT NULL,
+  PRIMARY KEY (user_id, key)
+);
+CREATE TABLE IF NOT EXISTS lawyer_days (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  mailed_at TEXT,
+  PRIMARY KEY (user_id, day)
+);
+CREATE TABLE IF NOT EXISTS call_alerts (
+  consultation_id INTEGER PRIMARY KEY,
+  sent_at TEXT NOT NULL
+);
+`);
 // Personalisation: what the client told us about themselves, and when they were last here.
 addColumn('users', 'profile', 'TEXT');
 addColumn('users', 'currency', 'TEXT');

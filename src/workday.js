@@ -1,0 +1,162 @@
+// Leo, the office manager. From the state of every case, the consultations and the lawyers' own reminders, Leo
+// works out what each lawyer has to do, by when, and in what order. Nothing here sends anything or writes the case:
+// the deadlines are Leo's own working rules (house service standards), not legal deadlines.
+//
+//   Verify a payment ............ within 1 working day of the receipt
+//   Answer a client message ..... within 1 working day
+//   Send the fee (custom quote) . within 1 working day of the case arriving
+//   Start a case ready for work . within 2 working days of the file being complete and paid
+//   Give the client news ........ at least every 7 days while the firm is working the case
+//   Estimated finish ............ the service's published time, counted from when the work could start
+//   Client quiet for 7 days ..... a gentle message from the lawyer (optional work)
+//   Consultations ............... confirm a requested one today; confirmed ones are on today's agenda
+const firm = require('../config/firm');
+
+const b = (es, en) => ({ es, en });
+const RULES = {
+  answerDays: 1,
+  priceDays: 1,
+  verifyDays: 1,
+  startDays: 2,
+  newsEveryDays: 7,
+  quietDays: 7,
+};
+// What fits in a working day before Leo marks the rest "if there is time". Money and overdue work are never deferred.
+const DAY_MINUTES = (firm.workday && firm.workday.minutes) || 360;
+
+// ---------- days ----------
+const OFF = firm.utcOffsetHours * 3600e3;
+const dayOf = (iso) => (iso ? new Date(Date.parse(iso) + OFF).toISOString().slice(0, 10) : null);
+const addDays = (day, n) => new Date(Date.parse(day + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const weekday = (day) => new Date(day + 'T12:00:00Z').getUTCDay();
+const diffDays = (a, b2) => Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b2 + 'T12:00:00Z')) / 864e5);
+const workdays = (firm.hours && firm.hours.weekdays) || [1, 2, 3, 4, 5];
+function isWorkday(day, blocked) { return workdays.includes(weekday(day)) && !(blocked && blocked.has(day)); }
+// n working days after a day; a deadline that lands on a day off moves to the next working day.
+function addWorkdays(day, n, blocked) {
+  let d = day, left = n;
+  while (left > 0) { d = addDays(d, 1); if (isWorkday(d, blocked)) left--; }
+  while (!isWorkday(d, blocked)) d = addDays(d, 1);
+  return d;
+}
+
+// The upper end of a service's published time, as calendar days: "10 a 15 días laborables" → 15 working days.
+function serviceSpan(time) {
+  const t = String((time && time.es) || '').toLowerCase();
+  const m = t.match(/(\d+)\s*(?:a\s*(\d+)\s*)?(d[ií]as? laborables?|semanas?|mes(?:es)?)/);
+  if (!m) return null;
+  const n = Number(m[2] || m[1]);
+  if (/d[ií]a/.test(m[3])) return { workdays: n };
+  if (/semana/.test(m[3])) return { days: n * 7 };
+  return { days: n * 30 };
+}
+function finishDay(c, blocked) {
+  const span = c.service && serviceSpan(c.service.time);
+  const from = dayOf(c.ready_at);
+  if (!span || !from) return null;
+  return span.workdays ? addWorkdays(from, span.workdays, blocked) : addDays(from, span.days);
+}
+
+// ---------- tasks ----------
+// A task: { key, kind, icon, title, who, href, due, mins, pri, time?, caseId?, asap? }
+//   asap: in today's plan as soon as it appears (someone is waiting); `due` then only says when it becomes late.
+//   A case has one main task at a time (key do:<id>), so a task that changes kind is not counted as done.
+//   pri: 0 consultations to confirm, 1 money, 2 answers and the lawyer's own reminders, 3 prices and deadlines,
+//        4 updates to look at, 5 work, 7 optional.
+function caseTasks(c, today, blocked) {
+  const out = [];
+  const who = `${c.client_name} · ${c.ref}`;
+  const svc = c.service ? c.service.name : b(c.service_id, c.service_id);
+  const href = (hash) => `/admin/casos/${c.id}${hash}`;
+  const add = (t) => out.push({ caseId: c.id, who, svc, ...t });
+  const lastClient = dayOf(c.updated_at) || today;
+
+  if (c.step === 'pay') {
+    add({ key: `do:${c.id}`, kind: 'pay', asap: true, icon: '💳', title: c.balance_status === 'reported' ? b('Verifique el pago del saldo', 'Verify the balance payment') : b('Verifique el pago', 'Verify the payment'),
+      href: href('#honorarios'), due: addWorkdays(lastClient, RULES.verifyDays, blocked), mins: 5, pri: 1 });
+  } else if (c.step === 'reply') {
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(lastClient, RULES.answerDays, blocked), mins: 10, pri: 2 });
+  } else if (c.step === 'price') {
+    add({ key: `do:${c.id}`, kind: 'price', asap: true, icon: '🧮', title: b('Envíe los honorarios', 'Send the fee'), href: href('#honorarios'), due: addWorkdays(dayOf(c.created_at), RULES.priceDays, blocked), mins: 10, pri: 3 });
+  } else if (c.step === 'work') {
+    const ready = dayOf(c.ready_at) || lastClient;
+    const firmDay = dayOf(c.last_firm_at);
+    if (!firmDay || firmDay < ready) {
+      add({ key: `do:${c.id}`, kind: 'start', asap: true, icon: '⚖️', title: b('Empiece el caso: el expediente está completo', 'Start the case: the file is complete'), href: href('#leo-file'), due: addWorkdays(ready, RULES.startDays, blocked), mins: 45, pri: 5 });
+    } else {
+      add({ key: `do:${c.id}`, kind: 'news', icon: '📣', title: b('Dé noticias al cliente sobre su caso', 'Give the client news on their case'), href: href('#estado'), due: addDays(firmDay, RULES.newsEveryDays), mins: 10, pri: 4 });
+    }
+    const fin = finishDay(c, blocked);
+    if (fin) add({ key: `finish:${c.id}`, kind: 'finish', icon: '🏁', title: b('Plazo estimado para terminar', 'Estimated finish date'), href: href('#estado'), due: fin, mins: 15, pri: 3, soft: true });
+  } else if (c.news && c.turn !== 'done') {
+    add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: b('Revise la novedad', 'Look at the update'), href: href(''), due: today, mins: 3, pri: 4 });
+  }
+  if (c.turn === 'client' && c.quiet) {
+    add({ key: `nudge:${c.id}`, kind: 'nudge', icon: '✉️', title: b(`Escríbale: ${c.days} días sin movimiento`, `Write to them: ${c.days} days without activity`), href: href('#mensajes'), due: addDays(lastClient, RULES.quietDays), mins: 5, pri: 7, optional: true });
+  }
+  return out;
+}
+
+function consultationTasks(k, today) {
+  const day = dayOf(k.starts_at);
+  const time = new Date(Date.parse(k.starts_at) + OFF).toISOString().slice(11, 16);
+  const who = k.client_name;
+  if (k.status === 'requested') return [{ key: `confirm:${k.id}`, kind: 'confirm', icon: '📅', title: b(`Confirme la consulta del ${day.slice(8)}/${day.slice(5, 7)} a las ${time}`, `Confirm the consultation on ${day.slice(5, 7)}/${day.slice(8)} at ${time}`), who, href: '/admin/consultas', due: today < day ? today : day, mins: 2, pri: 0, asap: true }];
+  if (k.status === 'confirmed') return [{ key: `call:${k.id}`, kind: 'call', icon: '📞', title: b('Consulta', 'Consultation'), who, href: '/admin/consultas', due: day, mins: (firm.consultation && firm.consultation.minutes) || 30, pri: 0, time, timed: true }];
+  return [];
+}
+
+function reminderTasks(r) {
+  return [{ key: `rem:${r.id}`, kind: 'rem', icon: '📌', title: b(r.text, r.text), who: r.case_ref ? `${r.client_name} · ${r.case_ref}` : '', href: r.case_id ? `/admin/casos/${r.case_id}` : '/admin/agenda?dia=' + r.due_on,
+    due: r.due_on, mins: 15, pri: 2, time: r.at_time || null, timed: Boolean(r.at_time), reminderId: r.id, mine: true }];
+}
+
+// Is this case this lawyer's? Unassigned cases belong to everyone.
+const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
+
+// Everything Leo has for a lawyer, on any day.
+function allTasks({ cases, consultations, reminders, userId, today, blocked }) {
+  const out = [];
+  for (const c of cases) if (isMine(c, userId)) out.push(...caseTasks(c, today, blocked));
+  const mineIds = new Set(cases.filter((c) => isMine(c, userId)).map((c) => c.id));
+  for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
+  for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
+  return out;
+}
+
+// Today's plan: what is due today or overdue, in the order to do it.
+function planFor(input) {
+  const { today, snoozed = new Map() } = input;
+  const tasks = allTasks(input);
+  const agenda = tasks.filter((t) => t.timed && t.due === today).sort((a, c) => a.time.localeCompare(c.time));
+  const todo = tasks
+    .filter((t) => !t.timed && (t.due <= today || t.asap))
+    .filter((t) => !(snoozed.get(t.key) > today))
+    .map((t) => ({ ...t, late: Math.max(0, diffDays(today, t.due)) }))
+    .map((t) => (t.kind === 'finish' ? { ...t, title: t.late ? b('Pasó el plazo estimado: termine o explíquele al cliente', 'The estimated time has passed: finish or explain to the client') : b('Hoy vence el plazo estimado: termine o avise al cliente', 'The estimated time ends today: finish or tell the client') } : t))
+    .sort((a, c) => (a.optional ? 1 : 0) - (c.optional ? 1 : 0) || a.pri - c.pri || c.late - a.late || a.key.localeCompare(c.key));
+  // Leo keeps the day to a working day. Overdue work and anything about money or a client waiting on an answer
+  // stays; the rest beyond the day's time goes to "if there is time".
+  let used = agenda.reduce((m, t) => m + t.mins, 0);
+  for (const t of todo) {
+    const must = t.pri <= 2 || t.late > 0;
+    if (!t.optional && (must || used + t.mins <= DAY_MINUTES)) { t.main = true; used += t.mins; } else t.main = false;
+  }
+  const main = todo.filter((t) => t.main), extra = todo.filter((t) => !t.main);
+  const soon = tasks.filter((t) => t.due > today && t.due <= addDays(today, 7) && !t.optional && !t.asap).sort((a, c) => a.due.localeCompare(c.due) || (a.time || '').localeCompare(c.time || ''));
+  return { today, agenda, main, extra, soon, minutes: main.reduce((m, t) => m + t.mins, 0) + agenda.reduce((m, t) => m + t.mins, 0) };
+}
+
+// Calendar: Leo's tasks and deadlines on their due day, for a range of days.
+function calendar(input, from, to) {
+  const days = {};
+  for (const t of allTasks(input)) {
+    const d = t.timed || t.soft ? t.due : t.due < input.today ? input.today : t.due;
+    if (d < from || d > to) continue;
+    (days[d] = days[d] || []).push(t);
+  }
+  for (const d of Object.keys(days)) days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99') || a.pri - c.pri);
+  return days;
+}
+
+module.exports = { planFor, calendar, allTasks, caseTasks, serviceSpan, addWorkdays, addDays, dayOf, diffDays, isWorkday, RULES, DAY_MINUTES, isMine };

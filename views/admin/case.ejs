@@ -1,7 +1,7 @@
 <%- include('../partials/top') %>
 <% const base = '/admin/casos/' + c.id; %>
 <section class="wrap section">
-  <p><a href="/admin/casos">← <%= tr('Casos', 'Cases') %></a></p>
+  <% if (!locals.fromPlan) { %><p><a href="/admin/casos">← <%= tr('Casos', 'Cases') %></a></p><% } %>
   <div class="head-row">
     <div>
       <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %> · <%= tr('abierto el', 'opened') %> <%= fmtDate(c.created_at) %></p>
@@ -216,6 +216,31 @@
           <h3><%= tr('Personas autorizadas', 'Authorized people') %></h3>
           <ul class="plain"><% authorized.forEach((a) => { %><li><strong><%= a.name %></strong> · <%= a.relation %><br><small><%= a.contact %></small></li><% }) %></ul>
         <% } %>
+      </section>
+      <section class="panel" id="recordatorios">
+        <h2>📌 <%= tr('Recordatorios de este caso', 'Reminders for this case') %></h2>
+        <% if (team.length > 1) { %>
+          <form method="post" action="<%= base %>/responsable" class="inline-form">
+            <%- csrfField %>
+            <label><%= tr('Responsable', 'Owner') %>
+              <select name="lawyer_id"><option value=""><%= tr('Todo el equipo', 'Whole team') %></option><% team.forEach((l) => { %><option value="<%= l.id %>"<%= c.lawyer_id === l.id ? ' selected' : '' %>><%= l.name %></option><% }) %></select></label>
+            <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cambiar', 'Change') %></button>
+          </form>
+        <% } %>
+        <% if (caseReminders.length) { %>
+          <ul class="plan-list">
+            <% caseReminders.forEach((x) => { %>
+              <li class="<%= x.done_at ? 'is-done' : '' %>"><span class="plan-t"><strong><%= x.done_at ? '✓ ' : '' %><%= x.text %></strong><small><%= fmtDay(x.due_on) %><%= x.at_time ? ' · ' + x.at_time : '' %></small></span>
+                <% if (!x.done_at) { %><form method="post" action="/admin/recordatorios/<%= x.id %>/hecho" class="plan-move"><%- csrfField %><input type="hidden" name="back" value="<%= base %>#recordatorios"><button class="link" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form><% } %></li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="hint"><%= tr('Leo vigila los plazos de la firma solo. Anote aquí lo que él no puede saber: audiencias, citas, vencimientos.', 'Leo watches the firm’s own deadlines by himself. Note here what he cannot know: hearings, appointments, legal deadlines.') %></p>
+        <% } %>
+        <details class="plan-fold plan-add">
+          <summary>＋ <%= tr('Anotar un recordatorio', 'Note a reminder') %></summary>
+          <%- include('reminder-form', { dueDefault: today, back: base + '#recordatorios', caseId: c.id }) %>
+        </details>
       </section>
       <section class="panel" id="notas">
         <h2>🔒 <%= tr('Notas internas', 'Internal notes') %></h2>

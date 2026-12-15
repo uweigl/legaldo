@@ -1,0 +1,62 @@
+// Leo's automatic reminders for the lawyers. Runs every few minutes inside the server:
+//   - each working morning from 7:00 (Dominican time), one email per lawyer with how many tasks today's plan has;
+//   - half an hour before a confirmed consultation, an email to the lawyers it concerns;
+//   - half an hour before a reminder the lawyer gave a time, an email to that lawyer.
+// The emails carry no case details (counts and times only), like every email the firm sends.
+const firm = require('../config/firm');
+const { get, all, run, now } = require('./db');
+const { notify } = require('./notify');
+const work = require('./workday');
+
+const OFF = firm.utcOffsetHours * 3600e3;
+const MORNING_HOUR = 7;
+const AHEAD_MIN = 30;
+const hm = (iso) => new Date(Date.parse(iso) + OFF).toISOString().slice(11, 16);
+
+function tick(at = new Date()) {
+  const office = require('./routes/admin-extra');
+  const today = new Date(at.getTime() + OFF).toISOString().slice(0, 10);
+  const localHour = new Date(at.getTime() + OFF).getUTCHours();
+  const blocked = new Set(all('SELECT date FROM blocked_days').map((x) => x.date));
+  const team = office.lawyers();
+  const sent = { plans: 0, calls: 0, reminders: 0 };
+
+  // Morning plan
+  if (localHour >= MORNING_HOUR && work.isWorkday(today, blocked)) {
+    for (const l of team) {
+      if (get('SELECT 1 AS x FROM lawyer_days WHERE user_id = ? AND day = ?', l.id, today)) continue;
+      run('INSERT INTO lawyer_days (user_id, day, mailed_at) VALUES (?,?,?)', l.id, today, now());
+      const p = work.planFor({ ...office.leoInput(l.id), today });
+      const n = p.main.length + p.agenda.length;
+      if (n) { notify(l.email, 'daily_plan', { n, mins: p.minutes, path: '/admin#plan' }); sent.plans++; }
+    }
+  }
+
+  // Consultations about to start
+  const soon = new Date(at.getTime() + AHEAD_MIN * 60e3).toISOString();
+  for (const k of all(`SELECT k.* FROM consultations k WHERE k.status = 'confirmed' AND k.starts_at > ? AND k.starts_at <= ?
+      AND NOT EXISTS (SELECT 1 FROM call_alerts a WHERE a.consultation_id = k.id)`, at.toISOString(), soon)) {
+    run('INSERT INTO call_alerts (consultation_id, sent_at) VALUES (?,?)', k.id, now());
+    const owner = k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id);
+    for (const l of team) if (!owner || !owner.lawyer_id || owner.lawyer_id === l.id) { notify(l.email, 'call_soon', { time: hm(k.starts_at), path: '/admin/agenda' }); sent.calls++; }
+  }
+
+  // The lawyers' own timed reminders
+  const nowHM = hm(at.toISOString()), soonHM = hm(soon);
+  for (const r of all(`SELECT r.*, u.email FROM reminders r JOIN users u ON u.id = r.user_id
+      WHERE r.done_at IS NULL AND r.notified_at IS NULL AND r.at_time IS NOT NULL AND r.due_on = ?`, today)) {
+    if (r.at_time < nowHM || (soonHM > nowHM && r.at_time > soonHM)) continue;
+    run('UPDATE reminders SET notified_at = ? WHERE id = ?', now(), r.id);
+    notify(r.email, 'reminder_due', { time: r.at_time, path: '/admin#plan' });
+    sent.reminders++;
+  }
+  return sent;
+}
+
+function start() {
+  const run1 = () => { try { tick(); } catch (e) { console.error('[leo office]', e.message); } };
+  setTimeout(run1, 20e3).unref();
+  setInterval(run1, 5 * 60e3).unref();
+}
+
+module.exports = { tick, start };

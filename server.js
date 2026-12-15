@@ -174,6 +174,7 @@ if (require.main === module) {
   run('DELETE FROM sessions WHERE expires_at < ?', now());
   const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`${firm.name} running on http://localhost:${port}`));
+  require('./src/office-jobs').start(); // Leo's reminders for the lawyers
 }
 
 module.exports = { app, bootstrapAdmin };

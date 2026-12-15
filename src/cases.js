@@ -49,6 +49,10 @@ function createCase(user, serviceId, description) {
   );
   const ref = `${firm.casePrefix}-${t.slice(0, 4)}-${String(id).padStart(4, '0')}`;
   run('UPDATE cases SET ref = ? WHERE id = ?', ref, id);
+  // Leo gives the case to the lawyer with the fewest open cases (with one lawyer, always that lawyer).
+  const lawyer = get(`SELECT u.id FROM users u WHERE u.role = 'admin'
+    ORDER BY (SELECT COUNT(*) FROM cases c WHERE c.lawyer_id = u.id AND c.status NOT IN ('completed','closed')), u.id LIMIT 1`);
+  if (lawyer) run('UPDATE cases SET lawyer_id = ? WHERE id = ?', lawyer.id, id);
   addEvent(id, 'created');
   // A service with a published price needs no quote: the client can hire right away.
   const svc = services.byId[serviceId];

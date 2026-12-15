@@ -152,7 +152,7 @@
 <%
   // Phone tab bar: the four or five places each kind of visitor goes most. `match` marks the current section.
   const tabs = isAdminUser
-    ? [['/admin', '🏛️', tr('Oficina', 'Office'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases'), /^\/admin\/casos/], ['/admin/consultas', '📅', tr('Consultas', 'Calls'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients'), /^\/admin\/clientes/], ['/admin/plantillas', '📄', tr('Plantillas', 'Templates'), /^\/admin\/plantillas/]]
+    ? [['/admin', '🏛️', tr('Oficina', 'Office'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar'), /^\/admin\/agenda/], ['/admin/consultas', '📞', tr('Consultas', 'Calls'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients'), /^\/admin\/clientes/]]
     : user
     ? [['/portal', '🏠', tr('Mi portal', 'My portal'), /^\/portal(?!\/consulta)/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book'), /^\/portal\/consulta/], ['/cuenta', '👤', tr('Cuenta', 'Account'), /^\/cuenta/]]
     : [['/', '🏠', tr('Inicio', 'Home'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start'), /^\/empezar/], ['/herramientas', '🧰', tr('Gratis', 'Free'), /^\/(herramientas|guias|glosario|plantillas|preguntas)(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in'), /^\/(ingresar|registro|recuperar|restablecer)/]];

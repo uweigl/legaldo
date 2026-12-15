@@ -213,6 +213,30 @@ test('consultation booking: valid slots only, no double booking', async () => {
   assert.ok(listSlots().some((d) => d.slots.includes(slot)));
 });
 
+test('Leo plans the lawyer’s day: reminders in the plan and the calendar, done, and private to their author', async () => {
+  const { todayDR } = require('../src/slots');
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const day = todayDR();
+  await law.post('/admin/recordatorios', { text: 'Preparar audiencia del lunes', due_on: day, back: '/admin' });
+  let html = await (await law.get('/admin')).text();
+  assert.match(html, /Su plan de hoy/);
+  assert.match(html, /Preparar audiencia del lunes/);
+  html = await (await law.get('/admin/agenda?dia=' + day)).text();
+  assert.match(html, /Preparar audiencia del lunes/);
+  const id = get(`SELECT id FROM reminders WHERE text = 'Preparar audiencia del lunes'`).id;
+  html = await (await law.get('/admin/consultas?plan=1')).text();
+  assert.match(html, /Volver a mi plan/);
+  await law.post(`/admin/recordatorios/${id}/hecho`, {});
+  assert.ok(get('SELECT done_at FROM reminders WHERE id = ?', id).done_at);
+  html = await (await law.get('/admin')).text();
+  assert.match(html, /Hecho hoy/);
+  // Bad input is refused
+  await law.post('/admin/recordatorios', { text: '', due_on: day });
+  await law.post('/admin/recordatorios', { text: 'x', due_on: 'mañana' });
+  assert.equal(get(`SELECT COUNT(*) AS n FROM reminders`).n, 1);
+});
+
 test('password reset by emailed link, and account settings', async () => {
   const { outbox } = require('../src/notify');
   const u = browser();

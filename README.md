@@ -312,3 +312,15 @@ Fixed fees of RD$10,000 / US$170 or more (`config/firm.js` → `split`) are paid
 - Hiring costs nothing. Leo asks his questions and collects the documents first; the starting half is asked for when the file is complete (the client may pay earlier).
 - The lawyer confirms the starting half as before; when the case is marked completed the client is asked for the balance, reports it with a receipt and the lawyer confirms it (`balance_status`: none → reported → paid). Final documents are not withheld.
 - The service page, FAQ, engagement record, client and lawyer fee panels show both halves. The lawyer's dashboard has "Del inicio al cobro": started, price accepted, starting payment confirmed, finished, paid in full, and balances owed.
+
+## Leo, the office manager
+
+Leo plans each lawyer's day from the state of the cases (`src/workday.js`, pure functions; tests in `test/workday.test.js`).
+
+- **Plan for today** (top of `/admin`): today's agenda (consultations, reminders with a time), then one task marked "Ahora" and the rest in order, with a time estimate, a progress bar ("2 de 6 hechas") and a "Hecho hoy" list. Tasks are done by doing the work: when the payment is confirmed or the answer sent, Leo ticks the task off by himself (`day_tasks`). Pages opened from the plan show a "Volver a mi plan" bar.
+- **Leo's working rules** (house standards, not legal deadlines): verify a payment, answer a message and send a custom fee within 1 working day; start a case within 2 working days of its file being complete and paid; give the client news at least every 7 days while the firm works the case; the service's published time marks an estimated finish date; a client quiet for 7 days gets an optional "write to them". Anything a client is waiting on enters today's plan at once; the deadline only says when it becomes late.
+- **A working day's size**: about 6 hours (`config/firm.js` → `workday.minutes`, default 360). Overdue work, money and client answers always stay; the rest beyond that goes to "Si le queda tiempo". Any task except payments, answers and consultations can be moved to the next working day.
+- **Calendar** (`/admin/agenda`): month view with consultations, reminders, Leo's deadlines and estimated finish dates, days off and national dates; a day view to note something.
+- **Reminders**: lawyers note hearings, appointments and legal deadlines (with or without a time, optionally on a case). Leo puts them in the plan that day.
+- **Automatic emails** (`src/office-jobs.js`, every 5 minutes): the morning plan at 7:00 on working days (task count and minutes only), and half an hour before a confirmed consultation or a timed reminder. No case details, like every email.
+- **Several lawyers**: a new case goes to the lawyer with the fewest open cases; the case page lets the team change the owner. Older cases without an owner are shared by everyone.

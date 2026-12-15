@@ -68,6 +68,18 @@ const T = {
     es: [(p) => `Su cotización para el caso ${p.ref} está lista`, (p) => `Ya puede ver y aceptar la cotización de su caso ${p.ref}.`],
     en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],
   },
+  daily_plan: {
+    es: [(p) => `Su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}`, (p) => `Buenos días. Leo preparó su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}, unos ${p.mins} minutos. Ábralo en la Oficina Digital.`],
+    en: [(p) => `Your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}`, (p) => `Good morning. Leo prepared your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}, about ${p.mins} minutes. Open it in the Digital Office.`],
+  },
+  call_soon: {
+    es: [(p) => `Consulta a las ${p.time}`, (p) => `Recordatorio de Leo: tiene una consulta a las ${p.time}. Los detalles están en su agenda.`],
+    en: [(p) => `Consultation at ${p.time}`, (p) => `Reminder from Leo: you have a consultation at ${p.time}. The details are in your calendar.`],
+  },
+  reminder_due: {
+    es: [(p) => `Recordatorio para las ${p.time}`, (p) => `Recordatorio de Leo: tiene algo anotado para las ${p.time}. Lo ve en su plan de hoy.`],
+    en: [(p) => `Reminder for ${p.time}`, (p) => `Reminder from Leo: you noted something for ${p.time}. It is in today's plan.`],
+  },
   payment_confirmed: {
     es: [(p) => `Pago confirmado para el caso ${p.ref}`, (p) => `Confirmamos su pago del caso ${p.ref}. Gracias.`],
     en: [(p) => `Payment confirmed for case ${p.ref}`, (p) => `We confirmed your payment for case ${p.ref}. Thank you.`],

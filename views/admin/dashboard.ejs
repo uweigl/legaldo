@@ -27,8 +27,9 @@
 <section class="wrap section ux5 ux5-dash">
   <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
-  <%- include('../partials/guide', { small: true, pose: n ? 'guia' : 'fiesta', say: n
-    ? (n === 1 ? tr('Hoy hay 1 asunto que requiere su atención', 'There is 1 item that needs your attention today') : tr('Hoy hay ' + n + ' asuntos que requieren su atención', 'There are ' + n + ' items that need your attention today')) + '.' + callsLine
+  <% const planLeft = plan.main.length + plan.agenda.filter((t) => !t.past).length; %>
+  <%- include('../partials/guide', { small: true, pose: planLeft ? 'guia' : 'fiesta', say: planLeft
+    ? (plan.done.length ? tr('Va muy bien: ' + plan.done.length + ' hechas. Le quedan ' + planLeft + '. Siga con la que le marco.', 'Going well: ' + plan.done.length + ' done. ' + planLeft + ' to go. Carry on with the one I marked.') : tr('Le preparé su plan de hoy: ' + planLeft + (planLeft === 1 ? ' tarea' : ' tareas') + ', en orden. Empiece por la primera; yo vigilo los plazos.', 'I prepared your plan for today: ' + planLeft + (planLeft === 1 ? ' task' : ' tasks') + ', in order. Start with the first; I watch the deadlines.'))
     : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + callsLine }) %>
 
   <ul class="ux5-turns">
@@ -39,52 +40,10 @@
 
   <div class="two-col">
     <div class="col-main">
-      <h2 id="hoy">🔔 <%= tr('Requieren su atención', 'Needs your attention') %> <% if (n) { %><span class="count"><%= n %></span><% } %></h2>
-      <% if (!n) { %>
-        <div class="panel big-ok"><%= tr('Todo al día. No hay casos pendientes de respuesta.', 'All caught up. No cases are waiting on a reply.') %></div>
-      <% } %>
-
-      <% if (toConfirm.length) { %>
-        <section class="ux5-group" aria-labelledby="ux5-g-consultas">
-          <h3 id="ux5-g-consultas"><span aria-hidden="true">📅</span> <%= tr('Consultas por confirmar', 'Consultations to confirm') %> <span class="count"><%= toConfirm.length %></span></h3>
-          <ul class="ux5-list">
-            <% toConfirm.forEach((k) => { %>
-              <li class="ux5-row ux5-compact ux5-turn-me">
-                <a href="/admin/consultas">
-                  <span class="ux5-who"><strong><%= k.client_name %></strong><span class="ux5-svc"><%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %></span></span>
-                  <span class="ux5-cta"><%= tr('Confirmar', 'Confirm') %> <span aria-hidden="true">→</span></span>
-                </a>
-              </li>
-            <% }) %>
-          </ul>
-        </section>
-      <% } %>
-
-      <% groups.forEach((g) => { const st = STEPS[g.step]; %>
-        <section class="ux5-group" aria-labelledby="ux5-g-<%= g.step %>">
-          <h3 id="ux5-g-<%= g.step %>"><span aria-hidden="true"><%= st.icon %></span> <%= L(st.group) %> <span class="count"><%= g.rows.length %></span></h3>
-          <ul class="ux5-list">
-            <% g.rows.slice(0, SHOW).forEach((c) => row(c, { cta: L(st.cta), detail: g.step === 'pay' && c.quote_amount ? money(c.quote_amount, c.quote_currency) : '' })) %>
-          </ul>
-          <% if (g.rows.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=<%= g.step %>"><%= tr('Ver los ' + g.rows.length, 'See all ' + g.rows.length) %> →</a></p><% } %>
-        </section>
-      <% }) %>
-
-      <% if (news.length) { %>
-        <section class="ux5-group" aria-labelledby="ux5-g-news">
-          <h3 id="ux5-g-news"><span aria-hidden="true">👀</span> <%= tr('Novedades sin ver', 'Unseen updates') %> <span class="count"><%= news.length %></span></h3>
-          <p class="hint"><%= tr('Algo cambió en estos casos y usted aún no los ha abierto. Al abrirlos quedan vistos.', 'Something changed on these cases and you have not opened them yet. Opening one marks it as seen.') %></p>
-          <ul class="ux5-list">
-            <% news.slice(0, SHOW).forEach((c) => row(c, { cta: tr('Ver', 'See'), detail: L(NEWS[c.news]) })) %>
-          </ul>
-          <% if (news.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=mio&amp;paso=novedad"><%= tr('Ver las ' + news.length, 'See all ' + news.length) %> →</a></p><% } %>
-        </section>
-      <% } %>
+      <%- include('plan') %>
 
       <h2 id="en-curso"<%- work.length ? '' : ' class="c6-zero"' %>>⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
-      <% if (!work.length) { %>
-        <p class="empty"><%= tr('Ningún caso pagado y con documentos espera trabajo de la firma.', 'No paid case with its documents in is waiting on the firm’s work.') %></p>
-      <% } else { %>
+      <% if (work.length) { %>
         <p class="hint"><%= tr('Casos pagados y con sus documentos: el trámite depende de la firma. Primero el que lleva más tiempo sin movimiento.', 'Paid cases with their documents in: the work is with the firm. The one longest without activity comes first.') %></p>
         <ul class="ux5-list">
           <% work.slice(0, SHOW).forEach((c) => row(c, { cta: L(STEPS.work.cta) })) %>
@@ -93,9 +52,7 @@
       <% } %>
 
       <h2 id="cliente"<%- theirs ? '' : ' class="c6-zero"' %>>⏳ <%= tr('Le toca al cliente', 'Client’s turn') %> <span class="count"><%= theirs %></span></h2>
-      <% if (!theirs) { %>
-        <p class="empty"><%= tr('Ningún caso está esperando al cliente.', 'No case is waiting on the client.') %></p>
-      <% } else { %>
+      <% if (theirs) { %>
         <ul class="ux5-waits">
           <% waitingBy.forEach((w) => { %><li><a href="/admin/casos?ver=cliente&amp;paso=<%= w.step %>"><span aria-hidden="true"><%= STEPS[w.step].icon %></span> <%= L(STEPS[w.step].group) %> <strong><%= w.n %></strong></a></li><% }) %>
         </ul>

@@ -46,6 +46,7 @@
       <% if (user && user.role === 'admin') { %>
         <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
+        <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
         <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a>
         <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients') %></a>
@@ -73,6 +74,9 @@
 <% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
+<% } %>
+<% if (locals.fromPlan && user && user.role === 'admin') { %>
+<div class="wrap no-print"><p class="plan-strip"><span aria-hidden="true">📋</span> <span><%= tr('Tarea de su plan de hoy. Cuando termine, vuelva: Leo la marca como hecha sola.', 'A task from today’s plan. When you finish, go back: Leo marks it done by itself.') %></span> <a class="btn btn-small" href="/admin#plan"><%= tr('Volver a mi plan', 'Back to my plan') %> →</a></p></div>
 <% } %>
 <% if (user && /^\/(portal|admin)/.test(path)) { %>
 <div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><strong><%= tr('Área privada', 'Private area') %></strong> · <%= user.role === 'admin' ? tr('Solo la firma entra aquí', 'Only the firm can enter here') : tr('Solo usted y su abogado ven lo que hay aquí', 'Only you and your lawyer can see what is here') %><% if (secureConn) { %> · <%= tr('Conexión cifrada', 'Encrypted connection') %><% } %></p></div></div>

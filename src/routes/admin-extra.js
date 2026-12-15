@@ -5,11 +5,14 @@ const express = require('express');
 const services = require('../../config/services');
 const firm = require('../../config/firm');
 const sec = require('../security');
-const { get, all } = require('../db');
+const { get, all, run, now } = require('../db');
+const work = require('../workday');
 const { STATUSES } = require('../format');
 const { todayDR } = require('../slots');
 
 const r = express.Router();
+// Pages opened from Leo's plan show a bar back to it.
+r.use((req, res, next) => { res.locals.fromPlan = Boolean(req.query.plan); next(); });
 
 const b = (es, en) => ({ es, en });
 // A case with no movement for this many days while it waits on the client is offered for a reminder.
@@ -80,7 +83,12 @@ function loadCases() {
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND ud.role <> 'admin' AND COALESCE(d.label, '') <> 'payment') AS last_client_doc,
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
-            (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at
+            (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
+            (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
+            (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
+              WHERE d.case_id = c.id AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
+            MAX(COALESCE((SELECT MAX(m.created_at) FROM messages m JOIN users um ON um.id = m.author_id WHERE m.case_id = c.id AND um.role = 'admin'), ''),
+                COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared')), '')) AS last_firm_at
        FROM cases c JOIN users u ON u.id = c.user_id`
   );
   for (const c of rows) {
@@ -88,6 +96,8 @@ function loadCases() {
     c.service = s || null;
     c.area = s ? s.area : '';
     c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) - c.req_done);
+    // When the case became ready for the firm's work: paid, and the last listed document in.
+    c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.updated_at;
     c.step = stepOf(c);
     c.news = newsOf(c, c.step);
     Object.assign(c, { turn: STEPS[c.step].turn, pri: STEPS[c.step].pri });
@@ -238,6 +248,125 @@ r.get('/casos.csv', (req, res) => {
   res.send('﻿' + [head.map(cell).join(','), ...lines].join('\r\n') + '\r\n');
 });
 
+// ---------- Leo, the office manager ----------
+// What Leo needs to plan a lawyer's work.
+function leoInput(userId, cases = loadCases()) {
+  const today = todayDR();
+  return {
+    userId, today, cases,
+    blocked: new Set(all('SELECT date FROM blocked_days').map((x) => x.date)),
+    consultations: all(`SELECT k.*, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id
+      WHERE k.status IN ('requested','confirmed') AND k.starts_at > ?`, new Date(Date.now() - 2 * 864e5).toISOString()),
+    reminders: all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r
+      LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id WHERE r.user_id = ? AND r.done_at IS NULL`, userId),
+    snoozed: new Map(all('SELECT key, until_day FROM task_snoozes WHERE user_id = ? AND until_day > ?', userId, today).map((x) => [x.key, x.until_day])),
+  };
+}
+
+// The plan for today, and what of it is already done. The first time a task shows up on a day it is written down;
+// when it is no longer there (the payment was confirmed, the answer sent) Leo marks it done.
+function todayPlan(userId, cases) {
+  const input = leoInput(userId, cases);
+  const plan = work.planFor(input);
+  const nowHM = new Date(Date.now() + firm.utcOffsetHours * 3600e3).toISOString().slice(11, 16);
+  const endOf = (t) => { const [h, m] = t.time.split(':').map(Number); const e = h * 60 + m + t.mins; return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
+  for (const t of plan.agenda) t.past = endOf(t) <= nowHM;
+  const live = [...plan.agenda.filter((t) => !t.past), ...plan.main];
+  const allKeys = new Set([...plan.agenda.filter((t) => !t.past), ...plan.main, ...plan.extra].map((t) => t.key));
+  const rows = all('SELECT * FROM day_tasks WHERE user_id = ? AND day = ?', userId, plan.today);
+  const have = new Map(rows.map((x) => [x.key, x]));
+  const stamp = now();
+  for (const t of live) {
+    const was = have.get(t.key);
+    if (!was) run('INSERT INTO day_tasks (user_id, day, key, icon, title, who, href, added_at) VALUES (?,?,?,?,?,?,?,?)', userId, plan.today, t.key, t.icon, JSON.stringify(t.title), t.who || '', t.href, stamp);
+    else if (was.done_at) run('UPDATE day_tasks SET done_at = NULL, moved = 0 WHERE user_id = ? AND day = ? AND key = ?', userId, plan.today, t.key);
+    if (was && was.title !== JSON.stringify(t.title)) run('UPDATE day_tasks SET icon = ?, title = ?, href = ? WHERE user_id = ? AND day = ? AND key = ?', t.icon, JSON.stringify(t.title), t.href, userId, plan.today, t.key);
+  }
+  for (const x of rows) {
+    if (x.done_at || allKeys.has(x.key)) continue;
+    run('UPDATE day_tasks SET done_at = ?, moved = ? WHERE user_id = ? AND day = ? AND key = ?', stamp, input.snoozed.has(x.key) ? 1 : 0, userId, plan.today, x.key);
+  }
+  const day = all('SELECT * FROM day_tasks WHERE user_id = ? AND day = ? ORDER BY added_at, rowid', userId, plan.today);
+  plan.done = day.filter((x) => x.done_at && !x.moved).map((x) => ({ ...x, title: JSON.parse(x.title || '{}') }));
+  plan.moved = day.filter((x) => x.moved).length;
+  plan.total = plan.done.length + live.length;
+  return plan;
+}
+
+const lawyers = () => all(`SELECT id, name, email FROM users WHERE role = 'admin' ORDER BY id`);
+const dayParam = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : null);
+const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? String(s) : null);
+
+r.post('/plan/posponer', (req, res) => {
+  const key = String(req.body.key || '').slice(0, 60);
+  const today = todayDR();
+  const t = work.allTasks(leoInput(req.user.id)).find((x) => x.key === key);
+  if (t && !['pay', 'confirm', 'call', 'reply'].includes(t.kind)) {
+    let until = work.addWorkdays(today, 1, new Set(all('SELECT date FROM blocked_days').map((x) => x.date)));
+    run('INSERT INTO task_snoozes (user_id, key, until_day) VALUES (?,?,?) ON CONFLICT (user_id, key) DO UPDATE SET until_day = excluded.until_day', req.user.id, key, until);
+    res.flash('ok', 'Listo: Leo se lo vuelve a poner en su próximo día de trabajo.', 'Done: Leo will put it back on your next working day.');
+  }
+  res.redirect('/admin#plan');
+});
+
+r.get('/agenda', (req, res) => {
+  const today = todayDR();
+  const mes = /^\d{4}-\d{2}$/.test(String(req.query.mes || '')) ? String(req.query.mes) : (dayParam(req.query.dia) || today).slice(0, 7);
+  const sel = dayParam(req.query.dia) || (mes === today.slice(0, 7) ? today : mes + '-01');
+  const first = mes + '-01';
+  const lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7; // weeks start on Monday
+  const start = work.addDays(first, -lead);
+  const cells = Array.from({ length: 42 }, (x, i) => work.addDays(start, i));
+  const weeks = cells.slice(35).some((d) => d.slice(0, 7) === mes) ? 6 : 5;
+  const grid = cells.slice(0, weeks * 7);
+  const input = leoInput(req.user.id);
+  const days = work.calendar(input, grid[0], grid[grid.length - 1]);
+  // The lawyer's own reminders, done ones included, so the calendar shows what was noted.
+  for (const x of all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id
+      WHERE r.user_id = ? AND r.done_at IS NOT NULL AND r.due_on BETWEEN ? AND ?`, req.user.id, grid[0], grid[grid.length - 1])) {
+    (days[x.due_on] = days[x.due_on] || []).push({ key: 'rem:' + x.id, kind: 'rem', icon: '✅', title: { es: x.text, en: x.text }, who: x.case_ref ? `${x.client_name} · ${x.case_ref}` : '', time: x.at_time, reminderId: x.id, done: true, href: x.case_id ? '/admin/casos/' + x.case_id : '' });
+  }
+  const blocked = Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || '']));
+  const fechas = require('../../config/fechas').FECHAS;
+  const myCases = loadCases().filter((c) => work.isMine(c, req.user.id) && c.turn !== 'done').sort((a, c) => a.client_name.localeCompare(c.client_name));
+  res.render('admin/agenda', {
+    title: res.locals.tr('Agenda', 'Calendar'), today, mes, sel, grid, days, blocked, fechas, myCases,
+    prev: work.addDays(first, -1).slice(0, 7), next: work.addDays(first, 32).slice(0, 7),
+    isWorkday: (d) => work.isWorkday(d, new Set(Object.keys(blocked))),
+  });
+});
+
+r.post('/recordatorios', (req, res) => {
+  const due = dayParam(req.body.due_on), text = String(req.body.text || '').trim().slice(0, 200);
+  const caseId = Number(req.body.case_id) || null;
+  const back2 = String(req.body.back || '').startsWith('/admin') ? String(req.body.back).slice(0, 200) : '/admin/agenda';
+  if (!due || !text) { res.flash('error', 'Escriba qué hay que hacer y elija el día.', 'Write what needs doing and choose the day.'); return res.redirect(back2); }
+  if (caseId && !get('SELECT id FROM cases WHERE id = ?', caseId)) return res.redirect(back2);
+  run('INSERT INTO reminders (user_id, case_id, due_on, at_time, text, created_at) VALUES (?,?,?,?,?,?)', req.user.id, caseId, due, timeParam(req.body.at_time), text, now());
+  res.flash('ok', 'Anotado. Leo se lo pone en su plan ese día' + (timeParam(req.body.at_time) ? ' y le avisa media hora antes.' : '.'), 'Noted. Leo puts it in your plan that day' + (timeParam(req.body.at_time) ? ' and reminds you half an hour before.' : '.'));
+  res.redirect(back2);
+});
+
+r.post('/recordatorios/:id/:what', (req, res) => {
+  const x = get('SELECT * FROM reminders WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
+  const back2 = String(req.body.back || '').startsWith('/admin') ? String(req.body.back).slice(0, 200) : '/admin#plan';
+  if (!x) return res.redirect(back2);
+  if (req.params.what === 'hecho') run('UPDATE reminders SET done_at = ? WHERE id = ?', now(), x.id);
+  else if (req.params.what === 'reabrir') run('UPDATE reminders SET done_at = NULL WHERE id = ?', x.id);
+  else if (req.params.what === 'borrar') run('DELETE FROM reminders WHERE id = ?', x.id);
+  res.redirect(back2);
+});
+
+r.post('/casos/:id/responsable', (req, res, next) => {
+  const c = get('SELECT id FROM cases WHERE id = ?', Number(req.params.id));
+  if (!c) return next();
+  const to = Number(req.body.lawyer_id) || null;
+  if (to && !lawyers().some((l) => l.id === to)) return res.redirect(`/admin/casos/${c.id}`);
+  run('UPDATE cases SET lawyer_id = ? WHERE id = ?', to, c.id);
+  res.flash('ok', 'Responsable cambiado. Leo lo pone en el plan de esa persona.', 'Owner changed. Leo puts it in that person’s plan.');
+  res.redirect(`/admin/casos/${c.id}`);
+});
+
 // ---------- dashboard ----------
 r.get('/', (req, res) => {
   const rows = loadCases();
@@ -253,8 +382,10 @@ r.get('/', (req, res) => {
   const groups = ['pay', 'reply', 'price'].map((step) => ({ step, rows: of(step) })).filter((g) => g.rows.length);
   const news = rows.filter((c) => c.news).sort(byRecent);
   const theirs = rows.filter((c) => c.turn === 'client');
+  const team = lawyers();
+  const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
-    title: res.locals.tr('Oficina Digital', 'Digital Office'),
+    title: res.locals.tr('Oficina Digital', 'Digital Office'), plan, team,
     today: todayDR(), counts, consultations, ...viewHelpers(res),
     funnel: {
       started: rows.length,
@@ -316,3 +447,5 @@ r.get('/clientes', (req, res) => {
 });
 
 module.exports = r;
+module.exports.leoInput = leoInput;
+module.exports.lawyers = lawyers;

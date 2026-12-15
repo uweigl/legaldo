@@ -1,0 +1,17 @@
+<form method="post" action="/admin/recordatorios" class="reminder-form">
+  <%- csrfField %>
+  <input type="hidden" name="back" value="<%= back %>">
+  <% if (caseId) { %><input type="hidden" name="case_id" value="<%= caseId %>"><% } %>
+  <label><%= tr('¿Qué hay que hacer?', 'What needs doing?') %>
+    <input name="text" required maxlength="200" placeholder="<%= tr('Ej.: Audiencia en el Juzgado de Paz, llevar el expediente', 'E.g.: Hearing at the Justice of the Peace court, bring the file') %>"></label>
+  <div class="reminder-when">
+    <label><%= tr('Día', 'Day') %> <input type="date" name="due_on" required value="<%= dueDefault %>"></label>
+    <label><%= tr('Hora (opcional)', 'Time (optional)') %> <input type="time" name="at_time"></label>
+  </div>
+  <% if (!caseId && locals.myCases && myCases.length) { %>
+    <label><%= tr('Caso (opcional)', 'Case (optional)') %>
+      <select name="case_id"><option value=""><%= tr('Ninguno', 'None') %></option><% myCases.forEach((c) => { %><option value="<%= c.id %>"><%= c.client_name %> · <%= c.ref %></option><% }) %></select></label>
+  <% } %>
+  <button class="btn" type="submit"><%= tr('Anotar', 'Save') %></button>
+  <p class="hint"><%= tr('Leo se lo pone en su plan ese día. Si le pone hora, le avisa por correo media hora antes (sin detalles).', 'Leo puts it in your plan that day. With a time, he emails you half an hour before (no details).') %></p>
+</form>
