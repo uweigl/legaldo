@@ -1,7 +1,23 @@
-<%# Common questions this tool answers, each on its own page; and when the figures were last checked. %>
+<%# The footer every tool shares: the service that does it for you (with its published price), related tools,
+    common questions answered on the page, the long-tail pages for this tool, and when the sources were checked. %>
+<% const rel = locals.related; const relSvc = rel && rel.service && services.byId[rel.service]; const relTools = rel ? rel.tools || [] : []; %>
+<% if (relSvc || relTools.length) { %>
+<section class="t8-next no-print" aria-labelledby="t8-next-h">
+  <h2 id="t8-next-h" class="t8-h"><%= tr('Siguiente paso', 'Next step') %></h2>
+  <% if (relSvc) { %><a class="t8-next-svc" href="/servicios/<%= relSvc.id %>"><span><strong><%= L(relSvc.name) %></strong><small><%= L(relSvc.summary) %></small></span><b><%= price(relSvc.price || relSvc.pct) %></b></a><% } %>
+  <% if (relTools.length) { %><p class="t8-next-label"><%= tr('También le puede servir', 'You may also find useful') %></p>
+  <ul class="t8-next-tools"><% relTools.forEach((t) => { %><li><a href="/herramientas/<%= t.id %>"><%= L(t.name) %></a></li><% }) %></ul><% } %>
+</section>
+<% } %>
+<% if (locals.faqs && faqs.length) { %>
+<section class="t8-faq" aria-labelledby="t8-faq-h">
+  <h2 id="t8-faq-h" class="t8-h"><%= tr('Preguntas frecuentes', 'Common questions') %></h2>
+  <% faqs.forEach((x) => { %><h3><%= L(x.q) %></h3><p><%= L(x.a) %></p><% }) %>
+</section>
+<% } %>
 <% const qs = (locals.questions || []).filter((x) => !locals.question || x.path !== question.path); %>
 <% if (qs.length) { %>
-<details class="fold t8-questions no-print" <%= locals.question ? '' : '' %>><summary><%= tr('Preguntas que la gente hace', 'Questions people ask') %></summary>
+<details class="fold t8-questions no-print"><summary><%= tr('Preguntas que la gente hace', 'Questions people ask') %></summary>
   <ul class="t8-qlist"><% qs.slice(0, locals.qLimit || 40).forEach((x) => { %><li><a href="<%= x.path %>"><%= L(x.title) %></a></li><% }) %></ul>
 </details>
 <% } %>

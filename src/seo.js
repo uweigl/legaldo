@@ -118,6 +118,14 @@ const DESCRIPTIONS = {
     'Calculadora orientativa de prestaciones laborales en la República Dominicana: preaviso, cesantía, vacaciones y salario de Navidad. Gratis y sin registro.',
     'An indicative severance calculator for the Dominican Republic: notice, severance pay, vacation and Christmas salary. Free, with no sign-up needed.'
   ),
+  '/herramientas/horas-extra': b(
+    'Calcule cuánto le deben por horas extra en República Dominicana: 35 % más de 44 a 68 horas semanales y el doble después (art. 203). Gratis, sin registro.',
+    'Work out what you are owed for overtime in the Dominican Republic: 35% more from 44 to 68 hours a week and double beyond (art. 203). Free, no sign-up.'
+  ),
+  '/herramientas/bonificacion': b(
+    'Calcule el máximo de bonificación que le toca en República Dominicana: 45 o 60 días de salario según su antigüedad, y la fecha en que deben pagarla.',
+    'Work out the most profit-sharing bonus you can get in the Dominican Republic: 45 or 60 days of salary by length of service, and when it is due.'
+  ),
   '/herramientas/estatutos-socios': b(
     'Compruebe si los estatutos y el acuerdo de socios de su empresa cubren lo que suele causar conflictos: salidas, decisiones, aportes y dividendos.',
     'Check whether your bylaws and partner agreement cover what usually causes disputes: exits, decision-making, contributions and dividends. Free.'

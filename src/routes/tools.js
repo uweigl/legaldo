@@ -12,7 +12,13 @@ const ai = require('../ai-review');
 const r = express.Router();
 const tr = (res) => res.locals.tr;
 const tool = (id) => T.catalog.find((t) => t.id === id);
-const render = (res, id, view, data = {}) => res.render(view, { title: res.locals.L(tool(id).name), tool: tool(id), services, questions: T.questionPages().filter((x) => x.tool === id), ...data });
+const yearNow = () => Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
+// Every tool page gets the same footing: its search title, the related tools and service, the common questions
+// (shown on the page and marked up only there) and its long-tail pages. A long-tail page keeps its own title.
+const render = (res, id, view, data = {}) => {
+  const main = !data.question, L = res.locals.L, seoTitle = main && T.seoTitle(id, yearNow());
+  res.render(view, { title: L(tool(id).name), metaTitle: seoTitle ? L(seoTitle) : undefined, tool: tool(id), services, questions: T.questionPages().filter((x) => x.tool === id && x.index), faqs: main ? T.FAQS[id] || null : null, related: T.RELATED[id] ? { service: T.RELATED[id].service, tools: T.RELATED[id].tools.map(tool).filter(Boolean) } : null, ...data });
+};
 
 // Everything a visitor can look for, in one small list the quick search reads once.
 r.get('/buscar.json', (req, res) => {
@@ -89,8 +95,9 @@ r.get('/herramientas/costos-compra-inmueble', (req, res) => {
 });
 // The same tools, answered for one common case each: an indexable page per question people actually type.
 const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-const yearNow = () => Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
 const questionOf = (path) => T.questionPages().find((x) => x.path === path);
+// Old query links move to the page for that answer; a pinned language (?hl=en) travels with them.
+const moved = (req, res, target) => res.redirect(301, target + (req.query.hl === 'en' || req.query.hl === 'es' ? `?hl=${req.query.hl}` : ''));
 r.get('/herramientas/salario-de-navidad/:monto', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const n = Number(req.params.monto), year = yearNow();
@@ -107,12 +114,21 @@ r.get('/herramientas/costos-compra-inmueble/:precio', (req, res, next) => {
 r.get('/herramientas/desde-el-exterior/:tramite/:pais', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite), country = T.ABROAD_COUNTRIES.find((c) => c.id === req.params.pais);
-  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country,
+  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, noindex: !qp.index, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country,
     description: { es: `${task.name.es} viviendo en ${country.name.es}: cómo firmar el poder, ${country.way === 'legalize' ? 'legalizarlo en el consulado' : 'apostillarlo'} y qué hacemos por usted en la República Dominicana.`, en: `${task.name.en} while living in ${country.name.en}: how to sign the power of attorney, ${country.way === 'legalize' ? 'have it legalized at the consulate' : 'get it apostilled'}, and what we do for you in the DR.` } });
 });
+r.get('/herramientas/desde-el-exterior/:tramite', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite);
+  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country: null,
+    description: { es: `${task.name.es} viviendo fuera de la República Dominicana: qué hacemos con un poder, si el poder lleva apostilla o legalización según el país, y el precio.`, en: `${task.name.en} while living outside the Dominican Republic: what we do with a power of attorney, apostille or legalization by country, and the price.` } });
+});
+// A filled-in form lands on the page for that answer, which can be shared and has a title of its own.
 r.get('/herramientas/desde-el-exterior', (req, res) => {
   const task = T.ABROAD_TASKS.find((t) => t.id === req.query.tramite) || null;
   const country = T.ABROAD_COUNTRIES.find((c) => c.id === req.query.pais) || null;
+  const target = task && (country ? `/herramientas/desde-el-exterior/${task.id}/${country.id}` : `/herramientas/desde-el-exterior/${task.id}`);
+  if (target && questionOf(target)) return moved(req, res, target);
   render(res, 'desde-el-exterior', 'tools/abroad', { tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country });
 });
 r.get('/herramientas/revisar-alquiler', check('revisar-alquiler', T.leaseCheck, { es: 'Tenga el contrato a mano. Sirve para inquilinos y propietarios.', en: 'Have the contract at hand. It works for tenants and landlords.' }));
@@ -130,14 +146,51 @@ r.get('/herramientas/vacaciones-preaviso', (req, res) => {
 });
 r.get('/herramientas/plazos-para-reclamar', (req, res) => {
   const pick = T.DEADLINES.find((x) => x.id === req.query.caso) || null;
+  if (pick && !req.query.fecha) return moved(req, res, `/herramientas/plazos-para-reclamar/${pick.id}`);
   render(res, 'plazos-para-reclamar', 'tools/deadlines', { deadlines: T.DEADLINES, pick, q: req.query, result: pick && req.query.fecha ? T.deadlineFor(pick.id, req.query.fecha, today()) : null });
 });
-r.get('/herramientas/pension-alimentaria', (req, res) =>
-  render(res, 'pension-alimentaria', 'tools/support', { cases: T.SUPPORT_CASES, pick: T.SUPPORT_CASES.find((x) => x.id === req.query.caso) || null }));
+r.get('/herramientas/plazos-para-reclamar/:caso', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const pick = T.DEADLINES.find((x) => x.id === req.params.caso);
+  const span = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' año' : ' años') : pick.months + (pick.months === 1 ? ' mes' : ' meses');
+  const spanEn = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' year' : ' years') : pick.months + (pick.months === 1 ? ' month' : ' months');
+  render(res, 'plazos-para-reclamar', 'tools/deadlines', { title: qp.title, question: qp, deadlines: T.DEADLINES, pick, q: { caso: pick.id }, result: null,
+    description: { es: `El plazo es de ${span}, contado desde ${pick.from.es} (${pick.art.es}). Escriba la fecha y vea su último día para reclamar.`, en: `The deadline is ${spanEn}, counted from ${pick.from.en} (${pick.art.en}). Enter the date and see your last day to claim.` } });
+});
+r.get('/herramientas/pension-alimentaria', (req, res) => {
+  const pick = T.SUPPORT_CASES.find((x) => x.id === req.query.caso);
+  if (pick) return moved(req, res, `/herramientas/pension-alimentaria/${pick.id}`);
+  render(res, 'pension-alimentaria', 'tools/support', { cases: T.SUPPORT_CASES, pick: null });
+});
+r.get('/herramientas/pension-alimentaria/:caso', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  render(res, 'pension-alimentaria', 'tools/support', { title: qp.title, description: qp.description, question: qp, cases: T.SUPPORT_CASES, pick: T.SUPPORT_CASES.find((x) => x.id === req.params.caso) });
+});
 r.get('/herramientas/quien-hereda', (req, res) =>
   render(res, 'quien-hereda', 'tools/heirs', { q: req.query, result: req.query.hijos !== undefined ? T.heirs(req.query) : null }));
-r.get('/herramientas/requisitos-tramites', (req, res) =>
-  render(res, 'requisitos-tramites', 'tools/procedures', { procedures: T.PROCEDURES, pick: T.PROCEDURES.find((x) => x.id === req.query.tramite) || null }));
+r.get('/herramientas/requisitos-tramites', (req, res) => {
+  const pick = T.PROCEDURES.find((x) => x.id === req.query.tramite);
+  if (pick) return moved(req, res, `/herramientas/requisitos-tramites/${pick.id}`);
+  render(res, 'requisitos-tramites', 'tools/procedures', { procedures: T.PROCEDURES, pick: null });
+});
+r.get('/herramientas/requisitos-tramites/:tramite', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const pick = T.PROCEDURES.find((x) => x.id === req.params.tramite);
+  render(res, 'requisitos-tramites', 'tools/procedures', { title: qp.title, question: qp, procedures: T.PROCEDURES, pick,
+    description: { es: `${qp.title.es}: ${pick.fee.es} Qué llevar, dónde se hace y el enlace oficial.`, en: `${qp.title.en}: ${pick.fee.en} What to bring, where to go and the official link.` } });
+});
+r.get('/herramientas/horas-extra', (req, res) => {
+  const q = req.query, tried = q.salario !== undefined || q.horas !== undefined;
+  const errors = tried ? T.overtimeErrors(q) : [];
+  render(res, 'horas-extra', 'tools/overtime', { q, errors, result: tried && !errors.length ? T.overtime(q) : null, week: T.WEEK_HOURS, cap: T.OVERTIME_CAP });
+});
+r.get('/herramientas/bonificacion', (req, res) => {
+  const q = req.query, tried = q.salario !== undefined;
+  const errors = tried ? T.bonusErrors(q) : [];
+  // Without a closing date, the company's fiscal year is taken to end on 31 December of last year.
+  const cierre = T.isoDate(q.cierre) || `${yearNow() - 1}-12-31`;
+  render(res, 'bonificacion', 'tools/bonus', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, cierre }, errors, result: tried && !errors.length ? T.bonusCap({ ...q, cierre }) : null });
+});
 r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {
@@ -147,7 +200,14 @@ r.get('/herramientas/prestaciones-laborales', (req, res) => {
   const tried = Boolean(q.salario || q.inicio || q.fin);
   const errors = tried ? T.severanceErrors(q) : [];
   const result = tried && !errors.length ? T.severance(q) : null;
-  render(res, 'prestaciones-laborales', 'tools/severance', { salary: require('../format').parseAmount(q.salario), q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, result, tried, errors });
+  render(res, 'prestaciones-laborales', 'tools/severance', { salary: require('../format').parseAmount(q.salario), q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, result, tried, errors, example: T.severanceByYears(3) });
+});
+
+r.get('/herramientas/prestaciones-laborales/:anos', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const y = T.severanceByYears(qp.years), ex = y.rows[1];
+  render(res, 'prestaciones-laborales', 'tools/severance', { title: qp.title, question: qp, byYears: y, q: { causa: 'desahucio' }, result: null, tried: false, errors: [],
+    description: { es: `Con ${qp.years} ${qp.years === 1 ? 'año' : 'años'} de trabajo y desahucio: 28 días de preaviso y ${y.cesantia} días de cesantía. Con RD$${fmtN(ex.salary)} al mes son unos RD$${fmtN(Math.round(ex.total))}. Vea su caso.`, en: `With ${qp.years} ${qp.years === 1 ? 'year' : 'years'} of work and dismissal without cause: 28 days of notice and ${y.cesantia} days of severance. On RD$${fmtN(ex.salary)} a month, about RD$${fmtN(Math.round(ex.total))}.` } });
 });
 
 // ---------- AI document review (optional) ----------
@@ -189,5 +249,5 @@ r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la 
 r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality') }));
 r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
 
-const paths = ['/herramientas', ...T.questionPages().map((x) => x.path), ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
+const paths = ['/herramientas', ...T.questionPages().filter((x) => x.index).map((x) => x.path), ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
 module.exports = { router: r, paths };

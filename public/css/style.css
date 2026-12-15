@@ -4073,3 +4073,21 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .leo-timeline { list-style: none; margin: 0; padding: 0; }
 .leo-timeline li { padding: .15rem 0 .15rem 1rem; border-left: 2px solid #c9bea7; }
 .leo-timeline li.is-ahead { border-left-color: #ce1126; font-weight: 600; }
+
+/* Free tools: shared footer (next step with the service price, related tools, visible common questions). */
+.t8-next { margin: 2rem 0 1rem; }
+.t8-next-svc { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper, #fff); text-decoration: none; color: inherit; }
+.t8-next-svc:hover, .t8-next-svc:focus-visible { border-color: var(--teal); }
+.t8-next-svc span { min-width: 0; }
+.t8-next-svc small { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.t8-next-svc b { white-space: nowrap; color: var(--teal); }
+.t8-next-label { margin: 1rem 0 0.3rem; font-weight: 600; }
+.t8-next-tools { margin: 0; padding-left: 1.2rem; }
+.t8-next-tools li { margin: 0; padding: 0.35rem 0; }
+.t8-next-tools a { display: inline; }
+.t8-faq { margin: 2rem 0 1rem; }
+.t8-faq h3 { font-size: 1.02rem; margin: 1.1rem 0 0.3rem; }
+.t8-faq p { margin: 0; }
+.t8-example { margin: 1.4rem 0; padding: 0.9rem 1.1rem; border-left: 4px solid var(--teal); background: var(--paper, #fff); border-radius: 0 14px 14px 0; }
+.t8-example .t8-h { margin-top: 0; }
+@media (max-width: 560px) { .t8-next-svc { flex-direction: column; align-items: flex-start; } }

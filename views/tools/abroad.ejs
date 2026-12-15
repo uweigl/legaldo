@@ -29,6 +29,30 @@
   </div>
   <details class="c5-again no-print"><summary><%= tr('Cambiar las respuestas', 'Change the answers') %></summary>
   <% } %>
+  <% if (task && !country) { const list = task.services.map((id) => services.byId[id]).filter(Boolean); const ways = { apostille: countries.filter((c) => c.way === 'apostille'), legalize: countries.filter((c) => c.way === 'legalize') }; %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= L(task.name) %></p>
+    <h2><%= task.inPerson ? tr('Una parte se hace en persona; lo demás lo preparamos desde aquí', 'One part is done in person; we prepare the rest from here') : tr('Sí: lo hacemos por usted con un poder', 'Yes: we do it for you with a power of attorney') %></h2>
+    <ol class="t8-steps">
+      <li><strong><%= tr('Le preparamos el poder', 'We draft the power of attorney') %></strong> <span><%= tr('Con el texto exacto que pide el trámite.', 'With the exact wording the procedure needs.') %></span></li>
+      <li><strong><%= tr('Usted lo firma donde vive', 'You sign it where you live') %></strong> <span><%= tr('En un consulado dominicano, o ante un notario local y luego con apostilla o legalización consular, según el país (vea abajo).', 'At a Dominican consulate, or before a local notary and then with an apostille or consular legalization, depending on the country (see below).') %></span></li>
+      <li><strong><%= tr('Nos envía el original', 'You send us the original') %></strong> <span><%= tr('Por courier. Si no está en español, debe traducirse aquí antes de usarlo.', 'By courier. If it is not in Spanish, it must be translated here before use.') %></span></li>
+      <li><strong><%= tr('Nosotros hacemos el trámite', 'We handle the procedure') %></strong> <span><%= tr('Y le avisamos en su portal en cada paso.', 'And keep you posted in your portal at every step.') %></span></li>
+    </ol>
+    <h3 class="t8-h"><%= tr('Cómo validar el poder según el país', 'How to validate the power by country') %></h3>
+    <ul class="t8-facts-list">
+      <li>✓ <strong><%= tr('Con apostilla', 'With an apostille') %>:</strong> <% ways.apostille.forEach((c, i) => { %><%= i ? ', ' : '' %><a href="/herramientas/desde-el-exterior/<%= task.id %>/<%= c.id %>"><%= L(c.name) %></a><% }) %>.</li>
+      <li>✓ <strong><%= tr('Con legalización en el consulado dominicano', 'With legalization at the Dominican consulate') %>:</strong> <% ways.legalize.forEach((c, i) => { %><%= i ? ', ' : '' %><a href="/herramientas/desde-el-exterior/<%= task.id %>/<%= c.id %>"><%= L(c.name) %></a><% }) %>. <%= tr('Estos países objetaron la adhesión dominicana al Convenio de La Haya.', 'These countries objected to the Dominican accession to the Hague Convention.') %></li>
+      <li>✓ <strong><%= tr('Otro país', 'Another country') %>:</strong> <%= tr('el consulado dominicano vale siempre.', 'the Dominican consulate always works.') %> <a href="https://www.hcch.net/es/instruments/conventions/status-table/?cid=41" rel="noopener noreferrer" target="_blank"><%= tr('Lista oficial de países del Convenio', 'Official list of Convention countries') %></a></li>
+    </ul>
+    <h3 class="t8-h"><%= tr('Con precio publicado', 'With a published price') %></h3>
+    <ul class="a2-list">
+      <% list.forEach((s) => { %><li class="a2-row"><a href="/servicios/<%= s.id %>"><span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span><span class="a2-meta"><b><%= price(s.price || s.pct) %></b></span></a></li><% }) %>
+    </ul>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= list[0].id %>"><%= tr('Empezar desde donde estoy', 'Start from where I am') %></a></p>
+  </div>
+  <details class="c5-again no-print"><summary><%= tr('Elegir otro trámite o país', 'Choose another procedure or country') %></summary>
+  <% } %>
   <form method="get" action="/herramientas/desde-el-exterior#resultado" class="form no-print">
     <div class="field"><label for="tramite"><%= tr('¿Qué necesita hacer en el país?', 'What do you need to do in the DR?') %></label>
       <select id="tramite" name="tramite" required><option value=""><%= tr('Elija una opción', 'Choose one') %></option>
@@ -38,7 +62,7 @@
         <% countries.forEach((c) => { %><option value="<%= c.id %>" <%= country && country.id === c.id ? 'selected' : '' %>><%= L(c.name) %></option><% }) %></select></div>
     <div><button class="btn btn-large" type="submit"><%= tr('Ver cómo se hace', 'See how it works') %></button></div>
   </form>
-  <% if (task && country) { %></details><% } %>
+  <% if (task) { %></details><% } %>
   <p class="hint"><%= tr('Orientación general, no asesoría legal. Fuente sobre la apostilla: Conferencia de La Haya (HCCH), tabla de estado del Convenio de 1961.', 'General guidance, not legal advice. Source on the apostille: Hague Conference (HCCH), status table of the 1961 Convention.') %></p>
   <%- include('_questions') %>
 </section>

@@ -1,10 +1,10 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= pick ? L(pick.name) : L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <% if (!pick) { %><p class="lead"><%= tr('Elija el trámite. Le damos lo que debe llevar, el costo y el enlace oficial.', 'Choose the procedure. We give you what to bring, the cost and the official link.') %></p><% } %>
-  <nav class="filters no-print" aria-label="<%= tr('Trámites', 'Procedures') %>"><% procedures.forEach((p) => { %><a href="/herramientas/requisitos-tramites?tramite=<%= p.id %>#resultado" <%- pick && pick.id === p.id ? 'aria-current="true"' : '' %>><%= L(p.name) %></a><% }) %></nav>
+  <nav class="filters no-print" aria-label="<%= tr('Trámites', 'Procedures') %>"><% procedures.forEach((p) => { %><a href="/herramientas/requisitos-tramites/<%= p.id %>#resultado" <%- pick && pick.id === p.id ? 'aria-current="true"' : '' %>><%= L(p.name) %></a><% }) %></nav>
   <% if (pick) { %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
     <p class="eyebrow"><%= L(pick.office) %></p>

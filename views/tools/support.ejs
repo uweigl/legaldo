@@ -2,9 +2,9 @@
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
   <p class="eyebrow"><%= tr('Guía gratuita', 'Free guide') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Elija su situación y le decimos qué hacer, paso a paso.', 'Choose your situation and we tell you what to do, step by step.') %></p>
-  <nav class="filters no-print" aria-label="<%= tr('Su situación', 'Your situation') %>"><% cases.forEach((c) => { %><a href="/herramientas/pension-alimentaria?caso=<%= c.id %>#resultado" <%- pick && pick.id === c.id ? 'aria-current="true"' : '' %>><%= L(c.name) %></a><% }) %></nav>
+  <nav class="filters no-print" aria-label="<%= tr('Su situación', 'Your situation') %>"><% cases.forEach((c) => { %><a href="/herramientas/pension-alimentaria/<%= c.id %>#resultado" <%- pick && pick.id === c.id ? 'aria-current="true"' : '' %>><%= L(c.name) %></a><% }) %></nav>
 
   <% if (pick) { const s = services.byId[pick.service]; %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">

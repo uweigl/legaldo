@@ -1,8 +1,8 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Estime preaviso, cesantía, vacaciones y salario de Navidad al terminar un contrato de trabajo. Sirve tanto si usted es el trabajador como el empleador.', 'Estimate notice, severance, vacation and Christmas salary when an employment contract ends. It works whether you are the worker or the employer.') %></p>
 
   <%
@@ -59,6 +59,30 @@
   </div>
   <% } %>
 
+  <% if (locals.byYears) { const y = byYears, yl = (n) => n + ' ' + (n === 1 ? tr('año', 'year') : tr('años', 'years')); %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= tr('Si el empleador terminó el contrato sin alegar causa (desahucio)', 'If the employer ended the contract without stating a cause (desahucio)') %></p>
+    <h2 class="t8-total"><%= y.preaviso + y.cesantia %> <%= tr('días de salario', 'days of salary') %></h2>
+    <p class="t8-sub"><%= tr(`Con ${yl(y.years)} de trabajo: ${y.preaviso} días de preaviso (art. 76) y ${y.cesantia} días de cesantía (art. 80), más vacaciones no tomadas y la regalía proporcional.`, `With ${yl(y.years)} of work: ${y.preaviso} days of notice (art. 76) and ${y.cesantia} days of severance (art. 80), plus untaken vacation and the pro-rata Christmas salary.`) %></p>
+    <ul class="t8-lines">
+      <li><span class="t8-line-name"><strong><%= tr('Preaviso', 'Notice pay') %></strong><small><%= tr('28 días con más de un año de trabajo (art. 76).', '28 days with over a year of work (art. 76).') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= y.preaviso %> <%= tr('días', 'days') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Auxilio de cesantía', 'Severance') %></strong><small><%= y.years >= 5 ? tr(`23 días por cada año: ${y.years} × 23 (art. 80).`, `23 days per year: ${y.years} × 23 (art. 80).`) : tr(`21 días por cada año: ${y.years} × 21 (art. 80).`, `21 days per year: ${y.years} × 21 (art. 80).`) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= y.cesantia %> <%= tr('días', 'days') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Vacaciones, si no las tomó', 'Vacation, if not taken') %></strong><small><%= tr('Las del último año completo (art. 177). Se pagan sea cual sea la causa.', 'Those of the last full year (art. 177). Paid whatever the cause.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= y.vacaciones %> <%= tr('días', 'days') %></span></li>
+    </ul>
+    <h3 class="t8-h"><%= tr('En pesos, preaviso más cesantía', 'In pesos, notice plus severance') %></h3>
+    <table class="t8-table"><thead><tr><th scope="col"><%= tr('Salario mensual', 'Monthly salary') %></th><th scope="col"><%= tr('Salario diario', 'Daily salary') %></th><th scope="col"><%= tr('Le toca', 'You get') %></th></tr></thead>
+      <tbody><% y.rows.forEach((r) => { %><tr><td><%= money(r.salary, 'DOP') %></td><td><%= money(r.daily, 'DOP') %></td><td><%= money(r.total, 'DOP') %></td></tr><% }) %></tbody></table>
+    <p class="hint"><%= tr('Salario diario = salario mensual ÷ 23.83. Si renunció por decisión propia o lo despidieron por una falta suya, no hay preaviso ni cesantía. Para años y meses exactos, use la calculadora de abajo.', 'Daily salary = monthly salary ÷ 23.83. If you resigned by choice or were dismissed for your own fault, there is no notice or severance. For exact years and months, use the calculator below.') %></p>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('No me han pagado: reclamar', 'I have not been paid: claim it') %></a></p>
+  </div>
+  <h2 class="t8-again"><%= tr('Calcule su caso exacto', 'Work out your exact case') %></h2>
+  <% } else if (!result && locals.example) { const y = example, ex = y.rows[1]; %>
+  <div class="t8-example">
+    <h2 class="t8-h"><%= tr('Ejemplo', 'Example') %></h2>
+    <p><%= tr(`Ana ganaba ${money(ex.salary, 'DOP')} al mes y trabajó ${y.years} años exactos. La empresa terminó el contrato sin alegar causa. Su salario diario es ${money(ex.daily, 'DOP')} (${money(ex.salary, 'DOP')} ÷ 23.83). Le tocan ${y.preaviso} días de preaviso (${money(ex.preaviso, 'DOP')}) y ${y.cesantia} días de cesantía, ${y.years} × 21 (${money(ex.cesantia, 'DOP')}): ${money(ex.total, 'DOP')}, más las vacaciones no tomadas y la regalía proporcional.`, `Ana earned ${money(ex.salary, 'DOP')} a month and worked exactly ${y.years} years. The company ended the contract without stating a cause. Her daily salary is ${money(ex.daily, 'DOP')} (${money(ex.salary, 'DOP')} ÷ 23.83). She gets ${y.preaviso} days of notice (${money(ex.preaviso, 'DOP')}) and ${y.cesantia} days of severance, ${y.years} × 21 (${money(ex.cesantia, 'DOP')}): ${money(ex.total, 'DOP')}, plus untaken vacation and the pro-rata Christmas salary.`) %></p>
+  </div>
+  <% } %>
+
   <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('No pudimos calcular todavía. Revise lo siguiente:', 'We could not calculate yet. Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
 
   <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures') %></summary><% } %>
@@ -80,5 +104,7 @@
   </form>
   <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'We do not store what you enter. This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+  <p class="hint"><%= tr('Fuentes: Código de Trabajo (Ley 16-92), artículos 75, 76, 80, 86, 177 a 182, 219 y 702; divisor 23.83 de las resoluciones del Comité Nacional de Salarios. Hay una reforma del Código en el Congreso que podría cambiar estas cifras.', 'Sources: Labour Code (Law 16-92), articles 75, 76, 80, 86, 177 to 182, 219 and 702; the 23.83 divisor from National Wage Committee resolutions. A reform of the Code is before Congress and could change these figures.') %></p>
+  <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

@@ -10,7 +10,7 @@ const catalog = [
   { id: 'clase-marca', group: 'empezar', name: b('Buscador de clase de marca', 'Trademark class finder'), text: b('Encuentre en cuál de las 45 clases debe registrar su marca.', 'Find which of the 45 classes your trademark belongs in.') },
   { id: 'salud-empresa', group: 'operar', name: b('Chequeo legal de su empresa', 'Business legal health check'), text: b('Doce preguntas para detectar pendientes de cumplimiento.', 'Twelve questions to spot compliance gaps.') },
   { id: 'plan-patrimonial', group: 'familia', name: b('Chequeo de planificación patrimonial', 'Estate plan check'), text: b('¿Su familia está protegida? Revise lo esencial.', 'Is your family protected? Review the essentials.') },
-  { id: 'prestaciones-laborales', group: 'empleo', name: b('Calculadora de prestaciones laborales', 'Severance calculator'), text: b('Estime preaviso, cesantía, vacaciones y salario de Navidad.', 'Estimate notice, severance, vacation and Christmas salary.') },
+  { id: 'prestaciones-laborales', checked: '2026-12-15', group: 'empleo', name: b('Calculadora de prestaciones laborales', 'Severance calculator'), text: b('Estime preaviso, cesantía, vacaciones y salario de Navidad.', 'Estimate notice, severance, vacation and Christmas salary.') },
   { id: 'estatutos-socios', group: 'operar', name: b('Chequeo de estatutos y acuerdo de socios', 'Bylaws and partner agreement check'), text: b('¿Sus reglas internas cubren lo que suele causar conflictos?', 'Do your internal rules cover what usually causes disputes?') },
   { id: 'formalidades-societarias', group: 'operar', name: b('Chequeo de formalidades societarias', 'Corporate formalities check'), text: b('Lo que mantiene separada su empresa de su patrimonio personal.', 'What keeps your company separate from your personal assets.') },
   { id: 'registro-empleador', group: 'empleo', name: b('Lista para contratar empleados', 'Employer registration checklist'), text: b('Registros y obligaciones antes y después de su primera contratación.', 'Registrations and duties before and after your first hire.') },
@@ -26,6 +26,8 @@ const catalog = [
   { id: 'pension-alimentaria', checked: '2026-12-15', group: 'familia', name: b('Pensión alimentaria: cómo pedirla o cobrarla', 'Child support: how to ask for it or collect it'), text: b('Qué cubre, cómo se fija el monto y qué hacer si no le pagan.', 'What it covers, how the amount is set and what to do if it is not paid.') },
   { id: 'quien-hereda', checked: '2026-12-15', group: 'familia', name: b('¿Quién hereda?', 'Who inherits?'), text: b('Quiénes son los herederos según la ley, qué parte puede dejar un testamento y el impuesto.', 'Who the heirs are by law, what share a will can leave and the tax.') },
   { id: 'requisitos-tramites', checked: '2026-12-15', group: 'tramites', name: b('Requisitos de pasaporte, cédula, actas y apostilla', 'Requirements for passport, ID card, certificates and apostille'), text: b('Qué llevar, cuánto cuesta y dónde se hace, con el enlace oficial.', 'What to bring, what it costs and where to go, with the official link.') },
+  { id: 'horas-extra', checked: '2026-12-15', group: 'empleo', name: b('Calculadora de horas extra', 'Overtime calculator'), text: b('Cuánto se paga cada hora extra: con 35 % más hasta 68 horas a la semana y el doble después.', 'What each overtime hour pays: 35% more up to 68 hours a week, double after that.') },
+  { id: 'bonificacion', checked: '2026-12-15', group: 'empleo', name: b('Calculadora de bonificación (participación en los beneficios)', 'Profit-sharing bonus calculator'), text: b('El máximo que le puede tocar de bonificación: 45 o 60 días de salario, y cuándo se paga.', 'The most your profit-sharing bonus can be: 45 or 60 days of salary, and when it is paid.') },
   { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
 ];
 
@@ -543,16 +545,241 @@ const ABROAD_COUNTRIES = [
   { id: 'otro', name: b('Otro país', 'Another country'), way: 'check' },
 ];
 
+// ---------- overtime (Código de Trabajo, arts. 147 and 203) ----------
+// Normal week: at most 44 hours (art. 147). Hours beyond it, up to 68 in the week, are paid at least 35% more;
+// hours beyond 68, at least 100% more (art. 203). Hourly rate: daily salary (monthly / 23.83) / 8.
+const WEEK_HOURS = 44, OVERTIME_CAP = 68;
+function overtimeErrors({ salario, horas }) {
+  const errors = [], s = require('./format').parseAmount(salario), h = Number(String(horas || '').replace(',', '.'));
+  if (!Number.isFinite(s) || s <= 0) errors.push({ field: 'salario', es: 'Escriba el salario mensual, por ejemplo 30,000.', en: 'Enter the monthly salary, for example 30,000.' });
+  else if (s > 1e8) errors.push({ field: 'salario', es: 'Revise que sea el salario de un mes.', en: 'Check that it is the salary for one month.' });
+  if (!Number.isFinite(h) || h <= 0 || h > 168) errors.push({ field: 'horas', es: 'Escriba cuántas horas trabajó en total en una semana, por ejemplo 52.', en: 'Enter how many hours you worked in total in one week, for example 52.' });
+  return errors;
+}
+function overtime({ salario, horas, semanas }) {
+  const s = require('./format').parseAmount(salario), h = Number(String(horas || '').replace(',', '.'));
+  const w = Math.max(1, Math.min(104, parseInt(semanas, 10) || 1));
+  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !Number.isFinite(h) || h <= 0 || h > 168) return null;
+  const r = (n) => Math.round(n * 100) / 100;
+  const hourly = s / DAYS_PER_MONTH / 8;
+  const at35 = Math.max(0, Math.min(h, OVERTIME_CAP) - WEEK_HOURS), at100 = Math.max(0, h - OVERTIME_CAP);
+  const week = r(at35 * hourly * 1.35 + at100 * hourly * 2);
+  return { hourly: r(hourly), rate35: r(hourly * 1.35), rate100: r(hourly * 2), hours: h, at35: r(at35), at100: r(at100), week, weeks: w, total: r(week * w) };
+}
+
+// ---------- profit-sharing bonus (Código de Trabajo, arts. 223 and 224) ----------
+// 10% of the company's net yearly profit goes to workers on open-ended contracts. Each worker's share cannot
+// exceed 45 days of ordinary salary with under three years of service, or 60 days from three years (art. 223).
+// Paid 90 to 120 days after the fiscal year closes (art. 224). The share itself depends on the company's profit
+// and is not computed here: only the legal maximum.
+function bonusErrors({ salario, inicio }) {
+  const errors = [], s = require('./format').parseAmount(salario);
+  if (!Number.isFinite(s) || s <= 0) errors.push({ field: 'salario', es: 'Escriba el salario mensual, por ejemplo 30,000.', en: 'Enter the monthly salary, for example 30,000.' });
+  else if (s > 1e8) errors.push({ field: 'salario', es: 'Revise que sea el salario de un mes.', en: 'Check that it is the salary for one month.' });
+  if (!isoDate(inicio)) errors.push({ field: 'inicio', es: 'Indique la fecha de ingreso, por ejemplo 10/01/2023.', en: 'Enter the start date, for example 10/01/2023.' });
+  return errors;
+}
+function bonusCap({ salario, inicio, cierre }) {
+  const s = require('./format').parseAmount(salario), a = isoDate(inicio), z = isoDate(cierre);
+  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !a || !z || z <= a) return null;
+  const A = new Date(`${a}T00:00:00Z`), Z = new Date(`${z}T00:00:00Z`);
+  let months = (Z.getUTCFullYear() - A.getUTCFullYear()) * 12 + Z.getUTCMonth() - A.getUTCMonth();
+  if (Z.getUTCDate() < A.getUTCDate()) months--;
+  const days = months >= 36 ? 60 : 45, daily = s / DAYS_PER_MONTH, r = (n) => Math.round(n * 100) / 100;
+  const add = (n) => { const d = new Date(Z); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  return { months, years: Math.floor(months / 12), days, daily: r(daily), cap: r(days * daily), from: add(90), to: add(120), cierre: z };
+}
+
+// ---------- severance by years of service (one page per common question) ----------
+// Notice (art. 76) and severance (art. 80) for whole years, when the employer ends the contract without cause.
+const SEVERANCE_YEARS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20];
+const SEVERANCE_SALARIES = [20000, 30000, 45000, 60000];
+function severanceByYears(years) {
+  const preaviso = 28, cesantia = years * (years >= 5 ? 23 : 21), vacaciones = years >= 5 ? 18 : 14;
+  const r = (n) => Math.round(n * 100) / 100;
+  return { years, preaviso, cesantia, vacaciones, rows: SEVERANCE_SALARIES.map((s) => { const d = s / DAYS_PER_MONTH; return { salary: s, daily: r(d), preaviso: r(preaviso * d), cesantia: r(cesantia * d), total: r((preaviso + cesantia) * d) }; }) };
+}
+
+// ---------- search titles, related tools and visible common questions ----------
+// The <title> people see in search results, phrased the way they search. {y} is the current year.
+const SEO_TITLES = {
+  'prestaciones-laborales': b('Calculadora de prestaciones laborales {y} en RD', 'Dominican severance calculator {y}: notice and cesantía'),
+  'salario-de-navidad': b('Calculadora de regalía pascual {y} (salario de Navidad)', 'Christmas salary (regalía) calculator {y}, Dominican Republic'),
+  'vacaciones-preaviso': b('Cuántos días de vacaciones y preaviso me tocan (RD)', 'Vacation days and notice in the Dominican Republic'),
+  'costos-compra-inmueble': b('Impuesto de transferencia inmobiliaria 3 %: calculadora {y}', 'Dominican property transfer tax (3%): calculator {y}'),
+  'horas-extra': b('Calculadora de horas extra en República Dominicana {y}', 'Overtime calculator, Dominican Republic {y}'),
+  'bonificacion': b('Calculadora de bonificación {y}: cuánto me toca (RD)', 'Profit-sharing bonus calculator {y}, Dominican Republic'),
+  'plazos-para-reclamar': b('Plazo para reclamar prestaciones, despido o accidente (RD)', 'Deadline to claim severance, dismissal or an accident (DR)'),
+  'requisitos-tramites': b('Requisitos para pasaporte, cédula, actas y apostilla {y}', 'Requirements for passport, ID, certificates, apostille {y}'),
+  'quien-hereda': b('¿Quién hereda en República Dominicana? Orden de herederos', 'Who inherits in the Dominican Republic? Order of heirs'),
+  'pension-alimentaria': b('Pensión alimentaria en RD: cómo pedirla o cobrarla', 'Child support in the DR: how to ask and what if unpaid'),
+};
+const seoTitle = (id, year) => { const t = SEO_TITLES[id]; return t && { es: t.es.replace('{y}', year), en: t.en.replace('{y}', year) }; };
+
+// Where a visitor usually goes next: two or three related tools and the service that does it for them.
+const RELATED = {
+  'prestaciones-laborales': { tools: ['plazos-para-reclamar', 'vacaciones-preaviso', 'horas-extra', 'bonificacion'], service: 'prestaciones-reclamo' },
+  'salario-de-navidad': { tools: ['prestaciones-laborales', 'bonificacion', 'cartas'], service: 'prestaciones-reclamo' },
+  'vacaciones-preaviso': { tools: ['prestaciones-laborales', 'cartas', 'plazos-para-reclamar'], service: 'despido-revision' },
+  'horas-extra': { tools: ['prestaciones-laborales', 'plazos-para-reclamar', 'revisar-contrato-trabajo'], service: 'bonificacion' },
+  'bonificacion': { tools: ['salario-de-navidad', 'prestaciones-laborales', 'horas-extra'], service: 'bonificacion' },
+  'plazos-para-reclamar': { tools: ['prestaciones-laborales', 'horas-extra'], service: 'despido-revision' },
+  'revisar-contrato-trabajo': { tools: ['vacaciones-preaviso', 'horas-extra'], service: 'contrato-empleado' },
+  'cartas': { tools: ['prestaciones-laborales', 'salario-de-navidad', 'revisar-alquiler'], service: 'cartas-laborales' },
+  'costos-compra-inmueble': { tools: ['desde-el-exterior', 'quien-hereda'], service: 'compraventa' },
+  'revisar-alquiler': { tools: ['cartas', 'costos-compra-inmueble'], service: 'alquiler' },
+  'desde-el-exterior': { tools: ['requisitos-tramites', 'costos-compra-inmueble', 'quien-hereda'], service: 'poder' },
+  'quien-hereda': { tools: ['plan-patrimonial', 'desde-el-exterior'], service: 'sucesion' },
+  'plan-patrimonial': { tools: ['quien-hereda'], service: 'testamento' },
+  'pension-alimentaria': { tools: ['plazos-para-reclamar'], service: 'hijos' },
+  'requisitos-tramites': { tools: ['desde-el-exterior'], service: 'apostilla' },
+  'tipo-de-empresa': { tools: ['requisitos-constitucion', 'nombre-empresa', 'clase-marca'], service: 'srl' },
+  'requisitos-constitucion': { tools: ['tipo-de-empresa', 'nombre-empresa', 'clase-marca'], service: 'srl' },
+  'nombre-empresa': { tools: ['clase-marca', 'requisitos-constitucion'], service: 'busqueda-marca' },
+  'clase-marca': { tools: ['nombre-empresa'], service: 'marca' },
+  'registro-empleador': { tools: ['calendario-cumplimiento', 'revisar-contrato-trabajo'], service: 'empleador' },
+  'calendario-cumplimiento': { tools: ['salud-empresa', 'salud-contable'], service: 'cumplimiento' },
+};
+
+// Shown on the page as plain questions and answers, and marked up as FAQPage only there. Every answer cites
+// the rule it rests on; figures come from the same articles the calculators use.
+const f = (qEs, qEn, aEs, aEn) => ({ q: b(qEs, qEn), a: b(aEs, aEn) });
+const FAQS = {
+  'prestaciones-laborales': [
+    f('¿Cómo se calculan las prestaciones laborales?', 'How is severance worked out?',
+      'Se saca el salario diario (salario mensual entre 23.83) y se multiplica por los días que fija el Código de Trabajo: preaviso (art. 76), auxilio de cesantía (art. 80), vacaciones no disfrutadas (arts. 177 a 182) y salario de Navidad proporcional (art. 219).',
+      'Take the daily salary (monthly salary divided by 23.83) and multiply it by the days the Labour Code sets: notice (art. 76), severance (art. 80), untaken vacation (arts. 177 to 182) and pro-rata Christmas salary (art. 219).'),
+    f('¿Cuántos días de cesantía me tocan?', 'How many days of severance do I get?',
+      'Según el artículo 80: 6 días de salario si trabajó de 3 a 6 meses; 13 días de 6 meses a un año; 21 días por cada año de 1 a 5 años; y 23 días por cada año si trabajó 5 años o más.',
+      'Under article 80: 6 days of salary for 3 to 6 months of work; 13 days for 6 months to a year; 21 days per year from 1 to 5 years; and 23 days per year for 5 years or more.'),
+    f('¿Me toca preaviso y cesantía si renuncio?', 'Do I get notice and severance if I resign?',
+      'No. Se pagan cuando el empleador termina el contrato sin alegar causa (desahucio) o cuando el trabajador se va por una falta del empleador y la prueba (dimisión justificada). Si renuncia por decisión propia, le corresponden las vacaciones no tomadas y el salario de Navidad proporcional.',
+      'No. They are paid when the employer ends the contract without stating a cause (desahucio) or when the worker leaves because of the employer’s fault and proves it (justified resignation). If you resign by choice, you are owed untaken vacation and the pro-rata Christmas salary.'),
+    f('¿En cuánto tiempo deben pagarme?', 'How soon must I be paid?',
+      'El preaviso y la cesantía se pagan dentro de los diez días siguientes a la terminación. Si el empleador se atrasa, debe además un día de salario por cada día de retraso (art. 86 del Código de Trabajo).',
+      'Notice and severance pay are due within ten days of the end of the contract. If the employer is late, it also owes one day of salary for each day of delay (Labour Code art. 86).'),
+    f('¿Hasta cuándo puedo reclamar?', 'How long do I have to claim?',
+      'Las acciones por despido, dimisión o desahucio prescriben a los dos meses (art. 702 del Código de Trabajo). Vea su fecha exacta con la herramienta de plazos.',
+      'Claims for dismissal, justified resignation or desahucio expire after two months (Labour Code art. 702). See your exact date with the deadlines tool.'),
+  ],
+  'salario-de-navidad': [
+    f('¿Cuánto es la regalía pascual?', 'How much is the Christmas salary?',
+      'La duodécima parte del salario ordinario que ganó en el año (art. 219 del Código de Trabajo). Si trabajó el año completo con el mismo sueldo, equivale a un mes de salario. No se cuentan las horas extra.',
+      'One twelfth of the ordinary salary earned in the year (Labour Code art. 219). If you worked the whole year on the same pay, it equals one month’s salary. Overtime does not count.'),
+    f('¿Hasta cuándo deben pagar el doble sueldo?', 'When is the double pay due?',
+      'A más tardar el 20 de diciembre (art. 219).',
+      'By 20 December at the latest (art. 219).'),
+    f('¿Me toca si renuncié o me despidieron antes de diciembre?', 'Am I owed it if I resigned or was dismissed before December?',
+      'Sí. Si el contrato terminó antes de la fecha de pago, le corresponde la parte proporcional a lo trabajado en el año (art. 220), sea cual sea la forma de terminación.',
+      'Yes. If the contract ended before the payment date, you are owed the share for the time worked in the year (art. 220), however the contract ended.'),
+    f('¿Le descuentan impuestos a la regalía?', 'Is tax deducted from it?',
+      'La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario anual. Además, no se puede embargar ni ceder (art. 222).',
+      'The DGII treats the part up to one twelfth of the yearly ordinary salary as exempt from income tax. It also cannot be seized or assigned (art. 222).'),
+  ],
+  'vacaciones-preaviso': [
+    f('¿Cuántos días de vacaciones me tocan?', 'How many vacation days do I get?',
+      '14 días laborables pagados por cada año de trabajo, y 18 días a partir de los 5 años (art. 177). Con menos de un año, a partir de los 5 meses le toca una parte proporcional: de 6 a 12 días (art. 180).',
+      '14 paid working days for each year of work, and 18 days from 5 years (art. 177). Under a year, from 5 months you get a pro-rata share: 6 to 12 days (art. 180).'),
+    f('¿Cuánto preaviso debo dar si renuncio?', 'How much notice must I give if I resign?',
+      '7 días si trabajó de 3 a 6 meses, 14 días de 6 meses a un año y 28 días después de un año (art. 76). Quien no lo da debe su valor en salario (art. 79).',
+      '7 days for 3 to 6 months of work, 14 days for 6 months to a year and 28 days after a year (art. 76). Whoever skips it owes its value in salary (art. 79).'),
+    f('¿Me pagan las vacaciones que no tomé?', 'Is untaken vacation paid?',
+      'Sí. Al terminar el contrato, por cualquier causa, las vacaciones no disfrutadas se pagan en dinero (art. 182).',
+      'Yes. When the contract ends, for any reason, untaken vacation is paid in money (art. 182).'),
+  ],
+  'horas-extra': [
+    f('¿Cómo se pagan las horas extra en República Dominicana?', 'How is overtime paid in the Dominican Republic?',
+      'La jornada normal no puede pasar de 44 horas a la semana (art. 147). Las horas por encima de ella, hasta 68 en la semana, se pagan con un aumento de al menos 35 % sobre la hora normal; las que pasan de 68, con al menos el doble (art. 203).',
+      'The normal working week cannot exceed 44 hours (art. 147). Hours above it, up to 68 in the week, are paid at least 35% more than the normal hourly rate; hours beyond 68, at least double (art. 203).'),
+    f('¿Cómo saco el valor de mi hora normal?', 'How do I work out my normal hourly rate?',
+      'Divida el salario mensual entre 23.83 para obtener el salario diario, y ese resultado entre 8 horas. Con RD$30,000 al mes, la hora normal es unos RD$157.36 y la hora extra con 35 %, unos RD$212.44.',
+      'Divide the monthly salary by 23.83 to get the daily salary, and that by 8 hours. On RD$30,000 a month, the normal hour is about RD$157.36 and an overtime hour at 35%, about RD$212.44.'),
+    f('¿Hasta cuándo puedo reclamar horas extra no pagadas?', 'How long can I claim unpaid overtime?',
+      'Un mes, contado desde el día en que trabajó esas horas (art. 701 del Código de Trabajo). Es un plazo muy corto: no lo deje pasar.',
+      'One month, counted from the day the hours were worked (Labour Code art. 701). It is a very short deadline: do not let it pass.'),
+  ],
+  'bonificacion': [
+    f('¿Qué es la bonificación?', 'What is the bonus (bonificación)?',
+      'Es la participación de los trabajadores en los beneficios de la empresa: el 10 % de las utilidades netas del año se reparte entre los trabajadores por tiempo indefinido (art. 223 del Código de Trabajo). Si la empresa no tuvo beneficios, no hay bonificación.',
+      'It is the workers’ share of the company’s profits: 10% of the year’s net profit is shared among workers on open-ended contracts (Labour Code art. 223). If the company made no profit, there is no bonus.'),
+    f('¿Cuánto es lo máximo que me pueden dar?', 'What is the most I can get?',
+      'Hasta 45 días de salario ordinario si tiene menos de tres años en la empresa, y hasta 60 días si tiene tres años o más (art. 223).',
+      'Up to 45 days of ordinary salary with under three years at the company, and up to 60 days with three years or more (art. 223).'),
+    f('¿Cuándo se paga la bonificación?', 'When is the bonus paid?',
+      'Entre 90 y 120 días después del cierre del año fiscal de la empresa (art. 224). Si la empresa cierra el 31 de diciembre, entre finales de marzo y finales de abril.',
+      'Between 90 and 120 days after the company’s fiscal year closes (art. 224). If it closes on 31 December, between late March and late April.'),
+  ],
+  'costos-compra-inmueble': [
+    f('¿Cuánto es el impuesto de transferencia inmobiliaria?', 'How much is the property transfer tax?',
+      'El 3 % del valor del inmueble (Ley 173-07, artículo 7, que modifica el artículo 20 de la Ley 288-04). Se calcula sobre el valor mayor entre el precio del contrato y la tasación de la DGII.',
+      '3% of the property’s value (Law 173-07, article 7, amending article 20 of Law 288-04). It is worked out on the higher of the contract price and the DGII appraisal.'),
+    f('¿Quién paga el impuesto de transferencia, el comprador o el vendedor?', 'Who pays the transfer tax, buyer or seller?',
+      'El comprador, según las normas de la DGII (Normas Generales 08-14 y 03-24).',
+      'The buyer, under the DGII rules (General Rules 08-14 and 03-24).'),
+    f('¿Pongo un precio menor en el contrato para pagar menos?', 'Can I write a lower price in the contract to pay less?',
+      'No le sirve: el impuesto se calcula sobre la tasación de la DGII cuando es mayor que el precio declarado.',
+      'It does not help: the tax is worked out on the DGII appraisal when it is higher than the stated price.'),
+  ],
+  'plazos-para-reclamar': [
+    f('¿Cuánto tiempo tengo para reclamar un despido?', 'How long do I have to challenge a dismissal?',
+      'Dos meses, contados desde el día siguiente a la terminación del contrato (art. 702 del Código de Trabajo).',
+      'Two months, counted from the day after the contract ended (Labour Code art. 702).'),
+    f('¿Y para otros reclamos de trabajo, como vacaciones o regalía?', 'And for other work claims, like vacation or Christmas pay?',
+      'Tres meses desde el día siguiente a la terminación (art. 703). Las horas extra, un mes (art. 701).',
+      'Three months from the day after the contract ended (art. 703). Overtime, one month (art. 701).'),
+    f('¿Qué pasa si se me pasó el plazo?', 'What if the deadline has passed?',
+      'En principio la acción prescribe, pero a veces el plazo se interrumpió o se cuenta de otra forma. Un abogado puede revisarlo con sus documentos.',
+      'In principle the claim is time-barred, but sometimes the period was interrupted or is counted differently. A lawyer can check it with your documents.'),
+  ],
+};
+
 // ---------- one page per common question (long-tail search) ----------
 const QUESTION_SALARIES = [15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 60000, 75000, 100000];
 const QUESTION_PRICES = [2000000, 3000000, 4000000, 5000000, 6000000, 8000000, 10000000, 15000000, 20000000];
 const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+// Pages for living abroad: one per task, and task by country only where most of the diaspora lives. The other
+// country pages still answer (old links keep working) but are kept out of the index: they would repeat the
+// task page with one sentence changed.
+const ABROAD_INDEXED = ['us', 'es', 'pr', 'it'];
+const PROCEDURE_TITLES = {
+  pasaporte: b('Requisitos para renovar el pasaporte dominicano (adulto)', 'Requirements to renew a Dominican passport (adult)'),
+  acta: b('Cómo sacar un acta de nacimiento, matrimonio o defunción en la JCE', 'How to get a birth, marriage or death certificate from the JCE'),
+  cedula: b('Requisitos para renovar la cédula (cédula nueva)', 'Requirements to renew the ID card (new cédula)'),
+  apostilla: b('Cómo apostillar un documento dominicano en el MIREX', 'How to apostille a Dominican document at MIREX'),
+};
+const DEADLINE_TITLES = {
+  despido: b('¿Cuánto tiempo tengo para reclamar un despido?', 'How long do I have to claim for a dismissal?'),
+  'horas-extra': b('¿Hasta cuándo puedo reclamar horas extra?', 'How long can I claim overtime?'),
+  'laboral-otro': b('¿Hasta cuándo puedo reclamar vacaciones, regalía o salarios?', 'How long can I claim vacation, Christmas pay or wages?'),
+  accidente: b('¿Cuánto tiempo tengo para reclamar un accidente de tránsito?', 'How long do I have to claim after a traffic accident?'),
+  'dano-intencional': b('¿Hasta cuándo puedo reclamar un daño causado a propósito?', 'How long can I claim for harm caused on purpose?'),
+  civil: b('¿Cuánto tarda en prescribir una acción civil en RD?', 'How long until a civil claim expires in the DR?'),
+};
+const SUPPORT_TITLES = {
+  pedir: b('Cómo pedir la pensión alimentaria en República Dominicana', 'How to ask for child support in the Dominican Republic'),
+  'no-paga': b('Qué hacer si no le pagan la pensión alimentaria', 'What to do if child support is not paid'),
+  cambiar: b('Cómo subir o bajar el monto de la pensión alimentaria', 'How to raise or lower the child support amount'),
+  exterior: b('Pensión alimentaria cuando el padre o la madre vive en el exterior', 'Child support when the other parent lives abroad'),
+  demandado: b('Me demandaron por pensión alimentaria: qué hacer', 'I was sued for child support: what to do'),
+};
+const SUPPORT_DESCRIPTIONS = {
+  pedir: b('Cómo pedir la pensión alimentaria en RD: qué cubre, dónde se pide, cómo fija el juez el monto y la pensión provisional (Ley 136-03). Paso a paso.', 'How to ask for child support in the DR: what it covers, where to file, how the judge sets the amount and provisional support (Law 136-03).'),
+  'no-paga': b('Si no le pagan la pensión alimentaria: denuncia ante el Fiscalizador, descuento del salario y la sanción penal por no pagar (Ley 136-03). Qué hacer.', 'If child support is not paid: report it to the Fiscalizador, wage withholding and the criminal penalty for non-payment (Law 136-03).'),
+  cambiar: b('Cómo pedir que suba o baje la pensión alimentaria cuando cambian los ingresos o las necesidades del hijo (Ley 136-03, art. 175). Paso a paso.', 'How to have child support raised or lowered when income or the child’s needs change (Law 136-03, art. 175). Step by step.'),
+  exterior: b('Pensión alimentaria cuando el otro padre vive fuera del país: cómo se pide en la República Dominicana y qué datos reunir para cobrarla.', 'Child support when the other parent lives abroad: how to claim it in the Dominican Republic and what details to gather to collect it.'),
+  demandado: b('Le demandaron o citaron por pensión alimentaria: vaya a la cita, lleve prueba de sus ingresos y proponga un monto que pueda cumplir (Ley 136-03).', 'Sued or summoned over child support: attend, bring proof of your income and offer an amount you can keep up (Law 136-03).'),
+};
 function questionPages() {
   return [
+    ...SEVERANCE_YEARS.map((n) => ({ path: `/herramientas/prestaciones-laborales/${n}-${n === 1 ? 'ano' : 'anos'}`, tool: 'prestaciones-laborales', years: n, title: b(`¿Cuánto me toca de prestaciones con ${n} ${n === 1 ? 'año' : 'años'} de trabajo?`, `How much severance for ${n} ${n === 1 ? 'year' : 'years'} of work?`) })),
     ...QUESTION_SALARIES.map((n) => ({ path: `/herramientas/salario-de-navidad/${n}`, tool: 'salario-de-navidad', title: b(`¿Cuánto me toca de salario de Navidad si gano RD$${fmtN(n)}?`, `How much Christmas salary do I get if I earn RD$${fmtN(n)}?`) })),
     ...QUESTION_PRICES.map((n) => ({ path: `/herramientas/costos-compra-inmueble/${n}`, tool: 'costos-compra-inmueble', title: b(`¿Cuánto se paga de impuesto al comprar una casa de RD$${fmtN(n)}?`, `How much tax do you pay to buy a RD$${fmtN(n)} home?`) })),
-    ...ABROAD_TASKS.filter((t) => t.id !== 'otro').flatMap((t) => ABROAD_COUNTRIES.filter((c) => c.id !== 'otro').map((c) => ({ path: `/herramientas/desde-el-exterior/${t.id}/${c.id}`, tool: 'desde-el-exterior', title: b(`${t.name.es} desde ${c.name.es} sin viajar`, `${t.name.en} from ${c.name.en} without travelling`) }))),
-  ];
+    ...PROCEDURES.map((p) => ({ path: `/herramientas/requisitos-tramites/${p.id}`, tool: 'requisitos-tramites', id: p.id, title: PROCEDURE_TITLES[p.id] || p.name })),
+    ...DEADLINES.map((d) => ({ path: `/herramientas/plazos-para-reclamar/${d.id}`, tool: 'plazos-para-reclamar', id: d.id, title: DEADLINE_TITLES[d.id] || d.name })),
+    ...SUPPORT_CASES.map((c) => ({ path: `/herramientas/pension-alimentaria/${c.id}`, tool: 'pension-alimentaria', id: c.id, title: SUPPORT_TITLES[c.id] || c.name, description: SUPPORT_DESCRIPTIONS[c.id] })),
+    ...ABROAD_TASKS.filter((t) => t.id !== 'otro').map((t) => ({ path: `/herramientas/desde-el-exterior/${t.id}`, tool: 'desde-el-exterior', title: b(`${t.name.es} desde el exterior, sin viajar`, `${t.name.en} from abroad, without travelling`) })),
+    ...ABROAD_TASKS.filter((t) => t.id !== 'otro').flatMap((t) => ABROAD_COUNTRIES.filter((c) => c.id !== 'otro').map((c) => ({ path: `/herramientas/desde-el-exterior/${t.id}/${c.id}`, tool: 'desde-el-exterior', index: ABROAD_INDEXED.includes(c.id), title: b(`${t.name.es} desde ${c.name.es} sin viajar`, `${t.name.en} from ${c.name.en} without travelling`) }))),
+  ].map((x) => ({ index: true, ...x }));
 }
 
-module.exports = { vacationNotice, DEADLINES, deadlineFor, SUPPORT_CASES, heirs, PROCEDURES, LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+module.exports = { overtime, overtimeErrors, WEEK_HOURS, OVERTIME_CAP, bonusCap, bonusErrors, SEVERANCE_YEARS, SEVERANCE_SALARIES, severanceByYears, SEO_TITLES, seoTitle, RELATED, FAQS, ABROAD_INDEXED, vacationNotice, DEADLINES, deadlineFor, SUPPORT_CASES, heirs, PROCEDURES, LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

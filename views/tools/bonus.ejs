@@ -1,0 +1,51 @@
+<%- include('../partials/top') %>
+<section class="wrap narrow section t8-tool">
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= L(tool.name) %></h1>
+  <p class="lead"><%= tr('Si la empresa tuvo beneficios, una parte es de los trabajadores. Vea el máximo que le puede tocar y cuándo deben pagarlo.', 'If the company made a profit, part of it belongs to the workers. See the most you can get and when it must be paid.') %></p>
+  <% const bad = (f) => errors.some((e) => e.field === f); const fmt = (iso) => iso.split('-').reverse().join('/'); %>
+
+  <% if (result) { %>
+  <div class="panel panel-accent" id="resultado" tabindex="-1">
+    <p class="eyebrow"><%= tr('Lo máximo que le puede tocar', 'The most you can get') %></p>
+    <h2 class="t8-total"><%= money(result.cap, 'DOP') %></h2>
+    <p class="t8-sub"><%= result.days === 60 ? tr('60 días de salario: tiene tres años o más en la empresa (art. 223).', '60 days of salary: you have three years or more at the company (art. 223).') : tr('45 días de salario: tiene menos de tres años en la empresa (art. 223).', '45 days of salary: you have under three years at the company (art. 223).') %></p>
+    <ul class="t8-lines">
+      <li><span class="t8-line-name"><strong><%= tr('Salario diario', 'Daily salary') %></strong><small><%= tr('Salario mensual ÷ 23.83.', 'Monthly salary ÷ 23.83.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.daily, 'DOP') %></span></li>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Tope legal', 'Legal cap') %></strong><small><%= result.days %> <%= tr('días', 'days') %> × <%= money(result.daily, 'DOP') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.cap, 'DOP') %></span></li>
+    </ul>
+    <ul class="t8-facts-list">
+      <li>📅 <%= tr(`Si el año fiscal cerró el ${fmt(result.cierre)}, se paga entre el ${fmt(result.from)} y el ${fmt(result.to)} (90 a 120 días después, art. 224).`, `If the fiscal year closed on ${fmt(result.cierre)}, it is paid between ${fmt(result.from)} and ${fmt(result.to)} (90 to 120 days later, art. 224).`) %></li>
+      <li>💼 <%= tr('Es un máximo, no lo que le toca seguro: depende de que la empresa haya tenido beneficios netos. Entre todos los trabajadores se reparte el 10 % de esos beneficios.', 'It is a ceiling, not a sure amount: it depends on the company having made a net profit. 10% of that profit is shared among all workers.') %></li>
+      <li>📄 <%= tr('Corresponde a los trabajadores por tiempo indefinido.', 'It is owed to workers on open-ended contracts.') %></li>
+    </ul>
+    <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out') %></summary>
+      <p class="hint"><%= tr('Solo calcula el tope del artículo 223 con su antigüedad al cierre del año fiscal. No calcula su parte exacta, que depende de los beneficios de la empresa. Si salió de la empresa durante el año, o si la empresa alega que está exenta o que no tuvo beneficios, un abogado revisa lo que le corresponde.', 'It only works out the article 223 cap from your length of service at the fiscal year close. It does not work out your exact share, which depends on the company’s profit. If you left during the year, or the company says it is exempt or made no profit, a lawyer checks what you are owed.') %></p>
+    </details>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=bonificacion"><%= tr('No me la pagaron: reclamarla', 'It was not paid: claim it') %></a>
+      <a class="btn btn-ghost" href="/herramientas/prestaciones-laborales"><%= tr('Me fui de la empresa: calcular todo', 'I left the job: calculate everything') %></a></p>
+    <%- include('_share', { shareNote: tr('El enlace incluye el salario y las fechas que escribió. Nosotros no los guardamos.', 'The link includes the salary and dates you entered. We do not store them.') }) %>
+  </div>
+  <% } %>
+
+  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
+
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures') %></summary><% } %>
+  <form method="get" action="/herramientas/bonificacion#resultado" class="form no-print">
+    <div class="field"><label for="salario"><%= tr('Salario mensual ordinario (RD$)', 'Monthly ordinary salary (RD$)') %></label>
+      <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 30,000', 'E.g.: 30,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
+      <p class="hint" id="salario-ayuda"><%= tr('Bruto, sin horas extra ni comisiones.', 'Gross, without overtime or commissions.') %></p></div>
+    <div class="field-row">
+      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %></label><input id="inicio" name="inicio" type="date" required min="1950-01-01" max="2100-12-31" value="<%= q.inicio || '' %>" <%- bad('inicio') ? 'aria-invalid="true"' : '' %>></div>
+      <div class="field"><label for="cierre"><%= tr('Cierre del año fiscal de la empresa', 'Company fiscal year end') %></label><input id="cierre" name="cierre" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.cierre || '' %>" aria-describedby="cierre-ayuda">
+        <p class="hint" id="cierre-ayuda"><%= tr('Casi siempre el 31 de diciembre.', 'Usually 31 December.') %></p></div>
+    </div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
+  </form>
+  <% if (result) { %></details><% } %>
+  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
+  <p class="hint"><%= tr('Fuentes: Código de Trabajo (Ley 16-92), artículos 223 y 224; divisor 23.83 de las resoluciones del Comité Nacional de Salarios. Hay una reforma del Código en el Congreso que podría cambiar estas reglas.', 'Sources: Labour Code (Law 16-92), articles 223 and 224; the 23.83 divisor from National Wage Committee resolutions. A reform of the Code is before Congress and could change these rules.') %></p>
+  <%- include('_questions') %>
+</section>
+<%- include('../partials/bottom') %>

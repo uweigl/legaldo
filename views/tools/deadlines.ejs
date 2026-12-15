@@ -1,10 +1,18 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Algunos reclamos tienen plazos muy cortos. Vea el suyo y la fecha límite.', 'Some claims have very short deadlines. See yours and the last day.') %></p>
   <% const fmt = (iso) => iso.split('-').reverse().join('/'); %>
+  <% if (pick && !result) { const span = pick.months >= 12 ? pick.months / 12 + ' ' + tr(pick.months === 12 ? 'año' : 'años', pick.months === 12 ? 'year' : 'years') : pick.months + ' ' + tr(pick.months === 1 ? 'mes' : 'meses', pick.months === 1 ? 'month' : 'months'); %>
+  <div class="panel panel-accent">
+    <p class="eyebrow"><%= L(pick.name) %></p>
+    <h2 class="t8-total"><%= span %></h2>
+    <p class="t8-sub"><%= tr('Contados desde', 'Counted from') %> <%= L(pick.from) %> (<%= L(pick.art) %>).</p>
+    <p><%= tr('Escriba abajo la fecha y le decimos su último día para reclamar.', 'Enter the date below and we tell you your last day to claim.') %></p>
+  </div>
+  <% } %>
   <% if (result) { const urgent = result.left <= 15; %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
     <p class="eyebrow"><%= L(result.d.name) %></p>

@@ -85,6 +85,11 @@ function breadcrumbs(path, lang, title) {
     const url = absolute('/' + parts.slice(0, i + 1).join('/'));
     const last = i === parts.length - 1;
     if (i === 0 && SECTIONS[seg] && !last) items.push({ name: text(SECTIONS[seg], lang), url });
+    else if (i === 1 && parts[0] === 'herramientas' && !last) {
+      // A tool's long-tail page sits under the tool itself.
+      const t = require('./tools').catalog.find((x) => x.id === seg);
+      if (t) items.push({ name: text(t.name, lang), url });
+    }
     else if (last) {
       const name = text(title, lang) || (i === 0 && SECTIONS[seg] ? text(SECTIONS[seg], lang) : '');
       if (name) items.push({ name, url });
@@ -186,7 +191,7 @@ function graph(locals = {}) {
   if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
-  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path)) nodes.push(faqPage(locals.faqs, lang, url));
+  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
 }
 
