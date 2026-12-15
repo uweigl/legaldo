@@ -45,7 +45,7 @@ const NEWS = {
 
 function stepOf(c) {
   if (c.balance_status === 'reported') return 'pay';
-  if (c.status === 'completed' && c.pay_split && c.payment_status === 'paid' && c.balance_status !== 'paid') return 'payment';
+  if (require('../pay').owes(c)) return 'payment';
   if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (c.payment_status === 'reported') return 'pay';
   if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin') return 'reply';
@@ -392,9 +392,9 @@ r.get('/', (req, res) => {
       accepted: rows.filter((c) => c.quote_accepted_at).length,
       first_paid: rows.filter((c) => c.payment_status === 'paid').length,
       finished: rows.filter((c) => c.status === 'completed').length,
-      settled: rows.filter((c) => c.status === 'completed' && c.payment_status === 'paid' && (!c.pay_split || c.balance_status === 'paid')).length,
+      settled: rows.filter((c) => c.status === 'completed' && require('../pay').plan(c).phase === 'done').length,
     },
-    owed: rows.filter((c) => c.status === 'completed' && c.pay_split && c.payment_status === 'paid' && c.balance_status !== 'paid').length,
+    owed: rows.filter((c) => require('../pay').owes(c)).length,
     groups, news,
     work: of('work'),
     mine: rows.filter(VIEWS.mio.test).length, theirs: theirs.length,

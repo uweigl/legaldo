@@ -8,6 +8,7 @@ const { get, all, run, now, UPLOAD_DIR } = require('../db');
 const cases = require('../cases');
 const { listSlots, isOpenSlot, expireHolds } = require('../slots');
 const { MODES } = require('../format');
+const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + Number(n).toLocaleString('en-US');   // for flash and Leo texts
 const { notify } = require('../notify');
 
 const r = express.Router();
@@ -128,7 +129,9 @@ function nextStep(c, checklist) {
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
-  if (c.status === 'completed' && pp.phase === 'balance') {
+  if (pp.phase === 'balance' && pp.advance && pp.state !== 'reported')
+    return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} remains.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+  if ((c.status === 'completed' || pp.advance) && pp.phase === 'balance') {
     return pp.state === 'reported'
       ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'))
       : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance'), b('Queda la segunda mitad de los honorarios. Transfiera y suba una foto del comprobante.', 'The second half of the fee is due. Transfer it and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
@@ -229,7 +232,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     if (p && req.body.currency === 'USD' && c.quote_currency === 'DOP' && c.quote_amount === p.dop)
       run(`UPDATE cases SET quote_amount = ?, quote_currency = 'USD' WHERE id = ?`, p.usd, c.id);
     const fee = get('SELECT quote_amount, quote_currency FROM cases WHERE id = ?', c.id);
-    const split = pay.splits(services.allById[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
+    const split = !c.advance_pct && pay.splits(services.allById[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });

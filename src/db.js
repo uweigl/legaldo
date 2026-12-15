@@ -166,6 +166,11 @@ addColumn('cases', 'quote_accepted_ip', 'TEXT');
 // Half to start, half at the end: whether this case's fee is split, and where the second half stands.
 addColumn('cases', 'pay_split', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('cases', 'balance_status', "TEXT NOT NULL DEFAULT 'none'");
+// Recovery cases: the client pays an advance to start (quote_amount); advance_pct is the share of what is
+// recovered, and the balance is worked out once the lawyer records the amount recovered.
+addColumn('cases', 'advance_pct', 'REAL');
+addColumn('cases', 'recovered_amount', 'INTEGER');
+addColumn('cases', 'recovered_at', 'TEXT');
 // Leo, the office manager: which lawyer a case belongs to (NULL: shared by all), the lawyers' own reminders,
 // what each lawyer's plan held on a day (to show progress), tasks moved to a later day, and the morning email.
 addColumn('cases', 'lawyer_id', 'INTEGER REFERENCES users(id)');

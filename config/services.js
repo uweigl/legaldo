@@ -2288,7 +2288,7 @@ for (const s of list) {
   if (s.price) continue;
   const f = feeFor(s);
   if (!f) continue;
-  if (f.pct) s.pct = Object.assign({ n: f.pct, of: f.of }, f.min ? { min: f.min } : {});
+  if (f.pct) s.pct = Object.assign({ n: f.pct, of: f.of }, f.min ? { min: f.min } : {}, f.recovery ? { recovery: true } : {});
   else { s.price = p(f.dop); if (f.per && !s.per) s.per = f.per; }
 }
 

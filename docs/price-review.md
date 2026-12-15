@@ -115,6 +115,15 @@ excerpt; the page could not be opened from this environment).
   - The 323 document templates are free with an account but unpublished until the lawyer publishes them. Many overlap with paid services (NDAs, contracts, letters); decide which to publish with that in mind.
 - **Minimum on shares of what is recovered:** 30% now carries a minimum of RD$35,000, and the lawyer cannot quote below it. The labour price guide shows RD$15,000–50,000 fixed on top of a 30–40% share, and Ley 302-64 says an agreed share may not fall below the law's minimum fee. Claims worth less than about RD$117,000 now pay more than 30%; a very small claim may not be worth bringing at this fee.
 
+## Starting advance on recovery cases
+
+Services charged as 30% of what is recovered now start with a RD$35,000 advance, credited toward the 30%:
+- **When the case opens:** the advance is set automatically, so the client can hire at once. Leo asks for it as the starting payment, once the file is complete.
+- **When money is recovered:** the lawyer records the amount (or 0) on the case page. The balance is 30% of that amount minus the advance, never below zero.
+- **The client:** sees the breakdown in the portal and pays the balance the usual way. The email only says there is news on the case.
+
+The published fee reads "30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30%". The client's page and the engagement record say the advance is not returned if nothing is recovered: **the lawyer must confirm this term**.
+
 ## Sources
 
 - Expat Focus, buying property in the Dominican Republic: https://www.expatfocus.com/dominican-republic/guide/dominican-republic-buying-property

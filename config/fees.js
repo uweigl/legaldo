@@ -8,7 +8,8 @@
 const b = (es, en) => ({ es, en });
 // A share of what is recovered, with a floor so a small claim still pays for the work (labour lawyers charge
 // RD$15,000-50,000 fixed on top of their share: docs/price-review.md).
-const RECOVERED = b('de lo que se recupere (mínimo RD$35,000)', 'of the amount recovered (minimum RD$35,000)');
+// The minimum is paid to start, as an advance on the share (src/pay.js).
+const RECOVERED = b('de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30%', 'of the amount recovered; RD$35,000 is paid to start, credited toward the 30%');
 const DEAL = b('del valor de la operación (mínimo RD$60,000)', 'of the value of the transaction (minimum RD$60,000)');
 const MONTH = Object.assign(b('al mes', 'per month'), { every: true });   // recurring: not paid in halves
 // Units for one-off fees that grow with the matter: the client sees what the published fee covers.
@@ -129,7 +130,7 @@ const TIERS = [
   // --- Certificates, legalisations, copies ---
   [/certific|apostilla|legaliz|\bcopias?\b|traduccion|constancia|duplicado|fe de vida|antecedentes/, { dop: 8500, per: DOC }],
   // --- Percentage of what is recovered: money claims and collections ---
-  [/\bcobros?\b|cobranza|recuperar (su|lo|el) (dinero|pagado)|recuperacion de dinero|indemniz|accidente|\bdanos\b|prestaciones laborales|reclamacion (a|al|de danos|contra)|responsabilidad medica|mala practica|negligencia|devolucion del deposito|reembolso|salarios? atrasad|\bestafas?\b|sentencia contra el estado/, { pct: 30, of: RECOVERED, min: 35000 }],
+  [/\bcobros?\b|cobranza|recuperar (su|lo|el) (dinero|pagado)|recuperacion de dinero|indemniz|accidente|\bdanos\b|prestaciones laborales|reclamacion (a|al|de danos|contra)|responsabilidad medica|mala practica|negligencia|devolucion del deposito|reembolso|salarios? atrasad|\bestafas?\b|sentencia contra el estado/, { pct: 30, of: RECOVERED, min: 35000, recovery: true }],
   // --- Percentage of the deal: purchases, sales, mergers ---
   [/^(?!.*(impuesto|empleados)).*(compra o venta|venta o compra|compraventa|compra de (propiedad|vivienda|terreno|inmuebles?)|\bfusion\b)/, { pct: 1.5, of: DEAL, min: 60000 }],
   // --- Plans ---

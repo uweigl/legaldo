@@ -121,7 +121,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Pagos al exterior: retenciones y convenios tributarios | pagos-exterior | RD$35,000 · US$585 |
 | Dividendos, préstamos a socios y retiro de utilidades | dividendos-socios | RD$45,000 · US$750 |
 | Exención de anticipos y del impuesto sobre activos | anticipos-activos | RD$45,000 · US$750 |
-| Reembolso y compensación de saldos a favor | reembolso-impuestos | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reembolso y compensación de saldos a favor | reembolso-impuestos | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Consulta formal a la DGII y opinión fiscal escrita | consulta-dgii | RD$12,000 · US$200 |
 | Operador Económico Autorizado y auditorías de Aduanas | oea | RD$95,000 · US$1,585 |
 | Reducción de personal y cierre de empresa o sucursal | reduccion-personal | RD$45,000 · US$750 |
@@ -166,7 +166,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Patente en otros países | patente-exterior | RD$95,000 · US$1,585 |
 | Protección de variedades vegetales | variedades-vegetales | RD$30,000 · US$500 |
 | Licencias de música y contenido para su negocio | musica-en-negocios | RD$45,000 · US$750 |
-| Cobro de regalías y sociedades de gestión colectiva | regalias-gestion-colectiva | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de regalías y sociedades de gestión colectiva | regalias-gestion-colectiva | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Retiro de contenido copiado en internet | retiro-contenido | RD$30,000 · US$500 |
 | Permisos para usar música, imágenes y obras de otros | permisos-uso-obras | RD$45,000 · US$750 |
 | Contratos editoriales y de publicación de libros | contrato-editorial | RD$15,000 · US$250 |
@@ -209,7 +209,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Separación de socios y liquidación de sociedad de hecho | salida-socios | RD$45,000 · US$750 |
 | Convertir su negocio en franquicia | franquicia-expansion | RD$75,000 · US$1,250 |
 | Revisión de pólizas y contratos de seguro | seguros-contratos | RD$15,000 · US$250 |
-| Contratos y cobros al Estado | contratos-estado | 30% de lo que se recupere (mínimo RD$35,000) |
+| Contratos y cobros al Estado | contratos-estado | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Plan de acciones o participación para empleados clave | plan-acciones-empleados | RD$75,000 · US$1,250 |
 | Firma electrónica y contratos digitales | firma-digital | RD$15,000 · US$250 |
 | Compra o venta de un negocio digital | negocio-digital-venta | 1.5% del valor de la operación (mínimo RD$60,000) |
@@ -242,7 +242,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Contrato de alquiler residencial o comercial | alquiler | RD$15,000 · US$250 |
 | Donación o traspaso de inmueble entre familiares | donacion-inmueble | RD$60,000 · US$1,000 |
 | Deslinde y saneamiento | deslinde | RD$85,000 · US$1,415 por instancia |
-| Desalojo y cobro de alquileres | desalojo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Desalojo y cobro de alquileres | desalojo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Cesión, subarriendo, renovación y terminación de alquiler | alquiler-gestion | RD$10,000 · US$165 |
 | Contrato de administración de propiedad | admin-propiedad | RD$15,000 · US$250 |
 | Hipoteca: inscripción y cancelación | hipoteca | RD$45,000 · US$750 |
@@ -253,12 +253,12 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Partición de un inmueble entre copropietarios | particion-inmueble | RD$85,000 · US$1,415 por instancia |
 | Titulación de terrenos del Estado o sin título | titulacion-estado | RD$45,000 · US$750 |
 | Subdivisión, refundición y urbanización | subdivision | RD$40,000 · US$665 |
-| Defensa del inquilino y devolución del depósito | inquilino | 30% de lo que se recupere (mínimo RD$35,000) |
+| Defensa del inquilino y devolución del depósito | inquilino | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Compra de propiedad para extranjeros, de principio a fin | compra-extranjeros | 1.5% del valor de la operación (mínimo RD$60,000) |
 | Desarrollo de proyectos inmobiliarios | proyecto-inmobiliario | RD$40,000 · US$665 |
 | Servidumbres, linderos y derechos de paso | servidumbre | RD$40,000 · US$665 |
 | Usufructo y derecho de habitación | usufructo | RD$40,000 · US$665 |
-| Expropiación e indemnización | expropiacion | 30% de lo que se recupere (mínimo RD$35,000) |
+| Expropiación e indemnización | expropiacion | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Ejecución hipotecaria: acreedor o deudor | ejecucion-hipotecaria | RD$45,000 · US$750 |
 | Reclamación por construcción defectuosa o entrega tardía | construccion-defectuosa | RD$40,000 · US$665 |
 | Revisión de préstamo hipotecario | prestamo-hipotecario | RD$45,000 · US$750 |
@@ -267,7 +267,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Ocupación ilegal e invasión de terrenos | invasion | RD$40,000 · US$665 |
 | Certificación de estado jurídico y otros certificados del inmueble | certificacion-inmueble | RD$8,500 · US$140 por documento |
 | Compra antigua que nunca se pasó a su nombre | venta-no-transferida | RD$40,000 · US$665 |
-| Cancelar una compra y recuperar lo pagado | rescision-compra | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cancelar una compra y recuperar lo pagado | rescision-compra | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Comprador que dejó de pagar: resolución de la venta | comprador-incumplido | RD$40,000 · US$665 |
 | Impuestos al vender un inmueble | ganancia-capital-inmueble | RD$40,000 · US$665 |
 | Revisión del valor que la DGII asigna a su inmueble | avaluo-dgii | RD$12,000 · US$200 |
@@ -281,7 +281,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Registro del alquiler y depósito en el Banco Agrícola | registro-alquiler | RD$45,000 · US$750 |
 | Fiador de un alquiler: obligaciones y liberación | fiador-alquiler | RD$40,000 · US$665 |
 | Desalojo de familiares u ocupantes sin contrato | ocupante-sin-contrato | RD$85,000 · US$1,415 por instancia |
-| Reclamación al administrador de su propiedad | reclamo-administrador | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación al administrador de su propiedad | reclamo-administrador | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Solares del ayuntamiento: arrendamiento y compra | terreno-municipal | RD$40,000 · US$665 |
 | Tierras de la reforma agraria (IAD) | reforma-agraria | RD$40,000 · US$665 |
 | Propiedades frente al mar y en áreas protegidas | frente-mar-areas-protegidas | RD$40,000 · US$665 |
@@ -289,10 +289,10 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Residenciales cerrados y asociaciones de propietarios | asociacion-residencial | RD$75,000 · US$1,250 por persona |
 | Modificación de condominio y de su reglamento | modificacion-condominio | RD$45,000 · US$750 |
 | Alquileres cortos en condominios: reglas y conflictos | airbnb-condominio | RD$85,000 · US$1,415 por instancia |
-| Filtraciones y daños entre apartamentos o casas vecinas | filtraciones | 30% de lo que se recupere (mínimo RD$35,000) |
-| Daños u oposición por una construcción vecina | obra-vecina | 30% de lo que se recupere (mínimo RD$35,000) |
+| Filtraciones y daños entre apartamentos o casas vecinas | filtraciones | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
+| Daños u oposición por una construcción vecina | obra-vecina | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Obra paralizada o construida sin permiso | obra-paralizada | RD$45,000 · US$750 |
-| Cobro de trabajos de construcción | cobro-obra | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de trabajos de construcción | cobro-obra | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Revisión de un terreno antes de comprar para construir | due-diligence-terreno | RD$95,000 · US$1,585 |
 | Compra de terreno sin deslindar o con carta constancia | constancia-anotada-compra | RD$60,000 · US$1,000 |
 | Permuta y aporte de terreno a un proyecto | permuta-aporte-terreno | RD$40,000 · US$665 |
@@ -304,8 +304,8 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Venta o compra de un inmueble hipotecado | inmueble-hipotecado-venta | 1.5% del valor de la operación (mínimo RD$60,000) |
 | Compra de inmuebles en subasta pública | subasta-inmueble | 1.5% del valor de la operación (mínimo RD$60,000) |
 | Pago seguro: custodia de fondos del cierre | custodia-fondos | RD$45,000 · US$750 |
-| Cobro o disputa de comisión inmobiliaria | comision-inmobiliaria | 30% de lo que se recupere (mínimo RD$35,000) |
-| Estafas inmobiliarias y proyectos que nunca se construyeron | estafa-inmobiliaria | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro o disputa de comisión inmobiliaria | comision-inmobiliaria | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
+| Estafas inmobiliarias y proyectos que nunca se construyeron | estafa-inmobiliaria | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Alquiler de terreno o azotea para antenas, vallas o paneles solares | antenas-vallas-solar | RD$40,000 · US$665 |
 | Tendido eléctrico, tuberías u obras públicas en su terreno | obras-publicas-terreno | RD$40,000 · US$665 |
 | Acta de comprobación y entrega de un inmueble | acta-comprobacion-inmueble | RD$15,000 · US$250 |
@@ -335,7 +335,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Traslado o retención de un menor en otro país | restitucion-menores | RD$40,000 · US$665 |
 | Emancipación y autorizaciones para menores | emancipacion | RD$45,000 · US$750 |
 | Partición de bienes tras el divorcio | particion-divorcio | RD$85,000 · US$1,415 por instancia |
-| Cobro de pensión alimenticia cuando el padre vive en otro país | pension-exterior | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de pensión alimenticia cuando el padre vive en otro país | pension-exterior | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Matrimonio civil: requisitos y celebración | matrimonio-civil | RD$40,000 · US$665 |
 | Protección legal de adultos mayores | adultos-mayores | RD$40,000 · US$665 |
 | Autorización para vender o administrar bienes de un menor | bienes-menor | RD$45,000 · US$750 |
@@ -427,10 +427,10 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Reclamación de herencia por hijo no reconocido | heredero-no-reconocido | RD$45,000 · US$750 |
 | Donaciones y ventas que afectan la herencia de los hijos | reserva-hereditaria | RD$45,000 · US$750 |
 | Revocación de donación | revocacion-donacion | RD$45,000 · US$750 |
-| Cobro de una deuda a una sucesión | acreedor-sucesion | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de una deuda a una sucesión | acreedor-sucesion | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Revisión de beneficiarios de seguros, AFP y cuentas | beneficiarios | RD$12,000 · US$200 |
 | Revocación de poder | revocacion-poder | RD$15,000 · US$250 |
-| Reclamación al apoderado o administrador que abusó de su poder | abuso-poder | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación al apoderado o administrador que abusó de su poder | abuso-poder | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Reclamaciones y cambios en un fideicomiso | fideicomiso-reclamo | RD$95,000 · US$1,585 |
 | Legados y donaciones a fundaciones, iglesias o causas | legado-benefico | RD$45,000 · US$750 |
 | Declaración jurada de patrimonio de funcionarios | declaracion-patrimonio-funcionario | RD$15,000 · US$250 |
@@ -476,11 +476,11 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Reclamación de prestaciones laborales | prestaciones-reclamo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación de prestaciones laborales | prestaciones-reclamo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Revisión de despido, desahucio o renuncia | despido-revision | RD$12,000 · US$200 |
 | Revisión de oferta o contrato de trabajo | contrato-empleado | RD$15,000 · US$250 |
 | Acoso, discriminación y condiciones de trabajo | acoso-laboral | RD$35,000 · US$585 |
-| Accidente de trabajo y seguridad social | accidente-trabajo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Accidente de trabajo y seguridad social | accidente-trabajo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Demanda laboral ante el tribunal | demanda-laboral | RD$85,000 · US$1,415 por instancia |
 | Pensiones, AFP y seguridad social | pension-afp | RD$35,000 · US$585 |
 | Trabajo doméstico: contrato y derechos | trabajo-domestico | RD$15,000 · US$250 |
@@ -488,7 +488,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Reclamación de bonificación, comisiones y horas extras | bonificacion | RD$35,000 · US$585 |
 | Embarazo, maternidad y licencias | maternidad | RD$45,000 · US$750 |
 | Desvinculación de servidores públicos | servidor-publico | RD$35,000 · US$585 |
-| Salarios atrasados, vacaciones y salario de Navidad no pagados | salarios-atrasados | 30% de lo que se recupere (mínimo RD$35,000) |
+| Salarios atrasados, vacaciones y salario de Navidad no pagados | salarios-atrasados | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Cambio de puesto, de horario, de lugar o rebaja de salario | cambio-condiciones | RD$35,000 · US$585 |
 | Suspensión del contrato de trabajo | suspension-contrato | RD$15,000 · US$250 |
 | Su empleador no lo inscribió o no paga la seguridad social | empleador-no-paga-tss | RD$35,000 · US$585 |
@@ -522,8 +522,8 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Servicio | Id | Honorarios |
 |---|---|---|
 | Reclamación de consumidor | consumidor | RD$85,000 · US$1,415 |
-| Reclamación a una aseguradora | seguro-reclamo | 30% de lo que se recupere (mínimo RD$35,000) |
-| Accidente de tránsito: reclamación y defensa | accidente-transito | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación a una aseguradora | seguro-reclamo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
+| Accidente de tránsito: reclamación y defensa | accidente-transito | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Demanda civil o comercial | demanda-civil | RD$85,000 · US$1,415 por instancia |
 | Defensa ante una demanda, intimación o embargo | defensa-demanda | RD$85,000 · US$1,415 por instancia |
 | Negociación de deudas y defensa del deudor | deudas | RD$85,000 · US$1,415 por instancia |
@@ -531,13 +531,13 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Mediación y arbitraje | mediacion | RD$175,000 · US$2,915 |
 | Conflictos de condominio y vecinos | vecinos | RD$85,000 · US$1,415 por instancia |
 | Recursos ante la administración pública | recurso-administrativo | RD$85,000 · US$1,415 por instancia |
-| Reclamación a un banco o financiera | banco-reclamo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación a un banco o financiera | banco-reclamo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Corrección de su historial en el buró de crédito | buro-credito | RD$85,000 · US$1,415 |
 | Difamación, estafas y delitos en internet | delitos-digitales | RD$150,000 · US$2,500 |
-| Responsabilidad médica | negligencia-medica | 30% de lo que se recupere (mínimo RD$35,000) |
+| Responsabilidad médica | negligencia-medica | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Ejecución de sentencias y embargos | ejecucion | RD$85,000 · US$1,415 por instancia |
 | Multas de tránsito y licencia de conducir | multas-transito | RD$45,000 · US$750 |
-| Reclamación al seguro de salud (ARS) | ars-reclamo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación al seguro de salud (ARS) | ars-reclamo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Reclamación por luz, agua, teléfono o internet | servicios-publicos | RD$85,000 · US$1,415 |
 | Retiro de ficha y antecedentes | retiro-ficha | RD$8,500 · US$140 por documento |
 | Vehículos: matrícula perdida, oposiciones y traspasos pendientes | vehiculo-tramites | RD$85,000 · US$1,415 por instancia |
@@ -546,14 +546,14 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Representación de víctimas y actor civil | victimas | RD$85,000 · US$1,415 |
 | Apelación, casación y revisión constitucional | apelacion | RD$175,000 · US$2,915 |
 | Litigios tributarios | contencioso-tributario | RD$85,000 · US$1,415 por instancia |
-| Daños y perjuicios: caídas, productos y otros accidentes | responsabilidad-civil | 30% de lo que se recupere (mínimo RD$35,000) |
-| Reclamación a aerolíneas y agencias de viaje | aerolineas | 30% de lo que se recupere (mínimo RD$35,000) |
+| Daños y perjuicios: caídas, productos y otros accidentes | responsabilidad-civil | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
+| Reclamación a aerolíneas y agencias de viaje | aerolineas | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Levantamiento de embargos y oposiciones | levantamiento-embargo | RD$85,000 · US$1,415 por instancia |
 | Competencia desleal y conflictos entre socios | competencia-desleal | RD$85,000 · US$1,415 por instancia |
 | Extradición y cooperación judicial internacional | extradicion | RD$175,000 · US$2,915 |
 | Apoyo local para abogados y empresas del exterior | apoyo-abogados-extranjeros | RD$85,000 · US$1,415 |
 | Derechos humanos y sistema interamericano | derechos-humanos | RD$175,000 · US$2,915 |
-| Daños ambientales y conflictos comunitarios | ambiental-litigio | 30% de lo que se recupere (mínimo RD$35,000) |
+| Daños ambientales y conflictos comunitarios | ambiental-litigio | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Asuntos de policías y militares | policia-militar | RD$85,000 · US$1,415 |
 | Reclamaciones a colegios y universidades | educacion-reclamo | RD$85,000 · US$1,415 |
 | Arbitraje comercial internacional | arbitraje-internacional | RD$175,000 · US$2,915 |
@@ -568,26 +568,26 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Acceso, corrección y eliminación de sus datos personales | derechos-datos | RD$85,000 · US$1,415 |
 | Difusión de imágenes íntimas sin consentimiento | imagenes-intimas | RD$85,000 · US$1,415 |
 | Certificación de chats, páginas y publicaciones como prueba | prueba-digital | RD$8,500 · US$140 por documento |
-| Estafas de inversión, pirámides y plataformas falsas | estafa-inversion | 30% de lo que se recupere (mínimo RD$35,000) |
+| Estafas de inversión, pirámides y plataformas falsas | estafa-inversion | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Préstamos por aplicaciones: cobros abusivos y acoso | prestamos-apps | RD$35,000 · US$585 |
 | Cuenta o fondos bloqueados en una plataforma de pagos | fondos-bloqueados | RD$85,000 · US$1,415 |
 | Compras por internet y paquetes de courier | compras-internet | RD$85,000 · US$1,415 |
 | Disputas deportivas, sanciones y dopaje | disputas-deportivas | RD$85,000 · US$1,415 por instancia |
-| Cheque sin fondos: cobro y defensa | cheque-sin-fondos | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cheque sin fondos: cobro y defensa | cheque-sin-fondos | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Medidas para asegurar el cobro antes de la sentencia | embargo-conservatorio | RD$85,000 · US$1,415 |
-| Cobro de deudas entre países | cobro-internacional | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de deudas entre países | cobro-internacional | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Deudas antiguas: ¿todavía se pueden cobrar? | prescripcion-deuda | RD$85,000 · US$1,415 |
 | Acoso y prácticas abusivas de cobro | cobros-abusivos | RD$35,000 · US$585 |
 | Oferta real de pago y consignación | oferta-real-pago | RD$85,000 · US$1,415 |
 | Vehículo financiado: incautación, atrasos y entrega voluntaria | vehiculo-financiado | RD$85,000 · US$1,415 |
 | Préstamos informales e intereses abusivos | prestamo-usura | RD$85,000 · US$1,415 |
-| Recuperación de dinero de un san o negocio informal | san-dinero-informal | 30% de lo que se recupere (mínimo RD$35,000) |
+| Recuperación de dinero de un san o negocio informal | san-dinero-informal | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Cuenta bloqueada o cerrada por el banco | cuenta-bloqueada | RD$85,000 · US$1,415 |
 | Transferencia o pago hecho por error | transferencia-error | RD$45,000 · US$750 |
 | Ahorros en una cooperativa o entidad financiera en problemas | entidad-en-liquidacion | RD$85,000 · US$1,415 |
 | Reclamación de inversionistas a puestos de bolsa y fondos | inversionista-reclamo | RD$85,000 · US$1,415 |
 | Carga o paquetes perdidos, dañados o retrasados | carga-reclamo | RD$85,000 · US$1,415 |
-| Reclamación a un proveedor o comprador del exterior | proveedor-exterior-reclamo | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación a un proveedor o comprador del exterior | proveedor-exterior-reclamo | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Mercancía retenida, multas y fiscalización de Aduanas | mercancia-retenida | RD$85,000 · US$1,415 |
 | Dinero o bienes retenidos en aeropuertos y puertos | efectivo-retenido | RD$85,000 · US$1,415 |
 | Sanciones e inhabilitación de proveedores del Estado | inhabilitacion-proveedor | RD$45,000 · US$750 |
@@ -609,7 +609,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Su querella no avanza o fue archivada | querella-archivada | RD$200,000 · US$3,335 por instancia |
 | Acusado de violencia de género o intrafamiliar: defensa | acusado-violencia | RD$200,000 · US$3,335 por instancia |
 | Amenazas, acoso y hostigamiento | amenazas-acoso | RD$85,000 · US$1,415 |
-| Estafa y abuso de confianza: recuperar su dinero | estafa-abuso-confianza | 30% de lo que se recupere (mínimo RD$35,000) |
+| Estafa y abuso de confianza: recuperar su dinero | estafa-abuso-confianza | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Fraude de inversiones y esquemas piramidales | fraude-inversiones | RD$85,000 · US$1,415 |
 | Dinero atrapado en una cooperativa o entidad intervenida | entidad-intervenida | RD$85,000 · US$1,415 |
 | Falsificación de firma o de documentos | falsificacion-firma | RD$85,000 · US$1,415 |
@@ -619,18 +619,18 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Caso penal u orden de arresto pendiente viviendo fuera | caso-pendiente-exterior | RD$200,000 · US$3,335 por instancia |
 | Turistas y extranjeros: arrestos, accidentes y emergencias legales | turistas-emergencia | RD$85,000 · US$1,415 |
 | Abuso policial, allanamientos y detenciones arbitrarias | abuso-policial | RD$85,000 · US$1,415 |
-| Indemnización por prisión injusta o error judicial | prision-injusta | 30% de lo que se recupere (mínimo RD$35,000) |
+| Indemnización por prisión injusta o error judicial | prision-injusta | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Muerte de un familiar por culpa de otro | muerte-familiar | RD$85,000 · US$1,415 |
 | Robo de vehículo o de bienes: denuncia y recuperación | robo-recuperacion | RD$85,000 · US$1,415 |
 | Armas de fuego: licencia, porte y devolución | armas-fuego | RD$45,000 · US$750 |
-| Reclamación de daños contra el Estado o un ayuntamiento | responsabilidad-estado | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación de daños contra el Estado o un ayuntamiento | responsabilidad-estado | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Demanda contra el Estado ante el Tribunal Superior Administrativo | contencioso-administrativo | RD$85,000 · US$1,415 por instancia |
-| Cobro de una sentencia contra el Estado o un ayuntamiento | cobro-sentencia-estado | 30% de lo que se recupere (mínimo RD$35,000) |
+| Cobro de una sentencia contra el Estado o un ayuntamiento | cobro-sentencia-estado | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Acción de inconstitucionalidad y conflictos constitucionales | inconstitucionalidad | RD$175,000 · US$2,915 |
 | Medicamentos de alto costo y atención médica negada | amparo-salud | RD$85,000 · US$1,415 por instancia |
 | Quejas y denuncias contra funcionarios, jueces y fiscales | queja-funcionarios | RD$85,000 · US$1,415 |
 | Cédula cancelada, duplicada o inhabilitada | cedula-jce | RD$85,000 · US$1,415 |
-| Accidentes eléctricos y daños por cables o apagones | accidente-electrico | 30% de lo que se recupere (mínimo RD$35,000) |
+| Accidentes eléctricos y daños por cables o apagones | accidente-electrico | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Acusación de fraude eléctrico o conexión irregular | fraude-electrico | RD$85,000 · US$1,415 |
 | Medidas urgentes ante el juez (referimiento) | referimiento | RD$85,000 · US$1,415 |
 | Localización de bienes del deudor | investigacion-bienes-deudor | RD$15,000 · US$250 |
@@ -638,17 +638,17 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Suspensión de la ejecución de una sentencia | suspension-ejecucion | RD$85,000 · US$1,415 por instancia |
 | Compra en subasta judicial | subasta-judicial | RD$85,000 · US$1,415 |
 | Cambio de abogado y rescate de un caso estancado | cambio-abogado | RD$85,000 · US$1,415 |
-| Reclamación contra un abogado, notario u otro profesional | reclamo-profesional | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación contra un abogado, notario u otro profesional | reclamo-profesional | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Preservación de pruebas antes de reclamar | preservacion-pruebas | RD$85,000 · US$1,415 |
 | Reclamaciones de grupo y de comunidades | accion-colectiva | RD$85,000 · US$1,415 |
 | Acoso de cobradores y cobros abusivos | acoso-cobradores | RD$35,000 · US$585 |
 | Compra de vehículo con problemas | vehiculo-defectuoso | RD$85,000 · US$1,415 |
-| Reclamación a couriers y empresas de envíos | courier-envios | 30% de lo que se recupere (mínimo RD$35,000) |
+| Reclamación a couriers y empresas de envíos | courier-envios | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Cirugía estética con complicaciones o malos resultados | cirugia-estetica | RD$85,000 · US$1,415 |
 | Clínica que retiene a un paciente, un cadáver o exige depósito | retencion-clinica | RD$85,000 · US$1,415 |
-| Accidente con vehículo sin seguro o conductor que huyó | accidente-sin-seguro | 30% de lo que se recupere (mínimo RD$35,000) |
+| Accidente con vehículo sin seguro o conductor que huyó | accidente-sin-seguro | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Procesos disciplinarios ante colegios profesionales | colegios-profesionales | RD$85,000 · US$1,415 |
-| Fallecimiento de un familiar por accidente o negligencia | muerte-por-accidente | 30% de lo que se recupere (mínimo RD$35,000) |
+| Fallecimiento de un familiar por accidente o negligencia | muerte-por-accidente | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Préstamos informales, prestamistas y usura | prestamistas-usura | RD$85,000 · US$1,415 |
 | Fiadores y garantes: defensa y recuperación de lo pagado | fiador-garante | RD$85,000 · US$1,415 por instancia |
 | Incautación de vehículo financiado | incautacion-vehiculo | RD$85,000 · US$1,415 |
@@ -730,7 +730,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Mudarse a la República Dominicana: asesoría legal completa | relocalizacion | RD$45,000 · US$750 |
 | Licencia de conducir extranjera: validez y cambio por la dominicana | licencia-extranjera | RD$45,000 · US$750 |
 | Reconocimiento de título extranjero y exequátur para ejercer | titulo-extranjero-exequatur | RD$45,000 · US$750 |
-| Rendición de cuentas y reclamación a su apoderado o administrador | rendicion-cuentas-apoderado | 30% de lo que se recupere (mínimo RD$35,000) |
+| Rendición de cuentas y reclamación a su apoderado o administrador | rendicion-cuentas-apoderado | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Firma de contratos y actos desde el exterior | firma-desde-exterior | RD$15,000 · US$250 |
 | Bienes comprados con su dinero y puestos a nombre de otra persona | bienes-a-nombre-tercero | RD$20,000 · US$335 |
 | Emergencia legal de un turista o extranjero en el país | emergencia-extranjero | RD$20,000 · US$335 |
@@ -747,7 +747,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Dominicanos presos en el exterior: traslado y gestiones en el país | traslado-condenados | RD$200,000 · US$3,335 por instancia |
 | Cuentas inactivas, bloqueadas o abandonadas de quien vive fuera | cuenta-inactiva | RD$20,000 · US$335 |
 | Intérprete judicial para firmas, audiencias y bodas | interprete | RD$20,000 · US$335 |
-| Estafas con visas, viajes y ofertas de trabajo en el exterior | estafa-visas | 30% de lo que se recupere (mínimo RD$35,000) |
+| Estafas con visas, viajes y ofertas de trabajo en el exterior | estafa-visas | 30% de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30% |
 | Nichos, panteones, exhumaciones y traslado de restos | cementerio-exhumacion | RD$20,000 · US$335 |
 | Dominicanos detenidos o deportados: apoyo a la familia | detenidos-exterior | RD$200,000 · US$3,335 por instancia |
 

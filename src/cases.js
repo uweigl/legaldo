@@ -59,6 +59,10 @@ function createCase(user, serviceId, description) {
   if (svc && svc.price) {
     run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', status = 'quoted' WHERE id = ?`, svc.price.dop, id);
     addEvent(id, 'price');
+  } else if (svc && svc.pct && svc.pct.recovery && svc.pct.min) {
+    // A recovery case: the client can hire right away; the advance is the published minimum.
+    run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', advance_pct = ?, status = 'quoted' WHERE id = ?`, svc.pct.min, svc.pct.n, id);
+    addEvent(id, 'price');
   }
   notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
   return id;

@@ -340,9 +340,11 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   await c.post(`${caseUrl}/aceptar`);
   html = await (await c.get(`${caseUrl}/contratacion`)).text();
   assert.match(html, /US\$20,000/);
-  // A percentage-fee service still waits for the lawyer to state the amount
+  // A recovery case starts with the published advance; another percentage fee waits for the lawyer's amount
   const q = (await c.post('/empezar', { service: 'prestaciones-reclamo', description: 'Me despidieron y no me han pagado mis prestaciones.', consent: 'on' })).headers.get('location');
-  assert.equal(get('SELECT quote_amount AS a FROM cases WHERE id = ?', q.split('/').pop()).a, null);
+  assert.deepEqual({ ...get('SELECT quote_amount AS a, advance_pct AS p FROM cases WHERE id = ?', q.split('/').pop()) }, { a: 35000, p: 30 });
+  const q2 = (await c.post('/empezar', { service: 'compraventa', description: 'Quiero comprar un apartamento en Santo Domingo.', consent: 'on' })).headers.get('location');
+  assert.equal(get('SELECT quote_amount AS a FROM cases WHERE id = ?', q2.split('/').pop()).a, null);
   assert.equal((await law.get(`/admin/casos/${id}/contratacion`)).status, 200);
 });
 
@@ -620,4 +622,39 @@ test('the lawyer cannot quote under a published minimum, and charging under a pu
   assert.equal(quote(id), 50000);                                 // the published SRL price stays
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '30000', currency: 'DOP', below: '1' });
   assert.equal(quote(id), 30000);
+});
+
+test('a recovery case: the client pays the advance, the lawyer records what was recovered, the balance follows', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const cl = browser();
+  const url = (await cl.post('/empezar', { ...account('advance@test.local'), service: 'prestaciones-reclamo', description: 'Me despidieron sin pagarme las prestaciones.' })).headers.get('location').split('#')[0];
+  const id = Number(url.split('/').pop());
+  const row = () => get('SELECT payment_status, balance_status, recovered_amount FROM cases WHERE id = ?', id);
+  let html = await (await cl.get(url)).text();
+  assert.match(html, /Para empezar · anticipo/);
+  assert.match(html, /RD\$35,000/);
+  await cl.post(`${url}/aceptar`);
+  await law.post(`/admin/casos/${id}/recuperado`, { amount: '300000' });
+  assert.equal(row().recovered_amount, null);                               // not before the advance is paid
+  await cl.upload(`${url}/pago`, 'anticipo.png', 'png');
+  await law.post(`/admin/casos/${id}/pago`);
+  assert.equal(row().payment_status, 'paid');
+  await law.post(`/admin/casos/${id}/pago`);
+  assert.equal(row().balance_status, 'none');                               // no balance to confirm while nothing is recovered
+  html = await (await cl.get(url)).text();
+  assert.match(html, /Anticipo confirmado/);
+  await law.post(`/admin/casos/${id}/recuperado`, { amount: '300,000' });
+  assert.equal(row().recovered_amount, 300000);
+  const { outbox } = require('../src/notify');
+  const mail = outbox.filter((m) => m.to === 'advance@test.local' && m.key === 'balance_due').at(-1);
+  assert.ok(mail);
+  assert.doesNotMatch(mail.text, /RD\$|300,000|55,000|prestaciones/i);                // no amounts or case details by email
+  html = await (await cl.get(url)).text();
+  assert.match(html, /Saldo sobre lo recuperado: RD\$55,000/);
+  await cl.upload(`${url}/pago`, 'saldo.png', 'png');
+  assert.equal(row().balance_status, 'reported');
+  await law.post(`/admin/casos/${id}/pago`);
+  assert.equal(row().balance_status, 'paid');
+  assert.equal(require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', id)).phase, 'done');
 });

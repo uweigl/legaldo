@@ -212,7 +212,7 @@ r.post('/empezar', (req, res) => {
     sec.createSession(res, user.id);
   }
   const id = cases.createCase(user, form.service, form.description);
-  if (services.byId[form.service].price) {
+  if (services.byId[form.service].price || (services.byId[form.service].pct || {}).recovery) {
     res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.');
     return res.redirect(`/portal/casos/${id}`);
   }

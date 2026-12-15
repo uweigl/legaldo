@@ -5,6 +5,7 @@ const sec = require('../security');
 const { get, all, run, now } = require('../db');
 const cases = require('../cases');
 const { STATUSES, parseAmount } = require('../format');
+const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + Number(n).toLocaleString('en-US');   // for flash and Leo texts
 const firm = require('../../config/firm');
 const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(amount);
 const { notify } = require('../notify');
@@ -63,8 +64,8 @@ function nextAction(c, checklist) {
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
-  if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante de la segunda mitad. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
-  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
+  if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante del saldo. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
+  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
   if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin') return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
@@ -225,8 +226,8 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     return res.redirect(back(req, '#honorarios'));
   }
   const pp = pay.plan(c);
-  if (pp.phase === 'between' || pp.phase === 'balance') {
-    // The second half: confirmed when it arrives, whether or not the case is already marked finished
+  if (pp.phase === 'balance' || (pp.phase === 'between' && !pp.advance)) {
+    // The second half (or the rest of a recovery share): confirmed when it arrives, whether or not the case is already marked finished
     run(`UPDATE cases SET balance_status = 'paid', unread_client = unread_client + 1 WHERE id = ?`, c.id);
     cases.addEvent(c.id, 'balance_paid');
     notify(c.client_email, 'payment_confirmed', { ref: c.ref, caseId: c.id });
@@ -245,10 +246,33 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
   res.redirect(back(req, '#honorarios'));
 });
 
+// A recovery case: the lawyer records how much was recovered (0 when nothing was). The balance is the share
+// minus the advance; the client is told there is news on the case (the email carries no amounts).
+r.post('/casos/:id/recuperado', anyCase, (req, res) => {
+  const c = req.case;
+  const raw = String(req.body.amount || '').trim();
+  const amount = raw === '0' ? 0 : Math.round(parseAmount(raw));
+  if (!c.advance_pct || c.payment_status !== 'paid' || c.balance_status === 'paid') return res.redirect(back(req, '#honorarios'));
+  if (!Number.isFinite(amount) || amount < 0 || amount > 1e11) {
+    res.flash('error', 'No entendimos el monto. Escríbalo solo con números, por ejemplo 250000, o 0 si no se recuperó nada.', 'We could not read the amount. Type digits only, for example 250000, or 0 if nothing was recovered.');
+    return res.redirect(back(req, '#honorarios'));
+  }
+  run('UPDATE cases SET recovered_amount = ?, recovered_at = ?, unread_client = unread_client + 1 WHERE id = ?', amount, now(), c.id);
+  cases.addEvent(c.id, 'recovered');
+  const pp = pay.plan(Object.assign({}, c, { recovered_amount: amount }));
+  if (pp.balance > 0) {
+    notify(c.client_email, 'balance_due', { ref: c.ref, caseId: c.id });
+    res.flash('ok', `Anotado. El ${pp.pct}% de lo recuperado es ${money(pp.owed, c.quote_currency)}; menos el anticipo queda un saldo de ${money(pp.balance, c.quote_currency)}. Se avisó al cliente.`, `Noted. ${pp.pct}% of the amount recovered is ${money(pp.owed, c.quote_currency)}; less the advance, the balance is ${money(pp.balance, c.quote_currency)}. The client was notified.`);
+  } else {
+    res.flash('ok', `Anotado. El anticipo cubre el ${pp.pct}% de lo recuperado: el cliente no debe nada más.`, `Noted. The advance covers ${pp.pct}% of the amount recovered: the client owes nothing more.`);
+  }
+  res.redirect(back(req, '#honorarios'));
+});
+
 // Undo a payment confirmed by mistake. The case status is left as it is; the lawyer can change it if needed.
 r.post('/casos/:id/pago/deshacer', anyCase, (req, res) => {
   const c = req.case;
-  if (c.pay_split && c.balance_status === 'paid') {
+  if ((c.pay_split || c.advance_pct) && c.balance_status === 'paid') {
     run(`UPDATE cases SET balance_status = 'reported', unread_client = unread_client + 1 WHERE id = ?`, c.id);
     cases.addEvent(c.id, 'balance_unpaid');
     res.flash('ok', 'Confirmación del saldo retirada. El cliente lo verá en su historial.', 'Balance confirmation withdrawn. The client will see it in their history.');

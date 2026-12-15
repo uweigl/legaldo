@@ -1,4 +1,5 @@
-// Paying in two halves: half to start, half when the case is finished.
+// Paying in two halves: half to start, half when the case is finished. Recovery cases pay an advance instead
+// (advancePlan below).
 // Applies to fixed fees at or above the minimum in config/firm.js. Monthly plans and percentage fees
 // (charged on what is recovered) are not split, and small fees are paid in one go.
 const firm = require('../config/firm');
@@ -24,6 +25,7 @@ const half = (amount) => Math.ceil(amount / 2);
 //          'balance' the case is finished and the second half is due
 //          'done'    everything is paid
 function plan(c) {
+  if (c.advance_pct) return advancePlan(c);
   const total = c.quote_amount || 0, split = Boolean(c.pay_split);
   const first = split ? half(total) : total, balance = total - first;
   const firstPaid = c.payment_status === 'paid';
@@ -36,4 +38,27 @@ function plan(c) {
   };
 }
 
-module.exports = { splits, listed, half, plan, MIN };
+// A recovery case: the advance (quote_amount) is paid to start, credited toward the share of what is recovered.
+// Once the lawyer records the amount recovered, the balance is the share minus the advance, never below zero.
+//   phase: 'first'    the advance is due
+//          'between'  the advance is in; nothing is known yet about what will be recovered
+//          'balance'  the amount recovered is recorded and the share is more than the advance
+//          'done'     the share is paid, or the advance already covers it
+function advancePlan(c) {
+  const first = c.quote_amount || 0, pct = c.advance_pct;
+  const recovered = c.recovered_amount == null ? null : c.recovered_amount;
+  const owed = recovered == null ? null : Math.round(recovered * pct / 100);
+  const balance = owed == null ? 0 : Math.max(0, owed - first);
+  const balanceState = c.balance_status || 'none';
+  const phase = c.payment_status !== 'paid' ? 'first' : owed == null ? 'between' : balance === 0 || balanceState === 'paid' ? 'done' : 'balance';
+  return {
+    split: false, advance: true, pct, recovered, owed, total: first + balance, first, balance, currency: c.quote_currency, phase,
+    due: phase === 'first' ? first : phase === 'balance' ? balance : 0,
+    state: phase === 'first' ? c.payment_status : phase === 'balance' ? balanceState : 'paid',
+  };
+}
+
+// Does the client owe a balance now (a second half, or the rest of a recovery share)?
+const owes = (c) => plan(c).phase === 'balance';
+
+module.exports = { splits, listed, half, plan, owes, MIN };

@@ -107,14 +107,14 @@ function prepare(c, service, checklist) {
   const plan = require('./pay').plan(c);
   let told = null; try { told = answers._paid_amount ? JSON.parse(answers._paid_amount) : null; } catch (e) { told = null; }
   if (told && told.phase !== plan.phase) told = null;   // said for an earlier payment
-  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported', split: plan.split, first: plan.first, balance: plan.balance, due: plan.due, told };
+  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported', split: plan.split, advance: Boolean(plan.advance), pct: plan.pct || null, first: plan.first, balance: plan.balance, due: plan.due, told };
   // What Leo still has to bring, in the order he asks for it
   const missing = [];
   facts.filter((f) => !f.done).forEach((f) => missing.push({ kind: 'info', label: f.label }));
   if (!contact.done) missing.push({ kind: 'info', label: contact.label });
   items.filter((x) => !x.files.length && !x.skipped).forEach((x) => missing.push({ kind: 'doc', label: x.label, i: x.i }));
   if (payState === 'hire') missing.push({ kind: 'pay', label: b('Que el cliente contrate', 'Client to hire') });
-  if (payState === 'due') missing.push({ kind: 'pay', label: plan.split ? b('Pago inicial (50%)', 'Starting payment (50%)') : b('Pago', 'Payment') });
+  if (payState === 'due') missing.push({ kind: 'pay', label: plan.split ? b('Pago inicial (50%)', 'Starting payment (50%)') : plan.advance ? b('Anticipo', 'Advance') : b('Pago', 'Payment') });
   if (payState === 'reported') missing.push({ kind: 'check', label: b('Verificar el comprobante de pago (le toca a usted)', 'Verify the payment receipt (yours to do)') });
   if (payState === 'price') missing.push({ kind: 'check', label: b('Fijar el precio del caso (le toca a usted)', 'Set the price for the case (yours to do)') });
   const total = info.total + docs.total + 1, got = info.done + docs.settled + (pay.done ? 1 : pay.inHand ? 0.5 : 0);

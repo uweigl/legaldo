@@ -80,6 +80,10 @@ const T = {
     es: [(p) => `Recordatorio para las ${p.time}`, (p) => `Recordatorio de Leo: tiene algo anotado para las ${p.time}. Lo ve en su plan de hoy.`],
     en: [(p) => `Reminder for ${p.time}`, (p) => `Reminder from Leo: you noted something for ${p.time}. It is in today's plan.`],
   },
+  balance_due: {
+    es: [(p) => `Novedad de pago en su caso ${p.ref}`, (p) => `Hay una novedad en su caso ${p.ref}: ya puede ver en su portal el saldo de sus honorarios y cómo pagarlo.`],
+    en: [(p) => `Payment update on your case ${p.ref}`, (p) => `There is news on your case ${p.ref}: you can now see the balance of your fee in your portal and how to pay it.`],
+  },
   payment_confirmed: {
     es: [(p) => `Pago confirmado para el caso ${p.ref}`, (p) => `Confirmamos su pago del caso ${p.ref}. Gracias.`],
     en: [(p) => `Payment confirmed for case ${p.ref}`, (p) => `We confirmed your payment for case ${p.ref}. Thank you.`],

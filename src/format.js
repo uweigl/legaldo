@@ -34,6 +34,7 @@ const EVENT_LABELS = {
   paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
   unpaid: { es: 'Confirmación de pago retirada', en: 'Payment confirmation withdrawn' },
   balance_reported: { es: 'Pago del saldo reportado por el cliente', en: 'Balance payment reported by the client' },
+  recovered: { es: 'Monto recuperado anotado y saldo calculado', en: 'Amount recovered recorded and balance worked out' },
   balance_paid: { es: 'Saldo confirmado: honorarios pagados por completo', en: 'Balance confirmed: fee paid in full' },
   balance_unpaid: { es: 'Confirmación del saldo retirada', en: 'Balance confirmation withdrawn' },
   shared: { es: 'Documento nuevo de la firma', en: 'New document from the firm' },

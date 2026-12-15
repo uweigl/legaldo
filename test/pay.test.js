@@ -27,3 +27,24 @@ test('the payment plan follows the case: first half, nothing, balance, done', ()
   assert.equal(pay.plan(whole).phase, 'done');
   assert.equal(pay.plan({ ...whole, payment_status: 'none' }).due, 5000);
 });
+
+test('a recovery case: advance to start, then the share of what is recovered less the advance', () => {
+  const c = { quote_amount: 35000, quote_currency: 'DOP', advance_pct: 30, payment_status: 'none', balance_status: 'none', status: 'quoted' };
+  let p = pay.plan(c);
+  assert.deepEqual([p.phase, p.due, p.advance, p.split], ['first', 35000, true, false]);
+  c.payment_status = 'paid';
+  p = pay.plan(c);
+  assert.deepEqual([p.phase, p.due], ['between', 0]);                // nothing known yet about what is recovered
+  assert.equal(pay.owes(c), false);
+  c.recovered_amount = 300000;
+  p = pay.plan(c);
+  assert.deepEqual([p.phase, p.owed, p.balance, p.due], ['balance', 90000, 55000, 55000]);
+  assert.equal(pay.owes(c), true);
+  c.balance_status = 'paid';
+  assert.equal(pay.plan(c).phase, 'done');
+  c.balance_status = 'none'; c.recovered_amount = 100000;            // 30% is less than the advance
+  p = pay.plan(c);
+  assert.deepEqual([p.phase, p.balance], ['done', 0]);
+  c.recovered_amount = 0;                                            // nothing recovered: nothing more to pay
+  assert.equal(pay.plan(c).phase, 'done');
+});
