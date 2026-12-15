@@ -16,6 +16,23 @@ app.disable('x-powered-by');
 if (sec.PROD) app.set('trust proxy', 1);
 
 app.use(sec.securityHeaders);
+// Health check for the host (Fly.io polls it): no session, no database write, no redirect.
+app.get('/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
+// Private preview: with PREVIEW_PASSWORD set, the whole site asks for it (the browser's own sign-in box; any user name)
+// and nothing is indexed. For the firm's own testing before it opens to the public.
+if (process.env.PREVIEW_PASSWORD) {
+  const crypto = require('node:crypto');
+  const want = crypto.createHash('sha256').update(process.env.PREVIEW_PASSWORD).digest();
+  app.use((req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (req.path === '/robots.txt') return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    const m = /^Basic (.+)$/i.exec(req.get('authorization') || '');
+    const given = m ? Buffer.from(m[1], 'base64').toString('utf8').replace(/^[^:]*:/, '') : '';
+    if (crypto.timingSafeEqual(crypto.createHash('sha256').update(given).digest(), want)) return next();
+    res.set('WWW-Authenticate', 'Basic realm="LegalDO (vista previa privada)", charset="UTF-8"');
+    res.status(401).type('text/plain').send('Vista previa privada de LegalDO. / Private preview of LegalDO.');
+  });
+}
 app.use(require('./src/perf'));
 
 // How many things are genuinely waiting on this person right now. Shown as a badge; never inflated.

@@ -1,0 +1,67 @@
+# Deploys LegalDO to Fly.io (app legaldo-rd, region iad) on every push to main.
+# Needs one repository secret: FLY_API_TOKEN (an org token: `fly tokens create org personal`).
+# The first run creates the app and the volume. Optional secrets ADMIN_EMAIL and ADMIN_PASSWORD
+# create the lawyer's account on first start, and PREVIEW_PASSWORD keeps the whole site private;
+# all are passed to Fly as Fly secrets.
+name: Deploy to Fly.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      PREVIEW_PASSWORD: ${{ secrets.PREVIEW_PASSWORD }}
+      APP: legaldo-rd
+      REGION: iad
+    steps:
+      - name: Skip when Fly is not set up yet
+        if: env.FLY_API_TOKEN == ''
+        run: echo "::notice::FLY_API_TOKEN is not set in the repository secrets; nothing deployed."
+
+      - uses: actions/checkout@v4
+        if: env.FLY_API_TOKEN != ''
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: env.FLY_API_TOKEN != ''
+
+      - name: Create the app and its volume the first time
+        if: env.FLY_API_TOKEN != ''
+        run: |
+          if ! flyctl status --app "$APP" >/dev/null 2>&1; then
+            flyctl apps create "$APP" --org personal
+          fi
+          if ! flyctl volumes list --app "$APP" --json | grep -q '"legaldo_datos"'; then
+            flyctl volumes create legaldo_datos --region "$REGION" --size 1 --app "$APP" --yes
+          fi
+
+      - name: Lawyer account (first start only)
+        if: env.FLY_API_TOKEN != '' && env.ADMIN_EMAIL != '' && env.ADMIN_PASSWORD != ''
+        run: flyctl secrets set ADMIN_EMAIL="$ADMIN_EMAIL" ADMIN_PASSWORD="$ADMIN_PASSWORD" --app "$APP" --stage
+
+      - name: Private preview password
+        if: env.FLY_API_TOKEN != '' && env.PREVIEW_PASSWORD != ''
+        run: flyctl secrets set PREVIEW_PASSWORD="$PREVIEW_PASSWORD" --app "$APP" --stage
+
+      - name: Deploy
+        if: env.FLY_API_TOKEN != ''
+        run: flyctl deploy --remote-only --app "$APP" --ha=false
+
+      - name: Check it answers
+        if: env.FLY_API_TOKEN != ''
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "https://$APP.fly.dev/salud"; then echo; exit 0; fi
+            sleep 6
+          done
+          echo "::error::https://$APP.fly.dev/salud did not answer"; exit 1

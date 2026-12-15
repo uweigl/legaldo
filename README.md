@@ -329,3 +329,12 @@ Leo plans each lawyer's day from the state of the cases (`src/workday.js`, pure 
 
 - Client: the dashboard and the case page always name the same next thing (Leo's questions come before documents in both). Hiring no longer talks about paying: "Contratar" only, and the confirmation says Leo now asks for what is missing. Message suggestions depend on where the case stands (at most three; "Ya realicé el pago" is gone). Leo's dashboard line no longer repeats the card under it. "Sus logros" shows only on a finished case. The security line fits one line on most phones.
 - Lawyer: the plan is the first thing on the dashboard; the turn counters above it are gone and the case lists are folded under "Panorama de sus casos". A two-column grid could be pushed wider than a phone by a long line; columns now shrink.
+
+## Private preview on Fly.io (yata.do/LegalDO)
+
+For the firm's own testing, LegalDO runs as its own Fly app, `legaldo-rd` (region `iad`, one machine, a 1 GB volume `legaldo_datos` mounted at `/data` for the database and uploads), set up like Yatá's `yata-rd`. `yata.do/LegalDO` forwards there (a temporary 302 in Yatá's `server.py`, `YATA_LEGALDO_URL`).
+
+- **Private**: the Fly secret `PREVIEW_PASSWORD` puts the whole site behind the browser's sign-in box (any user name) and marks every page `noindex`; `robots.txt` disallows everything. `/salud` (Fly's health check) stays open. Remove the secret on the day the firm opens.
+- **Deploys**: `.github/workflows/fly.yml` deploys on every push to `main` once the repository has the secret `FLY_API_TOKEN` (`fly tokens create org personal`). The first run creates the app and the volume. Optional repository secrets `ADMIN_EMAIL`, `ADMIN_PASSWORD` (the lawyer's first account) and `PREVIEW_PASSWORD` are copied into Fly secrets.
+- By hand instead: `fly deploy --remote-only` from this folder.
+- The Render preview (`render.yaml`) is still public and still deploys from `main`; set `PREVIEW_PASSWORD` there too, or suspend that service.
