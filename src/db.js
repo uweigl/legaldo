@@ -150,6 +150,14 @@ CREATE INDEX IF NOT EXISTS authorized_contacts_user ON authorized_contacts(user_
 `);
 
 // Additive migrations for databases created by earlier versions.
+// What the client answers to Leo's questions about a case (one answer per fact).
+db.exec(`CREATE TABLE IF NOT EXISTS case_facts (
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  key TEXT NOT NULL,
+  value TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (case_id, key)
+)`);
 function addColumn(table, column, type) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all();
   if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);

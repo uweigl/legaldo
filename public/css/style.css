@@ -3026,3 +3026,36 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .lia.is-mini:not([open]) summary span { display: none; }
   .lia.is-mini:not([open]) summary { padding: 0.3rem; }
 }
+
+/* ---- Leo's case file: what he has gathered for the lawyer ---- */
+.leo-file { margin: 1.4rem 0; scroll-margin-top: 6rem; }
+.leo-file-head { display: flex; gap: 1rem; align-items: center; }
+.leo-file-head > div { flex: 1; min-width: 0; }
+.leo-file-head img { flex: none; }
+.leo-file-head h2 { font-size: 1.35rem; margin: 0.1rem 0 0.6rem; }
+.leo-file-bar { width: 100%; height: 0.7rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--sand); }
+.leo-file-bar::-webkit-progress-bar { background: var(--sand); }
+.leo-file-bar::-webkit-progress-value { background: var(--ok); border-radius: 99px; }
+.leo-file-bar::-moz-progress-bar { background: var(--ok); border-radius: 99px; }
+.leo-file-steps { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.leo-file-steps > li { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; background: #fff; min-width: 0; }
+.leo-file-steps > li.is-done { border-color: var(--ok); background: #f3faf5; }
+.leo-file h3 { font-size: 1.05rem; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+.leo-file h3 small { margin-left: auto; font-family: var(--sans, inherit); font-weight: 700; color: var(--muted); font-size: 0.9rem; }
+.leo-file-steps > li.is-done h3 small { color: var(--ok); }
+.leo-file-got { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.3rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.leo-file-got li.is-missing, .leo-file .is-missing { color: var(--muted); }
+.leo-ask { margin: 0 0 0.8rem; }
+.leo-ask label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.leo-ask-row { display: flex; gap: 0.5rem; }
+.leo-ask-row input { flex: 1; min-width: 0; }
+.leo-file-sum { margin: 0.9rem 0 0; }
+.leo-file-cols { display: grid; gap: 0.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1rem; }
+.leo-file-cols h3 { margin-top: 0.6rem; }
+.leo-file-facts { margin: 0; display: grid; gap: 0.45rem; }
+.leo-file-facts div { display: grid; grid-template-columns: minmax(7rem, 38%) 1fr; gap: 0.6rem; border-bottom: 1px dashed var(--line); padding-bottom: 0.35rem; }
+.leo-file-facts dt { color: var(--muted); font-size: 0.9rem; }
+.leo-file-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.leo-file-facts .is-missing dd { font-weight: 400; font-style: italic; }
+.leo-file-left { margin: 1rem 0 0.2rem; padding: 0.6rem 0.8rem; background: var(--gold-soft); border-radius: 0.6rem; }
+@media (max-width: 640px) { .leo-file-head img { width: 56px; height: 56px; } .leo-file-head h2 { font-size: 1.15rem; } }

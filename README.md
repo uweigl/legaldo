@@ -236,3 +236,12 @@ Within that limit, `public/js/leo-mind.js` gives him:
 - **The calculator**: for a work matter with salary, time and end date he links the firm's severance calculator with the numbers filled in.
 - **Written answers**: general questions ("¿cómo pago?", "¿qué es un pagaré?") are matched in the browser by `rank()` against `/leo.json` (the FAQ and glossary the lawyer reviews). If nothing matches clearly, he says so instead of guessing.
 
+
+## Leo's job: the prepared case file
+
+Leo's work on a case is to gather everything the lawyer needs and hand over a prepared file: the **information**, the **documents** and the **payment**. `src/leo-file.js` works out, for one case, what is in and what is missing.
+
+- **Client** (`/portal/casos/:id`, section "Leo prepara su expediente"): one list with three parts and a progress bar. Leo asks the questions still unanswered for that kind of matter (the same questions he asks in conversation, read from `public/js/leo.js`), shows which documents are in, and where the payment stands. Answers are saved with `POST /portal/casos/:id/datos` in the table `case_facts`.
+- **Lawyer** (`/admin/casos/:id`, section "Expediente preparado por Leo"): a one-line summary, each fact with its value (taken from the client's own words or from their answer to Leo), documents received and missing, the payment state, a link to the severance estimate when the figures allow it, and a single "Falta:" line. The file is marked ready only when everything is in and the payment is verified.
+
+Leo collects and orders; he does not assess the case. Facts come from rules, not a language model, and nothing leaves the server.

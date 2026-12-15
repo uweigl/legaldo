@@ -81,7 +81,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
   const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', c.user_id);
-  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, next: nextAction(c, checklist) });
+  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, next: nextAction(c, checklist), leoFile: require('../leo-file').prepare(c, service, checklist) });
 });
 
 r.get('/casos/:id/contratacion', anyCase, (req, res) => {

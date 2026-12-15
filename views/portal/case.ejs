@@ -51,6 +51,7 @@
         <button class="btn" type="submit">${tr('Subir archivo', 'Upload file')}</button></form>`;
      const fileIcon = (n) => /\.pdf$/i.test(n) ? ['PDF', 'pdf'] : /\.(jpe?g|png|webp|heic)$/i.test(n) ? [tr('FOTO', 'PHOTO'), 'img'] : /\.xlsx?$/i.test(n) ? ['XLS', 'xls'] : ['DOC', 'doc']; %>
 
+  <%- include('../partials/leo-file-client') %>
   <% if (next) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step') %>">
     <span class="bird-3d" data-bird-3d><img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120"></span>

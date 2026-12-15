@@ -1,0 +1,34 @@
+<%# The file Leo prepared for the lawyer: what the client said, what is in, what is missing. %>
+<% const f = leoFile; const payName = { price: tr('Sin precio fijado', 'No price set'), hire: tr('Precio enviado, sin contratar', 'Price sent, not hired'), due: tr('Contratado, falta el pago', 'Hired, payment pending'), reported: tr('Comprobante recibido, por verificar', 'Receipt received, to verify'), paid: tr('Pago confirmado', 'Payment confirmed') }[f.pay.state]; %>
+<section class="panel leo-file leo-file-admin" id="expediente" aria-labelledby="expediente-t">
+  <div class="leo-file-head">
+    <img src="/img/mascota-docs.svg" alt="" width="72" height="72">
+    <div>
+      <p class="eyebrow"><%= tr('Expediente preparado por Leo', 'File prepared by Leo') %></p>
+      <h2 id="expediente-t"><%= f.ready ? tr('Listo para usted: información, documentos y pago completos.', 'Ready for you: information, documents and payment complete.') : f.gathered ? tr('El cliente ya entregó todo. Falta un paso suyo.', 'The client has delivered everything. One step of yours is pending.') : tr(`Aún reuniendo: ${f.clientLeft === 1 ? 'falta 1 cosa' : 'faltan ' + f.clientLeft + ' cosas'} del cliente.`, `Still gathering: ${f.clientLeft} thing${f.clientLeft === 1 ? '' : 's'} pending from the client.`) %></h2>
+      <progress class="leo-file-bar" value="<%= f.pct %>" max="100" aria-label="<%= f.pct %>%"><%= f.pct %>%</progress>
+    </div>
+  </div>
+  <% if (L(f.summary)) { %><p class="leo-file-sum"><strong><%= tr('En una línea:', 'In one line:') %></strong> <%= L(f.summary) %><% if (f.deadline) { %> <span class="badge badge-waiting_client">⏰ <%= tr('menciona un plazo o audiencia', 'mentions a deadline or hearing') %></span><% } %></p><% } %>
+  <div class="leo-file-cols">
+    <div>
+      <h3>📝 <%= tr('Información', 'Information') %> <small><%= f.info.done %>/<%= f.info.total %></small></h3>
+      <dl class="leo-file-facts">
+        <% f.info.facts.forEach((x) => { %><div class="<%= x.done ? '' : 'is-missing' %>"><dt><%= L(x.label) %></dt><dd><%= x.done ? (x.value ? L(x.value) : tr('Lo cuenta en su descripción', 'Told in the description')) : tr('Sin responder', 'Not answered') %><% if (x.from === 'answer') { %> <small>(<%= tr('respondió a Leo', 'answered Leo') %>)</small><% } %></dd></div><% }) %>
+        <div class="<%= f.info.contact.done ? '' : 'is-missing' %>"><dt><%= L(f.info.contact.label) %></dt><dd><%= f.info.contact.done ? L(f.info.contact.value) : tr('No lo ha dado', 'Not given') %></dd></div>
+      </dl>
+      <% if (f.calculator) { %><p><a href="<%= f.calculator %>" target="_blank" rel="noopener">🧮 <%= tr('Estimado de prestaciones con estos datos', 'Severance estimate with these figures') %> →</a></p><% } %>
+    </div>
+    <div>
+      <h3>📁 <%= tr('Documentos', 'Documents') %> <small><%= f.docs.done %>/<%= f.docs.total %></small></h3>
+      <% if (!f.docs.total) { %><p class="hint"><%= tr('El servicio no pide documentos de entrada.', 'The service asks for no documents up front.') %></p><% } %>
+      <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : '○' %> <%= L(x.label) %><% if (x.files.length > 1) { %> <small>(<%= x.files.length %>)</small><% } %></li><% }) %></ul>
+      <h3>💳 <%= tr('Pago', 'Payment') %></h3>
+      <p class="<%= f.pay.done ? '' : 'is-missing' %>"><%= f.pay.done ? '✓' : '○' %> <%= payName %></p>
+    </div>
+  </div>
+  <% if (f.missing.length) { %>
+    <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
+    <% if (f.clientLeft) { %><p class="hint"><%= tr('Leo se lo sigue pidiendo al cliente en su portal. Usted no tiene que perseguirlo.', 'Leo keeps asking the client for it in their portal. You do not have to chase it.') %></p><% } %>
+  <% } %>
+</section>

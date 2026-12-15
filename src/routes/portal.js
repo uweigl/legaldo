@@ -62,7 +62,14 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const c = req.case;
   const service = services.byId[c.service_id];
   const checklist = checklistFor(c);
-  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist) });
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile: require('../leo-file').prepare(c, service, checklist) });
+});
+
+// An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
+r.post('/casos/:id/datos', ownCase, (req, res) => {
+  if (require('../leo-file').saveAnswer(req.case, String(req.body.key || ''), req.body.value)) res.flash('success', 'Anotado. Ya está en su expediente.', 'Noted. It is in your file now.');
+  else res.flash('error', 'Escriba su respuesta.', 'Write your answer.');
+  res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
 r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);

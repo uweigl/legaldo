@@ -40,6 +40,9 @@
     <a href="#honorarios">💰 <%= tr('Honorarios', 'Fees') %></a><a href="#estado">🚦 <%= tr('Estado', 'Status') %></a><a href="#mensajes">💬 <%= tr('Mensajes', 'Messages') %></a><a href="#documentos">📁 <%= tr('Documentos', 'Documents') %></a><a href="#cliente">👤 <%= tr('Cliente', 'Client') %></a><a href="#notas">🔒 <%= tr('Notas', 'Notes') %></a>
   </nav>
 
+  <%- include('../partials/leo-file-admin') %>
+
+
   <% if (next) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>">
     <span class="next-icon" aria-hidden="true"><%= next.icon %></span>
