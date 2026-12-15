@@ -93,11 +93,11 @@ function loadCase(id) {
 function addMessage(c, author, body) {
   const text = String(body || '').trim().slice(0, 5000);
   if (!text) return false;
-  run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
+  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
   const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
   run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
   notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
-  return true;
+  return id || true;
 }
 
 function addDocument(c, uploader, file, label = null, signRequested = false) {
@@ -126,6 +126,8 @@ function markRead(c, user) {
   if (c[col]) run(`UPDATE cases SET ${col} = 0 WHERE id = ?`, c.id);
 }
 
+function leoText(m, lang) { try { const r = m.leo_reply ? JSON.parse(m.leo_reply) : null; return r ? r[lang === 'en' ? 'en' : 'es'] : null; } catch (e) { return null; } }
+
 // The open case page asks for this every few seconds: messages newer than the last one it shows, plus a
 // short fingerprint of the case so the page can tell when something else changed.
 function threadJson(req, res) {
@@ -136,10 +138,11 @@ function threadJson(req, res) {
     who: m.author_role === 'admin' ? firm.name : m.author_name,
     when: res.locals.fmtDateTime(m.created_at),
     body: m.body,
+    leo: leoText(m, req.lang),
   }));
   if (messages.some((m) => !m.mine)) markRead(c, req.user);
   const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ?', c.id);
   res.set('Cache-Control', 'no-store').json({ messages, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { leoText, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };

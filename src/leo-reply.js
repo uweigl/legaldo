@@ -1,0 +1,91 @@
+// Leo answers a client's message at once, while the lawyer reads it. He only says what is already true and
+// written: the state of this case (from his own file), the service's published time and fee, the firm's own
+// reviewed answers (config/faq.js). He never answers a legal question: those he leaves, clearly, to the lawyer.
+// The message always reaches the lawyer as before; Leo's reply is kept under it so she sees what he said.
+const Mind = require('../public/js/leo-mind');
+const pay = require('./pay');
+
+const b = (es, en) => ({ es, en });
+const has = (re, t) => re.test(t);
+
+// What the message asks, by its words. Order matters: the most specific first.
+const INTENTS = [
+  ['thanks', /^\s*(muchas )?(gracias|thank\w*|ok|okay|perfecto|listo|dale|excelente|great|perfect)\b[\s!.]*$/],
+  ['pay', /\b(como (pago|pagar|le pago|hago el pago|transfiero)|pagar en (dolares|pesos)|en dolares|in dollars|pay in (dollars|pesos)|numero de cuenta|datos (de la cuenta|bancarios)|a que cuenta|cuanto (debo|tengo que pagar|es el pago|pago)|ya (pague|transferi|deposite)|how (do|can) i pay|bank details|account number|how much do i owe|i (paid|transferred))\b/],
+  ['docs', /\b(que (me )?falta|que (documentos|papeles) (necesit|falt|hacen falta)|falta algo|que mas (necesit|le mando|le envio)|what (is|else is) missing|what (documents|papers) do you need|do you need anything)\b/],
+  ['when', /\b(cuando (termina|terminan|estara|esta listo|me (dan|entregan)|sale)|cuanto (tarda|demora|tiempo (tarda|toma|lleva|dura))|para cuando|how long|when will (it|you|my)|when is it (done|ready))\b/],
+  ['status', /\b(como va|como vamos|en que va|que (paso|ha pasado) con|alguna novedad|novedades|hay noticias|avance|estatus|estado de mi (caso|tramite)|any (news|update)|status|how is (it|my case) going)\b/],
+  ['call', /\b(llam(ar\w*|eme|enme|ada)|hablar con (la|el|un|una) (abogad\w*|licenciad\w*)|reunion|videollamada|consulta|cita|call me|talk to (the|a) lawyer|meeting|appointment)\b/],
+];
+const LEGAL = /\b(puedo (demandar|reclamar|denunciar|exigir|negarme|quedarme|vender|divorciarme|despedir|desalojar|cobrar|irme|salir del pais|trabajar)|me pueden (despedir|desalojar|demandar|quitar|cobrar|deportar|embargar)|tengo derecho|me corresponde|es legal|es ilegal|debo (firmar|aceptar|pagar)|que pasa si|me conviene|gano|ganar|perder|can i|am i entitled|is it legal|should i|will i win|what happens if)\b/;
+
+function intentOf(text) {
+  // The plain words and the words with spelling repaired: repair can turn "demandar" into "demanda".
+  const ts = [Mind.plain(text), Mind.norm(text)];
+  const hit = INTENTS.find(([, re]) => ts.some((t) => has(re, t)));
+  return { intent: hit ? hit[0] : null, legal: ts.some((t) => LEGAL.test(t)) };
+}
+
+// The firm's reviewed answers, as Leo matches them in the browser.
+let faqDocs = null;
+function faq(lang) {
+  if (!faqDocs) {
+    faqDocs = { es: [], en: [] };
+    require('../config/faq').groups.forEach((g) => g.items.forEach((it) => ['es', 'en'].forEach((l) => faqDocs[l].push({ q: it.q[l], a: it.a[l], u: '/preguntas#' + g.id }))));
+  }
+  return faqDocs[lang];
+}
+
+const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+// c: the case as loadCase gives it; f: Leo's file (leo-file prepare); service: the service.
+// Returns { es, en } or null when Leo has nothing better than the lawyer's own answer.
+function replyTo(c, f, service, text) {
+  const { intent, legal } = intentOf(text);
+  const base = `/portal/casos/${c.id}`;
+  const lawyer = b('Su abogada ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.');
+  const join = (x) => b(`${x.es} ${lawyer.es}`, `${x.en} ${lawyer.en}`);
+  if (intent === 'thanks') return null;
+  if (intent === 'pay') {
+    const p = pay.plan(c);
+    if (!c.quote_amount) return join(b('Todavía no hay precio que pagar: su abogada lo está fijando.', 'There is nothing to pay yet: your lawyer is setting the price.'));
+    const pub = service && service.price && !service.price.n && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? b(` (o ${money(service.price.usd, 'USD')} si prefiere pagar en dólares: lo elige al contratar)`, ` (or ${money(service.price.usd, 'USD')} if you prefer to pay in dollars: you choose when hiring)`) : b('', '');
+    if (!c.quote_accepted_at) return join(b(`Su precio es ${money(c.quote_amount, c.quote_currency)}${pub.es}. Primero se contrata con un toque en «Honorarios» (${base}#honorarios); después le enseño cómo pagar.`, `Your price is ${money(c.quote_amount, c.quote_currency)}${pub.en}. First you hire with one tap under “Fee” (${base}#honorarios); then I show you how to pay.`));
+    if (p.state === 'reported' || c.payment_status === 'reported') return join(b('Ya recibí su comprobante; su abogada lo está verificando. No tiene que hacer nada más.', 'I already have your receipt; your lawyer is verifying it. There is nothing else to do.'));
+    if (p.due) return join(b(`Lo que corresponde ahora es ${money(p.due, c.quote_currency)}${p.split ? ' (la mitad de los honorarios)' : ''}. Los datos de la cuenta y dónde subir el comprobante están en «Honorarios»: ${base}#honorarios`, `What is due now is ${money(p.due, c.quote_currency)}${p.split ? ' (half of the fee)' : ''}. The account details and where to upload the receipt are under “Fee”: ${base}#honorarios`));
+    return join(b('Su pago está al día. No hay nada pendiente.', 'Your payment is up to date. Nothing is pending.'));
+  }
+  if (intent === 'docs' || (intent === 'status' && f.clientLeft)) {
+    const left = f.missing.filter((m) => m.kind !== 'check');
+    if (!left.length) return join(b('De su parte no falta nada: ya tengo todo lo que pedí.', 'Nothing is missing on your side: I have everything I asked for.'));
+    const list = (l) => left.slice(0, 4).map((m) => m.label[l]).join('; ');
+    return join(b(`Me falta${left.length === 1 ? '' : 'n'}: ${list('es')}${left.length > 4 ? '…' : ''}. Se lo pido uno a uno en «Leo prepara su expediente»: ${base}#expediente`, `Still missing: ${list('en')}${left.length > 4 ? '…' : ''}. I ask for them one by one under “Leo is preparing your file”: ${base}#expediente`));
+  }
+  if (intent === 'when') {
+    const t = service && service.time;
+    const started = c.status === 'in_progress' || f.ready;
+    if (!t || /^(segun|según|depends)/i.test(t.es)) return join(b('Este servicio no tiene un tiempo fijo publicado: depende de cada caso y su abogada se lo dice al revisarlo.', 'This service has no fixed published time: it depends on each case and your lawyer tells you when she reviews it.'));
+    return join(b(`El tiempo publicado para este servicio es: ${t ? t.es : 'según el caso'}.${started ? '' : ' Se cuenta desde que el expediente está completo y el pago verificado.'}`, `The published time for this service is: ${t ? t.en : 'depends on the case'}.${started ? '' : ' It counts from when the file is complete and the payment verified.'}`));
+  }
+  if (intent === 'status') {
+    const st = f.step;
+    const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogada está fijando el precio', 'your lawyer is setting the price') : f.pay.state === 'reported' ? b('su abogada está verificando el pago', 'your lawyer is verifying the payment') : b('su abogada está trabajando en su caso', 'your lawyer is working on your case')) : b('falta un paso suyo', 'one step is yours');
+    return join(b(`Ahora mismo ${now.es}.`, `Right now ${now.en}.`));
+  }
+  const answered = !legal && writtenAnswer(text);
+  if (answered) return join(answered);
+  if (intent === 'call') return join(b('Si quiere hablar en vivo, puede agendar una consulta pagada aquí: /portal/consulta', 'If you want to talk live, you can book a paid consultation here: /portal/consulta'));
+  if (legal) return b('Esa es una pregunta para su abogada: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. She already has your message and replies here.');
+  return null;
+}
+
+// A general question the firm has already answered in writing (only a sure match).
+function writtenAnswer(text) {
+  const found = [faq('es'), faq('en')].map((d) => Mind.rank(text, d)).find((r) => r && r.sure);
+  if (!found) return null;
+  const i = Math.max(faq('es').indexOf(found.doc), faq('en').indexOf(found.doc));
+  const es = faq('es')[i], en = faq('en')[i];
+  return b(`Esto ya lo tenemos respondido: «${es.a}» (${es.u})`, `We have already answered this: “${en.a}” (${en.u})`);
+}
+
+module.exports = { replyTo, intentOf };

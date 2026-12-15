@@ -563,3 +563,21 @@ test('the lawyer gets Leo’s printable brief; clients cannot open it', async ()
   await cl.post('/registro', account('brief@test.local'));
   assert.notEqual((await cl.get(`/admin/casos/${id}/informe-leo`)).status, 200);
 });
+
+test('Leo answers a client message at once from the case itself, and leaves legal questions to the lawyer', async () => {
+  const c = browser();
+  let res = await c.post('/empezar', intake('leomsg@test.local'));
+  const caseUrl = res.headers.get('location').split('#')[0];
+  const caseId = Number(caseUrl.split('/').pop());
+  const last = () => get('SELECT body, leo_reply FROM messages WHERE case_id = ? ORDER BY id DESC LIMIT 1', caseId);
+  await c.post(`${caseUrl}/mensajes`, { body: '¿Cómo le pago?' });
+  assert.match(JSON.parse(last().leo_reply).es, /RD\$35,000/);                  // the published price, and how to hire first
+  await c.post(`${caseUrl}/mensajes`, { body: '¿Puedo demandar a mi socio?' });
+  assert.match(JSON.parse(last().leo_reply).es, /pregunta para su abogada/);
+  await c.post(`${caseUrl}/mensajes`, { body: 'Gracias!' });
+  assert.equal(last().leo_reply, null);
+  const html = await (await c.get(caseUrl)).text();
+  assert.match(html, /🦉 Leo:/);
+  const j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
+  assert.ok(j.messages.some((m) => m.leo && /RD\$35,000/.test(m.leo)));
+});

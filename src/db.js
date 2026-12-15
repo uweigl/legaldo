@@ -222,6 +222,8 @@ addColumn('documents', 'signed_at', 'TEXT');
 addColumn('documents', 'signed_name', 'TEXT');
 addColumn('documents', 'signed_ip', 'TEXT');
 // Consultations are paid to book. Rows from before this rule count as paid.
+// Leo's instant reply to a client's message, kept under it: { es, en } as JSON.
+addColumn('messages', 'leo_reply', 'TEXT');
 addColumn('consultations', 'pay_status', "TEXT NOT NULL DEFAULT 'paid'");
 addColumn('consultations', 'receipt_stored', 'TEXT');
 addColumn('consultations', 'receipt_name', 'TEXT');

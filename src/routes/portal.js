@@ -96,7 +96,14 @@ r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
 r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);
 
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
-  if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  const id = cases.addMessage(req.case, req.user, req.body.body);
+  if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  else {
+    // Leo answers at once what he can answer from the case and the firm's own written answers.
+    const c = req.case, service = services.byId[c.service_id];
+    const reply = require('../leo-reply').replyTo(c, require('../leo-file').prepare(c, service, checklistFor(c)), service, req.body.body);
+    if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
+  }
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 

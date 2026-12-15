@@ -8,6 +8,7 @@
       <li data-id="<%= m.id %>" class="msg <%= m.author_id === user.id ? 'msg-mine' : '' %>">
         <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : m.author_name %></strong> · <%= fmtDateTime(m.created_at) %></p>
         <p class="msg-body"><%= m.body %></p>
+        <% { let r = null; try { r = m.leo_reply ? JSON.parse(m.leo_reply) : null; } catch (e) { r = null; } if (r) { %><p class="msg-leo"><strong>🦉 Leo:</strong> <%= L(r) %></p><% } } %>
       </li>
     <% }) %>
   </ol>

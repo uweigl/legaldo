@@ -954,7 +954,9 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     const empty = list.parentNode.querySelector('.empty'); if (empty) empty.remove();
     const li = el('li', 'msg msg-new' + (m.mine ? ' msg-mine' : '')); li.dataset.id = m.id;
     const meta = el('p', 'msg-meta'); meta.append(el('strong', '', m.who), document.createTextNode(' · ' + m.when));
-    li.append(meta, el('p', 'msg-body', m.body)); list.appendChild(li);
+    li.append(meta, el('p', 'msg-body', m.body));
+    if (m.leo) { const lp = el('p', 'msg-leo'); lp.append(el('strong', '', '🦉 Leo: '), document.createTextNode(m.leo)); li.append(lp); }
+    list.appendChild(li);
     if (!m.mine) {
       if (typeof snd === 'function') snd('ok');
       if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
