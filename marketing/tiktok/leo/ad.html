@@ -1,0 +1,134 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>LegalDO · Leo · TikTok 24 s</title>
+<!-- Source of the ad. render.js puts the living Leo where each LEO mark is and films it frame by frame.
+     Each scene: --t start, --d length (seconds). Leo's feelings over time are in the script at the bottom. -->
+<link rel="stylesheet" href="../../../public/css/style.css">
+<style>
+@font-face{font-family:WS;src:url(../../../public/fonts/work-sans-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:FR;src:url(../../../public/fonts/fraunces-latin-full-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#0b1730;font-family:WS,sans-serif;color:#fff;font-size:16px}
+body::before,body::after{content:none}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:13vh 8vw 25vh;opacity:0;animation:show var(--d) linear var(--t) both}
+@keyframes show{0%{opacity:0}4%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1) var(--a) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(5vh) scale(.88)}}
+.fade{animation:fadein .9s ease-out var(--a) backwards}
+@keyframes fadein{from{opacity:0}}
+.s h1{font-family:FR,serif;font-weight:700;font-size:9vw;line-height:1.1;letter-spacing:-.01em;color:inherit;margin:0}
+.s h2{font-family:FR,serif;font-weight:700;font-size:7.4vw;line-height:1.12;color:inherit;margin:0}
+.s p{font-size:5vw;line-height:1.32;font-weight:500;color:inherit;margin:0}
+em{font-style:normal;color:#ffd166}
+.flag{position:absolute;top:0;left:0;right:0;height:1.2vh;background:linear-gradient(90deg,#002d62 0 44%,#fff 44% 56%,#ce1126 56%);z-index:5}
+.leo-live{display:block;width:66vw;height:66vw;overflow:visible;filter:drop-shadow(0 2.4vh 2.6vh rgba(0,0,0,.4))}
+.bub{position:relative;border-radius:6vw;padding:2.4vh 5vw;font-size:4.8vw;line-height:1.28;font-weight:600;max-width:84vw;box-shadow:0 1.2vh 3vh rgba(0,0,0,.25)}
+.bub.me{align-self:flex-end;background:#0e7c86;color:#fff;border-bottom-right-radius:1.2vw}
+.bub.leo{align-self:flex-start;background:#fff;color:#16223a;border:.5vw solid #002d62;border-bottom-left-radius:1.2vw}
+.bub.leo b{color:#a50f22}
+/* 1 night */
+.s1{background:radial-gradient(circle at 78% 16%,#22386e 0,#0b1730 46%);justify-content:center}
+.moon{position:absolute;top:9vh;right:11vw;width:17vw;height:17vw;border-radius:50%;background:#fff4c9;box-shadow:0 0 9vw 2vw rgba(255,244,201,.35),inset -3.4vw -1.4vw 0 #e9d99a}
+.star{position:absolute;width:1.1vw;height:1.1vw;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out var(--a) infinite}
+@keyframes tw{50%{opacity:.2}}
+.clockline{font-size:14vw;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ffd166;margin-bottom:3vh}
+.clockline i{font-style:normal;animation:tw 1s steps(1) 0s infinite}
+/* 2 arrival */
+.s2{background:radial-gradient(circle at 50% 42%,#1e4f9e,#0b1730 72%)}
+.s2 .leo-live{margin-bottom:2vh}
+/* 3 listening */
+.s3{background:#f4efe6;color:#16223a;justify-content:flex-start;padding-top:9vh;gap:2.2vh}
+.s3 .leo-live{width:50vw;height:50vw;align-self:flex-start;margin-top:1vh}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;max-width:0;animation:type 1.5s steps(30) var(--a) forwards}
+@keyframes type{to{max-width:80vw}}
+/* 4 trust */
+.s4{background:#002d62;justify-content:flex-start;padding-top:8vh}
+.s4 .leo-live{width:40vw;height:40vw}
+.tcard{width:100%;display:flex;align-items:center;gap:4vw;text-align:left;background:#fff;color:#002d62;border-radius:5vw;padding:2.5vh 5vw;margin-top:2.1vh;box-shadow:0 1.3vh 0 #001a3d,0 2.6vh 4vh rgba(0,0,0,.3)}
+.tcard span{font-size:10vw;flex:none}.tcard b{font-size:5.3vw;line-height:1.15;font-weight:800}.tcard small{display:block;font-size:3.8vw;font-weight:500;color:#44506a;margin-top:.5vh}
+.slide{animation:slide .55s cubic-bezier(.2,1.2,.4,1) var(--a) backwards}
+@keyframes slide{from{opacity:0;transform:translateX(-30vw)}}
+/* 5 always there */
+.s5{background:linear-gradient(#123a7c,#0e7c86)}
+.live{display:inline-flex;align-items:center;gap:2.5vw;background:#fff;color:#0b5a34;font-weight:800;font-size:5vw;border-radius:99vw;padding:1.5vh 6vw;margin-top:3vh}
+.live i{width:3.4vw;height:3.4vw;border-radius:50%;background:#11aa5e;animation:blinkdot 1s ease-in-out 0s infinite}
+@keyframes blinkdot{50%{box-shadow:0 0 0 2.4vw rgba(17,170,94,.25)}}
+/* 6 call */
+.s6{background:#f4efe6;color:#002d62;padding-bottom:33vh}
+.s6 .leo-live{width:48vw;height:48vw}
+.brand{display:flex;align-items:center;gap:2.4vw;font-weight:800;font-size:9vw;margin:1vh 0 1.5vh}.brand img{width:11vw;height:11vw}.brand span{color:#ce1126}
+.cta{display:inline-block;background:#ce1126;color:#fff;font-weight:800;font-size:6vw;border-radius:4vw;padding:2.3vh 8vw;margin-top:3vh;box-shadow:0 1.3vh 0 #96091c,0 3vh 4vh rgba(150,9,28,.3);animation:pop .55s cubic-bezier(.2,1.5,.4,1) var(--a) backwards,pulse 1.4s ease-in-out calc(var(--a) + .6s) infinite}
+@keyframes pulse{50%{transform:scale(1.045)}}
+.fine{position:absolute;left:8vw;right:8vw;bottom:18.5vh;font-size:3vw !important;font-weight:500;opacity:.72}
+</style>
+<div class="flag"></div>
+
+<section class="s s1" style="--t:0s;--d:3.7s">
+  <div class="moon"></div>
+  <i class="star" style="top:14vh;left:16vw;--a:0s"></i><i class="star" style="top:22vh;left:38vw;--a:.7s"></i><i class="star" style="top:8vh;left:55vw;--a:1.3s"></i><i class="star" style="top:30vh;left:80vw;--a:.4s"></i><i class="star" style="top:33vh;left:9vw;--a:1.7s"></i>
+  <div class="clockline fade" style="--a:.1s">11<i>:</i>47 p. m.</div>
+  <h1 class="pop" style="--a:.5s">Ese problema legal<br><em>no le deja dormir.</em></h1>
+</section>
+
+<section class="s s2" style="--t:3.6s;--d:3.6s">
+  <!--LEO:a-->
+  <h1 class="pop" style="--a:4.9s">Hola. Soy <em>Leo.</em></h1>
+  <p class="pop" style="--a:5.6s;margin-top:1.6vh">El búho de LegalDO. Aquí estoy, a cualquier hora.</p>
+</section>
+
+<section class="s s3" style="--t:7.1s;--d:5s">
+  <h2 class="pop" style="--a:7.3s;align-self:center">Cuéntemelo con sus palabras.</h2>
+  <div class="bub me pop" style="--a:8s"><span class="typing" style="--a:8.2s">Me despidieron y no sé qué hacer…</span></div>
+  <!--LEO:b-->
+  <div class="bub leo pop" style="--a:10.1s"><b>Leo:</b> Respire. No está solo en esto.</div>
+</section>
+
+<section class="s s4" style="--t:12s;--d:5.2s">
+  <!--LEO:c-->
+  <h2 class="pop" style="--a:12.2s;margin-top:1vh">Yo le acompaño. <em>Una abogada resuelve.</em></h2>
+  <div class="tcard slide" style="--a:13s"><span>🧾</span><b>El precio, publicado antes de empezar<small>Fijo o en porcentaje. Sin sorpresas.</small></b></div>
+  <div class="tcard slide" style="--a:14s"><span>⚖️</span><b>Una abogada colegiada lee su caso<small>Lic. Alanna Estrella Sanchez</small></b></div>
+  <div class="tcard slide" style="--a:15s"><span>📱</span><b>Sigue cada paso desde su celular<small>Firmas y documentos en línea.</small></b></div>
+</section>
+
+<section class="s s5" style="--t:17.1s;--d:3.4s">
+  <!--LEO:d-->
+  <h1 class="pop" style="--a:17.4s">De día o de madrugada,<br><em>aquí estoy.</em></h1>
+  <div class="live pop" style="--a:18.5s"><i></i>Oficina digital abierta 24/7</div>
+</section>
+
+<section class="s s6" style="--t:20.4s;--d:60s">
+  <!--LEO:e-->
+  <div class="brand pop" style="--a:20.9s"><img src="../../../public/img/logo-mark.svg" alt=""><div>Legal<span>DO</span></div></div>
+  <h1 class="pop" style="--a:21.2s">Cuéntele su caso<br>a Leo <span style="color:#ce1126">hoy.</span></h1>
+  <div class="cta" style="--a:22s">Enlace en el perfil</div>
+  <p class="fine">LegalDO · Lic. Alanna Estrella Sanchez · Santo Domingo, R. D. Leo es un guía, no un abogado. Los honorarios dependen del servicio.</p>
+</section>
+
+<script>
+// What Leo does over time: [who, from, to, classes]. Read by seek(t); the same times drive the soundtrack.
+var ACTS = [
+  ['a', 3.75, 5.0, 'is-arrive'], ['a', 5.05, 6.7, 'is-wave'], ['a', 5.0, 7.3, 'mood-content mood-bright'], ['a', 5.1, 6.3, 'is-talking'],
+  ['b', 7.1, 10.0, 'mood-listening'], ['b', 9.3, 9.45, 'blink'], ['b', 10.0, 12.2, 'mood-steady'], ['b', 10.0, 10.38, 'is-shift'], ['b', 10.15, 11.6, 'is-talking'],
+  ['c', 12.0, 17.3, 'mood-proud'], ['c', 13.0, 13.6, 'is-nod'], ['c', 14.0, 14.6, 'is-nod'], ['c', 15.0, 15.6, 'is-nod'], ['c', 12.3, 13.4, 'is-talking'],
+  ['d', 17.1, 20.6, 'mood-tender'], ['d', 18.6, 18.75, 'blink'], ['d', 17.5, 18.6, 'is-talking'],
+  ['e', 20.4, 21.1, 'is-hop'], ['e', 21.1, 60, 'mood-content mood-bright'], ['e', 21.3, 23.2, 'is-wave'], ['e', 22.9, 23.05, 'blink'], ['e', 21.3, 22.4, 'is-talking']
+];
+var BLINKS = { a: [6.4], b: [8.0], c: [12.8, 16.2], d: [19.6], e: [] };
+var born = new WeakMap();
+// everything that exists when the page loads starts at zero; what a later class change creates starts then
+document.getAnimations().forEach(function (an) { born.set(an, 0); an.pause(); });
+window.seek = function (t) {
+  document.querySelectorAll('.leo-live').forEach(function (leo) {
+    var who = leo.dataset.who, want = {};
+    ACTS.forEach(function (a) { if (a[0] === who && t >= a[1] && t < a[2]) a[3].split(' ').forEach(function (c) { want[c] = 1; }); });
+    (BLINKS[who] || []).forEach(function (b) { if (t >= b && t < b + 0.13) want.blink = 1; });
+    [].slice.call(leo.classList).forEach(function (c) { if (c !== 'leo-live' && !want[c]) leo.classList.remove(c); });
+    Object.keys(want).forEach(function (c) { leo.classList.add(c); });
+  });
+  void document.body.offsetWidth;
+  document.getAnimations().forEach(function (an) {
+    if (!born.has(an)) { born.set(an, t); }
+    an.pause(); an.currentTime = Math.max(0, (t - born.get(an)) * 1000);
+  });
+};
+</script>
+</html>
