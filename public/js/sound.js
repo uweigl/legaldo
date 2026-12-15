@@ -107,6 +107,9 @@
 
   const play = (name) => {
     if (!AC || !sounds[name]) return;
+    // Before the visitor's first tap or key press the browser keeps audio muted, so a sound asked for on page
+    // load could never be heard. Skip building the audio graph (and its reverb buffer) until then.
+    if (!ctx && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     setup();
     const go = () => { try { sounds[name](); } catch (e) { /* never let a sound break the page */ } };
     if (ctx.state === 'running') return go();
