@@ -46,3 +46,44 @@ test('heirs: children share equally; a will frees 1/2, 1/3 or 1/4', () => {
   assert.equal(T.heirs({ hijos: '3' }).perChild, '1/3');
   assert.equal(T.heirs({ hijos: '0', padres: 'si' }).group, 'padres');
 });
+
+test('overtime: 35% more from 44 to 68 hours a week, double beyond (arts. 147 and 203)', () => {
+  const r = T.overtime({ salario: '30000', horas: '72', semanas: '4' });
+  assert.equal(r.hourly, 157.36);
+  assert.equal(r.at35, 24); assert.equal(r.at100, 4);
+  assert.equal(r.week, Math.round((24 * (30000 / 23.83 / 8) * 1.35 + 4 * (30000 / 23.83 / 8) * 2) * 100) / 100);
+  assert.equal(r.total, Math.round(r.week * 4 * 100) / 100);
+  assert.equal(T.overtime({ salario: '30000', horas: '40' }).week, 0);
+  assert.equal(T.overtimeErrors({ salario: '30000', horas: '200' })[0].field, 'horas');
+});
+test('profit-sharing bonus: capped at 45 days under three years, 60 from three; paid 90-120 days after close', () => {
+  const a = T.bonusCap({ salario: '23830', inicio: '2024-06-01', cierre: '2025-12-31' });
+  assert.equal(a.days, 45); assert.equal(a.cap, 45000);
+  assert.equal(a.from, '2026-03-31'); assert.equal(a.to, '2026-04-30');
+  assert.equal(T.bonusCap({ salario: '23830', inicio: '2022-12-31', cierre: '2025-12-31' }).days, 60);
+  assert.equal(T.bonusErrors({ salario: '30000', inicio: '' })[0].field, 'inicio');
+});
+test('severance by years: 28 days notice, 21 days a year under five, 23 from five (arts. 76 and 80)', () => {
+  assert.equal(T.severanceByYears(3).cesantia, 63);
+  assert.equal(T.severanceByYears(5).cesantia, 115);
+  // the same figures as the full calculator for whole years
+  const full = T.severance({ salario: '30000', inicio: '2020-01-15', fin: '2026-01-15', causa: 'desahucio' });
+  const y = T.severanceByYears(6);
+  assert.equal(full.items.find((i) => i.key === 'cesantia').days, y.cesantia);
+  assert.equal(full.items.find((i) => i.key === 'preaviso').days, y.preaviso);
+});
+test('tool pages: related services exist, answers are complete in both languages, long-tail paths are unique', () => {
+  const services = require('../config/services');
+  for (const [id, r] of Object.entries(T.RELATED)) {
+    assert.ok(T.catalog.find((t) => t.id === id) || id === 'tipo-de-empresa', id);
+    assert.ok(services.byId[r.service], r.service);
+    r.tools.forEach((t) => assert.ok(T.catalog.find((x) => x.id === t), t));
+  }
+  for (const list of Object.values(T.FAQS)) for (const x of list) for (const k of ['q', 'a']) assert.ok(x[k].es && x[k].en);
+  const paths = T.questionPages().map((x) => x.path);
+  assert.equal(new Set(paths).size, paths.length);
+  // country pages repeat the task page with one sentence changed: only the main countries are indexed
+  const abroad = T.questionPages().filter((x) => /desde-el-exterior\/[^/]+\/[^/]+$/.test(x.path));
+  assert.ok(abroad.filter((x) => x.index).every((x) => T.ABROAD_INDEXED.includes(x.path.split('/').pop())));
+  for (const id of Object.keys(T.SEO_TITLES)) assert.ok(T.seoTitle(id, 2026).es.length <= 60, id);
+});
