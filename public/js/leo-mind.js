@@ -461,8 +461,9 @@
       var got = 0, inQ = 0, hits = 0;
       qt.forEach(function (w) { if (ix.q[w]) { got += idf(w); inQ += idf(w); hits++; } else if (ix.a[w]) { got += idf(w) * 0.6; hits++; } });
       var qsize = Object.keys(ix.q).length || 1, cover = got / total, score = cover + 0.5 * (inQ / total) * Math.min(1, qt.length / qsize);
-      if ((hits >= 2 || qsize <= 2) && cover >= 0.55 && inQ > 0 && score > bestScore) { second = bestScore; bestScore = score; best = docs[n]; }
-      else if (score > second && score <= bestScore) second = score;
+      var same = best && docs[n].id && docs[n].id === best.id;   // another way of asking the same thing is no rival
+      if ((hits >= 2 || qsize <= 2) && cover >= 0.55 && inQ > 0 && score > bestScore) { if (!same) second = bestScore; bestScore = score; best = docs[n]; }
+      else if (score > second && score <= bestScore && !same) second = score;
     });
     return best ? { doc: best, score: bestScore, sure: bestScore - second > 0.08 } : null;
   }

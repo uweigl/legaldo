@@ -24,3 +24,16 @@ test('the steps say what the payment rules really charge', () => {
   assert.match(st.stepsFor('srl', tr, L).legal.text, /ONAPI/);   // a written guide gives the legal procedure
   assert.equal(st.stepsFor('no-such-service', tr, L), null);
 });
+
+test('Leo’s answers about each step of working with the firm match how the portal works', () => {
+  const proc = require('../config/leo-process'), { rank } = require('../public/js/leo-mind');
+  assert.ok(/15 MB/.test(proc.find((p) => p.id === 'subir-docs').a.es));
+  assert.equal(require('../src/cases').MAX_FILE_MB, 15);   // the upload limit he quotes
+  const docs = [];
+  proc.forEach((p) => { assert.ok(p.a.es && p.a.en && p.q.length >= 2, p.id); p.q.forEach((q) => docs.push({ q, a: p.a.es, id: p.id })); });
+  for (const [q, id] of [['¿cuándo tengo que pagar?', 'cuando-pago'], ['me falta un papel', 'no-tengo'], ['¿puedo firmar desde mi celular?', 'firmar'],
+    ['¿qué significa esperando por usted?', 'estados'], ['ya pagué, ¿dónde subo el comprobante?', 'como-reporto'], ['can I pay by card?', 'tarjeta']]) {
+    const r = rank(q, docs);
+    assert.ok(r && r.sure && r.doc.id === id, q + ' → ' + (r && r.doc.id));
+  }
+});

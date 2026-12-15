@@ -40,6 +40,8 @@ r.get('/leo.json', (req, res) => {
   const L = res.locals.L, docs = [];
   require('../../config/faq').groups.forEach((g) => g.items.forEach((it) => docs.push({ q: L(it.q), a: L(it.a), u: '/preguntas#' + g.id, l: (it.links || []).map((x) => ({ u: x.href, t: L(x.label) })) })));
   glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en || g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
+  // How each step of working with the firm goes (config/leo-process.js): one entry per way of asking, one answer
+  require('../../config/leo-process').forEach((p) => p.q.forEach((q) => docs.push({ q, a: L(p.a), id: 'p:' + p.id, s: p.svc || null, p: 1 })));
   res.set('Cache-Control', 'private, max-age=300').json(docs);
 });
 

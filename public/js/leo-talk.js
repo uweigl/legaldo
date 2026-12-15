@@ -168,8 +168,24 @@
     // A question about a service (its steps, price, time, documents...): answered from that service's own data,
     // unless what they wrote is the story of something painful, which comes first. A question about a service is
     // still a question while he is waiting for a reply to his own.
-    var asks = p.length < 160 && !Mind.analyze(text).top && !answer.inner ? aspectsOf(p) : [];
+    // a consultation with the firm is not a service in the catalog: its questions go to the FAQ
+    var asks = p.length < 160 && !Mind.analyze(text).top && !answer.inner && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
     var isQ = /[?¿]/.test(text) || QUESTION.test(p);
+    // A question about a step of working with the firm ("¿cuándo pago?", "¿cómo subo los documentos?", "¿cómo
+    // firmo?"): the firm's own answer (config/leo-process.js), and, when a service is being talked about, what that
+    // service adds. Asked once per message; a story of something painful still comes first.
+    // "¿qué documentos necesito?" asks which ones (the service's list), not how the portal takes them
+    var which = /\b((que|cuales) (documentos|papeles)|(documentos|papeles) (necesito|piden|hacen falta|debo)|requisitos|what documents|which documents)\b/.test(p);
+    if ((isQ || p.length < 60) && !which && !answer.inner && !answer.procTried && p.length < 160 && !Mind.analyze(text).top) {
+      return library().then(function (list) {
+        var proc = list._proc || (list._proc = list.filter(function (d) { return d.p; }));
+        var hit = Mind.rank(text, proc);
+        if (!hit || !hit.sure) { answer.procTried = true; answer(text); answer.procTried = false; return; }
+        var d = hit.doc, parts = [{ text: d.a }], id = pageSvc || asked.lastSvc;
+        var more = d.s && id ? factsFor(id).then(function (f) { if (f.facts[d.s]) parts.push({ text: (f.facts[d.s].indexOf(f.n) >= 0 ? '' : T('Para «' + f.n + '»: ', 'For “' + f.n + '”: ')) + f.facts[d.s], links: [{ u: f.u, t: T('Ver «' + f.n + '»', 'See “' + f.n + '”') }] }); }).catch(function () {}) : Promise.resolve();
+        return more.then(function () { pending = null; leoSays(parts, 'bright'); });
+      });
+    }
     if (asked.want && !asks.length && p.length < 80) {
       // he asked "¿de qué servicio?" and this is the reply
       var want = asked.want; asked.want = null; keep();
