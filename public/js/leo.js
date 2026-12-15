@@ -66,6 +66,36 @@
     remember_milestone: { any: T(['Me acuerdo: su caso avanzó la última vez. Veamos cómo va hoy.'], ['I remember: your case moved forward last time. Let us see how it is going today.']) },
     remember_joy: { any: T(['¡Me acordé de su buena noticia! Me alegró el día.'], ['I remembered your good news! It made my day.']) },
     remember_dream: { any: T(['Me quedé pensando en su proyecto. ¿Seguimos con él?'], ['I kept thinking about your project. Shall we go on with it?']) },
+    // What he understands: one useful thing at a time
+    safety: { any: T(['Si está en peligro ahora, llame al 911. Lo que escriba aquí solo lo ve su abogado.'], ['If you are in danger right now, call 911. What you write here is seen only by your lawyer.']) },
+    deadline: { any: T(['Veo que hay un plazo o una fecha de por medio. Escríbala exacta; es lo primero que su abogado querrá saber.'], ['I see there is a deadline or a date involved. Write it exactly; it is the first thing your lawyer will want to know.']) },
+    complete: { any: T(['Con eso su abogado ya tiene lo esencial. Muy bien explicado.', 'Está muy claro. Con esto ya se puede empezar a trabajar.'], ['With that your lawyer has the essentials. Very well explained.', 'That is very clear. This is enough to start working.']) },
+    q_trabajo_tiempo: { any: T(['¿Cuánto tiempo trabajó ahí? Con eso se calculan sus prestaciones.'], ['How long did you work there? Your severance is calculated from that.']) },
+    q_trabajo_salario: { any: T(['¿Cuánto ganaba al mes, más o menos? Ayuda a calcular lo que le corresponde.'], ['Roughly how much did you earn a month? It helps work out what you are owed.']) },
+    q_trabajo_fecha: { any: T(['¿Qué día terminó el trabajo? La fecha importa porque hay plazos para reclamar.'], ['What day did the job end? The date matters because there are time limits to claim.']) },
+    q_trabajo_motivo: { any: T(['¿Le dieron algún motivo, o alguna carta? Cuéntelo tal como pasó.'], ['Did they give you a reason, or a letter? Tell it just as it happened.']) },
+    q_alquiler_contrato: { any: T(['¿Hay contrato por escrito, o fue de palabra? Las dos cosas valen; solo dígame cuál.'], ['Is there a written contract, or was it verbal? Both count; just tell me which.']) },
+    q_alquiler_tiempo: { any: T(['¿Desde cuándo alquila, y cuántos meses hay pendientes, si los hay?'], ['Since when have you rented, and how many months are outstanding, if any?']) },
+    q_alquiler_monto: { any: T(['¿De cuánto es el alquiler o el depósito? Un aproximado basta.'], ['How much is the rent or the deposit? An estimate is enough.']) },
+    q_familia_hijos: { any: T(['¿Hay hijos menores de edad? Cambia el tipo de proceso.'], ['Are there children under 18? It changes the kind of process.']) },
+    q_familia_acuerdo: { any: T(['¿Están los dos de acuerdo, o la otra persona se opone?'], ['Do you both agree, or does the other person object?']) },
+    q_familia_tiempo: { any: T(['¿Cuánto tiempo llevan casados o separados?'], ['How long have you been married or separated?']) },
+    q_herencia_testamento: { any: T(['¿Sabe si dejó testamento? Si no lo sabe, también sirve decirlo.'], ['Do you know if there is a will? If you do not know, that is useful to say too.']) },
+    q_herencia_bienes: { any: T(['¿Qué dejó: una casa, un terreno, cuentas? Una lista sencilla basta.'], ['What was left: a house, land, accounts? A simple list is enough.']) },
+    q_herencia_herederos: { any: T(['¿Quiénes son los herederos: hijos, hermanos, cónyuge?'], ['Who are the heirs: children, siblings, spouse?']) },
+    q_deuda_monto: { any: T(['¿De cuánto es la deuda, más o menos?'], ['Roughly how much is the debt?']) },
+    q_deuda_documento: { any: T(['¿Tiene algo que lo pruebe: un pagaré, un recibo, mensajes? Todo sirve.'], ['Do you have anything that proves it: a promissory note, a receipt, messages? It all helps.']) },
+    q_deuda_tiempo: { any: T(['¿Desde cuándo se debe? La fecha importa por los plazos.'], ['Since when has it been owed? The date matters for time limits.']) },
+    q_accidente_fecha: { any: T(['¿Qué día fue el accidente?'], ['What day was the accident?']) },
+    q_accidente_acta: { any: T(['¿Se levantó un acta o hubo denuncia? Si no, dígalo también.'], ['Was a police report made? If not, say so too.']) },
+    q_accidente_seguro: { any: T(['¿Alguno de los vehículos tiene seguro? Si lo sabe, anótelo.'], ['Is either vehicle insured? If you know, write it down.']) },
+    q_inmueble_titulo: { any: T(['¿El inmueble tiene certificado de título? Si no está seguro, dígalo.'], ['Does the property have a certificate of title? If you are not sure, say so.']) },
+    q_inmueble_monto: { any: T(['¿Cuál es el precio acordado, más o menos?'], ['What is the agreed price, roughly?']) },
+    q_inmueble_donde: { any: T(['¿En qué ciudad o provincia está el inmueble?'], ['In which city or province is the property?']) },
+    q_empresa_actividad: { any: T(['¿A qué se va a dedicar el negocio? En una frase basta.'], ['What will the business do? One sentence is enough.']) },
+    q_empresa_socios: { any: T(['¿Va solo o con socios? Eso define el tipo de empresa.'], ['Are you on your own or with partners? That decides the type of company.']) },
+    q_migracion_nacionalidad: { any: T(['¿De qué nacionalidad es usted? Los requisitos cambian según el país.'], ['What is your nationality? Requirements change by country.']) },
+    q_migracion_estatus: { any: T(['¿Cómo está su situación hoy: turista, residencia vencida, otra?'], ['What is your status today: tourist, expired residency, something else?']) },
     morning: { any: T(['¡Buenos días! Cuando usted diga, empezamos.'], ['Good morning! Ready when you are.']) }
   };
   // In the moments that matter he speaks to the person by name
@@ -253,7 +283,7 @@
   });
 
   // ---- He listens to what the person writes, and to how they write it ----
-  var readTimer, longSaid = false, peak = 0, erased = 0, stuckTimer;
+  var readTimer, thinkTimer, longSaid = false, peak = 0, erased = 0, stuckTimer;
   var isStory = function (f) { return f && f.matches && f.matches('textarea'); };
   document.addEventListener('input', function (e) {
     var f = e.target; if (!isStory(f)) return;
@@ -261,6 +291,19 @@
     var len = f.value.length;
     if (len > peak) peak = len;
     else if (peak - len > 25) { peak = len; if (++erased >= 3) { erased = 0; fire('write:erasing'); } }
+    clearTimeout(thinkTimer);
+    // When the person pauses, he thinks about what they wrote. If he is still saying something else, he waits
+    // his turn and tries again, for as long as they stay on that text.
+    if (!office && len > 40) {
+      var tries = 0, think = function () {
+        if (document.activeElement !== f && tries) return;
+        var a = mind.advise(f.value, now());
+        if (a) bodies.forEach(function (b, i) { b.react(i ? Object.assign({}, a, { line: null, sound: null }) : a); });
+        // one thing per pause: the next question waits until they have written something more
+        if (!a && ++tries < 8) thinkTimer = setTimeout(think, 3000);
+      };
+      thinkTimer = setTimeout(think, 2400);
+    }
     clearTimeout(readTimer);
     readTimer = setTimeout(function () {
       var r = mind.read(f.value, now());
@@ -399,6 +442,7 @@
     event: fire,
     feel: function (expr, key, ms) { bodies.forEach(function (b, i) { b.react({ key: 'manual', expr: expr, ms: ms || 5000, line: i ? null : key, familiar: mind.look(now()).bond >= 0.4 }); }); },
     read: function (t) { return Mind.analyze(t); },
+    understand: function (t) { return Mind.understand(t); },
     state: function () { return mind.look(now()); }
   };
 

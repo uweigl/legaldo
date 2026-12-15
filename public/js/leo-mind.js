@@ -3,6 +3,8 @@
  * Three ideas:
  *  1. Reading. analyze(text) estimates what the person may be feeling from what they write
  *     (Spanish and English, accents ignored, negation and emphasis taken into account).
+ *     understand(text) works out what the matter is about, which facts are already there, and what a lawyer
+ *     would ask next.
  *  2. State. Leo carries a mood of his own in two numbers, warmth (-1..1) and energy (0..1), that events
  *     push and time settles; and a bond (0..1) that only ever grows.
  *  3. Response. Leo does not mirror a person's distress: he answers it. Fear is met with steadiness,
@@ -69,6 +71,43 @@
     return { feelings: feelings, top: top, intensity: intensity, valence: total ? clamp(v / total, -1, 1) : 0, arousal: total ? clamp(a / total, 0, 1) : 0, words: t.split(/\s+/).filter(Boolean).length };
   }
 
+  // ---- 1b. Understanding ---------------------------------------------------------------------------
+  // What is this about, what has the person already told us, and what would a lawyer ask next?
+  // Each topic lists the facts that matter, in the order a lawyer would want them; `has` detects that the fact
+  // is already in the text. Leo asks only for the first one still missing.
+  var MONEY = /((rd|us)?\$\s*[\d.,]+|[\d.,]+\s*(pesos|dolares|dollars|mil\b|millon\w*|thousand|million)|\b\d{4,}\b)/;
+  var DURATION = /(\b\d+\s*(anos?|meses|mes|semanas?|dias?|years?|months?|weeks?|days?)\b|\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|one|two|three|four|five|six|seven|eight|nine|ten)\s+(anos?|meses|mes|semanas?|years?|months?|weeks?)\b)/;
+  var DATE = /(\b\d{1,2}\s*de\s*(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)|\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}|\b\d{1,2}[\/-]\d{1,2}([\/-]\d{2,4})?\b|\b(ayer|anteayer|hoy|anoche|la semana pasada|el mes pasado|el ano pasado|yesterday|today|last (week|month|year))\b|\bhace\s+\w+\s+(dias?|semanas?|meses|mes|anos?)|\b\w+\s+(days?|weeks?|months?|years?)\s+ago\b|\ben\s+(19|20)\d{2}\b|\bin\s+(19|20)\d{2}\b)/;
+  var DEADLINE = /\b(audiencia|plazo|vence|vencimiento|citacion|citaron|me citan|notificacion|notificaron|intimacion|acto de alguacil|alguacil|me dieron \w+ dias|tengo hasta|hearing|deadline|court date|summons|served|i have until)\b/;
+  var TOPICS = [
+    { id: 'violencia', re: /\b(violenc\w*|me golpe\w*|me pega\w*|me pego|maltrat\w*|me amenaz\w*|agred\w*|abuso sexual|violacion|beat me|hits? me|abus(e|ive)|domestic violence)\b/, facts: [] },
+    { id: 'trabajo', re: /\b(despid\w*|despido|prestaciones|cesantia|liquidacion|desahucio|mi trabajo|trabaj\w+ (en|para|alli|ahi)|emplead\w*|patron\w*|mi jefe|salario|sueldo|me botaron|me cancelaron|fired|laid off|severance|my employer|my job|my boss|wages)\b/, facts: [
+      ['tiempo', DURATION], ['salario', /\b(salario|sueldo|ganaba|gano|me pagaban|me pagan|salary|i earn\w*|paid me)\b[^.]{0,40}\d|\d[^.]{0,25}\b(mensual\w*|quincenal\w*|al mes|a month|monthly)\b/], ['fecha', DATE], ['motivo', /\b(porque|sin motivo|sin causa|sin explic\w*|sin razon|embaraz\w*|renunci\w*|dijeron que|alegan\w*|because|no reason|without cause|pregnan\w*|resign\w*|they said)\b/]] },
+    { id: 'alquiler', re: /\b(alquil\w*|inquilin\w*|caser[oa]|arrendamiento|la renta|desaloj\w*|deposito|landlord|tenant|lease|my rent|evict\w*)\b/, facts: [
+      ['contrato', /\b(contrato|por escrito|escrito|verbal|de palabra|written|lease|verbal)\b/], ['tiempo', DURATION], ['monto', MONEY]] },
+    { id: 'familia', re: /\b(divorci\w*|separa\w+|pension aliment\w*|manutencion|custodia|guarda|regimen de visitas|divorce|custody|child support|alimony)\b/, facts: [
+      ['hijos', /\b(hij[oa]s?|nin[oa]s?|menor(es)?|bebe|sin hijos|no tenemos hijos|child(ren)?|kids?|no kids|no children)\b/], ['acuerdo', /\b(mutuo|de acuerdo|no quiere|se niega|no acepta|agree\w*|refus\w*|contested|uncontested)\b/], ['tiempo', DURATION]] },
+    { id: 'herencia', re: /\b(herenc\w*|sucesion|testamento|hered\w*|determinacion de herederos|inherit\w*|estate|heirs?)\b|\b(fallec\w*|murio|died|passed away)\b[^.]{0,60}\b(casa|terreno|bienes|cuenta|propiedad|house|property|land)\b/, facts: [
+      ['testamento', /\b(testamento|sin testar|no dejo nada escrito|a will|no will|intestate)\b/], ['bienes', /\b(casa|terreno|solar|apartamento|finca|cuenta|vehicul\w*|carro|negocio|bienes|house|land|apartment|account|car|property)\b/], ['herederos', /\b(herman\w*|hij[oa]s?|viud\w*|espos\w*|somos \w+|heirs?|siblings?|brothers?|sisters?|widow\w*)\b/]] },
+    { id: 'deuda', re: /\b(me debe\w*|le debo|deuda\w*|le preste|me presto|prestamo|pagare|cobr\w+|no me paga\w*|owes? me|i owe|loan|debt|unpaid)\b/, facts: [
+      ['monto', MONEY], ['documento', /\b(pagare|contrato|recibo|factura|cheque|whatsapp|mensajes?|transferencia|por escrito|testigos?|receipt|invoice|check|messages?|in writing|witness\w*)\b/], ['tiempo', new RegExp(DURATION.source + '|' + DATE.source)]] },
+    { id: 'accidente', re: /\b(accidente|choque|me choc\w+|choco|atropell\w*|lesion\w*|crash|car accident|hit by|injur\w*)\b/, facts: [
+      ['fecha', DATE], ['acta', /\b(acta|policia|digesett|amet|denuncia|police|report)\b/], ['seguro', /\b(segur[oa]s?|aseguradora|poliza|insur\w*)\b/]] },
+    { id: 'inmueble', re: /\b(comprar|compre|vender|vendi|compraventa|titulo|deslinde|terreno|solar|apartamento|inmueble|hipoteca|buy(ing)?|sell(ing)?|title|deed|mortgage)\b/, facts: [
+      ['titulo', /\b(titulo|certificado de titulo|deslind\w*|no tiene titulo|sin titulo|title|deed)\b/], ['monto', MONEY], ['donde', /\b(en|in)\s+(santo domingo|santiago|punta cana|bavaro|la romana|puerto plata|san cristobal|la vega|higuey|samana|las terrenas|sosua|cabarete|jarabacoa|bonao|moca|bani|azua|barahona|san pedro|san francisco|[a-z]+\s+(norte|este|oeste))\b|\b(provincia|municipio|sector)\b/]] },
+    { id: 'empresa', re: /\b(empresa|negocio|srl|eirl|compania|sociedad|constituir|registrar (mi|una|la) marca|mi marca|company|business|llc|trademark|incorporat\w*)\b/, facts: [
+      ['actividad', /\b(vend\w*|tienda|restaurant\w*|servicios? de|import\w*|export\w*|construc\w*|tecnolog\w*|software|turis\w*|consultor\w*|transporte|salon|colmado|agric\w*|se dedica\w*|sell\w*|shop|store|services|consult\w*)\b/], ['socios', /\b(soci[oa]s?|yo sol[oa]|unic[oa] duen\w*|con mi (espos\w*|herman\w*|amig\w*)|partners?|alone|by myself|co-?founder)\b/]] },
+    { id: 'migracion', re: /\b(residencia|visa|visado|naturaliz\w*|ciudadania|migracion|deport\w*|permiso de trabajo|residency|citizenship|immigration|work permit)\b/, facts: [
+      ['nacionalidad', /\b(soy (de|estadounidense|american\w*|haitian\w*|venezolan\w*|colombian\w*|cuban\w*|espanol\w*|canadiense|italian\w*|frances\w*|aleman\w*|rus[oa]|chin[oa])|nacionalidad|i am (from|american|canadian|haitian|venezuelan|british|german|french|italian)|citizen of)\b/], ['estatus', /\b(vencid\w*|turista|irregular|sin papeles|residencia (temporal|permanente)|expired|tourist|overstay\w*|undocumented|temporary|permanent)\b/]] }
+  ];
+  function understand(text) {
+    var t = plain(text), topic = null, at = Infinity;
+    TOPICS.forEach(function (tp) { var m = tp.re.exec(t); if (m && (tp.id === 'violencia' || m.index < at) && !(topic && topic.id === 'violencia')) { topic = tp; at = m.index; } });
+    var known = [], missing = [];
+    if (topic) topic.facts.forEach(function (f) { (f[1].test(t) ? known : missing).push(f[0]); });
+    return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), complete: !!topic && topic.facts.length > 0 && !missing.length };
+  }
+
   // ---- 3. Response (declared before the state that uses it) -------------------------------------
   // What Leo does about something. expr: his expression; line: a key into the page's lines;
   // pri: who wins when two things happen at once; ms: how long it lasts; push: what it does to his own mood;
@@ -109,6 +148,11 @@
     'self:wake': { expr: 'confused', line: 'wake', pri: 5, ms: 2600, push: [0, 0.5], every: 20 },
     'self:password': { line: 'pass', pri: 6, ms: 3500, push: [0, 0], every: 120 },
     // arriving
+    // from what he understands of the matter
+    'know:safety': { expr: 'tender', line: 'safety', pri: 9, ms: 9000, push: [-0.2, 0], every: 0 },
+    'know:deadline': { expr: 'determined', line: 'deadline', pri: 6, ms: 7000, push: [0, 0.2], every: 0 },
+    'know:ask': { expr: 'listening', line: 'ask', pri: 4, ms: 7500, push: [0.05, 0.1], every: 0 },
+    'know:complete': { expr: 'proud', line: 'complete', pri: 5, ms: 5500, push: [0.4, 0.2], every: 0 },
     'visit:first': { expr: 'wave', line: 'hello', pri: 4, ms: 4200, push: [0.3, 0.3], every: 0 },
     'visit:return': { expr: 'excited', line: 'back', pri: 5, ms: 4400, push: [0.5, 0.3], sound: 'chirp', bond: 0.02, every: 0 },
     'visit:night': { line: 'night', pri: 2, ms: 5000, push: [0.05, -0.2], every: 0 },
@@ -177,6 +221,33 @@
       if (r.expr) current = { key: key, expr: r.expr, until: now + r.ms + (r.lead ? r.lead[1] : 0), pri: r.pri };
       return out;
     }
+    // The person paused while writing. If Leo understands the matter, he says the one most useful thing:
+    // a safety word, a deadline spotted, the next fact a lawyer would ask for, or that the essentials are all there.
+    var asked = {}, asks = 0;
+    function advise(text, now) {
+      var u = understand(text);
+      if (!u.topic && !u.deadline) return null;
+      if (now - lastSpoke < GAP + 2000 || (current && now < current.until && current.pri >= 7)) return null;
+      var pick = function (key, id, line) {
+        if (asked[id]) return null;
+        var out = event(key, now, { topic: u.topic, known: u.known });
+        if (!out || !out.line) return null;
+        asked[id] = true; out.line = line; out.understood = u; return out;
+      };
+      if (u.topic === 'violencia') return pick('know:safety', 'safety', 'safety');
+      if (u.deadline) { var d = pick('know:deadline', 'deadline', 'deadline'); if (d) return d; }
+      if (!u.topic) return null;
+      if (u.complete) return pick('know:complete', 'complete:' + u.topic, 'complete');
+      if (asks >= 3) return null;
+      for (var i = 0; i < u.missing.length; i++) {
+        var id = u.topic + '_' + u.missing[i];
+        if (asked[id]) continue;
+        var q = pick('know:ask', id, 'q_' + id);
+        if (q) asks++;
+        return q;
+      }
+      return null;
+    }
     // The person is writing. Returns a reaction the first time a feeling shows, strongest first.
     function read(text, now) {
       var an = analyze(text), order = Object.keys(an.feelings).sort(function (x, y) {
@@ -193,7 +264,7 @@
       return null;
     }
     return {
-      look: look, event: event, read: read,
+      look: look, event: event, read: read, advise: advise,
       setBase: function (v, a) { base.v = v; base.a = a; },
       gentle: function () { return gentle; },
       snapshot: function (now) { settle(now); return { v: st.v, a: st.a, bond: st.bond, at: now, gentle: gentle }; },
@@ -207,5 +278,5 @@
     };
   }
 
-  return { analyze: analyze, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
+  return { analyze: analyze, understand: understand, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
 });

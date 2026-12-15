@@ -1,7 +1,7 @@
 // Leo's mind: reading feelings, keeping a mood, choosing what to do.
 const test = require('node:test');
 const assert = require('node:assert');
-const { analyze, createMind, REACTIONS } = require('../public/js/leo-mind');
+const { analyze, understand, createMind, REACTIONS } = require('../public/js/leo-mind');
 
 test('leo reads what a person may be feeling', () => {
   const top = (t) => analyze(t).top;
@@ -83,4 +83,35 @@ test('leo asks people to stay and finish, but never presses someone who is hurti
   // and that carries to the next page
   const next = createMind({ now: 70000 }); next.restore(hurt.snapshot(65000), 70000);
   assert.equal(next.event('nudge:start', 200000), null);
+});
+
+test('leo understands what a matter is about, what is already told and what is missing', () => {
+  let u = understand('Me despidieron de la empresa donde trabajé 8 años');
+  assert.equal(u.topic, 'trabajo'); assert.deepEqual(u.known, ['tiempo']); assert.deepEqual(u.missing, ['salario', 'fecha', 'motivo']);
+  u = understand('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales');
+  assert.equal(u.topic, 'trabajo'); assert.ok(u.complete);
+  assert.equal(understand('Mi casero no me devuelve el depósito').topic, 'alquiler');
+  assert.equal(understand('Quiero divorciarme, tenemos dos hijos').topic, 'familia');
+  assert.deepEqual(understand('Quiero divorciarme, tenemos dos hijos').known, ['hijos']);
+  assert.equal(understand('Mi padre falleció y dejó una casa en Santiago').topic, 'herencia');
+  assert.equal(understand('Un amigo me debe 200,000 pesos y tengo el pagaré').missing.join(), 'tiempo');
+  assert.equal(understand('I was fired after three years').topic, 'trabajo');
+  assert.equal(understand('I want to start a company with my partner to sell coffee').complete, true);
+  assert.equal(understand('Mi esposo me golpea y quiero divorciarme').topic, 'violencia');
+  assert.ok(understand('Me notificaron y tengo audiencia el 3 de marzo').deadline);
+  assert.equal(understand('Hola, buenas tardes').topic, null);
+});
+
+test('leo says the one most useful thing: safety first, then deadlines, then the next missing fact', () => {
+  const mind = createMind({ now: 0 });
+  assert.equal(mind.advise('Mi esposo me golpea y quiero divorciarme', 10000).line, 'safety');
+  const m2 = createMind({ now: 0 });
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 10000).line, 'deadline');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 12000), null, 'he waits before speaking again');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene', 30000).line, 'q_trabajo_tiempo');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 50000).line, 'q_trabajo_salario');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 70000).line, 'q_trabajo_fecha', 'he does not repeat a question');
+  assert.equal(m2.advise('Me despidieron y tengo audiencia la semana que viene, trabajé 8 años', 90000), null, 'three questions at most');
+  const m3 = createMind({ now: 0 });
+  assert.equal(m3.advise('Me despidieron ayer sin motivo después de 8 años, ganaba 45,000 pesos mensuales', 10000).line, 'complete');
 });

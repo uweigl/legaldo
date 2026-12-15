@@ -204,6 +204,12 @@ Leo's feelings are driven by two files:
 - `public/js/leo.js` is his body. It turns page events into feelings, shows the expression, and adjusts breathing,
   cheeks, ears and eyelids continuously. It also gives him small things to do on his own.
 
+Leo also understands the matter (`understand()` in `leo-mind.js`): from what a person writes he works out the topic
+(work, rent, family, inheritance, debt, accident, property, company, immigration, violence), which facts are already
+there, and the next one a lawyer would ask for. When the person pauses he says one useful thing: an emergency number
+if there is violence, a note about a deadline, the next missing fact (three questions at most), or that the essentials
+are all there. It is rule-based and runs in the browser; nothing the person writes is sent anywhere for this.
+
 Add `?leo=debug` to any page with Leo on it to see his state and try every expression and event.
 Leo waves a warm goodbye when people head for the tab bar (and says their text is saved), encourages them to start and finish, calls them back from
 another tab, and celebrates return visits (streaks, "I missed you", an unfinished case). Two rules remain: every line
