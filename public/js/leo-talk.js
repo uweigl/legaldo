@@ -38,9 +38,34 @@
     log.append(li); log.scrollTop = log.scrollHeight;
   };
   var push = function (t) { turns.push(t); keep(); draw(t, true); };
-  var leoSays = function (parts) {
-    // He answers in short messages, one after another, as a person would
-    parts.forEach(function (t, i) { setTimeout(function () { t.who = 'leo'; push(t); if (i === 0) snd('pop'); }, 450 + i * 900); });
+  // ---- His face in the chat: what he feels, shown and named, so it can be seen at a glance ----
+  var moodEl = box.querySelector('[data-chat-mood]'), moodAt = 0, moodNow = '', moodOff = null;
+  var MOODS = {
+    listening: ['le escucha', 'is listening'], thinking: ['está pensando…', 'is thinking…'], joy: ['se alegra de verle', 'is happy to see you'],
+    sorry: ['lo siente mucho', 'is so sorry'], tender: ['está con usted', 'is with you'], steady: ['le entiende y sigue sereno', 'understands, and stays calm'],
+    cheer: ['¡se alegra con usted!', 'is glad with you!'], excited: ['¡se entusiasma con usted!', 'is excited with you!'], love: ['piensa en su familia', 'is thinking of your family'],
+    grateful: ['se lo agradece', 'is grateful'], bright: ['tiene una idea', 'has an idea'], focused: ['atiende cada detalle', 'is paying close attention'],
+    proud: ['¡lo tiene listo!', 'has it ready!'], confused: ['no está seguro', 'is not sure'], determined: ['quiere ayudarle', 'wants to help'], shy: ['se sonroja', 'is blushing']
+  };
+  // The feelings he recognises in what people write, and the face that answers each one
+  var FACE = { grief: 'sorry', harm: 'tender', fear: 'tender', shame: 'tender', anger: 'steady', confusion: 'focused', joy: 'cheer', dream: 'excited', family: 'love', gratitude: 'grateful', hope: 'bright' };
+  var mood = function (expr, ms) {
+    if (!expr || !MOODS[expr]) return;
+    moodNow = expr; moodAt = Date.now();
+    if (moodEl) { moodEl.textContent = T(MOODS[expr][0], MOODS[expr][1]); box.dataset.mood = expr; }
+    if (window.Leo && window.Leo.feel) window.Leo.feel(expr, null, ms || 9000);
+    // when the feeling has passed he goes back to listening, and the words say so too
+    clearTimeout(moodOff); moodOff = setTimeout(function () { if (moodNow !== expr) return; moodNow = ''; if (moodEl) { moodEl.textContent = T(MOODS.listening[0], MOODS.listening[1]); box.dataset.mood = 'listening'; } }, (ms || 9000) + 100);
+  };
+  var typing = null;
+  var dots = function (on) {
+    if (on && !typing) { typing = el('li', 'chat-leo chat-typing'); typing.append(el('span'), el('span'), el('span')); typing.setAttribute('aria-hidden', 'true'); log.append(typing); log.scrollTop = log.scrollHeight; }
+    if (!on && typing) { typing.remove(); typing = null; }
+  };
+  var leoSays = function (parts, expr) {
+    // He answers in short messages, one after another, as a person would; his face changes as the first one arrives
+    dots(true);
+    parts.forEach(function (t, i) { setTimeout(function () { dots(false); t.who = 'leo'; push(t); if (i === 0) { snd('pop'); mood(expr || 'listening'); } if (i < parts.length - 1) dots(true); }, 450 + i * 900); });
   };
 
   // ---- What he can answer without knowing the case ----
@@ -79,7 +104,8 @@
 
   var answer = function (text) {
     var p = plain(text).trim();
-    var quick = function () { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) { leoSays(INTENTS[i][1]()); return true; } return false; };
+    var QUICK_FACE = ['joy', 'shy', 'bright', 'determined', 'joy', 'grateful'];
+    var quick = function () { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) { leoSays(INTENTS[i][1](), QUICK_FACE[i]); return true; } return false; };
     var define = /\b(que (es|son|significa)|what (is|are|does))\b/.test(p);
     // A general question ("¿cómo pago?", "¿qué es un pagaré?") gets the firm's own written answer, unless it is
     // the reply to something he just asked or it tells the story of a case.
@@ -88,13 +114,13 @@
         var hit = Mind.rank(text, list);
         if (!hit || !hit.sure) {
           // Asked what a word means and he has nothing written: say so, and do not take it for their story
-          if (define && !quick()) leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary') }] }]);
+          if (define && !quick()) leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary') }] }], 'confused');
           else if (!define) quick() || tell(text);
           return;
         }
         var d = hit.doc, links = (d.l || []).slice(0, 2);
         links.push({ u: d.u, t: d.g ? T('Ver en el glosario', 'See it in the glossary') : T('Ver más preguntas', 'See more questions') });
-        leoSays([{ text: (d.g ? d.t + ': ' : '') + d.a, links: links }]);
+        leoSays([{ text: (d.g ? d.t + ': ' : '') + d.a, links: links }], 'bright');
       });
     }
     if (!quick()) tell(text);
@@ -107,7 +133,7 @@
       var read = text.length < 90 && pending.topic ? Mind.readAnswer(pending.topic, pending.fact, text) : null;
       if (read && read.retry && !pending.retried && say('retry_' + read.retry)) {
         pending.retried = 1; story.push(text); keep();
-        leoSays([{ text: say('retry_' + read.retry) }]);
+        leoSays([{ text: say('retry_' + read.retry) }], 'focused');
         return;
       }
       if (text.length < 90) {
@@ -145,7 +171,11 @@
       }
       else if (!parts.length) parts.push({ text: T('Cuénteme un poco más: qué pasó, con quién y qué quiere lograr. No hacen falta palabras legales.', 'Tell me a little more: what happened, with whom, and what you want to achieve. No legal words needed.') });
       if (parts.length && !parts[parts.length - 1].send && story.join(' ').length > 40) parts[parts.length - 1].send = true;   // the way to a lawyer is always one tap away
-      keep(); leoSays(parts);
+      // His face: the feeling in what they wrote comes first; otherwise what he is doing for them
+      var face = FACE[feel.top] || (u.topic === 'violencia' ? 'determined' : null)
+        || (parts.some(function (x) { return x.send; }) && u.complete ? 'proud' : null)
+        || (found.length && asked.svc ? 'bright' : null) || (q ? 'focused' : 'listening');
+      keep(); leoSays(parts, face);
     });
   };
 
@@ -156,8 +186,9 @@
     e.preventDefault();
     var v = input.value.trim(); if (!v) return;
     input.value = ''; box.classList.add('chat-started');
-    push({ who: 'me', text: v }); answer(v);
+    push({ who: 'me', text: v }); mood('thinking', 1600); answer(v);
   });
+  input.addEventListener('input', function () { if (input.value.trim() && moodNow !== 'listening' && Date.now() - moodAt > 2500) mood('listening', 4000); });
   box.addEventListener('click', function (e) {
     var chip = e.target.closest('[data-chat-chip]');
     if (chip) { input.value = chip.textContent; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); return; }
@@ -171,9 +202,9 @@
   if (turns.length > 1) box.classList.add('chat-started');
 
   // Any "talk to me" button, anywhere on the page, opens the conversation
-  var open = function () { if (panel) panel.open = true; setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 60); };
+  var open = function () { if (panel) panel.open = true; setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 60); mood(turns.length > 1 ? 'listening' : 'joy', 5000); };
   document.addEventListener('click', function (e) { if (e.target.closest('[data-leo-talk]')) { e.preventDefault(); setTimeout(open, 0); } });   // after the page's own outside-click handler
-  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); } });
+  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); if (!moodNow) mood(turns.length > 1 ? 'listening' : 'joy', 5000); } });
   // Once the page is being read, his button folds to his face so it does not sit on the content
   if (panel) {
     var mini = function () { panel.classList.toggle('is-mini', window.scrollY > 260); };

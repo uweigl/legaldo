@@ -209,9 +209,11 @@
       setTimeout(function () { if (holding === line) { holding = null; text.textContent = original; original = null; if (guide) guide.classList.remove('leo-speaks'); } }, Math.max(ms || 0, 3200 + line.length * 45));
     };
     // The body follows the mind: expression, breathing, warmth in the cheeks, ears, eyelids
+    // A feeling he is showing stays for as long as it was meant to; the mind's mood comes back after it
+    var holdUntil = 0, settle = null;
     var render = function () {
       var l = mind.look(now());
-      if (!lead) show(l.expr);
+      if (!lead && Date.now() >= holdUntil) show(l.expr);
       leo.style.setProperty('--warm', l.warm);
       leo.style.setProperty('--perk', l.perk + 'deg');
       leo.style.setProperty('--lid', l.lid);
@@ -237,7 +239,8 @@
       if (BREATHE[r.key]) { stage.classList.add('is-breathing'); clearTimeout(breathing); breathing = setTimeout(function () { stage.classList.remove('is-breathing'); }, 18000); }
       if (r.line === 'remember' && r.data) r.line = 'remember_' + r.data.k;
       if (r.line) setTimeout(function () { say(lineFor(r.line, r.familiar, stage.dataset.name, r.data), r.ms); }, r.lead ? r.lead[1] : 0);
-      setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
+      if (expr) { holdUntil = Date.now() + (r.ms || 0) + (r.lead ? r.lead[1] : 0); clearTimeout(settle); settle = setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60); }
+      else setTimeout(render, r.ms + (r.lead ? r.lead[1] : 0) + 60);
     };
     return { stage: stage, leo: leo, react: react, render: render, show: show, say: say, emit: emit, pulse: pulse };
   }).filter(Boolean);
