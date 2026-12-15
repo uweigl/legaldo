@@ -125,6 +125,10 @@ fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia
   const qm = `<text class="qm" x="150" y="46" font-size="34" font-family="Georgia,serif" font-weight="700" fill="${T}">?</text>`;
   const think = `<g class="think" fill="${T}"><circle class="d1" cx="150" cy="38" r="4.5"/><circle class="d2" cx="165" cy="27" r="6"/><circle class="d3" cx="183" cy="15" r="8"/></g>`;
   let h = head(eyesOpen() + happy, false).replace(cheeks, cheeks.replace(/<circle /g, '<circle class="cheek" ') + brows);
+  // A beak that opens when he speaks or yawns, and pupils that widen when he is fond of someone.
+  h = h.replace(beak(false), `<path class="mouth" d="M93 95q7 3 14 0l-7 9z" fill="#7d2408"/><g class="beak">${beak(false)}</g>`)
+    .replace(`<circle cx="84" cy="77" r="5.6" fill="${INK}"/>`, `<circle class="pd pdl" cx="84" cy="77" r="5.6" fill="${INK}"/>`)
+    .replace(`<circle cx="120" cy="77" r="5.6" fill="${INK}"/>`, `<circle class="pd pdr" cx="120" cy="77" r="5.6" fill="${INK}"/>`);
   h = h.slice(0, h.lastIndexOf('</g>')) + soft + hearts + wink + tear + sweat + cap + '</g>';
   let live = shadow + '<g class="bird">' + body + chest + h
     + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz + sparkles + qm + think;

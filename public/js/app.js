@@ -2540,7 +2540,8 @@ try {
         flash('blink', 130);
         if (Math.random() < 0.25) setTimeout(function () { flash('blink', 110); }, 260);
       }
-      setTimeout(blink, 2200 + Math.random() * 3800);
+      var pace = (window.Leo && window.Leo.state) ? window.Leo.state().blink : 4100;   // livelier mood, quicker blinks
+      setTimeout(blink, pace * 0.55 + Math.random() * pace * 0.9);
     };
     if (!calm) setTimeout(blink, 1500);
 

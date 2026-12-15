@@ -2811,3 +2811,90 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .leo-live.mood-miss .wr { animation: leo-wave 0.9s ease-in-out infinite; }
   .leo-live.mood-miss .tear { animation: leo-tear 2.8s ease-in infinite; }
 }
+
+
+/* ===== Leo, finer motion: a beak that speaks, pupils that widen, traces of what he does ===== */
+.leo-live .beak { transform-origin: 100px 91px; }
+.leo-live .mouth { opacity: 0; }
+.leo-live .pdl { transform-origin: 84px 77px; transform: scale(var(--dil, 1)); transition: transform 0.6s ease-out; }
+.leo-live .pdr { transform-origin: 120px 77px; transform: scale(var(--dil, 1)); transition: transform 0.6s ease-out; }
+.leo-live.mood-love .pd, .leo-live.mood-excited .pd, .leo-live.mood-miss .pd { transform: scale(1.22); }
+.leo-live.is-startle .pd, .leo-live.is-worried .pd { transform: scale(0.72); transition-duration: 0.08s; }
+.leo-live.mood-determined .pd, .leo-live.mood-steady .pd { transform: scale(0.9); }
+.leo-stage { position: relative; }
+.leo-bit { position: absolute; left: 50%; top: 42%; pointer-events: none; z-index: 3; font-style: normal; line-height: 1; opacity: 0; animation: leo-bit 1.25s cubic-bezier(0.2, 0.7, 0.3, 1) var(--bd, 0ms) forwards; }
+.leo-bit-spark { color: #f5b301; font-size: 0.95rem; text-shadow: 0 0 6px rgba(245, 179, 1, 0.6); }
+.leo-bit-heart { color: var(--coral); font-size: 0.85rem; }
+.leo-bit-note { color: var(--teal); font-size: 1rem; top: 22%; }
+.leo-bit-feather { width: 7px; height: 15px; background: linear-gradient(#b3905a, #6d5230); border-radius: 80% 10% 80% 10%; top: 50%; animation: leo-feather 1.8s ease-in var(--bd, 0ms) forwards; }
+.leo-bit-dust { width: 9px; height: 9px; border-radius: 50%; background: #cdbfa3; top: 90%; animation: leo-dust 0.7s ease-out var(--bd, 0ms) forwards; }
+@keyframes leo-bit { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.15) rotate(var(--br)); } }
+@keyframes leo-feather { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg); } 12% { opacity: 1; } 35% { transform: translate(calc(-50% + var(--bx) * 0.5), calc(-50% + var(--by) * 0.3)) rotate(40deg); } 65% { transform: translate(calc(-50% + var(--bx) * 0.2), calc(-50% + var(--by) * 0.7)) rotate(-35deg); } 100% { opacity: 0; transform: translate(calc(-50% + var(--bx) * 0.6), calc(-50% + var(--by))) rotate(30deg); } }
+@keyframes leo-dust { 0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.4); } 100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), var(--by)) scale(1.9); } }
+@media (prefers-reduced-motion: no-preference) {
+  .leo-live .tail { animation-duration: var(--wag, 2.6s); }
+  /* Speaking */
+  .leo-live.is-talking .beak { animation: leo-talk 0.26s ease-in-out infinite; }
+  .leo-live.is-talking .mouth { opacity: 1; }
+  .leo-live.is-talking .knot { animation: leo-knot 0.52s ease-in-out infinite; }
+  .guide.leo-speaks .guide-say { animation: leo-bubble 0.42s cubic-bezier(0.3, 1.5, 0.5, 1); transform-origin: left center; }
+  /* A change of feeling travels through the body */
+  .leo-live.is-shift .torso { animation: leo-shift 0.38s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .leo-live.is-shift .tl { animation: leo-flick-l 0.38s ease-out; }
+  .leo-live.is-shift .tr { animation: leo-flick-r 0.38s ease-out; }
+  /* Arriving: down from above, wings beating, a soft landing */
+  .leo-live.is-arrive .bird { animation: leo-arrive 1.2s cubic-bezier(0.25, 0.9, 0.3, 1); }
+  .leo-live.is-arrive .wl { animation: leo-flap-l 0.14s ease-in-out 5, leo-settle-l 0.4s ease-out 0.7s; }
+  .leo-live.is-arrive .wr { animation: leo-flap-r 0.14s ease-in-out 5, leo-settle-r 0.4s ease-out 0.7s; }
+  .leo-live.is-arrive .shadow { animation: leo-shadow-in 1.2s ease-out; }
+  .leo-live.is-arrive .tl, .leo-live.is-arrive .tr { animation: leo-ruffle 0.2s ease-in-out 4; }
+  /* A yawn before he dozes */
+  .leo-live.do-yawn .beak { animation: leo-yawn 2.2s ease-in-out; }
+  .leo-live.do-yawn .mouth { animation: leo-yawn-mouth 2.2s ease-in-out; }
+  .leo-live.do-yawn .head { animation: leo-yawn-head 2.2s ease-in-out; }
+  .leo-live.do-yawn .lid { animation: leo-yawn-lid 2.2s ease-in-out; }
+  .leo-live.do-yawn .wr { animation: leo-glasses 2.2s ease-in-out; }
+  /* Feelings with more life in them */
+  .leo-live.mood-sorry .torso { animation: leo-sob 3.6s ease-in-out infinite; }
+  .leo-live.mood-sorry .head { animation: leo-droop 3.6s ease-in-out infinite; }
+  .leo-live.mood-miss .head { animation: leo-plead 2.4s ease-in-out infinite; }
+  .leo-live.mood-miss .tail { animation-duration: 5s; }
+  .leo-live.mood-tender .head { animation: leo-tender 4.2s ease-in-out infinite; }
+  .leo-live.mood-steady .head { animation: leo-steady 4.5s ease-in-out infinite; }
+  .leo-live.mood-thinking .pu { animation: leo-ponder 3.2s ease-in-out infinite; }
+  .leo-live.mood-thinking .wr { animation: leo-chin 1.6s ease-in-out infinite; }
+  .leo-live.mood-confused .head { animation: leo-puzzle 1.8s ease-in-out infinite; }
+  .leo-live.mood-content .head { animation: leo-hum 3.4s ease-in-out infinite; }
+  .leo-live.mood-love .chest-heart { opacity: 1; animation: leo-beat 0.8s ease-in-out infinite; }
+  .leo-live.mood-proud .head { animation: leo-chin-up 2.2s ease-in-out infinite; }
+  .leo-live.mood-excited .tail, .leo-live.mood-cheer .tail { animation-duration: 0.5s; }
+  .leo-live.mood-excited .tl, .leo-live.mood-cheer .tl { animation: leo-flick-l 0.5s ease-in-out infinite; }
+  .leo-live.mood-excited .tr, .leo-live.mood-cheer .tr { animation: leo-flick-r 0.5s ease-in-out infinite; }
+  .leo-live.mood-cheer .shadow, .leo-live.mood-excited .shadow { animation: leo-shadow-hop 0.55s ease-in-out infinite; }
+  .leo-live.is-happy .tail { animation-duration: 0.6s; }
+  .leo-live.is-happy .torso { animation: leo-purr 0.16s linear infinite; }
+}
+@keyframes leo-talk { 0%, 100% { transform: none; } 50% { transform: scaleY(0.62) translateY(-1px); } }
+@keyframes leo-bubble { from { transform: scale(0.94); } }
+@keyframes leo-shift { 0% { transform: none; } 40% { transform: scale(1.05, 0.95); } 100% { transform: none; } }
+@keyframes leo-arrive { 0% { transform: translate(34px, -150px) rotate(14deg); opacity: 0; } 15% { opacity: 1; } 62% { transform: translate(0, 0) rotate(0deg) scale(1.08, 0.88); } 78% { transform: translateY(-9px) scale(0.97, 1.05); } 90% { transform: scale(1.03, 0.97); } 100% { transform: none; } }
+@keyframes leo-settle-l { from { transform: rotate(46deg); } }
+@keyframes leo-settle-r { from { transform: rotate(-46deg); } }
+@keyframes leo-shadow-in { 0% { transform: scaleX(0.3); opacity: 0; } 62% { transform: scaleX(1.12); opacity: 0.28; } 100% { transform: none; } }
+@keyframes leo-yawn { 0%, 100% { transform: none; } 30%, 68% { transform: scaleY(0.45) translateY(-2px); } }
+@keyframes leo-yawn-mouth { 0%, 100% { opacity: 0; transform: none; } 30%, 68% { opacity: 1; transform: translateY(3px) scale(1.25, 1.5); } }
+.leo-live .mouth { transform-origin: 100px 97px; }
+@keyframes leo-yawn-head { 0%, 100% { transform: rotate(var(--hr, 0deg)); } 30%, 68% { transform: rotate(-5deg) translateY(-4px); } }
+@keyframes leo-yawn-lid { 0%, 100% { opacity: 0; } 25%, 75% { opacity: 1; } }
+@keyframes leo-sob { 0%, 100% { transform: none; } 40% { transform: scale(1.03, 1.02); } 50% { transform: scale(1.0, 0.99); } 58% { transform: scale(1.02, 1.01); } 72% { transform: scale(0.98, 0.97); } }
+@keyframes leo-droop { 0%, 100% { transform: rotate(6deg) translateY(4px); } 60% { transform: rotate(7.5deg) translateY(6px); } }
+@keyframes leo-plead { 0%, 100% { transform: rotate(8deg) translateY(3px); } 50% { transform: rotate(-6deg) translateY(2px); } }
+@keyframes leo-tender { 0%, 100% { transform: rotate(8deg) translateY(2px); } 50% { transform: rotate(5deg) translateY(3px); } }
+@keyframes leo-steady { 0%, 100% { transform: rotate(-2deg) translateY(-2px); } 45% { transform: rotate(-2deg) translateY(-4px); } }
+@keyframes leo-ponder { 0%, 100% { transform: translate(2.6px, -3px); } 50% { transform: translate(-2.2px, -3.2px); } }
+@keyframes leo-chin { 0%, 100% { transform: rotate(-112deg) scale(1.05); } 50% { transform: rotate(-117deg) scale(1.05); } }
+@keyframes leo-puzzle { 0%, 100% { transform: rotate(11deg) translateY(2px); } 50% { transform: rotate(-9deg) translateY(2px); } }
+@keyframes leo-hum { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg) translateY(-1px); } }
+@keyframes leo-chin-up { 0%, 100% { transform: rotate(-4deg) translateY(-4px); } 50% { transform: rotate(-2deg) translateY(-6px); } }
+@keyframes leo-purr { 0%, 100% { transform: none; } 50% { transform: translateX(0.5px) scale(1.006); } }
+@media (prefers-reduced-motion: reduce) { .leo-bit { display: none; } }
