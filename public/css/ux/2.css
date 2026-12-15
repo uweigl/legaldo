@@ -53,7 +53,10 @@
   .pd .pd-todo-list a { gap: 0.7rem; padding: 0.7rem 0.8rem; }
   .pd .pd-todo-list li:not(.pd-lead) .pd-go { font-size: 0; }
   .pd .pd-todo-list li:not(.pd-lead) .pd-go span { font-size: 1.3rem; }
-  .pd .pd-lead a { flex-wrap: wrap; }
+  .pd .pd-lead a { flex-wrap: wrap; align-items: flex-start; }
+  .pd .pd-sum { margin-top: 0.5rem; gap: 0.4rem; }
+  .pd .pd-chip { font-size: 0.88rem; padding: 0.2rem 0.75rem; }
+  .pd .pd-chip-you { display: none; }
   .pd .pd-lead .pd-go { flex: 1 0 100%; text-align: center; padding: 0.85rem 1rem; font-size: 1.08rem; }
 }
 
@@ -66,7 +69,7 @@
 .pd .pd-row-t { display: grid; gap: 0.2rem; min-width: 0; }
 .pd .pd-row-t strong { font-size: 1.05rem; line-height: 1.3; }
 .pd .pd-row-t small { color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
-.pd .pd-doing { color: #3b3a38; font-weight: 600; }
+.pd .pd-doing { color: #3b3a38; font-weight: 600; font-size: 0.98rem; line-height: 1.4; }
 .pd .pd-row .mini-bar { margin-top: 0.15rem; }
 .pd .pd-row-doc { grid-template-columns: minmax(0, 1fr); }
 .pd .pd-row-done { background: #fbf9f5; }
@@ -91,7 +94,7 @@
 .pd .pd-consult-confirmed { border-left-color: #11aa5e; }
 .pd .pd-consult p { margin: 0 0 0.45rem; }
 .pd .pd-consult .consult-when { margin-bottom: 0.15rem; font-size: 1.1rem; }
-.pd .pd-consult .consult-when .hint { display: block; font-family: var(--sans); font-size: 0.9rem; font-weight: 400; }
+.pd .pd-consult .consult-when .hint { font-family: var(--sans); font-size: 0.9rem; font-weight: 400; }
 .pd .pd-day { display: inline-block; text-transform: capitalize; background: var(--teal); color: #fff; font-family: var(--sans); font-size: 0.82rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 999px; vertical-align: middle; }
 .pd .pd-meta, .pd .pd-topic { color: var(--muted); font-size: 0.95rem; }
 .pd .pd-topic { overflow-wrap: anywhere; }

@@ -151,3 +151,4 @@
 }
 @media (min-width: 641px) { .ux5-export-foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ux5-row a, .ux5-turncard, .ux5-loading { transition: none; } .ux5-row a:hover, .ux5-turncard:hover { transform: none; } }
+.ux5-export-foot a { display: inline-block; padding: 0.7rem 0; }
