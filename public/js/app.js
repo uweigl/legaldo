@@ -862,7 +862,12 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   // Legal words in service descriptions, guides and answers open a short definition where they stand
   const zones = document.querySelectorAll('.service p, article.wrap.narrow > p, #preguntas details p, .case-next p');
   if (zones.length && !location.pathname.startsWith('/glosario') && window.ldIndex) {
-    window.ldIndex().then((items) => {
+    // perf: the search index is large; fetch it once the page has loaded and the browser is idle, so it never
+    // competes with the page's own CSS, fonts and images on a slow connection.
+    new Promise((ok) => {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 3000 }) : setTimeout(ok, 300));
+      if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+    }).then(() => window.ldIndex()).then((items) => {
       const terms = items.filter((x) => x.u.startsWith('/glosario#') && x.t.length > 4).sort((a, b) => b.t.length - a.t.length);
       let made = 0; const used = new Set();
       const pop = el('div', 'term-pop'); pop.setAttribute('role', 'tooltip'); pop.id = 'term-pop'; pop.hidden = true; document.body.appendChild(pop);

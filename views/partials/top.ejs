@@ -28,13 +28,14 @@
   <% if (S.og.image) { %><meta name="twitter:image" content="<%= S.og.image %>"><% } %>
   <meta name="theme-color" content="#002d62">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/sound.js" defer></script>
-  <script src="/js/app.js" defer></script>
-  <script src="/js/polish.js" defer></script>
-  <script src="/js/leo-mind.js" defer></script>
-  <script src="/js/leo.js" defer></script>
-  <script src="/js/leo-talk.js" defer></script>
+  <%# asset() adds ?v=<content hash>, so these files can be cached for a year and still change with each deploy (src/perf.js). %>
+  <% const A = locals.asset || ((p) => p); %><link rel="stylesheet" href="<%= A('/css/style.css') %>">
+  <script src="<%= A('/js/sound.js') %>" defer></script>
+  <script src="<%= A('/js/app.js') %>" defer></script>
+  <script src="<%= A('/js/polish.js') %>" defer></script>
+  <script src="<%= A('/js/leo-mind.js') %>" defer></script>
+  <script src="<%= A('/js/leo.js') %>" defer></script>
+  <script src="<%= A('/js/leo-talk.js') %>" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content') %></a>
