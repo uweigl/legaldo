@@ -23,6 +23,7 @@ if (process.env.SMTP_HOST) {
     auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
   });
 }
+const HAS_BAR = !/\[/.test(firm.lawyer.bar || '');
 const FROM = process.env.MAIL_FROM || `${firm.name} <${firm.email}>`;
 
 // key: { es: [subject, body], en: [subject, body] }, each a function of params.
@@ -136,7 +137,7 @@ function notify(to, key, p = {}) {
     (lang === 'en' ? 'Open: ' : 'Abrir: ') + url,
     '',
     '—',
-    firm.name,
+    `${firm.name} · ${firm.lawyer.name}, ${lang === 'en' ? 'licensed Dominican lawyer' : 'abogada dominicana colegiada'}${HAS_BAR ? ` · ${firm.lawyer.bar}` : ''}`,
     lang === 'en'
       ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the portal.'
       : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use el portal.',

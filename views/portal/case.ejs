@@ -9,6 +9,7 @@
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
+  <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <%= tr('Su abogada', 'Your lawyer') %>: <strong><%= firm.lawyer.name %></strong><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %> · <%= tr('revisa y firma su caso personalmente, desde Santo Domingo.', 'reviews and signs your case personally, in Santo Domingo.') %></p>
 
   <% if (c.status === 'completed') { %>
   <div class="celebrate" role="status">

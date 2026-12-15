@@ -18,7 +18,7 @@
     <div><dt><%= tr('Oficina digital', 'Digital office') %></dt><dd><%= tr('Abierta las 24 horas, los 7 días de la semana: puede enviar su caso, documentos y mensajes a cualquier hora.', 'Open 24 hours a day, 7 days a week: you can send your case, documents and messages at any time.') %></dd></div>
     <div><dt><%= tr('Consultas con un abogado', 'Consultations with a lawyer') %></dt><dd><%= tr('De lunes a viernes, de 9:00 a. m. a 5:00 p. m., hora de Santo Domingo. Al agendar verá las horas también en su hora local.', 'Monday to Friday, 9:00 a.m. to 5:00 p.m., Santo Domingo time. When booking you also see the times in your local time.') %></dd></div>
     <div><dt><%= tr('Dónde estamos', 'Where we are') %></dt><dd><%= firm.address %>. <%= tr('Todo se hace en línea; no necesita visitar una oficina.', 'Everything is done online; you do not need to visit an office.') %></dd></div>
-    <div><dt><%= tr('Abogado responsable', 'Responsible lawyer') %></dt><dd><%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></dd></div>
+    <div><dt><%= tr('Abogada responsable', 'Responsible lawyer') %></dt><dd><%= firm.lawyer.name %><% if (has.bar) { %> · <%= firm.lawyer.bar %><% } %></dd></div>
   </dl>
   </details>
   <p><a href="/preguntas"><%= tr('Ver las preguntas frecuentes', 'See the frequently asked questions') %></a></p>

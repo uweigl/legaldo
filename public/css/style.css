@@ -304,7 +304,7 @@ tr:last-child td { border-bottom: 0; }
   .case-row .badge { grid-column: 2; grid-row: 1; justify-self: end; }
   .case-date { grid-column: 1 / -1; text-align: left; }
 }
-@media (max-width: 820px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: inline-block; font: inherit; font-weight: 600; background: none; border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.35rem 1rem; color: var(--ink); cursor: pointer; }
   .js .nav { display: none; }
   .nav, .js .nav.open { display: flex; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem 1.25rem 1.25rem; box-shadow: var(--shadow); }
@@ -1329,7 +1329,19 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .find-none { text-align: center; padding: 1.5rem 1rem 1.8rem; }
 .find-load { text-align: center; padding: 2rem; color: #6b7280; }
 .find-foot { margin: 0; padding: .5rem 1rem; font-size: .8rem; color: #6b7280; border-top: 1px solid rgba(0, 45, 98, .1); background: #f6f8fb; }
-@media (max-width: 1440px) { .find-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .find-btn { padding: .4rem .7rem; min-height: 44px; margin-right: 0; } }
+/* The search button is the magnifier alone (a word beside it wrapped badly); a tooltip says what it does */
+.find-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.find-btn { position: relative; padding: .4rem .7rem; min-height: 44px; min-width: 44px; justify-content: center; }
+@media (min-width: 1441px) { .find-btn { margin-right: .6rem; } }
+@media (max-width: 1440px) { .find-btn { margin-right: 0; } }
+.find-btn::after { content: attr(data-tip); position: absolute; top: calc(100% + 12px); left: 50%; z-index: 30; translate: -50% -6px; scale: .92; padding: .5rem .8rem; border-radius: 12px; background: var(--teal); color: #fff; font-size: .82rem; font-weight: 600; line-height: 1.3; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(0, 25, 60, .45); opacity: 0; pointer-events: none; transition: opacity .16s ease, translate .28s var(--spring, cubic-bezier(.2, 1.4, .4, 1)), scale .28s var(--spring, cubic-bezier(.2, 1.4, .4, 1)); }
+.find-btn::before { content: ""; position: absolute; top: calc(100% + 7px); left: 50%; z-index: 31; width: 11px; height: 11px; translate: -50% -6px; rotate: 45deg; border-radius: 2px; background: var(--teal); opacity: 0; pointer-events: none; transition: opacity .16s ease, translate .28s var(--spring, cubic-bezier(.2, 1.4, .4, 1)); }
+.find-btn:hover::after, .find-btn:focus-visible::after { opacity: 1; translate: -50% 0; scale: 1; transition-delay: .12s; }
+.find-btn:hover::before, .find-btn:focus-visible::before { opacity: 1; translate: -50% 0; transition-delay: .12s; }
+.find-btn:hover > span[aria-hidden] { display: inline-block; animation: find-wiggle .5s ease; }
+@keyframes find-wiggle { 30% { rotate: -14deg; } 60% { rotate: 10deg; } }
+@media (hover: none) { .find-btn::after, .find-btn::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .find-btn::after, .find-btn::before { transition: opacity .16s ease; } .find-btn:hover > span[aria-hidden] { animation: none; } }
 @media (max-width: 900px) { .find { margin-top: .75rem; max-height: calc(100dvh - 1.5rem); } .find-kind, .find-foot { display: none; } }
 .office-chip.is-live { animation: chip-live .6s var(--spring, ease); }
 @keyframes chip-live { from { transform: scale(.94); opacity: .4; } }
@@ -4103,3 +4115,23 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 @media (max-width: 560px) { .t8-next-svc { flex-direction: column; align-items: flex-start; } }
 /* Leo's instant reply under a client's message */
 .msg-leo { margin-top: .5rem; padding: .5rem .7rem; border-left: 3px solid #e9b13c; background: rgba(233, 177, 60, .1); border-radius: 0 6px 6px 0; font-size: .92em; }
+
+/* Who handles the case: the lawyer line on the home page, service pages and the client's case */
+.lawyer-line { display: flex; align-items: flex-start; gap: .65rem; max-width: 40rem; margin: 1rem 0 .4rem; padding: .75rem .95rem; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 45, 98, .14); border-left: 4px solid var(--teal); box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, .06)); font-size: .93rem; line-height: 1.45; color: var(--muted); }
+.lawyer-line strong { color: var(--ink); font-weight: 600; }
+.lawyer-line-seal { flex: none; font-size: 1.15rem; line-height: 1.3; }
+.case-lawyer { margin: .2rem 0 1rem; font-size: .93rem; color: var(--muted); }
+.case-lawyer strong { color: var(--ink); }
+/* Header links stay on one line ("Servicios y precios" broke in two): below 1121px they fold into the Menu button,
+   and above it the spacing is a little tighter */
+@media (min-width: 1121px) {
+  .nav a, .nav .btn, .nav button { white-space: nowrap; }
+  .nav { gap: 0.95rem; font-size: 0.93rem; }
+  .bar { gap: 0.7rem; }
+  .nav .btn { padding-inline: 0.9rem; }
+}
+/* Below 1121px the search button sits beside Menu at the right edge: its tooltip opens leftwards so it stays on screen */
+@media (max-width: 1120px) {
+  .find-btn::after { left: auto; right: -0.4rem; translate: 0 -6px; transform-origin: 90% 0; }
+  .find-btn:hover::after, .find-btn:focus-visible::after { translate: 0 0; }
+}
