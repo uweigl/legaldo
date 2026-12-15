@@ -178,8 +178,16 @@ An open case page (client or lawyer) asks `…/casos/:id/mensajes.json` every 12
 
 ## Wider catalog
 
-The catalog now has 173 services in 13 areas (three widenings: 49, 34 and 20 gap services). Added areas: immigration and citizenship, employee rights, claims and disputes, foreign investment and tourism, and documents and errands from a distance; plus compliance, family and real-estate additions. Every added service is "by quote" until the firm sets its fee. **Before launch the lawyer must confirm the firm takes each kind of matter** (criminal, labor litigation and immigration in particular) and check each description and the laws it names; remove from `config/services.js` whatever the firm does not offer.
+The catalog now has 717 services in 13 areas (six widenings; the last added 440 found by reviewing the practice slice by slice). Added areas: immigration and citizenship, employee rights, claims and disputes, foreign investment and tourism, and documents and errands from a distance; plus compliance, family and real-estate additions. Every service publishes a fee: its own price in `config/services.js`, or a tier from `config/fees.js` (a fixed amount, or a percentage for money claims and for purchases, sales and mergers). `node scripts/fee-schedule.js` writes the full list to `docs/fee-schedule.md`. **All fees are proposals until the lawyer confirms them.** **Before launch the lawyer must confirm the firm takes each kind of matter** (criminal, labor litigation and immigration in particular) and check each description and the laws it names; remove from `config/services.js` whatever the firm does not offer.
 
 ## Finding gaps from real demand
 
 When the quick search finds nothing, the words searched are noted (`/buscar/falta`, table `search_misses`): no account, no address, and any query containing a digit or `@` is dropped whole. The lawyer's dashboard lists them under "Lo que buscan y no encuentran", with the count of cases filed as "Otro asunto". This, not guesswork, should drive further additions to the catalog.
+
+## Search engines
+
+Each service (`/servicios/:id`), practice area (`/areas/:id`) and place (`/abogados/:slug`) has its own page with a title, description, canonical address, language alternates and structured data. `/preguntas` holds the FAQ, `/guias` the guides and `/glosario` the glossary. `/sitemap.xml` lists every public page; `robots.txt` blocks crawling outside production. Set `BASE_URL` to the real domain in production. The plan is in `docs/seo-plan.md`.
+
+## Speed
+
+`src/perf.js` compresses public text responses, sets cache lifetimes and sends preload headers. `PERF=off` turns it off. `node scripts/perf-check.js` measures the main pages.

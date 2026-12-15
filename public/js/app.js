@@ -990,3 +990,1479 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
   }
 })();
+
+
+/* ===== Merged UX layers (one section per review area) ===== */
+
+/* --- UX layer 1 --- */
+try {
+// UX agent 1: the first-time visitor's path (intake picker, sign-in, register, forgot, reset)
+(function () {
+  'use strict';
+  var en = document.documentElement.lang === 'en';
+  var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Intake: finding one service among a few hundred ----------
+  // Without this script the picker is a plain list of radio buttons by area. With it: a search that ranks,
+  // areas that open one at a time, and a summary of the choice that folds the list away.
+  (function picker() {
+    var pk = document.querySelector('[data-pk]');
+    if (!pk) return;
+    var q = function (sel) { return pk.querySelector(sel); };
+    var body = q('[data-pk-body]'), chosen = q('[data-pk-chosen]'), find = q('[data-pk-find]'), input = q('[data-pk-input]');
+    var clear = q('[data-pk-clear]'), status = q('[data-pk-status]'), tiles = q('[data-pk-tiles]'), results = q('[data-pk-results]');
+    var list = q('[data-pk-list]'), more = q('[data-pk-more]'), none = q('[data-pk-none]'), other = q('.pk-other'), quick = q('[data-pk-quick]');
+    if (!body || !chosen || !find || !input || !tiles || !results || !list || !other) return;
+    var groups = [].slice.call(pk.querySelectorAll('.pk-group'));
+    var radios = [].slice.call(pk.querySelectorAll('input[name="service"]'));
+    var form = pk.closest('form');
+    var T = pk.dataset;
+    var STOP = {}; 'de del la las el los un una unos unas y o a en con por para que mi mis su sus me se lo le al es quiero necesito tengo como hacer the an of to for my i in on and or need want how do with'.split(' ').forEach(function (w) { STOP[w] = 1; });
+
+    var items = [];
+    groups.forEach(function (g) {
+      [].slice.call(g.querySelectorAll('.pk-card')).forEach(function (label, i) {
+        var r = label.querySelector('input');
+        var sub = el('small', 'pk-sub');
+        sub.appendChild(el('b', '', r.dataset.areaName)); sub.appendChild(document.createTextNode(r.dataset.sum ? ' · ' + r.dataset.sum : ''));
+        label.querySelector('span').appendChild(sub);
+        items.push({ r: r, label: label, home: g.querySelector('.svc-cards'), i: i, name: norm(r.dataset.name), sum: norm(r.dataset.sum), kw: norm(label.dataset.kw), hints: (label.dataset.hints || '').split('|').filter(Boolean) });
+      });
+    });
+
+    // A polite announcement that survives the list being folded away
+    var live = el('p', 'sr-only'); live.setAttribute('role', 'status'); pk.appendChild(live);
+    var say = function (t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 60); };
+
+    var mode = 'browse', openArea = '', showAll = false, lastArrow = 0;
+    var checked = function () { return radios.filter(function (r) { return r.checked; })[0] || null; };
+    var syncValidity = function () { input.setCustomValidity(checked() ? '' : T.tNeed); };
+    var goTo = function (node) { if (node && node.scrollIntoView) node.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+
+    var sendHome = function () {
+      // Cards borrowed by the results list go back to their area, in catalog order
+      items.forEach(function (it) { if (it.label.parentNode !== it.home) it.moved = true; });
+      groups.forEach(function (g) {
+        var home = g.querySelector('.svc-cards');
+        if (!items.some(function (it) { return it.home === home && it.moved; })) return;
+        items.filter(function (it) { return it.home === home; }).forEach(function (it) { home.appendChild(it.label); it.moved = false; });
+      });
+    };
+
+    var setMode = function (m, area) {
+      mode = m; openArea = m === 'area' ? area : '';
+      if (m !== 'search') sendHome();
+      pk.dataset.mode = m;
+      tiles.hidden = m !== 'browse';
+      results.hidden = m !== 'search';
+      if (quick) quick.hidden = m !== 'browse';
+      groups.forEach(function (g) {
+        var on = m === 'area' && g.dataset.area === area;
+        g.classList.toggle('is-open', on);
+        var back = g.querySelector('[data-pk-back]'); if (back) back.hidden = !on;
+      });
+      if (m === 'search') results.after(other); else find.after(other);
+      if (m !== 'search') status.textContent = '';
+    };
+
+    var score = function (it, tokens, whole) {
+      var total = 0, hint = false;
+      for (var h = 0; h < it.hints.length; h++) {
+        var w = it.hints[h];
+        if (whole.indexOf(w) > -1 || (whole.length >= 4 && w.indexOf(whole) === 0) || (tokens.length > 1 && tokens.every(function (x) { return x.length > 3 && w.indexOf(x) > -1; }))) { hint = true; break; }
+      }
+      for (var t = 0; t < tokens.length; t++) {
+        var tok = tokens[t], alt = tok.length > 4 && /s$/.test(tok) ? tok.replace(/e?s$/, '') : tok, best = 0;
+        [tok, alt].forEach(function (x) {
+          var at = it.name.indexOf(x);
+          if (at > -1) best = Math.max(best, at === 0 || /[^a-z0-9]/.test(it.name.charAt(at - 1)) ? 30 : 20);
+          else if (it.sum.indexOf(x) > -1) best = Math.max(best, 8);
+          else if (it.kw.indexOf(x) > -1) best = Math.max(best, 2);
+        });
+        if (!best && !hint) return 0;
+        total += best;
+      }
+      return total / tokens.length + (hint ? 60 : 0);
+    };
+
+    var search = function () {
+      var raw = input.value.trim(), whole = norm(raw).replace(/[^a-z0-9ñ]+/g, ' ').trim();
+      clear.hidden = !raw;
+      if (!whole) { if (mode === 'search') setMode('browse'); return; }
+      var tokens = whole.split(' ').filter(function (w) { return !STOP[w] && w.length > 1; });
+      if (!tokens.length) tokens = whole.split(' ');
+      var hits = items.map(function (it) { return { it: it, sc: score(it, tokens, whole) }; }).filter(function (x) { return x.sc > 0; })
+        .sort(function (a, b) { return b.sc - a.sc; });
+      // Close matches first; loose ones (found only in an area's general words) wait behind "show more"
+      var strong = hits.filter(function (x) { return x.sc >= 20; });
+      var first = (strong.length ? strong : hits).slice(0, 6);
+      var shown = showAll ? hits.slice(0, 40) : first;
+      setMode('search');
+      sendHome();
+      shown.forEach(function (x) { list.appendChild(x.it.label); });
+      var rest = Math.min(hits.length, 40) - shown.length;
+      more.hidden = rest <= 0; if (rest > 0) more.textContent = T.tMore.replace('{n}', rest);
+      none.hidden = hits.length > 0;
+      if (!hits.length) none.querySelector('[data-pk-none-text]').textContent = T.tNone.replace('{q}', raw);
+      status.textContent = !hits.length ? '' : hits.length === 1 ? T.tOne : T.tResults.replace('{n}', hits.length);
+      if (!hits.length) say(T.tNone.replace('{q}', raw));
+    };
+
+    var fold = function (focus) {
+      var r = checked(); if (!r) return;
+      q('[data-pk-name]').textContent = r.dataset.name;
+      q('[data-pk-price]').textContent = r.dataset.price || '';
+      var time = q('[data-pk-time]'); time.textContent = r.dataset.time || ''; time.hidden = !r.dataset.time;
+      var sum = q('[data-pk-sum]'); sum.textContent = r.dataset.sum || ''; sum.hidden = !r.dataset.sum;
+      chosen.hidden = false; body.hidden = true; pk.classList.add('is-chosen');
+      syncValidity();
+      // The sign-in detour comes back to this same service
+      document.querySelectorAll('a[data-pk-signin]').forEach(function (a) {
+        try { var u = new URL(a.href); u.searchParams.set('next', '/empezar?servicio=' + r.value); a.href = u.pathname + u.search; } catch (e) { /* keep the link as it is */ }
+      });
+      if (r.value !== 'otro') {
+        var seen = (store.get('ld-ux1-recent') || []).filter(function (x) { return x && x.id !== r.value; });
+        seen.unshift({ id: r.value, t: Date.now() }); store.set('ld-ux1-recent', seen.slice(0, 4));
+      }
+      if (focus) {
+        say(T.tPicked.replace('{s}', r.dataset.name));
+        chosen.classList.remove('pk-pop'); void chosen.offsetWidth; chosen.classList.add('pk-pop');
+        chosen.focus({ preventScroll: true }); goTo(pk);
+      }
+    };
+
+    var unfold = function () {
+      chosen.hidden = true; body.hidden = false; pk.classList.remove('is-chosen');
+      input.value = ''; clear.hidden = true; showAll = false; sendHome();
+      var r = checked(), g = r && r.closest('.pk-group');
+      if (g) { setMode('area', g.dataset.area); r.focus(); }
+      else { setMode('browse'); input.focus(); }
+    };
+
+    var pick = function (id, focus) {
+      var r = radios.filter(function (x) { return x.value === id; })[0]; if (!r) return;
+      r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
+      fold(focus);
+    };
+
+    // ---- wiring ----
+    radios.forEach(function (r) { r.required = false; });
+    pk.classList.add('pk-js');
+    find.hidden = false;
+
+    var timer = 0;
+    input.addEventListener('input', function () { showAll = false; syncValidity(); clearTimeout(timer); timer = setTimeout(search, 90); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; search(); return; }
+      if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+      if (e.key === 'Enter') e.preventDefault(); // never send the whole form from the search box
+      clearTimeout(timer); search();
+      var target = mode === 'search' ? (list.querySelector('input') || none.querySelector('button')) : null;
+      if (target) { e.preventDefault(); target.focus(); }
+    });
+    clear.addEventListener('click', function () { input.value = ''; search(); input.focus(); });
+    more.addEventListener('click', function () {
+      var n = list.children.length; showAll = true; search();
+      var next = list.children[n]; if (next) next.querySelector('input').focus();
+    });
+
+    pk.addEventListener('keydown', function (e) {
+      if (!e.target.matches || !e.target.matches('input[name="service"]')) return;
+      if (/^Arrow/.test(e.key)) lastArrow = Date.now();
+      if (e.key === 'Enter') { e.preventDefault(); if (!e.target.checked) { e.target.checked = true; e.target.dispatchEvent(new Event('change', { bubbles: true })); } fold(true); }
+    });
+    pk.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.matches('input[name="service"]')) {
+        // Arrow keys move the selection one by one without folding the list; a tap, click, Space or Enter confirms
+        if (Date.now() - lastArrow > 150) fold(true);
+        return;
+      }
+      var b = t.closest('button'); if (!b || !pk.contains(b)) return;
+      if (b.matches('.pk-tile')) {
+        setMode('area', b.dataset.area);
+        var g = groups.filter(function (x) { return x.dataset.area === b.dataset.area; })[0], h = g && g.querySelector('h3');
+        if (h) { say(T.tIn.replace('{n}', g.querySelectorAll('.pk-card').length).replace('{a}', h.textContent.trim())); h.focus({ preventScroll: true }); goTo(g); }
+      } else if (b.hasAttribute('data-pk-back')) {
+        var was = openArea; input.value = ''; clear.hidden = true; setMode('browse');
+        var tile = was && tiles.querySelector('.pk-tile[data-area="' + was + '"]');
+        if (tile) tile.focus({ preventScroll: true }); else input.focus({ preventScroll: true });
+        goTo(pk);
+      } else if (b.dataset.pkPick) {
+        pick(b.dataset.pkPick, true);
+      } else if (b.dataset.pkQ) {
+        input.value = b.dataset.pkQ; showAll = false; search();
+        var firstHit = list.querySelector('input'); if (firstHit) firstHit.focus({ preventScroll: true });
+        goTo(pk);
+      } else if (b.hasAttribute('data-pk-change')) {
+        unfold(); goTo(pk);
+      }
+    });
+    // A choice made elsewhere (Leo's proposal under the description, a remembered service) folds the list too
+    pk.addEventListener('change', function (e) {
+      if (!e.target.matches('input[name="service"]')) return;
+      syncValidity();
+      if (!pk.contains(document.activeElement) || body.hidden) fold(false);
+    });
+    // Leaving the list by keyboard with something selected folds it
+    body.addEventListener('focusout', function (e) {
+      if (!checked() || body.hidden) return;
+      var to = e.relatedTarget; if (to && !pk.contains(to)) fold(false);
+    });
+
+    // Seen before on this device (never sent to the server)
+    var recentBox = q('[data-pk-recent]');
+    if (recentBox) {
+      var ids = (store.get('ld-ux1-recent') || []).filter(function (x) { return x && x.t && Date.now() - x.t < 30 * 864e5; }).map(function (x) { return x.id; });
+      var lastSvc = store.get('ld-last-service'); if (lastSvc && lastSvc.id && Date.now() - lastSvc.t < 14 * 864e5 && ids.indexOf(lastSvc.id) < 0) ids.unshift(lastSvc.id);
+      var known = ids.map(function (id) { return radios.filter(function (r) { return r.value === id && id !== 'otro'; })[0]; }).filter(Boolean).slice(0, 3);
+      if (known.length) {
+        recentBox.appendChild(el('span', 'pk-quick-k', T.tRecent + ':'));
+        known.forEach(function (r) { var b = el('button', 'chip pk-chip', r.dataset.name); b.type = 'button'; b.dataset.pkPick = r.value; recentBox.appendChild(document.createTextNode(' ')); recentBox.appendChild(b); });
+        recentBox.hidden = false;
+      }
+    }
+
+    setMode('browse');
+    if (checked()) fold(false);
+    else if (pk.dataset.open) setMode('area', pk.dataset.open);
+    syncValidity();
+    if (form) form.addEventListener('submit', function () { syncValidity(); }, true);
+  })();
+
+  // ---------- Account forms: sign in, register, forgot, reset, and the account step of intake ----------
+  (function account() {
+    var forms = [].slice.call(document.querySelectorAll('form[action="/empezar"], form[action="/registro"], form[action="/ingresar"], form[action="/recuperar"], form[action^="/restablecer/"]'));
+    if (!forms.length && !document.querySelector('[data-ux1-sent]')) return;
+
+    forms.forEach(function (form) {
+      var pw = form.querySelector('input[name="password"]');
+      if (pw) {
+        // Caps Lock is the usual reason a correct password is refused
+        var caps = el('p', 'ux1-caps', en ? 'Caps Lock is on.' : 'Las mayúsculas están activadas (Bloq Mayús).');
+        caps.hidden = true; caps.setAttribute('role', 'status');
+        var hostField = pw.closest('.field') || pw.parentNode; hostField.appendChild(caps);
+        var check = function (e) { if (e.getModifierState) caps.hidden = !e.getModifierState('CapsLock'); };
+        pw.addEventListener('keydown', check); pw.addEventListener('keyup', check);
+        pw.addEventListener('blur', function () { caps.hidden = true; });
+        // After an error the password box comes back empty: say so instead of leaving it to be discovered
+        if (document.querySelector('[data-errors]') && !pw.value && pw.autocomplete === 'new-password') {
+          var again = el('p', 'ux1-again', en ? 'For your security we did not keep the password: please type it again.' : 'Por seguridad no conservamos la contraseña: escríbala de nuevo.');
+          again.id = 'ux1-again'; hostField.appendChild(again);
+          pw.setAttribute('aria-describedby', ((pw.getAttribute('aria-describedby') || '') + ' ux1-again').trim());
+          pw.addEventListener('input', function () { again.remove(); }, { once: true });
+        }
+      }
+      // The email typed at sign-in follows the visitor to "forgot my password" and back
+      var email = form.querySelector('input[name="email"]');
+      if (email && /^\/(ingresar|recuperar)$/.test(form.getAttribute('action'))) {
+        if (!email.value && session.get('ld-ux1-email')) email.value = session.get('ld-ux1-email');
+        var keep = function () { if (email.value.trim()) session.set('ld-ux1-email', email.value.trim()); };
+        email.addEventListener('change', keep); form.addEventListener('submit', keep);
+        document.querySelectorAll('a[href="/recuperar"], a[href^="/ingresar"]').forEach(function (a) { a.addEventListener('click', keep); });
+      }
+    });
+
+    // "We sent a link": name the address, so a typo is noticed right away
+    var sent = document.querySelector('[data-ux1-sent]'), addr = session.get('ld-ux1-email');
+    if (sent && addr) { sent.querySelector('strong').textContent = addr; sent.hidden = false; }
+  })();
+})();
+} catch (e) { if (window.console) console.error("ux layer 1", e); }
+
+/* --- UX layer 2 --- */
+try {
+// UX agent 2: the client's home in the portal (/portal)
+(function () {
+  var root = document.querySelector('[data-pd]');
+  if (!root) return;
+
+  // A tapped row dims at once, so a slow connection never looks like a missed tap.
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('.pd-row, .pd-todo-list a');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    a.classList.add('pd-opening');
+    a.setAttribute('aria-busy', 'true');
+  });
+  // Coming back with the browser's back button must not leave it dimmed.
+  window.addEventListener('pageshow', function () {
+    root.querySelectorAll('.pd-opening').forEach(function (a) { a.classList.remove('pd-opening'); a.removeAttribute('aria-busy'); });
+  });
+
+  // Summary chips jump to a section on the same page: move focus there too, so keyboard and screen-reader users land with it.
+  root.querySelectorAll('.pd-chip[href^="#"]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var t = document.getElementById(chip.getAttribute('href').slice(1));
+      if (!t) return;
+      var d = t.closest('details');
+      if (d) d.open = true;
+      t.setAttribute('tabindex', '-1');
+      t.focus({ preventScroll: true });
+    });
+  });
+})();
+} catch (e) { if (window.console) console.error("ux layer 2", e); }
+
+/* --- UX layer 3 --- */
+try {
+// UX agent 3: message thread on the case pages
+(function () {
+  var list = document.querySelector('[data-thread]');
+  if (!list) return;
+
+  // A long conversation scrolls inside its own box and opens on the newest message, so the reply box stays close.
+  var LONG = 7, hint = null;
+  var nearEnd = function () { return list.scrollHeight - list.scrollTop - list.clientHeight < 140; };
+  var toEnd = function () { list.scrollTop = list.scrollHeight; };
+  var fit = function (stick) {
+    if (list.children.length < LONG) return;
+    var first = !list.classList.contains('thread-long');
+    list.classList.add('thread-long');
+    if (first && list.dataset.ux3Earlier) {
+      hint = document.createElement('p'); hint.className = 'thread-hint'; hint.textContent = list.dataset.ux3Earlier;
+      list.before(hint);
+    }
+    if (first || stick) toEnd();
+  };
+  fit(true);
+  if (window.MutationObserver) {
+    var wasNear = true;
+    list.addEventListener('scroll', function () { wasNear = nearEnd(); }, { passive: true });
+    new MutationObserver(function () { var mine = list.lastElementChild && list.lastElementChild.classList.contains('msg-mine'); fit(wasNear || mine); }).observe(list, { childList: true });
+  }
+
+  // Count down only when the limit is near
+  var box = document.querySelector('#msg-body[data-ux3-count]'), out = document.getElementById('msg-count');
+  if (box && out) {
+    var max = Number(box.getAttribute('maxlength')) || 5000;
+    box.addEventListener('input', function () {
+      var left = max - box.value.length;
+      out.hidden = left > 500;
+      out.classList.toggle('is-low', left <= 50);
+      if (left <= 500) out.textContent = box.dataset.ux3Count.replace('{n}', left);
+    });
+  }
+})();
+} catch (e) { if (window.console) console.error("ux layer 3", e); }
+
+/* --- UX layer 4 --- */
+try {
+// UX agent 4: booking, signing, signature record, public verifier
+(function () {
+  'use strict';
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const DR_OFFSET_MIN = 240; // Santo Domingo is UTC-4 all year
+  const DR_TZ = 'America/Santo_Domingo';
+  const zoneName = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } };
+  const zoneCity = () => zoneName().split('/').pop().replace(/_/g, ' ');
+  const dayKey = (d, tz) => new Intl.DateTimeFormat('en-CA', tz ? { timeZone: tz } : {}).format(d);
+  const timeFmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
+  const fullFmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  const away = (d) => d.getTimezoneOffset() !== DR_OFFSET_MIN;
+  // Deferred scripts run before DOMContentLoaded: wait for it, so this runs after the main script has set the page up
+  const ready = (fn) => (document.readyState === 'complete' ? fn() : document.addEventListener('DOMContentLoaded', fn));
+
+  // ---------- Booking ----------
+  ready(function booking() {
+    const form = document.querySelector('[data-ux4-book]');
+    // The consultation being changed: add the visitor's own time
+    document.querySelectorAll('time[data-ux4-local]').forEach((el) => {
+      const d = new Date(el.dateTime);
+      if (isNaN(d) || !away(d)) return;
+      const s = document.createElement('span'); s.className = 'hint';
+      s.textContent = ' · ' + el.dataset.ux4Local + ': ' + fullFmt.format(d);
+      el.parentNode.parentNode.appendChild(s);
+    });
+    if (!form) return;
+
+    // 1. Say plainly whose clock the times are on
+    const slots = [...form.querySelectorAll('input[name="slot"]')];
+    const tz = document.getElementById('ux4-tz');
+    const first = slots[0] && new Date(slots[0].value);
+    let isAway = false;
+    form.querySelectorAll('.ux4-mine').forEach((el) => {
+      const d = new Date(el.dataset.iso);
+      if (!away(d)) return;
+      isAway = true;
+      const other = dayKey(d, DR_TZ) !== dayKey(d);
+      el.textContent = (other ? new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(d) + ' ' : '') + timeFmt.format(d) + ' ' + (tz ? tz.dataset.mine : '');
+    });
+    if (tz && first) {
+      const diff = DR_OFFSET_MIN - first.getTimezoneOffset(); // minutes the visitor is ahead of Santo Domingo
+      if (diff === 0) tz.textContent = '🌎 ' + tz.textContent.replace(/^🌎\s*/, '') + ' ' + tz.dataset.same;
+      else {
+        const abs = Math.abs(diff), h = Math.floor(abs / 60), m = abs % 60;
+        const dur = (h ? h + ' ' + (lang === 'en' ? (h === 1 ? 'hour' : 'hours') : (h === 1 ? 'hora' : 'horas')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
+        tz.textContent = '🌎 ' + (diff > 0 ? tz.dataset.ahead : tz.dataset.behind).replace('{d}', dur).replace('{z}', zoneCity() || '?');
+        tz.classList.add('is-away');
+      }
+    }
+
+    // 2. Fewer day buttons at once: the first six, the rest one tap away
+    const tabs = document.getElementById('day-tabs');
+    const buttons = tabs ? [...tabs.querySelectorAll('.day-tab')] : [];
+    const days = [...form.querySelectorAll('.day')];
+    const showDay = (date) => {
+      days.forEach((d) => { d.hidden = d.dataset.day !== date; const h = d.querySelector('h3'); if (h) h.hidden = true; });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === date)));
+    };
+    let more = null;
+    const revealAll = () => { buttons.forEach((b) => { b.hidden = false; }); if (more) { more.remove(); more = null; } };
+    if (tabs) {
+      tabs.hidden = false;
+      buttons.forEach((b) => b.addEventListener('click', () => showDay(b.dataset.day)));
+      const LIMIT = 6;
+      if (buttons.length > LIMIT + 2) {
+        buttons.slice(LIMIT).forEach((b) => { b.hidden = true; });
+        more = document.createElement('button');
+        more.type = 'button'; more.className = 'ux4-more-days';
+        more.textContent = tabs.dataset.more + ' (' + (buttons.length - LIMIT) + ')';
+        more.addEventListener('click', () => { const next = buttons[LIMIT]; revealAll(); if (next) next.focus(); });
+        tabs.appendChild(more);
+      }
+      if (buttons[0]) showDay(buttons[0].dataset.day);
+    }
+    // A required radio hidden in another day cannot show the browser's own message: open its day first
+    form.addEventListener('invalid', (e) => {
+      if (e.target.name !== 'slot' || form.querySelector('input[name="slot"]:checked')) return;
+      const open = days.find((d) => !d.hidden) || days[0];
+      if (open) open.scrollIntoView({ block: 'center' });
+    }, true);
+
+    // 3. The summary repeats day, time, both clocks and the way to meet
+    const sum = document.getElementById('ux4-summary');
+    const paint = () => {
+      const s = form.querySelector('input[name="slot"]:checked');
+      if (!sum || !s) return;
+      const d = new Date(s.value);
+      sum.querySelector('[data-when]').textContent = s.dataset.slotLabel;
+      sum.querySelector('[data-dr-label]').textContent = '(' + sum.dataset.dr + ')';
+      const mine = sum.querySelector('[data-mine-line]');
+      mine.hidden = !away(d);
+      if (away(d)) mine.textContent = sum.dataset.mine + ': ' + fullFmt.format(d) + (zoneCity() ? ' (' + zoneCity() + ')' : '');
+      const mode = form.querySelector('input[name="mode"]:checked');
+      const label = mode && mode.closest('label');
+      sum.querySelector('[data-mode-line]').textContent = label ? label.textContent.replace(/\s+/g, ' ').trim() : '';
+      sum.hidden = false;
+    };
+    form.addEventListener('change', (e) => { if (e.target.name === 'slot' || e.target.name === 'mode') paint(); });
+
+    // 4. If the request bounces (time just taken, missing number), come back to the same day with the same answers
+    const KEY = 'ux4-book';
+    const store = (() => { try { return window.sessionStorage; } catch (_) { return null; } })();
+    form.addEventListener('submit', () => {
+      const s = form.querySelector('input[name="slot"]:checked'), c = form.querySelector('#case_id'), ph = form.querySelector('#book-phone');
+      const day = s && s.closest('.day');
+      try { store && store.setItem(KEY, JSON.stringify({ day: day ? day.dataset.day : '', caseId: c ? c.value : '', phone: ph ? ph.value : '', at: Date.now() })); } catch (_) { /* private mode */ }
+    });
+    let saved = null;
+    try { saved = store && JSON.parse(store.getItem(KEY)); store && store.removeItem(KEY); } catch (_) { saved = null; }
+    if (saved && Date.now() - saved.at < 10 * 60e3 && document.querySelector('.flash-error')) {
+      const b = buttons.find((x) => x.dataset.day === saved.day);
+      if (b) { if (b.hidden) revealAll(); showDay(saved.day); }
+      const c = form.querySelector('#case_id'), ph = form.querySelector('#book-phone');
+      if (c && !c.disabled && saved.caseId && [...c.options].some((o) => o.value === saved.caseId)) c.value = saved.caseId;
+      if (ph && saved.phone) ph.value = saved.phone;
+    }
+  });
+
+  // ---------- Portal home: let the client change a consultation, and ask before cancelling ----------
+  ready(function upcoming() {
+    document.querySelectorAll('form[action^="/portal/consultas/"][action$="/cancelar"]').forEach((f) => {
+      const id = (f.getAttribute('action').match(/consultas\/(\d+)\/cancelar/) || [])[1];
+      if (!id || f.querySelector('.ux4-change')) return;
+      if (!f.dataset.confirm) f.dataset.confirm = lang === 'en' ? 'Cancel this consultation? The time will be offered to other clients.' : '¿Cancelar esta consulta? El horario quedará libre para otros clientes.';
+      const a = document.createElement('a');
+      a.className = 'ux4-change'; a.href = '/portal/consulta?cambiar=' + id;
+      a.textContent = lang === 'en' ? 'Change day or time' : 'Cambiar día u hora';
+      const btn = f.querySelector('button');
+      f.insertBefore(a, btn);
+    });
+  });
+
+  // ---------- Signing ----------
+  ready(function signing() {
+    // Phones whose browser cannot show a PDF inside a page (Chrome on Android): no empty grey box
+    const view = document.querySelector('[data-ux4-pdf]');
+    if (view && navigator.pdfViewerEnabled === false) {
+      view.hidden = true;
+      const hint = document.querySelector('[data-ux4-pdf-hint]'), off = document.querySelector('[data-ux4-pdf-off]'), open = document.querySelector('[data-ux4-open]');
+      if (hint) hint.hidden = true;
+      if (off) off.hidden = false;
+      if (open) { open.classList.remove('btn-ghost'); }
+    }
+    const form = document.querySelector('[data-ux4-sign]');
+    if (!form) return;
+    const input = form.querySelector('#name'), out = form.querySelector('#name-match');
+    if (!input || !out) return;
+    const norm = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const want = norm(input.dataset.expect);
+    const check = (final) => {
+      const got = norm(input.value);
+      const ok = got === want;
+      out.classList.toggle('is-ok', ok);
+      // While typing, only good news; the "not yet" note waits until the field is left
+      const no = !ok && got && (final || !want.startsWith(got));
+      out.classList.toggle('is-no', !!no);
+      out.textContent = ok ? out.dataset.ok : no ? out.dataset.no : '';
+    };
+    input.addEventListener('input', () => check(false));
+    input.addEventListener('blur', () => check(true));
+    if (input.value) check(true);
+  });
+
+  // ---------- Verifier ----------
+  ready(function verifier() {
+    const input = document.querySelector('.ux4-verify #huella'), count = document.querySelector('[data-ux4-count]');
+    if (!input || !count) return;
+    const paint = () => {
+      const n = input.value.replace(/\s/g, '').length;
+      count.textContent = n && n !== 64 ? count.dataset.tpl.replace('{n}', n) : '';
+    };
+    input.addEventListener('input', paint);
+    input.addEventListener('paste', () => setTimeout(() => { input.value = input.value.replace(/\s/g, ''); paint(); }));
+  });
+})();
+} catch (e) { if (window.console) console.error("ux layer 4", e); }
+
+/* --- UX layer 5 --- */
+try {
+// UX agent 5: lawyer overview lists (cases, clients). Search as you type and instant filters; without this
+// script the same form works with its buttons.
+(function () {
+  var form = document.querySelector('[data-ux5-form]');
+  var results = document.querySelector('[data-ux5-results]');
+  if (!form || !results || !window.fetch || !window.DOMParser) return;
+  document.documentElement.classList.add('ux5-js');
+
+  var more = form.querySelector('[data-ux5-more]');
+  if (more && window.matchMedia('(min-width: 900px)').matches) more.open = true;
+
+  var seq = 0, timer = null;
+  function urlFor() {
+    var p = new URLSearchParams();
+    new FormData(form).forEach(function (v, k) { if (v && !(k === 'orden' && v === 'prioridad')) p.set(k, v); });
+    var s = p.toString();
+    return form.getAttribute('action') + (s ? '?' + s : (form.querySelector('[name=ver]') ? '?ver=activos' : ''));
+  }
+  function load(url, keepFocus) {
+    var mine = ++seq;
+    results.classList.add('ux5-loading');
+    results.setAttribute('aria-busy', 'true');
+    fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (mine !== seq) return;
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var next = doc.querySelector('[data-ux5-results]');
+        if (!next) { location.href = url; return; }
+        results.innerHTML = next.innerHTML;
+        // Tabs and their counts depend on the search too.
+        var tabs = form.querySelector('.ux5-tabs'), newTabs = doc.querySelector('.ux5-tabs');
+        if (tabs && newTabs) tabs.innerHTML = newTabs.innerHTML;
+        document.querySelectorAll('.ux5-export, .ux5-export-foot a').forEach(function (a) {
+          var n = doc.querySelector('.ux5-export'); if (n) a.setAttribute('href', n.getAttribute('href'));
+        });
+        try { history.replaceState(null, '', url); } catch (e) { /* ignore */ }
+      })
+      .catch(function () { if (!keepFocus) location.href = url; })
+      .then(function () { if (mine === seq) { results.classList.remove('ux5-loading'); results.removeAttribute('aria-busy'); } });
+  }
+
+  var q = form.querySelector('[data-ux5-q]');
+  if (q) q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { load(urlFor(), true); }, 220);
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); load(urlFor(), true); if (q) q.blur(); });
+  form.querySelectorAll('[data-ux5-auto]').forEach(function (sel) {
+    sel.addEventListener('change', function () { load(urlFor(), true); });
+  });
+  // "Show more" keeps her place in the list instead of reloading the page.
+  results.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ux5-swap]');
+    if (!a) return;
+    e.preventDefault();
+    load(a.getAttribute('href'), true);
+  });
+})();
+} catch (e) { if (window.console) console.error("ux layer 5", e); }
+
+/* --- UX layer 6 --- */
+try {
+// UX agent 6: the lawyer's working screens (one case, consultations)
+(function () {
+  'use strict';
+  var en = document.documentElement.lang === 'en';
+  var t = function (es, e) { return en ? e : es; };
+  var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
+  var fmt = function (n, cur) { return (cur === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(n); };
+  // Same reading of amounts as the server (src/format.js parseAmount)
+  var parseAmount = function (v) {
+    var raw = String(v || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.'); else raw = raw.replace(/,/g, '');
+    return /^\d+(\.\d+)?$/.test(raw) ? Math.round(Number(raw)) : NaN;
+  };
+
+  // ---------- One case ----------
+  var who = document.querySelector('[data-ux6-case]');
+  if (who) (function () {
+    var prefix = 'ux6:' + who.dataset.ux6Case + ':';
+
+    // 1. What she typed in one form survives sending another form (each send reloads the page)
+    var fields = [].slice.call(document.querySelectorAll('#amount, #currency, #qnote, #note, #notes, #ask-what, #msg-body, input[name="status"], .ux6-picks input'));
+    var keyOf = function (el) { return prefix + (el.type === 'radio' ? 'status' : el.type === 'checkbox' ? 'pick' + el.value : el.id); };
+    var initial = function (el) { return el.type === 'radio' ? (document.querySelector('input[name="status"][checked]') || {}).value || '' : el.type === 'checkbox' ? (el.defaultChecked ? '1' : '') : el.tagName === 'SELECT' ? (([].filter.call(el.options, function (o) { return o.defaultSelected; })[0] || el.options[0]).value) : el.defaultValue; };
+    var current = function (el) { return el.type === 'radio' ? (document.querySelector('input[name="status"]:checked') || {}).value || '' : el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value; };
+    var failed = !!document.querySelector('.flash-error');
+    // Fields of a form that was just sent: kept only if the server refused it
+    var pending = (store.get(prefix + 'pending') || '').split('|').filter(Boolean);
+    store.del(prefix + 'pending');
+    if (!failed) pending.forEach(function (k) { store.del(k); });
+    var restored = [];
+    fields.forEach(function (el) {
+      var k = keyOf(el), saved = store.get(k);
+      if (saved === null || saved === initial(el)) { if (saved !== null) store.del(k); return; }
+      if (el.type === 'radio') { if (el.value === saved) { el.checked = true; restored.push(el); } }
+      else if (el.type === 'checkbox') { el.checked = saved === '1'; restored.push(el); }
+      else { el.value = saved; restored.push(el); }
+    });
+    // A draft of the fee form must be visible, not folded away
+    restored.forEach(function (el) {
+      var d = el.closest('details'); if (d) d.open = true;
+      if (el.type === 'radio' || el.type === 'checkbox' || el.dataset.ux6Noted) return;
+      var form = el.closest('form'); if (!form || form.querySelector('.ux6-restored')) return;
+      var p = document.createElement('p'); p.className = 'ux6-restored'; p.setAttribute('role', 'status');
+      p.textContent = '↩︎ ' + t('Recuperamos lo que estaba escribiendo aquí; aún no se ha enviado. ', 'We brought back what you were writing here; it has not been sent yet. ');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = t('Descartar', 'Discard');
+      b.addEventListener('click', function () {
+        [].forEach.call(form.querySelectorAll('input, textarea, select'), function (f) {
+          if (fields.indexOf(f) < 0) return; store.del(keyOf(f));
+          if (f.type === 'radio') f.checked = f.defaultChecked; else if (f.type === 'checkbox') f.checked = f.defaultChecked; else if (f.tagName === 'SELECT') f.value = initial(f); else f.value = f.defaultValue;
+          f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        p.remove();
+      });
+      p.appendChild(b); form.insertBefore(p, form.firstChild);
+    });
+    var save = function (e) {
+      var el = e.target; if (fields.indexOf(el) < 0) return;
+      var v = current(el), k = keyOf(el);
+      if (v === initial(el)) store.del(k); else store.set(k, v);
+    };
+    document.addEventListener('input', save); document.addEventListener('change', save);
+    // Runs after app.js has asked for confirmation: a cancelled send keeps its draft as it is
+    document.addEventListener('submit', function (e) {
+      if (e.defaultPrevented && !e.target.matches('#mensajes form')) return;
+      var keys = [].map.call(e.target.querySelectorAll('input, textarea, select'), function (f) { return fields.indexOf(f) >= 0 ? keyOf(f) : ''; }).filter(Boolean);
+      if (keys.length) store.set(prefix + 'pending', keys.join('|'));
+    });
+
+    // 2. Fee: show exactly what the client will read, and ask before sending
+    var fee = document.querySelector('[data-ux6-fee]');
+    if (fee) {
+      var amount = fee.querySelector('#amount'), cur = fee.querySelector('#currency'), out = fee.querySelector('.ux6-fee-preview'), btn = fee.querySelector('button[type=submit]');
+      var prev = Number(fee.dataset.prev) || 0, prevCur = fee.dataset.prevCur, pub = Number(fee.dataset.published) || 0;
+      var touched = false;
+      var check = function () {
+        var n = parseAmount(amount.value), c = cur.value === 'USD' ? 'USD' : 'DOP', warn = [];
+        out.hidden = false; out.className = 'ux6-fee-preview';
+        if (!amount.value.trim()) { out.hidden = true; delete btn.dataset.confirm; return; }
+        if (!isFinite(n) || n <= 0 || n > 1e9) {
+          out.classList.add('is-bad'); out.textContent = '✋ ' + t('No se entiende el monto. Escríbalo solo con números, por ejemplo 50000.', 'The amount is not clear. Type digits only, for example 50000.');
+          amount.setAttribute('aria-invalid', 'true'); delete btn.dataset.confirm; return;
+        }
+        amount.removeAttribute('aria-invalid');
+        var name = c === 'USD' ? t('dólares estadounidenses', 'US dollars') : t('pesos dominicanos', 'Dominican pesos');
+        if (c === 'USD' && n >= 20000) warn.push(t('Es un monto alto para dólares. ¿Seguro que no son pesos?', 'That is a large amount for dollars. Are you sure it is not pesos?'));
+        if (c === 'DOP' && n < 500) warn.push(t('Es un monto muy bajo para pesos. ¿Falta algún cero, o son dólares?', 'That is a very low amount for pesos. Is a zero missing, or is it dollars?'));
+        var ref = prev && prevCur === c ? prev : (c === 'DOP' ? pub : 0);
+        if (ref && (n >= ref * 5 || n * 5 <= ref)) warn.push(t('Es muy distinto de ' + fmt(ref, c) + (ref === prev ? ', el monto anterior.' : ', el precio publicado.'), 'It is very different from ' + fmt(ref, c) + (ref === prev ? ', the previous amount.' : ', the published price.')));
+        if (prev && prevCur !== c && n === prev) warn.push(t('Cambió la moneda pero no el número.', 'You changed the currency but not the number.'));
+        out.textContent = '👁 ' + t('El cliente verá: ', 'The client will see: ');
+        var strong = document.createElement('strong'); strong.textContent = fmt(n, c); out.appendChild(strong);
+        out.appendChild(document.createTextNode(' (' + name + ')'));
+        warn.forEach(function (w) { var s = document.createElement('span'); s.className = 'ux6-fee-warn'; s.textContent = '⚠️ ' + w; out.appendChild(s); });
+        if (warn.length) out.classList.add('is-warn');
+        btn.dataset.confirm = t('¿Enviar a ' + fee.dataset.client + ' honorarios de ' + fmt(n, c) + ' (' + name + ')?', 'Send ' + fee.dataset.client + ' a fee of ' + fmt(n, c) + ' (' + name + ')?')
+          + (warn.length ? '\n\n⚠️ ' + warn.join('\n⚠️ ') : '')
+          + '\n\n' + (fee.dataset.accepted ? t('Ya había contratado: tendrá que aceptar de nuevo. ', 'They had already hired: they must accept again. ') : '') + t('Se le avisa por correo.', 'They are notified by email.');
+      };
+      amount.addEventListener('input', function () { touched = true; check(); }); cur.addEventListener('change', check);
+      // Leaving the field tidies the number so a slip is easy to spot
+      amount.addEventListener('blur', function () { var n = parseAmount(amount.value); if (touched && isFinite(n) && n > 0) { amount.value = new Intl.NumberFormat('en-US').format(n); amount.dispatchEvent(new Event('input', { bubbles: true })); } });
+      check();
+    }
+
+    // 3. Status: say what the client will read, and ask before finishing a case
+    var st = document.querySelector('[data-ux6-status]');
+    if (st) {
+      var hint = st.querySelector('[data-ux6-status-hint] b'), sbtn = st.querySelector('button[type=submit]'), note = st.querySelector('#note'), label = sbtn.textContent;
+      var sync = function () {
+        var r = st.querySelector('input[name="status"]:checked'); if (!r) return;
+        if (hint) hint.textContent = r.dataset.sees;
+        var changed = r.value !== st.dataset.current, hasNote = !!note.value.trim();
+        sbtn.textContent = changed ? label : hasNote ? t('Publicar nota y avisar al cliente', 'Post note and notify the client') : label;
+        sbtn.disabled = !changed && !hasNote;
+        sbtn.title = sbtn.disabled ? t('Elija otro estado o escriba una nota', 'Choose another status or write a note') : '';
+        if (changed && (r.value === 'closed' || r.value === 'completed')) st.dataset.confirm = t('¿Marcar el caso como «' + r.dataset.sees + '»? ' + st.dataset.client + ' lo verá así y recibe un correo. Puede volver a cambiarlo después.', 'Mark the case as “' + r.dataset.sees + '”? ' + st.dataset.client + ' will see it and gets an email. You can change it back later.');
+        else delete st.dataset.confirm;
+      };
+      st.addEventListener('change', sync); st.addEventListener('input', sync); sync();
+    }
+
+    // 4. Asking for a document: needs something to ask, and says what will be sent
+    var ask = document.querySelector('[data-ux6-ask]');
+    if (ask) {
+      var what = ask.querySelector('#ask-what'), abtn = ask.querySelector('button[type=submit]');
+      var syncAsk = function () {
+        var picks = [].map.call(ask.querySelectorAll('.ux6-picks input:checked'), function (i) { return i.parentNode.textContent.trim(); });
+        if (what.value.trim()) picks.push(what.value.trim());
+        abtn.disabled = !picks.length;
+        if (picks.length) ask.dataset.confirm = t('¿Pedir esto al cliente?', 'Ask the client for this?') + '\n\n• ' + picks.join('\n• ') + '\n\n' + t('Se le avisa por correo y el caso pasa a «Esperando al cliente».', 'They are notified by email and the case moves to “Waiting on client”.');
+        else delete ask.dataset.confirm;
+      };
+      ask.addEventListener('input', syncAsk); ask.addEventListener('change', syncAsk); syncAsk();
+    }
+
+    // 5. The section bar shows where she is
+    var bar = document.querySelector('.ux6-jump');
+    if (bar && 'IntersectionObserver' in window) {
+      var links = [].slice.call(bar.querySelectorAll('a')), seen = {};
+      var mark = function () {
+        var best = null;
+        links.forEach(function (a) { var id = a.getAttribute('href').slice(1); if (seen[id] && !best) best = a; });
+        links.forEach(function (a) { if (a === best) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: 'auto' }); } } else a.removeAttribute('aria-current'); });
+      };
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; }); mark(); }, { rootMargin: '-130px 0px -55% 0px' });
+      links.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
+    }
+  })();
+
+  // ---------- Consultations ----------
+  var forms = document.querySelectorAll('[data-ux6-consult]');
+  if (forms.length) [].forEach.call(forms, function (form) {
+    var input = form.querySelector('input[type=url]'), go = form.querySelector('button[value=confirm]');
+    if (!go) return;
+    var help = form.querySelector('.ux6-linkhelp'), base = help ? help.textContent : '', label = go.textContent;
+    var valid = function (v) { try { var u = new URL(v); return u.protocol === 'https:' && u.hostname.indexOf('.') > 0 && !/\s/.test(v); } catch (e) { return false; } };
+    var sync = function () {
+      var v = input ? input.value.trim() : '';
+      if (input) {
+        var bad = v && !valid(v);
+        if (bad) { input.setAttribute('aria-invalid', 'true'); help.classList.add('is-bad'); help.textContent = '✋ ' + t('Ese enlace no está completo. Debe empezar con https:// y no llevar espacios.', 'That link is not complete. It must start with https:// and have no spaces.'); }
+        else { input.removeAttribute('aria-invalid'); help.classList.remove('is-bad'); help.textContent = v && v !== input.dataset.saved ? '✅ ' + t('Enlace válido: ', 'Valid link: ') + new URL(v).hostname : base; }
+        input.setCustomValidity(bad ? t('Pegue el enlace completo, que empiece con https://', 'Paste the full link, starting with https://') : '');
+        if (form.dataset.status === 'confirmed') { go.disabled = v === input.dataset.saved; go.textContent = !v && input.dataset.saved ? t('Quitar enlace y avisar', 'Remove link and notify') : label; }
+      }
+      if (form.dataset.status === 'requested' && form.dataset.mode === 'video' && !v) go.dataset.confirm = t('¿Confirmar la videollamada con ' + form.dataset.client + ' sin enlace todavía? Se le avisa por correo ahora; podrá agregar el enlace después.', 'Confirm the video call with ' + form.dataset.client + ' with no link yet? They are notified by email now; you can add the link later.');
+      else delete go.dataset.confirm;
+    };
+    if (input) {
+      input.addEventListener('input', sync);
+      // "meet.google.com/abc" pasted without the scheme is completed for her
+      input.addEventListener('blur', function () { var v = input.value.trim(); if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v) && /^[\w-]+(\.[\w-]+)+(\/|$|\?)/.test(v)) v = 'https://' + v; if (v !== input.value) { input.value = v; } sync(); });
+      if (input.getAttribute('aria-invalid')) { input.focus(); }
+    }
+    sync();
+  });
+})();
+} catch (e) { if (window.console) console.error("ux layer 6", e); }
+
+/* --- UX layer 7 --- */
+try {
+// UX agent 7: template library, questionnaire, generated document, template admin
+(function () {
+  'use strict';
+  var PREFIX = 'ld-tpl-draft-', KEEP_DAYS = 14;
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (_) {} },
+    keys: function () { try { return Object.keys(localStorage).filter(function (k) { return k.indexOf(PREFIX) === 0; }); } catch (_) { return []; } },
+  };
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (_) {} },
+    del: function (k) { try { sessionStorage.removeItem(k); } catch (_) {} },
+  };
+  var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  var fresh = function (d) { return d && d.t && Date.now() - d.t < KEEP_DAYS * 864e5 && d.v; };
+  document.documentElement.classList.add('ux7-js');
+
+  // Drafts past their keep time are dropped wherever the visitor lands
+  store.keys().forEach(function (k) { if (!fresh(store.get(k))) store.del(k); });
+
+  // ---------- Library index ----------
+  (function () {
+    var box = document.querySelector('[data-tpl-filter]');
+    if (!box) return;
+    var input = box.querySelector('#tpl-q'), count = box.querySelector('[data-ux7-count]'), form = box.querySelector('form');
+    if (!input || !count) return;
+    var cards = [].slice.call(document.querySelectorAll('.tpl-card'));
+    var fire = function () { input.dispatchEvent(new Event('input', { bubbles: true })); };
+    var tell = function () {
+      var q = input.value.trim();
+      count.textContent = '';
+      if (q) {
+        var n = cards.filter(function (c) { return !c.hidden; }).length;
+        count.appendChild(document.createTextNode((n === 1 ? count.dataset.one : count.dataset.many.replace('{n}', n)) + ' '));
+        var all = el('button', '', document.documentElement.lang === 'en' ? 'Show all' : 'Ver todas'); all.type = 'button';
+        all.addEventListener('click', function () { input.value = ''; fire(); input.focus(); });
+        count.appendChild(all);
+      }
+      var nav = box.querySelector('.filters'); if (nav) nav.hidden = false;
+      try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname + location.hash); } catch (_) {}
+    };
+    // Runs after the main script has filtered the cards
+    input.addEventListener('input', function () { setTimeout(tell, 0); });
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault(); input.blur();
+      var first = cards.filter(function (c) { return !c.hidden; })[0];
+      if (first) first.closest('.tpl-section').scrollIntoView({ block: 'start' });
+    });
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-ux7-q]');
+      if (!a) return;
+      e.preventDefault(); input.value = a.dataset.ux7Q; fire();
+    });
+    if (input.value.trim()) fire();
+  })();
+
+  // Index: templates started on this device and not finished
+  (function () {
+    var host = document.querySelector('[data-ux7-resume]');
+    if (!host) return;
+    var draw = function () {
+      var items = store.keys().map(function (k) { return { k: k, id: k.slice(PREFIX.length), d: store.get(k) }; })
+        .filter(function (x) { return fresh(x.d) && x.d.title && /^[a-z0-9-]+$/.test(x.id) && document.querySelector('.tpl-card[href="/plantillas/' + x.id + '"]'); })
+        .sort(function (a, b) { return b.d.t - a.d.t; }).slice(0, 3);
+      host.textContent = '';
+      host.hidden = !items.length;
+      if (!items.length) return;
+      host.appendChild(el('h2', '', host.dataset.title));
+      var ul = el('ul', 'ux7-resume-list');
+      items.forEach(function (x) {
+        var li = el('li'), left = el('div');
+        left.appendChild(el('strong', '', x.d.title));
+        left.appendChild(el('p', 'hint', host.dataset.note));
+        var act = el('p', 'actions'), go = el('a', 'btn btn-small', host.dataset.go), drop = el('button', 'link', host.dataset.drop);
+        go.href = '/plantillas/' + x.id; drop.type = 'button';
+        drop.addEventListener('click', function () { store.del(x.k); draw(); });
+        act.appendChild(go); act.appendChild(drop); li.appendChild(left); li.appendChild(act); ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    };
+    draw();
+  })();
+
+  // ---------- Questionnaire ----------
+  (function () {
+    var form = document.querySelector('[data-ux7-form]');
+    if (!form) return;
+    var d = form.dataset, isDoc = d.ux7Form.indexOf('doc-') === 0, key = PREFIX + d.ux7Form, en = d.ux7Lang === 'en';
+    var fields = [].slice.call(form.querySelectorAll('.field [name]'));
+    var wrapOf = function (f) { return f.closest('.field'); };
+
+    // The progress bar stays below the site header instead of sliding under it
+    var header = document.querySelector('.site-header');
+    var setTop = function () { if (header) form.style.setProperty('--ux7-top', (getComputedStyle(header).position === 'sticky' ? header.offsetHeight + 8 : 8) + 'px'); };
+    setTop(); addEventListener('resize', setTop);
+
+    // Money: currency in front, thousands separators, and the figure as it will be printed
+    var parseMoney = function (s) { var n = Number(String(s).replace(/[,\s]/g, '')); return isFinite(n) && n > 0 && n <= 999999999 && /\d/.test(s) ? n : null; };
+    var fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var symbol = function (w) { var c = form.querySelector('[name="' + w.dataset.ux7Currency + '"]'); return c && c.value === 'USD' ? 'US$' : 'RD$'; };
+    var readbacks = [];
+    var addRead = function (w, f) {
+      var p = el('p', 'ux7-read'); p.id = f.id + '-read';
+      var anchor = w.querySelector('.ux7-money, .ux7-date') || f; anchor.after(p);
+      f.setAttribute('aria-describedby', ((f.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+      return p;
+    };
+    form.querySelectorAll('.field[data-ux7-type="money"]').forEach(function (w) {
+      var f = w.querySelector('input'), box = el('div', 'ux7-money'), sym = el('span', '', symbol(w));
+      sym.setAttribute('aria-hidden', 'true');
+      f.before(box); box.appendChild(sym); box.appendChild(f);
+      var p = addRead(w, f);
+      var show = function () {
+        sym.textContent = symbol(w);
+        var n = parseMoney(f.value);
+        p.textContent = n == null ? '' : (en ? 'It will read: ' : 'Se escribirá: ') + symbol(w) + fmt(n) + (en ? ', also spelled out in words' : ', también en letras');
+      };
+      f.addEventListener('input', show);
+      f.addEventListener('blur', function () { var n = parseMoney(f.value); if (n != null) { f.value = fmt(n); show(); } });
+      readbacks.push(show); show();
+    });
+    form.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') readbacks.forEach(function (fn) { fn(); }); });
+
+    // Dates: read back in words (the browser may show month/day order), and one tap for today on the signing date
+    form.querySelectorAll('.field[data-ux7-type="date"]').forEach(function (w) {
+      var f = w.querySelector('input');
+      if (f.name === 'fecha' && d.ux7Todayval) {
+        var box = el('div', 'ux7-date'), b = el('button', 'btn btn-ghost btn-small', d.ux7Today); b.type = 'button';
+        f.before(box); box.appendChild(f); box.appendChild(b);
+        b.addEventListener('click', function () { f.value = d.ux7Todayval; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); });
+      }
+      var p = addRead(w, f);
+      var show = function () {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.value);
+        p.textContent = m ? new Intl.DateTimeFormat('es-DO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : '';
+      };
+      f.addEventListener('input', show); f.addEventListener('change', show);
+      readbacks.push(show); show();
+    });
+    form.querySelectorAll('.field[data-ux7-type="number"] input').forEach(function (f) {
+      f.addEventListener('input', function () { var v = f.value.replace(/\D/g, ''); if (v !== f.value) f.value = v; });
+    });
+
+    // Draft: answers are kept on this device until the document is created
+    var note = form.querySelector('[data-ux7-draft]'), saved = el('p', 'ux7-saved');
+    saved.setAttribute('aria-live', 'off');
+    var snapshot = function () { var v = {}; fields.forEach(function (f) { if (f.value && !(f.tagName === 'SELECT' && f.selectedIndex === 0)) v[f.name] = f.value; }); return v; };
+    var typed = function (v) { return Object.keys(v).length > 0; };
+    if (!isDoc) {
+      session.del('ux7-pending');
+      var draft = store.get(key);
+      if (fresh(draft) && !d.ux7Server && typed(draft.v)) {
+        fields.forEach(function (f) { if (draft.v[f.name] != null && !f.value) f.value = draft.v[f.name]; if (f.tagName === 'SELECT' && draft.v[f.name] != null) f.value = draft.v[f.name]; });
+        readbacks.forEach(function (fn) { fn(); });
+        note.textContent = ''; note.appendChild(el('span', '', d.ux7Restored));
+        var wipe = el('button', '', d.ux7Clear); wipe.type = 'button';
+        wipe.addEventListener('click', function () {
+          store.del(key);
+          fields.forEach(function (f) { if (f.tagName === 'SELECT') f.selectedIndex = 0; else f.value = ''; });
+          note.hidden = true; saved.textContent = ''; readbacks.forEach(function (fn) { fn(); });
+          form.dispatchEvent(new Event('input', { bubbles: true }));
+          fields[0].focus();
+        });
+        note.appendChild(wipe); note.hidden = false;
+        form.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      var timer, keep = form.querySelector('[data-ux7-keep]');
+      var save = function () {
+        var v = snapshot();
+        if (!typed(v)) { store.del(key); saved.textContent = ''; return; }
+        if (store.set(key, { t: Date.now(), title: d.ux7Title, v: v })) { saved.textContent = '✓ ' + d.ux7Saved; if (keep) keep.hidden = false; }
+      };
+      var end = form.querySelector('button[type=submit]'); end = end ? end.parentNode : form.querySelector('.ux7-gate');
+      if (end) end.before(saved);
+      form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(save, 500); });
+      form.addEventListener('change', save);
+      form.querySelectorAll('[data-ux7-leave]').forEach(function (a) { a.addEventListener('click', save); });
+      addEventListener('pagehide', function () { if (typed(snapshot())) save(); });
+      if (keep && typed(snapshot())) keep.hidden = false;
+    }
+
+    // Checks before sending: every problem is shown at its own field, and the first one takes focus
+    form.noValidate = true;
+    var clearErr = function (f) {
+      var w = wrapOf(f), p = w.querySelector('.field-error');
+      if (p) { var ids = (f.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== p.id; }); if (ids.length) f.setAttribute('aria-describedby', ids.join(' ')); else f.removeAttribute('aria-describedby'); p.remove(); }
+      w.classList.remove('has-error'); f.removeAttribute('aria-invalid');
+    };
+    var setErr = function (f, msg) {
+      clearErr(f);
+      var w = wrapOf(f), p = el('p', 'field-error', msg); p.id = f.id + '-err';
+      w.appendChild(p); w.classList.add('has-error'); f.setAttribute('aria-invalid', 'true');
+      f.setAttribute('aria-describedby', ((f.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+    };
+    var problem = function (f) {
+      var type = wrapOf(f).dataset.ux7Type, v = f.value.trim();
+      if (type === 'date' && f.validity && f.validity.badInput) return d.ux7Baddate;
+      if (!v) return f.required ? d.ux7Missing : '';
+      if (type === 'money' && parseMoney(v) == null) return d.ux7Badmoney;
+      if (type === 'number' && !/^\d{1,6}$/.test(v)) return d.ux7Badnumber;
+      if (type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return d.ux7Baddate;
+      return '';
+    };
+    form.addEventListener('input', function (e) { if (e.target.name && wrapOf(e.target) && wrapOf(e.target).classList.contains('has-error')) clearErr(e.target); });
+    form.addEventListener('focusout', function (e) {
+      var f = e.target; if (!f.name || !wrapOf(f) || !f.value.trim()) return;
+      var msg = problem(f); if (msg) setErr(f, msg);
+    });
+    form.addEventListener('submit', function (e) {
+      var bad = [];
+      fields.forEach(function (f) { var msg = problem(f); if (msg) { setErr(f, msg); bad.push(f); } else clearErr(f); });
+      if (bad.length) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        document.querySelectorAll('.nav-prog').forEach(function (x) { x.remove(); });
+        var old = document.querySelector('[data-errors]'); if (old) old.remove();
+        note.textContent = (bad.length === 1 ? d.ux7Summary1 : d.ux7Summary.replace('{n}', bad.length));
+        note.hidden = false; note.classList.add('ux7-draft-bad');
+        bad[0].focus({ preventScroll: true });
+        wrapOf(bad[0]).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        return;
+      }
+      if (!isDoc) session.set('ux7-pending', key);
+    }, true);
+  })();
+
+  // ---------- Generated document ----------
+  (function () {
+    if (!document.querySelector('[data-ux7-doc]')) return;
+    // The document now exists in the account: the device copy of the answers is no longer needed
+    var pending = session.get('ux7-pending');
+    if (pending && pending.indexOf(PREFIX) === 0) { store.del(pending); session.del('ux7-pending'); }
+  })();
+
+  // ---------- Lawyer: template list ----------
+  (function () {
+    var form = document.querySelector('[data-ux7-bulk]');
+    if (!form) return;
+    var d = form.dataset, rows = [].slice.call(form.querySelectorAll('.tpl-admin-row')), groups = [].slice.call(form.querySelectorAll('.tpl-admin-group'));
+    var count = form.querySelector('[data-ux7-count]'), btns = [].slice.call(form.querySelectorAll('.tpl-bulk button[name=action]'));
+    var status = document.querySelector('[data-ux7-status]'), none = document.querySelector('[data-ux7-none]');
+    var search = document.querySelector('[data-filter-input="#tpl-admin"]');
+    var show = 'all';
+    var visible = function (r) { return !r.hidden && !r.classList.contains('ux7-off') && !r.closest('.tpl-admin-group').classList.contains('ux7-shut'); };
+    var checked = function () { return rows.filter(function (r) { return r.querySelector('input').checked; }); };
+
+    // Categories fold: 300+ rows are too long to scroll on a phone
+    var narrow = matchMedia('(max-width: 700px)').matches;
+    groups.forEach(function (g) {
+      var legend = g.querySelector('legend'), b = el('button', 'ux7-toggle'); b.type = 'button';
+      var set = function (shut) { g.classList.toggle('ux7-shut', shut); b.textContent = shut ? d.open : d.close; b.setAttribute('aria-expanded', String(!shut)); };
+      b.addEventListener('click', function () { set(!g.classList.contains('ux7-shut')); tell(); });
+      legend.appendChild(b); g._set = set; set(narrow);
+    });
+
+    function tell() {
+      var sel = checked(), n = sel.length, hid = sel.filter(function (r) { return !visible(r); }).length;
+      count.textContent = '';
+      count.appendChild(document.createTextNode(n === 0 ? d.none : (n === 1 ? d.one : d.many.replace('{n}', n)) + (hid ? ' ' + d.hidden.replace('{n}', hid) : '')));
+      if (n) { var u = el('button', '', d.uncheck); u.type = 'button'; u.addEventListener('click', function () { rows.forEach(function (r) { r.querySelector('input').checked = false; }); tell(); }); count.appendChild(u); }
+      var vis = rows.filter(visible);
+      if ((show !== 'all' || (search && search.value.trim())) && vis.length && vis.some(function (r) { return !r.querySelector('input').checked; })) {
+        var a = el('button', '', d.visible.replace('{n}', vis.length)); a.type = 'button';
+        a.addEventListener('click', function () { vis.forEach(function (r) { r.querySelector('input').checked = true; }); tell(); });
+        count.appendChild(a);
+      }
+      btns.forEach(function (b) { b.setAttribute('aria-disabled', String(n === 0)); });
+    }
+    function apply() {
+      rows.forEach(function (r) {
+        var ok = show === 'all' || (show === 'edited' ? r.hasAttribute('data-ux7-edited') : r.dataset.ux7State === show);
+        r.classList.toggle('ux7-off', !ok);
+      });
+      var any = false;
+      groups.forEach(function (g) {
+        var has = !!g.querySelector('.tpl-admin-row:not(.ux7-off):not([hidden])');
+        g.classList.toggle('ux7-empty', !has); if (has) any = true;
+        // A filter or a search opens what it found
+        if (has && (show !== 'all' || (search && search.value.trim()))) g._set(false);
+      });
+      if (none) none.hidden = any;
+      tell();
+    }
+    if (status) {
+      status.hidden = false;
+      status.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-ux7-show]'); if (!b) return;
+        show = b.dataset.ux7Show;
+        status.querySelectorAll('[data-ux7-show]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        apply();
+      });
+    }
+    if (search) search.addEventListener('input', function () { setTimeout(apply, 0); });
+    form.addEventListener('change', tell);
+    form.addEventListener('click', function (e) { if (e.target.closest('[data-check-all]')) setTimeout(tell, 0); });
+    form.addEventListener('submit', function (e) {
+      var n = checked().length, action = e.submitter && e.submitter.value;
+      if (!n) { e.preventDefault(); e.stopImmediatePropagation(); document.querySelectorAll('.nav-prog').forEach(function (x) { x.remove(); }); count.scrollIntoView({ block: 'center' }); return; }
+      var q = (action === 'publish' ? d.askPublish : d.askUnpublish).replace('{n}', n);
+      if (n === 1) q = q.replace(/(\d+) plantillas/, '1 plantilla').replace(/(\d+) templates/, '1 template').replace('de cada una', '').replace('of each one', '');
+      if (!window.confirm(q)) { e.preventDefault(); e.stopImmediatePropagation(); document.querySelectorAll('.nav-prog').forEach(function (x) { x.remove(); }); }
+    }, true);
+    apply();
+  })();
+
+  // ---------- Lawyer: template editor ----------
+  (function () {
+    var form = document.querySelector('[data-ux7-editor]');
+    if (!form) return;
+    var ta = form.querySelector('textarea[name=body]'), live = form.querySelector('[data-ux7-live]'), d = form.dataset;
+    var names = d.names.split(' '), first = ta.value, dirty = Boolean(d.unsaved), leaving = false;
+    var check = function () {
+      dirty = Boolean(d.unsaved) || ta.value !== first;
+      var body = ta.value, m, unknown = [], re = /\{\{(?:#if )?(\w+)(?:\|upper)?\}\}/g;
+      while ((m = re.exec(body))) if (names.indexOf(m[1]) < 0 && unknown.indexOf(m[1]) < 0) unknown.push(m[1]);
+      var opens = (body.match(/\{\{#if \w+\}\}/g) || []).length, closes = (body.match(/\{\{\/if\}\}/g) || []).length;
+      var msg = unknown.length ? d.unknown + ' ' + unknown.map(function (n) { return '{{' + n + '}}'; }).join(', ')
+        : opens !== closes ? '{{#if}}: ' + opens + ' · {{/if}}: ' + closes : '';
+      live.classList.toggle('is-bad', Boolean(msg));
+      live.textContent = msg || (dirty ? '● ' + d.dirty : '');
+    };
+    var t; ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(check, 250); });
+    check();
+    form.addEventListener('submit', function () { leaving = true; setTimeout(function () { leaving = false; }, 1500); });
+    addEventListener('beforeunload', function (e) { if (dirty && !leaving) { e.preventDefault(); e.returnValue = d.leave; } });
+
+    // Tap a field name to insert it at the cursor
+    var hint = document.querySelector('[data-ux7-insert-hint]'); if (hint) hint.hidden = false;
+    document.querySelectorAll('[data-ux7-field]').forEach(function (c) {
+      c.setAttribute('role', 'button'); c.tabIndex = 0;
+      var put = function () {
+        var s = ta.selectionStart, e = ta.selectionEnd, txt = '{{' + c.dataset.ux7Field + '}}';
+        ta.focus(); ta.setRangeText(txt, s, e, 'end'); check();
+      };
+      c.addEventListener('click', put);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); put(); } });
+    });
+  })();
+})();
+} catch (e) { if (window.console) console.error("ux layer 7", e); }
+
+/* --- UX layer 8 --- */
+try {
+// UX agent 8: free tools (/herramientas). Print/share buttons, focus on results, small input helpers.
+(function () {
+  'use strict';
+  var root = document.querySelector('.t8-tool');
+  if (!root) return;
+
+  // Results and errors: move focus there so screen readers and keyboards land on the answer.
+  var target = root.querySelector('#errores') || (location.hash && root.querySelector(location.hash + '[tabindex="-1"]'));
+  if (target) { try { target.focus({ preventScroll: !root.querySelector('#errores') }); } catch (e) { /* older browsers */ } }
+
+  // Print and share
+  root.querySelectorAll('[data-t8-share]').forEach(function (box) {
+    box.hidden = false;
+    var msg = box.querySelector('.t8-share-msg');
+    var say = function (t) { if (msg) msg.textContent = t; };
+    var print = box.querySelector('[data-t8-print]');
+    if (print) print.addEventListener('click', function () {
+      // The full list of classes or limits should print open
+      root.querySelectorAll('details.t8-limits').forEach(function (d) { d.open = true; });
+      window.print();
+    });
+    var link = box.querySelector('[data-t8-link]');
+    if (link) link.addEventListener('click', function () {
+      var url = location.href.split('#')[0] + (box.closest('[id]') ? '#' + box.closest('[id]').id : '');
+      var copy = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { say(link.dataset.done); }, function () { say(link.dataset.fail); });
+        } else {
+          var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          ta.remove(); say(ok ? link.dataset.done : link.dataset.fail);
+        }
+      };
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: link.dataset.title || document.title, url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+      } else copy();
+    });
+  });
+
+  // Severance: show how the salary was understood, and keep the end date after the start date.
+  var sev = root.querySelector('[data-t8-severance]');
+  if (sev) {
+    var sal = sev.querySelector('#salario'), echo = sev.querySelector('[data-t8-echo]');
+    var en = document.documentElement.lang === 'en';
+    var parse = function (v) { // mirrors src/format.js parseAmount
+      var raw = String(v || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
+      if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.'); else raw = raw.replace(/,/g, '');
+      return /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+    };
+    var show = function () {
+      if (!sal.value.trim()) { echo.textContent = ''; sal.setCustomValidity(''); return; }
+      var n = parse(sal.value);
+      if (isFinite(n) && n > 0) {
+        echo.textContent = (en ? 'We read it as: RD$' : 'Lo entendemos como: RD$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (en ? ' per month' : ' al mes');
+        sal.setCustomValidity('');
+      } else {
+        echo.textContent = '';
+        sal.setCustomValidity(en ? 'Enter only the monthly amount, for example 45,000' : 'Escriba solo el monto mensual, por ejemplo 45,000');
+      }
+    };
+    sal.addEventListener('input', show); show();
+    var a = sev.querySelector('#inicio'), z = sev.querySelector('#fin');
+    var dates = function () {
+      z.setCustomValidity(a.value && z.value && z.value <= a.value ? (en ? 'The end date must be after the start date' : 'La fecha de salida debe ser posterior a la de ingreso') : '');
+    };
+    a.addEventListener('change', dates); z.addEventListener('change', dates); dates();
+  }
+
+  // Questionnaires: "3 of 12 answered", so a long list on a phone shows how much is left.
+  var check = root.querySelector('[data-t8-check]'), prog = check && check.querySelector('[data-t8-progress]');
+  if (prog) {
+    var count = function () {
+      var sets = [].slice.call(check.querySelectorAll('fieldset')).filter(function (f) { return !f.hidden; });
+      var done = sets.filter(function (f) { return f.querySelector('input:checked'); }).length;
+      prog.textContent = done + ' ' + prog.dataset.of + ' ' + sets.length + ' ' + prog.dataset.label;
+      prog.hidden = false;
+    };
+    check.addEventListener('change', function () { setTimeout(count, 0); });
+    count();
+  }
+})();
+} catch (e) { if (window.console) console.error("ux layer 8", e); }
+
+/* --- UX layer 9 --- */
+try {
+// UX agent 9: accessibility stopgaps applied at runtime. Each block names the source fix for the file's owner.
+(function () {
+  'use strict';
+  var en = document.documentElement.lang === 'en';
+  var t = function (es, e) { return en ? e : es; };
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One polite live region for announcements that the page shows only visually
+  var live = document.createElement('div');
+  live.className = 'a11y9-live'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+  var sayT = 0;
+  var say = function (text) { clearTimeout(sayT); live.textContent = ''; sayT = setTimeout(function () { live.textContent = text; }, 120); };
+
+  // Reduced motion: scripted "smooth" scrolling becomes instant (source: app.js scrollIntoView calls)
+  if (calm && Element.prototype.scrollIntoView) {
+    var siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (o && typeof o === 'object' && o.behavior === 'smooth') o = Object.assign({}, o, { behavior: 'auto' });
+      return siv.call(this, o);
+    };
+  }
+
+  // Landmarks: content outside header/main/footer gets a named region (source: top.ejs, bottom.ejs)
+  var region = function (sel, role, label) { document.querySelectorAll(sel).forEach(function (n) { if (!n.getAttribute('role')) n.setAttribute('role', role); if (label && !n.getAttribute('aria-label')) n.setAttribute('aria-label', label); }); };
+  region('.lang-offer', 'region', 'Language');
+  region('.secure-strip', 'region', t('Área privada', 'Private area'));
+  var lia = document.querySelector('body > details.lia');
+  if (lia) { var aside = document.createElement('aside'); aside.setAttribute('aria-label', lia.getAttribute('aria-label') || t('Ayuda', 'Help')); lia.parentNode.insertBefore(aside, lia); aside.appendChild(lia); }
+  // A preview that scrolls must be reachable with the keyboard (source: library template views, #vista-previa)
+  document.querySelectorAll('#vista-previa').forEach(function (n) { if (n.scrollHeight > n.clientHeight + 4 && !n.hasAttribute('tabindex')) { n.tabIndex = 0; n.setAttribute('role', 'region'); n.setAttribute('aria-label', t('Vista previa del documento', 'Document preview')); } });
+
+  // Result message present at page load is not read by screen readers: repeat it (source: top.ejs flash)
+  var flash = document.querySelector('.flash-toast p');
+  if (flash) setTimeout(function () { say(flash.textContent.trim()); }, 600);
+
+  // Quick search: the header control behaves as a button and results are announced (source: top.ejs, app.js)
+  var findBtn = document.querySelector('[data-find]');
+  if (findBtn) {
+    findBtn.setAttribute('role', 'button'); findBtn.setAttribute('aria-haspopup', 'dialog');
+    findBtn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); findBtn.click(); } });
+    document.querySelectorAll('[data-open-find]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); findBtn.click(); }); });
+    var wired = false;
+    var wire = function () {
+      var dlg = document.querySelector('dialog.find'); if (!dlg || wired) return; wired = true;
+      var input = dlg.querySelector('input'), list = dlg.querySelector('.find-list');
+      dlg.setAttribute('aria-label', findBtn.dataset.findTitle || t('Buscar', 'Search'));
+      list.id = list.id || 'find-list';
+      input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', list.id); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-autocomplete', 'list');
+      var sync = function () {
+        var rows = list.querySelectorAll('.find-row'), on = null;
+        list.querySelectorAll('.find-group').forEach(function (g) { g.setAttribute('role', 'presentation'); });
+        rows.forEach(function (r, i) { r.id = 'find-row-' + i; var sel = r.classList.contains('on'); r.setAttribute('aria-selected', String(sel)); if (sel) on = r; });
+        if (on) input.setAttribute('aria-activedescendant', on.id); else input.removeAttribute('aria-activedescendant');
+        if (list.querySelector('.find-none')) list.removeAttribute('role'); else list.setAttribute('role', 'listbox');
+        return rows.length;
+      };
+      var countT = 0;
+      new MutationObserver(function (muts) {
+        var n = sync();
+        if (!muts.some(function (m) { return m.type === 'childList'; })) return;
+        clearTimeout(countT);
+        countT = setTimeout(function () {
+          var none = list.querySelector('.find-none p');
+          say(none ? none.textContent : n === 1 ? t('1 resultado', '1 result') : n + t(' resultados', ' results'));
+        }, 500);
+      }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      sync();
+    };
+    new MutationObserver(wire).observe(document.body, { childList: true });
+    wire();
+  }
+
+  // Legal-term popovers: the definition is announced, and its link is reachable with Tab (source: app.js "term-pop")
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.term'); if (!b) return;
+    setTimeout(function () { var pop = document.getElementById('term-pop'); if (pop && !pop.hidden && b.getAttribute('aria-expanded') === 'true') say(b.dataset.t + ': ' + b.dataset.s); }, 60);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var pop = document.getElementById('term-pop'); if (!pop || pop.hidden) return;
+    var a = pop.querySelector('a'), cur = document.querySelector('button.term[aria-expanded="true"]');
+    if (!a || !cur) return;
+    if (document.activeElement === cur && !e.shiftKey) { e.preventDefault(); a.focus(); }
+    else if (document.activeElement === a) { e.preventDefault(); cur.focus(); if (!e.shiftKey) cur.click(); }
+  });
+  var tp = function () { var pop = document.getElementById('term-pop'); if (pop) pop.querySelectorAll('a').forEach(function (a) { if (a.textContent.trim() === '→') a.setAttribute('aria-label', t('Ver en el glosario: ', 'See in the glossary: ') + (a.getAttribute('aria-label') || '').replace(/^.*: /, '')); }); };
+  document.addEventListener('click', function () { setTimeout(tp, 80); });
+
+  // Live conversation: new messages, "news on this case" and a lost connection are announced in words,
+  // so the chime is never the only signal (source: app.js live conversation, partials/thread.ejs)
+  var thread = document.querySelector('[data-thread]');
+  if (thread) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { m.addedNodes.forEach(function (li) {
+        if (li.nodeType !== 1 || !li.classList.contains('msg')) return;
+        var who = li.querySelector('.msg-meta strong'), body = li.querySelector('.msg-body');
+        say((li.classList.contains('msg-mine') ? t('Mensaje enviado', 'Message sent') : t('Mensaje nuevo de ', 'New message from ') + (who ? who.textContent : '')) + (body && !li.classList.contains('msg-mine') ? ': ' + body.textContent.slice(0, 300) : ''));
+      }); });
+    }).observe(thread, { childList: true });
+    var dot = thread.parentNode.querySelector('.live-dot');
+    if (dot) {
+      var note = document.createElement('span'); note.hidden = true; note.textContent = t(' (sin conexión: reintentando; recargue la página si continúa)', ' (offline: retrying; reload the page if it continues)'); dot.appendChild(note);
+      new MutationObserver(function () { var off = dot.classList.contains('off'); if (off === !note.hidden) return; note.hidden = !off; if (off) say(t('Se perdió la conexión en vivo con la conversación.', 'The live connection to the conversation was lost.')); }).observe(dot, { attributes: true, attributeFilter: ['class'] });
+    }
+    new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains('case-news')) n.setAttribute('role', 'status'); if (n.nodeType === 1 && n.classList.contains('new-pill')) say(n.textContent.replace(/[^\p{L}\p{N} ]/gu, '').trim()); }); }); }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Uploads: "uploading…" is announced (source: app.js uploads; add aria-live to .drop-title)
+  document.querySelectorAll('form[data-drop] .drop-title').forEach(function (n) { n.setAttribute('aria-live', 'polite'); });
+
+  // Success messages wait while they are being read: hovering or focusing keeps them (source: app.js flash-toast)
+  document.querySelectorAll('.flash-toast').forEach(function (n) {
+    var keep = function () { n.classList.remove('is-leaving'); };
+    new MutationObserver(function () { if (n.classList.contains('is-leaving') && (n.matches(':hover') || n.contains(document.activeElement))) keep(); }).observe(n, { attributes: true, attributeFilter: ['class'] });
+    n.addEventListener('pointerenter', keep); n.addEventListener('focusin', keep);
+  });
+})();
+} catch (e) { if (window.console) console.error("ux layer 9", e); }
+
+/* --- UX layer 10 --- */
+try {
+// UX agent 10: services catalog (/servicios) and the shared shell (tab bar, help bubble)
+(function () {
+  'use strict';
+  var doc = document, body = doc.body;
+  var en = doc.documentElement.lang === 'en';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Catalog: areas collapsed to a short list, hash links open the right area ----------
+  var cat = doc.querySelector('[data-cat]');
+  if (cat) {
+    var groups = [].slice.call(cat.querySelectorAll('[data-cat-group]'));
+    var setOpen = function (g, open) {
+      g.classList.toggle('is-open', open);
+      var btn = g.querySelector('[data-cat-more]');
+      if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? btn.dataset.opened : btn.dataset.closed; }
+    };
+    groups.forEach(function (g) {
+      var btn = g.querySelector('[data-cat-more]');
+      if (!btn) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = !g.classList.contains('is-open');
+        setOpen(g, open);
+        if (open) { var next = g.querySelectorAll('.cat-row')[3]; var a = next && next.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+        else if (g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start' });
+      });
+    });
+    cat.classList.add('is-ready');
+
+    var flashTimer;
+    var go = function (smooth) {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      var t = doc.getElementById(id);
+      if (!t || !cat.contains(t)) return;
+      var g = t.closest('[data-cat-group]');
+      if (!g) return;
+      // A search in progress would hide the target: clear it first
+      var box = doc.getElementById('cat-q');
+      if (box && box.value) { box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); }
+      setOpen(g, true);
+      t.scrollIntoView({ block: 'start', behavior: smooth && !reduce ? 'smooth' : 'auto' });
+      if (t !== g) {
+        clearTimeout(flashTimer);
+        cat.querySelectorAll('.is-target').forEach(function (x) { x.classList.remove('is-target'); });
+        t.classList.add('is-target');
+        flashTimer = setTimeout(function () { t.classList.remove('is-target'); }, 4000);
+      }
+      var focusEl = t === g ? g.querySelector('h2') : t.querySelector('a');
+      if (focusEl) { if (t === g) focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
+    };
+    addEventListener('hashchange', function () { go(true); });
+    if (location.hash) { go(false); addEventListener('load', function () { go(false); }); }
+
+    // Search suggestions: one tap fills the box
+    var try_ = doc.querySelector('[data-cat-try]'), q = doc.getElementById('cat-q');
+    if (try_ && q) {
+      try_.hidden = false;
+      try_.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cat-q]'); if (!b) return;
+        q.value = b.dataset.catQ; q.dispatchEvent(new Event('input', { bubbles: true }));
+        var first = cat.querySelector('[data-filter-item]:not([hidden]) a'); if (first) first.focus({ preventScroll: true });
+        q.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      });
+      // A link such as /servicios?q=marca starts with the search filled in
+      var pre = new URLSearchParams(location.search).get('q');
+      if (pre && !location.hash) { q.value = pre.slice(0, 60); q.dispatchEvent(new Event('input', { bubbles: true })); }
+      // Enter on a phone keyboard: put the results in view instead of doing nothing
+      q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.blur(); var c = doc.querySelector('.cat-find .filter-count'); (c || cat).scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); } });
+    }
+
+    // The saved row follows the 🔖 buttons without reloading
+    var row = doc.querySelector('[data-cat-saved]');
+    if (row) {
+      var paint = function () {
+        var list = []; try { list = JSON.parse(localStorage.getItem('ld-saved')) || []; } catch (e) { /* private mode */ }
+        [].slice.call(row.querySelectorAll('a')).forEach(function (a) { a.remove(); });
+        while (row.lastChild && row.lastChild.nodeType === 3) row.removeChild(row.lastChild);
+        list.slice(0, 6).forEach(function (x) { var a = doc.createElement('a'); a.className = 'saved-chip'; a.textContent = x.name; a.href = '#' + encodeURIComponent(x.id); row.append(' ', a); });
+        row.hidden = !list.length;
+      };
+      setTimeout(paint, 0);
+      cat.addEventListener('click', function (e) { if (e.target.closest('[data-save]')) setTimeout(paint, 0); });
+    }
+  }
+
+  // ---------- Help bubble: close button, and a way to put it away for this visit ----------
+  var lia = doc.querySelector('[data-lia]');
+  if (lia) {
+    var hiddenKey = 'ld-help-hidden', gone = false;
+    try { gone = sessionStorage.getItem(hiddenKey) === '1'; } catch (e) { /* private mode */ }
+    if (gone) lia.hidden = true;
+    var sum = lia.querySelector('summary');
+    lia.addEventListener('toggle', function () { if (sum) sum.setAttribute('aria-expanded', String(lia.open)); });
+    lia.addEventListener('click', function (e) {
+      if (e.target.closest('[data-lia-close]')) { lia.open = false; if (sum) sum.focus(); }
+      var h = e.target.closest('[data-lia-hide]');
+      if (h) {
+        lia.open = false; lia.hidden = true;
+        try { sessionStorage.setItem(hiddenKey, '1'); } catch (err) { /* private mode */ }
+        var note = doc.createElement('p'); note.className = 'ux10-note'; note.setAttribute('role', 'status'); note.textContent = h.dataset.done;
+        body.appendChild(note); setTimeout(function () { note.remove(); }, 5000);
+      }
+    });
+  }
+
+  // ---------- Phone: scrolling down tucks the help bubble into the edge; scrolling up brings it back ----------
+  if (lia) {
+    var lastY = scrollY, tick = false;
+    addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var y = scrollY, d = y - lastY;
+        if (Math.abs(d) < 8) return;
+        body.classList.toggle('ux10-down', d > 0 && y > 200);
+        lastY = y;
+      });
+    }, { passive: true });
+    lia.addEventListener('toggle', function () { if (lia.open) body.classList.remove('ux10-down'); });
+  }
+
+  // ---------- Phone: while the keyboard is up, the fixed bar and bubble step aside ----------
+  var typing = function (el) { return el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=button]), textarea, select'); };
+  doc.addEventListener('focusin', function (e) { if (typing(e.target)) body.classList.add('ux10-typing'); });
+  doc.addEventListener('focusout', function () { setTimeout(function () { if (!typing(doc.activeElement)) body.classList.remove('ux10-typing'); }, 80); });
+
+  // ---------- The "new message" pill and the help bubble never share a spot ----------
+  if (window.MutationObserver) {
+    new MutationObserver(function () { body.classList.toggle('ux10-pill', !!doc.querySelector('body > .new-pill')); }).observe(body, { childList: true });
+  }
+})();
+} catch (e) { if (window.console) console.error("ux layer 10", e); }

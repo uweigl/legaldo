@@ -368,7 +368,7 @@ La calculadora es, por hipótesis, la página con más búsquedas informativas d
 | car accident in the Dominican Republic what to do | I | `/servicios/accidente-transito?hl=en` |
 | enforce a judgment in the Dominican Republic | C | `/servicios/ejecucion?hl=en` |
 
-Todas las fichas de esta área están hoy sin precio y pendientes de confirmación. No invierta en ellas hasta que la abogada decida cuáles atiende (sección 8.3).
+Es el área más grande del catálogo (139 fichas al cierre) y la más alejada de lo que una oficina digital resuelve sin presencia. No invierta en ella hasta que la abogada decida cuáles atiende (sección 8.3).
 
 ### 2.13 Inversión extranjera y turismo (`/areas/inversion`)
 
@@ -507,7 +507,7 @@ Toda página pública debe estar a tres clics o menos del inicio.
 9. **Nada huérfano.** Ninguna página pública debe existir solo en el sitemap. La auditoría (`docs/seo-audit.md`) lista las que hoy no reciben enlaces.
 10. **Páginas privadas y de cuenta fuera.** `/portal`, `/admin`, `/cuenta`, `/ingresar`, `/registro`, `/recuperar` y las direcciones con parámetros (`/empezar?servicio=…`, `/ingresar?next=…`) no deben indexarse ni figurar en el sitemap.
 11. **Inglés.** Dentro de una página servida con `?hl=en`, los enlaces internos deben conservar `?hl=en`. Googlebot no guarda cookies: si el enlace no lleva el parámetro, al seguirlo recibe la versión en español y la versión inglesa queda sin enlaces internos.
-12. **Pie de página.** Enlaces fijos a las 13 áreas, guías, herramientas, preguntas, glosario y a las páginas de lugar principales. No a los más de 270 servicios.
+12. **Pie de página.** Enlaces fijos a las 13 áreas, guías, herramientas, preguntas, glosario y a las páginas de lugar principales. No a los cientos de servicios del catálogo.
 
 ### 3.4 Evitar que las páginas compitan entre sí
 
@@ -530,7 +530,8 @@ Casos concretos que ya existen o van a existir:
 - **Las 24 guías ya están publicadas y ninguna ha sido revisada por la abogada.** Nueve son las originales (cortas, de 150 a 230 palabras) y quince se redactaron durante este trabajo (de 390 a 510 palabras). Todas fueron escritas con ayuda de software, desde conocimiento general y sin acceso a las fuentes oficiales. Hoy son indexables y están en el sitemap.
 - Decisión que le corresponde a la abogada: mantenerlas visibles mientras las revisa, o dejar sin indexar (o despublicar) las que aún no haya leído. Lo prudente en un sitio legal es lo segundo; requiere un campo "revisada" en `config/guides.js` (pedido al equipo técnico). En cualquier caso, **el calendario es, ante todo, el orden de revisión.**
 - Una sola abogada revisa todo. Revisar una guía ya redactada toma de 30 a 45 minutos; ampliar una de las originales, algo más. El calendario supone **tres revisiones por semana durante ocho semanas** y luego **dos guías nuevas por semana**. Si un mes solo puede con la mitad, el calendario se alarga; no se salta la revisión.
-- Orden de prioridad: (1) trámites con precio publicado, que el cliente puede contratar sin cotización; (2) necesidades de la diáspora, donde una oficina digital tiene ventaja real; (3) temas que alimentan una herramienta gratuita; (4) lo demás.
+- Orden de prioridad: (1) trámites sencillos y de precio fijo, que el cliente puede contratar sin cotización; (2) necesidades de la diáspora, donde una oficina digital tiene ventaja real; (3) temas que alimentan una herramienta gratuita; (4) lo demás.
+- Los precios que el calendario menciona son los del catálogo, que siguen pendientes de validación (sección 8.3). Antes de publicar una guía revisada, la abogada valida también el precio del servicio al que enlaza.
 - "Ampliar" significa llevar la guía a la estructura de la sección 4.3, no añadir relleno.
 
 ### 4.2 Semana a semana
@@ -542,9 +543,9 @@ Casos concretos que ya existen o van a existir:
 | 3 | Revisar y ampliar `/guias/constituir-srl` y `/guias/srl-eirl-sas`. Revisar `/guias/persona-fisica-eirl-o-srl` | Los servicios de negocios más contratables, todos con precio. Cuidar que las tres guías no se pisen (sección 3.4) |
 | 4 | Revisar y ampliar `/guias/registrar-marca`, `/guias/proteger-propiedad-intelectual` y `/guias/necesito-rnc` | Se termina de validar lo original. Marca y RNC tienen precio |
 | 5 | Revisar `/guias/investigacion-de-titulo`, `/guias/promesa-de-venta` y `/guias/deslinde` | Área inmobiliaria, en español e inglés. La investigación de título tiene precio |
-| 6 | Revisar `/guias/prestaciones-por-despido` junto con los supuestos de la calculadora de prestaciones. Revisar `/guias/nacionalidad-hijos-en-el-exterior` y `/guias/apostillar-documentos-dominicanos` | La calculadora es la herramienta con más búsqueda probable. Las otras dos son trámites típicos de la diáspora cuyos servicios están sin precio: fijarlo esta semana |
+| 6 | Revisar `/guias/prestaciones-por-despido` junto con los supuestos de la calculadora de prestaciones. Revisar `/guias/nacionalidad-hijos-en-el-exterior` y `/guias/apostillar-documentos-dominicanos` | La calculadora es la herramienta con más búsqueda probable. Las otras dos son trámites típicos de la diáspora validar esta semana el precio de sus servicios |
 | 7 | Revisar `/guias/residencia-para-extranjeros` (con especial cuidado en la versión en inglés), `/guias/alquilar-con-seguridad` y `/guias/desalojo-por-falta-de-pago` | Extranjeros y retirados; alquileres |
-| 8 | Revisar `/guias/pension-alimenticia`, `/guias/permiso-de-viaje-para-menores` y `/guias/acto-de-alguacil` | Familia y reclamaciones. Áreas sin precio: revisar la guía solo si la abogada confirma que atiende el servicio; si no, se retira |
+| 8 | Revisar `/guias/pension-alimenticia`, `/guias/permiso-de-viaje-para-menores` y `/guias/acto-de-alguacil` | Familia y reclamaciones. Revisar la guía solo si la abogada confirma que atiende el servicio; si no, se retira |
 | 9 | Nueva: "Impuesto sucesoral: quién lo paga y cuándo". Nueva: "Divorcio cuando uno de los dos vive fuera del país" | Completan los dos grupos más fuertes para la diáspora: herencias y divorcio |
 | 10 | Nueva: "Cerrar una empresa: disolución y liquidación paso a paso". Nueva: "Obligaciones anuales de una SRL" (enlazada al calendario de cumplimiento) | Negocios ya constituidos; servicios con precio (disolución, cumplimiento anual) |
 | 11 | Nueva: "Alquiler vacacional: lo que debe tener en regla". Nueva: "Cómo cobrar una deuda: de la carta a la demanda" | Inversión (inglés importante) y contratos (carta de cobro, con precio) |
@@ -817,30 +818,43 @@ Riesgos:
 
 Recomendación: que la abogada decida si la mantiene como lema de marca. Si decide retirarla, hay que quitarla también del pie, de las páginas de lugar y del campo `slogan` de los datos estructurados (pedido al equipo técnico). Alternativa sin riesgo: describir lo que se hace ("Abogada dominicana colegiada. Precios publicados, firma electrónica y seguimiento de su caso en línea, desde cualquier país"). Si se mantiene, que quede en la página de inicio y en `/nosotros`, acompañada de una explicación de qué significa.
 
-### 8.3 Un catálogo muy grande, la mayoría sin precio y por confirmar
+### 8.3 Un catálogo enorme, redactado por software y pendiente de confirmación
 
-El catálogo creció mientras se escribía este plan: de unas 170 fichas pasó a **276** (más la ficha genérica "Otro asunto"). De ellas, **58 tienen precio y 218 no**; estas últimas esperan confirmación de la abogada. Hay una página por servicio y hoy las 276 están en el sitemap y son indexables.
+El catálogo cambió tres veces mientras se escribía este plan. Conviene ver la serie:
+
+| Momento (14-15 de diciembre de 2026) | Servicios | Con precio | Sin precio |
+|---|---|---|---|
+| Al empezar | 172 | 58 | 114 |
+| A media tarea | 276 | 58 | 218 |
+| Al cierre | **716** | **665** | 51 |
+
+(Sin contar la ficha genérica "Otro asunto".) Hay una página por servicio: al cierre son 716 páginas, todas indexables y todas en el sitemap. El catálogo solo de reclamaciones y litigios tiene 139 fichas; el de operar y cumplir, 107.
+
+Según el `README.md` del proyecto, **todos los honorarios son marcadores de posición** hasta que la abogada los confirme. Es decir: hoy el sitio publicaría 665 precios y 716 ofertas de servicio que ninguna persona ha validado.
 
 Riesgos:
 
-- **Anunciar lo que no se ofrece.** Cada página indexada es una oferta pública. Una sola abogada con páginas de penal, responsabilidad médica, regulación financiera, zona franca, aduanas, patentes y concesiones invita a la pregunta de si de verdad atiende todo eso. Es un riesgo ético antes que de SEO.
-- **Páginas flojas.** Una ficha sin precio, con dos líneas de resumen y una lista de documentos, es contenido delgado. Muchas páginas así bajan la valoración del sitio entero.
-- **Frustración.** Quien llega buscando precio y encuentra "por cotización" en dos de cada tres páginas deja de creer en "precios claros".
+- **Anunciar lo que no se ofrece.** Cada página indexada es una oferta pública. Una sola abogada con 716 servicios, que incluyen defensa penal, responsabilidad médica, regulación financiera, zona franca, aduanas, patentes y concesiones, invita a la pregunta de si de verdad atiende todo eso. Es un riesgo ético antes que de SEO.
+- **Precios sin validar.** Un precio publicado es una oferta que el cliente puede aceptar en el portal sin cotización. Un precio equivocado, o uno que Google muestre en sus resultados a través de los datos estructurados, es un problema real.
+- **Páginas casi iguales.** La auditoría midió el texto de las 716 páginas: 678 comparten al menos el 60 % de sus frases con otra página de servicio, y 117 al menos el 80 %. Lo propio de cada ficha es un resumen, un precio y una lista de documentos; el resto es texto común. Para Google eso es contenido repetido a gran escala, y puede bajar la valoración del sitio entero.
+- **Dilución.** Con 716 páginas de servicio frente a 24 guías y 12 herramientas, casi todo lo que Google rastree será lo menos valioso del sitio.
+- **Peso.** La página `/servicios` pesa 1.2 MB de HTML y `/empezar` 0.8 MB, porque cargan el catálogo entero. En un celular con datos móviles, eso se nota.
 
 Recomendación:
 
 1. La abogada marca cada servicio como **confirmado** o **pendiente**. Hace falta un campo en el catálogo para eso (pedido al equipo técnico).
-2. Solo los confirmados se indexan y entran al sitemap. Los pendientes pueden seguir visibles en el catálogo, pero su página lleva `noindex` hasta la confirmación.
-3. Empezar por los 58 que ya tienen precio. Es un sitio más pequeño y más sólido.
-4. Para los confirmados sin precio fijo, explicar de qué depende el costo y cómo se cotiza. "Por cotización" a secas no basta.
-5. Áreas enteras sin precio hoy: migración, derechos del trabajador, reclamaciones, inversión, documentos a distancia. Son justamente varias de las más buscadas por la diáspora y los extranjeros. Fijar precios en apostilla, poder consular, actas, antecedentes y nacionalidad de hijos tendría más efecto que cualquier táctica de este plan.
+2. Solo los confirmados se indexan y entran al sitemap. Los pendientes pueden seguir en el buscador interno, pero su página lleva `noindex` y no muestra precio hasta la confirmación.
+3. Empezar con un núcleo pequeño: los 40 a 60 servicios que la abogada atiende de verdad y conoce bien. Un sitio de 60 fichas sólidas posiciona mejor que uno de 716 repetidas.
+4. Cada ficha confirmada necesita contenido propio: pasos del trámite, qué incluye y qué no incluye el precio, de qué depende el plazo, dos o tres preguntas específicas.
+5. Los servicios muy parecidos entre sí (por ejemplo, los distintos "planes" por tipo de cliente) se funden en una sola página con variantes.
+6. Prioridad para la diáspora: apostilla, poder consular, actas, antecedentes y nacionalidad de hijos. Validar esos precios tendría más efecto que cualquier táctica de este plan.
 
 ### 8.4 Páginas delgadas o duplicadas
 
 | Dónde | Riesgo | Qué hacer |
 |---|---|---|
 | Páginas de lugar `/abogados/:slug` | Mismo texto con otra ciudad: páginas puerta | Cada una con contenido propio: qué trámites piden más desde allí, diferencia horaria, consulado o registro que corresponde, cómo se firma desde ese país, moneda de pago. Si no hay nada propio que decir de un lugar, esa página no se crea. Mejor 8 buenas que 40 clonadas. No inventar oficinas, direcciones ni teléfonos locales |
-| Páginas de servicio | Fichas casi vacías (8.3) | Indexar solo las confirmadas; añadir a cada una preguntas propias y pasos |
+| Páginas de servicio | 716 fichas con texto en gran parte común (8.3) | Indexar solo las confirmadas; añadir a cada una preguntas propias y pasos; fundir las casi idénticas |
 | Plantillas (323) | Cada plantilla genera además direcciones `/ingresar?next=…` y `/registro?next=…`. Si la página pública solo muestra un formulario, es delgada. En producción solo existen las aprobadas | Indexar la plantilla solo si su página explica para qué sirve, cuándo usarla y qué incluye. Las direcciones con parámetros, fuera del índice. Decidir si las plantillas son un producto que se quiere posicionar; si sí, es un proyecto de contenido aparte |
 | Direcciones con parámetros | `/empezar?servicio=…` (una por servicio), `/servicios?…`, `/lang/en?next=…` multiplican las URL | URL canónica a la versión sin parámetros, o `noindex`; el cambio de idioma no debe ser un enlace rastreable (ver auditoría) |
 | Preguntas repetidas en varias páginas | Texto duplicado | Una respuesta completa en un solo lugar |
@@ -886,7 +900,7 @@ Leyenda de responsable: **A** = abogada; **M** = mercadeo; **T** = equipo técni
 | 3 | Sustituir los marcadores de posición de `config/firm.js` (matrícula, RNC, teléfono, WhatsApp, correo, banco) | A |
 | 4 | Decidir sobre la frase "la primera oficina de abogados 100% digital" (8.2) | A |
 | 5 | Revisar las normas de publicidad del CARD y anotar qué limita de este plan (8.1) | A |
-| 6 | Marcar cada servicio como confirmado o pendiente; fijar precios donde se pueda, empezando por diáspora (8.3) | A |
+| 6 | Marcar cada servicio como confirmado o pendiente y validar sus precios, empezando por un núcleo de 40 a 60 y por los de diáspora (8.3) | A |
 | 7 | Aplicar `noindex` a los servicios pendientes y sacarlos del sitemap | T |
 | 8 | Corregir lo que la auditoría marca como prioridad alta | T |
 | 9 | Search Console y Bing Webmaster: verificar, enviar sitemap, pedir indexación de las páginas principales | M |
@@ -931,6 +945,6 @@ Leyenda de responsable: **A** = abogada; **M** = mercadeo; **T** = equipo técni
 
 1. Dominio propio y plan de pago.
 2. Datos reales de la firma: matrícula, teléfono y retrato.
-3. Confirmar el catálogo, poner precio a los servicios de la diáspora e indexar solo lo confirmado.
+3. Confirmar el catálogo y sus precios, e indexar solo lo confirmado.
 4. Search Console con el sitemap enviado.
 5. Que la abogada revise y firme con fecha cada guía antes de publicarla.
