@@ -29,16 +29,20 @@ em{font-style:normal;color:#ffd166}
 .moon{position:absolute;top:9vh;right:11vw;width:17vw;height:17vw;border-radius:50%;background:#fff4c9;box-shadow:0 0 9vw 2vw rgba(255,244,201,.35),inset -3.4vw -1.4vw 0 #e9d99a}
 .star{position:absolute;width:1.1vw;height:1.1vw;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out var(--a) infinite}
 @keyframes tw{50%{opacity:.2}}
-.clockline{font-size:14vw;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ffd166;margin-bottom:3vh}
+.clockline{font-size:13vw;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ffd166;margin-bottom:2vh}
+.worries{display:flex;flex-direction:column;gap:1.5vh;margin-top:4vh;width:100%}
+.worry{background:rgba(255,255,255,.1);border:.4vw solid rgba(255,255,255,.28);border-radius:5vw;padding:1.4vh 5vw;font-size:5vw;font-weight:600;color:#dfe7fb}
+.worry:nth-child(1){align-self:flex-start}.worry:nth-child(2){align-self:flex-end}.worry:nth-child(3){align-self:center}
 .clockline i{font-style:normal;animation:tw 1s steps(1) 0s infinite}
 /* 2 arrival */
 .s2{background:radial-gradient(circle at 50% 42%,#1e4f9e,#0b1730 72%)}
 .s2 .leo-live{margin-bottom:2vh}
 /* 3 listening */
-.s3{background:#f4efe6;color:#16223a;justify-content:flex-start;padding-top:9vh;gap:2.2vh}
-.s3 .leo-live{width:50vw;height:50vw;align-self:flex-start;margin-top:1vh}
+.s3{background:#f4efe6;color:#16223a;justify-content:flex-start;padding-top:11vh;gap:1.8vh}
+.s3 .leo-live{width:42vw;height:42vw;align-self:flex-start}
 .typing{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;max-width:0;animation:type 1.5s steps(30) var(--a) forwards}
-@keyframes type{to{max-width:80vw}}
+@keyframes type{to{max-width:86vw}}
+.bub.me{font-size:4.3vw}
 /* 4 trust */
 .s4{background:#002d62;justify-content:flex-start;padding-top:8vh}
 .s4 .leo-live{width:40vw;height:40vw}
@@ -47,8 +51,10 @@ em{font-style:normal;color:#ffd166}
 .slide{animation:slide .55s cubic-bezier(.2,1.2,.4,1) var(--a) backwards}
 @keyframes slide{from{opacity:0;transform:translateX(-30vw)}}
 /* 5 always there */
-.s5{background:linear-gradient(#123a7c,#0e7c86)}
-.live{display:inline-flex;align-items:center;gap:2.5vw;background:#fff;color:#0b5a34;font-weight:800;font-size:5vw;border-radius:99vw;padding:1.5vh 6vw;margin-top:3vh}
+.s5 .leo-live{width:48vw;height:48vw;margin-top:6vh}
+.chip{align-self:flex-start;display:flex;align-items:center;gap:3.5vw;text-align:left;background:#002d62;color:#fff;border-radius:5vw;padding:1.8vh 5vw;box-shadow:0 1vh 0 #001a3d}
+.chip span{font-size:8vw}.chip b{font-size:4.6vw;font-weight:800;line-height:1.15}.chip small{display:block;font-size:3.5vw;font-weight:500;opacity:.8}
+.live{display:inline-flex;align-items:center;gap:2.5vw;background:#fff;color:#0b5a34;font-weight:800;font-size:4.5vw;white-space:nowrap;border-radius:99vw;padding:1.5vh 6vw;margin-top:3vh}
 .live i{width:3.4vw;height:3.4vw;border-radius:50%;background:#11aa5e;animation:blinkdot 1s ease-in-out 0s infinite}
 @keyframes blinkdot{50%{box-shadow:0 0 0 2.4vw rgba(17,170,94,.25)}}
 /* 6 call */
@@ -61,58 +67,68 @@ em{font-style:normal;color:#ffd166}
 </style>
 <div class="flag"></div>
 
-<section class="s s1" style="--t:0s;--d:3.7s">
+<!-- Eight bars at 80 beats a minute: every scene starts on a bar line (3 s) and every entrance on a beat (0.75 s). -->
+<section class="s s1" style="--t:0s;--d:3.1s">
   <div class="moon"></div>
-  <i class="star" style="top:14vh;left:16vw;--a:0s"></i><i class="star" style="top:22vh;left:38vw;--a:.7s"></i><i class="star" style="top:8vh;left:55vw;--a:1.3s"></i><i class="star" style="top:30vh;left:80vw;--a:.4s"></i><i class="star" style="top:33vh;left:9vw;--a:1.7s"></i>
-  <div class="clockline fade" style="--a:.1s">11<i>:</i>47 p. m.</div>
-  <h1 class="pop" style="--a:.5s">Ese problema legal<br><em>no le deja dormir.</em></h1>
+  <i class="star" style="top:14vh;left:16vw;--a:0s"></i><i class="star" style="top:22vh;left:38vw;--a:.7s"></i><i class="star" style="top:8vh;left:55vw;--a:1.3s"></i><i class="star" style="top:30vh;left:80vw;--a:.4s"></i><i class="star" style="top:19vh;left:9vw;--a:1.7s"></i>
+  <div class="clockline">11<i>:</i>47 p. m.</div>
+  <h1>Un problema legal<br><em>no le deja dormir.</em></h1>
+  <div class="worries">
+    <span class="worry pop" style="--a:.75s">¿Y mi trabajo?</span>
+    <span class="worry pop" style="--a:1.5s">¿Y mi familia?</span>
+    <span class="worry pop" style="--a:2.25s">¿Cuánto cobra un abogado?</span>
+  </div>
 </section>
 
-<section class="s s2" style="--t:3.6s;--d:3.6s">
+<section class="s s2" style="--t:3s;--d:3.1s">
   <!--LEO:a-->
-  <h1 class="pop" style="--a:4.9s">Hola. Soy <em>Leo.</em></h1>
-  <p class="pop" style="--a:5.6s;margin-top:1.6vh">El búho de LegalDO. Aquí estoy, a cualquier hora.</p>
+  <h1 class="pop" style="--a:3.75s">Hola. Soy <em>Leo.</em></h1>
+  <p class="pop" style="--a:4.5s;margin-top:1.6vh">Cuénteme qué pasó, con sus palabras.</p>
 </section>
 
-<section class="s s3" style="--t:7.1s;--d:5s">
-  <h2 class="pop" style="--a:7.3s;align-self:center">Cuéntemelo con sus palabras.</h2>
-  <div class="bub me pop" style="--a:8s"><span class="typing" style="--a:8.2s">Me despidieron y no sé qué hacer…</span></div>
+<section class="s s3" style="--t:6s;--d:6.1s">
+  <div class="bub me pop" style="--a:6s"><span class="typing" style="--a:6.2s">Me despidieron después de 8 años…</span></div>
   <!--LEO:b-->
-  <div class="bub leo pop" style="--a:10.1s"><b>Leo:</b> Respire. No está solo en esto.</div>
+  <div class="bub leo pop" style="--a:8.25s"><b>Leo:</b> Lo siento mucho. No está solo en esto.</div>
+  <div class="bub leo pop" style="--a:9.75s">Mire su estimado de prestaciones, en segundos.</div>
+  <div class="chip pop" style="--a:10.5s"><span>🧮</span><b>Calculadora de prestaciones<small>Gratis, con sus datos</small></b></div>
 </section>
 
-<section class="s s4" style="--t:12s;--d:5.2s">
+<section class="s s4" style="--t:12s;--d:6.1s">
   <!--LEO:c-->
-  <h2 class="pop" style="--a:12.2s;margin-top:1vh">Yo le acompaño. <em>Una abogada resuelve.</em></h2>
-  <div class="tcard slide" style="--a:13s"><span>🧾</span><b>El precio, publicado antes de empezar<small>Fijo o en porcentaje. Sin sorpresas.</small></b></div>
-  <div class="tcard slide" style="--a:14s"><span>⚖️</span><b>Una abogada colegiada lee su caso<small>Lic. Alanna Estrella Sanchez</small></b></div>
-  <div class="tcard slide" style="--a:15s"><span>📱</span><b>Sigue cada paso desde su celular<small>Firmas y documentos en línea.</small></b></div>
+  <h2 class="pop" style="--a:12s;margin-top:1vh">Y se lo paso a <em>una abogada de verdad.</em></h2>
+  <div class="tcard slide" style="--a:13.5s"><span>⚖️</span><b>Una abogada colegiada lee su caso<small>Lic. Alanna Estrella Sanchez</small></b></div>
+  <div class="tcard slide" style="--a:15s"><span>🧾</span><b>El precio, publicado antes de empezar<small>Fijo o en porcentaje. Sin sorpresas.</small></b></div>
+  <div class="tcard slide" style="--a:16.5s"><span>📱</span><b>Sigue cada paso desde su celular<small>Firmas y documentos en línea.</small></b></div>
 </section>
 
-<section class="s s5" style="--t:17.1s;--d:3.4s">
+<section class="s s1 s5" style="--t:18s;--d:3.1s">
+  <div class="moon"></div>
+  <i class="star" style="top:14vh;left:16vw;--a:0s"></i><i class="star" style="top:22vh;left:38vw;--a:.7s"></i><i class="star" style="top:8vh;left:55vw;--a:1.3s"></i><i class="star" style="top:30vh;left:80vw;--a:.4s"></i>
   <!--LEO:d-->
-  <h1 class="pop" style="--a:17.4s">De día o de madrugada,<br><em>aquí estoy.</em></h1>
-  <div class="live pop" style="--a:18.5s"><i></i>Oficina digital abierta 24/7</div>
+  <h1 class="pop" style="--a:18.3s">Ya no está solo.<br><em>Descanse.</em></h1>
+  <div class="live pop" style="--a:19.5s"><i></i>Oficina digital abierta 24/7</div>
 </section>
 
-<section class="s s6" style="--t:20.4s;--d:60s">
+<section class="s s6" style="--t:21s;--d:60s">
   <!--LEO:e-->
-  <div class="brand pop" style="--a:20.9s"><img src="../../../public/img/logo-mark.svg" alt=""><div>Legal<span>DO</span></div></div>
-  <h1 class="pop" style="--a:21.2s">Cuéntele su caso<br>a Leo <span style="color:#ce1126">hoy.</span></h1>
-  <div class="cta" style="--a:22s">Enlace en el perfil</div>
+  <div class="brand pop" style="--a:21.2s"><img src="../../../public/img/logo-mark.svg" alt=""><div>Legal<span>DO</span></div></div>
+  <h1 class="pop" style="--a:21.4s">Cuéntele su caso<br>a Leo <span style="color:#ce1126">hoy.</span></h1>
+  <div class="cta" style="--a:22.5s">Enlace en el perfil</div>
   <p class="fine">LegalDO · Lic. Alanna Estrella Sanchez · Santo Domingo, R. D. Leo es un guía, no un abogado. Los honorarios dependen del servicio.</p>
 </section>
 
 <script>
 // What Leo does over time: [who, from, to, classes]. Read by seek(t); the same times drive the soundtrack.
 var ACTS = [
-  ['a', 3.75, 5.0, 'is-arrive'], ['a', 5.05, 6.7, 'is-wave'], ['a', 5.0, 7.3, 'mood-content mood-bright'], ['a', 5.1, 6.3, 'is-talking'],
-  ['b', 7.1, 10.0, 'mood-listening'], ['b', 9.3, 9.45, 'blink'], ['b', 10.0, 12.2, 'mood-steady'], ['b', 10.0, 10.38, 'is-shift'], ['b', 10.15, 11.6, 'is-talking'],
-  ['c', 12.0, 17.3, 'mood-proud'], ['c', 13.0, 13.6, 'is-nod'], ['c', 14.0, 14.6, 'is-nod'], ['c', 15.0, 15.6, 'is-nod'], ['c', 12.3, 13.4, 'is-talking'],
-  ['d', 17.1, 20.6, 'mood-tender'], ['d', 18.6, 18.75, 'blink'], ['d', 17.5, 18.6, 'is-talking'],
-  ['e', 20.4, 21.1, 'is-hop'], ['e', 21.1, 60, 'mood-content mood-bright'], ['e', 21.3, 23.2, 'is-wave'], ['e', 22.9, 23.05, 'blink'], ['e', 21.3, 22.4, 'is-talking']
+  ['a', 3.05, 4.3, 'is-arrive'], ['a', 4.4, 5.9, 'is-wave'], ['a', 4.3, 6.2, 'mood-content mood-bright'], ['a', 3.8, 5.6, 'is-talking'],
+  ['b', 6.0, 8.2, 'mood-listening'], ['b', 8.2, 9.7, 'mood-tender'], ['b', 8.2, 8.58, 'is-shift'], ['b', 8.35, 9.5, 'is-talking'],
+  ['b', 9.7, 12.2, 'mood-content mood-bright'], ['b', 9.7, 10.08, 'is-shift'], ['b', 9.85, 11.0, 'is-talking'], ['b', 10.5, 11.1, 'is-nod'],
+  ['c', 12.0, 18.2, 'mood-proud'], ['c', 13.5, 14.1, 'is-nod'], ['c', 15.0, 15.6, 'is-nod'], ['c', 16.5, 17.1, 'is-nod'], ['c', 12.1, 13.3, 'is-talking'],
+  ['d', 18.0, 21.2, 'mood-tender'], ['d', 18.4, 19.4, 'is-talking'],
+  ['e', 21.0, 21.7, 'is-hop'], ['e', 21.7, 60, 'mood-content mood-bright'], ['e', 21.8, 23.5, 'is-wave'], ['e', 21.8, 22.6, 'is-talking']
 ];
-var BLINKS = { a: [6.4], b: [8.0], c: [12.8, 16.2], d: [19.6], e: [] };
+var BLINKS = { a: [5.2], b: [7.0, 11.4], c: [12.8, 14.6, 17.5], d: [19.1, 20.3], e: [23.0] };
 var born = new WeakMap();
 // everything that exists when the page loads starts at zero; what a later class change creates starts then
 document.getAnimations().forEach(function (an) { born.set(an, 0); an.pause(); });

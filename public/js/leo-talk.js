@@ -162,5 +162,10 @@
   var open = function () { if (panel) panel.open = true; setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 60); };
   document.addEventListener('click', function (e) { if (e.target.closest('[data-leo-talk]')) { e.preventDefault(); setTimeout(open, 0); } });   // after the page's own outside-click handler
   if (panel) panel.addEventListener('toggle', function () { if (panel.open) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); } });
+  // Once the page is being read, his button folds to his face so it does not sit on the content
+  if (panel) {
+    var mini = function () { panel.classList.toggle('is-mini', window.scrollY > 260); };
+    window.addEventListener('scroll', mini, { passive: true }); mini();
+  }
   window.LeoTalk = { open: open };
 })();
