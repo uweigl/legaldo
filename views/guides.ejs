@@ -1,7 +1,8 @@
 <%- include('partials/top') %>
 <% const areaOf = (g) => (services.byId[g.service] || {}).area; %>
 <% if (!guide) { const groups = services.areas.map((a) => ({ a, items: guides.filter((g) => areaOf(g) === a.id) })).filter((x) => x.items.length); const rest = guides.filter((g) => !services.areas.some((a) => a.id === areaOf(g))); %>
-<section class="wrap section page-head c5-guides-head">
+<section class="wrap section page-head c5-guides-head pg-head-art">
+  <img class="illus pg-art pg-art-wide" src="/img/ilustracion-guias.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <p class="eyebrow"><%= tr('Guías legales', 'Legal guides') %></p>
   <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('Elija un tema y se lo explico paso a paso, sin palabras raras.', 'Pick a topic and I will explain it step by step, without jargon.') }) %>
