@@ -324,3 +324,8 @@ Leo plans each lawyer's day from the state of the cases (`src/workday.js`, pure 
 - **Reminders**: lawyers note hearings, appointments and legal deadlines (with or without a time, optionally on a case). Leo puts them in the plan that day.
 - **Automatic emails** (`src/office-jobs.js`, every 5 minutes): the morning plan at 7:00 on working days (task count and minutes only), and half an hour before a confirmed consultation or a timed reminder. No case details, like every email.
 - **Several lawyers**: a new case goes to the lawyer with the fewest open cases; the case page lets the team change the owner. Older cases without an owner are shared by everyone.
+
+## Calm, fifth pass (one thing per step)
+
+- Client: the dashboard and the case page always name the same next thing (Leo's questions come before documents in both). Hiring no longer talks about paying: "Contratar" only, and the confirmation says Leo now asks for what is missing. Message suggestions depend on where the case stands (at most three; "Ya realicé el pago" is gone). Leo's dashboard line no longer repeats the card under it. "Sus logros" shows only on a finished case. The security line fits one line on most phones.
+- Lawyer: the plan is the first thing on the dashboard; the turn counters above it are gone and the case lists are folded under "Panorama de sus casos". A two-column grid could be pushed wider than a phone by a long line; columns now shrink.

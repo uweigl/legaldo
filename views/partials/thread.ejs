@@ -18,12 +18,17 @@
     <p class="hint msg-count" id="msg-count" aria-live="polite" hidden></p>
     <% if (user.role !== 'admin') { %>
     <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Toque para empezar:', 'Tap to start:') %></span>
-      <% [tr('¿Cómo va mi caso?', 'How is my case going?'), tr('Ya realicé el pago.', 'I have made the payment.'), tr('Tengo una pregunta sobre los documentos: ', 'I have a question about the documents: '), tr('¿Podemos agendar una llamada?', 'Can we schedule a call?')].forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %></p>
+      <% const call = tr('¿Podemos agendar una llamada?', 'Can we schedule a call?');
+         const sugg = !c.quote_accepted_at ? [tr('Tengo una duda sobre el precio: ', 'I have a question about the fee: '), call]
+           : c.status === 'completed' || c.status === 'closed' ? [tr('¡Gracias por todo!', 'Thank you for everything!'), tr('Tengo una pregunta: ', 'I have a question: ')]
+           : c.payment_status !== 'paid' ? [tr('Tengo una pregunta sobre los documentos: ', 'I have a question about the documents: '), call]
+           : [tr('¿Cómo va mi caso?', 'How is my case going?'), tr('Tengo una pregunta: ', 'I have a question: '), call];
+         sugg.forEach((q) => { %><button type="button" class="chip"><%= q %></button><% }) %></p>
     <% } %>
     <% if (user.role === 'admin') { const first = String(c.client_name || '').trim().split(/\s+/)[0]; const hi = first ? tr('Hola, ' + first + '. ', 'Hello, ' + first + '. ') : '';
        const ctx = !c.quote_amount ? tr('Recibí su caso y lo estoy revisando. Le envío los honorarios por este portal.', 'I received your case and I am reviewing it. I will send the fee through this portal.')
          : !c.quote_accepted_at ? tr('Ya puede ver los honorarios en su portal. Si tiene alguna duda antes de aceptar, con gusto se la aclaro.', 'You can now see the fee in your portal. If you have any question before accepting, I am glad to clear it up.')
-         : c.payment_status === 'none' ? tr('Cuando realice la transferencia, suba el comprobante en su portal para empezar a trabajar.', 'Once you make the transfer, upload the receipt in your portal so we can start.')
+         : c.payment_status === 'none' ? tr('Gracias por contratar. Complete en su portal lo que le pide Leo; cuando esté todo, le indicamos cómo hacer el pago inicial.', 'Thank you for hiring us. Complete in your portal what Leo asks for; once everything is in, we tell you how to make the starting payment.')
          : c.payment_status === 'reported' ? tr('Recibí su comprobante. Lo verifico y le confirmo por aquí.', 'I received your receipt. I will verify it and confirm here.')
          : tr('Su caso está en marcha. Le aviso por aquí de cada avance.', 'Your case is under way. I will tell you here about each step.'); %>
     <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Respuestas rápidas:', 'Quick replies:') %></span>

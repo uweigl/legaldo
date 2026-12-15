@@ -111,8 +111,14 @@ function nextStep(c, checklist) {
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
   if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
-  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
+  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
   const missing = checklist.filter((x) => !x.files.length).length;
+  // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.
+  if (c.payment_status === 'none' && c.status !== 'waiting_client') {
+    const lf = require('../leo-file').prepare(c, services.byId[c.service_id], checklist);
+    const open = lf.info.facts.filter((f) => !f.done).length;
+    if (lf.step && lf.step.kind === 'ask' && open) return act('📝', b(open === 1 ? 'Leo tiene 1 pregunta' : `Leo tiene ${open} preguntas`, open === 1 ? 'Leo has 1 question' : `Leo has ${open} questions`), b('Respóndalas con sus palabras; si no sabe algo, escriba «no sé».', 'Answer in your own words; if you do not know something, write “I don’t know”.'), `${base}#expediente`, b('Responder', 'Answer'));
+  }
   // The starting payment is asked for last, once the documents are in (it can be made earlier from the fees section).
   if (c.payment_status === 'none' && missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente. El pago inicial se lo pedimos cuando esté todo.', 'A clear photo from your phone is enough. We ask for the starting payment once everything is in.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   // Without bank details on file the lawyer sends them by message: never point the client at an account that is not there.
@@ -175,10 +181,9 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
-    if (split) res.flash('ok', 'Contratación confirmada. Paga la mitad para empezar y la otra mitad al terminar. Abajo está cómo pagar.', 'Engagement confirmed. You pay half to start and half when we finish. How to pay is below.');
-    else res.flash('ok', 'Contratación confirmada. Abajo están las instrucciones de pago.', 'Engagement confirmed. Payment instructions are below.');
+    res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.');
   }
-  res.redirect(`/portal/casos/${c.id}#honorarios`);
+  res.redirect(`/portal/casos/${c.id}#expediente`);
 });
 
 r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {

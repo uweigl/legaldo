@@ -104,7 +104,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, /Constitución de SRL/);
   // Published price: no quote to wait for
   assert.match(html, /RD\$35,000/);
-  assert.match(html, /Contratar y ver cómo pagar/);
+  assert.match(html, /Contratar no cobra nada/);
   assert.equal(get('SELECT status AS s FROM cases WHERE id = ?', caseId).s, 'quoted');
 
   // Validation: weak password and duplicate email are refused

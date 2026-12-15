@@ -29,19 +29,15 @@
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
   <% const planLeft = plan.main.length + plan.agenda.filter((t) => !t.past).length; %>
   <%- include('../partials/guide', { small: true, pose: planLeft ? 'guia' : 'fiesta', say: planLeft
-    ? (plan.done.length ? tr('Va muy bien: ' + plan.done.length + ' hechas. Le quedan ' + planLeft + '. Siga con la que le marco.', 'Going well: ' + plan.done.length + ' done. ' + planLeft + ' to go. Carry on with the one I marked.') : tr('Le preparé su plan de hoy: ' + planLeft + (planLeft === 1 ? ' tarea' : ' tareas') + ', en orden. Empiece por la primera; yo vigilo los plazos.', 'I prepared your plan for today: ' + planLeft + (planLeft === 1 ? ' task' : ' tasks') + ', in order. Start with the first; I watch the deadlines.'))
+    ? (plan.done.length ? tr('Va muy bien: ' + plan.done.length + (plan.done.length === 1 ? ' hecha' : ' hechas') + '. ' + (planLeft === 1 ? 'Le queda 1' : 'Le quedan ' + planLeft) + '. Siga con la que le marco.', 'Going well: ' + plan.done.length + ' done, ' + planLeft + ' to go. Carry on with the one I marked.') : tr('Le preparé su plan de hoy: ' + planLeft + (planLeft === 1 ? ' tarea' : ' tareas') + ', en orden. Empiece por la primera; yo vigilo los plazos.', 'I prepared your plan for today: ' + planLeft + (planLeft === 1 ? ' task' : ' tasks') + ', in order. Start with the first; I watch the deadlines.'))
     : tr('¡Todo al día! No hay nada pendiente de su parte.', 'All caught up! Nothing is waiting on you.') + callsLine }) %>
 
-  <ul class="ux5-turns">
-    <li><a class="ux5-turncard ux5-turncard-me" href="/admin/casos?ver=mio"><strong><%= mine %></strong><span><b><%= tr('Le toca a usted', 'Your turn') %></b><small><%= tr('casos que esperan algo de la firma', 'cases waiting on the firm') %></small></span></a></li>
-    <li><a class="ux5-turncard ux5-turncard-client" href="/admin/casos?ver=cliente"><strong><%= theirs %></strong><span><b><%= tr('Le toca al cliente', 'Client’s turn') %></b><small><%= quiet.length ? tr(quiet.length + ' sin movimiento hace ' + QUIET_DAYS + ' días o más', quiet.length + ' with no activity for ' + QUIET_DAYS + '+ days') : tr('casos que esperan al cliente', 'cases waiting on the client') %></small></span></a></li>
-    <li><a class="ux5-turncard ux5-turncard-calls" href="/admin/consultas#hoy"><strong><%= todayCalls.length %></strong><span><b><%= tr('Consultas hoy', 'Consultations today') %></b><small><%= todayCalls.length ? todayCalls.map((k) => fmtTime(k.starts_at)).join(' · ') : consultations.length ? tr('próxima: ', 'next: ') + fmtDay(localDay(consultations[0].starts_at)) + ' ' + fmtTime(consultations[0].starts_at) : tr('ninguna agendada', 'none booked') %></small></span></a></li>
-  </ul>
 
   <div class="two-col">
     <div class="col-main">
       <%- include('plan') %>
 
+      <details class="plan-fold dash-overview"><summary>📂 <%= tr('Panorama de sus casos', 'Overview of your cases') %> <span class="count"><%= work.length + theirs %></span></summary>
       <h2 id="en-curso"<%- work.length ? '' : ' class="c6-zero"' %>>⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
       <% if (work.length) { %>
         <p class="hint"><%= tr('Casos pagados y con sus documentos: el trámite depende de la firma. Primero el que lleva más tiempo sin movimiento.', 'Paid cases with their documents in: the work is with the firm. The one longest without activity comes first.') %></p>
@@ -65,6 +61,7 @@
           <% if (quiet.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=cliente&amp;paso=quieto&amp;orden=antiguo"><%= tr('Ver los ' + quiet.length, 'See all ' + quiet.length) %> →</a></p><% } %>
         <% } %>
       <% } %>
+      </details>
     </div>
 
     <aside class="col-side">
