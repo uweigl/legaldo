@@ -56,7 +56,9 @@
   .pd .pd-lead a { flex-wrap: wrap; align-items: flex-start; }
   .pd .pd-sum { margin-top: 0.5rem; gap: 0.4rem; }
   .pd .pd-chip { font-size: 0.88rem; padding: 0.2rem 0.75rem; }
-  .pd .pd-chip-you { display: none; }
+  .pd .pd-chip-you, .pd .pd-chip-ok { display: none; }
+  .pd .pd-alt { line-height: 2; }
+  .pd .pd-alt a { display: inline; padding: 0; }
   .pd .pd-lead .pd-go { flex: 1 0 100%; text-align: center; padding: 0.85rem 1rem; font-size: 1.08rem; }
 }
 

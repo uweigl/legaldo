@@ -12,7 +12,7 @@ Acompaña a `docs/seo-audit.md`, que revisa página por página el sitio tal com
 2. Las reglas de Google, Bing y los directorios cambian. Lo que aquí se dice sobre ellas es lo que sabíamos al escribir; verifique la versión vigente antes de actuar, sobre todo en la sección 5.
 3. Nada de lo que sigue promete posiciones ni clientes. El SEO de un sitio nuevo tarda meses, y en temas legales Google es especialmente exigente con quién firma el contenido.
 
-**Qué se da por hecho.** Mientras se escribía este plan, el equipo técnico estaba implementando: etiquetas de título y descripción por página, URL canónica y versión en inglés con `?hl=en`; datos estructurados; `sitemap.xml` y `robots.txt`; una página por servicio (`/servicios/:id`); una página por área (`/areas/:id`); páginas por ciudad y por comunidad en el exterior (`/abogados/:slug`); 12 a 15 guías nuevas; preguntas frecuentes en `/preguntas`; un glosario más amplio; y mejoras de velocidad. Este plan cubre todo lo demás.
+**Qué se da por hecho.** Mientras se escribía este plan, el equipo técnico implementó: etiquetas de título y descripción por página, URL canónica y versión en inglés con `?hl=en`; datos estructurados; `sitemap.xml` y `robots.txt`; una página por servicio (`/servicios/:id`); una página por área (`/areas/:id`); 22 páginas por ciudad y por comunidad en el exterior (`/abogados/:slug`); 15 guías nuevas (24 en total); 50 preguntas frecuentes en `/preguntas`; un glosario de 104 términos; y mejoras de velocidad. Este plan cubre todo lo demás.
 
 ---
 
@@ -77,8 +77,8 @@ Dos consecuencias prácticas:
 - **Intención.** `I` = informativa (quiere entender; llega a una guía, herramienta, glosario o pregunta frecuente). `C` = quiere contratar (busca abogado, precio o "hacer" el trámite; llega a una página de servicio, de área o de lugar).
 - **Página destino.** Una sola por frase. Si dos páginas compiten por la misma frase, ninguna gana (sección 3.4).
 - **Inglés.** La página destino es la misma URL con `?hl=en`.
-- **Guías.** Cuando la guía existe se da su dirección. "Guía nueva" significa que hay que escribirla o que está entre las que el equipo redacta ahora; los nombres definitivos están en `config/guides.js`.
-- **Lugares.** `/abogados/<lugar>` significa la página de la ciudad o comunidad correspondiente en `config/places.js`.
+- **Guías.** Cuando la guía existe se da su dirección (hay 24 en `config/guides.js`). "Guía nueva" significa que todavía no existe y hay que escribirla.
+- **Lugares.** Las páginas de lugar están en `config/places.js`. Hoy son 22: diez del país (Santo Domingo, Santiago, Punta Cana, La Romana, Puerto Plata, San Pedro de Macorís, San Francisco de Macorís, La Vega, Higüey, Las Terrenas-Samaná) y doce del exterior (Nueva York, Nueva Jersey, Boston-Massachusetts, Miami-Florida, Pensilvania, Puerto Rico, Madrid, Barcelona, Italia, Suiza, Canadá y una general, `/abogados/exterior`).
 - **Volúmenes: desconocidos.** Marque en Search Console, a los 60 y 90 días, cuáles de estas frases generan impresiones, y descarte o reemplace las que no.
 - **Variantes.** La gente escribe "RD", "Rep. Dom.", "República Dominicana", "Santo Domingo" y a veces "dominicana" a secas. No hace falta una página por variante: basta usar el nombre completo en el título y alguna variante natural en el texto.
 
@@ -92,6 +92,7 @@ Dos consecuencias prácticas:
 | cuánto cuesta constituir una SRL en República Dominicana | C | `/servicios/srl` |
 | abogado para constituir empresa | C | `/areas/formar` |
 | diferencia entre SRL y EIRL | I | `/guias/srl-eirl-sas` |
+| persona física o empresa: qué me conviene | I | `/guias/persona-fisica-eirl-o-srl` |
 | qué tipo de empresa me conviene | I | `/herramientas/tipo-de-empresa` |
 | constituir SAS República Dominicana | C | `/servicios/sas` |
 | constituir EIRL | C | `/servicios/eirl` |
@@ -202,26 +203,26 @@ Nota: las plantillas son, probablemente, la mayor fuente de búsquedas informati
 | cómo comprar una casa en República Dominicana desde el extranjero | I | `/guias/comprar-propiedad` |
 | abogado inmobiliario | C | `/areas/inmobiliario` |
 | verificar título de propiedad | C | `/servicios/titulo` |
-| cómo saber si un terreno tiene título | I | Guía nueva; servicio `/servicios/titulo` |
+| cómo saber si un terreno tiene título | I | `/guias/investigacion-de-titulo` |
 | transferencia de título de propiedad costo | C | `/servicios/compraventa` |
-| qué es el deslinde | I | `/glosario` (término) y guía nueva; servicio `/servicios/deslinde` |
-| contrato de alquiler | I | Plantilla; servicio `/servicios/alquiler` |
-| cómo desalojar a un inquilino | I | Guía nueva; servicio `/servicios/desalojo` |
+| qué es el deslinde | I | `/guias/deslinde` (y el término en `/glosario`) |
+| contrato de alquiler | I | `/guias/alquilar-con-seguridad`; plantilla; servicio `/servicios/alquiler` |
+| cómo desalojar a un inquilino | I | `/guias/desalojo-por-falta-de-pago` |
 | devolución de depósito de alquiler | I | `/servicios/inquilino` |
-| promesa de venta | C | `/servicios/promesa-venta` |
+| promesa de venta | C | `/servicios/promesa-venta` (la explicación, en `/guias/promesa-de-venta`) |
 | traspasar una casa a un hijo | C | `/servicios/donacion-inmueble` |
 | se me perdió el título de propiedad | C | `/servicios/duplicado-titulo` |
-| vender propiedad en República Dominicana desde Estados Unidos | C | `/abogados/<lugar>` de la comunidad; servicio `/servicios/compraventa` |
-| abogado inmobiliario Punta Cana | C | `/abogados/<lugar>` |
+| vender propiedad en República Dominicana desde Estados Unidos | C | `/abogados/nueva-york` y páginas hermanas; servicio `/servicios/compraventa` |
+| abogado inmobiliario Punta Cana | C | `/abogados/punta-cana` |
 
 | Frase en inglés | Int. | Página destino |
 |---|---|---|
 | buying property in the Dominican Republic as a foreigner | I | `/guias/comprar-propiedad?hl=en` |
 | Dominican Republic real estate lawyer | C | `/areas/inmobiliario?hl=en` |
 | title search Dominican Republic | C | `/servicios/titulo?hl=en` |
-| real estate attorney Punta Cana | C | `/abogados/<lugar>?hl=en` |
+| real estate attorney Punta Cana | C | `/abogados/punta-cana?hl=en` |
 | Dominican Republic property closing costs and transfer | I | `/guias/comprar-propiedad?hl=en` |
-| what is deslinde in the Dominican Republic | I | `/glosario?hl=en` |
+| what is deslinde in the Dominican Republic | I | `/guias/deslinde?hl=en` |
 | can foreigners own property in the Dominican Republic | I | `/preguntas?hl=en` y la guía |
 
 ### 2.8 Familia y estado civil (`/areas/familia`)
@@ -230,12 +231,12 @@ Nota: las plantillas son, probablemente, la mayor fuente de búsquedas informati
 |---|---|---|
 | divorcio por mutuo consentimiento República Dominicana | I | `/guias/divorcio-mutuo` |
 | cuánto cuesta un divorcio | C | `/servicios/divorcio` |
-| divorcio desde el extranjero / divorciarse sin viajar | C | `/servicios/divorcio` y `/abogados/<lugar>` |
+| divorcio desde el extranjero / divorciarse sin viajar | C | `/servicios/divorcio` y `/abogados/exterior` |
 | cuánto tarda un divorcio | I | `/guias/divorcio-mutuo` |
 | abogado de divorcio | C | `/areas/familia` |
-| pensión alimenticia cómo se pide | I | Guía nueva; servicio `/servicios/hijos` |
+| pensión alimenticia cómo se pide | I | `/guias/pension-alimenticia` |
 | guarda de los hijos | C | `/servicios/hijos` |
-| permiso de viaje para menores | C | `/servicios/viaje-menor` |
+| permiso de viaje para menores | C | `/servicios/viaje-menor` (la explicación, en `/guias/permiso-de-viaje-para-menores`) |
 | rectificación de acta de nacimiento | C | `/servicios/actas-civil` |
 | cómo sacar acta de nacimiento desde el exterior | I | `/servicios/actas-civil` |
 | cambio de nombre | C | `/servicios/cambio-nombre` |
@@ -262,12 +263,13 @@ Cuidado: violencia intrafamiliar (`/servicios/violencia`) no se trabaja como pal
 | cómo se reparte una herencia | I | `/guias/herencia` |
 | determinación de herederos | C | `/servicios/sucesion` |
 | abogado de herencias / sucesiones | C | `/areas/patrimonio` |
-| herencia en República Dominicana desde Estados Unidos | C | `/abogados/<lugar>`; servicio `/servicios/sucesion` |
+| herencia en República Dominicana desde Estados Unidos | C | `/abogados/nueva-york` y páginas hermanas; servicio `/servicios/sucesion` |
 | impuesto sucesoral | I | Guía nueva; servicio `/servicios/impuesto-sucesoral` |
-| cómo hacer un testamento | I | `/guias/testamento-poder-fideicomiso` |
+| cómo hacer un testamento | I | `/guias/como-hacer-un-testamento` |
+| testamento, poder o fideicomiso: cuál necesito | I | `/guias/testamento-poder-fideicomiso` |
 | cuánto cuesta un testamento | C | `/servicios/testamento` |
 | poder notarial desde el extranjero / poder consular | C | `/servicios/poder` |
-| cómo hacer un poder para vender una casa | I | Guía nueva; servicio `/servicios/poder` |
+| cómo hacer un poder para vender una casa estando fuera | I | `/guias/poder-desde-el-exterior` |
 | renunciar a una herencia | C | `/servicios/renuncia-herencia` |
 | cuenta bancaria de un fallecido | C | `/servicios/bienes-fallecido` |
 | fideicomiso | I | `/guias/testamento-poder-fideicomiso`; servicio `/servicios/fideicomiso` |
@@ -279,6 +281,7 @@ Cuidado: violencia intrafamiliar (`/servicios/violencia`) no se trabaja como pal
 | inherit property in the Dominican Republic | I | `/guias/herencia?hl=en` |
 | Dominican Republic probate / estate lawyer | C | `/areas/patrimonio?hl=en` |
 | power of attorney Dominican Republic | C | `/servicios/poder?hl=en` |
+| how to sign a power of attorney for the Dominican Republic from abroad | I | `/guias/poder-desde-el-exterior?hl=en` |
 | will for Dominican Republic property | C | `/servicios/testamento?hl=en` |
 | Dominican Republic inheritance tax | I | Guía nueva `?hl=en` |
 
@@ -289,8 +292,8 @@ Esta es, por hipótesis, el área con mejor encaje entre lo que la diáspora nec
 | Frase en español | Int. | Página destino |
 |---|---|---|
 | nacionalidad dominicana para hijos nacidos en el exterior | C | `/servicios/nacionalidad-descendencia` |
-| cómo declarar a un hijo nacido en el extranjero | I | Guía nueva; servicio `/servicios/nacionalidad-descendencia` |
-| requisitos residencia dominicana | I | Guía nueva; servicio `/servicios/residencia-temporal` |
+| cómo declarar a un hijo nacido en el extranjero | I | `/guias/nacionalidad-hijos-en-el-exterior` |
+| requisitos residencia dominicana | I | `/guias/residencia-para-extranjeros` |
 | residencia por inversión República Dominicana | C | `/servicios/residencia-inversion` |
 | residencia para pensionados | C | `/servicios/residencia-inversion` |
 | renovar residencia dominicana | C | `/servicios/residencia-renovacion` |
@@ -303,7 +306,7 @@ Esta es, por hipótesis, el área con mejor encaje entre lo que la diáspora nec
 
 | Frase en inglés | Int. | Página destino |
 |---|---|---|
-| Dominican Republic residency requirements | I | Guía nueva `?hl=en` |
+| Dominican Republic residency requirements | I | `/guias/residencia-para-extranjeros?hl=en` |
 | Dominican Republic residency by investment | C | `/servicios/residencia-inversion?hl=en` |
 | retire in the Dominican Republic visa (pensionado) | C | `/servicios/residencia-inversion?hl=en` |
 | Dominican citizenship by descent | C | `/servicios/nacionalidad-descendencia?hl=en` |
@@ -320,8 +323,8 @@ Importante: la firma ejerce derecho dominicano. No debe posicionarse para "visa 
 | calculadora de prestaciones laborales | I | `/herramientas/prestaciones-laborales` |
 | cuánto me toca de liquidación | I | `/herramientas/prestaciones-laborales` |
 | cómo calcular preaviso y cesantía | I | `/herramientas/prestaciones-laborales` |
-| diferencia entre despido, desahucio y dimisión | I | Guía nueva y `/glosario` |
-| me despidieron qué hago | I | Guía nueva; servicio `/servicios/despido-revision` |
+| diferencia entre despido, desahucio y dimisión | I | `/guias/prestaciones-por-despido` y `/glosario` |
+| me despidieron qué hago | I | `/guias/prestaciones-por-despido`; servicio `/servicios/despido-revision` |
 | no me quieren pagar mis prestaciones | C | `/servicios/prestaciones-reclamo` |
 | abogado laboral | C | `/areas/trabajo` |
 | demanda laboral | C | `/servicios/demanda-laboral` |
@@ -333,7 +336,7 @@ Importante: la firma ejerce derecho dominicano. No debe posicionarse para "visa 
 | Frase en inglés | Int. | Página destino |
 |---|---|---|
 | Dominican Republic severance pay calculator | I | `/herramientas/prestaciones-laborales?hl=en` |
-| Dominican Republic labor law termination | I | Guía nueva `?hl=en` |
+| Dominican Republic labor law termination | I | `/guias/prestaciones-por-despido?hl=en` |
 | employment lawyer Dominican Republic | C | `/areas/trabajo?hl=en` |
 | Dominican Republic employee rights | I | `/areas/trabajo?hl=en` |
 
@@ -347,7 +350,7 @@ La calculadora es, por hipótesis, la página con más búsquedas informativas d
 | el seguro no me quiere pagar | C | `/servicios/seguro-reclamo` |
 | qué hacer después de un accidente de tránsito | I | Guía nueva; servicio `/servicios/accidente-transito` |
 | me demandaron qué hago | I | `/servicios/defensa-demanda` |
-| me llegó un acto de alguacil | I | `/preguntas` y `/servicios/defensa-demanda` |
+| me llegó un acto de alguacil | I | `/guias/acto-de-alguacil` |
 | cómo salir del buró de crédito | I | `/servicios/buro-credito` |
 | negociar deuda con el banco | C | `/servicios/deudas` |
 | retiro de ficha | C | `/servicios/retiro-ficha` |
@@ -398,7 +401,7 @@ Aquí el inglés pesa más que el español. Es el área donde una traducción fl
 
 | Frase en español | Int. | Página destino |
 |---|---|---|
-| cómo apostillar un documento dominicano | I | Guía nueva; servicio `/servicios/apostilla` |
+| cómo apostillar un documento dominicano | I | `/guias/apostillar-documentos-dominicanos` |
 | apostillar acta de nacimiento dominicana desde el exterior | C | `/servicios/apostilla` |
 | legalizar documento extranjero para usar en República Dominicana | C | `/servicios/documento-extranjero` |
 | traducción legal por intérprete judicial | C | `/servicios/traduccion` |
@@ -410,11 +413,11 @@ Aquí el inglés pesa más que el español. Es el área donde una traducción fl
 | fe de vida para pensionados | C | `/servicios/fe-de-vida` |
 | regresar a vivir a República Dominicana con mudanza y vehículo | I | `/servicios/retorno` |
 | alguien que me haga un trámite en Santo Domingo | C | `/servicios/gestion-oficina` |
-| abogado dominicano en Nueva York / Madrid / … | C | `/abogados/<lugar>` |
+| abogado dominicano en Nueva York / Madrid / … | C | `/abogados/nueva-york`, `/abogados/madrid` y las demás páginas de comunidad |
 
 | Frase en inglés | Int. | Página destino |
 |---|---|---|
-| apostille Dominican Republic documents | C | `/servicios/apostilla?hl=en` |
+| apostille Dominican Republic documents | C | `/servicios/apostilla?hl=en` (how-to: `/guias/apostillar-documentos-dominicanos?hl=en`) |
 | Dominican Republic police clearance certificate from abroad | C | `/servicios/antecedentes?hl=en` |
 | get a Dominican birth certificate from the US | C | `/servicios/actas-civil?hl=en` |
 | certified legal translation Dominican Republic | C | `/servicios/traduccion?hl=en` |
@@ -504,7 +507,7 @@ Toda página pública debe estar a tres clics o menos del inicio.
 9. **Nada huérfano.** Ninguna página pública debe existir solo en el sitemap. La auditoría (`docs/seo-audit.md`) lista las que hoy no reciben enlaces.
 10. **Páginas privadas y de cuenta fuera.** `/portal`, `/admin`, `/cuenta`, `/ingresar`, `/registro`, `/recuperar` y las direcciones con parámetros (`/empezar?servicio=…`, `/ingresar?next=…`) no deben indexarse ni figurar en el sitemap.
 11. **Inglés.** Dentro de una página servida con `?hl=en`, los enlaces internos deben conservar `?hl=en`. Googlebot no guarda cookies: si el enlace no lleva el parámetro, al seguirlo recibe la versión en español y la versión inglesa queda sin enlaces internos.
-12. **Pie de página.** Enlaces fijos a las 13 áreas, guías, herramientas, preguntas, glosario y a las páginas de lugar principales. No a los 170 servicios.
+12. **Pie de página.** Enlaces fijos a las 13 áreas, guías, herramientas, preguntas, glosario y a las páginas de lugar principales. No a los más de 270 servicios.
 
 ### 3.4 Evitar que las páginas compitan entre sí
 
@@ -552,7 +555,7 @@ Temas en reserva para el trimestre siguiente, según lo que muestre Search Conso
 
 1. **Una guía, una pregunta.** El título es la pregunta tal como la escribiría el cliente. La respuesta corta va en el primer párrafo.
 2. **Estructura fija.** Respuesta corta; a quién le aplica; pasos numerados; documentos; cuánto tarda y de qué depende; cuánto cuesta (solo si el precio está en `config/services.js`; si no, "por cotización"); errores frecuentes; cuándo necesita un abogado y cuándo no; servicio relacionado.
-3. **Extensión.** La necesaria para responder. Como referencia, de 700 a 1,500 palabras. Las guías actuales rondan las 350 palabras de contenido, lo cual es poco para competir. No se rellena para llegar a un número.
+3. **Extensión.** La necesaria para responder. Como referencia, de 700 a 1,500 palabras. Hoy las nueve guías originales tienen entre 150 y 230 palabras y las quince nuevas entre 390 y 510: es poco para competir. No se rellena para llegar a un número.
 4. **Fuentes.** Cada afirmación legal lleva su base: ley y artículo, o la institución que lo exige (ONAPI, DGII, JCE, Jurisdicción Inmobiliaria, Ministerio de Trabajo, Dirección General de Migración). Enlace al sitio oficial cuando exista. Si no se puede citar la fuente, la afirmación no se publica.
 5. **Cifras que cambian.** Tasas oficiales, impuestos, plazos administrativos y salarios mínimos se escriben con la fecha en que se verificaron ("a diciembre de 2026") y se listan en una hoja de "cifras por revisar".
 6. **Revisión.** Ninguna guía se publica sin revisión de la abogada. La guía muestra: "Revisado por [nombre], abogada, matrícula CARD [número], el [fecha]". Es exactamente lo que Google pide ver en temas legales, y además es verdad.
@@ -812,9 +815,9 @@ Riesgos:
 
 Recomendación: que la abogada decida si la mantiene como lema de marca. En cualquier caso, **no usarla como descripción genérica de todas las páginas**; cada página necesita la suya. Alternativa sin riesgo: describir lo que se hace ("Abogada dominicana colegiada. Precios publicados, firma electrónica y seguimiento de su caso en línea, desde cualquier país"). Si se mantiene, que quede en la página de inicio y en `/nosotros`, acompañada de una explicación de qué significa.
 
-### 8.3 Un catálogo de unos 170 servicios, la mayoría sin precio y por confirmar
+### 8.3 Un catálogo muy grande, la mayoría sin precio y por confirmar
 
-Hoy `config/services.js` tiene 173 fichas; **115 no tienen precio** y esperan confirmación de la abogada. Con una página por servicio, eso son 173 páginas indexables.
+El catálogo creció mientras se escribía este plan: de unas 170 fichas pasó a **276** (más la ficha genérica "Otro asunto"). De ellas, **58 tienen precio y 218 no**; estas últimas esperan confirmación de la abogada. Hay una página por servicio y hoy las 276 están en el sitemap y son indexables.
 
 Riesgos:
 
@@ -840,7 +843,7 @@ Recomendación:
 | Direcciones con parámetros | `/empezar?servicio=…` (una por servicio), `/servicios?…`, `/lang/en?next=…` multiplican las URL | URL canónica a la versión sin parámetros, o `noindex`; el cambio de idioma no debe ser un enlace rastreable (ver auditoría) |
 | Preguntas repetidas en varias páginas | Texto duplicado | Una respuesta completa en un solo lugar |
 | Descripción idéntica en todas las páginas | Hoy todas las páginas comparten la misma descripción | Una por página (lo cubre el equipo técnico; la auditoría lo comprueba) |
-| Guías cortas | Unas 350 palabras cada una | Ampliarlas en la revisión de las semanas 1 a 4 |
+| Guías cortas | Las nueve guías originales tienen entre 150 y 230 palabras de contenido; las quince nuevas, entre 390 y 510 | Ampliar las originales al revisarlas (sección 4.2) |
 | Glosario | Una sola página larga está bien; páginas de una línea por término no | No crear una página por término salvo que tenga contenido propio |
 
 ### 8.5 Indexación en dos idiomas

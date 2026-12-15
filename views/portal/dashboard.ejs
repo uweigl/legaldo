@@ -34,6 +34,50 @@
     </p>
   </div>
 
+  <% const side = () => { %>
+  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Consultas y novedades', 'Consultations and news') %>">
+    <section id="consultas" class="pd-block">
+      <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
+      <% if (!consultations.length) { %>
+        <p class="empty pd-quiet"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %> <a href="/portal/consulta"><%= tr('Agendar una con el abogado', 'Book one with the lawyer') %></a></p>
+      <% } else { %>
+        <ul class="pd-consults">
+          <% consultations.forEach((k) => { const d = dayWord(k.starts_at); const near = d !== fmtDate(k.starts_at); %>
+            <li class="panel pd-consult pd-consult-<%= k.status %>">
+              <p class="consult-when"><% if (near) { %><span class="pd-day"><%= d %></span> <% } %><time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(k.starts_at) %></time></p>
+              <p class="pd-meta"><%= modeLabel(k.mode) %> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %></p>
+              <% if (k.topic) { %><p class="pd-topic">«<%= k.topic.length > 90 ? k.topic.slice(0, 90) + '…' : k.topic %>»</p><% } %>
+              <% if (k.status === 'confirmed') { %>
+                <p class="pd-state"><span class="badge badge-confirmed">✓ <%= consultStatus(k.status) %></span>
+                  <% if (!k.meeting_link) { %><%= k.mode === 'video' ? tr('El enlace de la reunión aparecerá aquí.', 'The meeting link will appear here.') : tr('El abogado le llamará a esa hora.', 'The lawyer will call you at that time.') %><% } %></p>
+                <% if (k.meeting_link) { %><p><a class="btn btn-block" href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p><% } %>
+              <% } else { %>
+                <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'The lawyer confirms it and you get an email. There is nothing else for you to do.') %></p>
+              <% } %>
+              <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta consulta? El horario quedará libre para otra persona.', 'Cancel this consultation? The time slot will be freed for someone else.') %>">
+                <%- csrfField %>
+                <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation') %></button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+        <p class="pd-more"><a href="/portal/consulta"><%= tr('Agendar otra consulta', 'Book another consultation') %> →</a></p>
+      <% } %>
+    </section>
+    <% if (news.length) { %>
+    <section class="panel since pd-block pd-since" aria-labelledby="pd-since-h">
+      <h2 id="pd-since-h">🔔 <%= tr('Desde su última visita', 'Since your last visit') %></h2>
+      <p class="hint"><%= tr('Lo que hicimos desde el', 'What we did since') %> <%= fmtDateTime(prevSeen) %></p>
+      <ul class="since-list">
+        <% news.forEach((e) => { %>
+        <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= newsTitle(e) %></strong><% if (e.body && e.kind !== 'message') { %> <em>«<%= e.body.length > 110 ? e.body.slice(0, 110) + '…' : e.body %>»</em><% } %>
+          <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= dayWord(e.created_at) %></span></a></li>
+        <% }) %>
+      </ul>
+    </section>
+    <% } %>
+  </aside>
+  <% }; %>
   <div class="pd-grid">
   <div class="pd-main">
   <% if (!myCases.length) { %>
@@ -77,48 +121,7 @@
   <% } %>
   </div>
 
-  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Consultas y novedades', 'Consultations and news') %>">
-    <section id="consultas" class="pd-block">
-      <h2><%= tr('Próximas consultas', 'Upcoming consultations') %></h2>
-      <% if (!consultations.length) { %>
-        <p class="empty pd-quiet"><%= tr('No tiene consultas agendadas.', 'You have no consultations booked.') %> <a href="/portal/consulta"><%= tr('Agendar una con el abogado', 'Book one with the lawyer') %></a></p>
-      <% } else { %>
-        <ul class="pd-consults">
-          <% consultations.forEach((k) => { const d = dayWord(k.starts_at); const near = d !== fmtDate(k.starts_at); %>
-            <li class="panel pd-consult pd-consult-<%= k.status %>">
-              <p class="consult-when"><% if (near) { %><span class="pd-day"><%= d %></span> <% } %><time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(k.starts_at) %></time></p>
-              <p class="pd-meta"><%= modeLabel(k.mode) %> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %></p>
-              <% if (k.topic) { %><p class="pd-topic">«<%= k.topic.length > 90 ? k.topic.slice(0, 90) + '…' : k.topic %>»</p><% } %>
-              <% if (k.status === 'confirmed') { %>
-                <p class="pd-state"><span class="badge badge-confirmed">✓ <%= consultStatus(k.status) %></span>
-                  <% if (!k.meeting_link) { %><%= k.mode === 'video' ? tr('El enlace de la reunión aparecerá aquí.', 'The meeting link will appear here.') : tr('El abogado le llamará a esa hora.', 'The lawyer will call you at that time.') %><% } %></p>
-                <% if (k.meeting_link) { %><p><a class="btn btn-block" href="<%= k.meeting_link %>" rel="noopener noreferrer" target="_blank"><%= tr('Abrir enlace de la reunión', 'Open meeting link') %></a></p><% } %>
-              <% } else { %>
-                <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'The lawyer confirms it and you get an email. There is nothing else for you to do.') %></p>
-              <% } %>
-              <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta consulta? El horario quedará libre para otra persona.', 'Cancel this consultation? The time slot will be freed for someone else.') %>">
-                <%- csrfField %>
-                <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation') %></button>
-              </form>
-            </li>
-          <% }) %>
-        </ul>
-        <p class="pd-more"><a href="/portal/consulta"><%= tr('Agendar otra consulta', 'Book another consultation') %> →</a></p>
-      <% } %>
-    </section>
-    <% if (news.length) { %>
-    <section class="panel since pd-block pd-since" aria-labelledby="pd-since-h">
-      <h2 id="pd-since-h">🔔 <%= tr('Desde su última visita', 'Since your last visit') %></h2>
-      <p class="hint"><%= tr('Lo que hicimos desde el', 'What we did since') %> <%= fmtDateTime(prevSeen) %></p>
-      <ul class="since-list">
-        <% news.forEach((e) => { %>
-        <li><a href="/portal/casos/<%= e.case_id %><%= e.kind === 'message' ? '#mensajes' : '' %>"><strong><%= newsTitle(e) %></strong><% if (e.body && e.kind !== 'message') { %> <em>«<%= e.body.length > 110 ? e.body.slice(0, 110) + '…' : e.body %>»</em><% } %>
-          <span><%= L((services.byId[e.service_id] || {}).name) %> · <%= dayWord(e.created_at) %></span></a></li>
-        <% }) %>
-      </ul>
-    </section>
-    <% } %>
-  </aside>
+  <% if (sideFirst) side(); %>
 
   <% if (myCases.length) { %>
   <div class="pd-main pd-cases">
@@ -177,6 +180,7 @@
     <% } %>
   </div>
   <% } %>
+  <% if (!sideFirst) side(); %>
   </div>
 </section>
 <% if (suggestions.length) { %>
