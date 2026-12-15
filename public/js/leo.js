@@ -115,6 +115,10 @@
         (function (el) { setTimeout(function () { el.remove(); }, 1900); })(b);
       }
     };
+    // What each feeling sounds like when it comes over him
+    var VOICE = { cheer: 'flutter', excited: 'flutter', miss: 'whimper', thinking: 'hmm', confused: 'hmm', relieved: 'sigh', grateful: 'coo', love: 'coo', determined: 'flap', shy: 'giggle' };
+    // Moments that surprise him get a "take": he ducks, then pops up wide-eyed
+    var TAKE = { 'thread:message': 1, 'tab:back': 1, 'visit:return': 1, 'visit:missed': 1, 'visit:remember': 1, 'self:wake': 1, 'case:milestone': 1 };
     var FX = { cheer: ['spark', 8, 60], proud: ['spark', 5, 54], excited: ['spark', 4, 50], love: ['heart', 5, 44], grateful: ['heart', 3, 36], content: ['note', 2, 40] };
     var show = function (expr) {
       lastExpr = expr || '';
@@ -122,7 +126,7 @@
       var want = ((mind.look(now()).reacting ? base().replace(POSE[stage.dataset.pose] || '', '') : overlay) + ' ' + (expr || '')).split(' ').filter(Boolean), key = want.join(' ');
       if (key === shown) return;
       // A change of feeling passes through his whole body: a blink, a small squash, then the new face
-      if (shown !== null && !calm) { pulse('blink', 140); pulse('is-shift', 380); (expr || '').split(' ').forEach(function (x) { if (FX[x]) emit.apply(null, FX[x]); }); }
+      if (shown !== null && !calm) { pulse('blink', 140); pulse('is-shift', 380); (expr || '').split(' ').forEach(function (x) { if (FX[x]) emit.apply(null, FX[x]); if (VOICE[x] && mind.look(now()).reacting && stage === stages[0]) snd(VOICE[x]); }); }
       shown = key;
       EXPR.forEach(function (m) { leo.classList.toggle('mood-' + m, want.indexOf(m) >= 0); });
     };
@@ -136,6 +140,8 @@
       if (!text || !line) return;
       if (original === null) original = text.textContent;
       holding = line; text.textContent = line;
+      // He looks straight at the person when he speaks to them
+      if (!calm) { leo.style.setProperty('--px', '0px'); leo.style.setProperty('--py', '0.6px'); leo.style.setProperty('--hr', '0deg'); }
       // His beak moves while he speaks, about as long as the line takes to say
       if (!calm) pulse('is-talking', Math.min(2800, 500 + line.length * 28));
       if (guide) { guide.classList.remove('leo-speaks'); void guide.offsetWidth; guide.classList.add('leo-speaks'); }
@@ -160,6 +166,7 @@
       if (r.key === 'touch:pet' && r.familiar) expr = 'love';
       if (r.key === 'visit:return' && r.familiar) expr = 'love';
       clearTimeout(lead); lead = null;
+      if (TAKE[r.key] && !calm) { pulse('is-take', 720); if (r.sound !== null) snd('peep'); }
       // A page may be showing one of his still poses; while he feels something, the living owl steps forward.
       if (expr) { stage.classList.add('is-feeling'); clearTimeout(feeling); feeling = setTimeout(function () { stage.classList.remove('is-feeling'); }, r.ms + (r.lead ? r.lead[1] : 0)); }
       if (r.lead) { show(r.lead[0]); lead = setTimeout(function () { lead = null; show(expr); if (r.sound) snd(r.sound); }, r.lead[1]); }
@@ -222,7 +229,14 @@
       });
       // What his body does leaves traces: dust where he lands, a feather when he is shaken, a yawn before sleep
       var c2 = leo.classList;
-      if (c2.contains('is-hop') && !had.hop2) setTimeout(function () { b.emit('dust', 4, 30); }, 430);
+      if (c2.contains('is-hop') && !had.hop2) { snd('flap'); setTimeout(function () { b.emit('dust', 4, 30); }, 430); }
+      if (c2.contains('is-spin') && !had.spin2) snd('flutter');
+      if (c2.contains('is-startle') && !had.st2) snd('peep');
+      if (c2.contains('is-wind') && !had.wind2) snd('ruffle');
+      if (c2.contains('is-back') && !had.back2) { snd('flutter'); setTimeout(function () { snd('drop'); }, 430); }
+      if (c2.contains('is-sleepy') && !had.sl2) snd('yawn');
+      if (c2.contains('is-drag') && !had.drag2) { snd('flurry'); clearInterval(b.wings); b.wings = setInterval(function () { if (leo.classList.contains('is-drag')) snd('flutter'); else clearInterval(b.wings); }, 520); }
+      had.wind2 = c2.contains('is-wind'); had.drag2 = c2.contains('is-drag');
       if (c2.contains('is-spin') && !had.spin2) setTimeout(function () { b.emit('feather', 3, 40); }, 500);
       if (c2.contains('is-startle') && !had.st2) b.emit('feather', 1, 30);
       if (c2.contains('is-back') && !had.back2) setTimeout(function () { b.emit('dust', 5, 34); b.emit('feather', 1, 30); }, 420);
@@ -291,7 +305,7 @@
   if (!calm && !ss.get('ld-leo-arrived')) {
     ss.set('ld-leo-arrived', 1);
     var first = bodies.filter(function (b) { var r = b.leo.getBoundingClientRect(); return r.width && r.top < innerHeight && r.bottom > 0 && b.stage.classList.contains('is-live'); })[0];
-    if (first) { first.pulse('is-arrive', 1250); setTimeout(function () { first.emit('dust', 6, 38); snd('drop'); }, 760); }
+    if (first) { first.pulse('is-arrive', 1250); snd('flurry'); setTimeout(function () { first.emit('dust', 6, 38); snd('drop'); }, 760); }
   }
 
   // ---- His eyes are never perfectly still: tiny darts when nothing draws them ----
@@ -307,6 +321,7 @@
         var far = Math.random() < 0.2;
         b.leo.style.setProperty('--px', ((Math.random() - 0.5) * (far ? 5 : 1.6)).toFixed(2) + 'px');
         b.leo.style.setProperty('--py', ((Math.random() - 0.5) * (far ? 2.4 : 1)).toFixed(2) + 'px');
+        if (far) b.pulse('blink', 120);
         if (far) b.leo.style.setProperty('--hr', ((Math.random() - 0.5) * 5).toFixed(2) + 'deg');
       });
     })();
@@ -345,7 +360,7 @@
 
   // ---- Little things he does on his own when nothing is going on ----
   if (!calm) {
-    var IDLE = office ? ['glance', 'earflick'] : ['glance', 'preen', 'stretch', 'glasses', 'wink', 'earflick', 'shake', 'peekbtn', 'tilt'];
+    var IDLE = office ? ['glance', 'earflick'] : ['glance', 'preen', 'stretch', 'glasses', 'wink', 'earflick', 'shake', 'peekbtn', 'tilt', 'slip', 'sway'];
     var recent = [], lastPointer = now();
     document.addEventListener('pointermove', function () { lastPointer = now(); }, { passive: true });
     document.addEventListener('keydown', function () { lastPointer = now(); }, true);
@@ -370,8 +385,10 @@
           setTimeout(function () { if (now() - lastPointer > 1500) { b.leo.style.setProperty('--px', '0px'); b.leo.style.setProperty('--py', '0px'); b.leo.style.setProperty('--hr', '0deg'); } }, 1800);
           return;
         }
+        var IDLE_SND = { shake: ['ruffle', 0], stretch: ['flap', 500], slip: ['tick', 1750], preen: ['ruffle', 700] };
+        if (IDLE_SND[k] && b === bodies[0]) setTimeout(function () { snd(IDLE_SND[k][0]); }, IDLE_SND[k][1]);
         var cls = 'do-' + k; c.remove(cls); void b.leo.getBoundingClientRect(); c.add(cls);
-        setTimeout(function () { c.remove(cls); }, 2600);
+        setTimeout(function () { c.remove(cls); }, k === 'slip' ? 3200 : 2600);
       });
     };
     setTimeout(idle, 6000);

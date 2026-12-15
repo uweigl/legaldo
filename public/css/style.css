@@ -2898,3 +2898,59 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @keyframes leo-chin-up { 0%, 100% { transform: rotate(-4deg) translateY(-4px); } 50% { transform: rotate(-2deg) translateY(-6px); } }
 @keyframes leo-purr { 0%, 100% { transform: none; } 50% { transform: translateX(0.5px) scale(1.006); } }
 @media (prefers-reduced-motion: reduce) { .leo-bit { display: none; } }
+
+
+/* ===== Leo, character animation: techniques from feature animation =====
+   Eyes lead and the body follows; nothing stops all at once; surprise has a "take"; he is never perfectly
+   symmetrical or perfectly still; and now and then he is a little clumsy, which is what makes him lovable. */
+/* Eyes first, then the head, then the body leans after them */
+.leo-live .head { transition-delay: 0.07s; }
+.leo-live .bird { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(var(--dr, 0deg) + var(--hr, 0deg) * 0.3)); transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) 0.13s; }
+.leo-live.is-drag .bird { transition: none; }
+/* Overlapping action: his ear tufts trail behind a head turn, then overshoot and settle */
+.leo-live .tl { transform: rotate(calc(var(--perk, 0deg) * -1 - var(--hr, 0deg) * 0.8)); transition: transform 0.6s cubic-bezier(0.3, 2.1, 0.5, 1) 0.1s; }
+.leo-live .tr { transform: rotate(calc(var(--perk, 0deg) - var(--hr, 0deg) * 0.8)); transition: transform 0.6s cubic-bezier(0.3, 2.1, 0.5, 1) 0.14s; }
+.leo-live .specs { transform-origin: 100px 76px; }
+/* Staging: when he feels something, a soft light gathers behind him */
+.leo-stage.is-feeling::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(245, 179, 1, 0.3), rgba(245, 179, 1, 0)); z-index: -1; pointer-events: none; animation: leo-glow 0.6s ease-out; }
+@keyframes leo-glow { from { opacity: 0; transform: scale(0.7); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Follow-through: after a hop, tufts, tail and scarf arrive late */
+  .leo-live.is-hop .tl { animation: leo-flop-l 0.6s ease-out; }
+  .leo-live.is-hop .tr { animation: leo-flop-r 0.6s ease-out 0.04s; }
+  .leo-live.is-hop .tail { animation: leo-tail-flick 0.6s ease-out; }
+  .leo-live.is-hop .knot { animation: leo-knot-swing 0.6s ease-out; }
+  .leo-live.is-arrive .knot { animation: leo-knot-swing 0.7s ease-out 0.65s; }
+  /* The take */
+  .leo-live.is-take .bird { animation: leo-take 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .leo-live.is-take .pd { animation: leo-take-eye 0.7s ease-out; }
+  .leo-live.is-take .tl { animation: leo-flick-l 0.5s ease-out 0.2s; }
+  .leo-live.is-take .tr { animation: leo-flick-r 0.5s ease-out 0.24s; }
+  /* No twinning: two wings never move as mirror images */
+  .leo-live.mood-cheer .wr { animation-delay: -0.13s; }
+  .leo-live.mood-excited .wr { animation-delay: -0.07s; }
+  .leo-live.is-drag .wr { animation-delay: -0.05s; }
+  /* His glasses slip; he notices, pushes them back, and is a little embarrassed */
+  .leo-live.do-slip .specs { animation: leo-slip 3s ease-in-out; }
+  .leo-live.do-slip .pu { animation: leo-slip-eyes 3s ease-in-out; }
+  .leo-live.do-slip .brows { animation: leo-slip-brows 3s ease-in-out; }
+  .leo-live.do-slip .wr { animation: leo-slip-wing 3s ease-in-out; }
+  .leo-live.do-slip .cheek { animation: leo-slip-blush 3s ease-in-out; }
+  .leo-live.do-slip .head { animation: leo-slip-head 3s ease-in-out; }
+  /* Shifting his weight from one foot to the other */
+  .leo-live.do-sway .bird { animation: leo-weight 2.6s ease-in-out; }
+  .leo-live.do-sway .tail { animation: leo-tail-flick 1.3s ease-in-out 2; }
+}
+@keyframes leo-flop-l { 0%, 100% { transform: none; } 30% { transform: rotate(14deg); } 62% { transform: rotate(-16deg) translateY(-2px); } 84% { transform: rotate(5deg); } }
+@keyframes leo-flop-r { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg); } 62% { transform: rotate(16deg) translateY(-2px); } 84% { transform: rotate(-5deg); } }
+@keyframes leo-tail-flick { 0%, 100% { transform: none; } 35% { transform: rotate(-12deg); } 70% { transform: rotate(16deg); } }
+@keyframes leo-knot-swing { 0%, 100% { transform: none; } 30% { transform: rotate(14deg); } 62% { transform: rotate(-20deg); } 84% { transform: rotate(7deg); } }
+@keyframes leo-take { 0% { transform: none; } 24% { transform: scale(1.09, 0.85); } 52% { transform: translateY(-11px) scale(0.93, 1.11); } 76% { transform: scale(1.03, 0.97); } 100% { transform: none; } }
+@keyframes leo-take-eye { 0%, 24% { transform: scale(0.7); } 52%, 80% { transform: scale(1.28); } }
+@keyframes leo-slip { 0%, 100% { transform: none; } 12% { transform: translateY(2px) rotate(2deg); } 24%, 56% { transform: translateY(8px) rotate(7deg); } 68% { transform: translateY(-1.5px) rotate(-1.5deg); } 76% { transform: none; } }
+@keyframes leo-slip-eyes { 0%, 20%, 100% { transform: translate(var(--px, 0px), var(--py, 0px)); } 30%, 50% { transform: translate(0.5px, 3px); } 62%, 82% { transform: translate(-2.6px, 0.4px); } }
+@keyframes leo-slip-brows { 0%, 22%, 62%, 100% { opacity: 0; transform: none; } 30%, 54% { opacity: 1; transform: translateY(-4px); } }
+@keyframes leo-slip-wing { 0%, 46%, 100% { transform: none; } 58%, 70% { transform: rotate(-126deg) scale(1.22); } 64% { transform: rotate(-132deg) scale(1.22); } }
+@keyframes leo-slip-blush { 0%, 60% { opacity: var(--warm, 0.28); } 72%, 90% { opacity: 0.85; } 100% { opacity: var(--warm, 0.28); } }
+@keyframes leo-slip-head { 0%, 22%, 100% { transform: rotate(var(--hr, 0deg)); } 30%, 54% { transform: rotate(3deg) translateY(2px); } 66%, 86% { transform: rotate(-6deg) translateY(3px); } }
+@keyframes leo-weight { 0%, 100% { transform: none; } 30% { transform: rotate(-2.6deg) translateX(-1.5px); } 70% { transform: rotate(2.6deg) translateX(1.5px); } }

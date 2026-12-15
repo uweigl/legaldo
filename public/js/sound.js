@@ -59,6 +59,20 @@
     note(73.42, at + 0.07, 0.28, 0.2, { wet: 0.08, bright: 400 });
   };
 
+  // One wing beat: a soft, low "whup" of air.
+  const puff = (at, dur, vol, freq) => {
+    const t = ctx.currentTime + at, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { const x = i / n; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.pow(x, 0.6)) * (1 - x); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(freq * 1.6, t); lp.frequency.exponentialRampToValueAtTime(freq * 0.6, t + dur);
+    const g = ctx.createGain(); g.gain.value = vol;
+    const send = ctx.createGain(); send.gain.value = 0.12;
+    src.connect(lp); lp.connect(g); g.connect(out); g.connect(send); send.connect(wet); src.start(t);
+  };
+  // Several beats in a row, never perfectly even, getting softer as he settles.
+  const beats = (n, gap, vol, at = 0) => { for (let i = 0; i < n; i++) puff(at + i * gap * (0.9 + Math.random() * 0.2), 0.1, vol * (1 - i / (n * 1.8)), 520 + Math.random() * 260); };
+
   // D major pentatonic: every sound is consonant with every other.
   const D4 = 293.66, A4 = 440, B4 = 493.88, D5 = 587.33, E5 = 659.25, Fs5 = 739.99, A5 = 880, B5 = 987.77, D6 = 1174.66, Fs6 = 1479.98;
   const sounds = {
@@ -75,6 +89,19 @@
     drop: () => { note(D4 / 2, 0, 0.18, 0.12, { wet: 0.05 }); note(E5, 0.02, 0.4, 0.05); },
     hoot: () => { [0, 0.34].forEach((at, i) => { note(i ? 370 : 392, at, i ? 0.5 : 0.26, 0.11, { glide: 0.9, bright: 900, attack: 0.05, wet: 0.45 }); note(i ? 185 : 196, at, i ? 0.5 : 0.26, 0.05, { glide: 0.9, bright: 600, attack: 0.05, wet: 0.3 }); }); },
     chirp: () => { note(B5 * 2, 0, 0.09, 0.05, { glide: 1.5, wet: 0.25 }); note(B5 * 2.2, 0.11, 0.1, 0.05, { glide: 1.35, wet: 0.25 }); note(D6 * 2, 0.24, 0.14, 0.04, { glide: 0.8, wet: 0.3 }); },
+    // Leo's own sounds: his wings, his feathers, and the small noises he makes
+    flap: () => beats(1, 0.1, 0.5),
+    flutter: () => beats(5, 0.085, 0.42),
+    flurry: () => beats(9, 0.07, 0.4),
+    ruffle: () => { air(0, 0.28, 0.03, 2200, 900); beats(3, 0.05, 0.16); },
+    coo: () => { note(330, 0, 0.36, 0.06, { glide: 1.09, bright: 800, attack: 0.07, wet: 0.4 }); note(352, 0.3, 0.5, 0.06, { glide: 0.93, bright: 800, attack: 0.07, wet: 0.4 }); },
+    giggle: () => [B5, D6, Fs6, D6 * 1.5].forEach((f, i) => note(f, i * 0.07, 0.1, 0.035, { glide: 1.15, wet: 0.25 })),
+    peep: () => note(B5 * 1.5, 0, 0.13, 0.055, { glide: 1.55, wet: 0.25 }),
+    whimper: () => { note(520, 0, 0.42, 0.045, { glide: 0.8, bright: 1200, attack: 0.06, wet: 0.45 }); note(440, 0.38, 0.6, 0.04, { glide: 0.78, bright: 1100, attack: 0.06, wet: 0.45 }); },
+    hmm: () => note(294, 0, 0.55, 0.055, { glide: 1.13, bright: 700, attack: 0.09, wet: 0.35 }),
+    yawn: () => { note(470, 0, 0.95, 0.045, { glide: 0.55, bright: 900, attack: 0.28, wet: 0.4 }); air(0.1, 0.8, 0.018, 900, 380); },
+    sigh: () => air(0, 0.7, 0.03, 1300, 340),
+    tick: () => note(D6, 0, 0.05, 0.03, { wet: 0.1 }),
     stamp: () => { note(D4 / 2, 0, 0.16, 0.14, { wet: 0.05, type: 'triangle' }); note(A5, 0.03, 0.8, 0.07); },
   };
 
