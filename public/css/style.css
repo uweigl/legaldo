@@ -4149,3 +4149,14 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 /* Calendar days: the date has room from the corner */
 .cal-day { padding: 0.5rem 0.6rem; }
 @media (max-width: 760px) { .cal-day { padding: 0.35rem 0.2rem; } }
+
+/* Area and service headers: the area's scene sits in the empty space beside the title on wide screens */
+.a2-art, .s2-art { display: none; }
+@media (min-width: 1000px) {
+  .a2-has-art { position: relative; padding-right: min(36%, 440px); }
+  .a2-art { display: block; position: absolute; right: 0; top: 50%; translate: 0 -50%; width: min(34%, 420px); max-width: none; height: auto; }
+}
+@media (min-width: 1260px) {
+  .s2-head { position: relative; }
+  .s2-art { display: block; position: absolute; left: calc(100% + 1.5rem); top: 5.5rem; width: clamp(200px, calc((100vw - 760px) / 2 - 3rem), 300px); max-width: none; height: auto; }
+}
