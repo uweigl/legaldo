@@ -551,3 +551,15 @@ test('free tools: calculations and pages', async () => {
   assert.equal((await b.get('/herramientas/revisar-documento')).status, 404);
   assert.match(await (await b.get('/sitemap.xml')).text(), /\/guias\/registrar-marca/);
 });
+
+test('the lawyer gets Leo’s printable brief; clients cannot open it', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const id = get('SELECT MIN(id) AS id FROM cases').id;
+  const res = await law.get(`/admin/casos/${id}/informe-leo`);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Informe de Leo/);
+  const cl = browser();
+  await cl.post('/registro', account('brief@test.local'));
+  assert.notEqual((await cl.get(`/admin/casos/${id}/informe-leo`)).status, 200);
+});

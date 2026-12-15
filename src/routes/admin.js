@@ -78,6 +78,14 @@ function nextAction(c, checklist) {
   return act('⚖️', b('Trabaje el caso', 'Work the case'), b('Tiene pago y documentos. Cuando avance, actualice el estado para que el cliente lo vea.', 'Payment and documents are in. As you progress, update the status so the client sees it.'), '#estado', b('Actualizar estado', 'Update status'));
 }
 
+// Leo's brief: everything he gathered on one printable page, flags first.
+r.get('/casos/:id/informe-leo', anyCase, (req, res) => {
+  const c = req.case, service = services.byId[c.service_id];
+  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  res.render('admin/leo-brief', { title: res.locals.tr('Informe de Leo', 'Leo’s brief') + ' · ' + c.ref, c, service, leoFile: require('../leo-file').prepare(c, service, checklist) });
+});
+
 r.get('/casos/:id', anyCase, (req, res) => {
   cases.markRead(req.case, req.user);
   const c = req.case;

@@ -1,0 +1,61 @@
+<%- include('../partials/top') %>
+<% const f = leoFile, w = f.world, dmy = (iso) => iso.split('-').reverse().join('/');
+   const payName = { price: tr('Sin precio fijado', 'No price set'), hire: tr('Precio enviado, sin contratar', 'Price sent, not hired'), due: tr('Contratado, falta el pago', 'Hired, payment pending'), reported: tr('Comprobante recibido, por verificar', 'Receipt received, to verify'), paid: tr('Pago verificado', 'Payment verified') }[f.pay.state]; %>
+<section class="wrap narrow section ux4-record-page">
+  <p class="no-print"><a href="/admin/casos/<%= c.id %>">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
+  <p class="no-print actions ux4-record-actions"><button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
+
+  <article class="record ux4-record leo-brief">
+    <p class="eyebrow"><%= tr('Informe de Leo', 'Leo’s brief') %> · <%= fmtDate(new Date().toISOString()) %></p>
+    <h1><%= c.ref %> · <%= service ? L(service.name) : c.service_id %></h1>
+    <p class="hint"><%= tr('Preparado por Leo a partir de lo que escribió el cliente, sus respuestas y lo que subió. Leo no evalúa el caso: ordena la información. Confirme fechas y montos con el cliente.', 'Prepared by Leo from what the client wrote, their answers and their uploads. Leo does not assess the case: he orders the information. Confirm dates and sums with the client.') %></p>
+
+    <h2><%= tr('Cliente', 'Client') %></h2>
+    <dl class="kv">
+      <dt><%= tr('Nombre', 'Name') %></dt><dd><%= c.client_name %></dd>
+      <dt><%= tr('Contacto', 'Contact') %></dt><dd><%= c.client_email %><%= c.client_phone ? ' · ' + c.client_phone : '' %></dd>
+      <dt><%= tr('Abierto', 'Opened') %></dt><dd><%= fmtDate(c.created_at) %></dd>
+    </dl>
+
+    <% const flags = []; if (w.safety) flags.push('🛟 ' + tr('El relato habla de violencia o amenazas.', 'The story mentions violence or threats.'));
+       if (w.urgent) flags.push('⏰ ' + (w.urgent.name ? L(w.urgent.name) : tr('Fecha', 'Date')) + ' ' + dmy(w.urgent.date) + ' (' + tr('en ' + w.urgent.days + ' días', 'in ' + w.urgent.days + ' days') + ')');
+       if (f.claim) flags.push('⏰ ' + tr('Plazo para reclamar hasta el ', 'Time limit to claim until ') + dmy(f.claim.end) + ' (' + L(f.claim.art) + ')');
+       w.conflicts.forEach((x) => flags.push('⚠️ ' + L(x.label) + ': ' + tr('relato ', 'story ') + x.story + ' / ' + tr('respuesta ', 'answer ') + x.answer));
+       if (w.mismatch) flags.push('🔀 ' + tr('El relato parece de ', 'The story looks like ') + L(w.mismatch.story).toLowerCase());
+       if (f.pay.told && f.pay.told.cur === c.quote_currency && f.pay.told.n < f.pay.due) flags.push('💳 ' + tr('Dice que transfirió ', 'Says they transferred ') + money(f.pay.told.n, f.pay.told.cur) + tr('; corresponde ', '; due ') + money(f.pay.due, c.quote_currency));
+       f.docs.skipped.forEach((x) => flags.push('📄 ' + L(x.label) + ': ' + tr('no lo tiene', 'does not have it') + (x.skipped !== '-' ? ' («' + x.skipped + '»)' : ''))); %>
+    <% if (flags.length) { %>
+    <h2><%= tr('Para mirar primero', 'Look at first') %></h2>
+    <ul><% flags.forEach((x) => { %><li><%= x %></li><% }) %></ul>
+    <% } %>
+
+    <h2><%= tr('Lo que contó', 'What they told') %></h2>
+    <p class="pre"><%= c.description %></p>
+
+    <h2><%= tr('Datos que reunió Leo', 'Facts Leo gathered') %></h2>
+    <dl class="kv">
+      <% f.info.facts.forEach((x) => { %><dt><%= L(x.label) %></dt><dd><%= x.value ? L(x.value) : x.done ? tr('(lo dice el relato)', '(in the story)') : '—' %></dd><% }) %>
+      <% if (w.people.length || w.orgs.length) { %><dt><%= tr('Quiénes', 'Who') %></dt><dd><%= w.people.map(L).concat(w.orgs).join(' · ') %></dd><% } %>
+      <% if (w.places.length) { %><dt><%= tr('Dónde', 'Where') %></dt><dd class="leo-cap"><%= w.places.join(' · ') %></dd><% } %>
+      <% if (w.children !== null) { %><dt><%= tr('Hijos', 'Children') %></dt><dd><%= w.children === 0 ? tr('dice que no tiene', 'says none') : w.children %></dd><% } %>
+      <% if (w.amounts.length) { %><dt><%= tr('Montos', 'Sums') %></dt><dd><%= w.amounts.map((a) => a.text + (a.what ? ' (' + L(a.what) + ')' : '')).join(' · ') %></dd><% } %>
+    </dl>
+    <% if (w.events.length) { %>
+    <h3><%= tr('Fechas', 'Dates') %></h3>
+    <ul class="leo-timeline"><% w.events.forEach((e) => { %><li class="<%= e.future ? 'is-ahead' : '' %>"><b><%= dmy(e.date) %></b> <%= e.name ? L(e.name) : '' %></li><% }) %></ul>
+    <% } %>
+
+    <h2><%= tr('Documentos', 'Documents') %> <small><%= f.docs.done %>/<%= f.docs.total %></small></h2>
+    <ul>
+      <% f.docs.items.forEach((x) => { %><li><%= x.files.length ? '✓' : x.skipped ? '✗' : '○' %> <%= L(x.label) %><%= x.files.length ? ' — ' + x.files.map((d) => d.original_name).join(', ') : '' %></li><% }) %>
+      <% (c.documents || []).filter((d) => d.uploader_role !== 'admin' && !d.label).forEach((d) => { %><li>📎 <%= d.original_name %> <small>(<%= tr('aportado por el cliente', 'added by the client') %>)</small></li><% }) %>
+    </ul>
+
+    <h2><%= tr('Honorarios y pago', 'Fee and payment') %></h2>
+    <dl class="kv">
+      <dt><%= tr('Honorarios', 'Fee') %></dt><dd><%= c.quote_amount ? money(c.quote_amount, c.quote_currency) + (f.pay.split ? ' · ' + tr('mitad al inicio, mitad al terminar', 'half to start, half at the end') : '') : '—' %></dd>
+      <dt><%= tr('Estado', 'Status') %></dt><dd><%= payName %></dd>
+    </dl>
+  </article>
+</section>
+<%- include('../partials/bottom') %>

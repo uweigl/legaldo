@@ -41,6 +41,7 @@
     <% } %>
   <% } %>
   <% f.docs.items.filter((x) => x.skipped).forEach((x) => { %><p class="c6-skipped">⚠️ <%= L(x.label) %>: <strong class="leo-flag"><%= tr('El cliente dice que no lo tiene', 'The client says they do not have it') %><%= x.skipped !== '-' ? ': «' + x.skipped + '»' : '' %></strong></p><% }) %>
+  <p class="no-print"><a class="btn btn-small btn-ghost" href="/admin/casos/<%= c.id %>/informe-leo">🗂️ <%= tr('Informe de Leo para imprimir', 'Leo’s printable brief') %></a></p>
   <details class="c6-fold c6-file-more">
   <summary><%= tr('Ver el expediente completo', 'See the full file') %> <small>📝 <%= f.info.done %>/<%= f.info.total %> · 📁 <%= f.docs.done %>/<%= f.docs.total %> · 💳 <%= f.pay.done ? '✓' : '○' %></small></summary>
   <div class="leo-file-cols">
