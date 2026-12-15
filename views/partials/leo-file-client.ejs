@@ -18,10 +18,11 @@
     <p class="leo-now-tag"><%= st.kind === 'wait' ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Ahora, solo esto', 'Right now, just this') %></p>
     <% if (st.kind === 'ask') { %>
       <form method="post" action="<%= base0 %>/datos" class="leo-ask">
-        <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>">
+        <% const again = locals.askAgain && askAgain.key === st.fact.key ? askAgain : null; %>
+        <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>"><% if (again) { %><input type="hidden" name="force" value="1"><% } %>
         <label for="dato-now"><%= L(st.fact.q) %></label>
-        <div class="leo-ask-row"><input id="dato-now" name="value" maxlength="400" required autocomplete="off"><button class="btn" type="submit"><%= tr('Guardar', 'Save') %></button></div>
-        <p class="hint"><%= tr('Con sus palabras. Si no lo sabe, escriba «no sé».', 'In your own words. If you do not know, write “I do not know”.') %></p>
+        <div class="leo-ask-row"><input id="dato-now" name="value" maxlength="400" required autocomplete="off" value="<%= again ? again.value : '' %>" <%= again ? 'autofocus' : '' %>><button class="btn" type="submit"><%= again ? tr('Guardar así', 'Save as it is') : tr('Guardar', 'Save') %></button></div>
+        <p class="hint"><%= again ? tr('Puede ajustarlo o guardarlo tal como está; su abogada lo lee igual.', 'You can adjust it or save it as it is; your lawyer reads it either way.') : tr('Con sus palabras. Si no lo sabe, escriba «no sé».', 'In your own words. If you do not know, write “I do not know”.') %></p>
       </form>
     <% } else if (st.kind === 'hire') { %>
       <h3><%= tr('Su precio está listo', 'Your price is ready') %>: <%= money(c.quote_amount, c.quote_currency) %></h3>

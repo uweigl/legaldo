@@ -40,12 +40,12 @@ test('what the client wrote and what they answer leo both count, with the actual
   assert.match(f.calculator, /salario=45000/);
 
   const d = mkCase('Me despidieron de la empresa', { client_phone: '8095550100' });
-  assert.equal(file.saveAnswer(d, 'tiempo', '  tres   años '), true);
-  assert.equal(file.saveAnswer(d, 'tiempo', ''), false);
-  assert.equal(file.saveAnswer(d, 'no-such-fact', 'x'), false);
+  assert.equal(file.saveAnswer(d, 'tiempo', '  tres   años ', svc).ok, true);
+  assert.equal(file.saveAnswer(d, 'tiempo', '', svc).ok, false);
+  assert.equal(file.saveAnswer(d, 'no-such-fact', 'x', svc).ok, false);
   f = file.prepare(d, svc, list());
   const t = f.info.facts.find((x) => x.key === 'tiempo');
-  assert.equal(t.done, true); assert.equal(t.value.es, 'tres años'); assert.equal(t.from, 'answer');
+  assert.equal(t.done, true); assert.equal(t.value.es, '3 años'); assert.equal(t.from, 'answer');
   assert.equal(get('SELECT COUNT(*) AS n FROM case_facts WHERE case_id = ?', d.id).n, 1);
 });
 
@@ -95,7 +95,7 @@ test('the lawyer is told once when the file is complete, and reminders are not r
   assert.equal(file.announce(c, f), false);                               // not complete: nothing sent
   assert.equal(file.remind(c, f), 'sent');
   assert.equal(file.remind(c, file.prepare(c, svc, list())), 'recent');
-  ['tiempo', 'salario', 'fecha', 'motivo'].forEach((k) => file.saveAnswer(c, k, 'x'));
+  ['tiempo', 'salario', 'fecha', 'motivo'].forEach((k) => file.saveAnswer(c, k, 'x', svc, true));
   Object.assign(c, { quote_amount: 1, quote_accepted_at: 'x', payment_status: 'reported' });
   f = file.prepare(c, svc, list(svc.docs.map((x, i) => i)));
   assert.equal(file.announce(c, f), true);
@@ -110,4 +110,44 @@ test('the chosen service decides Leo questions: a trade name never gets asked ab
   assert.equal(f.info.topic, 'empresa');
   assert.deepEqual(f.info.facts.map((x) => x.key), ['actividad', 'socios']);
   assert.ok(!f.info.facts.some((x) => /precio|price/i.test(x.q.es + x.q.en)));
+});
+
+test('leo reads an answer: asks again when a figure is missing, keeps "no sé", and files what else it settles', () => {
+  const c = mkCase('Me despidieron de la empresa', { client_phone: '8095550100' });
+  let out = file.saveAnswer(c, 'salario', 'bastante poco', svc);
+  assert.equal(out.ok, false); assert.equal(out.retry, 'money'); assert.match(out.hint.es, /RD\$25,000/);
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_facts WHERE case_id = ?', c.id).n, 0);
+  assert.equal(file.saveAnswer(c, 'salario', 'bastante poco', svc, true).ok, true);      // the second time it is filed as written
+  out = file.saveAnswer(c, 'tiempo', '8 años, y ganaba 30 mil al mes', svc);
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.extra, []);                                                        // salary already answered: not overwritten
+  const d = mkCase('Me despidieron de la empresa', { client_phone: '8095550100' });
+  out = file.saveAnswer(d, 'tiempo', '8 años, y ganaba 30 mil al mes', svc);
+  assert.deepEqual(out.extra.map((x) => [x.key, x.value]), [['salario', 'RD$30,000']]);
+  const f = file.prepare(d, svc, list());
+  assert.equal(f.step.fact.key, 'fecha');                                                 // he does not ask the salary again
+  assert.equal(file.saveAnswer(d, 'fecha', 'no sé', svc).value, 'No lo sabe (no sé)');
+});
+
+test('every kind of service gets its first questions, and the story already answers some', () => {
+  const claim = services.byId['banco-reclamo'];
+  const c = mkCase('El banco me cobró RD$12,000 de más y tengo los mensajes del gerente');
+  const f = file.prepare(c, claim, claim.docs.map((label, i) => ({ i, label, files: [] })));
+  assert.equal(f.info.topic, 'reclamos');
+  assert.deepEqual(f.info.facts.map((x) => [x.key, x.done]), [['contraparte', true], ['fecha', false], ['monto', true], ['pruebas', true]]);
+  assert.equal(f.info.facts.find((x) => x.key === 'monto').value.es, 'RD$12,000');
+  assert.equal(f.step.fact.key, 'fecha');
+  const deal = services.byId['contrato'];
+  const k = mkCase('Necesito un contrato');
+  assert.equal(file.prepare(k, deal, []).info.topic, 'contratos');
+  assert.match(file.prepare(k, deal, []).step.fact.q.es, /Entre quiénes/);
+});
+
+test('for a dismissal leo works out the time limit to claim from the end date', () => {
+  const c = mkCase('Me despidieron de la empresa', { client_phone: '8095550100' });
+  file.saveAnswer(c, 'fecha', '1 de diciembre de 2026', svc);
+  const f = file.prepare(c, svc, list());
+  assert.equal(f.claim.from, '2026-12-01');
+  assert.equal(f.claim.end, '2027-02-02');
+  assert.match(f.claim.art.es, /702/);
 });

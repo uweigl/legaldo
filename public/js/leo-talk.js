@@ -103,7 +103,19 @@
   var tell = function (text) {
     // What he asked last is what a short reply answers: "no", "8 años", "de palabra"
     if (pending) {
-      if (text.length < 90) { if (given.indexOf(pending.fact) < 0) given.push(pending.fact); brief.push(pending.q + ' — ' + text); } else brief.push(text);
+      // He reads the reply: a figure or a date was asked and none came, he asks once more with an example.
+      var read = text.length < 90 && pending.topic ? Mind.readAnswer(pending.topic, pending.fact, text) : null;
+      if (read && read.retry && !pending.retried && say('retry_' + read.retry)) {
+        pending.retried = 1; story.push(text); keep();
+        leoSays([{ text: say('retry_' + read.retry) }]);
+        return;
+      }
+      if (text.length < 90) {
+        if (given.indexOf(pending.fact) < 0) given.push(pending.fact);
+        brief.push(pending.q + ' — ' + text);
+        // the same reply can settle a later question too ("8 años, ganaba 30 mil")
+        if (read) Object.keys(read.extra).forEach(function (k) { if (given.indexOf(k) < 0) given.push(k); });
+      } else brief.push(text);
       pending = null;
     } else brief.push(text);
     story.push(text); keep();
@@ -119,7 +131,7 @@
       // 3. the next thing a lawyer would ask, or the offer to pass it on
       var q = null;
       var count = Object.keys(asked).filter(function (k) { return /^q_/.test(k); }).length;
-      for (var j = 0; j < u.missing.length && count < 4; j++) { var id = 'q_' + u.topic + '_' + u.missing[j]; if (!asked[id] && say(id)) { asked[id] = 1; q = say(id); pending = { fact: u.missing[j], q: q }; break; } }
+      for (var j = 0; j < u.missing.length && count < 4; j++) { var id = 'q_' + u.topic + '_' + u.missing[j]; if (!asked[id] && say(id)) { asked[id] = 1; q = say(id); pending = { fact: u.missing[j], q: q, topic: u.topic }; break; } }
       // The firm's calculator can already give a figure once he has the salary, the time and the end date
       var calc = Mind.calculator(u);
       if (calc && !asked.calc) { asked.calc = 1; parts.push({ text: T('Con esos datos ya puedo enseñarle un estimado de sus prestaciones. Es un cálculo orientativo, no una promesa.', 'With those details I can already show you an estimate of your severance. It is a guide, not a promise.'), links: [{ u: calc, t: T('Ver mi estimado', 'See my estimate'), s: T('Calculadora de prestaciones, con sus datos →', 'Severance calculator, with your details →') }] }); }

@@ -22,22 +22,56 @@ const LABEL = {
   testamento: b('Testamento', 'Will'), bienes: b('Bienes', 'Assets'), herederos: b('Herederos', 'Heirs'), documento: b('Prueba de la deuda', 'Proof of the debt'),
   acta: b('Acta o denuncia', 'Police report'), seguro: b('Seguro', 'Insurance'), titulo: b('Título', 'Title'), donde: b('Ubicación', 'Location'),
   actividad: b('Actividad del negocio', 'Business activity'), socios: b('Socios', 'Partners'), nacionalidad: b('Nacionalidad', 'Nationality'), estatus: b('Estatus migratorio', 'Immigration status'),
+  partes: b('Partes', 'Parties'), objeto: b('De qué trata', 'What it is about'), plazo: b('Para cuándo', 'Needed by'), contraparte: b('La otra parte', 'The other party'),
+  pruebas: b('Pruebas que tiene', 'Evidence on hand'), nombre: b('Nombre', 'Name'), uso: b('¿Ya se usa?', 'Already in use?'), pais: b('País', 'Country'),
+  documento: b('Documento', 'Document'), empresa: b('Empresa', 'Company'),
 };
-const TOPIC = { trabajo: b('Trabajo', 'Work'), alquiler: b('Alquiler', 'Rental'), familia: b('Familia', 'Family'), herencia: b('Herencia', 'Inheritance'), deuda: b('Deuda', 'Debt'), accidente: b('Accidente', 'Accident'), inmueble: b('Inmueble', 'Property'), empresa: b('Empresa', 'Company'), migracion: b('Migración', 'Immigration'), violencia: b('Violencia', 'Violence') };
+const TOPIC = { contratos: b('Contrato', 'Contract'), reclamos: b('Reclamo', 'Claim'), pi: b('Propiedad intelectual', 'Intellectual property'), exterior: b('Trámite desde el exterior', 'Matter from abroad'), inversion: b('Inversión', 'Investment'), operar: b('Empresa en marcha', 'Running company'), trabajo: b('Trabajo', 'Work'), alquiler: b('Alquiler', 'Rental'), familia: b('Familia', 'Family'), herencia: b('Herencia', 'Inheritance'), deuda: b('Deuda', 'Debt'), accidente: b('Accidente', 'Accident'), inmueble: b('Inmueble', 'Property'), empresa: b('Empresa', 'Company'), migracion: b('Migración', 'Immigration'), violencia: b('Violencia', 'Violence') };
 // The service the client chose decides the kind of matter when its area says it; the client's words only decide
 // for areas that cover many kinds (claims, contracts...). Otherwise a trade name could get questions about a house sale.
 const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migracion', formar: 'empresa', inmobiliario: 'inmueble', patrimonio: 'herencia' };
-const FACTS = { trabajo: ['tiempo', 'salario', 'fecha', 'motivo'], alquiler: ['contrato', 'tiempo', 'monto'], familia: ['hijos', 'acuerdo', 'tiempo'], herencia: ['testamento', 'bienes', 'herederos'], deuda: ['monto', 'documento', 'tiempo'], accidente: ['fecha', 'acta', 'seguro'], inmueble: ['titulo', 'monto', 'donde'], empresa: ['actividad', 'socios'], migracion: ['nacionalidad', 'estatus'] };
+// Areas that cover many kinds of matter: the client's words decide when they clearly name one (a debt, an
+// accident, a rental); otherwise Leo asks the first questions any lawyer in that area asks.
+const AREA_INTAKE = { contratos: 'contratos', reclamos: 'reclamos', pi: 'pi', exterior: 'exterior', inversion: 'inversion', operar: 'operar' };
+// Facts whose answer is a figure or a date, so Leo can read it and say back what he understood.
+const RETRY = {
+  money: b('Para su abogada sirve una cifra, aunque sea aproximada. Por ejemplo: «RD$25,000» o «unos 40 mil pesos». Si no la sabe, escriba «no sé».', 'A figure helps your lawyer, even a rough one. For example: “RD$25,000” or “about 40 thousand pesos”. If you do not know, write “I do not know”.'),
+  span: b('¿Cuánto tiempo fue? Por ejemplo: «3 años», «8 meses» o «desde 2019».', 'How long was it? For example: “3 years”, “8 months” or “since 2019”.'),
+  unit: b('¿Años, meses o semanas? Por ejemplo: «3 años».', 'Years, months or weeks? For example: “3 years”.'),
+  date: b('¿Qué fecha fue? Por ejemplo: «3 de noviembre», «15/10/2026» o «hace dos semanas». Si no la recuerda exacta, el mes basta.', 'What date was it? For example: “3 November”, “15/10/2026” or “two weeks ago”. If you do not remember exactly, the month is enough.'),
+};
+const FACTS = (topic) => Mind.factsOf(topic);
 
 // Besides answers to facts, the same table keeps: "doc:<n>" = the client says they do not have that document
 // (with their note), "_gathered" = the lawyer was told the file is complete, "_reminded" = last reminder sent.
 const answersFor = (caseId) => { const out = {}; all('SELECT key, value FROM case_facts WHERE case_id = ?', caseId).forEach((r) => { out[r.key] = r.value; }); return out; };
 
-function saveAnswer(c, key, value) {
+// Leo reads the answer before he files it. Returns { ok } when filed (with `extra`: other questions the same
+// answer settled), or { retry, hint } when a figure or a date was asked and none came; `force` files it as written.
+function saveAnswer(c, key, value, service, force) {
   const v = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 400);
-  if (!v || !LABEL[key]) return false;
-  run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(case_id, key) DO UPDATE SET value = excluded.value, created_at = excluded.created_at`, c.id, key, v, now());
-  return true;
+  if (!v || !LABEL[key]) return { ok: false };
+  const topic = topicFor(c, service);
+  const read = Mind.readAnswer(topic, key, v);
+  if (read.retry && !force) return { ok: false, retry: read.retry, hint: RETRY[read.retry] || null, value: v };
+  const store = (k, val) => run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(case_id, key) DO UPDATE SET value = excluded.value, created_at = excluded.created_at`, c.id, k, String(val).slice(0, 400), now());
+  store(key, read.retry ? v : read.value.slice(0, 400));
+  // A later question the same answer already settles is filed too, unless the client answered it already.
+  const have = answersFor(c.id), extra = [];
+  Object.keys(read.extra).forEach((k) => { if (LABEL[k] && !have[k]) { store(k, read.extra[k]); extra.push({ key: k, label: LABEL[k], value: read.extra[k] }); } });
+  return { ok: true, value: read.value, extra };
+}
+
+// The kind of matter for a case: the service area decides when it names one; the client's words decide when
+// the area covers many kinds and the words clearly name one; otherwise the area's own first questions.
+function topicFor(c, service) {
+  const area = service && service.area;
+  if (AREA_TOPIC[area]) return AREA_TOPIC[area];
+  const u = Mind.understand(c.description || '', null);
+  // "Cobrar" alone is too broad to call a matter a debt; the service name has to say it too.
+  const clear = u.topic && u.topic !== 'violencia' && Mind.factsOf(u.topic).length && (u.topic !== 'deuda' || /deuda|cobro|pagare|prestamo|cheque/.test((service && service.id) || ''));
+  if (clear) return u.topic;
+  return AREA_INTAKE[area] || u.topic || null;
 }
 
 // What the words themselves give for a fact, when they give it: "8 años", "RD$45,000", a date.
@@ -47,7 +81,7 @@ function fromStory(fact, v) {
   const date = v.date ? v.date.split('-').reverse().join('/') : null;
   if (fact === 'tiempo') return span;
   if (fact === 'salario' || fact === 'monto') return money ? b(money, money) : null;
-  if (fact === 'fecha') return date ? b(date, date) : null;
+  if (fact === 'fecha' || fact === 'plazo') return date ? b(date, date) : null;
   return null;
 }
 
@@ -55,10 +89,12 @@ function prepare(c, service, checklist) {
   const answers = answersFor(c.id);
   const at = Date.parse(c.created_at) || Date.now();
   const u = Mind.understand(c.description, null, at);
-  const topic = AREA_TOPIC[service && service.area] || u.topic || null;
-  const facts = (FACTS[topic] || []).map((key) => {
-    const told = u.topic === topic && u.known.indexOf(key) >= 0;
-    const value = answers[key] ? b(answers[key], answers[key]) : told ? fromStory(key, u.values) : null;
+  const topic = topicFor(c, service);
+  // The story read against this case's own questions, so Leo never asks what the client already wrote.
+  const as = Mind.understandAs(c.description || '', topic, null, at);
+  const facts = FACTS(topic).map((key) => {
+    const told = as.known.indexOf(key) >= 0;
+    const value = answers[key] ? b(answers[key], answers[key]) : told ? fromStory(key, as.values) : null;
     return { key, label: LABEL[key], q: (QUESTIONS[topic] || {})[key] || LABEL[key], done: Boolean(answers[key] || told), value, from: answers[key] ? 'answer' : told ? 'story' : null };
   });
   // A way to reach the client is part of the file too.
@@ -90,10 +126,30 @@ function prepare(c, service, checklist) {
     pct: Math.round((got / total) * 100),
     ready: missing.length === 0,                     // everything in and the payment verified
     gathered: clientLeft === 0,                      // the client has brought everything; the rest is the lawyer's
-    summary: { es: Mind.describe(Object.assign({}, u, { topic: u.topic }), false), en: Mind.describe(u, true) },
+    // One line for the lawyer: the kind of matter and every fact Leo has, from the story or from answers.
+    summary: ['es', 'en'].reduce((o, l) => {
+      const bits = topic ? [TOPIC[topic][l]] : [];
+      facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l]}: ${x.value[l]}`));
+      o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l === 'en');
+      return o;
+    }, {}),
     calculator: Mind.calculator(u),
-    deadline: u.deadline,
+    deadline: u.deadline || as.deadline,
+    claim: claimDeadline(topic, service, answers, as, at),
   };
+}
+
+// For a dismissal, the time to claim is counted from the end of the job (Labour Code art. 702, two months).
+// Leo works it out from the end date the client gave, and only for the services that claim it.
+const CLAIMS = { 'prestaciones-reclamo': 'despido', 'despido-revision': 'despido', 'demanda-laboral': 'despido', 'salarios-atrasados': 'laboral-otro' };
+function claimDeadline(topic, service, answers, as, at) {
+  const id = service && CLAIMS[service.id];
+  if (topic !== 'trabajo' || !id) return null;
+  const end = answers.fecha ? Mind.values(answers.fecha, at).date : as.known.indexOf('fecha') >= 0 ? as.values.date : null;
+  if (!end) return null;
+  const today = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  const d = require('./tools').deadlineFor(id, end, today);
+  return d ? { end: d.end, left: d.left, art: d.d.art, from: end } : null;
 }
 
 const put = (c, key, value) => run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(case_id, key) DO UPDATE SET value = excluded.value, created_at = excluded.created_at`, c.id, key, value, now());
@@ -125,4 +181,4 @@ function remind(c, f) {
   return 'sent';
 }
 
-module.exports = { prepare, saveAnswer, skipDocument, announce, remind, QUESTIONS, LABEL };
+module.exports = { prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

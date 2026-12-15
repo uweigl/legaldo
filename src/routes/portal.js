@@ -66,13 +66,24 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const checklist = checklistFor(c);
   const leo = require('../leo-file'), leoFile = leo.prepare(c, service, checklist);
   leo.announce(c, leoFile);                       // the lawyer hears, once, when the client has brought everything
-  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile });
+  const askAgain = req.query.dato ? { key: String(req.query.dato), value: String(req.query.v || '').slice(0, 400) } : null;
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
 r.post('/casos/:id/datos', ownCase, (req, res) => {
-  if (require('../leo-file').saveAnswer(req.case, String(req.body.key || ''), req.body.value)) res.flash('success', 'Anotado. Ya está en su expediente.', 'Noted. It is in your file now.');
-  else res.flash('error', 'Escriba su respuesta.', 'Write your answer.');
+  const key = String(req.body.key || '');
+  const out = require('../leo-file').saveAnswer(req.case, key, req.body.value, services.byId[req.case.service_id], req.body.force === '1');
+  if (out.retry && out.hint) {
+    // Ask once more, with an example, keeping what they wrote; a second "save" files it as written.
+    res.flash('error', out.hint.es, out.hint.en);
+    return res.redirect(`/portal/casos/${req.case.id}?dato=${encodeURIComponent(key)}&v=${encodeURIComponent(out.value)}#expediente`);
+  }
+  if (!out.ok) res.flash('error', 'Escriba su respuesta.', 'Write your answer.');
+  else if (out.extra.length) {
+    const list = (l) => out.extra.map((x) => `${x.label[l].toLowerCase()}: ${x.value}`).join('; ');
+    res.flash('success', `Anotado. Con su respuesta también anoté ${list('es')}, así que no se lo vuelvo a preguntar.`, `Noted. From your answer I also noted ${list('en')}, so I will not ask again.`);
+  } else res.flash('success', out.value && out.value !== String(req.body.value || '').trim() ? `Anotado: ${out.value}. Ya está en su expediente.` : 'Anotado. Ya está en su expediente.', out.value && out.value !== String(req.body.value || '').trim() ? `Noted: ${out.value}. It is in your file now.` : 'Noted. It is in your file now.');
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 

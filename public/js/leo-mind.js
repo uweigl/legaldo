@@ -146,6 +146,23 @@
     { id: 'migracion', re: /\b(residencia|visa|visado|naturaliz\w*|ciudadania|migracion|deport\w*|permiso de trabajo|residency|citizenship|immigration|work permit)\b/, facts: [
       ['nacionalidad', /\b(soy (de|estadounidense|american\w*|haitian\w*|venezolan\w*|colombian\w*|cuban\w*|espanol\w*|canadiense|italian\w*|frances\w*|aleman\w*|rus[oa]|chin[oa])|nacionalidad|i am (from|american|canadian|haitian|venezuelan|british|german|french|italian)|citizen of)\b/], ['estatus', /\b(vencid\w*|turista|irregular|sin papeles|residencia (temporal|permanente)|expired|tourist|overstay\w*|undocumented|temporary|permanent)\b/]] }
   ];
+  // Kinds of matter that come from the service the client chose, not from their words: the first things a lawyer
+  // in that area asks. They are never detected from text (no `re`); understandAs() reads a story against them.
+  var WHO = /\b(empresa|compania|banco|tienda|aseguradora|ars|vecin\w*|ayuntamiento|alcaldia|ministerio|dgii|policia|mi (ex\w*|jefe|socio|casero|inquilino|herman\w*|primo|tio|amig\w*|cliente|proveedor)|el dueno|la duena|contra (el|la|mi|un|una)|company|bank|store|insurer|neighbou?r|landlord|tenant|my (ex|boss|partner|brother|friend|client|supplier)|against)\b/;
+  var PROOF = /\b(contrato|recibo|factura|cheque|whatsapp|mensajes?|correos?|fotos?|videos?|testigos?|transferencia|por escrito|pagare|grabacion|receipt|invoice|check|messages?|emails?|photos?|witness\w*|in writing|recording)\b/;
+  var COUNTRY = /\b(estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|florida|boston|puerto rico|espana|madrid|italia|alemania|francia|suiza|canada|holanda|paises bajos|belgica|austria|reino unido|inglaterra|venezuela|colombia|haiti|cuba|mexico|panama|chile|argentina|peru|united states|spain|italy|germany|france|switzerland|netherlands|belgium|united kingdom|england|uk|aqui en (rd|republica dominicana)|en (rd|republica dominicana|el pais))\b/;
+  var SOON = /\b(urgente|lo antes posible|cuanto antes|esta semana|este mes|la proxima semana|el proximo mes|no hay prisa|sin prisa|no es urgente|asap|urgent|as soon as possible|this (week|month)|next (week|month)|no rush|not urgent)\b/;
+  var INTAKE = [
+    { id: 'contratos', facts: [['partes', /\b(entre (yo|mi|nosotros|la empresa|mi empresa)|las partes|the parties|between (me|us|my))\b/], ['objeto', /\b(para (vender|comprar|alquilar|prestar|contratar|trabajar|construir|suministr\w*|dar servicios?)|is (for|about) (a|the|selling|buying|renting)|to (sell|buy|rent|lend|hire|build|supply))\b/], ['monto', MONEY], ['plazo', new RegExp(DATE.source + '|' + SOON.source)]] },
+    { id: 'reclamos', facts: [['contraparte', WHO], ['fecha', DATE], ['monto', MONEY], ['pruebas', PROOF]] },
+    { id: 'pi', facts: [['nombre', /["“«][^"”»]{2,40}["”»]|\b(se llama|llamad[oa]|named|called)\s+\w+/], ['uso', /\b(ya (la|lo) (uso|usamos|vendo|vendemos)|desde (hace|el|19|20)|todavia no|aun no|no (la|lo) he usado|already (use|using|sell)|since (19|20)|not yet)\b/], ['pais', COUNTRY]] },
+    { id: 'exterior', facts: [['pais', COUNTRY], ['documento', /\b(acta|cedula|pasaporte|titulo|diploma|certificado|poder|sentencia|antecedentes|licencia|record|birth certificate|passport|degree|power of attorney|judgment|license)\b/], ['plazo', new RegExp(DATE.source + '|' + SOON.source)]] },
+    { id: 'inversion', facts: [['monto', MONEY], ['pais', COUNTRY], ['plazo', new RegExp(DATE.source + '|' + SOON.source)]] },
+    { id: 'operar', facts: [['empresa', /\b(srl|sas|eirl|rnc|mi empresa se llama|nuestra empresa se llama|my company is|llc|inc)\b/], ['plazo', new RegExp(DATE.source + '|' + SOON.source)]] }
+  ];
+  var KINDS = {}; TOPICS.concat(INTAKE).forEach(function (tp) { KINDS[tp.id] = tp; });
+  function factsOf(topic) { return KINDS[topic] ? KINDS[topic].facts.map(function (f) { return f[0]; }) : []; }
+
   // ---- 1c. The actual values ------------------------------------------------------------------------
   // Not only "a duration was mentioned" but which one: 8 years, RD$45,000, yesterday. All arithmetic, no guessing:
   // a value is returned only when the words give it.
@@ -211,6 +228,53 @@
     var known = [], missing = [];
     if (topic) topic.facts.forEach(function (f) { (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
     return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), values: values(text, now), complete: !!topic && topic.facts.length > 0 && !missing.length };
+  }
+
+  // The story read against one kind of matter, chosen by the service: which of its facts the words already give.
+  function understandAs(text, topic, given, now) {
+    var t = norm(text), tp = KINDS[topic], known = [], missing = [];
+    if (tp) tp.facts.forEach(function (f) { f[1].lastIndex = 0; (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
+    return { topic: tp ? topic : null, known: known, missing: missing, values: values(text, now), deadline: DEADLINE.test(t) };
+  }
+
+  // ---- 1c'. Reading an answer to one question ----------------------------------------------------------
+  // What a short answer gives for the fact that was asked, and whether it really answers it. A figure was asked
+  // and none came: Leo asks once more, with an example. "No sé" is a real answer and is kept as one. Anything
+  // else in the answer that settles a later question (a sum, a length of time, a date) is filed too, so he does
+  // not ask for it again.
+  var UNKNOWN = /^\s*(no\s*(lo\s*)?se\b|nose\b|ni idea|no estoy segur\w*|desconozco|no recuerdo|no me acuerdo|no tengo idea|i (do not|don't|dont) know|not sure|no idea|i (do not|don't|dont) remember)/;
+  var NONE = /^\s*(no|nada|ninguno|ninguna|none|no hay|no tengo|no tiene|nope)\s*[.!]?\s*$/;
+  var YES = /^\s*(si|claro|correcto|asi es|yes|yeah|yep|sure)\b/;
+  var KIND = { salario: 'money', monto: 'money', tiempo: 'span', fecha: 'date', plazo: 'when' };
+  var fmtMoney = function (a) { return (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var fmtSpan = function (s, en) { var un = { y: ['año', 'year'], m: ['mes', 'month'], w: ['semana', 'week'], d: ['día', 'day'] }[s.unit][en ? 1 : 0]; return s.n + ' ' + un + (s.n === 1 ? '' : (un === 'mes' ? 'es' : 's')); };
+  var fmtDate = function (d) { return d.split('-').reverse().join('/'); };
+  function readAnswer(topic, fact, text, now) {
+    var raw = String(text || '').replace(/\s+/g, ' ').trim(), t = norm(raw), v = values(raw, now), kind = KIND[fact], out = { value: raw, extra: {}, retry: null, unknown: false };
+    if (!raw) { out.retry = 'empty'; return out; }
+    if (UNKNOWN.test(t)) { out.unknown = true; out.value = 'No lo sabe (' + raw + ')'; return out; }
+    var bare = raw.replace(/[\s.,$]|rd|us|pesos|dolares|dollars|mil/gi, '').length <= 6;   // little more than a figure
+    if (kind === 'money') {
+      if (v.money) { if (bare) out.value = fmtMoney(v.money); }
+      else if (!NONE.test(t)) out.retry = 'money';
+    } else if (kind === 'span') {
+      if (v.span) { if (bare || raw.length < 14) out.value = fmtSpan(v.span); }
+      else if (!v.date && !/\b(19|20)\d{2}\b/.test(t) && !/\b(desde|since|hace|ago)\b/.test(t)) out.retry = /^\d+$/.test(raw) ? 'unit' : 'span';
+    } else if (kind === 'date') {
+      if (v.date) { if (raw.length < 24) out.value = fmtDate(v.date) + (raw.length > 10 ? ' (' + raw + ')' : ''); }
+      else if (!/\b(19|20)\d{2}\b/.test(t) && !/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(t)) out.retry = 'date';
+    } else if (YES.test(t) && raw.length <= 3) out.value = 'Sí';
+    else if (NONE.test(t) && raw.length <= 3) out.value = 'No';
+    // The rest of the same kind of matter: a later question this answer already settles.
+    var tp = KINDS[topic];
+    if (tp) tp.facts.forEach(function (f) {
+      var k = f[0], kk = KIND[k];
+      if (k === fact || !kk) return;
+      if (kk === 'money' && v.money && KIND[fact] !== 'money') out.extra[k] = fmtMoney(v.money);
+      else if (kk === 'span' && v.span && KIND[fact] !== 'span') out.extra[k] = fmtSpan(v.span);
+      else if ((kk === 'date' || kk === 'when') && v.date && KIND[fact] !== 'date' && KIND[fact] !== 'span') out.extra[k] = fmtDate(v.date);
+    });
+    return out;
   }
 
   // ---- 1d. Saying back what he understood -----------------------------------------------------------
@@ -433,5 +497,5 @@
     };
   }
 
-  return { analyze: analyze, understand: understand, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
+  return { analyze: analyze, understand: understand, understandAs: understandAs, readAnswer: readAnswer, factsOf: factsOf, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
 });

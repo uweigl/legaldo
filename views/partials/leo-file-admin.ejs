@@ -10,6 +10,7 @@
     </div>
   </div>
   <% if (L(f.summary)) { %><p class="leo-file-sum"><strong><%= tr('En una línea:', 'In one line:') %></strong> <%= L(f.summary) %><% if (f.deadline) { %> <span class="badge badge-waiting_client">⏰ <%= tr('menciona un plazo o audiencia', 'mentions a deadline or hearing') %></span><% } %></p><% } %>
+  <% if (f.claim) { %><p class="leo-file-sum"><strong>⏰ <%= tr('Plazo para reclamar', 'Time limit to claim') %>:</strong> <%= f.claim.left < 0 ? tr('venció el ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' según la fecha que dio el cliente (' + f.claim.from.split('-').reverse().join('/') + '). Revíselo.', 'ended on ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' based on the date the client gave (' + f.claim.from.split('-').reverse().join('/') + '). Check it.') : tr('hasta el ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' (' + f.claim.left + ' días), contado desde el fin del trabajo que dio el cliente (' + f.claim.from.split('-').reverse().join('/') + ').', 'until ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' (' + f.claim.left + ' days), counted from the job end date the client gave (' + f.claim.from.split('-').reverse().join('/') + ').') %> <small><%= L(f.claim.art) %>. <%= tr('Cálculo de Leo: confírmelo.', 'Leo’s calculation: confirm it.') %></small></p><% } %>
   <% if (f.missing.length) { %>
     <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
     <% if (f.clientLeft) { %>
