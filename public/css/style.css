@@ -4194,3 +4194,66 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 /* The landscape's height is a fraction of the width, so its bottom can land between pixels and leave a hairline of
    page background above the footer: the footer (same navy) tucks 2px under it */
 .paisaje + .site-footer { margin-top: -2px; }
+
+/* ===== motion: finishing polish (page transitions, smooth folds, form feedback, gentle reveals). Every piece is still without motion when the visitor asks for less. ===== */
+/* Moving between pages: a short cross-fade; the header and the phone tab bar stay put. CSS only. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: mo-head; }
+.tabbar { view-transition-name: mo-tabs; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; animation-timing-function: ease-out; }
+::view-transition-group(mo-head), ::view-transition-group(mo-tabs) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print { .site-header, .tabbar { view-transition-name: none; } }
+
+/* Folds (questions, service sections, footer groups) open and close smoothly instead of jumping */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.32s var(--settle), opacity 0.24s ease, content-visibility 0.32s allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+  @media print { details::details-content { height: auto; opacity: 1; } }
+}
+details > summary { transition: color 0.2s ease; }
+
+/* Forms: a calm focus glow, and clear feedback only after the visitor has touched a field */
+input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']), select, textarea { transition: border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.22s ease; }
+input:not([type='checkbox']):not([type='radio']):not([type='file']):user-invalid, select:user-invalid, textarea:user-invalid { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(206, 17, 38, 0.12); }
+input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='search']):user-valid:not(:placeholder-shown)[required], textarea:user-valid[required]:not(:placeholder-shown) { border-color: #7fb89a; }
+input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease; }
+
+/* Starting a case: a quiet two-part bar that fills as the required fields are completed (drawn by polish.js) */
+.mo-prog { display: flex; gap: 6px; margin: 0 0 1rem; height: 6px; }
+.mo-prog i { flex: 1; border-radius: 99px; background: #e7e2d9; overflow: hidden; position: relative; }
+.mo-prog i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--teal), #2f5f9c); transform-origin: 0 50%; transform: scaleX(var(--mo-fill, 0)); transition: transform 0.45s var(--settle); }
+.mo-prog i.is-full::after { background: linear-gradient(90deg, var(--ok), #2f8f5e); }
+
+/* Cards that rise into view arrive one after another, not all at once */
+.js .reveal:not(.mo-done):nth-child(4n+2) { transition-delay: 0.06s; }
+.js .reveal:not(.mo-done):nth-child(4n+3) { transition-delay: 0.12s; }
+.js .reveal:not(.mo-done):nth-child(4n+4) { transition-delay: 0.18s; }
+
+/* A tool's answer arrives with a soft rise, and its total settles into place */
+.panel-accent#resultado { animation: mo-rise 0.5s var(--settle) both; }
+.panel-accent#resultado .t8-total { animation: mo-total 0.7s var(--settle) 0.12s both; }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes mo-total { from { opacity: 0; transform: translateY(6px) scale(0.97); letter-spacing: 0.02em; } to { opacity: 1; transform: none; } }
+
+/* The published fee on a service page catches the light once */
+.s2-facts .price { position: relative; overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(122, 82, 0, 0.14); }
+.s2-facts .price::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.85) 48%, transparent 66%); transform: translateX(-110%); animation: mo-shine 1.4s ease-out 0.6s 1 both; pointer-events: none; }
+@keyframes mo-shine { to { transform: translateX(110%); } }
+
+/* Jumping to a section (tool groups, footnotes) briefly marks where you landed */
+:target:is(h2, h3) { animation: mo-here 1.6s ease-out 0.2s 1; border-radius: 8px; }
+@keyframes mo-here { 0%, 30% { background-color: rgba(255, 212, 112, 0.45); box-shadow: 0 0 0 6px rgba(255, 212, 112, 0.45); } 100% { background-color: transparent; box-shadow: 0 0 0 6px transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:nth-child(n) { transition-delay: 0s !important; }
+  .panel-accent#resultado, .panel-accent#resultado .t8-total, :target:is(h2, h3) { animation: none; }
+  .s2-facts .price::after { animation: none; display: none; }
+  .mo-prog i::after, input, select, textarea { transition: none; }
+}
+/* ===== end motion ===== */
