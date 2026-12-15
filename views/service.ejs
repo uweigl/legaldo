@@ -2,7 +2,7 @@
 <% const s = service; const name = L(s.name); const nDocs = s.docs.length; const lower = (x) => x.charAt(0).toLowerCase() + x.slice(1); const timed = /\d/.test(s.time.es); %>
 <article>
 <section class="wrap narrow section page-head s2-head">
-  <% if (area && area.id) { %><img class="s2-art illus" src="/img/escena-<%= area.id %>.svg" alt="" width="480" height="320"><% } %>
+  <% if (area && area.id) { %><img class="s2-art illus" src="/img/escena-<%= area.id %>.svg" alt="" width="480" height="320" loading="lazy"><% } %>
   <p><a href="/servicios">← <%= tr('Servicios y precios', 'Services & pricing') %></a></p>
   <p class="eyebrow"><a href="/areas/<%= area.id %>"><%= L(area.name) %></a></p>
   <h1><%= name %></h1>
