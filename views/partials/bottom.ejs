@@ -109,12 +109,32 @@
   ].find(([re]) => re.test(path));
   const help = helpExtra ? { title: helpExtra[1], steps: helpExtra[2] } : locals.liaHelp;
 %>
-<% if (help) { %>
-<details class="lia no-print" data-lia aria-label="<%= tr('Ayuda de ' + firm.mascot, firm.mascot + ' help') %>">
-  <summary aria-label="<%= tr('Ayuda', 'Help') %>"><%- include('lia-face') %><span><%= tr('¿Ayuda?', 'Help?') %></span></summary>
+<% const canTalk = !user || user.role !== 'admin'; %>
+<% if (help || canTalk) { %>
+<details class="lia no-print<%= canTalk ? ' lia-talk' : '' %>" data-lia aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('Ayuda de ' + firm.mascot, firm.mascot + ' help') %>">
+  <summary aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('Ayuda', 'Help') %>"><%- include('lia-face') %><span><%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('¿Ayuda?', 'Help?') %></span></summary>
   <div class="lia-panel">
-    <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(help.title) %></strong></p>
+    <% if (canTalk) { %>
+    <div class="chat" data-leo-chat data-name="<%= user && user.name ? String(user.name).split(' ')[0] : '' %>" data-consult="<%= user ? '/portal/consulta' : '/contacto' %>" data-office="<%= L(office) %>"
+      data-send="<%= tr('Pasárselo a un abogado →', 'Pass it to a lawyer →') %>"
+      data-hello="<%= tr('Soy ' + firm.mascot + '. Escríbame con sus palabras qué necesita. No soy abogado: le ayudo a encontrar su servicio y su precio, y se lo paso a quien sí lo es. Lo que escriba se queda en su navegador hasta que usted lo envíe.', 'I am ' + firm.mascot + '. Write to me in your own words what you need. I am not a lawyer: I help you find your service and its price, and pass it to someone who is. What you write stays in your browser until you send it.') %>">
+      <ol class="chat-log" data-chat-log aria-live="polite" aria-label="<%= tr('Conversación con ' + firm.mascot, 'Conversation with ' + firm.mascot) %>"></ol>
+      <p class="chat-chips"><% [tr('Me despidieron', 'I was fired'), tr('Quiero divorciarme', 'I want a divorce'), tr('Quiero abrir mi empresa', 'I want to start a company'), tr('Me deben dinero', 'Someone owes me money'), tr('¿Cuánto cuesta?', 'How much does it cost?')].forEach((c) => { %><button type="button" data-chat-chip><%= c %></button><% }) %></p>
+      <form class="chat-form" autocomplete="off">
+        <label class="sr-only" for="leo-chat-in"><%= tr('Escríbale a ' + firm.mascot, 'Write to ' + firm.mascot) %></label>
+        <input id="leo-chat-in" type="text" maxlength="600" placeholder="<%= tr('Escriba aquí…', 'Write here…') %>" enterkeyhint="send">
+        <button type="submit" class="btn btn-small" aria-label="<%= tr('Enviar', 'Send') %>">➤</button>
+      </form>
+      <p class="chat-foot"><button type="button" class="link" data-chat-clear><%= tr('Empezar de nuevo', 'Start over') %></button></p>
+    </div>
+    <% } %>
+    <% if (help) { %>
+    <<%- canTalk ? 'details class="lia-steps"' : 'div' %>>
+    <% if (canTalk) { %><summary><%= tr('Ayuda con esta página', 'Help with this page') %>: <%= L(help.title) %></summary><% } else { %>
+    <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(help.title) %></strong></p><% } %>
     <ol><% help.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>
+    </<%- canTalk ? 'details' : 'div' %>>
+    <% } %>
     <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
     <p class="lia-links">
       <% if (has.phone) { %><a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a><% } %>

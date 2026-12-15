@@ -9,7 +9,7 @@
   'use strict';
   var Mind = window.LeoMind;
   var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
-  if (!Mind || !stages.length) return;
+  if (!Mind) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var en = document.documentElement.lang === 'en';
   var office = /^\/admin/.test(location.pathname);   // the lawyer's side: he keeps quiet company
@@ -113,6 +113,9 @@
     if (key === 'back' && name) line = T('¡Qué gusto verle de nuevo, ' + name + '!', 'Good to see you again, ' + name + '!');
     return line;
   };
+
+  window.LeoSay = lineFor;   // the conversation (leo-talk.js) speaks with the same words
+  if (!stages.length) return;
 
   // ---- One mind for the page (there is one Leo, even if he is drawn twice) ----
   var mem = ls.get(), hour = new Date().getHours(), night = hour >= 22 || hour < 5;
@@ -441,6 +444,8 @@
   window.Leo = {
     event: fire,
     feel: function (expr, key, ms) { bodies.forEach(function (b, i) { b.react({ key: 'manual', expr: expr, ms: ms || 5000, line: i ? null : key, familiar: mind.look(now()).bond >= 0.4 }); }); },
+    // Something said to him in conversation: his body reacts, the words are answered there
+    hear: function (t) { var r = mind.read(t, now()); if (r) bodies.forEach(function (b) { b.react(Object.assign({}, r, { line: null })); }); else fire('form:choice'); return r; },
     read: function (t) { return Mind.analyze(t); },
     understand: function (t) { return Mind.understand(t); },
     state: function () { return mind.look(now()); }

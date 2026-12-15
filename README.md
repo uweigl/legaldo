@@ -215,3 +215,11 @@ Leo waves a warm goodbye when people head for the tab bar (and says their text i
 another tab, and celebrates return visits (streaks, "I missed you", an unfinished case). Two rules remain: every line
 must be true (no invented deadlines or scarcity), and all of this is switched off for anyone writing about loss, harm
 or fear.
+
+### Talking with Leo
+
+Every page (except the lawyer's side) has a "Hable con Leo" button, and every speech bubble of his has "Respóndale a
+Leo". Both open a short conversation (`public/js/leo-talk.js`): the visitor writes in their own words; Leo answers the
+feeling, shows the service that fits with a link to its price, asks for the next fact a lawyer would need, and offers
+to pass everything to the intake form, where the visitor reviews it before sending. It is rule-based: he says he is
+not a lawyer, and nothing written leaves the browser until the visitor sends it. The conversation lasts for the visit.
