@@ -1080,7 +1080,7 @@ main { animation: page-in 0.4s ease-out both; }
 
 /* ---- More Dominican: a living coast above the footer, larimar and amber accents, fechas patrias ---- */
 :root { --larimar: #5fc4d6; --ambar: #e6a23c; }
-.paisaje { height: clamp(90px, 13vw, 170px); margin-top: 3rem; overflow: hidden; line-height: 0; }
+.paisaje { height: clamp(90px, calc(100vw * 170 / 1200), 240px); margin-top: 3rem; overflow: hidden; line-height: 0; }
 .paisaje svg { width: 100%; height: 100%; display: block; }
 .pj-wave1 { animation: pj-wave 7s linear infinite; } .pj-wave2 { animation: pj-wave 5s linear infinite reverse; }
 @keyframes pj-wave { to { transform: translateX(100px); } }
