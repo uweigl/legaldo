@@ -1,5 +1,6 @@
 const path = require('node:path');
 const express = require('express');
+const pay = require('./src/pay');
 const firm = require('./config/firm');
 const sec = require('./src/security');
 const { helpers } = require('./src/format');
@@ -22,7 +23,7 @@ function pendingFor(user) {
   if (!user) return 0;
   const { get } = require('./src/db');
   if (user.role === 'admin') {
-    return get(`SELECT (SELECT COUNT(*) FROM cases WHERE unread_admin > 0 OR status = 'received' OR payment_status = 'reported')
+    return get(`SELECT (SELECT COUNT(*) FROM cases WHERE unread_admin > 0 OR status = 'received' OR payment_status = 'reported' OR balance_status = 'reported')
                      + (SELECT COUNT(*) FROM consultations WHERE status = 'requested' AND starts_at > ?) AS n`, new Date().toISOString()).n;
   }
   return get(`SELECT COUNT(*) AS n FROM cases c WHERE c.user_id = ? AND c.status NOT IN ('closed','completed') AND (
@@ -97,10 +98,16 @@ app.use((req, res, next) => {
   if (isAdmin) res.locals.STATUSES = { ...res.locals.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client' } };
   res.locals.statusLabel = (s) => LL(res.locals.STATUSES[s]) || s;
   // Between hiring and the lawyer confirming payment the stored status is still "quoted"; say what is really happening.
+  res.locals.payPlan = pay.plan;
+  res.locals.paySplit = pay.listed;
+  res.locals.payHalf = pay.half;
+  res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
   res.locals.caseLabel = (c) =>
     c.status === 'quoted' && c.quote_accepted_at
-      ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified') : TT('Contratado · falta el pago', 'Hired · payment pending')
-      : res.locals.statusLabel(c.status);
+      ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified') : TT('Contratado', 'Hired')
+      : c.status === 'completed' && pay.plan(c).phase === 'balance'
+        ? c.balance_status === 'reported' ? TT('Completado · saldo en verificación', 'Completed · balance being verified') : TT('Completado · falta el saldo', 'Completed · balance pending')
+        : res.locals.statusLabel(c.status);
   const baseEvent = res.locals.eventLabel;
   const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document' } };
   res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? LL(MINE[e.kind]) : baseEvent(e));

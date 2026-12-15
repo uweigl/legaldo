@@ -159,7 +159,9 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   await ana.post(`${caseUrl}/aceptar`);
   html = await (await ana.get(caseUrl)).text();
   assert.match(html, /Transfiera a esta cuenta|Datos para la transferencia/);
-  assert.match(html, /Haga su pago/); // the next-step card follows the case
+  assert.match(html, /Para empezar · 50%/);   // RD$35,000 goes in two halves
+  assert.match(html, /RD\$17,500/);
+  assert.equal(get('SELECT pay_split AS s FROM cases WHERE id = ?', caseId).s, 1);
   await ana.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
   assert.equal(get('SELECT payment_status AS p FROM cases WHERE id = ?', caseId).p, 'reported');
 
@@ -167,6 +169,20 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   await law.post(`/admin/casos/${caseId}/pago`);
   const row = get('SELECT status, payment_status FROM cases WHERE id = ?', caseId);
   assert.deepEqual({ ...row }, { status: 'in_progress', payment_status: 'paid' });
+
+  // Between the halves the client has nothing to pay; a stray report is ignored
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /No tiene nada que pagar ahora/);
+  // When the case is finished the balance is asked for, reported and confirmed
+  await law.post(`/admin/casos/${caseId}/estado`, { status: 'completed', note: 'Listo.' });
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /Pague la segunda mitad/);
+  await ana.upload(`${caseUrl}/pago`, 'saldo.png', 'png');
+  assert.equal(get('SELECT balance_status AS b FROM cases WHERE id = ?', caseId).b, 'reported');
+  await law.post(`/admin/casos/${caseId}/pago`);
+  assert.equal(get('SELECT balance_status AS b FROM cases WHERE id = ?', caseId).b, 'paid');
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, /Honorarios pagados por completo/);
 
   // Sign out ends the session
   await ana.post('/salir');

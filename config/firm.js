@@ -36,6 +36,10 @@ module.exports = {
 
   consultation: { minutes: 30, dop: 2500, usd: 45 },
 
+  // Fixed fees at or above this amount are paid half to start and half when the case is finished.
+  // Monthly plans and percentage fees are never split. Set enabled to false to charge everything up front.
+  split: { enabled: true, min: { DOP: 10000, USD: 170 } },
+
   // Shown to the client once they accept a quote.
   bank: {
     bank: '[Banco]',

@@ -1,5 +1,6 @@
 const path = require('node:path');
 const express = require('express');
+const pay = require('../pay');
 const services = require('../../config/services');
 const sec = require('../security');
 const { get, all, run, now, UPLOAD_DIR } = require('../db');
@@ -100,15 +101,23 @@ function nextStep(c, checklist) {
   const base = `/portal/casos/${c.id}`;
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
+  const pp = pay.plan(c);
+  if (c.status === 'completed' && pp.phase === 'balance') {
+    return pp.state === 'reported'
+      ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'))
+      : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance'), b('Queda la segunda mitad de los honorarios. Transfiera y suba una foto del comprobante.', 'The second half of the fee is due. Transfer it and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+  }
   if (c.status === 'closed' || c.status === 'completed') return null;
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
   if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
   if (!c.quote_amount) return wait('🧮', b('Estamos preparando su precio', 'We are preparing your price'), b('Este servicio se cotiza a la medida. Un abogado le enviará el precio aquí en un día laborable. Mientras tanto puede subir sus documentos.', 'This service is priced case by case. A lawyer will send the price here within one business day. Meanwhile you can upload your documents.'));
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Después verá cómo pagar.', 'Check the price and hire with one tap. Then you will see how to pay.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
+  const missing = checklist.filter((x) => !x.files.length).length;
+  // The starting payment is asked for last, once the documents are in (it can be made earlier from the fees section).
+  if (c.payment_status === 'none' && missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente. El pago inicial se lo pedimos cuando esté todo.', 'A clear photo from your phone is enough. We ask for the starting payment once everything is in.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   // Without bank details on file the lawyer sends them by message: never point the client at an account that is not there.
   if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment'), b('Su abogado le envía los datos de la cuenta por mensaje en este portal. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
-  const missing = checklist.filter((x) => !x.files.length).length;
   if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
   if (c.status === 'waiting_client') {
@@ -161,23 +170,27 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     const p = (services.byId[c.service_id] || {}).price;
     if (p && req.body.currency === 'USD' && c.quote_currency === 'DOP' && c.quote_amount === p.dop)
       run(`UPDATE cases SET quote_amount = ?, quote_currency = 'USD' WHERE id = ?`, p.usd, c.id);
-    run('UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, unread_admin = unread_admin + 1 WHERE id = ?', now(), req.ip || null, c.id);
+    const fee = get('SELECT quote_amount, quote_currency FROM cases WHERE id = ?', c.id);
+    const split = pay.splits(services.byId[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
+    run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
-    res.flash('ok', 'Contratación confirmada. Abajo están las instrucciones de pago.', 'Engagement confirmed. Payment instructions are below.');
+    if (split) res.flash('ok', 'Contratación confirmada. Paga la mitad para empezar y la otra mitad al terminar. Abajo está cómo pagar.', 'Engagement confirmed. You pay half to start and half when we finish. How to pay is below.');
+    else res.flash('ok', 'Contratación confirmada. Abajo están las instrucciones de pago.', 'Engagement confirmed. Payment instructions are below.');
   }
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 
 r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   const c = req.case;
-  if (!c.quote_accepted_at || c.payment_status === 'paid') {
+  const p = pay.plan(c);
+  if (!c.quote_accepted_at || (p.phase !== 'first' && p.phase !== 'balance')) {
     cases.discardFile(req);
     return res.redirect(`/portal/casos/${c.id}`);
   }
   if (handleUpload(req, res, 'payment', '#honorarios') !== null) return;
-  run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id);
-  cases.addEvent(c.id, 'payment_reported');
+  if (p.phase === 'balance') { run(`UPDATE cases SET balance_status = 'reported', unread_admin = unread_admin + 1 WHERE id = ?`, c.id); cases.addEvent(c.id, 'balance_reported'); }
+  else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
   notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
   res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su portal.', 'We received your receipt. We will verify it and confirm the payment here in your portal.');
   res.redirect(`/portal/casos/${c.id}#honorarios`);

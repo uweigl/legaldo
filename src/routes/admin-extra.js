@@ -41,12 +41,14 @@ const NEWS = {
 };
 
 function stepOf(c) {
+  if (c.balance_status === 'reported') return 'pay';
+  if (c.status === 'completed' && c.pay_split && c.payment_status === 'paid' && c.balance_status !== 'paid') return 'payment';
   if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (c.payment_status === 'reported') return 'pay';
   if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin') return 'reply';
   if (!c.quote_amount) return 'price';
   if (!c.quote_accepted_at) return 'hire';
-  if (c.payment_status === 'none') return 'payment';
+  if (c.payment_status === 'none' && !c.docs_missing) return 'payment';
   if (c.unsigned) return 'sign';
   if (c.status === 'waiting_client') return 'answer';
   if (c.docs_missing) return 'docs';
@@ -254,13 +256,21 @@ r.get('/', (req, res) => {
   res.render('admin/dashboard', {
     title: res.locals.tr('Oficina Digital', 'Digital Office'),
     today: todayDR(), counts, consultations, ...viewHelpers(res),
+    funnel: {
+      started: rows.length,
+      accepted: rows.filter((c) => c.quote_accepted_at).length,
+      first_paid: rows.filter((c) => c.payment_status === 'paid').length,
+      finished: rows.filter((c) => c.status === 'completed').length,
+      settled: rows.filter((c) => c.status === 'completed' && c.payment_status === 'paid' && (!c.pay_split || c.balance_status === 'paid')).length,
+    },
+    owed: rows.filter((c) => c.status === 'completed' && c.pay_split && c.payment_status === 'paid' && c.balance_status !== 'paid').length,
     groups, news,
     work: of('work'),
     mine: rows.filter(VIEWS.mio.test).length, theirs: theirs.length,
     quiet: theirs.filter((c) => c.quiet).sort(byOldest),
     waitingBy: ['hire', 'payment', 'sign', 'answer', 'docs'].map((step) => ({ step, n: theirs.filter((c) => c.step === step).length })).filter((x) => x.n),
     // Kept for anything that still reads the old shape.
-    attention: rows.filter((c) => c.unread_admin > 0 || c.status === 'received' || c.payment_status === 'reported').sort(byRecent).slice(0, 25),
+    attention: rows.filter((c) => c.unread_admin > 0 || c.status === 'received' || c.payment_status === 'reported' || c.balance_status === 'reported').sort(byRecent).slice(0, 25),
     clients: get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n,
     misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
     others: rows.filter((c) => c.service_id === 'otro').length,

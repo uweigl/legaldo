@@ -67,21 +67,22 @@ function prepare(c, service, checklist) {
   const items = checklist.map((x) => Object.assign({}, x, { skipped: !x.files.length && answers['doc:' + x.i] ? answers['doc:' + x.i] : null }));
   const docs = { items, done: items.filter((x) => x.files.length).length, settled: items.filter((x) => x.files.length || x.skipped).length, total: items.length, skipped: items.filter((x) => x.skipped) };
   const payState = c.payment_status === 'paid' ? 'paid' : c.payment_status === 'reported' ? 'reported' : c.quote_accepted_at ? 'due' : c.quote_amount ? 'hire' : 'price';
-  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported' };
+  const plan = require('./pay').plan(c);
+  const pay = { state: payState, done: payState === 'paid', inHand: payState === 'paid' || payState === 'reported', split: plan.split, first: plan.first, balance: plan.balance };
   // What Leo still has to bring, in the order he asks for it
   const missing = [];
   facts.filter((f) => !f.done).forEach((f) => missing.push({ kind: 'info', label: f.label }));
   if (!contact.done) missing.push({ kind: 'info', label: contact.label });
   items.filter((x) => !x.files.length && !x.skipped).forEach((x) => missing.push({ kind: 'doc', label: x.label, i: x.i }));
   if (payState === 'hire') missing.push({ kind: 'pay', label: b('Que el cliente contrate', 'Client to hire') });
-  if (payState === 'due') missing.push({ kind: 'pay', label: b('Pago', 'Payment') });
+  if (payState === 'due') missing.push({ kind: 'pay', label: plan.split ? b('Pago inicial (50%)', 'Starting payment (50%)') : b('Pago', 'Payment') });
   if (payState === 'reported') missing.push({ kind: 'check', label: b('Verificar el comprobante de pago (le toca a usted)', 'Verify the payment receipt (yours to do)') });
   if (payState === 'price') missing.push({ kind: 'check', label: b('Fijar el precio del caso (le toca a usted)', 'Set the price for the case (yours to do)') });
   const total = info.total + docs.total + 1, got = info.done + docs.settled + (pay.done ? 1 : pay.inHand ? 0.5 : 0);
-  // The one thing to do now. Hiring and paying come first once there is a price (nothing starts without them),
-  // then Leo's questions, then the documents.
+  // The one thing to do now. Hiring comes first once there is a price; then Leo's questions and the documents;
+  // the starting payment is asked for last, when everything else is in and the case is ready to be worked on.
   const ask = facts.find((x) => !x.done), nextDoc = items.find((x) => !x.files.length && !x.skipped);
-  const step = payState === 'hire' ? { kind: 'hire' } : payState === 'due' ? { kind: 'pay' } : ask ? { kind: 'ask', fact: ask } : nextDoc ? { kind: 'doc', item: nextDoc } : !contact.done ? { kind: 'phone' } : { kind: 'wait', why: payState };
+  const step = payState === 'hire' ? { kind: 'hire' } : ask ? { kind: 'ask', fact: ask } : nextDoc ? { kind: 'doc', item: nextDoc } : !contact.done ? { kind: 'phone' } : payState === 'due' ? { kind: 'pay' } : { kind: 'wait', why: payState };
   const clientLeft = missing.filter((m) => m.kind !== 'check').length;
   return {
     info, docs, pay, missing, clientLeft, step, reminded: answers._reminded || null,

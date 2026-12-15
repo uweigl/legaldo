@@ -13,10 +13,10 @@
       <dt><%= tr('Servicio', 'Service') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
       <dt><%= tr('Cliente', 'Client') %></dt><dd><%= c.client_name %><br><%= c.client_email %></dd>
       <dt><%= tr('Firma', 'Firm') %></dt><dd><%= firm.name %><br><%= firm.lawyer.name %><% if (has.bar) { %><br><%= firm.lawyer.bar %><% } %></dd>
-      <dt><%= tr('Honorarios', 'Fees') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong></dd>
+      <dt><%= tr('Honorarios', 'Fees') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong><% if (c.pay_split) { const pp = payPlan(c); %><br><%= tr('En dos mitades', 'In two halves') %>: <%= money(pp.first, c.quote_currency) %> <%= tr('para empezar', 'to start') %> · <%= money(pp.balance, c.quote_currency) %> <%= tr('al terminar', 'when finished') %><% } %></dd>
       <dt><%= tr('Aceptada el', 'Accepted on') %></dt><dd><%= fmtDateTime(c.quote_accepted_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
       <% if (c.quote_accepted_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= c.quote_accepted_ip %></dd><% } %>
-      <dt><%= tr('Pago', 'Payment') %></dt><dd><%= c.payment_status === 'paid' ? tr('Confirmado', 'Confirmed') : tr('Pendiente', 'Pending') %></dd>
+      <dt><%= tr('Pago', 'Payment') %></dt><dd><% const ph = payPlan(c).phase; %><%= ph === 'done' ? tr('Confirmado', 'Confirmed') : ph === 'first' ? tr('Pendiente', 'Pending') : tr('Primera mitad confirmada; saldo al terminar', 'First half confirmed; balance when finished') %></dd>
     </dl>
 
     <% if (c.quote_note) { %>

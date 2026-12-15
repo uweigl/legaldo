@@ -8,6 +8,7 @@
   <p class="lead"><%= L(s.summary) %></p>
   <div class="s2-facts">
     <p class="price"><% if (s.price || s.pct) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+    <% if (paySplit(s)) { %><p class="s2-halves"><%= tr('Se paga en dos mitades: ' + money(payHalf(s.price.dop), 'DOP') + ' cuando su caso está listo para empezar y el resto al terminar.', 'Paid in two halves: ' + money(payHalf(s.price.dop), 'DOP') + ' once your case is ready to start and the rest when it is finished.') %></p><% } %>
     <p class="s2-time"><small><%= timed ? tr('Tiempo estimado', 'Estimated time') : tr('Tiempo', 'Timing') %></small><%= L(s.time) %></p>
   </div>
     <% if (s.price) { %>

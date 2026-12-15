@@ -3937,3 +3937,18 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .searching .cat-list, .searching.cat-list { display: flex; flex-direction: column; }
 .searching .cat-row { border-top: 1px solid var(--line); }
 @media (max-width: 640px) { section:has(> .case-jump) > .stepper { display: none; } }
+
+/* Two halves: starting payment and balance */
+.pay-halves { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.pay-halves li { border: 1px solid #d9dee8; border-radius: 12px; padding: 0.7rem 0.8rem; background: #fff; display: flex; flex-direction: column; gap: 0.15rem; }
+.pay-halves li small { color: #5b6577; font-size: 0.82rem; }
+.pay-halves li strong { font-size: 1.15rem; color: #002d62; }
+.pay-halves li.is-paid { background: #f1f8f3; border-color: #b9dcc4; }
+.pay-halves li.is-paid strong { color: #1d6b3a; }
+.pay-halves li.is-now { border-color: #002d62; box-shadow: 0 0 0 1px #002d62; }
+.pay-which { font-weight: 600; color: #002d62; margin: 0.8rem 0 0.3rem; }
+.s2-halves { font-size: 0.92rem; color: #4a5568; margin: 0.2rem 0 0; flex-basis: 100%; }
+.funnel { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
+.funnel li { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid #e6e9ef; }
+.funnel li span { flex: 1; }
+.funnel li small { color: #5b6577; min-width: 3ch; text-align: right; }

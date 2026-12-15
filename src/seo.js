@@ -184,8 +184,10 @@ function applyLang(req, res, lang) {
   res.locals.statusLabel = (s) => L(res.locals.STATUSES[s]) || s;
   res.locals.caseLabel = (c) =>
     c.status === 'quoted' && c.quote_accepted_at
-      ? c.payment_status === 'reported' ? tr('Pago en verificación', 'Payment being verified') : tr('Contratado · falta el pago', 'Hired · payment pending')
-      : res.locals.statusLabel(c.status);
+      ? c.payment_status === 'reported' ? tr('Pago en verificación', 'Payment being verified') : tr('Contratado', 'Hired')
+      : c.status === 'completed' && c.pay_split && c.payment_status === 'paid' && c.balance_status !== 'paid'
+        ? c.balance_status === 'reported' ? tr('Completado · saldo en verificación', 'Completed · balance being verified') : tr('Completado · falta el saldo', 'Completed · balance pending')
+        : res.locals.statusLabel(c.status);
   const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document' } };
   res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? L(MINE[e.kind]) : h.eventLabel(e));
   if (res.locals.currency === 'usd') {

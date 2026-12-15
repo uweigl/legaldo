@@ -61,18 +61,19 @@ test('the file is ready only when everything is in and the payment is verified',
   assert.equal(f.ready, true); assert.equal(f.pct, 100);
 });
 
-test('leo asks for one thing at a time: hiring and payment first, then his questions, then documents', () => {
+test('leo asks for one thing at a time: hiring first, then his questions and documents, and payment only when the rest is in', () => {
   const c = mkCase('Me despidieron de la empresa', { client_phone: '8095550100', client_email: 'c@test.local', ref: 'T-1' });
   assert.equal(file.prepare(c, svc, list()).step.kind, 'ask');            // no price yet: he uses the time to ask
   c.quote_amount = 1000;
   assert.equal(file.prepare(c, svc, list()).step.kind, 'hire');
   c.quote_accepted_at = 'x';
-  assert.equal(file.prepare(c, svc, list()).step.kind, 'pay');
-  c.payment_status = 'reported';
   assert.equal(file.prepare(c, svc, list()).step.kind, 'ask');
   ['tiempo', 'salario', 'fecha', 'motivo'].forEach((k) => file.saveAnswer(c, k, 'no sé'));
   const f = file.prepare(c, svc, list());
   assert.equal(f.step.kind, 'doc'); assert.equal(f.step.item.i, 0);
+  assert.equal(file.prepare(c, svc, list(svc.docs.map((x, i) => i))).step.kind, 'pay');   // everything in: now the payment
+  c.payment_status = 'reported';
+  assert.equal(file.prepare(c, svc, list(svc.docs.map((x, i) => i))).step.kind, 'wait');
 });
 
 test('"no lo tengo" settles a document for leo and flags it for the lawyer', () => {

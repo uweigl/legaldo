@@ -67,17 +67,22 @@
         <h2>💰 <%= tr('Honorarios', 'Fees') %></h2>
         <% if (c.quote_amount) { const proof = c.documents.find((d) => d.label === 'payment'); %>
           <p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p>
-          <% if (c.payment_status === 'paid') { %><p class="big-ok">✅ <%= tr('Pagado', 'Paid') %></p>
+          <% const pp = payPlan(c); %>
+          <% if (pp.split) { %><p class="hint"><%= tr('En dos mitades', 'In two halves') %>: <%= money(pp.first, c.quote_currency) %> <%= tr('para empezar', 'to start') %> · <%= money(pp.balance, c.quote_currency) %> <%= tr('al terminar', 'when finished') %></p><% } %>
+          <% if (pp.phase === 'done') { %><p class="big-ok">✅ <%= pp.split ? tr('Pagado por completo', 'Paid in full') : tr('Pagado', 'Paid') %></p>
+          <% } else if (pp.phase === 'between') { %><p class="big-ok">✅ <%= tr('Primera mitad pagada. El saldo se cobra al terminar el caso.', 'First half paid. The balance is collected when the case is finished.') %></p>
+          <% } else if (pp.phase === 'balance') { %><p class="<%= pp.state === 'reported' ? 'big-warn' : 'big-wait' %>"><%= pp.state === 'reported' ? '📨 ' + tr('El cliente reportó el pago del saldo.', 'The client reported the balance payment.') : '⏳ ' + tr('Caso terminado. Pendiente el saldo.', 'Case finished. Balance pending.') %> <% if (pp.state === 'reported' && proof) { %><a href="/portal/archivos/<%= proof.id %>"><%= tr('Abrir comprobante', 'Open receipt') %></a><% } %></p>
           <% } else if (c.payment_status === 'reported') { %><p class="big-warn">📨 <%= tr('El cliente reportó el pago.', 'The client reported the payment.') %> <% if (proof) { %><a href="/portal/archivos/<%= proof.id %>"><%= tr('Abrir comprobante', 'Open receipt') %></a><% } %></p>
           <% } else if (c.quote_accepted_at) { %><p class="big-wait">⏳ <%= tr('Contratado el', 'Hired on') %> <%= fmtDate(c.quote_accepted_at) %>. <%= tr('Pendiente de pago.', 'Awaiting payment.') %></p>
           <% } else { %><p class="big-wait">⏳ <%= tr('El cliente aún no contrata.', 'The client has not hired yet.') %></p><% } %>
           <% if (c.quote_accepted_at) { %><p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p><% } %>
-          <% if (c.payment_status !== 'paid' && c.quote_accepted_at) { %>
-            <form method="post" action="<%= base %>/pago" data-confirm="<%= tr('¿Confirmar que recibió ' + money(c.quote_amount, c.quote_currency) + ' de ' + c.client_name + '? El caso pasa a «En proceso» y se le avisa por correo.', 'Confirm you received ' + money(c.quote_amount, c.quote_currency) + ' from ' + c.client_name + '? The case moves to “In progress” and they are notified by email.') %>">
+          <% if (pp.phase !== 'done' && c.quote_accepted_at) { const amt = pp.phase === 'first' ? pp.first : pp.balance; %>
+            <form method="post" action="<%= base %>/pago" data-confirm="<%= tr('¿Confirmar que recibió ' + money(amt, c.quote_currency) + ' de ' + c.client_name + '? Se le avisa por correo.', 'Confirm you received ' + money(amt, c.quote_currency) + ' from ' + c.client_name + '? They are notified by email.') %>">
               <%- csrfField %>
-              <button class="btn btn-xl" type="submit">✅ <%= tr('Confirmar pago recibido', 'Confirm payment received') %></button>
+              <button class="btn <%= pp.phase === 'between' ? 'btn-ghost' : 'btn-xl' %>" type="submit">✅ <%= pp.phase === 'first' ? (pp.split ? tr('Confirmar pago inicial recibido', 'Confirm starting payment received') : tr('Confirmar pago recibido', 'Confirm payment received')) : tr('Confirmar saldo recibido', 'Confirm balance received') %> · <%= money(amt, c.quote_currency) %></button>
             </form>
-          <% } else if (c.payment_status === 'paid') { %>
+          <% } %>
+          <% if (c.payment_status === 'paid') { %>
             <form method="post" action="<%= base %>/pago/deshacer" data-confirm="<%= tr('¿Retirar la confirmación de pago? El cliente lo verá en su historial.', 'Withdraw the payment confirmation? The client will see it in their history.') %>">
               <%- csrfField %>
               <button class="link" type="submit"><%= tr('Lo confirmé por error: deshacer', 'Confirmed by mistake: undo') %></button>

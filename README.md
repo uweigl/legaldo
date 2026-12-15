@@ -304,3 +304,11 @@ Every fold is progressive: without JavaScript the full page shows.
 - A finished case shows its card and one modest burst of confetti; the owl no longer also flies across the page, and the bare progress line is gone on a phone.
 - Search results list name matches first.
 - Leo takes back "¡Buena elección!" when the visitor taps "Cambiar servicio".
+
+## Paying in two halves
+
+Fixed fees of RD$10,000 / US$170 or more (`config/firm.js` → `split`) are paid in two halves; smaller fees, monthly plans and percentage fees are paid as before. Rules live in `src/pay.js` (`plan(c)` gives the phase: `first`, `between`, `balance`, `done`).
+
+- Hiring costs nothing. Leo asks his questions and collects the documents first; the starting half is asked for when the file is complete (the client may pay earlier).
+- The lawyer confirms the starting half as before; when the case is marked completed the client is asked for the balance, reports it with a receipt and the lawyer confirms it (`balance_status`: none → reported → paid). Final documents are not withheld.
+- The service page, FAQ, engagement record, client and lawyer fee panels show both halves. The lawyer's dashboard has "Del inicio al cobro": started, price accepted, starting payment confirmed, finished, paid in full, and balances owed.

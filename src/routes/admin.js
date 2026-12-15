@@ -1,4 +1,5 @@
 const express = require('express');
+const pay = require('../pay');
 const services = require('../../config/services');
 const sec = require('../security');
 const { get, all, run, now } = require('../db');
@@ -23,7 +24,7 @@ r.get('/', (req, res) => {
   const counts = Object.fromEntries(all('SELECT status, COUNT(*) AS n FROM cases GROUP BY status').map((x) => [x.status, x.n]));
   const attention = all(
     `SELECT c.*, u.name AS client_name FROM cases c JOIN users u ON u.id = c.user_id
-      WHERE c.unread_admin > 0 OR c.status = 'received' OR c.payment_status = 'reported'
+      WHERE c.unread_admin > 0 OR c.status = 'received' OR c.payment_status = 'reported' OR c.balance_status = 'reported'
       ORDER BY c.updated_at DESC LIMIT 25`
   );
   const consultations = all(
@@ -34,7 +35,7 @@ r.get('/', (req, res) => {
   );
   const clients = get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n;
   const today = todayDR();
-  res.render('admin/dashboard', { today, title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services,
+  res.render('admin/dashboard', { today, funnel: {}, owed: 0, title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services,
     misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
     others: get(`SELECT COUNT(*) AS n FROM cases WHERE service_id = 'otro'`).n });
 });
@@ -61,6 +62,9 @@ function nextAction(c, checklist) {
   const b = (es, en) => ({ es, en });
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
+  const pp = pay.plan(c);
+  if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante de la segunda mitad. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
+  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
   if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin') return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
@@ -174,7 +178,7 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   }
   // A new quote always needs fresh acceptance from the client.
   run(
-    `UPDATE cases SET quote_amount = ?, quote_currency = ?, quote_note = ?, quote_accepted_at = NULL, quote_accepted_ip = NULL, payment_status = 'none',
+    `UPDATE cases SET quote_amount = ?, quote_currency = ?, quote_note = ?, quote_accepted_at = NULL, quote_accepted_ip = NULL, payment_status = 'none', pay_split = 0, balance_status = 'none',
             status = CASE WHEN status IN ('received','reviewing') THEN 'quoted' ELSE status END,
             unread_client = unread_client + 1 WHERE id = ?`,
     amount,
@@ -195,7 +199,14 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     res.flash('error', 'El cliente aún no ha contratado; no hay pago que confirmar.', 'The client has not hired yet; there is no payment to confirm.');
     return res.redirect(back(req, '#honorarios'));
   }
-  if (c.quote_amount && c.payment_status !== 'paid') {
+  const pp = pay.plan(c);
+  if (pp.phase === 'between' || pp.phase === 'balance') {
+    // The second half: confirmed when it arrives, whether or not the case is already marked finished
+    run(`UPDATE cases SET balance_status = 'paid', unread_client = unread_client + 1 WHERE id = ?`, c.id);
+    cases.addEvent(c.id, 'balance_paid');
+    notify(c.client_email, 'payment_confirmed', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Saldo confirmado: los honorarios están pagados por completo. Se avisó al cliente por correo.', 'Balance confirmed: the fee is paid in full. The client was notified by email.');
+  } else if (c.quote_amount && c.payment_status !== 'paid') {
     run(
       `UPDATE cases SET payment_status = 'paid', status = CASE WHEN status = 'quoted' THEN 'in_progress' ELSE status END,
               unread_client = unread_client + 1 WHERE id = ?`,
@@ -212,7 +223,11 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
 // Undo a payment confirmed by mistake. The case status is left as it is; the lawyer can change it if needed.
 r.post('/casos/:id/pago/deshacer', anyCase, (req, res) => {
   const c = req.case;
-  if (c.payment_status === 'paid') {
+  if (c.pay_split && c.balance_status === 'paid') {
+    run(`UPDATE cases SET balance_status = 'reported', unread_client = unread_client + 1 WHERE id = ?`, c.id);
+    cases.addEvent(c.id, 'balance_unpaid');
+    res.flash('ok', 'Confirmación del saldo retirada. El cliente lo verá en su historial.', 'Balance confirmation withdrawn. The client will see it in their history.');
+  } else if (c.payment_status === 'paid') {
     const proof = c.documents.some((d) => d.label === 'payment');
     run('UPDATE cases SET payment_status = ?, unread_client = unread_client + 1 WHERE id = ?', proof ? 'reported' : 'none', c.id);
     cases.addEvent(c.id, 'unpaid');
