@@ -15,9 +15,9 @@ const catalog = [
   { id: 'formalidades-societarias', group: 'operar', name: b('Chequeo de formalidades societarias', 'Corporate formalities check'), text: b('Lo que mantiene separada su empresa de su patrimonio personal.', 'What keeps your company separate from your personal assets.') },
   { id: 'registro-empleador', group: 'empleo', name: b('Lista para contratar empleados', 'Employer registration checklist'), text: b('Registros y obligaciones antes y después de su primera contratación.', 'Registrations and duties before and after your first hire.') },
   { id: 'salud-contable', group: 'operar', name: b('Chequeo de orden contable y fiscal', 'Bookkeeping health check'), text: b('Ocho preguntas sobre sus registros, comprobantes y declaraciones.', 'Eight questions on your records, receipts and returns.') },
-  { id: 'salario-de-navidad', group: 'empleo', name: b('Calculadora de salario de Navidad (doble sueldo)', 'Christmas salary calculator (double pay)'), text: b('Cuánto le toca de regalía este año y hasta cuándo deben pagársela.', 'How much Christmas pay you are owed this year and the deadline to pay it.') },
-  { id: 'costos-compra-inmueble', group: 'vivienda', name: b('Costos de comprar una casa o apartamento', 'Costs of buying a house or apartment'), text: b('Impuesto de transferencia y demás gastos antes de firmar.', 'Transfer tax and other costs before you sign.') },
-  { id: 'desde-el-exterior', group: 'vivienda', name: b('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?'), text: b('Qué trámites hacemos por usted con un poder y cómo validar ese poder donde vive.', 'Which procedures we handle for you with a power of attorney, and how to validate it where you live.') },
+  { id: 'salario-de-navidad', checked: '2026-12-15', group: 'empleo', name: b('Calculadora de salario de Navidad (doble sueldo)', 'Christmas salary calculator (double pay)'), text: b('Cuánto le toca de regalía este año y hasta cuándo deben pagársela.', 'How much Christmas pay you are owed this year and the deadline to pay it.') },
+  { id: 'costos-compra-inmueble', checked: '2026-12-15', group: 'vivienda', name: b('Costos de comprar una casa o apartamento', 'Costs of buying a house or apartment'), text: b('Impuesto de transferencia y demás gastos antes de firmar.', 'Transfer tax and other costs before you sign.') },
+  { id: 'desde-el-exterior', checked: '2026-12-15', group: 'vivienda', name: b('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?'), text: b('Qué trámites hacemos por usted con un poder y cómo validar ese poder donde vive.', 'Which procedures we handle for you with a power of attorney, and how to validate it where you live.') },
   { id: 'calendario-cumplimiento', group: 'operar', name: b('Calendario de obligaciones', 'Compliance calendar'), text: b('Fechas recurrentes ante DGII, TSS, Ministerio de Trabajo y Cámara de Comercio.', 'Recurring dates with DGII, TSS, the Ministry of Labour and the Chamber of Commerce.') },
 ];
 
@@ -390,4 +390,16 @@ const ABROAD_COUNTRIES = [
   { id: 'otro', name: b('Otro país', 'Another country'), way: 'check' },
 ];
 
-module.exports = { christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+// ---------- one page per common question (long-tail search) ----------
+const QUESTION_SALARIES = [15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000, 60000, 75000, 100000];
+const QUESTION_PRICES = [2000000, 3000000, 4000000, 5000000, 6000000, 8000000, 10000000, 15000000, 20000000];
+const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+function questionPages() {
+  return [
+    ...QUESTION_SALARIES.map((n) => ({ path: `/herramientas/salario-de-navidad/${n}`, tool: 'salario-de-navidad', title: b(`¿Cuánto me toca de salario de Navidad si gano RD$${fmtN(n)}?`, `How much Christmas salary do I get if I earn RD$${fmtN(n)}?`) })),
+    ...QUESTION_PRICES.map((n) => ({ path: `/herramientas/costos-compra-inmueble/${n}`, tool: 'costos-compra-inmueble', title: b(`¿Cuánto se paga de impuesto al comprar una casa de RD$${fmtN(n)}?`, `How much tax do you pay to buy a RD$${fmtN(n)} home?`) })),
+    ...ABROAD_TASKS.filter((t) => t.id !== 'otro').flatMap((t) => ABROAD_COUNTRIES.filter((c) => c.id !== 'otro').map((c) => ({ path: `/herramientas/desde-el-exterior/${t.id}/${c.id}`, tool: 'desde-el-exterior', title: b(`${t.name.es} desde ${c.name.es} sin viajar`, `${t.name.en} from ${c.name.en} without travelling`) }))),
+  ];
+}
+
+module.exports = { QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

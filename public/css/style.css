@@ -4051,3 +4051,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .t8-steps { margin: .6rem 0 1rem; padding-left: 1.4rem; display: grid; gap: .7rem; }
 .t8-steps li > strong { display: block; color: var(--teal); }
 .t8-steps li > span { color: #4b5563; line-height: 1.55; }
+
+.t8-table { width: 100%; border-collapse: collapse; margin: .4rem 0 1rem; font-variant-numeric: tabular-nums; }
+.t8-table th, .t8-table td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); }
+.t8-table td:last-child, .t8-table th:last-child { text-align: right; }
+.t8-qlist { columns: 2 18rem; padding-left: 1.1rem; margin: .6rem 0; }
+.t8-qlist li { break-inside: avoid; margin-bottom: .4rem; }
+.t8-checked { margin-top: .4rem; }

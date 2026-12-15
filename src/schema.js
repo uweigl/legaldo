@@ -181,6 +181,9 @@ function graph(locals = {}) {
   const nodes = [legalService(lang, has, place), webSite(), breadcrumbs(path, lang, locals.title)];
   if (/^\/servicios\/[^/]+\/?$/.test(path)) nodes.push(service(locals.service, lang, url));
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
+  const toolId = (/^\/herramientas\/([a-z0-9-]+)/.exec(path) || [])[1];
+  const tool = toolId && require('./tools').catalog.find((t) => t.id === toolId);
+  if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
   if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path)) nodes.push(faqPage(locals.faqs, lang, url));

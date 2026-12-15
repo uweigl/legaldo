@@ -66,6 +66,7 @@ function entries() {
     '/herramientas',
     // The document review tool answers 404 unless it is switched on.
     ...T.catalog.filter((t) => t.id !== 'revisar-documento' || ai.enabled()).map((t) => `/herramientas/${t.id}`),
+    ...T.questionPages().map((x) => x.path),
     // The template library is only listed once something is published in it.
     ...(published.length ? ['/plantillas'] : []),
     ...published.map((t) => ({ path: `/plantillas/${t.id}`, lastmod: t.updated_at })),

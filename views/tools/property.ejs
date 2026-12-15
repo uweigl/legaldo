@@ -1,8 +1,8 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Sepa antes de firmar cuánto pagará de impuesto de transferencia y qué otros gastos tendrá al comprar en la República Dominicana.', 'Know before you sign how much transfer tax you will pay and what other costs come with buying in the Dominican Republic.') %></p>
   <% const bad = (f) => errors.some((e) => e.field === f); const fee = services.byId['compraventa']; const pct = Math.round(rate * 100); %>
 
@@ -44,5 +44,6 @@
   <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
   <p class="hint"><%= tr('Fuentes: Ley 173-07, artículo 7 (modifica el artículo 20 de la Ley 288-04); DGII, Normas Generales 08-14 y 03-24.', 'Sources: Law 173-07, article 7 (amending article 20 of Law 288-04); DGII General Rules 08-14 and 03-24.') %></p>
+  <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

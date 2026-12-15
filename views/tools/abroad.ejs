@@ -1,8 +1,8 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr('Dos preguntas y le decimos cómo hacer su trámite en la República Dominicana sin viajar.', 'Two questions and we tell you how to get your Dominican procedure done without travelling.') %></p>
 
   <% if (task && country) { const list = task.services.map((id) => services.byId[id]).filter(Boolean); %>
@@ -40,5 +40,6 @@
   </form>
   <% if (task && country) { %></details><% } %>
   <p class="hint"><%= tr('Orientación general, no asesoría legal. Fuente sobre la apostilla: Conferencia de La Haya (HCCH), tabla de estado del Convenio de 1961.', 'General guidance, not legal advice. Source on the apostille: Hague Conference (HCCH), status table of the 1961 Convention.') %></p>
+  <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

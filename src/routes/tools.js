@@ -12,7 +12,7 @@ const ai = require('../ai-review');
 const r = express.Router();
 const tr = (res) => res.locals.tr;
 const tool = (id) => T.catalog.find((t) => t.id === id);
-const render = (res, id, view, data = {}) => res.render(view, { title: res.locals.L(tool(id).name), tool: tool(id), services, ...data });
+const render = (res, id, view, data = {}) => res.render(view, { title: res.locals.L(tool(id).name), tool: tool(id), services, questions: T.questionPages().filter((x) => x.tool === id), ...data });
 
 // Everything a visitor can look for, in one small list the quick search reads once.
 r.get('/buscar.json', (req, res) => {
@@ -87,6 +87,29 @@ r.get('/herramientas/costos-compra-inmueble', (req, res) => {
   const errors = tried ? T.propertyErrors(q) : [];
   render(res, 'costos-compra-inmueble', 'tools/property', { q, errors, rate: T.TRANSFER_RATE, result: tried && !errors.length ? T.propertyCosts(q) : null });
 });
+// The same tools, answered for one common case each: an indexable page per question people actually type.
+const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const yearNow = () => Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
+const questionOf = (path) => T.questionPages().find((x) => x.path === path);
+r.get('/herramientas/salario-de-navidad/:monto', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const n = Number(req.params.monto), year = yearNow();
+  render(res, 'salario-de-navidad', 'tools/christmas', { title: qp.title, question: qp, description: { es: `Con un salario de RD$${fmtN(n)} al mes, el salario de Navidad de ${year} es RD$${fmtN(n)} si trabajó todo el año. Vea cuánto le toca si empezó a mitad de año.`, en: `With a monthly salary of RD$${fmtN(n)}, the ${year} Christmas salary is RD$${fmtN(n)} for a full year. See what you get if you started mid-year.` },
+    q: { salario: String(n) }, year, errors: [], result: T.christmas({ salario: String(n) }, year),
+    byMonth: Array.from({ length: 12 }, (_, m) => ({ m, r: T.christmas({ salario: String(n), inicio: `${year}-${String(m + 1).padStart(2, '0')}-01` }, year) })) });
+});
+r.get('/herramientas/costos-compra-inmueble/:precio', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const n = Number(req.params.precio), r0 = T.propertyCosts({ precio: String(n) });
+  render(res, 'costos-compra-inmueble', 'tools/property', { title: qp.title, question: qp, description: { es: `Para una casa o apartamento de RD$${fmtN(n)}, el impuesto de transferencia (3%) es RD$${fmtN(r0.tax)}, si la tasación de la DGII no es mayor. Vea el desglose completo.`, en: `For a RD$${fmtN(n)} home, the 3% transfer tax is RD$${fmtN(r0.tax)}, unless the DGII appraisal is higher. See the full breakdown.` },
+    q: { precio: String(n) }, errors: [], rate: T.TRANSFER_RATE, result: r0 });
+});
+r.get('/herramientas/desde-el-exterior/:tramite/:pais', (req, res, next) => {
+  const qp = questionOf(req.path); if (!qp) return next();
+  const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite), country = T.ABROAD_COUNTRIES.find((c) => c.id === req.params.pais);
+  render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country,
+    description: { es: `${task.name.es} viviendo en ${country.name.es}: cómo firmar el poder, ${country.way === 'legalize' ? 'legalizarlo en el consulado' : 'apostillarlo'} y qué hacemos por usted en la República Dominicana.`, en: `${task.name.en} while living in ${country.name.en}: how to sign the power of attorney, ${country.way === 'legalize' ? 'have it legalized at the consulate' : 'get it apostilled'}, and what we do for you in the DR.` } });
+});
 r.get('/herramientas/desde-el-exterior', (req, res) => {
   const task = T.ABROAD_TASKS.find((t) => t.id === req.query.tramite) || null;
   const country = T.ABROAD_COUNTRIES.find((c) => c.id === req.query.pais) || null;
@@ -143,5 +166,5 @@ r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la 
 r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality') }));
 r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
 
-const paths = ['/herramientas', ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
+const paths = ['/herramientas', ...T.questionPages().map((x) => x.path), ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
 module.exports = { router: r, paths };

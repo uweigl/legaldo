@@ -1,8 +1,8 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
   <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
-  <h1><%= L(tool.name) %></h1>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
   <p class="lead"><%= tr(`Calcule cuánto le toca de salario de Navidad en ${year}. Se paga a más tardar el 20 de diciembre.`, `Work out your ${year} Christmas salary. It must be paid by 20 December.`) %></p>
   <% const bad = (f) => errors.some((e) => e.field === f); const fmt = (iso) => iso.split('-').reverse().join('/'); %>
 
@@ -22,6 +22,11 @@
       <li>🛡️ <%= tr('No se puede embargar ni ceder (art. 222).', 'It cannot be seized or assigned (art. 222).') %></li>
       <li>🧾 <%= tr('La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario.', 'The DGII treats the part up to one twelfth of the ordinary salary as exempt from income tax.') %></li>
     </ul>
+    <% } %>
+    <% if (locals.byMonth) { const mn = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], me = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; %>
+    <h3 class="t8-h"><%= tr(`Si empezó a trabajar en ${year}`, `If you started work in ${year}`) %></h3>
+    <table class="t8-table"><thead><tr><th scope="col"><%= tr('Empezó el 1 de', 'Started on 1') %></th><th scope="col"><%= tr('Le toca', 'You get') %></th></tr></thead>
+      <tbody><% byMonth.forEach(({ m, r }) => { %><tr><td><%= tr(mn[m], me[m]) %></td><td><%= money(r.amount, 'DOP') %></td></tr><% }) %></tbody></table>
     <% } %>
     <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out') %></summary>
       <p class="hint"><%= tr('Según el artículo 219 del Código de Trabajo, el salario de Navidad es la duodécima parte del salario ordinario ganado en el año: sin horas extra. El cálculo usa el salario mensual que escribió para todo el período; si cambió durante el año, use el promedio. La ley le pone un tope de cinco salarios mínimos.', 'Under Labour Code article 219, the Christmas salary is one twelfth of the ordinary salary earned in the year, without overtime. The calculation uses the monthly salary you entered for the whole period; if it changed during the year, use the average. The law caps it at five minimum salaries.') %></p>
@@ -49,5 +54,6 @@
   <% if (result) { %></details><% } %>
   <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
   <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 219 a 222; DGII, consulta técnica de 2023 sobre retención en el salario navideño.', 'Sources: Labour Code, articles 219 to 222; DGII technical ruling of 2023 on withholding on the Christmas salary.') %></p>
+  <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

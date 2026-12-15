@@ -1,0 +1,8 @@
+<%# Common questions this tool answers, each on its own page; and when the figures were last checked. %>
+<% const qs = (locals.questions || []).filter((x) => !locals.question || x.path !== question.path); %>
+<% if (qs.length) { %>
+<details class="fold t8-questions no-print" <%= locals.question ? '' : '' %>><summary><%= tr('Preguntas que la gente hace', 'Questions people ask') %></summary>
+  <ul class="t8-qlist"><% qs.slice(0, locals.qLimit || 40).forEach((x) => { %><li><a href="<%= x.path %>"><%= L(x.title) %></a></li><% }) %></ul>
+</details>
+<% } %>
+<% if (tool.checked) { const [y, m] = tool.checked.split('-'); %><p class="hint t8-checked"><%= tr('Fuentes consultadas en', 'Sources checked in') %> <time datetime="<%= tool.checked %>"><%= ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'].map((es, i) => tr(es, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][i]))[Number(m) - 1] %> <%= tr('de', '') %> <%= y %></time>.</p><% } %>
