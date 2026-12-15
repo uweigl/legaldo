@@ -231,6 +231,8 @@
   }
 
   // The story read against one kind of matter, chosen by the service: which of its facts the words already give.
+  // Do the words name this kind of matter anywhere (not only first)?
+  function mentions(text, topic) { var tp = KINDS[topic]; return !!(tp && tp.re && tp.re.test(norm(text))); }
   function understandAs(text, topic, given, now) {
     var t = norm(text), tp = KINDS[topic], known = [], missing = [];
     if (tp) tp.facts.forEach(function (f) { f[1].lastIndex = 0; (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
@@ -273,6 +275,144 @@
       if (kk === 'money' && v.money && KIND[fact] !== 'money') out.extra[k] = fmtMoney(v.money);
       else if (kk === 'span' && v.span && KIND[fact] !== 'span') out.extra[k] = fmtSpan(v.span);
       else if ((kk === 'date' || kk === 'when') && v.date && KIND[fact] !== 'date' && KIND[fact] !== 'span') out.extra[k] = fmtDate(v.date);
+    });
+    return out;
+  }
+
+  // ---- 1f. The world of a case -------------------------------------------------------------------------
+  // From the client's own words: who is involved, where, what happened when (and what is coming), and every sum
+  // with what it is for. Only what the words say: nothing is guessed, and each item keeps the words it came from
+  // so the lawyer can check it.
+  var PROVINCES = ['santo domingo este', 'santo domingo norte', 'santo domingo oeste', 'distrito nacional', 'santo domingo', 'santiago', 'la vega', 'puerto plata', 'punta cana', 'bavaro', 'la romana', 'san pedro de macoris', 'san cristobal', 'higuey', 'samana', 'las terrenas', 'sosua', 'cabarete', 'jarabacoa', 'constanza', 'bonao', 'moca', 'bani', 'azua', 'barahona', 'san francisco de macoris', 'san juan', 'mao', 'monte cristi', 'dajabon', 'nagua', 'cotui', 'hato mayor', 'el seibo', 'monte plata', 'pedernales', 'neiba', 'ocoa', 'salcedo', 'boca chica', 'juan dolio', 'villa altagracia', 'haina', 'los alcarrizos', 'pedro brand', 'la altagracia', 'duarte', 'espaillat', 'peravia', 'valverde', 'sanchez ramirez', 'monsenor nouel'];
+  var BANKS = ['banco popular', 'popular', 'banreservas', 'banco de reservas', 'bhd', 'scotiabank', 'banco santa cruz', 'banco promerica', 'banesco', 'banco lopez de haro', 'banco caribe', 'banco bdi', 'banco vimenca', 'asociacion popular', 'asociacion cibao', 'alaver', 'apap'];
+  var ROLES = [
+    ['employer', /\b(mi (jefe|jefa|patron\w*|empleador\w*|supervisor\w*)|la empresa (donde|en que|para la que) trabaj\w*|trabaj\w*\s[^.]{0,30}\b(en|para) (la|el|una|un) (empresa|compania|hotel|tienda|fabrica|banco|colmado|restaurante|zona franca|oficina)|my (boss|employer|manager)|worked (at|for) (a|the) (company|hotel|store|factory|bank))\b/],
+    ['landlord', /\b(el (casero|dueno del apartamento|propietario)|la (casera|duena del apartamento|propietaria)|mi (casero|casera)|my landlord)\b/],
+    ['tenant', /\b(mi inquilin[oa]|el inquilin[oa]|la inquilina|my tenant|the tenant)\b/],
+    ['ex', /\b(mi ex\w*|el padre de mis hij\w*|la madre de mis hij\w*|el padre de mi hij[oa]|la madre de mi hij[oa]|my ex|my former (husband|wife|partner))\b/],
+    ['spouse', /\b(mi (espos[oa]|marido|mujer|pareja|concubin[oa])|my (husband|wife|partner|spouse))\b/],
+    ['deceased', /\b(mi (padre|madre|papa|mama|abuel[oa]|espos[oa]|herman[oa]|ti[oa]|hij[oa]) (fallecio|murio|fallecid[oa])|(fallecio|murio) mi (padre|madre|papa|mama|abuel[oa]|espos[oa]|herman[oa]|ti[oa]|hij[oa])|my (father|mother|dad|mom|grandmother|grandfather|husband|wife|brother|sister) (died|passed away))\b/],
+    ['debtor', /\b(me debe\w*|no me (ha )?pag\w*|owes me)\b/],
+    ['insurer', /\b(la (aseguradora|ars)|el seguro|my insur\w*|the insur\w*)\b/],
+    ['bank', null],
+    ['state', /\b(dgii|tss|jce|migracion|ayuntamiento|alcaldia|ministerio( de \w+)?|procuraduria|fiscalia|policia|amet|digesett|tribunal|juzgado|the (police|court|government))\b/]
+  ];
+  var ROLE_NAME = { employer: ['el empleador', 'the employer'], landlord: ['el propietario', 'the landlord'], tenant: ['el inquilino', 'the tenant'], ex: ['la expareja', 'the former partner'], spouse: ['el cónyuge o pareja', 'the spouse or partner'], deceased: ['la persona fallecida', 'the deceased'], debtor: ['quien debe', 'the debtor'], insurer: ['la aseguradora', 'the insurer'], bank: ['el banco', 'the bank'], state: ['una entidad pública', 'a public body'] };
+  var WORDN = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  // What a sum is for, from the words just before or after it.
+  var PURPOSE = [
+    ['salario', /(salario|sueldo|ganaba|gano|me pagaban|cobraba|salary|earn\w*|al mes|mensual\w*|quincena\w*|monthly|a month)/],
+    ['alquiler', /(alquiler|renta|mensualidad|rent)/],
+    ['deposito', /(deposito|deposit)/],
+    ['deuda', /(debe|deuda|prest\w*|pagare|owes?|loan|debt)/],
+    ['precio', /(precio|vend\w*|compr\w*|cost\w*|valor|price|sell\w*|bought|buy)/],
+    ['pension', /(pension|manutencion|support)/],
+    ['dano', /(dano|perdida|gastos medicos|reparacion|damage|repair|medical)/]
+  ];
+  var PURPOSE_NAME = { salario: ['salario', 'salary'], alquiler: ['alquiler', 'rent'], deposito: ['depósito', 'deposit'], deuda: ['deuda o préstamo', 'debt or loan'], precio: ['precio', 'price'], pension: ['pensión', 'support'], dano: ['daños o gastos', 'damage or costs'] };
+  // A date ahead of today only counts with words that look forward: a hearing, a deadline, "tengo hasta".
+  var AHEAD = /(audiencia|vence|vencimiento|plazo|tengo hasta|hasta el|cita|citacion|me citan|juicio|desalojo|lanzamiento|subasta|proxim\w*|el que viene|hearing|deadline|due|court|until|next|appointment|eviction|auction)/;
+  var EVENT = [
+    ['despido', /(despid\w*|me botaron|me cancelaron|desahuc\w*|fired|laid off|let go)/], ['renuncia', /(renunci\w*|resign\w*|quit)/],
+    ['inicio', /(empece|entre a trabajar|comence|started|began|desde)/], ['fallecimiento', /(fallec\w*|murio|died|passed away)/],
+    ['accidente', /(accidente|choque|choc\w*|atropell\w*|crash)/], ['audiencia', /(audiencia|juicio|hearing|trial|court)/],
+    ['vencimiento', /(vence|vencimiento|plazo|tengo hasta|deadline|expir\w*|due)/], ['notificacion', /(notific\w*|alguacil|acto|intimacion|citacion|me citan|summons|served)/],
+    ['firma', /(firm\w*|sign\w*)/], ['pago', /(pag\w*|transfer\w*|paid)/], ['desalojo', /(desaloj\w*|lanzamiento|evict\w*)/], ['compra', /(compr\w*|bought)/], ['venta', /(vend\w*|sold)/]
+  ];
+  var EVENT_NAME = { despido: ['despido', 'dismissal'], renuncia: ['renuncia', 'resignation'], inicio: ['inicio', 'start'], fallecimiento: ['fallecimiento', 'death'], accidente: ['accidente', 'accident'], audiencia: ['audiencia', 'hearing'], vencimiento: ['vencimiento o plazo', 'deadline'], notificacion: ['notificación', 'notice served'], firma: ['firma', 'signing'], pago: ['pago', 'payment'], desalojo: ['desalojo', 'eviction'], compra: ['compra', 'purchase'], venta: ['venta', 'sale'] };
+  var MONTH_RE = '(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)';
+  var EN_MONTH_RE = '(january|february|march|april|may|june|july|august|september|october|november|december)';
+  function sentences(t) { return t.split(/[.;!?\n]+|,\s+(?=(y |pero |luego |despues |and |but |then ))/).filter(function (x) { return x && x.trim().length > 2; }); }
+  // Every date in one sentence, ahead or behind, with the event the sentence names.
+  function datesIn(sent, now) {
+    var out = [], d = new Date(now), m, re, ahead = false;
+    // the words just before a date say whether it is behind or ahead ("me despidieron el 1 de...", "audiencia el 20 de...")
+    var prev = 0, look = function (at) { ahead = AHEAD.test(sent.slice(Math.max(prev, at - 70), at)); return at; };
+    var pick = function (mm, dd, yy) {
+      if (yy) { var x = new Date(yy, mm - 1, dd); return x.getMonth() === mm - 1 ? x : null; }
+      var past = new Date(d.getFullYear(), mm - 1, dd), next = past;
+      if (past > d) past = new Date(d.getFullYear() - 1, mm - 1, dd); else next = new Date(d.getFullYear() + 1, mm - 1, dd);
+      var same = new Date(d.getFullYear(), mm - 1, dd);
+      return ahead ? (same >= new Date(d.getFullYear(), d.getMonth(), d.getDate()) ? same : next) : past;
+    };
+    re = new RegExp('\\b(\\d{1,2})\\s*de\\s*' + MONTH_RE + '(\\s*(de|del)?\\s*((19|20)\\d{2}))?', 'g');
+    while ((m = re.exec(sent))) { look(m.index); var a = pick(MONTHS[m[2]], +m[1], m[5] ? +m[5] : 0); if (a) out.push({ dt: a, at: m.index }); prev = m.index + m[0].length; }
+    re = new RegExp('\\b' + EN_MONTH_RE + '\\s+(\\d{1,2})(,?\\s*((19|20)\\d{2}))?', 'g');
+    while ((m = re.exec(sent))) { look(m.index); var e = pick(MONTHS[m[1]], +m[2], m[4] ? +m[4] : 0); if (e) out.push({ dt: e, at: m.index }); prev = m.index + m[0].length; }
+    re = /\b(\d{1,2})[\/-](\d{1,2})[\/-]((19|20)?\d{2})\b/g;
+    while ((m = re.exec(sent))) { var yy = +m[3] < 100 ? 2000 + +m[3] : +m[3], c = new Date(yy, +m[2] - 1, +m[1]); if (+m[2] <= 12 && c.getMonth() === +m[2] - 1) out.push({ dt: c, at: m.index }); }
+    if (!out.length) { var w = when(sent, now); if (w) out.push({ dt: new Date(w + 'T12:00:00'), at: sent.length }); }
+    if (!out.length && (m = /\b(pasado manana)\b/.exec(sent))) out.push({ dt: new Date(d.getFullYear(), d.getMonth(), d.getDate() + 2), at: m.index });
+    if (!out.length && (m = /\b(manana|tomorrow)\b/.exec(sent))) out.push({ dt: new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), at: m.index });
+    if (!out.length && (m = new RegExp('\\b(en|dentro de|in)\\s+(\\d+|' + NW + ')\\s+(dias?|semanas?|days?|weeks?)').exec(sent))) out.push({ dt: new Date(d.getFullYear(), d.getMonth(), d.getDate() + num(m[2]) * UNIT(m[3])), at: m.index });
+    return out;
+  }
+  // Of a list of [name, pattern], the one whose words sit closest to position `at` in the sentence (before it, or
+  // just after `end`), within `span` letters.
+  function nearest(list, sent, at, span, end) {
+    var best = null, dist = Infinity;
+    list.forEach(function (row) {
+      var re = new RegExp(row[1].source, 'g'), m;
+      while ((m = re.exec(sent))) {
+        var e = m.index + m[0].length, dd = e <= at ? at - e : end !== undefined && m.index >= end ? (m.index - end) + 5 : Infinity;
+        if (dd <= span && dd < dist) { dist = dd; best = row[0]; }
+        if (m.index === re.lastIndex) re.lastIndex++;
+      }
+    });
+    return best;
+  }
+  function worldOf(text, now) {
+    now = now === undefined ? Date.now() : now;
+    var t = norm(text), today = new Date(now), world = { people: [], places: [], orgs: [], children: null, amounts: [], events: [], ahead: [] };
+    ROLES.forEach(function (r) { if (r[1] && r[1].test(t)) world.people.push(r[0]); });
+    BANKS.forEach(function (bk) { if (new RegExp('\\b' + bk + '\\b').test(t) && world.orgs.indexOf(bk) < 0 && !world.orgs.some(function (o) { return o.indexOf(bk) >= 0; })) world.orgs.push(bk); });
+    if (world.orgs.length && world.people.indexOf('bank') < 0) world.people.push('bank');
+    var raw = String(text || '');
+    // Company names keep the client's own spelling: capitalised words after "empresa", or a name ending in SRL...
+    var rm, rre = /\b([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&]*(?:\s+[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&]*)*\s+(?:S\.?R\.?L\.?|SRL|S\.?A\.?S\.?|SAS|EIRL|S\.?A\.|Inc\.?|LLC))(?![\w])/g;
+    while ((rm = rre.exec(raw))) if (world.orgs.indexOf(rm[1]) < 0) world.orgs.push(rm[1]);
+    rre = /\b(?:empresa|compañía|compania|tienda|hotel|restaurante|colmado|company)\s+([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&]+(?:\s+[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ&]+){0,3})/g;
+    while ((rm = rre.exec(raw))) if (!world.orgs.some(function (o) { return o.indexOf(rm[1]) >= 0; })) world.orgs.push(rm[1]);
+    PROVINCES.forEach(function (pl) { if (new RegExp('\\b' + pl + '\\b').test(t) && !world.places.some(function (x) { return x.indexOf(pl) >= 0; })) world.places.push(pl); });
+    var ch = new RegExp('\\b(\\d+|' + Object.keys(WORDN).join('|') + ')\\s+(hij[oa]s?|nin[oa]s?|menores|children|kids|sons?|daughters?)\\b').exec(t);
+    if (ch) world.children = WORDN[ch[1]] || +ch[1];
+    else if (/\b(sin hijos|no tenemos hijos|no tengo hijos|no kids|no children)\b/.test(t)) world.children = 0;
+    else if (/\b(mi hij[oa]|my (son|daughter|child))\b/.test(t)) world.children = 1;
+    var seenAmt = {};
+    sentences(t).forEach(function (sent) {
+      // every sum, with what it is for
+      var re = /(rd|us)?\$\s*\d[\d.,]*\s*(mil\b|millon\w*|thousand|million)?|\d[\d.,]*\s*(mil\b|millon\w*|thousand|million)\s*(de\s+)?(pesos|dolares|dollars)?|\d[\d.,]*\s*(pesos|dolares|dollars)|\b\d{1,3}(?:[.,]\d{3})+\b/g, a;
+      while ((a = re.exec(sent))) {
+        var amt = amount(a[0]);
+        if (!amt) continue;
+        var what = nearest(PURPOSE, sent, a.index, 40, a.index + a[0].length);
+        var k = amt.n + amt.cur + what;
+        if (!seenAmt[k]) { seenAmt[k] = 1; world.amounts.push({ n: amt.n, cur: amt.cur, what: what }); }
+      }
+      // what happened, or is coming, and when
+      var ds = datesIn(sent, now);
+      if (!ds.length) return;
+      ds.forEach(function (one) {
+        var dt = one.dt, date = iso(dt), future = dt > today, ev = nearest(EVENT, sent, one.at, 60);
+        if (world.events.some(function (x) { return x.date === date && x.what === ev; })) return;
+        var item = { date: date, what: ev, future: future, days: Math.round((new Date(date + 'T12:00:00') - new Date(iso(today) + 'T12:00:00')) / 864e5) };
+        world.events.push(item);
+        if (future) world.ahead.push(item);
+      });
+    });
+    world.events.sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    world.ahead.sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    return world;
+  }
+  // Where the client's story and their answers disagree, for the lawyer to check. Sums more than 20% apart,
+  // lengths of time more than a fifth apart, dates more than a week apart.
+  function conflicts(storyText, answers, now) {
+    var sv = values(storyText, now), out = [];
+    Object.keys(answers || {}).forEach(function (k) {
+      var av = values(answers[k], now);
+      if ((k === 'salario' || k === 'monto') && sv.money && av.money && sv.money.cur === av.money.cur && Math.abs(sv.money.n - av.money.n) > 0.2 * Math.max(sv.money.n, av.money.n)) out.push({ key: k, story: fmtMoney(sv.money), answer: fmtMoney(av.money) });
+      if (k === 'tiempo' && sv.span && av.span && Math.abs(sv.span.days - av.span.days) > 0.2 * Math.max(sv.span.days, av.span.days)) out.push({ key: k, story: fmtSpan(sv.span), answer: fmtSpan(av.span) });
+      if (k === 'fecha' && sv.date && av.date && Math.abs(Date.parse(sv.date) - Date.parse(av.date)) > 7 * 864e5) out.push({ key: k, story: fmtDate(sv.date), answer: fmtDate(av.date) });
     });
     return out;
   }
@@ -497,5 +637,5 @@
     };
   }
 
-  return { analyze: analyze, understand: understand, understandAs: understandAs, readAnswer: readAnswer, factsOf: factsOf, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
+  return { mentions: mentions, worldOf: worldOf, conflicts: conflicts, ROLE_NAME: ROLE_NAME, PURPOSE_NAME: PURPOSE_NAME, EVENT_NAME: EVENT_NAME, analyze: analyze, understand: understand, understandAs: understandAs, readAnswer: readAnswer, factsOf: factsOf, values: values, describe: describe, calculator: calculator, rank: rank, norm: norm, createMind: createMind, REACTIONS: REACTIONS, plain: plain };
 });

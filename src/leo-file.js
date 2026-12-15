@@ -136,7 +136,31 @@ function prepare(c, service, checklist) {
     calculator: Mind.calculator(u),
     deadline: u.deadline || as.deadline,
     claim: claimDeadline(topic, service, answers, as, at),
+    world: worldFor(c, u, topic, answers, at, service),
   };
+}
+
+// Leo's picture of the case, for the lawyer: who, where, what happened when and what is coming, the sums and
+// what they are for; where the story and the answers disagree; and whether the story fits the service chosen.
+// Dates are read as of the day the client wrote; "days" is counted from today.
+const todayISO = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+const daysTo = (iso) => Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(todayISO() + 'T12:00:00Z')) / 864e5);
+function worldFor(c, u, topic, answers, at, service) {
+  const w = Mind.worldOf(c.description || '', at);
+  w.events.forEach((e) => { e.days = daysTo(e.date); e.future = e.days > 0; e.name = e.what ? b(Mind.EVENT_NAME[e.what][0], Mind.EVENT_NAME[e.what][1]) : null; });
+  const ahead = w.events.filter((e) => e.days >= 0 && (e.what === 'audiencia' || e.what === 'vencimiento' || e.what === 'desalojo' || e.what === 'notificacion' || e.future));
+  const urgent = ahead.find((e) => e.days <= 14) || null;
+  const real = {};
+  Object.keys(answers).forEach((k) => { if (LABEL[k]) real[k] = answers[k]; });
+  const conflicts = Mind.conflicts(c.description || '', real, at).map((x) => Object.assign(x, { label: LABEL[x.key] }));
+  // The words name a different kind of matter than the service: the lawyer may want to suggest another service.
+  const fixed = AREA_TOPIC[service && service.area];
+  const mismatch = fixed && u.topic && u.topic !== 'violencia' && u.topic !== fixed && !Mind.mentions(c.description || '', fixed) && !(fixed === 'empresa' && u.topic === 'inmueble') ? { story: TOPIC[u.topic], service: TOPIC[fixed] } : null;
+  return { people: w.people.map((r) => b(Mind.ROLE_NAME[r][0], Mind.ROLE_NAME[r][1])), orgs: w.orgs, places: w.places, children: w.children,
+    amounts: w.amounts.map((a) => ({ text: (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), what: a.what ? b(Mind.PURPOSE_NAME[a.what][0], Mind.PURPOSE_NAME[a.what][1]) : null })),
+    events: w.events,
+    ahead, urgent, conflicts, mismatch, safety: u.topic === 'violencia',
+    empty: !w.people.length && !w.orgs.length && !w.places.length && w.children === null && !w.amounts.length && !w.events.length };
 }
 
 // For a dismissal, the time to claim is counted from the end of the job (Labour Code art. 702, two months).
@@ -181,4 +205,4 @@ function remind(c, f) {
   return 'sent';
 }
 
-module.exports = { prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+module.exports = { worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

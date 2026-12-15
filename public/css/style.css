@@ -4065,3 +4065,11 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .t8-letter { background: #fff; }
 .t8-letter-text { white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; line-height: 1.65; margin: 0; color: #111; }
 @media print { .t8-letter { border: 0; box-shadow: none; padding: 0; } }
+
+/* ---- Leo's picture of the case ---- */
+.leo-world-alert { border-left: 4px solid #ce1126; padding-left: .7rem; }
+.leo-world-note { border-left: 4px solid #e9b13c; padding-left: .7rem; }
+.leo-cap { text-transform: capitalize; }
+.leo-timeline { list-style: none; margin: 0; padding: 0; }
+.leo-timeline li { padding: .15rem 0 .15rem 1rem; border-left: 2px solid #c9bea7; }
+.leo-timeline li.is-ahead { border-left-color: #ce1126; font-weight: 600; }

@@ -11,6 +11,24 @@
   </div>
   <% if (L(f.summary)) { %><p class="leo-file-sum"><strong><%= tr('En una línea:', 'In one line:') %></strong> <%= L(f.summary) %><% if (f.deadline) { %> <span class="badge badge-waiting_client">⏰ <%= tr('menciona un plazo o audiencia', 'mentions a deadline or hearing') %></span><% } %></p><% } %>
   <% if (f.claim) { %><p class="leo-file-sum"><strong>⏰ <%= tr('Plazo para reclamar', 'Time limit to claim') %>:</strong> <%= f.claim.left < 0 ? tr('venció el ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' según la fecha que dio el cliente (' + f.claim.from.split('-').reverse().join('/') + '). Revíselo.', 'ended on ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' based on the date the client gave (' + f.claim.from.split('-').reverse().join('/') + '). Check it.') : tr('hasta el ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' (' + f.claim.left + ' días), contado desde el fin del trabajo que dio el cliente (' + f.claim.from.split('-').reverse().join('/') + ').', 'until ' + fmtDate(f.claim.end + 'T12:00:00Z') + ' (' + f.claim.left + ' days), counted from the job end date the client gave (' + f.claim.from.split('-').reverse().join('/') + ').') %> <small><%= L(f.claim.art) %>. <%= tr('Cálculo de Leo: confírmelo.', 'Leo’s calculation: confirm it.') %></small></p><% } %>
+  <% const w = f.world; const dmy = (iso) => iso.split('-').reverse().join('/'); %>
+  <% if (w.safety) { %><p class="leo-file-sum leo-world-alert">🛟 <strong><%= tr('El relato habla de violencia o amenazas.', 'The story mentions violence or threats.') %></strong> <%= tr('Leo le indicó al cliente llamar al 911 si está en peligro.', 'Leo told the client to call 911 if in danger.') %></p><% } %>
+  <% if (w.urgent) { %><p class="leo-file-sum leo-world-alert">⏰ <strong><%= w.urgent.name ? L(w.urgent.name).charAt(0).toUpperCase() + L(w.urgent.name).slice(1) : tr('Fecha', 'Date') %> <%= tr('el', 'on') %> <%= dmy(w.urgent.date) %></strong> — <%= w.urgent.days === 0 ? tr('es hoy', 'it is today') : w.urgent.days === 1 ? tr('es mañana', 'it is tomorrow') : tr('en ' + w.urgent.days + ' días', 'in ' + w.urgent.days + ' days') %>. <small><%= tr('Según el relato del cliente: confírmelo.', 'From the client’s story: confirm it.') %></small></p><% } %>
+  <% w.conflicts.forEach((x) => { %><p class="leo-file-sum">⚠️ <strong><%= L(x.label) %>:</strong> <%= tr('el relato dice', 'the story says') %> <%= x.story %>, <%= tr('la respuesta a Leo dice', 'the answer to Leo says') %> <%= x.answer %>. <%= tr('Aclárelo con el cliente.', 'Check with the client.') %></p><% }) %>
+  <% if (w.mismatch) { %><p class="leo-file-sum">🔀 <%= tr('El relato parece de', 'The story looks like') %> <strong><%= L(w.mismatch.story).toLowerCase() %></strong>, <%= tr('pero el servicio elegido es de', 'but the service chosen is about') %> <%= L(w.mismatch.service).toLowerCase() %>. <%= tr('¿Conviene otro servicio?', 'Would another service fit better?') %></p><% } %>
+  <% if (!w.empty) { %>
+  <details class="c6-fold leo-world">
+    <summary>🧭 <%= tr('Lo que Leo entendió del relato', 'What Leo understood from the story') %></summary>
+    <dl class="leo-file-facts">
+      <% if (w.people.length || w.orgs.length) { %><dt><%= tr('Quiénes', 'Who') %></dt><dd><%= w.people.map(L).concat(w.orgs).join(' · ') %></dd><% } %>
+      <% if (w.children !== null) { %><dt><%= tr('Hijos', 'Children') %></dt><dd><%= w.children === 0 ? tr('dice que no tiene', 'says none') : w.children %></dd><% } %>
+      <% if (w.places.length) { %><dt><%= tr('Dónde', 'Where') %></dt><dd class="leo-cap"><%= w.places.join(' · ') %></dd><% } %>
+      <% if (w.amounts.length) { %><dt><%= tr('Montos', 'Sums') %></dt><dd><%= w.amounts.map((a) => a.text + (a.what ? ' (' + L(a.what) + ')' : '')).join(' · ') %></dd><% } %>
+      <% if (w.events.length) { %><dt><%= tr('Fechas', 'Dates') %></dt><dd><ul class="leo-timeline"><% w.events.forEach((e) => { %><li class="<%= e.days >= 0 && e.future ? 'is-ahead' : '' %>"><b><%= dmy(e.date) %></b> <%= e.name ? L(e.name) : tr('(sin evento claro)', '(no clear event)') %><% if (e.future) { %> · <%= tr('en ' + e.days + ' días', 'in ' + e.days + ' days') %><% } %></li><% }) %></ul></dd><% } %>
+    </dl>
+    <p class="hint"><%= tr('Leo lo lee de las palabras del cliente, sin suponer nada. Puede equivocarse: compárelo con el relato.', 'Leo reads it from the client’s words, assuming nothing. He can be wrong: compare it with the story.') %></p>
+  </details>
+  <% } %>
   <% if (f.missing.length) { %>
     <p class="leo-file-left"><strong><%= tr('Falta:', 'Missing:') %></strong> <%= f.missing.map((m) => L(m.label)).join(' · ') %></p>
     <% if (f.clientLeft) { %>

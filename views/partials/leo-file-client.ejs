@@ -14,6 +14,9 @@
     </div>
   </div>
 
+  <% if (f.world.urgent && st.kind !== 'hire') { const u = f.world.urgent; %>
+  <p class="leo-file-sum leo-world-note">⏰ <%= tr('Vi en su relato una fecha próxima:', 'I saw a coming date in your story:') %> <strong><%= u.date.split('-').reverse().join('/') %></strong><%= u.name ? ' (' + L(u.name).toLowerCase() + ')' : '' %>. <%= tr('Se la marqué a su abogada como prioridad.', 'I have marked it as a priority for your lawyer.') %></p>
+  <% } %>
   <div class="leo-now <%= st.kind === 'wait' ? 'leo-now-wait' : '' %>">
     <p class="leo-now-tag"><%= st.kind === 'wait' ? tr('Ahora nos toca a nosotros', 'Now it is our turn') : tr('Ahora, solo esto', 'Right now, just this') %></p>
     <% if (st.kind === 'ask') { %>

@@ -151,3 +151,29 @@ test('for a dismissal leo works out the time limit to claim from the end date', 
   assert.equal(f.claim.end, '2027-02-02');
   assert.match(f.claim.art.es, /702/);
 });
+
+test('leo builds a picture of the case from the words: who, where, sums with their purpose, and a timeline', () => {
+  const Mind = require('../public/js/leo-mind');
+  const now = Date.parse('2026-12-15T12:00:00');
+  const w = Mind.worldOf('Trabajé 8 años en la empresa Ferretería Ochoa SRL en Santiago, ganaba RD$35,000 al mes. Me despidieron el 1 de diciembre y tengo una audiencia el 20 de enero.', now);
+  assert.deepEqual(w.people, ['employer']);
+  assert.deepEqual(w.orgs, ['Ferretería Ochoa SRL']);
+  assert.deepEqual(w.places, ['santiago']);
+  assert.deepEqual(w.amounts, [{ n: 35000, cur: 'DOP', what: 'salario' }]);
+  assert.deepEqual(w.events.map((e) => [e.date, e.what, e.future]), [['2026-12-01', 'despido', false], ['2027-01-20', 'audiencia', true]]);
+  const r = Mind.worldOf('Mi casero me quiere desalojar, pago 15 mil de alquiler y le di un depósito de 30,000 pesos. El alguacil vino ayer. Tengo dos hijos.', now);
+  assert.deepEqual(r.amounts.map((a) => a.what), ['alquiler', 'deposito']);
+  assert.equal(r.children, 2);
+  assert.deepEqual(r.events.map((e) => [e.date, e.what]), [['2026-12-14', 'notificacion']]);
+  assert.equal(Mind.worldOf('Me demandaron y la audiencia es mañana', now).ahead[0].date, '2026-12-16');
+});
+
+test('leo flags for the lawyer what the story and the answers disagree on, a near hearing, and a service that does not fit', () => {
+  const c = mkCase('Trabajé 8 años y ganaba 35 mil. Tengo audiencia mañana.', { client_phone: '8095550100' });
+  file.saveAnswer(c, 'tiempo', '3 años', svc);
+  const f = file.prepare(c, svc, list());
+  assert.deepEqual(f.world.conflicts.map((x) => [x.key, x.story, x.answer]), [['tiempo', '8 años', '3 años']]);
+  assert.equal(f.world.urgent.what, 'audiencia');
+  const rent = mkCase('Mi casero no me devuelve el depósito del apartamento');
+  assert.equal(file.prepare(rent, svc, list()).world.mismatch.story.es, 'Alquiler');
+});

@@ -11,6 +11,7 @@
 //   Client quiet for 7 days ..... a gentle message from the lawyer (optional work)
 //   Consultations ............... confirm a requested one today; confirmed ones are on today's agenda
 const firm = require('../config/firm');
+const Mind = require('../public/js/leo-mind');
 
 const b = (es, en) => ({ es, en });
 const RULES = {
@@ -93,6 +94,16 @@ function caseTasks(c, today, blocked) {
   }
   if (c.turn === 'client' && c.quiet) {
     add({ key: `nudge:${c.id}`, kind: 'nudge', icon: '✉️', title: b(`Escríbale: ${c.days} días sin movimiento`, `Write to them: ${c.days} days without activity`), href: href('#mensajes'), due: addDays(lastClient, RULES.quietDays), mins: 5, pri: 7, optional: true });
+  }
+  // A hearing, a deadline or an eviction the client wrote about: Leo puts it in the plan a week before, so it
+  // is never found out late. Read from the client's words, as of the day they wrote them.
+  if (c.status !== 'closed' && c.status !== 'completed') {
+    const w = Mind.worldOf(c.description || '', Date.parse(c.created_at) || Date.now());
+    w.events.filter((e) => e.date >= today && ['audiencia', 'vencimiento', 'desalojo'].includes(e.what)).slice(0, 2).forEach((e) => {
+      const lead = addDays(e.date, -7), dmy = e.date.split('-').reverse().join('/'), name = { audiencia: ['una audiencia', 'hearing'], vencimiento: ['un plazo', 'deadline'], desalojo: ['un desalojo', 'eviction'] }[e.what];
+      add({ key: `date:${c.id}:${e.date}`, kind: 'date', icon: '⏰', title: b(`El cliente menciona ${name[0]} el ${dmy}: confírmela`, `The client mentions a ${name[1]} on ${dmy}: confirm it`),
+        href: href('#expediente'), due: lead > today ? lead : today, mins: 10, pri: 0, asap: lead <= today });
+    });
   }
   return out;
 }
