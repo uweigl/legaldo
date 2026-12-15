@@ -3076,3 +3076,27 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .field-row { row-gap: 0; }
   .field-row > .field:last-child { margin-bottom: 1rem; }
 }
+
+/* ---- Rendering fixes from the portal and office audit ---- */
+/* Groups that reset the fieldset's border forgot its white background: a stray white box behind headings and chips */
+.tpl-admin-group, .ux6-picks { background: transparent; }
+@media (max-width: 520px) {
+  /* Consultation card: "10:30 a. / m." and the date broke across lines */
+  .ux6-consults .consult-date > * { white-space: nowrap; }
+  .ux6-consults .consult-date { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.7rem; }
+  .ux6-consults .consult-date strong { font-size: 1.25rem; }
+  .ux6-consults .consult-date em { margin-top: 0; }
+}
+/* Stamp labels broke in the middle of words ("Contratad/o") */
+.stamps li { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 640px) { .stamps li { font-size: 0.62rem; } .stamps-box { padding-inline: 0.6rem; } }
+/* A floating badge sat on the last line of the example case card */
+@media (max-width: 900px) { .hero .stage .float.f3 { display: none; } }
+/* Leo's button covered the end of the content column on laptop screens: it shows his face, and the words on hover */
+@media (min-width: 641px) and (max-width: 1440px) {
+  .lia:not([open]) summary span { display: none; }
+  .lia:not([open]) summary { padding: 0.3rem; }
+  .lia:not([open]) summary:hover span, .lia:not([open]) summary:focus-visible span { display: inline; padding-right: 0.7rem; }
+}
+/* A section that hides its overflow must not be scrollable inside */
+.cta.cta-fun, .hero { overflow: clip; }
