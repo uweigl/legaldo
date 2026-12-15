@@ -3932,3 +3932,8 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .site-footer .foot-top p { margin-block: 0.3rem; }
   .site-footer .foot-nav { margin-top: 1rem; padding-top: 0.6rem; }
 }
+
+/* While searching, a list can reorder its rows (name matches first) */
+.searching .cat-list, .searching.cat-list { display: flex; flex-direction: column; }
+.searching .cat-row { border-top: 1px solid var(--line); }
+@media (max-width: 640px) { section:has(> .case-jump) > .stepper { display: none; } }

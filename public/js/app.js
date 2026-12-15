@@ -47,6 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = guide.querySelector('.guide-bird'), out = guide.querySelector('[data-lia-text]');
     let before = null;
     scope.addEventListener('click', (e) => { if (e.target.closest('.area-tile')) liaLine(guide, 'area'); });
+    // Changing the service takes back his "good choice": he goes back to helping them pick
+    scope.addEventListener('click', (e) => { if (e.target.closest('[data-pk-change]') && guide._key === 'service') liaLine(guide, 'area'); });
     scope.addEventListener('change', (e) => {
       const t = e.target;
       if (t.name === 'service') liaLine(guide, 'service');
@@ -89,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.appendChild(b); setTimeout(() => b.remove(), 1700);
     }
   };
-  setTimeout(() => { burst(document.querySelector('.celebrate img'), 70); }, 350);
+  setTimeout(() => { burst(document.querySelector('.celebrate img'), 36); }, 350);
 
   // A stamp earned since the last visit is revealed with its own moment. Only the count is remembered on this device.
   const stampBox = document.querySelector('[data-stamps]');
@@ -190,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const f = document.createElement('img'); f.src = '/img/mascota-vuela.svg'; f.alt = ''; f.className = 'fly-by'; f.setAttribute('aria-hidden', 'true');
     document.body.appendChild(f); setTimeout(() => f.remove(), 3200);
   };
-  if (document.querySelector('.celebrate')) setTimeout(flyBy, 500);
+  // A finished case has its card and its confetti; he no longer also flies across the page
 
   // While the next page loads, Leo flies along a bar at the top so a slow connection never looks frozen
   const startNav = () => {
@@ -415,6 +417,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const q = norm(box.value.trim());
       let shown = 0;
       scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent + ' ' + (el.dataset.keywords || '')).includes(q); el.hidden = !hit; if (hit) shown++; });
+      // Matches in the name come first; matches found only in the description or keywords follow
+      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const name = el.querySelector('strong, h3, dt'); el.style.setProperty('order', q && name && !norm(name.textContent).includes(q) ? '1' : '0'); });
       scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
       scope.classList.toggle('searching', !!q);
       // While searching, the browsing tiles step aside and a count sits right under the box

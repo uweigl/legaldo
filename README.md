@@ -298,3 +298,9 @@ Every fold is progressive: without JavaScript the full page shows.
 - After uploading a listed document with more still to deliver, the client returns to Leo's card (`#expediente`), where the next one waits.
 - Service search no longer matches on an area's general words, so "divorcio" finds the divorce services, not every family service.
 - The phone footer drops the quote and tightens its spacing.
+
+### Calm, fourth pass
+
+- A finished case shows its card and one modest burst of confetti; the owl no longer also flies across the page, and the bare progress line is gone on a phone.
+- Search results list name matches first.
+- Leo takes back "¡Buena elección!" when the visitor taps "Cambiar servicio".
