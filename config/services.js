@@ -2270,7 +2270,14 @@ const list = [
 // (a fixed amount, or a percentage in `pct` when the fee depends on a sum not known yet).
 const { feeFor } = require('./fees');
 for (const s of list) {
-  if (s.price || s.id === 'otro') continue;
+  // "Something else" is never by quote either: its fee is the firm's consultation fee, for assessing the matter.
+  if (s.id === 'otro') {
+    const c = require('./firm').consultation;
+    s.price = { dop: c.dop, usd: c.usd };
+    s.per = b('por la evaluación de su asunto', 'for assessing your matter');
+    continue;
+  }
+  if (s.price) continue;
   const f = feeFor(s);
   if (!f) continue;
   if (f.pct) s.pct = { n: f.pct, of: f.of };

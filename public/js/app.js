@@ -2466,3 +2466,194 @@ try {
   }
 })();
 } catch (e) { if (window.console) console.error("ux layer 10", e); }
+
+
+/* ===== Leo alive: the inline owl reacts to the visitor ===== */
+(function () {
+  'use strict';
+  var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
+  if (!stages.length) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var en = document.documentElement.lang === 'en';
+  var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
+  var SAY = {
+    pet: en ? ['Hoo-hoo… thank you!', 'That is the spot.', 'You are kind. Now, how can I help?'] : ['Uh-uh… ¡gracias!', 'Justo ahí.', 'Qué amable. Ahora dígame, ¿en qué le ayudo?'],
+    wake: en ? ['I was only resting my eyes!', 'Awake! Our office never closes.'] : ['¡Solo descansaba los ojos!', '¡Despierto! Nuestra oficina nunca cierra.'],
+    dizzy: en ? ['Whoa… everything is spinning.', 'One more and I take off!'] : ['Uy… todo me da vueltas.', '¡Una más y salgo volando!'],
+    pass: en ? ['I am not looking. Your password is yours alone.'] : ['No miro. Su contraseña es solo suya.'],
+    drag: en ? ['Hey, I can fly on my own!', 'Put me down gently, please.'] : ['¡Eh, que yo vuelo solo!', 'Bájeme con cuidado, por favor.'],
+    worry: en ? ['Something is missing. Look at the field marked in red.'] : ['Falta algo. Mire el campo marcado en rojo.']
+  };
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+
+  stages.forEach(function (stage) {
+    var leo = stage.querySelector('.leo-live'), img = stage.querySelector('.guide-bird');
+    if (!leo) return;
+    var guide = stage.closest('[data-lia-guide]'), text = guide && guide.querySelector('[data-lia-text]');
+    var set = function (k, v) { leo.style.setProperty(k, v); };
+    var timers = {};
+    var flash = function (cls, ms) {
+      leo.classList.remove(cls); void leo.getBoundingClientRect(); leo.classList.add(cls);
+      clearTimeout(timers[cls]); timers[cls] = setTimeout(function () { leo.classList.remove(cls); }, ms);
+    };
+    // A line in his speech bubble that gives way to the page's own text again
+    var saidAt = 0, original = null;
+    var say = function (kind) {
+      if (!text || Date.now() - saidAt < 3500) return;
+      saidAt = Date.now();
+      if (original === null) original = text.textContent;
+      var mine = pick(SAY[kind]); text.textContent = mine;
+      setTimeout(function () { if (text.textContent === mine) { text.textContent = original; } original = null; }, 3200);
+    };
+
+    // Other code swaps the picture for a special pose (celebrating, reading…): show that picture meanwhile.
+    if (img) {
+      new MutationObserver(function () {
+        var live = /mascota-(hola|guia)\.svg/.test(img.getAttribute('src') || '');
+        stage.classList.toggle('is-live', live);
+      }).observe(img, { attributes: true, attributeFilter: ['src'] });
+    }
+
+    // --- Eyes and head follow the pointer, or the field being typed in ---
+    var look = function (x, y) {
+      var r = leo.getBoundingClientRect(); if (!r.width) return;
+      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.38;
+      var dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, reach = Math.min(1, d / 160);
+      set('--px', (dx / d * 3.4 * reach).toFixed(2) + 'px'); set('--py', (dy / d * 2.6 * reach).toFixed(2) + 'px');
+      set('--hr', (Math.max(-1, Math.min(1, dx / 260)) * 6).toFixed(2) + 'deg');
+      set('--hy', (Math.max(-1, Math.min(1, dy / 300)) * 2).toFixed(2) + 'px');
+      leo.classList.toggle('is-curious', d < 150);
+    };
+    var lastMove = 0;
+    if (!calm) {
+      document.addEventListener('pointermove', function (e) {
+        if (e.timeStamp - lastMove < 40) return; lastMove = e.timeStamp;
+        if (!focusLook) look(e.clientX, e.clientY);
+        wake();
+      }, { passive: true });
+    }
+
+    // --- Blinking, at uneven intervals, sometimes twice ---
+    var blink = function () {
+      if (!leo.classList.contains('is-asleep')) {
+        flash('blink', 130);
+        if (Math.random() < 0.25) setTimeout(function () { flash('blink', 110); }, 260);
+      }
+      setTimeout(blink, 2200 + Math.random() * 3800);
+    };
+    if (!calm) setTimeout(blink, 1500);
+
+    // --- Falls asleep when nothing happens, wakes with a start ---
+    var idle, deep;
+    var wake = function () {
+      var was = leo.classList.contains('is-asleep');
+      leo.classList.remove('is-sleepy', 'is-asleep');
+      if (was) { flash('is-startle', 500); snd('hoot'); say('wake'); }
+      clearTimeout(idle); clearTimeout(deep);
+      if (calm) return;
+      idle = setTimeout(function () { leo.classList.add('is-sleepy'); }, 30000);
+      deep = setTimeout(function () { leo.classList.remove('is-sleepy'); leo.classList.add('is-asleep'); }, 42000);
+    };
+    wake();
+    ['keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
+
+    // --- A wave the first time he comes into view ---
+    if (!calm && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en2) { if (en2.isIntersecting) { setTimeout(function () { flash('is-wave', 1600); }, 500); io.disconnect(); } });
+      }, { threshold: 0.6 });
+      io.observe(leo);
+    }
+
+    // --- Petting (rubbing back and forth), tapping, and picking him up ---
+    var strokes = 0, lastX = null, dir = 0, strokeTimer, down = null, dragged = false, taps = 0, tapTimer;
+    var heart = function () {
+      var h = document.createElement('span'); h.className = 'leo-heart'; h.textContent = pick(['💛', '💙', '❤️']);
+      h.setAttribute('aria-hidden', 'true'); h.style.setProperty('--hx', (Math.random() * 60 - 30).toFixed(0) + 'px');
+      stage.appendChild(h); setTimeout(function () { h.remove(); }, 1150);
+    };
+    leo.addEventListener('pointermove', function (e) {
+      if (down) {
+        var mx = e.clientX - down.x, my = e.clientY - down.y;
+        if (!dragged && Math.hypot(mx, my) > 8) { dragged = true; leo.classList.add('is-drag'); say('drag'); }
+        if (dragged) {
+          var lim = 70, k = function (v) { return Math.max(-lim, Math.min(lim, v)); };
+          var s = 200 / leo.getBoundingClientRect().width;
+          set('--dx', (k(mx) * s).toFixed(1) + 'px'); set('--dy', (k(my) * s).toFixed(1) + 'px'); set('--dr', (k(mx) / 6).toFixed(1) + 'deg');
+        }
+        return;
+      }
+      if (lastX !== null) {
+        var d = Math.sign(e.clientX - lastX);
+        if (d && d !== dir && Math.abs(e.clientX - lastX) > 1) { dir = d; strokes++; }
+      }
+      lastX = e.clientX;
+      clearTimeout(strokeTimer); strokeTimer = setTimeout(function () { strokes = 0; leo.classList.remove('is-happy'); }, 900);
+      if (strokes >= 4 && !calm) {
+        if (!leo.classList.contains('is-happy')) { leo.classList.add('is-happy'); snd('hoot'); say('pet'); }
+        if (strokes % 2 === 0) heart();
+      }
+    });
+    leo.addEventListener('pointerleave', function () { lastX = null; });
+    leo.addEventListener('pointerdown', function (e) {
+      if (calm) return;
+      down = { x: e.clientX, y: e.clientY }; dragged = false;
+      try { leo.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+      leo.classList.remove('is-back');
+    });
+    var release = function () {
+      if (!down) return; down = null;
+      if (dragged) {
+        leo.classList.remove('is-drag'); leo.classList.add('is-back');
+        set('--dx', '0px'); set('--dy', '0px'); set('--dr', '0deg');
+        setTimeout(function () { leo.classList.remove('is-back'); }, 650);
+        return;
+      }
+      // A tap: hop. Three quick taps: a full spin, and he gets dizzy.
+      taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 700);
+      snd('hoot');
+      if (taps >= 3) { taps = 0; flash('is-spin', 950); setTimeout(function () { flash('is-dizzy', 1500); say('dizzy'); }, 950); } else { flash('is-hop', 600); }
+    };
+    leo.addEventListener('pointerup', release); leo.addEventListener('pointercancel', release);
+
+    // --- Forms: he watches what is typed, nods along, never looks at passwords, worries about mistakes ---
+    var focusLook = false, keys = 0;
+    document.addEventListener('focusin', function (e) {
+      var f = e.target;
+      if (!f.matches || !f.matches('input, textarea, select')) return;
+      if (f.type === 'password') { leo.classList.add('is-cover'); say('pass'); focusLook = true; return; }
+      if (calm) return;
+      focusLook = true; var r = f.getBoundingClientRect(); look(r.left + Math.min(r.width, 160), r.top + r.height / 2);
+    });
+    document.addEventListener('focusout', function (e) {
+      if (e.target.type === 'password') leo.classList.remove('is-cover', 'is-peek');
+      focusLook = false;
+    });
+    document.addEventListener('input', function (e) {
+      var f = e.target; if (!f.matches || !f.matches('input, textarea')) return;
+      if (f.type === 'password') {
+        // "Show password" buttons turn the field into text: then he may peek
+        return;
+      }
+      if (calm) return;
+      keys++; if (keys % 12 === 0) flash('is-nod', 500);
+      var r = f.getBoundingClientRect(), frac = Math.min(1, (f.value || '').length / 40);
+      look(r.left + r.width * (0.15 + 0.7 * frac), r.top + r.height / 2);
+    });
+    document.addEventListener('invalid', function () { if (!calm) flash('is-worried', 1400); say('worry'); }, true);
+    if (document.querySelector('.errors li, .field-error')) setTimeout(function () { if (!calm) flash('is-worried', 1400); }, 600);
+
+    // --- Fast scrolling ruffles his feathers and he follows the page with his eyes ---
+    var lastY = window.scrollY, lastT = 0;
+    if (!calm) {
+      window.addEventListener('scroll', function () {
+        var now = Date.now(), dy = window.scrollY - lastY;
+        if (now - lastT < 80) return;
+        var speed = Math.abs(dy) / (now - lastT || 1);
+        set('--py', (Math.sign(dy) * 2.4).toFixed(1) + 'px');
+        if (speed > 2.2) flash('is-wind', 700);
+        lastY = window.scrollY; lastT = now;
+      }, { passive: true });
+    }
+  });
+})();

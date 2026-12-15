@@ -104,5 +104,17 @@ for (const [k, v] of Object.entries(poses)) fs.writeFileSync(`${out}/mascota-${k
 // The same face as inline markup, so the page can make the eyes follow the pointer (styled in style.css).
 fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'lia-face.ejs'),
   `<svg class="lia-face" viewBox="44 16 112 112" width="44" height="44" aria-hidden="true" focusable="false">${defs}${head(eyesOpen(), true).replace('class="pu"', 'class="pu" data-lia-eyes')}</svg>\n`);
+// The whole owl as inline markup, so the page can bring him to life: eyes that follow, wings that move,
+// moods. No <style> and no style attributes here (the site's CSP forbids them); all motion is in style.css.
+{
+  const happy = `<g class="happy"><path d="M75 78q7-9 14 0M111 78q7-9 14 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  const zzz = `<g class="zzz" fill="${T}" font-family="Georgia,serif" font-weight="700"><text class="z1" x="146" y="52" font-size="16">z</text><text class="z2" x="160" y="38" font-size="20">z</text><text class="z3" x="176" y="22" font-size="24">Z</text></g>`;
+  const brows = `<g class="brows" fill="none" stroke="#4f3a1c" stroke-width="3.2" stroke-linecap="round"><path class="brl" d="M68 57q10-6 22-2"/><path class="brr" d="M132 57q-10-6-22-2"/></g>`;
+  let live = shadow + '<g class="bird">' + body + head(eyesOpen() + happy, false).replace('</g>' + glasses, '</g>' + glasses).replace(cheeks, cheeks.replace(/<circle /g, '<circle class="cheek" ') + brows)
+    + scarf + wing(58, 124, 150, 'wl') + wing(142, 124, 30, 'wr') + '</g>' + zzz;
+  live = (defs + live).replace(/ style="[^"]*"/g, '').replace(/id="([gf][A-Z])"/g, 'id="L$1"').replace(/url\(#([gf][A-Z])\)/g, 'url(#L$1)').replace(/\n/g, '');
+  fs.writeFileSync(require('path').join(__dirname, '..', 'views', 'partials', 'leo-live.ejs'),
+    `<svg class="leo-live" viewBox="0 0 200 200" width="120" height="120" aria-hidden="true" focusable="false">${live}</svg>\n`);
+}
 // Just the face, for small buttons: it blinks and looks around.
 fs.writeFileSync(`${out}/mascota-cara.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 16 112 112"><style>@media (prefers-reduced-motion:no-preference){.lid{animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}.pu{animation:look 6s ease-in-out infinite}@keyframes look{0%,40%,100%{transform:none}50%,60%{transform:translateX(-3px)}70%,85%{transform:translateX(3px)}}}</style>${defs}${head(eyesOpen(), true)}</svg>\n`);

@@ -838,7 +838,7 @@ Riesgos:
 - **Precios sin validar.** Un precio publicado es una oferta que el cliente puede aceptar en el portal sin cotización. Un precio equivocado, o uno que Google muestre en sus resultados a través de los datos estructurados, es un problema real.
 - **Páginas casi iguales.** La auditoría midió el texto de las 716 páginas: 678 comparten al menos el 60 % de sus frases con otra página de servicio, y 117 al menos el 80 %. Lo propio de cada ficha es un resumen, un precio y una lista de documentos; el resto es texto común. Para Google eso es contenido repetido a gran escala, y puede bajar la valoración del sitio entero.
 - **Dilución.** Con 716 páginas de servicio frente a 24 guías y 12 herramientas, casi todo lo que Google rastree será lo menos valioso del sitio.
-- **Peso.** La página `/servicios` pesa 1.2 MB de HTML y `/empezar` 0.8 MB, porque cargan el catálogo entero. En un celular con datos móviles, eso se nota.
+- **Peso.** La página `/servicios` pesa 1.2 MB de HTML y `/empezar` 0.8 MB (unos 140 KB y 120 KB ya comprimidas), porque cargan el catálogo entero. En un celular modesto, eso se nota.
 
 Recomendación:
 
