@@ -1,8 +1,8 @@
 # Deploys LegalDO to Fly.io (app legaldo-rd, region iad) on every push to main.
 # Needs one repository secret: FLY_API_TOKEN (an org token: `fly tokens create org personal`).
 # The first run creates the app and the volume. Optional secrets ADMIN_EMAIL and ADMIN_PASSWORD
-# create the lawyer's account on first start, and PREVIEW_PASSWORD keeps the whole site private;
-# all are passed to Fly as Fly secrets.
+# create the lawyer's account on first start (passed to Fly as Fly secrets). No preview password:
+# NOINDEX in fly.toml keeps search engines out.
 name: Deploy to Fly.io
 
 on:
@@ -21,7 +21,6 @@ jobs:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-      PREVIEW_PASSWORD: ${{ secrets.PREVIEW_PASSWORD }}
       APP: legaldo-rd
       REGION: iad
     steps:
@@ -33,7 +32,6 @@ jobs:
         run: |
           yn() { if [ -n "$1" ]; then echo yes; else echo no; fi; }
           echo "secret FLY_API_TOKEN:    $(yn "$FLY_API_TOKEN")"
-          echo "secret PREVIEW_PASSWORD: $(yn "$PREVIEW_PASSWORD")"
           echo "secret ADMIN_EMAIL:      $(yn "$ADMIN_EMAIL")"
           echo "secret ADMIN_PASSWORD:   $(yn "$ADMIN_PASSWORD")"
           echo "variable (not secret) FLY_API_TOKEN: $V_FLY · PREVIEW_PASSWORD: $V_PREVIEW · ADMIN_EMAIL: $V_ADMIN"
@@ -62,13 +60,32 @@ jobs:
         if: env.FLY_API_TOKEN != '' && env.ADMIN_EMAIL != '' && env.ADMIN_PASSWORD != ''
         run: flyctl secrets set ADMIN_EMAIL="$ADMIN_EMAIL" ADMIN_PASSWORD="$ADMIN_PASSWORD" --app "$APP" --stage
 
-      - name: Private preview password
-        if: env.FLY_API_TOKEN != '' && env.PREVIEW_PASSWORD != ''
-        run: flyctl secrets set PREVIEW_PASSWORD="$PREVIEW_PASSWORD" --app "$APP" --stage
+      - name: No password on the preview (search engines are kept out by NOINDEX in fly.toml)
+        if: env.FLY_API_TOKEN != ''
+        run: |
+          if flyctl secrets list --app "$APP" | grep -q PREVIEW_PASSWORD; then
+            flyctl secrets unset PREVIEW_PASSWORD --app "$APP" --stage
+          fi
+
+      - name: Public addresses (a shared IPv4 and an IPv6), so the fly.dev name resolves for everyone
+        if: env.FLY_API_TOKEN != ''
+        run: |
+          ips=$(flyctl ips list --app "$APP")
+          echo "$ips"
+          echo "$ips" | grep -qE '^v4[[:space:]]' || flyctl ips allocate-v4 --shared --app "$APP" --yes
+          echo "$ips" | grep -qE '^v6[[:space:]]' || flyctl ips allocate-v6 --app "$APP"
+          flyctl ips list --app "$APP"
 
       - name: Deploy
         if: env.FLY_API_TOKEN != ''
         run: flyctl deploy --remote-only --app "$APP" --ha=false
+
+      - name: State of the app
+        if: always() && env.FLY_API_TOKEN != ''
+        run: |
+          flyctl status --app "$APP" || true
+          flyctl ips list --app "$APP" || true
+          flyctl logs --app "$APP" --no-tail 2>/dev/null | tail -40 || true
 
       - name: Check it answers
         if: env.FLY_API_TOKEN != ''
