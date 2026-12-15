@@ -328,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar');
     x.addEventListener('click', () => t.remove()); t.appendChild(x);
     if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 6000);
+    t.addEventListener('animationend', (e) => { if (e.animationName === 'toast-out' && t.classList.contains('is-leaving')) t.remove(); });
   });
   // A call by WhatsApp or phone asks for the number; a video call does not
   document.querySelectorAll('[data-phone-for]').forEach((box) => {

@@ -1206,9 +1206,12 @@ main { animation: page-in 0.5s var(--settle) backwards; }
 
 /* ---- Fixes from the ease-of-use audit ---- */
 /* Result messages float under the header, so they are seen wherever the page lands */
-.flash-toast { position: fixed; top: 5.6rem; left: 50%; width: min(42rem, calc(100% - 1.5rem)); z-index: 70; margin: 0; animation: toast-in 0.45s var(--spring) both; box-shadow: var(--depth-2); padding-right: 3rem; background-color: #fff; }
+.flash-toast { position: fixed; top: 5.6rem; left: 50%; transform: translateX(-50%); width: min(42rem, calc(100% - 1.5rem)); z-index: 70; margin: 0; animation: toast-in 0.45s var(--spring) both; box-shadow: var(--depth-2); padding-right: 3rem; background-color: #fff; }
 .flash-toast .x { position: absolute; right: 0.4rem; top: 0.4rem; min-width: 44px; min-height: 44px; }
-.flash-toast.is-leaving { opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+/* Leaving is its own animation: the entrance one (fill: both) would otherwise hold opacity at 1, leaving a
+   message that looks open but ignores clicks. */
+.flash-toast.is-leaving { animation: toast-out 0.6s ease forwards; pointer-events: none; }
+@keyframes toast-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -8px); } }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media print { .flash-toast { position: static; transform: none; } }
 /* The help bubble is not an accordion */
