@@ -4163,10 +4163,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 
 /* Leo in the chat: a living owl at the top whose face follows the conversation, with a line naming his mood */
 .chat-face { position: sticky; top: -1rem; z-index: 2; display: flex; align-items: center; gap: 0.7rem; margin: -0.2rem -0.2rem 0.6rem; padding: 0.4rem 0.6rem; border-radius: 16px; background: linear-gradient(180deg, #f6f1e7, #fffdf8); border: 1px solid var(--line); }
-.chat-leo-stage { flex: none; width: 84px; height: 84px; display: grid; place-items: center; }
-.chat-leo-stage .guide-bird, .chat-leo-stage .leo-live { width: 84px; height: 84px; }
-.chat-mood { margin: 0; font-size: 0.95rem; line-height: 1.3; color: var(--muted); }
-.chat-mood strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.chat-leo-stage { flex: none; width: 132px; height: 132px; display: grid; place-items: center; }
+.chat-leo-stage .guide-bird, .chat-leo-stage .leo-live { width: 132px; height: 132px; }
+.chat-mood { margin: 0; font-size: 1rem; line-height: 1.3; color: var(--muted); }
+.chat-mood strong { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: 0.2rem; }
 .chat-mood span { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; background: #eef3fa; color: var(--teal); font-weight: 600; transition: background-color 0.3s ease, color 0.3s ease; animation: mood-in 0.35s var(--spring, ease); }
 @keyframes mood-in { from { opacity: 0; transform: translateY(4px) scale(0.96); } }
 [data-mood="sorry"] .chat-mood span, [data-mood="tender"] .chat-mood span, [data-mood="love"] .chat-mood span { background: #fde7ea; color: #9c0b1c; }
@@ -4179,4 +4179,8 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .chat-typing span:nth-child(2) { animation-delay: 0.15s; } .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes chat-dot { 50% { transform: translateY(-4px); opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .chat-mood span, .chat-typing span { animation: none; } }
-@media (max-height: 560px) { .chat-leo-stage, .chat-leo-stage .guide-bird, .chat-leo-stage .leo-live { width: 56px; height: 56px; } }
+@media (max-height: 720px) { .chat-leo-stage, .chat-leo-stage .guide-bird, .chat-leo-stage .leo-live { width: 104px; height: 104px; } }
+@media (max-height: 560px) { .chat-leo-stage, .chat-leo-stage .guide-bird, .chat-leo-stage .leo-live { width: 64px; height: 64px; } }
+/* In the chat header his breathing ring and glow stay inside the box */
+.chat-leo-stage.is-breathing::after { inset: 6%; }
+.chat-leo-stage.is-feeling::before { inset: 0; }

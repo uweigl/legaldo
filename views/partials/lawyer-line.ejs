@@ -1,2 +1,2 @@
-<%# Who handles the case: the promise, then her name and, once it is filled in, her CARD number. %>
-<p class="lawyer-line"><span class="lawyer-line-seal" aria-hidden="true">⚖️</span><span><strong><%= L(firm.lawyer.trust) %></strong> <% if (has.bar) { %><%= tr('Desde el primer día usted sabe su nombre y su número en el CARD: ', 'From day one you know her name and her bar number: ') %><%= firm.lawyer.name %> · <%= firm.lawyer.bar %>.<% } else { %><%= tr('Su abogada: ', 'Your lawyer: ') %><%= firm.lawyer.name %>.<% } %></span></p>
+<%# Who handles each case: the promise, without a name. The firm has several lawyers and notaries; the footer names the lead lawyer. %>
+<p class="lawyer-line"><span class="lawyer-line-seal" aria-hidden="true">⚖️</span><span><strong><%= L(firm.lawyer.trust) %></strong></span></p>

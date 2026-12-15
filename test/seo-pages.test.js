@@ -101,12 +101,13 @@ test('pointing at a service on /servicios, Leo tells its fee, time and the first
   assert.match(say('prestaciones-reclamo'), /30% .*RD\$35,000/);
 });
 
-test('the home and service pages say who handles each case, and a placeholder bar number is never shown', async () => {
+test('the home and service pages promise a licensed lawyer on each case, and a placeholder bar number is never shown', async () => {
   const firm = require('../config/firm');
   for (const p of ['/', '/servicios/srl']) {
     const html = await (await get(p)).text();
     assert.ok(html.includes(firm.lawyer.trust.es), p);
-    assert.ok(html.includes(firm.lawyer.name), p);
+    const line = html.match(/<p class="lawyer-line">[\s\S]*?<\/p>/)[0];
+    assert.ok(!line.includes(firm.lawyer.name), p); // several lawyers: the promise names no one
     assert.ok(!html.includes('[00000-000-00]'), p);
   }
   assert.ok((await (await get('/?hl=en')).text()).includes(firm.lawyer.trust.en));

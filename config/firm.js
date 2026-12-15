@@ -18,9 +18,10 @@ module.exports = {
   lawyer: {
     name: 'Lic. Alanna Estrella Sanchez',
     bar: 'Matrícula CARD No. [00000-000-00]',
-    // Who handles each case. A factual promise: keep it only while every case is reviewed and signed by her, in the country.
+    // Who handles each case. A factual promise: keep it only while every case is reviewed and signed by a licensed
+    // Dominican lawyer in the country. It names no one: the firm has several lawyers and notaries.
     trust: {
-      es: 'Cada caso lo revisa y lo firma personalmente una abogada dominicana colegiada, desde Santo Domingo.',
+      es: 'Cada caso lo revisa y lo firma personalmente un abogado dominicano colegiado, desde Santo Domingo.',
       en: 'Every case is reviewed and signed personally by a licensed Dominican lawyer in Santo Domingo.',
     },
   },
