@@ -180,7 +180,11 @@ function bootstrapAdmin() {
   const { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME } = process.env;
   if (!ADMIN_EMAIL || !ADMIN_PASSWORD) return;
   if (get(`SELECT 1 AS x FROM users WHERE role = 'admin'`)) return;
-  if (ADMIN_PASSWORD.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters');
+  if (ADMIN_PASSWORD.length < 12) {
+    // Never create a weak lawyer account, but keep the site up: say so in the logs.
+    console.error('ADMIN_PASSWORD must be at least 12 characters; the lawyer account was NOT created.');
+    return;
+  }
   run(
     `INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?,?,?,'admin',?)`,
     ADMIN_EMAIL,
