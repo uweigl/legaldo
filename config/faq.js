@@ -68,8 +68,8 @@ const groups = [
     title: b('Honorarios y pagos', 'Fees and payment'),
     items: [
       qa(['¿Cuánto cuesta un servicio?', 'How much does a service cost?'],
-        ['Los servicios con precio fijo muestran sus honorarios en el catálogo, en pesos dominicanos y en dólares. Los servicios marcados «Por cotización» se cotizan a la medida después de revisar su caso.',
-          'Fixed-price services show their fee in the catalog, in Dominican pesos and US dollars. Services marked “By quote” are priced case by case after we review your matter.'], L.services),
+        ['Todos los servicios publican sus honorarios en el catálogo. La mayoría es un monto fijo, en pesos dominicanos y en dólares. Algunos, como los cobros y las reclamaciones de dinero, son un porcentaje, y antes de contratar usted recibe por escrito sobre qué suma se calcula.',
+          'Every service publishes its fee in the catalog. Most are a fixed amount, in Dominican pesos and US dollars. Some, such as collections and money claims, are a percentage, and before you hire you receive in writing the sum it is calculated on.'], L.services),
       qa(['¿Qué incluyen los precios?', 'What do the prices include?'],
         ['Los precios publicados son los honorarios de la firma. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) y los gastos de terceros son aparte, y se los detallamos antes de cada pago.',
           'Published prices are the firm’s fee. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) and third-party costs are separate, and we itemize them before each payment.']),

@@ -41,7 +41,7 @@
     <% list.forEach((s) => { %>
     <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= L(s.name) %> · <%= L(s.time) %>. <%= s.docs.length ? tr('Le pediremos ' + s.docs.length + (s.docs.length === 1 ? ' documento' : ' documentos') + '; la lista está en la página del servicio.', 'We will ask for ' + s.docs.length + (s.docs.length === 1 ? ' document' : ' documents') + '; the list is on the service page.') : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.') %>">
       <a class="cat-main" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></a>
-      <p class="cat-meta"><b><%= price(s.price) %></b><% if (s.price && s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
+      <p class="cat-meta"><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
       <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-label="<%= tr('Guardar', 'Save') %>: <%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><b class="sr-only"><%= tr('Guardar', 'Save') %></b></button>
       <a class="btn btn-small" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %> →</a>
     </li>

@@ -134,9 +134,9 @@
             <div class="pay-status" role="status">
               <p class="big-ok">📨 <%= tr('Comprobante recibido. Lo estamos verificando.', 'Receipt received. We are verifying it.') %></p>
               <ol class="pay-steps">
-                <li class="is-done"><span aria-hidden="true">✓</span> <%= tr('Usted contrató', 'You hired the firm') %> · <%= fmtDate(c.quote_accepted_at) %></li>
-                <li class="is-done"><span aria-hidden="true">✓</span> <%= tr('Usted subió el comprobante', 'You uploaded the receipt') %><% if (receipts[0]) { %>: <a href="/portal/archivos/<%= receipts[0].id %>"><%= receipts[0].original_name %></a> · <%= fmtDate(receipts[0].created_at) %><% } %></li>
-                <li class="is-now"><span aria-hidden="true">⏳</span> <%= tr('La firma verifica el pago y se lo confirma aquí. No tiene que hacer nada más para el pago.', 'The firm verifies the payment and confirms it here. There is nothing else you need to do for the payment.') %></li>
+                <li class="is-done"><span class="pay-dot" aria-hidden="true">✓</span><span><%= tr('Usted contrató', 'You hired the firm') %> · <%= fmtDate(c.quote_accepted_at) %></span></li>
+                <li class="is-done"><span class="pay-dot" aria-hidden="true">✓</span><span><%= tr('Usted subió el comprobante', 'You uploaded the receipt') %><% if (receipts[0]) { %>: <a href="/portal/archivos/<%= receipts[0].id %>"><%= receipts[0].original_name %></a> · <%= fmtDate(receipts[0].created_at) %><% } %></span></li>
+                <li class="is-now"><span class="pay-dot" aria-hidden="true">⏳</span><span><%= tr('La firma verifica el pago y se lo confirma aquí. No tiene que hacer nada más para el pago.', 'The firm verifies the payment and confirms it here. There is nothing else you need to do for the payment.') %></span></li>
               </ol>
             </div>
             <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>

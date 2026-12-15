@@ -26,7 +26,7 @@
 .pk .pk-tiles { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin: 0 0 0.4rem; }
 .pk .pk-tile { display: flex; align-items: center; justify-items: start; gap: 0.6rem; text-align: left; padding: 0.5rem 0.65rem; border-width: 2px; border-radius: 14px; min-height: 60px; font-size: 0.98rem; line-height: 1.2; }
 .pk .pk-tile img { width: 40px; height: 40px; flex: none; }
-.pk .pk-tile span { min-width: 0; overflow-wrap: anywhere; }
+.pk .pk-tile span { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 .pk .pk-tile small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
 
 .pk .pk-group { scroll-margin-top: 11rem; }
@@ -69,7 +69,7 @@
 
 @media (max-width: 640px) {
   .pk .pk-tiles { grid-template-columns: repeat(2, 1fr); gap: 0.45rem; }
-  .pk .pk-tile { padding: 0.45rem 0.5rem; gap: 0.45rem; font-size: 0.92rem; }
+  .pk .pk-tile { padding: 0.45rem 0.45rem; gap: 0.4rem; font-size: 0.86rem; }
   .pk .pk-tile img { width: 34px; height: 34px; }
   .pk .pk-card span { grid-template-columns: minmax(0, 1fr); }
   .pk .pk-search { padding-left: 0.8rem; gap: 0.5rem; }

@@ -21,7 +21,7 @@
          const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : (locals.area || '');
          const hints = locals.intents || {};
          const featured = (locals.profile && profile.featured ? profile.featured : []).slice(0, 4);
-         const priceOf = (s) => s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : tr('Se cotiza', 'By quote'); %>
+         const priceOf = (s) => s.price ? (lang === 'en' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : s.pct ? s.pct.n + '% ' + L(s.pct.of) : tr('Se cotiza', 'By quote'); %>
       <%# The picker works as plain radio buttons without JavaScript; public/js/ux/1.js turns it into search + areas + a collapsed summary. %>
       <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"
         data-t-results="<%= tr('{n} resultados', '{n} results') %>" data-t-one="<%= tr('1 resultado', '1 result') %>" data-t-none="<%= tr('Sin resultados para «{q}».', 'No results for “{q}”.') %>"

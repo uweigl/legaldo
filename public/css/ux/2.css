@@ -7,7 +7,8 @@
 .pd .pd-count { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7rem; padding: 0 0.4rem; margin-left: 0.3rem; border-radius: 999px; background: #e6edf7; color: var(--teal); font-family: var(--sans); font-size: 0.9rem; font-weight: 700; vertical-align: middle; }
 .pd .pd-sub { margin: 0 0 0.8rem; }
 .pd .pd-quiet { margin: 0; }
-.pd .pd-quiet a, .pd .pd-more a, .pd .pd-alt a { display: inline-block; padding-block: 0.55rem; font-weight: 600; }
+.pd .pd-alt { line-height: 2; }
+.pd .pd-quiet a, .pd .pd-more a { display: inline-block; padding-block: 0.55rem; font-weight: 600; }
 .pd .pd-more { margin: 0.4rem 0 0; }
 
 /* Three-second summary under the greeting */
@@ -55,7 +56,7 @@
   .pd .pd-todo-list li:not(.pd-lead) .pd-go span { font-size: 1.3rem; }
   .pd .pd-lead a { flex-wrap: wrap; align-items: flex-start; }
   .pd .pd-sum { margin-top: 0.5rem; gap: 0.4rem; }
-  .pd .pd-chip { font-size: 0.88rem; padding: 0.2rem 0.75rem; }
+  .pd .pd-chip { font-size: 0.86rem; padding: 0.2rem 0.6rem; }
   .pd .pd-chip-you, .pd .pd-chip-ok { display: none; }
   .pd .pd-alt { line-height: 2; }
   .pd .pd-alt a { display: inline; padding: 0; }
@@ -142,3 +143,8 @@
   .pd .pd-row, .pd .pd-chip, .pd .pd-lead .pd-go, .pd .pd-done > summary::before { transition: none; }
   .pd .pd-row:hover, .pd a.pd-chip:hover { transform: none; }
 }
+
+/* "Finished" folds away without looking like an FAQ entry */
+.pd details.pd-done { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }
+.pd .pd-done > summary, .pd .pd-done > summary h2 { color: var(--ink); font-weight: inherit; padding: 0; }
+.pd .pd-consult .btn-small { min-height: 44px; }

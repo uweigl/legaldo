@@ -23,9 +23,9 @@
 .pay-status .big-ok { margin: 0 0 0.6rem; }
 .pay-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
 .pay-steps li { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0.5rem; align-items: start; overflow-wrap: anywhere; }
-.pay-steps li > span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.85rem; font-weight: 700; }
+.pay-steps .pay-dot { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.85rem; font-weight: 700; }
 .pay-steps .is-done { color: #3d3a36; }
-.pay-steps .is-done > span { background: #11aa5e; color: #fff; }
+.pay-steps .is-done .pay-dot { background: #11aa5e; color: #fff; }
 .pay-steps .is-now { font-weight: 600; }
 .pay-steps li > a, .pay-steps li { min-width: 0; }
 .pay-again > summary { min-height: 44px; display: flex; align-items: center; margin: 0; }
@@ -76,3 +76,4 @@
 .timeline-more .timeline li:first-child .tl-head strong { color: inherit; }
 .timeline-more .timeline li:first-child::before { background-color: var(--teal); animation: none; }
 .timeline-more .timeline li { animation: none; }
+#documentos .file-list + .safe-note { margin-top: 1rem; }

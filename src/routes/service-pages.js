@@ -30,8 +30,8 @@ function related(s) {
 function describe(s, lang) {
   const sum = s.summary[lang].trim();
   const fee = lang === 'en'
-    ? (s.price ? 'Fee published up front.' : 'Fee quoted in writing before you hire.')
-    : (s.price ? 'Honorarios publicados de antemano.' : 'Honorarios por escrito antes de contratar.');
+    ? (s.price || s.pct ? 'Fee published up front.' : 'Fee quoted in writing before you hire.')
+    : (s.price || s.pct ? 'Honorarios publicados de antemano.' : 'Honorarios por escrito antes de contratar.');
   // Longest first: the first one that fits is used.
   const tails = lang === 'en'
     ? [

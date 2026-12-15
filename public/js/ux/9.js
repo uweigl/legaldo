@@ -25,7 +25,10 @@
   var region = function (sel, role, label) { document.querySelectorAll(sel).forEach(function (n) { if (!n.getAttribute('role')) n.setAttribute('role', role); if (label && !n.getAttribute('aria-label')) n.setAttribute('aria-label', label); }); };
   region('.lang-offer', 'region', 'Language');
   region('.secure-strip', 'region', t('Área privada', 'Private area'));
-  region('details.lia', 'complementary', null);
+  var lia = document.querySelector('body > details.lia');
+  if (lia) { var aside = document.createElement('aside'); aside.setAttribute('aria-label', lia.getAttribute('aria-label') || t('Ayuda', 'Help')); lia.parentNode.insertBefore(aside, lia); aside.appendChild(lia); }
+  // A preview that scrolls must be reachable with the keyboard (source: library template views, #vista-previa)
+  document.querySelectorAll('#vista-previa').forEach(function (n) { if (n.scrollHeight > n.clientHeight + 4 && !n.hasAttribute('tabindex')) { n.tabIndex = 0; n.setAttribute('role', 'region'); n.setAttribute('aria-label', t('Vista previa del documento', 'Document preview')); } });
 
   // Result message present at page load is not read by screen readers: repeat it (source: top.ejs flash)
   var flash = document.querySelector('.flash-toast p');

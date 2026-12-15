@@ -11,7 +11,8 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
 @media (max-width: 360px) {
   .case-row, .case-row > *, .big-search, .big-search input, .svc-card, .svc-card span, [data-verify] label, [data-verify] input { min-width: 0; max-width: 100%; }
   .case-row .badge, .badge { white-space: normal; }
-  input[type='file'] { max-width: 100%; }
+  input[type='file'], [data-picker] input, [data-picker] .label, .pk-quick-row { max-width: 100%; min-width: 0; }
+  [data-picker] .label, .pk-quick-row { overflow-wrap: anywhere; }
   .safe-note, .hint { overflow-wrap: anywhere; }
 }
 

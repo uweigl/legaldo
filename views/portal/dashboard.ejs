@@ -189,7 +189,7 @@
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.') %></p>
   <div class="pu-grid">
     <% suggestions.forEach((s) => { %>
-    <a class="pu-card" href="/empezar?servicio=<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><em><%= price(s.price) %></em><small>⏱ <%= L(s.time) %></small></a>
+    <a class="pu-card" href="/empezar?servicio=<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><em><%= price(s.price || s.pct) %></em><small>⏱ <%= L(s.time) %></small></a>
     <% }) %>
   </div>
 </section>

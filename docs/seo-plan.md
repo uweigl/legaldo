@@ -527,29 +527,30 @@ Casos concretos que ya existen o van a existir:
 
 ### 4.1 Supuestos
 
-- Una sola abogada revisa todo. Capacidad razonable: **dos piezas por semana**, 30 a 45 minutos cada una. Si un mes solo puede con una por semana, el calendario se alarga; no se salta la revisión.
-- El sitio tiene 9 guías publicadas y el equipo está redactando entre 12 y 15 más. Esas son borradores hasta que la abogada los revise. **El calendario es, ante todo, el orden de revisión y publicación.**
+- **Las 24 guías ya están publicadas y ninguna ha sido revisada por la abogada.** Nueve son las originales (cortas, de 150 a 230 palabras) y quince se redactaron durante este trabajo (de 390 a 510 palabras). Todas fueron escritas con ayuda de software, desde conocimiento general y sin acceso a las fuentes oficiales. Hoy son indexables y están en el sitemap.
+- Decisión que le corresponde a la abogada: mantenerlas visibles mientras las revisa, o dejar sin indexar (o despublicar) las que aún no haya leído. Lo prudente en un sitio legal es lo segundo; requiere un campo "revisada" en `config/guides.js` (pedido al equipo técnico). En cualquier caso, **el calendario es, ante todo, el orden de revisión.**
+- Una sola abogada revisa todo. Revisar una guía ya redactada toma de 30 a 45 minutos; ampliar una de las originales, algo más. El calendario supone **tres revisiones por semana durante ocho semanas** y luego **dos guías nuevas por semana**. Si un mes solo puede con la mitad, el calendario se alarga; no se salta la revisión.
 - Orden de prioridad: (1) trámites con precio publicado, que el cliente puede contratar sin cotización; (2) necesidades de la diáspora, donde una oficina digital tiene ventaja real; (3) temas que alimentan una herramienta gratuita; (4) lo demás.
-- Las guías "nuevas" de la tabla pueden coincidir con las que ya se están redactando. Si existe el borrador, se revisa; si no, se escribe.
+- "Ampliar" significa llevar la guía a la estructura de la sección 4.3, no añadir relleno.
 
 ### 4.2 Semana a semana
 
-| Sem. | Pieza 1 | Pieza 2 | Por qué ahora |
-|---|---|---|---|
-| 1 | Revisar y fechar `/guias/herencia` | Revisar y fechar `/guias/comprar-propiedad` | Las dos guías que más sirven a la diáspora y a extranjeros. Empezar por lo ya escrito |
-| 2 | Revisar `/guias/divorcio-mutuo` | Revisar `/guias/testamento-poder-fideicomiso` | Servicios con precio publicado (divorcio, testamento, poder) |
-| 3 | Revisar `/guias/constituir-srl` y `/guias/srl-eirl-sas` | Revisar `/guias/registrar-marca` | Los tres servicios de negocios más contratables y con precio |
-| 4 | Revisar `/guias/necesito-rnc` y `/guias/proteger-propiedad-intelectual` | Nueva: "Poder para vender o comprar un inmueble estando fuera del país" | Se termina de validar lo existente. El poder es la puerta de casi todo trámite a distancia |
-| 5 | Nueva: "Despido, desahucio y dimisión: qué le corresponde en cada caso" | Revisar el texto y los supuestos de la calculadora de prestaciones | La calculadora es la herramienta con más búsqueda probable; la guía le da contexto y enlaces |
-| 6 | Nueva: "Nacionalidad dominicana para hijos nacidos en el exterior" | Nueva: "Cómo apostillar un documento dominicano desde el exterior" | Dos trámites típicos de la diáspora. Ambos servicios están sin precio: fijarlo antes de publicar |
-| 7 | Nueva: "Cómo verificar un título antes de comprar" | Nueva: "Qué es el deslinde y cuándo lo necesita" | Apoyan `/servicios/titulo`, con precio, y el área inmobiliaria en español e inglés |
-| 8 | Nueva: "Residencia dominicana: vías y pasos" (español e inglés cuidado) | Nueva: "Impuesto sucesoral: quién lo paga y cuándo" | Extranjeros y retirados; y completa el grupo de herencias |
-| 9 | Nueva: "Cerrar una empresa: disolución y liquidación paso a paso" | Nueva: "Obligaciones anuales de una SRL" (enlazada al calendario de cumplimiento) | Negocios existentes; servicios con precio (disolución, cumplimiento) |
-| 10 | Nueva: "Pensión alimenticia y guarda: cómo se pide" | Nueva: "Divorcio cuando uno de los dos vive fuera" | Familia. La segunda es específica de la diáspora |
-| 11 | Nueva: "Alquiler vacacional: lo que debe tener en regla" | Nueva: "Cómo cobrar una deuda: de la carta a la demanda" | Inversión (inglés importante) y contratos (servicio con precio) |
-| 12 | Revisión con datos: abrir Search Console, ver qué guías tienen impresiones y cuáles no | Actualizar las tres primeras guías con lo aprendido; planificar el trimestre siguiente | Lo escrito a ciegas se corrige con datos reales |
+| Sem. | Qué se revisa o se escribe | Por qué ahora |
+|---|---|---|
+| 1 | Revisar y ampliar `/guias/herencia` y `/guias/comprar-propiedad`. Revisar `/guias/poder-desde-el-exterior` | Lo que más sirve a la diáspora y a extranjeros. El poder es la puerta de casi todo trámite a distancia y su servicio tiene precio |
+| 2 | Revisar y ampliar `/guias/divorcio-mutuo` y `/guias/testamento-poder-fideicomiso`. Revisar `/guias/como-hacer-un-testamento` | Servicios con precio publicado: divorcio, testamento, plan patrimonial |
+| 3 | Revisar y ampliar `/guias/constituir-srl` y `/guias/srl-eirl-sas`. Revisar `/guias/persona-fisica-eirl-o-srl` | Los servicios de negocios más contratables, todos con precio. Cuidar que las tres guías no se pisen (sección 3.4) |
+| 4 | Revisar y ampliar `/guias/registrar-marca`, `/guias/proteger-propiedad-intelectual` y `/guias/necesito-rnc` | Se termina de validar lo original. Marca y RNC tienen precio |
+| 5 | Revisar `/guias/investigacion-de-titulo`, `/guias/promesa-de-venta` y `/guias/deslinde` | Área inmobiliaria, en español e inglés. La investigación de título tiene precio |
+| 6 | Revisar `/guias/prestaciones-por-despido` junto con los supuestos de la calculadora de prestaciones. Revisar `/guias/nacionalidad-hijos-en-el-exterior` y `/guias/apostillar-documentos-dominicanos` | La calculadora es la herramienta con más búsqueda probable. Las otras dos son trámites típicos de la diáspora cuyos servicios están sin precio: fijarlo esta semana |
+| 7 | Revisar `/guias/residencia-para-extranjeros` (con especial cuidado en la versión en inglés), `/guias/alquilar-con-seguridad` y `/guias/desalojo-por-falta-de-pago` | Extranjeros y retirados; alquileres |
+| 8 | Revisar `/guias/pension-alimenticia`, `/guias/permiso-de-viaje-para-menores` y `/guias/acto-de-alguacil` | Familia y reclamaciones. Áreas sin precio: revisar la guía solo si la abogada confirma que atiende el servicio; si no, se retira |
+| 9 | Nueva: "Impuesto sucesoral: quién lo paga y cuándo". Nueva: "Divorcio cuando uno de los dos vive fuera del país" | Completan los dos grupos más fuertes para la diáspora: herencias y divorcio |
+| 10 | Nueva: "Cerrar una empresa: disolución y liquidación paso a paso". Nueva: "Obligaciones anuales de una SRL" (enlazada al calendario de cumplimiento) | Negocios ya constituidos; servicios con precio (disolución, cumplimiento anual) |
+| 11 | Nueva: "Alquiler vacacional: lo que debe tener en regla". Nueva: "Cómo cobrar una deuda: de la carta a la demanda" | Inversión (inglés importante) y contratos (carta de cobro, con precio) |
+| 12 | Revisión con datos: abrir Search Console, ver qué guías tienen impresiones y cuáles no. Ajustar títulos y descripciones de las tres con más impresiones. Planificar el trimestre siguiente | Lo escrito a ciegas se corrige con datos reales |
 
-Temas en reserva para el trimestre siguiente, según lo que muestre Search Console: reclamación en Pro Consumidor, accidente de tránsito, unión libre, trabajo remoto para empresas del exterior, regreso al país, me copiaron la marca, desalojo.
+Temas en reserva para el trimestre siguiente, según lo que muestre Search Console y las búsquedas internas sin resultado: reclamación en Pro Consumidor, qué hacer tras un accidente de tránsito, unión libre, trabajo remoto para empresas del exterior, regreso al país, "me copiaron la marca", cómo invertir en el país.
 
 ### 4.3 Reglas para escribir una guía
 
@@ -804,16 +805,17 @@ Cuando alguien comparte un enlace por WhatsApp, Facebook, LinkedIn o X, se muest
 
 ### 8.2 La frase "la primera oficina de abogados 100% digital de la República Dominicana"
 
-Aparece en el título del sitio, en la descripción que ven los buscadores, en el anuncio de TikTok y aparecerá en la imagen social. Es una **afirmación de hecho** y es comparativa. El propio `config/firm.js` lo advierte: mantenerla solo mientras sea verdad y la firma pueda sostenerla.
+Al cierre de este plan ya no está en el título ni en la descripción que ven los buscadores (ahora dicen "100% en línea" y "100% digital", sin "primera"). Sigue en la página de inicio, en `/nosotros`, en el pie de todas las páginas, en las páginas de lugar, en los datos estructurados de cada página (campo `slogan`) y en el anuncio de TikTok. Es una **afirmación de hecho** y es comparativa. El propio `config/firm.js` lo advierte: mantenerla solo mientras sea verdad y la firma pueda sostenerla.
 
 Riesgos:
 
 - **Hay que poder probarla.** "Primera" exige haber comprobado que no existía otra antes; un colega puede discutirlo ante el Colegio o en público. Guardar la evidencia de esa comprobación (qué se buscó, cuándo).
-- **"100% digital" debe ser literal.** Muchos trámites dominicanos exigen firmas ante notario, legalizaciones, comparecencias o documentos originales. Si el cliente a veces debe firmar en papel o enviar originales, la frase es discutible. Vale lo mismo para el horario: "abierta 24/7" es cierto para recibir casos, no para que una persona responda.
+- **"100% digital" y "100% en línea" deben ser literales.** Muchos trámites dominicanos exigen firmas ante notario, legalizaciones, comparecencias o documentos originales. Si el cliente a veces debe firmar en papel o enviar originales, la frase es discutible. Vale lo mismo para el horario: "abierta 24/7" es cierto para recibir casos, no para que una persona responda.
 - **Caduca.** Aunque hoy sea cierta, "primera" envejece: en dos años será un dato histórico y no una ventaja.
-- **SEO.** Nadie busca "primera oficina digital". Como descripción para buscadores ocupa el espacio de lo que sí se busca.
+- **SEO.** Nadie busca "primera oficina digital". No aporta posicionamiento; solo aporta riesgo.
+- **"Abogados", en plural.** El título de inicio y varias descripciones dicen "abogados" y "oficina de abogados". Hoy la firma es una abogada. Es la forma en que la gente busca, pero el texto visible debe dejar claro quién atiende.
 
-Recomendación: que la abogada decida si la mantiene como lema de marca. En cualquier caso, **no usarla como descripción genérica de todas las páginas**; cada página necesita la suya. Alternativa sin riesgo: describir lo que se hace ("Abogada dominicana colegiada. Precios publicados, firma electrónica y seguimiento de su caso en línea, desde cualquier país"). Si se mantiene, que quede en la página de inicio y en `/nosotros`, acompañada de una explicación de qué significa.
+Recomendación: que la abogada decida si la mantiene como lema de marca. Si decide retirarla, hay que quitarla también del pie, de las páginas de lugar y del campo `slogan` de los datos estructurados (pedido al equipo técnico). Alternativa sin riesgo: describir lo que se hace ("Abogada dominicana colegiada. Precios publicados, firma electrónica y seguimiento de su caso en línea, desde cualquier país"). Si se mantiene, que quede en la página de inicio y en `/nosotros`, acompañada de una explicación de qué significa.
 
 ### 8.3 Un catálogo muy grande, la mayoría sin precio y por confirmar
 
@@ -842,7 +844,7 @@ Recomendación:
 | Plantillas (323) | Cada plantilla genera además direcciones `/ingresar?next=…` y `/registro?next=…`. Si la página pública solo muestra un formulario, es delgada. En producción solo existen las aprobadas | Indexar la plantilla solo si su página explica para qué sirve, cuándo usarla y qué incluye. Las direcciones con parámetros, fuera del índice. Decidir si las plantillas son un producto que se quiere posicionar; si sí, es un proyecto de contenido aparte |
 | Direcciones con parámetros | `/empezar?servicio=…` (una por servicio), `/servicios?…`, `/lang/en?next=…` multiplican las URL | URL canónica a la versión sin parámetros, o `noindex`; el cambio de idioma no debe ser un enlace rastreable (ver auditoría) |
 | Preguntas repetidas en varias páginas | Texto duplicado | Una respuesta completa en un solo lugar |
-| Descripción idéntica en todas las páginas | Hoy todas las páginas comparten la misma descripción | Una por página (lo cubre el equipo técnico; la auditoría lo comprueba) |
+| Descripción idéntica en todas las páginas | Era así al empezar (360 páginas con la misma descripción). Corregido: en el último rastreo no hay descripciones repetidas | Mantenerlo al añadir páginas |
 | Guías cortas | Las nueve guías originales tienen entre 150 y 230 palabras de contenido; las quince nuevas, entre 390 y 510 | Ampliar las originales al revisarlas (sección 4.2) |
 | Glosario | Una sola página larga está bien; páginas de una línea por término no | No crear una página por término salvo que tenga contenido propio |
 
@@ -890,7 +892,7 @@ Leyenda de responsable: **A** = abogada; **M** = mercadeo; **T** = equipo técni
 | 9 | Search Console y Bing Webmaster: verificar, enviar sitemap, pedir indexación de las páginas principales | M |
 | 10 | Imagen social de 1200 × 630 y retrato de la abogada | M / A |
 | 11 | Correo con dominio propio, con SPF, DKIM y DMARC | T |
-| 12 | Revisar y fechar las cuatro primeras guías (semanas 1 y 2 del calendario) | A |
+| 12 | Decidir si las guías sin revisar siguen visibles; revisar las seis primeras (semanas 1 y 2 del calendario) | A |
 | 13 | Añadir "¿Cómo nos encontró?" al formulario de inicio | T |
 | 14 | LinkedIn de la abogada y de la firma; enlace del perfil de TikTok al dominio propio | M |
 | 15 | Día 30: anotar la línea de base y fijar metas para el día 90 | M / A |
@@ -899,7 +901,7 @@ Leyenda de responsable: **A** = abogada; **M** = mercadeo; **T** = equipo técni
 
 | # | Tarea | Resp. |
 |---|---|---|
-| 16 | Semanas 3 a 8 del calendario: terminar de revisar las guías existentes y publicar las nuevas de diáspora | A / M |
+| 16 | Semanas 3 a 8 del calendario: terminar de revisar las 24 guías existentes | A / M |
 | 17 | Decidir si corresponde un Perfil de Negocio de Google (5.1). Si sí: crearlo, verificarlo y completarlo. Luego Bing Places y Apple | A / M |
 | 18 | Comprobar el registro en el CARD y en los listados oficiales | A |
 | 19 | Consultar a consulados y embajadas cómo entrar en sus listas de abogados | M |
@@ -915,7 +917,7 @@ Leyenda de responsable: **A** = abogada; **M** = mercadeo; **T** = equipo técni
 
 | # | Tarea | Resp. |
 |---|---|---|
-| 27 | Semanas 9 a 12 del calendario | A / M |
+| 27 | Semanas 9 a 12 del calendario: seis guías nuevas y la revisión con datos | A / M |
 | 28 | Con datos de Search Console: reescribir títulos y descripciones de páginas con muchas impresiones y pocos clics | M |
 | 29 | Tachar del mapa de la sección 2 las frases sin impresiones; añadir las que aparezcan y no se habían previsto | M |
 | 30 | Primer artículo firmado en un medio de la diáspora; primera charla para una cámara o gremio | A / M |

@@ -43,7 +43,7 @@
   <h2><%= tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`) %></h2>
   <div class="tpl-grid">
     <% placeServices.forEach((s) => { %>
-      <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price) %></span></a>
+      <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price || s.pct) %></span></a>
     <% }) %>
   </div>
   <p class="hint"><%= tr('Los precios son honorarios; los impuestos y tasas del Estado son aparte.', 'Prices are fees; government taxes and fees are separate.') %> <a href="/servicios"><%= tr('Ver todos los servicios y precios', 'See all services and prices') %></a></p>

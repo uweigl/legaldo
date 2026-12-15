@@ -108,7 +108,7 @@ app.use((req, res, next) => {
   res.locals.currency = cur;
   if (cur === 'usd') {
     const n = (v) => new Intl.NumberFormat('en-US').format(v);
-    res.locals.price = (p) => (p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : res.locals.tr('Por cotización', 'By quote'));
+    res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : res.locals.tr('Por cotización', 'By quote'));
   }
   next();
 });

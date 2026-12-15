@@ -15,9 +15,11 @@
 <section class="wrap narrow section-tight">
   <div class="panel panel-accent">
     <h2><%= tr('Honorarios y tiempo', 'Fee and timing') %></h2>
-    <p class="price"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+    <p class="price"><% if (s.price || s.pct) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
     <% if (s.price) { %>
       <p><%= tr('Ese es el precio de los honorarios de la firma por este servicio. Los impuestos y tasas del Estado son aparte y se los indicamos antes de pagarlos.', 'That is the firm’s fee for this service. Government taxes and fees are separate, and we tell you what they are before they are paid.') %></p>
+    <% } else if (s.pct) { %>
+      <p><%= tr('Los honorarios de la firma por este servicio son un porcentaje: ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. Los impuestos y tasas del Estado son aparte.', 'The firm’s fee for this service is a percentage: ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. Government taxes and fees are separate.') %></p>
     <% } else { %>
       <p><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata. Los impuestos y tasas del Estado son aparte.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire. Government taxes and fees are separate.') %></p>
     <% } %>
@@ -45,6 +47,8 @@
     <li><strong><%= tr('Cuéntenos su caso en línea.', 'Tell us about your case online.') %></strong> <%= tr('Llene un formulario corto y se crea su portal privado al instante.', 'Fill in a short form and your private portal is created instantly.') %></li>
     <% if (s.price) { %>
     <li><strong><%= tr('Confirme el precio.', 'Confirm the price.') %></strong> <%= tr('Los honorarios publicados en esta página son los que paga; los ve por escrito antes de contratar.', 'The fee published on this page is the fee you pay; you see it in writing before you hire.') %></li>
+    <% } else if (s.pct) { %>
+    <li><strong><%= tr('Reciba el monto por escrito.', 'Get the amount in writing.') %></strong> <%= tr('Los honorarios son el porcentaje publicado en esta página. Un abogado revisa su caso y le indica en su portal sobre qué suma se calcula. No hay compromiso hasta que usted acepte.', 'The fee is the percentage published on this page. A lawyer reviews your case and tells you in your portal the sum it is calculated on. There is no commitment until you accept.') %></li>
     <% } else { %>
     <li><strong><%= tr('Reciba el precio por escrito.', 'Get the fee in writing.') %></strong> <%= tr('Un abogado revisa su caso y le envía los honorarios a su portal. No hay compromiso hasta que usted acepte.', 'A lawyer reviews your case and sends the fee to your portal. There is no commitment until you accept.') %></li>
     <% } %>
@@ -75,7 +79,9 @@
   <details>
     <summary><%= tr('¿Cuánto cuesta ' + name + '?', 'How much does ' + name + ' cost?') %></summary>
     <% if (s.price) { %>
-      <p><%= tr('Los honorarios de la firma son ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. Los impuestos y tasas del Estado se pagan aparte. Usted ve el precio por escrito antes de contratar.', 'The firm’s fee is ' + price(s.price) + (s.per ? ' ' + L(s.per) : '') + '. Government taxes and fees are paid separately. You see the price in writing before you hire.') %></p>
+      <p><%= tr('Los honorarios de la firma son ' + price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '') + '. Los impuestos y tasas del Estado se pagan aparte. Usted ve el precio por escrito antes de contratar.', 'The firm’s fee is ' + price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '') + '. Government taxes and fees are paid separately. You see the price in writing before you hire.') %></p>
+    <% } else if (s.pct) { %>
+      <p><%= tr('Los honorarios de la firma son ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. Los impuestos y tasas del Estado se pagan aparte.', 'The firm’s fee is ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. Government taxes and fees are paid separately.') %></p>
     <% } else { %>
       <p><%= tr('Depende de su caso, por eso no publicamos un precio fijo. Cuéntenos su situación y le enviamos los honorarios por escrito antes de que usted decida contratar. Los impuestos y tasas del Estado se pagan aparte.', 'It depends on your case, which is why we do not publish a fixed price. Tell us your situation and we send you the fee in writing before you decide to hire. Government taxes and fees are paid separately.') %></p>
     <% } %>

@@ -14,7 +14,7 @@
     <a class="pu-card" href="/empezar?servicio=<%= s.id %>">
       <strong><%= L(s.name) %></strong>
       <span><%= L(s.summary) %></span>
-      <em><%= price(s.price) %></em>
+      <em><%= price(s.price || s.pct) %></em>
       <small>⏱ <%= L(s.time) %></small>
     </a>
     <% }) %>

@@ -7,7 +7,7 @@
   <div class="ux1-note"><p><%= tr('Al ingresar volverá a su caso en preparación. Lo que escribió se conserva en este dispositivo.', 'After signing in you will return to the case you were preparing. What you wrote is kept on this device.') %></p></div>
   <% } %>
   <% if (errors && errors.length) { %>
-  <div class="ux1-note"><p><%= tr('¿No recuerda su contraseña?', 'Cannot remember your password?') %> <a href="/recuperar"><strong><%= tr('Cree una nueva con un enlace a su correo', 'Create a new one with a link sent to your email') %></strong></a>.</p></div>
+  <div class="ux1-note"><p><%= tr('¿No recuerda su contraseña?', 'Cannot remember your password?') %> <a href="/recuperar"><strong><%= tr('Cree una nueva con un enlace a su correo', 'Create a new one with a link sent to your email') %>.</strong></a></p></div>
   <% } %>
   <form method="post" action="/ingresar" class="form">
     <%- csrfField %>

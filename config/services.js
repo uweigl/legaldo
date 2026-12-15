@@ -1,5 +1,6 @@
 // Service catalog. Prices are the fee the client hires at, in DOP and USD, and are placeholders:
-// set them to the firm's real fee schedule. A null price means "by quote".
+// set them to the firm's real fee schedule. A null price here takes its fee from config/fees.js,
+// so every service publishes a fixed amount or a percentage.
 // Government taxes and fees are always billed separately.
 //
 // The catalog mirrors what large online legal platforms offer, translated to
@@ -2264,6 +2265,17 @@ const list = [
     ['Cuéntenos su situación y le decimos si podemos ayudarle.', 'Tell us your situation and we will let you know if we can help.'],
     null, b('Respuesta en 1 día laborable', 'Reply within 1 business day')),
 ];
+
+// Every service publishes a fee: its own price above, or the schedule in config/fees.js
+// (a fixed amount, or a percentage in `pct` when the fee depends on a sum not known yet).
+const { feeFor } = require('./fees');
+for (const s of list) {
+  if (s.price || s.id === 'otro') continue;
+  const f = feeFor(s);
+  if (!f) continue;
+  if (f.pct) s.pct = { n: f.pct, of: f.of };
+  else { s.price = p(f.dop); if (f.per && !s.per) s.per = f.per; }
+}
 
 const byId = Object.fromEntries(list.map((s) => [s.id, s]));
 

@@ -19,7 +19,7 @@
     <ol><% f.steps.forEach((d) => { %><li><%= L(d) %></li><% }) %></ol>
     <p class="hint"><%= tr('Es una lista general: según su actividad pueden pedirle permisos o documentos adicionales.', 'This is a general list: depending on your activity, extra permits or documents may be required.') %></p>
     <% if (s) { %><div class="t8-offer"><p class="eyebrow"><%= tr('Si prefiere que lo hagamos nosotros', 'If you would rather we do it') %></p>
-    <p><strong><%= L(s.name) %></strong><br><%= s.price ? tr('Desde', 'From') + ' ' + price(s.price) : price(s.price) %><% if (L(s.time)) { %> · <%= L(s.time) %><% } %></p>
+    <p><strong><%= L(s.name) %></strong><br><%= s.price ? tr('Desde', 'From') + ' ' + price(s.price || s.pct) : price(s.price || s.pct) %><% if (L(s.time)) { %> · <%= L(s.time) %><% } %></p>
     <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Que lo haga un abogado', 'Have a lawyer do it') %></a> <a class="btn btn-ghost" href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye', 'See what is included') %></a></p></div><% } %>
     <%- include('_share') %>
     <p class="no-print"><% if (pick !== 'asfl') { %><a href="/herramientas/nombre-empresa<%= ['srl', 'eirl', 'sas'].includes(pick) ? '?tipo=' + pick : '' %>"><%= tr('¿Aún sin nombre? Genere ideas y verifíquelas', 'No name yet? Generate ideas and check them') %> →</a><br><% } %>

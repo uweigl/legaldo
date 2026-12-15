@@ -263,8 +263,8 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   await c.post(`${caseUrl}/aceptar`);
   html = await (await c.get(`${caseUrl}/contratacion`)).text();
   assert.match(html, /US\$20,000/);
-  // A by-quote service still waits for the lawyer
-  const q = (await c.post('/empezar', { service: 'sucesion', description: 'Necesito tramitar una herencia de mi padre.', consent: 'on' })).headers.get('location');
+  // A percentage-fee service still waits for the lawyer to state the amount
+  const q = (await c.post('/empezar', { service: 'prestaciones-reclamo', description: 'Me despidieron y no me han pagado mis prestaciones.', consent: 'on' })).headers.get('location');
   assert.equal(get('SELECT quote_amount AS a FROM cases WHERE id = ?', q.split('/').pop()).a, null);
   assert.equal((await law.get(`/admin/casos/${id}/contratacion`)).status, 200);
 });
