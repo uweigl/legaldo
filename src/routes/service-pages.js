@@ -13,6 +13,14 @@ const NEXT = require('../personal').NEXT || {};
 
 const RELATED_MAX = 6;
 
+// Services offered twice in the catalog under different ids (same matter, same fee). Both pages stay up, but the
+// second names the first as its canonical and is left out of the sitemap, so the two do not compete in search.
+// Merging them in config/services.js is the lawyer's call.
+const DUPLICATE_OF = {
+  'conductores-plataformas': 'trabajo-plataformas',
+  'mipymes-certificacion': 'certificacion-mipymes',
+};
+
 // Other services worth showing: suggested next steps first, then neighbours from the same practice area
 // (the ones listed right after this one in the catalog, wrapping around, so links spread evenly).
 function related(s) {
@@ -116,8 +124,10 @@ r.get('/servicios/:id', (req, res, next) => {
   const title = named ? name
     : awkward ? `${name}, ${lang === 'en' ? 'Dominican Republic' : 'República Dominicana'}`
     : `${name} ${lang === 'en' ? 'in the Dominican Republic' : 'en República Dominicana'}`;
+  const primary = DUPLICATE_OF[s.id] && services.byId[DUPLICATE_OF[s.id]];
   res.render('service', {
     title,
+    canonical: primary ? `/servicios/${primary.id}` : undefined,
     description: describe(s, lang === 'en' ? 'en' : 'es'),
     service: s,
     area: services.areas.find((a) => a.id === s.area),
@@ -130,3 +140,4 @@ r.get('/servicios/:id', (req, res, next) => {
 });
 
 module.exports = r;
+module.exports.DUPLICATE_OF = DUPLICATE_OF;
