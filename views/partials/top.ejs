@@ -79,7 +79,7 @@
 <div class="wrap no-print"><p class="plan-strip"><span aria-hidden="true">📋</span> <span><%= tr('Tarea de su plan de hoy. Cuando termine, vuelva: Leo la marca como hecha sola.', 'A task from today’s plan. When you finish, go back: Leo marks it done by itself.') %></span> <a class="btn btn-small" href="/admin#plan"><%= tr('Volver a mi plan', 'Back to my plan') %> →</a></p></div>
 <% } %>
 <% if (user && /^\/(portal|admin)/.test(path)) { %>
-<div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><strong><%= tr('Área privada', 'Private area') %></strong> · <%= user.role === 'admin' ? tr('Solo la firma entra aquí', 'Only the firm can enter here') : tr('Solo usted y su abogado ven lo que hay aquí', 'Only you and your lawyer can see what is here') %><% if (secureConn) { %> · <%= tr('Conexión cifrada', 'Encrypted connection') %><% } %></p></div></div>
+<div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><%= tr('Esta área es segura y solo usted puede acceder a ella.', 'This area is secure and only you can access it.') %></p></div></div>
 <% } %>
 <main id="contenido">
 <% if (flash) { %>
