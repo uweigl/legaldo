@@ -142,7 +142,7 @@ function nextStep(c, checklist) {
   if (!c.quote_amount) {
     const pct = (services.allById[c.service_id] || {}).pct;
     const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `) : b('', '');
-    return wait('🧮', b('Su abogada prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}En un día laborable le confirma aquí sobre qué suma se calcula. Mientras tanto puede subir sus documentos.`, `${fee.en}Within one business day she confirms here the sum it is calculated on. Meanwhile you can upload your documents.`));
+    return wait('🧮', b('Su abogada prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}Ella le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}She confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`));
   }
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
   const missing = checklist.filter((x) => !x.files.length).length;

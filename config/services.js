@@ -2265,7 +2265,7 @@ const list = [
 
   svc('otro', null, ['Otro asunto', 'Something else'],
     ['Cuéntenos su situación y le decimos si podemos ayudarle.', 'Tell us your situation and we will let you know if we can help.'],
-    null, b('Respuesta en 1 día laborable', 'Reply within 1 business day')),
+    null, b('Lo recibimos a cualquier hora, todos los días', 'We take it in at any hour, every day')),
 ];
 
 // Every service publishes a fee: its own price above, or the schedule in config/fees.js

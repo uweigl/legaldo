@@ -219,8 +219,8 @@ r.post('/empezar', (req, res) => {
   const pct = services.byId[form.service].pct;
   res.flash(
     'ok',
-    `Recibimos su caso. Sus honorarios son el ${pct.n}% ${pct.of.es}; en un día laborable su abogada le confirma aquí sobre qué suma se calcula.`,
-    `We received your case. Your fee is ${pct.n}% ${pct.of.en}; within one business day your lawyer confirms here the sum it is calculated on.`
+    `Recibimos su caso. Sus honorarios son el ${pct.n}% ${pct.of.es}; su abogada le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté.`,
+    `We received your case. Your fee is ${pct.n}% ${pct.of.en}; your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready.`
   );
   res.redirect(`/portal/casos/${id}`);
 });

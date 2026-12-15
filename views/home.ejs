@@ -11,7 +11,7 @@
         <a class="btn btn-ghost btn-large c1-second" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
       </p>
       <%- include('partials/lawyer-line') %>
-      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Respuesta en un día laborable.', 'Sending your case is free and without obligation. Reply within one business day.') %></p>
+      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.') %></p>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
@@ -117,7 +117,7 @@
       <li>
         <img class="step-icon" src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy">
         <h3><%= tr('Siga cada avance', 'Follow every step') %></h3>
-        <p><%= tr('Vea el estado de su caso y escriba a su abogado cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your lawyer whenever you want, with no missed calls.') %></p>
+        <p><%= tr('Vea el estado de su caso y escriba a su abogada cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your lawyer whenever you want, with no missed calls.') %></p>
       </li>
     </ol></div>
   </div>
@@ -164,7 +164,7 @@
 <section class="cta cta-fun">
   <div class="wrap narrow center">
     <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved') %></h2>
-    <p><%= tr('Cinco minutos ahora. Una respuesta clara de un abogado en un día laborable.', 'Five minutes now. A clear answer from a lawyer within one business day.') %></p>
+    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogada le responde con claridad en su portal.', 'Five minutes now. Your case comes in at once, at any hour, and your lawyer answers you clearly in your portal.') %></p>
     <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
   </div>
 </section>

@@ -4135,3 +4135,17 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .find-btn::after { left: auto; right: -0.4rem; translate: 0 -6px; transform-origin: 90% 0; }
   .find-btn:hover::after, .find-btn:focus-visible::after { translate: 0 0; }
 }
+/* "How it works": each step is a real card with room around its text (the tilt effect made a padding-less box look like one) */
+.steps > li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.25rem 1.3rem; box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, 0.06)); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.steps > li:hover { transform: translateY(-3px); box-shadow: var(--depth-2, 0 10px 24px rgba(0, 45, 98, 0.14)); }
+.steps > li h3 { margin-top: 0; }
+.steps > li p { margin-bottom: 0; }
+.steps > li:not(:last-child)::after { left: auto; right: -1.32rem; top: 2.1rem; z-index: 2; font-size: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .steps > li, .steps > li:hover { transition: none; transform: none; } }
+/* A long fee (a percentage with what is paid to start) wraps in its own column instead of crushing the service name */
+.t8-next-svc span { flex: 1 1 60%; }
+.t8-next-svc b { white-space: normal; flex: 0 1 15rem; text-align: right; }
+@media (max-width: 560px) { .t8-next-svc b { text-align: left; flex-basis: auto; } }
+/* Calendar days: the date has room from the corner */
+.cal-day { padding: 0.5rem 0.6rem; }
+@media (max-width: 760px) { .cal-day { padding: 0.35rem 0.2rem; } }

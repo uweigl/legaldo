@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card, .card, .task, .steps li').forEach((el) => {
+    document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card, .card, .task').forEach((el) => {
       el.classList.add('tilt');
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
