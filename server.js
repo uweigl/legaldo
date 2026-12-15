@@ -18,14 +18,19 @@ if (sec.PROD) app.set('trust proxy', 1);
 app.use(sec.securityHeaders);
 // Health check for the host (Fly.io polls it): no session, no database write, no redirect.
 app.get('/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
-// Private preview: with PREVIEW_PASSWORD set, the whole site asks for it (the browser's own sign-in box; any user name)
-// and nothing is indexed. For the firm's own testing before it opens to the public.
+// Preview before the firm opens. NOINDEX=1 keeps every page out of search engines (header + robots.txt);
+// PREVIEW_PASSWORD, if also set, puts the whole site behind the browser's sign-in box (any user name).
+if (process.env.NOINDEX === '1' || process.env.PREVIEW_PASSWORD) {
+  app.use((req, res, next) => {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    if (req.path === '/robots.txt') return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    next();
+  });
+}
 if (process.env.PREVIEW_PASSWORD) {
   const crypto = require('node:crypto');
   const want = crypto.createHash('sha256').update(process.env.PREVIEW_PASSWORD).digest();
   app.use((req, res, next) => {
-    res.set('X-Robots-Tag', 'noindex, nofollow');
-    if (req.path === '/robots.txt') return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
     const m = /^Basic (.+)$/i.exec(req.get('authorization') || '');
     const given = m ? Buffer.from(m[1], 'base64').toString('utf8').replace(/^[^:]*:/, '') : '';
     if (crypto.timingSafeEqual(crypto.createHash('sha256').update(given).digest(), want)) return next();

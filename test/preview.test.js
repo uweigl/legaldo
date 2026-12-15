@@ -7,6 +7,7 @@ const path = require('node:path');
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-preview-'));
 process.env.PREVIEW_PASSWORD = 'clave-de-vista-previa';
+process.env.NOINDEX = '1';
 const { app } = require('../server');
 
 let server, base;

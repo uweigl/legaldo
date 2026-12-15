@@ -13,8 +13,10 @@ primary_region = "iad"
   DATA_DIR = "/data"
   # The address put in emails. Change it when the firm's own domain points here (fly certs create ...).
   BASE_URL = "https://legaldo-rd.fly.dev"
-  # For now a PRIVATE PREVIEW, reached from yata.do/LegalDO: PREVIEW_PASSWORD (a Fly secret) puts the whole site
-  # behind a password and keeps it out of search engines. Remove that secret the day the firm opens to the public.
+  # For now a PREVIEW for our own use, reached from yata.do/LegalDO: no password, but kept out of search engines
+  # (noindex on every page, robots.txt disallows all). Remove this line the day the firm opens to the public.
+  NOINDEX = "1"
+  # (PREVIEW_PASSWORD, as a Fly secret, would also put the whole site behind a password. Not used now.)
   # ADMIN_EMAIL and ADMIN_PASSWORD (the lawyer's first account) and SMTP_* also go in `fly secrets`, never here.
 
 # SQLite has one writer. A second machine would corrupt the database: do not scale out.
