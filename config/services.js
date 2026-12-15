@@ -223,7 +223,7 @@ const list = [
   // ---------- Familia y estado civil ----------
   svc('divorcio', 'familia', ['Divorcio por mutuo consentimiento', 'Divorce by mutual consent (uncontested)'],
     ['Acuerdo, homologación y pronunciamiento. Puede hacerse por poder si uno vive fuera.', 'Agreement, court approval and registration. Can be done by power of attorney if one spouse is abroad.'],
-    p(75000), weeks(6, 10), [b('Acta de matrimonio', 'Marriage certificate'), b('Cédulas o pasaportes de ambos cónyuges', 'IDs or passports of both spouses'), b('Actas de nacimiento de hijos menores', 'Birth certificates of minor children')]),
+    p(80000), weeks(6, 10), [b('Acta de matrimonio', 'Marriage certificate'), b('Cédulas o pasaportes de ambos cónyuges', 'IDs or passports of both spouses'), b('Actas de nacimiento de hijos menores', 'Birth certificates of minor children')]),
   svc('divorcio-contencioso', 'familia', ['Divorcio contencioso', 'Contested divorce'],
     ['Representación cuando no hay acuerdo: demanda, audiencias y sentencia.', 'Representation when there is no agreement: filing, hearings and judgment.'],
     null, b('Según el tribunal', 'Depends on the court'), [b('Acta de matrimonio', 'Marriage certificate'), D.id]),

@@ -108,6 +108,8 @@
           </div>
           <p class="ux6-fee-preview" id="fee-preview" aria-live="polite" hidden></p>
           <% if (c.client_currency === 'usd' && c.quote_currency !== 'USD') { %><p class="hint">💱 <%= tr(firstName + ' eligió ver los precios en dólares. Usted decide en qué moneda cobra.', firstName + ' chose to see prices in dollars. You decide which currency you charge in.') %></p><% } %>
+          <% if (service && service.price) { %><label><input type="checkbox" name="below" value="1"> <span><%= tr('Cobrar menos del precio publicado (' + money(service.price.dop, 'DOP') + ')', 'Charge less than the published price (' + money(service.price.dop, 'DOP') + ')') %></span></label><% } %>
+          <% if (service && service.pct && service.pct.min) { %><p class="hint"><%= tr('Mínimo publicado: ', 'Published minimum: ') + money(service.pct.min, 'DOP') %></p><% } %>
           <label for="qnote"><%= tr('Alcance, impuestos y tasas aparte, plazos', 'Scope, separate taxes and fees, timing') %></label>
           <textarea id="qnote" name="note" rows="4" maxlength="2000"><%= c.quote_note || '' %></textarea>
           <% if (c.quote_accepted_at) { %><p class="ux6-warn">⚠️ <%= tr(firstName + ' ya contrató por ' + money(c.quote_amount, c.quote_currency) + '. Si envía honorarios nuevos, esa contratación queda sin efecto y tendrá que aceptar otra vez' + (c.payment_status === 'reported' ? '; el pago que reportó vuelve a quedar pendiente' : '') + '.', firstName + ' already hired at ' + money(c.quote_amount, c.quote_currency) + '. If you send a new fee, that engagement is void and they must accept again' + (c.payment_status === 'reported' ? '; the payment they reported goes back to pending' : '') + '.') %></p><% } %>

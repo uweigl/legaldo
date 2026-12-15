@@ -182,6 +182,20 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
     res.flash('error', 'Este caso ya fue pagado; los honorarios no se pueden cambiar.', 'This case is already paid; the fee cannot be changed.');
     return res.redirect(back(req, '#honorarios'));
   }
+  // The published fee is a promise: a percentage's minimum is never undercut, and charging less than a fixed
+  // published price takes a deliberate tick.
+  const svc = services.allById[c.service_id];
+  const inCur = (dop) => (currency === 'USD' ? Math.round(dop / 59 / 5) * 5 : dop);
+  const fmt = (n) => (currency === 'USD' ? 'US$' : 'RD$') + n.toLocaleString('en-US');
+  if (svc && svc.pct && svc.pct.min && amount < inCur(svc.pct.min)) {
+    res.flash('error', `Este servicio tiene un mínimo publicado de ${fmt(inCur(svc.pct.min))}. No se envió nada al cliente.`, `This service has a published minimum of ${fmt(inCur(svc.pct.min))}. Nothing was sent to the client.`);
+    return res.redirect(back(req, '#honorarios'));
+  }
+  const published = svc && svc.price ? (currency === 'USD' ? svc.price.usd : svc.price.dop) : null;
+  if (published && amount < published && !req.body.below) {
+    res.flash('error', `Eso es menos que el precio publicado (${fmt(published)}). Si quiere cobrar menos, marque «Cobrar menos del precio publicado» y envíe otra vez. No se envió nada.`, `That is less than the published price (${fmt(published)}). To charge less, tick “Charge less than the published price” and send again. Nothing was sent.`);
+    return res.redirect(back(req, '#honorarios'));
+  }
   // Sending the very same fee again would only wipe the client's acceptance and email them for nothing.
   if (c.quote_amount === amount && (c.quote_currency || 'DOP') === currency && (c.quote_note || '') === note) {
     res.flash('error', 'Esos honorarios son los mismos que ya tiene el cliente. No se envió nada.', 'That fee is the same one the client already has. Nothing was sent.');

@@ -318,8 +318,8 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 
 | Servicio | Id | Honorarios |
 |---|---|---|
-| Divorcio por mutuo consentimiento | divorcio | RD$75,000 · US$1,270 |
-| Divorcio contencioso | divorcio-contencioso | RD$150,000 · US$2,540 por instancia |
+| Divorcio por mutuo consentimiento | divorcio | RD$80,000 · US$1,355 |
+| Divorcio contencioso | divorcio-contencioso | RD$400,000 · US$6,780 por instancia |
 | Acuerdo prematrimonial y separación de bienes | regimen-matrimonial | RD$35,000 · US$595 |
 | Guarda, visitas y pensión alimenticia | hijos | RD$45,000 · US$765 |
 | Cambio de nombre | cambio-nombre | RD$30,000 · US$510 |
@@ -362,9 +362,9 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Pensión alimenticia para padres mayores y entre cónyuges | alimentos-padres | RD$45,000 · US$765 |
 | Medidas urgentes durante la separación o el divorcio | medidas-provisionales-divorcio | RD$45,000 · US$765 |
 | Acuerdo de separación sin divorcio | acuerdo-separacion | RD$45,000 · US$765 |
-| Divorcio cuando no sabe dónde está su cónyuge | divorcio-conyuge-ausente | RD$150,000 · US$2,540 |
-| Divorcio que nunca se pronunció o no aparece registrado | divorcio-no-registrado | RD$45,000 · US$765 |
-| Divorcio en el país para extranjeros y no residentes | divorcio-extranjeros | RD$75,000 · US$1,270 |
+| Divorcio cuando no sabe dónde está su cónyuge | divorcio-conyuge-ausente | RD$400,000 · US$6,780 |
+| Divorcio que nunca se pronunció o no aparece registrado | divorcio-no-registrado | RD$80,000 · US$1,355 |
+| Divorcio en el país para extranjeros y no residentes | divorcio-extranjeros | RD$80,000 · US$1,355 |
 | Separación judicial de bienes y deudas del cónyuge | proteccion-bienes-conyuge | RD$40,000 · US$680 |
 | Vivienda familiar: venta o hipoteca sin su firma | vivienda-familiar | RD$45,000 · US$765 |
 | Reparto de bienes al terminar una unión libre | bienes-union-libre | RD$40,000 · US$680 |

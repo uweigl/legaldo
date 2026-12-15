@@ -601,3 +601,23 @@ test('no subscriptions: monthly and yearly services are not offered, and their o
   assert.equal(res.status, 301);
   assert.equal(res.headers.get('location'), '/servicios');
 });
+
+test('the lawyer cannot quote under a published minimum, and charging under a published price takes a tick', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const quote = (id) => get('SELECT quote_amount FROM cases WHERE id = ?', id).quote_amount;
+  const c = browser();
+  let url = (await c.post('/empezar', { ...account('minfee@test.local'), service: 'compraventa', description: 'Compro un apartamento en Santo Domingo por 3 millones.' })).headers.get('location').split('#')[0];
+  let id = Number(url.split('/').pop());
+  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '45000', currency: 'DOP' });
+  assert.equal(quote(id), null);                                  // under the RD$60,000 minimum: refused
+  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '60000', currency: 'DOP' });
+  assert.equal(quote(id), 60000);
+  const d = browser();
+  url = (await d.post('/empezar', intake('below@test.local'))).headers.get('location').split('#')[0];
+  id = Number(url.split('/').pop());
+  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '30000', currency: 'DOP' });
+  assert.equal(quote(id), 50000);                                 // the published SRL price stays
+  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '30000', currency: 'DOP', below: '1' });
+  assert.equal(quote(id), 30000);
+});

@@ -84,9 +84,12 @@ const BY_ID = {
   'acta-cedula-suspendida': { dop: 35000 },
   'traduccion': { dop: 8500, per: b('por documento de hasta 3 páginas', 'per document of up to 3 pages') },
   'privacidad-trabajo': { dop: 25000 },
-  'divorcio-contencioso': { dop: 150000, per: STAGE },
-  'divorcio-conyuge-ausente': { dop: 150000 },
-  'divorcio-extranjeros': { dop: 75000 },
+  // The firm does not focus on divorces: they sit at the top of the market range (contested RD$120,000-400,000+;
+  // uncontested about RD$60,000-78,000 all in).
+  'divorcio-contencioso': { dop: 400000, per: STAGE },
+  'divorcio-conyuge-ausente': { dop: 400000 },
+  'divorcio-extranjeros': { dop: 80000 },
+  'divorcio-no-registrado': { dop: 80000 },
   'holding-familiar': { dop: 60000 },
   'cooperativa': { dop: 60000 },
   'sociedad-profesional': { dop: 50000 },

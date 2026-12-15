@@ -101,6 +101,20 @@ criminal tier (RD$200,000 per stage); a lower fee for victims may be wanted. No 
 Added sources: cuantomecuesta.com, divorce (April 2026), https://cuantomecuesta.com/rd/divorcio/ (search-result
 excerpt; the page could not be opened from this environment).
 
+## Third pass
+
+- **Divorces at the top of the market range**, since the firm does not focus on them:
+  - uncontested, for foreigners, and never pronounced or registered: RD$80,000 (the price guide's uncontested range is about RD$60,000–78,000 all in)
+  - contested: RD$400,000 per stage, and the same when the spouse cannot be found (the price guide's contested range is RD$120,000–400,000+)
+
+  Partition after divorce and provisional measures keep the litigation fee of RD$85,000 per stage.
+- **Third-party costs** (notary, process server, publications) are now named as separate next to every price, not only in the FAQ and the engagement terms.
+- **Quotes can no longer undercut what is published.** On a percentage service the lawyer cannot send a fee below its published minimum. On a fixed-price service, charging less than the published price needs the "Charge less than the published price" box ticked.
+- **Checked, no change:**
+  - Dollar prices use RD$59 per US$, while the Central Bank rate was RD$62.79 at the end of 2025 (elCaribe, 19 and 29 Dec 2025), so dollar clients pay about 6% more than peso clients, not less.
+  - The 323 document templates are free with an account but unpublished until the lawyer publishes them. Many overlap with paid services (NDAs, contracts, letters); decide which to publish with that in mind.
+- **For the lawyer:** percentage fees on what is recovered (30%) have no floor, so a small claim earns little; Ley 302-64 says an agreed share may not fall below the law's minimum fee for the work.
+
 ## Sources
 
 - Expat Focus, buying property in the Dominican Republic: https://www.expatfocus.com/dominican-republic/guide/dominican-republic-buying-property
@@ -117,3 +131,4 @@ excerpt; the page could not be opened from this environment).
 
 The figures from these pages were read from search-result excerpts; the pages themselves could not be opened from
 this environment, so check them before quoting.
+- elCaribe, dollar rate 29 Dec 2025: https://www.elcaribe.com.do/panorama/dinero/dolar-hoy-republica-dominicana-29-diciembre-2025/
