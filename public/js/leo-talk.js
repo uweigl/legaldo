@@ -71,33 +71,42 @@
 
   // ---- What he can answer without knowing the case ----
   var INTENTS = [
-    [/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hello|hi|hey|good (morning|afternoon|evening))\b/, function () { return [{ text: T('¡Hola! Cuénteme con sus palabras qué le pasa y le digo por dónde empezar.', 'Hello! Tell me in your own words what is going on and I will tell you where to start.') }]; }],
-    [/\b(quien eres|que eres|eres (un )?(robot|abogado|persona|humano|ia)|who are you|are you (a )?(robot|lawyer|human|person|ai))\b/, function () { return [{ text: T('Soy Leo, el búho de LeoDO. No soy abogado ni una persona: le ayudo a encontrar el servicio que necesita y a contarle su caso al abogado, que es quien le responde.', 'I am Leo, the LeoDO owl. I am not a lawyer or a person: I help you find the service you need and tell your case to the lawyer, who is the one who answers you.') }]; }],
-    [/\b(cuanto cuesta|cuanto cobran|precio|precios|tarifa|honorarios|how much|price|prices|cost|fees?)\b/, function () { return [{ text: T('Cada servicio tiene su precio publicado, fijo o en porcentaje. Dígame qué necesita y le enseño el suyo.', 'Every service has its price published, fixed or as a percentage. Tell me what you need and I will show you yours.'), links: [{ u: '/servicios', t: T('Ver todos los servicios y precios', 'See all services and prices') }] }]; }],
-    [/\b(hablar con (un |una )?(abogad[oa]|persona|humano|alguien)|llamar|telefono|whatsapp|cita|consulta|talk to (a )?(lawyer|person|human|someone)|call|appointment|consultation)\b/, function () { return [{ text: T('Claro. Puede agendar una consulta con el abogado, o enviarle su caso por escrito ahora mismo.', 'Of course. You can book a consultation with the lawyer, or send your case in writing right now.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation') }, { u: '/empezar', t: T('Enviar mi caso por escrito', 'Send my case in writing') }] }]; }],
-    [/\b(horario|abierto|abren|a que hora|hours|open)\b/, function () { return [{ text: D.office }]; }],
-    [/^(gracias|muchas gracias|mil gracias|thanks|thank you)\b/, function () { return [{ text: say('gratitude') || T('Con mucho gusto.', 'My pleasure.') }]; }]
+    [/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hello|hi|hey|good (morning|afternoon|evening))\b/, 'joy', function () { return [{ text: T('¡Hola! Cuénteme con sus palabras qué le pasa y le digo por dónde empezar.', 'Hello! Tell me in your own words what is going on and I will tell you where to start.') }]; }],
+    [/\b(quien eres|que eres|eres (un |una )?(robot|bot|abogad[oa]|persona|humano|real|ia|inteligencia artificial|maquina|chatgpt)|who are you|are you (a |an )?(robot|bot|lawyer|human|person|real|ai|chatgpt))\b/, 'shy', function () { return [{ text: T('Soy Leo, el búho de LeoDO. No soy abogado ni una persona, y tampoco una inteligencia artificial que inventa respuestas: respondo con lo que la firma tiene escrito, y lo que no sé se lo digo. Le ayudo a encontrar el servicio que necesita y a contarle su caso al abogado, que es quien le responde.', 'I am Leo, the LeoDO owl. I am not a lawyer or a person, nor an AI that makes answers up: I answer from what the firm has written, and when I do not know, I say so. I help you find the service you need and tell your case to the lawyer, who is the one who answers you.') }]; }],
+    [/\b(cuanto cuesta|cuanto cobran|precio|precios|tarifa|honorarios|how much|price|prices|cost|fees?)\b/, 'bright', function () { return [{ text: T('Cada servicio tiene su precio publicado, fijo o en porcentaje. Dígame qué necesita y le enseño el suyo.', 'Every service has its price published, fixed or as a percentage. Tell me what you need and I will show you yours.'), links: [{ u: '/servicios', t: T('Ver todos los servicios y precios', 'See all services and prices') }] }]; }],
+    [/\b(hablar con (un |una )?(abogad[oa]|persona|humano|alguien)|llamar|telefono|whatsapp|cita|consulta|talk to (a )?(lawyer|person|human|someone)|call|appointment|consultation)\b/, 'determined', function () { return [{ text: T('Claro. Puede agendar una consulta con el abogado, o enviarle su caso por escrito ahora mismo.', 'Of course. You can book a consultation with the lawyer, or send your case in writing right now.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation') }, { u: '/empezar', t: T('Enviar mi caso por escrito', 'Send my case in writing') }] }]; }],
+    [/\b(horario|abierto|abren|a que hora|hours|open)\b/, 'joy', function () { return [{ text: D.office }]; }],
+    [/^(gracias|muchas gracias|mil gracias|thanks|thank you)\b/, 'grateful', function () { return [{ text: say('gratitude') || T('Con mucho gusto.', 'My pleasure.') }]; }],
+    [/\b(que (dia|fecha) es hoy|que dia es|que hora es|what (day|date|time) is it|what is the date)\b/, 'bright', function () { var d = new Date(); return [{ text: T('Hoy es ', 'Today is ') + d.toLocaleDateString(en ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long' }) + T(', y son las ', ', and it is ') + d.toLocaleTimeString(en ? 'en-US' : 'es-DO', { hour: 'numeric', minute: '2-digit' }) + T('. La oficina digital está abierta: recibe casos a cualquier hora, todos los días.', '. The digital office is open: it takes cases at any hour, every day.') }]; }],
+    [/^(adios|chao|chau|bye|goodbye|hasta (luego|pronto|manana|la proxima)|nos vemos|see you)\b/, 'joy', function () { return [{ text: T('¡Hasta pronto! Aquí estaré, de día y de noche, cuando me necesite.', 'See you soon! I will be here, day and night, whenever you need me.') }]; }],
+    [/^(ok|okay|okey|vale|bien|bueno|perfecto|entendido|entiendo|listo|de acuerdo|ah ok|ya|got it|alright|fine|great|cool)( gracias| thanks)?$/, 'listening', function () { return [{ text: T('Perfecto. ¿Hay algo más en lo que le pueda ayudar?', 'Great. Is there anything else I can help you with?') }]; }],
+    [/^(ayuda|ayudame|ayudeme|help|help me|socorro)$/, 'determined', function () { return [{ text: T('Aquí estoy. Cuénteme con sus palabras qué le pasa y le digo por dónde empezar. También puede preguntarme por el precio, los pasos o los documentos de cualquier servicio.', 'I am here. Tell me in your own words what is going on and I will tell you where to start. You can also ask me about the price, steps or documents of any service.') }]; }],
+    [/\b(chistes?|cuentame algo gracioso|jokes?|make me laugh)\b/, 'shy', function () { return [{ text: T('Los chistes no son lo mío; lo mío es poner en orden los casos, con calma. ¿Hay algo en lo que le pueda ayudar?', 'Jokes are not my thing; mine is putting cases in order, calmly. Is there something I can help you with?') }]; }],
+    [/\b(eres (muy )?(lindo|bonito|precioso|tierno|inteligente|gracioso|el mejor)|que lindo|me (gustas|caes bien)|te quiero|you are (so )?(cute|smart|great|the best)|i like you|love you)\b/, 'shy', function () { return [{ text: T('Me sonrojo… gracias. ¿En qué le puedo ayudar?', 'I am blushing… thank you. How can I help you?') }]; }],
+    [/\b(estupido|idiota|tonto|inutil|no sirves|no sirve(s)? para nada|eres malo|stupid|idiot|useless|you suck)\b/, 'steady', function () { return [{ text: T('Siento no haberle entendido bien. Dígamelo con otras palabras y lo intento de nuevo, o envíele su caso directamente al abogado.', 'I am sorry I did not understand you well. Tell me in other words and I will try again, or send your case straight to the lawyer.'), links: [{ u: '/empezar', t: T('Enviar mi caso', 'Send my case') }] }]; }]
   ];
-  var STOP = /^(para|pero|como|cuando|donde|porque|quiero|necesito|tengo|hacer|hacerlo|hacerla|puedo|puede|pueden|saber|ahora|ayuda|ayudar|favor|gracias|esta|este|esto|esos|esas|unos|unas|desde|hasta|sobre|entre|tambien|muy|mas|que|los|las|del|con|por|una|uno|mis|sus|the|and|for|with|that|this|have|need|want|from|about|what|when|where|they|them|been|were|would|could|should)$/;
+  var STOP = /^(pagar|pagarle|nada|nadie|algo|para|pero|como|cuando|donde|porque|quiero|necesito|tengo|hacer|hacerlo|hacerla|puedo|puede|pueden|saber|ahora|ayuda|ayudar|favor|gracias|esta|este|esto|esos|esas|unos|unas|desde|hasta|sobre|entre|tambien|muy|mas|que|los|las|del|con|por|una|uno|mis|sus|the|and|for|with|that|this|have|need|want|from|about|what|when|where|they|them|been|were|would|could|should)$/;
 
   // The service a lawyer would think of first for each kind of matter; words in the text can refine it.
   var MAIN = { trabajo: ['prestaciones-reclamo'], alquiler: ['alquiler', 'desalojo'], familia: ['divorcio'], herencia: ['sucesion'], deuda: ['cobro'], accidente: ['accidente-transito'], inmueble: ['compraventa'], empresa: ['srl', 'marca'], migracion: ['residencia-temporal'], violencia: ['violencia'] };
-  var REFINE = [[/desaloj|evict/, 'desalojo'], [/marca|trademark/, 'marca'], [/no (quiere|acepta)|se niega|contested/, 'divorcio-contencioso'], [/accidente (de|en el) trabajo|work accident/, 'accidente-trabajo']];
-  var services = function (text, topic) {
+  var REFINE = [[/pension alimen\w*|manutencion|custodia|guarda|visitas|ver a (mis|mi|los) hij\w*|no me deja(n)? ver|child support|custody/, 'hijos'], [/hipoteca|mortgage|foreclos/, 'ejecucion-hipotecaria'], [/desaloj|evict/, 'desalojo'], [/marca|trademark/, 'marca'], [/no (quiere|acepta)|se niega|contested/, 'divorcio-contencioso'], [/accidente (de|en el) trabajo|work accident/, 'accidente-trabajo']];
+  var services = function (text, topic, strict) {
     if (!window.ldIndex) return Promise.resolve([]);
     return window.ldIndex().then(function (items) {
       var svc = items.filter(function (it) { return /^\/servicios#/.test(it.u); }), t = plain(text), out = [];
       var add = function (id) { var it = svc.filter(function (x) { return x.u === '/servicios#' + id; })[0]; if (it && out.indexOf(it) < 0) out.push(it); };
-      REFINE.forEach(function (r) { if (r[0].test(t)) add(r[1]); });
-      (MAIN[topic] || []).forEach(add);
+      if (!strict) { REFINE.forEach(function (r) { if (r[0].test(t)) add(r[1]); }); (MAIN[topic] || []).forEach(add); }
       if (!out.length) {
         // No known kind of matter: fall back to the words themselves, title matches first
-        var words = t.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 5 && !STOP.test(w); });
+        var words = t.split(/[^a-z0-9]+/).filter(function (w) { return (w.length >= 5 || (strict && w.length >= 3)) && !STOP.test(w); });
+        // strict: a question names the service ("¿cuánto cuesta una apostilla?"), so most of its words are in the title
+        if (strict) words = words.filter(function (w) { return !/(ar|er|ir)$/.test(w) || svc.some(function (it) { return plain(it.t).indexOf(w.slice(0, 5)) >= 0; }); });
+        var need = strict ? 3 * (words.length <= 3 ? Math.max(1, words.length) : Math.ceil(words.length * 2 / 3)) : 3;
         svc.map(function (it) {
           var title = plain(it.t), all = title + ' ' + plain(it.w), sc = 0;
-          words.forEach(function (w) { var stem = w.slice(0, Math.max(5, w.length - 2)); if (title.indexOf(stem) >= 0) sc += 3; else if (all.indexOf(stem) >= 0) sc += 1; });
+          words.forEach(function (w) { var stem = w.length < 5 ? w : w.slice(0, Math.max(5, Math.min(w.length - 2, 7))); if (w.length < 5 ? new RegExp('\\b' + w).test(title) : title.indexOf(stem) >= 0) sc += new RegExp('\\b' + w + '\\b').test(title) ? 4 : 3; else if (w.length >= 5 && all.indexOf(stem) >= 0) sc += 1; });
           return { it: it, sc: sc };
-        }).filter(function (x) { return x.sc >= 3; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 2).forEach(function (x) { out.push(x.it); });
+        }).filter(function (x) { return x.sc >= need; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 2).forEach(function (x) { out.push(x.it); });
       }
       return out.slice(0, 2).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →') }; });
     }).catch(function () { return []; });
@@ -108,17 +117,19 @@
   // src/service-steps.js); only the service id is fetched, never the person's words. ----
   var ASPECTS = [
     ['guarantee', /\b(garantiza\w*|garantia|me devuelve\w*|reembols\w*|devolucion|si (no )?(pierdo|gano|sale mal|se pierde)|guarantee\w*|refund\w*)\b/],
-    ['fees', /\b(tasas?|impuestos?|gastos del estado|government fees|taxes)\b/],
-    ['abroad', /\b(desde (el |la )?(exterior|extranjero|fuera|afuera|estados unidos|eeuu|usa|nueva york|new york|espana|europa|puerto rico|canada)|vivo (fuera|afuera|en el exterior|en el extranjero|en (estados unidos|eeuu|usa|espana|europa|canada))|viajar|tengo que ir|presencial\w*|from abroad|live abroad|travel|in person)\b/],
-    ['pay', /\b(como (pago|se paga|puedo pagar|le pago)|formas? de pago|cuotas|tarjeta|transferencia|mitades?|anticipo|pagar en partes|how (do i|can i|to) pay|installments?|credit card)\b/],
-    ['time', /\b(cuanto (tarda|dura|demora|tiempo|se tarda|se demora)|en cuanto tiempo|cuantos dias|cuantas semanas|how long|how many (days|weeks)|timeline)\b/],
+    ['fees', /\b(incluye\w* (los |las )?(tasas|impuestos)|(pagar|pago|paga|pagan) (los |las )?(impuestos|tasas)|(tasas|impuestos) (incluid\w*|aparte|adicional\w*|del estado)|hay que pagar (tasas|impuestos)|gastos del estado|government fees|(taxes|fees) included|include\w* (the )?(taxes|fees))\b/],
+    ['abroad', /\b(desde (el |la )?(exterior|extranjero|fuera|afuera|estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti)|(vivo|vivimos|estoy|resido|viviendo|estando) (fuera|afuera|en el exterior|en el extranjero|en (estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti))|viajar|tengo que ir|presencial\w*|from abroad|live abroad|travel|in person)\b/],
+    ['pay', /\b(como (pago|se paga|puedo pagar|le pago)|formas? de pago|cuotas|tarjeta|por transferencia|transferencia bancaria|mitades?|anticipo|pagar en partes|how (do i|can i|to) pay|installments?|credit card)\b/],
+    ['time', /\b(cuanto (tarda|dura|demora|tiempo (tarda|dura|demora|toma|lleva|se tarda)|se tarda|se demora)|en cuanto tiempo|en cuantos dias|cuantos dias (tarda|dura|demora|toma|lleva)|how long (does|will|is)|how many (days|weeks) (does|will)|timeline)\b/],
     ['docs', /\b(documentos?|papeles|que (necesito|debo|tengo que) (llevar|tener|presentar|enviar|mandar|entregar|subir)|what documents|which documents|papers|paperwork)\b/],
-    ['price', /\b(cuanto (cuesta|cobran|vale|sale|es|me cobran|me cuesta)|precio|honorarios|costo|tarifa|how much|price|cost)\b/],
+    ['price', /\b(cuanto (cuesta|cuestan|cobran|vale|sale|me cobran|me cuesta|me sale)|precio|honorarios|costo|tarifa|how much (is|does|do|would)|price|cost)\b/],
     ['includes', /\b(que incluye|incluye|que hacen|en que consiste|what does it include|what is included|included)\b/],
     ['steps', /\b(pasos?|paso a paso|proceso|procedimiento|tramites?|como (funciona|es el|se hace|se tramita|lo hago|hago|empiezo|inicio|se inicia|seria)|que (tengo|hay|debo) que hacer|que necesito|requisitos|steps?|process|procedure|how does it work|how do i|what do i need|requirements)\b/]
   ];
+  var NOT_ASPECT = /\b(me toca\w*|le toca\w*|me corresponde\w*|tengo derecho|cuanto tiempo tengo|hasta cuando (puedo|tengo)|plazo para|se me paso el plazo|how long do i have|am i entitled|do i get)\b/;
   var STRONG_STEPS = /\b(pasos?|paso a paso|proceso|procedimiento|steps?|process|procedure)\b/;
   var aspectsOf = function (p) {
+    if (NOT_ASPECT.test(p)) return [];
     // in the order they were asked: "¿cuánto cuesta y qué documentos necesito?" gets the price first
     var out = ASPECTS.map(function (a) { var m = p.match(a[1]); return m ? [a[0], m.index] : null; }).filter(Boolean).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
     if (STRONG_STEPS.test(p)) return ['steps'];                                   // "los pasos para apostillar un documento"
@@ -128,19 +139,29 @@
   };
   // These have the same answer for every service, so without one the firm's general FAQ answers them
   var GENERAL = { fees: 1, abroad: 1, pay: 1, guarantee: 1 };
-  var ASK_WORDS = /\b(cuales?|son|los|las|el|la|lo|de|del|para|por|un|una|mi|me|se|y|o|en|si|es|que|como|cuanto|cuanta|pasos?|paso a paso|proceso|procedimiento|tramites?|funciona|hace|hago|empiezo|inicio|tengo|hay|debo|hacer|necesito|requisitos|tarda|dura|demora|tiempo|cuesta|cobran|vale|sale|precio|honorarios|costo|incluye|documentos?|papeles|pago|pagar|tasas?|impuestos?|garantiza\w*|desde|exterior|puedo|puede|pueden|hacerlo|hacerla|tramitarlo|quiero|saber|tambien|ahora|esto|eso|este|esta|ese|esa|aqui|caso|servicio|viajar|ir|vivo|resultados?|ganar|gano|perder|pierdo|garantia|fuera|afuera|extranjero|travel|abroad|live|steps?|process|procedure|how|does|it|work|do|i|long|to|what|need|requirements|much|cost|price|include|documents|pay|the|of|for|a|an|my|is|can|this|that|service|case)\b/g;
+  var ASK_WORDS = /\b(cuales?|quien|quienes|donde|cuando|paga|pagan|son|los|las|el|la|lo|de|del|para|por|un|una|mi|me|se|y|o|en|si|es|que|como|cuanto|cuanta|pasos?|paso a paso|proceso|procedimiento|tramites?|funciona|hace|hago|empiezo|inicio|tengo|hay|debo|hacer|necesito|requisitos|tarda|dura|demora|tiempo|cuesta|cobran|vale|sale|precio|honorarios|costo|incluye|documentos?|papeles|pago|pagar|tasas?|impuestos?|garantiza\w*|desde|exterior|puedo|puede|pueden|hacerlo|hacerla|tramitarlo|quiero|saber|tambien|ahora|esto|eso|este|esta|ese|esa|aqui|caso|servicio|viajar|ir|vivo|resultados?|ganar|gano|perder|pierdo|garantia|fuera|afuera|extranjero|travel|abroad|live|steps?|process|procedure|how|does|it|work|do|i|long|to|what|need|requirements|much|cost|price|include|documents|pay|the|of|for|a|an|my|is|can|this|that|service|case)\b/g;
   var pageSvc = (location.pathname.match(/^\/servicios\/([a-z0-9-]+)\/?$/) || [])[1] || null;
   var facts = {};
   var factsFor = function (id) { return facts[id] || (facts[id] = fetch('/leo-pasos/' + encodeURIComponent(id), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })); };
   // Which service: one named in the question (its words first, then the kind of matter), else the page's, else the one he showed last
+  // What is left of a question once the asking is taken out: "¿cuánto cuesta una apostilla?" leaves "apostilla"
+  var restOf = function (text) {
+    var rest = plain(text);
+    ASPECTS.forEach(function (a) { rest = rest.replace(new RegExp(a[1].source, 'g'), ' '); });
+    return rest.replace(ASK_WORDS, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  };
+  var namesSomething = function (text) { return restOf(text).length >= 4; };
   var whichService = function (text, fallback) {
-    var rest = plain(text).replace(ASK_WORDS, ' ').replace(/\s+/g, ' ').trim();
-    if (rest.length < 4) return Promise.resolve(fallback ? pageSvc || asked.lastSvc || null : null);
-    return services(rest, null).then(function (found) { return found.length ? found : services(rest, Mind.understand(rest).topic); })
-      .then(function (found) { return found.length ? found[0].u.split('/').pop() : fallback ? pageSvc || asked.lastSvc || null : null; });
+    var rest = restOf(text);
+    if (rest.length < 4) return Promise.resolve(fallback === true || fallback === 'named' ? pageSvc || asked.lastSvc || null : null);
+    // 'named': the question itself must name the service; otherwise the kind of matter is enough
+    if (fallback === 'named') return services(rest, null, true).then(function (found) { return found.length ? found[0].u.split('/').pop() : null; });
+    var topic = Mind.understand(rest).topic;
+    return (topic ? services(rest, topic) : Promise.resolve([])).then(function (found) { return found.length ? found : services(rest, null); })
+      .then(function (found) { return found.length ? found[0].u.split('/').pop() : fallback === true ? pageSvc || asked.lastSvc || null : null; });
   };
   var svcAnswer = function (text, aspects, fallback) {
-    return whichService(text, fallback !== false).then(function (id) {
+    return whichService(text, fallback === undefined ? true : fallback).then(function (id) {
       if (!id) return false;
       return factsFor(id).then(function (d) {
         asked.lastSvc = d.id; keep();
@@ -152,7 +173,7 @@
           parts.push({ text: T('¿Empezamos?', 'Shall we start?'), links: [go, see] });
         } else {
           aspects.forEach(function (a) { if (d.facts[a]) parts.push({ text: d.facts[a] }); });
-          if (aspects.indexOf('abroad') >= 0) parts[parts.length - 1].links = [{ u: '/herramientas/desde-el-exterior', t: T('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?') }];
+          if (aspects.indexOf('abroad') >= 0) parts[parts.length - 1].links = [d.abroad || { u: '/herramientas/desde-el-exterior', t: T('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?') }];
           // the invitation to ask more is said once per service; after that the links ride on the answer
           if (!asked['more_' + d.id]) { asked['more_' + d.id] = 1; parts.push({ text: T('¿Quiere saber algo más de este servicio? Pregúnteme por los pasos, los documentos, el tiempo o cómo se paga.', 'Anything else about this service? Ask me about the steps, the documents, the time or how to pay.'), links: [see, go] }); }
           else { var last = parts[parts.length - 1]; last.links = (last.links || []).concat([see, go]); }
@@ -163,67 +184,121 @@
     }).catch(function () { return false; });
   };
 
+  // ---- Answers the firm has already written (/leo.json, built by src/leo-library.js) ----
+  // Every entry links to the page where it is published, so the person can read it in full.
+  var linksOf = function (d) {
+    var out = (d.l || []).slice(0, 2), seen = out.map(function (l) { return l.u; });
+    if (d.u && seen.indexOf(d.u) < 0 && seen.indexOf(d.u.split('#')[0]) < 0) out.push({ u: d.u, t: d.g ? T('Ver en el glosario', 'See it in the glossary') : T('Leer más', 'Read more') });
+    return out;
+  };
+  var pool = function (list, name) { return list[name] || (list[name] = list.filter(name === '_guide' ? function (d) { return d.d; } : function (d) { return !d.d; })); };
+  // The written answer, then (when a service is being talked about) what that service adds
+  var fromLibrary = function (text, exact) {
+    return library().then(function (list) {
+      var hit = Mind.rank(text, pool(list, '_main'));
+      if (!hit || !hit.sure || (exact && !(hit.all && hit.score >= 1.3))) return false;
+      // about "it" on a service's page ("¿qué incluye?"), only an answer about working with the firm comes before the service's own
+      if (exact === 'firm' && !hit.doc.p) return false;
+      // a glossary word answers a question about what it means, not every question that mentions it
+      if (hit.doc.g && hit.score < 1.2 && !/\b(que (es|son|significa)|what (is|are|does)|significado|definicion|meaning)\b/.test(plain(text))) return false;
+      var d = hit.doc, parts = [{ text: (d.g ? d.t + ': ' : '') + d.a, links: linksOf(d) }], id = pageSvc || asked.lastSvc;
+      var more = d.s && id ? factsFor(id).then(function (f) { if (f.facts[d.s]) parts.push({ text: (f.facts[d.s].indexOf(f.n) >= 0 ? '' : T('Para «' + f.n + '»: ', 'For “' + f.n + '”: ')) + f.facts[d.s], links: [{ u: f.u, t: T('Ver «' + f.n + '»', 'See “' + f.n + '”') }] }); }).catch(function () {}) : Promise.resolve();
+      return more.then(function () { pending = null; leoSays(feelFirst(parts), 'bright'); return true; });
+    });
+  };
+  // A passage of one of the guides, when no written question fits
+  var fromGuides = function (text) {
+    return library().then(function (list) {
+      var hit = Mind.rank(text, pool(list, '_guide'));
+      if (!hit || (hit.sure ? hit.score < 0.8 : hit.score < 1)) return false;
+      var d = hit.doc, links = linksOf(d).slice(0, 1);
+      if (d.sv) links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price') });
+      pending = null;
+      leoSays(feelFirst([{ text: T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ') + d.a, links: links }]), 'bright');
+      return true;
+    });
+  };
+  // A question that also carries a feeling ("¿qué pasa si mi papá murió sin testamento?") is answered after he says so
+  var feelNow = null;
+  var feelFirst = function (parts) {
+    var f = feelNow; feelNow = null;
+    if (f && /^(grief|harm|fear|shame|anger)$/.test(f) && !asked['f_' + f] && say(f)) { asked['f_' + f] = 1; return [{ text: say(f) }].concat(parts); }
+    return parts;
+  };
+  // Tries each way of answering in turn until one answers
+  var firstOf = function (steps) {
+    var i = 0;
+    var next = function () { if (i >= steps.length) return Promise.resolve(false); var r = steps[i++](); return Promise.resolve(r).then(function (ok) { return ok || next(); }, function () { return next(); }); };
+    return next();
+  };
+  var ENGLISH = /\b(the|you|your|is|are|do|does|how|what|can|my|where|when|have|speak|english|please|need|help)\b/g;
+  var FREE = /\b(gratis|gratuit\w*|sin costo|sin pagar|free|for free|pro bono)\b/;
+  var DO_YOU = /^(hacen|atienden|llevan|manejan|trabajan con|ven|tramitan|ofrecen|tienen (servicio|abogados?)|do you (do|handle|help with|take|offer)|can you (help|handle))\b/;
+
   var answer = function (text) {
-    var p = plain(text).trim();
-    // A question about a service (its steps, price, time, documents...): answered from that service's own data,
-    // unless what they wrote is the story of something painful, which comes first. A question about a service is
-    // still a question while he is waiting for a reply to his own.
-    // a consultation with the firm is not a service in the catalog: its questions go to the FAQ
-    var asks = p.length < 160 && !Mind.analyze(text).top && !answer.inner && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
+    var p = plain(text).trim(), feel = Mind.analyze(text);
     var isQ = /[?¿]/.test(text) || QUESTION.test(p);
-    // A question about a step of working with the firm ("¿cuándo pago?", "¿cómo subo los documentos?", "¿cómo
-    // firmo?"): the firm's own answer (config/leo-process.js), and, when a service is being talked about, what that
-    // service adds. Asked once per message; a story of something painful still comes first.
+    // Someone writing in English on the Spanish page: he offers the English site once
+    if (!en && !asked.lang && (p.match(ENGLISH) || []).length >= 2 && !/[ñáéíóú¿¡]/i.test(text)) {
+      asked.lang = 1; keep();
+      return leoSays([{ text: 'It looks like you write in English. The whole site, and I, can switch to English:', links: [{ u: location.pathname + '?hl=en', t: 'Switch to English' }] }], 'bright');
+    }
+    // A story of something painful comes first; a question that carries a feeling is still answered
+    var story = !!feel.top && !isQ;
+    feelNow = feel.top && isQ ? feel.top : null;
+    var asks = p.length < 160 && !answer.inner && !story && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
+    var short = p.length < 160 && !answer.inner && !story;
     // "¿qué documentos necesito?" asks which ones (the service's list), not how the portal takes them
     var which = /\b((que|cuales) (documentos|papeles)|(documentos|papeles) (necesito|piden|hacen falta|debo)|requisitos|what documents|which documents)\b/.test(p);
-    if ((isQ || p.length < 60) && !which && !answer.inner && !answer.procTried && p.length < 160 && !Mind.analyze(text).top) {
-      return library().then(function (list) {
-        var proc = list._proc || (list._proc = list.filter(function (d) { return d.p; }));
-        var hit = Mind.rank(text, proc);
-        if (!hit || !hit.sure) { answer.procTried = true; answer(text); answer.procTried = false; return; }
-        var d = hit.doc, parts = [{ text: d.a }], id = pageSvc || asked.lastSvc;
-        var more = d.s && id ? factsFor(id).then(function (f) { if (f.facts[d.s]) parts.push({ text: (f.facts[d.s].indexOf(f.n) >= 0 ? '' : T('Para «' + f.n + '»: ', 'For “' + f.n + '”: ')) + f.facts[d.s], links: [{ u: f.u, t: T('Ver «' + f.n + '»', 'See “' + f.n + '”') }] }); }).catch(function () {}) : Promise.resolve();
-        return more.then(function () { pending = null; leoSays(parts, 'bright'); });
-      });
-    }
+    var forService = asks.length && (!pending || isQ);
     if (asked.want && !asks.length && p.length < 80) {
       // he asked "¿de qué servicio?" and this is the reply
       var want = asked.want; asked.want = null; keep();
       return svcAnswer(text, want, false).then(function (ok) { if (!ok) { answer.inner = true; answer(text); answer.inner = false; } });
     }
-    if (asks.length && (!pending || isQ)) {
-      return svcAnswer(text, asks).then(function (ok) {
-        if (ok) { pending = null; return; }
-        if (asks.every(function (a) { return GENERAL[a]; })) {
-          // the same for every service: the firm's general answer
-          return factsFor('general').then(function (g) { leoSays(asks.map(function (a) { return { text: g.facts[a] }; }).concat(asks.indexOf('abroad') >= 0 ? [{ text: T('Para su trámite concreto:', 'For your specific procedure:'), links: [{ u: '/herramientas/desde-el-exterior', t: T('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?') }] }] : []), asks.indexOf('guarantee') >= 0 ? 'steady' : 'bright'); })
-            .catch(function () { answer.inner = true; answer(text); answer.inner = false; });
-        }
-        if (pending) { answer.inner = true; answer(text); answer.inner = false; return; }
-        asked.want = asks; keep();
-        leoSays([{ text: T('¿De qué servicio? Dígame cuál, por ejemplo «registrar una marca» o «un divorcio», y se lo explico.', 'Which service? Tell me which one, for example “register a trademark” or “a divorce”, and I will explain.') }], 'listening');
-      });
-    }
-    var QUICK_FACE = ['joy', 'shy', 'bright', 'determined', 'joy', 'grateful'];
-    var quick = function () { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) { leoSays(INTENTS[i][1](), QUICK_FACE[i]); return true; } return false; };
+    return firstOf([
+      // 0. a question the firm has answered in writing almost word for word ("¿es seguro enviar mis documentos?")
+      function () { return short && (isQ || p.length < 60) && !which && asks.indexOf('steps') < 0 && fromLibrary(text, asks.length && !namesSomething(text) ? 'firm' : true); },
+      // 1. a question about a service named in it: its price, time, documents, steps...
+      function () { return forService && svcAnswer(text, asks, 'named'); },
+      // 2. a question the firm has already answered in writing (how we work, the FAQ, the areas, the tools' rules)
+      function () { return short && (isQ || p.length < 60) && !which && fromLibrary(text); },
+      // 3. a question about a service known from the page or the conversation, or the same for every service
+      function () {
+        if (!forService) return false;
+        return svcAnswer(text, asks).then(function (ok) {
+          if (ok) { pending = null; return true; }
+          if (asks.every(function (a) { return GENERAL[a]; })) {
+            return factsFor('general').then(function (g) { leoSays(asks.map(function (a) { return { text: g.facts[a] }; }).concat(asks.indexOf('abroad') >= 0 ? [{ text: T('Para su trámite concreto:', 'For your specific procedure:'), links: [{ u: '/herramientas/desde-el-exterior', t: T('¿Puedo hacerlo desde el exterior?', 'Can I do it from abroad?') }] }] : []), asks.indexOf('guarantee') >= 0 ? 'steady' : 'bright'); return true; });
+          }
+          if (pending) return false;
+          asked.want = asks; keep();
+          leoSays([{ text: T('¿De qué servicio? Dígame cuál, por ejemplo «registrar una marca» o «un divorcio», y se lo explico.', 'Which service? Tell me which one, for example “register a trademark” or “a divorce”, and I will explain.') }], 'listening');
+          return true;
+        });
+      },
+      // 4. a passage of a guide
+      function () { return short && isQ && !pending && !DO_YOU.test(p.replace(/^[¿¡\s]+/, '')) && fromGuides(text); }
+    ]).then(function (done) { if (!done) { feelNow = null; rest(text, p, isQ, feel); } });
+  };
+
+  // Nothing written fits: small talk, a word he does not know, a question he cannot answer, or the story of a case
+  var rest = function (text, p, isQ, feel) {
+    var quick = function () { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i][0].test(p) && p.length < 60) { leoSays(INTENTS[i][2](), INTENTS[i][1]); return true; } return false; };
     var define = /\b(que (es|son|significa)|what (is|are|does))\b/.test(p);
-    // A general question ("¿cómo pago?", "¿qué es un pagaré?") gets the firm's own written answer, unless it is
-    // the reply to something he just asked or it tells the story of a case.
-    if (!pending && p.length < 110 && QUESTION.test(p) && (define || !Mind.understand(text).topic)) {
-      return library().then(function (list) {
-        var hit = Mind.rank(text, list);
-        if (!hit || !hit.sure) {
-          // Asked what a word means and he has nothing written: say so, and do not take it for their story
-          if (define && !quick()) leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary') }] }], 'confused');
-          else if (!define) quick() || tell(text);
-          return;
-        }
-        var d = hit.doc, links = (d.l || []).slice(0, 2);
-        links.push({ u: d.u, t: d.g ? T('Ver en el glosario', 'See it in the glossary') : T('Ver más preguntas', 'See more questions') });
-        leoSays([{ text: (d.g ? d.t + ': ' : '') + d.a, links: links }], 'bright');
-      });
-    }
-    if (!quick()) tell(text);
+    // "¿hacen casos penales?": yes, they take every case; the services closest to it
+    var doYou = isQ && !pending && p.length < 110 && !FREE.test(p) && DO_YOU.test(p.replace(/^[¿¡\s]+/, ''));
+    if (!doYou && (pending || !isQ || feel.top || p.length >= 110 || Mind.understand(text).topic)) { if (!quick()) tell(text); return; }
+    if (!doYou && quick()) return;
+    services(text, doYou ? Mind.understand(text).topic : null, !doYou).then(function (found) {
+      if (found.length) asked.lastSvc = found[0].u.split('/').pop();
+      if (doYou) return leoSays([{ text: found.length ? T('Sí: tomamos todos los casos. Estos son los servicios que más se parecen, con su precio:', 'Yes: we take every case. These are the closest services, with their price:') : T('Sí: tomamos todos los casos. Cuénteme qué necesita y le digo qué servicio encaja, con su precio.', 'Yes: we take every case. Tell me what you need and I will tell you which service fits, with its price.'), links: found }], 'determined');
+      if (found.length) return leoSays([{ text: T('Esto es lo que más se parece a lo que pregunta:', 'This is the closest to what you ask:'), links: found }, { text: T('Pregúnteme por su precio, sus pasos o sus documentos.', 'Ask me about its price, steps or documents.') }], 'bright');
+      if (define) return leoSays([{ text: T('Esa no la tengo escrita. Puede buscarla en el glosario, o preguntársela al abogado en una consulta.', 'I do not have that one written down. You can look it up in the glossary, or ask the lawyer in a consultation.'), links: [{ u: '/glosario', t: T('Abrir el glosario', 'Open the glossary') }] }], 'confused');
+      // He says plainly that he does not know, rather than guess
+      leoSays([{ text: T('Esa pregunta no la tengo escrita, y prefiero no adivinar. Puede buscar en las preguntas frecuentes y las guías, o hacérsela al abogado: él sí puede responderle.', 'I do not have that question written down, and I would rather not guess. You can look in the FAQ and the guides, or ask the lawyer: they can answer you.'),
+        links: [{ u: '/preguntas', t: T('Preguntas frecuentes', 'Frequently asked questions') }, { u: '/guias', t: T('Guías', 'Guides') }, { u: '/empezar', t: T('Preguntarle al abogado', 'Ask the lawyer') }] }], 'confused');
+    });
   };
 
   var tell = function (text) {

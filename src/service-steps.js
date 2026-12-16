@@ -68,7 +68,10 @@ function stepsFor(id, tr, L) {
     `When it is finished, we ask for the second half (RD$${num(s.price.dop - pay.half(s.price.dop))}) and tell you everything in your portal.`));
   else steps.push(tr('Al terminar, le avisamos y todo queda en su portal.', 'When it is finished, we let you know and everything stays in your portal.'));
 
-  return { id: s.id, n: L(s.name), u: `/servicios/${s.id}`, steps, legal: legalSteps(s.id, L), facts: factsOf(s, tr, L, { per, docs, recovery }) };
+  // the "from abroad" page for this kind of procedure, when there is one (src/tools.js ABROAD_TASKS)
+  const task = require('./tools').ABROAD_TASKS.find((t) => t.id !== 'otro' && t.services.includes(s.id));
+  const abroad = task ? { u: `/herramientas/desde-el-exterior/${task.id}`, t: tr(`${task.name.es} desde el exterior`, `${task.name.en} from abroad`) } : null;
+  return { id: s.id, n: L(s.name), u: `/servicios/${s.id}`, steps, legal: legalSteps(s.id, L), facts: factsOf(s, tr, L, { per, docs, recovery }), abroad };
 }
 
 // Short answers to the questions people ask most about a service. The general ones say what the firm's FAQ
@@ -97,8 +100,8 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`)
       : tr(`«${n}» no pide documentos de entrada; si su abogado necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if your lawyer needs one, I will ask you.`),
     includes: tr(`«${n}» incluye: ${L(s.summary).trim()}`, `“${n}” includes: ${L(s.summary).trim()}`),
-    fees: tr('No. El precio publicado son los honorarios de la firma. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) y los gastos de terceros son aparte, y se los detallamos antes de cada pago.',
-      'No. The published price is the firm’s fee. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) and third-party costs are separate, and we itemise them before each payment.'),
+    fees: tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
+      'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.'),
     pay: payHow,
     abroad: tr('Puede hacerlo desde donde viva: la consulta, la contratación, los documentos y el seguimiento no requieren viajar. Si su asunto exige una firma ante notario o en un consulado, o un poder para que alguien actúe por usted, se lo decimos desde el inicio.',
       'You can do it from wherever you live: the consultation, hiring, documents and follow-up do not require travel. If your matter needs a signature before a notary or at a consulate, or a power of attorney for someone to act for you, we tell you from the start.'),
@@ -111,8 +114,8 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
 function general(tr) {
   return {
     id: null, n: null, facts: {
-      fees: tr('No. El precio publicado son los honorarios de la firma. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) y los gastos de terceros son aparte, y se los detallamos antes de cada pago.',
-        'No. The published price is the firm’s fee. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) and third-party costs are separate, and we itemise them before each payment.'),
+      fees: tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
+        'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.'),
       abroad: tr('Puede hacerlo desde donde viva: la consulta, la contratación, los documentos y el seguimiento no requieren viajar. Si su asunto exige una firma ante notario o en un consulado, o un poder para que alguien actúe por usted, se lo decimos desde el inicio.',
         'You can do it from wherever you live: the consultation, hiring, documents and follow-up do not require travel. If your matter needs a signature before a notary or at a consulate, or a power of attorney for someone to act for you, we tell you from the start.'),
       pay: tr(`Por transferencia bancaria, desde su portal, donde sube una foto o un PDF del comprobante. Los honorarios fijos de RD$${num(pay.MIN.DOP)} o más se pagan en dos mitades: la primera cuando ya tenemos todo para empezar y la segunda al terminar. Los cobros y reclamaciones de dinero piden un anticipo que se descuenta de su porcentaje.`,

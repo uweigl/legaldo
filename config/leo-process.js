@@ -5,7 +5,8 @@
 // q: ways people ask it (Spanish, then English). svc: when a service is being talked about, Leo adds that
 // service's own answer of this kind (src/service-steps.js facts) after the general one.
 const b = (es, en) => ({ es, en });
-const MAX_MB = 15;   // src/cases.js MAX_FILE_MB (a test keeps them equal)
+const MAX_MB = 15;
+const SPLIT_MIN = ((require('./firm').split || {}).min || {}).DOP || 10000;   // src/pay.js   // src/cases.js MAX_FILE_MB (a test keeps them equal)
 
 module.exports = [
   { id: 'cuenta', q: ['¿Necesito crear una cuenta?', '¿Necesito cuenta?', '¿Tengo que registrarme para enviar mi caso?', '¿Tengo que registrarme?', '¿Cómo creo mi cuenta?', 'Do I need an account?', 'Do I have to register?'],
@@ -20,6 +21,10 @@ module.exports = [
   { id: 'cuando-pago', svc: 'pay', q: ['¿Cuándo tengo que pagar?', '¿Cuándo pago?', '¿Pago antes o después?', '¿Hay que pagar por adelantado?', 'When do I pay?', 'Do I pay up front?'],
     a: b('Después de contratar, cuando ya tenemos todo lo necesario para empezar: Leo le pide lo que falta, una cosa a la vez, y entonces le pedimos el pago inicial. Nada se cobra sin que usted lo acepte.',
       'After you hire, once we have everything needed to start: Leo asks for what is missing, one thing at a time, and then we ask for the first payment. Nothing is charged without your acceptance.') },
+  // src/pay.js: fixed fees from the minimum in config/firm.js go in two halves; percentages and periodic fees do not
+  { id: 'cuotas', svc: 'pay', q: ['¿Puedo pagar en cuotas?', '¿Puedo pagar a plazos?', '¿Puedo pagar en partes?', '¿Hay que pagarlo todo de una vez?', '¿Tienen financiamiento?', '¿Puedo pagar la mitad?', 'Can I pay in installments?', 'Can I pay in parts?', 'Do I have to pay it all at once?'],
+    a: b(`Los servicios de precio fijo desde RD$${SPLIT_MIN.toLocaleString('en-US')} se pagan en dos mitades: la primera cuando ya tenemos todo para empezar, y la segunda cuando su caso termina. Los de menor precio se pagan de una vez, y los que se cobran en porcentaje tienen su propio pago inicial. No hay cuotas mensuales ni financiamiento.`,
+      `Fixed-price services from RD$${SPLIT_MIN.toLocaleString('en-US')} are paid in two halves: the first once we have everything to start, and the second when your case is finished. Lower prices are paid at once, and percentage fees have their own starting payment. There are no monthly installments or financing.`) },
   { id: 'como-reporto', q: ['¿Cómo reporto mi pago?', '¿Dónde subo el comprobante?', 'Ya transferí, ¿ahora qué?', 'Ya pagué, ¿dónde subo el comprobante?', 'Ya hice la transferencia', '¿A qué cuenta transfiero?', 'How do I report my payment?', 'Where do I upload the receipt?', 'Which account do I transfer to?'],
     a: b('Transfiera a la cuenta que aparece dentro de su portal y suba ahí una foto o un PDF del comprobante. Lo verificamos y le confirmamos el pago en su portal. Los datos bancarios solo aparecen en su portal: desconfíe de cuentas distintas enviadas por correo o mensaje.',
       'Transfer to the account shown inside your portal and upload a photo or PDF of the receipt there. We verify it and confirm the payment in your portal. The bank details only appear in your portal: be wary of other accounts sent by email or message.') },
@@ -56,7 +61,7 @@ module.exports = [
   { id: 'saldo', svc: 'pay', q: ['¿Cuándo pago la segunda mitad?', '¿Cuándo pago el resto?', '¿Cómo pago el saldo?', 'When do I pay the second half?', 'How do I pay the balance?'],
     a: b('Cuando su caso termina, su portal le muestra el saldo. Se paga igual: por transferencia, subiendo el comprobante, y le confirmamos el pago en su portal.',
       'When your case is finished, your portal shows the balance. It is paid the same way: by transfer, uploading the receipt, and we confirm the payment in your portal.') },
-  { id: 'negociar', q: ['¿Me pueden hacer un descuento?', '¿El precio es negociable?', '¿Me pueden cobrar más después?', 'Can I get a discount?', 'Is the price negotiable?', 'Can the price go up later?'],
+  { id: 'negociar', q: ['¿Me pueden hacer un descuento?', '¿El precio es negociable?', '¿Me pueden cobrar más después?', '¿Tienen descuento para estudiantes?', '¿Tienen ofertas?', '¿Me lo dejan más barato?', '¿Hay descuento si contrato varios servicios?', 'Can I get a discount?', 'Do you have student discounts?', 'Is the price negotiable?', 'Can the price go up later?'],
     a: b('Los precios publicados son fijos y son los mismos para todos: no hay cotizaciones ni sorpresas. Los honorarios que usted acepta son los que paga, y nada se cobra sin su aceptación. Las tasas e impuestos del Estado van aparte y se los detallamos antes de cada pago.',
       'Published prices are fixed and the same for everyone: no quotes and no surprises. The fee you accept is the fee you pay, and nothing is charged without your acceptance. Government taxes and fees are separate and itemised before each payment.') },
   { id: 'compromiso', q: ['¿Enviar mi caso me compromete?', '¿Enviar el caso cuesta algo?', '¿Tengo que contratar si envío mi caso?', 'Does sending my case commit me?', 'Does it cost anything to send my case?'],
@@ -71,4 +76,41 @@ module.exports = [
   { id: 'quien', q: ['¿Quién lleva mi caso?', '¿Quién es mi abogado?', '¿Es un abogado de verdad?', 'Who handles my case?', 'Who is my lawyer?', 'Is it a real lawyer?'],
     a: b('Detrás de cada caso hay un abogado dominicano colegiado que lo revisa, lo firma y responde por él, desde Santo Domingo; en su portal ve su nombre. Yo, Leo, le ayudo a ordenar su caso, pero cada decisión legal la toma su abogado.',
       'Behind every case is a licensed Dominican lawyer who reviews it, signs it and answers for it, from Santo Domingo; you see their name in your portal. I, Leo, help you put your case in order, but every legal decision is made by your lawyer.') },
+  // ---- About the firm and about Leo (config/firm.js, config/faq.js, views/legal.ejs) ----
+  { id: 'donde', q: ['¿Dónde están ubicados?', '¿Dónde quedan?', '¿Cuál es su dirección?', '¿Dónde está la oficina?', '¿Tienen oficina física?', '¿Puedo ir a la oficina?', '¿De dónde son?', 'Where are you located?', 'What is your address?', 'Can I visit your office?'],
+    a: b('Estamos en Santo Domingo, pero somos una oficina de abogados digital: la consulta, la contratación, los documentos y el seguimiento son en línea, desde donde usted esté, y no hace falta venir. Si algún acto exige firmar ante notario o en un consulado, se lo decimos desde el inicio.',
+      'We are in Santo Domingo, but we are a digital law office: the consultation, hiring, documents and follow-up are online, from wherever you are, and there is no need to come in. If something must be signed before a notary or at a consulate, we tell you from the start.'),
+    l: [{ u: '/contacto', t: b('Contacto', 'Contact') }] },
+  { id: 'contacto', q: ['¿Cómo los contacto?', '¿Cómo me comunico con ustedes?', '¿Tienen teléfono?', '¿Tienen WhatsApp?', '¿Tienen correo?', '¿Cuál es su número?', 'How do I contact you?', 'Do you have a phone number?', 'Do you have WhatsApp?', 'What is your email?'],
+    a: b('Puede contarme su caso aquí, enviarlo por escrito a cualquier hora, o agendar una consulta con el abogado. Los demás medios están en la página de contacto.',
+      'You can tell me your case here, send it in writing at any hour, or book a consultation with the lawyer. The other ways to reach us are on the contact page.'),
+    l: [{ u: '/empezar', t: b('Enviar mi caso', 'Send my case') }, { u: '/contacto', t: b('Contacto', 'Contact') }] },
+  { id: 'leo', q: ['¿Qué puedes hacer?', '¿En qué me puedes ayudar?', '¿Para qué sirves?', '¿Qué sabes hacer?', '¿Cómo me ayudas?', 'What can you do?', 'How can you help me?', 'What do you do?'],
+    a: b('Le ayudo a encontrar el servicio que le sirve, con su precio; le explico los pasos, los documentos y el tiempo de cada servicio; respondo preguntas sobre cómo trabajamos y sobre temas legales comunes, con lo que la firma tiene escrito; y ordeno su caso para pasárselo a un abogado. Lo que no hago es dar una opinión legal: eso lo hace su abogado.',
+      'I help you find the service that fits, with its price; I explain the steps, documents and time of each service; I answer questions about how we work and about common legal topics, from what the firm has written; and I put your case in order to pass it to a lawyer. What I do not do is give a legal opinion: your lawyer does that.') },
+  { id: 'cancelar', q: ['¿Puedo cancelar mi caso?', '¿Puedo cancelar el servicio?', '¿Me devuelven el dinero si cancelo?', '¿Puedo arrepentirme?', '¿Y si ya no quiero seguir?', '¿Hacen reembolsos?', 'Can I cancel my case?', 'Can I get a refund?', 'What if I change my mind?'],
+    a: b('Antes de contratar no se compromete a nada: enviar su caso o ver el precio no le obliga, y puede no seguir. Si ya contrató y quiere parar, escríbale a su abogado desde su portal y le dice cómo queda según el trabajo hecho. Si es la firma la que declina su asunto, le devuelve los honorarios pagados.',
+      'Before hiring you are not committed to anything: sending your case or seeing the price does not bind you, and you can stop. If you already hired and want to stop, message your lawyer from your portal and they will tell you where things stand given the work done. If the firm is the one that declines your matter, it refunds the fee paid.'),
+    l: [{ u: '/terminos', t: b('Términos de servicio', 'Terms of service') }] },
+  { id: 'confiar', q: ['¿Cómo sé que no es una estafa?', '¿Son confiables?', '¿Esto es real?', '¿Son legítimos?', '¿Por qué debería confiar en ustedes?', 'Is this a scam?', 'Are you legit?', 'Why should I trust you?'],
+    a: b('Hace bien en preguntarlo. Los precios están publicados y nada se cobra sin que usted lo acepte en su portal. Los datos bancarios solo aparecen dentro de su portal, y cada documento firmado con nosotros se puede comprobar en el verificador. Detrás de cada caso hay un abogado dominicano colegiado, y en su portal ve su nombre.',
+      'You are right to ask. Prices are published and nothing is charged without your acceptance in your portal. The bank details only appear inside your portal, and every document signed with us can be checked in the verifier. Behind every case is a licensed Dominican lawyer, and you see their name in your portal.'),
+    l: [{ u: '/seguridad', t: b('Seguridad y confidencialidad', 'Security and confidentiality') }, { u: '/verificar', t: b('Verificar un documento', 'Verify a document') }] },
+  { id: 'experiencia', q: ['¿Cuántos años de experiencia tienen?', '¿Tienen experiencia?', '¿Quiénes son ustedes?', '¿Quién está detrás de LeoDO?', 'How much experience do you have?', 'Who are you guys?', 'Who is behind LeoDO?'],
+    a: b('Detrás de cada caso hay un abogado dominicano colegiado que lo revisa, lo firma y responde por él, desde Santo Domingo. Aquí puede conocer a la firma.',
+      'Behind every case is a licensed Dominican lawyer who reviews it, signs it and answers for it, from Santo Domingo. Here you can get to know the firm.'),
+    l: [{ u: '/nosotros', t: b('Sobre la firma', 'About the firm') }] },
+  // Código de Trabajo, arts. 455 y 456: the minimum wages are set by the Comité Nacional de Salarios
+  // Ley 277-04: the Oficina Nacional de Defensa Pública gives free defence in criminal cases
+  { id: 'gratis', q: ['¿Atienden gratis?', '¿Es gratis?', '¿Tienen abogados gratis?', '¿Hacen casos gratis?', 'No tengo dinero para un abogado', 'No puedo pagar un abogado', '¿Hay ayuda legal gratuita?', 'Is it free?', 'Do you work for free?', 'I cannot afford a lawyer'],
+    a: b('Nuestros servicios tienen precio: fijo y publicado, sin sorpresas, y los de mayor precio se pagan en dos mitades. Enviar su caso y ver el precio no cuesta nada. Si su caso es penal, la Oficina Nacional de Defensa Pública da defensa gratuita a quien no puede pagar un abogado.',
+      'Our services have a price: fixed and published, with no surprises, and the larger ones are paid in two halves. Sending your case and seeing the price costs nothing. If your case is criminal, the National Public Defence Office gives free defence to anyone who cannot afford a lawyer.'),
+    l: [{ u: '/servicios', t: b('Ver servicios y precios', 'See services and prices') }] },
+  { id: 'salario-minimo', q: ['¿Cuál es el salario mínimo?', '¿Cuánto es el salario mínimo?', '¿Cuánto es el sueldo mínimo en RD?', 'What is the minimum wage?', 'How much is the minimum wage in the DR?'],
+    a: b('No hay un solo salario mínimo: lo fija el Comité Nacional de Salarios por resolución, según el sector y el tamaño de la empresa, y cambia de tiempo en tiempo. Las tarifas vigentes las publica el Ministerio de Trabajo. Si le pagan por debajo del mínimo que le corresponde, cuénteme su caso.',
+      'There is no single minimum wage: the National Wage Committee sets it by resolution, by sector and company size, and it changes from time to time. The current rates are published by the Ministry of Labour. If you are paid below the minimum that applies to you, tell me your case.') },
+  { id: 'opinion', q: ['¿Qué opinas de mi caso?', '¿Qué opinan de mi caso?', '¿Qué me aconsejas?', '¿Qué harías tú?', '¿Tengo razón?', '¿Tengo un caso?', '¿Me conviene demandar?', 'What do you think of my case?', 'What would you advise?', 'Do I have a case?', 'Should I sue?'],
+    a: b('Eso se lo debe decir un abogado, no yo: yo no doy opiniones legales. Cuénteme qué pasó y se lo paso tal como lo escribió, o agende una consulta y lo hablan.',
+      'A lawyer should tell you that, not me: I do not give legal opinions. Tell me what happened and I will pass it on just as you wrote it, or book a consultation and talk it through.'),
+    l: [{ u: '/empezar', t: b('Enviar mi caso', 'Send my case') }] },
 ];

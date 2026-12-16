@@ -1,0 +1,78 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { rank } = require('../public/js/leo-mind');
+const { build, ALSO } = require('../src/leo-library');
+const faq = require('../config/faq');
+const T = require('../src/tools');
+
+const es = build((o) => (o && typeof o === 'object' ? o.es : o));
+const en = build((o) => (o && typeof o === 'object' ? o.en : o));
+const main = (docs) => docs.filter((d) => !d.d);
+const guides = (docs) => docs.filter((d) => d.d);
+
+test("leo's library: every answer is written, and links only to the site's own pages", () => {
+  for (const docs of [es, en]) {
+    assert.ok(docs.length > 500);
+    for (const d of docs) {
+      assert.ok(typeof d.q === 'string' && d.q.trim(), 'question');
+      assert.ok(typeof d.a === 'string' && d.a.trim().length > 10, 'answer to ' + d.q);
+      assert.doesNotMatch(d.a, /undefined|\[object/, d.q);
+      for (const l of [{ u: d.u }].concat(d.l || [])) if (l.u) assert.match(l.u, /^\/[a-z]/, d.q);
+    }
+  }
+  // the other ways of asking point at written questions that exist
+  const asked = faq.flat.map((x) => x.q.es).concat(Object.values(require('../config/area-content')).flatMap((a) => (a.faqs || []).map((f) => f.q.es)), Object.values(T.FAQS).flat().map((f) => f.q.es));
+  Object.keys(ALSO).forEach((q) => assert.ok(asked.includes(q), q));
+  // how long one has to claim is the deadlines tool's own rule
+  T.DEADLINES.forEach((x) => assert.ok(es.some((d) => d.id === 'dl:' + x.id && d.a.includes(x.art.es)), x.id));
+});
+
+test('leo finds the written answer to common questions, asked in other words', () => {
+  const cases = [
+    ['¿cuántos días de vacaciones me tocan?', /vacaciones/i],
+    ['¿qué es la regalía pascual?', /regal/i],
+    ['¿cuánto me toca de cesantía?', /cesant/i],
+    ['¿me tienen que pagar las vacaciones si renuncio?', /vacaciones/i],
+    ['¿hasta cuándo tienen que pagar el doble sueldo?', /doble sueldo/i],
+    ['¿cuánto tiempo tengo para reclamar las horas extra?', /horas extra/i],
+    ['¿cuánto tiempo tengo para reclamar un accidente?', /accidente/i],
+    ['¿quién paga el impuesto de transferencia?', /impuesto de transferencia/i],
+    ['¿cómo saco un acta de nacimiento?', /acta/i],
+    ['¿cómo renuevo mi pasaporte?', /pasaporte/i],
+    ['¿qué hago si no me pagan la pensión?', /pensi[oó]n/i],
+    ['¿puedo dejarle mis bienes a quien yo quiera?', /bienes/i],
+    ['¿los extranjeros pueden tener empresa en RD?', /extranjero/i],
+    ['¿qué pasa si alguien muere sin testamento?', /testamento/i],
+    ['¿dónde están ubicados?', /ubicados|d[oó]nde/i],
+    ['¿quién ve mis datos?', /datos|documentos/i],
+    ['¿trabajan los domingos?', /domingos|horario/i],
+    ['¿cuánto cobran por la primera consulta?', /consulta/i],
+    ['¿puedo pagar en cuotas?', /cuotas/i],
+    ['¿cuándo pago?', /cu[aá]ndo/i],
+    ['¿me devuelven el dinero si cancelo?', /cancel/i],
+    ['¿cómo sé que no es una estafa?', /estafa/i],
+    ['no tengo dinero para un abogado', /dinero|gratis/i],
+    ['¿cuál es el salario mínimo?', /salario m[ií]nimo/i],
+    ['¿qué significa usufructo?', /usufructo/i]
+  ];
+  for (const [q, re] of cases) {
+    const r = rank(q, main(es));
+    assert.ok(r && r.sure, 'answers: ' + q);
+    assert.match(r.doc.q, re, q + ' → ' + (r && r.doc.q));
+  }
+  const r = rank('What is a deslinde?', main(en));
+  assert.ok(r && r.sure && /deslinde/i.test(r.doc.q));
+  assert.match(rank('When do I pay?', main(en)).doc.q, /when/i);
+  // a guide passage when no written question fits
+  assert.match(rank('¿cuál es la diferencia entre SRL y EIRL?', guides(es)).doc.u, /persona-fisica-eirl-o-srl|srl-eirl-sas/);
+});
+
+test('leo does not answer what he has not got written, and the most specific word decides', () => {
+  for (const q of ['¿quién ganó la serie del caribe?', '¿se puede pagar desde el extranjero?', 'hola como estas']) {
+    const r = rank(q, main(es));
+    assert.ok(!r || !r.sure, q + ' → ' + (r && r.doc.q));
+  }
+  // "¿cuánto tarda una apostilla?" is not answered with how long a residency takes
+  const r = rank('¿cuánto tarda una apostilla?', main(es));
+  assert.ok(!r || !/residencia/i.test(r.doc.q));
+});

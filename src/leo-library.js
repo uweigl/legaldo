@@ -1,0 +1,78 @@
+// Everything the firm has written that Leo can answer from, as one list of { q, a, ... } entries for /leo.json.
+// Leo matches a question against q (and a) in the visitor's browser: nothing they write is sent anywhere.
+//
+// Nothing here is new law: each answer is a text the site already publishes (FAQ, glossary, area pages, the tools'
+// questions and sourced rules, the guides), with a link to where it is published.
+//   p: 1   the steps of working with the firm and questions about the firm (config/leo-process.js), asked first
+//   g: 1   a glossary term
+//   d: 1   a passage of a guide: tried last, because a passage answers less directly than a written question
+//   s      when a service is being talked about, which of that service's facts to add (src/service-steps.js)
+//   id     entries with the same id are ways of asking the same thing, never rivals
+const T = require('./tools');
+const guides = require('../config/guides');
+const glossary = require('../config/glossary');
+const faq = require('../config/faq');
+const areas = require('../config/area-content');
+const services = require('../config/services');
+
+// Other ways people ask questions the site already answers (keyed by the Spanish question in the FAQ, an area page or a tool)
+const ALSO = {
+  '¿Quién puede ver mis documentos?': ['¿Quién ve mis datos?', '¿Quién ve mis documentos?', '¿Es seguro enviar mis documentos?', '¿Mis datos están seguros?', '¿Qué hacen con mis datos?', '¿Es seguro subir mi cédula?', 'Who sees my data?', 'Is it safe to send my documents?', 'Is my data safe?'],
+  '¿Lo que cuento es confidencial?': ['¿Mi información es privada?', '¿Mis datos son privados?', '¿Es confidencial?', '¿Lo que le escribo es privado?', '¿Alguien más se va a enterar?', 'Is this confidential?', 'Is what I write private?'],
+  '¿En qué horario está abierta la oficina?': ['¿Trabajan los domingos?', '¿Trabajan los fines de semana?', '¿Están abiertos?', '¿A qué hora abren?', '¿A qué hora cierran?', '¿Atienden de noche?', 'Are you open on Sundays?', 'Are you open today?', 'What are your hours?', 'Are you open at night?'],
+  '¿Cuánto dura y cuánto cuesta la consulta?': ['¿Cuánto cobran por la primera consulta?', '¿La consulta es gratis?', '¿Cuánto cuesta hablar con un abogado?', '¿Cobran la consulta?', 'Is the consultation free?', 'How much does it cost to talk to a lawyer?'],
+  '¿Cómo sé que los datos bancarios son los correctos?': ['¿Cómo sé que la cuenta es de ustedes?', 'How do I know the bank account is yours?'],
+  '¿La consulta es por videollamada o por teléfono?': ['¿La consulta es por zoom?', '¿Me llaman por teléfono?', 'Is the consultation by video?'],
+  '¿Atienden en inglés?': ['¿En qué idiomas atienden?', '¿Hablan inglés?', 'Do you speak English?', 'What languages do you speak?'],
+  '¿Me pagan las vacaciones que no tomé?': ['¿Me tienen que pagar las vacaciones si renuncio?', '¿Me pagan las vacaciones si renuncio?', '¿Pierdo mis vacaciones si me voy?', 'Do they pay my vacation if I resign?'],
+  'Mi asunto no aparece en la lista de servicios. ¿Qué hago?': ['No encuentro mi caso en la lista', 'No veo mi servicio', 'My matter is not on the list']
+};
+
+function build(L) {
+  const docs = [];
+  // one written question, and the other ways of asking it
+  const add = (q, d) => {
+    d.q = L(q);
+    const also = ALSO[q.es];
+    if (also) { d.id = 'w:' + q.es; also.forEach((x) => docs.push(Object.assign({}, d, { q: x }))); }
+    docs.push(d);
+  };
+  faq.groups.forEach((g) => g.items.forEach((it) => add(it.q, { a: L(it.a), u: '/preguntas#' + g.id, l: (it.links || []).map((x) => ({ u: x.href, t: L(x.label) })) })));
+  glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en && g.en !== g.term ? g.en + ' (' + g.term + ')' : g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
+  // How each step of working with the firm goes, and questions about the firm: one entry per way of asking
+  require('../config/leo-process').forEach((p) => p.q.forEach((q) => docs.push({ q, a: L(p.a), id: 'p:' + p.id, s: p.svc || null, p: 1, l: (p.l || []).map((x) => ({ u: x.u, t: L(x.t) })) })));
+  // The questions answered on each practice area's page
+  Object.entries(areas).forEach(([id, area]) => {
+    const name = (services.areas.find((a) => a.id === id) || {}).name;
+    (area.faqs || []).forEach((f) => add(f.q, { a: L(f.a), k: name ? L(name) : '', u: '/areas/' + id, l: [{ u: '/areas/' + id, t: name ? L(name) : L(area.h1) }] }));
+  });
+  // The questions answered on each free tool's page, with their sources (Labour Code articles and so on)
+  const tool = (id) => T.catalog.find((t) => t.id === id);
+  Object.entries(T.FAQS).forEach(([id, list]) => list.forEach((f) => add(f.q, { a: L(f.a), k: tool(id) ? L(tool(id).name) : '', u: '/herramientas/' + id, l: tool(id) ? [{ u: '/herramientas/' + id, t: L(tool(id).name) }] : [] })));
+  const pages = T.questionPages();
+  // How long one has to claim, by kind of claim (the same rule and article the deadlines tool uses)
+  T.DEADLINES.forEach((x) => {
+    const page = pages.find((p) => p.tool === 'plazos-para-reclamar' && p.id === x.id), u = page ? page.path : '/herramientas/plazos-para-reclamar';
+    const span = x.months % 12 ? L({ es: x.months + (x.months === 1 ? ' mes' : ' meses'), en: x.months + (x.months === 1 ? ' month' : ' months') }) : L({ es: x.months / 12 + (x.months === 12 ? ' año' : ' años'), en: x.months / 12 + (x.months === 12 ? ' year' : ' years') });
+    const svc = services.byId && services.byId[x.service];
+    docs.push({ q: (page ? L(page.title) + ' ' : '') + L(x.name), id: 'dl:' + x.id, u, k: svc ? L(svc.name) : '',
+      a: L({ es: `${x.name.es}: por regla general, ${span} desde ${x.from.es} (${x.art.es}). Hay casos en que el plazo se cuenta distinto o se interrumpe: si está cerca, no espere y cuénteselo al abogado.`,
+        en: `${x.name.en}: as a general rule, ${span} from ${x.from.en} (${x.art.en}). In some cases the period is counted differently or interrupted: if you are close to it, do not wait and tell the lawyer.` }),
+      l: [{ u, t: L({ es: '¿Hasta cuándo puedo reclamar?', en: 'How long do I have to claim?' }) }] });
+  });
+  // Government procedures: where each is done and what it costs (the requirements tool, with the official link)
+  T.PROCEDURES.forEach((x) => {
+    const page = pages.find((p) => p.tool === 'requisitos-tramites' && p.id === x.id), u = page ? page.path : '/herramientas/requisitos-tramites';
+    docs.push({ q: (page ? L(page.title) + ' ' : '') + L(x.name), u,
+      a: L({ es: `${x.name.es}: se tramita en ${x.office.es}. Costo: ${x.fee.es}`, en: `${x.name.en}: handled by ${x.office.en}. Cost: ${x.fee.en}` }),
+      l: [{ u, t: L({ es: 'Ver los requisitos', en: 'See the requirements' }) }] });
+  });
+  pages.filter((p) => p.tool === 'pension-alimentaria' && p.description).forEach((p) => docs.push({ q: L(p.title), u: p.path, l: [{ u: p.path, t: L(p.title) }],
+    a: L({ es: 'Lo explicamos paso a paso en esta página: ', en: 'We explain it step by step on this page: ' }) + L(p.description).replace(/\s*(Paso a paso|Qué hacer|Step by step|What to do)\.?\s*$/i, '') }));
+  // The guides, passage by passage
+  guides.forEach((g) => g.sections.forEach((s) => docs.push({ q: L(s[0]) + ' · ' + L(g.title), a: L(s[1]), u: '/guias/' + g.id, d: 1, sv: g.service || null,
+    l: [{ u: '/guias/' + g.id, t: L(g.title) }] })));
+  return docs;
+}
+
+module.exports = { build, ALSO };

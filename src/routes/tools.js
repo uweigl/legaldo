@@ -37,12 +37,8 @@ r.get('/buscar.json', (req, res) => {
 // What Leo can answer on his own: the questions and glossary the firm has already written and the lawyer reviews.
 // He matches a visitor's question against these in the browser; the visitor's words are never sent here.
 r.get('/leo.json', (req, res) => {
-  const L = res.locals.L, docs = [];
-  require('../../config/faq').groups.forEach((g) => g.items.forEach((it) => docs.push({ q: L(it.q), a: L(it.a), u: '/preguntas#' + g.id, l: (it.links || []).map((x) => ({ u: x.href, t: L(x.label) })) })));
-  glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en || g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
-  // How each step of working with the firm goes (config/leo-process.js): one entry per way of asking, one answer
-  require('../../config/leo-process').forEach((p) => p.q.forEach((q) => docs.push({ q, a: L(p.a), id: 'p:' + p.id, s: p.svc || null, p: 1 })));
-  res.set('Cache-Control', 'private, max-age=300').json(docs);
+  // Everything the firm has written that Leo answers from (src/leo-library.js); matched in the browser
+  res.set('Cache-Control', 'private, max-age=300').json(require('../leo-library').build(res.locals.L));
 });
 
 // The step-by-step of one service, for Leo (src/service-steps.js). Only the service id comes in, never the visitor's words.

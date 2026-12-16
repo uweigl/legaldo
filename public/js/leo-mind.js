@@ -85,6 +85,7 @@
   // How strongly each feeling pulls the writer's mood: [warmth, energy]
   var TONE = { grief: [-0.9, 0.3], harm: [-0.9, 0.6], fear: [-0.7, 0.8], anger: [-0.6, 0.9], confusion: [-0.3, 0.5], shame: [-0.5, 0.4], joy: [0.9, 0.8], dream: [0.7, 0.7], family: [0.1, 0.4], gratitude: [0.6, 0.4], hope: [0.4, 0.5] };
   var NEGATION = /\b(no|nunca|nadie|ningun\w*|ni|sin|tampoco|jamas|not|never|no one|nobody|without|didn't|did not|hasn't|has not|isn't|is not|wasn't|was not)\b/;
+  var TROUBLE = /\b(despid\w*|despedir\w*|botar\w*|me botaron|echaron|demand\w*|problemas?|pelea\w*|divorci\w*|no quiere|se niega|deudas?|estafa\w*|fired|sued|problems?|dispute)\b/;
   var EMPHASIS = /\b(muy|demasiado|mucho|muchisimo|tan|urgente|urge|ya no aguanto|very|so much|really|extremely|urgent)\b/g;
   // "no se que hacer" and "no me pagan" contain a no that belongs to the phrase; these feelings ignore negation.
   var NEGATION_FREE = { confusion: true, anger: true, fear: false };
@@ -103,6 +104,8 @@
       }
       if (score) { feelings[name] = Math.min(2.5, score); total += feelings[name]; }
     });
+    // a baby, a wedding or a new home is not joy when it comes with a dismissal or a dispute ("me botaron embarazada")
+    if (feelings.joy && TROUBLE.test(t)) { total -= feelings.joy; delete feelings.joy; }
     var emphasis = (t.match(EMPHASIS) || []).length;
     var bangs = (raw.match(/!/g) || []).length;
     var letters = raw.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, ''), caps = letters.length > 12 ? letters.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').length / letters.length : 0;
@@ -131,7 +134,7 @@
       ['fecha', DATE], ['tiempo', DURATION], ['salario', /\b(salario|sueldo|ganaba|gano|me pagaban|me pagan|salary|i earn\w*|paid me)\b[^.]{0,40}\d|\d[^.]{0,25}\b(mensual\w*|quincenal\w*|al mes|a month|monthly)\b/], ['motivo', /\b(porque|sin motivo|sin causa|sin explic\w*|sin razon|no me (dieron|dio|explicaron|dijeron) (ningun\w* |el |la )?(motivo|razon|causa|explicacion|nada)|me dieron (una )?carta|carta de (despido|desahucio)|embaraz\w*|renunci\w*|dijeron que|alegan\w*|because|no reason|without cause|pregnan\w*|resign\w*|they said)\b/]] },
     { id: 'alquiler', re: /\b(alquil\w*|inquilin\w*|caser[oa]|arrendamiento|la renta|desaloj\w*|deposito|landlord|tenant|lease|my rent|evict\w*)\b/, facts: [
       ['contrato', /\b(contrato|por escrito|escrito|verbal|de palabra|written|lease|verbal)\b/], ['tiempo', DURATION], ['monto', MONEY]] },
-    { id: 'familia', re: /\b(divorci\w*|separa\w+|pension aliment\w*|manutencion|custodia|guarda|regimen de visitas|divorce|custody|child support|alimony)\b/, facts: [
+    { id: 'familia', re: /\b(divorci\w*|separa\w+|pension aliment\w*|manutencion|custodia|guarda|regimen de visitas|no me deja(n)? ver|ver a (mis|mi|los|nuestros) hij\w*|divorce|custody|child support|alimony)\b/, facts: [
       ['hijos', /\b(hij[oa]s?|nin[oa]s?|menor(es)?|bebe|sin hijos|no tenemos hijos|child(ren)?|kids?|no kids|no children)\b/], ['acuerdo', /\b(mutuo|de acuerdo|no quiere|se niega|no acepta|agree\w*|refus\w*|contested|uncontested)\b/], ['tiempo', DURATION]] },
     { id: 'herencia', re: /\b(herenc\w*|sucesion|testamento|hered\w*|determinacion de herederos|inherit\w*|estate|heirs?)\b|\b(fallec\w*|murio|died|passed away)\b[^.]{0,60}\b(casa|terreno|bienes|cuenta|propiedad|house|property|land)\b/, facts: [
       ['testamento', /\b(testamento|sin testar|no dejo nada escrito|a will|no will|intestate)\b/], ['bienes', /\b(casa|terreno|solar|apartamento|finca|cuenta|vehicul\w*|carro|negocio|bienes|house|land|apartment|account|car|property)\b/], ['herederos', /\b(herman\w*|hij[oa]s?|viud\w*|espos\w*|somos \w+|heirs?|siblings?|brothers?|sisters?|widow\w*)\b/]] },
@@ -444,9 +447,37 @@
   // ---- 1e. Finding an answer the firm has already written ----------------------------------------------
   // docs: [{ q, a, ... }]. Scores each by the rare words it shares with the question (words in the stored
   // question count double) and returns the best one only when most of what was asked is covered.
-  var STOPW = {}; 'que como cuando donde cual cuales quien para por con sin los las una uno unos unas del al es son esta estan este esto esa ese eso hay puedo puede pueden tengo tiene tienen debo debe hace hacer hago ser mi mis su sus me se le lo la el en de y o a si no mas muy ya pero porque sobre entre desde hasta tambien necesito quiero quisiera saber usted ustedes the a an and or of to in on for with is are do does can i my me you your it this that what how when where which who if not be have has need want know about'.split(' ').forEach(function (w) { STOPW[w] = 1; });
-  var stem = function (w) { return w.length > 6 ? w.slice(0, 6) : w.length > 4 ? w.replace(/(es|s|a|o)$/, '') : w; };
-  var terms = function (text) { return norm(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(stem); };
+  var STOPW = {}; 'que cual cuales tener tenga tenemos significa significan significado quiere decir mean means meaning para por con sin los las una uno unos unas del al es son esta estan este esto esa ese eso hay puedo puede pueden tengo tiene tienen debo debe hace hacer hago ser mi mis su sus me se le lo la el en de y o a si no mas muy ya pero porque sobre entre desde hasta tambien necesito quiero quisiera saber usted ustedes the a an and or of to in on for with is are do does can i my me you your it this that what which if not be have has need want know about'.split(' ').forEach(function (w) { STOPW[w] = 1; });
+  var stem = function (w) { if (w.length > 4) w = w.replace(/(es|s)$/, ''); return w.length > 6 ? w.slice(0, 6) : w.length > 4 ? w.replace(/[ao]$/, '') : w; };
+  // Words that ask the same thing are read as one: "¿cuánto cobran?" finds "¿cuánto cuesta?"
+  var SYN = {};
+  [['cuesta', 'cuestan costo costos cobran cobra cobrar cobrarian cobrarme cobrais precio precios vale valen tarifa tarifas honorarios cost costs price prices fee fees charge charges'],
+    ['tarda', 'tardan demora demoran dura duran duracion tardaria demoraria takes'],
+    ['despido', 'despidieron despidio despedido despedida despedir despiden botaron boto botado botada botan echaron fired dismissed dismissal'],
+    ['ubicacion', 'ubicados ubicadas ubicado ubicada direccion localizados quedan located location address'],
+    ['contacto', 'contactar contactarlos contactarles comunicarme comunicar comunico escribirles llamarles contact reach'],
+    ['abogado', 'abogada abogados abogadas licenciado licenciada lawyer lawyers attorney attorneys'],
+    ['empresa', 'compania companias sociedad sociedades negocio negocios company companies business businesses'],
+    ['hijos', 'hijo hija hijas ninos ninas nino nina menores children child kids kid'],
+    ['pago', 'pagar pagos pague pagan pagamos payment payments pay paying'],
+    ['fallece', 'muero muera mueren morir fallezca murio fallecio fallecido fallecida fallecer fallecen muere muerto muerta died dies dead deceased'],
+    ['herencia', 'herencias heredar herederos heredero heredera heredo herede hereditaria inheritance inherit inherited heirs heir'],
+    ['empleador', 'jefe patron patrono empleadores employer boss'],
+    ['alquiler', 'alquileres renta arrendamiento alquilar alquilo rent renting lease'],
+    ['propietario', 'propietaria dueno duena casero casera landlord owner'],
+    ['inquilino', 'inquilina inquilinos tenant tenants'],
+    ['alimentaria', 'alimenticia alimentos alimentaria manutencion'],
+    ['pedir', 'pide pido piden pida solicitar solicito solicita'],
+    ['toca', 'tocan toco tocaria corresponde corresponden correspondo'],
+    ['renovar', 'renuevo renueva renuevan renovacion renew renewal'],
+    ['sacar', 'saco saca sacarlo sacarla obtener obtengo conseguir consigo get obtain'],
+    ['divorcio', 'divorciarme divorciarse divorciar divorciarnos divorce divorced'],
+    ['casa', 'apartamento vivienda hogar propiedad propiedades inmueble inmuebles home house apartment property']
+  ].forEach(function (g) { g[1].split(' ').forEach(function (w) { SYN[w] = g[0]; }); });
+  var bare = function (w) { return SYN[w] ? w : w.replace(/^(\w{3,}(ar|er|ir))(le|les|lo|la|los|las|me|se|nos)$/, '$1'); };
+  var terms = function (text) { return norm(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(function (w) { w = bare(w); return stem(SYN[w] || w); }); };
+  // Words that say what kind of answer is wanted (how much, how long, when) count for less than what it is about
+  var WEAK = {}; 'when how where who como cuando donde quien cuanto cuanta cuantos cuantas cuesta tarda tiempo pasa toca tocan dias meses anos semanas existe hacen saber decir sirve mejor long much many'.split(' ').forEach(function (w) { WEAK[stem(SYN[w] || w)] = 1; });
   function rank(query, docs) {
     var qt = terms(query), uniq = {}; qt.forEach(function (w) { uniq[w] = 1; }); qt = Object.keys(uniq);
     if (!qt.length || !docs || !docs.length) return null;
@@ -454,18 +485,25 @@
       var df = {}; docs._ix = docs.map(function (d) { var q = {}, a = {}; terms(d.q).forEach(function (w) { q[w] = 1; }); terms((d.k || '') + ' ' + d.a).forEach(function (w) { a[w] = 1; }); Object.keys(Object.assign({}, a, q)).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); return { q: q, a: a }; });
       docs._df = df;
     }
-    var idf = function (w) { return Math.log(1 + docs.length / (1 + (docs._df[w] || 0))); };
+    var idf = function (w) { return Math.log(1 + docs.length / (1 + (docs._df[w] || 0))) * (WEAK[w] ? 0.4 : 1); };
     var total = 0; qt.forEach(function (w) { total += idf(w); });
-    var best = null, bestScore = 0, second = 0;
+    // The most specific word asked about (the rarest one the library knows) must be in the answer:
+    // "¿cuánto tarda una apostilla?" is not answered by "¿cuánto tarda una residencia?"
+    var key = null, strong = qt.filter(function (w) { return docs._df[w] && !WEAK[w]; });
+    strong.forEach(function (w) { if (!key || idf(w) > idf(key)) key = w; });
+    var spare = Math.floor(strong.length / 3);
+    var best = null, bestScore = 0, second = 0, bestFull = false, bestAll = false;
     docs._ix.forEach(function (ix, n) {
       var got = 0, inQ = 0, hits = 0;
       qt.forEach(function (w) { if (ix.q[w]) { got += idf(w); inQ += idf(w); hits++; } else if (ix.a[w]) { got += idf(w) * 0.6; hits++; } });
-      var qsize = Object.keys(ix.q).length || 1, cover = got / total, score = cover + 0.5 * (inQ / total) * Math.min(1, qt.length / qsize);
+      var qsize = Object.keys(ix.q).length || 1, cover = got / total, score = cover + 0.5 * (inQ / total) * Math.min(1, qt.length / qsize) + (inQ >= total - 1e-9 ? 0.15 : 0);
       var same = best && docs[n].id && docs[n].id === best.id;   // another way of asking the same thing is no rival
-      if ((hits >= 2 || qsize <= 2) && cover >= 0.55 && inQ > 0 && score > bestScore) { if (!same) second = bestScore; bestScore = score; best = docs[n]; }
+      var missing = strong.filter(function (w) { return !ix.q[w] && !ix.a[w]; }).length;
+      if ((hits >= 2 || qsize <= 2 || (strong.length === 1 && qt.length <= 2 && ix.q[key])) && cover >= 0.55 && inQ > 0 && (!key || ix.q[key] || ix.a[key] || cover >= 0.7) && missing <= spare && score > bestScore) { if (!same) second = bestScore; bestScore = score; best = docs[n]; bestFull = !!key && strong.every(function (w) { return ix.q[w]; }); bestAll = inQ >= total - 1e-9; }
       else if (score > second && score <= bestScore && !same) second = score;
     });
-    return best ? { doc: best, score: bestScore, sure: bestScore - second > 0.08 } : null;
+    // all: every word asked, even "how much" or "when", is in the stored question
+    return best ? { doc: best, score: bestScore, sure: bestScore - second > 0.08 || bestFull, all: bestAll } : null;
   }
 
   // ---- 3. Response (declared before the state that uses it) -------------------------------------
