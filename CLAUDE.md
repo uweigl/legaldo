@@ -39,3 +39,15 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - Illustrations are our own SVGs from `scripts/*.js` generators; no photos of people, no state seals or coat of arms.
 - Every page works at 320px wide with no sideways scrolling.
 - Commit messages end with the session's attribution lines; pushing `main` deploys to Render.
+
+## Languages: Spanish, English, German
+
+Spanish is the source; English and German are translations (`src/i18n.js`). Every text is a pair or trio in one place:
+`tr('es', 'en', 'de')` in views and routes, `b('es', 'en', 'de')` or `{ es, en, de }` in config, `T('es', 'en', 'de')` in Leo's scripts and `ldT('es', 'en', 'de')` in `public/js/app.js`. A German value not written yet shows the English one. Which languages visitors can pick is `config/firm.js` → `languages`; `LANGS=es,en,de npm run dev` shows German before it is switched on.
+
+German wording:
+- Formal **Sie**, calm and short, like the Spanish. "rund um die Uhr" for 24/7.
+- The firm: **Kanzlei** ("die erste vollständig digitale Anwaltskanzlei der Dominikanischen Republik"). Oficina Digital: **Digitales Büro** ("Ihr Digitales Büro"). Leo stays Leo, the owl (**die Eule Leo**, he/er).
+- Before hiring: **"ein Anwalt oder eine Anwältin von LeoDO"** (short: "LeoDO-Anwaltsteam"); after hiring: "Ihre Anwältin oder Ihr Anwalt bei LeoDO". Never a bare "Ihr Anwalt" on pre-hire text.
+- Dominican institutions and legal acts keep their Spanish names (DGII, ONAPI, Registro Mercantil, acto de alguacil), as the English does, with a short German gloss where the English has one.
+- Amounts stay as written (RD$60,000, US$835). Dates and times come from `Intl` with the page's locale.
