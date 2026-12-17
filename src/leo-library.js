@@ -18,7 +18,7 @@ const services = require('../config/services');
 // Other ways people ask questions the site already answers (keyed by the Spanish question in the FAQ, an area page or a tool)
 const ALSO = {
   '¿Quién puede ver mis documentos?': ['¿Quién ve mis datos?', '¿Quién ve mis documentos?', '¿Es seguro enviar mis documentos?', '¿Mis datos están seguros?', '¿Qué hacen con mis datos?', '¿Es seguro subir mi cédula?', 'Who sees my data?', 'Is it safe to send my documents?', 'Is my data safe?'],
-  '¿Lo que cuento es confidencial?': ['¿Mi información es privada?', '¿Mis datos son privados?', '¿Es confidencial?', '¿Lo que le escribo es privado?', '¿Alguien más se va a enterar?', 'Is this confidential?', 'Is what I write private?'],
+  '¿Lo que cuento es confidencial?': ['¿Mi información es privada?', '¿Mis datos son privados?', '¿Es confidencial?', '¿Lo que le escribo es privado?', '¿Alguien más se va a enterar?', 'Is this confidential?', 'Is what I write private?', 'Is my information safe?', 'Is my information private?', 'Is my data safe?', 'Who can see my information?'],
   '¿En qué horario está abierta la oficina?': ['¿Trabajan los domingos?', '¿Trabajan los fines de semana?', '¿Están abiertos?', '¿A qué hora abren?', '¿A qué hora cierran?', '¿Atienden de noche?', 'Are you open on Sundays?', 'Are you open today?', 'What are your hours?', 'Are you open at night?'],
   '¿Cuánto dura y cuánto cuesta la consulta?': ['¿Cuánto cobran por la primera consulta?', '¿La consulta es gratis?', '¿Cuánto cuesta hablar con un abogado?', '¿Cobran la consulta?', 'Is the consultation free?', 'How much does it cost to talk to a lawyer?'],
   '¿Cómo sé que los datos bancarios son los correctos?': ['¿Cómo sé que la cuenta es de ustedes?', 'How do I know the bank account is yours?'],
