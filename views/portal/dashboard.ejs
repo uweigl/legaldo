@@ -118,6 +118,19 @@
     <% } %>
   </aside>
   <% }; %>
+  <%# Leo's first-visit tour: three short stops, once per device (public/js/app.js, localStorage ld-tour). A stop whose target is missing is skipped. %>
+  <div class="ld-tour" data-tour hidden role="dialog" aria-modal="false" aria-labelledby="ld-tour-t">
+    <img class="ld-tour-leo" src="/img/mascota-guia.svg" alt="" width="64" height="64">
+    <div class="ld-tour-body">
+      <p class="ld-tour-n" data-tour-n data-of="<%= tr('de', 'of', 'von') %>"></p>
+      <p id="ld-tour-t" class="ld-tour-t" data-tour-text></p>
+      <p hidden data-tour-step="#le-toca"><%= tr('Hola. Soy Leo. Aquí arriba está siempre lo único que le toca hacer. Un toque y su caso avanza.', 'Hello, I am Leo. Up here is always the one thing for you to do. One tap and your case moves ahead.', 'Hallo, ich bin Leo. Hier oben steht immer das Einzige, was Sie tun müssen. Ein Tippen, und Ihr Fall geht weiter.') %></p>
+      <p hidden data-tour-step=".pd-first"><%= tr('Hola. Soy Leo. Empiece aquí: cuénteme su caso con sus palabras. Enviarlo es gratis.', 'Hello, I am Leo. Start here: tell me about your case in your own words. Sending it is free.', 'Hallo, ich bin Leo. Beginnen Sie hier: Erzählen Sie mir Ihren Fall mit Ihren eigenen Worten. Das Senden ist kostenlos.') %></p>
+      <p hidden data-tour-step="#mi-abogado"><%= tr('Esta es la persona de LeoDO que lleva sus casos. Puede escribirle cuando quiera desde aquí.', 'This is the person at LeoDO who handles your cases. You can write to them from here whenever you like.', 'Das ist die Person bei LeoDO, die Ihre Fälle betreut. Sie können ihr von hier aus jederzeit schreiben.') %></p>
+      <p hidden data-tour-step=".pd-appcard"><%= tr('Si quiere, instale su Oficina en el teléfono. Le avisamos cuando haya algo nuevo.', 'If you like, install your Office on your phone. We let you know when there is something new.', 'Wenn Sie möchten, installieren Sie Ihr Büro auf dem Handy. Wir sagen Ihnen Bescheid, wenn es etwas Neues gibt.') %></p>
+      <p class="ld-tour-btns"><button type="button" class="btn btn-small" data-tour-next data-next="<%= tr('Siguiente', 'Next', 'Weiter') %>" data-done="<%= tr('Listo', 'Done', 'Fertig') %>"><%= tr('Siguiente', 'Next', 'Weiter') %></button> <button type="button" class="link" data-tour-skip><%= tr('Saltar', 'Skip', 'Überspringen') %></button></p>
+    </div>
+  </div>
   <p class="tip-hint" data-tip-hint hidden><span><span aria-hidden="true">💡</span> <span class="tip-mouse"><%= tr('Pase el ratón por un botón o un dato para ver qué hace.', 'Hover over a button or a detail to see what it does.', 'Fahren Sie mit der Maus über eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span><span class="tip-touch"><%= tr('Mantenga el dedo sobre un botón o un dato para ver qué hace.', 'Press and hold a button or a detail to see what it does.', 'Halten Sie den Finger auf eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span></span><button type="button" class="btn btn-small btn-ghost"><%= tr('Entendido', 'Got it', 'Verstanden') %></button></p>
   <div class="pd-grid">
   <div class="pd-main">
@@ -151,6 +164,18 @@
               </span>
               <span class="pd-go"><%= L(nx.cta || { es: 'Abrir', en: 'Open', de: 'Öffnen' }) %> <span aria-hidden="true">→</span></span>
             </a>
+            <% const qd = i === 0 && quickDoc[c.id]; if (qd) { %>
+            <%# Upload the missing document right here; the client stays on the dashboard (portal.js, back=portal) %>
+            <form method="post" action="/portal/casos/<%= c.id %>/documentos" enctype="multipart/form-data" class="drop pd-quick-drop" data-drop data-max="15">
+              <%- csrfField %><input type="hidden" name="slot" value="<%= qd.i %>"><input type="hidden" name="back" value="portal">
+              <label class="drop-zone"><span class="drop-icon" aria-hidden="true">📷</span>
+                <strong class="drop-title"><%= tr('Subir aquí', 'Upload here', 'Hier hochladen') %>: <%= L(qd.label) %></strong>
+                <span class="drop-sub"><%= tr('Toque para tomar una foto o elegir el archivo', 'Tap to take a photo or choose the file', 'Tippen, um ein Foto aufzunehmen oder die Datei zu wählen') %></span>
+                <input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx"></label>
+              <p class="drop-error" role="alert" hidden></p>
+              <button class="btn" type="submit"><%= tr('Subir archivo', 'Upload file', 'Datei hochladen') %></button>
+            </form>
+            <% } %>
           </li>
         <% }) %>
       </ol>
@@ -159,6 +184,20 @@
     <section class="todo todo-clear pd-todo" aria-labelledby="pd-todo-h">
       <h2 id="pd-todo-h">✅ <%= tr('Usted está al día', 'You are all caught up', 'Sie sind auf dem neuesten Stand') %></h2>
       <p><%= ours.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.', 'Bei Ihnen ist nichts offen. Wir arbeiten weiter und schreiben Ihnen eine E-Mail, sobald es Neuigkeiten gibt: Sie können diese Seite beruhigt schließen.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.', 'Bei Ihnen ist nichts offen.') %></p>
+    </section>
+  <% } %>
+  <% if (waitingMsg) { const wm = waitingMsg; const short = wm.body.length > 320 ? wm.body.slice(0, 300).replace(/\s+\S*$/, '') + '…' : wm.body; %>
+    <section class="panel pd-msg" id="pd-msg" aria-labelledby="pd-msg-h">
+      <p class="eyebrow"><%= tr('Le escribió', 'Wrote to you', 'Hat Ihnen geschrieben') %> · <%= wm.ref %></p>
+      <h2 id="pd-msg-h">💬 <%= wm.author %></h2>
+      <blockquote class="pd-msg-body"><%= short %></blockquote>
+      <p class="pd-msg-when"><%= fmtDateTime(wm.created_at) %> · <a href="/portal/casos/<%= wm.case_id %>#mensajes"><%= tr('Ver la conversación', 'See the conversation', 'Gespräch ansehen') %></a></p>
+      <form method="post" action="/portal/casos/<%= wm.case_id %>/mensajes" class="pd-msg-reply">
+        <%- csrfField %><input type="hidden" name="back" value="portal">
+        <label for="pd-reply"><%= tr('Su respuesta', 'Your reply', 'Ihre Antwort') %></label>
+        <textarea id="pd-reply" name="body" rows="3" required maxlength="5000" data-draft="msg-pd-<%= wm.case_id %>" data-draft-sent></textarea>
+        <button class="btn" type="submit"><%= tr('Enviar respuesta', 'Send reply', 'Antwort senden') %></button>
+      </form>
     </section>
   <% } %>
   </div>

@@ -3608,7 +3608,10 @@ try {
   const hint = document.querySelector('[data-tip-hint]');
   try {
     if (hint && !localStorage.getItem('ld-tip-hint')) {
-      hint.hidden = false;
+      // Leo's first-visit tour goes first; the hint waits until it ends
+      const tour = document.querySelector('[data-tour]');
+      if (tour && !localStorage.getItem('ld-tour')) document.addEventListener('ld-tour-done', () => { hint.hidden = false; }, { once: true });
+      else hint.hidden = false;
       hint.querySelector('button').addEventListener('click', () => { hint.hidden = true; try { localStorage.setItem('ld-tip-hint', '1'); } catch (x) {} });
     }
   } catch (x) {}
@@ -3783,4 +3786,41 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     try { localStorage.setItem('ld-textsize', n); } catch (x) { /* storage off */ }
     show(n);
   });
+})();
+
+// Leo's first-visit tour of the Oficina Digital: a few short stops, once per device. Text lives in views/portal/dashboard.ejs.
+(() => {
+  const box = document.querySelector('[data-tour]');
+  if (!box) return;
+  let seen = '1';
+  try { seen = localStorage.getItem('ld-tour'); } catch (x) {}
+  if (seen) return;
+  const visible = (el) => el && el.getClientRects().length > 0;
+  const stops = [...box.querySelectorAll('[data-tour-step]')].map((p) => ({ el: document.querySelector(p.dataset.tourStep), text: p.textContent.trim() })).filter((s) => visible(s.el));
+  if (!stops.length) return;
+  const text = box.querySelector('[data-tour-text]'), n = box.querySelector('[data-tour-n]'), next = box.querySelector('[data-tour-next]');
+  let i = -1, on = null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const end = () => {
+    if (on) on.classList.remove('tour-on');
+    box.hidden = true; document.documentElement.classList.remove('has-tour');
+    try { localStorage.setItem('ld-tour', '1'); } catch (x) {}
+    document.dispatchEvent(new Event('ld-tour-done'));
+  };
+  const go = () => {
+    i += 1;
+    if (i >= stops.length) return end();
+    if (on) on.classList.remove('tour-on');
+    on = stops[i].el; on.classList.add('tour-on');
+    text.textContent = stops[i].text;
+    n.textContent = (i + 1) + ' ' + n.dataset.of + ' ' + stops.length;
+    next.textContent = i === stops.length - 1 ? next.dataset.done : next.dataset.next;
+    const r = on.getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.55) on.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  };
+  next.addEventListener('click', go);
+  box.querySelector('[data-tour-skip]').addEventListener('click', end);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) end(); });
+  // Start once the page has settled, so the first stop is where the client is looking
+  setTimeout(() => { box.hidden = false; document.documentElement.classList.add('has-tour'); go(); }, 700);
 })();

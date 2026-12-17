@@ -36,12 +36,24 @@ r.get('/', (req, res) => {
     new Date(Date.now() - 3600e3).toISOString()
   );
   const myDocs = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
-  const nexts = {};
+  const nexts = {}, quickDoc = {};
   for (const row of myCases.slice(0, 20)) {
     const c = cases.loadCase(row.id);
-    const n = c && nextStep(c, checklistFor(c));
+    const cl = c && checklistFor(c);
+    const n = c && nextStep(c, cl);
     if (n) nexts[row.id] = n;
+    // A document is the next step: the dashboard offers its upload box for the first missing one.
+    if (n && n.icon === '📤') { const x = cl.find((d) => !d.files.length); if (x) quickDoc[row.id] = x; }
   }
+  // The lawyer wrote last on an open case: show that message here with a reply box (newest first, one).
+  const waitingMsg = get(
+    `SELECT m.id, m.body, m.created_at, c.id AS case_id, c.ref, c.service_id, u.name AS author FROM messages m
+       JOIN cases c ON c.id = m.case_id JOIN users u ON u.id = m.author_id
+      WHERE c.user_id = ? AND c.status NOT IN ('completed','closed') AND u.role = 'admin'
+        AND m.id = (SELECT MAX(m2.id) FROM messages m2 WHERE m2.case_id = c.id)
+      ORDER BY m.id DESC LIMIT 1`,
+    req.user.id
+  ) || null;
   // What the firm did on this client's cases since their previous visit.
   let news = [];
   if (req.user.prev_seen_at && myCases.length) {
@@ -59,7 +71,7 @@ r.get('/', (req, res) => {
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
-  res.render('portal/dashboard', { myLawyer, news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { myLawyer, news, quickDoc, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
@@ -127,6 +139,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     }
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
+  if (req.body.back === 'portal') { if (id) res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); return res.redirect('/portal'); }
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 
@@ -225,6 +238,7 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
   if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.', 'Erhalten! Das Foto wirkt sehr klein und ist vielleicht nicht lesbar. Wenn Sie den Text beim Öffnen nicht erkennen, fotografieren Sie näher und laden Sie es erneut hoch.');
+  if (req.body && req.body.back === 'portal') return res.redirect('/portal');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
 

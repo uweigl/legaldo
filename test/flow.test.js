@@ -48,9 +48,10 @@ function browser() {
       for (const [k, v] of Object.entries(fields)) for (const x of [].concat(v)) body.append(k, x);
       return absorb(await fetch(base + url, { method: 'POST', headers: headers(), body, redirect: 'manual' }));
     },
-    upload: async (url, name, content, { csrf = true } = {}) => {
+    upload: async (url, name, content, { csrf = true, fields = {} } = {}) => {
       const fd = new FormData();
       if (csrf) fd.set('_csrf', jar.csrf);
+      for (const [k, v] of Object.entries(fields)) fd.set(k, v);
       fd.set('file', new Blob([content]), name);
       return absorb(await fetch(base + url, { method: 'POST', headers: headers(), body: fd, redirect: 'manual' }));
     },
@@ -940,4 +941,34 @@ test('a client removes a file they uploaded; the lawyer still has it and can res
   await other.post('/empezar', intake('otro-quitar@test.local'));
   await other.post(`${caseUrl}/documentos/${doc.id}/quitar`);
   assert.equal(get('SELECT removed_at FROM documents WHERE id = ?', doc.id).removed_at, null);
+});
+
+test('the dashboard shows the lawyer\'s latest message with a reply box, and the next document\'s upload box', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('escritorio@test.local'))).headers.get('location');
+  const id = caseUrl.split('/').pop();
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.post(`/admin/casos/${id}/mensajes`, { body: 'MENSAJE-DEL-ABOGADO: ¿me confirma el nombre de la empresa?' });
+  let html = await (await c.get('/portal')).text();
+  assert.match(html, /id="pd-msg"/);
+  assert.match(html, /MENSAJE-DEL-ABOGADO/);
+  assert.match(html, /data-tour-step/); // Leo's first-visit tour is on the page
+
+  const res = await c.post(`${caseUrl}/mensajes`, { body: 'RESPUESTA-DESDE-EL-ESCRITORIO', back: 'portal' });
+  assert.equal(res.headers.get('location'), '/portal');
+  assert.ok(get('SELECT 1 FROM messages WHERE case_id = ? AND body = ?', id, 'RESPUESTA-DESDE-EL-ESCRITORIO'));
+  html = await (await c.get('/portal')).text();
+  assert.doesNotMatch(html, /id="pd-msg"/); // the client wrote last: nothing waits for them
+
+  // Hired and paid: a document is next, and its upload box sits under the first task
+  await c.post(`${caseUrl}/aceptar`);
+  await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
+  await law.post(`/admin/casos/${id}/pago`);
+  html = await (await c.get('/portal')).text();
+  const m = html.match(/class="drop pd-quick-drop"[\s\S]*?name="slot" value="(\d+)"/);
+  assert.ok(m, 'quick upload box on the dashboard');
+  const up = await c.upload(`${caseUrl}/documentos`, 'cedula.pdf', '%PDF-1.4 cedula-escritorio', { fields: { slot: m[1], back: 'portal' } });
+  assert.equal(up.headers.get('location'), '/portal');
+  assert.ok(get("SELECT 1 FROM documents WHERE case_id = ? AND original_name = 'cedula.pdf'", id));
 });

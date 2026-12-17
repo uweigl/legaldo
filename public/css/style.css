@@ -5507,3 +5507,24 @@ html.is-app .pd-appcard { display: none; }
   html.ts-1 .leo-parts details, html.ts-2 .leo-parts details { padding: 0 0.6rem; }
   html.ts-1 .leo-parts summary, html.ts-2 .leo-parts summary { gap: 0.3rem; font-size: 0.92em; hyphens: auto; overflow-wrap: anywhere; }
 }
+/* OFFICE:QUICK — upload under the first task, the lawyer's latest message, Leo's first-visit tour */
+.pd .pd-quick-drop { margin: 0.6rem 0 0.2rem; }
+.pd .pd-quick-drop .drop-zone { padding: 0.8rem 0.8rem; }
+.pd .pd-quick-drop .drop-title { overflow-wrap: anywhere; }
+.pd .pd-msg { border-left: 4px solid var(--brass, #b08d57); }
+.pd .pd-msg h2 { margin: 0.1rem 0 0.4rem; overflow-wrap: anywhere; }
+.pd .pd-msg-body { margin: 0 0 0.4rem; padding: 0.7rem 0.9rem; background: var(--sand); border-radius: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.pd .pd-msg-when { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.7rem; }
+.pd .pd-msg-reply { display: grid; gap: 0.4rem; }
+.pd .pd-msg-reply textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.pd .pd-msg-reply .btn { justify-self: start; }
+.ld-tour { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(1rem + env(safe-area-inset-bottom)); width: min(30rem, calc(100% - 1.2rem)); box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; padding: 0.9rem 1rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+.ld-tour[hidden] { display: none; }
+.ld-tour-leo { width: 56px; height: 56px; }
+.ld-tour-n { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.ld-tour-t { margin: 0.15rem 0 0.6rem; font-size: 1.02rem; line-height: 1.45; }
+.ld-tour-btns { margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.tour-on { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 14px; }
+@media (max-width: 640px) { .ld-tour { bottom: calc(4.9rem + env(safe-area-inset-bottom)); } .ld-tour-leo { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: no-preference) { .ld-tour:not([hidden]) { animation: ld-tour-in 0.25s ease-out; } }
+@keyframes ld-tour-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
