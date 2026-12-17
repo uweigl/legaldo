@@ -21,8 +21,8 @@ module.exports = {
     // Who handles each case. A factual promise: keep it only while every case is reviewed and signed by a licensed
     // Dominican lawyer in the country. It names no one: the firm has several lawyers and notaries.
     trust: {
-      es: 'Detrás de cada caso hay un abogado dominicano colegiado que lo revisa, lo firma y responde por él, desde Santo Domingo.',
-      en: 'Behind every case is a licensed Dominican lawyer who reviews it, signs it and answers for it, from Santo Domingo.',
+      es: 'Cada caso lo lleva un abogado dominicano colegiado de LeoDO, que lo revisa, lo firma y responde por él desde Santo Domingo.',
+      en: 'Every case is handled by a licensed Dominican lawyer at LeoDO, who reviews it, signs it and answers for it from Santo Domingo.',
     },
   },
   email: 'contacto@example.com',

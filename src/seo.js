@@ -184,8 +184,8 @@ const DESCRIPTIONS = {
     'Create your account to start a case, book a consultation, sign documents and follow every step in your private portal. It takes a couple of minutes.'
   ),
   '/ingresar': b(
-    'Ingrese a su portal privado para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado ven lo que hay en su portal.',
-    'Sign in to your private portal to see your case status, documents, messages and payments. Only you and your lawyer can see what is in your portal.'
+    'Ingrese a su portal privado para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado de LeoDO ven lo que hay en su portal.',
+    'Sign in to your private portal to see your case status, documents, messages and payments. Only you and your LeoDO lawyer can see what is in your portal.'
   ),
   '/privacidad': b(
     'Política de privacidad: qué datos personales recogemos, para qué los usamos, con quién se comparten y cómo puede ejercer sus derechos sobre ellos.',

@@ -75,8 +75,8 @@ module.exports = [
     a: b('Cada caso tiene una referencia, como LD-2026-0142, que ve en su portal arriba de su caso. Úsela si nos escribe.',
       'Each case has a reference, like LD-2026-0142, which you see at the top of your case in your portal. Use it if you write to us.') },
   { id: 'quien', q: ['¿Quién lleva mi caso?', '¿Quién es mi abogado?', '¿Es un abogado de verdad?', 'Who handles my case?', 'Who is my lawyer?', 'Is it a real lawyer?'],
-    a: b('Detrás de cada caso hay un abogado dominicano colegiado que lo revisa, lo firma y responde por él, desde Santo Domingo; en su portal ve su nombre. Yo, Leo, le ayudo a ordenar su caso, pero cada decisión legal la toma su abogado.',
-      'Behind every case is a licensed Dominican lawyer who reviews it, signs it and answers for it, from Santo Domingo; you see their name in your portal. I, Leo, help you put your case in order, but every legal decision is made by your lawyer.') },
+    a: b('Cada caso lo lleva un abogado dominicano colegiado de LeoDO, que lo revisa, lo firma y responde por él desde Santo Domingo; en su portal ve su nombre. Yo, Leo, le ayudo a ordenar su caso, pero las decisiones legales las toma ese abogado.',
+      'Every case is handled by a licensed Dominican lawyer at LeoDO, who reviews it, signs it and answers for it from Santo Domingo; you see their name in your portal. I, Leo, help you put your case in order, but the legal decisions are made by that lawyer.') },
   // ---- About the firm and about Leo (config/firm.js, config/faq.js, views/legal.ejs) ----
   { id: 'donde', q: ['¿Dónde están ubicados?', '¿Dónde quedan?', '¿Cuál es su dirección?', '¿Dónde está la oficina?', '¿Tienen oficina física?', '¿Puedo ir a la oficina?', '¿De dónde son?', '¿Están en Santo Domingo?', '¿El bufete está en Santo Domingo?', 'Where are you located?', 'What is your address?', 'Can I visit your office?'],
     a: b('Estamos en Santo Domingo, pero somos una oficina de abogados digital: la consulta, la contratación, los documentos y el seguimiento son en línea, desde donde usted esté, y no hace falta venir. Si algún acto exige firmar ante notario o en un consulado, se lo decimos desde el inicio.',
@@ -94,12 +94,12 @@ module.exports = [
       'Before hiring you are not committed to anything: sending your case or seeing the price does not bind you, and you can stop. If you already hired and want to stop, message your lawyer from your portal and they will tell you where things stand given the work done. If the firm is the one that declines your matter, it refunds the fee paid.'),
     l: [{ u: '/terminos', t: b('Términos de servicio', 'Terms of service') }] },
   { id: 'confiar', q: ['¿Cómo sé que no es una estafa?', '¿Son confiables?', '¿Esto es real?', '¿Son legítimos?', '¿Por qué debería confiar en ustedes?', 'Is this a scam?', 'Are you legit?', 'Why should I trust you?'],
-    a: b('Hace bien en preguntarlo. Los precios están publicados y nada se cobra sin que usted lo acepte en su portal. Los datos bancarios solo aparecen dentro de su portal, y cada documento firmado con nosotros se puede comprobar en el verificador. Detrás de cada caso hay un abogado dominicano colegiado, y en su portal ve su nombre.',
-      'You are right to ask. Prices are published and nothing is charged without your acceptance in your portal. The bank details only appear inside your portal, and every document signed with us can be checked in the verifier. Behind every case is a licensed Dominican lawyer, and you see their name in your portal.'),
+    a: b('Hace bien en preguntarlo. Los precios están publicados y nada se cobra sin que usted lo acepte en su portal. Los datos bancarios solo aparecen dentro de su portal, y cada documento firmado con nosotros se puede comprobar en el verificador. Cada caso lo lleva un abogado dominicano colegiado de LeoDO, y en su portal ve su nombre.',
+      'You are right to ask. Prices are published and nothing is charged without your acceptance in your portal. The bank details only appear inside your portal, and every document signed with us can be checked in the verifier. Every case is handled by a licensed Dominican lawyer at LeoDO, and you see their name in your portal.'),
     l: [{ u: '/seguridad', t: b('Seguridad y confidencialidad', 'Security and confidentiality') }, { u: '/verificar', t: b('Verificar un documento', 'Verify a document') }] },
   { id: 'experiencia', q: ['¿Cuántos años de experiencia tienen?', '¿Tienen experiencia?', '¿Quiénes son ustedes?', '¿Quién está detrás de LeoDO?', 'How much experience do you have?', 'Who are you guys?', 'Who is behind LeoDO?'],
-    a: b('Detrás de cada caso hay un abogado dominicano colegiado que lo revisa, lo firma y responde por él, desde Santo Domingo. Aquí puede conocer a la firma.',
-      'Behind every case is a licensed Dominican lawyer who reviews it, signs it and answers for it, from Santo Domingo. Here you can get to know the firm.'),
+    a: b('Cada caso lo lleva un abogado dominicano colegiado de LeoDO, que lo revisa, lo firma y responde por él desde Santo Domingo. Aquí puede conocer a la firma.',
+      'Every case is handled by a licensed Dominican lawyer at LeoDO, who reviews it, signs it and answers for it from Santo Domingo. Here you can get to know the firm.'),
     l: [{ u: '/nosotros', t: b('Sobre la firma', 'About the firm') }] },
   // Código de Trabajo, arts. 455 y 456: the minimum wages are set by the Comité Nacional de Salarios
   // Ley 277-04: the Oficina Nacional de Defensa Pública gives free defence in criminal cases
