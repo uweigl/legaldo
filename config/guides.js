@@ -1,5 +1,5 @@
 // Short plain-language guides. General information for the lawyer to review and extend.
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // Optional sixth argument: related free tools as [[href, label{es,en}], ...], shown as links on the guide page.
 const g = (id, title, summary, service, sections, tools) => ({ id, title, summary, service, sections, ...(tools ? { tools } : {}) });
 

@@ -5,7 +5,7 @@
 // Each group: { id, title, items: [{ q, a, links? }] }. A link is { href, label } and is shown after the answer.
 const firm = require('./firm');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const qa = (q, a, ...links) => ({ q: b(...q), a: b(...a), links });
 const link = (href, es, en) => ({ href, label: b(es, en) });
 

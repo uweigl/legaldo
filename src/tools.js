@@ -1,6 +1,6 @@
 // Free self-serve tools: data and calculations. All output is general guidance
 // that the lawyer must review; nothing here is stored.
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 // ---------- catalog ----------
 const catalog = [

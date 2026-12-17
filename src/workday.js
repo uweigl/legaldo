@@ -13,7 +13,7 @@
 const firm = require('../config/firm');
 const Mind = require('../public/js/leo-mind');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const RULES = {
   answerDays: 1,
   priceDays: 1,

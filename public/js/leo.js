@@ -20,7 +20,8 @@
 
   var EXPR = ['night', 'focused', 'love', 'proud', 'joy', 'excited', 'tender', 'steady', 'shy', 'relieved', 'sorry',
     'content', 'bright', 'listening', 'thinking', 'confused', 'grateful', 'determined', 'cheer', 'miss', 'bye'];
-  var T = function (es, eng) { return en ? eng : es; };
+  var LG = document.documentElement.lang;
+  var T = function (es, eng, de) { return LG === 'es' ? es : LG === 'de' && de ? de : eng; };   // German not written yet shows the English
   // What he says. `close` lines are for someone he already knows well.
   var LINES = {
     grief: { any: T(['Lamento mucho su pérdida. Tómese el tiempo que necesite; aquí estoy.', 'Eso pesa mucho. Vamos un paso a la vez, juntos.'], ['I am so sorry for your loss. Take all the time you need; I am right here.', 'That is a lot to carry. We will go one step at a time, together.']) },

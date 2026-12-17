@@ -13,7 +13,8 @@
   if (!box || !Mind) return;
   var panel = box.closest('details'), log = box.querySelector('[data-chat-log]'), form = box.querySelector('form'), input = form.querySelector('input');
   var D = box.dataset, en = document.documentElement.lang !== 'es';
-  var T = function (es, eng) { return en ? eng : es; };
+  var LG = document.documentElement.lang;
+  var T = function (es, eng, de) { return LG === 'es' ? es : LG === 'de' && de ? de : eng; };   // German not written yet shows the English
   var plain = Mind.plain;
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var say = function (key) { return window.LeoSay ? window.LeoSay(key, false, D.name || '') : null; };

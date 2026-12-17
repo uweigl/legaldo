@@ -5,7 +5,7 @@
 // A fixed fee is in Dominican pesos; the dollar figure is derived the same way as in services.js.
 // A percentage fee is charged on a base the client can understand (what is recovered, or the value of the deal).
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // A share of what is recovered, with a floor so a small claim still pays for the work (labour lawyers charge
 // RD$15,000-50,000 fixed on top of their share: docs/price-review.md).
 // The minimum is paid to start, as an advance on the share (src/pay.js).

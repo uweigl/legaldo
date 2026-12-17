@@ -14,7 +14,7 @@ const r = express.Router();
 // Pages opened from Leo's plan show a bar back to it.
 r.use((req, res, next) => { res.locals.fromPlan = Boolean(req.query.plan); next(); });
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // A case with no movement for this many days while it waits on the client is offered for a reminder.
 const QUIET_DAYS = 7;
 const PAGE = 40;

@@ -4,7 +4,7 @@
 // src/pay.js) or repeats config/faq.js. When one of these changes, change the answer here too.
 // q: ways people ask it (Spanish, then English). svc: when a service is being talked about, Leo adds that
 // service's own answer of this kind (src/service-steps.js facts) after the general one.
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const MAX_MB = 15;
 const CONSULT = require('./firm').consultation;
 const SPLIT_MIN = ((require('./firm').split || {}).min || {}).DOP || 10000;   // src/pay.js   // src/cases.js MAX_FILE_MB (a test keeps them equal)

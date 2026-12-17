@@ -14,7 +14,7 @@
 
 const services = require('./services');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 // Time-zone notes. The Dominican Republic is UTC-4 all year, with no daylight saving.
 const TZ = {

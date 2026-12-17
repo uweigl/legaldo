@@ -22,7 +22,7 @@ const { helpers } = require('./format');
 const { BASE_URL } = require('./notify');
 const T = require('./tools');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
 

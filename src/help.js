@@ -1,5 +1,5 @@
 // What Leo, the guide, explains on each page. First matching entry wins.
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const pages = [
   [/^\/admin\/casos\/\d+/, b('Este caso', 'This case'), [
     b('La tarjeta de arriba dice qué le toca hacer ahora en este caso.', 'The card at the top says what is yours to do now on this case.'),

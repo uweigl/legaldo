@@ -6,7 +6,7 @@
 // The catalog mirrors what large online legal platforms offer, translated to
 // Dominican law and institutions (see docs/legalzoom-audit.md).
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 const areas = [
   { id: 'formar', name: b('Crear su empresa', 'Start a business'), blurb: b('Elija la estructura correcta y quede registrado en ONAPI, Cámara de Comercio y DGII.', 'Choose the right structure and get registered with ONAPI, the Chamber of Commerce and the tax office (DGII).') },

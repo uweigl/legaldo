@@ -10,7 +10,7 @@ const path = require('node:path');
 const Mind = require('../public/js/leo-mind');
 const { all, run, now } = require('./db');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // Leo's questions are written once, in public/js/leo.js, and read from there so both places always agree.
 const QUESTIONS = {};
 fs.readFileSync(path.join(__dirname, '../public/js/leo.js'), 'utf8')

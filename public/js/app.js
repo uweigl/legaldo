@@ -1,5 +1,7 @@
 // Progressive enhancement only: every page works without this file.
 document.documentElement.classList.add('js');
+// One text in the page's language: ldT('es', 'en', 'de'). German not written yet shows the English.
+window.ldT = function (es, en, de) { var l = document.documentElement.lang; return l === 'es' ? es : l === 'de' && de ? de : en; };
 
 // ---- Search in plain words: accents, typos and everyday phrasing ("me botaron del trabajo") ----
 // Used by the quick search and the service lists. Everything runs in the browser; nothing typed is sent anywhere.

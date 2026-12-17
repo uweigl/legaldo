@@ -60,7 +60,7 @@ r.get('/casos', (req, res) => {
 
 // What the lawyer should do on this case now, or who the case is waiting on.
 function nextAction(c, checklist) {
-  const b = (es, en) => ({ es, en });
+  const b = (es, en, de) => (de ? { es, en, de } : { es, en });
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);

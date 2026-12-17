@@ -1,6 +1,6 @@
 // Copy for the practice-area pages (/areas/:id). General information written in plain language,
 // pending the lawyer's review. Fees are never stated here: they come from config/services.js.
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const f = (q, a) => ({ q, a });
 
 module.exports = {

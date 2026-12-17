@@ -43,8 +43,8 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   const { CALL_LANGS } = require('../format');
   const lang = CALL_LANGS[req.body.lang] ? req.body.lang : k.lang;
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
-  const back = (es, en) => {
-    res.flash('error', es, en);
+  const back = (es, en, de) => {
+    res.flash('error', es, en, de);
     res.redirect('/portal/consulta?cambiar=' + k.id + '&modo=' + mode + '&tema=' + encodeURIComponent(topic));
   };
   const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);

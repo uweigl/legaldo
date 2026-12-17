@@ -3,7 +3,7 @@
 // (home page or account page), and it can be cleared at any time.
 const services = require('../config/services');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
 const PROFILES = {
   pais: {

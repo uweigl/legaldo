@@ -128,7 +128,7 @@ function checklistFor(c) {
 
 // The one thing the client should do now (or a reassurance that nothing is needed).
 function nextStep(c, checklist) {
-  const b = (es, en) => ({ es, en });
+  const b = (es, en, de) => (de ? { es, en, de } : { es, en });
   const has = require('../ready')();
   const base = `/portal/casos/${c.id}`;
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
@@ -344,8 +344,8 @@ r.post('/consulta', (req, res) => {
   const lang = CALL_LANGS[req.body.lang] ? req.body.lang : (CALL_LANGS[res.locals.lang] ? res.locals.lang : 'es');
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
   const caseId = Number(req.body.case_id) || null;
-  const fail = (es, en) => {
-    res.flash('error', es, en);
+  const fail = (es, en, de) => {
+    res.flash('error', es, en, de);
     res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));
   };
   // A call by WhatsApp or phone needs a number to call.

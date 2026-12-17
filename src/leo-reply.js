@@ -5,7 +5,7 @@
 const Mind = require('../public/js/leo-mind');
 const pay = require('./pay');
 
-const b = (es, en) => ({ es, en });
+const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const has = (re, t) => re.test(t);
 
 // What the message asks, by its words. Order matters: the most specific first.
