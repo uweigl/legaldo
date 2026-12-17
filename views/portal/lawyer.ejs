@@ -16,33 +16,42 @@
 <section class="wrap section lp">
   <p class="back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
 
+  <%# Stepping into the lawyer's office: the door with its brass nameplate, the hours plaque beside it,
+      a framed certificate on the wall (our own generic artwork, scripts/lawyer-art.js), and on the desk
+      a business card with the contact details. %>
   <header class="lp-hero">
-    <span class="lp-seal" aria-hidden="true"><%= lw.initials %></span>
-    <div class="lp-who">
-      <p class="lp-role"><%= role %> · LeoDO</p>
-      <h1><%= lw.name %></h1>
+    <div class="lp-door">
+      <div class="lp-plate">
+        <span class="ml-screw" aria-hidden="true"></span>
+        <span class="lp-seal" aria-hidden="true"><%= lw.initials %></span>
+        <div class="lp-who">
+          <p class="lp-role"><%= role %> · LeoDO</p>
+          <h1><%= lw.name %></h1>
+        </div>
+        <span class="ml-screw" aria-hidden="true"></span>
+      </div>
       <p class="lp-tags">
         <% if (lw.bar) { %><span class="lp-tag">⚖️ <%= tr('Matrícula', 'Bar no.', 'Zulassung') %> <%= lw.bar %></span><% } %>
         <% lw.langs.forEach((k) => { %><span class="lp-tag"><%= langName[k] %></span><% }) %>
         <span class="lp-tag">📍 Santo Domingo</span>
       </p>
     </div>
-    <p class="lp-actions">
-      <% if (openCase) { %><a class="btn" href="/portal/casos/<%= openCase.id %>#mensajes">💬 <%= tr('Escribirle', 'Message', 'Nachricht schreiben') %></a><% } %>
-      <a class="btn <%= openCase ? 'btn-outline-light' : '' %>" href="/portal/consulta">📅 <%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a>
-    </p>
+    <div class="lp-beside">
+      <dl class="lp-plaque">
+        <dt><%= tr('Consultas', 'Consultations', 'Beratungen') %></dt>
+        <dd><span class="lp-hours"><%= days %>, <%= hh(hours.startHour) %>–<%= hh(hours.endHour) %></span> <small><%= tr('(hora de Santo Domingo)', '(Santo Domingo time)', '(Uhrzeit Santo Domingo)') %></small></dd>
+        <dt><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></dt>
+        <dd><%= tr('Abierta las 24 horas, todos los días', 'Open 24 hours, every day', 'Rund um die Uhr geöffnet, jeden Tag') %></dd>
+      </dl>
+      <p class="lp-actions">
+        <% if (openCase) { %><a class="btn" href="/portal/casos/<%= openCase.id %>#mensajes">💬 <%= tr('Escribirle', 'Message', 'Nachricht schreiben') %></a><% } %>
+        <a class="btn <%= openCase ? 'btn-outline-light' : '' %>" href="/portal/consulta">📅 <%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a>
+      </p>
+    </div>
   </header>
 
-  <div class="lp-grid">
-    <div class="lp-main">
-      <% if (lw.bio) { %>
-      <section class="panel lp-block">
-        <h2><%= tr('Presentación', 'About', 'Vorstellung') %></h2>
-        <p class="lp-bio"><%= lw.bio %></p>
-      </section>
-      <% } %>
-
-      <section class="panel lp-block">
+  <% function how() { %>
+      <section class="panel lp-block lp-paper">
         <h2><%= tr('Cómo trabajamos juntos', 'How we work together', 'So arbeiten wir zusammen') %></h2>
         <ol class="lp-how">
           <li><span class="lp-ico" aria-hidden="true">💬</span><div><strong><%= tr('Usted escribe en su caso', 'You write in your case', 'Sie schreiben in Ihrem Fall') %></strong><p><%= tr('En «Mensajes» de cada caso, a cualquier hora. ' + first + ' le responde ahí, y todo queda guardado.', 'Under “Messages” in each case, at any hour. ' + first + ' replies there, and everything is kept.', 'Unter „Nachrichten“ in jedem Fall, zu jeder Uhrzeit. ' + first + ' antwortet dort, und alles bleibt gespeichert.') %></p></div></li>
@@ -50,20 +59,35 @@
           <li><span class="lp-ico" aria-hidden="true">📅</span><div><strong><%= tr('Hablan cuando lo necesite', 'You talk when you need to', 'Sie sprechen, wann Sie es brauchen') %></strong><p><%= tr('Agende una consulta por videollamada o por teléfono. La hora se le muestra también en su zona horaria.', 'Book a consultation by video call or phone. The time is also shown in your own time zone.', 'Buchen Sie eine Beratung per Videoanruf oder Telefon. Die Uhrzeit wird auch in Ihrer Zeitzone angezeigt.') %></p></div></li>
         </ol>
       </section>
+  <% } %>
+  <div class="lp-grid">
+    <div class="lp-main">
+      <div class="lp-wall">
+        <img class="lp-diploma" src="/img/oficina-diploma.svg" alt="" width="300" height="380">
+        <% if (lw.bio) { %>
+        <section class="panel lp-block lp-paper lp-letter">
+          <h2><%= tr('Presentación', 'About', 'Vorstellung') %></h2>
+          <p class="lp-bio"><%= lw.bio %></p>
+        </section>
+        <% } else { how(); } %>
+      </div>
+      <% if (lw.bio) how(); %>
     </div>
 
     <aside class="lp-side">
-      <section class="panel lp-block">
-        <h2><%= tr('Datos de contacto', 'Contact details', 'Kontaktdaten') %></h2>
-        <dl class="lp-facts">
-          <% if (lw.email) { %><dt><%= tr('Correo', 'Email', 'E-Mail') %></dt><dd><a href="mailto:<%= lw.email %>"><%= lw.email %></a></dd><% } %>
-          <% if (lw.phone) { %><dt><%= tr('Teléfono', 'Phone', 'Telefon') %></dt><dd><a href="tel:<%= lw.tel %>"><%= lw.phone %></a><% if (lw.whatsapp) { %> · <a href="https://wa.me/<%= lw.whatsapp %>" rel="noopener noreferrer" target="_blank">WhatsApp</a><% } %></dd><% } %>
-          <dt><%= tr('Oficina', 'Office', 'Büro') %></dt><dd><%= firm.address %></dd>
-          <dt><%= tr('Consultas', 'Consultations', 'Beratungen') %></dt><dd><%= days %>, <%= hh(hours.startHour) %>–<%= hh(hours.endHour) %> <%= tr('(hora de Santo Domingo)', '(Santo Domingo time)', '(Uhrzeit Santo Domingo)') %></dd>
-          <dt><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></dt><dd><%= tr('Abierta las 24 horas, todos los días', 'Open 24 hours, every day', 'Rund um die Uhr geöffnet, jeden Tag') %></dd>
-        </dl>
+      <section class="lp-desk" aria-labelledby="lp-contact-h">
+        <div class="lp-bcard">
+          <p class="lp-bcard-firm"><img src="/img/logo-mark.svg" alt="" width="22" height="22"> LeoDO</p>
+          <h2 id="lp-contact-h"><%= tr('Datos de contacto', 'Contact details', 'Kontaktdaten') %></h2>
+          <p class="lp-bcard-name"><%= lw.name %></p>
+          <dl class="lp-facts">
+            <% if (lw.email) { %><dt><%= tr('Correo', 'Email', 'E-Mail') %></dt><dd><a href="mailto:<%= lw.email %>"><%= lw.email %></a></dd><% } %>
+            <% if (lw.phone) { %><dt><%= tr('Teléfono', 'Phone', 'Telefon') %></dt><dd><a href="tel:<%= lw.tel %>"><%= lw.phone %></a><% if (lw.whatsapp) { %> · <a href="https://wa.me/<%= lw.whatsapp %>" rel="noopener noreferrer" target="_blank">WhatsApp</a><% } %></dd><% } %>
+            <dt><%= tr('Oficina', 'Office', 'Büro') %></dt><dd><%= firm.address %></dd>
+          </dl>
+        </div>
       </section>
-      <section class="panel lp-block">
+      <section class="panel lp-block lp-paper lp-files">
         <h2><%= tr('Sus casos con', 'Your cases with', 'Ihre Fälle mit') %> <%= first %></h2>
         <% if (theirCases.length) { %>
         <ul class="lp-cases">

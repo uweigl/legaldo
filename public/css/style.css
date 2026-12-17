@@ -4980,3 +4980,127 @@ main:has(.pd)::after {
   .pd .pd-lead::before, .pd .pd-lead::after, .pd .pd-cases .pd-row::before { display: none; }
 }
 /* === OFFICE:DESK END === */
+/* === OFFICE:LAWYER START === */
+/* The lawyer's presence: a brass door nameplate on a business card (dashboard), the lawyer's own office
+   (/portal/mi-abogado: the door, the hours plaque, a framed certificate, a business card on the desk),
+   and the small brass name on the case page and the phone chip. Materials only; buttons belong to the tactile layer.
+   Engraved text is --engrave on the light brass face (7.8:1 or better); the darker brass only shows on the bevel. */
+:root {
+  --lawyer-face: linear-gradient(176deg, #fbefc4 0%, #efd892 34%, #e4c56f 58%, #ecd38a 80%, #f6e6b2 100%);
+  --lawyer-brush: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 1px, rgba(120, 85, 20, .035) 1px 2px, transparent 2px 4px);
+  --lawyer-bevel: inset 0 1px 0 rgba(255, 252, 235, .85), inset 0 -2px 2px rgba(110, 75, 15, .28), inset 2px 0 2px rgba(255, 250, 225, .35), inset -2px 0 2px rgba(110, 75, 15, .18);
+  --lawyer-mount: 0 1px 0 rgba(255, 255, 255, .6), 0 2px 2px rgba(40, 25, 5, .25), 0 8px 16px -8px rgba(40, 25, 5, .55);
+  --lawyer-engrave-shadow: 0 1px 0 rgba(255, 249, 222, .8), 0 -1px 0 rgba(80, 55, 10, .22);
+  --lawyer-wood: repeating-linear-gradient(92deg, rgba(0, 0, 0, .05) 0 2px, transparent 2px 7px, rgba(255, 220, 170, .04) 7px 9px, transparent 9px 15px), linear-gradient(180deg, #6a4329 0%, var(--walnut) 45%, var(--walnut-d) 100%);
+  --lawyer-card-stock: repeating-linear-gradient(0deg, rgba(120, 95, 50, .025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(120, 95, 50, .02) 0 1px, transparent 1px 4px), var(--paper);
+}
+
+/* The seal (initials, no photo): a navy enamel roundel in a brass bezel, everywhere it appears. */
+.ml-seal { border: 3px solid transparent; background: radial-gradient(circle at 34% 28%, #2c5288 0%, var(--leather) 55%, var(--leather-d) 100%) padding-box, var(--brass-grad) border-box; color: var(--brass-l); text-shadow: 0 1px 0 rgba(0, 0, 0, .45); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .45), 0 1px 0 rgba(255, 255, 255, .5), 0 3px 6px -2px rgba(40, 25, 5, .5); }
+.my-lawyer .ml-seal { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .45), 0 1px 1px rgba(80, 55, 10, .35); }
+
+/* A slotted brass screw head. */
+.ml-screw { flex: none; width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(135deg, transparent 44%, rgba(60, 40, 10, .7) 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #fff6d4, #d4af37 55%, #8f6a24); box-shadow: inset 0 -1px 1px rgba(60, 40, 10, .45), 0 1px 0 rgba(255, 250, 225, .7); }
+.ml-screw:last-child { transform: rotate(70deg); }
+
+/* --- Dashboard: the card. Business-card stock, with the brass nameplate mounted at the top. --- */
+section.panel.my-lawyer { border: 1px solid var(--paper-edge); border-top: 1px solid var(--paper-edge); border-radius: 10px; background: var(--lawyer-card-stock); box-shadow: var(--paper-shadow); padding: 1rem 1rem 1.1rem; }
+.my-lawyer .ml-head { display: block; margin-bottom: .85rem; }
+.ml-plate { display: flex; align-items: center; gap: .6rem; padding: .65rem .55rem; border: 2px solid transparent; border-radius: 5px; background: var(--lawyer-brush) padding-box, var(--lawyer-face) padding-box, var(--brass-grad) border-box; box-shadow: var(--lawyer-bevel), var(--lawyer-mount); min-width: 0; }
+.ml-plate-t { flex: 1 1 auto; min-width: 0; }
+.my-lawyer .ml-plate .ml-seal { width: 48px; height: 48px; font-size: 1.1rem; }
+.my-lawyer .ml-role { color: var(--engrave); font-size: .68rem; letter-spacing: .14em; text-shadow: var(--lawyer-engrave-shadow); }
+.my-lawyer .ml-plate h2 { margin: .1rem 0 0; color: var(--engrave); font-family: var(--serif); font-size: 1.12rem; line-height: 1.2; overflow-wrap: anywhere; text-shadow: var(--lawyer-engrave-shadow); }
+.my-lawyer .ml-firm { margin: .6rem 0 0; text-align: right; }
+.my-lawyer .ml-facts { padding: .1rem .15rem 0; }
+.my-lawyer .ml-facts dt { color: #6b5a3e; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; align-self: center; }
+.my-lawyer .ml-contact { border-top: 1px solid var(--paper-edge); }
+.my-lawyer .ml-contact li { border-bottom-color: var(--paper-edge); }
+
+/* --- Phones: the chip under the greeting reads like a small brass name tag. --- */
+@media (max-width: 899px) {
+  .pd-lw-chip { border-radius: 10px; border: 2px solid transparent; background: var(--lawyer-brush) padding-box, var(--lawyer-face) padding-box, var(--brass-grad) border-box; box-shadow: var(--lawyer-bevel), var(--lawyer-mount); color: var(--engrave); max-width: 100%; }
+  .pd-lw-chip small, .pd-lw-chip strong { color: var(--engrave); text-shadow: var(--lawyer-engrave-shadow); }
+  .pd-lw-chip strong { font-family: var(--serif); overflow-wrap: anywhere; }
+  .pd-lw-chip > span:nth-child(2) { min-width: 0; }
+}
+
+/* --- Case page: who handles the case, on a little brass desk plate. --- */
+.case-lw { border-radius: 8px; border: 2px solid transparent; background: var(--lawyer-brush) padding-box, var(--lawyer-face) padding-box, var(--brass-grad) border-box; box-shadow: var(--lawyer-bevel), var(--lawyer-mount); color: var(--engrave); }
+a.case-lw:hover { border-color: transparent; }
+a.case-lw:focus-visible { outline: 3px solid var(--leather); outline-offset: 3px; }
+.case-lw-t small, .case-lw-t strong { color: var(--engrave); text-shadow: var(--lawyer-engrave-shadow); }
+.case-lw-t strong { font-family: var(--serif); font-size: 1.12rem; overflow-wrap: anywhere; }
+.case-lw-t span { color: #4f3b17; }
+.case-lw-go { color: var(--leather); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(27, 53, 86, .35); }
+
+/* --- The lawyer's office (/portal/mi-abogado) --- */
+/* The entrance: a walnut-panelled wall; the door carries the nameplate, the plaque with the hours hangs beside it. */
+.lp-hero { display: grid; gap: 1.2rem; padding: 1.4rem; border-radius: 14px; background: var(--lawyer-wood); box-shadow: inset 0 0 0 1px rgba(255, 220, 170, .12), inset 0 -18px 30px -20px rgba(0, 0, 0, .55), 0 30px 50px -30px rgba(40, 20, 5, .8); align-items: center; }
+.lp-hero::after { height: 6px; background: var(--brass-grad); box-shadow: 0 -1px 0 rgba(0, 0, 0, .3); }
+@media (min-width: 900px) { .lp-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding: 2rem; gap: 1.6rem 2rem; } }
+.lp-door { min-width: 0; padding: 1.4rem 1.2rem 1.2rem; border-radius: 8px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 6px, rgba(255, 225, 180, .05) 6px 8px, transparent 8px 13px), linear-gradient(180deg, #7b4f30, #5f3c24 60%, #4a2e1a); box-shadow: inset 0 0 0 6px rgba(40, 22, 10, .25), inset 0 0 0 7px rgba(255, 220, 170, .14), inset 0 0 0 14px rgba(0, 0, 0, .0), inset 0 2px 0 rgba(255, 225, 180, .2), 0 2px 0 rgba(0, 0, 0, .3), 0 12px 22px -12px rgba(0, 0, 0, .6); }
+.lp-plate { display: flex; align-items: center; gap: .9rem; max-width: 34rem; padding: .9rem .9rem; border: 3px solid transparent; border-radius: 6px; background: var(--lawyer-brush) padding-box, var(--lawyer-face) padding-box, var(--brass-grad) border-box; box-shadow: var(--lawyer-bevel), 0 2px 0 rgba(0, 0, 0, .35), 0 12px 20px -10px rgba(0, 0, 0, .7); }
+.lp-hero .lp-plate .lp-seal { width: 84px; height: 84px; font-size: 1.9rem; border: 4px solid transparent; background: radial-gradient(circle at 34% 28%, #2c5288 0%, var(--leather) 55%, var(--leather-d) 100%) padding-box, var(--brass-grad) border-box; color: var(--brass-l); text-shadow: 0 1px 0 rgba(0, 0, 0, .45); box-shadow: inset 0 3px 6px rgba(0, 0, 0, .5), 0 1px 1px rgba(80, 55, 10, .4); }
+.lp-plate .lp-who { flex: 1 1 auto; }
+.lp-hero .lp-role { color: var(--engrave); letter-spacing: .14em; text-shadow: var(--lawyer-engrave-shadow); }
+.lp-hero h1 { margin: .15rem 0 0; color: var(--engrave); font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.15; overflow-wrap: anywhere; text-shadow: var(--lawyer-engrave-shadow); }
+.lp-hero .lp-tags { margin-top: 1rem; }
+.lp-hero .lp-tag { color: #fdf6e3; background: rgba(20, 10, 3, .28); border-color: rgba(246, 227, 161, .35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3); }
+.lp-beside { display: grid; gap: 1rem; min-width: 0; justify-items: start; }
+@media (min-width: 900px) { .lp-beside { justify-items: stretch; } }
+/* The plaque by the door: consultation hours, engraved. */
+.lp-plaque { position: relative; display: grid; gap: .1rem; margin: 0; padding: 1rem 1.3rem; max-width: 24rem; border: 2px solid transparent; border-radius: 4px; background: var(--lawyer-brush) padding-box, var(--lawyer-face) padding-box, var(--brass-grad) border-box; box-shadow: var(--lawyer-bevel), 0 2px 0 rgba(0, 0, 0, .35), 0 12px 18px -10px rgba(0, 0, 0, .7); color: var(--engrave); text-shadow: var(--lawyer-engrave-shadow); }
+.lp-plaque::before, .lp-plaque::after { content: ''; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d4, #b8902f 60%, #6f511a); box-shadow: 0 1px 0 rgba(255, 250, 225, .7); }
+.lp-plaque::before { left: 7px; } .lp-plaque::after { right: 7px; }
+.lp-plaque dt { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.lp-plaque dd { margin: 0 0 .55rem; font-family: var(--serif); font-size: 1.02rem; line-height: 1.35; }
+.lp-plaque dd:last-child { margin-bottom: 0; }
+.lp-plaque dd small { display: block; font-family: inherit; font-size: .82rem; }
+.lp-hours::first-letter { text-transform: uppercase; }
+.lp-hero .lp-actions { margin: 0; }
+
+/* The wall inside: plaster, with the framed certificate hanging next to the letter of introduction. */
+.lp-wall { display: grid; gap: 1.4rem; align-items: start; padding: 1.4rem; margin-bottom: 1.4rem; border-radius: 12px; background: radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, .55), transparent 60%), repeating-linear-gradient(115deg, rgba(120, 100, 70, .025) 0 2px, transparent 2px 9px), var(--plaster); box-shadow: inset 0 1px 3px rgba(60, 45, 20, .12), inset 0 -10px 0 -6px rgba(91, 58, 34, .35); }
+@media (min-width: 640px) { .lp-wall { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); } }
+.lp-diploma { display: block; width: 100%; max-width: 11rem; height: auto; margin: 0 auto; filter: drop-shadow(0 2px 1px rgba(40, 25, 5, .35)) drop-shadow(0 14px 14px rgba(40, 25, 5, .3)); }
+.lp-wall > .lp-block { margin: 0; }
+.lp-wall > .lp-block + .lp-block { margin-top: 0; }
+/* Paper: the letter, the working notes and the file list are sheets, not app panels. */
+section.panel.lp-paper { border-radius: 4px; border: 1px solid var(--paper-edge); background: var(--lawyer-card-stock); box-shadow: var(--paper-shadow); }
+.lp-letter { border-top: 3px solid var(--leather); }
+.lp-letter .lp-bio { font-family: var(--serif); font-size: 1.08rem; line-height: 1.7; }
+.lp-how .lp-ico { background: var(--plaster); box-shadow: inset 0 1px 2px rgba(60, 45, 20, .15); }
+
+/* The desk: walnut, with the lawyer's business card lying on it. */
+.lp-desk { padding: 1.4rem 1.1rem 1.6rem; margin-bottom: 1.4rem; border-radius: 12px; background: var(--lawyer-wood); box-shadow: inset 0 2px 0 rgba(255, 220, 170, .14), inset 0 -4px 0 rgba(0, 0, 0, .25), 0 20px 30px -22px rgba(40, 20, 5, .9); }
+.lp-bcard { position: relative; padding: 1.1rem 1.15rem 1.15rem; border-radius: 3px; background: var(--lawyer-card-stock); box-shadow: 0 1px 0 var(--paper-edge), 0 2px 2px rgba(0, 0, 0, .25), 0 14px 18px -8px rgba(0, 0, 0, .55); transform: rotate(-1.2deg); }
+.lp-bcard::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--leather) 0 33%, #fff 33% 34%, var(--stamp-red) 34% 66%, #fff 66% 67%, var(--brass) 67%); border-radius: 3px 3px 0 0; }
+.lp-bcard-firm { display: flex; align-items: center; gap: .35rem; margin: .2rem 0 .5rem; font-family: var(--serif); font-weight: 700; color: var(--leather); }
+.lp-bcard h2 { margin: 0; font-size: .72rem; font-family: inherit; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b5a3e; }
+.lp-bcard-name { margin: .15rem 0 .7rem; padding-bottom: .55rem; border-bottom: 1px solid var(--paper-edge); font-family: var(--serif); font-size: 1.2rem; color: var(--ink); overflow-wrap: anywhere; }
+.lp-bcard .lp-facts { font-size: .9rem; gap: .4rem .8rem; }
+.lp-bcard .lp-facts dt { color: #6b5a3e; }
+
+/* The files with this lawyer: manila folder tabs. */
+.lp-files .lp-cases li + li { border-top: 0; }
+.lp-files .lp-cases li { margin-top: .5rem; }
+.lp-files .lp-cases a { padding: .55rem .7rem; border-radius: 2px 8px 4px 4px; background: linear-gradient(180deg, #f7e7bf, var(--manila)); border: 1px solid var(--manila-d); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 3px 6px -4px rgba(60, 40, 10, .5); }
+.lp-files .lp-cases small { color: #5c4a2c; }
+
+/* Small screens: the door fills the width; the plate wraps the seal above the name when space runs out. */
+@media (max-width: 600px) {
+  .lp-hero { padding: .8rem; gap: .9rem; }
+  .lp-door { padding: .7rem .6rem .8rem; box-shadow: inset 0 2px 0 rgba(255, 225, 180, .2), 0 2px 0 rgba(0, 0, 0, .3), 0 12px 22px -12px rgba(0, 0, 0, .6); }
+  .lp-plate { gap: .55rem; padding: .65rem .5rem; }
+  .lp-hero .lp-plate .lp-seal { width: 54px; height: 54px; font-size: 1.2rem; border-width: 3px; }
+  .lp-hero .lp-role { font-size: .68rem; letter-spacing: .1em; }
+  .lp-hero .lp-tags { margin-top: .7rem; }
+  .lp-wall { padding: 1rem; gap: 1rem; }
+  .lp-diploma { max-width: 7rem; }
+  .lp-plaque { max-width: none; width: 100%; }
+}
+@media (max-width: 380px) { .lp-plate > .ml-screw, .ml-plate > .ml-screw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-bcard { transform: none; } }
+@media (forced-colors: active) { .ml-plate, .lp-plate, .lp-plaque, .case-lw, .pd-lw-chip { border: 2px solid CanvasText; } }
+/* === OFFICE:LAWYER END === */
