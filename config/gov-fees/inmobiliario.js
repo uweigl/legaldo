@@ -102,6 +102,25 @@ const caveat = [riFee(src.caveat, b('Anotación preventiva en el Registro', 'Cav
 
 const ADVICE = b('Es asesoría y revisión: no hay tasas del Estado ni pagos a terceros.', 'It is advice and review: there are no government fees or third-party costs.');
 
+// Added 2026-12: court cases reuse the sourced court costs of the claims area (reclamos.js).
+const R = require('./reclamos');
+const IF_COURT = R.deudas; // the Bar stamp on each alguacil act, if the case goes to court, with its note
+const IN_COURT = R['demanda-civil'];
+const withCourt = (first = [], extraNote) => ({ checked, items: [...first, ...IF_COURT.items],
+  note: extraNote ? b(extraNote.es + ' ' + IF_COURT.note.es, extraNote.en + ' ' + IF_COURT.note.en) : IF_COURT.note });
+const NOTARY_RECORD = R['prueba-digital'].items.map((it) => ({ ...it, when: b('si hay que dejar constancia del daño ante notario', 'if the damage must be recorded by a notary') }));
+const ON_TITLE = b('si se inscribe una anotación preventiva sobre el inmueble', 'if a caveat is registered on the property');
+const CAVEAT_IF = caveat.map((it) => ({ ...it, when: ON_TITLE }));
+const more = {
+  improvement: sheet('Mejora en favor de terceros', 'DNRT/MEJORA_EN_FAVOR_DE_TERCEROS.pdf'),
+  lease: sheet('Arrendamiento', 'DNRT/ARRENDAMIENTO.pdf'),
+  reconsideration: sheet('Solicitud de reconsideración (recurso administrativo): libre de impuestos y tasas', 'DNRT/SOLICITUD_DE_RECONSIDERACION_RECURSO_ADMINISTRATIVO.pdf'),
+  trust: { t: 'Fedocámaras / Cámara de Comercio y Producción de Santo Domingo, Tarifario del Registro Mercantil: constitución de fideicomiso RD$10,000', u: 'https://www.camarasantodomingo.do/assets/documents/tarifario-registro-mercantil-2024.pdf' },
+  notaryMin: { t: 'Ley 140-15 del Notariado, art. 66, A.1: acto de valor indeterminado, RD$2,000 (texto publicado por la DGII)', u: DGII_LAWS + 'Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },
+};
+const IF_IMPROVEMENT = b('si la mejora se reconoce a favor de quien construyó en terreno ajeno', 'if the improvement is recognised for someone who built on another’s land');
+const IF_LEASE_REG = b('si el contrato se inscribe en el Registro de Títulos', 'if the lease is registered at the Title Registry');
+
 module.exports = {
   titulo: { checked, items: [cert] },
   'due-diligence-terreno': { checked, items: [cert],
@@ -215,4 +234,53 @@ module.exports = {
   'prestamo-hipotecario': { checked, none: true, why: b('Es una revisión del préstamo antes de firmar. Los impuestos de inscribir la hipoteca están en el servicio de hipoteca.', 'It is a review of the loan before signing. The mortgage registration taxes are in the mortgage service.') },
   'administracion-condominio': { checked, none: true, why: ADVICE },
   'inmueble-pareja': { checked, none: true, why: ADVICE },
+  // ---------- added 2026-12 ----------
+  desalojo: Object.assign({}, IN_COURT, { checked }),
+  inquilino: withCourt(),
+  'alquiler-gestion': withCourt([], b('Las adendas y los avisos no tienen tasas del Estado; si las firmas se legalizan ante notario, este cobra según la escala de la Ley 140-15.', 'Addenda and notices carry no state fees; if signatures are certified by a notary, the notary charges by the Law 140-15 scale.')),
+  'admin-propiedad': { checked, items: [
+    { what: b('Honorario del notario (mínimo legal)', 'Notary fee (legal minimum)'), by: 'Notario', kind: 'third', dop: 2000, when: b('si las firmas se legalizan ante notario', 'if the signatures are certified by a notary'), src: more.notaryMin },
+  ], note: b('RD$2,000 es el mínimo de la Ley 140-15 para un acto de valor indeterminado; si el contrato fija montos, el notario cobra según la escala de esa ley.', 'RD$2,000 is the Law 140-15 minimum for an act of undetermined value; if the contract sets amounts, the notary charges by that law’s scale.') },
+  'proyecto-inmobiliario': { checked, items: [
+    { what: b('Inscripción del fideicomiso en el Registro Mercantil', 'Recording the trust in the Mercantile Registry'), by: 'Cámara de Comercio', kind: 'state', dop: 10000, when: b('si el proyecto se hace en fideicomiso', 'if the project uses a trust'), src: more.trust },
+    { ...mensuras(src.condoSurvey, b('por cada unidad funcional', 'per unit')), when: b('al constituir el condominio', 'when the condominium is set up') },
+    riFee(src.condo, b('Registro del régimen de condominio', 'Registration of the condominium regime'), { when: b('al constituir el condominio', 'when the condominium is set up') }),
+  ], note: b('Los permisos de construcción del ayuntamiento y del Ministerio de la Vivienda, la licencia ambiental y la comisión de la fiduciaria tienen sus propias tarifas; se las decimos antes de pagar. Cada venta a un comprador paga luego el 3 % de transferencia y los cargos del Registro.',
+    'Building permits from the town hall and the Housing Ministry, the environmental licence and the trustee’s commission have their own rates; we tell you before you pay. Each sale to a buyer then pays the 3% transfer tax and Registry charges.') },
+  expropiacion: withCourt(),
+  'obras-publicas-terreno': withCourt(),
+  'construccion-defectuosa': withCourt(NOTARY_RECORD),
+  invasion: withCourt(),
+  'ocupante-sin-contrato': withCourt(),
+  'rescision-compra': withCourt(),
+  'comprador-incumplido': withCourt(CAVEAT_IF),
+  'fiador-alquiler': withCourt(),
+  'reclamo-administrador': withCourt(),
+  'airbnb-condominio': withCourt(),
+  filtraciones: withCourt(NOTARY_RECORD),
+  'obra-vecina': withCourt(NOTARY_RECORD),
+  'cobro-obra': withCourt(),
+  'venta-simulada-prestamo': withCourt(CAVEAT_IF),
+  'comision-inmobiliaria': withCourt(),
+  'estafa-inmobiliaria': withCourt(CAVEAT_IF, b('Presentar la querella ante el Ministerio Público no tiene costo.', 'Filing the criminal complaint with the Public Prosecutor is free.')),
+  'avaluo-dgii': { checked, items: R['contencioso-tributario'].items, note: R['contencioso-tributario'].note },
+  'expediente-rechazado-registro': { checked, items: [
+    { what: b('Solicitud de reconsideración ante el Registro de Títulos', 'Request for reconsideration at the Title Registry'), by: 'Registro de Títulos', kind: 'state', dop: 0, when: b('si se pide al Registro que reconsidere su decisión', 'if the Registry is asked to reconsider its decision'), src: more.reconsideration },
+  ], note: b('Si solo hay que subsanar y volver a depositar, se pagan las tasas del trámite original que falten. Si el caso sigue ante el Tribunal Superior de Tierras, se pagan los sellos de la instancia.',
+    'If the file only needs correcting and refiling, any missing fees of the original procedure are paid. If the case goes on to the Higher Land Court, the filing stamps are paid.') },
+  mejoras: { checked, items: [
+    riFee(more.improvement, b('Inscripción de la mejora', 'Registering the improvement'), { when: IF_IMPROVEMENT }),
+    stampLien(more.improvement, { when: IF_IMPROVEMENT }),
+    stampNotary(more.improvement, { when: IF_IMPROVEMENT }),
+    stampBar(more.improvement, { when: IF_IMPROVEMENT }),
+  ], note: b('El Registro pide además el pago a la DGII del impuesto sobre la operación o la certificación de exención; su monto depende del caso y se lo calculamos antes. Si la construcción es del propio dueño del terreno, la vía y su costo se los decimos al revisar su título.',
+    'The Registry also asks for the DGII tax on the transaction or an exemption certificate; the amount depends on the case and we work it out beforehand. If the owner of the land built it, we tell you the route and its cost once we review your title.') },
+  'antenas-vallas-solar': { checked, items: [
+    ...leaseNotary,
+    stampLien(more.lease, { when: IF_LEASE_REG }),
+    stampNotary(more.lease, { when: IF_LEASE_REG }),
+    stampBar(more.lease, { when: IF_LEASE_REG }),
+  ], note: b('Los permisos del ayuntamiento o de otras instituciones para instalar los equipos tienen sus propias tarifas; el contrato dice quién los paga.', 'Town-hall or other permits to install the equipment have their own rates; the contract says who pays them.') },
+  'frente-mar-areas-protegidas': { checked, items: [cert],
+    note: b('Si hace falta una certificación del Ministerio de Medio Ambiente o del ayuntamiento, su tasa la fija cada institución y se la decimos antes.', 'If a certificate from the Environment Ministry or the town hall is needed, each sets its fee and we tell you first.') },
 };

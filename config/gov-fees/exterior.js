@@ -6,13 +6,12 @@
 // automated clients), the Migración minor's travel permit (migracion.gob.do blocks them) and the INTRANT licence
 // (intrant.gob.do is not reachable). So apostilla, antecedentes, guarda-emigracion-menor and licencia-conducir have
 // no entry; where they are one part of a service, the note says they are paid apart.
-// Left out on purpose (no sourced amount yet): consular fees abroad, court fees, translators and interpreters
-// (no official tariff), MESCYT and exequátur fees, and services whose costs depend on the errand:
-// traduccion, interprete, exequatur, titulos-academicos, titulo-extranjero-exequatur, gestion-oficina, retorno,
-// fe-de-vida, copias-expedientes, sucesion-internacional, repatriacion-restos, licencia-extranjera,
-// rendicion-cuentas-apoderado, firma-desde-exterior, bienes-a-nombre-tercero, emergencia-extranjero,
-// verificacion-persona-empresa, no-objecion-estudios, testamento-extranjeros, pension-demandado-exterior,
-// traslado-condenados, cementerio-exhumacion, detenidos-exterior.
+// Left out on purpose (no sourced amount yet): consular fees abroad, translators and interpreters
+// (no official tariff), MESCYT fees, and services whose costs depend on the errand:
+// traduccion, interprete, titulos-academicos, titulo-extranjero-exequatur, gestion-oficina, retorno,
+// copias-expedientes, licencia-extranjera, firma-desde-exterior, emergencia-extranjero, no-objecion-estudios,
+// pension-demandado-exterior, cementerio-exhumacion. Court cases (exequatur and others) list only the sourced
+// Bar stamp per alguacil act, as in reclamos.js.
 const b = (es, en) => ({ es, en });
 const C = '2026-12';
 
@@ -28,6 +27,14 @@ const ABROAD_NOTE = b('Si el documento se va a usar en otro país, la legalizaci
 const NOTARY = { what: b('Honorario del notario (mínimo legal)', 'Notary fee (legal minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary };
 const ACTA = (when) => ({ what: b('Acta del estado civil', 'Civil registry certificate'), by: 'JCE', kind: 'state', dop: 600, per: b('por acta', 'per certificate'), when, src: SRC.acta });
 const NOTARY_MIN = b('RD$2,000 es el mínimo que fija la Ley 140-15 para un acto o una legalización de firmas sin montos.', 'RD$2,000 is the minimum Law 140-15 sets for an act or signature certification with no amounts.');
+// Added 2026-12: costs reused from the claims, real estate and business areas' sources.
+const R = require('./reclamos');
+const INMO = require('./inmobiliario');
+SRC.title = { t: 'Registro Inmobiliario, ficha «Certificación del estado jurídico del inmueble»', u: 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/CERTIFICACION_DEL_ESTADO_JURIDICO_DEL_INMUEBLE.pdf' };
+SRC.camara = { t: 'Fedocámaras / Cámara de Comercio y Producción de Santo Domingo, Tarifario del Registro Mercantil (vigente desde el 1 de diciembre de 2022)', u: 'https://www.camarasantodomingo.do/assets/documents/tarifario-registro-mercantil-2024.pdf' };
+SRC.will = { t: 'Ley 140-15 del Notariado, art. 66, A.18 y A.19: testamento público, nunca menos de RD$15,000 en la oficina o RD$20,000 fuera de ella (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' };
+const NOTARY_IF = { ...NOTARY, when: b('si hace falta un poder o una declaración ante notario', 'if a power of attorney or a sworn statement before a notary is needed') };
+
 const both = (a, c) => b(a.es + ' ' + c.es, a.en + ' ' + c.en);
 const none = (why) => ({ checked: C, none: true, why });
 
@@ -104,4 +111,28 @@ module.exports = {
     note: b('Entre dominicanos en la oficialía son RD$7,000; con un extranjero residente, RD$8,000; con un extranjero no residente, RD$15,000. El poder especial firmado fuera del país lo cobra el consulado o el notario de allí, con su apostilla.',
       'Between Dominicans at the registry office it is RD$7,000; with a resident foreigner, RD$8,000; with a non-resident foreigner, RD$15,000. The special power of attorney signed abroad is charged by the consulate or the local notary there, with its apostille.'),
   },
+  // ---------- added 2026-12 ----------
+  exequatur: { checked: C, items: R['demanda-civil'].items,
+    note: both(R['demanda-civil'].note, b('La sentencia extranjera debe venir apostillada y, si no está en español, traducida; eso se paga en el país donde se dictó o al traductor.', 'The foreign judgment must be apostilled and, if not in Spanish, translated; that is paid in the country where it was issued or to the translator.')) },
+  'fe-de-vida': { checked: C, items: [NOTARY], note: both(NOTARY_MIN, ABROAD_NOTE) },
+  'testamento-extranjeros': { checked: C, items: [
+    { what: b('Honorario del notario por el testamento público (mínimo legal)', 'Notary fee for the public will (legal minimum)'), by: 'Notario', kind: 'third', dop: 15000, when: b('si se otorga en la oficina del notario', 'if made at the notary’s office'), src: SRC.will },
+    { what: b('Honorario del notario por el testamento público (mínimo legal)', 'Notary fee for the public will (legal minimum)'), by: 'Notario', kind: 'third', dop: 20000, when: b('si el notario se traslada fuera de su oficina', 'if the notary goes outside the office'), src: SRC.will },
+  ], note: b('Son los mínimos de la Ley 140-15; si el testamento envuelve valores mayores, el notario cobra según la escala de esa ley. El testamento que haga en su país lo cobra el notario de allí.', 'These are the Law 140-15 minimums; if the will involves larger values, the notary charges by that law’s scale. A will made in your own country is charged by the notary there.') },
+  'sucesion-internacional': { checked: C, items: INMO['inmueble-fallecido'].items,
+    note: both(INMO['inmueble-fallecido'].note, b('Los costos de la sucesión en los otros países los cobran los abogados y las oficinas de allí.', 'Succession costs in the other countries are charged by the lawyers and offices there.')) },
+  'rendicion-cuentas-apoderado': { checked: C, items: R.deudas.items, note: R.deudas.note },
+  'bienes-a-nombre-tercero': { checked: C, items: [
+    ...INMO.compraventa.items.map((it) => ({ ...it, when: b('si el inmueble pasa a su nombre por acuerdo', 'if the property is put in your name by agreement') })),
+    ...R.deudas.items,
+  ], note: both(b('Si el bien es un vehículo o cuotas de una empresa, el traspaso paga sus propias tasas, que le decimos antes.', 'If the asset is a vehicle or company shares, the transfer pays its own fees, which we tell you first.'), R.deudas.note) },
+  'traslado-condenados': { checked: C, items: [NOTARY_IF, ACTA(b('si le piden actas del estado civil', 'if civil registry certificates are required'))], note: both(NOTARY_MIN, ABROAD_NOTE) },
+  'detenidos-exterior': { checked: C, items: [NOTARY_IF, ACTA(b('si le piden actas del estado civil', 'if civil registry certificates are required'))], note: both(NOTARY_MIN, ABROAD_NOTE) },
+  'repatriacion-restos': { checked: C, items: [ACTA(b('por cada acta de defunción u otra acta que necesite', 'for each death or other certificate you need')), NOTARY_IF],
+    note: b('La funeraria, el traslado y las tasas del consulado o del país de origen los cobra cada uno según su tarifa; se los decimos antes. Si la defunción ocurrió fuera, su transcripción en la JCE cuesta RD$4,000.', 'The funeral home, transport and consular or foreign fees are charged by each at its own rate; we tell you first. If the death occurred abroad, transcribing it at the JCE costs RD$4,000.') },
+  'verificacion-persona-empresa': { checked: C, items: [
+    ACTA(b('si hay que confirmar el estado civil', 'if marital status must be confirmed')),
+    { what: b('Certificación del estado jurídico de un inmueble', 'Certificate of a property’s legal status'), by: 'Registro de Títulos', kind: 'state', dop: 1000, per: b('por inmueble', 'per property'), when: b('si hay que confirmar un inmueble', 'if a property must be confirmed'), src: SRC.title },
+    { what: b('Certificación del Registro Mercantil', 'Mercantile Registry certificate'), by: 'Cámara de Comercio', kind: 'state', dop: 1000, per: b('por empresa', 'per company'), when: b('si hay que confirmar una empresa', 'if a company must be confirmed'), src: SRC.camara },
+  ] },
 };

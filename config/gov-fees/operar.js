@@ -39,6 +39,12 @@ const MIP = (slug, t) => ({ t: 'Ministerio de Interior y Policía, ' + t, u: 'ht
 const MIPYME_NOTE = b('La empresa tiene que estar al día con la DGII, la TSS y el Registro Mercantil; si la renovación del Registro Mercantil está vencida, se paga según el tarifario de la Cámara.',
   'The business must be up to date with the DGII, the TSS and the Mercantile Registry; if the Mercantile Registry renewal has lapsed, it is paid at the Chamber’s rates.');
 
+// Court cases reuse the sourced court costs of the claims area (reclamos.js).
+const R = require('./reclamos');
+const VEH = { t: 'DGII, catálogo de servicios de Vehículos de Motor: emisión de primera placa a vehículos importados (17 % del valor CIF, CO2 y marbete)', u: 'https://www.dgii.gov.do/servicios/Catlogos%20completos/Vehiculos-de-Motor.pdf' };
+const ONDA = { t: 'ONDA, Tasas de servicios: inscripción de importadores, distribuidores y estaciones de radiodifusión', u: 'https://onda.gob.do/wp-content/uploads/2025/11/TASAS-DE-SERVICIOS.pdf' };
+const onda = (what, dop, when) => ({ what, by: 'ONDA', kind: 'state', dop, when, src: ONDA });
+
 const none = (es, en) => ({ checked: '2026-12', none: true, why: b(es, en) });
 const ADVICE = ['Es asesoría y redacción del abogado: no hay tasas del Estado ni pagos a terceros.', 'This is legal advice and drafting: there are no state fees or third-party costs.'];
 const DGII_FREE = ['Las solicitudes y respuestas ante la DGII no tienen costo. Lo que se pague es el impuesto que ya se debía, no un costo del servicio.', 'Filings and responses at the DGII are free. Any payment is tax that was already owed, not a cost of the service.'];
@@ -222,4 +228,48 @@ module.exports = {
   'accidente-empleador': none('Reportar el accidente al seguro de riesgos laborales no tiene costo.', 'Reporting the accident to the occupational risk insurer is free of charge.'),
   'investigacion-queja-acoso': none(...LABOUR),
   'embargo-salario-empleador': none(...LABOUR),
+  // ---------- added 2026-12: court cases, State contracts, vehicles and media ----------
+  reestructuracion: Object.assign({}, R['demanda-civil'], { note: b(R['demanda-civil'].note.es + ' En la reestructuración, el tribunal fija los honorarios del verificador y del conciliador que nombra; se los decimos en cuanto el tribunal los fije.',
+    R['demanda-civil'].note.en + ' In a restructuring, the court sets the fees of the verifier and the conciliator it appoints; we tell you as soon as the court sets them.') }),
+  'suspension-sentencia-laboral': Object.assign({}, R['demanda-civil'], { note: b(R['demanda-civil'].note.es + ' La garantía que pide el juez para suspender (un depósito o una fianza) no es un costo del servicio: el monto lo fija el juez y la prima de una fianza la fija la aseguradora.',
+    R['demanda-civil'].note.en + ' The security the judge asks for to suspend (a deposit or a bond) is not a cost of the service: the judge sets the amount and an insurer sets the bond premium.') }),
+  'fraude-empleado': Object.assign({}, R['deudas'], { note: b('Presentar la querella ante el Ministerio Público no tiene costo. ' + R['deudas'].note.es, 'Filing the criminal complaint with the Public Prosecutor is free. ' + R['deudas'].note.en) }),
+  concesiones: {
+    checked: '2026-12',
+    items: [{ what: b('Certificación de la DGII de estar al día', 'DGII certificate of tax good standing'), by: 'DGII', kind: 'state', dop: 300,
+      per: b('por certificación', 'per certificate'), when: b('cuando el proceso o el contrato la pide', 'when the process or the contract asks for it'), src: DGII_CERT_SRC }],
+    note: b('Las garantías de seriedad de la oferta y de fiel cumplimiento las cobra el banco o la aseguradora que las emite, según su propia tarifa.',
+      'Bid and performance guarantees are charged by the bank or insurer that issues them, at its own rate.'),
+  },
+  'pagos-exterior': none(...DGII_FREE),
+  'dividendos-socios': none(...DGII_FREE),
+  'importacion-vehiculo': {
+    checked: '2026-12',
+    items: [
+      { what: b('Impuesto a la emisión de la primera placa', 'First registration (first plate) tax'), by: 'DGII', kind: 'state', pct: 17, of: b('el valor CIF del vehículo (costo, seguro y flete)', 'the vehicle’s CIF value (cost, insurance and freight)'), src: VEH },
+    ],
+    note: b('Se pagan además el impuesto por emisiones de CO2, cuyo porcentaje depende de las emisiones del vehículo, y el marbete según la tarifa vigente. En los vehículos híbridos, eléctricos o de gas natural, el 17 % y el impuesto de CO2 se calculan sobre la mitad del valor CIF. Los aranceles y el ITBIS de Aduanas se pagan antes, en el puerto; dependen del vehículo y se los calculamos antes de comprar.',
+      'Also paid: the CO2 emissions tax, whose percentage depends on the vehicle’s emissions, and the annual road tax sticker (marbete) at the current rate. For hybrid, electric or natural-gas vehicles, the 17% and the CO2 tax are calculated on half the CIF value. Customs duties and ITBIS are paid first, at the port; they depend on the vehicle and we work them out before you buy.'),
+  },
+  'medios-comunicacion': {
+    checked: '2026-12',
+    items: [
+      onda(b('Registro de estación de televisión abierta', 'Registering an over-the-air TV station'), 15000, b('si es un canal de televisión abierta', 'for an over-the-air TV channel')),
+      onda(b('Registro de estación de televisión cerrada', 'Registering a closed (subscription) TV station'), 10000, b('si es televisión cerrada', 'for closed TV')),
+      onda(b('Registro de emisora FM', 'Registering an FM station'), 7500, b('si es una emisora FM', 'for an FM station')),
+      onda(b('Registro de emisora AM', 'Registering an AM station'), 5000, b('si es una emisora AM', 'for an AM station')),
+      onda(b('Registro de emisora por internet', 'Registering an internet radio station'), 3000, b('si es una emisora por internet', 'for an internet station')),
+    ],
+    note: b('Es la inscripción como usuario de obras ante la Oficina Nacional de Derecho de Autor. La concesión de frecuencia y las licencias de INDOTEL tienen sus propias tasas, que le confirmamos antes de pagar. Un medio solo digital o impreso no necesita concesión.',
+      'This is the registration as a user of protected works at the National Copyright Office. The INDOTEL frequency concession and licences have their own fees, which we confirm before you pay. A digital-only or print outlet needs no concession.'),
+  },
+  'cable-internet-contenidos': {
+    checked: '2026-12',
+    items: [
+      onda(b('Registro de estación de transmisión o retransmisión por cable u otro medio', 'Registering a cable (or similar) transmission or retransmission station'), [7000, 50000], b('según el tipo de estación en la tabla de ONDA', 'by the type of station in ONDA’s table')),
+      onda(b('Primer registro de empresa de telecable (sin operación)', 'First registration of a cable company (not yet operating)'), 5000, b('si la empresa aún no opera', 'if the company is not yet operating')),
+    ],
+    note: b('Los contratos con los programadores y los reclamos no tienen tasas del Estado. Las licencias de INDOTEL tienen sus propias tasas, que le confirmamos antes de pagar.',
+      'Contracts with programmers and claims carry no state fees. INDOTEL licences have their own fees, which we confirm before you pay.'),
+  },
 };

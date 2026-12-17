@@ -10,6 +10,7 @@ const SRC = {
   rncPf: { t: 'DGII, ficha del trámite: inscripción en el RNC de personas físicas (gratuito)', u: 'https://www.dgii.gov.do/servicios/Documents/RNC/TRA-RNC-Incorporacion-RNC-Pers-Fisicas.pdf' },
   rnc: { t: 'DGII, catálogo de servicios del RNC (inscripción gratuita; Ley 30-26, art. 58)', u: 'https://www.dgii.gov.do/servicios/Catlogos%20completos/RNC.pdf' },
   rst: { t: 'DGII, catálogo de servicios del Régimen Simplificado de Tributación', u: 'https://www.dgii.gov.do/servicios/Catlogos%20completos/RST.pdf' },
+  notary: { t: 'Ley 140-15 del Notariado, art. 66, A.1: acto de valor indeterminado, RD$2,000 (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },
 };
 
 const nombre = { what: b('Registro del nombre comercial', 'Trade name registration'), by: 'ONAPI', kind: 'state', dop: 4755, src: SRC.nombre };
@@ -59,4 +60,14 @@ module.exports = {
     { what: b('Registro Mercantil de compañía extranjera sin capital', 'Mercantile Registry for a foreign company without capital'), by: 'Cámara de Comercio', kind: 'state', dop: 15000, when: b('si no se asigna capital a la sucursal', 'if no capital is assigned to the branch'), src: SRC.camara },
   ], note: b('La sociedad extranjera no paga el impuesto de constitución de la DGII. La Cámara cobra según el capital asignado, convertido a pesos; por encima de RD$50 millones la tarifa sube según su tabla. Los documentos del exterior deben venir apostillados y traducidos si no están en español; ese costo depende del país y del traductor. La inscripción en el RNC es gratuita.',
     'A foreign company does not pay the DGII formation tax. The Chamber charges by the capital assigned, converted to pesos; above RD$50 million the fee rises per its table. Documents from abroad must be apostilled and translated if not in Spanish; that cost depends on the country and the translator. Registering with the DGII (RNC) is free.') },
+  'formalizacion-negocio': { checked: C, items: [
+    { what: b('Inscripción en el RNC', 'Registration with the DGII (RNC)'), by: 'DGII', kind: 'state', dop: 0, src: SRC.rncPf },
+    { what: b('Registro Mercantil de comerciante persona física', 'Sole-trader Mercantile Registry entry'), by: 'Cámara de Comercio', kind: 'state', dop: 500, when: b('si se inscribe como comerciante', 'if you register as a trader'), src: SRC.camara },
+    { ...nombre, when: b('si registra el nombre de su negocio', 'if you register your business name') },
+  ], note: b('Si el negocio pasa a ser una empresa (SRL o EIRL), se pagan las tasas de constitución publicadas en ese servicio. Los permisos del ayuntamiento, de Salud Pública u otros que exija su actividad los cobra cada institución según su propia tarifa; se los decimos antes de pagar.',
+    'If the business becomes a company (SRL or EIRL), the formation fees published on that service apply. Permits from the town hall, Public Health or others your activity needs are charged by each institution at its own rate; we tell you before you pay.') },
+  consorcio: { checked: C, items: [
+    { what: b('Honorario del notario por el acuerdo de consorcio (mínimo legal)', 'Notary fee for the consortium agreement (legal minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary },
+  ], note: b('RD$2,000 es el mínimo de la Ley 140-15 para un acto de valor indeterminado; si el acuerdo fija montos, el notario cobra según la escala de esa ley. Si la licitación pide certificaciones de la DGII o del Registro Mercantil de cada empresa, cada una cuesta RD$300 (DGII) o RD$1,000 (Cámara).',
+    'RD$2,000 is the Law 140-15 minimum for an act of undetermined value; if the agreement sets amounts, the notary charges by that law’s scale. If the tender asks for DGII or Mercantile Registry certificates for each company, each costs RD$300 (DGII) or RD$1,000 (Chamber).') },
 };
