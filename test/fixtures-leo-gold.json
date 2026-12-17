@@ -1,0 +1,2560 @@
+[
+ {
+  "q": "me botaron del trabajo despues de 6 años y no me quieren pagar lo que me toca",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision",
+   "demanda-laboral"
+  ],
+  "note": "despido sin pago"
+ },
+ {
+  "q": "kiero saber cuanto me toca si renuncio, tengo 3 años en la empresa",
+  "lang": "es",
+  "ok": [
+   "despido-revision",
+   "prestaciones-reclamo",
+   "acuerdo-salida"
+  ],
+  "note": "typo; renuncia"
+ },
+ {
+  "q": "no me han dado la regalía del año pasado y ya viene la otra",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados"
+  ],
+  "note": "doble sueldo"
+ },
+ {
+  "q": "tengo 2 kincenas sin cobrar y el jefe dise ke espere ke la cosa ta mala",
+  "lang": "es",
+  "ok": [
+   "salarios-atrasados"
+  ],
+  "note": "typo; salario atrasado"
+ },
+ {
+  "q": "Mi supervisor me grita delante de todo el mundo y me humilla, ya no aguanto mas",
+  "lang": "es",
+  "ok": [
+   "acoso-laboral"
+  ],
+  "note": "maltrato laboral"
+ },
+ {
+  "q": "me cayó una paleta de cajas encima en el almacén y me fracturé el brazo, la empresa dice que eso no es problema de ellos",
+  "lang": "es",
+  "ok": [
+   "accidente-trabajo"
+  ],
+  "note": "accidente laboral"
+ },
+ {
+  "q": "sali embarazada y ahora me estan buscando la vuelta pa sacarme",
+  "lang": "es",
+  "ok": [
+   "maternidad"
+  ],
+  "note": "embarazo"
+ },
+ {
+  "q": "fui a la clinica y me dijeron q no tengo seguro, mi empresa nunca me inscribio",
+  "lang": "es",
+  "ok": [
+   "empleador-no-paga-tss"
+  ],
+  "note": "typo; sin TSS"
+ },
+ {
+  "q": "trabajo d lunes a sabado 12 oras diarias y jamas me an pagado una ora extra",
+  "lang": "es",
+  "ok": [
+   "bonificacion"
+  ],
+  "note": "typo; horas extras"
+ },
+ {
+  "q": "me quieren mandar pa la sucursal de Santiago y yo vivo en la capital con mis hijos, me puedo negar?",
+  "lang": "es",
+  "ok": [
+   "cambio-condiciones"
+  ],
+  "note": "traslado"
+ },
+ {
+  "q": "La fábrica cerró de un día para otro, el dueño desapareció y nadie nos ha pagado",
+  "lang": "es",
+  "ok": [
+   "cierre-empresa-trabajadores"
+  ],
+  "note": "cierre"
+ },
+ {
+  "q": "llevo 4 años trabajando con horario fijo pero me hicieron firmar como 'contratista', me sacaron y dicen que no me deben nada",
+  "lang": "es",
+  "ok": [
+   "falso-independiente",
+   "prestaciones-reclamo"
+  ],
+  "note": "contratista"
+ },
+ {
+  "q": "firme una clausula de que no puedo trabajar con la competencia, ahora me salio algo mejor en otra empresa del mismo ramo, me pueden demandar?",
+  "lang": "es",
+  "ok": [
+   "no-competencia-salida"
+  ],
+  "note": "no competir"
+ },
+ {
+  "q": "Me acusan de un faltante en la caja y me suspendieron, yo no cogí nada",
+  "lang": "es",
+  "ok": [
+   "defensa-disciplinaria-empleado"
+  ],
+  "note": "acusado en trabajo"
+ },
+ {
+  "q": "trabajo en casa de familia hace 5 años y la señora me botó sin pagarme ni un peso",
+  "lang": "es",
+  "ok": [
+   "trabajo-domestico",
+   "prestaciones-reclamo"
+  ],
+  "note": "domestica"
+ },
+ {
+  "q": "en el hotel no nos reparten el 10 por ciento que le cobran a los clientes",
+  "lang": "es",
+  "ok": [
+   "propina-legal"
+  ],
+  "note": "propina"
+ },
+ {
+  "q": "soy delivery de una app y me desactivaron la cuenta sin decirme por que",
+  "lang": "es",
+  "ok": [
+   "trabajo-plataformas",
+   "conductores-plataformas"
+  ],
+  "note": "repartidor app"
+ },
+ {
+  "q": "Me ofrecieron trabajo en un barco crucero pero la agencia me pide 800 dólares por adelantado, ¿eso es normal?",
+  "lang": "es",
+  "ok": [
+   "trabajo-exterior-oferta",
+   "estafa-visas"
+  ],
+  "note": "crucero"
+ },
+ {
+  "q": "me voy del pais a vivir afuera y quiero sacar mi dinero de la afp",
+  "lang": "es",
+  "ok": [
+   "retiro-fondos-afp"
+  ],
+  "note": "AFP"
+ },
+ {
+  "q": "tengo 62 años y en la AFP me dicen que todavía no me pueden pensionar",
+  "lang": "es",
+  "ok": [
+   "pension-afp"
+  ],
+  "note": "pension"
+ },
+ {
+  "q": "me kansearon del ministerio cuando entro el nuevo gobierno y yo era de carrera",
+  "lang": "es",
+  "ok": [
+   "servidor-publico",
+   "carrera-administrativa"
+  ],
+  "note": "typo; empleado publico"
+ },
+ {
+  "q": "soy maestra del MINERD y me trasladaron a otra provincia sin ninguna explicación",
+  "lang": "es",
+  "ok": [
+   "docentes-salud-publica",
+   "carrera-administrativa"
+  ],
+  "note": "maestra"
+ },
+ {
+  "q": "estuve de licencia por una operación y cuando volví me dijeron que ya mi puesto no existía",
+  "lang": "es",
+  "ok": [
+   "enfermedad-licencia-medica",
+   "despido-revision"
+  ],
+  "note": "licencia medica"
+ },
+ {
+  "q": "Mi esposo murió en un accidente en la obra donde trabajaba, ¿que le toca a mis hijos?",
+  "lang": "es",
+  "ok": [
+   "muerte-trabajador",
+   "accidente-trabajo"
+  ],
+  "note": "muerte trabajador"
+ },
+ {
+  "q": "me ofrecieron un puesto en una multinacional y quiero que alguien lea el contrato antes de firmar",
+  "lang": "es",
+  "ok": [
+   "contrato-empleado"
+  ],
+  "note": "revisar oferta"
+ },
+ {
+  "q": "La empresa me esta proponiendo que me vaya 'por las buenas' con un pago, no se si aceptar",
+  "lang": "es",
+  "ok": [
+   "acuerdo-salida"
+  ],
+  "note": "negociar salida"
+ },
+ {
+  "q": "me mandaron pa la casa sin sueldo 'mientras se arregla la cosa' y ya van 2 meses",
+  "lang": "es",
+  "ok": [
+   "suspension-contrato"
+  ],
+  "note": "suspension"
+ },
+ {
+  "q": "queremos organizarnos los empleados de la zona franca pero nos amenazan con botarnos",
+  "lang": "es",
+  "ok": [
+   "sindicato-trabajadores"
+  ],
+  "note": "sindicato"
+ },
+ {
+  "q": "Soy haitiano, trabajo en construcción y el maestro no me quiere pagar las ultimas dos semanas",
+  "lang": "es",
+  "ok": [
+   "trabajador-extranjero-derechos",
+   "salarios-atrasados"
+  ],
+  "note": "extranjero"
+ },
+ {
+  "q": "Era gerente general y me sacaron, mi contrato tenía un bono de salida que no me quieren reconocer",
+  "lang": "es",
+  "ok": [
+   "ejecutivos"
+  ],
+  "note": "ejecutivo"
+ },
+ {
+  "q": "ya fui al ministerio de trabajo y no se resolvio nada, quiero llevar a la empresa a juicio",
+  "lang": "es",
+  "ok": [
+   "demanda-laboral"
+  ],
+  "note": "demanda"
+ },
+ {
+  "q": "trabajo desde mi casa para una empresa de aquí, ¿me tienen que pagar la luz y el internet?",
+  "lang": "es",
+  "ok": [
+   "teletrabajo"
+  ],
+  "note": "remoto"
+ },
+ {
+  "q": "en mi trabajo no hay extintores, los cables estan pelaos y nadie hace nada, a donde me quejo?",
+  "lang": "es",
+  "ok": [
+   "denuncia-ministerio-trabajo",
+   "seguridad-salud-trabajo"
+  ],
+  "note": "denuncia"
+ },
+ {
+  "q": "Mi mamá trabajó 30 años de enfermera en un hospital público y la pensión no sale",
+  "lang": "es",
+  "ok": [
+   "pension-servidor-publico",
+   "docentes-salud-publica"
+  ],
+  "note": "pension publica"
+ },
+ {
+  "q": "en mi historial de la TSS salen como 2 años sin cotizar y yo trabajé to ese tiempo",
+  "lang": "es",
+  "ok": [
+   "historial-tss"
+  ],
+  "note": "historial"
+ },
+ {
+  "q": "me citaron al ministerio de trabajo porque un ex empleado mio dice que le debo",
+  "lang": "es",
+  "ok": [
+   "citacion-ministerio-trabajo"
+  ],
+  "note": "citacion"
+ },
+ {
+  "q": "me botaron xq dicen ke llegue tarde 3 veces, eso es justo?",
+  "lang": "es",
+  "ok": [
+   "despido-revision"
+  ],
+  "note": "typo; despido"
+ },
+ {
+  "q": "trabaje 8 años en un colmado y el dueño me boto sin pagarme na",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision"
+  ],
+  "note": "typo; colmado"
+ },
+ {
+  "q": "tengo que reducir 10 empleados por la situación, ¿cómo lo hago sin meterme en problemas?",
+  "lang": "es",
+  "ok": [
+   "reduccion-personal",
+   "cartas-laborales"
+  ],
+  "note": "reduccion"
+ },
+ {
+  "q": "Una empleada me sacó dinero de la caja por meses, ¿qué hago?",
+  "lang": "es",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "robo empleado"
+ },
+ {
+  "q": "llegó un inspector al colmado y me puso una multa porque los muchachos no tienen contrato",
+  "lang": "es",
+  "ok": [
+   "inspeccion-trabajo"
+  ],
+  "note": "inspeccion"
+ },
+ {
+  "q": "tengo atrasos con la TSS y los recargos me están ahogando",
+  "lang": "es",
+  "ok": [
+   "deuda-tss"
+  ],
+  "note": "deuda TSS"
+ },
+ {
+  "q": "un muchacho se cortó la mano con la sierra en mi taller, como dueño qué tengo que hacer?",
+  "lang": "es",
+  "ok": [
+   "accidente-empleador"
+  ],
+  "note": "accidente empleador"
+ },
+ {
+  "q": "el inquilino tiene 5 meses sin pagarme y no se quiere ir de la casa",
+  "lang": "es",
+  "ok": [
+   "desalojo"
+  ],
+  "note": "desalojo"
+ },
+ {
+  "q": "el inkilino no me paga el alkiler desde agosto, ke puedo aser",
+  "lang": "es",
+  "ok": [
+   "desalojo"
+  ],
+  "note": "typo; alquiler"
+ },
+ {
+  "q": "el casero me kiere sacar de la casa en una semana y yo siempre e pagao",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "typo; inquilino"
+ },
+ {
+  "q": "voy a alquilar mi apartamento en el Ensanche Naco y quiero un contrato bien amarrado",
+  "lang": "es",
+  "ok": [
+   "alquiler"
+  ],
+  "note": "alquiler"
+ },
+ {
+  "q": "Quiero comprar una casa en Santiago, ¿cómo sé que los papeles están limpios?",
+  "lang": "es",
+  "ok": [
+   "titulo",
+   "certificacion-inmueble"
+  ],
+  "note": "titulo"
+ },
+ {
+  "q": "vendí un solar y el comprador no me ha pagado el resto, ¿qué hago?",
+  "lang": "es",
+  "ok": [
+   "comprador-incumplido"
+  ],
+  "note": "comprador no paga"
+ },
+ {
+  "q": "compré una casa hace 20 años con un acto de venta y nunca la puse a mi nombre",
+  "lang": "es",
+  "ok": [
+   "venta-no-transferida"
+  ],
+  "note": "venta antigua"
+ },
+ {
+  "q": "se me perdio el titulo d la casa en la mudansa",
+  "lang": "es",
+  "ok": [
+   "duplicado-titulo"
+  ],
+  "note": "typo; titulo perdido"
+ },
+ {
+  "q": "el título de mi apartamento tiene mi apellido mal escrito",
+  "lang": "es",
+  "ok": [
+   "rectificacion-titulo"
+  ],
+  "note": "error titulo"
+ },
+ {
+  "q": "compré un pedazo de terreno y solo me dieron una carta constancia, ¿cómo saco mi título aparte?",
+  "lang": "es",
+  "ok": [
+   "deslinde",
+   "constancia-anotada-compra"
+  ],
+  "note": "carta constancia"
+ },
+ {
+  "q": "el vesino levanto una pared y se cogio como 3 metro de mi terreno",
+  "lang": "es",
+  "ok": [
+   "servidumbre",
+   "actualizacion-mensura",
+   "litis-tierras"
+  ],
+  "note": "typo; linderos"
+ },
+ {
+  "q": "unos tipos se metieron en mi finca de Monte Plata y ya están haciendo casitas",
+  "lang": "es",
+  "ok": [
+   "invasion"
+  ],
+  "note": "invasion"
+ },
+ {
+  "q": "mi cunao vive en mi casa hace anos sin pagar na y ahora no se kiere salir",
+  "lang": "es",
+  "ok": [
+   "ocupante-sin-contrato"
+  ],
+  "note": "typo; ocupante"
+ },
+ {
+  "q": "Mi papá murió y la casa sigue a nombre de él, ¿cómo la pasamos a nombre de nosotros?",
+  "lang": "es",
+  "ok": [
+   "inmueble-fallecido",
+   "traspaso-inmueble-heredado",
+   "sucesion"
+  ],
+  "note": "casa del fallecido"
+ },
+ {
+  "q": "el apartamento de arriba me tiene el techo goteando y el vecino no hace nada",
+  "lang": "es",
+  "ok": [
+   "filtraciones",
+   "vecinos"
+  ],
+  "note": "filtracion"
+ },
+ {
+  "q": "pagué el inicial de un apartamento en planos hace 3 años y ese proyecto ni empezó",
+  "lang": "es",
+  "ok": [
+   "estafa-inmobiliaria",
+   "proyecto-paralizado",
+   "rescision-compra"
+  ],
+  "note": "proyecto no construido"
+ },
+ {
+  "q": "me entregaron el apartamento con grietas y la constructora no me contesta",
+  "lang": "es",
+  "ok": [
+   "construccion-defectuosa"
+  ],
+  "note": "defectos"
+ },
+ {
+  "q": "ya terminé de pagar la casa al banco pero en el título todavía aparece la hipoteca",
+  "lang": "es",
+  "ok": [
+   "hipoteca",
+   "limpieza-titulo"
+  ],
+  "note": "cancelar hipoteca"
+ },
+ {
+  "q": "el banco me kiere kitar la casa xq me atrase con las cuotas",
+  "lang": "es",
+  "ok": [
+   "ejecucion-hipotecaria",
+   "deudas"
+  ],
+  "note": "typo; ejecucion"
+ },
+ {
+  "q": "le presté dinero a un señor y me firmó la venta de su casa como garantía, ahora no paga",
+  "lang": "es",
+  "ok": [
+   "venta-simulada-prestamo"
+  ],
+  "note": "venta garantia"
+ },
+ {
+  "q": "firmé para comprar una casa, di un adelanto y ahora el dueño dice que ya no vende",
+  "lang": "es",
+  "ok": [
+   "promesa-venta",
+   "rescision-compra"
+  ],
+  "note": "promesa"
+ },
+ {
+  "q": "quiero poner la casa a nombre de mi hija ahora que estoy vivo",
+  "lang": "es",
+  "ok": [
+   "donacion-inmueble",
+   "donacion"
+  ],
+  "note": "donacion"
+ },
+ {
+  "q": "somos tres hermanos dueños de una casa y uno no quiere vender ni comprar las partes",
+  "lang": "es",
+  "ok": [
+   "particion-inmueble",
+   "indivision"
+  ],
+  "note": "copropiedad"
+ },
+ {
+  "q": "si vendo mi apartamento, ¿cuánto tengo que pagarle a Impuestos Internos?",
+  "lang": "es",
+  "ok": [
+   "ganancia-capital-inmueble",
+   "ganancia-capital"
+  ],
+  "note": "impuesto venta"
+ },
+ {
+  "q": "me llegó el IPI con un valor de la casa que no tiene nada que ver con la realidad",
+  "lang": "es",
+  "ok": [
+   "avaluo-dgii",
+   "impuestos-personales"
+  ],
+  "note": "avaluo"
+ },
+ {
+  "q": "el vecino está construyendo y con los martillazos me rajó la pared",
+  "lang": "es",
+  "ok": [
+   "obra-vecina"
+  ],
+  "note": "obra vecina"
+ },
+ {
+  "q": "En la torre quieren prohibir que alquile por días, ¿pueden hacer eso?",
+  "lang": "es",
+  "ok": [
+   "airbnb-condominio"
+  ],
+  "note": "airbnb"
+ },
+ {
+  "q": "el administrador del residencial no rinde cuentas de las cuotas y la piscina está abandonada",
+  "lang": "es",
+  "ok": [
+   "vecinos",
+   "administracion-condominio",
+   "asociacion-residencial"
+  ],
+  "note": "administrador"
+ },
+ {
+  "q": "compré una parcela a un parcelero del IAD, ¿puedo sacarle título?",
+  "lang": "es",
+  "ok": [
+   "parceleros-iad",
+   "reforma-agraria"
+  ],
+  "note": "IAD"
+ },
+ {
+  "q": "vivimos en un terreno del Estado hace 30 años y nunca nos han dado papeles",
+  "lang": "es",
+  "ok": [
+   "titulacion-estado"
+  ],
+  "note": "sin titulo"
+ },
+ {
+  "q": "me enteré que alguien está tratando de vender mi casa con papeles falsos",
+  "lang": "es",
+  "ok": [
+   "proteccion-registral",
+   "falsificacion-firma"
+  ],
+  "note": "fraude titulo"
+ },
+ {
+  "q": "quiero comprar un terreno en Jarabacoa para construir, ¿qué hay que revisar?",
+  "lang": "es",
+  "ok": [
+   "due-diligence-terreno",
+   "titulo"
+  ],
+  "note": "terreno"
+ },
+ {
+  "q": "le pagué a un maestro pa que me remodelara la casa y dejó el trabajo a mitad",
+  "lang": "es",
+  "ok": [
+   "construccion-defectuosa",
+   "construccion"
+  ],
+  "note": "remodelacion abandonada"
+ },
+ {
+  "q": "mi pareja y yo compramos una casa sin estar casados, ahora nos dejamos, que me toca?",
+  "lang": "es",
+  "ok": [
+   "bienes-union-libre",
+   "inmueble-pareja"
+  ],
+  "note": "union libre casa"
+ },
+ {
+  "q": "necesito entregar el local antes que se venza el contrato, ¿me pueden cobrar todo?",
+  "lang": "es",
+  "ok": [
+   "alquiler-gestion",
+   "terminacion-contrato"
+  ],
+  "note": "terminar alquiler"
+ },
+ {
+  "q": "sali de fiador del alquiler de mi primo y ahora el dueño me cobra a mi",
+  "lang": "es",
+  "ok": [
+   "fiador-alquiler",
+   "fiador-garante"
+  ],
+  "note": "fiador"
+ },
+ {
+  "q": "kiero comprar mi primera casa y dicen que hay un bono del gobierno",
+  "lang": "es",
+  "ok": [
+   "vivienda-bajo-costo"
+  ],
+  "note": "typo; bono"
+ },
+ {
+  "q": "el dueño de la casa ke alkilo no kiere arreglar nada y se me esta cayendo el techo",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "typo; inquilino"
+ },
+ {
+  "q": "mi esposo y yo nos queremos separar de buena forma, ¿cuánto sale el divorcio?",
+  "lang": "es",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "keyword: divorcio"
+ },
+ {
+  "q": "kiero el divorsio pero mi marido no kiere firmar nada",
+  "lang": "es",
+  "ok": [
+   "divorcio-contencioso"
+  ],
+  "note": "typo; divorcio"
+ },
+ {
+  "q": "mi esposa se fue pa nueva york hace 6 anos y no se na de ella, me kiero divorsiar",
+  "lang": "es",
+  "ok": [
+   "divorcio-conyuge-ausente"
+  ],
+  "note": "typo; conyuge ausente"
+ },
+ {
+  "q": "el pai de mi hijo no me da ni pa la leche",
+  "lang": "es",
+  "ok": [
+   "hijos"
+  ],
+  "note": "typo; pension"
+ },
+ {
+  "q": "Mi ex me demandó por pensión y me pide más de lo que gano",
+  "lang": "es",
+  "ok": [
+   "defensa-pension",
+   "revision-pension"
+  ],
+  "note": "demandado"
+ },
+ {
+  "q": "pago 10 mil de pensión pero me rebajaron el sueldo, ¿puedo bajarla?",
+  "lang": "es",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "rebaja pension"
+ },
+ {
+  "q": "me agarraron preso por atraso en la pension de mis hijos",
+  "lang": "es",
+  "ok": [
+   "demandado-pension",
+   "defensa-pension"
+  ],
+  "note": "apresado"
+ },
+ {
+  "q": "la mama de mi hija no me deja verla dsd ke nos dejamos",
+  "lang": "es",
+  "ok": [
+   "cambio-guarda",
+   "hijos"
+  ],
+  "note": "typo; visitas"
+ },
+ {
+  "q": "quiero quedarme con mi nieto porque mi hija no lo cuida, se pasa en la calle",
+  "lang": "es",
+  "ok": [
+   "guarda-familiar",
+   "proteccion-menores"
+  ],
+  "note": "abuela"
+ },
+ {
+  "q": "el papá no quiere firmar para el pasaporte del niño",
+  "lang": "es",
+  "ok": [
+   "permiso-judicial-menor"
+  ],
+  "note": "padre no firma"
+ },
+ {
+  "q": "el padre de mi hijo se lo llevó a Haití de vacaciones y ya no lo quiere devolver",
+  "lang": "es",
+  "ok": [
+   "restitucion-menores"
+  ],
+  "note": "retencion internacional"
+ },
+ {
+  "q": "mi ex se llevó al niño pa San Pedro el fin de semana y no me lo ha devuelto",
+  "lang": "es",
+  "ok": [
+   "retencion-menor-local"
+  ],
+  "note": "retencion local"
+ },
+ {
+  "q": "Me salió un trabajo en España y quiero llevarme a mi hijo, pero el papá no quiere",
+  "lang": "es",
+  "ok": [
+   "reubicacion-menor",
+   "permiso-judicial-menor"
+  ],
+  "note": "mudanza con hijo"
+ },
+ {
+  "q": "mi marido me pega y me tiene amenasada, tengo miedo",
+  "lang": "es",
+  "ok": [
+   "violencia"
+  ],
+  "note": "typo; violencia"
+ },
+ {
+  "q": "mi mujer me puso una denuncia de violencia que es mentira pa quedarse con la casa",
+  "lang": "es",
+  "ok": [
+   "defensa-violencia",
+   "acusado-violencia"
+  ],
+  "note": "denuncia falsa"
+ },
+ {
+  "q": "el tipo no quiere reconocer al niño, quiero que se haga la prueba de ADN",
+  "lang": "es",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "ADN"
+ },
+ {
+  "q": "estoy embarazada de 5 meses y el papá no quiere ayudar con nada",
+  "lang": "es",
+  "ok": [
+   "alimentos-embarazo"
+  ],
+  "note": "embarazo"
+ },
+ {
+  "q": "mi hijo tiene 8 años y nunca lo declaramos",
+  "lang": "es",
+  "ok": [
+   "declaracion-tardia"
+  ],
+  "note": "declaracion tardia"
+ },
+ {
+  "q": "en el acta de nacimiento me pusieron la fecha mal y no me dejan sacar pasaporte",
+  "lang": "es",
+  "ok": [
+   "actas-civil"
+  ],
+  "note": "error acta"
+ },
+ {
+  "q": "quiero adoptar al hijo de mi esposa, el papá nunca ha estado",
+  "lang": "es",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ],
+  "note": "adoptar hijastro"
+ },
+ {
+  "q": "mi mamá tiene alzheimer avanzado y hay que manejar sus cuentas y la casa",
+  "lang": "es",
+  "ok": [
+   "tutela",
+   "adultos-mayores"
+  ],
+  "note": "interdiccion"
+ },
+ {
+  "q": "mis hermanos tienen a mi mamá de 85 abandonada y le cogen la pensión",
+  "lang": "es",
+  "ok": [
+   "adultos-mayores"
+  ],
+  "note": "adulto mayor"
+ },
+ {
+  "q": "vivo con mi pareja hace 10 años sin casarnos, ¿qué derechos tengo?",
+  "lang": "es",
+  "ok": [
+   "union-libre",
+   "bienes-union-libre"
+  ],
+  "note": "concubinato"
+ },
+ {
+  "q": "mi compañero murió, no estábamos casados y sus hijos me quieren sacar de la casa",
+  "lang": "es",
+  "ok": [
+   "conviviente-sobreviviente",
+   "conyuge-sobreviviente"
+  ],
+  "note": "conviviente"
+ },
+ {
+  "q": "nos vamos a casar y yo tengo un negocio que quiero que quede aparte",
+  "lang": "es",
+  "ok": [
+   "regimen-matrimonial"
+  ],
+  "note": "prenup"
+ },
+ {
+  "q": "ya estamos divorciados pero falta repartir la casa y el carro",
+  "lang": "es",
+  "ok": [
+   "particion-divorcio"
+  ],
+  "note": "particion"
+ },
+ {
+  "q": "me enteré que mi esposo hipotecó la casa sin mi firma",
+  "lang": "es",
+  "ok": [
+   "vivienda-familiar",
+   "proteccion-bienes-conyuge"
+  ],
+  "note": "vivienda familiar"
+ },
+ {
+  "q": "fui a sacar un préstamo y me dicen que tengo 3 préstamos a mi nombre que yo nunca saqué",
+  "lang": "es",
+  "ok": [
+   "suplantacion-identidad"
+  ],
+  "note": "identidad"
+ },
+ {
+  "q": "a mi hija le hacen bullying en el colegio y el director no hace nada",
+  "lang": "es",
+  "ok": [
+   "acoso-escolar"
+  ],
+  "note": "bullying"
+ },
+ {
+  "q": "mi hijo de 17 años lo agarró la policía anoche",
+  "lang": "es",
+  "ok": [
+   "adolescente-penal",
+   "adolescentes-penal",
+   "familiar-detenido"
+  ],
+  "note": "menor detenido"
+ },
+ {
+  "q": "mi papá murió y nunca me reconoció, ¿tengo derecho a la herencia?",
+  "lang": "es",
+  "ok": [
+   "paternidad-post-mortem",
+   "heredero-no-reconocido"
+  ],
+  "note": "filiacion post mortem"
+ },
+ {
+  "q": "me separé y él se quedó con la casa, el carro y los niños, necesito algo rápido",
+  "lang": "es",
+  "ok": [
+   "medidas-provisionales-divorcio"
+  ],
+  "note": "medidas urgentes"
+ },
+ {
+  "q": "en mi cedula dice un nombre y en el acta otro, me dicen que soy dos personas",
+  "lang": "es",
+  "ok": [
+   "notoriedad",
+   "misma-persona",
+   "actas-civil"
+  ],
+  "note": "una misma persona"
+ },
+ {
+  "q": "mi cedula salio bloqueada cuando fui al banco",
+  "lang": "es",
+  "ok": [
+   "cedula-problemas",
+   "cedula-jce",
+   "acta-cedula-suspendida"
+  ],
+  "note": "cedula"
+ },
+ {
+  "q": "mi ex quiere el divorsio y yo no se ni a ke abogao ir",
+  "lang": "es",
+  "ok": [
+   "divorcio",
+   "divorcio-contencioso"
+  ],
+  "note": "typo; divorcio"
+ },
+ {
+  "q": "la madre de mi hijo se lo quiere llevar pa los paises y yo no quiero",
+  "lang": "es",
+  "ok": [
+   "impedimento-salida-menor"
+  ],
+  "note": "impedir salida"
+ },
+ {
+  "q": "quiero dejar dicho quien se queda con mis hijos si me pasa algo",
+  "lang": "es",
+  "ok": [
+   "tutor-testamentario",
+   "tutor-para-hijos"
+  ],
+  "note": "tutor"
+ },
+ {
+  "q": "mi ex me pide ke le pase mas plata pal niño y ya yo pago",
+  "lang": "es",
+  "ok": [
+   "revision-pension",
+   "defensa-pension"
+  ],
+  "note": "typo; pension"
+ },
+ {
+  "q": "mi papa murio y somos 5 hermanos, ke hay que hacer con lo que dejo?",
+  "lang": "es",
+  "ok": [
+   "sucesion",
+   "particion-amigable"
+  ],
+  "note": "typo; herencia"
+ },
+ {
+  "q": "quiero dejar todo arreglado para que mis hijos no peleen cuando yo me muera",
+  "lang": "es",
+  "ok": [
+   "testamento",
+   "plan-patrimonial"
+  ],
+  "note": "testamento"
+ },
+ {
+  "q": "mi abuelo murió hace 30 años y nadie hizo los papeles de la herencia",
+  "lang": "es",
+  "ok": [
+   "sucesion-antigua"
+  ],
+  "note": "sucesion antigua"
+ },
+ {
+  "q": "mi hermano mayor se quedó con todo lo de mamá y no quiere repartir",
+  "lang": "es",
+  "ok": [
+   "particion-judicial",
+   "impugnacion-testamento"
+  ],
+  "note": "pleito herederos"
+ },
+ {
+  "q": "papá le dejó todo a su segunda mujer en un testamento y a nosotros nada",
+  "lang": "es",
+  "ok": [
+   "impugnacion-testamento",
+   "reserva-hereditaria"
+  ],
+  "note": "impugnar"
+ },
+ {
+  "q": "vivo en Boston y necesito que mi hermana venda la casa de aquí por mí",
+  "lang": "es",
+  "ok": [
+   "poder",
+   "firma-desde-exterior"
+  ],
+  "note": "poder"
+ },
+ {
+  "q": "le di un poder a mi sobrino y ya no confío en él, como se lo quito?",
+  "lang": "es",
+  "ok": [
+   "revocacion-poder"
+  ],
+  "note": "revocar poder"
+ },
+ {
+  "q": "mi sobrino vendio mi casa con el poder que le di y se quedo con los cuartos",
+  "lang": "es",
+  "ok": [
+   "abuso-poder",
+   "rendicion-cuentas-apoderado"
+  ],
+  "note": "abuso apoderado"
+ },
+ {
+  "q": "mi mama murio y tenia dinero en el banreservas, como lo sacamo?",
+  "lang": "es",
+  "ok": [
+   "bienes-fallecido"
+  ],
+  "note": "typo; cuenta fallecido"
+ },
+ {
+  "q": "cuanto se paga de impuesto cuando uno hereda una casa?",
+  "lang": "es",
+  "ok": [
+   "impuesto-sucesoral"
+  ],
+  "note": "impuesto herencia"
+ },
+ {
+  "q": "papa dejo mas deudas que bienes, no quiero recibir nada de eso",
+  "lang": "es",
+  "ok": [
+   "renuncia-herencia"
+  ],
+  "note": "renunciar"
+ },
+ {
+  "q": "mi mamá le pasó la casa a mi hermano y ahora él no la atiende y la quiere sacar",
+  "lang": "es",
+  "ok": [
+   "revocacion-donacion",
+   "adultos-mayores"
+  ],
+  "note": "revocar donacion"
+ },
+ {
+  "q": "un señor me debía 300 mil y se murió, ¿le puedo cobrar a los hijos?",
+  "lang": "es",
+  "ok": [
+   "acreedor-sucesion"
+  ],
+  "note": "deuda fallecido"
+ },
+ {
+  "q": "mi papá tenía una ferretería y murió, ahora quien la maneja?",
+  "lang": "es",
+  "ok": [
+   "herencia-empresa"
+  ],
+  "note": "negocio familiar"
+ },
+ {
+  "q": "Mi hermano me quiere comprar mi parte de la herencia de la casa",
+  "lang": "es",
+  "ok": [
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "ceder derechos"
+ },
+ {
+  "q": "tengo un hijo con autismo y quiero que quede protegido cuando yo no esté",
+  "lang": "es",
+  "ok": [
+   "fideicomiso-testamentario"
+  ],
+  "note": "hijo especial"
+ },
+ {
+  "q": "no quiero que me pongan maquinas si estoy desahuciado, como dejo eso por escrito?",
+  "lang": "es",
+  "ok": [
+   "voluntad-anticipada"
+  ],
+  "note": "voluntad anticipada"
+ },
+ {
+  "q": "mi esposo murió y sus hijos de afuera dicen que la casa es de ellos",
+  "lang": "es",
+  "ok": [
+   "conyuge-sobreviviente"
+  ],
+  "note": "viuda"
+ },
+ {
+  "q": "la herensia de mi abuela ta parada xq un tio no kiere firmar",
+  "lang": "es",
+  "ok": [
+   "particion-judicial",
+   "sucesion"
+  ],
+  "note": "typo; herencia"
+ },
+ {
+  "q": "me chocaron por detrás y el seguro del otro no quiere pagarme el carro",
+  "lang": "es",
+  "ok": [
+   "accidente-transito",
+   "seguro-reclamo"
+  ],
+  "note": "choque"
+ },
+ {
+  "q": "choqué un carro sin querer y el otro me quiere meter preso",
+  "lang": "es",
+  "ok": [
+   "accidente-transito"
+  ],
+  "note": "defensa choque"
+ },
+ {
+  "q": "un motorista me tumbó en la avenida y salió huyendo",
+  "lang": "es",
+  "ok": [
+   "accidente-sin-seguro",
+   "accidente-transito"
+  ],
+  "note": "fuga"
+ },
+ {
+  "q": "me resbale en el super por un piso mojado y me parti la cadera",
+  "lang": "es",
+  "ok": [
+   "responsabilidad-civil"
+  ],
+  "note": "caida"
+ },
+ {
+  "q": "Mi hermano murió atropellado por un camión de una empresa",
+  "lang": "es",
+  "ok": [
+   "muerte-por-accidente",
+   "muerte-familiar"
+  ],
+  "note": "muerte accidente"
+ },
+ {
+  "q": "debo como 400 mil en tarjeta y ya no puedo kon los interese",
+  "lang": "es",
+  "ok": [
+   "deudas"
+  ],
+  "note": "typo; tarjetas"
+ },
+ {
+  "q": "los cobradores me llaman al trabajo y le escriben a mi mamá",
+  "lang": "es",
+  "ok": [
+   "acoso-cobradores",
+   "cobros-abusivos"
+  ],
+  "note": "cobradores"
+ },
+ {
+  "q": "cogí un préstamo en una app y ahora les mandan mensajes a todos mis contactos diciendo que soy ladrona",
+  "lang": "es",
+  "ok": [
+   "prestamos-apps"
+  ],
+  "note": "app prestamo"
+ },
+ {
+  "q": "un prestamista me cobra 20 por ciento mensual y ya le he pagado el doble",
+  "lang": "es",
+  "ok": [
+   "prestamo-usura",
+   "prestamistas-usura"
+  ],
+  "note": "usura"
+ },
+ {
+  "q": "isimos un san en el trabajo y la ke lo manejaba se desaparesio con los cuartos",
+  "lang": "es",
+  "ok": [
+   "san-dinero-informal"
+  ],
+  "note": "typo; san"
+ },
+ {
+  "q": "le presté 200 mil a un amigo y ahora ni me contesta el teléfono",
+  "lang": "es",
+  "ok": [
+   "cobro",
+   "demanda-civil"
+  ],
+  "note": "prestamo amigo"
+ },
+ {
+  "q": "un cliente me pagó con un cheque y el banco me lo devolvió, dice que la cuenta está vacía",
+  "lang": "es",
+  "ok": [
+   "cheque-sin-fondos"
+  ],
+  "note": "cheque"
+ },
+ {
+  "q": "fui a sacar plata y tengo la cuenta embargada, no sabía nada",
+  "lang": "es",
+  "ok": [
+   "levantamiento-embargo",
+   "sentencia-en-defecto"
+  ],
+  "note": "cuenta embargada"
+ },
+ {
+  "q": "vino un alguasil a mi casa con un papel ke dise ke me van a embargar",
+  "lang": "es",
+  "ok": [
+   "defensa-demanda",
+   "levantamiento-embargo"
+  ],
+  "note": "typo; alguacil"
+ },
+ {
+  "q": "tengo 3 cuotas atrasa de la jipeta y me la kieren kitar",
+  "lang": "es",
+  "ok": [
+   "vehiculo-financiado",
+   "incautacion-vehiculo"
+  ],
+  "note": "typo; jeepeta"
+ },
+ {
+  "q": "en el estado de cuenta me salen cargos que yo nunca hice y el banco no me cree",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo"
+  ],
+  "note": "cargos"
+ },
+ {
+  "q": "me niegan préstamos porque salgo en el buró por una deuda que ya pagué hace años",
+  "lang": "es",
+  "ok": [
+   "buro-credito"
+  ],
+  "note": "buro"
+ },
+ {
+  "q": "me estan cobrando una tarjeta que deje de pagar hace 10 años, eso no se vence?",
+  "lang": "es",
+  "ok": [
+   "prescripcion-deuda"
+  ],
+  "note": "deuda vieja"
+ },
+ {
+  "q": "le firmé de garante a mi compadre y ahora el banco me está cobrando a mí",
+  "lang": "es",
+  "ok": [
+   "fiador-garante",
+   "fiador"
+  ],
+  "note": "garante"
+ },
+ {
+  "q": "compré una nevera y a la semana se dañó, la tienda no la quiere cambiar",
+  "lang": "es",
+  "ok": [
+   "consumidor"
+  ],
+  "note": "consumidor"
+ },
+ {
+  "q": "compre un carro usao en un dealer y a los 15 dias se le fundio el motor",
+  "lang": "es",
+  "ok": [
+   "vehiculo-defectuoso"
+  ],
+  "note": "typo; carro defectuoso"
+ },
+ {
+  "q": "edesur me mando una factura d 25 mil pesos y yo vivo solo, eso e un abuso",
+  "lang": "es",
+  "ok": [
+   "servicios-publicos"
+  ],
+  "note": "typo; factura luz"
+ },
+ {
+  "q": "vinieron de la distribuidora y me dicen que tengo la luz robada, me quieren cobrar una multa",
+  "lang": "es",
+  "ok": [
+   "fraude-electrico"
+  ],
+  "note": "fraude electrico"
+ },
+ {
+  "q": "meti 5 mil dolares en una plataforma de inversion por internet y ahora no me dejan retirar",
+  "lang": "es",
+  "ok": [
+   "estafa-inversion",
+   "fraude-inversiones"
+  ],
+  "note": "estafa online"
+ },
+ {
+  "q": "le di dinero a uno para un negocio de importación y se lo cogió",
+  "lang": "es",
+  "ok": [
+   "estafa-abuso-confianza"
+  ],
+  "note": "estafa"
+ },
+ {
+  "q": "una persona está diciendo cosas falsas de mí en Facebook y me está dañando el negocio",
+  "lang": "es",
+  "ok": [
+   "difamacion-injuria",
+   "delitos-digitales"
+  ],
+  "note": "difamacion"
+ },
+ {
+  "q": "mi ex subió fotos intimas mias a un grupo",
+  "lang": "es",
+  "ok": [
+   "imagenes-intimas"
+  ],
+  "note": "fotos intimas"
+ },
+ {
+  "q": "agarraron preso a mi ijo anoche en un operativo y no sabemos donde lo yevaron",
+  "lang": "es",
+  "ok": [
+   "familiar-detenido",
+   "habeas-corpus"
+  ],
+  "note": "typo; detenido"
+ },
+ {
+  "q": "a mi esposo lo tienen en La Victoria hace un año esperando juicio y no hay pruebas",
+  "lang": "es",
+  "ok": [
+   "revision-coercion",
+   "fianza-penal"
+  ],
+  "note": "preventiva"
+ },
+ {
+  "q": "me acusan de algo que yo no hice y tengo audiencia la semana que viene",
+  "lang": "es",
+  "ok": [
+   "defensa-penal"
+  ],
+  "note": "acusado"
+ },
+ {
+  "q": "hice una denuncia en la fiscalía hace un año y nadie me dice nada",
+  "lang": "es",
+  "ok": [
+   "querella-archivada"
+  ],
+  "note": "querella estancada"
+ },
+ {
+  "q": "me robaron el motor frente a la casa, ¿qué hago?",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "robo"
+ },
+ {
+  "q": "la policía me pegó y me tuvo encerrado dos días sin decirme por qué",
+  "lang": "es",
+  "ok": [
+   "abuso-policial",
+   "habeas-corpus"
+  ],
+  "note": "abuso policial"
+ },
+ {
+  "q": "me piden el papel de buena conducta pa un trabajo y tengo una ficha vieja",
+  "lang": "es",
+  "ok": [
+   "retiro-ficha"
+  ],
+  "note": "ficha"
+ },
+ {
+  "q": "la ARS no me quiere cubrir la operación de la vesícula",
+  "lang": "es",
+  "ok": [
+   "ars-reclamo"
+  ],
+  "note": "ARS"
+ },
+ {
+  "q": "la clínica no deja salir a mi mamá si no pagamos 200 mil",
+  "lang": "es",
+  "ok": [
+   "retencion-clinica",
+   "clinicas-facturas"
+  ],
+  "note": "retencion clinica"
+ },
+ {
+  "q": "a mi papá lo operaron de la pierna equivocada",
+  "lang": "es",
+  "ok": [
+   "negligencia-medica"
+  ],
+  "note": "error medico"
+ },
+ {
+  "q": "la cooperativa no me quiere devolver mis ahorros",
+  "lang": "es",
+  "ok": [
+   "cooperativa-socios",
+   "entidad-en-liquidacion",
+   "entidad-intervenida"
+  ],
+  "note": "cooperativa"
+ },
+ {
+  "q": "me ganaron un caso sin que yo me enterara, nunca me notificaron",
+  "lang": "es",
+  "ok": [
+   "sentencia-en-defecto"
+  ],
+  "note": "en defecto"
+ },
+ {
+  "q": "gané el juicio hace un año y todavía no me pagan",
+  "lang": "es",
+  "ok": [
+   "ejecucion"
+  ],
+  "note": "ejecutar sentencia"
+ },
+ {
+  "q": "le pagué a un abogado 50 mil y nunca hizo nada",
+  "lang": "es",
+  "ok": [
+   "reclamo-profesional",
+   "cambio-abogado"
+  ],
+  "note": "abogado malo"
+ },
+ {
+  "q": "el ayuntamiento me cerró el negocio y no me dijeron por qué",
+  "lang": "es",
+  "ok": [
+   "municipal"
+  ],
+  "note": "clausura"
+ },
+ {
+  "q": "alguien falsificó mi firma en un pagaré",
+  "lang": "es",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "firma falsa"
+ },
+ {
+  "q": "me tumbaron con un carro que me vendieron y el traspaso nunca salió",
+  "lang": "es",
+  "ok": [
+   "vehiculo-tramites",
+   "estafa-abuso-confianza"
+  ],
+  "note": "tumbe carro"
+ },
+ {
+  "q": "me tumbaron 30 mil pesos con una venta de celular por Marketplace",
+  "lang": "es",
+  "ok": [
+   "estafa-abuso-confianza",
+   "delitos-digitales"
+  ],
+  "note": "tumbe online"
+ },
+ {
+  "q": "me demandaron y no tengo idea de que hacer, me dieron 8 dias",
+  "lang": "es",
+  "ok": [
+   "defensa-demanda"
+  ],
+  "note": "demandado"
+ },
+ {
+  "q": "me amenasan de muerte x whatsapp, kiero denunciar",
+  "lang": "es",
+  "ok": [
+   "amenazas-acoso",
+   "querella"
+  ],
+  "note": "typo; amenazas"
+ },
+ {
+  "q": "me chocaron la jeepeta y el seguro dise ke no cubre",
+  "lang": "es",
+  "ok": [
+   "seguro-reclamo",
+   "accidente-transito"
+  ],
+  "note": "typo; seguro"
+ },
+ {
+  "q": "la tarjeta me la klonaron y el banco no me kiere devolver",
+  "lang": "es",
+  "ok": [
+   "banco-reclamo"
+  ],
+  "note": "typo; banco"
+ },
+ {
+  "q": "me prestaron en una app y me yaman 20 veces al dia",
+  "lang": "es",
+  "ok": [
+   "prestamos-apps",
+   "acoso-cobradores"
+  ],
+  "note": "typo; app"
+ },
+ {
+  "q": "tengo un caso abierto aki y vivo en NY, si voy me agarran?",
+  "lang": "es",
+  "ok": [
+   "caso-pendiente-exterior"
+  ],
+  "note": "typo; caso pendiente"
+ },
+ {
+  "q": "vivo en Nueva York y tengo dos apartamentos alquilados en Santiago, ¿tengo que declarar algo a la DGII?",
+  "lang": "es",
+  "ok": [
+   "impuestos-diaspora",
+   "impuestos-personales"
+  ],
+  "note": "diaspora impuestos"
+ },
+ {
+  "q": "tengo como 5 años sin declarar en Impuestos Internos y me quiero poner al día",
+  "lang": "es",
+  "ok": [
+   "regularizacion-fiscal"
+  ],
+  "note": "ponerse al dia DGII"
+ },
+ {
+  "q": "vendí mi carro hace un año y el que lo compró no lo ha traspasado, me llegan las multas a mí",
+  "lang": "es",
+  "ok": [
+   "vehiculo",
+   "vehiculo-tramites"
+  ],
+  "note": "traspaso"
+ },
+ {
+  "q": "voy a comprar un carro usado a un particular, ¿qué debo revisar?",
+  "lang": "es",
+  "ok": [
+   "compra-vehiculo-verificacion"
+  ],
+  "note": "verificar carro"
+ },
+ {
+  "q": "le voy a prestar 500 mil a un primo y quiero que me firme algo",
+  "lang": "es",
+  "ok": [
+   "pagare"
+  ],
+  "note": "prestamo"
+ },
+ {
+  "q": "ya terminé de pagarle a la financiera y no me quieren dar el papel de que no debo",
+  "lang": "es",
+  "ok": [
+   "carta-saldo"
+  ],
+  "note": "carta saldo"
+ },
+ {
+  "q": "mi socio se quiere ir del negocio y nunca firmamos nada",
+  "lang": "es",
+  "ok": [
+   "salida-socios"
+  ],
+  "note": "socio sale"
+ },
+ {
+  "q": "quiero comprar un colmado que ya está funcionando con clientela",
+  "lang": "es",
+  "ok": [
+   "punto-comercial",
+   "venta-negocio"
+  ],
+  "note": "comprar colmado"
+ },
+ {
+  "q": "vamos a hacer una rifa de una moto pa la iglesia, hay que pedir permiso?",
+  "lang": "es",
+  "ok": [
+   "sorteos"
+  ],
+  "note": "rifa"
+ },
+ {
+  "q": "hago diseño para una empresa de Miami y me pagan por PayPal, como me protejo?",
+  "lang": "es",
+  "ok": [
+   "freelance-exterior"
+  ],
+  "note": "freelance"
+ },
+ {
+  "q": "un amigo me ofrece entrar de socio en su restaurante con 1 millón",
+  "lang": "es",
+  "ok": [
+   "socio-inversionista"
+  ],
+  "note": "invertir"
+ },
+ {
+  "q": "la empresa me ofrece pagarme algo para que retire la demanda, quieren que firme un descargo",
+  "lang": "es",
+  "ok": [
+   "acuerdo-transaccional"
+  ],
+  "note": "finiquito"
+ },
+ {
+  "q": "kiero un contrato pa un cliente que me debe pagar en cuotas",
+  "lang": "es",
+  "ok": [
+   "contrato",
+   "reconocimiento-deuda"
+  ],
+  "note": "typo; contrato"
+ },
+ {
+  "q": "alquile un carro en un rent car y me quieren cobrar un golpe que ya tenia",
+  "lang": "es",
+  "ok": [
+   "rent-car"
+  ],
+  "note": "rent car"
+ },
+ {
+  "q": "quiero formalizar mi negocito de reposteria que hago desde la casa",
+  "lang": "es",
+  "ok": [
+   "formalizacion-negocio",
+   "persona-fisica"
+  ],
+  "note": "formalizar"
+ },
+ {
+  "q": "kiero abrir una empresa con mi hermano, ke tipo de compañia me conviene?",
+  "lang": "es",
+  "ok": [
+   "srl",
+   "sas"
+  ],
+  "note": "typo; empresa"
+ },
+ {
+  "q": "necesito sacar el RNC pa poder facturar",
+  "lang": "es",
+  "ok": [
+   "rnc",
+   "persona-fisica"
+  ],
+  "note": "keyword: RNC"
+ },
+ {
+  "q": "queremos hacer una fundación pa ayudar a niños del barrio",
+  "lang": "es",
+  "ok": [
+   "asfl"
+  ],
+  "note": "fundacion"
+ },
+ {
+  "q": "queremos legalizar la junta de vecinos del sector",
+  "lang": "es",
+  "ok": [
+   "asociaciones-gremios"
+  ],
+  "note": "junta vecinos"
+ },
+ {
+  "q": "soy pequeño comerciante y me dijeron que hay una forma más fácil de pagar los impuestos",
+  "lang": "es",
+  "ok": [
+   "regimen-simplificado"
+  ],
+  "note": "RST"
+ },
+ {
+  "q": "me piden facturas con comprobante fiscal pa venderle a una empresa",
+  "lang": "es",
+  "ok": [
+   "ncf"
+  ],
+  "note": "NCF"
+ },
+ {
+  "q": "tengo una SRL que no uso hace 4 años y ahora quiero cerrarla",
+  "lang": "es",
+  "ok": [
+   "disolucion",
+   "regularizacion"
+  ],
+  "note": "cerrar empresa"
+ },
+ {
+  "q": "voy a abrir un bar en la Venezuela, que permisos necesito?",
+  "lang": "es",
+  "ok": [
+   "restaurantes-bares"
+  ],
+  "note": "bar"
+ },
+ {
+  "q": "hago una salsa picante y la quiero vender en los supermercados",
+  "lang": "es",
+  "ok": [
+   "registro-sanitario"
+  ],
+  "note": "registro sanitario"
+ },
+ {
+  "q": "la DGII me mandó una notificación de que me van a auditar",
+  "lang": "es",
+  "ok": [
+   "fiscalizacion-dgii",
+   "fiscal"
+  ],
+  "note": "auditoria DGII"
+ },
+ {
+  "q": "Pro Consumidor me citó porque un cliente se quejó",
+  "lang": "es",
+  "ok": [
+   "defensa-proconsumidor"
+  ],
+  "note": "proconsumidor empresa"
+ },
+ {
+  "q": "quiero meter un socio nuevo en mi compañía",
+  "lang": "es",
+  "ok": [
+   "modificacion"
+  ],
+  "note": "nuevo socio"
+ },
+ {
+  "q": "quiero traer un carro de Estados Unidos",
+  "lang": "es",
+  "ok": [
+   "importacion-vehiculo",
+   "retorno"
+  ],
+  "note": "importar carro"
+ },
+ {
+  "q": "kiero poner una guarderia en mi casa, ke nesecito?",
+  "lang": "es",
+  "ok": [
+   "guarderias-hogares"
+  ],
+  "note": "typo; guarderia"
+ },
+ {
+  "q": "¿cuánto cuesta registrar una marca?",
+  "lang": "es",
+  "ok": [
+   "marca",
+   "busqueda-marca"
+  ],
+  "note": "keyword: marca"
+ },
+ {
+  "q": "otro negocio abrió con el mismo nombre que el mío en la misma calle",
+  "lang": "es",
+  "ok": [
+   "litigio-pi",
+   "marca",
+   "competencia-desleal"
+  ],
+  "note": "nombre copiado"
+ },
+ {
+  "q": "ONAPI me negó el nombre de mi marca, que puedo hacer?",
+  "lang": "es",
+  "ok": [
+   "marca-objecion"
+  ],
+  "note": "marca negada"
+ },
+ {
+  "q": "compuse unas canciones y no quiero que me las roben",
+  "lang": "es",
+  "ok": [
+   "derecho-autor"
+  ],
+  "note": "canciones"
+ },
+ {
+  "q": "una tienda está usando mis fotos sin permiso en Instagram",
+  "lang": "es",
+  "ok": [
+   "retiro-contenido",
+   "creativos-encargos"
+  ],
+  "note": "fotos copiadas"
+ },
+ {
+  "q": "inventé un aparato pa los colmados y no quiero que me lo copien",
+  "lang": "es",
+  "ok": [
+   "patente"
+  ],
+  "note": "invento"
+ },
+ {
+  "q": "me llegó una carta diciendo que mi negocio usa una marca de otro",
+  "lang": "es",
+  "ok": [
+   "defensa-infraccion-pi"
+  ],
+  "note": "reclamo marca"
+ },
+ {
+  "q": "necesito apostillar mi acta de nacimiento pa mandarla a España",
+  "lang": "es",
+  "ok": [
+   "apostilla"
+  ],
+  "note": "keyword: apostillar"
+ },
+ {
+  "q": "vivo en NY y necesito el papel de no antecedentes de aquí",
+  "lang": "es",
+  "ok": [
+   "antecedentes"
+  ],
+  "note": "antecedentes"
+ },
+ {
+  "q": "me divorcié en Nueva York, ¿tengo que hacer algo aquí?",
+  "lang": "es",
+  "ok": [
+   "exequatur",
+   "divorcio-no-registrado"
+  ],
+  "note": "exequatur"
+ },
+ {
+  "q": "me voy a casar en Italia y me piden un papel de que soy soltera",
+  "lang": "es",
+  "ok": [
+   "solteria"
+  ],
+  "note": "solteria"
+ },
+ {
+  "q": "mi mamá murió en Boston y la queremos enterrar aquí",
+  "lang": "es",
+  "ok": [
+   "repatriacion-restos",
+   "defuncion-exterior"
+  ],
+  "note": "repatriar restos"
+ },
+ {
+  "q": "me voy a regresar a vivir a RD después de 25 años afuera, me puedo traer mis cosas sin pagar?",
+  "lang": "es",
+  "ok": [
+   "retorno"
+  ],
+  "note": "retorno"
+ },
+ {
+  "q": "puse una casa a nombre de mi hermano con mi dinero y ahora dice que es de él",
+  "lang": "es",
+  "ok": [
+   "bienes-a-nombre-tercero"
+  ],
+  "note": "testaferro"
+ },
+ {
+  "q": "mi primo está preso en Puerto Rico, ¿qué podemos hacer desde aquí?",
+  "lang": "es",
+  "ok": [
+   "detenidos-exterior",
+   "traslado-condenados"
+  ],
+  "note": "preso exterior"
+ },
+ {
+  "q": "me cobraron 3 mil dolares por una visa pa Canada y el tipo desaparecio",
+  "lang": "es",
+  "ok": [
+   "estafa-visas"
+  ],
+  "note": "estafa visa"
+ },
+ {
+  "q": "soy venezolano, tengo el carnet del plan que hizo el gobierno, ¿me puedo quedar como residente?",
+  "lang": "es",
+  "ok": [
+   "venezolanos-normalizacion"
+  ],
+  "note": "venezolano"
+ },
+ {
+  "q": "somos haitianos y nuestro hijo nació aquí, no lo quieren declarar",
+  "lang": "es",
+  "ok": [
+   "nacimiento-hijo-extranjeros",
+   "nacimiento-extranjeros"
+  ],
+  "note": "nacimiento"
+ },
+ {
+  "q": "me deportaron de USA y no tengo cédula ni nada aquí",
+  "lang": "es",
+  "ok": [
+   "deportados-reinsercion"
+  ],
+  "note": "deportado"
+ },
+ {
+  "q": "a mi esposo lo agarró Migración en la calle y él es colombiano",
+  "lang": "es",
+  "ok": [
+   "detencion-migratoria"
+  ],
+  "note": "detencion migratoria"
+ },
+ {
+  "q": "necesito hablar con un abogado hoy mismo, me van a desalojar mañana",
+  "lang": "es",
+  "ok": [
+   "consulta-urgente",
+   "desalojo",
+   "inquilino"
+  ],
+  "note": "urgente"
+ },
+ {
+  "q": "ya tengo abogado en el caso de la herencia pero no me convence lo que dice",
+  "lang": "es",
+  "ok": [
+   "segunda-opinion"
+  ],
+  "note": "segunda opinion"
+ },
+ {
+  "q": "I'm retiring next year and want to move to Puerto Plata on my pension. How do I get residency?",
+  "lang": "en",
+  "ok": [
+   "residencia-inversion",
+   "relocalizacion"
+  ],
+  "note": "pensionado residency"
+ },
+ {
+  "q": "My wife is Dominican and we live in Santo Domingo now. What do I need to stay here legally?",
+  "lang": "en",
+  "ok": [
+   "reunificacion",
+   "residencia-temporal"
+  ],
+  "note": "spouse residency"
+ },
+ {
+  "q": "My residency card expired while I was stuck in Canada for a year. Did I lose it?",
+  "lang": "en",
+  "ok": [
+   "permiso-reentrada",
+   "residencia-renovacion"
+  ],
+  "note": "expired residency"
+ },
+ {
+  "q": "I overstayed my tourist stay by 4 months, will they stop me at the airport?",
+  "lang": "en",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "overstay"
+ },
+ {
+  "q": "I've lived here 8 years as a resident, can I apply to become a Dominican citizen?",
+  "lang": "en",
+  "ok": [
+   "nacionalidad"
+  ],
+  "note": "naturalization"
+ },
+ {
+  "q": "My kids were born in New Jersey, my husband is Dominican. Can they get Dominican citizenship?",
+  "lang": "en",
+  "ok": [
+   "nacionalidad-descendencia"
+  ],
+  "note": "children citizenship"
+ },
+ {
+  "q": "We're opening an office in Santiago and want to bring two engineers from Spain. What permits do they need?",
+  "lang": "en",
+  "ok": [
+   "permiso-trabajo",
+   "cumplimiento-migratorio-empresa"
+  ],
+  "note": "work permit"
+ },
+ {
+  "q": "I work remotely for a US company. Can I just live in Cabarete on a tourist stamp?",
+  "lang": "en",
+  "ok": [
+   "trabajo-remoto-extranjeros"
+  ],
+  "note": "digital nomad"
+ },
+ {
+  "q": "I was denied entry at Punta Cana airport and sent back, nobody told me why",
+  "lang": "en",
+  "ok": [
+   "deportacion"
+  ],
+  "note": "denied entry"
+ },
+ {
+  "q": "Came on a student visa, now I got a job offer here. Can I switch?",
+  "lang": "en",
+  "ok": [
+   "cambio-categoria-migratoria"
+  ],
+  "note": "change status"
+ },
+ {
+  "q": "If I become Dominican do I lose my US passport?",
+  "lang": "en",
+  "ok": [
+   "doble-nacionalidad"
+  ],
+  "note": "dual citizenship"
+ },
+ {
+  "q": "My grandmother was born in Santiago and I'm trying to find her birth record for Spanish citizenship",
+  "lang": "en",
+  "ok": [
+   "ascendencia",
+   "actas-civil"
+  ],
+  "note": "ancestry records"
+ },
+ {
+  "q": "I'm buying a condo in Punta Cana from a developer. How do I make sure I'm not getting scammed?",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros",
+   "titulo",
+   "due-diligence"
+  ],
+  "note": "condo purchase"
+ },
+ {
+  "q": "Is it true condos in some tourist projects are exempt from transfer tax?",
+  "lang": "en",
+  "ok": [
+   "confotur-comprador",
+   "confotur"
+  ],
+  "note": "confotur buyer"
+ },
+ {
+  "q": "I don't live in the DR, can I open a bank account there?",
+  "lang": "en",
+  "ok": [
+   "cuenta-bancaria"
+  ],
+  "note": "bank account"
+ },
+ {
+  "q": "I want to rent my villa in Las Terrenas on Airbnb. What taxes do I have to pay?",
+  "lang": "en",
+  "ok": [
+   "alquiler-vacacional",
+   "impuestos-personales"
+  ],
+  "note": "airbnb taxes"
+ },
+ {
+  "q": "As a retired American living in Sosua, do I pay Dominican tax on my Social Security?",
+  "lang": "en",
+  "ok": [
+   "impuestos-pensionados",
+   "doble-tributacion"
+  ],
+  "note": "retiree tax"
+ },
+ {
+  "q": "I live in the Bronx and own a house in San Francisco de Macoris. Do I owe taxes there?",
+  "lang": "en",
+  "ok": [
+   "impuestos-diaspora",
+   "impuestos-personales"
+  ],
+  "note": "diaspora tax"
+ },
+ {
+  "q": "My US accountant wants to know how to avoid paying tax twice on my DR rental income",
+  "lang": "en",
+  "ok": [
+   "doble-tributacion"
+  ],
+  "note": "double tax"
+ },
+ {
+  "q": "We're a Canadian company thinking of buying a Dominican logistics firm, need a legal review",
+  "lang": "en",
+  "ok": [
+   "due-diligence",
+   "compra-empresa"
+  ],
+  "note": "M&A"
+ },
+ {
+  "q": "We want to set up a call center in a free zone",
+  "lang": "en",
+  "ok": [
+   "zona-franca-servicios",
+   "zona-franca"
+  ],
+  "note": "call center"
+ },
+ {
+  "q": "We're developing a 20MW solar farm, what licenses and incentives apply?",
+  "lang": "en",
+  "ok": [
+   "energia",
+   "incentivos-sectoriales"
+  ],
+  "note": "solar"
+ },
+ {
+  "q": "Seller wants me to wire the full price before the title transfer. Is there a safe way to hold funds?",
+  "lang": "en",
+  "ok": [
+   "custodia-fondos",
+   "escrow"
+  ],
+  "note": "escrow"
+ },
+ {
+  "q": "I bought a fractional share in a resort and now the developer stopped answering",
+  "lang": "en",
+  "ok": [
+   "turismo-inmobiliario",
+   "estafa-inmobiliaria"
+  ],
+  "note": "fractional"
+ },
+ {
+  "q": "Can a foreigner buy beachfront land? There's a lot near Miches I like",
+  "lang": "en",
+  "ok": [
+   "frente-mar-areas-protegidas",
+   "terrenos-costa-areas-protegidas"
+  ],
+  "note": "beachfront"
+ },
+ {
+  "q": "I sold my business in Santo Domingo, how do I get the money back to Germany?",
+  "lang": "en",
+  "ok": [
+   "inversion-salida"
+  ],
+  "note": "repatriate funds"
+ },
+ {
+  "q": "I'm an American and want to open an LLC-type company in the DR to buy property",
+  "lang": "en",
+  "ok": [
+   "srl",
+   "aporte-inmueble-sociedad"
+  ],
+  "note": "company to hold property"
+ },
+ {
+  "q": "I need a non-disclosure agreement before showing my idea to a Dominican partner",
+  "lang": "en",
+  "ok": [
+   "confidencialidad"
+  ],
+  "note": "NDA"
+ },
+ {
+  "q": "A local contractor is building my house and keeps asking for more money, the contract is vague",
+  "lang": "en",
+  "ok": [
+   "construccion",
+   "construccion-defectuosa"
+  ],
+  "note": "construction"
+ },
+ {
+  "q": "I sold my car before leaving the country, now I'm getting tickets in my name",
+  "lang": "en",
+  "ok": [
+   "vehiculo",
+   "vehiculo-tramites"
+  ],
+  "note": "car transfer"
+ },
+ {
+  "q": "My Dominican ex-girlfriend says the apartment I paid for is hers because it's in her name",
+  "lang": "en",
+  "ok": [
+   "bienes-a-nombre-tercero",
+   "bienes-union-libre"
+  ],
+  "note": "property in partner name"
+ },
+ {
+  "q": "I'm married to a Dominican and we're separating. Can I file for divorce here even though I'm not a resident?",
+  "lang": "en",
+  "ok": [
+   "divorcio-extranjeros",
+   "divorcio-contencioso"
+  ],
+  "note": "foreign divorce"
+ },
+ {
+  "q": "My Dominican wife took our son to her family in La Romana and won't let me see him",
+  "lang": "en",
+  "ok": [
+   "retencion-menor-local",
+   "cambio-guarda"
+  ],
+  "note": "child withheld"
+ },
+ {
+  "q": "My son's mother wants to take him to the US for good and I live in Santo Domingo",
+  "lang": "en",
+  "ok": [
+   "reubicacion-menor",
+   "impedimento-salida-menor"
+  ],
+  "note": "relocation child"
+ },
+ {
+  "q": "I want to marry my Dominican girlfriend in Samaná, what documents do I need from the US?",
+  "lang": "en",
+  "ok": [
+   "matrimonio-extranjero",
+   "matrimonio-civil"
+  ],
+  "note": "marriage"
+ },
+ {
+  "q": "We got married in Santo Domingo, how do we register it back in the UK?",
+  "lang": "en",
+  "ok": [
+   "apostilla",
+   "matrimonio-extranjero"
+  ],
+  "note": "register marriage abroad"
+ },
+ {
+  "q": "My Dominican partner and I want to adopt her daughter, the biological father is absent",
+  "lang": "en",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ],
+  "note": "stepchild adoption"
+ },
+ {
+  "q": "My father died in the DR and left land, I live in Florida. How do I claim my share?",
+  "lang": "en",
+  "ok": [
+   "sucesion",
+   "sucesion-internacional"
+  ],
+  "note": "inheritance abroad"
+ },
+ {
+  "q": "I need a will for my Dominican property but I live in Canada",
+  "lang": "en",
+  "ok": [
+   "testamento-extranjeros",
+   "testamento-extranjero"
+  ],
+  "note": "will"
+ },
+ {
+  "q": "My mother passed away and her apartment in Santiago is still in her name, the heirs live in 3 countries",
+  "lang": "en",
+  "ok": [
+   "sucesion-internacional",
+   "inmueble-fallecido"
+  ],
+  "note": "multi-country estate"
+ },
+ {
+  "q": "I gave power of attorney to my cousin to manage my rentals and he hasn't sent money in a year",
+  "lang": "en",
+  "ok": [
+   "rendicion-cuentas-apoderado",
+   "abuso-poder"
+  ],
+  "note": "agent abuse"
+ },
+ {
+  "q": "How can I sign the sale of my house in Santo Domingo without flying there?",
+  "lang": "en",
+  "ok": [
+   "firma-desde-exterior",
+   "poder"
+  ],
+  "note": "sign remotely"
+ },
+ {
+  "q": "I need my Dominican birth certificate apostilled for a USCIS application",
+  "lang": "en",
+  "ok": [
+   "expediente-migratorio-exterior",
+   "apostilla"
+  ],
+  "note": "USCIS docs"
+ },
+ {
+  "q": "My divorce was finalized in Massachusetts, does it count in the DR?",
+  "lang": "en",
+  "ok": [
+   "exequatur"
+  ],
+  "note": "recognize divorce"
+ },
+ {
+  "q": "My pension fund needs a proof of life certificate every year",
+  "lang": "en",
+  "ok": [
+   "fe-de-vida"
+  ],
+  "note": "proof of life"
+ },
+ {
+  "q": "Can I drive in the DR with my Ontario license or do I need a local one?",
+  "lang": "en",
+  "ok": [
+   "licencia-extranjera"
+  ],
+  "note": "driver license"
+ },
+ {
+  "q": "My name is spelled differently on my US passport and my Dominican birth certificate",
+  "lang": "en",
+  "ok": [
+   "misma-persona",
+   "actas-civil"
+  ],
+  "note": "name mismatch"
+ },
+ {
+  "q": "I'm a nurse from Venezuela, how do I get my degree recognized to work here?",
+  "lang": "en",
+  "ok": [
+   "titulo-extranjero-exequatur",
+   "exequatur-profesional"
+  ],
+  "note": "foreign degree"
+ },
+ {
+  "q": "My father died in Santo Domingo and I need to bring his body to New York",
+  "lang": "en",
+  "ok": [
+   "repatriacion-restos"
+  ],
+  "note": "repatriate body"
+ },
+ {
+  "q": "We're moving the whole family to the DR next summer, need help with everything legal",
+  "lang": "en",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "relocation"
+ },
+ {
+  "q": "My brother is being held by police in Bavaro after a bar fight, he's a tourist",
+  "lang": "en",
+  "ok": [
+   "turistas-emergencia",
+   "emergencia-extranjero",
+   "asistencia-turistas"
+  ],
+  "note": "tourist arrested"
+ },
+ {
+  "q": "I had a car accident with a rental car in Punta Cana and the other driver is demanding cash",
+  "lang": "en",
+  "ok": [
+   "accidente-transito",
+   "rent-car",
+   "turistas-emergencia"
+  ],
+  "note": "tourist accident"
+ },
+ {
+  "q": "I wired $40k to a 'lawyer' for a lot in Cabrera and now I think it was a scam",
+  "lang": "en",
+  "ok": [
+   "estafa-inmobiliaria",
+   "estafa-abuso-confianza"
+  ],
+  "note": "land scam"
+ },
+ {
+  "q": "Before I send money to a business partner there, can you check that his company actually exists?",
+  "lang": "en",
+  "ok": [
+   "verificacion-persona-empresa",
+   "verificacion-contraparte"
+  ],
+  "note": "verify partner"
+ },
+ {
+  "q": "My tenant in Santo Domingo stopped paying 4 months ago and I live in Miami",
+  "lang": "en",
+  "ok": [
+   "desalojo"
+  ],
+  "note": "tenant default"
+ },
+ {
+  "q": "The property manager I hired is not sending me the rent from my apartment",
+  "lang": "en",
+  "ok": [
+   "reclamo-administrador",
+   "admin-propiedad"
+  ],
+  "note": "manager"
+ },
+ {
+  "q": "We want to trademark our coffee brand in the DR and also abroad",
+  "lang": "en",
+  "ok": [
+   "marca",
+   "marca-internacional"
+  ],
+  "note": "trademark"
+ },
+ {
+  "q": "I was fired from my job at a resort after 2 years, they say I get nothing because I'm a foreigner",
+  "lang": "en",
+  "ok": [
+   "trabajador-extranjero-derechos",
+   "despido-revision"
+  ],
+  "note": "foreign worker fired"
+ },
+ {
+  "q": "My Dominican bank closed my account because of FATCA paperwork",
+  "lang": "en",
+  "ok": [
+   "cuenta-bloqueada",
+   "sanciones-internacionales"
+  ],
+  "note": "FATCA closure"
+ },
+ {
+  "q": "I bought land in Jarabacoa years ago but it was never put in my name",
+  "lang": "en",
+  "ok": [
+   "venta-no-transferida"
+  ],
+  "note": "unregistered purchase"
+ }
+]

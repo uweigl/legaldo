@@ -28,3 +28,15 @@ test("leo's finder: plain words, texting and English find the service", () => {
 test("leo's finder: words alike in sound are one word", () => {
   assert.deepStrictEqual(F.terms('kiero alkiler oras'), F.terms('quiero alquiler horas'));
 });
+
+// 300 messages written by someone who never saw Leo's code, each with the services that would be right
+// (test/fixtures-leo-gold.json). The finder alone must keep at least this share right in its first two.
+test("leo's finder: the held-out benchmark does not slip", () => {
+  const gold = require('./fixtures-leo-gold.json');
+  const en = services.list.map((s) => ({ t: s.name.en, s: s.summary ? s.summary.en : '', u: '/servicios#' + s.id, w: personal.baseKeywords(s), p: personal.phrases(s) }));
+  const idxEn = F.build(en, Object.fromEntries(en.map((it) => [it.u.slice(11), it.p])));
+  let ok = 0;
+  for (const g of gold) if ((g.lang === 'en' ? idxEn : idx).search(norm(g.q), 2).some((r) => g.ok.includes(r.id))) ok++;
+  const share = ok / gold.length;
+  assert.ok(share >= 0.74, 'top-2 share ' + share.toFixed(3));
+});
