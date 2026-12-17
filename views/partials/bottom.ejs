@@ -79,7 +79,7 @@
   </nav>
   <div class="wrap fineprint">
     <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.') %></p>
-    <p>© <%= year %> <%= firm.name %> · <%= tr('Hecho en República Dominicana', 'Made in the Dominican Republic') %> 🇩🇴</p>
+    <p>© <%= year %> <%= firm.name %> · <%= L(firm.claim) %> 🇩🇴</p>
   </div>
 </footer>
 <%
