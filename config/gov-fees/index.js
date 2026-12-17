@@ -20,11 +20,13 @@ function lines(entry, L) {
   return entry.items.map((it) => {
     let amount;
     if (it.pct != null) {
-      amount = `${n(it.pct)}% ${L({ es: 'de', en: 'of', de: 'von' })} ${L(it.of)}`.replace(/\bde el\b/g, 'del');
-      if (it.min) amount += ` (${L({ es: 'mínimo', en: 'minimum' })} ${rd(it.min)})`;
-      if (it.max) amount += ` (${L({ es: 'máximo', en: 'maximum' })} ${rd(it.max)})`;
+      // German `of` texts are written in the genitive ("27% des Werts der Schenkung"), so German needs no connecting word
+      const of = L({ es: 'de', en: 'of', de: '-' });
+      amount = `${n(it.pct)}%${of === '-' ? '' : ' ' + of} ${L(it.of)}`.replace(/\bde el\b/g, 'del');
+      if (it.min) amount += ` (${L({ es: 'mínimo', en: 'minimum', de: 'mindestens' })} ${rd(it.min)})`;
+      if (it.max) amount += ` (${L({ es: 'máximo', en: 'maximum', de: 'höchstens' })} ${rd(it.max)})`;
     } else if (Array.isArray(it.dop)) amount = `${rd(it.dop[0])} – ${rd(it.dop[1])}`;
-    else amount = it.dop === 0 ? L({ es: 'gratis', en: 'free' }) : rd(it.dop);
+    else amount = it.dop === 0 ? L({ es: 'gratis', en: 'free', de: 'kostenlos' }) : rd(it.dop);
     if (it.per) amount += ' ' + L(it.per);
     return { what: L(it.what), by: it.by, kind: it.kind, amount, when: it.when ? L(it.when) : '', src: it.src, fixed: it.pct == null && !Array.isArray(it.dop) && !it.when };
   });
