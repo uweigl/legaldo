@@ -14,7 +14,7 @@ const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // Leo's questions are written once, in public/js/leo.js, and read from there so both places always agree.
 const QUESTIONS = {};
 fs.readFileSync(path.join(__dirname, '../public/js/leo.js'), 'utf8')
-  .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\]\)/g, (m, topic, fact, es, en) => { (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(es.replace(/\\'/g, "'"), en.replace(/\\'/g, "'")); return m; });
+  .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\](?:, \['((?:[^'\\]|\\.)+)'\])?\)/g, (m, topic, fact, es, en, de) => { const un = (s) => s && s.replace(/\\'/g, "'"); (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(un(es), un(en), un(de)); return m; });
 
 const LABEL = {
   tiempo: b('Tiempo', 'Length of time'), salario: b('Salario mensual', 'Monthly salary'), fecha: b('Fecha', 'Date'), motivo: b('Motivo que le dieron', 'Reason given'),
