@@ -3610,3 +3610,84 @@ try {
     }
   } catch (x) {}
 })();
+
+// The Oficina Digital as an installable app (manifest + /sw.js) with push notices. Page: /portal/app.
+(() => {
+  if (!('serviceWorker' in navigator)) return;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add('is-app');
+  const swReady = navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).catch(() => null);
+
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const plat = ios ? 'ios' : /Android/.test(ua) ? 'android' : /Macintosh/.test(ua) ? 'mac' : /Windows|Linux|CrOS/.test(ua) ? 'windows' : '';
+
+  // The browser's own install prompt, where it offers one (Chrome, Edge, Android)
+  let deferred = null;
+  const installBtns = () => document.querySelectorAll('[data-install]');
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; installBtns().forEach((b) => { b.hidden = false; }); });
+  addEventListener('appinstalled', () => { deferred = null; installBtns().forEach((b) => { b.hidden = true; }); document.querySelectorAll('[data-installed]').forEach((x) => { x.hidden = false; }); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-install]');
+    if (!b || !deferred) return;
+    deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; b.hidden = true; });
+  });
+  if (standalone) document.querySelectorAll('[data-installed]').forEach((x) => { x.hidden = false; });
+
+  // Install steps: the visitor's own device first, open
+  const plats = document.querySelector('[data-plats]');
+  if (plats && plat) {
+    const mine = plats.querySelector('[data-plat="' + plat + '"]');
+    if (mine) { plats.prepend(mine); mine.open = !standalone; const y = mine.querySelector('.pa-yours'); if (y) y.hidden = false; }
+  }
+
+  const b64 = (s) => { const p = '='.repeat((4 - (s.length % 4)) % 4); const raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
+  const csrf = () => { const i = document.querySelector('input[name="_csrf"]'); return i ? i.value : ''; };
+  const post = (url, data, keepalive) => fetch(url, { method: 'POST', credentials: 'same-origin', keepalive: !!keepalive, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(Object.assign({ _csrf: csrf() }, data)) });
+  const pushOK = 'PushManager' in window && 'Notification' in window;
+  const subOf = () => swReady.then((reg) => (reg && reg.pushManager ? reg.pushManager.getSubscription() : null));
+  const save = (sub) => { const j = sub.toJSON(); return post('/push/alta', { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, device: plat }); };
+
+  // Signed in with notices allowed: keep this device's subscription known to the server (it can change)
+  if (pushOK && document.querySelector('.tabbar') && !document.querySelector('.tabbar-guest') && Notification.permission === 'granted' && !document.querySelector('[data-push]')) {
+    subOf().then((sub) => { if (sub && csrf()) save(sub); });
+  }
+
+  // Signing out stops notices on this device, so the next person using it does not get them
+  document.addEventListener('submit', (e) => {
+    const f = e.target;
+    if (!pushOK || f.dataset.leaving || !/\/salir$/.test(f.getAttribute('action') || '')) return;
+    e.preventDefault(); f.dataset.leaving = '1';
+    const go = () => f.submit();
+    const t = setTimeout(go, 1500);
+    subOf().then((sub) => (sub ? post('/push/baja', { endpoint: sub.endpoint }, true).then(() => sub.unsubscribe()) : null)).catch(() => {}).then(() => { clearTimeout(t); go(); });
+  }, true);
+
+  // The notices panel on /portal/app
+  const box = document.querySelector('[data-push]');
+  if (!box) return;
+  const state = (s) => box.querySelectorAll('[data-st]').forEach((x) => { x.hidden = x.dataset.st !== s; });
+  const refresh = () => {
+    if (!pushOK) return state(ios && !standalone ? 'ios-install' : 'unsupported');
+    if (Notification.permission === 'denied') return state('denied');
+    subOf().then((sub) => state(sub && Notification.permission === 'granted' ? 'on' : 'off'));
+  };
+  refresh();
+  box.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.matches('[data-push-on]')) {
+      t.disabled = true;
+      Notification.requestPermission().then((perm) => {
+        if (perm !== 'granted') return refresh();
+        return Promise.all([swReady, fetch('/push/clave').then((r) => r.json())])
+          .then(([reg, k]) => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }))
+          .then(save).then(refresh);
+      }).catch(refresh).finally(() => { t.disabled = false; });
+    } else if (t.matches('[data-push-off]')) {
+      subOf().then((sub) => sub && post('/push/baja', { endpoint: sub.endpoint }).then(() => sub.unsubscribe())).finally(refresh);
+    } else if (t.matches('[data-push-test]')) {
+      t.disabled = true;
+      post('/push/prueba', {}).then(() => { const s = box.querySelector('[data-push-sent]'); if (s) s.hidden = false; }).finally(() => setTimeout(() => { t.disabled = false; }, 5000));
+    }
+  });
+})();

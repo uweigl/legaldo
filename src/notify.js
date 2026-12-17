@@ -141,7 +141,7 @@ const outbox = []; // filled in tests only
 function notify(to, key, p = {}) {
   const t = T[key];
   if (!to || !t) return;
-  const u = get('SELECT role, lang FROM users WHERE email = ?', to);
+  const u = get('SELECT id, role, lang FROM users WHERE email = ?', to);
   // German texts not written yet fall back to English
   const lang = u && (u.lang === 'en' || u.lang === 'de') ? u.lang : 'es';
   const tl = t[lang] || t.en;
@@ -159,6 +159,9 @@ function notify(to, key, p = {}) {
     pickL('Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use la Oficina Digital.', 'For your privacy this email contains no case details. Please do not reply with confidential information; use the Digital Office.', 'Zu Ihrem Schutz enthält diese E-Mail keine Einzelheiten zu Ihrem Fall. Bitte antworten Sie nicht mit vertraulichen Informationen; nutzen Sie das Digitale Büro.'),
   ].join('\n');
 
+  // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
+  // A password reset stays email only: it is a link for whoever holds the mailbox.
+  if (u && key !== 'password_reset') require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
   if (TEST) return void outbox.push({ to, key, subject, text, url });
   if (!transport) {
     // Outside production, print the whole message so links (e.g. password reset) can be used.

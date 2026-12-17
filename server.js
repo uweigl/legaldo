@@ -164,6 +164,7 @@ app.use('/', require('./src/routes/place-pages'));
 app.use('/', require('./src/routes/faq'));
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));
+app.use('/', require('./src/routes/pwa'));
 app.use('/', library.pub);
 app.use('/', tools.router);
 app.use('/documentos', library.docs);

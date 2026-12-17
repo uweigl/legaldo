@@ -28,6 +28,12 @@
   <% if (S.og.image) { %><meta name="twitter:image" content="<%= S.og.image %>"><% } %>
   <meta name="theme-color" content="#002d62">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="LeoDO">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <%# asset() adds ?v=<content hash>, so these files can be cached for a year and still change with each deploy (src/perf.js). %>
   <% const A = locals.asset || ((p) => p); %><link rel="stylesheet" href="<%= A('/css/style.css') %>">
   <script src="<%= A('/js/sound.js') %>" defer></script>

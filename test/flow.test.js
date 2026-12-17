@@ -812,10 +812,57 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   // and the account and sign-out links live inside it.
   assert.match(html, /<a href="\/portal\/mi-abogado">Ver perfil completo/);
   assert.match(html, /class="btn btn-small nav-office"[^>]*href="\/portal"|href="\/portal"[^>]*class="btn btn-small nav-office"/);
-  assert.match(html, /class="pd-acct"><a href="\/cuenta" data-tip="Sus datos/);
+  assert.match(html, /class="pd-acct">[\s\S]*?<a href="\/cuenta" data-tip="Sus datos/);
   assert.match(html, /class="pd-acct">[\s\S]*?action="\/salir"/);
 
   // A client may not save a lawyer card.
   res = await c.post('/cuenta/ficha', { bar_no: 'x' });
   assert.equal(get('SELECT bar_no FROM users WHERE id = ?', client.id).bar_no, null);
+});
+
+test('the Oficina Digital installs as an app and sends detail-free push notices', async () => {
+  // Manifest and service worker are served from the site root
+  const man = await (await fetch(base + '/manifest.webmanifest')).json();
+  assert.equal(man.display, 'standalone');
+  assert.equal(man.start_url.split('?')[0], '/portal');
+  assert.ok(man.icons.some((i) => i.purpose === 'maskable'));
+  const sw = await fetch(base + '/sw.js');
+  assert.equal(sw.status, 200);
+  assert.match(await sw.text(), /addEventListener\('push'/);
+  const home = await (await fetch(base + '/')).text();
+  assert.match(home, /<link rel="manifest" href="\/manifest.webmanifest">/);
+  assert.match(home, /rel="apple-touch-icon"/);
+  const key = await (await fetch(base + '/push/clave')).json();
+  assert.match(key.key, /^[A-Za-z0-9_-]{80,}$/);
+
+  const c = browser();
+  await c.post('/registro', account('push@test.local'));
+  const client = get('SELECT id FROM users WHERE email = ?', 'push@test.local');
+  const page = await (await c.get('/portal/app')).text();
+  assert.match(page, /iPhone o iPad/);
+  assert.match(page, /data-push/);
+  assert.match((await (await c.get('/portal')).text()), /href="\/portal\/app"/);
+
+  // Subscribing: only well-formed https subscriptions, and only for a signed-in person
+  const sub = { endpoint: 'https://push.example.test/abc123', p256dh: 'B'.repeat(87), auth: 'a'.repeat(22), device: 'android' };
+  assert.equal((await c.post('/push/alta', { ...sub, endpoint: 'http://evil.test/x' })).status, 400);
+  assert.equal((await browser().post('/push/alta', sub)).status, 302);
+  assert.equal((await c.post('/push/alta', sub)).status, 200);
+  assert.equal(get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', client.id).n, 1);
+
+  // A notice to this client goes to the device too, with the email's detail-free text
+  const { outbox } = require('../src/push');
+  require('../src/notify').notify('push@test.local', 'new_message', { ref: 'LD-TEST-1', caseId: 99 });
+  const n = outbox.at(-1);
+  assert.equal(n.userId, client.id);
+  assert.equal(n.url, '/portal/casos/99');
+  assert.match(n.body, /mensaje nuevo/);
+  require('../src/notify').notify('push@test.local', 'password_reset', { path: '/restablecer/x' });
+  assert.equal(outbox.at(-1), n);
+
+  // Test notice once a minute; turning off removes the device
+  assert.equal((await c.post('/push/prueba')).status, 200);
+  assert.equal((await c.post('/push/prueba')).status, 429);
+  await c.post('/push/baja', { endpoint: sub.endpoint });
+  assert.equal(get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', client.id).n, 0);
 });
