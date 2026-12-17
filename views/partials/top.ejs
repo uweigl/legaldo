@@ -57,20 +57,26 @@
         <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
       <% } else { %>
         <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a>
-        <a href="/herramientas" <%- path.startsWith('/herramientas') || path.startsWith('/guias') ? 'aria-current="page"' : '' %>><%= tr('Herramientas', 'Tools', 'Werkzeuge') %></a>
-        <% if (hasTemplates) { %><a href="/plantillas" <%- path.startsWith('/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a><% } %>
+        <a href="/herramientas" <%- /^\/(herramientas|guias|plantillas|glosario)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Recursos', 'Resources', 'Ressourcen') %></a>
         <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
         <% if (user) { %>
-          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a>
+        <%# The client's own things live in one menu: the Oficina Digital, the account and signing out. Works without JavaScript (<details>); app.js closes it on Escape or a click outside. %>
+        <details class="acct-menu" data-acct-menu>
+          <summary class="acct-btn<%= /^\/(portal(?!\/consulta)|cuenta)/.test(path) ? ' is-here' : '' %>"><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %><svg class="acct-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="acct-panel">
+            <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a>
+            <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
+            <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
+          </div>
+        </details>
         <% } else { %>
-          <a href="/ingresar"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></a>
+        <a href="/ingresar" <%- path === '/ingresar' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></a>
         <% } %>
+        <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
       <% } %>
-      <% if (user) { %>
+      <% if (user && user.role === 'admin') { %>
         <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
         <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
-      <% } else { %>
-        <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
       <% } %>
     </nav>
   </div>

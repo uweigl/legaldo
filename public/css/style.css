@@ -4589,3 +4589,26 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 @media (min-width: 761px) { .c1-how .split { margin-bottom: 0.5rem; } .c1-how .split .illus { max-width: 300px; } }
 /* Leo beside the services list lets clicks through to the list, except on his own reply button */
 .svc-guide .leo-talk-btn { pointer-events: auto; position: relative; z-index: 2; }
+
+/* Header: the signed-in client's own things (Oficina Digital, account, sign out) in one menu. On wide screens it
+   opens a small card under the link; inside the mobile menu it is a row that unfolds in place. */
+.nav .acct-menu { position: relative; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.nav .acct-menu > summary { list-style: none; margin: 0; font-weight: inherit; }
+.acct-menu > summary::-webkit-details-marker { display: none; }
+.acct-btn { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; color: var(--ink); padding-block: 0.4rem; border-bottom: 2px solid transparent; white-space: nowrap; }
+.acct-btn:hover, .acct-btn.is-here { border-bottom-color: var(--coral); }
+.acct-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+.acct-chev { transition: transform 0.2s ease; }
+.acct-menu[open] .acct-chev { transform: rotate(180deg); }
+.acct-panel { position: absolute; right: -0.75rem; top: calc(100% + 10px); z-index: 30; min-width: 15rem; display: flex; flex-direction: column; padding: 0.4rem; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.12); box-shadow: 0 18px 40px -12px rgba(0, 45, 98, 0.35); }
+.nav .acct-panel a:not(.btn), .nav .acct-panel .link { display: block; width: 100%; padding: 0.6rem 0.8rem; border: 0; border-radius: 8px; text-align: left; text-decoration: none; white-space: nowrap; font: inherit; color: var(--ink); }
+.nav .acct-panel a:not(.btn):hover, .nav .acct-panel .link:hover, .nav .acct-panel a[aria-current] { background: #f1f5fa; }
+.acct-panel form { margin: 0.3rem 0 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
+@media (max-width: 1120px) {
+  .acct-btn { display: flex; width: 100%; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .acct-btn .dot-count { margin-right: auto; margin-left: 0.4rem; }
+  .acct-panel { position: static; min-width: 0; padding: 0.2rem 0 0.4rem 1rem; border: 0; border-radius: 0; box-shadow: none; background: none; }
+  .nav .acct-panel a:not(.btn), .nav .acct-panel .link { padding: 0.7rem 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .acct-panel form { margin: 0; padding: 0; border: 0; }
+}
+@media print { .acct-menu { display: none; } }

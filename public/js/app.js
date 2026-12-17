@@ -3560,3 +3560,12 @@ try {
   if (toggle) toggle.addEventListener('click', function () { menu.open = false; });
   menu.addEventListener('toggle', function () { if (menu.open) { var nav = document.getElementById('nav'); if (nav && nav.classList.contains('open') && toggle) toggle.click(); } });
 })();
+
+// The client's account menu in the header (views/partials/top.ejs) closes on Escape and on a click outside it.
+(function () {
+  var menu = document.querySelector('[data-acct-menu]');
+  if (!menu) return;
+  var btn = menu.querySelector('summary');
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; btn.focus(); } });
+})();
