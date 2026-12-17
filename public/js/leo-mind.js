@@ -475,7 +475,8 @@
     ['casa', 'apartamento vivienda hogar propiedad propiedades inmueble inmuebles home house apartment property']
   ].forEach(function (g) { g[1].split(' ').forEach(function (w) { SYN[w] = g[0]; }); });
   var bare = function (w) { return SYN[w] ? w : w.replace(/^(\w{3,}(ar|er|ir))(le|les|lo|la|los|las|me|se|nos)$/, '$1'); };
-  var terms = function (text) { return norm(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(function (w) { w = bare(w); return stem(SYN[w] || w); }); };
+  // "¿y si no tengo cédula?" is about not having it: it reads as "falta", like "me falta un papel"
+  var terms = function (text) { return norm(text).replace(/\b(no (tengo|tiene|tienen|tenemos|cuento con)|me faltan?|le faltan?|i (do not|don't|dont) have)\b/g, ' falta ').split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOPW[w]; }).map(function (w) { w = bare(w); return stem(SYN[w] || w); }); };
   // Words that say what kind of answer is wanted (how much, how long, when) count for less than what it is about
   var WEAK = {}; 'when how where who como cuando donde quien cuanto cuanta cuantos cuantas cuesta tarda tiempo pasa toca tocan dias meses anos semanas existe hacen saber decir sirve mejor long much many'.split(' ').forEach(function (w) { WEAK[stem(SYN[w] || w)] = 1; });
   function rank(query, docs) {

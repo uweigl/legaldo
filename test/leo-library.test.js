@@ -76,3 +76,17 @@ test('leo does not answer what he has not got written, and the most specific wor
   const r = rank('¿cuánto tarda una apostilla?', main(es));
   assert.ok(!r || !/residencia/i.test(r.doc.q));
 });
+
+test("not having something is read as missing it, not as the thing itself", () => {
+  // "¿y si no tengo cédula?" is about a missing document, not about whether uploading the cédula is safe
+  const r = rank('¿y si no tengo cédula?', main(es));
+  assert.ok(r && r.sure, 'answers');
+  assert.match(r.doc.a, /marcar que no lo tiene/);
+  assert.ok(!/seguro/i.test(rank('me falta la cédula', main(es))?.doc.q || ''));
+});
+
+test("a general question about a landlord finds the guide's passage", () => {
+  const r = rank('¿el casero me puede cambiar la cerradura?', guides(es));
+  assert.ok(r && r.sure && r.score >= 0.7, 'found');
+  assert.match(r.doc.a, /cerraduras/);
+});
