@@ -1,0 +1,77 @@
+// Finding the right service the way a worried non-lawyer types: everyday phrases, missing accents and typos,
+// a calm way out when nothing fits, and the next step in reach on a service page.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const vm = require('node:vm');
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-find-'));
+process.env.RATE_LIMIT = 'off';
+const { app } = require('../server');
+
+let server, base;
+before(async () => { server = app.listen(0); await new Promise((r) => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}`; });
+after(() => { server.close(); fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); });
+const html = async (p) => (await fetch(base + p)).text();
+
+// The matcher the quick search and the service lists share, taken from public/js/app.js and run as the browser would
+function matcher() {
+  const src = fs.readFileSync(path.join(__dirname, '../public/js/app.js'), 'utf8');
+  const block = /window\.ldFind = \(function \(\) \{[\s\S]*?\n\}\)\(\);/.exec(src);
+  assert.ok(block, 'window.ldFind is defined in app.js');
+  const ctx = { window: {} };
+  vm.runInNewContext(block[0], ctx);
+  return ctx.window.ldFind;
+}
+
+test('the quick search finds services from everyday words, missing accents and typos', async () => {
+  const F = matcher();
+  const items = await (await fetch(base + '/buscar.json')).json();
+  const top = (q, n = 3) => { const r = F.rank(q, items, (it) => ({ t: it.t, b: it.s + ' ' + (it.w || ''), h: it.h })); return r ? r.list.slice(0, n).map((x) => x.x.u) : null; };
+  assert.ok(top('me botaron del trabajo').includes('/servicios#prestaciones-reclamo'));
+  assert.ok(top('mi esposo no paga la manutención').includes('/servicios#hijos'));
+  assert.ok(top('quiero vender mi casa').includes('/servicios#compraventa'));
+  assert.ok(top('divorsio', 5).includes('/servicios#divorcio'));
+  assert.ok(top('apostiyar un documento', 5).some((u) => /apostill/.test(u)));
+  assert.ok(top('mi papa murio', 5).includes('/servicios#sucesion'));
+  // Only small words: nothing to search for yet (the dialog keeps its suggestions)
+  assert.equal(top('mi de la'), null);
+  // Nonsense finds nothing, so the way to a lawyer shows
+  assert.equal(top('xyzzy qwerty').length, 0);
+});
+
+test('the service lists search with everyday phrases and show the way to a lawyer when nothing fits', async () => {
+  const page = await html('/servicios');
+  assert.match(page, /id="cat-q" data-filter-input="#svc-all" data-filter-smart/);
+  assert.match(page, /id="prestaciones-reclamo" data-filter-item data-keywords="[^"]*" data-h="[^"]*me botaron/);
+  const none = /<div class="search-none" data-filter-none hidden>[\s\S]*?<\/div>\s*<\/div>/.exec(page);
+  assert.ok(none, 'a hidden no-results panel');
+  assert.match(none[0], /href="\/empezar\?servicio=otro"/);
+  assert.match(none[0], /href="\/portal\/consulta"/);
+
+  const area = await html('/areas/trabajo');
+  assert.match(area, /data-filter-input="#area-svc" data-filter-smart/);
+  assert.match(area, /data-h="[^"]*me despidieron/);
+  assert.match(area, /class="search-none" data-filter-none hidden/);
+  const en = await html('/servicios?hl=en');
+  assert.match(en, /You do not need to know what the service is called/);
+});
+
+test('a service page says at a glance what you need and keeps the next step in reach', async () => {
+  const page = await html('/servicios/divorcio');
+  assert.match(page, /<p class="s2-docs"><small>Lo que necesita<\/small><a href="#lo-que-necesita">3 documentos<\/a><\/p>/);
+  assert.match(page, /<details class="c2-fold" id="lo-que-necesita" open>/);
+  const bar = /<div class="s2-sticky" data-s2-sticky hidden>[\s\S]*?<\/div>/.exec(page);
+  assert.ok(bar, 'the phone bar starts hidden');
+  assert.match(bar[0], /RD\$80,000/);
+  assert.match(bar[0], /href="\/empezar\?servicio=divorcio"/);
+  assert.match(page, /class="actions" data-s2-cta/);
+  assert.match(page, /data-s2-end/);
+  // A percentage fee is not shortened in the bar: the service name stands there instead
+  const pct = await html('/servicios/prestaciones-reclamo');
+  const bar2 = /<div class="s2-sticky"[\s\S]*?<\/div>/.exec(pct)[0];
+  assert.match(bar2, /<b>Reclamación de prestaciones laborales<\/b>/);
+  assert.doesNotMatch(bar2, /30%/);
+});

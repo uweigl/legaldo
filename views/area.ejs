@@ -26,12 +26,12 @@
   <p class="hint"><%= tr('Los honorarios publicados son los de la firma; los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) son aparte. Cuando los honorarios son un porcentaje, usted recibe por escrito, antes de contratar, sobre qué suma se calcula.', 'Published fees are the firm’s; government taxes and fees and third-party costs (notary, process server, publications) are separate. When the fee is a percentage, you receive in writing, before you hire, the sum it is calculated on.') %></p>
   <% if (nSvc > 12) { %>
   <label class="big-search a2-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar en esta área', 'Search this area') %></span>
-    <input type="search" data-filter-input="#area-svc" enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Buscar en esta área', 'Search this area') %>"></label>
-  <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
+    <input type="search" data-filter-input="#area-svc" data-filter-smart enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Buscar en esta área', 'Search this area') %>"></label>
+  <%- include('partials/search-none') %>
   <% } %>
   <ul class="a2-list" id="area-svc" data-a2-list>
     <% areaServices.forEach((s) => { %>
-    <li class="a2-row" data-filter-item data-keywords="<%= s.name.es %> <%= s.name.en %> <%= s.summary.es %> <%= s.summary.en %>">
+    <li class="a2-row" data-filter-item data-keywords="<%= kw(s) %>" data-h="<%= (intents[s.id] || []).join('|') %>">
       <a href="/servicios/<%= s.id %>">
         <span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span>
         <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee') %>: <% } %></span><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></span>

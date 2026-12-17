@@ -11,6 +11,7 @@
     <p class="price"><% if (s.price || s.pct) { %><small><%= tr('Honorarios', 'Fee') %></small><% } %><%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
     <% if (paySplit(s)) { %><p class="s2-halves"><%= tr('Se paga en dos mitades: ' + money(payHalf(s.price.dop), 'DOP') + ' cuando su caso está listo para empezar y el resto al terminar.', 'Paid in two halves: ' + money(payHalf(s.price.dop), 'DOP') + ' once your case is ready to start and the rest when it is finished.') %></p><% } %>
     <p class="s2-time"><small><%= timed ? tr('Tiempo estimado', 'Estimated time') : tr('Tiempo', 'Timing') %></small><%= L(s.time) %></p>
+    <% if (nDocs) { %><p class="s2-docs"><small><%= tr('Lo que necesita', 'What you need') %></small><a href="#lo-que-necesita"><%= nDocs === 1 ? tr('1 documento', '1 document') : tr(nDocs + ' documentos', nDocs + ' documents') %></a></p><% } %>
   </div>
     <% if (s.price) { %>
       <p class="hint s2-note"><%= tr('Ese es el precio de los honorarios de la firma por este servicio. Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) son aparte y se los indicamos antes de pagarlos.', 'That is the firm’s fee for this service. Government taxes and fees and third-party costs (notary, process server, publications) are separate, and we tell you what they are before they are paid.') %></p>
@@ -20,7 +21,7 @@
     <% } else { %>
       <p class="hint s2-note"><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) son aparte.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire. Government taxes and fees and third-party costs (notary, process server, publications) are separate.') %></p>
     <% } %>
-  <p class="actions">
+  <p class="actions" data-s2-cta>
     <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar ahora', 'Start now') %> →</a>
     <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
   </p>
@@ -29,7 +30,7 @@
 </section>
 
 <section class="wrap narrow section-tight s2-folds">
-<details class="c2-fold" open>
+<details class="c2-fold" id="lo-que-necesita" open>
   <summary><h2><%= tr('Qué necesitamos de usted', 'What we need from you') %></h2><% if (nDocs) { %> <small><%= nDocs %></small><% } %></summary>
   <% if (nDocs) { %>
     <p><%= tr('Para empezar le pediremos lo siguiente. Puede subirlo desde su teléfono, con una foto o un PDF.', 'To get started we will ask you for the following. You can upload it from your phone, as a photo or a PDF.') %></p>
@@ -96,7 +97,7 @@
 </section>
 
 <section class="wrap narrow section-tight">
-  <div class="panel panel-accent">
+  <div class="panel panel-accent" data-s2-end>
     <h2><%= tr('¿Empezamos?', 'Ready to start?') %></h2>
     <p><%= tr('Cuéntenos su caso en línea. Si prefiere hablar primero con un abogado, agende una consulta.', 'Tell us about your case online. If you would rather talk to a lawyer first, book a consultation.') %></p>
     <p class="actions">
@@ -106,6 +107,12 @@
   </div>
 </section>
 </article>
+
+<%# On a phone, once the first button has scrolled away, the next step stays within reach (public/js/app.js) %>
+<div class="s2-sticky" data-s2-sticky hidden>
+  <p class="s2-sticky-what"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee') %></small> <b><%= price(s.price) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% } else { %><b><%= name %></b><% } %></p>
+  <a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start') %> →</a>
+</div>
 
 <% if (related.length) { %>
 <section class="wrap narrow section-tight s2-related">

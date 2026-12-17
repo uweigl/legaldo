@@ -96,6 +96,7 @@ app.use((req, res, next) => {
     profile: personal.profile(req.profileKey),
     profiles: personal.PROFILES,
     kw: personal.keywords,
+    intents: personal.INTENTS,   // everyday phrases per service, read by the service lists' search (data-h)
     url: req.originalUrl,
     office: require('./src/office').status(),
     secureConn: req.secure,

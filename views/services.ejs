@@ -23,11 +23,11 @@
 
 <div class="wrap cat-find">
   <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre ' + total + ' servicios', 'Search ' + total + ' services') %></span>
-    <input type="search" id="cat-q" data-filter-input="#svc-all" enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Busque: divorcio, marca, SRL, título…', 'Search: divorce, trademark, SRL, title…') %>"></label>
+    <input type="search" id="cat-q" data-filter-input="#svc-all" data-filter-smart enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Escriba lo que le pasa: me despidieron, divorcio…', 'Say what happened: I was fired, divorce…') %>"></label>
   <p class="cat-try" data-cat-try hidden><span><%= tr('Pruebe con:', 'Try:') %></span>
     <% [['divorcio', 'divorce'], ['marca', 'trademark'], ['SRL', 'SRL'], ['herencia', 'inheritance'], ['título', 'title'], ['residencia', 'residency']].forEach(([es, en]) => { %><button type="button" class="chip" data-cat-q="<%= tr(es, en) %>"><%= tr(es, en) %></button><% }) %>
   </p>
-  <p class="empty" data-filter-none hidden><%= tr('No encontramos ese servicio.', 'We could not find that service.') %> <a href="/empezar?servicio=otro"><%= tr('Cuéntenos qué necesita', 'Tell us what you need') %></a>.</p>
+  <%- include('partials/search-none') %>
   <p class="saved-row cat-saved" data-saved-row data-cat-saved hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
   <h2 class="cat-sub area-links"><%= tr('O elija un área', 'Or pick an area') %></h2>
   <nav class="cat-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
@@ -50,7 +50,7 @@
   </div>
   <ul class="cat-list">
     <% list.forEach((s) => { %>
-    <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= svcSay(s) %>">
+    <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-h="<%= (intents[s.id] || []).join('|') %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= svcSay(s) %>">
       <a class="cat-main" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></a>
       <p class="cat-meta"><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
       <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-label="<%= tr('Guardar', 'Save') %>: <%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><b class="sr-only"><%= tr('Guardar', 'Save') %></b></button>
