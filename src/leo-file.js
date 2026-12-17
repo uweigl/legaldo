@@ -129,9 +129,9 @@ function prepare(c, service, checklist) {
     ready: missing.length === 0,                     // everything in and the payment verified
     gathered: clientLeft === 0,                      // the client has brought everything; the rest is the lawyer's
     // One line for the lawyer: the kind of matter and every fact Leo has, from the story or from answers.
-    summary: ['es', 'en'].reduce((o, l) => {
-      const bits = topic ? [TOPIC[topic][l]] : [];
-      facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l]}: ${x.value[l]}`));
+    summary: ['es', 'en', 'de'].reduce((o, l) => {
+      const bits = topic ? [TOPIC[topic][l] || TOPIC[topic].en] : [];
+      facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l] || x.label.en}: ${x.value[l] || x.value.en}`));
       o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l);
       return o;
     }, {}),
