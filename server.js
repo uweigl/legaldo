@@ -78,6 +78,9 @@ app.use((req, res, next) => {
   req.lang = lang;
 
   res.flash = (type, es, en) => res.cookie('flash', JSON.stringify({ type, es, en }), sec.cookieOpts());
+  // An upload sent from the page (with a progress bar) asks where to go next instead of following a redirect,
+  // so the flash message is still there for the page the browser then opens.
+  if (req.method === 'POST' && req.get('x-upload') === '1') res.redirect = (a, b) => res.json({ to: typeof a === 'number' ? b : a });
   let flash = null;
   if (req.cookies.flash) {
     try {
@@ -121,6 +124,7 @@ app.use((req, res, next) => {
   res.locals.statusLabel = (s) => LL(res.locals.STATUSES[s]) || s;
   // Between hiring and the lawyer confirming payment the stored status is still "quoted"; say what is really happening.
   res.locals.payPlan = pay.plan;
+  res.locals.payTally = pay.tally;
   res.locals.paySplit = pay.listed;
   res.locals.payHalf = pay.half;
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);

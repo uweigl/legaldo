@@ -115,6 +115,7 @@
               <span class="todo-t">
                 <strong><%= L(nx.title) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></strong>
                 <small><%= svcName(c) %> · <span class="pd-ref"><%= c.ref %></span></small>
+                <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
                 <% if (i === 0 && nx.text) { %><span class="pd-why"><%= L(nx.text) %></span><% } %>
               </span>
               <span class="pd-go"><%= L(nx.cta || { es: 'Abrir', en: 'Open' }) %> <span aria-hidden="true">→</span></span>
@@ -148,6 +149,7 @@
               <span class="pd-doing">⏳ <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></span>
               <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
               <small><span class="pd-ref"><%= c.ref %></span> · <%= stepText(c) %><% if (s && s.time && ['in_progress'].includes(c.status)) { %> · <%= tr('suele tomar', 'usually takes') %> <%= L(s.time).toLowerCase() %><% } %> · <%= tr('actualizado', 'updated') %> <%= dayWord(c.updated_at) %></small>
+              <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
             </span>
             <span class="badge badge-<%= c.status %>"><%= caseLabel(c) %></span>
           </a></li>
@@ -165,6 +167,7 @@
             <span class="pd-row-t">
               <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity') %></span><% } %></strong>
               <small><span class="pd-ref"><%= c.ref %></span> · <%= tr('actualizado', 'updated') %> <%= dayWord(c.updated_at) %> · <%= tr('sus documentos siguen disponibles', 'your documents remain available') %></small>
+              <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
             </span>
             <span class="badge badge-<%= c.status %>"><%= caseLabel(c) %></span>
           </a></li>

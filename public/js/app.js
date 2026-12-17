@@ -447,23 +447,66 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = form.querySelector('input[type=file]');
     const title = form.querySelector('.drop-title');
     const error = form.querySelector('.drop-error');
-    const max = Number(form.dataset.max || 15) * 1024 * 1024;
+    const mb = Number(form.dataset.max || 15), max = mb * 1024 * 1024;
+    // The form's own list of types decides (a receipt takes a photo or PDF; case documents also Word and Excel)
+    const exts = (input.accept || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const typeOk = (n) => (exts.length ? exts.some((x) => n.toLowerCase().endsWith(x)) : okExt.test(n));
+    const office = exts.includes('.docx');
+    const icon = form.querySelector('.drop-icon'), icon0 = icon.textContent, title0 = title.textContent;
+    const fail = (msg) => {
+      form.classList.remove('busy');
+      icon.textContent = icon0; title.textContent = title0; input.value = '';
+      const bar = form.querySelector('.drop-progress'); if (bar) bar.remove();
+      error.textContent = msg; error.hidden = false;
+    };
+    // Send with a progress bar; the server answers with the page to open next (its message waits there)
+    const upload = () => {
+      if (!window.FormData || !window.XMLHttpRequest) return form.submit();
+      const bar = document.createElement('span');
+      bar.className = 'drop-progress'; bar.setAttribute('aria-hidden', 'true');
+      bar.innerHTML = '<progress max="100" value="0"></progress><small>0%</small>';
+      title.parentNode.appendChild(bar);
+      const x = new XMLHttpRequest();
+      x.open('POST', form.action);
+      x.setRequestHeader('X-Upload', '1');
+      x.upload.addEventListener('progress', (e) => {
+        if (!e.lengthComputable) return;
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        bar.firstChild.value = pct; bar.lastChild.textContent = pct + '%';
+        if (pct === 100) title.textContent = lang === 'en' ? 'Saving it safely…' : 'Guardándolo de forma segura…';
+      });
+      x.addEventListener('load', () => {
+        let to = null;
+        try { to = JSON.parse(x.responseText).to; } catch { /* not our answer */ }
+        if (x.status >= 200 && x.status < 300 && to) {
+          const u = new URL(to, location.href);
+          if (u.pathname + u.search === location.pathname + location.search) { history.scrollRestoration = 'manual'; history.replaceState(null, '', u.href); location.reload(); }
+          else location.assign(u.href);
+          return;
+        }
+        fail(x.status === 403
+          ? (lang === 'en' ? 'The page had been open for a long time, so the file was not saved. Reload the page and try again.' : 'La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.')
+          : (lang === 'en' ? 'The file was not saved. Please try again; if it happens again, send your lawyer a message.' : 'El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.'));
+      });
+      x.addEventListener('error', () => fail(lang === 'en' ? 'The connection dropped and the file was not saved. Check your internet and try again.' : 'Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.'));
+      x.send(new FormData(form));
+    };
     const send = () => {
       const f = input.files[0];
       if (!f) return;
-      const bad = !okExt.test(f.name)
-        ? (lang === 'en' ? 'That file type is not accepted. Use a photo, PDF, Word or Excel file.' : 'Ese tipo de archivo no se acepta. Use una foto, PDF, Word o Excel.')
-        : f.size > max ? (lang === 'en' ? 'That file is over 15 MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de 15 MB. Pruebe con una foto más pequeña o un PDF.') : '';
+      const bad = !typeOk(f.name)
+        ? (lang === 'en' ? 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.') : 'Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'))
+        : f.size > max ? (lang === 'en' ? 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.') : '';
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
       if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
       error.hidden = true;
       // Sharing with a client is announced by email, so the lawyer confirms the file first
       if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
       form.classList.add('busy');
-      form.querySelector('.drop-icon').textContent = '⏳';
+      icon.textContent = '⏳';
       title.textContent = (lang === 'en' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
       liaLine(guide, 'uploading', f.name);
-      form.submit();
+      upload();
     };
     input.addEventListener('change', send);
     ['dragenter', 'dragover'].forEach((t) => form.addEventListener(t, (e) => { e.preventDefault(); form.classList.add('over'); const g = (form.closest('.panel') || document).querySelector('[data-lia-guide]'); if (g && g._key !== 'over') liaLine(g, 'over'); }));
