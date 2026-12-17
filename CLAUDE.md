@@ -1,0 +1,41 @@
+# LeoDO: guidance for agents
+
+LeoDO is the first fully digital law firm in the Dominican Republic. Leo the owl is its guide. Read this file before changing Leo, the intake, the Oficina Digital or any page copy. The README holds the longer history of each feature.
+
+## Leo's primary goal: the funnel
+
+In the owner's words: "Leo's primary goal is first to guide them to the correct service that we offer, allow them to select that service, and then guide them to uploading the needed documents and send payment so our lawyers can begin working on it."
+
+Every Leo change serves one stage of this **funnel**, in this order:
+
+1. **Right service.** From the visitor's own words, Leo names the one service in the catalog that fits (two at most), with its published price.
+   - Chat: `public/js/leo-talk.js` → `services()` (REFINE rules, the BM25F finder in `public/js/leo-find.js`, the `MAIN` service per topic from `public/js/leo-mind.js`, NAMED titles). Follow-up questions about that service (price, steps, documents, time, state costs) are answered by `svcAnswer()` from `/leo-pasos/:id` (`src/service-steps.js`).
+   - Search box, catalog filters, intake picker: `/buscar.json` and the same finder.
+   - Unclear request: Leo asks one short question or sends the case in writing to a LeoDO lawyer. He never guesses a service the firm does not offer (see `NOT_OFFERED`).
+2. **Select it.** Every service answer ends on the **Empezar este servicio** link, `/empezar?servicio=<id>`, which opens the intake with that service already chosen (`src/routes/public.js`, `GET/POST /empezar`). Submitting it creates the case and lands the client on `/portal/casos/:id`.
+3. **Documents.** In the Oficina Digital the case page leads with the single **"Ahora, solo esto"** card (`views/partials/leo-file-client.ejs`, state from `src/leo-file.js`): accept the price, pay, answer one question, or upload one document with its upload box right there. "No tengo este documento" lets the client say a paper is missing.
+4. **Payment.** The client pays the published price (fixed or percentage; `src/pay.js`, paid in two halves where the service says so). A LeoDO lawyer verifies it in the Despacho. When the information, documents and verified payment are all in, the file is ready and the lawyer begins.
+
+A change is done when it moves a visitor further down this funnel, or removes a stumble on it, without adding a step.
+
+## Leo's rules
+
+- **Local.** Leo runs from rules and the firm's own written text, in the browser and on our server. Client text never goes to a language model or any third party. (`src/ai-review.js` is a separate, opt-in document tool, off by default; Leo never calls it.)
+- **Honest.** Leo answers from what the firm has written (`/leo.json`, built by `src/leo-library.js`; process answers in `config/leo-process.js`), and says plainly when he does not know. Every fact on the site has a source.
+- **Calm.** Short sentences, one thing at a time, usted in Spanish. No reply-time promises; the digital office is open 24/7.
+- **Wording.** Before hiring, say "un abogado de LeoDO" / "a LeoDO lawyer", gender-neutral ("él o ella"). Pre-hire text never says "su abogado" / "your lawyer".
+- **Positioning.** The firm takes all cases. Every service shows a fixed fee or a percentage, plus its government fees. Nothing is by quote.
+- **Names.** The client area is the **Oficina Digital** / Digital Office (URL `/portal`). The lawyer area is the **Despacho** / Firm office (URL `/admin`). Leo is the client's guide; in the Despacho he is the office manager (`src/workday.js`).
+- **Emails** never contain case details or amounts.
+
+## Checking a Leo change
+
+- `npm test` must pass. `test/leo-find.test.js` holds the finder to a minimum top-2 score on `test/fixtures-leo-gold.json` (real phrasings → the right service id). Add the phrasings you fix to that file.
+- Try the change in the chat on a running server (`npm run dev`), in Spanish and English, with a multi-turn follow-up: a need, then "¿cuánto cuesta?", then "¿qué documentos necesito?".
+
+## House rules for the site
+
+- Strict CSP: no inline `<script>`, `<style>` or `style=` in views; no third-party assets. JSON-LD only through `src/schema.js`.
+- Illustrations are our own SVGs from `scripts/*.js` generators; no photos of people, no state seals or coat of arms.
+- Every page works at 320px wide with no sideways scrolling.
+- Commit messages end with the session's attribution lines; pushing `main` deploys to Render.

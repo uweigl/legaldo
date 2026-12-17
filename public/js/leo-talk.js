@@ -119,6 +119,10 @@
           if (hits.length && hits[0].sc >= FIND_MIN && (mode !== 'sure' || (hits[0].near >= FIND_SURE && window.LeoFind.terms(text).length >= 3))) hits = hits.filter(function (h) { return h.sc >= hits[0].sc * 0.75; }).slice(0, 4); else hits = [];
         }
         var all4 = (typeof cands !== 'undefined' ? cands : []).map(function (h) { return h.id; });
+        // A short, plain request ("quiero divorciarme", "I want to start a company") means the matter's usual service,
+        // not the finder's most specific neighbour; it leads when the finder also counts it among its candidates
+        var content = plain(text).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && window.LeoFind && window.LeoFind.terms(w).length; });
+        if (window.__leoRank !== 'old' && !rules.length && content.length <= 2 && MAIN[topic] && all4.indexOf(MAIN[topic][0]) >= 0) add(MAIN[topic][0]);
         // the finder leads only when it is sure and the rule's service is not even among its candidates
         if (hits.length && hits[0].near >= FIND_SURE && rules.length && rules.every(function (id) { return all4.indexOf(id) < 0; })) add(hits[0].id);
         rules.forEach(add);
@@ -157,12 +161,12 @@
   // src/service-steps.js); only the service id is fetched, never the person's words. ----
   var ASPECTS = [
     ['guarantee', /\b(garantiza\w*|garantia|me devuelve\w*|reembols\w*|devolucion|si (no )?(pierdo|gano|sale mal|se pierde)|no me gusta el resultado|no (quedo|estoy) (satisfech\w*|conforme)|guarantee\w*|refund\w*)\b/],
-    ['fees', /\b(incluye\w* (los |las )?(tasas|impuestos)|(pagar|pago|paga|pagan) (los |las )?(impuestos|tasas)|(tasas|impuestos) (incluid\w*|aparte|adicional\w*|del estado)|hay que pagar (tasas|impuestos)|gastos del estado|government fees|(taxes|fees) included|include\w* (the )?(taxes|fees))\b/],
-    ['abroad', /\b(desde (el |la )?(exterior|extranjero|fuera|afuera|estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti)|(vivo|vivimos|estoy|resido|viviendo|estando) (fuera|afuera|en el exterior|en el extranjero|en (estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti))|viajar|tengo que ir|presencial\w*|from abroad|live abroad|(from|in|living in) (the )?(us|usa|united states|states|new york|new jersey|miami|boston|florida|puerto rico|spain|madrid|europe|canada|toronto|uk|london|england|italy|france|germany|switzerland|panama)|travel|in person)\b/],
+    ['fees', /\b(incluye\w* (los |las )?(tasas|impuestos)|(pagar|pago|paga|pagan) (los |las )?(impuestos|tasas)|(tasas|impuestos) (incluid\w*|aparte|adicional\w*|del estado)|hay que pagar (tasas|impuestos)|gastos del estado|government fees|(taxes|fees) included|include\w* (the )?(taxes|fees)|(que|cuales|cuantos?|cuanto) (impuestos|tasas|gastos del estado)|^(y|and) (los |las |the )?(impuestos|tasas|taxes|government fees|state fees)|what (taxes|government fees|fees to the state)|(taxes|government fees) (do|will) i (pay|have to pay))\b/],
+    ['abroad', /\b(desde (el |la )?(exterior|extranjero|fuera|afuera|estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti)|(vivo|vivimos|estoy|resido|viviendo|estando|esta|estan|vive|viven|reside|residen) (fuera|afuera|en el exterior|en el extranjero|en (estados unidos|ee ?uu|usa|nueva york|new york|nueva jersey|new jersey|miami|boston|florida|puerto rico|espana|madrid|barcelona|italia|milan|roma|francia|paris|suiza|alemania|holanda|paises bajos|belgica|austria|europa|canada|toronto|montreal|inglaterra|londres|reino unido|panama|venezuela|colombia|chile|argentina|mexico|cuba|haiti))|viajar|tengo que ir|presencial\w*|from abroad|live abroad|(from|in|living in) (the )?(us|usa|united states|states|new york|new jersey|miami|boston|florida|puerto rico|spain|madrid|europe|canada|toronto|uk|london|england|italy|france|germany|switzerland|panama)|travel|in person)\b/],
     ['pay', /\b(como (pago|se paga|puedo pagar|le pago)|formas? de pago|cuotas|tarjeta|por transferencia|transferencia bancaria|mitades?|anticipo|pagar en partes|how (do i|can i|to) pay|installments?|credit card)\b/],
     ['time', /\b(cuanto (tarda|dura|demora|tiempo (tarda|dura|demora|toma|lleva|se tarda)|se tarda|se demora)|en cuanto tiempo|en cuantos dias|cuantos dias (tarda|dura|demora|toma|lleva)|how long (does|will|is)|how many (days|weeks) (does|will)|timeline)\b/],
     ['docs', /\b(documentos?|papeles|que (necesito|debo|tengo que) (llevar|tener|presentar|enviar|mandar|entregar|subir)|what documents|which documents|papers|paperwork)\b/],
-    ['price', /\b(cuanto (cuesta|cuestan|cobran|vale|sale|me cobran|me cuesta|me sale)|precio|honorarios|costo|tarifa|how much (is|does|do|would)|price|cost)\b/],
+    ['price', /\b(cuanto (cuesta|cuestan|cobran|vale|sale|me cobran|me cuesta|me sale)|precio|honorarios|costo|tarifa|how much (is|does|do|would)|price|cost)\b|^(y |and |so )?(cuanto|how much)\W*$/],
     ['includes', /\b(que incluye|incluye|que hacen|en que consiste|what does it include|what is included|included)\b/],
     ['steps', /\b(pasos?|paso a paso|proceso|procedimiento|tramites?|como (funciona|es el|se hace|se tramita|lo hago|hago|empiezo|inicio|se inicia|seria)|que (tengo|hay|debo) que hacer|que necesito|requisitos|steps?|process|procedure|how does it work|how do i|what do i need|requirements)\b/]
   ];
@@ -179,7 +183,7 @@
   };
   // These have the same answer for every service, so without one the firm's general FAQ answers them
   var GENERAL = { fees: 1, abroad: 1, pay: 1, guarantee: 1 };
-  var ASK_WORDS = /\b(cuales?|quien|quienes|donde|cuando|paga|pagan|son|los|las|el|la|lo|de|del|para|por|un|una|mi|me|se|y|o|en|si|es|que|como|cuanto|cuanta|pasos?|paso a paso|proceso|procedimiento|tramites?|funciona|hace|hago|empiezo|inicio|tengo|hay|debo|hacer|necesito|requisitos|tarda|dura|demora|tiempo|cuesta|cobran|vale|sale|precio|honorarios|costo|incluye|documentos?|papeles|pago|pagar|tasas?|impuestos?|garantiza\w*|desde|exterior|puedo|puede|pueden|hacerlo|hacerla|tramitarlo|quiero|saber|tambien|ahora|esto|eso|este|esta|ese|esa|aqui|caso|servicio|viajar|ir|vivo|resultados?|ganar|gano|perder|pierdo|garantia|fuera|afuera|extranjero|travel|abroad|live|steps?|process|procedure|how|does|it|work|do|i|long|to|what|need|requirements|much|cost|price|include|documents|pay|the|of|for|a|an|my|is|can|this|that|service|case)\b/g;
+  var ASK_WORDS = /\b(cuales?|quien|quienes|donde|cuando|paga|pagan|son|los|las|el|la|lo|de|del|para|por|un|una|mi|me|se|y|o|en|si|es|que|como|cuanto|cuanta|pasos?|paso a paso|proceso|procedimiento|tramites?|funciona|hace|hago|empiezo|inicio|tengo|hay|debo|hacer|necesito|requisitos|tarda|dura|demora|tiempo|cuesta|cobran|vale|sale|precio|honorarios|costo|incluye|documentos?|papeles|pago|pagar|tasas?|impuestos?|garantiza\w*|desde|exterior|puedo|puede|pueden|hacerlo|hacerla|tramitarlo|quiero|saber|tambien|ahora|esto|eso|este|esta|ese|esa|aqui|caso|servicio|viajar|ir|vivo|resultados?|ganar|gano|perder|pierdo|garantia|fuera|afuera|extranjero|travel|abroad|live|steps?|process|procedure|how|does|it|work|do|i|long|to|what|need|requirements|much|cost|price|include|documents|pay|the|of|for|a|an|my|is|can|this|that|service|case|ustedes|usted|me cobran|nos cobran|cobra|cobrar|cobrarian|costaria|sale|saldria|would|you|your|charge|charges|they|takes?|and|y si|then|entonces|total|en total|aproximadamente|mas o menos|about)\b/g;
   var pageSvc = (location.pathname.match(/^\/servicios\/([a-z0-9-]+)\/?$/) || [])[1] || null;
   var facts = {};
   var factsFor = function (id) { return facts[id] || (facts[id] = fetch('/leo-pasos/' + encodeURIComponent(id), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })); };
@@ -190,9 +194,11 @@
     ASPECTS.forEach(function (a) { rest = rest.replace(new RegExp(a[1].source, 'g'), ' '); });
     return rest.replace(ASK_WORDS, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   };
+  var WHAT_IF = /^(y|and|pero|but) (si|if|que pasa si|what if|cuando|when|en caso de que)\b|^(que pasa si|what if|what happens if)\b/;
   var namesSomething = function (text) { return restOf(text).length >= 4; };
   var whichService = function (text, fallback) {
     var rest = restOf(text);
+    if (fallback === 'last') return Promise.resolve(asked.lastSvc || pageSvc || null);   // a what-if about the service just discussed
     if (rest.length < 4) return Promise.resolve(fallback === true || fallback === 'named' ? pageSvc || asked.lastSvc || null : null);
     // 'named': the question itself must name the service; otherwise the kind of matter is enough
     if (fallback === 'named') return services(rest, null, true).then(function (found) { return found.length ? found[0].u.split('/').pop() : null; });
@@ -209,7 +215,7 @@
         if (aspects.indexOf('steps') >= 0) {
           parts.push({ text: T('Así va «' + d.n + '», paso a paso:', 'This is how “' + d.n + '” goes, step by step:'), list: d.steps });
           if (d.legal && d.legal.text) parts.push({ text: T('Y el trámite legal en sí, como lo explica nuestra guía: ', 'And the legal procedure itself, as our guide explains it: ') + d.legal.text, links: [{ u: d.legal.u, t: d.legal.t }] });
-          else parts.push({ text: T('El trámite legal en sí depende de su situación: su abogado se lo explica al revisar su caso.', 'The legal procedure itself depends on your situation: your lawyer explains it when reviewing your case.'), links: d.legal ? [{ u: d.legal.u, t: d.legal.t }] : [] });
+          else parts.push({ text: T('El trámite legal en sí depende de su situación: un abogado de LeoDO se lo explica al revisar su caso.', 'The legal procedure itself depends on your situation: a LeoDO lawyer explains it when reviewing your case.'), links: d.legal ? [{ u: d.legal.u, t: d.legal.t }] : [] });
           parts.push({ text: T('¿Empezamos?', 'Shall we start?'), links: [go, see] });
         } else {
           aspects.forEach(function (a) { if (d.facts[a]) parts.push({ text: d.facts[a] }); });
@@ -329,7 +335,23 @@
       return svcAnswer(text, want, false).then(function (ok) { if (!ok) { answer.inner = true; answer(text); answer.inner = false; } });
     }
     return firstOf([
-      // 0. a question the firm has answered in writing almost word for word ("¿es seguro enviar mis documentos?")
+      // 0. a short follow-up about the service just discussed ("how much?", "¿y cuánto tarda?", "and the taxes?") is about that service
+      function () { return forService && asked.lastSvc && !namesSomething(text) && p.length < 60 && !START_Q.test(p.replace(/^[¿¡\s]+/, '')) && svcAnswer(text, asks, true); },
+      // 0. (what-if) "¿y si el vendedor está en Nueva York?" after a purchase asks about that purchase from abroad, not about street vendors
+      function () { return forService && asked.lastSvc && p.length < 120 && WHAT_IF.test(p.replace(/^[¿¡\s]+/, '')) && svcAnswer(text, asks, 'last'); },
+      // 0a. "¿y si alguien ya la tiene?" right after the trademark: a what-if about the service just discussed is looked up
+      // together with that service's name, so it finds the trademark's answer and not a stray one about "having" something
+      function () {
+        if (!asked.lastSvc || p.length > 120 || !WHAT_IF.test(p.replace(/^[¿¡\s]+/, ''))) return false;
+        return window.ldIndex().then(function (items) {
+          var it = items.filter(function (x) { return x.u === '/servicios#' + asked.lastSvc; })[0];
+          if (!it) return false;
+          // the plain words of a what-if, said the way the firm wrote them: "alguien ya la tiene" is a mark "ya registrada"
+          var said = plain(text).replace(/\b(alguien|otra persona|otro|otra empresa|someone|somebody|another (company|person)) (ya )?(la |lo |it )?(tiene|tienen|uso|usa|has|uses|registro|registered)\b|\b(ya existe|already exists?)\b/g, ' igual parecida ya registrada ');
+          return fromLibrary(said + ' ' + it.t).then(function (ok) { return ok || fromGuides(said + ' ' + it.t); }).then(function (ok) { if (ok) pending = null; return ok; });
+        });
+      },
+      // 0b. a question the firm has answered in writing almost word for word ("¿es seguro enviar mis documentos?")
       function () { return short && (isQ || (p.length < 60 && !pending)) && !which && !doYouQ && (asks.indexOf('steps') < 0 || START_Q.test(p.replace(/^[¿¡\s]+/, ''))) && fromLibrary(text, needs || asks.length && !namesSomething(text) ? 'firm' : true); },
       // 1. a question about a service named in it: its price, time, documents, steps...
       function () { return forService && svcAnswer(text, asks, 'named'); },

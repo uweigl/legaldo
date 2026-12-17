@@ -46,16 +46,16 @@ function stepsFor(id, tr, L) {
   const docs = (s.docs || []).map(L);
   steps.push(docs.length
     ? tr(`Le pido lo necesario y usted lo sube desde el teléfono: ${list(docs.map(low), 'y')}.`, `I ask for what is needed and you upload it from your phone: ${list(docs.map(low), 'and')}.`)
-    : tr('Este servicio no pide documentos de entrada; si su abogado necesita alguno, se lo pido yo.', 'This service needs no documents up front; if your lawyer needs one, I will ask you.'));
+    : tr('Este servicio no pide documentos de entrada; si el abogado de LeoDO necesita alguno, se lo pido yo.', 'This service needs no documents up front; if the LeoDO lawyer needs one, I will ask you.'));
 
   // How paying goes, exactly as src/pay.js charges it
   const recovery = s.pct && s.pct.recovery;
-  if (recovery) steps.push(tr(`Cuando ya tengo todo lo que su abogado necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
-    `Once I have everything your lawyer needs, you pay the RD$${num(s.pct.min)} advance by bank transfer. It is credited toward your ${s.pct.n}% and not returned if nothing is recovered.`));
+  if (recovery) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
+    `Once I have everything the LeoDO lawyer needs, you pay the RD$${num(s.pct.min)} advance by bank transfer. It is credited toward your ${s.pct.n}% and not returned if nothing is recovered.`));
   else if (pay.listed(s)) { const h = pay.half(s.price.dop);
-    steps.push(tr(`Cuando ya tengo todo lo que su abogado necesita, paga la primera mitad (RD$${num(h)}) por transferencia y sube el comprobante. Si prefiere, puede pagarla antes.`,
-      `Once I have everything your lawyer needs, you pay the first half (RD$${num(h)}) by bank transfer and upload the receipt. You may pay it earlier if you prefer.`)); }
-  else steps.push(tr('Cuando ya tengo todo lo que su abogado necesita, paga los honorarios por transferencia y sube el comprobante.', 'Once I have everything your lawyer needs, you pay the fee by bank transfer and upload the receipt.'));
+    steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga la primera mitad (RD$${num(h)}) por transferencia y sube el comprobante. Si prefiere, puede pagarla antes.`,
+      `Once I have everything the LeoDO lawyer needs, you pay the first half (RD$${num(h)}) by bank transfer and upload the receipt. You may pay it earlier if you prefer.`)); }
+  else steps.push(tr('Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga los honorarios por transferencia y sube el comprobante.', 'Once I have everything the LeoDO lawyer needs, you pay the fee by bank transfer and upload the receipt.'));
 
   // The work itself
   const what = L(s.summary).trim().replace(/([^.!?])$/, '$1.');
@@ -105,13 +105,13 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
     price: fee
       ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma; las tasas e impuestos del Estado van aparte.`,
         `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee; government taxes and fees are separate.`)
-      : tr(`El precio de «${n}» se lo dice su abogado al revisar su caso, antes de que contrate.`, `Your lawyer tells you the price of “${n}” when reviewing your case, before you hire.`),
+      : tr(`El precio de «${n}» se lo dice un abogado de LeoDO al revisar su caso, antes de que contrate.`, `A LeoDO lawyer tells you the price of “${n}” when reviewing your case, before you hire.`),
     time: time
       ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su Oficina Digital.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your Digital Office.`.replace('; You', '; you'))
-      : tr(`Cuánto tarda «${n}» depende del caso: su abogado se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: your lawyer tells you when reviewing it.`),
+      : tr(`Cuánto tarda «${n}» depende del caso: un abogado de LeoDO se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: a LeoDO lawyer tells you when reviewing it.`),
     docs: docs.length
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`)
-      : tr(`«${n}» no pide documentos de entrada; si su abogado necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if your lawyer needs one, I will ask you.`),
+      : tr(`«${n}» no pide documentos de entrada; si el abogado de LeoDO necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if the LeoDO lawyer needs one, I will ask you.`),
     includes: tr(`«${n}» incluye: ${L(s.summary).trim()}`, `“${n}” includes: ${L(s.summary).trim()}`),
     fees: govFacts(s, tr, L) || tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
       'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.'),
