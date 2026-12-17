@@ -3561,11 +3561,52 @@ try {
   menu.addEventListener('toggle', function () { if (menu.open) { var nav = document.getElementById('nav'); if (nav && nav.classList.contains('open') && toggle) toggle.click(); } });
 })();
 
-// The client's account menu in the header (views/partials/top.ejs) closes on Escape and on a click outside it.
-(function () {
-  var menu = document.querySelector('[data-acct-menu]');
-  if (!menu) return;
-  var btn = menu.querySelector('summary');
-  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; btn.focus(); } });
+
+// Tooltips in the Oficina Digital: an element with data-tip explains what it is or how it works.
+// Mouse: hover. Keyboard: focus. Touch: a long press (the press then does not also open the link).
+(() => {
+  if (!document.querySelector('[data-tip]')) return;
+  const pop = document.createElement('div');
+  pop.className = 'tip-pop'; pop.id = 'tip-pop'; pop.setAttribute('role', 'tooltip'); pop.hidden = true;
+  document.body.appendChild(pop);
+  let cur = null, timer = 0, start = null, swallow = false;
+  const hide = () => { if (cur) cur.removeAttribute('aria-describedby'); cur = null; pop.hidden = true; };
+  const show = (t) => {
+    if (cur === t) return;
+    hide(); cur = t; pop.textContent = t.dataset.tip; pop.hidden = false; t.setAttribute('aria-describedby', 'tip-pop');
+    const r = t.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    const left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const above = r.top > h + 24 && !t.closest('.site-header');
+    pop.style.left = left + scrollX + 'px'; pop.style.top = (above ? r.top - h - 10 : r.bottom + 10) + scrollY + 'px';
+    pop.style.setProperty('--tip-x', Math.max(14, Math.min(w - 14, r.left + r.width / 2 - left)) + 'px');
+    pop.classList.toggle('below', !above);
+    pop.classList.remove('in'); void pop.offsetWidth; pop.classList.add('in');
+  };
+  const tipOf = (e) => e.target.closest && e.target.closest('[data-tip]');
+  document.addEventListener('pointerover', (e) => { const t = tipOf(e); if (e.pointerType === 'mouse' && t) show(t); });
+  document.addEventListener('pointerout', (e) => { const t = tipOf(e); if (e.pointerType === 'mouse' && t && t === cur && !t.contains(e.relatedTarget)) hide(); });
+  document.addEventListener('focusin', (e) => { const t = tipOf(e); if (t && t.matches(':focus-visible')) show(t); });
+  document.addEventListener('focusout', (e) => { if (tipOf(e) === cur) hide(); });
+  // Touch: hold about half a second without moving
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const t = tipOf(e);
+    if (cur && t !== cur) hide();
+    clearTimeout(timer); swallow = false; start = t ? [e.clientX, e.clientY] : null;
+    if (t) timer = setTimeout(() => { show(t); swallow = true; if (navigator.vibrate) navigator.vibrate(12); }, 480);
+  });
+  document.addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) { clearTimeout(timer); start = null; } });
+  ['pointerup', 'pointercancel'].forEach((n) => document.addEventListener(n, () => { clearTimeout(timer); start = null; }));
+  document.addEventListener('click', (e) => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener('contextmenu', (e) => { if (tipOf(e) && e.pointerType !== 'mouse' && (swallow || cur)) e.preventDefault(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('resize', hide);
+  // The one-line hint that tips exist, until the client closes it
+  const hint = document.querySelector('[data-tip-hint]');
+  try {
+    if (hint && !localStorage.getItem('ld-tip-hint')) {
+      hint.hidden = false;
+      hint.querySelector('button').addEventListener('click', () => { hint.hidden = true; try { localStorage.setItem('ld-tip-hint', '1'); } catch (x) {} });
+    }
+  } catch (x) {}
 })();

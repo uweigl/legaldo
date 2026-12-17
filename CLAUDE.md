@@ -41,6 +41,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - Strict CSP: no inline `<script>`, `<style>` or `style=` in views; no third-party assets. JSON-LD only through `src/schema.js`.
 - Illustrations are our own SVGs from `scripts/*.js` generators; no photos of people, no state seals or coat of arms.
 - Every page works at 320px wide with no sideways scrolling.
+- Oficina Digital tooltips: put `data-tip="<%= tr(...) %>"` on the element itself (non-interactive ones also get `tabindex="0"`). `public/js/app.js` shows it on hover, keyboard focus, or a long press on touch screens. Tips explain; they never promise times or outcomes.
 - Commit messages end with the session's attribution lines; pushing `main` deploys to Render.
 
 ## Languages: Spanish, English, German

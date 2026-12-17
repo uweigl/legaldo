@@ -162,7 +162,13 @@
     : [['/', '🏠', tr('Inicio', 'Home', 'Start'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start', 'Beginnen'), /^\/empezar/], ['/herramientas', '🧰', tr('Gratis', 'Free', 'Gratis'), /^\/(herramientas|guias|glosario|plantillas|preguntas)(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in', 'Anmelden'), /^\/(ingresar|registro|recuperar|restablecer)/]];
 %>
 <nav class="tabbar no-print<%= user ? '' : ' tabbar-guest' %>" aria-label="<%= tr('Accesos rápidos', 'Quick access', 'Schnellzugriff') %>">
-  <% tabs.forEach(([href, icon, label, match], i) => { %><a href="<%= href %>" <%- match.test(path) ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (user && pending && i === 0) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a><% }) %>
+  <% const tabTips = user && !isAdminUser ? [
+       tr('Sus casos y lo que le toca hacer.', 'Your cases and what you need to do.', 'Ihre Fälle und Ihre Aufgaben.'),
+       tr('Todos los servicios, cada uno con su precio.', 'Every service, each with its price.', 'Alle Leistungen, jede mit ihrem Preis.'),
+       tr('Elija un servicio para un trámite nuevo. Ver el precio no le compromete.', 'Choose a service for a new matter. Seeing the price commits you to nothing.', 'Wählen Sie eine Leistung für ein neues Anliegen. Den Preis anzusehen verpflichtet Sie zu nichts.'),
+       tr('Agende una consulta en español, inglés o alemán.', 'Book a consultation in Spanish, English or German.', 'Buchen Sie eine Beratung auf Spanisch, Englisch oder Deutsch.'),
+       tr('Sus datos y su contraseña.', 'Your details and your password.', 'Ihre Angaben und Ihr Passwort.')] : [];
+     tabs.forEach(([href, icon, label, match], i) => { %><a href="<%= href %>" <% if (tabTips[i]) { %>data-tip="<%= tabTips[i] %>" <% } %><%- match.test(path) ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (user && pending && i === 0) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a><% }) %>
 </nav>
 
 <%- include('ux-assets') %>

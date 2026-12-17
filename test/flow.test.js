@@ -762,7 +762,7 @@ test('the client sees at a glance what is paid and what is left, on the case and
   run(`UPDATE cases SET payment_status = 'paid', status = 'in_progress' WHERE id = ?`, id);
   html = await (await b.get(caseUrl)).text();
   assert.match(html, /Pagado: <strong>RD\$25,000<\/strong> de RD\$50,000 · Al terminar: <strong>RD\$25,000<\/strong>/);
-  assert.match(html, /class="case-where"><strong>Paso 3 de 4<\/strong>/);   // where the case stands, in one line on phones
+  assert.match(html, /class="case-where"><strong[^>]*>Paso 3 de 4<\/strong>/);   // where the case stands, in one line on phones
   html = await (await b.get('/portal')).text();
   assert.match(html, /pay-tally-inline[\s\S]*Pagado: <strong>RD\$25,000<\/strong>/);
 });
@@ -808,8 +808,12 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   const caseHtml = await (await c.get('/portal/casos/' + (typeof caseId === 'object' ? caseId.id : caseId))).text();
   assert.match(caseHtml, /<a href="\/portal\/mi-abogado" class="case-lw">/);
   assert.match(caseHtml, /Su abogada en este caso/);
-  // The account menu links to the lawyer.
-  assert.match(html, /href="\/portal\/mi-abogado"[^>]*>Mi abogada</);
+  // The card links to the profile; the header's red button is the Oficina Digital,
+  // and the account and sign-out links live inside it.
+  assert.match(html, /<a href="\/portal\/mi-abogado">Ver perfil completo/);
+  assert.match(html, /class="btn btn-small nav-office"[^>]*href="\/portal"|href="\/portal"[^>]*class="btn btn-small nav-office"/);
+  assert.match(html, /class="pd-acct"><a href="\/cuenta" data-tip="Sus datos/);
+  assert.match(html, /class="pd-acct">[\s\S]*?action="\/salir"/);
 
   // A client may not save a lawyer card.
   res = await c.post('/cuenta/ficha', { bar_no: 'x' });

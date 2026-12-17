@@ -58,6 +58,10 @@ function helpers(lang) {
   return {
     tr,
     L,
+    // "su abogada" / "su abogado" as the client's lawyer chose in the Despacho; both when not chosen yet (post-hire text only)
+    lawyerWord: (title) =>
+      title === 'abogada' ? tr('su abogada', 'your lawyer', 'Ihre Anwältin') : title === 'abogado' ? tr('su abogado', 'your lawyer', 'Ihr Anwalt')
+        : tr('su abogada o abogado', 'your lawyer', 'Ihre Anwältin oder Ihr Anwalt'),
     money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
     price: (p) => (p && p.n ? `${p.n}% ${L(p.of)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie')),
     fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),

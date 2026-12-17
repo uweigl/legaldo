@@ -4590,28 +4590,8 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 /* Leo beside the services list lets clicks through to the list, except on his own reply button */
 .svc-guide .leo-talk-btn { pointer-events: auto; position: relative; z-index: 2; }
 
-/* Header: the signed-in client's own things (Oficina Digital, account, sign out) in one menu. On wide screens it
-   opens a small card under the link; inside the mobile menu it is a row that unfolds in place. */
-.nav .acct-menu { position: relative; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.nav .acct-menu > summary { list-style: none; margin: 0; font-weight: inherit; }
-.acct-menu > summary::-webkit-details-marker { display: none; }
-.acct-btn { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; color: var(--ink); padding-block: 0.4rem; border-bottom: 2px solid transparent; white-space: nowrap; }
-.acct-btn:hover, .acct-btn.is-here { border-bottom-color: var(--coral); }
-.acct-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
-.acct-chev { transition: transform 0.2s ease; }
-.acct-menu[open] .acct-chev { transform: rotate(180deg); }
-.acct-panel { position: absolute; right: -0.75rem; top: calc(100% + 10px); z-index: 30; min-width: 15rem; display: flex; flex-direction: column; padding: 0.4rem; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.12); box-shadow: 0 18px 40px -12px rgba(0, 45, 98, 0.35); }
-.nav .acct-panel a:not(.btn), .nav .acct-panel .link { display: block; width: 100%; padding: 0.6rem 0.8rem; border: 0; border-radius: 8px; text-align: left; text-decoration: none; white-space: nowrap; font: inherit; color: var(--ink); }
-.nav .acct-panel a:not(.btn):hover, .nav .acct-panel .link:hover, .nav .acct-panel a[aria-current] { background: #f1f5fa; }
-.acct-panel form { margin: 0.3rem 0 0; padding-top: 0.3rem; border-top: 1px solid var(--line); }
-@media (max-width: 1120px) {
-  .acct-btn { display: flex; width: 100%; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-  .acct-btn .dot-count { margin-right: auto; margin-left: 0.4rem; }
-  .acct-panel { position: static; min-width: 0; padding: 0.2rem 0 0.4rem 1rem; border: 0; border-radius: 0; box-shadow: none; background: none; }
-  .nav .acct-panel a:not(.btn), .nav .acct-panel .link { padding: 0.7rem 0; border-radius: 0; border-bottom: 1px solid var(--line); }
-  .acct-panel form { margin: 0; padding: 0; border: 0; }
-}
-@media print { .acct-menu { display: none; } }
+/* Header, signed in: the red button is the client's own Oficina Digital; the pending count sits on it in white. */
+.nav-office .dot-count { background: #fff; color: var(--coral-dark); box-shadow: none; }
 
 /* Oficina Digital: shortcuts at the end of the side column (new case, consultation, documents, account). */
 .pd .pd-short h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
@@ -4656,7 +4636,7 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 @media (min-width: 900px) {
   .pd .pd-head { position: relative; overflow: hidden; align-items: stretch; padding: 1.8rem 2rem 1.6rem; margin-bottom: 1.8rem; border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, #fff 0%, #fbf6ea 55%, #f4ead2 100%); border: 1px solid rgba(0, 45, 98, 0.08); box-shadow: 0 24px 50px -30px rgba(0, 45, 98, 0.35); }
   .pd .pd-head::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--teal) 0 33%, #fff 33% 36%, var(--coral) 36% 69%, #fff 69% 72%, #e0a526 72%); }
-  .pd .pd-head > div:first-child { position: relative; z-index: 1; max-width: calc(100% - 330px); }
+  .pd .pd-head > div:first-child { position: static; max-width: calc(100% - 330px); }
   .pd .pd-scene { position: absolute; right: 1.6rem; bottom: 0; width: 300px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 6px solid #fff; border-bottom: 0; border-radius: 150px 150px 0 0 / 120px 120px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 45, 98, 0.3); }
 }
 @media (max-width: 899px) { .pd .pd-scene { display: none; } }
@@ -4719,3 +4699,53 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
 .pd .pd-todo-list .todo-t { min-width: 0; }
 .pd .pd-todo-list .todo-t strong { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 420px) { .pd .pd-todo-list .pd-go { white-space: normal; text-align: center; max-width: 100%; } }
+
+/* Oficina Digital: one colour per side, everywhere. Coral = your turn, navy = in our hands, green = finished.
+   The chips under the greeting are the legend; each section carries the same colour. */
+.pd .pd-chip-done { border-color: #9ed0b4; background: #effaf3; color: #0b5e35; }
+.pd .pd-chip-you::before, .pd .pd-chip-us::before, .pd .pd-chip-done::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.pd .pd-chip-you::before { background: var(--coral); box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.18); animation: pd-dot 1.8s ease-in-out infinite; }
+.pd .pd-chip-us::before { background: var(--teal); }
+.pd .pd-chip-done::before { background: #11aa5e; }
+@keyframes pd-dot { 50% { box-shadow: 0 0 0 6px rgba(200, 16, 46, 0); } }
+#en-nuestras-manos > h2, .pd .pd-done > summary h2 { padding-left: 0.8rem; border-left: 5px solid var(--teal); }
+.pd .pd-done > summary h2 { border-left-color: #11aa5e; }
+#en-nuestras-manos .pd-row { border-left: 4px solid var(--teal); }
+.pd .pd-row-done { border-left: 4px solid #11aa5e; }
+.pd .pd-todo-list a { border-left-width: 5px; border-left-color: var(--coral); }
+
+/* Each to-do shows what kind of step it is (pay, answer, upload…) with its number as a small badge. */
+.pd .pd-todo-list .pd-ico { position: relative; width: 3rem; height: 3rem; border-radius: 14px; font-family: inherit; font-size: 1.45rem; background: #fff1f3; background-image: none; box-shadow: inset 0 0 0 2px rgba(200, 16, 46, 0.22); }
+.pd .pd-todo-list .pd-ico b { position: absolute; top: -7px; left: -7px; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 0.8rem; color: #fff; background: var(--coral); box-shadow: 0 0 0 2px #fff; }
+.pd .pd-lead .pd-ico { width: 3.4rem; height: 3.4rem; font-size: 1.7rem; background: var(--coral); box-shadow: 0 6px 14px -6px rgba(200, 16, 46, 0.6); }
+.pd .pd-lead .pd-ico b { background: #0b2a55; }
+@media (prefers-reduced-motion: reduce) { .pd .pd-chip-you::before { animation: none; } }
+/* Case tabs: the documents count is coral while something is missing, green when everything is in. */
+.case-jump b.jump-part { background: #fff1f3; color: var(--coral-dark); box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.25); }
+.case-jump b.jump-full { background: #e6f6ec; color: #0b5e35; }
+/* The account, inside the office: Mi cuenta and Salir at the top of the welcome banner. */
+.pd .pd-acct { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; font-size: 0.9rem; }
+.pd .pd-acct a, .pd .pd-acct .link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0.25rem 0.8rem; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.15); color: var(--ink); font-weight: 600; text-decoration: none; }
+.pd .pd-acct a:hover, .pd .pd-acct .link:hover { border-color: var(--teal); }
+.pd .pd-acct form { margin: 0; }
+@media (min-width: 900px) { .pd .pd-acct { position: absolute; z-index: 2; top: 1.2rem; right: 1.6rem; margin: 0; } .pd .pd-scene { bottom: 0; } }
+.pd .pd-short form { margin: 0; }
+.pd .pd-short button { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0.45rem 0.2rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; text-align: left; }
+.pd .pd-short button:hover { color: var(--coral-dark); }
+
+/* Tooltips in the Oficina Digital (data-tip; app.js places the bubble). Touch opens them with a long press. */
+.tip-pop { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 16px)); background: var(--ink, #0b1f3a); color: #fff; border-radius: 12px; padding: .6rem .85rem; font-size: .9rem; line-height: 1.45; font-weight: 500; box-shadow: 0 14px 32px -10px rgba(0, 20, 50, .55); pointer-events: none; }
+.tip-pop::after { content: ""; position: absolute; left: var(--tip-x, 50%); bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.tip-pop.below::after { bottom: auto; top: -6px; }
+.tip-pop.in { animation: term-in .22s cubic-bezier(.2, 1.4, .4, 1); }
+.tip-pop.below.in { animation-name: term-in-below; }
+.tip-pop[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .tip-pop.in { animation: none; } }
+@media (hover: hover) { dt[data-tip], .tip-txt[data-tip] { cursor: help; text-decoration: underline dotted rgba(0, 45, 98, .45); text-underline-offset: 3px; } }
+@media (hover: none) { [data-tip] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+.tip-hint { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .55rem .6rem .55rem .9rem; border-radius: 14px; background: #eef6fb; border: 1px dashed rgba(0, 45, 98, .25); font-size: .92rem; color: var(--ink); }
+.tip-hint[hidden] { display: none; }
+.tip-hint span { flex: 1 1 14rem; }
+.tip-hint button { margin-left: auto; }
+.tip-hint .tip-touch { display: none; }
+@media (hover: none) { .tip-hint .tip-touch { display: inline; } .tip-hint .tip-mouse { display: none; } }

@@ -19,14 +19,17 @@
   <div class="head-row pd-head">
     <div>
       <p class="eyebrow"><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></p>
+      <%# The account lives inside the office (the header has no account menu) %>
+      <div class="pd-acct"><a href="/cuenta" data-tip="<%= tr('Sus datos: nombre, correo, teléfono y contraseña.', 'Your details: name, email, phone and password.', 'Ihre Angaben: Name, E-Mail, Telefon und Passwort.') %>"><span aria-hidden="true">👤</span> <%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a><form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit" data-tip="<%= tr('Cierra su sesión en este dispositivo. Sus casos y documentos quedan guardados.', 'Signs you out on this device. Your cases and documents stay saved.', 'Meldet Sie auf diesem Gerät ab. Ihre Fälle und Dokumente bleiben gespeichert.') %>"><span aria-hidden="true">↪</span> <%= tr('Salir', 'Sign out', 'Abmelden') %></button></form></div>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
-      <% if (myLawyer) { %><a class="pd-lw-chip" href="/portal/mi-abogado"><span class="ml-seal ml-seal-sm" aria-hidden="true"><%= myLawyer.initials %></span><span><small><%= myLawyer.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : myLawyer.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt') %></small><strong><%= myLawyer.name %></strong></span><span aria-hidden="true">→</span></a><% } %>
+      <% if (myLawyer) { %><a class="pd-lw-chip" href="/portal/mi-abogado" data-tip="<%= tr('Vea el perfil de ' + lawyerWord(user.lawyer_title) + ' y cómo contactarle.', 'See ' + lawyerWord(user.lawyer_title) + '’s profile and how to reach them.', 'Profil und Kontakt: ' + lawyerWord(user.lawyer_title) + '.') %>"><span class="ml-seal ml-seal-sm" aria-hidden="true"><%= myLawyer.initials %></span><span><small><%= myLawyer.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : myLawyer.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt') %></small><strong><%= myLawyer.name %></strong></span><span aria-hidden="true">→</span></a><% } %>
       <% if (myCases.length) { %>
-      <% if (ours.length || consultations.length) { %>
+      <% { %>
       <p class="pd-sum">
-        <% if (mine.length) { %><a class="pd-chip pd-chip-you" href="#le-toca"><b><%= mine.length %></b> <%= mine.length === 1 ? tr('le toca a usted', 'is yours to do', 'Aufgabe für Sie') : tr('le tocan a usted', 'are yours to do', 'Aufgaben für Sie') %></a><% } else { %><span class="pd-chip pd-chip-ok">✅ <%= tr('Nada pendiente de su parte', 'Nothing pending on your side', 'Bei Ihnen ist nichts offen') %></span><% } %>
-        <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands', 'in unseren Händen') %></a><% } %>
-        <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas">📅 <%= tr('Consulta', 'Consultation', 'Beratung') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
+        <% if (mine.length) { %><a class="pd-chip pd-chip-you" href="#le-toca" data-tip="<%= tr('Lo que necesitamos de usted para avanzar: aceptar un precio, pagar, responder una pregunta o subir un documento.', 'What we need from you to move ahead: accept a price, pay, answer a question or upload a document.', 'Was wir von Ihnen brauchen, um weiterzukommen: einen Preis annehmen, bezahlen, eine Frage beantworten oder ein Dokument hochladen.') %>"><b><%= mine.length %></b> <%= mine.length === 1 ? tr('le toca a usted', 'is yours to do', 'Aufgabe für Sie') : tr('le tocan a usted', 'are yours to do', 'Aufgaben für Sie') %></a><% } else { %><span class="pd-chip pd-chip-ok">✅ <%= tr('Nada pendiente de su parte', 'Nothing pending on your side', 'Bei Ihnen ist nichts offen') %></span><% } %>
+        <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos" data-tip="<%= tr('Casos en los que trabajamos nosotros. Por ahora usted no tiene que hacer nada; si necesitamos algo, aparecerá en lo que le toca a usted.', 'Cases we are working on. You do not need to do anything for now; if we need something, it will appear in your to-do list.', 'Fälle, an denen wir arbeiten. Sie müssen im Moment nichts tun; wenn wir etwas brauchen, erscheint es bei Ihren Aufgaben.') %>"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands', 'in unseren Händen') %></a><% } %>
+        <% if (finished.length) { %><a class="pd-chip pd-chip-done" href="#terminados" data-tip="<%= tr('Casos terminados. Sus documentos finales quedan guardados aquí.', 'Finished cases. Your final documents stay saved here.', 'Abgeschlossene Fälle. Ihre endgültigen Dokumente bleiben hier gespeichert.') %>"><b><%= finished.length %></b> <%= finished.length === 1 ? tr('terminado', 'finished', 'abgeschlossen') : tr('terminados', 'finished', 'abgeschlossen') %></a><% } %>
+        <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas" data-tip="<%= tr('Su próxima consulta. Ábrala para ver la fecha, la hora y el idioma de la llamada.', 'Your next consultation. Open it to see the date, the time and the language of the call.', 'Ihre nächste Beratung. Öffnen Sie sie, um Datum, Uhrzeit und Sprache des Gesprächs zu sehen.') %>">📅 <%= tr('Consulta', 'Consultation', 'Beratung') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
       </p>
       <% } %>
       <%# Leo is here every time the client comes in, and says what is true about their cases today %>
@@ -101,12 +104,14 @@
         <li><a href="/portal/consulta"><span aria-hidden="true">📅</span> <%= tr('Agendar una consulta', 'Book a consultation', 'Eine Beratung buchen') %></a></li>
         <li><a href="<%= myDocs.length ? '#documentos' : '/plantillas' %>"><span aria-hidden="true">📄</span> <%= myDocs.length ? tr('Mis documentos', 'My documents', 'Meine Dokumente') : tr('Crear un documento con una plantilla', 'Create a document from a template', 'Ein Dokument mit einer Vorlage erstellen') %></a></li>
         <li><a href="/cuenta"><span aria-hidden="true">👤</span> <%= tr('Mi cuenta y contraseña', 'My account and password', 'Mein Konto und Passwort') %></a></li>
+        <li><form method="post" action="/salir"><%- csrfField %><button type="submit"><span aria-hidden="true">↪</span> <%= tr('Salir de la Oficina Digital', 'Sign out of the Digital Office', 'Vom Digitalen Büro abmelden') %></button></form></li>
       </ul>
       <p class="pd-short-foot"><%= tr('Su Oficina Digital está abierta las 24 horas. Lo que envíe aquí lo recibe un abogado de LeoDO.', 'Your Digital Office is open 24 hours a day. What you send here reaches a LeoDO lawyer.', 'Ihr Digitales Büro ist rund um die Uhr geöffnet. Was Sie hier senden, erhält das LeoDO-Anwaltsteam.') %></p>
     </section>
     <% } %>
   </aside>
   <% }; %>
+  <p class="tip-hint" data-tip-hint hidden><span><span aria-hidden="true">💡</span> <span class="tip-mouse"><%= tr('Pase el ratón por un botón o un dato para ver qué hace.', 'Hover over a button or a detail to see what it does.', 'Fahren Sie mit der Maus über eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span><span class="tip-touch"><%= tr('Mantenga el dedo sobre un botón o un dato para ver qué hace.', 'Press and hold a button or a detail to see what it does.', 'Halten Sie den Finger auf eine Schaltfläche oder eine Angabe, um zu sehen, was sie bedeutet.') %></span></span><button type="button" class="btn btn-small btn-secondary"><%= tr('Entendido', 'Got it', 'Verstanden') %></button></p>
   <div class="pd-grid">
   <div class="pd-main">
   <% if (!myCases.length) { %>
@@ -130,7 +135,7 @@
         <% mine.forEach((c, i) => { const nx = nexts[c.id]; %>
           <li class="<%= i === 0 ? 'pd-lead' : '' %>">
             <a href="<%= nx.href || '/portal/casos/' + c.id %>">
-              <span class="todo-n" aria-hidden="true"><%= i + 1 %></span>
+              <span class="todo-n pd-ico" aria-hidden="true" data-tip="<%= tr('El número marca el orden: empiece por la primera.', 'The number shows the order: start with the first one.', 'Die Zahl zeigt die Reihenfolge: Beginnen Sie mit der ersten.') %>"><%= nx.icon || '👉' %><b><%= i + 1 %></b></span>
               <span class="todo-t">
                 <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></strong>
                 <small><span class="pd-task"><%= L(nx.title) %></span> · <span class="pd-ref"><%= c.ref %></span></small>
@@ -165,7 +170,7 @@
             <img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="40" height="40">
             <span class="pd-row-t">
               <strong><%= svcName(c) %></strong>
-              <span class="pd-doing">⏳ <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></span>
+              <span class="pd-doing" tabindex="0" data-tip="<%= tr('Lo que está pasando ahora en este caso. Abra el caso para ver todos los pasos.', 'What is happening now in this case. Open the case to see every step.', 'Was gerade in diesem Fall passiert. Öffnen Sie den Fall, um alle Schritte zu sehen.') %>"><%= nx && nx.icon ? nx.icon : '⏳' %> <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></span>
               <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
               <small><span class="pd-ref"><%= c.ref %></span> · <%= stepText(c) %><% if (s && s.time && ['in_progress'].includes(c.status)) { %> · <%= tr('suele tomar', 'usually takes', 'dauert meist') %> <%= L(s.time).toLowerCase() %><% } %> · <%= tr('actualizado', 'updated', 'aktualisiert') %> <%= dayWord(c.updated_at) %></small>
               <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
@@ -177,7 +182,7 @@
     </section>
     <% } %>
     <% if (finished.length) { %>
-    <details class="pd-done"<%= finished.length <= 2 || !(mine.length + ours.length) ? ' open' : '' %>>
+    <details class="pd-done" id="terminados"<%= finished.length <= 2 || !(mine.length + ours.length) ? ' open' : '' %>>
       <summary><h2>🎉 <%= tr('Terminados', 'Finished', 'Abgeschlossen') %> <small class="pd-count"><%= finished.length %></small></h2></summary>
       <ul class="pd-list">
         <% finished.forEach((c) => { const s = svc(c); %>
