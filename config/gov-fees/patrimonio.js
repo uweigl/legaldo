@@ -8,7 +8,6 @@ const checked = '2026-12';
 
 const src = {
   notaryLaw: { t: 'Ley 140-15 del Notariado, art. 66 (texto publicado por la DGII)', u: DGII_LAWS + 'Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },
-  apostille: { t: 'MIREX, guía de usuario de apostilla y legalización: RD$620 por documento', u: 'https://servicios.mirex.gob.do/assets/guia-usuario-apostilla-legalizacion-documentos.pdf' },
   estateLaw: { t: 'Ley 2569-50 de Sucesiones y Donaciones, art. 6 (texto publicado por la DGII)', u: DGII_LAWS + 'Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf' },
   law3026: { t: 'Ley 30-26 (texto publicado por la DGII)', u: DGII_LAWS + 'Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/30-26.pdf' },
   donation: { t: 'DGII, Impuesto sobre Donaciones: 27 % del valor donado', u: 'https://dgii.gov.do/cicloContribuyente/obligacionesTributarias/principalesImpuestos/Paginas/impuestosDonaciones.aspx' },
@@ -24,7 +23,6 @@ const will = { what: b('Honorarios del notario por el testamento', 'Notary’s f
   per: b('como mínimo, en la notaría; fuera de ella, mínimo RD$20,000; sube según el valor de los bienes', 'minimum, at the notary’s office; elsewhere, minimum RD$20,000; more with the value of the assets'), src: src.notaryLaw };
 const willNote = b('La Ley 140-15 fija el mínimo que debe cobrar el notario; no se puede pactar menos.', 'Law 140-15 sets the minimum the notary must charge; a lower fee cannot be agreed.');
 const powerSign = { what: b('Legalización de firma del notario', 'Notary’s legalization of the signature'), by: 'Notario', kind: 'third', dop: 2000, per: b('por poder', 'per power of attorney'), src: src.notaryLaw };
-const apostille = { what: b('Apostilla', 'Apostille'), by: 'MIREX', kind: 'state', dop: 620, when: b('si el poder se usará fuera del país', 'if the power will be used abroad'), src: src.apostille };
 const openAct = (what, per) => ({ what, by: 'Notario', kind: 'third', dop: 2000, ...(per ? { per } : {}), src: src.notaryLaw });
 const directive = openAct(b('Honorarios del notario por el acto de voluntad anticipada', 'Notary’s fee for the advance directive'), b('como mínimo (acto sin valor determinado)', 'minimum (act of no set value)'));
 
@@ -54,8 +52,8 @@ module.exports = {
   'legado-benefico': { checked, items: [will], note: join(willNote, b('Los legados a instituciones de caridad o de utilidad pública reconocidas por el Estado no pagan impuesto sucesoral.', 'Bequests to charities or public-benefit institutions recognized by the State pay no inheritance tax.')) },
   'tutor-para-hijos': { checked, items: [will], note: willNote },
   'fideicomiso-testamentario': { checked, items: [will], note: b('El fideicomiso se deja en el testamento; los costos de registrar los bienes en el fideicomiso se pagan cuando se ejecuta.', 'The trust is set up in the will; the costs of registering the assets in the trust are paid when it is carried out.') },
-  poder: { checked, items: [powerSign, apostille],
-    note: b('Si el poder fija valores (por ejemplo, el precio de una venta), el notario cobra según la escala de la Ley 140-15.', 'If the power sets amounts (for example, a sale price), the notary charges by the Law 140-15 scale.') },
+  poder: { checked, items: [powerSign],
+    note: b('Si el poder fija valores (por ejemplo, el precio de una venta), el notario cobra según la escala de la Ley 140-15. Si se usará fuera del país, la legalización y la apostilla se pagan aparte por documento y se las confirmamos antes de pagarlas.', 'If the power sets amounts (for example, a sale price), the notary charges by the Law 140-15 scale. If it will be used abroad, legalisation and the apostille are paid separately per document, and we confirm them before you pay.') },
   'revocacion-poder': { checked, items: [openAct(b('Honorarios del notario por el acto de revocación', 'Notary’s fee for the revocation deed'), b('como mínimo', 'minimum'))],
     note: b('La revocación se notifica al apoderado por alguacil, que es privado y cobra según el acto.', 'The revocation is served on the agent by a bailiff, who is private and charges per act.') },
   'voluntad-anticipada': { checked, items: [directive], note: willNote },
