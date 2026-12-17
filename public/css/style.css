@@ -5486,3 +5486,9 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 .file-remove { display: inline; margin: 0 0 0 0.3rem; }
 .file-remove-btn { min-height: 40px; padding: 0.2rem 0.5rem; border: 0; background: none; font: inherit; font-size: 0.88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .file-remove-btn:hover { color: var(--coral); }
+/* Banner calm: the text-size key is a small "Aa"; the free line is quiet */
+.pd .pd-acct .pd-ts { min-width: 40px; justify-content: center; }
+.pd-ts-aa { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; line-height: 1; }
+.pd-ts-aa small { font-size: 0.75em; }
+.pd .pd-ts[aria-pressed="true"] { border-color: var(--teal); }
+.pd .pd-free { font-weight: 500; font-size: 0.88rem; color: #3d6b4c; }

@@ -91,7 +91,12 @@ function loadCase(id) {
     id
   );
   c.documents = all(
-    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? ORDER BY d.id DESC`,
+    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NULL ORDER BY d.id DESC`,
+    id
+  );
+  // Files the client took back: hidden from the client, kept for the lawyer, who can restore them.
+  c.removedDocs = all(
+    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NOT NULL ORDER BY d.removed_at DESC`,
     id
   );
   return c;
@@ -148,7 +153,7 @@ function threadJson(req, res) {
     leo: leoText(m, req.lang),
   }));
   if (messages.some((m) => !m.mine)) markRead(c, req.user);
-  const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ?', c.id);
+  const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ? AND removed_at IS NULL', c.id);
   res.set('Cache-Control', 'no-store').json({ messages, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 

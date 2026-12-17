@@ -906,3 +906,38 @@ test('the message box keeps a draft per case', async () => {
   const html = await (await c.get('/portal/casos/' + (typeof id === 'object' ? id.id : id))).text();
   assert.match(html, /<textarea id="msg-body"[^>]*data-draft="msg--portal-casos-\d+"[^>]*data-draft-sent/);
 });
+
+test('a client removes a file they uploaded; the lawyer still has it and can restore it', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('quitar@test.local'))).headers.get('location');
+  const id = caseUrl.split('/').pop();
+  await c.get(caseUrl);
+  await c.upload(`${caseUrl}/documentos`, 'equivocado.pdf', '%PDF-1.4 equivocado');
+  const doc = get('SELECT * FROM documents WHERE case_id = ?', id);
+  assert.match(await (await c.get(caseUrl)).text(), /\/documentos\/\d+\/quitar/);
+
+  await c.post(`${caseUrl}/documentos/${doc.id}/quitar`);
+  assert.ok(get('SELECT removed_at FROM documents WHERE id = ?', doc.id).removed_at); // hidden, not deleted
+  let html = await (await c.get(caseUrl)).text();
+  assert.doesNotMatch(html, /equivocado\.pdf<\/a>/);
+  assert.match(html, /Documento quitado por el cliente/);
+  assert.equal((await c.get(`/portal/archivos/${doc.id}`)).status, 404);
+
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  html = await (await law.get(`/admin/casos/${id}`)).text();
+  assert.match(html, /Quitados por el cliente/);
+  assert.equal((await law.get(`/portal/archivos/${doc.id}`)).status, 200);
+
+  await law.post(`/admin/casos/${id}/documentos/${doc.id}/restaurar`);
+  assert.equal(get('SELECT removed_at FROM documents WHERE id = ?', doc.id).removed_at, null);
+  html = await (await c.get(caseUrl)).text();
+  assert.match(html, /equivocado\.pdf/);
+  assert.match(html, /Documento restaurado por la firma/);
+
+  // someone else's file or a receipt cannot be removed by the client
+  const other = browser();
+  await other.post('/empezar', intake('otro-quitar@test.local'));
+  await other.post(`${caseUrl}/documentos/${doc.id}/quitar`);
+  assert.equal(get('SELECT removed_at FROM documents WHERE id = ?', doc.id).removed_at, null);
+});

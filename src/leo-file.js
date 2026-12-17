@@ -227,7 +227,7 @@ function remind(c, f) {
 // may not be readable is kept, and the client is asked to check it.
 function checkUpload(c, file) {
   const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(file.path)).digest('hex');
-  const dup = require('./db').get('SELECT original_name, label FROM documents WHERE case_id = ? AND sha256 = ?', c.id, hash) || null;
+  const dup = require('./db').get('SELECT original_name, label FROM documents WHERE case_id = ? AND sha256 = ? AND removed_at IS NULL', c.id, hash) || null;
   const small = /^image\//.test(file.mimetype || '') && file.size < 25 * 1024;
   return { dup, small };
 }
@@ -267,7 +267,7 @@ const NUDGE = { quietDays: 3, everyDays: 4, max: 3 };
 function lastClientActivity(c) {
   const r = require('./db').get(`SELECT MAX(t) AS t FROM (
       SELECT m.created_at AS t FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? AND u.role <> 'admin'
-      UNION ALL SELECT d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND u.role <> 'admin'
+      UNION ALL SELECT d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND u.role <> 'admin' AND d.removed_at IS NULL
       UNION ALL SELECT created_at FROM case_facts WHERE case_id = ? AND substr(key, 1, 1) <> '_'
       UNION ALL SELECT ? )`, c.id, c.id, c.id, c.created_at);
   return r && r.t ? r.t : c.created_at;

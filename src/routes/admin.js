@@ -302,6 +302,18 @@ r.post('/casos/:id/documentos/:docId/retirar', anyCase, (req, res) => {
   res.redirect(back(req, '#documentos'));
 });
 
+// Bring back a file the client removed (portal.js, /quitar). The client sees it again and the history says so.
+r.post('/casos/:id/documentos/:docId/restaurar', anyCase, (req, res) => {
+  const d = (req.case.removedDocs || []).find((x) => x.id === Number(req.params.docId));
+  if (d) {
+    run('UPDATE documents SET removed_at = NULL WHERE id = ?', d.id);
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', req.case.id);
+    cases.addEvent(req.case.id, 'restored', { body: d.original_name });
+    res.flash('ok', 'Documento restaurado. El cliente vuelve a verlo en su caso.', 'Document restored. The client sees it in their case again.');
+  } else res.flash('error', 'Ese documento no se puede restaurar.', 'That document cannot be restored.');
+  res.redirect(back(req, '#documentos'));
+});
+
 r.post('/casos/:id/notas', anyCase, (req, res) => {
   run('UPDATE cases SET internal_notes = ? WHERE id = ?', String(req.body.notes || '').slice(0, 20000), req.case.id);
   res.flash('ok', 'Notas guardadas.', 'Notes saved.');

@@ -3773,6 +3773,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   const show = (n) => {
     label.textContent = n === '2' ? ldT('Letra normal', 'Normal text', 'Normale Schrift') : n === '1' ? ldT('Letra aún más grande', 'Even bigger text', 'Noch größere Schrift') : ldT('Letra más grande', 'Bigger text', 'Größere Schrift');
     btn.setAttribute('aria-pressed', n === '0' ? 'false' : 'true');
+    btn.setAttribute('aria-label', label.textContent); btn.dataset.tip = label.textContent;
   };
   btn.hidden = false;
   show(read());

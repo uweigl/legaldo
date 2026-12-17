@@ -77,16 +77,16 @@ function loadCases() {
   const rows = all(
     `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone,
             (SELECT ur.role FROM messages m JOIN users ur ON ur.id = m.author_id WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_role,
-            (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
+            (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.removed_at IS NULL AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
-              WHERE d.case_id = c.id AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
+              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
-              WHERE d.case_id = c.id AND ud.role <> 'admin' AND COALESCE(d.label, '') <> 'payment') AS last_client_doc,
+              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND COALESCE(d.label, '') <> 'payment') AS last_client_doc,
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
             (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
             (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
-              WHERE d.case_id = c.id AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
+              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
             MAX(COALESCE((SELECT MAX(m.created_at) FROM messages m JOIN users um ON um.id = m.author_id WHERE m.case_id = c.id AND um.role = 'admin'), ''),
                 COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared')), '')) AS last_firm_at
        FROM cases c JOIN users u ON u.id = c.user_id`

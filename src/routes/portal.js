@@ -229,12 +229,11 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
 });
 
 // The client takes back a file they uploaded by mistake (wrong photo, wrong paper). Payment receipts stay: they are part
-// of the payment check. The history keeps a line, so the lawyer knows the file is gone.
+// of the payment check. The file is hidden, not deleted: the history keeps a line and the lawyer can restore it.
 r.post('/casos/:id/documentos/:docId/quitar', ownCase, (req, res) => {
   const d = req.case.documents.find((x) => x.id === Number(req.params.docId));
   if (d && d.uploader_id === req.user.id && d.label !== 'payment' && !d.sign_requested && req.case.status !== 'closed') {
-    run('DELETE FROM documents WHERE id = ?', d.id);
-    require('fs').rm(require('path').join(require('../db').UPLOAD_DIR, require('path').basename(d.stored_name)), { force: true }, () => {});
+    run('UPDATE documents SET removed_at = ? WHERE id = ?', now(), d.id); // the file stays on the server: the lawyer can restore it
     cases.addEvent(req.case.id, 'client_removed', { body: d.original_name });
     run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
     res.flash('ok', 'Listo: quitamos ese archivo. Si se equivocó de documento, suba el correcto cuando quiera.', 'Done: that file is removed. If it was the wrong document, upload the right one whenever you like.', 'Erledigt: Die Datei ist entfernt. Wenn es das falsche Dokument war, laden Sie das richtige hoch, wann Sie möchten.');
@@ -342,7 +341,7 @@ r.get('/archivos/:id/constancia', (req, res) => {
 // Document download: the owning client or the lawyer only.
 r.get('/archivos/:id', (req, res) => {
   const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
-  if (!d || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
+  if (!d || (req.user.role !== 'admin' && (d.user_id !== req.user.id || d.removed_at))) return res.status(404).render('error', { title: '404', code: 404 });
   const file = path.join(UPLOAD_DIR, path.basename(d.stored_name));
   // ?ver=1 shows PDFs and photos inside our own pages. The type comes from our list, never from the upload,
   // and the response may run nothing and load nothing.

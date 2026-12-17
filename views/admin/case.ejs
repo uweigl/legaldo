@@ -207,6 +207,22 @@
           <% }) %>
         </ul>
         <% } %>
+        <% if (c.removedDocs && c.removedDocs.length) { %>
+        <details class="removed-docs">
+          <summary>🗑 <%= tr('Quitados por el cliente', 'Removed by the client') %> (<%= c.removedDocs.length %>)</summary>
+          <p class="hint"><%= tr('El cliente quitó estos archivos y ya no los ve. Siguen guardados: puede abrirlos o restaurarlos.', 'The client removed these files and no longer sees them. They are still stored: you can open or restore them.') %></p>
+          <ul class="file-list">
+          <% c.removedDocs.forEach((d) => { const [tag, kind] = fileIcon(d.original_name); %>
+            <li class="file">
+              <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
+              <span class="file-info"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
+                <small>🗑 <%= tr('Quitado el', 'Removed on') %> <%= fmtDateTime(d.removed_at) %></small></span>
+              <form method="post" action="<%= base %>/documentos/<%= d.id %>/restaurar" data-confirm="<%= tr('¿Restaurar «' + d.original_name + '»? El cliente lo volverá a ver en su caso.', 'Restore “' + d.original_name + '”? The client will see it in their case again.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Restaurar', 'Restore') %></button></form>
+            </li>
+          <% }) %>
+          </ul>
+        </details>
+        <% } %>
       </section>
     </div>
 
