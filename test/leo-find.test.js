@@ -38,5 +38,5 @@ test("leo's finder: the held-out benchmark does not slip", () => {
   let ok = 0;
   for (const g of gold) if ((g.lang === 'en' ? idxEn : idx).search(norm(g.q), 2).some((r) => g.ok.includes(r.id))) ok++;
   const share = ok / gold.length;
-  assert.ok(share >= 0.79, 'top-2 share ' + share.toFixed(3));
+  assert.ok(share >= 0.83, 'top-2 share ' + share.toFixed(3));
 });

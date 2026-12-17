@@ -38,6 +38,7 @@
     ['(sind|ist) (die )?(steuern|gebühren|staatlichen gebühren|abgaben)( schon)? (enthalten|inbegriffen|dabei|inklusive)', 'are taxes included'],
     ['staatliche (gebühren|kosten|abgaben)|gebühren (des|vom) staat|kosten (des|vom) staat', 'government fees'],
     ['(einem|einen|ein|der|dem|den) (fremden )?mann', 'a man'],
+    ['nach (\\d+|einem|einer|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|vielen|ein paar) (jahren|jahr|monaten|monat|wochen|woche|tagen|tag)', 'after $1 $2'],
     ['(auf|unter) (zihren|zihrem) namen', 'in her name'], ['(auf|unter) (meinen|meinem) namen', 'in my name'], ['(auf|unter) (seinen|seinem) namen', 'in his name'],
     ['(\\d+)[ -]?(jährige[nrsm]?|jahre alte[nrsm]?)', '$1 year old'],
     ['(im|beim|ins) (buró|kreditbüro) (stehe|stehen|steht|gelistet|eingetragen|gemeldet)|kreditauskunft|datacrédito|data ?crédito', 'listed in the credit bureau'],

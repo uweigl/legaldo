@@ -251,7 +251,8 @@
   var count = function (list) { var m = {}; list.forEach(function (t) { m[t] = (m[t] || 0) + 1; }); return m; };
 
   // Field weights and BM25 constants
-  var FIELDS = [['t', 3], ['p', 2], ['s', 1.2], ['w', 0.6]], K1 = 1.2, B = 0.6;
+  // Field weights: the everyday phrases (Spanish and English, config/service-phrases.json) weigh most, then the name
+  var FIELDS = [['t', 2], ['p', 3], ['s', 1.2], ['w', 0.3]], K1 = 1.2, B = 0.6;
 
   function build(items, phrases) {
     phrases = phrases || {};
