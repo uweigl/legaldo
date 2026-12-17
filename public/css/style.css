@@ -5535,3 +5535,13 @@ html.is-app .pd-appcard { display: none; }
 .pd .pd-todo .pd-quick-drop { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 0.7rem; margin-top: 0.5rem; }
 .pd .pd-todo .pd-quick-drop .drop-title { color: var(--ink); }
 .pd .pd-todo .pd-quick-drop .drop-sub, .pd .pd-todo .pd-quick-drop .drop-photo-tip { color: var(--muted); }
+/* Easy taps: contact links and Leo's talk button are full finger size (44px) */
+.ml-contact a, .lp-facts dd a, .lp-bcard a[href^="tel:"], .lp-bcard a[href^="mailto:"], .lp-bcard a[href^="https://wa.me/"] { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .leo-talk-btn { min-height: 40px; padding: 0.35rem 0.9rem; margin-top: 0.3rem; } }
+/* A case on a phone: the lawyer is one short line, so Leo's "Ahora, solo esto" card shows on the first screen */
+@media (max-width: 640px) {
+  .case-office .case-lw { padding: 0.5rem 0.8rem; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .case-office .case-lw .case-lw-t > span { display: none; }
+  .case-office .case-lw .case-lw-go { font-size: 0.85rem; }
+  .case-office .case-head, .case-office .head-row { margin-bottom: 0.5rem; }
+}

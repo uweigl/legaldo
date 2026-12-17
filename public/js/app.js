@@ -343,6 +343,18 @@ document.addEventListener('DOMContentLoaded', () => {
     cont.hidden = false;
   }
 
+  // A message sent from the previous page: keep its draft if it bounced, clear it once it arrived
+  try {
+    const sent = JSON.parse(sessionStorage.getItem('ld-draft-sent') || 'null');
+    if (sent && sent.k) {
+      sessionStorage.removeItem('ld-draft-sent');
+      const kept = store.get(sent.k);
+      if (document.querySelector('.err-page')) sessionStorage.setItem('ld-draft-bounced', sent.k);
+      else if (kept && kept.v === sent.v) store.del(sent.k); // only the text that was sent; a newer draft stays
+    }
+  } catch (x) {}
+  let bounced = null;
+  try { bounced = sessionStorage.getItem('ld-draft-bounced'); } catch (x) {}
   // A half-written case description survives a closed tab for a week, on this device only
   document.querySelectorAll('textarea[data-draft]').forEach((ta) => {
     const key = 'ld-draft-' + ta.dataset.draft, saved = store.get(key); let timer;
@@ -352,10 +364,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-small draft-clear'; b.textContent = ta.dataset.draftClear;
       b.addEventListener('click', () => { store.del(key); ta.value = ''; ta.dispatchEvent(new Event('input', { bubbles: true })); b.remove(); ta.focus(); });
       ta.after(b);
+      // Back from a message that bounced: open its tab and put the cursor in the box
+      if (bounced === key) {
+        try { sessionStorage.removeItem('ld-draft-bounced'); } catch (x) {}
+        const sec = ta.closest('section[id]');
+        const open = () => {
+          const tab = sec && document.querySelector('.case-jump a[href="#' + sec.id + '"]');
+          if (tab && !ta.getClientRects().length) tab.click();
+          ta.scrollIntoView({ block: 'center' }); ta.focus({ preventScroll: true });
+        };
+        if (document.readyState === 'complete') setTimeout(open, 50); else addEventListener('load', () => setTimeout(open, 50));
+      }
     }
     ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => (ta.value.trim() ? store.set(key, { v: ta.value, t: Date.now() }) : store.del(key)), 500); });
-    // A message draft is done once it is sent
-    if ('draftSent' in ta.dataset && ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); store.del(key); });
+    // A message draft is done once it has arrived: on submit it is only marked, and the next page clears it,
+    // unless that page is the "open too long" error, where the client goes back and finds the text again
+    if ('draftSent' in ta.dataset && ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); if (!ta.value.trim()) return; store.set(key, { v: ta.value, t: Date.now() }); try { sessionStorage.setItem('ld-draft-sent', JSON.stringify({ k: key, v: ta.value })); } catch (x) {} });
     // The draft is kept through sign-in or an error; it is cleared once the case exists (see below)
     if (ta.value.trim()) store.set(key, { v: ta.value, t: Date.now() });
     const lastSvc = store.get('ld-last-service'), radios = document.querySelectorAll('input[name="service"]');

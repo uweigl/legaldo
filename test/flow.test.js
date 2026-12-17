@@ -978,3 +978,20 @@ test('the dashboard shows the lawyer\'s latest message with a reply box, and the
   assert.equal(up.headers.get('location'), '/portal');
   assert.ok(get("SELECT 1 FROM documents WHERE case_id = ? AND original_name = 'cedula.pdf'", id));
 });
+
+test('a form sent from a page open too long offers the way back to that page, not to the form address', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('vieja@test.local'))).headers.get('location');
+  const res = await fetch(base + `${caseUrl}/mensajes`, {
+    method: 'POST', redirect: 'manual',
+    headers: { cookie: Object.entries(c.jar).map(([k, v]) => `${k}=${v}`).join('; '), 'accept-language': 'es', referer: base + caseUrl + '#mensajes', 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'body=hola&_csrf=caducado',
+  });
+  assert.equal(res.status, 403);
+  const html = await res.text();
+  assert.match(html, new RegExp(`href="${caseUrl}#mensajes">Volver a la página`));
+  assert.doesNotMatch(html, /href="[^"]*\/mensajes">Volver/);
+  // A referer from another site is ignored
+  const other = await fetch(base + `${caseUrl}/mensajes`, { method: 'POST', redirect: 'manual', headers: { cookie: Object.entries(c.jar).map(([k, v]) => `${k}=${v}`).join('; '), referer: 'https://example.com/x', 'content-type': 'application/x-www-form-urlencoded' }, body: 'body=hola&_csrf=caducado' });
+  assert.match(await other.text(), /href="\/portal">/);
+});

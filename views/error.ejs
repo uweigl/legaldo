@@ -7,13 +7,13 @@
     <p><%= tr('Puede que el enlace esté incompleto o que la página ya no exista. Nada de lo suyo se perdió.', 'The link may be incomplete or the page may no longer exist. Nothing of yours was lost.', 'Vielleicht ist der Link unvollständig oder die Seite existiert nicht mehr. Von Ihren Daten ist nichts verloren gegangen.') %></p>
   <% } else if (code === 403) { %>
     <h1><%= tr('La página estuvo abierta demasiado tiempo', 'The page was open for too long', 'Die Seite war zu lange geöffnet') %></h1>
-    <p><%= tr('Por seguridad no enviamos lo que escribió. Vuelva atrás, recargue la página e intente de nuevo.', 'For your security we did not send what you wrote. Go back, reload the page and try again.', 'Zu Ihrer Sicherheit haben wir Ihre Eingabe nicht gesendet. Gehen Sie zurück, laden Sie die Seite neu und versuchen Sie es noch einmal.') %></p>
+    <p><%= tr('Por seguridad no enviamos lo que escribió. Toque «Volver a la página» e intente de nuevo: si era un mensaje, lo que escribió le espera en la casilla.', 'For your security we did not send what you wrote. Tap “Back to the page” and try again: if it was a message, what you wrote is waiting in the box.', 'Zu Ihrer Sicherheit haben wir Ihre Eingabe nicht gesendet. Tippen Sie auf „Zurück zur Seite“ und versuchen Sie es noch einmal: War es eine Nachricht, wartet Ihr Text im Feld.') %></p>
   <% } else { %>
     <h1><%= tr('Algo falló de nuestro lado', 'Something went wrong on our side', 'Bei uns ist etwas schiefgelaufen') %></h1>
     <p><%= tr('No fue nada que usted hiciera. Intente de nuevo en unos minutos.', 'It was nothing you did. Please try again in a few minutes.', 'Das lag nicht an Ihnen. Bitte versuchen Sie es in ein paar Minuten noch einmal.') %> <%= has.phone ? tr('Si continúa, escríbanos por WhatsApp.', 'If it continues, message us on WhatsApp.', 'Wenn es weiter auftritt, schreiben Sie uns per WhatsApp.') : tr('Si continúa, avísenos desde la página de contacto.', 'If it continues, tell us from the contact page.', 'Wenn es weiter auftritt, melden Sie es uns über die Kontaktseite.') %></p>
   <% } %>
   <p class="actions center">
-    <% if (code === 403) { %><a class="btn" href="<%= url %>"><%= tr('Recargar esta página', 'Reload this page', 'Diese Seite neu laden') %></a><% } %>
+    <% if (code === 403) { %><a class="btn" href="<%= locals.back || (user ? (user.role === 'admin' ? '/admin' : '/portal') : '/') %>"><%= tr('Volver a la página', 'Back to the page', 'Zurück zur Seite') %></a><% } %>
     <a class="btn<%= code === 403 ? ' btn-ghost' : '' %>" href="<%= home %>"><%= user ? (user.role === 'admin' ? tr('Ir al Despacho', 'Go to the firm office', 'Zur Kanzlei') : tr('Ir a mi Oficina Digital', 'Go to my Digital Office', 'Zu meinem Digitalen Büro')) : tr('Ir al inicio', 'Go to the home page', 'Zur Startseite') %></a>
     <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost" href="/servicios"<% if (code === 404) { %> data-open-find<% } %>><%= code === 404 ? tr('Buscar en el sitio', 'Search the site', 'Auf der Website suchen') : tr('Ver servicios', 'See services', 'Leistungen ansehen') %></a>
 <% } %>
