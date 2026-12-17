@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.flash-toast').forEach((t) => {
     const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', ldT('Cerrar', 'Close', 'Schließen'));
     x.addEventListener('click', () => t.remove()); t.appendChild(x);
-    if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 6000);
+    if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), t.querySelector('.flash-now') ? 11000 : 6000);
     t.addEventListener('animationend', (e) => { if (e.animationName === 'toast-out' && t.classList.contains('is-leaving')) t.remove(); });
   });
   // A call by WhatsApp or phone asks for the number; a video call does not
@@ -607,6 +607,8 @@ document.addEventListener('DOMContentLoaded', () => {
         try { to = JSON.parse(x.responseText).to; } catch { /* not our answer */ }
         if (x.status >= 200 && x.status < 300 && to) {
           const u = new URL(to, location.href);
+          // Uploaded from the documents list: come back to it, at the next missing document
+          if (form.closest('#documentos') && u.pathname === location.pathname && u.hash === '#expediente') u.hash = '#doc-next';
           if (u.pathname + u.search === location.pathname + location.search) { history.scrollRestoration = 'manual'; history.replaceState(null, '', u.href); location.reload(); }
           else location.assign(u.href);
           return;
@@ -2445,7 +2447,7 @@ try {
   document.querySelectorAll('#vista-previa').forEach(function (n) { if (n.scrollHeight > n.clientHeight + 4 && !n.hasAttribute('tabindex')) { n.tabIndex = 0; n.setAttribute('role', 'region'); n.setAttribute('aria-label', ldT('Vista previa del documento', 'Document preview', 'Dokumentvorschau')); } });
 
   // Result message present at page load is not read by screen readers: repeat it (source: top.ejs flash)
-  var flash = document.querySelector('.flash-toast p');
+  var flash = document.querySelector('.flash-toast .flash-text') || document.querySelector('.flash-toast p');
   if (flash) setTimeout(function () { say(flash.textContent.trim()); }, 600);
 
   // Quick search: the header control behaves as a button and results are announced (source: top.ejs, app.js)

@@ -137,7 +137,7 @@
   <% if (!myCases.length) { %>
     <section class="panel pd-first" aria-labelledby="pd-first-h">
       <h2 id="pd-first-h"><%= tr('Empiece su primer caso', 'Start your first case', 'Beginnen Sie Ihren ersten Fall') %></h2>
-      <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y su abogado le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and your lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von LeoDO antwortet Ihnen hier.') %></p>
+      <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y un abogado de LeoDO le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and a LeoDO lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von LeoDO antwortet Ihnen hier.') %></p>
       <ol class="pd-how">
         <li><strong><%= tr('Usted nos cuenta', 'You tell us', 'Sie erzählen es uns') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras. Enviarlo es gratis.', 'Choose the service and describe your situation in your own words. Sending it is free.', 'Wählen Sie die Leistung und beschreiben Sie Ihre Lage in eigenen Worten. Das Senden ist kostenlos.') %></span></li>
         <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring', 'Sie sehen den Preis vor der Beauftragung') %></strong> <span><%= tr('Cada servicio tiene su precio publicado: un monto fijo o un porcentaje.', 'Every service has its price published: a fixed amount or a percentage.', 'Jede Leistung hat einen veröffentlichten Preis: einen festen Betrag oder einen Prozentsatz.') %></span></li>
@@ -159,6 +159,8 @@
               <span class="todo-t">
                 <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></strong>
                 <small><span class="pd-task"><%= L(nx.title) %></span> · <span class="pd-ref"><%= c.ref %></span></small>
+                <%# Where the case stands, in words: step of the four, and documents delivered %>
+                <% { const si = stepIndex(c.status), dc = docsOf[c.id]; %><span class="pd-prog"><span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, k) => { %><i class="<%= k <= si ? 'on' : '' %>"></i><% }) %></span> <%= tr('Paso', 'Step', 'Schritt') %> <%= si + 1 %> <%= tr('de', 'of', 'von') %> <%= STEPS.length %><% if (dc) { %> <span class="pd-prog-docs">· 📄 <%= tr('Documentos', 'Documents', 'Dokumente') %> <%= dc[0] %>/<%= dc[1] %></span><% } %></span><% } %>
                 <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
                 <% if (i === 0 && nx.text) { %><span class="pd-why"><%= L(nx.text) %></span><% } %>
               </span>
@@ -172,6 +174,7 @@
                 <strong class="drop-title"><%= tr('Subir aquí', 'Upload here', 'Hier hochladen') %>: <%= L(qd.label) %></strong>
                 <span class="drop-sub"><%= tr('Toque para tomar una foto o elegir el archivo', 'Tap to take a photo or choose the file', 'Tippen, um ein Foto aufzunehmen oder die Datei zu wählen') %></span>
                 <input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx"></label>
+              <p class="drop-photo-tip"><span aria-hidden="true">📸</span> <%= tr('Para una foto que se lea bien: póngalo sobre una mesa, con buena luz, y que se vean las 4 esquinas.', 'For a photo that reads well: lay it on a table, in good light, with all 4 corners showing.', 'Für ein gut lesbares Foto: Legen Sie es auf einen Tisch, bei gutem Licht, mit allen 4 Ecken im Bild.') %></p>
               <p class="drop-error" role="alert" hidden></p>
               <button class="btn" type="submit"><%= tr('Subir archivo', 'Upload file', 'Datei hochladen') %></button>
             </form>
@@ -217,7 +220,8 @@
             <span class="pd-row-t">
               <strong><%= svcName(c) %></strong>
               <span class="pd-doing" tabindex="0" data-tip="<%= tr('Lo que está pasando ahora en este caso. Abra el caso para ver todos los pasos.', 'What is happening now in this case. Open the case to see every step.', 'Was gerade in diesem Fall passiert. Öffnen Sie den Fall, um alle Schritte zu sehen.') %>"><%= nx && nx.icon ? nx.icon : '⏳' %> <%= nx ? L(nx.title) : caseLabel(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></span>
-              <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= stepIndex(c.status) ? 'on' : '' %>"></i><% }) %></span>
+              <%# Where the case stands, in words: step of the four, and documents delivered %>
+                <% { const si = stepIndex(c.status), dc = docsOf[c.id]; %><span class="pd-prog"><span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, k) => { %><i class="<%= k <= si ? 'on' : '' %>"></i><% }) %></span> <%= tr('Paso', 'Step', 'Schritt') %> <%= si + 1 %> <%= tr('de', 'of', 'von') %> <%= STEPS.length %><% if (dc) { %> <span class="pd-prog-docs">· 📄 <%= tr('Documentos', 'Documents', 'Dokumente') %> <%= dc[0] %>/<%= dc[1] %></span><% } %></span><% } %>
               <small><span class="pd-ref"><%= c.ref %></span> · <%= stepText(c) %><% if (s && s.time && ['in_progress'].includes(c.status)) { %> · <%= tr('suele tomar', 'usually takes', 'dauert meist') %> <%= L(s.time).toLowerCase() %><% } %> · <%= tr('actualizado', 'updated', 'aktualisiert') %> <%= dayWord(c.updated_at) %></small>
               <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
             </span>

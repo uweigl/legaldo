@@ -963,11 +963,17 @@ test('the dashboard shows the lawyer\'s latest message with a reply box, and the
 
   // Hired and paid: a document is next, and its upload box sits under the first task
   await c.post(`${caseUrl}/aceptar`);
-  await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
+  const paid = await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
+  assert.equal(paid.status, 302);
+  assert.match(await (await c.get(caseUrl)).text(), /class="flash-now"[^<]*<span[^>]*>➡️<\/span> Lo siguiente: Mientras verificamos su pago, suba sus documentos\./); // what happens now, under the message
   await law.post(`/admin/casos/${id}/pago`);
   html = await (await c.get('/portal')).text();
   const m = html.match(/class="drop pd-quick-drop"[\s\S]*?name="slot" value="(\d+)"/);
   assert.ok(m, 'quick upload box on the dashboard');
+  assert.match(html, /class="pd-prog"[\s\S]*?Paso 3 de 4/); // where the case stands, in words
+  assert.match(html, /drop-photo-tip/);
+  // The documents list always offers the next missing document (the upload comes back to it)
+  assert.match(await (await c.get(caseUrl)).text(), /id="doc-next"[\s\S]*?\/documentos"/);
   const up = await c.upload(`${caseUrl}/documentos`, 'cedula.pdf', '%PDF-1.4 cedula-escritorio', { fields: { slot: m[1], back: 'portal' } });
   assert.equal(up.headers.get('location'), '/portal');
   assert.ok(get("SELECT 1 FROM documents WHERE case_id = ? AND original_name = 'cedula.pdf'", id));

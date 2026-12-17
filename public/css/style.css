@@ -5528,3 +5528,10 @@ html.is-app .pd-appcard { display: none; }
 @media (max-width: 640px) { .ld-tour { bottom: calc(4.9rem + env(safe-area-inset-bottom)); } .ld-tour-leo { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: no-preference) { .ld-tour:not([hidden]) { animation: ld-tour-in 0.25s ease-out; } }
 @keyframes ld-tour-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.pd .pd-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; font-size: 0.88rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; }
+.pd .pd-prog .mini-bar { margin: 0; flex: 0 0 4.5rem; }
+.drop-photo-tip { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.pd .pd-prog-docs { white-space: nowrap; }
+.pd .pd-todo .pd-quick-drop { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 0.7rem; margin-top: 0.5rem; }
+.pd .pd-todo .pd-quick-drop .drop-title { color: var(--ink); }
+.pd .pd-todo .pd-quick-drop .drop-sub, .pd .pd-todo .pd-quick-drop .drop-photo-tip { color: var(--muted); }

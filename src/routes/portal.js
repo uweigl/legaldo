@@ -36,12 +36,13 @@ r.get('/', (req, res) => {
     new Date(Date.now() - 3600e3).toISOString()
   );
   const myDocs = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
-  const nexts = {}, quickDoc = {};
+  const nexts = {}, quickDoc = {}, docsOf = {};
   for (const row of myCases.slice(0, 20)) {
     const c = cases.loadCase(row.id);
     const cl = c && checklistFor(c);
     const n = c && nextStep(c, cl);
     if (n) nexts[row.id] = n;
+    if (cl && cl.length) docsOf[row.id] = [cl.filter((d) => d.files.length).length, cl.length];
     // A document is the next step: the dashboard offers its upload box for the first missing one.
     if (n && n.icon === '📤') { const x = cl.find((d) => !d.files.length); if (x) quickDoc[row.id] = x; }
   }
@@ -71,7 +72,7 @@ r.get('/', (req, res) => {
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
-  res.render('portal/dashboard', { myLawyer, news, quickDoc, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { myLawyer, news, quickDoc, docsOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
@@ -139,7 +140,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     }
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
-  if (req.body.back === 'portal') { if (id) res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); return res.redirect('/portal'); }
+  if (req.body.back === 'portal') { if (id) { res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); res.flashNow(nowLine(req.case.id)); } return res.redirect('/portal'); }
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 
@@ -150,6 +151,18 @@ function checklistFor(c) {
 }
 
 // The one thing the client should do now (or a reassurance that nothing is needed).
+// "What happens now" under a success message: the case's next step after the client's action, in one calm line.
+// Only the step's title: no amounts, no times.
+function nowLine(caseId, unless) {
+  const c = cases.loadCase(caseId);
+  const n = c && nextStep(c, checklistFor(c));
+  if (!n || !n.title || n.icon === unless) return null;
+  const t = (l) => { const s = String(n.title[l] || n.title.en).trim(); return /[.!?…]$/.test(s) ? s : s + '.'; };
+  return n.wait
+    ? { es: `Qué pasa ahora: ${t('es')} Usted no tiene que hacer nada; lo verá aquí.`, en: `What happens now: ${t('en')} There is nothing for you to do; you will see it here.`, de: `Wie es weitergeht: ${t('de')} Sie müssen nichts tun; Sie sehen es hier.` }
+    : { es: `Lo siguiente: ${t('es')}`, en: `Next: ${t('en')}`, de: `Als Nächstes: ${t('de')}` };
+}
+
 function nextStep(c, checklist) {
   const b = (es, en, de) => (de ? { es, en, de } : { es, en });
   const has = require('../ready')();
@@ -238,6 +251,7 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
   if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.', 'Erhalten! Das Foto wirkt sehr klein und ist vielleicht nicht lesbar. Wenn Sie den Text beim Öffnen nicht erkennen, fotografieren Sie näher und laden Sie es erneut hoch.');
+  res.flashNow(nowLine(req.case.id, '📤')); // more documents: the message above already counts them
   if (req.body && req.body.back === 'portal') return res.redirect('/portal');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
@@ -265,6 +279,7 @@ r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
   else if (out.short) res.flash('error', `Anotado: ${fmt(out.n, out.cur)}. Lo que corresponde ahora es ${fmt(out.due, c.quote_currency)}: faltarían ${fmt(out.short, c.quote_currency)}. Puede transferir la diferencia y subir ese comprobante también. Su abogado lo verá.`, `Noted: ${fmt(out.n, out.cur)}. What is due now is ${fmt(out.due, c.quote_currency)}: ${fmt(out.short, c.quote_currency)} would be missing. You can transfer the difference and upload that receipt too. Your lawyer will see it.`);
   else if (out.other) res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Como pagó en otra moneda, su abogado confirma la equivalencia al verificar.`, `Noted: ${fmt(out.n, out.cur)}. As you paid in another currency, your lawyer confirms the equivalent when verifying.`);
   else res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Coincide con lo que corresponde. Su abogado lo verifica y le confirmo aquí.`, `Noted: ${fmt(out.n, out.cur)}. It matches what is due. Your lawyer verifies it and I confirm here.`);
+  res.flashNow(nowLine(c.id));
   res.redirect(back);
 });
 
@@ -281,6 +296,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
+    res.flashNow(nowLine(c.id));
   }
   res.redirect(`/portal/casos/${c.id}#expediente`);
 });
@@ -297,6 +313,7 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
   notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
   res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.', 'Wir haben Ihren Beleg erhalten. Wir prüfen ihn und bestätigen die Zahlung hier in Ihrem Digitalen Büro.');
+  res.flashNow(nowLine(c.id));
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 
@@ -337,6 +354,7 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   cases.addEvent(req.case.id, 'signed', { body: d.original_name });
   notify(cases.adminEmail(), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
   res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.', 'Dokument unterschrieben. Das ist Ihr Nachweis.');
+  res.flashNow(nowLine(req.case.id));
   res.redirect(`/portal/archivos/${d.id}/constancia`);
 });
 

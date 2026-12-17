@@ -93,5 +93,5 @@
 <% } %>
 <main id="contenido">
 <% if (flash) { %>
-  <div class="wrap"><div class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast flash-lia" role="status"><img src="/img/mascota-<%= flash.type === 'error' ? 'ups' : 'ok' %>.svg" alt="" width="72" height="72"><p><%= tr(flash.es, flash.en, flash.de) %></p></div></div>
+  <div class="wrap"><div class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast flash-lia" role="status"><img src="/img/mascota-<%= flash.type === 'error' ? 'ups' : 'ok' %>.svg" alt="" width="72" height="72"><% if (flash.now) { %><div class="flash-text"><p><%= tr(flash.es, flash.en, flash.de) %></p><p class="flash-now"><span aria-hidden="true">➡️</span> <%= tr(flash.now.es, flash.now.en, flash.now.de) %></p></div><% } else { %><p><%= tr(flash.es, flash.en, flash.de) %></p><% } %></div></div>
 <% } %>
