@@ -1,50 +1,50 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
-  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Tools') %></a></p>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool', 'Kostenloses Tool') %></p>
   <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
-  <p class="lead"><%= tr('Sepa antes de firmar cuánto pagará de impuesto de transferencia y qué otros gastos tendrá al comprar en la República Dominicana.', 'Know before you sign how much transfer tax you will pay and what other costs come with buying in the Dominican Republic.') %></p>
+  <p class="lead"><%= tr('Sepa antes de firmar cuánto pagará de impuesto de transferencia y qué otros gastos tendrá al comprar en la República Dominicana.', 'Know before you sign how much transfer tax you will pay and what other costs come with buying in the Dominican Republic.', 'Wissen Sie vor der Unterschrift, wie viel Grunderwerbsteuer Sie zahlen und welche weiteren Kosten beim Kauf in der Dominikanischen Republik anfallen.') %></p>
   <% const bad = (f) => errors.some((e) => e.field === f); const fee = services.byId['compraventa']; const pct = Math.round(rate * 100);
      const feeDop = !result ? 0 : fee.pct ? Math.max(fee.pct.min || 0, Math.round(result.price * fee.pct.n / 100)) : fee.price.dop; %>
 
   <% if (result) { %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
-    <p class="eyebrow"><%= tr('Impuesto de transferencia', 'Transfer tax') %></p>
+    <p class="eyebrow"><%= tr('Impuesto de transferencia', 'Transfer tax', 'Grunderwerbsteuer') %></p>
     <h2 class="t8-total"><%= money(result.tax, 'DOP') %></h2>
-    <p class="t8-sub"><%= pct %>% <%= tr('de', 'of') %> <%= money(result.base, 'DOP') %><%= result.baseIsAppraisal ? ' · ' + tr('la tasación de la DGII, porque es mayor que el precio', 'the DGII appraisal, because it is higher than the price') : '' %></p>
-    <h3 class="t8-h"><%= tr('Lo que pagará en total, por partes', 'What you will pay in total, item by item') %></h3>
+    <p class="t8-sub"><%= pct %>% <%= tr('de', 'of', 'von') %> <%= money(result.base, 'DOP') %><%= result.baseIsAppraisal ? ' · ' + tr('la tasación de la DGII, porque es mayor que el precio', 'the DGII appraisal, because it is higher than the price', 'der Schätzung der DGII, weil sie höher ist als der Preis') : '' %></p>
+    <h3 class="t8-h"><%= tr('Lo que pagará en total, por partes', 'What you will pay in total, item by item', 'Was Sie insgesamt zahlen, Posten für Posten') %></h3>
     <ul class="t8-lines">
-      <li><span class="t8-line-name"><strong><%= tr('Precio de compra', 'Purchase price') %></strong><small><%= tr('Al vendedor.', 'To the seller.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price, 'DOP') %></span></li>
-      <li><span class="t8-line-name"><strong><%= tr('Impuesto de transferencia', 'Transfer tax') %> (<%= pct %>%)</strong><small><%= tr('A la DGII. Lo paga el comprador.', 'To the DGII. Paid by the buyer.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.tax, 'DOP') %></span></li>
-      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LeoDO', 'LeoDO fee') %></strong><small><%= fee.pct ? price(fee.pct) + '. ' : '' %><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(feeDop, 'DOP') %></span></li>
-      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total sin las tasas de registro', 'Total before registration fees') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price + result.tax + feeDop, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Precio de compra', 'Purchase price', 'Kaufpreis') %></strong><small><%= tr('Al vendedor.', 'To the seller.', 'An den Verkäufer.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Impuesto de transferencia', 'Transfer tax', 'Grunderwerbsteuer') %> (<%= pct %>%)</strong><small><%= tr('A la DGII. Lo paga el comprador.', 'To the DGII. Paid by the buyer.', 'An die DGII. Zahlt der Käufer.') %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.tax, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Honorarios de LeoDO', 'LeoDO fee', 'Honorar von LeoDO') %></strong><small><%= fee.pct ? price(fee.pct) + '. ' : '' %><%= L(fee.summary) %></small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(feeDop, 'DOP') %></span></li>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Total sin las tasas de registro', 'Total before registration fees', 'Summe vor Eintragungsgebühren') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.price + result.tax + feeDop, 'DOP') %></span></li>
     </ul>
     <ul class="t8-facts-list">
-      <li>🏛️ <%= tr('Además hay tasas del Registro de Títulos y gastos de notario. Se los detallamos por escrito antes de pagar.', 'There are also Title Registry fees and notary costs. We itemize them in writing before you pay.') %></li>
-      <li>🏠 <%= tr('Algunas viviendas de bajo costo y compras con préstamo hipotecario tienen exenciones que la DGII fija cada año.', 'Some low-cost homes and mortgage-financed purchases have exemptions the DGII sets each year.') %> <a href="/servicios/vivienda-bajo-costo"><%= tr('Ver si aplica', 'See if it applies') %></a></li>
-      <li>📝 <%= tr('El impuesto se calcula sobre el valor mayor entre el precio del contrato y la tasación de la DGII. Escribir un precio menor en el contrato no lo reduce.', 'The tax is worked out on the higher of the contract price and the DGII appraisal. Writing a lower price in the contract does not reduce it.') %></li>
+      <li>🏛️ <%= tr('Además hay tasas del Registro de Títulos y gastos de notario. Se los detallamos por escrito antes de pagar.', 'There are also Title Registry fees and notary costs. We itemize them in writing before you pay.', 'Dazu kommen Gebühren des Registro de Títulos (Grundbuchamt) und Notarkosten. Wir schlüsseln sie schriftlich auf, bevor Sie zahlen.') %></li>
+      <li>🏠 <%= tr('Algunas viviendas de bajo costo y compras con préstamo hipotecario tienen exenciones que la DGII fija cada año.', 'Some low-cost homes and mortgage-financed purchases have exemptions the DGII sets each year.', 'Für manche günstige Wohnungen und hypothekenfinanzierte Käufe gibt es Befreiungen, die die DGII jedes Jahr festlegt.') %> <a href="/servicios/vivienda-bajo-costo"><%= tr('Ver si aplica', 'See if it applies', 'Prüfen, ob es zutrifft') %></a></li>
+      <li>📝 <%= tr('El impuesto se calcula sobre el valor mayor entre el precio del contrato y la tasación de la DGII. Escribir un precio menor en el contrato no lo reduce.', 'The tax is worked out on the higher of the contract price and the DGII appraisal. Writing a lower price in the contract does not reduce it.', 'Die Steuer wird auf den höheren Wert aus Vertragspreis und Schätzung der DGII berechnet. Ein niedrigerer Preis im Vertrag senkt sie nicht.') %></li>
     </ul>
-    <p class="actions no-print"><a class="btn" href="/empezar?servicio=compraventa"><%= tr('Que un abogado lleve mi compra', 'Have a lawyer handle my purchase') %></a>
-      <a class="btn btn-ghost" href="/empezar?servicio=due-diligence-terreno"><%= tr('Revisar el inmueble antes de comprar', 'Check the property before buying') %></a></p>
-    <%- include('_share', { shareNote: tr('El enlace incluye los montos que escribió. Nosotros no los guardamos.', 'The link includes the amounts you entered. We do not store them.') }) %>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=compraventa"><%= tr('Que un abogado lleve mi compra', 'Have a lawyer handle my purchase', 'Meinen Kauf von einem Anwalt oder einer Anwältin abwickeln lassen') %></a>
+      <a class="btn btn-ghost" href="/empezar?servicio=due-diligence-terreno"><%= tr('Revisar el inmueble antes de comprar', 'Check the property before buying', 'Die Immobilie vor dem Kauf prüfen') %></a></p>
+    <%- include('_share', { shareNote: tr('El enlace incluye los montos que escribió. Nosotros no los guardamos.', 'The link includes the amounts you entered. We do not store them.', 'Der Link enthält die Beträge, die Sie eingegeben haben. Wir speichern sie nicht.') }) %>
   </div>
   <% } %>
 
-  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
+  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:', 'Bitte prüfen Sie Folgendes:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= L(e) %></a></li><% }) %></ul></div><% } %>
 
-  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los montos', 'Change the amounts') %></summary><% } %>
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los montos', 'Change the amounts', 'Beträge ändern') %></summary><% } %>
   <form method="get" action="/herramientas/costos-compra-inmueble#resultado" class="form no-print">
-    <div class="field"><label for="precio"><%= tr('Precio de compra (RD$)', 'Purchase price (RD$)') %></label>
-      <input id="precio" name="precio" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.precio || '' %>" placeholder="<%= tr('Ej.: 6,500,000', 'E.g.: 6,500,000') %>" aria-describedby="precio-ayuda" <%- bad('precio') ? 'aria-invalid="true"' : '' %>>
-      <p class="hint" id="precio-ayuda"><%= tr('Si el precio está en dólares, conviértalo a pesos a la tasa del día.', 'If the price is in dollars, convert it to pesos at the day’s rate.') %></p></div>
-    <details class="fold" <%= q.tasacion ? 'open' : '' %>><summary><%= tr('¿Conoce la tasación de la DGII?', 'Do you know the DGII appraisal?') %></summary>
-      <div class="field"><label for="tasacion"><%= tr('Tasación de la DGII (RD$)', 'DGII appraisal (RD$)') %> <span class="hint">(<%= tr('opcional', 'optional') %>)</span></label>
+    <div class="field"><label for="precio"><%= tr('Precio de compra (RD$)', 'Purchase price (RD$)', 'Kaufpreis (RD$)') %></label>
+      <input id="precio" name="precio" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.precio || '' %>" placeholder="<%= tr('Ej.: 6,500,000', 'E.g.: 6,500,000', 'Z. B.: 6,500,000') %>" aria-describedby="precio-ayuda" <%- bad('precio') ? 'aria-invalid="true"' : '' %>>
+      <p class="hint" id="precio-ayuda"><%= tr('Si el precio está en dólares, conviértalo a pesos a la tasa del día.', 'If the price is in dollars, convert it to pesos at the day’s rate.', 'Ist der Preis in Dollar, rechnen Sie ihn zum Tageskurs in Pesos um.') %></p></div>
+    <details class="fold" <%= q.tasacion ? 'open' : '' %>><summary><%= tr('¿Conoce la tasación de la DGII?', 'Do you know the DGII appraisal?', 'Kennen Sie die Schätzung der DGII?') %></summary>
+      <div class="field"><label for="tasacion"><%= tr('Tasación de la DGII (RD$)', 'DGII appraisal (RD$)', 'Schätzung der DGII (RD$)') %> <span class="hint">(<%= tr('opcional', 'optional', 'optional') %>)</span></label>
         <input id="tasacion" name="tasacion" inputmode="decimal" autocomplete="off" maxlength="24" value="<%= q.tasacion || '' %>" <%- bad('tasacion') ? 'aria-invalid="true"' : '' %>></div></details>
-    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate', 'Berechnen') %></button></div>
   </form>
   <% if (result) { %></details><% } %>
-  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
-  <p class="hint"><%= tr('Fuentes: Ley 173-07, artículo 7 (modifica el artículo 20 de la Ley 288-04); DGII, Normas Generales 08-14 y 03-24.', 'Sources: Law 173-07, article 7 (amending article 20 of Law 288-04); DGII General Rules 08-14 and 03-24.') %></p>
+  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.', 'Wir speichern Ihre Eingaben nicht. Dies ist eine allgemeine Orientierung, keine Rechtsberatung.') %></p>
+  <p class="hint"><%= tr('Fuentes: Ley 173-07, artículo 7 (modifica el artículo 20 de la Ley 288-04); DGII, Normas Generales 08-14 y 03-24.', 'Sources: Law 173-07, article 7 (amending article 20 of Law 288-04); DGII General Rules 08-14 and 03-24.', 'Quellen: Gesetz 173-07, Artikel 7 (ändert Artikel 20 des Gesetzes 288-04); DGII, Normas Generales 08-14 und 03-24.') %></p>
   <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

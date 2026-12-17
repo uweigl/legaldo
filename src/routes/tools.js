@@ -25,13 +25,13 @@ r.get('/buscar.json', (req, res) => {
   const L = res.locals.L, t = tr(res), kw = require('../personal').keywords;
   const items = [];
   // p: how clients describe the situation (config/service-phrases.json), which the quick search and Leo's finder weigh apart
-  services.list.forEach((s) => items.push({ k: t('Servicio', 'Service'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, w: require('../personal').baseKeywords(s), p: require('../personal').phrases(s), h: require('../personal').INTENTS[s.id] }));
-  T.catalog.forEach((x) => items.push({ k: t('Herramienta gratuita', 'Free tool'), i: '🧮', t: L(x.name), s: L(x.text), u: `/herramientas/${x.id}` }));
-  guides.forEach((g) => items.push({ k: t('Guía', 'Guide'), i: '📖', t: L(g.title), s: L(g.summary), u: `/guias/${g.id}` }));
-  if (res.locals.hasTemplates) require('../templates').listTemplates({ publishedOnly: true }).forEach((x) => items.push({ k: t('Plantilla', 'Template'), i: '📄', t: L(x.title), s: L(x.summary), u: `/plantillas/${x.id}` }));
-  glossary.forEach((g) => items.push({ k: t('Glosario', 'Glossary'), i: '🔤', t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), w: g.en }));
-  [['/empezar', t('Empezar mi caso', 'Start my case'), t('Cuéntenos su situación y reciba el precio.', 'Tell us your situation and get the price.')], ['/portal/consulta', t('Agendar una consulta', 'Book a consultation'), t('Hable con un abogado por video, teléfono o WhatsApp.', 'Talk to a lawyer by video, phone or WhatsApp.')], ['/verificar', t('Verificar un documento firmado', 'Verify a signed document'), t('Compruebe que un archivo es el que se firmó.', 'Check that a file is the one that was signed.')], ['/seguridad', t('Seguridad', 'Security'), t('Cómo protegemos su información.', 'How we protect your information.')], ['/nosotros', t('Sobre la firma', 'About the firm'), t('Quién responde por su caso.', 'Who is responsible for your case.')], ['/contacto', t('Contacto', 'Contact'), t('Cómo escribirnos.', 'How to reach us.')]]
-    .forEach(([u, title, s]) => items.push({ k: t('Página', 'Page'), i: '➡️', t: title, s, u }));
+  services.list.forEach((s) => items.push({ k: t('Servicio', 'Service', 'Leistung'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, w: require('../personal').baseKeywords(s), p: require('../personal').phrases(s), h: require('../personal').INTENTS[s.id] }));
+  T.catalog.forEach((x) => items.push({ k: t('Herramienta gratuita', 'Free tool', 'Kostenloses Tool'), i: '🧮', t: L(x.name), s: L(x.text), u: `/herramientas/${x.id}` }));
+  guides.forEach((g) => items.push({ k: t('Guía', 'Guide', 'Ratgeber'), i: '📖', t: L(g.title), s: L(g.summary), u: `/guias/${g.id}` }));
+  if (res.locals.hasTemplates) require('../templates').listTemplates({ publishedOnly: true }).forEach((x) => items.push({ k: t('Plantilla', 'Template', 'Vorlage'), i: '📄', t: L(x.title), s: L(x.summary), u: `/plantillas/${x.id}` }));
+  glossary.forEach((g) => items.push({ k: t('Glosario', 'Glossary', 'Glossar'), i: '🔤', t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), w: g.en }));
+  [['/empezar', t('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen'), t('Cuéntenos su situación y reciba el precio.', 'Tell us your situation and get the price.', 'Schildern Sie uns Ihre Situation und erhalten Sie den Preis.')], ['/portal/consulta', t('Agendar una consulta', 'Book a consultation', 'Beratung buchen'), t('Hable con un abogado por video, teléfono o WhatsApp.', 'Talk to a lawyer by video, phone or WhatsApp.', 'Sprechen Sie per Video, Telefon oder WhatsApp mit einem Anwalt oder einer Anwältin von LeoDO.')], ['/verificar', t('Verificar un documento firmado', 'Verify a signed document', 'Ein unterschriebenes Dokument prüfen'), t('Compruebe que un archivo es el que se firmó.', 'Check that a file is the one that was signed.', 'Prüfen Sie, ob eine Datei die unterschriebene ist.')], ['/seguridad', t('Seguridad', 'Security', 'Sicherheit'), t('Cómo protegemos su información.', 'How we protect your information.', 'Wie wir Ihre Daten schützen.')], ['/nosotros', t('Sobre la firma', 'About the firm', 'Über die Kanzlei'), t('Quién responde por su caso.', 'Who is responsible for your case.', 'Wer für Ihren Fall verantwortlich ist.')], ['/contacto', t('Contacto', 'Contact', 'Kontakt'), t('Cómo escribirnos.', 'How to reach us.', 'So erreichen Sie uns.')]]
+    .forEach(([u, title, s]) => items.push({ k: t('Página', 'Page', 'Seite'), i: '➡️', t: title, s, u }));
   res.set('Cache-Control', 'private, max-age=300').json(items);
 });
 
@@ -82,13 +82,13 @@ r.get('/herramientas/clase-marca', (req, res) =>
   render(res, 'clase-marca', 'tools/class', { q: String(req.query.q || '').slice(0, 120), results: req.query.q ? T.findClasses(req.query.q) : null, all: T.NICE }));
 
 const check = (id, questions, intro) => (req, res) => render(res, id, 'tools/check', { questions, intro, q: req.query, result: T.runCheck(questions, req.query) });
-r.get('/herramientas/salud-empresa', check('salud-empresa', T.businessCheck, { es: 'Responda con sinceridad; no guardamos sus respuestas.', en: 'Answer honestly; we do not store your answers.' }));
-r.get('/herramientas/plan-patrimonial', check('plan-patrimonial', T.estateCheck, { es: 'Siete preguntas sobre lo esencial para proteger a su familia.', en: 'Seven questions on the essentials to protect your family.' }));
+r.get('/herramientas/salud-empresa', check('salud-empresa', T.businessCheck, { es: 'Responda con sinceridad; no guardamos sus respuestas.', en: 'Answer honestly; we do not store your answers.', de: 'Antworten Sie ehrlich; wir speichern Ihre Antworten nicht.' }));
+r.get('/herramientas/plan-patrimonial', check('plan-patrimonial', T.estateCheck, { es: 'Siete preguntas sobre lo esencial para proteger a su familia.', en: 'Seven questions on the essentials to protect your family.', de: 'Sieben Fragen zum Wesentlichen, um Ihre Familie zu schützen.' }));
 
-r.get('/herramientas/estatutos-socios', check('estatutos-socios', T.bylawsCheck, { es: 'Revise sus estatutos mientras responde.', en: 'Have your bylaws at hand while you answer.' }));
-r.get('/herramientas/formalidades-societarias', check('formalidades-societarias', T.formalitiesCheck, { es: 'Ocho hábitos que protegen la responsabilidad limitada.', en: 'Eight habits that protect limited liability.' }));
-r.get('/herramientas/registro-empleador', check('registro-empleador', T.employerCheck, { es: 'Marque lo que ya tiene resuelto.', en: 'Mark what you already have in place.' }));
-r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es: 'Responda pensando en los últimos doce meses.', en: 'Answer with the last twelve months in mind.' }));
+r.get('/herramientas/estatutos-socios', check('estatutos-socios', T.bylawsCheck, { es: 'Revise sus estatutos mientras responde.', en: 'Have your bylaws at hand while you answer.', de: 'Halten Sie beim Antworten Ihre Satzung bereit.' }));
+r.get('/herramientas/formalidades-societarias', check('formalidades-societarias', T.formalitiesCheck, { es: 'Ocho hábitos que protegen la responsabilidad limitada.', en: 'Eight habits that protect limited liability.', de: 'Acht Gewohnheiten, die die beschränkte Haftung schützen.' }));
+r.get('/herramientas/registro-empleador', check('registro-empleador', T.employerCheck, { es: 'Marque lo que ya tiene resuelto.', en: 'Mark what you already have in place.', de: 'Markieren Sie, was Sie bereits erledigt haben.' }));
+r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es: 'Responda pensando en los últimos doce meses.', en: 'Answer with the last twelve months in mind.', de: 'Antworten Sie mit Blick auf die letzten zwölf Monate.' }));
 r.get('/herramientas/salario-de-navidad', (req, res) => {
   const q = req.query, tried = q.salario !== undefined;
   const errors = tried ? T.christmasErrors(q) : [];
@@ -108,27 +108,27 @@ const moved = (req, res, target) => res.redirect(301, target + (require('../i18n
 r.get('/herramientas/salario-de-navidad/:monto', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const n = Number(req.params.monto), year = yearNow();
-  render(res, 'salario-de-navidad', 'tools/christmas', { title: qp.title, question: qp, description: { es: `Con un salario de RD$${fmtN(n)} al mes, el salario de Navidad de ${year} es RD$${fmtN(n)} si trabajó todo el año. Vea cuánto le toca si empezó a mitad de año.`, en: `With a monthly salary of RD$${fmtN(n)}, the ${year} Christmas salary is RD$${fmtN(n)} for a full year. See what you get if you started mid-year.` },
+  render(res, 'salario-de-navidad', 'tools/christmas', { title: qp.title, question: qp, description: { es: `Con un salario de RD$${fmtN(n)} al mes, el salario de Navidad de ${year} es RD$${fmtN(n)} si trabajó todo el año. Vea cuánto le toca si empezó a mitad de año.`, en: `With a monthly salary of RD$${fmtN(n)}, the ${year} Christmas salary is RD$${fmtN(n)} for a full year. See what you get if you started mid-year.`, de: `Bei einem Monatsgehalt von RD$${fmtN(n)} beträgt das Weihnachtsgeld ${year} RD$${fmtN(n)}, wenn Sie das ganze Jahr gearbeitet haben. Sehen Sie, was Ihnen zusteht, wenn Sie im Lauf des Jahres angefangen haben.` },
     q: { salario: String(n) }, year, errors: [], result: T.christmas({ salario: String(n) }, year),
     byMonth: Array.from({ length: 12 }, (_, m) => ({ m, r: T.christmas({ salario: String(n), inicio: `${year}-${String(m + 1).padStart(2, '0')}-01` }, year) })) });
 });
 r.get('/herramientas/costos-compra-inmueble/:precio', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const n = Number(req.params.precio), r0 = T.propertyCosts({ precio: String(n) });
-  render(res, 'costos-compra-inmueble', 'tools/property', { title: qp.title, question: qp, description: { es: `Para una casa o apartamento de RD$${fmtN(n)}, el impuesto de transferencia (3%) es RD$${fmtN(r0.tax)}, si la tasación de la DGII no es mayor. Vea el desglose completo.`, en: `For a RD$${fmtN(n)} home, the 3% transfer tax is RD$${fmtN(r0.tax)}, unless the DGII appraisal is higher. See the full breakdown.` },
+  render(res, 'costos-compra-inmueble', 'tools/property', { title: qp.title, question: qp, description: { es: `Para una casa o apartamento de RD$${fmtN(n)}, el impuesto de transferencia (3%) es RD$${fmtN(r0.tax)}, si la tasación de la DGII no es mayor. Vea el desglose completo.`, en: `For a RD$${fmtN(n)} home, the 3% transfer tax is RD$${fmtN(r0.tax)}, unless the DGII appraisal is higher. See the full breakdown.`, de: `Bei einem Haus oder einer Wohnung für RD$${fmtN(n)} beträgt die Grunderwerbsteuer (3 %) RD$${fmtN(r0.tax)}, sofern die Schätzung der DGII nicht höher ist. Sehen Sie die ganze Aufstellung.` },
     q: { precio: String(n) }, errors: [], rate: T.TRANSFER_RATE, result: r0 });
 });
 r.get('/herramientas/desde-el-exterior/:tramite/:pais', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite), country = T.ABROAD_COUNTRIES.find((c) => c.id === req.params.pais);
   render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, noindex: !qp.index, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country,
-    description: { es: `${task.name.es} viviendo en ${country.name.es}: cómo firmar el poder, ${country.way === 'legalize' ? 'legalizarlo en el consulado' : 'apostillarlo'} y qué hacemos por usted en la República Dominicana.`, en: `${task.name.en} while living in ${country.name.en}: how to sign the power of attorney, ${country.way === 'legalize' ? 'have it legalized at the consulate' : 'get it apostilled'}, and what we do for you in the DR.` } });
+    description: { es: `${task.name.es} viviendo en ${country.name.es}: cómo firmar el poder, ${country.way === 'legalize' ? 'legalizarlo en el consulado' : 'apostillarlo'} y qué hacemos por usted en la República Dominicana.`, en: `${task.name.en} while living in ${country.name.en}: how to sign the power of attorney, ${country.way === 'legalize' ? 'have it legalized at the consulate' : 'get it apostilled'}, and what we do for you in the DR.`, de: `${task.name.de || task.name.en}, mit Wohnsitz im Ausland (${country.name.de || country.name.en}): wie Sie die Vollmacht unterschreiben, ${country.way === 'legalize' ? 'beim Konsulat legalisieren lassen' : 'apostillieren lassen'} und was wir in der Dominikanischen Republik für Sie erledigen.` } });
 });
 r.get('/herramientas/desde-el-exterior/:tramite', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const task = T.ABROAD_TASKS.find((t) => t.id === req.params.tramite);
   render(res, 'desde-el-exterior', 'tools/abroad', { title: qp.title, question: qp, tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country: null,
-    description: { es: `${task.name.es} viviendo fuera de la República Dominicana: qué hacemos con un poder, si el poder lleva apostilla o legalización según el país, y el precio.`, en: `${task.name.en} while living outside the Dominican Republic: what we do with a power of attorney, apostille or legalization by country, and the price.` } });
+    description: { es: `${task.name.es} viviendo fuera de la República Dominicana: qué hacemos con un poder, si el poder lleva apostilla o legalización según el país, y el precio.`, en: `${task.name.en} while living outside the Dominican Republic: what we do with a power of attorney, apostille or legalization by country, and the price.`, de: `${task.name.de || task.name.en}, während Sie außerhalb der Dominikanischen Republik leben: was wir mit einer Vollmacht erledigen, Apostille oder Legalisation je nach Land, und der Preis.` } });
 });
 // A filled-in form lands on the page for that answer, which can be shared and has a title of its own.
 r.get('/herramientas/desde-el-exterior', (req, res) => {
@@ -138,8 +138,8 @@ r.get('/herramientas/desde-el-exterior', (req, res) => {
   if (target && questionOf(target)) return moved(req, res, target);
   render(res, 'desde-el-exterior', 'tools/abroad', { tasks: T.ABROAD_TASKS, countries: T.ABROAD_COUNTRIES, task, country });
 });
-r.get('/herramientas/revisar-alquiler', check('revisar-alquiler', T.leaseCheck, { es: 'Tenga el contrato a mano. Sirve para inquilinos y propietarios.', en: 'Have the contract at hand. It works for tenants and landlords.' }));
-r.get('/herramientas/revisar-contrato-trabajo', check('revisar-contrato-trabajo', T.jobContractCheck, { es: 'Tenga el contrato a mano. Sirve para el trabajador y el empleador.', en: 'Have the contract at hand. It works for the worker and the employer.' }));
+r.get('/herramientas/revisar-alquiler', check('revisar-alquiler', T.leaseCheck, { es: 'Tenga el contrato a mano. Sirve para inquilinos y propietarios.', en: 'Have the contract at hand. It works for tenants and landlords.', de: 'Halten Sie den Vertrag bereit. Das Tool eignet sich für Mieter und Vermieter.' }));
+r.get('/herramientas/revisar-contrato-trabajo', check('revisar-contrato-trabajo', T.jobContractCheck, { es: 'Tenga el contrato a mano. Sirve para el trabajador y el empleador.', en: 'Have the contract at hand. It works for the worker and the employer.', de: 'Halten Sie den Vertrag bereit. Das Tool eignet sich für Arbeitnehmer und Arbeitgeber.' }));
 r.get('/herramientas/cartas', (req, res) => {
   const type = T.LETTERS[req.query.tipo] ? req.query.tipo : null;
   const tried = Boolean(type) && T.LETTERS[type].fields.some(([k]) => req.query[k] !== undefined);
@@ -161,8 +161,9 @@ r.get('/herramientas/plazos-para-reclamar/:caso', (req, res, next) => {
   const pick = T.DEADLINES.find((x) => x.id === req.params.caso);
   const span = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' año' : ' años') : pick.months + (pick.months === 1 ? ' mes' : ' meses');
   const spanEn = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' year' : ' years') : pick.months + (pick.months === 1 ? ' month' : ' months');
+  const spanDe = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' Jahr' : ' Jahre') : pick.months + (pick.months === 1 ? ' Monat' : ' Monate');
   render(res, 'plazos-para-reclamar', 'tools/deadlines', { title: qp.title, question: qp, deadlines: T.DEADLINES, pick, q: { caso: pick.id }, result: null,
-    description: { es: `El plazo es de ${span}, contado desde ${pick.from.es} (${pick.art.es}). Escriba la fecha y vea su último día para reclamar.`, en: `The deadline is ${spanEn}, counted from ${pick.from.en} (${pick.art.en}). Enter the date and see your last day to claim.` } });
+    description: { es: `El plazo es de ${span}, contado desde ${pick.from.es} (${pick.art.es}). Escriba la fecha y vea su último día para reclamar.`, en: `The deadline is ${spanEn}, counted from ${pick.from.en} (${pick.art.en}). Enter the date and see your last day to claim.`, de: `Die Frist beträgt ${spanDe}, gerechnet ab ${pick.from.de || pick.from.en} (${pick.art.de || pick.art.en}). Geben Sie das Datum ein und sehen Sie Ihren letzten Tag für die Geltendmachung.` } });
 });
 r.get('/herramientas/pension-alimentaria', (req, res) => {
   const pick = T.SUPPORT_CASES.find((x) => x.id === req.query.caso);
@@ -184,7 +185,7 @@ r.get('/herramientas/requisitos-tramites/:tramite', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const pick = T.PROCEDURES.find((x) => x.id === req.params.tramite);
   render(res, 'requisitos-tramites', 'tools/procedures', { title: qp.title, question: qp, procedures: T.PROCEDURES, pick,
-    description: { es: `${qp.title.es}: ${pick.fee.es} Qué llevar, dónde se hace y el enlace oficial.`, en: `${qp.title.en}: ${pick.fee.en} What to bring, where to go and the official link.` } });
+    description: { es: `${qp.title.es}: ${pick.fee.es} Qué llevar, dónde se hace y el enlace oficial.`, en: `${qp.title.en}: ${pick.fee.en} What to bring, where to go and the official link.`, de: `${qp.title.de || qp.title.en}: ${pick.fee.de || pick.fee.en} Was Sie mitbringen, wohin Sie gehen und der offizielle Link.` } });
 });
 r.get('/herramientas/horas-extra', (req, res) => {
   const q = req.query, tried = q.salario !== undefined || q.horas !== undefined;
@@ -214,7 +215,7 @@ r.get('/herramientas/prestaciones-laborales/:anos', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const y = T.severanceByYears(qp.years), ex = y.rows[1];
   render(res, 'prestaciones-laborales', 'tools/severance', { title: qp.title, question: qp, byYears: y, q: { causa: 'desahucio' }, result: null, tried: false, errors: [],
-    description: { es: `Con ${qp.years} ${qp.years === 1 ? 'año' : 'años'} de trabajo y desahucio: 28 días de preaviso y ${y.cesantia} días de cesantía. Con RD$${fmtN(ex.salary)} al mes son unos RD$${fmtN(Math.round(ex.total))}. Vea su caso.`, en: `With ${qp.years} ${qp.years === 1 ? 'year' : 'years'} of work and dismissal without cause: 28 days of notice and ${y.cesantia} days of severance. On RD$${fmtN(ex.salary)} a month, about RD$${fmtN(Math.round(ex.total))}.` } });
+    description: { es: `Con ${qp.years} ${qp.years === 1 ? 'año' : 'años'} de trabajo y desahucio: 28 días de preaviso y ${y.cesantia} días de cesantía. Con RD$${fmtN(ex.salary)} al mes son unos RD$${fmtN(Math.round(ex.total))}. Vea su caso.`, en: `With ${qp.years} ${qp.years === 1 ? 'year' : 'years'} of work and dismissal without cause: 28 days of notice and ${y.cesantia} days of severance. On RD$${fmtN(ex.salary)} a month, about RD$${fmtN(Math.round(ex.total))}.`, de: `Nach ${qp.years} ${qp.years === 1 ? 'Jahr' : 'Jahren'} Arbeit und Kündigung ohne Grund (desahucio): 28 Tage Kündigungsfrist und ${y.cesantia} Tage Abfindung. Bei RD$${fmtN(ex.salary)} im Monat etwa RD$${fmtN(Math.round(ex.total))}. Berechnen Sie Ihren Fall.` } });
 });
 
 // ---------- AI document review (optional) ----------
@@ -224,20 +225,20 @@ r.post('/herramientas/revisar-documento', sec.requireAuth, async (req, res) => {
   if (!ai.enabled()) return res.status(404).render('error', { title: '404', code: 404 });
   const text = String(req.body.text || '').trim();
   const errors = [];
-  if (sec.rateLimited(`ai:${req.user.id}`, 10, 24 * 60 * 60 * 1000)) errors.push({ es: 'Alcanzó el máximo de revisiones por hoy.', en: 'You reached today’s review limit.' });
-  if (text.length < 200) errors.push({ es: 'Pegue el texto completo del documento.', en: 'Paste the full text of the document.' });
-  if (text.length > ai.MAX_CHARS) errors.push({ es: `El documento supera los ${ai.MAX_CHARS} caracteres. Pida la revisión de un abogado para documentos largos.`, en: `The document exceeds ${ai.MAX_CHARS} characters. Request a lawyer review for long documents.` });
-  if (req.body.consent !== 'si') errors.push({ es: 'Debe aceptar el envío del texto al servicio de IA.', en: 'You must agree to send the text to the AI service.' });
+  if (sec.rateLimited(`ai:${req.user.id}`, 10, 24 * 60 * 60 * 1000)) errors.push({ es: 'Alcanzó el máximo de revisiones por hoy.', en: 'You reached today’s review limit.', de: 'Sie haben die Höchstzahl an Prüfungen für heute erreicht.' });
+  if (text.length < 200) errors.push({ es: 'Pegue el texto completo del documento.', en: 'Paste the full text of the document.', de: 'Fügen Sie den vollständigen Text des Dokuments ein.' });
+  if (text.length > ai.MAX_CHARS) errors.push({ es: `El documento supera los ${ai.MAX_CHARS} caracteres. Pida la revisión de un abogado para documentos largos.`, en: `The document exceeds ${ai.MAX_CHARS} characters. Request a lawyer review for long documents.`, de: `Das Dokument hat mehr als ${ai.MAX_CHARS} Zeichen. Lassen Sie lange Dokumente von einem Anwalt oder einer Anwältin prüfen.` });
+  if (req.body.consent !== 'si') errors.push({ es: 'Debe aceptar el envío del texto al servicio de IA.', en: 'You must agree to send the text to the AI service.', de: 'Sie müssen zustimmen, dass der Text an den KI-Dienst gesendet wird.' });
   if (errors.length) return reviewPage(res, 400, { text, errors });
   try {
     const result = await ai.review(text, res.locals.lang);
-    if (result.refused) return reviewPage(res, 200, { text, errors: [{ es: 'El servicio no pudo analizar este documento. Pida la revisión de un abogado.', en: 'The service could not analyse this document. Request a lawyer review.' }] });
+    if (result.refused) return reviewPage(res, 200, { text, errors: [{ es: 'El servicio no pudo analizar este documento. Pida la revisión de un abogado.', en: 'The service could not analyse this document. Request a lawyer review.', de: 'Der Dienst konnte dieses Dokument nicht analysieren. Lassen Sie es von einem Anwalt oder einer Anwältin prüfen.' }] });
     reviewPage(res, 200, { text, result });
   } catch (err) {
     const E = ai.Anthropic;
     const busy = err instanceof E.RateLimitError || (err instanceof E.APIError && err.status >= 500) || err instanceof E.APIConnectionError;
     if (!busy) console.error('AI review failed:', err instanceof E.APIError ? `${err.status} ${err.name}` : err);
-    reviewPage(res, 503, { text, errors: [busy ? { es: 'El servicio está ocupado. Intente de nuevo en unos minutos.', en: 'The service is busy. Try again in a few minutes.' } : { es: 'La revisión automática no está disponible ahora.', en: 'Automatic review is unavailable right now.' }] });
+    reviewPage(res, 503, { text, errors: [busy ? { es: 'El servicio está ocupado. Intente de nuevo en unos minutos.', en: 'The service is busy. Try again in a few minutes.', de: 'Der Dienst ist ausgelastet. Versuchen Sie es in ein paar Minuten noch einmal.' } : { es: 'La revisión automática no está disponible ahora.', en: 'Automatic review is unavailable right now.', de: 'Die automatische Prüfung ist gerade nicht verfügbar.' }] });
   }
 });
 

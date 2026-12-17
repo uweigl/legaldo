@@ -1,29 +1,29 @@
 <%- include('../partials/top') %>
 <section class="wrap section page-head split pg-head-art">
-  <div><p class="eyebrow"><%= tr('Herramientas gratuitas', 'Free tools') %></p>
-  <h1><%= tr('Resuelva sus primeras dudas en minutos', 'Answer your first questions in minutes') %></h1>
-  <%- include('../partials/guide', { small: true, pose: 'idea', say: tr('Pruebe la que necesite. Si después quiere que un abogado lo revise, yo le acompaño.', 'Try the one you need. If you then want a lawyer to review it, I will go with you.') }) %>
-  <p class="lead"><%= tr('Sin registro y sin costo. No guardamos lo que escriba.', 'No sign-up and no cost. We do not store what you enter.') %></p></div>
+  <div><p class="eyebrow"><%= tr('Herramientas gratuitas', 'Free tools', 'Kostenlose Tools') %></p>
+  <h1><%= tr('Resuelva sus primeras dudas en minutos', 'Answer your first questions in minutes', 'Ihre ersten Fragen in wenigen Minuten beantwortet') %></h1>
+  <%- include('../partials/guide', { small: true, pose: 'idea', say: tr('Pruebe la que necesite. Si después quiere que un abogado lo revise, yo le acompaño.', 'Try the one you need. If you then want a lawyer to review it, I will go with you.', 'Probieren Sie das Tool aus, das Sie brauchen. Wenn danach ein Anwalt oder eine Anwältin von LeoDO es prüfen soll, begleite ich Sie.') }) %>
+  <p class="lead"><%= tr('Sin registro y sin costo. No guardamos lo que escriba.', 'No sign-up and no cost. We do not store what you enter.', 'Ohne Anmeldung und kostenlos. Wir speichern Ihre Eingaben nicht.') %></p></div>
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-herramientas.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
 </section>
 <section class="wrap section-tight t8-index">
-  <nav class="filters" aria-label="<%= tr('Ir a un grupo de herramientas', 'Jump to a group of tools') %>"><% groups.forEach((g) => { %><a href="#t8-<%= g.id %>"><%= L(g.title) %></a><% }) %><a href="#t8-mas"><%= tr('Documentos y guías', 'Documents and guides') %></a></nav>
+  <nav class="filters" aria-label="<%= tr('Ir a un grupo de herramientas', 'Jump to a group of tools', 'Zu einer Gruppe von Tools springen') %>"><% groups.forEach((g) => { %><a href="#t8-<%= g.id %>"><%= L(g.title) %></a><% }) %><a href="#t8-mas"><%= tr('Documentos y guías', 'Documents and guides', 'Dokumente und Ratgeber') %></a></nav>
   <% groups.forEach((g) => { %>
   <h2 id="t8-<%= g.id %>" class="t8-group"><%= L(g.title) %></h2>
   <div class="tpl-grid">
     <% catalog.filter((t) => t.group === g.id).forEach((t) => { %><a class="tpl-card" href="/herramientas/<%= t.id %>"><img class="card-icon" src="/img/tool-<%= t.id %>.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(t.name) %></strong><span><%= L(t.text) %></span></a><% }) %>
   </div>
   <% }) %>
-  <h2 id="t8-mas" class="t8-group"><%= tr('Documentos y guías', 'Documents and guides') %></h2>
+  <h2 id="t8-mas" class="t8-group"><%= tr('Documentos y guías', 'Documents and guides', 'Dokumente und Ratgeber') %></h2>
   <div class="tpl-grid">
-    <% if (aiEnabled) { %><a class="tpl-card" href="/herramientas/revisar-documento"><img class="card-icon" src="/img/tool-ia.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Revisión de documento con IA', 'AI document review') %></strong><span><%= tr('Pegue un contrato y reciba un resumen con los puntos a vigilar.', 'Paste a contract and get a summary with points to watch.') %></span></a><% } %>
-    <% if (hasTemplates) { %><a class="tpl-card" href="/plantillas"><img class="card-icon" src="/img/tool-plantillas.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Plantillas de documentos', 'Document templates') %></strong><span><%= tr('Contratos, cartas y formularios listos para llenar.', 'Contracts, letters and forms ready to fill in.') %></span></a><% } %>
-    <a class="tpl-card" href="/guias"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Guías legales', 'Legal guides') %></strong><span><%= tr('Explicaciones claras de los trámites más comunes.', 'Plain explanations of the most common procedures.') %></span></a>
+    <% if (aiEnabled) { %><a class="tpl-card" href="/herramientas/revisar-documento"><img class="card-icon" src="/img/tool-ia.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Revisión de documento con IA', 'AI document review', 'Dokumentenprüfung mit KI') %></strong><span><%= tr('Pegue un contrato y reciba un resumen con los puntos a vigilar.', 'Paste a contract and get a summary with points to watch.', 'Fügen Sie einen Vertrag ein und erhalten Sie eine Zusammenfassung mit kritischen Punkten.') %></span></a><% } %>
+    <% if (hasTemplates) { %><a class="tpl-card" href="/plantillas"><img class="card-icon" src="/img/tool-plantillas.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Plantillas de documentos', 'Document templates', 'Dokumentvorlagen') %></strong><span><%= tr('Contratos, cartas y formularios listos para llenar.', 'Contracts, letters and forms ready to fill in.', 'Verträge, Briefe und Formulare zum Ausfüllen.') %></span></a><% } %>
+    <a class="tpl-card" href="/guias"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= tr('Guías legales', 'Legal guides', 'Rechtsratgeber') %></strong><span><%= tr('Explicaciones claras de los trámites más comunes.', 'Plain explanations of the most common procedures.', 'Einfache Erklärungen zu den häufigsten Angelegenheiten.') %></span></a>
   </div>
 </section>
 <section class="wrap section narrow">
-  <h2><%= tr('Consultas oficiales', 'Official lookups') %></h2>
-  <p><%= tr('La disponibilidad de nombres comerciales y marcas se consulta en el sistema público de ONAPI. Si prefiere, hacemos la búsqueda por usted e interpretamos el resultado.', 'Availability of trade names and trademarks is checked in ONAPI’s public system. If you prefer, we run the search for you and interpret the result.') %></p>
-  <p class="actions"><a class="btn btn-ghost" href="https://www.onapi.gov.do" rel="noopener noreferrer" target="_blank">ONAPI</a> <a class="btn" href="/empezar?servicio=busqueda-marca"><%= tr('Pedir búsqueda de marca', 'Request a trademark search') %></a></p>
+  <h2><%= tr('Consultas oficiales', 'Official lookups', 'Amtliche Abfragen') %></h2>
+  <p><%= tr('La disponibilidad de nombres comerciales y marcas se consulta en el sistema público de ONAPI. Si prefiere, hacemos la búsqueda por usted e interpretamos el resultado.', 'Availability of trade names and trademarks is checked in ONAPI’s public system. If you prefer, we run the search for you and interpret the result.', 'Ob Handelsnamen und Marken frei sind, wird im öffentlichen System von ONAPI geprüft. Wenn Sie möchten, übernehmen wir die Recherche und erklären Ihnen das Ergebnis.') %></p>
+  <p class="actions"><a class="btn btn-ghost" href="https://www.onapi.gov.do" rel="noopener noreferrer" target="_blank">ONAPI</a> <a class="btn" href="/empezar?servicio=busqueda-marca"><%= tr('Pedir búsqueda de marca', 'Request a trademark search', 'Markenrecherche anfragen') %></a></p>
 </section>
 <%- include('../partials/bottom') %>
