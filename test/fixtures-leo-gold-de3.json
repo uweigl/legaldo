@@ -1,0 +1,6402 @@
+[
+ {
+  "q": "Welche Lizenz brauche ich für eine Spedition oder Zollagentur in der DR?",
+  "lang": "de",
+  "ok": [
+   "empresa-transporte"
+  ],
+  "note": "license for a freight or customs brokerage company in DR"
+ },
+ {
+  "q": "wie bekomm ich nen dominikanischen pass fuer mne tochter, die in spanien geboren ist bitte",
+  "lang": "de",
+  "ok": [
+   "nacionalidad-descendencia"
+  ],
+  "note": "how do I get a Dominican passport for my daughter born in Spain"
+ },
+ {
+  "q": "Sie haben meine Oma gezwungen, ihr Haus zu überschreiben",
+  "lang": "de",
+  "ok": [
+   "adultos-mayores"
+  ],
+  "note": "they made my grandmother sign over her property"
+ },
+ {
+  "q": "im vertrag steht ich hab eine probezeit, was heisst das genau",
+  "lang": "de",
+  "ok": [
+   "contrato-empleado"
+  ],
+  "note": "the contract says I have a probation period, what does that mean"
+ },
+ {
+  "q": "Ich zieh die Tochter von meinem Mann groß seit sie 2 ist",
+  "lang": "de",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ],
+  "note": "I've raised my husband's daughter since she was 2"
+ },
+ {
+  "q": "ihc zahl vermoegenssteuer obwohl ich nix verdiene",
+  "lang": "de",
+  "ok": [
+   "anticipos-activos"
+  ],
+  "note": "I'm paying asset tax without making money"
+ },
+ {
+  "q": "Wie viel Schmerzensgeld steht mir nach meinem Unfall zu?",
+  "lang": "de",
+  "ok": [
+   "accidente-transito"
+  ],
+  "note": "how much should I get paid for my accident injuries"
+ },
+ {
+  "q": "ich will prüfen ob mne mitarbeiter alle richtig angemeldet sind",
+  "lang": "de",
+  "ok": [
+   "auditoria-laboral"
+  ],
+  "note": "I want to check that my employees are all set up legally"
+ },
+ {
+  "q": "Ich wohne in New York und möchte mein Haus über eine Immobilienagentur vermieten lassen",
+  "lang": "de",
+  "ok": [
+   "admin-propiedad"
+  ],
+  "note": "I live in New York and want a real estate agency to rent out my house"
+ },
+ {
+  "q": "ich zahle steuer auf mein vermoegen obwohl ich keinen gewinn mache",
+  "lang": "de",
+  "ok": [
+   "anticipos-activos"
+  ],
+  "note": "pago impuesto sobre activos sin ganar"
+ },
+ {
+  "q": "Kann ich das Haus jetzt mieten und später kaufen?",
+  "lang": "de",
+  "ok": [
+   "alquiler-opcion-compra"
+  ],
+  "note": "I want to rent the house now and buy it later"
+ },
+ {
+  "q": "Ich will meinen neuen Namen in meiner dominikanischen Geburtsurkunde eintragen lassen",
+  "lang": "de",
+  "ok": [
+   "cambio-nombre-exterior"
+  ],
+  "note": "update my Dominican birth record with my new name"
+ },
+ {
+  "q": "hab ne vorladung vom arbeitsministerium bekommen, was jetzt??",
+  "lang": "de",
+  "ok": [
+   "citacion-ministerio-trabajo"
+  ],
+  "note": "I received a summons from the Labor Ministry"
+ },
+ {
+  "q": "Mietkaufvertrag für ein Haus in der DR",
+  "lang": "de",
+  "ok": [
+   "alquiler-opcion-compra"
+  ],
+  "note": "rent to own contract for a house in the DR"
+ },
+ {
+  "q": "die stadt sagt die grabnische is abgelaufen",
+  "lang": "de",
+  "ok": [
+   "cementerio-exhumacion"
+  ],
+  "note": "the city council says the burial niche expired"
+ },
+ {
+  "q": "Brauche ich eine Umweltgenehmigung um zu bauen?",
+  "lang": "de",
+  "ok": [
+   "ambiental"
+  ],
+  "note": "I need an environmental permit to build"
+ },
+ {
+  "q": "ich bin nicht mehr selbststaendig und will meine RNC abmelden",
+  "lang": "de",
+  "ok": [
+   "cierre-rnc-personal"
+  ],
+  "note": "I'm not freelancing anymore and want to close my RNC"
+ },
+ {
+  "q": "Rechtsschulung für meine Mitarbeiter in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "capacitaciones"
+  ],
+  "note": "legal training for my staff in the Dominican Republic"
+ },
+ {
+  "q": "der mieter ist ausgezogen und ich will beweisen wie er dei wohnung hinterlassen hat",
+  "lang": "de",
+  "ok": [
+   "acta-comprobacion-inmueble"
+  ],
+  "note": "the tenant moved out and I want to prove how he left the place"
+ },
+ {
+  "q": "Jemand zapft mein Signal an und sendet es illegal weiter",
+  "lang": "de",
+  "ok": [
+   "cable-internet-contenidos"
+  ],
+  "note": "someone is pirating my signal"
+ },
+ {
+  "q": "wie verlaenger ich meinen dominikanischen pass vom ausland aus",
+  "lang": "de",
+  "ok": [
+   "cedula-pasaporte"
+  ],
+  "note": "how do I renew my Dominican passport from abroad"
+ },
+ {
+  "q": "Ich brauche einen Vertrag mit der Person, die sich um meine Wohnung kümmert",
+  "lang": "de",
+  "ok": [
+   "admin-propiedad"
+  ],
+  "note": "I need a contract with the person looking after my apartment"
+ },
+ {
+  "q": "hab den mietvertrag nie registriert und will jetzt den mieter rauswerfen",
+  "lang": "de",
+  "ok": [
+   "alquiler-registro-deposito"
+  ],
+  "note": "I never registered the lease and now I want to evict"
+ },
+ {
+  "q": "Kann ich E-Zigaretten importieren und verkaufen?",
+  "lang": "de",
+  "ok": [
+   "alcohol-tabaco"
+  ],
+  "note": "import vapes to sell"
+ },
+ {
+  "q": "der mieter hat die wohnung total kaputt hinterlassen",
+  "lang": "de",
+  "ok": [
+   "acta-comprobacion-inmueble"
+  ],
+  "note": "the tenant left the apartment destroyed"
+ },
+ {
+  "q": "Der Staat gibt mir mein teures Medikament nicht, was kann ich machen?",
+  "lang": "de",
+  "ok": [
+   "amparo-salud"
+  ],
+  "note": "the state won't provide my expensive medication"
+ },
+ {
+  "q": "ein mitarbeiter hat kundendaten mitgenommen",
+  "lang": "de",
+  "ok": [
+   "ciberseguridad"
+  ],
+  "note": "an employee took customer information"
+ },
+ {
+  "q": "Jemand hat angeboten, den Erbteil eines Erben zu kaufen",
+  "lang": "de",
+  "ok": [
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "someone offered to buy an heir's rights"
+ },
+ {
+  "q": "ersatz fuer meine aufenthaltskarte, wie geht das",
+  "lang": "de",
+  "ok": [
+   "certificacion-migratoria"
+  ],
+  "note": "replacement residency card"
+ },
+ {
+  "q": "Die Bank trägt nicht ein, dass ich den Kredit abbezahlt hab",
+  "lang": "de",
+  "ok": [
+   "buro-credito"
+  ],
+  "note": "the bank won't update that I paid it off"
+ },
+ {
+  "q": "der hund vom nachbarn hat mein kind gebissen, sind in der DR",
+  "lang": "de",
+  "ok": [
+   "animales-mascotas"
+  ],
+  "note": "a neighbor's dog bit my child in the DR"
+ },
+ {
+  "q": "Die haben den Zugang zu meinem Haus blockiert, ich brauch dringend Hilfe",
+  "lang": "de",
+  "ok": [
+   "amparo"
+  ],
+  "note": "they blocked the access to my house and I need an urgent fix"
+ },
+ {
+  "q": "ich will zigarren exportieren dei ich in santiago mache",
+  "lang": "de",
+  "ok": [
+   "alcohol-tabaco"
+  ],
+  "note": "I want to export cigars I make in Santiago"
+ },
+ {
+  "q": "Ich hab einen Mietkaufvertrag unterschrieben und jetzt will der Eigentümer doch nicht verkaufen",
+  "lang": "de",
+  "ok": [
+   "alquiler-opcion-compra"
+  ],
+  "note": "I signed a rent to own deal and the owner won't sell anymore"
+ },
+ {
+  "q": "erbrechte von einem erben kaufen, geht das?",
+  "lang": "de",
+  "ok": [
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "buying inheritance rights from an heir"
+ },
+ {
+  "q": "Ich möchte öffentliche Dokumente anfordern",
+  "lang": "de",
+  "ok": [
+   "acceso-informacion"
+  ],
+  "note": "I want to request public documents"
+ },
+ {
+  "q": "brauch nen gesellschafterbeschluss fuer einen kredit",
+  "lang": "de",
+  "ok": [
+   "actas"
+  ],
+  "note": "I need a company resolution to apply for a loan"
+ },
+ {
+  "q": "Die Firma hat Gewinn gemacht und den Bonus nicht ausgezahlt",
+  "lang": "de",
+  "ok": [
+   "bonificacion"
+  ],
+  "note": "the company made a profit and didn't pay the bonus"
+ },
+ {
+  "q": "ich kann keine rechnungen mehr schreiben weil sie meine NCF gesperrt haben",
+  "lang": "de",
+  "ok": [
+   "cobro-coactivo-dgii"
+  ],
+  "note": "I can't invoice because they blocked my NCF"
+ },
+ {
+  "q": "Eine Telefonfirma will mein Dach für eine Antenne mieten",
+  "lang": "de",
+  "ok": [
+   "antenas-vallas-solar"
+  ],
+  "note": "a telecom company wants to lease my rooftop for an antenna"
+ },
+ {
+  "q": "ich brauche eine abmahnung fuer einen mitarbeiter der immer zu spaet kommt",
+  "lang": "de",
+  "ok": [
+   "cartas-laborales"
+  ],
+  "note": "I need a warning letter for an employee who is always late"
+ },
+ {
+  "q": "Brauche ich eine Firma, um mein Strandhaus zu vermieten?",
+  "lang": "de",
+  "ok": [
+   "alquiler-vacacional"
+  ],
+  "note": "do I need a company to rent out my beach house"
+ },
+ {
+  "q": "ich geb meine wohnungen an einen verwalter ab, was muss ich beachten",
+  "lang": "de",
+  "ok": [
+   "admin-propiedad"
+  ],
+  "note": "I'm leaving my apartments in the hands of a manager"
+ },
+ {
+  "q": "Bin gegangen und die haben mir meine offenen Provisionen nie gezahlt",
+  "lang": "de",
+  "ok": [
+   "bonificacion"
+  ],
+  "note": "I left and they never paid my pending commissions"
+ },
+ {
+  "q": "Wie beantrage ich bei der DGII, dass meine Vorauszahlungen wegfallen?",
+  "lang": "de",
+  "ok": [
+   "anticipos-activos"
+  ],
+  "note": "ask the DGII to drop my advance payments"
+ },
+ {
+  "q": "gibts bei ONAPI schon eine marke die meiner aehnlich ist?",
+  "lang": "de",
+  "ok": [
+   "busqueda-marca"
+  ],
+  "note": "is there a brand similar to mine at ONAPI"
+ },
+ {
+  "q": "Wie ordne ich ein Produkt für den Import zollmäßig ein?",
+  "lang": "de",
+  "ok": [
+   "aduanas"
+  ],
+  "note": "how do I classify a product to import it"
+ },
+ {
+  "q": "kreditrichtlinien und inkasso fuer eine firma in der DR",
+  "lang": "de",
+  "ok": [
+   "cartera-cobros"
+  ],
+  "note": "credit policy and collections for a Dominican business"
+ },
+ {
+  "q": "Ich bekomme meine Wohnung übergeben und will die Mängel festhalten lassen",
+  "lang": "de",
+  "ok": [
+   "acta-comprobacion-inmueble"
+  ],
+  "note": "I'm getting my apartment and want the defects on record"
+ },
+ {
+  "q": "ihc will meine marke an ein anderes geschaeft lizenzieren",
+  "lang": "de",
+  "ok": [
+   "cesion-pi"
+  ],
+  "note": "I want to license my brand to another business"
+ },
+ {
+  "q": "Derselbe Lieferant hat einen Haufen von uns Kunden abgezockt",
+  "lang": "de",
+  "ok": [
+   "accion-colectiva"
+  ],
+  "note": "the same supplier scammed a bunch of us customers"
+ },
+ {
+  "q": "wen muss ich informieren wenn es ein datenleck gab",
+  "lang": "de",
+  "ok": [
+   "ciberseguridad"
+  ],
+  "note": "who do I have to notify if there was a breach"
+ },
+ {
+  "q": "Darlehensverträge und Zinsregeln für einen Geldverleiher",
+  "lang": "de",
+  "ok": [
+   "casas-empeno-prestamos"
+  ],
+  "note": "loan contracts and interest rules for a lender"
+ },
+ {
+  "q": "Das Baby ist durch eine Samenspende entstanden, was heißt das rechtlich?",
+  "lang": "de",
+  "ok": [
+   "gestacion"
+  ],
+  "note": "the baby was born through donor insemination"
+ },
+ {
+  "q": "geheimhaltungsvereinbarung fuer ein geschaeftstreffen",
+  "lang": "de",
+  "ok": [
+   "confidencialidad"
+  ],
+  "note": "non disclosure document for a business meeting"
+ },
+ {
+  "q": "Vertragsvorlagen für meine Agentur",
+  "lang": "de",
+  "ok": [
+   "contratos-modelo"
+  ],
+  "note": "contract templates for my agency"
+ },
+ {
+  "q": "wie komm ich an die sicherheit ran wenn der schuldner nicht zahlt",
+  "lang": "de",
+  "ok": [
+   "garantia-mobiliaria"
+  ],
+  "note": "how do I enforce the collateral if the debtor doesn't pay"
+ },
+ {
+  "q": "Ich lebe im Ausland und brauche jemanden, der was bei einem Amt in der DR erledigt",
+  "lang": "de",
+  "ok": [
+   "gestion-oficina"
+  ],
+  "note": "I live abroad and need an errand done at a public office in DR"
+ },
+ {
+  "q": "wohne im ausland und muss ein dokument bei einem amt in der DR bearbeiten lassen",
+  "lang": "de",
+  "ok": [
+   "gestion-oficina"
+  ],
+  "note": "I live abroad and need a document processed at a DR office"
+ },
+ {
+  "q": "Ich will einem Mitarbeiter kündigen und seine Abfindung ausrechnen",
+  "lang": "de",
+  "ok": [
+   "cartas-laborales"
+  ],
+  "note": "I want to fire an employee and calculate their severance"
+ },
+ {
+  "q": "wie bekomm ich eine legalisierte heiratsurkunde aus dem ausland",
+  "lang": "de",
+  "ok": [
+   "actas-civil"
+  ],
+  "note": "how do I get a legalized marriage certificate from abroad"
+ },
+ {
+  "q": "Wir haben eine große Spende bekommen und wollen das schriftlich festhalten",
+  "lang": "de",
+  "ok": [
+   "convenios-donaciones"
+  ],
+  "note": "we got a big donation and want to put it on paper"
+ },
+ {
+  "q": "vertrag mit den eltern in der kita",
+  "lang": "de",
+  "ok": [
+   "guarderias-hogares"
+  ],
+  "note": "contract with parents at the daycare"
+ },
+ {
+  "q": "Ich möchte ein Boutique-Hotel in einem Kolonialhaus eröffnen",
+  "lang": "de",
+  "ok": [
+   "ciudad-colonial"
+  ],
+  "note": "I want to open a boutique hotel in a colonial house"
+ },
+ {
+  "q": "kolonialhaus kaufen, worauf muss ihc achten pls",
+  "lang": "de",
+  "ok": [
+   "ciudad-colonial"
+  ],
+  "note": "buy a colonial house"
+ },
+ {
+  "q": "In der Kasse fehlt Geld",
+  "lang": "de",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "I found money missing from the cash register"
+ },
+ {
+  "q": "die stadt will ne genehmigung fuer mein schild",
+  "lang": "de",
+  "ok": [
+   "municipal"
+  ],
+  "note": "the city hall wants a permit for my sign"
+ },
+ {
+  "q": "Ich hab eine Strafe wegen Stromdiebstahl bekommen",
+  "lang": "de",
+  "ok": [
+   "fraude-electrico"
+  ],
+  "note": "I got an electricity fraud fine"
+ },
+ {
+  "q": "was brauchen dominikaner dei ins land zurueckkommen",
+  "lang": "de",
+  "ok": [
+   "retorno"
+  ],
+  "note": "requirements for Dominicans returning to the country"
+ },
+ {
+  "q": "Wie teilen wir den Gewinn mit dem Investor auf?",
+  "lang": "de",
+  "ok": [
+   "socio-inversionista"
+  ],
+  "note": "how do we split profits with the investor"
+ },
+ {
+  "q": "service level agreement fuer meine plattform",
+  "lang": "de",
+  "ok": [
+   "contrato-tecnologia"
+  ],
+  "note": "service level agreement for my platform"
+ },
+ {
+  "q": "Mein Vater hat viele Immobilien und wir wollen alles regeln bevor er stirbt",
+  "lang": "de",
+  "ok": [
+   "holding-familiar"
+  ],
+  "note": "my dad has lots of properties and we want them sorted before he passes"
+ },
+ {
+  "q": "ich will meine anzahlung zurueck",
+  "lang": "de",
+  "ok": [
+   "rescision-compra"
+  ],
+  "note": "I want my down payment back"
+ },
+ {
+  "q": "Eine Adoption aus dem Ausland in der DR anerkennen lassen",
+  "lang": "de",
+  "ok": [
+   "adopcion-internacional"
+  ],
+  "note": "recognize a foreign adoption in DR"
+ },
+ {
+  "q": "sortenschutz fuer pflanzen in der DR",
+  "lang": "de",
+  "ok": [
+   "variedades-vegetales"
+  ],
+  "note": "plant variety protection in the DR"
+ },
+ {
+  "q": "Die haben mein Buch online kopiert",
+  "lang": "de",
+  "ok": [
+   "retiro-contenido"
+  ],
+  "note": "they copied my book online"
+ },
+ {
+  "q": "ich bin auslaender und will in die dominikanische republik ziehen",
+  "lang": "de",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "I'm a foreigner and want to move to the Dominican Republic"
+ },
+ {
+  "q": "Jemand hat meine Nacktbilder ohne meine Zustimmung gepostet",
+  "lang": "de",
+  "ok": [
+   "imagenes-intimas"
+  ],
+  "note": "someone posted my intimate photos without consent"
+ },
+ {
+  "q": "bin im ausland in rente gegangen u zieh zurueck in meine heimatstadt",
+  "lang": "de",
+  "ok": [
+   "retorno"
+  ],
+  "note": "I retired abroad and I'm going back to my hometown"
+ },
+ {
+  "q": "Ich bin Immobilienmakler und hab meine Provision nicht bekommen",
+  "lang": "de",
+  "ok": [
+   "comision-inmobiliaria"
+  ],
+  "note": "I am a real estate agent and was not paid my commission"
+ },
+ {
+  "q": "ich will mich mit dem opfer einigen",
+  "lang": "de",
+  "ok": [
+   "salidas-alternas"
+  ],
+  "note": "I want to reach a deal with the victim"
+ },
+ {
+  "q": "Wir ziehen in die DR und wissen nicht wo wir anfangen sollen",
+  "lang": "de",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "we're moving to the DR and don't know where to start"
+ },
+ {
+  "q": "Wie macht man eine Fusion ohne so viel Steuern zu zahlen?",
+  "lang": "de",
+  "ok": [
+   "fusion-escision"
+  ],
+  "note": "how do you do a merger without paying so much tax"
+ },
+ {
+  "q": "wir ziehen mit der familie von kanada nach punta cana",
+  "lang": "de",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "we're moving our family from Canada to Punta Cana"
+ },
+ {
+  "q": "Kann jemand den Vertrag durchschauen bevor ich unterschreibe?",
+  "lang": "de",
+  "ok": [
+   "segunda-opinion"
+  ],
+  "note": "can someone review this contract before I sign"
+ },
+ {
+  "q": "ein fonds will investieren und verlangt dass wir eine SA sind",
+  "lang": "de",
+  "ok": [
+   "sas"
+  ],
+  "note": "a fund wants to invest and requires us to be an SA"
+ },
+ {
+  "q": "Ich verkaufe auf Instagram und hab keine RNC",
+  "lang": "de",
+  "ok": [
+   "formalizacion-negocio"
+  ],
+  "note": "I sell on Instagram and don't have an RNC"
+ },
+ {
+  "q": "wieviel kostet es ein auto zu importieren",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "how much does it cost to import a vehicle"
+ },
+ {
+  "q": "Wie bekomme ich eine Steuernummer für meine Firma in der DR?",
+  "lang": "de",
+  "ok": [
+   "rnc"
+  ],
+  "note": "how do I get a tax ID number for my company in DR"
+ },
+ {
+  "q": "mietvertrag fuer mne autovermietung bitte",
+  "lang": "de",
+  "ok": [
+   "rent-car"
+  ],
+  "note": "rental agreement for my car rental business"
+ },
+ {
+  "q": "Mein Grundstück liegt im Naturschutzgebiet, kann ich es verkaufen?",
+  "lang": "de",
+  "ok": [
+   "frente-mar-areas-protegidas"
+  ],
+  "note": "my lot is in a protected area, can I sell it"
+ },
+ {
+  "q": "berufung gegen ne verurteilung??",
+  "lang": "de",
+  "ok": [
+   "revision-penal"
+  ],
+  "note": "appeal to review a conviction"
+ },
+ {
+  "q": "Auto und Möbel zollfrei einführen, geht das?",
+  "lang": "de",
+  "ok": [
+   "impuestos-pensionados"
+  ],
+  "note": "duty free import of my car and furniture"
+ },
+ {
+  "q": "die EDE hat mir den strom abgestellt und ich schulde denen nix",
+  "lang": "de",
+  "ok": [
+   "servicios-publicos"
+  ],
+  "note": "the EDE cut my power and I don't owe them"
+ },
+ {
+  "q": "Leibrente gegen mein Haus in der DR",
+  "lang": "de",
+  "ok": [
+   "renta-vitalicia"
+  ],
+  "note": "life annuity in exchange for my house in DR"
+ },
+ {
+  "q": "ich bin auslaender u will dominikaner werden",
+  "lang": "de",
+  "ok": [
+   "nacionalidad"
+  ],
+  "note": "I'm a foreigner and want to become Dominican"
+ },
+ {
+  "q": "Ich hab im Ausland adoptiert und will das hier anerkennen lassen",
+  "lang": "de",
+  "ok": [
+   "adopcion-internacional"
+  ],
+  "note": "I adopted abroad and want it recognized here"
+ },
+ {
+  "q": "wie treib ihc schulden vom staat ein",
+  "lang": "de",
+  "ok": [
+   "contratos-estado"
+  ],
+  "note": "how do I collect a debt from the government"
+ },
+ {
+  "q": "Ich hab meine Hypothek abbezahlt, wie krieg ich die aus dem Grundbuch raus?",
+  "lang": "de",
+  "ok": [
+   "hipoteca"
+  ],
+  "note": "I paid off my mortgage, how do I remove it from the title"
+ },
+ {
+  "q": "steuern auf ferienvermietung in der DR",
+  "lang": "de",
+  "ok": [
+   "alquiler-vacacional"
+  ],
+  "note": "taxes on short term rental income in DR"
+ },
+ {
+  "q": "Inkassoleute sind zu mir nach Hause gekommen und haben rumgeschrien",
+  "lang": "de",
+  "ok": [
+   "cobros-abusivos"
+  ],
+  "note": "collectors came to my house to yell"
+ },
+ {
+  "q": "lizenz fuer ein geldtransfer geschaeft in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "regulatorio-financiero"
+  ],
+  "note": "remittance business licensing in the Dominican Republic"
+ },
+ {
+  "q": "Jemand hat auf meinen Namen Kredite aufgenommen und meine Bonität ruiniert",
+  "lang": "de",
+  "ok": [
+   "buro-credito"
+  ],
+  "note": "someone opened credit in my name and ruined my score"
+ },
+ {
+  "q": "mein sohn ist gestorben und ich will die fotos von seinem handy retten",
+  "lang": "de",
+  "ok": [
+   "herencia-digital"
+  ],
+  "note": "my son died and I want to recover the photos on his phone"
+ },
+ {
+  "q": "Wie viel Steuern zahle ich, wenn ich mein Haus verkaufe?",
+  "lang": "de",
+  "ok": [
+   "ganancia-capital"
+  ],
+  "note": "how much tax do I pay if I sell my house"
+ },
+ {
+  "q": "mein US pass hat nur einen nachnamen",
+  "lang": "de",
+  "ok": [
+   "misma-persona"
+  ],
+  "note": "my US passport only has one last name"
+ },
+ {
+  "q": "Auto in die Dominikanische Republik importieren",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "import a car to the Dominican Republic"
+ },
+ {
+  "q": "grundstueck als einlage ins firmenkapital einbringen",
+  "lang": "de",
+  "ok": [
+   "aporte-inmueble-sociedad"
+  ],
+  "note": "contribute a property to the company capital"
+ },
+ {
+  "q": "Meine Ex und ich haben eine Wohnung auf beide Namen und wir einigen uns nicht",
+  "lang": "de",
+  "ok": [
+   "particion-inmueble"
+  ],
+  "note": "my ex and I have an apartment in both names and can't agree"
+ },
+ {
+  "q": "hab die schulden schon bezahlt u steh immer noch schlecht bei der kreditauskunft",
+  "lang": "de",
+  "ok": [
+   "buro-credito"
+  ],
+  "note": "I already paid the debt and still show up bad on the credit bureau"
+ },
+ {
+  "q": "Wie lange hab ich Zeit, gegen ein Urteil Berufung einzulegen?",
+  "lang": "de",
+  "ok": [
+   "apelacion"
+  ],
+  "note": "how long do I have to appeal a ruling"
+ },
+ {
+  "q": "plattenvertrag pruefen lassen in der DR",
+  "lang": "de",
+  "ok": [
+   "musica-entretenimiento"
+  ],
+  "note": "record deal review in the Dominican Republic"
+ },
+ {
+  "q": "Lizenz für eine Klinik oder Apotheke in der DR",
+  "lang": "de",
+  "ok": [
+   "habilitacion-salud"
+  ],
+  "note": "license to open a clinic or pharmacy in DR"
+ },
+ {
+  "q": "ich hab eine parzelle aus der agrarreform und will einen endgueltigen titel",
+  "lang": "de",
+  "ok": [
+   "reforma-agraria"
+  ],
+  "note": "I have a land reform parcel and want a definitive title"
+ },
+ {
+  "q": "Vertrag mit einem minderjährigen Baseballspieler",
+  "lang": "de",
+  "ok": [
+   "clubes-deportivos"
+  ],
+  "note": "contract with an underage baseball player"
+ },
+ {
+  "q": "ich glaub dei mutter will mit dem kind nach puerto rico abhauen",
+  "lang": "de",
+  "ok": [
+   "impedimento-salida-menor"
+  ],
+  "note": "I think the mom is going to take the kid to Puerto Rico"
+ },
+ {
+  "q": "Ein Strommast ist auf mein Haus gefallen",
+  "lang": "de",
+  "ok": [
+   "accidente-electrico"
+  ],
+  "note": "a utility pole fell on my house"
+ },
+ {
+  "q": "kann ihc als alleinstehende frau adoptieren",
+  "lang": "de",
+  "ok": [
+   "adopcion"
+  ],
+  "note": "puedo adoptar siendo soltera"
+ },
+ {
+  "q": "Meine Lieferung hängt beim dominikanischen Zoll fest",
+  "lang": "de",
+  "ok": [
+   "aduanas"
+  ],
+  "note": "my shipment is held at Dominican customs"
+ },
+ {
+  "q": "die firma ist gegruendet aber taucht bei der DGII nicht auf",
+  "lang": "de",
+  "ok": [
+   "rnc"
+  ],
+  "note": "the company is set up but doesn't show up at DGII"
+ },
+ {
+  "q": "Wie strukturiere ich eine Investition aus dem Ausland?",
+  "lang": "de",
+  "ok": [
+   "planificacion-fiscal"
+  ],
+  "note": "structure for investing from abroad"
+ },
+ {
+  "q": "witwenrente ohne trauschein in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "conviviente-sobreviviente"
+  ],
+  "note": "common law widow pension in the Dominican Republic"
+ },
+ {
+  "q": "Zwei Makler wollen beide dieselbe Provision",
+  "lang": "de",
+  "ok": [
+   "comision-inmobiliaria"
+  ],
+  "note": "two agents claim the same commission"
+ },
+ {
+  "q": "social media account oder online business kaufen, worauf achten",
+  "lang": "de",
+  "ok": [
+   "negocio-digital-venta"
+  ],
+  "note": "buying a social media account or digital business"
+ },
+ {
+  "q": "Wie fordere ich Zahlungen vom Staat ein?",
+  "lang": "de",
+  "ok": [
+   "contratos-estado"
+  ],
+  "note": "reclamar pagos al Estado"
+ },
+ {
+  "q": "outsourcing vertrag in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "outsourcing"
+  ],
+  "note": "outsourcing agreement in the Dominican Republic"
+ },
+ {
+  "q": "AGB für meinen Onlineshop",
+  "lang": "de",
+  "ok": [
+   "comercio-electronico"
+  ],
+  "note": "terms and conditions for my online store"
+ },
+ {
+  "q": "meine krankenkasse nimmt meinen stiefsohn nicht als mitversicherten",
+  "lang": "de",
+  "ok": [
+   "dependientes-seguro"
+  ],
+  "note": "my health plan won't accept my stepson as dependent"
+ },
+ {
+  "q": "Wie beschwere ich mich über einen Notar in der DR?",
+  "lang": "de",
+  "ok": [
+   "reclamo-profesional"
+  ],
+  "note": "how do I file a complaint against a notary in the DR"
+ },
+ {
+  "q": "Insolvenzverfahren / Sanierung für eine zahlungsunfähige Firma in der DR",
+  "lang": "de",
+  "ok": [
+   "reestructuracion"
+  ],
+  "note": "court restructuring for an insolvent company in DR"
+ },
+ {
+  "q": "exklusiver vertriebsvertrag fuers ganze land",
+  "lang": "de",
+  "ok": [
+   "franquicia"
+  ],
+  "note": "exclusive distribution contract for the whole country"
+ },
+ {
+  "q": "Eine Kirche in der Dominikanischen Republik anmelden",
+  "lang": "de",
+  "ok": [
+   "iglesias"
+  ],
+  "note": "register a church in the Dominican Republic"
+ },
+ {
+  "q": "die wollen das MIPYMES zertifikat fuer nen kredit",
+  "lang": "de",
+  "ok": [
+   "mipymes-certificacion"
+  ],
+  "note": "they want the MIPYMES certificate for a loan"
+ },
+ {
+  "q": "Im Werk braucht man Schutzausrüstung, was ist Pflicht?",
+  "lang": "de",
+  "ok": [
+   "seguridad-salud-trabajo"
+  ],
+  "note": "the plant needs protective equipment"
+ },
+ {
+  "q": "ich verkauf meinen youtube kanal",
+  "lang": "de",
+  "ok": [
+   "negocio-digital-venta"
+  ],
+  "note": "I'm selling my YouTube channel"
+ },
+ {
+  "q": "Ich will einen Mitarbeiter rausschmeißen der geklaut hat, was für ein Schreiben geb ich ihm?",
+  "lang": "de",
+  "ok": [
+   "cartas-laborales"
+  ],
+  "note": "I want to fire an employee who stole, what letter do I give him"
+ },
+ {
+  "q": "der vater will unser kind nicht impfen lassen",
+  "lang": "de",
+  "ok": [
+   "desacuerdo-padres"
+  ],
+  "note": "the dad doesn't want to vaccinate our child"
+ },
+ {
+  "q": "Internationale Patentanmeldung",
+  "lang": "de",
+  "ok": [
+   "patente-exterior"
+  ],
+  "note": "international patent application"
+ },
+ {
+  "q": "genehmigung um sand oder kies abzubauen",
+  "lang": "de",
+  "ok": [
+   "mineria-agregados"
+  ],
+  "note": "permit to extract sand or gravel"
+ },
+ {
+  "q": "Einen Gesellschafter aus der Firma rauswerfen",
+  "lang": "de",
+  "ok": [
+   "modificacion"
+  ],
+  "note": "remove a partner from the company"
+ },
+ {
+  "q": "kooperationsvertrag mit einer auslaendischen NGO",
+  "lang": "de",
+  "ok": [
+   "convenios-donaciones"
+  ],
+  "note": "cooperation agreement with a foreign NGO"
+ },
+ {
+  "q": "Ich will jemanden anzeigen der seinen Hund misshandelt",
+  "lang": "de",
+  "ok": [
+   "animales-mascotas"
+  ],
+  "note": "I want to report someone who abuses their dog"
+ },
+ {
+  "q": "wie bekomm ich eine eigentumsbescheinigung vom grundbuchamt",
+  "lang": "de",
+  "ok": [
+   "certificacion-inmueble"
+  ],
+  "note": "how do I get a property certification from the land registry"
+ },
+ {
+  "q": "Ich bin auf der Baustelle gestürzt und hab mir was gebrochen",
+  "lang": "de",
+  "ok": [
+   "accidente-trabajo"
+  ],
+  "note": "I fell at the construction site and broke a bone"
+ },
+ {
+  "q": "ich will mich gegen eine anzeige wegen haeuslicher gewalt wehren",
+  "lang": "de",
+  "ok": [
+   "acusado-violencia"
+  ],
+  "note": "I want to defend myself against a domestic violence accusation"
+ },
+ {
+  "q": "Eine Firma der Gruppe in eine andere eingliedern",
+  "lang": "de",
+  "ok": [
+   "fusion-escision"
+  ],
+  "note": "fold one group company into another"
+ },
+ {
+  "q": "das geburtenregister fuer auslaender",
+  "lang": "de",
+  "ok": [
+   "nacimiento-extranjeros"
+  ],
+  "note": "the foreigners birth registry book"
+ },
+ {
+  "q": "Ich möchte eine öffentliche Urkunde beim Notar machen lassen",
+  "lang": "de",
+  "ok": [
+   "notarial"
+  ],
+  "note": "I want an authentic deed done by a notary"
+ },
+ {
+  "q": "ich will mich ueber meinen chef beschweren",
+  "lang": "de",
+  "ok": [
+   "denuncia-ministerio-trabajo"
+  ],
+  "note": "I want to file a complaint against my boss"
+ },
+ {
+  "q": "meine app verkaufen",
+  "lang": "de",
+  "ok": [
+   "negocio-digital-venta"
+  ],
+  "note": "sell my app"
+ },
+ {
+  "q": "Ich hab ein Jobangebot in der DR und will den Vertrag prüfen lassen",
+  "lang": "de",
+  "ok": [
+   "contrato-empleado"
+  ],
+  "note": "I got a job offer in the DR and want my contract reviewed"
+ },
+ {
+  "q": "das finanzamt hat mein konto gesperrt",
+  "lang": "de",
+  "ok": [
+   "cobro-coactivo-dgii"
+  ],
+  "note": "the tax office put a hold on my account"
+ },
+ {
+  "q": "Wie verhindere ich, dass mein Ex mein Kind aus der Dominikanischen Republik rausbringt?",
+  "lang": "de",
+  "ok": [
+   "impedimento-salida-menor"
+  ],
+  "note": "stop my ex from taking my child out of the Dominican Republic"
+ },
+ {
+  "q": "genehmigung vom tourismusministerium fuer unterkuenfte",
+  "lang": "de",
+  "ok": [
+   "hoteles"
+  ],
+  "note": "Ministry of Tourism permit for lodging"
+ },
+ {
+  "q": "Ich brauch einen Richter der den Bau sofort stoppt",
+  "lang": "de",
+  "ok": [
+   "referimiento"
+  ],
+  "note": "I need a judge to stop a construction right now"
+ },
+ {
+  "q": "wie wehr ich mich gegen ne falsche anzeige wg haeuslicher gewalt",
+  "lang": "de",
+  "ok": [
+   "defensa-violencia"
+  ],
+  "note": "how do I defend myself against a false domestic violence report"
+ },
+ {
+  "q": "Ich brauche eine ausführliche Geburtsurkunde für mein Visum",
+  "lang": "de",
+  "ok": [
+   "actas-civil"
+  ],
+  "note": "I need a long form birth certificate for my visa"
+ },
+ {
+  "q": "steueranwalt um gegen einen DGII bescheid vorzugehen",
+  "lang": "de",
+  "ok": [
+   "fiscal"
+  ],
+  "note": "tax lawyer to dispute a DGII assessment"
+ },
+ {
+  "q": "Wie lasse ich das Urheberrecht an meiner Musik eintragen?",
+  "lang": "de",
+  "ok": [
+   "derecho-autor"
+  ],
+  "note": "register my music copyright"
+ },
+ {
+  "q": "ihc will meine steuerliche anmeldung als selbststaendiger schliessen",
+  "lang": "de",
+  "ok": [
+   "cierre-rnc-personal"
+  ],
+  "note": "I want to close my self employed tax registration"
+ },
+ {
+  "q": "Ich brauch die Unterschrift von einem Notar legalisiert",
+  "lang": "de",
+  "ok": [
+   "notarial"
+  ],
+  "note": "I need a notary's signature legalized"
+ },
+ {
+  "q": "ich will meine mama bei meiner ARS mitversichern",
+  "lang": "de",
+  "ok": [
+   "dependientes-seguro"
+  ],
+  "note": "I want to put my mom on my ARS"
+ },
+ {
+  "q": "Ich will dass er aus der U-Haft rauskommt",
+  "lang": "de",
+  "ok": [
+   "revision-coercion"
+  ],
+  "note": "I want him out of pretrial detention"
+ },
+ {
+  "q": "Förderung für Produktion über PROINDUSTRIA in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "proindustria"
+  ],
+  "note": "manufacturing incentives through PROINDUSTRIA in the Dominican Republic"
+ },
+ {
+  "q": "ich will mein kind als mitversicherten in mne krankenversicherung aufnehmen pls",
+  "lang": "de",
+  "ok": [
+   "historial-tss"
+  ],
+  "note": "I want to add my child as a dependent in my health insurance"
+ },
+ {
+  "q": "Wie bekomme ich eine Seite mit meinem Namen aus den Suchergebnissen gelöscht?",
+  "lang": "de",
+  "ok": [
+   "derecho-olvido"
+  ],
+  "note": "get a page with my name removed from search results"
+ },
+ {
+  "q": "wie lang dauerts noch bis zur vereidigung",
+  "lang": "de",
+  "ok": [
+   "nacionalidad"
+  ],
+  "note": "how long until the oath ceremony"
+ },
+ {
+  "q": "Ich wohne im Ausland und hab Angst, dass die mein Grundstück verkaufen",
+  "lang": "de",
+  "ok": [
+   "proteccion-registral"
+  ],
+  "note": "I live abroad and I'm scared they'll sell my lot"
+ },
+ {
+  "q": "lizenz um alkohol oder tabak in die DR zu importieren",
+  "lang": "de",
+  "ok": [
+   "alcohol-tabaco"
+  ],
+  "note": "license to import liquor or tobacco into DR"
+ },
+ {
+  "q": "Wie meldet man eine Genossenschaft bei IDECOOP an?",
+  "lang": "de",
+  "ok": [
+   "cooperativa"
+  ],
+  "note": "how do you register a cooperative with IDECOOP"
+ },
+ {
+  "q": "die firma hat den namen geaendert damit sie uns nicht zahlen muss",
+  "lang": "de",
+  "ok": [
+   "cierre-empresa-trabajadores"
+  ],
+  "note": "the company changed its name so it wouldn't pay us"
+ },
+ {
+  "q": "Massenentlassungen und Abfindungen in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "reduccion-personal"
+  ],
+  "note": "layoffs and severance in the Dominican Republic"
+ },
+ {
+  "q": "neuer gesellschafter in der firma, wie trag ich ihn ein",
+  "lang": "de",
+  "ok": [
+   "modificacion"
+  ],
+  "note": "a new partner joined the company, how do I register him"
+ },
+ {
+  "q": "Was unterschreibe ich da eigentlich bei der Finanzierungsfirma?",
+  "lang": "de",
+  "ok": [
+   "revision-prestamo"
+  ],
+  "note": "what am I signing with the finance company"
+ },
+ {
+  "q": "ich brauch einen nachtrag um dei miete zu aendern",
+  "lang": "de",
+  "ok": [
+   "alquiler-gestion"
+  ],
+  "note": "I need an addendum to change the rent amount"
+ },
+ {
+  "q": "Mein Ex-Geschäftspartner hat die Firmenbücher mitgenommen und ich brauch die dringend",
+  "lang": "de",
+  "ok": [
+   "referimiento"
+  ],
+  "note": "my ex partner took the company books and I need them urgently"
+ },
+ {
+  "q": "sponsoring fuer mne liga??",
+  "lang": "de",
+  "ok": [
+   "clubes-deportivos"
+  ],
+  "note": "sponsorship for my league"
+ },
+ {
+  "q": "Ich verkaufe mein Ladenlokal",
+  "lang": "de",
+  "ok": [
+   "punto-comercial"
+  ],
+  "note": "I'm selling my business location"
+ },
+ {
+  "q": "den tod von einem verwandten im ausland hier melden",
+  "lang": "de",
+  "ok": [
+   "defuncion-exterior"
+  ],
+  "note": "report here the death of a relative abroad"
+ },
+ {
+  "q": "Die wollen mir meine Berufszulassung entziehen",
+  "lang": "de",
+  "ok": [
+   "colegios-profesionales"
+  ],
+  "note": "they want to suspend my professional license"
+ },
+ {
+  "q": "die investmentfirma ist zu u viele von uns haben geld verloren pls",
+  "lang": "de",
+  "ok": [
+   "fraude-inversiones"
+  ],
+  "note": "the investment company closed and lots of us lost money"
+ },
+ {
+  "q": "Wie bekomme ich eine Bescheinigung über meine TSS-Beiträge?",
+  "lang": "de",
+  "ok": [
+   "convenio-seguridad-social"
+  ],
+  "note": "how do I get a TSS contributions certificate"
+ },
+ {
+  "q": "sponsoringvertrag mit nem influencer in der DR",
+  "lang": "de",
+  "ok": [
+   "deportistas-artistas"
+  ],
+  "note": "sponsorship agreement for an influencer in the Dominican Republic"
+ },
+ {
+  "q": "Ich hab ein Drehbuch geschrieben und will nicht, dass es geklaut wird",
+  "lang": "de",
+  "ok": [
+   "derecho-autor"
+  ],
+  "note": "I wrote a script and don't want it stolen"
+ },
+ {
+  "q": "mein papa ist in den USA gestorben und hat hier haeuser",
+  "lang": "de",
+  "ok": [
+   "defuncion-exterior"
+  ],
+  "note": "my dad died in the US and has houses here"
+ },
+ {
+  "q": "Ich ziehe zurück in die DR und will meine Möbel mitnehmen",
+  "lang": "de",
+  "ok": [
+   "retorno"
+  ],
+  "note": "I'm moving back to the DR and want to bring my furniture"
+ },
+ {
+  "q": "genehmigung fuer eine sicherheitsfirma",
+  "lang": "de",
+  "ok": [
+   "seguridad-privada"
+  ],
+  "note": "permit for a security guard company"
+ },
+ {
+  "q": "Mein Bruder nimmt das Geld von meiner Mutter",
+  "lang": "de",
+  "ok": [
+   "adultos-mayores"
+  ],
+  "note": "my brother is taking my mom's money"
+ },
+ {
+  "q": "ich will eine klinik wegen behandlungsfehler verklagen",
+  "lang": "de",
+  "ok": [
+   "negligencia-medica"
+  ],
+  "note": "I want to sue a clinic for medical malpractice"
+ },
+ {
+  "q": "Ich will nicht, dass ihr Vater das Geld meiner Kinder verwaltet",
+  "lang": "de",
+  "ok": [
+   "fideicomiso-testamentario"
+  ],
+  "note": "I don't want their father managing my kids money"
+ },
+ {
+  "q": "wie verteidige ihc mich vor dem disziplinargericht vom verband",
+  "lang": "de",
+  "ok": [
+   "colegios-profesionales"
+  ],
+  "note": "how do I defend myself before the association's disciplinary tribunal"
+ },
+ {
+  "q": "Die Steuern und Immobilien meiner Eltern regeln",
+  "lang": "de",
+  "ok": [
+   "family-office"
+  ],
+  "note": "coordinate my parents taxes and properties"
+ },
+ {
+  "q": "klage wegen fahrlaessiger toetung in der DR, schadensersatz fuer die familie",
+  "lang": "de",
+  "ok": [
+   "muerte-familiar"
+  ],
+  "note": "wrongful death claim in the Dominican Republic"
+ },
+ {
+  "q": "Mein Mann ist im Ausland gestorben und ich brauche die Urkunde bei der Junta",
+  "lang": "de",
+  "ok": [
+   "defuncion-exterior"
+  ],
+  "note": "my husband died abroad and I need the certificate at the Junta"
+ },
+ {
+  "q": "genehmigungen fuer wachdienst firma",
+  "lang": "de",
+  "ok": [
+   "seguridad-privada"
+  ],
+  "note": "security guard company permits"
+ },
+ {
+  "q": "Ein dominikanisches Kind von Italien aus adoptieren",
+  "lang": "de",
+  "ok": [
+   "adopcion-internacional"
+  ],
+  "note": "adopting a Dominican child from Italy"
+ },
+ {
+  "q": "mitarbeiter hat sich bei der arbeit verletzt in der DR, was mach ich jetzt",
+  "lang": "de",
+  "ok": [
+   "accidente-empleador"
+  ],
+  "note": "employee injured at work in DR, what do I do"
+ },
+ {
+  "q": "Ich will, dass der Unterhalt für meinen Sohn erhöht wird",
+  "lang": "de",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "I want them to raise my son's child support"
+ },
+ {
+  "q": "hab post vom gerichtsvollzieher bekommen, wie lang hab ich zeit zu antworten",
+  "lang": "de",
+  "ok": [
+   "defensa-demanda"
+  ],
+  "note": "I got served by a marshal, how long do I have to answer"
+ },
+ {
+  "q": "Ich hab einen Lieferanten in China bezahlt und die haben nie geliefert",
+  "lang": "de",
+  "ok": [
+   "proveedor-exterior-reclamo"
+  ],
+  "note": "I paid a supplier in China and they never shipped"
+ },
+ {
+  "q": "steuerbefreiung fuer erneuerbare energien",
+  "lang": "de",
+  "ok": [
+   "incentivos-sectoriales"
+  ],
+  "note": "tax exemption for renewable energy"
+ },
+ {
+  "q": "Pro Consumidor kontrolliert meinen Laden, was muss ich wissen?",
+  "lang": "de",
+  "ok": [
+   "defensa-proconsumidor"
+  ],
+  "note": "Pro Consumidor inspection at my store"
+ },
+ {
+  "q": "wie krieg ich ne baugenehmigung wenn schon gebaut ist",
+  "lang": "de",
+  "ok": [
+   "obra-paralizada"
+  ],
+  "note": "how do I get a building permit after already building"
+ },
+ {
+  "q": "Mein Mutterschaftsgeld wurde nicht gezahlt",
+  "lang": "de",
+  "ok": [
+   "pension-afp"
+  ],
+  "note": "they didn't pay my maternity benefit"
+ },
+ {
+  "q": "papiere um im ausland einen auslaender zu heiraten",
+  "lang": "de",
+  "ok": [
+   "solteria"
+  ],
+  "note": "documents to marry a foreigner abroad"
+ },
+ {
+  "q": "Der Geldverleiher will mir mein Haus wegnehmen",
+  "lang": "de",
+  "ok": [
+   "prestamo-usura"
+  ],
+  "note": "the moneylender wants to take my house"
+ },
+ {
+  "q": "anklage wg schmuggel",
+  "lang": "de",
+  "ok": [
+   "delito-tributario"
+  ],
+  "note": "criminal charge for smuggling goods"
+ },
+ {
+  "q": "Steuern auf Krypto-Gewinne in der DR",
+  "lang": "de",
+  "ok": [
+   "cripto"
+  ],
+  "note": "taxes on cryptocurrency gains in DR"
+ },
+ {
+  "q": "ihc will mein haus schuetzen bevor ich heirate pls",
+  "lang": "de",
+  "ok": [
+   "regimen-matrimonial"
+  ],
+  "note": "I want to protect my house before I get married"
+ },
+ {
+  "q": "Ich hab schon den Handelsregistereintrag und brauch noch die RNC",
+  "lang": "de",
+  "ok": [
+   "rnc"
+  ],
+  "note": "I already have the commercial registry and still need the RNC"
+ },
+ {
+  "q": "ein familienmitglied wurde festgenommen und ich find ihn nicht",
+  "lang": "de",
+  "ok": [
+   "familiar-detenido"
+  ],
+  "note": "a family member was detained and I can't find him"
+ },
+ {
+  "q": "Ist Leihmutterschaft in der Dominikanischen Republik erlaubt?",
+  "lang": "de",
+  "ok": [
+   "gestacion"
+  ],
+  "note": "is surrogacy legal in the Dominican Republic"
+ },
+ {
+  "q": "ich bin baseballspieler und will den vertrag mit meinem agenten pruefen",
+  "lang": "de",
+  "ok": [
+   "deportistas-artistas"
+  ],
+  "note": "I'm a baseball player and want to review the contract with my agent"
+ },
+ {
+  "q": "Zwei Firmen in der Dominikanischen Republik zusammenlegen",
+  "lang": "de",
+  "ok": [
+   "fusion-escision"
+  ],
+  "note": "merge two companies in the Dominican Republic"
+ },
+ {
+  "q": "die haben mir ne foerderung gestrichen die ich bekommen hab??",
+  "lang": "de",
+  "ok": [
+   "docentes-salud-publica"
+  ],
+  "note": "they took away an incentive I was getting"
+ },
+ {
+  "q": "Mein Ex hat die Katze mitgenommen und gibt sie nicht zurück",
+  "lang": "de",
+  "ok": [
+   "animales-mascotas"
+  ],
+  "note": "my ex took the cat and won't give it back"
+ },
+ {
+  "q": "mne firma aus delaware als dominikanische firma weiterfuehren",
+  "lang": "de",
+  "ok": [
+   "redomiciliacion"
+  ],
+  "note": "continue my Delaware company as a Dominican company"
+ },
+ {
+  "q": "Digitale Geldbörse, welche Vorschriften gelten da?",
+  "lang": "de",
+  "ok": [
+   "regulatorio-financiero"
+  ],
+  "note": "digital wallet, what regulations apply"
+ },
+ {
+  "q": "drehgenehmigung in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "film permit in the Dominican Republic"
+ },
+ {
+  "q": "Wie viel Bargeld darf ich ohne Anmeldung mitbringen?",
+  "lang": "de",
+  "ok": [
+   "efectivo-aduanas"
+  ],
+  "note": "how much cash can I bring in without declaring"
+ },
+ {
+  "q": "mein einwanderungsanwalt braucht dominikanische personenstandsurkunden",
+  "lang": "de",
+  "ok": [
+   "expediente-migratorio-exterior"
+  ],
+  "note": "my immigration lawyer needs Dominican civil records"
+ },
+ {
+  "q": "Mein Antrag auf Aufenthalt wurde abgelehnt, kann ich Widerspruch einlegen?",
+  "lang": "de",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "my residency application was denied, can I appeal"
+ },
+ {
+  "q": "brauch nen dolmetscher fuers gericht in der DR",
+  "lang": "de",
+  "ok": [
+   "interprete"
+  ],
+  "note": "I need a court interpreter in the Dominican Republic"
+ },
+ {
+  "q": "Eine Privatschule in der Dominikanischen Republik eröffnen",
+  "lang": "de",
+  "ok": [
+   "educacion"
+  ],
+  "note": "open a private school in the Dominican Republic"
+ },
+ {
+  "q": "nachfolge im familienbetrieb",
+  "lang": "de",
+  "ok": [
+   "herencia-empresa"
+  ],
+  "note": "succession of the family business"
+ },
+ {
+  "q": "Ich will das Angebot verstehen, bevor ich den Job annehme",
+  "lang": "de",
+  "ok": [
+   "contrato-empleado"
+  ],
+  "note": "I want to understand the offer before accepting the job"
+ },
+ {
+  "q": "die bank will ein pfandrecht auf meine maschinen",
+  "lang": "de",
+  "ok": [
+   "garantia-mobiliaria"
+  ],
+  "note": "the bank wants a lien on my equipment"
+ },
+ {
+  "q": "Ich bin schwanger und der Vater hilft nicht",
+  "lang": "de",
+  "ok": [
+   "alimentos-embarazo"
+  ],
+  "note": "I'm pregnant and the father won't help"
+ },
+ {
+  "q": "haette gern eine zweite meinung zu dem was mein anwalt sagt",
+  "lang": "de",
+  "ok": [
+   "segunda-opinion"
+  ],
+  "note": "I'd like a second opinion on my lawyer's advice"
+ },
+ {
+  "q": "Kann ich ein Geschenk wegen Undank zurückfordern?",
+  "lang": "de",
+  "ok": [
+   "revocacion-donacion"
+  ],
+  "note": "can I take back a gift for ingratitude"
+ },
+ {
+  "q": "unsere mitarbeiter haben ne gewerkschaft gegruendet, was jetzt",
+  "lang": "de",
+  "ok": [
+   "sindicatos"
+  ],
+  "note": "our employees formed a union, what now"
+ },
+ {
+  "q": "Ich hab meinen Prozess in der DR verloren und will in Berufung gehen",
+  "lang": "de",
+  "ok": [
+   "apelacion"
+  ],
+  "note": "I lost my case in the DR and want to appeal"
+ },
+ {
+  "q": "meine songs registrieren damit ich tantiemen kriege",
+  "lang": "de",
+  "ok": [
+   "regalias-gestion-colectiva"
+  ],
+  "note": "register my songs so I can collect"
+ },
+ {
+  "q": "Wie beantrage ich, dass der festgelegte Unterhalt runtergesetzt wird?",
+  "lang": "de",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "how do I ask to lower the child support they set"
+ },
+ {
+  "q": "ich will ein auto aus den USA mitbringen",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "I want to bring a car from the United States"
+ },
+ {
+  "q": "Wie viel Steuern zahle ich, wenn ich ein Haus auf eine SRL übertrage?",
+  "lang": "de",
+  "ok": [
+   "aporte-inmueble-sociedad"
+  ],
+  "note": "how much tax do I pay to transfer a house to an SRL"
+ },
+ {
+  "q": "wie verkauf ich franchises von meinem geschaeft",
+  "lang": "de",
+  "ok": [
+   "franquicia-expansion"
+  ],
+  "note": "how do I sell franchises of my business"
+ },
+ {
+  "q": "Ich will meine Gewinne später rausholen können",
+  "lang": "de",
+  "ok": [
+   "inversion-registro"
+  ],
+  "note": "I want to be able to take my profits out later"
+ },
+ {
+  "q": "es wurden gefaelschte steuerbelege benutzt",
+  "lang": "de",
+  "ok": [
+   "delito-tributario"
+  ],
+  "note": "fake tax receipts were used"
+ },
+ {
+  "q": "Die wollen noch ein Stockwerk auf das Gebäude bauen",
+  "lang": "de",
+  "ok": [
+   "modificacion-condominio"
+  ],
+  "note": "they want to build another floor on the building"
+ },
+ {
+  "q": "wir leben unverheiratet zusammen u haben zusammen ein grundstueck gekauft",
+  "lang": "de",
+  "ok": [
+   "inmueble-pareja"
+  ],
+  "note": "we live together unmarried and bought a lot together"
+ },
+ {
+  "q": "Ich will wissen, ob dieses Jobangebot im Ausland echt ist",
+  "lang": "de",
+  "ok": [
+   "estafa-visas"
+  ],
+  "note": "I want to know if this job offer abroad is real"
+ },
+ {
+  "q": "ich will dass ein notar die schaeden an meinem haus festhaelt",
+  "lang": "de",
+  "ok": [
+   "acta-comprobacion-inmueble"
+  ],
+  "note": "I want a notary to record the damage to my house"
+ },
+ {
+  "q": "Ich will ein Grundstück kaufen um zu bauen",
+  "lang": "de",
+  "ok": [
+   "due-diligence-terreno"
+  ],
+  "note": "I want to buy a lot to build on"
+ },
+ {
+  "q": "was braucht ein auslaender um legal in der DR zu leben",
+  "lang": "de",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "what does a foreigner need to live legally in the DR"
+ },
+ {
+  "q": "Sicherheitsvertrag mit einer Wohnanlage",
+  "lang": "de",
+  "ok": [
+   "seguridad-privada"
+  ],
+  "note": "security contract with a gated community"
+ },
+ {
+  "q": "mein anwalt sagt ich kann nicht klagen ohne den mietvertrag zu registrieren",
+  "lang": "de",
+  "ok": [
+   "registro-alquiler"
+  ],
+  "note": "my lawyer says I can't sue without registering the lease"
+ },
+ {
+  "q": "Ich möchte einen Antrag auf Überprüfung stellen",
+  "lang": "de",
+  "ok": [
+   "recurso-administrativo"
+  ],
+  "note": "I want to file a request for reconsideration"
+ },
+ {
+  "q": "ich will dass mein nachname bei meinem sohn zuerst steht",
+  "lang": "de",
+  "ok": [
+   "apellidos"
+  ],
+  "note": "I want my last name to go first on my son's name"
+ },
+ {
+  "q": "Ich hab eine große Drohne gekauft, wie melde ich die an?",
+  "lang": "de",
+  "ok": [
+   "drones"
+  ],
+  "note": "I bought a big drone, how do I register it"
+ },
+ {
+  "q": "mein land fuer einen solarpark verpachten",
+  "lang": "de",
+  "ok": [
+   "antenas-vallas-solar"
+  ],
+  "note": "rent my farm for a solar park"
+ },
+ {
+  "q": "Die Stadt hat mein Geschäft in der DR dichtgemacht",
+  "lang": "de",
+  "ok": [
+   "municipal"
+  ],
+  "note": "the city council closed my business in the DR"
+ },
+ {
+  "q": "untersuchung wegen fehlverhalten am arbeitsplatz in der DR",
+  "lang": "de",
+  "ok": [
+   "investigacion-queja-acoso"
+  ],
+  "note": "workplace misconduct investigation in DR"
+ },
+ {
+  "q": "Eine Klage beim Verfassungsgericht einreichen",
+  "lang": "de",
+  "ok": [
+   "inconstitucionalidad"
+  ],
+  "note": "file a case at the Constitutional Court"
+ },
+ {
+  "q": "einen teil meines geschaefts in ne neue firma ausgliedern ?",
+  "lang": "de",
+  "ok": [
+   "fusion-escision"
+  ],
+  "note": "spin off part of my business into a new company"
+ },
+ {
+  "q": "Die Airline hat mein Gepäck in der DR verloren",
+  "lang": "de",
+  "ok": [
+   "aerolineas"
+  ],
+  "note": "the airline lost my luggage in the DR"
+ },
+ {
+  "q": "kaufvertrag mit nem auslaendischen kaeufer",
+  "lang": "de",
+  "ok": [
+   "comercio-internacional"
+  ],
+  "note": "sales contract with a foreign buyer"
+ },
+ {
+  "q": "Ich brauche noch ein Original-Zertifikat um zu verkaufen",
+  "lang": "de",
+  "ok": [
+   "duplicado-titulo"
+  ],
+  "note": "I need another original certificate to sell"
+ },
+ {
+  "q": "ich hab einen baumarkt und der bauunternehmer zahlt das material nich",
+  "lang": "de",
+  "ok": [
+   "cobro-obra"
+  ],
+  "note": "I own a hardware store and the builder won't pay for materials"
+ },
+ {
+  "q": "Mein Mann ist gestorben und die Firma zahlt nicht",
+  "lang": "de",
+  "ok": [
+   "muerte-trabajador"
+  ],
+  "note": "my husband died and the company won't pay"
+ },
+ {
+  "q": "dr dienstleister fuers event hat in letzter minute abgesagt bitte",
+  "lang": "de",
+  "ok": [
+   "eventos"
+  ],
+  "note": "the event vendor cancelled at the last minute"
+ },
+ {
+  "q": "Wie heirate ich in der DR mit Gütertrennung?",
+  "lang": "de",
+  "ok": [
+   "regimen-matrimonial"
+  ],
+  "note": "how to get married with separate property in DR"
+ },
+ {
+  "q": "die sagen die versicherung deckt das nich ab pls",
+  "lang": "de",
+  "ok": [
+   "seguro-reclamo"
+  ],
+  "note": "they say the policy doesn't cover what happened"
+ },
+ {
+  "q": "Genehmigung von der DGCINE",
+  "lang": "de",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "DGCINE permit"
+ },
+ {
+  "q": "schulden und klagen von der firma pruefen die ich kaufen will",
+  "lang": "de",
+  "ok": [
+   "due-diligence"
+  ],
+  "note": "check the debts and lawsuits of the company I'm buying"
+ },
+ {
+  "q": "Factoring-Vertrag",
+  "lang": "de",
+  "ok": [
+   "factoring"
+  ],
+  "note": "factoring contract"
+ },
+ {
+  "q": "sponsoringvertrag fuer unser wohltaetigkeits event",
+  "lang": "de",
+  "ok": [
+   "convenios-donaciones"
+  ],
+  "note": "sponsorship agreement for our charity event"
+ },
+ {
+  "q": "Die haben meine Stimme in einer Werbung benutzt",
+  "lang": "de",
+  "ok": [
+   "publicidad-imagen"
+  ],
+  "note": "they used my voice in a commercial"
+ },
+ {
+  "q": "mein auto wurde in der DR geklaut",
+  "lang": "de",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "my car was stolen in the DR"
+ },
+ {
+  "q": "Ich kauf einen SUV in den USA und will ihn herschiffen",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "buying an SUV in the US and shipping it here"
+ },
+ {
+  "q": "mne schwester will mein baby austragen",
+  "lang": "de",
+  "ok": [
+   "gestacion"
+  ],
+  "note": "my sister is going to carry my baby"
+ },
+ {
+  "q": "Wie lege ich Einspruch gegen die Steuerbewertung meines Hauses ein?",
+  "lang": "de",
+  "ok": [
+   "avaluo-dgii"
+  ],
+  "note": "how do I appeal the tax appraisal on my house"
+ },
+ {
+  "q": "was muss im vorvertrag stehen damit ich mein geld nich verliere??",
+  "lang": "de",
+  "ok": [
+   "promesa-venta"
+  ],
+  "note": "what should the promise of sale say so I don't lose my money"
+ },
+ {
+  "q": "Treuhandkonto für einen Firmenkauf",
+  "lang": "de",
+  "ok": [
+   "escrow"
+  ],
+  "note": "escrow account for buying a company"
+ },
+ {
+  "q": "mein ex ist in meinem haus geblieben und geht nich raus",
+  "lang": "de",
+  "ok": [
+   "ocupante-sin-contrato"
+  ],
+  "note": "my ex stayed in my house and won't leave"
+ },
+ {
+  "q": "Meldung an die Berufsunfallversicherung",
+  "lang": "de",
+  "ok": [
+   "accidente-empleador"
+  ],
+  "note": "reporting to the occupational risk insurance"
+ },
+ {
+  "q": "wir sind mehrere geschwister mit dem haus u einer will nicht verkaufen",
+  "lang": "de",
+  "ok": [
+   "particion-inmueble"
+  ],
+  "note": "several of us siblings own the house and one won't sell"
+ },
+ {
+  "q": "Nach dem Todesfall haben die das Bankkonto leergeräumt",
+  "lang": "de",
+  "ok": [
+   "inventario-sellos"
+  ],
+  "note": "they emptied the bank account after the death"
+ },
+ {
+  "q": "ihc will papiere mit dem namen den ich wirklich benutze",
+  "lang": "de",
+  "ok": [
+   "identidad-genero"
+  ],
+  "note": "I want documents with the name I actually use"
+ },
+ {
+  "q": "Eine Behörde hat meine Daten falsch gespeichert",
+  "lang": "de",
+  "ok": [
+   "habeas-data"
+  ],
+  "note": "a government agency has my data wrong"
+ },
+ {
+  "q": "ich will ein stripe konto und die akzeptieren die DR nicht",
+  "lang": "de",
+  "ok": [
+   "empresa-exterior-digital"
+  ],
+  "note": "I want a Stripe account and they don't accept DR"
+ },
+ {
+  "q": "Rechtekette für meinen Film",
+  "lang": "de",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "chain of title for my movie"
+ },
+ {
+  "q": "bewaehrung fuer einen verwandten in einem dominikanischen gefaengnis bitte",
+  "lang": "de",
+  "ok": [
+   "ejecucion-pena"
+  ],
+  "note": "parole for a relative in a Dominican prison"
+ },
+ {
+  "q": "Ich bin nicht einverstanden mit dem Wert, den der Zoll für meine Ware angesetzt hat",
+  "lang": "de",
+  "ok": [
+   "mercancia-retenida"
+  ],
+  "note": "I don't agree with the value Customs put on my goods"
+ },
+ {
+  "q": "die plattform will mehr geld damit sie meine auszahlung freigibt",
+  "lang": "de",
+  "ok": [
+   "estafa-inversion"
+  ],
+  "note": "the platform wants more money to release my withdrawal"
+ },
+ {
+  "q": "Ich will als Kleinunternehmen an den Staat verkaufen",
+  "lang": "de",
+  "ok": [
+   "certificacion-mipymes"
+  ],
+  "note": "I want to sell to the government as a small business"
+ },
+ {
+  "q": "die sterbeurkunde ist aus new york, gilt die hier?",
+  "lang": "de",
+  "ok": [
+   "defuncion-exterior"
+  ],
+  "note": "the death certificate is from New York, is it valid here"
+ },
+ {
+  "q": "Als Ausländer mit meiner Familie in die DR ziehen",
+  "lang": "de",
+  "ok": [
+   "relocalizacion"
+  ],
+  "note": "moving to DR as a foreigner with my family"
+ },
+ {
+  "q": "mne ex und ich haben unterschrieben und wollen uns ohne streit scheiden lassen pls",
+  "lang": "de",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "my ex and I signed and want a divorce without a fight"
+ },
+ {
+  "q": "Wie adoptiere ich in der Dominikanischen Republik?",
+  "lang": "de",
+  "ok": [
+   "adopcion"
+  ],
+  "note": "how do I adopt in the Dominican Republic"
+ },
+ {
+  "q": "die haben mein exequatur abgelehnt",
+  "lang": "de",
+  "ok": [
+   "exequatur-profesional"
+  ],
+  "note": "they denied my exequatur"
+ },
+ {
+  "q": "Meine Marke ist zehn Jahre alt und muss verlängert werden",
+  "lang": "de",
+  "ok": [
+   "marca-gestion"
+  ],
+  "note": "renew my ten year old trademark"
+ },
+ {
+  "q": "vertraege fuer meinen film",
+  "lang": "de",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "contracts for my movie"
+ },
+ {
+  "q": "Ich weiß nicht, bei welchem Gericht meine Akte liegt",
+  "lang": "de",
+  "ok": [
+   "copias-expedientes"
+  ],
+  "note": "I don't know which court has my case file"
+ },
+ {
+  "q": "wie beschwer ich mich bei der stadt wegen dem muell",
+  "lang": "de",
+  "ok": [
+   "municipal"
+  ],
+  "note": "how do I complain to the city about garbage"
+ },
+ {
+  "q": "Die 80/20-Regel, was ist das?",
+  "lang": "de",
+  "ok": [
+   "personal-extranjero-8020"
+  ],
+  "note": "the 80/20 rule"
+ },
+ {
+  "q": "hab jemandem geld zum aufbewahren gegeben u der gibts nicht zurueck",
+  "lang": "de",
+  "ok": [
+   "estafa-abuso-confianza"
+  ],
+  "note": "I gave someone money to hold and they won't give it back"
+ },
+ {
+  "q": "Ich wurde auf einer Krypto-Plattform abgezockt",
+  "lang": "de",
+  "ok": [
+   "cripto"
+  ],
+  "note": "I got scammed on a crypto platform"
+ },
+ {
+  "q": "ich will steuererklaerungen korrigieren die ich falsch abgegeben hab",
+  "lang": "de",
+  "ok": [
+   "regularizacion-fiscal"
+  ],
+  "note": "I want to amend returns I filed wrong"
+ },
+ {
+  "q": "Wie lösche ich einen Eintrag im Strafregister in der Dominikanischen Republik?",
+  "lang": "de",
+  "ok": [
+   "retiro-ficha"
+  ],
+  "note": "how do I clear a criminal record in the Dominican Republic"
+ },
+ {
+  "q": "vertrag mit der location fuer meine hochzeit",
+  "lang": "de",
+  "ok": [
+   "eventos"
+  ],
+  "note": "contract with the venue for my wedding"
+ },
+ {
+  "q": "Ich hab bei einer Versteigerung gekauft und die rücken es nicht raus",
+  "lang": "de",
+  "ok": [
+   "subasta-judicial"
+  ],
+  "note": "I bought at auction and they won't hand it over"
+ },
+ {
+  "q": "dei haben mein haus mit ner gefaelschten unterschrift ueberschrieben ?",
+  "lang": "de",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "they transferred my house with a fake signature"
+ },
+ {
+  "q": "IT-Wartungsvertrag",
+  "lang": "de",
+  "ok": [
+   "contrato-tecnologia"
+  ],
+  "note": "IT maintenance contract"
+ },
+ {
+  "q": "die DGII hat mein haus viel zu hoch bewertet",
+  "lang": "de",
+  "ok": [
+   "avaluo-dgii"
+  ],
+  "note": "the DGII appraised my house way too high"
+ },
+ {
+  "q": "Er versteckt Geld und gemeinsames Vermögen",
+  "lang": "de",
+  "ok": [
+   "proteccion-bienes-conyuge"
+  ],
+  "note": "he's hiding money and marital property"
+ },
+ {
+  "q": "beratung um mein erbe zu regeln bevor ich sterbe",
+  "lang": "de",
+  "ok": [
+   "plan-patrimonial"
+  ],
+  "note": "advice to organize my estate before I die"
+ },
+ {
+  "q": "Woher weiß ich, ob ich das patentieren kann?",
+  "lang": "de",
+  "ok": [
+   "busqueda-patente"
+  ],
+  "note": "how do I know if I can patent this"
+ },
+ {
+  "q": "die versicherung hat viel weniger gezahlt als der schaden wert ist",
+  "lang": "de",
+  "ok": [
+   "seguro-reclamo"
+  ],
+  "note": "the insurance paid way less than the damage is worth"
+ },
+ {
+  "q": "Bei der DGII meine Steuern zurückfordern",
+  "lang": "de",
+  "ok": [
+   "reembolso-impuestos"
+  ],
+  "note": "ask DGII to refund my taxes"
+ },
+ {
+  "q": "investitionsvertrag ohne offizieller gesellschafter zu sein",
+  "lang": "de",
+  "ok": [
+   "socio-inversionista"
+  ],
+  "note": "investment contract without being a formal partner"
+ },
+ {
+  "q": "Kann ich mich per Vollmacht scheiden lassen, ohne in die DR zu reisen?",
+  "lang": "de",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "can I divorce through a power of attorney without traveling to DR"
+ },
+ {
+  "q": "mein name steht auf zwei dokumenten unterschiedlich",
+  "lang": "de",
+  "ok": [
+   "notoriedad"
+  ],
+  "note": "my name appears differently on two documents"
+ },
+ {
+  "q": "Ich kaufe vom Plan und will meine Anzahlung absichern",
+  "lang": "de",
+  "ok": [
+   "promesa-venta"
+  ],
+  "note": "I'm buying off plan and want to protect my down payment"
+ },
+ {
+  "q": "hab ne versteigerung gewonnen und die geben das haus nicht raus",
+  "lang": "de",
+  "ok": [
+   "subasta-inmueble"
+  ],
+  "note": "I won an auction and they won't hand over the house"
+ },
+ {
+  "q": "Wir wollen eine Eigentümergemeinschaft gründen",
+  "lang": "de",
+  "ok": [
+   "asociacion-residencial"
+  ],
+  "note": "we want to form a homeowners association"
+ },
+ {
+  "q": "ich brauch einen gerichtsvollzieher der eine mitteilung zustellt",
+  "lang": "de",
+  "ok": [
+   "acto-alguacil"
+  ],
+  "note": "I need a bailiff to serve a notice"
+ },
+ {
+  "q": "Prüfen ob ich patentierte Technik benutze",
+  "lang": "de",
+  "ok": [
+   "busqueda-patente"
+  ],
+  "note": "check if I'm using patented technology"
+ },
+ {
+  "q": "ich will einen marktplatz fuer verkaeufer aufbauen",
+  "lang": "de",
+  "ok": [
+   "plataformas-intermediacion"
+  ],
+  "note": "I want to build a marketplace for sellers"
+ },
+ {
+  "q": "Notfall als Tourist in der DR, brauche sofort einen Anwalt!!",
+  "lang": "de",
+  "ok": [
+   "emergencia-extranjero"
+  ],
+  "note": "tourist emergency in DR, need a lawyer now"
+ },
+ {
+  "q": "ich brauch eine bestaetigung dass die schuld erledigt ist",
+  "lang": "de",
+  "ok": [
+   "carta-saldo"
+  ],
+  "note": "I need a release of the debt"
+ },
+ {
+  "q": "Genehmigungen und PPA für ein Solarprojekt in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "energia"
+  ],
+  "note": "solar project permits and PPA in the Dominican Republic"
+ },
+ {
+  "q": "wer zahlt die abfindung wenn ihc die firma verkaufe ?",
+  "lang": "de",
+  "ok": [
+   "sustitucion-empleador"
+  ],
+  "note": "who pays severance if I sell the company"
+ },
+ {
+  "q": "Das Umweltministerium hat meinen Bau am Strand gestoppt",
+  "lang": "de",
+  "ok": [
+   "frente-mar-areas-protegidas"
+  ],
+  "note": "the Environment Ministry stopped my construction on the beach"
+ },
+ {
+  "q": "kollektivmarke fuer einen verband in der DR",
+  "lang": "de",
+  "ok": [
+   "marca-colectiva"
+  ],
+  "note": "collective trademark for an association in DR"
+ },
+ {
+  "q": "Mir sind die NCF-Belege ausgegangen und ich weiß nicht, wie ich neue krieg",
+  "lang": "de",
+  "ok": [
+   "ncf"
+  ],
+  "note": "I ran out of NCF receipts and don't know how to get more"
+ },
+ {
+  "q": "einen widerspruch auf ne immobilie eintragen",
+  "lang": "de",
+  "ok": [
+   "proteccion-registral"
+  ],
+  "note": "put an objection on a property"
+ },
+ {
+  "q": "Wie lange dauert eine einvernehmliche Scheidung in Santo Domingo?",
+  "lang": "de",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "how long does an amicable divorce take in Santo Domingo"
+ },
+ {
+  "q": "namensaenderung fuer trans personen in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "identidad-genero"
+  ],
+  "note": "transgender name change in the Dominican Republic"
+ },
+ {
+  "q": "Meine Firma hat Kunden im Ausland, gilt da die Freihandelszone?",
+  "lang": "de",
+  "ok": [
+   "zona-franca-servicios"
+  ],
+  "note": "my company serves foreign clients, does free zone apply"
+ },
+ {
+  "q": "zusammenlebensvertrag mit meinem partner in der DR",
+  "lang": "de",
+  "ok": [
+   "union-libre"
+  ],
+  "note": "cohabitation agreement with my partner in the Dominican Republic"
+ },
+ {
+  "q": "Ich hatte als Tourist einen Unfall in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "turistas-emergencia"
+  ],
+  "note": "I had an accident as a tourist in the Dominican Republic"
+ },
+ {
+  "q": "beschwerde gegen einen fachmann bei seiner kammer einreichen",
+  "lang": "de",
+  "ok": [
+   "colegios-profesionales"
+  ],
+  "note": "file a complaint against a professional with their association"
+ },
+ {
+  "q": "Meine Firma kauft bei der Mutterfirma ein, muss ich da was beachten?",
+  "lang": "de",
+  "ok": [
+   "precios-transferencia"
+  ],
+  "note": "my company buys from the parent company"
+ },
+ {
+  "q": "altes familienland mit vielen erben in der DR",
+  "lang": "de",
+  "ok": [
+   "sucesion-antigua"
+  ],
+  "note": "old family land with many heirs in DR"
+ },
+ {
+  "q": "Wer bekommt mein Rentenguthaben wenn ich sterbe?",
+  "lang": "de",
+  "ok": [
+   "beneficiarios"
+  ],
+  "note": "who gets my pension fund if I die"
+ },
+ {
+  "q": "wie verhandel ihc meinen bonus und anteile",
+  "lang": "de",
+  "ok": [
+   "ejecutivos"
+  ],
+  "note": "how do I negotiate my bonus and shares"
+ },
+ {
+  "q": "Mahnschreiben von einem Anwalt unterschrieben",
+  "lang": "de",
+  "ok": [
+   "cobro"
+  ],
+  "note": "collection letter signed by a lawyer"
+ },
+ {
+  "q": "ich brauch ne genehmigung fuer ne exhumierung",
+  "lang": "de",
+  "ok": [
+   "cementerio-exhumacion"
+  ],
+  "note": "I need an exhumation permit"
+ },
+ {
+  "q": "Meine Tochter wurde ungerecht von der Schule geworfen",
+  "lang": "de",
+  "ok": [
+   "acoso-escolar"
+  ],
+  "note": "my daughter was expelled unfairly"
+ },
+ {
+  "q": "wahlergebnisse anfechten in der dominikanischen republik",
+  "lang": "de",
+  "ok": [
+   "partidos"
+  ],
+  "note": "challenge election results in the Dominican Republic"
+ },
+ {
+  "q": "Förderung für Landwirtschafts- oder Industrieprojekte",
+  "lang": "de",
+  "ok": [
+   "incentivos-sectoriales"
+  ],
+  "note": "incentives for farming or industrial projects"
+ },
+ {
+  "q": "mne geschwister und ich streiten uns wer sich um mama kuemmert bitte",
+  "lang": "de",
+  "ok": [
+   "mediacion-familiar"
+  ],
+  "note": "my siblings and I can't agree on caring for mom"
+ },
+ {
+  "q": "Gerade sind Fälschungen von meinem Produkt aufgetaucht",
+  "lang": "de",
+  "ok": [
+   "medidas-frontera"
+  ],
+  "note": "knockoffs of my product just arrived"
+ },
+ {
+  "q": "wir wollen eine spar und kreditgenossenschaft gruenden",
+  "lang": "de",
+  "ok": [
+   "cooperativa"
+  ],
+  "note": "we want to set up a savings and credit cooperative"
+ },
+ {
+  "q": "Mein Partner ist gestorben, bevor er das Baby anerkannt hat",
+  "lang": "de",
+  "ok": [
+   "paternidad-post-mortem"
+  ],
+  "note": "my partner died before acknowledging the baby"
+ },
+ {
+  "q": "wir wollen die finca in gleiche teile aufteilen",
+  "lang": "de",
+  "ok": [
+   "particion-inmueble"
+  ],
+  "note": "we want to divide the farm in equal parts"
+ },
+ {
+  "q": "Die Inkassoleute rufen ständig bei meiner Arbeit und meiner Familie an",
+  "lang": "de",
+  "ok": [
+   "cobros-abusivos"
+  ],
+  "note": "collectors keep calling my workplace and family"
+ },
+ {
+  "q": "steuererstattung von der DGII",
+  "lang": "de",
+  "ok": [
+   "reembolso-impuestos"
+  ],
+  "note": "tax refund from DGII"
+ },
+ {
+  "q": "abgeschoben worden, eintrag im register und reisen aus der DR",
+  "lang": "de",
+  "ok": [
+   "deportados-reinsercion"
+  ],
+  "note": "deportee record and travel from DR"
+ },
+ {
+  "q": "Er hat das Geld vom Verkauf behalten",
+  "lang": "de",
+  "ok": [
+   "abuso-poder"
+  ],
+  "note": "he kept the money from the sale"
+ },
+ {
+  "q": "wieviel steuern zahl ich wenn ich ein haus erbe",
+  "lang": "de",
+  "ok": [
+   "impuesto-sucesoral"
+  ],
+  "note": "how much tax do I pay to inherit a house"
+ },
+ {
+  "q": "Ich hab ein Geschäft samt Mitarbeitern gekauft",
+  "lang": "de",
+  "ok": [
+   "sustitucion-empleador"
+  ],
+  "note": "I bought a business along with its employees"
+ },
+ {
+  "q": "kredit von nem privaten geldverleiher, worauf muss ich aufpassen",
+  "lang": "de",
+  "ok": [
+   "revision-prestamo"
+  ],
+  "note": "loan from a private lender, what should I look out for"
+ },
+ {
+  "q": "Mein ausländisches Diplom anerkennen lassen um in der DR als Arzt zu arbeiten",
+  "lang": "de",
+  "ok": [
+   "exequatur-profesional"
+  ],
+  "note": "validate my foreign degree to work as a doctor in DR"
+ },
+ {
+  "q": "wie lass ich meine noten aus den USA bei Minerd anerkennen",
+  "lang": "de",
+  "ok": [
+   "convalidacion-estudios"
+  ],
+  "note": "how do I get my US grades recognized by Minerd"
+ },
+ {
+  "q": "Ich brauche ein Dokument notariell beglaubigt und ins Ausland geschickt",
+  "lang": "de",
+  "ok": [
+   "notarial"
+  ],
+  "note": "I need a document notarized and sent abroad"
+ },
+ {
+  "q": "wie melde ich die arbeitsordnung beim ministerium an",
+  "lang": "de",
+  "ok": [
+   "politicas-empresa"
+  ],
+  "note": "how do I register the work rules with the Ministry"
+ },
+ {
+  "q": "Wir sind zusammengezogen und wollen klar regeln wer was zahlt",
+  "lang": "de",
+  "ok": [
+   "union-libre"
+  ],
+  "note": "we moved in together and want to be clear about who pays what"
+ },
+ {
+  "q": "ich will mein geld kriegen bevor dei das erbe aufteilen??",
+  "lang": "de",
+  "ok": [
+   "acreedor-sucesion"
+  ],
+  "note": "I want to get paid before they split the inheritance"
+ },
+ {
+  "q": "Ich sitz wegen Unterhalt im Knast und will raus",
+  "lang": "de",
+  "ok": [
+   "demandado-pension"
+  ],
+  "note": "I'm in jail for child support and want to get out"
+ },
+ {
+  "q": "dei staatsanwaltschaft will die unterlagen von meiner firma bitte",
+  "lang": "de",
+  "ok": [
+   "penal-economico"
+  ],
+  "note": "the Attorney General's office requested my company's documents"
+ },
+ {
+  "q": "Ich hab durch schlechte Anlageberatung in der DR Geld verloren",
+  "lang": "de",
+  "ok": [
+   "inversionista-reclamo"
+  ],
+  "note": "I lost money due to bad investment advice in the DR"
+ },
+ {
+  "q": "ich wohn in new york und muss eine vollmacht fuer die DR machen",
+  "lang": "de",
+  "ok": [
+   "poder"
+  ],
+  "note": "I live in New York and need to give a power of attorney for the DR"
+ },
+ {
+  "q": "Ich will eine Sicherheitsfirma aufmachen",
+  "lang": "de",
+  "ok": [
+   "seguridad-privada"
+  ],
+  "note": "I want to open a security company"
+ },
+ {
+  "q": "dei nehmen sachen aus dem haus vom verstorbenen mit??",
+  "lang": "de",
+  "ok": [
+   "inventario-sellos"
+  ],
+  "note": "they're taking stuff from the dead person's house"
+ },
+ {
+  "q": "Die Gesellschafter haben beschlossen, das Geschäft zu schließen",
+  "lang": "de",
+  "ok": [
+   "disolucion"
+  ],
+  "note": "the partners decided to close the business"
+ },
+ {
+  "q": "mein sohn wurde im urlaub in dr dominikanischen republik verhaftet??",
+  "lang": "de",
+  "ok": [
+   "emergencia-extranjero"
+  ],
+  "note": "my son was arrested on vacation in the Dominican Republic"
+ },
+ {
+  "q": "App mit allen Nutzern verkaufen",
+  "lang": "de",
+  "ok": [
+   "negocio-digital-venta"
+  ],
+  "note": "sell an app with its users"
+ },
+ {
+  "q": "ihc leih mir geld von meiner eigenen firma pls",
+  "lang": "de",
+  "ok": [
+   "dividendos-socios"
+  ],
+  "note": "I borrow money from my company"
+ },
+ {
+  "q": "Ich werde des Schmuggels beschuldigt",
+  "lang": "de",
+  "ok": [
+   "delito-tributario"
+  ],
+  "note": "smuggling accusation"
+ },
+ {
+  "q": "meinen verein beim verband anmelden",
+  "lang": "de",
+  "ok": [
+   "clubes-deportivos"
+  ],
+  "note": "register my club with the federation"
+ },
+ {
+  "q": "Die Genossenschaft gibt mir meine Ersparnisse nicht zurück",
+  "lang": "de",
+  "ok": [
+   "entidad-en-liquidacion"
+  ],
+  "note": "the cooperative won't give back my savings"
+ },
+ {
+  "q": "wieviel zahl ich wenn ich meine tage in der DR ueberzogen hab",
+  "lang": "de",
+  "ok": [
+   "recurso-migratorio"
+  ],
+  "note": "how much do I pay for overstaying my days in the DR"
+ },
+ {
+  "q": "Die JCE will meine Cédula nicht erneuern",
+  "lang": "de",
+  "ok": [
+   "cedula-problemas"
+  ],
+  "note": "the JCE won't renew my cedula"
+ },
+ {
+  "q": "ich will eine richtlinie gegen belaestigung am arbeitsplatz",
+  "lang": "de",
+  "ok": [
+   "politicas-empresa"
+  ],
+  "note": "I want an anti harassment policy at work"
+ },
+ {
+  "q": "Ich hab eine IAD-Parzelle geerbt",
+  "lang": "de",
+  "ok": [
+   "reforma-agraria"
+  ],
+  "note": "I inherited an IAD parcel"
+ },
+ {
+  "q": "das restaurant gibt das trinkgeld nur den managern",
+  "lang": "de",
+  "ok": [
+   "propina-legal"
+  ],
+  "note": "the restaurant only gives the tips to the managers"
+ },
+ {
+  "q": "Wie gründe ich einen gemeinnützigen Verein in der Dominikanischen Republik?",
+  "lang": "de",
+  "ok": [
+   "asfl"
+  ],
+  "note": "how do I start a nonprofit in the Dominican Republic"
+ },
+ {
+  "q": "meine oma schafft es nicht mehr und jemand muss sihc um ihre rente kuemmern",
+  "lang": "de",
+  "ok": [
+   "tutela"
+  ],
+  "note": "my grandma can't manage anymore and someone has to handle her pension"
+ },
+ {
+  "q": "Dem Finanzamt melden, dass meine Firma inaktiv ist",
+  "lang": "de",
+  "ok": [
+   "cese-temporal"
+  ],
+  "note": "notify the tax office my company is inactive"
+ },
+ {
+  "q": "meine frau wird auf der polizeiwache festgehalten",
+  "lang": "de",
+  "ok": [
+   "familiar-detenido"
+  ],
+  "note": "my wife is being held at the police station"
+ },
+ {
+  "q": "Da ist ein Vertrag aufgetaucht, den ich nie unterschrieben hab",
+  "lang": "de",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "a contract I never signed showed up"
+ },
+ {
+  "q": "meine erfindung in den USA patentieren",
+  "lang": "de",
+  "ok": [
+   "patente-exterior"
+  ],
+  "note": "patent my invention in the United States"
+ },
+ {
+  "q": "Mein Arbeitgeber zahlt mir seit Monaten kein Gehalt",
+  "lang": "de",
+  "ok": [
+   "salarios-atrasados"
+  ],
+  "note": "my employer has not paid my salary for months"
+ },
+ {
+  "q": "mein auto wurde geklaut",
+  "lang": "de",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "my car got stolen"
+ },
+ {
+  "q": "Er sagt, das Baby ist nicht von ihm",
+  "lang": "de",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "he denies the baby is his"
+ },
+ {
+  "q": "wie mach ihc einen vorvertrag waehrend ich auf den kredit warte ?",
+  "lang": "de",
+  "ok": [
+   "promesa-venta"
+  ],
+  "note": "how do I do a promise of sale while I get the loan"
+ },
+ {
+  "q": "Ich will ein Geldtransfergeschäft aufmachen",
+  "lang": "de",
+  "ok": [
+   "regulatorio-financiero"
+  ],
+  "note": "I want to open a remittance business"
+ },
+ {
+  "q": "die ARS zahlt mein krankengeld nicht",
+  "lang": "de",
+  "ok": [
+   "pension-afp"
+  ],
+  "note": "the ARS won't pay my sick leave benefit"
+ },
+ {
+  "q": "Ich hab Geld in einem Schneeballsystem verloren",
+  "lang": "de",
+  "ok": [
+   "fraude-inversiones"
+  ],
+  "note": "I lost money in an investment scheme"
+ },
+ {
+  "q": "hab nach der bauchstraffung furchtbare narben",
+  "lang": "de",
+  "ok": [
+   "cirugia-estetica"
+  ],
+  "note": "I was left with horrible scars after my tummy tuck"
+ },
+ {
+  "q": "Der Supermarkt nimmt mein Produkt nicht ohne Gesundheitsregistrierung",
+  "lang": "de",
+  "ok": [
+   "registro-sanitario"
+  ],
+  "note": "the supermarket won't take my product without a sanitary registration"
+ },
+ {
+  "q": "softwareentwicklungsvertrag in der DR",
+  "lang": "de",
+  "ok": [
+   "contrato-tecnologia"
+  ],
+  "note": "software development agreement in the Dominican Republic"
+ },
+ {
+  "q": "Wie schütze ich das Familienvermögen mit einer Firma?",
+  "lang": "de",
+  "ok": [
+   "holding-familiar"
+  ],
+  "note": "how do I protect the family wealth with a company"
+ },
+ {
+  "q": "wieviel steuern um mein auto in die DR zu bringen",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "how much tax to bring my vehicle to DR"
+ },
+ {
+  "q": "Einen Vormund für meinen behinderten Sohn bestimmen",
+  "lang": "de",
+  "ok": [
+   "tutor-testamentario"
+  ],
+  "note": "name a guardian for my disabled son"
+ },
+ {
+  "q": "wie entzieh ich einem gewalttaetigen vater das sorgerecht",
+  "lang": "de",
+  "ok": [
+   "autoridad-parental"
+  ],
+  "note": "how do I remove parental rights from an abusive father"
+ },
+ {
+  "q": "Die ziehen mir die AFP vom Lohn ab, zahlen sie aber nicht ein",
+  "lang": "de",
+  "ok": [
+   "empleador-no-paga-tss"
+  ],
+  "note": "they deduct the AFP from my pay but don't pay it"
+ },
+ {
+  "q": "ich will meine stieftochter adoptieren",
+  "lang": "de",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ],
+  "note": "I want to adopt my stepdaughter"
+ },
+ {
+  "q": "Ich hab eine Carta Constancia und will jetzt endlich den richtigen Titel",
+  "lang": "de",
+  "ok": [
+   "deslinde"
+  ],
+  "note": "I have a carta constancia and want my final title"
+ },
+ {
+  "q": "wir brauchen eine Satzung für die Eigentümergemeinschaft",
+  "lang": "de",
+  "ok": [
+   "asociacion-residencial"
+  ],
+  "note": "we want bylaws for the owners association"
+ },
+ {
+  "q": "familienverfassung fuer unsere firma",
+  "lang": "de",
+  "ok": [
+   "herencia-empresa"
+  ],
+  "note": "family protocol for the company"
+ },
+ {
+  "q": "die wollen mir das sorgerecht wegnehmen, ich werd verklagt",
+  "lang": "de",
+  "ok": [
+   "autoridad-parental"
+  ],
+  "note": "I'm being sued to take away my parental rights"
+ },
+ {
+  "q": "Angeblich ist das Geld als herrenlos an die Zentralbank gegangen",
+  "lang": "de",
+  "ok": [
+   "cuenta-inactiva"
+  ],
+  "note": "they say the money went to the Central Bank as abandoned"
+ },
+ {
+  "q": "Wem gehören eigentlich die Straßen in unserer Wohnanlage?",
+  "lang": "de",
+  "ok": [
+   "asociacion-residencial"
+  ],
+  "note": "who owns the streets in the gated community"
+ },
+ {
+  "q": "vertrag um ein kleines geschaeft zu uebergeben",
+  "lang": "de",
+  "ok": [
+   "punto-comercial"
+  ],
+  "note": "contract to transfer a small business"
+ },
+ {
+  "q": "meine tochter (17) wird beschuldigt was geklaut zu haben",
+  "lang": "de",
+  "ok": [
+   "adolescente-penal"
+  ],
+  "note": "my 17 year old daughter is accused of theft"
+ },
+ {
+  "q": "Wie finde ich raus, ob mein Vater in der DR ein Testament hinterlassen hat?",
+  "lang": "de",
+  "ok": [
+   "busqueda-testamento"
+  ],
+  "note": "find out if my father left a will in DR"
+ },
+ {
+  "q": "Mein Mann ist gestorben und hat kein Testament gemacht",
+  "lang": "de",
+  "ok": [
+   "sucesion"
+  ],
+  "note": "my husband died without a will"
+ },
+ {
+  "q": "bescheinigung fuer auslaendische direktinvestition in der DR, wie bekomm ich die",
+  "lang": "de",
+  "ok": [
+   "inversion-registro"
+  ],
+  "note": "foreign direct investment registration certificate in DR"
+ },
+ {
+  "q": "will mehr unterhalt weil mein kind jetzt an der uni is",
+  "lang": "de",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "I want more support because my kid started university"
+ },
+ {
+  "q": "Ich muss in der DR einem Mitarbeiter kündigen und die Abfindung ausrechnen",
+  "lang": "de",
+  "ok": [
+   "cartas-laborales"
+  ],
+  "note": "I need to terminate an employee in DR and calculate severance"
+ },
+ {
+  "q": "Ich brauche eine Ratenzahlung beim dominikanischen Finanzamt",
+  "lang": "de",
+  "ok": [
+   "regularizacion-fiscal"
+  ],
+  "note": "I need a payment plan with the Dominican tax office"
+ },
+ {
+  "q": "brauche eine anzeige bei der polizei wegen diebstahl fuer die versicherung",
+  "lang": "de",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "I need a police report for theft to claim insurance"
+ },
+ {
+  "q": "testament aus nem anderen land aber das haus is hier",
+  "lang": "de",
+  "ok": [
+   "sucesion-internacional"
+  ],
+  "note": "will made in another country with property here"
+ },
+ {
+  "q": "Einwilligung für E-Mail-Werbung bei meinen Kunden, wie mach ich das richtig?",
+  "lang": "de",
+  "ok": [
+   "marketing-directo"
+  ],
+  "note": "email marketing consent for my customers"
+ },
+ {
+  "q": "Ich arbeite seit Jahren mit Dienstleistungsvertrag und hatte nie Urlaub",
+  "lang": "de",
+  "ok": [
+   "falso-independiente"
+  ],
+  "note": "years on a services contract and never had vacation"
+ },
+ {
+  "q": "wir erben, aber die erben wohnen in verschiedenen laendern",
+  "lang": "de",
+  "ok": [
+   "sucesion-internacional"
+  ],
+  "note": "we're heirs in several countries"
+ },
+ {
+  "q": "wohn in kanada u will ne villa kaufen ohne hinzufliegen",
+  "lang": "de",
+  "ok": [
+   "compra-extranjeros"
+  ],
+  "note": "I live in Canada and want to buy a villa without traveling"
+ },
+ {
+  "q": "Ich brauche einen Anwalt, der die offenen Rechnungen meiner Firma eintreibt",
+  "lang": "de",
+  "ok": [
+   "cartera-cobros"
+  ],
+  "note": "I need a lawyer to collect my company's invoices"
+ },
+ {
+  "q": "Die Bank will die RNC von der Firma und ich hab die nicht",
+  "lang": "de",
+  "ok": [
+   "rnc"
+  ],
+  "note": "the bank is asking for the company RNC and I don't have it"
+ },
+ {
+  "q": "stelle meinen ersten mitarbeiter ein und brauch nen arbeitsvertrag",
+  "lang": "de",
+  "ok": [
+   "laboral"
+  ],
+  "note": "I'm hiring my first employee and need an employment contract"
+ },
+ {
+  "q": "leasing fuer computer",
+  "lang": "de",
+  "ok": [
+   "leasing"
+  ],
+  "note": "operating lease for computers"
+ },
+ {
+  "q": "Ich wurde wegen meiner Behinderung rausgeschmissen",
+  "lang": "de",
+  "ok": [
+   "discapacidad"
+  ],
+  "note": "I was fired because of my disability"
+ },
+ {
+  "q": "Mein Vater ist bei einem Autounfall gestorben, wir wollen Schadensersatz",
+  "lang": "de",
+  "ok": [
+   "muerte-por-accidente"
+  ],
+  "note": "my father died in a car accident and we want to file a claim"
+ },
+ {
+  "q": "ich wurde in der DR gekuendigt obwohl ich schwanger bin",
+  "lang": "de",
+  "ok": [
+   "maternidad"
+  ],
+  "note": "I was fired while pregnant in the DR"
+ },
+ {
+  "q": "anerkennung von schulabschluss aus dem ausland in der DR",
+  "lang": "de",
+  "ok": [
+   "convalidacion-estudios"
+  ],
+  "note": "equivalence of foreign school studies in the Dominican Republic"
+ },
+ {
+  "q": "Verwandte räumen das Haus von meinem verstorbenen Vater leer",
+  "lang": "de",
+  "ok": [
+   "inventario-sellos"
+  ],
+  "note": "relatives are taking things from my late father's house"
+ },
+ {
+  "q": "Der Bauträger gibt mir meine Anzahlung nicht zurück",
+  "lang": "de",
+  "ok": [
+   "proyecto-paralizado"
+  ],
+  "note": "the builder won't refund my deposit"
+ },
+ {
+  "q": "mein auto ist wieder aufgetaucht aber die geben es nicht raus",
+  "lang": "de",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "my vehicle turned up and they won't hand it over"
+ },
+ {
+  "q": "weiterverbreitungsrechte fuer meine kabelfirma in der DR",
+  "lang": "de",
+  "ok": [
+   "cable-internet-contenidos"
+  ],
+  "note": "retransmission rights for my cable company in DR"
+ },
+ {
+  "q": "Von wem krieg ich was, wenn der Fahrer nix hat?",
+  "lang": "de",
+  "ok": [
+   "accidente-sin-seguro"
+  ],
+  "note": "who do I claim from if the driver has nothing"
+ },
+ {
+  "q": "Wie melde ich meinen Mietvertrag bei der DGII an?",
+  "lang": "de",
+  "ok": [
+   "registro-alquiler"
+  ],
+  "note": "how do I register my lease with DGII"
+ },
+ {
+  "q": "ich bin makler und will nen exklusiv-maklervertrag",
+  "lang": "de",
+  "ok": [
+   "corretaje"
+  ],
+  "note": "I'm a real estate agent and want an exclusive listing contract"
+ },
+ {
+  "q": "verkaufe ein boot und brauch nen vertrag",
+  "lang": "de",
+  "ok": [
+   "venta-bienes"
+  ],
+  "note": "I'm selling a boat and want a contract"
+ },
+ {
+  "q": "Vertrag mit meinem Rohstofflieferanten",
+  "lang": "de",
+  "ok": [
+   "suministro"
+  ],
+  "note": "contract with my raw materials supplier"
+ },
+ {
+  "q": "Wir Motoconcho-Fahrer wollen eine Genossenschaft gründen",
+  "lang": "de",
+  "ok": [
+   "cooperativa"
+  ],
+  "note": "we motoconcho drivers want to form a cooperative"
+ },
+ {
+  "q": "wurst- oder saftfabrik, was brauch ich",
+  "lang": "de",
+  "ok": [
+   "fabrica-alimentos"
+  ],
+  "note": "sausage or juice factory"
+ },
+ {
+  "q": "wie alt darf ein importiertes auto max sein",
+  "lang": "de",
+  "ok": [
+   "importacion-vehiculo"
+  ],
+  "note": "how old can an imported car be"
+ },
+ {
+  "q": "Wie gründen wir einen Nachbarschaftsverein in der DR?",
+  "lang": "de",
+  "ok": [
+   "asociaciones-gremios"
+  ],
+  "note": "how do we register a neighborhood association in the DR"
+ },
+ {
+  "q": "Pleite-Firma über das Gericht auflösen",
+  "lang": "de",
+  "ok": [
+   "reestructuracion"
+  ],
+  "note": "liquidating a bankrupt company through the court"
+ },
+ {
+  "q": "ich hab einen abschiebungsbescheid bekommen",
+  "lang": "de",
+  "ok": [
+   "deportacion"
+  ],
+  "note": "I have a deportation order"
+ },
+ {
+  "q": "mein mann verzockt das haushaltsgeld",
+  "lang": "de",
+  "ok": [
+   "proteccion-bienes-conyuge"
+  ],
+  "note": "my husband is gambling away the household money"
+ },
+ {
+  "q": "Ich will den Zustand der Wohnung beim Auszug festhalten",
+  "lang": "de",
+  "ok": [
+   "acta-comprobacion-inmueble"
+  ],
+  "note": "document the state of the apartment at move out"
+ },
+ {
+  "q": "Mein ausländischer Partner bekommt Dividenden, was muss ich beachten?",
+  "lang": "de",
+  "ok": [
+   "pagos-exterior"
+  ],
+  "note": "my foreign partner gets dividends"
+ },
+ {
+  "q": "ich krieg drohnachrichten",
+  "lang": "de",
+  "ok": [
+   "amenazas-acoso"
+  ],
+  "note": "I'm getting threatening messages"
+ },
+ {
+  "q": "will was an eine stiftung vererben",
+  "lang": "de",
+  "ok": [
+   "legado-benefico"
+  ],
+  "note": "I want to leave something to a foundation"
+ },
+ {
+  "q": "Ich will meine Offshore-Firma in eine dominikanische Firma umwandeln",
+  "lang": "de",
+  "ok": [
+   "redomiciliacion"
+  ],
+  "note": "turn my offshore company into a Dominican company"
+ },
+ {
+  "q": "Ein Verwandter sitzt in einem Abschiebezentrum fest",
+  "lang": "de",
+  "ok": [
+   "detencion-migratoria"
+  ],
+  "note": "a relative is being held at an immigration center"
+ },
+ {
+  "q": "jemand ist in mein auto gefahren und einfach abgehauen",
+  "lang": "de",
+  "ok": [
+   "accidente-sin-seguro"
+  ],
+  "note": "someone hit my car and drove off"
+ },
+ {
+  "q": "brauch ein altes dokument vom grundbuchamt",
+  "lang": "de",
+  "ok": [
+   "copias-expedientes"
+  ],
+  "note": "I need an old document from the title registry"
+ },
+ {
+  "q": "Wir haben uns außergerichtlich geeinigt, wie mache ich das offiziell?",
+  "lang": "de",
+  "ok": [
+   "acuerdo-transaccional"
+  ],
+  "note": "we settled out of court, how do I make it official"
+ },
+ {
+  "q": "Die Inkassoleute rufen bei meiner Arbeit und meiner Familie an",
+  "lang": "de",
+  "ok": [
+   "cobros-abusivos"
+  ],
+  "note": "collectors call my job and my family"
+ },
+ {
+  "q": "mein vater ist tot und seine kinder sagen ich bin nicht seine tochter",
+  "lang": "de",
+  "ok": [
+   "paternidad-post-mortem"
+  ],
+  "note": "my dad died and his kids say I'm not his daughter"
+ },
+ {
+  "q": "wollen wg den kindern nicht vor gericht",
+  "lang": "de",
+  "ok": [
+   "mediacion-familiar"
+  ],
+  "note": "we don't want to go to court over the kids"
+ },
+ {
+  "q": "Ich will eine Finca pachten, um was anzubauen",
+  "lang": "de",
+  "ok": [
+   "agro"
+  ],
+  "note": "I want to lease a farm to grow crops"
+ },
+ {
+  "q": "Kann jemand eine Krankenhausrechnung prüfen, die ich nicht verstehe?",
+  "lang": "de",
+  "ok": [
+   "clinicas-facturas"
+  ],
+  "note": "I want someone to review a hospital bill I don't understand"
+ },
+ {
+  "q": "mein ladenschild und logo in der DR schuetzen",
+  "lang": "de",
+  "ok": [
+   "lema-rotulo"
+  ],
+  "note": "protect my store sign and emblem in DR"
+ },
+ {
+  "q": "musik tantiemen in der dom rep einkassieren, wie?",
+  "lang": "de",
+  "ok": [
+   "regalias-gestion-colectiva"
+  ],
+  "note": "collect my music royalties in the Dominican Republic"
+ },
+ {
+  "q": "Ich will meine Produkte exportieren, welche Genehmigungen brauche ich?",
+  "lang": "de",
+  "ok": [
+   "aduanas"
+  ],
+  "note": "I want to export my products, what permits do I need"
+ },
+ {
+  "q": "Ich will eine Lotterie-Annahmestelle aufmachen",
+  "lang": "de",
+  "ok": [
+   "banca-loteria"
+  ],
+  "note": "I want to open a lottery shop"
+ },
+ {
+  "q": "ich will dass seine sorgerechtsregelung geaendert wird",
+  "lang": "de",
+  "ok": [
+   "revision-coercion"
+  ],
+  "note": "I want them to change his custody measure"
+ },
+ {
+  "q": "fuehrerschein abgelaufen und ich bin im ausland",
+  "lang": "de",
+  "ok": [
+   "licencia-conducir"
+  ],
+  "note": "my license expired and I'm overseas"
+ },
+ {
+  "q": "Meine Mutter hat ein Grundstück per Vertrag gekauft und nie eintragen lassen",
+  "lang": "de",
+  "ok": [
+   "venta-no-transferida"
+  ],
+  "note": "my mom bought a lot with a contract and never registered it"
+ },
+ {
+  "q": "Ich will meine Unterschrift von einem Schriftgutachter prüfen lassen",
+  "lang": "de",
+  "ok": [
+   "falsificacion-firma"
+  ],
+  "note": "I want a handwriting expert to check my signature"
+ },
+ {
+  "q": "ich hab meinen mietvertrag nie angemeldet, was passiert jetzt",
+  "lang": "de",
+  "ok": [
+   "registro-alquiler"
+  ],
+  "note": "I never registered my lease, what happens now"
+ },
+ {
+  "q": "leute wollen franchise von meinem laden in anderen provinzen",
+  "lang": "de",
+  "ok": [
+   "franquicia-expansion"
+  ],
+  "note": "people want franchises of my business in other provinces"
+ },
+ {
+  "q": "Wie werde ich Lieferant für den Staat?",
+  "lang": "de",
+  "ok": [
+   "proveedor-estado"
+  ],
+  "note": "how do I register as a government supplier"
+ },
+ {
+  "q": "Wie kann ich bei öffentlichen Ausschreibungen mitmachen?",
+  "lang": "de",
+  "ok": [
+   "proveedor-estado"
+  ],
+  "note": "how do I take part in public procurement"
+ },
+ {
+  "q": "ich brauch die genehmigungen und vertraege um vom plan zu verkaufen",
+  "lang": "de",
+  "ok": [
+   "proyecto-inmobiliario"
+  ],
+  "note": "I need the permits and contracts to sell off plan"
+ },
+ {
+  "q": "will in nem fremden haus drehen, was fuer nen vertrag unterschreib ich",
+  "lang": "de",
+  "ok": [
+   "rodaje"
+  ],
+  "note": "I want to shoot in someone's house, what contract do I sign"
+ },
+ {
+  "q": "Ich will einer Stiftung im Testament Geld hinterlassen",
+  "lang": "de",
+  "ok": [
+   "legado-benefico"
+  ],
+  "note": "leave money to a foundation in my will"
+ },
+ {
+  "q": "Ich will, dass das Urteil ausgesetzt wird, bis das Gericht entscheidet",
+  "lang": "de",
+  "ok": [
+   "suspension-ejecucion"
+  ],
+  "note": "I want the judgment put on hold until the court decides"
+ },
+ {
+  "q": "ich will schriftlich haben dass meine mama meine kinder grosszieht",
+  "lang": "de",
+  "ok": [
+   "tutor-testamentario"
+  ],
+  "note": "I want it in writing that my mom raises my kids"
+ },
+ {
+  "q": "wir sind haitianer, unser sohn wurde in der geburtsklinik geboren",
+  "lang": "de",
+  "ok": [
+   "nacimiento-extranjeros"
+  ],
+  "note": "we're Haitian and our son was born at the maternity hospital"
+ },
+ {
+  "q": "Ich hab jemanden in meinem Haus wohnen lassen und jetzt geht er nicht mehr raus",
+  "lang": "de",
+  "ok": [
+   "ocupante-sin-contrato"
+  ],
+  "note": "I let someone use my house and they won't give it back"
+ },
+ {
+  "q": "Kann man prüfen, ob eine Marke noch frei ist?",
+  "lang": "de",
+  "ok": [
+   "busqueda-marca"
+  ],
+  "note": "check if a trademark is available"
+ },
+ {
+  "q": "mein vater wurde umgebracht und ich will mich am verfahren beteiligen",
+  "lang": "de",
+  "ok": [
+   "muerte-familiar"
+  ],
+  "note": "my dad was killed and I want to be part of the case"
+ },
+ {
+  "q": "unfaelle auf der baustelle",
+  "lang": "de",
+  "ok": [
+   "seguridad-salud-trabajo"
+  ],
+  "note": "accidents at the construction site"
+ },
+ {
+  "q": "Zum Erbe gehören Häuser in der DR und in Spanien",
+  "lang": "de",
+  "ok": [
+   "sucesion-internacional"
+  ],
+  "note": "the estate has houses in the DR and in Spain"
+ },
+ {
+  "q": "Die ziehen mir Kassenfehlbeträge vom Lohn ab",
+  "lang": "de",
+  "ok": [
+   "salarios-atrasados"
+  ],
+  "note": "they take shortages out of my paycheck"
+ },
+ {
+  "q": "die firma hat wg fehlender arbeit dicht gemacht und uns heimgeschickt",
+  "lang": "de",
+  "ok": [
+   "suspension-contrato"
+  ],
+  "note": "the company stopped for lack of work and sent us home"
+ },
+ {
+  "q": "hab in den usa meinen namen geaendert aber hier nicht",
+  "lang": "de",
+  "ok": [
+   "identidad-genero"
+  ],
+  "note": "I changed my name in the US but not here"
+ },
+ {
+  "q": "Die haben gefälschte Steuerbelege benutzt",
+  "lang": "de",
+  "ok": [
+   "delito-tributario"
+  ],
+  "note": "usaron comprobantes falsos"
+ },
+ {
+  "q": "Jemand hat einen Handyvertrag auf meinen Namen abgeschlossen",
+  "lang": "de",
+  "ok": [
+   "suplantacion-identidad"
+  ],
+  "note": "someone got a cell phone line in my name"
+ },
+ {
+  "q": "ich will vors verfassungsgericht",
+  "lang": "de",
+  "ok": [
+   "inconstitucionalidad"
+  ],
+  "note": "I want to go to the Constitutional Court"
+ },
+ {
+  "q": "wie seh ich ob auf dem auto noch was drauf ist (pfand)",
+  "lang": "de",
+  "ok": [
+   "compra-vehiculo-verificacion"
+  ],
+  "note": "how do I know if the car has a lien"
+ },
+ {
+  "q": "will die vaterschaft anfechten, das kind is nicht von mir",
+  "lang": "de",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "I want to challenge paternity of a child that isn't mine"
+ },
+ {
+  "q": "Vormundschaft für meine Nichte, ihre Eltern leben im Ausland",
+  "lang": "de",
+  "ok": [
+   "guarda-familiar"
+  ],
+  "note": "guardianship for my niece while her parents live abroad"
+ },
+ {
+  "q": "Leiharbeiter verklagen meine Firma",
+  "lang": "de",
+  "ok": [
+   "tercerizacion"
+  ],
+  "note": "staffing agency employees suing my company"
+ },
+ {
+  "q": "wie trete ich einer urheberrechtsgesellschaft bei",
+  "lang": "de",
+  "ok": [
+   "regalias-gestion-colectiva"
+  ],
+  "note": "how do I join an authors society"
+ },
+ {
+  "q": "ne firma nutzt meine persönlichen daten ohne zustimmung",
+  "lang": "de",
+  "ok": [
+   "derechos-datos"
+  ],
+  "note": "a company is using my personal data without consent"
+ },
+ {
+  "q": "Ich brauche einen Englisch sprechenden Anwalt in Punta Cana",
+  "lang": "de",
+  "ok": [
+   "turistas-emergencia"
+  ],
+  "note": "I need an English speaking lawyer in Punta Cana"
+ },
+ {
+  "q": "Gewerbliche Registrierung für meine Möbelwerkstatt",
+  "lang": "de",
+  "ok": [
+   "registro-industrial"
+  ],
+  "note": "industrial registration for my furniture workshop"
+ },
+ {
+  "q": "streit mit einem sportverband in der DR",
+  "lang": "de",
+  "ok": [
+   "disputas-deportivas"
+  ],
+  "note": "dispute with a sports federation in the DR"
+ },
+ {
+  "q": "die bank will ne bescheinigung zur immobilie",
+  "lang": "de",
+  "ok": [
+   "certificacion-inmueble"
+  ],
+  "note": "the bank wants a certificate on the property"
+ },
+ {
+  "q": "Der Käufer, den ich gebracht habe, ist direkt zum Eigentümer gegangen",
+  "lang": "de",
+  "ok": [
+   "comision-inmobiliaria"
+  ],
+  "note": "the buyer I brought went straight to the owner"
+ },
+ {
+  "q": "Mein Paket aus Miami ist beim Kurierdienst verloren gegangen",
+  "lang": "de",
+  "ok": [
+   "courier-envios"
+  ],
+  "note": "my package from Miami got lost at the courier"
+ },
+ {
+  "q": "die versicherung sagt das ist nicht gedeckt",
+  "lang": "de",
+  "ok": [
+   "seguros-contratos"
+  ],
+  "note": "the insurance says that's not covered"
+ },
+ {
+  "q": "mein steuerberater hat nix eingereicht und jetzt schulde ich ein vermoegen",
+  "lang": "de",
+  "ok": [
+   "regularizacion-fiscal"
+  ],
+  "note": "my accountant never filed anything and now I owe a fortune"
+ },
+ {
+  "q": "Wie melde ich nach Schließung meines Einzelunternehmens in der DR die Steuerpflichten ab?",
+  "lang": "de",
+  "ok": [
+   "cierre-rnc-personal"
+  ],
+  "note": "stop tax obligations after closing my sole proprietorship in DR"
+ },
+ {
+  "q": "Wie machen wir unsere Gruppe von Marktverkäufern offiziell?",
+  "lang": "de",
+  "ok": [
+   "asociaciones-gremios"
+  ],
+  "note": "how do we legalize the market vendors group"
+ },
+ {
+  "q": "meine erfindung oder mein design in der DR schuetzen",
+  "lang": "de",
+  "ok": [
+   "patente"
+  ],
+  "note": "protect my invention or industrial design in DR"
+ },
+ {
+  "q": "die halten eine ueberweisung aus dem ausland fest",
+  "lang": "de",
+  "ok": [
+   "cuenta-bloqueada"
+  ],
+  "note": "they are holding a wire transfer from abroad"
+ },
+ {
+  "q": "Genehmigung für eine Exhumierung in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "cementerio-exhumacion"
+  ],
+  "note": "exhumation permit in the Dominican Republic"
+ },
+ {
+  "q": "Wie schütze ich den Slogan meiner Marke?",
+  "lang": "de",
+  "ok": [
+   "lema-rotulo"
+  ],
+  "note": "how do I protect my brand's slogan"
+ },
+ {
+  "q": "ein gebaeude von meiner firma auf mich privat umschreiben",
+  "lang": "de",
+  "ok": [
+   "aporte-inmueble-sociedad"
+  ],
+  "note": "move a building from my company to my personal name"
+ },
+ {
+  "q": "ich will nen anwalt auf dauer, der bei meinen kunden das geld eintreibt",
+  "lang": "de",
+  "ok": [
+   "cartera-cobros"
+  ],
+  "note": "I want a lawyer on retainer to collect from my clients"
+ },
+ {
+  "q": "Onlineshop: Zahlungen und Rückerstattungen rechtlich korrekt machen",
+  "lang": "de",
+  "ok": [
+   "comercio-electronico"
+  ],
+  "note": "ecommerce payments and refunds compliance"
+ },
+ {
+  "q": "Die DGII behandelt Zahlungen als verdeckte Gewinnausschüttung",
+  "lang": "de",
+  "ok": [
+   "dividendos-socios"
+  ],
+  "note": "DGII is treating payments as presumed dividends"
+ },
+ {
+  "q": "mein nachname ist im titel falsch geschrieben",
+  "lang": "de",
+  "ok": [
+   "rectificacion-titulo"
+  ],
+  "note": "my last name is spelled wrong on the title"
+ },
+ {
+  "q": "die verlangen ne kaution bevor sie nen notfall behandeln",
+  "lang": "de",
+  "ok": [
+   "clinicas-facturas"
+  ],
+  "note": "they demand a deposit to treat an emergency"
+ },
+ {
+  "q": "Meine Geburtsurkunde wird seit Jahren überprüft",
+  "lang": "de",
+  "ok": [
+   "acta-cedula-suspendida"
+  ],
+  "note": "my birth record has been under investigation for years"
+ },
+ {
+  "q": "Wie mache ich ein Geschäft legal, das schon läuft?",
+  "lang": "de",
+  "ok": [
+   "formalizacion-negocio"
+  ],
+  "note": "how do I legalize a business that's already running"
+ },
+ {
+  "q": "ich verlasse das land und will mein AFP geld mitnehmen",
+  "lang": "de",
+  "ok": [
+   "retiro-fondos-afp"
+  ],
+  "note": "I'm leaving the country and want to take my AFP savings"
+ },
+ {
+  "q": "die TSS hat meinen stiefsohn abgelehnt",
+  "lang": "de",
+  "ok": [
+   "dependientes-seguro"
+  ],
+  "note": "the TSS rejected my stepson"
+ },
+ {
+  "q": "Jemand hat meine Vollmacht in der DR missbraucht",
+  "lang": "de",
+  "ok": [
+   "abuso-poder"
+  ],
+  "note": "someone abused my power of attorney in DR"
+ },
+ {
+  "q": "Ich hatte nach einer Schönheits-OP in Santo Domingo Komplikationen",
+  "lang": "de",
+  "ok": [
+   "cirugia-estetica"
+  ],
+  "note": "I had complications after plastic surgery in Santo Domingo"
+ },
+ {
+  "q": "wer muss in der wohnanlage die gruenflaechen pflegen",
+  "lang": "de",
+  "ok": [
+   "asociacion-residencial"
+  ],
+  "note": "who has to maintain the green areas in the community"
+ },
+ {
+  "q": "vorlage fuer nen vertrag mit meiner haushaltshilfe die bei uns wohnt",
+  "lang": "de",
+  "ok": [
+   "laboral"
+  ],
+  "note": "contract template for my live-in housekeeper"
+ },
+ {
+  "q": "Verträge mit Sendern für meine Kabelfirma",
+  "lang": "de",
+  "ok": [
+   "cable-internet-contenidos"
+  ],
+  "note": "contracts with channels for my cable company"
+ },
+ {
+  "q": "Ich möchte den Sohn meiner Frau adoptieren",
+  "lang": "de",
+  "ok": [
+   "adopcion-hijo-conyuge"
+  ],
+  "note": "I want to adopt my wife's son"
+ },
+ {
+  "q": "vorstandswahlen in der genossenschaft und streit unter mitgliedern",
+  "lang": "de",
+  "ok": [
+   "cooperativa-operacion"
+  ],
+  "note": "cooperative board elections and member disputes"
+ },
+ {
+  "q": "hab ein guthaben bei der DGII",
+  "lang": "de",
+  "ok": [
+   "reembolso-impuestos"
+  ],
+  "note": "I have a credit balance with DGII"
+ },
+ {
+  "q": "Die wollen ein Urteil vollstrecken, obwohl ich schon Berufung eingelegt habe",
+  "lang": "de",
+  "ok": [
+   "suspension-ejecucion"
+  ],
+  "note": "they're going to enforce a judgment and I already appealed"
+ },
+ {
+  "q": "Hab die Firma gegründet und will jetzt Leute einstellen",
+  "lang": "de",
+  "ok": [
+   "empleador"
+  ],
+  "note": "I opened the company and now want to hire staff"
+ },
+ {
+  "q": "wer verwahrt das geld bis zum abschluss in der dom rep",
+  "lang": "de",
+  "ok": [
+   "escrow"
+  ],
+  "note": "who holds the funds until closing in the Dominican Republic"
+ },
+ {
+  "q": "die mietkaution bei der banco agricola hinterlegen",
+  "lang": "de",
+  "ok": [
+   "registro-alquiler"
+  ],
+  "note": "deposit the rental security deposit at Banco Agricola"
+ },
+ {
+  "q": "die geben meinem bruder seinen behindertenausweis nicht",
+  "lang": "de",
+  "ok": [
+   "discapacidad"
+  ],
+  "note": "they won't give my brother his disability card"
+ },
+ {
+  "q": "Hausordnung für die Schule",
+  "lang": "de",
+  "ok": [
+   "educacion"
+  ],
+  "note": "internal rules for the school"
+ },
+ {
+  "q": "Ich will wissen, ob mein Fall richtig bearbeitet wird",
+  "lang": "de",
+  "ok": [
+   "segunda-opinion"
+  ],
+  "note": "I want to know if my case is being handled right"
+ },
+ {
+  "q": "meine persoenlichen infos von webseiten loeschen lassen",
+  "lang": "de",
+  "ok": [
+   "derecho-olvido"
+  ],
+  "note": "remove my personal information from websites"
+ },
+ {
+  "q": "wie krieg ich ein ministerium dazu zu zahlen was der richter angeordnet hat",
+  "lang": "de",
+  "ok": [
+   "cobro-sentencia-estado"
+  ],
+  "note": "how do I get a ministry to pay what the judge ordered"
+ },
+ {
+  "q": "Es gibt einen Vollstreckungsbescheid wegen Unterhalt",
+  "lang": "de",
+  "ok": [
+   "defensa-pension"
+  ],
+  "note": "they issued an enforcement order for child support"
+ },
+ {
+  "q": "Nachweis, dass ich an einem bestimmten Tag ausgereist bin",
+  "lang": "de",
+  "ok": [
+   "certificacion-migratoria"
+  ],
+  "note": "proof that I left the country on a certain date"
+ },
+ {
+  "q": "die haben mein konto gepfaendet",
+  "lang": "de",
+  "ok": [
+   "levantamiento-embargo"
+  ],
+  "note": "they seized my bank account"
+ },
+ {
+  "q": "hab ein geschaeft mit 2 partnern u wir wollen die firma eintragen",
+  "lang": "de",
+  "ok": [
+   "srl"
+  ],
+  "note": "I have a business with two partners and we want to register the company"
+ },
+ {
+  "q": "Ich will ein Auto als Sicherheit für einen Kredit nehmen",
+  "lang": "de",
+  "ok": [
+   "garantia-mobiliaria"
+  ],
+  "note": "I want to use a vehicle as collateral for a loan"
+ },
+ {
+  "q": "Einer meiner Mitarbeiter hatte einen Unfall in der Firma",
+  "lang": "de",
+  "ok": [
+   "accidente-empleador"
+  ],
+  "note": "one of my employees had an accident at the company"
+ },
+ {
+  "q": "sind elektronische unterschriften in der dominikanischen republik gueltig",
+  "lang": "de",
+  "ok": [
+   "firma-digital"
+  ],
+  "note": "are electronic signatures valid in the Dominican Republic"
+ },
+ {
+  "q": "hab den firmennamen geaendert, was is mit den angestellten",
+  "lang": "de",
+  "ok": [
+   "sustitucion-empleador"
+  ],
+  "note": "I changed the company name, what happens to the workers"
+ },
+ {
+  "q": "Ich brauche Arbeitsverträge für alle in meinem Laden",
+  "lang": "de",
+  "ok": [
+   "laboral"
+  ],
+  "note": "I want employment contracts for everyone at my business"
+ },
+ {
+  "q": "Was muss ich alles für mein Geschäft anmelden?",
+  "lang": "de",
+  "ok": [
+   "auditoria-pi"
+  ],
+  "note": "what should I register for my business"
+ },
+ {
+  "q": "ich will online kredite vergeben",
+  "lang": "de",
+  "ok": [
+   "regulatorio-financiero"
+  ],
+  "note": "I want to make loans online"
+ },
+ {
+  "q": "vorwurf geldwaesche gegen meine firma, was jetzt",
+  "lang": "de",
+  "ok": [
+   "penal-economico"
+  ],
+  "note": "money laundering accusation against my company"
+ },
+ {
+  "q": "Gilt eine elektronische Unterschrift vor einem dominikanischen Gericht?",
+  "lang": "de",
+  "ok": [
+   "firma-digital"
+  ],
+  "note": "is an electronic signature valid in a Dominican court"
+ },
+ {
+  "q": "Ich lebe im Ausland und will ein Konto bei einer dominikanischen Bank eröffnen",
+  "lang": "de",
+  "ok": [
+   "cuenta-bancaria"
+  ],
+  "note": "I live abroad and want to open an account at a Dominican bank"
+ },
+ {
+  "q": "die firma zahlt mir das internet fuers homeoffice nicht",
+  "lang": "de",
+  "ok": [
+   "teletrabajo"
+  ],
+  "note": "the company won't pay my internet for remote work"
+ },
+ {
+  "q": "will den nachnamen von meiner mutter annehmen",
+  "lang": "de",
+  "ok": [
+   "apellidos"
+  ],
+  "note": "I want to take my mother's surname"
+ },
+ {
+  "q": "Ich hab einen öffentlichen Vertrag angefordert und es wurde abgelehnt",
+  "lang": "de",
+  "ok": [
+   "acceso-informacion"
+  ],
+  "note": "I asked for a public contract and they denied it"
+ },
+ {
+  "q": "Ich verkaufe Autos und angeblich bin ich jetzt meldepflichtig",
+  "lang": "de",
+  "ok": [
+   "lavado"
+  ],
+  "note": "I sell cars and they say I'm an obligated entity"
+ },
+ {
+  "q": "religioese organisation oder gemeinnuetzigen verein gruenden",
+  "lang": "de",
+  "ok": [
+   "iglesias"
+  ],
+  "note": "incorporate a religious organization or nonprofit"
+ },
+ {
+  "q": "bin songwriter und will in ne urheberrechtsgesellschaft",
+  "lang": "de",
+  "ok": [
+   "regalias-gestion-colectiva"
+  ],
+  "note": "I'm a songwriter and want to join an authors society"
+ },
+ {
+  "q": "Die Räumung ist morgen und ich hab schon Berufung eingelegt",
+  "lang": "de",
+  "ok": [
+   "suspension-ejecucion"
+  ],
+  "note": "the eviction is tomorrow and I already appealed the judgment"
+ },
+ {
+  "q": "Meine Ex will mit unserem Sohn ins Ausland ziehen",
+  "lang": "de",
+  "ok": [
+   "reubicacion-menor"
+  ],
+  "note": "my ex wants to move overseas with our son"
+ },
+ {
+  "q": "wie krieg ich meine ware bei der DGA frei",
+  "lang": "de",
+  "ok": [
+   "mercancia-retenida"
+  ],
+  "note": "how do I get my goods released by the DGA"
+ },
+ {
+  "q": "fabrik beim industrie- und handelsministerium anmelden",
+  "lang": "de",
+  "ok": [
+   "registro-industrial"
+  ],
+  "note": "register my factory with the Ministry of Industry and Commerce"
+ },
+ {
+  "q": "Wie berufen wir eine gültige Eigentümerversammlung ein?",
+  "lang": "de",
+  "ok": [
+   "administracion-condominio"
+  ],
+  "note": "how do we call a valid owners meeting"
+ },
+ {
+  "q": "Tantiemen fürs Radio kassieren",
+  "lang": "de",
+  "ok": [
+   "regalias-gestion-colectiva"
+  ],
+  "note": "collect royalties from radio play"
+ },
+ {
+  "q": "uebertragbare steuergutschrift fuer film oder tv produktion",
+  "lang": "de",
+  "ok": [
+   "incentivos-sectoriales"
+  ],
+  "note": "transferable tax credit for a film or TV production"
+ },
+ {
+  "q": "will ne einstweilige verfuegung gg eine entscheidung vom staat",
+  "lang": "de",
+  "ok": [
+   "contencioso-administrativo"
+  ],
+  "note": "I want an injunction against a government decision"
+ },
+ {
+  "q": "Das Grundstück auf die Erben umschreiben",
+  "lang": "de",
+  "ok": [
+   "inmueble-fallecido"
+  ],
+  "note": "put the land in the heirs' names"
+ },
+ {
+  "q": "Ich hab beim Arbeitsgericht verloren",
+  "lang": "de",
+  "ok": [
+   "suspension-sentencia-laboral"
+  ],
+  "note": "I lost at the labor court"
+ },
+ {
+  "q": "ist es sicher erbrechte zu kaufen",
+  "lang": "de",
+  "ok": [
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "is it safe to buy inheritance rights"
+ },
+ {
+  "q": "familienland, die erben sind ueber die ganze welt verstreut",
+  "lang": "de",
+  "ok": [
+   "sucesion-antigua"
+  ],
+  "note": "family land with heirs scattered all over the world"
+ },
+ {
+  "q": "Ich will meinen Arbeitgeber wegen Verstößen anzeigen",
+  "lang": "de",
+  "ok": [
+   "denuncia-ministerio-trabajo"
+  ],
+  "note": "I want to report my employer for labor violations"
+ },
+ {
+  "q": "Ich will einen DNA-Test mit den Geschwistern von meinem verstorbenen Vater",
+  "lang": "de",
+  "ok": [
+   "paternidad-post-mortem"
+  ],
+  "note": "I want a DNA test with my late father's siblings"
+ },
+ {
+  "q": "hab nem kumpel geld geliehen und jetzt sagt er er schuldet mir nix",
+  "lang": "de",
+  "ok": [
+   "san-dinero-informal"
+  ],
+  "note": "I lent money to a buddy and now he denies the debt"
+ },
+ {
+  "q": "apple hat meine app abgelehnt",
+  "lang": "de",
+  "ok": [
+   "cuenta-suspendida"
+  ],
+  "note": "Apple rejected my app"
+ },
+ {
+  "q": "Steuerbefreiungen für ein Hotelprojekt in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "confotur"
+  ],
+  "note": "tax exemptions for a hotel project in the Dominican Republic"
+ },
+ {
+  "q": "Unterlagen für eine Scheidung in New York",
+  "lang": "de",
+  "ok": [
+   "pruebas-exterior"
+  ],
+  "note": "documents for a divorce in New York"
+ },
+ {
+  "q": "unterlagen fuer meine aufenthaltserlaubnis in spanien",
+  "lang": "de",
+  "ok": [
+   "expediente-migratorio-exterior"
+  ],
+  "note": "documents for my residency in Spain"
+ },
+ {
+  "q": "was online ueber mich steht versaut mir die jobsuche",
+  "lang": "de",
+  "ok": [
+   "derecho-olvido"
+  ],
+  "note": "what shows up online is hurting my job search"
+ },
+ {
+  "q": "Ich bin Vater und muss wissen, was ich im Fall von meinem Sohn machen soll",
+  "lang": "de",
+  "ok": [
+   "adolescentes-penal"
+  ],
+  "note": "as a parent I need to know what to do about my son's case"
+ },
+ {
+  "q": "Wie kriege ich in der DR die Kaution zurück?",
+  "lang": "de",
+  "ok": [
+   "revision-coercion"
+  ],
+  "note": "how do I get bail money back in the DR"
+ },
+ {
+  "q": "neue politische partei gruenden",
+  "lang": "de",
+  "ok": [
+   "partidos"
+  ],
+  "note": "start a new political party"
+ },
+ {
+  "q": "mein konto in der DR wurde wg ner pfaendung eingefroren",
+  "lang": "de",
+  "ok": [
+   "levantamiento-embargo"
+  ],
+  "note": "my bank account in the DR was frozen by a seizure"
+ },
+ {
+  "q": "Ich will mein investiertes Geld zurück",
+  "lang": "de",
+  "ok": [
+   "socio-inversionista"
+  ],
+  "note": "I want my investment back"
+ },
+ {
+  "q": "Der Gläubiger nimmt meine Zahlung nicht an, was kann ich tun?",
+  "lang": "de",
+  "ok": [
+   "oferta-real-pago"
+  ],
+  "note": "the creditor won't accept payment, what can I do"
+ },
+ {
+  "q": "das haus steht noch auf den namen von meiner verstorbenen mutter",
+  "lang": "de",
+  "ok": [
+   "inmueble-fallecido"
+  ],
+  "note": "the house is still in my late mother's name"
+ },
+ {
+  "q": "das bad vom nachbarn oben weicht meine decke durch",
+  "lang": "de",
+  "ok": [
+   "filtraciones"
+  ],
+  "note": "the upstairs neighbor's bathroom is soaking my ceiling"
+ },
+ {
+  "q": "Wie kann ich den Verkauf vom geerbten Haus erzwingen?",
+  "lang": "de",
+  "ok": [
+   "particion-judicial"
+  ],
+  "note": "how do I force the sale of the inherited house"
+ },
+ {
+  "q": "Welche Rechte haben Menschen mit Behinderung in der Dominikanischen Republik?",
+  "lang": "de",
+  "ok": [
+   "discapacidad"
+  ],
+  "note": "rights of people with disabilities in the Dominican Republic"
+ },
+ {
+  "q": "wie beweise ich dass ich das kind von jemand bin der gestorben ist",
+  "lang": "de",
+  "ok": [
+   "paternidad-post-mortem"
+  ],
+  "note": "how do I prove I'm the child of someone who died"
+ },
+ {
+  "q": "hab vor jahren ein haus gekauft aber der titel steht immer noch auf den verkaeufer",
+  "lang": "de",
+  "ok": [
+   "venta-no-transferida"
+  ],
+  "note": "I bought a house years ago but the title is still in the seller's name"
+ },
+ {
+  "q": "Ursprungsregeln beim Export",
+  "lang": "de",
+  "ok": [
+   "comercio-internacional"
+  ],
+  "note": "rules of origin for exporting"
+ },
+ {
+  "q": "Ein Fonds will investieren und fragt nach Unterlagen",
+  "lang": "de",
+  "ok": [
+   "preparar-venta"
+  ],
+  "note": "a fund wants to invest and is asking for documents"
+ },
+ {
+  "q": "der vater unterschreibt nicht damit das kind reisen darf",
+  "lang": "de",
+  "ok": [
+   "guarda-emigracion-menor"
+  ],
+  "note": "the dad won't sign for the child to travel"
+ },
+ {
+  "q": "staatsanwalt sagt es gibt nicht genug beweise",
+  "lang": "de",
+  "ok": [
+   "querella-archivada"
+  ],
+  "note": "the prosecutor says there isn't enough evidence"
+ },
+ {
+  "q": "Schanklizenz für meine Bar in der Dominikanischen Republik",
+  "lang": "de",
+  "ok": [
+   "restaurantes-bares"
+  ],
+  "note": "liquor license for my bar in the Dominican Republic"
+ },
+ {
+  "q": "Die haben mir im Gebäude das Wasser abgestellt, weil ich mit der Hausgeld-Zahlung hinten bin",
+  "lang": "de",
+  "ok": [
+   "vecinos"
+  ],
+  "note": "they cut off my water in the building for being behind on maintenance"
+ },
+ {
+  "q": "darf ich auf dem grundstueck das ich will gewerblich was machen",
+  "lang": "de",
+  "ok": [
+   "due-diligence-terreno"
+  ],
+  "note": "does the lot I want allow commercial use"
+ },
+ {
+  "q": "will dass das arbeitsministerium meinen arbeitsplatz kontrolliert",
+  "lang": "de",
+  "ok": [
+   "denuncia-ministerio-trabajo"
+  ],
+  "note": "I want the Labor Ministry to inspect my workplace"
+ },
+ {
+  "q": "Ich will zwei Grundstücke zu einem Titel zusammenlegen",
+  "lang": "de",
+  "ok": [
+   "subdivision"
+  ],
+  "note": "I want to merge two parcels into one title"
+ },
+ {
+  "q": "Wir wollen eine Niederlassung unserer US-Firma in der DR aufmachen",
+  "lang": "de",
+  "ok": [
+   "sucursal"
+  ],
+  "note": "open a branch of our US company in DR"
+ },
+ {
+  "q": "missionarsvisum fuer die dominikanische republik",
+  "lang": "de",
+  "ok": [
+   "residencia-religiosos-voluntarios"
+  ],
+  "note": "missionary visa for the Dominican Republic"
+ },
+ {
+  "q": "bin beim grundstueckskauf abgezockt worden",
+  "lang": "de",
+  "ok": [
+   "estafa-abuso-confianza"
+  ],
+  "note": "I got scammed in the sale of a lot"
+ },
+ {
+  "q": "Der Chef hat den Laden verkauft und die neuen Besitzer erkennen uns nicht an",
+  "lang": "de",
+  "ok": [
+   "cierre-empresa-trabajadores"
+  ],
+  "note": "the boss sold the business and the new owners don't recognize us"
+ },
+ {
+  "q": "Ich brauche Geld und will mein Erbteil verkaufen",
+  "lang": "de",
+  "ok": [
+   "cesion-derechos-sucesorales"
+  ],
+  "note": "I need money and want to sell what I'm inheriting"
+ },
+ {
+  "q": "ist das jobangebot im ausland ne masche?",
+  "lang": "de",
+  "ok": [
+   "estafa-visas"
+  ],
+  "note": "is this overseas job offer a scam"
+ },
+ {
+  "q": "agb fuer meinen onlineshop in der DR",
+  "lang": "de",
+  "ok": [
+   "comercio-electronico"
+  ],
+  "note": "terms and conditions for my online store in DR"
+ },
+ {
+  "q": "Die Baustelle nebenan macht alles voll Staub und Lärm",
+  "lang": "de",
+  "ok": [
+   "obra-vecina"
+  ],
+  "note": "the work next door fills everything with dust and noise"
+ },
+ {
+  "q": "Ich bin Bauer aus der Agrarreform vom IAD",
+  "lang": "de",
+  "ok": [
+   "reforma-agraria"
+  ],
+  "note": "I'm an IAD land reform farmer"
+ },
+ {
+  "q": "kreditverhandlung fuer meine firma mit ner dominikanischen bank",
+  "lang": "de",
+  "ok": [
+   "financiamiento-empresa"
+  ],
+  "note": "business loan negotiation with a Dominican bank"
+ },
+ {
+  "q": "mitarbeiter klaut oder unterschlaegt geld in der DR",
+  "lang": "de",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "employee theft or embezzlement in DR"
+ },
+ {
+  "q": "Doppelbesteuerungsabkommen mit Kanada oder Spanien",
+  "lang": "de",
+  "ok": [
+   "pagos-exterior"
+  ],
+  "note": "double tax treaty with Canada or Spain"
+ },
+ {
+  "q": "Ich brauche einen Standardvertrag für alle meine Kunden",
+  "lang": "de",
+  "ok": [
+   "contratos-modelo"
+  ],
+  "note": "I need a standard contract I can use with all my clients"
+ },
+ {
+  "q": "bin wg doping gesperrt worden",
+  "lang": "de",
+  "ok": [
+   "disputas-deportivas"
+  ],
+  "note": "I got suspended for doping"
+ },
+ {
+  "q": "ich will von meinen kunden krypto als zahlung annehmen",
+  "lang": "de",
+  "ok": [
+   "cripto"
+  ],
+  "note": "I want to accept crypto payments from my clients"
+ },
+ {
+  "q": "Ich will am Strand heiraten, mit Standesbeamten",
+  "lang": "de",
+  "ok": [
+   "matrimonio-civil"
+  ],
+  "note": "I want a beach wedding with a civil officer"
+ },
+ {
+  "q": "Ich will meine Kandidatur anmelden",
+  "lang": "de",
+  "ok": [
+   "partidos"
+  ],
+  "note": "I want to register my candidacy"
+ },
+ {
+  "q": "meine geschwister und ich haben ein haus zusammen und werden uns nicht einig",
+  "lang": "de",
+  "ok": [
+   "particion-inmueble"
+  ],
+  "note": "my siblings and I own a house and can't agree what to do"
+ },
+ {
+  "q": "geschwister wollen das erbe nicht aufteilen",
+  "lang": "de",
+  "ok": [
+   "particion-judicial"
+  ],
+  "note": "siblings won't agree to divide the inheritance"
+ },
+ {
+  "q": "Mein Sohn war in Puerto Rico im Urlaub und sie haben ihn nie zurückgeschickt",
+  "lang": "de",
+  "ok": [
+   "restitucion-menores"
+  ],
+  "note": "my son went on vacation to Puerto Rico and they never sent him back"
+ },
+ {
+  "q": "Ich will mich beim RST anmelden",
+  "lang": "de",
+  "ok": [
+   "regimen-simplificado"
+  ],
+  "note": "I want to sign up for the RST"
+ },
+ {
+  "q": "meine erfindung in europa schuetzen",
+  "lang": "de",
+  "ok": [
+   "patente-exterior"
+  ],
+  "note": "protect my invention in Europe"
+ },
+ {
+  "q": "will wieder dominikaner werden",
+  "lang": "de",
+  "ok": [
+   "renuncia-recuperacion-nacionalidad"
+  ],
+  "note": "I want to be Dominican again"
+ },
+ {
+  "q": "Ich hab Geld geschickt, um ein Grundstück zu kaufen, und es steht nicht auf meinem Namen",
+  "lang": "de",
+  "ok": [
+   "bienes-a-nombre-tercero"
+  ],
+  "note": "I sent remittances to buy a lot and it's not in my name"
+ },
+ {
+  "q": "Die ziehen mir Sozialversicherung vom Lohn ab, zahlen sie aber nicht ein",
+  "lang": "de",
+  "ok": [
+   "empleador-no-paga-tss"
+  ],
+  "note": "they deduct social security from my pay but don't pay it"
+ },
+ {
+  "q": "meine geschwister und ich streiten uns um mamas haus",
+  "lang": "de",
+  "ok": [
+   "mediacion-familiar"
+  ],
+  "note": "my siblings and I are fighting over mom's house"
+ },
+ {
+  "q": "wir haben in italien geheiratet und wollen in der DR die scheidung",
+  "lang": "de",
+  "ok": [
+   "divorcio-extranjeros"
+  ],
+  "note": "we married in Italy and want to divorce in the Dominican Republic"
+ },
+ {
+  "q": "Ahnenforschung zu meiner dominikanischen Familie",
+  "lang": "de",
+  "ok": [
+   "ascendencia"
+  ],
+  "note": "genealogy of my Dominican family"
+ },
+ {
+  "q": "Wie beantrage ich meine dominikanische Rente aus dem Ausland?",
+  "lang": "de",
+  "ok": [
+   "convenio-seguridad-social"
+  ],
+  "note": "how do I claim my Dominican pension from abroad"
+ },
+ {
+  "q": "strafanzeige gg nen angestellten der klaut",
+  "lang": "de",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "criminal complaint against a thieving employee"
+ },
+ {
+  "q": "ich will mich beim ombudsmann beschweren",
+  "lang": "de",
+  "ok": [
+   "derechos-humanos"
+  ],
+  "note": "I want to file a complaint with the Ombudsman"
+ },
+ {
+  "q": "Wie stelle ich jemanden als Freiberufler ein und nicht als Angestellten?",
+  "lang": "de",
+  "ok": [
+   "laboral"
+  ],
+  "note": "how do I hire someone as an independent contractor, not an employee"
+ },
+ {
+  "q": "Wem gehören die Rechte an dem Logo, das ich entworfen hab?",
+  "lang": "de",
+  "ok": [
+   "creativos-encargos"
+  ],
+  "note": "who owns the rights to the logo I designed"
+ },
+ {
+  "q": "koennen wir uns einigen damit die anzeige zurueckgezogen wird",
+  "lang": "de",
+  "ok": [
+   "salidas-alternas"
+  ],
+  "note": "can we settle so they drop the complaint"
+ },
+ {
+  "q": "muss wissen wie viel ne behoerde ausgegeben hat",
+  "lang": "de",
+  "ok": [
+   "acceso-informacion"
+  ],
+  "note": "I need to know how much a government agency spent"
+ },
+ {
+  "q": "So ein System hat zehn Prozent ausgezahlt und jetzt kommt nichts mehr",
+  "lang": "de",
+  "ok": [
+   "fraude-inversiones"
+  ],
+  "note": "a scheme paying ten percent stopped paying"
+ },
+ {
+  "q": "IDECOOP will Unterlagen von uns",
+  "lang": "de",
+  "ok": [
+   "cooperativa-operacion"
+  ],
+  "note": "IDECOOP asked us for documents"
+ },
+ {
+  "q": "mein fall bewegt sich seit monaten nicht",
+  "lang": "de",
+  "ok": [
+   "querella-archivada"
+  ],
+  "note": "my case hasn't moved in months"
+ },
+ {
+  "q": "mein verwandter ist gestorben und der schuldige laeuft immer noch frei rum",
+  "lang": "de",
+  "ok": [
+   "muerte-familiar"
+  ],
+  "note": "my relative died and the person responsible is still free"
+ },
+ {
+  "q": "Ich kaufe eine Finca für ein Projekt und will das prüfen lassen",
+  "lang": "de",
+  "ok": [
+   "due-diligence-terreno"
+  ],
+  "note": "I'm buying a farm for a project and want it reviewed"
+ },
+ {
+  "q": "Angeblich ist mein Land Küstenzone und ich darf nichts machen",
+  "lang": "de",
+  "ok": [
+   "frente-mar-areas-protegidas"
+  ],
+  "note": "they say my land is coastal zone and I can't do anything"
+ },
+ {
+  "q": "ich brauch rechtliche beratung damit ich weiss was ich machen soll",
+  "lang": "de",
+  "ok": [
+   "consulta-inicial"
+  ],
+  "note": "I need legal guidance to know what to do"
+ },
+ {
+  "q": "hab einem mann geld geliehen und jetzt is er tot",
+  "lang": "de",
+  "ok": [
+   "acreedor-sucesion"
+  ],
+  "note": "I lent a man money and he died"
+ },
+ {
+  "q": "Mein Mann wurde in der DR von der Einwanderungsbehörde festgenommen",
+  "lang": "de",
+  "ok": [
+   "detencion-migratoria"
+  ],
+  "note": "my husband was detained by immigration in DR"
+ },
+ {
+  "q": "Mein Uber-Konto wurde deaktiviert",
+  "lang": "de",
+  "ok": [
+   "conductores-plataformas"
+  ],
+  "note": "my Uber account got deactivated"
+ },
+ {
+  "q": "TSS rechnungen anfechten",
+  "lang": "de",
+  "ok": [
+   "deuda-tss"
+  ],
+  "note": "dispute TSS invoices"
+ },
+ {
+  "q": "will dass mein freund im krankenhaus fuer mich entscheiden darf",
+  "lang": "de",
+  "ok": [
+   "parejas-mismo-sexo"
+  ],
+  "note": "I want my boyfriend to be able to make hospital decisions"
+ },
+ {
+  "q": "Mein Vater hat hier und in den USA Immobilien hinterlassen",
+  "lang": "de",
+  "ok": [
+   "sucesion-internacional"
+  ],
+  "note": "my dad left property here and in the United States"
+ },
+ {
+  "q": "Wie ziehe ich legal mit meinem Kind in ein anderes Land?",
+  "lang": "de",
+  "ok": [
+   "reubicacion-menor"
+  ],
+  "note": "how do I move to another country with my child legally"
+ },
+ {
+  "q": "risiken mit meinen auftragnehmern",
+  "lang": "de",
+  "ok": [
+   "falso-independiente"
+  ],
+  "note": "risks with my contractors"
+ },
+ {
+  "q": "gilt meine dominikanische scheidung in kanada?",
+  "lang": "de",
+  "ok": [
+   "divorcio-extranjeros"
+  ],
+  "note": "is my Dominican divorce valid in Canada"
+ },
+ {
+  "q": "Genehmigung, um in meinem Nachtclub Musik zu spielen",
+  "lang": "de",
+  "ok": [
+   "restaurantes-bares"
+  ],
+  "note": "permit to play music in my nightclub"
+ },
+ {
+  "q": "Betreuung für meine Mutter mit Demenz in der DR",
+  "lang": "de",
+  "ok": [
+   "tutela"
+  ],
+  "note": "legal guardianship for my mother with dementia in DR"
+ },
+ {
+  "q": "bin alleinerziehend und will alles geregelt haben",
+  "lang": "de",
+  "ok": [
+   "tutor-para-hijos"
+  ],
+  "note": "I'm a single mom and want everything arranged"
+ },
+ {
+  "q": "koennen sich auslaender in der dom rep scheiden lassen",
+  "lang": "de",
+  "ok": [
+   "divorcio-extranjeros"
+  ],
+  "note": "can foreigners get divorced in the Dominican Republic"
+ },
+ {
+  "q": "Eine Mitarbeiterin hat ihren Vorgesetzten gemeldet",
+  "lang": "de",
+  "ok": [
+   "investigacion-queja-acoso"
+  ],
+  "note": "an employee reported her supervisor"
+ },
+ {
+  "q": "Ich brauche eine Firma im Ausland, um bezahlt zu werden",
+  "lang": "de",
+  "ok": [
+   "empresa-en-el-exterior"
+  ],
+  "note": "I need a company abroad to get paid"
+ },
+ {
+  "q": "wir wollen die erste eigentuemerversammlung im gebaeude machen",
+  "lang": "de",
+  "ok": [
+   "condominio"
+  ],
+  "note": "we want to hold the first owners meeting of the building"
+ },
+ {
+  "q": "mein container is mit kaputter ware angekommen",
+  "lang": "de",
+  "ok": [
+   "carga-reclamo"
+  ],
+  "note": "my container arrived with damaged goods"
+ },
+ {
+  "q": "Notariell beglaubigtes Dokument, das zur Generalstaatsanwaltschaft muss",
+  "lang": "de",
+  "ok": [
+   "notarial"
+  ],
+  "note": "a notarized document that has to go to the Attorney General's office"
+ },
+ {
+  "q": "Bevor ich mein Schild bestelle, will ich wissen, ob der Name eingetragen ist",
+  "lang": "de",
+  "ok": [
+   "busqueda-marca"
+  ],
+  "note": "before I order my sign I want to check if the name is registered"
+ },
+ {
+  "q": "datenschutzerklaerung und nutzungsbedingungen fuer eine dominikanische website",
+  "lang": "de",
+  "ok": [
+   "terminos-web"
+  ],
+  "note": "privacy policy and terms of use for a Dominican website"
+ },
+ {
+  "q": "casino und gluecksspiellizenz in der DR",
+  "lang": "de",
+  "ok": [
+   "banca-loteria"
+  ],
+  "note": "casino and gaming license in the Dominican Republic"
+ },
+ {
+  "q": "Ich entwickle ein Immobilienprojekt in der DR und brauche eine rechtliche Struktur",
+  "lang": "de",
+  "ok": [
+   "proyecto-inmobiliario"
+  ],
+  "note": "I am developing a real estate project in the DR and need legal structuring"
+ },
+ {
+  "q": "Ich hab meine Staatsbürgerschaft abgegeben, um Japaner zu werden, und bereue es",
+  "lang": "de",
+  "ok": [
+   "renuncia-recuperacion-nacionalidad"
+  ],
+  "note": "I renounced to become Japanese and regret it"
+ },
+ {
+  "q": "die genossenschaft ist pleite und ich hab da geld drin",
+  "lang": "de",
+  "ok": [
+   "cooperativa-socios"
+  ],
+  "note": "the cooperative went bankrupt and I have money there"
+ },
+ {
+  "q": "firma kaufen die schulden bei den angestellten hat",
+  "lang": "de",
+  "ok": [
+   "sustitucion-empleador"
+  ],
+  "note": "buying a company with labor debts"
+ },
+ {
+  "q": "Haager Übereinkommen, damit meine Tochter zurückkommt",
+  "lang": "de",
+  "ok": [
+   "restitucion-menores"
+  ],
+  "note": "Hague convention to get my daughter returned"
+ },
+ {
+  "q": "Wie müssen die Etiketten für meinen Dünger aussehen?",
+  "lang": "de",
+  "ok": [
+   "agroquimicos-veterinarios"
+  ],
+  "note": "how should my fertilizer labels look"
+ },
+ {
+  "q": "was kostet es ne corporation in den usa aufzumachen",
+  "lang": "de",
+  "ok": [
+   "sociedad-exterior"
+  ],
+  "note": "how much to open a corporation in the US"
+ },
+ {
+  "q": "treuhand fuer meine tochter mit behinderung",
+  "lang": "de",
+  "ok": [
+   "fideicomiso-testamentario"
+  ],
+  "note": "trust for my daughter with a disability"
+ },
+ {
+  "q": "Screenshots als Beweis vor Gericht",
+  "lang": "de",
+  "ok": [
+   "prueba-digital"
+  ],
+  "note": "screenshots for a trial"
+ },
+ {
+  "q": "Ich will mein Gebäude in Einheiten mit eigenen Titeln aufteilen",
+  "lang": "de",
+  "ok": [
+   "condominio"
+  ],
+  "note": "I want to split my building into units with separate titles"
+ },
+ {
+  "q": "wie stell ich sicher dass ich mein geliehenes geld zurueckkrieg",
+  "lang": "de",
+  "ok": [
+   "pagare"
+  ],
+  "note": "how do I make sure I get paid back on a loan I'm making"
+ },
+ {
+  "q": "vertrag fuer ein auftragskunstwerk",
+  "lang": "de",
+  "ok": [
+   "creativos-encargos"
+  ],
+  "note": "contract for a commissioned artwork"
+ },
+ {
+  "q": "Mir wird Steuerhinterziehung vorgeworfen",
+  "lang": "de",
+  "ok": [
+   "delito-tributario"
+  ],
+  "note": "I'm accused of tax evasion"
+ },
+ {
+  "q": "Die Notaufnahme behandelt ihn nur, wenn ich vorher eine Kaution zahle",
+  "lang": "de",
+  "ok": [
+   "retencion-clinica"
+  ],
+  "note": "the ER won't treat him unless I pay a deposit"
+ },
+ {
+  "q": "kirchliche hochzeit umschreiben lassen",
+  "lang": "de",
+  "ok": [
+   "matrimonio-religioso"
+  ],
+  "note": "transcribe a Catholic church marriage"
+ },
+ {
+  "q": "rum- oder zigarrenmarke in der DR starten",
+  "lang": "de",
+  "ok": [
+   "alcohol-tabaco"
+  ],
+  "note": "start a rum or cigar brand in the Dominican Republic"
+ },
+ {
+  "q": "Der Vater will meinen Sohn nicht anerkennen",
+  "lang": "de",
+  "ok": [
+   "paternidad"
+  ],
+  "note": "the dad won't acknowledge my son"
+ },
+ {
+  "q": "Zwei Firmen wollen sich für eine öffentliche Ausschreibung zusammentun",
+  "lang": "de",
+  "ok": [
+   "sociedad-jv"
+  ],
+  "note": "two companies are teaming up for a public tender"
+ },
+ {
+  "q": "ich muss nen facebook post als beweis sichern",
+  "lang": "de",
+  "ok": [
+   "prueba-digital"
+  ],
+  "note": "I need to save a Facebook post as evidence"
+ },
+ {
+  "q": "wir wollen uns im guten trennen und scheiden lassen",
+  "lang": "de",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "we want to separate on good terms and divorce"
+ },
+ {
+  "q": "Lebensbescheinigung für meine Rente aus Spanien",
+  "lang": "de",
+  "ok": [
+   "fe-de-vida"
+  ],
+  "note": "life certificate for my pension from Spain"
+ },
+ {
+  "q": "Wie legt man zwei Grundstücke zu einem Titel zusammen?",
+  "lang": "de",
+  "ok": [
+   "subdivision"
+  ],
+  "note": "how to merge two parcels into one title"
+ },
+ {
+  "q": "hab ne rechnung fuer ne abgelaufene kfz-plakette bekommen",
+  "lang": "de",
+  "ok": [
+   "prescripcion-fiscal"
+  ],
+  "note": "I got a bill for an overdue car registration sticker"
+ },
+ {
+  "q": "bin unfair aus der liga gesperrt worden",
+  "lang": "de",
+  "ok": [
+   "disputas-deportivas"
+  ],
+  "note": "I was unfairly suspended from the league"
+ },
+ {
+  "q": "Wie trage ich ein Nießbrauchsrecht oder Wohnrecht ein?",
+  "lang": "de",
+  "ok": [
+   "usufructo"
+  ],
+  "note": "how do I register a usufruct or right to live in a property"
+ },
+ {
+  "q": "Haftet der Auftragnehmer mit?",
+  "lang": "de",
+  "ok": [
+   "tercerizacion"
+  ],
+  "note": "responsabilidad solidaria del contratista"
+ },
+ {
+  "q": "wie schuetze ich mein rezept bevor ich es nem partner zeige",
+  "lang": "de",
+  "ok": [
+   "confidencialidad"
+  ],
+  "note": "how do I protect my recipe before showing it to a partner"
+ },
+ {
+  "q": "meine ex hat das auto auf sich umgeschrieben",
+  "lang": "de",
+  "ok": [
+   "bienes-a-nombre-tercero"
+  ],
+  "note": "my ex put the car in her name"
+ },
+ {
+  "q": "Satzung für eine Transportgenossenschaft",
+  "lang": "de",
+  "ok": [
+   "cooperativa"
+  ],
+  "note": "bylaws for a transport cooperative"
+ },
+ {
+  "q": "Regeln für ein Gewinnspiel in der DR",
+  "lang": "de",
+  "ok": [
+   "sorteos"
+  ],
+  "note": "rules for a contest with prizes in DR"
+ },
+ {
+  "q": "einwanderungshistorie fuer nen termin beim konsulat",
+  "lang": "de",
+  "ok": [
+   "certificacion-migratoria"
+  ],
+  "note": "immigration history for a consulate procedure"
+ },
+ {
+  "q": "mein mann wurde in der dominikanischen republik verhaftet",
+  "lang": "de",
+  "ok": [
+   "familiar-detenido"
+  ],
+  "note": "my husband was arrested in the Dominican Republic"
+ },
+ {
+  "q": "Wie sichere ich mich ab, bevor ich für den Baufortschritt zahle?",
+  "lang": "de",
+  "ok": [
+   "construccion"
+  ],
+  "note": "how do I protect myself before paying for construction progress"
+ },
+ {
+  "q": "Ich hab Angst vor einer Steuerprüfung",
+  "lang": "de",
+  "ok": [
+   "diagnostico-fiscal"
+  ],
+  "note": "I'm worried about an audit"
+ },
+ {
+  "q": "wie krieg ich schnell ne einstweilige verfuegung um nen bau zu stoppen",
+  "lang": "de",
+  "ok": [
+   "referimiento"
+  ],
+  "note": "how do I get an urgent injunction to stop a construction"
+ },
+ {
+  "q": "die haben meine arbeitszeiten ohne vorwarnung geaendert",
+  "lang": "de",
+  "ok": [
+   "cambio-condiciones"
+  ],
+  "note": "they changed my schedule without notice"
+ },
+ {
+  "q": "Mein Haus steht auf Grund von der Stadt",
+  "lang": "de",
+  "ok": [
+   "terreno-municipal"
+  ],
+  "note": "my house is on city council land"
+ },
+ {
+  "q": "Ich will den Vertrag mit meinem Lieferanten kündigen",
+  "lang": "de",
+  "ok": [
+   "terminacion-contrato"
+  ],
+  "note": "I want to break the contract with my supplier"
+ },
+ {
+  "q": "ein wachmann hat im dienst geschossen",
+  "lang": "de",
+  "ok": [
+   "seguridad-privada"
+  ],
+  "note": "a guard fired his gun on duty"
+ },
+ {
+  "q": "arbeitsgerichtsurteil bis zur berufung aussetzen",
+  "lang": "de",
+  "ok": [
+   "suspension-sentencia-laboral"
+  ],
+  "note": "suspend a labor court ruling pending appeal"
+ },
+ {
+  "q": "Die haben meine Bar wegen Lärm dichtgemacht",
+  "lang": "de",
+  "ok": [
+   "restaurantes-bares"
+  ],
+  "note": "they shut down my bar for noise"
+ },
+ {
+  "q": "Ich brauche jemanden, der mich bei all meinen Sachen in der DR vertritt",
+  "lang": "de",
+  "ok": [
+   "family-office"
+  ],
+  "note": "I need a representative for all my assets in DR"
+ },
+ {
+  "q": "mein portemonnaie mit der eigentumsurkunde wurde geklaut",
+  "lang": "de",
+  "ok": [
+   "duplicado-titulo"
+  ],
+  "note": "my wallet with the title certificate was stolen"
+ },
+ {
+  "q": "bin designerin und meine kunden sind im ausland",
+  "lang": "de",
+  "ok": [
+   "freelance-exterior"
+  ],
+  "note": "I'm a designer and my clients are abroad"
+ },
+ {
+  "q": "Der Investmentfonds gibt mir mein Geld nicht zurück",
+  "lang": "de",
+  "ok": [
+   "inversionista-reclamo"
+  ],
+  "note": "the investment fund won't give back my money"
+ },
+ {
+  "q": "Eine alte Verurteilung überprüfen lassen",
+  "lang": "de",
+  "ok": [
+   "revision-penal"
+  ],
+  "note": "review an old conviction"
+ },
+ {
+  "q": "brauch nen franzoesisch dolmetscher fuer ne unterschrift beim notar",
+  "lang": "de",
+  "ok": [
+   "interprete"
+  ],
+  "note": "I need a French court interpreter for a signing"
+ },
+ {
+  "q": "welche apostillierten papiere brauch ich um die auslaendische firma einzutragen",
+  "lang": "de",
+  "ok": [
+   "sucursal"
+  ],
+  "note": "what apostilled papers do I need to register the foreign company"
+ },
+ {
+  "q": "Wie beteilige ich wichtige Mitarbeiter in der DR an der Firma?",
+  "lang": "de",
+  "ok": [
+   "plan-acciones-empleados"
+  ],
+  "note": "how to give equity to key employees in DR"
+ },
+ {
+  "q": "Die RNC von meiner Firma ist inaktiv",
+  "lang": "de",
+  "ok": [
+   "regularizacion"
+  ],
+  "note": "my company's RNC is inactive"
+ },
+ {
+  "q": "wie viel steuern zahl ich wenn ich mein geschaeft in der DR verkaufe",
+  "lang": "de",
+  "ok": [
+   "ganancia-capital"
+  ],
+  "note": "how much tax do I pay when I sell my business in DR"
+ },
+ {
+  "q": "dna test bei nem verstorbenen",
+  "lang": "de",
+  "ok": [
+   "paternidad-post-mortem"
+  ],
+  "note": "DNA test on a deceased person"
+ },
+ {
+  "q": "Hafte ich in der DR persönlich für die Schulden meiner Firma?",
+  "lang": "de",
+  "ok": [
+   "responsabilidad-gerentes"
+  ],
+  "note": "am I personally liable for my company's debts in DR"
+ },
+ {
+  "q": "Wie bekomme ich einen Notar, der einen Wasserschaden bestätigt?",
+  "lang": "de",
+  "ok": [
+   "preservacion-pruebas"
+  ],
+  "note": "how do I get a notary to certify a leak"
+ },
+ {
+  "q": "ich hatte nen BBL und bin in der notaufnahme gelandet",
+  "lang": "de",
+  "ok": [
+   "cirugia-estetica"
+  ],
+  "note": "I got a BBL and ended up in the ER"
+ },
+ {
+  "q": "familienimmobilien und firmen in der dom rep verwalten",
+  "lang": "de",
+  "ok": [
+   "family-office"
+  ],
+  "note": "managing family property and companies in the Dominican Republic"
+ },
+ {
+  "q": "Ich will eine Liefer-App starten",
+  "lang": "de",
+  "ok": [
+   "plataformas-intermediacion"
+  ],
+  "note": "I want to launch a delivery app"
+ },
+ {
+  "q": "Mein Gehalt wurde gekürzt und der Unterhalt ist zu hoch",
+  "lang": "de",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "my salary got cut and the child support is too high"
+ },
+ {
+  "q": "den staat beim obersten verwaltungsgericht verklagen",
+  "lang": "de",
+  "ok": [
+   "contencioso-administrativo"
+  ],
+  "note": "sue the State at the Superior Administrative Court"
+ },
+ {
+  "q": "ich will die wohnung doch nicht mehr kaufen",
+  "lang": "de",
+  "ok": [
+   "rescision-compra"
+  ],
+  "note": "I don't want to buy the apartment anymore"
+ },
+ {
+  "q": "hab die rechte an meinem buch verkauft",
+  "lang": "de",
+  "ok": [
+   "cesion-pi"
+  ],
+  "note": "I sold the rights to my book"
+ },
+ {
+  "q": "Er ist im Ausland gestorben und das wurde hier nie eingetragen",
+  "lang": "de",
+  "ok": [
+   "defuncion-tardia"
+  ],
+  "note": "he died abroad and it was never transcribed here"
+ },
+ {
+  "q": "Ich brauche einen Compliance-Beauftragten für meine Firma",
+  "lang": "de",
+  "ok": [
+   "lavado"
+  ],
+  "note": "I need a compliance officer for my company"
+ },
+ {
+  "q": "die firma hat sich nicht an den vertrag gehalten und ich hab geld verloren",
+  "lang": "de",
+  "ok": [
+   "demanda-civil"
+  ],
+  "note": "the company broke what we signed and I lost money"
+ },
+ {
+  "q": "wettbewerbsrecht compliance fuer meine firma",
+  "lang": "de",
+  "ok": [
+   "libre-competencia"
+  ],
+  "note": "competition law compliance for my company"
+ },
+ {
+  "q": "Meine Frau will nicht unterschreiben, damit wir die Wohnung verkaufen",
+  "lang": "de",
+  "ok": [
+   "inmueble-pareja"
+  ],
+  "note": "my wife won't sign to sell the apartment"
+ },
+ {
+  "q": "Patentrecherche zum Stand der Technik für meine Erfindung",
+  "lang": "de",
+  "ok": [
+   "busqueda-patente"
+  ],
+  "note": "prior art patent search for my invention"
+ },
+ {
+  "q": "die lebensversicherung von meinem vater zahlt der familie nix",
+  "lang": "de",
+  "ok": [
+   "seguro-reclamo"
+  ],
+  "note": "my dad's life insurance won't pay the family"
+ },
+ {
+  "q": "wir sind 3 anwaelte und wollen zusammen ne kanzlei aufmachen",
+  "lang": "de",
+  "ok": [
+   "sociedad-profesional"
+  ],
+  "note": "three of us lawyers want to open a firm together"
+ },
+ {
+  "q": "Darf ich einen Gewerkschaftsvertreter kündigen?",
+  "lang": "de",
+  "ok": [
+   "sindicatos"
+  ],
+  "note": "can I fire a union leader"
+ },
+ {
+  "q": "Bauprojekt in der DR steht still, ich will mein Geld zurück",
+  "lang": "de",
+  "ok": [
+   "proyecto-paralizado"
+  ],
+  "note": "off plan project stopped in the Dominican Republic, I want my money back"
+ },
+ {
+  "q": "in meinem fuehrungszeugnis steht ein fall der nicht meiner ist",
+  "lang": "de",
+  "ok": [
+   "retiro-ficha"
+  ],
+  "note": "a case that isn't mine shows on my certificate"
+ },
+ {
+  "q": "will nen vertrag den ich unterschrieben hab rueckgaengig machen",
+  "lang": "de",
+  "ok": [
+   "terminacion-contrato"
+  ],
+  "note": "I want to cancel a contract I signed"
+ },
+ {
+  "q": "Ich will wieder heiraten, steh aber noch als verheiratet drin",
+  "lang": "de",
+  "ok": [
+   "divorcio-no-registrado"
+  ],
+  "note": "I want to remarry and I show up as married"
+ },
+ {
+  "q": "Wie beweise ich, dass das Geld aus Überweisungen von der Familie kommt?",
+  "lang": "de",
+  "ok": [
+   "origen-fondos"
+  ],
+  "note": "how do I prove the money is from remittances"
+ },
+ {
+  "q": "ich will ein paar nachrichten sichern bevor die geloescht werden",
+  "lang": "de",
+  "ok": [
+   "preservacion-pruebas"
+  ],
+  "note": "I want a record of some messages before they get deleted"
+ },
+ {
+  "q": "der unterhaltsbeschluss ist 10 jahre alt und reicht fuer nix",
+  "lang": "de",
+  "ok": [
+   "revision-pension"
+  ],
+  "note": "the support order is 10 years old and doesn't cover anything"
+ },
+ {
+  "q": "Der Verwalter hat sich die Finca unter den Nagel gerissen",
+  "lang": "de",
+  "ok": [
+   "ocupante-sin-contrato"
+  ],
+  "note": "the caretaker took over the farm"
+ },
+ {
+  "q": "Konzession für Stromerzeugung",
+  "lang": "de",
+  "ok": [
+   "telecom-energia"
+  ],
+  "note": "concession for power generation"
+ },
+ {
+  "q": "mein nachname ist in der geburtsurkunde falsch geschrieben",
+  "lang": "de",
+  "ok": [
+   "actas-civil"
+  ],
+  "note": "my last name is misspelled on my birth certificate"
+ },
+ {
+  "q": "kirchliche hochzeit nicht beim standesamt in der DR eingetragen",
+  "lang": "de",
+  "ok": [
+   "matrimonio-religioso"
+  ],
+  "note": "church wedding not registered with the civil registry in DR"
+ },
+ {
+  "q": "Erklärung, dass es sich um ein und dieselbe Person handelt, für die DR",
+  "lang": "de",
+  "ok": [
+   "misma-persona"
+  ],
+  "note": "one and the same person declaration for DR"
+ },
+ {
+  "q": "Die haben mir meine Aufgaben weggenommen",
+  "lang": "de",
+  "ok": [
+   "cambio-condiciones"
+  ],
+  "note": "they took away my duties"
+ },
+ {
+  "q": "mein nachbar in der wohnanlage macht jede nacht krach",
+  "lang": "de",
+  "ok": [
+   "vecinos"
+  ],
+  "note": "my neighbor in the condo is making noise every night"
+ },
+ {
+  "q": "jemand hat meine tochter missbraucht",
+  "lang": "de",
+  "ok": [
+   "proteccion-menores"
+  ],
+  "note": "someone abused my daughter"
+ },
+ {
+  "q": "Ich möchte eine Firma in der Dominikanischen Republik gründen",
+  "lang": "de",
+  "ok": [
+   "srl"
+  ],
+  "note": "I want to open a company in the Dominican Republic"
+ },
+ {
+  "q": "Ein ausländischer Gast von mir wurde festgenommen",
+  "lang": "de",
+  "ok": [
+   "turistas-emergencia"
+  ],
+  "note": "I have a foreign guest who got arrested"
+ },
+ {
+  "q": "mein anwalt im ausland braucht dominikanische dokumente",
+  "lang": "de",
+  "ok": [
+   "pruebas-exterior"
+  ],
+  "note": "my lawyer abroad needs Dominican documents"
+ },
+ {
+  "q": "anzahlungsbuergschaft fuer nen bauauftrag",
+  "lang": "de",
+  "ok": [
+   "fianzas-garantias-bancarias"
+  ],
+  "note": "advance payment bond for a construction job"
+ },
+ {
+  "q": "Ich möchte eine Behandlung ablehnen",
+  "lang": "de",
+  "ok": [
+   "expediente-clinico"
+  ],
+  "note": "I want to refuse a treatment"
+ },
+ {
+  "q": "Wir sind mehrere Käufer und wollen zusammen klagen",
+  "lang": "de",
+  "ok": [
+   "proyecto-paralizado"
+  ],
+  "note": "several of us buyers want to file a claim together"
+ },
+ {
+  "q": "hab die frist fuer die verlaengerung meiner aufenthaltserlaubnis verpasst",
+  "lang": "de",
+  "ok": [
+   "residencia-renovacion"
+  ],
+  "note": "I missed my residency renewal date"
+ },
+ {
+  "q": "kannst du mir nen gewerbemietvertrag fuer meinen laden aufsetzen",
+  "lang": "de",
+  "ok": [
+   "alquiler"
+  ],
+  "note": "can you draft a commercial lease for my shop space"
+ },
+ {
+  "q": "Ich will meinen Anteil und die anderen wollen nicht aufteilen",
+  "lang": "de",
+  "ok": [
+   "particion-judicial"
+  ],
+  "note": "I want my share and the others won't divide"
+ },
+ {
+  "q": "Meine Marke eintragen, bevor ich Franchise vergebe",
+  "lang": "de",
+  "ok": [
+   "franquicia-expansion"
+  ],
+  "note": "register my trademark before franchising"
+ },
+ {
+  "q": "meine us firma will in der dominikanischen republik taetig werden",
+  "lang": "de",
+  "ok": [
+   "sucursal"
+  ],
+  "note": "my US company wants to operate in the Dominican Republic"
+ },
+ {
+  "q": "meine frau hat nach der geburt probleme wg nem fehler vom arzt",
+  "lang": "de",
+  "ok": [
+   "negligencia-medica"
+  ],
+  "note": "my wife was left with problems after childbirth because of a mistake"
+ },
+ {
+  "q": "Ich bin Arbeitgeber und mir wurde eine Lohnpfändung zugestellt",
+  "lang": "de",
+  "ok": [
+   "tercero-embargado"
+  ],
+  "note": "I'm an employer and got served a wage garnishment"
+ },
+ {
+  "q": "Welche Steuern zahle ich, wenn ich ein Haus verkaufe, das ich vor zehn Jahren gekauft hab?",
+  "lang": "de",
+  "ok": [
+   "ganancia-capital-inmueble"
+  ],
+  "note": "what taxes do I pay selling a house I bought ten years ago"
+ },
+ {
+  "q": "bei mir wurde eingebrochen",
+  "lang": "de",
+  "ok": [
+   "robo-recuperacion"
+  ],
+  "note": "my house got robbed"
+ },
+ {
+  "q": "erneuerbare energie projekt, welche genehmigungen brauch ich",
+  "lang": "de",
+  "ok": [
+   "telecom-energia"
+  ],
+  "note": "renewable energy project, what approvals do I need"
+ },
+ {
+  "q": "Ich wurde öffentlich beleidigt",
+  "lang": "de",
+  "ok": [
+   "difamacion-injuria"
+  ],
+  "note": "I was insulted in public"
+ },
+ {
+  "q": "Wir haben schon alles aufgeteilt und brauchen nur noch die Scheidung",
+  "lang": "de",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "we already split everything and just need the divorce"
+ },
+ {
+  "q": "mein vater wird in der klinik festgehalten wg der rechnung",
+  "lang": "de",
+  "ok": [
+   "retencion-clinica"
+  ],
+  "note": "my dad is being held at the clinic over the bill"
+ },
+ {
+  "q": "unterlagen um meine kinder aus new york nachzuholen",
+  "lang": "de",
+  "ok": [
+   "expediente-migratorio-exterior"
+  ],
+  "note": "documents to petition for my kids from New York"
+ },
+ {
+  "q": "Ich brauche Hilfe bei einem Angebot für eine Ausschreibung",
+  "lang": "de",
+  "ok": [
+   "proveedor-estado"
+  ],
+  "note": "I need help preparing a bid"
+ },
+ {
+  "q": "Quellensteuer bei Zahlungen ins Ausland",
+  "lang": "de",
+  "ok": [
+   "pagos-exterior"
+  ],
+  "note": "withholding on payments abroad"
+ },
+ {
+  "q": "ich investier in ein projekt und will ne rechtliche pruefung",
+  "lang": "de",
+  "ok": [
+   "due-diligence"
+  ],
+  "note": "I'm investing in a project and want a legal audit"
+ },
+ {
+  "q": "gefaelschte ware im hafen festhalten lassen",
+  "lang": "de",
+  "ok": [
+   "medidas-frontera"
+  ],
+  "note": "hold counterfeit goods at the port"
+ },
+ {
+  "q": "Mit meinem Hausrat zurück in die Dominikanische Republik ziehen",
+  "lang": "de",
+  "ok": [
+   "retorno"
+  ],
+  "note": "returning to the Dominican Republic with household goods"
+ },
+ {
+  "q": "Mein Mann ist bei der Arbeit gestorben",
+  "lang": "de",
+  "ok": [
+   "muerte-por-accidente"
+  ],
+  "note": "my husband died at work"
+ },
+ {
+  "q": "vertrag um firmenanteile zu kaufen",
+  "lang": "de",
+  "ok": [
+   "compra-empresa"
+  ],
+  "note": "contract to buy company shares"
+ },
+ {
+  "q": "ich will ne homeoffice vereinbarung mit meinen mitarbeitern",
+  "lang": "de",
+  "ok": [
+   "teletrabajo"
+  ],
+  "note": "I want a remote work agreement with my employees"
+ },
+ {
+  "q": "Grundstück in eine Treuhand geben, um mit Partnern zu bauen",
+  "lang": "de",
+  "ok": [
+   "fideicomiso-negocios"
+  ],
+  "note": "put land in a trust to build with partners"
+ },
+ {
+  "q": "Ich will mein Haus an jemanden vermieten, der es später kaufen will",
+  "lang": "de",
+  "ok": [
+   "alquiler-opcion-compra"
+  ],
+  "note": "I want to rent my house to someone who will buy it later"
+ },
+ {
+  "q": "wie zahlt man als kleines geschaeft weniger steuern",
+  "lang": "de",
+  "ok": [
+   "regimen-simplificado"
+  ],
+  "note": "pay less tax as a small business"
+ },
+ {
+  "q": "wie schreib ich den titel auf mich um nachdem ich in santo domingo gekauft hab",
+  "lang": "de",
+  "ok": [
+   "compraventa"
+  ],
+  "note": "how do I transfer the title into my name after buying in Santo Domingo"
+ },
+ {
+  "q": "Ich habe zwei Geburtsurkunden",
+  "lang": "de",
+  "ok": [
+   "nulidad-acta"
+  ],
+  "note": "I have two birth certificates"
+ },
+ {
+  "q": "Ich hätte gern eine Ratenzahlung für die Rückstände",
+  "lang": "de",
+  "ok": [
+   "demandado-pension"
+  ],
+  "note": "I want a payment plan for the arrears"
+ },
+ {
+  "q": "ich muss in der DR ne anzeige bei der polizei und ne strafanzeige machen",
+  "lang": "de",
+  "ok": [
+   "querella"
+  ],
+  "note": "I need to file a police report and criminal complaint in the DR"
+ },
+ {
+  "q": "ich brauch internationalen schutz fuer meine dominikanische marke",
+  "lang": "de",
+  "ok": [
+   "marca-internacional"
+  ],
+  "note": "I need international protection for my Dominican brand"
+ },
+ {
+  "q": "Wie koordinieren wir das Erbe in zwei Ländern?",
+  "lang": "de",
+  "ok": [
+   "sucesion-internacional"
+  ],
+  "note": "how do we coordinate the estate in two countries"
+ },
+ {
+  "q": "Mehrere Familien im Viertel haben dasselbe Problem mit einer Firma",
+  "lang": "de",
+  "ok": [
+   "accion-colectiva"
+  ],
+  "note": "several families in the neighborhood have the same problem with a company"
+ },
+ {
+  "q": "ist dieser eigentumstitel echt",
+  "lang": "de",
+  "ok": [
+   "verificacion-persona-empresa"
+  ],
+  "note": "is this property title real"
+ },
+ {
+  "q": "will meine schwester als vormund einsetzen",
+  "lang": "de",
+  "ok": [
+   "tutor-para-hijos"
+  ],
+  "note": "I want to name my sister as guardian"
+ },
+ {
+  "q": "Der Ingenieur will mehr Geld als abgemacht",
+  "lang": "de",
+  "ok": [
+   "construccion"
+  ],
+  "note": "the engineer wants more money than we agreed"
+ },
+ {
+  "q": "Ich will, dass eine alte Steuerschuld als verjährt erklärt wird",
+  "lang": "de",
+  "ok": [
+   "prescripcion-fiscal"
+  ],
+  "note": "I want an old tax debt declared expired"
+ },
+ {
+  "q": "rausfinden ob ne firma klagen oder pfaendungen hat",
+  "lang": "de",
+  "ok": [
+   "verificacion-contraparte"
+  ],
+  "note": "find out if a company has lawsuits or liens"
+ },
+ {
+  "q": "ich brauch nen mietvertrag um mein haus an ne familie zu vermieten",
+  "lang": "de",
+  "ok": [
+   "alquiler"
+  ],
+  "note": "I need a lease to rent my house to a family"
+ },
+ {
+  "q": "Franchisevertrag für die Dominikanische Republik prüfen lassen",
+  "lang": "de",
+  "ok": [
+   "franquicia"
+  ],
+  "note": "franchise agreement review for the Dominican Republic"
+ },
+ {
+  "q": "Ich ziehe meine Nichte groß und kann sie nicht bei meiner Versicherung mitversichern",
+  "lang": "de",
+  "ok": [
+   "guarda-familiar"
+  ],
+  "note": "I'm raising my niece and can't add her to my insurance"
+ },
+ {
+  "q": "vertrag mit ner spedition (lkw)",
+  "lang": "de",
+  "ok": [
+   "suministro"
+  ],
+  "note": "contract with a freight trucking company"
+ },
+ {
+  "q": "titel, vertraege und klagen von nem geschaeft pruefen",
+  "lang": "de",
+  "ok": [
+   "due-diligence"
+  ],
+  "note": "verify titles, contracts and lawsuits of a business"
+ },
+ {
+  "q": "Wie sorge ich dafür, dass meine Frau im Haus wohnen bleiben darf?",
+  "lang": "de",
+  "ok": [
+   "usufructo"
+  ],
+  "note": "how do I leave my wife the right to live in the house"
+ },
+ {
+  "q": "Die DGII hat bei meiner Prüfung was gefunden",
+  "lang": "de",
+  "ok": [
+   "fiscalizacion-dgii"
+  ],
+  "note": "DGII found issues in my audit"
+ },
+ {
+  "q": "strafanzeige gegen nen angestellten stellen",
+  "lang": "de",
+  "ok": [
+   "fraude-empleado"
+  ],
+  "note": "file a criminal complaint against an employee"
+ },
+ {
+  "q": "wie viel muss der vater pro kind zahlen",
+  "lang": "de",
+  "ok": [
+   "hijos"
+  ],
+  "note": "how much does the father have to pay per child"
+ },
+ {
+  "q": "Welche Genehmigungen braucht meine Liefer-App?",
+  "lang": "de",
+  "ok": [
+   "plataformas-intermediacion"
+  ],
+  "note": "what permits does my delivery app need"
+ },
+ {
+  "q": "Wir sind mehrere Nachbarn, die betroffen sind",
+  "lang": "de",
+  "ok": [
+   "accion-colectiva"
+  ],
+  "note": "somos varios vecinos afectados"
+ },
+ {
+  "q": "mitarbeiter in eine andere firma ueberfuehren",
+  "lang": "de",
+  "ok": [
+   "sustitucion-empleador"
+  ],
+  "note": "transfer employees to another company"
+ },
+ {
+  "q": "die klinik gibt die krankenakte nicht raus wg ner offenen rechnung",
+  "lang": "de",
+  "ok": [
+   "clinicas-facturas"
+  ],
+  "note": "the clinic won't release the medical file because of a debt"
+ },
+ {
+  "q": "mein paket haengt beim zoll fest",
+  "lang": "de",
+  "ok": [
+   "mercancia-retenida"
+  ],
+  "note": "my package is stuck in customs"
+ }
+]

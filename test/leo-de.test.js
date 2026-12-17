@@ -46,9 +46,15 @@ test('leo reads German: he tells German from Spanish and English', () => {
 const share = (file) => { const gold = require(file); return gold.filter((g) => idxEn.search(norm(DE.gloss(g.q)), 2).some((r) => g.ok.includes(r.id))).length / gold.length; };
 test('leo reads German: the German tuning set does not slip', () => {
   const s = share('./fixtures-leo-gold-de.json');
-  assert.ok(s >= 0.77, 'top-2 share ' + s.toFixed(3));
+  assert.ok(s >= 0.80, 'top-2 share ' + s.toFixed(3));
 });
 test('leo reads German: the held-out German set does not slip', () => {
   const s = share('./fixtures-leo-gold-de2.json');
-  assert.ok(s >= 0.72, 'top-2 share ' + s.toFixed(3));
+  assert.ok(s >= 0.74, 'top-2 share ' + s.toFixed(3));
+});
+// 800 German messages translated from the catalog's English phrasings (note: the English source). Its source phrasings
+// are in the index, so a perfect gloss finds nearly all; it measures how much meaning the gloss keeps.
+test('leo reads German: the translated phrasings set does not slip', () => {
+  const s = share('./fixtures-leo-gold-de3.json');
+  assert.ok(s >= 0.78, 'top-2 share ' + s.toFixed(3));
 });

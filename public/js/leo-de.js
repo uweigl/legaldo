@@ -45,6 +45,10 @@
     ['(bringt|brachte|bringen) (ihn|sie|es|das kind|den kleinen|die kleine|meinen sohn|meine tochter) nicht (mehr )?zurück', 'does not bring back the child'],
     ['(doppelt|zweimal) steuern|steuern doppelt', 'pay tax twice double taxation'],
     ['ins ausland', 'abroad'],
+    ['u ?-? ?haft|untersuchungshaft', 'pretrial detention'],
+    ['fahrlässige tötung|fahrlassige totung', 'wrongful death'],
+    ['(taucht|tauchen|erscheint|erscheinen)(?=( [^.,;?!]{0,40})? nicht auf)', 'does not show up'],
+    ['(eine|als|zur) ag\\b', 'an sa corporation'],
     ['nach (\\d+|einem|einer|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|vielen|ein paar) (jahren|jahr|monaten|monat|wochen|woche|tagen|tag)', 'after $1 $2'],
     ['(auf|unter) (zihren|zihrem) namen', 'in her name'], ['(auf|unter) (meinen|meinem) namen', 'in my name'], ['(auf|unter) (seinen|seinem) namen', 'in his name'],
     ['(\\d+)[ -]?(jährige[nrsm]?|jahre alte[nrsm]?)', '$1 year old'],
@@ -2635,7 +2639,16 @@
   var MORE5 = [
     'zalt zahlt zahl=pays', 'mite miete mieten=rent', 'kan=can', 'machn=do', 'operiert operierten=operated on', 'vermeide vermeiden=avoid',
     'ca=about', 'mal=times', 'angeblich=supposedly', 'wochenende=weekend', 'rausschmeissen rauswerfen=kick out', 'zugemacht dichtgemacht=closed',
-    'abgegeben eingereicht=filed', 'doppelt=twice', 'morddrohungen todesdrohungen=threats to kill me', 'gedroht bedroht=threatened'
+    'abgegeben eingereicht=filed', 'doppelt=twice', 'ihc ich=i', 'mne mine meien=my', 'dei=the', 'pls plz bitte=please', 'fuers furs=for', 'worauf=on what', 'aufgetaucht=appeared',
+    'frei=free', 'liegt=is', 'echt=really', 'wert=value', 'hoch=high', 'lang lange=long', 'genau=exactly', 'mitbringen=bring', 'ausrechnen berechnen=calculate', 'spedition=shipping company',
+    'werden=become', 'haft=detention jail', 'sicherheit sicherheits=security', 'sicherheitsfirma sicherheitsdienst=security guard company', 'zusammenlegen zusammenlegung fusionieren fusion=merge',
+    'mietkauf=rent to own', 'mobel moebel=furniture', 'seite seiten webseite=page', 'taucht auftauchen=shows up', 'vereidigung=oath ceremony', 'eid=oath', 'massenentlassung massenentlassungen=layoffs', 'massen=mass',
+    'mutterschaftsgeld=maternity benefit', 'gesturzt hingefallen=fell', 'stockwerk etage=floor', 'suchergebnissen suchergebnisse=search results', 'entziehen entzogen=suspend revoke', 'berufsunfall arbeitsunfall=work accident',
+    'vorlage vorlagen=templates', 'schulung schulungen=training', 'trauschein heiratsurkunde=marriage certificate', 'gesellschaftskapital stammkapital=company capital', 'zinsen=interest', 'geldverleih=lending',
+    'stieftochter=stepdaughter', 'stiefsohn=stepson', 'sorgerecht=custody parental rights', 'ratenzahlung ratenplan=payment plan installments', 'wg weg=because', 'u=and',
+    'exportieren export=export', 'importieren import=import', 'abschiebung abschieben=deportation', 'abschiebezentrum abschiebehaft=immigration detention', 'drehen dreh filmdreh=filming',
+    'grunflache grunflachen grunflaechen=green areas', 'lotto lottoannahmestelle lottoladen=lottery shop', 'leiharbeit zeitarbeit=staffing agency outsourcing',
+    'gezwungen=forced', 'agentur=agency', 'bearbeiten=process', 'zollfrei=duty free', 'ruiniert=ruined', 'abhauen=run away', 'trauschein=marriage certificate', 'sanierung=renovation', 'impfen=vaccinate', 'morddrohungen todesdrohungen=threats to kill me', 'gedroht bedroht=threatened'
   ].join('|');
   MORE5.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
   // The catalog's own German words (service names and summaries) that had no gloss
