@@ -3763,3 +3763,23 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     if (u.origin === location.origin && /^\/portal\/casos\/\d+$/.test(u.pathname) && u.pathname !== location.pathname) snd('folder');
   });
 })();
+
+// "Letra más grande" on the dashboard: Normal → Grande → Muy grande → Normal, the same setting as Mi cuenta → Tamaño del texto.
+(() => {
+  const btn = document.querySelector('[data-ts-cycle]');
+  if (!btn) return;
+  const root = document.documentElement, label = btn.querySelector('[data-ts-label]');
+  const read = () => { try { return localStorage.getItem('ld-textsize') || '0'; } catch (x) { return '0'; } };
+  const show = (n) => {
+    label.textContent = n === '2' ? ldT('Letra normal', 'Normal text', 'Normale Schrift') : n === '1' ? ldT('Letra aún más grande', 'Even bigger text', 'Noch größere Schrift') : ldT('Letra más grande', 'Bigger text', 'Größere Schrift');
+    btn.setAttribute('aria-pressed', n === '0' ? 'false' : 'true');
+  };
+  btn.hidden = false;
+  show(read());
+  btn.addEventListener('click', () => {
+    const n = String((Number(read()) + 1) % 3);
+    root.classList.remove('ts-1', 'ts-2'); if (n !== '0') root.classList.add('ts-' + n);
+    try { localStorage.setItem('ld-textsize', n); } catch (x) { /* storage off */ }
+    show(n);
+  });
+})();
