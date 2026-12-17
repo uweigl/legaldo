@@ -5471,3 +5471,8 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 .case-office .gov-fees h2 { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0; text-transform: none; color: var(--file-ink, inherit); }
 /* === OFFICE:CALM END === */
 @media (max-width: 420px) { html.ts-1 .btn-xl, html.ts-2 .btn-xl { max-width: 100%; white-space: normal; padding-left: 1rem; padding-right: 1rem; } }
+/* The welcome banner always has room for the whole arched office under the account buttons,
+   also for a new client whose banner holds only the greeting (Leo then speaks below it). */
+@media (min-width: 900px) {
+  main:has(.pd-scene) .pd .pd-head { min-height: calc(200px + 6.2rem); }
+}
