@@ -4784,3 +4784,20 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
 .pa-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .pa-private { font-size: .9rem; color: var(--muted, #4a5568); border-top: 1px solid rgba(0, 45, 98, .1); padding-top: .8rem; margin-top: 1rem; }
 .is-app .pd .pd-app { display: none; }
+
+/* === OFFICE MATERIALS (shared tokens) ===
+   The Oficina Digital should feel like a real lawyer's chambers: wood, leather, brass, paper.
+   Every office area builds on these tokens, so the rooms match. Own CSS only: no photos, no third-party textures. */
+:root {
+  --walnut: #5b3a22; --walnut-d: #3a2414; --walnut-l: #8a5a34;
+  --leather: #1b3556; --leather-d: #0f2240; --stitch: rgba(232, 203, 128, .6);
+  --brass-l: #f6e3a1; --brass: #d4af37; --brass-d: #8f6a24; --engrave: #3b2a10;
+  --brass-grad: linear-gradient(160deg, var(--brass-l) 0%, #e3c46a 30%, var(--brass) 55%, #b8902f 80%, var(--brass-d) 100%);
+  --paper: #fffdf6; --paper-edge: #e9e0c9; --paper-shadow: 0 1px 0 var(--paper-edge), 0 10px 22px -14px rgba(40, 25, 5, .55);
+  --manila: #f2deae; --manila-d: #d9bf82;
+  --plaster: #f1ebe0;
+  --ink-blue: #1f3b73; --stamp-red: #b3121f;
+  --type: ui-monospace, "SFMono-Regular", "Courier New", monospace;
+  --press: cubic-bezier(.2, .8, .3, 1);
+}
+/* === END OFFICE MATERIALS === */
