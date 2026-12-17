@@ -214,6 +214,7 @@
           <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.', 'Nur Sie und Ihre Anwältin oder Ihr Anwalt sehen diese Dateien.') %></p>
           <details class="req-more doc-extra"><summary><%= tr('Subir un documento a este caso', 'Upload a document to this case', 'Ein Dokument zu diesem Fall hochladen') %></summary><%- dropzone(base + '/documentos', null, false) %></details>
         <% } else { %>
+        <% if (!c.quote_accepted_at) { %><p class="pre-hire-docs">✓ <%= tr('Puede subir sus documentos antes de contratar. Es gratis y no le compromete: si decide no contratar, no paga nada.', 'You can upload your documents before hiring. It is free and commits you to nothing: if you decide not to hire, you pay nothing.', 'Sie können Ihre Dokumente vor der Beauftragung hochladen. Das ist kostenlos und unverbindlich: Wenn Sie sich gegen eine Beauftragung entscheiden, zahlen Sie nichts.') %></p><% } %>
         <p class="safe-note">🔒 <%= tr('Solo usted y su abogado pueden ver estos archivos.', 'Only you and your lawyer can see these files.', 'Nur Sie und Ihre Anwältin oder Ihr Anwalt sehen diese Dateien.') %></p>
         <% if (checklist.length) { %>
         <div class="doc-progress"><strong><%= docsDone %> <%= tr('de', 'of', 'von') %> <%= checklist.length %></strong> <%= tr('documentos entregados', 'documents delivered', 'Dokumenten geliefert') %>
