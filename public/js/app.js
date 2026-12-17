@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
       groups.forEach((g) => g.classList.toggle('active', g.dataset.area === area));
       const g = groups.find((x) => x.dataset.area === area);
-      if (g && scroll) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (g && scroll) g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     };
     tiles.hidden = false;
     picker.classList.add('js');
@@ -972,7 +972,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     list.appendChild(li);
     if (!m.mine) {
       if (typeof snd === 'function') snd('ok');
-      if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
+      if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
     }
   };
   const news = () => {
@@ -1003,7 +1003,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       const label = send.textContent; send.disabled = true; send.textContent = list.dataset.sending;
       fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
         .then((r) => { if (!r.ok) throw 0; box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll(); })
-        .then(() => { send.disabled = false; send.textContent = label; const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
+        .then(() => { send.disabled = false; send.textContent = label; const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
         .catch(() => { send.disabled = false; send.textContent = label; form.submit(); });
     });
     // Enter with Ctrl or ⌘ sends
@@ -1211,7 +1211,7 @@ try {
       var b = t.closest('button'); if (!b || !pk.contains(b)) return;
       if (b.matches('.pk-tile')) {
         setMode('area', b.dataset.area);
-        var g = groups.filter(function (x) { return x.dataset.area === b.dataset.area; })[0], h = g && g.querySelector('h3');
+        var g = groups.filter(function (x) { return x.dataset.area === b.dataset.area; })[0], h = g && g.querySelector('.pk-h');
         if (h) { say(T.tIn.replace('{n}', g.querySelectorAll('.pk-card').length).replace('{a}', h.textContent.trim())); h.focus({ preventScroll: true }); goTo(g); }
       } else if (b.hasAttribute('data-pk-back')) {
         var was = openArea; input.value = ''; clear.hidden = true; setMode('browse');
@@ -2691,6 +2691,11 @@ try {
 
   // The footer's link lists fold away on a phone (the tab bar already takes people where they go most)
   if (matchMedia('(max-width: 640px)').matches) [].forEach.call(doc.querySelectorAll('details.foot-fold'), function (d) { d.open = false; });
+  // On wider screens the lists stay open and their titles are plain headings: no tab stop, and Enter cannot fold them
+  var foldMq = matchMedia('(max-width: 640px)');
+  var foldKeys = function () { [].forEach.call(doc.querySelectorAll('details.foot-fold > summary'), function (s) { if (foldMq.matches) s.removeAttribute('tabindex'); else { s.setAttribute('tabindex', '-1'); s.parentNode.open = true; } }); };
+  foldKeys(); if (foldMq.addEventListener) foldMq.addEventListener('change', foldKeys);
+  doc.addEventListener('click', function (e) { var s = e.target.closest && e.target.closest('details.foot-fold > summary'); if (s && !foldMq.matches) e.preventDefault(); });
 
   // One Leo at a time: while he is on the page ready to talk, his floating button steps aside
   var pill = doc.querySelector('[data-lia]');
@@ -2748,7 +2753,7 @@ try {
       var reveal = function (focus) {
         if (!bar.parentNode) return;
         bar.remove(); rest.forEach(function (el) { el.classList.remove('calm-off'); el.classList.add('calm-in'); });
-        if (focus) { var f = rest[0].querySelector('input, select, textarea'); if (f) f.focus({ preventScroll: true }); rest[0].scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        if (focus) { var f = rest[0].querySelector('input, select, textarea'); if (f) f.focus({ preventScroll: true }); rest[0].scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
       };
       btn.addEventListener('click', function () {
         // the case comes first: if no service is chosen yet, the form's own message says so

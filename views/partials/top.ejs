@@ -41,7 +41,7 @@
 <a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content') %></a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="<%= firm.name %>"><img class="brand-mark" src="/img/logo-mark.svg" alt="" width="34" height="34"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en) %></span></span></a>
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-mark.svg" alt="" width="34" height="34"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en) %></span></span></a>
     <% if (!user || user.role !== 'admin') { %><a class="find-btn" href="/servicios" aria-label="<%= tr('Buscar servicios, guías y herramientas', 'Search services, guides and tools') %>" data-tip="<%= tr('Buscar servicios, guías y herramientas · tecla /', 'Search services, guides and tools · press /') %>" data-find data-find-title="<%= tr('¿Qué necesita resolver?', 'What do you need solved?') %>" data-find-ph="<%= tr('Escriba: herencia, divorcio, empresa, casa…', 'Type: inheritance, divorce, company, house…') %>" data-find-none="<%= tr('No encontré eso, pero un abogado sí puede ayudarle.', 'I could not find that, but a lawyer can help.') %>" data-find-start="<%= tr('Contarle mi caso a un abogado', 'Tell a lawyer about my case') %>" data-find-hint="<%= tr('↑ ↓ para moverse · Enter para abrir · Esc para cerrar', '↑ ↓ to move · Enter to open · Esc to close') %>" data-find-sug="<%= tr('Para empezar', 'To get started') %>" data-find-last="<%= tr('Lo último que vio', 'What you last viewed') %>" data-find-saved="<%= tr('Sus guardados', 'Your saved services') %>" data-find-close="<%= tr('Cerrar', 'Close') %>" data-find-prof="<%= profile ? profile.services.slice(0, 3).join(',') : '' %>"><span aria-hidden="true">🔎</span> <span class="find-label"><%= tr('Buscar', 'Search') %></span></a><% } %>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
     <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
@@ -73,7 +73,7 @@
     </nav>
   </div>
 </header>
-<% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
+<% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><aside class="lang-offer no-print" data-lang-offer hidden lang="en" aria-label="Language"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></aside><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>

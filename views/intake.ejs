@@ -83,7 +83,7 @@
           <% services.areas.forEach((a) => { %>
             <div class="svc-group pk-group" id="pk-g-<%= a.id %>" data-area="<%= a.id %>" role="radiogroup" aria-labelledby="pk-h-<%= a.id %>">
               <button type="button" class="btn btn-ghost btn-small pk-back" data-pk-back hidden><span aria-hidden="true">←</span> <%= tr('Todas las áreas', 'All areas') %></button>
-              <h3 id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h3>
+              <h2 class="pk-h" id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h2>
               <div class="svc-cards">
                 <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
                   <label class="svc-card pk-card" data-kw="<%= kw(s) %>"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
