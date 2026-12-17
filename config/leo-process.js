@@ -6,13 +6,14 @@
 // service's own answer of this kind (src/service-steps.js facts) after the general one.
 const b = (es, en) => ({ es, en });
 const MAX_MB = 15;
+const CONSULT = require('./firm').consultation;
 const SPLIT_MIN = ((require('./firm').split || {}).min || {}).DOP || 10000;   // src/pay.js   // src/cases.js MAX_FILE_MB (a test keeps them equal)
 
 module.exports = [
   { id: 'cuenta', q: ['¿Necesito crear una cuenta?', '¿Necesito cuenta?', '¿Tengo que registrarme para enviar mi caso?', '¿Tengo que registrarme?', '¿Cómo creo mi cuenta?', 'Do I need an account?', 'Do I have to register?'],
     a: b('Sí, una cuenta sencilla con sus datos y una contraseña. La crea en el mismo formulario en que envía su caso, y con ella entra a su portal.',
       'Yes, a simple account with your details and a password. You create it in the same form where you send your case, and it is how you sign in to your portal.') },
-  { id: 'despues-enviar', q: ['¿Qué pasa después de enviar mi caso?', '¿Y después de enviarlo qué sigue?', 'Ya envié mi caso, ¿ahora qué?', 'What happens after I send my case?', 'I sent my case, what now?'],
+  { id: 'despues-enviar', q: ['¿Qué pasa después de enviar mi caso?', '¿Y después de enviarlo qué sigue?', '¿Qué pasa después de que envío mi caso?', '¿Qué sigue después?', 'Ya envié mi caso, ¿ahora qué?', 'What happens after I send my case?', 'I sent my case, what now?'],
     a: b('Su caso llega en ese momento a su abogado y usted lo ve en su portal. Si el servicio tiene precio publicado, puede contratarlo enseguida; si es un porcentaje, su abogado le confirma ahí sobre qué suma se calcula. Contratar no cobra nada.',
       'Your case reaches your lawyer at once and you see it in your portal. If the service has a published price, you can hire it right away; if it is a percentage, your lawyer confirms there what sum it is calculated on. Hiring charges nothing.') },
   { id: 'contratar', q: ['¿Cómo contrato?', '¿Cómo contrato el servicio?', '¿Dónde contrato?', 'How do I hire you?', 'How do I hire the service?'],
@@ -102,6 +103,13 @@ module.exports = [
     l: [{ u: '/nosotros', t: b('Sobre la firma', 'About the firm') }] },
   // Código de Trabajo, arts. 455 y 456: the minimum wages are set by the Comité Nacional de Salarios
   // Ley 277-04: the Oficina Nacional de Defensa Pública gives free defence in criminal cases
+  { id: 'por-hora', q: ['¿Cobran por hora?', '¿Cuánto cobran por hora?', '¿Cuánto cuesta un abogado?', '¿Cuánto cobra un abogado en República Dominicana?', '¿Cuánto cuesta un abogado en RD?', '¿Cuánto cobran sus abogados?', 'Do you charge by the hour?', 'What is your hourly rate?', 'How much does a lawyer cost?'],
+    a: b('No cobramos por hora. Cada servicio tiene su precio publicado: fijo, o un porcentaje en los reclamos de dinero, y nada es por cotización. La consulta de ' + CONSULT.minutes + ' minutos con el abogado cuesta RD$' + CONSULT.dop.toLocaleString('en-US') + ' (US$' + CONSULT.usd + ').',
+      'We do not charge by the hour. Every service has its published price: fixed, or a percentage for money claims, and nothing is by quote. A ' + CONSULT.minutes + '-minute consultation with the lawyer costs RD$' + CONSULT.dop.toLocaleString('en-US') + ' (US$' + CONSULT.usd + ').'),
+    l: [{ u: '/servicios', t: b('Ver servicios y precios', 'See services and prices') }] },
+  { id: 'pensar', q: ['Lo voy a pensar', 'Déjame pensarlo', 'Después le escribo', 'Luego vuelvo', 'I will think about it', 'I will come back later'],
+    a: b('Claro, piénselo con calma: no hay prisa ni compromiso. La oficina digital está abierta las 24 horas, todos los días; cuando quiera, aquí estoy, y lo que me contó queda guardado en esta conversación.',
+      'Of course, take your time: there is no rush and no commitment. The digital office is open 24 hours a day, every day; whenever you like, I am here, and what you told me stays in this conversation.') },
   { id: 'gratis', q: ['¿Atienden gratis?', '¿Es gratis?', '¿Tienen abogados gratis?', '¿Hacen casos gratis?', 'No tengo dinero para un abogado', 'No puedo pagar un abogado', '¿Hay ayuda legal gratuita?', 'Is it free?', 'Do you work for free?', 'I cannot afford a lawyer'],
     a: b('Nuestros servicios tienen precio: fijo y publicado, sin sorpresas, y los de mayor precio se pagan en dos mitades. Enviar su caso y ver el precio no cuesta nada. Si su caso es penal, la Oficina Nacional de Defensa Pública da defensa gratuita a quien no puede pagar un abogado.',
       'Our services have a price: fixed and published, with no surprises, and the larger ones are paid in two halves. Sending your case and seeing the price costs nothing. If your case is criminal, the National Public Defence Office gives free defence to anyone who cannot afford a lawyer.'),
