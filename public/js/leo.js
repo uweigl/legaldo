@@ -93,6 +93,8 @@
     q_accidente_fecha: { any: T(['¿Qué día fue el accidente?'], ['What day was the accident?']) },
     q_accidente_acta: { any: T(['¿Se levantó un acta o hubo denuncia? Si no, dígalo también.'], ['Was a police report made? If not, say so too.']) },
     q_accidente_seguro: { any: T(['¿Alguno de los vehículos tiene seguro? Si lo sabe, anótelo.'], ['Is either vehicle insured? If you know, write it down.']) },
+    q_vehiculo_matricula: { any: T(['¿La matrícula está a su nombre, o todavía a nombre del vendedor?'], ['Is the registration in your name, or still in the seller’s?']) },
+    q_vehiculo_monto: { any: T(['¿En cuánto fue la compra, más o menos?'], ['Roughly how much was the purchase?']) },
     q_inmueble_titulo: { any: T(['¿El inmueble tiene certificado de título? Si no está seguro, dígalo.'], ['Does the property have a certificate of title? If you are not sure, say so.']) },
     q_inmueble_monto: { any: T(['¿Cuál es el precio acordado, más o menos?'], ['What is the agreed price, roughly?']) },
     q_inmueble_donde: { any: T(['¿En qué ciudad o provincia está el inmueble?'], ['In which city or province is the property?']) },

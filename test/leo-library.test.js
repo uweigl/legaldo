@@ -101,3 +101,12 @@ test('spelling the way it sounds still finds the answer, and English words keep 
   assert.ok(r && r.sure && /reclamar un despido/.test(r.doc.q), r && r.doc.q);
   assert.match(rank('¿el bufete está en Santo Domingo?', main(es)).doc.a, /Santo Domingo/);
 });
+
+test("leo's library: company types compared from the formation tool, and the firm's price apart from the State's", () => {
+  const top = (docs, q) => rank(q, main(docs)).doc;
+  const cmp = es.find((d) => d.id === 'w:tipos-empresa');
+  assert.ok(cmp && cmp.a.includes(T.formation.eirl.who.es) && cmp.a.includes(T.formation.srl.who.es));
+  assert.strictEqual(top(es, '¿SRL o EIRL?').id, 'w:tipos-empresa');
+  assert.strictEqual(top(es, '¿El precio incluye los impuestos?').id, 'p:precio-y-tasas');
+  assert.strictEqual(top(en, 'When does the lawyer start working?').id, 'p:cuando-empieza');
+});

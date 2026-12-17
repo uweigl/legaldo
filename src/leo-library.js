@@ -41,6 +41,13 @@ function build(L) {
   glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en && g.en !== g.term ? g.en + ' (' + g.term + ')' : g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
   // How each step of working with the firm goes, and questions about the firm: one entry per way of asking
   require('../config/leo-process').forEach((p) => p.q.forEach((q) => docs.push({ q, a: L(p.a), id: 'p:' + p.id, s: p.svc || null, p: 1, l: (p.l || []).map((x) => ({ u: x.u, t: L(x.t) })) })));
+  // Company types side by side, in the words of the "¿Qué tipo de empresa me conviene?" tool
+  {
+    const f = T.formation, line = (k) => L(f[k].name) + ': ' + L(f[k].who);
+    const a = L({ es: 'Así se diferencian: ', en: 'This is how they differ: ' }) + ['srl', 'eirl', 'sas', 'persona-fisica'].map(line).join(' ') + L({ es: ' Si va a trabajar solo, encajan la EIRL o el negocio como persona física; la herramienta le ayuda a elegir con cinco preguntas.', en: ' If you will work alone, the EIRL or a sole proprietorship fit; the tool helps you choose with five questions.' });
+    ['¿Cuál es la diferencia entre una SRL y una EIRL?', '¿Qué diferencia hay entre SRL, EIRL y SAS?', '¿SRL o EIRL?', '¿Qué tipo de empresa me conviene?', '¿Qué empresa me conviene si voy a trabajar solo?', 'What is the difference between an SRL and an EIRL?', 'Which company type should I choose?', 'SRL or EIRL?']
+      .forEach((q) => docs.push({ q, a, id: 'w:tipos-empresa', p: 1, l: [{ u: '/herramientas/tipo-de-empresa', t: L(T.catalog.find((t) => t.id === 'tipo-de-empresa').name) }] }));
+  }
   // The questions answered on each practice area's page
   Object.entries(areas).forEach(([id, area]) => {
     const name = (services.areas.find((a) => a.id === id) || {}).name;

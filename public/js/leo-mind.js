@@ -144,6 +144,8 @@
       ['monto', MONEY], ['documento', /\b(pagare|contrato|recibo|factura|cheque|whatsapp|mensajes?|transferencia|por escrito|testigos?|receipt|invoice|check|messages?|in writing|witness\w*)\b/], ['tiempo', new RegExp(DURATION.source + '|' + DATE.source)]] },
     { id: 'accidente', re: /\b(accidente|choque|me choc\w+|choco|atropell\w*|lesion\w*|crash|car accident|hit by|injur\w*)\b/, facts: [
       ['fecha', DATE], ['acta', /\b(acta|policia|digesett|amet|denuncia|police|report)\b/], ['seguro', /\b(segur[oa]s?|aseguradora|poliza|insur\w*)\b/]] },
+    { id: 'vehiculo', re: /\b(carro|vehiculo|yipeta|jeepeta|motocicleta|moto|guagua|camion|matricula|marbete|car|vehicle|truck)\b/, facts: [
+      ['matricula', /\b(matricula|title|registration)\b.*\b(tengo|tiene|tienen|a mi nombre|in my name|has|have)\b|\b(tengo|tiene|no tengo|no me (da|dan|quiere dar|pasa)|has|have)\b.*\b(matricula|title|registration)\b/], ['monto', MONEY]] },
     { id: 'inmueble', re: /\b(comprar|compre|vender|vendi|compraventa|titulo|deslinde|terreno|solar|apartamento|inmueble|hipoteca|buy(ing)?|sell(ing)?|title|deed|mortgage)\b/, facts: [
       ['titulo', /\b(titulo|certificado de titulo|deslind\w*|no tiene titulo|sin titulo|title|deed)\b/], ['monto', MONEY], ['donde', /\b(en|in)\s+(santo domingo|santiago|punta cana|bavaro|la romana|puerto plata|san cristobal|la vega|higuey|samana|las terrenas|sosua|cabarete|jarabacoa|bonao|moca|bani|azua|barahona|san pedro|san francisco|[a-z]+\s+(norte|este|oeste))\b|\b(provincia|municipio|sector)\b/]] },
     { id: 'empresa', re: /\b(empresa|negocio|srl|eirl|compania|sociedad|constituir|registrar (mi|una|la) marca|mi marca|company|business|llc|trademark|incorporat\w*)\b/, facts: [
@@ -231,6 +233,7 @@
     var t = norm(text), topic = null, at = Infinity;
     TOPICS.forEach(function (tp) { var m = tp.re.exec(t); if (m && (tp.id === 'violencia' || m.index < at) && !(topic && topic.id === 'violencia')) { topic = tp; at = m.index; } });
     var known = [], missing = [];
+    if (topic && topic.id === 'inmueble' && KINDS.vehiculo.re.test(t)) topic = KINDS.vehiculo;
     if (topic) topic.facts.forEach(function (f) { (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
     return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), values: values(text, now), complete: !!topic && topic.facts.length > 0 && !missing.length };
   }
@@ -423,7 +426,7 @@
   }
 
   // ---- 1d. Saying back what he understood -----------------------------------------------------------
-  var TOPIC_NAME = { trabajo: ['un asunto de trabajo', 'a work matter'], alquiler: ['un alquiler', 'a rental'], familia: ['un asunto de familia', 'a family matter'], herencia: ['una herencia', 'an inheritance'], deuda: ['una deuda', 'a debt'], accidente: ['un accidente', 'an accident'], inmueble: ['un inmueble', 'a property'], empresa: ['una empresa o marca', 'a company or brand'], migracion: ['un trámite migratorio', 'an immigration matter'], violencia: ['una situación de violencia', 'a situation of violence'] };
+  var TOPIC_NAME = { trabajo: ['un asunto de trabajo', 'a work matter'], alquiler: ['un alquiler', 'a rental'], familia: ['un asunto de familia', 'a family matter'], herencia: ['una herencia', 'an inheritance'], deuda: ['una deuda', 'a debt'], accidente: ['un accidente', 'an accident'], inmueble: ['un inmueble', 'a property'], vehiculo: ['un vehículo', 'a vehicle'], empresa: ['una empresa o marca', 'a company or brand'], migracion: ['un trámite migratorio', 'an immigration matter'], violencia: ['una situación de violencia', 'a situation of violence'] };
   var money = function (a) { return (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   function describe(u, en) {
     if (!u || !u.topic) return '';
