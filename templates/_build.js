@@ -5,14 +5,28 @@ const { b, f, party, currency, place } = require('./_categories');
 const ORD = ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Undécimo', 'Duodécimo',
   'Decimotercero', 'Decimocuarto', 'Decimoquinto', 'Decimosexto', 'Decimoséptimo', 'Decimoctavo', 'Decimonoveno', 'Vigésimo'];
 
-// Field shorthands. Pass OPT as last argument for an optional field.
+// Field shorthands: (name, es, en, opts) or (name, es, en, de, opts). Pass OPT as last argument for an optional field.
 const OPT = { required: false };
-const T = (n, es, en, o) => f(n, es, en, o);
-const TA = (n, es, en, o) => f(n, es, en, { type: 'textarea', ...o });
-const M = (n, es, en, o) => f(n, es, en, { type: 'money', ...o });
-const N = (n, es, en, o) => f(n, es, en, { type: 'number', ...o });
-const D = (n, es, en, o) => f(n, es, en, { type: 'date', ...o });
-const S = (n, es, en, options) => f(n, es, en, { type: 'select', options: options.map(([value, les, len, text]) => ({ value, label: b(les, len), text: text || les })) });
+// Splits the optional German from the options that follow it.
+const de_ = (de, o) => (typeof de === 'string' ? [de, o] : [undefined, de]);
+const typed = (type) => (n, es, en, de, o) => { [de, o] = de_(de, o); return f(n, es, en, de, { type, ...o }); };
+const T = (n, es, en, de, o) => f(n, es, en, ...de_(de, o));
+const TA = typed('textarea');
+const M = typed('money');
+const N = typed('number');
+const D = typed('date');
+// Select: S(name, es, en, [de,] options). Each option is [value, es, en, text] or [value, es, en, de, text];
+// text is what goes into the Spanish document (the Spanish label when empty).
+const S = (n, es, en, de, options) => {
+  [de, options] = de_(de, options);
+  return f(n, es, en, de, {
+    type: 'select',
+    options: options.map((o) => {
+      const [value, les, len, lde, text] = o.length >= 5 ? o : [o[0], o[1], o[2], undefined, o[3]];
+      return { value, label: b(les, len, lde), text: text || les };
+    }),
+  });
+};
 
 // Adds the currency selector before the first amount.
 function withCurrency(fields) {
@@ -35,11 +49,11 @@ function clausesText(clauses, A, B) {
     .replaceAll('[B]', B);
 }
 
-// Two-party agreement. A and B: [ROLE IN CAPITALS, form label es, form label en].
+// Two-party agreement. A and B: [ROLE IN CAPITALS, form label es, form label en, form label de].
 function contract(id, category, title, summary, A, B, fields, clauses, o = {}) {
   return {
     id, category, notary: o.notary, title: b(...title), summary: b(...summary), nameField: 'b_nombre',
-    sections: [party('a', A[1], A[2]), party('b', B[1], B[2]), { title: b('Detalles', 'Details'), fields: [...withCurrency(fields), ...place] }],
+    sections: [party('a', A[1], A[2], A[3]), party('b', B[1], B[2], B[3]), { title: b('Detalles', 'Details', 'Angaben'), fields: [...withCurrency(fields), ...place] }],
     signatures: [['a_nombre', A[0]], ['b_nombre', B[0]]],
     body: `# ${o.heading || title[0]}
 
@@ -55,7 +69,7 @@ ${clausesText([...clauses, ['Ley aplicable y jurisdicción', LAW]], A[0], B[0])}
 function single(id, category, title, summary, role, fields, text, o = {}) {
   return {
     id, category, notary: o.notary, title: b(...title), summary: b(...summary), nameField: 'p_nombre',
-    sections: [party('p', o.label ? o.label[0] : 'Quien firma', o.label ? o.label[1] : 'Signer'), { title: b('Detalles', 'Details'), fields: [...withCurrency(fields), ...place] }],
+    sections: [party('p', ...(o.label || ['Quien firma', 'Signer', 'Unterzeichnende Person'])), { title: b('Detalles', 'Details', 'Angaben'), fields: [...withCurrency(fields), ...place] }],
     signatures: [['p_nombre', role]],
     body: `# ${o.heading || title[0]}
 
@@ -67,11 +81,11 @@ ${CLOSE}`,
 
 // Letter. o.open: addressed "to whom it may concern" (no recipient).
 function letter(id, category, title, summary, fields, text, o = {}) {
-  const sender = { title: b('Quien envía', 'Sender'), fields: [f('r_nombre', 'Nombre completo o razón social', 'Full name or company name'), f('r_cargo', 'Cargo o calidad', 'Position or capacity', OPT)] };
-  const recipient = { title: b('Destinatario', 'Recipient'), fields: [f('d_nombre', 'Nombre completo o razón social', 'Full name or company name'), f('d_domicilio', 'Dirección', 'Address')] };
+  const sender = { title: b('Quien envía', 'Sender', 'Absender'), fields: [f('r_nombre', 'Nombre completo o razón social', 'Full name or company name', 'Vollständiger Name oder Firmenname'), f('r_cargo', 'Cargo o calidad', 'Position or capacity', 'Funktion oder Eigenschaft', OPT)] };
+  const recipient = { title: b('Destinatario', 'Recipient', 'Empfänger'), fields: [f('d_nombre', 'Nombre completo o razón social', 'Full name or company name', 'Vollständiger Name oder Firmenname'), f('d_domicilio', 'Dirección', 'Address', 'Adresse')] };
   return {
     id, category, title: b(...title), summary: b(...summary), nameField: o.open ? 'r_nombre' : 'd_nombre',
-    sections: [sender, ...(o.open ? [] : [recipient]), { title: b('Detalles', 'Details'), fields: [...withCurrency(fields), ...place] }],
+    sections: [sender, ...(o.open ? [] : [recipient]), { title: b('Detalles', 'Details', 'Angaben'), fields: [...withCurrency(fields), ...place] }],
     signatures: [['r_nombre', o.role || 'REMITENTE']],
     body: `{{ciudad}}, República Dominicana
 {{fecha}}
@@ -92,7 +106,7 @@ Atentamente,{{#if r_cargo}}
 function doc(id, category, title, summary, fields, body, o = {}) {
   return {
     id, category, title: b(...title), summary: b(...summary), nameField: o.nameField || fields[0].name,
-    sections: [{ title: b('Datos', 'Details'), fields: withCurrency(fields) }],
+    sections: [{ title: b('Datos', 'Details', 'Angaben'), fields: withCurrency(fields) }],
     signatures: o.signatures || [],
     body: `# ${o.heading || title[0]}\n\n${body.trim()}`,
   };
