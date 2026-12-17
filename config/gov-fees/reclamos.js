@@ -4,45 +4,56 @@
 const b = (es, en) => ({ es, en });
 const CHECKED = '2026-12';
 
-// ---------- sources ----------
+// ---------- sources (all opened and checked on the official page or law text, December 2026) ----------
+const RI = 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/';
+const DGII = 'https://www.dgii.gov.do/servicios/Paginas/';
+const MIP = 'https://mip.gob.do/servicios/';
+const LEY_137 = 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_137_11.pdf';
+const LEY_172 = 'https://sb.gob.do/media/4i1ploou/ley17213.pdf';
 const SRC = {
-  stamp: { t: 'DGII, sellos y recibos: sello del Colegio de Abogados (Ley 3-19), RD$50', u: 'https://ayuda.dgii.gov.do/conversations/informacin-general/ca2269-cules-sellos-y-recibos-puedo-adquirir-en-las-administraciones-locales-colecturas-centros-de-servicios-y-estafetas/5f3c17618cd858ce879a9ab5' },
-  alguacil: { t: 'Asociación Dominicana de Alguaciles, citada por elCaribe (no hay tarifa oficial)', u: 'https://www.elcaribe.com.do/sin-categoria/los-alguaciles-aspiran-que-valore-papel-justicia/' },
-  register: { t: 'Ayuntamientos de San Cristóbal (RD$200) e Higüey (RD$500): registro de actos de alguacil', u: 'https://ayuntamientohiguey.gob.do/actos-judiciales-y-extrajudiciales/' },
-  copy: { t: 'Poder Judicial, servicios y tasas de los tribunales: copia certificada de sentencia', u: 'https://departamentosjudiciales.poderjudicial.gob.do/servicios-informativos/' },
-  hjp: { t: 'Registro Inmobiliario, hipoteca judicial provisional: tasa por servicio (código 018-6) y Ley 33-91', u: 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/HIPOTECA_JUDICIAL_PROVISIONAL.pdf' },
-  transfer: { t: 'Ley 173-07, art. 7: 3% sobre transferencias inmobiliarias, incluidas las adjudicaciones', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' },
-  notary: { t: 'Ley 140-15 del Notariado, art. 66: RD$1,000 por vacación de una hora, RD$2,000 de tres horas', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
-  proconsumidor: { t: 'Portal de servicios del Gobierno: Pro Consumidor, atención a reclamaciones (gratis)', u: 'https://www.gob.do/servicios/atencion-a-reclamaciones' },
-  prousuario: { t: 'ProUsuario, Superintendencia de Bancos: servicios libres de costo', u: 'https://prousuario.gob.do/' },
-  sis: { t: 'Superintendencia de Seguros: solicitud de conciliación (gratis)', u: 'https://sis.gob.do/servicios/solicitud-de-conciliacion/' },
-  protecom: { t: 'Portal de servicios del Gobierno: Protecom en línea (gratis)', u: 'https://www.gob.do/servicios/protecom-en-linea' },
-  protecomCopy: { t: 'Protecom: los reclamos son gratis; copia certificada de la decisión, RD$2,000', u: 'https://protecom.gob.do/tab/estadisticas-protecom-reclamaciones-2026/' },
-  indotel: { t: 'Indotel: atención de reclamación (gratis)', u: 'https://indotel.gob.do/todos-los-servicios/atencion-de-reclamacion-caso-de-queja/' },
-  constitutional: { t: 'Ley 137-11, art. 7.6: la justicia constitucional no está sujeta a sellos, fianzas ni gastos', u: 'https://drlawyer.com/espanol/leyes/ley-137-11-organica-del-tribunal-constitucional-y-procedimientos-constitucionales/' },
-  info: { t: 'Ley 200-04 de Libre Acceso a la Información Pública: gratis, salvo reproducción y envío', u: 'https://www.sb.gob.do/media/txeemcgn/ley-200-04.pdf' },
-  dgii: { t: 'DGII, recurso de reconsideración: costo gratuito', u: 'https://dgii.gov.do/servicios/Paginas/det-Reconsideracion-Reclamos-RecursoDeReconsideracion.aspx' },
+  stamp: { t: 'Registro Inmobiliario, ficha «Embargo inmobiliario ordinario»: Ley 3-2019 (Colegio de Abogados), RD$50 por acto de alguacil', u: RI + 'EMBARGO_INMOBILIARIO_ORDINARIO.pdf' },
+  embargo: { t: 'Registro Inmobiliario, ficha «Embargo inmobiliario ordinario» (tasa por servicio y Ley 33-91)', u: RI + 'EMBARGO_INMOBILIARIO_ORDINARIO.pdf' },
+  cancelEmbargo: { t: 'Registro Inmobiliario, ficha «Cancelación de embargo inmobiliario»', u: RI + 'CANCELACION_DE_EMBARGO_INMOBILIARIO.pdf' },
+  hjp: { t: 'Registro Inmobiliario, ficha «Hipoteca judicial provisional» (tasa por servicio y Ley 33-91)', u: RI + 'HIPOTECA_JUDICIAL_PROVISIONAL.pdf' },
+  adjudication: { t: 'Registro Inmobiliario, ficha «Adjudicación» (tasa por servicio, Ley 33-91 e impuesto de la DGII)', u: RI + 'ADJUDICACION.pdf' },
+  transfer: { t: 'Ley 173-07, art. 7 (modifica el art. 20 de la Ley 288-04): 3% sobre el valor del inmueble transferido', u: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' },
+  propertyCert: { t: 'Registro Inmobiliario, ficha «Certificación del estado jurídico del inmueble»', u: RI + 'CERTIFICACION_DEL_ESTADO_JURIDICO_DEL_INMUEBLE.pdf' },
+  notary: { t: 'Ley 140-15 del Notariado, art. 66 (tarifa mínima): vacación de una hora RD$1,000, de tres horas RD$2,000, traslado RD$3,000', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
+  proconsumidor: { t: 'Pro Consumidor, «¿Qué es una reclamación?»: precio, gratis', u: 'https://proconsumidor.gob.do/que-es-una-reclamacion/' },
+  prousuario: { t: 'Superintendencia de Bancos, Reglamento de ProUsuario (2026): quejas y reclamaciones gratuitas', u: 'https://sb.gob.do/media/cwljkxke/tercera-resoluci%C3%B3n-jm-19-marzo-2026-aprobaci%C3%B3n-modificaci%C3%B3n-integral-reglamento-prousuario.pdf' },
+  constitutional: { t: 'Ley 137-11, art. 7.6: la justicia constitucional no está sujeta a sellos, fianzas ni gastos', u: LEY_137 },
+  amparo: { t: 'Ley 137-11, arts. 64 y 66: el amparo y el hábeas data son libres de costas, impuestos, contribuciones y tasas', u: LEY_137 },
+  info: { t: 'Ley 200-04, arts. 14 y 15: el acceso a la información pública es gratuito, salvo la reproducción', u: 'https://www.sb.gob.do/media/txeemcgn/ley-200-04.pdf' },
+  dgii: { t: 'DGII, interposición de recurso de reconsideración: costo, gratuito', u: DGII + 'det-Reconsideracion-Reclamos-RecursoDeReconsideracion.aspx' },
+  consignment: { t: 'DGII, pago o depósito en consignación (oferta real de pago): 1% sobre la consignación', u: DGII + 'det-OTRS-SOL-Pago-Depositos-Consignacion.aspx' },
+  vehTransfer: { t: 'DGII, traspaso de vehículos de motor o motocicletas: 2% del valor y RD$100 por la matrícula', u: DGII + 'det-VehiculosMotor-Traspaso-VHM-Motocicletas.aspx' },
+  vehDuplicate: { t: 'DGII, duplicado de matrícula por pérdida o deterioro: RD$100', u: DGII + 'cat-DuplicadoPerdidaDeterioro.aspx' },
+  vehLien: { t: 'DGII, levantamiento de oposición (venta condicional, garantía mobiliaria): RD$100 más RD$100 por la matrícula', u: DGII + 'det-VehiculosMotor-SolicitudLevantamientoOposicionVehiculoMotorVentaCondicionalPrendaDesapoderamientoOCesacion.aspx' },
+  vehCert: { t: 'DGII, certificaciones de vehículos: RD$300', u: DGII + 'det-VehiculosMotor-SolicitudCertificacionesVHM.aspx' },
+  gunNew: { t: 'Ministerio de Interior y Policía, licencia de armas de fuego: costo', u: MIP + 'licencia-de-armas-de-fuego/' },
+  gunRenew: { t: 'Ministerio de Interior y Policía, renovación de licencia de armas de fuego: costo', u: MIP + 'renovacion-de-licencia-de-armas-de-fuego/' },
+  gunTransfer: { t: 'Ministerio de Interior y Policía, traspaso de armas de fuego: costo', u: MIP + 'traspaso-de-armas-de-fuego/' },
+  gunDuplicate: { t: 'Ministerio de Interior y Policía, duplicado de licencia de armas de fuego: costo', u: MIP + 'duplicado-de-licencia-de-armas-de-fuego/' },
+  creditReport: { t: 'Ley 172-13, art. 11: el reporte de crédito es gratis cuatro veces al año', u: LEY_172 },
+  dataFix: { t: 'Ley 172-13, art. 8: corregir, actualizar o suprimir datos inexactos es sin cargo alguno', u: LEY_172 },
 };
 
 // ---------- the usual costs ----------
 const PER_ACT = b('por cada acto', 'per act');
 const COURT = b('si el caso llega al tribunal', 'if the case goes to court');
 
-// A civil or commercial court case: the lawyers' stamp on each filing, the alguacil who serves each act and its
-// registration at the town hall, and the certified copy of the judgment. `when` marks the costs that only apply
-// if a claim handled first out of court ends up in court.
+// A civil or commercial court case: the Bar stamp (Law 3-19) on each alguacil act. The alguacil's own fee, the
+// registration of each act and the court's certified copies are also paid, but none has an official figure we could
+// confirm, so they are explained in COURT_NOTE instead of being listed with an amount.
 function court(when) {
   const w = when ? { when } : {};
   return [
-    { what: b('Sello del Colegio de Abogados (Ley 3-19) en cada escrito o acto', 'Bar stamp (Law 3-19) on each filing or act'), by: 'DGII', kind: 'state', dop: 50, per: b('por escrito o acto', 'per filing or act'), ...w, src: SRC.stamp },
-    { what: b('Alguacil que notifica cada acto', 'Alguacil (process server) for each act served'), by: 'Alguacil', kind: 'third', dop: [700, 1200], per: PER_ACT, ...w, src: SRC.alguacil },
-    { what: b('Registro de cada acto de alguacil', 'Registration of each alguacil act'), by: 'Ayuntamiento (Registro Civil y Conservaduría de Hipotecas)', kind: 'state', dop: [200, 500], per: PER_ACT, ...w, src: SRC.register },
-    { what: b('Copia certificada de la sentencia', 'Certified copy of the judgment'), by: 'Poder Judicial', kind: 'state', dop: [110, 155], per: b('por copia', 'per copy'), ...w, src: SRC.copy },
+    { what: b('Sello del Colegio de Abogados (Ley 3-19) en cada acto de alguacil', 'Bar Association stamp (Law 3-19) on each alguacil act'), by: 'Colegio de Abogados (se paga en la DGII)', kind: 'state', dop: 50, per: PER_ACT, ...w, src: SRC.stamp },
   ];
 }
 const COURT_NOTE = b(
-  'Cuántos actos de alguacil hacen falta depende del caso (demanda, notificación de la sentencia, embargo…). El alguacil no tiene tarifa oficial: cada uno fija su precio, que sube con la distancia y la urgencia. El registro del acto cambia según el ayuntamiento.',
-  'How many alguacil acts are needed depends on the case (the claim, serving the judgment, an attachment…). Alguaciles have no official tariff: each sets a price, which rises with distance and urgency. Registering the act costs different amounts in each town hall.');
+  'Además se paga al alguacil por cada acto que notifica, el registro de cada acto y las copias certificadas de la sentencia. No ponemos esas cifras aquí: el alguacil no tiene tarifa oficial (cada uno fija su precio) y las tasas del registro y del tribunal no las hemos podido confirmar en una fuente oficial. Se las indicamos por escrito antes de cada paso. Cuántos actos hacen falta depende del caso.',
+  'The alguacil (process server) is also paid for each act served, plus the registration of each act and certified copies of the judgment. We do not list those figures here: alguaciles have no official tariff (each sets a price) and we could not confirm the registry and court fees from an official source. We tell you in writing before each step. How many acts are needed depends on the case.');
 
 const free = (what, by, src, when) => ({ what, by, kind: 'state', dop: 0, ...(when ? { when } : {}), src });
 const PROCONS = free(b('Reclamación ante Pro Consumidor', 'Complaint to Pro Consumidor'), 'Pro Consumidor', SRC.proconsumidor);
@@ -50,30 +61,38 @@ const PROUSUARIO = free(b('Reclamación ante ProUsuario (después de reclamar al
 
 const civil = (extra = {}) => ({ checked: CHECKED, items: court(), note: COURT_NOTE, ...extra });
 const civilIfCourt = (first = [], extra = {}) => ({ checked: CHECKED, items: [...first, ...court(COURT)], note: COURT_NOTE, ...extra });
+const civilPlus = (more, extra = {}) => ({ checked: CHECKED, items: [...court(), ...more], note: COURT_NOTE, ...extra });
 
+const ON_PROPERTY = b('si se inscribe sobre un inmueble del deudor', 'if it is registered on the debtor’s property');
 const HJP = [
-  { what: b('Inscripción de hipoteca judicial provisional', 'Registering a provisional judicial mortgage'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, when: b('si se inscribe sobre un inmueble del deudor', 'if it is registered on the debtor’s property'), src: SRC.hjp },
-  { what: b('Recibo de la Ley 33-91 para la inscripción', 'Law 33-91 receipt for the registration'), by: 'DGII', kind: 'state', dop: 10, when: b('si se inscribe sobre un inmueble del deudor', 'if it is registered on the debtor’s property'), src: SRC.hjp },
+  { what: b('Inscripción de hipoteca judicial provisional', 'Registering a provisional judicial mortgage'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, when: ON_PROPERTY, src: SRC.hjp },
+  { what: b('Cargo de la Ley 33-91 por la inscripción', 'Law 33-91 charge for the registration'), by: 'DGII', kind: 'state', dop: 10, when: ON_PROPERTY, src: SRC.hjp },
+];
+const SEIZED = b('si se embarga un inmueble', 'if a property is attached');
+const EMBARGO = [
+  { what: b('Inscripción del embargo inmobiliario', 'Registering the attachment of a property'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, when: SEIZED, src: SRC.embargo },
+  { what: b('Cargo de la Ley 33-91 por la inscripción', 'Law 33-91 charge for the registration'), by: 'DGII', kind: 'state', dop: 10, when: SEIZED, src: SRC.embargo },
 ];
 
-const NOTARY = { what: b('Acta de comprobación del notario', 'Notary’s certified record of the facts'), by: 'Notario', kind: 'third', dop: [1000, 2000], per: b('por diligencia, según dure (una o tres horas)', 'per visit, by length (one or three hours)'), src: SRC.notary };
-const NOTARY_NOTE = b('Es la tarifa mínima que fija la Ley 140-15; el notario puede cobrar más si la diligencia es larga o fuera de su oficina.', 'This is the minimum set by Law 140-15; the notary may charge more if the visit is long or away from the office.');
-
-const CONSTITUTIONAL_ITEMS = [
-  free(b('Tasas y sellos del tribunal', 'Court fees and stamps'), 'Poder Judicial', SRC.constitutional),
-  { what: b('Alguacil que notifica la acción y la sentencia', 'Alguacil who serves the claim and the judgment'), by: 'Alguacil', kind: 'third', dop: [700, 1200], per: PER_ACT, src: SRC.alguacil },
+const NOTARY = [
+  { what: b('Acta de comprobación del notario', 'Notary’s certified record of the facts'), by: 'Notario', kind: 'third', dop: [1000, 2000], per: b('por diligencia, según dure (una o tres horas)', 'per visit, by length (one or three hours)'), src: SRC.notary },
+  { what: b('Traslado del notario', 'Notary’s travel'), by: 'Notario', kind: 'third', dop: 3000, when: b('si el notario tiene que ir a otro lugar', 'if the notary must go somewhere else'), src: SRC.notary },
 ];
-const CONSTITUTIONAL_NOTE = b('La justicia constitucional es gratuita: no se pagan tasas ni sellos al tribunal. Solo se paga al alguacil cuando hay que notificar; no tiene tarifa oficial y cada uno fija su precio.', 'Constitutional justice is free: no court fees or stamps are paid. Only the alguacil is paid when something must be served; there is no official tariff and each sets a price.');
+const NOTARY_NOTE = b('Es la tarifa mínima que fija la Ley 140-15; el notario puede cobrar más.', 'This is the minimum set by Law 140-15; the notary may charge more.');
+
+const AMPARO_ITEMS = [free(b('Tasas, sellos e impuestos del tribunal', 'Court fees, stamps and taxes'), 'Poder Judicial', SRC.amparo)];
+const AMPARO_NOTE = b('El amparo es gratuito: no se pagan tasas, sellos ni impuestos. Si hay que notificar algo por alguacil, el alguacil no tiene tarifa oficial; se lo indicamos antes.', 'Amparo is free: no court fees, stamps or taxes are paid. If something must be served by an alguacil, there is no official tariff; we tell you the amount first.');
 
 const DGII_RECON = free(b('Recurso de reconsideración ante la DGII', 'Reconsideration appeal to the DGII'), 'DGII', SRC.dgii, b('en la etapa ante la DGII', 'at the DGII stage'));
-const TSA_STAMP = { what: b('Sello del Colegio de Abogados (Ley 3-19) en cada escrito ante el tribunal', 'Bar stamp (Law 3-19) on each court filing'), by: 'DGII', kind: 'state', dop: 50, per: b('por escrito', 'per filing'), when: b('si se recurre ante el Tribunal Superior Administrativo', 'if appealed to the Higher Administrative Court'), src: SRC.stamp };
-const tax = () => ({ checked: CHECKED, items: [DGII_RECON, TSA_STAMP], note: b('Si el tribunal ordena notificar por alguacil, también se paga al alguacil, que no tiene tarifa oficial.', 'If the court orders service by alguacil, the alguacil is also paid; there is no official tariff.') });
+const tax = () => ({ checked: CHECKED, items: [DGII_RECON], note: b('Si el caso sigue ante el Tribunal Superior Administrativo, puede haber gastos de notificación por alguacil, que no tiene tarifa oficial; se los indicamos antes.', 'If the case goes on to the Higher Administrative Court, there may be costs for service by alguacil, which has no official tariff; we tell you first.') });
+
+const HABEAS_DATA = free(b('Hábeas data ante el tribunal', 'Habeas data claim in court'), 'Poder Judicial', SRC.amparo, b('si no corrigen o no entregan los datos', 'if they do not correct or hand over the data'));
 
 module.exports = {
   // ---------- court cases (civil and commercial) ----------
   'demanda-civil': civil(),
   'defensa-demanda': civil(),
-  'ejecucion': civil({ note: b(COURT_NOTE.es + ' Si se embarga un inmueble, la ley exige además publicar avisos en un periódico; su costo depende del periódico.', COURT_NOTE.en + ' If a property is attached, the law also requires notices in a newspaper; their cost depends on the newspaper.') }),
+  'ejecucion': civilPlus(EMBARGO, { note: b(COURT_NOTE.es + ' Si se embarga un inmueble, la ley exige además publicar avisos en un periódico; su costo depende del periódico.', COURT_NOTE.en + ' If a property is attached, the law also requires notices in a newspaper; their cost depends on the newspaper.') }),
   'apelacion': civil(),
   'responsabilidad-civil': civil(),
   'competencia-desleal': civil(),
@@ -81,13 +100,17 @@ module.exports = {
   'referimiento': civil(),
   'sentencia-en-defecto': civil(),
   'suspension-ejecucion': civil(),
-  'levantamiento-embargo': civil(),
+  'levantamiento-embargo': civilPlus([
+    { what: b('Cancelación del embargo en el Registro de Títulos', 'Cancelling the attachment at the Title Registry'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, when: b('si el embargo está inscrito sobre un inmueble', 'if the attachment is registered on a property'), src: SRC.cancelEmbargo },
+  ]),
   'bienes-embargados-tercero': civil(),
-  'oferta-real-pago': civil(),
+  'oferta-real-pago': civilPlus([
+    { what: b('Depósito en consignación en la DGII', 'Deposit in consignment at the DGII'), by: 'DGII', kind: 'state', pct: 1, of: b('la suma consignada', 'the amount deposited'), when: b('si el acreedor no acepta el pago', 'if the creditor refuses the payment'), src: SRC.consignment },
+  ]),
   'cheque-sin-fondos': civil(),
   'fiador-garante': civil(),
   'apoyo-abogados-extranjeros': civil(),
-  'embargo-conservatorio': { checked: CHECKED, items: [...court(), ...HJP], note: COURT_NOTE },
+  'embargo-conservatorio': civilPlus(HJP),
 
   // ---------- first by agreement, in court only if needed ----------
   'accidente-transito': civilIfCourt(),
@@ -111,6 +134,9 @@ module.exports = {
   'proveedor-exterior-reclamo': civilIfCourt(),
   'cobro-internacional': civilIfCourt(),
   'accion-colectiva': civilIfCourt(),
+  'seguro-reclamo': civilIfCourt(),
+  'servicios-publicos': civilIfCourt(),
+  'fraude-electrico': civilIfCourt(),
 
   // ---------- a free complaint to the regulator first ----------
   'consumidor': civilIfCourt([PROCONS]),
@@ -125,39 +151,36 @@ module.exports = {
   'banco-reclamo': civilIfCourt([PROUSUARIO]),
   'cuenta-bloqueada': civilIfCourt([PROUSUARIO]),
   'transferencia-error': civilIfCourt([PROUSUARIO]),
-  'seguro-reclamo': civilIfCourt([free(b('Conciliación ante la Superintendencia de Seguros', 'Conciliation at the Superintendency of Insurance'), 'Superintendencia de Seguros', SRC.sis)]),
-  'servicios-publicos': {
-    checked: CHECKED,
-    items: [
-      free(b('Reclamación por la luz ante Protecom', 'Electricity complaint to Protecom'), 'Protecom', SRC.protecom, b('si es la luz', 'for electricity')),
-      { what: b('Copia certificada de la decisión de Protecom', 'Certified copy of Protecom’s decision'), by: 'Protecom', kind: 'state', dop: 2000, when: b('solo si la pide', 'only if you ask for it'), src: SRC.protecomCopy },
-      free(b('Reclamación por teléfono o internet ante Indotel', 'Phone or internet complaint to Indotel'), 'Indotel', SRC.indotel, b('si es teléfono, cable o internet', 'for phone, cable or internet')),
-      ...court(COURT),
-    ],
-    note: COURT_NOTE,
-  },
-  'fraude-electrico': {
-    checked: CHECKED,
-    items: [
-      free(b('Reclamación ante Protecom', 'Complaint to Protecom'), 'Protecom', SRC.protecom),
-      { what: b('Copia certificada de la decisión de Protecom', 'Certified copy of Protecom’s decision'), by: 'Protecom', kind: 'state', dop: 2000, when: b('solo si la pide', 'only if you ask for it'), src: SRC.protecomCopy },
-      ...court(COURT),
-    ],
-    note: COURT_NOTE,
-  },
 
   // ---------- constitutional actions: free ----------
-  'amparo': { checked: CHECKED, items: CONSTITUTIONAL_ITEMS, note: CONSTITUTIONAL_NOTE },
-  'amparo-salud': { checked: CHECKED, items: CONSTITUTIONAL_ITEMS, note: CONSTITUTIONAL_NOTE },
-  'habeas-data': { checked: CHECKED, items: CONSTITUTIONAL_ITEMS, note: CONSTITUTIONAL_NOTE },
-  'habeas-corpus': { checked: CHECKED, none: true, why: b('El hábeas corpus es gratuito: la justicia constitucional no cobra tasas, sellos ni fianzas (Ley 137-11, art. 7.6), y el juez ordena la presentación de la persona.', 'Habeas corpus is free: constitutional justice charges no fees, stamps or bonds (Law 137-11, art. 7.6), and the judge orders the person to be brought in.') },
-  'inconstitucionalidad': { checked: CHECKED, none: true, why: b('La acción ante el Tribunal Constitucional es gratuita: no se pagan tasas, sellos ni fianzas (Ley 137-11, art. 7.6), y el propio tribunal hace las notificaciones.', 'An action before the Constitutional Court is free: no fees, stamps or bonds are paid (Law 137-11, art. 7.6), and the court serves its own notices.') },
+  'amparo': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
+  'amparo-salud': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
+  'habeas-data': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
+  'habeas-corpus': { checked: CHECKED, items: [free(b('Tasas, sellos y fianzas del tribunal', 'Court fees, stamps and bonds'), 'Poder Judicial', SRC.constitutional)], note: b('El hábeas corpus es gratuito: la justicia constitucional no cobra tasas, sellos ni fianzas.', 'Habeas corpus is free: constitutional justice charges no fees, stamps or bonds.') },
+  'inconstitucionalidad': { checked: CHECKED, none: true, why: b('La acción ante el Tribunal Constitucional es gratuita: no se pagan tasas, sellos ni fianzas (Ley 137-11, art. 7.6), y el propio tribunal notifica la acción (art. 39).', 'An action before the Constitutional Court is free: no fees, stamps or bonds are paid (Law 137-11, art. 7.6), and the court itself serves notice of the action (art. 39).') },
 
-  // ---------- public information ----------
+  // ---------- personal data and public information ----------
   'acceso-informacion': {
     checked: CHECKED,
     items: [free(b('Solicitud de información pública', 'Public information request'), 'Institución que tiene la información', SRC.info)],
-    note: b('Si pide copias o envío, la institución puede cobrar solo lo que cuesta reproducirlas (por ejemplo, unos pesos por página) y le dice el monto por escrito antes de pagar.', 'If you ask for copies or delivery, the institution may only charge what reproducing them costs (for example, a few pesos per page) and tells you the amount in writing before you pay.'),
+    note: b('Si pide copias, la institución puede cobrar una tarifa razonable basada en lo que cuesta reproducirlas, y una tarifa distinta si la información es para un negocio.', 'If you ask for copies, the institution may charge a reasonable fee based on what reproducing them costs, and a different fee if the information is for a business.'),
+  },
+  'buro-credito': {
+    checked: CHECKED,
+    items: [
+      free(b('Su reporte de crédito en el buró', 'Your credit report from the bureau'), 'Buró de crédito (SIC)', SRC.creditReport),
+      free(b('Corrección o eliminación de los datos errados', 'Correcting or deleting the wrong data'), 'Buró de crédito y la entidad que reportó', SRC.dataFix),
+      HABEAS_DATA,
+    ],
+    note: b('El reporte es gratis hasta cuatro veces al año, con al menos tres meses entre una y otra.', 'The report is free up to four times a year, at least three months apart.'),
+  },
+  'derechos-datos': {
+    checked: CHECKED,
+    items: [
+      free(b('Corrección, actualización o eliminación de sus datos', 'Correcting, updating or deleting your data'), 'Empresa o institución que tiene los datos', SRC.dataFix),
+      HABEAS_DATA,
+    ],
+    note: b('Si la solicitud se notifica por acto de alguacil, se paga al alguacil, que no tiene tarifa oficial, y el sello de RD$50 del Colegio de Abogados por el acto.', 'If the request is served by an alguacil, the alguacil is paid (there is no official tariff), plus the RD$50 Bar Association stamp on the act.'),
   },
 
   // ---------- tax disputes ----------
@@ -166,16 +189,49 @@ module.exports = {
   'prescripcion-fiscal': tax(),
   'responsabilidad-fiscal-socios': tax(),
 
-  // ---------- evidence ----------
-  'prueba-digital': { checked: CHECKED, items: [NOTARY], note: NOTARY_NOTE },
-  'preservacion-pruebas': { checked: CHECKED, items: [NOTARY], note: NOTARY_NOTE },
+  // ---------- evidence and searches ----------
+  'prueba-digital': { checked: CHECKED, items: NOTARY, note: NOTARY_NOTE },
+  'preservacion-pruebas': { checked: CHECKED, items: NOTARY, note: NOTARY_NOTE },
+  'investigacion-bienes-deudor': {
+    checked: CHECKED,
+    items: [
+      { what: b('Certificación del estado jurídico de un inmueble', 'Certificate of a property’s legal status'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, per: b('por inmueble', 'per property'), when: b('para confirmar cada inmueble encontrado', 'to confirm each property found'), src: SRC.propertyCert },
+      { what: b('Certificación de un vehículo', 'Vehicle certificate'), by: 'DGII', kind: 'state', dop: 300, per: b('por certificación', 'per certificate'), when: b('para confirmar cada vehículo encontrado', 'to confirm each vehicle found'), src: SRC.vehCert },
+    ],
+  },
 
   // ---------- buying at a judicial auction ----------
   'subasta-judicial': {
     checked: CHECKED,
     items: [
       { what: b('Impuesto de transferencia por la adjudicación', 'Transfer tax on the award'), by: 'DGII', kind: 'state', pct: 3, of: b('el valor del inmueble adjudicado', 'the value of the property awarded'), src: SRC.transfer },
-      { what: b('Sello del Colegio de Abogados (Ley 3-19) en cada escrito', 'Bar stamp (Law 3-19) on each filing'), by: 'DGII', kind: 'state', dop: 50, per: b('por escrito', 'per filing'), src: SRC.stamp },
+      { what: b('Registro de la adjudicación en el Registro de Títulos', 'Registering the award at the Title Registry'), by: 'Registro Inmobiliario', kind: 'state', dop: 1000, src: SRC.adjudication },
+      { what: b('Cargo de la Ley 33-91 por el nuevo título', 'Law 33-91 charge for the new title'), by: 'DGII', kind: 'state', dop: 20, per: b('por título', 'per title'), src: SRC.adjudication },
     ],
+    note: b('Lo que se paga por el inmueble en la subasta es aparte. El Registro de Títulos pide el recibo del impuesto de la DGII (o la certificación de exención) para inscribir la adjudicación.', 'What you pay for the property at the auction is separate. The Title Registry asks for the DGII tax receipt (or an exemption certificate) to register the award.'),
+  },
+
+  // ---------- vehicles and firearms ----------
+  'vehiculo-tramites': {
+    checked: CHECKED,
+    items: [
+      { what: b('Duplicado de matrícula por pérdida o deterioro', 'Duplicate registration certificate (lost or damaged)'), by: 'DGII', kind: 'state', dop: 100, when: b('si se perdió la matrícula', 'if the registration was lost'), src: SRC.vehDuplicate },
+      { what: b('Levantamiento de una oposición', 'Lifting a lien or block'), by: 'DGII', kind: 'state', dop: 100, when: b('si el vehículo tiene una oposición', 'if the vehicle has a lien or block'), src: SRC.vehLien },
+      { what: b('Impresión de la nueva matrícula', 'Printing the new registration'), by: 'DGII', kind: 'state', dop: 100, when: b('al levantar una oposición o traspasar', 'when lifting a lien or transferring'), src: SRC.vehLien },
+      { what: b('Impuesto de traspaso', 'Transfer tax'), by: 'DGII', kind: 'state', pct: 2, of: b('el valor del vehículo', 'the vehicle value'), when: b('si hay que traspasar el vehículo', 'if the vehicle must be transferred'), src: SRC.vehTransfer },
+    ],
+  },
+  'armas-fuego': {
+    checked: CHECKED,
+    items: [
+      { what: b('Pruebas balística y biométrica', 'Ballistic and biometric tests'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 4620, when: b('licencia nueva o traspaso', 'new licence or transfer'), src: SRC.gunNew },
+      { what: b('Licencia de tenencia nueva para pistola o revólver', 'New possession licence for a pistol or revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 6345, when: b('licencia nueva (escopeta: RD$4,720)', 'new licence (shotgun: RD$4,720)'), src: SRC.gunNew },
+      { what: b('Pruebas balística y biométrica', 'Ballistic and biometric tests'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 3267, when: b('renovación o duplicado', 'renewal or duplicate'), src: SRC.gunRenew },
+      { what: b('Renovación de la licencia de tenencia para pistola o revólver', 'Renewing the possession licence for a pistol or revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 5045, when: b('renovación', 'renewal'), src: SRC.gunRenew },
+      { what: b('Licencia de traspaso para pistola o revólver', 'Transfer licence for a pistol or revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 11345, when: b('traspaso (escopeta: RD$4,720)', 'transfer (shotgun: RD$4,720)'), src: SRC.gunTransfer },
+      { what: b('Duplicado de la licencia', 'Duplicate licence'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 805, when: b('si se perdió la licencia', 'if the licence was lost'), src: SRC.gunDuplicate },
+      { what: b('Licencia de porte (emisión o renovación)', 'Carry permit (issue or renewal)'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 805, when: b('si además quiere portar el arma', 'if you also want to carry the weapon'), src: SRC.gunNew },
+    ],
+    note: b('Se paga solo lo que corresponde a su trámite: licencia nueva, renovación, traspaso o duplicado.', 'You pay only what applies to your procedure: new licence, renewal, transfer or duplicate.'),
   },
 };
