@@ -90,3 +90,14 @@ test("a general question about a landlord finds the guide's passage", () => {
   assert.ok(r && r.sure && r.score >= 0.7, 'found');
   assert.match(r.doc.a, /cerraduras/);
 });
+
+test('spelling the way it sounds still finds the answer, and English words keep their k', () => {
+  const { norm } = require('../public/js/leo-mind');
+  assert.equal(norm('kuanto kuesta un divorsio'), 'cuanto cuesta un divorcio');
+  assert.equal(norm('nesesito un abogao'), 'necesito un abogado');
+  assert.equal(norm('how long does a trademark take'), 'how long does a trademark take');
+  // "demandar" asks the same as "reclamar": the deadline for a dismissal
+  const r = rank('¿cuánto tiempo tengo para demandar si me despidieron?', main(es));
+  assert.ok(r && r.sure && /reclamar un despido/.test(r.doc.q), r && r.doc.q);
+  assert.match(rank('¿el bufete está en Santo Domingo?', main(es)).doc.a, /Santo Domingo/);
+});

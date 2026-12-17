@@ -52,7 +52,9 @@
     if (SMS[w]) return SMS[w];
     if (w.length < 5 || /\d/.test(w)) return w;
     if (fixed[w] !== undefined) return fixed[w];
-    var out = w.replace(/(.)\1{2,}/g, '$1').replace(/k(?=[ei])/g, 'qu').replace(/k/g, 'c');   // ayudaaaa, alkiler
+    var out = w.replace(/(.)\1{2,}/g, '$1');   // ayudaaaa
+    // alkiler, kuanto; but an English k stays (trademark, bank, taking, week)
+    if (!/k$|ks$|ck|kn|ing$|ee|oo|ke$|kes$/.test(out)) out = out.replace(/k(?=[ei])/g, 'qu').replace(/k/g, 'c');
     if (!inVocab[out] && !LEAVE[out] && out.length >= 6) {
       var max = out.length >= 9 ? 2 : 1;
       for (var i = 0; i < VOCAB.length; i++) {
@@ -472,6 +474,8 @@
     ['renovar', 'renuevo renueva renuevan renovacion renew renewal'],
     ['sacar', 'saco saca sacarlo sacarla obtener obtengo conseguir consigo get obtain'],
     ['divorcio', 'divorciarme divorciarse divorciar divorciarnos divorce divorced'],
+    ['reclamar', 'reclamo reclamos reclama reclamacion reclamaciones demandar demandarlo demandarla demandarle demandas demanda claim sue'],
+    ['oficina', 'bufete despacho office'],
     ['casa', 'apartamento vivienda hogar propiedad propiedades inmueble inmuebles home house apartment property']
   ].forEach(function (g) { g[1].split(' ').forEach(function (w) { SYN[w] = g[0]; }); });
   var bare = function (w) { return SYN[w] ? w : w.replace(/^(\w{3,}(ar|er|ir))(le|les|lo|la|los|las|me|se|nos)$/, '$1'); };
