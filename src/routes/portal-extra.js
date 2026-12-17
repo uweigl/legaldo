@@ -22,7 +22,7 @@ r.get('/consulta', (req, res, next) => {
   if (req.query.cambiar) {
     const k = movable(req.query.cambiar, req.user.id);
     if (!k) {
-      res.flash('error', 'Esa consulta ya no se puede cambiar. Puede agendar una nueva aquí.', 'That consultation can no longer be changed. You can book a new one here.');
+      res.flash('error', 'Esa consulta ya no se puede cambiar. Puede agendar una nueva aquí.', 'That consultation can no longer be changed. You can book a new one here.', 'Diese Beratung kann nicht mehr geändert werden. Sie können hier eine neue buchen.');
       return res.redirect('/portal/consulta');
     }
     res.locals.resched = k;
@@ -35,7 +35,7 @@ r.get('/consulta', (req, res, next) => {
 r.post('/consultas/:id/reprogramar', (req, res) => {
   const k = movable(req.params.id, req.user.id);
   if (!k) {
-    res.flash('error', 'Esa consulta ya no se puede cambiar.', 'That consultation can no longer be changed.');
+    res.flash('error', 'Esa consulta ya no se puede cambiar.', 'That consultation can no longer be changed.', 'Diese Beratung kann nicht mehr geändert werden.');
     return res.redirect('/portal');
   }
   const slot = String(req.body.slot || '');
@@ -48,15 +48,15 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
     res.redirect('/portal/consulta?cambiar=' + k.id + '&modo=' + mode + '&tema=' + encodeURIComponent(topic));
   };
   const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
-  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return back('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.');
-  if (topic.length < 5) return back('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
-  if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su Oficina Digital si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your Digital Office to keep it.');
-  if (!isOpenSlot(slot)) return back('Ese horario ya no está disponible. Elija otro; su consulta actual sigue en pie.', 'That time is no longer available. Choose another; your current consultation still stands.');
+  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return back('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.');
+  if (topic.length < 5) return back('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.');
+  if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su Oficina Digital si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your Digital Office to keep it.', 'Das ist Ihr bisheriger Termin. Wählen Sie einen anderen, oder kehren Sie zu Ihrem Digitalen Büro zurück, um ihn zu behalten.');
+  if (!isOpenSlot(slot)) return back('Ese horario ya no está disponible. Elija otro; su consulta actual sigue en pie.', 'That time is no longer available. Choose another; your current consultation still stands.', 'Diese Uhrzeit ist nicht mehr frei. Wählen Sie eine andere; Ihr aktueller Termin bleibt bestehen.');
   try {
     run(`UPDATE consultations SET starts_at = ?, mode = ?, topic = ?, lang = ?, status = 'requested', meeting_link = NULL WHERE id = ?`, slot, mode, topic, lang, k.id);
   } catch (e) {
     // Unique index: someone took the slot between page load and submit. Nothing was changed.
-    return back('Ese horario acaba de ser reservado. Elija otro; su consulta actual sigue en pie.', 'That time was just taken. Choose another; your current consultation still stands.');
+    return back('Ese horario acaba de ser reservado. Elija otro; su consulta actual sigue en pie.', 'That time was just taken. Choose another; your current consultation still stands.', 'Diese Uhrzeit wurde gerade vergeben. Wählen Sie eine andere; Ihr aktueller Termin bleibt bestehen.');
   }
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
   notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });

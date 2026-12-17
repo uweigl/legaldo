@@ -30,8 +30,9 @@ function intentOf(text) {
 let faqDocs = null;
 function faq(lang) {
   if (!faqDocs) {
-    faqDocs = { es: [], en: [] };
-    require('../config/faq').groups.forEach((g) => g.items.forEach((it) => ['es', 'en'].forEach((l) => faqDocs[l].push({ q: it.q[l], a: it.a[l], u: '/preguntas#' + g.id }))));
+    faqDocs = { es: [], en: [], de: [] };
+    // German answers not written yet are the English ones, as everywhere on the site
+    require('../config/faq').groups.forEach((g) => g.items.forEach((it) => ['es', 'en', 'de'].forEach((l) => faqDocs[l].push({ q: it.q[l] || it.q.en, a: it.a[l] || it.a.en, u: '/preguntas#' + g.id }))));
   }
   return faqDocs[lang];
 }
@@ -39,53 +40,53 @@ function faq(lang) {
 const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 // c: the case as loadCase gives it; f: Leo's file (leo-file prepare); service: the service.
-// Returns { es, en } or null when Leo has nothing better than the lawyer's own answer.
+// Returns { es, en, de } or null when Leo has nothing better than the lawyer's own answer.
 function replyTo(c, f, service, text) {
   const { intent, legal } = intentOf(text);
   const base = `/portal/casos/${c.id}`;
-  const lawyer = b('Su abogado ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.');
-  const join = (x) => b(`${x.es} ${lawyer.es}`, `${x.en} ${lawyer.en}`);
+  const lawyer = b('Su abogado ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.', 'Ihre Anwältin oder Ihr Anwalt hat Ihre Nachricht bereits und antwortet hier.');
+  const join = (x) => b(`${x.es} ${lawyer.es}`, `${x.en} ${lawyer.en}`, `${x.de || x.en} ${lawyer.de}`);
   if (intent === 'thanks') return null;
   if (intent === 'pay') {
     const p = pay.plan(c);
-    if (!c.quote_amount) return join(b('Todavía no hay precio que pagar: su abogado lo está fijando.', 'There is nothing to pay yet: your lawyer is setting the price.'));
-    const pub = service && service.price && !service.price.n && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? b(` (o ${money(service.price.usd, 'USD')} si prefiere pagar en dólares: lo elige al contratar)`, ` (or ${money(service.price.usd, 'USD')} if you prefer to pay in dollars: you choose when hiring)`) : b('', '');
-    if (!c.quote_accepted_at) return join(b(`Su precio es ${money(c.quote_amount, c.quote_currency)}${pub.es}. Primero se contrata con un toque en «Honorarios» (${base}#honorarios); después le enseño cómo pagar.`, `Your price is ${money(c.quote_amount, c.quote_currency)}${pub.en}. First you hire with one tap under “Fee” (${base}#honorarios); then I show you how to pay.`));
-    if (p.state === 'reported' || c.payment_status === 'reported') return join(b('Ya recibí su comprobante; su abogado lo está verificando. No tiene que hacer nada más.', 'I already have your receipt; your lawyer is verifying it. There is nothing else to do.'));
-    if (p.due) return join(b(`Lo que corresponde ahora es ${money(p.due, c.quote_currency)}${p.split ? ' (la mitad de los honorarios)' : p.advance && p.phase === 'first' ? ' (el anticipo, que se descuenta de su ' + p.pct + '%)' : p.advance ? (p.deal ? ' (su ' + p.pct + '% del valor de la operación, menos el anticipo)' : ' (su ' + p.pct + '% de lo recuperado, menos el anticipo)') : ''}. Los datos de la cuenta y dónde subir el comprobante están en «Honorarios»: ${base}#honorarios`, `What is due now is ${money(p.due, c.quote_currency)}${p.split ? ' (half of the fee)' : p.advance && p.phase === 'first' ? ' (the advance, deducted from your ' + p.pct + '%)' : p.advance ? ' (your ' + p.pct + '% of the amount recovered, less the advance)' : ''}. The account details and where to upload the receipt are under “Fee”: ${base}#honorarios`));
-    return join(b('Su pago está al día. No hay nada pendiente.', 'Your payment is up to date. Nothing is pending.'));
+    if (!c.quote_amount) return join(b('Todavía no hay precio que pagar: su abogado lo está fijando.', 'There is nothing to pay yet: your lawyer is setting the price.', 'Noch ist nichts zu bezahlen: Ihre Anwältin oder Ihr Anwalt legt den Preis fest.'));
+    const pub = service && service.price && !service.price.n && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? b(` (o ${money(service.price.usd, 'USD')} si prefiere pagar en dólares: lo elige al contratar)`, ` (or ${money(service.price.usd, 'USD')} if you prefer to pay in dollars: you choose when hiring)`, ` (oder ${money(service.price.usd, 'USD')}, wenn Sie lieber in Dollar zahlen: Das wählen Sie bei der Beauftragung)`) : b('', '');
+    if (!c.quote_accepted_at) return join(b(`Su precio es ${money(c.quote_amount, c.quote_currency)}${pub.es}. Primero se contrata con un toque en «Honorarios» (${base}#honorarios); después le enseño cómo pagar.`, `Your price is ${money(c.quote_amount, c.quote_currency)}${pub.en}. First you hire with one tap under “Fee” (${base}#honorarios); then I show you how to pay.`, `Ihr Preis beträgt ${money(c.quote_amount, c.quote_currency)}${pub.de || pub.en}. Zuerst beauftragen Sie die Kanzlei mit einem Tippen unter „Honorar“ (${base}#honorarios); danach zeige ich Ihnen, wie Sie bezahlen.`));
+    if (p.state === 'reported' || c.payment_status === 'reported') return join(b('Ya recibí su comprobante; su abogado lo está verificando. No tiene que hacer nada más.', 'I already have your receipt; your lawyer is verifying it. There is nothing else to do.', 'Ihren Beleg habe ich schon; Ihre Anwältin oder Ihr Anwalt prüft ihn. Sie müssen nichts weiter tun.'));
+    if (p.due) return join(b(`Lo que corresponde ahora es ${money(p.due, c.quote_currency)}${p.split ? ' (la mitad de los honorarios)' : p.advance && p.phase === 'first' ? ' (el anticipo, que se descuenta de su ' + p.pct + '%)' : p.advance ? (p.deal ? ' (su ' + p.pct + '% del valor de la operación, menos el anticipo)' : ' (su ' + p.pct + '% de lo recuperado, menos el anticipo)') : ''}. Los datos de la cuenta y dónde subir el comprobante están en «Honorarios»: ${base}#honorarios`, `What is due now is ${money(p.due, c.quote_currency)}${p.split ? ' (half of the fee)' : p.advance && p.phase === 'first' ? ' (the advance, deducted from your ' + p.pct + '%)' : p.advance ? ' (your ' + p.pct + '% of the amount recovered, less the advance)' : ''}. The account details and where to upload the receipt are under “Fee”: ${base}#honorarios`, `Fällig ist jetzt ${money(p.due, c.quote_currency)}${p.split ? ' (die Hälfte des Honorars)' : p.advance && p.phase === 'first' ? ' (der Vorschuss, der von Ihren ' + p.pct + '% abgezogen wird)' : p.advance ? (p.deal ? ' (Ihre ' + p.pct + '% vom Wert des Geschäfts, abzüglich des Vorschusses)' : ' (Ihre ' + p.pct + '% der beigetriebenen Summe, abzüglich des Vorschusses)') : ''}. Die Kontodaten und wo Sie den Beleg hochladen, finden Sie unter „Honorar“: ${base}#honorarios`));
+    return join(b('Su pago está al día. No hay nada pendiente.', 'Your payment is up to date. Nothing is pending.', 'Ihre Zahlung ist auf dem aktuellen Stand. Nichts ist offen.'));
   }
   if (intent === 'docs' || (intent === 'status' && f.clientLeft)) {
     const left = f.missing.filter((m) => m.kind !== 'check');
-    if (!left.length) return join(b('De su parte no falta nada: ya tengo todo lo que pedí.', 'Nothing is missing on your side: I have everything I asked for.'));
-    const list = (l) => left.slice(0, 4).map((m) => m.label[l]).join('; ');
-    return join(b(`Me falta${left.length === 1 ? '' : 'n'}: ${list('es')}${left.length > 4 ? '…' : ''}. Se lo pido uno a uno en «Leo prepara su expediente»: ${base}#expediente`, `Still missing: ${list('en')}${left.length > 4 ? '…' : ''}. I ask for them one by one under “Leo is preparing your file”: ${base}#expediente`));
+    if (!left.length) return join(b('De su parte no falta nada: ya tengo todo lo que pedí.', 'Nothing is missing on your side: I have everything I asked for.', 'Von Ihrer Seite fehlt nichts: Ich habe alles, worum ich gebeten habe.'));
+    const list = (l) => left.slice(0, 4).map((m) => m.label[l] || m.label.en).join('; ');
+    return join(b(`Me falta${left.length === 1 ? '' : 'n'}: ${list('es')}${left.length > 4 ? '…' : ''}. Se lo pido uno a uno en «Leo prepara su expediente»: ${base}#expediente`, `Still missing: ${list('en')}${left.length > 4 ? '…' : ''}. I ask for them one by one under “Leo is preparing your file”: ${base}#expediente`, `Es fehlt noch: ${list('de')}${left.length > 4 ? '…' : ''}. Ich frage einzeln danach unter „Leo bereitet Ihre Akte vor“: ${base}#expediente`));
   }
   if (intent === 'when') {
     const t = service && service.time;
     const started = c.status === 'in_progress' || f.ready;
-    if (!t || /^(segun|según|depends)/i.test(t.es)) return join(b('Este servicio no tiene un tiempo fijo publicado: depende de cada caso y su abogado se lo dice al revisarlo.', 'This service has no fixed published time: it depends on each case and your lawyer tells you when reviewing it.'));
-    return join(b(`El tiempo publicado para este servicio es: ${t ? t.es : 'según el caso'}.${started ? '' : ' Se cuenta desde que el expediente está completo y el pago verificado.'}`, `The published time for this service is: ${t ? t.en : 'depends on the case'}.${started ? '' : ' It counts from when the file is complete and the payment verified.'}`));
+    if (!t || /^(segun|según|depends)/i.test(t.es)) return join(b('Este servicio no tiene un tiempo fijo publicado: depende de cada caso y su abogado se lo dice al revisarlo.', 'This service has no fixed published time: it depends on each case and your lawyer tells you when reviewing it.', 'Für diese Leistung ist keine feste Dauer veröffentlicht: Sie hängt vom einzelnen Fall ab, und Ihre Anwältin oder Ihr Anwalt sagt sie Ihnen bei der Prüfung.'));
+    return join(b(`El tiempo publicado para este servicio es: ${t ? t.es : 'según el caso'}.${started ? '' : ' Se cuenta desde que el expediente está completo y el pago verificado.'}`, `The published time for this service is: ${t ? t.en : 'depends on the case'}.${started ? '' : ' It counts from when the file is complete and the payment verified.'}`, `Die veröffentlichte Dauer für diese Leistung ist: ${t ? t.de || t.en : 'hängt vom Fall ab'}.${started ? '' : ' Sie läuft ab dem Zeitpunkt, an dem die Akte vollständig und die Zahlung geprüft ist.'}`));
   }
   if (intent === 'status') {
     const st = f.step;
-    const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogado está fijando el precio', 'your lawyer is setting the price') : f.pay.state === 'reported' ? b('su abogado está verificando el pago', 'your lawyer is verifying the payment') : b('su abogado está trabajando en su caso', 'your lawyer is working on your case')) : b('falta un paso suyo', 'one step is yours');
-    return join(b(`Ahora mismo ${now.es}.`, `Right now ${now.en}.`));
+    const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogado está fijando el precio', 'your lawyer is setting the price', 'legt Ihre Anwältin oder Ihr Anwalt den Preis fest') : f.pay.state === 'reported' ? b('su abogado está verificando el pago', 'your lawyer is verifying the payment', 'prüft Ihre Anwältin oder Ihr Anwalt die Zahlung') : b('su abogado está trabajando en su caso', 'your lawyer is working on your case', 'arbeitet Ihre Anwältin oder Ihr Anwalt an Ihrem Fall')) : b('falta un paso suyo', 'one step is yours', 'ist ein Schritt bei Ihnen');
+    return join(b(`Ahora mismo ${now.es}.`, `Right now ${now.en}.`, `Im Moment ${now.de || now.en}.`));
   }
   const answered = !legal && writtenAnswer(text);
   if (answered) return join(answered);
-  if (intent === 'call') return join(b('Si quiere hablar en vivo, puede agendar una consulta pagada aquí: /portal/consulta', 'If you want to talk live, you can book a paid consultation here: /portal/consulta'));
-  if (legal) return b('Esa es una pregunta para su abogado: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. Your lawyer already has your message and replies here.');
+  if (intent === 'call') return join(b('Si quiere hablar en vivo, puede agendar una consulta pagada aquí: /portal/consulta', 'If you want to talk live, you can book a paid consultation here: /portal/consulta', 'Wenn Sie persönlich sprechen möchten, können Sie hier eine kostenpflichtige Beratung buchen: /portal/consulta'));
+  if (legal) return b('Esa es una pregunta para su abogado: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. Your lawyer already has your message and replies here.', 'Das ist eine Frage für Ihre Anwältin oder Ihren Anwalt: Sie hängt von Ihrem Fall ab, und ich möchte nicht raten. Ihre Nachricht ist schon angekommen, die Antwort kommt hier.');
   return null;
 }
 
 // A general question the firm has already answered in writing (only a sure match).
 function writtenAnswer(text) {
-  const found = [faq('es'), faq('en')].map((d) => Mind.rank(text, d)).find((r) => r && r.sure);
+  const found = [faq('es'), faq('en'), faq('de')].map((d) => Mind.rank(text, d)).find((r) => r && r.sure);
   if (!found) return null;
-  const i = Math.max(faq('es').indexOf(found.doc), faq('en').indexOf(found.doc));
-  const es = faq('es')[i], en = faq('en')[i];
-  return b(`Esto ya lo tenemos respondido: «${es.a}» (${es.u})`, `We have already answered this: “${en.a}” (${en.u})`);
+  const i = Math.max(faq('es').indexOf(found.doc), faq('en').indexOf(found.doc), faq('de').indexOf(found.doc));
+  const es = faq('es')[i], en = faq('en')[i], de = faq('de')[i];
+  return b(`Esto ya lo tenemos respondido: «${es.a}» (${es.u})`, `We have already answered this: “${en.a}” (${en.u})`, `Darauf haben wir schon schriftlich geantwortet: „${de.a}“ (${de.u})`);
 }
 
 module.exports = { replyTo, intentOf };

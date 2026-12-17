@@ -10,10 +10,10 @@ const MIN_PASSWORD = 10;
 const RESET_MINUTES = 60;
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
-const shortPw = { es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`, en: `The password must be at least ${MIN_PASSWORD} characters.` };
+const shortPw = { es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`, en: `The password must be at least ${MIN_PASSWORD} characters.`, de: `Das Passwort muss mindestens ${MIN_PASSWORD} Zeichen haben.` };
 
 // ---------- forgot password ----------
-r.get('/recuperar', (req, res) => res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password'), sent: false }));
+r.get('/recuperar', (req, res) => res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: false }));
 
 r.post('/recuperar', (req, res) => {
   const email = clean(req.body.email).toLowerCase();
@@ -26,13 +26,13 @@ r.post('/recuperar', (req, res) => {
     notify(u.email, 'password_reset', { path: `/restablecer/${token}` });
   }
   // Same answer whether or not the account exists.
-  res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password'), sent: true });
+  res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: true });
 });
 
 const findReset = (token) =>
   /^[a-f0-9]{64}$/.test(token) ? get('SELECT * FROM password_resets WHERE token_hash = ? AND expires_at > ?', sha256(token), now()) : null;
 const resetView = (res, status, token, valid, errors) =>
-  res.status(status).render('reset', { title: res.locals.tr('Nueva contraseña', 'New password'), token, valid, errors });
+  res.status(status).render('reset', { title: res.locals.tr('Nueva contraseña', 'New password', 'Neues Passwort'), token, valid, errors });
 
 r.get('/restablecer/:token', (req, res) => {
   res.set('Referrer-Policy', 'no-referrer');
@@ -47,7 +47,7 @@ r.post('/restablecer/:token', (req, res) => {
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(password), reset.user_id);
   run('DELETE FROM password_resets WHERE user_id = ?', reset.user_id);
   run('DELETE FROM sessions WHERE user_id = ?', reset.user_id); // sign out everywhere
-  res.flash('ok', 'Contraseña actualizada. Ya puede ingresar.', 'Password updated. You can sign in now.');
+  res.flash('ok', 'Contraseña actualizada. Ya puede ingresar.', 'Password updated. You can sign in now.', 'Passwort aktualisiert. Sie können sich jetzt anmelden.');
   res.redirect('/ingresar');
 });
 
@@ -68,7 +68,7 @@ r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
 });
 
 const accountView = (req, res, status, errors, form = {}) =>
-  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account'), errors, form, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
+  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
     logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
     sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
 
@@ -79,7 +79,7 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
   const section = ['datos', 'prefs'].includes(req.body.section) ? req.body.section : 'all';
   if (section !== 'prefs') {
     const name = clean(req.body.name, 120), phone = clean(req.body.phone, 40), country = clean(req.body.country, 80);
-    if (name.length < 3) return accountView(req, res, 400, [{ field: 'name', es: 'Escriba su nombre completo (al menos 3 letras).', en: 'Enter your full name (at least 3 letters).' }], { name, phone, country });
+    if (name.length < 3) return accountView(req, res, 400, [{ field: 'name', es: 'Escriba su nombre completo (al menos 3 letras).', en: 'Enter your full name (at least 3 letters).', de: 'Geben Sie Ihren vollständigen Namen ein (mindestens 3 Buchstaben).' }], { name, phone, country });
     run('UPDATE users SET name = ?, phone = ?, country = ? WHERE id = ?', name, phone, country, req.user.id);
   }
   if (section !== 'datos') {
@@ -95,8 +95,8 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
     }
     res.cookie('lang', lang, sec.cookieOpts({ maxAge: 365 * 864e5 }));
   }
-  if (section === 'prefs') res.flash('ok', 'Preferencias guardadas.', 'Preferences saved.');
-  else res.flash('ok', 'Datos actualizados.', 'Details updated.');
+  if (section === 'prefs') res.flash('ok', 'Preferencias guardadas.', 'Preferences saved.', 'Einstellungen gespeichert.');
+  else res.flash('ok', 'Datos actualizados.', 'Details updated.', 'Daten aktualisiert.');
   res.redirect(section === 'prefs' ? '/cuenta#preferencias' : '/cuenta');
 });
 
@@ -104,13 +104,13 @@ r.post('/cuenta/clave', sec.requireAuth, (req, res) => {
   const u = get('SELECT password_hash FROM users WHERE id = ?', req.user.id);
   const next = String(req.body.password || '');
   if (sec.rateLimited('pw:' + req.user.id, 8, 15 * 60e3) || !sec.verifyPassword(String(req.body.current || ''), u.password_hash))
-    return accountView(req, res, 400, [{ field: 'current', es: 'La contraseña actual no es correcta. No se cambió nada.', en: 'The current password is not correct. Nothing was changed.' }]);
+    return accountView(req, res, 400, [{ field: 'current', es: 'La contraseña actual no es correcta. No se cambió nada.', en: 'The current password is not correct. Nothing was changed.', de: 'Das aktuelle Passwort ist nicht richtig. Es wurde nichts geändert.' }]);
   if (next.length < MIN_PASSWORD) return accountView(req, res, 400, [{ field: 'password', ...shortPw }]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(next), req.user.id);
   // Sign out every other device, keep this one.
   run('DELETE FROM sessions WHERE user_id = ?', req.user.id);
   sec.createSession(res, req.user.id);
-  res.flash('ok', 'Contraseña cambiada. Se cerró la sesión en sus otros dispositivos.', 'Password changed. Your other devices were signed out.');
+  res.flash('ok', 'Contraseña cambiada. Se cerró la sesión en sus otros dispositivos.', 'Password changed. Your other devices were signed out.', 'Passwort geändert. Ihre anderen Geräte wurden abgemeldet.');
   res.redirect('/cuenta#clave');
 });
 
@@ -120,11 +120,11 @@ r.post('/cuenta/contactos', sec.requireAuth, (req, res) => {
   // "contact_name" is the field on the page; "name" is still accepted.
   const name = clean(req.body.contact_name || req.body.name, 120), relation = clean(req.body.relation, 80), contact = clean(req.body.contact, 120);
   const errors = [];
-  if (get('SELECT COUNT(*) AS n FROM authorized_contacts WHERE user_id = ?', req.user.id).n >= MAX_CONTACTS) errors.push({ es: `Puede autorizar hasta ${MAX_CONTACTS} personas. Retire una para agregar otra.`, en: `You can authorize up to ${MAX_CONTACTS} people. Remove one to add another.` });
+  if (get('SELECT COUNT(*) AS n FROM authorized_contacts WHERE user_id = ?', req.user.id).n >= MAX_CONTACTS) errors.push({ es: `Puede autorizar hasta ${MAX_CONTACTS} personas. Retire una para agregar otra.`, en: `You can authorize up to ${MAX_CONTACTS} people. Remove one to add another.`, de: `Sie können bis zu ${MAX_CONTACTS} Personen bevollmächtigen. Entfernen Sie eine, um eine weitere hinzuzufügen.` });
   else {
-    if (name.length < 3) errors.push({ field: 'contact_name', es: 'Escriba el nombre completo de la persona.', en: 'Enter the person’s full name.' });
-    if (!relation) errors.push({ field: 'relation', es: 'Indique qué relación tiene con usted (por ejemplo: esposa, socio).', en: 'Say how they are related to you (for example: spouse, business partner).' });
-    if (contact.length < 5) errors.push({ field: 'contact', es: 'Escriba un teléfono o un correo de la persona.', en: 'Enter a phone number or an email for the person.' });
+    if (name.length < 3) errors.push({ field: 'contact_name', es: 'Escriba el nombre completo de la persona.', en: 'Enter the person’s full name.', de: 'Geben Sie den vollständigen Namen der Person ein.' });
+    if (!relation) errors.push({ field: 'relation', es: 'Indique qué relación tiene con usted (por ejemplo: esposa, socio).', en: 'Say how they are related to you (for example: spouse, business partner).', de: 'Geben Sie an, in welcher Beziehung die Person zu Ihnen steht (zum Beispiel: Ehepartner, Geschäftspartner).' });
+    if (contact.length < 5) errors.push({ field: 'contact', es: 'Escriba un teléfono o un correo de la persona.', en: 'Enter a phone number or an email for the person.', de: 'Geben Sie eine Telefonnummer oder eine E-Mail-Adresse der Person ein.' });
   }
   if (errors.length) return accountView(req, res, 400, errors, { contact_name: name, relation, contact });
   run('INSERT INTO authorized_contacts (user_id, name, relation, contact, created_at) VALUES (?,?,?,?,?)', req.user.id, name, relation, contact, now());
@@ -133,7 +133,7 @@ r.post('/cuenta/contactos', sec.requireAuth, (req, res) => {
 });
 r.post('/cuenta/contactos/:id/eliminar', sec.requireAuth, (req, res) => {
   run('DELETE FROM authorized_contacts WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
-  res.flash('ok', 'Autorización retirada. La firma ya no informará a esa persona.', 'Authorization removed. The firm will no longer inform that person.');
+  res.flash('ok', 'Autorización retirada. La firma ya no informará a esa persona.', 'Authorization removed. The firm will no longer inform that person.', 'Vollmacht entfernt. Die Kanzlei informiert diese Person nicht mehr.');
   res.redirect('/cuenta#contactos');
 });
 

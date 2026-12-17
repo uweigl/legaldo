@@ -17,16 +17,16 @@ fs.readFileSync(path.join(__dirname, '../public/js/leo.js'), 'utf8')
   .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\](?:, \['((?:[^'\\]|\\.)+)'\])?\)/g, (m, topic, fact, es, en, de) => { const un = (s) => s && s.replace(/\\'/g, "'"); (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(un(es), un(en), un(de)); return m; });
 
 const LABEL = {
-  tiempo: b('Tiempo', 'Length of time'), salario: b('Salario mensual', 'Monthly salary'), fecha: b('Fecha', 'Date'), motivo: b('Motivo que le dieron', 'Reason given'),
-  contrato: b('Contrato', 'Contract'), monto: b('Monto', 'Amount'), hijos: b('Hijos menores', 'Children under 18'), acuerdo: b('¿Hay acuerdo?', 'Agreement?'),
-  testamento: b('Testamento', 'Will'), bienes: b('Bienes', 'Assets'), herederos: b('Herederos', 'Heirs'), documento: b('Prueba de la deuda', 'Proof of the debt'),
-  acta: b('Acta o denuncia', 'Police report'), seguro: b('Seguro', 'Insurance'), titulo: b('Título', 'Title'), donde: b('Ubicación', 'Location'),
-  actividad: b('Actividad del negocio', 'Business activity'), socios: b('Socios', 'Partners'), nacionalidad: b('Nacionalidad', 'Nationality'), estatus: b('Estatus migratorio', 'Immigration status'),
-  partes: b('Partes', 'Parties'), objeto: b('De qué trata', 'What it is about'), plazo: b('Para cuándo', 'Needed by'), contraparte: b('La otra parte', 'The other party'),
-  pruebas: b('Pruebas que tiene', 'Evidence on hand'), nombre: b('Nombre', 'Name'), uso: b('¿Ya se usa?', 'Already in use?'), pais: b('País', 'Country'),
-  documento: b('Documento', 'Document'), empresa: b('Empresa', 'Company'),
+  tiempo: b('Tiempo', 'Length of time', 'Dauer'), salario: b('Salario mensual', 'Monthly salary', 'Monatsgehalt'), fecha: b('Fecha', 'Date', 'Datum'), motivo: b('Motivo que le dieron', 'Reason given', 'Genannter Grund'),
+  contrato: b('Contrato', 'Contract', 'Vertrag'), monto: b('Monto', 'Amount', 'Betrag'), hijos: b('Hijos menores', 'Children under 18', 'Kinder unter 18'), acuerdo: b('¿Hay acuerdo?', 'Agreement?', 'Einigung?'),
+  testamento: b('Testamento', 'Will', 'Testament'), bienes: b('Bienes', 'Assets', 'Vermögen'), herederos: b('Herederos', 'Heirs', 'Erben'), documento: b('Prueba de la deuda', 'Proof of the debt', 'Nachweis der Schuld'),
+  acta: b('Acta o denuncia', 'Police report', 'Polizeibericht oder Anzeige'), seguro: b('Seguro', 'Insurance', 'Versicherung'), titulo: b('Título', 'Title', 'Eigentumstitel'), donde: b('Ubicación', 'Location', 'Lage'),
+  actividad: b('Actividad del negocio', 'Business activity', 'Geschäftstätigkeit'), socios: b('Socios', 'Partners', 'Gesellschafter'), nacionalidad: b('Nacionalidad', 'Nationality', 'Staatsangehörigkeit'), estatus: b('Estatus migratorio', 'Immigration status', 'Aufenthaltsstatus'),
+  partes: b('Partes', 'Parties', 'Parteien'), objeto: b('De qué trata', 'What it is about', 'Worum es geht'), plazo: b('Para cuándo', 'Needed by', 'Benötigt bis'), contraparte: b('La otra parte', 'The other party', 'Die Gegenseite'),
+  pruebas: b('Pruebas que tiene', 'Evidence on hand', 'Vorhandene Beweise'), nombre: b('Nombre', 'Name', 'Name'), uso: b('¿Ya se usa?', 'Already in use?', 'Bereits in Gebrauch?'), pais: b('País', 'Country', 'Land'),
+  documento: b('Documento', 'Document', 'Dokument'), empresa: b('Empresa', 'Company', 'Unternehmen'),
 };
-const TOPIC = { contratos: b('Contrato', 'Contract'), reclamos: b('Reclamo', 'Claim'), pi: b('Propiedad intelectual', 'Intellectual property'), exterior: b('Trámite desde el exterior', 'Matter from abroad'), inversion: b('Inversión', 'Investment'), operar: b('Empresa en marcha', 'Running company'), trabajo: b('Trabajo', 'Work'), alquiler: b('Alquiler', 'Rental'), familia: b('Familia', 'Family'), herencia: b('Herencia', 'Inheritance'), deuda: b('Deuda', 'Debt'), accidente: b('Accidente', 'Accident'), inmueble: b('Inmueble', 'Property'), empresa: b('Empresa', 'Company'), migracion: b('Migración', 'Immigration'), violencia: b('Violencia', 'Violence') };
+const TOPIC = { contratos: b('Contrato', 'Contract', 'Vertrag'), reclamos: b('Reclamo', 'Claim', 'Forderung'), pi: b('Propiedad intelectual', 'Intellectual property', 'Geistiges Eigentum'), exterior: b('Trámite desde el exterior', 'Matter from abroad', 'Angelegenheit aus dem Ausland'), inversion: b('Inversión', 'Investment', 'Investition'), operar: b('Empresa en marcha', 'Running company', 'Laufendes Unternehmen'), trabajo: b('Trabajo', 'Work', 'Arbeit'), alquiler: b('Alquiler', 'Rental', 'Miete'), familia: b('Familia', 'Family', 'Familie'), herencia: b('Herencia', 'Inheritance', 'Erbschaft'), deuda: b('Deuda', 'Debt', 'Schuld'), accidente: b('Accidente', 'Accident', 'Unfall'), inmueble: b('Inmueble', 'Property', 'Immobilie'), empresa: b('Empresa', 'Company', 'Unternehmen'), migracion: b('Migración', 'Immigration', 'Einwanderung'), violencia: b('Violencia', 'Violence', 'Gewalt') };
 // The service the client chose decides the kind of matter when its area says it; the client's words only decide
 // for areas that cover many kinds (claims, contracts...). Otherwise a trade name could get questions about a house sale.
 const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migracion', formar: 'empresa', inmobiliario: 'inmueble', patrimonio: 'herencia' };
@@ -35,10 +35,10 @@ const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migraci
 const AREA_INTAKE = { contratos: 'contratos', reclamos: 'reclamos', pi: 'pi', exterior: 'exterior', inversion: 'inversion', operar: 'operar' };
 // Facts whose answer is a figure or a date, so Leo can read it and say back what he understood.
 const RETRY = {
-  money: b('Para su abogado sirve una cifra, aunque sea aproximada. Por ejemplo: «RD$25,000» o «unos 40 mil pesos». Si no la sabe, escriba «no sé».', 'A figure helps your lawyer, even a rough one. For example: “RD$25,000” or “about 40 thousand pesos”. If you do not know, write “I do not know”.'),
-  span: b('¿Cuánto tiempo fue? Por ejemplo: «3 años», «8 meses» o «desde 2019».', 'How long was it? For example: “3 years”, “8 months” or “since 2019”.'),
-  unit: b('¿Años, meses o semanas? Por ejemplo: «3 años».', 'Years, months or weeks? For example: “3 years”.'),
-  date: b('¿Qué fecha fue? Por ejemplo: «3 de noviembre», «15/10/2026» o «hace dos semanas». Si no la recuerda exacta, el mes basta.', 'What date was it? For example: “3 November”, “15/10/2026” or “two weeks ago”. If you do not remember exactly, the month is enough.'),
+  money: b('Para su abogado sirve una cifra, aunque sea aproximada. Por ejemplo: «RD$25,000» o «unos 40 mil pesos». Si no la sabe, escriba «no sé».', 'A figure helps your lawyer, even a rough one. For example: “RD$25,000” or “about 40 thousand pesos”. If you do not know, write “I do not know”.', 'Eine Zahl hilft Ihrer Anwältin oder Ihrem Anwalt, auch eine ungefähre. Zum Beispiel: „RD$25,000“ oder „etwa 40.000 Pesos“. Wenn Sie es nicht wissen, schreiben Sie „Weiß ich nicht“.'),
+  span: b('¿Cuánto tiempo fue? Por ejemplo: «3 años», «8 meses» o «desde 2019».', 'How long was it? For example: “3 years”, “8 months” or “since 2019”.', 'Wie lange war es? Zum Beispiel: „3 Jahre“, „8 Monate“ oder „seit 2019“.'),
+  unit: b('¿Años, meses o semanas? Por ejemplo: «3 años».', 'Years, months or weeks? For example: “3 years”.', 'Jahre, Monate oder Wochen? Zum Beispiel: „3 Jahre“.'),
+  date: b('¿Qué fecha fue? Por ejemplo: «3 de noviembre», «15/10/2026» o «hace dos semanas». Si no la recuerda exacta, el mes basta.', 'What date was it? For example: “3 November”, “15/10/2026” or “two weeks ago”. If you do not remember exactly, the month is enough.', 'An welchem Datum war es? Zum Beispiel: „3. November“, „15.10.2026“ oder „vor zwei Wochen“. Wenn Sie es nicht genau wissen, genügt der Monat.'),
 };
 const FACTS = (topic) => Mind.factsOf(topic);
 
@@ -77,7 +77,7 @@ function topicFor(c, service) {
 // What the words themselves give for a fact, when they give it: "8 años", "RD$45,000", a date.
 function fromStory(fact, v) {
   const money = v.money ? (v.money.cur === 'USD' ? 'US$' : 'RD$') + String(v.money.n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : null;
-  const span = v.span ? { es: `${v.span.n} ${{ y: 'año', m: 'mes', w: 'semana', d: 'día' }[v.span.unit]}${v.span.n === 1 ? '' : v.span.unit === 'm' ? 'es' : 's'}`, en: `${v.span.n} ${{ y: 'year', m: 'month', w: 'week', d: 'day' }[v.span.unit]}${v.span.n === 1 ? '' : 's'}` } : null;
+  const span = v.span ? { es: `${v.span.n} ${{ y: 'año', m: 'mes', w: 'semana', d: 'día' }[v.span.unit]}${v.span.n === 1 ? '' : v.span.unit === 'm' ? 'es' : 's'}`, en: `${v.span.n} ${{ y: 'year', m: 'month', w: 'week', d: 'day' }[v.span.unit]}${v.span.n === 1 ? '' : 's'}`, de: `${v.span.n} ${(v.span.n === 1 ? { y: 'Jahr', m: 'Monat', w: 'Woche', d: 'Tag' } : { y: 'Jahre', m: 'Monate', w: 'Wochen', d: 'Tage' })[v.span.unit]}` } : null;
   const date = v.date ? v.date.split('-').reverse().join('/') : null;
   if (fact === 'tiempo') return span;
   if (fact === 'salario' || fact === 'monto') return money ? b(money, money) : null;
@@ -98,7 +98,7 @@ function prepare(c, service, checklist) {
     return { key, label: LABEL[key], q: (QUESTIONS[topic] || {})[key] || LABEL[key], done: Boolean(answers[key] || told), value, from: answers[key] ? 'answer' : told ? 'story' : null };
   });
   // A way to reach the client is part of the file too.
-  const contact = { key: 'telefono', label: b('Teléfono de contacto', 'Contact phone'), done: Boolean(c.client_phone), value: c.client_phone ? b(c.client_phone, c.client_phone) : null };
+  const contact = { key: 'telefono', label: b('Teléfono de contacto', 'Contact phone', 'Telefon für Rückfragen'), done: Boolean(c.client_phone), value: c.client_phone ? b(c.client_phone, c.client_phone) : null };
   const info = { topic, topicName: topic ? TOPIC[topic] : null, facts, contact, done: facts.filter((f) => f.done).length + (contact.done ? 1 : 0), total: facts.length + 1 };
   // A document the client says they do not have is settled for Leo (he stops asking) and flagged for the lawyer.
   const items = checklist.map((x) => Object.assign({}, x, { skipped: !x.files.length && answers['doc:' + x.i] ? answers['doc:' + x.i] : null }));
@@ -113,10 +113,10 @@ function prepare(c, service, checklist) {
   facts.filter((f) => !f.done).forEach((f) => missing.push({ kind: 'info', label: f.label }));
   if (!contact.done) missing.push({ kind: 'info', label: contact.label });
   items.filter((x) => !x.files.length && !x.skipped).forEach((x) => missing.push({ kind: 'doc', label: x.label, i: x.i }));
-  if (payState === 'hire') missing.push({ kind: 'pay', label: b('Que el cliente contrate', 'Client to hire') });
-  if (payState === 'due') missing.push({ kind: 'pay', label: plan.split ? b('Pago inicial (50%)', 'Starting payment (50%)') : plan.advance ? b('Anticipo', 'Advance') : b('Pago', 'Payment') });
-  if (payState === 'reported') missing.push({ kind: 'check', label: b('Verificar el comprobante de pago (le toca a usted)', 'Verify the payment receipt (yours to do)') });
-  if (payState === 'price') missing.push({ kind: 'check', label: b('Fijar el precio del caso (le toca a usted)', 'Set the price for the case (yours to do)') });
+  if (payState === 'hire') missing.push({ kind: 'pay', label: b('Que el cliente contrate', 'Client to hire', 'Beauftragung durch den Mandanten') });
+  if (payState === 'due') missing.push({ kind: 'pay', label: plan.split ? b('Pago inicial (50%)', 'Starting payment (50%)', 'Startzahlung (50%)') : plan.advance ? b('Anticipo', 'Advance', 'Vorschuss') : b('Pago', 'Payment', 'Zahlung') });
+  if (payState === 'reported') missing.push({ kind: 'check', label: b('Verificar el comprobante de pago (le toca a usted)', 'Verify the payment receipt (yours to do)', 'Zahlungsbeleg prüfen (Ihre Aufgabe)') });
+  if (payState === 'price') missing.push({ kind: 'check', label: b('Fijar el precio del caso (le toca a usted)', 'Set the price for the case (yours to do)', 'Preis für den Fall festlegen (Ihre Aufgabe)') });
   const total = info.total + docs.total + 1, got = info.done + docs.settled + (pay.done ? 1 : pay.inHand ? 0.5 : 0);
   // The one thing to do now. Hiring comes first once there is a price; then Leo's questions and the documents;
   // the starting payment is asked for last, when everything else is in and the case is ready to be worked on.
@@ -132,7 +132,7 @@ function prepare(c, service, checklist) {
     summary: ['es', 'en'].reduce((o, l) => {
       const bits = topic ? [TOPIC[topic][l]] : [];
       facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l]}: ${x.value[l]}`));
-      o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l === 'en');
+      o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l);
       return o;
     }, {}),
     calculator: Mind.calculator(u),
@@ -150,7 +150,7 @@ const todayISO = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 
 const daysTo = (iso) => Math.round((Date.parse(iso + 'T12:00:00Z') - Date.parse(todayISO() + 'T12:00:00Z')) / 864e5);
 function worldFor(c, u, topic, answers, at, service) {
   const w = Mind.worldOf(c.description || '', at);
-  w.events.forEach((e) => { e.days = daysTo(e.date); e.future = e.days > 0; e.name = e.what ? b(Mind.EVENT_NAME[e.what][0], Mind.EVENT_NAME[e.what][1]) : null; });
+  w.events.forEach((e) => { e.days = daysTo(e.date); e.future = e.days > 0; e.name = e.what ? b(Mind.EVENT_NAME[e.what][0], Mind.EVENT_NAME[e.what][1], Mind.EVENT_NAME[e.what][2]) : null; });
   const ahead = w.events.filter((e) => e.days >= 0 && (e.what === 'audiencia' || e.what === 'vencimiento' || e.what === 'desalojo' || e.what === 'notificacion' || e.future));
   const urgent = ahead.find((e) => e.days <= 14) || null;
   const real = {};
@@ -159,8 +159,8 @@ function worldFor(c, u, topic, answers, at, service) {
   // The words name a different kind of matter than the service: the lawyer may want to suggest another service.
   const fixed = AREA_TOPIC[service && service.area];
   const mismatch = fixed && u.topic && u.topic !== 'violencia' && u.topic !== fixed && !Mind.mentions(c.description || '', fixed) && !(fixed === 'empresa' && u.topic === 'inmueble') ? { story: TOPIC[u.topic], service: TOPIC[fixed] } : null;
-  return { people: w.people.map((r) => b(Mind.ROLE_NAME[r][0], Mind.ROLE_NAME[r][1])), orgs: w.orgs, places: w.places, children: w.children,
-    amounts: w.amounts.map((a) => ({ text: (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), what: a.what ? b(Mind.PURPOSE_NAME[a.what][0], Mind.PURPOSE_NAME[a.what][1]) : null })),
+  return { people: w.people.map((r) => b(Mind.ROLE_NAME[r][0], Mind.ROLE_NAME[r][1], Mind.ROLE_NAME[r][2])), orgs: w.orgs, places: w.places, children: w.children,
+    amounts: w.amounts.map((a) => ({ text: (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), what: a.what ? b(Mind.PURPOSE_NAME[a.what][0], Mind.PURPOSE_NAME[a.what][1], Mind.PURPOSE_NAME[a.what][2]) : null })),
     events: w.events,
     ahead, urgent, conflicts, mismatch, safety: u.topic === 'violencia',
     empty: !w.people.length && !w.orgs.length && !w.places.length && w.children === null && !w.amounts.length && !w.events.length };
@@ -169,12 +169,12 @@ function worldFor(c, u, topic, answers, at, service) {
 // Proof the client mentions in their story that can be uploaded: Leo asks for it, as optional, once the listed
 // documents are in. Witnesses are not a file, so they are left to the lawyer.
 const EVIDENCE = [
-  ['chat', /\b(whatsapp|mensajes?|chats?|messages?|texts?)\b/, b('los mensajes o chats (capturas de pantalla)', 'the messages or chats (screenshots)')],
-  ['carta', /\b(carta|comunicacion|notificacion|aviso|letter|notice)\b/, b('la carta o notificación que recibió', 'the letter or notice you received')],
-  ['contrato', /\b(contrato|acuerdo firmado|pagare|contract|agreement)\b/, b('el contrato o acuerdo', 'the contract or agreement')],
-  ['recibos', /\b(recibos?|facturas?|comprobantes?|transferencias?|volantes?|receipts?|invoices?|pay ?slips?)\b/, b('los recibos, facturas o transferencias', 'the receipts, invoices or transfers')],
-  ['fotos', /\b(fotos?|videos?|grabacion\w*|audio|photos?|pictures?|recording)\b/, b('las fotos, videos o grabaciones', 'the photos, videos or recordings')],
-  ['correo', /\b(correos?|emails?|e-mails?)\b/, b('los correos', 'the emails')],
+  ['chat', /\b(whatsapp|mensajes?|chats?|messages?|texts?)\b/, b('los mensajes o chats (capturas de pantalla)', 'the messages or chats (screenshots)', 'die Nachrichten oder Chats (Screenshots)')],
+  ['carta', /\b(carta|comunicacion|notificacion|aviso|letter|notice)\b/, b('la carta o notificación que recibió', 'the letter or notice you received', 'das Schreiben oder die Mitteilung, die Sie erhalten haben')],
+  ['contrato', /\b(contrato|acuerdo firmado|pagare|contract|agreement)\b/, b('el contrato o acuerdo', 'the contract or agreement', 'den Vertrag oder die Vereinbarung')],
+  ['recibos', /\b(recibos?|facturas?|comprobantes?|transferencias?|volantes?|receipts?|invoices?|pay ?slips?)\b/, b('los recibos, facturas o transferencias', 'the receipts, invoices or transfers', 'die Quittungen, Rechnungen oder Überweisungen')],
+  ['fotos', /\b(fotos?|videos?|grabacion\w*|audio|photos?|pictures?|recording)\b/, b('las fotos, videos o grabaciones', 'the photos, videos or recordings', 'die Fotos, Videos oder Aufnahmen')],
+  ['correo', /\b(correos?|emails?|e-mails?)\b/, b('los correos', 'the emails', 'die E-Mails')],
 ];
 function evidenceIn(text) {
   const t = Mind.norm(text);

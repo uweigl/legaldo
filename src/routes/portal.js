@@ -58,7 +58,7 @@ r.get('/', (req, res) => {
     ).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
-  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {
@@ -85,7 +85,7 @@ r.post('/casos/:id/datos', ownCase, (req, res) => {
     res.flash('error', out.hint.es, out.hint.en);
     return res.redirect(`/portal/casos/${req.case.id}?dato=${encodeURIComponent(key)}&v=${encodeURIComponent(out.value)}#expediente`);
   }
-  if (!out.ok) res.flash('error', 'Escriba su respuesta.', 'Write your answer.');
+  if (!out.ok) res.flash('error', 'Escriba su respuesta.', 'Write your answer.', 'Schreiben Sie Ihre Antwort.');
   else if (out.extra.length) {
     const list = (l) => out.extra.map((x) => `${x.label[l].toLowerCase()}: ${x.value}`).join('; ');
     res.flash('success', `Anotado. Con su respuesta también anoté ${list('es')}, así que no se lo vuelvo a preguntar.`, `Noted. From your answer I also noted ${list('en')}, so I will not ask again.`);
@@ -95,7 +95,7 @@ r.post('/casos/:id/datos', ownCase, (req, res) => {
 
 // "No lo tengo": the client cannot provide one of the listed documents. Leo notes why and stops asking.
 r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
-  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogado y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.');
+  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogado y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.', 'Notiert. Ich sage es Ihrer Anwältin oder Ihrem Anwalt, und wir machen mit dem Rest weiter.');
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
@@ -103,7 +103,7 @@ r.get('/casos/:id/mensajes.json', ownCase, cases.threadJson);
 
 r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   const id = cases.addMessage(req.case, req.user, req.body.body);
-  if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  if (!id) res.flash('error', 'Escriba un mensaje.', 'Write a message.', 'Schreiben Sie eine Nachricht.');
   else {
     // Leo answers at once what he can answer from the case and the firm's own written answers.
     const c = req.case, service = services.allById[c.service_id];
@@ -111,9 +111,9 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
     const filed = leo.fileFromMessage(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
     let reply = require('../leo-reply').replyTo(c, leo.prepare(c, service, checklistFor(c)), service, req.body.body);
     if (filed) {
-      const got = (l) => [`${filed.label[l]}: ${filed.value}`].concat(filed.extra.map((x) => `${x.label[l]}: ${x.value}`)).join('; ');
-      const note = { es: `Lo anoté en su expediente (${got('es')}), así que no se lo vuelvo a preguntar.`, en: `I noted it in your file (${got('en')}), so I will not ask again.` };
-      reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en } : { es: note.es + ' Su abogado también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.' };
+      const got = (l) => [`${filed.label[l] || filed.label.en}: ${filed.value}`].concat(filed.extra.map((x) => `${x.label[l] || x.label.en}: ${x.value}`)).join('; ');
+      const note = { es: `Lo anoté en su expediente (${got('es')}), así que no se lo vuelvo a preguntar.`, en: `I noted it in your file (${got('en')}), so I will not ask again.`, de: `Ich habe es in Ihrer Akte notiert (${got('de')}), daher frage ich nicht noch einmal.` };
+      reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en, de: note.de + ' ' + (reply.de || reply.en) } : { es: note.es + ' Su abogado también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.', de: note.de + ' Ihre Anwältin oder Ihr Anwalt hat Ihre Nachricht ebenfalls.' };
     }
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
@@ -135,47 +135,47 @@ function nextStep(c, checklist) {
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
   if (pp.phase === 'balance' && pp.deal && pp.state !== 'reported')
-    return act('💳', b('Ya se conoce el valor: pague el saldo', 'The value is known: pay the balance'), b(`Valor de la operación: ${money(pp.recovered, c.quote_currency)}. Sus honorarios son ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `Value of the transaction: ${money(pp.recovered, c.quote_currency)}. Your fee is ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} is left.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+    return act('💳', b('Ya se conoce el valor: pague el saldo', 'The value is known: pay the balance', 'Der Wert steht fest: Bezahlen Sie den Restbetrag'), b(`Valor de la operación: ${money(pp.recovered, c.quote_currency)}. Sus honorarios son ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `Value of the transaction: ${money(pp.recovered, c.quote_currency)}. Your fee is ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} is left.`, `Wert des Geschäfts: ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${money(pp.owed, c.quote_currency)}; ${money(pp.first, c.quote_currency)} haben Sie zum Start bezahlt, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   if (pp.phase === 'balance' && pp.advance && pp.state !== 'reported')
-    return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} remains.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+    return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance', 'In Ihrem Fall wurde Geld beigetrieben: Bezahlen Sie den Restbetrag'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} remains.`, `Beigetrieben wurden ${money(pp.recovered, c.quote_currency)}. Ihr Honorar beträgt ${pp.pct}%, also ${money(pp.owed, c.quote_currency)}; ${money(pp.first, c.quote_currency)} haben Sie zum Start bezahlt, es bleiben also ${money(pp.balance, c.quote_currency)}.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   if ((c.status === 'completed' || pp.advance) && pp.phase === 'balance') {
     return pp.state === 'reported'
-      ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'))
-      : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance'), b('Queda la segunda mitad de los honorarios. Transfiera y suba una foto del comprobante.', 'The second half of the fee is due. Transfer it and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+      ? wait('🔎', b('Estamos verificando el pago del saldo', 'We are verifying the balance payment', 'Wir prüfen die Restzahlung'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.', 'Wir haben Ihren Beleg erhalten. Wir bestätigen hier, sobald wir ihn geprüft haben.'))
+      : act('💳', b('Su caso terminó: pague el saldo', 'Your case is finished: pay the balance', 'Ihr Fall ist abgeschlossen: Bezahlen Sie den Restbetrag'), b('Queda la segunda mitad de los honorarios. Transfiera y suba una foto del comprobante.', 'The second half of the fee is due. Transfer it and upload a photo of the receipt.', 'Die zweite Hälfte des Honorars ist fällig. Überweisen Sie sie und laden Sie ein Foto des Belegs hoch.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
   }
   if (c.status === 'closed' || c.status === 'completed') return null;
   const toSign = c.documents.find((d) => d.sign_requested && !d.signed_at);
-  if (toSign) return act('✍️', b('Firme su documento', 'Sign your document'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign'));
+  if (toSign) return act('✍️', b('Firme su documento', 'Sign your document', 'Unterschreiben Sie Ihr Dokument'), b(`«${toSign.original_name}» está listo para su firma. Toma un minuto.`, `“${toSign.original_name}” is ready for your signature. It takes a minute.`, `„${toSign.original_name}“ ist bereit zur Unterschrift. Das dauert eine Minute.`), `${base}/firmar/${toSign.id}`, b('Revisar y firmar', 'Review and sign', 'Prüfen und unterschreiben'));
   if (!c.quote_amount) {
     const pct = (services.allById[c.service_id] || {}).pct;
-    const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `) : b('', '');
-    return wait('🧮', b('Su abogado prepara su acuerdo', 'Your lawyer is preparing your agreement'), b(`${fee.es}Su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}Your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`));
+    const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `, `Ihr Honorar beträgt ${pct.n}% ${pct.of.de || pct.of.en}. `) : b('', '');
+    return wait('🧮', b('Su abogado prepara su acuerdo', 'Your lawyer is preparing your agreement', 'Ihre Anwältin oder Ihr Anwalt bereitet Ihre Vereinbarung vor'), b(`${fee.es}Su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}Your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`, `${fee.de || fee.en || ''}Ihre Anwältin oder Ihr Anwalt bestätigt hier, auf welche Summe es berechnet wird, und wir melden uns, sobald es so weit ist. In der Zwischenzeit können Sie Ihre Dokumente hochladen.`));
   }
-  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire'));
+  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire', 'Bestätigen und beauftragen'), b('Revise el precio y contrate con un toque. Contratar no cobra nada; después Leo le pide lo que falta.', 'Check the price and hire with one tap. Hiring charges nothing; then Leo asks for what is missing.', 'Prüfen Sie den Preis und beauftragen Sie mit einem Tippen. Die Beauftragung kostet nichts; danach fragt Leo nach dem, was noch fehlt.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire', 'Preis ansehen und beauftragen'));
   const missing = checklist.filter((x) => !x.files.length).length;
   // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.
   if (c.payment_status === 'none' && c.status !== 'waiting_client') {
     const lf = require('../leo-file').prepare(c, services.allById[c.service_id], checklist);
     const open = lf.info.facts.filter((f) => !f.done).length;
-    if (lf.step && lf.step.kind === 'ask' && open) return act('📝', b(open === 1 ? 'Leo tiene 1 pregunta' : `Leo tiene ${open} preguntas`, open === 1 ? 'Leo has 1 question' : `Leo has ${open} questions`), b('Respóndalas con sus palabras; si no sabe algo, escriba «no sé».', 'Answer in your own words; if you do not know something, write “I don’t know”.'), `${base}#expediente`, b('Responder', 'Answer'));
+    if (lf.step && lf.step.kind === 'ask' && open) return act('📝', b(open === 1 ? 'Leo tiene 1 pregunta' : `Leo tiene ${open} preguntas`, open === 1 ? 'Leo has 1 question' : `Leo has ${open} questions`, open === 1 ? 'Leo hat 1 Frage' : `Leo hat ${open} Fragen`), b('Respóndalas con sus palabras; si no sabe algo, escriba «no sé».', 'Answer in your own words; if you do not know something, write “I don’t know”.', 'Antworten Sie in eigenen Worten; wenn Sie etwas nicht wissen, schreiben Sie „Weiß ich nicht“.'), `${base}#expediente`, b('Responder', 'Answer', 'Antworten'));
   }
   // The starting payment is asked for last, once the documents are in (it can be made earlier from the fees section).
-  if (c.payment_status === 'none' && missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente. El pago inicial se lo pedimos cuando esté todo.', 'A clear photo from your phone is enough. We ask for the starting payment once everything is in.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
+  if (c.payment_status === 'none' && missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`, missing === 1 ? 'Es fehlt 1 Dokument' : `Es fehlen ${missing} Dokumente`), b('Una foto clara desde su celular es suficiente. El pago inicial se lo pedimos cuando esté todo.', 'A clear photo from your phone is enough. We ask for the starting payment once everything is in.', 'Ein deutliches Foto mit dem Handy genügt. Die Startzahlung fordern wir an, sobald alles da ist.'), `${base}#documentos`, b('Subir documentos', 'Upload documents', 'Dokumente hochladen'));
   // Without bank details on file the lawyer sends them by message: never point the client at an account that is not there.
-  if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment'), b('Su abogado le envía los datos de la cuenta por mensaje en esta Oficina Digital. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
-  if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
-  if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
-  if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
+  if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment', 'Zahlung leisten'), b('Su abogado le envía los datos de la cuenta por mensaje en esta Oficina Digital. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.', 'Ihre Anwältin oder Ihr Anwalt schickt Ihnen die Kontodaten per Nachricht in diesem Portal. Laden Sie nach der Überweisung ein Foto des Belegs hoch.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
+  if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment', 'Zahlung leisten'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.', 'Überweisen Sie auf das Konto der Kanzlei und laden Sie ein Foto des Belegs hoch.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie'));
+  if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents', 'Während wir Ihre Zahlung prüfen, laden Sie Ihre Dokumente hoch'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`, `Wir haben Ihren Beleg erhalten und bestätigen hier, sobald er geprüft ist. Damit es schneller geht: ${missing === 1 ? 'Es fehlt noch 1 Dokument' : 'Es fehlen noch ' + missing + ' Dokumente'}.`), `${base}#documentos`, b('Subir documentos', 'Upload documents', 'Dokumente hochladen'));
+  if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment', 'Wir prüfen Ihre Zahlung'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.', 'Wir haben Ihren Beleg erhalten. Wir bestätigen hier, sobald wir ihn geprüft haben.'));
   if (c.status === 'waiting_client') {
     // The lawyer's request travels with the status change; show it right here instead of sending the client to look for it.
     const ask = c.events.find((e) => (e.kind === 'status' || e.kind === 'note') && e.body);
-    const step = act('💬', b('Necesitamos algo de usted', 'We need something from you'), ask ? b(`Su abogado le pide: «${ask.body}»`, `Your lawyer asks: “${ask.body}”`) : b('Su abogado necesita algo de usted para continuar. Escríbale y le dice qué hace falta.', 'Your lawyer needs something from you to continue. Send a message and they will tell you what is missing.'), `${base}#mensajes`, b('Responder al abogado', 'Reply to the lawyer'));
+    const step = act('💬', b('Necesitamos algo de usted', 'We need something from you', 'Wir brauchen etwas von Ihnen'), ask ? b(`Su abogado le pide: «${ask.body}»`, `Your lawyer asks: “${ask.body}”`, `Ihre Anwältin oder Ihr Anwalt bittet Sie: „${ask.body}“`) : b('Su abogado necesita algo de usted para continuar. Escríbale y le dice qué hace falta.', 'Your lawyer needs something from you to continue. Send a message and they will tell you what is missing.', 'Ihre Anwältin oder Ihr Anwalt braucht etwas von Ihnen, um weiterzumachen. Schreiben Sie eine Nachricht, und Sie erfahren, was fehlt.'), `${base}#mensajes`, b('Responder al abogado', 'Reply to the lawyer', 'Dem Anwaltsteam antworten'));
     // Most requests are answered with a file, so the upload is one tap away too.
-    step.alt = { href: `${base}#documentos`, cta: b('o subir un documento', 'or upload a document') };
+    step.alt = { href: `${base}#documentos`, cta: b('o subir un documento', 'or upload a document', 'oder ein Dokument hochladen') };
     return step;
   }
-  if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
-  return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.'));
+  if (missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`, missing === 1 ? 'Es fehlt 1 Dokument' : `Es fehlen ${missing} Dokumente`), b('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.', 'Ein deutliches Foto mit dem Handy genügt.'), `${base}#documentos`, b('Subir documentos', 'Upload documents', 'Dokumente hochladen'));
+  return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case', 'Wir arbeiten an Ihrem Fall'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.', 'Sie müssen jetzt nichts tun. Jede Neuigkeit erscheint hier.'));
 }
 
 function handleUpload(req, res, label, hash = '#documentos') {
@@ -188,7 +188,7 @@ function handleUpload(req, res, label, hash = '#documentos') {
     // Say which rule the file broke, so the client knows what to change.
     const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
     if (tooBig) res.flash('error', `Ese archivo pasa de ${cases.MAX_FILE_MB} MB y no se guardó. Pruebe con una foto más pequeña o un PDF.`, `That file is over ${cases.MAX_FILE_MB} MB and was not saved. Try a smaller photo or a PDF.`);
-    else if (req.uploadError) res.flash('error', 'No pudimos recibir el archivo y no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'We could not receive the file and it was not saved. Please try again; if it happens again, send your lawyer a message.');
+    else if (req.uploadError) res.flash('error', 'No pudimos recibir el archivo y no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'We could not receive the file and it was not saved. Please try again; if it happens again, send your lawyer a message.', 'Wir konnten die Datei nicht empfangen, sie wurde nicht gespeichert. Bitte versuchen Sie es erneut; wenn es wieder passiert, schreiben Sie Ihrer Anwältin oder Ihrem Anwalt eine Nachricht.');
     else res.flash('error', `Ese tipo de archivo no se acepta y no se guardó. Use una foto, PDF, Word o Excel de hasta ${cases.MAX_FILE_MB} MB.`, `That file type is not accepted and was not saved. Use a photo, PDF, Word or Excel file up to ${cases.MAX_FILE_MB} MB.`);
     return res.redirect(back);
   }
@@ -210,11 +210,11 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   if (handleUpload(req, res, label) !== null) return;
   // Tell the client how much of the list is left, so the next move is obvious.
   const left = label ? checklistFor(cases.loadCase(req.case.id)).filter((x) => !x.files.length).length : null;
-  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.');
-  else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.');
+  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.', 'Erhalten! Ihr Dokument ist gespeichert, und Ihre Anwältin oder Ihr Anwalt kann es jetzt sehen.');
+  else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.', 'Erhalten! Sie haben jedes Dokument der Liste geliefert. Ihre Anwältin oder Ihr Anwalt kann sie sehen.');
   else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
-  if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.');
+  if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.', 'Erhalten! Das Foto wirkt sehr klein und ist vielleicht nicht lesbar. Wenn Sie den Text beim Öffnen nicht erkennen, fotografieren Sie näher und laden Sie es erneut hoch.');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
 
@@ -224,7 +224,7 @@ r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
   if (c.payment_status !== 'reported' && c.balance_status !== 'reported') return res.redirect(back);
   const out = require('../leo-file').reportPaid(c, req.body.amount);
   const fmt = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  if (!out.ok) res.flash('error', 'Escriba el monto con números, por ejemplo «RD$12,500».', 'Write the amount in figures, for example “RD$12,500”.');
+  if (!out.ok) res.flash('error', 'Escriba el monto con números, por ejemplo «RD$12,500».', 'Write the amount in figures, for example “RD$12,500”.', 'Schreiben Sie den Betrag in Ziffern, zum Beispiel „RD$12,500“.');
   else if (out.short) res.flash('error', `Anotado: ${fmt(out.n, out.cur)}. Lo que corresponde ahora es ${fmt(out.due, c.quote_currency)}: faltarían ${fmt(out.short, c.quote_currency)}. Puede transferir la diferencia y subir ese comprobante también. Su abogado lo verá.`, `Noted: ${fmt(out.n, out.cur)}. What is due now is ${fmt(out.due, c.quote_currency)}: ${fmt(out.short, c.quote_currency)} would be missing. You can transfer the difference and upload that receipt too. Your lawyer will see it.`);
   else if (out.other) res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Como pagó en otra moneda, su abogado confirma la equivalencia al verificar.`, `Noted: ${fmt(out.n, out.cur)}. As you paid in another currency, your lawyer confirms the equivalent when verifying.`);
   else res.flash('ok', `Anotado: ${fmt(out.n, out.cur)}. Coincide con lo que corresponde. Su abogado lo verifica y le confirmo aquí.`, `Noted: ${fmt(out.n, out.cur)}. It matches what is due. Your lawyer verifies it and I confirm here.`);
@@ -243,7 +243,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
-    res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.');
+    res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
   }
   res.redirect(`/portal/casos/${c.id}#expediente`);
 });
@@ -259,14 +259,14 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   if (p.phase === 'balance') { run(`UPDATE cases SET balance_status = 'reported', unread_admin = unread_admin + 1 WHERE id = ?`, c.id); cases.addEvent(c.id, 'balance_reported'); }
   else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
   notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
-  res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.');
+  res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.', 'Wir haben Ihren Beleg erhalten. Wir prüfen ihn und bestätigen die Zahlung hier in Ihrem Digitalen Büro.');
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 
 // Printable record of the engagement, once the quote has been accepted.
 r.get('/casos/:id/contratacion', ownCase, (req, res) => {
   if (!req.case.quote_accepted_at) return res.redirect(`/portal/casos/${req.case.id}`);
-  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record'), c: req.case, service: services.allById[req.case.service_id], back: `/portal/casos/${req.case.id}` });
+  res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record', 'Mandatsnachweis'), c: req.case, service: services.allById[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
 // ---------- electronic signature ----------
@@ -279,7 +279,7 @@ function signable(req, res, next) {
 const VIEWABLE = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const viewKind = (name) => { const t = VIEWABLE[path.extname(name || '').toLowerCase()]; return !t ? null : t === 'application/pdf' ? 'pdf' : 'img'; };
 const signView = (req, res, status, errors) =>
-  res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document'), c: req.case, d: req.doc, errors, kind: viewKind(req.doc.original_name) });
+  res.status(status).render('portal/sign', { title: res.locals.tr('Firmar documento', 'Sign document', 'Dokument unterschreiben'), c: req.case, d: req.doc, errors, kind: viewKind(req.doc.original_name) });
 
 r.get('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => signView(req, res, 200, []));
 
@@ -291,15 +291,15 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   // The typed name must be the account holder's name (ignoring case, accents and extra spaces).
   const norm = (v) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   if (norm(name) !== norm(req.user.name))
-    errors.push({ field: 'name', es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.` });
-  if (req.body.agree !== 'on') errors.push({ field: 'agree', es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.' });
+    errors.push({ field: 'name', es: `Escriba su nombre completo tal como aparece en su cuenta: ${req.user.name}.`, en: `Type your full name exactly as it appears on your account: ${req.user.name}.`, de: `Geben Sie Ihren vollständigen Namen genau so ein, wie er in Ihrem Konto steht: ${req.user.name}.` });
+  if (req.body.agree !== 'on') errors.push({ field: 'agree', es: 'Debe confirmar que leyó y acepta el documento.', en: 'You must confirm that you read and accept the document.', de: 'Sie müssen bestätigen, dass Sie das Dokument gelesen haben und annehmen.' });
   res.locals.typed = { name, agree: req.body.agree === 'on' };
   if (errors.length) return signView(req, res, 400, errors);
   run('UPDATE documents SET signed_at = ?, signed_name = ?, signed_ip = ? WHERE id = ? AND signed_at IS NULL', now(), name, req.ip || null, d.id);
   run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
   cases.addEvent(req.case.id, 'signed', { body: d.original_name });
   notify(cases.adminEmail(), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
-  res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.');
+  res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.', 'Dokument unterschrieben. Das ist Ihr Nachweis.');
   res.redirect(`/portal/archivos/${d.id}/constancia`);
 });
 
@@ -312,7 +312,7 @@ r.get('/archivos/:id/constancia', (req, res) => {
   );
   if (!d || !d.signed_at || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
   const back = `${req.user.role === 'admin' ? '/admin' : '/portal'}/casos/${d.case_id}#documentos`;
-  res.render('signature', { title: res.locals.tr('Constancia de firma', 'Signature record'), d, back });
+  res.render('signature', { title: res.locals.tr('Constancia de firma', 'Signature record', 'Unterschriftsnachweis'), d, back });
 });
 
 // Document download: the owning client or the lawyer only.
@@ -334,7 +334,7 @@ r.get('/archivos/:id', (req, res) => {
 r.get('/consulta', (req, res) => {
   res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video' };
   const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
-  res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation'), days: listSlots(), myCases, services });
+  res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'), days: listSlots(), myCases, services });
 });
 
 r.post('/consulta', (req, res) => {
@@ -350,11 +350,11 @@ r.post('/consulta', (req, res) => {
   };
   // A call by WhatsApp or phone needs a number to call.
   const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
-  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return fail('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.');
+  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return fail('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.');
 
-  if (topic.length < 5) return fail('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
-  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id)) return fail('Caso no válido.', 'Invalid case.');
-  if (!isOpenSlot(slot)) return fail('Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.');
+  if (topic.length < 5) return fail('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.');
+  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id)) return fail('Caso no válido.', 'Invalid case.', 'Ungültiger Fall.');
+  if (!isOpenSlot(slot)) return fail('Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.', 'Diese Uhrzeit ist nicht mehr frei. Wählen Sie eine andere.');
 
   try {
     run(
@@ -369,7 +369,7 @@ r.post('/consulta', (req, res) => {
     );
   } catch (e) {
     // Unique index: someone took the slot between page load and submit.
-    return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.');
+    return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.', 'Diese Uhrzeit wurde gerade vergeben. Wählen Sie eine andere.');
   }
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
   // The time is held, not booked: the client pays first, then the lawyer hears about it.
@@ -387,13 +387,13 @@ const ownConsult = (req, res, next) => {
 r.get('/consultas/:id/pago', ownConsult, (req, res) => {
   const k = req.consult;
   if (k.status !== 'requested' && k.status !== 'confirmed') {
-    res.flash('error', 'Esa reserva ya no está activa: pasó el plazo para pagarla o se canceló. Elija un nuevo horario.', 'That booking is no longer active: the time to pay it ran out or it was cancelled. Choose a new time.');
+    res.flash('error', 'Esa reserva ya no está activa: pasó el plazo para pagarla o se canceló. Elija un nuevo horario.', 'That booking is no longer active: the time to pay it ran out or it was cancelled. Choose a new time.', 'Diese Buchung ist nicht mehr aktiv: Die Zahlungsfrist ist abgelaufen oder sie wurde abgesagt. Wählen Sie eine neue Uhrzeit.');
     return res.redirect('/portal/consulta');
   }
   if (k.pay_status === 'paid') return res.redirect('/portal#consultas');
   const holdHours = (firm.consultation && firm.consultation.holdHours) || 24;
   const holdUntil = new Date(Math.min(Date.parse(k.created_at) + holdHours * 3600e3, Date.parse(k.starts_at))).toISOString();
-  res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation'), k, holdUntil, ref: 'C-' + k.id });
+  res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation', 'Beratung bezahlen'), k, holdUntil, ref: 'C-' + k.id });
 });
 
 r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
@@ -404,7 +404,7 @@ r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
   if (req.uploadError || !req.file) {
     const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
     if (tooBig) res.flash('error', `Ese archivo pasa de ${cases.MAX_FILE_MB} MB y no se guardó. Pruebe con una foto más pequeña o un PDF.`, `That file is over ${cases.MAX_FILE_MB} MB and was not saved. Try a smaller photo or a PDF.`);
-    else res.flash('error', 'No pudimos recibir el comprobante. Use una foto o un PDF e inténtelo de nuevo.', 'We could not receive the receipt. Use a photo or a PDF and try again.');
+    else res.flash('error', 'No pudimos recibir el comprobante. Use una foto o un PDF e inténtelo de nuevo.', 'We could not receive the receipt. Use a photo or a PDF and try again.', 'Wir konnten den Beleg nicht empfangen. Verwenden Sie ein Foto oder eine PDF-Datei und versuchen Sie es erneut.');
     cases.discardFile(req);
     return res.redirect(back);
   }
@@ -424,7 +424,7 @@ r.post('/consultas/:id/cancelar', (req, res) => {
     Number(req.params.id),
     req.user.id
   );
-  res.flash('ok', 'Consulta cancelada.', 'Consultation cancelled.');
+  res.flash('ok', 'Consulta cancelada.', 'Consultation cancelled.', 'Beratung abgesagt.');
   res.redirect('/portal');
 });
 
