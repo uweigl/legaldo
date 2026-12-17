@@ -41,6 +41,7 @@
       <%# A new client: Leo's welcome and one big button, right in the welcome banner %>
       <%- include('../partials/guide', { small: true, pose: 'hola', say: tr('Soy su guía en LeoDO. Empiece su primer caso y yo le digo qué sigue en cada paso.', 'I am your guide at LeoDO. Start your first case and I will tell you what comes next at each step.', 'Ich bin Ihr Begleiter bei LeoDO. Beginnen Sie Ihren ersten Fall, und ich sage Ihnen bei jedem Schritt, wie es weitergeht.') }) %>
       <p class="pd-start"><a class="btn btn-xl" href="/empezar"><%= tr('Empezar mi primer caso', 'Start my first case', 'Meinen ersten Fall beginnen') %> →</a></p>
+      <p class="pd-free"><span aria-hidden="true">✓</span> <%= tr('Enviar su caso es gratis y sin compromiso. Usted ve el precio antes de decidir si contrata.', 'Sending your case is free, with no obligation. You see the price before deciding whether to hire.', 'Das Senden Ihres Falls ist kostenlos und unverbindlich. Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
       <% } %>
     </div>
     <%# Leo's office, the same scene as the home page; the sky follows the hour in Santo Domingo (scripts/office-scene.js) %>
@@ -105,7 +106,7 @@
     <section class="panel pd-block pd-short" aria-labelledby="pd-short-h">
       <h2 id="pd-short-h"><%= tr('Atajos', 'Shortcuts', 'Schnellzugriff') %></h2>
       <ul>
-        <li><a href="/empezar"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %></a></li>
+        <li><a href="/empezar" data-tip="<%= tr('Enviar un caso es gratis y sin compromiso. Usted ve el precio antes de decidir si contrata.', 'Sending a case is free, with no obligation. You see the price before deciding whether to hire.', 'Einen Fall zu senden ist kostenlos und unverbindlich. Sie sehen den Preis, bevor Sie sich entscheiden.') %>"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %> <small class="pd-free-tag"><%= tr('gratis', 'free', 'kostenlos') %></small></a></li>
         <li><a href="<%= myDocs.length ? '#documentos' : '/plantillas' %>"><span aria-hidden="true">📄</span> <%= myDocs.length ? tr('Mis documentos', 'My documents', 'Meine Dokumente') : tr('Crear un documento con una plantilla', 'Create a document from a template', 'Ein Dokument mit einer Vorlage erstellen') %></a></li>
       </ul>
       <p class="pd-short-foot"><%= tr('Su Oficina Digital está abierta las 24 horas. Lo que envíe aquí lo recibe un abogado de LeoDO.', 'Your Digital Office is open 24 hours a day. What you send here reaches a LeoDO lawyer.', 'Ihr Digitales Büro ist rund um die Uhr geöffnet. Was Sie hier senden, erhält das LeoDO-Anwaltsteam.') %></p>
@@ -121,7 +122,7 @@
       <h2 id="pd-first-h"><%= tr('Cómo funciona', 'How it works', 'So funktioniert es') %></h2>
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y su abogado le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and your lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von LeoDO antwortet Ihnen hier.') %></p>
       <ol class="pd-how">
-        <li><strong><%= tr('Usted nos cuenta', 'You tell us', 'Sie erzählen es uns') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras.', 'Choose the service and describe your situation in your own words.', 'Wählen Sie die Leistung und beschreiben Sie Ihre Lage in eigenen Worten.') %></span></li>
+        <li><strong><%= tr('Usted nos cuenta', 'You tell us', 'Sie erzählen es uns') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras. Enviarlo es gratis.', 'Choose the service and describe your situation in your own words. Sending it is free.', 'Wählen Sie die Leistung und beschreiben Sie Ihre Lage in eigenen Worten. Das Senden ist kostenlos.') %></span></li>
         <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring', 'Sie sehen den Preis vor der Beauftragung') %></strong> <span><%= tr('Cada servicio tiene su precio publicado: un monto fijo o un porcentaje.', 'Every service has its price published: a fixed amount or a percentage.', 'Jede Leistung hat einen veröffentlichten Preis: einen festen Betrag oder einen Prozentsatz.') %></span></li>
         <li><strong><%= tr('Lo sigue desde aquí', 'You follow it from here', 'Sie verfolgen alles von hier aus') %></strong> <span><%= tr('Esta página le dirá siempre qué le toca a usted y qué estamos haciendo nosotros.', 'This page will always tell you what is yours to do and what we are doing.', 'Diese Seite zeigt Ihnen immer, was Sie zu tun haben und was wir gerade tun.') %></span></li>
       </ol>

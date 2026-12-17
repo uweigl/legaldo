@@ -5477,3 +5477,6 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
   main:has(.pd-scene) .pd .pd-head { min-height: calc(200px + 6.2rem); }
 }
 .pd .pd-start { margin: 1.1rem 0 0; }
+.pd .pd-free { margin: 0.55rem 0 0; font-size: 0.92rem; color: #1d5e36; font-weight: 600; }
+.pd .pd-free span { margin-right: 0.15rem; }
+.pd .pd-free-tag { margin-left: 0.35rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; color: #1d5e36; background: #e4f3e8; vertical-align: middle; }

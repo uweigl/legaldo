@@ -165,7 +165,7 @@
   <% const tabTips = user && !isAdminUser ? [
        tr('Sus casos y lo que le toca hacer.', 'Your cases and what you need to do.', 'Ihre Fälle und Ihre Aufgaben.'),
        tr('Todos los servicios, cada uno con su precio.', 'Every service, each with its price.', 'Alle Leistungen, jede mit ihrem Preis.'),
-       tr('Elija un servicio para un trámite nuevo. Ver el precio no le compromete.', 'Choose a service for a new matter. Seeing the price commits you to nothing.', 'Wählen Sie eine Leistung für ein neues Anliegen. Den Preis anzusehen verpflichtet Sie zu nichts.'),
+       tr('Envíe un caso nuevo. Es gratis y sin compromiso: ve el precio antes de decidir si contrata.', 'Send a new case. It is free, with no obligation: you see the price before deciding whether to hire.', 'Senden Sie einen neuen Fall. Das ist kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.'),
        tr('Agende una consulta en español, inglés o alemán.', 'Book a consultation in Spanish, English or German.', 'Buchen Sie eine Beratung auf Spanisch, Englisch oder Deutsch.'),
        tr('Sus datos y su contraseña.', 'Your details and your password.', 'Ihre Angaben und Ihr Passwort.')] : [];
      tabs.forEach(([href, icon, label, match], i) => { %><a href="<%= href %>" <% if (tabTips[i]) { %>data-tip="<%= tabTips[i] %>" <% } %><%- match.test(path) ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (user && pending && i === 0) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a><% }) %>
