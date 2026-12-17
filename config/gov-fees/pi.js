@@ -31,6 +31,14 @@ const ondaContrato = [
   { what: b('Inscripción de un contrato que transfiere derechos de autor', 'Recording a contract that transfers copyright'), by: 'ONDA', kind: 'state', pct: 1, of: b('el valor del contrato', 'the contract value'), when: b('si se inscribe en ONDA y el valor pasa de RD$200,000', 'if recorded at ONDA and the value exceeds RD$200,000'), src: SRC.onda },
 ];
 
+// Added 2026-12: court cases reuse the sourced court costs of the claims area (reclamos.js).
+const R = require('./reclamos');
+const IF_COPY = b('si el caso es de derecho de autor y se pide a ONDA', 'if it is a copyright case brought to ONDA');
+const ondaCase = [
+  { what: b('Solicitud de medida cautelar a ONDA', 'Request for an interim measure at ONDA'), by: 'ONDA', kind: 'state', dop: [4500, 6000], per: b('RD$4,500 en Santo Domingo, RD$6,000 en el interior', 'RD$4,500 in Santo Domingo, RD$6,000 elsewhere'), when: IF_COPY, src: SRC.onda },
+  { what: b('Inspección de ONDA', 'ONDA inspection'), by: 'ONDA', kind: 'state', dop: [5000, 8000], per: b('RD$5,000 en Santo Domingo y Santiago, RD$8,000 en el interior', 'RD$5,000 in Santo Domingo and Santiago, RD$8,000 elsewhere'), when: IF_COPY, src: SRC.onda },
+];
+
 const ownWork = b('Redactamos y revisamos los contratos y documentos; esto no requiere tasas del Estado ni pagos a terceros.', 'We draft and review the contracts and documents; this involves no state fees or third-party payments.');
 
 module.exports = {
@@ -106,4 +114,15 @@ module.exports = {
   'creativos-encargos': { checked: C, none: true, why: ownWork },
   'videojuegos-esports': { checked: C, none: true, why: ownWork },
   'ia-empresa': { checked: C, none: true, why: ownWork },
+  // ---------- added 2026-12 ----------
+  'litigio-pi': { checked: C, items: [...ondaCase, ...R.deudas.items], note: R.deudas.note },
+  'defensa-infraccion-pi': { checked: C, items: R.deudas.items, note: R.deudas.note },
+  'publicidad-imagen': { checked: C, items: R.deudas.items, note: b('Redactar las autorizaciones de uso de imagen no tiene tasas del Estado. ' + R.deudas.note.es, 'Drafting image-use releases carries no state fees. ' + R.deudas.note.en) },
+  'regalias-gestion-colectiva': { checked: C, items: [
+    { what: b('Registro de obra musical', 'Registering a musical work'), by: 'ONDA', kind: 'state', dop: 500, per: b('por obra', 'per work'), when: b('si hay obras sin registrar', 'if works are unregistered'), src: SRC.onda },
+    { what: b('Registro de fonograma', 'Registering a sound recording'), by: 'ONDA', kind: 'state', dop: 1500, per: b('por grabación', 'per recording'), when: b('si hay grabaciones sin registrar', 'if recordings are unregistered'), src: SRC.onda },
+  ], note: b('La afiliación a la sociedad de gestión colectiva y sus descuentos los fijan sus propios estatutos; se los explicamos antes.', 'Membership of the collecting society and its deductions are set by its own statutes; we explain them first.') },
+  'permisos-uso-obras': { checked: C, items: ondaContrato,
+    note: b('Inscribir la licencia en ONDA es opcional. Lo que el titular cobre por autorizar el uso lo negocia usted con él; no es un costo del servicio.', 'Recording the licence at ONDA is optional. What the rights holder charges for the permission is negotiated with them; it is not a cost of the service.') },
+  'musica-en-negocios': { checked: C, none: true, why: b('Le decimos qué debe pagar y a quién, y respondemos los cobros; esto no tiene tasas del Estado. Lo que cobre una sociedad de gestión por la música es un gasto de su negocio según su tarifa, no un costo del servicio.', 'We tell you what you owe and to whom, and answer the demands; this carries no state fees. What a collecting society charges for music is a cost of your business at its rate, not a cost of the service.') },
 };
