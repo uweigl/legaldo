@@ -16,6 +16,18 @@
   var LG = document.documentElement.lang;
   var T = function (es, eng, de) { return LG === 'es' ? es : LG === 'de' && de ? de : eng; };   // German not written yet shows the English
   var LOC = ({ en: 'en-US', de: 'de-DE' })[LG] || 'es-DO';
+  // German is read through LeoDE (leo-de.js): glossed into the English his rules understand. On the German site he
+  // matches against the English catalog and written answers, and shows the German ones that sit at the same place.
+  var DE = window.LeoDE, heard = '';
+  var getJSON = function (u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); };
+  var enIdx = null;
+  var index = function () {
+    if (LG !== 'de' || !DE) return window.ldIndex();
+    return enIdx || (enIdx = Promise.all([window.ldIndex(), getJSON('/buscar.json?hl=en')]).then(function (r) {
+      var shown = {}; r[0].forEach(function (x) { shown[x.u] = x; });
+      return r[1].map(function (x) { var g = shown[x.u]; return Object.assign({}, x, { show: g ? g.t : x.t }); });
+    }).catch(function () { return window.ldIndex(); }));
+  };
   var plain = Mind.plain;
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var say = function (key) { return window.LeoSay ? window.LeoSay(key, false, D.name || '') : null; };
@@ -29,7 +41,13 @@
 
   // The firm's written answers, fetched once and only when someone asks a question
   var docs = null;
-  var library = function () { return docs || (docs = fetch('/leo.json', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return []; })); };
+  var library = function () {
+    return docs || (docs = Promise.all([getJSON('/leo.json'), LG === 'de' && DE ? getJSON('/leo.json?hl=en').catch(function () { return null; }) : null]).then(function (r) {
+      // on the German site: the English entries are matched, the German entry at the same place is shown
+      if (!r[1] || r[1].length !== r[0].length) return r[0];
+      return r[1].map(function (d, i) { d._show = r[0][i]; return d; });
+    }).catch(function () { return []; }));
+  };
   var QUESTION = /[?¿]|^(como|que|cual|cuales|cuanto|cuanta|cuantos|cuando|donde|quien|puedo|puede|pueden|es|son|hay|tienen|aceptan|atienden|trabajan|how|what|which|when|where|who|can|do|does|is|are|will)\b/;
 
   var draw = function (t, fresh) {
@@ -103,7 +121,7 @@
   // mode: 'finder' lets a question (strict) fall back to the finder; 'sure' keeps only the finder's sure matches
   var services = function (text, topic, strict, mode) {
     if (!window.ldIndex) return Promise.resolve([]);
-    return window.ldIndex().then(function (items) {
+    return index().then(function (items) {
       var svc = items.filter(function (it) { return /^\/servicios#/.test(it.u); }), t = plain(text), out = [];
       var add = function (id) { var it = svc.filter(function (x) { return x.u === '/servicios#' + id; })[0]; if (it && out.indexOf(it) < 0) out.push(it); };
       if (!strict) {
@@ -154,7 +172,7 @@
             if (sh.length && sh[0].near >= FIND_NEAR) sh.filter(function (h) { return h.sc >= sh[0].sc * 0.8; }).forEach(function (h) { if (out.length < 2) add(h.id); });
           }
       }
-      return out.slice(0, 2).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; });
+      return out.slice(0, 2).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.show || it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; });
     }).catch(function () { return []; });
   };
 
@@ -254,7 +272,7 @@
       if (DEFINE.test(plain(text)) && !hit.doc.g && !DEFINE.test(plain(hit.doc.q)) && !toolSame) return false;
       // a glossary word answers a question about what it means, not every question that mentions it
       if (hit.doc.g && (hit.score < 1.2 || /\b(necesito|quiero|quisiera|busco|ocupo|hacer|need|want)\b/.test(plain(text))) && !/\b(que (es|son|significa)|what (is|are|does)|significado|definicion|meaning)\b/.test(plain(text))) return false;
-      var d = hit.doc, parts = [{ text: (d.g ? d.t + ': ' : '') + d.a, links: linksOf(d) }], id = pageSvc || asked.lastSvc;
+      var d = hit.doc._show || hit.doc, parts = [{ text: (d.g ? d.t + ': ' : '') + d.a, links: linksOf(d) }], id = pageSvc || asked.lastSvc;
       var more = d.s && id ? factsFor(id).then(function (f) { if (f.facts[d.s]) parts.push({ text: (f.facts[d.s].indexOf(f.n) >= 0 ? '' : T('Para «' + f.n + '»: ', 'For “' + f.n + '”: ', 'Für „' + f.n + '“: ')) + f.facts[d.s], links: [{ u: f.u, t: T('Ver «' + f.n + '»', 'See “' + f.n + '”', '„' + f.n + '“ ansehen') }] }); }).catch(function () {}) : Promise.resolve();
       return more.then(function () { pending = null; leoSays(feelFirst(parts), 'bright'); return true; });
     });
@@ -264,7 +282,7 @@
     return library().then(function (list) {
       var hit = Mind.rank(text, pool(list, '_guide'));
       if (!hit || (hit.sure ? hit.score < (general ? 0.7 : 0.8) : hit.score < 1)) return false;
-      var d = hit.doc, links = linksOf(d).slice(0, 1);
+      var d = hit.doc._show || hit.doc, links = linksOf(d).slice(0, 1);
       if (d.sv) links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') });
       pending = null;
       leoSays(feelFirst([{ text: T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ') + d.a, links: links }]), 'bright');
@@ -309,12 +327,21 @@
 
   var answer = function (text) {
     // "kuanto kuesta un divorsio" is matched as "cuanto cuesta un divorcio"; the lawyer still reads it as written
+    // German is glossed into English first; the person's own words still go to the lawyer (heard)
+    if (DE && !answer.inner && (LG === 'de' || DE.isGerman(text))) {
+      // on the Spanish or English site, he offers the German one once
+      if (LG !== 'de' && !asked.langde) {
+        asked.langde = 1; keep();
+        return leoSays([{ text: 'Sie schreiben auf Deutsch. Die ganze Website, und ich, können auf Deutsch weitermachen:', links: [{ u: location.pathname + '?hl=de', t: 'Auf Deutsch weiter' }] }], 'bright');
+      }
+      text = DE.gloss(text);
+    }
     var orig = text, fx = Mind.norm(text);
     if (fx !== plain(text)) text = fx;
     var p = plain(text).trim(), feel = Mind.analyze(orig);
     var isQ = /[?¿]/.test(text) || QUESTION.test(p);
     // Someone writing in English on the Spanish page: he offers the English site once
-    if (!en && !asked.lang && (p.match(ENGLISH) || []).length >= 2 && !/[ñáéíóú¿¡]/i.test(orig)) {
+    if (!en && !asked.lang && !(DE && DE.isGerman(heard)) && (p.match(ENGLISH) || []).length >= 2 && !/[ñáéíóú¿¡]/i.test(orig)) {
       asked.lang = 1; keep();
       return leoSays([{ text: 'It looks like you write in English. The whole site, and I, can switch to English:', links: [{ u: location.pathname + '?hl=en', t: 'Switch to English' }] }], 'bright');
     }
@@ -345,11 +372,11 @@
       // together with that service's name, so it finds the trademark's answer and not a stray one about "having" something
       function () {
         if (!asked.lastSvc || p.length > 120 || !WHAT_IF.test(p.replace(/^[¿¡\s]+/, ''))) return false;
-        return window.ldIndex().then(function (items) {
+        return index().then(function (items) {
           var it = items.filter(function (x) { return x.u === '/servicios#' + asked.lastSvc; })[0];
           if (!it) return false;
           // the plain words of a what-if, said the way the firm wrote them: "alguien ya la tiene" is a mark "ya registrada"
-          var said = plain(text).replace(/\b(alguien|otra persona|otro|otra empresa|someone|somebody|another (company|person)) (ya )?(la |lo |it )?(tiene|tienen|uso|usa|has|uses|registro|registered)\b|\b(ya existe|already exists?)\b/g, ' igual parecida ya registrada ');
+          var said = plain(text).replace(/\b(alguien|otra persona|otro|otra empresa|someone|somebody|another (company|person)) (ya |already )?(la |lo |it |the name |that name |the brand )?(ya |already )?(tiene|tienen|uso|usa|has|have|uses|registro|registered)( the name| that name| it)?\b|\b(ya existe|already exists?)\b/g, (LG === 'es' ? ' igual parecida ya registrada ' : ' similar mark already registered '));
           return fromLibrary(said + ' ' + it.t).then(function (ok) { return ok || fromGuides(said + ' ' + it.t); }).then(function (ok) { if (ok) pending = null; return ok; });
         });
       },
@@ -368,7 +395,7 @@
         if (!ids.length) return false;
         ids = ids.slice(0, 2);
         var pick = TOOLSVC[ids[0]];
-        return (pick && window.ldIndex ? window.ldIndex().then(function (items) { return pick.map(function (id) { return items.filter(function (x) { return x.u === '/servicios#' + id; })[0]; }).filter(Boolean).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; }); }) : services(text, Mind.understand(text).topic)).then(function (found) {
+        return (pick && window.ldIndex ? index().then(function (items) { return pick.map(function (id) { return items.filter(function (x) { return x.u === '/servicios#' + id; })[0]; }).filter(Boolean).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.show || it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; }); }) : services(text, Mind.understand(text).topic)).then(function (found) {
           return TOOLDOC[ids[0]] ? library().then(function (all) { return [found, all.filter(function (d) { return d.id === TOOLDOC[ids[0]]; })[0]]; }) : [found, null];
         }).then(function (got) {
           var found = got[0], doc = got[1];
@@ -376,7 +403,7 @@
           feelNow = feel.top || null;
           var parts = [{ text: ids.length > 1 ? T('Eso lo puede ver con sus propios datos en estas herramientas gratis de la web:', 'You can work that out with your own details in these free tools on the site:', 'Das können Sie mit Ihren eigenen Angaben in diesen kostenlosen Rechnern auf der Website ermitteln:') : T('Eso lo puede ver con sus propios datos en una herramienta gratis de la web:', 'You can work that out with your own details in a free tool on the site:', 'Das können Sie mit Ihren eigenen Angaben in einem kostenlosen Rechner auf der Website ermitteln:'),
             links: ids.map(function (id) { return { u: '/herramientas/' + id, t: T(TOOLN[id][0], TOOLN[id][1], TOOLN[id][2]) }; }) }];
-          if (doc) parts.unshift({ text: doc.a });
+          if (doc) parts.unshift({ text: (doc._show || doc).a });
           if (found.length) parts.push({ text: T('Y si quiere que un abogado de LeoDO se encargue, esto es lo que más se parece, con su precio:', 'And if you want a LeoDO lawyer to take it on, this is the closest, with its price:', 'Und wenn ein Anwalt oder eine Anwältin von LeoDO das übernehmen soll, kommt dies am nächsten, mit Preis:'), links: found.slice(0, 2) });
           leoSays(feelFirst(parts), 'bright');
           return true;
@@ -442,12 +469,12 @@
       }
       if (text.length < 90) {
         if (given.indexOf(pending.fact) < 0) given.push(pending.fact);
-        brief.push(pending.q + ' — ' + text);
+        brief.push(pending.q + ' — ' + (heard || text));
         // the same reply can settle a later question too ("8 años, ganaba 30 mil")
         if (read) Object.keys(read.extra).forEach(function (k) { if (given.indexOf(k) < 0) given.push(k); });
-      } else brief.push(text);
+      } else brief.push(heard || text);
       pending = null;
-    } else brief.push(text);
+    } else brief.push(heard || text);
     story.push(text); keep();
     var all = story.join('. '), feel = Mind.analyze(text), u = Mind.understand(all, given), parts = [];
     if (window.Leo && window.Leo.hear) window.Leo.hear(text);
@@ -491,7 +518,7 @@
     e.preventDefault();
     var v = input.value.trim(); if (!v) return;
     input.value = ''; box.classList.add('chat-started');
-    push({ who: 'me', text: v }); mood('thinking', 1600); answer(v);
+    push({ who: 'me', text: v }); mood('thinking', 1600); heard = v; answer(v);
   });
   input.addEventListener('input', function () { if (input.value.trim() && moodNow !== 'listening' && Date.now() - moodAt > 2500) mood('listening', 4000); });
   box.addEventListener('click', function (e) {

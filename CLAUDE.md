@@ -31,7 +31,8 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 ## Checking a Leo change
 
 - `npm test` must pass. `test/leo-find.test.js` holds the finder to a minimum top-2 score on `test/fixtures-leo-gold.json` (real phrasings → the right service id). Add the phrasings you fix to that file.
-- Try the change in the chat on a running server (`npm run dev`), in Spanish and English, with a multi-turn follow-up: a need, then "¿cuánto cuesta?", then "¿qué documentos necesito?".
+- Try the change in the chat on a running server (`npm run dev`), in Spanish, English and German, with a multi-turn follow-up: a need, then "¿cuánto cuesta?", then "¿qué documentos necesito?".
+- German: `test/leo-de.test.js` holds the glossed finder to a minimum on `test/fixtures-leo-gold-de.json` (150 German messages written apart from the code). Grow the word list in `public/js/leo-de.js` from the catalog's words, not from that file.
 
 ## House rules for the site
 
@@ -51,3 +52,5 @@ German wording:
 - Before hiring: **"ein Anwalt oder eine Anwältin von LeoDO"** (short: "LeoDO-Anwaltsteam"); after hiring: "Ihre Anwältin oder Ihr Anwalt bei LeoDO". Never a bare "Ihr Anwalt" on pre-hire text.
 - Dominican institutions and legal acts keep their Spanish names (DGII, ONAPI, Registro Mercantil, acto de alguacil), as the English does, with a short German gloss where the English has one.
 - Amounts stay as written (RD$60,000, US$835). Dates and times come from `Intl` with the page's locale.
+
+How Leo reads German: his rules are written for Spanish and English, so `public/js/leo-de.js` first glosses a German message into plain English (phrases such as "wie viel kostet" → "how much does it cost", then words, compound words and one-letter slips), locally like the rest of Leo. On the German site he matches that English against the English catalog and written answers (`/buscar.json?hl=en`, `/leo.json?hl=en`) and shows the German entry at the same place. The lawyer always receives the person's own German. On the Spanish or English site a German message gets the offer to switch to German. A rule that must catch German needs its English form to appear in the gloss: check `LeoDE.gloss('…')`.

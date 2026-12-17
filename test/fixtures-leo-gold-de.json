@@ -1,0 +1,1282 @@
+[
+  {
+    "q": "mein chef hat mich nach 6 jahren rausgeschmissen und will mir nicht auszahlen was mir zusteht",
+    "lang": "de",
+    "ok": [
+      "prestaciones-reclamo",
+      "despido-revision",
+      "demanda-laboral"
+    ],
+    "note": "rausgeschmissen ohne Abfindung"
+  },
+  {
+    "q": "Ich habe die Regalía vom letzten Jahr immer noch nicht bekommen und die nächste steht schon vor der Tür",
+    "lang": "de",
+    "ok": [
+      "salarios-atrasados"
+    ],
+    "note": "Weihnachtsgeld / regalía"
+  },
+  {
+    "q": "Mein Vorgesetzter schreit mich vor allen Kollegen an und macht mich fertig, ich halte das nicht mehr aus",
+    "lang": "de",
+    "ok": [
+      "acoso-laboral"
+    ],
+    "note": "Mobbing am Arbeitsplatz"
+  },
+  {
+    "q": "bin schwanger geworden und jetzt suchen die nen grund um mich loszuwerden",
+    "lang": "de",
+    "ok": [
+      "maternidad"
+    ],
+    "note": "Schwangerschaft"
+  },
+  {
+    "q": "arbeite mo bis sa 12 stunden am tag und hab noch nie eine ueberstunde bezalt bekommen",
+    "lang": "de",
+    "ok": [
+      "bonificacion"
+    ],
+    "note": "typo; Überstunden"
+  },
+  {
+    "q": "Die Fabrik hat von heute auf morgen zugemacht, der Besitzer ist verschwunden und keiner hat uns bezahlt",
+    "lang": "de",
+    "ok": [
+      "cierre-empresa-trabajadores"
+    ],
+    "note": "Betrieb geschlossen"
+  },
+  {
+    "q": "hab eine klausel unterschrieben dass ich nicht bei der konkurrenz arbeiten darf. jetzt hab ich ein besseres angebot von ner firma aus der gleichen branche, koennen die mich verklagen?",
+    "lang": "de",
+    "ok": [
+      "no-competencia-salida"
+    ],
+    "note": "Wettbewerbsverbot"
+  },
+  {
+    "q": "ich arbeite seit 5 jahren als haushaltshilfe bei einer familie und die frau hat mich rausgeworfen ohne mir einen peso zu zahlen",
+    "lang": "de",
+    "ok": [
+      "trabajo-domestico",
+      "prestaciones-reclamo"
+    ],
+    "note": "Haushaltshilfe"
+  },
+  {
+    "q": "Ich fahre Lieferungen für eine App und die haben einfach mein Konto gesperrt, ohne mir zu sagen warum",
+    "lang": "de",
+    "ok": [
+      "trabajo-plataformas",
+      "conductores-plataformas"
+    ],
+    "note": "Lieferfahrer App"
+  },
+  {
+    "q": "ich ziehe ins ausland und will mein geld aus der AFP rausholen",
+    "lang": "de",
+    "ok": [
+      "retiro-fondos-afp"
+    ],
+    "note": "AFP"
+  },
+  {
+    "q": "die ham mich im ministeruim gefeuert als die neue regierung kam, dabei war ich fest verbeamtet",
+    "lang": "de",
+    "ok": [
+      "servidor-publico",
+      "carrera-administrativa"
+    ],
+    "note": "typo; öffentlicher Dienst"
+  },
+  {
+    "q": "Ich war wegen einer OP krankgeschrieben und als ich zurückkam hieß es, meine Stelle gibt es nicht mehr",
+    "lang": "de",
+    "ok": [
+      "enfermedad-licencia-medica",
+      "despido-revision"
+    ],
+    "note": "nach Krankschreibung Stelle weg"
+  },
+  {
+    "q": "Guten Tag, ich habe ein Jobangebot von einem internationalen Konzern und möchte, dass jemand den Arbeitsvertrag durchliest, bevor ich unterschreibe",
+    "lang": "de",
+    "ok": [
+      "contrato-empleado"
+    ],
+    "note": "Vertrag prüfen lassen"
+  },
+  {
+    "q": "die haben mich ohne lohn nach hause geschickt 'bis sich die lage beruhigt' und das ist jetzt schon 2 monate her",
+    "lang": "de",
+    "ok": [
+      "suspension-contrato"
+    ],
+    "note": "unbezahlt freigestellt"
+  },
+  {
+    "q": "Ich bin aus Haiti, arbeite auf dem Bau und der Polier will mir die letzten zwei Wochen nicht bezahlen",
+    "lang": "de",
+    "ok": [
+      "trabajador-extranjero-derechos",
+      "salarios-atrasados"
+    ],
+    "note": "ausländischer Arbeiter"
+  },
+  {
+    "q": "war schon beim arbeitsministerium, nichts ist passiert. ich will die firma jetzt vor gericht bringen",
+    "lang": "de",
+    "ok": [
+      "demanda-laboral"
+    ],
+    "note": "Klage gegen Firma"
+  },
+  {
+    "q": "bei uns auf der Arbeit gibts keine Feuerlöscher, die Kabel liegen blank und keiner macht was. wo kann ich mich beschweren?",
+    "lang": "de",
+    "ok": [
+      "denuncia-ministerio-trabajo",
+      "seguridad-salud-trabajo"
+    ],
+    "note": "Beschwerde Arbeitssicherheit"
+  },
+  {
+    "q": "In meinem TSS-Verlauf fehlen ungefähr 2 Jahre Beiträge, obwohl ich die ganze Zeit gearbeitet habe",
+    "lang": "de",
+    "ok": [
+      "historial-tss"
+    ],
+    "note": "TSS-Verlauf"
+  },
+  {
+    "q": "wurde gefeurt weil ich angeblich 3 mal zu spaet kam, is das fair??",
+    "lang": "de",
+    "ok": [
+      "despido-revision"
+    ],
+    "note": "typo; Kündigung"
+  },
+  {
+    "q": "Ich muss wegen der Lage 10 Mitarbeiter abbauen. Wie mache ich das, ohne Ärger zu bekommen?",
+    "lang": "de",
+    "ok": [
+      "reduccion-personal",
+      "cartas-laborales"
+    ],
+    "note": "Personalabbau"
+  },
+  {
+    "q": "bei mir im colmado war ein kontrolleur vom arbeitsamt und hat mir eine strafe verpasst weil die jungs keinen vertrag haben",
+    "lang": "de",
+    "ok": [
+      "inspeccion-trabajo"
+    ],
+    "note": "Kontrolle Arbeitsinspektion"
+  },
+  {
+    "q": "Ein Mitarbeiter hat sich in meiner Werkstatt mit der Säge in die Hand geschnitten. Was muss ich als Chef jetzt tun?",
+    "lang": "de",
+    "ok": [
+      "accidente-empleador"
+    ],
+    "note": "Unfall, Sicht Arbeitgeber"
+  },
+  {
+    "q": "mieter zalt seit august keine mite mehr was kan ich machen",
+    "lang": "de",
+    "ok": [
+      "desalojo"
+    ],
+    "note": "typo; Miete nicht bezahlt"
+  },
+  {
+    "q": "Ich will meine Wohnung im Ensanche Naco vermieten und brauche einen wasserdichten Mietvertrag",
+    "lang": "de",
+    "ok": [
+      "alquiler"
+    ],
+    "note": "Mietvertrag"
+  },
+  {
+    "q": "hab ein grundstueck verkauft und der kaeufer hat den rest noch nicht bezahlt, was tun?",
+    "lang": "de",
+    "ok": [
+      "comprador-incumplido"
+    ],
+    "note": "Käufer zahlt nicht"
+  },
+  {
+    "q": "hab beim umzg den titel vom haus verlorn",
+    "lang": "de",
+    "ok": [
+      "duplicado-titulo"
+    ],
+    "note": "typo; Titel verloren"
+  },
+  {
+    "q": "Ich habe ein Stück Land gekauft und nur eine carta constancia bekommen. Wie kriege ich einen eigenen Título?",
+    "lang": "de",
+    "ok": [
+      "deslinde",
+      "constancia-anotada-compra"
+    ],
+    "note": "carta constancia"
+  },
+  {
+    "q": "Ein paar Typen sind auf meine Finca in Monte Plata eingedrungen und bauen da schon Hütten",
+    "lang": "de",
+    "ok": [
+      "invasion"
+    ],
+    "note": "Landbesetzung"
+  },
+  {
+    "q": "Mein Vater ist gestorben und das Haus steht noch auf seinen Namen. Wie schreiben wir es auf uns um?",
+    "lang": "de",
+    "ok": [
+      "inmueble-fallecido",
+      "traspaso-inmueble-heredado",
+      "sucesion"
+    ],
+    "note": "Haus des Verstorbenen"
+  },
+  {
+    "q": "hab vor 3 jahren die anzahlung für ne wohnung vom plan bezahlt und das projekt hat nicht mal angefangen",
+    "lang": "de",
+    "ok": [
+      "estafa-inmobiliaria",
+      "proyecto-paralizado",
+      "rescision-compra"
+    ],
+    "note": "Projekt nicht gebaut"
+  },
+  {
+    "q": "Ich habe das Haus bei der Bank abbezahlt, aber im Título steht immer noch die Hypothek drin",
+    "lang": "de",
+    "ok": [
+      "hipoteca",
+      "limpieza-titulo"
+    ],
+    "note": "Hypothek löschen"
+  },
+  {
+    "q": "Ich hab einem Mann Geld geliehen und er hat mir als Sicherheit einen Kaufvertrag über sein Haus unterschrieben, jetzt zahlt er nicht",
+    "lang": "de",
+    "ok": [
+      "venta-simulada-prestamo"
+    ],
+    "note": "Verkauf als Sicherheit"
+  },
+  {
+    "q": "ich will das haus noch zu lebzeiten auf meine tochter ueberschreiben",
+    "lang": "de",
+    "ok": [
+      "donacion-inmueble",
+      "donacion"
+    ],
+    "note": "Schenkung"
+  },
+  {
+    "q": "Wenn ich meine Wohnung verkaufe, wie viel muss ich an die DGII zahlen?",
+    "lang": "de",
+    "ok": [
+      "ganancia-capital-inmueble",
+      "ganancia-capital"
+    ],
+    "note": "Steuer beim Verkauf"
+  },
+  {
+    "q": "der nachbar baut und durch das gehämmer hat meine wand risse bekommen",
+    "lang": "de",
+    "ok": [
+      "obra-vecina"
+    ],
+    "note": "Baustelle Nachbar"
+  },
+  {
+    "q": "Der Verwalter unserer Wohnanlage legt keine Abrechnung über die Beiträge vor und der Pool verkommt",
+    "lang": "de",
+    "ok": [
+      "vecinos",
+      "administracion-condominio",
+      "asociacion-residencial"
+    ],
+    "note": "Hausverwaltung"
+  },
+  {
+    "q": "Wir wohnen seit 30 Jahren auf einem Grundstück vom Staat und haben nie Papiere bekommen",
+    "lang": "de",
+    "ok": [
+      "titulacion-estado"
+    ],
+    "note": "ohne Titel"
+  },
+  {
+    "q": "ich moechte in Jarabacoa ein grundstueck kaufen und bauen, was muss man da alles pruefen?",
+    "lang": "de",
+    "ok": [
+      "due-diligence-terreno",
+      "titulo"
+    ],
+    "note": "Grundstück kaufen"
+  },
+  {
+    "q": "Meine Freundin und ich haben ein Haus gekauft, ohne verheiratet zu sein, jetzt haben wir uns getrennt. Was steht mir zu?",
+    "lang": "de",
+    "ok": [
+      "bienes-union-libre",
+      "inmueble-pareja"
+    ],
+    "note": "unverheiratet, Haus"
+  },
+  {
+    "q": "hab für die miete von meinem cousin gebürgt und jetzt will der vermieter das geld von mir",
+    "lang": "de",
+    "ok": [
+      "fiador-alquiler",
+      "fiador-garante"
+    ],
+    "note": "Bürge Miete"
+  },
+  {
+    "q": "der vermiter repariert nix und mir faellt bald die deke aufn kopf",
+    "lang": "de",
+    "ok": [
+      "inquilino"
+    ],
+    "note": "typo; Mieter"
+  },
+  {
+    "q": "ich will die scheidng aber mein man will nix unterschreibn",
+    "lang": "de",
+    "ok": [
+      "divorcio-contencioso"
+    ],
+    "note": "typo; Scheidung"
+  },
+  {
+    "q": "der vatter von meim kind gibt mir nichtmal geld fuer milch",
+    "lang": "de",
+    "ok": [
+      "hijos"
+    ],
+    "note": "typo; Unterhalt"
+  },
+  {
+    "q": "Ich zahle RD$10.000 Unterhalt, aber mein Gehalt wurde gekürzt. Kann ich weniger zahlen?",
+    "lang": "de",
+    "ok": [
+      "revision-pension"
+    ],
+    "note": "Unterhalt senken"
+  },
+  {
+    "q": "die mutter von meiner tocher laesst mich sie nich sehen seid wir getrennt sind",
+    "lang": "de",
+    "ok": [
+      "cambio-guarda",
+      "hijos"
+    ],
+    "note": "typo; Umgang"
+  },
+  {
+    "q": "Der Vater will nicht für den Reisepass vom Kind unterschreiben",
+    "lang": "de",
+    "ok": [
+      "permiso-judicial-menor"
+    ],
+    "note": "Vater unterschreibt nicht"
+  },
+  {
+    "q": "meine ex hat den kleinen übers wochenende mit nach San Pedro genommen und bringt ihn nicht zurück",
+    "lang": "de",
+    "ok": [
+      "retencion-menor-local"
+    ],
+    "note": "Kind nicht zurückgebracht"
+  },
+  {
+    "q": "mein mann schlaegt mich und bedrot mich, hab angst",
+    "lang": "de",
+    "ok": [
+      "violencia"
+    ],
+    "note": "typo; häusliche Gewalt"
+  },
+  {
+    "q": "Der Typ will das Kind nicht anerkennen, ich will dass er einen Vaterschaftstest macht",
+    "lang": "de",
+    "ok": [
+      "paternidad"
+    ],
+    "note": "Vaterschaftstest"
+  },
+  {
+    "q": "Mein Sohn ist 8 und wir haben ihn nie beim Standesamt angemeldet",
+    "lang": "de",
+    "ok": [
+      "declaracion-tardia"
+    ],
+    "note": "Geburt nicht gemeldet"
+  },
+  {
+    "q": "Ich möchte den Sohn meiner Frau adoptieren, sein Vater war nie da",
+    "lang": "de",
+    "ok": [
+      "adopcion-hijo-conyuge"
+    ],
+    "note": "Stiefkind adoptieren"
+  },
+  {
+    "q": "meine geschwister lassen unsere 85-jährige mutter verwahrlosen und kassieren ihre rente",
+    "lang": "de",
+    "ok": [
+      "adultos-mayores"
+    ],
+    "note": "ältere Mutter"
+  },
+  {
+    "q": "Mein Lebensgefährte ist gestorben, wir waren nicht verheiratet und seine Kinder wollen mich aus dem Haus werfen",
+    "lang": "de",
+    "ok": [
+      "conviviente-sobreviviente",
+      "conyuge-sobreviviente"
+    ],
+    "note": "Lebensgefährtin"
+  },
+  {
+    "q": "wir sind schon geschieden aber das haus und das auto müssen noch aufgeteilt werden",
+    "lang": "de",
+    "ok": [
+      "particion-divorcio"
+    ],
+    "note": "Aufteilung nach Scheidung"
+  },
+  {
+    "q": "Wollte einen Kredit aufnehmen und die sagen mir, auf meinen Namen laufen 3 Kredite, die ich nie aufgenommen habe",
+    "lang": "de",
+    "ok": [
+      "suplantacion-identidad"
+    ],
+    "note": "Identitätsdiebstahl"
+  },
+  {
+    "q": "mein 17 jähriger sohn wurde gestern nacht von der polizei mitgenommen",
+    "lang": "de",
+    "ok": [
+      "adolescente-penal",
+      "adolescentes-penal",
+      "familiar-detenido"
+    ],
+    "note": "Minderjähriger festgenommen"
+  },
+  {
+    "q": "Ich habe mich getrennt und er hat das Haus, das Auto und die Kinder behalten, ich brauche schnell eine Lösung",
+    "lang": "de",
+    "ok": [
+      "medidas-provisionales-divorcio"
+    ],
+    "note": "dringende Maßnahmen"
+  },
+  {
+    "q": "meine cedula war gesperrt als ich bei der bank war",
+    "lang": "de",
+    "ok": [
+      "cedula-problemas",
+      "cedula-jce",
+      "acta-cedula-suspendida"
+    ],
+    "note": "cédula"
+  },
+  {
+    "q": "die mutter von meinem sohn will mit ihm ins ausland und ich will das nicht",
+    "lang": "de",
+    "ok": [
+      "impedimento-salida-menor"
+    ],
+    "note": "Ausreise verhindern"
+  },
+  {
+    "q": "meine ex will mer geld fuers kind obwol ich schon zahl",
+    "lang": "de",
+    "ok": [
+      "revision-pension",
+      "defensa-pension"
+    ],
+    "note": "typo; Unterhalt"
+  },
+  {
+    "q": "Ich möchte alles regeln, damit meine Kinder sich nicht streiten, wenn ich sterbe",
+    "lang": "de",
+    "ok": [
+      "testamento",
+      "plan-patrimonial"
+    ],
+    "note": "Testament"
+  },
+  {
+    "q": "mein älterer bruder hat das ganze erbe von mama an sich gerissen und will nicht teilen",
+    "lang": "de",
+    "ok": [
+      "particion-judicial",
+      "impugnacion-testamento"
+    ],
+    "note": "Erbstreit"
+  },
+  {
+    "q": "Ich wohne in Boston und meine Schwester soll für mich das Haus hier in der DomRep verkaufen",
+    "lang": "de",
+    "ok": [
+      "poder",
+      "firma-desde-exterior"
+    ],
+    "note": "Vollmacht"
+  },
+  {
+    "q": "mein neffe hat mit der vollmacht die ich ihm gegeben hab mein haus verkauft und das geld behalten",
+    "lang": "de",
+    "ok": [
+      "abuso-poder",
+      "rendicion-cuentas-apoderado"
+    ],
+    "note": "Vollmacht missbraucht"
+  },
+  {
+    "q": "wieviel steuern zahlt man wenn man ein haus erbt?",
+    "lang": "de",
+    "ok": [
+      "impuesto-sucesoral"
+    ],
+    "note": "Erbschaftsteuer"
+  },
+  {
+    "q": "Meine Mutter hat das Haus meinem Bruder überschrieben, jetzt kümmert er sich nicht um sie und will sie rauswerfen",
+    "lang": "de",
+    "ok": [
+      "revocacion-donacion",
+      "adultos-mayores"
+    ],
+    "note": "Schenkung widerrufen"
+  },
+  {
+    "q": "Mein Vater hatte einen Eisenwarenladen und ist gestorben, wer führt den jetzt weiter?",
+    "lang": "de",
+    "ok": [
+      "herencia-empresa"
+    ],
+    "note": "Familienbetrieb"
+  },
+  {
+    "q": "Ich habe einen Sohn mit Autismus und möchte, dass er abgesichert ist, wenn ich nicht mehr da bin",
+    "lang": "de",
+    "ok": [
+      "fideicomiso-testamentario"
+    ],
+    "note": "Kind mit Behinderung"
+  },
+  {
+    "q": "mein mann ist gestorben und seine kinder aus einer anderen beziehung sagen das haus gehört ihnen",
+    "lang": "de",
+    "ok": [
+      "conyuge-sobreviviente"
+    ],
+    "note": "Witwe"
+  },
+  {
+    "q": "mir ist einer hinten drauf gefahren und seine versicherung will mein auto nicht bezahlen",
+    "lang": "de",
+    "ok": [
+      "accidente-transito",
+      "seguro-reclamo"
+    ],
+    "note": "Auffahrunfall"
+  },
+  {
+    "q": "Ein Motorradfahrer hat mich auf der Avenida umgefahren und ist abgehauen",
+    "lang": "de",
+    "ok": [
+      "accidente-sin-seguro",
+      "accidente-transito"
+    ],
+    "note": "Fahrerflucht"
+  },
+  {
+    "q": "Mein Bruder wurde von einem LKW einer Firma überfahren und ist gestorben",
+    "lang": "de",
+    "ok": [
+      "muerte-por-accidente",
+      "muerte-familiar"
+    ],
+    "note": "tödlicher Unfall"
+  },
+  {
+    "q": "die inkassoleute rufen mich auf der arbeit an und schreiben meiner mutter",
+    "lang": "de",
+    "ok": [
+      "acoso-cobradores",
+      "cobros-abusivos"
+    ],
+    "note": "Inkasso"
+  },
+  {
+    "q": "ein geldverleiher nimmt 20 prozent zinsen im monat und ich hab ihm schon das doppelte zurückgezahlt",
+    "lang": "de",
+    "ok": [
+      "prestamo-usura",
+      "prestamistas-usura"
+    ],
+    "note": "Wucher"
+  },
+  {
+    "q": "Hab einem Freund RD$200.000 geliehen und jetzt geht er nicht mal mehr ans Telefon",
+    "lang": "de",
+    "ok": [
+      "cobro",
+      "demanda-civil"
+    ],
+    "note": "Darlehen an Freund"
+  },
+  {
+    "q": "wollte geld abheben und mein konto ist gepfändet, ich wusste von nix",
+    "lang": "de",
+    "ok": [
+      "levantamiento-embargo",
+      "sentencia-en-defecto"
+    ],
+    "note": "Konto gepfändet"
+  },
+  {
+    "q": "bin mit 3 ratn vom jeep im rueckstand und die wolln in mir wegnemen",
+    "lang": "de",
+    "ok": [
+      "vehiculo-financiado",
+      "incautacion-vehiculo"
+    ],
+    "note": "typo; finanziertes Auto"
+  },
+  {
+    "q": "Ich bekomme keine Kredite, weil ich wegen einer Schuld, die ich vor Jahren bezahlt habe, noch im Buró stehe",
+    "lang": "de",
+    "ok": [
+      "buro-credito"
+    ],
+    "note": "Kreditauskunft"
+  },
+  {
+    "q": "hab für meinen kumpel bei der bank gebürgt und jetzt will die bank das geld von mir",
+    "lang": "de",
+    "ok": [
+      "fiador-garante",
+      "fiador"
+    ],
+    "note": "Bürgschaft"
+  },
+  {
+    "q": "hab bei nem händler nen gebrauchtwagn gekauft und nach 15 tagen war der motor hinueber",
+    "lang": "de",
+    "ok": [
+      "vehiculo-defectuoso"
+    ],
+    "note": "typo; Auto defekt"
+  },
+  {
+    "q": "Die Leute vom Stromversorger waren da und sagen, ich zapfe Strom illegal ab, jetzt wollen sie eine Strafe kassieren",
+    "lang": "de",
+    "ok": [
+      "fraude-electrico"
+    ],
+    "note": "Stromdiebstahl-Vorwurf"
+  },
+  {
+    "q": "ich hab einem typen geld für ein importgeschäft gegeben und er hat es eingesackt",
+    "lang": "de",
+    "ok": [
+      "estafa-abuso-confianza"
+    ],
+    "note": "Betrug"
+  },
+  {
+    "q": "mein ex hat intime fotos von mir in eine gruppe gestellt",
+    "lang": "de",
+    "ok": [
+      "imagenes-intimas"
+    ],
+    "note": "intime Fotos"
+  },
+  {
+    "q": "Mein Mann sitzt seit einem Jahr in La Victoria in U-Haft, ohne Prozess und ohne Beweise",
+    "lang": "de",
+    "ok": [
+      "revision-coercion",
+      "fianza-penal"
+    ],
+    "note": "U-Haft"
+  },
+  {
+    "q": "Ich habe vor einem Jahr Anzeige bei der Staatsanwaltschaft erstattet und niemand sagt mir etwas",
+    "lang": "de",
+    "ok": [
+      "querella-archivada"
+    ],
+    "note": "Anzeige liegt still"
+  },
+  {
+    "q": "die polizei hat mich geschlagen und zwei tage eingesperrt ohne zu sagen warum",
+    "lang": "de",
+    "ok": [
+      "abuso-policial",
+      "habeas-corpus"
+    ],
+    "note": "Polizeigewalt"
+  },
+  {
+    "q": "Meine ARS will die Gallenblasen-OP nicht übernehmen",
+    "lang": "de",
+    "ok": [
+      "ars-reclamo"
+    ],
+    "note": "ARS"
+  },
+  {
+    "q": "Mein Vater wurde am falschen Bein operiert",
+    "lang": "de",
+    "ok": [
+      "negligencia-medica"
+    ],
+    "note": "Behandlungsfehler"
+  },
+  {
+    "q": "jemand hat einen prozess gegen mich gewonnen ohne dass ich davon wusste, ich wurde nie benachrichtigt",
+    "lang": "de",
+    "ok": [
+      "sentencia-en-defecto"
+    ],
+    "note": "Urteil in Abwesenheit"
+  },
+  {
+    "q": "ich hab einem anwalt 50.000 pesos gezahlt und der hat nie was gemacht",
+    "lang": "de",
+    "ok": [
+      "reclamo-profesional",
+      "cambio-abogado"
+    ],
+    "note": "schlechter Anwalt"
+  },
+  {
+    "q": "Jemand hat meine Unterschrift auf einem Schuldschein gefälscht",
+    "lang": "de",
+    "ok": [
+      "falsificacion-firma"
+    ],
+    "note": "gefälschte Unterschrift"
+  },
+  {
+    "q": "bin bei nem handykauf über marketplace um 30.000 pesos abgezockt worden",
+    "lang": "de",
+    "ok": [
+      "estafa-abuso-confianza",
+      "delitos-digitales"
+    ],
+    "note": "Online-Betrug"
+  },
+  {
+    "q": "krieg morddrohungen ueber whatsap, will anzeige machn",
+    "lang": "de",
+    "ok": [
+      "amenazas-acoso",
+      "querella"
+    ],
+    "note": "typo; Drohungen"
+  },
+  {
+    "q": "karte wurde geklont und die bank will mir das geld nich zurueckgebn",
+    "lang": "de",
+    "ok": [
+      "banco-reclamo"
+    ],
+    "note": "typo; Bank"
+  },
+  {
+    "q": "hab hier ein offenes verfaren und wohne in NY, wenn ich einreise nehmen die mich fest?",
+    "lang": "de",
+    "ok": [
+      "caso-pendiente-exterior"
+    ],
+    "note": "typo; offenes Verfahren"
+  },
+  {
+    "q": "Ich habe seit ca. 5 Jahren keine Steuererklärung bei der DGII abgegeben und möchte das in Ordnung bringen",
+    "lang": "de",
+    "ok": [
+      "regularizacion-fiscal"
+    ],
+    "note": "Steuern nachholen DGII"
+  },
+  {
+    "q": "Ich will ein gebrauchtes Auto von privat kaufen, worauf muss ich achten?",
+    "lang": "de",
+    "ok": [
+      "compra-vehiculo-verificacion"
+    ],
+    "note": "Auto prüfen"
+  },
+  {
+    "q": "hab den kredit bei der finanzierungsgesellschaft abbezahlt und die geben mir die bestaetigung nicht dass ich nichts mehr schulde",
+    "lang": "de",
+    "ok": [
+      "carta-saldo"
+    ],
+    "note": "Saldobestätigung"
+  },
+  {
+    "q": "ich will einen colmado kaufen der schon läuft und stammkunden hat",
+    "lang": "de",
+    "ok": [
+      "punto-comercial",
+      "venta-negocio"
+    ],
+    "note": "Colmado kaufen"
+  },
+  {
+    "q": "Ich mache Design für eine Firma aus Miami und werde über PayPal bezahlt, wie sichere ich mich ab?",
+    "lang": "de",
+    "ok": [
+      "freelance-exterior"
+    ],
+    "note": "Freelancer"
+  },
+  {
+    "q": "Die Firma bietet mir Geld an, damit ich die Klage zurückziehe, ich soll so eine Verzichtserklärung unterschreiben",
+    "lang": "de",
+    "ok": [
+      "acuerdo-transaccional"
+    ],
+    "note": "Vergleich"
+  },
+  {
+    "q": "hab bei einer autovermietung ein auto gemietet und jetzt wollen die mir eine delle berechnen die schon vorher da war",
+    "lang": "de",
+    "ok": [
+      "rent-car"
+    ],
+    "note": "Mietwagen"
+  },
+  {
+    "q": "will mit meinem bruder ne firma gruenden, welche art von firma lont sich?",
+    "lang": "de",
+    "ok": [
+      "srl",
+      "sas"
+    ],
+    "note": "typo; Firma gründen"
+  },
+  {
+    "q": "Wir wollen eine Stiftung gründen, um Kindern aus dem Viertel zu helfen",
+    "lang": "de",
+    "ok": [
+      "asfl"
+    ],
+    "note": "Stiftung"
+  },
+  {
+    "q": "Ich bin kleiner Händler und man hat mir gesagt, es gibt eine einfachere Art, die Steuern zu zahlen",
+    "lang": "de",
+    "ok": [
+      "regimen-simplificado"
+    ],
+    "note": "vereinfachte Besteuerung"
+  },
+  {
+    "q": "Ich habe eine SRL, die ich seit 4 Jahren nicht nutze, und will sie jetzt dichtmachen",
+    "lang": "de",
+    "ok": [
+      "disolucion",
+      "regularizacion"
+    ],
+    "note": "Firma schließen"
+  },
+  {
+    "q": "ich mach eine scharfe soße und will sie im supermarkt verkaufen",
+    "lang": "de",
+    "ok": [
+      "registro-sanitario"
+    ],
+    "note": "Lebensmittelzulassung"
+  },
+  {
+    "q": "Pro Consumidor hat mich vorgeladen weil sich ein Kunde beschwert hat",
+    "lang": "de",
+    "ok": [
+      "defensa-proconsumidor"
+    ],
+    "note": "Pro Consumidor"
+  },
+  {
+    "q": "ich will ein auto aus den USA einführen",
+    "lang": "de",
+    "ok": [
+      "importacion-vehiculo",
+      "retorno"
+    ],
+    "note": "Auto importieren"
+  },
+  {
+    "q": "Was kostet es, eine Marke schützen zu lassen?",
+    "lang": "de",
+    "ok": [
+      "marca",
+      "busqueda-marca"
+    ],
+    "note": "Marke schützen"
+  },
+  {
+    "q": "ONAPI hat meinen Markennamen abgelehnt, was kann ich tun?",
+    "lang": "de",
+    "ok": [
+      "marca-objecion"
+    ],
+    "note": "Marke abgelehnt"
+  },
+  {
+    "q": "ein laden benutzt ohne erlaubnis meine fotos auf instagram",
+    "lang": "de",
+    "ok": [
+      "retiro-contenido",
+      "creativos-encargos"
+    ],
+    "note": "Fotos kopiert"
+  },
+  {
+    "q": "Ich habe einen Brief bekommen, in dem steht, dass mein Geschäft die Marke von jemand anderem benutzt",
+    "lang": "de",
+    "ok": [
+      "defensa-infraccion-pi"
+    ],
+    "note": "Abmahnung Marke"
+  },
+  {
+    "q": "Ich wohne in NY und brauche ein Führungszeugnis aus der DR",
+    "lang": "de",
+    "ok": [
+      "antecedentes"
+    ],
+    "note": "Führungszeugnis"
+  },
+  {
+    "q": "ich heirate in italien und die wollen einen nachweis dass ich ledig bin",
+    "lang": "de",
+    "ok": [
+      "solteria"
+    ],
+    "note": "Ledigkeitsnachweis"
+  },
+  {
+    "q": "Ich ziehe nach 25 Jahren im Ausland zurück in die DR, kann ich meine Sachen zollfrei mitbringen?",
+    "lang": "de",
+    "ok": [
+      "retorno"
+    ],
+    "note": "Rückkehr"
+  },
+  {
+    "q": "Mein Cousin sitzt in Puerto Rico im Gefängnis, was können wir von hier aus machen?",
+    "lang": "de",
+    "ok": [
+      "detenidos-exterior",
+      "traslado-condenados"
+    ],
+    "note": "Haft im Ausland"
+  },
+  {
+    "q": "Ich bin Venezolaner und habe den Ausweis aus dem Regierungsprogramm. Kann ich als Resident bleiben?",
+    "lang": "de",
+    "ok": [
+      "venezolanos-normalizacion"
+    ],
+    "note": "Venezolaner"
+  },
+  {
+    "q": "ich wurde aus den usa abgeschoben und hab hier keine cedula und gar nix",
+    "lang": "de",
+    "ok": [
+      "deportados-reinsercion"
+    ],
+    "note": "abgeschoben"
+  },
+  {
+    "q": "Ich muss heute noch mit einem Anwalt sprechen, ich werde morgen aus der Wohnung geräumt!",
+    "lang": "de",
+    "ok": [
+      "consulta-urgente",
+      "desalojo",
+      "inquilino"
+    ],
+    "note": "dringend"
+  },
+  {
+    "q": "Ich gehe nächstes Jahr in Rente und möchte mit meiner Pension nach Puerto Plata ziehen. Wie bekomme ich eine Aufenthaltsgenehmigung?",
+    "lang": "de",
+    "ok": [
+      "residencia-inversion",
+      "relocalizacion"
+    ],
+    "note": "Rentner Residenz"
+  },
+  {
+    "q": "Meine Residencia ist abgelaufen, während ich ein Jahr in Kanada festsaß. Ist die jetzt weg?",
+    "lang": "de",
+    "ok": [
+      "permiso-reentrada",
+      "residencia-renovacion"
+    ],
+    "note": "Residenz abgelaufen"
+  },
+  {
+    "q": "Ich lebe seit 8 Jahren als Resident hier, kann ich die dominikanische Staatsbürgerschaft beantragen?",
+    "lang": "de",
+    "ok": [
+      "nacionalidad"
+    ],
+    "note": "Einbürgerung"
+  },
+  {
+    "q": "Wir eröffnen ein Büro in Santiago und wollen zwei Ingenieure aus Spanien holen. Welche Genehmigungen brauchen die?",
+    "lang": "de",
+    "ok": [
+      "permiso-trabajo",
+      "cumplimiento-migratorio-empresa"
+    ],
+    "note": "Arbeitserlaubnis"
+  },
+  {
+    "q": "mir wurde am flughafen punta cana die einreise verweigert und ich wurde zurückgeschickt, keiner hat mir gesagt warum",
+    "lang": "de",
+    "ok": [
+      "deportacion"
+    ],
+    "note": "Einreise verweigert"
+  },
+  {
+    "q": "wenn ich dominikaner werde, verliere ich dann meinen deutschen pass?",
+    "lang": "de",
+    "ok": [
+      "doble-nacionalidad"
+    ],
+    "note": "doppelte Staatsbürgerschaft"
+  },
+  {
+    "q": "Ich kaufe eine Eigentumswohnung in Punta Cana vom Bauträger. Wie stelle ich sicher, dass ich nicht abgezockt werde?",
+    "lang": "de",
+    "ok": [
+      "compra-extranjeros",
+      "titulo",
+      "due-diligence"
+    ],
+    "note": "Wohnungskauf"
+  },
+  {
+    "q": "ich wohne nicht in der DomRep, kann ich da trotzdem ein bankkonto eroeffnen?",
+    "lang": "de",
+    "ok": [
+      "cuenta-bancaria"
+    ],
+    "note": "Bankkonto"
+  },
+  {
+    "q": "Ich bin Rentner aus Deutschland und lebe in Sosúa. Muss ich auf meine deutsche Rente in der DR Steuern zahlen?",
+    "lang": "de",
+    "ok": [
+      "impuestos-pensionados",
+      "doble-tributacion"
+    ],
+    "note": "Steuer auf Rente"
+  },
+  {
+    "q": "Mein Steuerberater in Deutschland will wissen, wie ich vermeide, auf meine Mieteinnahmen aus der DR doppelt Steuern zu zahlen",
+    "lang": "de",
+    "ok": [
+      "doble-tributacion"
+    ],
+    "note": "Doppelbesteuerung"
+  },
+  {
+    "q": "Wir wollen ein Callcenter in einer Freihandelszone aufmachen",
+    "lang": "de",
+    "ok": [
+      "zona-franca-servicios",
+      "zona-franca"
+    ],
+    "note": "Callcenter"
+  },
+  {
+    "q": "Der Verkäufer will, dass ich den vollen Preis überweise, bevor der Título umgeschrieben ist. Kann man das Geld irgendwo sicher parken, bis alles durch ist?",
+    "lang": "de",
+    "ok": [
+      "custodia-fondos",
+      "escrow"
+    ],
+    "note": "Treuhand"
+  },
+  {
+    "q": "Darf ich als Ausländer ein Grundstück direkt am Strand kaufen? Bei Miches gibts eins, das mir gefällt",
+    "lang": "de",
+    "ok": [
+      "frente-mar-areas-protegidas",
+      "terrenos-costa-areas-protegidas"
+    ],
+    "note": "Strandgrundstück"
+  },
+  {
+    "q": "Ich bin Deutscher und möchte in der DR so eine Art GmbH gründen, um darüber Immobilien zu kaufen",
+    "lang": "de",
+    "ok": [
+      "srl",
+      "aporte-inmueble-sociedad"
+    ],
+    "note": "Firma für Immobilien"
+  },
+  {
+    "q": "Ein Bauunternehmer vor Ort baut mein Haus und will ständig mehr Geld, der Vertrag ist ziemlich schwammig",
+    "lang": "de",
+    "ok": [
+      "construccion",
+      "construccion-defectuosa"
+    ],
+    "note": "Hausbau"
+  },
+  {
+    "q": "meine dominikanische ex-freundin sagt die wohnung die ich bezahlt habe gehört ihr weil sie auf ihren namen läuft",
+    "lang": "de",
+    "ok": [
+      "bienes-a-nombre-tercero",
+      "bienes-union-libre"
+    ],
+    "note": "Wohnung auf Namen der Partnerin"
+  },
+  {
+    "q": "Meine dominikanische Frau hat unseren Sohn zu ihrer Familie nach La Romana gebracht und lässt mich ihn nicht sehen",
+    "lang": "de",
+    "ok": [
+      "retencion-menor-local",
+      "cambio-guarda"
+    ],
+    "note": "Kind vorenthalten"
+  },
+  {
+    "q": "Ich will meine dominikanische Freundin in Samaná heiraten, welche Papiere brauche ich aus Deutschland?",
+    "lang": "de",
+    "ok": [
+      "matrimonio-extranjero",
+      "matrimonio-civil"
+    ],
+    "note": "Heirat"
+  },
+  {
+    "q": "Meine dominikanische Partnerin und ich wollen ihre Tochter adoptieren, der leibliche Vater ist nicht da",
+    "lang": "de",
+    "ok": [
+      "adopcion-hijo-conyuge"
+    ],
+    "note": "Stiefkind adoptieren"
+  },
+  {
+    "q": "Ich brauche ein Testament für mein Haus in der DR, wohne aber in Österreich",
+    "lang": "de",
+    "ok": [
+      "testamento-extranjeros",
+      "testamento-extranjero"
+    ],
+    "note": "Testament"
+  },
+  {
+    "q": "Ich habe meinem Cousin eine Vollmacht gegeben, damit er meine Vermietungen verwaltet, und seit einem Jahr kommt kein Geld",
+    "lang": "de",
+    "ok": [
+      "rendicion-cuentas-apoderado",
+      "abuso-poder"
+    ],
+    "note": "Bevollmächtigter zahlt nicht"
+  },
+  {
+    "q": "Ich brauche meine dominikanische Geburtsurkunde mit Apostille für einen Antrag bei USCIS",
+    "lang": "de",
+    "ok": [
+      "expediente-migratorio-exterior",
+      "apostilla"
+    ],
+    "note": "USCIS-Unterlagen"
+  },
+  {
+    "q": "Meine Rentenkasse will jedes Jahr eine Lebensbescheinigung",
+    "lang": "de",
+    "ok": [
+      "fe-de-vida"
+    ],
+    "note": "Lebensbescheinigung"
+  },
+  {
+    "q": "Mein Name ist in meinem deutschen Pass anders geschrieben als in der dominikanischen Geburtsurkunde",
+    "lang": "de",
+    "ok": [
+      "misma-persona",
+      "actas-civil"
+    ],
+    "note": "Name unterschiedlich"
+  },
+  {
+    "q": "Mein Vater ist in Santo Domingo gestorben und ich muss ihn nach Deutschland überführen lassen",
+    "lang": "de",
+    "ok": [
+      "repatriacion-restos"
+    ],
+    "note": "Überführung"
+  },
+  {
+    "q": "Mein Bruder ist als Tourist hier und wurde nach einer Kneipenschlägerei in Bávaro von der Polizei festgenommen",
+    "lang": "de",
+    "ok": [
+      "turistas-emergencia",
+      "emergencia-extranjero",
+      "asistencia-turistas"
+    ],
+    "note": "Tourist festgenommen"
+  },
+  {
+    "q": "Ich habe 40.000 $ an einen 'Anwalt' für ein Grundstück in Cabrera überwiesen und glaube jetzt, das war Betrug",
+    "lang": "de",
+    "ok": [
+      "estafa-inmobiliaria",
+      "estafa-abuso-confianza"
+    ],
+    "note": "Grundstücksbetrug"
+  },
+  {
+    "q": "Mein Mieter in Santo Domingo zahlt seit 4 Monaten nicht mehr und ich wohne in München",
+    "lang": "de",
+    "ok": [
+      "desalojo"
+    ],
+    "note": "Mieter zahlt nicht"
+  },
+  {
+    "q": "Wir wollen unsere Kaffeemarke in der DR und auch im Ausland schützen lassen",
+    "lang": "de",
+    "ok": [
+      "marca",
+      "marca-internacional"
+    ],
+    "note": "Marke international"
+  },
+  {
+    "q": "Meine dominikanische Bank hat mein Konto wegen FATCA-Unterlagen geschlossen",
+    "lang": "de",
+    "ok": [
+      "cuenta-bloqueada",
+      "sanciones-internacionales"
+    ],
+    "note": "FATCA"
+  }
+]
