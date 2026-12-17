@@ -2296,6 +2296,9 @@ for (const s of list) {
 // yearly fee is retired: it leaves every public list and page (its old address redirects), and stays known
 // only to cases opened before (allById).
 for (const s of list) if (s.per && s.per.every) s.retired = true;
+// Matters the firm does not take on (they stay known only to old links, which redirect).
+const NOT_OFFERED = new Set(['refugio']);
+for (const s of list) if (NOT_OFFERED.has(s.id)) s.retired = true;
 const allById = Object.fromEntries(list.map((s) => [s.id, s]));
 const offered = list.filter((s) => !s.retired);
 const byId = Object.fromEntries(offered.map((s) => [s.id, s]));

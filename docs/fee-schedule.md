@@ -437,7 +437,7 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Designar quién cuidará a sus hijos si usted falta | tutor-para-hijos | RD$45,000 · US$750 |
 | Renta vitalicia y acuerdos de cuidado | renta-vitalicia | RD$25,000 · US$415 |
 
-## Migración y ciudadanía (30)
+## Migración y ciudadanía (29)
 
 | Servicio | Id | Honorarios |
 |---|---|---|
@@ -452,7 +452,6 @@ Every service publishes a fixed fee or a percentage. Fees come from `config/serv
 | Residencia para cónyuge e hijos (reunificación familiar) | reunificacion | RD$120,000 · US$2,000 por persona |
 | Visas de negocios, estudiante y otras | visa-negocios | RD$75,000 · US$1,250 por persona |
 | Deportación, impedimentos de entrada y salida | deportacion | RD$75,000 · US$1,250 por persona |
-| Solicitud de refugio y protección | refugio | RD$75,000 · US$1,250 por persona |
 | Certificaciones migratorias y carnet perdido | certificacion-migratoria | RD$8,500 · US$140 por documento |
 | Búsqueda de actas para ciudadanía por ascendencia | ascendencia | RD$75,000 · US$1,250 por persona |
 | Cambio de categoría migratoria | cambio-categoria-migratoria | RD$95,000 · US$1,585 por persona |
