@@ -4,6 +4,7 @@
 // the documents asked for, its fee and time), how hiring and paying really work here (src/pay.js), and, where the
 // firm has written a guide for the service, that guide's own account of the legal procedure. Nothing is invented
 // per service: when there is no guide, Leo says the lawyer explains the procedure when reviewing the case.
+const govFees = require('../config/gov-fees');
 const services = require('../config/services');
 const guides = require('../config/guides');
 const pay = require('./pay');
@@ -76,6 +77,18 @@ function stepsFor(id, tr, L) {
 
 // Short answers to the questions people ask most about a service. The general ones say what the firm's FAQ
 // (config/faq.js) already says, applied to this service; the rest come from the service's own data.
+// What the State and third parties charge for this service, when it has been researched (config/gov-fees)
+function govFacts(s, tr, L) {
+  const e = govFees.get(s.id);
+  if (!e) return null;
+  const n = L(s.name);
+  if (e.none) return tr(`«${n}» no tiene tasas del Estado ni gastos de terceros: lo que paga es solo el precio publicado.`, `“${n}” has no government or third-party costs: what you pay is only the published price.`);
+  const rows = govFees.lines(e, L).map((r) => `${r.what}${r.by ? ' (' + r.by + ')' : ''}: ${r.amount}${r.when ? ', ' + r.when : ''}`);
+  const total = govFees.fixedTotal(e);
+  const sum = total != null && s.price && s.price.dop ? tr(` En total: RD$${(s.price.dop + total).toLocaleString('en-US')}.`, ` In total: RD$${(s.price.dop + total).toLocaleString('en-US')}.`) : '';
+  return tr(`Además de los honorarios, en «${n}» se paga aparte: ${rows.join('; ')}.${sum} Las fuentes están en la página del servicio.`, `Besides the fee, “${n}” has these separate costs: ${rows.join('; ')}.${sum} The sources are on the service page.`);
+}
+
 function factsOf(s, tr, L, { per, docs, recovery }) {
   const n = L(s.name), time = s.time ? L(s.time).replace(/\.$/, '') : null, varies = time && /según|depende|depends|varies|case/i.test(time);
   const fee = s.pct ? `${s.pct.n}% ${L(s.pct.of)}` : s.price ? `RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}` : null;
@@ -100,7 +113,7 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`)
       : tr(`«${n}» no pide documentos de entrada; si su abogado necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if your lawyer needs one, I will ask you.`),
     includes: tr(`«${n}» incluye: ${L(s.summary).trim()}`, `“${n}” includes: ${L(s.summary).trim()}`),
-    fees: tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
+    fees: govFacts(s, tr, L) || tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
       'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.'),
     pay: payHow,
     abroad: tr('Puede hacerlo desde donde viva: la consulta, la contratación, los documentos y el seguimiento no requieren viajar. Si su asunto exige una firma ante notario o en un consulado, o un poder para que alguien actúe por usted, se lo decimos desde el inicio.',

@@ -1,0 +1,28 @@
+<%# What is paid on top of the firm's fee, to the State and to third parties (config/gov-fees), with its source.
+    A service not yet researched keeps the general note. %>
+<% const g = locals.gov, rows = locals.govLines || [], rdx = (x) => 'RD$' + Number(x).toLocaleString('en-US'); %>
+<% if (g && g.none) { %>
+<section class="gov-fees gov-none" aria-labelledby="gov-h">
+  <h2 id="gov-h"><%= tr('Costos del Estado y de terceros', 'Government and third-party costs') %></h2>
+  <p><strong><%= tr('Ninguno.', 'None.') %></strong> <%= tr('Lo que paga por este servicio es solo el precio publicado.', 'What you pay for this service is only the published price.') %><% if (g.why) { %> <%= L(g.why) %><% } %></p>
+</section>
+<% } else if (g && rows.length) { %>
+<section class="gov-fees" aria-labelledby="gov-h">
+  <h2 id="gov-h"><%= tr('Lo que se paga aparte, al Estado y a terceros', 'What is paid separately, to the State and third parties') %></h2>
+  <p class="hint"><%= tr('No son honorarios de la firma: los cobra cada institución o profesional, y usted los paga directamente o se los rendimos con recibo.', 'These are not the firm’s fees: each institution or professional charges them, and you pay them directly or we account for them with a receipt.') %></p>
+  <ul class="gov-list">
+    <% rows.forEach((r) => { %>
+    <li><span class="gov-what"><%= r.what %><% if (r.by) { %> <small>(<%= r.by %>)</small><% } %><% if (r.when) { %> <small class="gov-when"><%= r.when %></small><% } %></span>
+      <span class="gov-amount"><%= r.amount %></span>
+      <% if (r.src) { %><small class="gov-src"><%= tr('Fuente', 'Source') %>: <% if (r.src.u) { %><a href="<%= r.src.u %>" rel="noopener nofollow" target="_blank"><%= r.src.t %></a><% } else { %><%= r.src.t %><% } %></small><% } %></li>
+    <% }) %>
+  </ul>
+  <% if (locals.govTotal != null && s.price && s.price.dop) { %>
+  <p class="gov-total"><%= tr('Total de este servicio', 'Total for this service') %>: <strong><%= rdx(s.price.dop + govTotal) %></strong> <small>(<%= tr('honorarios', 'fee') %> <%= rdx(s.price.dop) %> + <%= tr('costos', 'costs') %> <%= rdx(govTotal) %>)</small></p>
+  <% } %>
+  <% if (g.note) { %><p class="hint"><%= L(g.note) %></p><% } %>
+  <p class="hint gov-checked"><%= tr('Montos revisados en', 'Amounts checked in') %> <%= g.checked %>. <%= tr('Si una institución cambia su tarifa, se lo decimos antes de pagar.', 'If an institution changes its tariff, we tell you before it is paid.') %></p>
+</section>
+<% } else { %>
+<p class="hint s2-note"><%= tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) son aparte y se los indicamos antes de pagarlos.', 'Government taxes and fees and third-party costs (notary, process server, publications) are separate, and we tell you what they are before they are paid.') %></p>
+<% } %>

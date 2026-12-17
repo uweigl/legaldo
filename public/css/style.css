@@ -4347,3 +4347,19 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .pay-tally-done { background: #eef8f2; }
 .pay-tally-inline { display: block; margin: 0.25rem 0 0; padding: 0; background: none; font-size: 0.86rem; line-height: 1.4; color: var(--ink); }
 .pd .pay-tally-inline strong { display: inline; font-size: inherit; line-height: inherit; }
+
+/* What is paid on top of the firm's fee, to the State and third parties, with its source (views/partials/gov-fees.ejs) */
+.gov-fees { margin: 1rem 0 1.2rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #002d62; border-radius: 12px; }
+.gov-fees h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.gov-fees .hint { margin: 0.3rem 0; }
+.gov-list { list-style: none; margin: 0.6rem 0; padding: 0; }
+.gov-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.gov-list li:first-child { border-top: 0; }
+.gov-what small { color: var(--muted); }
+.gov-when { display: block; }
+.gov-amount { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.gov-src { grid-column: 1 / -1; color: var(--muted); font-size: 0.82rem; }
+.gov-total { margin: 0.6rem 0 0.2rem; padding-top: 0.6rem; border-top: 2px solid var(--line); font-size: 1.05rem; }
+.gov-total strong { font-variant-numeric: tabular-nums; }
+.gov-none { border-left-color: #0c7a43; }
+@media (max-width: 480px) { .gov-list li { grid-template-columns: 1fr; } .gov-amount { text-align: left; } }

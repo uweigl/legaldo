@@ -1,5 +1,6 @@
 // One indexable landing page per service: /servicios/:id. Everything is generated from the catalog
 // (config/services.js) plus the guides and glossary entries that point at the service.
+const govFees = require('../../config/gov-fees');
 const express = require('express');
 const services = require('../../config/services');
 const guides = require('../../config/guides');
@@ -136,6 +137,9 @@ r.get('/servicios/:id', (req, res, next) => {
     terms: glossary.filter((t) => t.service === s.id),
     tools: toolsFor(s),
     faqs: faqs(s, L(s.name), res.locals),
+    gov: govFees.get(s.id),
+    govLines: govFees.lines(govFees.get(s.id), L),
+    govTotal: govFees.fixedTotal(govFees.get(s.id)),
   });
 });
 

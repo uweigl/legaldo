@@ -1,0 +1,40 @@
+// What the State and third parties charge on top of the firm's fee, per service (see README.md here).
+const fs = require('node:fs');
+const path = require('node:path');
+
+const all = {};
+for (const f of fs.readdirSync(__dirname).filter((f) => /^[a-z-]+\.js$/.test(f) && f !== 'index.js').sort()) {
+  const part = require(path.join(__dirname, f));
+  for (const [id, e] of Object.entries(part)) {
+    if (all[id]) throw new Error(`gov-fees: ${id} is in two files`);
+    all[id] = Object.assign({ file: f }, e);
+  }
+}
+
+const n = (x) => Number(x).toLocaleString('en-US');
+const rd = (x) => 'RD$' + n(x);
+
+// One line per cost, in the reader's language: "Tasa de registro (ONAPI): RD$5,000 por clase"
+function lines(entry, L) {
+  if (!entry || entry.none) return [];
+  return entry.items.map((it) => {
+    let amount;
+    if (it.pct != null) {
+      amount = `${n(it.pct)}% ${L({ es: 'de', en: 'of' })} ${L(it.of)}`;
+      if (it.min) amount += ` (${L({ es: 'mínimo', en: 'minimum' })} ${rd(it.min)})`;
+      if (it.max) amount += ` (${L({ es: 'máximo', en: 'maximum' })} ${rd(it.max)})`;
+    } else if (Array.isArray(it.dop)) amount = `${rd(it.dop[0])} – ${rd(it.dop[1])}`;
+    else amount = it.dop === 0 ? L({ es: 'gratis', en: 'free' }) : rd(it.dop);
+    if (it.per) amount += ' ' + L(it.per);
+    return { what: L(it.what), by: it.by, kind: it.kind, amount, when: it.when ? L(it.when) : '', src: it.src, fixed: it.pct == null && !Array.isArray(it.dop) && !it.when };
+  });
+}
+
+// The sum of the fixed amounts that always apply, when every cost is fixed (else null: it depends on the case)
+function fixedTotal(entry) {
+  if (!entry || entry.none) return 0;
+  if (entry.items.some((it) => it.pct != null || Array.isArray(it.dop) || it.when || it.per)) return null;
+  return entry.items.reduce((s, it) => s + it.dop, 0);
+}
+
+module.exports = { all, get: (id) => all[id] || null, lines, fixedTotal };
