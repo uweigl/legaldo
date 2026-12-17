@@ -227,11 +227,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // The page has depth as it scrolls: background shapes move slower than the content
   const hero = document.querySelector('.hero');
-  // The larimar sky over the home page follows the visitor's own hour: dawn, day, sunset, night
-  const sky = document.querySelector('.c1-sky');
-  if (sky) {
+  // The street on the home page follows the visitor's own hour: dawn, day, sunset, night. Leo's window stays lit.
+  const streets = document.querySelectorAll('.c1-street');
+  if (streets.length) {
     const phase = () => { const h = new Date().getHours(); return h >= 5 && h < 7 ? 'alba' : h >= 7 && h < 17 ? 'dia' : h >= 17 && h < 19 ? 'tarde' : 'noche'; };
-    const set = () => { const p = phase(); if (sky.dataset.sky !== p) { sky.src = `/img/cielo-${p}.svg`; sky.dataset.sky = p; } };
+    const set = () => { const p = phase(); streets.forEach((img) => { if (img.dataset.sky !== p) { img.src = `/img/calle-${p}.svg`; img.dataset.sky = p; } }); };
     set(); setInterval(set, 10 * 60e3);
   }
   if (hero && !calm) {

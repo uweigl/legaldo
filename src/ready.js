@@ -5,6 +5,7 @@ const ph = (v) => !v || /[[\]]/.test(String(v));
 module.exports = () => {
   const has = {
     bar: !ph(firm.lawyer.bar),
+    rnc: !ph(firm.rnc),
     phone: !/^1?8090000000$/.test(String(firm.whatsapp || '')) && !ph(firm.whatsapp),
     email: !ph(firm.email) && !/@example\.(com|org|net)$/i.test(firm.email),
     bank: !ph(firm.bank.bank) && !ph(firm.bank.accountName) && !ph(firm.bank.accountNumber),

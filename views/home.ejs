@@ -1,9 +1,10 @@
 <%- include('partials/top') %>
 
 <section class="hero c1-hero">
-  <%# The larimar sky: the sun by day and the moon by night, by the hour in Santo Domingo; app.js turns it to the visitor's own hour %>
+  <%# A Santo Domingo street where one window never goes dark: Leo at his desk, the digital office open 24/7.
+      The sky follows the hour in Santo Domingo; app.js turns it to the visitor's own hour. Drawn by scripts/street-scene.js %>
   <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
-  <img class="c1-sky" src="/img/cielo-<%= sky %>.svg" alt="" aria-hidden="true" width="640" height="640" decoding="async" data-sky="<%= sky %>">
+  <img class="c1-street c1-street-wide" src="/img/calle-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
   <div class="wrap hero-grid">
     <div>
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st') %></span><%= L(firm.claim) %></p>
@@ -16,6 +17,7 @@
       <%- include('partials/lawyer-line') %>
       <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.') %></p>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
+      <img class="c1-street c1-street-narrow" src="/img/calle-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
       <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss') %>">✕</button></p>
@@ -50,6 +52,14 @@
     <li><strong><%= tr('Precios publicados', 'Published prices') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire') %></li>
     <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su portal', 'Documents, messages and progress in your portal') %></li>
     <li><strong><%= tr('Confidencial', 'Confidential') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data') %></li>
+  </ul>
+  <%# Facts a visitor can check for themselves. A detail still holding its placeholder in config/firm.js is left out (src/ready.js) %>
+  <ul class="wrap proof-line" aria-label="<%= tr('Datos de la firma que usted puede comprobar', 'Firm details you can check') %>">
+    <li><span aria-hidden="true">📍</span> <%= firm.address %></li>
+    <% if (has.bar) { %><li><span aria-hidden="true">⚖️</span> <%= firm.lawyer.bar %></li><% } %>
+    <% if (has.rnc) { %><li><span aria-hidden="true">🧾</span> RNC <%= firm.rnc %></li><% } %>
+    <li><span aria-hidden="true">🔏</span> <a href="/verificar"><%= tr('Verifique un documento firmado por nosotros', 'Verify a document we signed') %></a></li>
+    <li><span aria-hidden="true">🔒</span> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a></li>
   </ul>
 </section>
 
