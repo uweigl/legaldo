@@ -41,14 +41,14 @@ test('leo reads German: he tells German from Spanish and English', () => {
 
 // Two sets of 150 German messages, written apart from Leo's code, each with the services that would be right.
 // fixtures-leo-gold-de.json is the tuning set; fixtures-leo-gold-de2.json is held out (its source messages, the odd
-// rows of fixtures-leo-gold.json, place about 0.83 in Spanish and English). Glossed, the finder must keep at least
+// rows of fixtures-leo-gold.json, place about 0.85 in Spanish and English). Glossed, the finder must keep at least
 // these shares right in its first two.
 const share = (file) => { const gold = require(file); return gold.filter((g) => idxEn.search(norm(DE.gloss(g.q)), 2).some((r) => g.ok.includes(r.id))).length / gold.length; };
 test('leo reads German: the German tuning set does not slip', () => {
   const s = share('./fixtures-leo-gold-de.json');
-  assert.ok(s >= 0.65, 'top-2 share ' + s.toFixed(3));
+  assert.ok(s >= 0.72, 'top-2 share ' + s.toFixed(3));
 });
 test('leo reads German: the held-out German set does not slip', () => {
   const s = share('./fixtures-leo-gold-de2.json');
-  assert.ok(s >= 0.54, 'top-2 share ' + s.toFixed(3));
+  assert.ok(s >= 0.70, 'top-2 share ' + s.toFixed(3));
 });
