@@ -18,7 +18,7 @@
         <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su portal', 'Write to us from your portal') %></a><% } %>
       </p>
       <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %></p>
-      <p class="rd-clock">🕒 <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
+      <p class="rd-clock"><span aria-hidden="true">🕒</span> <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
     </div>
   </div>
   <%
