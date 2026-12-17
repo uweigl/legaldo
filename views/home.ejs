@@ -30,14 +30,11 @@
 
     <div class="stage" data-stage>
       <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
-      <span class="float f1" aria-hidden="true"><img src="/img/area-formar.svg" alt="" width="56" height="56" loading="lazy"></span>
-      <span class="float f2" aria-hidden="true"><img src="/img/area-inmobiliario.svg" alt="" width="56" height="56" loading="lazy"></span>
-      <span class="float f3" aria-hidden="true"><img src="/img/area-familia.svg" alt="" width="56" height="56" loading="lazy"></span>
-      <span class="float f4" aria-hidden="true"><img src="/img/area-pi.svg" alt="" width="56" height="56" loading="lazy"></span>
-      <span class="float f5" aria-hidden="true"><img src="/img/area-contratos.svg" alt="" width="56" height="56" loading="lazy"></span>
+    <img class="case-leo" src="/img/mascota-lee.svg" alt="" aria-hidden="true" width="150" height="150" decoding="async">
     <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
       <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-0142 <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
       <p class="case-card-title"><%= tr('Compraventa y transferencia de título', 'Purchase and title transfer', 'Kauf und Eigentumsübertragung') %></p>
+      <p class="case-progress"><span><%= tr('Paso 4 de 5', 'Step 4 of 5', 'Schritt 4 von 5') %></span><b aria-hidden="true"></b></p>
       <ol class="mini-steps">
         <li class="done"><span><%= tr('Caso recibido', 'Case received', 'Fall eingegangen') %></span><time><%= tr('3 mar', 'Mar 3', '3. März') %></time></li>
         <li class="done"><span><%= tr('Título verificado, sin gravámenes', 'Title verified, no liens', 'Eigentumstitel geprüft, keine Belastungen') %></span><time><%= tr('7 mar', 'Mar 7', '7. März') %></time></li>

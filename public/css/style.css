@@ -4142,6 +4142,11 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .bar { gap: 0.7rem; }
   .nav .btn { padding-inline: 0.9rem; }
 }
+/* Just above the fold point the German links are the longest: tighten them and show only the flag in the language button */
+@media (min-width: 1121px) and (max-width: 1240px) {
+  .nav { gap: 0.7rem; font-size: 0.9rem; }
+  .lm-btn .lm-code, .lm-btn .lm-chev { display: none; }
+}
 /* Below 1121px the search button sits beside Menu at the right edge: its tooltip opens leftwards so it stays on screen */
 @media (max-width: 1120px) {
   .find-btn::after { left: auto; right: -0.4rem; translate: 0 -6px; transform-origin: 90% 0; }
@@ -4458,18 +4463,35 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 html:lang(de) body { overflow-wrap: break-word; }
 html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
 
-/* Home hero on wide screens: the office picture and the example case are one column with the same edges; the card
-   lies flat (no tilt) and the area medallions sit only in empty corners, never over text. */
+/* Home hero on wide screens: the example case is the picture. A white tracker card (title, progress bar, the five
+   steps) lies on a tilted navy card, and Leo sits reading on its top edge. Narrow screens show the office band
+   and fold the card into "Ver un ejemplo…". */
+.case-progress, .case-leo { display: none; }
 @media (min-width: 961px) {
-  .c1-hero .stage { display: flex; flex-direction: column; translate: none; }
-  .c1-hero .stage .c1-office-wide { position: relative; inset: auto; width: 100%; margin: 0 0 -1.25rem; z-index: 0; }
-  .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; position: relative; z-index: 1; transition: none; }
-  .c1-hero .stage .float { --d: 6; width: 60px !important; height: 60px !important; }
-  .c1-hero .stage .f1 { left: -12px; top: -12px; right: auto; bottom: auto; }
-  .c1-hero .stage .f2 { right: -12px; top: -12px; left: auto; bottom: auto; }
-  .c1-hero .stage .f3 { left: -18px; bottom: -40px; top: auto; right: auto; }
-  .c1-hero .stage .f4 { right: -18px; bottom: -40px; top: auto; left: auto; }
-  .c1-hero .stage .f5 { display: none; }
+  .c1-hero .stage { display: block; position: relative; translate: none; padding-top: 96px; min-width: 0; }
+  .c1-hero .stage .c1-office-wide { display: none; }
+  .c1-hero .stage::before { content: ''; position: absolute; inset: 64px -26px -26px 34px; border-radius: 28px; background: linear-gradient(135deg, #0b2a55, #1d4f8f); rotate: 3deg; z-index: 0; }
+  .c1-hero .case-leo { display: block; position: absolute; z-index: 2; right: 26px; top: 0; width: 140px; height: auto; pointer-events: none; }
+  .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; transition: none; position: relative; z-index: 1; margin: 0; background: #fff; color: #14233a; border-radius: 24px; border-top: 6px solid #e0a526; padding: 1.5rem 1.6rem 1.3rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 34px 70px -24px rgba(0, 45, 98, 0.45); }
+  .c1-hero .case-card-ref { color: #5b6b82; justify-content: flex-start; gap: 0.6rem; }
+  .c1-hero .case-card-ref .tag { color: #0b2a55; border-color: #c9d3e1; background: #f1f5fa; }
+  .c1-hero .case-card-title { color: #0b2a55; font-size: 1.4rem; margin: 0.35rem 0 0.9rem; padding-right: 96px; overflow-wrap: break-word; hyphens: auto; }
+  .c1-hero .case-progress { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.9rem; font-size: 0.86rem; font-weight: 700; color: #0b2a55; }
+  .case-progress b { flex: 1; height: 8px; border-radius: 99px; background: #e8edf4; position: relative; overflow: hidden; }
+  .case-progress b::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 72%; border-radius: inherit; background: linear-gradient(90deg, #2e8b57, #e0a526); }
+  .c1-hero .mini-steps li { color: #7a889c; }
+  .c1-hero .mini-steps .done { color: #1d3b2a; }
+  .c1-hero .mini-steps .current { color: #0b2a55; }
+  .c1-hero .mini-steps time { color: #8a97ab; }
+  .c1-hero .mini-steps li::before { border-color: #c9d3e1; background: #fff; }
+  .c1-hero .mini-steps li::after { background: #dfe5ee; }
+  .c1-hero .mini-steps .done::before { background: #2e8b57; border-color: #2e8b57; }
+  .c1-hero .mini-steps .current::before { background: #e0a526; border-color: #e0a526; box-shadow: 0 0 0 4px rgba(224, 165, 38, 0.22); }
+  .c1-hero .case-card-foot { color: #5b6b82; border-top-color: #eef1f6; }
+}
+@media (min-width: 961px) and (max-width: 1199px) {
+  .c1-hero .stage::before { inset: 64px -10px -18px 30px; rotate: 2deg; }
+  .c1-hero .case-leo { width: 120px; right: 16px; top: 14px; }
 }
 .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; }
 
