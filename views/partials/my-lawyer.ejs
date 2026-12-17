@@ -3,13 +3,18 @@
 <% const lwRole = lw.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : lw.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt');
    const langName = { es: tr('español', 'Spanish', 'Spanisch'), en: tr('inglés', 'English', 'Englisch'), de: tr('alemán', 'German', 'Deutsch') }; %>
 <section class="panel pd-block my-lawyer" id="mi-abogado" aria-labelledby="ml-name">
+  <%# A brass door nameplate (role and name, engraved) mounted on the card stock of a business card. %>
   <div class="ml-head">
-    <span class="ml-seal" aria-hidden="true"><%= lw.initials %></span>
-    <div>
-      <p class="ml-role"><%= lwRole %></p>
-      <h2 id="ml-name"><%= lw.name %></h2>
-      <p class="ml-firm"><a href="/portal/mi-abogado"><%= tr('Ver perfil completo', 'See full profile', 'Ganzes Profil ansehen') %> →</a></p>
+    <div class="ml-plate">
+      <span class="ml-screw" aria-hidden="true"></span>
+      <span class="ml-seal" aria-hidden="true"><%= lw.initials %></span>
+      <div class="ml-plate-t">
+        <p class="ml-role"><%= lwRole %></p>
+        <h2 id="ml-name"><%= lw.name %></h2>
+      </div>
+      <span class="ml-screw" aria-hidden="true"></span>
     </div>
+    <p class="ml-firm"><a href="/portal/mi-abogado"><%= tr('Ver perfil completo', 'See full profile', 'Ganzes Profil ansehen') %> →</a></p>
   </div>
   <dl class="ml-facts">
     <% if (lw.bar) { %><dt tabindex="0" data-tip="<%= tr('Su número de inscripción en el Colegio de Abogados de la República Dominicana.', 'Their registration number with the Dominican Bar Association (Colegio de Abogados de la República Dominicana).', 'Die Eintragungsnummer bei der dominikanischen Anwaltskammer (Colegio de Abogados de la República Dominicana).') %>"><%= tr('Matrícula', 'Bar number', 'Zulassung') %></dt><dd><%= lw.bar %></dd><% } %>
