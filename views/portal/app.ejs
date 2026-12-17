@@ -76,7 +76,7 @@
         <button type="button" class="btn" data-push-on>🔔 <%= tr('Activar avisos', 'Turn on notices', 'Benachrichtigungen einschalten') %></button>
         <p class="hint"><%= tr('Su navegador le preguntará si permite las notificaciones de LeoDO: elija Permitir.', 'Your browser will ask whether to allow notifications from LeoDO: choose Allow.', 'Ihr Browser fragt, ob Sie Mitteilungen von LeoDO erlauben: Wählen Sie Erlauben.') %></p></div>
       <div class="pa-state pa-on" data-st="on" hidden><p>🔔 <strong><%= tr('Los avisos están activos en este dispositivo.', 'Notices are on for this device.', 'Benachrichtigungen sind auf diesem Gerät aktiv.') %></strong></p>
-        <p class="pa-row"><button type="button" class="btn btn-secondary" data-push-test><%= tr('Enviarme un aviso de prueba', 'Send me a test notice', 'Test-Benachrichtigung senden') %></button>
+        <p class="pa-row"><button type="button" class="btn btn-ghost" data-push-test><%= tr('Enviarme un aviso de prueba', 'Send me a test notice', 'Test-Benachrichtigung senden') %></button>
           <button type="button" class="link" data-push-off><%= tr('Apagar en este dispositivo', 'Turn off on this device', 'Auf diesem Gerät ausschalten') %></button></p>
         <p class="hint" data-push-sent hidden role="status"><%= tr('Enviado. Debería verlo en unos segundos.', 'Sent. You should see it in a few seconds.', 'Gesendet. Sie sollten sie in wenigen Sekunden sehen.') %></p></div>
       <div class="pa-state" data-st="denied" hidden><p>🚫 <%= tr('Este navegador tiene bloqueados los avisos de LeoDO.', 'This browser has blocked notices from LeoDO.', 'Dieser Browser hat Benachrichtigungen von LeoDO blockiert.') %></p>

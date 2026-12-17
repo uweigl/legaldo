@@ -45,7 +45,7 @@
         <form method="post" action="<%= base0 %>/no-tengo">
           <%- csrfField %><input type="hidden" name="slot" value="<%= st.item.i %>">
           <label for="skip-note"><%= tr('Cuénteme por qué, o qué tiene en su lugar', 'Tell me why, or what you have instead', 'Sagen Sie mir, warum, oder was Sie stattdessen haben') %> <span class="hint">(<%= tr('opcional', 'optional', 'optional') %>)</span></label>
-          <div class="leo-ask-row"><input id="skip-note" name="note" maxlength="300" autocomplete="off"><button class="btn btn-small btn-secondary" type="submit"><%= tr('Seguir sin él', 'Carry on without it', 'Ohne es weitermachen') %></button></div>
+          <div class="leo-ask-row"><input id="skip-note" name="note" maxlength="300" autocomplete="off"><button class="btn btn-small btn-ghost" type="submit"><%= tr('Seguir sin él', 'Carry on without it', 'Ohne es weitermachen') %></button></div>
           <p class="hint"><%= tr('Se lo digo a su abogado, que le dirá si hace falta conseguirlo.', 'I will tell your lawyer, who will say whether it needs to be obtained.', 'Ich sage es Ihrer Anwältin oder Ihrem Anwalt, die oder der Ihnen sagt, ob es beschafft werden muss.') %></p>
         </form>
       </details>

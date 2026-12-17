@@ -5450,3 +5450,24 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
   .case-office > .head-row .badge-large { -webkit-mask: none; mask: none; }
 }
 /* === OFFICE:FILE END === */
+
+/* === OFFICE:CALM START ===
+   One strong material per area, so the office reads as a real room and not a sample book:
+   walnut frames the welcome, brass names the lawyer (dashboard and profile), manila is the case folder front,
+   letterhead carries the firm's messages. Everything else stays plain paper. */
+@media (min-width: 900px) { .pd .pd-head::after { display: none; } }            /* no flag stripe inside the walnut frame */
+.pd .pd-todo { outline: 0; }                                                     /* navy blotter without the stitching */
+.pd .pd-lead::before, .pd .pd-lead::after { display: none; }                     /* no paper clip on the first task */
+/* case page: the folder front is the material; the lawyer line, progress and Leo's file stay quiet */
+.case-office .case-lw { background: var(--paper); border: 1px solid rgba(91, 58, 34, 0.18); border-left: 4px solid var(--brass, #c59d3b); border-radius: 10px; box-shadow: 0 6px 14px -12px rgba(60, 38, 8, 0.45); }
+.case-office .case-lw-t small { color: #8a6414; text-shadow: none; }
+.case-office .case-lw-t strong { color: var(--ink, #252424); text-shadow: none; }
+.case-office .case-lw-t span { color: var(--muted); }
+.case-office .stepper-lia { display: none; }
+.case-office > .stepper:has(.stepper-lia) { margin-top: 1.4rem; }
+.case-office > .stepper .done::before { background: var(--leather, #1f3b73); background-image: none; box-shadow: none; }
+.case-office > .stepper .current::before { background: linear-gradient(90deg, var(--leather, #1f3b73) 50%, rgba(91, 58, 34, 0.22) 50%); box-shadow: none; }
+.case-office .leo-file { background: var(--paper); border-color: rgba(91, 58, 34, 0.16); }
+.case-office .gov-fees h2 { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0; text-transform: none; color: var(--file-ink, inherit); }
+/* === OFFICE:CALM END === */
+@media (max-width: 420px) { html.ts-1 .btn-xl, html.ts-2 .btn-xl { max-width: 100%; white-space: normal; padding-left: 1rem; padding-right: 1rem; } }
