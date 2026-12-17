@@ -1,10 +1,10 @@
 <%- include('partials/top') %>
 
 <section class="hero c1-hero">
-  <%# A Santo Domingo street where one window never goes dark: Leo at his desk, the digital office open 24/7.
-      The sky follows the hour in Santo Domingo; app.js turns it to the visitor's own hour. Drawn by scripts/street-scene.js %>
+  <%# The firm's office: Leo at his desk with the law books, the scales and a document with the firm's seal, the lamp always on.
+      The sky over Santo Domingo follows the hour there; app.js turns it to the visitor's own hour. Drawn by scripts/office-scene.js %>
   <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
-  <img class="c1-street c1-street-wide" src="/img/calle-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
+  <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
   <div class="wrap hero-grid">
     <div>
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st') %></span><%= L(firm.claim) %></p>
@@ -17,7 +17,7 @@
       <%- include('partials/lawyer-line') %>
       <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.') %></p>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
-      <img class="c1-street c1-street-narrow" src="/img/calle-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
+      <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
       <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss') %>">✕</button></p>
@@ -40,7 +40,7 @@
         <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII') %></span><time><%= tr('Hoy', 'Today') %></time></li>
         <li><span><%= tr('Título a su nombre', 'Title in your name') %></span><time></time></li>
       </ol>
-      <p class="case-card-foot"><%= tr('Así ve usted su caso en la Oficina Digital.', 'This is how you see your case in the Digital Office.') %></p>
+      <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.') %></p>
     </aside>
     </div>
   </div>
