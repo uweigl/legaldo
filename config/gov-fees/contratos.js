@@ -1,20 +1,22 @@
 // Contratos y cobros: what the State and third parties charge on top of the fee (see README.md here).
+// Verified 2026-12 against the official texts: Ley 140-15 art. 66 (poderjudicial.gob.do) and the DGII documents.
 // Left out on purpose (no sourced amount yet): services that need a process server (alguacil) or court, whose cost
 // has no current official tariff (cobro, acto-alguacil, cartera-cobros, factoring, fiador, terminacion-contrato);
-// notarial acts whose notary fee follows the Ley 140-15 scale by amount, not confirmed (pagare, reconocimiento-deuda);
 // registrations whose fee we could not confirm (garantia-mobiliaria, sorteos, inversion-startup, plan-acciones-empleados,
-// carta-saldo, salida-socios, punto-comercial).
+// carta-saldo, salida-socios, punto-comercial); convenios-donaciones (a donation may carry a tax: a lawyer confirms).
+// The PGR legalisation and the MIREX apostille were removed: their official pages (pgr.gob.do, servicios360.mirex.gob.do)
+// could not be opened to confirm the amount.
 const b = (es, en) => ({ es, en });
 const C = '2026-12';
 
 const SRC = {
-  notary: { t: 'Ley 140-15 del Notariado, art. 66: legalización de firmas', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
-  pgr: { t: 'elDinero: tarifa oficial del permiso de salida de menor, legalización de la PGR (RD$700)', u: 'https://eldinero.com.do/375507/migracion-inicia-servicio-regular-del-permiso-de-salida-de-menor-100-digital/' },
-  apostille: { t: 'HCCH: autoridad competente de la República Dominicana (MIREX), tasa de apostilla', u: 'https://www.hcch.net/es/states/authorities/details3/?aid=810' },
-  traspaso: { t: 'DGII: traspaso de vehículos de motor y motocicletas', u: 'https://www.dgii.gov.do/servicios/Documents/Veh%C3%ADculos%20de%20motor/TRA-VHM-VehiculosMotor-Traspaso-VHM-Motocicletas.pdf' },
-  dgiiCert: { t: 'DGII: instructivo de certificaciones por la Oficina Virtual', u: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/oficinaVirtual/Documents/Instructivo%20solicitud%20de%20certificaciones%20a%20trav%C3%A9s%20de%20la%20OFV.pdf' },
+  notary: { t: 'Ley 140-15 del Notariado, art. 66: tarifa de honorarios de los notarios', u: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_ley_notariado.pdf' },
+  traspaso: { t: 'DGII: requisitos y costo del traspaso de vehículos de motor y motocicletas', u: 'https://dgii.gov.do/servicios/Documents/Veh%C3%ADculos%20de%20motor/TRA-VHM-VehiculosMotor-Traspaso-VHM-Motocicletas.pdf' },
+  dgiiCert: { t: 'DGII: instructivo de certificaciones por la Oficina Virtual (RD$300 cada una)', u: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/oficinaVirtual/Documents/Instructivo%20solicitud%20de%20certificaciones%20a%20trav%C3%A9s%20de%20la%20OFV.pdf' },
 };
-const ABROAD = b('si el documento se va a usar en otro país', 'if the document will be used in another country');
+const SCALE = b('El notario cobra por la escala de la Ley 140-15 según el monto: RD$3,000 hasta RD$100,000; RD$5,000 hasta RD$200,000; RD$10,000 hasta RD$500,000; RD$20,000 hasta RD$1.5 millones; RD$25,000 hasta RD$3 millones; RD$30,000 hasta RD$5 millones; RD$40,000 hasta RD$10 millones, y sigue subiendo por tramos. Se lo decimos exacto antes de firmar.',
+  'The notary charges on the Law 140-15 scale by amount: RD$3,000 up to RD$100,000; RD$5,000 up to RD$200,000; RD$10,000 up to RD$500,000; RD$20,000 up to RD$1.5 million; RD$25,000 up to RD$3 million; RD$30,000 up to RD$5 million; RD$40,000 up to RD$10 million, and it keeps rising by bands. We tell you the exact figure before signing.');
+const NOTARY_SCALE = (what, per) => ({ what, by: 'Notario', kind: 'third', dop: [3000, 40000], per, src: SRC.notary });
 
 const DRAFT = b('Es redacción, revisión o negociación de un documento privado: no se registra ni paga tasas al Estado.', 'It is drafting, review or negotiation of a private document: it is not registered and pays no government fees.');
 const DRAFT_NOTARY = b('Es un documento privado que no se registra. Si además quiere que un notario legalice las firmas, el notario cobra aparte según la Ley 140-15 y se lo decimos antes.',
@@ -42,7 +44,6 @@ module.exports = {
   'contratos-modelo': none(DRAFT),
   consignacion: none(DRAFT),
   outsourcing: none(DRAFT),
-  'convenios-donaciones': none(DRAFT),
   'socio-inversionista': none(DRAFT),
   'negocio-digital-venta': none(DRAFT),
   'venta-bienes': none(DRAFT_NOTARY),
@@ -60,22 +61,30 @@ module.exports = {
   'declaracion-jurada': {
     checked: C,
     items: [
-      { what: b('Legalización de firma por notario (mínimo legal)', 'Notary signature certification (legal minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary },
-      { what: b('Legalización de la firma del notario', 'Certification of the notary’s signature'), by: 'Procuraduría General', kind: 'state', dop: 700, when: ABROAD, src: SRC.pgr },
-      { what: b('Apostilla', 'Apostille'), by: 'MIREX', kind: 'state', dop: 620, when: ABROAD, src: SRC.apostille },
+      { what: b('Honorario del notario (mínimo legal)', 'Notary fee (legal minimum)'), by: 'Notario', kind: 'third', dop: 2000, src: SRC.notary },
     ],
-    note: b('RD$2,000 es el honorario mínimo que fija la Ley 140-15 para legalizar firmas en un documento sin valores; si la declaración envuelve montos, el notario cobra según la escala de la ley.',
-      'RD$2,000 is the minimum fee Law 140-15 sets to certify signatures on a document with no amounts; if the declaration involves amounts, the notary charges under the law’s scale.'),
+    note: b('RD$2,000 es el mínimo que fija la Ley 140-15 para un acto o una legalización de firmas sin montos; si la declaración envuelve montos, el notario cobra según la escala de la ley. Si se va a usar en otro país, la legalización en la Procuraduría y la apostilla de MIREX se pagan aparte por documento y le confirmamos su tarifa vigente antes de pagar.',
+      'RD$2,000 is the minimum Law 140-15 sets for an act or signature certification with no amounts; if the declaration involves amounts, the notary charges under the law’s scale. If it will be used abroad, the Attorney General’s legalisation and the MIREX apostille are paid separately per document and we confirm their current fee before you pay.'),
+  },
+  pagare: {
+    checked: C,
+    items: [NOTARY_SCALE(b('Honorario del notario por el pagaré o el préstamo', 'Notary fee for the promissory note or loan'), b('según el monto del préstamo', 'by the loan amount'))],
+    note: SCALE,
+  },
+  'reconocimiento-deuda': {
+    checked: C,
+    items: [NOTARY_SCALE(b('Honorario del notario por el acto de reconocimiento de deuda', 'Notary fee for the debt acknowledgment'), b('según el monto de la deuda', 'by the amount owed'))],
+    note: SCALE,
   },
   vehiculo: {
     checked: C,
     items: [
-      { what: b('Impuesto de traspaso', 'Transfer tax'), by: 'DGII', kind: 'state', pct: 2, of: b('el valor del vehículo según la tabla de la DGII', 'the vehicle value in the DGII table'), src: SRC.traspaso },
+      { what: b('Impuesto de traspaso', 'Transfer tax'), by: 'DGII', kind: 'state', pct: 2, of: b('lo que vale el vehículo', 'the vehicle value'), src: SRC.traspaso },
       { what: b('Impresión de la nueva matrícula', 'Printing the new registration'), by: 'DGII', kind: 'state', dop: 100, src: SRC.traspaso },
-      { what: b('Traspaso anterior que nunca se hizo', 'Earlier transfer that was never done'), by: 'DGII', kind: 'state', pct: 2, of: b('el valor del vehículo según la tabla de la DGII', 'the vehicle value in the DGII table'), when: b('si el vendedor nunca traspasó el vehículo a su nombre', 'if the seller never put the vehicle in their own name'), src: SRC.traspaso },
+      { what: b('Traspaso anterior que nunca se hizo', 'Earlier transfer that was never done'), by: 'DGII', kind: 'state', pct: 2, of: b('lo que vale el vehículo', 'the vehicle value'), when: b('si el vendedor nunca traspasó el vehículo a su nombre', 'if the seller never put the vehicle in their own name'), src: SRC.traspaso },
+      NOTARY_SCALE(b('Legalización de las firmas del contrato de venta', 'Certifying the signatures on the sale contract'), b('según el precio', 'by the price')),
     ],
-    note: b('El notario que legaliza las firmas del contrato de venta cobra aparte según la escala de la Ley 140-15, que depende del precio; se lo decimos antes de firmar.',
-      'The notary who certifies the signatures on the sale contract charges separately under the Law 140-15 scale, which depends on the price; we tell you before signing.'),
+    note: SCALE,
   },
   'compra-vehiculo-verificacion': {
     checked: C,
