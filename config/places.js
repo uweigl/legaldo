@@ -187,7 +187,7 @@ const places = [
     ),
     intro: [
       b(
-        'Trabajamos en línea con personas que viven o invierten en Puerto Plata, Sosúa y Cabarete, en español y en inglés. No tenemos oficina en la costa norte: la firma tiene su base en Santo Domingo y cada paso se da por videollamada, mensajes y documentos en su Oficina Digital.',
+        'Trabajamos en línea con personas que viven o invierten en Puerto Plata, Sosúa y Cabarete, en español, inglés y alemán. No tenemos oficina en la costa norte: la firma tiene su base en Santo Domingo y cada paso se da por videollamada, mensajes y documentos en su Oficina Digital.',
         'We work online with people who live or invest in Puerto Plata, Sosúa and Cabarete, in Spanish and in English. We have no office on the north coast: the firm is based in Santo Domingo and every step happens by video call, messages and documents in your Digital Office.',
         'Wir arbeiten online mit Menschen, die in Puerto Plata, Sosúa und Cabarete leben oder investieren, auf Spanisch und auf Englisch. Wir haben kein Büro an der Nordküste: Die Kanzlei sitzt in Santo Domingo, und jeder Schritt läuft per Videoanruf, Nachrichten und Dokumenten in Ihrem Digitalen Büro.',
       ),
@@ -489,9 +489,9 @@ const places = [
     tz: TZ.usEast,
     intro: [
       b(
-        'Para quien hace negocios entre Florida y la República Dominicana, somos el lado dominicano del asunto. La firma trabaja en línea desde Santo Domingo, en español y en inglés; no tiene oficina en Miami, y para la parte estadounidense de su operación necesitará un abogado de Florida.',
-        'For anyone doing business between Florida and the Dominican Republic, we are the Dominican side of the matter. The firm works online from Santo Domingo, in Spanish and English; it has no office in Miami, and for the U.S. side of your transaction you will need a Florida lawyer.',
-        'Für alle, die Geschäfte zwischen Florida und der Dominikanischen Republik machen, sind wir die dominikanische Seite der Angelegenheit. Die Kanzlei arbeitet online von Santo Domingo aus, auf Spanisch und Englisch; sie hat kein Büro in Miami, und für die US-Seite Ihres Geschäfts brauchen Sie einen Anwalt oder eine Anwältin in Florida.',
+        'Para quien hace negocios entre Florida y la República Dominicana, somos el lado dominicano del asunto. La firma trabaja en línea desde Santo Domingo, en español, inglés y alemán; no tiene oficina en Miami, y para la parte estadounidense de su operación necesitará un abogado de Florida.',
+        'For anyone doing business between Florida and the Dominican Republic, we are the Dominican side of the matter. The firm works online from Santo Domingo, in Spanish, English and German; it has no office in Miami, and for the U.S. side of your transaction you will need a Florida lawyer.',
+        'Für alle, die Geschäfte zwischen Florida und der Dominikanischen Republik machen, sind wir die dominikanische Seite der Angelegenheit. Die Kanzlei arbeitet online von Santo Domingo aus, auf Spanisch, Englisch und Deutsch; sie hat kein Büro in Miami, und für die US-Seite Ihres Geschäfts brauchen Sie einen Anwalt oder eine Anwältin in Florida.',
       ),
       b(
         'Desde Miami suelen llegarnos empresas y emprendedores más que trámites personales: una compañía que quiere vender o contratar en la República Dominicana y duda entre abrir una sociedad o una sucursal, un inversionista que quiere revisar el negocio antes de entrar, alguien que necesita una cuenta bancaria local o un contrato de distribución que funcione bajo la ley dominicana.',
