@@ -228,6 +228,20 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
 
+// The client takes back a file they uploaded by mistake (wrong photo, wrong paper). Payment receipts stay: they are part
+// of the payment check. The history keeps a line, so the lawyer knows the file is gone.
+r.post('/casos/:id/documentos/:docId/quitar', ownCase, (req, res) => {
+  const d = req.case.documents.find((x) => x.id === Number(req.params.docId));
+  if (d && d.uploader_id === req.user.id && d.label !== 'payment' && !d.sign_requested && req.case.status !== 'closed') {
+    run('DELETE FROM documents WHERE id = ?', d.id);
+    require('fs').rm(require('path').join(require('../db').UPLOAD_DIR, require('path').basename(d.stored_name)), { force: true }, () => {});
+    cases.addEvent(req.case.id, 'client_removed', { body: d.original_name });
+    run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
+    res.flash('ok', 'Listo: quitamos ese archivo. Si se equivocó de documento, suba el correcto cuando quiera.', 'Done: that file is removed. If it was the wrong document, upload the right one whenever you like.', 'Erledigt: Die Datei ist entfernt. Wenn es das falsche Dokument war, laden Sie das richtige hoch, wann Sie möchten.');
+  } else res.flash('error', 'Ese archivo no se puede quitar desde aquí. Escríbale a su abogado si necesita cambiarlo.', 'That file cannot be removed here. Write to your lawyer if you need to change it.', 'Diese Datei kann hier nicht entfernt werden. Schreiben Sie Ihrer Anwältin oder Ihrem Anwalt, wenn Sie sie ändern müssen.');
+  res.redirect(`/portal/casos/${req.case.id}#documentos`);
+});
+
 // After the receipt: how much was sent. Leo checks it against what is due and tells the client right away.
 r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
   const c = req.case, back = `/portal/casos/${c.id}#expediente`;

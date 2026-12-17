@@ -178,6 +178,8 @@
 
       <section class="panel" id="documentos">
         <h2>📁 <%= tr('Sus documentos', 'Your documents', 'Ihre Dokumente') %></h2>
+        <%# The client can take back a file they uploaded by mistake (portal.js, /documentos/:docId/quitar) %>
+        <% const rmForm = (d) => { %><% if (d.uploader_id === user.id && d.label !== 'payment' && !d.sign_requested && c.status !== 'closed') { %><form method="post" action="<%= base %>/documentos/<%= d.id %>/quitar" class="file-remove" data-confirm="<%= tr('¿Quitar «' + d.original_name + '»? Su abogado ya no lo verá. Puede subir otro cuando quiera.', 'Remove “' + d.original_name + '”? Your lawyer will no longer see it. You can upload another one whenever you like.', '„' + d.original_name + '“ entfernen? Ihre Anwältin oder Ihr Anwalt sieht es dann nicht mehr. Sie können jederzeit ein anderes hochladen.') %>"><%- csrfField %><button type="submit" class="link file-remove-btn" data-tip="<%= tr('Si subió el archivo equivocado, quítelo aquí y suba el correcto.', 'If you uploaded the wrong file, remove it here and upload the right one.', 'Wenn Sie die falsche Datei hochgeladen haben, entfernen Sie sie hier und laden Sie die richtige hoch.') %>"><%= tr('Quitar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= d.original_name %></span></button></form><% } %><% }; %>
         <% const fileRow = (d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; %>
             <li class="file <%= d.sign_requested && !d.signed_at ? 'file-attn' : '' %>">
               <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
@@ -187,6 +189,7 @@
               </span>
               <% if (d.sign_requested && !d.signed_at) { %><a class="btn" href="<%= base %>/firmar/<%= d.id %>">✍️ <%= tr('Revisar y firmar', 'Review and sign', 'Prüfen und unterschreiben') %></a>
               <% } else { %><a class="btn btn-ghost btn-small" href="/portal/archivos/<%= d.id %>"><%= tr('Abrir', 'Open', 'Öffnen') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
+              <% rmForm(d) %>
             </li>
         <% }; %>
         <% if (signPending.length) { %>
@@ -228,7 +231,7 @@
             <div class="req-body">
               <h3><%= L(x.label) %><span class="sr-only"> — <%= x.files.length ? tr('entregado', 'delivered', 'geliefert') : tr('pendiente', 'pending', 'ausstehend') %></span></h3>
               <% if (x.files.length) { %>
-                <p class="req-files"><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
+                <p class="req-files"><% x.files.forEach((d) => { %><span class="req-file"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a><% rmForm(d) %></span> <% }) %></p>
                 <details class="req-more"><summary><%= tr('Subir otra versión', 'Upload another version', 'Eine andere Fassung hochladen') %></summary><%- dropzone(base + '/documentos', x.i, false) %></details>
               <% } else if (x.i === firstOpen) { %>
                 <%- dropzone(base + '/documentos', x.i, false) %>

@@ -46,6 +46,7 @@ const EVENT_LABELS = {
   balance_unpaid: { es: 'Confirmación del saldo retirada', en: 'Balance confirmation withdrawn', de: 'Bestätigung des Restbetrags zurückgenommen' },
   shared: { es: 'Documento nuevo de la firma', en: 'New document from the firm', de: 'Neues Dokument von der Kanzlei' },
   withdrawn: { es: 'Documento retirado por la firma', en: 'Document withdrawn by the firm', de: 'Dokument von der Kanzlei zurückgezogen' },
+  client_removed: { es: 'Documento quitado por el cliente', en: 'Document removed by the client', de: 'Dokument vom Mandanten entfernt' },
   signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client', de: 'Dokument vom Mandanten unterschrieben' },
 };
 

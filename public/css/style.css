@@ -5483,3 +5483,6 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 .leo-pre-docs { margin: 0.8rem 0 0; font-size: 0.95rem; }
 .leo-pre-docs a { font-weight: 700; white-space: nowrap; }
 .pre-hire-docs { margin: 0 0 0.6rem; padding: 0.55rem 0.8rem; border-radius: 10px; background: #e9f5ec; color: #1d5e36; font-weight: 600; font-size: 0.92rem; }
+.file-remove { display: inline; margin: 0 0 0 0.3rem; }
+.file-remove-btn { min-height: 40px; padding: 0.2rem 0.5rem; border: 0; background: none; font: inherit; font-size: 0.88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.file-remove-btn:hover { color: var(--coral); }
