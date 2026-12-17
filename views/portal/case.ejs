@@ -101,6 +101,7 @@
           <p><%= pp.deal ? tr('No tiene nada que pagar ahora. Cuando se conozca el valor de la operación, le mostramos aquí el saldo de sus honorarios.', 'There is nothing to pay now. Once the value of the transaction is known, we show you the balance of your fee here.') : pp.advance ? tr('No tiene nada que pagar ahora. Cuando se recupere el dinero, le mostramos aquí el ' + pp.pct + '% menos su anticipo. Si no se recupera nada, no paga nada más.', 'There is nothing to pay now. When money is recovered, we show you here ' + pp.pct + '% less your advance. If nothing is recovered, you pay nothing more.') : tr('No tiene nada que pagar ahora. La segunda mitad se la pedimos aquí cuando su caso termine.', 'There is nothing to pay now. We ask for the second half here when your case is finished.') %></p>
           <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record') %></a></p>
         <% } else if (!c.quote_accepted_at) { %>
+          <% if (service && gov) { %><%- include('../partials/gov-fees', { s: service, gov, govLines, govTotal }) %><% } %>
           <form method="post" action="<%= base %>/aceptar">
             <%- csrfField %>
             <% const listed = service && service.price && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop; %>

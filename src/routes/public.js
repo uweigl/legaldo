@@ -55,7 +55,11 @@ function insertUser(v, password, lang) {
 
 // ---------- public pages ----------
 r.get('/', (req, res) => res.render('home', { title: null, services }));
-r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing'), services }));
+// What the State charges on top, per service, when it is a fixed sum (the detail and sources are on each page)
+const govFees = require('../../config/gov-fees');
+const govFixed = {};
+for (const s of services.list) { const g = govFees.get(s.id), t = govFees.fixedTotal(g); if (t) govFixed[s.id] = t; else if (g && !g.none && t == null) govFixed[s.id] = 'var'; }
+r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing'), services, govFixed }));
 r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy'), doc: 'privacy' }));
 r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service'), doc: 'terms' }));
 

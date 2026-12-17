@@ -109,9 +109,10 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
       : tr('Por transferencia bancaria desde su Oficina Digital, subiendo una foto o un PDF del comprobante, en un solo pago cuando ya tenemos todo para empezar.',
         'By bank transfer from your Digital Office, uploading a photo or PDF of the receipt, in one payment once we have everything to start.');
   return {
+    // The price always comes with what the State charges on top, when it is known
     price: fee
-      ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma; las tasas e impuestos del Estado van aparte.`,
-        `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee; government taxes and fees are separate.`)
+      ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma.`,
+        `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee.`) + ' ' + (govFacts(s, tr, L) || tr('Las tasas e impuestos del Estado van aparte.', 'Government taxes and fees are separate.'))
       : tr(`El precio de «${n}» se lo dice un abogado de LeoDO al revisar su caso, antes de que contrate.`, `A LeoDO lawyer tells you the price of “${n}” when reviewing your case, before you hire.`),
     time: time
       ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su Oficina Digital.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your Digital Office.`.replace('; You', '; you'))

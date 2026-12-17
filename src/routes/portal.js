@@ -2,6 +2,7 @@ const path = require('node:path');
 const express = require('express');
 const pay = require('../pay');
 const services = require('../../config/services');
+const govFees = require('../../config/gov-fees');
 const firm = require('../../config/firm');
 const sec = require('../security');
 const { get, all, run, now, UPLOAD_DIR } = require('../db');
@@ -70,7 +71,9 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const askAgain = req.query.dato ? { key: String(req.query.dato), value: String(req.query.v || '').slice(0, 400) } : null;
   // the client sees the name of the lawyer the case is assigned to; until then, the firm's promise
   const lawyer = c.lawyer_id && get("SELECT name FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
-  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null });
+  // what the State charges on top, shown before hiring like on the service page
+  const gov = govFees.get(c.service_id);
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
