@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+<filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="11" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.1 .62"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 .03 .06 .1"/></feComponentTransfer></filter>
+<filter id="s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 .02  0 0 0 .9 -.3"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer></filter>
+<rect width="240" height="240" filter="url(#s)"/><rect width="240" height="240" filter="url(#p)"/>
+</svg>

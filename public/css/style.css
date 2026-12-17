@@ -4830,3 +4830,153 @@ html.ts-1 .site-header, html.ts-1 .tabbar { zoom: .8889; }
 html.ts-2 .site-header, html.ts-2 .tabbar { zoom: .8; }
 /* With large text, Leo's reply button may wrap instead of pushing the page sideways */
 html.ts-1 .leo-talk-btn, html.ts-2 .leo-talk-btn { white-space: normal; max-width: 100%; text-align: left; }
+/* === OFFICE:DESK START === */
+/* The desk: the client's dashboard (/portal, views/portal/dashboard.ejs) as a real lawyer's office.
+   Plaster wall with a walnut skirting board; the welcome banner in a walnut frame; the to-do list as cream index
+   cards on a navy leather blotter with gold stitching; cases as manila folders with colour-coded tabs; side panels in
+   card stock and a yellow legal pad. Material only: press and hover motion belong to the tactile layer.
+   Textures: public/img/desk-leather.svg, public/img/desk-walnut.svg (scripts/desk-art.js). */
+:root {
+  --desk-wood: url(/img/desk-walnut.svg) 0 0 / 600px 120px, linear-gradient(180deg, var(--walnut-l) 0%, var(--walnut) 38%, var(--walnut-d) 100%);
+  --desk-pad: #fbf4cf; --desk-pad-rule: #e6d9a2; --desk-pad-gum: #7a2420;
+  --desk-card: #fffcf3;
+}
+
+/* The room: warm plaster, lit from above, ending on a walnut skirting board */
+main:has(.pd) {
+  position: relative;
+  background:
+    linear-gradient(0deg, rgba(60, 40, 20, 0.07), rgba(60, 40, 20, 0) 2rem) left bottom var(--desk-skirt, 22px) / 100% 2rem no-repeat,
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    url(/img/grano.svg),
+    var(--plaster);
+  padding-bottom: calc(var(--desk-skirt, 22px) + 2rem);
+}
+main:has(.pd)::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--desk-skirt, 22px); pointer-events: none;
+  background: url(/img/desk-walnut.svg) 0 0 / 600px 120px, linear-gradient(180deg, var(--walnut) 0%, var(--walnut-d) 100%);
+  box-shadow: inset 0 3px 0 var(--walnut-l), inset 0 4px 0 rgba(0, 0, 0, 0.25), 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+@media (max-width: 760px) { main:has(.pd) { --desk-skirt: 16px; padding-bottom: calc(16px + 4.5rem); } }
+
+/* The welcome banner, wide screens: a raised cream panel in a walnut frame with a brass bead inside */
+@media (min-width: 900px) {
+  .pd .pd-head {
+    border: 12px solid transparent; border-radius: 14px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, #fffdf8 0%, #fbf5e6 55%, #f3e8cd 100%) padding-box,
+      url(/img/desk-walnut.svg) 0 0 / 600px 120px border-box,
+      linear-gradient(160deg, var(--walnut-l) 0%, var(--walnut) 40%, var(--walnut-d) 100%) border-box;
+    box-shadow: inset 0 0 0 1px var(--brass-d), inset 0 0 0 3px rgba(246, 227, 161, 0.55), inset 0 10px 18px -12px rgba(60, 35, 10, 0.45),
+      0 0 0 1px var(--walnut-d), 0 -1px 0 1px rgba(255, 235, 200, 0.18), 0 22px 40px -24px rgba(40, 22, 6, 0.6);
+  }
+  .pd .pd-head::after { left: 3px; right: 3px; top: 3px; height: 3px; opacity: 0.85; }
+  .pd .pd-scene { right: 1.4rem; border: 7px solid var(--walnut); border-bottom: 0; box-shadow: 0 0 0 1px var(--walnut-d), 0 0 0 3px var(--brass), 0 -10px 26px -10px rgba(40, 22, 6, 0.5); }
+}
+
+/* Account links and the legend chips: card-stock labels, colours as before */
+.pd .pd-acct a, .pd .pd-acct .link { background: var(--desk-card); border-color: var(--paper-edge); box-shadow: 0 1px 0 var(--paper-edge), 0 4px 8px -6px rgba(40, 25, 5, 0.4); }
+.pd .pd-chip { border-radius: 10px; border-width: 1.5px; background-color: var(--desk-card); box-shadow: 0 1px 0 var(--paper-edge), 0 6px 12px -9px rgba(40, 25, 5, 0.55); }
+.pd .pd-chip-you { background-color: #fff6f4; }
+.pd .pd-chip-us { background-color: #f5f6f8; }
+.pd .pd-chip-done { background-color: #f3f9f2; }
+.pd .pd-chip-cal { border-color: var(--paper-edge); }
+.pd .pd-lw-chip { background: var(--desk-card); border-color: var(--paper-edge); }
+
+/* Counts beside the section titles: small engraved brass discs */
+.pd .pd-count { background: var(--brass-grad); color: var(--engrave); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(60, 40, 10, 0.4); }
+
+/* The to-do list: a navy leather blotter with gold stitching */
+.pd .pd-todo {
+  position: relative; border: 0; border-radius: 16px; padding: 1.5rem 1.5rem 1.6rem;
+  background: url(/img/desk-leather.svg) 0 0 / 240px 240px, radial-gradient(130% 90% at 30% 0%, #26446b 0%, var(--leather) 45%, var(--leather-d) 100%);
+  outline: 2px dashed var(--stitch); outline-offset: -9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 2px 0 var(--leather-d), 0 22px 36px -20px rgba(8, 18, 36, 0.75);
+  color: #e9edf3;
+}
+.pd .pd-todo h2 { color: var(--paper); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.pd .pd-todo .hint, .pd .pd-todo > p { color: #d7dfea; }
+.pd .pd-todo :focus-visible { outline-color: var(--brass-l); }
+.pd .pd-todo-list { gap: 0.9rem; }
+
+/* Each to-do: a cream index card resting on the blotter (a faint red head rule, the coral edge says "your turn") */
+.pd .pd-todo-list li { position: relative; }
+.pd .pd-todo-list a {
+  border: 1px solid var(--paper-edge); border-left: 5px solid var(--coral); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(179, 18, 31, 0) 0 0.45rem, rgba(179, 18, 31, 0.28) 0.45rem calc(0.45rem + 1px), rgba(179, 18, 31, 0) calc(0.45rem + 1px)), var(--desk-card);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 2px 0 rgba(0, 0, 0, 0.18), 0 12px 18px -10px rgba(0, 0, 0, 0.6);
+}
+.pd .pd-todo-list a:hover { border-color: var(--paper-edge); border-left-color: var(--coral); background-color: #fff; }
+.pd .pd-lead a { border-left-color: var(--coral); padding-top: 1.15rem; background: linear-gradient(180deg, rgba(179, 18, 31, 0) 0 0.55rem, rgba(179, 18, 31, 0.3) 0.55rem calc(0.55rem + 1px), rgba(179, 18, 31, 0) calc(0.55rem + 1px)), var(--desk-card); }
+.pd .pd-todo-list .pd-ico b { box-shadow: 0 0 0 2px var(--desk-card); }
+
+/* The first card holds a brass paperclip at its top edge */
+.pd .pd-lead::before, .pd .pd-lead::after { content: ''; position: absolute; z-index: 2; pointer-events: none; border-style: solid; border-color: #c59d3b; border-bottom-color: #a37c26; }
+.pd .pd-lead::before { top: -12px; right: 2.2rem; width: 14px; height: 40px; border-width: 2.5px; border-radius: 7px; transform: rotate(4deg); box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.25); }
+.pd .pd-lead::after { top: -5px; right: calc(2.2rem + 4px); width: 7px; height: 26px; border-width: 2px; border-radius: 4px; border-top-color: #a37c26; transform: rotate(4deg); }
+
+/* All caught up: the same blotter, nothing on it but the note */
+.pd .todo-clear { outline-color: rgba(158, 208, 180, 0.6); }
+.pd .todo-clear p { color: #e2ece6; }
+
+/* Cases: manila folders, the tab carries the side's colour (navy: in our hands, green: finished) */
+.pd .pd-cases .pd-list { gap: 1.35rem; padding-top: 0.75rem; }
+.pd .pd-cases .pd-row {
+  position: relative; overflow: visible; border: 1px solid var(--manila-d); border-radius: 3px 8px 8px 8px;
+  background: linear-gradient(180deg, #f8ecca 0%, #f5e4b9 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 0 #d4ba7c, 0 3px 0 #ead59e, 0 12px 18px -12px rgba(70, 45, 10, 0.55);
+}
+.pd .pd-cases .pd-row::before {
+  content: ''; position: absolute; top: -12px; left: -1px; width: 8.5rem; max-width: 45%; height: 13px;
+  border: 1px solid var(--manila-d); border-bottom: 0; border-radius: 7px 9px 0 0;
+  background: linear-gradient(180deg, var(--teal) 0 3px, #f8ecca 3px);
+}
+.pd .pd-cases li:nth-child(3n + 2) .pd-row::before { left: 32%; }
+.pd .pd-cases li:nth-child(3n + 3) .pd-row::before { left: auto; right: -1px; }
+.pd .pd-cases li:nth-child(3n + 2) .pd-row, .pd .pd-cases li:nth-child(3n + 3) .pd-row { border-top-left-radius: 8px; }
+.pd .pd-cases li:nth-child(3n + 3) .pd-row { border-top-right-radius: 3px; }
+#en-nuestras-manos .pd-row, .pd .pd-row-done { border-left: 1px solid var(--manila-d); }
+.pd .pd-cases .pd-row:hover { border-color: #b8975a; }
+.pd .pd-cases .pd-row img { border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(143, 106, 36, 0.25); }
+.pd .pd-cases .pd-row-t small { color: #57493a; }
+/* Finished: the same folder, a little older, filed away */
+.pd .pd-cases .pd-row-done { background: linear-gradient(180deg, #f3ead3 0%, #ede1c4 100%); }
+.pd .pd-cases .pd-row-done::before { background: linear-gradient(180deg, #11aa5e 0 3px, #f3ead3 3px); }
+
+/* My documents: plain sheets of paper */
+.pd .pd-docs .pd-row-doc { border-radius: 3px; border-color: var(--paper-edge); background: var(--desk-card); box-shadow: var(--paper-shadow); }
+
+/* Side panels: card stock */
+.pd .pd-side .pd-consult, .pd .pd-short, .pd .pd-first {
+  border-radius: 6px; border-color: var(--paper-edge); background: var(--desk-card);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 var(--paper-edge), 0 2px 0 #ddd2b8, 0 14px 22px -16px rgba(40, 25, 5, 0.55);
+}
+.pd .pd-short li + li { border-top-color: var(--paper-edge); }
+.pd .pd-side .pd-consult { border-left-color: var(--ambar, #e6a23c); }
+.pd .pd-side .pd-consult-confirmed { border-left-color: #11aa5e; }
+
+/* Since your last visit: a yellow legal pad with its gummed binding */
+.pd .pd-since {
+  position: relative; border: 1px solid var(--desk-pad-rule); border-top: 0; border-left: 1px solid var(--desk-pad-rule); border-radius: 2px 2px 6px 6px;
+  padding-top: calc(1rem + 12px); background: linear-gradient(180deg, var(--desk-pad-gum) 0 12px, rgba(0, 0, 0, 0.18) 12px 13px, var(--desk-pad) 13px);
+  box-shadow: 0 1px 0 #e9dc9e, 0 2px 0 #f6eebd, 0 3px 0 #e3d595, 0 14px 22px -16px rgba(60, 45, 5, 0.6);
+}
+.pd .pd-since .since-list { gap: 0; }
+.pd .pd-since .since-list li + li { border-top: 1px solid var(--desk-pad-rule); }
+.pd .pd-since .since-list a { background: transparent; box-shadow: none; border-radius: 4px; }
+.pd .pd-since .since-list a:hover { background: rgba(255, 255, 255, 0.45); }
+
+/* Section titles on the wall: the side colour as a short brass-capped rail */
+.pd #en-nuestras-manos > h2, .pd .pd-done > summary h2 { border-left-width: 4px; }
+
+@media (max-width: 640px) {
+  .pd .pd-todo { padding: 1.15rem 0.85rem 1.2rem; outline-offset: -7px; border-radius: 12px; }
+  .pd .pd-lead::before { right: 1.2rem; }
+  .pd .pd-lead::after { right: calc(1.2rem + 4px); }
+  .pd .pd-cases .pd-row::before { width: 6rem; }
+}
+@media (forced-colors: active) {
+  .pd .pd-todo { outline: 2px solid CanvasText; }
+  .pd .pd-lead::before, .pd .pd-lead::after, .pd .pd-cases .pd-row::before { display: none; }
+}
+/* === OFFICE:DESK END === */
