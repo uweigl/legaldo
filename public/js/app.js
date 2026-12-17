@@ -306,7 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('.btn, .tabbar a, .area-tile, .svc-card span, .slot span, .case-row, .task');
     if (!b) return;
-    buzz(8);
+    // The Oficina Digital ticks from its own handler (touch only, none with reduced motion): see "Touch and feel" at the end
+    if (!document.documentElement.classList.contains('touch-office')) buzz(8);
     if (!b.classList.contains('btn')) return;
     const r = b.getBoundingClientRect(), w = document.createElement('span'), d = document.createElement('i');
     w.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
@@ -3706,4 +3707,37 @@ document.addEventListener('submit', (e) => {
   const dot = document.querySelector('.nav-office .dot-count, .tabbar .dot-count');
   const n = dot ? parseInt(dot.textContent, 10) || 0 : 0;
   (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+})();
+
+// Touch and feel in the Oficina Digital: a very short haptic tick when a finger presses a key, a tab or a file tab
+// (Android; other phones ignore it), never with reduced motion. Opening a case file and turning to one of its
+// sections sound like paper (sound.js). The look of a press is CSS (OFFICE:TOUCH in style.css). Nothing here
+// cancels a default, so a long press on a [data-tip] still shows its tip, and a short tap still follows the link.
+(() => {
+  const root = document.documentElement;
+  const office = !!document.querySelector('main :is(.pd, .case-office, .lp-hero, .pa, .acct)');
+  if (!office) return;
+  root.classList.add('touch-office');
+  // iOS Safari only shows :active while a page listens for touches
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const KEYS = '.btn, .tabbar a';
+  const SOFT = '.pd-chip, .pd-acct a, .pd-acct .link, .pd-lw-chip, .case-jump a, .ml-contact a, .pd-todo-list a, .pd-list a, .drop-zone';
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch' || calm.matches || !navigator.vibrate || !e.target.closest) return;
+    const t = e.target.closest(KEYS + ', ' + SOFT);
+    if (!t || t.matches('[disabled], [aria-disabled="true"], .is-busy')) return;
+    try { navigator.vibrate(t.matches(KEYS) ? 9 : 5); } catch (x) { /* not supported */ }
+  }, { passive: true });
+  // Paper: a click that reached the page (the tooltip's long press stops its click in the capture phase, so no sound then)
+  const snd = (n) => { if (window.LegalSound) window.LegalSound.play(n); };
+  document.addEventListener('click', (e) => {
+    if (e.button || !e.target.closest) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (a.closest('.case-jump')) return snd('paper'); // its tabs may switch in place (default prevented): still a page turned
+    if (e.defaultPrevented) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin === location.origin && /^\/portal\/casos\/\d+$/.test(u.pathname) && u.pathname !== location.pathname) snd('folder');
+  });
 })();
