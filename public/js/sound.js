@@ -59,6 +59,17 @@
     note(73.42, at + 0.07, 0.28, 0.2, { wet: 0.08, bright: 400 });
   };
 
+  // Paper: a short, dry rustle of a sheet (bandpassed noise with a fast fall), quieter than any tone.
+  const rustle = (at, dur, vol, f) => {
+    const t = ctx.currentTime + at, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { const x = i / n; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, 2.5) * (0.6 + 0.4 * Math.sin(x * 40)); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 0.9;
+    const g = ctx.createGain(); g.gain.value = vol;
+    const send = ctx.createGain(); send.gain.value = 0.1;
+    src.connect(bp); bp.connect(g); g.connect(out); g.connect(send); send.connect(wet); src.start(t);
+  };
+
   // One wing beat: a soft, low "whup" of air.
   const puff = (at, dur, vol, freq) => {
     const t = ctx.currentTime + at, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
@@ -102,6 +113,9 @@
     yawn: () => { note(470, 0, 0.95, 0.045, { glide: 0.55, bright: 900, attack: 0.28, wet: 0.4 }); air(0.1, 0.8, 0.018, 900, 380); },
     sigh: () => air(0, 0.7, 0.03, 1300, 340),
     tick: () => note(D6, 0, 0.05, 0.03, { wet: 0.1 }),
+    // The Oficina Digital: turning to a section of a case file, and opening a case folder (a sheet over a soft felt thump)
+    paper: () => { rustle(0, 0.12, 0.05, 3200); rustle(0.05, 0.09, 0.03, 5200); },
+    folder: () => { rustle(0, 0.16, 0.05, 2600); note(D4 / 2, 0.02, 0.14, 0.06, { wet: 0.04, bright: 500 }); rustle(0.08, 0.12, 0.03, 4400); },
     stamp: () => { note(D4 / 2, 0, 0.16, 0.14, { wet: 0.05, type: 'triangle' }); note(A5, 0.03, 0.8, 0.07); },
   };
 

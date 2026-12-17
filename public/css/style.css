@@ -5104,3 +5104,118 @@ section.panel.lp-paper { border-radius: 4px; border: 1px solid var(--paper-edge)
 @media (prefers-reduced-motion: reduce) { .lp-bcard { transform: none; } }
 @media (forced-colors: active) { .ml-plate, .lp-plate, .lp-plaque, .case-lw, .pd-lw-chip { border: 2px solid CanvasText; } }
 /* === OFFICE:LAWYER END === */
+/* === OFFICE:TOUCH START === */
+/* Touch and feel in the Oficina Digital (/portal, /portal/casos/:id, /portal/mi-abogado, /portal/app, /cuenta) and the phone
+   tab bar: how things answer the hand. Buttons are solid, well-made keys with a lip that compresses when pressed; chips, tabs and
+   rows give a little under the finger. Only transform, box-shadow and filter change here: surfaces keep the material other
+   blocks give them. Hover lifts only for a fine pointer (a finger has no hover). Reduced motion: no movement, shading only.
+   Haptics and the paper sound: the "Touch and feel" IIFE at the end of public/js/app.js. */
+:root {
+  --touch-ease: var(--press, cubic-bezier(0.2, 0.8, 0.2, 1));
+  --touch-in: 0.05s;        /* going down: immediate, like a real key */
+  --touch-out: 0.2s;        /* coming back up: a soft spring */
+  --touch-ring: var(--teal);  /* focus ring on light surfaces (navy) */
+  --touch-ring-dark: #f2c14e; /* focus ring on the navy lawyer banner (brass) */
+  --touch-sink: inset 0 2px 5px rgba(37, 36, 36, 0.16);
+}
+
+/* -- Keys: the primary red button and its quieter siblings -- */
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn {
+  --touch-edge: 4px; --touch-edge-c: var(--coral-dark); --touch-cast: rgba(90, 6, 18, 0.42);
+  transform: translateY(calc(2px - var(--touch-edge)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 var(--touch-edge) 0 var(--touch-edge-c),
+    0 calc(var(--touch-edge) + 3px) 6px -2px var(--touch-cast), 0 16px 22px -14px var(--touch-cast);
+  transition: transform var(--touch-out) var(--touch-ease), box-shadow var(--touch-out) var(--touch-ease), filter var(--touch-out) ease,
+    background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:hover { transform: translateY(calc(2px - var(--touch-edge))); }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-small { --touch-edge: 3px; }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-xl { --touch-edge: 5px; }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-ghost { --touch-edge-c: #001a3d; --touch-cast: rgba(0, 26, 61, 0.32); }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-danger { --touch-edge-c: #6d0d24; }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-light { --touch-edge-c: #cfc4b2; --touch-cast: rgba(37, 36, 36, 0.28); }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-outline-light { --touch-edge: 3px; --touch-edge-c: rgba(0, 0, 0, 0.38); --touch-cast: rgba(0, 0, 0, 0.4); }
+/* The quiet text-like button stays flat at rest and only gives a little */
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet { transform: none; box-shadow: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:hover {
+    transform: translateY(calc(1px - var(--touch-edge)));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 calc(var(--touch-edge) + 1px) 0 var(--touch-edge-c),
+      0 calc(var(--touch-edge) + 5px) 8px -2px var(--touch-cast), 0 20px 26px -14px var(--touch-cast);
+  }
+  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -6px rgba(0, 45, 98, 0.45); }
+  /* Chips, account links and file tabs rise to meet the pointer */
+  .pd a.pd-chip:hover, .pd .pd-acct a:hover, .pd .pd-acct .link:hover, .pd-lw-chip:hover, .case-jump a:hover { transform: translateY(-2px); }
+  /* Rows lift like a folder taken from the shelf (in place of the old sideways slide) */
+  .pd .pd-row:hover, .pd .pd-todo-list a:hover { transform: translateY(-2px); }
+  .case-office .drop-zone:hover, main:has(.case-office) .drop-zone:hover { transform: translateY(-1px); }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  /* A finger leaves a "hover" behind after the tap: no lift may stay stuck on a touch screen */
+  .pd a.pd-chip:hover, .pd .pd-row:hover, .pd .pd-todo-list a:hover, main:has(.case-office) .drop-zone:hover { transform: none; }
+}
+
+/* Pressed: the key goes down onto its lip; the shadow shortens and a little darkness gathers at the top edge */
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:active, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.is-busy {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 var(--touch-edge-c), 0 2px 3px -1px var(--touch-cast);
+  transition-duration: var(--touch-in);
+}
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 45, 98, 0.18); }
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:is([disabled], [aria-disabled='true']) { transform: none; box-shadow: none; filter: saturate(0.6); }
+
+/* -- Press physics for the other things a client touches -- */
+.pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main:has(.case-office) .drop-zone, .tabbar a, .my-lawyer .ml-contact a {
+  transition: transform var(--touch-out) var(--touch-ease), box-shadow var(--touch-out) ease, filter var(--touch-out) ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pd a.pd-chip:active, .pd .pd-acct a:active, .pd .pd-acct .link:active, .pd-lw-chip:active, .case-jump a:active {
+  transform: translateY(1px) scale(0.97); box-shadow: var(--touch-sink); transition-duration: var(--touch-in);
+}
+.pd .pd-row:active, .pd .pd-todo-list a:active { transform: translateY(1px) scale(0.993); filter: brightness(0.985); transition-duration: var(--touch-in); }
+main:has(.case-office) .drop-zone:active { transform: translateY(1px) scale(0.99); filter: brightness(0.97); transition-duration: var(--touch-in); }
+/* Contact links (phone, e-mail) on the lawyer card: a small give under the finger */
+.my-lawyer .ml-contact a { display: inline-block; max-width: 100%; }
+.my-lawyer .ml-contact a:active { transform: translateY(1px); filter: brightness(0.85); transition-duration: var(--touch-in); }
+/* Phone tab bar (the same bar on every signed-in page): the tab gives, its icon dips */
+.tabbar a:active { transform: scale(0.95); box-shadow: inset 0 2px 6px rgba(0, 45, 98, 0.16); transition-duration: var(--touch-in); }
+.tabbar a b { transition: transform var(--touch-out) var(--touch-ease); }
+.tabbar a:active b { transform: translateY(1px) scale(0.88); transition-duration: var(--touch-in); }
+
+/* -- Focus: one clear ring, never removed (navy on paper, brass on the navy lawyer banner) -- */
+main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:focus-visible, .pd a.pd-chip:focus-visible, .pd .pd-acct a:focus-visible, .pd .pd-acct .link:focus-visible,
+.pd-lw-chip:focus-visible, .case-jump a:focus-visible, .pd .pd-row:focus-visible, .pd .pd-todo-list a:focus-visible, .my-lawyer .ml-contact a:focus-visible {
+  outline: 3px solid var(--touch-ring); outline-offset: 3px;
+}
+main:has(.case-office) .drop-zone:focus-within { outline: 3px solid var(--touch-ring); outline-offset: 3px; }
+main:has(.lp-hero) .lp-hero :is(.btn, a):focus-visible { outline-color: var(--touch-ring-dark); }
+.tabbar a:focus-visible { outline: 3px solid var(--touch-ring); outline-offset: -3px; }
+
+/* -- Reduced motion: nothing moves; a press still shows as shading -- */
+@media (prefers-reduced-motion: reduce) {
+  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:is(:hover, :active, .is-busy),
+  .pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main:has(.case-office) .drop-zone, .tabbar a, .tabbar a b, .my-lawyer .ml-contact a,
+  .pd a.pd-chip:is(:hover, :active), .pd .pd-acct :is(a, .link):is(:hover, :active), .pd-lw-chip:is(:hover, :active), .case-jump a:is(:hover, :active),
+  .pd .pd-row:is(:hover, :active), .pd .pd-todo-list a:is(:hover, :active), main:has(.case-office) .drop-zone:is(:hover, :active),
+  .tabbar a:active, .tabbar a:active b, .my-lawyer .ml-contact a:active {
+    transform: none !important; transition-property: box-shadow, filter, border-color, color, background-color;
+  }
+}
+/* === OFFICE:TOUCH END === */
+
+/* Largest text size at 320px: grid columns may not grow past the screen */
+.pd .pd-todo-list { grid-template-columns: minmax(0, 1fr); }
+.pd .pd-todo-list > li { min-width: 0; }
+.lp-grid { grid-template-columns: minmax(0, 1fr); }
+.lp-grid > * { min-width: 0; }
+@media (min-width: 900px) { .lp-grid { grid-template-columns: minmax(0, 1fr) 22rem; } }
+.slot-grid > .slot { min-width: 0; }
+.slot .ux4-mine { display: inline-block; overflow-wrap: anywhere; }
+html.ts-2 .pd .pd-todo-list .pd-ico { width: 2.4rem; height: 2.4rem; font-size: 1.2rem; }
+@media (max-width: 420px) { html.ts-1 .ux4-book .slot-grid, html.ts-2 .ux4-book .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  html.ts-1 :is(h1, h2), html.ts-2 :is(h1, h2) { overflow-wrap: break-word; hyphens: auto; }
+  html.ts-2 .icon-head img { width: 2.2rem; height: 2.2rem; }
+}
