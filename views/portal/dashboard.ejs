@@ -49,7 +49,7 @@
           <% consultations.forEach((k) => { const d = dayWord(k.starts_at); const near = d !== fmtDate(k.starts_at); %>
             <li class="panel pd-consult pd-consult-<%= k.status %>">
               <p class="consult-when"><% if (near) { %><span class="pd-day"><%= d %></span> <% } %><time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time') %>"><%= fmtDateTime(k.starts_at) %></time></p>
-              <p class="pd-meta"><%= modeLabel(k.mode) %> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %></p>
+              <p class="pd-meta"><%= modeLabel(k.mode) %><% if (k.lang) { %> · <%= callLang(k.lang) %><% } %> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %></p>
               <% if (k.topic) { %><p class="pd-topic">«<%= k.topic.length > 90 ? k.topic.slice(0, 90) + '…' : k.topic %>»</p><% } %>
               <% if (k.status === 'confirmed') { %>
                 <p class="pd-state"><span class="badge badge-confirmed">✓ <%= consultStatus(k.status) %></span>

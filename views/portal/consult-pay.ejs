@@ -5,7 +5,7 @@
 <section class="wrap narrow section">
   <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office') %></a></p>
   <h1><%= reported ? tr('Estamos verificando su pago', 'We are verifying your payment') : tr('Pague para reservar su consulta', 'Pay to book your consultation') %></h1>
-  <p class="lead">📅 <strong><%= fmt(k.starts_at) %></strong> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %> · <%= modeLabel(k.mode) %></p>
+  <p class="lead">📅 <strong><%= fmt(k.starts_at) %></strong> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %> · <%= modeLabel(k.mode) %><% if (k.lang) { %> · <%= callLang(k.lang) %><% } %></p>
   <% if (reported) { %>
   <%- include('../partials/guide', { pose: 'ok', say: tr('Recibí su comprobante. El abogado verifica el pago, confirma la consulta y usted recibe un correo. No tiene que hacer nada más.', 'I received your receipt. The lawyer verifies the payment, confirms the consultation and you get an email. There is nothing else for you to do.') }) %>
   <p class="hint"><%= tr('¿Subió el comprobante equivocado? Puede subir otro abajo; reemplaza al anterior.', 'Uploaded the wrong receipt? You can upload another below; it replaces the previous one.') %></p>

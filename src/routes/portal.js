@@ -340,6 +340,8 @@ r.get('/consulta', (req, res) => {
 r.post('/consulta', (req, res) => {
   const slot = String(req.body.slot || '');
   const mode = MODES[req.body.mode] ? req.body.mode : 'video';
+  const { CALL_LANGS } = require('../format');
+  const lang = CALL_LANGS[req.body.lang] ? req.body.lang : (CALL_LANGS[res.locals.lang] ? res.locals.lang : 'es');
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
   const caseId = Number(req.body.case_id) || null;
   const fail = (es, en) => {
@@ -356,13 +358,14 @@ r.post('/consulta', (req, res) => {
 
   try {
     run(
-      `INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status) VALUES (?,?,?,?,?,?,'due')`,
+      `INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status, lang) VALUES (?,?,?,?,?,?,'due',?)`,
       req.user.id,
       caseId,
       slot,
       mode,
       topic,
-      now()
+      now(),
+      lang
     );
   } catch (e) {
     // Unique index: someone took the slot between page load and submit.

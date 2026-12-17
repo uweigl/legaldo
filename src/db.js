@@ -235,6 +235,8 @@ addColumn('messages', 'leo_reply', 'TEXT');
 addColumn('consultations', 'pay_status', "TEXT NOT NULL DEFAULT 'paid'");
 addColumn('consultations', 'receipt_stored', 'TEXT');
 addColumn('consultations', 'receipt_name', 'TEXT');
+// The language the consultation is held in: Spanish, English or German (src/format.js CALL_LANGS).
+addColumn('consultations', 'lang', 'TEXT');
 addColumn('consultations', 'receipt_mime', 'TEXT');
 addColumn('consultations', 'receipt_at', 'TEXT');
 

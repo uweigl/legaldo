@@ -233,9 +233,10 @@ test('consultation booking: valid slots only, no double booking', async () => {
   let res = await a.post('/portal/consulta', { slot: '2020-01-01T13:00:00.000Z', mode: 'video', topic: 'Consulta general' });
   assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 0);
 
-  res = await a.post('/portal/consulta', { slot, mode: 'whatsapp', topic: 'Consulta sobre herencia' });
+  res = await a.post('/portal/consulta', { slot, mode: 'whatsapp', topic: 'Consulta sobre herencia', lang: 'de' });
   assert.match(res.headers.get('location'), /^\/portal\/consultas\/\d+\/pago$/);
   await b.post('/portal/consulta', { slot, mode: 'video', topic: 'Otra consulta' });
+  assert.equal(get('SELECT lang FROM consultations').lang, 'de');              // held in the language the client chose
   assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 1);
   assert.ok(!listSlots().some((d) => d.slots.includes(slot)));
 

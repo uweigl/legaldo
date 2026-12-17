@@ -25,7 +25,7 @@
           <p class="consult-when"><%= MODE_ICON[k.mode] || '📅' %> <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
           <p><strong><%= k.client_name %></strong><% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= tr('Caso', 'Case') %> <%= k.case_ref %></a><% } %></p>
           <% if (live) { %><p class="ux6-kprefs">
-            <span>🗣 <%= k.client_lang === 'en' ? tr('Habla inglés', 'Speaks English') : tr('Habla español', 'Speaks Spanish') %></span>
+            <span>🗣 <%= k.lang ? tr('Consulta en ', 'Consultation in ') + L(CALL_LANGS[k.lang]).toLowerCase() : k.client_lang === 'en' ? tr('Habla inglés', 'Speaks English') : tr('Habla español', 'Speaks Spanish') %></span>
             <% if (k.client_country) { %><span>🌎 <%= k.client_country %></span><% } %>
             <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('la Oficina Digital', 'the Digital Office') }[k.client_contact_pref] %></span><% } %>
           </p><% } %>

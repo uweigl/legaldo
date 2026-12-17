@@ -40,6 +40,8 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   }
   const slot = String(req.body.slot || '');
   const mode = MODES[req.body.mode] ? req.body.mode : k.mode;
+  const { CALL_LANGS } = require('../format');
+  const lang = CALL_LANGS[req.body.lang] ? req.body.lang : k.lang;
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
   const back = (es, en) => {
     res.flash('error', es, en);
@@ -51,7 +53,7 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su Oficina Digital si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your Digital Office to keep it.');
   if (!isOpenSlot(slot)) return back('Ese horario ya no está disponible. Elija otro; su consulta actual sigue en pie.', 'That time is no longer available. Choose another; your current consultation still stands.');
   try {
-    run(`UPDATE consultations SET starts_at = ?, mode = ?, topic = ?, status = 'requested', meeting_link = NULL WHERE id = ?`, slot, mode, topic, k.id);
+    run(`UPDATE consultations SET starts_at = ?, mode = ?, topic = ?, lang = ?, status = 'requested', meeting_link = NULL WHERE id = ?`, slot, mode, topic, lang, k.id);
   } catch (e) {
     // Unique index: someone took the slot between page load and submit. Nothing was changed.
     return back('Ese horario acaba de ser reservado. Elija otro; su consulta actual sigue en pie.', 'That time was just taken. Choose another; your current consultation still stands.');

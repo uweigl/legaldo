@@ -23,7 +23,7 @@ const ALSO = {
   '¿Cuánto dura y cuánto cuesta la consulta?': ['¿Cuánto cobran por la primera consulta?', '¿La consulta es gratis?', '¿Cuánto cuesta hablar con un abogado?', '¿Cobran la consulta?', 'Is the consultation free?', 'How much does it cost to talk to a lawyer?'],
   '¿Cómo sé que los datos bancarios son los correctos?': ['¿Cómo sé que la cuenta es de ustedes?', 'How do I know the bank account is yours?'],
   '¿La consulta es por videollamada o por teléfono?': ['¿La consulta es por zoom?', '¿Me llaman por teléfono?', 'Is the consultation by video?'],
-  '¿Atienden en inglés?': ['¿En qué idiomas atienden?', '¿Hablan inglés?', 'Do you speak English?', 'What languages do you speak?'],
+  '¿Atienden en inglés o en alemán?': ['¿Atienden en inglés?', '¿En qué idiomas atienden?', '¿Hablan inglés?', '¿Hablan alemán?', 'Do you speak German?', 'Sprechen Sie Deutsch?', 'Do you speak English?', 'What languages do you speak?'],
   '¿Me pagan las vacaciones que no tomé?': ['¿Me tienen que pagar las vacaciones si renuncio?', '¿Me pagan las vacaciones si renuncio?', '¿Pierdo mis vacaciones si me voy?', 'Do they pay my vacation if I resign?'],
   'Mi asunto no aparece en la lista de servicios. ¿Qué hago?': ['No encuentro mi caso en la lista', 'No veo mi servicio', 'My matter is not on the list']
 };

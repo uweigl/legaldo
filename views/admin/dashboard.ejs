@@ -73,7 +73,7 @@
           <% consultations.forEach((k) => { const isToday = localDay(k.starts_at) === today; %>
             <li class="<%= isToday ? 'agenda-today' : '' %>">
               <div class="consult-date"><span><%= isToday ? tr('Hoy', 'Today') : fmtDay(localDay(k.starts_at)) %></span><strong><%= fmtTime(k.starts_at) %></strong></div>
-              <div><strong><%= k.client_name %></strong><br><%= modeLabel(k.mode) %><br>
+              <div><strong><%= k.client_name %></strong><br><%= modeLabel(k.mode) %><% if (k.lang) { %> · <%= callLang(k.lang) %><% } %><br>
                 <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></div>
             </li>
           <% }) %>

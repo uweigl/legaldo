@@ -19,6 +19,12 @@ const CONSULT_STATUSES = {
   cancelled: { es: 'Cancelada', en: 'Cancelled' },
   done: { es: 'Realizada', en: 'Completed' },
 };
+// Consultations are held in Spanish, English or German; the client picks one when booking.
+const CALL_LANGS = {
+  es: { es: 'Español', en: 'Spanish', flag: '🇩🇴' },
+  en: { es: 'Inglés', en: 'English', flag: '🇺🇸' },
+  de: { es: 'Alemán', en: 'German', flag: '🇩🇪' },
+};
 const MODES = {
   video: { es: 'Videollamada', en: 'Video call' },
   whatsapp: { es: 'Llamada por WhatsApp', en: 'WhatsApp call' },
@@ -63,6 +69,8 @@ function helpers(lang) {
     statusLabel: (s) => L(STATUSES[s]) || s,
     consultStatus: (s) => L(CONSULT_STATUSES[s]) || s,
     modeLabel: (m) => L(MODES[m]) || m,
+    CALL_LANGS,
+    callLang: (l) => (CALL_LANGS[l] ? CALL_LANGS[l].flag + ' ' + L(CALL_LANGS[l]) : ''),
     stepIndex: (s) => STEPS.indexOf(s === 'waiting_client' ? 'in_progress' : s === 'reviewing' ? 'received' : s),
     eventLabel: (e) => {
       if (e.kind === 'status') return L(STATUSES[e.status]) || e.status;
@@ -84,4 +92,4 @@ function parseAmount(v) {
   return /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
 }
 
-module.exports = { parseAmount, helpers, STATUSES, STEPS, MODES, CONSULT_STATUSES };
+module.exports = { parseAmount, helpers, STATUSES, STEPS, MODES, CALL_LANGS, CONSULT_STATUSES };

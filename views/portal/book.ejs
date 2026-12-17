@@ -77,6 +77,16 @@
         </div>
         <p class="hint"><%= tr('Videollamada: el enlace aparece en su Oficina Digital cuando el abogado confirma. WhatsApp o teléfono: el abogado le llama a la hora acordada.', 'Video call: the link appears in your Digital Office once the lawyer confirms. WhatsApp or phone: the lawyer calls you at the agreed time.') %></p>
       </div>
+      <div class="field">
+        <span class="label" id="lang-label"><%= tr('¿En qué idioma quiere la consulta?', 'Which language should the consultation be in?') %></span>
+        <div class="status-grid call-langs" role="radiogroup" aria-labelledby="lang-label">
+          <% const preLang = rs && rs.lang ? rs.lang : (lang === 'en' || lang === 'de' ? lang : 'es'); %>
+          <% Object.keys(CALL_LANGS).forEach((l) => { %>
+            <label><input type="radio" name="lang" value="<%= l %>" <%= preLang === l ? 'checked' : '' %>><span><b aria-hidden="true"><%= CALL_LANGS[l].flag %></b><%= L(CALL_LANGS[l]) %></span></label>
+          <% }) %>
+        </div>
+        <p class="hint"><%= tr('Le atiende un abogado de LeoDO que habla ese idioma.', 'A LeoDO lawyer who speaks that language takes your call.') %></p>
+      </div>
       <div class="field" data-phone-for="whatsapp phone" hidden>
         <label for="book-phone"><%= tr('¿A qué número le llamamos?', 'Which number should we call?') %></label>
         <input id="book-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" value="<%= user.phone || '' %>" placeholder="+1 809 555 0000">
