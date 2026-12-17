@@ -14,9 +14,7 @@
   <dl class="ml-facts">
     <% if (lw.bar) { %><dt tabindex="0" data-tip="<%= tr('Su número de inscripción en el Colegio de Abogados de la República Dominicana.', 'Their registration number with the Dominican Bar Association (Colegio de Abogados de la República Dominicana).', 'Die Eintragungsnummer bei der dominikanischen Anwaltskammer (Colegio de Abogados de la República Dominicana).') %>"><%= tr('Matrícula', 'Bar number', 'Zulassung') %></dt><dd><%= lw.bar %></dd><% } %>
     <% if (lw.langs.length) { %><dt tabindex="0" data-tip="<%= tr('Los idiomas en los que puede hablar y escribirse con usted.', 'The languages in which you can talk and write to each other.', 'Die Sprachen, in denen Sie miteinander sprechen und schreiben können.') %>"><%= tr('Le atiende en', 'Speaks', 'Spricht') %></dt><dd><%= lw.langs.map((k) => langName[k]).join(', ') %></dd><% } %>
-    <dt tabindex="0" data-tip="<%= tr('Nuestra oficina en Santo Domingo. Su Oficina Digital está abierta 24/7.', 'Our office in Santo Domingo. Your Digital Office is open 24/7.', 'Unser Büro in Santo Domingo. Ihr Digitales Büro ist rund um die Uhr geöffnet.') %>"><%= tr('Oficina', 'Office', 'Büro') %></dt><dd><%= firm.address %></dd>
   </dl>
-  <% if (lw.bio) { %><p class="ml-bio"><%= lw.bio %></p><% } %>
   <ul class="ml-contact">
     <% if (msgHref) { %><li><a href="<%= msgHref %>"><span aria-hidden="true">💬</span> <%= tr('Escribirle en su caso', 'Message them in your case', 'Im Fall eine Nachricht schreiben') %></a></li><% } %>
     <li><a href="/portal/consulta"><span aria-hidden="true">📅</span> <%= tr('Agendar una consulta', 'Book a consultation', 'Eine Beratung buchen') %></a></li>

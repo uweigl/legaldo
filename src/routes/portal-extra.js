@@ -16,6 +16,37 @@ const movable = (id, userId) =>
     new Date().toISOString()
   );
 
+// A confirmed consultation as a calendar file (.ics), for the client's own phone or computer calendar.
+// Calendars sync through outside services, so it says only what it is, when, and how: never the topic.
+r.get('/consultas/:id/calendario.ics', (req, res) => {
+  const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ? AND status = 'confirmed'`, Number(req.params.id), req.user.id);
+  if (!k) return res.status(404).render('error', { title: '404', code: 404 });
+  const firm = require('../../config/firm');
+  const { BASE_URL } = require('../notify');
+  const tr = res.locals.tr;
+  const stamp = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const end = new Date(new Date(k.starts_at).getTime() + firm.consultation.minutes * 60000);
+  const esc = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const how = (MODES[k.mode] && (res.locals.L ? res.locals.L(MODES[k.mode]) : MODES[k.mode].es)) || k.mode;
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LeoDO//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:consulta-${k.id}@leodo`,
+    `DTSTAMP:${stamp(Date.now())}`,
+    `DTSTART:${stamp(k.starts_at)}`,
+    `DTEND:${stamp(end)}`,
+    `SUMMARY:${esc(tr('Consulta con LeoDO', 'Consultation with LeoDO', 'Beratung mit LeoDO'))}`,
+    `DESCRIPTION:${esc(how + '. ' + tr('Los detalles y el enlace están en su Oficina Digital: ', 'Details and the link are in your Digital Office: ', 'Einzelheiten und der Link sind in Ihrem Digitalen Büro: ') + BASE_URL + '/portal#consultas')}`,
+    `URL:${BASE_URL}/portal#consultas`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M', `DESCRIPTION:${esc(tr('Consulta con LeoDO', 'Consultation with LeoDO', 'Beratung mit LeoDO'))}`, 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ];
+  res.set('Content-Type', 'text/calendar; charset=utf-8');
+  res.set('Content-Disposition', `attachment; filename="consulta-leodo-${k.id}.ics"`);
+  res.set('Cache-Control', 'private, no-store');
+  res.send(lines.join('\r\n') + '\r\n');
+});
+
 // Rescheduling reuses the booking page: /portal/consulta?cambiar=ID shows it in "change" mode.
 // The main router renders the page; this only hands the view the consultation being moved.
 r.get('/consulta', (req, res, next) => {

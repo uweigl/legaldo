@@ -93,13 +93,14 @@
       <legend><h2><%= tr('Preferencias', 'Preferences', 'Einstellungen') %></h2></legend>
       <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the Digital Office show what matters to you first and tells the firm how you prefer to be contacted.', 'Alles ist freiwillig. So zeigt Ihnen das Digitale Büro zuerst, was Sie interessiert, und die Kanzlei weiß, wie Sie kontaktiert werden möchten.') %></p><% } %>
       <div class="field">
-        <label for="lang"><%= tr('Idioma de la Oficina Digital y de los correos', 'Language for the Digital Office and emails', 'Sprache des Digitalen Büros und der E-Mails') %></label>
+        <label for="lang"><%= tr('Idioma de la Oficina Digital, los correos y los avisos', 'Language for the Digital Office, emails and notices', 'Sprache des Digitalen Büros, der E-Mails und Benachrichtigungen') %></label>
         <select id="lang" name="lang" autocomplete="language">
           <option value="es" lang="es" <%= user.lang !== 'en' && user.lang !== 'de' ? 'selected' : '' %>>Español</option>
           <option value="en" lang="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
           <% if (i18n.isLive('de')) { %><option value="de" lang="de" <%= user.lang === 'de' ? 'selected' : '' %>>Deutsch</option><% } %>
         </select>
       </div>
+      <p class="hint">📲 <%= tr('Avisos en su teléfono o computadora:', 'Notices on your phone or computer:', 'Benachrichtigungen auf Handy oder Computer:') %> <a href="/portal/app"><%= tr('la app y los avisos', 'the app and notices', 'App und Benachrichtigungen') %></a></p>
       <% if (isClient) { %>
       <div class="field">
         <label for="contact_pref"><%= tr('Prefiero que me contacten por', 'I prefer to be contacted by', 'Ich möchte kontaktiert werden per') %></label>

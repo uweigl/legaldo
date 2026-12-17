@@ -15,7 +15,7 @@
   <form method="post" action="<%= base %>/mensajes" class="stack">
     <%- csrfField %>
     <label for="msg-body"><%= tr('Escribir mensaje', 'Write a message', 'Nachricht schreiben') %></label>
-    <textarea id="msg-body" name="body" rows="3" required maxlength="5000" aria-describedby="msg-count" data-ux3-count="<%= tr('Quedan {n} caracteres', '{n} characters left', 'Noch {n} Zeichen') %>"></textarea>
+    <textarea id="msg-body" name="body" rows="3" required maxlength="5000" aria-describedby="msg-count" data-draft="msg-<%= base.replace(/\W+/g, '-') %>" data-draft-sent data-draft-say="<%= tr('Recuperé el mensaje que estaba escribiendo.', 'I brought back the message you were writing.', 'Ich habe die Nachricht wiederhergestellt, die Sie geschrieben haben.') %>" data-draft-clear="<%= tr('Borrar borrador', 'Clear draft', 'Entwurf löschen') %>" data-ux3-count="<%= tr('Quedan {n} caracteres', '{n} characters left', 'Noch {n} Zeichen') %>"></textarea>
     <p class="hint msg-count" id="msg-count" aria-live="polite" hidden></p>
     <% if (user.role !== 'admin') { %>
     <p class="quick-replies" hidden data-quick="#msg-body"><span><%= tr('Toque para empezar:', 'Tap to start:', 'Zum Beginnen tippen:') %></span>

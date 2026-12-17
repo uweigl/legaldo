@@ -787,7 +787,7 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   assert.ok(html.includes(lawyer.name));
   assert.match(html, /12345-678-90/);
   assert.match(html, /español, alemán/);
-  assert.match(html, /Derecho inmobiliario y de familia\./);
+  assert.doesNotMatch(html, /class="ml-bio"/); // the introduction is on the full profile, not the dashboard card
   assert.match(html, /mailto:contacto@test\.local/);
   assert.match(html, /href="tel:\+18095550101"/);
   assert.match(html, /wa\.me\/18095550101/);
@@ -802,6 +802,7 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   const prof = await (await c.get('/portal/mi-abogado')).text();
   assert.match(prof, /Su abogada · LeoDO/);
   assert.match(prof, /Matrícula 12345-678-90/);
+  assert.match(prof, /Derecho inmobiliario y de familia\./);
   assert.match(prof, /lunes a viernes, 09:00–17:00/);
   assert.match(prof, /class="lp-cases"/);
   // The case page names the lawyer and links to the profile.
@@ -865,4 +866,29 @@ test('the Oficina Digital installs as an app and sends detail-free push notices'
   assert.equal((await c.post('/push/prueba')).status, 429);
   await c.post('/push/baja', { endpoint: sub.endpoint });
   assert.equal(get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', client.id).n, 0);
+
+  // A confirmed consultation goes into the client's own calendar, without its topic; nobody else's
+  const { run } = require('../src/db');
+  const when = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 14) + '00:00.000Z';
+  const k = run("INSERT INTO consultations (user_id, starts_at, mode, topic, status, created_at) VALUES (?, ?, 'video', 'TEMA-PRIVADO', 'confirmed', ?)", client.id, when, new Date().toISOString());
+  const ics = await c.get('/portal/consultas/' + k.id + '/calendario.ics');
+  assert.equal(ics.status, 200);
+  assert.match(ics.headers.get('content-type'), /text\/calendar/);
+  const body = await ics.text();
+  assert.match(body, /BEGIN:VEVENT[\s\S]*DTSTART:\d{8}T\d{6}Z[\s\S]*END:VEVENT/);
+  assert.doesNotMatch(body, /TEMA-PRIVADO/);
+  assert.match(await (await c.get('/portal')).text(), new RegExp('/portal/consultas/' + k.id + '/calendario.ics'));
+  const other = browser();
+  await other.post('/registro', account('other-ics@test.local'));
+  assert.equal((await other.get('/portal/consultas/' + k.id + '/calendario.ics')).status, 404);
+  run("UPDATE consultations SET status = 'cancelled' WHERE id = ?", k.id);
+});
+
+test('the message box keeps a draft per case', async () => {
+  const c = browser();
+  await c.post('/registro', account('draft@test.local'));
+  const u = get('SELECT id FROM users WHERE email = ?', 'draft@test.local');
+  const id = require('../src/cases').createCase({ id: u.id }, 'srl', 'Quiero constituir una SRL con dos socios.');
+  const html = await (await c.get('/portal/casos/' + (typeof id === 'object' ? id.id : id))).text();
+  assert.match(html, /<textarea id="msg-body"[^>]*data-draft="msg--portal-casos-\d+"[^>]*data-draft-sent/);
 });

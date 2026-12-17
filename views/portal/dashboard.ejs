@@ -73,6 +73,7 @@
               <% } else { %>
                 <p class="pd-state"><span class="badge badge-requested">⏳ <%= consultStatus(k.status) %></span> <%= tr('Pago recibido. El abogado la confirma y usted recibe un correo. No tiene que hacer nada más.', 'Payment received. The lawyer confirms it and you get an email. There is nothing else for you to do.', 'Zahlung erhalten. Das LeoDO-Anwaltsteam bestätigt den Termin, und Sie erhalten eine E-Mail. Sie müssen nichts weiter tun.') %></p>
               <% } %>
+              <% if (k.status === 'confirmed') { %><p><a class="pd-ics" href="/portal/consultas/<%= k.id %>/calendario.ics" download data-tip="<%= tr('Descarga la cita para el calendario de su teléfono o computadora, con un recordatorio 15 minutos antes.', 'Downloads the appointment for your phone or computer calendar, with a reminder 15 minutes before.', 'Lädt den Termin für den Kalender Ihres Handys oder Computers herunter, mit einer Erinnerung 15 Minuten vorher.') %>"><span aria-hidden="true">📅</span> <%= tr('Añadir a mi calendario', 'Add to my calendar', 'Zu meinem Kalender hinzufügen') %></a></p><% } %>
               <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta consulta? El horario quedará libre para otra persona.', 'Cancel this consultation? The time slot will be freed for someone else.', 'Diese Beratung absagen? Die Uhrzeit wird für jemand anderen frei.') %>">
                 <%- csrfField %>
                 <button class="btn btn-ghost btn-small" type="submit"><%= tr('Cancelar consulta', 'Cancel consultation', 'Beratung absagen') %></button>
@@ -101,11 +102,7 @@
       <h2 id="pd-short-h"><%= tr('Atajos', 'Shortcuts', 'Schnellzugriff') %></h2>
       <ul>
         <li><a href="/empezar"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %></a></li>
-        <li><a href="/portal/consulta"><span aria-hidden="true">📅</span> <%= tr('Agendar una consulta', 'Book a consultation', 'Eine Beratung buchen') %></a></li>
         <li><a href="<%= myDocs.length ? '#documentos' : '/plantillas' %>"><span aria-hidden="true">📄</span> <%= myDocs.length ? tr('Mis documentos', 'My documents', 'Meine Dokumente') : tr('Crear un documento con una plantilla', 'Create a document from a template', 'Ein Dokument mit einer Vorlage erstellen') %></a></li>
-        <li><a href="/portal/app"><span aria-hidden="true">📲</span> <%= tr('La app y los avisos', 'The app and notices', 'App und Benachrichtigungen') %></a></li>
-        <li><a href="/cuenta"><span aria-hidden="true">👤</span> <%= tr('Mi cuenta y contraseña', 'My account and password', 'Mein Konto und Passwort') %></a></li>
-        <li><form method="post" action="/salir"><%- csrfField %><button type="submit"><span aria-hidden="true">↪</span> <%= tr('Salir de la Oficina Digital', 'Sign out of the Digital Office', 'Vom Digitalen Büro abmelden') %></button></form></li>
       </ul>
       <p class="pd-short-foot"><%= tr('Su Oficina Digital está abierta las 24 horas. Lo que envíe aquí lo recibe un abogado de LeoDO.', 'Your Digital Office is open 24 hours a day. What you send here reaches a LeoDO lawyer.', 'Ihr Digitales Büro ist rund um die Uhr geöffnet. Was Sie hier senden, erhält das LeoDO-Anwaltsteam.') %></p>
     </section>

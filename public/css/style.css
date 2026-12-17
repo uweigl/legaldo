@@ -4724,7 +4724,7 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
 .case-jump b.jump-part { background: #fff1f3; color: var(--coral-dark); box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.25); }
 .case-jump b.jump-full { background: #e6f6ec; color: #0b5e35; }
 /* The account, inside the office: Mi cuenta and Salir at the top of the welcome banner. */
-.pd .pd-acct { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; font-size: 0.9rem; }
+.pd .pd-acct { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; font-size: 0.9rem; }
 .pd .pd-acct a, .pd .pd-acct .link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0.25rem 0.8rem; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.15); color: var(--ink); font-weight: 600; text-decoration: none; }
 .pd .pd-acct a:hover, .pd .pd-acct .link:hover { border-color: var(--teal); }
 .pd .pd-acct form { margin: 0; }

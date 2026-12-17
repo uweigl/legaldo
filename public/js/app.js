@@ -353,6 +353,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ta.after(b);
     }
     ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => (ta.value.trim() ? store.set(key, { v: ta.value, t: Date.now() }) : store.del(key)), 500); });
+    // A message draft is done once it is sent
+    if ('draftSent' in ta.dataset && ta.form) ta.form.addEventListener('submit', () => { clearTimeout(timer); store.del(key); });
     // The draft is kept through sign-in or an error; it is cleared once the case exists (see below)
     if (ta.value.trim()) store.set(key, { v: ta.value, t: Date.now() });
     const lastSvc = store.get('ld-last-service'), radios = document.querySelectorAll('input[name="service"]');
@@ -3690,4 +3692,18 @@ try {
       post('/push/prueba', {}).then(() => { const s = box.querySelector('[data-push-sent]'); if (s) s.hidden = false; }).finally(() => setTimeout(() => { t.disabled = false; }, 5000));
     }
   });
+})();
+
+// Signing out clears unsent message drafts on this device (a shared computer keeps nothing private)
+document.addEventListener('submit', (e) => {
+  if (!/\/salir$/.test(e.target.getAttribute('action') || '')) return;
+  try { Object.keys(localStorage).filter((k) => k.startsWith('ld-draft-msg-')).forEach((k) => localStorage.removeItem(k)); } catch (x) { /* storage off */ }
+}, true);
+
+// Installed app: its icon shows how many things wait for the client (the same count as the red header button)
+(() => {
+  if (!('setAppBadge' in navigator) || !document.querySelector('.nav-office, .tabbar:not(.tabbar-guest)')) return;
+  const dot = document.querySelector('.nav-office .dot-count, .tabbar .dot-count');
+  const n = dot ? parseInt(dot.textContent, 10) || 0 : 0;
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
 })();
