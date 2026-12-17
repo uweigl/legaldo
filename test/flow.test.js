@@ -692,3 +692,53 @@ test('a recovery case: the client pays the advance, the lawyer records what was 
   assert.equal(row().balance_status, 'paid');
   assert.equal(require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', id)).phase, 'done');
 });
+
+test('portal uploads sent with a progress bar get the next address, and the message waits for that page', async () => {
+  const b = browser();
+  const res0 = await b.post('/empezar', intake('progress@test.local'));
+  const caseUrl = res0.headers.get('location');
+  const send = async (name, content, extra = {}) => {
+    const fd = new FormData();
+    fd.set('_csrf', b.jar.csrf);
+    fd.set('slot', '0');
+    fd.set('file', new Blob([content]), name);
+    const cookie = Object.entries(b.jar).map(([k, v]) => `${k}=${v}`).join('; ');
+    const res = await fetch(base + caseUrl + '/documentos', { method: 'POST', body: fd, redirect: 'manual', headers: { cookie, 'x-upload': '1', ...extra } });
+    for (const c of res.headers.getSetCookie()) { const [pair] = c.split(';'); const i = pair.indexOf('='); if (pair.slice(i + 1)) b.jar[pair.slice(0, i)] = pair.slice(i + 1); }
+    return res;
+  };
+  let res = await send('pasaporte.pdf', '%PDF-1.4 progress');
+  assert.equal(res.status, 200);
+  const { to } = await res.json();
+  assert.match(to, new RegExp('^' + caseUrl + '#'));
+  assert.match(decodeURIComponent(b.jar.flash || ''), /Recibido/);
+  const html = await (await b.get(caseUrl)).text();
+  assert.match(html, /pasaporte\.pdf/);
+  assert.match(html, /Recibido/);                        // the message shows on the page the browser opens next
+  // A refused file answers the same way, with its reason waiting on the next page
+  res = await send('virus.exe', 'MZ');
+  assert.equal(res.status, 200);
+  assert.match(decodeURIComponent(b.jar.flash || ''), /no se acepta/);
+  // Without the header nothing changes: a plain form post still redirects
+  res = await b.upload(caseUrl + '/documentos', 'otro.pdf', '%PDF-1.4 plain');
+  assert.equal(res.status, 302);
+});
+
+test('the client sees at a glance what is paid and what is left, on the case and in the portal', async () => {
+  const { run } = require('../src/db');
+  const b = browser();
+  const res0 = await b.post('/empezar', intake('tally@test.local'));
+  const caseUrl = res0.headers.get('location');
+  const id = Number(caseUrl.split('/').pop());
+  let html = await (await b.get(caseUrl)).text();
+  assert.doesNotMatch(html, /class="pay-tally/);           // nothing to tally before hiring
+  await b.post(caseUrl + '/aceptar', { currency: 'DOP' });
+  html = await (await b.get(caseUrl)).text();
+  assert.match(html, /Pagado: <strong>RD\$0<\/strong> de RD\$50,000 · Pendiente: <strong>RD\$50,000<\/strong>/);
+  run(`UPDATE cases SET payment_status = 'paid', status = 'in_progress' WHERE id = ?`, id);
+  html = await (await b.get(caseUrl)).text();
+  assert.match(html, /Pagado: <strong>RD\$25,000<\/strong> de RD\$50,000 · Al terminar: <strong>RD\$25,000<\/strong>/);
+  assert.match(html, /class="case-where"><strong>Paso 3 de 4<\/strong>/);   // where the case stands, in one line on phones
+  html = await (await b.get('/portal')).text();
+  assert.match(html, /pay-tally-inline[\s\S]*Pagado: <strong>RD\$25,000<\/strong>/);
+});

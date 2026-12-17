@@ -19,6 +19,8 @@
   </div>
   <% } %>
   <% if (c.status !== 'closed') { %>
+  <p class="case-where"><strong><%= tr('Paso ' + (Math.min(step, STEPS.length - 1) + 1) + ' de ' + STEPS.length, 'Step ' + (Math.min(step, STEPS.length - 1) + 1) + ' of ' + STEPS.length) %></strong> <%= tr('del proceso', 'of the process') %>
+    <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= step || c.status === 'completed' ? 'on' : '' %>"></i><% }) %></span></p>
   <ol class="stepper" aria-label="<%= tr('Progreso del caso', 'Case progress') %>">
     <% STEPS.forEach((s, i) => { %>
       <li class="<%= i < step || c.status === 'completed' ? 'done' : i === step ? 'current' : '' %>" <%- i === step ? 'aria-current="step"' : '' %>><% if (i === step && c.status !== 'completed') { %><img class="stepper-lia" src="/img/mascota-cara.svg" alt="" width="44" height="44"><% } %><span><%= i === step && c.status !== 'completed' ? caseLabel(c) : L(STATUSES[s]) %></span></li>
@@ -73,6 +75,7 @@
       <% if (c.quote_amount) { %>
       <section class="panel panel-accent" id="honorarios">
         <h2>💰 <%= tr('Honorarios', 'Fees') %></h2>
+        <% if (c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c }) %><% } %>
         <% const pp = payPlan(c), willSplit = c.quote_accepted_at ? pp.split : paySplitFor(c), ps = pp.state, firstAmt = c.quote_accepted_at ? pp.first : payHalf(c.quote_amount); %>
         <% if (!pp.advance) { %><p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p><% } %>
         <% if (willSplit) { %>

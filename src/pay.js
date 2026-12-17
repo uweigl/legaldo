@@ -58,7 +58,20 @@ function advancePlan(c) {
   };
 }
 
+// What the client has paid and what is still open, for the one-line summaries in the portal.
+//   paid      confirmed by the firm (a receipt still being checked does not count yet)
+//   total     the whole fee; null on a recovery case until the amount recovered is known
+//   open      what is left to pay; null when that depends on what is recovered
+//   checking  a receipt is with the firm and not confirmed yet
+function tally(c) {
+  const p = plan(c);
+  const paid = (c.payment_status === 'paid' ? p.first : 0) + (p.balance && c.balance_status === 'paid' ? p.balance : 0);
+  const unknown = p.advance && p.recovered == null;
+  const total = unknown ? null : p.total;
+  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), checking: p.state === 'reported', currency: p.currency, phase: p.phase };
+}
+
 // Does the client owe a balance now (a second half, or the rest of a recovery share)?
 const owes = (c) => plan(c).phase === 'balance';
 
-module.exports = { splits, listed, half, plan, owes, MIN };
+module.exports = { splits, listed, half, plan, owes, tally, MIN };

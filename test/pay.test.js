@@ -48,3 +48,21 @@ test('a recovery case: advance to start, then the share of what is recovered les
   c.recovered_amount = 0;                                            // nothing recovered: nothing more to pay
   assert.equal(pay.plan(c).phase, 'done');
 });
+
+test('the tally says what is paid and what is left, counting only payments the firm confirmed', () => {
+  const c = { quote_amount: 50000, quote_currency: 'DOP', pay_split: 1, payment_status: 'none', balance_status: 'none', status: 'quoted' };
+  assert.deepEqual([pay.tally(c).paid, pay.tally(c).total, pay.tally(c).open], [0, 50000, 50000]);
+  c.payment_status = 'reported';
+  assert.deepEqual([pay.tally(c).paid, pay.tally(c).checking], [0, true]);   // a receipt being checked is not counted yet
+  c.payment_status = 'paid'; c.status = 'in_progress';
+  assert.deepEqual([pay.tally(c).paid, pay.tally(c).open, pay.tally(c).phase, pay.tally(c).checking], [25000, 25000, 'between', false]);
+  c.status = 'completed'; c.balance_status = 'paid';
+  assert.deepEqual([pay.tally(c).paid, pay.tally(c).open], [50000, 0]);
+  // a recovery case: the rest is unknown until the amount recovered is recorded
+  const r = { quote_amount: 35000, quote_currency: 'DOP', advance_pct: 30, payment_status: 'paid', balance_status: 'none', status: 'in_progress' };
+  assert.deepEqual([pay.tally(r).paid, pay.tally(r).total, pay.tally(r).open], [35000, null, null]);
+  r.recovered_amount = 300000;                       // 30% is 90,000; less the advance leaves 55,000
+  assert.deepEqual([pay.tally(r).paid, pay.tally(r).total, pay.tally(r).open], [35000, 90000, 55000]);
+  r.recovered_amount = 50000;                        // 30% is 15,000: the advance already covers it
+  assert.deepEqual([pay.tally(r).paid, pay.tally(r).open], [35000, 0]);
+});
