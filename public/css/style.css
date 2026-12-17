@@ -74,7 +74,7 @@ small { font-size: 0.85em; }
 .brand-text { display: inline-flex; flex-direction: column; line-height: 1.05; }
 .brand-desc { font-family: var(--sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.01em; color: var(--muted); margin-top: 0.15rem; }
 .site-footer .brand-desc { color: rgba(255, 255, 255, 0.75); }
-@media (max-width: 380px) { .site-header .brand-desc { display: none; } }
+@media (max-width: 419px) { .site-header .brand-desc { display: none; } }
 .nav { display: flex; align-items: center; gap: 1.35rem; font-size: 0.97rem; }
 .nav a:not(.btn) { color: var(--ink); text-decoration: none; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
 .nav a:not(.btn):hover, .nav a[aria-current] { border-bottom-color: var(--coral); }
@@ -4612,3 +4612,20 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
   .acct-panel form { margin: 0; padding: 0; border: 0; }
 }
 @media print { .acct-menu { display: none; } }
+
+/* Oficina Digital: shortcuts at the end of the side column (new case, consultation, documents, account). */
+.pd .pd-short h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.pd .pd-short ul { list-style: none; margin: 0; padding: 0; }
+.pd .pd-short li + li { border-top: 1px solid var(--line); }
+.pd .pd-short a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.45rem 0.2rem; color: var(--ink); font-weight: 600; text-decoration: none; }
+.pd .pd-short a:hover { color: var(--coral-dark); }
+.pd .pd-short a::after { content: '→'; margin-left: auto; color: var(--muted); }
+.pd .pd-short-foot { margin: 0.6rem 0 0; font-size: 0.86rem; color: var(--muted); }
+/* Phones have the same shortcuts in the tab bar at the bottom of the screen. */
+@media (max-width: 640px) { .pd .pd-short { display: none; } }
+/* Wide screens: less empty space between the last section and the landscape above the footer. */
+@media (min-width: 761px) {
+  main { padding-bottom: 1rem; }
+  main + .paisaje { margin-top: 1.25rem; }
+}
+.pd .pd-task { color: var(--coral-dark); font-weight: 600; }

@@ -21,19 +21,21 @@
       <p class="eyebrow"><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></p>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
       <% if (myCases.length) { %>
+      <% if (ours.length || consultations.length) { %>
       <p class="pd-sum">
         <% if (mine.length) { %><a class="pd-chip pd-chip-you" href="#le-toca"><b><%= mine.length %></b> <%= mine.length === 1 ? tr('le toca a usted', 'is yours to do', 'Aufgabe für Sie') : tr('le tocan a usted', 'are yours to do', 'Aufgaben für Sie') %></a><% } else { %><span class="pd-chip pd-chip-ok">✅ <%= tr('Nada pendiente de su parte', 'Nothing pending on your side', 'Bei Ihnen ist nichts offen') %></span><% } %>
         <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands', 'in unseren Händen') %></a><% } %>
         <% if (consultations.length) { %><a class="pd-chip pd-chip-cal" href="#consultas">📅 <%= tr('Consulta', 'Consultation', 'Beratung') %> <%= dayWord(consultations[0].starts_at) %></a><% } %>
       </p>
+      <% } %>
       <%# Leo is here every time the client comes in, and says what is true about their cases today %>
       <%- include('../partials/guide', { small: true, pose: mine.length ? 'guia' : ours.length ? 'hola' : 'ok', say:
-        mine.length ? tr('Aquí estoy. Vamos paso a paso; abajo le marco por dónde seguir.', 'I am here. We go step by step; below I show you where to carry on.', 'Ich bin da. Wir gehen Schritt für Schritt vor; unten zeige ich Ihnen, wo es weitergeht.')
+        mine.length ? tr('Lo primero hoy es su ' + svcName(mine[0]) + ': ' + L(nexts[mine[0].id].title).toLowerCase() + '. Abajo le marco por dónde seguir.', 'First today is your ' + svcName(mine[0]) + ': ' + L(nexts[mine[0].id].title).toLowerCase() + '. Below I show you where to carry on.', 'Als Erstes heute: ' + svcName(mine[0]) + ' – ' + L(nexts[mine[0].id].title) + '. Unten zeige ich Ihnen, wo es weitergeht.')
         : ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
         : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %>
       <% } %>
     </div>
-    <p class="actions<%= myCases.length ? '' : ' pd-hide' %>">
+    <p class="actions pd-hide">
       <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case', 'Neuer Fall') %></a>
       <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a>
     </p>
@@ -86,6 +88,18 @@
       </ul>
     </section>
     <% } %>
+    <% if (myCases.length) { %>
+    <section class="panel pd-block pd-short" aria-labelledby="pd-short-h">
+      <h2 id="pd-short-h"><%= tr('Atajos', 'Shortcuts', 'Schnellzugriff') %></h2>
+      <ul>
+        <li><a href="/empezar"><span aria-hidden="true">➕</span> <%= tr('Empezar un caso nuevo', 'Start a new case', 'Einen neuen Fall beginnen') %></a></li>
+        <li><a href="/portal/consulta"><span aria-hidden="true">📅</span> <%= tr('Agendar una consulta', 'Book a consultation', 'Eine Beratung buchen') %></a></li>
+        <li><a href="<%= myDocs.length ? '#documentos' : '/plantillas' %>"><span aria-hidden="true">📄</span> <%= myDocs.length ? tr('Mis documentos', 'My documents', 'Meine Dokumente') : tr('Crear un documento con una plantilla', 'Create a document from a template', 'Ein Dokument mit einer Vorlage erstellen') %></a></li>
+        <li><a href="/cuenta"><span aria-hidden="true">👤</span> <%= tr('Mi cuenta y contraseña', 'My account and password', 'Mein Konto und Passwort') %></a></li>
+      </ul>
+      <p class="pd-short-foot"><%= tr('Su Oficina Digital está abierta las 24 horas. Lo que envíe aquí lo recibe un abogado de LeoDO.', 'Your Digital Office is open 24 hours a day. What you send here reaches a LeoDO lawyer.', 'Ihr Digitales Büro ist rund um die Uhr geöffnet. Was Sie hier senden, erhält das LeoDO-Anwaltsteam.') %></p>
+    </section>
+    <% } %>
   </aside>
   <% }; %>
   <div class="pd-grid">
@@ -113,8 +127,8 @@
             <a href="<%= nx.href || '/portal/casos/' + c.id %>">
               <span class="todo-n" aria-hidden="true"><%= i + 1 %></span>
               <span class="todo-t">
-                <strong><%= L(nx.title) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></strong>
-                <small><%= svcName(c) %> · <span class="pd-ref"><%= c.ref %></span></small>
+                <strong><%= svcName(c) %><% if (c.unread_client) { %> <span class="badge badge-new">🔔 <%= tr('Novedades', 'New activity', 'Neuigkeiten') %></span><% } %></strong>
+                <small><span class="pd-task"><%= L(nx.title) %></span> · <span class="pd-ref"><%= c.ref %></span></small>
                 <% if (c.quote_amount && c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c, inline: true }) %><% } %>
                 <% if (i === 0 && nx.text) { %><span class="pd-why"><%= L(nx.text) %></span><% } %>
               </span>

@@ -9,7 +9,7 @@
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
-  <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <% if (locals.lawyerName) { %><strong><%= lawyerName %></strong> <%= tr(', de LeoDO, lleva su caso: lo revisa, lo firma y responde por él desde Santo Domingo.', ', of LeoDO, handles your case: reviews it, signs it and answers for it from Santo Domingo.', ', von LeoDO, betreut Ihren Fall: prüft ihn, unterzeichnet ihn und steht von Santo Domingo aus dafür ein.') %><% } else { %><%= L(firm.lawyer.trust) %><% } %></p>
+  <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <% if (locals.lawyerName) { %><strong><%= lawyerName %></strong><%= tr(', de LeoDO, lleva su caso: lo revisa, lo firma y responde por él desde Santo Domingo.', ', of LeoDO, handles your case: reviews it, signs it and answers for it from Santo Domingo.', ', von LeoDO, betreut Ihren Fall: prüft ihn, unterzeichnet ihn und steht von Santo Domingo aus dafür ein.') %><% } else { %><%= L(firm.lawyer.trust) %><% } %></p>
 
   <% if (c.status === 'completed') { %>
   <div class="celebrate" role="status">
