@@ -79,8 +79,8 @@ function validate(def, body) {
   const errors = [];
   for (const f of fieldsOf(def)) {
     let v = String(body[f.name] ?? '').trim();
-    const missing = () => errors.push({ es: `Complete: ${f.label.es}.`, en: `Fill in: ${f.label.en}.` });
-    const invalid = () => errors.push({ es: `Valor no válido: ${f.label.es}.`, en: `Invalid value: ${f.label.en}.` });
+    const missing = () => errors.push({ es: `Complete: ${f.label.es}.`, en: `Fill in: ${f.label.en}.`, de: `Bitte ausfüllen: ${f.label.de || f.label.en}.` });
+    const invalid = () => errors.push({ es: `Valor no válido: ${f.label.es}.`, en: `Invalid value: ${f.label.en}.`, de: `Ungültiger Wert: ${f.label.de || f.label.en}.` });
     if (!v) {
       if (f.required) missing();
       values[f.name] = '';
