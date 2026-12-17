@@ -234,15 +234,34 @@
       .replace(/v/g, 'b').replace(/ll/g, 'y').replace(/(^|[^c])h/g, '$1').replace(/(.)\1/g, '$1');
   };
   var SOUND_SAME = null;
+  // English words that a Spanish stop word or the Spanish sound rules would drop ("son" = "they are", "hand" sounds like "and");
+  // kept only when the message reads as English
+  var EN_KEEP = { son: 1, sons: 1, hand: 1, hands: 1, hit: 1, hits: 1, hire: 1, home: 1, house: 1, hurt: 1, hospital: 1, heir: 1, heirs: 1 };
+  var EN_FN = { the: 1, my: 1, i: 1, and: 1, to: 1, of: 1, is: 1, was: 1, he: 1, she: 1, his: 1, her: 1, with: 1, for: 1, what: 1, how: 1, it: 1, me: 1, have: 1, want: 1, our: 1, they: 1, im: 1, dont: 1, can: 1, do: 1 };
+  var ES_FN = { el: 1, la: 1, los: 1, las: 1, de: 1, que: 1, y: 1, mi: 1, mis: 1, en: 1, por: 1, con: 1, es: 1, un: 1, una: 1, me: 1, se: 1, no: 1, lo: 1, le: 1, quiero: 1, para: 1, pero: 1, del: 1, al: 1 };
+  // English past forms to their base word, so "sold" meets "sell" and "took" meets "take"
+  var EN_BASE = {};
+  ('took=take taken=take sold=sell bought=buy paid=pay left=leave kept=keep gave=give given=give stole=steal stolen=steal lost=lose ' +
+    'got=get gotten=get went=go gone=go made=make built=build owed=owe sent=send spent=spend broke=break broken=break hit=hit ' +
+    'married=marry divorced=divorce fired=fire hired=hire signed=sign moved=move lived=live living=live died=die dying=die buying=buy selling=sell ' +
+    'renting=rent rented=rent leaving=leave taking=take paying=pay owes=owe dies=die').split(' ').forEach(function (p) { var kv = p.split('='); EN_BASE[kv[0]] = kv[1]; });
+  var english = function (words) {
+    var e = 0, s = 0;
+    words.forEach(function (w) { if (EN_FN[w]) e++; if (ES_FN[w]) s++; });
+    return e > s;
+  };
   var terms = function (text) {
     if (!SOUND_SAME) { SOUND_SAME = {}; Object.keys(SAME).forEach(function (k) { SOUND_SAME[sound(k)] = SAME[k]; }); }
-    var out = [];
-    plain(text).split(' ').forEach(function (w) {
-      if (!w || STOP[w] || (w.length < 3 && !/\d/.test(w))) return;
-      var sw = sound(w);
-      if (STOP[sw]) return;
+    var out = [], words = plain(text).split(' '), en = english(words);
+    words.forEach(function (w) {
+      var keep = en && EN_KEEP[w];
+      if (!w || (STOP[w] && !keep) || (w.length < 3 && !/\d/.test(w))) return;
+      var w0 = w;
+      if (en) w = EN_BASE[w] || (w.length > 5 ? w.replace(/(?:ing|ied|ed)$/, function (x) { return x === 'ied' ? 'y' : ''; }) : w);
+      var sw = keep ? w : sound(w);
+      if (STOP[sw] && !keep) return;
       out.push(stem(sw));
-      var same = (SAME[w] || SOUND_SAME[sw] || '') + (EN[w] ? ' ' + EN[w] : '');
+      var same = (SAME[w0] || SAME[w] || SOUND_SAME[sw] || '') + (EN[w0] || EN[w] ? ' ' + (EN[w0] || EN[w]) : '');
       if (same) same.split(' ').forEach(function (x) { if (x) out.push(stem(sound(x))); });
     });
     return out;
@@ -258,7 +277,7 @@
     phrases = phrases || {};
     var docs = items.map(function (it) {
       var id = it.u.replace(/^.*[#/]/, ''), ph = phrases[id] || [];
-      var f = { t: terms(it.t), p: terms(ph.join(' ')), s: terms(it.s), w: terms(it.w || '') };
+      var f = { t: terms(it.t), p: [].concat.apply([], ph.map(terms)), s: terms(it.s), w: terms(it.w || '') };
       var tf = {}, len = {};
       FIELDS.forEach(function (fw) { tf[fw[0]] = count(f[fw[0]]); len[fw[0]] = f[fw[0]].length; });
       return { it: it, id: id, tf: tf, len: len, ph: ph.map(function (x) { var t = terms(x); return { t: t, set: count(t) }; }) };

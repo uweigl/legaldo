@@ -38,6 +38,13 @@
     ['(sind|ist) (die )?(steuern|gebühren|staatlichen gebühren|abgaben)( schon)? (enthalten|inbegriffen|dabei|inklusive)', 'are taxes included'],
     ['staatliche (gebühren|kosten|abgaben)|gebühren (des|vom) staat|kosten (des|vom) staat', 'government fees'],
     ['(einem|einen|ein|der|dem|den) (fremden )?mann', 'a man'],
+    ['von heute auf morgen|über nacht|ganz plötzlich', 'suddenly overnight'],
+    ['(in ordnung|auf den neuesten stand|auf vordermann) (bringen|bring|kommen)', 'catch up'],
+    ['zu spät (kam|komme|gekommen|kommen)', 'came late'],
+    ['(übers|über das|am) wochenende', 'over the weekend'],
+    ['(bringt|brachte|bringen) (ihn|sie|es|das kind|den kleinen|die kleine|meinen sohn|meine tochter) nicht (mehr )?zurück', 'does not bring back the child'],
+    ['(doppelt|zweimal) steuern|steuern doppelt', 'pay tax twice double taxation'],
+    ['ins ausland', 'abroad'],
     ['nach (\\d+|einem|einer|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zwanzig|vielen|ein paar) (jahren|jahr|monaten|monat|wochen|woche|tagen|tag)', 'after $1 $2'],
     ['(auf|unter) (zihren|zihrem) namen', 'in her name'], ['(auf|unter) (meinen|meinem) namen', 'in my name'], ['(auf|unter) (seinen|seinem) namen', 'in his name'],
     ['(\\d+)[ -]?(jährige[nrsm]?|jahre alte[nrsm]?)', '$1 year old'],
@@ -2624,6 +2631,165 @@
     'alleinerziehend=single parent', 'schule schulgeld=school', 'universitat studium=university', 'student studentin=student', 'arbeitsvisum=work visa', 'arbeitserlaubnis=work permit'
   ].join('|');
   MORE2.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
+  // Everyday words and common slips (later lists win over earlier ones)
+  var MORE5 = [
+    'zalt zahlt zahl=pays', 'mite miete mieten=rent', 'kan=can', 'machn=do', 'operiert operierten=operated on', 'vermeide vermeiden=avoid',
+    'ca=about', 'mal=times', 'angeblich=supposedly', 'wochenende=weekend', 'rausschmeissen rauswerfen=kick out', 'zugemacht dichtgemacht=closed',
+    'abgegeben eingereicht=filed', 'doppelt=twice', 'morddrohungen todesdrohungen=threats to kill me', 'gedroht bedroht=threatened'
+  ].join('|');
+  MORE5.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
+  // The catalog's own German words (service names and summaries) that had no gloss
+  var MORE6 = [
+    'sowie=and', 'durch=through by', 'wahrend=during', 'zwischen=between', 'formliche=formal', 'beschaffen=obtain',
+    'bereiten=prepare', 'gegenuber=against toward', 'struktur=structure', 'orientierung=guidance', 'ordnung=order rules', 'handeln=act',
+    'unberechtigte=unauthorized', 'angaben=information', 'medien=media', 'endgultiger=final', 'erledigen=handle', 'vergunstigungen=benefits',
+    'organisationen=organizations', 'anderswo=elsewhere', 'verfugt=has', 'registern=registries', 'bestimmen=determine', 'laufenden=ongoing',
+    'wem=whom', 'ausstieg=exit', 'tatigkeit=activity', 'nationalen=national', 'sinnvoll=sensible', 'notig=necessary',
+    'gemeinschaftsordnung=community rules', 'eroffnung=opening', 'steuerliche=tax', 'vorgehen=proceed', 'ausscheiden=withdrawal', 'untersuchungen=investigations',
+    'herstellung=manufacturing', 'entfernung=removal', 'entfernen=remove', 'formlich=formally', 'aussteigen=exit', 'wege=ways',
+    'auffindbar=findable', 'daruber=about it', 'dessen=whose', 'aussetzung=suspension', 'untersuchung=investigation', 'bedingte=conditional',
+    'freischaltung=activation', 'verfugbarkeit=availability', 'geschieht=happens', 'umwandlung=conversion', 'wirtschaftlich=economically', 'berechtigten=entitled',
+    'wiederherstellung=restoration', 'siegel=seal', 'bericht=report', 'dritter=third party', 'ausarbeitung=drafting', 'erstellung=preparation',
+    'durchsetzbar=enforceable', 'arbeitsordnung=work rules', 'richtlinien=policies', 'berechnung=calculation', 'wahlen=elections', 'beschaffung=procurement',
+    'geldwaschepravention=money laundering prevention', 'schulungen=training', 'einrichtung=setup', 'passivem=passive', 'stimmen=votes', 'verzogert=delayed',
+    'abzusichern=secure', 'forderregime=incentive regime', 'legalisation=legalization', 'verwendung=use', 'sammeln=collect', 'befreiungen=exemptions',
+    'akademien=academies', 'mehrere=several', 'nachtragliche=subsequent', 'deren=whose', 'setzen=set', 'anfallen=arise',
+    'durchfuhrung=execution', 'rechnungsstellung=invoicing', 'zusammenlegung=merger', 'erscheint=appears', 'sperrvermerke=liens', 'beziehen=receive',
+    'eintritt=entry', 'tut=does', 'fechten=fencing', 'kennzeichnung=labeling', 'ende=end', 'ferne=distance',
+    'einforderung=demand', 'durchsetzung=enforcement', 'zeremonie=ceremony', 'freistellungen=exemptions', 'innerhalb=within', 'wettbewerber=competitors',
+    'steuerlichen=tax', 'mehreren=several', 'lotterieannahmestellen=lottery outlets', 'wen=whom', 'begrenzen=limit', 'handel=trade',
+    'eigenen=own', 'bild=image', 'kampagnen=campaigns', 'uberfallige=overdue', 'kunstliche=artificial', 'geregelt=regulated',
+    'reihenfolge=order', 'eigene=own', 'rechtshilfe=legal assistance', 'beeintrachtigen=impair', 'angelegenheiten=matters', 'mittel=means funds',
+    'formalitaten=formalities', 'ingenieure=engineers', 'zulasst=allows', 'tatig=active', 'empfangen=receive', 'verbande=associations',
+    'sport=sport', 'industrie=industry', 'bestehende=existing', 'mitgliedern=members', 'fotografie=photography', 'folgen=consequences',
+    'dritten=third parties', 'erst=first', 'ladenschild=shop sign', 'ablehnung=rejection', 'fernsehen=television', 'vergutungen=compensation',
+    'holen=get', 'erlaubnisse=permits', 'suchmaschinen=search engines', 'verbreitung=distribution', 'verfolgen=pursue', 'stoppen=stop',
+    'signatur=signature', 'kameras=cameras', 'uberwachung=surveillance', 'verbanden=associations', 'steuerlich=tax', 'akkreditive=letters of credit',
+    'hinterlegung=deposit', 'sicherstellung=securing', 'auflagen=conditions', 'finanzinstitution=financial institution', 'ankamen=arrived', 'solches=such',
+    'festzustellen=establish', 'abrechnung=settlement', 'gemeindegrund=municipal land', 'pacht=lease', 'agrarreform=agrarian reform', 'siedler=settlers',
+    'gebaude=building', 'bauherrn=developer', 'versorgung=supply', 'daran=on it', 'vermerke=annotations', 'beheben=fix',
+    'sicherung=securing', 'stromleitungen=power lines', 'zustand=condition', 'bedarf=need', 'kontakt=contact', 'misshandlung=abuse',
+    'ehegatten=spouses', 'solange=as long as', 'paare=couples', 'institutionen=institutions', 'erfolgten=completed', 'ersetzung=replacement',
+    'ablegt=takes', 'vorbereitung=preparation', 'dieselbe=same', 'umschreiben=transfer title', 'herabsetzung=reduction', 'lebende=living',
+    'verrechnung=offset', 'wirtschaftsbeteiligter=economic operator', 'sofortige=immediate', 'berufsausubung=professional practice', 'ausreisesperre=travel ban', 'uberstellung=transfer',
+    'erledigung=handling', 'tatsachlich=actual', 'vermittler=intermediary', 'fuhrungskraften=executives', 'nachverfolgung=tracking', 'ruckerhalt=recovery',
+    'freigibt=releases', 'justizirrtum=miscarriage of justice', 'ruckerlangung=recovery', 'betrifft=concerns', 'tierqualerei=animal cruelty', 'startklar=ready to start',
+    'aufzunehmen=include', 'verschiedene=various', 'aktiengattungen=share classes', 'auszugeben=issue', 'beschrankter=limited', 'steuerregister=tax registry',
+    'recherche=search', 'beantragung=application', 'nationale=national', 'steuerzahlerregister=taxpayer registry', 'kalender=calendar', 'sitz=registered office',
+    'zweck=purpose', 'auszustellen=issue', 'geordnete=orderly', 'wandeln=convert', 'gesellschaftsform=company type', 'aufzulosen=dissolve',
+    'inaktiven=inactive', 'inaktiver=inactive', 'aktuellen=current', 'anteilsscheine=share certificates', 'gesellschafterverzeichnis=shareholder register', 'firmensiegel=company seal',
+    'steuerplanung=tax planning', 'verfugbarkeitsrecherche=availability search', 'urheberrechtsamt=copyright office', 'gebrauchsmuster=utility model', 'gewerbliches=industrial', 'technische=technical',
+    'zeichnungen=drawings', 'patentrecherche=patent search', 'technik=technology', 'lizenzierung=licensing', 'bildnutzung=image use', 'handels=commercial',
+    'klar=clear', 'mahnschreiben=demand letter', 'unternehmensrichtlinien=company policies', 'arbeitsmitteln=work equipment', 'bewegliche=movable', 'gutern=goods',
+    'streitigkeit=dispute', 'ledigsein=single status', 'wohn=residential', 'endgultigen=final', 'streitige=contested', 'festzulegen=set',
+    'hinzufugung=addition', 'streichung=deletion', 'vollstandige=complete', 'entwerfen=draft', 'vertrauens=trust', 'wunsche=wishes',
+    'nachfolgeplanung=succession planning', 'gestalten=structure', 'hinweise=guidance', 'unternehmensrestrukturierung=corporate restructuring', 'zahlungsschwierigkeiten=payment difficulties', 'behordliche=official',
+    'notigen=necessary', 'versorgen=provide', 'eid=oath', 'fachkrafte=professionals', 'woruber=about which', 'hinweis=notice',
+    'erbrachte=rendered', 'sach=in kind', 'zivil=civil', 'ansiedlung=establishment', 'juristische=legal', 'amtliche=official',
+    'ergangene=issued', 'sonst=otherwise', 'kosmetika=cosmetics', 'einreihung=classification', 'geschaftsgeheimnisse=trade secrets', 'beweglichen=movable',
+    'finanzierungsrunden=funding rounds', 'mitarbeiteroptionen=employee stock options', 'ingenieur=engineer', 'sportler=athletes', 'bildrechte=image rights', 'kaufoption=purchase option',
+    'besetzungen=occupations', 'widerspruchliche=contradictory', 'schenkungsteuer=gift tax', 'annahme=acceptance', 'ausschlagung=renunciation', 'angesparte=saved',
+    'eintrags=entry', 'kreditauskunftei=credit bureau', 'erscheinen=appear', 'kriminalitat=crime', 'erneuerbare=renewable', 'energien=energy',
+    'vehikel=vehicle', 'eingetretenen=occurred', 'zuruckkehrende=returning', 'zweitmeinung=second opinion', 'unterschriftsreifes=ready to sign', 'frischem=fresh',
+    'blick=look', 'praxen=practices', 'gesundheitseinrichtung=health facility', 'finanzaufsicht=financial regulator', 'geschaftsmodell=business model', 'berichte=reports',
+    'gewinnspiele=sweepstakes', 'werbeaktionen=promotions', 'titulierung=enforceable title', 'unbegrundete=unfounded', 'emanzipation=emancipation', 'eigenes=own',
+    'soweit=insofar as', 'gerichtseintrags=court record', 'irrtumlicher=erroneous', 'zweitschrift=duplicate', 'sperrvermerks=lien', 'konsortium=consortium',
+    'konsortiums=consortium', 'familienverfassung=family constitution', 'leitung=management', 'etiketten=labels', 'einklang=compliance', 'zahlungsanbietern=payment providers',
+    'telekommunikation=telecommunications', 'energie=energy', 'bergbau=mining', 'produktpiraterie=counterfeiting', 'kopieren=copy', 'vereinigten=united',
+    'geografische=geographical', 'ursprungsbezeichnungen=designations of origin', 'herkunftsort=place of origin', 'individualentwicklung=custom development', 'spediteuren=freight forwarders', 'kommissionare=commission agents',
+    'veranstaltungen=events', 'produktionen=productions', 'veranstaltungsort=venue', 'wunsch=wish', 'entwicklung=development', 'ehelichen=marital',
+    'festsetzung=setting', 'finanzieller=financial', 'selbst=self', 'familienrat=family council', 'ubergangen=passed over', 'klarheit=clarity',
+    'abschiebungsanordnung=deportation order', 'ausreisehistorie=departure history', 'urkundensuche=document search', 'ausscheidens=withdrawal', 'geleistet=paid', 'teilnimmt=participates',
+    'festsetzungen=assessments', 'sturze=falls', 'verursacht=caused', 'gestrichene=deleted', 'unlauterer=unfair', 'wettbewerb=competition',
+    'emissionen=emissions', 'bestehen=exist', 'archiven=archives', 'ablaufende=expiring', 'wetten=betting', 'sportwetten=sports betting',
+    'bildungseinrichtungen=educational institutions', 'lehrkraften=teachers', 'ordnungen=regulations', 'landwirtschaftliche=agricultural', 'landpacht=land lease', 'anbau=cultivation',
+    'korruptionsbekampfung=anti corruption', 'ethik=ethics', 'hinweisgebersystem=whistleblower system', 'aufklarung=clarification', 'datenpannen=data breaches', 'religiose=religious',
+    'wahlrecht=electoral law', 'politische=political', 'kandidaturen=candidacies', 'zollpraferenzen=customs preferences', 'unterhaltung=entertainment', 'synchronisation=dubbing',
+    'platten=records', 'produktions=production', 'stimme=voice vote', 'geordnet=orderly', 'vergeben=award', 'zahlungsanweisungen=payment orders',
+    'treuhandverhaltnis=trust', 'befruchtung=fertilization', 'erganzen=supplement', 'bildung=education', 'besonderen=special', 'bedurfnissen=needs',
+    'fortfuhrung=continuation', 'rechtshilfeersuchen=letters rogatory', 'beweiserhebung=evidence gathering', 'verschmutzung=pollution', 'beforderungen=promotions', 'handelsschiedsgerichtsbarkeit=commercial arbitration',
+    'schiedsspruchen=arbitral awards', 'vergabe=award', 'abgaben=levies', 'stromerzeugung=power generation', 'netzanschluss=grid connection', 'grenzentwicklung=border development',
+    'sonderzonen=special zones', 'vereinfachtes=simplified', 'steuerregime=tax regime', 'vereinfachte=simplified', 'sitzverlegung=office relocation', 'sofern=if',
+    'verschmelzung=merger', 'spaltung=spin off', 'verschmelzen=merge', 'bekanntmachungen=notices', 'handlungen=actions', 'auflaufen=accrue',
+    'schwierigkeiten=difficulties', 'forderregister=incentive registry', 'industrieregister=industrial registry', 'berufskammer=professional association', 'kioske=kiosks', 'feuerwehr=fire department',
+    'alkoholausschank=alcohol sales', 'zigarren=cigars', 'routen=routes', 'touristentransport=tourist transport', 'tankstellen=gas stations', 'flussiggas=lpg gas',
+    'zuschlagstoffe=aggregates', 'erkundung=exploration', 'stilllegungsanordnungen=closure orders', 'versicherungsaufsicht=insurance regulator', 'policen=policies', 'aufsicht=supervision',
+    'verpflichteter=obligated', 'informationsaustausch=information exchange', 'umweltberichte=environmental reports', 'abfallentsorgung=waste disposal', 'ausschuss=committee', 'pflanzenschutzmitteln=pesticides',
+    'dungern=fertilizers', 'gewerbliche=commercial', 'flugeinsatze=flight operations', 'senioren=seniors', 'beteiligungs=equity', 'optionen=options',
+    'schrittweise=gradual', 'pattsituationen=deadlocks', 'ubergeht=passes', 'existenz=existence', 'zeichnungsberechtigte=authorized signatories', 'steuerstatus=tax status',
+    'firmenemblem=company logo', 'beanstandete=objected', 'beantworten=answer', 'beanstandung=objection', 'bosglaubig=bad faith', 'kollektiv=collective',
+    'zunfte=guilds', 'verletzungsvorwurf=infringement claim', 'ungeschutzt=unprotected', 'phasen=phases', 'saatgutsorte=seed variety', 'hosting=hosting',
+    'kurses=course', 'rechteklarung=rights clearance', 'koproduktion=coproduction', 'kunst=art', 'beauftragte=commissioned', 'abrechnen=bill',
+    'demonetarisiertes=demonetized', 'sozialen=social', 'netzwerken=networks', 'marktplatzen=marketplaces', 'beruht=based', 'videospiele=video games',
+    'spieler=players', 'turniere=tournaments', 'intelligenz=intelligence', 'geschaffen=created', 'videodrehs=video shoots', 'drehgenehmigung=filming permit',
+    'drehorte=filming locations', 'rechtekette=chain of title', 'produktion=production', 'zeitungen=newspapers', 'signale=signals', 'programmanbietern=broadcasters',
+    'unerlaubter=unauthorized', 'journalisten=journalists', 'kommentatoren=commentators', 'veroffentlichung=publication', 'gegendarstellung=right of reply', 'verbreitet=spread',
+    'schadliche=harmful', 'offenzulegen=disclose', 'diskret=discreet', 'kontakte=contacts', 'borsen=exchanges', 'entsprechen=comply',
+    'soziale=social', 'kryptowerte=crypto assets', 'anweisungen=instructions', 'einrichten=set up', 'kanalen=channels', 'fahrdienst=ride service',
+    'modell=model', 'aufzeichnungen=recordings', 'aufzeichnen=record', 'auswerten=analyze', 'hinweisen=notices', 'abmeldungen=deregistrations',
+    'konzerte=concerts', 'veranstaltung=event', 'spielern=players', 'verpflichtungen=obligations', 'sportlern=athletes', 'agenten=agents',
+    'einfugt=inserts', 'eigener=own', 'satz=rate', 'mitschuldner=co debtor', 'ausstellung=issuance', 'rechnungsdiskontierung=invoice factoring',
+    'treten=step', 'ungedeckter=bounced', 'geplatzten=bounced', 'forderungsmanagement=debt collection', 'kreditrichtlinien=credit policies', 'laufender=ongoing',
+    'uberfalligen=overdue', 'erleichtern=facilitate', 'beiseiteschafft=hides assets', 'grenzuberschreitender=cross border', 'dafur=for it', 'besorgen=obtain',
+    'formliches=formal', 'befreien=exempt', 'bekannten=known', 'formlichen=formal', 'schuldanerkenntnis=debt acknowledgment', 'vollstreckbarkeit=enforceability',
+    'effektiver=effective', 'kreditlinien=credit lines', 'einseitige=unilateral', 'irrtumliche=mistaken', 'empfanger=recipient', 'angeschlagenen=struggling',
+    'liquidiert=liquidated', 'anlegern=investors', 'autorisierte=authorized', 'auftragsfertigung=contract manufacturing', 'ausgelagerte=outsourced', 'hergestellte=manufactured',
+    'qualitat=quality', 'reedereien=shipping companies', 'steuerung=management', 'grenzuberschreitenden=cross border', 'zuruckhaltungen=holds', 'aufgabe=task',
+    'wertanpassungen=value adjustments', 'erstzulassung=first registration', 'handelspolitische=trade', 'schutzinstrumente=protection measures', 'hersteller=manufacturer', 'ausschluss=exclusion',
+    'sanktioniert=sanctioned', 'zertifizieren=certify', 'preisanpassungen=price adjustments', 'salons=salons', 'stecken=stuck', 'publikum=public',
+    'ruckgangig=undo', 'reserviert=reserved', 'gebauden=buildings', 'verbesserungen=improvements', 'beauftragen=hire', 'tatsachliche=actual',
+    'vorteile=benefits', 'hinterlegen=deposit', 'meist=mostly', 'mietburge=rent guarantor', 'bekannter=known', 'weigert=refuses',
+    'abliefert=delivers', 'aktueller=current', 'schutzgebieten=protected areas', 'schutzgebiet=protected area', 'historische=historic', 'gemeinschaftsflachen=common areas',
+    'aufstockungen=additional floors', 'untersagt=prohibited', 'nebenan=next door', 'einwande=objections', 'ungenehmigte=unpermitted', 'beeintrachtigt=impaired',
+    'errichtete=built', 'gestoppt=stopped', 'bauleistungen=construction work', 'hinaus=beyond', 'hohe=high', 'unvermessenem=unsurveyed',
+    'knupfen=tie', 'tituliert=enforceable', 'immobilientausch=property exchange', 'einbringung=contribution', 'echten=genuine', 'einbringen=contribute',
+    'herausnehmen=remove', 'unbefugten=unauthorized', 'blockieren=block', 'vermessungsamt=land survey office', 'beanstandeter=objected', 'feststeckt=stuck',
+    'ablosung=payoff', 'erreicht=reached', 'antennen=antennas', 'werbetafeln=billboards', 'verpachten=lease', 'langfristiger=long term',
+    'betreiber=operator', 'erhohungen=increases', 'ruckbau=demolition', 'rohrleitungen=pipelines', 'enteignen=expropriate', 'paar=couple',
+    'timesharing=timeshare', 'betreiben=operate', 'etwaige=any', 'einheit=unit', 'befreiung=exemption', 'erhohen=increase',
+    'senken=reduce', 'geladen=summoned', 'verwehrt=denied', 'entzug=revocation', 'elterlichen=parental', 'gefahrdet=endangered',
+    'verbot=ban', 'aufzuheben=lift', 'uneinigkeit=disagreement', 'schulverweis=school expulsion', 'absolvierten=completed', 'weiterlernen=continue studying',
+    'unerlaubte=unauthorized', 'bedurftiger=needy', 'ehegatte=spouse', 'finanzielle=financial', 'formlos=informal', 'unbekannte=unknown',
+    'ausgesprochen=pronounced', 'verschwendet=wastes', 'verbirgt=hides', 'paares=couple', 'gleichgeschlechtliche=same sex', 'einander=each other',
+    'wirkungen=effects', 'begleiteter=supervised', 'kontaktverbotsanordnung=restraining order', 'sexueller=sexual', 'tragt=bears', 'dieselben=same',
+    'anzuerkennen=recognize', 'geschaftsfahig=legally competent', 'einweisung=commitment', 'eingewiesen=committed', 'familiare=family', 'vernichtete=destroyed',
+    'bereinigung=correction', 'nachzuweisen=prove', 'wirtschaftliche=economic', 'abhangigkeit=dependency', 'derzeit=currently', 'geregelte=regulated',
+    'generationen=generations', 'testamentssuche=will search', 'heraus=out', 'bestimmt=determined', 'inwieweit=to what extent', 'errichtetes=executed',
+    'vollzogen=executed', 'einziehungen=forfeitures', 'gemeinschaftlich=jointly', 'versiegelung=sealing', 'beanspruchen=claim', 'erbanspruch=inheritance claim',
+    'schmalern=reduce', 'schein=sham', 'undank=ingratitude', 'erhalt=receipt', 'befugnis=authority', 'treuhandverhaltnissen=trusts',
+    'treuhanders=trustee', 'vermachtnisse=bequests', 'zwecke=purposes', 'vorbehalt=reservation', 'amtsantritt=taking office', 'ansassigkeit=residency',
+    'verfugung=disposal', 'entstehen=arise', 'fehlender=missing', 'vorlage=submission', 'besprechungen=meetings', 'vorbeugende=preventive',
+    'verbundenen=related', 'konzerninterne=intercompany', 'entnehmen=withdraw', 'vermogensteuer=wealth tax', 'rechtfertigen=justify', 'vertrauenswurdiger=trustworthy',
+    'nachtraglichen=subsequent', 'kontensperrungen=account freezes', 'geforderte=required', 'entsprechende=corresponding', 'haftbar=liable', 'aufenthaltskategorie=residency category',
+    'passende=suitable', 'kategorie=category', 'saisonarbeitskrafte=seasonal workers', 'saison=season', 'geistliche=clergy', 'missionare=missionaries',
+    'erhaltenen=received', 'regularen=regular', 'zuruckhalt=withholds', 'wiedererlangung=recovery', 'verzichtet=waives', 'bedeutet=means',
+    'sobald=as soon as', 'umfassende=comprehensive', 'fachleute=experts', 'nennen=name', 'weigerung=refusal', 'zuruckhaltung=withholding',
+    'echtheit=authenticity', 'namensabweichungen=name discrepancies', 'nachdem=after', 'anfragende=requesting', 'akzeptiert=accepted', 'erfolgte=completed',
+    'anwaltlich=legal', 'darstellung=presentation', 'stipendiaten=scholarship holders', 'austauschteilnehmer=exchange participants', 'errichten=establish', 'verwaiste=orphaned',
+    'lebenden=living', 'reaktivierung=reactivation', 'inaktivitat=inactivity', 'hinnehmen=accept', 'arbeitsort=workplace', 'einseitig=unilaterally',
+    'reagieren=respond', 'suspendieren=suspend', 'niedrig=low', 'fehlende=missing', 'unheilbare=incurable', 'zusammenzurechnen=combine',
+    'empfang=receipt', 'berechtigt=entitled', 'haftenden=liable', 'wozu=for what', 'verpflichtet=obligated', 'unabhangig=independent',
+    'vermittlungsagenturen=placement agencies', 'arztliche=medical', 'uberwachen=monitor', 'boni=bonuses', 'beteiligungen=shareholdings', 'fuhrungskraft=executive',
+    'telearbeit=remote work', 'ausstattung=equipment', 'beurteilungen=evaluations', 'lehrkrafte=teachers', 'ernennungen=appointments', 'zulagen=allowances',
+    'personalabbau=layoffs', 'geringsten=least', 'ubergang=transition', 'anreiz=incentive', 'daraus=from it', 'unerwartete=unexpected',
+    'belastigungsbeschwerden=harassment complaints', 'unparteiisch=impartial', 'empfehlen=recommend', 'bestand=existence', 'unterhaltsanordnung=support order', 'zugeht=received',
+    'abziehen=deduct', 'sicherheitsleistung=bond', 'eilantrag=urgent motion', 'richterliche=judicial', 'stellung=position', 'opportunitatsprinzip=prosecutorial discretion',
+    'abgekurztes=abbreviated', 'ausgang=outcome', 'verlegungen=transfers', 'rechtskraft=final judgment', 'auftauchen=appear', 'stockt=stalled',
+    'treiben=push', 'voran=forward', 'einhaltung=compliance', 'gescheiterten=failed', 'gescheitert=failed', 'auftaucht=appears',
+    'worte=words', 'schriften=writings', 'steuerdelikten=tax crimes', 'vermogenseinziehung=asset forfeiture', 'besteht=exists', 'razzien=raids',
+    'aufsichtsstellen=regulators', 'ubergriffen=abuse', 'erlitten=suffered', 'zugefugt=inflicted', 'einplant=plans', 'angeordnet=ordered',
+    'dekret=decree', 'anzufechten=challenge', 'erbringt=provides', 'stromversorger=power company', 'durchgebrannter=burned out', 'vorwurf=accusation',
+    'irregularen=irregular', 'anschlusses=connection', 'nachforderung=back charge', 'stromversorgers=power company', 'eilverfahren=summary proceedings', 'aufspuren=trace',
+    'ergangenes=issued', 'ladung=summons', 'wiederbelebung=revival', 'stockenden=stalled', 'berufstrager=professionals', 'ereignissen=events',
+    'aufstellung=list', 'gruppen=groups', 'organisieren=organize', 'betroffene=affected', 'desselben=same', 'anbieters=provider',
+    'derselben=same', 'vorzugehen=take action', 'ergebnisse=results', 'sofortiges=immediate', 'eingreifen=intervention', 'zahlenden=paying',
+    'bemessung=assessment', 'anordnung=order', 'industrielle=industrial', 'schutzgebiete=protected areas', 'stillstehendes=idle', 'begrenztem=limited',
+    'umgeht=circumvents', 'einbindung=involvement', 'anwaltliche=legal', 'unterzeichnung=signing', 'rechtsvortrage=legal talks', 'zugeschnitten=tailored',
+    'berufskammern=professional associations', 'ingenieuren=engineers', 'berufstragern=professionals', 'leibrente=life annuity', 'absicherung=protection', 'beteiligung=participation',
+    'familiengrufte=family tombs', 'umbettungen=reburials', 'familiengruft=family tomb', 'zuruckwollen=want back', 'verursachten=caused', 'spielberechtigung=eligibility',
+    'verbandswahlen=association elections', 'kiosken=kiosks', 'halter=holder', 'schildern=signs'
+  ].join('|');
+  MORE6.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2 && !W[kv[0].trim()]) add(kv[1].trim(), kv[0].trim()); });
   // "sie" and "ihr" written small inside a sentence are she/her; the polite "Sie" (a capital, or right after the verb
   // that opens a question: "können sie") is you. pronouns() marks the small ones before the text is lowered.
   add('she', 'zsie'); add('her', 'zihr zihre zihren zihrem zihrer zihres'); add('them', 'zihnen');
@@ -2656,15 +2822,22 @@
   // A compound: the longest known last part, and a known first part ("scheidungs|anwalt", "miet|vertrag")
   var part = function (x) { return x.length >= 4 && W[x] && !FN[x] && !/^\d+$/.test(W[x]) ? W[x] : null; };
   var split = function (w) {
-    w = deDigraph(w);
+    var d = deDigraph(w);
+    var d2 = w.replace(/ae/g, 'a').replace(/oe/g, 'o');   // "steuer" keeps its ue
+    return split0(w) || (d2 !== w ? split0(d2) : null) || (d !== w && d !== d2 ? split0(d) : null);
+  };
+  var split0 = function (w) {
     if (w.length < 8) return null;
     for (var i = 3; i <= w.length - 4; i++) {
-      var tail = part(w.slice(i)) || part(w.slice(i).replace(/(en|n|e|s|es|er)$/, ''));
+      // "sch" is one sound: "partner|schaft" never splits as "partnersc|haft"
+      if (/c$/.test(w.slice(0, i)) && w[i] === 'h') continue;
+      var tw = w.slice(i), tail = part(tw) ? tw : (part(tw.replace(/(en|n|e|s|es|er)$/, '')) ? tw.replace(/(en|n|e|s|es|er)$/, '') : null);
       if (!tail) continue;
+      tail = W[tail];
       var head = w.slice(0, i), hw = null;
       [head, head.replace(/s$/, ''), head.replace(/(en|n|e)$/, '')].some(function (h) { hw = part(h) || (h.length >= 4 && !FN[h] ? find(h) : null); return hw; });
       if (hw) return hw + ' ' + tail;
-      if (i >= 5) return head + ' ' + tail;   // an unknown first part is kept as written
+      if (i >= 5 && tw.length >= 6) return head + ' ' + tail;   // an unknown first part is kept as written, before a long known last part
     }
     return null;
   };
