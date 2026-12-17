@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
   // Result messages stay in view wherever the page lands, and can be closed
   document.querySelectorAll('.flash-toast').forEach((t) => {
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang !== 'es' ? 'Close' : 'Cerrar');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', ldT('Cerrar', 'Close', 'Schließen'));
     x.addEventListener('click', () => t.remove()); t.appendChild(x);
     if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 6000);
     t.addEventListener('animationend', (e) => { if (e.animationName === 'toast-out' && t.classList.contains('is-leaving')) t.remove(); });
@@ -468,12 +468,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const meter = document.createElement('div'); meter.className = 'pw-meter'; meter.setAttribute('aria-live', 'polite');
     const bar = document.createElement('i'), label = document.createElement('span'); meter.appendChild(bar); meter.appendChild(label);
     (input.closest('.pw-wrap') || input).after(meter);
-    const en = document.documentElement.lang !== 'es', min = Number(input.getAttribute('minlength')) || 10;
+    const min = Number(input.getAttribute('minlength')) || 10;
     input.addEventListener('input', () => {
       const v = input.value, kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]/].filter((re) => re.test(v)).length;
       const level = !v ? 0 : v.length < min ? 1 : (v.length >= 14 && kinds >= 2) || (v.length >= 12 && kinds >= 3) ? 3 : 2;
       meter.className = 'pw-meter pw-' + level;
-      label.textContent = ['', en ? 'Too short: ' + (min - v.length) + ' more' : 'Muy corta: faltan ' + (min - v.length), en ? 'Good' : 'Bien', en ? 'Strong' : 'Fuerte'][level];
+      label.textContent = ['', ldT('Muy corta: faltan ' + (min - v.length), 'Too short: ' + (min - v.length) + ' more', 'Zu kurz: noch ' + (min - v.length) + ' Zeichen'), ldT('Bien', 'Good', 'Gut'), ldT('Fuerte', 'Strong', 'Stark')][level];
     });
   });
 
@@ -556,17 +556,15 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.toggle('is-searching', !!q);
       let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
       if (!count) { count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('aria-live', 'polite'); box.closest('label, .field, div').after(count); }
-      const en = document.documentElement.lang !== 'es';
-      count.textContent = !q ? '' : shown === 0 ? (en ? 'No results. Try another word.' : 'Sin resultados. Pruebe con otra palabra.')
-        : loose ? (en ? 'Nothing matches every word. These come closest:' : 'Nada coincide con todas sus palabras. Esto es lo más parecido:')
-        : shown === 1 ? (en ? '1 result' : '1 resultado') : shown + (en ? ' results' : ' resultados');
+      count.textContent = !q ? '' : shown === 0 ? ldT('Sin resultados. Pruebe con otra palabra.', 'No results. Try another word.', 'Keine Ergebnisse. Versuchen Sie ein anderes Wort.')
+        : loose ? ldT('Nada coincide con todas sus palabras. Esto es lo más parecido:', 'Nothing matches every word. These come closest:', 'Nichts passt zu allen Wörtern. Dies kommt am nächsten:')
+        : shown === 1 ? ldT('1 resultado', '1 result', '1 Ergebnis') : shown + ldT(' resultados', ' results', ' Ergebnisse');
       // With only near matches, the way to a lawyer shows too
       if (none) none.hidden = !q || (shown > 0 && !loose);
     });
   });
 
   // Uploads: tap or drop a file and it sends itself
-  const lang = (document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang);
   const okExt = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i;
   document.querySelectorAll('form[data-drop]').forEach((form) => {
     const input = form.querySelector('input[type=file]');
@@ -598,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!e.lengthComputable) return;
         const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
         bar.firstChild.value = pct; bar.lastChild.textContent = pct + '%';
-        if (pct === 100) title.textContent = lang !== 'es' ? 'Saving it safely…' : 'Guardándolo de forma segura…';
+        if (pct === 100) title.textContent = ldT('Guardándolo de forma segura…', 'Saving it safely…', 'Wird sicher gespeichert…');
       });
       x.addEventListener('load', () => {
         let to = null;
@@ -610,18 +608,18 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         fail(x.status === 403
-          ? (lang !== 'es' ? 'The page had been open for a long time, so the file was not saved. Reload the page and try again.' : 'La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.')
-          : (lang !== 'es' ? 'The file was not saved. Please try again; if it happens again, send your lawyer a message.' : 'El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.'));
+          ? ldT('La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.', 'The page had been open for a long time, so the file was not saved. Reload the page and try again.', 'Die Seite war lange geöffnet, daher wurde die Datei nicht gespeichert. Laden Sie die Seite neu und versuchen Sie es noch einmal.')
+          : ldT('El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.', 'The file was not saved. Please try again; if it happens again, send your lawyer a message.', 'Die Datei wurde nicht gespeichert. Bitte versuchen Sie es noch einmal; falls es wieder passiert, schreiben Sie Ihrer Anwältin oder Ihrem Anwalt eine Nachricht.'));
       });
-      x.addEventListener('error', () => fail(lang !== 'es' ? 'The connection dropped and the file was not saved. Check your internet and try again.' : 'Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.'));
+      x.addEventListener('error', () => fail(ldT('Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.', 'The connection dropped and the file was not saved. Check your internet and try again.', 'Die Verbindung wurde unterbrochen und die Datei nicht gespeichert. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.')));
       x.send(new FormData(form));
     };
     const send = () => {
       const f = input.files[0];
       if (!f) return;
       const bad = !typeOk(f.name)
-        ? (lang !== 'es' ? 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.') : 'Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'))
-        : f.size > max ? (lang !== 'es' ? 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.') : '';
+        ? ldT('Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'), 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.'), 'Dieser Dateityp wird hier nicht angenommen. Verwenden Sie ein Foto oder ein PDF' + (office ? ' oder eine Word- oder Excel-Datei.' : '.'))
+        : f.size > max ? ldT('Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.', 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.', 'Diese Datei ist größer als ' + mb + ' MB. Versuchen Sie es mit einem kleineren Foto oder einem PDF.') : '';
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
       if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
       error.hidden = true;
@@ -629,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
       form.classList.add('busy');
       icon.textContent = '⏳';
-      title.textContent = (lang !== 'es' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
+      title.textContent = ldT('Subiendo ', 'Uploading ', 'Wird hochgeladen: ') + f.name + '…';
       liaLine(guide, 'uploading', f.name);
       upload();
     };
@@ -739,12 +737,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Password boxes: a button to show what was typed
-  const es = document.documentElement.lang === 'es';
   document.querySelectorAll('input[type=password]').forEach((input) => {
     const wrap = document.createElement('div'); wrap.className = 'pw-wrap';
     input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pw-toggle';
-    const set = (shown) => { input.type = shown ? 'text' : 'password'; b.textContent = shown ? '🙈' : '👁️'; b.setAttribute('aria-label', shown ? (es ? 'Ocultar contraseña' : 'Hide password') : (es ? 'Mostrar contraseña' : 'Show password')); b.setAttribute('aria-pressed', String(shown)); };
+    const set = (shown) => { input.type = shown ? 'text' : 'password'; b.textContent = shown ? '🙈' : '👁️'; b.setAttribute('aria-label', shown ? ldT('Ocultar contraseña', 'Hide password', 'Passwort verbergen') : ldT('Mostrar contraseña', 'Show password', 'Passwort anzeigen')); b.setAttribute('aria-pressed', String(shown)); };
     b.addEventListener('click', () => set(input.type === 'password')); set(false);
     wrap.appendChild(b);
   });
@@ -1193,7 +1190,6 @@ try {
 // UX agent 1: the first-time visitor's path (intake picker, sign-in, register, forgot, reset)
 (function () {
   'use strict';
-  var en = document.documentElement.lang !== 'es';
   var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -1455,7 +1451,7 @@ try {
       var pw = form.querySelector('input[name="password"]');
       if (pw) {
         // Caps Lock is the usual reason a correct password is refused
-        var caps = el('p', 'ux1-caps', en ? 'Caps Lock is on.' : 'Las mayúsculas están activadas (Bloq Mayús).');
+        var caps = el('p', 'ux1-caps', ldT('Las mayúsculas están activadas (Bloq Mayús).', 'Caps Lock is on.', 'Die Feststelltaste ist aktiviert.'));
         caps.hidden = true; caps.setAttribute('role', 'status');
         var hostField = pw.closest('.field') || pw.parentNode; hostField.appendChild(caps);
         var check = function (e) { if (e.getModifierState) caps.hidden = !e.getModifierState('CapsLock'); };
@@ -1463,7 +1459,7 @@ try {
         pw.addEventListener('blur', function () { caps.hidden = true; });
         // After an error the password box comes back empty: say so instead of leaving it to be discovered
         if (document.querySelector('[data-errors]') && !pw.value && pw.autocomplete === 'new-password') {
-          var again = el('p', 'ux1-again', en ? 'For your security we did not keep the password: please type it again.' : 'Por seguridad no conservamos la contraseña: escríbala de nuevo.');
+          var again = el('p', 'ux1-again', ldT('Por seguridad no conservamos la contraseña: escríbala de nuevo.', 'For your security we did not keep the password: please type it again.', 'Zu Ihrer Sicherheit haben wir das Passwort nicht gespeichert: Bitte geben Sie es erneut ein.'));
           again.id = 'ux1-again'; hostField.appendChild(again);
           pw.setAttribute('aria-describedby', ((pw.getAttribute('aria-describedby') || '') + ' ux1-again').trim());
           pw.addEventListener('input', function () { again.remove(); }, { once: true });
@@ -1608,7 +1604,7 @@ try {
       if (diff === 0) tz.textContent = '🌎 ' + tz.textContent.replace(/^🌎\s*/, '') + ' ' + tz.dataset.same;
       else {
         const abs = Math.abs(diff), h = Math.floor(abs / 60), m = abs % 60;
-        const dur = (h ? h + ' ' + (lang !== 'es' ? (h === 1 ? 'hour' : 'hours') : (h === 1 ? 'hora' : 'horas')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
+        const dur = (h ? h + ' ' + (h === 1 ? ldT('hora', 'hour', 'Stunde') : ldT('horas', 'hours', 'Stunden')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
         tz.textContent = '🌎 ' + (diff > 0 ? tz.dataset.ahead : tz.dataset.behind).replace('{d}', dur).replace('{z}', zoneCity() || '?');
         tz.classList.add('is-away');
       }
@@ -1687,10 +1683,10 @@ try {
     document.querySelectorAll('form[action^="/portal/consultas/"][action$="/cancelar"]').forEach((f) => {
       const id = (f.getAttribute('action').match(/consultas\/(\d+)\/cancelar/) || [])[1];
       if (!id || f.querySelector('.ux4-change')) return;
-      if (!f.dataset.confirm) f.dataset.confirm = lang !== 'es' ? 'Cancel this consultation? The time will be offered to other clients.' : '¿Cancelar esta consulta? El horario quedará libre para otros clientes.';
+      if (!f.dataset.confirm) f.dataset.confirm = ldT('¿Cancelar esta consulta? El horario quedará libre para otros clientes.', 'Cancel this consultation? The time will be offered to other clients.', 'Diese Beratung absagen? Der Termin wird dann für andere Mandanten frei.');
       const a = document.createElement('a');
       a.className = 'ux4-change'; a.href = '/portal/consulta?cambiar=' + id;
-      a.textContent = lang !== 'es' ? 'Change day or time' : 'Cambiar día u hora';
+      a.textContent = ldT('Cambiar día u hora', 'Change day or time', 'Tag oder Uhrzeit ändern');
       const btn = f.querySelector('button');
       f.insertBefore(a, btn);
     });
@@ -1809,8 +1805,6 @@ try {
 // UX agent 6: the lawyer's working screens (one case, consultations)
 (function () {
   'use strict';
-  var en = document.documentElement.lang !== 'es';
-  var t = function (es, e) { return en ? e : es; };
   var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
   var fmt = function (n, cur) { return (cur === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(n); };
   // Same reading of amounts as the server (src/format.js parseAmount)
@@ -1849,8 +1843,8 @@ try {
       if (el.type === 'radio' || el.type === 'checkbox' || el.dataset.ux6Noted) return;
       var form = el.closest('form'); if (!form || form.querySelector('.ux6-restored')) return;
       var p = document.createElement('p'); p.className = 'ux6-restored'; p.setAttribute('role', 'status');
-      p.textContent = '↩︎ ' + t('Recuperamos lo que estaba escribiendo aquí; aún no se ha enviado. ', 'We brought back what you were writing here; it has not been sent yet. ');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = t('Descartar', 'Discard');
+      p.textContent = '↩︎ ' + ldT('Recuperamos lo que estaba escribiendo aquí; aún no se ha enviado. ', 'We brought back what you were writing here; it has not been sent yet. ', 'Wir haben wiederhergestellt, was Sie hier geschrieben hatten; es wurde noch nicht gesendet. ');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = ldT('Descartar', 'Discard', 'Verwerfen');
       b.addEventListener('click', function () {
         [].forEach.call(form.querySelectorAll('input, textarea, select'), function (f) {
           if (fields.indexOf(f) < 0) return; store.del(keyOf(f));
@@ -1885,24 +1879,24 @@ try {
         out.hidden = false; out.className = 'ux6-fee-preview';
         if (!amount.value.trim()) { out.hidden = true; delete btn.dataset.confirm; return; }
         if (!isFinite(n) || n <= 0 || n > 1e9) {
-          out.classList.add('is-bad'); out.textContent = '✋ ' + t('No se entiende el monto. Escríbalo solo con números, por ejemplo 50000.', 'The amount is not clear. Type digits only, for example 50000.');
+          out.classList.add('is-bad'); out.textContent = '✋ ' + ldT('No se entiende el monto. Escríbalo solo con números, por ejemplo 50000.', 'The amount is not clear. Type digits only, for example 50000.', 'Der Betrag ist nicht eindeutig. Geben Sie nur Ziffern ein, zum Beispiel 50000.');
           amount.setAttribute('aria-invalid', 'true'); delete btn.dataset.confirm; return;
         }
         amount.removeAttribute('aria-invalid');
-        var name = c === 'USD' ? t('dólares estadounidenses', 'US dollars') : t('pesos dominicanos', 'Dominican pesos');
-        if (c === 'USD' && n >= 20000) warn.push(t('Es un monto alto para dólares. ¿Seguro que no son pesos?', 'That is a large amount for dollars. Are you sure it is not pesos?'));
-        if (c === 'DOP' && n < 500) warn.push(t('Es un monto muy bajo para pesos. ¿Falta algún cero, o son dólares?', 'That is a very low amount for pesos. Is a zero missing, or is it dollars?'));
+        var name = c === 'USD' ? ldT('dólares estadounidenses', 'US dollars', 'US-Dollar') : ldT('pesos dominicanos', 'Dominican pesos', 'Dominikanische Pesos');
+        if (c === 'USD' && n >= 20000) warn.push(ldT('Es un monto alto para dólares. ¿Seguro que no son pesos?', 'That is a large amount for dollars. Are you sure it is not pesos?', 'Das ist ein hoher Betrag für Dollar. Sind Sie sicher, dass es nicht Pesos sind?'));
+        if (c === 'DOP' && n < 500) warn.push(ldT('Es un monto muy bajo para pesos. ¿Falta algún cero, o son dólares?', 'That is a very low amount for pesos. Is a zero missing, or is it dollars?', 'Das ist ein sehr niedriger Betrag für Pesos. Fehlt eine Null, oder sind es Dollar?'));
         var ref = prev && prevCur === c ? prev : (c === 'DOP' ? pub : 0);
-        if (ref && (n >= ref * 5 || n * 5 <= ref)) warn.push(t('Es muy distinto de ' + fmt(ref, c) + (ref === prev ? ', el monto anterior.' : ', el precio publicado.'), 'It is very different from ' + fmt(ref, c) + (ref === prev ? ', the previous amount.' : ', the published price.')));
-        if (prev && prevCur !== c && n === prev) warn.push(t('Cambió la moneda pero no el número.', 'You changed the currency but not the number.'));
-        out.textContent = '👁 ' + t('El cliente verá: ', 'The client will see: ');
+        if (ref && (n >= ref * 5 || n * 5 <= ref)) warn.push(ldT('Es muy distinto de ' + fmt(ref, c) + (ref === prev ? ', el monto anterior.' : ', el precio publicado.'), 'It is very different from ' + fmt(ref, c) + (ref === prev ? ', the previous amount.' : ', the published price.'), 'Das weicht stark von ' + fmt(ref, c) + (ref === prev ? ' ab, dem bisherigen Betrag.' : ' ab, dem veröffentlichten Preis.')));
+        if (prev && prevCur !== c && n === prev) warn.push(ldT('Cambió la moneda pero no el número.', 'You changed the currency but not the number.', 'Sie haben die Währung geändert, aber nicht die Zahl.'));
+        out.textContent = '👁 ' + ldT('El cliente verá: ', 'The client will see: ', 'Der Mandant sieht: ');
         var strong = document.createElement('strong'); strong.textContent = fmt(n, c); out.appendChild(strong);
         out.appendChild(document.createTextNode(' (' + name + ')'));
         warn.forEach(function (w) { var s = document.createElement('span'); s.className = 'ux6-fee-warn'; s.textContent = '⚠️ ' + w; out.appendChild(s); });
         if (warn.length) out.classList.add('is-warn');
-        btn.dataset.confirm = t('¿Enviar a ' + fee.dataset.client + ' honorarios de ' + fmt(n, c) + ' (' + name + ')?', 'Send ' + fee.dataset.client + ' a fee of ' + fmt(n, c) + ' (' + name + ')?')
+        btn.dataset.confirm = ldT('¿Enviar a ' + fee.dataset.client + ' honorarios de ' + fmt(n, c) + ' (' + name + ')?', 'Send ' + fee.dataset.client + ' a fee of ' + fmt(n, c) + ' (' + name + ')?', 'An ' + fee.dataset.client + ' ein Honorar von ' + fmt(n, c) + ' (' + name + ') senden?')
           + (warn.length ? '\n\n⚠️ ' + warn.join('\n⚠️ ') : '')
-          + '\n\n' + (fee.dataset.accepted ? t('Ya había contratado: tendrá que aceptar de nuevo. ', 'They had already hired: they must accept again. ') : '') + t('Se le avisa por correo.', 'They are notified by email.');
+          + '\n\n' + (fee.dataset.accepted ? ldT('Ya había contratado: tendrá que aceptar de nuevo. ', 'They had already hired: they must accept again. ', 'Der Auftrag war bereits erteilt: Er muss erneut angenommen werden. ') : '') + ldT('Se le avisa por correo.', 'They are notified by email.', 'Die Benachrichtigung erfolgt per E-Mail.');
       };
       amount.addEventListener('input', function () { touched = true; check(); }); cur.addEventListener('change', check);
       // Leaving the field tidies the number so a slip is easy to spot
@@ -1918,10 +1912,10 @@ try {
         var r = st.querySelector('input[name="status"]:checked'); if (!r) return;
         if (hint) hint.textContent = r.dataset.sees;
         var changed = r.value !== st.dataset.current, hasNote = !!note.value.trim();
-        sbtn.textContent = changed ? label : hasNote ? t('Publicar nota y avisar al cliente', 'Post note and notify the client') : label;
+        sbtn.textContent = changed ? label : hasNote ? ldT('Publicar nota y avisar al cliente', 'Post note and notify the client', 'Notiz veröffentlichen und Mandanten benachrichtigen') : label;
         sbtn.disabled = !changed && !hasNote;
-        sbtn.title = sbtn.disabled ? t('Elija otro estado o escriba una nota', 'Choose another status or write a note') : '';
-        if (changed && (r.value === 'closed' || r.value === 'completed')) st.dataset.confirm = t('¿Marcar el caso como «' + r.dataset.sees + '»? ' + st.dataset.client + ' lo verá así y recibe un correo. Puede volver a cambiarlo después.', 'Mark the case as “' + r.dataset.sees + '”? ' + st.dataset.client + ' will see it and gets an email. You can change it back later.');
+        sbtn.title = sbtn.disabled ? ldT('Elija otro estado o escriba una nota', 'Choose another status or write a note', 'Wählen Sie einen anderen Status oder schreiben Sie eine Notiz') : '';
+        if (changed && (r.value === 'closed' || r.value === 'completed')) st.dataset.confirm = ldT('¿Marcar el caso como «' + r.dataset.sees + '»? ' + st.dataset.client + ' lo verá así y recibe un correo. Puede volver a cambiarlo después.', 'Mark the case as “' + r.dataset.sees + '”? ' + st.dataset.client + ' will see it and gets an email. You can change it back later.', 'Den Fall als „' + r.dataset.sees + '“ markieren? ' + st.dataset.client + ' sieht ihn so und erhält eine E-Mail. Sie können es später wieder ändern.');
         else delete st.dataset.confirm;
       };
       st.addEventListener('change', sync); st.addEventListener('input', sync); sync();
@@ -1935,7 +1929,7 @@ try {
         var picks = [].map.call(ask.querySelectorAll('.ux6-picks input:checked'), function (i) { return i.parentNode.textContent.trim(); });
         if (what.value.trim()) picks.push(what.value.trim());
         abtn.disabled = !picks.length;
-        if (picks.length) ask.dataset.confirm = t('¿Pedir esto al cliente?', 'Ask the client for this?') + '\n\n• ' + picks.join('\n• ') + '\n\n' + t('Se le avisa por correo y el caso pasa a «Esperando al cliente».', 'They are notified by email and the case moves to “Waiting on client”.');
+        if (picks.length) ask.dataset.confirm = ldT('¿Pedir esto al cliente?', 'Ask the client for this?', 'Dies beim Mandanten anfordern?') + '\n\n• ' + picks.join('\n• ') + '\n\n' + ldT('Se le avisa por correo y el caso pasa a «Esperando al cliente».', 'They are notified by email and the case moves to “Waiting on client”.', 'Die Benachrichtigung erfolgt per E-Mail, und der Fall wechselt zu „Wartet auf Mandanten“.');
         else delete ask.dataset.confirm;
       };
       ask.addEventListener('input', syncAsk); ask.addEventListener('change', syncAsk); syncAsk();
@@ -1966,12 +1960,12 @@ try {
       var v = input ? input.value.trim() : '';
       if (input) {
         var bad = v && !valid(v);
-        if (bad) { input.setAttribute('aria-invalid', 'true'); help.classList.add('is-bad'); help.textContent = '✋ ' + t('Ese enlace no está completo. Debe empezar con https:// y no llevar espacios.', 'That link is not complete. It must start with https:// and have no spaces.'); }
-        else { input.removeAttribute('aria-invalid'); help.classList.remove('is-bad'); help.textContent = v && v !== input.dataset.saved ? '✅ ' + t('Enlace válido: ', 'Valid link: ') + new URL(v).hostname : base; }
-        input.setCustomValidity(bad ? t('Pegue el enlace completo, que empiece con https://', 'Paste the full link, starting with https://') : '');
-        if (form.dataset.status === 'confirmed') { go.disabled = v === input.dataset.saved; go.textContent = !v && input.dataset.saved ? t('Quitar enlace y avisar', 'Remove link and notify') : label; }
+        if (bad) { input.setAttribute('aria-invalid', 'true'); help.classList.add('is-bad'); help.textContent = '✋ ' + ldT('Ese enlace no está completo. Debe empezar con https:// y no llevar espacios.', 'That link is not complete. It must start with https:// and have no spaces.', 'Dieser Link ist nicht vollständig. Er muss mit https:// beginnen und darf keine Leerzeichen enthalten.'); }
+        else { input.removeAttribute('aria-invalid'); help.classList.remove('is-bad'); help.textContent = v && v !== input.dataset.saved ? '✅ ' + ldT('Enlace válido: ', 'Valid link: ', 'Gültiger Link: ') + new URL(v).hostname : base; }
+        input.setCustomValidity(bad ? ldT('Pegue el enlace completo, que empiece con https://', 'Paste the full link, starting with https://', 'Fügen Sie den vollständigen Link ein, beginnend mit https://') : '');
+        if (form.dataset.status === 'confirmed') { go.disabled = v === input.dataset.saved; go.textContent = !v && input.dataset.saved ? ldT('Quitar enlace y avisar', 'Remove link and notify', 'Link entfernen und benachrichtigen') : label; }
       }
-      if (form.dataset.status === 'requested' && form.dataset.mode === 'video' && !v) go.dataset.confirm = t('¿Confirmar la videollamada con ' + form.dataset.client + ' sin enlace todavía? Se le avisa por correo ahora; podrá agregar el enlace después.', 'Confirm the video call with ' + form.dataset.client + ' with no link yet? They are notified by email now; you can add the link later.');
+      if (form.dataset.status === 'requested' && form.dataset.mode === 'video' && !v) go.dataset.confirm = ldT('¿Confirmar la videollamada con ' + form.dataset.client + ' sin enlace todavía? Se le avisa por correo ahora; podrá agregar el enlace después.', 'Confirm the video call with ' + form.dataset.client + ' with no link yet? They are notified by email now; you can add the link later.', 'Den Videoanruf mit ' + form.dataset.client + ' ohne Link bestätigen? Die Benachrichtigung per E-Mail erfolgt jetzt; den Link können Sie später hinzufügen.');
       else delete go.dataset.confirm;
     };
     if (input) {
@@ -2023,7 +2017,7 @@ try {
       if (q) {
         var n = cards.filter(function (c) { return !c.hidden; }).length;
         count.appendChild(document.createTextNode((n === 1 ? count.dataset.one : count.dataset.many.replace('{n}', n)) + ' '));
-        var all = el('button', '', document.documentElement.lang !== 'es' ? 'Show all' : 'Ver todas'); all.type = 'button';
+        var all = el('button', '', ldT('Ver todas', 'Show all', 'Alle anzeigen')); all.type = 'button';
         all.addEventListener('click', function () { input.value = ''; fire(); input.focus(); });
         count.appendChild(all);
       }
@@ -2076,7 +2070,7 @@ try {
   (function () {
     var form = document.querySelector('[data-ux7-form]');
     if (!form) return;
-    var d = form.dataset, isDoc = d.ux7Form.indexOf('doc-') === 0, key = PREFIX + d.ux7Form, en = d.ux7Lang === 'en';
+    var d = form.dataset, isDoc = d.ux7Form.indexOf('doc-') === 0, key = PREFIX + d.ux7Form;
     var fields = [].slice.call(form.querySelectorAll('.field [name]'));
     var wrapOf = function (f) { return f.closest('.field'); };
 
@@ -2104,7 +2098,7 @@ try {
       var show = function () {
         sym.textContent = symbol(w);
         var n = parseMoney(f.value);
-        p.textContent = n == null ? '' : (en ? 'It will read: ' : 'Se escribirá: ') + symbol(w) + fmt(n) + (en ? ', also spelled out in words' : ', también en letras');
+        p.textContent = n == null ? '' : ldT('Se escribirá: ', 'It will read: ', 'So wird es geschrieben: ') + symbol(w) + fmt(n) + ldT(', también en letras', ', also spelled out in words', ', auch in Worten');
       };
       f.addEventListener('input', show);
       f.addEventListener('blur', function () { var n = parseMoney(f.value); if (n != null) { f.value = fmt(n); show(); } });
@@ -2375,7 +2369,6 @@ try {
   var sev = root.querySelector('[data-t8-severance]');
   if (sev) {
     var sal = sev.querySelector('#salario'), echo = sev.querySelector('[data-t8-echo]');
-    var en = document.documentElement.lang !== 'es';
     var parse = function (v) { // mirrors src/format.js parseAmount
       var raw = String(v || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
       if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.'); else raw = raw.replace(/,/g, '');
@@ -2385,17 +2378,17 @@ try {
       if (!sal.value.trim()) { echo.textContent = ''; sal.setCustomValidity(''); return; }
       var n = parse(sal.value);
       if (isFinite(n) && n > 0) {
-        echo.textContent = (en ? 'We read it as: RD$' : 'Lo entendemos como: RD$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (en ? ' per month' : ' al mes');
+        echo.textContent = ldT('Lo entendemos como: RD$', 'We read it as: RD$', 'Wir lesen: RD$') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ldT(' al mes', ' per month', ' pro Monat');
         sal.setCustomValidity('');
       } else {
         echo.textContent = '';
-        sal.setCustomValidity(en ? 'Enter only the monthly amount, for example 45,000' : 'Escriba solo el monto mensual, por ejemplo 45,000');
+        sal.setCustomValidity(ldT('Escriba solo el monto mensual, por ejemplo 45,000', 'Enter only the monthly amount, for example 45,000', 'Geben Sie nur den Monatsbetrag ein, zum Beispiel 45,000'));
       }
     };
     sal.addEventListener('input', show); show();
     var a = sev.querySelector('#inicio'), z = sev.querySelector('#fin');
     var dates = function () {
-      z.setCustomValidity(a.value && z.value && z.value <= a.value ? (en ? 'The end date must be after the start date' : 'La fecha de salida debe ser posterior a la de ingreso') : '');
+      z.setCustomValidity(a.value && z.value && z.value <= a.value ? ldT('La fecha de salida debe ser posterior a la de ingreso', 'The end date must be after the start date', 'Das Austrittsdatum muss nach dem Eintrittsdatum liegen') : '');
     };
     a.addEventListener('change', dates); z.addEventListener('change', dates); dates();
   }
@@ -2420,8 +2413,6 @@ try {
 // UX agent 9: accessibility stopgaps applied at runtime. Each block names the source fix for the file's owner.
 (function () {
   'use strict';
-  var en = document.documentElement.lang !== 'es';
-  var t = function (es, e) { return en ? e : es; };
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // One polite live region for announcements that the page shows only visually
@@ -2443,11 +2434,11 @@ try {
   // Landmarks: content outside header/main/footer gets a named region (source: top.ejs, bottom.ejs)
   var region = function (sel, role, label) { document.querySelectorAll(sel).forEach(function (n) { if (!n.getAttribute('role')) n.setAttribute('role', role); if (label && !n.getAttribute('aria-label')) n.setAttribute('aria-label', label); }); };
   region('.lang-offer', 'region', 'Language');
-  region('.secure-strip', 'region', t('Área segura', 'Secure area'));
+  region('.secure-strip', 'region', ldT('Área segura', 'Secure area', 'Sicherer Bereich'));
   var lia = document.querySelector('body > details.lia');
-  if (lia) { var aside = document.createElement('aside'); aside.setAttribute('aria-label', lia.getAttribute('aria-label') || t('Ayuda', 'Help')); lia.parentNode.insertBefore(aside, lia); aside.appendChild(lia); }
+  if (lia) { var aside = document.createElement('aside'); aside.setAttribute('aria-label', lia.getAttribute('aria-label') || ldT('Ayuda', 'Help', 'Hilfe')); lia.parentNode.insertBefore(aside, lia); aside.appendChild(lia); }
   // A preview that scrolls must be reachable with the keyboard (source: library template views, #vista-previa)
-  document.querySelectorAll('#vista-previa').forEach(function (n) { if (n.scrollHeight > n.clientHeight + 4 && !n.hasAttribute('tabindex')) { n.tabIndex = 0; n.setAttribute('role', 'region'); n.setAttribute('aria-label', t('Vista previa del documento', 'Document preview')); } });
+  document.querySelectorAll('#vista-previa').forEach(function (n) { if (n.scrollHeight > n.clientHeight + 4 && !n.hasAttribute('tabindex')) { n.tabIndex = 0; n.setAttribute('role', 'region'); n.setAttribute('aria-label', ldT('Vista previa del documento', 'Document preview', 'Dokumentvorschau')); } });
 
   // Result message present at page load is not read by screen readers: repeat it (source: top.ejs flash)
   var flash = document.querySelector('.flash-toast p');
@@ -2463,7 +2454,7 @@ try {
     var wire = function () {
       var dlg = document.querySelector('dialog.find'); if (!dlg || wired) return; wired = true;
       var input = dlg.querySelector('input'), list = dlg.querySelector('.find-list');
-      dlg.setAttribute('aria-label', findBtn.dataset.findTitle || t('Buscar', 'Search'));
+      dlg.setAttribute('aria-label', findBtn.dataset.findTitle || ldT('Buscar', 'Search', 'Suchen'));
       list.id = list.id || 'find-list';
       input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', list.id); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-autocomplete', 'list');
       var sync = function () {
@@ -2481,7 +2472,7 @@ try {
         clearTimeout(countT);
         countT = setTimeout(function () {
           var none = list.querySelector('.find-none p');
-          say(none ? none.textContent : n === 1 ? t('1 resultado', '1 result') : n + t(' resultados', ' results'));
+          say(none ? none.textContent : n === 1 ? ldT('1 resultado', '1 result', '1 Ergebnis') : n + ldT(' resultados', ' results', ' Ergebnisse'));
         }, 500);
       }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
       sync();
@@ -2503,7 +2494,7 @@ try {
     if (document.activeElement === cur && !e.shiftKey) { e.preventDefault(); a.focus(); }
     else if (document.activeElement === a) { e.preventDefault(); cur.focus(); if (!e.shiftKey) cur.click(); }
   });
-  var tp = function () { var pop = document.getElementById('term-pop'); if (pop) pop.querySelectorAll('a').forEach(function (a) { if (a.textContent.trim() === '→') a.setAttribute('aria-label', t('Ver en el glosario: ', 'See in the glossary: ') + (a.getAttribute('aria-label') || '').replace(/^.*: /, '')); }); };
+  var tp = function () { var pop = document.getElementById('term-pop'); if (pop) pop.querySelectorAll('a').forEach(function (a) { if (a.textContent.trim() === '→') a.setAttribute('aria-label', ldT('Ver en el glosario: ', 'See in the glossary: ', 'Im Glossar ansehen: ') + (a.getAttribute('aria-label') || '').replace(/^.*: /, '')); }); };
   document.addEventListener('click', function () { setTimeout(tp, 80); });
 
   // Live conversation: new messages, "news on this case" and a lost connection are announced in words,
@@ -2514,13 +2505,13 @@ try {
       muts.forEach(function (m) { m.addedNodes.forEach(function (li) {
         if (li.nodeType !== 1 || !li.classList.contains('msg')) return;
         var who = li.querySelector('.msg-meta strong'), body = li.querySelector('.msg-body');
-        say((li.classList.contains('msg-mine') ? t('Mensaje enviado', 'Message sent') : t('Mensaje nuevo de ', 'New message from ') + (who ? who.textContent : '')) + (body && !li.classList.contains('msg-mine') ? ': ' + body.textContent.slice(0, 300) : ''));
+        say((li.classList.contains('msg-mine') ? ldT('Mensaje enviado', 'Message sent', 'Nachricht gesendet') : ldT('Mensaje nuevo de ', 'New message from ', 'Neue Nachricht von ') + (who ? who.textContent : '')) + (body && !li.classList.contains('msg-mine') ? ': ' + body.textContent.slice(0, 300) : ''));
       }); });
     }).observe(thread, { childList: true });
     var dot = thread.parentNode.querySelector('.live-dot');
     if (dot) {
-      var note = document.createElement('span'); note.hidden = true; note.textContent = t(' (sin conexión: reintentando; recargue la página si continúa)', ' (offline: retrying; reload the page if it continues)'); dot.appendChild(note);
-      new MutationObserver(function () { var off = dot.classList.contains('off'); if (off === !note.hidden) return; note.hidden = !off; if (off) say(t('Se perdió la conexión en vivo con la conversación.', 'The live connection to the conversation was lost.')); }).observe(dot, { attributes: true, attributeFilter: ['class'] });
+      var note = document.createElement('span'); note.hidden = true; note.textContent = ldT(' (sin conexión: reintentando; recargue la página si continúa)', ' (offline: retrying; reload the page if it continues)', ' (offline: neuer Versuch läuft; laden Sie die Seite neu, falls es anhält)'); dot.appendChild(note);
+      new MutationObserver(function () { var off = dot.classList.contains('off'); if (off === !note.hidden) return; note.hidden = !off; if (off) say(ldT('Se perdió la conexión en vivo con la conversación.', 'The live connection to the conversation was lost.', 'Die Live-Verbindung zum Gespräch wurde unterbrochen.')); }).observe(dot, { attributes: true, attributeFilter: ['class'] });
     }
     new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList.contains('case-news')) n.setAttribute('role', 'status'); if (n.nodeType === 1 && n.classList.contains('new-pill')) say(n.textContent.replace(/[^\p{L}\p{N} ]/gu, '').trim()); }); }); }).observe(document.body, { childList: true, subtree: true });
   }
@@ -2543,7 +2534,6 @@ try {
 (function () {
   'use strict';
   var doc = document, body = doc.body;
-  var en = doc.documentElement.lang !== 'es';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Catalog: areas collapsed to a short list, hash links open the right area ----------
@@ -2680,15 +2670,14 @@ try {
   var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
   if (!stages.length) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var en = document.documentElement.lang !== 'es';
   var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
   var SAY = {
-    pet: en ? ['Hoo-hoo… thank you!', 'That is the spot.', 'You are kind. Now, how can I help?'] : ['Uh-uh… ¡gracias!', 'Justo ahí.', 'Qué amable. Ahora dígame, ¿en qué le ayudo?'],
-    wake: en ? ['I was only resting my eyes!', 'Awake! Our office never closes.'] : ['¡Solo descansaba los ojos!', '¡Despierto! Nuestra oficina nunca cierra.'],
-    dizzy: en ? ['Whoa… everything is spinning.', 'One more and I take off!'] : ['Uy… todo me da vueltas.', '¡Una más y salgo volando!'],
-    pass: en ? ['I am not looking. Your password is yours alone.'] : ['No miro. Su contraseña es solo suya.'],
-    drag: en ? ['Hey, I can fly on my own!', 'Put me down gently, please.'] : ['¡Eh, que yo vuelo solo!', 'Bájeme con cuidado, por favor.'],
-    worry: en ? ['Something is missing. Look at the field marked in red.'] : ['Falta algo. Mire el campo marcado en rojo.']
+    pet: ldT(['Uh-uh… ¡gracias!', 'Justo ahí.', 'Qué amable. Ahora dígame, ¿en qué le ayudo?'], ['Hoo-hoo… thank you!', 'That is the spot.', 'You are kind. Now, how can I help?'], ['Hu-hu… danke!', 'Genau da.', 'Wie freundlich. Nun sagen Sie mir: Wie kann ich helfen?']),
+    wake: ldT(['¡Solo descansaba los ojos!', '¡Despierto! Nuestra oficina nunca cierra.'], ['I was only resting my eyes!', 'Awake! Our office never closes.'], ['Ich habe nur kurz die Augen ausgeruht!', 'Wach! Unser Büro schließt nie.']),
+    dizzy: ldT(['Uy… todo me da vueltas.', '¡Una más y salgo volando!'], ['Whoa… everything is spinning.', 'One more and I take off!'], ['Oh… alles dreht sich.', 'Noch einmal, und ich fliege davon!']),
+    pass: ldT(['No miro. Su contraseña es solo suya.'], ['I am not looking. Your password is yours alone.'], ['Ich schaue nicht hin. Ihr Passwort gehört nur Ihnen.']),
+    drag: ldT(['¡Eh, que yo vuelo solo!', 'Bájeme con cuidado, por favor.'], ['Hey, I can fly on my own!', 'Put me down gently, please.'], ['He, ich kann allein fliegen!', 'Bitte setzen Sie mich sanft ab.']),
+    worry: ldT(['Falta algo. Mire el campo marcado en rojo.'], ['Something is missing. Look at the field marked in red.'], ['Es fehlt etwas. Sehen Sie sich das rot markierte Feld an.'])
   };
   var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
 

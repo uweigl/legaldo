@@ -306,7 +306,7 @@
     ['bank', null],
     ['state', /\b(dgii|tss|jce|migracion|ayuntamiento|alcaldia|ministerio( de \w+)?|procuraduria|fiscalia|policia|amet|digesett|tribunal|juzgado|the (police|court|government))\b/]
   ];
-  var ROLE_NAME = { employer: ['el empleador', 'the employer'], landlord: ['el propietario', 'the landlord'], tenant: ['el inquilino', 'the tenant'], ex: ['la expareja', 'the former partner'], spouse: ['el cónyuge o pareja', 'the spouse or partner'], deceased: ['la persona fallecida', 'the deceased'], debtor: ['quien debe', 'the debtor'], insurer: ['la aseguradora', 'the insurer'], bank: ['el banco', 'the bank'], state: ['una entidad pública', 'a public body'] };
+  var ROLE_NAME = { employer: ['el empleador', 'the employer', 'der Arbeitgeber'], landlord: ['el propietario', 'the landlord', 'der Vermieter'], tenant: ['el inquilino', 'the tenant', 'der Mieter'], ex: ['la expareja', 'the former partner', 'der frühere Partner'], spouse: ['el cónyuge o pareja', 'the spouse or partner', 'der Ehegatte oder Partner'], deceased: ['la persona fallecida', 'the deceased', 'die verstorbene Person'], debtor: ['quien debe', 'the debtor', 'der Schuldner'], insurer: ['la aseguradora', 'the insurer', 'die Versicherung'], bank: ['el banco', 'the bank', 'die Bank'], state: ['una entidad pública', 'a public body', 'eine Behörde'] };
   var WORDN = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
   // What a sum is for, from the words just before or after it.
   var PURPOSE = [
@@ -318,7 +318,7 @@
     ['pension', /(pension|manutencion|support)/],
     ['dano', /(dano|perdida|gastos medicos|reparacion|damage|repair|medical)/]
   ];
-  var PURPOSE_NAME = { salario: ['salario', 'salary'], alquiler: ['alquiler', 'rent'], deposito: ['depósito', 'deposit'], deuda: ['deuda o préstamo', 'debt or loan'], precio: ['precio', 'price'], pension: ['pensión', 'support'], dano: ['daños o gastos', 'damage or costs'] };
+  var PURPOSE_NAME = { salario: ['salario', 'salary', 'Gehalt'], alquiler: ['alquiler', 'rent', 'Miete'], deposito: ['depósito', 'deposit', 'Kaution'], deuda: ['deuda o préstamo', 'debt or loan', 'Schuld oder Darlehen'], precio: ['precio', 'price', 'Preis'], pension: ['pensión', 'support', 'Unterhalt'], dano: ['daños o gastos', 'damage or costs', 'Schäden oder Kosten'] };
   // A date ahead of today only counts with words that look forward: a hearing, a deadline, "tengo hasta".
   var AHEAD = /(audiencia|vence|vencimiento|plazo|tengo hasta|hasta el|cita|citacion|me citan|juicio|desalojo|lanzamiento|subasta|proxim\w*|el que viene|hearing|deadline|due|court|until|next|appointment|eviction|auction)/;
   var EVENT = [
@@ -328,7 +328,7 @@
     ['vencimiento', /(vence|vencimiento|plazo|tengo hasta|deadline|expir\w*|due)/], ['notificacion', /(notific\w*|alguacil|acto|intimacion|citacion|me citan|summons|served)/],
     ['firma', /(firm\w*|sign\w*)/], ['pago', /(pag\w*|transfer\w*|paid)/], ['desalojo', /(desaloj\w*|lanzamiento|evict\w*)/], ['compra', /(compr\w*|bought)/], ['venta', /(vend\w*|sold)/]
   ];
-  var EVENT_NAME = { despido: ['despido', 'dismissal'], renuncia: ['renuncia', 'resignation'], inicio: ['inicio', 'start'], fallecimiento: ['fallecimiento', 'death'], accidente: ['accidente', 'accident'], audiencia: ['audiencia', 'hearing'], vencimiento: ['vencimiento o plazo', 'deadline'], notificacion: ['notificación', 'notice served'], firma: ['firma', 'signing'], pago: ['pago', 'payment'], desalojo: ['desalojo', 'eviction'], compra: ['compra', 'purchase'], venta: ['venta', 'sale'] };
+  var EVENT_NAME = { despido: ['despido', 'dismissal', 'Kündigung'], renuncia: ['renuncia', 'resignation', 'Eigenkündigung'], inicio: ['inicio', 'start', 'Beginn'], fallecimiento: ['fallecimiento', 'death', 'Todesfall'], accidente: ['accidente', 'accident', 'Unfall'], audiencia: ['audiencia', 'hearing', 'Gerichtstermin'], vencimiento: ['vencimiento o plazo', 'deadline', 'Frist'], notificacion: ['notificación', 'notice served', 'Zustellung'], firma: ['firma', 'signing', 'Unterzeichnung'], pago: ['pago', 'payment', 'Zahlung'], desalojo: ['desalojo', 'eviction', 'Räumung'], compra: ['compra', 'purchase', 'Kauf'], venta: ['venta', 'sale', 'Verkauf'] };
   var MONTH_RE = '(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)';
   var EN_MONTH_RE = '(january|february|march|april|may|june|july|august|september|october|november|december)';
   function sentences(t) { return t.split(/[.;!?\n]+|,\s+(?=(y |pero |luego |despues |and |but |then ))/).filter(function (x) { return x && x.trim().length > 2; }); }
@@ -427,15 +427,21 @@
   }
 
   // ---- 1d. Saying back what he understood -----------------------------------------------------------
-  var TOPIC_NAME = { trabajo: ['un asunto de trabajo', 'a work matter'], alquiler: ['un alquiler', 'a rental'], familia: ['un asunto de familia', 'a family matter'], herencia: ['una herencia', 'an inheritance'], deuda: ['una deuda', 'a debt'], accidente: ['un accidente', 'an accident'], inmueble: ['un inmueble', 'a property'], vehiculo: ['un vehículo', 'a vehicle'], empresa: ['una empresa o marca', 'a company or brand'], migracion: ['un trámite migratorio', 'an immigration matter'], violencia: ['una situación de violencia', 'a situation of violence'] };
+  var TOPIC_NAME = { trabajo: ['un asunto de trabajo', 'a work matter', 'eine Arbeitsangelegenheit'], alquiler: ['un alquiler', 'a rental', 'ein Mietverhältnis'], familia: ['un asunto de familia', 'a family matter', 'eine Familienangelegenheit'], herencia: ['una herencia', 'an inheritance', 'ein Erbe'], deuda: ['una deuda', 'a debt', 'eine Schuld'], accidente: ['un accidente', 'an accident', 'ein Unfall'], inmueble: ['un inmueble', 'a property', 'eine Immobilie'], vehiculo: ['un vehículo', 'a vehicle', 'ein Fahrzeug'], empresa: ['una empresa o marca', 'a company or brand', 'ein Unternehmen oder eine Marke'], migracion: ['un trámite migratorio', 'an immigration matter', 'eine Einwanderungsangelegenheit'], violencia: ['una situación de violencia', 'a situation of violence', 'eine Gewaltsituation'] };
   var money = function (a) { return (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
-  function describe(u, en) {
+  // lang: 'es', 'en' or 'de' (true still means English, false Spanish)
+  function describe(u, lang) {
     if (!u || !u.topic) return '';
-    var i = en ? 1 : 0, v = u.values || {}, bits = [TOPIC_NAME[u.topic][i]];
-    if (v.span) { var un = { y: ['año', 'year'], m: ['mes', 'month'], w: ['semana', 'week'], d: ['día', 'day'] }[v.span.unit][i]; bits.push(v.span.n + ' ' + un + (v.span.n === 1 ? '' : (un === 'mes' ? 'es' : 's'))); }
+    var i = lang === 'de' ? 2 : lang === true || lang === 'en' ? 1 : 0, v = u.values || {}, bits = [TOPIC_NAME[u.topic][i]];
+    if (v.span) {
+      var one = v.span.n === 1;
+      var un = i === 2 ? { y: ['Jahr', 'Jahre'], m: ['Monat', 'Monate'], w: ['Woche', 'Wochen'], d: ['Tag', 'Tage'] }[v.span.unit][one ? 0 : 1]
+        : { y: ['año', 'year'], m: ['mes', 'month'], w: ['semana', 'week'], d: ['día', 'day'] }[v.span.unit][i];
+      bits.push(v.span.n + ' ' + un + (one || i === 2 ? '' : (un === 'mes' ? 'es' : 's')));
+    }
     if (v.money) bits.push(money(v.money));
-    if (v.date) bits.push((en ? 'date ' : 'fecha ') + v.date.split('-').reverse().join('/'));
-    if (u.deadline) bits.push(en ? 'there is a deadline or hearing' : 'hay un plazo o una audiencia');
+    if (v.date) bits.push(['fecha ', 'date ', 'Datum '][i] + v.date.split('-').reverse().join('/'));
+    if (u.deadline) bits.push(['hay un plazo o una audiencia', 'there is a deadline or hearing', 'es gibt eine Frist oder einen Gerichtstermin'][i]);
     return bits.join(' · ');
   }
   // For a work matter with a salary, a length of service and an end date, the firm's own calculator can already

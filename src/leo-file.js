@@ -14,7 +14,7 @@ const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // Leo's questions are written once, in public/js/leo.js, and read from there so both places always agree.
 const QUESTIONS = {};
 fs.readFileSync(path.join(__dirname, '../public/js/leo.js'), 'utf8')
-  .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\](?:, \['((?:[^'\\]|\\.)+)'\])?\)/g, (m, topic, fact, es, en, de) => { (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(es.replace(/\\'/g, "'"), en.replace(/\\'/g, "'"), de && de.replace(/\\'/g, "'")); return m; });
+  .replace(/q_([a-z]+)_([a-z]+): \{ any: T\(\['((?:[^'\\]|\\.)+)'\], \['((?:[^'\\]|\\.)+)'\](?:, \['((?:[^'\\]|\\.)+)'\])?\)/g, (m, topic, fact, es, en, de) => { const un = (s) => s && s.replace(/\\'/g, "'"); (QUESTIONS[topic] = QUESTIONS[topic] || {})[fact] = b(un(es), un(en), un(de)); return m; });
 
 const LABEL = {
   tiempo: b('Tiempo', 'Length of time', 'Dauer'), salario: b('Salario mensual', 'Monthly salary', 'Monatsgehalt'), fecha: b('Fecha', 'Date', 'Datum'), motivo: b('Motivo que le dieron', 'Reason given', 'Genannter Grund'),
@@ -129,10 +129,10 @@ function prepare(c, service, checklist) {
     ready: missing.length === 0,                     // everything in and the payment verified
     gathered: clientLeft === 0,                      // the client has brought everything; the rest is the lawyer's
     // One line for the lawyer: the kind of matter and every fact Leo has, from the story or from answers.
-    summary: ['es', 'en'].reduce((o, l) => {
-      const bits = topic ? [TOPIC[topic][l]] : [];
-      facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l]}: ${x.value[l]}`));
-      o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l === 'en');
+    summary: ['es', 'en', 'de'].reduce((o, l) => {
+      const bits = topic ? [TOPIC[topic][l] || TOPIC[topic].en] : [];
+      facts.filter((x) => x.value).forEach((x) => bits.push(`${x.label[l] || x.label.en}: ${x.value[l] || x.value.en}`));
+      o[l] = bits.length > 1 || !u.topic ? bits.join(' · ') : Mind.describe(u, l);
       return o;
     }, {}),
     calculator: Mind.calculator(u),
