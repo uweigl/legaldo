@@ -30,14 +30,14 @@ const DESC_MAX = 160;
 const HOME_TITLE = b(`${firm.name} · ${firm.descriptor.es} en República Dominicana`, `${firm.name} · ${firm.descriptor.en} in the Dominican Republic`);
 const DEFAULT_DESCRIPTION = b(
   'Oficina de abogados 100% digital en la República Dominicana. Precios claros, seguimiento en línea de su caso y atención desde cualquier país.',
-  'A fully digital law office in the Dominican Republic. Clear pricing, online case tracking and service from any country you live in.'
+  'A fully digital law firm in the Dominican Republic. Clear pricing, online case tracking and service from any country you live in.'
 );
 
 // Used when the page does not pass its own description. Keep each between 120 and 160 characters.
 const DESCRIPTIONS = {
   '/': b(
     'Oficina de abogados 100% digital en la República Dominicana: empresas, marcas, inmuebles, familia y herencias. Precios claros y su caso siempre en línea.',
-    'A fully digital law office in the Dominican Republic: companies, trademarks, real estate, family and estates. Clear pricing and your case always online.'
+    'A fully digital law firm in the Dominican Republic: companies, trademarks, real estate, family and estates. Clear pricing and your case always online.'
   ),
   '/servicios': b(
     'Servicios legales en la República Dominicana con el precio a la vista: constitución de empresas, marcas, contratos, inmuebles, familia, herencias y más.',
@@ -160,8 +160,8 @@ const DESCRIPTIONS = {
     'Legal document templates for the Dominican Republic: fill in an online form and get your contract, letter or agreement ready to use.'
   ),
   '/nosotros': b(
-    'Conozca la firma: quién responde por su caso, cómo trabaja una oficina de abogados 100% digital y por qué puede atenderle desde cualquier país.',
-    'Meet the firm: who is responsible for your case, how a fully digital law office works and why it can serve you from any country you live in.'
+    'Conozca la firma: quién responde por su caso, cómo trabaja una firma de abogados 100% digital y por qué puede atenderle desde cualquier país.',
+    'Meet the firm: who is responsible for your case, how a fully digital law firm works and why it can serve you from any country you live in.'
   ),
   '/seguridad': b(
     'Cómo protegemos su información: conexión cifrada, portal privado, documentos con huella digital verificable y confidencialidad entre abogado y cliente.',

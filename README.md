@@ -135,7 +135,7 @@ Paper grain, card-stock edges, carved form fields, press-down cards, key-like ch
 
 ## Positioning and personalisation
 
-- **The claim**: `config/firm.js` `claim` ("La primera oficina de abogados 100% digital de la República Dominicana") appears in the hero, the about page, the footer and the page description. It is a factual advertising claim; the firm must be able to support it.
+- **The claim**: `config/firm.js` `claim` ("La primera firma de abogados 100% digital de la República Dominicana") appears in the hero, the about page, the footer and the page description. It is a factual advertising claim; the firm must be able to support it.
 - **Who are you**: on the home page a visitor can say which of four profiles fits them (`src/personal.js`). The choice is kept in a cookie (and on the account once signed in) and puts matching services first, changes Leo's line and sets which currency is shown first. "Cambiar" clears it. Nothing is inferred without the visitor choosing.
 - **Account preferences**: profile, currency shown first, and preferred contact channel. The lawyer sees them on the case screen.
 - **Since your last visit**: the portal lists what the firm did on the client's cases since their previous visit (a visit starts after 30 quiet minutes).

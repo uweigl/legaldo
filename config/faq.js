@@ -38,8 +38,8 @@ const groups = [
     title: b('Cómo funciona la oficina digital', 'How the digital office works'),
     items: [
       qa([`¿Qué es ${firm.name}?`, `What is ${firm.name}?`],
-        ['Es una oficina de abogados que trabaja en línea: la consulta, la contratación, los documentos, las firmas y el seguimiento de su caso ocurren en su portal privado. Cada caso lo dirige un abogado inscrito en el Colegio de Abogados de la República Dominicana.',
-          'It is a law office that works online: the consultation, the engagement, the documents, the signatures and the tracking of your case all happen in your private portal. Every case is led by an attorney registered with the Dominican Bar Association.'], L.about),
+        ['Es una firma de abogados que trabaja en línea: la consulta, la contratación, los documentos, las firmas y el seguimiento de su caso ocurren en su portal privado. Cada caso lo dirige un abogado inscrito en el Colegio de Abogados de la República Dominicana.',
+          'It is a law firm that works online: the consultation, the engagement, the documents, the signatures and the tracking of your case all happen in your private portal. Every case is led by an attorney registered with the Dominican Bar Association.'], L.about),
       qa(['¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?'],
         ['La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.',
           'The consultation, the engagement, the documents and the tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you from the start and arrange the most convenient way to do it.']),

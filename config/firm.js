@@ -12,7 +12,7 @@ module.exports = {
   // The guide character shown across the site: Leo, an owl in round glasses.
   mascot: 'Leo',
   // The firm's positioning line. It is a factual claim: keep it only while it is true and the firm can support it.
-  claim: { es: 'La primera oficina de abogados 100% digital de la República Dominicana', en: 'The first fully digital law office in the Dominican Republic' },
+  claim: { es: 'La primera firma de abogados 100% digital de la República Dominicana', en: 'The first fully digital law firm in the Dominican Republic' },
   // Kept from the firm's first name (LegalDO) so case references already given out stay valid; it still reads as LeoDO.
   casePrefix: 'LD',
   lawyer: {

@@ -10,7 +10,7 @@
 |---|---|---|
 | 0–3 | ¿Otra mañana perdida esperando a un abogado? | «¿Otra mañana perdida esperando a un abogado?» |
 | 3–6 | En República Dominicana ya no hace falta. | «En República Dominicana ya no hace falta.» |
-| 6–10 | LeoDO · La primera oficina de abogados 100% digital del país | «LeoDO: la primera oficina de abogados cien por ciento digital del país. Una abogada colegiada, todo desde tu celular.» |
+| 6–10 | LeoDO · La primera firma de abogados 100% digital del país | «LeoDO: la primera firma de abogados cien por ciento digital del país. Una abogada colegiada, todo desde tu celular.» |
 | 10–15 | Precio por escrito · Firmas en línea · Tu caso en vivo | «Ves el precio por escrito antes de empezar. Firmas y envías tus documentos en línea. Y sigues tu caso en vivo.» |
 | 15–18 | Santo Domingo · Nueva York · Madrid · Abierta 24/7 | «Estés donde estés, a la hora que sea.» |
 | 18–21 | Cuéntanos tu caso hoy · Enlace en el perfil | «Cuéntanos tu caso hoy. El enlace está en el perfil.» |
