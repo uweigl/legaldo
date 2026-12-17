@@ -3953,9 +3953,9 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 
 /* ===== Calm, third pass ===== */
 @media (max-width: 640px) {
-  /* Leo's button peeks in from the edge instead of sitting on the text; it comes out when opened */
-  .lia:not([open]) { right: 0; transform: translateX(34%); }
-  .lia:not([open]):focus-within { transform: none; right: 0.4rem; }
+  /* Leo's button sits small and whole in the corner: nothing on a phone is cut by the screen edge */
+  .lia:not([open]) { right: 0.5rem; transform: none; }
+  .lia:not([open]) .lia-face { width: 36px; height: 36px; }
   .lia.is-away:not([open]) { transform: translateX(110%); }
   /* Result messages are a slim line, everywhere */
   .flash-toast { font-size: 1rem; padding: 0.6rem 3rem 0.6rem 0.8rem; top: 4.9rem; }
