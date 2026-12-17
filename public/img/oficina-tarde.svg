@@ -87,6 +87,6 @@
 <g><rect x="166" y="292" width="48" height="8" rx="3" fill="url(#brass)"/><path d="M190 292v-30" stroke="#a87b2a" stroke-width="4"/><path d="M160 262h60l-8-22h-44Z" fill="#1f6b4a"/><path d="M168 240h44" stroke="#f3d27a" stroke-width="2"/><path d="M164 250h52" stroke="#2f8a62" stroke-width="2" opacity=".7"/><path d="M162 262h56" stroke="#fff1c2" stroke-width="2.4"/><path d="M204 262v10" stroke="#a87b2a" stroke-width="1.4"/><circle cx="204" cy="274" r="2.2" fill="url(#brass)"/></g>
 <ellipse cx="540" cy="300" rx="22" ry="3" fill="#000" opacity=".2"/>
 <g stroke="url(#brass)" fill="none" stroke-width="3"><path d="M540 296v-54M516 248h48M522 248l-10 22M522 248l10 22M558 248l-10 22M558 248l10 22"/><path d="M506 270a12 5 0 0 0 26 0M544 270a12 5 0 0 0 26 0" fill="#c9a24a"/><path d="M526 297h28" stroke-width="5"/></g><circle cx="540" cy="240" r="3.4" fill="#e9c35a"/>
-<g><path d="M440 322h104v22H440Z" fill="url(#brass)"/><path d="M440 322h104" stroke="#fff3c4" stroke-width="1.2"/><text x="492" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#3b2618">LeoDO · 24/7</text></g>
+<g><path d="M440 322h104v22H440Z" fill="url(#brass)"/><path d="M440 322h104" stroke="#fff3c4" stroke-width="1.2"/><text x="492" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#3b2618">Abogado 24/7</text></g>
 <rect width="600" height="400" fill="url(#vignette)" opacity="0.55"/>
 </svg>

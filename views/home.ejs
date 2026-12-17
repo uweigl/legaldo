@@ -4,7 +4,6 @@
   <%# The firm's office: Leo at his desk with the law books, the scales and a document with the firm's seal, the lamp always on.
       The sky over Santo Domingo follows the hour there; app.js turns it to the visitor's own hour. Drawn by scripts/office-scene.js %>
   <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
-  <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
   <div class="wrap hero-grid">
     <div>
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st', '1.') %></span><%= L(firm.claim) %></p>
@@ -25,6 +24,7 @@
     </div>
 
     <div class="stage" data-stage>
+      <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <span class="float f1" aria-hidden="true"><img src="/img/area-formar.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="float f2" aria-hidden="true"><img src="/img/area-inmobiliario.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="float f3" aria-hidden="true"><img src="/img/area-familia.svg" alt="" width="56" height="56" loading="lazy"></span>

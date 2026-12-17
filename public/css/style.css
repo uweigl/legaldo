@@ -4457,3 +4457,18 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 /* German: long compound words hyphenate, and break anywhere as a last resort, so nothing runs past a 320px screen. */
 html:lang(de) body { overflow-wrap: break-word; }
 html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+
+/* Home hero on wide screens: the office picture and the example case are one column with the same edges; the card
+   lies flat (no tilt) and the area medallions sit only in empty corners, never over text. */
+@media (min-width: 961px) {
+  .c1-hero .stage { display: flex; flex-direction: column; translate: none; }
+  .c1-hero .stage .c1-office-wide { position: relative; inset: auto; width: 100%; margin: 0 0 -1.25rem; z-index: 0; }
+  .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; position: relative; z-index: 1; transition: none; }
+  .c1-hero .stage .float { --d: 6; width: 60px !important; height: 60px !important; }
+  .c1-hero .stage .f1 { left: -12px; top: -12px; right: auto; bottom: auto; }
+  .c1-hero .stage .f2 { right: -12px; top: -12px; left: auto; bottom: auto; }
+  .c1-hero .stage .f3 { left: -18px; bottom: -40px; top: auto; right: auto; }
+  .c1-hero .stage .f4 { right: -18px; bottom: -40px; top: auto; left: auto; }
+  .c1-hero .stage .f5 { display: none; }
+}
+.c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; }
