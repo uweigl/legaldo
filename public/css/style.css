@@ -4523,3 +4523,13 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
 #preguntas details p { margin: 0 0 1rem; }
 .cta-leo { display: block; width: 96px; height: 96px; margin: 0 auto 0.6rem; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); animation: drift 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .cta-leo { animation: none; } }
+
+/* Home: numbered steps, choice cards, quieter area titles */
+.c1-how .steps li { position: relative; }
+.c1-how .steps li::after { content: counter(step); position: absolute; top: 0.85rem; right: 0.9rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--teal); background: #eef3fa; border: 1px solid rgba(0, 45, 98, 0.18); }
+.c1-who .who-card.card-flat { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--depth-1); }
+.c1-who .who-card.card-flat:hover { border-color: #b9cbe6; box-shadow: var(--depth-2); }
+.c1-who .who-card.is-me { border-color: var(--teal); background: #eef3fa; }
+@media (min-width: 761px) { .c1-who .who-card.card-flat { padding: 1.1rem 1.1rem 1rem; } .c1-who .who-pick { margin-top: auto; padding-top: 0.5rem; } }
+.c1-areas .card h3 a { color: var(--ink); text-decoration: none; }
+.c1-areas .card h3 a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
