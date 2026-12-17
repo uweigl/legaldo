@@ -37,6 +37,13 @@
     ['(gibt es|habt ihr|haben sie) (eine )?(garantie|geld ?zurück)', 'guarantee refund'],
     ['(sind|ist) (die )?(steuern|gebühren|staatlichen gebühren|abgaben)( schon)? (enthalten|inbegriffen|dabei|inklusive)', 'are taxes included'],
     ['staatliche (gebühren|kosten|abgaben)|gebühren (des|vom) staat|kosten (des|vom) staat', 'government fees'],
+    ['(einem|einen|ein|der|dem|den) (fremden )?mann', 'a man'],
+    ['im guten|einvernehmlich|in gutem einvernehmen|friedlich', 'amicably by mutual agreement'],
+    ['(schlägt|schlagen) (mir|uns|ihm|ihr) (.{0,40} )?vor|vorgeschlagen', 'proposes'],
+    ['für immer|dauerhaft|endgültig', 'permanently'],
+    ['wie (komme|kommen) (ich|wir) an', 'how do i claim'],
+    ['(nichts|nix|nicht) erben|erbe (ausschlagen|nicht annehmen)|ausschlagen', 'renounce the inheritance'],
+    ['(rausholen|abheben|auszahlen lassen)', 'withdraw'],
     // where the person is
     ['(vom|aus dem|im) ausland( aus)?', 'from abroad'],
     ['(ich|wir) (lebe|leben|wohne|wohnen|bin|sind) (in|im|aus) (deutschland|der schweiz|schweiz|österreich|europa|spanien|italien|frankreich|holland|den niederlanden|belgien|usa|den usa|amerika|kanada|england)', 'i live abroad in europe'],
@@ -591,6 +598,89 @@
     'onlineshop=online store'
   ].join('|');
   MORE.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
+  // Everyday German that people use when they tell their case (read after the lists above, so these win)
+  var MORE2 = [
+    'so=so', 'als=as', 'sowas=something like that', 'falsch falsche falschen falscher falsches=wrong', 'gefallt gefallen=like', 'blank=exposed',
+    'nacht nachts=night', 'abend abends=evening', 'fruh=early', 'spat=late', 'immer=always', 'oft=often', 'manchmal=sometimes', 'endlich=finally', 'plotzlich=suddenly',
+    'obwohl obwol=although', 'ungefahr etwa circa=about', 'ganze ganzen ganzer=whole', 'dann=then', 'danach=after', 'trotzdem=still', 'einfach=simply', 'wirklich=really',
+    'nix=nothing',  'zuruck=back', 'weg=away', 'raus=out', 'rein=in', 'drin=inside', 'genug=enough', 'viel viele vielen=many', 'wenig wenige=few', 'beide beiden=both',
+    'erste ersten erster=first', 'zweite zweiten=second', 'neu neue neuen neuer=new', 'alt alte alten alter=old', 'gross grosse grossen=big', 'klein kleine kleinen=small', 'kleinen=little one',
+    'gut gute=good', 'schlecht schlechte=bad', 'richtig=right', 'offen offene offenen offenes=open', 'geschlossen=closed', 'verschwunden=disappeared', 'weggelaufen abgehauen=ran away',
+    'besitzer besitzerin inhaber inhaberin eigentumer eigentumerin=owner', 'fabrik werk=factory', 'zugemacht dichtgemacht dichtmachen schliessen schliessung=close', 'pleite=bankrupt',
+    'werkstatt=workshop', 'sage=saw', 'geschnitten schnitt=cut', 'verletzung=injury', 'gebrochen=broken', 'arm=arm', 'bein=leg', 'hand=hand', 'rucken=back', 'auge augen=eye',
+    'krankenhaus klinik spital=hospital', 'arzt arztin arzte=doctor', 'operiert operation=surgery', 'behandlung=treatment', 'krank krankheit=sick', 'krankgeschrieben=sick leave', 'kunstfehler=malpractice',
+    'abbauen entlassen=lay off', 'arger=trouble', 'beschweren beschwerde beschwert=complaint', 'melden gemeldet=report', 'kabel=cables', 'sicherheit=safety', 'gefahrlich=dangerous',
+    'verlauf=history', 'beitrage beitrag=contributions', 'eingezahlt=paid in', 'gefeurt gefeuert=fired', 'nachhause hause=home', 'geschickt=sent', 'beruhigt=calms down', 'lage=situation',
+    'polier vorarbeiter=foreman', 'baustelle=construction site', 'haiti=haiti', 'haitianer haitianerin=haitian', 'venezolaner venezolanerin=venezuelan', 'kubaner=cuban', 'regierung=government', 'programm=program',
+    'typen kerle=guys', 'eingedrungen besetzt besetzen=invaded', 'hutten hutte=shacks', 'finca=farm land', 'gestohlen geklaut=stolen', 'dieb=thief', 'einbruch eingebrochen=burglary',
+    'getrennt=separated', 'tocher=daughter', 'lasst lasst=lets', 'sehen=see', 'genommen mitgenommen=taken', 'zuruckbringen=bring back', 'gebracht=taken', 'behalten behalt=kept',
+    'schlagt schlaegt geschlagen=hit me', 'bedrot bedroht=threatens', 'drohung drohungen morddrohungen=threats', 'angst=afraid',
+    'geliehen geborgt=lent', 'leihen=lend', 'telefon handy=phone', 'abheben=withdraw', 'gepfandet pfanden=garnished seized', 'gesperrt blockiert=blocked', 'buro=office', 'schufa=credit bureau',
+    'gebürgt geburgt burge burgin burgschaft=guarantor', 'eingesackt=kept the money', 'unterschlagen veruntreut=embezzled',
+    'sitzt sitze=held', 'u-haft untersuchungshaft=pretrial detention', 'prozess=trial', 'beweise=evidence', 'freilassung=release', 'staatsanwalt staatsanwaltin=prosecutor',
+    'uberfahren angefahren=run over', 'lkw laster=truck', 'bus=bus', 'taxi=taxi', 'uberfuhren uberfuhrung=repatriation', 'leichnam=body', 'beerdigen=bury',
+    'eisenwarenladen=hardware shop', 'weiterfuhren=keep running', 'kummert kummern=takes care', 'pflegen pflege=care', 'altersheim=nursing home', 
+    'verfahren verfaren=case', 'einreisen=enter', 'festnehmen=arrest', 'fest=held', 'absichern=protect', 'abgesichert=protected', 'paypal=paypal', 'kunden=clients', 'auftraggeber=client',
+    'zuruckziehen zuruckzunehmen=withdraw', 'verzichtserklarung verzicht=waiver', 'vergleich=settlement', 'angebot=offer', 'viertel=neighborhood', 'helfen=help',
+    'nutze nutzen benutzt benutzen verwendet=use', 'erlaubnis=permission', 'fotos foto bilder=photos', 'brief=letter',  'jemand jemandem jemanden=someone',
+    'ledig=single', 'nachweis=proof', 'resident=resident', 'bleiben=stay', 'verliere verlieren=lose', 'verloren=lost', 'direkt=directly',
+    'gehort gehoren=belongs', 'lauft laufen=is', 'freund=friend partner', 'freundin=girlfriend partner', 'exfreundin ex-freundin=ex-partner', 'exfreund=ex-partner', 'verlobte verlobter=fiance',
+    'ort stadt=city', 'dorf=village', 'insel=island', 'grundbuchamt=land registry', 'vermessung=survey', 'zaun mauer=wall', 'wasser=water', 'strom=electricity', 'dach=roof',
+    'renoviert renovierung=renovation', 'reparatur reparieren=repair', 'handwerker=contractor', 'baufirma bauunternehmer=builder', 'mangel mangeln=defects', 'feucht feuchtigkeit schimmel=damp mold',
+    'unfertig=unfinished', 'verspatet verspatung=delayed', 'anzahlung=down payment', 'zuruckgeben=give back', 'erstattung=refund', 'ruckerstattung=refund',
+    'gekundigt=fired', 'kundigung=dismissal', 'kundige=quit', 'aufhoren=quit', 'rente=pension', 'arbeitslos=unemployed', 'schwarz=off the books', 'schwarzarbeit=informal work',
+    'trinkgeld=tips', 'provision=commission', 'zuschlag=bonus', 'nachtschicht schicht=shift', 'sonntags feiertag feiertage=holiday', 'krankenkasse=health insurance',
+    'mutterschaft mutterschutz=maternity', 'stillen=breastfeeding', 'kundigungsschutz=dismissal protection', 'diskriminierung diskriminiert=discrimination',
+    'gesund gesundheit=health', 'dokumentiert=documented', 'zeugnis=reference letter', 'arbeitszeugnis=work certificate', 'bescheid=notice', 'brief=letter',
+    'verkaufen=sell', 'vermietet=rented', 'mietschulden=rent arrears', 'nebenkosten=charges', 'wohnungsschlussel schlussel=keys', 'rausgeschmissen rausgeworfen=fired', 'kundigt=terminates',
+    'hausverwaltung verwaltung=administration', 'eigentumergemeinschaft=condo association', 'hausgeld=condo fees', 'nachbarschaft=neighborhood',
+    'heirat=marriage', 'zivilstand standesamt=civil registry', 'namensanderung=name change', 'nachname nachnamen=surname', 'vorname=first name', 'schreibfehler=spelling error',
+    'unehelich=out of wedlock', 'anerkennen anerkannt anerkennung=recognize', 'vaterschaftstest=paternity test', 'aufgeteilt aufteilen verteilt=divided', 'autismus=autism disability', 'doppelt doppelte doppelten=double', 'dna=dna', 'schwangerschaft=pregnancy', 'geburt=birth',
+    'enkel enkelin enkelkinder=grandchildren', 'cousin cousine=cousin', 'neffe nichte=nephew', 'schwiegermutter schwiegervater=in-laws', 'stiefvater stiefmutter stiefsohn stieftochter=stepparent',
+    'pflegekind=foster child', 'vormund vormundschaft=guardian', 'behindert behinderung=disability', 'dement demenz=dementia',
+    'erbschaftssteuer=inheritance tax', 'nachlassverwalter=executor', 'testamentsvollstrecker=executor', 'enterbt=disinherited', 'pflichtteil=forced share',
+    'gesellschaft=company', 'aufgelost auflosen auflosung=dissolve', 'jahresabschluss=annual statements', 'gesellschafterversammlung=shareholders meeting', 'satzung=bylaws',
+    'gewerbeanmeldung=business registration', 'ladenlokal=shop premises', 'konkurrenz konkurrent=competitor', 'kopiert=copied', 'nachgemacht=imitation', 'abmahnung=cease and desist',
+    'vertrage=contracts', 'kundigungsfrist=notice', 'bezahlung=payment', 'rechnungen=invoices', 'schuldner=debtor', 'glaubiger=creditor', 'mahnung mahnungen=demand letter', 'inkasso=collection',
+    'zinsen=interest', 'raten=installments', 'bank=bank', 'konto=account', 'uberweisung=transfer', 'abgebucht=charged', 'karte=card',
+    'steuerberater=accountant', 'finanzamt=tax office dgii', 'steuernachzahlung=back taxes', 'steuerschulden=tax debt',
+    'online=online', 'internet=internet', 'gepostet postet=posted', 'video=video', 'loschen geloscht=remove', 'verleumdet=defamed', 'luge lugen=lies',
+    'gehackt=hacked', 'passwort=password',  'betruger betrugerin=scammer', 'falscher=fake',
+    'flug flughafen=airport', 'ausreisen ausreise=leave the country', 'ausreiseverbot=travel ban', 'grenze=border', 'visum=visa', 'abgelaufen=expired', 'verlangert verlangern verlangerung=renew',
+    'staatsangehorigkeit=nationality', 'dominikanerin=dominican', 'einwandern auswandern ausgewandert=emigrate', 'heimat=home country',
+    'ruhestand=retirement', 'investor=investor', 'kaufen=buy', 'meer=sea', 'kuste kustenstreifen=coast', 'ufer=shore', 'naturschutzgebiet=protected area',
+    'tot=dead', 'stirbt sterbe sterben=die', 'starb=died', 'beerdigung=funeral', 'trauer=grief', 'unfalltod=accidental death',
+    'man=', 'nem nen ner=a', 'nich nit=not', 'bevor=before', 'um=', 'trennen=separate', 'erben=inherit heirs', 'prufung betriebsprufung steuerprufung=audit review', 'geschrieben=wrote notice', 'gefallen=fell', 'gefallt=like', 'entlassen=fired', 'kundige kundigen=quit resign', 'sei=is', 'leben lebt=live', 'kommt komme kommen=come',
+    'lager=warehouse', 'kisten kiste=boxes', 'palette=pallet', 'filiale zweigstelle=branch', 'versetzen versetzt=transfer', 'hauptstadt=capital', 'stand=was',
+    'vorwerfen vorgeworfen wirft=accuse', 'kasse=cash register', 'fehlt fehlen=missing', 'suspendiert suspendierung=suspended', 'disziplinar=disciplinary',
+    'abgesetzt abberufen=removed', 'geschaftsfuhrer geschaftsfuhrerin=manager executive', 'krankenschwester krankenpfleger pfleger=nurse', 'lehrer lehrerin=teacher', 'staatlichen staatlich=public',
+    'colmado=colmado', 'cent=cent', 'weder=neither', 'verbieten verboten=forbid', 'tageweise kurzzeitvermietung=short-term rental airbnb', 'airbnb=airbnb',
+    'vertragsende=end of contract', 'vorzeitig=early', 'restliche=remaining', 'verrechnen=charge', 'geschaftslokal=commercial premises', 'lokal=premises',
+    'unterwegs=away', 'dauernd standig=always', 'enkel enkelin=grandchild', 'mitnehmen=take', 'dagegen=against', 'alzheimer=alzheimer', 'fortgeschritten fortgeschrittenes=advanced',
+    'heisst=means', 'davon=of it', 'hinterlassen=left', 'hangt haengt=stuck', 'ausgerutscht=slipped', 'nass nassem=wet', 'boden=floor', 'hufte=hip', 'supermarkt=supermarket',
+    'zuruckgegeben=bounced returned', 'leer=empty', 'kontoauszug=bank statement', 'abbuchungen abbuchung=charges', 'glaubt glauben=believe', 'kuhlschrank=fridge',
+    'kaputt defekt=defective', 'umtauschen umtausch=exchange return', 'garantie=warranty', 'razzia=raid', 'hingebracht=taken', 'gerammt=crashed', 'deckt decken=covers',
+    'verlosen verlosung tombola=raffle', 'kita kindergarten=daycare', 'aufmachen eroffnen=open', 'zuhause=home', 'lieder lied songs=songs', 'musik=music', 'klaut klauen=steal',
+    'wechseln=change', 'entwickeln=develop', 'forderungen forderung=incentives', 'solarpark solar=solar energy', 'strafzettel=fines tickets', 'ziehen umziehen=move',
+    'uberhaupt=at all', 'existiert existieren=exists', 'schicke schicken=send', 'hinzufliegen=fly there', 'sommer=summer', 'nachsten=next', 'rechtlichen=legal',
+    'bayern=bavaria', 'hamburg=hamburg', 'berlin=berlin', 'resort=resort', 'jobangebot=job offer', 'studentenvisum=student visa', 'angebot=offer', 'annehmen=accept',
+    'versicherung=insurance', 'krieg=get', 'brauch=need', 'gerade grad=right now', 'wollte=wanted', 'sollte=should', 'musste=had to', 'durfte=could',
+    'gestohlen=stolen', 'geklaut=stolen', 'raub uberfall uberfallen=robbery', 'verhaftet=arrested', 'festgenommen=arrested', 'gefangnis=jail', 'anklage angeklagt=charged',
+    'geldstrafe=fine', 'verurteilt=convicted', 'freigesprochen=acquitted', 'opfer=victim', 'tater=offender', 'notwehr=self-defense', 'schlagerei=fight',
+    'kaution=deposit bail', 'mitbewohner=roommate', 'wohngemeinschaft=shared flat', 'untervermieten=sublet', 'mieterhohung=rent increase', 'eigenbedarf=own use',
+    'grundsteuer=property tax', 'ipi=ipi', 'notariell=notarized', 'beglaubigt=certified', 'ubersetzt=translated', 'unterschreibt=sign', 'unterschrieben=signed',
+    'sohnes=son', 'tochters=daughter', 'vaters=father', 'mutters=mother', 'kindern=children', 'kinds=child', 'eltern=parents', 'ehemaliger ehemalige=former',
+    'alleinerziehend=single parent', 'schule schulgeld=school', 'universitat studium=university', 'student studentin=student', 'arbeitsvisum=work visa', 'arbeitserlaubnis=work permit'
+  ].join('|');
+  MORE2.split('|').forEach(function (pair) { var kv = pair.split('='); if (kv.length === 2) add(kv[1].trim(), kv[0].trim()); });
+  // "sie" and "ihr" written small inside a sentence are she/her; the polite "Sie" (a capital, or right after the verb
+  // that opens a question: "können sie") is you. pronouns() marks the small ones before the text is lowered.
+  add('she', 'zsie'); add('her', 'zihr zihre zihren zihrem zihrer zihres'); add('them', 'zihnen');
+  var pronouns = function (raw) {
+    return raw.replace(/(^|[.!?¿]\s*)([A-Za-zÄÖÜäöüß]+(?:en|t))\s+sie\b/g, '$1$2 Sie')
+      .replace(/\b(könnt|konnt|koennt|habt|seid|wisst|macht|prüft|helft)\s+ihr\b/gi, '$1 Sie')
+      .replace(/(^|[^A-Za-zÄÖÜäöüß])(sie|ihr|ihre|ihren|ihrem|ihrer|ihres|ihnen)(?=$|[^A-Za-zÄÖÜäöüß])/g, '$1z$2');
+  };
 
   // Typed "ae/oe/ue" for an umlaut: "kuendigung" is "kundigung"
   var deDigraph = function (w) { return w.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'); };
@@ -602,7 +692,7 @@
     var ends = ['en', 'n', 'e', 'es', 's', 'er', 'em', 'st', 't'];
     for (var i = 0; i < ends.length; i++) {
       var e = ends[i];
-      if (d.length > e.length + 3 && d.slice(-e.length) === e && W[d.slice(0, -e.length)] !== undefined && W[d.slice(0, -e.length)] !== '') return W[d.slice(0, -e.length)];
+      if (d.length > e.length + 3 && d.slice(-e.length) === e && W[d.slice(0, -e.length)] !== undefined && W[d.slice(0, -e.length)] !== '' && !FN[d.slice(0, -e.length)]) return W[d.slice(0, -e.length)];
     }
     // a verb as written by its person: "heirate" -> "heiraten", "zahlst" -> "zahlen"
     var vb = d.replace(/(e|st|t|et)$/, '');
@@ -613,7 +703,7 @@
     return null;
   };
   // A compound: the longest known last part, and a known first part ("scheidungs|anwalt", "miet|vertrag")
-  var part = function (x) { return x.length >= 4 && W[x] && !FN[x] ? W[x] : null; };
+  var part = function (x) { return x.length >= 4 && W[x] && !FN[x] && !/^\d+$/.test(W[x]) ? W[x] : null; };
   var split = function (w) {
     w = deDigraph(w);
     if (w.length < 8) return null;
@@ -651,7 +741,7 @@
 
   // A German message as English for Leo's rules. Words it does not know stay as written.
   function gloss(text) {
-    var s = plain(text).replace(/[“”„"«»]/g, ' ').replace(/^[\s¿¡]+/, '');
+    var s = plain(pronouns(String(text || ''))).replace(/[“”„"«»]/g, ' ').replace(/^[\s¿¡]+/, '');
     // phrases become English words held apart (\u0005...\u0005), so the word list does not read them again
     PHRASES.forEach(function (p) {
       s = s.replace(p[0], function (m, pre) {

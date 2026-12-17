@@ -32,7 +32,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 
 - `npm test` must pass. `test/leo-find.test.js` holds the finder to a minimum top-2 score on `test/fixtures-leo-gold.json` (real phrasings → the right service id). Add the phrasings you fix to that file.
 - Try the change in the chat on a running server (`npm run dev`), in Spanish, English and German, with a multi-turn follow-up: a need, then "¿cuánto cuesta?", then "¿qué documentos necesito?".
-- German: `test/leo-de.test.js` holds the glossed finder to a minimum on `test/fixtures-leo-gold-de.json` (150 German messages written apart from the code). Grow the word list in `public/js/leo-de.js` from the catalog's words, not from that file.
+- German: `test/leo-de.test.js` holds the glossed finder to a minimum on two sets of 150 German messages written apart from the code. Tune on `test/fixtures-leo-gold-de.json`; `test/fixtures-leo-gold-de2.json` is held out: read only its score, never its messages, so the score stays honest. Grow the word list in `public/js/leo-de.js` from general German and the catalog's words, choosing the English words the catalog itself uses ("fired", "partner", "paternity").
 
 ## House rules for the site
 
