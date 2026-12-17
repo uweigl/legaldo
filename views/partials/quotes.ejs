@@ -1,6 +1,6 @@
 <section class="patria" aria-label="<%= tr('Palabras de los Padres de la Patria', 'Words of the Founding Fathers') %>">
   <div class="wrap narrow">
-    <p class="patria-kicker"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><%= tr('Palabras de los Padres de la Patria', 'Words of the Dominican Founding Fathers') %></p>
+    <p class="patria-kicker"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><%= tr('Palabras de los Padres de la Patria', 'Words of the Dominican Founding Fathers') %></p>
     <div class="patria-stage" data-c1-quotes>
       <% quotes.forEach((q, i) => { %>
       <figure class="patria-q<%= q === quoteOfDay ? ' is-on' : '' %>">

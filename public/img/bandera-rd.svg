@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Bandera de la República Dominicana">
+  <title>Bandera de la República Dominicana</title>
+  <!-- The flag: a white cross; blue over red at the hoist, red over blue at the fly; the coat of arms at the centre -->
+  <rect width="800" height="500" fill="#fff"/>
+  <rect width="350" height="200" fill="#002d62"/>
+  <rect x="450" width="350" height="200" fill="#ce1126"/>
+  <rect y="300" width="350" height="200" fill="#ce1126"/>
+  <rect x="450" y="300" width="350" height="200" fill="#002d62"/>
+
+  <g id="escudo" transform="translate(400 250) scale(0.6) translate(-400 -262)">
+    <!-- Laurel branch (left) -->
+    <g fill="#2e7d32" stroke="#1b5e20" stroke-width="1">
+      <path d="M392 334 C350 322 330 280 338 222" fill="none" stroke="#3e6b1f" stroke-width="3"/>
+      <ellipse cx="345" cy="232" rx="5" ry="11" transform="rotate(-25 345 232)"/>
+      <ellipse cx="333" cy="242" rx="5" ry="11" transform="rotate(35 333 242)"/>
+      <ellipse cx="348" cy="256" rx="5" ry="11" transform="rotate(-35 348 256)"/>
+      <ellipse cx="333" cy="266" rx="5" ry="11" transform="rotate(45 333 266)"/>
+      <ellipse cx="353" cy="280" rx="5" ry="11" transform="rotate(-45 353 280)"/>
+      <ellipse cx="339" cy="291" rx="5" ry="11" transform="rotate(55 339 291)"/>
+      <ellipse cx="363" cy="302" rx="5" ry="11" transform="rotate(-55 363 302)"/>
+      <ellipse cx="352" cy="313" rx="5" ry="11" transform="rotate(65 352 313)"/>
+      <ellipse cx="376" cy="320" rx="5" ry="11" transform="rotate(-70 376 320)"/>
+      <ellipse cx="337" cy="220" rx="5" ry="10" transform="rotate(5 337 220)"/>
+    </g>
+    <!-- Palm frond (right) -->
+    <g stroke="#2e7d32" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M408 334 C450 322 470 280 462 222" stroke="#3e6b1f"/>
+      <path d="M462 226 l14 -6 M461 238 l16 -3 M462 250 l17 0 M461 262 l17 3 M459 274 l17 6 M455 286 l16 8 M450 298 l15 10 M443 309 l12 11 M434 318 l9 12"/>
+      <path d="M462 226 l-12 -8 M460 240 l-14 -6 M458 254 l-14 -4 M455 268 l-14 -2 M451 282 l-13 0 M445 295 l-12 2 M437 307 l-10 4 M428 316 l-8 6"/>
+    </g>
+
+    <!-- The shield, quartered like the flag -->
+    <defs>
+      <clipPath id="sh"><path d="M366 206 H434 V272 C434 292 418 302 400 310 C382 302 366 292 366 272 Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#sh)">
+      <rect x="360" y="200" width="80" height="120" fill="#fff"/>
+      <rect x="360" y="200" width="36" height="52" fill="#002d62"/>
+      <rect x="404" y="200" width="36" height="52" fill="#ce1126"/>
+      <rect x="360" y="260" width="36" height="60" fill="#ce1126"/>
+      <rect x="404" y="260" width="36" height="60" fill="#002d62"/>
+      <!-- Three national flags on lances at each side of the Bible -->
+      <g stroke="#8a6d1d" stroke-width="1.4">
+        <path d="M400 268 L372 222 M400 268 L377 216 M400 268 L384 212 M400 268 L428 222 M400 268 L423 216 M400 268 L416 212"/>
+      </g>
+      <g stroke="#fff" stroke-width="0.6">
+        <rect x="368" y="221" width="8" height="6" fill="#ce1126"/>
+        <rect x="373" y="214" width="8" height="6" fill="#002d62"/>
+        <rect x="380" y="209" width="8" height="6" fill="#ce1126"/>
+        <rect x="424" y="221" width="8" height="6" fill="#002d62"/>
+        <rect x="419" y="214" width="8" height="6" fill="#ce1126"/>
+        <rect x="412" y="209" width="8" height="6" fill="#002d62"/>
+      </g>
+      <!-- The open Bible, with a golden cross above it -->
+      <path d="M383 246 Q391 242 400 246 Q409 242 417 246 V264 Q409 260 400 264 Q391 260 383 264 Z" fill="#fff" stroke="#8a6d1d" stroke-width="1.5"/>
+      <path d="M400 246 V264" stroke="#8a6d1d" stroke-width="1.2"/>
+      <path d="M387 251 h9 M387 255 h9 M387 259 h9 M404 251 h9 M404 255 h9 M404 259 h9" stroke="#b5b5b5" stroke-width="1"/>
+      <path d="M400 226 V243 M394 232 H406" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M366 206 H434 V272 C434 292 418 302 400 310 C382 302 366 292 366 272 Z" fill="none" stroke="#8a6d1d" stroke-width="2"/>
+
+    <!-- Blue ribbon above: Dios, Patria, Libertad -->
+    <path d="M324 200 Q400 172 476 200 L471 213 Q400 187 329 213 Z" fill="#002d62" stroke="#00204a" stroke-width="1"/>
+    <path id="arriba" d="M326 207 Q400 180 474 207" fill="none"/>
+    <text font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#fff" letter-spacing="0.3"><textPath href="#arriba" startOffset="50%" text-anchor="middle">DIOS · PATRIA · LIBERTAD</textPath></text>
+
+    <!-- Red ribbon below: República Dominicana -->
+    <path d="M330 320 Q400 348 470 320 L475 334 Q400 362 325 334 Z" fill="#ce1126" stroke="#9c0d1c" stroke-width="1"/>
+    <path id="abajo" d="M330 330 Q400 357 470 330" fill="none"/>
+    <text font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#fff" letter-spacing="0.3"><textPath href="#abajo" startOffset="50%" text-anchor="middle">REPÚBLICA DOMINICANA</textPath></text>
+  </g>
+</svg>

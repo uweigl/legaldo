@@ -75,7 +75,7 @@
 </header>
 <% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><div class="lang-offer no-print" data-lang-offer hidden lang="en"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></div><% } %>
 <% if (locals.patria) { %>
-<div class="patria-day no-print" role="note"><div class="wrap"><span class="tricolor" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
+<div class="patria-day no-print" role="note"><div class="wrap"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>
 <% if (locals.fromPlan && user && user.role === 'admin') { %>
 <div class="wrap no-print"><p class="plan-strip"><span aria-hidden="true">📋</span> <span><%= tr('Tarea de su plan de hoy. Cuando termine, vuelva: Leo la marca como hecha sola.', 'A task from today’s plan. When you finish, go back: Leo marks it done by itself.') %></span> <a class="btn btn-small" href="/admin#plan"><%= tr('Volver a mi plan', 'Back to my plan') %> →</a></p></div>
