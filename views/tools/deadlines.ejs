@@ -1,40 +1,40 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
-  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Tools') %></a></p>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool', 'Kostenloses Tool') %></p>
   <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
-  <p class="lead"><%= tr('Algunos reclamos tienen plazos muy cortos. Vea el suyo y la fecha límite.', 'Some claims have very short deadlines. See yours and the last day.') %></p>
+  <p class="lead"><%= tr('Algunos reclamos tienen plazos muy cortos. Vea el suyo y la fecha límite.', 'Some claims have very short deadlines. See yours and the last day.', 'Manche Ansprüche haben sehr kurze Fristen. Sehen Sie Ihre Frist und den letzten Tag.') %></p>
   <% const fmt = (iso) => iso.split('-').reverse().join('/'); %>
-  <% if (pick && !result) { const span = pick.months >= 12 ? pick.months / 12 + ' ' + tr(pick.months === 12 ? 'año' : 'años', pick.months === 12 ? 'year' : 'years') : pick.months + ' ' + tr(pick.months === 1 ? 'mes' : 'meses', pick.months === 1 ? 'month' : 'months'); %>
+  <% if (pick && !result) { const span = pick.months >= 12 ? pick.months / 12 + ' ' + tr(pick.months === 12 ? 'año' : 'años', pick.months === 12 ? 'year' : 'years', pick.months === 12 ? 'Jahr' : 'Jahre') : pick.months + ' ' + tr(pick.months === 1 ? 'mes' : 'meses', pick.months === 1 ? 'month' : 'months', pick.months === 1 ? 'Monat' : 'Monate'); %>
   <div class="panel panel-accent">
     <p class="eyebrow"><%= L(pick.name) %></p>
     <h2 class="t8-total"><%= span %></h2>
-    <p class="t8-sub"><%= tr('Contados desde', 'Counted from') %> <%= L(pick.from) %> (<%= L(pick.art) %>).</p>
-    <p><%= tr('Escriba abajo la fecha y le decimos su último día para reclamar.', 'Enter the date below and we tell you your last day to claim.') %></p>
+    <p class="t8-sub"><%= tr('Contados desde', 'Counted from', 'Gerechnet ab') %> <%= L(pick.from) %> (<%= L(pick.art) %>).</p>
+    <p><%= tr('Escriba abajo la fecha y le decimos su último día para reclamar.', 'Enter the date below and we tell you your last day to claim.', 'Geben Sie unten das Datum ein, und wir nennen Ihnen Ihren letzten Tag für die Geltendmachung.') %></p>
   </div>
   <% } %>
   <% if (result) { const urgent = result.left <= 15; %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
     <p class="eyebrow"><%= L(result.d.name) %></p>
-    <h2 class="t8-total"><%= result.left < 0 ? tr('El plazo ya venció', 'The deadline has passed') : tr('Hasta el', 'Until') + ' ' + fmt(result.end) %></h2>
-    <p class="t8-sub"><%= result.left < 0 ? tr(`Venció el ${fmt(result.end)}. A veces el plazo se interrumpe o se cuenta distinto: un abogado puede revisarlo.`, `It ended on ${fmt(result.end)}. Sometimes the period is interrupted or counted differently: a lawyer can check.`) : result.left === 0 ? tr('Hoy es el último día.', 'Today is the last day.') : tr(`Le quedan ${result.left} días.`, `You have ${result.left} days left.`) %></p>
+    <h2 class="t8-total"><%= result.left < 0 ? tr('El plazo ya venció', 'The deadline has passed', 'Die Frist ist abgelaufen') : tr('Hasta el', 'Until', 'Bis zum') + ' ' + fmt(result.end) %></h2>
+    <p class="t8-sub"><%= result.left < 0 ? tr(`Venció el ${fmt(result.end)}. A veces el plazo se interrumpe o se cuenta distinto: un abogado puede revisarlo.`, `It ended on ${fmt(result.end)}. Sometimes the period is interrupted or counted differently: a lawyer can check.`, `Sie endete am ${fmt(result.end)}. Manchmal wird die Frist unterbrochen oder anders berechnet: Ein Anwalt oder eine Anwältin kann das prüfen.`) : result.left === 0 ? tr('Hoy es el último día.', 'Today is the last day.', 'Heute ist der letzte Tag.') : tr(`Le quedan ${result.left} días.`, `You have ${result.left} days left.`, `Ihnen bleiben noch ${result.left} Tage.`) %></p>
     <ul class="t8-facts-list">
-      <li>⏳ <%= result.d.months >= 12 ? result.d.months / 12 + ' ' + tr(result.d.months === 12 ? 'año' : 'años', result.d.months === 12 ? 'year' : 'years') : result.d.months + ' ' + tr(result.d.months === 1 ? 'mes' : 'meses', result.d.months === 1 ? 'month' : 'months') %>, <%= tr('contados desde', 'counted from') %> <%= L(result.d.from) %> (<%= L(result.d.art) %>).</li>
-      <% if (urgent && result.left >= 0) { %><li>⚠️ <%= tr('Queda poco tiempo. Para no perder el derecho, el reclamo debe presentarse antes de esa fecha.', 'Little time is left. To keep the right, the claim must be filed before that date.') %></li><% } %>
+      <li>⏳ <%= result.d.months >= 12 ? result.d.months / 12 + ' ' + tr(result.d.months === 12 ? 'año' : 'años', result.d.months === 12 ? 'year' : 'years', result.d.months === 12 ? 'Jahr' : 'Jahre') : result.d.months + ' ' + tr(result.d.months === 1 ? 'mes' : 'meses', result.d.months === 1 ? 'month' : 'months', result.d.months === 1 ? 'Monat' : 'Monate') %>, <%= tr('contados desde', 'counted from', 'gerechnet ab') %> <%= L(result.d.from) %> (<%= L(result.d.art) %>).</li>
+      <% if (urgent && result.left >= 0) { %><li>⚠️ <%= tr('Queda poco tiempo. Para no perder el derecho, el reclamo debe presentarse antes de esa fecha.', 'Little time is left. To keep the right, the claim must be filed before that date.', 'Es bleibt wenig Zeit. Um das Recht zu wahren, muss der Anspruch vor diesem Datum eingereicht werden.') %></li><% } %>
     </ul>
-    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= result.d.service %>"><%= tr('Que un abogado lo revise ya', 'Have a lawyer check it now') %></a></p>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=<%= result.d.service %>"><%= tr('Que un abogado lo revise ya', 'Have a lawyer check it now', 'Jetzt von einem Anwalt oder einer Anwältin prüfen lassen') %></a></p>
     <%- include('_share') %>
   </div>
-  <details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the details') %></summary>
+  <details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the details', 'Angaben ändern') %></summary>
   <% } %>
   <form method="get" action="/herramientas/plazos-para-reclamar#resultado" class="form no-print">
-    <fieldset class="t8-causes"><legend><%= tr('¿Qué quiere reclamar?', 'What do you want to claim?') %></legend>
+    <fieldset class="t8-causes"><legend><%= tr('¿Qué quiere reclamar?', 'What do you want to claim?', 'Was möchten Sie geltend machen?') %></legend>
       <% deadlines.forEach((d) => { %><label class="check"><input type="radio" name="caso" value="<%= d.id %>" required <%= pick && pick.id === d.id ? 'checked' : '' %>> <span><%= L(d.name) %></span></label><% }) %></fieldset>
-    <div class="field"><label for="fecha"><%= tr('¿Cuándo pasó? (o cuándo terminó el contrato)', 'When did it happen? (or when did the contract end)') %></label><input id="fecha" name="fecha" type="date" required value="<%= q.fecha || '' %>"></div>
-    <div><button class="btn btn-large" type="submit"><%= tr('Ver mi plazo', 'See my deadline') %></button></div>
+    <div class="field"><label for="fecha"><%= tr('¿Cuándo pasó? (o cuándo terminó el contrato)', 'When did it happen? (or when did the contract end)', 'Wann ist es passiert? (oder wann endete der Vertrag)') %></label><input id="fecha" name="fecha" type="date" required value="<%= q.fecha || '' %>"></div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ver mi plazo', 'See my deadline', 'Meine Frist ansehen') %></button></div>
   </form>
   <% if (result) { %></details><% } %>
-  <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 701 a 704; Código Civil, artículos 2262, 2271 y 2272, según la jurisprudencia de la Suprema Corte de Justicia. Los plazos pueden interrumpirse o tener reglas especiales; es una orientación, no asesoría legal.', 'Sources: Labour Code, articles 701 to 704; Civil Code, articles 2262, 2271 and 2272, as applied by the Supreme Court. Deadlines can be interrupted or have special rules; this is guidance, not legal advice.') %></p>
+  <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 701 a 704; Código Civil, artículos 2262, 2271 y 2272, según la jurisprudencia de la Suprema Corte de Justicia. Los plazos pueden interrumpirse o tener reglas especiales; es una orientación, no asesoría legal.', 'Sources: Labour Code, articles 701 to 704; Civil Code, articles 2262, 2271 and 2272, as applied by the Supreme Court. Deadlines can be interrupted or have special rules; this is guidance, not legal advice.', 'Quellen: Código de Trabajo, Artikel 701 bis 704; Código Civil, Artikel 2262, 2271 und 2272, in der Auslegung der Suprema Corte de Justicia. Fristen können unterbrochen werden oder Sonderregeln haben; dies ist eine Orientierung, keine Rechtsberatung.') %></p>
   <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

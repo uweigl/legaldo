@@ -1,59 +1,59 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
-  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool') %></p>
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Tools') %></a></p>
+  <p class="eyebrow"><%= locals.question ? L(tool.name) : tr('Herramienta gratuita', 'Free tool', 'Kostenloses Tool') %></p>
   <h1><%= locals.question ? L(question.title) : L(tool.name) %></h1>
-  <p class="lead"><%= tr(`Calcule cuánto le toca de salario de Navidad en ${year}. Se paga a más tardar el 20 de diciembre.`, `Work out your ${year} Christmas salary. It must be paid by 20 December.`) %></p>
+  <p class="lead"><%= tr(`Calcule cuánto le toca de salario de Navidad en ${year}. Se paga a más tardar el 20 de diciembre.`, `Work out your ${year} Christmas salary. It must be paid by 20 December.`, `Berechnen Sie Ihr Weihnachtsgeld ${year}. Es muss bis zum 20. Dezember gezahlt werden.`) %></p>
   <% const bad = (f) => errors.some((e) => e.field === f); const fmt = (iso) => iso.split('-').reverse().join('/'); %>
 
   <% if (result) { %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
-    <p class="eyebrow"><%= tr('Su salario de Navidad', 'Your Christmas salary') %> <%= year %></p>
+    <p class="eyebrow"><%= tr('Su salario de Navidad', 'Your Christmas salary', 'Ihr Weihnachtsgeld') %> <%= year %></p>
     <h2 class="t8-total"><%= money(result.amount, 'DOP') %></h2>
-    <% if (!result.months) { %><p class="t8-sub"><%= tr(`Según las fechas, no trabajó en ${year}, así que no le corresponde regalía este año.`, `By these dates you did not work in ${year}, so no Christmas salary is due this year.`) %></p>
+    <% if (!result.months) { %><p class="t8-sub"><%= tr(`Según las fechas, no trabajó en ${year}, así que no le corresponde regalía este año.`, `By these dates you did not work in ${year}, so no Christmas salary is due this year.`, `Nach diesen Daten haben Sie ${year} nicht gearbeitet; für dieses Jahr steht Ihnen daher kein Weihnachtsgeld zu.`) %></p>
     <% } else { %>
-    <p class="t8-sub"><%= result.full ? tr('Un mes de salario: trabajó todo el año.', 'One month of salary: you worked the whole year.') : tr(`Proporcional a ${String(result.months).replace('.', ',')} meses trabajados en ${year}.`, `Pro rata for ${result.months} months worked in ${year}.`) %></p>
+    <p class="t8-sub"><%= result.full ? tr('Un mes de salario: trabajó todo el año.', 'One month of salary: you worked the whole year.', 'Ein Monatsgehalt: Sie haben das ganze Jahr gearbeitet.') : tr(`Proporcional a ${String(result.months).replace('.', ',')} meses trabajados en ${year}.`, `Pro rata for ${result.months} months worked in ${year}.`, `Anteilig für ${result.months} Monate Arbeit im Jahr ${year}.`) %></p>
     <ul class="t8-lines">
-      <li><span class="t8-line-name"><strong><%= tr('Salario ganado en el año', 'Salary earned in the year') %></strong><small><%= money(result.monthly, 'DOP') %> × <%= String(result.months).replace('.', lang === 'en' ? '.' : ',') %> <%= tr('meses', 'months') %> (<%= fmt(result.a) %> – <%= fmt(result.z) %>)</small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.earned, 'DOP') %></span></li>
-      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Dividido entre 12', 'Divided by 12') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.amount, 'DOP') %></span></li>
+      <li><span class="t8-line-name"><strong><%= tr('Salario ganado en el año', 'Salary earned in the year', 'Im Jahr verdientes Gehalt') %></strong><small><%= money(result.monthly, 'DOP') %> × <%= String(result.months).replace('.', lang === 'en' ? '.' : ',') %> <%= tr('meses', 'months', 'Monate') %> (<%= fmt(result.a) %> – <%= fmt(result.z) %>)</small></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.earned, 'DOP') %></span></li>
+      <li class="t8-line-total"><span class="t8-line-name"><strong><%= tr('Dividido entre 12', 'Divided by 12', 'Geteilt durch 12') %></strong></span><span class="t8-line-days"></span><span class="t8-line-amount"><%= money(result.amount, 'DOP') %></span></li>
     </ul>
     <ul class="t8-facts-list">
-      <li>📅 <%= result.left ? tr('Aunque ya no trabaje allí, se le debe pagar a más tardar el 20 de diciembre (art. 219 del Código de Trabajo).', 'Even if you no longer work there, it must be paid by 20 December (Labour Code art. 219).') : tr(`Fecha límite de pago: 20 de diciembre de ${year} (art. 219 del Código de Trabajo).`, `Payment deadline: 20 December ${year} (Labour Code art. 219).`) %></li>
-      <li>🛡️ <%= tr('No se puede embargar ni ceder (art. 222).', 'It cannot be seized or assigned (art. 222).') %></li>
-      <li>🧾 <%= tr('La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario.', 'The DGII treats the part up to one twelfth of the ordinary salary as exempt from income tax.') %></li>
+      <li>📅 <%= result.left ? tr('Aunque ya no trabaje allí, se le debe pagar a más tardar el 20 de diciembre (art. 219 del Código de Trabajo).', 'Even if you no longer work there, it must be paid by 20 December (Labour Code art. 219).', 'Auch wenn Sie dort nicht mehr arbeiten, muss es bis zum 20. Dezember gezahlt werden (Código de Trabajo, Art. 219).') : tr(`Fecha límite de pago: 20 de diciembre de ${year} (art. 219 del Código de Trabajo).`, `Payment deadline: 20 December ${year} (Labour Code art. 219).`, `Zahlungsfrist: 20. Dezember ${year} (Código de Trabajo, Art. 219).`) %></li>
+      <li>🛡️ <%= tr('No se puede embargar ni ceder (art. 222).', 'It cannot be seized or assigned (art. 222).', 'Es kann weder gepfändet noch abgetreten werden (Art. 222).') %></li>
+      <li>🧾 <%= tr('La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario.', 'The DGII treats the part up to one twelfth of the ordinary salary as exempt from income tax.', 'Die DGII behandelt den Teil bis zu einem Zwölftel des regulären Gehalts als einkommensteuerfrei.') %></li>
     </ul>
     <% } %>
-    <% if (locals.byMonth) { const mn = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], me = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; %>
-    <h3 class="t8-h"><%= tr(`Si empezó a trabajar en ${year}`, `If you started work in ${year}`) %></h3>
-    <table class="t8-table"><thead><tr><th scope="col"><%= tr('Empezó el 1 de', 'Started on 1') %></th><th scope="col"><%= tr('Le toca', 'You get') %></th></tr></thead>
-      <tbody><% byMonth.forEach(({ m, r }) => { %><tr><td data-label="<%= tr('Empezó el 1 de', 'Started on 1') %>"><%= tr(mn[m], me[m]) %></td><td data-label="<%= tr('Le toca', 'You get') %>"><%= money(r.amount, 'DOP') %></td></tr><% }) %></tbody></table>
+    <% if (locals.byMonth) { const mn = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], me = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], md = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']; %>
+    <h3 class="t8-h"><%= tr(`Si empezó a trabajar en ${year}`, `If you started work in ${year}`, `Wenn Sie ${year} angefangen haben`) %></h3>
+    <table class="t8-table"><thead><tr><th scope="col"><%= tr('Empezó el 1 de', 'Started on 1', 'Beginn am 1.') %></th><th scope="col"><%= tr('Le toca', 'You get', 'Ihnen steht zu') %></th></tr></thead>
+      <tbody><% byMonth.forEach(({ m, r }) => { %><tr><td data-label="<%= tr('Empezó el 1 de', 'Started on 1', 'Beginn am 1.') %>"><%= tr(mn[m], me[m], md[m]) %></td><td data-label="<%= tr('Le toca', 'You get', 'Ihnen steht zu') %>"><%= money(r.amount, 'DOP') %></td></tr><% }) %></tbody></table>
     <% } %>
-    <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out') %></summary>
-      <p class="hint"><%= tr('Según el artículo 219 del Código de Trabajo, el salario de Navidad es la duodécima parte del salario ordinario ganado en el año: sin horas extra. El cálculo usa el salario mensual que escribió para todo el período; si cambió durante el año, use el promedio. La ley le pone un tope de cinco salarios mínimos.', 'Under Labour Code article 219, the Christmas salary is one twelfth of the ordinary salary earned in the year, without overtime. The calculation uses the monthly salary you entered for the whole period; if it changed during the year, use the average. The law caps it at five minimum salaries.') %></p>
+    <details class="t8-limits"><summary><%= tr('Qué incluye y qué no incluye este cálculo', 'What this calculation covers and leaves out', 'Was diese Berechnung abdeckt und was nicht') %></summary>
+      <p class="hint"><%= tr('Según el artículo 219 del Código de Trabajo, el salario de Navidad es la duodécima parte del salario ordinario ganado en el año: sin horas extra. El cálculo usa el salario mensual que escribió para todo el período; si cambió durante el año, use el promedio. La ley le pone un tope de cinco salarios mínimos.', 'Under Labour Code article 219, the Christmas salary is one twelfth of the ordinary salary earned in the year, without overtime. The calculation uses the monthly salary you entered for the whole period; if it changed during the year, use the average. The law caps it at five minimum salaries.', 'Nach Artikel 219 des Código de Trabajo beträgt das Weihnachtsgeld ein Zwölftel des im Jahr verdienten regulären Gehalts, ohne Überstunden. Die Berechnung verwendet das eingegebene Monatsgehalt für den ganzen Zeitraum; hat es sich im Lauf des Jahres geändert, nehmen Sie den Durchschnitt. Das Gesetz begrenzt es auf fünf Mindestlöhne.') %></p>
     </details>
-    <p class="actions no-print"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('No me la han pagado: reclamarla', 'It was not paid: claim it') %></a>
-      <a class="btn btn-ghost" href="/herramientas/prestaciones-laborales"><%= tr('Me fui de la empresa: calcular todo', 'I left the job: calculate everything') %></a></p>
-    <%- include('_share', { shareNote: tr('El enlace incluye el salario y las fechas que escribió. Nosotros no los guardamos.', 'The link includes the salary and dates you entered. We do not store them.') }) %>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('No me la han pagado: reclamarla', 'It was not paid: claim it', 'Es wurde nicht gezahlt: einfordern') %></a>
+      <a class="btn btn-ghost" href="/herramientas/prestaciones-laborales"><%= tr('Me fui de la empresa: calcular todo', 'I left the job: calculate everything', 'Ich habe die Stelle verlassen: alles berechnen') %></a></p>
+    <%- include('_share', { shareNote: tr('El enlace incluye el salario y las fechas que escribió. Nosotros no los guardamos.', 'The link includes the salary and dates you entered. We do not store them.', 'Der Link enthält das Gehalt und die Daten, die Sie eingegeben haben. Wir speichern sie nicht.') }) %>
   </div>
   <% } %>
 
-  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= lang === 'en' ? e.en : e.es %></a></li><% }) %></ul></div><% } %>
+  <% if (errors.length) { %><div class="flash flash-error" role="alert" id="errores" tabindex="-1"><p><strong><%= tr('Revise lo siguiente:', 'Please check the following:', 'Bitte prüfen Sie Folgendes:') %></strong></p><ul><% errors.forEach((e) => { %><li><a href="#<%= e.field %>"><%= L(e) %></a></li><% }) %></ul></div><% } %>
 
-  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures') %></summary><% } %>
+  <% if (result) { %><details class="c5-again no-print"><summary><%= tr('Cambiar los datos', 'Change the figures', 'Zahlen ändern') %></summary><% } %>
   <form method="get" action="/herramientas/salario-de-navidad#resultado" class="form no-print">
-    <div class="field"><label for="salario"><%= tr('Salario mensual (RD$)', 'Monthly salary (RD$)') %></label>
-      <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 30,000', 'E.g.: 30,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
-      <p class="hint" id="salario-ayuda"><%= tr('Bruto, antes de descuentos y sin horas extra.', 'Gross, before deductions and without overtime.') %></p></div>
-    <details class="fold" <%= q.inicio || q.fin ? 'open' : '' %>><summary><%= tr(`¿No trabajó todo ${year}? Ponga las fechas`, `Did not work all of ${year}? Add the dates`) %></summary>
+    <div class="field"><label for="salario"><%= tr('Salario mensual (RD$)', 'Monthly salary (RD$)', 'Monatsgehalt (RD$)') %></label>
+      <input id="salario" name="salario" inputmode="decimal" autocomplete="off" required maxlength="24" value="<%= q.salario || '' %>" placeholder="<%= tr('Ej.: 30,000', 'E.g.: 30,000', 'Z. B.: 30,000') %>" aria-describedby="salario-ayuda" <%- bad('salario') ? 'aria-invalid="true"' : '' %>>
+      <p class="hint" id="salario-ayuda"><%= tr('Bruto, antes de descuentos y sin horas extra.', 'Gross, before deductions and without overtime.', 'Brutto, vor Abzügen und ohne Überstunden.') %></p></div>
+    <details class="fold" <%= q.inicio || q.fin ? 'open' : '' %>><summary><%= tr(`¿No trabajó todo ${year}? Ponga las fechas`, `Did not work all of ${year}? Add the dates`, `Nicht das ganze Jahr ${year} gearbeitet? Daten ergänzen`) %></summary>
     <div class="field-row">
-      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date') %> <span class="hint">(<%= tr('si empezó este año', 'if you started this year') %>)</span></label><input id="inicio" name="inicio" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.inicio || '' %>" <%- bad('inicio') ? 'aria-invalid="true"' : '' %>></div>
-      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date') %> <span class="hint">(<%= tr('si ya salió', 'if you already left') %>)</span></label><input id="fin" name="fin" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.fin || '' %>" <%- bad('fin') ? 'aria-invalid="true"' : '' %>></div>
+      <div class="field"><label for="inicio"><%= tr('Fecha de ingreso', 'Start date', 'Eintrittsdatum') %> <span class="hint">(<%= tr('si empezó este año', 'if you started this year', 'falls Sie dieses Jahr angefangen haben') %>)</span></label><input id="inicio" name="inicio" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.inicio || '' %>" <%- bad('inicio') ? 'aria-invalid="true"' : '' %>></div>
+      <div class="field"><label for="fin"><%= tr('Fecha de salida', 'End date', 'Austrittsdatum') %> <span class="hint">(<%= tr('si ya salió', 'if you already left', 'falls Sie bereits ausgeschieden sind') %>)</span></label><input id="fin" name="fin" type="date" min="1950-01-01" max="2100-12-31" value="<%= q.fin || '' %>" <%- bad('fin') ? 'aria-invalid="true"' : '' %>></div>
     </div></details>
-    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate') %></button></div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Calcular', 'Calculate', 'Berechnen') %></button></div>
   </form>
   <% if (result) { %></details><% } %>
-  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.') %></p>
-  <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 219 a 222; DGII, consulta técnica de 2023 sobre retención en el salario navideño.', 'Sources: Labour Code, articles 219 to 222; DGII technical ruling of 2023 on withholding on the Christmas salary.') %></p>
+  <p class="hint"><%= tr('No guardamos lo que escriba. Es una orientación general, no asesoría legal.', 'We do not store what you enter. This is general guidance, not legal advice.', 'Wir speichern Ihre Eingaben nicht. Dies ist eine allgemeine Orientierung, keine Rechtsberatung.') %></p>
+  <p class="hint"><%= tr('Fuentes: Código de Trabajo, artículos 219 a 222; DGII, consulta técnica de 2023 sobre retención en el salario navideño.', 'Sources: Labour Code, articles 219 to 222; DGII technical ruling of 2023 on withholding on the Christmas salary.', 'Quellen: Código de Trabajo, Artikel 219 bis 222; technische Auskunft der DGII von 2023 zur Einbehaltung beim Weihnachtsgeld.') %></p>
   <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>

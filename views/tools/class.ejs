@@ -1,34 +1,34 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section t8-tool">
-  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools') %></a></p>
-  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool') %></p>
+  <p class="no-print"><a href="/herramientas">← <%= tr('Herramientas', 'Tools', 'Tools') %></a></p>
+  <p class="eyebrow"><%= tr('Herramienta gratuita', 'Free tool', 'Kostenloses Tool') %></p>
   <h1><%= L(tool.name) %></h1>
   <p class="lead"><%= L(tool.text) %></p>
-  <p><%= tr('Una marca se registra por «clases»: grupos de productos o servicios. Su marca queda protegida solo en las clases que elija, así que conviene acertar antes de solicitarla.', 'A trademark is registered by “classes”: groups of goods or services. Your mark is protected only in the classes you choose, so it pays to get them right before applying.') %></p>
+  <p><%= tr('Una marca se registra por «clases»: grupos de productos o servicios. Su marca queda protegida solo en las clases que elija, así que conviene acertar antes de solicitarla.', 'A trademark is registered by “classes”: groups of goods or services. Your mark is protected only in the classes you choose, so it pays to get them right before applying.', 'Eine Marke wird nach „Klassen“ eingetragen: Gruppen von Waren oder Dienstleistungen. Ihre Marke ist nur in den gewählten Klassen geschützt; es lohnt sich also, sie vor der Anmeldung richtig zu wählen.') %></p>
 
   <form method="get" action="/herramientas/clase-marca#resultado" class="form">
-    <div class="field"><label for="q"><%= tr('¿Qué vende u ofrece?', 'What do you sell or offer?') %></label><input id="q" name="q" maxlength="120" required value="<%= q %>" placeholder="<%= tr('Ej.: ropa deportiva, restaurante', 'E.g.: sportswear, restaurant') %>" aria-describedby="q-ayuda" enterkeyhint="search">
-      <p class="hint" id="q-ayuda"><%= tr('Escriba con palabras sencillas sus productos o servicios, por ejemplo: «ropa deportiva», «restaurante», «aplicación de pagos».', 'Describe your goods or services in plain words, for example: “sportswear”, “restaurant”, “payments app”.') %></p></div>
-    <div><button class="btn" type="submit"><%= tr('Buscar clase', 'Find class') %></button></div>
+    <div class="field"><label for="q"><%= tr('¿Qué vende u ofrece?', 'What do you sell or offer?', 'Was verkaufen oder bieten Sie an?') %></label><input id="q" name="q" maxlength="120" required value="<%= q %>" placeholder="<%= tr('Ej.: ropa deportiva, restaurante', 'E.g.: sportswear, restaurant', 'Z. B.: Sportbekleidung, Restaurant') %>" aria-describedby="q-ayuda" enterkeyhint="search">
+      <p class="hint" id="q-ayuda"><%= tr('Escriba con palabras sencillas sus productos o servicios, por ejemplo: «ropa deportiva», «restaurante», «aplicación de pagos».', 'Describe your goods or services in plain words, for example: “sportswear”, “restaurant”, “payments app”.', 'Beschreiben Sie Ihre Waren oder Dienstleistungen in einfachen Worten, zum Beispiel: „Sportbekleidung“, „Restaurant“, „Bezahl-App“.') %></p></div>
+    <div><button class="btn" type="submit"><%= tr('Buscar clase', 'Find class', 'Klasse finden') %></button></div>
   </form>
   <% if (results) { %>
   <div class="panel panel-accent" id="resultado" tabindex="-1">
-    <% if (!results.length) { %><h2><%= tr('Sin coincidencias para', 'No matches for') %> «<%= q %>»</h2>
-    <p><%= tr('Esta herramienta busca por palabras clave y no conoce todos los productos. Pruebe con una palabra más general (por ejemplo, «ropa» en vez de una prenda específica), revise la lista completa de abajo o pídanos que la identifiquemos por usted.', 'This tool matches keywords and does not know every product. Try a more general word (for example, “clothing” instead of a specific garment), browse the full list below, or ask us to identify it for you.') %></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=busqueda-marca"><%= tr('Que un abogado identifique mis clases', 'Have a lawyer identify my classes') %></a></p><% } else { %>
-    <h2><%= tr('Clases probables para', 'Likely classes for') %> «<%= q %>»</h2>
-    <p class="hint"><%= tr('Ordenadas de mayor a menor coincidencia con lo que escribió.', 'Sorted from the best to the weakest match with what you typed.') %></p>
-    <ul class="plain t8-classes"><% results.forEach((c) => { %><li><strong><%= tr('Clase', 'Class') %> <%= c.n %>.</strong> <%= L(c.text) %></li><% }) %></ul>
-    <p class="hint"><%= tr('Un negocio suele necesitar más de una clase: por ejemplo, el producto y la tienda que lo vende.', 'A business often needs more than one class: for example, the product and the shop that sells it.') %></p>
-    <p class="hint"><%= tr('Es una coincidencia por palabras, no una clasificación oficial: la clase definitiva depende de la descripción exacta de sus productos o servicios.', 'This is a keyword match, not an official classification: the final class depends on the exact description of your goods or services.') %></p>
-    <p class="actions no-print"><a class="btn" href="/empezar?servicio=marca"><%= tr('Registrar mi marca', 'Register my trademark') %></a> <a class="btn btn-ghost" href="/empezar?servicio=busqueda-marca"><%= tr('Primero buscar si está disponible', 'First check it is available') %></a></p>
+    <% if (!results.length) { %><h2><%= tr('Sin coincidencias para', 'No matches for', 'Keine Treffer für') %> «<%= q %>»</h2>
+    <p><%= tr('Esta herramienta busca por palabras clave y no conoce todos los productos. Pruebe con una palabra más general (por ejemplo, «ropa» en vez de una prenda específica), revise la lista completa de abajo o pídanos que la identifiquemos por usted.', 'This tool matches keywords and does not know every product. Try a more general word (for example, “clothing” instead of a specific garment), browse the full list below, or ask us to identify it for you.', 'Dieses Tool vergleicht Stichwörter und kennt nicht jedes Produkt. Versuchen Sie ein allgemeineres Wort (zum Beispiel „Bekleidung“ statt eines bestimmten Kleidungsstücks), sehen Sie die ganze Liste unten durch oder lassen Sie es von uns bestimmen.') %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=busqueda-marca"><%= tr('Que un abogado identifique mis clases', 'Have a lawyer identify my classes', 'Meine Klassen von einem Anwalt oder einer Anwältin bestimmen lassen') %></a></p><% } else { %>
+    <h2><%= tr('Clases probables para', 'Likely classes for', 'Wahrscheinliche Klassen für') %> «<%= q %>»</h2>
+    <p class="hint"><%= tr('Ordenadas de mayor a menor coincidencia con lo que escribió.', 'Sorted from the best to the weakest match with what you typed.', 'Sortiert von der besten bis zur schwächsten Übereinstimmung mit Ihrer Eingabe.') %></p>
+    <ul class="plain t8-classes"><% results.forEach((c) => { %><li><strong><%= tr('Clase', 'Class', 'Klasse') %> <%= c.n %>.</strong> <%= L(c.text) %></li><% }) %></ul>
+    <p class="hint"><%= tr('Un negocio suele necesitar más de una clase: por ejemplo, el producto y la tienda que lo vende.', 'A business often needs more than one class: for example, the product and the shop that sells it.', 'Ein Unternehmen braucht oft mehr als eine Klasse: zum Beispiel für das Produkt und für das Geschäft, das es verkauft.') %></p>
+    <p class="hint"><%= tr('Es una coincidencia por palabras, no una clasificación oficial: la clase definitiva depende de la descripción exacta de sus productos o servicios.', 'This is a keyword match, not an official classification: the final class depends on the exact description of your goods or services.', 'Dies ist ein Abgleich nach Stichwörtern, keine amtliche Klassifizierung: Die endgültige Klasse hängt von der genauen Beschreibung Ihrer Waren oder Dienstleistungen ab.') %></p>
+    <p class="actions no-print"><a class="btn" href="/empezar?servicio=marca"><%= tr('Registrar mi marca', 'Register my trademark', 'Meine Marke eintragen lassen') %></a> <a class="btn btn-ghost" href="/empezar?servicio=busqueda-marca"><%= tr('Primero buscar si está disponible', 'First check it is available', 'Zuerst prüfen, ob sie frei ist') %></a></p>
     <%- include('_share') %><% } %>
   </div>
   <% } %>
-  <details class="t8-all"><summary><%= tr('Ver las 45 clases', 'See all 45 classes') %></summary>
+  <details class="t8-all"><summary><%= tr('Ver las 45 clases', 'See all 45 classes', 'Alle 45 Klassen ansehen') %></summary>
     <ul class="plain"><% all.forEach((c) => { %><li><strong><%= c.n %>.</strong> <%= L(c.text) %></li><% }) %></ul>
   </details>
-  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.') %></p>
+  <p class="hint"><%= tr('Es una orientación general, no asesoría legal. Un abogado la confirma al revisar su caso.', 'This is general guidance, not legal advice. A lawyer confirms it when reviewing your case.', 'Dies ist eine allgemeine Orientierung, keine Rechtsberatung. Ein Anwalt oder eine Anwältin bestätigt es bei der Prüfung Ihres Falls.') %></p>
   <%- include('_questions') %>
 </section>
 <%- include('../partials/bottom') %>
