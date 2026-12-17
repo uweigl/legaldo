@@ -4565,3 +4565,5 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 .hl-swash { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 50 3, 120 2, 197 8' fill='none' stroke='%23e9b13c' stroke-width='7' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") left bottom 0.04em / 100% 0.3em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* How it works: the steps sit closer to their heading */
 @media (min-width: 761px) { .c1-how .split { margin-bottom: 0.5rem; } .c1-how .split .illus { max-width: 300px; } }
+/* Leo beside the services list lets clicks through to the list, except on his own reply button */
+.svc-guide .leo-talk-btn { pointer-events: auto; position: relative; z-index: 2; }

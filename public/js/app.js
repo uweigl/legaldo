@@ -321,7 +321,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Everything here stays on the device (localStorage); nothing is sent to the server.
   const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }, del: (k) => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } } };
   const fresh = (o, days) => o && o.t && Date.now() - o.t < days * 864e5;
-  const guideLive = document.querySelector('[data-lia-guide]');
+  // The services page's own Leo (beside the list), not the "for you" one a chosen profile adds above it
+  const guideLive = document.querySelector('.svc-guide [data-lia-guide]') || document.querySelector('[data-lia-guide]');
 
   // The services page: Leo talks about the service under the pointer, and the last one looked at is remembered
   document.querySelectorAll('[data-svc-say]').forEach((card) => {
