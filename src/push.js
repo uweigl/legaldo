@@ -69,6 +69,8 @@ function subscribe(userId, s) {
 }
 
 const unsubscribe = (userId, endpoint) => run('DELETE FROM push_subs WHERE user_id = ? AND endpoint = ?', userId, String(endpoint || ''));
+const list = (userId) => all('SELECT id, device, created_at, last_ok_at FROM push_subs WHERE user_id = ? ORDER BY created_at', userId);
+const remove = (userId, id) => run('DELETE FROM push_subs WHERE user_id = ? AND id = ?', userId, Number(id) || 0).changes;
 const count = (userId) => get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', userId).n;
 
 // msg: { title, body, url, tag }. Fire and forget; a subscription the push service no longer knows is removed.
@@ -95,4 +97,4 @@ function send(userId, msg) {
   }
 }
 
-module.exports = { keys, clean, subscribe, unsubscribe, count, send, outbox };
+module.exports = { keys, clean, subscribe, unsubscribe, count, list, remove, send, outbox };

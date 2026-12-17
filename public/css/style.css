@@ -4801,3 +4801,13 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
   --press: cubic-bezier(.2, .8, .3, 1);
 }
 /* === END OFFICE MATERIALS === */
+
+/* Install page: the QR code to carry the page to a phone. Shown on computers only (a phone does not need it). */
+.pa-qr { display: none; align-items: center; gap: 1rem; margin: 1rem 0; padding: .9rem 1rem; border-radius: 14px; background: #f4f7fb; border: 1px solid rgba(0, 45, 98, .12); }
+.pa-qr img { flex: none; border-radius: 8px; background: #fff; padding: 4px; box-shadow: 0 6px 16px -10px rgba(0, 30, 70, .5); }
+.pa-qr p { margin: 0; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) { .pa-qr { display: flex; } }
+.pa-dev-h { font-size: 1rem; margin: 1rem 0 .4rem; }
+.pa-devs { list-style: none; margin: 0; padding: 0; }
+.pa-devs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .5rem 0; border-top: 1px solid rgba(0, 45, 98, .1); }
+.pa-devs form { margin: 0; }

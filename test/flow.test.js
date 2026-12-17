@@ -861,6 +861,20 @@ test('the Oficina Digital installs as an app and sends detail-free push notices'
   require('../src/notify').notify('push@test.local', 'password_reset', { path: '/restablecer/x' });
   assert.equal(outbox.at(-1), n);
 
+  // The install page lists the device and can remove it; the QR code is an SVG of the page's address
+  const qr = await fetch(base + '/app/qr.svg');
+  assert.match(qr.headers.get('content-type'), /image\/svg\+xml/);
+  assert.match(await qr.text(), /<svg[\s\S]*<path/);
+  const devPage = await (await c.get('/portal/app')).text();
+  assert.match(devPage, /class="pa-devs"[\s\S]*Android/);
+  const subId = get('SELECT id FROM push_subs WHERE user_id = ?', client.id).id;
+  const stranger = browser(); await stranger.post('/registro', account('stranger-push@test.local'));
+  await stranger.post('/push/quitar', { id: subId });
+  assert.equal(get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', client.id).n, 1);
+  assert.equal((await c.post('/push/quitar', { id: subId })).status, 302);
+  assert.equal(get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?', client.id).n, 0);
+  await c.post('/push/alta', sub);
+
   // Test notice once a minute; turning off removes the device
   assert.equal((await c.post('/push/prueba')).status, 200);
   assert.equal((await c.post('/push/prueba')).status, 429);

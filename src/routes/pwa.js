@@ -25,6 +25,13 @@ r.post('/push/baja', sec.requireAuth, (req, res) => {
   res.json({ ok: true, devices: push.count(req.user.id) });
 });
 
+// Remove one device from the list on /portal/app (a lost phone, an old computer): a plain form, no script needed
+r.post('/push/quitar', sec.requireAuth, (req, res) => {
+  const n = push.remove(req.user.id, req.body && req.body.id);
+  if (n) res.flash('ok', 'Ese dispositivo ya no recibirá avisos.', 'That device will no longer get notices.', 'Dieses Gerät erhält keine Benachrichtigungen mehr.');
+  res.redirect('/portal/app#pa-push-h');
+});
+
 // "Send me a test notice": only to this person's own devices, at most once a minute
 const lastTest = new Map();
 r.post('/push/prueba', sec.requireAuth, (req, res) => {
@@ -41,8 +48,22 @@ r.post('/push/prueba', sec.requireAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+// A QR code for the install page, so someone reading it on a computer can open it on their phone.
+// It holds only the page's public address; made once per address and kept in memory.
+let qr = null;
+r.get('/app/qr.svg', async (req, res) => {
+  const url = require('../notify').BASE_URL + '/portal/app';
+  if (!qr || qr.url !== url) {
+    const svg = await require('qrcode').toString(url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0b2a55', light: '#ffffff' } });
+    qr = { url, svg };
+  }
+  res.set('Content-Type', 'image/svg+xml; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.send(qr.svg);
+});
+
 r.get('/portal/app', sec.requireAuth, (req, res) => {
-  res.render('portal/app', { title: res.locals.tr('Su Oficina Digital como app', 'Your Digital Office as an app', 'Ihr Digitales Büro als App'), devices: push.count(req.user.id) });
+  res.render('portal/app', { title: res.locals.tr('Su Oficina Digital como app', 'Your Digital Office as an app', 'Ihr Digitales Büro als App'), devices: push.list(req.user.id) });
 });
 
 module.exports = r;

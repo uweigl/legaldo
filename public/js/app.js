@@ -3658,12 +3658,12 @@ try {
   // Signing out stops notices on this device, so the next person using it does not get them
   document.addEventListener('submit', (e) => {
     const f = e.target;
-    if (!pushOK || f.dataset.leaving || !/\/salir$/.test(f.getAttribute('action') || '')) return;
+    if (e.defaultPrevented || !pushOK || f.dataset.leaving || !/\/salir$/.test(f.getAttribute('action') || '')) return;
     e.preventDefault(); f.dataset.leaving = '1';
     const go = () => f.submit();
     const t = setTimeout(go, 1500);
     subOf().then((sub) => (sub ? post('/push/baja', { endpoint: sub.endpoint }, true).then(() => sub.unsubscribe()) : null)).catch(() => {}).then(() => { clearTimeout(t); go(); });
-  }, true);
+  }); // bubble phase: runs after the ask-first handler (capture), and not at all when the person says no
 
   // The notices panel on /portal/app
   const box = document.querySelector('[data-push]');
@@ -3696,9 +3696,9 @@ try {
 
 // Signing out clears unsent message drafts on this device (a shared computer keeps nothing private)
 document.addEventListener('submit', (e) => {
-  if (!/\/salir$/.test(e.target.getAttribute('action') || '')) return;
+  if (e.defaultPrevented || !/\/salir$/.test(e.target.getAttribute('action') || '')) return;
   try { Object.keys(localStorage).filter((k) => k.startsWith('ld-draft-msg-')).forEach((k) => localStorage.removeItem(k)); } catch (x) { /* storage off */ }
-}, true);
+}); // bubble phase: after the ask-first handler, and skipped when the person says no
 
 // Installed app: its icon shows how many things wait for the client (the same count as the red header button)
 (() => {
@@ -3707,3 +3707,9 @@ document.addEventListener('submit', (e) => {
   const n = dot ? parseInt(dot.textContent, 10) || 0 : 0;
   (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
 })();
+
+// Signing out asks first, so nobody leaves the Oficina Digital or the Despacho by a slip of the finger.
+// Uses the site's ask-first handler (data-confirm, above), which runs before the sign-out clean-up.
+document.querySelectorAll('form[action="/salir"]').forEach((f) => {
+  if (!f.dataset.confirm) f.dataset.confirm = ldT('¿Cerrar la sesión? Sus casos y documentos quedan guardados. Para volver a entrar necesitará su correo y su contraseña.', 'Sign out? Your cases and documents stay saved. To come back in you will need your email and password.', 'Abmelden? Ihre Fälle und Dokumente bleiben gespeichert. Um wieder hineinzukommen, brauchen Sie Ihre E-Mail-Adresse und Ihr Passwort.');
+});

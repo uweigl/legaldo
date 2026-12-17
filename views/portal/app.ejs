@@ -58,6 +58,10 @@
         </details>
         <% }) %>
       </div>
+      <div class="pa-qr">
+        <img src="/app/qr.svg" alt="<%= tr('Código QR que abre esta página en su teléfono', 'QR code that opens this page on your phone', 'QR-Code, der diese Seite auf Ihrem Handy öffnet') %>" width="132" height="132">
+        <p><strong><%= tr('¿Lo quiere en su teléfono?', 'Want it on your phone?', 'Auf dem Handy?') %></strong> <%= tr('Apunte la cámara del teléfono a este código: se abre esta página allí, y siga los pasos de su teléfono. Luego entre con su mismo correo y contraseña.', 'Point your phone’s camera at this code: this page opens there, then follow the steps for your phone. Sign in with the same email and password.', 'Richten Sie die Kamera Ihres Handys auf diesen Code: Diese Seite öffnet sich dort, dann folgen Sie den Schritten für Ihr Handy. Melden Sie sich mit derselben E-Mail und demselben Passwort an.') %></p>
+      </div>
       <p class="hint"><%= tr('¿Usa Firefox en computadora? Ese navegador no instala sitios como app: use Chrome, Edge o Safari para instalarla. La Oficina Digital sigue funcionando igual en cualquier navegador.', 'Using Firefox on a computer? It does not install sites as apps: use Chrome, Edge or Safari to install. The Digital Office works the same in any browser.', 'Nutzen Sie Firefox am Computer? Dieser Browser installiert keine Websites als App: Nehmen Sie Chrome, Edge oder Safari. Das Digitale Büro funktioniert in jedem Browser gleich.') %></p>
     </section>
 
@@ -79,7 +83,13 @@
       <div class="pa-state" data-st="ios-install" hidden><p>📱 <%= tr('En iPhone y iPad, los avisos llegan a la app instalada. Primero instálela (paso 1) y ábrala desde su pantalla de inicio; luego vuelva aquí.', 'On iPhone and iPad, notices go to the installed app. Install it first (step 1), open it from your Home Screen, then come back here.', 'Auf iPhone und iPad gehen Benachrichtigungen an die installierte App. Installieren Sie sie zuerst (Schritt 1), öffnen Sie sie über den Home-Bildschirm und kommen Sie dann hierher zurück.') %></p></div>
       <div class="pa-state" data-st="unsupported" hidden><p><%= tr('Este navegador no puede recibir avisos. Pruebe con Chrome, Edge, Firefox o Safari actualizados. Los correos de aviso le siguen llegando.', 'This browser cannot receive notices. Try an up-to-date Chrome, Edge, Firefox or Safari. Our notice emails still reach you.', 'Dieser Browser kann keine Benachrichtigungen empfangen. Versuchen Sie ein aktuelles Chrome, Edge, Firefox oder Safari. Unsere Hinweis-E-Mails erhalten Sie weiterhin.') %></p></div>
       <p class="pa-private">🔒 <%= tr('Los avisos solo dicen que hay algo nuevo, nunca detalles de su caso ni importes. Viajan cifrados por el servicio de avisos de su teléfono o navegador (Apple, Google o Mozilla). Puede apagarlos cuando quiera.', 'Notices only say that there is something new, never details of your case or amounts. They travel encrypted through your phone’s or browser’s notification service (Apple, Google or Mozilla). You can turn them off at any time.', 'Benachrichtigungen sagen nur, dass es etwas Neues gibt, nie Einzelheiten Ihres Falls oder Beträge. Sie werden verschlüsselt über den Mitteilungsdienst Ihres Handys oder Browsers (Apple, Google oder Mozilla) übermittelt. Sie können sie jederzeit ausschalten.') %></p>
-      <% if (devices) { %><p class="hint"><%= devices === 1 ? tr('Avisos activos en 1 dispositivo de su cuenta.', 'Notices are on for 1 device on your account.', 'Benachrichtigungen sind auf 1 Gerät Ihres Kontos aktiv.') : tr('Avisos activos en ' + devices + ' dispositivos de su cuenta.', 'Notices are on for ' + devices + ' devices on your account.', 'Benachrichtigungen sind auf ' + devices + ' Geräten Ihres Kontos aktiv.') %></p><% } %>
+      <% if (devices.length) { const devName = { ios: tr('iPhone o iPad', 'iPhone or iPad', 'iPhone oder iPad'), android: 'Android', windows: tr('Computadora', 'Computer', 'Computer'), mac: 'Mac' }; %>
+      <h3 class="pa-dev-h"><%= tr('Dispositivos con avisos', 'Devices with notices', 'Geräte mit Benachrichtigungen') %></h3>
+      <ul class="pa-devs">
+        <% devices.forEach((d) => { %><li><span><%= devName[d.device] || tr('Navegador', 'Browser', 'Browser') %> <small>· <%= tr('desde el', 'since', 'seit') %> <%= fmtDate(d.created_at) %></small></span>
+          <form method="post" action="/push/quitar"><%- csrfField %><input type="hidden" name="id" value="<%= d.id %>"><button type="submit" class="link"><%= tr('Quitar', 'Remove', 'Entfernen') %></button></form></li><% }) %>
+      </ul>
+      <% } %>
     </section>
   </div>
 </section>
