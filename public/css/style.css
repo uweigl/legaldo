@@ -5219,3 +5219,234 @@ html.ts-2 .pd .pd-todo-list .pd-ico { width: 2.4rem; height: 2.4rem; font-size: 
   html.ts-1 :is(h1, h2), html.ts-2 :is(h1, h2) { overflow-wrap: break-word; hyphens: auto; }
   html.ts-2 .icon-head img { width: 2.2rem; height: 2.2rem; }
 }
+/* === OFFICE:FILE START === */
+/* The case file (/portal/casos/:id): the client's case as a real file on the lawyer's desk.
+   Folder front with a typed label and a rubber-stamped status; index tabs; paper sheets; correspondence; a paper tray.
+   Materials only: buttons, hover and press physics belong to the shared .btn finishes. Art: scripts/file-art.js. */
+.case-office {
+  --file-ink: #2a2117;
+  --file-muted: #5e5240;
+  --file-rule: rgba(91, 58, 34, .16);
+  --file-sheet: linear-gradient(178deg, #fffefa 0%, var(--paper) 45%, #fcf7ea 100%);
+  --file-sheet-under: 0 1px 0 var(--paper-edge), 3px 4px 0 -1px #f8f1df, 3px 4px 0 0 var(--paper-edge), 0 14px 26px -16px rgba(40, 25, 5, .55);
+  --file-manila: url(/img/file-fiber.svg) 0 0 / 160px 160px, linear-gradient(180deg, #f6e5ba 0%, var(--manila) 55%, #ecd5a0 100%);
+}
+/* the room: the same plaster wall as the desk, a little light falling from above */
+main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%), var(--plaster); }
+
+/* --- the folder front: case number on a typed label in the tab, the service as the title, the status as a stamp --- */
+.case-office > .head-row {
+  position: relative; margin: 2.4rem 0 1rem; padding: 1.2rem 1.3rem 1.1rem; align-items: center;
+  background: var(--file-manila); border: 1px solid var(--manila-d); border-radius: 2px 10px 10px 10px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 -1px 0 rgba(143, 106, 36, .18) inset, 0 12px 24px -16px rgba(60, 38, 8, .6);
+}
+.case-office > .head-row::after { /* the crease where the folder bends, a few millimetres from the bottom */
+  content: ""; position: absolute; left: 0; right: 0; bottom: .55rem; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(143, 106, 36, .28) 8%, rgba(143, 106, 36, .28) 92%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+}
+.case-office > .head-row > div { min-width: 0; flex: 1 1 16rem; }
+.case-office > .head-row .eyebrow { /* the folder tab: manila frame around a paper label with the case number typed on it */
+  position: absolute; left: -1px; bottom: 100%; margin: 0; max-width: calc(100% - 1rem);
+  padding: .28rem .7rem; border: .4rem solid #f4e1b2; border-bottom: 0; border-radius: 9px 9px 0 0;
+  background: var(--paper); color: var(--file-ink); font-family: var(--type); font-size: .82rem; font-weight: 700; letter-spacing: .08em;
+  box-shadow: 0 0 0 1px rgba(143, 106, 36, .25) inset, 0 -1px 0 var(--manila-d);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.case-office > .head-row .eyebrow::before { content: ""; } /* keeps the label free of any icon from other rules */
+.case-office > .head-row h1 { color: var(--file-ink); overflow-wrap: anywhere; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+
+/* the status, pressed on the folder with a rubber stamp: ink colour by state, double border, a little grain, slightly askew */
+.case-office > .head-row .badge-large {
+  --file-stamp: var(--ink-blue);
+  flex: none; background: rgba(255, 253, 246, .35); color: var(--file-stamp);
+  border: 2px solid currentColor; border-radius: 5px; padding: .32rem .8rem;
+  box-shadow: 0 0 0 2px rgba(255, 253, 246, .35) inset, 0 0 0 3.5px currentColor inset;
+  font-family: var(--type); font-weight: 800; font-size: .86rem; letter-spacing: .1em; text-transform: uppercase; white-space: normal; text-align: center; max-width: 100%;
+  transform: rotate(-2deg);
+  -webkit-mask: url(/img/file-grain.svg) 0 0 / 120px 60px; mask: url(/img/file-grain.svg) 0 0 / 120px 60px;
+}
+.case-office > .head-row .badge-received, .case-office > .head-row .badge-requested { --file-stamp: #6b4a12; }
+.case-office > .head-row .badge-waiting_client, .case-office > .head-row .badge-new { --file-stamp: var(--stamp-red); }
+.case-office > .head-row .badge-in_progress, .case-office > .head-row .badge-confirmed { --file-stamp: #0d4a4f; }
+.case-office > .head-row .badge-completed, .case-office > .head-row .badge-done { --file-stamp: #1d5e36; }
+.case-office > .head-row .badge-closed { --file-stamp: #4a4136; }
+
+/* --- the progress ribbon pinned inside the file: a woven tape for what is done, a pencil line for what comes --- */
+.case-office > .stepper li::before { height: 7px; border-radius: 1px; background: repeating-linear-gradient(90deg, rgba(91, 58, 34, .35) 0 6px, transparent 6px 10px) 0 50% / 100% 1.5px no-repeat; box-shadow: none; }
+.case-office > .stepper .done::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(0, 0, 0, .12)), var(--leather);
+  box-shadow: 0 1px 2px rgba(15, 34, 64, .35), 0 0 0 .5px var(--leather-d) inset;
+}
+.case-office > .stepper .done::before { background-image: linear-gradient(90deg, transparent 0 3px, var(--stitch) 3px 7px, transparent 7px 10px), linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(0, 0, 0, .12)); background-size: 10px 1px, auto; background-position: 0 50%, 0 0; background-repeat: repeat-x, no-repeat; }
+.case-office > .stepper .current::before { background: linear-gradient(90deg, var(--leather) 50%, transparent 50%), repeating-linear-gradient(90deg, rgba(91, 58, 34, .35) 0 6px, transparent 6px 10px) 0 50% / 100% 1.5px no-repeat; }
+.case-office > .stepper .done::after { background: var(--brass-grad); border-color: var(--brass-d); }
+.case-office > .stepper li::after { background-color: var(--paper); border-color: rgba(91, 58, 34, .45); }
+.case-office > .stepper .current::after { background: var(--stamp-red); border-color: #fff8ea; box-shadow: 0 0 0 2px var(--stamp-red), 0 3px 6px rgba(80, 10, 10, .35); }
+.case-office > .stepper li { color: var(--file-muted); }
+.case-office > .stepper .done, .case-office > .stepper .current { color: var(--file-ink); }
+.case-office > .case-where strong { font-family: var(--type); letter-spacing: .02em; }
+.case-office > .case-where .mini-bar i { border-radius: 1px; background: repeating-linear-gradient(90deg, rgba(91, 58, 34, .3) 0 4px, transparent 4px 7px) 0 50% / 100% 2px no-repeat; box-shadow: none; }
+.case-office > .case-where .mini-bar i.on { background: var(--leather); background-image: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(0, 0, 0, .1)); }
+
+/* --- Leo's working file: a sheet clipped to a manila folder; "Ahora, solo esto" is the one paper flagged in red --- */
+.case-office .leo-file {
+  background: var(--file-manila); border: 1px solid var(--manila-d); border-radius: 4px 10px 10px 10px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 12px 24px -16px rgba(60, 38, 8, .6);
+}
+.case-office .leo-file-head .eyebrow { color: #6b4a12; }
+.case-office .leo-file-head h2 { color: var(--file-ink); }
+.case-office .leo-file-bar { background: rgba(255, 253, 246, .7); box-shadow: 0 1px 2px rgba(60, 38, 8, .25) inset; }
+.case-office .leo-file-bar::-webkit-progress-bar { background: rgba(255, 253, 246, .7); }
+.case-office .leo-now {
+  position: relative; margin-top: 1.5rem; padding-top: 1.35rem;
+  background: var(--file-sheet); border: 1px solid var(--paper-edge); border-left: 4px solid var(--stamp-red); border-radius: 3px;
+  box-shadow: 0 1px 0 var(--paper-edge), 0 16px 28px -14px rgba(40, 25, 5, .6), 0 2px 4px rgba(40, 25, 5, .12);
+}
+.case-office .leo-now-tag { /* the red index flag stuck on the sheet */
+  position: absolute; top: -.85rem; left: .9rem; margin: 0; max-width: calc(100% - 1.8rem);
+  padding: .3rem .75rem .3rem .65rem; border-radius: 2px 2px 2px 2px;
+  background: linear-gradient(180deg, #c8202d, var(--stamp-red)); color: #fff; letter-spacing: .08em;
+  box-shadow: 0 2px 4px rgba(80, 10, 10, .3), 0 1px 0 rgba(255, 255, 255, .25) inset;
+}
+.case-office .leo-now-wait { border-left-color: var(--ink-blue); }
+.case-office .leo-now-wait .leo-now-tag { background: linear-gradient(180deg, #2a4a88, var(--ink-blue)); box-shadow: 0 2px 4px rgba(15, 34, 64, .3); }
+.case-office .leo-now h3 { color: var(--file-ink); }
+.case-office .leo-parts details { background: rgba(255, 253, 246, .82); border-color: rgba(143, 106, 36, .3); border-radius: 3px; }
+.case-office .leo-world-note { background: rgba(255, 253, 246, .7); border-radius: 3px; padding: .5rem .7rem; }
+
+/* the signing request: the firm's leather desk folder, stitched */
+.case-office > .next-act { outline: 1.5px dashed var(--stitch); outline-offset: -7px; }
+
+/* --- the index tabs of the file --- */
+.case-office > .case-jump.is-tabs { align-items: flex-end; gap: .3rem; margin-bottom: -1px; position: relative; z-index: 1; padding-bottom: 0; }
+.case-office > .case-jump a {
+  border-radius: 10px 10px 0 0; border: 1px solid var(--manila-d); border-bottom-color: transparent;
+  background: var(--file-manila); color: #4f3315; box-shadow: 0 -1px 0 rgba(255, 255, 255, .6) inset;
+  padding-top: .45rem; padding-bottom: .5rem;
+}
+.case-office > .case-jump.is-tabs a { box-shadow: 0 -1px 0 rgba(255, 255, 255, .6) inset, 0 -6px 0 -5px rgba(143, 106, 36, .25) inset; }
+.case-office > .case-jump.is-tabs a[aria-current] {
+  background: var(--paper); color: var(--file-ink); border-color: var(--paper-edge); border-bottom-color: var(--paper);
+  padding-bottom: .6rem; border-top: 3px solid var(--stamp-red); box-shadow: 0 3px 0 var(--paper), 0 -2px 6px -3px rgba(40, 25, 5, .3);
+}
+.case-office > .case-jump.is-tabs a[aria-current] b:not(.jump-attn):not(.jump-ok) { background: var(--manila); color: #4f3315; }
+.case-office > .case-jump b { font-family: var(--type); background: rgba(255, 253, 246, .75); color: #4f3315; border-radius: 3px; }
+.case-office > .case-jump b.jump-attn { background: var(--stamp-red); color: #fff; }
+.case-office > .case-jump b.jump-ok { background: #1d6b3e; color: #fff; }
+.case-office > .case-jump b.jump-full { background: #1d6b3e; color: #fff; }
+.case-office > .case-jump a:focus-visible { outline: 3px solid var(--ink-blue); outline-offset: 2px; }
+@media (min-width: 761px) { .case-office > .case-jump.is-tabs + .two-col { margin-top: 0; } }
+@media (max-width: 760px) { .case-office > .case-jump.is-tabs + .two-col { margin-top: 0; } }
+
+/* --- the sheets: every panel is a sheet of paper with one more beneath it --- */
+.case-office .two-col .panel, .case-office .col-side .fold {
+  background: var(--file-sheet); border: 1px solid var(--paper-edge); border-radius: 3px; box-shadow: var(--file-sheet-under);
+}
+.case-office .col-main > .panel:not(.calm-off) { border-top-left-radius: 0; }
+.case-office .panel-accent { border-left: 1px solid var(--paper-edge); }
+.case-office .two-col .panel > h2 { color: var(--file-ink); padding-bottom: .55rem; border-bottom: 1px solid var(--file-rule); box-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+
+/* fees: the published price typed on the sheet, the two halves as receipt stubs */
+.case-office .quote-amount { color: var(--file-ink); letter-spacing: -.01em; }
+.case-office .pay-halves { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.case-office .pay-halves li { min-width: 0; overflow-wrap: anywhere; background: #fffefa; border: 1px dashed rgba(91, 58, 34, .35); border-radius: 3px; }
+.case-office .pay-halves li small { color: var(--file-muted); font-family: var(--type); font-size: .78rem; letter-spacing: .02em; }
+.case-office .pay-halves li strong { color: var(--ink-blue); }
+.case-office .pay-halves li.is-paid { background: #f3f8f0; border-style: solid; border-color: #b6d3bd; }
+.case-office .pay-halves li.is-paid strong { color: #1d5e36; }
+.case-office .copy-list li { background: #fffefa; border: 1px solid var(--paper-edge); border-radius: 3px; box-shadow: 0 1px 0 rgba(40, 25, 5, .05); }
+.case-office .copy-list small { color: var(--file-muted); }
+.case-office .copy-list strong { font-family: var(--type); font-size: 1.08rem; letter-spacing: .01em; color: var(--file-ink); }
+.case-office .pay-tally { background: #fffefa; border: 1px dashed rgba(91, 58, 34, .35); border-radius: 3px; color: var(--file-ink); }
+.case-office .pay-tally strong { font-family: var(--type); }
+.case-office .pay-tally-done { background: #f3f8f0; border-color: #b6d3bd; border-style: solid; }
+.case-office .pay-tally-inline { background: none; border: 0; }
+.case-office .choice-row label > span { border-radius: 4px; }
+
+/* the government fees: their own official schedule, a ruled slip with a typed heading, always shown */
+.case-office .gov-fees {
+  background: #fffefa; border: 1px solid var(--paper-edge); border-left: 1px solid var(--paper-edge); border-radius: 2px;
+  box-shadow: 0 1px 0 var(--paper-edge), 0 8px 18px -14px rgba(40, 25, 5, .5);
+  background-image: linear-gradient(90deg, transparent 0 1.6rem, rgba(179, 18, 31, .28) 1.6rem calc(1.6rem + 1px), transparent calc(1.6rem + 1px));
+  padding-left: 2.3rem;
+}
+.case-office .gov-fees h2 { font-family: var(--type); font-size: .92rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-blue); }
+.case-office .gov-list li { border-bottom: 1px solid rgba(31, 59, 115, .14); }
+.case-office .gov-amount { color: var(--file-ink); font-variant-numeric: tabular-nums; }
+.case-office .gov-total { border-top: 3px double rgba(91, 58, 34, .45); padding-top: .55rem; }
+.case-office .gov-total strong { font-family: var(--type); }
+
+/* --- documents: the checklist as papers clipped to the sheet; ticked ones get a green check stamp --- */
+.case-office #documentos .req {
+  position: relative; background: #fffefa; border: 1px solid var(--paper-edge); border-radius: 2px;
+  box-shadow: 0 1px 0 var(--paper-edge), 0 6px 12px -9px rgba(40, 25, 5, .45);
+}
+.case-office #documentos .req:not(.req-done):not(.calm4-skipped)::before { /* the paper clip holding what we still need */
+  content: ""; position: absolute; top: -.95rem; right: 1.4rem; width: 18px; height: 41px; pointer-events: none; transform: rotate(4deg);
+  background: url(/img/file-clip.svg) 0 0 / 18px 41px no-repeat;
+}
+.case-office #documentos .req-mark { background: #fffefa; border: 1.5px dashed rgba(91, 58, 34, .5); color: var(--file-muted); font-family: var(--type); }
+.case-office #documentos .req-done { background: #fbfdf9; }
+.case-office #documentos .req-done .req-mark {
+  background: transparent; color: #1d5e36; border: 2px solid #1d5e36; box-shadow: 0 0 0 2px #fbfdf9 inset, 0 0 0 3.5px #1d5e36 inset;
+  transform: rotate(-8deg); font-size: 1.35rem; font-weight: 900;
+  -webkit-mask: url(/img/file-grain.svg) 0 0 / 60px 30px; mask: url(/img/file-grain.svg) 0 0 / 60px 30px;
+}
+.case-office #documentos .req-body h3 { color: var(--file-ink); }
+.case-office .mini-bar-wide i { border-radius: 1px; }
+.case-office .mini-bar-wide i.on { background-color: #1d6b3e; }
+.case-office .sign-first { background: #fffefa; border: 1px solid var(--paper-edge); border-left: 4px solid var(--stamp-red); border-radius: 3px; box-shadow: 0 1px 0 var(--paper-edge), 0 8px 16px -10px rgba(40, 25, 5, .5); }
+
+/* the files in the case: papers lying in a walnut tray */
+.case-office #documentos .file-list {
+  padding: .7rem; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, 0) 1.2rem), linear-gradient(180deg, var(--walnut-l), var(--walnut) 60%, var(--walnut-d));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35) inset, 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px var(--walnut-d);
+}
+.case-office #documentos .sign-first .file-list { padding: 0; background: none; box-shadow: none; }
+.case-office #documentos .sign-first .file-attn { border-left-width: 1px; border-color: rgba(179, 18, 31, .45); box-shadow: 0 1px 0 var(--paper-edge), 0 8px 16px -10px rgba(40, 25, 5, .5); }
+.case-office #documentos .file { background: var(--file-sheet); border: 1px solid var(--paper-edge); border-radius: 2px; box-shadow: 0 2px 3px rgba(20, 10, 2, .35); }
+.case-office #documentos .file-attn { border-left: 4px solid var(--stamp-red); }
+.case-office #documentos .file-icon { border-radius: 2px 7px 2px 2px; font-family: var(--type); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 1px 2px rgba(0, 0, 0, .2); }
+.case-office #documentos .file-info small { color: var(--file-muted); }
+
+/* --- correspondence: the firm writes on letterhead, the client on plain note paper --- */
+.case-office #mensajes .msg {
+  position: relative; border-radius: 2px; color: var(--file-ink);
+  background: var(--file-sheet); border: 1px solid var(--paper-edge);
+  border-top: 3px double var(--ink-blue); box-shadow: 0 1px 0 var(--paper-edge), 0 8px 14px -10px rgba(40, 25, 5, .45);
+}
+.case-office #mensajes .msg .msg-meta { color: var(--file-muted); padding-bottom: .3rem; margin-bottom: .45rem; border-bottom: 1px solid rgba(31, 59, 115, .14); }
+.case-office #mensajes .msg:not(.msg-mine) .msg-meta strong { color: var(--ink-blue); font-family: var(--serif); font-size: .95rem; letter-spacing: .04em; }
+.case-office #mensajes .msg-mine { /* a plain note, ruled faintly, from the client */
+  border-top: 1px solid #dcd6c8; background: #fdfcf9; padding-left: 1.5rem;
+  background-image: linear-gradient(90deg, transparent 0 .85rem, rgba(179, 18, 31, .25) .85rem calc(.85rem + 1px), transparent calc(.85rem + 1px));
+}
+.case-office #mensajes .msg-mine .msg-meta { border-bottom-color: rgba(179, 18, 31, .2); }
+.case-office #mensajes .msg-leo { background: #fff4c2; border-left: 0; border-radius: 1px; box-shadow: 0 2px 4px -1px rgba(60, 40, 0, .25); color: #3b2f0b; }
+.case-office #mensajes .thread.thread-long { background: rgba(241, 235, 224, .6); border-color: var(--paper-edge); border-radius: 4px; }
+.case-office #mensajes textarea { /* a writing pad */
+  border-radius: 3px; border-color: var(--paper-edge); line-height: 1.6rem; padding-top: .3rem;
+  background: #fffefa repeating-linear-gradient(180deg, transparent 0 calc(1.6rem - 1px), rgba(31, 59, 115, .12) calc(1.6rem - 1px) 1.6rem) 0 .3rem / 100% 1.6rem local;
+}
+
+/* --- the side: history as a typed log sheet --- */
+.case-office #historial .tl-head span { font-family: var(--type); font-size: .78rem; color: var(--file-muted); }
+.case-office #historial .tl-head strong { color: var(--file-ink); }
+.case-office #historial .timeline li:first-child .tl-head strong { color: var(--stamp-red); }
+.case-office .case-closed-note { background: #fffefa; border: 1px solid var(--paper-edge); border-left: 4px solid #4a4136; border-radius: 3px; padding: .8rem 1rem; box-shadow: var(--paper-shadow); }
+
+@media (max-width: 480px) {
+  .case-office > .head-row { padding: 1rem .95rem 1rem; gap: .7rem; }
+  .case-office > .head-row .badge-large { font-size: .78rem; letter-spacing: .07em; }
+  .case-office .gov-fees { padding-left: 1.9rem; background-image: linear-gradient(90deg, transparent 0 1.2rem, rgba(179, 18, 31, .28) 1.2rem calc(1.2rem + 1px), transparent calc(1.2rem + 1px)); }
+  .case-office #documentos .file-list { padding: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .case-office #documentos .req-done .req-mark { animation: none; } }
+@media print {
+  main:has(.case-office) { background: none; }
+  .case-office > .head-row, .case-office .leo-file, .case-office .two-col .panel, .case-office #mensajes .msg, .case-office #documentos .file-list { background: none; box-shadow: none; }
+  .case-office > .head-row .badge-large { -webkit-mask: none; mask: none; }
+}
+/* === OFFICE:FILE END === */
