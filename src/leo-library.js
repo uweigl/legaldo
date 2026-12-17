@@ -38,7 +38,7 @@ function build(L) {
     docs.push(d);
   };
   faq.groups.forEach((g) => g.items.forEach((it) => add(it.q, { a: L(it.a), u: '/preguntas#' + g.id, l: (it.links || []).map((x) => ({ u: x.href, t: L(x.label) })) })));
-  glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en && g.en !== g.term ? g.en + ' (' + g.term + ')' : g.term }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
+  glossary.forEach((g) => docs.push({ q: L({ es: g.term, en: g.en && g.en !== g.term ? g.en + ' (' + g.term + ')' : g.term, de: g.de && g.de !== g.term ? g.de + ' (' + g.term + ')' : undefined }), k: g.term, t: g.term, a: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), g: 1 }));
   // How each step of working with the firm goes, and questions about the firm: one entry per way of asking
   require('../config/leo-process').forEach((p) => p.q.forEach((q) => docs.push({ q, a: L(p.a), id: 'p:' + p.id, s: p.svc || null, p: 1, l: (p.l || []).map((x) => ({ u: x.u, t: L(x.t) })) })));
   // Company types side by side, in the words of the "¿Qué tipo de empresa me conviene?" tool
