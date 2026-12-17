@@ -5492,3 +5492,18 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 .pd-ts-aa small { font-size: 0.75em; }
 .pd .pd-ts[aria-pressed="true"] { border-color: var(--teal); }
 .pd .pd-free { font-weight: 500; font-size: 0.88rem; color: #3d6b4c; }
+.leo-parts { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 761px) { .leo-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.leo-parts details { min-width: 0; }
+.leo-parts li, .leo-parts p { overflow-wrap: anywhere; }
+.pd .pd-first .pd-free { text-align: center; }
+/* App card in the dashboard side column; not shown inside the installed app */
+.pd .pd-appcard { margin-top: 1rem; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--paper); border: 1px solid rgba(91, 58, 34, 0.16); box-shadow: 0 10px 22px -18px rgba(60, 38, 8, 0.5); }
+.pd .pd-appcard h2 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.pd .pd-appcard p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.95rem; }
+.pd .pd-appcard p:last-child { margin: 0; }
+html.is-app .pd-appcard { display: none; }
+@media (max-width: 420px) {
+  html.ts-1 .leo-parts details, html.ts-2 .leo-parts details { padding: 0 0.6rem; }
+  html.ts-1 .leo-parts summary, html.ts-2 .leo-parts summary { gap: 0.3rem; font-size: 0.92em; hyphens: auto; overflow-wrap: anywhere; }
+}

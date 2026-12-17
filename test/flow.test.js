@@ -842,7 +842,7 @@ test('the Oficina Digital installs as an app and sends detail-free push notices'
   const page = await (await c.get('/portal/app')).text();
   assert.match(page, /iPhone o iPad/);
   assert.match(page, /data-push/);
-  assert.match((await (await c.get('/portal')).text()), /href="\/portal\/app"/);
+  assert.match((await (await c.get('/cuenta')).text()), /href="\/portal\/app"/); // the install page is linked from Mi cuenta
 
   // Subscribing: only well-formed https subscriptions, and only for a signed-in person
   const sub = { endpoint: 'https://push.example.test/abc123', p256dh: 'B'.repeat(87), auth: 'a'.repeat(22), device: 'android' };

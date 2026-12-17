@@ -40,8 +40,6 @@
       <% } else { %>
       <%# A new client: Leo's welcome and one big button, right in the welcome banner %>
       <%- include('../partials/guide', { small: true, pose: 'hola', say: tr('Soy Leo. Cuénteme qué necesita y le guío paso a paso.', 'I am Leo. Tell me what you need and I will guide you step by step.', 'Ich bin Leo. Sagen Sie mir, was Sie brauchen, und ich begleite Sie Schritt für Schritt.') }) %>
-      <p class="pd-start"><a class="btn btn-xl" href="/empezar"><%= tr('Empezar mi primer caso', 'Start my first case', 'Meinen ersten Fall beginnen') %> →</a></p>
-      <p class="pd-free"><span aria-hidden="true">✓</span> <%= tr('Gratis y sin compromiso: usted ve el precio antes de decidir.', 'Free, with no obligation: you see the price before deciding.', 'Kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
       <% } %>
     </div>
     <%# Leo's office, the same scene as the home page; the sky follows the hour in Santo Domingo (scripts/office-scene.js) %>
@@ -56,6 +54,12 @@
   <% const side = () => { %>
   <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
     <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
+    <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
+    <section class="pd-block pd-appcard" aria-labelledby="pd-app-h">
+      <h2 id="pd-app-h"><span aria-hidden="true">📲</span> <%= tr('Su Oficina en el teléfono', 'Your Office on your phone', 'Ihr Büro auf dem Handy') %></h2>
+      <p><%= tr('Instálela como una app y reciba un aviso cuando haya algo nuevo en su caso.', 'Install it as an app and get a notice when there is something new in your case.', 'Installieren Sie es als App und erhalten Sie eine Benachrichtigung, wenn es in Ihrem Fall etwas Neues gibt.') %></p>
+      <p><a class="btn btn-ghost btn-block" href="/portal/app"><%= tr('Instalar la app', 'Install the app', 'App installieren') %></a></p>
+    </section>
     <% if (consultations.length) { %>
     <section id="consultas" class="pd-block">
       <h2><%= tr('Próximas consultas', 'Upcoming consultations', 'Nächste Beratungen') %></h2>
@@ -119,13 +123,15 @@
   <div class="pd-main">
   <% if (!myCases.length) { %>
     <section class="panel pd-first" aria-labelledby="pd-first-h">
-      <h2 id="pd-first-h"><%= tr('Cómo funciona', 'How it works', 'So funktioniert es') %></h2>
+      <h2 id="pd-first-h"><%= tr('Empiece su primer caso', 'Start your first case', 'Beginnen Sie Ihren ersten Fall') %></h2>
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y su abogado le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and your lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von LeoDO antwortet Ihnen hier.') %></p>
       <ol class="pd-how">
         <li><strong><%= tr('Usted nos cuenta', 'You tell us', 'Sie erzählen es uns') %></strong> <span><%= tr('Elija el servicio y describa su situación con sus palabras. Enviarlo es gratis.', 'Choose the service and describe your situation in your own words. Sending it is free.', 'Wählen Sie die Leistung und beschreiben Sie Ihre Lage in eigenen Worten. Das Senden ist kostenlos.') %></span></li>
         <li><strong><%= tr('Ve el precio antes de contratar', 'You see the price before hiring', 'Sie sehen den Preis vor der Beauftragung') %></strong> <span><%= tr('Cada servicio tiene su precio publicado: un monto fijo o un porcentaje.', 'Every service has its price published: a fixed amount or a percentage.', 'Jede Leistung hat einen veröffentlichten Preis: einen festen Betrag oder einen Prozentsatz.') %></span></li>
         <li><strong><%= tr('Lo sigue desde aquí', 'You follow it from here', 'Sie verfolgen alles von hier aus') %></strong> <span><%= tr('Esta página le dirá siempre qué le toca a usted y qué estamos haciendo nosotros.', 'This page will always tell you what is yours to do and what we are doing.', 'Diese Seite zeigt Ihnen immer, was Sie zu tun haben und was wir gerade tun.') %></span></li>
       </ol>
+      <p class="pd-start"><a class="btn btn-xl btn-block" href="/empezar"><%= tr('Empezar mi primer caso', 'Start my first case', 'Meinen ersten Fall beginnen') %> →</a></p>
+      <p class="pd-free"><span aria-hidden="true">✓</span> <%= tr('Gratis y sin compromiso: usted ve el precio antes de decidir.', 'Free, with no obligation: you see the price before deciding.', 'Kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
       <p class="pd-alt"><%= tr('¿No sabe qué servicio necesita?', 'Not sure which service you need?', 'Nicht sicher, welche Leistung Sie brauchen?') %> <a href="/portal/consulta"><%= tr('Agende una consulta', 'Book a consultation', 'Beratung buchen') %></a> <%= tr('o', 'or', 'oder') %> <a href="/servicios"><%= tr('vea los servicios y precios', 'see services and prices', 'sehen Sie sich Leistungen und Preise an') %></a>.</p>
     </section>
   <% } else if (mine.length) { %>
