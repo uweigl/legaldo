@@ -4453,3 +4453,7 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
   .bar { gap: .45rem; }
   .find-btn, .lang-menu { margin-right: 0; }
 }
+
+/* German: long compound words hyphenate, and break anywhere as a last resort, so nothing runs past a 320px screen. */
+html:lang(de) body { overflow-wrap: break-word; }
+html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
