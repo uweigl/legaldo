@@ -3713,3 +3713,19 @@ document.addEventListener('submit', (e) => {
 document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (!f.dataset.confirm) f.dataset.confirm = ldT('¿Cerrar la sesión? Sus casos y documentos quedan guardados. Para volver a entrar necesitará su correo y su contraseña.', 'Sign out? Your cases and documents stay saved. To come back in you will need your email and password.', 'Abmelden? Ihre Fälle und Dokumente bleiben gespeichert. Um wieder hineinzukommen, brauchen Sie Ihre E-Mail-Adresse und Ihr Passwort.');
 });
+
+// Text size on this device (Mi cuenta → Tamaño del texto): Normal, Grande, Muy grande. Stored locally, never sent.
+(() => {
+  const root = document.documentElement;
+  const apply = (n) => { root.classList.remove('ts-1', 'ts-2'); if (n === '1' || n === '2') root.classList.add('ts-' + n); };
+  let cur = '0';
+  try { cur = localStorage.getItem('ld-textsize') || '0'; } catch (x) { /* storage off */ }
+  apply(cur);
+  const box = document.querySelector('[data-textsize]');
+  if (!box) return;
+  box.hidden = false;
+  box.querySelectorAll('input[name="ts"]').forEach((r) => {
+    r.checked = r.value === cur;
+    r.addEventListener('change', () => { apply(r.value); try { localStorage.setItem('ld-textsize', r.value); } catch (x) { /* storage off */ } });
+  });
+})();

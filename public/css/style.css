@@ -4793,13 +4793,15 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
   --leather: #1b3556; --leather-d: #0f2240; --stitch: rgba(232, 203, 128, .6);
   --brass-l: #f6e3a1; --brass: #d4af37; --brass-d: #8f6a24; --engrave: #3b2a10;
   --brass-grad: linear-gradient(160deg, var(--brass-l) 0%, #e3c46a 30%, var(--brass) 55%, #b8902f 80%, var(--brass-d) 100%);
-  --paper: #fffdf6; --paper-edge: #e9e0c9; --paper-shadow: 0 1px 0 var(--paper-edge), 0 10px 22px -14px rgba(40, 25, 5, .55);
+  --paper-edge: #e9e0c9; --paper-shadow: 0 1px 0 var(--paper-edge), 0 10px 22px -14px rgba(40, 25, 5, .55);
   --manila: #f2deae; --manila-d: #d9bf82;
   --plaster: #f1ebe0;
   --ink-blue: #1f3b73; --stamp-red: #b3121f;
   --type: ui-monospace, "SFMono-Regular", "Courier New", monospace;
   --press: cubic-bezier(.2, .8, .3, 1);
 }
+/* Office pages write on cream paper; the rest of the site keeps --paper white (defined at the top of this file) */
+main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --paper: #fffdf6; }
 /* === END OFFICE MATERIALS === */
 
 /* Install page: the QR code to carry the page to a phone. Shown on computers only (a phone does not need it). */
@@ -4811,3 +4813,20 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
 .pa-devs { list-style: none; margin: 0; padding: 0; }
 .pa-devs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .5rem 0; border-top: 1px solid rgba(0, 45, 98, .1); }
 .pa-devs form { margin: 0; }
+
+/* Text size chosen in Mi cuenta (class on <html>, set by app.js). Everything sized in rem follows. */
+html.ts-1 { font-size: 112.5%; }
+html.ts-2 { font-size: 125%; }
+.ts-pick { border: 0; padding: 0; margin: 1rem 0; }
+.ts-pick[hidden] { display: none; }
+.ts-pick legend { font-weight: 700; margin-bottom: .4rem; }
+.ts-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ts-opts label { display: inline-flex; align-items: baseline; gap: .4rem; padding: .5rem .9rem; border-radius: 12px; border: 2px solid rgba(0, 45, 98, .2); background: #fff; cursor: pointer; }
+.ts-opts label:has(input:checked) { border-color: var(--teal, #0b5e8a); background: #eef6fb; }
+.ts-opts input { accent-color: var(--teal, #0b5e8a); }
+.ts-a0 { font-size: 1rem; font-weight: 700; } .ts-a1 { font-size: 1.2rem; font-weight: 700; } .ts-a2 { font-size: 1.4rem; font-weight: 700; }
+/* The header and the phone tab bar are navigation, not reading: they keep their normal size, so a narrow phone still fits them */
+html.ts-1 .site-header, html.ts-1 .tabbar { zoom: .8889; }
+html.ts-2 .site-header, html.ts-2 .tabbar { zoom: .8; }
+/* With large text, Leo's reply button may wrap instead of pushing the page sideways */
+html.ts-1 .leo-talk-btn, html.ts-2 .leo-talk-btn { white-space: normal; max-width: 100%; text-align: left; }

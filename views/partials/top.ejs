@@ -74,6 +74,7 @@
         <% } %>
       <% } %>
       <% if (user && user.role === 'admin') { %>
+        <a href="/portal/app" <%- path === '/portal/app' ? 'aria-current="page"' : '' %> data-tip="<%= tr('Instale el Despacho en su teléfono o computadora y reciba avisos de casos nuevos, mensajes y pagos.', 'Install the Firm office on your phone or computer and get notices of new cases, messages and payments.', 'Installieren Sie die Kanzlei auf Handy oder Computer und erhalten Sie Benachrichtigungen zu neuen Fällen, Nachrichten und Zahlungen.') %>">📲 <%= tr('Avisos', 'Notices', 'Benachrichtigungen') %></a>
         <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
         <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
       <% } %>

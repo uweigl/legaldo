@@ -100,6 +100,14 @@
           <% if (i18n.isLive('de')) { %><option value="de" lang="de" <%= user.lang === 'de' ? 'selected' : '' %>>Deutsch</option><% } %>
         </select>
       </div>
+      <fieldset class="field ts-pick" data-textsize hidden><legend><%= tr('Tamaño del texto en este dispositivo', 'Text size on this device', 'Textgröße auf diesem Gerät') %></legend>
+        <div class="ts-opts">
+          <label><input type="radio" name="ts" value="0"> <span class="ts-a0">A</span> <small><%= tr('Normal', 'Normal', 'Normal') %></small></label>
+          <label><input type="radio" name="ts" value="1"> <span class="ts-a1">A</span> <small><%= tr('Grande', 'Large', 'Groß') %></small></label>
+          <label><input type="radio" name="ts" value="2"> <span class="ts-a2">A</span> <small><%= tr('Muy grande', 'Extra large', 'Sehr groß') %></small></label>
+        </div>
+        <p class="hint"><%= tr('Se aplica al momento y se guarda en este teléfono o computadora.', 'Applies at once and is kept on this phone or computer.', 'Gilt sofort und bleibt auf diesem Handy oder Computer gespeichert.') %></p>
+      </fieldset>
       <p class="hint">📲 <%= tr('Avisos en su teléfono o computadora:', 'Notices on your phone or computer:', 'Benachrichtigungen auf Handy oder Computer:') %> <a href="/portal/app"><%= tr('la app y los avisos', 'the app and notices', 'App und Benachrichtigungen') %></a></p>
       <% if (isClient) { %>
       <div class="field">
