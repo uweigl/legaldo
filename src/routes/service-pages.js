@@ -78,7 +78,13 @@ function toolsFor(s) {
 // so the markup never says more than the page.
 function faqs(s, name, locals) {
   const { tr, L, price } = locals;
-  const third = tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.');
+  // What is paid on top, from config/gov-fees when the service has been researched
+  const gov = govFees.get(s.id), rows = govFees.lines(gov, L);
+  const third = gov && gov.none
+    ? tr('No hay tasas del Estado ni gastos de terceros: es todo lo que paga.', 'There are no government or third-party costs: that is all you pay.')
+    : rows.length
+      ? tr('Aparte se paga, al Estado y a terceros: ', 'Paid separately, to the State and third parties: ') + rows.map((r) => r.what + ' (' + r.by + '): ' + r.amount + (r.when ? ', ' + r.when : '')).join('; ') + tr('. El detalle y sus fuentes están en esta página.', '. The details and their sources are on this page.')
+      : tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.');
   const out = [];
   // "el servicio de constitución de SRL": lower case only when the name does not start with an acronym.
   const inSentence = /^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
