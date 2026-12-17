@@ -38,6 +38,7 @@
     ['(sind|ist) (die )?(steuern|gebühren|staatlichen gebühren|abgaben)( schon)? (enthalten|inbegriffen|dabei|inklusive)', 'are taxes included'],
     ['staatliche (gebühren|kosten|abgaben)|gebühren (des|vom) staat|kosten (des|vom) staat', 'government fees'],
     ['(einem|einen|ein|der|dem|den) (fremden )?mann', 'a man'],
+    ['(im guten|einvernehmlich|in gutem einvernehmen) (zu )?(gehen|ausscheiden|aufhören|kündigen)', 'leave on good terms'],
     ['im guten|einvernehmlich|in gutem einvernehmen|friedlich', 'amicably by mutual agreement'],
     ['(schlägt|schlagen) (mir|uns|ihm|ihr) (.{0,40} )?vor|vorgeschlagen', 'proposes'],
     ['für immer|dauerhaft|endgültig', 'permanently'],

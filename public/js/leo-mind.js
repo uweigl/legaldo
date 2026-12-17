@@ -133,7 +133,7 @@
   var DEADLINE = /\b(audiencia|plazo|vence|vencimiento|citacion|citaron|me citan|notificacion|notificaron|intimacion|acto de alguacil|alguacil|me dieron \w+ dias|tengo hasta|hearing|deadline|court date|summons|served|i have until)\b/;
   var TOPICS = [
     { id: 'violencia', re: /\b(violenc\w*|me golpe\w*|me pega\w*|me pego|maltrat\w*|me amenaz\w*|agred\w*|abuso sexual|violacion|beat me|hits? me|abus(e|ive)|domestic violence)\b/, facts: [] },
-    { id: 'trabajo', re: /\b(despid\w*|despido|prestaciones|cesantia|liquidacion|desahucio|mi trabajo|trabaj\w+ (en|para|alli|ahi)|emplead\w*|patron\w*|mi jefe|salario|sueldo|me botaron|me cancelaron|fired|laid off|severance|my employer|my job|my boss|wages)\b/, facts: [
+    { id: 'trabajo', re: /\b(despid\w*|despido|prestaciones|cesantia|liquidacion|desahucio|mi trabajo|trabaj\w+ (en|para|alli|ahi)|emplead\w*|patron\w*|mi jefe|salario|sueldo|me botaron|me cancelaron|fired|laid off|severance|my employer|my job|my boss|que me vaya|salida del empleo|renunci\w*|leave (my|the) job|leave on good terms|exit (deal|package)|resign\w*|quit my job|wages)\b/, facts: [
       ['fecha', DATE], ['tiempo', DURATION], ['salario', /\b(salario|sueldo|ganaba|gano|me pagaban|me pagan|salary|i earn\w*|paid me)\b[^.]{0,40}\d|\d[^.]{0,25}\b(mensual\w*|quincenal\w*|al mes|a month|monthly)\b/], ['motivo', /\b(porque|sin motivo|sin causa|sin explic\w*|sin razon|no me (dieron|dio|explicaron|dijeron) (ningun\w* |el |la )?(motivo|razon|causa|explicacion|nada)|me dieron (una )?carta|carta de (despido|desahucio)|embaraz\w*|renunci\w*|dijeron que|alegan\w*|because|no reason|without cause|pregnan\w*|resign\w*|they said)\b/]] },
     { id: 'alquiler', re: /\b(alquil\w*|inquilin\w*|caser[oa]|arrendamiento|la renta|desaloj\w*|deposito|landlord|tenant|lease|my rent|evict\w*)\b/, facts: [
       ['contrato', /\b(contrato|por escrito|escrito|verbal|de palabra|written|lease|verbal)\b/], ['tiempo', DURATION], ['monto', MONEY]] },
@@ -235,6 +235,8 @@
     TOPICS.forEach(function (tp) { var m = tp.re.exec(t); if (m && (tp.id === 'violencia' || m.index < at) && !(topic && topic.id === 'violencia')) { topic = tp; at = m.index; } });
     var known = [], missing = [];
     if (topic && topic.id === 'inmueble' && KINDS.vehiculo.re.test(t)) topic = KINDS.vehiculo;
+    // "la empresa" / "the company" next to work words is the person's employer, not a business they run
+    if (topic && topic.id === 'empresa' && KINDS.trabajo.re.test(t) && /\b(la|the) (empresa|compania|company)\b/.test(t)) topic = KINDS.trabajo;
     if (topic) topic.facts.forEach(function (f) { (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
     return { topic: topic ? topic.id : null, known: known, missing: missing, deadline: DEADLINE.test(t), money: MONEY.test(t), date: DATE.test(t), values: values(text, now), complete: !!topic && topic.facts.length > 0 && !missing.length };
   }
