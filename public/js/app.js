@@ -1,6 +1,86 @@
 // Progressive enhancement only: every page works without this file.
 document.documentElement.classList.add('js');
 
+// ---- Search in plain words: accents, typos and everyday phrasing ("me botaron del trabajo") ----
+// Used by the quick search and the service lists. Everything runs in the browser; nothing typed is sent anywhere.
+window.ldFind = (function () {
+  const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Words that carry no meaning on their own
+  const STOP = new Set(('a al algo algun alguna alguien ante aqui asi ayuda ayudar como con cual cuando de del desde donde e el ella ellos en entre era es esa ese eso esta estan este esto estoy favor fue ha hace hacer hay hoy la las le les lo los mas me mi mis muy necesito nada ni no nos nuestra nuestro o os otra otro para pero por porque puede puedo que quien quiero se segun ser si sin sobre solo son su sus tambien tan tengo tiene tienen todo tu tus un una uno unas unos usted y ya yo ' +
+    'abogado abogada abogados lawyer attorney a about an and any are as at be can do does for from get have help how i in is it me my need of on or our please the to want we what with you your').split(' '));
+  // Everyday words and the word the catalog uses for the same thing
+  const ALSO = {
+    botaron: 'despido', boto: 'despido', botado: 'despido', despidieron: 'despido', echaron: 'despido', cancelaron: 'despido', liquidacion: 'prestaciones', liquidaron: 'prestaciones', chiripa: 'trabajo', jefe: 'empleador', patron: 'empleador', fired: 'dismissal',
+    esposo: 'conyuge', esposa: 'conyuge', marido: 'conyuge', pareja: 'conyuge', casarme: 'matrimonio', casarnos: 'matrimonio', boda: 'matrimonio', separarme: 'divorcio', separarnos: 'divorcio', separacion: 'divorcio', husband: 'spouse', wife: 'spouse',
+    manutencion: 'alimenticia', mantencion: 'alimenticia', nino: 'menor', ninos: 'menores', hijo: 'hijos', hija: 'hijos', muchachos: 'hijos',
+    papa: 'padre', mama: 'madre', murio: 'fallecido', fallecio: 'fallecido', muerto: 'fallecido', muerte: 'fallecido', difunto: 'fallecido', heredar: 'herencia', herede: 'herencia', died: 'deceased',
+    casa: 'inmueble', apartamento: 'inmueble', apto: 'inmueble', vivienda: 'inmueble', solar: 'terreno', finca: 'terreno', carro: 'vehiculo', yipeta: 'vehiculo', guagua: 'vehiculo', car: 'vehicle', house: 'property', home: 'property',
+    deben: 'cobro', debe: 'cobro', deuda: 'cobro', owes: 'debt', preso: 'penal', presa: 'penal', arrestaron: 'penal', carcel: 'penal', policia: 'penal',
+    renta: 'alquiler', rentar: 'alquiler', inquilino: 'alquiler', dueno: 'propietario', casero: 'propietario',
+    negocio: 'empresa', compania: 'empresa', colmado: 'negocio', papeles: 'documentos', grita: 'acoso', maltrato: 'acoso', abusa: 'acoso',
+  };
+  // Letters that sound the same in Spanish (b/v, c/s/z, ll/y, silent h) are compared as one
+  const sound = (w) => w.replace(/([^c]|^)h/g, '$1').replace(/ll/g, 'y').replace(/v/g, 'b').replace(/z/g, 's').replace(/c([ei])/g, 's$1').replace(/qu([ei])/g, 'k$1').replace(/c/g, 'k').replace(/(.)\1+/g, '$1');
+  const lev = (a, b, max) => {
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < low) low = cur[j]; }
+      if (low > max) return false; prev = cur;
+    }
+    return prev[b.length] <= max;
+  };
+  const words = (text) => [...new Set(plain(text).split(' ').filter((w) => w.length > 1))].map((w) => [w, sound(w)]);
+  // How well one typed word matches one word of a page: 1 the same, less for a shared root, a sound-alike or a typo
+  const near = (t, st, w, sw) => {
+    if (w === t) return 1;
+    if (t[0] !== w[0] && st[0] !== sw[0]) return 0;
+    if (t.length >= 3 && w.startsWith(t)) return 0.9;
+    if (t.length < 4) return 0;
+    let p = 0; while (p < t.length && t[p] === w[p]) p++;
+    if (p >= 5 || (p >= 4 && p >= Math.min(t.length, w.length) - 1)) return 0.75;
+    if (st === sw || (st.length >= 4 && sw.startsWith(st))) return 0.7;
+    if (t.length >= 6 && Math.abs(st.length - sw.length) <= 2 && lev(st, sw, t.length >= 8 ? 2 : 1)) return 0.6;
+    return 0;
+  };
+  const best = (alts, list) => {
+    let b = 0;
+    alts.forEach(([t, st], k) => { for (const [w, sw] of list) { const s = near(t, st, w, sw) * (k ? 0.85 : 1); if (s > b) b = s; if (b === 1) return; } });
+    return b;
+  };
+  const cache = new WeakMap();
+  // query: what was typed. items: anything. fields(x) gives { t: title, b: other text, h: phrases that point straight to it }.
+  // Returns null when nothing meaningful was typed, else { list: [{ x, sc }], loose } best first; loose means nothing
+  // matched every important word and the list holds the closest items instead.
+  const rank = (query, items, fields) => {
+    const text = ' ' + plain(query) + ' ';
+    const toks = [...new Set(text.trim().split(' ').filter((w) => w && !STOP.has(w) && (w.length > 1 || /\d/.test(w))))]
+      .map((t) => [t].concat(ALSO[t] ? ALSO[t].split(' ') : []).map((x) => [x, sound(x)]));
+    const out = [];
+    let top = 0;
+    items.forEach((x) => {
+      let P = cache.get(x);
+      if (!P) { const f = fields(x); P = { t: words(f.t), b: words(f.t + ' ' + (f.b || '')), h: f.h || [] }; cache.set(x, P); }
+      const said = P.h.some((p) => text.includes(p.includes(' ') ? ' ' + p : p));
+      let sc = said ? 6 : 0, hit = 0;
+      toks.forEach((alts) => {
+        const inT = best(alts, P.t), inB = inT >= 0.9 ? 0 : best(alts, P.b);
+        if (inT || inB) { hit++; sc += Math.max(inT * 2, inB); }
+      });
+      if (!sc) return;
+      if (toks.length) sc += (hit / toks.length) * 2;
+      top = Math.max(top, hit);
+      out.push({ x, sc, hit, said });
+    });
+    if (!toks.length && !out.length) return null;
+    const need = toks.length <= 2 ? toks.length : Math.ceil(toks.length / 2);
+    let list = out.filter((r) => r.said || r.hit >= need), loose = false;
+    if (!list.length && top) { list = out.filter((r) => r.hit === top); loose = true; }
+    return { list: list.sort((a, b) => b.sc - a.sc), loose };
+  };
+  return { plain, rank };
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // ---- Sound: every kind of interaction has its own soft tone (see sound.js) ----
   const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
@@ -430,12 +510,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const scope = document.querySelector(box.dataset.filterInput);
     if (!scope) return;
     const none = document.querySelector('[data-filter-none]');
+    // data-filter-smart: plain words, typos and everyday phrases count too, and the best matches come first
+    const smart = box.hasAttribute('data-filter-smart') && window.ldFind;
+    const nameOf = (el) => el.querySelector('strong, h3, dt');
     box.addEventListener('input', () => {
-      const q = norm(box.value.trim());
+      let q = norm(box.value.trim()), loose = false;
       let shown = 0;
-      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent + ' ' + (el.dataset.keywords || '')).includes(q); el.hidden = !hit; if (hit) shown++; });
-      // Matches in the name come first; matches found only in the description or keywords follow
-      scope.querySelectorAll('[data-filter-item]').forEach((el) => { const name = el.querySelector('strong, h3, dt'); el.style.setProperty('order', q && name && !norm(name.textContent).includes(q) ? '1' : '0'); });
+      const all = [...scope.querySelectorAll('[data-filter-item]')];
+      const found = smart && q ? window.ldFind.rank(box.value, all, (el) => ({ t: nameOf(el) ? nameOf(el).textContent : '', b: el.textContent + ' ' + (el.dataset.keywords || ''), h: el.dataset.h ? el.dataset.h.split('|') : [] })) : null;
+      if (smart && q && !found) q = '';   // only small words such as "mi" or "de": show everything
+      if (found) {
+        loose = found.loose;
+        const at = new Map(found.list.map((r, i) => [r.x, i]));
+        all.forEach((el) => { const i = at.get(el); el.hidden = i === undefined; el.style.setProperty('order', i === undefined ? '0' : String(i)); });
+        shown = at.size;
+        // Each group moves up to where its best match ranks
+        scope.querySelectorAll('[data-filter-group]').forEach((g) => { let b = 1e4; g.querySelectorAll('[data-filter-item]').forEach((el) => { if (at.has(el)) b = Math.min(b, at.get(el)); }); g.style.setProperty('order', String(b)); });
+      } else {
+        scope.querySelectorAll('[data-filter-item]').forEach((el) => { const hit = !q || norm(el.textContent + ' ' + (el.dataset.keywords || '')).includes(q); el.hidden = !hit; if (hit) shown++; });
+        // Matches in the name come first; matches found only in the description or keywords follow
+        scope.querySelectorAll('[data-filter-item]').forEach((el) => { const name = nameOf(el); el.style.setProperty('order', q && name && !norm(name.textContent).includes(q) ? '1' : '0'); });
+        if (smart) scope.querySelectorAll('[data-filter-group]').forEach((g) => g.style.removeProperty('order'));
+      }
       scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
       scope.classList.toggle('searching', !!q);
       // While searching, the browsing tiles step aside and a count sits right under the box
@@ -443,8 +539,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
       if (!count) { count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('aria-live', 'polite'); box.closest('label, .field, div').after(count); }
       const en = document.documentElement.lang === 'en';
-      count.textContent = !q ? '' : shown === 0 ? (en ? 'No results. Try another word.' : 'Sin resultados. Pruebe con otra palabra.') : shown === 1 ? (en ? '1 result' : '1 resultado') : shown + (en ? ' results' : ' resultados');
-      if (none) none.hidden = shown > 0;
+      count.textContent = !q ? '' : shown === 0 ? (en ? 'No results. Try another word.' : 'Sin resultados. Pruebe con otra palabra.')
+        : loose ? (en ? 'Nothing matches every word. These come closest:' : 'Nada coincide con todas sus palabras. Esto es lo más parecido:')
+        : shown === 1 ? (en ? '1 result' : '1 resultado') : shown + (en ? ' results' : ' resultados');
+      // With only near matches, the way to a lawyer shows too
+      if (none) none.hidden = !q || (shown > 0 && !loose);
     });
   });
 
@@ -778,7 +877,9 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       list.textContent = ''; rows = [];
       if (!items) return;
       let found;
-      if (!q.length) {
+      // Plain words, typos and everyday phrases ("me botaron del trabajo") count; services win a tie
+      const res = q.length ? window.ldFind.rank(input.value, items, (it) => ({ t: it.t, b: it.s + ' ' + (it.w || ''), h: it.h })) : null;
+      if (!res) {
         // Nothing typed yet: start from what this visitor looked at or said about themselves
         const last = lsGet('ld-last-service'), prof = (T.findProf || '').split(',').filter(Boolean);
         const pickSvc = (id) => items.find((x) => x.u === '/servicios#' + id);
@@ -789,19 +890,23 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
         list.append(el('p', 'find-group', T.findSug));
         found = prof.map(pickSvc).filter(Boolean).filter((x) => x !== lastIt).concat(items.filter((x) => ['/empezar', '/portal/consulta', '/herramientas/prestaciones-laborales'].includes(x.u)));
       } else {
-        found = items.map((it) => { const t = plain(it.t), all = t + ' ' + plain(it.s) + ' ' + plain(it.w); return q.every((w) => all.includes(w)) ? { it, sc: (q.every((w) => t.includes(w)) ? 2 : 0) + (t.startsWith(q[0]) ? 1 : 0) } : null; })
-          .filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 12).map((x) => x.it);
-        if (!found.length) {
-          const none = el('div', 'find-none'); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
-          const a = el('a', 'btn', T.findStart); a.href = '/empezar';
-          none.append(im, el('p', '', T.findNone), a); list.append(none); rows = [a]; at = -1;
+        found = res.list.map((r) => ({ it: r.x, sc: r.sc + (r.x.u.startsWith('/servicios#') ? 0.4 : 0) })).sort((a, b) => b.sc - a.sc).slice(0, 12).map((x) => x.it);
+        if (res.loose && found.length) list.append(el('p', 'find-group', T.findLoose));
+        if (!found.length || res.loose) {
+          // Nothing (or only something close): the way to a person is always here, in plain words
+          const none = el('div', 'find-none' + (found.length ? ' find-none-after' : '')); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
+          const a = el('a', 'btn', T.findStart); a.href = '/empezar?servicio=otro';
+          const c = el('a', 'find-consult', T.findConsult); c.href = '/portal/consulta';
+          none.append(im, el('p', '', T.findNone), el('p', 'find-none-sub', T.findNoneSub), a, c);
           // After a pause, the words (nothing else) are noted so the firm learns what is missing
           clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
+          if (found.length) { found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); }); list.append(none); rows.push(a, c); mark(0); return; }
+          list.append(none); rows = [a, c]; at = -1;
           return;
         }
       }
       found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); });
-      mark(q.length ? 0 : -1);
+      mark(res ? 0 : -1);
     };
     const open = () => {
       if (dlg.open) return;
@@ -3359,4 +3464,18 @@ try {
       if (typeof g._set === 'function' && !g.classList.contains('ux7-shut') && !g.querySelector('input[name="ids"]:checked')) g._set(true);
     });
   }
+})();
+
+// ---------- Service pages: the next step stays in reach on a phone, and "N documents" opens the list ----------
+(function () {
+  const bar = document.querySelector('[data-s2-sticky]'), cta = document.querySelector('[data-s2-cta]'), end = document.querySelector('[data-s2-end]');
+  if (bar && cta && 'IntersectionObserver' in window) {
+    let past = false, atEnd = false;
+    const set = () => { const on = past && !atEnd; bar.hidden = !on; document.body.classList.toggle('s2-sticky-on', on); };
+    // Shown once the first "Start" button has scrolled up out of view, and not while the closing "Start" is on screen
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(cta);
+    if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; set(); }).observe(end);
+  }
+  const docs = document.querySelector('.s2-docs a'), fold = document.getElementById('lo-que-necesita');
+  if (docs && fold) { docs.addEventListener('click', () => { fold.open = true; }); if (location.hash === '#lo-que-necesita') fold.open = true; }
 })();
