@@ -11,7 +11,7 @@
   var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
   if (!Mind) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var en = document.documentElement.lang === 'en';
+  var en = document.documentElement.lang !== 'es';
   var office = /^\/admin/.test(location.pathname);   // the lawyer's side: he keeps quiet company
   var now = function () { return Date.now(); };
   var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };

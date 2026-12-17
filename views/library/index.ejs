@@ -4,7 +4,7 @@
   <p class="eyebrow"><%= tr('Plantillas de documentos', 'Document templates') %></p>
   <h1><%= tr('Su documento listo en minutos', 'Your document ready in minutes') %></h1>
   <p class="lead"><%= tr('Responda unas preguntas y obtenga un documento redactado conforme a la ley dominicana, listo para imprimir, descargar en Word y firmar. Gratis con su cuenta.', 'Answer a few questions and get a document drafted under Dominican law, ready to print, download in Word and sign. Free with your account.') %></p>
-  <% if (lang === 'en') { %><p class="hint">Documents are generated in Spanish, the language of Dominican courts, notaries and registries.</p><% } %>
+  <% if (lang !== 'es') { %><p class="hint">Documents are generated in Spanish, the language of Dominican courts, notaries and registries.</p><% } %>
 </section>
 
 <% if (myDocs.length) { %>

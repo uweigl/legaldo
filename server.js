@@ -74,10 +74,10 @@ app.use((req, res, next) => {
   req.profileKey = (req.user && req.user.profile) || (personal.PROFILES[req.cookies.perfil] ? req.cookies.perfil : null);
 
   let lang = req.cookies.lang;
-  if (lang !== 'es' && lang !== 'en') lang = /^en/i.test(req.headers['accept-language'] || '') ? 'en' : 'es';
+  if (!require('./src/i18n').isLive(lang)) lang = require('./src/i18n').fromHeader(req.headers['accept-language']);
   req.lang = lang;
 
-  res.flash = (type, es, en) => res.cookie('flash', JSON.stringify({ type, es, en }), sec.cookieOpts());
+  res.flash = (type, es, en, de) => res.cookie('flash', JSON.stringify({ type, es, en, de }), sec.cookieOpts());
   // An upload sent from the page (with a progress bar) asks where to go next instead of following a redirect,
   // so the flash message is still there for the page the browser then opens.
   if (req.method === 'POST' && req.get('x-upload') === '1') res.redirect = (a, b) => res.json({ to: typeof a === 'number' ? b : a });
@@ -93,6 +93,7 @@ app.use((req, res, next) => {
 
   const csrf = sec.ensureCsrf(req, res);
   Object.assign(res.locals, helpers(lang), {
+    i18n: require('./src/i18n'),
     liaHelp: require('./src/help').forPath(req.path),
     has: require('./src/ready')(),
     quotes: require('./config/quotes'),
@@ -104,7 +105,7 @@ app.use((req, res, next) => {
     office: require('./src/office').status(),
     secureConn: req.secure,
     patria: require('./config/fechas').today(),
-    rdTime: new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
+    rdTime: new Intl.DateTimeFormat(require('./src/i18n').locale(lang), { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
     quoteOfDay: require('./config/quotes')[Math.floor(Date.now() / 864e5) % require('./config/quotes').length],
     lang,
     firm,
@@ -176,7 +177,7 @@ app.use((req, res) => res.status(404).render('error', { title: '404', code: 404 
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error(err);
-  if (!res.locals.tr) Object.assign(res.locals, helpers('es'), { lang: 'es', firm, user: null, flash: null, path: req.path, csrfField: '', year: new Date().getFullYear() });
+  if (!res.locals.tr) Object.assign(res.locals, helpers('es'), { i18n: require('./src/i18n'), lang: 'es', firm, user: null, flash: null, path: req.path, csrfField: '', year: new Date().getFullYear() });
   res.status(500).render('error', { title: '500', code: 500 });
 });
 

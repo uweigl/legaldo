@@ -2,7 +2,7 @@
 <article class="wrap narrow section prose">
 <% if (doc === 'privacy') { %>
   <h1><%= tr('Política de privacidad', 'Privacy policy') %></h1>
-  <% if (lang === 'en') { %>
+  <% if (lang !== 'es') { %>
     <p><%= firm.name %> (“the firm”) processes your personal data under Law No. 172-13 on the Protection of Personal Data of the Dominican Republic and the professional duty of confidentiality that binds its attorneys.</p>
     <h2>What we collect</h2>
     <p>Your name, email, phone and country; the description of your matter; the documents and messages you send through the Digital Office; and your consultation bookings.</p>
@@ -33,7 +33,7 @@
   <% } %>
 <% } else { %>
   <h1><%= tr('Términos de servicio', 'Terms of service') %></h1>
-  <% if (lang === 'en') { %>
+  <% if (lang !== 'es') { %>
     <h2>General information</h2>
     <p>The content of this site is general information about Dominican law and is not legal advice for your specific situation.</p>
     <h2>When the attorney-client relationship begins</h2>

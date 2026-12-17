@@ -38,12 +38,22 @@ function related(s) {
 
 // Meta description: the service summary plus a short true sentence about how the firm works, 120-160 characters.
 function describe(s, lang) {
-  const sum = s.summary[lang].trim();
+  const sum = (s.summary[lang] || s.summary.en).trim();
   const fee = lang === 'en'
     ? (s.price || s.pct ? 'Fee published up front.' : 'Fee quoted in writing before you hire.')
-    : (s.price || s.pct ? 'Honorarios publicados de antemano.' : 'Honorarios por escrito antes de contratar.');
+    : lang === 'de'
+      ? (s.price || s.pct ? 'Honorar vorab veröffentlicht.' : 'Honorar schriftlich vor der Beauftragung.')
+      : (s.price || s.pct ? 'Honorarios publicados de antemano.' : 'Honorarios por escrito antes de contratar.');
   // Longest first: the first one that fits is used.
-  const tails = lang === 'en'
+  const tails = lang === 'de'
+    ? [
+        `${fee} Anwälte online in der Dominikanischen Republik, den Fortschritt verfolgen Sie in Ihrem Digitalen Büro.`,
+        `${fee} Anwälte online in der Dominikanischen Republik.`,
+        'Anwälte online in der Dominikanischen Republik, den Fortschritt verfolgen Sie in Ihrem Digitalen Büro.',
+        'Anwälte online in der Dominikanischen Republik.',
+        'Dominikanische Republik.',
+      ]
+    : lang === 'en'
     ? [
         `${fee} Online lawyers in the Dominican Republic, with progress you can follow in your Digital Office.`,
         `${fee} Online lawyers in the Dominican Republic.`,
@@ -126,16 +136,16 @@ r.get('/servicios/:id', (req, res, next) => {
   const name = L(s.name);
   // "X en República Dominicana" reads well for short names; long names, or names that already speak of
   // another country, take the country after a comma instead.
-  const named = /dominican/i.test(name);
-  const awkward = name.length > 48 || /pa[ií]s|exterior|extranjer|abroad|country|foreign|overseas/i.test(name);
+  const named = /dominican|dominikan/i.test(name);
+  const awkward = name.length > 48 || /pa[ií]s|exterior|extranjer|abroad|country|foreign|overseas|ausland|land/i.test(name);
   const title = named ? name
-    : awkward ? `${name}, ${lang === 'en' ? 'Dominican Republic' : 'República Dominicana'}`
-    : `${name} ${lang === 'en' ? 'in the Dominican Republic' : 'en República Dominicana'}`;
+    : awkward ? `${name}, ${res.locals.tr('República Dominicana', 'Dominican Republic', 'Dominikanische Republik')}`
+    : `${name} ${res.locals.tr('en República Dominicana', 'in the Dominican Republic', 'in der Dominikanischen Republik')}`;
   const primary = DUPLICATE_OF[s.id] && services.byId[DUPLICATE_OF[s.id]];
   res.render('service', {
     title,
     canonical: primary ? `/servicios/${primary.id}` : undefined,
-    description: describe(s, lang === 'en' ? 'en' : 'es'),
+    description: describe(s, lang),
     service: s,
     area: services.areas.find((a) => a.id === s.area),
     related: related(s),

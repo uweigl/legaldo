@@ -104,7 +104,7 @@ r.get('/herramientas/costos-compra-inmueble', (req, res) => {
 const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const questionOf = (path) => T.questionPages().find((x) => x.path === path);
 // Old query links move to the page for that answer; a pinned language (?hl=en) travels with them.
-const moved = (req, res, target) => res.redirect(301, target + (req.query.hl === 'en' || req.query.hl === 'es' ? `?hl=${req.query.hl}` : ''));
+const moved = (req, res, target) => res.redirect(301, target + (require('../i18n').isLive(req.query.hl) ? `?hl=${req.query.hl}` : ''));
 r.get('/herramientas/salario-de-navidad/:monto', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const n = Number(req.params.monto), year = yearNow();

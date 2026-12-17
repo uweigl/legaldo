@@ -30,7 +30,7 @@
   </ul>
   <% if (!t.published) { %><p class="flash flash-warn"><%= tr('Borrador sin publicar: solo usted, como abogado, puede verlo y probarlo.', 'Unpublished draft: only you, as the lawyer, can see and try it.') %></p><% } %>
   <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.') %></p><% } %>
-  <% if (lang === 'en') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
+  <% if (lang !== 'es') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
 
   <% if (sample) { %>
   <details class="ux7-sample">
@@ -79,7 +79,7 @@
                 <%- f.type === 'date' ? 'type="date"' : f.type === 'number' ? 'type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" autocomplete="off"' : f.type === 'money' ? 'type="text" inputmode="decimal" autocomplete="off" maxlength="20"' : 'type="text" maxlength="300"' %>>
             <% } %>
             <% if (f.hint) { %><p class="hint" id="<%= id %>-hint"><%= L(f.hint) %></p><% } %>
-            <% if (err) { %><p class="field-error" id="<%= id %>-err"><%= lang === 'en' ? err.en : err.es %></p><% } %>
+            <% if (err) { %><p class="field-error" id="<%= id %>-err"><%= tr(err.es, err.en, err.de) %></p><% } %>
           </div>
         <% }) %>
       </fieldset>

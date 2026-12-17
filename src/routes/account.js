@@ -83,7 +83,7 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
     run('UPDATE users SET name = ?, phone = ?, country = ? WHERE id = ?', name, phone, country, req.user.id);
   }
   if (section !== 'datos') {
-    const lang = req.body.lang === 'en' ? 'en' : 'es';
+    const lang = require('../i18n').isLive(req.body.lang) ? req.body.lang : 'es';
     const personal = require('../personal');
     const profile = personal.PROFILES[req.body.profile] ? req.body.profile : null;
     const currency = ['dop', 'usd'].includes(req.body.currency) ? req.body.currency : null;

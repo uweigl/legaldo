@@ -20,7 +20,7 @@ function lines(entry, L) {
   return entry.items.map((it) => {
     let amount;
     if (it.pct != null) {
-      amount = `${n(it.pct)}% ${L({ es: 'de', en: 'of' })} ${L(it.of)}`;
+      amount = `${n(it.pct)}% ${L({ es: 'de', en: 'of', de: 'von' })} ${L(it.of)}`.replace(/\bde el\b/g, 'del');
       if (it.min) amount += ` (${L({ es: 'mínimo', en: 'minimum' })} ${rd(it.min)})`;
       if (it.max) amount += ` (${L({ es: 'máximo', en: 'maximum' })} ${rd(it.max)})`;
     } else if (Array.isArray(it.dop)) amount = `${rd(it.dop[0])} – ${rd(it.dop[1])}`;

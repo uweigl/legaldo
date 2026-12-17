@@ -1,0 +1,23 @@
+<%# The language menu in the header: a round flag and the code, opening a card with every live language
+    (src/i18n.js). Works without JavaScript (<details>); app.js closes it on Escape or a click outside. %>
+<% const cur = i18n.ALL[lang] || i18n.ALL.es, here = encodeURIComponent(locals.url || '/'), name = (l) => L(CALL_LANGS[l]); %>
+<details class="lang-menu no-print" data-lang-menu>
+  <summary class="lm-btn" aria-label="<%= tr('Idioma', 'Language', 'Sprache') %>: <%= cur.name %>">
+    <img class="lm-flag" src="/img/flags/<%= cur.flag %>.svg" alt="" width="22" height="22">
+    <span class="lm-code" aria-hidden="true"><%= lang.toUpperCase() %></span>
+    <svg class="lm-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <div class="lm-panel">
+    <p class="lm-title"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.8 7.5h14.4M2.8 12.5h14.4"/></g></svg><%= tr('Elija su idioma', 'Choose your language', 'Sprache wählen') %></p>
+    <ul class="lm-list">
+      <% i18n.LIVE.forEach((l) => { const x = i18n.ALL[l], on = l === lang; %>
+      <li><a class="lm-item<%= on ? ' is-current' : '' %>" href="/lang/<%= l %>?next=<%= here %>" lang="<%= l %>" hreflang="<%= l %>"<%- on ? ' aria-current="true"' : '' %>>
+        <img class="lm-flag lm-flag-lg" src="/img/flags/<%= x.flag %>.svg" alt="" width="34" height="34">
+        <span class="lm-name"><strong><%= x.name %></strong><% if (!on) { %><small lang="<%= lang %>"><%= name(l) %></small><% } else { %><small lang="<%= lang %>"><%= tr('Idioma actual', 'Current language', 'Aktuelle Sprache') %></small><% } %></span>
+        <span class="lm-check" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>
+      <% }) %>
+    </ul>
+    <p class="lm-foot"><%= tr('Consultas con un abogado de LeoDO en español, inglés o alemán.', 'Consultations with a LeoDO lawyer in Spanish, English or German.', 'Beratung mit einem LeoDO-Anwalt auf Spanisch, Englisch oder Deutsch.') %></p>
+  </div>
+</details>

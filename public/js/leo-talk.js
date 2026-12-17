@@ -12,7 +12,7 @@
   var box = document.querySelector('[data-leo-chat]'), Mind = window.LeoMind;
   if (!box || !Mind) return;
   var panel = box.closest('details'), log = box.querySelector('[data-chat-log]'), form = box.querySelector('form'), input = form.querySelector('input');
-  var D = box.dataset, en = document.documentElement.lang === 'en';
+  var D = box.dataset, en = document.documentElement.lang !== 'es';
   var T = function (es, eng) { return en ? eng : es; };
   var plain = Mind.plain;
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };

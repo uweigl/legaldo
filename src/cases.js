@@ -134,7 +134,7 @@ function markRead(c, user) {
   if (c[col]) run(`UPDATE cases SET ${col} = 0 WHERE id = ?`, c.id);
 }
 
-function leoText(m, lang) { try { const r = m.leo_reply ? JSON.parse(m.leo_reply) : null; return r ? r[lang === 'en' ? 'en' : 'es'] : null; } catch (e) { return null; } }
+function leoText(m, lang) { try { const r = m.leo_reply ? JSON.parse(m.leo_reply) : null; return r ? (lang === 'es' ? r.es : r[lang] || r.en) : null; } catch (e) { return null; } }
 
 // The open case page asks for this every few seconds: messages newer than the last one it shows, plus a
 // short fingerprint of the case so the page can tell when something else changed.

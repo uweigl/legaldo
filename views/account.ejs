@@ -55,6 +55,7 @@
         <select id="lang" name="lang" autocomplete="language">
           <option value="es" lang="es" <%= user.lang !== 'en' ? 'selected' : '' %>>Español</option>
           <option value="en" lang="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
+          <% if (i18n.isLive('de')) { %><option value="de" lang="de" <%= user.lang === 'de' ? 'selected' : '' %>>Deutsch</option><% } %>
         </select>
       </div>
       <% if (isClient) { %>

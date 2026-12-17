@@ -5,7 +5,7 @@
       <% quotes.forEach((q, i) => { %>
       <figure class="patria-q<%= q === quoteOfDay ? ' is-on' : '' %>">
         <blockquote lang="es">“<%= q.es %>”</blockquote>
-        <% if (lang === 'en') { %><p class="patria-tr"><%= q.en %></p><% } %>
+        <% if (lang !== 'es') { %><p class="patria-tr"><%= q[lang] || q.en %></p><% } %>
         <figcaption><strong><%= q.who %></strong> · <%= L(q.src) %></figcaption>
       </figure>
       <% }) %>

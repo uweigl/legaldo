@@ -216,7 +216,7 @@
         <p class="hint"><%= c.client_country || '' %></p>
         <ul class="client-prefs">
           <% if (c.client_profile && profiles[c.client_profile]) { %><li>🧭 <%= L(profiles[c.client_profile].name) %></li><% } %>
-          <li>🗣 <%= c.client_lang === 'en' ? 'English' : 'Español' %></li>
+          <li>🗣 <%= (i18n.ALL[c.client_lang] || i18n.ALL.es).name %></li>
           <% if (!c.client_contact_pref) { %><li>📣 <%= tr('Sin preferencia de contacto', 'No contact preference') %></li><% } %>
           <% if (c.client_contact_pref) { %><li>📣 <%= tr('Prefiere', 'Prefers') %>: <strong><%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[c.client_contact_pref] %></strong></li><% } %>
           <% if (c.client_currency) { %><li>💱 <%= c.client_currency === 'usd' ? 'US$' : 'RD$' %></li><% } %>

@@ -73,7 +73,7 @@ r.post('/perfil', (req, res) => {
 });
 
 r.get('/lang/:code', (req, res) => {
-  if (['es', 'en'].includes(req.params.code)) {
+  if (require('../i18n').isLive(req.params.code)) {
     res.cookie('lang', req.params.code, sec.cookieOpts({ maxAge: 365 * 864e5 }));
     // Emails follow the language the user last chose.
     if (req.user) run('UPDATE users SET lang = ? WHERE id = ?', req.params.code, req.user.id);

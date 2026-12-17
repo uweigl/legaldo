@@ -3,11 +3,11 @@
    const left = p.main.length;
    const doneN = p.done.length;
    const mins = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
-   const tomorrowish = (d) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
+   const tomorrowish = (d) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const due = (t) => t.due > p.today ? tr('Vence el ' + tomorrowish(t.due), 'Due ' + tomorrowish(t.due)) : t.late ? tr(t.late === 1 ? 'Atrasada 1 día' : 'Atrasada ' + t.late + ' días', t.late === 1 ? '1 day late' : t.late + ' days late') : tr('Para hoy', 'Due today');
    const go = (t) => t.href + (t.href.includes('?') ? '&' : '?') + 'plan=1';
    const canMove = (t) => !['pay', 'confirm', 'call', 'reply'].includes(t.kind);
-   const dayName = (d) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
+   const dayName = (d) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const move = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><button class="link" type="submit" title="<%= tr('Pasarla a su próximo día de trabajo', 'Move it to your next working day') %>"><%= tr('Mañana', 'Tomorrow') %></button></form><% };
    const doneBtn = (t, big) => { %><form method="post" action="/admin/recordatorios/<%= t.reminderId %>/hecho" class="plan-move"><%- csrfField %><button class="<%= big ? 'btn btn-ghost' : 'link plan-done-link' %>" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form><% }; %>
 <section class="leo-plan" id="plan" aria-labelledby="plan-h">

@@ -4,7 +4,7 @@
    const preMode = rs && !fromQuery ? rs.mode : (locals.prefill ? prefill.mode : 'video');
    const preTopic = rs && !fromQuery ? rs.topic : (locals.prefill ? prefill.topic : '');
    const drHour = (iso) => (new Date(iso).getUTCHours() + firm.utcOffsetHours + 24) % 24;
-   const fmtDayLong = (ymd) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ymd + 'T12:00:00Z')); %>
+   const fmtDayLong = (ymd) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ymd + 'T12:00:00Z')); %>
 <section class="wrap narrow section ux4-book">
   <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office') %></a></p>
   <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= rs ? tr('Cambiar mi consulta', 'Change my consultation') : tr('Agendar consulta', 'Book a consultation') %></h1>

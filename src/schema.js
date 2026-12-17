@@ -59,7 +59,7 @@ function legalService(lang, has, place) {
     logo: `${BASE_URL}/img/logo-mark.svg`,
     image: `${BASE_URL}/img/logo-mark.svg`,
     areaServed,
-    availableLanguage: ['es', 'en'],
+    availableLanguage: require('./i18n').LIVE,
     // The building and avenue from config/firm.js; the suite is added there once the office is assigned.
     address: { '@type': 'PostalAddress', streetAddress: firm.street, addressLocality: firm.city, addressCountry: 'DO' },
     telephone: has.phone ? `+${String(firm.whatsapp).replace(/\D/g, '')}` : undefined,
@@ -73,7 +73,7 @@ const webSite = () => ({
   '@id': SITE_ID,
   url: `${BASE_URL}/`,
   name: firm.name,
-  inLanguage: ['es', 'en'],
+  inLanguage: require('./i18n').LIVE,
   publisher: { '@id': FIRM_ID },
 });
 
@@ -81,7 +81,7 @@ const webSite = () => ({
 function breadcrumbs(path, lang, title) {
   const parts = String(path || '/').split('/').filter(Boolean);
   if (!parts.length) return null;
-  const items = [{ name: lang === 'en' ? 'Home' : 'Inicio', url: `${BASE_URL}/` }];
+  const items = [{ name: lang === 'en' ? 'Home' : lang === 'de' ? 'Startseite' : 'Inicio', url: `${BASE_URL}/` }];
   parts.forEach((seg, i) => {
     const url = absolute('/' + parts.slice(0, i + 1).join('/'));
     const last = i === parts.length - 1;
@@ -166,8 +166,8 @@ function termSet(terms, lang, url, title) {
     .map((t) => clean({
       '@type': 'DefinedTerm',
       // The Spanish term is the legal one; in English it is shown with its translation.
-      name: lang === 'en' && t.en ? t.en : t.term,
-      alternateName: lang === 'en' && t.en ? t.term : undefined,
+      name: lang !== 'es' && (t[lang] || t.en) ? t[lang] || t.en : t.term,
+      alternateName: lang !== 'es' && (t[lang] || t.en) ? t.term : undefined,
       description: text(t.def, lang),
       url: `${url}#${encodeURIComponent(t.term)}`,
       inDefinedTermSet: set,
@@ -180,7 +180,7 @@ function termSet(terms, lang, url, title) {
 function graph(locals = {}) {
   const path = String(locals.path || '/');
   if (PRIVATE.test(path) || locals.code) return null;
-  const lang = locals.lang === 'en' ? 'en' : 'es';
+  const lang = require('./i18n').isLive(locals.lang) ? locals.lang : 'es';
   const has = locals.has || ready();
   const url = absolute(path);
   const place = /^\/abogados\/[^/]+\/?$/.test(path) ? locals.place : null;

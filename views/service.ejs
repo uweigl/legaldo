@@ -78,7 +78,7 @@
   <% if (terms.length) { %>
   <h3><%= tr('Términos que verá en el proceso', 'Terms you will come across') %></h3>
   <ul class="plain">
-    <% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %>
+    <% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang !== 'es' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %>
   </ul>
   <% } %>
 </details>

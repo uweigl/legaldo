@@ -126,20 +126,21 @@ function notify(to, key, p = {}) {
   const t = T[key];
   if (!to || !t) return;
   const u = get('SELECT role, lang FROM users WHERE email = ?', to);
-  const lang = u && u.lang === 'en' ? 'en' : 'es';
+  // German texts not written yet fall back to English
+  const lang = u && (u.lang === 'en' || u.lang === 'de') ? u.lang : 'es';
+  const tl = t[lang] || t.en;
+  const pickL = (es, en, de) => (lang === 'en' ? en : lang === 'de' ? de || en : es);
   const area = u && u.role === 'admin' ? '/admin' : '/portal';
   const url = BASE_URL + (p.path || (p.caseId ? `${area}/casos/${p.caseId}` : area));
-  const subject = `${t[lang][0](p)} · ${firm.name}`;
+  const subject = `${tl[0](p)} · ${firm.name}`;
   const text = [
-    t[lang][1](p),
+    tl[1](p),
     '',
-    (lang === 'en' ? 'Open: ' : 'Abrir: ') + url,
+    pickL('Abrir: ', 'Open: ', 'Öffnen: ') + url,
     '',
     '—',
-    `${firm.name} · ${lang === 'en' ? 'Licensed Dominican lawyers, Santo Domingo' : 'Abogados dominicanos colegiados, Santo Domingo'}`,
-    lang === 'en'
-      ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the Digital Office.'
-      : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use la Oficina Digital.',
+    `${firm.name} · ${pickL('Abogados dominicanos colegiados, Santo Domingo', 'Licensed Dominican lawyers, Santo Domingo', 'Zugelassene dominikanische Anwälte, Santo Domingo')}`,
+    pickL('Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use la Oficina Digital.', 'For your privacy this email contains no case details. Please do not reply with confidential information; use the Digital Office.', 'Zu Ihrem Schutz enthält diese E-Mail keine Einzelheiten zu Ihrem Fall. Bitte antworten Sie nicht mit vertraulichen Informationen; nutzen Sie das Digitale Büro.'),
   ].join('\n');
 
   if (TEST) return void outbox.push({ to, key, subject, text, url });

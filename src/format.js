@@ -1,6 +1,7 @@
 const firm = require('../config/firm');
+const i18n = require('./i18n');
 
-const locale = (lang) => (lang === 'en' ? 'en-US' : 'es-DO');
+const locale = i18n.locale;
 
 const STATUSES = {
   received: { es: 'Recibido', en: 'Received' },
@@ -21,9 +22,9 @@ const CONSULT_STATUSES = {
 };
 // Consultations are held in Spanish, English or German; the client picks one when booking.
 const CALL_LANGS = {
-  es: { es: 'Español', en: 'Spanish', flag: '🇩🇴' },
-  en: { es: 'Inglés', en: 'English', flag: '🇺🇸' },
-  de: { es: 'Alemán', en: 'German', flag: '🇩🇪' },
+  es: { es: 'Español', en: 'Spanish', de: 'Spanisch', flag: '🇩🇴' },
+  en: { es: 'Inglés', en: 'English', de: 'Englisch', flag: '🇺🇸' },
+  de: { es: 'Alemán', en: 'German', de: 'Deutsch', flag: '🇩🇪' },
 };
 const MODES = {
   video: { es: 'Videollamada', en: 'Video call' },
@@ -50,14 +51,15 @@ const EVENT_LABELS = {
 
 // Template helpers bound to the request language.
 function helpers(lang) {
-  const tr = (es, en) => (lang === 'en' ? en : es);
-  const L = (obj) => (obj ? obj[lang] || obj.es : '');
+  // tr('es', 'en', 'de'): a German text not written yet shows the English one
+  const tr = (es, en, de) => i18n.pick(lang, es, en, de);
+  const L = (obj) => i18n.pickObj(lang, obj);
   const num = (n) => new Intl.NumberFormat('en-US').format(n);
   return {
     tr,
     L,
     money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
-    price: (p) => (p && p.n ? `${p.n}% ${tr(p.of.es, p.of.en)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you')),
+    price: (p) => (p && p.n ? `${p.n}% ${L(p.of)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you')),
     fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
     fmtDateTime: (iso) =>
       new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),

@@ -213,7 +213,8 @@ const NEUTRAL_AT = { '/empezar': ['servicio'] };
 // Drop a 1200x630 PNG or JPG at one of these paths and it is picked up on the next start.
 const SOCIAL_IMAGE = ['/img/social.png', '/img/social.jpg'].find((p) => fs.existsSync(path.join(__dirname, '..', 'public', p))) || null;
 
-const validLang = (v) => v === 'es' || v === 'en';
+const i18n = require('./i18n');
+const validLang = (v) => i18n.isLive(v);
 
 function clamp(text, max) {
   const s = String(text || '').replace(/\s+/g, ' ').trim();
@@ -230,7 +231,7 @@ function applyLang(req, res, lang) {
   const h = helpers(lang);
   Object.assign(res.locals, h, {
     lang,
-    rdTime: new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
+    rdTime: new Intl.DateTimeFormat(i18n.locale(lang), { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
   });
   const { L, tr } = h;
   if (isAdmin) res.locals.STATUSES = { ...h.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client' } };
@@ -286,7 +287,7 @@ function readQuery(req, pathname) {
 }
 
 function build(req, res, opts) {
-  const lang = res.locals.lang === 'en' ? 'en' : 'es';
+  const lang = i18n.isLive(res.locals.lang) ? res.locals.lang : 'es';
   const pick = (v) => (v && typeof v === 'object' ? v[lang] || v.es : v) || '';
   const pathname = req.path.length > 1 ? req.path.replace(/\/+$/, '') || '/' : '/';
   const q = readQuery(req, pathname);
@@ -305,7 +306,7 @@ function build(req, res, opts) {
   // A page may name its own canonical path; otherwise it is the requested path plus content-defining query.
   const canonPath = typeof opts.canonical === 'string' && opts.canonical.startsWith('/') ? opts.canonical : pathname + (q.kept ? `?${q.kept}` : '');
   const abs = (p) => BASE_URL + (p === '/' ? '/' : p);
-  const withHl = (p, l) => (l === 'en' ? p + (p.includes('?') ? '&' : '?') + 'hl=en' : p);
+  const withHl = (p, l) => (l !== 'es' ? p + (p.includes('?') ? '&' : '?') + 'hl=' + l : p);
   const image = opts.ogImage || SOCIAL_IMAGE;
 
   return {
@@ -316,15 +317,14 @@ function build(req, res, opts) {
     // Pages kept out of the index get no canonical and no alternates: there is nothing to consolidate.
     canonical: noindex ? null : abs(withHl(canonPath, lang)),
     alternates: noindex ? [] : [
-      { hreflang: 'es', href: abs(canonPath) },
-      { hreflang: 'en', href: abs(withHl(canonPath, 'en')) },
+      ...i18n.LIVE.map((l) => ({ hreflang: l, href: abs(l === 'es' ? canonPath : withHl(canonPath, l)) })),
       { hreflang: 'x-default', href: abs(canonPath) },
     ],
     og: {
       type: opts.ogType || 'website',
       siteName: firm.name,
-      locale: lang === 'en' ? 'en_US' : 'es_DO',
-      localeAlternate: lang === 'en' ? 'es_DO' : 'en_US',
+      locale: i18n.ALL[lang].og,
+      localeAlternate: i18n.LIVE.filter((l) => l !== lang).map((l) => i18n.ALL[l].og),
       image: image ? (/^https?:/.test(image) ? image : BASE_URL + image) : null,
     },
     twitterCard: image ? 'summary_large_image' : 'summary',
@@ -342,7 +342,7 @@ function seo(req, res, next) {
   }
 
   // Helpers for views and routes that build links or structured data.
-  res.locals.seoUrl = (p, lang = res.locals.lang) => BASE_URL + (lang === 'en' ? p + (p.includes('?') ? '&' : '?') + 'hl=en' : p);
+  res.locals.seoUrl = (p, lang = res.locals.lang) => BASE_URL + (lang !== 'es' ? p + (p.includes('?') ? '&' : '?') + 'hl=' + lang : p);
   res.locals.baseUrl = BASE_URL;
 
   // Built at render time: only then are the page's own title/description and the response status known.

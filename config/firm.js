@@ -51,6 +51,8 @@ module.exports = {
     minNoticeHours: 12,
   },
 
+  // Languages a visitor can pick (src/i18n.js). German is added once its translation is in.
+  languages: ['es', 'en'],
   usdRate: USD_RATE,
 
   // The fee is paid to book: an unpaid booking holds its time for holdHours, then frees it.

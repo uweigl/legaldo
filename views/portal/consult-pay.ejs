@@ -1,5 +1,5 @@
 <%- include('../partials/top') %>
-<% const fmt = (iso) => new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-DO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(iso));
+<% const fmt = (iso) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(iso));
    const reported = k.pay_status === 'reported';
    const amount = price(firm.consultation); %>
 <section class="wrap narrow section">

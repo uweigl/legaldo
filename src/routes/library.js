@@ -45,7 +45,7 @@ const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u
 // Hidden search words for a card: the title in the other language plus everyday synonyms.
 function keywords(t, lang) {
   const extra = SYNONYMS.filter(([re]) => re.test(t.title.es)).map(([, w]) => w);
-  return [lang === 'en' ? t.title.es : t.title.en, ...extra].join(' ');
+  return [lang === 'es' ? t.title.en : t.title.es, ...extra].join(' ');
 }
 
 pub.get('/plantillas', (req, res) => {
@@ -92,6 +92,7 @@ function related(req, t) {
 function searchTitle(t, L, lang) {
   const name = L(t.title);
   if (lang === 'en') return /template|form/i.test(name) ? name : `${name} template`;
+  if (lang === 'de') return /vorlage|formular|muster/i.test(name) ? name : `${name} – Vorlage`;
   if (/^(modelo|plantilla|formulario)\b/i.test(name)) return name;
   return `Modelo de ${/^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name}`;
 }

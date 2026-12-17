@@ -26,7 +26,7 @@ async function review(text, lang) {
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     system: SYSTEM,
-    messages: [{ role: 'user', content: `Answer in ${lang === 'en' ? 'English' : 'Spanish'}.\n\n<document>\n${text}\n</document>` }],
+    messages: [{ role: 'user', content: `Answer in ${lang === 'en' ? 'English' : lang === 'de' ? 'German' : 'Spanish'}.\n\n<document>\n${text}\n</document>` }],
   });
   const message = await stream.finalMessage();
   if (message.stop_reason === 'refusal') return { refused: true };

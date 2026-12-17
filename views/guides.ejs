@@ -29,7 +29,7 @@
   <% if (guideTools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2>
   <ul class="plain"><% guideTools.forEach((x) => { %><li><a href="<%= x.href %>"><%= L(x.label) %></a></li><% }) %></ul><% } %>
   <% if (terms.length) { %><h2><%= tr('Términos que conviene conocer', 'Terms worth knowing') %></h2>
-  <ul class="plain"><% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang === 'en' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %></ul><% } %>
+  <ul class="plain"><% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang !== 'es' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %></ul><% } %>
   <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.') %></p>
   <% if (s) { %><div class="panel panel-accent"><h2><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h2><p><%= L(s.summary) %></p>
     <p class="price"><small><%= tr('Honorarios', 'Fee') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>

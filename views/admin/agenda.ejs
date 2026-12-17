@@ -1,9 +1,9 @@
 <%- include('../partials/top') %>
-<% const loc = lang === 'en' ? 'en-US' : 'es-DO';
+<% const loc = i18n.locale(lang);
    const monthRaw = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(mes + '-15T12:00:00Z'));
    const monthName = monthRaw.charAt(0).toUpperCase() + monthRaw.slice(1);
    const longDay = (d) => new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
-   const wk = lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
+   const wk = lang === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : lang === 'de' ? ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] : ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
    const items = days[sel] || [];
    const fecha = fechas[sel.slice(5)]; %>
 <section class="wrap section agenda-page">

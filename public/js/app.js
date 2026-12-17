@@ -401,14 +401,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Visitors whose clock is not on Santo Domingo time are told both times
   const abroad = document.querySelector('[data-abroad]');
   if (abroad) {
-    const loc = document.documentElement.lang === 'en' ? 'en-US' : 'es-DO', o = { hour: 'numeric', minute: '2-digit' }, now = new Date();
+    const loc = ({ en: 'en-US', de: 'de-DE' })[document.documentElement.lang] || 'es-DO', o = { hour: 'numeric', minute: '2-digit' }, now = new Date();
     const rd = new Intl.DateTimeFormat(loc, Object.assign({ timeZone: 'America/Santo_Domingo' }, o)).format(now), mine = new Intl.DateTimeFormat(loc, o).format(now);
     if (rd !== mine) { abroad.querySelector('span').textContent = abroad.dataset.text.replace('{local}', mine).replace('{rd}', rd); abroad.hidden = false; }
   }
 
-  // A device set to English is offered the English site once
-  const offer = document.querySelector('[data-lang-offer]');
-  if (offer && /^en\b/i.test(navigator.language || '') && !store.get('ld-lang-offer')) {
+  // A device set to English or German is offered that site once
+  const devLang = (navigator.language || '').slice(0, 2).toLowerCase();
+  const offer = document.querySelector('[data-lang-offer="' + devLang + '"]');
+  if (offer && !store.get('ld-lang-offer')) {
     offer.hidden = false;
     offer.querySelector('.x').addEventListener('click', () => { store.set('ld-lang-offer', 1); offer.hidden = true; });
     offer.querySelector('a').addEventListener('click', () => store.set('ld-lang-offer', 1));
@@ -421,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, true);
   // Result messages stay in view wherever the page lands, and can be closed
   document.querySelectorAll('.flash-toast').forEach((t) => {
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Cerrar');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', document.documentElement.lang !== 'es' ? 'Close' : 'Cerrar');
     x.addEventListener('click', () => t.remove()); t.appendChild(x);
     if (t.classList.contains('flash-ok')) setTimeout(() => t.classList.add('is-leaving'), 6000);
     t.addEventListener('animationend', (e) => { if (e.animationName === 'toast-out' && t.classList.contains('is-leaving')) t.remove(); });
@@ -435,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // The office clock: Santo Domingo time, kept current for clients abroad
   const rdClock = document.querySelector('[data-rd-clock]');
   if (rdClock) {
-    const f = new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' });
+    const f = new Intl.DateTimeFormat(({ en: 'en-US', de: 'de-DE' })[document.documentElement.lang] || 'es-DO', { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' });
     const tick = () => { rdClock.textContent = f.format(new Date()); };
     tick(); setInterval(tick, 20000);
   }
@@ -465,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const meter = document.createElement('div'); meter.className = 'pw-meter'; meter.setAttribute('aria-live', 'polite');
     const bar = document.createElement('i'), label = document.createElement('span'); meter.appendChild(bar); meter.appendChild(label);
     (input.closest('.pw-wrap') || input).after(meter);
-    const en = document.documentElement.lang === 'en', min = Number(input.getAttribute('minlength')) || 10;
+    const en = document.documentElement.lang !== 'es', min = Number(input.getAttribute('minlength')) || 10;
     input.addEventListener('input', () => {
       const v = input.value, kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]/].filter((re) => re.test(v)).length;
       const level = !v ? 0 : v.length < min ? 1 : (v.length >= 14 && kinds >= 2) || (v.length >= 12 && kinds >= 3) ? 3 : 2;
@@ -553,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.toggle('is-searching', !!q);
       let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
       if (!count) { count = document.createElement('p'); count.className = 'filter-count'; count.setAttribute('aria-live', 'polite'); box.closest('label, .field, div').after(count); }
-      const en = document.documentElement.lang === 'en';
+      const en = document.documentElement.lang !== 'es';
       count.textContent = !q ? '' : shown === 0 ? (en ? 'No results. Try another word.' : 'Sin resultados. Pruebe con otra palabra.')
         : loose ? (en ? 'Nothing matches every word. These come closest:' : 'Nada coincide con todas sus palabras. Esto es lo más parecido:')
         : shown === 1 ? (en ? '1 result' : '1 resultado') : shown + (en ? ' results' : ' resultados');
@@ -563,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Uploads: tap or drop a file and it sends itself
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const lang = (document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang);
   const okExt = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i;
   document.querySelectorAll('form[data-drop]').forEach((form) => {
     const input = form.querySelector('input[type=file]');
@@ -595,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!e.lengthComputable) return;
         const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
         bar.firstChild.value = pct; bar.lastChild.textContent = pct + '%';
-        if (pct === 100) title.textContent = lang === 'en' ? 'Saving it safely…' : 'Guardándolo de forma segura…';
+        if (pct === 100) title.textContent = lang !== 'es' ? 'Saving it safely…' : 'Guardándolo de forma segura…';
       });
       x.addEventListener('load', () => {
         let to = null;
@@ -607,18 +608,18 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         fail(x.status === 403
-          ? (lang === 'en' ? 'The page had been open for a long time, so the file was not saved. Reload the page and try again.' : 'La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.')
-          : (lang === 'en' ? 'The file was not saved. Please try again; if it happens again, send your lawyer a message.' : 'El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.'));
+          ? (lang !== 'es' ? 'The page had been open for a long time, so the file was not saved. Reload the page and try again.' : 'La página llevaba mucho tiempo abierta y el archivo no se guardó. Recargue la página e inténtelo de nuevo.')
+          : (lang !== 'es' ? 'The file was not saved. Please try again; if it happens again, send your lawyer a message.' : 'El archivo no se guardó. Inténtelo de nuevo; si se repite, escríbale a su abogado por mensaje.'));
       });
-      x.addEventListener('error', () => fail(lang === 'en' ? 'The connection dropped and the file was not saved. Check your internet and try again.' : 'Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.'));
+      x.addEventListener('error', () => fail(lang !== 'es' ? 'The connection dropped and the file was not saved. Check your internet and try again.' : 'Se cortó la conexión y el archivo no se guardó. Revise su internet e inténtelo de nuevo.'));
       x.send(new FormData(form));
     };
     const send = () => {
       const f = input.files[0];
       if (!f) return;
       const bad = !typeOk(f.name)
-        ? (lang === 'en' ? 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.') : 'Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'))
-        : f.size > max ? (lang === 'en' ? 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.') : '';
+        ? (lang !== 'es' ? 'That file type is not accepted here. Use a photo or a PDF' + (office ? ', or a Word or Excel file.' : '.') : 'Ese tipo de archivo no se acepta aquí. Use una foto o un PDF' + (office ? ', o un Word o Excel.' : '.'))
+        : f.size > max ? (lang !== 'es' ? 'That file is over ' + mb + ' MB. Try a smaller photo or a PDF.' : 'Ese archivo pasa de ' + mb + ' MB. Pruebe con una foto más pequeña o un PDF.') : '';
       const guide = (form.closest('.panel') || document).querySelector('[data-lia-guide]');
       if (bad) { error.textContent = bad; error.hidden = false; input.value = ''; liaLine(guide, 'badfile'); return; }
       error.hidden = true;
@@ -626,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (form.dataset.confirmUpload && !window.confirm(form.dataset.confirmUpload.replace('{f}', f.name))) { input.value = ''; return; }
       form.classList.add('busy');
       icon.textContent = '⏳';
-      title.textContent = (lang === 'en' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
+      title.textContent = (lang !== 'es' ? 'Uploading ' : 'Subiendo ') + f.name + '…';
       liaLine(guide, 'uploading', f.name);
       upload();
     };
@@ -736,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Password boxes: a button to show what was typed
-  const es = document.documentElement.lang !== 'en';
+  const es = document.documentElement.lang === 'es';
   document.querySelectorAll('input[type=password]').forEach((input) => {
     const wrap = document.createElement('div'); wrap.className = 'pw-wrap';
     input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
@@ -900,7 +901,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   const chip = document.querySelector('[data-live-office]');
   if (chip) {
     const d = new Date(), h = d.getHours(), day = d.getDay();
-    const loc = (document.documentElement.lang || 'es').startsWith('en') ? 'en-US' : 'es-DO';
+    const loc = ({ en: 'en-US', de: 'de-DE' })[document.documentElement.lang] || 'es-DO';
     const t = d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
     const dn = d.toLocaleDateString(loc, { weekday: 'long' });
     const msg = h >= 20 || h < 5 ? chip.dataset.night.replace('{t}', t) : h < 8 ? chip.dataset.early.replace('{t}', t) : day === 0 || day === 6 ? chip.dataset.weekend.replace('{d}', dn) : null;
@@ -1190,7 +1191,7 @@ try {
 // UX agent 1: the first-time visitor's path (intake picker, sign-in, register, forgot, reset)
 (function () {
   'use strict';
-  var en = document.documentElement.lang === 'en';
+  var en = document.documentElement.lang !== 'es';
   var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -1563,7 +1564,7 @@ try {
 // UX agent 4: booking, signing, signature record, public verifier
 (function () {
   'use strict';
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const lang = (document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang);
   const DR_OFFSET_MIN = 240; // Santo Domingo is UTC-4 all year
   const DR_TZ = 'America/Santo_Domingo';
   const zoneName = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } };
@@ -1605,7 +1606,7 @@ try {
       if (diff === 0) tz.textContent = '🌎 ' + tz.textContent.replace(/^🌎\s*/, '') + ' ' + tz.dataset.same;
       else {
         const abs = Math.abs(diff), h = Math.floor(abs / 60), m = abs % 60;
-        const dur = (h ? h + ' ' + (lang === 'en' ? (h === 1 ? 'hour' : 'hours') : (h === 1 ? 'hora' : 'horas')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
+        const dur = (h ? h + ' ' + (lang !== 'es' ? (h === 1 ? 'hour' : 'hours') : (h === 1 ? 'hora' : 'horas')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
         tz.textContent = '🌎 ' + (diff > 0 ? tz.dataset.ahead : tz.dataset.behind).replace('{d}', dur).replace('{z}', zoneCity() || '?');
         tz.classList.add('is-away');
       }
@@ -1684,10 +1685,10 @@ try {
     document.querySelectorAll('form[action^="/portal/consultas/"][action$="/cancelar"]').forEach((f) => {
       const id = (f.getAttribute('action').match(/consultas\/(\d+)\/cancelar/) || [])[1];
       if (!id || f.querySelector('.ux4-change')) return;
-      if (!f.dataset.confirm) f.dataset.confirm = lang === 'en' ? 'Cancel this consultation? The time will be offered to other clients.' : '¿Cancelar esta consulta? El horario quedará libre para otros clientes.';
+      if (!f.dataset.confirm) f.dataset.confirm = lang !== 'es' ? 'Cancel this consultation? The time will be offered to other clients.' : '¿Cancelar esta consulta? El horario quedará libre para otros clientes.';
       const a = document.createElement('a');
       a.className = 'ux4-change'; a.href = '/portal/consulta?cambiar=' + id;
-      a.textContent = lang === 'en' ? 'Change day or time' : 'Cambiar día u hora';
+      a.textContent = lang !== 'es' ? 'Change day or time' : 'Cambiar día u hora';
       const btn = f.querySelector('button');
       f.insertBefore(a, btn);
     });
@@ -1806,7 +1807,7 @@ try {
 // UX agent 6: the lawyer's working screens (one case, consultations)
 (function () {
   'use strict';
-  var en = document.documentElement.lang === 'en';
+  var en = document.documentElement.lang !== 'es';
   var t = function (es, e) { return en ? e : es; };
   var store = { get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} } };
   var fmt = function (n, cur) { return (cur === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(n); };
@@ -2020,7 +2021,7 @@ try {
       if (q) {
         var n = cards.filter(function (c) { return !c.hidden; }).length;
         count.appendChild(document.createTextNode((n === 1 ? count.dataset.one : count.dataset.many.replace('{n}', n)) + ' '));
-        var all = el('button', '', document.documentElement.lang === 'en' ? 'Show all' : 'Ver todas'); all.type = 'button';
+        var all = el('button', '', document.documentElement.lang !== 'es' ? 'Show all' : 'Ver todas'); all.type = 'button';
         all.addEventListener('click', function () { input.value = ''; fire(); input.focus(); });
         count.appendChild(all);
       }
@@ -2372,7 +2373,7 @@ try {
   var sev = root.querySelector('[data-t8-severance]');
   if (sev) {
     var sal = sev.querySelector('#salario'), echo = sev.querySelector('[data-t8-echo]');
-    var en = document.documentElement.lang === 'en';
+    var en = document.documentElement.lang !== 'es';
     var parse = function (v) { // mirrors src/format.js parseAmount
       var raw = String(v || '').replace(/(rd|us)?\$|dop|usd|\s/gi, '');
       if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.'); else raw = raw.replace(/,/g, '');
@@ -2417,7 +2418,7 @@ try {
 // UX agent 9: accessibility stopgaps applied at runtime. Each block names the source fix for the file's owner.
 (function () {
   'use strict';
-  var en = document.documentElement.lang === 'en';
+  var en = document.documentElement.lang !== 'es';
   var t = function (es, e) { return en ? e : es; };
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2540,7 +2541,7 @@ try {
 (function () {
   'use strict';
   var doc = document, body = doc.body;
-  var en = doc.documentElement.lang === 'en';
+  var en = doc.documentElement.lang !== 'es';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Catalog: areas collapsed to a short list, hash links open the right area ----------
@@ -2677,7 +2678,7 @@ try {
   var stages = [].slice.call(document.querySelectorAll('[data-leo]'));
   if (!stages.length) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var en = document.documentElement.lang === 'en';
+  var en = document.documentElement.lang !== 'es';
   var snd = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
   var SAY = {
     pet: en ? ['Hoo-hoo… thank you!', 'That is the spot.', 'You are kind. Now, how can I help?'] : ['Uh-uh… ¡gracias!', 'Justo ahí.', 'Qué amable. Ahora dígame, ¿en qué le ayudo?'],
@@ -3553,4 +3554,17 @@ try {
   }
   const docs = document.querySelector('.s2-docs a'), fold = document.getElementById('lo-que-necesita');
   if (docs && fold) { docs.addEventListener('click', () => { fold.open = true; }); if (location.hash === '#lo-que-necesita') fold.open = true; }
+})();
+
+// The language menu (views/partials/lang-menu.ejs) closes on Escape, on a click outside it, and when the
+// main menu opens, like any other popover; the focus returns to its button.
+(function () {
+  var menu = document.querySelector('[data-lang-menu]');
+  if (!menu) return;
+  var btn = menu.querySelector('summary');
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; btn.focus(); } });
+  var toggle = document.querySelector('.nav-toggle');
+  if (toggle) toggle.addEventListener('click', function () { menu.open = false; });
+  menu.addEventListener('toggle', function () { if (menu.open) { var nav = document.getElementById('nav'); if (nav && nav.classList.contains('open') && toggle) toggle.click(); } });
 })();
