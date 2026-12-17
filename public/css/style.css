@@ -4651,3 +4651,71 @@ main:has(> .cta:last-child) { padding-bottom: 0; }
 #ficha fieldset.field { border: 0; padding: 0; margin-inline: 0; }
 #ficha .label { display: block; font-weight: 700; }
 #ficha fieldset.field { background: none; box-shadow: none; border-radius: 0; }
+
+/* Oficina Digital, wide screens: the greeting is a welcome banner with Leo's office on the right. */
+@media (min-width: 900px) {
+  .pd .pd-head { position: relative; overflow: hidden; align-items: stretch; padding: 1.8rem 2rem 1.6rem; margin-bottom: 1.8rem; border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, #fff 0%, #fbf6ea 55%, #f4ead2 100%); border: 1px solid rgba(0, 45, 98, 0.08); box-shadow: 0 24px 50px -30px rgba(0, 45, 98, 0.35); }
+  .pd .pd-head::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--teal) 0 33%, #fff 33% 36%, var(--coral) 36% 69%, #fff 69% 72%, #e0a526 72%); }
+  .pd .pd-head > div:first-child { position: relative; z-index: 1; max-width: calc(100% - 330px); }
+  .pd .pd-scene { position: absolute; right: 1.6rem; bottom: 0; width: 300px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 6px solid #fff; border-bottom: 0; border-radius: 150px 150px 0 0 / 120px 120px 0 0; box-shadow: 0 -10px 30px -12px rgba(0, 45, 98, 0.3); }
+}
+@media (max-width: 899px) { .pd .pd-scene { display: none; } }
+
+/* The lawyer's seal (initials, no photo), shared by the dashboard card, the profile and the case page. */
+.ml-seal { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #0b2a55, #1d4f8f); color: #f3c96a; font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.02em; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e0a526; }
+.ml-seal-sm { width: 44px; height: 44px; font-size: 1.05rem; }
+.my-lawyer .ml-firm a { font-weight: 600; color: var(--teal); }
+
+/* Case page: who handles the case, linked to the lawyer's profile. */
+.case-lw { display: flex; align-items: center; gap: 0.9rem; margin: 0.4rem 0 1.4rem; padding: 0.8rem 1rem; border-radius: 16px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.1); box-shadow: 0 10px 24px -18px rgba(0, 45, 98, 0.45); color: var(--ink); text-decoration: none; max-width: 46rem; }
+a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
+.case-lw-t { display: grid; gap: 0.05rem; min-width: 0; }
+.case-lw-t small { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6414; }
+.case-lw-t strong { font-size: 1.05rem; }
+.case-lw-t span { font-size: 0.88rem; color: var(--muted); }
+.case-lw-go { margin-left: auto; white-space: nowrap; font-weight: 600; color: var(--teal); }
+@media (max-width: 560px) { .case-lw-go { display: none; } }
+
+/* The client's lawyer, in full (views/portal/lawyer.ejs). */
+.lp .back { margin: 0 0 1rem; }
+.lp-hero { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.6rem; padding: 2rem; border-radius: 26px; color: #fff; background: radial-gradient(90% 140% at 100% 0%, #1d4f8f 0%, #0b2a55 55%, #081f40 100%); box-shadow: 0 30px 60px -30px rgba(0, 30, 70, 0.7); }
+.lp-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #e0a526, #f3c96a, #e0a526); }
+.lp-hero .lp-seal { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 2.4rem; color: #0b2a55; background: radial-gradient(circle at 35% 30%, #fff6dc, #f3c96a 60%, #d79c22); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.15), 0 14px 30px -10px rgba(0, 0, 0, 0.5); }
+.lp-who { flex: 1 1 18rem; min-width: 0; }
+.lp-role { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #f3c96a; }
+.lp-hero h1 { margin: 0.2rem 0 0.6rem; color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.lp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+.lp-tag { font-size: 0.85rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+.lp-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+.lp-grid { display: grid; gap: 1.4rem; margin-top: 1.6rem; }
+@media (min-width: 900px) { .lp-grid { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
+.lp-block h2 { font-size: 1.2rem; margin: 0 0 0.8rem; }
+.lp-block + .lp-block { margin-top: 1.4rem; }
+.lp-bio { margin: 0; font-size: 1.05rem; line-height: 1.65; white-space: pre-line; }
+.lp-how { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.lp-how li { display: flex; gap: 0.9rem; align-items: flex-start; }
+.lp-how .lp-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: #f1f5fa; }
+.lp-how strong { display: block; margin-bottom: 0.15rem; }
+.lp-how p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.lp-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 0.9rem; margin: 0; font-size: 0.93rem; }
+.lp-facts dt { color: var(--muted); }
+.lp-facts dd { margin: 0; overflow-wrap: anywhere; }
+.lp-cases { list-style: none; margin: 0; padding: 0; }
+.lp-cases li + li { border-top: 1px solid var(--line); }
+.lp-cases a { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+.lp-cases a:hover strong { color: var(--coral-dark); }
+.lp-cases span { display: grid; min-width: 0; }
+.lp-cases small { color: var(--muted); }
+@media (max-width: 600px) { .lp-hero { padding: 1.4rem; } .lp-hero .lp-seal { width: 76px; height: 76px; font-size: 1.8rem; } .lp-actions .btn { flex: 1 1 auto; } }
+/* Phones and tablets: the client's lawyer, one tap away under the greeting (the full card sits further down). */
+.pd-lw-chip { display: none; }
+@media (max-width: 899px) {
+  .pd-lw-chip { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0.6rem 0 0.4rem; padding: 0.45rem 0.9rem 0.45rem 0.45rem; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.12); box-shadow: 0 8px 20px -14px rgba(0, 45, 98, 0.5); color: var(--ink); text-decoration: none; }
+  .pd-lw-chip > span:nth-child(2) { display: grid; line-height: 1.2; }
+  .pd-lw-chip small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6414; }
+  .pd-lw-chip strong { font-size: 0.98rem; }
+}
+/* Long service names (German compounds) wrap inside the to-do rows instead of pushing the page sideways. */
+.pd .pd-todo-list .todo-t { min-width: 0; }
+.pd .pd-todo-list .todo-t strong { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 420px) { .pd .pd-todo-list .pd-go { white-space: normal; text-align: center; max-width: 100%; } }

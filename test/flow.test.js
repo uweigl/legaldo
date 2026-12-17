@@ -798,6 +798,19 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   const kase = get('SELECT lawyer_id FROM cases WHERE id = ?', typeof caseId === 'object' ? caseId.id : caseId);
   assert.equal(kase.lawyer_id, lawyer.id);
 
+  // The full profile: the card, the consultation hours from the firm's calendar, and the cases with this lawyer.
+  const prof = await (await c.get('/portal/mi-abogado')).text();
+  assert.match(prof, /Su abogada · LeoDO/);
+  assert.match(prof, /Matrícula 12345-678-90/);
+  assert.match(prof, /lunes a viernes, 09:00–17:00/);
+  assert.match(prof, /class="lp-cases"/);
+  // The case page names the lawyer and links to the profile.
+  const caseHtml = await (await c.get('/portal/casos/' + (typeof caseId === 'object' ? caseId.id : caseId))).text();
+  assert.match(caseHtml, /<a href="\/portal\/mi-abogado" class="case-lw">/);
+  assert.match(caseHtml, /Su abogada en este caso/);
+  // The account menu links to the lawyer.
+  assert.match(html, /href="\/portal\/mi-abogado"[^>]*>Mi abogada</);
+
   // A client may not save a lawyer card.
   res = await c.post('/cuenta/ficha', { bar_no: 'x' });
   assert.equal(get('SELECT bar_no FROM users WHERE id = ?', client.id).bar_no, null);

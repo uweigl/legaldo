@@ -9,7 +9,16 @@
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
-  <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <% if (locals.lawyerName) { %><strong><%= lawyerName %></strong><%= tr(', de LeoDO, lleva su caso: lo revisa, lo firma y responde por él desde Santo Domingo.', ', of LeoDO, handles your case: reviews it, signs it and answers for it from Santo Domingo.', ', von LeoDO, betreut Ihren Fall: prüft ihn, unterzeichnet ihn und steht von Santo Domingo aus dafür ein.') %><% } else { %><%= L(firm.lawyer.trust) %><% } %></p>
+  <% if (locals.lawyerName) { const lwIni = lawyerName.replace(/^(Lic|Licda|Licdo|Dr|Dra)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(''); %>
+  <%# Who handles this case: the client's own lawyer (src/lawyers.js), with a link to their full profile %>
+  <<%- lawyerIsMine ? 'a href="/portal/mi-abogado"' : 'div' %> class="case-lw">
+    <span class="ml-seal ml-seal-sm" aria-hidden="true"><%= lwIni %></span>
+    <span class="case-lw-t"><small><%= lawyerTitle === 'abogada' ? tr('Su abogada en este caso', 'Your lawyer on this case', 'Ihre Anwältin in diesem Fall') : lawyerTitle === 'abogado' ? tr('Su abogado en este caso', 'Your lawyer on this case', 'Ihr Anwalt in diesem Fall') : tr('Lleva este caso', 'Handles this case', 'Betreut diesen Fall') %></small><strong><%= lawyerName %></strong><span><%= tr('Lo revisa, lo firma y responde por él desde Santo Domingo.', 'Reviews it, signs it and answers for it from Santo Domingo.', 'Prüft ihn, unterzeichnet ihn und steht von Santo Domingo aus dafür ein.') %></span></span>
+    <% if (lawyerIsMine) { %><span class="case-lw-go"><%= tr('Ver perfil', 'See profile', 'Profil ansehen') %> →</span><% } %>
+  </<%- lawyerIsMine ? 'a' : 'div' %>>
+  <% } else { %>
+  <p class="case-lawyer"><span aria-hidden="true">⚖️</span> <%= L(firm.lawyer.trust) %></p>
+  <% } %>
 
   <% if (c.status === 'completed') { %>
   <div class="celebrate" role="status">

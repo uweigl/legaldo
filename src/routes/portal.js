@@ -62,6 +62,15 @@ r.get('/', (req, res) => {
   res.render('portal/dashboard', { myLawyer, news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
+// The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
+r.get('/mi-abogado', (req, res) => {
+  const lw = require('../lawyers').cardFor(req.user);
+  if (!lw) return res.redirect('/portal');
+  const theirCases = all('SELECT * FROM cases WHERE user_id = ? AND lawyer_id = ? ORDER BY updated_at DESC', req.user.id, lw.id);
+  const t = res.locals.tr;
+  res.render('portal/lawyer', { title: lw.title === 'abogada' ? t('Mi abogada', 'My lawyer', 'Meine Anwältin') : lw.title === 'abogado' ? t('Mi abogado', 'My lawyer', 'Mein Anwalt') : t('Mi abogado o abogada', 'My lawyer', 'Meine Anwältin oder mein Anwalt'), lw, theirCases, services, hours: firm.hours });
+});
+
 r.get('/casos/:id', ownCase, (req, res) => {
   cases.markRead(req.case, req.user);
   const c = req.case;
@@ -71,10 +80,10 @@ r.get('/casos/:id', ownCase, (req, res) => {
   leo.announce(c, leoFile);                       // the lawyer hears, once, when the client has brought everything
   const askAgain = req.query.dato ? { key: String(req.query.dato), value: String(req.query.v || '').slice(0, 400) } : null;
   // the client sees the name of the lawyer the case is assigned to; until then, the firm's promise
-  const lawyer = c.lawyer_id && get("SELECT name FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
+  const lawyer = c.lawyer_id && get("SELECT id, name, law_title FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
   // what the State charges on top, shown before hiring like on the service page
   const gov = govFees.get(c.service_id);
-  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  res.render('portal/case', { title: c.ref, c, service, checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.

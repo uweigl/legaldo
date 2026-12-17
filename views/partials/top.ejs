@@ -65,6 +65,7 @@
           <summary class="acct-btn<%= /^\/(portal(?!\/consulta)|cuenta)/.test(path) ? ' is-here' : '' %>"><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %><svg class="acct-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="acct-panel">
             <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a>
+            <a href="/portal/mi-abogado" <%- path === '/portal/mi-abogado' ? 'aria-current="page"' : '' %>><%= user.lawyer_title === 'abogada' ? tr('Mi abogada', 'My lawyer', 'Meine Anwältin') : user.lawyer_title === 'abogado' ? tr('Mi abogado', 'My lawyer', 'Mein Anwalt') : tr('Mi abogado o abogada', 'My lawyer', 'Meine Anwältin oder mein Anwalt') %></a>
             <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
             <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
           </div>

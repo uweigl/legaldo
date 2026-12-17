@@ -20,6 +20,7 @@
     <div>
       <p class="eyebrow"><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></p>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
+      <% if (myLawyer) { %><a class="pd-lw-chip" href="/portal/mi-abogado"><span class="ml-seal ml-seal-sm" aria-hidden="true"><%= myLawyer.initials %></span><span><small><%= myLawyer.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : myLawyer.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt') %></small><strong><%= myLawyer.name %></strong></span><span aria-hidden="true">→</span></a><% } %>
       <% if (myCases.length) { %>
       <% if (ours.length || consultations.length) { %>
       <p class="pd-sum">
@@ -35,6 +36,9 @@
         : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %>
       <% } %>
     </div>
+    <%# Leo's office, the same scene as the home page; the sky follows the hour in Santo Domingo (scripts/office-scene.js) %>
+    <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
+    <img class="pd-scene" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async">
     <p class="actions pd-hide">
       <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case', 'Neuer Fall') %></a>
       <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a>

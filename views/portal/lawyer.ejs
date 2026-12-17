@@ -1,0 +1,82 @@
+<%- include('../partials/top') %>
+<%# The client's own lawyer in full (src/lawyers.js): the card the lawyer wrote in the Despacho, how to reach them,
+    and the cases they handle for this client. No photo: initials in a seal. Empty fields are left out. %>
+<%
+  const she = lw.title === 'abogada', he = lw.title === 'abogado';
+  const role = she ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : he ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt');
+  const langName = { es: tr('Español', 'Spanish', 'Spanisch'), en: tr('Inglés', 'English', 'Englisch'), de: tr('Alemán', 'German', 'Deutsch') };
+  const dayNames = [tr('domingo', 'Sunday', 'Sonntag'), tr('lunes', 'Monday', 'Montag'), tr('martes', 'Tuesday', 'Dienstag'), tr('miércoles', 'Wednesday', 'Mittwoch'), tr('jueves', 'Thursday', 'Donnerstag'), tr('viernes', 'Friday', 'Freitag'), tr('sábado', 'Saturday', 'Samstag')];
+  const wd = hours.weekdays, contiguous = wd.every((d, i) => i === 0 || d === wd[i - 1] + 1);
+  const days = contiguous && wd.length > 2 ? dayNames[wd[0]] + ' ' + tr('a', 'to', 'bis') + ' ' + dayNames[wd[wd.length - 1]] : wd.map((d) => dayNames[d]).join(', ');
+  const hh = (h) => String(h).padStart(2, '0') + ':00';
+  const DONE = ['closed', 'completed'];
+  const openCase = theirCases.find((c) => !DONE.includes(c.status));
+  const first = lw.name;   // the full name with the title, as a client addresses their lawyer
+%>
+<section class="wrap section lp">
+  <p class="back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+
+  <header class="lp-hero">
+    <span class="lp-seal" aria-hidden="true"><%= lw.initials %></span>
+    <div class="lp-who">
+      <p class="lp-role"><%= role %> · LeoDO</p>
+      <h1><%= lw.name %></h1>
+      <p class="lp-tags">
+        <% if (lw.bar) { %><span class="lp-tag">⚖️ <%= tr('Matrícula', 'Bar no.', 'Zulassung') %> <%= lw.bar %></span><% } %>
+        <% lw.langs.forEach((k) => { %><span class="lp-tag"><%= langName[k] %></span><% }) %>
+        <span class="lp-tag">📍 Santo Domingo</span>
+      </p>
+    </div>
+    <p class="lp-actions">
+      <% if (openCase) { %><a class="btn" href="/portal/casos/<%= openCase.id %>#mensajes">💬 <%= tr('Escribirle', 'Message', 'Nachricht schreiben') %></a><% } %>
+      <a class="btn <%= openCase ? 'btn-outline-light' : '' %>" href="/portal/consulta">📅 <%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a>
+    </p>
+  </header>
+
+  <div class="lp-grid">
+    <div class="lp-main">
+      <% if (lw.bio) { %>
+      <section class="panel lp-block">
+        <h2><%= tr('Presentación', 'About', 'Vorstellung') %></h2>
+        <p class="lp-bio"><%= lw.bio %></p>
+      </section>
+      <% } %>
+
+      <section class="panel lp-block">
+        <h2><%= tr('Cómo trabajamos juntos', 'How we work together', 'So arbeiten wir zusammen') %></h2>
+        <ol class="lp-how">
+          <li><span class="lp-ico" aria-hidden="true">💬</span><div><strong><%= tr('Usted escribe en su caso', 'You write in your case', 'Sie schreiben in Ihrem Fall') %></strong><p><%= tr('En «Mensajes» de cada caso, a cualquier hora. ' + first + ' le responde ahí, y todo queda guardado.', 'Under “Messages” in each case, at any hour. ' + first + ' replies there, and everything is kept.', 'Unter „Nachrichten“ in jedem Fall, zu jeder Uhrzeit. ' + first + ' antwortet dort, und alles bleibt gespeichert.') %></p></div></li>
+          <li><span class="lp-ico" aria-hidden="true">📄</span><div><strong><%= tr('Revisa y firma sus documentos', 'Reviews and signs your documents', 'Prüft und unterzeichnet Ihre Dokumente') %></strong><p><%= tr('Lo que usted sube lo recibe su ' + (she ? 'abogada' : he ? 'abogado' : 'abogado o abogada') + ' directamente, y los documentos terminados le llegan aquí.', 'What you upload goes straight to your lawyer, and the finished documents arrive here.', 'Was Sie hochladen, geht direkt an ' + (she ? 'Ihre Anwältin' : he ? 'Ihren Anwalt' : 'Ihre Anwältin oder Ihren Anwalt') + ', und die fertigen Dokumente kommen hier an.') %></p></div></li>
+          <li><span class="lp-ico" aria-hidden="true">📅</span><div><strong><%= tr('Hablan cuando lo necesite', 'You talk when you need to', 'Sie sprechen, wann Sie es brauchen') %></strong><p><%= tr('Agende una consulta por videollamada o por teléfono. La hora se le muestra también en su zona horaria.', 'Book a consultation by video call or phone. The time is also shown in your own time zone.', 'Buchen Sie eine Beratung per Videoanruf oder Telefon. Die Uhrzeit wird auch in Ihrer Zeitzone angezeigt.') %></p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="lp-side">
+      <section class="panel lp-block">
+        <h2><%= tr('Datos de contacto', 'Contact details', 'Kontaktdaten') %></h2>
+        <dl class="lp-facts">
+          <% if (lw.email) { %><dt><%= tr('Correo', 'Email', 'E-Mail') %></dt><dd><a href="mailto:<%= lw.email %>"><%= lw.email %></a></dd><% } %>
+          <% if (lw.phone) { %><dt><%= tr('Teléfono', 'Phone', 'Telefon') %></dt><dd><a href="tel:<%= lw.tel %>"><%= lw.phone %></a><% if (lw.whatsapp) { %> · <a href="https://wa.me/<%= lw.whatsapp %>" rel="noopener noreferrer" target="_blank">WhatsApp</a><% } %></dd><% } %>
+          <dt><%= tr('Oficina', 'Office', 'Büro') %></dt><dd><%= firm.address %></dd>
+          <dt><%= tr('Consultas', 'Consultations', 'Beratungen') %></dt><dd><%= days %>, <%= hh(hours.startHour) %>–<%= hh(hours.endHour) %> <%= tr('(hora de Santo Domingo)', '(Santo Domingo time)', '(Uhrzeit Santo Domingo)') %></dd>
+          <dt><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></dt><dd><%= tr('Abierta las 24 horas, todos los días', 'Open 24 hours, every day', 'Rund um die Uhr geöffnet, jeden Tag') %></dd>
+        </dl>
+      </section>
+      <section class="panel lp-block">
+        <h2><%= tr('Sus casos con', 'Your cases with', 'Ihre Fälle mit') %> <%= first %></h2>
+        <% if (theirCases.length) { %>
+        <ul class="lp-cases">
+          <% theirCases.forEach((c) => { const s = services.allById[c.service_id]; %>
+          <li><a href="/portal/casos/<%= c.id %>"><img src="/img/area-<%= s && s.area ? s.area : 'contratos' %>.svg" alt="" width="34" height="34"><span><strong><%= s ? L(s.name) : c.ref %></strong><small><%= c.ref %> · <%= caseLabel(c) %></small></span></a></li>
+          <% }) %>
+        </ul>
+        <% } else { %>
+        <p class="hint"><%= tr('Todavía no tiene casos. Cuando empiece uno, lo lleva ' + first + '.', 'You have no cases yet. When you start one, ' + first + ' handles it.', 'Sie haben noch keine Fälle. Wenn Sie einen beginnen, betreut ihn ' + first + '.') %></p>
+        <p><a class="btn btn-block" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></p>
+        <% } %>
+      </section>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>
