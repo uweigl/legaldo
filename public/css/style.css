@@ -4533,3 +4533,10 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
 @media (min-width: 761px) { .c1-who .who-card.card-flat { padding: 1.1rem 1.1rem 1rem; } .c1-who .who-pick { margin-top: auto; padding-top: 0.5rem; } }
 .c1-areas .card h3 a { color: var(--ink); text-decoration: none; }
 .c1-areas .card h3 a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Home hero, tighter: the promises and the open office on one block, the lawyer note as a quiet line */
+.hero-assure-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.2rem; margin: 0.9rem 0 1rem; }
+.hero-assure-row .hero-assure { margin: 0; }
+.c1-hero .hero-assure-row .office-chip { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; font-size: 0.95rem; font-weight: 600; gap: 0.45rem; }
+.c1-hero .hero-assure-row .office-chip i { width: 1.05rem; height: 1.05rem; }
+.c1-hero .lawyer-line { background: rgba(255, 255, 255, 0.6); box-shadow: none; border: 0; border-left: 3px solid #e9b13c; border-radius: 0 10px 10px 0; padding: 0.6rem 0.9rem; font-size: 0.9rem; margin: 0 0 1rem; }

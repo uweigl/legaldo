@@ -8,17 +8,19 @@
     <div>
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st', '1.') %></span><%= L(firm.claim) %></p>
       <h1><%= tr('Su abogado dominicano, sin filas ni traslados.', 'Your Dominican lawyer, without the trip.', 'Ihre dominikanische Kanzlei, ohne Warteschlangen und Anfahrt.') %></h1>
-      <p class="lead"><%= tr('Empresas, marcas, contratos, propiedades, familia y herencias resueltos en línea por un abogado colegiado.', 'Companies, trademarks, contracts, property, family and inheritance handled online by a licensed attorney.', 'Unternehmen, Marken, Verträge, Immobilien, Familie und Erbschaften, online erledigt von einem zugelassenen Anwalt oder einer zugelassenen Anwältin.') %> <span class="c1-wide"><%= tr('Precio claro antes de empezar y seguimiento de su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'A clear price before you start and step-by-step tracking of your case, whether you live in Santo Domingo, New York or Madrid.', 'Ein klarer Preis vor dem Start und Ihr Fall Schritt für Schritt verfolgt, ob Sie in Santo Domingo, New York oder Berlin leben.') %></span></p>
+      <p class="lead"><%= tr('Empresas, marcas, contratos, propiedades, familia y herencias resueltos en línea por un abogado colegiado.', 'Companies, trademarks, contracts, property, family and inheritance handled online by a licensed attorney.', 'Unternehmen, Marken, Verträge, Immobilien, Familie und Erbschaften, online erledigt von einem zugelassenen Anwalt oder einer zugelassenen Anwältin.') %> <span class="c1-wide"><%= tr('Siga su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'Follow your case step by step, whether you live in Santo Domingo, New York or Madrid.', 'Verfolgen Sie Ihren Fall Schritt für Schritt, ob Sie in Santo Domingo, New York oder Berlin leben.') %></span></p>
       <p class="actions c1-actions">
         <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
         <a class="btn btn-ghost btn-large c1-second" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
       </p>
-      <%- include('partials/lawyer-line') %>
+      <div class="hero-assure-row">
       <ul class="hero-assure">
         <li><%= tr('Enviar su caso es gratis y sin compromiso', 'Sending your case is free, with no obligation', 'Das Senden Ihres Falls ist kostenlos und unverbindlich') %></li>
         <li><%= tr('Precio fijo por escrito antes de empezar', 'A fixed price in writing before anything starts', 'Ein fester Preis schriftlich, bevor etwas beginnt') %></li>
       </ul>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.', 'Es ist {t}, und das Digitale Büro ist weiterhin geöffnet. Sie müssen nicht bis morgen warten.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.', 'Es ist {d}, und wir sind geöffnet: Senden Sie Ihren Fall jetzt.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.', 'Es ist {t}. Beginnen Sie, bevor jede andere Kanzlei öffnet.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
+      </div>
+      <%- include('partials/lawyer-line') %>
       <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
