@@ -71,7 +71,7 @@
     </ul>
     <h3 class="t8-h"><%= tr('En pesos, preaviso más cesantía', 'In pesos, notice plus severance') %></h3>
     <table class="t8-table"><thead><tr><th scope="col"><%= tr('Salario mensual', 'Monthly salary') %></th><th scope="col"><%= tr('Salario diario', 'Daily salary') %></th><th scope="col"><%= tr('Le toca', 'You get') %></th></tr></thead>
-      <tbody><% y.rows.forEach((r) => { %><tr><td><%= money(r.salary, 'DOP') %></td><td><%= money(r.daily, 'DOP') %></td><td><%= money(r.total, 'DOP') %></td></tr><% }) %></tbody></table>
+      <tbody><% y.rows.forEach((r) => { %><tr><td data-label="<%= tr('Salario mensual', 'Monthly salary') %>"><%= money(r.salary, 'DOP') %></td><td data-label="<%= tr('Salario diario', 'Daily salary') %>"><%= money(r.daily, 'DOP') %></td><td data-label="<%= tr('Le toca', 'You get') %>"><%= money(r.total, 'DOP') %></td></tr><% }) %></tbody></table>
     <p class="hint"><%= tr('Salario diario = salario mensual ÷ 23.83. Si renunció por decisión propia o lo despidieron por una falta suya, no hay preaviso ni cesantía. Para años y meses exactos, use la calculadora de abajo.', 'Daily salary = monthly salary ÷ 23.83. If you resigned by choice or were dismissed for your own fault, there is no notice or severance. For exact years and months, use the calculator below.') %></p>
     <p class="actions no-print"><a class="btn" href="/empezar?servicio=prestaciones-reclamo"><%= tr('No me han pagado: reclamar', 'I have not been paid: claim it') %></a></p>
   </div>
