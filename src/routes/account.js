@@ -68,13 +68,29 @@ r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
 });
 
 const accountView = (req, res, status, errors, form = {}) =>
-  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
+  res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form,
+    law: req.user.role === 'admin' ? get('SELECT law_title, bar_no, law_langs, law_bio, law_email, law_phone FROM users WHERE id = ?', req.user.id) : null, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
     logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
     sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
 
 r.get('/cuenta', sec.requireAuth, (req, res) => accountView(req, res, 200, []));
 
 // The page has two small forms ("section" says which one was sent); without it every field is saved, as before.
+// A lawyer's card for their clients (src/lawyers.js): what each assigned client sees in the Oficina Digital.
+r.post('/cuenta/ficha', sec.requireAuth, (req, res) => {
+  if (req.user.role !== 'admin') return res.redirect('/cuenta');
+  const L = require('../lawyers');
+  const title = L.TITLES.includes(req.body.law_title) ? req.body.law_title : null;
+  const langs = [].concat(req.body.law_langs || []).filter((x) => L.LANGS.includes(x)).join(',');
+  const email = clean(req.body.law_email, 120), phone = clean(req.body.law_phone, 40);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return accountView(req, res, 400, [{ field: 'law_email', es: 'Revise el correo de contacto.', en: 'Check the contact email.', de: 'Prüfen Sie die Kontakt-E-Mail.' }]);
+  run('UPDATE users SET law_title = ?, bar_no = ?, law_langs = ?, law_bio = ?, law_email = ?, law_phone = ? WHERE id = ?',
+    title, clean(req.body.bar_no, 60) || null, langs || null, String(req.body.law_bio || '').trim().slice(0, 700) || null, email || null, phone || null, req.user.id);
+  res.flash('ok', 'Ficha guardada. Sus clientes la ven en su Oficina Digital.', 'Card saved. Your clients see it in their Digital Office.', 'Profil gespeichert. Ihre Mandanten sehen es in ihrem Digitalen Büro.');
+  res.redirect('/cuenta#ficha');
+});
+
 r.post('/cuenta', sec.requireAuth, (req, res) => {
   const section = ['datos', 'prefs'].includes(req.body.section) ? req.body.section : 'all';
   if (section !== 'prefs') {

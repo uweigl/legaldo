@@ -58,7 +58,8 @@ r.get('/', (req, res) => {
     ).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
-  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
+  res.render('portal/dashboard', { myLawyer, news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {

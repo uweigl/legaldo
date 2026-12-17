@@ -44,6 +44,48 @@
     </fieldset>
   </form>
 
+  <% if (user.role === 'admin' && locals.law) { const myLangs = String(law.law_langs || '').split(','); %>
+  <%# The card the lawyer's own clients see in their Oficina Digital (src/lawyers.js). %>
+  <form method="post" action="/cuenta/ficha" class="form" id="ficha">
+    <%- csrfField %>
+    <fieldset>
+      <legend><h2><%= tr('Mi ficha para los clientes', 'My card for clients', 'Mein Profil für Mandanten') %></h2></legend>
+      <p class="hint"><%= tr('Cada cliente tiene un abogado asignado desde que crea su cuenta. Sus clientes ven esta ficha en su Oficina Digital, con su nombre de arriba. Deje vacío lo que no quiera mostrar.', 'Every client has a lawyer assigned from the moment they sign up. Your clients see this card in their Digital Office, with your name above. Leave empty what you do not want to show.', 'Jeder Mandant hat ab der Anmeldung einen zugewiesenen Anwalt. Ihre Mandanten sehen dieses Profil in ihrem Digitalen Büro, mit Ihrem Namen von oben. Lassen Sie leer, was Sie nicht zeigen möchten.') %></p>
+      <div class="field">
+        <span class="label" id="lt-l"><%= tr('Cómo le presentamos', 'How we introduce you', 'Wie wir Sie vorstellen') %></span>
+        <div class="ml-opts" role="radiogroup" aria-labelledby="lt-l">
+          <label><input type="radio" name="law_title" value="abogada" <%= law.law_title === 'abogada' ? 'checked' : '' %>> <%= tr('Su abogada', 'Your lawyer (she)', 'Ihre Anwältin') %></label>
+          <label><input type="radio" name="law_title" value="abogado" <%= law.law_title === 'abogado' ? 'checked' : '' %>> <%= tr('Su abogado', 'Your lawyer (he)', 'Ihr Anwalt') %></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bar_no"><%= tr('Matrícula del Colegio de Abogados (CARD)', 'Bar registration number (CARD)', 'Zulassungsnummer der Anwaltskammer (CARD)') %></label>
+        <input id="bar_no" name="bar_no" maxlength="60" value="<%= law.bar_no || '' %>">
+      </div>
+      <fieldset class="field">
+        <legend class="label"><%= tr('Idiomas en que atiende', 'Languages you work in', 'Sprachen, in denen Sie beraten') %></legend>
+        <div class="ml-opts">
+          <% [['es', 'Español'], ['en', 'English'], ['de', 'Deutsch']].forEach(([k, n]) => { %><label><input type="checkbox" name="law_langs" value="<%= k %>" <%= myLangs.includes(k) ? 'checked' : '' %>> <%= n %></label><% }) %>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="law_bio"><%= tr('Breve presentación', 'Short introduction', 'Kurze Vorstellung') %> <span class="optional"><%= tr('(hasta 700 caracteres)', '(up to 700 characters)', '(bis zu 700 Zeichen)') %></span></label>
+        <textarea id="law_bio" name="law_bio" rows="4" maxlength="700"><%= law.law_bio || '' %></textarea>
+        <p class="hint"><%= tr('En sus propias palabras: su experiencia y en qué casos trabaja. Se muestra tal como la escriba.', 'In your own words: your experience and the cases you work on. It is shown as you write it.', 'In Ihren eigenen Worten: Ihre Erfahrung und Ihre Fälle. Sie wird so angezeigt, wie Sie sie schreiben.') %></p>
+      </div>
+      <div class="field">
+        <label for="law_email"><%= tr('Correo de contacto para clientes', 'Contact email for clients', 'Kontakt-E-Mail für Mandanten') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+        <input id="law_email" name="law_email" type="email" maxlength="120" value="<%= law.law_email || '' %>">
+      </div>
+      <div class="field">
+        <label for="law_phone"><%= tr('Teléfono o WhatsApp para clientes', 'Phone or WhatsApp for clients', 'Telefon oder WhatsApp für Mandanten') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+        <input id="law_phone" name="law_phone" type="tel" maxlength="40" value="<%= law.law_phone || '' %>">
+      </div>
+      <div><button class="btn" type="submit"><%= tr('Guardar ficha', 'Save card', 'Profil speichern') %></button></div>
+    </fieldset>
+  </form>
+  <% } %>
+
   <form method="post" action="/cuenta" class="form" id="preferencias">
     <%- csrfField %>
     <input type="hidden" name="section" value="prefs">

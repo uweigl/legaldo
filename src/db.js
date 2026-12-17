@@ -223,6 +223,14 @@ addColumn('users', 'currency', 'TEXT');
 addColumn('users', 'contact_pref', 'TEXT');
 addColumn('users', 'last_seen_at', 'TEXT');
 addColumn('users', 'prev_seen_at', 'TEXT');
+// Each client's own lawyer (src/lawyers.js), and the card each lawyer shows their clients.
+addColumn('users', 'lawyer_id', 'INTEGER REFERENCES users(id)');
+addColumn('users', 'law_title', 'TEXT');
+addColumn('users', 'bar_no', 'TEXT');
+addColumn('users', 'law_langs', 'TEXT');
+addColumn('users', 'law_bio', 'TEXT');
+addColumn('users', 'law_email', 'TEXT');
+addColumn('users', 'law_phone', 'TEXT');
 // Electronic signature of documents shared by the firm.
 addColumn('documents', 'sign_requested', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('documents', 'sha256', 'TEXT');

@@ -1,0 +1,26 @@
+<%# The client's own lawyer (src/lawyers.js): assigned at sign-up, shown with what the lawyer chose to show.
+    No photo: initials in a seal, like the rest of the site (no pictures of people). %>
+<% const lwRole = lw.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : lw.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt');
+   const langName = { es: tr('español', 'Spanish', 'Spanisch'), en: tr('inglés', 'English', 'Englisch'), de: tr('alemán', 'German', 'Deutsch') }; %>
+<section class="panel pd-block my-lawyer" id="mi-abogado" aria-labelledby="ml-name">
+  <div class="ml-head">
+    <span class="ml-seal" aria-hidden="true"><%= lw.initials %></span>
+    <div>
+      <p class="ml-role"><%= lwRole %></p>
+      <h2 id="ml-name"><%= lw.name %></h2>
+      <p class="ml-firm"><%= tr('LeoDO · Santo Domingo', 'LeoDO · Santo Domingo', 'LeoDO · Santo Domingo') %></p>
+    </div>
+  </div>
+  <dl class="ml-facts">
+    <% if (lw.bar) { %><dt><%= tr('Matrícula', 'Bar number', 'Zulassung') %></dt><dd><%= lw.bar %></dd><% } %>
+    <% if (lw.langs.length) { %><dt><%= tr('Le atiende en', 'Speaks', 'Spricht') %></dt><dd><%= lw.langs.map((k) => langName[k]).join(', ') %></dd><% } %>
+    <dt><%= tr('Oficina', 'Office', 'Büro') %></dt><dd><%= firm.address %></dd>
+  </dl>
+  <% if (lw.bio) { %><p class="ml-bio"><%= lw.bio %></p><% } %>
+  <ul class="ml-contact">
+    <% if (msgHref) { %><li><a href="<%= msgHref %>"><span aria-hidden="true">💬</span> <%= tr('Escribirle en su caso', 'Message them in your case', 'Im Fall eine Nachricht schreiben') %></a></li><% } %>
+    <li><a href="/portal/consulta"><span aria-hidden="true">📅</span> <%= tr('Agendar una consulta', 'Book a consultation', 'Eine Beratung buchen') %></a></li>
+    <% if (lw.email) { %><li><a href="mailto:<%= lw.email %>"><span aria-hidden="true">✉️</span> <%= lw.email %></a></li><% } %>
+    <% if (lw.phone) { %><li><a href="tel:<%= lw.tel %>"><span aria-hidden="true">📞</span> <%= lw.phone %></a><% if (lw.whatsapp) { %> · <a href="https://wa.me/<%= lw.whatsapp %>" rel="noopener noreferrer" target="_blank">WhatsApp</a><% } %></li><% } %>
+  </ul>
+</section>

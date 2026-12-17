@@ -42,7 +42,8 @@
   </div>
 
   <% const side = () => { %>
-  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Consultas y novedades', 'Consultations and news', 'Beratungen und Neuigkeiten') %>">
+  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
+    <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
     <% if (consultations.length) { %>
     <section id="consultas" class="pd-block">
       <h2><%= tr('Próximas consultas', 'Upcoming consultations', 'Nächste Beratungen') %></h2>

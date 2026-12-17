@@ -766,3 +766,39 @@ test('the client sees at a glance what is paid and what is left, on the case and
   html = await (await b.get('/portal')).text();
   assert.match(html, /pay-tally-inline[\s\S]*Pagado: <strong>RD\$25,000<\/strong>/);
 });
+
+test('every client gets their own lawyer at sign-up and sees the lawyer’s card', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  // The lawyer fills the card clients see; the login email stays private unless written as the contact email.
+  let res = await law.post('/cuenta/ficha', { law_title: 'abogada', bar_no: '12345-678-90', law_langs: ['es', 'de'], law_bio: 'Derecho inmobiliario y de familia.', law_email: 'contacto@test.local', law_phone: '+1 809 555 0101' });
+  assert.equal(res.status, 302);
+  const lawyer = get("SELECT id, name FROM users WHERE email = 'lawyer@test.local'");
+
+  const c = browser();
+  res = await c.post('/registro', account('assigned@test.local'));
+  assert.equal(res.status, 302);
+  const client = get("SELECT id, lawyer_id FROM users WHERE email = 'assigned@test.local'");
+  assert.equal(client.lawyer_id, lawyer.id);
+
+  const html = await (await c.get('/portal')).text();
+  assert.match(html, /id="mi-abogado"/);
+  assert.match(html, /Su abogada/);
+  assert.ok(html.includes(lawyer.name));
+  assert.match(html, /12345-678-90/);
+  assert.match(html, /español, alemán/);
+  assert.match(html, /Derecho inmobiliario y de familia\./);
+  assert.match(html, /mailto:contacto@test\.local/);
+  assert.match(html, /href="tel:\+18095550101"/);
+  assert.match(html, /wa\.me\/18095550101/);
+  assert.ok(!html.includes('mailto:lawyer@test.local'));
+
+  // Their cases go to that same lawyer.
+  const caseId = require('../src/cases').createCase({ id: client.id }, 'srl', 'Quiero constituir una SRL con dos socios.');
+  const kase = get('SELECT lawyer_id FROM cases WHERE id = ?', typeof caseId === 'object' ? caseId.id : caseId);
+  assert.equal(kase.lawyer_id, lawyer.id);
+
+  // A client may not save a lawyer card.
+  res = await c.post('/cuenta/ficha', { bar_no: 'x' });
+  assert.equal(get('SELECT bar_no FROM users WHERE id = ?', client.id).bar_no, null);
+});

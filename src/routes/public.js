@@ -52,7 +52,8 @@ function insertUser(v, password, lang) {
     lang,
     now()
   );
-  return { id, ...v, role: 'client' };
+  const lawyer_id = require('../lawyers').assign(id);   // every client has their own lawyer from the start
+  return { id, ...v, role: 'client', lawyer_id };
 }
 
 // ---------- public pages ----------
@@ -159,7 +160,9 @@ r.post('/registro', (req, res) => {
     return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next, form: v, errors });
   const u = insertUser(v, password, req.lang);
   sec.createSession(res, u.id);
-  res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.', 'Ihr Konto ist erstellt. Willkommen in Ihrem Digitalen Büro.');
+  const lw = u.lawyer_id && get('SELECT name FROM users WHERE id = ?', u.lawyer_id);
+  if (lw) res.flash('ok', 'Su cuenta está creada. ' + lw.name + ' le acompañará en LeoDO: vea sus datos en su Oficina Digital.', 'Your account is created. ' + lw.name + ' will be your lawyer at LeoDO: see their details in your Digital Office.', 'Ihr Konto ist erstellt. ' + lw.name + ' betreut Sie bei LeoDO: Die Kontaktdaten finden Sie in Ihrem Digitalen Büro.');
+  else res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.', 'Ihr Konto ist erstellt. Willkommen in Ihrem Digitalen Büro.');
   res.redirect(sec.safeNext(next, '/portal'));
 });
 
