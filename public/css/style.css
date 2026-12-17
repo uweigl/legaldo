@@ -4231,6 +4231,24 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .mo-prog i { flex: 1; border-radius: 99px; background: #e7e2d9; overflow: hidden; position: relative; }
 .mo-prog i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--teal), #2f5f9c); transform-origin: 0 50%; transform: scaleX(var(--mo-fill, 0)); transition: transform 0.45s var(--settle); }
 .mo-prog i.is-full::after { background: linear-gradient(90deg, var(--ok), #2f8f5e); }
+.mo-prog { margin-bottom: 0.35rem; }
+.mo-prog-names { display: flex; gap: 6px; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.mo-prog-names li { flex: 1; margin: 0; }
+.mo-prog-names li.is-full { color: #1d6b45; }
+.mo-prog-names li.is-full::after { content: ' ✓'; }
+
+/* Intake: what is about to be sent, with the published fee, next to the send button */
+.intake-sum { margin: 1.2rem 0 0.8rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--teal-soft); border: 2px solid #c5d4ea; }
+.intake-sum-k { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); }
+.intake-sum dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; margin: 0 0 0.6rem; }
+.intake-sum dt { color: var(--muted); }
+.intake-sum dd { margin: 0; overflow-wrap: anywhere; }
+.intake-sum > p:last-child { margin: 0; font-size: 0.95rem; }
+@media (max-width: 480px) { .intake-sum dl { grid-template-columns: 1fr; gap: 0 0; } .intake-sum dd { margin-bottom: 0.4rem; } }
+
+/* Server error summary: a count, and each line links to its field */
+.errors-k { margin: 0 0 0.4rem; font-weight: 700; }
+.flash-error li a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* Cards that rise into view arrive one after another, not all at once */
 .js .reveal:not(.mo-done):nth-child(4n+2) { transition-delay: 0.06s; }

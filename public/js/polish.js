@@ -19,6 +19,16 @@
     bar.setAttribute('aria-hidden', 'true');
     var segs = [].map.call(sets, function () { var i = doc.createElement('i'); bar.appendChild(i); return i; });
     form.insertBefore(bar, form.firstElementChild);
+    // Each part is named under its bar, so the bar reads as "where am I" and not as decoration.
+    var names = doc.createElement('ol');
+    names.className = 'mo-prog-names';
+    names.setAttribute('aria-hidden', 'true');
+    var tags = [].map.call(sets, function (s) {
+      var li = doc.createElement('li'), lg = s.querySelector('legend');
+      li.textContent = lg ? lg.textContent.trim() : '';
+      names.appendChild(li); return li;
+    });
+    bar.after(names);
     var fields = [].map.call(sets, function (s) {
       var seen = {};
       return [].filter.call(s.querySelectorAll('input[required], select[required], textarea[required]'), function (f) {
@@ -30,7 +40,8 @@
     var ok = function (f) {
       if (f.type === 'radio') return !!form.querySelector('input[type=radio][name="' + f.name + '"]:checked');
       if (f.type === 'checkbox') return f.checked;
-      return f.value.trim() !== '' && f.checkValidity();
+      // minlength is only enforced by the browser after an edit, so a short text sent back by the server is checked here
+      return f.value.trim() !== '' && f.checkValidity() && !(f.minLength > 0 && f.value.trim().length < f.minLength);
     };
     var paint = function () {
       fields.forEach(function (list, n) {
@@ -38,6 +49,7 @@
         var done = list.length ? list.filter(ok).length / list.length : (n === 0 || !sets[n].classList.contains('calm-off') ? 1 : 0);
         segs[n].style.setProperty('--mo-fill', String(done));
         segs[n].classList.toggle('is-full', done === 1);
+        tags[n].classList.toggle('is-full', done === 1);
       });
     };
     var queued = false;
@@ -45,5 +57,18 @@
     form.addEventListener('input', later);
     form.addEventListener('change', later);
     paint();
+  }
+
+  // The summary by the send button follows the service chosen in the picker.
+  var sum = form && form.querySelector('[data-intake-sum]');
+  if (sum) {
+    var sumName = sum.querySelector('[data-intake-sum-name]'), sumPrice = sum.querySelector('[data-intake-sum-price]');
+    var fill = function () {
+      var r = form.querySelector('input[name="service"]:checked');
+      sumName.textContent = r ? r.dataset.name : sum.dataset.tNone;
+      sumPrice.textContent = r ? r.dataset.price : '—';
+    };
+    form.addEventListener('change', function (e) { if (e.target.name === 'service') fill(); });
+    fill();
   }
 })();
