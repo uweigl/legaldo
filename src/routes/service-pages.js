@@ -129,7 +129,9 @@ function faqs(s, name, locals) {
 
 r.get('/servicios/:id', (req, res, next) => {
   const s = services.byId[req.params.id];
-  if (!s && services.allById[req.params.id]) return res.redirect(301, '/servicios');   // retired (no subscriptions for now)
+  const gone = !s && services.allById[req.params.id];
+  if (gone && gone.mergedInto) return res.redirect(301, '/servicios/' + gone.mergedInto);
+  if (gone) return res.redirect(301, '/servicios');   // retired (no subscriptions for now)
   // Unknown ids and the catch-all "otro" fall through to the normal 404.
   if (!s || s.id === 'otro' || !s.area) return next();
   const { L, lang } = res.locals;

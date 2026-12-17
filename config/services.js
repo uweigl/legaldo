@@ -2299,6 +2299,9 @@ for (const s of list) if (s.per && s.per.every) s.retired = true;
 // Matters the firm does not take on (they stay known only to old links, which redirect).
 const NOT_OFFERED = new Set(['refugio']);
 for (const s of list) if (NOT_OFFERED.has(s.id)) s.retired = true;
+// Services merged into another: the old one is retired and its links lead to the one kept.
+const MERGED = { 'adolescentes-penal': 'adolescente-penal' };
+for (const s of list) if (MERGED[s.id]) { s.retired = true; s.mergedInto = MERGED[s.id]; }
 const allById = Object.fromEntries(list.map((s) => [s.id, s]));
 const offered = list.filter((s) => !s.retired);
 const byId = Object.fromEntries(offered.map((s) => [s.id, s]));

@@ -182,7 +182,8 @@ const intakeView = (req, res, status, form, errors, extra = {}) =>
   });
 
 r.get('/empezar', (req, res) => {
-  const service = services.byId[req.query.servicio] ? String(req.query.servicio) : '';
+  const asked = (services.allById[req.query.servicio] || {}).mergedInto || req.query.servicio;
+  const service = services.byId[asked] ? String(asked) : '';
   const area = services.areas.some((a) => a.id === req.query.area) ? String(req.query.area) : '';
   intakeView(req, res, 200, { service }, [], { area });
 });
