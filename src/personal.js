@@ -80,10 +80,13 @@ const WORDS = {
 let PHRASES = {};
 try { PHRASES = require('../config/service-phrases.json'); } catch (e) { PHRASES = {}; }
 
-const keywords = (s) => {
+// without the phrases (the quick search and Leo get those apart, see /buscar.json)
+const baseKeywords = (s) => {
   const area = services.areas.find((x) => x.id === s.area);
-  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en, (PHRASES[s.id] || []).join(' ')].join(' ');   // the area's general words are left out: they made every service of an area match one word
+  return [area ? area.name.es + ' ' + area.name.en : '', s.summary ? s.summary.es + ' ' + s.summary.en : '', s.name.es, s.name.en].join(' ');
 };
+const keywords = (s) => baseKeywords(s) + ' ' + (PHRASES[s.id] || []).join(' ');
+const phrases = (s) => PHRASES[s.id] || [];
 
 const pick = (ids) => ids.map((id) => services.byId[id]).filter(Boolean);
 
@@ -164,4 +167,4 @@ const INTENTS = {
   disolucion: ['cerrar la empresa', 'cerrar mi empresa', 'disolver', 'close my company', 'dissolve'],
 };
 
-module.exports = { NEXT, INTENTS, PROFILES, profile, suggestFor, keywords, keys: Object.keys(PROFILES) };
+module.exports = { NEXT, INTENTS, PROFILES, profile, suggestFor, keywords, baseKeywords, phrases, keys: Object.keys(PROFILES) };

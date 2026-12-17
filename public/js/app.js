@@ -921,7 +921,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       if (!items) return;
       let found;
       // Plain words, typos and everyday phrases ("me botaron del trabajo") count; services win a tie
-      const res = q.length ? window.ldFind.rank(input.value, items, (it) => ({ t: it.t, b: it.s + ' ' + (it.w || ''), h: it.h })) : null;
+      const res = q.length ? window.ldFind.rank(input.value, items, (it) => ({ t: it.t, b: it.s + ' ' + (it.w || '') + ' ' + (it.p || []).join(' '), h: it.h })) : null;
       if (!res) {
         // Nothing typed yet: start from what this visitor looked at or said about themselves
         const last = lsGet('ld-last-service'), prof = (T.findProf || '').split(',').filter(Boolean);
