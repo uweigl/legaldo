@@ -9,17 +9,17 @@ const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // A share of what is recovered, with a floor so a small claim still pays for the work (labour lawyers charge
 // RD$15,000-50,000 fixed on top of their share: docs/price-review.md).
 // The minimum is paid to start, as an advance on the share (src/pay.js).
-const RECOVERED = b('de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30%', 'of the amount recovered; RD$35,000 is paid to start, credited toward the 30%');
-const DEAL = b('del valor de la operación (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the value of the transaction (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee');
-const MONTH = Object.assign(b('al mes', 'per month'), { every: true });   // recurring: not paid in halves
+const RECOVERED = b('de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30%', 'of the amount recovered; RD$35,000 is paid to start, credited toward the 30%', 'des zurückerlangten Betrags; zu Beginn werden RD$35,000 gezahlt und auf die 30% angerechnet');
+const DEAL = b('del valor de la operación (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the value of the transaction (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee', 'des Werts des Geschäfts (mindestens RD$60,000); zu Beginn werden RD$30,000 gezahlt und auf das Honorar angerechnet');
+const MONTH = Object.assign(b('al mes', 'per month', 'pro Monat'), { every: true });   // recurring: not paid in halves
 // Units for one-off fees that grow with the matter: the client sees what the published fee covers.
-const DOC = b('por documento', 'per document');
-const PERSON = b('por persona', 'per person');
-const STAGE = Object.assign(b('por instancia', 'per stage'), { stage: true });   // first instance, appeal...
-const WORKSHOP = b('por taller', 'per workshop');
+const DOC = b('por documento', 'per document', 'pro Dokument');
+const PERSON = b('por persona', 'per person', 'pro Person');
+const STAGE = Object.assign(b('por instancia', 'per stage', 'pro Instanz'), { stage: true });   // first instance, appeal...
+const WORKSHOP = b('por taller', 'per workshop', 'pro Workshop');
 // The purchase of a property: the lawyer's fee in the country is usually a share of the price. Here 1.5% with a floor,
 // so a small purchase still pays for the title check, the contracts and the transfer.
-const PURCHASE = b('del precio de compra (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the purchase price (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee');
+const PURCHASE = b('del precio de compra (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the purchase price (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee', 'des Kaufpreises (mindestens RD$60,000); zu Beginn werden RD$30,000 gezahlt und auf das Honorar angerechnet');
 
 // One service, one fee. Use { dop } or { pct, of } (and optionally per).
 const BY_ID = {
@@ -85,7 +85,7 @@ const BY_ID = {
   'constancia-anotada-compra': { dop: 60000 },
   'duplicado-titulo': { dop: 25000 },
   'acta-cedula-suspendida': { dop: 35000 },
-  'traduccion': { dop: 8500, per: b('por documento de hasta 3 páginas', 'per document of up to 3 pages') },
+  'traduccion': { dop: 8500, per: b('por documento de hasta 3 páginas', 'per document of up to 3 pages', 'pro Dokument mit bis zu 3 Seiten') },
   'privacidad-trabajo': { dop: 25000 },
   // The firm does not focus on divorces: they sit at the top of the market range (contested RD$120,000-400,000+;
   // uncontested about RD$60,000-78,000 all in).
