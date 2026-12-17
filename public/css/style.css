@@ -2540,7 +2540,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-live .shadow { transform-origin: 100px 187px; }
 .leo-live .torso { transform-origin: 100px 176px; }
 .leo-live .tail { transform-origin: 58px 150px; }
-.leo-live .knot { transform-origin: 116px 113px; }
+.leo-live .knot { transform-origin: 100px 114px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .leo-live .torso { animation: leo-breathe 3.4s ease-in-out infinite; }
