@@ -4472,3 +4472,33 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
   .c1-hero .stage .f5 { display: none; }
 }
 .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { transform: none !important; }
+
+/* Home: the two promises under the buttons, published prices, and the closing call */
+.hero-assure { list-style: none; padding: 0; margin: 0.4rem 0 0.2rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+.hero-assure li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.hero-assure li::before, .cta-assure li::before { content: ""; width: 1.05rem; height: 1.05rem; flex: none; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
+.c1-hero .office-chip { margin-top: 0.7rem; }
+.c1-prices .lead { max-width: 46rem; }
+.price-grid { list-style: none; padding: 0; margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; }
+.price-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.15rem 1.2rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius, 14px); box-shadow: var(--depth-1); border-top: 4px solid var(--gold); transition: transform .2s, box-shadow .2s; }
+.price-card:hover { transform: translateY(-2px); box-shadow: var(--depth-2); }
+.price-name { font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.price-name:hover { text-decoration: underline; }
+.price-amt { margin: 0.2rem 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.55rem; }
+.price-amt b { font-size: 1.55rem; letter-spacing: -0.01em; color: var(--coral-dark, #b0122a); }
+.price-amt small, .price-gov { color: var(--muted); font-size: 0.88rem; }
+.price-gov { margin: 0 0 0.4rem; }
+.price-go { margin-top: auto; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.price-go:hover { text-decoration: underline; }
+.cta-assure { list-style: none; padding: 0; margin: 0.2rem 0 1.1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.3rem; font-weight: 600; }
+.cta-assure li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.price-grid { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .price-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .price-grid { grid-template-columns: repeat(3, 1fr); } }
+.c1-hero .abroad-chip { max-width: none; }
+@media (max-width: 559px) {
+  .price-grid { gap: 0.6rem; margin: 1rem 0 1.2rem; }
+  .price-card { padding: 0.8rem 0.95rem 0.75rem; gap: 0.15rem; }
+  .price-amt b { font-size: 1.3rem; }
+  .price-gov { margin-bottom: 0.2rem; }
+}

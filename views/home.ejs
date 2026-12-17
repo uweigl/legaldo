@@ -14,7 +14,10 @@
         <a class="btn btn-ghost btn-large c1-second" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
       </p>
       <%- include('partials/lawyer-line') %>
-      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.', 'Das Senden Ihres Falls ist kostenlos und unverbindlich. Wir nehmen ihn jederzeit entgegen, an jedem Tag.') %></p>
+      <ul class="hero-assure">
+        <li><%= tr('Enviar su caso es gratis y sin compromiso', 'Sending your case is free, with no obligation', 'Das Senden Ihres Falls ist kostenlos und unverbindlich') %></li>
+        <li><%= tr('Precio fijo por escrito antes de empezar', 'A fixed price in writing before anything starts', 'Ein fester Preis schriftlich, bevor etwas beginnt') %></li>
+      </ul>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.', 'Es ist {t}, und das Digitale Büro ist weiterhin geöffnet. Sie müssen nicht bis morgen warten.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.', 'Es ist {d}, und wir sind geöffnet: Senden Sie Ihren Fall jetzt.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.', 'Es ist {t}. Beginnen Sie, bevor jede andere Kanzlei öffnet.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
       <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
@@ -63,6 +66,31 @@
   </ul>
 </section>
 
+<%# Published prices: the firm's strongest promise, shown with real fees from config/services.js and fixed state fees from config/gov-fees %>
+<% const popular = ['srl', 'divorcio', 'marca', 'poder', 'sucesion', 'prestaciones-reclamo'].map((id) => services.byId[id]).filter(Boolean); %>
+<% if (popular.length) { %>
+<section class="section wrap c1-prices" id="precios">
+  <p class="eyebrow"><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></p>
+  <h2><%= tr('Sepa cuánto cuesta antes de escribirnos', 'Know what it costs before you write to us', 'Wissen Sie, was es kostet, bevor Sie uns schreiben') %></h2>
+  <p class="lead"><%= tr('Cada servicio tiene un precio fijo o un porcentaje. Nada es por cotización. Las tasas del Estado se muestran aparte.', 'Every service has a fixed price or a percentage. Nothing is by quote. Government fees are shown separately.', 'Jede Leistung hat einen Festpreis oder einen Prozentsatz. Nichts nur auf Anfrage. Staatliche Gebühren werden gesondert ausgewiesen.') %></p>
+  <ul class="price-grid">
+    <% popular.forEach((s) => { const p = s.price || s.pct; %>
+    <li class="price-card">
+      <a class="price-name" href="/servicios/<%= s.id %>"><%= L(s.name) %></a>
+      <% if (p && p.n) { %>
+        <p class="price-amt"><b><%= p.n %>%</b> <small><%= L(p.of) %></small></p>
+      <% } else if (p) { %>
+        <p class="price-amt"><b>RD$<%= p.dop.toLocaleString('en-US') %></b> <small>US$<%= p.usd.toLocaleString('en-US') %></small></p>
+      <% } %>
+      <p class="price-gov"><% if (govFixed[s.id] === 'var') { %>+ <%= tr('tasas del Estado, según el caso', 'government fees, depending on the case', 'staatliche Gebühren, je nach Fall') %><% } else if (govFixed[s.id]) { %>+ RD$<%= govFixed[s.id].toLocaleString('en-US') %> <%= tr('al Estado', 'to the State', 'an den Staat') %><% } else { %><%= tr('Sin tasas del Estado fijas', 'No fixed government fees', 'Keine festen staatlichen Gebühren') %><% } %></p>
+      <a class="price-go" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %> <span aria-hidden="true">→</span></a>
+    </li>
+    <% }) %>
+  </ul>
+  <p class="center"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + services.list.length + ' servicios y sus precios', 'See all ' + services.list.length + ' services and prices', 'Alle ' + services.list.length + ' Leistungen und Preise ansehen') %></a></p>
+</section>
+<% } %>
+
 <section class="section wrap c1-who<%= profile ? ' c1-who-set' : '' %>">
   <div class="split"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320" loading="lazy">
   <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office', 'Gemacht für alle, die keinen Vormittag in einem Büro verlieren können') %></h2>
@@ -98,7 +126,7 @@
             <li><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></li>
           <% }) %>
         </ul>
-        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices', 'Leistungen und Preise ansehen') %><span class="sr-only">: <%= L(a.name) %></span> <span aria-hidden="true">→</span></a></p>
+        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices', 'Leistungen und Preise ansehen') %><span class="sr-only">: <%= L(a.name) %></span>&nbsp;<span aria-hidden="true">→</span></a></p>
       </article>
     <% }) %>
   </div>
@@ -178,6 +206,11 @@
   <div class="wrap narrow center">
     <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved', 'Schildern Sie uns, was Sie lösen möchten') %></h2>
     <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.', 'Jetzt fünf Minuten. Ihr Fall geht sofort ein, zu jeder Uhrzeit, und das LeoDO-Anwaltsteam antwortet Ihnen klar in Ihrem Digitalen Büro.') %></p>
+    <ul class="cta-assure">
+      <li><%= tr('Gratis y sin compromiso', 'Free, no obligation', 'Kostenlos und unverbindlich') %></li>
+      <li><%= tr('Precio antes de contratar', 'Price before you hire', 'Preis vor der Beauftragung') %></li>
+      <li><%= tr('Abierto 24/7', 'Open 24/7', 'Rund um die Uhr geöffnet') %></li>
+    </ul>
     <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></p>
   </div>
 </section>

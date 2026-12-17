@@ -56,7 +56,7 @@ function insertUser(v, password, lang) {
 }
 
 // ---------- public pages ----------
-r.get('/', (req, res) => res.render('home', { title: null, services }));
+r.get('/', (req, res) => res.render('home', { title: null, services, govFixed }));
 // What the State charges on top, per service, when it is a fixed sum (the detail and sources are on each page)
 const govFees = require('../../config/gov-fees');
 const govFixed = {};
