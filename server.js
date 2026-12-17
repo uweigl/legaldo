@@ -98,7 +98,7 @@ app.use((req, res, next) => {
     quotes: require('./config/quotes'),
     profile: personal.profile(req.profileKey),
     profiles: personal.PROFILES,
-    kw: personal.keywords,
+    kw: personal.baseKeywords,   // the clients' phrases load with /buscar.json when a search box is used, to keep pages light
     intents: personal.INTENTS,   // everyday phrases per service, read by the service lists' search (data-h)
     url: req.originalUrl,
     office: require('./src/office').status(),

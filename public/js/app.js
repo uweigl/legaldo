@@ -513,7 +513,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // data-filter-smart: plain words, typos and everyday phrases count too, and the best matches come first
     const smart = box.hasAttribute('data-filter-smart') && window.ldFind;
     const nameOf = (el) => el.querySelector('strong, h3, dt');
+    // How clients describe each service is too long to print in the page; it comes with the quick-search index on first use
+    let phrased = false;
+    const addPhrases = () => {
+      if (phrased || !window.ldIndex) return; phrased = true;
+      window.ldIndex().then((items) => {
+        const by = {}; items.forEach((it) => { if (it.p && it.u) by[it.u.split('#')[1]] = it.p.join(' '); });
+        scope.querySelectorAll('[data-filter-item]').forEach((el) => {
+          const a = el.querySelector('a[href^="/servicios/"]'), id = el.id || (a ? a.getAttribute('href').split('/')[2] : '');
+          if (by[id]) el.dataset.keywords = (el.dataset.keywords || '') + ' ' + by[id];
+        });
+        if (box.value.trim()) box.dispatchEvent(new Event('input'));
+      }).catch(() => { phrased = false; });
+    };
+    box.addEventListener('focus', addPhrases);
     box.addEventListener('input', () => {
+      addPhrases();
       let q = norm(box.value.trim()), loose = false;
       let shown = 0;
       const all = [...scope.querySelectorAll('[data-filter-item]')];
@@ -1216,6 +1231,17 @@ try {
       });
     });
 
+    // The clients' phrases per service come with the quick-search index the first time the search is used
+    var phrased = false;
+    var addPhrases = function () {
+      if (phrased || !window.ldIndex) return; phrased = true;
+      window.ldIndex().then(function (all) {
+        var by = {}; all.forEach(function (it) { if (it.p && it.u) by[it.u.split('#')[1]] = it.p.join(' '); });
+        items.forEach(function (it) { if (by[it.r.value]) it.kw += ' ' + norm(by[it.r.value]); });
+        if (input.value.trim()) input.dispatchEvent(new Event('input'));
+      }).catch(function () { phrased = false; });
+    };
+
     // A polite announcement that survives the list being folded away
     var live = el('p', 'sr-only'); live.setAttribute('role', 'status'); pk.appendChild(live);
     var say = function (t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 60); };
@@ -1337,7 +1363,8 @@ try {
     find.hidden = false;
 
     var timer = 0;
-    input.addEventListener('input', function () { showAll = false; syncValidity(); clearTimeout(timer); timer = setTimeout(search, 90); });
+    input.addEventListener('focus', addPhrases);
+    input.addEventListener('input', function () { addPhrases(); showAll = false; syncValidity(); clearTimeout(timer); timer = setTimeout(search, 90); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; search(); return; }
       if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
