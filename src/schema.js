@@ -9,12 +9,12 @@ const { BASE_URL } = require('./notify');
 const PRIVATE = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
 // Sections that have a page of their own, so a crumb can link to them. /areas and /abogados have no index page.
 const SECTIONS = {
-  servicios: { es: 'Servicios y precios', en: 'Services & pricing' },
-  guias: { es: 'Guías legales', en: 'Legal guides' },
-  glosario: { es: 'Glosario legal', en: 'Legal glossary' },
-  herramientas: { es: 'Herramientas gratuitas', en: 'Free tools' },
-  plantillas: { es: 'Plantillas de documentos', en: 'Document templates' },
-  preguntas: { es: 'Preguntas frecuentes', en: 'Common questions' },
+  servicios: { es: 'Servicios y precios', en: 'Services & pricing', de: 'Leistungen und Preise' },
+  guias: { es: 'Guías legales', en: 'Legal guides', de: 'Rechtsratgeber' },
+  glosario: { es: 'Glosario legal', en: 'Legal glossary', de: 'Rechtsglossar' },
+  herramientas: { es: 'Herramientas gratuitas', en: 'Free tools', de: 'Kostenlose Werkzeuge' },
+  plantillas: { es: 'Plantillas de documentos', en: 'Document templates', de: 'Dokumentvorlagen' },
+  preguntas: { es: 'Preguntas frecuentes', en: 'Common questions', de: 'Häufige Fragen' },
 };
 
 const FIRM_ID = `${BASE_URL}/#firma`;
@@ -25,7 +25,7 @@ const COUNTRY = { '@type': 'Country', name: 'República Dominicana', identifier:
 const text = (v, lang) => {
   if (v == null) return '';
   if (typeof v === 'string' || typeof v === 'number') return String(v).trim();
-  if (typeof v === 'object') return String(v[lang] || v.es || v.en || '').trim();
+  if (typeof v === 'object') return String(v[lang] || (lang === 'de' ? v.en : '') || v.es || v.en || '').trim();
   return '';
 };
 // Drops undefined, null, '' and empty arrays so no property is emitted without a value.

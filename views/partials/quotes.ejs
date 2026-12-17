@@ -1,6 +1,6 @@
-<section class="patria" aria-label="<%= tr('Palabras de los Padres de la Patria', 'Words of the Founding Fathers') %>">
+<section class="patria" aria-label="<%= tr('Palabras de los Padres de la Patria', 'Words of the Founding Fathers', 'Worte der Gründerväter') %>">
   <div class="wrap narrow">
-    <p class="patria-kicker"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><%= tr('Palabras de los Padres de la Patria', 'Words of the Dominican Founding Fathers') %></p>
+    <p class="patria-kicker"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><%= tr('Palabras de los Padres de la Patria', 'Words of the Dominican Founding Fathers', 'Worte der dominikanischen Gründerväter') %></p>
     <div class="patria-stage" data-c1-quotes>
       <% quotes.forEach((q, i) => { %>
       <figure class="patria-q<%= q === quoteOfDay ? ' is-on' : '' %>">
@@ -10,6 +10,6 @@
       </figure>
       <% }) %>
     </div>
-    <p class="patria-dots c1-quote-nav"><button type="button" class="c1-quote-btn" data-c1-quote-step="-1" aria-label="<%= tr('Cita anterior', 'Previous quote') %>" hidden>‹</button><span class="c1-dots" aria-hidden="true"><% quotes.forEach((q) => { %><i class="<%= q === quoteOfDay ? 'is-on' : '' %>"></i><% }) %></span><button type="button" class="c1-quote-btn" data-c1-quote-step="1" aria-label="<%= tr('Otra cita', 'Another quote') %>" hidden>›</button></p>
+    <p class="patria-dots c1-quote-nav"><button type="button" class="c1-quote-btn" data-c1-quote-step="-1" aria-label="<%= tr('Cita anterior', 'Previous quote', 'Vorheriges Zitat') %>" hidden>‹</button><span class="c1-dots" aria-hidden="true"><% quotes.forEach((q) => { %><i class="<%= q === quoteOfDay ? 'is-on' : '' %>"></i><% }) %></span><button type="button" class="c1-quote-btn" data-c1-quote-step="1" aria-label="<%= tr('Otra cita', 'Another quote', 'Weiteres Zitat') %>" hidden>›</button></p>
   </div>
 </section>

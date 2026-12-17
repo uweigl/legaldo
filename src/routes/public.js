@@ -21,13 +21,14 @@ function readAccount(body) {
   };
   const password = String(body.password || '');
   const errors = [];
-  if (v.name.length < 3) errors.push({ field: 'name', es: 'Escriba su nombre completo.', en: 'Enter your full name.' });
-  if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.' });
+  if (v.name.length < 3) errors.push({ field: 'name', es: 'Escriba su nombre completo.', en: 'Enter your full name.', de: 'Geben Sie Ihren vollständigen Namen ein.' });
+  if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.', de: 'Geben Sie eine gültige E-Mail-Adresse ein.' });
   if (password.length < MIN_PASSWORD)
     errors.push({
       field: 'password',
       es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`,
       en: `The password must be at least ${MIN_PASSWORD} characters.`,
+      de: `Das Passwort muss mindestens ${MIN_PASSWORD} Zeichen haben.`,
     });
   if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
     errors.push({
@@ -35,6 +36,7 @@ function readAccount(body) {
       exists: true,
       es: 'Ya existe una cuenta con ese correo. Ingrese a su Oficina Digital para continuar.',
       en: 'An account with that email already exists. Sign in to your Digital Office to continue.',
+      de: 'Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Melden Sie sich bei Ihrem Digitalen Büro an, um fortzufahren.',
     });
   return { v, password, errors };
 }
@@ -59,9 +61,9 @@ r.get('/', (req, res) => res.render('home', { title: null, services }));
 const govFees = require('../../config/gov-fees');
 const govFixed = {};
 for (const s of services.list) { const g = govFees.get(s.id), t = govFees.fixedTotal(g); if (t) govFixed[s.id] = t; else if (g && !g.none && t == null) govFixed[s.id] = 'var'; }
-r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing'), services, govFixed }));
-r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy'), doc: 'privacy' }));
-r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service'), doc: 'terms' }));
+r.get('/servicios', (req, res) => res.render('services', { title: res.locals.tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise'), services, govFixed }));
+r.get('/privacidad', (req, res) => res.render('legal', { title: res.locals.tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung'), doc: 'privacy' }));
+r.get('/terminos', (req, res) => res.render('legal', { title: res.locals.tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen'), doc: 'terms' }));
 
 // The visitor says who they are; the site then shows what fits them first. Clearing it is the same form with no value.
 r.post('/perfil', (req, res) => {
@@ -92,7 +94,7 @@ function recommendEntity(q) {
 }
 r.get('/herramientas/tipo-de-empresa', (req, res) => {
   const id = recommendEntity(req.query);
-  res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?'), q: req.query, result: id ? services.byId[id] : null });
+  res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Unternehmensform passt zu mir?'), q: req.query, result: id ? services.byId[id] : null });
 });
 
 // ---------- sign in / register ----------
@@ -100,7 +102,7 @@ r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
   // `correo` only pre-fills the box (the intake form sends people here when their email already has an account).
   const email = clean(req.query.correo, 200).toLowerCase();
-  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next: clean(req.query.next, 300), email: EMAIL_RE.test(email) ? email : '', errors: [] });
+  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), next: clean(req.query.next, 300), email: EMAIL_RE.test(email) ? email : '', errors: [] });
 });
 
 // Anyone holding a signed file can check it against the fingerprint kept at signing. Nothing about the
@@ -116,21 +118,21 @@ r.get('/verificar', (req, res) => {
       result = doc ? 'ok' : 'no';
     }
   }
-  res.status(result === 'limit' ? 429 : 200).render('verify', { title: res.locals.tr('Verificar un documento firmado', 'Verify a signed document'), result, doc, huella: raw });
+  res.status(result === 'limit' ? 429 : 200).render('verify', { title: res.locals.tr('Verificar un documento firmado', 'Verify a signed document', 'Ein unterschriebenes Dokument prüfen'), result, doc, huella: raw });
 });
 
 r.post('/ingresar', (req, res) => {
   const email = clean(req.body.email).toLowerCase();
   const next = clean(req.body.next, 300);
   const fail = (status, es, en) =>
-    res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in'), next, email, errors: [{ es, en }] });
+    res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), next, email, errors: [{ es, en }] });
 
   if (sec.rateLimited('login:' + ip(req), 10, 15 * 60e3))
-    return fail(429, 'Demasiados intentos. Espere 15 minutos e intente de nuevo.', 'Too many attempts. Wait 15 minutes and try again.');
+    return fail(429, 'Demasiados intentos. Espere 15 minutos e intente de nuevo.', 'Too many attempts. Wait 15 minutes and try again.', 'Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es noch einmal.');
 
   const u = get('SELECT * FROM users WHERE email = ?', email);
   if (!u || !sec.verifyPassword(String(req.body.password || ''), u.password_hash))
-    return fail(401, 'Correo o contraseña incorrectos.', 'Incorrect email or password.');
+    return fail(401, 'Correo o contraseña incorrectos.', 'Incorrect email or password.', 'E-Mail-Adresse oder Passwort falsch.');
 
   sec.destroySession(req, res);
   sec.createSession(res, u.id);
@@ -142,22 +144,22 @@ r.post('/ingresar', (req, res) => {
 
 r.get('/registro', (req, res) => {
   if (req.user) return res.redirect('/portal');
-  res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next: clean(req.query.next, 300), form: {}, errors: [] });
+  res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next: clean(req.query.next, 300), form: {}, errors: [] });
 });
 
 r.post('/registro', (req, res) => {
   const next = clean(req.body.next, 300);
   const { v, password, errors } = readAccount(req.body);
   if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
-    errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
+    errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
   if (errors.length)
-    return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next, form: v, errors });
+    return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next, form: v, errors });
   const u = insertUser(v, password, req.lang);
   sec.createSession(res, u.id);
-  res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.');
+  res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.', 'Ihr Konto ist erstellt. Willkommen in Ihrem Digitalen Büro.');
   res.redirect(sec.safeNext(next, '/portal'));
 });
 
@@ -170,7 +172,7 @@ r.post('/salir', (req, res) => {
 // `extra.area` opens one area of the picker; `extra.existing` offers the sign-in detour when the email already has an account.
 const intakeView = (req, res, status, form, errors, extra = {}) =>
   res.status(status).render('intake', {
-    title: res.locals.tr('Empezar mi caso', 'Start my case'),
+    title: res.locals.tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen'),
     services,
     form,
     errors,
@@ -190,20 +192,20 @@ r.post('/empezar', (req, res) => {
   let errors = [];
   let account = null;
 
-  if (!services.byId[form.service]) errors.push({ field: 'service', es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
+  if (!services.byId[form.service]) errors.push({ field: 'service', es: 'Elija el servicio que necesita.', en: 'Choose the service you need.', de: 'Wählen Sie die Leistung, die Sie brauchen.' });
   if (form.description.length < 20)
-    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
+    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).', de: 'Schildern Sie uns Ihre Situation etwas genauer (mindestens 20 Zeichen).' });
   if (!req.user) {
     account = readAccount(req.body);
     Object.assign(form, account.v);
     errors = errors.concat(account.errors);
     if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
-      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
+      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
   }
   // Listed in the order the fields appear on the page, so the summary reads top to bottom: the consent box is last.
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
   if (errors.length) {
     // An email that already has an account is the one error the visitor cannot fix in place: offer the way through.
     const existing = Boolean(account && account.errors.some((e) => e.exists));
@@ -217,14 +219,15 @@ r.post('/empezar', (req, res) => {
   }
   const id = cases.createCase(user, form.service, form.description);
   if (services.byId[form.service].price || (services.byId[form.service].pct || {}).min) {
-    res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.');
+    res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.', 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.');
     return res.redirect(`/portal/casos/${id}`);
   }
   const pct = services.byId[form.service].pct;
   res.flash(
     'ok',
     `Recibimos su caso. Sus honorarios son el ${pct.n}% ${pct.of.es}; su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté.`,
-    `We received your case. Your fee is ${pct.n}% ${pct.of.en}; your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready.`
+    `We received your case. Your fee is ${pct.n}% ${pct.of.en}; your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready.`,
+    `Wir haben Ihren Fall erhalten. Ihr Honorar beträgt ${pct.n} % ${pct.of.de || pct.of.en}; ein Anwalt oder eine Anwältin von LeoDO bestätigt Ihnen hier, auf welchen Betrag es berechnet wird, und wir benachrichtigen Sie, sobald es so weit ist.`
   );
   res.redirect(`/portal/casos/${id}`);
 });

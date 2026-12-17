@@ -11,7 +11,7 @@ const areaById = Object.fromEntries(services.areas.map((a) => [a.id, a]));
 r.get('/abogados', (req, res) => {
   const { tr } = res.locals;
   res.render('places', {
-    title: tr('Abogados en línea, esté donde esté', 'Lawyers online, wherever you are'),
+    title: tr('Abogados en línea, esté donde esté', 'Lawyers online, wherever you are', 'Anwälte online, wo immer Sie sind'),
     description: tr(
       'Firma de abogados dominicana que trabaja en línea desde Santo Domingo, para personas en cualquier ciudad del país y para dominicanos e inversionistas en el exterior. Solo derecho dominicano.',
       'Dominican law firm working online from Santo Domingo, for people in any Dominican city and for Dominicans and investors abroad. Dominican law only.',

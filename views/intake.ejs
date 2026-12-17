@@ -1,88 +1,88 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section">
-  <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation') %></p>
-  <h1><%= tr('Empezar mi caso', 'Start my case') %></h1>
-  <p class="lead calm3-desk"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su Oficina Digital privada se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private Digital Office is created instantly.') %></p>
+  <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation', 'Kostenlos und unverbindlich') %></p>
+  <h1><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></h1>
+  <p class="lead calm3-desk"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su Oficina Digital privada se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private Digital Office is created instantly.', 'Wählen Sie die Leistung, schildern Sie Ihre Situation und beauftragen Sie im nächsten Schritt. Ihr privates Digitales Büro wird sofort eingerichtet.') %></p>
 
-  <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.'), live: true, lines: {area: ['guia', tr('Muy bien. Ahora toque el servicio exacto que necesita.', 'Good. Now tap the exact service you need.')], service: ['ok', tr('¡Buena elección! Ahora cuénteme su situación.', 'Good choice! Now tell me your situation.')], writing: ['firma', tr('Le leo… escriba con sus palabras, sin apuro.', 'I am reading… write in your own words, no rush.')], written: ['ok', tr('¡Perfecto! Con eso basta. Ahora sus datos.', 'Perfect! That is enough. Now your details.')], password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], consent: ['fiesta', tr('¡Todo listo! Toque «Enviar mi caso».', 'All set! Tap “Send my case”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su caso…', 'Sending your case…')]} }) %>
+  <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.', 'Hallo! Ich begleite Sie. Es sind drei Dinge: Wählen Sie die Leistung, schildern Sie mir Ihre Situation mit Ihren eigenen Worten und hinterlassen Sie Ihre Daten. Das dauert etwa zwei Minuten.'), live: true, lines: {area: ['guia', tr('Muy bien. Ahora toque el servicio exacto que necesita.', 'Good. Now tap the exact service you need.', 'Sehr gut. Tippen Sie jetzt auf die genaue Leistung, die Sie brauchen.')], service: ['ok', tr('¡Buena elección! Ahora cuénteme su situación.', 'Good choice! Now tell me your situation.', 'Gute Wahl! Schildern Sie mir jetzt Ihre Situation.')], writing: ['firma', tr('Le leo… escriba con sus palabras, sin apuro.', 'I am reading… write in your own words, no rush.', 'Ich lese mit … schreiben Sie in Ihren eigenen Worten, ganz in Ruhe.')], written: ['ok', tr('¡Perfecto! Con eso basta. Ahora sus datos.', 'Perfect! That is enough. Now your details.', 'Perfekt! Das genügt. Jetzt Ihre Daten.')], password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.', 'Ich schaue nicht hin. Ihr Passwort gehört nur Ihnen.')], consent: ['fiesta', tr('¡Todo listo! Toque «Enviar mi caso».', 'All set! Tap “Send my case”.', 'Alles bereit! Tippen Sie auf „Meinen Fall senden“.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['docs', tr('Enviando su caso…', 'Sending your case…', 'Ihr Fall wird gesendet …')]} }) %>
   <%- include('partials/errors') %>
   <% if (locals.existing) { %>
   <div class="panel pk-existing">
-    <p><strong><%= tr('Ese correo ya tiene una cuenta.', 'That email already has an account.') %></strong> <%= tr('Ingrese y volverá a este formulario con el servicio elegido; lo que escribió se conserva en este dispositivo.', 'Sign in and you will come back to this form with the service chosen; what you wrote is kept on this device.') %></p>
-    <p class="pk-existing-acts"><a class="btn" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&amp;next=<%= encodeURIComponent('/empezar' + (services.byId[form.service] ? '?servicio=' + form.service : '')) %>" data-pk-signin><%= tr('Ingresar y continuar', 'Sign in and continue') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password') %></a></p>
+    <p><strong><%= tr('Ese correo ya tiene una cuenta.', 'That email already has an account.', 'Zu dieser E-Mail-Adresse gibt es bereits ein Konto.') %></strong> <%= tr('Ingrese y volverá a este formulario con el servicio elegido; lo que escribió se conserva en este dispositivo.', 'Sign in and you will come back to this form with the service chosen; what you wrote is kept on this device.', 'Melden Sie sich an, und Sie kehren mit der gewählten Leistung zu diesem Formular zurück; was Sie geschrieben haben, bleibt auf diesem Gerät gespeichert.') %></p>
+    <p class="pk-existing-acts"><a class="btn" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&amp;next=<%= encodeURIComponent('/empezar' + (services.byId[form.service] ? '?servicio=' + form.service : '')) %>" data-pk-signin><%= tr('Ingresar y continuar', 'Sign in and continue', 'Anmelden und fortfahren') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password', 'Passwort vergessen') %></a></p>
   </div>
   <% } %>
 
-  <form method="post" action="/empezar" class="form" data-pk-form data-calm-steps data-calm-next="<%= tr('Continuar', 'Continue') %>" data-calm-then="<%= tr('Sigue: sus datos y enviar.', 'Next: your details, then send.') %>">
+  <form method="post" action="/empezar" class="form" data-pk-form data-calm-steps data-calm-next="<%= tr('Continuar', 'Continue', 'Weiter') %>" data-calm-then="<%= tr('Sigue: sus datos y enviar.', 'Next: your details, then send.', 'Als Nächstes: Ihre Daten, dann senden.') %>">
     <%- csrfField %>
     <fieldset>
-      <legend><%= tr('1. Su caso', '1. Your case') %></legend>
+      <legend><%= tr('1. Su caso', '1. Your case', '1. Ihr Fall') %></legend>
       <% const AREA_ICON = { formar: '🚀', operar: '🗂️', pi: '💡', contratos: '🤝', inmobiliario: '🏠', familia: '👨‍👩‍👧', patrimonio: '🌳', migracion: '🛂', trabajo: '👷', reclamos: '⚖️', inversion: '📈', exterior: '✈️', planes: '⭐' };
          const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : (locals.area || '');
          const hints = locals.intents || {};
          const featured = (locals.profile && profile.featured ? profile.featured : []).slice(0, 4);
-         const priceOf = (s) => s.price ? (lang !== 'es' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : s.pct ? s.pct.n + '% ' + L(s.pct.of) : tr('Le orientamos', 'We will guide you'); %>
+         const priceOf = (s) => s.price ? (lang !== 'es' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : s.pct ? s.pct.n + '% ' + L(s.pct.of) : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie'); %>
       <%# The picker works as plain radio buttons without JavaScript; public/js/ux/1.js turns it into search + areas + a collapsed summary. %>
       <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"
-        data-t-results="<%= tr('{n} resultados', '{n} results') %>" data-t-one="<%= tr('1 resultado', '1 result') %>" data-t-none="<%= tr('Sin resultados para «{q}».', 'No results for “{q}”.') %>"
-        data-t-more="<%= tr('Ver {n} resultados más', 'Show {n} more results') %>" data-t-recent="<%= tr('Visto antes en este dispositivo', 'Seen before on this device') %>"
-        data-t-need="<%= tr('Elija el servicio que necesita, o toque «No sé cuál elegir».', 'Choose the service you need, or tap “I am not sure which one”.') %>"
-        data-t-in="<%= tr('{n} servicios en {a}. Toque uno para elegirlo.', '{n} services in {a}. Tap one to choose it.') %>"
-        data-t-picked="<%= tr('Eligió: {s}. Ahora cuéntenos su situación.', 'You chose: {s}. Now tell us your situation.') %>">
-        <span class="label" id="svc-label"><%= tr('¿Qué necesita?', 'What do you need?') %></span>
+        data-t-results="<%= tr('{n} resultados', '{n} results', '{n} Ergebnisse') %>" data-t-one="<%= tr('1 resultado', '1 result', '1 Ergebnis') %>" data-t-none="<%= tr('Sin resultados para «{q}».', 'No results for “{q}”.', 'Keine Ergebnisse für „{q}“.') %>"
+        data-t-more="<%= tr('Ver {n} resultados más', 'Show {n} more results', '{n} weitere Ergebnisse anzeigen') %>" data-t-recent="<%= tr('Visto antes en este dispositivo', 'Seen before on this device', 'Bereits auf diesem Gerät angesehen') %>"
+        data-t-need="<%= tr('Elija el servicio que necesita, o toque «No sé cuál elegir».', 'Choose the service you need, or tap “I am not sure which one”.', 'Wählen Sie die Leistung, die Sie brauchen, oder tippen Sie auf „Ich weiß nicht, welche“.') %>"
+        data-t-in="<%= tr('{n} servicios en {a}. Toque uno para elegirlo.', '{n} services in {a}. Tap one to choose it.', '{n} Leistungen in {a}. Tippen Sie auf eine, um sie zu wählen.') %>"
+        data-t-picked="<%= tr('Eligió: {s}. Ahora cuéntenos su situación.', 'You chose: {s}. Now tell us your situation.', 'Ihre Wahl: {s}. Schildern Sie uns jetzt Ihre Situation.') %>">
+        <span class="label" id="svc-label"><%= tr('¿Qué necesita?', 'What do you need?', 'Was brauchen Sie?') %></span>
 
         <div class="pk-chosen" data-pk-chosen hidden tabindex="-1" role="group" aria-labelledby="pk-chosen-h">
-          <p class="pk-chosen-k" id="pk-chosen-h"><span aria-hidden="true">✅</span> <%= tr('Servicio elegido', 'Service chosen') %></p>
+          <p class="pk-chosen-k" id="pk-chosen-h"><span aria-hidden="true">✅</span> <%= tr('Servicio elegido', 'Service chosen', 'Gewählte Leistung') %></p>
           <p class="pk-chosen-name"><strong data-pk-name></strong></p>
           <p class="pk-chosen-meta"><span data-pk-price></span><span data-pk-time></span></p>
           <p class="pk-chosen-sum" data-pk-sum></p>
-          <button type="button" class="btn btn-ghost btn-small" data-pk-change><%= tr('Cambiar servicio', 'Change service') %></button>
+          <button type="button" class="btn btn-ghost btn-small" data-pk-change><%= tr('Cambiar servicio', 'Change service', 'Leistung ändern') %></button>
         </div>
 
         <div class="pk-body" data-pk-body>
           <div class="pk-find" data-pk-find hidden>
-            <label class="big-search pk-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre los', 'Search the') %> <%= services.list.length %> <%= tr('servicios', 'services') %></span>
-              <input type="search" data-pk-input autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="pk-status" placeholder="<%= tr('Buscar: divorcio, marca…', 'Search: divorce, trademark…') %>">
-              <button type="button" class="pk-clear" data-pk-clear hidden aria-label="<%= tr('Borrar búsqueda', 'Clear search') %>">✕</button></label>
+            <label class="big-search pk-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre los', 'Search the', 'Durchsuchen Sie die') %> <%= services.list.length %> <%= tr('servicios', 'services', 'Leistungen') %></span>
+              <input type="search" data-pk-input autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="pk-status" placeholder="<%= tr('Buscar: divorcio, marca…', 'Search: divorce, trademark…', 'Suchen: Scheidung, Marke …') %>">
+              <button type="button" class="pk-clear" data-pk-clear hidden aria-label="<%= tr('Borrar búsqueda', 'Clear search', 'Suche löschen') %>">✕</button></label>
             <p class="pk-status" id="pk-status" data-pk-status role="status"></p>
             <div class="pk-quick" data-pk-quick>
               <% if (featured.length) { %>
-              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Para su perfil:', 'For your profile:') %></span>
+              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Para su perfil:', 'For your profile:', 'Für Ihr Profil:') %></span>
                 <% featured.forEach((s) => { %><button type="button" class="chip pk-chip" data-pk-pick="<%= s.id %>"><%= L(s.name) %></button><% }) %></p>
               <% } else { %>
-              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Por ejemplo:', 'For example:') %></span>
-                <% [['crear empresa', 'start a company'], ['divorcio', 'divorce'], ['herencia', 'inheritance'], ['marca', 'trademark'], ['despido', 'dismissal'], ['residencia', 'residency'], ['título', 'title']].forEach((q) => { %><button type="button" class="chip pk-chip" data-pk-q="<%= tr(q[0], q[1]) %>"><%= tr(q[0], q[1]) %></button><% }) %></p>
+              <p class="pk-quick-row"><span class="pk-quick-k"><%= tr('Por ejemplo:', 'For example:', 'Zum Beispiel:') %></span>
+                <% [['crear empresa', 'start a company', 'Firma gründen'], ['divorcio', 'divorce', 'Scheidung'], ['herencia', 'inheritance', 'Erbschaft'], ['marca', 'trademark', 'Marke'], ['despido', 'dismissal', 'Kündigung'], ['residencia', 'residency', 'Aufenthalt'], ['título', 'title', 'Eigentumstitel']].forEach((q) => { %><button type="button" class="chip pk-chip" data-pk-q="<%= tr(q[0], q[1], q[2]) %>"><%= tr(q[0], q[1], q[2]) %></button><% }) %></p>
               <% } %>
               <p class="pk-quick-row" data-pk-recent hidden></p>
             </div>
           </div>
 
           <label class="svc-card svc-other pk-other">
-            <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %>" data-price="<%= priceOf(services.byId.otro) %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado evalúa su asunto y le dice qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer assesses your matter and tells you which service applies and what it costs before you decide.') %>">
-            <span><strong>🤔 <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %> · <%= priceOf(services.byId.otro) %></em></span>
+            <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure', 'Anderes Anliegen oder nicht sicher') %>" data-price="<%= priceOf(services.byId.otro) %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado evalúa su asunto y le dice qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer assesses your matter and tells you which service applies and what it costs before you decide.', 'Schildern Sie Ihre Situation mit Ihren eigenen Worten; ein Anwalt oder eine Anwältin von LeoDO prüft Ihr Anliegen und sagt Ihnen, welche Leistung passt und was sie kostet, bevor Sie entscheiden.') %>">
+            <span><strong>🤔 <%= tr('No sé cuál elegir', 'I am not sure which one', 'Ich weiß nicht, welche') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you', 'Schildern Sie es uns, wir beraten Sie') %> · <%= priceOf(services.byId.otro) %></em></span>
           </label>
 
           <div class="area-tiles pk-tiles" hidden data-pk-tiles>
-            <p class="pk-or" id="pk-or"><%= tr('O elija por área:', 'Or browse by area:') %></p>
+            <p class="pk-or" id="pk-or"><%= tr('O elija por área:', 'Or browse by area:', 'Oder nach Rechtsgebiet wählen:') %></p>
             <%# On a phone the 13 areas wait behind this one control (public/js/ux/calm-3.js); wider screens show the grid. %>
-            <button type="button" class="calm3-areas" data-calm3-areas aria-expanded="false" hidden><span><%= tr('O elija por área', 'Or browse by area') %></span> <small><%= services.areas.length %> <%= tr('áreas', 'areas') %></small></button>
+            <button type="button" class="calm3-areas" data-calm3-areas aria-expanded="false" hidden><span><%= tr('O elija por área', 'Or browse by area', 'Oder nach Rechtsgebiet wählen') %></span> <small><%= services.areas.length %> <%= tr('áreas', 'areas', 'Rechtsgebiete') %></small></button>
             <% services.areas.forEach((a) => { const n = services.list.filter((s) => s.area === a.id).length; %>
-              <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services') %></small></span></button>
+              <button type="button" class="area-tile pk-tile" data-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><%= L(a.name) %> <small><%= n %> <%= tr('servicios', 'services', 'Leistungen') %></small></span></button>
             <% }) %>
           </div>
 
-          <div class="pk-results" data-pk-results hidden role="radiogroup" aria-label="<%= tr('Resultados de la búsqueda', 'Search results') %>">
+          <div class="pk-results" data-pk-results hidden role="radiogroup" aria-label="<%= tr('Resultados de la búsqueda', 'Search results', 'Suchergebnisse') %>">
             <div class="svc-cards" data-pk-list></div>
             <button type="button" class="btn btn-ghost btn-small pk-more" data-pk-more hidden></button>
             <div class="pk-none" data-pk-none hidden>
-              <p><strong data-pk-none-text></strong> <%= tr('Pruebe con otra palabra, mire las áreas, o deje que el abogado lo decida por usted.', 'Try another word, browse the areas, or let the lawyer decide for you.') %></p>
-              <p class="pk-none-acts"><button type="button" class="btn btn-small" data-pk-pick="otro"><%= tr('No sé cuál elegir: lo cuento con mis palabras', 'Not sure: I will describe it in my words') %></button> <button type="button" class="btn btn-ghost btn-small" data-pk-back><%= tr('Ver las áreas', 'Browse the areas') %></button></p>
+              <p><strong data-pk-none-text></strong> <%= tr('Pruebe con otra palabra, mire las áreas, o deje que el abogado lo decida por usted.', 'Try another word, browse the areas, or let the lawyer decide for you.', 'Versuchen Sie ein anderes Wort, sehen Sie sich die Rechtsgebiete an oder lassen Sie das LeoDO-Anwaltsteam für Sie entscheiden.') %></p>
+              <p class="pk-none-acts"><button type="button" class="btn btn-small" data-pk-pick="otro"><%= tr('No sé cuál elegir: lo cuento con mis palabras', 'Not sure: I will describe it in my words', 'Ich weiß nicht, welche: Ich schildere es mit meinen Worten') %></button> <button type="button" class="btn btn-ghost btn-small" data-pk-back><%= tr('Ver las áreas', 'Browse the areas', 'Rechtsgebiete ansehen') %></button></p>
             </div>
           </div>
 
           <% services.areas.forEach((a) => { %>
             <div class="svc-group pk-group" id="pk-g-<%= a.id %>" data-area="<%= a.id %>" role="radiogroup" aria-labelledby="pk-h-<%= a.id %>">
-              <button type="button" class="btn btn-ghost btn-small pk-back" data-pk-back hidden><span aria-hidden="true">←</span> <%= tr('Todas las áreas', 'All areas') %></button>
+              <button type="button" class="btn btn-ghost btn-small pk-back" data-pk-back hidden><span aria-hidden="true">←</span> <%= tr('Todas las áreas', 'All areas', 'Alle Rechtsgebiete') %></button>
               <h2 class="pk-h" id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h2>
               <div class="svc-cards">
                 <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
@@ -97,36 +97,36 @@
         </div>
       </div>
       <div class="field">
-        <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
-        <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
-        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su Oficina Digital.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your Digital Office.') %></p>
-        <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.') %>"></p>
+        <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation', 'Schildern Sie uns Ihre Situation') %></label>
+        <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:', 'Nach Ihrer Beschreibung brauchen Sie vielleicht:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service', 'Diese Leistung wählen') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.', 'Erledigt, ich habe „{s}“ gewählt. Sie können es oben ändern.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.', 'Ich habe wiederhergestellt, was Sie beim letzten Mal geschrieben haben. Machen Sie dort weiter, oder löschen Sie es, um neu zu beginnen.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text', 'Gespeicherten Text löschen') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
+        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su Oficina Digital.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your Digital Office.', 'Was ist passiert, wer ist beteiligt und welches Ergebnis wünschen Sie? Dokumente laden Sie später in Ihrem Digitalen Büro hoch.') %></p>
+        <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…', 'Weiter so, noch ein paar Worte …') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.', 'Perfekt! Damit kann das LeoDO-Anwaltsteam Sie beraten.') %>"></p>
       </div>
     </fieldset>
 
     <% if (!user) { %>
     <fieldset>
-      <legend><%= tr('2. Sus datos', '2. Your details') %></legend>
-      <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar?next=<%= encodeURIComponent('/empezar' + (picked ? '?servicio=' + picked.id : '')) %>" data-pk-signin><%= tr('Ingrese primero', 'Sign in first') %></a>. <%= tr('Lo que ya escribió se conserva en este dispositivo.', 'What you already wrote is kept on this device.') %></p>
+      <legend><%= tr('2. Sus datos', '2. Your details', '2. Ihre Daten') %></legend>
+      <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar?next=<%= encodeURIComponent('/empezar' + (picked ? '?servicio=' + picked.id : '')) %>" data-pk-signin><%= tr('Ingrese primero', 'Sign in first', 'Melden Sie sich zuerst an') %></a>. <%= tr('Lo que ya escribió se conserva en este dispositivo.', 'What you already wrote is kept on this device.', 'Was Sie bereits geschrieben haben, bleibt auf diesem Gerät gespeichert.') %></p>
       <%- include('partials/account-fields') %>
     </fieldset>
     <% } %>
 
     <%# What the visitor is about to send, with the published fee, repeated where they press the button. public/js/polish.js keeps it in step with the picker. %>
-    <% const otherName = tr('Otro asunto o no estoy seguro', 'Something else or not sure'); %>
-    <div class="intake-sum" data-intake-sum data-t-none="<%= tr('Todavía no lo ha elegido', 'Not chosen yet') %>">
-      <p class="intake-sum-k"><%= tr('Antes de enviar', 'Before you send') %></p>
+    <% const otherName = tr('Otro asunto o no estoy seguro', 'Something else or not sure', 'Anderes Anliegen oder nicht sicher'); %>
+    <div class="intake-sum" data-intake-sum data-t-none="<%= tr('Todavía no lo ha elegido', 'Not chosen yet', 'Noch nicht gewählt') %>">
+      <p class="intake-sum-k"><%= tr('Antes de enviar', 'Before you send', 'Vor dem Senden') %></p>
       <dl>
-        <dt><%= tr('Servicio', 'Service') %></dt>
-        <dd data-intake-sum-name><%= picked ? (picked.id === 'otro' ? otherName : L(picked.name)) : tr('Todavía no lo ha elegido', 'Not chosen yet') %></dd>
-        <dt><%= tr('Honorarios publicados', 'Published fee') %></dt>
+        <dt><%= tr('Servicio', 'Service', 'Leistung') %></dt>
+        <dd data-intake-sum-name><%= picked ? (picked.id === 'otro' ? otherName : L(picked.name)) : tr('Todavía no lo ha elegido', 'Not chosen yet', 'Noch nicht gewählt') %></dd>
+        <dt><%= tr('Honorarios publicados', 'Published fee', 'Veröffentlichtes Honorar') %></dt>
         <dd><strong data-intake-sum-price><%= picked ? priceOf(picked) : '—' %></strong></dd>
       </dl>
-      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su Oficina Digital y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your Digital Office and decide whether to hire. Government taxes and fees and third-party costs are separate.') %></p>
+      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su Oficina Digital y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your Digital Office and decide whether to hire. Government taxes and fees and third-party costs are separate.', 'Das Senden Ihres Falls kostet nichts. Im nächsten Schritt sehen Sie den Preis in Ihrem Digitalen Büro und entscheiden, ob Sie beauftragen. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
     </div>
     <%- include('partials/consent') %>
-    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>
-    <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case') %></button></div>
+    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.', 'Das Senden dieses Formulars begründet kein Mandatsverhältnis: Es beginnt, wenn die Kanzlei Ihre Beauftragung bestätigt.') %></p>
+    <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case', 'Meinen Fall senden') %></button></div>
   </form>
 </section>
 <%- include('partials/bottom') %>

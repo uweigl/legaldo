@@ -3,10 +3,10 @@
 <% if (!guide) { const groups = services.areas.map((a) => ({ a, items: guides.filter((g) => areaOf(g) === a.id) })).filter((x) => x.items.length); const rest = guides.filter((g) => !services.areas.some((a) => a.id === areaOf(g))); %>
 <section class="wrap section page-head c5-guides-head pg-head-art">
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-guias.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
-  <p class="eyebrow"><%= tr('Guías legales', 'Legal guides') %></p>
-  <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words') %></h1>
-  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('Elija un tema y se lo explico paso a paso, sin palabras raras.', 'Pick a topic and I will explain it step by step, without jargon.') }) %>
-  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Por área', 'By area') %>"><% groups.forEach((x) => { %><a href="#<%= x.a.id %>"><%= L(x.a.name) %></a><% }) %></nav>
+  <p class="eyebrow"><%= tr('Guías legales', 'Legal guides', 'Rechtsratgeber') %></p>
+  <h1><%= tr('Los trámites, explicados sin tecnicismos', 'The procedures, explained in plain words', 'Die Verfahren, ohne Fachjargon erklärt') %></h1>
+  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('Elija un tema y se lo explico paso a paso, sin palabras raras.', 'Pick a topic and I will explain it step by step, without jargon.', 'Wählen Sie ein Thema, und ich erkläre es Ihnen Schritt für Schritt, ohne Fachjargon.') }) %>
+  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Por área', 'By area', 'Nach Rechtsgebiet') %>"><% groups.forEach((x) => { %><a href="#<%= x.a.id %>"><%= L(x.a.name) %></a><% }) %></nav>
 </section>
 <% groups.forEach((x) => { %>
 <section class="wrap section-tight c5-panel c5-guides" id="<%= x.a.id %>">
@@ -21,22 +21,22 @@
 </div></section><% } %>
 <% } else { const s = services.byId[guide.service]; const area = s && services.areas.find((a) => a.id === s.area); const related = area ? guides.filter((g) => g.id !== guide.id && areaOf(g) === area.id) : []; %>
 <article class="wrap narrow section">
-  <p><a href="/guias">← <%= tr('Guías', 'Guides') %></a><% if (area) { %> · <a href="/areas/<%= area.id %>"><%= L(area.name) %></a><% } %></p>
+  <p><a href="/guias">← <%= tr('Guías', 'Guides', 'Ratgeber') %></a><% if (area) { %> · <a href="/areas/<%= area.id %>"><%= L(area.name) %></a><% } %></p>
   <img class="guide-icon" src="/img/tool-guias.svg" alt="" width="72" height="72">
   <h1><%= L(guide.title) %></h1>
   <p class="lead"><%= L(guide.summary) %></p>
   <% guide.sections.forEach(([h, t]) => { %><h2><%= L(h) %></h2><p><%= L(t) %></p><% }) %>
-  <% if (guideTools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools') %></h2>
+  <% if (guideTools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools', 'Kostenlose Werkzeuge') %></h2>
   <ul class="plain"><% guideTools.forEach((x) => { %><li><a href="<%= x.href %>"><%= L(x.label) %></a></li><% }) %></ul><% } %>
-  <% if (terms.length) { %><h2><%= tr('Términos que conviene conocer', 'Terms worth knowing') %></h2>
+  <% if (terms.length) { %><h2><%= tr('Términos que conviene conocer', 'Terms worth knowing', 'Begriffe, die man kennen sollte') %></h2>
   <ul class="plain"><% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang !== 'es' && t.en) { %> <span class="hint">(<%= t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %></ul><% } %>
-  <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.') %></p>
+  <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.', 'Allgemeine Informationen, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Voraussetzungen und Fristen können sich ändern.') %></p>
   <% if (s) { %><div class="panel panel-accent"><h2><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h2><p><%= L(s.summary) %></p>
-    <p class="price"><small><%= tr('Honorarios', 'Fee') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
-    <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.') %></p>
-    <p><a href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye este servicio', 'See what this service includes') %> →</a></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></p></div><% } %>
-  <% if (related.length) { %><h2><%= tr('Guías relacionadas', 'Related guides') %></h2>
+    <p class="price"><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+    <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.', 'Honorar der Kanzlei. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
+    <p><a href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye este servicio', 'See what this service includes', 'Ansehen, was diese Leistung umfasst') %> →</a></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p></div><% } %>
+  <% if (related.length) { %><h2><%= tr('Guías relacionadas', 'Related guides', 'Passende Ratgeber') %></h2>
   <ul class="plain"><% related.forEach((g) => { %><li><a href="/guias/<%= g.id %>"><%= L(g.title) %></a></li><% }) %></ul><% } %>
 </article>
 <% } %>

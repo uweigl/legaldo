@@ -1,30 +1,30 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section ux4-record-page">
-  <p class="no-print"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
-  <p class="no-print actions ux4-record-actions"><button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF') %></button></p>
+  <p class="no-print"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case', 'Zurück zum Fall') %> <%= c.ref %></a></p>
+  <p class="no-print actions ux4-record-actions"><button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF', 'Drucken oder als PDF speichern') %></button></p>
 
   <article class="record ux4-record">
     <p class="eyebrow"><%= firm.name %></p>
-    <h1><%= tr('Constancia de contratación', 'Engagement record') %></h1>
-    <p><%= tr('Este documento deja constancia de que el cliente aceptó por medios electrónicos los honorarios de la firma para el asunto indicado.', 'This document records that the client accepted, by electronic means, the firm’s fee for the matter below.') %></p>
+    <h1><%= tr('Constancia de contratación', 'Engagement record', 'Mandatsbestätigung') %></h1>
+    <p><%= tr('Este documento deja constancia de que el cliente aceptó por medios electrónicos los honorarios de la firma para el asunto indicado.', 'This document records that the client accepted, by electronic means, the firm’s fee for the matter below.', 'Dieses Dokument bestätigt, dass der Mandant das Honorar der Kanzlei für die unten genannte Angelegenheit auf elektronischem Weg angenommen hat.') %></p>
 
     <dl class="kv">
-      <dt><%= tr('Caso', 'Case') %></dt><dd><%= c.ref %></dd>
-      <dt><%= tr('Servicio', 'Service') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
-      <dt><%= tr('Cliente', 'Client') %></dt><dd><%= c.client_name %><br><%= c.client_email %></dd>
-      <dt><%= tr('Firma', 'Firm') %></dt><dd><%= firm.name %><br><%= firm.lawyer.name %><% if (has.bar) { %><br><%= firm.lawyer.bar %><% } %></dd>
-      <dt><%= tr('Honorarios', 'Fees') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong><% if (c.advance_pct && c.advance_min != null) { %><br><%= tr('Anticipo para empezar: la mitad del mínimo de ' + money(c.advance_min, c.quote_currency) + ', a cuenta del ' + c.advance_pct + '% del valor de la operación. Los honorarios son ese porcentaje, nunca menos del mínimo; se paga el saldo menos el anticipo cuando se conoce el valor.', 'Advance to start: half the ' + money(c.advance_min, c.quote_currency) + ' minimum, credited toward ' + c.advance_pct + '% of the value of the transaction. The fee is that share, never below the minimum; the balance less the advance is paid once the value is known.') %><% } else if (c.advance_pct) { %><br><%= tr('Anticipo para empezar, a cuenta del ' + c.advance_pct + '% de lo que se recupere. Al recuperar, se paga ese porcentaje menos el anticipo. El anticipo no se devuelve si no se recupera nada.', 'Advance to start, credited toward ' + c.advance_pct + '% of the amount recovered. On recovery, that share less the advance is paid. The advance is not returned if nothing is recovered.') %><% } %><% if (c.pay_split) { const pp = payPlan(c); %><br><%= tr('En dos mitades', 'In two halves') %>: <%= money(pp.first, c.quote_currency) %> <%= tr('para empezar', 'to start') %> · <%= money(pp.balance, c.quote_currency) %> <%= tr('al terminar', 'when finished') %><% } %></dd>
-      <dt><%= tr('Aceptada el', 'Accepted on') %></dt><dd><%= fmtDateTime(c.quote_accepted_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>)</dd>
-      <% if (c.quote_accepted_ip) { %><dt><%= tr('Dirección IP', 'IP address') %></dt><dd><%= c.quote_accepted_ip %></dd><% } %>
-      <dt><%= tr('Pago', 'Payment') %></dt><dd><% const ph = payPlan(c).phase; %><%= ph === 'done' ? tr('Confirmado', 'Confirmed') : ph === 'first' ? tr('Pendiente', 'Pending') : tr('Primera mitad confirmada; saldo al terminar', 'First half confirmed; balance when finished') %></dd>
+      <dt><%= tr('Caso', 'Case', 'Fall') %></dt><dd><%= c.ref %></dd>
+      <dt><%= tr('Servicio', 'Service', 'Leistung') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
+      <dt><%= tr('Cliente', 'Client', 'Mandant') %></dt><dd><%= c.client_name %><br><%= c.client_email %></dd>
+      <dt><%= tr('Firma', 'Firm', 'Kanzlei') %></dt><dd><%= firm.name %><br><%= firm.lawyer.name %><% if (has.bar) { %><br><%= firm.lawyer.bar %><% } %></dd>
+      <dt><%= tr('Honorarios', 'Fees', 'Honorar') %></dt><dd><strong><%= money(c.quote_amount, c.quote_currency) %></strong><% if (c.advance_pct && c.advance_min != null) { %><br><%= tr('Anticipo para empezar: la mitad del mínimo de ' + money(c.advance_min, c.quote_currency) + ', a cuenta del ' + c.advance_pct + '% del valor de la operación. Los honorarios son ese porcentaje, nunca menos del mínimo; se paga el saldo menos el anticipo cuando se conoce el valor.', 'Advance to start: half the ' + money(c.advance_min, c.quote_currency) + ' minimum, credited toward ' + c.advance_pct + '% of the value of the transaction. The fee is that share, never below the minimum; the balance less the advance is paid once the value is known.', 'Vorschuss zum Start: die Hälfte des Mindestbetrags von ' + money(c.advance_min, c.quote_currency) + ', angerechnet auf ' + c.advance_pct + ' % des Werts des Geschäfts. Das Honorar ist dieser Anteil, nie weniger als der Mindestbetrag; der Restbetrag abzüglich des Vorschusses wird fällig, sobald der Wert feststeht.') %><% } else if (c.advance_pct) { %><br><%= tr('Anticipo para empezar, a cuenta del ' + c.advance_pct + '% de lo que se recupere. Al recuperar, se paga ese porcentaje menos el anticipo. El anticipo no se devuelve si no se recupera nada.', 'Advance to start, credited toward ' + c.advance_pct + '% of the amount recovered. On recovery, that share less the advance is paid. The advance is not returned if nothing is recovered.', 'Vorschuss zum Start, angerechnet auf ' + c.advance_pct + ' % des beigetriebenen Betrags. Bei Erfolg wird dieser Anteil abzüglich des Vorschusses gezahlt. Der Vorschuss wird nicht erstattet, wenn nichts beigetrieben wird.') %><% } %><% if (c.pay_split) { const pp = payPlan(c); %><br><%= tr('En dos mitades', 'In two halves', 'In zwei Hälften') %>: <%= money(pp.first, c.quote_currency) %> <%= tr('para empezar', 'to start', 'zum Start') %> · <%= money(pp.balance, c.quote_currency) %> <%= tr('al terminar', 'when finished', 'bei Abschluss') %><% } %></dd>
+      <dt><%= tr('Aceptada el', 'Accepted on', 'Angenommen am') %></dt><dd><%= fmtDateTime(c.quote_accepted_at) %> (<%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Ortszeit Santo Domingo') %>)</dd>
+      <% if (c.quote_accepted_ip) { %><dt><%= tr('Dirección IP', 'IP address', 'IP-Adresse') %></dt><dd><%= c.quote_accepted_ip %></dd><% } %>
+      <dt><%= tr('Pago', 'Payment', 'Zahlung') %></dt><dd><% const ph = payPlan(c).phase; %><%= ph === 'done' ? tr('Confirmado', 'Confirmed', 'Bestätigt') : ph === 'first' ? tr('Pendiente', 'Pending', 'Ausstehend') : tr('Primera mitad confirmada; saldo al terminar', 'First half confirmed; balance when finished', 'Erste Hälfte bestätigt; Restbetrag bei Abschluss') %></dd>
     </dl>
 
     <% if (c.quote_note) { %>
-      <h2><%= tr('Alcance y condiciones', 'Scope and conditions') %></h2>
+      <h2><%= tr('Alcance y condiciones', 'Scope and conditions', 'Umfang und Bedingungen') %></h2>
       <p class="pre"><%= c.quote_note %></p>
     <% } %>
 
-    <p class="hint"><%= tr('La contratación se rige por los términos de servicio de la firma, disponibles en este sitio. Los impuestos, tasas del Estado y gastos de terceros no están incluidos en los honorarios salvo que se indique lo contrario.', 'The engagement is governed by the firm’s terms of service, available on this site. Government taxes, fees and third-party costs are not included in the professional fees unless the quote says so.') %></p>
+    <p class="hint"><%= tr('La contratación se rige por los términos de servicio de la firma, disponibles en este sitio. Los impuestos, tasas del Estado y gastos de terceros no están incluidos en los honorarios salvo que se indique lo contrario.', 'The engagement is governed by the firm’s terms of service, available on this site. Government taxes, fees and third-party costs are not included in the professional fees unless the quote says so.', 'Die Beauftragung unterliegt den Nutzungsbedingungen der Kanzlei, die auf dieser Website abrufbar sind. Steuern, staatliche Gebühren und Kosten Dritter sind im Honorar nicht enthalten, sofern das Angebot nichts anderes angibt.') %></p>
   </article>
 </section>
 <%- include('partials/bottom') %>

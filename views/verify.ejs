@@ -1,49 +1,49 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section ux4-verify">
-  <p class="eyebrow"><%= tr('Transparencia', 'Transparency') %></p>
-  <h1><%= tr('Verificar un documento firmado', 'Verify a signed document') %></h1>
-  <%- include('partials/guide', { pose: 'lupa', say: tr('¿Recibió un documento firmado a través de ' + firm.name + '? Compruebe aquí que es el mismo archivo que se firmó, sin cambios.', 'Did you receive a document signed through ' + firm.name + '? Check here that it is the same file that was signed, unchanged.') }) %>
+  <p class="eyebrow"><%= tr('Transparencia', 'Transparency', 'Transparenz') %></p>
+  <h1><%= tr('Verificar un documento firmado', 'Verify a signed document', 'Ein unterschriebenes Dokument prüfen') %></h1>
+  <%- include('partials/guide', { pose: 'lupa', say: tr('¿Recibió un documento firmado a través de ' + firm.name + '? Compruebe aquí que es el mismo archivo que se firmó, sin cambios.', 'Did you receive a document signed through ' + firm.name + '? Check here that it is the same file that was signed, unchanged.', 'Haben Sie ein über ' + firm.name + ' unterschriebenes Dokument erhalten? Prüfen Sie hier, ob es dieselbe Datei ist, die unterschrieben wurde, unverändert.') }) %>
   <% if (result === 'ok') { %>
     <div class="panel verify verify-ok" id="resultado" role="status"><img src="/img/sello.svg" alt="" width="84" height="84">
-      <div><h2><%= tr('Coincide: el archivo es auténtico', 'Match: the file is authentic') %></h2>
-      <p><%= tr('Este archivo se firmó electrónicamente a través de ' + firm.name + ' el', 'This file was signed electronically through ' + firm.name + ' on') %> <strong><%= fmtDateTime(doc.signed_at) %></strong> (<%= tr('hora de Santo Domingo', 'Santo Domingo time') %>) <%= tr('y no ha cambiado desde entonces.', 'and has not changed since.') %></p>
-      <p class="hint"><%= tr('Por confidencialidad no mostramos quién lo firmó ni de qué caso es.', 'For confidentiality we do not show who signed it or which case it belongs to.') %></p></div></div>
+      <div><h2><%= tr('Coincide: el archivo es auténtico', 'Match: the file is authentic', 'Übereinstimmung: Die Datei ist echt') %></h2>
+      <p><%= tr('Este archivo se firmó electrónicamente a través de ' + firm.name + ' el', 'This file was signed electronically through ' + firm.name + ' on', 'Diese Datei wurde elektronisch über ' + firm.name + ' unterschrieben am') %> <strong><%= fmtDateTime(doc.signed_at) %></strong> (<%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Ortszeit Santo Domingo') %>) <%= tr('y no ha cambiado desde entonces.', 'and has not changed since.', 'und ist seitdem unverändert.') %></p>
+      <p class="hint"><%= tr('Por confidencialidad no mostramos quién lo firmó ni de qué caso es.', 'For confidentiality we do not show who signed it or which case it belongs to.', 'Aus Gründen der Vertraulichkeit zeigen wir nicht, wer sie unterschrieben hat oder zu welchem Fall sie gehört.') %></p></div></div>
   <% } else if (result === 'no') { %>
     <div class="panel verify verify-no" id="resultado" role="status">
-      <div><h2><%= tr('No coincide con ningún documento firmado aquí', 'No match with any document signed here') %></h2>
-      <p><%= tr('El archivo fue modificado después de la firma, o no se firmó a través de ' + firm.name + '. Un solo carácter distinto cambia la huella.', 'The file was changed after signing, or was not signed through ' + firm.name + '. A single different character changes the fingerprint.') %></p>
-      <p><strong><%= tr('Antes de preocuparse, revise esto:', 'Before you worry, check this:') %></strong></p>
+      <div><h2><%= tr('No coincide con ningún documento firmado aquí', 'No match with any document signed here', 'Keine Übereinstimmung mit einem hier unterschriebenen Dokument') %></h2>
+      <p><%= tr('El archivo fue modificado después de la firma, o no se firmó a través de ' + firm.name + '. Un solo carácter distinto cambia la huella.', 'The file was changed after signing, or was not signed through ' + firm.name + '. A single different character changes the fingerprint.', 'Die Datei wurde nach der Unterschrift verändert oder nicht über ' + firm.name + ' unterschrieben. Schon ein einziges anderes Zeichen ändert den Fingerabdruck.') %></p>
+      <p><strong><%= tr('Antes de preocuparse, revise esto:', 'Before you worry, check this:', 'Bevor Sie sich Sorgen machen, prüfen Sie Folgendes:') %></strong></p>
       <ul>
-        <li><%= tr('Que sea el archivo original y no una foto, una captura o una copia escaneada o impresa de nuevo.', 'That it is the original file, not a photo, a screenshot, or a copy that was scanned or printed again.') %></li>
-        <li><%= tr('Que no lo hayan abierto y guardado de nuevo, ni reenviado por una aplicación que comprime los archivos.', 'That it was not opened and saved again, or forwarded through an app that compresses files.') %></li>
-        <li><%= tr('Si pegó la huella a mano, que estén los 64 caracteres.', 'If you pasted the fingerprint by hand, that all 64 characters are there.') %></li>
+        <li><%= tr('Que sea el archivo original y no una foto, una captura o una copia escaneada o impresa de nuevo.', 'That it is the original file, not a photo, a screenshot, or a copy that was scanned or printed again.', 'Dass es die Originaldatei ist und kein Foto, kein Screenshot und keine erneut gescannte oder gedruckte Kopie.') %></li>
+        <li><%= tr('Que no lo hayan abierto y guardado de nuevo, ni reenviado por una aplicación que comprime los archivos.', 'That it was not opened and saved again, or forwarded through an app that compresses files.', 'Dass sie nicht geöffnet und neu gespeichert oder über eine App weitergeleitet wurde, die Dateien komprimiert.') %></li>
+        <li><%= tr('Si pegó la huella a mano, que estén los 64 caracteres.', 'If you pasted the fingerprint by hand, that all 64 characters are there.', 'Wenn Sie den Fingerabdruck von Hand eingefügt haben, dass alle 64 Zeichen vorhanden sind.') %></li>
       </ul>
-      <p><%= tr('Si sigue sin coincidir, pida el archivo original a quien se lo envió.', 'If it still does not match, ask the sender for the original file.') %></p></div></div>
+      <p><%= tr('Si sigue sin coincidir, pida el archivo original a quien se lo envió.', 'If it still does not match, ask the sender for the original file.', 'Wenn es weiterhin nicht übereinstimmt, bitten Sie den Absender um die Originaldatei.') %></p></div></div>
   <% } else if (result === 'bad') { %>
-    <p class="flash flash-error" id="resultado"><%= tr('Esa huella no es válida: debe tener 64 caracteres (números y letras de la a a la f).', 'That fingerprint is not valid: it must be 64 characters (digits and letters a to f).') %></p>
+    <p class="flash flash-error" id="resultado"><%= tr('Esa huella no es válida: debe tener 64 caracteres (números y letras de la a a la f).', 'That fingerprint is not valid: it must be 64 characters (digits and letters a to f).', 'Dieser Fingerabdruck ist ungültig: Er muss 64 Zeichen haben (Ziffern und die Buchstaben a bis f).') %></p>
   <% } else if (result === 'limit') { %>
-    <p class="flash flash-error" id="resultado"><%= tr('Demasiadas verificaciones. Intente de nuevo en una hora.', 'Too many checks. Try again in an hour.') %></p>
+    <p class="flash flash-error" id="resultado"><%= tr('Demasiadas verificaciones. Intente de nuevo en una hora.', 'Too many checks. Try again in an hour.', 'Zu viele Prüfungen. Versuchen Sie es in einer Stunde noch einmal.') %></p>
   <% } %>
-  <form method="get" action="/verificar#resultado" class="form" data-verify data-working="<%= tr('Calculando la huella en su dispositivo…', 'Computing the fingerprint on your device…') %>">
+  <form method="get" action="/verificar#resultado" class="form" data-verify data-working="<%= tr('Calculando la huella en su dispositivo…', 'Computing the fingerprint on your device…', 'Der Fingerabdruck wird auf Ihrem Gerät berechnet …') %>">
     <fieldset>
-      <legend><%= tr('Elija el archivo', 'Choose the file') %></legend>
+      <legend><%= tr('Elija el archivo', 'Choose the file', 'Datei auswählen') %></legend>
       <div class="field" data-verify-file hidden>
-        <label for="v-file"><%= tr('Archivo firmado (PDF, imagen, Word…)', 'Signed file (PDF, image, Word…)') %></label>
+        <label for="v-file"><%= tr('Archivo firmado (PDF, imagen, Word…)', 'Signed file (PDF, image, Word…)', 'Unterschriebene Datei (PDF, Bild, Word …)') %></label>
         <input id="v-file" type="file">
-        <p class="safe-note">🔒 <%= tr('El archivo no sale de su dispositivo: aquí mismo se calcula su huella y solo la huella se envía.', 'The file never leaves your device: its fingerprint is computed right here and only the fingerprint is sent.') %></p>
+        <p class="safe-note">🔒 <%= tr('El archivo no sale de su dispositivo: aquí mismo se calcula su huella y solo la huella se envía.', 'The file never leaves your device: its fingerprint is computed right here and only the fingerprint is sent.', 'Die Datei verlässt Ihr Gerät nicht: Ihr Fingerabdruck wird direkt hier berechnet, und nur der Fingerabdruck wird gesendet.') %></p>
         <p class="hint" data-verify-status role="status"></p>
       </div>
       <div class="field">
-        <label for="huella"><%= tr('O pegue la huella SHA-256 del archivo', 'Or paste the file’s SHA-256 fingerprint') %></label>
+        <label for="huella"><%= tr('O pegue la huella SHA-256 del archivo', 'Or paste the file’s SHA-256 fingerprint', 'Oder fügen Sie den SHA-256-Fingerabdruck der Datei ein') %></label>
         <input id="huella" name="huella" required maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="huella-hint" value="<%= huella %>">
-        <p class="hint" id="huella-hint"><%= tr('Son 64 letras y números. Aparece en la constancia de firma, junto a «Huella SHA-256».', 'It is 64 letters and digits. You will find it on the signature record, next to “SHA-256 fingerprint”.') %> <span data-ux4-count data-tpl="<%= tr('Lleva {n} de 64.', '{n} of 64 so far.') %>" aria-live="polite"></span></p>
+        <p class="hint" id="huella-hint"><%= tr('Son 64 letras y números. Aparece en la constancia de firma, junto a «Huella SHA-256».', 'It is 64 letters and digits. You will find it on the signature record, next to “SHA-256 fingerprint”.', 'Er besteht aus 64 Buchstaben und Ziffern. Sie finden ihn im Unterschriftsnachweis neben „SHA-256-Fingerabdruck“.') %> <span data-ux4-count data-tpl="<%= tr('Lleva {n} de 64.', '{n} of 64 so far.', 'Bisher {n} von 64.') %>" aria-live="polite"></span></p>
       </div>
     </fieldset>
-    <div><button class="btn btn-large" type="submit">🔎 <%= tr('Verificar', 'Verify') %></button></div>
+    <div><button class="btn btn-large" type="submit">🔎 <%= tr('Verificar', 'Verify', 'Prüfen') %></button></div>
   </form>
   <details class="c5-fold">
-  <summary><%= tr('Cómo funciona', 'How it works') %></summary>
-  <p><%= tr('Cuando alguien firma un documento en la Oficina Digital, guardamos su huella digital (SHA-256): un código de 64 caracteres que solo corresponde a ese archivo exacto. Si el archivo cambia, aunque sea una coma, la huella es otra. Por eso cualquiera que tenga el archivo puede comprobar que es el que se firmó.', 'When someone signs a document in the Digital Office, we store its digital fingerprint (SHA-256): a 64-character code that matches only that exact file. If the file changes, even by a comma, the fingerprint is different. That is why anyone holding the file can check that it is the one that was signed.') %></p>
+  <summary><%= tr('Cómo funciona', 'How it works', 'So funktioniert es') %></summary>
+  <p><%= tr('Cuando alguien firma un documento en la Oficina Digital, guardamos su huella digital (SHA-256): un código de 64 caracteres que solo corresponde a ese archivo exacto. Si el archivo cambia, aunque sea una coma, la huella es otra. Por eso cualquiera que tenga el archivo puede comprobar que es el que se firmó.', 'When someone signs a document in the Digital Office, we store its digital fingerprint (SHA-256): a 64-character code that matches only that exact file. If the file changes, even by a comma, the fingerprint is different. That is why anyone holding the file can check that it is the one that was signed.', 'Wenn jemand im Digitalen Büro ein Dokument unterschreibt, speichern wir seinen digitalen Fingerabdruck (SHA-256): einen 64-stelligen Code, der nur zu genau dieser Datei passt. Ändert sich die Datei, und sei es nur um ein Komma, ist der Fingerabdruck ein anderer. Deshalb kann jeder, der die Datei besitzt, prüfen, dass es die unterschriebene ist.') %></p>
   </details>
 </section>
 <%- include('partials/bottom') %>

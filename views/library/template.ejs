@@ -3,12 +3,12 @@
   // Examples shown inside empty fields, by field name (the label still says what is asked).
   const EX = [
     [/_nombre$/, 'Juan Pérez Rodríguez'], [/_doc$|^rnc$/, '001-1234567-8'],
-    [/_domicilio$/, tr('Calle El Sol núm. 12, Santiago', 'Calle El Sol núm. 12, Santiago')], [/^ciudad$/, 'Santo Domingo'],
-    [/^forma_pago$/, tr('50 % al firmar y 50 % a la entrega, por transferencia', '50 % al firmar y 50 % a la entrega, por transferencia')],
+    [/_domicilio$/, tr('Calle El Sol núm. 12, Santiago', 'Calle El Sol núm. 12, Santiago', 'Calle El Sol núm. 12, Santiago')], [/^ciudad$/, 'Santo Domingo'],
+    [/^forma_pago$/, tr('50 % al firmar y 50 % a la entrega, por transferencia', '50 % al firmar y 50 % a la entrega, por transferencia', '50 % al firmar y 50 % a la entrega, por transferencia')],
     [/^contacto$/, '809-555-0100 · correo@ejemplo.com'], [/^(interes|mora)$/, '2'], [/^periodo$/, 'mensual'],
-    [/^acreedor$/, 'María Gómez, cédula 001-…'], [/^lugar_pago$/, tr('Cuenta de ahorros núm. … del Banco …', 'Cuenta de ahorros núm. … del Banco …')],
-    [/^inmueble$/, tr('Apartamento 3-B, calle …, sector …, ciudad', 'Apartamento 3-B, calle …, sector …, ciudad')], [/^puesto$/, tr('Asistente administrativo', 'Asistente administrativo')],
-    [/_cargo$/, tr('Gerente', 'Gerente')], [/^(plazo|entrega)$/, tr('30 días a partir de la firma', '30 días a partir de la firma')],
+    [/^acreedor$/, 'María Gómez, cédula 001-…'], [/^lugar_pago$/, tr('Cuenta de ahorros núm. … del Banco …', 'Cuenta de ahorros núm. … del Banco …', 'Cuenta de ahorros núm. … del Banco …')],
+    [/^inmueble$/, tr('Apartamento 3-B, calle …, sector …, ciudad', 'Apartamento 3-B, calle …, sector …, ciudad', 'Apartamento 3-B, calle …, sector …, ciudad')], [/^puesto$/, tr('Asistente administrativo', 'Asistente administrativo', 'Asistente administrativo')],
+    [/_cargo$/, tr('Gerente', 'Gerente', 'Gerente')], [/^(plazo|entrega)$/, tr('30 días a partir de la firma', '30 días a partir de la firma', '30 días a partir de la firma')],
   ];
   const example = (f) => f.type === 'money' ? '25,000.00' : f.type === 'number' ? '' : (f.type === 'text' ? (EX.find(([re]) => re.test(f.name)) || [])[1] || '' : '');
   const errFor = (name) => (errors || []).find((e) => e.field === name);
@@ -19,55 +19,55 @@
   const backTo = '/plantillas/' + t.id;
 %>
 <section class="wrap narrow section ux7-form-page">
-  <p><a href="<%= doc ? '/documentos/' + doc.id : '/plantillas' %>">← <%= doc ? tr('Volver al documento', 'Back to the document') : tr('Plantillas', 'Templates') %></a></p>
-  <p class="eyebrow"><%= doc ? tr('Editar documento', 'Edit document') : tr('Plantilla', 'Template') %></p>
+  <p><a href="<%= doc ? '/documentos/' + doc.id : '/plantillas' %>">← <%= doc ? tr('Volver al documento', 'Back to the document', 'Zurück zum Dokument') : tr('Plantillas', 'Templates', 'Vorlagen') %></a></p>
+  <p class="eyebrow"><%= doc ? tr('Editar documento', 'Edit document', 'Dokument bearbeiten') : tr('Plantilla', 'Template', 'Vorlage') %></p>
   <h1><%= L(t.title) %></h1>
   <p class="lead"><%= L(t.summary) %></p>
   <ul class="ux7-facts">
-    <li><%= tr(nFields + ' datos en ' + t.sections.length + (t.sections.length === 1 ? ' parte' : ' partes'), nFields + ' details in ' + t.sections.length + (t.sections.length === 1 ? ' part' : ' parts')) %></li>
-    <li><%= tr('Unos ' + mins + ' minutos', 'About ' + mins + ' minutes') %></li>
-    <li><%= tr('Imprimir, PDF o Word', 'Print, PDF or Word') %></li>
+    <li><%= tr(nFields + ' datos en ' + t.sections.length + (t.sections.length === 1 ? ' parte' : ' partes'), nFields + ' details in ' + t.sections.length + (t.sections.length === 1 ? ' part' : ' parts'), nFields + ' Angaben in ' + t.sections.length + (t.sections.length === 1 ? ' Teil' : ' Teilen')) %></li>
+    <li><%= tr('Unos ' + mins + ' minutos', 'About ' + mins + ' minutes', 'Etwa ' + mins + ' Minuten') %></li>
+    <li><%= tr('Imprimir, PDF o Word', 'Print, PDF or Word', 'Drucken, PDF oder Word') %></li>
   </ul>
-  <% if (!t.published) { %><p class="flash flash-warn"><%= tr('Borrador sin publicar: solo usted, como abogado, puede verlo y probarlo.', 'Unpublished draft: only you, as the lawyer, can see and try it.') %></p><% } %>
-  <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.') %></p><% } %>
-  <% if (lang !== 'es') { %><p class="hint">The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.</p><% } %>
+  <% if (!t.published) { %><p class="flash flash-warn"><%= tr('Borrador sin publicar: solo usted, como abogado, puede verlo y probarlo.', 'Unpublished draft: only you, as the lawyer, can see and try it.', 'Unveröffentlichter Entwurf: Nur Sie als Anwalt oder Anwältin können ihn sehen und testen.') %></p><% } %>
+  <% if (t.notary) { %><p class="hint"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario.', 'This kind of document usually needs the signatures to be legalized by a notary.', 'Bei dieser Art von Dokument müssen die Unterschriften meist von einem Notar beglaubigt werden.') %></p><% } %>
+  <% if (lang !== 'es') { %><p class="hint"><%= tr('', 'The document is generated in Spanish. Write names and descriptions as they should appear in the Spanish text.', 'Das Dokument wird auf Spanisch erstellt. Schreiben Sie Namen und Beschreibungen so, wie sie im spanischen Text erscheinen sollen.') %></p><% } %>
 
   <% if (sample) { %>
   <details class="ux7-sample">
-    <summary><%= tr('Ver cómo queda el documento (ejemplo)', 'See what the document looks like (sample)') %></summary>
-    <p class="hint"><%= tr('Lo que está entre [corchetes] se reemplaza con sus respuestas. Los montos y fechas son de ejemplo.', 'Whatever is in [brackets] is replaced with your answers. Amounts and dates are examples.') %></p>
+    <summary><%= tr('Ver cómo queda el documento (ejemplo)', 'See what the document looks like (sample)', 'Ansehen, wie das Dokument aussieht (Beispiel)') %></summary>
+    <p class="hint"><%= tr('Lo que está entre [corchetes] se reemplaza con sus respuestas. Los montos y fechas son de ejemplo.', 'Whatever is in [brackets] is replaced with your answers. Amounts and dates are examples.', 'Was in [eckigen Klammern] steht, wird durch Ihre Antworten ersetzt. Beträge und Daten sind Beispiele.') %></p>
     <article class="paper ux7-paper-sample" lang="es"><%- sample %></article>
   </details>
   <% } %>
 
-  <%- include('../partials/guide', { pose: 'docs', say: user ? tr('Complete los espacios y yo armo el documento. Puede editarlo después cuantas veces quiera.', 'Fill in the blanks and I will put the document together. You can edit it later as many times as you like.') : tr('Puede empezar a llenarlo ahora mismo. Para crear y guardar el documento le pediré una cuenta gratis al final.', 'You can start filling it in right now. To create and save the document I will ask for a free account at the end.'), lines: {invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['firma', tr('Armando su documento…', 'Putting your document together…')]} }) %>
+  <%- include('../partials/guide', { pose: 'docs', say: user ? tr('Complete los espacios y yo armo el documento. Puede editarlo después cuantas veces quiera.', 'Fill in the blanks and I will put the document together. You can edit it later as many times as you like.', 'Füllen Sie die Felder aus, und ich stelle das Dokument zusammen. Sie können es später so oft bearbeiten, wie Sie möchten.') : tr('Puede empezar a llenarlo ahora mismo. Para crear y guardar el documento le pediré una cuenta gratis al final.', 'You can start filling it in right now. To create and save the document I will ask for a free account at the end.', 'Sie können sofort mit dem Ausfüllen beginnen. Um das Dokument zu erstellen und zu speichern, bitte ich Sie am Ende um ein kostenloses Konto.'), lines: {invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['firma', tr('Armando su documento…', 'Putting your document together…', 'Ihr Dokument wird zusammengestellt …')]} }) %>
   <%- include('../partials/errors') %>
 
   <form method="post" action="<%= action %>" class="form ux7-form" data-progress-form
     data-ux7-form="<%= doc ? 'doc-' + doc.id : t.id %>" data-ux7-title="<%= L(t.title) %>" data-ux7-anon="<%= user ? '' : '1' %>" data-ux7-server="<%= (doc || (errors && errors.length)) ? '1' : '' %>"
-    data-ux7-restored="<%= tr('Recuperamos las respuestas que había escrito en este dispositivo.', 'We restored the answers you had typed on this device.') %>"
-    data-ux7-clear="<%= tr('Empezar en blanco', 'Start blank') %>"
-    data-ux7-saved="<%= tr('Borrador guardado en este dispositivo', 'Draft saved on this device') %>"
-    data-ux7-missing="<%= tr('Complete este dato.', 'Fill in this detail.') %>"
-    data-ux7-badmoney="<%= tr('Escriba el monto solo con números, por ejemplo 25,000.00.', 'Type the amount in digits only, for example 25,000.00.') %>"
-    data-ux7-baddate="<%= tr('Elija una fecha válida.', 'Choose a valid date.') %>"
-    data-ux7-badnumber="<%= tr('Escriba un número entero, sin letras ni decimales.', 'Type a whole number, without letters or decimals.') %>"
-    data-ux7-summary="<%= tr('Faltan {n} datos. Le llevamos al primero.', '{n} details are missing. We take you to the first one.') %>"
-    data-ux7-summary1="<%= tr('Falta 1 dato. Le llevamos a él.', '1 detail is missing. We take you to it.') %>"
-    data-ux7-today="<%= tr('Hoy', 'Today') %>" data-ux7-todayval="<%= today %>" data-ux7-lang="<%= lang %>">
+    data-ux7-restored="<%= tr('Recuperamos las respuestas que había escrito en este dispositivo.', 'We restored the answers you had typed on this device.', 'Wir haben die Antworten wiederhergestellt, die Sie auf diesem Gerät eingegeben hatten.') %>"
+    data-ux7-clear="<%= tr('Empezar en blanco', 'Start blank', 'Leer beginnen') %>"
+    data-ux7-saved="<%= tr('Borrador guardado en este dispositivo', 'Draft saved on this device', 'Entwurf auf diesem Gerät gespeichert') %>"
+    data-ux7-missing="<%= tr('Complete este dato.', 'Fill in this detail.', 'Bitte füllen Sie diese Angabe aus.') %>"
+    data-ux7-badmoney="<%= tr('Escriba el monto solo con números, por ejemplo 25,000.00.', 'Type the amount in digits only, for example 25,000.00.', 'Geben Sie den Betrag nur in Ziffern ein, zum Beispiel 25,000.00.') %>"
+    data-ux7-baddate="<%= tr('Elija una fecha válida.', 'Choose a valid date.', 'Wählen Sie ein gültiges Datum.') %>"
+    data-ux7-badnumber="<%= tr('Escriba un número entero, sin letras ni decimales.', 'Type a whole number, without letters or decimals.', 'Geben Sie eine ganze Zahl ein, ohne Buchstaben oder Dezimalstellen.') %>"
+    data-ux7-summary="<%= tr('Faltan {n} datos. Le llevamos al primero.', '{n} details are missing. We take you to the first one.', 'Es fehlen {n} Angaben. Wir bringen Sie zur ersten.') %>"
+    data-ux7-summary1="<%= tr('Falta 1 dato. Le llevamos a él.', '1 detail is missing. We take you to it.', 'Es fehlt 1 Angabe. Wir bringen Sie dorthin.') %>"
+    data-ux7-today="<%= tr('Hoy', 'Today', 'Heute') %>" data-ux7-todayval="<%= today %>" data-ux7-lang="<%= lang %>">
     <%- csrfField %>
-    <div class="form-progress" hidden data-progress aria-live="polite" data-done="<%= tr('¡Todo listo! Ya puede crear su documento.', 'All set! You can create your document now.') %>" data-of="<%= tr('de', 'of') %>" data-left="<%= tr('datos completos', 'details filled in') %>">
+    <div class="form-progress" hidden data-progress aria-live="polite" data-done="<%= tr('¡Todo listo! Ya puede crear su documento.', 'All set! You can create your document now.', 'Alles bereit! Sie können Ihr Dokument jetzt erstellen.') %>" data-of="<%= tr('de', 'of', 'von') %>" data-left="<%= tr('datos completos', 'details filled in', 'Angaben ausgefüllt') %>">
       <img data-progress-lia src="/img/mascota-docs.svg" alt="" width="56" height="56"><div><p><strong data-progress-text></strong></p><progress max="1" value="0"></progress></div>
     </div>
     <p class="ux7-draft" data-ux7-draft hidden role="status"></p>
-    <p class="hint ux7-req-note"><%= nReq === nFields ? tr('Todos los datos son necesarios.', 'All details are required.') : tr('Los datos marcados «opcional» pueden quedar en blanco: la cláusula correspondiente no aparecerá en el documento.', 'Details marked “optional” can be left blank: the matching clause will not appear in the document.') %></p>
+    <p class="hint ux7-req-note"><%= nReq === nFields ? tr('Todos los datos son necesarios.', 'All details are required.', 'Alle Angaben sind erforderlich.') : tr('Los datos marcados «opcional» pueden quedar en blanco: la cláusula correspondiente no aparecerá en el documento.', 'Details marked “optional” can be left blank: the matching clause will not appear in the document.', 'Als „optional“ markierte Angaben können leer bleiben: Die entsprechende Klausel erscheint dann nicht im Dokument.') %></p>
     <% t.sections.forEach((s, si) => { %>
       <fieldset>
-        <legend><% if (t.sections.length > 1) { %><span class="ux7-step"><%= tr('Parte', 'Part') %> <%= si + 1 %>/<%= t.sections.length %></span> <% } %><%= L(s.title) %></legend>
+        <legend><% if (t.sections.length > 1) { %><span class="ux7-step"><%= tr('Parte', 'Part', 'Teil') %> <%= si + 1 %>/<%= t.sections.length %></span> <% } %><%= L(s.title) %></legend>
         <% s.fields.forEach((f) => { const id = 'f-' + f.name; const v = values[f.name] || ''; const err = errFor(f.name); const ex = example(f);
              const desc = [f.hint ? id + '-hint' : '', err ? id + '-err' : ''].filter(Boolean).join(' '); const aria = (desc ? ' aria-describedby="' + desc + '"' : '') + (err ? ' aria-invalid="true"' : ''); %>
           <div class="field<%= err ? ' has-error' : '' %>" data-ux7-type="<%= f.type %>"<% if (f.type === 'money') { %> data-ux7-currency="<%= f.currencyField || 'moneda' %>"<% } %>>
-            <label for="<%= id %>"><%= L(f.label) %><% if (!f.required) { %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><% } %></label>
+            <label for="<%= id %>"><%= L(f.label) %><% if (!f.required) { %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span><% } %></label>
             <% if (f.type === 'textarea') { %>
               <textarea id="<%= id %>" name="<%= f.name %>" rows="3" maxlength="3000" <%= f.required ? 'required' : '' %><%- aria %>><%= v %></textarea>
             <% } else if (f.type === 'select') { %>
@@ -75,7 +75,7 @@
                 <% f.options.forEach((o) => { %><option value="<%= o.value %>" <%= v === o.value ? 'selected' : '' %>><%= L(o.label) %></option><% }) %>
               </select>
             <% } else { %>
-              <input id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %><%- aria %><% if (ex) { %> placeholder="<%= tr('Ej.: ', 'E.g. ') + ex %>"<% } %>
+              <input id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %><%- aria %><% if (ex) { %> placeholder="<%= tr('Ej.: ', 'E.g. ', 'z. B.: ') + ex %>"<% } %>
                 <%- f.type === 'date' ? 'type="date"' : f.type === 'number' ? 'type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" autocomplete="off"' : f.type === 'money' ? 'type="text" inputmode="decimal" autocomplete="off" maxlength="20"' : 'type="text" maxlength="300"' %>>
             <% } %>
             <% if (f.hint) { %><p class="hint" id="<%= id %>-hint"><%= L(f.hint) %></p><% } %>
@@ -84,28 +84,28 @@
         <% }) %>
       </fieldset>
     <% }) %>
-    <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado para su caso. Podrá revisarlo y editarlo antes de usarlo.', 'This is a general form and does not replace a lawyer’s advice for your case. You can review and edit it before using it.') %></p>
+    <p class="hint"><%= tr('Es un modelo general y no sustituye la asesoría de un abogado para su caso. Podrá revisarlo y editarlo antes de usarlo.', 'This is a general form and does not replace a lawyer’s advice for your case. You can review and edit it before using it.', 'Dies ist ein allgemeines Muster und ersetzt nicht die anwaltliche Beratung zu Ihrem Fall. Sie können es vor der Verwendung prüfen und bearbeiten.') %></p>
     <% if (user) { %>
-      <div><button class="btn btn-xl btn-block" type="submit"><%= doc ? '💾 ' + tr('Guardar cambios', 'Save changes') : '✨ ' + tr('Crear documento', 'Create document') %></button></div>
+      <div><button class="btn btn-xl btn-block" type="submit"><%= doc ? '💾 ' + tr('Guardar cambios', 'Save changes', 'Änderungen speichern') : '✨ ' + tr('Crear documento', 'Create document', 'Dokument erstellen') %></button></div>
     <% } else { %>
       <div class="panel panel-accent ux7-gate">
-        <h2><%= tr('Último paso: su cuenta gratis', 'Last step: your free account') %></h2>
-        <p><%= tr('El documento se crea y se guarda en su Oficina Digital privada, para editarlo, imprimirlo o descargarlo en Word cuando quiera. No se pide tarjeta.', 'The document is created and saved in your private Digital Office, to edit, print or download in Word whenever you want. No card is asked for.') %></p>
-        <p class="ux7-gate-keep" data-ux7-keep hidden><%= tr('Lo que escribió queda guardado en este dispositivo y lo encontrará aquí al volver con su cuenta.', 'What you typed stays saved on this device and will be here when you come back with your account.') %></p>
-        <noscript><p class="hint"><%= tr('Sin JavaScript no podemos guardar sus respuestas: cree la cuenta primero y llene el formulario después.', 'Without JavaScript we cannot keep your answers: create the account first and fill in the form afterwards.') %></p></noscript>
-        <p class="actions"><a class="btn btn-xl" href="/registro?next=<%= encodeURIComponent(backTo) %>" data-ux7-leave><%= tr('Crear cuenta y obtener el documento', 'Create account and get the document') %></a>
-          <a class="btn btn-ghost" href="/ingresar?next=<%= encodeURIComponent(backTo) %>" data-ux7-leave><%= tr('Ya tengo cuenta', 'I have an account') %></a></p>
+        <h2><%= tr('Último paso: su cuenta gratis', 'Last step: your free account', 'Letzter Schritt: Ihr kostenloses Konto') %></h2>
+        <p><%= tr('El documento se crea y se guarda en su Oficina Digital privada, para editarlo, imprimirlo o descargarlo en Word cuando quiera. No se pide tarjeta.', 'The document is created and saved in your private Digital Office, to edit, print or download in Word whenever you want. No card is asked for.', 'Das Dokument wird in Ihrem privaten Digitalen Büro erstellt und gespeichert, damit Sie es jederzeit bearbeiten, drucken oder als Word herunterladen können. Keine Kreditkarte nötig.') %></p>
+        <p class="ux7-gate-keep" data-ux7-keep hidden><%= tr('Lo que escribió queda guardado en este dispositivo y lo encontrará aquí al volver con su cuenta.', 'What you typed stays saved on this device and will be here when you come back with your account.', 'Was Sie eingegeben haben, bleibt auf diesem Gerät gespeichert und ist hier, wenn Sie mit Ihrem Konto zurückkommen.') %></p>
+        <noscript><p class="hint"><%= tr('Sin JavaScript no podemos guardar sus respuestas: cree la cuenta primero y llene el formulario después.', 'Without JavaScript we cannot keep your answers: create the account first and fill in the form afterwards.', 'Ohne JavaScript können wir Ihre Antworten nicht speichern: Erstellen Sie zuerst das Konto und füllen Sie danach das Formular aus.') %></p></noscript>
+        <p class="actions"><a class="btn btn-xl" href="/registro?next=<%= encodeURIComponent(backTo) %>" data-ux7-leave><%= tr('Crear cuenta y obtener el documento', 'Create account and get the document', 'Konto erstellen und Dokument erhalten') %></a>
+          <a class="btn btn-ghost" href="/ingresar?next=<%= encodeURIComponent(backTo) %>" data-ux7-leave><%= tr('Ya tengo cuenta', 'I have an account', 'Ich habe schon ein Konto') %></a></p>
       </div>
     <% } %>
   </form>
 
   <% if (related && related.length) { %>
   <aside class="ux7-related" aria-labelledby="ux7-rel-h">
-    <h2 id="ux7-rel-h"><%= tr('¿No es exactamente lo que busca?', 'Not quite what you need?') %></h2>
+    <h2 id="ux7-rel-h"><%= tr('¿No es exactamente lo que busca?', 'Not quite what you need?', 'Nicht ganz, was Sie suchen?') %></h2>
     <ul class="plain">
       <% related.forEach((o) => { %><li><a href="/plantillas/<%= o.id %>"><strong><%= L(o.title) %></strong></a><br><span class="hint"><%= L(o.summary) %></span></li><% }) %>
     </ul>
-    <p><a href="/plantillas#<%= t.category %>"><%= tr('Ver toda la categoría', 'See the whole category') %> →</a> · <a href="/empezar?servicio=contrato"><%= tr('Pedir que un abogado lo redacte', 'Have a lawyer draft it') %></a></p>
+    <p><a href="/plantillas#<%= t.category %>"><%= tr('Ver toda la categoría', 'See the whole category', 'Die ganze Kategorie ansehen') %> →</a> · <a href="/empezar?servicio=contrato"><%= tr('Pedir que un abogado lo redacte', 'Have a lawyer draft it', 'Vom LeoDO-Anwaltsteam verfassen lassen') %></a></p>
   </aside>
   <% } %>
 </section>

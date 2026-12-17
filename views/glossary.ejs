@@ -1,16 +1,16 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section pg-side-art">
-  <p class="eyebrow"><%= tr('Glosario', 'Glossary') %></p>
-  <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words') %></h1>
-  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.') }) %>
+  <p class="eyebrow"><%= tr('Glosario', 'Glossary', 'Glossar') %></p>
+  <h1><%= tr('Términos legales dominicanos, en palabras sencillas', 'Dominican legal terms in plain words', 'Dominikanische Rechtsbegriffe, einfach erklärt') %></h1>
+  <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.', 'Ein Wort, das Sie nicht verstehen? Suchen Sie es hier nach seinem Anfangsbuchstaben.') }) %>
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-glosario.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const initial = (t) => t.term.normalize('NFD').replace(/[^A-Za-z]/g, '')[0].toUpperCase(); const letters = [...new Set(sorted.map(initial))]; %>
   <div class="c5-find" data-c5-find hidden>
-    <label for="c5-q"><%= tr('Busque una palabra', 'Find a word') %></label>
+    <label for="c5-q"><%= tr('Busque una palabra', 'Find a word', 'Ein Wort suchen') %></label>
     <input id="c5-q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="c5-terms">
   </div>
-  <nav class="filters c5-letters" id="letras" data-c5-tabs aria-label="<%= tr('Letras', 'Letters') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
-  <p class="empty" data-c5-none role="status" hidden><%= tr('Ningún término coincide. Pruebe con otra palabra.', 'No term matches. Try another word.') %></p>
+  <nav class="filters c5-letters" id="letras" data-c5-tabs aria-label="<%= tr('Letras', 'Letters', 'Buchstaben') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
+  <p class="empty" data-c5-none role="status" hidden><%= tr('Ningún término coincide. Pruebe con otra palabra.', 'No term matches. Try another word.', 'Kein Begriff passt. Versuchen Sie ein anderes Wort.') %></p>
   <div id="c5-terms">
   <% letters.forEach((l) => { %>
   <div class="c5-panel" id="letra-<%= l %>">
@@ -22,7 +22,7 @@
   </div>
   <% }) %>
   </div>
-  <p class="c5-nojs"><a href="#letras"><%= tr('Volver al índice de letras', 'Back to the letter index') %> ↑</a></p>
-  <p class="hint"><%= tr('Definiciones generales con fines informativos; no sustituyen el consejo de un abogado sobre su caso.', 'General definitions for information only; they do not replace a lawyer’s advice on your case.') %> <a href="/preguntas"><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></a></p>
+  <p class="c5-nojs"><a href="#letras"><%= tr('Volver al índice de letras', 'Back to the letter index', 'Zurück zum Buchstabenverzeichnis') %> ↑</a></p>
+  <p class="hint"><%= tr('Definiciones generales con fines informativos; no sustituyen el consejo de un abogado sobre su caso.', 'General definitions for information only; they do not replace a lawyer’s advice on your case.', 'Allgemeine Begriffserklärungen zur Information; sie ersetzen nicht den Rat eines Anwalts oder einer Anwältin zu Ihrem Fall.') %> <a href="/preguntas"><%= tr('Preguntas frecuentes', 'Frequently asked questions', 'Häufige Fragen') %></a></p>
 </section>
 <%- include('partials/bottom') %>

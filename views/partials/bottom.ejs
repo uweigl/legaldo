@@ -5,136 +5,136 @@
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
   <div class="wrap footer-grid foot-top">
     <div>
-      <p class="brand"><img class="brand-mark" src="/img/logo-mark-light.svg" alt="" width="34" height="34" loading="lazy"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en) %></span></span></p>
+      <p class="brand"><img class="brand-mark" src="/img/logo-mark-light.svg" alt="" width="34" height="34" loading="lazy"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en, firm.descriptor.de) %></span></span></p>
       <p class="footer-claim"><%= L(firm.claim) %>.</p>
       <p><%= firm.lawyer.name %><% if (has.bar) { %><br><%= firm.lawyer.bar %><% } %></p>
       <p><%= firm.address %></p>
     </div>
     <div>
-      <h2><%= tr('Contacto', 'Contact') %></h2>
+      <h2><%= tr('Contacto', 'Contact', 'Kontakt') %></h2>
       <p>
         <% if (has.phone) { %><a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br><% } %>
         <% if (has.email) { %><a href="mailto:<%= firm.email %>"><%= firm.email %></a><% } %>
-        <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su Oficina Digital', 'Write to us from your Digital Office') %></a><% } %>
+        <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su Oficina Digital', 'Write to us from your Digital Office', 'Schreiben Sie uns aus Ihrem Digitalen Büro') %></a><% } %>
       </p>
-      <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %></p>
-      <p class="rd-clock"><span aria-hidden="true">🕒</span> <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
+      <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week', 'Rund um die Uhr geöffnet, an 7 Tagen pro Woche') %></p>
+      <p class="rd-clock"><span aria-hidden="true">🕒</span> <%= tr('En Santo Domingo son las', 'In Santo Domingo it is', 'In Santo Domingo ist es') %> <strong data-rd-clock><%= rdTime %></strong></p>
     </div>
   </div>
   <%
     // The 13 practice areas, in catalog order. Pages that already carry the catalog pass their own list;
     // elsewhere this copy is used (ids and names from config/services.js).
     const footAreas = locals.footerAreas || (locals.services && Array.isArray(services.areas) && services.areas) || [
-      ['formar', 'Crear su empresa', 'Start a business'], ['operar', 'Operar y cumplir', 'Run and stay compliant'], ['pi', 'Marcas y propiedad intelectual', 'Trademarks & intellectual property'],
-      ['contratos', 'Contratos y cobros', 'Contracts & collections'], ['inmobiliario', 'Inmobiliario', 'Real estate'], ['familia', 'Familia y estado civil', 'Family & civil status'],
-      ['patrimonio', 'Herencias y patrimonio', 'Wills, estates & planning'], ['migracion', 'Migración y ciudadanía', 'Immigration & citizenship'], ['trabajo', 'Derechos del trabajador', 'Employee rights'],
-      ['reclamos', 'Reclamaciones y litigios', 'Claims & disputes'], ['inversion', 'Inversión extranjera y turismo', 'Foreign investment & tourism'], ['exterior', 'Documentos y trámites a distancia', 'Documents & errands from anywhere'],
-      ['planes', 'Consultas y acompañamiento', 'Consultations & support'],
-    ].map(([id, es, en]) => ({ id, name: { es, en } }));
+      ['formar', 'Crear su empresa', 'Start a business', 'Unternehmen gründen'], ['operar', 'Operar y cumplir', 'Run and stay compliant', 'Betreiben und Pflichten erfüllen'], ['pi', 'Marcas y propiedad intelectual', 'Trademarks & intellectual property', 'Marken und geistiges Eigentum'],
+      ['contratos', 'Contratos y cobros', 'Contracts & collections', 'Verträge und Inkasso'], ['inmobiliario', 'Inmobiliario', 'Real estate', 'Immobilien'], ['familia', 'Familia y estado civil', 'Family & civil status', 'Familie und Personenstand'],
+      ['patrimonio', 'Herencias y patrimonio', 'Wills, estates & planning', 'Erbschaften und Vermögen'], ['migracion', 'Migración y ciudadanía', 'Immigration & citizenship', 'Migration und Staatsangehörigkeit'], ['trabajo', 'Derechos del trabajador', 'Employee rights', 'Arbeitnehmerrechte'],
+      ['reclamos', 'Reclamaciones y litigios', 'Claims & disputes', 'Forderungen und Rechtsstreitigkeiten'], ['inversion', 'Inversión extranjera y turismo', 'Foreign investment & tourism', 'Auslandsinvestitionen und Tourismus'], ['exterior', 'Documentos y trámites a distancia', 'Documents & errands from anywhere', 'Dokumente und Behördengänge aus der Ferne'],
+      ['planes', 'Consultas y acompañamiento', 'Consultations & support', 'Beratung und Begleitung'],
+    ].map(([id, es, en, de]) => ({ id, name: { es, en, de } }));
     const isAdminUser = !!user && user.role === 'admin';
   %>
-  <nav class="wrap foot-nav" aria-label="<%= tr('Mapa del sitio', 'Site map') %>">
+  <nav class="wrap foot-nav" aria-label="<%= tr('Mapa del sitio', 'Site map', 'Sitemap') %>">
     <div class="foot-col foot-areas">
-      <h2><%= tr('Servicios por área', 'Services by area') %></h2>
+      <h2><%= tr('Servicios por área', 'Services by area', 'Leistungen nach Rechtsgebiet') %></h2>
       <ul>
         <% footAreas.forEach((a) => { %><li><a href="/areas/<%= a.id %>"><%= L(a.name) %></a></li><% }) %>
-        <li class="foot-all"><a href="/servicios"><%= tr('Todos los servicios y precios', 'All services & pricing') %> →</a></li>
+        <li class="foot-all"><a href="/servicios"><%= tr('Todos los servicios y precios', 'All services & pricing', 'Alle Leistungen und Preise') %> →</a></li>
       </ul>
     </div>
     <div class="foot-col">
-      <details class="foot-fold" open><summary><h2><%= tr('Recursos gratuitos', 'Free resources') %></h2></summary>
+      <details class="foot-fold" open><summary><h2><%= tr('Recursos gratuitos', 'Free resources', 'Kostenlose Angebote') %></h2></summary>
       <ul>
-        <li><a href="/guias"><%= tr('Guías legales', 'Legal guides') %></a></li>
-        <li><a href="/herramientas"><%= tr('Herramientas y calculadoras', 'Tools & calculators') %></a></li>
-        <% if (hasTemplates) { %><li><a href="/plantillas"><%= tr('Plantillas de documentos', 'Document templates') %></a></li><% } %>
-        <li><a href="/preguntas"><%= tr('Preguntas frecuentes', 'Common questions') %></a></li>
-        <li><a href="/glosario"><%= tr('Glosario legal', 'Legal glossary') %></a></li>
-        <li><a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a></li>
+        <li><a href="/guias"><%= tr('Guías legales', 'Legal guides', 'Rechtsratgeber') %></a></li>
+        <li><a href="/herramientas"><%= tr('Herramientas y calculadoras', 'Tools & calculators', 'Werkzeuge und Rechner') %></a></li>
+        <% if (hasTemplates) { %><li><a href="/plantillas"><%= tr('Plantillas de documentos', 'Document templates', 'Dokumentvorlagen') %></a></li><% } %>
+        <li><a href="/preguntas"><%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></a></li>
+        <li><a href="/glosario"><%= tr('Glosario legal', 'Legal glossary', 'Rechtsglossar') %></a></li>
+        <li><a href="/verificar"><%= tr('Verificar un documento', 'Verify a document', 'Ein Dokument prüfen') %></a></li>
       </ul></details>
     </div>
     <div class="foot-col">
-      <details class="foot-fold" open><summary><h2><%= tr('La firma', 'The firm') %></h2></summary>
+      <details class="foot-fold" open><summary><h2><%= tr('La firma', 'The firm', 'Die Kanzlei') %></h2></summary>
       <ul>
-        <li><a href="/nosotros"><%= tr('Sobre la firma', 'About the firm') %></a></li>
-        <li><a href="/abogados"><%= tr('Dónde atendemos', 'Where we serve') %></a></li>
-        <li><a href="/seguridad"><%= tr('Seguridad', 'Security') %></a></li>
-        <li><a href="/contacto"><%= tr('Contacto', 'Contact') %></a></li>
-        <li><a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy') %></a></li>
-        <li><a href="/terminos"><%= tr('Términos de servicio', 'Terms of service') %></a></li>
+        <li><a href="/nosotros"><%= tr('Sobre la firma', 'About the firm', 'Über die Kanzlei') %></a></li>
+        <li><a href="/abogados"><%= tr('Dónde atendemos', 'Where we serve', 'Wo wir tätig sind') %></a></li>
+        <li><a href="/seguridad"><%= tr('Seguridad', 'Security', 'Sicherheit') %></a></li>
+        <li><a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a></li>
+        <li><a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung') %></a></li>
+        <li><a href="/terminos"><%= tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen') %></a></li>
       </ul></details>
     </div>
     <div class="foot-col">
-      <details class="foot-fold" open><summary><h2><%= tr('Su caso', 'Your case') %></h2></summary>
+      <details class="foot-fold" open><summary><h2><%= tr('Su caso', 'Your case', 'Ihr Fall') %></h2></summary>
       <ul>
         <% if (isAdminUser) { %>
-        <li><a href="/admin"><%= tr('Despacho', 'Firm office') %></a></li>
+        <li><a href="/admin"><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a></li>
         <% } else { %>
-        <li><a href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></li>
-        <li><a href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></li>
-        <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi Oficina Digital', 'My Digital Office') : tr('Ingresar a mi Oficina Digital', 'Sign in to my Digital Office') %></a></li>
+        <li><a href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></li>
+        <li><a href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></li>
+        <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') : tr('Ingresar a mi Oficina Digital', 'Sign in to my Digital Office', 'Bei meinem Digitalen Büro anmelden') %></a></li>
         <% } %>
         <% i18n.LIVE.filter((l) => l !== lang).forEach((l) => { %><li><a href="/lang/<%= l %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= l %>"><%= i18n.ALL[l].name %></a></li><% }) %>
       </ul></details>
     </div>
   </nav>
   <div class="wrap fineprint">
-    <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.') %></p>
+    <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.', 'Die Informationen auf dieser Website sind allgemein und stellen keine Rechtsberatung dar. Das Mandatsverhältnis beginnt, wenn die Kanzlei Ihre Beauftragung bestätigt.') %></p>
     <p>© <%= year %> <%= firm.name %> · <%= L(firm.claim) %> 🇩🇴</p>
   </div>
 </footer>
 <%
   // Help for page types that src/help.js does not know yet (it would show the catalog or generic steps there).
-  const B = (es, en) => ({ es, en });
+  const B = (es, en, de) => ({ es, en, de });
   const helpExtra = [
-    [/^\/servicios\/[^/]+/, B('Este servicio', 'This service'), [
-      B('Arriba están los honorarios y cuánto tarda; los impuestos del Estado van aparte.', 'The fee and the usual time are at the top; government taxes are separate.'),
-      B('Revise la lista de lo que le vamos a pedir; todo se sube después con una foto.', 'Check the list of what we will ask for; everything is uploaded later with a photo.'),
-      B('Toque «Empezar» para contarnos su caso. Enviarlo no tiene costo.', 'Tap “Start” to tell us about your case. Sending it is free.'),
+    [/^\/servicios\/[^/]+/, B('Este servicio', 'This service', 'Diese Leistung'), [
+      B('Arriba están los honorarios y cuánto tarda; los impuestos del Estado van aparte.', 'The fee and the usual time are at the top; government taxes are separate.', 'Oben stehen das Honorar und die übliche Dauer; staatliche Steuern kommen hinzu.'),
+      B('Revise la lista de lo que le vamos a pedir; todo se sube después con una foto.', 'Check the list of what we will ask for; everything is uploaded later with a photo.', 'Sehen Sie sich die Liste an, was wir von Ihnen brauchen; alles wird später per Foto hochgeladen.'),
+      B('Toque «Empezar» para contarnos su caso. Enviarlo no tiene costo.', 'Tap “Start” to tell us about your case. Sending it is free.', 'Tippen Sie auf „Beginnen“, um uns Ihren Fall zu schildern. Das Senden ist kostenlos.'),
     ]],
-    [/^\/areas\//, B('Esta área', 'This area'), [
-      B('Toque un servicio para ver precio, plazo y requisitos.', 'Tap a service to see its fee, time and requirements.'),
-      B('Más abajo hay guías y respuestas a las dudas más comunes.', 'Further down there are guides and answers to common questions.'),
-      B('¿No sabe cuál es el suyo? Cuéntenos su caso y le orientamos.', 'Not sure which is yours? Tell us about your case and we will guide you.'),
+    [/^\/areas\//, B('Esta área', 'This area', 'Dieses Rechtsgebiet'), [
+      B('Toque un servicio para ver precio, plazo y requisitos.', 'Tap a service to see its fee, time and requirements.', 'Tippen Sie auf eine Leistung, um Honorar, Dauer und Voraussetzungen zu sehen.'),
+      B('Más abajo hay guías y respuestas a las dudas más comunes.', 'Further down there are guides and answers to common questions.', 'Weiter unten finden Sie Ratgeber und Antworten auf häufige Fragen.'),
+      B('¿No sabe cuál es el suyo? Cuéntenos su caso y le orientamos.', 'Not sure which is yours? Tell us about your case and we will guide you.', 'Sie wissen nicht, welche die Ihre ist? Schildern Sie uns Ihren Fall, wir beraten Sie.'),
     ]],
-    [/^\/abogados/, B('Atención en línea', 'Online service'), [
-      B('La firma trabaja en línea desde Santo Domingo; no necesita venir.', 'The firm works online from Santo Domingo; you do not need to come in.'),
-      B('Elija su servicio y vea el precio antes de empezar.', 'Pick your service and see the price before you start.'),
-      B('Las consultas se agendan en hora dominicana, de lunes a viernes.', 'Consultations are booked in Dominican time, Monday to Friday.'),
+    [/^\/abogados/, B('Atención en línea', 'Online service', 'Online-Betreuung'), [
+      B('La firma trabaja en línea desde Santo Domingo; no necesita venir.', 'The firm works online from Santo Domingo; you do not need to come in.', 'Die Kanzlei arbeitet online von Santo Domingo aus; Sie müssen nicht vorbeikommen.'),
+      B('Elija su servicio y vea el precio antes de empezar.', 'Pick your service and see the price before you start.', 'Wählen Sie Ihre Leistung und sehen Sie den Preis, bevor Sie beginnen.'),
+      B('Las consultas se agendan en hora dominicana, de lunes a viernes.', 'Consultations are booked in Dominican time, Monday to Friday.', 'Beratungen werden in dominikanischer Zeit vereinbart, von Montag bis Freitag.'),
     ]],
-    [/^\/preguntas/, B('Preguntas frecuentes', 'Common questions') , [
-      B('Toque una pregunta para ver la respuesta.', 'Tap a question to see the answer.'),
-      B('Son respuestas generales; su caso puede tener detalles propios.', 'These are general answers; your case may have its own details.'),
-      B('Si no encuentra la suya, escríbanos y un abogado le responde.', 'If yours is not here, write to us and a lawyer will reply.'),
+    [/^\/preguntas/, B('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') , [
+      B('Toque una pregunta para ver la respuesta.', 'Tap a question to see the answer.', 'Tippen Sie auf eine Frage, um die Antwort zu sehen.'),
+      B('Son respuestas generales; su caso puede tener detalles propios.', 'These are general answers; your case may have its own details.', 'Das sind allgemeine Antworten; Ihr Fall kann Besonderheiten haben.'),
+      B('Si no encuentra la suya, escríbanos y un abogado le responde.', 'If yours is not here, write to us and a lawyer will reply.', 'Wenn Ihre Frage nicht dabei ist, schreiben Sie uns, und ein Anwalt oder eine Anwältin von LeoDO antwortet Ihnen.'),
     ]],
   ].find(([re]) => re.test(path));
   const help = helpExtra ? { title: helpExtra[1], steps: helpExtra[2] } : locals.liaHelp;
 %>
 <% const canTalk = !user || user.role !== 'admin'; %>
 <% if (help || canTalk) { %>
-<details class="lia no-print<%= canTalk ? ' lia-talk' : '' %>" data-lia aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('Ayuda de ' + firm.mascot, firm.mascot + ' help') %>">
-  <summary aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('Ayuda', 'Help') %>"><%- include('lia-face') %><span><%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot) : tr('¿Ayuda?', 'Help?') %></span></summary>
+<details class="lia no-print<%= canTalk ? ' lia-talk' : '' %>" data-lia aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot, 'Mit ' + firm.mascot + ' sprechen') : tr('Ayuda de ' + firm.mascot, firm.mascot + ' help', 'Hilfe von ' + firm.mascot) %>">
+  <summary aria-label="<%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot, 'Mit ' + firm.mascot + ' sprechen') : tr('Ayuda', 'Help', 'Hilfe') %>"><%- include('lia-face') %><span><%= canTalk ? tr('Hable con ' + firm.mascot, 'Talk to ' + firm.mascot, 'Mit ' + firm.mascot + ' sprechen') : tr('¿Ayuda?', 'Help?', 'Hilfe?') %></span></summary>
   <div class="lia-panel">
     <% if (canTalk) { %>
     <div class="chat" data-leo-chat data-name="<%= user && user.name ? String(user.name).split(' ')[0] : '' %>" data-consult="<%= user ? '/portal/consulta' : '/contacto' %>" data-office="<%= L(office) %>"
-      data-send="<%= tr('Pasárselo a un abogado →', 'Pass it to a lawyer →') %>"
-      data-hello="<%= tr('Soy ' + firm.mascot + '. Escríbame con sus palabras qué necesita. No soy abogado: le ayudo a encontrar su servicio y su precio, y se lo paso a quien sí lo es. Lo que escriba se queda en su navegador hasta que usted lo envíe.', 'I am ' + firm.mascot + '. Write to me in your own words what you need. I am not a lawyer: I help you find your service and its price, and pass it to someone who is. What you write stays in your browser until you send it.') %>">
+      data-send="<%= tr('Pasárselo a un abogado →', 'Pass it to a lawyer →', 'An das Anwaltsteam weitergeben →') %>"
+      data-hello="<%= tr('Soy ' + firm.mascot + '. Escríbame con sus palabras qué necesita. No soy abogado: le ayudo a encontrar su servicio y su precio, y se lo paso a quien sí lo es. Lo que escriba se queda en su navegador hasta que usted lo envíe.', 'I am ' + firm.mascot + '. Write to me in your own words what you need. I am not a lawyer: I help you find your service and its price, and pass it to someone who is. What you write stays in your browser until you send it.', 'Ich bin ' + firm.mascot + '. Schreiben Sie mir in Ihren eigenen Worten, was Sie brauchen. Ich bin kein Anwalt: Ich helfe Ihnen, Ihre Leistung und ihren Preis zu finden, und gebe Ihr Anliegen an jemanden weiter, der Anwalt ist. Was Sie schreiben, bleibt in Ihrem Browser, bis Sie es senden.') %>">
       <div class="chat-face" aria-hidden="true">
         <span class="bird-3d leo-stage is-live chat-leo-stage" data-bird-3d data-leo data-mood="awake" data-pose="hola"><img class="guide-bird" src="/img/mascota-hola.svg" alt="" width="96" height="96"><%- include('leo-live', { leoIds: 'Lc' }) %></span>
-        <p class="chat-mood"><strong><%= firm.mascot %></strong> <span data-chat-mood><%= tr('le escucha', 'is listening') %></span></p>
+        <p class="chat-mood"><strong><%= firm.mascot %></strong> <span data-chat-mood><%= tr('le escucha', 'is listening', 'hört zu') %></span></p>
       </div>
-      <ol class="chat-log" data-chat-log aria-live="polite" aria-label="<%= tr('Conversación con ' + firm.mascot, 'Conversation with ' + firm.mascot) %>"></ol>
-      <p class="chat-chips"><% [tr('Me despidieron', 'I was fired'), tr('Quiero divorciarme', 'I want a divorce'), tr('Quiero abrir mi empresa', 'I want to start a company'), tr('Me deben dinero', 'Someone owes me money'), tr('¿Cuánto cuesta?', 'How much does it cost?')].forEach((c) => { %><button type="button" data-chat-chip><%= c %></button><% }) %></p>
+      <ol class="chat-log" data-chat-log aria-live="polite" aria-label="<%= tr('Conversación con ' + firm.mascot, 'Conversation with ' + firm.mascot, 'Gespräch mit ' + firm.mascot) %>"></ol>
+      <p class="chat-chips"><% [tr('Me despidieron', 'I was fired', 'Ich wurde entlassen'), tr('Quiero divorciarme', 'I want a divorce', 'Ich möchte mich scheiden lassen'), tr('Quiero abrir mi empresa', 'I want to start a company', 'Ich möchte ein Unternehmen gründen'), tr('Me deben dinero', 'Someone owes me money', 'Jemand schuldet mir Geld'), tr('¿Cuánto cuesta?', 'How much does it cost?', 'Was kostet das?')].forEach((c) => { %><button type="button" data-chat-chip><%= c %></button><% }) %></p>
       <form class="chat-form" autocomplete="off">
-        <label class="sr-only" for="leo-chat-in"><%= tr('Escríbale a ' + firm.mascot, 'Write to ' + firm.mascot) %></label>
-        <input id="leo-chat-in" type="text" maxlength="600" placeholder="<%= tr('Escriba aquí…', 'Write here…') %>" enterkeyhint="send">
-        <button type="submit" class="btn btn-small" aria-label="<%= tr('Enviar', 'Send') %>">➤</button>
+        <label class="sr-only" for="leo-chat-in"><%= tr('Escríbale a ' + firm.mascot, 'Write to ' + firm.mascot, 'Schreiben Sie ' + firm.mascot) %></label>
+        <input id="leo-chat-in" type="text" maxlength="600" placeholder="<%= tr('Escriba aquí…', 'Write here…', 'Hier schreiben …') %>" enterkeyhint="send">
+        <button type="submit" class="btn btn-small" aria-label="<%= tr('Enviar', 'Send', 'Senden') %>">➤</button>
       </form>
-      <p class="chat-foot"><button type="button" class="link" data-chat-clear><%= tr('Empezar de nuevo', 'Start over') %></button></p>
+      <p class="chat-foot"><button type="button" class="link" data-chat-clear><%= tr('Empezar de nuevo', 'Start over', 'Neu beginnen') %></button></p>
     </div>
     <% } %>
     <% if (help) { %>
     <<%- canTalk ? 'details class="lia-steps"' : 'div' %>>
-    <% if (canTalk) { %><summary><%= tr('Ayuda con esta página', 'Help with this page') %>: <%= L(help.title) %></summary><% } else { %>
+    <% if (canTalk) { %><summary><%= tr('Ayuda con esta página', 'Help with this page', 'Hilfe zu dieser Seite') %>: <%= L(help.title) %></summary><% } else { %>
     <p class="lia-head"><img src="/img/mascota-guia.svg" alt="" width="64" height="64"><strong><%= firm.mascot %>: <%= L(help.title) %></strong></p><% } %>
     <ol><% help.steps.forEach((s) => { %><li><%= L(s) %></li><% }) %></ol>
     </<%- canTalk ? 'details' : 'div' %>>
@@ -142,12 +142,12 @@
     <p class="office-chip<%= office.open ? ' is-open' : '' %>"><i aria-hidden="true"></i><%= L(office) %></p>
     <p class="lia-links">
       <% if (has.phone) { %><a class="btn btn-small" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a><% } %>
-      <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost btn-small" href="<%= user ? '/portal/consulta' : '/contacto' %>">📅 <%= tr('Hablar con un abogado', 'Talk to a lawyer') %></a>
-      <a class="btn btn-ghost btn-small" href="/preguntas">❓ <%= tr('Preguntas frecuentes', 'Common questions') %></a><% } %>
+      <% if (!user || user.role !== 'admin') { %><a class="btn btn-ghost btn-small" href="<%= user ? '/portal/consulta' : '/contacto' %>">📅 <%= tr('Hablar con un abogado', 'Talk to a lawyer', 'Mit dem Anwaltsteam sprechen') %></a>
+      <a class="btn btn-ghost btn-small" href="/preguntas">❓ <%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></a><% } %>
     </p>
     <p class="lia-tools">
-      <button type="button" class="link" data-lia-close><%= tr('Cerrar', 'Close') %></button>
-      <button type="button" class="link" data-lia-hide data-done="<%= tr('Ayuda oculta. Vuelve a aparecer cuando abra el sitio de nuevo.', 'Help hidden. It comes back the next time you open the site.') %>"><%= tr('Ocultar este botón por ahora', 'Hide this button for now') %></button>
+      <button type="button" class="link" data-lia-close><%= tr('Cerrar', 'Close', 'Schließen') %></button>
+      <button type="button" class="link" data-lia-hide data-done="<%= tr('Ayuda oculta. Vuelve a aparecer cuando abra el sitio de nuevo.', 'Help hidden. It comes back the next time you open the site.', 'Hilfe ausgeblendet. Sie erscheint wieder, wenn Sie die Website das nächste Mal öffnen.') %>"><%= tr('Ocultar este botón por ahora', 'Hide this button for now', 'Diese Schaltfläche vorerst ausblenden') %></button>
     </p>
   </div>
 </details>
@@ -156,13 +156,13 @@
 <%
   // Phone tab bar: the four or five places each kind of visitor goes most. `match` marks the current section.
   const tabs = isAdminUser
-    ? [['/admin', '🏛️', tr('Despacho', 'Firm'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar'), /^\/admin\/agenda/], ['/admin/consultas', '📞', tr('Consultas', 'Calls'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients'), /^\/admin\/clientes/]]
+    ? [['/admin', '🏛️', tr('Despacho', 'Firm', 'Kanzlei'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases', 'Fälle'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar', 'Kalender'), /^\/admin\/agenda/], ['/admin/consultas', '📞', tr('Consultas', 'Calls', 'Beratungen'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients', 'Mandanten'), /^\/admin\/clientes/]]
     : user
-    ? [['/portal', '🏠', tr('Mi oficina', 'My office'), /^\/portal(?!\/consulta)/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book'), /^\/portal\/consulta/], ['/cuenta', '👤', tr('Cuenta', 'Account'), /^\/cuenta/]]
-    : [['/', '🏠', tr('Inicio', 'Home'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start'), /^\/empezar/], ['/herramientas', '🧰', tr('Gratis', 'Free'), /^\/(herramientas|guias|glosario|plantillas|preguntas)(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in'), /^\/(ingresar|registro|recuperar|restablecer)/]];
+    ? [['/portal', '🏠', tr('Mi oficina', 'My office', 'Mein Büro'), /^\/portal(?!\/consulta)/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case', 'Neuer Fall'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book', 'Beratung'), /^\/portal\/consulta/], ['/cuenta', '👤', tr('Cuenta', 'Account', 'Konto'), /^\/cuenta/]]
+    : [['/', '🏠', tr('Inicio', 'Home', 'Start'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start', 'Beginnen'), /^\/empezar/], ['/herramientas', '🧰', tr('Gratis', 'Free', 'Gratis'), /^\/(herramientas|guias|glosario|plantillas|preguntas)(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in', 'Anmelden'), /^\/(ingresar|registro|recuperar|restablecer)/]];
 %>
-<nav class="tabbar no-print<%= user ? '' : ' tabbar-guest' %>" aria-label="<%= tr('Accesos rápidos', 'Quick access') %>">
-  <% tabs.forEach(([href, icon, label, match], i) => { %><a href="<%= href %>" <%- match.test(path) ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (user && pending && i === 0) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending') %></span></span><% } %></a><% }) %>
+<nav class="tabbar no-print<%= user ? '' : ' tabbar-guest' %>" aria-label="<%= tr('Accesos rápidos', 'Quick access', 'Schnellzugriff') %>">
+  <% tabs.forEach(([href, icon, label, match], i) => { %><a href="<%= href %>" <%- match.test(path) ? 'aria-current="page"' : '' %>><b aria-hidden="true"><%= icon %></b><%= label %><% if (user && pending && i === 0) { %><span class="dot-count"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a><% }) %>
 </nav>
 
 <%- include('ux-assets') %>

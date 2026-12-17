@@ -39,37 +39,37 @@
   <script src="<%= A('/js/leo-talk.js') %>" defer></script>
 </head>
 <body>
-<a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content') %></a>
+<a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content', 'Zum Inhalt springen') %></a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-mark.svg" alt="" width="34" height="34"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en) %></span></span></a>
-    <% if (!user || user.role !== 'admin') { %><a class="find-btn" href="/servicios" aria-label="<%= tr('Buscar servicios, guías y herramientas', 'Search services, guides and tools') %>" data-tip="<%= tr('Buscar servicios, guías y herramientas · tecla /', 'Search services, guides and tools · press /') %>" data-find data-find-title="<%= tr('¿Qué necesita resolver?', 'What do you need solved?') %>" data-find-ph="<%= tr('Escriba: herencia, divorcio, empresa, casa…', 'Type: inheritance, divorce, company, house…') %>" data-find-none="<%= tr('No encontré eso, pero un abogado sí puede ayudarle.', 'I could not find that, but a lawyer can help.') %>" data-find-start="<%= tr('Contarle mi caso a un abogado', 'Tell a lawyer about my case') %>" data-find-none-sub="<%= tr('No necesita saber el nombre del trámite. Cuéntenos con sus palabras qué pasó y le decimos qué servicio es y cuánto cuesta.', 'You do not need to know what the service is called. Tell us in your own words what happened and we will tell you which service it is and what it costs.') %>" data-find-consult="<%= tr('O agende una consulta con un abogado', 'Or book a consultation with a lawyer') %>" data-find-loose="<%= tr('Lo más parecido a lo que escribió', 'Closest to what you typed') %>" data-find-hint="<%= tr('↑ ↓ para moverse · Enter para abrir · Esc para cerrar', '↑ ↓ to move · Enter to open · Esc to close') %>" data-find-sug="<%= tr('Para empezar', 'To get started') %>" data-find-last="<%= tr('Lo último que vio', 'What you last viewed') %>" data-find-saved="<%= tr('Sus guardados', 'Your saved services') %>" data-find-close="<%= tr('Cerrar', 'Close') %>" data-find-prof="<%= profile ? profile.services.slice(0, 3).join(',') : '' %>"><span aria-hidden="true">🔎</span> <span class="find-label"><%= tr('Buscar', 'Search') %></span></a><% } %>
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo-mark.svg" alt="" width="34" height="34"><span class="brand-text"><% const bw = /^(.+)(DO)$/.exec(firm.name) %><span class="brand-word"><% if (bw) { %><%= bw[1] %><span><%= bw[2] %></span><% } else { %><%= firm.name %><% } %></span><span class="brand-desc"><%= tr(firm.descriptor.es, firm.descriptor.en, firm.descriptor.de) %></span></span></a>
+    <% if (!user || user.role !== 'admin') { %><a class="find-btn" href="/servicios" aria-label="<%= tr('Buscar servicios, guías y herramientas', 'Search services, guides and tools', 'Leistungen, Ratgeber und Werkzeuge durchsuchen') %>" data-tip="<%= tr('Buscar servicios, guías y herramientas · tecla /', 'Search services, guides and tools · press /', 'Leistungen, Ratgeber und Werkzeuge durchsuchen · Taste /') %>" data-find data-find-title="<%= tr('¿Qué necesita resolver?', 'What do you need solved?', 'Was möchten Sie lösen?') %>" data-find-ph="<%= tr('Escriba: herencia, divorcio, empresa, casa…', 'Type: inheritance, divorce, company, house…', 'Zum Beispiel: Erbschaft, Scheidung, Unternehmen, Haus …') %>" data-find-none="<%= tr('No encontré eso, pero un abogado sí puede ayudarle.', 'I could not find that, but a lawyer can help.', 'Das habe ich nicht gefunden, aber das LeoDO-Anwaltsteam kann Ihnen helfen.') %>" data-find-start="<%= tr('Contarle mi caso a un abogado', 'Tell a lawyer about my case', 'Meinen Fall dem Anwaltsteam schildern') %>" data-find-none-sub="<%= tr('No necesita saber el nombre del trámite. Cuéntenos con sus palabras qué pasó y le decimos qué servicio es y cuánto cuesta.', 'You do not need to know what the service is called. Tell us in your own words what happened and we will tell you which service it is and what it costs.', 'Sie müssen nicht wissen, wie das Verfahren heißt. Schildern Sie uns mit Ihren eigenen Worten, was passiert ist, und wir sagen Ihnen, welche Leistung es ist und was sie kostet.') %>" data-find-consult="<%= tr('O agende una consulta con un abogado', 'Or book a consultation with a lawyer', 'Oder vereinbaren Sie eine Beratung mit einem Anwalt oder einer Anwältin') %>" data-find-loose="<%= tr('Lo más parecido a lo que escribió', 'Closest to what you typed', 'Am nächsten an Ihrer Eingabe') %>" data-find-hint="<%= tr('↑ ↓ para moverse · Enter para abrir · Esc para cerrar', '↑ ↓ to move · Enter to open · Esc to close', '↑ ↓ zum Bewegen · Enter zum Öffnen · Esc zum Schließen') %>" data-find-sug="<%= tr('Para empezar', 'To get started', 'Für den Einstieg') %>" data-find-last="<%= tr('Lo último que vio', 'What you last viewed', 'Zuletzt angesehen') %>" data-find-saved="<%= tr('Sus guardados', 'Your saved services', 'Ihre gemerkten Leistungen') %>" data-find-close="<%= tr('Cerrar', 'Close', 'Schließen') %>" data-find-prof="<%= profile ? profile.services.slice(0, 3).join(',') : '' %>"><span aria-hidden="true">🔎</span> <span class="find-label"><%= tr('Buscar', 'Search', 'Suchen') %></span></a><% } %>
     <%- include('lang-menu') %>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
-    <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu', 'Menü') %></button>
+    <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main', 'Hauptmenü') %>">
       <% if (user && user.role === 'admin') { %>
-        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Despacho', 'Firm office') %></a>
-        <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
-        <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar') %></a>
-        <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
-        <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a>
-        <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients') %></a>
+        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a>
+        <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases', 'Fälle') %></a>
+        <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar', 'Kalender') %></a>
+        <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations', 'Beratungen') %></a>
+        <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a>
+        <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
       <% } else { %>
-        <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing') %></a>
-        <a href="/herramientas" <%- path.startsWith('/herramientas') || path.startsWith('/guias') ? 'aria-current="page"' : '' %>><%= tr('Herramientas', 'Tools') %></a>
-        <% if (hasTemplates) { %><a href="/plantillas" <%- path.startsWith('/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a><% } %>
-        <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation') %></a>
+        <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a>
+        <a href="/herramientas" <%- path.startsWith('/herramientas') || path.startsWith('/guias') ? 'aria-current="page"' : '' %>><%= tr('Herramientas', 'Tools', 'Werkzeuge') %></a>
+        <% if (hasTemplates) { %><a href="/plantillas" <%- path.startsWith('/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a><% } %>
+        <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
         <% if (user) { %>
-          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending') %></span></span><% } %></a>
+          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending', 'offen') %></span></span><% } %></a>
         <% } else { %>
-          <a href="/ingresar"><%= tr('Ingresar', 'Sign in') %></a>
+          <a href="/ingresar"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></a>
         <% } %>
       <% } %>
       <% if (user) { %>
-        <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account') %></a>
-        <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out') %></button></form>
+        <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
+        <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
       <% } else { %>
-        <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
+        <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
       <% } %>
     </nav>
   </div>
@@ -79,10 +79,10 @@
 <div class="patria-day no-print" role="note"><div class="wrap"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>
 <% if (locals.fromPlan && user && user.role === 'admin') { %>
-<div class="wrap no-print"><p class="plan-strip"><span aria-hidden="true">📋</span> <span><%= tr('Tarea de su plan de hoy. Cuando termine, vuelva: Leo la marca como hecha sola.', 'A task from today’s plan. When you finish, go back: Leo marks it done by itself.') %></span> <a class="btn btn-small" href="/admin#plan"><%= tr('Volver a mi plan', 'Back to my plan') %> →</a></p></div>
+<div class="wrap no-print"><p class="plan-strip"><span aria-hidden="true">📋</span> <span><%= tr('Tarea de su plan de hoy. Cuando termine, vuelva: Leo la marca como hecha sola.', 'A task from today’s plan. When you finish, go back: Leo marks it done by itself.', 'Eine Aufgabe aus Ihrem heutigen Plan. Wenn Sie fertig sind, kehren Sie zurück: Leo hakt sie von selbst ab.') %></span> <a class="btn btn-small" href="/admin#plan"><%= tr('Volver a mi plan', 'Back to my plan', 'Zurück zu meinem Plan') %> →</a></p></div>
 <% } %>
 <% if (user && /^\/(portal|admin)/.test(path)) { %>
-<div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><%= tr('Esta área es segura y solo usted puede acceder a ella.', 'This area is secure and only you can access it.') %></p></div></div>
+<div class="secure-strip no-print"><div class="wrap"><span class="padlock" aria-hidden="true"><i></i></span><p><%= tr('Esta área es segura y solo usted puede acceder a ella.', 'This area is secure and only you can access it.', 'Dieser Bereich ist geschützt, und nur Sie haben Zugang.') %></p></div></div>
 <% } %>
 <main id="contenido">
 <% if (flash) { %>

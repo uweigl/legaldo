@@ -1,33 +1,33 @@
 <%- include('partials/top') %>
 <section class="wrap tiny section">
   <img class="illus illus-small calm3-illus" src="/img/ilustracion-acceso.svg" alt="" aria-hidden="true" width="260" height="173" decoding="async">
-  <h1><%= tr('Recuperar contraseña', 'Recover password') %></h1>
+  <h1><%= tr('Recuperar contraseña', 'Recover password', 'Passwort zurücksetzen') %></h1>
   <% if (sent) { %>
-    <p class="flash flash-ok" role="status"><%= tr('Si existe una cuenta con ese correo, le enviamos un enlace para crear una contraseña nueva. Vence en una hora.', 'If an account exists for that email, we sent a link to create a new password. It expires in one hour.') %></p>
-    <p class="ux1-sent-to" data-ux1-sent hidden><%= tr('Correo indicado:', 'Email entered:') %> <strong></strong></p>
-    <h2><%= tr('Qué hacer ahora', 'What to do now') %></h2>
+    <p class="flash flash-ok" role="status"><%= tr('Si existe una cuenta con ese correo, le enviamos un enlace para crear una contraseña nueva. Vence en una hora.', 'If an account exists for that email, we sent a link to create a new password. It expires in one hour.', 'Wenn es zu dieser E-Mail-Adresse ein Konto gibt, haben wir Ihnen einen Link für ein neues Passwort gesendet. Er ist eine Stunde gültig.') %></p>
+    <p class="ux1-sent-to" data-ux1-sent hidden><%= tr('Correo indicado:', 'Email entered:', 'Angegebene E-Mail-Adresse:') %> <strong></strong></p>
+    <h2><%= tr('Qué hacer ahora', 'What to do now', 'Was Sie jetzt tun') %></h2>
     <ol class="ux1-steps">
-      <li><%= tr('Abra su correo y busque el mensaje de', 'Open your email and look for the message from') %> <%= firm.name %>. <%= tr('Puede tardar unos minutos.', 'It can take a few minutes.') %></li>
-      <li><%= tr('Toque el enlace y escriba una contraseña nueva (mínimo 10 caracteres).', 'Tap the link and type a new password (at least 10 characters).') %></li>
-      <li><%= tr('Ingrese con la contraseña nueva. Las sesiones abiertas en otros dispositivos se cierran.', 'Sign in with the new password. Sessions open on other devices are closed.') %></li>
+      <li><%= tr('Abra su correo y busque el mensaje de', 'Open your email and look for the message from', 'Öffnen Sie Ihr E-Mail-Postfach und suchen Sie die Nachricht von') %> <%= firm.name %>. <%= tr('Puede tardar unos minutos.', 'It can take a few minutes.', 'Das kann ein paar Minuten dauern.') %></li>
+      <li><%= tr('Toque el enlace y escriba una contraseña nueva (mínimo 10 caracteres).', 'Tap the link and type a new password (at least 10 characters).', 'Tippen Sie auf den Link und geben Sie ein neues Passwort ein (mindestens 10 Zeichen).') %></li>
+      <li><%= tr('Ingrese con la contraseña nueva. Las sesiones abiertas en otros dispositivos se cierran.', 'Sign in with the new password. Sessions open on other devices are closed.', 'Melden Sie sich mit dem neuen Passwort an. Offene Sitzungen auf anderen Geräten werden beendet.') %></li>
     </ol>
     <details class="calm3-more">
-      <summary><%= tr('¿No le llega?', 'Not arriving?') %></summary>
-      <p><%= tr('Revise la carpeta de spam y que el correo sea el mismo con el que creó su cuenta.', 'Check your spam folder, and that the email is the one you created your account with.') %><% if (has.phone || has.email) { %> <%= tr('Si sigue sin llegar,', 'If it still does not arrive,') %> <a href="/contacto"><%= tr('escríbanos', 'contact us') %></a>.<% } %></p>
+      <summary><%= tr('¿No le llega?', 'Not arriving?', 'Keine E-Mail erhalten?') %></summary>
+      <p><%= tr('Revise la carpeta de spam y que el correo sea el mismo con el que creó su cuenta.', 'Check your spam folder, and that the email is the one you created your account with.', 'Sehen Sie im Spam-Ordner nach und prüfen Sie, ob es die E-Mail-Adresse ist, mit der Sie Ihr Konto erstellt haben.') %><% if (has.phone || has.email) { %> <%= tr('Si sigue sin llegar,', 'If it still does not arrive,', 'Wenn sie weiterhin nicht ankommt,') %> <a href="/contacto"><%= tr('escríbanos', 'contact us', 'schreiben Sie uns') %></a>.<% } %></p>
     </details>
-    <p class="ux1-links"><a href="/recuperar"><%= tr('Probar con otro correo', 'Try another email') %></a> <a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in') %></a></p>
+    <p class="ux1-links"><a href="/recuperar"><%= tr('Probar con otro correo', 'Try another email', 'Andere E-Mail-Adresse versuchen') %></a> <a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in', 'Zurück zur Anmeldung') %></a></p>
   <% } else { %>
-    <p><%= tr('Escriba el correo de su cuenta y le enviaremos un enlace para crear una contraseña nueva.', 'Enter your account email and we will send you a link to create a new password.') %></p>
+    <p><%= tr('Escriba el correo de su cuenta y le enviaremos un enlace para crear una contraseña nueva.', 'Enter your account email and we will send you a link to create a new password.', 'Geben Sie die E-Mail-Adresse Ihres Kontos ein, und wir senden Ihnen einen Link für ein neues Passwort.') %></p>
     <form method="post" action="/recuperar" class="form">
       <%- csrfField %>
       <div class="field">
-        <label for="email"><%= tr('Correo electrónico', 'Email') %></label>
+        <label for="email"><%= tr('Correo electrónico', 'Email', 'E-Mail') %></label>
         <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="forgot-hint">
-        <p class="hint" id="forgot-hint"><%= tr('El enlace vence en una hora y sirve una sola vez.', 'The link expires in one hour and works once.') %></p>
+        <p class="hint" id="forgot-hint"><%= tr('El enlace vence en una hora y sirve una sola vez.', 'The link expires in one hour and works once.', 'Der Link ist eine Stunde gültig und funktioniert nur einmal.') %></p>
       </div>
-      <div><button class="btn btn-large" type="submit"><%= tr('Enviar enlace', 'Send link') %></button></div>
+      <div><button class="btn btn-large" type="submit"><%= tr('Enviar enlace', 'Send link', 'Link senden') %></button></div>
     </form>
-    <p><a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in') %></a></p>
+    <p><a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in', 'Zurück zur Anmeldung') %></a></p>
   <% } %>
 </section>
 <%- include('partials/bottom') %>

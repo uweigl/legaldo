@@ -1,18 +1,18 @@
 <%- include('partials/top') %>
 <section class="wrap section page-head pg-head-art">
-  <p class="eyebrow"><%= tr('Dónde atendemos', 'Where we serve') %></p>
-  <h1><%= tr('Abogados en línea, esté donde esté', 'Lawyers online, wherever you are') %></h1>
-  <p class="lead"><%= tr(`${firm.name} tiene su base en Santo Domingo y trabaja por internet. Atiende a personas y negocios de cualquier ciudad de la República Dominicana, y a dominicanos e inversionistas que viven en otros países.`, `${firm.name} is based in Santo Domingo and works over the internet. It serves people and businesses in any city of the Dominican Republic, and Dominicans and investors who live in other countries.`) %></p>
+  <p class="eyebrow"><%= tr('Dónde atendemos', 'Where we serve', 'Wo wir tätig sind') %></p>
+  <h1><%= tr('Abogados en línea, esté donde esté', 'Lawyers online, wherever you are', 'Anwälte online, wo immer Sie sind') %></h1>
+  <p class="lead"><%= tr(`${firm.name} tiene su base en Santo Domingo y trabaja por internet. Atiende a personas y negocios de cualquier ciudad de la República Dominicana, y a dominicanos e inversionistas que viven en otros países.`, `${firm.name} is based in Santo Domingo and works over the internet. It serves people and businesses in any city of the Dominican Republic, and Dominicans and investors who live in other countries.`, `${firm.name} hat seinen Sitz in Santo Domingo und arbeitet über das Internet. Die Kanzlei betreut Menschen und Unternehmen in jeder Stadt der Dominikanischen Republik sowie Dominikaner und Investoren, die in anderen Ländern leben.`) %></p>
   <img class="illus pg-art" src="/img/ilustracion-lugares.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
 </section>
 
 <section class="wrap narrow section-tight">
   <div class="panel panel-accent">
-    <p><%= tr('No tenemos oficinas en las ciudades ni en los países de esta lista: son los lugares desde donde nuestros servicios en línea pueden contratarse. Atendemos únicamente asuntos de derecho dominicano, y nuestros abogados están habilitados para ejercer solo en la República Dominicana.', 'We have no offices in the cities or countries on this list: they are places from which our online services can be hired. We handle Dominican-law matters only, and our lawyers are licensed to practise in the Dominican Republic only.') %></p>
+    <p><%= tr('No tenemos oficinas en las ciudades ni en los países de esta lista: son los lugares desde donde nuestros servicios en línea pueden contratarse. Atendemos únicamente asuntos de derecho dominicano, y nuestros abogados están habilitados para ejercer solo en la República Dominicana.', 'We have no offices in the cities or countries on this list: they are places from which our online services can be hired. We handle Dominican-law matters only, and our lawyers are licensed to practise in the Dominican Republic only.', 'Wir haben keine Büros in den Städten oder Ländern dieser Liste: Es sind Orte, von denen aus unsere Online-Leistungen beauftragt werden können. Wir betreuen ausschließlich Angelegenheiten nach dominikanischem Recht, und unsere Anwältinnen und Anwälte sind nur in der Dominikanischen Republik zugelassen.') %></p>
   </div>
 </section>
 
-<% [['rd', tr('En la República Dominicana', 'In the Dominican Republic'), 'publico-pais'], ['exterior', tr('Desde el exterior', 'From abroad'), 'publico-exterior']].forEach(([kind, heading, icon]) => { %>
+<% [['rd', tr('En la República Dominicana', 'In the Dominican Republic', 'In der Dominikanischen Republik'), 'publico-pais'], ['exterior', tr('Desde el exterior', 'From abroad', 'Aus dem Ausland'), 'publico-exterior']].forEach(([kind, heading, icon]) => { %>
 <section class="wrap section-tight c6-places" id="<%= kind %>">
   <h2 class="icon-head"><img src="/img/<%= icon %>.svg" alt="" width="48" height="48" loading="lazy"><%= heading %></h2>
   <div class="tpl-grid">
@@ -24,11 +24,11 @@
 <% }) %>
 
 <section class="wrap section narrow center">
-  <h2><%= tr('¿Su ciudad o su país no aparece?', 'Is your city or country not listed?') %></h2>
-  <p><%= tr('El servicio es el mismo desde cualquier lugar con conexión a internet. Cuéntenos su caso a la hora que le convenga.', 'The service is the same from anywhere with an internet connection. Tell us about your case at whatever hour suits you.') %></p>
+  <h2><%= tr('¿Su ciudad o su país no aparece?', 'Is your city or country not listed?', 'Ihre Stadt oder Ihr Land ist nicht aufgeführt?') %></h2>
+  <p><%= tr('El servicio es el mismo desde cualquier lugar con conexión a internet. Cuéntenos su caso a la hora que le convenga.', 'The service is the same from anywhere with an internet connection. Tell us about your case at whatever hour suits you.', 'Die Betreuung ist von jedem Ort mit Internetverbindung gleich. Schildern Sie uns Ihren Fall, wann es Ihnen passt.') %></p>
   <p class="actions center">
-    <a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
-    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+    <a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
+    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
   </p>
 </section>
 <%- include('partials/bottom') %>

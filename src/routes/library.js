@@ -56,9 +56,9 @@ pub.get('/plantillas', (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 80);
   const words = fold(q).split(/\s+/).filter(Boolean);
   const shown = words.length
-    ? templates.filter((t) => { const hay = fold(`${t.title.es} ${t.title.en} ${t.summary.es} ${t.summary.en} ${t.keywords}`); return words.every((w) => hay.includes(w)); })
+    ? templates.filter((t) => { const hay = fold(`${t.title.es} ${t.title.en} ${t.title.de || ''} ${t.summary.es} ${t.summary.en} ${t.summary.de || ''} ${t.keywords}`); return words.every((w) => hay.includes(w)); })
     : templates;
-  res.render('library/index', { title: res.locals.tr('Plantillas de documentos', 'Document templates'), templates, shown: new Set(shown.map((t) => t.id)), q, categories: tpl.categories, myDocs, myCount });
+  res.render('library/index', { title: res.locals.tr('Plantillas de documentos', 'Document templates', 'Dokumentvorlagen'), templates, shown: new Set(shown.map((t) => t.id)), q, categories: tpl.categories, myDocs, myCount });
 });
 
 // Validation errors, each tied to its field so the form can show it in place.
@@ -118,7 +118,7 @@ pub.post('/plantillas/:id', sec.requireAuth, (req, res) => {
   if (!t) return notFound(res);
   const { values, errors } = validateFields(t, req.body);
   if (get('SELECT COUNT(*) AS n FROM generated_docs WHERE user_id = ?', req.user.id).n >= MAX_DOCS_PER_USER)
-    errors.push({ es: 'Alcanzó el máximo de documentos guardados. Elimine alguno para continuar.', en: 'You reached the maximum number of saved documents. Delete one to continue.' });
+    errors.push({ es: 'Alcanzó el máximo de documentos guardados. Elimine alguno para continuar.', en: 'You reached the maximum number of saved documents. Delete one to continue.', de: 'Sie haben die Höchstzahl gespeicherter Dokumente erreicht. Löschen Sie eines, um fortzufahren.' });
   if (errors.length) return formView(req, res, 400, t, values, errors);
   const { id } = run(
     'INSERT INTO generated_docs (user_id, template_id, title, data, html, created_at, updated_at) VALUES (?,?,?,?,?,?,?)',
@@ -130,7 +130,7 @@ pub.post('/plantillas/:id', sec.requireAuth, (req, res) => {
     now(),
     now()
   );
-  res.flash('ok', 'Documento creado. Revíselo antes de firmarlo.', 'Document created. Review it before signing.');
+  res.flash('ok', 'Documento creado. Revíselo antes de firmarlo.', 'Document created. Review it before signing.', 'Dokument erstellt. Prüfen Sie es, bevor Sie es unterschreiben.');
   res.redirect(`/documentos/${id}`);
 });
 
@@ -166,13 +166,13 @@ docs.post('/:id/editar', ownDoc, (req, res) => {
   const { values, errors } = validateFields(t, req.body);
   if (errors.length) return formView(req, res, 400, t, values, errors, req.doc);
   run('UPDATE generated_docs SET title = ?, data = ?, html = ?, updated_at = ? WHERE id = ?', tpl.docTitle(t, values), JSON.stringify(values), tpl.renderHtml(t, values), now(), req.doc.id);
-  res.flash('ok', 'Documento actualizado.', 'Document updated.');
+  res.flash('ok', 'Documento actualizado.', 'Document updated.', 'Dokument aktualisiert.');
   res.redirect(`/documentos/${req.doc.id}`);
 });
 
 docs.post('/:id/eliminar', ownDoc, (req, res) => {
   run('DELETE FROM generated_docs WHERE id = ?', req.doc.id);
-  res.flash('ok', 'Documento eliminado.', 'Document deleted.');
+  res.flash('ok', 'Documento eliminado.', 'Document deleted.', 'Dokument gelöscht.');
   res.redirect(isAdmin(req) ? '/plantillas' : '/portal#documentos');
 });
 
@@ -191,7 +191,7 @@ docs.post('/:id/revision', ownDoc, (req, res) => {
     // addDocument expects the latin1-decoded name multer produces.
     { originalname: Buffer.from(original, 'utf8').toString('latin1'), filename: stored, path: file, mimetype: 'application/msword', size: fs.statSync(file).size }
   );
-  res.flash('ok', 'Enviamos su documento a un abogado. Le responderá aquí con la cotización de la revisión.', 'We sent your document to a lawyer, who will reply here with a quote for the review.');
+  res.flash('ok', 'Enviamos su documento a un abogado. Le responderá aquí con la cotización de la revisión.', 'We sent your document to a lawyer, who will reply here with a quote for the review.', 'Wir haben Ihr Dokument an das LeoDO-Anwaltsteam gesendet. Sie erhalten hier ein Angebot für die Prüfung.');
   res.redirect(`/portal/casos/${caseId}`);
 });
 
@@ -200,7 +200,7 @@ const admin = express.Router();
 
 admin.get('/plantillas', (req, res) => {
   const usage = Object.fromEntries(all('SELECT template_id, COUNT(*) AS n FROM generated_docs GROUP BY template_id').map((r) => [r.template_id, r.n]));
-  res.render('admin/templates', { title: res.locals.tr('Plantillas', 'Templates'), templates: tpl.listTemplates({ publishedOnly: false }), categories: tpl.categories, usage });
+  res.render('admin/templates', { title: res.locals.tr('Plantillas', 'Templates', 'Vorlagen'), templates: tpl.listTemplates({ publishedOnly: false }), categories: tpl.categories, usage });
 });
 
 // Publish or unpublish several templates at once (keeps any edited text).
@@ -214,9 +214,9 @@ admin.post('/plantillas', (req, res) => {
     tpl.saveState(id, { published: publish, body: t.edited ? t.body : null }, req.user.id);
     n++;
   }
-  if (!n) res.flash('warn', 'No marcó ninguna plantilla. Marque las casillas de las que quiere publicar o retirar.', 'No template was selected. Tick the ones you want to publish or unpublish.');
-  else if (n === 1) res.flash('ok', publish ? '1 plantilla publicada.' : '1 plantilla retirada.', publish ? '1 template published.' : '1 template unpublished.');
-  else res.flash('ok', `${n} ${publish ? 'plantillas publicadas' : 'plantillas retiradas'}.`, `${n} templates ${publish ? 'published' : 'unpublished'}.`);
+  if (!n) res.flash('warn', 'No marcó ninguna plantilla. Marque las casillas de las que quiere publicar o retirar.', 'No template was selected. Tick the ones you want to publish or unpublish.', 'Keine Vorlage ausgewählt. Markieren Sie die Vorlagen, die Sie veröffentlichen oder zurückziehen möchten.');
+  else if (n === 1) res.flash('ok', publish ? '1 plantilla publicada.' : '1 plantilla retirada.', publish ? '1 template published.' : '1 template unpublished.', publish ? '1 Vorlage veröffentlicht.' : '1 Vorlage zurückgezogen.');
+  else res.flash('ok', `${n} ${publish ? 'plantillas publicadas' : 'plantillas retiradas'}.`, `${n} templates ${publish ? 'published' : 'unpublished'}.`, `${n} Vorlagen ${publish ? 'veröffentlicht' : 'zurückgezogen'}.`);
   res.redirect('/admin/plantillas');
 });
 
@@ -233,10 +233,10 @@ function syntaxErrors(body) {
   const opens = (body.match(/\{\{#if \w+\}\}/g) || []).length;
   const closes = (body.match(/\{\{\/if\}\}/g) || []).length;
   if (opens !== closes)
-    errors.push({ es: `Hay ${opens} «{{#if …}}» y ${closes} «{{/if}}»: cada pasaje condicional debe abrirse y cerrarse.`, en: `There are ${opens} "{{#if …}}" and ${closes} "{{/if}}": every conditional passage must be opened and closed.` });
+    errors.push({ es: `Hay ${opens} «{{#if …}}» y ${closes} «{{/if}}»: cada pasaje condicional debe abrirse y cerrarse.`, en: `There are ${opens} "{{#if …}}" and ${closes} "{{/if}}": every conditional passage must be opened and closed.`, de: `Es gibt ${opens}-mal „{{#if …}}“ und ${closes}-mal „{{/if}}“: Jeder bedingte Abschnitt muss geöffnet und geschlossen werden.` });
   const left = body.replace(/\{\{#if \w+\}\}|\{\{\/if\}\}|\{\{\w+(\|upper)?\}\}/g, '');
   const stray = left.match(/\{\{[^}]{0,30}\}?\}?|\}\}/);
-  if (stray) errors.push({ es: `Hay llaves mal escritas cerca de «${stray[0]}». Un campo se escribe así: {{campo}}.`, en: `There are malformed braces near "${stray[0]}". A field is written like this: {{field}}.` });
+  if (stray) errors.push({ es: `Hay llaves mal escritas cerca de «${stray[0]}». Un campo se escribe así: {{campo}}.`, en: `There are malformed braces near "${stray[0]}". A field is written like this: {{field}}.`, de: `Fehlerhafte geschweifte Klammern bei „${stray[0]}“. Ein Feld wird so geschrieben: {{feld}}.` });
   return errors;
 }
 
@@ -273,21 +273,21 @@ admin.post('/plantillas/:id', (req, res) => {
   const original = tpl.defs.find((d) => d.id === t.id).body;
   if (req.body.action === 'reset') {
     tpl.saveState(t.id, { published: false, body: null }, req.user.id);
-    res.flash('ok', 'Texto original restaurado. La plantilla quedó sin publicar.', 'Original text restored. The template is now unpublished.');
+    res.flash('ok', 'Texto original restaurado. La plantilla quedó sin publicar.', 'Original text restored. The template is now unpublished.', 'Originaltext wiederhergestellt. Die Vorlage ist jetzt nicht veröffentlicht.');
     return res.redirect(`/admin/plantillas/${t.id}`);
   }
   const body = String(req.body.body || '').replace(/\r\n/g, '\n').trim().slice(0, 40000);
   const unknown = tpl.unknownPlaceholders(t, body);
   const errors = [];
-  if (body.length < 50) errors.push({ es: 'El texto está vacío o es demasiado corto.', en: 'The text is empty or too short.' });
-  if (unknown.length) errors.push({ es: `Campos que no existen en esta plantilla: ${unknown.join(', ')}.`, en: `Fields that do not exist in this template: ${unknown.join(', ')}.` });
+  if (body.length < 50) errors.push({ es: 'El texto está vacío o es demasiado corto.', en: 'The text is empty or too short.', de: 'Der Text ist leer oder zu kurz.' });
+  if (unknown.length) errors.push({ es: `Campos que no existen en esta plantilla: ${unknown.join(', ')}.`, en: `Fields that do not exist in this template: ${unknown.join(', ')}.`, de: `Felder, die es in dieser Vorlage nicht gibt: ${unknown.join(', ')}.` });
   errors.push(...syntaxErrors(body));
   if (errors.length) return editView(req, res, 400, t, body, errors, true);
   // Preview only: nothing is saved and clients keep seeing the current text.
   if (req.body.action === 'preview') return editView(req, res, 200, t, body, [], body !== t.body.trim());
   const published = req.body.action === 'publish' ? true : req.body.action === 'unpublish' ? false : t.published;
   tpl.saveState(t.id, { published, body: body === original.trim() ? null : body }, req.user.id);
-  res.flash('ok', published ? 'Guardada. La plantilla está publicada.' : 'Guardada. La plantilla no está publicada.', published ? 'Saved. The template is published.' : 'Saved. The template is not published.');
+  res.flash('ok', published ? 'Guardada. La plantilla está publicada.' : 'Guardada. La plantilla no está publicada.', published ? 'Saved. The template is published.' : 'Saved. The template is not published.', published ? 'Gespeichert. Die Vorlage ist veröffentlicht.' : 'Gespeichert. Die Vorlage ist nicht veröffentlicht.');
   res.redirect(`/admin/plantillas/${t.id}`);
 });
 

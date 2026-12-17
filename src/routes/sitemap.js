@@ -8,6 +8,7 @@ const ai = require('../ai-review');
 const tpl = require('../templates');
 const sec = require('../security');
 const { BASE_URL } = require('../notify');
+const i18n = require('../i18n');
 
 const r = express.Router();
 
@@ -96,8 +97,7 @@ r.get('/sitemap.xml', (req, res) => {
         `    <loc>${xml(loc)}</loc>`,
         ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
         // The same alternates the page itself prints (src/seo.js): Spanish is the bare address.
-        alt('es', loc),
-        alt('en', `${loc}?hl=en`),
+        ...i18n.LIVE.map((l) => alt(l, l === 'es' ? loc : `${loc}?hl=${l}`)),
         alt('x-default', loc),
         '  </url>',
       ].join('\n');
