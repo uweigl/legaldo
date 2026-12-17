@@ -4551,3 +4551,7 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
 }
 .c1-who .who-q { display: flex; align-items: center; gap: 0.6rem; font-size: 1.12rem; margin: 0 0 0.9rem; }
 .c1-who .who-q::before { content: "👇"; font-size: 1.2rem; }
+/* Prices on a white band, so the sand sections do not run together */
+.c1-prices { position: relative; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.c1-prices .price-card { background: linear-gradient(180deg, #fff 0%, #fffdf7 100%); }
+@media (min-width: 761px) { .c1-prices { padding-bottom: 3rem; } .c1-who { padding-top: 3rem; } }
