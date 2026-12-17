@@ -28,7 +28,10 @@ module.exports = {
   email: 'contacto@example.com',
   phoneDisplay: '+1 (809) 000-0000',
   whatsapp: '18090000000', // digits only, with country code
-  address: 'Santo Domingo, República Dominicana',
+  // The firm's official address and office. Add the suite or floor number once the space is assigned.
+  address: 'Acrópolis Center, Av. Winston Churchill, Santo Domingo, República Dominicana',
+  street: 'Acrópolis Center, Av. Winston Churchill',
+  city: 'Santo Domingo',
   rnc: '[RNC]',
 
   // The Dominican Republic is UTC-4 all year (no daylight saving).

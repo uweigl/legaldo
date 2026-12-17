@@ -60,8 +60,8 @@ function legalService(lang, has, place) {
     image: `${BASE_URL}/img/logo-mark.svg`,
     areaServed,
     availableLanguage: ['es', 'en'],
-    // Only the country: the firm is digital and config/firm.js holds no verified street address.
-    address: { '@type': 'PostalAddress', addressCountry: 'DO' },
+    // The building and avenue from config/firm.js; the suite is added there once the office is assigned.
+    address: { '@type': 'PostalAddress', streetAddress: firm.street, addressLocality: firm.city, addressCountry: 'DO' },
     telephone: has.phone ? `+${String(firm.whatsapp).replace(/\D/g, '')}` : undefined,
     email: has.email ? firm.email : undefined,
     employee: lawyer(has),
