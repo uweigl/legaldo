@@ -4439,7 +4439,9 @@
   "mi esposo murió y quiero poner la casa a mi nombre",
   "el banco no nos presta porque el título está a nombre de un difunto",
   "the house is still in my late father's name",
-  "how do heirs get the property title transferred"
+  "how do heirs get the property title transferred",
+  "my father died and left a house in his name",
+  "the house is still in my late mother's name"
  ],
  "inmueble-hipotecado-venta": [
   "quiero vender mi casa y todavía debo al banco",
@@ -5712,7 +5714,9 @@
   "exhumar para hacer ADN",
   "el bebé nació después de que murió el papá",
   "my father died without acknowledging me",
-  "paternity test after death in the Dominican Republic"
+  "paternity test after death in the Dominican Republic",
+  "my father died and never acknowledged me",
+  "my dad passed away and never recognized me as his child"
  ],
  "penal-economico": [
   "la fiscalía investiga a mi empresa",
@@ -7515,7 +7519,10 @@
   "mi esposo murió sin testamento",
   "quiénes son los herederos si no hay hijos",
   "my father passed away in the Dominican Republic, how do we handle inheritance",
-  "probate process in DR"
+  "probate process in DR",
+  "my father died and left a house",
+  "my mother passed away and left property and a bank account",
+  "my dad died, how do we divide what he left"
  ],
  "sucesion-antigua": [
   "mi abuelo murió hace 30 años y nunca se hizo la sucesión",

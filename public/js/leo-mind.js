@@ -80,7 +80,7 @@
     ['confusion', 0.7, /\b(no se que|no se como|no se si|no entiendo|no tengo idea|confundid\w*|perdid[oa] con|que debo hacer|que hago|por donde empez\w*|i do not know|i don't know|not sure (what|how|if)|confused|no idea|what should i do|where do i start)/g],
     ['shame', 0.8, /\b(verguenza|me da pena|apenad\w*|culpa mia|fue mi culpa|error mio|me equivoque|que tonto|que tonta|ashamed|embarrass\w*|my fault|i messed up|stupid of me)/g],
     ['joy', 1.0, /\b(casar\w*|boda|me caso|nos casamos|matrimonio|bebe|nacio|embaraz\w*|adopt\w*|adopcion|primera casa|comprar (mi|una|nuestra) casa|me gradu\w*|felic\w*|content[oa]|emocionad\w*|wedding|getting married|engaged|baby|newborn|adopt\w*|first home|graduat\w*|thrilled|excited)/g],
-    ['dream', 0.9, /\b(mi (propia )?empresa|mi (propio )?negocio|emprend\w*|abrir (un|una|mi)|mi marca|mi proyecto|startup|invertir|my (own )?business|my company|my brand|start(ing)? a (business|company)|my project)/g],
+    ['dream', 0.9, /\b(mi (propia )?empresa|mi (propio )?negocio|emprend\w*|abrir (un|una|mi) (negocio|empresa|compania|tienda|restaurante|colmado|salon|local|marca)|mi marca|mi proyecto|startup|invertir|my (own )?business|my company|my brand|start(ing)? a (business|company)|my project)/g],
     ['family', 0.5, /\b(mi hij[oa]|mis hij[oa]s|mi mama|mi papa|mi madre|mi padre|mi abuel[oa]|mi espos[oa]|mi herman[oa]|my (son|daughter|kids|children|mother|father|mom|dad|husband|wife|grandmother|grandfather))/g],
     ['gratitude', 0.6, /\b(gracias|agradec\w*|muy amable|que bueno que|thank you|thanks|grateful|appreciate)/g],
     ['hope', 0.5, /\b(ojala|espero que|esperamos|confio|tengo fe|sueno con|hopefully|i hope|we hope|looking forward)/g]

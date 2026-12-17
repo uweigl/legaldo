@@ -50,5 +50,5 @@ test('leo reads German: the German tuning set does not slip', () => {
 });
 test('leo reads German: the held-out German set does not slip', () => {
   const s = share('./fixtures-leo-gold-de2.json');
-  assert.ok(s >= 0.52, 'top-2 share ' + s.toFixed(3));
+  assert.ok(s >= 0.54, 'top-2 share ' + s.toFixed(3));
 });
