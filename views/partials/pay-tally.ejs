@@ -1,8 +1,8 @@
 <%# One calm line: what the client has paid and what is left, once they have hired the firm. %>
 <% const t = payTally(c), m = (n) => money(n, t.currency), tag = locals.inline ? 'span' : 'p'; %>
 <<%= tag %> class="pay-tally<%= locals.inline ? " pay-tally-inline" : "" %><%= t.open === 0 && !t.checking ? ' pay-tally-done' : '' %>">
-<% if (t.open === 0 && !t.checking) { %>✅ <%= tr('Honorarios pagados', 'Fee paid') %>: <strong><%= m(t.paid) %></strong>
-<% } else if (t.open == null) { %>💰 <%= tr('Anticipo pagado', 'Advance paid') %>: <strong><%= m(t.paid) %></strong> · <%= (t.deal ? tr('el resto depende del valor de la operación', 'the rest depends on the value of the transaction') : tr('el resto depende de lo que se recupere', 'the rest depends on what is recovered')) %>
-<% } else { %>💰 <%= tr('Pagado', 'Paid') %>: <strong><%= m(t.paid) %></strong><% if (t.total != null) { %> <%= tr('de', 'of') %> <%= m(t.total) %><% } %> · <%= t.phase === 'between' ? tr('Al terminar', 'When finished') : tr('Pendiente', 'Still to pay') %>: <strong><%= m(t.open) %></strong><% } %>
-<% if (t.checking) { %> · 🔎 <%= tr('verificando su comprobante', 'checking your receipt') %><% } %>
+<% if (t.open === 0 && !t.checking) { %>✅ <%= tr('Honorarios pagados', 'Fee paid', 'Honorar bezahlt') %>: <strong><%= m(t.paid) %></strong>
+<% } else if (t.open == null) { %>💰 <%= tr('Anticipo pagado', 'Advance paid', 'Vorschuss bezahlt') %>: <strong><%= m(t.paid) %></strong> · <%= (t.deal ? tr('el resto depende del valor de la operación', 'the rest depends on the value of the transaction', 'der Rest hängt vom Wert des Geschäfts ab') : tr('el resto depende de lo que se recupere', 'the rest depends on what is recovered', 'der Rest hängt vom beigetriebenen Betrag ab')) %>
+<% } else { %>💰 <%= tr('Pagado', 'Paid', 'Bezahlt') %>: <strong><%= m(t.paid) %></strong><% if (t.total != null) { %> <%= tr('de', 'of', 'von') %> <%= m(t.total) %><% } %> · <%= t.phase === 'between' ? tr('Al terminar', 'When finished', 'Bei Abschluss') : tr('Pendiente', 'Still to pay', 'Noch offen') %>: <strong><%= m(t.open) %></strong><% } %>
+<% if (t.checking) { %> · 🔎 <%= tr('verificando su comprobante', 'checking your receipt', 'Ihr Beleg wird geprüft') %><% } %>
 </<%= tag %>>

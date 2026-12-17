@@ -7,21 +7,21 @@
   <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
   <div class="wrap hero-grid">
     <div>
-      <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st') %></span><%= L(firm.claim) %></p>
-      <h1><%= tr('Su abogado dominicano, sin filas ni traslados.', 'Your Dominican lawyer, without the trip.') %></h1>
-      <p class="lead"><%= tr('Empresas, marcas, contratos, propiedades, familia y herencias resueltos en línea por un abogado colegiado.', 'Companies, trademarks, contracts, property, family and inheritance handled online by a licensed attorney.') %> <span class="c1-wide"><%= tr('Precio claro antes de empezar y seguimiento de su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'A clear price before you start and step-by-step tracking of your case, whether you live in Santo Domingo, New York or Madrid.') %></span></p>
+      <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st', '1.') %></span><%= L(firm.claim) %></p>
+      <h1><%= tr('Su abogado dominicano, sin filas ni traslados.', 'Your Dominican lawyer, without the trip.', 'Ihre dominikanische Kanzlei, ohne Warteschlangen und Anfahrt.') %></h1>
+      <p class="lead"><%= tr('Empresas, marcas, contratos, propiedades, familia y herencias resueltos en línea por un abogado colegiado.', 'Companies, trademarks, contracts, property, family and inheritance handled online by a licensed attorney.', 'Unternehmen, Marken, Verträge, Immobilien, Familie und Erbschaften, online erledigt von einem zugelassenen Anwalt oder einer zugelassenen Anwältin.') %> <span class="c1-wide"><%= tr('Precio claro antes de empezar y seguimiento de su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'A clear price before you start and step-by-step tracking of your case, whether you live in Santo Domingo, New York or Madrid.', 'Ein klarer Preis vor dem Start und Ihr Fall Schritt für Schritt verfolgt, ob Sie in Santo Domingo, New York oder Berlin leben.') %></span></p>
       <p class="actions c1-actions">
-        <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
-        <a class="btn btn-ghost btn-large c1-second" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+        <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
+        <a class="btn btn-ghost btn-large c1-second" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
       </p>
       <%- include('partials/lawyer-line') %>
-      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.') %></p>
-      <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
+      <p class="hero-note"><%= tr('Enviar su caso no tiene costo ni compromiso. Lo recibimos a cualquier hora, todos los días.', 'Sending your case is free and without obligation. We take it in at any hour, every day.', 'Das Senden Ihres Falls ist kostenlos und unverbindlich. Wir nehmen ihn jederzeit entgegen, an jedem Tag.') %></p>
+      <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.', 'Es ist {t}, und das Digitale Büro ist weiterhin geöffnet. Sie müssen nicht bis morgen warten.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.', 'Es ist {d}, und wir sind geöffnet: Senden Sie Ihren Fall jetzt.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.', 'Es ist {t}. Beginnen Sie, bevor jede andere Kanzlei öffnet.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
       <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
-      <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time') %>">🌎 <span></span></p>
-      <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
-      <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss') %>">✕</button></p>
-      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de LeoDO. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the LeoDO owl. I walk with you step by step, from your first question to your final document.') }) %>
+      <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
+      <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
+      <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?', 'Interessieren Sie sich noch für „{s}“?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off', 'Dort weitermachen, wo ich aufgehört habe') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss', 'Ausblenden') %>">✕</button></p>
+      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de LeoDO. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the LeoDO owl. I walk with you step by step, from your first question to your final document.', 'Ich bin ' + firm.mascot + ', die Eule von LeoDO. Ich begleite Sie Schritt für Schritt, von Ihrer ersten Frage bis zu Ihrem fertigen Dokument.') }) %>
     </div>
 
     <div class="stage" data-stage>
@@ -30,17 +30,17 @@
       <span class="float f3" aria-hidden="true"><img src="/img/area-familia.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="float f4" aria-hidden="true"><img src="/img/area-pi.svg" alt="" width="56" height="56" loading="lazy"></span>
       <span class="float f5" aria-hidden="true"><img src="/img/area-contratos.svg" alt="" width="56" height="56" loading="lazy"></span>
-    <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking') %>">
-      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-0142 <span class="tag"><%= tr('Ejemplo', 'Example') %></span></p>
-      <p class="case-card-title"><%= tr('Compraventa y transferencia de título', 'Purchase and title transfer') %></p>
+    <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
+      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-0142 <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
+      <p class="case-card-title"><%= tr('Compraventa y transferencia de título', 'Purchase and title transfer', 'Kauf und Eigentumsübertragung') %></p>
       <ol class="mini-steps">
-        <li class="done"><span><%= tr('Caso recibido', 'Case received') %></span><time><%= tr('3 mar', 'Mar 3') %></time></li>
-        <li class="done"><span><%= tr('Título verificado, sin gravámenes', 'Title verified, no liens') %></span><time><%= tr('7 mar', 'Mar 7') %></time></li>
-        <li class="done"><span><%= tr('Contrato firmado', 'Contract signed') %></span><time><%= tr('12 mar', 'Mar 12') %></time></li>
-        <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII') %></span><time><%= tr('Hoy', 'Today') %></time></li>
-        <li><span><%= tr('Título a su nombre', 'Title in your name') %></span><time></time></li>
+        <li class="done"><span><%= tr('Caso recibido', 'Case received', 'Fall eingegangen') %></span><time><%= tr('3 mar', 'Mar 3', '3. März') %></time></li>
+        <li class="done"><span><%= tr('Título verificado, sin gravámenes', 'Title verified, no liens', 'Eigentumstitel geprüft, keine Belastungen') %></span><time><%= tr('7 mar', 'Mar 7', '7. März') %></time></li>
+        <li class="done"><span><%= tr('Contrato firmado', 'Contract signed', 'Vertrag unterschrieben') %></span><time><%= tr('12 mar', 'Mar 12', '12. März') %></time></li>
+        <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII', 'Übertragungssteuer bei der DGII bezahlt') %></span><time><%= tr('Hoy', 'Today', 'Heute') %></time></li>
+        <li><span><%= tr('Título a su nombre', 'Title in your name', 'Eigentumstitel auf Ihren Namen') %></span><time></time></li>
       </ol>
-      <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.') %></p>
+      <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.', 'So sehen Sie es in Ihrem Digitalen Büro.') %></p>
     </aside>
     </div>
   </div>
@@ -48,35 +48,35 @@
 
 <section class="trust c1-trust">
   <ul class="wrap trust-list">
-    <li><strong><%= tr('Abogados colegiados', 'Licensed lawyers') %></strong><%= tr('Revisan y firman cada caso', 'They review and sign every case') %></li>
-    <li><strong><%= tr('Precios publicados', 'Published prices') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire') %></li>
-    <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su Oficina Digital', 'Documents, messages and progress in your Digital Office') %></li>
-    <li><strong><%= tr('Confidencial', 'Confidential') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data') %></li>
+    <li><strong><%= tr('Abogados colegiados', 'Licensed lawyers', 'Zugelassene Anwälte') %></strong><%= tr('Revisan y firman cada caso', 'They review and sign every case', 'Sie prüfen und unterschreiben jeden Fall') %></li>
+    <li><strong><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire', 'Sie kennen die Kosten vor der Beauftragung') %></li>
+    <li><strong><%= tr('Todo en línea', 'Everything online', 'Alles online') %></strong><%= tr('Documentos, mensajes y avances en su Oficina Digital', 'Documents, messages and progress in your Digital Office', 'Dokumente, Nachrichten und Fortschritte in Ihrem Digitalen Büro') %></li>
+    <li><strong><%= tr('Confidencial', 'Confidential', 'Vertraulich') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data', 'Anwaltliche Schweigepflicht und geschützte Daten') %></li>
   </ul>
   <%# Facts a visitor can check for themselves. A detail still holding its placeholder in config/firm.js is left out (src/ready.js) %>
-  <ul class="wrap proof-line" aria-label="<%= tr('Datos de la firma que usted puede comprobar', 'Firm details you can check') %>">
+  <ul class="wrap proof-line" aria-label="<%= tr('Datos de la firma que usted puede comprobar', 'Firm details you can check', 'Angaben zur Kanzlei, die Sie prüfen können') %>">
     <li><span aria-hidden="true">📍</span> <%= firm.address %></li>
     <% if (has.bar) { %><li><span aria-hidden="true">⚖️</span> <%= firm.lawyer.bar %></li><% } %>
     <% if (has.rnc) { %><li><span aria-hidden="true">🧾</span> RNC <%= firm.rnc %></li><% } %>
-    <li><span aria-hidden="true">🔏</span> <a href="/verificar"><%= tr('Verifique un documento firmado por nosotros', 'Verify a document we signed') %></a></li>
-    <li><span aria-hidden="true">🔒</span> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a></li>
+    <li><span aria-hidden="true">🔏</span> <a href="/verificar"><%= tr('Verifique un documento firmado por nosotros', 'Verify a document we signed', 'Prüfen Sie ein von uns unterschriebenes Dokument') %></a></li>
+    <li><span aria-hidden="true">🔒</span> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a></li>
   </ul>
 </section>
 
 <section class="section wrap c1-who<%= profile ? ' c1-who-set' : '' %>">
   <div class="split"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320" loading="lazy">
-  <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office') %></h2>
-  <p class="lead"><%= tr('Su abogado de LeoDO está en Santo Domingo; usted puede estar en cualquier parte.', 'Your LeoDO lawyer is in Santo Domingo; you can be anywhere.') %></p></div></div>
+  <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office', 'Gemacht für alle, die keinen Vormittag in einem Büro verlieren können') %></h2>
+  <p class="lead"><%= tr('Su abogado de LeoDO está en Santo Domingo; usted puede estar en cualquier parte.', 'Your LeoDO lawyer is in Santo Domingo; you can be anywhere.', 'Das LeoDO-Anwaltsteam sitzt in Santo Domingo; Sie können überall sein.') %></p></div></div>
   <form method="post" action="/perfil" class="who" id="quien">
     <%- csrfField %>
-    <p class="who-q"><strong><%= tr('¿Cuál es su caso? Elija uno y le mostramos primero lo que le sirve.', 'Which one are you? Pick one and we will show what suits you first.') %></strong></p>
+    <p class="who-q"><strong><%= tr('¿Cuál es su caso? Elija uno y le mostramos primero lo que le sirve.', 'Which one are you? Pick one and we will show what suits you first.', 'Was trifft auf Sie zu? Wählen Sie, und wir zeigen Ihnen zuerst, was Ihnen hilft.') %></strong></p>
     <div class="grid-4">
       <% Object.keys(profiles).forEach((k) => { const p = profiles[k]; %>
       <button class="card card-flat who-card<%= profile && profile.key === k ? ' is-me' : '' %>" type="submit" name="perfil" value="<%= k %>" aria-pressed="<%= profile && profile.key === k ? 'true' : 'false' %>">
         <img class="area-icon" src="/img/<%= p.icon %>.svg" alt="" width="56" height="56" loading="lazy">
         <span class="who-name"><%= L(p.name) %></span>
         <span class="who-lead"><%= L(p.lead) %></span>
-        <span class="who-pick"><%= profile && profile.key === k ? tr('✓ Elegido', '✓ Chosen') : tr('Este soy yo →', 'This is me →') %></span>
+        <span class="who-pick"><%= profile && profile.key === k ? tr('✓ Elegido', '✓ Chosen', '✓ Gewählt') : tr('Este soy yo →', 'This is me →', 'Das bin ich →') %></span>
       </button>
       <% }) %>
     </div>
@@ -86,8 +86,8 @@
 <%- include('partials/para-usted') %>
 
 <section class="section wrap c1-areas" id="areas">
-  <h2><%= tr('En qué le ayudamos', 'What we help with') %></h2>
-  <div class="grid-4" id="areas-lista" data-c1-more="<%= tr('Ver todas las áreas', 'See all areas') %>">
+  <h2><%= tr('En qué le ayudamos', 'What we help with', 'Wobei wir helfen') %></h2>
+  <div class="grid-4" id="areas-lista" data-c1-more="<%= tr('Ver todas las áreas', 'See all areas', 'Alle Rechtsgebiete ansehen') %>">
     <% services.areas.forEach((a) => { %>
       <article class="card">
         <img class="area-icon" src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56" loading="lazy">
@@ -98,7 +98,7 @@
             <li><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></li>
           <% }) %>
         </ul>
-        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices') %><span class="sr-only">: <%= L(a.name) %></span> <span aria-hidden="true">→</span></a></p>
+        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver servicios y precios', 'See services and prices', 'Leistungen und Preise ansehen') %><span class="sr-only">: <%= L(a.name) %></span> <span aria-hidden="true">→</span></a></p>
       </article>
     <% }) %>
   </div>
@@ -107,30 +107,30 @@
 <section class="section band c1-how" id="como-funciona">
   <div class="wrap">
     <div class="split"><div>
-    <h2><%= tr('Cómo funciona', 'How it works') %></h2>
-    <p class="lead"><%= tr('Cuatro pasos, todos desde su teléfono o computadora.', 'Four steps, all from your phone or computer.') %></p></div>
+    <h2><%= tr('Cómo funciona', 'How it works', 'So funktioniert es') %></h2>
+    <p class="lead"><%= tr('Cuatro pasos, todos desde su teléfono o computadora.', 'Four steps, all from your phone or computer.', 'Vier Schritte, alle von Ihrem Telefon oder Computer aus.') %></p></div>
     <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320" loading="lazy"></div>
     <div class="steps-wrap"><img class="steps-leo" src="/img/mascota-guia.svg" alt="" width="84" height="84" loading="lazy">
     <ol class="steps">
       <li>
         <img class="step-icon" src="/img/paso-1.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Cuéntenos su caso', 'Tell us about your case') %></h3>
-        <p><%= tr('Llene un formulario de cinco minutos. Se crea su Oficina Digital privada al instante.', 'Fill in a five-minute form. Your private Digital Office is created instantly.') %></p>
+        <h3><%= tr('Cuéntenos su caso', 'Tell us about your case', 'Schildern Sie uns Ihren Fall') %></h3>
+        <p><%= tr('Llene un formulario de cinco minutos. Se crea su Oficina Digital privada al instante.', 'Fill in a five-minute form. Your private Digital Office is created instantly.', 'Füllen Sie ein Formular in fünf Minuten aus. Ihr privates Digitales Büro wird sofort eingerichtet.') %></p>
       </li>
       <li>
         <img class="step-icon" src="/img/paso-2.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Confirme el precio', 'Confirm the price') %></h3>
-        <p><%= tr('El precio publicado es el que paga. Sin esperar cotización: contrate en el momento.', 'The published price is what you pay. No quote to wait for: hire on the spot.') %></p>
+        <h3><%= tr('Confirme el precio', 'Confirm the price', 'Preis bestätigen') %></h3>
+        <p><%= tr('El precio publicado es el que paga. Sin esperar cotización: contrate en el momento.', 'The published price is what you pay. No quote to wait for: hire on the spot.', 'Der veröffentlichte Preis ist der, den Sie zahlen. Kein Warten auf ein Angebot: Sie beauftragen sofort.') %></p>
       </li>
       <li>
         <img class="step-icon" src="/img/paso-3.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Suba sus documentos', 'Upload your documents') %></h3>
-        <p><%= tr('Desde el celular, con una foto o un PDF. Le decimos exactamente qué hace falta.', 'From your phone, with a photo or a PDF. We tell you exactly what is needed.') %></p>
+        <h3><%= tr('Suba sus documentos', 'Upload your documents', 'Dokumente hochladen') %></h3>
+        <p><%= tr('Desde el celular, con una foto o un PDF. Le decimos exactamente qué hace falta.', 'From your phone, with a photo or a PDF. We tell you exactly what is needed.', 'Vom Handy aus, mit einem Foto oder einer PDF. Wir sagen Ihnen genau, was nötig ist.') %></p>
       </li>
       <li>
         <img class="step-icon" src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Siga cada avance', 'Follow every step') %></h3>
-        <p><%= tr('Vea el estado de su caso y escriba a su abogado de LeoDO cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your LeoDO lawyer whenever you want, with no missed calls.') %></p>
+        <h3><%= tr('Siga cada avance', 'Follow every step', 'Jeden Fortschritt verfolgen') %></h3>
+        <p><%= tr('Vea el estado de su caso y escriba a su abogado de LeoDO cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your LeoDO lawyer whenever you want, with no missed calls.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem LeoDO-Anwaltsteam, wann Sie möchten, ohne verpasste Anrufe.') %></p>
       </li>
     </ol></div>
   </div>
@@ -138,47 +138,47 @@
 
 
 <section class="section wrap c1-pledges" id="compromisos">
-  <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises') %></p>
-  <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself') %></h2>
+  <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises', 'Keine Überraschungen') %></p>
+  <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself', 'Was Sie selbst prüfen können') %></h2>
   <ul class="pledges" data-c1-acc>
-    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first') %></strong><span><%= tr('Ve los honorarios en su Oficina Digital y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your Digital Office and accept it or not. Nothing starts or is charged without your acceptance.') %></span></li>
-    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.') %></span></li>
-    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a></span></li>
-    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first', 'Der Preis, schriftlich und vorab') %></strong><span><%= tr('Ve los honorarios en su Oficina Digital y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your Digital Office and accept it or not. Nothing starts or is charged without your acceptance.', 'Sie sehen das Honorar in Ihrem Digitalen Büro und nehmen es an oder nicht. Ohne Ihre Zustimmung beginnt nichts und wird nichts berechnet.') %></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded', 'Jeder Schritt wird festgehalten') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.', 'Nachrichten, Dokumente, Zahlungen und Unterschriften erscheinen mit Datum und Uhrzeit im Verlauf Ihres Falls.') %></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify', 'Unterschriften, die jeder prüfen kann') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.', 'Jedes unterschriebene Dokument hat einen digitalen Fingerabdruck.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document', 'Ein Dokument prüfen') %></a></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account', 'Sie sehen, wer Ihr Konto öffnet') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.', 'Ihr Konto zeigt jede Anmeldung und lässt Sie andere Sitzungen mit einem Tippen beenden.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a></span></li>
   </ul>
 </section>
 
 <%- include('partials/quotes') %>
 
 <section class="section wrap narrow" id="preguntas">
-  <h2><%= tr('Preguntas frecuentes', 'Common questions') %></h2>
+  <h2><%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></h2>
   <details>
-    <summary><%= tr('¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?') %></summary>
-    <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you in the quote and arrange the most convenient way to do it.') %></p>
+    <summary><%= tr('¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?', 'Muss ich wirklich nie in eine Kanzlei?') %></summary>
+    <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you in the quote and arrange the most convenient way to do it.', 'Beratung, Beauftragung, Dokumente und Verfolgung laufen online. Manche Rechtsakte verlangen Ihre Unterschrift vor einem Notar oder in einem Konsulat; dann sagen wir es Ihnen von Anfang an und organisieren den bequemsten Weg.') %></p>
   </details>
   <details>
-    <summary><%= tr('¿Qué incluyen los precios?', 'What do the prices include?') %></summary>
-    <p><%= tr('Los precios publicados son los honorarios de la firma: no hay que esperar una cotización. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) y los gastos de terceros, como notario o alguacil, son aparte y se los detallamos antes de cada pago. Todos los servicios publican sus honorarios: un monto fijo o, cuando dependen de una suma que aún no se conoce, un porcentaje.', 'Published prices are the firm’s fee: there is no quote to wait for. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) and third-party costs, such as a notary or process server, are separate and itemized before each payment. Every service publishes its fee: a fixed amount or, when it depends on a sum not yet known, a percentage.') %></p>
+    <summary><%= tr('¿Qué incluyen los precios?', 'What do the prices include?', 'Was ist in den Preisen enthalten?') %></summary>
+    <p><%= tr('Los precios publicados son los honorarios de la firma: no hay que esperar una cotización. Los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) y los gastos de terceros, como notario o alguacil, son aparte y se los detallamos antes de cada pago. Todos los servicios publican sus honorarios: un monto fijo o, cuando dependen de una suma que aún no se conoce, un porcentaje.', 'Published prices are the firm’s fee: there is no quote to wait for. Government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) and third-party costs, such as a notary or process server, are separate and itemized before each payment. Every service publishes its fee: a fixed amount or, when it depends on a sum not yet known, a percentage.', 'Die veröffentlichten Preise sind das Honorar der Kanzlei: Sie müssen auf kein Angebot warten. Steuern und Gebühren des Staates (DGII, ONAPI, Registro Mercantil, Registro de Títulos und andere) sowie Kosten Dritter, etwa für Notar oder Gerichtsvollzieher, kommen hinzu und werden vor jeder Zahlung einzeln aufgeführt. Jede Leistung veröffentlicht ihr Honorar: einen festen Betrag oder, wenn es von einer noch unbekannten Summe abhängt, einen Prozentsatz.') %></p>
   </details>
   <details>
-    <summary><%= tr('¿Cómo pago?', 'How do I pay?') %></summary>
-    <p><%= tr('Por transferencia bancaria. Al confirmar la contratación verá las instrucciones en su Oficina Digital y podrá subir el comprobante ahí mismo.', 'By bank transfer. When you confirm, you will see the instructions in your Digital Office and can upload the proof of payment right there.') %></p>
+    <summary><%= tr('¿Cómo pago?', 'How do I pay?', 'Wie bezahle ich?') %></summary>
+    <p><%= tr('Por transferencia bancaria. Al confirmar la contratación verá las instrucciones en su Oficina Digital y podrá subir el comprobante ahí mismo.', 'By bank transfer. When you confirm, you will see the instructions in your Digital Office and can upload the proof of payment right there.', 'Per Banküberweisung. Wenn Sie die Beauftragung bestätigen, sehen Sie die Anweisungen in Ihrem Digitalen Büro und können den Zahlungsbeleg direkt dort hochladen.') %></p>
   </details>
   <details>
-    <summary><%= tr('¿Mi información está segura?', 'Is my information safe?') %></summary>
-    <p><%= tr('Sus documentos solo los ven usted y su abogado de LeoDO. Todo lo que comparte está amparado por el secreto profesional y lo tratamos conforme a la Ley 172-13 de protección de datos personales.', 'Your documents are visible only to you and your LeoDO lawyer. Everything you share is covered by attorney-client privilege and handled under Dominican Law 172-13 on personal data protection.') %></p>
+    <summary><%= tr('¿Mi información está segura?', 'Is my information safe?', 'Sind meine Daten sicher?') %></summary>
+    <p><%= tr('Sus documentos solo los ven usted y su abogado de LeoDO. Todo lo que comparte está amparado por el secreto profesional y lo tratamos conforme a la Ley 172-13 de protección de datos personales.', 'Your documents are visible only to you and your LeoDO lawyer. Everything you share is covered by attorney-client privilege and handled under Dominican Law 172-13 on personal data protection.', 'Ihre Dokumente sehen nur Sie und das LeoDO-Anwaltsteam. Alles, was Sie teilen, unterliegt der anwaltlichen Schweigepflicht und wird nach dem dominikanischen Datenschutzgesetz Ley 172-13 behandelt.') %></p>
   </details>
   <details>
-    <summary><%= tr('Vivo fuera del país, ¿en qué horario me atienden?', 'I live abroad. What hours are you available?') %></summary>
-    <p><%= tr('Al agendar, los horarios se muestran también en la hora de su ciudad. Los mensajes de la Oficina Digital puede enviarlos a cualquier hora.', 'When you book, times are also shown in your own city’s time. You can send Digital Office messages at any hour.') %></p>
+    <summary><%= tr('Vivo fuera del país, ¿en qué horario me atienden?', 'I live abroad. What hours are you available?', 'Ich lebe im Ausland. Zu welchen Zeiten sind Sie erreichbar?') %></summary>
+    <p><%= tr('Al agendar, los horarios se muestran también en la hora de su ciudad. Los mensajes de la Oficina Digital puede enviarlos a cualquier hora.', 'When you book, times are also shown in your own city’s time. You can send Digital Office messages at any hour.', 'Bei der Terminwahl werden die Zeiten auch in der Uhrzeit Ihrer Stadt angezeigt. Nachrichten im Digitalen Büro können Sie jederzeit senden.') %></p>
   </details>
 </section>
 
 <section class="cta cta-fun">
   <div class="wrap narrow center">
-    <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved') %></h2>
-    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.') %></p>
-    <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
+    <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved', 'Schildern Sie uns, was Sie lösen möchten') %></h2>
+    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.', 'Jetzt fünf Minuten. Ihr Fall geht sofort ein, zu jeder Uhrzeit, und das LeoDO-Anwaltsteam antwortet Ihnen klar in Ihrem Digitalen Büro.') %></p>
+    <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></p>
   </div>
 </section>
 

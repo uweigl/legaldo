@@ -1,26 +1,26 @@
 <div class="field">
-  <label for="name"><%= tr('Nombre completo', 'Full name') %></label>
+  <label for="name"><%= tr('Nombre completo', 'Full name', 'Vollständiger Name') %></label>
   <input id="name" name="name" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="<%= form.name || '' %>">
 </div>
 <div class="field-row">
   <div class="field">
-    <label for="email"><%= tr('Correo electrónico', 'Email') %></label>
+    <label for="email"><%= tr('Correo electrónico', 'Email', 'E-Mail') %></label>
     <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="<%= form.email || '' %>">
   </div>
   <div class="field">
-    <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+    <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone', 'WhatsApp oder Telefon') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
     <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint" value="<%= form.phone || '' %>">
-    <p class="hint" id="phone-hint"><%= tr('Con el código de país, por ejemplo +1 809 en República Dominicana.', 'With the country code, for example +1 809 in the Dominican Republic.') %></p>
+    <p class="hint" id="phone-hint"><%= tr('Con el código de país, por ejemplo +1 809 en República Dominicana.', 'With the country code, for example +1 809 in the Dominican Republic.', 'Mit Ländervorwahl, zum Beispiel +1 809 in der Dominikanischen Republik.') %></p>
   </div>
 </div>
 <div class="field-row">
   <div class="field">
-    <label for="country"><%= tr('País donde vive', 'Country where you live') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+    <label for="country"><%= tr('País donde vive', 'Country where you live', 'Land, in dem Sie leben') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
     <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= form.country || '' %>">
   </div>
   <div class="field">
-    <label for="password"><%= tr('Cree una contraseña', 'Create a password') %></label>
+    <label for="password"><%= tr('Cree una contraseña', 'Create a password', 'Passwort erstellen') %></label>
     <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
-    <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Con ella entrará a su Oficina Digital.', 'At least 10 characters. You will use it to open your Digital Office.') %></p>
+    <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Con ella entrará a su Oficina Digital.', 'At least 10 characters. You will use it to open your Digital Office.', 'Mindestens 10 Zeichen. Damit öffnen Sie Ihr Digitales Büro.') %></p>
   </div>
 </div>

@@ -122,7 +122,7 @@ app.use((req, res, next) => {
   // Labels read differently for the lawyer and for the client.
   const isAdmin = !!req.user && req.user.role === 'admin';
   const { L: LL, tr: TT } = res.locals;
-  if (isAdmin) res.locals.STATUSES = { ...res.locals.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client' } };
+  if (isAdmin) res.locals.STATUSES = { ...res.locals.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client', de: 'Wartet auf den Mandanten' } };
   res.locals.statusLabel = (s) => LL(res.locals.STATUSES[s]) || s;
   // Between hiring and the lawyer confirming payment the stored status is still "quoted"; say what is really happening.
   res.locals.payPlan = pay.plan;
@@ -132,18 +132,18 @@ app.use((req, res, next) => {
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
   res.locals.caseLabel = (c) =>
     c.status === 'quoted' && c.quote_accepted_at
-      ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified') : TT('Contratado', 'Hired')
+      ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified', 'Zahlung wird geprüft') : TT('Contratado', 'Hired', 'Beauftragt')
       : c.status === 'completed' && pay.plan(c).phase === 'balance'
-        ? c.balance_status === 'reported' ? TT('Completado · saldo en verificación', 'Completed · balance being verified') : TT('Completado · falta el saldo', 'Completed · balance pending')
+        ? c.balance_status === 'reported' ? TT('Completado · saldo en verificación', 'Completed · balance being verified', 'Abgeschlossen · Restbetrag wird geprüft') : TT('Completado · falta el saldo', 'Completed · balance pending', 'Abgeschlossen · Restbetrag ausstehend')
         : res.locals.statusLabel(c.status);
   const baseEvent = res.locals.eventLabel;
-  const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document' } };
+  const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement', de: 'Sie haben die Beauftragung bestätigt' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment', de: 'Sie haben Ihre Zahlung gemeldet' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document', de: 'Sie haben ein Dokument unterschrieben' } };
   res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? LL(MINE[e.kind]) : baseEvent(e));
   const cur = (req.user && req.user.currency) || (res.locals.profile && res.locals.profile.currency) || 'dop';
   res.locals.currency = cur;
   if (cur === 'usd') {
     const n = (v) => new Intl.NumberFormat('en-US').format(v);
-    res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : res.locals.tr('Le orientamos', 'We will guide you'));
+    res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : res.locals.tr('Le orientamos', 'We will guide you', 'Wir beraten Sie'));
   }
   next();
 });

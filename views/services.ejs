@@ -9,66 +9,66 @@
     const fee = price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '');
     const docs = s.docs.map(L), first = docs.slice(0, 2).join('; '), more = docs.length - 2;
     const asks = docs.length
-      ? tr('Le pediremos: ' + first + (more > 0 ? '; y ' + more + ' más' : '') + '.', 'We will ask for: ' + first + (more > 0 ? '; and ' + more + ' more' : '') + '.')
-      : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.');
-    return L(s.name) + ': ' + fee + '. ' + (s.time ? tr('Tiempo: ', 'Time: ') + low(L(s.time)) + '. ' : '') + asks;
+      ? tr('Le pediremos: ' + first + (more > 0 ? '; y ' + more + ' más' : '') + '.', 'We will ask for: ' + first + (more > 0 ? '; and ' + more + ' more' : '') + '.', 'Wir brauchen: ' + first + (more > 0 ? '; und ' + more + ' weitere' : '') + '.')
+      : tr('Le decimos qué hace falta al revisar su caso.', 'We tell you what is needed when we review your case.', 'Wir sagen Ihnen bei der Prüfung Ihres Falls, was nötig ist.');
+    return L(s.name) + ': ' + fee + '. ' + (s.time ? tr('Tiempo: ', 'Time: ', 'Dauer: ') + low(L(s.time)) + '. ' : '') + asks;
   };
 %>
 <section class="wrap section page-head cat-head pg-head-art">
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-precios.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
-  <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing') %></p>
-  <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire') %></h1>
-  <p class="lead"><%= tr('El precio que ve es el que paga por los honorarios: contrate sin esperar cotización. Los impuestos y tasas del Estado son aparte.', 'The price you see is the fee you pay: hire without waiting for a quote. Government taxes and fees are separate.') %></p>
+  <p class="eyebrow"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></p>
+  <h1><%= tr('Sepa cuánto cuesta antes de contratar', 'Know the cost before you hire', 'Kennen Sie die Kosten vor der Beauftragung') %></h1>
+  <p class="lead"><%= tr('El precio que ve es el que paga por los honorarios: contrate sin esperar cotización. Los impuestos y tasas del Estado son aparte.', 'The price you see is the fee you pay: hire without waiting for a quote. Government taxes and fees are separate.', 'Der Preis, den Sie sehen, ist das Honorar, das Sie zahlen: Beauftragen Sie ohne Warten auf ein Angebot. Steuern und Gebühren des Staates kommen hinzu.') %></p>
 </section>
 
 <div class="wrap cat-find">
-  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre ' + total + ' servicios', 'Search ' + total + ' services') %></span>
-    <input type="search" id="cat-q" data-filter-input="#svc-all" data-filter-smart enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Escriba lo que le pasa: me despidieron, divorcio…', 'Say what happened: I was fired, divorce…') %>"></label>
-  <p class="cat-try" data-cat-try hidden><span><%= tr('Pruebe con:', 'Try:') %></span>
-    <% [['divorcio', 'divorce'], ['marca', 'trademark'], ['SRL', 'SRL'], ['herencia', 'inheritance'], ['título', 'title'], ['residencia', 'residency']].forEach(([es, en]) => { %><button type="button" class="chip" data-cat-q="<%= tr(es, en) %>"><%= tr(es, en) %></button><% }) %>
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar entre ' + total + ' servicios', 'Search ' + total + ' services', total + ' Leistungen durchsuchen') %></span>
+    <input type="search" id="cat-q" data-filter-input="#svc-all" data-filter-smart enterkeyhint="search" autocomplete="off" placeholder="<%= tr('Escriba lo que le pasa: me despidieron, divorcio…', 'Say what happened: I was fired, divorce…', 'Schreiben Sie, was passiert ist: Ich wurde entlassen, Scheidung …') %>"></label>
+  <p class="cat-try" data-cat-try hidden><span><%= tr('Pruebe con:', 'Try:', 'Versuchen Sie:') %></span>
+    <% [['divorcio', 'divorce', 'Scheidung'], ['marca', 'trademark', 'Marke'], ['SRL', 'SRL', 'SRL'], ['herencia', 'inheritance', 'Erbschaft'], ['título', 'title', 'Eigentumstitel'], ['residencia', 'residency', 'Aufenthalt']].forEach(([es, en, de]) => { %><button type="button" class="chip" data-cat-q="<%= tr(es, en, de) %>"><%= tr(es, en, de) %></button><% }) %>
   </p>
   <%- include('partials/search-none') %>
-  <p class="saved-row cat-saved" data-saved-row data-cat-saved hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:') %></strong> </p>
-  <h2 class="cat-sub area-links"><%= tr('O elija un área', 'Or pick an area') %></h2>
-  <nav class="cat-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas') %>">
-    <% services.areas.forEach((a) => { %><a class="cat-tile" href="#<%= a.id %>" data-cat-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><b><%= L(a.name) %></b><small><%= byArea(a.id).length %> <%= tr('servicios', 'services') %></small></span></a><% }) %>
+  <p class="saved-row cat-saved" data-saved-row data-cat-saved hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
+  <h2 class="cat-sub area-links"><%= tr('O elija un área', 'Or pick an area', 'Oder wählen Sie ein Rechtsgebiet') %></h2>
+  <nav class="cat-tiles area-links" aria-label="<%= tr('Áreas de servicio', 'Service areas', 'Rechtsgebiete') %>">
+    <% services.areas.forEach((a) => { %><a class="cat-tile" href="#<%= a.id %>" data-cat-area="<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="40" height="40"><span><b><%= L(a.name) %></b><small><%= byArea(a.id).length %> <%= tr('servicios', 'services', 'Leistungen') %></small></span></a><% }) %>
   </nav>
-  <p class="cat-tool tool-callout"><span aria-hidden="true">🧭</span> <%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you') %></a>.</p>
+  <p class="cat-tool tool-callout"><span aria-hidden="true">🧭</span> <%= tr('¿No sabe si le conviene una SRL, una EIRL o una SAS?', 'Not sure whether you need an SRL, an EIRL or an SAS?', 'Sie wissen nicht, ob eine SRL, eine EIRL oder eine SAS für Sie passt?') %> <a href="/herramientas/tipo-de-empresa"><%= tr('Responda cinco preguntas y se lo decimos', 'Answer five questions and we will tell you', 'Beantworten Sie fünf Fragen, und wir sagen es Ihnen') %></a>.</p>
 </div>
 
 <%- include('partials/para-usted') %>
-<div id="svc-all" class="cat" data-cat data-open-label="<%= tr('Ver menos', 'Show fewer') %>">
-<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase el cursor por un servicio y le digo cuánto cuesta, cuánto tarda y qué le vamos a pedir.', 'Point at a service and I will tell you what it costs, how long it takes and what we will ask for.') }) %></div>
+<div id="svc-all" class="cat" data-cat data-open-label="<%= tr('Ver menos', 'Show fewer', 'Weniger anzeigen') %>">
+<div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase el cursor por un servicio y le digo cuánto cuesta, cuánto tarda y qué le vamos a pedir.', 'Point at a service and I will tell you what it costs, how long it takes and what we will ask for.', 'Zeigen Sie auf eine Leistung, und ich sage Ihnen, was sie kostet, wie lange sie dauert und was wir von Ihnen brauchen.') }) %></div>
 <% services.areas.forEach((a) => { const list = byArea(a.id); %>
 <section class="wrap cat-area" id="<%= a.id %>" data-filter-group data-cat-group aria-labelledby="h-<%= a.id %>">
   <div class="cat-area-head">
     <img src="/img/area-<%= a.id %>.svg" alt="" width="44" height="44" loading="lazy">
     <div>
       <h2 id="h-<%= a.id %>"><%= L(a.name) %> <small><%= list.length %></small></h2>
-      <p class="cat-blurb"><%= L(a.blurb) %> <a href="/areas/<%= a.id %>"><%= tr('Conozca esta área', 'About this area') %> →</a></p>
+      <p class="cat-blurb"><%= L(a.blurb) %> <a href="/areas/<%= a.id %>"><%= tr('Conozca esta área', 'About this area', 'Mehr zu diesem Rechtsgebiet') %> →</a></p>
     </div>
   </div>
   <ul class="cat-list">
     <% list.forEach((s) => { %>
     <li class="cat-row" id="<%= s.id %>" data-filter-item data-keywords="<%= kw(s) %>" data-h="<%= (intents[s.id] || []).join('|') %>" data-svc-name="<%= L(s.name) %>" data-svc-say="<%= svcSay(s) %>">
       <a class="cat-main" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></a>
-      <p class="cat-meta"><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (govFixed[s.id] === 'var') { %> <small class="cat-gov">+ <%= tr('tasas del Estado', 'government fees') %></small><% } else if (govFixed[s.id]) { %> <small class="cat-gov">+ RD$<%= govFixed[s.id].toLocaleString('en-US') %> <%= tr('al Estado', 'to the State') %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
-      <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-label="<%= tr('Guardar', 'Save') %>: <%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved') %>" data-off="<%= tr('Guardar', 'Save') %>" hidden><b class="sr-only"><%= tr('Guardar', 'Save') %></b></button>
-      <a class="btn btn-small btn-quiet" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start') %> →</a>
+      <p class="cat-meta"><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (govFixed[s.id] === 'var') { %> <small class="cat-gov">+ <%= tr('tasas del Estado', 'government fees', 'staatliche Gebühren') %></small><% } else if (govFixed[s.id]) { %> <small class="cat-gov">+ RD$<%= govFixed[s.id].toLocaleString('en-US') %> <%= tr('al Estado', 'to the State', 'an den Staat') %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></p>
+      <button type="button" class="cat-save" data-save="<%= s.id %>" data-name="<%= L(s.name) %>" aria-label="<%= tr('Guardar', 'Save', 'Speichern') %>: <%= L(s.name) %>" aria-pressed="false" data-on="<%= tr('Guardado', 'Saved', 'Gemerkt') %>" data-off="<%= tr('Guardar', 'Save', 'Speichern') %>" hidden><b class="sr-only"><%= tr('Guardar', 'Save', 'Speichern') %></b></button>
+      <a class="btn btn-small btn-quiet" href="/empezar?servicio=<%= s.id %>" aria-label="<%= tr('Empezar', 'Start', 'Beginnen') %>: <%= L(s.name) %>"><%= tr('Empezar', 'Start', 'Beginnen') %> →</a>
     </li>
     <% }) %>
   </ul>
-  <% if (list.length > PEEK) { %><p class="cat-more"><button type="button" class="btn btn-ghost" data-cat-more aria-expanded="false" aria-controls="<%= a.id %>" data-closed="<%= tr('Ver los ' + list.length + ' servicios y sus precios', 'See all ' + list.length + ' services and prices') %>" data-opened="<%= tr('Ver menos', 'Show fewer') %>" hidden><%= tr('Ver los ' + list.length + ' servicios y sus precios', 'See all ' + list.length + ' services and prices') %></button></p><% } %>
+  <% if (list.length > PEEK) { %><p class="cat-more"><button type="button" class="btn btn-ghost" data-cat-more aria-expanded="false" aria-controls="<%= a.id %>" data-closed="<%= tr('Ver los ' + list.length + ' servicios y sus precios', 'See all ' + list.length + ' services and prices', 'Alle ' + list.length + ' Leistungen und Preise ansehen') %>" data-opened="<%= tr('Ver menos', 'Show fewer', 'Weniger anzeigen') %>" hidden><%= tr('Ver los ' + list.length + ' servicios y sus precios', 'See all ' + list.length + ' services and prices', 'Alle ' + list.length + ' Leistungen und Preise ansehen') %></button></p><% } %>
 </section>
 <% }) %>
 </div>
 
 <section class="wrap section narrow center">
-  <h2><%= tr('¿No ve lo que necesita?', 'Don’t see what you need?') %></h2>
-  <p><%= tr('Cuéntenos su situación. Si podemos ayudarle se lo decimos, y si no, también.', 'Tell us your situation. If we can help, we will say so, and if we cannot, we will say that too.') %></p>
+  <h2><%= tr('¿No ve lo que necesita?', 'Don’t see what you need?', 'Nicht gefunden, was Sie brauchen?') %></h2>
+  <p><%= tr('Cuéntenos su situación. Si podemos ayudarle se lo decimos, y si no, también.', 'Tell us your situation. If we can help, we will say so, and if we cannot, we will say that too.', 'Schildern Sie uns Ihre Situation. Wenn wir helfen können, sagen wir es Ihnen, und wenn nicht, ebenfalls.') %></p>
   <p class="actions center">
-    <a class="btn" href="/empezar?servicio=otro"><%= tr('Describir mi caso', 'Describe my case') %></a>
-    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+    <a class="btn" href="/empezar?servicio=otro"><%= tr('Describir mi caso', 'Describe my case', 'Meinen Fall beschreiben') %></a>
+    <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
   </p>
 </section>
 <%- include('partials/bottom') %>

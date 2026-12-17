@@ -3,10 +3,10 @@
   <div class="pu-head">
     <img src="/img/<%= profile.icon %>.svg" alt="" width="72" height="72">
     <div>
-      <p class="eyebrow"><%= tr('Para usted', 'For you') %> · <%= L(profile.name) %></p>
+      <p class="eyebrow"><%= tr('Para usted', 'For you', 'Für Sie') %> · <%= L(profile.name) %></p>
       <h2><%= L(profile.lead) %></h2>
     </div>
-    <form method="post" action="/perfil"><%- csrfField %><input type="hidden" name="perfil" value=""><button class="btn btn-ghost btn-small" type="submit"><%= tr('Cambiar', 'Change') %></button></form>
+    <form method="post" action="/perfil"><%- csrfField %><input type="hidden" name="perfil" value=""><button class="btn btn-ghost btn-small" type="submit"><%= tr('Cambiar', 'Change', 'Ändern') %></button></form>
   </div>
   <%- include('guide', { pose: 'idea', small: true, say: L(profile.leo) }) %>
   <div class="pu-grid">
@@ -19,6 +19,6 @@
     </a>
     <% }) %>
   </div>
-  <p><a href="/servicios"><strong><%= tr('Ver todos los servicios y precios', 'See all services and prices') %> →</strong></a></p>
+  <p><a href="/servicios"><strong><%= tr('Ver todos los servicios y precios', 'See all services and prices', 'Alle Leistungen und Preise ansehen') %> →</strong></a></p>
 </section>
 <% } %>

@@ -1,20 +1,20 @@
 <%- include('partials/top') %>
 <section class="wrap tiny section">
-  <h1><%= tr('Nueva contraseña', 'New password') %></h1>
+  <h1><%= tr('Nueva contraseña', 'New password', 'Neues Passwort') %></h1>
   <% if (!valid) { %>
-    <p class="flash flash-error" role="alert"><%= tr('Este enlace venció o ya fue usado.', 'This link has expired or was already used.') %></p>
-    <p><%= tr('Los enlaces duran una hora y sirven una sola vez. Si pidió varios, solo funciona el último.', 'Links last one hour and work once. If you requested several, only the latest works.') %></p>
-    <p><a class="btn" href="/recuperar"><%= tr('Pedir un enlace nuevo', 'Request a new link') %></a> <a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in') %></a></p>
+    <p class="flash flash-error" role="alert"><%= tr('Este enlace venció o ya fue usado.', 'This link has expired or was already used.', 'Dieser Link ist abgelaufen oder wurde bereits verwendet.') %></p>
+    <p><%= tr('Los enlaces duran una hora y sirven una sola vez. Si pidió varios, solo funciona el último.', 'Links last one hour and work once. If you requested several, only the latest works.', 'Links sind eine Stunde gültig und funktionieren nur einmal. Wenn Sie mehrere angefordert haben, funktioniert nur der letzte.') %></p>
+    <p><a class="btn" href="/recuperar"><%= tr('Pedir un enlace nuevo', 'Request a new link', 'Neuen Link anfordern') %></a> <a href="/ingresar"><%= tr('Volver a ingresar', 'Back to sign in', 'Zurück zur Anmeldung') %></a></p>
   <% } else { %>
     <%- include('partials/errors') %>
     <form method="post" action="/restablecer/<%= token %>" class="form">
       <%- csrfField %>
       <div class="field">
-        <label for="password"><%= tr('Contraseña nueva', 'New password') %></label>
+        <label for="password"><%= tr('Contraseña nueva', 'New password', 'Neues Passwort') %></label>
         <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
-        <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Al guardarla se cierran las sesiones abiertas en otros dispositivos y usted ingresa de nuevo.', 'At least 10 characters. Saving it closes sessions open on other devices and you sign in again.') %></p>
+        <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Al guardarla se cierran las sesiones abiertas en otros dispositivos y usted ingresa de nuevo.', 'At least 10 characters. Saving it closes sessions open on other devices and you sign in again.', 'Mindestens 10 Zeichen. Beim Speichern werden offene Sitzungen auf anderen Geräten beendet, und Sie melden sich neu an.') %></p>
       </div>
-      <div><button class="btn btn-large" type="submit"><%= tr('Guardar contraseña', 'Save password') %></button></div>
+      <div><button class="btn btn-large" type="submit"><%= tr('Guardar contraseña', 'Save password', 'Passwort speichern') %></button></div>
     </form>
   <% } %>
 </section>

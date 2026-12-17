@@ -1,13 +1,13 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section pg-side-art">
   <header class="page-head">
-    <p class="eyebrow"><%= tr('Preguntas frecuentes', 'Frequently asked questions') %></p>
-    <h1><%= tr('Preguntas frecuentes sobre la oficina digital', 'Common questions about the digital office') %></h1>
-    <p class="lead"><%= tr('Cómo trabajamos, cuánto cuesta, cómo se protege su información y cómo se firma y se verifica un documento en línea.', 'How we work, what it costs, how your information is protected and how a document is signed and verified online.') %></p>
+    <p class="eyebrow"><%= tr('Preguntas frecuentes', 'Frequently asked questions', 'Häufige Fragen') %></p>
+    <h1><%= tr('Preguntas frecuentes sobre la oficina digital', 'Common questions about the digital office', 'Häufige Fragen zum Digitalen Büro') %></h1>
+    <p class="lead"><%= tr('Cómo trabajamos, cuánto cuesta, cómo se protege su información y cómo se firma y se verifica un documento en línea.', 'How we work, what it costs, how your information is protected and how a document is signed and verified online.', 'Wie wir arbeiten, was es kostet, wie Ihre Daten geschützt werden und wie ein Dokument online unterschrieben und geprüft wird.') %></p>
     <img class="illus pg-art pg-art-wide" src="/img/ilustracion-preguntas.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   </header>
 
-  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Temas', 'Topics') %>">
+  <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Temas', 'Topics', 'Themen') %>">
     <% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.title) %></a><% }) %>
   </nav>
 
@@ -24,11 +24,11 @@
   <% }) %>
 
   <div class="panel panel-accent">
-    <h2><%= tr('¿No encontró su pregunta?', 'Did not find your question?') %></h2>
-    <p><%= tr('Estas respuestas son generales y no sustituyen el consejo de un abogado sobre su caso. Cuéntenos su asunto o agende una consulta.', 'These answers are general and do not replace a lawyer’s advice on your case. Tell us about your matter or book a consultation.') %></p>
+    <h2><%= tr('¿No encontró su pregunta?', 'Did not find your question?', 'Ihre Frage nicht gefunden?') %></h2>
+    <p><%= tr('Estas respuestas son generales y no sustituyen el consejo de un abogado sobre su caso. Cuéntenos su asunto o agende una consulta.', 'These answers are general and do not replace a lawyer’s advice on your case. Tell us about your matter or book a consultation.', 'Diese Antworten sind allgemein und ersetzen nicht den Rat eines Anwalts oder einer Anwältin zu Ihrem Fall. Schildern Sie uns Ihr Anliegen oder vereinbaren Sie eine Beratung.') %></p>
     <p class="actions">
-      <a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a>
-      <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a>
+      <a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
+      <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
     </p>
   </div>
 </section>

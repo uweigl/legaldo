@@ -1,6 +1,6 @@
 <% if (errors && errors.length) { %>
 <div class="flash flash-error" role="alert" data-errors tabindex="-1">
-  <% if (errors.length > 1) { %><p class="errors-k"><%= tr('Revise ' + errors.length + ' cosas para continuar:', 'Please check ' + errors.length + ' things to continue:') %></p><% } %>
+  <% if (errors.length > 1) { %><p class="errors-k"><%= tr('Revise ' + errors.length + ' cosas para continuar:', 'Please check ' + errors.length + ' things to continue:', 'Bitte prüfen Sie ' + errors.length + ' Punkte, um fortzufahren:') %></p><% } %>
   <ul>
     <% errors.forEach((e) => { %><li<% if (e.field) { %> data-field="<%= e.field %>"<% } %>><%= tr(e.es, e.en, e.de) %></li><% }) %>
   </ul>

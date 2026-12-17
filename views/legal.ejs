@@ -1,8 +1,22 @@
 <%- include('partials/top') %>
 <article class="wrap narrow section prose">
 <% if (doc === 'privacy') { %>
-  <h1><%= tr('Política de privacidad', 'Privacy policy') %></h1>
-  <% if (lang !== 'es') { %>
+  <h1><%= tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung') %></h1>
+  <% if (lang === 'de') { %>
+    <p><%= firm.name %> („die Kanzlei“) verarbeitet Ihre personenbezogenen Daten nach dem Gesetz Nr. 172-13 über den Schutz personenbezogener Daten der Dominikanischen Republik (Ley núm. 172-13 sobre Protección de Datos de Carácter Personal) und nach der beruflichen Schweigepflicht, an die ihre Anwältinnen und Anwälte gebunden sind.</p>
+    <h2>Welche Daten wir erheben</h2>
+    <p>Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Ihr Land; die Beschreibung Ihres Anliegens; die Dokumente und Nachrichten, die Sie über das Digitale Büro senden; und Ihre Terminbuchungen für Beratungen.</p>
+    <h2>Wofür wir sie verwenden</h2>
+    <p>Um Ihr Anliegen zu prüfen, Honorare zu bestätigen, die von Ihnen beauftragten Rechtsdienstleistungen zu erbringen, mit Ihnen zu kommunizieren und unsere gesetzlichen und beruflichen Pflichten zu erfüllen. Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung Dritter.</p>
+    <h2>Wer sie sieht</h2>
+    <p>Nur die Anwältinnen und Anwälte sowie die Mitarbeitenden der Kanzlei, die zur Vertraulichkeit verpflichtet sind. Wir geben Informationen an Behörden, Notare oder Gerichte nur weiter, soweit dies zur Ausführung der beauftragten Leistung nötig ist oder das Gesetz es verlangt.</p>
+    <h2>Wie wir sie schützen</h2>
+    <p>Das Digitale Büro nutzt verschlüsselte Verbindungen, persönliche Konten und Zugriffskontrollen, damit jeder Mandant nur seine eigenen Fälle und Dateien sieht.</p>
+    <h2>Wie lange wir sie aufbewahren</h2>
+    <p>Solange Ihr Anliegen offen ist und danach für die Fristen, die Gesetz und Berufsrecht vorschreiben.</p>
+    <h2>Ihre Rechte</h2>
+    <p>Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, soweit das Gesetz dies erlaubt, <% if (has.email) { %>indem Sie an <a href="mailto:<%= firm.email %>"><%= firm.email %></a> schreiben.<% } else { %>indem Sie der Kanzlei über die <a href="/contacto">Kontaktseite</a> schreiben.<% } %></p>
+  <% } else if (lang !== 'es') { %>
     <p><%= firm.name %> (“the firm”) processes your personal data under Law No. 172-13 on the Protection of Personal Data of the Dominican Republic and the professional duty of confidentiality that binds its attorneys.</p>
     <h2>What we collect</h2>
     <p>Your name, email, phone and country; the description of your matter; the documents and messages you send through the Digital Office; and your consultation bookings.</p>
@@ -32,8 +46,21 @@
     <p>Puede solicitar el acceso, la rectificación o la supresión de sus datos, en los casos que la ley permite, <% if (has.email) { %>escribiendo a <a href="mailto:<%= firm.email %>"><%= firm.email %></a>.<% } else { %>escribiendo a la firma desde la <a href="/contacto">página de contacto</a>.<% } %></p>
   <% } %>
 <% } else { %>
-  <h1><%= tr('Términos de servicio', 'Terms of service') %></h1>
-  <% if (lang !== 'es') { %>
+  <h1><%= tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen') %></h1>
+  <% if (lang === 'de') { %>
+    <h2>Allgemeine Informationen</h2>
+    <p>Der Inhalt dieser Website ist eine allgemeine Information über dominikanisches Recht und keine Rechtsberatung für Ihre konkrete Situation.</p>
+    <h2>Wann das Mandatsverhältnis beginnt</h2>
+    <p>Das Senden eines Falls oder die Buchung einer Beratung macht Sie nicht zum Mandanten der Kanzlei. Das Mandatsverhältnis beginnt, wenn Sie die Beauftragung im Digitalen Büro bestätigen und die Kanzlei Ihre Zahlung bestätigt. Die Kanzlei kann jedes Mandat ablehnen, auch wegen eines Interessenkonflikts; in diesem Fall erstattet sie das gezahlte Honorar.</p>
+    <h2>Honorare</h2>
+    <p>Die veröffentlichten Preise sind das Honorar der Kanzlei für die beschriebene Leistung, und Sie bestätigen sie bei der Beauftragung. Jede Leistung veröffentlicht ihr Honorar als festen Betrag oder als Prozentsatz; bei einem Prozentsatz nennt Ihnen die Kanzlei vor der Beauftragung schriftlich den Betrag, auf den er berechnet wird. Erfordert Ihr Anliegen Arbeit außerhalb der beschriebenen Leistung, informiert Sie die Kanzlei, und Sie entscheiden vor jeder zusätzlichen Berechnung. Steuern, staatliche Gebühren und Kosten Dritter kommen hinzu und werden Ihnen vor jeder Zahlung einzeln aufgeführt.</p>
+    <h2>Ihre Pflichten</h2>
+    <p>Sie verpflichten sich, wahrheitsgemäße und vollständige Angaben zu machen, echte Dokumente vorzulegen und das Passwort Ihres Digitalen Büros geheim zu halten.</p>
+    <h2>Ergebnisse</h2>
+    <p>Die Kanzlei verpflichtet sich zu sorgfältiger beruflicher Arbeit. Die geschätzten Fristen hängen von Behörden und Dritten ab, und ein bestimmtes Ergebnis wird nicht garantiert.</p>
+    <h2>Anwendbares Recht</h2>
+    <p>Diese Bedingungen unterliegen dem Recht der Dominikanischen Republik.</p>
+  <% } else if (lang !== 'es') { %>
     <h2>General information</h2>
     <p>The content of this site is general information about Dominican law and is not legal advice for your specific situation.</p>
     <h2>When the attorney-client relationship begins</h2>
@@ -61,6 +88,6 @@
     <p>Estos términos se rigen por las leyes de la República Dominicana.</p>
   <% } %>
 <% } %>
-  <p class="legal-more"><% if (doc === 'privacy') { %><a href="/terminos"><%= tr('Leer los términos de servicio', 'Read the terms of service') %></a> · <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a><% } else { %><a href="/privacidad"><%= tr('Leer la política de privacidad', 'Read the privacy policy') %></a><% } %></p>
+  <p class="legal-more"><% if (doc === 'privacy') { %><a href="/terminos"><%= tr('Leer los términos de servicio', 'Read the terms of service', 'Nutzungsbedingungen lesen') %></a> · <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a><% } else { %><a href="/privacidad"><%= tr('Leer la política de privacidad', 'Read the privacy policy', 'Datenschutzerklärung lesen') %></a><% } %></p>
 </article>
 <%- include('partials/bottom') %>

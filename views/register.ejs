@@ -1,32 +1,32 @@
 <%- include('partials/top') %>
 <section class="wrap narrow section pg-side-art">
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-acceso.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
-  <h1><%= tr('Crear su cuenta', 'Create your account') %></h1>
-  <p class="lead calm3-desk<%= locals.next && next.startsWith('/portal/consulta') ? ' calm3-dup' : '' %>"><%= tr('Su Oficina Digital privada para agendar consultas, enviar documentos y seguir sus casos.', 'Your private Digital Office to book consultations, send documents and follow your cases.') %></p>
+  <h1><%= tr('Crear su cuenta', 'Create your account', 'Konto erstellen') %></h1>
+  <p class="lead calm3-desk<%= locals.next && next.startsWith('/portal/consulta') ? ' calm3-dup' : '' %>"><%= tr('Su Oficina Digital privada para agendar consultas, enviar documentos y seguir sus casos.', 'Your private Digital Office to book consultations, send documents and follow your cases.', 'Ihr privates Digitales Büro, um Beratungen zu vereinbaren, Dokumente zu senden und Ihre Fälle zu verfolgen.') %></p>
   <%- include('partials/errors') %>
   <% if (errors && errors.some((e) => e.exists)) { %>
-  <div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %><%= next ? '&next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar con ese correo', 'Sign in with that email') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password') %></a></p></div>
+  <div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %><%= next ? '&next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar con ese correo', 'Sign in with that email', 'Mit dieser E-Mail-Adresse anmelden') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password', 'Passwort vergessen') %></a></p></div>
   <% } %>
   <% if (locals.next && next.startsWith('/portal/consulta')) { %>
   <div class="panel book-intro">
-    <h2>📅 <%= tr('Para agendar su consulta, cree su cuenta gratis', 'To book your consultation, create your free account') %></h2>
+    <h2>📅 <%= tr('Para agendar su consulta, cree su cuenta gratis', 'To book your consultation, create your free account', 'Erstellen Sie Ihr kostenloses Konto, um Ihre Beratung zu vereinbaren') %></h2>
     <ul>
-      <li><%= tr('Consulta de', 'A') %> <%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada, WhatsApp o teléfono.', '-minute consultation with a lawyer, by video call, WhatsApp or phone.') %></li>
-      <li><%= tr('Costo', 'Cost') %>: <strong><%= price({ dop: firm.consultation.dop, usd: firm.consultation.usd }) %></strong></li>
-      <li><%= tr('Citas de lunes a viernes, de 9:00 a. m. a 5:00 p. m. (hora de Santo Domingo); las verá también en su hora.', 'Appointments Monday to Friday, 9:00 am to 5:00 pm (Santo Domingo time); you will also see them in your time.') %></li>
+      <li><%= tr('Consulta de', 'A', 'Beratung von') %> <%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada, WhatsApp o teléfono.', '-minute consultation with a lawyer, by video call, WhatsApp or phone.', 'Minuten mit einem Anwalt oder einer Anwältin, per Videoanruf, WhatsApp oder Telefon.') %></li>
+      <li><%= tr('Costo', 'Cost', 'Kosten') %>: <strong><%= price({ dop: firm.consultation.dop, usd: firm.consultation.usd }) %></strong></li>
+      <li><%= tr('Citas de lunes a viernes, de 9:00 a. m. a 5:00 p. m. (hora de Santo Domingo); las verá también en su hora.', 'Appointments Monday to Friday, 9:00 am to 5:00 pm (Santo Domingo time); you will also see them in your time.', 'Termine von Montag bis Freitag, 9:00 bis 17:00 Uhr (Ortszeit Santo Domingo); Sie sehen sie auch in Ihrer Ortszeit.') %></li>
     </ul>
-    <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar?next=<%= encodeURIComponent(next) %>"><strong><%= tr('Ingrese aquí', 'Sign in here') %></strong></a></p>
+    <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar?next=<%= encodeURIComponent(next) %>"><strong><%= tr('Ingrese aquí', 'Sign in here', 'Hier anmelden') %></strong></a></p>
   </div>
   <% } %>
-  <%- include('partials/guide', { pose: 'guia', say: tr('Con su cuenta tendrá una Oficina Digital privada. Ahí le iré diciendo qué sigue en cada paso.', 'Your account gives you a private Digital Office. There I will tell you what comes next at every step.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['guia', tr('Un momento…', 'One moment…')]} }) %>
+  <%- include('partials/guide', { pose: 'guia', say: tr('Con su cuenta tendrá una Oficina Digital privada. Ahí le iré diciendo qué sigue en cada paso.', 'Your account gives you a private Digital Office. There I will tell you what comes next at every step.', 'Mit Ihrem Konto erhalten Sie ein privates Digitales Büro. Dort sage ich Ihnen bei jedem Schritt, wie es weitergeht.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.', 'Ich schaue nicht hin. Ihr Passwort gehört nur Ihnen.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['guia', tr('Un momento…', 'One moment…', 'Einen Moment …')]} }) %>
   <form method="post" action="/registro" class="form">
     <%- csrfField %>
     <input type="hidden" name="next" value="<%= next %>">
     <%- include('partials/account-fields') %>
     <%- include('partials/consent') %>
-    <div><button class="btn btn-large" type="submit"><%= tr('Crear cuenta', 'Create account') %></button></div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Crear cuenta', 'Create account', 'Konto erstellen') %></button></div>
   </form>
-  <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?') %> <a href="/ingresar<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar', 'Sign in') %></a></p>
-  <% if (!(locals.next && next)) { %><p><%= tr('¿Ya sabe qué necesita?', 'Already know what you need?') %> <a href="/empezar"><%= tr('Empiece su caso', 'Start your case') %></a>: <%= tr('la cuenta se crea en el mismo paso.', 'the account is created in the same step.') %></p><% } %>
+  <p><%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></a></p>
+  <% if (!(locals.next && next)) { %><p><%= tr('¿Ya sabe qué necesita?', 'Already know what you need?', 'Sie wissen schon, was Sie brauchen?') %> <a href="/empezar"><%= tr('Empiece su caso', 'Start your case', 'Beginnen Sie Ihren Fall') %></a>: <%= tr('la cuenta se crea en el mismo paso.', 'the account is created in the same step.', 'das Konto wird im selben Schritt erstellt.') %></p><% } %>
 </section>
 <%- include('partials/bottom') %>
