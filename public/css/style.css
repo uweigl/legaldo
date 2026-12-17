@@ -4555,3 +4555,9 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
 .c1-prices { position: relative; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
 .c1-prices .price-card { background: linear-gradient(180deg, #fff 0%, #fffdf7 100%); }
 @media (min-width: 761px) { .c1-prices { padding-bottom: 3rem; } .c1-who { padding-top: 3rem; } }
+/* Home closing call: a second, quieter way in; the landscape follows the band without a gap */
+.btn-outline-light { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: none; }
+.btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: #fff; }
+.cta-fun .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+main:has(> .cta:last-child) + .paisaje, main:has(> .cta:last-of-type:last-child) ~ .paisaje { margin-top: 0; }
+main:has(> .cta:last-child) { padding-bottom: 0; }
