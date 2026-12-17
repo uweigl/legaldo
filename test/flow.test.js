@@ -92,6 +92,40 @@ test('portal and admin require sign-in', async () => {
   assert.match((await b.get('/admin')).headers.get('location'), /^\/ingresar/);
 });
 
+test('intake errors: listed in page order, entries kept, fee summarised before sending', async () => {
+  const b = browser();
+  // Everything wrong at once: the summary reads top to bottom, with the consent box last
+  let res = await b.post('/empezar', { service: '', description: 'corto', name: 'Ana Pérez', email: 'ana@', phone: '+1 809 555 0100', password: 'x' });
+  assert.equal(res.status, 400);
+  let html = await res.text();
+  const order = [...html.matchAll(/<li data-field="([a-z]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['service', 'description', 'email', 'password', 'consent']);
+  assert.match(html, /Revise 5 cosas para continuar/);
+  // What was typed comes back (never the password)
+  assert.match(html, /value="Ana Pérez"/);
+  assert.match(html, /value="\+1 809 555 0100"/);
+  assert.match(html, />corto<\/textarea>/);
+  assert.doesNotMatch(html, /name="password"[^>]*value=/);
+  // One error: no count line
+  res = await b.post('/empezar', { ...intake('one-error@test.local'), consent: '' });
+  html = await res.text();
+  assert.equal(res.status, 400);
+  assert.doesNotMatch(html, /cosas para continuar/);
+  assert.match(html, /<input type="checkbox" id="consent" name="consent" required >/);
+
+  // The chosen service and its published fee are repeated by the send button, the catch-all included
+  html = await (await b.get('/empezar?servicio=srl')).text();
+  assert.match(html, /data-intake-sum-name>Constitución de SRL</);
+  assert.match(html, /data-intake-sum-price>RD\$50,000</);
+  html = await (await b.get('/empezar?servicio=otro')).text();
+  assert.match(html, /data-intake-sum-price>RD\$2,500 por la evaluación de su asunto</);
+  html = await (await b.get('/empezar')).text();
+  assert.match(html, /data-intake-sum-name>Todavía no lo ha elegido</);
+  // Contact fields ask phones for the right keyboard and leave email unchanged by autocorrect
+  assert.match(html, /id="email"[^>]*autocapitalize="off"[^>]*spellcheck="false"/);
+  assert.match(html, /id="phone"[^>]*type="tel"[^>]*inputmode="tel"/);
+});
+
 test('full case lifecycle: intake, quote, acceptance, payment, documents, isolation', async () => {
   const ana = browser();
   let res = await ana.post('/empezar', intake('ana@test.local'));

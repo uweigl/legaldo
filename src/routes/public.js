@@ -189,10 +189,6 @@ r.post('/empezar', (req, res) => {
   if (!services.byId[form.service]) errors.push({ field: 'service', es: 'Elija el servicio que necesita.', en: 'Choose the service you need.' });
   if (form.description.length < 20)
     errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).' });
-  res.locals.consentOn = req.body.consent === 'on';
-  if (req.body.consent !== 'on')
-    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
-
   if (!req.user) {
     account = readAccount(req.body);
     Object.assign(form, account.v);
@@ -200,6 +196,10 @@ r.post('/empezar', (req, res) => {
     if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
       errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.' });
   }
+  // Listed in the order the fields appear on the page, so the summary reads top to bottom: the consent box is last.
+  res.locals.consentOn = req.body.consent === 'on';
+  if (req.body.consent !== 'on')
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.' });
   if (errors.length) {
     // An email that already has an account is the one error the visitor cannot fix in place: offer the way through.
     const existing = Boolean(account && account.errors.some((e) => e.exists));

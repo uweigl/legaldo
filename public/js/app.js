@@ -304,6 +304,14 @@ document.addEventListener('DOMContentLoaded', () => {
     host.classList.add('has-error');
     el.setAttribute('aria-invalid', 'true');
     el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+    // The line in the summary becomes a link that takes the visitor straight to the field
+    const go = document.createElement('a');
+    go.href = '#' + (el.id || host.id || ''); go.textContent = li.textContent; li.textContent = ''; li.appendChild(go);
+    go.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = el.type === 'radio' ? (host.querySelector('[data-pk-find]:not([hidden]) input') || el) : el;
+      host.scrollIntoView({ block: 'center' }); target.focus({ preventScroll: true });
+    });
     const clear = () => { p.remove(); host.classList.remove('has-error'); el.removeAttribute('aria-invalid'); };
     (el.type === 'radio' ? host : el).addEventListener(el.type === 'radio' || el.type === 'checkbox' ? 'change' : 'input', clear, { once: true });
   });
@@ -2739,7 +2747,7 @@ try {
     var sets = form.querySelectorAll('fieldset');
     var rest = sets.length > 1 ? [].filter.call(form.children, function (el) { return el !== sets[0] && el.tagName !== 'INPUT' && (sets[0].compareDocumentPosition(el) & 4); }) : [];
     var filled = rest.some(function (el) { return [].some.call(el.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select'), function (f) { return f.value; }) || el.querySelector('input[type=checkbox]:checked'); });
-    if (rest.length && !filled && !doc.querySelector('.errors, .pk-existing, .field-error')) {
+    if (rest.length && !filled && !doc.querySelector('[data-errors], .errors, .pk-existing, .field-error')) {
       var bar = doc.createElement('div'); bar.className = 'calm-next';
       var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-block'; btn.textContent = form.dataset.calmNext + ' →';
       var note = doc.createElement('p'); note.className = 'hint'; note.textContent = form.dataset.calmThen;

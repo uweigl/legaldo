@@ -58,8 +58,8 @@
           </div>
 
           <label class="svc-card svc-other pk-other">
-            <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %>" data-price="<%= tr('Le orientamos', 'We will guide you') %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado le dirá qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer will tell you which service applies and what it costs before you decide.') %>">
-            <span><strong>🤔 <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %></em></span>
+            <input type="radio" name="service" value="otro" required <%= form.service === 'otro' ? 'checked' : '' %> data-name="<%= tr('Otro asunto o no estoy seguro', 'Something else or not sure') %>" data-price="<%= priceOf(services.byId.otro) %>" data-time="<%= L(services.byId.otro.time) %>" data-sum="<%= tr('Cuente su situación con sus palabras; el abogado evalúa su asunto y le dice qué servicio corresponde y cuánto cuesta antes de que usted decida.', 'Describe your situation in your own words; the lawyer assesses your matter and tells you which service applies and what it costs before you decide.') %>">
+            <span><strong>🤔 <%= tr('No sé cuál elegir', 'I am not sure which one') %></strong><em><%= tr('Cuéntenos y le orientamos', 'Tell us and we will guide you') %> · <%= priceOf(services.byId.otro) %></em></span>
           </label>
 
           <div class="area-tiles pk-tiles" hidden data-pk-tiles>
@@ -112,8 +112,20 @@
     </fieldset>
     <% } %>
 
+    <%# What the visitor is about to send, with the published fee, repeated where they press the button. public/js/polish.js keeps it in step with the picker. %>
+    <% const otherName = tr('Otro asunto o no estoy seguro', 'Something else or not sure'); %>
+    <div class="intake-sum" data-intake-sum data-t-none="<%= tr('Todavía no lo ha elegido', 'Not chosen yet') %>">
+      <p class="intake-sum-k"><%= tr('Antes de enviar', 'Before you send') %></p>
+      <dl>
+        <dt><%= tr('Servicio', 'Service') %></dt>
+        <dd data-intake-sum-name><%= picked ? (picked.id === 'otro' ? otherName : L(picked.name)) : tr('Todavía no lo ha elegido', 'Not chosen yet') %></dd>
+        <dt><%= tr('Honorarios publicados', 'Published fee') %></dt>
+        <dd><strong data-intake-sum-price><%= picked ? priceOf(picked) : '—' %></strong></dd>
+      </dl>
+      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su portal y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your portal and decide whether to hire. Government taxes and fees and third-party costs are separate.') %></p>
+    </div>
     <%- include('partials/consent') %>
-    <p class="hint"><%= tr('El precio que ve junto al servicio son los honorarios de la firma; lo confirma en el siguiente paso, sin esperar cotización. Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'The price shown next to the service is the firm’s fee; you confirm it in the next step, with no quote to wait for. Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>
+    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>
     <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case') %></button></div>
   </form>
 </section>
