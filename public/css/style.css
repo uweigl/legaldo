@@ -5545,3 +5545,6 @@ html.is-app .pd-appcard { display: none; }
   .case-office .case-lw .case-lw-go { font-size: 0.85rem; }
   .case-office .case-head, .case-office .head-row { margin-bottom: 0.5rem; }
 }
+/* Long file names (IMG_20261217_123456.jpg) wrap instead of pushing the page sideways */
+.req .req-body { min-width: 0; }
+.req-files a, .req-file a, .file-list a, .file a { overflow-wrap: anywhere; word-break: break-word; }
