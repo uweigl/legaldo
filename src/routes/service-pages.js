@@ -45,16 +45,16 @@ function describe(s, lang) {
   // Longest first: the first one that fits is used.
   const tails = lang === 'en'
     ? [
-        `${fee} Online lawyers in the Dominican Republic, with progress you can follow in your portal.`,
+        `${fee} Online lawyers in the Dominican Republic, with progress you can follow in your Digital Office.`,
         `${fee} Online lawyers in the Dominican Republic.`,
-        'Online lawyers in the Dominican Republic, with progress you can follow in your portal.',
+        'Online lawyers in the Dominican Republic, with progress you can follow in your Digital Office.',
         'Online lawyers in the Dominican Republic.',
         'Dominican Republic.',
       ]
     : [
-        `${fee} Abogados en línea en República Dominicana, con seguimiento desde su portal.`,
+        `${fee} Abogados en línea en República Dominicana, con seguimiento desde su Oficina Digital.`,
         `${fee} Abogados en línea en República Dominicana.`,
-        'Abogados en línea en República Dominicana, con seguimiento desde su portal.',
+        'Abogados en línea en República Dominicana, con seguimiento desde su Oficina Digital.',
         'Abogados en línea en República Dominicana.',
         'República Dominicana.',
       ];
@@ -98,20 +98,20 @@ function faqs(s, name, locals) {
   });
   out.push({
     q: tr('¿Puedo hacerlo si vivo fuera del país?', 'Can I do this if I live abroad?'),
-    a: tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su portal. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your portal. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.'),
+    a: tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su Oficina Digital. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your Digital Office. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.'),
   });
   out.push({
     q: tr('¿Cómo entrego mis documentos?', 'How do I send my documents?'),
     a: s.docs.length
-      ? tr('Los sube a su portal privado, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private portal, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
-      : tr('Los sube a su portal privado, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private portal, as a photo or a PDF. When we review your case we tell you which documents are needed.'),
+      ? tr('Los sube a su Oficina Digital privada, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private Digital Office, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.')
+      : tr('Los sube a su Oficina Digital privada, con una foto o un PDF. Al revisar su caso le indicamos qué documentos hacen falta.', 'You upload them to your private Digital Office, as a photo or a PDF. When we review your case we tell you which documents are needed.'),
   });
   const time = L(s.time);
   if (/\d/.test(s.time.es)) {
     const lower = time.charAt(0).toLowerCase() + time.slice(1);
     out.push({
       q: tr('¿Cuánto tarda?', 'How long does it take?'),
-      a: tr('Nuestra estimación para este servicio es: ' + lower + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su portal ve en qué etapa está.', 'Our estimate for this service is: ' + lower + '. The actual time depends on your case and on the public offices or courts involved; your portal shows which stage it is at.'),
+      a: tr('Nuestra estimación para este servicio es: ' + lower + '. El tiempo real depende de su caso y de las oficinas públicas o tribunales que intervengan; en su Oficina Digital ve en qué etapa está.', 'Our estimate for this service is: ' + lower + '. The actual time depends on your case and on the public offices or courts involved; your Digital Office shows which stage it is at.'),
     });
   }
   return out;

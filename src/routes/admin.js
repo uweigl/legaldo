@@ -36,7 +36,7 @@ r.get('/', (req, res) => {
   );
   const clients = get(`SELECT COUNT(*) AS n FROM users WHERE role = 'client'`).n;
   const today = todayDR();
-  res.render('admin/dashboard', { today, funnel: {}, owed: 0, title: res.locals.tr('Oficina Digital', 'Digital Office'), counts, attention, consultations, clients, services,
+  res.render('admin/dashboard', { today, funnel: {}, owed: 0, title: res.locals.tr('Despacho', 'Firm office'), counts, attention, consultations, clients, services,
     misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
     others: get(`SELECT COUNT(*) AS n FROM cases WHERE service_id = 'otro'`).n });
 });
@@ -70,7 +70,7 @@ function nextAction(c, checklist) {
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
   if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin') return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
   if (!c.quote_amount) return act('🧮', b('Envíe los honorarios', 'Send the fee'), b('Este servicio cobra un porcentaje publicado. Calcule el monto y envíeselo al cliente; él lo espera.', 'This service charges a published percentage. Work out the amount and send it to the client; they are waiting.'), '#honorarios', b('Poner precio', 'Set the price'));
-  if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su portal. Puede escribirle si tarda.', 'They can see the price in their portal. You can message them if it takes long.'));
+  if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su Oficina Digital. Puede escribirle si tarda.', 'They can see the price in their Digital Office. You can message them if it takes long.'));
   if (c.payment_status === 'none') return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
   const unsigned = c.documents.filter((d) => d.sign_requested && !d.signed_at).length;
   if (unsigned) return wait('✍️', b('Esperando la firma del cliente', 'Waiting for the client’s signature'), b(`${unsigned} documento(s) pendiente(s) de firma.`, `${unsigned} document(s) awaiting signature.`));
@@ -165,7 +165,7 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
     cases.addEvent(c.id, 'note', { body });
     notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
   }
-  res.flash('ok', 'Solicitud enviada. El cliente la ve en su portal y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it in their portal and was notified by email. The case is now “Waiting on client”.');
+  res.flash('ok', 'Solicitud enviada. El cliente la ve en su Oficina Digital y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it in their Digital Office and was notified by email. The case is now “Waiting on client”.');
   res.redirect(back(req, '#documentos'));
 });
 
@@ -423,7 +423,7 @@ r.post('/consultas/:id', (req, res) => {
     }
     run(`UPDATE consultations SET status = 'confirmed', meeting_link = ? WHERE id = ?`, link, k.id);
     notify(k.client_email, 'consult_confirmed');
-    if (k.status === 'confirmed') res.flash('ok', link ? 'Enlace actualizado. El cliente lo ve en su portal y se le avisó por correo.' : 'Enlace quitado. Se avisó al cliente por correo.', link ? 'Link updated. The client sees it in their portal and was notified by email.' : 'Link removed. The client was notified by email.');
+    if (k.status === 'confirmed') res.flash('ok', link ? 'Enlace actualizado. El cliente lo ve en su Oficina Digital y se le avisó por correo.' : 'Enlace quitado. Se avisó al cliente por correo.', link ? 'Link updated. The client sees it in their Digital Office and was notified by email.' : 'Link removed. The client was notified by email.');
     else if (link || k.mode !== 'video') res.flash('ok', `Consulta con ${k.client_name} confirmada. Se le avisó por correo.`, `Consultation with ${k.client_name} confirmed. They were notified by email.`);
     else res.flash('ok', `Consulta con ${k.client_name} confirmada y avisada por correo. Falta el enlace de la videollamada: agréguelo aquí cuando lo tenga.`, `Consultation with ${k.client_name} confirmed and notified by email. The video link is still missing: add it here when you have it.`);
   } else if (action === 'cancel' && liveNow) {

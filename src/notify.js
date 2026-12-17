@@ -5,7 +5,7 @@
 // Mailgun...). Without them, messages are only written to the server log.
 //
 // Confidentiality rule: emails never contain case details, messages or
-// documents. They only say that something is waiting in the portal.
+// documents. They only say that something is waiting in the Digital Office.
 const firm = require('../config/firm');
 const { get } = require('./db');
 
@@ -57,8 +57,8 @@ const T = {
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
   leo_reminder: {
-    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su portal y le digo qué es; toma pocos minutos.`],
-    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your portal and I will tell you what; it takes a few minutes.`],
+    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su Oficina Digital y le digo qué es; toma pocos minutos.`],
+    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your Digital Office and I will tell you what; it takes a few minutes.`],
   },
   file_ready: {
     es: [(p) => `Expediente completo: ${p.ref}`, (p) => `Leo terminó de reunir lo que el cliente debía entregar en el caso ${p.ref}. El expediente está preparado para usted.`],
@@ -69,8 +69,8 @@ const T = {
     en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],
   },
   daily_plan: {
-    es: [(p) => `Su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}`, (p) => `Buenos días. Leo preparó su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}, unos ${p.mins} minutos. Ábralo en la Oficina Digital.`],
-    en: [(p) => `Your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}`, (p) => `Good morning. Leo prepared your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}, about ${p.mins} minutes. Open it in the Digital Office.`],
+    es: [(p) => `Su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}`, (p) => `Buenos días. Leo preparó su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}, unos ${p.mins} minutos. Ábralo en el Despacho.`],
+    en: [(p) => `Your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}`, (p) => `Good morning. Leo prepared your plan for today: ${p.n} ${p.n === 1 ? 'task' : 'tasks'}, about ${p.mins} minutes. Open it in the firm office.`],
   },
   call_soon: {
     es: [(p) => `Consulta a las ${p.time}`, (p) => `Recordatorio de Leo: tiene una consulta a las ${p.time}. Los detalles están en su agenda.`],
@@ -81,8 +81,8 @@ const T = {
     en: [(p) => `Reminder for ${p.time}`, (p) => `Reminder from Leo: you noted something for ${p.time}. It is in today's plan.`],
   },
   balance_due: {
-    es: [(p) => `Novedad de pago en su caso ${p.ref}`, (p) => `Hay una novedad en su caso ${p.ref}: ya puede ver en su portal el saldo de sus honorarios y cómo pagarlo.`],
-    en: [(p) => `Payment update on your case ${p.ref}`, (p) => `There is news on your case ${p.ref}: you can now see the balance of your fee in your portal and how to pay it.`],
+    es: [(p) => `Novedad de pago en su caso ${p.ref}`, (p) => `Hay una novedad en su caso ${p.ref}: ya puede ver en su Oficina Digital el saldo de sus honorarios y cómo pagarlo.`],
+    en: [(p) => `Payment update on your case ${p.ref}`, (p) => `There is news on your case ${p.ref}: you can now see the balance of your fee in your Digital Office and how to pay it.`],
   },
   payment_confirmed: {
     es: [(p) => `Pago confirmado para el caso ${p.ref}`, (p) => `Confirmamos su pago del caso ${p.ref}. Gracias.`],
@@ -101,12 +101,12 @@ const T = {
     en: [(p) => `Document signed on ${p.ref}`, (p) => `The client signed a document on case ${p.ref}.`],
   },
   consult_confirmed: {
-    es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su portal.'],
-    en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your portal.'],
+    es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su Oficina Digital.'],
+    en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your Digital Office.'],
   },
   consult_cancelled: {
-    es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su portal.'],
-    en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your portal.'],
+    es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su Oficina Digital.'],
+    en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your Digital Office.'],
   },
   password_reset: {
     es: [
@@ -138,8 +138,8 @@ function notify(to, key, p = {}) {
     '—',
     `${firm.name} · ${lang === 'en' ? 'Licensed Dominican lawyers, Santo Domingo' : 'Abogados dominicanos colegiados, Santo Domingo'}`,
     lang === 'en'
-      ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the portal.'
-      : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use el portal.',
+      ? 'For your privacy this email contains no case details. Please do not reply with confidential information; use the Digital Office.'
+      : 'Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use la Oficina Digital.',
   ].join('\n');
 
   if (TEST) return void outbox.push({ to, key, subject, text, url });

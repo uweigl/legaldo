@@ -48,7 +48,7 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
   if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return back('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.');
   if (topic.length < 5) return back('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.');
-  if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su portal si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your portal to keep it.');
+  if (slot === k.starts_at) return back('Ese es el horario que ya tiene. Elija uno distinto, o vuelva a su Oficina Digital si no quiere cambiarlo.', 'That is the time you already have. Choose a different one, or go back to your Digital Office to keep it.');
   if (!isOpenSlot(slot)) return back('Ese horario ya no está disponible. Elija otro; su consulta actual sigue en pie.', 'That time is no longer available. Choose another; your current consultation still stands.');
   try {
     run(`UPDATE consultations SET starts_at = ?, mode = ?, topic = ?, status = 'requested', meeting_link = NULL WHERE id = ?`, slot, mode, topic, k.id);

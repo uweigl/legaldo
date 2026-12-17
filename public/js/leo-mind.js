@@ -66,7 +66,8 @@
     return (fixed[w] = out);
   }
   function norm(text) {
-    return plain(text).replace(/[a-z0-9']+/g, fixWord);
+    // The client's panel is the "Oficina Digital"; people still say portal, so both read the same
+    return plain(text).replace(/[a-z0-9']+/g, fixWord).replace(/\b(portal|digital office)\b/g, 'oficina digital');
   }
 
   // ---- 1. Reading -------------------------------------------------------------------------------

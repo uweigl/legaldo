@@ -1485,7 +1485,7 @@ try {
 
 /* --- UX layer 2 --- */
 try {
-// UX agent 2: the client's home in the portal (/portal)
+// UX agent 2: the client's home in the Digital Office (/portal)
 (function () {
   var root = document.querySelector('[data-pd]');
   if (!root) return;
@@ -3460,7 +3460,7 @@ try {
 
 
 /* ===== Calm layer 6: the lawyer office and the firm pages ===== */
-// calm-6: lawyer's Digital Office + firm information pages. Everything here only folds what the page
+// calm-6: lawyer's Despacho + firm information pages. Everything here only folds what the page
 // already shows without JavaScript.
 (function () {
   'use strict';

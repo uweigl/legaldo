@@ -53,8 +53,8 @@ const places = [
     ),
     intro: [
       b(
-        'Santo Domingo es la ciudad donde la firma tiene su base. Aun así, no le pedimos que cruce la ciudad ni que espere en una recepción: usted explica su asunto en línea, recibe el precio por escrito y sigue su caso desde su portal.',
-        'Santo Domingo is the city where the firm is based. Even so, we do not ask you to cross town or sit in a reception area: you explain your matter online, receive the price in writing and follow your case from your portal.',
+        'Santo Domingo es la ciudad donde la firma tiene su base. Aun así, no le pedimos que cruce la ciudad ni que espere en una recepción: usted explica su asunto en línea, recibe el precio por escrito y sigue su caso desde su Oficina Digital.',
+        'Santo Domingo is the city where the firm is based. Even so, we do not ask you to cross town or sit in a reception area: you explain your matter online, receive the price in writing and follow your case from your Digital Office.',
       ),
       b(
         'En la capital se concentran muchas de las oficinas públicas ante las que se hacen los trámites de empresas, marcas e impuestos, y buena parte de la vida comercial del país. Por eso lo que más nos consultan desde aquí son constituciones de empresas, contratos, alquileres de viviendas y locales, y asuntos de familia y de trabajo.',
@@ -77,8 +77,8 @@ const places = [
     name: b('Santiago de los Caballeros', 'Santiago de los Caballeros'),
     h1: b('Abogados para Santiago de los Caballeros, en línea', 'Lawyers for Santiago de los Caballeros, online'),
     description: b(
-      'Servicios legales en línea para personas y negocios de Santiago y el Cibao: empresas, cobros, inmuebles, herencias y trabajo. Sin oficina en Santiago: todo por su portal.',
-      'Online legal services for people and businesses in Santiago and the Cibao: companies, collections, real estate, estates and employment. No Santiago office: everything through your portal.',
+      'Servicios legales en línea para personas y negocios de Santiago y el Cibao: empresas, cobros, inmuebles, herencias y trabajo. Sin oficina en Santiago: todo por su Oficina Digital.',
+      'Online legal services for people and businesses in Santiago and the Cibao: companies, collections, real estate, estates and employment. No Santiago office: everything through your Digital Office.',
     ),
     intro: [
       b(
@@ -140,8 +140,8 @@ const places = [
     ),
     intro: [
       b(
-        'Prestamos servicios legales a residentes, propietarios y negocios de La Romana y Bayahibe por medios digitales. La firma no tiene oficina en La Romana: tiene su base en Santo Domingo y trabaja por videollamada y a través de su portal.',
-        'We provide legal services to residents, owners and businesses in La Romana and Bayahibe by digital means. The firm has no office in La Romana: it is based in Santo Domingo and works by video call and through your portal.',
+        'Prestamos servicios legales a residentes, propietarios y negocios de La Romana y Bayahibe por medios digitales. La firma no tiene oficina en La Romana: tiene su base en Santo Domingo y trabaja por videollamada y a través de su Oficina Digital.',
+        'We provide legal services to residents, owners and businesses in La Romana and Bayahibe by digital means. The firm has no office in La Romana: it is based in Santo Domingo and works by video call and through your Digital Office.',
       ),
       b(
         'La Romana combina una ciudad trabajadora con zonas de villas y turismo de playa. De un lado nos consultan propietarios que compran, venden o dejan una villa en manos de un administrador; del otro, empleados de hoteles, industria y comercio que quieren saber qué les corresponde al terminar su contrato, y pequeños negocios que viven del visitante.',
@@ -169,8 +169,8 @@ const places = [
     ),
     intro: [
       b(
-        'Trabajamos en línea con personas que viven o invierten en Puerto Plata, Sosúa y Cabarete, en español y en inglés. No tenemos oficina en la costa norte: la firma tiene su base en Santo Domingo y cada paso se da por videollamada, mensajes y documentos en su portal.',
-        'We work online with people who live or invest in Puerto Plata, Sosúa and Cabarete, in Spanish and in English. We have no office on the north coast: the firm is based in Santo Domingo and every step happens by video call, messages and documents in your portal.',
+        'Trabajamos en línea con personas que viven o invierten en Puerto Plata, Sosúa y Cabarete, en español y en inglés. No tenemos oficina en la costa norte: la firma tiene su base en Santo Domingo y cada paso se da por videollamada, mensajes y documentos en su Oficina Digital.',
+        'We work online with people who live or invest in Puerto Plata, Sosúa and Cabarete, in Spanish and in English. We have no office on the north coast: the firm is based in Santo Domingo and every step happens by video call, messages and documents in your Digital Office.',
       ),
       b(
         'En la costa norte viven muchos extranjeros que llegaron de visita y se quedaron. Sus asuntos suelen ser de largo plazo: obtener o renovar la residencia, comprar la casa donde ya viven, abrir un pequeño negocio, dejar un testamento que cubra sus bienes en el país y saber qué impuestos pagan aquí por su propiedad.',
@@ -256,8 +256,8 @@ const places = [
     ),
     intro: [
       b(
-        'La firma atiende en línea a clientes de La Vega y de sus zonas de montaña. No hay oficina en La Vega: la base está en Santo Domingo, y las consultas, los documentos y las firmas se manejan desde su portal.',
-        'The firm serves clients in La Vega and its mountain areas online. There is no office in La Vega: the base is in Santo Domingo, and consultations, documents and signatures are handled from your portal.',
+        'La firma atiende en línea a clientes de La Vega y de sus zonas de montaña. No hay oficina en La Vega: la base está en Santo Domingo, y las consultas, los documentos y las firmas se manejan desde su Oficina Digital.',
+        'The firm serves clients in La Vega and its mountain areas online. There is no office in La Vega: the base is in Santo Domingo, and consultations, documents and signatures are handled from your Digital Office.',
       ),
       b(
         'La provincia reúne comercio y agricultura en el valle y, en Jarabacoa y Constanza, terrenos y casas de montaña que atraen a compradores de otras ciudades y del exterior. Las consultas van de lo uno a lo otro: comprar un solar y comprobar que tiene título y deslinde, contratar a quien va a construir, organizar un negocio agrícola o comercial y resolver la herencia de una finca.',
@@ -285,8 +285,8 @@ const places = [
     ),
     intro: [
       b(
-        'Si vive o tiene bienes en Higüey, puede trabajar con la firma en línea, a la hora que su turno le permita. No tenemos oficina en Higüey: la firma tiene su base en Santo Domingo y atiende por videollamada, mensajes y documentos en su portal.',
-        'If you live or own property in Higüey, you can work with the firm online, at whatever hour your shift allows. We have no office in Higüey: the firm is based in Santo Domingo and works by video call, messages and documents in your portal.',
+        'Si vive o tiene bienes en Higüey, puede trabajar con la firma en línea, a la hora que su turno le permita. No tenemos oficina en Higüey: la firma tiene su base en Santo Domingo y atiende por videollamada, mensajes y documentos en su Oficina Digital.',
+        'If you live or own property in Higüey, you can work with the firm online, at whatever hour your shift allows. We have no office in Higüey: the firm is based in Santo Domingo and works by video call, messages and documents in your Digital Office.',
       ),
       b(
         'Higüey es la ciudad donde vive buena parte de quienes trabajan en los hoteles y servicios de la costa este. Aquí las consultas son las de una ciudad que crece rápido: contratos de trabajo y prestaciones, alquileres de viviendas y locales, terrenos comprados de palabra o sin título, y reclamaciones después de un accidente en la carretera.',

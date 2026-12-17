@@ -1,6 +1,6 @@
 <%- include('../partials/top') %>
 <section class="wrap section ux6-consults">
-  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1>📅 <%= tr('Consultas', 'Consultations') %></h1>
   <% const MODE_ICON = { video: '🎥', whatsapp: '💬', phone: '📞' };
      const until = (m) => m <= 0 ? '' : m < 60 ? tr('en ' + m + ' min', 'in ' + m + ' min') : m < 1440 ? tr('en ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''), 'in ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '')) : '';
@@ -27,7 +27,7 @@
           <% if (live) { %><p class="ux6-kprefs">
             <span>🗣 <%= k.client_lang === 'en' ? tr('Habla inglés', 'Speaks English') : tr('Habla español', 'Speaks Spanish') %></span>
             <% if (k.client_country) { %><span>🌎 <%= k.client_country %></span><% } %>
-            <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('el portal', 'the portal') }[k.client_contact_pref] %></span><% } %>
+            <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('la Oficina Digital', 'the Digital Office') }[k.client_contact_pref] %></span><% } %>
           </p><% } %>
           <p class="pre"><%= k.topic %></p>
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
@@ -56,7 +56,7 @@
           <% } else { %>
           <label for="link-<%= k.id %>"><%= tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= k.mode === 'video' ? tr('(Meet, Zoom, Teams…)', '(Meet, Zoom, Teams…)') : tr('(opcional)', '(optional)') %></span></label>
           <input id="link-<%= k.id %>" name="meeting_link" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" placeholder="https://meet.google.com/…" value="<%= typed !== null ? typed : (k.meeting_link || '') %>" data-saved="<%= k.meeting_link || '' %>" aria-describedby="linkhelp-<%= k.id %>" <%= typed !== null ? 'aria-invalid=true' : '' %>>
-          <p class="hint ux6-linkhelp" id="linkhelp-<%= k.id %>" aria-live="polite"><%= k.status === 'confirmed' && !k.meeting_link && k.mode === 'video' ? '⚠️ ' + tr('Confirmada sin enlace: el cliente aún no tiene dónde entrar.', 'Confirmed without a link: the client has nowhere to join yet.') : tr('Pegue el enlace completo. El cliente lo ve en su portal, no en el correo.', 'Paste the full link. The client sees it in their portal, not in the email.') %></p>
+          <p class="hint ux6-linkhelp" id="linkhelp-<%= k.id %>" aria-live="polite"><%= k.status === 'confirmed' && !k.meeting_link && k.mode === 'video' ? '⚠️ ' + tr('Confirmada sin enlace: el cliente aún no tiene dónde entrar.', 'Confirmed without a link: the client has nowhere to join yet.') : tr('Pegue el enlace completo. El cliente lo ve en su Oficina Digital, no en el correo.', 'Paste the full link. The client sees it in their Digital Office, not in the email.') %></p>
           <% } %>
           <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Guardar enlace y avisar', 'Save link and notify') : '✅ ' + tr('Confirmar y avisar al cliente', 'Confirm and notify the client') %></button>
           <div class="actions">

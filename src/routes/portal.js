@@ -13,7 +13,7 @@ const { notify } = require('../notify');
 
 const r = express.Router();
 
-// Admins use the admin panel; keep the portal strictly for clients.
+// Admins use the admin panel; keep the Digital Office strictly for clients.
 r.use((req, res, next) => {
   if (req.user.role === 'admin' && !req.path.startsWith('/archivos/')) return res.redirect('/admin');
   next();
@@ -57,7 +57,7 @@ r.get('/', (req, res) => {
     ).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
-  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi portal', 'My portal'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { news, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office'), myCases, consultations, services, myDocs });
 });
 
 r.get('/casos/:id', ownCase, (req, res) => {
@@ -157,7 +157,7 @@ function nextStep(c, checklist) {
   // The starting payment is asked for last, once the documents are in (it can be made earlier from the fees section).
   if (c.payment_status === 'none' && missing) return act('📤', b(missing === 1 ? 'Falta 1 documento' : `Faltan ${missing} documentos`, missing === 1 ? '1 document to go' : `${missing} documents to go`), b('Una foto clara desde su celular es suficiente. El pago inicial se lo pedimos cuando esté todo.', 'A clear photo from your phone is enough. We ask for the starting payment once everything is in.'), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   // Without bank details on file the lawyer sends them by message: never point the client at an account that is not there.
-  if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment'), b('Su abogado le envía los datos de la cuenta por mensaje en este portal. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
+  if (c.payment_status === 'none' && !has.bank) return act('💳', b('Haga su pago', 'Make your payment'), b('Su abogado le envía los datos de la cuenta por mensaje en esta Oficina Digital. Cuando haya transferido, suba una foto del comprobante.', 'Your lawyer sends the account details by message in this portal. Once you have transferred, upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if (c.payment_status === 'none') return act('💳', b('Haga su pago', 'Make your payment'), b('Transfiera a la cuenta de la firma y suba una foto del comprobante.', 'Transfer to the firm’s account and upload a photo of the receipt.'), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if (c.payment_status === 'reported' && missing) return act('📤', b('Mientras verificamos su pago, suba sus documentos', 'While we verify your payment, upload your documents'), b(`Recibimos su comprobante y le confirmamos aquí al verificarlo. Para adelantar, ${missing === 1 ? 'falta 1 documento' : 'faltan ' + missing + ' documentos'}.`, `We received your receipt and will confirm here once verified. To get ahead, ${missing === 1 ? '1 document is' : missing + ' documents are'} still missing.`), `${base}#documentos`, b('Subir documentos', 'Upload documents'));
   if (c.payment_status === 'reported') return wait('🔎', b('Estamos verificando su pago', 'We are verifying your payment'), b('Recibimos su comprobante. Le confirmamos aquí en cuanto lo verifiquemos.', 'We received your receipt. We will confirm here as soon as we verify it.'));
@@ -254,7 +254,7 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   if (p.phase === 'balance') { run(`UPDATE cases SET balance_status = 'reported', unread_admin = unread_admin + 1 WHERE id = ?`, c.id); cases.addEvent(c.id, 'balance_reported'); }
   else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
   notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
-  res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su portal.', 'We received your receipt. We will verify it and confirm the payment here in your portal.');
+  res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.');
   res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 

@@ -3,7 +3,7 @@
    const reported = k.pay_status === 'reported';
    const amount = price(firm.consultation); %>
 <section class="wrap narrow section">
-  <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
+  <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office') %></a></p>
   <h1><%= reported ? tr('Estamos verificando su pago', 'We are verifying your payment') : tr('Pague para reservar su consulta', 'Pay to book your consultation') %></h1>
   <p class="lead">📅 <strong><%= fmt(k.starts_at) %></strong> · <%= tr('hora de Santo Domingo', 'Santo Domingo time') %> · <%= modeLabel(k.mode) %></p>
   <% if (reported) { %>
@@ -23,7 +23,7 @@
   </ul>
   <% } else { %>
   <h2>1. <%= tr('Datos para la transferencia', 'Transfer details') %></h2>
-  <p><%= tr('Escríbanos por mensaje desde su portal y le enviamos los datos de la cuenta. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Send us a message from your portal and we send you the account details. For your safety, do not pay to accounts you receive any other way.') %></p>
+  <p><%= tr('Escríbanos por mensaje desde su Oficina Digital y le enviamos los datos de la cuenta. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Send us a message from your Digital Office and we send you the account details. For your safety, do not pay to accounts you receive any other way.') %></p>
   <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount') %></small><strong><%= amount %></strong></span></li><li><span><small><%= tr('Concepto (escríbalo en la transferencia)', 'Reference (write it on the transfer)') %></small><strong><%= ref %></strong></span></li></ul>
   <% } %>
   <h2>2. <%= tr('Suba una foto del comprobante', 'Upload a photo of the receipt') %></h2>
@@ -37,7 +37,7 @@
     <p class="drop-error" role="alert" hidden></p>
     <button class="btn" type="submit"><%= tr('Subir comprobante', 'Upload receipt') %></button>
   </form>
-  <% if (!reported) { %><p class="hint pay-then">3. <%= tr('El abogado verifica el pago y confirma la consulta. Le llega un correo y el enlace aparece en su portal.', 'The lawyer verifies the payment and confirms the consultation. You get an email and the link appears in your portal.') %></p><% } %>
+  <% if (!reported) { %><p class="hint pay-then">3. <%= tr('El abogado verifica el pago y confirma la consulta. Le llega un correo y el enlace aparece en su Oficina Digital.', 'The lawyer verifies the payment and confirms the consultation. You get an email and the link appears in your Digital Office.') %></p><% } %>
   <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta reserva? El horario quedará libre.', 'Cancel this booking? The time will be freed.') %>">
     <%- csrfField %>
     <button class="link" type="submit"><%= tr('Ya no la necesito: cancelar la reserva', 'I no longer need it: cancel the booking') %></button>

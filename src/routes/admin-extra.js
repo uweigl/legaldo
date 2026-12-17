@@ -385,7 +385,7 @@ r.get('/', (req, res) => {
   const team = lawyers();
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
-    title: res.locals.tr('Oficina Digital', 'Digital Office'), plan, team,
+    title: res.locals.tr('Despacho', 'Firm office'), plan, team,
     today: todayDR(), counts, consultations, ...viewHelpers(res),
     funnel: {
       started: rows.length,

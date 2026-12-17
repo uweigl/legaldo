@@ -1,7 +1,7 @@
 <%- include('../partials/top') %>
 <section class="wrap section">
   <div class="no-print">
-    <p><a href="<%= user.role === 'admin' ? '/plantillas' : '/portal#documentos' %>">← <%= user.role === 'admin' ? tr('Plantillas', 'Templates') : tr('Mi portal', 'My portal') %></a></p>
+    <p><a href="<%= user.role === 'admin' ? '/plantillas' : '/portal#documentos' %>">← <%= user.role === 'admin' ? tr('Plantillas', 'Templates') : tr('Mi Oficina Digital', 'My Digital Office') %></a></p>
     <div class="head-row">
       <h1><%= d.title %></h1>
       <p class="actions">
@@ -10,7 +10,7 @@
         <% if (t && (t.published || user.role === 'admin')) { %><a class="btn btn-ghost" href="/documentos/<%= d.id %>/editar"><%= tr('Editar respuestas', 'Edit answers') %></a><% } %>
       </p>
     </div>
-    <p class="hint ux7-doc-meta"><%= tr('Guardado en su cuenta', 'Saved in your account') %> · <%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %><% if (user.role !== 'admin') { %> · <%= tr('Lo encuentra siempre en', 'You will always find it under') %> <a href="/portal#documentos"><%= tr('Mi portal › Mis documentos', 'My portal › My documents') %></a><% } %></p>
+    <p class="hint ux7-doc-meta"><%= tr('Guardado en su cuenta', 'Saved in your account') %> · <%= tr('Actualizado', 'Updated') %> <%= fmtDate(d.updated_at) %><% if (user.role !== 'admin') { %> · <%= tr('Lo encuentra siempre en', 'You will always find it under') %> <a href="/portal#documentos"><%= tr('Mi Oficina Digital › Mis documentos', 'My Digital Office › My documents') %></a><% } %></p>
     <p class="hint ux7-print-tip"><%= tr('Para guardarlo como PDF: pulse «Imprimir o guardar PDF» y elija «Guardar como PDF» como impresora. Desactive «Encabezados y pies de página» para que no salga la dirección web.', 'To save it as a PDF: press “Print or save PDF” and choose “Save as PDF” as the printer. Turn off “Headers and footers” so the web address is not printed.') %></p>
     <% if (t && t.notary) { %><p class="flash flash-warn"><%= tr('Este tipo de documento suele requerir que las firmas sean legalizadas por un notario para surtir todos sus efectos.', 'This kind of document usually needs the signatures to be legalized by a notary to be fully effective.') %></p><% } %>
   </div>

@@ -1,7 +1,7 @@
 <%- include('../partials/top') %>
 <% const base = '/portal/casos/' + c.id; const step = stepIndex(c.status); %>
 <section class="wrap section">
-  <p><a href="/portal">← <%= tr('Mi portal', 'My portal') %></a></p>
+  <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office') %></a></p>
   <div class="head-row">
     <div>
       <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %></p>
@@ -14,7 +14,7 @@
   <% if (c.status === 'completed') { %>
   <div class="celebrate" role="status">
     <img src="/img/mascota-fiesta.svg" alt="" width="150" height="150">
-    <div><h2><%= tr('¡Caso completado!', 'Case completed!') %></h2><p><%= tr('Su trámite terminó. Los documentos finales quedan guardados aquí, en su portal.', 'Your matter is finished. The final documents stay saved here in your portal.') %></p><% const pb = c.quote_amount && payPlan(c); if (pb && pb.phase === 'balance') { %><p><a class="btn" href="#honorarios"><%= pb.state === 'reported' ? tr('Estamos verificando su saldo', 'We are verifying your balance') : tr('Solo falta el saldo: ' + money(pb.due, c.quote_currency), 'Only the balance is left: ' + money(pb.due, c.quote_currency)) %> →</a></p><% } %></div>
+    <div><h2><%= tr('¡Caso completado!', 'Case completed!') %></h2><p><%= tr('Su trámite terminó. Los documentos finales quedan guardados aquí, en su Oficina Digital.', 'Your matter is finished. The final documents stay saved here in your Digital Office.') %></p><% const pb = c.quote_amount && payPlan(c); if (pb && pb.phase === 'balance') { %><p><a class="btn" href="#honorarios"><%= pb.state === 'reported' ? tr('Estamos verificando su saldo', 'We are verifying your balance') : tr('Solo falta el saldo: ' + money(pb.due, c.quote_currency), 'Only the balance is left: ' + money(pb.due, c.quote_currency)) %> →</a></p><% } %></div>
     <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
   <% } %>
@@ -130,7 +130,7 @@
           </ul>
           <% } else { %>
           <h3>1. <%= tr('Datos para la transferencia', 'Transfer details') %></h3>
-          <p><%= tr('Su abogado le envía los datos de la cuenta por mensaje, aquí en su portal. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Your lawyer sends the account details by message, here in your portal. For your safety, do not pay to accounts you receive any other way.') %></p>
+          <p><%= tr('Su abogado le envía los datos de la cuenta por mensaje, aquí en su Oficina Digital. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Your lawyer sends the account details by message, here in your Digital Office. For your safety, do not pay to accounts you receive any other way.') %></p>
           <% if (ps === 'none') { %>
           <form method="post" action="<%= base %>/mensajes" class="pay-ask">
             <%- csrfField %>

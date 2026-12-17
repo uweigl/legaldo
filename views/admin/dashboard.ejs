@@ -25,7 +25,7 @@
      </li>
 <% }; %>
 <section class="wrap section ux5 ux5-dash">
-  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
   <% const planLeft = plan.main.length + plan.agenda.filter((t) => !t.past).length; %>
   <%- include('../partials/guide', { small: true, pose: planLeft ? 'guia' : 'fiesta', say: planLeft

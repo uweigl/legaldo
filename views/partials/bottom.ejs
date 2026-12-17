@@ -15,7 +15,7 @@
       <p>
         <% if (has.phone) { %><a href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">WhatsApp <%= firm.phoneDisplay %></a><br><% } %>
         <% if (has.email) { %><a href="mailto:<%= firm.email %>"><%= firm.email %></a><% } %>
-        <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su portal', 'Write to us from your portal') %></a><% } %>
+        <% if (!has.phone && !has.email) { %><a href="/contacto"><%= tr('Escríbanos desde su Oficina Digital', 'Write to us from your Digital Office') %></a><% } %>
       </p>
       <p><%= tr('Abierta las 24 horas, los 7 días de la semana', 'Open 24 hours a day, 7 days a week') %></p>
       <p class="rd-clock"><span aria-hidden="true">🕒</span> <%= tr('En Santo Domingo son las', 'In Santo Domingo it is') %> <strong data-rd-clock><%= rdTime %></strong></p>
@@ -67,11 +67,11 @@
       <details class="foot-fold" open><summary><h2><%= tr('Su caso', 'Your case') %></h2></summary>
       <ul>
         <% if (isAdminUser) { %>
-        <li><a href="/admin"><%= tr('Oficina Digital', 'Digital Office') %></a></li>
+        <li><a href="/admin"><%= tr('Despacho', 'Firm office') %></a></li>
         <% } else { %>
         <li><a href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></li>
         <li><a href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation') %></a></li>
-        <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi portal', 'My portal') : tr('Ingresar a mi portal', 'Sign in to my portal') %></a></li>
+        <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi Oficina Digital', 'My Digital Office') : tr('Ingresar a mi Oficina Digital', 'Sign in to my Digital Office') %></a></li>
         <% } %>
         <li><a href="/lang/<%= lang === 'es' ? 'en' : 'es' %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= lang === 'es' ? 'en' : 'es' %>"><%= lang === 'es' ? 'English' : 'Español' %></a></li>
       </ul></details>
@@ -156,9 +156,9 @@
 <%
   // Phone tab bar: the four or five places each kind of visitor goes most. `match` marks the current section.
   const tabs = isAdminUser
-    ? [['/admin', '🏛️', tr('Oficina', 'Office'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar'), /^\/admin\/agenda/], ['/admin/consultas', '📞', tr('Consultas', 'Calls'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients'), /^\/admin\/clientes/]]
+    ? [['/admin', '🏛️', tr('Despacho', 'Firm'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar'), /^\/admin\/agenda/], ['/admin/consultas', '📞', tr('Consultas', 'Calls'), /^\/admin\/consultas/], ['/admin/clientes', '👥', tr('Clientes', 'Clients'), /^\/admin\/clientes/]]
     : user
-    ? [['/portal', '🏠', tr('Mi portal', 'My portal'), /^\/portal(?!\/consulta)/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book'), /^\/portal\/consulta/], ['/cuenta', '👤', tr('Cuenta', 'Account'), /^\/cuenta/]]
+    ? [['/portal', '🏠', tr('Mi oficina', 'My office'), /^\/portal(?!\/consulta)/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book'), /^\/portal\/consulta/], ['/cuenta', '👤', tr('Cuenta', 'Account'), /^\/cuenta/]]
     : [['/', '🏠', tr('Inicio', 'Home'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start'), /^\/empezar/], ['/herramientas', '🧰', tr('Gratis', 'Free'), /^\/(herramientas|guias|glosario|plantillas|preguntas)(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in'), /^\/(ingresar|registro|recuperar|restablecer)/]];
 %>
 <nav class="tabbar no-print<%= user ? '' : ' tabbar-guest' %>" aria-label="<%= tr('Accesos rápidos', 'Quick access') %>">

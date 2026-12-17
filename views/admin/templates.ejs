@@ -1,6 +1,6 @@
 <%- include('../partials/top') %>
 <section class="wrap section">
-  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1>📄 <%= tr('Plantillas', 'Templates') %></h1>
   <p class="lead"><%= tr('Los clientes solo ven las plantillas que usted publica. Lea cada texto, corríjalo si hace falta y publíquelo cuando lo apruebe.', 'Clients only see the templates you publish. Read each text, correct it if needed and publish it once you approve.') %></p>
   <% const pub = templates.filter((t) => t.published).length; const pct = templates.length ? Math.round(pub / templates.length * 100) : 0; %>

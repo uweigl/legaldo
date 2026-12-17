@@ -2,7 +2,7 @@
 <section class="wrap narrow section">
   <p class="eyebrow"><%= tr('Sin costo ni compromiso', 'Free, no obligation') %></p>
   <h1><%= tr('Empezar mi caso', 'Start my case') %></h1>
-  <p class="lead calm3-desk"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su portal privado se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private portal is created instantly.') %></p>
+  <p class="lead calm3-desk"><%= tr('Elija el servicio, cuéntenos su situación y contrate en el siguiente paso. Su Oficina Digital privada se crea al instante.', 'Pick the service, tell us your situation and hire in the next step. Your private Digital Office is created instantly.') %></p>
 
   <%- include('partials/guide', { pose: 'hola', say: tr('¡Hola! Yo le acompaño. Son tres cosas: elija el servicio, cuénteme su situación con sus palabras y deje sus datos. Toma unos dos minutos.', 'Hi! I will walk you through it. Three things: pick the service, tell me your situation in your own words and leave your details. It takes about two minutes.'), live: true, lines: {area: ['guia', tr('Muy bien. Ahora toque el servicio exacto que necesita.', 'Good. Now tap the exact service you need.')], service: ['ok', tr('¡Buena elección! Ahora cuénteme su situación.', 'Good choice! Now tell me your situation.')], writing: ['firma', tr('Le leo… escriba con sus palabras, sin apuro.', 'I am reading… write in your own words, no rush.')], written: ['ok', tr('¡Perfecto! Con eso basta. Ahora sus datos.', 'Perfect! That is enough. Now your details.')], password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.')], consent: ['fiesta', tr('¡Todo listo! Toque «Enviar mi caso».', 'All set! Tap “Send my case”.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.')], sending: ['docs', tr('Enviando su caso…', 'Sending your case…')]} }) %>
   <%- include('partials/errors') %>
@@ -99,7 +99,7 @@
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation') %></label>
         <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
-        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su portal.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your portal.') %></p>
+        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su Oficina Digital.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your Digital Office.') %></p>
         <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.') %>"></p>
       </div>
     </fieldset>
@@ -122,7 +122,7 @@
         <dt><%= tr('Honorarios publicados', 'Published fee') %></dt>
         <dd><strong data-intake-sum-price><%= picked ? priceOf(picked) : '—' %></strong></dd>
       </dl>
-      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su portal y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your portal and decide whether to hire. Government taxes and fees and third-party costs are separate.') %></p>
+      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su Oficina Digital y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your Digital Office and decide whether to hire. Government taxes and fees and third-party costs are separate.') %></p>
     </div>
     <%- include('partials/consent') %>
     <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.') %></p>

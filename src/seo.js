@@ -164,8 +164,8 @@ const DESCRIPTIONS = {
     'Meet the firm: who is responsible for your case, how a fully digital law firm works and why it can serve you from any country you live in.'
   ),
   '/seguridad': b(
-    'Cómo protegemos su información: conexión cifrada, portal privado, documentos con huella digital verificable y confidencialidad entre abogado y cliente.',
-    'How we protect your information: encrypted connection, a private portal, documents with a verifiable fingerprint and lawyer-client confidentiality.'
+    'Cómo protegemos su información: conexión cifrada, Oficina Digital privada, documentos con huella digital verificable y confidencialidad entre abogado y cliente.',
+    'How we protect your information: encrypted connection, a private Digital Office, documents with a verifiable fingerprint and lawyer-client confidentiality.'
   ),
   '/contacto': b(
     'Escriba a la firma, agende una consulta por video, teléfono o WhatsApp o empiece su caso en línea. Atendemos desde la República Dominicana a cualquier país.',
@@ -176,16 +176,16 @@ const DESCRIPTIONS = {
     'Check that a document signed on the platform is authentic: paste its fingerprint to see whether that exact file was signed here, and when.'
   ),
   '/empezar': b(
-    'Cuente su situación en línea y reciba el precio antes de contratar. Un abogado dominicano revisa su caso y usted lo sigue paso a paso en su portal.',
-    'Describe your situation online and get the price before you hire. A Dominican lawyer reviews your case and you follow each step in your portal.'
+    'Cuente su situación en línea y reciba el precio antes de contratar. Un abogado dominicano revisa su caso y usted lo sigue paso a paso en su Oficina Digital.',
+    'Describe your situation online and get the price before you hire. A Dominican lawyer reviews your case and you follow each step in your Digital Office.'
   ),
   '/registro': b(
-    'Cree su cuenta para empezar un caso, agendar una consulta, firmar documentos y seguir cada paso en su portal privado. Solo toma un par de minutos.',
-    'Create your account to start a case, book a consultation, sign documents and follow every step in your private portal. It takes a couple of minutes.'
+    'Cree su cuenta para empezar un caso, agendar una consulta, firmar documentos y seguir cada paso en su Oficina Digital privada. Solo toma un par de minutos.',
+    'Create your account to start a case, book a consultation, sign documents and follow every step in your private Digital Office. It takes a couple of minutes.'
   ),
   '/ingresar': b(
-    'Ingrese a su portal privado para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado de LeoDO ven lo que hay en su portal.',
-    'Sign in to your private portal to see your case status, documents, messages and payments. Only you and your LeoDO lawyer can see what is in your portal.'
+    'Ingrese a su Oficina Digital privada para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado de LeoDO ven lo que hay en su Oficina Digital.',
+    'Sign in to your private Digital Office to see your case status, documents, messages and payments. Only you and your LeoDO lawyer can see what is in your Digital Office.'
   ),
   '/privacidad': b(
     'Política de privacidad: qué datos personales recogemos, para qué los usamos, con quién se comparten y cómo puede ejercer sus derechos sobre ellos.',

@@ -273,7 +273,7 @@ const list = [
     p(4500), b('Activo en 1 día laborable', 'Active in 1 business day'), [D.id], MONTH),
 
   svc('correspondencia', 'planes', ['Dirección y recepción de correspondencia', 'Virtual mail address'],
-    ['Una dirección en Santo Domingo para su correspondencia; la escaneamos y la ve en su portal.', 'A Santo Domingo address for your mail; we scan it and you read it in your portal.'],
+    ['Una dirección en Santo Domingo para su correspondencia; la escaneamos y la ve en su Oficina Digital.', 'A Santo Domingo address for your mail; we scan it and you read it in your Digital Office.'],
     p(1500), b('Activo en 2 días laborables', 'Active in 2 business days'), [D.id], MONTH),
 
 

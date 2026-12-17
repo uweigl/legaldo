@@ -40,7 +40,7 @@
         <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII') %></span><time><%= tr('Hoy', 'Today') %></time></li>
         <li><span><%= tr('Título a su nombre', 'Title in your name') %></span><time></time></li>
       </ol>
-      <p class="case-card-foot"><%= tr('Así ve usted su caso en el portal.', 'This is how you see your case in the portal.') %></p>
+      <p class="case-card-foot"><%= tr('Así ve usted su caso en la Oficina Digital.', 'This is how you see your case in the Digital Office.') %></p>
     </aside>
     </div>
   </div>
@@ -50,7 +50,7 @@
   <ul class="wrap trust-list">
     <li><strong><%= tr('Abogados colegiados', 'Licensed lawyers') %></strong><%= tr('Revisan y firman cada caso', 'They review and sign every case') %></li>
     <li><strong><%= tr('Precios publicados', 'Published prices') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire') %></li>
-    <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su portal', 'Documents, messages and progress in your portal') %></li>
+    <li><strong><%= tr('Todo en línea', 'Everything online') %></strong><%= tr('Documentos, mensajes y avances en su Oficina Digital', 'Documents, messages and progress in your Digital Office') %></li>
     <li><strong><%= tr('Confidencial', 'Confidential') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data') %></li>
   </ul>
   <%# Facts a visitor can check for themselves. A detail still holding its placeholder in config/firm.js is left out (src/ready.js) %>
@@ -115,7 +115,7 @@
       <li>
         <img class="step-icon" src="/img/paso-1.svg" alt="" width="56" height="56" loading="lazy">
         <h3><%= tr('Cuéntenos su caso', 'Tell us about your case') %></h3>
-        <p><%= tr('Llene un formulario de cinco minutos. Se crea su portal privado al instante.', 'Fill in a five-minute form. Your private portal is created instantly.') %></p>
+        <p><%= tr('Llene un formulario de cinco minutos. Se crea su Oficina Digital privada al instante.', 'Fill in a five-minute form. Your private Digital Office is created instantly.') %></p>
       </li>
       <li>
         <img class="step-icon" src="/img/paso-2.svg" alt="" width="56" height="56" loading="lazy">
@@ -141,7 +141,7 @@
   <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises') %></p>
   <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself') %></h2>
   <ul class="pledges" data-c1-acc>
-    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first') %></strong><span><%= tr('Ve los honorarios en su portal y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your portal and accept it or not. Nothing starts or is charged without your acceptance.') %></span></li>
+    <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first') %></strong><span><%= tr('Ve los honorarios en su Oficina Digital y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your Digital Office and accept it or not. Nothing starts or is charged without your acceptance.') %></span></li>
     <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.') %></span></li>
     <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document') %></a></span></li>
     <li><img src="/img/sello.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information') %></a></span></li>
@@ -162,7 +162,7 @@
   </details>
   <details>
     <summary><%= tr('¿Cómo pago?', 'How do I pay?') %></summary>
-    <p><%= tr('Por transferencia bancaria. Al confirmar la contratación verá las instrucciones en su portal y podrá subir el comprobante ahí mismo.', 'By bank transfer. When you confirm, you will see the instructions in your portal and can upload the proof of payment right there.') %></p>
+    <p><%= tr('Por transferencia bancaria. Al confirmar la contratación verá las instrucciones en su Oficina Digital y podrá subir el comprobante ahí mismo.', 'By bank transfer. When you confirm, you will see the instructions in your Digital Office and can upload the proof of payment right there.') %></p>
   </details>
   <details>
     <summary><%= tr('¿Mi información está segura?', 'Is my information safe?') %></summary>
@@ -170,14 +170,14 @@
   </details>
   <details>
     <summary><%= tr('Vivo fuera del país, ¿en qué horario me atienden?', 'I live abroad. What hours are you available?') %></summary>
-    <p><%= tr('Al agendar, los horarios se muestran también en la hora de su ciudad. Los mensajes del portal puede enviarlos a cualquier hora.', 'When you book, times are also shown in your own city’s time. You can send portal messages at any hour.') %></p>
+    <p><%= tr('Al agendar, los horarios se muestran también en la hora de su ciudad. Los mensajes de la Oficina Digital puede enviarlos a cualquier hora.', 'When you book, times are also shown in your own city’s time. You can send Digital Office messages at any hour.') %></p>
   </details>
 </section>
 
 <section class="cta cta-fun">
   <div class="wrap narrow center">
     <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved') %></h2>
-    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su portal.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your portal.') %></p>
+    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.') %></p>
     <p class="actions center"><a class="btn btn-large btn-light" href="/empezar"><%= tr('Empezar mi caso', 'Start my case') %></a></p>
   </div>
 </section>

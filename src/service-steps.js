@@ -40,7 +40,7 @@ function stepsFor(id, tr, L) {
   else if (s.price) steps.push(tr(`Le confirmamos el precio: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fijo y publicado. Las tasas e impuestos del Estado se pagan aparte.`,
     `We confirm the price: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fixed and published. Government taxes and fees are paid separately.`));
   else steps.push(tr('Su abogado le dice el precio al revisar su caso, antes de que usted contrate.', 'Your lawyer tells you the price when reviewing your case, before you hire.'));
-  steps.push(tr('Revisa el precio y contrata en su portal. Contratar no cobra nada.', 'You check the price and hire in your portal. Hiring charges nothing.'));
+  steps.push(tr('Revisa el precio y contrata en su Oficina Digital. Contratar no cobra nada.', 'You check the price and hire in your Digital Office. Hiring charges nothing.'));
 
   // What he will ask for
   const docs = (s.docs || []).map(L);
@@ -60,14 +60,14 @@ function stepsFor(id, tr, L) {
   // The work itself
   const what = L(s.summary).trim().replace(/([^.!?])$/, '$1.');
   const time = s.time ? tr(` Tiempo estimado: ${low(L(s.time)).replace(/\.$/, '')}.`, ` Estimated time: ${low(L(s.time)).replace(/\.$/, '')}.`) : '';
-  steps.push(tr(`Su abogado se pone a trabajar. Lo que incluye: ${what}${time} Usted ve cada avance en su portal y le escribe cuando quiera.`,
-    `Your lawyer gets to work. What it includes: ${what}${time} You see every step in your portal and can message them whenever you like.`));
+  steps.push(tr(`Su abogado se pone a trabajar. Lo que incluye: ${what}${time} Usted ve cada avance en su Oficina Digital y le escribe cuando quiera.`,
+    `Your lawyer gets to work. What it includes: ${what}${time} You see every step in your Digital Office and can message them whenever you like.`));
 
   // The end
   if (recovery) steps.push(tr(`Si se recupera dinero, se calcula su ${s.pct.n}% y se descuenta el anticipo que ya pagó.`, `If money is recovered, your ${s.pct.n}% is worked out and the advance you paid is deducted.`));
-  else if (pay.listed(s)) steps.push(tr(`Al terminar, le pedimos la segunda mitad (RD$${num(s.price.dop - pay.half(s.price.dop))}) y le avisamos de todo en su portal.`,
-    `When it is finished, we ask for the second half (RD$${num(s.price.dop - pay.half(s.price.dop))}) and tell you everything in your portal.`));
-  else steps.push(tr('Al terminar, le avisamos y todo queda en su portal.', 'When it is finished, we let you know and everything stays in your portal.'));
+  else if (pay.listed(s)) steps.push(tr(`Al terminar, le pedimos la segunda mitad (RD$${num(s.price.dop - pay.half(s.price.dop))}) y le avisamos de todo en su Oficina Digital.`,
+    `When it is finished, we ask for the second half (RD$${num(s.price.dop - pay.half(s.price.dop))}) and tell you everything in your Digital Office.`));
+  else steps.push(tr('Al terminar, le avisamos y todo queda en su Oficina Digital.', 'When it is finished, we let you know and everything stays in your Digital Office.'));
 
   // the "from abroad" page for this kind of procedure, when there is one (src/tools.js ABROAD_TASKS)
   const task = require('./tools').ABROAD_TASKS.find((t) => t.id !== 'otro' && t.services.includes(s.id));
@@ -94,20 +94,20 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
   const fee = s.pct ? `${s.pct.n}% ${L(s.pct.of)}` : s.price ? `RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}` : null;
   const split = !recovery && pay.listed(s), h = split ? pay.half(s.price.dop) : 0;
   const payHow = recovery
-    ? tr(`Por transferencia bancaria desde su portal, subiendo el comprobante. Para empezar se paga un anticipo de RD$${num(s.pct.min)}, que se descuenta de su ${s.pct.n}%; si no se recupera nada, el anticipo no se devuelve y no hay más honorarios.`,
-      `By bank transfer from your portal, uploading the receipt. To start you pay a RD$${num(s.pct.min)} advance, credited toward your ${s.pct.n}%; if nothing is recovered, the advance is not returned and there is no further fee.`)
+    ? tr(`Por transferencia bancaria desde su Oficina Digital, subiendo el comprobante. Para empezar se paga un anticipo de RD$${num(s.pct.min)}, que se descuenta de su ${s.pct.n}%; si no se recupera nada, el anticipo no se devuelve y no hay más honorarios.`,
+      `By bank transfer from your Digital Office, uploading the receipt. To start you pay a RD$${num(s.pct.min)} advance, credited toward your ${s.pct.n}%; if nothing is recovered, the advance is not returned and there is no further fee.`)
     : split
-      ? tr(`Por transferencia bancaria desde su portal, subiendo el comprobante, en dos mitades: RD$${num(h)} cuando ya tenemos todo para empezar y RD$${num(s.price.dop - h)} al terminar.`,
-        `By bank transfer from your portal, uploading the receipt, in two halves: RD$${num(h)} once we have everything to start and RD$${num(s.price.dop - h)} when it is finished.`)
-      : tr('Por transferencia bancaria desde su portal, subiendo una foto o un PDF del comprobante, en un solo pago cuando ya tenemos todo para empezar.',
-        'By bank transfer from your portal, uploading a photo or PDF of the receipt, in one payment once we have everything to start.');
+      ? tr(`Por transferencia bancaria desde su Oficina Digital, subiendo el comprobante, en dos mitades: RD$${num(h)} cuando ya tenemos todo para empezar y RD$${num(s.price.dop - h)} al terminar.`,
+        `By bank transfer from your Digital Office, uploading the receipt, in two halves: RD$${num(h)} once we have everything to start and RD$${num(s.price.dop - h)} when it is finished.`)
+      : tr('Por transferencia bancaria desde su Oficina Digital, subiendo una foto o un PDF del comprobante, en un solo pago cuando ya tenemos todo para empezar.',
+        'By bank transfer from your Digital Office, uploading a photo or PDF of the receipt, in one payment once we have everything to start.');
   return {
     price: fee
       ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma; las tasas e impuestos del Estado van aparte.`,
         `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee; government taxes and fees are separate.`)
       : tr(`El precio de «${n}» se lo dice su abogado al revisar su caso, antes de que contrate.`, `Your lawyer tells you the price of “${n}” when reviewing your case, before you hire.`),
     time: time
-      ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su portal.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your portal.`.replace('; You', '; you'))
+      ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su Oficina Digital.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your Digital Office.`.replace('; You', '; you'))
       : tr(`Cuánto tarda «${n}» depende del caso: su abogado se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: your lawyer tells you when reviewing it.`),
     docs: docs.length
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`)
@@ -118,8 +118,8 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
     pay: payHow,
     abroad: tr('Puede hacerlo desde donde viva: la consulta, la contratación, los documentos y el seguimiento no requieren viajar. Si su asunto exige una firma ante notario o en un consulado, o un poder para que alguien actúe por usted, se lo decimos desde el inicio.',
       'You can do it from wherever you live: the consultation, hiring, documents and follow-up do not require travel. If your matter needs a signature before a notary or at a consulate, or a power of attorney for someone to act for you, we tell you from the start.'),
-    guarantee: tr(`Nadie puede garantizarle el resultado cuando lo decide una autoridad o un tribunal. Lo que sí le garantizamos: los honorarios que acepta son los que paga, nada empieza ni se cobra sin su aceptación, y ve cada avance en su portal.${recovery ? ` Si no se recupera nada, en honorarios solo paga el anticipo de RD$${num(s.pct.min)}.` : ''}`,
-      `No one can guarantee you the outcome when an authority or a court decides it. What we do guarantee: the fee you accept is the fee you pay, nothing starts or is charged without your acceptance, and you see every step in your portal.${recovery ? ` If nothing is recovered, the only fee you pay is the RD$${num(s.pct.min)} advance.` : ''}`),
+    guarantee: tr(`Nadie puede garantizarle el resultado cuando lo decide una autoridad o un tribunal. Lo que sí le garantizamos: los honorarios que acepta son los que paga, nada empieza ni se cobra sin su aceptación, y ve cada avance en su Oficina Digital.${recovery ? ` Si no se recupera nada, en honorarios solo paga el anticipo de RD$${num(s.pct.min)}.` : ''}`,
+      `No one can guarantee you the outcome when an authority or a court decides it. What we do guarantee: the fee you accept is the fee you pay, nothing starts or is charged without your acceptance, and you see every step in your Digital Office.${recovery ? ` If nothing is recovered, the only fee you pay is the RD$${num(s.pct.min)} advance.` : ''}`),
   };
 }
 
@@ -131,10 +131,10 @@ function general(tr) {
         'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.'),
       abroad: tr('Puede hacerlo desde donde viva: la consulta, la contratación, los documentos y el seguimiento no requieren viajar. Si su asunto exige una firma ante notario o en un consulado, o un poder para que alguien actúe por usted, se lo decimos desde el inicio.',
         'You can do it from wherever you live: the consultation, hiring, documents and follow-up do not require travel. If your matter needs a signature before a notary or at a consulate, or a power of attorney for someone to act for you, we tell you from the start.'),
-      pay: tr(`Por transferencia bancaria, desde su portal, donde sube una foto o un PDF del comprobante. Los honorarios fijos de RD$${num(pay.MIN.DOP)} o más se pagan en dos mitades: la primera cuando ya tenemos todo para empezar y la segunda al terminar. Los cobros y reclamaciones de dinero piden un anticipo que se descuenta de su porcentaje.`,
-        `By bank transfer, from your portal, where you upload a photo or PDF of the receipt. Fixed fees of RD$${num(pay.MIN.DOP)} or more are paid in two halves: the first once we have everything to start and the second when it is finished. Debt collection and money claims ask for an advance, credited toward your percentage.`),
-      guarantee: tr('Nadie puede garantizarle el resultado cuando lo decide una autoridad o un tribunal. Lo que sí le garantizamos: los honorarios que acepta son los que paga, nada empieza ni se cobra sin su aceptación, y ve cada avance en su portal.',
-        'No one can guarantee you the outcome when an authority or a court decides it. What we do guarantee: the fee you accept is the fee you pay, nothing starts or is charged without your acceptance, and you see every step in your portal.'),
+      pay: tr(`Por transferencia bancaria, desde su Oficina Digital, donde sube una foto o un PDF del comprobante. Los honorarios fijos de RD$${num(pay.MIN.DOP)} o más se pagan en dos mitades: la primera cuando ya tenemos todo para empezar y la segunda al terminar. Los cobros y reclamaciones de dinero piden un anticipo que se descuenta de su porcentaje.`,
+        `By bank transfer, from your Digital Office, where you upload a photo or PDF of the receipt. Fixed fees of RD$${num(pay.MIN.DOP)} or more are paid in two halves: the first once we have everything to start and the second when it is finished. Debt collection and money claims ask for an advance, credited toward your percentage.`),
+      guarantee: tr('Nadie puede garantizarle el resultado cuando lo decide una autoridad o un tribunal. Lo que sí le garantizamos: los honorarios que acepta son los que paga, nada empieza ni se cobra sin su aceptación, y ve cada avance en su Oficina Digital.',
+        'No one can guarantee you the outcome when an authority or a court decides it. What we do guarantee: the fee you accept is the fee you pay, nothing starts or is charged without your acceptance, and you see every step in your Digital Office.'),
     },
   };
 }

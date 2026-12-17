@@ -25,7 +25,7 @@
      const firstName = String(c.client_name || '').trim().split(/\s+/)[0] || tr('el cliente', 'the client');
      const clientLang = c.client_lang === 'en' ? 'en' : 'es';
      const langName = clientLang === 'en' ? tr('inglés', 'English') : tr('español', 'Spanish');
-     const prefName = { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en el portal', 'portal messages') }[c.client_contact_pref];
+     const prefName = { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[c.client_contact_pref];
      const finished = c.status === 'closed' || c.status === 'completed'; %>
 
   <p class="ux6-who" data-ux6-case="<%= c.id %>">
@@ -123,7 +123,7 @@
           <label for="qnote"><%= tr('Alcance, impuestos y tasas aparte, plazos', 'Scope, separate taxes and fees, timing') %></label>
           <textarea id="qnote" name="note" rows="4" maxlength="2000"><%= c.quote_note || '' %></textarea>
           <% if (c.quote_accepted_at) { %><p class="ux6-warn">⚠️ <%= tr(firstName + ' ya contrató por ' + money(c.quote_amount, c.quote_currency) + '. Si envía honorarios nuevos, esa contratación queda sin efecto y tendrá que aceptar otra vez' + (c.payment_status === 'reported' ? '; el pago que reportó vuelve a quedar pendiente' : '') + '.', firstName + ' already hired at ' + money(c.quote_amount, c.quote_currency) + '. If you send a new fee, that engagement is void and they must accept again' + (c.payment_status === 'reported' ? '; the payment they reported goes back to pending' : '') + '.') %></p><% } %>
-          <p class="hint">👁 <%= tr(firstName + ' verá el monto y este texto en su portal, y recibe un correo que solo dice que sus honorarios están listos. Puede cambiarlos mientras no haya pago confirmado.', firstName + ' will see the amount and this text in their portal, and gets an email that only says the fee is ready. You can change it until a payment is confirmed.') %></p>
+          <p class="hint">👁 <%= tr(firstName + ' verá el monto y este texto en su Oficina Digital, y recibe un correo que solo dice que sus honorarios están listos. Puede cambiarlos mientras no haya pago confirmado.', firstName + ' will see the amount and this text in their Digital Office, and gets an email that only says the fee is ready. You can change it until a payment is confirmed.') %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Enviar al cliente', 'Send to client') %></button></div>
         </form></details>
         <% } %>
@@ -181,8 +181,8 @@
           <label for="ask-what"><%= pending.length ? tr('Otra cosa o una aclaración', 'Something else or a clarification') : tr('¿Qué necesita?', 'What do you need?') %> <span class="optional"><%= pending.length ? tr('(opcional)', '(optional)') : '' %></span></label>
           <textarea id="ask-what" name="what" rows="2" maxlength="1500" placeholder="<%= tr('Ej.: foto de ambos lados de su cédula', 'E.g.: photo of both sides of your ID') %>"></textarea>
           <p class="hint">👁 <%= c.quote_accepted_at && c.payment_status === 'paid'
-            ? tr(firstName + ' lo verá arriba en su portal como «Su abogado le pide: …» y recibe un correo sin detalles.', firstName + ' will see it at the top of their portal as “Your lawyer asks: …” and gets an email with no details.')
-            : tr(firstName + ' lo verá en el historial de su caso y recibe un correo sin detalles. Como aún no ha ' + (c.quote_accepted_at ? 'pagado' : 'contratado') + ', su portal le sigue mostrando primero ese paso.', firstName + ' will see it in their case history and gets an email with no details. As they have not ' + (c.quote_accepted_at ? 'paid' : 'hired') + ' yet, their portal still shows that step first.') %>
+            ? tr(firstName + ' lo verá arriba en su Oficina Digital como «Su abogado le pide: …» y recibe un correo sin detalles.', firstName + ' will see it at the top of their Digital Office as “Your lawyer asks: …” and gets an email with no details.')
+            : tr(firstName + ' lo verá en el historial de su caso y recibe un correo sin detalles. Como aún no ha ' + (c.quote_accepted_at ? 'pagado' : 'contratado') + ', su Oficina Digital le sigue mostrando primero ese paso.', firstName + ' will see it in their case history and gets an email with no details. As they have not ' + (c.quote_accepted_at ? 'paid' : 'hired') + ' yet, their Digital Office still shows that step first.') %>
             <%= tr('El caso pasa a «Esperando al cliente»; cuando lo reciba, cambie el estado.', 'The case moves to “Waiting on client”; change the status once you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Pedir a ' + firstName, 'Ask ' + firstName) %></button></div>
         </form>
@@ -218,7 +218,7 @@
           <% if (c.client_profile && profiles[c.client_profile]) { %><li>🧭 <%= L(profiles[c.client_profile].name) %></li><% } %>
           <li>🗣 <%= c.client_lang === 'en' ? 'English' : 'Español' %></li>
           <% if (!c.client_contact_pref) { %><li>📣 <%= tr('Sin preferencia de contacto', 'No contact preference') %></li><% } %>
-          <% if (c.client_contact_pref) { %><li>📣 <%= tr('Prefiere', 'Prefers') %>: <strong><%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en el portal', 'portal messages') }[c.client_contact_pref] %></strong></li><% } %>
+          <% if (c.client_contact_pref) { %><li>📣 <%= tr('Prefiere', 'Prefers') %>: <strong><%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[c.client_contact_pref] %></strong></li><% } %>
           <% if (c.client_currency) { %><li>💱 <%= c.client_currency === 'usd' ? 'US$' : 'RD$' %></li><% } %>
         </ul>
         <p><a class="btn btn-ghost btn-block" href="mailto:<%= c.client_email %>">✉️ <%= c.client_email %></a></p>

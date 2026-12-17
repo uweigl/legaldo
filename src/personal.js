@@ -40,7 +40,7 @@ const PROFILES = {
   },
 };
 
-// What usually comes next after a given service. Used for "also useful for you" in the portal.
+// What usually comes next after a given service. Used for "also useful for you" in the Digital Office.
 const NEXT = {
   srl: ['marca', 'cumplimiento', 'empleador', 'ncf'],
   sas: ['marca', 'cumplimiento', 'acuerdo-socios'],

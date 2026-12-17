@@ -47,7 +47,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><%= tr('Menú', 'Menu') %></button>
     <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main') %>">
       <% if (user && user.role === 'admin') { %>
-        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office') %></a>
+        <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Despacho', 'Firm office') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases') %></a>
         <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations') %></a>
@@ -59,7 +59,7 @@
         <% if (hasTemplates) { %><a href="/plantillas" <%- path.startsWith('/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates') %></a><% } %>
         <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation') %></a>
         <% if (user) { %>
-          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi portal', 'My portal') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending') %></span></span><% } %></a>
+          <a href="/portal" <%- path === '/portal' ? 'aria-current="page"' : '' %>><%= tr('Mi Oficina Digital', 'My Digital Office') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= tr('pendientes', 'pending') %></span></span><% } %></a>
         <% } else { %>
           <a href="/ingresar"><%= tr('Ingresar', 'Sign in') %></a>
         <% } %>

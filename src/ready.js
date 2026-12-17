@@ -1,5 +1,5 @@
 // Which of the firm's public details are real. A detail still holding its placeholder is never shown to
-// visitors; the lawyer sees the list of what is missing in the Oficina Digital.
+// visitors; the lawyer sees the list of what is missing in the Despacho.
 const firm = require('../config/firm');
 const ph = (v) => !v || /[[\]]/.test(String(v));
 module.exports = () => {

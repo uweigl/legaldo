@@ -316,7 +316,7 @@
     var asks = p.length < 160 && !answer.inner && !story && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
     var short = p.length < 160 && !answer.inner && !story;
     if (!asks.length && asked.lastAsks && !pending && p.length < 45 && /^(y|and) (el|la|los|las|un|una|unos|unas|de|del|para|por|en|the|a|an|for)?\b/.test(p.replace(/^[¿¡\s]+/, '')) && !/^(y|and) (si|if)\b/.test(p.replace(/^[¿¡\s]+/, ''))) asks = asked.lastAsks.slice();
-    // "¿qué documentos necesito?" asks which ones (the service's list), not how the portal takes them
+    // "¿qué documentos necesito?" asks which ones (the service's list), not how the Digital Office takes them
     var which = /\b((que|cuales) (documentos|papeles)|(documentos|papeles) (necesito|piden|hacen falta|debo)|requisitos|what documents|which documents)\b/.test(p);
     var forService = asks.length && (!pending || isQ);
     // "¿tienen abogado para un accidente?" asks whether they take it; "¿atienden en inglés?" and "¿atienden gratis?" have written answers

@@ -90,7 +90,7 @@
     <% } else { %>
       <div class="panel panel-accent ux7-gate">
         <h2><%= tr('Último paso: su cuenta gratis', 'Last step: your free account') %></h2>
-        <p><%= tr('El documento se crea y se guarda en su portal privado, para editarlo, imprimirlo o descargarlo en Word cuando quiera. No se pide tarjeta.', 'The document is created and saved in your private portal, to edit, print or download in Word whenever you want. No card is asked for.') %></p>
+        <p><%= tr('El documento se crea y se guarda en su Oficina Digital privada, para editarlo, imprimirlo o descargarlo en Word cuando quiera. No se pide tarjeta.', 'The document is created and saved in your private Digital Office, to edit, print or download in Word whenever you want. No card is asked for.') %></p>
         <p class="ux7-gate-keep" data-ux7-keep hidden><%= tr('Lo que escribió queda guardado en este dispositivo y lo encontrará aquí al volver con su cuenta.', 'What you typed stays saved on this device and will be here when you come back with your account.') %></p>
         <noscript><p class="hint"><%= tr('Sin JavaScript no podemos guardar sus respuestas: cree la cuenta primero y llene el formulario después.', 'Without JavaScript we cannot keep your answers: create the account first and fill in the form afterwards.') %></p></noscript>
         <p class="actions"><a class="btn btn-xl" href="/registro?next=<%= encodeURIComponent(backTo) %>" data-ux7-leave><%= tr('Crear cuenta y obtener el documento', 'Create account and get the document') %></a>

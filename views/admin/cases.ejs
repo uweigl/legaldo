@@ -4,7 +4,7 @@
    const paso = f.paso === 'novedad' ? tr('Novedades sin ver', 'Unseen updates') : f.paso === 'quieto' ? tr('Sin movimiento hace ' + QUIET_DAYS + ' días o más', 'No activity for ' + QUIET_DAYS + ' days or more') : f.paso ? L(STEPS[f.paso].group) : '';
    const nSel = [f.estado, f.area, f.orden && f.orden !== 'prioridad'].filter(Boolean).length; %>
 <section class="wrap section ux5 ux5-cases">
-  <p class="eyebrow"><%= tr('Oficina Digital', 'Digital Office') %></p>
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <div class="ux5-head">
     <h1>🗂️ <%= tr('Casos', 'Cases') %></h1>
     <a class="btn btn-ghost btn-small ux5-export" href="<%= csv %>" download>⬇️ <%= tr('Descargar esta lista (CSV)', 'Download this list (CSV)') %></a>

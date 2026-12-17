@@ -9,7 +9,7 @@
     .concat([['actividad', tr('Actividad', 'Activity')]]);
 %>
 <section class="wrap narrow section acct">
-  <p><a href="<%= isClient ? '/portal' : '/admin' %>"><span aria-hidden="true">← </span><%= isClient ? tr('Volver a mi portal', 'Back to my portal') : tr('Volver a la Oficina Digital', 'Back to the Digital Office') %></a></p>
+  <p><a href="<%= isClient ? '/portal' : '/admin' %>"><span aria-hidden="true">← </span><%= isClient ? tr('Volver a mi Oficina Digital', 'Back to my Digital Office') : tr('Volver al Despacho', 'Back to the firm office') %></a></p>
   <h1><%= tr('Mi cuenta', 'My account') %></h1>
   <p class="acct-who"><strong><%= user.name %></strong><br><span class="acct-mail"><%= user.email %></span></p>
   <nav class="acct-jump" aria-label="<%= tr('Secciones de mi cuenta', 'Sections of my account') %>">
@@ -38,7 +38,7 @@
       <dl class="acct-fixed">
         <dt><%= tr('Correo electrónico', 'Email') %></dt>
         <dd><span class="acct-mail"><%= user.email %></span>
-          <span class="hint"><%= tr('Con este correo entra al portal. Para cambiarlo,', 'You sign in with this email. To change it,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm') %></a>.</span></dd>
+          <span class="hint"><%= tr('Con este correo entra a la Oficina Digital. Para cambiarlo,', 'You sign in with this email. To change it,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm') %></a>.</span></dd>
       </dl>
       <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details') %></button></div>
     </fieldset>
@@ -49,9 +49,9 @@
     <input type="hidden" name="section" value="prefs">
     <fieldset>
       <legend><h2><%= tr('Preferencias', 'Preferences') %></h2></legend>
-      <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the portal show what matters to you first and tells the firm how you prefer to be contacted.') %></p><% } %>
+      <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the Digital Office show what matters to you first and tells the firm how you prefer to be contacted.') %></p><% } %>
       <div class="field">
-        <label for="lang"><%= tr('Idioma del portal y de los correos', 'Language for the portal and emails') %></label>
+        <label for="lang"><%= tr('Idioma de la Oficina Digital y de los correos', 'Language for the Digital Office and emails') %></label>
         <select id="lang" name="lang" autocomplete="language">
           <option value="es" lang="es" <%= user.lang !== 'en' ? 'selected' : '' %>>Español</option>
           <option value="en" lang="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
@@ -64,7 +64,7 @@
           <option value=""><%= tr('Sin preferencia', 'No preference') %></option>
           <option value="whatsapp" <%= user.contact_pref === 'whatsapp' ? 'selected' : '' %>>WhatsApp</option>
           <option value="email" <%= user.contact_pref === 'email' ? 'selected' : '' %>><%= tr('Correo electrónico', 'Email') %></option>
-          <option value="portal" <%= user.contact_pref === 'portal' ? 'selected' : '' %>><%= tr('Solo mensajes en el portal', 'Portal messages only') %></option>
+          <option value="portal" <%= user.contact_pref === 'portal' ? 'selected' : '' %>><%= tr('Solo mensajes en la Oficina Digital', 'Digital Office messages only') %></option>
         </select>
       </div>
       <div class="field">
@@ -111,7 +111,7 @@
     <fieldset>
       <legend><h2><%= tr('Personas autorizadas', 'Authorized people') %></h2></legend>
       <p><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, business partner or assistant too, add them here.') %></p>
-      <p class="hint"><%= tr('Estas personas no reciben acceso a su portal, y puede retirarlas cuando quiera.', 'These people do not get access to your portal, and you can remove them at any time.') %></p>
+      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera.', 'These people do not get access to your Digital Office, and you can remove them at any time.') %></p>
       <% if (contacts.length) { %>
       <h3><%= tr('Autorizadas ahora', 'Authorized now') %> <span class="acct-count">(<%= contacts.length %> <%= tr('de', 'of') %> <%= maxContacts %>)</span></h3>
       <ul class="plain contact-list"><% contacts.forEach((c) => { %>

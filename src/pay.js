@@ -58,7 +58,7 @@ function advancePlan(c) {
   };
 }
 
-// What the client has paid and what is still open, for the one-line summaries in the portal.
+// What the client has paid and what is still open, for the one-line summaries in the Digital Office.
 //   paid      confirmed by the firm (a receipt still being checked does not count yet)
 //   total     the whole fee; null on a recovery case until the amount recovered is known
 //   open      what is left to pay; null when that depends on what is recovered

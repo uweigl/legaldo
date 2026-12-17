@@ -33,8 +33,8 @@ function readAccount(body) {
     errors.push({
       field: 'email',
       exists: true,
-      es: 'Ya existe una cuenta con ese correo. Ingrese a su portal para continuar.',
-      en: 'An account with that email already exists. Sign in to your portal to continue.',
+      es: 'Ya existe una cuenta con ese correo. Ingrese a su Oficina Digital para continuar.',
+      en: 'An account with that email already exists. Sign in to your Digital Office to continue.',
     });
   return { v, password, errors };
 }
@@ -153,7 +153,7 @@ r.post('/registro', (req, res) => {
     return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account'), next, form: v, errors });
   const u = insertUser(v, password, req.lang);
   sec.createSession(res, u.id);
-  res.flash('ok', 'Su cuenta está creada. Bienvenido a su portal.', 'Your account is created. Welcome to your portal.');
+  res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.');
   res.redirect(sec.safeNext(next, '/portal'));
 });
 
