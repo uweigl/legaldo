@@ -17,9 +17,14 @@
   <% if (f.world.urgent && st.kind !== 'hire') { const u = f.world.urgent; %>
   <p class="leo-file-sum leo-world-note">⏰ <%= tr('Vi en su relato una fecha próxima:', 'I saw a coming date in your story:', 'In Ihrer Schilderung habe ich ein nahes Datum gesehen:') %> <strong><%= u.date.split('-').reverse().join('/') %></strong><%= u.name ? ' (' + L(u.name).toLowerCase() + ')' : '' %>. <%= tr('Se la marqué a su abogado como prioridad.', 'I have marked it as a priority for your lawyer.', 'Ich habe es für Ihre Anwältin oder Ihren Anwalt als vorrangig markiert.') %></p>
   <% } %>
-  <div class="leo-now <%= st.kind === 'wait' ? 'leo-now-wait' : '' %>">
-    <p class="leo-now-tag"><%= st.kind === 'wait' ? tr('Ahora nos toca a nosotros', 'Now it is our turn', 'Jetzt sind wir an der Reihe') : tr('Ahora, solo esto', 'Right now, just this', 'Jetzt nur noch das') %></p>
-    <% if (st.kind === 'ask') { %>
+  <% const urgent = locals.next && (next.icon === '✍️' || next.icon === '💬') && next.href ? next : null; /* a signature or a reply comes first, in this one card */ %>
+  <div class="leo-now <%= st.kind === 'wait' && !urgent ? 'leo-now-wait' : '' %>">
+    <p class="leo-now-tag"><%= st.kind === 'wait' && !urgent ? tr('Ahora nos toca a nosotros', 'Now it is our turn', 'Jetzt sind wir an der Reihe') : tr('Ahora, solo esto', 'Right now, just this', 'Jetzt nur noch das') %></p>
+    <% if (urgent) { %>
+      <h3><%= urgent.icon %> <%= L(urgent.title) %></h3>
+      <p><%= L(urgent.text) %></p>
+      <p><a class="btn btn-xl" href="<%= urgent.href %>"><%= L(urgent.cta) %> →</a><% if (urgent.alt) { %> <a class="next-alt" href="<%= urgent.alt.href %>"><%= L(urgent.alt.cta) %></a><% } %></p>
+    <% } else if (st.kind === 'ask') { %>
       <form method="post" action="<%= base0 %>/datos" class="leo-ask">
         <% const again = locals.askAgain && askAgain.key === st.fact.key ? askAgain : null; %>
         <%- csrfField %><input type="hidden" name="key" value="<%= st.fact.key %>"><% if (again) { %><input type="hidden" name="force" value="1"><% } %>
