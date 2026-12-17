@@ -49,8 +49,10 @@ function stepsFor(id, tr, L) {
     : tr('Este servicio no pide documentos de entrada; si el abogado de LeoDO necesita alguno, se lo pido yo.', 'This service needs no documents up front; if the LeoDO lawyer needs one, I will ask you.'));
 
   // How paying goes, exactly as src/pay.js charges it
-  const recovery = s.pct && s.pct.recovery;
-  if (recovery) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
+  const recovery = s.pct && s.pct.recovery, deal = s.pct && !s.pct.recovery && s.pct.min;
+  if (deal) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga un anticipo de RD$${num(Math.ceil(s.pct.min / 2))}, la mitad del mínimo de RD$${num(s.pct.min)}, por transferencia. Se descuenta de sus honorarios.`,
+    `Once I have everything the LeoDO lawyer needs, you pay a RD$${num(Math.ceil(s.pct.min / 2))} advance, half the RD$${num(s.pct.min)} minimum, by bank transfer. It is deducted from your fee.`));
+  else if (recovery) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
     `Once I have everything the LeoDO lawyer needs, you pay the RD$${num(s.pct.min)} advance by bank transfer. It is credited toward your ${s.pct.n}% and not returned if nothing is recovered.`));
   else if (pay.listed(s)) { const h = pay.half(s.price.dop);
     steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga la primera mitad (RD$${num(h)}) por transferencia y sube el comprobante. Si prefiere, puede pagarla antes.`,
@@ -64,7 +66,8 @@ function stepsFor(id, tr, L) {
     `Your lawyer gets to work. What it includes: ${what}${time} You see every step in your Digital Office and can message them whenever you like.`));
 
   // The end
-  if (recovery) steps.push(tr(`Si se recupera dinero, se calcula su ${s.pct.n}% y se descuenta el anticipo que ya pagó.`, `If money is recovered, your ${s.pct.n}% is worked out and the advance you paid is deducted.`));
+  if (deal) steps.push(tr(`Con el valor de la operación se calcula su ${s.pct.n}% (nunca menos de RD$${num(s.pct.min)}) y se descuenta el anticipo; ese saldo se paga antes de cerrar.`, `With the value of the transaction your ${s.pct.n}% is worked out (never below RD$${num(s.pct.min)}) and the advance is deducted; that balance is paid before closing.`));
+  else if (recovery) steps.push(tr(`Si se recupera dinero, se calcula su ${s.pct.n}% y se descuenta el anticipo que ya pagó.`, `If money is recovered, your ${s.pct.n}% is worked out and the advance you paid is deducted.`));
   else if (pay.listed(s)) steps.push(tr(`Al terminar, le pedimos la segunda mitad (RD$${num(s.price.dop - pay.half(s.price.dop))}) y le avisamos de todo en su Oficina Digital.`,
     `When it is finished, we ask for the second half (RD$${num(s.price.dop - pay.half(s.price.dop))}) and tell you everything in your Digital Office.`));
   else steps.push(tr('Al terminar, le avisamos y todo queda en su Oficina Digital.', 'When it is finished, we let you know and everything stays in your Digital Office.'));
@@ -93,7 +96,11 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
   const n = L(s.name), time = s.time ? L(s.time).replace(/\.$/, '') : null, varies = time && /según|depende|depends|varies|case/i.test(time);
   const fee = s.pct ? `${s.pct.n}% ${L(s.pct.of)}` : s.price ? `RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}` : null;
   const split = !recovery && pay.listed(s), h = split ? pay.half(s.price.dop) : 0;
-  const payHow = recovery
+  const deal = s.pct && !s.pct.recovery && s.pct.min;
+  const payHow = deal
+    ? tr(`Por transferencia bancaria desde su Oficina Digital, subiendo el comprobante. Para empezar se paga un anticipo de RD$${num(Math.ceil(s.pct.min / 2))}, la mitad del mínimo de RD$${num(s.pct.min)}. Sus honorarios son el ${s.pct.n}% del valor de la operación, nunca menos del mínimo; el saldo, menos el anticipo, se paga cuando se conoce el valor.`,
+      `By bank transfer from your Digital Office, uploading the receipt. To start you pay a RD$${num(Math.ceil(s.pct.min / 2))} advance, half the RD$${num(s.pct.min)} minimum. Your fee is ${s.pct.n}% of the value of the transaction, never below the minimum; the balance, less the advance, is paid once the value is known.`)
+    : recovery
     ? tr(`Por transferencia bancaria desde su Oficina Digital, subiendo el comprobante. Para empezar se paga un anticipo de RD$${num(s.pct.min)}, que se descuenta de su ${s.pct.n}%; si no se recupera nada, el anticipo no se devuelve y no hay más honorarios.`,
       `By bank transfer from your Digital Office, uploading the receipt. To start you pay a RD$${num(s.pct.min)} advance, credited toward your ${s.pct.n}%; if nothing is recovered, the advance is not returned and there is no further fee.`)
     : split

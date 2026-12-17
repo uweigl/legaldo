@@ -10,7 +10,7 @@ const b = (es, en) => ({ es, en });
 // RD$15,000-50,000 fixed on top of their share: docs/price-review.md).
 // The minimum is paid to start, as an advance on the share (src/pay.js).
 const RECOVERED = b('de lo que se recupere; para empezar se pagan RD$35,000, a cuenta del 30%', 'of the amount recovered; RD$35,000 is paid to start, credited toward the 30%');
-const DEAL = b('del valor de la operación (mínimo RD$60,000)', 'of the value of the transaction (minimum RD$60,000)');
+const DEAL = b('del valor de la operación (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the value of the transaction (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee');
 const MONTH = Object.assign(b('al mes', 'per month'), { every: true });   // recurring: not paid in halves
 // Units for one-off fees that grow with the matter: the client sees what the published fee covers.
 const DOC = b('por documento', 'per document');
@@ -19,7 +19,7 @@ const STAGE = Object.assign(b('por instancia', 'per stage'), { stage: true });  
 const WORKSHOP = b('por taller', 'per workshop');
 // The purchase of a property: the lawyer's fee in the country is usually a share of the price. Here 1.5% with a floor,
 // so a small purchase still pays for the title check, the contracts and the transfer.
-const PURCHASE = b('del precio de compra (mínimo RD$60,000)', 'of the purchase price (minimum RD$60,000)');
+const PURCHASE = b('del precio de compra (mínimo RD$60,000); para empezar se pagan RD$30,000, a cuenta de los honorarios', 'of the purchase price (minimum RD$60,000); RD$30,000 is paid to start, credited toward the fee');
 
 // One service, one fee. Use { dop } or { pct, of } (and optionally per).
 const BY_ID = {

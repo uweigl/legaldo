@@ -374,11 +374,11 @@ test('blocked days remove consultation slots; engagement record needs acceptance
   await c.post(`${caseUrl}/aceptar`);
   html = await (await c.get(`${caseUrl}/contratacion`)).text();
   assert.match(html, /US\$20,000/);
-  // A recovery case starts with the published advance; another percentage fee waits for the lawyer's amount
+  // A recovery case starts with the published advance; a percentage on a deal starts with half its minimum
   const q = (await c.post('/empezar', { service: 'prestaciones-reclamo', description: 'Me despidieron y no me han pagado mis prestaciones.', consent: 'on' })).headers.get('location');
   assert.deepEqual({ ...get('SELECT quote_amount AS a, advance_pct AS p FROM cases WHERE id = ?', q.split('/').pop()) }, { a: 35000, p: 30 });
   const q2 = (await c.post('/empezar', { service: 'compraventa', description: 'Quiero comprar un apartamento en Santo Domingo.', consent: 'on' })).headers.get('location');
-  assert.equal(get('SELECT quote_amount AS a FROM cases WHERE id = ?', q2.split('/').pop()).a, null);
+  assert.deepEqual({ ...get('SELECT quote_amount AS a, advance_pct AS p, advance_min AS m FROM cases WHERE id = ?', q2.split('/').pop()) }, { a: 30000, p: 1.5, m: 60000 });
   assert.equal((await law.get(`/admin/casos/${id}/contratacion`)).status, 200);
 });
 
@@ -645,10 +645,9 @@ test('the lawyer cannot quote under a published minimum, and charging under a pu
   const c = browser();
   let url = (await c.post('/empezar', { ...account('minfee@test.local'), service: 'compraventa', description: 'Compro un apartamento en Santo Domingo por 3 millones.' })).headers.get('location').split('#')[0];
   let id = Number(url.split('/').pop());
+  assert.equal(quote(id), 30000);                                 // half the RD$60,000 minimum, to start
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '45000', currency: 'DOP' });
-  assert.equal(quote(id), null);                                  // under the RD$60,000 minimum: refused
-  await law.post(`/admin/casos/${id}/cotizacion`, { amount: '60000', currency: 'DOP' });
-  assert.equal(quote(id), 60000);
+  assert.equal(quote(id), 30000);                                 // the published advance cannot be changed
   const d = browser();
   url = (await d.post('/empezar', intake('below@test.local'))).headers.get('location').split('#')[0];
   id = Number(url.split('/').pop());
@@ -656,6 +655,30 @@ test('the lawyer cannot quote under a published minimum, and charging under a pu
   assert.equal(quote(id), 50000);                                 // the published SRL price stays
   await law.post(`/admin/casos/${id}/cotizacion`, { amount: '30000', currency: 'DOP', below: '1' });
   assert.equal(quote(id), 30000);
+});
+
+test('a percentage on a deal: half the minimum to start, then the share of the value, never below the minimum', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const cl = browser();
+  const url = (await cl.post('/empezar', { ...account('deal@test.local'), service: 'compraventa', description: 'Compro un apartamento en Santo Domingo.' })).headers.get('location').split('#')[0];
+  const id = Number(url.split('/').pop());
+  let html = await (await cl.get(url)).text();
+  assert.match(html, /RD\$30,000/);
+  await cl.post(`${url}/aceptar`);
+  await cl.upload(`${url}/pago`, 'anticipo.png', 'png');
+  await law.post(`/admin/casos/${id}/pago`);
+  const pay = require('../src/pay');
+  const plan = () => pay.plan(get('SELECT * FROM cases WHERE id = ?', id));
+  assert.equal(plan().phase, 'between');
+  await law.post(`/admin/casos/${id}/recuperado`, { amount: '0' });
+  assert.equal(plan().recovered, null);                                     // a deal has a value: 0 is refused
+  await law.post(`/admin/casos/${id}/recuperado`, { amount: '2000000' });
+  assert.deepEqual([plan().owed, plan().balance, plan().phase], [60000, 30000, 'balance']);   // 1.5% is 30,000: the minimum applies
+  await law.post(`/admin/casos/${id}/recuperado`, { amount: '10000000' });
+  assert.deepEqual([plan().owed, plan().balance], [150000, 120000]);
+  html = await (await cl.get(url)).text();
+  assert.match(html, /Valor de la operación/);
 });
 
 test('a recovery case: the client pays the advance, the lawyer records what was recovered, the balance follows', async () => {

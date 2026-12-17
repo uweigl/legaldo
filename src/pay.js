@@ -38,7 +38,11 @@ function plan(c) {
   };
 }
 
-// A recovery case: the advance (quote_amount) is paid to start, credited toward the share of what is recovered.
+// A percentage fee paid with an advance (quote_amount) to start, credited toward the share.
+// Recovery: the share of what is recovered; nothing more is owed if nothing is recovered.
+// Deal (advance_min set): the share of the transaction's value, never less than the published minimum;
+// the advance is half that minimum.
+// Both use recovered_amount for the sum the share is worked out on.
 // Once the lawyer records the amount recovered, the balance is the share minus the advance, never below zero.
 //   phase: 'first'    the advance is due
 //          'between'  the advance is in; nothing is known yet about what will be recovered
@@ -47,12 +51,13 @@ function plan(c) {
 function advancePlan(c) {
   const first = c.quote_amount || 0, pct = c.advance_pct;
   const recovered = c.recovered_amount == null ? null : c.recovered_amount;
-  const owed = recovered == null ? null : Math.round(recovered * pct / 100);
+  const deal = c.advance_min != null;
+  const owed = recovered == null ? null : Math.max(deal ? c.advance_min : 0, Math.round(recovered * pct / 100));
   const balance = owed == null ? 0 : Math.max(0, owed - first);
   const balanceState = c.balance_status || 'none';
   const phase = c.payment_status !== 'paid' ? 'first' : owed == null ? 'between' : balance === 0 || balanceState === 'paid' ? 'done' : 'balance';
   return {
-    split: false, advance: true, pct, recovered, owed, total: first + balance, first, balance, currency: c.quote_currency, phase,
+    split: false, advance: true, deal, min: deal ? c.advance_min : null, pct, recovered, owed, total: first + balance, first, balance, currency: c.quote_currency, phase,
     due: phase === 'first' ? first : phase === 'balance' ? balance : 0,
     state: phase === 'first' ? c.payment_status : phase === 'balance' ? balanceState : 'paid',
   };
@@ -68,7 +73,7 @@ function tally(c) {
   const paid = (c.payment_status === 'paid' ? p.first : 0) + (p.balance && c.balance_status === 'paid' ? p.balance : 0);
   const unknown = p.advance && p.recovered == null;
   const total = unknown ? null : p.total;
-  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), checking: p.state === 'reported', currency: p.currency, phase: p.phase };
+  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), checking: p.state === 'reported', currency: p.currency, phase: p.phase, deal: Boolean(p.deal) };
 }
 
 // Does the client owe a balance now (a second half, or the rest of a recovery share)?

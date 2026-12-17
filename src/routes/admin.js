@@ -65,7 +65,7 @@ function nextAction(c, checklist) {
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
   if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante del saldo. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
-  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
+  if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.deal ? b('El cliente tiene las instrucciones para pagar el saldo de sus honorarios.', 'The client has the instructions to pay the balance of the fee.') : pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
   if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin') return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
@@ -179,6 +179,10 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
     res.flash('error', 'No entendimos el monto. Escríbalo solo con números, por ejemplo 50000. No se envió nada al cliente.', 'We could not read the amount. Type digits only, for example 50000. Nothing was sent to the client.');
     return res.redirect(back(req, '#honorarios'));
   }
+  if (c.advance_pct) {
+    res.flash('error', 'Este servicio se cobra en porcentaje con su anticipo publicado; el saldo se calcula al anotar el monto. No se envió nada al cliente.', 'This service is charged as a percentage with its published advance; the balance is worked out when you record the amount. Nothing was sent to the client.');
+    return res.redirect(back(req, '#honorarios'));
+  }
   if (c.payment_status === 'paid') {
     res.flash('error', 'Este caso ya fue pagado; los honorarios no se pueden cambiar.', 'This case is already paid; the fee cannot be changed.');
     return res.redirect(back(req, '#honorarios'));
@@ -253,7 +257,7 @@ r.post('/casos/:id/recuperado', anyCase, (req, res) => {
   const raw = String(req.body.amount || '').trim();
   const amount = raw === '0' ? 0 : Math.round(parseAmount(raw));
   if (!c.advance_pct || c.payment_status !== 'paid' || c.balance_status === 'paid') return res.redirect(back(req, '#honorarios'));
-  if (!Number.isFinite(amount) || amount < 0 || amount > 1e11) {
+  if (!Number.isFinite(amount) || amount < (c.advance_min != null ? 1 : 0) || amount > 1e11) {
     res.flash('error', 'No entendimos el monto. Escríbalo solo con números, por ejemplo 250000, o 0 si no se recuperó nada.', 'We could not read the amount. Type digits only, for example 250000, or 0 if nothing was recovered.');
     return res.redirect(back(req, '#honorarios'));
   }
@@ -262,7 +266,8 @@ r.post('/casos/:id/recuperado', anyCase, (req, res) => {
   const pp = pay.plan(Object.assign({}, c, { recovered_amount: amount }));
   if (pp.balance > 0) {
     notify(c.client_email, 'balance_due', { ref: c.ref, caseId: c.id });
-    res.flash('ok', `Anotado. El ${pp.pct}% de lo recuperado es ${money(pp.owed, c.quote_currency)}; menos el anticipo queda un saldo de ${money(pp.balance, c.quote_currency)}. Se avisó al cliente.`, `Noted. ${pp.pct}% of the amount recovered is ${money(pp.owed, c.quote_currency)}; less the advance, the balance is ${money(pp.balance, c.quote_currency)}. The client was notified.`);
+    if (pp.deal) res.flash('ok', `Anotado. Los honorarios son ${money(pp.owed, c.quote_currency)} (el ${pp.pct}%, mínimo ${money(pp.min, c.quote_currency)}); menos el anticipo queda un saldo de ${money(pp.balance, c.quote_currency)}. Se avisó al cliente.`, `Noted. The fee is ${money(pp.owed, c.quote_currency)} (${pp.pct}%, minimum ${money(pp.min, c.quote_currency)}); less the advance, the balance is ${money(pp.balance, c.quote_currency)}. The client was notified.`);
+    else res.flash('ok', `Anotado. El ${pp.pct}% de lo recuperado es ${money(pp.owed, c.quote_currency)}; menos el anticipo queda un saldo de ${money(pp.balance, c.quote_currency)}. Se avisó al cliente.`, `Noted. ${pp.pct}% of the amount recovered is ${money(pp.owed, c.quote_currency)}; less the advance, the balance is ${money(pp.balance, c.quote_currency)}. The client was notified.`);
   } else {
     res.flash('ok', `Anotado. El anticipo cubre el ${pp.pct}% de lo recuperado: el cliente no debe nada más.`, `Noted. The advance covers ${pp.pct}% of the amount recovered: the client owes nothing more.`);
   }

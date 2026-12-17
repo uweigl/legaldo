@@ -16,6 +16,10 @@
     <% if (s.price) { %>
       <p class="hint s2-note"><%= tr('Ese es el precio de los honorarios de la firma por este servicio.', 'That is the firm’s fee for this service.') %></p>
       <% if (s.per && s.per.stage) { %><p class="hint s2-note"><%= tr('El precio cubre una instancia. Si el caso sigue en apelación u otra instancia, esa etapa se contrata aparte, al precio publicado, y usted decide si continúa.', 'The price covers one stage. If the case goes on to an appeal or another stage, that stage is hired separately, at the published price, and you decide whether to continue.') %></p><% } %>
+    <% } else if (s.pct && s.pct.min) { const adv = s.pct.recovery ? s.pct.min : Math.ceil(s.pct.min / 2); %>
+      <p class="hint s2-note"><%= s.pct.recovery
+        ? tr('Los honorarios de la firma por este servicio son el ' + s.pct.n + '% de lo que se recupere. Para empezar se paga un anticipo de RD$' + adv.toLocaleString('en-US') + ', que se descuenta de ese porcentaje.', 'The firm’s fee for this service is ' + s.pct.n + '% of what is recovered. To start you pay a RD$' + adv.toLocaleString('en-US') + ' advance, credited toward that share.')
+        : tr('Los honorarios de la firma por este servicio son un porcentaje, nunca menos del mínimo publicado. Para empezar se paga un anticipo de RD$' + adv.toLocaleString('en-US') + ' (la mitad del mínimo); cuando se conoce el valor, se paga el resto.', 'The firm’s fee for this service is a percentage, never below the published minimum. To start you pay a RD$' + adv.toLocaleString('en-US') + ' advance (half the minimum); once the value is known, you pay the rest.') %></p>
     <% } else if (s.pct) { %>
       <p class="hint s2-note"><%= tr('Los honorarios de la firma por este servicio son un porcentaje: ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula.', 'The firm’s fee for this service is a percentage: ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on.') %></p>
     <% } else { %>
@@ -51,6 +55,8 @@
     <li><strong><%= tr('Cuéntenos su caso en línea.', 'Tell us about your case online.') %></strong> <%= tr('Llene un formulario corto y se crea su Oficina Digital privada al instante.', 'Fill in a short form and your private Digital Office is created instantly.') %></li>
     <% if (s.price) { %>
     <li><strong><%= tr('Confirme el precio.', 'Confirm the price.') %></strong> <%= tr('Los honorarios publicados en esta página son los que paga; los ve por escrito antes de contratar.', 'The fee published on this page is the fee you pay; you see it in writing before you hire.') %></li>
+    <% } else if (s.pct && s.pct.min) { %>
+    <li><strong><%= tr('Contrate y pague el anticipo.', 'Hire and pay the advance.') %></strong> <%= tr('Contratar no cobra nada. Cuando su expediente está completo, paga el anticipo publicado arriba y un abogado de LeoDO empieza.', 'Hiring charges nothing. Once your file is complete, you pay the advance published above and a LeoDO lawyer begins.') %></li>
     <% } else if (s.pct) { %>
     <li><strong><%= tr('Reciba el monto por escrito.', 'Get the amount in writing.') %></strong> <%= tr('Los honorarios son el porcentaje publicado en esta página. Un abogado revisa su caso y le indica en su Oficina Digital sobre qué suma se calcula. No hay compromiso hasta que usted acepte.', 'The fee is the percentage published on this page. A lawyer reviews your case and tells you in your Digital Office the sum it is calculated on. There is no commitment until you accept.') %></li>
     <% } else { %>

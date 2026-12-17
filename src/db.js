@@ -170,6 +170,9 @@ addColumn('cases', 'balance_status', "TEXT NOT NULL DEFAULT 'none'");
 // recovered, and the balance is worked out once the lawyer records the amount recovered.
 addColumn('cases', 'advance_pct', 'REAL');
 addColumn('cases', 'recovered_amount', 'INTEGER');
+// Percentage fees on a deal (a purchase, a sale, a merger): half the published minimum is paid to start, and
+// advance_min holds that minimum; recovered_amount then holds the value of the transaction.
+addColumn('cases', 'advance_min', 'INTEGER');
 addColumn('cases', 'recovered_at', 'TEXT');
 // Leo, the office manager: which lawyer a case belongs to (NULL: shared by all), the lawyers' own reminders,
 // what each lawyer's plan held on a day (to show progress), tasks moved to a later day, and the morning email.

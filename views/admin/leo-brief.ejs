@@ -53,7 +53,7 @@
 
     <h2><%= tr('Honorarios y pago', 'Fee and payment') %></h2>
     <dl class="kv">
-      <dt><%= tr('Honorarios', 'Fee') %></dt><dd><%= c.quote_amount ? money(c.quote_amount, c.quote_currency) + (f.pay.split ? ' · ' + tr('mitad al inicio, mitad al terminar', 'half to start, half at the end') : f.pay.advance ? ' · ' + tr('anticipo a cuenta del ' + f.pay.pct + '% de lo recuperado', 'advance toward ' + f.pay.pct + '% of the amount recovered') : '') : '—' %></dd>
+      <dt><%= tr('Honorarios', 'Fee') %></dt><dd><%= c.quote_amount ? money(c.quote_amount, c.quote_currency) + (f.pay.split ? ' · ' + tr('mitad al inicio, mitad al terminar', 'half to start, half at the end') : f.pay.deal ? ' · ' + tr('anticipo a cuenta del ' + f.pay.pct + '% del valor de la operación', 'advance toward ' + f.pay.pct + '% of the value of the transaction') : f.pay.advance ? ' · ' + tr('anticipo a cuenta del ' + f.pay.pct + '% de lo recuperado', 'advance toward ' + f.pay.pct + '% of the amount recovered') : '') : '—' %></dd>
       <dt><%= tr('Estado', 'Status') %></dt><dd><%= payName %></dd>
     </dl>
   </article>

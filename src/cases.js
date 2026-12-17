@@ -63,6 +63,10 @@ function createCase(user, serviceId, description) {
     // A recovery case: the client can hire right away; the advance is the published minimum.
     run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', advance_pct = ?, status = 'quoted' WHERE id = ?`, svc.pct.min, svc.pct.n, id);
     addEvent(id, 'price');
+  } else if (svc && svc.pct && svc.pct.min) {
+    // A percentage on a deal: the client can hire right away; half the published minimum starts the work.
+    run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', advance_pct = ?, advance_min = ?, status = 'quoted' WHERE id = ?`, Math.ceil(svc.pct.min / 2), svc.pct.n, svc.pct.min, id);
+    addEvent(id, 'price');
   }
   notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
   return id;

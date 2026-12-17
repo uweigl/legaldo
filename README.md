@@ -311,6 +311,7 @@ Fixed fees of RD$10,000 / US$170 or more (`config/firm.js` → `split`) are paid
 
 - Hiring costs nothing. Leo asks his questions and collects the documents first; the starting half is asked for when the file is complete (the client may pay earlier).
 - The lawyer confirms the starting half as before; when the case is marked completed the client is asked for the balance, reports it with a receipt and the lawyer confirms it (`balance_status`: none → reported → paid). Final documents are not withheld.
+- **Percentage fees with a minimum** (a purchase, a sale, a merger: `config/fees.js`, e.g. 1.5% with a RD$60,000 minimum) start with an advance of half the minimum (`cases.advance_min` holds the minimum). The lawyer records the value of the transaction; the fee is the percentage, never below the minimum, and the balance is that fee less the advance. Recovery fees (30%) start with their RD$35,000 advance instead, and owe nothing more if nothing is recovered.
 - The service page, FAQ, engagement record, client and lawyer fee panels show both halves. The lawyer's dashboard has "Del inicio al cobro": started, price accepted, starting payment confirmed, finished, paid in full, and balances owed.
 
 ## Leo, the office manager

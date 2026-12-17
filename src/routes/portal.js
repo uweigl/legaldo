@@ -131,6 +131,8 @@ function nextStep(c, checklist) {
   const act = (icon, title, text, href, cta) => ({ icon, title, text, href, cta, wait: false });
   const wait = (icon, title, text) => ({ icon, title, text, wait: true });
   const pp = pay.plan(c);
+  if (pp.phase === 'balance' && pp.deal && pp.state !== 'reported')
+    return act('💳', b('Ya se conoce el valor: pague el saldo', 'The value is known: pay the balance'), b(`Valor de la operación: ${money(pp.recovered, c.quote_currency)}. Sus honorarios son ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `Value of the transaction: ${money(pp.recovered, c.quote_currency)}. Your fee is ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} is left.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if (pp.phase === 'balance' && pp.advance && pp.state !== 'reported')
     return act('💳', b('Se recuperó dinero en su caso: pague el saldo', 'Money was recovered in your case: pay the balance'), b(`Se recuperaron ${money(pp.recovered, c.quote_currency)}. Sus honorarios son el ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; ya pagó ${money(pp.first, c.quote_currency)} al empezar, así que queda ${money(pp.balance, c.quote_currency)}.`, `${money(pp.recovered, c.quote_currency)} was recovered. Your fee is ${pp.pct}%, ${money(pp.owed, c.quote_currency)}; you paid ${money(pp.first, c.quote_currency)} to start, so ${money(pp.balance, c.quote_currency)} remains.`), `${base}#honorarios`, b('Ver cómo pagar', 'See how to pay'));
   if ((c.status === 'completed' || pp.advance) && pp.phase === 'balance') {
