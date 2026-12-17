@@ -2,10 +2,11 @@
 // Advice, negotiation and complaints before the Ministry of Labour, the TSS, the AFP or the ARS have no state fee.
 // Ministry of Labour amounts and "free" claims checked against each service page on mt.gob.do (2026-12).
 // The TSS, AFP, SIPEN and IDOPPRIL claims could not be opened from here (their sites are not reachable): a lawyer confirms them.
-// Left out on purpose (no sourced amount yet): services that go to court or need process servers (alguacil),
-// whose cost has no current official tariff: demanda-laboral, prestaciones-reclamo, accidente-trabajo,
-// muerte-trabajador, cierre-empresa-trabajadores, falso-independiente, defensa-disciplinaria-empleado,
-// servidor-publico, carrera-administrativa, docentes-salud-publica.
+// Labour court cases: Código de Trabajo art. 729.3 frees the acts and documents of labour proceedings (administrative
+// and judicial) from taxes and fees of any kind (text published by the Ministry of Labour, checked 2026-12). The alguacil's
+// own fee has no official tariff, so it is explained in a note, not listed with an amount.
+// Left out on purpose (no sourced amount yet): public servants' cases, which go before the MAP and the administrative
+// court (servidor-publico, carrera-administrativa, docentes-salud-publica).
 const b = (es, en) => ({ es, en });
 const C = '2026-12';
 
@@ -16,10 +17,27 @@ const SOCIAL = b('Las solicitudes y reclamos ante la TSS, la AFP, la ARS, el IDO
 const none = (why) => ({ checked: C, none: true, why });
 const SRC = {
   dgt9: { t: 'Ministerio de Trabajo: registro del formulario DGT-9 (suspensión de los efectos del contrato)', u: 'https://mt.gob.do/servicios/registro-de-formulario-dgt-9-suspension-de-los-efectos-del-contrato-de-trabajo/' },
+  ct729: { t: 'Código de Trabajo, art. 729.3: las actas y documentos del procedimiento administrativo y judicial en materia de trabajo están libres de impuestos y derechos', u: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf' },
   dgt12: { t: 'Ministerio de Trabajo: registro del formulario DGT-12 (cese de la suspensión)', u: 'https://mt.gob.do/servicios/registro-de-formulario-dgt-12-cese-de-suspension-de-los-efectos-del-contrato-de-trabajo/' },
 };
 
+// Labour proceedings: free of taxes and fees; the alguacil is paid apart (no official tariff).
+const LABOUR_FREE = (when) => ({ what: b('Impuestos y tasas sobre los actos del proceso laboral', 'Taxes and fees on the acts of the labour case'), by: 'Ministerio de Trabajo y tribunales de trabajo', kind: 'state', dop: 0, ...(when ? { when } : {}), src: SRC.ct729 });
+const ALGUACIL = b('El proceso laboral no paga impuestos ni tasas. Sí se paga al alguacil por cada acto que notifica (la demanda, la sentencia); el alguacil no tiene tarifa oficial y cada uno fija su precio, así que se lo indicamos por escrito antes de cada paso.',
+  'Labour proceedings pay no taxes or fees. The alguacil (process server) is paid for each act served (the claim, the judgment); there is no official tariff and each sets a price, so we tell you in writing before each step.');
+const labourCase = (when) => ({ checked: C, items: [LABOUR_FREE(when)], note: ALGUACIL });
+const IF_COURT = b('ante el Ministerio de Trabajo o el tribunal de trabajo', 'before the Ministry of Labour or the labour court');
+
 module.exports = {
+  'demanda-laboral': labourCase(),
+  'prestaciones-reclamo': labourCase(IF_COURT),
+  'muerte-trabajador': labourCase(IF_COURT),
+  'cierre-empresa-trabajadores': labourCase(IF_COURT),
+  'falso-independiente': labourCase(IF_COURT),
+  'accidente-trabajo': { checked: C, items: [LABOUR_FREE(b('si se reclama al empleador ante el Ministerio de Trabajo o el tribunal de trabajo', 'if the employer is claimed against before the Ministry of Labour or the labour court'))],
+    note: b(ALGUACIL.es + ' Las solicitudes ante el IDOPPRIL, si tienen algún costo, se lo confirmamos al revisar el caso.', ALGUACIL.en + ' We confirm any cost of requests to IDOPPRIL when we review the case.') },
+  'defensa-disciplinaria-empleado': none(b('Es defensa ante la propia empresa: no hay tasas del Estado ni pagos a terceros. Si el caso termina ante el tribunal de trabajo, ese proceso está libre de impuestos y tasas (Código de Trabajo, art. 729).',
+    'It is a defence before the company itself: there are no government fees or third-party payments. If it ends in the labour court, those proceedings are free of taxes and fees (Labour Code, art. 729).')),
   'despido-revision': none(ADVICE),
   'contrato-empleado': none(ADVICE),
   'acuerdo-salida': none(ADVICE),

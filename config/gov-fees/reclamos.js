@@ -1,6 +1,9 @@
 // Claims & disputes (area 'reclamos'): what the State and third parties charge on top of the firm's fee.
 // Schema: see README.md here. Amounts checked December 2026. Services not listed here keep the general note
-// because no sourced amount was found for them (penal cases, regulators without a published fee, and others).
+// because no sourced amount was found for them: criminal cases (no official text on their costs could be opened),
+// cases against the State before the administrative court, regulators without a published fee or whose site could not
+// be opened (Aduanas, INTRANT, PGR, SIMV, DGCP, IDECOOP, the arbitration court of the Chamber of Commerce), JCE cédula
+// claims, municipal matters, sports disputes and professional disciplinary boards.
 const b = (es, en) => ({ es, en });
 const CHECKED = '2026-12';
 
@@ -233,5 +236,32 @@ module.exports = {
       { what: b('Licencia de porte (emisión o renovación)', 'Carry permit (issue or renewal)'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 805, when: b('si además quiere portar el arma', 'if you also want to carry the weapon'), src: SRC.gunNew },
     ],
     note: b('Se paga solo lo que corresponde a su trámite: licencia nueva, renovación, traspaso o duplicado.', 'You pay only what applies to your procedure: new licence, renewal, transfer or duplicate.'),
+  },
+
+  // ---------- more claims: first by agreement, in court only if needed ----------
+  'prestamos-apps': civilIfCourt([PROCONS]),
+  'fondos-bloqueados': civilIfCourt(),
+  'inversionista-reclamo': civilIfCourt(),
+  'muerte-familiar': civilIfCourt(),
+  'muerte-por-accidente': civilIfCourt(),
+  'retencion-clinica': civilIfCourt(),
+  'clinicas-facturas': civilIfCourt(),
+  'reclamo-profesional': civilIfCourt(),
+  'cambio-abogado': { checked: CHECKED, items: court(b('si hay que notificar el cambio por acto de alguacil', 'if the change must be served by an alguacil')), note: COURT_NOTE },
+
+  // ---------- health insurer: amparo is free ----------
+  'ars-reclamo': {
+    checked: CHECKED,
+    items: [free(b('Amparo ante el tribunal', 'Amparo claim in court'), 'Poder Judicial', SRC.amparo, b('si la ARS no cubre y hay que ir al tribunal', 'if the insurer still refuses and the case goes to court'))],
+    note: b('El amparo es gratuito: no se pagan tasas, sellos ni impuestos. Si la reclamación se lleva antes ante la DIDA o la SISALRIL, se lo confirmamos al revisar el caso.', 'Amparo is free: no court fees, stamps or taxes are paid. If the claim first goes to DIDA or SISALRIL, we confirm any cost when we review the case.'),
+  },
+
+  // ---------- your data on the internet ----------
+  'derecho-olvido': {
+    checked: CHECKED,
+    items: [
+      free(b('Supresión o corrección de sus datos', 'Deleting or correcting your data'), 'Quien publica o trata los datos', SRC.dataFix),
+      HABEAS_DATA,
+    ],
   },
 };
