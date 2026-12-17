@@ -5476,3 +5476,4 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 @media (min-width: 900px) {
   main:has(.pd-scene) .pd .pd-head { min-height: calc(200px + 6.2rem); }
 }
+.pd .pd-start { margin: 1.1rem 0 0; }
