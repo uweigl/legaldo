@@ -17,6 +17,12 @@ const src = {
   partition: { t: 'Registro Inmobiliario, ficha «Partición civil»', u: RI + 'DNRT/PARTICION_CIVIL.pdf' },
   donationSheet: { t: 'Registro Inmobiliario, ficha «Transferencia por donación»', u: RI + 'DNRT/TRANSFERENCIA_POR_DONACION.pdf' },
   trustSheet: { t: 'Registro Inmobiliario, ficha «Constitución de fideicomiso»', u: RI + 'DNRT/CONSTITUCION_DE_FIDEICOMISO.pdf' },
+  certSheet: { t: 'Registro Inmobiliario, ficha «Certificación del estado jurídico del inmueble»', u: RI + 'DNRT/CERTIFICACION_DEL_ESTADO_JURIDICO_DEL_INMUEBLE.pdf' },
+  caveatSheet: { t: 'Registro Inmobiliario, ficha «Anotación preventiva y su renovación»', u: RI + 'DNRT/ANOTACION_PREVENTIVA_Y_O_RENOVACION_DE_ANOTACION_PREVENTIVA.pdf' },
+  saleSheet: { t: 'Registro Inmobiliario, ficha «Transferencia por venta»', u: RI + 'DNRT/TRANSFERENCIA_POR_VENTA.pdf' },
+  transferTax: { t: 'Ley 173-07, art. 7 (modifica el art. 20 de la Ley 288-04): 3 % sobre transferencias inmobiliarias', u: DGII_LAWS + 'Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/173-07.pdf' },
+  jceFees: { t: 'JCE, Resolución 9-2025 sobre las tasas de sus servicios, modificada por la 14-2025', u: 'https://jce.gob.do/portaltransparencia/Repositorio/Actas-y-resoluciones-del-Pleno?EntryId=31945&Command=Core_Download' },
+  camara: { t: 'Cámara de Comercio y Producción de Santo Domingo, tarifario del Registro Mercantil (Fedocámaras, vigente desde el 1 de diciembre de 2022)', u: 'https://www.camarasantodomingo.do/assets/documents/tarifario-registro-mercantil-2024.pdf' },
 };
 
 const will = { what: b('Honorarios del notario por el testamento', 'Notary’s fee for the will'), by: 'Notario', kind: 'third', dop: 15000,
@@ -46,6 +52,24 @@ const join = (...xs) => ({ es: xs.map((x) => x.es).join(' '), en: xs.map((x) => 
 const successionNote = join(exempt, late, b('Si los herederos se determinan ante notario, sus honorarios y los del alguacil dependen del número de herederos.', 'If the heirs are determined before a notary, the notary and bailiff costs depend on the number of heirs.'));
 const estate = [estateTax, deathCert, titleStamp(src.heirSheet, IF_PROPERTY), lienStamp(src.heirSheet, IF_PROPERTY), ...landCourt];
 const estateHome = [estateTax, deathCert, titleStamp(src.heirSheet), lienStamp(src.heirSheet), ...landCourt];
+
+// For the estate disputes and other services below (added 2026-12). Left out, with no sourced fee to show:
+// none in this area; where only some costs are sourced, the note names the rest.
+const IF_DEAD = b('si la persona falleció', 'if the person has died');
+const propertyCert = (when) => ({ what: b('Certificación del estado jurídico del inmueble', 'Certificate of the property’s legal status'), by: 'Registro de Títulos', kind: 'state', dop: 1000, per: b('por inmueble', 'per property'), ...(when ? { when } : {}), src: src.certSheet });
+const caveat = (when) => [
+  { what: b('Anotación preventiva de la demanda en el Registro', 'Caveat of the claim at the Registry'), by: 'Registro de Títulos', kind: 'state', dop: 1000, per: b('por inmueble', 'per property'), when, src: src.caveatSheet },
+  { what: b('Cargo de la Ley 3-2019 (Colegio de Abogados)', 'Law 3-2019 charge (Bar Association)'), by: 'DGII', kind: 'state', dop: 50, when, src: src.caveatSheet },
+];
+const COURT = b('Si hay que ir al tribunal, los costos del proceso (registro de actos y sentencias, alguacil, publicaciones) dependen del caso y se los indicamos antes de pagarlos.',
+  'If the case goes to court, the costs of the process (registering deeds and judgments, the bailiff, notices) depend on the case and we tell you before you pay them.');
+const SCALE = b('Si el acto fija montos, el notario cobra según la escala del artículo 66 de la Ley 140-15, por el valor envuelto.',
+  'If the deed sets amounts, the notary charges by the scale in article 66 of Law 140-15, according to the value involved.');
+const notaryScale = (what, when) => ({ what, by: 'Notario', kind: 'third', dop: [2000, 200000], per: b('según el valor del acto (escala de la Ley 140-15)', 'by the value of the deed (Law 140-15 scale)'), ...(when ? { when } : {}), src: src.notaryLaw });
+const judicialAck = { what: b('Inscripción de la sentencia de reconocimiento judicial', 'Recording the court judgment of paternity'), by: 'JCE', kind: 'state', dop: 2500, when: b('si el hijo es mayor de edad (para menores es gratis)', 'if the child is an adult (free for minors)'), src: src.jceFees };
+const ESTATE_LATER = b('Si luego se hace la sucesión, sus impuestos y costos están en ese servicio.', 'If the estate is then settled, its taxes and costs are in that service.');
+const IF_UNPAID = b('si aún no se ha declarado la herencia', 'if the estate has not yet been declared');
+
 
 module.exports = {
   testamento: { checked, items: [will], note: willNote },
@@ -94,4 +118,50 @@ module.exports = {
   ], note: b('Las donaciones a instituciones de caridad reconocidas por el Estado y las que crean un bien de familia no pagan el impuesto.', 'Gifts to charities recognized by the State and gifts that set up a family home pay no tax.') },
   beneficiarios: { checked, none: true, why: b('Es una revisión de sus pólizas y cuentas: cambiar un beneficiario no tiene tasas del Estado.', 'It is a review of your policies and accounts: changing a beneficiary has no government fees.') },
   'conyuge-sobreviviente': { checked, none: true, why: b('Es asesoría sobre sus derechos: no hay tasas del Estado ni pagos a terceros. Si luego se hace la sucesión, se aplican sus costos.', 'It is advice on your rights: there are no government fees or third-party costs. If the estate is then settled, its costs apply.') },
+
+  'renuncia-herencia': { checked, items: [deathCert,
+    { what: b('Inventario del notario', 'Notary’s inventory'), by: 'Notario', kind: 'third', dop: 2000, per: b('por cada sesión de tres horas', 'per three-hour session'), when: b('si acepta a beneficio de inventario', 'if you accept subject to an inventory'), src: src.notaryLaw }],
+    note: join(b('La aceptación o la renuncia se declara en la secretaría del tribunal civil; sus costos dependen del caso y se los indicamos antes de pagarlos. Si acepta, el impuesto sucesoral se paga en la sucesión.', 'The acceptance or renunciation is declared at the civil court clerk’s office; its costs depend on the case and we tell you before you pay them. If you accept, the inheritance tax is paid in the estate.')) },
+  'impugnacion-testamento': { checked, items: [deathCert, ...caveat(b('si se anota la demanda sobre un inmueble', 'if the claim is noted on a property'))], note: COURT },
+  'localizacion-bienes': { checked, items: [propertyCert(b('por cada inmueble que se verifique', 'for each property checked')), { ...deathCert, when: IF_DEAD }],
+    note: b('Bancos, la DGII y otras entidades pueden cobrar sus propias certificaciones; se las indicamos antes de pedirlas.', 'Banks, the DGII and other bodies may charge for their own certificates; we tell you before requesting them.') },
+  'herencia-empresa': { checked, items: [
+    { ...estateTax, when: IF_UNPAID }, deathCert,
+    { what: b('Inscripción del cambio de socios en el Registro Mercantil', 'Filing the change of partners at the Mercantile Registry'), by: 'Cámara de Comercio', kind: 'state', dop: [800, 30800], per: b('por cada modificación, según el capital social', 'per change, by share capital'), src: src.camara },
+  ], note: join(exempt, late) },
+  'herencia-digital': { checked, items: [
+    { ...will, when: b('si deja sus instrucciones en un testamento', 'if you leave your instructions in a will') },
+    { ...deathCert, when: b('si gestiona las cuentas de un familiar fallecido', 'if you handle a deceased relative’s accounts') },
+  ], note: b('Las plataformas y los exchanges no cobran tasas del Estado; si los activos forman parte de una herencia, pagan el impuesto sucesoral en la sucesión.', 'Platforms and exchanges charge no state fees; if the assets are part of an estate, they pay inheritance tax in the estate.') },
+  'busqueda-testamento': { checked, items: [deathCert,
+    { what: b('Búsqueda del testamento en el archivo del notario', 'Search for the will in the notary’s archive'), by: 'Notario', kind: 'third', dop: 1000, per: b('si se conoce el año; si no, RD$1,000 el primer año y RD$500 por cada año más', 'if the year is known; if not, RD$1,000 for the first year and RD$500 for each further year'), src: src.notaryLaw }],
+    note: b('Si hay que pedir una copia certificada al notario o abrir un testamento ológrafo ante el tribunal, se pagan esos costos aparte, según el caso.', 'If a certified copy must be requested from the notary or a handwritten will opened before the court, those costs are paid separately, depending on the case.') },
+  'testamento-extranjero': { checked, items: [estateTax, deathCert, titleStamp(src.heirSheet, IF_PROPERTY), lienStamp(src.heirSheet, IF_PROPERTY)],
+    note: join(b('El testamento extranjero y el acta de defunción se apostillan y traducen en el país donde se emitieron, con costos de allá.', 'The foreign will and the death certificate are apostilled and translated in the country that issued them, at its cost.'), exempt) },
+  albacea: { checked, items: [deathCert, { ...estateTax, when: IF_UNPAID },
+    { what: b('Inventario del notario', 'Notary’s inventory'), by: 'Notario', kind: 'third', dop: 2000, per: b('por cada sesión de tres horas', 'per three-hour session'), when: b('si se hace inventario notarial', 'if a notarial inventory is made'), src: src.notaryLaw }],
+    note: join(exempt, late) },
+  indivision: { checked, items: [openAct(b('Honorarios del notario por el acuerdo', 'Notary’s fee for the agreement'), b('como mínimo (acto sin valor determinado)', 'minimum (act of no set value)'))], note: SCALE },
+  'cesion-derechos-sucesorales': { checked, items: [notaryScale(b('Honorarios del notario por la cesión', 'Notary’s fee for the assignment')), { ...estateTax, when: IF_UNPAID }],
+    note: b('El notario cobra según el precio de la cesión: RD$3,000 hasta RD$100,000, RD$10,000 hasta RD$500,000, RD$20,000 hasta RD$1.5 millones y así por tramos (Ley 140-15, art. 66). Si luego se registra un inmueble a nombre del comprador, se pagan los impuestos y cargos de ese traspaso.',
+      'The notary charges by the assignment price: RD$3,000 up to RD$100,000, RD$10,000 up to RD$500,000, RD$20,000 up to RD$1.5 million and so on by bands (Law 140-15, art. 66). If a property is later registered in the buyer’s name, that transfer’s taxes and charges apply.') },
+  'heredero-no-reconocido': { checked, items: [judicialAck, deathCert, ...caveat(b('si se anota la demanda sobre un inmueble', 'if the claim is noted on a property'))],
+    note: join(b('La prueba de ADN la cobra el laboratorio, según su tarifa.', 'The DNA test is charged by the laboratory, at its rate.'), ESTATE_LATER, COURT) },
+  'reserva-hereditaria': { checked, items: [deathCert, propertyCert(IF_PROPERTY)], note: COURT },
+  'revocacion-donacion': { checked, items: [propertyCert(b('si se donó un inmueble', 'if real estate was donated'))], note: COURT },
+  'acreedor-sucesion': { checked, items: [deathCert, propertyCert(b('para verificar los inmuebles del fallecido', 'to check the deceased’s properties'))], note: COURT },
+  'abuso-poder': { checked, items: [
+    openAct(b('Honorarios del notario por el acto de revocación del poder', 'Notary’s fee for revoking the power of attorney'), b('como mínimo', 'minimum')),
+    propertyCert(b('si el apoderado dispuso de inmuebles', 'if the agent disposed of real estate')),
+  ], note: COURT },
+  'fideicomiso-reclamo': { checked, items: [{ ...powerSign, what: b('Legalización de firma del notario', 'Notary’s legalization of the signature'), per: b('como mínimo', 'minimum'), when: b('si el cambio se firma ante notario', 'if the change is signed before a notary') }],
+    note: join(b('La fiduciaria cobra sus propias comisiones según el contrato. Si se pasan inmuebles a otro nombre, se pagan los cargos del Registro de ese traspaso.', 'The trust company charges its own fees under the contract. If real estate is moved to another name, that transfer’s Registry charges apply.'), COURT) },
+  'declaracion-patrimonio-funcionario': { checked, items: [{ ...powerSign, what: b('Legalización de firma del notario', 'Notary’s legalization of the signature'), per: b('como mínimo', 'minimum') }],
+    note: b('Si el notario cobra según los valores declarados, aplica la escala del artículo 66 de la Ley 140-15.', 'If the notary charges by the values declared, the scale in article 66 of Law 140-15 applies.') },
+  'renta-vitalicia': { checked, items: [
+    { what: b('Impuesto de transferencia inmobiliaria', 'Property transfer tax'), by: 'DGII', kind: 'state', pct: 3, of: b('el valor del inmueble', 'the property value'), when: IF_PROPERTY, src: src.transferTax },
+    propertyCert(IF_PROPERTY),
+    titleStamp(src.saleSheet, IF_PROPERTY), lienStamp(src.saleSheet, IF_PROPERTY), notaryStamp(src.saleSheet, IF_PROPERTY), barStamp(src.saleSheet, IF_PROPERTY),
+    notaryScale(b('Honorarios del notario por el contrato', 'Notary’s fee for the contract')),
+  ], note: b('El notario cobra según el valor del contrato, por la escala del artículo 66 de la Ley 140-15.', 'The notary charges by the value of the contract, under the scale in article 66 of Law 140-15.') },
 };
