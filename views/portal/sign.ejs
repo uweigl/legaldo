@@ -1,52 +1,52 @@
 <%- include('../partials/top') %>
 <section class="wrap narrow section ux4-sign">
-  <p><a href="/portal/casos/<%= c.id %>#documentos">← <%= tr('Volver al caso', 'Back to the case') %> <%= c.ref %></a></p>
-  <h1><%= tr('Firmar documento', 'Sign document') %></h1>
-  <%- include('../partials/guide', { pose: 'firma', say: tr(kind ? 'Lea el documento con calma aquí mismo. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.' : 'Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', kind ? 'Read the document calmly right here. If you agree, sign below. If you have doubts, message the lawyer before signing.' : 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.') }) %>
+  <p><a href="/portal/casos/<%= c.id %>#documentos">← <%= tr('Volver al caso', 'Back to the case', 'Zurück zum Fall') %> <%= c.ref %></a></p>
+  <h1><%= tr('Firmar documento', 'Sign document', 'Dokument unterschreiben') %></h1>
+  <%- include('../partials/guide', { pose: 'firma', say: tr(kind ? 'Lea el documento con calma aquí mismo. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.' : 'Primero descargue y lea el documento con calma. Si está de acuerdo, firme abajo. Si tiene dudas, escriba al abogado antes de firmar.', kind ? 'Read the document calmly right here. If you agree, sign below. If you have doubts, message the lawyer before signing.' : 'First download the document and read it calmly. If you agree, sign below. If you have doubts, message the lawyer before signing.', kind ? 'Lesen Sie das Dokument hier in Ruhe. Wenn Sie einverstanden sind, unterschreiben Sie unten. Wenn Sie Zweifel haben, schreiben Sie vor dem Unterschreiben Ihrer Anwältin oder Ihrem Anwalt.' : 'Laden Sie das Dokument zuerst herunter und lesen Sie es in Ruhe. Wenn Sie einverstanden sind, unterschreiben Sie unten. Wenn Sie Zweifel haben, schreiben Sie vor dem Unterschreiben Ihrer Anwältin oder Ihrem Anwalt.') }) %>
   <%- include('../partials/errors') %>
   <div class="panel">
-    <p class="ux4-step"><%= tr('Paso 1 de 2 · Lea el documento', 'Step 1 of 2 · Read the document') %></p>
+    <p class="ux4-step"><%= tr('Paso 1 de 2 · Lea el documento', 'Step 1 of 2 · Read the document', 'Schritt 1 von 2 · Lesen Sie das Dokument') %></p>
     <h2><%= d.original_name %></h2>
     <% if (kind === 'img') { %>
       <div class="doc-view"><img src="/portal/archivos/<%= d.id %>?ver=1" alt="<%= d.original_name %>"></div>
     <% } else if (kind === 'pdf') { %>
       <div class="doc-view" data-ux4-pdf><iframe src="/portal/archivos/<%= d.id %>?ver=1" title="<%= d.original_name %>" loading="lazy"></iframe></div>
-      <p class="hint" data-ux4-pdf-hint><%= tr('¿No ve el documento aquí? Algunos teléfonos no lo muestran dentro de la página: ábralo con el botón.', 'Can’t see the document here? Some phones don’t show it inside the page: open it with the button.') %></p>
-      <p class="safe-note" data-ux4-pdf-off hidden>📄 <%= tr('Su teléfono no muestra documentos PDF dentro de la página. Ábralo con el botón, léalo y vuelva a esta pestaña para firmar.', 'Your phone does not show PDF documents inside the page. Open it with the button, read it, and come back to this tab to sign.') %></p>
+      <p class="hint" data-ux4-pdf-hint><%= tr('¿No ve el documento aquí? Algunos teléfonos no lo muestran dentro de la página: ábralo con el botón.', 'Can’t see the document here? Some phones don’t show it inside the page: open it with the button.', 'Sie sehen das Dokument hier nicht? Manche Telefone zeigen es nicht innerhalb der Seite an: Öffnen Sie es mit der Schaltfläche.') %></p>
+      <p class="safe-note" data-ux4-pdf-off hidden>📄 <%= tr('Su teléfono no muestra documentos PDF dentro de la página. Ábralo con el botón, léalo y vuelva a esta pestaña para firmar.', 'Your phone does not show PDF documents inside the page. Open it with the button, read it, and come back to this tab to sign.', 'Ihr Telefon zeigt PDF-Dokumente nicht innerhalb der Seite an. Öffnen Sie es mit der Schaltfläche, lesen Sie es und kehren Sie zum Unterschreiben in diesen Tab zurück.') %></p>
     <% } %>
-    <p class="actions ux4-doc-actions"><% if (kind) { %><a class="btn btn-ghost" data-ux4-open href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener">📄 <%= tr('Abrir el documento en otra pestaña', 'Open the document in a new tab') %></a> <% } %><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>">⬇️ <%= tr('Descargar el documento', 'Download the document') %></a></p>
-    <p><a href="/portal/casos/<%= c.id %>#mensajes">💬 <%= tr('Tengo una duda: escribir al abogado antes de firmar', 'I have a question: message the lawyer before signing') %></a></p>
+    <p class="actions ux4-doc-actions"><% if (kind) { %><a class="btn btn-ghost" data-ux4-open href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener">📄 <%= tr('Abrir el documento en otra pestaña', 'Open the document in a new tab', 'Dokument in einem neuen Tab öffnen') %></a> <% } %><a class="btn btn-ghost" href="/portal/archivos/<%= d.id %>">⬇️ <%= tr('Descargar el documento', 'Download the document', 'Dokument herunterladen') %></a></p>
+    <p><a href="/portal/casos/<%= c.id %>#mensajes">💬 <%= tr('Tengo una duda: escribir al abogado antes de firmar', 'I have a question: message the lawyer before signing', 'Ich habe eine Frage: vor dem Unterschreiben dem Anwaltsteam schreiben') %></a></p>
     <details class="ux4-fp">
-      <summary><%= tr('Huella digital del archivo', 'File fingerprint') %></summary>
-      <p class="hint"><%= tr('Es un código que identifica este archivo exacto (SHA-256). Queda en su constancia y sirve para comprobar después que nadie lo cambió.', 'A code that identifies this exact file (SHA-256). It goes on your record and lets anyone check later that nobody changed it.') %></p>
+      <summary><%= tr('Huella digital del archivo', 'File fingerprint', 'Digitaler Fingerabdruck der Datei') %></summary>
+      <p class="hint"><%= tr('Es un código que identifica este archivo exacto (SHA-256). Queda en su constancia y sirve para comprobar después que nadie lo cambió.', 'A code that identifies this exact file (SHA-256). It goes on your record and lets anyone check later that nobody changed it.', 'Ein Code, der genau diese Datei kennzeichnet (SHA-256). Er steht in Ihrem Nachweis und erlaubt es später zu prüfen, dass niemand sie verändert hat.') %></p>
       <p><code><%= d.sha256 %></code></p>
     </details>
   </div>
   <% if (d.signed_at) { %>
-    <p class="flash flash-ok"><%= tr('Ya firmó este documento.', 'You already signed this document.') %> <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></p>
+    <p class="flash flash-ok"><%= tr('Ya firmó este documento.', 'You already signed this document.', 'Sie haben dieses Dokument bereits unterschrieben.') %> <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record', 'Nachweis ansehen') %></a></p>
   <% } else { %>
   <form method="post" action="/portal/casos/<%= c.id %>/firmar/<%= d.id %>" class="form" data-ux4-sign>
     <%- csrfField %>
     <fieldset>
-      <legend><%= tr('Paso 2 de 2 · Su firma electrónica', 'Step 2 of 2 · Your electronic signature') %></legend>
+      <legend><%= tr('Paso 2 de 2 · Su firma electrónica', 'Step 2 of 2 · Your electronic signature', 'Schritt 2 von 2 · Ihre elektronische Unterschrift') %></legend>
       <div class="field">
-        <label for="name"><%= tr('Escriba su nombre completo', 'Type your full name') %></label>
+        <label for="name"><%= tr('Escriba su nombre completo', 'Type your full name', 'Geben Sie Ihren vollständigen Namen ein') %></label>
         <input id="name" name="name" required maxlength="120" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-hint name-match" value="<%= locals.typed ? typed.name : '' %>" data-expect="<%= user.name %>">
-        <p class="hint" id="name-hint"><%= tr('Igual que en su cuenta:', 'The same as on your account:') %> <strong><%= user.name %></strong>. <%= tr('No importan las mayúsculas ni los acentos.', 'Capital letters and accents do not matter.') %></p>
-        <p class="ux4-match" id="name-match" aria-live="polite" data-ok="✓ <%= tr('Coincide con el nombre de su cuenta.', 'Matches the name on your account.') %>" data-no="<%= tr('Todavía no coincide con el nombre de su cuenta.', 'Does not match the name on your account yet.') %>"></p>
-        <p class="hint"><%= tr('¿Su nombre está mal escrito en la cuenta?', 'Is your name misspelled on the account?') %> <a href="/cuenta"><%= tr('Corríjalo en «Mi cuenta»', 'Fix it under “My account”') %></a> <%= tr('y vuelva aquí.', 'and come back here.') %></p>
+        <p class="hint" id="name-hint"><%= tr('Igual que en su cuenta:', 'The same as on your account:', 'Genau wie in Ihrem Konto:') %> <strong><%= user.name %></strong>. <%= tr('No importan las mayúsculas ni los acentos.', 'Capital letters and accents do not matter.', 'Groß- und Kleinschreibung sowie Akzente spielen keine Rolle.') %></p>
+        <p class="ux4-match" id="name-match" aria-live="polite" data-ok="✓ <%= tr('Coincide con el nombre de su cuenta.', 'Matches the name on your account.', 'Stimmt mit dem Namen in Ihrem Konto überein.') %>" data-no="<%= tr('Todavía no coincide con el nombre de su cuenta.', 'Does not match the name on your account yet.', 'Stimmt noch nicht mit dem Namen in Ihrem Konto überein.') %>"></p>
+        <p class="hint"><%= tr('¿Su nombre está mal escrito en la cuenta?', 'Is your name misspelled on the account?', 'Ist Ihr Name im Konto falsch geschrieben?') %> <a href="/cuenta"><%= tr('Corríjalo en «Mi cuenta»', 'Fix it under “My account”', 'Korrigieren Sie ihn unter „Mein Konto“') %></a> <%= tr('y vuelva aquí.', 'and come back here.', 'und kommen Sie hierher zurück.') %></p>
       </div>
       <label class="check">
         <input type="checkbox" name="agree" required <%= locals.typed && typed.agree ? 'checked' : '' %>>
-        <span><%= tr('Leí el documento, lo acepto y entiendo que escribir mi nombre aquí equivale a firmarlo electrónicamente.', 'I have read the document, I accept it, and I understand that typing my name here is my electronic signature.') %></span>
+        <span><%= tr('Leí el documento, lo acepto y entiendo que escribir mi nombre aquí equivale a firmarlo electrónicamente.', 'I have read the document, I accept it, and I understand that typing my name here is my electronic signature.', 'Ich habe das Dokument gelesen, ich nehme es an, und ich verstehe, dass das Eintippen meines Namens hier meine elektronische Unterschrift ist.') %></span>
       </label>
     </fieldset>
     <ul class="ux4-after">
-      <li><%= tr('Guardaremos su nombre, la fecha y hora, su dirección IP y la huella del archivo como constancia.', 'We will record your name, the date and time, your IP address and the file fingerprint as evidence.') %></li>
-      <li><%= tr('Al firmar verá su constancia, que puede imprimir o guardar, y el abogado recibe el aviso.', 'After signing you will see your record, which you can print or save, and the lawyer is notified.') %></li>
-      <li><%= tr('La firma no se puede deshacer desde la Oficina Digital: si algo no le convence, pregunte primero.', 'A signature cannot be undone from the Digital Office: if something does not look right, ask first.') %></li>
+      <li><%= tr('Guardaremos su nombre, la fecha y hora, su dirección IP y la huella del archivo como constancia.', 'We will record your name, the date and time, your IP address and the file fingerprint as evidence.', 'Als Nachweis speichern wir Ihren Namen, Datum und Uhrzeit, Ihre IP-Adresse und den Fingerabdruck der Datei.') %></li>
+      <li><%= tr('Al firmar verá su constancia, que puede imprimir o guardar, y el abogado recibe el aviso.', 'After signing you will see your record, which you can print or save, and the lawyer is notified.', 'Nach dem Unterschreiben sehen Sie Ihren Nachweis, den Sie drucken oder speichern können, und das Anwaltsteam wird benachrichtigt.') %></li>
+      <li><%= tr('La firma no se puede deshacer desde la Oficina Digital: si algo no le convence, pregunte primero.', 'A signature cannot be undone from the Digital Office: if something does not look right, ask first.', 'Eine Unterschrift lässt sich im Digitalen Büro nicht rückgängig machen: Wenn Ihnen etwas nicht passt, fragen Sie zuerst.') %></li>
     </ul>
-    <div><button class="btn btn-xl btn-block" type="submit">✍️ <%= tr('Firmar documento', 'Sign document') %></button></div>
+    <div><button class="btn btn-xl btn-block" type="submit">✍️ <%= tr('Firmar documento', 'Sign document', 'Dokument unterschreiben') %></button></div>
   </form>
   <% } %>
 </section>

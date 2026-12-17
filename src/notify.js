@@ -25,7 +25,8 @@ if (process.env.SMTP_HOST) {
 }
 const FROM = process.env.MAIL_FROM || `${firm.name} <${firm.email}>`;
 
-// key: { es: [subject, body], en: [subject, body] }, each a function of params.
+// key: { es: [subject, body], en: [subject, body], de: [subject, body] }, each a function of params.
+// Emails only lawyers receive have no German; German falls back to English.
 const T = {
   new_case: {
     es: [(p) => `Nuevo caso ${p.ref}`, (p) => `${p.name} envió un caso nuevo (${p.ref}).`],
@@ -34,6 +35,7 @@ const T = {
   new_message: {
     es: [(p) => `Nuevo mensaje en el caso ${p.ref}`, (p) => `Tiene un mensaje nuevo en el caso ${p.ref}.`],
     en: [(p) => `New message on case ${p.ref}`, (p) => `You have a new message on case ${p.ref}.`],
+    de: [(p) => `Neue Nachricht zum Fall ${p.ref}`, (p) => `Sie haben eine neue Nachricht zum Fall ${p.ref}.`],
   },
   quote_accepted: {
     es: [(p) => `Cotización aceptada en ${p.ref}`, (p) => `El cliente aceptó la cotización del caso ${p.ref}.`],
@@ -50,15 +52,18 @@ const T = {
   case_status: {
     es: [(p) => `Su caso ${p.ref} tiene un nuevo estado`, (p) => `El estado de su caso ${p.ref} cambió.`],
     en: [(p) => `Your case ${p.ref} has a new status`, (p) => `The status of your case ${p.ref} changed.`],
+    de: [(p) => `Ihr Fall ${p.ref} hat einen neuen Status`, (p) => `Der Status Ihres Falls ${p.ref} hat sich geändert.`],
   },
   case_update: {
     es: [(p) => `Novedades en su caso ${p.ref}`, (p) => `Su abogado dejó una actualización en el caso ${p.ref}.`],
     en: [(p) => `News on your case ${p.ref}`, (p) => `Your lawyer left an update on case ${p.ref}.`],
+    de: [(p) => `Neuigkeiten zu Ihrem Fall ${p.ref}`, (p) => `Ihre Anwältin oder Ihr Anwalt hat eine Neuigkeit zum Fall ${p.ref} hinterlassen.`],
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
   leo_reminder: {
     es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su Oficina Digital y le digo qué es; toma pocos minutos.`],
     en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your Digital Office and I will tell you what; it takes a few minutes.`],
+    de: [(p) => `Leo wartet darauf, Ihre Akte ${p.ref} zu vervollständigen`, (p) => `Hier ist Leo von LeoDO. Damit Ihre Anwältin oder Ihr Anwalt beginnen kann, brauche ich im Fall ${p.ref} noch etwas von Ihnen. Öffnen Sie Ihr Digitales Büro, dort sage ich Ihnen, was es ist; es dauert nur wenige Minuten.`],
   },
   file_ready: {
     es: [(p) => `Expediente completo: ${p.ref}`, (p) => `Leo terminó de reunir lo que el cliente debía entregar en el caso ${p.ref}. El expediente está preparado para usted.`],
@@ -67,6 +72,7 @@ const T = {
   quote_ready: {
     es: [(p) => `Su cotización para el caso ${p.ref} está lista`, (p) => `Ya puede ver y aceptar la cotización de su caso ${p.ref}.`],
     en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],
+    de: [(p) => `Ihr Honorarangebot für den Fall ${p.ref} ist bereit`, (p) => `Sie können das Honorarangebot für Ihren Fall ${p.ref} jetzt ansehen und annehmen.`],
   },
   daily_plan: {
     es: [(p) => `Su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}`, (p) => `Buenos días. Leo preparó su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}, unos ${p.mins} minutos. Ábralo en el Despacho.`],
@@ -83,18 +89,22 @@ const T = {
   balance_due: {
     es: [(p) => `Novedad de pago en su caso ${p.ref}`, (p) => `Hay una novedad en su caso ${p.ref}: ya puede ver en su Oficina Digital el saldo de sus honorarios y cómo pagarlo.`],
     en: [(p) => `Payment update on your case ${p.ref}`, (p) => `There is news on your case ${p.ref}: you can now see the balance of your fee in your Digital Office and how to pay it.`],
+    de: [(p) => `Neuigkeit zur Zahlung in Ihrem Fall ${p.ref}`, (p) => `Es gibt Neuigkeiten zu Ihrem Fall ${p.ref}: In Ihrem Digitalen Büro sehen Sie jetzt den Restbetrag Ihres Honorars und wie Sie ihn bezahlen.`],
   },
   payment_confirmed: {
     es: [(p) => `Pago confirmado para el caso ${p.ref}`, (p) => `Confirmamos su pago del caso ${p.ref}. Gracias.`],
     en: [(p) => `Payment confirmed for case ${p.ref}`, (p) => `We confirmed your payment for case ${p.ref}. Thank you.`],
+    de: [(p) => `Zahlung für den Fall ${p.ref} bestätigt`, (p) => `Wir haben Ihre Zahlung für den Fall ${p.ref} bestätigt. Vielen Dank.`],
   },
   new_document: {
     es: [(p) => `Nuevo documento en su caso ${p.ref}`, (p) => `La firma compartió un documento en su caso ${p.ref}.`],
     en: [(p) => `New document on your case ${p.ref}`, (p) => `The firm shared a document on your case ${p.ref}.`],
+    de: [(p) => `Neues Dokument in Ihrem Fall ${p.ref}`, (p) => `Die Kanzlei hat in Ihrem Fall ${p.ref} ein Dokument geteilt.`],
   },
   sign_request: {
     es: [(p) => `Tiene un documento por firmar en el caso ${p.ref}`, (p) => `La firma compartió un documento que requiere su firma en el caso ${p.ref}.`],
     en: [(p) => `You have a document to sign on case ${p.ref}`, (p) => `The firm shared a document that needs your signature on case ${p.ref}.`],
+    de: [(p) => `Sie haben im Fall ${p.ref} ein Dokument zu unterschreiben`, (p) => `Die Kanzlei hat im Fall ${p.ref} ein Dokument geteilt, das Ihre Unterschrift braucht.`],
   },
   doc_signed: {
     es: [(p) => `Documento firmado en ${p.ref}`, (p) => `El cliente firmó un documento del caso ${p.ref}.`],
@@ -103,10 +113,12 @@ const T = {
   consult_confirmed: {
     es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su Oficina Digital.'],
     en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your Digital Office.'],
+    de: [() => 'Ihre Beratung ist bestätigt', () => 'Ihre Beratung ist bestätigt. Datum, Uhrzeit und Link finden Sie in Ihrem Digitalen Büro.'],
   },
   consult_cancelled: {
     es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su Oficina Digital.'],
     en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your Digital Office.'],
+    de: [() => 'Ihre Beratung wurde abgesagt', () => 'Ihre Beratung wurde abgesagt. Sie können in Ihrem Digitalen Büro eine neue buchen.'],
   },
   password_reset: {
     es: [
@@ -116,6 +128,10 @@ const T = {
     en: [
       () => 'Reset your password',
       () => 'We received a request to reset your password. The link expires in one hour. If you did not ask for it, ignore this email.',
+    ],
+    de: [
+      () => 'Passwort zurücksetzen',
+      () => 'Wir haben eine Anfrage erhalten, Ihr Passwort zurückzusetzen. Der Link ist eine Stunde gültig. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.',
     ],
   },
 };

@@ -4,21 +4,21 @@ const i18n = require('./i18n');
 const locale = i18n.locale;
 
 const STATUSES = {
-  received: { es: 'Recibido', en: 'Received' },
-  reviewing: { es: 'En revisión', en: 'Under review' },
-  quoted: { es: 'Listo para contratar', en: 'Ready to hire' },
-  in_progress: { es: 'En proceso', en: 'In progress' },
-  waiting_client: { es: 'Esperando por usted', en: 'Waiting on you' },
-  completed: { es: 'Completado', en: 'Completed' },
-  closed: { es: 'Cerrado', en: 'Closed' },
+  received: { es: 'Recibido', en: 'Received', de: 'Eingegangen' },
+  reviewing: { es: 'En revisión', en: 'Under review', de: 'In Prüfung' },
+  quoted: { es: 'Listo para contratar', en: 'Ready to hire', de: 'Bereit zur Beauftragung' },
+  in_progress: { es: 'En proceso', en: 'In progress', de: 'In Bearbeitung' },
+  waiting_client: { es: 'Esperando por usted', en: 'Waiting on you', de: 'Wartet auf Sie' },
+  completed: { es: 'Completado', en: 'Completed', de: 'Abgeschlossen' },
+  closed: { es: 'Cerrado', en: 'Closed', de: 'Geschlossen' },
 };
 const STEPS = ['received', 'quoted', 'in_progress', 'completed'];
 
 const CONSULT_STATUSES = {
-  requested: { es: 'Por confirmar', en: 'Awaiting confirmation' },
-  confirmed: { es: 'Confirmada', en: 'Confirmed' },
-  cancelled: { es: 'Cancelada', en: 'Cancelled' },
-  done: { es: 'Realizada', en: 'Completed' },
+  requested: { es: 'Por confirmar', en: 'Awaiting confirmation', de: 'Wartet auf Bestätigung' },
+  confirmed: { es: 'Confirmada', en: 'Confirmed', de: 'Bestätigt' },
+  cancelled: { es: 'Cancelada', en: 'Cancelled', de: 'Abgesagt' },
+  done: { es: 'Realizada', en: 'Completed', de: 'Abgeschlossen' },
 };
 // Consultations are held in Spanish, English or German; the client picks one when booking.
 const CALL_LANGS = {
@@ -27,26 +27,26 @@ const CALL_LANGS = {
   de: { es: 'Alemán', en: 'German', de: 'Deutsch', flag: '🇩🇪' },
 };
 const MODES = {
-  video: { es: 'Videollamada', en: 'Video call' },
-  whatsapp: { es: 'Llamada por WhatsApp', en: 'WhatsApp call' },
-  phone: { es: 'Llamada telefónica', en: 'Phone call' },
+  video: { es: 'Videollamada', en: 'Video call', de: 'Videoanruf' },
+  whatsapp: { es: 'Llamada por WhatsApp', en: 'WhatsApp call', de: 'WhatsApp-Anruf' },
+  phone: { es: 'Llamada telefónica', en: 'Phone call', de: 'Telefonanruf' },
 };
 
 const EVENT_LABELS = {
-  created: { es: 'Caso recibido', en: 'Case received' },
-  price: { es: 'Precio publicado aplicado', en: 'Published price applied' },
-  quote: { es: 'Honorarios enviados por la firma', en: 'Fee sent by the firm' },
-  accepted: { es: 'Contratación confirmada por el cliente', en: 'Engagement confirmed by the client' },
-  payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client' },
-  paid: { es: 'Pago confirmado', en: 'Payment confirmed' },
-  unpaid: { es: 'Confirmación de pago retirada', en: 'Payment confirmation withdrawn' },
-  balance_reported: { es: 'Pago del saldo reportado por el cliente', en: 'Balance payment reported by the client' },
-  recovered: { es: 'Monto recuperado anotado y saldo calculado', en: 'Amount recovered recorded and balance worked out' },
-  balance_paid: { es: 'Saldo confirmado: honorarios pagados por completo', en: 'Balance confirmed: fee paid in full' },
-  balance_unpaid: { es: 'Confirmación del saldo retirada', en: 'Balance confirmation withdrawn' },
-  shared: { es: 'Documento nuevo de la firma', en: 'New document from the firm' },
-  withdrawn: { es: 'Documento retirado por la firma', en: 'Document withdrawn by the firm' },
-  signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client' },
+  created: { es: 'Caso recibido', en: 'Case received', de: 'Fall eingegangen' },
+  price: { es: 'Precio publicado aplicado', en: 'Published price applied', de: 'Veröffentlichter Preis angewendet' },
+  quote: { es: 'Honorarios enviados por la firma', en: 'Fee sent by the firm', de: 'Honorar von der Kanzlei mitgeteilt' },
+  accepted: { es: 'Contratación confirmada por el cliente', en: 'Engagement confirmed by the client', de: 'Beauftragung vom Mandanten bestätigt' },
+  payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client', de: 'Zahlung vom Mandanten gemeldet' },
+  paid: { es: 'Pago confirmado', en: 'Payment confirmed', de: 'Zahlung bestätigt' },
+  unpaid: { es: 'Confirmación de pago retirada', en: 'Payment confirmation withdrawn', de: 'Zahlungsbestätigung zurückgenommen' },
+  balance_reported: { es: 'Pago del saldo reportado por el cliente', en: 'Balance payment reported by the client', de: 'Restzahlung vom Mandanten gemeldet' },
+  recovered: { es: 'Monto recuperado anotado y saldo calculado', en: 'Amount recovered recorded and balance worked out', de: 'Beigetriebene Summe erfasst und Restbetrag berechnet' },
+  balance_paid: { es: 'Saldo confirmado: honorarios pagados por completo', en: 'Balance confirmed: fee paid in full', de: 'Restbetrag bestätigt: Honorar vollständig bezahlt' },
+  balance_unpaid: { es: 'Confirmación del saldo retirada', en: 'Balance confirmation withdrawn', de: 'Bestätigung des Restbetrags zurückgenommen' },
+  shared: { es: 'Documento nuevo de la firma', en: 'New document from the firm', de: 'Neues Dokument von der Kanzlei' },
+  withdrawn: { es: 'Documento retirado por la firma', en: 'Document withdrawn by the firm', de: 'Dokument von der Kanzlei zurückgezogen' },
+  signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client', de: 'Dokument vom Mandanten unterschrieben' },
 };
 
 // Template helpers bound to the request language.
@@ -59,7 +59,7 @@ function helpers(lang) {
     tr,
     L,
     money: (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + num(amount),
-    price: (p) => (p && p.n ? `${p.n}% ${L(p.of)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you')),
+    price: (p) => (p && p.n ? `${p.n}% ${L(p.of)}` : p ? `RD$${num(p.dop)} · US$${num(p.usd)}` : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie')),
     fmtDate: (iso) => new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeZone: firm.timezone }).format(new Date(iso)),
     fmtDateTime: (iso) =>
       new Intl.DateTimeFormat(locale(lang), { dateStyle: 'medium', timeStyle: 'short', timeZone: firm.timezone }).format(new Date(iso)),
@@ -76,7 +76,7 @@ function helpers(lang) {
     stepIndex: (s) => STEPS.indexOf(s === 'waiting_client' ? 'in_progress' : s === 'reviewing' ? 'received' : s),
     eventLabel: (e) => {
       if (e.kind === 'status') return L(STATUSES[e.status]) || e.status;
-      if (e.kind === 'note') return tr('Actualización', 'Update');
+      if (e.kind === 'note') return tr('Actualización', 'Update', 'Neuigkeit');
       return L(EVENT_LABELS[e.kind]) || e.kind;
     },
     fileSize: (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'),

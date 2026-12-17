@@ -4,15 +4,15 @@
   const f = locals.form || {};
   const val = (k) => (f[k] !== undefined ? f[k] : (user[k] || ''));
   const full = isClient && contacts.length >= maxContacts;
-  const sections = [['datos', tr('Mis datos', 'My details')], ['preferencias', tr('Preferencias', 'Preferences')], ['clave', tr('Contraseña', 'Password')]]
-    .concat(isClient ? [['contactos', tr('Personas autorizadas', 'Authorized people')]] : [])
-    .concat([['actividad', tr('Actividad', 'Activity')]]);
+  const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')], ['clave', tr('Contraseña', 'Password', 'Passwort')]]
+    .concat(isClient ? [['contactos', tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen')]] : [])
+    .concat([['actividad', tr('Actividad', 'Activity', 'Aktivität')]]);
 %>
 <section class="wrap narrow section acct">
-  <p><a href="<%= isClient ? '/portal' : '/admin' %>"><span aria-hidden="true">← </span><%= isClient ? tr('Volver a mi Oficina Digital', 'Back to my Digital Office') : tr('Volver al Despacho', 'Back to the firm office') %></a></p>
-  <h1><%= tr('Mi cuenta', 'My account') %></h1>
+  <p><a href="<%= isClient ? '/portal' : '/admin' %>"><span aria-hidden="true">← </span><%= isClient ? tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') : tr('Volver al Despacho', 'Back to the firm office', 'Zurück zur Kanzlei') %></a></p>
+  <h1><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></h1>
   <p class="acct-who"><strong><%= user.name %></strong><br><span class="acct-mail"><%= user.email %></span></p>
-  <nav class="acct-jump" aria-label="<%= tr('Secciones de mi cuenta', 'Sections of my account') %>">
+  <nav class="acct-jump" aria-label="<%= tr('Secciones de mi cuenta', 'Sections of my account', 'Bereiche meines Kontos') %>">
     <ul><% sections.forEach(([id, label]) => { %><li><a href="#<%= id %>"><%= label %></a></li><% }) %></ul>
   </nav>
   <%- include('partials/errors') %>
@@ -21,26 +21,26 @@
     <%- csrfField %>
     <input type="hidden" name="section" value="datos">
     <fieldset>
-      <legend><h2><%= tr('Mis datos', 'My details') %></h2></legend>
+      <legend><h2><%= tr('Mis datos', 'My details', 'Meine Daten') %></h2></legend>
       <div class="field">
-        <label for="name"><%= tr('Nombre completo', 'Full name') %></label>
+        <label for="name"><%= tr('Nombre completo', 'Full name', 'Vollständiger Name') %></label>
         <input id="name" name="name" required minlength="3" maxlength="120" autocomplete="name" value="<%= val('name') %>">
       </div>
       <div class="field">
-        <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+        <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone', 'WhatsApp oder Telefon') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
         <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" aria-describedby="phone-hint" value="<%= val('phone') %>">
-        <p class="hint" id="phone-hint"><%= tr('Si vive fuera del país, incluya el código, por ejemplo +1 o +34.', 'If you live abroad, include the country code, for example +1 or +34.') %></p>
+        <p class="hint" id="phone-hint"><%= tr('Si vive fuera del país, incluya el código, por ejemplo +1 o +34.', 'If you live abroad, include the country code, for example +1 or +34.', 'Wenn Sie im Ausland leben, geben Sie die Ländervorwahl an, zum Beispiel +1 oder +49.') %></p>
       </div>
       <div class="field">
-        <label for="country"><%= tr('País donde vive', 'Country where you live') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
+        <label for="country"><%= tr('País donde vive', 'Country where you live', 'Land, in dem Sie leben') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
         <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= val('country') %>">
       </div>
       <dl class="acct-fixed">
-        <dt><%= tr('Correo electrónico', 'Email') %></dt>
+        <dt><%= tr('Correo electrónico', 'Email', 'E-Mail') %></dt>
         <dd><span class="acct-mail"><%= user.email %></span>
-          <span class="hint"><%= tr('Con este correo entra a la Oficina Digital. Para cambiarlo,', 'You sign in with this email. To change it,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm') %></a>.</span></dd>
+          <span class="hint"><%= tr('Con este correo entra a la Oficina Digital. Para cambiarlo,', 'You sign in with this email. To change it,', 'Mit dieser E-Mail-Adresse melden Sie sich an. Um sie zu ändern,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm', 'schreiben Sie der Kanzlei') %></a>.</span></dd>
       </dl>
-      <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details') %></button></div>
+      <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details', 'Daten speichern') %></button></div>
     </fieldset>
   </form>
 
@@ -48,89 +48,89 @@
     <%- csrfField %>
     <input type="hidden" name="section" value="prefs">
     <fieldset>
-      <legend><h2><%= tr('Preferencias', 'Preferences') %></h2></legend>
-      <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the Digital Office show what matters to you first and tells the firm how you prefer to be contacted.') %></p><% } %>
+      <legend><h2><%= tr('Preferencias', 'Preferences', 'Einstellungen') %></h2></legend>
+      <% if (isClient) { %><p class="hint"><%= tr('Todo es opcional. Sirve para mostrarle primero lo que le interesa y para que la firma sepa cómo prefiere que le contacten.', 'All optional. It lets the Digital Office show what matters to you first and tells the firm how you prefer to be contacted.', 'Alles ist freiwillig. So zeigt Ihnen das Digitale Büro zuerst, was Sie interessiert, und die Kanzlei weiß, wie Sie kontaktiert werden möchten.') %></p><% } %>
       <div class="field">
-        <label for="lang"><%= tr('Idioma de la Oficina Digital y de los correos', 'Language for the Digital Office and emails') %></label>
+        <label for="lang"><%= tr('Idioma de la Oficina Digital y de los correos', 'Language for the Digital Office and emails', 'Sprache des Digitalen Büros und der E-Mails') %></label>
         <select id="lang" name="lang" autocomplete="language">
-          <option value="es" lang="es" <%= user.lang !== 'en' ? 'selected' : '' %>>Español</option>
+          <option value="es" lang="es" <%= user.lang !== 'en' && user.lang !== 'de' ? 'selected' : '' %>>Español</option>
           <option value="en" lang="en" <%= user.lang === 'en' ? 'selected' : '' %>>English</option>
           <% if (i18n.isLive('de')) { %><option value="de" lang="de" <%= user.lang === 'de' ? 'selected' : '' %>>Deutsch</option><% } %>
         </select>
       </div>
       <% if (isClient) { %>
       <div class="field">
-        <label for="contact_pref"><%= tr('Prefiero que me contacten por', 'I prefer to be contacted by') %></label>
+        <label for="contact_pref"><%= tr('Prefiero que me contacten por', 'I prefer to be contacted by', 'Ich möchte kontaktiert werden per') %></label>
         <select id="contact_pref" name="contact_pref">
-          <option value=""><%= tr('Sin preferencia', 'No preference') %></option>
+          <option value=""><%= tr('Sin preferencia', 'No preference', 'Keine Vorliebe') %></option>
           <option value="whatsapp" <%= user.contact_pref === 'whatsapp' ? 'selected' : '' %>>WhatsApp</option>
-          <option value="email" <%= user.contact_pref === 'email' ? 'selected' : '' %>><%= tr('Correo electrónico', 'Email') %></option>
-          <option value="portal" <%= user.contact_pref === 'portal' ? 'selected' : '' %>><%= tr('Solo mensajes en la Oficina Digital', 'Digital Office messages only') %></option>
+          <option value="email" <%= user.contact_pref === 'email' ? 'selected' : '' %>><%= tr('Correo electrónico', 'Email', 'E-Mail') %></option>
+          <option value="portal" <%= user.contact_pref === 'portal' ? 'selected' : '' %>><%= tr('Solo mensajes en la Oficina Digital', 'Digital Office messages only', 'Nur Nachrichten im Digitalen Büro') %></option>
         </select>
       </div>
       <div class="field">
-        <label for="currency"><%= tr('Ver los precios primero en', 'Show prices first in') %></label>
+        <label for="currency"><%= tr('Ver los precios primero en', 'Show prices first in', 'Preise zuerst anzeigen in') %></label>
         <select id="currency" name="currency">
-          <option value=""><%= tr('Automático', 'Automatic') %></option>
-          <option value="dop" <%= user.currency === 'dop' ? 'selected' : '' %>><%= tr('Pesos dominicanos (RD$)', 'Dominican pesos (RD$)') %></option>
-          <option value="usd" <%= user.currency === 'usd' ? 'selected' : '' %>><%= tr('Dólares (US$)', 'US dollars (US$)') %></option>
+          <option value=""><%= tr('Automático', 'Automatic', 'Automatisch') %></option>
+          <option value="dop" <%= user.currency === 'dop' ? 'selected' : '' %>><%= tr('Pesos dominicanos (RD$)', 'Dominican pesos (RD$)', 'Dominikanische Pesos (RD$)') %></option>
+          <option value="usd" <%= user.currency === 'usd' ? 'selected' : '' %>><%= tr('Dólares (US$)', 'US dollars (US$)', 'US-Dollar (US$)') %></option>
         </select>
       </div>
       <div class="field">
-        <label for="profile"><%= tr('¿Cuál le describe mejor?', 'Which describes you best?') %></label>
+        <label for="profile"><%= tr('¿Cuál le describe mejor?', 'Which describes you best?', 'Was beschreibt Sie am besten?') %></label>
         <select id="profile" name="profile" aria-describedby="profile-hint">
-          <option value=""><%= tr('Prefiero no decir', 'I would rather not say') %></option>
+          <option value=""><%= tr('Prefiero no decir', 'I would rather not say', 'Das möchte ich lieber nicht sagen') %></option>
           <% Object.keys(profiles).forEach((k) => { %><option value="<%= k %>" <%= user.profile === k ? 'selected' : '' %>><%= L(profiles[k].name) %></option><% }) %>
         </select>
-        <p class="hint" id="profile-hint"><%= tr('Solo cambia qué servicios ve primero.', 'It only changes which services you see first.') %></p>
+        <p class="hint" id="profile-hint"><%= tr('Solo cambia qué servicios ve primero.', 'It only changes which services you see first.', 'Es ändert nur, welche Leistungen Sie zuerst sehen.') %></p>
       </div>
       <% } %>
-      <div><button class="btn" type="submit"><%= tr('Guardar preferencias', 'Save preferences') %></button></div>
+      <div><button class="btn" type="submit"><%= tr('Guardar preferencias', 'Save preferences', 'Einstellungen speichern') %></button></div>
     </fieldset>
   </form>
 
   <form method="post" action="/cuenta/clave" class="form" id="clave">
     <%- csrfField %>
     <fieldset>
-      <legend><h2><%= tr('Cambiar contraseña', 'Change password') %></h2></legend>
+      <legend><h2><%= tr('Cambiar contraseña', 'Change password', 'Passwort ändern') %></h2></legend>
       <div class="field">
-        <label for="current"><%= tr('Contraseña actual', 'Current password') %></label>
+        <label for="current"><%= tr('Contraseña actual', 'Current password', 'Aktuelles Passwort') %></label>
         <input id="current" name="current" type="password" required autocomplete="current-password">
       </div>
       <div class="field">
-        <label for="password"><%= tr('Contraseña nueva', 'New password') %></label>
+        <label for="password"><%= tr('Contraseña nueva', 'New password', 'Neues Passwort') %></label>
         <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="password-hint">
-        <p class="hint" id="password-hint"><%= tr('Mínimo 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.', 'At least 10 characters. A phrase of several words is easy to remember and hard to guess.') %></p>
+        <p class="hint" id="password-hint"><%= tr('Mínimo 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.', 'At least 10 characters. A phrase of several words is easy to remember and hard to guess.', 'Mindestens 10 Zeichen. Ein Satz aus mehreren Wörtern ist leicht zu merken und schwer zu erraten.') %></p>
       </div>
-      <p class="acct-note"><span aria-hidden="true">🔒 </span><%= tr('Al cambiarla se cierra la sesión en sus otros dispositivos; este sigue abierto.', 'Changing it signs you out on your other devices; this one stays signed in.') %></p>
-      <div><button class="btn" type="submit"><%= tr('Cambiar contraseña', 'Change password') %></button></div>
+      <p class="acct-note"><span aria-hidden="true">🔒 </span><%= tr('Al cambiarla se cierra la sesión en sus otros dispositivos; este sigue abierto.', 'Changing it signs you out on your other devices; this one stays signed in.', 'Danach werden Sie auf Ihren anderen Geräten abgemeldet; dieses Gerät bleibt angemeldet.') %></p>
+      <div><button class="btn" type="submit"><%= tr('Cambiar contraseña', 'Change password', 'Passwort ändern') %></button></div>
     </fieldset>
   </form>
 
   <% if (isClient) { %>
   <div class="form" id="contactos">
     <fieldset>
-      <legend><h2><%= tr('Personas autorizadas', 'Authorized people') %></h2></legend>
-      <p><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, business partner or assistant too, add them here.') %></p>
-      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera.', 'These people do not get access to your Digital Office, and you can remove them at any time.') %></p>
+      <legend><h2><%= tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen') %></h2></legend>
+      <p><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, business partner or assistant too, add them here.', 'Wegen der anwaltlichen Schweigepflicht spricht die Kanzlei nur mit Ihnen über Ihre Angelegenheiten. Wenn wir auch einen Angehörigen, Geschäftspartner oder eine Assistenz informieren dürfen, fügen Sie die Person hier hinzu.') %></p>
+      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera.', 'These people do not get access to your Digital Office, and you can remove them at any time.', 'Diese Personen erhalten keinen Zugang zu Ihrem Digitalen Büro, und Sie können sie jederzeit entfernen.') %></p>
       <% if (contacts.length) { %>
-      <h3><%= tr('Autorizadas ahora', 'Authorized now') %> <span class="acct-count">(<%= contacts.length %> <%= tr('de', 'of') %> <%= maxContacts %>)</span></h3>
+      <h3><%= tr('Autorizadas ahora', 'Authorized now', 'Derzeit bevollmächtigt') %> <span class="acct-count">(<%= contacts.length %> <%= tr('de', 'of', 'von') %> <%= maxContacts %>)</span></h3>
       <ul class="plain contact-list"><% contacts.forEach((c) => { %>
         <li><span class="acct-person"><strong><%= c.name %></strong><span><%= c.relation %> · <%= c.contact %></span></span>
-          <form method="post" action="/cuenta/contactos/<%= c.id %>/eliminar" data-confirm="<%= tr('¿Retirar la autorización de ' + c.name + '? La firma ya no le dará información.', 'Remove the authorization for ' + c.name + '? The firm will no longer give them information.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar', 'Remove') %><span class="sr-only"> <%= tr('a', '') %> <%= c.name %></span></button></form></li>
+          <form method="post" action="/cuenta/contactos/<%= c.id %>/eliminar" data-confirm="<%= tr('¿Retirar la autorización de ' + c.name + '? La firma ya no le dará información.', 'Remove the authorization for ' + c.name + '? The firm will no longer give them information.', 'Die Vollmacht für ' + c.name + ' entfernen? Die Kanzlei gibt dieser Person dann keine Auskunft mehr.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= tr('a', '') %> <%= c.name %></span></button></form></li>
       <% }) %></ul>
       <% } %>
       <% if (full) { %>
-      <p class="acct-note"><%= tr('Ya tiene ' + maxContacts + ' personas autorizadas, que es el máximo. Retire una para agregar otra.', 'You already have ' + maxContacts + ' authorized people, which is the maximum. Remove one to add another.') %></p>
+      <p class="acct-note"><%= tr('Ya tiene ' + maxContacts + ' personas autorizadas, que es el máximo. Retire una para agregar otra.', 'You already have ' + maxContacts + ' authorized people, which is the maximum. Remove one to add another.', 'Sie haben bereits ' + maxContacts + ' bevollmächtigte Personen, das ist das Maximum. Entfernen Sie eine, um eine weitere hinzuzufügen.') %></p>
       <% } else { %>
       <form method="post" action="/cuenta/contactos" class="acct-add">
         <%- csrfField %>
-        <h3><%= contacts.length ? tr('Autorizar a otra persona', 'Authorize another person') : tr('Autorizar a una persona', 'Authorize a person') %></h3>
-        <div class="field"><label for="c-name"><%= tr('Nombre completo de la persona', 'The person’s full name') %></label><input id="c-name" name="contact_name" required minlength="3" maxlength="120" autocomplete="off" value="<%= f.contact_name || '' %>"></div>
-        <div class="field"><label for="c-relation"><%= tr('Relación con usted', 'Relationship to you') %></label><input id="c-relation" name="relation" required maxlength="80" autocomplete="off" aria-describedby="c-relation-hint" value="<%= f.relation || '' %>">
-          <p class="hint" id="c-relation-hint"><%= tr('Por ejemplo: esposa, hijo, socio, contadora.', 'For example: spouse, son, business partner, accountant.') %></p></div>
-        <div class="field"><label for="c-contact"><%= tr('Su teléfono o correo', 'Their phone or email') %></label><input id="c-contact" name="contact" required minlength="5" maxlength="120" autocomplete="off" value="<%= f.contact || '' %>"></div>
-        <div><button class="btn" type="submit"><%= tr('Autorizar a esta persona', 'Authorize this person') %></button></div>
+        <h3><%= contacts.length ? tr('Autorizar a otra persona', 'Authorize another person', 'Eine weitere Person bevollmächtigen') : tr('Autorizar a una persona', 'Authorize a person', 'Eine Person bevollmächtigen') %></h3>
+        <div class="field"><label for="c-name"><%= tr('Nombre completo de la persona', 'The person’s full name', 'Vollständiger Name der Person') %></label><input id="c-name" name="contact_name" required minlength="3" maxlength="120" autocomplete="off" value="<%= f.contact_name || '' %>"></div>
+        <div class="field"><label for="c-relation"><%= tr('Relación con usted', 'Relationship to you', 'Beziehung zu Ihnen') %></label><input id="c-relation" name="relation" required maxlength="80" autocomplete="off" aria-describedby="c-relation-hint" value="<%= f.relation || '' %>">
+          <p class="hint" id="c-relation-hint"><%= tr('Por ejemplo: esposa, hijo, socio, contadora.', 'For example: spouse, son, business partner, accountant.', 'Zum Beispiel: Ehefrau, Sohn, Geschäftspartner, Buchhalterin.') %></p></div>
+        <div class="field"><label for="c-contact"><%= tr('Su teléfono o correo', 'Their phone or email', 'Telefon oder E-Mail der Person') %></label><input id="c-contact" name="contact" required minlength="5" maxlength="120" autocomplete="off" value="<%= f.contact || '' %>"></div>
+        <div><button class="btn" type="submit"><%= tr('Autorizar a esta persona', 'Authorize this person', 'Diese Person bevollmächtigen') %></button></div>
       </form>
       <% } %>
     </fieldset>
@@ -139,17 +139,17 @@
 
   <div class="form" id="actividad">
     <fieldset>
-      <legend><h2><%= tr('Actividad de su cuenta', 'Your account activity') %></h2></legend>
-      <p class="acct-open"><span aria-hidden="true"><%= sessionCount > 1 ? '⚠️' : '✅' %> </span><strong><%= sessionCount > 1 ? tr('Su cuenta está abierta en ' + sessionCount + ' dispositivos o navegadores.', 'Your account is open on ' + sessionCount + ' devices or browsers.') : tr('Su cuenta solo está abierta en este dispositivo.', 'Your account is open on this device only.') %></strong></p>
-      <% if (sessionCount > 1) { %><form method="post" action="/cuenta/sesiones"><%- csrfField %><button class="btn btn-ghost" type="submit"><span aria-hidden="true">🔒 </span><%= tr('Cerrar sesión en los demás dispositivos', 'Sign out all other devices') %></button></form><% } %>
-      <h3><%= tr('Últimos ingresos', 'Latest sign-ins') %></h3>
+      <legend><h2><%= tr('Actividad de su cuenta', 'Your account activity', 'Aktivität Ihres Kontos') %></h2></legend>
+      <p class="acct-open"><span aria-hidden="true"><%= sessionCount > 1 ? '⚠️' : '✅' %> </span><strong><%= sessionCount > 1 ? tr('Su cuenta está abierta en ' + sessionCount + ' dispositivos o navegadores.', 'Your account is open on ' + sessionCount + ' devices or browsers.', 'Ihr Konto ist auf ' + sessionCount + ' Geräten oder Browsern geöffnet.') : tr('Su cuenta solo está abierta en este dispositivo.', 'Your account is open on this device only.', 'Ihr Konto ist nur auf diesem Gerät geöffnet.') %></strong></p>
+      <% if (sessionCount > 1) { %><form method="post" action="/cuenta/sesiones"><%- csrfField %><button class="btn btn-ghost" type="submit"><span aria-hidden="true">🔒 </span><%= tr('Cerrar sesión en los demás dispositivos', 'Sign out all other devices', 'Auf allen anderen Geräten abmelden') %></button></form><% } %>
+      <h3><%= tr('Últimos ingresos', 'Latest sign-ins', 'Letzte Anmeldungen') %></h3>
       <% if (logins.length) { %><ul class="plain login-list"><% logins.forEach((l, i) => { %>
-        <li><span aria-hidden="true"><%= /iPhone|Android|iPad/.test(l.device || '') ? '📱' : '💻' %></span><span><strong><%= fmtDateTime(l.at) %></strong><% if (i === 0) { %> <span class="badge badge-new"><%= tr('este ingreso', 'this sign-in') %></span><% } %><br><small><%= l.device || tr('Dispositivo no identificado', 'Unidentified device') %><% if (l.ip) { %> · <abbr title="<%= tr('Dirección de internet', 'Internet address') %>">IP</abbr> <%= l.ip %><% } %></small></span></li>
-      <% }) %></ul><% } else { %><p><%= tr('Los ingresos a su cuenta aparecerán aquí a partir de la próxima vez que entre.', 'Sign-ins to your account will appear here from the next time you sign in.') %></p><% } %>
-      <p class="hint"><%= tr('¿Ve un ingreso que no reconoce?', 'Do you see a sign-in you do not recognize?') %> <a href="#clave"><%= tr('Cambie su contraseña', 'Change your password') %></a><%= tr(': eso cierra todas las demás sesiones.', ': that signs out every other session.') %></p>
+        <li><span aria-hidden="true"><%= /iPhone|Android|iPad/.test(l.device || '') ? '📱' : '💻' %></span><span><strong><%= fmtDateTime(l.at) %></strong><% if (i === 0) { %> <span class="badge badge-new"><%= tr('este ingreso', 'this sign-in', 'diese Anmeldung') %></span><% } %><br><small><%= l.device || tr('Dispositivo no identificado', 'Unidentified device', 'Unbekanntes Gerät') %><% if (l.ip) { %> · <abbr title="<%= tr('Dirección de internet', 'Internet address', 'Internetadresse') %>">IP</abbr> <%= l.ip %><% } %></small></span></li>
+      <% }) %></ul><% } else { %><p><%= tr('Los ingresos a su cuenta aparecerán aquí a partir de la próxima vez que entre.', 'Sign-ins to your account will appear here from the next time you sign in.', 'Die Anmeldungen bei Ihrem Konto erscheinen hier ab Ihrer nächsten Anmeldung.') %></p><% } %>
+      <p class="hint"><%= tr('¿Ve un ingreso que no reconoce?', 'Do you see a sign-in you do not recognize?', 'Sehen Sie eine Anmeldung, die Sie nicht kennen?') %> <a href="#clave"><%= tr('Cambie su contraseña', 'Change your password', 'Ändern Sie Ihr Passwort') %></a><%= tr(': eso cierra todas las demás sesiones.', ': that signs out every other session.', ': Damit werden alle anderen Sitzungen beendet.') %></p>
     </fieldset>
   </div>
 
-  <form method="post" action="/salir" class="acct-out"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Cerrar sesión en este dispositivo', 'Sign out on this device') %></button></form>
+  <form method="post" action="/salir" class="acct-out"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Cerrar sesión en este dispositivo', 'Sign out on this device', 'Auf diesem Gerät abmelden') %></button></form>
 </section>
 <%- include('partials/bottom') %>
