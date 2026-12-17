@@ -4132,6 +4132,9 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 
 /* Who handles the case: the lawyer line on the home page, service pages and the client's case */
 .lawyer-line { display: flex; align-items: flex-start; gap: .65rem; max-width: 40rem; margin: 1rem 0 .4rem; padding: .75rem .95rem; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 45, 98, .14); border-left: 4px solid var(--teal); box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, .06)); font-size: .93rem; line-height: 1.45; color: var(--muted); }
+.seal-line { display: flex; align-items: center; gap: .75rem; max-width: 40rem; margin: .5rem 0 .4rem; padding: .6rem .95rem .6rem .7rem; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 45, 98, .14); border-left: 4px solid var(--coral, #ce1126); box-shadow: var(--depth-1, 0 2px 5px rgba(0, 0, 0, .06)); font-size: .93rem; line-height: 1.45; color: var(--muted); }
+.seal-line img { flex: none; width: 46px; height: 46px; rotate: -8deg; }
+.seal-line strong { color: var(--ink); }
 .lawyer-line strong { color: var(--ink); font-weight: 600; }
 .lawyer-line-seal { flex: none; font-size: 1.15rem; line-height: 1.3; }
 .case-lawyer { margin: .2rem 0 1rem; font-size: .93rem; color: var(--muted); }
