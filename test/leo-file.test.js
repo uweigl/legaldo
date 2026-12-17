@@ -11,10 +11,12 @@ const file = require('../src/leo-file');
 const services = require('../config/services');
 
 const svc = services.byId['prestaciones-reclamo'];
+// Written today (Santo Domingo noon): "mañana" in a story stays ahead whatever day the tests run
+const WRITTEN = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10) + 'T16:00:00.000Z';
 const mkCase = (description, extra = {}) => {
   run(`INSERT OR IGNORE INTO users (id, email, password_hash, name, created_at) VALUES (1, 'c@test.local', 'x', 'Ana', ?)`, now());
-  run(`INSERT INTO cases (user_id, service_id, description, created_at, updated_at) VALUES (1, ?, ?, ?, ?)`, svc.id, description, '2026-12-15T10:00:00.000Z', now());
-  return Object.assign({ id: get('SELECT MAX(id) AS id FROM cases').id, description, created_at: '2026-12-15T10:00:00.000Z', payment_status: 'none', client_phone: null }, extra);
+  run(`INSERT INTO cases (user_id, service_id, description, created_at, updated_at) VALUES (1, ?, ?, ?, ?)`, svc.id, description, WRITTEN, now());
+  return Object.assign({ id: get('SELECT MAX(id) AS id FROM cases').id, description, created_at: WRITTEN, payment_status: 'none', client_phone: null }, extra);
 };
 const list = (got = []) => svc.docs.map((label, i) => ({ i, label, files: got.includes(i) ? [{}] : [] }));
 
