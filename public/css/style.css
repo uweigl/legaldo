@@ -4502,3 +4502,24 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
   .price-amt b { font-size: 1.3rem; }
   .price-gov { margin-bottom: 0.2rem; }
 }
+
+/* Home, richer finish: navy trust band, price cards with their area, FAQ as cards, Leo on the closing call */
+.c1-trust { background: linear-gradient(120deg, #001c40 0%, var(--teal) 55%, #10336b 100%); border-top: 3px solid #e9b13c; position: relative; }
+.c1-trust .trust-list li::before { background: radial-gradient(circle at 35% 30%, #fff1c4, #e9b13c 70%); color: #1b2a44; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.c1-trust .proof-line { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.price-head { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.2rem; }
+.price-head img { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 3px 5px rgba(0, 45, 98, 0.18)); }
+.price-card { position: relative; overflow: hidden; background: linear-gradient(180deg, #fff 0%, #fff 70%, #fffaf0 100%); }
+.price-card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, rgba(233, 177, 60, 0.16), transparent 70%); pointer-events: none; }
+.c1-prices h2, .c1-areas h2, .c1-pledges h2, #preguntas h2 { position: relative; padding-bottom: 0.55rem; }
+.c1-prices h2::after, .c1-areas h2::after, .c1-pledges h2::after, #preguntas h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.2rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--teal) 0 34%, #fff 34% 66%, var(--coral) 66%); box-shadow: 0 0 0 1px rgba(0, 45, 98, 0.18), 0 2px 4px rgba(0, 45, 98, 0.12); }
+#preguntas details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 1.1rem; margin: 0 0 0.7rem; box-shadow: var(--depth-1); transition: box-shadow .2s; }
+#preguntas details:last-of-type { border-bottom: 1px solid var(--line); }
+#preguntas details[open] { box-shadow: var(--depth-2); border-color: rgba(0, 45, 98, 0.25); }
+#preguntas summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: 1rem 0; min-height: 44px; }
+#preguntas summary::-webkit-details-marker { display: none; }
+#preguntas summary::after { content: "+"; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: #eef3fa; color: var(--teal); font-weight: 700; transition: transform .25s; }
+#preguntas details[open] > summary::after { content: "−"; background: var(--teal); color: #fff; }
+#preguntas details p { margin: 0 0 1rem; }
+.cta-leo { display: block; width: 96px; height: 96px; margin: 0 auto 0.6rem; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); animation: drift 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .cta-leo { animation: none; } }

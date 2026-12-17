@@ -72,11 +72,11 @@
 <section class="section wrap c1-prices" id="precios">
   <p class="eyebrow"><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></p>
   <h2><%= tr('Sepa cuánto cuesta antes de escribirnos', 'Know what it costs before you write to us', 'Wissen Sie, was es kostet, bevor Sie uns schreiben') %></h2>
-  <p class="lead"><%= tr('Cada servicio tiene un precio fijo o un porcentaje. Nada es por cotización. Las tasas del Estado se muestran aparte.', 'Every service has a fixed price or a percentage. Nothing is by quote. Government fees are shown separately.', 'Jede Leistung hat einen Festpreis oder einen Prozentsatz. Nichts nur auf Anfrage. Staatliche Gebühren werden gesondert ausgewiesen.') %></p>
+  <p class="lead"><%= tr('Cada servicio tiene un precio fijo o un porcentaje. Nada es por cotización. Las tasas del Estado se muestran aparte.', 'Every service has a fixed price or a percentage. Nothing is by quote. Government fees are shown separately.', 'Jede Leistung hat einen Festpreis oder einen Prozentsatz. Keine Preise auf Anfrage. Staatliche Gebühren werden gesondert ausgewiesen.') %></p>
   <ul class="price-grid">
     <% popular.forEach((s) => { const p = s.price || s.pct; %>
     <li class="price-card">
-      <a class="price-name" href="/servicios/<%= s.id %>"><%= L(s.name) %></a>
+      <p class="price-head"><img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy"><a class="price-name" href="/servicios/<%= s.id %>"><%= L(s.name) %></a></p>
       <% if (p && p.n) { %>
         <p class="price-amt"><b><%= p.n %>%</b> <small><%= L(p.of) %></small></p>
       <% } else if (p) { %>
@@ -204,6 +204,7 @@
 
 <section class="cta cta-fun">
   <div class="wrap narrow center">
+    <img class="cta-leo" src="/img/mascota-vuela.svg" alt="" width="120" height="120" loading="lazy">
     <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved', 'Schildern Sie uns, was Sie lösen möchten') %></h2>
     <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.', 'Jetzt fünf Minuten. Ihr Fall geht sofort ein, zu jeder Uhrzeit, und das LeoDO-Anwaltsteam antwortet Ihnen klar in Ihrem Digitalen Büro.') %></p>
     <ul class="cta-assure">
