@@ -32,6 +32,7 @@ const STEPS = {
   sign: { turn: 'client', pri: 6, icon: '✍️', title: b('Falta su firma', 'Signature pending'), cta: b('Abrir caso', 'Open case'), hash: '#documentos', group: b('Falta su firma', 'Signature pending') },
   answer: { turn: 'client', pri: 6, icon: '🙋', title: b('Falta su respuesta', 'Reply pending'), cta: b('Abrir caso', 'Open case'), hash: '#mensajes', group: b('Falta su respuesta', 'Reply pending') },
   docs: { turn: 'client', pri: 6, icon: '📤', title: b('Faltan documentos', 'Documents missing'), cta: b('Abrir caso', 'Open case'), hash: '#documentos', group: b('Faltan documentos', 'Documents missing') },
+  outside: { turn: 'out', pri: 7, icon: '🏛️', title: b('En trámite afuera', 'Filed with an outside office'), cta: b('Ver trámite', 'See filing'), hash: '#tramite', group: b('En trámite afuera', 'Filed with an outside office') },
   done: { turn: 'done', pri: 9, icon: '🎉', title: b('Terminado', 'Finished'), cta: b('Abrir caso', 'Open case'), hash: '', group: b('Terminados', 'Finished') },
 };
 
@@ -57,6 +58,7 @@ function stepOf(c) {
   if (c.unsigned) return 'sign';
   if (c.status === 'waiting_client') return 'answer';
   if (c.docs_missing) return 'docs';
+  if (c.outside_at) return 'outside';
   return 'work';
 }
 
@@ -128,7 +130,7 @@ function viewHelpers(res) {
     // The step in words, with the amount when the step is about money.
     stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && c.quote_amount ? ' · ' + money(c.quote_amount, c.quote_currency) : '')
       + (c.step === 'docs' ? ` (${c.docs_missing})` : ''),
-    turnText: (c) => (c.turn === 'me' ? tr('Le toca a usted', 'Your turn') : c.turn === 'client' ? tr('Le toca al cliente', 'Client’s turn') : tr('Terminado', 'Finished')),
+    turnText: (c) => (c.turn === 'me' ? tr('Le toca a usted', 'Your turn') : c.turn === 'client' ? tr('Le toca al cliente', 'Client’s turn') : c.turn === 'out' ? tr('En trámite', 'Filed outside') : tr('Terminado', 'Finished')),
   };
 }
 
@@ -146,6 +148,7 @@ const SORTS = {
 const VIEWS = {
   mio: { label: b('Le toca a usted', 'Your turn'), test: (c) => c.turn === 'me' || !!c.news },
   cliente: { label: b('Le toca al cliente', 'Client’s turn'), test: (c) => c.turn === 'client' },
+  tramite: { label: b('En trámite afuera', 'Filed outside'), test: (c) => c.turn === 'out' },
   activos: { label: b('Activos', 'Active'), test: (c) => c.turn !== 'done' },
   todos: { label: b('Todos', 'All'), test: () => true },
 };
@@ -244,7 +247,7 @@ r.get('/casos.csv', (req, res) => {
   const day = (iso) => (iso ? new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 10) : '');
   const head = [tr('Número', 'Number'), tr('Cliente', 'Client'), tr('Correo', 'Email'), tr('Teléfono', 'Phone'), tr('Servicio', 'Service'), tr('Estado', 'Status'),
     tr('Turno', 'Turn'), tr('Siguiente paso', 'Next step'), tr('Honorarios', 'Fee'), tr('Moneda', 'Currency'), tr('Pago', 'Payment'), tr('Creado', 'Created'), tr('Última actividad', 'Last activity')];
-  const turn = { me: tr('La firma', 'The firm'), client: tr('El cliente', 'The client'), done: '' };
+  const turn = { me: tr('La firma', 'The firm'), client: tr('El cliente', 'The client'), out: tr('Oficina externa', 'Outside office'), done: '' };
   const pay = { none: tr('Sin pago', 'Not paid'), reported: tr('Por verificar', 'To verify'), paid: tr('Pagado', 'Paid') };
   const lines = rows.map((c) => [c.ref, c.client_name, c.client_email, c.client_phone, c.service ? L(c.service.name) : c.service_id, res.locals.caseLabel(c),
     turn[c.turn], L(STEPS[c.step].title), c.quote_amount || '', c.quote_amount ? c.quote_currency : '', pay[c.payment_status], day(c.created_at), day(c.updated_at)].map(cell).join(','));
@@ -485,7 +488,7 @@ r.get('/', (req, res) => {
     },
     owed: rows.filter((c) => require('../pay').owes(c)).length,
     groups, news,
-    work: of('work'),
+    work: of('work'), outside: of('outside'),
     mine: rows.filter(VIEWS.mio.test).length, theirs: theirs.length,
     quiet: theirs.filter((c) => c.quiet).sort(byOldest),
     waitingBy: ['hire', 'payment', 'sign', 'answer', 'docs'].map((step) => ({ step, n: theirs.filter((c) => c.step === step).length })).filter((x) => x.n),
@@ -706,3 +709,4 @@ r.post('/clientes/:id/abogado', (req, res, next) => {
 module.exports = r;
 module.exports.leoInput = leoInput;
 module.exports.lawyers = lawyers;
+module.exports.loadCases = loadCases;

@@ -71,6 +71,14 @@ function replyHired(c, f, service, text) {
   if (intent === 'status') {
     const st = f.step;
     const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogado está fijando el precio', 'your lawyer is setting the price', 'legt Ihre Anwältin oder Ihr Anwalt den Preis fest') : f.pay.state === 'reported' ? b('su abogado está verificando el pago', 'your lawyer is verifying the payment', 'prüft Ihre Anwältin oder Ihr Anwalt die Zahlung') : b('su abogado está trabajando en su caso', 'your lawyer is working on your case', 'arbeitet Ihre Anwältin oder Ihr Anwalt an Ihrem Fall')) : b('falta un paso suyo', 'one step is yours', 'ist ein Schritt bei Ihnen');
+    // The file is with an outside office: say which, and since when.
+    if (st.kind === 'wait' && c.outside_at && f.pay.state !== 'price' && f.pay.state !== 'reported') {
+      const O = require('./outside'), o = O.OFFICES[c.outside_at] || O.OFFICES.otra, own = c.outside_at === 'otra' && c.outside_name;
+      const dmy = (c.outside_since || '').split('-').reverse().join('/');
+      now.es = `su expediente está en ${own || o.es} desde el ${dmy}, y su abogado le da seguimiento`;
+      now.en = `your file is with ${own || o.en} since ${dmy}, and your lawyer is following up`;
+      now.de = `liegt Ihre Akte seit dem ${dmy.replace(/\//g, '.')} bei ${own || o.de}, und Ihre Anwältin oder Ihr Anwalt fragt nach`;
+    }
     // The plan the lawyer wrote for this case, in the lawyer's own words.
     const steps = c.steps || [], done = steps.filter((x) => x.done_at).length, cur = steps.find((x) => !x.done_at);
     const plan = !steps.length ? b('', '', '') : cur

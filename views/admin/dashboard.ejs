@@ -37,7 +37,7 @@
     <div class="col-main">
       <%- include('plan') %>
 
-      <details class="plan-fold dash-overview"><summary>📂 <%= tr('Panorama de sus casos', 'Overview of your cases') %> <span class="count"><%= work.length + theirs %></span></summary>
+      <details class="plan-fold dash-overview"><summary>📂 <%= tr('Panorama de sus casos', 'Overview of your cases') %> <span class="count"><%= work.length + theirs + outside.length %></span></summary>
       <h2 id="en-curso"<%- work.length ? '' : ' class="c6-zero"' %>>⚖️ <%= tr('En sus manos', 'In your hands') %> <span class="count"><%= work.length %></span></h2>
       <% if (work.length) { %>
         <p class="hint"><%= tr('Casos pagados y con sus documentos: el trámite depende de la firma. Primero el que lleva más tiempo sin movimiento.', 'Paid cases with their documents in: the work is with the firm. The one longest without activity comes first.') %></p>
@@ -60,6 +60,15 @@
           </ul>
           <% if (quiet.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=cliente&amp;paso=quieto&amp;orden=antiguo"><%= tr('Ver los ' + quiet.length, 'See all ' + quiet.length) %> →</a></p><% } %>
         <% } %>
+      <% } %>
+
+      <% if (outside.length) { %>
+      <h2 id="tramite-afuera">🏛️ <%= tr('En trámite afuera', 'Filed with outside offices') %> <span class="count"><%= outside.length %></span></h2>
+      <p class="hint"><%= tr('Expedientes en la DGII, el Registro de Títulos, un tribunal… Leo le recuerda preguntar por cada uno.', 'Files at the DGII, Registro de Títulos, a court… Leo reminds you to follow up on each.') %></p>
+      <ul class="ux5-list">
+        <% outside.slice(0, SHOW).forEach((c) => row(c, { cta: L(STEPS.outside.cta), detail: outsideName(c) })) %>
+      </ul>
+      <% if (outside.length > SHOW) { %><p class="ux5-all"><a href="/admin/casos?ver=tramite"><%= tr('Ver los ' + outside.length, 'See all ' + outside.length) %> →</a></p><% } %>
       <% } %>
       </details>
     </div>

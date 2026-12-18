@@ -156,6 +156,34 @@
         </details>
       </section>
 
+      <section class="panel" id="tramite" data-c6-pane="estado">
+        <h2>🏛️ <%= tr('Trámite afuera', 'Outside filing') %></h2>
+        <% if (c.outside_at) { const daysOut = Math.max(0, Math.round((Date.parse(dateToday() + 'T12:00:00Z') - Date.parse(c.outside_since + 'T12:00:00Z')) / 864e5)); %>
+          <p class="otr-now"><strong><%= outsideName(c) %></strong> · <%= tr('desde el', 'since') %> <%= fmtDay(c.outside_since) %> (<%= daysOut === 0 ? tr('hoy', 'today') : daysOut === 1 ? tr('1 día', '1 day') : daysOut + ' ' + tr('días', 'days') %>)<% if (c.outside_ref) { %> · <%= tr('Expediente', 'File no.') %> <%= c.outside_ref %><% } %></p>
+          <p class="hint"><%= tr('Mientras tanto, si no falta nada del cliente, el caso figura como «En trámite» y no como su turno. Leo le pone en el plan preguntar por él cada ' + outsideFollow + ' días.', 'Meanwhile, if nothing is missing from the client, the case shows as “Filed outside”, not as your turn. Leo puts a follow-up in your plan every ' + outsideFollow + ' days.') %><% if (c.outside_checked) { %> <%= tr('Última consulta:', 'Last checked:') %> <%= fmtDate(c.outside_checked) %>.<% } %></p>
+          <div class="otr-acts">
+            <form method="post" action="<%= base %>/tramite"><%- csrfField %><input type="hidden" name="action" value="back"><button class="btn btn-small" type="submit">✅ <%= tr('La oficina respondió', 'The office replied') %></button></form>
+            <details class="plan-fold"><summary><%= tr('Ya pregunté: sigue en trámite', 'I asked: still in process') %></summary>
+              <form method="post" action="<%= base %>/tramite" class="stack"><%- csrfField %><input type="hidden" name="action" value="checked">
+                <label for="otr-note"><%= tr('Nota para el cliente', 'Note for the client') %> <span class="optional"><%= tr('(opcional, la verá en su historial)', '(optional, shown in their history)') %></span></label>
+                <textarea id="otr-note" name="note" rows="2" maxlength="2000"></textarea>
+                <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Anotar', 'Save') %></button></div></form>
+            </details>
+          </div>
+        <% } else { %>
+          <p class="hint"><%= tr('Cuando presente el expediente en una oficina (DGII, Registro de Títulos, un tribunal…), anótelo: el cliente ve dónde está y desde cuándo, y el caso deja de figurar como su turno.', 'When you file with an office (DGII, Registro de Títulos, a court…), note it: the client sees where the file is and since when, and the case stops showing as your turn.') %></p>
+          <details class="plan-fold plan-add"><summary>＋ <%= tr('Anotar que se presentó', 'Note that it was filed') %></summary>
+            <form method="post" action="<%= base %>/tramite" class="stack otr-form"><%- csrfField %><input type="hidden" name="action" value="set">
+              <label><%= tr('Oficina', 'Office') %><select name="office" required><% Object.keys(outsideOffices).forEach((k) => { %><option value="<%= k %>"><%= L(outsideOffices[k]) %></option><% }) %></select></label>
+              <label><%= tr('Nombre, si eligió «Otra oficina»', 'Name, if you chose “Another office”') %><input name="name" maxlength="80"></label>
+              <label><%= tr('Presentado el', 'Filed on') %><input type="date" name="since" value="<%= dateToday() %>" max="<%= dateToday() %>"></label>
+              <label><%= tr('Número de expediente (opcional, el cliente lo ve)', 'File number (optional, the client sees it)') %><input name="ref" maxlength="60"></label>
+              <div><button class="btn btn-small" type="submit"><%= tr('Anotar y avisar al cliente', 'Save and tell the client') %></button></div>
+            </form>
+          </details>
+        <% } %>
+      </section>
+
       <section class="panel" id="plan-caso" data-c6-pane="estado">
         <h2>🗺️ <%= tr('Plan del caso', 'Case plan') %><% if (c.steps.length) { %> · <%= c.steps.filter((x) => x.done_at).length %>/<%= c.steps.length %><% } %></h2>
         <p class="hint"><%= tr('Los pasos que usted seguirá en este caso. ' + firstName + ' los ve en su Oficina Digital, y cada paso que marque como cumplido le aparece en su historial.', 'The steps you will follow on this case. ' + firstName + ' sees them in their Digital Office, and each step you tick appears in their history.') %></p>

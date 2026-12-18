@@ -369,6 +369,44 @@ r.post('/casos/:id/plan', anyCase, (req, res) => {
   res.redirect(back(req, '#plan-caso'));
 });
 
+// "En trámite": the file is with an outside office. Setting it and taking it back each go to the client's history
+// with a detail-free notice; meanwhile the case waits on that office, not on the lawyer (src/outside.js).
+r.post('/casos/:id/tramite', anyCase, (req, res) => {
+  const c = req.case, out = require('../outside');
+  if (req.body.action === 'back' && c.outside_at) {
+    cases.addEvent(c.id, 'outside_back', { body: out.nameEs(c) });
+    out.clear(c);
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Anotado: la oficina respondió. El caso vuelve a sus manos.', 'Noted: the office replied. The case is back in your hands.');
+    return res.redirect(back(req, '#tramite'));
+  }
+  if (req.body.action === 'checked' && c.outside_at) {
+    out.checked(c);
+    const note = String(req.body.note || '').trim().slice(0, 2000);
+    if (note) {
+      cases.addEvent(c.id, 'note', { body: note });
+      run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+      notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
+    }
+    res.flash('ok', `Anotado. Leo le recuerda preguntar otra vez en ${out.FOLLOW_DAYS} días.`, `Noted. Leo reminds you to ask again in ${out.FOLLOW_DAYS} days.`);
+    return res.redirect(back(req, '#tramite'));
+  }
+  const done = out.set(c, req.body, todayDR());
+  if (done.error) {
+    res.flash('error', done.error === 'name' ? 'Escriba el nombre de la oficina.' : 'Elija la oficina.', done.error === 'name' ? 'Write the office’s name.' : 'Choose the office.');
+    return res.redirect(back(req, '#tramite'));
+  }
+  const x = done.case;
+  if (x.outside_at !== c.outside_at || x.outside_name !== c.outside_name) {
+    cases.addEvent(c.id, 'outside_filed', { body: out.nameEs(x) + (x.outside_ref ? ' · ' + x.outside_ref : '') });
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
+  }
+  res.flash('ok', 'Anotado. El cliente ve dónde está su expediente, y Leo le recuerda dar seguimiento.', 'Noted. The client sees where their file is, and Leo reminds you to follow up.');
+  res.redirect(back(req, '#tramite'));
+});
+
 // Dates the client must know (src/case-dates.js): adding one tells the client (detail-free), and so does cancelling one
 // that is still ahead. The day before, Leo reminds the client (src/office-jobs.js).
 r.post('/casos/:id/fechas', anyCase, (req, res) => {

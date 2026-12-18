@@ -316,6 +316,12 @@ addColumn('consultations', 'receipt_mime', 'TEXT');
 addColumn('consultations', 'receipt_at', 'TEXT');
 addColumn('call_rooms', 'declined_at', 'TEXT');
 addColumn('call_rooms', 'talk_seconds', 'INTEGER');
+// "En trámite" (src/outside.js): the outside office holding the case's file, since when, and its file number.
+addColumn('cases', 'outside_at', 'TEXT');
+addColumn('cases', 'outside_name', 'TEXT');
+addColumn('cases', 'outside_since', 'TEXT');
+addColumn('cases', 'outside_ref', 'TEXT');
+addColumn('cases', 'outside_checked', 'TEXT');
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

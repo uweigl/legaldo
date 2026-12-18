@@ -5905,3 +5905,15 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cdate-form input, .cdate-form select { width: 100%; }
 .cdate-form .check input { width: 1.15rem; }
 .cdate-client { border-left: 4px solid var(--gold); }
+
+/* "En trámite" (src/outside.js): the file is with an outside office. */
+.otr-now { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.otr-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-start; }
+.otr-acts > form { margin: 0; }
+.otr-acts > details { flex: 1 1 14rem; min-width: 0; }
+.otr-form select, .otr-form input { width: 100%; }
+.otr-client { border-left: 4px solid var(--teal); }
+.otr-client p { overflow-wrap: anywhere; }
+.ux5-turn-out > a { border-left-color: #6b5bb5; }
+.ux5-turn-out .ux5-turn { background: #ebe7f7; color: #3d2f80; }
+.ux5-minicases .ux5-turn-out a { border-left-color: #6b5bb5; }

@@ -1261,6 +1261,54 @@ test('case dates: the lawyer adds a hearing, the client sees it and gets a calen
   assert.equal(get('SELECT COUNT(*) AS n FROM case_dates WHERE case_id = ? AND cancelled_at IS NULL', id).n, 0);
 });
 
+test('en trámite: the lawyer notes the file is with an outside office; the case waits on it, the client sees where, Leo plans a follow-up', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('tramite@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const { run } = require('../src/db');
+  // Hired, paid, documents in: the lawyer's turn.
+  run(`UPDATE cases SET service_id = 'vecinos', quote_accepted_at = ?, payment_status = 'paid', status = 'in_progress', unread_admin = 0 WHERE id = ?`, new Date().toISOString(), id);
+  const office = require('../src/routes/admin-extra');
+  const stepNow = () => office.loadCases().find((x) => x.id === id);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const { outbox } = require('../src/notify');
+  let before = outbox.length;
+  // "Otra oficina" needs its name.
+  await law.post(`/admin/casos/${id}/tramite`, { action: 'set', office: 'otra' });
+  assert.equal(get('SELECT outside_at FROM cases WHERE id = ?', id).outside_at, null);
+  const since = require('../src/workday').addDays(require('../src/case-dates').todayDR(), -20);
+  await law.post(`/admin/casos/${id}/tramite`, { action: 'set', office: 'titulos', since, ref: 'EXP-2026-0042' });
+  const x = stepNow();
+  assert.equal(x.step, 'outside'); assert.equal(x.turn, 'out');
+  assert.ok(outbox.slice(before).some((m) => m.to === 'tramite@test.local' && m.key === 'case_update' && !/T[ií]tulos|EXP-/.test(m.text)));
+  // The client sees where and since when; the Despacho lists it apart.
+  assert.match(await (await c.get(caseUrl)).text(), /Dónde está su expediente[^]*Registro de Títulos[^]*EXP-2026-0042/);
+  assert.match(await (await law.get('/admin')).text(), /id="tramite-afuera"/);
+  assert.match(await (await law.get('/admin/casos?ver=tramite')).text(), new RegExp(`/admin/casos/${id}`));
+  // Twenty days out: Leo's plan has a follow-up that is due.
+  const work = require('../src/workday');
+  const today = require('../src/case-dates').todayDR();
+  const task = work.caseTasks(x, today, new Set()).find((t) => t.kind === 'follow');
+  assert.ok(task && task.due <= today && /Registro de Títulos/.test(task.title.es));
+  // "Ya pregunté" moves the next follow-up 14 days ahead.
+  await law.post(`/admin/casos/${id}/tramite`, { action: 'checked' });
+  assert.equal(work.caseTasks(stepNow(), today, new Set()).find((t) => t.kind === 'follow').due, work.addDays(today, 14));
+  // Leo answers "¿cómo va?" with the office.
+  const { replyTo } = require('../src/leo-reply');
+  const r = replyTo({ ...stepNow(), steps: [], dates: [] }, { step: { kind: 'wait' }, pay: { state: 'paid' }, missing: [] }, null, '¿Cómo va mi caso?');
+  assert.match(r.es, /su expediente está en Registro de Títulos/);
+  // The office replied: back to the lawyer's turn, in the client's history.
+  before = outbox.length;
+  await law.post(`/admin/casos/${id}/tramite`, { action: 'back' });
+  assert.equal(stepNow().step, 'work');
+  assert.ok(get(`SELECT 1 AS x FROM case_events WHERE case_id = ? AND kind = 'outside_back'`, id));
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /Dónde está su expediente/);
+  // Clients cannot set it.
+  await c.post(`/admin/casos/${id}/tramite`, { action: 'set', office: 'dgii' });
+  assert.equal(get('SELECT outside_at FROM cases WHERE id = ?', id).outside_at, null);
+});
+
 test('video calls: short-lived relay passwords follow the TURN REST format, and the check page is for lawyers only', async () => {
   const crypto = require('node:crypto');
   const { turnCredentials } = require('../src/calls');

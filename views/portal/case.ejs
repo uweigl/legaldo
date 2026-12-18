@@ -75,6 +75,13 @@
      const balDue = c.quote_amount && payPlan(c).phase === 'balance';
      const tab0 = balDue ? 'honorarios' : signPending.length || finished || st0 === 'doc' ? 'documentos' : st0 === 'hire' || st0 === 'pay' ? 'honorarios' : 'mensajes';
      const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
+  <% if (c.outside_at && c.status !== 'completed' && c.status !== 'closed') { %>
+  <section class="panel otr-client" id="tramite" aria-labelledby="tramite-h">
+    <h2 id="tramite-h">🏛️ <%= tr('Dónde está su expediente', 'Where your file is', 'Wo Ihre Akte ist') %></h2>
+    <p><%= tr('Lo presentamos en', 'We filed it with', 'Wir haben sie eingereicht bei') %> <strong><%= outsideName(c) %></strong> <%= tr('el', 'on', 'am') %> <%= fmtDate(c.outside_since + 'T16:00:00Z') %>.<% if (c.outside_ref) { %> <%= tr('Número de expediente', 'File number', 'Aktenzeichen') %>: <strong><%= c.outside_ref %></strong>.<% } %></p>
+    <p class="hint"><%= ph(tr('Ahora le toca a esa oficina, que tiene sus propios tiempos. Su abogado le da seguimiento y le avisamos aquí cuando responda. Usted no tiene que hacer nada.', 'It is now up to that office, which keeps its own pace. Your lawyer follows up, and we tell you here when it replies. You do not need to do anything.', 'Jetzt ist diese Stelle am Zug, die ihr eigenes Tempo hat. Ihre Anwältin oder Ihr Anwalt fragt nach, und wir sagen Ihnen hier Bescheid, sobald sie antwortet. Sie müssen nichts tun.')) %></p>
+  </section>
+  <% } %>
   <% const myDates = (c.dates || []).filter((d) => d.on_date >= dateToday()); if (myDates.length) { %>
   <section class="panel cdate-client" id="fechas" aria-labelledby="fechas-h">
     <h2 id="fechas-h">📅 <%= myDates.length === 1 ? tr('Fecha importante', 'Important date', 'Wichtiger Termin') : tr('Fechas importantes', 'Important dates', 'Wichtige Termine') %></h2>
