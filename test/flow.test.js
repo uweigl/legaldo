@@ -1301,7 +1301,13 @@ test('plan del caso: the lawyer writes and ticks steps, the client sees the prog
   assert.match(html, /El plan de su caso[^]*Paso 1 de 3[^]*Revisar los documentos[^]*Redactar los estatutos/);
   const { all } = require('../src/db');
   const steps = all('SELECT * FROM case_steps WHERE case_id = ? ORDER BY pos', id);
+  const { outbox } = require('../src/notify');
+  const mails = () => outbox.filter((m) => m.to === 'plan@test.local' && /Novedades/.test(m.subject)).length;
+  const m0 = mails();
   await law.post(`/admin/casos/${id}/plan`, { action: 'done', step: String(steps[0].id) });
+  await law.post(`/admin/casos/${id}/plan`, { action: 'done', step: String(steps[1].id) });
+  await law.post(`/admin/casos/${id}/plan`, { action: 'undo', step: String(steps[1].id) });
+  assert.equal(mails(), m0 + 1);
   html = await (await c.get(caseUrl)).text();
   assert.match(html, /Paso 2 de 3/);
   assert.match(html, /Paso cumplido[^]*Revisar los documentos/);

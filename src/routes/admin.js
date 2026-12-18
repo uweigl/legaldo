@@ -352,7 +352,10 @@ r.post('/casos/:id/plan', anyCase, (req, res) => {
   } else if (step && action === 'done' && !step.done_at) {
     run('UPDATE case_steps SET done_at = ? WHERE id = ?', now(), step.id);
     run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    // One detail-free email for a burst of ticks: none if another step was ticked in the last 12 hours.
+    const recent = get(`SELECT 1 FROM case_events WHERE case_id = ? AND kind = 'step_done' AND created_at > ?`, c.id, new Date(Date.now() - 12 * 3600e3).toISOString());
     cases.addEvent(c.id, 'step_done', { body: step.text });
+    if (!recent) notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
   } else if (step && action === 'undo' && step.done_at) {
     run('UPDATE case_steps SET done_at = NULL WHERE id = ?', step.id);
   } else if (step && action === 'remove') {
