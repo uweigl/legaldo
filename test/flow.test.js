@@ -1316,3 +1316,15 @@ test('plan del caso: the lawyer writes and ticks steps, the client sees the prog
   assert.equal(all('SELECT COUNT(*) AS n FROM case_steps WHERE case_id = ? AND done_at IS NULL', id2)[0].n, 3);
   assert.notEqual((await d.post(`/admin/casos/${id2}/plan`, { action: 'add', text: 'x' })).headers.get('location'), `/admin/casos/${id2}#plan-caso`);
 });
+
+test('Leo answers "¿cómo va mi caso?" with the step of the plan the lawyer wrote', () => {
+  const { replyTo } = require('../src/leo-reply');
+  const c = { id: 9, quote_accepted_at: '2026-01-01', quote_amount: 1000, quote_currency: 'DOP', payment_status: 'paid', status: 'in_progress',
+    steps: [{ text: 'Revisar los documentos', done_at: '2026-01-02' }, { text: 'Presentar la instancia', done_at: null }, { text: 'Retirar el certificado', done_at: null }] };
+  const f = { step: { kind: 'wait' }, pay: { state: 'paid' }, clientLeft: false, missing: [] };
+  const r = replyTo(c, f, null, '¿Cómo va mi caso?');
+  assert.match(r.es, /paso 2 de 3: «Presentar la instancia»/);
+  assert.match(r.en, /step 2 of 3/);
+  const none = replyTo({ ...c, steps: [] }, f, null, '¿Cómo va mi caso?');
+  assert.doesNotMatch(none.es, /plan/);
+});

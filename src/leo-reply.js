@@ -71,7 +71,12 @@ function replyHired(c, f, service, text) {
   if (intent === 'status') {
     const st = f.step;
     const now = st.kind === 'wait' ? (f.pay.state === 'price' ? b('su abogado está fijando el precio', 'your lawyer is setting the price', 'legt Ihre Anwältin oder Ihr Anwalt den Preis fest') : f.pay.state === 'reported' ? b('su abogado está verificando el pago', 'your lawyer is verifying the payment', 'prüft Ihre Anwältin oder Ihr Anwalt die Zahlung') : b('su abogado está trabajando en su caso', 'your lawyer is working on your case', 'arbeitet Ihre Anwältin oder Ihr Anwalt an Ihrem Fall')) : b('falta un paso suyo', 'one step is yours', 'ist ein Schritt bei Ihnen');
-    return join(b(`Ahora mismo ${now.es}.`, `Right now ${now.en}.`, `Im Moment ${now.de || now.en}.`));
+    // The plan the lawyer wrote for this case, in the lawyer's own words.
+    const steps = c.steps || [], done = steps.filter((x) => x.done_at).length, cur = steps.find((x) => !x.done_at);
+    const plan = !steps.length ? b('', '', '') : cur
+      ? b(` En el plan de su caso va por el paso ${done + 1} de ${steps.length}: «${cur.text}».`, ` In your case plan it is at step ${done + 1} of ${steps.length}: “${cur.text}”.`, ` Im Plan Ihres Falls ist es bei Schritt ${done + 1} von ${steps.length}: „${cur.text}“.`)
+      : b(` Los ${steps.length} pasos del plan de su caso están cumplidos.`, ` All ${steps.length} steps of your case plan are done.`, ` Alle ${steps.length} Schritte im Plan Ihres Falls sind erledigt.`);
+    return join(b(`Ahora mismo ${now.es}.${plan.es}`, `Right now ${now.en}.${plan.en}`, `Im Moment ${now.de || now.en}.${plan.de}`));
   }
   const answered = !legal && writtenAnswer(text);
   if (answered) return join(answered);
