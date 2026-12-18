@@ -1596,6 +1596,8 @@
   "license for online betting"
  ],
  "banco-reclamo": [
+  "la remesa que me mandaron no llegó",
+  "la remesadora no me paga el envío",
   "me hicieron cargos en la tarjeta que yo no hice",
   "me clonaron la tarjeta y el banco no me devuelve",
   "el banco me cobra comisiones que nunca acepté",
@@ -13181,6 +13183,8 @@
   "translate my transcripts into French"
  ],
  "transferencia-error": [
+  "mandé una remesa a la persona equivocada",
+  "envié la remesa con el nombre mal escrito",
   "transferí a una cuenta equivocada",
   "pagué dos veces y no me devuelven",
   "me depositaron dinero por error y me lo reclaman",

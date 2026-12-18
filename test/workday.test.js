@@ -11,7 +11,9 @@ const work = require('../src/workday');
 const { run, get, now } = require('../src/db');
 const services = require('../config/services');
 
-const svc = services.list.find((s) => /d[ií]as laborables/.test((s.time && s.time.es) || '') && s.price);
+// A fixed-price service measured in working days (SRL: 10 to 15), picked by id so the catalogue's order does not matter.
+const svc = services.byId.srl;
+assert.match(svc.time.es, /d[ií]as laborables/);
 const kase = (o) => ({ id: 1, ref: 'LD-1', client_name: 'Ana', service_id: svc.id, service: svc, created_at: '2026-12-14T14:00:00Z', updated_at: '2026-12-14T14:00:00Z', lawyer_id: null, turn: 'me', ...o });
 const base = (o = {}) => ({ userId: 1, today: '2026-12-15', blocked: new Set(), consultations: [], reminders: [], cases: [], ...o });
 

@@ -2316,18 +2316,18 @@ for (const s of list) if (MERGED[s.id]) { s.retired = true; s.mergedInto = MERGE
 // intake picker, related services) shows them in this order, the rest after them in their written order.
 // Judgement and public figures until the firm has its own case counts; reasons and sources in docs/service-order.md.
 const MOST_NEEDED = {
-  formar: ['srl', 'persona-fisica', 'nombre-comercial', 'rnc', 'eirl', 'formalizacion-negocio', 'asfl', 'regimen-simplificado'],
-  operar: ['cumplimiento', 'modificacion', 'actas', 'ncf', 'certificaciones', 'licencias', 'empleador', 'disolucion'],
-  pi: ['marca', 'busqueda-marca', 'marca-gestion', 'derecho-autor', 'dominio', 'software', 'marca-objecion'],
-  contratos: ['contrato', 'cobro', 'pagare', 'laboral', 'vehiculo', 'reconocimiento-deuda', 'acuerdo-transaccional', 'declaracion-jurada'],
-  inmobiliario: ['compraventa', 'titulo', 'alquiler', 'desalojo', 'deslinde', 'duplicado-titulo', 'promesa-venta', 'hipoteca'],
-  familia: ['divorcio', 'hijos', 'viaje-menor', 'actas-civil', 'paternidad', 'divorcio-contencioso', 'union-libre', 'declaracion-tardia'],
-  patrimonio: ['sucesion', 'poder', 'testamento', 'traspaso-inmueble-heredado', 'particion-amigable', 'impuesto-sucesoral', 'bienes-fallecido'],
-  migracion: ['residencia-temporal', 'residencia-renovacion', 'nacionalidad-descendencia', 'residencia-inversion', 'permiso-trabajo', 'matrimonio-extranjero', 'cedula-extranjero', 'visa-turista-invitacion'],
-  trabajo: ['prestaciones-reclamo', 'despido-revision', 'salarios-atrasados', 'accidente-trabajo', 'acuerdo-salida', 'acoso-laboral', 'empleador-no-paga-tss', 'pension-afp'],
-  reclamos: ['accidente-transito', 'consumidor', 'deudas', 'defensa-penal', 'demanda-civil', 'banco-reclamo', 'seguro-reclamo', 'vecinos'],
-  inversion: ['due-diligence', 'inversion-registro', 'impuestos-diaspora', 'confotur', 'alquiler-vacacional', 'cuenta-bancaria', 'impuestos-personales'],
-  exterior: ['apostilla', 'documento-extranjero', 'antecedentes', 'cedula-pasaporte', 'firma-desde-exterior', 'traduccion', 'solteria'],
+  formar: ['nombre-comercial', 'srl', 'persona-fisica', 'rnc', 'eirl', 'formalizacion-negocio', 'regimen-simplificado', 'asfl'],
+  operar: ['cumplimiento', 'empleador', 'modificacion', 'actas', 'ncf', 'certificaciones', 'licencias'],
+  pi: ['marca', 'busqueda-marca', 'derecho-autor', 'marca-gestion', 'lema-rotulo', 'dominio', 'marca-objecion'],
+  contratos: ['contrato', 'vehiculo', 'pagare', 'cobro', 'laboral', 'reconocimiento-deuda', 'declaracion-jurada', 'acuerdo-transaccional'],
+  inmobiliario: ['compraventa', 'certificacion-inmueble', 'alquiler', 'titulo', 'desalojo', 'deslinde', 'hipoteca', 'duplicado-titulo'],
+  familia: ['divorcio', 'hijos', 'actas-civil', 'declaracion-tardia', 'matrimonio-civil', 'viaje-menor', 'paternidad', 'divorcio-contencioso'],
+  patrimonio: ['sucesion', 'traspaso-inmueble-heredado', 'poder', 'testamento', 'impuesto-sucesoral', 'particion-amigable', 'bienes-fallecido'],
+  migracion: ['residencia-temporal', 'residencia-renovacion', 'residencia-inversion', 'permiso-trabajo', 'recurso-migratorio', 'nacionalidad-descendencia', 'cedula-extranjero', 'matrimonio-extranjero'],
+  trabajo: ['prestaciones-reclamo', 'despido-revision', 'salarios-atrasados', 'accidente-trabajo', 'empleador-no-paga-tss', 'acuerdo-salida', 'acoso-laboral', 'pension-afp'],
+  reclamos: ['accidente-transito', 'consumidor', 'banco-reclamo', 'deudas', 'demanda-civil', 'defensa-penal', 'seguro-reclamo', 'vecinos'],
+  inversion: ['due-diligence', 'alquiler-vacacional', 'impuestos-diaspora', 'inversion-registro', 'confotur', 'cuenta-bancaria', 'impuestos-personales'],
+  exterior: ['apostilla', 'expediente-migratorio-exterior', 'antecedentes', 'documento-extranjero', 'traduccion', 'firma-desde-exterior', 'cedula-pasaporte', 'solteria'],
   planes: ['consulta-inicial', 'consulta-urgente', 'segunda-opinion', 'chequeo-legal', 'acompanamiento-firma'],
 };
 // Each area is reordered inside the places it already holds in the list, so other areas do not move.
