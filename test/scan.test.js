@@ -1,0 +1,82 @@
+// The document scanner's picture logic (public/js/scan.js), on synthetic pictures: finding a paper turned at
+// any angle, judging sharpness and light, and telling a page lying on its side.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+// Load the browser script with just enough of a window for it to export its functions.
+const sandbox = { window: {}, matchMedia: () => ({ matches: false }), Math, Float32Array, Uint8Array, Uint32Array, Int32Array, Uint8ClampedArray };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/scan.js'), 'utf8'), sandbox);
+const S = sandbox.window.LeoScan;
+
+// A W×H picture: a brownish table with a white paper whose corners are `quad` (pixels).
+function photo(W, H, quad) {
+  const d = new Uint8ClampedArray(W * H * 4);
+  const inside = (x, y) => {
+    let c = false;
+    for (let i = 0, j = 3; i < 4; j = i++) {
+      const [xi, yi] = quad[i], [xj, yj] = quad[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = (y * W + x) * 4, on = inside(x + 0.5, y + 0.5);
+    d[p] = on ? 240 : 110; d[p + 1] = on ? 238 : 78; d[p + 2] = on ? 232 : 50; d[p + 3] = 255;
+  }
+  return d;
+}
+const near = (got, want, W, H, tol) => got.every((p, i) => Math.hypot(p[0] * W - want[i][0], p[1] * H - want[i][1]) <= tol);
+const turn = (cx, cy, r, deg) => [0, 1, 2, 3].map((k) => { const a = ((deg + 45 + 90 * k) * Math.PI) / 180; return [cx + r * Math.cos(a) * 1.0, cy + r * Math.sin(a) * 1.0]; });
+
+test('scanner finds a straight, a tilted and a strongly turned paper, corners in order', () => {
+  const W = 220, H = 160;
+  const straight = [[50, 20], [170, 22], [168, 140], [52, 138]];
+  assert.ok(near(S.detect(photo(W, H, straight), W, H), straight, W, H, 3));
+  const tilted = [[70, 18], [175, 40], [150, 150], [45, 128]];
+  assert.ok(near(S.detect(photo(W, H, tilted), W, H), tilted, W, H, 3));
+  // a square-ish paper turned about 40 degrees: the old diagonal rule picked wrong points here
+  const q = turn(110, 80, 70, 40).map((p) => [Math.round(p[0]), Math.round(p[1])]);
+  const got = S.detect(photo(W, H, q), W, H);
+  assert.ok(got, 'found');
+  // the same four corners, whichever is called top-left
+  for (const p of q) assert.ok(got.some((g) => Math.hypot(g[0] * W - p[0], g[1] * H - p[1]) <= 3), 'corner ' + p);
+  // clockwise on screen: the signed area is positive with y pointing down
+  let a = 0; for (let i = 0; i < 4; i++) { const p = got[i], r = got[(i + 1) % 4]; a += p[0] * r[1] - r[0] * p[1]; }
+  assert.ok(a > 0);
+  // nothing paper-like: no corners
+  assert.equal(S.detect(photo(W, H, [[0, 0], [1, 0], [1, 1], [0, 1]]), W, H), null);
+});
+
+test('scanner tells a sharp picture from a soft one, and notices dim light and glare', () => {
+  const W = 120, H = 120, sharp = new Uint8ClampedArray(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = (y * W + x) * 4, v = (x >> 2) % 2 ? 230 : 30; sharp[p] = sharp[p + 1] = sharp[p + 2] = v; sharp[p + 3] = 255; }
+  const soft = new Uint8ClampedArray(sharp);
+  for (let pass = 0; pass < 4; pass++) for (let y = 0; y < H; y++) for (let x = 1; x < W - 1; x++) for (let c = 0; c < 3; c++) { const p = (y * W + x) * 4 + c; soft[p] = (soft[p - 4] + soft[p] + soft[p + 4]) / 3; }
+  assert.ok(S.sharpness(sharp, W, H) > 4 * S.sharpness(soft, W, H));
+  const dim = sharp.map((v, i) => (i % 4 === 3 ? 255 : v * 0.3));
+  assert.ok(S.light(dim, W, H).mean < 60 && S.light(sharp, W, H).mean > 100);
+  const glare = new Uint8ClampedArray(W * H * 4).fill(255);
+  assert.ok(S.light(glare, W, H).glare > 0.9 && S.light(sharp, W, H).glare === 0);
+});
+
+test('scanner turns a page lying on its side upright, either way, and leaves an upright page alone', () => {
+  // an upright page: lines of "text" starting at the same left margin, ending ragged
+  const W = 200, H = 260, page = new Uint8ClampedArray(W * H * 4).fill(245);
+  const ends = [170, 150, 180, 120, 175, 160, 90, 178, 140, 165, 130, 172, 155, 100];
+  ends.forEach((end, k) => { const y0 = 20 + k * 16; for (let y = y0; y < y0 + 6; y++) for (let x = 20; x < end; x++) { const p = (y * W + x) * 4; page[p] = page[p + 1] = page[p + 2] = 20; } });
+  for (let i = 3; i < page.length; i += 4) page[i] = 255;
+  assert.equal(S.orient(page, W, H), 0);
+  // turned a quarter clockwise (the left margin now on top): it needs three quarters clockwise to come back
+  const cw = new Uint8ClampedArray(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const s = (y * W + x) * 4, nx = H - 1 - y, ny = x, d = (ny * H + nx) * 4; for (let c = 0; c < 4; c++) cw[d + c] = page[s + c]; }
+  assert.equal(S.orient(cw, H, W), 3);
+  // turned a quarter counter-clockwise (the margin at the bottom): one quarter clockwise
+  const ccw = new Uint8ClampedArray(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const s = (y * W + x) * 4, nx = y, ny = W - 1 - x, d = (ny * H + nx) * 4; for (let c = 0; c < 4; c++) ccw[d + c] = page[s + c]; }
+  assert.equal(S.orient(ccw, H, W), 1);
+  // a blank page or a photo-like page: no turn
+  assert.equal(S.orient(new Uint8ClampedArray(W * H * 4).fill(250), W, H), 0);
+});

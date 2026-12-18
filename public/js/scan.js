@@ -8,7 +8,7 @@
   const coarse = matchMedia('(pointer: coarse)').matches;
   const canDT = (() => { try { return !!new DataTransfer(); } catch (e) { return false; } })();
   // for checks in a desktop browser (the functions below are hoisted)
-  window.LeoScan = { detect, warp, enhance, makePdf, homography };
+  window.LeoScan = { detect, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
   if (!coarse || !canDT || !window.HTMLCanvasElement) return;
 
   const MAX_PAGES = 20, LONG = 1700, Q = 0.82;
@@ -64,19 +64,118 @@
     }
     if (lab[centre] && areas[lab[centre]] > n * 0.12) { pick = lab[centre]; pickArea = areas[pick]; }
     if (pick < 0 || pickArea < n * 0.12 || pickArea > n * 0.93) return null;
-    // corners: outermost points along the four diagonals
-    let tl = [0, 0, Infinity], tr = [0, 0, -Infinity], br = [0, 0, -Infinity], bl = [0, 0, -Infinity];
+    // corners: the four points of the region's outline that span the largest quadrilateral. Works for a
+    // paper turned at any angle (the old "outermost along the diagonals" missed tilted pages).
+    const edge = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      if (lab[y * w + x] !== pick) continue;
-      if (x + y < tl[2]) tl = [x, y, x + y];
-      if (x - y > tr[2]) tr = [x, y, x - y];
-      if (x + y > br[2]) br = [x, y, x + y];
-      if (y - x > bl[2]) bl = [x, y, y - x];
+      const j = y * w + x;
+      if (lab[j] !== pick) continue;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || lab[j - 1] !== pick || lab[j + 1] !== pick || lab[j - w] !== pick || lab[j + w] !== pick) edge.push([x + 0.5, y + 0.5]);
     }
-    const q = [tl, tr, br, bl].map((p) => [(p[0] + 0.5) / w, (p[1] + 0.5) / h]);
+    const q4 = bestQuad(simplify(hull(edge), Math.max(w, h) * 0.012));
+    if (!q4) return null;
+    const q = q4.map((p) => [p[0] / w, p[1] / h]);
     return sane(q) ? q : null;
   }
-  const quadArea = (q) => { let a = 0; for (let i = 0; i < 4; i++) { const p = q[i], r = q[(i + 1) % 4]; a += p[0] * r[1] - r[0] * p[1]; } return Math.abs(a) / 2; };
+  // Convex hull (monotone chain), counter-clockwise in screen coordinates.
+  function hull(pts) {
+    if (pts.length < 3) return pts.slice();
+    const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    lo.pop(); up.pop();
+    return lo.concat(up);
+  }
+  // Drop hull points that lie almost on the line between their neighbours, until few are left.
+  function simplify(poly, eps) {
+    let P = poly.slice();
+    const dist = (p, a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return Math.abs((b[0] - a[0]) * (a[1] - p[1]) - (a[0] - p[0]) * (b[1] - a[1])) / L; };
+    for (let e = eps; P.length > 24 && e < eps * 64; e *= 1.6) {
+      let changed = true;
+      while (changed && P.length > 4) {
+        changed = false;
+        for (let i = 0; i < P.length && P.length > 4; i++) {
+          const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length];
+          if (dist(P[i], a, b) < e) { P.splice(i, 1); changed = true; i--; }
+        }
+      }
+    }
+    return P;
+  }
+  // The largest-area quadrilateral with corners on the polygon, ordered top-left, top-right, bottom-right, bottom-left.
+  function bestQuad(P) {
+    const n = P.length;
+    if (n < 4) return null;
+    const tri = (a, b, c) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+    let best = 0, pick = null;
+    for (let i = 0; i < n; i++) for (let k = i + 2; k < n; k++) {
+      let j1 = -1, a1 = 0, j2 = -1, a2 = 0;
+      for (let j = i + 1; j < k; j++) { const t = tri(P[i], P[j], P[k]); if (t > a1) { a1 = t; j1 = j; } }
+      for (let j = k + 1; j < n + i; j++) { const t = tri(P[i], P[k], P[j % n]); if (t > a2) { a2 = t; j2 = j % n; } }
+      if (j1 >= 0 && j2 >= 0 && a1 + a2 > best) { best = a1 + a2; pick = [P[i], P[j1], P[k], P[j2]]; }
+    }
+    if (!pick) return null;
+    // order: start at the corner nearest the top-left, then clockwise on screen
+    const cx = pick.reduce((s, p) => s + p[0], 0) / 4, cy = pick.reduce((s, p) => s + p[1], 0) / 4;
+    pick.sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+    let s0 = 0; for (let i = 1; i < 4; i++) if (pick[i][0] + pick[i][1] < pick[s0][0] + pick[s0][1]) s0 = i;
+    return [0, 1, 2, 3].map((i) => pick[(s0 + i) % 4]);
+  }
+  // ---------- checking the picture ----------
+  // Sharpness: how much the brightness changes from one pixel to the next (variance of the Laplacian).
+  // A shaky or out-of-focus photo has soft edges and scores low. Only compared with itself or a loose floor.
+  function sharpness(img, w, h) {
+    const g = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < g.length; i++, p += 4) g[i] = 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2];
+    let s = 0, s2 = 0, n = 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x, v = g[i - 1] + g[i + 1] + g[i - w] + g[i + w] - 4 * g[i];
+      s += v; s2 += v * v; n++;
+    }
+    return n ? s2 / n - (s / n) * (s / n) : 0;
+  }
+  // Light: the page's average brightness, and the share of burnt-out white (a lamp or window reflected on it).
+  function light(img, w, h) {
+    let sum = 0, burnt = 0; const n = w * h;
+    for (let p = 0; p < n * 4; p += 4) {
+      const l = 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2]; sum += l;
+      if (img[p] > 250 && img[p + 1] > 250 && img[p + 2] > 250) burnt++;
+    }
+    return { mean: sum / n, glare: burnt / n };
+  }
+  // Sideways text: lines of text make the ink pile up in rows. When it piles up in columns instead, the page is
+  // on its side; the side where the lines start together (the left margin) tells which way to turn it.
+  // Returns the quarter turns (clockwise) that put it upright: 0, 1 or 3. Upside-down pages are left to the person.
+  function orient(img, w, h) {
+    const g = new Float32Array(w * h); let mean = 0;
+    for (let i = 0, p = 0; i < g.length; i++, p += 4) { g[i] = 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2]; mean += g[i]; }
+    mean /= g.length;
+    const ink = (i) => g[i] < Math.min(mean - 50, 150);
+    const rows = new Float32Array(h), cols = new Float32Array(w); let total = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (ink(y * w + x)) { rows[y]++; cols[x]++; total++; }
+    if (total < w * h * 0.004 || total > w * h * 0.35) return 0;
+    const peaky = (a) => { let m = 0; for (const v of a) m += v; m /= a.length; let v2 = 0; for (const v of a) v2 += (v - m) * (v - m); return m ? Math.sqrt(v2 / a.length) / m : 0; };
+    const pr = peaky(rows), pc = peaky(cols);
+    if (!(pc > pr * 1.5 && pc > 0.8)) return 0;
+    // the page is on its side: compare how evenly the text columns start at the top and end at the bottom
+    const first = [], last = [];
+    for (let x = 0; x < w; x++) {
+      if (cols[x] < 2) continue;
+      let a = -1, b = -1; for (let y = 0; y < h; y++) if (ink(y * w + x)) { if (a < 0) a = y; b = y; }
+      first.push(a); last.push(b);
+    }
+    const sd = (a) => { const m = a.reduce((s, v) => s + v, 0) / a.length; return Math.sqrt(a.reduce((s, v) => s + (v - m) * (v - m), 0) / a.length); };
+    return sd(first) <= sd(last) ? 3 : 1;
+  }
+  function smallData(canvas, long) {
+    const k = Math.min(1, long / Math.max(canvas.width, canvas.height)), w = Math.max(8, Math.round(canvas.width * k)), h = Math.max(8, Math.round(canvas.height * k));
+    const c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(canvas, 0, 0, w, h);
+    return { d: x.getImageData(0, 0, w, h).data, w, h };
+  }
+
+  function quadArea(q) { let a = 0; for (let i = 0; i < 4; i++) { const p = q[i], r = q[(i + 1) % 4]; a += p[0] * r[1] - r[0] * p[1]; } return Math.abs(a) / 2; }
   function sane(q) {
     if (quadArea(q) < 0.1) return false;
     for (let i = 0; i < 4; i++) { // convex, with no corner sharper than about 45°
@@ -111,13 +210,13 @@
     }
     return B.map((b, i) => b / A[i][i]).concat(1);
   }
-  function warp(src, quadN) {
+  function warp(src, quadN, card) {
     const W = src.width, H = src.height, q = quadN.map((p) => [p[0] * W, p[1] * H]);
     const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     let ow = Math.max(d(q[0], q[1]), d(q[3], q[2])), oh = Math.max(d(q[0], q[3]), d(q[1], q[2]));
     // A photo cannot tell the paper's true shape exactly: close to A4 or Letter, take that shape
     const r = Math.max(ow, oh) / Math.min(ow, oh);
-    for (const std of [Math.SQRT2, 11 / 8.5]) if (Math.abs(r - std) / std < 0.06) { if (oh >= ow) oh = ow * std; else ow = oh * std; break; }
+    for (const std of card ? [1.586] : [Math.SQRT2, 11 / 8.5]) if (Math.abs(r - std) / std < 0.06) { if (oh >= ow) oh = ow * std; else ow = oh * std; break; }
     const k = Math.min(1, LONG / Math.max(ow, oh)); ow = Math.max(16, Math.round(ow * k)); oh = Math.max(16, Math.round(oh * k));
     // a hair inside the found edges, so no table shows along the border
     const e = Math.round(Math.max(ow, oh) * 0.007);
@@ -183,7 +282,25 @@
     const c = out.getContext('2d'); c.translate(out.width / 2, out.height / 2); c.rotate(turns * Math.PI / 2); c.drawImage(src, -src.width / 2, -src.height / 2);
     return out;
   }
-  const toJpeg = (canvas) => new Promise((ok) => canvas.toBlob((b) => b.arrayBuffer().then((x) => ok(new Uint8Array(x))), 'image/jpeg', Q));
+  const toJpeg = (canvas, q) => new Promise((ok) => canvas.toBlob((b) => b.arrayBuffer().then((x) => ok(new Uint8Array(x))), 'image/jpeg', q || Q));
+  // a kept page back on a canvas (to turn it or make it smaller)
+  async function unpack(p) {
+    const bmp = await createImageBitmap(new Blob([p.jpg], { type: 'image/jpeg' })); // (blob: images are outside the page's CSP)
+    const c = el('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); bmp.close();
+    return c;
+  }
+  // Cédula or other card: front and back on one A4 page, about 1.6 times real size, one above the other
+  function cardPage(front, back) {
+    const W = 1240, H = 1754, out = el('canvas'); out.width = W; out.height = H;
+    const c = out.getContext('2d'); c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
+    const cw = Math.round(W * 0.65); let y = Math.round(H * 0.08);
+    [front, back].filter(Boolean).forEach((side) => {
+      const s = side.height > side.width ? rotate(side, 1) : side, h = Math.round(cw * s.height / s.width), x = Math.round((W - cw) / 2);
+      c.drawImage(s, x, y, cw, h); c.lineWidth = 2; c.strokeStyle = '#c8c8c8'; c.strokeRect(x - 1, y - 1, cw + 2, h + 2);
+      y += h + Math.round(H * 0.06);
+    });
+    return out;
+  }
   function thumb(canvas) {
     const k = 160 / Math.max(canvas.width, canvas.height), t = el('canvas');
     t.width = Math.round(canvas.width * k); t.height = Math.round(canvas.height * k); t.getContext('2d').drawImage(canvas, 0, 0, t.width, t.height);
@@ -223,6 +340,8 @@
     const what = where && where.querySelector('h3, .md-t strong, strong');
     const baseName = ((what && what.textContent) || T('Documento', 'Document', 'Dokument')).replace(/[—–].*$/, '').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'Documento';
     const pages = []; let camFailed = false, stream = null, timer = 0, smooth = null, still = 0, auto = true, busy = false, lastFocus = document.activeElement;
+    // peak: the sharpest recent frame; shot: how sharp the photo taken was next to it; card: front + back mode
+    let peak = 0, lastSharp = 0, shot = null, torch = false, card = false, cardFront = null;
 
     const box = el('div', 'scan'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('Escanear documento', 'Scan document', 'Dokument scannen'));
     const say = el('p', 'scan-say'); say.setAttribute('aria-live', 'polite');
@@ -247,6 +366,10 @@
       return s;
     };
 
+    const keepPage = async (c) => { pages.push({ jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c) }); };
+    // card mode left with only the front: keep the front alone
+    const flushCard = () => { if (cardFront) { const f = cardFront; cardFront = null; return keepPage(cardPage(f, null)); } return Promise.resolve(); };
+
     // 1. camera
     async function camera() {
       stage.textContent = ''; bar.textContent = ''; smooth = null; still = 0;
@@ -259,20 +382,37 @@
       autoB.setAttribute('aria-pressed', String(auto));
       autoB.addEventListener('click', () => { auto = !auto; autoB.classList.toggle('on', auto); autoB.textContent = auto ? 'Auto ✓' : 'Auto'; autoB.setAttribute('aria-pressed', String(auto)); still = 0; });
       const done = btn('scan-chip scan-done', pages.length ? T('Listo', 'Done', 'Fertig') + ' (' + pages.length + ')' : T('Elegir foto', 'Pick a photo', 'Foto wählen'));
-      const left = el('div', 'scan-left'); left.append(autoB);
+      const cardB = btn('scan-chip' + (card ? ' on' : ''), '🪪 ' + T('Cédula', 'ID card', 'Ausweis'), T('Cédula o tarjeta: frente y reverso en una sola página', 'ID or card: front and back on one page', 'Ausweis oder Karte: Vorder- und Rückseite auf einer Seite'));
+      cardB.setAttribute('aria-pressed', String(card));
+      const hello = () => (card
+        ? (cardFront ? T('Ahora el reverso de la tarjeta.', 'Now the back of the card.', 'Jetzt die Rückseite der Karte.') : T('Ponga la tarjeta de frente sobre una mesa oscura. Luego le pido el reverso.', 'Lay the card face up on a dark table. Then I will ask for the back.', 'Legen Sie die Karte mit der Vorderseite nach oben auf einen dunklen Tisch. Danach bitte ich um die Rückseite.'))
+        : T('Ponga el papel sobre una mesa, con buena luz. Lo busco yo.', 'Lay the paper on a table, in good light. I will find it.', 'Legen Sie das Papier auf einen Tisch, bei gutem Licht. Ich finde es.'));
+      cardB.addEventListener('click', () => { card = !card; if (!card) flushCard(); cardB.classList.toggle('on', card); cardB.setAttribute('aria-pressed', String(card)); say.textContent = hello(); });
+      const left = el('div', 'scan-left'); left.append(autoB, cardB);
       const right = el('div', 'scan-right'); if (pages.length) right.append(strip()); right.append(done);
       bar.append(left, shutter, right);
-      done.addEventListener('click', () => { if (camFailed) picker(); else if (pages.length) { stop(); review(); } else picker(); });
-      say.textContent = T('Ponga el papel sobre una mesa, con buena luz. Lo busco yo.', 'Lay the paper on a table, in good light. I will find it.', 'Legen Sie das Papier auf einen Tisch, bei gutem Licht. Ich finde es.');
+      done.addEventListener('click', () => { if (camFailed) picker(); else if (pages.length || cardFront) { stop(); review(); } else picker(); });
+      say.textContent = hello();
       try {
         stream = stream || await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
       } catch (e) {
         stop(); say.textContent = T('No pude abrir la cámara. Tome la foto con la cámara del teléfono.', 'I could not open the camera. Take the photo with the phone camera.', 'Ich konnte die Kamera nicht öffnen. Machen Sie das Foto mit der Handykamera.');
-        camFailed = true; shutter.remove(); autoB.remove(); done.textContent = T('Tomar foto', 'Take photo', 'Foto aufnehmen');
+        camFailed = true; shutter.remove(); autoB.remove(); cardB.remove(); done.textContent = T('Tomar foto', 'Take photo', 'Foto aufnehmen');
         if (pages.length) { const fin = btn('scan-chip', T('Listo', 'Done', 'Fertig') + ' (' + pages.length + ')'); fin.addEventListener('click', review); left.append(fin); }
         return;
       }
       video.srcObject = stream; await video.play().catch(() => {});
+      const track = stream.getVideoTracks()[0], caps = (track && track.getCapabilities && track.getCapabilities()) || {};
+      const setTorch = (on) => track.applyConstraints({ advanced: [{ torch: on }] }).then(() => true, () => false);
+      if (caps.torch) { // the phone's flashlight, where the browser lets us switch it
+        const torchB = btn('scan-chip scan-torch' + (torch ? ' on' : ''), '🔦', T('Linterna', 'Flashlight', 'Taschenlampe'));
+        torchB.setAttribute('aria-pressed', String(torch));
+        torchB.addEventListener('click', async () => { if (await setTorch(!torch)) { torch = !torch; torchB.classList.toggle('on', torch); torchB.setAttribute('aria-pressed', String(torch)); } });
+        left.append(torchB);
+        if (torch) setTorch(true);
+      }
+      const dim = () => T(' Hay poca luz', ' The light is low', ' Es ist wenig Licht') + (caps.torch && !torch ? T(': encienda la linterna 🔦.', ': turn on the flashlight 🔦.', ': Schalten Sie die Taschenlampe ein 🔦.') : T(': acérquese a una lámpara o ventana.', ': move near a lamp or window.', ': Gehen Sie näher an eine Lampe oder ein Fenster.'));
+      const mid = el('canvas'), mctx = mid.getContext('2d', { willReadFrequently: true }); peak = 0;
       const small = el('canvas'), sctx = small.getContext('2d', { willReadFrequently: true });
       const fit = () => { // where the picture sits inside the stage (object-fit: contain)
         const r = stage.getBoundingClientRect(), vw = video.videoWidth || 1, vh = video.videoHeight || 1, k = Math.min(r.width / vw, r.height / vh);
@@ -289,6 +429,7 @@
         if (busy || !video.videoWidth) return; busy = true; buzz(30);
         const full = el('canvas'); full.width = video.videoWidth; full.height = video.videoHeight; full.getContext('2d').drawImage(video, 0, 0);
         const q = detectCanvas(full) || smooth || fullQuad();
+        shot = peak ? lastSharp / peak : null;
         clearInterval(timer); timer = 0; busy = false;
         adjust(full, q);
       };
@@ -297,15 +438,22 @@
         if (!video.videoWidth || busy) return;
         const k = 220 / Math.max(video.videoWidth, video.videoHeight); small.width = Math.round(video.videoWidth * k); small.height = Math.round(video.videoHeight * k);
         sctx.drawImage(video, 0, 0, small.width, small.height);
-        const q = detect(sctx.getImageData(0, 0, small.width, small.height).data, small.width, small.height);
-        if (!q) { smooth = null; still = 0; ring.hidden = true; draw(null); say.textContent = T('Buscando el papel…', 'Looking for the paper…', 'Ich suche das Papier…'); return; }
+        const data = sctx.getImageData(0, 0, small.width, small.height).data, q = detect(data, small.width, small.height);
+        const dark = light(data, small.width, small.height).mean < 55;
+        if (!q) { smooth = null; still = 0; ring.hidden = true; draw(null); say.textContent = T('Buscando el papel…', 'Looking for the paper…', 'Ich suche das Papier…') + (dark ? dim() : ''); return; }
+        // sharpness on a mid-size frame: wait for a frame about as sharp as the best of the last seconds
+        const km = 360 / Math.max(video.videoWidth, video.videoHeight); mid.width = Math.round(video.videoWidth * km); mid.height = Math.round(video.videoHeight * km);
+        mctx.drawImage(video, 0, 0, mid.width, mid.height);
+        lastSharp = sharpness(mctx.getImageData(0, 0, mid.width, mid.height).data, mid.width, mid.height);
+        peak = Math.max(peak * 0.96, lastSharp);
+        const crisp = lastSharp >= peak * 0.85;
         const moved = smooth ? Math.max(...q.map((p, i) => Math.hypot(p[0] - smooth[i][0], p[1] - smooth[i][1]))) : 1;
         smooth = smooth ? smooth.map((p, i) => [p[0] * 0.6 + q[i][0] * 0.4, p[1] * 0.6 + q[i][1] * 0.4]) : q;
         still = moved < 0.02 ? still + 1 : 0;
         draw(smooth);
         if (auto && still >= 3) { ring.hidden = false; ring.classList.toggle('go', true); say.textContent = T('¡Quieto! Tomando la foto…', 'Hold still! Taking the photo…', 'Stillhalten! Foto wird aufgenommen…'); }
-        else { ring.hidden = true; say.textContent = T('Lo veo. ', 'I see it. ', 'Ich sehe es. ') + (auto ? T('Mantenga el teléfono quieto.', 'Hold the phone still.', 'Halten Sie das Handy still.') : T('Toque el botón para tomar la foto.', 'Tap the button to take the photo.', 'Tippen Sie auf den Knopf für das Foto.')); }
-        if (auto && still >= 9) snap();
+        else { ring.hidden = true; say.textContent = T('Lo veo. ', 'I see it. ', 'Ich sehe es. ') + (auto ? T('Mantenga el teléfono quieto.', 'Hold the phone still.', 'Halten Sie das Handy still.') : T('Toque el botón para tomar la foto.', 'Tap the button to take the photo.', 'Tippen Sie auf den Knopf für das Foto.')) + (dark ? dim() : ''); }
+        if (auto && still >= 9 && (crisp || still >= 24)) snap();
       }, 130);
     }
 
@@ -320,7 +468,7 @@
           im.onload = () => {
             const k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = el('canvas');
             c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-            stop(); adjust(c, detectCanvas(c) || fullQuad());
+            stop(); shot = null; adjust(c, detectCanvas(c) || fullQuad());
           };
           im.onerror = () => { say.textContent = T('No pude leer esa foto. Pruebe con otra.', 'I could not read that photo. Try another one.', 'Ich konnte das Foto nicht lesen. Versuchen Sie ein anderes.'); };
           im.src = rd.result;
@@ -378,7 +526,7 @@
       next.addEventListener('click', () => {
         if (!sane(q)) { say.textContent = T('Las esquinas se cruzan. Póngalas en las 4 esquinas del papel.', 'The corners cross. Put them on the paper’s 4 corners.', 'Die Ecken überkreuzen sich. Setzen Sie sie auf die 4 Ecken des Papiers.'); return; }
         say.textContent = T('Enderezando…', 'Straightening…', 'Wird begradigt…');
-        setTimeout(() => preview(warp(src, q), src, q), 30);
+        setTimeout(() => preview(warp(src, q, card), src, q), 30);
       });
       const l = el('div', 'scan-left'); l.append(again);
       const r = el('div', 'scan-right'); r.append(whole, next);
@@ -390,6 +538,13 @@
     function preview(flat, src, q) {
       stage.textContent = ''; bar.textContent = '';
       let mode = 'doc', turns = 0, shown = null;
+      // look at the straightened page: sideways text, blur, dim light, a reflection
+      const look = smallData(flat, 360), lit = light(look.d, look.w, look.h), notes = [];
+      if (!card) turns = orient(look.d, look.w, look.h);
+      if (turns) notes.push(T('La giré para que quede derecha.', 'I turned it upright.', 'Ich habe sie aufgerichtet.'));
+      if (shot != null && shot < 0.6) notes.push(T('Salió algo borrosa: si no se lee bien, repítala.', 'It came out a little blurry: if it is hard to read, retake it.', 'Sie ist etwas unscharf: Wenn sie schwer lesbar ist, wiederholen Sie sie.'));
+      if (lit.mean < 90) notes.push(T('Salió oscura: si cuesta leerla, repítala con más luz.', 'It came out dark: if it is hard to read, retake it with more light.', 'Sie ist dunkel: Wenn sie schwer lesbar ist, wiederholen Sie sie mit mehr Licht.'));
+      else if (lit.glare > 0.06) notes.push(T('Hay un reflejo de luz: si tapa algo, incline un poco el teléfono y repítala.', 'There is a reflection: if it hides something, tilt the phone a little and retake it.', 'Es gibt eine Spiegelung: Wenn sie etwas verdeckt, neigen Sie das Handy etwas und wiederholen Sie das Foto.'));
       const img = el('canvas', 'scan-result'); stage.append(img);
       const render = () => { shown = rotate(enhance(flat, mode), turns); img.width = shown.width; img.height = shown.height; img.getContext('2d').drawImage(shown, 0, 0); };
       const modes = el('div', 'scan-modes'); modes.setAttribute('role', 'group'); modes.setAttribute('aria-label', T('Aspecto', 'Look', 'Aussehen'));
@@ -404,19 +559,23 @@
       stage.append(modes);
       const back = btn('scan-chip', T('Corregir esquinas', 'Fix corners', 'Ecken korrigieren'));
       back.addEventListener('click', () => adjust(src, q));
+      const again = btn('scan-chip', T('Repetir', 'Retake', 'Wiederholen'));
+      again.addEventListener('click', () => (camFailed ? picker() : camera()));
       const keep = btn('btn scan-go', T('Guardar página', 'Keep page', 'Seite behalten') + ' ✓');
       keep.addEventListener('click', async () => {
         keep.disabled = true; say.textContent = T('Guardando la página…', 'Saving the page…', 'Seite wird gespeichert…');
-        const jpg = await toJpeg(shown);
-        pages.push({ jpg, w: shown.width, h: shown.height, thumb: thumb(shown) });
+        if (card && !cardFront) { cardFront = shown; buzz(15); return camFailed ? (say.textContent = T('Ahora tome la foto del reverso.', 'Now take the photo of the back.', 'Machen Sie jetzt das Foto der Rückseite.'), picker()) : camera(); }
+        const pg = card ? cardPage(cardFront, shown) : shown; cardFront = null;
+        await keepPage(pg);
         buzz([15, 40, 15]);
         if (pages.length >= MAX_PAGES) return review();
         more();
       });
-      const l = el('div', 'scan-left'); l.append(back);
+      if (card && !cardFront) keep.textContent = T('Seguir con el reverso', 'Go on to the back', 'Weiter zur Rückseite') + ' →';
+      const l = el('div', 'scan-left'); l.append(notes.length > (turns ? 1 : 0) ? again : back);
       const r = el('div', 'scan-right'); r.append(keep);
       bar.append(l, r);
-      say.textContent = T('Así se verá. Elija el aspecto o gírela si hace falta.', 'This is how it will look. Choose the look or turn it if needed.', 'So wird es aussehen. Wählen Sie das Aussehen oder drehen Sie die Seite.');
+      say.textContent = notes.length ? notes.join(' ') : T('Así se verá. Elija el aspecto o gírela si hace falta.', 'This is how it will look. Choose the look or turn it if needed.', 'So wird es aussehen. Wählen Sie das Aussehen oder drehen Sie die Seite.');
       setTimeout(render, 20);
     }
 
@@ -435,8 +594,8 @@
     }
 
     // 4. review: order, remove, upload as one PDF
-    function review() {
-      stop(); stage.textContent = ''; bar.textContent = '';
+    async function review() {
+      stop(); await flushCard(); stage.textContent = ''; bar.textContent = '';
       say.textContent = T('Revise las páginas. Puede cambiar el orden o quitar una.', 'Check the pages. You can change the order or remove one.', 'Prüfen Sie die Seiten. Sie können die Reihenfolge ändern oder eine entfernen.');
       const list = el('ol', 'scan-pages');
       const draw = () => {
@@ -448,10 +607,15 @@
           const upB = btn('scan-mini', '↑', T('Subir de lugar la página ', 'Move up page ', 'Seite nach oben: ') + (i + 1)); upB.disabled = i === 0;
           const dnB = btn('scan-mini', '↓', T('Bajar de lugar la página ', 'Move down page ', 'Seite nach unten: ') + (i + 1)); dnB.disabled = i === pages.length - 1;
           const rmB = btn('scan-mini scan-rm', '🗑', T('Quitar la página ', 'Remove page ', 'Seite entfernen: ') + (i + 1));
+          const tuB = btn('scan-mini', '↻', T('Girar la página ', 'Turn page ', 'Seite drehen: ') + (i + 1));
+          tuB.addEventListener('click', async () => {
+            tuB.disabled = true; const c = rotate(await unpack(pages[i]), 1);
+            pages[i] = { jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c) }; draw();
+          });
           upB.addEventListener('click', () => { [pages[i - 1], pages[i]] = [pages[i], pages[i - 1]]; draw(); });
           dnB.addEventListener('click', () => { [pages[i + 1], pages[i]] = [pages[i], pages[i + 1]]; draw(); });
           rmB.addEventListener('click', () => { pages.splice(i, 1); if (!pages.length) return camera(); draw(); });
-          acts.append(upB, dnB, rmB); li.append(n, im, acts); list.append(li);
+          acts.append(tuB, upB, dnB, rmB); li.append(n, im, acts); list.append(li);
         });
         send.textContent = '⬆ ' + T('Subir PDF', 'Upload PDF', 'PDF hochladen') + ' · ' + pages.length + ' ' + (pages.length === 1 ? T('página', 'page', 'Seite') : T('páginas', 'pages', 'Seiten'));
       };
@@ -459,8 +623,20 @@
       add.disabled = pages.length >= MAX_PAGES;
       add.addEventListener('click', () => camera());
       const send = btn('btn scan-go', '');
-      send.addEventListener('click', () => {
-        const pdf = makePdf(pages);
+      send.addEventListener('click', async () => {
+        let pdf = makePdf(pages);
+        // too big: make every page a little smaller and lighter, up to three times, before giving up
+        for (let t = 0; pdf.size > max && t < 3; t++) {
+          send.disabled = add.disabled = true; say.textContent = T('El PDF pesa mucho. Lo hago más liviano…', 'The PDF is heavy. Making it lighter…', 'Das PDF ist groß. Ich mache es kleiner…');
+          const k = Math.min(0.9, Math.sqrt(max / pdf.size) * 0.95), quality = [0.72, 0.64, 0.56][t];
+          for (let i = 0; i < pages.length; i++) {
+            const big = await unpack(pages[i]), c = el('canvas'); c.width = Math.max(16, Math.round(big.width * k)); c.height = Math.max(16, Math.round(big.height * k));
+            const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
+            pages[i] = { jpg: await toJpeg(c, quality), w: c.width, h: c.height, thumb: pages[i].thumb };
+          }
+          pdf = makePdf(pages);
+        }
+        send.disabled = false; add.disabled = pages.length >= MAX_PAGES;
         if (pdf.size > max) { say.textContent = T('El PDF pasa del tamaño permitido. Quite algunas páginas y súbalas en un segundo PDF.', 'The PDF is over the size limit. Remove some pages and upload them in a second PDF.', 'Das PDF ist zu groß. Entfernen Sie einige Seiten und laden Sie sie in einem zweiten PDF hoch.'); return; }
         const file = new File([pdf], baseName + ' - ' + T('escaneado', 'scanned', 'gescannt') + '.pdf', { type: 'application/pdf' });
         const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
