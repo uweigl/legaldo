@@ -9,7 +9,7 @@
   const FW = 128, FH = 176; // page fingerprint size (see fingerprint)
   const canDT = (() => { try { return !!new DataTransfer(); } catch (e) { return false; } })();
   // for checks in a desktop browser (the functions below are hoisted)
-  window.LeoScan = { detect, refine, mrz, inkShare, fingerprint, pageDiff, gutter, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
+  window.LeoScan = { detect, refine, trueAspect, pageFormat, fitLine, mrz, inkShare, fingerprint, pageDiff, gutter, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
   if (!coarse || !canDT || !window.HTMLCanvasElement) return;
 
   const MAX_PAGES = 20, LONG = 1700, Q = 0.82;
@@ -125,7 +125,27 @@
     }
     const q4 = bestQuad(simplify(hull(edge), Math.max(w, h) * 0.012));
     if (!q4) return null;
-    const q = q4.map((p) => [p[0] / w, p[1] / h]);
+    // the corners where the four straight sides meet: a folded or rounded corner, or a thumb on the edge, then does
+    // not pull a corner inwards. Along each side, walk in from just outside until the paper starts; fit a line.
+    const inR = (x, y) => { const X = Math.round(x), Y = Math.round(y); return X >= 0 && Y >= 0 && X < w && Y < h && lab[Y * w + X] === pick; };
+    const cx = (q4[0][0] + q4[1][0] + q4[2][0] + q4[3][0]) / 4, cy = (q4[0][1] + q4[1][1] + q4[2][1] + q4[3][1]) / 4;
+    const sideLines = q4.map((a, i) => {
+      const b = q4[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, band = Math.max(4, len * 0.12);
+      let nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len;
+      if (((a[0] + b[0]) / 2 - cx) * nx + ((a[1] + b[1]) / 2 - cy) * ny < 0) { nx = -nx; ny = -ny; }
+      const pts = [];
+      for (let k = 1; k < 40; k++) {
+        const t = 0.04 + (0.92 * k) / 40, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+        for (let s2 = band; s2 >= -band * 2; s2 -= 0.5) if (inR(px + nx * s2, py + ny * s2)) { pts.push([px + nx * s2, py + ny * s2]); break; }
+      }
+      return pts.length >= 8 ? fitLine(pts) : null;
+    });
+    const short = Math.min(...q4.map((a, i) => Math.hypot(q4[(i + 1) % 4][0] - a[0], q4[(i + 1) % 4][1] - a[1])));
+    const q = q4.map((c, i) => {
+      const A = sideLines[(i + 3) % 4], B = sideLines[i], m = A && B && A.n >= 8 && B.n >= 8 && meet(A, B);
+      const p = m && Math.hypot(m[0] - c[0], m[1] - c[1]) < short * 0.25 ? m : c;
+      return [Math.min(1, Math.max(0, p[0] / w)), Math.min(1, Math.max(0, p[1] / h))];
+    });
     return sane(q) ? q : null;
   }
   // Sharper corners: the paper was found on a small picture. On a bigger one, look across each side for the step
@@ -143,13 +163,6 @@
       }
       return v / 9;
     };
-    const fit = (pts) => {
-      const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
-      let sxx = 0, sxy = 0, syy = 0; for (const p of pts) { const dx = p[0] - mx, dy = p[1] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
-      const a = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-      return { x: mx, y: my, dx: Math.cos(a), dy: Math.sin(a) };
-    };
-    const off = (L, p) => Math.abs((p[0] - L.x) * L.dy - (p[1] - L.y) * L.dx);
     const lines = [];
     for (let i = 0; i < 4; i++) {
       const a = q[i], b = q[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -172,16 +185,66 @@
       const ups = pts.filter((p) => p[2] > 0), dns = pts.filter((p) => p[2] < 0);
       pts.length = 0; pts.push(...(ups.length >= dns.length ? ups : dns));
       if (pts.length < 8) { lines.push(null); continue; }
-      let L = fit(pts); const keep = pts.filter((p) => off(L, p) < 2.5);
-      if (keep.length >= 8) L = fit(keep);
-      lines.push(L);
+      lines.push(fitLine(pts));
     }
     return q.map((c, i) => {
-      const A = lines[(i + 3) % 4], B = lines[i]; if (!A || !B) return [c[0] / w, c[1] / h];
-      const det = A.dx * B.dy - A.dy * B.dx; if (Math.abs(det) < 1e-3) return [c[0] / w, c[1] / h];
-      const t = ((B.x - A.x) * B.dy - (B.y - A.y) * B.dx) / det, x = A.x + A.dx * t, y = A.y + A.dy * t;
-      return Math.hypot(x - c[0], y - c[1]) > r * 1.5 ? [c[0] / w, c[1] / h] : [Math.min(1, Math.max(0, x / w)), Math.min(1, Math.max(0, y / h))];
+      const A = lines[(i + 3) % 4], B = lines[i], m = A && B && meet(A, B);
+      return !m || Math.hypot(m[0] - c[0], m[1] - c[1]) > r * 1.5 ? [c[0] / w, c[1] / h] : [Math.min(1, Math.max(0, m[0] / w)), Math.min(1, Math.max(0, m[1] / h))];
     });
+  }
+  // A straight line through points (least squares, perpendicular distance), then again through the points that sit
+  // on it: a folded corner, a thumb on the edge or a stray mark does not pull it away.
+  function fitLine(pts) {
+    const once = (P) => {
+      const n = P.length, mx = P.reduce((s, p) => s + p[0], 0) / n, my = P.reduce((s, p) => s + p[1], 0) / n;
+      let sxx = 0, sxy = 0, syy = 0; for (const p of P) { const dx = p[0] - mx, dy = p[1] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
+      const a = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+      return { x: mx, y: my, dx: Math.cos(a), dy: Math.sin(a) };
+    };
+    const off = (L, p) => Math.abs((p[0] - L.x) * L.dy - (p[1] - L.y) * L.dx);
+    let P = pts, L = once(P);
+    for (let k = 0; k < 3; k++) {
+      const r = P.map((p) => off(L, p)).sort((a, b) => a - b), cut = Math.max(1.2, r[r.length >> 1] * 2.5);
+      const keep = P.filter((p) => off(L, p) <= cut);
+      if (keep.length < 5 || keep.length === P.length) break;
+      P = keep; L = once(P);
+    }
+    L.n = P.length;
+    return L;
+  }
+  function meet(A, B) { const det = A.dx * B.dy - A.dy * B.dx; if (Math.abs(det) < 1e-3) return null; const t = ((B.x - A.x) * B.dy - (B.y - A.y) * B.dx) / det; return [A.x + A.dx * t, A.y + A.dy * t]; }
+  // The paper's true width ÷ height, from its four corners in a photo taken at an angle (the camera's focal length is
+  // worked out from the same corners; Zhang & He, "Whiteboard scanning and image enhancement", 2007). Corners in
+  // pixels, top-left, top-right, bottom-right, bottom-left; w × h the picture. Falls back to the sides' lengths when
+  // the photo is taken almost straight on (then the sides already tell).
+  function trueAspect(q, w, h) {
+    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const plain = ((d(q[0], q[1]) + d(q[3], q[2])) / 2) / ((d(q[0], q[3]) + d(q[1], q[2])) / 2);
+    const u0 = w / 2, v0 = h / 2, m1 = [q[0][0], q[0][1], 1], m2 = [q[1][0], q[1][1], 1], m3 = [q[3][0], q[3][1], 1], m4 = [q[2][0], q[2][1], 1];
+    const X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const k2 = D(X(m1, m4), m3) / D(X(m2, m4), m3), k3 = D(X(m1, m4), m2) / D(X(m3, m4), m2);
+    const n2 = m2.map((v, i) => k2 * v - m1[i]), n3 = m3.map((v, i) => k3 * v - m1[i]);
+    const zz = n2[2] * n3[2];
+    if (!isFinite(k2) || !isFinite(k3) || Math.abs(zz) < 1e-6) return plain;
+    const f2 = -((n2[0] * n3[0] - (n2[0] * n3[2] + n2[2] * n3[0]) * u0 + zz * u0 * u0) + (n2[1] * n3[1] - (n2[1] * n3[2] + n2[2] * n3[1]) * v0 + zz * v0 * v0)) / zz;
+    const big = Math.max(w, h);
+    if (!(f2 > 0) || Math.sqrt(f2) < 0.3 * big || Math.sqrt(f2) > 5 * big) return plain;
+    const f = Math.sqrt(f2), g = (n) => ((n[0] - u0 * n[2]) / f) ** 2 + ((n[1] - v0 * n[2]) / f) ** 2 + n[2] * n[2];
+    const r = Math.sqrt(g(n2) / g(n3));
+    return isFinite(r) && r > 0.2 && r < 5 ? r : plain;
+  }
+  // Paper sizes a page usually is: ISO A (A4, A5, A3 share one shape), US Letter, US Legal and 8½ × 13.
+  // ratio is long side ÷ short side; pts the PDF page size in points (portrait).
+  function pageFormat(ratio) {
+    const F = [
+      { id: 'a4', ratio: Math.SQRT2, pts: [595.28, 841.89] },
+      { id: 'letter', ratio: 11 / 8.5, pts: [612, 792] },
+      { id: 'legal', ratio: 14 / 8.5, pts: [612, 1008] },
+      { id: 'folio', ratio: 13 / 8.5, pts: [612, 936] },
+    ];
+    const r = ratio >= 1 ? ratio : 1 / ratio; let best = null;
+    for (const f of F) { const e = Math.abs(r - f.ratio) / f.ratio; if (e < 0.03 && (!best || e < best.e)) best = Object.assign({ e }, f); }
+    return best;
   }
   // Convex hull (monotone chain), counter-clockwise in screen coordinates.
   function hull(pts) {
@@ -429,9 +492,12 @@
     const W = src.width, H = src.height, q = quadN.map((p) => [p[0] * W, p[1] * H]);
     const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     let ow = Math.max(d(q[0], q[1]), d(q[3], q[2])), oh = Math.max(d(q[0], q[3]), d(q[1], q[2]));
-    // A photo cannot tell the paper's true shape exactly: close to A4 or Letter, take that shape
-    const r = Math.max(ow, oh) / Math.min(ow, oh);
-    for (const std of SHAPES[kind] || SHAPES.doc) if (Math.abs(r - std) / std < 0.06) { if (oh >= ow) oh = ow * std; else ow = oh * std; break; }
+    // the paper's true shape, worked out from the perspective; a page close to a known paper size takes that size
+    const est = trueAspect(q, W, H), long = Math.max(ow, oh), wide = est >= 1;
+    let ratio = wide ? est : 1 / est, fmt = null;
+    if (!kind || kind === 'doc') { fmt = pageFormat(ratio); if (fmt) ratio = fmt.ratio; }
+    else for (const std of SHAPES[kind]) if (Math.abs(ratio - std) / std < 0.06) { ratio = std; break; }
+    if (wide) { ow = long; oh = long / ratio; } else { oh = long; ow = long / ratio; }
     const k = Math.min(1, LONG / Math.max(ow, oh)); ow = Math.max(16, Math.round(ow * k)); oh = Math.max(16, Math.round(oh * k));
     // a hair inside the found edges, so no table shows along the border
     const e = Math.round(Math.max(ow, oh) * 0.007);
@@ -452,6 +518,7 @@
       }
     }
     octx.putImageData(od, 0, 0);
+    out.fmt = fmt && fmt.id; // the paper size found, for the PDF page
     return out;
   }
 
@@ -543,7 +610,9 @@
     obj(2, `<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] >>`);
     pages.forEach((p, i) => {
       const pg = 3 + 3 * i, ct = pg + 1, im = pg + 2;
-      const pw = 595.28, ph = +(pw * p.h / p.w).toFixed(2);
+      // a page of a known paper size gets that size (turned with the page); otherwise A4 wide, as tall as it is
+      const known = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], folio: [612, 936] }[p.fmt];
+      const pw = known ? (p.w > p.h ? known[1] : known[0]) : 595.28, ph = known ? (p.w > p.h ? known[0] : known[1]) : +(pw * p.h / p.w).toFixed(2);
       obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
       const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
       obj(ct, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
@@ -601,15 +670,15 @@
       return s;
     };
 
-    const autoPage = (src, q) => { const flat = warp(src, q, false), l = smallData(flat, 360); return rotate(enhance(flat, 'doc'), orient(l.d, l.w, l.h)); };
+    const autoPage = (src, q) => { const flat = warp(src, q, 'doc'), l = smallData(flat, 360), c = rotate(enhance(flat, 'doc'), orient(l.d, l.w, l.h)); c.fmt = flat.fmt; return c; };
     // a finished page, with what the review needs to spot a blank or repeated page
-    const pageOf = async (c) => { const l = smallData(c, 400); return { jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c), ink: inkShare(l.d, l.w, l.h), fp: fingerprint(l.d, l.w, l.h) }; };
-    const keepPage = async (c) => { pages.push(await pageOf(c)); save(); };
+    const pageOf = async (c, fmt) => { const l = smallData(c, 400); return { fmt: fmt || null, jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c), ink: inkShare(l.d, l.w, l.h), fp: fingerprint(l.d, l.w, l.h) }; };
+    const keepPage = async (c, fmt) => { pages.push(await pageOf(c, fmt)); save(); };
     const key = form.action + '|' + baseName; let saveT = 0;
     const save = () => { if (!window.indexedDB) return; clearTimeout(saveT); saveT = setTimeout(() => (pages.length ? drafts.put(key, { at: Date.now(), kind, pages: pages.slice() }) : drafts.del(key)), 250); };
     const forget = () => { clearTimeout(saveT); if (window.indexedDB) drafts.del(key); };
     // card mode left with only the front: keep the front alone
-    const flushCard = () => { if (cardFront) { const f = cardFront; cardFront = null; return keepPage(idPage([f], 'card')); } return Promise.resolve(); };
+    const flushCard = () => { if (cardFront) { const f = cardFront; cardFront = null; return keepPage(idPage([f], 'card'), 'a4'); } return Promise.resolve(); };
 
     // 1. camera
     async function camera() {
@@ -710,7 +779,7 @@
         const q = found ? refineCanvas(full, found) : smooth || (kind !== 'doc' ? refineCanvas(full, frame(), 0.08) : fullQuad());
         shot = peak ? lastSharp / peak : null;
         if (fast && found) { // keep it as it is and wait for the next sheet
-          await keepPage(autoPage(full, q));
+          const pg = autoPage(full, q); await keepPage(pg, pg.fmt);
           buzz([15, 40, 15]); stage.classList.remove('scan-flash'); void stage.offsetWidth; stage.classList.add('scan-flash');
           before = lastSig; still = 0; smooth = null; busy = false; ring.hidden = true; draw(null); refresh();
           say.textContent = T('Página ', 'Page ', 'Seite ') + pages.length + T(' guardada. Ponga la siguiente hoja.', ' kept. Lay the next sheet.', ' gespeichert. Legen Sie das nächste Blatt hin.');
@@ -792,7 +861,7 @@
           c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
           const d = detectCanvas(c), q = d ? refineCanvas(c, d) : [[0, 0], [1, 0], [1, 1], [0, 1]];
           if (files.length === 1) { shot = null; return adjust(c, d ? q : fullQuad()); }
-          await keepPage(autoPage(c, q));
+          const pg = autoPage(c, q); await keepPage(pg, pg.fmt);
         }
         if (!pages.length) { say.textContent = T('No pude leer esas fotos. Pruebe con otras.', 'I could not read those photos. Try others.', 'Ich konnte die Fotos nicht lesen. Versuchen Sie andere.'); return camera(); }
         await review();
@@ -875,6 +944,7 @@
       const look = smallData(flat, 360), lit = light(look.d, look.w, look.h), notes = [];
       const code = kind === 'doc' ? null : mrz(look.d, look.w, look.h);
       turns = kind === 'doc' ? orient(look.d, look.w, look.h) : code ? code.turns : 0;
+      const sizeName = { a4: 'A4', letter: T('Carta (8½ × 11)', 'Letter (8½ × 11)', 'Letter (8½ × 11)'), legal: T('Legal (8½ × 14)', 'Legal (8½ × 14)', 'Legal (8½ × 14)'), folio: '8½ × 13' }[flat.fmt];
       if (turns) notes.push(T('La giré para que quede derecha.', 'I turned it upright.', 'Ich habe sie aufgerichtet.'));
       if (shot != null && shot < 0.6) notes.push(T('Salió algo borrosa: si no se lee bien, repítala.', 'It came out a little blurry: if it is hard to read, retake it.', 'Sie ist etwas unscharf: Wenn sie schwer lesbar ist, wiederholen Sie sie.'));
       if (kind === 'passport' && !code) notes.push(T('No veo bien las dos líneas con <<< de abajo: deben leerse completas, sin reflejo. Si salieron cortadas, repita la foto.', 'I cannot see the two lines with <<< at the bottom clearly: they must be complete and without glare. If they are cut off, retake the photo.', 'Ich sehe die zwei Zeilen mit <<< unten nicht deutlich: Sie müssen vollständig und ohne Spiegelung sein. Wenn sie abgeschnitten sind, wiederholen Sie das Foto.'));
@@ -917,7 +987,7 @@
         keep.disabled = true; say.textContent = T('Guardando la página…', 'Saving the page…', 'Seite wird gespeichert…');
         if (kind === 'card' && !cardFront) { cardFront = shown; buzz(15); return camFailed ? (say.textContent = T('Ahora tome la foto del reverso.', 'Now take the photo of the back.', 'Machen Sie jetzt das Foto der Rückseite.'), picker()) : camera(); }
         const pg = kind === 'card' ? idPage([cardFront, shown], 'card') : kind === 'passport' ? idPage([shown], 'passport') : shown; cardFront = null;
-        await keepPage(pg);
+        await keepPage(pg, kind === 'doc' ? flat.fmt : 'a4');
         buzz([15, 40, 15]);
         if (pages.length >= MAX_PAGES) return review();
         more();
@@ -926,7 +996,7 @@
       const l = el('div', 'scan-left'); l.append(notes.length > (turns ? 1 : 0) ? again : back);
       const r = el('div', 'scan-right'); r.append(keep);
       bar.append(l, r);
-      say.textContent = notes.length ? notes.join(' ') : T('Así se verá. Elija el aspecto o gírela si hace falta.', 'This is how it will look. Choose the look or turn it if needed.', 'So wird es aussehen. Wählen Sie das Aussehen oder drehen Sie die Seite.');
+      say.textContent = (notes.length ? notes.join(' ') : T('Así se verá. Elija el aspecto o gírela si hace falta.', 'This is how it will look. Choose the look or turn it if needed.', 'So wird es aussehen. Wählen Sie das Aussehen oder drehen Sie die Seite.')) + (sizeName ? T(' Tamaño: ', ' Size: ', ' Format: ') + sizeName + '.' : '');
       setTimeout(render, 20);
     }
 
@@ -975,7 +1045,7 @@
           const rmB = btn('scan-mini scan-rm', '🗑', T('Quitar la página ', 'Remove page ', 'Seite entfernen: ') + (i + 1));
           const tuB = btn('scan-mini', '↻', T('Girar la página ', 'Turn page ', 'Seite drehen: ') + (i + 1));
           tuB.addEventListener('click', async () => {
-            tuB.disabled = true; pages[i] = await pageOf(rotate(await unpack(pages[i]), 1)); draw();
+            tuB.disabled = true; pages[i] = await pageOf(rotate(await unpack(pages[i]), 1), pages[i].fmt); draw();
           });
           upB.addEventListener('click', () => { [pages[i - 1], pages[i]] = [pages[i], pages[i - 1]]; draw(); });
           dnB.addEventListener('click', () => { [pages[i + 1], pages[i]] = [pages[i], pages[i + 1]]; draw(); });

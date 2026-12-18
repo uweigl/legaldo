@@ -194,3 +194,47 @@ test('scanner PDF: pages, file properties with accents, and a cross-reference ta
   assert.equal(count, 10);
   for (let i = 1; i < count; i++) { const off = Number(xref[2 + i].slice(0, 10)); assert.ok(txt.startsWith(i + ' 0 obj', off), 'object ' + i); }
 });
+
+// a W×H-unit rectangle on a table, seen by a camera (focal length f, picture w×h) tilted by ax, ay, az radians
+function project(Wd, Hd, ax, ay, az, dist, f, w, h) {
+  const R = (p) => {
+    let [x, y, z] = p;
+    [y, z] = [y * Math.cos(ax) - z * Math.sin(ax), y * Math.sin(ax) + z * Math.cos(ax)];
+    [x, z] = [x * Math.cos(ay) + z * Math.sin(ay), -x * Math.sin(ay) + z * Math.cos(ay)];
+    [x, y] = [x * Math.cos(az) - y * Math.sin(az), x * Math.sin(az) + y * Math.cos(az)];
+    return [x, y, z + dist];
+  };
+  return [[-Wd / 2, -Hd / 2, 0], [Wd / 2, -Hd / 2, 0], [Wd / 2, Hd / 2, 0], [-Wd / 2, Hd / 2, 0]].map((c) => { const [x, y, z] = R(c); return [w / 2 + (f * x) / z, h / 2 + (f * y) / z]; });
+}
+
+test('scanner works out the paper’s true shape from a photo taken at an angle, and knows the paper sizes', () => {
+  const w = 1280, h = 720, f = 1000;
+  for (const [Wd, Hd, name] of [[8.5, 11, 'letter'], [8.5, 14, 'legal'], [21, 29.7, 'a4'], [8.5, 13, 'folio']]) {
+    for (const [ax, ay, az] of [[0.5, 0.1, 0.2], [-0.4, 0.3, -0.1], [0.6, -0.25, 1.2], [0.05, 0.02, 0.4]]) {
+      const q = project(Wd, Hd, ax, ay, az, 30, f, w, h);
+      const est = S.trueAspect(q, w, h), truth = Wd / Hd;
+      assert.ok(Math.abs(est - truth) / truth < 0.02, name + ' ' + [ax, ay, az] + ': ' + est.toFixed(3) + ' vs ' + truth.toFixed(3));
+      assert.equal(S.pageFormat(est).id, name);
+    }
+  }
+  // the plain side lengths are clearly off at a steep angle: that is why the shape is worked out
+  const q = project(8.5, 11, 0.6, 0, 0, 30, 1000, w, h), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const plain = ((d(q[0], q[1]) + d(q[3], q[2])) / 2) / ((d(q[0], q[3]) + d(q[1], q[2])) / 2);
+  assert.ok(Math.abs(plain - 8.5 / 11) / (8.5 / 11) > 0.1);
+  assert.equal(S.pageFormat(1.0), null); // a square note: no paper size
+});
+
+test('scanner finds the true corners of a page with a folded corner and a thumb on its edge', () => {
+  const W = 220, H = 160, quad = [[52, 18], [178, 30], [166, 148], [40, 136]];
+  const d = photo(W, H, quad);
+  // fold the top-left corner over (table shows through a triangle) and put a thumb on the right edge
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = (y * W + x) * 4;
+    if ((x - 52) + (y - 18) * 1.1 < 16 && x > 40 && y > 10) { d[p] = 110; d[p + 1] = 78; d[p + 2] = 50; }
+    if (Math.hypot(x - 175, y - 90) < 9) { d[p] = 170; d[p + 1] = 120; d[p + 2] = 95; }
+  }
+  const got = S.detect(d, W, H);
+  assert.ok(got, 'found');
+  const err = Math.max(...got.map((p, i) => Math.hypot(p[0] * W - quad[i][0], p[1] * H - quad[i][1])));
+  assert.ok(err < 3, 'corner error ' + err.toFixed(1) + ' ' + JSON.stringify(got.map((p) => [Math.round(p[0] * W), Math.round(p[1] * H)])));
+});
