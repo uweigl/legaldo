@@ -521,6 +521,13 @@
   // ---- Wiring ----
   if (!turns.length) turns.push({ who: 'leo', text: D.hello });
   turns.forEach(function (t) { draw(t, false); });
+  // perf: on the Spanish and English sites the German reader loads only when someone starts writing, so a
+  // German message still gets the offer to switch (it is there long before the first message is sent)
+  var deMeta = !DE && document.querySelector('meta[name="leo-de"]');
+  if (deMeta) form.addEventListener('focusin', function () {
+    if (DE || deMeta.loading) return; deMeta.loading = 1;
+    var sc = document.createElement('script'); sc.src = deMeta.content; sc.onload = function () { DE = window.LeoDE; }; document.head.append(sc);
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = input.value.trim(); if (!v) return;

@@ -4,6 +4,7 @@
 //   - half an hour before a reminder the lawyer gave a time, an email to that lawyer;
 //   - the day before a date of a case (hearing, signing…), a reminder to its client;
 //   - 60, 30 and 7 days before a renewal the lawyer noted, a reminder to its client (src/renewals.js);
+//   - one note when an unpaid consultation hold has about 6 hours left (src/slots.js frees it after that);
 //   - Leo's follow-up to a client who went quiet with something still to bring (see leo-file autoRemind).
 // The emails carry no case details (counts and times only), like every email the firm sends.
 const firm = require('../config/firm');
@@ -32,6 +33,19 @@ function tick(at = new Date()) {
       const p = work.planFor({ ...office.leoInput(l.id), today });
       const n = p.main.length + p.agenda.length;
       if (n) { notify(l.email, 'daily_plan', { n, mins: p.minutes, path: '/admin#plan' }); sent.plans++; }
+    }
+  }
+
+  // An unpaid consultation hold that ends within 6 hours: one note, in the daytime
+  if (localHour >= 8 && localHour < 21) {
+    const slots = require('./slots');
+    for (const k of all(`SELECT k.*, u.email FROM consultations k JOIN users u ON u.id = k.user_id
+         WHERE k.status = 'requested' AND k.pay_status = 'due' AND k.hold_notice_at IS NULL`)) {
+      const left = slots.holdEnds(k) - at.getTime();
+      if (left <= 0 || left > 6 * 3600e3) continue;
+      run('UPDATE consultations SET hold_notice_at = ? WHERE id = ?', now(), k.id);
+      notify(k.email, 'consult_hold_soon', { path: `/portal/consultas/${k.id}/pago` });
+      sent.holds = (sent.holds || 0) + 1;
     }
   }
 

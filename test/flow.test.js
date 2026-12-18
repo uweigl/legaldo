@@ -337,8 +337,21 @@ test('consultation is paid to book: hold, receipt, lawyer verifies, then confirm
   const slot2 = listSlots()[0].slots[1];
   await d.post('/portal/consulta', { slot: slot2, mode: 'video', topic: 'Consulta que no se paga' });
   assert.ok(!listSlots().some((x) => x.slots.includes(slot2)));
+  // one calm note while a few hours of the hold are left (in the daytime), and one when the time is freed
+  const { outbox } = require('../src/notify'), slots = require('../src/slots'), jobs = require('../src/office-jobs');
+  const hold = get('SELECT * FROM consultations WHERE starts_at = ? ORDER BY id DESC', slot2), ends = slots.holdEnds(hold);
+  const mine = (key) => outbox.filter((m) => m.to === 'nopay@test.local' && m.key === key).length;
+  const local = (t) => new Date(t + require('../config/firm').utcOffsetHours * 3600e3).getUTCHours();
+  let when = null;
+  for (let t = ends - 5.5 * 3600e3; t < ends; t += 1800e3) if (local(t) >= 8 && local(t) < 21) { when = t; break; }
+  jobs.tick(new Date(ends - 8 * 3600e3));
+  assert.equal(mine('consult_hold_soon'), 0);                                  // not yet
+  if (when) { jobs.tick(new Date(when)); jobs.tick(new Date(when + 60e3)); assert.equal(mine('consult_hold_soon'), 1); }
   expireHolds(new Date(Date.now() + 25 * 3600e3));
   assert.equal(get('SELECT status FROM consultations WHERE starts_at = ? ORDER BY id DESC', slot2).status, 'cancelled');
+  assert.equal(mine('consult_hold_lapsed'), 1);
+  expireHolds(new Date(Date.now() + 26 * 3600e3));
+  assert.equal(mine('consult_hold_lapsed'), 1);                                // once
 });
 
 test('Leo plans the lawyer’s day: reminders in the plan and the calendar, done, and private to their author', async () => {

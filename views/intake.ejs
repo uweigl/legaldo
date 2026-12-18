@@ -22,6 +22,11 @@
          const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : (locals.area || '');
          const hints = locals.intents || {};
          const featured = (locals.profile && profile.featured ? profile.featured : []).slice(0, 4);
+         const cur = (dop, usd) => lang !== 'es' && usd ? 'US$' + usd.toLocaleString('en-US') : 'RD$' + dop.toLocaleString('en-US');
+         const startOf = (s) => s.price && !(s.per && s.per.every) ? tr('La mitad (' + cur(Math.ceil(s.price.dop / 2), Math.ceil(s.price.usd / 2)) + ') o todo, como prefiera', 'Half (' + cur(Math.ceil(s.price.dop / 2), Math.ceil(s.price.usd / 2)) + ') or all of it, as you prefer', 'Die Hälfte (' + cur(Math.ceil(s.price.dop / 2), Math.ceil(s.price.usd / 2)) + ') oder alles, wie Sie möchten')
+           : s.price ? cur(s.price.dop, s.price.usd) : s.pct && s.pct.recovery && s.pct.min ? tr('Anticipo de RD$' + s.pct.min.toLocaleString('en-US'), 'An advance of RD$' + s.pct.min.toLocaleString('en-US'), 'Vorschuss von RD$' + s.pct.min.toLocaleString('en-US'))
+           : s.pct && s.pct.min ? tr('Anticipo desde RD$' + Math.ceil(s.pct.min / 2).toLocaleString('en-US'), 'An advance from RD$' + Math.ceil(s.pct.min / 2).toLocaleString('en-US'), 'Vorschuss ab RD$' + Math.ceil(s.pct.min / 2).toLocaleString('en-US')) : tr('Se lo decimos antes de contratar', 'We tell you before you hire', 'Wir sagen es Ihnen vor der Beauftragung');
+         const govOf = (s) => govFixed[s.id] === 'var' ? tr('Según el caso; la lista está en la página del servicio', 'Depends on the case; the list is on the service page', 'Je nach Fall; die Liste steht auf der Seite der Leistung') : govFixed[s.id] ? 'RD$' + govFixed[s.id].toLocaleString('en-US') : tr('Se lo detallamos antes de pagarlo', 'Itemised before it is paid', 'Wird vor der Zahlung einzeln aufgeführt');
          const priceOf = (s) => s.price ? (lang !== 'es' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : s.pct ? s.pct.n + '% ' + L(s.pct.of) : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie'); %>
       <%# The picker works as plain radio buttons without JavaScript; public/js/ux/1.js turns it into search + areas + a collapsed summary. %>
       <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"
@@ -88,7 +93,7 @@
               <div class="svc-cards">
                 <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
                   <label class="svc-card pk-card" data-kw="<%= kw(s) %>"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
-                    <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
+                    <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-start="<%= startOf(s) %>" data-gov="<%= govOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
                     <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
                   </label>
                 <% }) %>
@@ -109,7 +114,7 @@
     <fieldset>
       <legend><%= tr('2. Sus datos', '2. Your details', '2. Ihre Daten') %></legend>
       <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar?next=<%= encodeURIComponent('/empezar' + (picked ? '?servicio=' + picked.id : '')) %>" data-pk-signin><%= tr('Ingrese primero', 'Sign in first', 'Melden Sie sich zuerst an') %></a>. <%= tr('Lo que ya escribió se conserva en este dispositivo.', 'What you already wrote is kept on this device.', 'Was Sie bereits geschrieben haben, bleibt auf diesem Gerät gespeichert.') %></p>
-      <%- include('partials/account-fields') %>
+      <%- include('partials/account-fields', { compact: true }) %>
     </fieldset>
     <% } %>
 
@@ -122,11 +127,14 @@
         <dd data-intake-sum-name><%= picked ? (picked.id === 'otro' ? otherName : L(picked.name)) : tr('Todavía no lo ha elegido', 'Not chosen yet', 'Noch nicht gewählt') %></dd>
         <dt><%= tr('Honorarios publicados', 'Published fee', 'Veröffentlichtes Honorar') %></dt>
         <dd><strong data-intake-sum-price><%= picked ? priceOf(picked) : '—' %></strong></dd>
+        <dt><%= tr('Para empezar', 'To start', 'Zum Start') %></dt>
+        <dd data-intake-sum-start><%= picked && picked.id !== 'otro' ? startOf(picked) : '—' %></dd>
+        <dt><%= tr('Aparte, al Estado', 'Separately, to the State', 'Gesondert, an den Staat') %></dt>
+        <dd data-intake-sum-gov><%= picked && picked.id !== 'otro' ? govOf(picked) : '—' %></dd>
       </dl>
-      <p><%= tr('Enviar su caso no cobra nada. En el siguiente paso ve el precio en su Oficina Digital y decide si contrata. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'Sending your case charges nothing. In the next step you see the price in your Digital Office and decide whether to hire. Government taxes and fees and third-party costs are separate.', 'Das Senden Ihres Falls kostet nichts. Im nächsten Schritt sehen Sie den Preis in Ihrem Digitalen Büro und entscheiden, ob Sie beauftragen. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
+      <p><%= tr('Enviar su caso no cobra nada ni le compromete: en su Oficina Digital ve el precio, puede subir sus documentos y decide si contrata. La relación abogado-cliente empieza cuando usted contrata.', 'Sending your case charges nothing and commits you to nothing: in your Digital Office you see the price, can upload your documents and decide whether to hire. The attorney-client relationship begins when you hire.', 'Das Senden Ihres Falls kostet nichts und verpflichtet Sie zu nichts: In Ihrem Digitalen Büro sehen Sie den Preis, können Ihre Dokumente hochladen und entscheiden, ob Sie beauftragen. Das Mandatsverhältnis beginnt mit Ihrer Beauftragung.') %></p>
     </div>
     <%- include('partials/consent') %>
-    <p class="hint"><%= tr('Enviar este formulario no crea una relación abogado-cliente: esta inicia cuando la firma confirma su contratación.', 'Sending this form does not create an attorney-client relationship: that begins when the firm confirms your engagement.', 'Das Senden dieses Formulars begründet kein Mandatsverhältnis: Es beginnt, wenn die Kanzlei Ihre Beauftragung bestätigt.') %></p>
     <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case', 'Meinen Fall senden') %></button></div>
   </form>
 </section>

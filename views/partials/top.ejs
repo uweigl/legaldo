@@ -42,7 +42,7 @@
   <script src="<%= A('/js/polish.js') %>" defer></script>
   <script src="<%= A('/js/leo-mind.js') %>" defer></script>
   <script src="<%= A('/js/leo-find.js') %>" defer></script>
-  <script src="<%= A('/js/leo-de.js') %>" defer></script>
+  <% if (lang === 'de') { %><script src="<%= A('/js/leo-de.js') %>" defer></script><% } else { %><meta name="leo-de" content="<%= A('/js/leo-de.js') %>"><% } %>
   <script src="<%= A('/js/leo.js') %>" defer></script>
   <script src="<%= A('/js/leo-talk.js') %>" defer></script>
 </head>

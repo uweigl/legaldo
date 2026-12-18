@@ -174,6 +174,16 @@ const T = {
     en: [() => 'A video call is waiting for you', () => 'Juris invites you to a video call now. Join from your Digital Office.'],
     de: [() => 'Ein Videoanruf wartet auf Sie', () => 'Juris lädt Sie jetzt zu einem Videoanruf ein. Treten Sie über Ihr Digitales Büro bei.'],
   },
+  consult_hold_soon: {
+    es: [() => 'Su horario de consulta sigue apartado', () => 'Su horario de consulta sigue apartado unas horas más. Para confirmarlo, suba el comprobante del pago en su Oficina Digital. Si ya no lo necesita, no tiene que hacer nada.'],
+    en: [() => 'Your consultation time is still held', () => 'Your consultation time is held for a few more hours. To confirm it, upload the payment receipt in your Digital Office. If you no longer need it, there is nothing to do.'],
+    de: [() => 'Ihr Beratungstermin ist noch reserviert', () => 'Ihr Beratungstermin ist noch einige Stunden reserviert. Um ihn zu bestätigen, laden Sie den Zahlungsbeleg in Ihrem Digitalen Büro hoch. Wenn Sie ihn nicht mehr brauchen, müssen Sie nichts tun.'],
+  },
+  consult_hold_lapsed: {
+    es: [() => 'El horario que apartó quedó libre', () => 'El horario de consulta que apartó quedó libre porque no llegó el pago. Si aún quiere hablar con un abogado de Juris, puede elegir otro horario en su Oficina Digital.'],
+    en: [() => 'The time you held has been released', () => 'The consultation time you held has been released because no payment arrived. If you still want to talk to a Juris lawyer, you can choose another time in your Digital Office.'],
+    de: [() => 'Der reservierte Termin ist wieder frei', () => 'Der Beratungstermin, den Sie reserviert hatten, ist wieder frei, weil keine Zahlung eingegangen ist. Wenn Sie weiterhin mit einem Anwalt oder einer Anwältin von Juris sprechen möchten, können Sie in Ihrem Digitalen Büro einen anderen Termin wählen.'],
+  },
   consult_cancelled: {
     es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su Oficina Digital.'],
     en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your Digital Office.'],

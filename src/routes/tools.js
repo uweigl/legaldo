@@ -35,6 +35,12 @@ r.get('/buscar.json', (req, res) => {
   res.set('Cache-Control', 'private, max-age=300').json(items);
 });
 
+// The legal terms only, for the definitions that open where a term stands in a page (public/js/app.js)
+r.get('/glosario.json', (req, res) => {
+  const L = res.locals.L;
+  res.set('Cache-Control', 'private, max-age=300').json(glossary.map((g) => ({ t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term) })));
+});
+
 // What Leo can answer on his own: the questions and glossary the firm has already written and the lawyer reviews.
 // He matches a visitor's question against these in the browser; the visitor's words are never sent here.
 r.get('/leo.json', (req, res) => {

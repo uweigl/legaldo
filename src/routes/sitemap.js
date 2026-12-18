@@ -27,7 +27,7 @@ r.use((req, res, next) => {
 // ---------- robots.txt ----------
 // Private areas, account pages, search results and the language switch (a redirect) are not worth a crawler's time.
 // The private ones also carry X-Robots-Tag: noindex from server.js.
-const DISALLOW = ['/portal', '/admin', '/cuenta', '/documentos', '/buscar', '/buscar.json', '/leo.json', '/leo-pasos', '/ingresar', '/registro', '/recuperar', '/restablecer', '/salir', '/lang/'];
+const DISALLOW = ['/portal', '/admin', '/cuenta', '/documentos', '/buscar', '/buscar.json', '/glosario.json', '/leo.json', '/leo-pasos', '/ingresar', '/registro', '/recuperar', '/restablecer', '/salir', '/lang/'];
 
 r.get('/robots.txt', (req, res) => {
   // Outside production (a laptop, a preview or staging copy) nothing should be crawled: a second copy of the

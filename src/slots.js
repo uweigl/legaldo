@@ -1,12 +1,20 @@
 const firm = require('../config/firm');
 const { all, run } = require('./db');
 
-// An unpaid booking keeps its time only for a while; then the time is offered again.
+// An unpaid booking keeps its time only for a while; then the time is offered again, and the client gets one
+// calm note that the time was freed and they can choose another (no details, like every email).
+const HOLD_HOURS = () => (firm.consultation && firm.consultation.holdHours) || 24;
 function expireHolds(nowDate = new Date()) {
-  const hours = (firm.consultation && firm.consultation.holdHours) || 24;
-  const cutoff = new Date(nowDate.getTime() - hours * 3600e3).toISOString();
-  run(`UPDATE consultations SET status = 'cancelled' WHERE status = 'requested' AND pay_status = 'due' AND (created_at < ? OR starts_at < ?)`, cutoff, nowDate.toISOString());
+  const cutoff = new Date(nowDate.getTime() - HOLD_HOURS() * 3600e3).toISOString();
+  const lapsed = all(`SELECT k.id, u.email FROM consultations k JOIN users u ON u.id = k.user_id
+     WHERE k.status = 'requested' AND k.pay_status = 'due' AND (k.created_at < ? OR k.starts_at < ?)`, cutoff, nowDate.toISOString());
+  for (const k of lapsed) {
+    run(`UPDATE consultations SET status = 'cancelled' WHERE id = ? AND status = 'requested'`, k.id);
+    require('./notify').notify(k.email, 'consult_hold_lapsed', { path: '/portal/consulta' });
+  }
 }
+// When an unpaid hold ends: its time limit, or the consultation itself if that comes first
+const holdEnds = (k) => Math.min(Date.parse(k.created_at) + HOLD_HOURS() * 3600e3, Date.parse(k.starts_at));
 
 
 // Open consultation slots, grouped by Dominican calendar day.
@@ -50,4 +58,4 @@ function isOpenSlot(iso) {
   return listSlots().some((d) => d.slots.includes(iso));
 }
 
-module.exports = { listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds };
+module.exports = { listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };

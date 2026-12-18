@@ -63,10 +63,13 @@
   var sum = form && form.querySelector('[data-intake-sum]');
   if (sum) {
     var sumName = sum.querySelector('[data-intake-sum-name]'), sumPrice = sum.querySelector('[data-intake-sum-price]');
+    var sumStart = sum.querySelector('[data-intake-sum-start]'), sumGov = sum.querySelector('[data-intake-sum-gov]');
     var fill = function () {
       var r = form.querySelector('input[name="service"]:checked');
       sumName.textContent = r ? r.dataset.name : sum.dataset.tNone;
       sumPrice.textContent = r ? r.dataset.price : '—';
+      if (sumStart) sumStart.textContent = r && r.dataset.start ? r.dataset.start : '—';
+      if (sumGov) sumGov.textContent = r && r.dataset.gov ? r.dataset.gov : '—';
     };
     form.addEventListener('change', function (e) { if (e.target.name === 'service') fill(); });
     fill();

@@ -183,7 +183,7 @@ r.post('/salir', (req, res) => {
 const intakeView = (req, res, status, form, errors, extra = {}) =>
   res.status(status).render('intake', {
     title: res.locals.tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen'),
-    services,
+    services, govFixed,
     form,
     errors,
     intents: require('../personal').INTENTS,

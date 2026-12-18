@@ -1068,8 +1068,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     new Promise((ok) => {
       const idle = () => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 3000 }) : setTimeout(ok, 300));
       if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
-    }).then(() => window.ldIndex()).then((items) => {
-      const terms = items.filter((x) => x.u.startsWith('/glosario#') && x.t.length > 4).sort((a, b) => b.t.length - a.t.length);
+    }).then(() => fetch('/glosario.json', { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw 0; return r.json(); })).then((items) => {
+      const terms = items.filter((x) => x.t.length > 4).sort((a, b) => b.t.length - a.t.length);
       let made = 0; const used = new Set();
       const pop = el('div', 'term-pop'); pop.setAttribute('role', 'tooltip'); pop.id = 'term-pop'; pop.hidden = true; document.body.appendChild(pop);
       let cur = null;

@@ -374,6 +374,7 @@ addColumn('consultations', 'receipt_at', 'TEXT');
 addColumn('users', 'billing_name', 'TEXT');
 addColumn('users', 'billing_id', 'TEXT');
 addColumn('consultations', 'paid_at', 'TEXT');
+addColumn('consultations', 'hold_notice_at', 'TEXT');
 addColumn('call_rooms', 'declined_at', 'TEXT');
 addColumn('call_rooms', 'talk_seconds', 'INTEGER');
 // "En trámite" (src/outside.js): the outside office holding the case's file, since when, and its file number.

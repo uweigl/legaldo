@@ -4373,6 +4373,9 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 /* What is paid on top of the firm's fee, to the State and third parties, with its source (views/partials/gov-fees.ejs) */
 .gov-fees { margin: 1rem 0 1.2rem; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #002d62; border-radius: 12px; }
 .gov-fees h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.opt-fields { margin: 0.2rem 0 1rem; }
+.opt-fields > summary { cursor: pointer; color: var(--teal); font-weight: 600; padding: 0.4rem 0; }
+.opt-fields[open] > summary { margin-bottom: 0.6rem; }
 .gov-fold > summary { cursor: pointer; list-style: none; }
 .gov-fold > summary::-webkit-details-marker { display: none; }
 .gov-fold > summary h2 { margin-bottom: 0.2rem; }
