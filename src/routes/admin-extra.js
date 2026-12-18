@@ -343,12 +343,46 @@ r.get('/cobros', (req, res) => {
     const k = get(`SELECT COUNT(*) AS n FROM consultations WHERE pay_status = 'paid' AND status <> 'cancelled' AND substr(starts_at, 1, 7) = ?`, m).n;
     return { m, t, consults: k };
   });
+  // Invoices with an NCF that clients asked for (src/billing.js), with the payment each one is for.
+  const billing = require('../billing');
+  const invoices = billing.open().map((q) => {
+    if (q.case_id) { const c = get('SELECT * FROM cases WHERE id = ?', q.case_id); q.rc = c && billing.caseReceipts(c).find((x) => x.part === q.part); q.svc = c && services.allById[c.service_id]; }
+    else { const k = get('SELECT * FROM consultations WHERE id = ?', q.consultation_id); q.rc = k && billing.consultReceipt(k, firm.consultation.dop); }
+    q.toCase = q.case_id || q.consult_case_id || null;
+    return q;
+  }).filter((q) => quien === 'todos' || !q.case_id || !q.lawyer_id || q.lawyer_id === req.user.id);
   const age = (iso) => daysSince(iso);
-  res.render('admin/payments', {
+  res.render('admin/payments', { invoices, billing,
     title: res.locals.tr('Cobros', 'Payments'), verify: verify.sort((a, c) => a.since.localeCompare(c.since)), consults,
     owed: owed.sort((a, c) => a.since.localeCompare(c.since)), toRecord, waiting: waiting.sort((a, c) => a.since.localeCompare(c.since)),
     recent: got.slice(0, 15), totals, age, team, quien, consultPrice: firm.consultation.dop, ...viewHelpers(res),
   });
+});
+
+// An invoice a client asked for: upload it (it is shared on the case, as any firm document) or note it was sent
+// another way. Either closes the request and tells the client, without details, that it is ready.
+r.post('/facturas/:id', require('../cases').receiveFile, (req, res) => {
+  const cases = require('../cases'), billing = require('../billing'), { notify } = require('../notify');
+  if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
+  const q = billing.open().find((x) => x.id === Number(req.params.id));
+  const toCase = q && (q.case_id || q.consult_case_id);
+  if (!q || (req.file && !toCase) || (!req.file && req.body.sent !== '1')) {
+    cases.discardFile(req);
+    if (q && req.uploadError) res.flash('error', 'No se pudo recibir el archivo.', 'The file could not be accepted.');
+    return res.redirect('/admin/cobros#facturas');
+  }
+  let docId = null;
+  if (req.file) {
+    const c = cases.loadCase(toCase);
+    cases.addDocument(c, req.user, req.file, 'invoice');
+    docId = get('SELECT id FROM documents WHERE case_id = ? ORDER BY id DESC LIMIT 1', c.id).id;
+    cases.addEvent(c.id, 'shared', { body: Buffer.from(req.file.originalname, 'latin1').toString('utf8').slice(0, 200) });
+  }
+  billing.done(q.id, req.user.id, docId, now());
+  const rc = q.case_id ? billing.caseReceipts(get('SELECT * FROM cases WHERE id = ?', q.case_id)).find((x) => x.part === q.part) : null;
+  notify(q.client_email, 'invoice_sent', { ref: q.case_ref || 'C-' + q.consultation_id, path: '/portal/pagos' + (rc ? '#pago-' + rc.no : '') });
+  res.flash('ok', req.file ? 'Factura enviada al cliente. Se le avisó.' : 'Anotado como enviada. Se le avisó al cliente.', req.file ? 'Invoice sent to the client. They were notified.' : 'Noted as sent. The client was notified.');
+  res.redirect('/admin/cobros#facturas');
 });
 
 // The open Despacho asks every minute or so: conversations waiting, so the badge and the tab title stay current.

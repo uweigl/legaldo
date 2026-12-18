@@ -5,6 +5,7 @@
   const caseName = (id) => { const c = byId[id]; return c ? (svcOf(c) ? L(svcOf(c).name) : c.ref) : ''; };
   const labelOf = (d) => {
     if (d.label === 'payment') return tr('Comprobante de pago', 'Payment receipt', 'Zahlungsbeleg');
+    if (d.label === 'invoice') return tr('Factura con NCF', 'Invoice with NCF', 'Rechnung mit NCF');
     const m = /^req:(\d+)$/.exec(d.label || ''); const c = byId[d.case_id], s = c && svcOf(c);
     if (m && s && s.docs[+m[1]]) return L(s.docs[+m[1]]);
     return tr('Otro documento', 'Other document', 'Weiteres Dokument');

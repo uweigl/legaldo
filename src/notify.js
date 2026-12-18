@@ -96,6 +96,15 @@ const T = {
     en: [(p) => `Payment confirmed for case ${p.ref}`, (p) => `We confirmed your payment for case ${p.ref}. Thank you.`],
     de: [(p) => `Zahlung für den Fall ${p.ref} bestätigt`, (p) => `Wir haben Ihre Zahlung für den Fall ${p.ref} bestätigt. Vielen Dank.`],
   },
+  invoice_requested: {
+    es: [(p) => `Factura pedida (${p.ref})`, (p) => `Un cliente pidió una factura con NCF (${p.ref}). Está en Cobros.`],
+    en: [(p) => `Invoice requested (${p.ref})`, (p) => `A client asked for an invoice with an NCF (${p.ref}). It is in Payments.`],
+  },
+  invoice_sent: {
+    es: [(p) => `Su factura está lista (${p.ref})`, (p) => `La factura que pidió está lista en su Oficina Digital (${p.ref}).`],
+    en: [(p) => `Your invoice is ready (${p.ref})`, (p) => `The invoice you asked for is ready in your Digital Office (${p.ref}).`],
+    de: [(p) => `Ihre Rechnung ist bereit (${p.ref})`, (p) => `Die angeforderte Rechnung ist in Ihrem Digitalen Büro bereit (${p.ref}).`],
+  },
   new_document: {
     es: [(p) => `Nuevo documento en su caso ${p.ref}`, (p) => `La firma compartió un documento en su caso ${p.ref}.`],
     en: [(p) => `New document on your case ${p.ref}`, (p) => `The firm shared a document on your case ${p.ref}.`],

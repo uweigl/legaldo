@@ -50,6 +50,33 @@
     <p class="hint"><%= tr('Confirme solo cuando el dinero esté en la cuenta de la firma. Al confirmar, el cliente recibe un aviso sin montos; si fue un error, se deshace desde el caso.', 'Confirm only once the money is in the firm’s account. On confirming, the client gets a notice without amounts; if it was a mistake, undo it from the case.') %></p>
   </section>
 
+  <% if (invoices.length) { %>
+  <section class="panel cb-block" aria-labelledby="cb-f" id="facturas">
+    <h2 id="cb-f">📄 <%= tr('Facturas con NCF pedidas', 'Invoices with an NCF requested') %> · <%= invoices.length %></h2>
+    <ul class="cb-list">
+      <% invoices.forEach((q) => { %>
+      <li class="cb-row cb-inv">
+        <span class="cb-who"><% if (q.case_id) { %><a href="/admin/casos/<%= q.case_id %>#honorarios"><strong><%= q.client_name %></strong></a><small><%= q.svc ? L(q.svc.name) : '' %> · <%= q.case_ref %></small><% } else { %><strong><%= q.client_name %></strong><small><%= tr('Consulta', 'Consultation') %> · <%= fmtDateTime(q.consult_at) %></small><% } %></span>
+        <strong class="cb-amt"><%= q.rc ? money(q.rc.amount, q.rc.currency) : '' %></strong>
+        <span class="cb-note"><%= tr('A nombre de', 'In the name of') %> <strong><%= q.billing_name %></strong><% if (q.billing_id) { %> · <%= q.billing_id.length === 9 ? 'RNC' : tr('Cédula', 'Cédula') %> <%= billing.showTaxId(q.billing_id) %><% } else { %> · <%= tr('sin RNC ni cédula', 'no RNC or cédula') %><% } %><% if (q.rc) { %> · <%= tr('recibo', 'receipt') %> <%= q.rc.no %><% } %> · <%= tr('pedida', 'asked') %> <%= when(age(q.created_at)) %></span>
+        <span class="cb-act">
+          <% if (q.toCase) { %>
+          <form method="post" action="/admin/facturas/<%= q.id %>" enctype="multipart/form-data" class="cb-inv-up">
+            <%- csrfField %>
+            <label class="sr-only" for="inv-<%= q.id %>"><%= tr('Archivo de la factura', 'Invoice file') %></label>
+            <input id="inv-<%= q.id %>" type="file" name="file" required accept=".pdf,image/*">
+            <button class="btn btn-small" type="submit">📤 <%= tr('Enviar factura', 'Send invoice') %></button>
+          </form>
+          <% } %>
+          <form method="post" action="/admin/facturas/<%= q.id %>"><%- csrfField %><input type="hidden" name="sent" value="1"><button class="btn btn-small btn-ghost" type="submit"><%= tr('Ya la envié por otra vía', 'I sent it another way') %></button></form>
+        </span>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="hint"><%= tr('La factura que suba se comparte en el caso, como cualquier documento de la firma, y el cliente recibe un aviso sin detalles.', 'The invoice you upload is shared on the case like any firm document, and the client gets a notice without details.') %></p>
+  </section>
+  <% } %>
+
   <section class="panel cb-block" aria-labelledby="cb-o">
     <h2 id="cb-o">⏳ <%= tr('Saldos por cobrar', 'Balances to collect') %><% if (owed.length) { %> · <%= total(owed) %><% } %></h2>
     <% if (!owed.length) { %><p class="empty"><%= tr('Ningún saldo pendiente.', 'No balance pending.') %></p><% } %>

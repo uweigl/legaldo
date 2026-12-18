@@ -162,11 +162,11 @@
 
         <% if (pp.phase === 'done') { %>
           <p class="big-ok">✅ <%= pp.split ? tr('Honorarios pagados por completo', 'Fee paid in full', 'Honorar vollständig bezahlt') : tr('Pago confirmado', 'Payment confirmed', 'Zahlung bestätigt') %></p>
-          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a></p>
+          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a><% if (c.payment_status === 'paid') { %> · <a href="/portal/pagos#pc-<%= c.id %>">🧾 <%= tr('Recibos y factura', 'Receipts and invoice', 'Quittungen und Rechnung') %></a><% } %></p>
         <% } else if (pp.phase === 'between') { %>
           <p class="big-ok">✅ <%= pp.advance ? tr('Anticipo confirmado', 'Advance confirmed', 'Vorschuss bestätigt') : tr('Pago inicial confirmado', 'Starting payment confirmed', 'Startzahlung bestätigt') %></p>
           <p><%= pp.deal ? tr('No tiene nada que pagar ahora. Cuando se conozca el valor de la operación, le mostramos aquí el saldo de sus honorarios.', 'There is nothing to pay now. Once the value of the transaction is known, we show you the balance of your fee here.', 'Im Moment ist nichts zu bezahlen. Sobald der Wert des Geschäfts feststeht, zeigen wir Ihnen hier den Restbetrag Ihres Honorars.') : pp.advance ? tr('No tiene nada que pagar ahora. Cuando se recupere el dinero, le mostramos aquí el ' + pp.pct + '% menos su anticipo. Si no se recupera nada, no paga nada más.', 'There is nothing to pay now. When money is recovered, we show you here ' + pp.pct + '% less your advance. If nothing is recovered, you pay nothing more.', 'Im Moment ist nichts zu bezahlen. Sobald Geld beigetrieben ist, zeigen wir Ihnen hier ' + pp.pct + '% davon abzüglich Ihres Vorschusses. Wird nichts beigetrieben, zahlen Sie nichts weiter.') : tr('No tiene nada que pagar ahora. La segunda mitad se la pedimos aquí cuando su caso termine.', 'There is nothing to pay now. We ask for the second half here when your case is finished.', 'Im Moment ist nichts zu bezahlen. Die zweite Hälfte fordern wir hier an, wenn Ihr Fall abgeschlossen ist.') %></p>
-          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a></p>
+          <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a><% if (c.payment_status === 'paid') { %> · <a href="/portal/pagos#pc-<%= c.id %>">🧾 <%= tr('Recibos y factura', 'Receipts and invoice', 'Quittungen und Rechnung') %></a><% } %></p>
         <% } else if (!c.quote_accepted_at) { %>
           <form method="post" action="<%= base %>/aceptar">
             <%- csrfField %>
@@ -222,12 +222,12 @@
                 <li class="is-now"><span class="pay-dot" aria-hidden="true">⏳</span><span><%= tr('La firma verifica el pago y se lo confirma aquí. No tiene que hacer nada más para el pago.', 'The firm verifies the payment and confirms it here. There is nothing else you need to do for the payment.', 'Die Kanzlei prüft die Zahlung und bestätigt sie hier. Für die Zahlung müssen Sie nichts weiter tun.') %></span></li>
               </ol>
             </div>
-            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a></p>
+            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a><% if (c.payment_status === 'paid') { %> · <a href="/portal/pagos#pc-<%= c.id %>">🧾 <%= tr('Recibos y factura', 'Receipts and invoice', 'Quittungen und Rechnung') %></a><% } %></p>
             <details class="pay-again"><summary><%= tr('¿Envió otro pago o subió el archivo equivocado?', 'Sent another payment or uploaded the wrong file?', 'Eine weitere Zahlung geschickt oder die falsche Datei hochgeladen?') %></summary>
               <% payHow(); %>
             </details>
           <% } else { %>
-            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a></p>
+            <p><a href="<%= base %>/contratacion"><%= tr('Ver constancia de contratación', 'View engagement record', 'Mandatsnachweis ansehen') %></a><% if (c.payment_status === 'paid') { %> · <a href="/portal/pagos#pc-<%= c.id %>">🧾 <%= tr('Recibos y factura', 'Receipts and invoice', 'Quittungen und Rechnung') %></a><% } %></p>
             <% payHow(); %>
           <% } %>
         <% } %>

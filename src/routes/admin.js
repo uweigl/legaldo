@@ -555,7 +555,7 @@ r.post('/consultas/:id', (req, res) => {
   const here = `/admin/consultas#k-${k.id}`;
   const liveNow = ['requested', 'confirmed'].includes(k.status);
   if (action === 'paid' && liveNow && k.pay_status !== 'paid') {
-    run(`UPDATE consultations SET pay_status = 'paid' WHERE id = ?`, k.id);
+    run(`UPDATE consultations SET pay_status = 'paid', paid_at = ? WHERE id = ?`, now(), k.id);
     res.flash('ok', `Pago de ${k.client_name} verificado. Ahora confirme la consulta.`, `${k.client_name}'s payment verified. Now confirm the consultation.`);
     return res.redirect(here);
   }

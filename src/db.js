@@ -324,6 +324,10 @@ addColumn('consultations', 'receipt_name', 'TEXT');
 addColumn('consultations', 'lang', 'TEXT');
 addColumn('consultations', 'receipt_mime', 'TEXT');
 addColumn('consultations', 'receipt_at', 'TEXT');
+// Billing details for invoices (src/billing.js), and when a consultation's payment was confirmed.
+addColumn('users', 'billing_name', 'TEXT');
+addColumn('users', 'billing_id', 'TEXT');
+addColumn('consultations', 'paid_at', 'TEXT');
 addColumn('call_rooms', 'declined_at', 'TEXT');
 addColumn('call_rooms', 'talk_seconds', 'INTEGER');
 // "En trámite" (src/outside.js): the outside office holding the case's file, since when, and its file number.

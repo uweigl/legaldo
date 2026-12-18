@@ -219,6 +219,39 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   html = await (await ana.get(caseUrl)).text();
   assert.match(html, /Honorarios pagados por completo/);
 
+  // Receipts for both confirmed halves; an invoice with an NCF asked for, then sent from Cobros
+  const ref = get('SELECT ref FROM cases WHERE id = ?', caseId).ref;
+  html = await (await ana.get('/portal/pagos')).text();
+  assert.match(html, new RegExp(`R-${ref}-1`)); assert.match(html, new RegExp(`R-${ref}-2`));
+  html = await (await ana.get(`${caseUrl}/recibo/1`)).text();
+  assert.match(html, /Recibo de pago/); assert.match(html, /RD\$25,000/); assert.match(html, /No es una factura con comprobante fiscal/);
+  assert.equal((await ana.get(`${caseUrl}/recibo/3`)).status, 404);
+  assert.equal((await eve.get(`${caseUrl}/recibo/1`)).status, 404);
+  const asks = () => get('SELECT COUNT(*) AS n FROM invoice_requests').n;
+  await eve.post('/portal/factura', { case_id: caseId, part: 1, billing_name: 'Eve SRL', billing_id: '101012345' });
+  await ana.post('/portal/factura', { case_id: caseId, part: 1, billing_name: 'Ana SRL', billing_id: '12345' });
+  assert.equal(asks(), 0);
+  const { outbox } = require('../src/notify');
+  const sent = outbox.length;
+  await ana.post('/portal/factura', { case_id: caseId, part: 1, billing_name: 'Ana Consultores SRL', billing_id: '1-01-01234-5' });
+  await ana.post('/portal/factura', { case_id: caseId, part: 1, billing_name: 'Ana Consultores SRL', billing_id: '101012345' });
+  assert.equal(asks(), 1);
+  assert.equal(get('SELECT billing_id AS t FROM users WHERE email = ?', 'ana@test.local').t, '101012345');
+  const ask = outbox.slice(sent).find((m) => m.key === 'invoice_requested');
+  assert.ok(ask && ask.to === 'lawyer@test.local'); assert.doesNotMatch(ask.text, /RD\$|Ana Consultores|101012345/);
+  html = await (await law.get('/admin/cobros')).text();
+  assert.match(html, /Ana Consultores SRL/); assert.match(html, /1-01-01234-5/);
+  const qid = get('SELECT id FROM invoice_requests').id;
+  res = await law.upload(`/admin/facturas/${qid}`, 'factura-B01.pdf', '%PDF-1.4 factura');
+  assert.equal(res.status, 302);
+  const q = get('SELECT done_at, doc_id FROM invoice_requests WHERE id = ?', qid);
+  assert.ok(q.done_at && q.doc_id); assert.equal(get('SELECT label FROM documents WHERE id = ?', q.doc_id).label, 'invoice');
+  const ready = outbox.slice(sent).find((m) => m.key === 'invoice_sent');
+  assert.ok(ready && ready.to === 'ana@test.local'); assert.doesNotMatch(ready.text, /RD\$/);
+  html = await (await ana.get('/portal/pagos')).text();
+  assert.match(html, new RegExp(`/portal/archivos/${q.doc_id}`));
+  assert.equal((await ana.get(`/portal/archivos/${q.doc_id}`)).status, 200);
+
   // Sign out ends the session
   await ana.post('/salir');
   assert.equal((await ana.get(caseUrl)).status, 302);

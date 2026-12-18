@@ -1,0 +1,35 @@
+<%- include('partials/top') %>
+<%
+  // Recibo de pago (src/routes/portal.js → /portal/casos/:id/recibo/:part, /portal/consultas/:id/recibo; src/billing.js).
+  const what = {
+    full: tr('Honorarios', 'Fee', 'Honorar'),
+    first: tr('Primera mitad de los honorarios', 'First half of the fee', 'Erste Hälfte des Honorars'),
+    second: tr('Segunda mitad de los honorarios', 'Second half of the fee', 'Zweite Hälfte des Honorars'),
+    advance: tr('Anticipo de los honorarios', 'Fee advance', 'Honorarvorschuss'),
+    share: tr('Saldo de los honorarios', 'Balance of the fee', 'Restbetrag des Honorars'),
+    consult: tr('Consulta con un abogado', 'Consultation with a lawyer', 'Beratung durch einen Anwalt oder eine Anwältin'),
+  }[rc.what];
+%>
+<section class="wrap narrow section ux4-record-page">
+  <p class="no-print"><a href="<%= back %>">← <%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></a></p>
+  <p class="no-print actions ux4-record-actions"><button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF', 'Drucken oder als PDF speichern') %></button></p>
+
+  <article class="record ux4-record receipt">
+    <p class="eyebrow"><%= firm.name %> · <%= L(firm.descriptor) %></p>
+    <h1><%= tr('Recibo de pago', 'Payment receipt', 'Zahlungsquittung') %></h1>
+    <p class="receipt-no"><%= tr('N.º', 'No.', 'Nr.') %> <strong><%= rc.no %></strong></p>
+    <p><%= tr('La firma recibió y confirmó el pago que se detalla abajo.', 'The firm received and confirmed the payment below.', 'Die Kanzlei hat die unten aufgeführte Zahlung erhalten und bestätigt.') %></p>
+
+    <dl class="kv">
+      <dt><%= tr('Recibido de', 'Received from', 'Erhalten von') %></dt><dd><%= client.name %><% if (inv && inv.billing_name && inv.billing_name !== client.name) { %><br><%= inv.billing_name %><% } %><% const tid = (inv && inv.billing_id) || client.billing_id; if (tid) { %><br><%= tid.length === 9 ? 'RNC' : tr('Cédula', 'Cédula', 'Cédula') %> <%= billing.showTaxId(tid) %><% } %></dd>
+      <dt><%= tr('Concepto', 'For', 'Verwendungszweck') %></dt><dd><%= what %><% if (locals.c) { %><br><%= service ? L(service.name) : c.service_id %> · <%= tr('caso', 'case', 'Fall') %> <%= c.ref %><% } else if (locals.k) { %><br><%= fmtDateTime(k.starts_at) %><% } %></dd>
+      <dt><%= tr('Monto', 'Amount', 'Betrag') %></dt><dd><strong class="receipt-amt"><%= money(rc.amount, rc.currency) %></strong></dd>
+      <dt><%= tr('Pago confirmado el', 'Payment confirmed on', 'Zahlung bestätigt am') %></dt><dd><%= fmtDate(rc.at) %></dd>
+      <dt><%= tr('Firma', 'Firm', 'Kanzlei') %></dt><dd><%= firm.name %><br><%= firm.address %></dd>
+    </dl>
+
+    <p class="hint"><%= tr('Este recibo deja constancia de un pago recibido. No es una factura con comprobante fiscal (NCF). Los impuestos y tasas del Estado de su trámite no están incluidos en los honorarios.', 'This receipt records a payment received. It is not an invoice with a fiscal voucher number (NCF). Government taxes and fees for your matter are not included in the fee.', 'Diese Quittung belegt eine erhaltene Zahlung. Sie ist keine Rechnung mit steuerlicher Belegnummer (NCF). Staatliche Steuern und Gebühren für Ihr Anliegen sind im Honorar nicht enthalten.') %></p>
+    <p class="hint no-print"><% if (inv && inv.done_at) { %>🧾 <%= tr('Su factura con NCF se envió el', 'Your invoice with an NCF was sent on', 'Ihre Rechnung mit NCF wurde gesendet am') %> <%= fmtDate(inv.done_at) %>.<% } else if (inv) { %>🧾 <%= tr('Pidió factura con NCF el', 'You asked for an invoice with an NCF on', 'Sie haben am') %> <%= fmtDate(inv.created_at) %><%= tr('.', '.', ' eine Rechnung mit NCF angefordert.') %><% } else { %><%= tr('¿Necesita factura con NCF? Pídala en', 'Need an invoice with an NCF? Ask for it in', 'Brauchen Sie eine Rechnung mit NCF? Fordern Sie sie an unter') %> <a href="/portal/pagos#pago-<%= rc.no %>"><%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></a>.<% } %></p>
+  </article>
+</section>
+<%- include('partials/bottom') %>

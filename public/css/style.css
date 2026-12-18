@@ -6014,3 +6014,16 @@ html.scan-open, html.scan-open body { overflow: hidden; }
   .ux7-date { flex-wrap: wrap; }
   .ux7-date > input { flex: 1 1 9rem; }
 }
+
+/* Mis pagos: a confirmed payment's receipt and its invoice with an NCF (views/partials/receipt-line.ejs) */
+.pay-lines .pl-docs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-top: .2rem; font-size: .92em; }
+.pay-lines .pl-doc { font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.pay-lines .pl-inv { color: var(--muted); }
+.pay-lines .pl-inv.is-done { color: #1f7a4d; }
+.inv-ask { flex-basis: 100%; }
+.inv-ask > summary { display: inline-flex; align-items: center; min-height: 32px; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.inv-ask[open] > summary { margin-bottom: .4rem; }
+.inv-form { background: var(--sand); border-radius: 12px; padding: .8rem .9rem; max-width: 30rem; }
+.inv-form .field { margin-bottom: .7rem; }
+.receipt .receipt-no { font-size: 1.05rem; margin: -.3rem 0 .8rem; }
+.receipt .receipt-amt { font-size: 1.25rem; }

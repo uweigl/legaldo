@@ -1,0 +1,30 @@
+<%# Under a confirmed payment in Mis pagos: its receipt, and the invoice with an NCF (asked for, sent, or the form to
+    ask for it). Locals: rc (src/billing.js receipt), inv (request or null), caseId or consultId, me (name, billing). %>
+<span class="pl-docs" id="pago-<%= rc.no %>">
+  <a class="pl-doc" href="<%= locals.caseId ? '/portal/casos/' + caseId + '/recibo/' + rc.part : '/portal/consultas/' + consultId + '/recibo' %>">🧾 <%= tr('Recibo', 'Receipt', 'Quittung') %> <%= rc.no %></a>
+  <% if (inv && inv.done_at) { %>
+    <% if (inv.doc_id) { %><a class="pl-doc" href="/portal/archivos/<%= inv.doc_id %>">📄 <%= tr('Factura con NCF', 'Invoice with NCF', 'Rechnung mit NCF') %></a><% } else { %><span class="pl-inv is-done">📄 <%= tr('Factura enviada el', 'Invoice sent on', 'Rechnung gesendet am') %> <%= fmtDate(inv.done_at) %></span><% } %>
+  <% } else if (inv) { %>
+    <span class="pl-inv">📄 <%= tr('Factura con NCF pedida el', 'Invoice with NCF requested on', 'Rechnung mit NCF angefordert am') %> <%= fmtDate(inv.created_at) %></span>
+  <% } else { %>
+    <details class="inv-ask">
+      <summary><%= tr('Pedir factura con NCF', 'Ask for an invoice with an NCF', 'Rechnung mit NCF anfordern') %></summary>
+      <form method="post" action="/portal/factura" class="form inv-form">
+        <%- csrfField %>
+        <% if (locals.caseId) { %><input type="hidden" name="case_id" value="<%= caseId %>"><input type="hidden" name="part" value="<%= rc.part %>"><% } else { %><input type="hidden" name="consult_id" value="<%= consultId %>"><% } %>
+        <input type="hidden" name="back" value="/portal/pagos#pago-<%= rc.no %>">
+        <div class="field">
+          <label for="bn-<%= rc.no %>"><%= tr('A nombre de', 'In the name of', 'Ausgestellt auf') %></label>
+          <input id="bn-<%= rc.no %>" name="billing_name" required minlength="3" maxlength="120" autocomplete="organization" value="<%= me.billing_name || me.name %>">
+          <p class="hint"><%= tr('Su nombre, o la razón social de su empresa.', 'Your name, or your company’s registered name.', 'Ihr Name oder der Name Ihres Unternehmens.') %></p>
+        </div>
+        <div class="field">
+          <label for="bi-<%= rc.no %>"><%= tr('RNC o cédula', 'RNC or cédula', 'RNC oder Cédula') %> <span class="optional"><%= tr('(si la factura debe llevarlo)', '(if the invoice must carry one)', '(falls die Rechnung eine braucht)') %></span></label>
+          <input id="bi-<%= rc.no %>" name="billing_id" inputmode="numeric" maxlength="16" pattern="[0-9 .\-]{9,16}" autocomplete="off" value="<%= me.billing_id ? billing.showTaxId(me.billing_id) : '' %>">
+          <p class="hint"><%= tr('RNC: 9 dígitos. Cédula: 11 dígitos.', 'RNC: 9 digits. Cédula: 11 digits.', 'RNC: 9 Ziffern. Cédula: 11 Ziffern.') %></p>
+        </div>
+        <button class="btn btn-small" type="submit"><%= tr('Pedir factura', 'Ask for the invoice', 'Rechnung anfordern') %></button>
+      </form>
+    </details>
+  <% } %>
+</span>

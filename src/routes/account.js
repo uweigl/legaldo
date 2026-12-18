@@ -161,7 +161,7 @@ function myData(user) {
   const services = require('../../config/services');
   const pay = require('../pay');
   const label = require('../format').helpers(user.lang === 'en' || user.lang === 'de' ? user.lang : 'es').eventLabel;
-  const u = get('SELECT name, email, phone, country, lang, created_at FROM users WHERE id = ?', user.id);
+  const u = get('SELECT name, email, phone, country, lang, billing_name, billing_id, created_at FROM users WHERE id = ?', user.id);
   const cases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY id', user.id).map((c) => {
     const s = services.allById[c.service_id];
     const p = c.quote_amount != null ? pay.plan(c) : null;
@@ -183,7 +183,9 @@ function myData(user) {
   const consultations = all('SELECT starts_at, mode, topic, status, pay_status, lang, created_at FROM consultations WHERE user_id = ? ORDER BY starts_at', user.id);
   const contacts = all('SELECT name, relation, contact, created_at FROM authorized_contacts WHERE user_id = ? ORDER BY id', user.id);
   const logins = all('SELECT * FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20', user.id);
-  return { exported_at: now(), firm: 'LeoDO', account: u, cases, consultations, authorized_people: contacts, recent_sign_ins: logins.map(({ user_id, id, ...x }) => x) };
+  const invoices = all(`SELECT r.billing_name, r.billing_id, r.created_at AS requested_at, r.done_at AS sent_at, c.ref AS case_ref, r.part, r.consultation_id
+                           FROM invoice_requests r LEFT JOIN cases c ON c.id = r.case_id WHERE r.user_id = ? ORDER BY r.id`, user.id);
+  return { exported_at: now(), firm: 'LeoDO', account: u, cases, consultations, invoice_requests: invoices, authorized_people: contacts, recent_sign_ins: logins.map(({ user_id, id, ...x }) => x) };
 }
 
 r.get('/cuenta/mis-datos.json', sec.requireAuth, (req, res) => {

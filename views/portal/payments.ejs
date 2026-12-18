@@ -43,7 +43,7 @@
       <strong><% if (p.advance) { %><%= p.pct %>%<% if (p.deal) { %> (<%= tr('mínimo', 'minimum', 'mindestens') %> <%= money(p.min, p.currency) %>)<% } %><% if (p.owed != null) { %> = <%= money(p.owed, p.currency) %><% } %><% } else { %><%= money(p.total, p.currency) %><% } %></strong></p>
     <ul class="pay-lines">
       <% it.lines.forEach((l) => { const [cls, txt] = badge(l.state, l.at); %>
-      <li class="<%= cls %>"><span class="pl-name"><%= lineName(l.key) %></span><strong class="pl-amt"><%= money(l.amount, p.currency) %></strong><span class="pl-state"><%= txt %></span></li>
+      <li class="<%= cls %>"><span class="pl-name"><%= lineName(l.key) %></span><strong class="pl-amt"><%= money(l.amount, p.currency) %></strong><span class="pl-state"><%= txt %></span><% if (l.rc) { %><%- include('../partials/receipt-line', { rc: l.rc, inv: l.inv, caseId: c.id }) %><% } %></li>
       <% }) %>
       <% if (p.advance && p.owed == null) { %><li class="is-later"><span class="pl-name"><%= p.deal ? tr('Saldo, al conocer el valor de la operación', 'Balance, once the value of the transaction is known', 'Restbetrag, sobald der Wert des Geschäfts feststeht') : tr('Saldo, solo si se recupera algo', 'Balance, only if something is recovered', 'Restbetrag, nur wenn etwas beigetrieben wird') %></span><strong class="pl-amt">—</strong><span class="pl-state"><%= tr('Más adelante', 'Later', 'Später') %></span></li><% } %>
     </ul>
@@ -67,7 +67,7 @@
   <h2 class="pay-h"><%= tr('Consultas', 'Consultations', 'Beratungen') %></h2>
   <ul class="pay-lines pay-consults">
     <% consults.forEach((k) => { const st = k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'reported' : k.status === 'cancelled' ? 'none' : 'due'; const [cls, txt] = st === 'none' ? ['is-later', tr('Cancelada', 'Cancelled', 'Abgesagt')] : badge(st, null); %>
-    <li class="<%= cls %>"><span class="pl-name"><%= fmtDateTime(k.starts_at) %></span><strong class="pl-amt"><%= money(firm.consultation.dop, 'DOP') %></strong><span class="pl-state"><%= txt %><% if (st === 'due' && k.status === 'requested') { %> · <a href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar', 'Pay', 'Bezahlen') %></a><% } %></span></li>
+    <li class="<%= cls %>"><span class="pl-name"><%= fmtDateTime(k.starts_at) %></span><strong class="pl-amt"><%= money(firm.consultation.dop, 'DOP') %></strong><span class="pl-state"><%= txt %><% if (st === 'due' && k.status === 'requested') { %> · <a href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar', 'Pay', 'Bezahlen') %></a><% } %></span><% if (k.rc) { %><%- include('../partials/receipt-line', { rc: k.rc, inv: k.inv, consultId: k.id }) %><% } %></li>
     <% }) %>
   </ul>
   <% } %>

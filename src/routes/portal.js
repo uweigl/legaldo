@@ -11,6 +11,7 @@ const { listSlots, isOpenSlot, expireHolds } = require('../slots');
 const { MODES } = require('../format');
 const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + Number(n).toLocaleString('en-US');   // for flash and Leo texts
 const { notify } = require('../notify');
+const billing = require('../billing');
 
 const r = express.Router();
 
@@ -215,9 +216,14 @@ r.get('/pagos', (req, res) => {
       state: c.balance_status === 'paid' ? 'paid' : c.balance_status === 'reported' ? 'reported' : p.phase === 'balance' ? 'due' : 'later',
       at: c.balance_status === 'paid' ? when(c.id, 'balance_paid') : null,
     });
+    // Each confirmed line gets its receipt, and the invoice request made for it, if any.
+    const rcs = billing.caseReceipts(c);
+    lines.forEach((l, i) => { l.rc = rcs.find((x) => x.part === i + 1) || null; if (l.rc) l.inv = billing.requestFor(req.user.id, { caseId: c.id, part: l.rc.part }); });
     return { c, p, t, lines, receipts, service: services.allById[c.service_id], accepted: Boolean(c.quote_accepted_at) };
   });
   const consults = all(`SELECT * FROM consultations WHERE user_id = ? AND (pay_status IN ('paid','reported') OR status IN ('requested','confirmed','done')) ORDER BY starts_at DESC`, req.user.id);
+  for (const k of consults) { k.rc = billing.consultReceipt(k, firm.consultation.dop); if (k.rc) k.inv = billing.requestFor(req.user.id, { consultId: k.id }); }
+  const me = get('SELECT name, billing_name, billing_id FROM users WHERE id = ?', req.user.id);
   // Totals per currency: confirmed so far, and due now (accepted cases only).
   const sums = {};
   const add = (cur, k, n) => { if (!n) return; sums[cur] = sums[cur] || { paid: 0, due: 0, checking: 0 }; sums[cur][k] += n; };
@@ -227,7 +233,7 @@ r.get('/pagos', (req, res) => {
     if (it.accepted && it.p.state === 'reported') add(it.p.currency || 'DOP', 'checking', it.p.due);
   }
   for (const k of consults) if (k.status !== 'cancelled') add('DOP', k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'checking' : 'due', k.pay_status === 'paid' || k.pay_status === 'reported' || k.status === 'requested' ? firm.consultation.dop : 0);
-  res.render('portal/payments', { title: res.locals.tr('Mis pagos', 'My payments', 'Meine Zahlungen'), items, consults, sums, services });
+  res.render('portal/payments', { title: res.locals.tr('Mis pagos', 'My payments', 'Meine Zahlungen'), items, consults, sums, services, me, billing });
 });
 
 function nowLine(caseId, unless) {
@@ -415,6 +421,47 @@ r.get('/casos/:id/contratacion', ownCase, (req, res) => {
   res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record', 'Mandatsnachweis'), c: req.case, service: services.allById[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
+// ---------- receipts and invoices (src/billing.js) ----------
+// A printable receipt for each payment the firm confirmed.
+const receiptView = (req, res, rc, extra) => res.render('receipt', {
+  title: res.locals.tr('Recibo de pago', 'Payment receipt', 'Zahlungsquittung') + ' ' + rc.no, rc, billing, client: get('SELECT name, email, billing_name, billing_id FROM users WHERE id = ?', req.user.id),
+  inv: billing.requestFor(req.user.id, extra.key), ...extra,
+});
+r.get('/casos/:id/recibo/:part', ownCase, (req, res) => {
+  const rc = billing.caseReceipts(req.case).find((x) => x.part === Number(req.params.part));
+  if (!rc) return res.status(404).render('error', { title: '404', code: 404 });
+  receiptView(req, res, rc, { c: req.case, service: services.allById[req.case.service_id], back: '/portal/pagos', key: { caseId: req.case.id, part: rc.part } });
+});
+r.get('/consultas/:id/recibo', ownConsult, (req, res) => {
+  const rc = billing.consultReceipt(req.consult, firm.consultation.dop);
+  if (!rc) return res.status(404).render('error', { title: '404', code: 404 });
+  receiptView(req, res, rc, { k: req.consult, back: '/portal/pagos', key: { consultId: req.consult.id } });
+});
+
+// The client asks for an invoice with an NCF for a confirmed payment, with the name and RNC or cédula it must carry.
+r.post('/factura', (req, res) => {
+  const caseId = Number(req.body.case_id) || null, consultId = Number(req.body.consult_id) || null, part = Number(req.body.part) === 2 ? 2 : 1;
+  let ok = false;
+  if (caseId) { const c = get('SELECT * FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id); ok = Boolean(c && billing.caseReceipts(c).some((x) => x.part === part)); }
+  else if (consultId) { const k = get('SELECT * FROM consultations WHERE id = ? AND user_id = ?', consultId, req.user.id); ok = Boolean(k && billing.consultReceipt(k, firm.consultation.dop)); }
+  const back = String(req.body.back || '').startsWith('/portal/') ? String(req.body.back) : '/portal/pagos';
+  if (!ok) return res.redirect(back);
+  const name = String(req.body.billing_name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  const tax = billing.cleanTaxId(req.body.billing_id);
+  if (name.length < 3 || !tax.ok) {
+    res.flash('error', name.length < 3 ? 'Escriba el nombre o la razón social que debe llevar la factura.' : 'El RNC tiene 9 dígitos y la cédula 11. Revise el número, o déjelo en blanco si la factura no lo necesita.',
+      name.length < 3 ? 'Enter the name or company name the invoice must carry.' : 'An RNC has 9 digits and a cédula 11. Check the number, or leave it blank if the invoice does not need one.',
+      name.length < 3 ? 'Geben Sie den Namen oder die Firma ein, auf die die Rechnung lauten soll.' : 'Eine RNC hat 9 Ziffern, eine Cédula 11. Prüfen Sie die Nummer oder lassen Sie das Feld leer, wenn die Rechnung keine braucht.');
+    return res.redirect(back);
+  }
+  const out = billing.request(req.user, { caseId, consultId, part, name, taxId: tax.value, now: now() });
+  if (!out.already) notify(cases.adminEmail(), 'invoice_requested', { ref: caseId ? get('SELECT ref FROM cases WHERE id = ?', caseId).ref : 'C-' + consultId, path: '/admin/cobros#facturas' });
+  res.flash('ok', out.already ? 'Esa factura ya está pedida. Se la enviamos aquí, en su Oficina Digital.' : 'Factura pedida. Se la enviamos aquí, en su Oficina Digital, y le avisamos.',
+    out.already ? 'That invoice is already requested. We will send it here, in your Digital Office.' : 'Invoice requested. We will send it here, in your Digital Office, and let you know.',
+    out.already ? 'Diese Rechnung ist bereits angefordert. Wir schicken sie Ihnen hier in Ihr Digitales Büro.' : 'Rechnung angefordert. Wir schicken sie Ihnen hier in Ihr Digitales Büro und geben Ihnen Bescheid.');
+  res.redirect(back);
+});
+
 // ---------- electronic signature ----------
 function signable(req, res, next) {
   const d = req.case.documents.find((x) => x.id === Number(req.params.docId));
@@ -524,12 +571,12 @@ r.post('/consulta', (req, res) => {
   res.redirect(`/portal/consultas/${k.id}/pago`);
 });
 
-const ownConsult = (req, res, next) => {
+function ownConsult(req, res, next) {
   const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ?`, Number(req.params.id), req.user.id);
   if (!k) { cases.discardFile(req); return res.status(404).render('error', { title: '404', code: 404 }); }
   req.consult = k;
   next();
-};
+}
 
 r.get('/consultas/:id/pago', ownConsult, (req, res) => {
   const k = req.consult;
