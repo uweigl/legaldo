@@ -1,0 +1,53 @@
+<%- include('../partials/top') %>
+<%# Embudo por servicio (GET /admin/embudo, src/funnel-stats.js). Counts only: nothing here names a person. %>
+<% const pct = (a, b) => (b && a <= b ? Math.round(a * 100 / b) + '%' : '–');   // over 100%: people came another way (a saved link, Leo), so no rate
+   const nameOf = (id) => id === '' ? tr('Sin servicio elegido', 'No service chosen') : (services.allById[id] ? L(services.allById[id].name) : id);
+   const STEPS = [['views', tr('Visitas a la página del servicio', 'Service page visits')], ['opened', tr('Abrieron el formulario', 'Opened the form')], ['sent', tr('Enviaron el caso', 'Sent the case')], ['docs', tr('Subieron un documento', 'Uploaded a document')], ['hired', tr('Contrataron', 'Hired')], ['paid', tr('Pago inicial confirmado', 'Starting payment confirmed')]];
+   const line = (t) => STEPS.map(([k, label], i) => ({ k, label, n: t[k], rate: i ? pct(t[k], t[STEPS[i - 1][0]]) : '' }));
+   const langName = { es: tr('Español', 'Spanish'), en: tr('Inglés', 'English'), de: tr('Alemán', 'German') }; %>
+<section class="wrap section fn-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>📊 <%= tr('Embudo por servicio', 'Funnel by service') %></h1>
+  <p class="hint"><%= tr('Dónde se quedan las personas entre la primera visita y el pago. Las visitas y los formularios abiertos se cuentan sin cookies y sin saber quién es; no cuentan los buscadores ni los abogados de la firma. Una persona que vuelve cuenta otra vez.', 'Where people stop between the first visit and payment. Visits and opened forms are counted without cookies and without knowing who it is; search robots and the firm’s lawyers are not counted. A returning person counts again.') %><% if (rep.countingSince) { %> <%= tr('Contando desde el', 'Counting since') %> <%= fmtDate(rep.countingSince) %>.<% } %></p>
+
+  <nav class="fn-period" aria-label="<%= tr('Periodo', 'Period') %>">
+    <% [7, 30, 90].forEach((d) => { %><a class="btn btn-small <%= d === rep.days ? '' : 'btn-ghost' %>" href="/admin/embudo?dias=<%= d %>" <%= d === rep.days ? 'aria-current=true' : '' %>><%= tr('Últimos ' + d + ' días', 'Last ' + d + ' days') %></a><% }) %>
+  </nav>
+
+  <section class="panel">
+    <h2><%= tr('Todos los servicios', 'All services') %></h2>
+    <ol class="fn-steps">
+      <% line(rep.total).forEach((x) => { %><li><span><%= x.label %></span><strong><%= x.n %></strong><% if (x.rate) { %><small><%= x.rate %></small><% } %></li><% }) %>
+    </ol>
+    <p class="hint"><%= tr('El porcentaje compara cada paso con el anterior. Los casos se cuentan desde los iniciados en el periodo, aunque hayan contratado después.', 'Each percentage compares a step with the one before. Cases are those started in the period, even if they hired later.') %></p>
+  </section>
+
+  <section class="panel">
+    <h2><%= tr('Por idioma de la página', 'By page language') %></h2>
+    <ul class="fn-langs">
+      <% Object.entries(rep.langs).forEach(([l, t]) => { %>
+        <li><strong><%= langName[l] %></strong>
+          <span><%= t.views %> <%= tr('visitas', 'visits') %> · <%= t.opened %> <%= tr('abrieron', 'opened') %> · <%= t.sent %> <%= tr('enviaron', 'sent') %> (<%= pct(t.sent, t.opened) %>) · <%= t.hired %> <%= tr('contrataron', 'hired') %> · <%= t.paid %> <%= tr('pagaron', 'paid') %></span></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2><%= tr('Por servicio', 'By service') %> <span class="count"><%= rep.rows.length %></span></h2>
+    <% if (!rep.rows.length) { %>
+      <p class="hint"><%= tr('Todavía no hay datos en este periodo.', 'No data in this period yet.') %></p>
+    <% } else { %>
+    <ul class="fn-rows">
+      <% rep.rows.slice(0, 60).forEach((r) => { %>
+        <li>
+          <% if (r.id) { %><a href="/servicios/<%= r.id %>"><strong><%= nameOf(r.id) %></strong></a><% } else { %><strong><%= nameOf(r.id) %></strong><% } %>
+          <span class="fn-mini"><% line(r).forEach((x, i) => { %><%= i ? ' → ' : '' %><span title="<%= x.label %>"><%= x.n %></span><% }) %></span>
+          <small><%= tr('visitas → abrieron → enviaron → documento → contrataron → pagaron', 'visits → opened → sent → document → hired → paid') %><% if (r.opened) { %> · <%= tr('enviaron', 'sent') %> <%= pct(r.sent, r.opened) %> <%= tr('de los que abrieron', 'of those who opened') %><% } %></small>
+        </li>
+      <% }) %>
+    </ul>
+    <% if (rep.rows.length > 60) { %><p class="hint"><%= tr('Se muestran los 60 con más casos.', 'Showing the 60 with the most cases.') %></p><% } %>
+    <% } %>
+  </section>
+</section>
+<%- include('../partials/bottom') %>

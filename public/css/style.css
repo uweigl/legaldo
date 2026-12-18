@@ -6166,3 +6166,13 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .co-form select { max-width: 100%; }
 .co-line { margin: 0.3rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
 .pd-co { font-weight: 600; }
+/* Embudo por servicio (Despacho) */
+.fn-period { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+.fn-steps { list-style: none; padding: 0; margin: 0.4rem 0; }
+.fn-steps li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: baseline; padding: 0.4rem 0; border-top: 1px solid var(--line, #e3e6ec); }
+.fn-steps li span { flex: 1 1 12rem; min-width: 0; }
+.fn-steps small, .fn-rows small { color: var(--muted, #5a6170); }
+.fn-langs, .fn-rows { list-style: none; padding: 0; margin: 0.4rem 0; }
+.fn-langs li, .fn-rows li { padding: 0.5rem 0; border-top: 1px solid var(--line, #e3e6ec); overflow-wrap: anywhere; }
+.fn-langs li span, .fn-rows small, .fn-mini { display: block; }
+.fn-mini { font-variant-numeric: tabular-nums; font-weight: 600; margin: 0.15rem 0; }

@@ -131,6 +131,7 @@ r.get('/servicios/:id', (req, res, next) => {
   if (gone) return res.redirect(301, '/servicios');   // retired (no subscriptions for now)
   // Unknown ids and the catch-all "otro" fall through to the normal 404.
   if (!s || s.id === 'otro' || !s.area) return next();
+  require('../funnel-stats').count(req, 'service_view', s.id);   // anonymous, for the Despacho's Embudo
   const { L, lang } = res.locals;
   const name = L(s.name);
   // "X en República Dominicana" reads well for short names; long names, or names that already speak of

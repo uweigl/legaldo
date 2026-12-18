@@ -107,6 +107,7 @@
           <li><span><%= label %></span><strong><%= n %></strong><% if (top) { %><small><%= Math.round(n * 100 / top) %>%</small><% } %></li>
         <% }) %>
       </ol>
+      <p class="hint"><a href="/admin/embudo">📊 <%= tr('Por servicio y por idioma, desde la primera visita', 'By service and language, from the first visit') %> →</a></p>
       <% if (owed) { %><p class="hint"><a href="/admin/cobros"><%= tr('Saldos por cobrar de casos terminados', 'Balances owed on finished cases') %></a>: <strong><%= owed %></strong></p><% } %>
       </details>
       <p class="quick-links">

@@ -273,6 +273,7 @@ r.get('/empezar', (req, res) => {
     form.renueva = rn.id;
     form.description = res.locals.tr(`Quiero renovar lo que Juris tramitó en mi caso ${rn.ref}.`, `I want to renew what Juris handled in my case ${rn.ref}.`, `Ich möchte verlängern, was Juris in meinem Fall ${rn.ref} erledigt hat.`);
   }
+  require('../funnel-stats').count(req, 'intake_open', service);   // anonymous, for the Despacho's Embudo
   intakeView(req, res, 200, form, [], { area, allServices: Boolean(req.query.todos) });
 });
 

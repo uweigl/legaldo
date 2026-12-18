@@ -301,6 +301,15 @@ db.exec(`CREATE TABLE IF NOT EXISTS company_members (
 db.exec('CREATE INDEX IF NOT EXISTS company_members_user ON company_members(user_id)');
 db.exec('CREATE INDEX IF NOT EXISTS company_members_co ON company_members(company_id)');
 addColumn('cases', 'company_id', 'INTEGER REFERENCES companies(id)');
+// Embudo por servicio (src/funnel-stats.js): anonymous counts per day, step, service and page language.
+db.exec(`CREATE TABLE IF NOT EXISTS funnel_daily (
+  day TEXT NOT NULL,
+  step TEXT NOT NULL,
+  service_id TEXT NOT NULL DEFAULT '',
+  lang TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, step, service_id, lang)
+)`);
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

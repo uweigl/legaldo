@@ -2066,3 +2066,24 @@ test('cuentas de empresa: the team shares the company cases and their notices, n
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
   assert.match(await (await law.get(`/admin/casos/${cid}`)).text(), /Caso de la empresa/);
 });
+
+test('embudo por servicio: anonymous visits and opened forms per service and language, robots and lawyers not counted', async () => {
+  const { get: g } = require('../src/db');
+  const before = (step, id) => (g('SELECT SUM(n) AS n FROM funnel_daily WHERE step = ? AND service_id = ?', step, id) || {}).n || 0;
+  const v0 = before('service_view', 'divorcio'), o0 = before('intake_open', 'divorcio');
+  const a = browser();
+  await a.get('/servicios/divorcio');
+  await a.get('/empezar?servicio=divorcio');
+  assert.equal(before('service_view', 'divorcio'), v0 + 1);
+  assert.equal(before('intake_open', 'divorcio'), o0 + 1);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.get('/servicios/divorcio');
+  assert.equal(before('service_view', 'divorcio'), v0 + 1, 'the firm’s own visits do not count');
+  assert.equal(require('../src/funnel-stats').BOT.test('Mozilla/5.0 (compatible; Googlebot/2.1)'), true);
+  const html = await (await law.get('/admin/embudo?dias=7')).text();
+  assert.match(html, /Embudo por servicio/);
+  assert.match(html, /Divorcio/);
+  // clients cannot open it
+  assert.notEqual((await a.get('/admin/embudo')).status, 200);
+});

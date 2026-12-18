@@ -538,6 +538,13 @@ r.get('/', (req, res) => {
   });
 });
 
+// Embudo por servicio (src/funnel-stats.js): visits, intakes opened, cases sent, documents, hired and paid,
+// per service and per language, for the last 7, 30 or 90 days.
+r.get('/embudo', (req, res) => {
+  const days = [7, 30, 90].includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
+  res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), services, ...viewHelpers(res) });
+});
+
 // ---------- messages: every conversation in one place ----------
 // The lawyer's inbox. A conversation is a case's thread; it "waits" while the last word is the client's.
 // Opening one shows the thread with its reply box beside the list (on a phone, instead of it).
