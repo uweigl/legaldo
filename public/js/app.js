@@ -1176,6 +1176,18 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       if (!seen() && !pill) { pill = el('button', 'new-pill', '💬 ' + list.dataset.new + ' ↓'); pill.type = 'button'; document.body.appendChild(pill); pill.addEventListener('click', () => { li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); pill.remove(); pill = null; }); }
     }
   };
+  // Read receipt under the latest message of this side: ✓ sent, ✓✓ seen by the other side.
+  const receipt = (r) => {
+    if (!r || !list.dataset.seenYes) return;
+    const li = list.querySelector('li[data-id="' + r.id + '"]'); if (!li) return;
+    const words = r.seen ? list.dataset.seenYes + (r.when ? ' · ' + r.when : '') : list.dataset.seenNo;
+    list.querySelectorAll('[data-msg-seen]').forEach((x) => { if (x.parentNode !== li) x.remove(); });
+    let p = li.querySelector('[data-msg-seen]');
+    if (!p) { p = el('p', 'msg-seen'); p.setAttribute('data-msg-seen', ''); li.append(p); }
+    if (p.dataset.words === words) return;
+    const mark = el('span', '', r.seen ? '✓✓' : '✓'); mark.setAttribute('aria-hidden', 'true');
+    p.textContent = ''; p.append(mark, document.createTextNode(' ' + words)); p.dataset.words = words; p.classList.toggle('is-seen', !!r.seen);
+  };
   const news = () => {
     if (document.querySelector('.case-news')) return;
     const p = el('p', 'case-news'); const a = el('a', 'btn btn-small', list.dataset.reload); a.href = location.pathname;
@@ -1187,7 +1199,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     busy = true;
     return fetch(list.dataset.thread + '?after=' + last, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then((r) => { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw 0; return r.json(); })
-      .then((j) => { j.messages.forEach(add); if (rev !== null && j.rev !== rev) news(); rev = j.rev; live.classList.remove('off'); wait = 12000; })
+      .then((j) => { j.messages.forEach(add); receipt(j.seen); if (rev !== null && j.rev !== rev) news(); rev = j.rev; live.classList.remove('off'); wait = 12000; })
       .catch(() => { live.classList.add('off'); wait = Math.min(wait * 2, 120000); })
       .then(() => { busy = false; });
   };

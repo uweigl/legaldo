@@ -5761,3 +5761,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .vt-list { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.7rem; }
 .vt-list li { overflow-wrap: anywhere; }
 .vt-list .hint { margin: 0.2rem 0 0; }
+
+/* Read receipts under the latest message of each side */
+.msg-seen { margin: .35rem 0 0; font-size: .82em; color: var(--muted, #5b6472); }
+.msg-seen span { letter-spacing: -.12em; margin-right: .2em; }
+.msg-seen.is-seen span { color: #1f7a4d; }

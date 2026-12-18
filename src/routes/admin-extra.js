@@ -482,6 +482,7 @@ r.get('/mensajes', (req, res) => {
     sel = require('../cases').loadCase(selId);
     if (!sel) return res.redirect('/admin/mensajes');
     sel.conv = every.find((x) => x.id === selId) || null;
+    require('../cases').markSeen(sel, req.user);
   }
   const link = (extra = {}) => '/admin/mensajes' + toQuery({ ver: ver === 'todas' ? 'todas' : '', quien: quien === 'todos' && team.length > 1 ? 'todos' : '', q, ...extra });
   res.render('admin/messages', {

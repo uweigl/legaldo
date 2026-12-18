@@ -136,6 +136,29 @@ function addDocument(c, uploader, file, label = null, signRequested = false) {
 function markRead(c, user) {
   const col = user.role === 'admin' ? 'unread_admin' : 'unread_client';
   if (c[col]) run(`UPDATE cases SET ${col} = 0 WHERE id = ?`, c.id);
+  markSeen(c, user);
+}
+
+function markSeen(c, user) {
+  // The conversation was on this side's screen: every message up to the latest counts as read.
+  const side = user.role === 'admin' ? 'firm' : 'client';
+  const top = (c.messages || []).reduce((n, m) => Math.max(n, m.id), 0);
+  if (top && (c[side + '_read_id'] || 0) < top) {
+    c[side + '_read_id'] = top; c[side + '_read_at'] = now();
+    run(`UPDATE cases SET ${side}_read_id = ?, ${side}_read_at = ? WHERE id = ?`, top, c[side + '_read_at'], c.id);
+  }
+}
+
+// What the other side has read of this side's own messages: the latest of ours, and whether they saw it.
+// Ours means the firm's for a lawyer (any lawyer's message) and the client's own for the client.
+function receipt(c, user) {
+  const firmSide = user.role === 'admin';
+  const ours = (c.messages || []).filter((m) => (m.author_role === 'admin') === firmSide);
+  const last = ours[ours.length - 1];
+  if (!last) return null;
+  const readId = firmSide ? c.client_read_id : c.firm_read_id;
+  const seen = (readId || 0) >= last.id;
+  return { id: last.id, seen, at: seen ? (firmSide ? c.client_read_at : c.firm_read_at) : null };
 }
 
 function leoText(m, lang) { try { const r = m.leo_reply ? JSON.parse(m.leo_reply) : null; return r ? (lang === 'es' ? r.es : r[lang] || r.en) : null; } catch (e) { return null; } }
@@ -153,8 +176,9 @@ function threadJson(req, res) {
     leo: leoText(m, req.lang),
   }));
   if (messages.some((m) => !m.mine)) markRead(c, req.user);
+  const rc = receipt(c, req.user);
   const docs = get('SELECT COUNT(*) AS n, COALESCE(SUM(signed_at IS NOT NULL), 0) AS s FROM documents WHERE case_id = ? AND removed_at IS NULL', c.id);
-  res.set('Cache-Control', 'no-store').json({ messages, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
+  res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { leoText, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };

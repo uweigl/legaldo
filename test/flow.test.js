@@ -1178,3 +1178,25 @@ test('video calls: short-lived relay passwords follow the TURN REST format, and 
   assert.equal(page.status, 200);
   assert.match(await page.text(), /data-vt/);
 });
+
+test('read receipts: each side sees whether the other has seen its latest message', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('visto@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  await c.post(`${caseUrl}/mensajes`, { body: 'Hola, tengo una pregunta.' });
+  assert.match(await (await c.get(caseUrl)).text(), /class="msg-seen" data-msg-seen>[^<]*<span aria-hidden="true">✓<\/span> Enviado/);
+  let j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
+  assert.equal(j.seen.seen, false);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.get(`/admin/casos/${id}`);
+  j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
+  assert.equal(j.seen.seen, true);
+  assert.match(await (await c.get(caseUrl)).text(), /msg-seen is-seen[^]*Visto en LeoDO/);
+  await law.post(`/admin/casos/${id}/mensajes`, { body: 'Con gusto. ¿Cuál es su pregunta?' });
+  assert.match(await (await law.get(`/admin/casos/${id}`)).text(), /el cliente aún no lo ha visto/);
+  await c.get(caseUrl);
+  const lj = await (await law.get(`/admin/casos/${id}/mensajes.json?after=0`)).json();
+  assert.equal(lj.seen.seen, true);
+  assert.match(await (await law.get(`/admin/mensajes?c=${id}`)).text(), /Visto por el cliente/);
+});

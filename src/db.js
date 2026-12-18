@@ -267,6 +267,11 @@ addColumn('users', 'law_phone', 'TEXT');
 addColumn('cases', 'msg_settled_id', 'INTEGER');
 // The firm's private note about a client (never shown to the client).
 addColumn('users', 'firm_note', 'TEXT');
+// Read receipts: the last message id each side has had on screen, and when.
+addColumn('cases', 'client_read_id', 'INTEGER');
+addColumn('cases', 'client_read_at', 'TEXT');
+addColumn('cases', 'firm_read_id', 'INTEGER');
+addColumn('cases', 'firm_read_at', 'TEXT');
 // Electronic signature of documents shared by the firm.
 addColumn('documents', 'sign_requested', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('documents', 'sha256', 'TEXT');
