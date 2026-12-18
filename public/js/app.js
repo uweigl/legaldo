@@ -673,6 +673,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // A link to share (Recomendar): one tap selects all of it
+  document.querySelectorAll('input[data-select-all]').forEach((i) => i.addEventListener('focus', () => i.select()));
+
   // Copy buttons for bank details
   if (navigator.clipboard) document.querySelectorAll('.copy').forEach((b) => {
     b.hidden = false;

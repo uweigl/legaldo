@@ -1976,3 +1976,31 @@ test('expediente final: a finished case has a printable record and all its docum
   assert.equal((await b.get(`${url}/expediente-final.zip`)).status, 404);
   assert.equal((await b.get(`${url}/expediente-final`)).status, 404);
 });
+
+test('recomendar: a client’s link notes who recommended a new client, for the firm only', async () => {
+  const a = browser();
+  await a.post('/empezar', intake('refiere@test.local'));
+  const page = await (await a.get('/portal/recomendar')).text();
+  const code = (page.match(/\/r\/([a-z0-9]{8})/) || [])[1];
+  assert.ok(code, 'the page shows the link');
+  assert.match(page, /No damos premios/);
+  assert.equal((await (await a.get('/portal/recomendar')).text()).match(/\/r\/([a-z0-9]{8})/)[1], code, 'the same link every time');
+  const b = browser();
+  let r = await b.get('/r/' + code);
+  assert.equal(r.status, 302);
+  await b.post('/empezar', intake('recomendado@test.local'));
+  const nu = get('SELECT id, referred_by FROM users WHERE email = ?', 'recomendado@test.local');
+  const ref = get('SELECT id FROM users WHERE email = ?', 'refiere@test.local');
+  assert.equal(nu.referred_by, ref.id);
+  // an unknown code sets nothing
+  const c = browser();
+  await c.get('/r/zzzzzzzz');
+  await c.post('/empezar', intake('sin-ref@test.local'));
+  assert.equal(get('SELECT referred_by FROM users WHERE email = ?', 'sin-ref@test.local').referred_by, null);
+  // the firm sees it on both client pages; the client who shared the link does not see who used it
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get(`/admin/clientes/${nu.id}`)).text(), new RegExp(`Le recomendó <a href="/admin/clientes/${ref.id}"`));
+  assert.match(await (await law.get(`/admin/clientes/${ref.id}`)).text(), /Recomendó a 1 cliente/);
+  assert.doesNotMatch(await (await a.get('/portal/recomendar')).text(), /recomendado@test/);
+});

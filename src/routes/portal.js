@@ -215,6 +215,13 @@ r.get('/buscar', (req, res) => {
   res.render('portal/search', { title: res.locals.tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen'), q, found: q ? os.search(req.user.id, q) : null, hl: os.highlight, services });
 });
 
+// Recomendar Juris (src/referrals.js): the client's own link. No rewards; the client is never told who used it.
+r.get('/recomendar', (req, res) => {
+  const code = require('../referrals').codeFor(req.user.id);
+  if (!code) return res.redirect('/portal');
+  res.render('portal/refer', { title: res.locals.tr('Recomendar ' + firm.name, 'Recommend ' + firm.name, firm.name + ' empfehlen'), link: require('../notify').BASE_URL + '/r/' + code });
+});
+
 r.get('/pagos', (req, res) => {
   const rows = all('SELECT * FROM cases WHERE user_id = ? AND quote_amount IS NOT NULL ORDER BY id DESC', req.user.id);
   const when = (caseId, kind) => { const e = get('SELECT created_at FROM case_events WHERE case_id = ? AND kind = ? ORDER BY id DESC LIMIT 1', caseId, kind); return e ? e.created_at : null; };

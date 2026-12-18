@@ -1,0 +1,26 @@
+<%- include('../partials/top') %>
+<%# Recomendar Juris (GET /portal/recomendar, src/referrals.js). No rewards; the client never learns who used the link. %>
+<% const msg = tr('Le recomiendo ' + firm.name + ', la firma de abogados digital de la República Dominicana: ', 'I recommend ' + firm.name + ', the digital law firm of the Dominican Republic: ', 'Ich empfehle ' + firm.name + ', die digitale Anwaltskanzlei der Dominikanischen Republik: ') + link; %>
+<section class="wrap narrow section md-page ref-page">
+  <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <h1>💌 <%= tr('Recomendar ' + firm.name, 'Recommend ' + firm.name, firm.name + ' empfehlen') %></h1>
+  <p><%= tr('Si conoce a alguien que necesita un abogado en la República Dominicana, puede enviarle su enlace. Así sabemos que llegó por usted.', 'If you know someone who needs a lawyer in the Dominican Republic, you can send them your link. That way we know they came through you.', 'Wenn Sie jemanden kennen, der in der Dominikanischen Republik einen Anwalt braucht, können Sie ihm Ihren Link senden. So wissen wir, dass er über Sie kam.') %></p>
+
+  <div class="panel ref-box">
+    <label for="ref-link"><%= tr('Su enlace', 'Your link', 'Ihr Link') %></label>
+    <input id="ref-link" type="text" value="<%= link %>" readonly data-select-all>
+    <p class="actions">
+      <button type="button" class="btn copy" data-copy="<%= link %>" data-done="<%= tr('¡Copiado!', 'Copied!', 'Kopiert!') %>" hidden><%= tr('Copiar el enlace', 'Copy the link', 'Link kopieren') %></button>
+      <a class="btn btn-ghost" href="https://wa.me/?text=<%= encodeURIComponent(msg) %>" rel="noopener" target="_blank">WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:?subject=<%= encodeURIComponent(firm.name) %>&amp;body=<%= encodeURIComponent(msg) %>"><%= tr('Correo', 'Email', 'E-Mail') %></a>
+    </p>
+  </div>
+
+  <h2><%= tr('Bueno saber', 'Good to know', 'Gut zu wissen') %></h2>
+  <ul class="ref-notes">
+    <li><%= tr('No damos premios, descuentos ni comisiones por recomendar. Lo agradecemos, y nada más.', 'We give no rewards, discounts or commissions for recommendations. We are grateful, and that is all.', 'Für Empfehlungen gibt es keine Prämien, Rabatte oder Provisionen. Wir sind dankbar, mehr nicht.') %></li>
+    <li><%= tr('No le diremos quién usó su enlace ni qué caso tiene: lo que nos cuenta cada persona es confidencial.', 'We will not tell you who used your link or what their case is: what each person tells us is confidential.', 'Wir sagen Ihnen nicht, wer Ihren Link genutzt hat oder worum es in seinem Fall geht: Was uns jede Person anvertraut, ist vertraulich.') %></li>
+    <li><%= tr('Sus propios casos tampoco se comparten con nadie por esto.', 'Your own cases are not shared with anyone because of this either.', 'Auch Ihre eigenen Fälle werden dadurch mit niemandem geteilt.') %></li>
+  </ul>
+</section>
+<%- include('../partials/bottom') %>

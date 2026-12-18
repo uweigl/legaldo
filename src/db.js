@@ -273,6 +273,10 @@ addColumn('users', 'law_phone', 'TEXT');
 addColumn('cases', 'msg_settled_id', 'INTEGER');
 // The firm's private note about a client (never shown to the client).
 addColumn('users', 'firm_note', 'TEXT');
+// Recomendar Juris (src/referrals.js): the client's own link code, and who recommended a new client.
+addColumn('users', 'ref_code', 'TEXT');
+addColumn('users', 'referred_by', 'INTEGER REFERENCES users(id)');
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS users_ref_code ON users(ref_code)');
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

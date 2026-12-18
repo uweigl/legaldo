@@ -35,7 +35,8 @@ function readAccount(body) {
   return { v, password, errors };
 }
 
-function insertUser(v, password, lang) {
+function insertUser(v, password, req, res) {
+  const lang = req.lang;
   const { id } = run(
     'INSERT INTO users (email, password_hash, name, phone, country, lang, created_at) VALUES (?,?,?,?,?,?,?)',
     v.email,
@@ -46,6 +47,7 @@ function insertUser(v, password, lang) {
     lang,
     now()
   );
+  require('../referrals').note(id, req, res);   // opened a client's Recomendar link: the firm notes who recommended them
   const lawyer_id = require('../lawyers').assign(id);   // every client has their own lawyer from the start
   return { id, ...v, role: 'client', lawyer_id };
 }
@@ -150,6 +152,13 @@ r.post('/ingresar', (req, res) => {
   res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
 });
 
+// A client's Recomendar link: remember it for a month, then show the home page. Nothing is shown to the visitor about who sent it.
+r.get('/r/:code', (req, res) => {
+  const refs = require('../referrals');
+  if (!req.user && refs.byCode(req.params.code)) res.cookie(refs.COOKIE, req.params.code, sec.cookieOpts({ maxAge: refs.DAYS * 864e5 }));
+  res.redirect('/');
+});
+
 r.get('/registro', (req, res) => {
   if (req.user) return res.redirect('/portal');
   res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next: clean(req.query.next, 300), form: {}, errors: [] });
@@ -165,7 +174,7 @@ r.post('/registro', (req, res) => {
     errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
   if (errors.length)
     return res.status(400).render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next, form: v, errors });
-  const u = insertUser(v, password, req.lang);
+  const u = insertUser(v, password, req, res);
   sec.createSession(res, u.id);
   const lw = u.lawyer_id && get('SELECT name FROM users WHERE id = ?', u.lawyer_id);
   if (lw) res.flash('ok', 'Su cuenta está creada. ' + lw.name + ' le acompañará en Juris: vea sus datos en su Oficina Digital.', 'Your account is created. ' + lw.name + ' will be your lawyer at Juris: see their details in your Digital Office.', 'Ihr Konto ist erstellt. ' + lw.name + ' betreut Sie bei Juris: Die Kontaktdaten finden Sie in Ihrem Digitalen Büro.');
@@ -204,7 +213,7 @@ r.post('/consulta', (req, res) => {
   if (req.body.consent !== 'on')
     errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
   if (errors.length) return bookView(req, res, 400, form, errors, account.errors.some((e) => e.exists));
-  const user = insertUser(account.v, account.password, req.lang);
+  const user = insertUser(account.v, account.password, req, res);
   const out = slots.book(user, { ...f, phone: f.call_phone });
   sec.createSession(res, user.id);
   if (out.error) {   // the time went in the instant between the check and the hold: the account stays, the visitor picks again
@@ -275,7 +284,7 @@ r.post('/empezar', (req, res) => {
 
   let user = req.user;
   if (!user) {
-    user = insertUser(account.v, account.password, req.lang);
+    user = insertUser(account.v, account.password, req, res);
     sec.createSession(res, user.id);
   }
   const id = cases.createCase(user, form.service, form.description);
