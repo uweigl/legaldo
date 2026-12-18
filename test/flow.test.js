@@ -462,6 +462,26 @@ test('notifications go to the right person without case details', async () => {
   assert.equal(res.status, 302);
 });
 
+test('a client can turn off optional notices by email; the important ones still go out', async () => {
+  const { outbox } = require('../src/notify');
+  const c = browser();
+  const id = (await c.post('/empezar', intake('quiet@test.local'))).headers.get('location').split('/').pop();
+  let html = await (await c.get('/cuenta')).text();
+  assert.match(html, /name="messages_email" checked/);                       // everything on by default
+  await c.post('/cuenta/avisos', { messages_push: 'on', news_email: 'on', news_push: 'on', reminders_email: 'on', reminders_push: 'on' });
+  html = await (await c.get('/cuenta')).text();
+  assert.doesNotMatch(html, /name="messages_email" checked/);
+  assert.match(html, /name="messages_push" checked/);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let sent = outbox.length;
+  await law.post(`/admin/casos/${id}/mensajes`, { body: 'Hola, ¿me confirma un dato?' });
+  assert.ok(!outbox.slice(sent).some((m) => m.to === 'quiet@test.local'));     // no email for a message
+  sent = outbox.length;
+  await browser().post('/recuperar', { email: 'quiet@test.local' });
+  assert.ok(outbox.slice(sent).some((m) => m.to === 'quiet@test.local' && m.key === 'password_reset'));
+});
+
 test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });

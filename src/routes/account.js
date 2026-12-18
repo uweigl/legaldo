@@ -69,6 +69,7 @@ r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
 
 const accountView = (req, res, status, errors, form = {}) =>
   res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form,
+    notices: { groups: require('../notice-prefs').GROUPS, settings: require('../notice-prefs').settings(req.user.notice_prefs) },
     law: req.user.role === 'admin' ? get('SELECT law_title, bar_no, law_langs, law_bio, law_email, law_phone FROM users WHERE id = ?', req.user.id) : null, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
     logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
     sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
@@ -114,6 +115,13 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
   if (section === 'prefs') res.flash('ok', 'Preferencias guardadas.', 'Preferences saved.', 'Einstellungen gespeichert.');
   else res.flash('ok', 'Datos actualizados.', 'Details updated.', 'Daten aktualisiert.');
   res.redirect(section === 'prefs' ? '/cuenta#preferencias' : '/cuenta');
+});
+
+// Which optional notices the client wants, by email and on the installed app (src/notice-prefs.js).
+r.post('/cuenta/avisos', sec.requireAuth, (req, res) => {
+  run('UPDATE users SET notice_prefs = ? WHERE id = ?', require('../notice-prefs').fromForm(req.body), req.user.id);
+  res.flash('ok', 'Listo: le avisaremos como eligió.', 'Done: we will notify you the way you chose.', 'Erledigt: Wir benachrichtigen Sie so, wie Sie es gewählt haben.');
+  res.redirect('/cuenta#avisos');
 });
 
 r.post('/cuenta/clave', sec.requireAuth, (req, res) => {

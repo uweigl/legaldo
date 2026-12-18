@@ -210,7 +210,8 @@ const outbox = []; // filled in tests only
 function notify(to, key, p = {}) {
   const t = T[key];
   if (!to || !t) return;
-  const u = get('SELECT id, role, lang FROM users WHERE email = ?', to);
+  const u = get('SELECT id, role, lang, notice_prefs FROM users WHERE email = ?', to);
+  const prefs = require('./notice-prefs');
   // German texts not written yet fall back to English
   // Someone without an account yet (an invitation) gets the language of the person who wrote to them.
   const want = u ? u.lang : p.lang;
@@ -232,7 +233,9 @@ function notify(to, key, p = {}) {
 
   // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
   // A password reset stays email only: it is a link for whoever holds the mailbox.
-  if (u && key !== 'password_reset') require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
+  if (u && key !== 'password_reset' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
+  // The client turned this kind of notice off by email (Mi cuenta → Avisos).
+  if (u && !prefs.allowed(u, key, 'email')) return;
   if (TEST) return void outbox.push({ to, key, subject, text, url });
   if (!transport) {
     // Outside production, print the whole message so links (e.g. password reset) can be used.

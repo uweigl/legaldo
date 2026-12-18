@@ -6125,3 +6125,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .dv-nav[hidden] { display: none; }
 @media (max-width: 359px) { .dv-dl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .dv-bar { padding: 0.5rem; } }
 @media (prefers-reduced-motion: reduce) { .dv-img { transition: none; } }
+/* Mi cuenta → Avisos: one group per row, its two channels side by side */
+.np-group { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0 0 0.7rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.np-group legend { padding: 0 0.3rem; }
+.np-group legend .hint { display: block; font-weight: 400; margin: 0.1rem 0 0; }
+.np-group .check { margin: 0.3rem 0 0; }

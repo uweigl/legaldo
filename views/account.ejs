@@ -4,7 +4,7 @@
   const f = locals.form || {};
   const val = (k) => (f[k] !== undefined ? f[k] : (user[k] || ''));
   const full = isClient && contacts.length >= maxContacts;
-  const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')], ['clave', tr('Contraseña', 'Password', 'Passwort')]]
+  const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')]].concat(isClient ? [['avisos', tr('Avisos', 'Notices', 'Benachrichtigungen')]] : []).concat([['clave', tr('Contraseña', 'Password', 'Passwort')]])
     .concat(isClient ? [['contactos', tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen')]] : [])
     .concat([['actividad', tr('Actividad', 'Activity', 'Aktivität')]]);
 %>
@@ -139,6 +139,24 @@
       <div><button class="btn" type="submit"><%= tr('Guardar preferencias', 'Save preferences', 'Einstellungen speichern') %></button></div>
     </fieldset>
   </form>
+
+  <% if (isClient) { const np = notices.settings; %>
+  <form method="post" action="/cuenta/avisos" class="form" id="avisos">
+    <%- csrfField %>
+    <fieldset>
+      <legend><h2><%= tr('Avisos', 'Notices', 'Benachrichtigungen') %></h2></legend>
+      <p class="hint"><%= tr('Elija cómo quiere enterarse. Los correos y avisos nunca llevan detalles del caso. Siempre le avisamos de lo importante: su contraseña, pagos, consultas, documentos para firmar y videollamadas.', 'Choose how you want to hear. Emails and notices never carry case details. We always tell you about what matters: your password, payments, consultations, documents to sign and video calls.', 'Wählen Sie, wie Sie informiert werden möchten. E-Mails und Benachrichtigungen enthalten nie Einzelheiten zum Fall. Über Wichtiges informieren wir Sie immer: Ihr Passwort, Zahlungen, Beratungen, Dokumente zum Unterschreiben und Videoanrufe.') %></p>
+      <% Object.entries(notices.groups).forEach(([g, x]) => { %>
+      <fieldset class="field np-group"><legend><strong><%= L(x.name) %></strong> <span class="hint"><%= L(x.hint) %></span></legend>
+        <label class="check"><input type="checkbox" name="<%= g %>_email"<%= np[g].email ? ' checked' : '' %>> <span>✉️ <%= tr('Por correo', 'By email', 'Per E-Mail') %></span></label>
+        <label class="check"><input type="checkbox" name="<%= g %>_push"<%= np[g].push ? ' checked' : '' %>> <span>📲 <%= tr('Aviso en la app', 'App notice', 'Benachrichtigung in der App') %></span></label>
+      </fieldset>
+      <% }) %>
+      <p class="hint"><%= tr('Los avisos en la app llegan cuando la instaló y los activó:', 'App notices arrive once you installed the app and turned them on:', 'App-Benachrichtigungen kommen, sobald Sie die App installiert und sie eingeschaltet haben:') %> <a href="/portal/app"><%= tr('la app y los avisos', 'the app and notices', 'App und Benachrichtigungen') %></a>.</p>
+      <div><button class="btn" type="submit"><%= tr('Guardar avisos', 'Save notices', 'Benachrichtigungen speichern') %></button></div>
+    </fieldset>
+  </form>
+  <% } %>
 
   <form method="post" action="/cuenta/clave" class="form" id="clave">
     <%- csrfField %>
