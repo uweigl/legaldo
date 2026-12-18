@@ -1436,6 +1436,65 @@ test('extra document requests: the lawyer adds a paper to the client\'s list; th
   assert.equal(get('SELECT cancelled_at FROM doc_requests WHERE id = ?', x.id).cancelled_at, null);
 });
 
+test('family access: the client invites someone they trust, who signs up with that email and follows the case', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('duena@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const { run } = require('../src/db');
+  const owner = get('SELECT id FROM users WHERE email = ?', 'duena@test.local');
+  run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', id, owner.id, 'Mensaje privado sobre el dinero', new Date().toISOString());
+  const { outbox } = require('../src/notify');
+  let before = outbox.length;
+  // Own email and bad email are refused.
+  await c.post(`/portal/casos/${id}/familia`, { name: 'Yo', email: 'duena@test.local' });
+  await c.post(`/portal/casos/${id}/familia`, { name: 'X', email: 'no-es-correo' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_shares WHERE case_id = ?', id).n, 0);
+  await c.post(`/portal/casos/${id}/familia`, { name: 'Rosa', email: 'Hermana@Test.local', relation: 'hermana', can_upload: '1' });
+  const sh = get('SELECT * FROM case_shares WHERE case_id = ?', id);
+  assert.equal(sh.email, 'hermana@test.local'); assert.equal(sh.can_upload, 1);
+  const mail = outbox.slice(before).find((m) => m.to === 'hermana@test.local');
+  assert.ok(mail && mail.key === 'share_invite' && !/SRL|socios/.test(mail.text + mail.subject));
+  assert.match(await (await c.get(caseUrl)).text(), /id="familia"[^]*Rosa[^]*invitación enviada/);
+  // Signed out, the invitation explains; another account cannot take it.
+  const rosa = browser();
+  assert.match(await (await rosa.get('/invitacion/' + sh.token)).text(), /hermana@test\.local/);
+  assert.equal((await rosa.get('/invitacion/' + 'f'.repeat(48))).status, 404);
+  const intruder = browser();
+  await intruder.post('/registro', account('intruso@test.local'));
+  assert.equal((await intruder.get('/invitacion/' + sh.token)).status, 403);
+  assert.equal((await intruder.get(`/portal/compartidos/${id}`)).status, 404);
+  // Rosa creates her account with the invited email and lands on the shared case.
+  await rosa.post('/registro', { ...account('hermana@test.local'), next: '/invitacion/' + sh.token });
+  const go = await rosa.get('/invitacion/' + sh.token);
+  assert.equal(go.headers.get('location'), `/portal/compartidos/${id}`);
+  const page = await (await rosa.get(`/portal/compartidos/${id}`)).text();
+  assert.match(page, /Caso de Ana que usted sigue/);
+  assert.doesNotMatch(page, /Mensaje privado|RD\$/);
+  assert.match(await (await rosa.get('/portal')).text(), new RegExp(`href="/portal/compartidos/${id}"`));
+  // She cannot open the owner's own case page or act on it.
+  assert.equal((await rosa.get(caseUrl)).status, 404);
+  // She uploads a missing document into its slot; the owner is told without details.
+  before = outbox.length;
+  const csrf = /name="_csrf" value="([^"]+)"/.exec(page)[1];
+  const slot = /name="slot" value="(\d+)"/.exec(page)[1];
+  assert.equal((await rosa.upload(`/portal/compartidos/${id}/documentos`, 'cedula.pdf', '%PDF-1.4 rosa', { csrf, fields: { slot } })).status, 302);
+  const doc = get('SELECT * FROM documents WHERE case_id = ? AND label = ?', id, 'req:' + slot);
+  assert.ok(doc);
+  assert.ok(outbox.slice(before).some((m) => m.to === 'duena@test.local' && m.key === 'share_uploaded'));
+  assert.equal((await rosa.get('/portal/archivos/' + doc.id)).status, 200);
+  // View-only: no upload.
+  run('UPDATE case_shares SET can_upload = 0 WHERE id = ?', sh.id);
+  assert.doesNotMatch(await (await rosa.get(`/portal/compartidos/${id}`)).text(), /compartidos\/\d+\/documentos/);
+  assert.equal((await rosa.upload(`/portal/compartidos/${id}/documentos`, 'b.pdf', '%PDF-1.4 b', { csrf, fields: { slot } })).status, 403);
+  // The lawyer sees who has access; the owner removes it and the door closes.
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get(`/admin/casos/${id}`)).text(), /Personas de confianza del cliente[^]*Rosa/);
+  await c.post(`/portal/casos/${id}/familia`, { action: 'remove', share: String(sh.id) });
+  assert.equal((await rosa.get(`/portal/compartidos/${id}`)).status, 404);
+  assert.equal((await rosa.get('/portal/archivos/' + doc.id)).status, 404);
+});
+
 test('search my office: the client finds words in their own cases, messages and documents, accent-blind, never another client\'s', async () => {
   const c = browser();
   const caseUrl = (await c.post('/empezar', intake('busca@test.local'))).headers.get('location').split('#')[0];

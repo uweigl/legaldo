@@ -2312,8 +2312,34 @@ for (const s of list) if (NOT_OFFERED.has(s.id)) s.retired = true;
 // Services merged into another: the old one is retired and its links lead to the one kept.
 const MERGED = { 'adolescentes-penal': 'adolescente-penal' };
 for (const s of list) if (MERGED[s.id]) { s.retired = true; s.mergedInto = MERGED[s.id]; }
+// Within each area, the services people need most often come first: every list (catalogue, area pages,
+// intake picker, related services) shows them in this order, the rest after them in their written order.
+// Judgement and public figures until the firm has its own case counts; reasons and sources in docs/service-order.md.
+const MOST_NEEDED = {
+  formar: ['srl', 'persona-fisica', 'nombre-comercial', 'rnc', 'eirl', 'formalizacion-negocio', 'asfl', 'regimen-simplificado'],
+  operar: ['cumplimiento', 'modificacion', 'actas', 'ncf', 'certificaciones', 'licencias', 'empleador', 'disolucion'],
+  pi: ['marca', 'busqueda-marca', 'marca-gestion', 'derecho-autor', 'dominio', 'software', 'marca-objecion'],
+  contratos: ['contrato', 'cobro', 'pagare', 'laboral', 'vehiculo', 'reconocimiento-deuda', 'acuerdo-transaccional', 'declaracion-jurada'],
+  inmobiliario: ['compraventa', 'titulo', 'alquiler', 'desalojo', 'deslinde', 'duplicado-titulo', 'promesa-venta', 'hipoteca'],
+  familia: ['divorcio', 'hijos', 'viaje-menor', 'actas-civil', 'paternidad', 'divorcio-contencioso', 'union-libre', 'declaracion-tardia'],
+  patrimonio: ['sucesion', 'poder', 'testamento', 'traspaso-inmueble-heredado', 'particion-amigable', 'impuesto-sucesoral', 'bienes-fallecido'],
+  migracion: ['residencia-temporal', 'residencia-renovacion', 'nacionalidad-descendencia', 'residencia-inversion', 'permiso-trabajo', 'matrimonio-extranjero', 'cedula-extranjero', 'visa-turista-invitacion'],
+  trabajo: ['prestaciones-reclamo', 'despido-revision', 'salarios-atrasados', 'accidente-trabajo', 'acuerdo-salida', 'acoso-laboral', 'empleador-no-paga-tss', 'pension-afp'],
+  reclamos: ['accidente-transito', 'consumidor', 'deudas', 'defensa-penal', 'demanda-civil', 'banco-reclamo', 'seguro-reclamo', 'vecinos'],
+  inversion: ['due-diligence', 'inversion-registro', 'impuestos-diaspora', 'confotur', 'alquiler-vacacional', 'cuenta-bancaria', 'impuestos-personales'],
+  exterior: ['apostilla', 'documento-extranjero', 'antecedentes', 'cedula-pasaporte', 'firma-desde-exterior', 'traduccion', 'solteria'],
+  planes: ['consulta-inicial', 'consulta-urgente', 'segunda-opinion', 'chequeo-legal', 'acompanamiento-firma'],
+};
+// Each area is reordered inside the places it already holds in the list, so other areas do not move.
+for (const area of Object.keys(MOST_NEEDED)) {
+  const rank = (x) => { const r = MOST_NEEDED[area].indexOf(x.id); return r < 0 ? 999 : r; };
+  const slots = [], items = [];
+  list.forEach((x, k) => { if (x.area === area) { slots.push(k); items.push(x); } });
+  const sorted = items.map((x, k) => [x, k]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map((p) => p[0]);
+  slots.forEach((k, j) => { list[k] = sorted[j]; });
+}
 const allById = Object.fromEntries(list.map((s) => [s.id, s]));
 const offered = list.filter((s) => !s.retired);
 const byId = Object.fromEntries(offered.map((s) => [s.id, s]));
 
-module.exports = { areas, list: offered, byId, allById };
+module.exports = { areas, list: offered, byId, allById, MOST_NEEDED };

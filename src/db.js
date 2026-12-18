@@ -293,6 +293,23 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
   reminded_at TEXT
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
+// Family access (src/case-shares.js): someone the client invited to follow one case.
+db.exec(`CREATE TABLE IF NOT EXISTS case_shares (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  owner_id INTEGER NOT NULL REFERENCES users(id),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  relation TEXT,
+  can_upload INTEGER NOT NULL DEFAULT 0,
+  token TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL,
+  user_id INTEGER REFERENCES users(id),
+  accepted_at TEXT,
+  revoked_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS case_shares_case ON case_shares(case_id)');
+db.exec('CREATE INDEX IF NOT EXISTS case_shares_user ON case_shares(user_id)');
 // Documents the lawyer asked for beyond the service's list: each one is a slot of the case's checklist
 // (slot number 1000 + id, files labelled req:<slot>), with its own upload box for the client.
 db.exec(`CREATE TABLE IF NOT EXISTS doc_requests (

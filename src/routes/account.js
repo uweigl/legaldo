@@ -175,6 +175,7 @@ function myData(user) {
         .map((m) => ({ created_at: m.created_at, author: m.author, body: m.body, leo: (() => { try { const r = JSON.parse(m.leo_reply || 'null'); return r ? r.es : undefined; } catch (e) { return undefined; } })() })),
       documents: all(`SELECT d.original_name AS name, d.created_at, CASE WHEN u.role = 'admin' THEN 'Juris' ELSE 'cliente' END AS from_who,
                              d.signed_at, d.signed_name, d.removed_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? ORDER BY d.id`, c.id),
+      trusted_people: all('SELECT name, email, relation, can_upload, created_at, accepted_at FROM case_shares WHERE case_id = ? AND revoked_at IS NULL', c.id),
       renewals: all('SELECT due_on, service_id, note, created_at, started_case_id FROM case_renewals WHERE case_id = ? AND cancelled_at IS NULL ORDER BY due_on', c.id),
       // The case history exactly as the client sees it on the case page.
       history: all(`SELECT kind, status, body, created_at FROM case_events WHERE case_id = ? ORDER BY id`, c.id)

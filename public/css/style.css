@@ -6067,3 +6067,13 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .req-extra { margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
 .req-extra small { color: var(--gold-deep, #8a6a00); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; }
 .req-extra-f { display: inline; margin: 0; }
+
+/* Family access (src/case-shares.js) */
+.shr-list { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.4rem; }
+.shr-list li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: baseline; justify-content: space-between; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); min-width: 0; overflow-wrap: anywhere; }
+.shr-list li > span { display: grid; min-width: 0; }
+.shr-list small { color: var(--muted, #5a6472); }
+.shr-list form { margin: 0; }
+.shr-form input:not([type='checkbox']) { width: 100%; }
+.shr-ref { font-size: 0.6em; color: var(--muted, #5a6472); font-weight: 500; }
+.inv-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }

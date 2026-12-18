@@ -55,6 +55,12 @@
   <% const side = () => { %>
   <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
     <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
+    <% if (followed.length) { %>
+    <section class="panel pd-block shr-followed" aria-labelledby="shr-f-h">
+      <h2 id="shr-f-h">🤝 <%= tr('Casos que usted sigue', 'Cases you follow', 'Fälle, die Sie verfolgen') %></h2>
+      <ul class="osr-list"><% followed.forEach((x) => { const sv = services.allById[x.service_id]; %><li><a href="/portal/compartidos/<%= x.case_id %>"><strong><%= sv ? L(sv.name) : x.ref %></strong><small><%= tr('de', 'of', 'von') %> <%= x.owner_name.split(' ')[0] %> · <%= x.ref %></small></a></li><% }) %></ul>
+    </section>
+    <% } %>
     <% if (renewals.length) { %><%- include('../partials/renewals-client', { list: renewals, svcs: services }) %><% } %>
     <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
     <section class="pd-block pd-appcard" aria-labelledby="pd-app-h">

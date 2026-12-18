@@ -92,6 +92,19 @@ r.get('/herramientas/tipo-de-empresa', (req, res) => {
   res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Unternehmensform passt zu mir?'), q: req.query, result: id ? services.byId[id] : null });
 });
 
+// Family access (src/case-shares.js): the link in the invitation email. Signed in with the invited email, it opens
+// the shared case; otherwise it explains and offers to sign in or create the account with that email.
+r.get('/invitacion/:token', (req, res) => {
+  const sh = require('../case-shares');
+  const share = sh.byToken(req.params.token);
+  if (req.user && share) {
+    const out = sh.accept(share, req.user);
+    if (out === 'ok') return res.redirect('/portal/compartidos/' + share.case_id);
+    return res.status(403).render('invite', { title: res.locals.tr('Invitación', 'Invitation', 'Einladung'), share, state: out });
+  }
+  res.status(share ? 200 : 404).render('invite', { title: res.locals.tr('Invitación', 'Invitation', 'Einladung'), share, state: share ? 'signin' : 'gone' });
+});
+
 // ---------- sign in / register ----------
 r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');

@@ -253,6 +253,13 @@
         </details>
       </section>
 
+      <% if (shares.length) { %>
+      <section class="panel" id="familia" data-c6-pane="estado">
+        <h2>🤝 <%= tr('Personas de confianza del cliente', 'The client’s trusted people') %></h2>
+        <p class="hint"><%= tr('Ven el avance, las fechas y los documentos; no los mensajes ni los pagos. Lo que suben llega como documento del cliente.', 'They see progress, dates and documents; not messages or payments. What they upload arrives as the client’s document.') %></p>
+        <ul class="cdate-list"><% shares.forEach((x) => { %><li class="cdate"><span class="cdate-ico" aria-hidden="true">🤝</span><span class="cdate-t"><strong><%= x.name %></strong><small><%= x.relation ? x.relation + ' · ' : '' %><%= x.email %> · <%= x.can_upload ? tr('puede subir', 'may upload') : tr('solo ve', 'view only') %> · <%= x.user_id ? tr('aceptó', 'accepted') : tr('invitación pendiente', 'invitation pending') %></small></span></li><% }) %></ul>
+      </section>
+      <% } %>
       <section class="panel" id="renovacion" data-c6-pane="estado">
         <h2>🔁 <%= tr('Renovación', 'Renewal') %><% if (c.renewals.length) { %> · <%= c.renewals.length %><% } %></h2>
         <p class="hint"><%= tr('Si lo que obtuvo para ' + firstName + ' vence (residencia, marca, contrato, licencia), anote el día y el servicio que lo renueva. ' + firstName + ' lo ve en su Oficina Digital con un botón para empezar, y recibe avisos 60, 30 y 7 días antes. Leo se lo pone en su plan 30 días antes.', 'If what you obtained for ' + firstName + ' expires (residency, trademark, lease, licence), note the day and the service that renews it. ' + firstName + ' sees it in their Digital Office with a button to start, and gets notices 60, 30 and 7 days before. Leo puts it in your plan 30 days before.') %></p>

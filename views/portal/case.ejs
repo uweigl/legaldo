@@ -346,6 +346,22 @@
       </details>
       <p><a class="btn btn-ghost btn-block" href="/portal/consulta">📅 <%= tr('Agendar consulta sobre este caso', 'Book a consultation about this case', 'Eine Beratung zu diesem Fall buchen') %></a></p>
       <% if (has.phone) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a></p><% } %>
+      <%# Family access (src/case-shares.js): people the client trusts to follow this case. %>
+      <details class="fold shr-own" id="familia"<%= shares.length ? ' open' : '' %>>
+        <summary>🤝 <%= tr('Personas de confianza', 'Trusted people', 'Vertrauenspersonen') %><% if (shares.length) { %> · <%= shares.length %><% } %></summary>
+        <p class="hint"><%= tr('Invite a un familiar o a alguien de confianza a seguir este caso, por ejemplo si usted vive fuera. Verá cómo avanza, las fechas y los documentos; no ve los mensajes ni los pagos.', 'Invite a relative or someone you trust to follow this case, for example if you live abroad. They see its progress, dates and documents; not the messages or payments.', 'Laden Sie Angehörige oder eine Vertrauensperson ein, diesen Fall zu verfolgen, zum Beispiel wenn Sie im Ausland leben. Sie sehen Fortschritt, Termine und Dokumente, nicht aber Nachrichten oder Zahlungen.') %></p>
+        <% if (shares.length) { %><ul class="shr-list"><% shares.forEach((x) => { %>
+          <li><span><strong><%= x.name %></strong><small><%= x.relation ? x.relation + ' · ' : '' %><%= x.can_upload ? tr('ve y sube documentos', 'sees and uploads documents', 'sieht und lädt Dokumente hoch') : tr('solo ve', 'can only see', 'kann nur sehen') %> · <%= x.user_id ? tr('aceptó', 'accepted', 'angenommen') : tr('invitación enviada', 'invitation sent', 'Einladung gesendet') %></small></span>
+            <form method="post" action="/portal/casos/<%= c.id %>/familia" data-confirm="<%= tr('¿Quitarle el acceso a ' + x.name + '?', 'Remove ' + x.name + '’s access?', x.name + ' den Zugang entziehen?') %>"><%- csrfField %><input type="hidden" name="action" value="remove"><input type="hidden" name="share" value="<%= x.id %>"><button class="link" type="submit"><%= tr('Quitar', 'Remove', 'Entfernen') %></button></form></li>
+        <% }) %></ul><% } %>
+        <form method="post" action="/portal/casos/<%= c.id %>/familia" class="stack shr-form"><%- csrfField %>
+          <label><%= tr('Nombre', 'Name', 'Name') %><input name="name" maxlength="80" required autocomplete="off"></label>
+          <label><%= tr('Correo', 'Email', 'E-Mail') %><input type="email" name="email" maxlength="120" required autocomplete="off"></label>
+          <label><%= tr('Relación (opcional)', 'Relationship (optional)', 'Beziehung (optional)') %><input name="relation" maxlength="40" placeholder="<%= tr('Ej.: hermana', 'E.g.: sister', 'Z. B.: Schwester') %>"></label>
+          <label class="check"><input type="checkbox" name="can_upload" value="1"> <%= tr('También puede subir documentos', 'May also upload documents', 'Darf auch Dokumente hochladen') %></label>
+          <div><button class="btn btn-small" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button></div>
+        </form>
+      </details>
     </aside>
   </div>
 </section>

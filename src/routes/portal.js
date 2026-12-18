@@ -85,7 +85,7 @@ r.get('/', (req, res) => {
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
   const planOf = Object.fromEntries(all(`SELECT s.case_id, COUNT(*) AS n, COALESCE(SUM(s.done_at IS NOT NULL), 0) AS d FROM case_steps s
       JOIN cases c ON c.id = s.case_id WHERE c.user_id = ? GROUP BY s.case_id`, req.user.id).map((x) => [x.case_id, [x.d, x.n]]));
-  res.render('portal/dashboard', { nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), followed: require('../case-shares').sharedWith(req.user.id), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
@@ -109,7 +109,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const lawyer = c.lawyer_id && get("SELECT id, name, law_title FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
   // what the State charges on top, shown before hiring like on the service page
   const gov = govFees.get(c.service_id);
-  res.render('portal/case', { title: c.ref, c, service, svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  res.render('portal/case', { title: c.ref, c, service, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
@@ -313,8 +313,8 @@ function nextStep(c, checklist) {
   return wait('⚖️', b('Estamos trabajando en su caso', 'We are working on your case', 'Wir arbeiten an Ihrem Fall'), b('No tiene que hacer nada ahora. Cada avance aparecerá aquí.', 'You do not need to do anything now. Every update will appear here.', 'Sie müssen jetzt nichts tun. Jede Neuigkeit erscheint hier.'));
 }
 
-function handleUpload(req, res, label, hash = '#documentos') {
-  const back = `/portal/casos/${req.case.id}${hash}`;
+function handleUpload(req, res, label, hash = '#documentos', page = null) {
+  const back = `${page || '/portal/casos/' + req.case.id}${hash}`;
   if (!sec.csrfValid(req)) {
     cases.discardFile(req);
     return res.status(403).render('error', { title: '403', code: 403 });
@@ -354,6 +354,63 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   if (req.body && req.body.back === 'portal') return res.redirect('/portal');
   if (req.body && req.body.back === 'documentos') return res.redirect('/portal/documentos#faltan');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
+});
+
+// Family access (src/case-shares.js): the client invites someone they trust to follow this case.
+r.post('/casos/:id/familia', ownCase, (req, res) => {
+  const sh = require('../case-shares'), c = req.case, t = res.locals.tr;
+  if (req.body.action === 'remove') {
+    const x = get('SELECT * FROM case_shares WHERE id = ? AND case_id = ? AND revoked_at IS NULL', Number(req.body.share), c.id);
+    if (x && sh.revoke(c.id, x.id)) {
+      cases.addEvent(c.id, 'share_removed', { body: x.name });
+      res.flash('ok', `${x.name} ya no tiene acceso a este caso.`, `${x.name} no longer has access to this case.`, `${x.name} hat keinen Zugang mehr zu diesem Fall.`);
+    }
+    return res.redirect(`/portal/casos/${c.id}#familia`);
+  }
+  const out = sh.invite(c, req.user, req.body);
+  if (out.error) {
+    const m = {
+      name: ['Escriba el nombre de la persona.', 'Write the person’s name.', 'Schreiben Sie den Namen der Person.'],
+      email: ['Escriba un correo válido.', 'Write a valid email.', 'Geben Sie eine gültige E-Mail-Adresse ein.'],
+      self: ['Ese es su propio correo. Escriba el de la otra persona.', 'That is your own email. Write the other person’s.', 'Das ist Ihre eigene E-Mail-Adresse. Geben Sie die der anderen Person ein.'],
+      dup: ['Esa persona ya está invitada a este caso.', 'That person is already invited to this case.', 'Diese Person ist bereits zu diesem Fall eingeladen.'],
+      many: [`Puede invitar hasta ${sh.MAX_PER_CASE} personas por caso. Quite a alguien antes de invitar a otra.`, `You can invite up to ${sh.MAX_PER_CASE} people per case. Remove someone before inviting another.`, `Sie können bis zu ${sh.MAX_PER_CASE} Personen pro Fall einladen. Entfernen Sie zuerst jemanden.`],
+    }[out.error];
+    res.flash('error', m[0], m[1], m[2]);
+    return res.redirect(`/portal/casos/${c.id}#familia`);
+  }
+  cases.addEvent(c.id, 'share_added', { body: out.share.name + (out.share.can_upload ? ' · ' + t('puede subir documentos', 'may upload documents', 'darf Dokumente hochladen') : '') });
+  notify(out.share.email, 'share_invite', { name: req.user.name.split(' ')[0], path: '/invitacion/' + out.share.token, lang: req.user.lang });
+  res.flash('ok', `Le enviamos la invitación a ${out.share.name}. Cuando entre con ese correo, verá este caso.`, `We sent the invitation to ${out.share.name}. Once they sign in with that email, they will see this case.`, `Wir haben die Einladung an ${out.share.name} geschickt. Sobald sie sich mit dieser E-Mail-Adresse anmeldet, sieht sie diesen Fall.`);
+  res.redirect(`/portal/casos/${c.id}#familia`);
+});
+
+// A case someone shared with this person: progress, dates, plan, documents; uploads if allowed. Nothing else.
+function sharedCase(req, res, next) {
+  const share = require('../case-shares').access(Number(req.params.id), req.user.id);
+  const c = share && cases.loadCase(share.case_id);
+  if (!c) return res.status(404).render('error', { title: '404', code: 404 });
+  req.case = c; req.share = share;
+  next();
+}
+const SHARED_HIDDEN = new Set(['voice', 'payment', 'invoice']);
+r.get('/compartidos/:id', sharedCase, (req, res) => {
+  const c = req.case;
+  const owner = get('SELECT name FROM users WHERE id = ?', c.user_id);
+  const docs = c.documents.filter((d) => !d.removed_at && !SHARED_HIDDEN.has(d.label));
+  res.render('portal/shared-case', { title: c.ref, c, share: req.share, ownerName: owner ? owner.name.split(' ')[0] : '', service: services.allById[c.service_id], checklist: cases.checklist(c), docs, VIEWABLE });
+});
+r.post('/compartidos/:id/documentos', sharedCase, cases.receiveFile, (req, res) => {
+  const c = req.case;
+  if (!req.share.can_upload) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
+  const slot = Number(req.body && req.body.slot);
+  const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(c, slot) ? `req:${slot}` : null;
+  if (handleUpload(req, res, label, '#documentos', `/portal/compartidos/${c.id}`) !== null) return;
+  cases.addEvent(c.id, 'share_uploaded', { body: req.share.name });
+  const owner = get('SELECT email FROM users WHERE id = ?', c.user_id);
+  if (owner) notify(owner.email, 'share_uploaded', { ref: c.ref, caseId: c.id });
+  res.flash('ok', '¡Recibido! El documento quedó guardado en el caso.', 'Got it! The document is saved in the case.', 'Erhalten! Das Dokument ist im Fall gespeichert.');
+  res.redirect(`/portal/compartidos/${c.id}#documentos`);
 });
 
 // The client takes back a file they uploaded by mistake (wrong photo, wrong paper). Payment receipts stay: they are part
@@ -528,7 +585,9 @@ r.get('/archivos/:id/constancia', (req, res) => {
 // Document download: the owning client or the lawyer only.
 r.get('/archivos/:id', (req, res) => {
   const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
-  if (!d || (req.user.role !== 'admin' && (d.user_id !== req.user.id || d.removed_at))) return res.status(404).render('error', { title: '404', code: 404 });
+  // A person the client shared the case with may open its documents, except voice notes, payment receipts and invoices.
+  const viaShare = d && d.user_id !== req.user.id && !d.removed_at && !SHARED_HIDDEN.has(d.label) && require('../case-shares').access(d.case_id, req.user.id);
+  if (!d || (req.user.role !== 'admin' && !viaShare && (d.user_id !== req.user.id || d.removed_at))) return res.status(404).render('error', { title: '404', code: 404 });
   const file = path.join(UPLOAD_DIR, path.basename(d.stored_name));
   // ?ver=1 shows PDFs and photos inside our own pages. The type comes from our list, never from the upload,
   // and the response may run nothing and load nothing.

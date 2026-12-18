@@ -139,6 +139,16 @@ const T = {
     en: [(p) => `Tomorrow: a date on your case ${p.ref}`, (p) => `Tomorrow there is a date on your case ${p.ref}. The time and place are in your Digital Office.`],
     de: [(p) => `Morgen: ein Termin in Ihrem Fall ${p.ref}`, (p) => `Morgen ist ein Termin in Ihrem Fall ${p.ref}. Uhrzeit und Ort finden Sie in Ihrem Digitalen Büro.`],
   },
+  share_invite: {
+    es: [(p) => `${p.name} le invitó a seguir un caso en Juris`, (p) => `${p.name} le invitó a seguir uno de sus casos en la Oficina Digital de Juris. Para aceptar, entre con este mismo correo o cree su cuenta.`],
+    en: [(p) => `${p.name} invited you to follow a case at Juris`, (p) => `${p.name} invited you to follow one of their cases in the Juris Digital Office. To accept, sign in with this same email or create your account.`],
+    de: [(p) => `${p.name} hat Sie eingeladen, einen Fall bei Juris zu verfolgen`, (p) => `${p.name} hat Sie eingeladen, einen ihrer Fälle im Digitalen Büro von Juris zu verfolgen. Melden Sie sich zum Annehmen mit genau dieser E-Mail-Adresse an oder erstellen Sie Ihr Konto.`],
+  },
+  share_uploaded: {
+    es: [(p) => `Nuevo documento en su caso ${p.ref}`, (p) => `Una persona que usted autorizó subió un documento a su caso ${p.ref}. Puede verlo en su Oficina Digital.`],
+    en: [(p) => `New document on your case ${p.ref}`, (p) => `Someone you authorised uploaded a document to your case ${p.ref}. You can see it in your Digital Office.`],
+    de: [(p) => `Neues Dokument in Ihrem Fall ${p.ref}`, (p) => `Eine von Ihnen berechtigte Person hat ein Dokument zu Ihrem Fall ${p.ref} hochgeladen. Sie sehen es in Ihrem Digitalen Büro.`],
+  },
   renewal_added: {
     es: [(p) => `Fecha de renovación en su caso ${p.ref}`, (p) => `Anotamos en su caso ${p.ref} cuándo hay que renovar. La fecha y el botón para empezar están en su Oficina Digital. Le avisaremos antes.`],
     en: [(p) => `Renewal date on your case ${p.ref}`, (p) => `We noted on your case ${p.ref} when it must be renewed. The date and the button to start are in your Digital Office. We will remind you beforehand.`],
@@ -182,7 +192,9 @@ function notify(to, key, p = {}) {
   if (!to || !t) return;
   const u = get('SELECT id, role, lang FROM users WHERE email = ?', to);
   // German texts not written yet fall back to English
-  const lang = u && (u.lang === 'en' || u.lang === 'de') ? u.lang : 'es';
+  // Someone without an account yet (an invitation) gets the language of the person who wrote to them.
+  const want = u ? u.lang : p.lang;
+  const lang = want === 'en' || want === 'de' ? want : 'es';
   const tl = t[lang] || t.en;
   const pickL = (es, en, de) => (lang === 'en' ? en : lang === 'de' ? de || en : es);
   const area = u && u.role === 'admin' ? '/admin' : '/portal';
