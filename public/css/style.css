@@ -6142,3 +6142,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 @media (max-width: 359px) { .closing li .hint { white-space: normal; } }
 .cf-card .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .closing h1 { font-size: clamp(1.45rem, 8.5vw, 2.2rem); overflow-wrap: normal; }
+
+/* Read aloud (public/js/app.js) */
+.say-btn { font: inherit; font-size: 0.82rem; border: 1px solid var(--line, #d6d9e0); background: transparent; color: inherit; border-radius: 999px; padding: 0.15rem 0.6rem; margin: 0.25rem 0 0; cursor: pointer; }
+.say-btn[aria-pressed="true"] { background: var(--navy, #1d4f8f); color: #fff; border-color: transparent; }
+.leo-now-tag .say-btn { margin-left: 0.5rem; vertical-align: middle; }

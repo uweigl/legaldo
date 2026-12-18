@@ -4249,3 +4249,51 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     e.preventDefault(); open(a);
   });
 })();
+
+// Read aloud (🔊) in the Oficina Digital: the firm's messages and Leo's "Ahora, solo esto" card, for anyone who
+// prefers to listen. Only a voice that runs on the device itself (voice.localService): some browsers also offer
+// online voices that send the text to the browser maker, and the client's case text never goes to a third party.
+// With no such voice for the page's language, no button shows.
+(function () {
+  if (location.pathname.indexOf('/portal') !== 0 || !('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
+  var T = window.ldT, lang = (document.documentElement.lang || 'es').slice(0, 2), syn = window.speechSynthesis, voice = null, playing = null;
+  var PREFER = { es: /-(DO|US|419|MX|CO|PR)/i, en: /-US/i, de: /-DE/i };
+  function pick() {
+    var vs = syn.getVoices().filter(function (v) { return v.localService && v.lang && v.lang.toLowerCase().indexOf(lang) === 0; });
+    voice = vs.filter(function (v) { return PREFER[lang] && PREFER[lang].test(v.lang); })[0] || vs[0] || null;
+    return voice;
+  }
+  function textOf(el) {
+    var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('form, button, input, select, textarea, .say-btn, .drop, [hidden], [aria-hidden="true"]'), function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function stop() {
+    syn.cancel();
+    if (playing) { playing.setAttribute('aria-pressed', 'false'); playing.textContent = '🔊 ' + T('Escuchar', 'Listen', 'Anhören'); playing = null; }
+  }
+  function say(el, b) {
+    var was = playing === b; stop(); if (was) return;
+    var u = new SpeechSynthesisUtterance(textOf(el)); u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
+    u.onend = u.onerror = function () { if (playing === b) stop(); };
+    playing = b; b.setAttribute('aria-pressed', 'true'); b.textContent = '⏹ ' + T('Parar', 'Stop', 'Stopp');
+    syn.speak(u);
+  }
+  function add() {
+    if (!voice && !pick()) return;
+    [].forEach.call(document.querySelectorAll('.msg:not(.msg-mine) .msg-body, .leo-now'), function (el) {
+      if (el.getAttribute('data-say')) return; el.setAttribute('data-say', '1');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'say-btn'; b.setAttribute('aria-pressed', 'false');
+      b.textContent = '🔊 ' + T('Escuchar', 'Listen', 'Anhören');
+      b.setAttribute('aria-label', el.classList.contains('leo-now') ? T('Escuchar lo que dice Leo', 'Listen to what Leo says', 'Anhören, was Leo sagt') : T('Escuchar este mensaje', 'Listen to this message', 'Diese Nachricht anhören'));
+      b.addEventListener('click', function () { say(el, b); });
+      if (el.classList.contains('leo-now')) { var tag = el.querySelector('.leo-now-tag'); (tag || el).append(b); } else el.after(b);
+    });
+  }
+  add();
+  if (syn.addEventListener) syn.addEventListener('voiceschanged', add); else syn.onvoiceschanged = add;
+  // messages that arrive while the page is open
+  var list = document.querySelector('.thread, .msgs, ol.msg-list') || document.querySelector('.msg') && document.querySelector('.msg').parentNode;
+  if (list && window.MutationObserver) new MutationObserver(function () { add(); }).observe(list, { childList: true });
+  addEventListener('pagehide', stop);
+})();
