@@ -2128,3 +2128,36 @@ test('consulta descontada: an advance keeps counting in full toward the share', 
   assert.equal(p.first, 32500);
   assert.equal(p.balance, 60000 - 35000);
 });
+
+test('copia de seguridad: a lawyer downloads the database and every document in one ZIP, without open sessions', async () => {
+  const c = browser();
+  const url = (await c.post('/empezar', intake('respaldo@test.local'))).headers.get('location').split('#')[0];
+  await c.upload(`${url}/documentos`, 'cedula.pdf', '%PDF-1.4 RESPALDO-DOC');
+  assert.notEqual((await c.post('/admin/respaldo/descargar')).status, 200, 'not for clients');
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get('/admin/respaldo')).text(), /Descargar la copia completa/);
+  const r = await law.post('/admin/respaldo/descargar');
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-disposition'), /juris-copia-\d{4}-\d{2}-\d{2}\.zip/);
+  const z = Buffer.from(await r.arrayBuffer());
+  // walk the local entries
+  const entries = {};
+  for (let o = 0; z.readUInt32LE(o) === 0x04034b50;) {
+    const n = z.readUInt16LE(26 + o), size = z.readUInt32LE(18 + o), name = z.subarray(o + 30, o + 30 + n).toString('utf8');
+    entries[name] = z.subarray(o + 30 + n, o + 30 + n + size);
+    assert.equal(z.readUInt32LE(14 + o), require('../src/zip').crc32(entries[name]));
+    o += 30 + n + size;
+  }
+  assert.ok(entries['LEAME.txt'] && entries['firm.db']);
+  assert.ok(Object.entries(entries).some(([k, v]) => k.startsWith('uploads/') && v.toString().includes('RESPALDO-DOC')));
+  const tmp = path.join(os.tmpdir(), `bk-${process.pid}.db`);
+  fs.writeFileSync(tmp, entries['firm.db']);
+  const { DatabaseSync } = require('node:sqlite');
+  const copy = new DatabaseSync(tmp);
+  assert.ok(copy.prepare('SELECT id FROM users WHERE email = ?').get('respaldo@test.local'));
+  assert.equal(copy.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 0);
+  copy.close(); fs.rmSync(tmp, { force: true });
+  assert.ok(get('SELECT 1 AS x FROM backups'));
+  assert.equal(require('../src/backup').due(), false);
+});

@@ -47,4 +47,35 @@ function zip(files) {
   end.writeUInt32LE(size, 12); end.writeUInt32LE(offset, 16);
   return Buffer.concat([...parts, ...central, end]);
 }
-module.exports = { zip, crc32, uniqueNames };
+
+// The same archive written to a stream one entry at a time, so a large backup never sits in memory whole.
+// items: [{ name, file (a path) or data (a Buffer), date }]. Waits when the stream is full. Plain ZIP (no ZIP64):
+// the caller keeps the total under 4 GB. Resolves with the bytes written.
+async function writeZip(out, items) {
+  const fs = require('fs');
+  const put = (buf) => (out.write(buf) ? null : new Promise((ok) => out.once('drain', ok)));
+  const central = [];
+  let offset = 0;
+  for (const it of items) {
+    let data;
+    try { data = it.data || fs.readFileSync(it.file); } catch { continue; }   // a file gone missing is skipped
+    const name = Buffer.from(it.name, 'utf8'), crc = crc32(data), [time, date] = dos(it.date || new Date());
+    const h = Buffer.alloc(30);
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x0800, 6); h.writeUInt16LE(0, 8);
+    h.writeUInt16LE(time, 10); h.writeUInt16LE(date, 12); h.writeUInt32LE(crc, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22);
+    h.writeUInt16LE(name.length, 26); h.writeUInt16LE(0, 28);
+    await put(h); await put(name); await put(data);
+    const c = Buffer.alloc(46);
+    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0x0800, 8); c.writeUInt16LE(0, 10);
+    c.writeUInt16LE(time, 12); c.writeUInt16LE(date, 14); c.writeUInt32LE(crc, 16); c.writeUInt32LE(data.length, 20); c.writeUInt32LE(data.length, 24);
+    c.writeUInt16LE(name.length, 28); c.writeUInt32LE(offset, 42);
+    central.push(c, name);
+    offset += 30 + name.length + data.length;
+  }
+  const cd = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(central.length / 2, 8); end.writeUInt16LE(central.length / 2, 10);
+  end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
+  await put(cd); await put(end);
+  return offset + cd.length + 22;
+}
+module.exports = { zip, writeZip, crc32, uniqueNames };

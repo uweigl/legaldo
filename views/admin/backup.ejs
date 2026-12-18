@@ -1,0 +1,36 @@
+<%- include('../partials/top') %>
+<%# Copia de seguridad (GET /admin/respaldo, src/backup.js). %>
+<% const mb = (b) => b >= 1024 ** 3 ? (b / 1024 ** 3).toFixed(1) + ' GB' : Math.max(0.1, b / 1024 ** 2).toFixed(1) + ' MB'; %>
+<section class="wrap narrow section bk-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>💾 <%= tr('Copia de seguridad', 'Backup') %></h1>
+  <p class="lead"><%= tr('Todo lo que guarda la firma en un solo archivo: clientes, casos, mensajes, pagos, plantillas y todos los documentos subidos.', 'Everything the firm keeps in one file: clients, cases, messages, payments, templates and every uploaded document.') %></p>
+
+  <section class="panel">
+    <% if (last) { %><p><%= tr('Última copia', 'Last backup') %>: <strong><%= fmtDateTime(last.created_at) %></strong> · <%= last.user_name %> · <%= mb(last.bytes || 0) %></p>
+    <% } else { %><p><strong><%= tr('Todavía no se ha descargado ninguna copia.', 'No backup has been downloaded yet.') %></strong></p><% } %>
+    <p class="hint"><%= tr('Ahora mismo la copia tendría unos', 'Right now the backup would be about') %> <%= mb(size.bytes) %> · <%= size.files %> <%= tr('documentos', 'documents') %>.</p>
+    <% if (size.tooBig) { %>
+      <p class="big-warn"><%= tr('La copia pasa de 3.5 GB y no cabe en un archivo ZIP normal: hay que sacarla desde el servidor.', 'The backup is over 3.5 GB and does not fit a plain ZIP file: it has to be taken from the server.') %></p>
+    <% } else { %>
+    <form method="post" action="/admin/respaldo/descargar"><%- csrfField %>
+      <button class="btn btn-large" type="submit">⬇️ <%= tr('Descargar la copia completa', 'Download the full backup') %></button>
+    </form>
+    <% } %>
+  </section>
+
+  <h2><%= tr('Bueno saber', 'Good to know') %></h2>
+  <ul class="ref-notes">
+    <li><%= tr('Guárdela en un lugar seguro y privado (un disco cifrado o la nube de la firma): tiene datos confidenciales de los clientes.', 'Keep it somewhere safe and private (an encrypted drive or the firm’s cloud): it holds confidential client data.') %></li>
+    <li><%= tr('Descargue una al menos cada ' + remindDays + ' días. El Despacho se lo recuerda.', 'Download one at least every ' + remindDays + ' days. The Despacho reminds you.') %></li>
+    <li><%= tr('No incluye las sesiones abiertas ni las vistas previas de los documentos. Dentro del archivo, LEAME.txt explica cómo restaurarla.', 'It leaves out open sessions and document previews. Inside the file, LEAME.txt explains how to restore it.') %></li>
+  </ul>
+
+  <% if (history.length) { %>
+  <h2><%= tr('Copias descargadas', 'Downloaded backups') %></h2>
+  <ul class="bk-list">
+    <% history.forEach((h) => { %><li><%= fmtDateTime(h.created_at) %> · <%= h.user_name %> · <%= mb(h.bytes || 0) %> · <%= h.files %> <%= tr('documentos', 'documents') %></li><% }) %>
+  </ul>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

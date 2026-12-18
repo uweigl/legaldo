@@ -513,6 +513,7 @@ r.get('/', (req, res) => {
   const team = lawyers();
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
+    backupDue: require('../backup').due(),
     title: res.locals.tr('Despacho', 'Firm office'), plan, team,
     replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
     waitingNow: conversations(req.user.id).filter((x) => x.waiting && x.mine).length,
@@ -536,6 +537,20 @@ r.get('/', (req, res) => {
     misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
     others: rows.filter((c) => c.service_id === 'otro').length,
   });
+});
+
+// Copia de seguridad (src/backup.js): the whole database and every document in one ZIP, downloaded by a lawyer.
+r.get('/respaldo', (req, res) => {
+  const b = require('../backup');
+  res.render('admin/backup', { title: res.locals.tr('Copia de seguridad', 'Backup'), size: b.size(), last: b.last(), history: b.history(), remindDays: b.REMIND_DAYS, ...viewHelpers(res) });
+});
+r.post('/respaldo/descargar', async (req, res, next) => {
+  const b = require('../backup');
+  if (b.size().tooBig) { res.flash('error', 'La copia pasa de 3.5 GB: descárguela desde el servidor.', 'The backup is over 3.5 GB: download it from the server.'); return res.redirect('/admin/respaldo'); }
+  const day = new Date().toISOString().slice(0, 10);
+  res.set({ 'Content-Type': 'application/zip', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.attachment(`juris-copia-${day}.zip`);
+  try { await b.write(res, req.user, require('../../config/firm').name); res.end(); } catch (e) { if (!res.headersSent) return next(e); res.destroy(e); }
 });
 
 // Embudo por servicio (src/funnel-stats.js): visits, intakes opened, cases sent, documents, hired and paid,

@@ -27,6 +27,7 @@
 <section class="wrap section ux5 ux5-dash">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
+  <% if (locals.backupDue) { %><p class="notice bk-due">💾 <%= tr('No hay una copia de seguridad de los últimos 7 días.', 'There is no backup from the last 7 days.') %> <a href="/admin/respaldo"><%= tr('Descargar una ahora', 'Download one now') %> →</a></p><% } %>
   <% const planLeft = plan.main.length + plan.agenda.filter((t) => !t.past).length; %>
   <%- include('../partials/guide', { small: true, pose: planLeft ? 'guia' : 'fiesta', say: planLeft
     ? (plan.done.length ? tr('Va muy bien: ' + plan.done.length + (plan.done.length === 1 ? ' hecha' : ' hechas') + '. ' + (planLeft === 1 ? 'Le queda 1' : 'Le quedan ' + planLeft) + '. Siga con la que le marco.', 'Going well: ' + plan.done.length + ' done, ' + planLeft + ' to go. Carry on with the one I marked.') : tr('Le preparé su plan de hoy: ' + planLeft + (planLeft === 1 ? ' tarea' : ' tareas') + ', en orden. Empiece por la primera; yo vigilo los plazos.', 'I prepared your plan for today: ' + planLeft + (planLeft === 1 ? ' task' : ' tasks') + ', in order. Start with the first; I watch the deadlines.'))
@@ -115,6 +116,7 @@
         <a class="btn btn-ghost" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
         <a class="btn btn-ghost" href="/admin/cobros">💵 <%= tr('Cobros', 'Payments') %></a>
         <a class="btn btn-ghost" href="/admin/opiniones">⭐ <%= tr('Opiniones', 'Opinions') %></a>
+        <a class="btn btn-ghost" href="/admin/respaldo">💾 <%= tr('Copia de seguridad', 'Backup') %></a>
         <a class="btn btn-ghost" href="/admin/prueba-video">🎥 <%= tr('Probar videollamadas', 'Test video calls') %></a>
       </p>
     </aside>
