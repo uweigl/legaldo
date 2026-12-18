@@ -57,6 +57,9 @@
       <% if (sel) { const c = sel; const cl = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es';
          const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[cl] || tr('español', 'Spanish'); %>
         <p class="inbox-back"><a class="link" href="<%= link({}) %>">← <%= tr('Todas las conversaciones', 'All conversations') %></a></p>
+        <% if (nextWaiting && !(sel.conv && sel.conv.waiting)) { %>
+          <p class="inbox-next"><span><%= tr('Respondida.', 'Answered.') %></span> <a class="btn btn-small" href="<%= link({ c: nextWaiting.id }) %>#mensajes"><%= tr('Siguiente que espera', 'Next one waiting') %>: <%= nextWaiting.client_name %> →</a></p>
+        <% } %>
         <div class="inbox-head">
           <div>
             <h2><a href="/admin/clientes/<%= c.user_id %>"><%= c.client_name %></a></h2>

@@ -5725,3 +5725,4 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .inbox-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .client-sees { margin: 0.8rem 0; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--teal-soft); overflow-wrap: anywhere; }
 .client-sees-k { font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-right: 0.3rem; }
+.inbox-next { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--ok-soft); margin: 0 0 0.8rem; } .inbox-next .btn { white-space: normal; overflow-wrap: anywhere; }

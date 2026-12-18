@@ -1058,6 +1058,7 @@ test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from th
   assert.ok(get('SELECT 1 FROM messages WHERE case_id = ? AND body = ?', id, 'RESPUESTA-DESDE-BANDEJA'));
   html = await (await law.get('/admin/mensajes')).text();
   assert.doesNotMatch(html, /PREGUNTA-EN-BANDEJA/); // answered: no longer waiting
+  assert.match(await (await law.get('/admin')).text(), /Tiempo típico de respuesta \(30 días\)/);
   html = await (await law.get('/admin/mensajes?ver=todas')).text();
   assert.match(html, /Usted: RESPUESTA-DESDE-BANDEJA/);
 

@@ -370,6 +370,25 @@ r.post('/casos/:id/responsable', (req, res, next) => {
   res.redirect(`/admin/casos/${c.id}`);
 });
 
+// How long clients waited for the firm's answer, over the last 30 days: from the first unanswered client message
+// to the firm's next message on that case. For the firm only; clients are never promised a reply time.
+function replyTimes(days = 30) {
+  const since = new Date(Date.now() - days * 864e5).toISOString();
+  const rows = all(`SELECT m.case_id, m.created_at, u.role FROM messages m JOIN users u ON u.id = m.author_id
+    WHERE m.case_id IN (SELECT DISTINCT case_id FROM messages WHERE created_at >= ?) ORDER BY m.case_id, m.id`, since);
+  const waits = [];
+  let cur = null, from = null;
+  for (const m of rows) {
+    if (m.case_id !== cur) { cur = m.case_id; from = null; }
+    if (m.role !== 'admin') { if (!from) from = m.created_at; }
+    else if (from) { if (from >= since) waits.push(Date.parse(m.created_at) - Date.parse(from)); from = null; }
+  }
+  waits.sort((a, c) => a - c);
+  return { n: waits.length, median: waits.length ? waits[Math.floor((waits.length - 1) / 2)] : null };
+}
+const hoursText = (ms, tr) => (ms < 3600e3 ? tr(`${Math.max(1, Math.round(ms / 60e3))} min`, `${Math.max(1, Math.round(ms / 60e3))} min`)
+  : ms < 48 * 3600e3 ? tr(`${Math.round(ms / 3600e3)} h`, `${Math.round(ms / 3600e3)} h`) : tr(`${Math.round(ms / 864e5)} días`, `${Math.round(ms / 864e5)} days`));
+
 // ---------- dashboard ----------
 r.get('/', (req, res) => {
   const rows = loadCases();
@@ -389,6 +408,8 @@ r.get('/', (req, res) => {
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
     title: res.locals.tr('Despacho', 'Firm office'), plan, team,
+    replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
+    waitingNow: conversations(req.user.id).filter((x) => x.waiting && x.mine).length,
     today: todayDR(), counts, consultations, ...viewHelpers(res),
     funnel: {
       started: rows.length,
@@ -466,6 +487,8 @@ r.get('/mensajes', (req, res) => {
   res.render('admin/messages', {
     title: tr('Mensajes', 'Messages'), rows, sel, ver, quien, q, team, link,
     nWaiting: waiting.length, nAll: scoped.length,
+    // After answering one, the next person who waits, so the lawyer can go down the list without going back.
+    nextWaiting: sel ? waiting.find((x) => x.id !== sel.id) || null : null,
     agoDays: (d) => (d === 0 ? tr('hoy', 'today') : d === 1 ? tr('ayer', 'yesterday') : tr(`hace ${d} días`, `${d} days ago`)),
     svc: (x) => (x.service ? res.locals.L(x.service.name) : x.service_id),
     base: sel ? `/admin/casos/${sel.id}` : '',

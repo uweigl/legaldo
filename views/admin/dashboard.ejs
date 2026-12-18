@@ -88,7 +88,9 @@
         <li><a href="/admin/casos?ver=todos&amp;estado=in_progress"><span><span aria-hidden="true">⚖️</span> <%= tr('En proceso', 'In progress') %></span><strong><%= counts.in_progress || 0 %></strong></a></li>
         <li><a href="/admin/casos?ver=todos&amp;estado=completed"><span><span aria-hidden="true">🎉</span> <%= tr('Completados', 'Completed') %></span><strong><%= counts.completed || 0 %></strong></a></li>
         <li><a href="/admin/clientes"><span><span aria-hidden="true">👥</span> <%= tr('Clientes', 'Clients') %></span><strong><%= clients %></strong></a></li>
+        <li><a href="/admin/mensajes"><span><span aria-hidden="true">💬</span> <%= tr('Esperan respuesta', 'Awaiting reply') %></span><strong><%= locals.waitingNow || 0 %></strong></a></li>
       </ul>
+      <% if (locals.replies && replies.median) { %><p class="hint ux5-reply-time" data-tip="<%= tr('Desde el primer mensaje del cliente sin respuesta hasta la respuesta de la firma. Solo lo ve la firma; a los clientes no se les promete un tiempo.', 'From the client’s first unanswered message to the firm’s reply. Only the firm sees it; clients are not promised a time.') %>" tabindex="0">⏱ <%= tr('Tiempo típico de respuesta (30 días)', 'Typical reply time (30 days)') %>: <strong><%= replies.median %></strong> · <%= replies.n %> <%= replies.n === 1 ? tr('respuesta', 'reply') : tr('respuestas', 'replies') %></p><% } %>
       </details>
       <details class="c6-fold c6-side-fold"><summary><h2 class="ux5-side-h">🧭 <%= tr('Del inicio al cobro', 'From start to paid') %></h2></summary>
       <ol class="funnel">
