@@ -50,7 +50,7 @@ function stepOf(c) {
   if (require('../pay').owes(c)) return 'payment';
   if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (c.payment_status === 'reported') return 'pay';
-  if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin') return 'reply';
+  if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id)) return 'reply';
   if (!c.quote_amount) return 'price';
   if (!c.quote_accepted_at) return 'hire';
   if (c.payment_status === 'none' && !c.docs_missing) return 'payment';
@@ -79,6 +79,7 @@ function loadCases() {
   const rows = all(
     `SELECT c.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone,
             (SELECT ur.role FROM messages m JOIN users ur ON ur.id = m.author_id WHERE m.case_id = c.id ORDER BY m.id DESC LIMIT 1) AS last_msg_role,
+            (SELECT MAX(m.id) FROM messages m WHERE m.case_id = c.id) AS last_msg_id,
             (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.removed_at IS NULL AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
@@ -415,7 +416,7 @@ r.get('/', (req, res) => {
 // Opening one shows the thread with its reply box beside the list (on a phone, instead of it).
 function conversations(userId) {
   const rows = all(
-    `SELECT c.id, c.ref, c.service_id, c.status, c.lawyer_id, c.user_id, c.unread_admin,
+    `SELECT c.id, c.ref, c.service_id, c.status, c.lawyer_id, c.user_id, c.unread_admin, c.msg_settled_id,
             u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.lang AS client_lang,
             m.id AS last_id, m.body AS last_body, m.created_at AS last_at, au.role AS last_role,
             (SELECT COUNT(*) FROM messages x WHERE x.case_id = c.id) AS n_msgs,
@@ -433,7 +434,7 @@ function conversations(userId) {
   for (const x of rows) {
     const s = services.allById[x.service_id];
     x.service = s || null;
-    x.waiting = x.last_role !== 'admin';
+    x.waiting = x.last_role !== 'admin' && !(x.msg_settled_id >= x.last_id);
     x.mine = work.isMine(x, userId);
     x.days = x.waiting ? daysSince(x.waiting_since || x.last_at) : daysSince(x.last_at);
     x.hay = norm([x.ref, x.client_name, x.client_email, x.client_phone, s ? s.name.es : x.service_id, s ? s.name.en : '', x.last_body].join(' '));
@@ -470,6 +471,16 @@ r.get('/mensajes', (req, res) => {
     base: sel ? `/admin/casos/${sel.id}` : '',
     backTo: 'mensajes',
   });
+});
+
+// "No necesita respuesta": the client's last word was a thank-you or similar. It stops waiting until they write again.
+r.post('/mensajes/:id/resuelto', (req, res, next) => {
+  const c = get('SELECT id FROM cases WHERE id = ?', Number(req.params.id));
+  if (!c) return next();
+  const last = get('SELECT MAX(id) AS id FROM messages WHERE case_id = ?', c.id).id;
+  if (last) run('UPDATE cases SET msg_settled_id = ? WHERE id = ?', last, c.id);
+  res.flash('ok', 'Listo: esta conversación ya no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'Done: this conversation no longer waits for a reply. If the client writes again, it shows up again.');
+  res.redirect('/admin/mensajes');
 });
 
 // ---------- saved replies ----------

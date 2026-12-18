@@ -1060,6 +1060,15 @@ test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from th
   html = await (await law.get('/admin/mensajes?ver=todas')).text();
   assert.match(html, /Usted: RESPUESTA-DESDE-BANDEJA/);
 
+  // A thank-you needs no reply: marked so, it stops waiting until the client writes again.
+  await c.post(`${caseUrl}/mensajes`, { body: 'GRACIAS-SIN-PREGUNTA' });
+  assert.match(await (await law.get('/admin/mensajes')).text(), /GRACIAS-SIN-PREGUNTA/);
+  await law.post(`/admin/mensajes/${id}/resuelto`);
+  html = await (await law.get('/admin/mensajes')).text();
+  assert.doesNotMatch(html, /GRACIAS-SIN-PREGUNTA/);
+  await c.post(`${caseUrl}/mensajes`, { body: 'OTRA-PREGUNTA-DESPUES' });
+  assert.match(await (await law.get('/admin/mensajes')).text(), /OTRA-PREGUNTA-DESPUES/);
+
   // Saved replies are the author's own; another lawyer cannot delete them.
   const rep = get('SELECT id FROM saved_replies WHERE body LIKE ?', '%RESPUESTA-GUARDADA%');
   await c.post(`/admin/respuestas/${rep.id}/borrar`);

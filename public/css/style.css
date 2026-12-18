@@ -5720,3 +5720,6 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cl-side select { min-height: 44px; font: inherit; max-width: 100%; }
 .cl-consults li { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .cl-consults .badge { width: auto; }
+/* Despacho taps: big enough for a thumb */
+.plan-move .link, .cal-nav .cal-today { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.inbox-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }

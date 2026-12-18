@@ -60,7 +60,7 @@ function inboxFor(user) {
   return require('./src/db').get(`SELECT COUNT(*) AS n FROM cases c
       JOIN messages m ON m.id = (SELECT MAX(x.id) FROM messages x WHERE x.case_id = c.id)
       JOIN users au ON au.id = m.author_id
-     WHERE au.role <> 'admin' AND (c.lawyer_id IS NULL OR c.lawyer_id = ?)`, user.id).n;
+     WHERE au.role <> 'admin' AND (c.msg_settled_id IS NULL OR c.msg_settled_id < m.id) AND (c.lawyer_id IS NULL OR c.lawyer_id = ?)`, user.id).n;
 }
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: sec.PROD ? '1d' : 0 }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));

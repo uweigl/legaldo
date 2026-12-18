@@ -241,6 +241,8 @@ addColumn('users', 'law_langs', 'TEXT');
 addColumn('users', 'law_bio', 'TEXT');
 addColumn('users', 'law_email', 'TEXT');
 addColumn('users', 'law_phone', 'TEXT');
+// The last client message a lawyer marked as needing no reply ("Gracias"): the conversation stops waiting.
+addColumn('cases', 'msg_settled_id', 'INTEGER');
 // The firm's private note about a client (never shown to the client).
 addColumn('users', 'firm_note', 'TEXT');
 // Electronic signature of documents shared by the firm.

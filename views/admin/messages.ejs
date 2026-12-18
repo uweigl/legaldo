@@ -62,7 +62,10 @@
             <h2><a href="/admin/clientes/<%= c.user_id %>"><%= c.client_name %></a></h2>
             <p class="hint"><%= c.ref %> · <%= sel.conv ? svc(sel.conv) : c.service_id %> · <%= caseLabel(c) %></p>
           </div>
-          <a class="btn btn-ghost btn-small" href="/admin/casos/<%= c.id %>"><%= tr('Abrir el caso', 'Open the case') %> →</a>
+          <span class="inbox-acts">
+            <% if (sel.conv && sel.conv.waiting) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Para un «gracias» u otro mensaje que no pide nada. Si el cliente vuelve a escribir, la conversación vuelve a esperar.', 'For a “thank you” or another message that asks for nothing. If the client writes again, the conversation waits again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
+            <a class="btn btn-ghost btn-small" href="/admin/casos/<%= c.id %>"><%= tr('Abrir el caso', 'Open the case') %> →</a>
+          </span>
         </div>
         <p class="ux6-writeto">✍️ <%= tr('Le escribe a', 'You are writing to') %> <strong><%= c.client_name %></strong> · <%= tr('lee en', 'reads in') %> <strong><%= langName %></strong>.
           <%= tr('Le llega también un aviso por correo, sin el texto.', 'They also get an email notice, without the text.') %></p>
