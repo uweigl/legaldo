@@ -56,7 +56,7 @@ module.exports = {
   usdRate: USD_RATE,
 
   // The fee is paid to book: an unpaid booking holds its time for holdHours, then frees it.
-  consultation: { minutes: 30, dop: 2500, usd: Math.round(2500 / USD_RATE / 5) * 5, holdHours: 24 },
+  consultation: { minutes: 30, dop: 2500, usd: Math.round(2500 / USD_RATE / 5) * 5, holdHours: 24, creditDays: 60 },   // creditDays: a paid consultation is taken off the first payment of a case hired within this many days (src/consult-credit.js)
 
   // Fixed fees at or above this amount are paid half to start and half when the case is finished.
   // Monthly plans and percentage fees are never split. Set enabled to false to charge everything up front.

@@ -114,7 +114,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
   // A company case (src/companies.js): whose it is and who on the team opened it.
   const company = c.company_id ? require('../companies').byId(c.company_id) : null;
   const openedBy = company && c.user_id !== req.user.id ? (get('SELECT name FROM users WHERE id = ?', c.user_id) || {}).name : null;
-  res.render('portal/case', { company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  res.render('portal/case', { creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
@@ -537,6 +537,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     if (pick.quote_amount) run('UPDATE cases SET quote_amount = ? WHERE id = ?', pick.quote_amount, c.id);
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, pick.pay_split || 0, c.id);
     cases.addEvent(c.id, 'accepted');
+    require('../consult-credit').apply(c.id, req.user.id);   // a paid consultation comes off the first payment
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
     res.flashNow(nowLine(c.id));

@@ -2087,3 +2087,44 @@ test('embudo por servicio: anonymous visits and opened forms per service and lan
   // clients cannot open it
   assert.notEqual((await a.get('/admin/embudo')).status, 200);
 });
+
+test('consulta descontada: a paid consultation comes off the first payment of the next case hired, once', async () => {
+  const pay = require('../src/pay');
+  const firm = require('../config/firm');
+  const a = browser();
+  const url = (await a.post('/empezar', intake('credito@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(url.split('/').pop());
+  const uid = get('SELECT id FROM users WHERE email = ?', 'credito@test.local').id;
+  // no paid consultation: nothing to take off
+  const t = new Date().toISOString();
+  run(`INSERT INTO consultations (user_id, starts_at, mode, topic, status, created_at, pay_status, paid_at) VALUES (?, ?, 'video', 'Tema de prueba', 'done', ?, 'paid', ?)`,
+    uid, new Date(Date.now() - 864e5).toISOString(), t, t);
+  const k = get('SELECT id FROM consultations WHERE user_id = ?', uid);
+  // before hiring, the price card says what will come off
+  assert.match(await (await a.get(url)).text(), /al contratar, le descontamos RD\$2,500 del primer pago/);
+  await a.post(`${url}/aceptar`, { currency: 'DOP', pay: 'half' });
+  const c = get('SELECT * FROM cases WHERE id = ?', id);
+  assert.equal(c.consult_credit, firm.consultation.dop);
+  assert.equal(get('SELECT credited_case_id FROM consultations WHERE id = ?', k.id).credited_case_id, id);
+  const p = pay.plan(c);
+  assert.equal(p.first, pay.half(c.quote_amount) - firm.consultation.dop);
+  assert.equal(p.balance, c.quote_amount - pay.half(c.quote_amount), 'the balance does not change');
+  assert.equal(p.total, c.quote_amount - firm.consultation.dop);
+  assert.match(await (await a.get(url)).text(), /Consulta descontada del primer pago/);
+  // a second case does not get it again
+  const url2 = (await a.post('/empezar', { service: 'srl', description: 'Otra sociedad para un negocio distinto, con tres socios.', consent: 'on' })).headers.get('location').split('#')[0];
+  await a.post(`${url2}/aceptar`, { currency: 'DOP', pay: 'full' });
+  assert.equal(get('SELECT consult_credit FROM cases WHERE id = ?', Number(url2.split('/').pop())).consult_credit, null);
+  // switching to paying all at the start keeps the credit on the first payment
+  await a.post(`${url}/forma-de-pago`, { pay: 'full' });
+  const full = pay.plan(get('SELECT * FROM cases WHERE id = ?', id));
+  assert.equal(full.first, c.quote_amount - firm.consultation.dop);
+  assert.equal(full.balance, 0);
+});
+
+test('consulta descontada: an advance keeps counting in full toward the share', () => {
+  const pay = require('../src/pay');
+  const p = pay.plan({ advance_pct: 30, quote_amount: 35000, consult_credit: 2500, payment_status: 'paid', recovered_amount: 200000, quote_currency: 'DOP' });
+  assert.equal(p.first, 32500);
+  assert.equal(p.balance, 60000 - 35000);
+});

@@ -37,6 +37,7 @@
     <p class="drop-error" role="alert" hidden></p>
     <button class="btn" type="submit"><%= tr('Subir comprobante', 'Upload receipt', 'Beleg hochladen') %></button>
   </form>
+  <p class="hint cc-note">💡 <%= tr('Si después contrata un servicio, dentro de los ' + firm.consultation.creditDays + ' días, le descontamos la consulta del primer pago.', 'If you then hire a service within ' + firm.consultation.creditDays + ' days, we take the consultation off the first payment.', 'Wenn Sie danach innerhalb von ' + firm.consultation.creditDays + ' Tagen eine Leistung beauftragen, ziehen wir die Beratung von der ersten Zahlung ab.') %></p>
   <% if (!reported) { %><p class="hint pay-then">3. <%= tr('El abogado verifica el pago y confirma la consulta. Le llega un correo y el enlace aparece en su Oficina Digital.', 'The lawyer verifies the payment and confirms the consultation. You get an email and the link appears in your Digital Office.', 'Das Juris-Anwaltsteam prüft die Zahlung und bestätigt die Beratung. Sie erhalten eine E-Mail, und der Link erscheint in Ihrem Digitalen Büro.') %></p><% } %>
   <form method="post" action="/portal/consultas/<%= k.id %>/cancelar" data-confirm="<%= tr('¿Cancelar esta reserva? El horario quedará libre.', 'Cancel this booking? The time will be freed.', 'Diese Buchung absagen? Die Uhrzeit wird wieder frei.') %>">
     <%- csrfField %>

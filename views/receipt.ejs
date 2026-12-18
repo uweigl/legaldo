@@ -23,7 +23,7 @@
     <dl class="kv">
       <dt><%= tr('Recibido de', 'Received from', 'Erhalten von') %></dt><dd><%= client.name %><% if (inv && inv.billing_name && inv.billing_name !== client.name) { %><br><%= inv.billing_name %><% } %><% const tid = (inv && inv.billing_id) || client.billing_id; if (tid) { %><br><%= tid.length === 9 ? 'RNC' : tr('Cédula', 'Cédula', 'Cédula') %> <%= billing.showTaxId(tid) %><% } %></dd>
       <dt><%= tr('Concepto', 'For', 'Verwendungszweck') %></dt><dd><%= what %><% if (locals.c) { %><br><%= service ? L(service.name) : c.service_id %> · <%= tr('caso', 'case', 'Fall') %> <%= c.ref %><% } else if (locals.k) { %><br><%= fmtDateTime(k.starts_at) %><% } %></dd>
-      <dt><%= tr('Monto', 'Amount', 'Betrag') %></dt><dd><strong class="receipt-amt"><%= money(rc.amount, rc.currency) %></strong></dd>
+      <dt><%= tr('Monto', 'Amount', 'Betrag') %></dt><dd><strong class="receipt-amt"><%= money(rc.amount, rc.currency) %></strong><% if (locals.c && rc.part === 1 && c.consult_credit) { %><br><small><%= tr('Además, la consulta pagada (' + money(c.consult_credit, rc.currency) + ') se descontó de este pago.', 'In addition, the paid consultation (' + money(c.consult_credit, rc.currency) + ') was taken off this payment.', 'Zusätzlich wurde die bezahlte Beratung (' + money(c.consult_credit, rc.currency) + ') von dieser Zahlung abgezogen.') %></small><% } %></dd>
       <dt><%= tr('Pago confirmado el', 'Payment confirmed on', 'Zahlung bestätigt am') %></dt><dd><%= fmtDate(rc.at) %></dd>
       <dt><%= tr('Firma', 'Firm', 'Kanzlei') %></dt><dd><%= firm.name %><br><%= firm.address %></dd>
     </dl>

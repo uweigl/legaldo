@@ -6176,3 +6176,4 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .fn-langs li, .fn-rows li { padding: 0.5rem 0; border-top: 1px solid var(--line, #e3e6ec); overflow-wrap: anywhere; }
 .fn-langs li span, .fn-rows small, .fn-mini { display: block; }
 .fn-mini { font-variant-numeric: tabular-nums; font-weight: 600; margin: 0.15rem 0; }
+.cc-line { margin: 0.35rem 0; }

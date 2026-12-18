@@ -162,10 +162,12 @@
         <% if (c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c }) %><p class="pd-more"><a href="/portal/pagos">💳 <%= tr('Ver todos mis pagos', 'See all my payments', 'Alle meine Zahlungen ansehen') %> →</a></p><% } %>
         <% const pp = payPlan(c), willSplit = c.quote_accepted_at && pp.split, ps = pp.state, firstAmt = c.quote_accepted_at ? pp.first : payHalf(c.quote_amount); %>
         <% if (!pp.advance) { %><p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p><% } %>
+        <% if (pp.credit) { %><p class="cc-line">💡 <%= tr('Consulta descontada del primer pago', 'Consultation taken off the first payment', 'Beratung von der ersten Zahlung abgezogen') %>: <strong>−<%= money(pp.credit, c.quote_currency) %></strong></p>
+        <% } else if (locals.creditSoon) { %><p class="cc-line">💡 <%= tr('Usted pagó una consulta: al contratar, le descontamos ' + money(creditSoon.amount, creditSoon.currency) + ' del primer pago.', 'You paid for a consultation: when you hire, we take ' + money(creditSoon.amount, creditSoon.currency) + ' off the first payment.', 'Sie haben eine Beratung bezahlt: Bei der Beauftragung ziehen wir ' + money(creditSoon.amount, creditSoon.currency) + ' von der ersten Zahlung ab.') %></p><% } %>
         <% if (willSplit) { %>
         <ul class="pay-halves" aria-label="<%= tr('Cómo se paga', 'How it is paid', 'So wird bezahlt') %>">
           <li class="<%= c.payment_status === 'paid' ? 'is-paid' : '' %>"><small><%= tr('Para empezar', 'To start', 'Zum Start') %> · 50%</small><strong><%= money(firstAmt, c.quote_currency) %></strong><% if (c.payment_status === 'paid') { %><span>✅ <%= tr('Pagado', 'Paid', 'Bezahlt') %></span><% } %></li>
-          <li class="<%= pp.phase === 'done' ? 'is-paid' : '' %>"><small><%= tr('Al terminar', 'When finished', 'Bei Abschluss') %> · 50%</small><strong><%= money(c.quote_amount - firstAmt, c.quote_currency) %></strong><% if (pp.phase === 'done') { %><span>✅ <%= tr('Pagado', 'Paid', 'Bezahlt') %></span><% } %></li>
+          <li class="<%= pp.phase === 'done' ? 'is-paid' : '' %>"><small><%= tr('Al terminar', 'When finished', 'Bei Abschluss') %> · 50%</small><strong><%= money(c.quote_accepted_at ? pp.balance : c.quote_amount - firstAmt, c.quote_currency) %></strong><% if (pp.phase === 'done') { %><span>✅ <%= tr('Pagado', 'Paid', 'Bezahlt') %></span><% } %></li>
         </ul>
         <% } %>
         <% if (pp.advance) { %>

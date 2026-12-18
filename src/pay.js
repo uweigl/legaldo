@@ -50,13 +50,15 @@ function choose(c, service, want) {
 //          'done'    everything is paid
 function plan(c) {
   if (c.advance_pct) return advancePlan(c);
-  const total = c.quote_amount || 0, split = Boolean(c.pay_split);
-  const first = split ? half(total) : total, balance = total - first;
+  // A paid consultation taken off the first payment (src/consult-credit.js); the balance stays the same.
+  const fee = c.quote_amount || 0, split = Boolean(c.pay_split), credit = c.consult_credit || 0;
+  const firstFull = split ? half(fee) : fee, balance = fee - firstFull;
+  const first = firstFull - credit, total = fee - credit;
   const firstPaid = c.payment_status === 'paid';
   const balanceState = c.balance_status || 'none';
   const phase = !firstPaid ? 'first' : !split || balanceState === 'paid' ? 'done' : c.status === 'completed' || balanceState === 'reported' ? 'balance' : 'between';
   return {
-    split, total, first, balance, currency: c.quote_currency, phase,
+    split, total, first, balance, credit, currency: c.quote_currency, phase,
     due: phase === 'first' ? first : phase === 'balance' ? balance : 0,
     state: phase === 'first' ? c.payment_status : phase === 'balance' ? balanceState : 'paid',
   };
@@ -73,15 +75,16 @@ function plan(c) {
 //          'balance'  the amount recovered is recorded and the share is more than the advance
 //          'done'     the share is paid, or the advance already covers it
 function advancePlan(c) {
-  const first = c.quote_amount || 0, pct = c.advance_pct;
+  const advance = c.quote_amount || 0, pct = c.advance_pct, credit = c.consult_credit || 0;
+  const first = advance - credit;   // the advance less a credited consultation; the advance still counts in full
   const recovered = c.recovered_amount == null ? null : c.recovered_amount;
   const deal = c.advance_min != null;
   const owed = recovered == null ? null : Math.max(deal ? c.advance_min : 0, Math.round(recovered * pct / 100));
-  const balance = owed == null ? 0 : Math.max(0, owed - first);
+  const balance = owed == null ? 0 : Math.max(0, owed - advance);
   const balanceState = c.balance_status || 'none';
   const phase = c.payment_status !== 'paid' ? 'first' : owed == null ? 'between' : balance === 0 || balanceState === 'paid' ? 'done' : 'balance';
   return {
-    split: false, advance: true, deal, min: deal ? c.advance_min : null, pct, recovered, owed, total: first + balance, first, balance, currency: c.quote_currency, phase,
+    split: false, advance: true, deal, min: deal ? c.advance_min : null, pct, recovered, owed, total: first + balance, first, balance, credit, currency: c.quote_currency, phase,
     due: phase === 'first' ? first : phase === 'balance' ? balance : 0,
     state: phase === 'first' ? c.payment_status : phase === 'balance' ? balanceState : 'paid',
   };
