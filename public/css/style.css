@@ -5915,6 +5915,14 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cdate-form .check input { width: 1.15rem; }
 .cdate-client { border-left: 4px solid var(--gold); }
 
+/* Renovaciones (src/renewals.js): the client's coming renewals with the button to start each. */
+.rnw { border-left: 4px solid var(--gold); }
+.rnw-list { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.6rem; }
+.rnw-item { display: grid; gap: 0.3rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); min-width: 0; overflow-wrap: anywhere; }
+.rnw-item small { color: var(--muted, #5a6472); }
+.rnw-item.is-near small { color: var(--ink); font-weight: 600; }
+.rnw-item .btn { justify-self: start; max-width: 100%; white-space: normal; text-align: left; }
+
 /* "En trámite" (src/outside.js): the file is with an outside office. */
 .otr-now { margin: 0.3rem 0; overflow-wrap: anywhere; }
 .otr-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-start; }

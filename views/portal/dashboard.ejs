@@ -55,6 +55,7 @@
   <% const side = () => { %>
   <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
     <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
+    <% if (renewals.length) { %><%- include('../partials/renewals-client', { list: renewals, svcs: services }) %><% } %>
     <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
     <section class="pd-block pd-appcard" aria-labelledby="pd-app-h">
       <h2 id="pd-app-h"><span aria-hidden="true">📲</span> <%= tr('Su Oficina en el teléfono', 'Your Office on your phone', 'Ihr Büro auf dem Handy') %></h2>

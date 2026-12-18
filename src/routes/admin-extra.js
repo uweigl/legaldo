@@ -269,6 +269,7 @@ function leoInput(userId, cases = loadCases()) {
       WHERE k.status IN ('requested','confirmed') AND k.starts_at > ?`, new Date(Date.now() - 2 * 864e5).toISOString()),
     reminders: all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r
       LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id WHERE r.user_id = ? AND r.done_at IS NULL`, userId),
+    renewals: require('../renewals').open(),
     snoozed: new Map(all('SELECT key, until_day FROM task_snoozes WHERE user_id = ? AND until_day > ?', userId, today).map((x) => [x.key, x.until_day])),
   };
 }

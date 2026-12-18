@@ -253,6 +253,35 @@
         </details>
       </section>
 
+      <section class="panel" id="renovacion" data-c6-pane="estado">
+        <h2>🔁 <%= tr('Renovación', 'Renewal') %><% if (c.renewals.length) { %> · <%= c.renewals.length %><% } %></h2>
+        <p class="hint"><%= tr('Si lo que obtuvo para ' + firstName + ' vence (residencia, marca, contrato, licencia), anote el día y el servicio que lo renueva. ' + firstName + ' lo ve en su Oficina Digital con un botón para empezar, y recibe avisos 60, 30 y 7 días antes. Leo se lo pone en su plan 30 días antes.', 'If what you obtained for ' + firstName + ' expires (residency, trademark, lease, licence), note the day and the service that renews it. ' + firstName + ' sees it in their Digital Office with a button to start, and gets notices 60, 30 and 7 days before. Leo puts it in your plan 30 days before.') %></p>
+        <% if (c.renewals.length) { %>
+        <ul class="cdate-list">
+          <% c.renewals.forEach((x) => { const sv = services.allById[x.service_id]; %>
+          <li class="cdate <%= x.due_on < dateToday() ? 'is-past' : '' %>">
+            <span class="cdate-ico" aria-hidden="true">🔁</span>
+            <span class="cdate-t"><strong><%= sv ? L(sv.name) : x.service_id %></strong>
+              <small><%= tr('Vence el', 'Expires on') %> <%= fmtDay(x.due_on) %><%= x.note ? ' · ' + x.note : '' %><%= x.started_case_id ? ' · ' + tr('el cliente ya la empezó', 'the client started it') : [60, 30, 7].filter((n) => x['notified_' + n]).length ? ' · ' + tr('último aviso: ' + [60, 30, 7].filter((n) => x['notified_' + n]).pop() + ' días antes', 'last notice: ' + [60, 30, 7].filter((n) => x['notified_' + n]).pop() + ' days before') : '' %></small>
+              <% if (x.started_case_id) { %><small><a href="/admin/casos/<%= x.started_case_id %>"><%= tr('Ver el caso de renovación', 'See the renewal case') %> →</a></small><% } %></span>
+            <% if (!x.started_case_id) { %><form method="post" action="<%= base %>/renovacion" data-confirm="<%= tr('¿Quitar esta renovación? El cliente deja de verla y de recibir avisos.', 'Remove this renewal? The client stops seeing it and getting notices.') %>"><%- csrfField %><input type="hidden" name="action" value="cancel"><input type="hidden" name="renewal" value="<%= x.id %>"><button class="link" type="submit"><%= tr('Quitar', 'Remove') %></button></form><% } %>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+        <details class="plan-fold plan-add cdate-add">
+          <summary>＋ <%= tr('Anotar una renovación', 'Add a renewal') %></summary>
+          <form method="post" action="<%= base %>/renovacion" class="stack cdate-form"><%- csrfField %><input type="hidden" name="action" value="add">
+            <label><%= tr('Vence el', 'Expires on') %><input type="date" name="due_on" min="<%= dateToday() %>" required></label>
+            <label><%= tr('Servicio que la renueva', 'Service that renews it') %>
+              <select name="service_id" required><% renewServices.forEach((s) => { %><option value="<%= s.id %>"<%= s.id === renewSuggest ? ' selected' : '' %>><%= L(s.name) %></option><% }) %></select></label>
+            <label><%= tr('Qué vence (opcional)', 'What expires (optional)') %><input name="note" maxlength="140" placeholder="<%= tr('Por ejemplo: Residencia temporal, carnet n.º …', 'For example: Temporary residency, card no. …') %>"></label>
+            <p class="hint"><%= tr('Escríbalo como lo leerá ' + firstName + '. Use la fecha del documento, no un cálculo.', 'Write it as ' + firstName + ' will read it. Use the date on the document, not an estimate.') %></p>
+            <div><button class="btn btn-small" type="submit"><%= tr('Anotar y avisar al cliente', 'Add and tell the client') %></button></div>
+          </form>
+        </details>
+      </section>
+
       <div data-c6-pane="mensajes">
       <p class="ux6-writeto">✍️ <%= tr('Le escribe a', 'You are writing to') %> <strong><%= c.client_name %></strong> · <%= tr('lee en', 'reads in') %> <strong><%= langName %></strong><% if (prefName) { %> · <%= tr('prefiere', 'prefers') %> <strong><%= prefName %></strong><% } %>.
         <%= tr('Cada mensaje le llega también como aviso por correo, sin el texto.', 'Each message also reaches them as an email notice, without the text.') %>

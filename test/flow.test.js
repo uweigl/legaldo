@@ -1316,6 +1316,71 @@ test('case dates: the lawyer adds a hearing, the client sees it and gets a calen
   assert.equal(get('SELECT COUNT(*) AS n FROM case_dates WHERE case_id = ? AND cancelled_at IS NULL', id).n, 0);
 });
 
+test('renewals: the lawyer notes when a residency expires; the client sees it, gets notices at 60, 30 and 7 days, and starts it in one tap', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('renueva@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const { run } = require('../src/db');
+  run(`UPDATE cases SET service_id = 'residencia-temporal', status = 'completed' WHERE id = ?`, id);
+  const other = browser();
+  await other.post('/empezar', intake('otro-renueva@test.local'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const rn = require('../src/renewals');
+  const work = require('../src/workday');
+  const today = require('../src/case-dates').todayDR();
+  const { outbox } = require('../src/notify');
+  // The form suggests the renewing service for a temporary residency.
+  assert.match(await (await law.get(`/admin/casos/${id}`)).text(), /id="renovacion"[^]*<option value="residencia-renovacion" selected>/);
+  // Past days and unknown services are refused.
+  await law.post(`/admin/casos/${id}/renovacion`, { action: 'add', due_on: '2020-01-01', service_id: 'residencia-renovacion' });
+  await law.post(`/admin/casos/${id}/renovacion`, { action: 'add', due_on: work.addDays(today, 90), service_id: 'no-existe' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_renewals WHERE case_id = ?', id).n, 0);
+  let before = outbox.length;
+  const due = work.addDays(today, 90);
+  await law.post(`/admin/casos/${id}/renovacion`, { action: 'add', due_on: due, service_id: 'residencia-renovacion', note: 'Residencia temporal, carnet 123' });
+  const x = get('SELECT * FROM case_renewals WHERE case_id = ?', id);
+  assert.equal(x.due_on, due);
+  const mail = outbox.slice(before).find((m) => m.to === 'renueva@test.local');
+  assert.ok(mail && mail.key === 'renewal_added' && !/carnet|123|Residencia temporal/.test(mail.text + mail.subject));
+  // The client sees it on the dashboard and the case, with the button to start; another client does not.
+  const dash = await (await c.get('/portal')).text();
+  assert.match(dash, /id="renovaciones"[^]*Residencia temporal, carnet 123[^]*faltan 90 días/);
+  assert.match(dash, new RegExp(`href="/empezar\\?servicio=residencia-renovacion&amp;renueva=${x.id}"`));
+  assert.match(await (await c.get(caseUrl)).text(), /id="renovaciones"/);
+  assert.doesNotMatch(await (await other.get('/portal')).text(), /id="renovaciones"/);
+  // Notices: none at 90 days; at 60, 30 and 7 days one each, from 9:00, never twice.
+  const jobs = require('../src/office-jobs');
+  const at = (left) => new Date(Date.parse(work.addDays(due, -left) + 'T13:05:00Z'));
+  const sentFor = () => outbox.filter((m) => m.to === 'renueva@test.local' && m.key === 'renewal_soon');
+  jobs.tick(at(90)); assert.equal(sentFor().length, 0);
+  jobs.tick(at(60)); jobs.tick(at(59)); assert.equal(sentFor().length, 1);
+  assert.match(sentFor()[0].text, /60/); assert.doesNotMatch(sentFor()[0].text, /carnet|Residencia temporal/);
+  jobs.tick(at(30)); jobs.tick(at(7)); jobs.tick(at(3)); assert.equal(sentFor().length, 3);
+  // Leo puts it in the lawyer's plan 30 days before, not earlier.
+  const input = { cases: [], consultations: [], reminders: [], renewals: rn.open(), userId: 1, blocked: new Set() };
+  assert.ok(!work.planFor({ ...input, today: work.addDays(due, -31) }).main.concat(work.planFor({ ...input, today: work.addDays(due, -31) }).extra).some((t) => t.key === 'renew:' + x.id));
+  const p30 = work.planFor({ ...input, today: work.addDays(due, -30) });
+  assert.ok(p30.main.concat(p30.extra).some((t) => t.key === 'renew:' + x.id));
+  // The intake opened from the renewal: the description is ready; another client cannot use it.
+  const form = await (await c.get(`/empezar?servicio=residencia-renovacion&renueva=${x.id}`)).text();
+  assert.match(form, new RegExp(`name="renueva" value="${x.id}"`));
+  assert.doesNotMatch(await (await other.get(`/empezar?servicio=residencia-renovacion&renueva=${x.id}`)).text(), /name="renueva"/);
+  await other.post('/empezar', { service: 'residencia-renovacion', description: 'Quiero renovar mi residencia temporal ahora.', consent: 'on', renueva: String(x.id) });
+  assert.equal(get('SELECT started_case_id FROM case_renewals WHERE id = ?', x.id).started_case_id, null);
+  const loc = (await c.post('/empezar', { service: 'residencia-renovacion', description: 'Quiero renovar lo que LeoDO tramitó en mi caso.', consent: 'on', renueva: String(x.id) })).headers.get('location');
+  const newId = Number(loc.split('#')[0].split('/').pop());
+  assert.equal(get('SELECT started_case_id FROM case_renewals WHERE id = ?', x.id).started_case_id, newId);
+  assert.doesNotMatch(await (await c.get('/portal')).text(), /id="renovaciones"/);
+  assert.ok(get(`SELECT 1 AS x FROM case_events WHERE case_id = ? AND kind = 'renewal_started'`, id));
+  // Clients cannot add renewals; the lawyer can remove one.
+  assert.notEqual((await c.post(`/admin/casos/${id}/renovacion`, { action: 'add', due_on: due, service_id: 'marca-gestion' })).status, 200);
+  await law.post(`/admin/casos/${id}/renovacion`, { action: 'add', due_on: due, service_id: 'marca-gestion' });
+  const y = get('SELECT id FROM case_renewals WHERE case_id = ? AND service_id = ?', id, 'marca-gestion');
+  await law.post(`/admin/casos/${id}/renovacion`, { action: 'cancel', renewal: String(y.id) });
+  assert.ok(get('SELECT cancelled_at FROM case_renewals WHERE id = ?', y.id).cancelled_at);
+});
+
 test('en trámite: the lawyer notes the file is with an outside office; the case waits on it, the client sees where, Leo plans a follow-up', async () => {
   const c = browser();
   const caseUrl = (await c.post('/empezar', intake('tramite@test.local'))).headers.get('location').split('#')[0];

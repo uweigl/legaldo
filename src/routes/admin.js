@@ -99,6 +99,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
   const planFrom = c.steps.length ? null : get(`SELECT s.case_id, COUNT(*) AS n FROM case_steps s JOIN cases x ON x.id = s.case_id
                                                  WHERE x.service_id = ? AND x.id <> ? GROUP BY s.case_id ORDER BY s.case_id DESC LIMIT 1`, c.service_id, c.id);
   res.render('admin/case', { title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
+    renewSuggest: require('../renewals').suggest(c.service_id), renewServices: require('../renewals').choices(c.service_id), services,
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
     caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),
     clientSees: require('./portal').nextStep(c, checklist), leoFile: require('../leo-file').prepare(c, service, checklist) });
@@ -434,6 +435,31 @@ r.post('/casos/:id/fechas', anyCase, (req, res) => {
     res.flash('ok', 'Fecha anotada. El cliente la ve en su caso, recibió un aviso y Leo se la recuerda el día antes.', 'Date added. The client sees it on their case, got a notice, and Leo reminds them the day before.');
   }
   res.redirect(back(req, '#fechas'));
+});
+
+// Renewals (src/renewals.js): the day what the firm obtained must be renewed, and the service that renews it.
+// The client sees it, can start the renewal in one tap, and gets detail-free notices 60, 30 and 7 days before.
+r.post('/casos/:id/renovacion', anyCase, (req, res) => {
+  const c = req.case, rn = require('../renewals');
+  if (req.body.action === 'cancel') {
+    const x = get('SELECT * FROM case_renewals WHERE id = ? AND case_id = ? AND cancelled_at IS NULL', Number(req.body.renewal), c.id);
+    if (x && rn.cancel(c.id, x.id)) {
+      cases.addEvent(c.id, 'renewal_cancelled', { body: rn.line(x) });
+      res.flash('ok', 'Renovación quitada. El cliente ya no la ve ni recibe avisos.', 'Renewal removed. The client no longer sees it or gets notices.');
+    }
+    return res.redirect(back(req, '#renovacion'));
+  }
+  const out = rn.add(c.id, req.user.id, req.body);
+  if (out.error) {
+    const msg = { date: ['Elija el día en que vence.', 'Choose the day it expires.'], past: ['Ese día ya pasó.', 'That day has passed.'], service: ['Elija el servicio que la renueva.', 'Choose the service that renews it.'], many: ['Este caso ya tiene muchas renovaciones abiertas.', 'This case already has many open renewals.'] }[out.error];
+    res.flash('error', msg[0], msg[1]);
+  } else {
+    cases.addEvent(c.id, 'renewal_added', { body: rn.line(out.renewal) });
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    notify(c.client_email, 'renewal_added', { ref: c.ref, caseId: c.id, path: '/portal#renovaciones' });
+    res.flash('ok', 'Renovación anotada. El cliente la ve en su Oficina Digital y recibe avisos 60, 30 y 7 días antes.', 'Renewal added. The client sees it in their Digital Office and gets notices 60, 30 and 7 days before.');
+  }
+  res.redirect(back(req, '#renovacion'));
 });
 
 r.post('/casos/:id/notas', anyCase, (req, res) => {

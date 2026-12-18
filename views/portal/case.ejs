@@ -119,6 +119,7 @@
     <p class="hint"><%= tr('Leo le recuerda cada fecha el día antes. Si no puede ir, escríbanos en los mensajes del caso.', 'Leo reminds you of each date the day before. If you cannot go, write to us in the case messages.', 'Leo erinnert Sie am Vortag an jeden Termin. Wenn Sie nicht kommen können, schreiben Sie uns in den Nachrichten zum Fall.') %></p>
   </section>
   <% } %>
+  <% const myRenewals = (c.renewals || []).filter((x) => !x.started_case_id); if (myRenewals.length) { %><%- include('../partials/renewals-client', { list: myRenewals, svcs }) %><% } %>
   <% if (c.steps && c.steps.length) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
   <section class="panel cplan-client" id="plan" aria-labelledby="plan-h">
     <h2 id="plan-h">🗺️ <%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>

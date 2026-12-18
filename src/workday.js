@@ -10,6 +10,7 @@
 //   Estimated finish ............ the service's published time, counted from when the work could start
 //   Client quiet for 7 days ..... a gentle message from the lawyer (optional work)
 //   Consultations ............... confirm a requested one today; confirmed ones are on today's agenda
+//   Renewal noted on a case ..... offer it to the client 30 days before it expires (until started or removed)
 const firm = require('../config/firm');
 const Mind = require('../public/js/leo-mind');
 
@@ -134,16 +135,23 @@ function reminderTasks(r) {
     due: r.due_on, mins: 15, pri: 2, time: r.at_time || null, timed: Boolean(r.at_time), reminderId: r.id, mine: true }];
 }
 
+function renewalTasks(x) {
+  const dmy = x.due_on.split('-').reverse().join('/');
+  return [{ key: `renew:${x.id}`, kind: 'renew', icon: '🔁', title: b(`Ofrezca la renovación: vence el ${dmy}`, `Offer the renewal: it expires on ${dmy}`), who: `${x.client_name} · ${x.ref}`,
+    href: `/admin/casos/${x.case_id}#renovacion`, due: addDays(x.due_on, -30), mins: 10, pri: 5 }];
+}
+
 // Is this case this lawyer's? Unassigned cases belong to everyone.
 const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
 
 // Everything Leo has for a lawyer, on any day.
-function allTasks({ cases, consultations, reminders, userId, today, blocked }) {
+function allTasks({ cases, consultations, reminders, renewals = [], userId, today, blocked }) {
   const out = [];
   for (const c of cases) if (isMine(c, userId)) out.push(...caseTasks(c, today, blocked));
   const mineIds = new Set(cases.filter((c) => isMine(c, userId)).map((c) => c.id));
   for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
   for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
+  for (const x of renewals) if (isMine(x, userId)) out.push(...renewalTasks(x));
   return out;
 }
 

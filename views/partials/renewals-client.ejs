@@ -1,0 +1,15 @@
+<%# Renewals the lawyer noted (src/renewals.js): the day, how far off, and one button to start. Locals: list, svcs %>
+<section class="panel rnw pd-block" id="renovaciones" aria-labelledby="rnw-h">
+  <h2 id="rnw-h">🔁 <%= list.length === 1 ? tr('Próxima renovación', 'Upcoming renewal', 'Nächste Verlängerung') : tr('Próximas renovaciones', 'Upcoming renewals', 'Nächste Verlängerungen') %></h2>
+  <ul class="rnw-list">
+    <% list.forEach((x) => { const sv = svcs.allById[x.service_id], left = Math.round((Date.parse(x.due_on + 'T12:00:00Z') - Date.parse(dateToday() + 'T12:00:00Z')) / 864e5); %>
+    <li class="rnw-item<%= left <= 30 ? ' is-near' : '' %>">
+      <strong><%= x.note || (sv ? L(sv.name) : '') %></strong>
+      <small><%= tr('Vence el', 'Expires on', 'Läuft ab am') %> <%= fmtDay(x.due_on) %> · <%= left < 0 ? tr('ya venció', 'already expired', 'bereits abgelaufen') : left === 0 ? tr('vence hoy', 'expires today', 'läuft heute ab') : left === 1 ? tr('falta 1 día', '1 day left', 'noch 1 Tag') : tr('faltan ' + left + ' días', left + ' days left', 'noch ' + left + ' Tage') %><% if (x.ref) { %> · <%= x.ref %><% } %></small>
+      <% if (sv && x.note) { %><small><%= tr('Servicio', 'Service', 'Leistung') %>: <%= L(sv.name) %></small><% } %>
+      <% if (sv) { %><a class="btn btn-small<%= left <= 60 ? '' : ' btn-ghost' %>" href="/empezar?servicio=<%= sv.id %>&amp;renueva=<%= x.id %>"><%= tr('Empezar la renovación', 'Start the renewal', 'Verlängerung starten') %></a><% } %>
+    </li>
+    <% }) %>
+  </ul>
+  <p class="hint"><%= tr('Anotamos la fecha que dice su documento. Le avisamos 60, 30 y 7 días antes. Empezar con tiempo le da margen para reunir los papeles.', 'We noted the date on your document. We remind you 60, 30 and 7 days before. Starting early gives you time to gather the papers.', 'Wir haben das Datum aus Ihrem Dokument vermerkt. Wir erinnern Sie 60, 30 und 7 Tage vorher. Wer früh beginnt, hat Zeit, die Unterlagen zu sammeln.') %></p>
+</section>

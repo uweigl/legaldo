@@ -182,11 +182,19 @@ r.get('/empezar', (req, res) => {
   const asked = (services.allById[req.query.servicio] || {}).mergedInto || req.query.servicio;
   const service = services.byId[asked] ? String(asked) : '';
   const area = services.areas.some((a) => a.id === req.query.area) ? String(req.query.area) : '';
-  intakeView(req, res, 200, { service }, [], { area });
+  const form = { service };
+  // Opened from a renewal in the Oficina Digital (src/renewals.js): the case says what it renews.
+  const rn = req.user && /^\d+$/.test(String(req.query.renueva || '')) && require('../db').get(`SELECT r.id, c.ref FROM case_renewals r JOIN cases c ON c.id = r.case_id
+    WHERE r.id = ? AND c.user_id = ? AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(req.query.renueva), req.user.id);
+  if (rn) {
+    form.renueva = rn.id;
+    form.description = res.locals.tr(`Quiero renovar lo que LeoDO tramitó en mi caso ${rn.ref}.`, `I want to renew what LeoDO handled in my case ${rn.ref}.`, `Ich möchte verlängern, was LeoDO in meinem Fall ${rn.ref} erledigt hat.`);
+  }
+  intakeView(req, res, 200, form, [], { area });
 });
 
 r.post('/empezar', (req, res) => {
-  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000) };
+  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000), renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
   let errors = [];
   let account = null;
 
@@ -216,6 +224,10 @@ r.post('/empezar', (req, res) => {
     sec.createSession(res, user.id);
   }
   const id = cases.createCase(user, form.service, form.description);
+  if (form.renueva && req.user) {
+    const old = require('../db').get('SELECT case_id FROM case_renewals WHERE id = ?', form.renueva);
+    if (require('../renewals').started(form.renueva, user.id, id) && old) cases.addEvent(old.case_id, 'renewal_started', { body: (require('../db').get('SELECT ref FROM cases WHERE id = ?', id) || {}).ref });
+  }
   if (services.byId[form.service].price || (services.byId[form.service].pct || {}).min) {
     res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.', 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.');
     return res.redirect(`/portal/casos/${id}`);

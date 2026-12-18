@@ -293,6 +293,22 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
   reminded_at TEXT
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
+// Renewals the lawyer noted on a case (src/renewals.js): the day a permit, trademark or lease must be renewed.
+db.exec(`CREATE TABLE IF NOT EXISTS case_renewals (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  due_on TEXT NOT NULL,
+  service_id TEXT NOT NULL,
+  note TEXT,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  notified_60 TEXT,
+  notified_30 TEXT,
+  notified_7 TEXT,
+  started_case_id INTEGER,
+  cancelled_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS case_renewals_case ON case_renewals(case_id, due_on)');
 // The client's opinion when a case is completed: 1 to 5 and an optional comment. Only the firm reads it.
 // followed_at: a lawyer talked to the client about a low score (Leo plans that call, src/workday.js).
 db.exec(`CREATE TABLE IF NOT EXISTS case_feedback (

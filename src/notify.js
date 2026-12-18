@@ -139,6 +139,16 @@ const T = {
     en: [(p) => `Tomorrow: a date on your case ${p.ref}`, (p) => `Tomorrow there is a date on your case ${p.ref}. The time and place are in your Digital Office.`],
     de: [(p) => `Morgen: ein Termin in Ihrem Fall ${p.ref}`, (p) => `Morgen ist ein Termin in Ihrem Fall ${p.ref}. Uhrzeit und Ort finden Sie in Ihrem Digitalen Büro.`],
   },
+  renewal_added: {
+    es: [(p) => `Fecha de renovación en su caso ${p.ref}`, (p) => `Anotamos en su caso ${p.ref} cuándo hay que renovar. La fecha y el botón para empezar están en su Oficina Digital. Le avisaremos antes.`],
+    en: [(p) => `Renewal date on your case ${p.ref}`, (p) => `We noted on your case ${p.ref} when it must be renewed. The date and the button to start are in your Digital Office. We will remind you beforehand.`],
+    de: [(p) => `Verlängerungsdatum in Ihrem Fall ${p.ref}`, (p) => `Wir haben in Ihrem Fall ${p.ref} vermerkt, wann verlängert werden muss. Das Datum und die Schaltfläche zum Starten finden Sie in Ihrem Digitalen Büro. Wir erinnern Sie rechtzeitig.`],
+  },
+  renewal_soon: {
+    es: [(p) => `Se acerca una renovación (${p.ref})`, (p) => `Quedan ${p.days} días para una renovación de su caso ${p.ref}. Puede empezarla desde su Oficina Digital.`],
+    en: [(p) => `A renewal is coming up (${p.ref})`, (p) => `${p.days} days are left for a renewal from your case ${p.ref}. You can start it from your Digital Office.`],
+    de: [(p) => `Eine Verlängerung steht an (${p.ref})`, (p) => `Noch ${p.days} Tage bis zu einer Verlängerung aus Ihrem Fall ${p.ref}. Sie können sie in Ihrem Digitalen Büro starten.`],
+  },
   video_call: {
     es: [() => 'Le esperan en una videollamada', () => 'LeoDO le invita a una videollamada ahora. Entre desde su Oficina Digital.'],
     en: [() => 'A video call is waiting for you', () => 'LeoDO invites you to a video call now. Join from your Digital Office.'],

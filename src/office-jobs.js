@@ -3,6 +3,7 @@
 //   - half an hour before a confirmed consultation, an email to the lawyers it concerns;
 //   - half an hour before a reminder the lawyer gave a time, an email to that lawyer;
 //   - the day before a date of a case (hearing, signing…), a reminder to its client;
+//   - 60, 30 and 7 days before a renewal the lawyer noted, a reminder to its client (src/renewals.js);
 //   - Leo's follow-up to a client who went quiet with something still to bring (see leo-file autoRemind).
 // The emails carry no case details (counts and times only), like every email the firm sends.
 const firm = require('../config/firm');
@@ -60,6 +61,19 @@ function tick(at = new Date()) {
       run('UPDATE case_dates SET reminded_at = ? WHERE id = ?', now(), d.id);
       notify(d.email, 'case_date_soon', { ref: d.ref, caseId: d.case_id, path: `/portal/casos/${d.case_id}#fechas` });
       sent.dates = (sent.dates || 0) + 1;
+    }
+  }
+  // Renewals coming up: one detail-free notice at 60, 30 and 7 days, from 9:00. A late-noted renewal gets only the nearest.
+  if (localHour >= 9) {
+    const rn = require('./renewals');
+    for (const x of all(`SELECT r.*, c.ref, u.email FROM case_renewals r JOIN cases c ON c.id = r.case_id JOIN users u ON u.id = c.user_id
+        WHERE r.cancelled_at IS NULL AND r.started_case_id IS NULL AND r.due_on >= ?`, today)) {
+      const n = rn.noticeDue(x, today);
+      if (n == null) continue;
+      // Mark this notice and the farther ones, so a renewal noted 20 days ahead does not get the 60 and 30 later.
+      run(`UPDATE case_renewals SET ${rn.NOTICE_DAYS.filter((d) => d >= n).map((d) => `notified_${d} = COALESCE(notified_${d}, ?)`).join(', ')} WHERE id = ?`, ...rn.NOTICE_DAYS.filter((d) => d >= n).map(() => now()), x.id);
+      notify(x.email, 'renewal_soon', { ref: x.ref, days: rn.daysLeft(x, today), path: '/portal#renovaciones' });
+      sent.renewals = (sent.renewals || 0) + 1;
     }
   }
   // Leo's own follow-ups to quiet clients, in the daytime only.
