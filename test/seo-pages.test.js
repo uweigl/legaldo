@@ -82,9 +82,10 @@ test('a published template page has one h1 and a title of its own', async () => 
   assert.match(await (await get('/plantillas/politica-privacidad?hl=en')).text(), /<title>[^<]*template/i);
 });
 
-test('a service listed twice in the catalog points to one canonical page and is left out of the sitemap', async () => {
-  const html = await (await get('/servicios/conductores-plataformas')).text();
-  assert.match(html, /rel="canonical" href="[^"]*\/servicios\/trabajo-plataformas"/);
+test('a service merged into another sends its old address to the one kept, which alone is in the sitemap', async () => {
+  const res = await fetch(base + '/servicios/conductores-plataformas', { redirect: 'manual' });
+  assert.equal(res.status, 301);
+  assert.match(res.headers.get('location'), /\/servicios\/trabajo-plataformas$/);
   const xml = await (await get('/sitemap.xml')).text();
   assert.ok(!xml.includes('/servicios/conductores-plataformas<'));
   assert.ok(xml.includes('/servicios/trabajo-plataformas<'));

@@ -14,13 +14,10 @@ const NEXT = require('../personal').NEXT || {};
 
 const RELATED_MAX = 6;
 
-// Services offered twice in the catalog under different ids (same matter, same fee). Both pages stay up, but the
-// second names the first as its canonical and is left out of the sitemap, so the two do not compete in search.
-// Merging them in config/services.js is the lawyer's call.
-const DUPLICATE_OF = {
-  'conductores-plataformas': 'trabajo-plataformas',
-  'mipymes-certificacion': 'certificacion-mipymes',
-};
+// A service offered twice under different ids, while both pages stay up: the second names the first as its
+// canonical and is left out of the sitemap. Empty since the duplicates were merged in config/services.js (MERGED),
+// whose old addresses redirect.
+const DUPLICATE_OF = {};
 
 // Other services worth showing: suggested next steps first, then neighbours from the same practice area
 // (the ones listed right after this one in the catalog, wrapping around, so links spread evenly).

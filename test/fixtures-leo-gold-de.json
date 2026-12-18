@@ -71,7 +71,7 @@
     "lang": "de",
     "ok": [
       "trabajo-plataformas",
-      "conductores-plataformas"
+      "trabajo-plataformas"
     ],
     "note": "Lieferfahrer App"
   },
@@ -237,7 +237,7 @@
     "q": "Mein Vater ist gestorben und das Haus steht noch auf seinen Namen. Wie schreiben wir es auf uns um?",
     "lang": "de",
     "ok": [
-      "inmueble-fallecido",
+      "traspaso-inmueble-heredado",
       "traspaso-inmueble-heredado",
       "sucesion"
     ],
@@ -485,7 +485,7 @@
     "lang": "de",
     "ok": [
       "cedula-problemas",
-      "cedula-jce",
+      "cedula-problemas",
       "acta-cedula-suspendida"
     ],
     "note": "cédula"
@@ -503,7 +503,7 @@
     "lang": "de",
     "ok": [
       "revision-pension",
-      "defensa-pension"
+      "demandado-pension"
     ],
     "note": "typo; Unterhalt"
   },
@@ -539,7 +539,7 @@
     "lang": "de",
     "ok": [
       "abuso-poder",
-      "rendicion-cuentas-apoderado"
+      "abuso-poder"
     ],
     "note": "Vollmacht missbraucht"
   },
@@ -607,7 +607,7 @@
     "lang": "de",
     "ok": [
       "muerte-por-accidente",
-      "muerte-familiar"
+      "muerte-por-accidente"
     ],
     "note": "tödlicher Unfall"
   },
@@ -616,7 +616,7 @@
     "lang": "de",
     "ok": [
       "acoso-cobradores",
-      "cobros-abusivos"
+      "acoso-cobradores"
     ],
     "note": "Inkasso"
   },
@@ -624,7 +624,7 @@
     "q": "ein geldverleiher nimmt 20 prozent zinsen im monat und ich hab ihm schon das doppelte zurückgezahlt",
     "lang": "de",
     "ok": [
-      "prestamo-usura",
+      "prestamistas-usura",
       "prestamistas-usura"
     ],
     "note": "Wucher"
@@ -652,7 +652,7 @@
     "lang": "de",
     "ok": [
       "vehiculo-financiado",
-      "incautacion-vehiculo"
+      "vehiculo-financiado"
     ],
     "note": "typo; finanziertes Auto"
   },
@@ -669,7 +669,7 @@
     "lang": "de",
     "ok": [
       "fiador-garante",
-      "fiador"
+      "fiador-garante"
     ],
     "note": "Bürgschaft"
   },
@@ -710,7 +710,7 @@
     "lang": "de",
     "ok": [
       "revision-coercion",
-      "fianza-penal"
+      "revision-coercion"
     ],
     "note": "U-Haft"
   },
@@ -835,7 +835,7 @@
     "lang": "de",
     "ok": [
       "punto-comercial",
-      "venta-negocio"
+      "punto-comercial"
     ],
     "note": "Colmado kaufen"
   },
@@ -1114,7 +1114,7 @@
     "q": "Der Verkäufer will, dass ich den vollen Preis überweise, bevor der Título umgeschrieben ist. Kann man das Geld irgendwo sicher parken, bis alles durch ist?",
     "lang": "de",
     "ok": [
-      "custodia-fondos",
+      "escrow",
       "escrow"
     ],
     "note": "Treuhand"
@@ -1194,7 +1194,7 @@
     "q": "Ich habe meinem Cousin eine Vollmacht gegeben, damit er meine Vermietungen verwaltet, und seit einem Jahr kommt kein Geld",
     "lang": "de",
     "ok": [
-      "rendicion-cuentas-apoderado",
+      "abuso-poder",
       "abuso-poder"
     ],
     "note": "Bevollmächtigter zahlt nicht"
@@ -1237,8 +1237,8 @@
     "q": "Mein Bruder ist als Tourist hier und wurde nach einer Kneipenschlägerei in Bávaro von der Polizei festgenommen",
     "lang": "de",
     "ok": [
-      "turistas-emergencia",
-      "emergencia-extranjero",
+      "asistencia-turistas",
+      "asistencia-turistas",
       "asistencia-turistas"
     ],
     "note": "Tourist festgenommen"

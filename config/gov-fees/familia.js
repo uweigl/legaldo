@@ -148,7 +148,6 @@ module.exports = {
   // Children
   hijos: kids(),
   'revision-pension': kids(),
-  'defensa-pension': kids(),
   'demandado-pension': kids(),
   'pension-exterior': kids(join(KIDS_COURT, b('Si la pensión se cobra en otro país, las traducciones, la apostilla y los costos de allá se pagan aparte.', 'If support is collected in another country, translations, the apostille and the costs there are paid separately.', 'Wird der Unterhalt in einem anderen Land eingezogen, werden Übersetzungen, Apostille und die dortigen Kosten gesondert bezahlt.'))),
   'cambio-guarda': kids(),
@@ -202,8 +201,6 @@ module.exports = {
     childBirth,
   ], note: join(b('Los documentos extranjeros se apostillan y traducen en su país, con costos de allá.', 'Foreign documents are apostilled and translated in their country, at its cost.', 'Ausländische Dokumente werden in ihrem Land apostilliert und übersetzt, zu dessen Kosten.'), COURT) },
   tutela: { checked, items: [birth], note: COURT },
-  'tutor-testamentario': { checked, items: [notary('Honorarios del notario por el testamento', 'Notary’s fee for the will', 'Notarhonorar für das Testament', 15000, { per: b('como mínimo, en la notaría (RD$20,000 fuera de ella)', 'minimum, at the notary’s office (RD$20,000 elsewhere)', 'mindestens, in der Kanzlei des Notars (RD$20,000 außerhalb)') })],
-    note: b('La Ley 140-15 fija el mínimo que debe cobrar el notario; no se puede pactar menos.', 'Law 140-15 sets the minimum the notary must charge; a lower fee cannot be agreed.', 'Die Ley 140-15 legt das Minimum fest, das der Notar berechnen muss; ein niedrigeres Honorar kann nicht vereinbart werden.') },
   'adultos-mayores': { checked, items: [signatures(b('por cada poder que se firme', 'for each power of attorney signed', 'für jede unterschriebene Vollmacht')), birth],
     note: join(b('Si hay que pedir la interdicción o una tutela, los costos del tribunal dependen del caso.', 'If an incapacity order or guardianship must be requested, the court costs depend on the case.', 'Muss eine Entmündigung oder Vormundschaft beantragt werden, hängen die Gerichtskosten vom Fall ab.'), SCALE) },
   ausencia: { checked, items: [birth], note: join(b('La ley pide publicar la demanda; el periódico cobra según su tarifa.', 'The law requires the claim to be published; the newspaper charges its rate.', 'Das Gesetz verlangt die Veröffentlichung des Antrags; die Zeitung berechnet ihren Tarif.'), COURT) },
@@ -224,8 +221,6 @@ module.exports = {
     notaryAct(b('si se necesita un acto de notoriedad con testigos', 'if an affidavit of notoriety with witnesses is needed', 'wenn eine Offenkundigkeitsurkunde (acto de notoriedad) mit Zeugen nötig ist')),
     death,
   ], note: b('La declaración fuera de plazo se ratifica con una sentencia del tribunal, y el acto de notoriedad se legaliza en la Procuraduría; esos costos dependen del caso.', 'A late registration is ratified by a court judgment, and the affidavit of notoriety is legalised at the Attorney General’s Office; those costs depend on the case.', 'Eine verspätete Eintragung wird durch ein Gerichtsurteil bestätigt, und die Offenkundigkeitsurkunde wird bei der Procuraduría General legalisiert; diese Kosten hängen vom Fall ab.') },
-  'nacimiento-extranjeros': { checked, items: [jce('Declaración del nacimiento', 'Birth registration', 'Eintragung der Geburt', 0), birth],
-    note: b('La legalización y la apostilla para el consulado de los padres se pagan aparte; le confirmamos su tarifa antes de pagar.', 'Legalisation and the apostille for the parents’ consulate are paid separately; we confirm their fee before you pay.', 'Legalisation und Apostille für das Konsulat der Eltern werden gesondert bezahlt; ihre Gebühr bestätigen wir, bevor Sie zahlen.') },
   'nulidad-acta': { checked, items: [
     jce('Inscripción de la sentencia de nulidad del acta', 'Recording the judgment annulling the certificate', 'Eintragung des Urteils über die Nichtigkeit der Urkunde', 3500, { when: ADULT }),
     jce('Reconstrucción de actas', 'Reconstruction of certificates', 'Wiederherstellung von Urkunden', 0, { when: b('si el acta se perdió o se destruyó', 'if the certificate was lost or destroyed', 'wenn die Urkunde verloren oder zerstört wurde') }),

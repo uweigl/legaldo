@@ -30,6 +30,7 @@ const NOTARY_MIN = b('RD$2,000 es el mínimo que fija la Ley 140-15 para un acto
 // Added 2026-12: costs reused from the claims, real estate and business areas' sources.
 const R = require('./reclamos');
 const INMO = require('./inmobiliario');
+const PATR = require('./patrimonio');
 SRC.title = { t: 'Registro Inmobiliario, ficha «Certificación del estado jurídico del inmueble»', u: 'https://ri.gob.do/wp-content/uploads/Tramites/DNRT/CERTIFICACION_DEL_ESTADO_JURIDICO_DEL_INMUEBLE.pdf' };
 SRC.camara = { t: 'Fedocámaras / Cámara de Comercio y Producción de Santo Domingo, Tarifario del Registro Mercantil (vigente desde el 1 de diciembre de 2022)', u: 'https://www.camarasantodomingo.do/assets/documents/tarifario-registro-mercantil-2024.pdf' };
 SRC.will = { t: 'Ley 140-15 del Notariado, art. 66, A.18 y A.19: testamento público, nunca menos de RD$15,000 en la oficina o RD$20,000 fuera de ella (texto publicado por la DGII)', u: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' };
@@ -119,9 +120,8 @@ module.exports = {
     { what: b('Honorario del notario por el testamento público (mínimo legal)', 'Notary fee for the public will (legal minimum)', 'Notarhonorar für das öffentliche Testament (gesetzliches Minimum)'), by: 'Notario', kind: 'third', dop: 15000, when: b('si se otorga en la oficina del notario', 'if made at the notary’s office', 'wenn es in der Kanzlei des Notars errichtet wird'), src: SRC.will },
     { what: b('Honorario del notario por el testamento público (mínimo legal)', 'Notary fee for the public will (legal minimum)', 'Notarhonorar für das öffentliche Testament (gesetzliches Minimum)'), by: 'Notario', kind: 'third', dop: 20000, when: b('si el notario se traslada fuera de su oficina', 'if the notary goes outside the office', 'wenn der Notar außerhalb seiner Kanzlei tätig wird'), src: SRC.will },
   ], note: b('Son los mínimos de la Ley 140-15; si el testamento envuelve valores mayores, el notario cobra según la escala de esa ley. El testamento que haga en su país lo cobra el notario de allí.', 'These are the Law 140-15 minimums; if the will involves larger values, the notary charges by that law’s scale. A will made in your own country is charged by the notary there.', 'Das sind die Mindestbeträge der Ley 140-15; betrifft das Testament höhere Werte, berechnet der Notar nach der Staffel dieses Gesetzes. Ein Testament in Ihrem eigenen Land berechnet der dortige Notar.') },
-  'sucesion-internacional': { checked: C, items: INMO['inmueble-fallecido'].items,
-    note: both(INMO['inmueble-fallecido'].note, b('Los costos de la sucesión en los otros países los cobran los abogados y las oficinas de allí.', 'Succession costs in the other countries are charged by the lawyers and offices there.', 'Die Kosten des Erbverfahrens in den anderen Ländern berechnen die dortigen Anwälte und Ämter.')) },
-  'rendicion-cuentas-apoderado': { checked: C, items: R.deudas.items, note: R.deudas.note },
+  'sucesion-internacional': { checked: C, items: PATR['traspaso-inmueble-heredado'].items,
+    note: both(PATR['traspaso-inmueble-heredado'].note, b('Los costos de la sucesión en los otros países los cobran los abogados y las oficinas de allí.', 'Succession costs in the other countries are charged by the lawyers and offices there.', 'Die Kosten des Erbverfahrens in den anderen Ländern berechnen die dortigen Anwälte und Ämter.')) },
   'bienes-a-nombre-tercero': { checked: C, items: [
     ...INMO.compraventa.items.map((it) => ({ ...it, when: b('si el inmueble pasa a su nombre por acuerdo', 'if the property is put in your name by agreement', 'wenn die Immobilie durch Vereinbarung auf Ihren Namen übergeht') })),
     ...R.deudas.items,

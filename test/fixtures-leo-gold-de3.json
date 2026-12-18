@@ -179,7 +179,7 @@
   "q": "hab den mietvertrag nie registriert und will jetzt den mieter rauswerfen",
   "lang": "de",
   "ok": [
-   "alquiler-registro-deposito"
+   "registro-alquiler"
   ],
   "note": "I never registered the lease and now I want to evict"
  },
@@ -803,7 +803,7 @@
   "q": "Inkassoleute sind zu mir nach Hause gekommen und haben rumgeschrien",
   "lang": "de",
   "ok": [
-   "cobros-abusivos"
+   "acoso-cobradores"
   ],
   "note": "collectors came to my house to yell"
  },
@@ -907,7 +907,7 @@
   "q": "ich hab eine parzelle aus der agrarreform und will einen endgueltigen titel",
   "lang": "de",
   "ok": [
-   "reforma-agraria"
+   "parceleros-iad"
   ],
   "note": "I have a land reform parcel and want a definitive title"
  },
@@ -1059,7 +1059,7 @@
   "q": "die wollen das MIPYMES zertifikat fuer nen kredit",
   "lang": "de",
   "ok": [
-   "mipymes-certificacion"
+   "certificacion-mipymes"
   ],
   "note": "they want the MIPYMES certificate for a loan"
  },
@@ -1171,7 +1171,7 @@
   "q": "das geburtenregister fuer auslaender",
   "lang": "de",
   "ok": [
-   "nacimiento-extranjeros"
+   "nacimiento-hijo-extranjeros"
   ],
   "note": "the foreigners birth registry book"
  },
@@ -1243,7 +1243,7 @@
   "q": "wie wehr ich mich gegen ne falsche anzeige wg haeuslicher gewalt",
   "lang": "de",
   "ok": [
-   "defensa-violencia"
+   "acusado-violencia"
   ],
   "note": "how do I defend myself against a false domestic violence report"
  },
@@ -1539,7 +1539,7 @@
   "q": "klage wegen fahrlaessiger toetung in der DR, schadensersatz fuer die familie",
   "lang": "de",
   "ok": [
-   "muerte-familiar"
+   "muerte-por-accidente"
   ],
   "note": "wrongful death claim in the Dominican Republic"
  },
@@ -1643,7 +1643,7 @@
   "q": "Der Geldverleiher will mir mein Haus wegnehmen",
   "lang": "de",
   "ok": [
-   "prestamo-usura"
+   "prestamistas-usura"
   ],
   "note": "the moneylender wants to take my house"
  },
@@ -1755,7 +1755,7 @@
   "q": "Wie viel Bargeld darf ich ohne Anmeldung mitbringen?",
   "lang": "de",
   "ok": [
-   "efectivo-aduanas"
+   "efectivo-retenido"
   ],
   "note": "how much cash can I bring in without declaring"
  },
@@ -2235,7 +2235,7 @@
   "q": "Eine Behörde hat meine Daten falsch gespeichert",
   "lang": "de",
   "ok": [
-   "habeas-data"
+   "derechos-datos"
   ],
   "note": "a government agency has my data wrong"
  },
@@ -2275,7 +2275,7 @@
   "q": "die plattform will mehr geld damit sie meine auszahlung freigibt",
   "lang": "de",
   "ok": [
-   "estafa-inversion"
+   "fraude-inversiones"
   ],
   "note": "the platform wants more money to release my withdrawal"
  },
@@ -2555,7 +2555,7 @@
   "q": "Notfall als Tourist in der DR, brauche sofort einen Anwalt!!",
   "lang": "de",
   "ok": [
-   "emergencia-extranjero"
+   "asistencia-turistas"
   ],
   "note": "tourist emergency in DR, need a lawyer now"
  },
@@ -2651,7 +2651,7 @@
   "q": "Ich hatte als Tourist einen Unfall in der Dominikanischen Republik",
   "lang": "de",
   "ok": [
-   "turistas-emergencia"
+   "asistencia-turistas"
   ],
   "note": "I had an accident as a tourist in the Dominican Republic"
  },
@@ -2779,7 +2779,7 @@
   "q": "Die Inkassoleute rufen ständig bei meiner Arbeit und meiner Familie an",
   "lang": "de",
   "ok": [
-   "cobros-abusivos"
+   "acoso-cobradores"
   ],
   "note": "collectors keep calling my workplace and family"
  },
@@ -2939,7 +2939,7 @@
   "q": "mein sohn wurde im urlaub in dr dominikanischen republik verhaftet??",
   "lang": "de",
   "ok": [
-   "emergencia-extranjero"
+   "asistencia-turistas"
   ],
   "note": "my son was arrested on vacation in the Dominican Republic"
  },
@@ -2979,7 +2979,7 @@
   "q": "Die Genossenschaft gibt mir meine Ersparnisse nicht zurück",
   "lang": "de",
   "ok": [
-   "entidad-en-liquidacion"
+   "entidad-intervenida"
   ],
   "note": "the cooperative won't give back my savings"
  },
@@ -3011,7 +3011,7 @@
   "q": "Ich hab eine IAD-Parzelle geerbt",
   "lang": "de",
   "ok": [
-   "reforma-agraria"
+   "parceleros-iad"
   ],
   "note": "I inherited an IAD parcel"
  },
@@ -3171,7 +3171,7 @@
   "q": "Einen Vormund für meinen behinderten Sohn bestimmen",
   "lang": "de",
   "ok": [
-   "tutor-testamentario"
+   "tutor-para-hijos"
   ],
   "note": "name a guardian for my disabled son"
  },
@@ -3627,7 +3627,7 @@
   "q": "Die Inkassoleute rufen bei meiner Arbeit und meiner Familie an",
   "lang": "de",
   "ok": [
-   "cobros-abusivos"
+   "acoso-cobradores"
   ],
   "note": "collectors call my job and my family"
  },
@@ -3659,7 +3659,7 @@
   "q": "Kann jemand eine Krankenhausrechnung prüfen, die ich nicht verstehe?",
   "lang": "de",
   "ok": [
-   "clinicas-facturas"
+   "retencion-clinica"
   ],
   "note": "I want someone to review a hospital bill I don't understand"
  },
@@ -3795,7 +3795,7 @@
   "q": "ich will schriftlich haben dass meine mama meine kinder grosszieht",
   "lang": "de",
   "ok": [
-   "tutor-testamentario"
+   "tutor-para-hijos"
   ],
   "note": "I want it in writing that my mom raises my kids"
  },
@@ -3803,7 +3803,7 @@
   "q": "wir sind haitianer, unser sohn wurde in der geburtsklinik geboren",
   "lang": "de",
   "ok": [
-   "nacimiento-extranjeros"
+   "nacimiento-hijo-extranjeros"
   ],
   "note": "we're Haitian and our son was born at the maternity hospital"
  },
@@ -3827,7 +3827,7 @@
   "q": "mein vater wurde umgebracht und ich will mich am verfahren beteiligen",
   "lang": "de",
   "ok": [
-   "muerte-familiar"
+   "muerte-por-accidente"
   ],
   "note": "my dad was killed and I want to be part of the case"
  },
@@ -3947,7 +3947,7 @@
   "q": "Ich brauche einen Englisch sprechenden Anwalt in Punta Cana",
   "lang": "de",
   "ok": [
-   "turistas-emergencia"
+   "asistencia-turistas"
   ],
   "note": "I need an English speaking lawyer in Punta Cana"
  },
@@ -3987,7 +3987,7 @@
   "q": "Mein Paket aus Miami ist beim Kurierdienst verloren gegangen",
   "lang": "de",
   "ok": [
-   "courier-envios"
+   "compras-internet"
   ],
   "note": "my package from Miami got lost at the courier"
  },
@@ -4099,7 +4099,7 @@
   "q": "die verlangen ne kaution bevor sie nen notfall behandeln",
   "lang": "de",
   "ok": [
-   "clinicas-facturas"
+   "retencion-clinica"
   ],
   "note": "they demand a deposit to treat an emergency"
  },
@@ -4275,7 +4275,7 @@
   "q": "Es gibt einen Vollstreckungsbescheid wegen Unterhalt",
   "lang": "de",
   "ok": [
-   "defensa-pension"
+   "demandado-pension"
   ],
   "note": "they issued an enforcement order for child support"
  },
@@ -4499,7 +4499,7 @@
   "q": "Das Grundstück auf die Erben umschreiben",
   "lang": "de",
   "ok": [
-   "inmueble-fallecido"
+   "traspaso-inmueble-heredado"
   ],
   "note": "put the land in the heirs' names"
  },
@@ -4643,7 +4643,7 @@
   "q": "das haus steht noch auf den namen von meiner verstorbenen mutter",
   "lang": "de",
   "ok": [
-   "inmueble-fallecido"
+   "traspaso-inmueble-heredado"
   ],
   "note": "the house is still in my late mother's name"
  },
@@ -4827,7 +4827,7 @@
   "q": "Ich bin Bauer aus der Agrarreform vom IAD",
   "lang": "de",
   "ok": [
-   "reforma-agraria"
+   "parceleros-iad"
   ],
   "note": "I'm an IAD land reform farmer"
  },
@@ -5067,7 +5067,7 @@
   "q": "mein verwandter ist gestorben und der schuldige laeuft immer noch frei rum",
   "lang": "de",
   "ok": [
-   "muerte-familiar"
+   "muerte-por-accidente"
   ],
   "note": "my relative died and the person responsible is still free"
  },
@@ -5115,7 +5115,7 @@
   "q": "Mein Uber-Konto wurde deaktiviert",
   "lang": "de",
   "ok": [
-   "conductores-plataformas"
+   "trabajo-plataformas"
   ],
   "note": "my Uber account got deactivated"
  },
@@ -5955,7 +5955,7 @@
   "q": "Ein ausländischer Gast von mir wurde festgenommen",
   "lang": "de",
   "ok": [
-   "turistas-emergencia"
+   "asistencia-turistas"
   ],
   "note": "I have a foreign guest who got arrested"
  },
@@ -6387,7 +6387,7 @@
   "q": "die klinik gibt die krankenakte nicht raus wg ner offenen rechnung",
   "lang": "de",
   "ok": [
-   "clinicas-facturas"
+   "retencion-clinica"
   ],
   "note": "the clinic won't release the medical file because of a debt"
  },

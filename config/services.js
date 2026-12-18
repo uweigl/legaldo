@@ -1611,7 +1611,7 @@ const list = [
   svc('nulidad-acta', 'familia', ['Actas duplicadas, anuladas o destruidas', 'Duplicate, voided or destroyed civil records', 'Doppelte, für nichtig erklärte oder vernichtete Personenstandsurkunden'],
     ['Anulación de una doble declaración y reconstrucción de actas que no aparecen en los libros.', 'Cancelling a double registration and reconstructing records missing from the registry books.', 'Löschung einer Doppeleintragung und Wiederherstellung von Urkunden, die in den Registerbüchern fehlen.'],
     null, CASE),
-  svc('cedula-problemas', 'familia', ['Cédula cancelada, bloqueada o con datos errados', 'ID card (cédula) cancelled, blocked or showing wrong data', 'Personalausweis (cédula) gesperrt, ungültig oder mit falschen Daten'],
+  svc('cedula-problemas', 'familia', ['Cédula cancelada, bloqueada, duplicada o con datos errados', 'ID card (cédula) cancelled, blocked, duplicated or showing wrong data', 'Personalausweis (cédula) gesperrt, ungültig, doppelt vergeben oder mit falschen Daten'],
     ['Reclamación ante la Junta Central Electoral cuando no le entregan o renuevan su cédula.', 'A claim before the electoral board (JCE) when your ID card is not issued or renewed.', 'Ein Antrag bei der Wahlbehörde (JCE), wenn Ihr Ausweis nicht ausgestellt oder verlängert wird.'],
     null, CASE),
   svc('suplantacion-identidad', 'familia', ['Suplantación de identidad', 'Identity theft and impersonation', 'Identitätsdiebstahl und Identitätsmissbrauch'],
@@ -2310,7 +2310,41 @@ for (const s of list) if (s.per && s.per.every) s.retired = true;
 const NOT_OFFERED = new Set(['refugio']);
 for (const s of list) if (NOT_OFFERED.has(s.id)) s.retired = true;
 // Services merged into another: the old one is retired and its links lead to the one kept.
-const MERGED = { 'adolescentes-penal': 'adolescente-penal' };
+// Pairs that were the same matter under two names (docs/service-order.md, part 1d): one service, one price.
+const MERGED = {
+  'adolescentes-penal': 'adolescente-penal',
+  'alquiler-registro-deposito': 'registro-alquiler',
+  'armas-fuego': 'licencia-armas',
+  'cedula-jce': 'cedula-problemas',
+  'clinicas-facturas': 'retencion-clinica',
+  'cobros-abusivos': 'acoso-cobradores',
+  'conductores-plataformas': 'trabajo-plataformas',
+  'courier-envios': 'compras-internet',
+  'custodia-fondos': 'escrow',
+  'defensa-pension': 'demandado-pension',
+  'defensa-violencia': 'acusado-violencia',
+  'efectivo-aduanas': 'efectivo-retenido',
+  'emergencia-extranjero': 'asistencia-turistas',
+  'entidad-en-liquidacion': 'entidad-intervenida',
+  'estafa-inversion': 'fraude-inversiones',
+  'fiador': 'fiador-garante',
+  'fianza-penal': 'revision-coercion',
+  'habeas-data': 'derechos-datos',
+  'incautacion-vehiculo': 'vehiculo-financiado',
+  'inmueble-fallecido': 'traspaso-inmueble-heredado',
+  'mipymes-certificacion': 'certificacion-mipymes',
+  'muerte-familiar': 'muerte-por-accidente',
+  'nacimiento-extranjeros': 'nacimiento-hijo-extranjeros',
+  'pension-convenio-internacional': 'convenio-seguridad-social',
+  'prestamo-usura': 'prestamistas-usura',
+  'reforma-agraria': 'parceleros-iad',
+  'rendicion-cuentas-apoderado': 'abuso-poder',
+  'sanciones-deportivas': 'disputas-deportivas',
+  'titulo-extranjero-exequatur': 'exequatur-profesional',
+  'turistas-emergencia': 'asistencia-turistas',
+  'tutor-testamentario': 'tutor-para-hijos',
+  'venta-negocio': 'punto-comercial',
+};
 for (const s of list) if (MERGED[s.id]) { s.retired = true; s.mergedInto = MERGED[s.id]; }
 // Within each area, the services people need most often come first: every list (catalogue, area pages,
 // intake picker, related services) shows them in this order, the rest after them in their written order.

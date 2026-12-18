@@ -55,7 +55,6 @@ module.exports = {
   'salarios-atrasados': none(MINISTRY),
   'propina-legal': none(MINISTRY),
   'trabajo-plataformas': none(MINISTRY),
-  'conductores-plataformas': none(MINISTRY),
   'suspension-contrato': {
     checked: C,
     items: [
@@ -79,6 +78,5 @@ module.exports = {
   'retiro-fondos-afp': none(SOCIAL),
   'pension-afp': none(SOCIAL),
   'enfermedad-licencia-medica': none(SOCIAL),
-  'pension-convenio-internacional': none(SOCIAL),
   'pension-servidor-publico': none(b('La solicitud de pensión del Estado y su seguimiento no tienen costo.', 'Applying for and following up a state pension is free.', 'Antrag und Verfolgung einer staatlichen Rente sind kostenlos.')),
 };

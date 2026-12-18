@@ -222,7 +222,6 @@ module.exports = {
   'particion-inmueble': { checked, items: [stampTitle(src.partition)],
     note: b('Si los copropietarios no se ponen de acuerdo, se suman los gastos del juicio. Si uno compra la parte de los demás, se paga el 3 % de transferencia sobre lo que compra.',
       'If the co-owners cannot agree, the costs of the case are added. If one buys out the others, the 3% transfer tax is paid on what is bought.', 'Können sich die Miteigentümer nicht einigen, kommen die Kosten des Verfahrens hinzu. Kauft einer die anderen aus, wird auf das Gekaufte die Übertragungssteuer von 3% gezahlt.') },
-  'inmueble-fallecido': { checked, items: succession, note: successionNote },
   'acta-comprobacion-inmueble': { checked, items: [
     { what: b('Traslado del notario al inmueble', 'Notary’s visit to the property', 'Besuch des Notars auf dem Grundstück'), by: 'Notario', kind: 'third', dop: 3000, src: src.notaryLaw },
     { what: b('Tiempo del notario en el lugar', 'Notary’s time on site', 'Zeit des Notars vor Ort'), by: 'Notario', kind: 'third', dop: 1000, per: b('por hora (RD$2,000 por tres horas)', 'per hour (RD$2,000 for three hours)', 'pro Stunde (RD$2,000 für drei Stunden)'), src: src.notaryLaw },

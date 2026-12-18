@@ -107,6 +107,8 @@ const BY_ID = {
   'sucesion': { dop: 75000 },
   'sucesion-antigua': { dop: 120000 },
   'inmueble-fallecido': { dop: 75000 },
+  'traspaso-inmueble-heredado': { dop: 75000 },   // merged with inmueble-fallecido: one price for the same work
+  'cedula-problemas': { dop: 85000 },             // merged with cedula-jce
   'albacea': { dop: 75000 },
   'herencia-empresa': { dop: 75000 },
   'plan-acciones-empleados': { dop: 75000 },   // a one-off project, not a monthly plan

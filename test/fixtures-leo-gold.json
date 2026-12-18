@@ -138,7 +138,7 @@
   "lang": "es",
   "ok": [
    "trabajo-plataformas",
-   "conductores-plataformas"
+   "trabajo-plataformas"
   ],
   "note": "repartidor app"
  },
@@ -472,7 +472,7 @@
   "q": "Mi papá murió y la casa sigue a nombre de él, ¿cómo la pasamos a nombre de nosotros?",
   "lang": "es",
   "ok": [
-   "inmueble-fallecido",
+   "traspaso-inmueble-heredado",
    "traspaso-inmueble-heredado",
    "sucesion"
   ],
@@ -607,7 +607,7 @@
   "lang": "es",
   "ok": [
    "parceleros-iad",
-   "reforma-agraria"
+   "parceleros-iad"
   ],
   "note": "IAD"
  },
@@ -671,7 +671,7 @@
    "fiador-alquiler",
    "fiador-garante"
   ],
-  "note": "fiador"
+  "note": "fiador-garante"
  },
  {
   "q": "kiero comprar mi primera casa y dicen que hay un bono del gobierno",
@@ -725,7 +725,7 @@
   "q": "Mi ex me demandó por pensión y me pide más de lo que gano",
   "lang": "es",
   "ok": [
-   "defensa-pension",
+   "demandado-pension",
    "revision-pension"
   ],
   "note": "demandado"
@@ -743,7 +743,7 @@
   "lang": "es",
   "ok": [
    "demandado-pension",
-   "defensa-pension"
+   "demandado-pension"
   ],
   "note": "apresado"
  },
@@ -810,7 +810,7 @@
   "q": "mi mujer me puso una denuncia de violencia que es mentira pa quedarse con la casa",
   "lang": "es",
   "ok": [
-   "defensa-violencia",
+   "acusado-violencia",
    "acusado-violencia"
   ],
   "note": "denuncia falsa"
@@ -972,7 +972,7 @@
   "lang": "es",
   "ok": [
    "cedula-problemas",
-   "cedula-jce",
+   "cedula-problemas",
    "acta-cedula-suspendida"
   ],
   "note": "cedula"
@@ -998,7 +998,7 @@
   "q": "quiero dejar dicho quien se queda con mis hijos si me pasa algo",
   "lang": "es",
   "ok": [
-   "tutor-testamentario",
+   "tutor-para-hijos",
    "tutor-para-hijos"
   ],
   "note": "tutor"
@@ -1008,7 +1008,7 @@
   "lang": "es",
   "ok": [
    "revision-pension",
-   "defensa-pension"
+   "demandado-pension"
   ],
   "note": "typo; pension"
  },
@@ -1078,7 +1078,7 @@
   "lang": "es",
   "ok": [
    "abuso-poder",
-   "rendicion-cuentas-apoderado"
+   "abuso-poder"
   ],
   "note": "abuso apoderado"
  },
@@ -1211,7 +1211,7 @@
   "lang": "es",
   "ok": [
    "muerte-por-accidente",
-   "muerte-familiar"
+   "muerte-por-accidente"
   ],
   "note": "muerte accidente"
  },
@@ -1228,7 +1228,7 @@
   "lang": "es",
   "ok": [
    "acoso-cobradores",
-   "cobros-abusivos"
+   "acoso-cobradores"
   ],
   "note": "cobradores"
  },
@@ -1244,7 +1244,7 @@
   "q": "un prestamista me cobra 20 por ciento mensual y ya le he pagado el doble",
   "lang": "es",
   "ok": [
-   "prestamo-usura",
+   "prestamistas-usura",
    "prestamistas-usura"
   ],
   "note": "usura"
@@ -1297,7 +1297,7 @@
   "lang": "es",
   "ok": [
    "vehiculo-financiado",
-   "incautacion-vehiculo"
+   "vehiculo-financiado"
   ],
   "note": "typo; jeepeta"
  },
@@ -1330,7 +1330,7 @@
   "lang": "es",
   "ok": [
    "fiador-garante",
-   "fiador"
+   "fiador-garante"
   ],
   "note": "garante"
  },
@@ -1370,7 +1370,7 @@
   "q": "meti 5 mil dolares en una plataforma de inversion por internet y ahora no me dejan retirar",
   "lang": "es",
   "ok": [
-   "estafa-inversion",
+   "fraude-inversiones",
    "fraude-inversiones"
   ],
   "note": "estafa online"
@@ -1414,7 +1414,7 @@
   "lang": "es",
   "ok": [
    "revision-coercion",
-   "fianza-penal"
+   "revision-coercion"
   ],
   "note": "preventiva"
  },
@@ -1472,7 +1472,7 @@
   "lang": "es",
   "ok": [
    "retencion-clinica",
-   "clinicas-facturas"
+   "retencion-clinica"
   ],
   "note": "retencion clinica"
  },
@@ -1489,7 +1489,7 @@
   "lang": "es",
   "ok": [
    "cooperativa-socios",
-   "entidad-en-liquidacion",
+   "entidad-intervenida",
    "entidad-intervenida"
   ],
   "note": "cooperativa"
@@ -1667,7 +1667,7 @@
   "lang": "es",
   "ok": [
    "punto-comercial",
-   "venta-negocio"
+   "punto-comercial"
   ],
   "note": "comprar colmado"
  },
@@ -1994,7 +1994,7 @@
   "lang": "es",
   "ok": [
    "nacimiento-hijo-extranjeros",
-   "nacimiento-extranjeros"
+   "nacimiento-hijo-extranjeros"
   ],
   "note": "nacimiento"
  },
@@ -2226,7 +2226,7 @@
   "q": "Seller wants me to wire the full price before the title transfer. Is there a safe way to hold funds?",
   "lang": "en",
   "ok": [
-   "custodia-fondos",
+   "escrow",
    "escrow"
   ],
   "note": "escrow"
@@ -2377,7 +2377,7 @@
   "lang": "en",
   "ok": [
    "sucesion-internacional",
-   "inmueble-fallecido"
+   "traspaso-inmueble-heredado"
   ],
   "note": "multi-country estate"
  },
@@ -2385,7 +2385,7 @@
   "q": "I gave power of attorney to my cousin to manage my rentals and he hasn't sent money in a year",
   "lang": "en",
   "ok": [
-   "rendicion-cuentas-apoderado",
+   "abuso-poder",
    "abuso-poder"
   ],
   "note": "agent abuse"
@@ -2445,7 +2445,7 @@
   "q": "I'm a nurse from Venezuela, how do I get my degree recognized to work here?",
   "lang": "en",
   "ok": [
-   "titulo-extranjero-exequatur",
+   "exequatur-profesional",
    "exequatur-profesional"
   ],
   "note": "foreign degree"
@@ -2470,8 +2470,8 @@
   "q": "My brother is being held by police in Bavaro after a bar fight, he's a tourist",
   "lang": "en",
   "ok": [
-   "turistas-emergencia",
-   "emergencia-extranjero",
+   "asistencia-turistas",
+   "asistencia-turistas",
    "asistencia-turistas"
   ],
   "note": "tourist arrested"
@@ -2482,7 +2482,7 @@
   "ok": [
    "accidente-transito",
    "rent-car",
-   "turistas-emergencia"
+   "asistencia-turistas"
   ],
   "note": "tourist accident"
  },

@@ -300,7 +300,7 @@ const SUPPORT_CASES = [
   { id: 'no-paga', name: b('Ya hay pensión, pero no me pagan', 'Support is set, but it is not being paid', 'Unterhalt ist festgelegt, wird aber nicht gezahlt'), service: 'hijos' },
   { id: 'cambiar', name: b('Quiero que suba o baje el monto', 'I want the amount raised or lowered', 'Ich möchte den Betrag erhöhen oder senken lassen'), service: 'revision-pension' },
   { id: 'exterior', name: b('El otro padre o madre vive en otro país', 'The other parent lives abroad', 'Der andere Elternteil lebt im Ausland'), service: 'pension-exterior' },
-  { id: 'demandado', name: b('Me demandaron o me citaron por pensión', 'I was sued or summoned over child support', 'Ich wurde wegen Unterhalt verklagt oder vorgeladen'), service: 'defensa-pension' },
+  { id: 'demandado', name: b('Me demandaron o me citaron por pensión', 'I was sued or summoned over child support', 'Ich wurde wegen Unterhalt verklagt oder vorgeladen'), service: 'demandado-pension' },
 ];
 
 // ---------- who inherits (Código Civil) ----------

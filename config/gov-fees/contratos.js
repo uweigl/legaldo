@@ -132,7 +132,6 @@ module.exports = {
   'cartera-cobros': served(b('por cada intimación que se notifica por acto de alguacil', 'for each formal notice served by an alguacil', 'für jede per acto de alguacil zugestellte Zahlungsaufforderung')),
   'terminacion-contrato': served(IF_SERVED),
   factoring: served(b('si la cesión del crédito se notifica al deudor por acto de alguacil', 'if the assignment is served on the debtor by an alguacil', 'wenn die Abtretung dem Schuldner per acto de alguacil zugestellt wird')),
-  fiador: { checked: C, items: [STAMP(IF_COURT)], note: COURT_NOTE },
   'salida-socios': { checked: C, items: [STAMP(IF_COURT)], note: b('Si los socios se ponen de acuerdo, la separación se firma en un documento privado sin tasas. ' + COURT_NOTE.es, 'If the partners agree, the separation is signed in a private document with no fees. ' + COURT_NOTE.en, 'Einigen sich die Gesellschafter, wird die Trennung in einem privaten Dokument ohne Gebühren unterschrieben. ' + COURT_NOTE.de) },
 
   // ---------- a paid debt: releasing the security ----------

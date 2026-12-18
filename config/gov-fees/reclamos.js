@@ -124,13 +124,11 @@ module.exports = {
   'accidente-electrico': civilIfCourt(),
   'vecinos': civilIfCourt(),
   'terminacion-distribucion': civilIfCourt(),
-  'prestamo-usura': civilIfCourt(),
   'prestamistas-usura': civilIfCourt(),
   'san-dinero-informal': civilIfCourt(),
   'prescripcion-deuda': civilIfCourt(),
   'tercero-embargado': civilIfCourt(),
   'vehiculo-financiado': civilIfCourt(),
-  'incautacion-vehiculo': civilIfCourt(),
   'cooperativa-socios': civilIfCourt(),
   'animales-mascotas': civilIfCourt(),
   'carga-reclamo': civilIfCourt(),
@@ -144,12 +142,10 @@ module.exports = {
   // ---------- a free complaint to the regulator first ----------
   'consumidor': civilIfCourt([PROCONS]),
   'compras-internet': civilIfCourt([PROCONS]),
-  'courier-envios': civilIfCourt([PROCONS]),
   'aerolineas': civilIfCourt([PROCONS]),
   'vehiculo-defectuoso': civilIfCourt([PROCONS]),
   'tiempo-compartido': civilIfCourt([PROCONS]),
   'educacion-reclamo': civilIfCourt([PROCONS]),
-  'cobros-abusivos': civilIfCourt([PROCONS]),
   'acoso-cobradores': civilIfCourt([PROCONS]),
   'banco-reclamo': civilIfCourt([PROUSUARIO]),
   'cuenta-bloqueada': civilIfCourt([PROUSUARIO]),
@@ -158,7 +154,6 @@ module.exports = {
   // ---------- constitutional actions: free ----------
   'amparo': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
   'amparo-salud': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
-  'habeas-data': { checked: CHECKED, items: AMPARO_ITEMS, note: AMPARO_NOTE },
   'habeas-corpus': { checked: CHECKED, items: [free(b('Tasas, sellos y fianzas del tribunal', 'Court fees, stamps and bonds', 'Gerichtsgebühren, Stempel und Sicherheiten'), 'Poder Judicial', SRC.constitutional)], note: b('El hábeas corpus es gratuito: la justicia constitucional no cobra tasas, sellos ni fianzas.', 'Habeas corpus is free: constitutional justice charges no fees, stamps or bonds.', 'Der habeas corpus ist kostenlos: Die Verfassungsgerichtsbarkeit erhebt keine Gebühren, Stempel oder Sicherheiten.') },
   'inconstitucionalidad': { checked: CHECKED, none: true, why: b('La acción ante el Tribunal Constitucional es gratuita: no se pagan tasas, sellos ni fianzas (Ley 137-11, art. 7.6), y el propio tribunal notifica la acción (art. 39).', 'An action before the Constitutional Court is free: no fees, stamps or bonds are paid (Law 137-11, art. 7.6), and the court itself serves notice of the action (art. 39).', 'Ein Verfahren vor dem Tribunal Constitucional ist kostenlos: Es fallen keine Gebühren, Stempel oder Sicherheiten an (Ley 137-11, Art. 7.6), und das Gericht stellt die Klage selbst zu (Art. 39).') },
 
@@ -224,28 +219,13 @@ module.exports = {
       { what: b('Impuesto de traspaso', 'Transfer tax', 'Übertragungssteuer'), by: 'DGII', kind: 'state', pct: 2, of: b('el valor del vehículo', 'the vehicle value', 'des Fahrzeugwerts'), when: b('si hay que traspasar el vehículo', 'if the vehicle must be transferred', 'wenn das Fahrzeug übertragen werden muss'), src: SRC.vehTransfer },
     ],
   },
-  'armas-fuego': {
-    checked: CHECKED,
-    items: [
-      { what: b('Pruebas balística y biométrica', 'Ballistic and biometric tests', 'Ballistische und biometrische Prüfungen'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 4620, when: b('licencia nueva o traspaso', 'new licence or transfer', 'neue Erlaubnis oder Übertragung'), src: SRC.gunNew },
-      { what: b('Licencia de tenencia nueva para pistola o revólver', 'New possession licence for a pistol or revolver', 'Neue Besitzerlaubnis für Pistole oder Revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 6345, when: b('licencia nueva (escopeta: RD$4,720)', 'new licence (shotgun: RD$4,720)', 'neue Erlaubnis (Flinte: RD$4,720)'), src: SRC.gunNew },
-      { what: b('Pruebas balística y biométrica', 'Ballistic and biometric tests', 'Ballistische und biometrische Prüfungen'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 3267, when: b('renovación o duplicado', 'renewal or duplicate', 'Erneuerung oder Duplikat'), src: SRC.gunRenew },
-      { what: b('Renovación de la licencia de tenencia para pistola o revólver', 'Renewing the possession licence for a pistol or revolver', 'Erneuerung der Besitzerlaubnis für Pistole oder Revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 5045, when: b('renovación', 'renewal', 'Erneuerung'), src: SRC.gunRenew },
-      { what: b('Licencia de traspaso para pistola o revólver', 'Transfer licence for a pistol or revolver', 'Übertragungserlaubnis für Pistole oder Revolver'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 11345, when: b('traspaso (escopeta: RD$4,720)', 'transfer (shotgun: RD$4,720)', 'Übertragung (Flinte: RD$4,720)'), src: SRC.gunTransfer },
-      { what: b('Duplicado de la licencia', 'Duplicate licence', 'Duplikat der Erlaubnis'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 805, when: b('si se perdió la licencia', 'if the licence was lost', 'wenn die Erlaubnis verloren ging'), src: SRC.gunDuplicate },
-      { what: b('Licencia de porte (emisión o renovación)', 'Carry permit (issue or renewal)', 'Trageerlaubnis (Ausstellung oder Erneuerung)'), by: 'Ministerio de Interior y Policía', kind: 'state', dop: 805, when: b('si además quiere portar el arma', 'if you also want to carry the weapon', 'wenn Sie die Waffe auch tragen möchten'), src: SRC.gunNew },
-    ],
-    note: b('Se paga solo lo que corresponde a su trámite: licencia nueva, renovación, traspaso o duplicado.', 'You pay only what applies to your procedure: new licence, renewal, transfer or duplicate.', 'Sie zahlen nur, was für Ihr Verfahren gilt: neue Erlaubnis, Erneuerung, Übertragung oder Duplikat.'),
-  },
 
   // ---------- more claims: first by agreement, in court only if needed ----------
   'prestamos-apps': civilIfCourt([PROCONS]),
   'fondos-bloqueados': civilIfCourt(),
   'inversionista-reclamo': civilIfCourt(),
-  'muerte-familiar': civilIfCourt(),
   'muerte-por-accidente': civilIfCourt(),
   'retencion-clinica': civilIfCourt(),
-  'clinicas-facturas': civilIfCourt(),
   'reclamo-profesional': civilIfCourt(),
   'cambio-abogado': { checked: CHECKED, items: court(b('si hay que notificar el cambio por acto de alguacil', 'if the change must be served by an alguacil', 'wenn die Änderung per alguacil zugestellt werden muss')), note: COURT_NOTE },
 

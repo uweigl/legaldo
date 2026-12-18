@@ -173,7 +173,6 @@ module.exports = {
     note: b('Se paga solo lo que corresponde a su caso: licencia nueva, traspaso o renovación. Una licencia que se renueva tarde paga un recargo que fija la ley.',
       'You pay only what fits your case: new licence, transfer or renewal. A licence renewed late pays a surcharge set by law.', 'Sie zahlen nur, was für Ihren Fall gilt: neue Erlaubnis, Übertragung oder Erneuerung. Eine verspätet erneuerte Erlaubnis zahlt einen gesetzlichen Zuschlag.'),
   },
-  'mipymes-certificacion': Object.assign(none('El Ministerio de Industria, Comercio y Mipymes emite la certificación Mipymes sin costo.', 'The Ministry of Industry, Trade and MSMEs issues the MSME certificate free of charge.', 'Das Ministerio de Industria, Comercio y Mipymes stellt die MIPYME-Bescheinigung kostenlos aus.'), { note: MIPYME_NOTE }),
   'certificacion-mipymes': Object.assign(none('El Ministerio de Industria, Comercio y Mipymes emite la certificación Mipymes sin costo.', 'The Ministry of Industry, Trade and MSMEs issues the MSME certificate free of charge.', 'Das Ministerio de Industria, Comercio y Mipymes stellt die MIPYME-Bescheinigung kostenlos aus.'), { note: MIPYME_NOTE }),
 
   'beneficiario-final': none('La declaración de beneficiario final se presenta en la DGII sin costo.', 'The beneficial owner declaration is filed at the DGII free of charge.', 'Die Erklärung des wirtschaftlich Berechtigten wird kostenlos bei der DGII eingereicht.'),
