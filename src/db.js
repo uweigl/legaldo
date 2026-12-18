@@ -267,6 +267,16 @@ addColumn('users', 'law_phone', 'TEXT');
 addColumn('cases', 'msg_settled_id', 'INTEGER');
 // The firm's private note about a client (never shown to the client).
 addColumn('users', 'firm_note', 'TEXT');
+// The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
+db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  pos INTEGER NOT NULL DEFAULT 0,
+  text TEXT NOT NULL,
+  done_at TEXT,
+  created_at TEXT NOT NULL
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS case_steps_case ON case_steps(case_id, pos)');
 // Read receipts: the last message id each side has had on screen, and when.
 addColumn('cases', 'client_read_id', 'INTEGER');
 addColumn('cases', 'client_read_at', 'TEXT');

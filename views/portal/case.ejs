@@ -75,6 +75,17 @@
      const balDue = c.quote_amount && payPlan(c).phase === 'balance';
      const tab0 = balDue ? 'honorarios' : signPending.length || finished || st0 === 'doc' ? 'documentos' : st0 === 'hire' || st0 === 'pay' ? 'honorarios' : 'mensajes';
      const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
+  <% if (c.steps && c.steps.length) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
+  <section class="panel cplan-client" id="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h">🗺️ <%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>
+    <p class="cplan-prog"><strong><%= nDone === c.steps.length ? tr('Todos los pasos cumplidos', 'All steps done', 'Alle Schritte erledigt') : tr('Paso ' + (nDone + 1) + ' de ' + c.steps.length, 'Step ' + (nDone + 1) + ' of ' + c.steps.length, 'Schritt ' + (nDone + 1) + ' von ' + c.steps.length) %></strong>
+      <progress class="cplan-bar" max="<%= c.steps.length %>" value="<%= nDone %>" aria-hidden="true"></progress></p>
+    <ol class="cplan cplan-ro">
+      <% c.steps.forEach((x) => { %><li class="<%= x.done_at ? 'is-done' : x === nowStep ? 'is-now' : '' %>"><span class="cplan-box" aria-hidden="true"><%= x.done_at ? '✓' : '' %></span><span class="cplan-t"><%= x.text %><small><%= x.done_at ? tr('Cumplido', 'Done', 'Erledigt') + ' · ' + fmtDate(x.done_at) : x === nowStep ? tr('En curso', 'In progress', 'In Arbeit') : '' %></small></span></li><% }) %>
+    </ol>
+    <p class="hint"><%= ph(tr('Su abogado marca cada paso cuando lo cumple; le aparece también en el historial.', 'Your lawyer ticks each step when it is done; it also appears in your history.', 'Ihre Anwältin oder Ihr Anwalt hakt jeden Schritt ab, wenn er erledigt ist; er erscheint auch in Ihrem Verlauf.')) %></p>
+  </section>
+  <% } %>
   <nav class="case-jump" data-calm4-tab="<%= tab0 %>" aria-label="<%= tr('Secciones de este caso', 'Sections of this case', 'Bereiche dieses Falls') %>">
     <% if (c.quote_amount) { %><a href="#honorarios" data-tip="<%= tr('El precio publicado de este servicio, cómo contratarlo y cómo pagarlo.', 'The published price of this service, how to hire it and how to pay.', 'Der veröffentlichte Preis dieser Leistung, wie Sie sie beauftragen und wie Sie zahlen.') %>">💰 <%= c.payment_status === 'paid' ? tr('Pago', 'Payment', 'Zahlung') : c.quote_accepted_at ? tr('Pago', 'Payment', 'Zahlung') : tr('Precio', 'Price', 'Preis') %><% if (payPlan(c).phase === 'done') { %> <b class="jump-ok" aria-hidden="true">✓</b><span class="sr-only"> (<%= tr('confirmado', 'confirmed', 'bestätigt') %>)</span><% } %></a><% } %>
     <a href="#documentos" data-tip="<%= tr('Los documentos que le pedimos y los que la firma le envía. El número cuenta los ya resueltos.', 'The documents we ask you for and the ones the firm sends you. The number counts those already settled.', 'Die Dokumente, um die wir Sie bitten, und die, die Ihnen die Kanzlei schickt. Die Zahl zählt die bereits erledigten.') %>">📁 <%= tr('Documentos', 'Documents', 'Dokumente') %><% if (signPending.length) { %> <b class="jump-attn"><%= tr('firmar', 'sign', 'unterschreiben') %></b><% } else if (checklist.length) { const dn = locals.leoFile && leoFile.docs ? leoFile.docs.settled : docsDone; %> <b class="<%= dn >= checklist.length ? 'jump-full' : 'jump-part' %>"><%= dn %>/<%= checklist.length %></b><% } else if (c.documents.length) { %> <b><%= c.documents.length %></b><% } %></a>

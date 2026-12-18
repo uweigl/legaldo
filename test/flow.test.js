@@ -1288,3 +1288,31 @@ test('a copy of my data: the client downloads their own cases and messages, with
   assert.doesNotMatch(text, /NOTA-INTERNA-SECRETA|password_hash|internal_notes|firm_note/);
   assert.equal((await law.get('/cuenta/mis-datos.json')).status, 404);
 });
+
+test('plan del caso: the lawyer writes and ticks steps, the client sees the progress and the history, a new case can reuse the plan', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('plan@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /El plan de su caso/);
+  for (const t of ['Revisar los documentos', 'Redactar los estatutos', 'Registrar la sociedad']) await law.post(`/admin/casos/${id}/plan`, { action: 'add', text: t });
+  let html = await (await c.get(caseUrl)).text();
+  assert.match(html, /El plan de su caso[^]*Paso 1 de 3[^]*Revisar los documentos[^]*Redactar los estatutos/);
+  const { all } = require('../src/db');
+  const steps = all('SELECT * FROM case_steps WHERE case_id = ? ORDER BY pos', id);
+  await law.post(`/admin/casos/${id}/plan`, { action: 'done', step: String(steps[0].id) });
+  html = await (await c.get(caseUrl)).text();
+  assert.match(html, /Paso 2 de 3/);
+  assert.match(html, /Paso cumplido[^]*Revisar los documentos/);
+  await law.post(`/admin/casos/${id}/plan`, { action: 'up', step: String(steps[2].id) });
+  assert.deepEqual(all('SELECT text FROM case_steps WHERE case_id = ? ORDER BY pos, id', id).map((x) => x.text), ['Revisar los documentos', 'Registrar la sociedad', 'Redactar los estatutos']);
+  // another client's case of the same service can start from this plan; a client cannot change a plan
+  const d = browser();
+  const url2 = (await d.post('/empezar', intake('plan2@test.local'))).headers.get('location').split('#')[0];
+  const id2 = Number(url2.split('/').pop());
+  assert.match(await (await law.get(`/admin/casos/${id2}`)).text(), /Empezar con el plan de su último caso de este servicio/);
+  await law.post(`/admin/casos/${id2}/plan`, { action: 'copy' });
+  assert.equal(all('SELECT COUNT(*) AS n FROM case_steps WHERE case_id = ? AND done_at IS NULL', id2)[0].n, 3);
+  assert.notEqual((await d.post(`/admin/casos/${id2}/plan`, { action: 'add', text: 'x' })).headers.get('location'), `/admin/casos/${id2}#plan-caso`);
+});

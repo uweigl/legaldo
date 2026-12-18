@@ -5813,3 +5813,35 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 
 /* Bigger taps on client names that are links (Cobros rows, inbox head) */
 .cb-who > a, .inbox-head h2 a { display: inline-block; padding: .6rem 0; margin: -.45rem 0; }
+
+/* Plan del caso: the lawyer's steps (Despacho, editable) and the client's read-only view */
+.cplan { list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.cplan > li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: start; padding: .55rem 0; border-top: 1px solid var(--line); }
+.cplan > li:first-child { border-top: 0; }
+.cplan-tick { margin: 0; }
+.cplan-box { width: 44px; height: 44px; border-radius: 10px; border: 2px solid #b9b3a8; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; color: #fff; cursor: pointer; padding: 0; }
+.cplan-ro .cplan-box { width: 28px; height: 28px; border-radius: 50%; cursor: default; font-size: .95rem; }
+.is-done .cplan-box { background: #1f7a4d; border-color: #1f7a4d; }
+.is-now .cplan-box { border-color: #d9a33a; box-shadow: 0 0 0 3px rgba(217, 163, 58, .25); }
+.cplan-t { min-width: 0; overflow-wrap: anywhere; padding-top: .45rem; display: flex; flex-direction: column; }
+.cplan-ro .cplan-t { padding-top: .15rem; }
+.cplan-t small { color: var(--muted); font-size: .85em; }
+.is-done .cplan-t { color: var(--muted); }
+.cplan-more summary { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; }
+.cplan-more summary::-webkit-details-marker { display: none; }
+.cplan-more[open] { grid-column: 1 / -1; }
+.cplan-more[open] summary { justify-content: flex-end; }
+.cplan-edit { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0; }
+.cplan-edit input { flex: 1 1 12rem; min-width: 0; }
+.cplan-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cplan-row form { margin: 0; }
+.cplan-add-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cplan-add-row input { flex: 1 1 12rem; min-width: 0; }
+.cplan-copy { margin: 0 0 1rem; }
+.cplan-copy .btn { white-space: normal; text-align: left; }
+.cplan-prog { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 .4rem; }
+.cplan-bar { flex: 1 1 8rem; height: 10px; border: 0; border-radius: 99px; overflow: hidden; background: #ece6dc; appearance: none; }
+.cplan-bar::-webkit-progress-bar { background: #ece6dc; border-radius: 99px; }
+.cplan-bar::-webkit-progress-value { background: #1f7a4d; border-radius: 99px; }
+.cplan-bar::-moz-progress-bar { background: #1f7a4d; border-radius: 99px; }
+.cplan details.cplan-more { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }

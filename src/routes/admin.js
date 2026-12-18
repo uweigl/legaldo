@@ -95,7 +95,10 @@ r.get('/casos/:id', anyCase, (req, res) => {
   const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', c.user_id);
   const { todayDR } = require('../slots');
-  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, today: todayDR(),
+  // A plan for the same service on another case, that this one can start from.
+  const planFrom = c.steps.length ? null : get(`SELECT s.case_id, COUNT(*) AS n FROM case_steps s JOIN cases x ON x.id = s.case_id
+                                                 WHERE x.service_id = ? AND x.id <> ? GROUP BY s.case_id ORDER BY s.case_id DESC LIMIT 1`, c.service_id, c.id);
+  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
     caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),
     clientSees: require('./portal').nextStep(c, checklist), leoFile: require('../leo-file').prepare(c, service, checklist) });
@@ -326,6 +329,41 @@ r.post('/casos/:id/videollamada', anyCase, (req, res) => {
     notify(req.case.client_email, 'video_call', { path: `/sala/${room.token}` });
   }
   res.redirect(`/sala/${room.token}`);
+});
+
+// The plan of the case: the lawyer writes the steps (or reuses the last plan for the same service) and ticks
+// them; each tick goes to the client's history. Nothing is filled in for the lawyer.
+const MAX_STEPS = 20;
+r.post('/casos/:id/plan', anyCase, (req, res) => {
+  const c = req.case, action = req.body.action, sid = Number(req.body.step) || 0;
+  const step = sid ? get('SELECT * FROM case_steps WHERE id = ? AND case_id = ?', sid, c.id) : null;
+  const text = String(req.body.text || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  const count = get('SELECT COUNT(*) AS n, COALESCE(MAX(pos), 0) AS top FROM case_steps WHERE case_id = ?', c.id);
+  if (action === 'add') {
+    if (!text) res.flash('error', 'Escriba el paso.', 'Write the step.');
+    else if (count.n >= MAX_STEPS) res.flash('error', `Un plan tiene como máximo ${MAX_STEPS} pasos.`, `A plan has at most ${MAX_STEPS} steps.`);
+    else run('INSERT INTO case_steps (case_id, pos, text, created_at) VALUES (?,?,?,?)', c.id, count.top + 1, text, now());
+  } else if (action === 'copy' && !count.n) {
+    const from = get(`SELECT s.case_id FROM case_steps s JOIN cases x ON x.id = s.case_id
+                       WHERE x.service_id = ? AND x.id <> ? ORDER BY s.case_id DESC LIMIT 1`, c.service_id, c.id);
+    const rows = from ? all('SELECT text FROM case_steps WHERE case_id = ? ORDER BY pos, id LIMIT ?', from.case_id, MAX_STEPS) : [];
+    rows.forEach((x, i) => run('INSERT INTO case_steps (case_id, pos, text, created_at) VALUES (?,?,?,?)', c.id, i + 1, x.text, now()));
+    if (rows.length) res.flash('ok', 'Plan copiado. Ajústelo a este caso antes de marcar pasos.', 'Plan copied. Adjust it to this case before ticking steps.');
+  } else if (step && action === 'done' && !step.done_at) {
+    run('UPDATE case_steps SET done_at = ? WHERE id = ?', now(), step.id);
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    cases.addEvent(c.id, 'step_done', { body: step.text });
+  } else if (step && action === 'undo' && step.done_at) {
+    run('UPDATE case_steps SET done_at = NULL WHERE id = ?', step.id);
+  } else if (step && action === 'remove') {
+    run('DELETE FROM case_steps WHERE id = ?', step.id);
+  } else if (step && action === 'up') {
+    const prev = get('SELECT * FROM case_steps WHERE case_id = ? AND (pos < ? OR (pos = ? AND id < ?)) ORDER BY pos DESC, id DESC LIMIT 1', c.id, step.pos, step.pos, step.id);
+    if (prev) { run('UPDATE case_steps SET pos = ? WHERE id = ?', prev.pos, step.id); run('UPDATE case_steps SET pos = ? WHERE id = ?', step.pos === prev.pos ? step.pos + 1 : step.pos, prev.id); }
+  } else if (step && action === 'edit' && text) {
+    run('UPDATE case_steps SET text = ? WHERE id = ?', text, step.id);
+  }
+  res.redirect(back(req, '#plan-caso'));
 });
 
 r.post('/casos/:id/notas', anyCase, (req, res) => {

@@ -39,6 +39,7 @@ const EVENT_LABELS = {
   accepted: { es: 'Contratación confirmada por el cliente', en: 'Engagement confirmed by the client', de: 'Beauftragung vom Mandanten bestätigt' },
   payment_reported: { es: 'Pago reportado por el cliente', en: 'Payment reported by the client', de: 'Zahlung vom Mandanten gemeldet' },
   paid: { es: 'Pago confirmado', en: 'Payment confirmed', de: 'Zahlung bestätigt' },
+  step_done: { es: 'Paso cumplido', en: 'Step done', de: 'Schritt erledigt' },
   unpaid: { es: 'Confirmación de pago retirada', en: 'Payment confirmation withdrawn', de: 'Zahlungsbestätigung zurückgenommen' },
   balance_reported: { es: 'Pago del saldo reportado por el cliente', en: 'Balance payment reported by the client', de: 'Restzahlung vom Mandanten gemeldet' },
   recovered: { es: 'Monto recuperado anotado y saldo calculado', en: 'Amount recovered recorded and balance worked out', de: 'Beigetriebene Summe erfasst und Restbetrag berechnet' },
