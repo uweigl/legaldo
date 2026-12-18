@@ -52,6 +52,12 @@
   </section>
   <% } %>
 
+  <% if (locals.clientSees) { %>
+  <p class="client-sees" data-c6-pane="resumen" data-tip="<%= tr('Es la tarjeta «Ahora, solo esto» que el cliente ve arriba en su caso, en su Oficina Digital.', 'It is the “Now, just this” card the client sees at the top of their case, in their Digital Office.') %>" tabindex="0">
+    <span class="client-sees-k">📱 <%= tr('El cliente ve ahora', 'The client sees now') %>:</span>
+    <span aria-hidden="true"><%= clientSees.icon %></span> <strong><%= L(clientSees.title) %></strong><% if (clientSees.wait) { %> <span class="hint">· <%= tr('no tiene que hacer nada', 'nothing for them to do') %></span><% } %>
+  </p>
+  <% } %>
   <div data-c6-pane="resumen"<% if (!next) { %> id="resumen"<% } %>>
   <%- include('../partials/leo-file-admin') %>
   </div>

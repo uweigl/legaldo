@@ -141,6 +141,7 @@ app.use((req, res, next) => {
   res.locals.paySplit = pay.listed;
   res.locals.payHalf = pay.half;
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
+  res.locals.preHire = require('./src/wording').preHire;
   res.locals.caseLabel = (c) =>
     c.status === 'quoted' && c.quote_accepted_at
       ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified', 'Zahlung wird geprüft') : TT('Contratado', 'Hired', 'Beauftragt')

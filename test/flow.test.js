@@ -611,7 +611,8 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   await c.post(`${caseUrl}/mensajes`, { body: '¿Cómo le pago?' });
   assert.match(JSON.parse(last().leo_reply).es, /RD\$50,000/);                  // the published price, and how to hire first
   await c.post(`${caseUrl}/mensajes`, { body: '¿Puedo demandar a mi socio?' });
-  assert.match(JSON.parse(last().leo_reply).es, /pregunta para su abogado/);
+  assert.match(JSON.parse(last().leo_reply).es, /pregunta para un abogado de LeoDO/); // not hired yet: never "su abogado"
+  assert.doesNotMatch(last().leo_reply, /su abogado|your lawyer|Ihre Anwältin/);
   await c.post(`${caseUrl}/mensajes`, { body: 'Gracias!' });
   assert.equal(last().leo_reply, null);
   const html = await (await c.get(caseUrl)).text();

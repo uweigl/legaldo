@@ -214,7 +214,8 @@ function nextStep(c, checklist) {
   if (!c.quote_amount) {
     const pct = (services.allById[c.service_id] || {}).pct;
     const fee = pct ? b(`Sus honorarios son el ${pct.n}% ${pct.of.es}. `, `Your fee is ${pct.n}% ${pct.of.en}. `, `Ihr Honorar beträgt ${pct.n}% ${pct.of.de || pct.of.en}. `) : b('', '');
-    return wait('🧮', b('Su abogado prepara su acuerdo', 'Your lawyer is preparing your agreement', 'Ihre Anwältin oder Ihr Anwalt bereitet Ihre Vereinbarung vor'), b(`${fee.es}Su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}Your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`, `${fee.de || fee.en || ''}Ihre Anwältin oder Ihr Anwalt bestätigt hier, auf welche Summe es berechnet wird, und wir melden uns, sobald es so weit ist. In der Zwischenzeit können Sie Ihre Dokumente hochladen.`));
+    // Before hiring: "un abogado de LeoDO", never "su abogado".
+    return wait('🧮', b('Un abogado de LeoDO prepara su acuerdo', 'A LeoDO lawyer is preparing your agreement', 'Das LeoDO-Anwaltsteam bereitet Ihre Vereinbarung vor'), b(`${fee.es}Un abogado de LeoDO le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}A LeoDO lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`, `${fee.de || fee.en || ''}Ein Anwalt oder eine Anwältin von LeoDO bestätigt hier, auf welche Summe es berechnet wird, und wir melden uns, sobald es so weit ist. In der Zwischenzeit können Sie Ihre Dokumente hochladen.`));
   }
   if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire', 'Bestätigen und beauftragen'), b('Revise el precio y contrate con un toque. Contratar no cobra nada, y sus documentos ya los puede subir.', 'Check the price and hire with one tap. Hiring charges nothing, and you can already upload your documents.', 'Prüfen Sie den Preis und beauftragen Sie mit einem Tippen. Die Beauftragung kostet nichts, und Ihre Dokumente können Sie schon hochladen.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire', 'Preis ansehen und beauftragen'));
   const missing = checklist.filter((x) => !x.files.length).length;
@@ -514,3 +515,6 @@ r.post('/consultas/:id/cancelar', (req, res) => {
 });
 
 module.exports = r;
+// The Despacho shows the lawyer what the client's case page asks of them right now.
+module.exports.nextStep = nextStep;
+module.exports.checklistFor = checklistFor;

@@ -48,7 +48,8 @@
         <button class="btn" type="submit">${tr('Subir archivo', 'Upload file', 'Datei hochladen')}</button></form>`;
      const fileIcon = (n) => /\.pdf$/i.test(n) ? ['PDF', 'pdf'] : /\.(jpe?g|png|webp|heic)$/i.test(n) ? [tr('FOTO', 'PHOTO', 'FOTO'), 'img'] : /\.xlsx?$/i.test(n) ? ['XLS', 'xls'] : ['DOC', 'doc']; %>
 
-  <%- include('../partials/leo-file-client', { dropzone }) %>
+  <%# Leo's card is written for a hired client; before hiring it says "un abogado de LeoDO" (src/wording.js). %>
+  <% { const card = include('../partials/leo-file-client', { dropzone }); %><%- c.quote_accepted_at ? card : preHire(card) %><% } %>
   <% if (next && (c.status === 'completed' || (c.status === 'closed' && (next.icon === '✍️' || next.icon === '💬')))) { %>
   <section class="next <%= next.wait ? 'next-wait' : 'next-act' %>" aria-label="<%= tr('Su siguiente paso', 'Your next step', 'Ihr nächster Schritt') %>">
     <span class="bird-3d" data-bird-3d><img class="next-mascot" src="/img/mascota-<%= ({ '✍️': 'firma', '💳': 'pago', '🔎': 'lupa', '📤': 'docs' })[next.icon] || (next.wait ? 'espera' : 'guia') %>.svg" alt="" width="120" height="120"></span>

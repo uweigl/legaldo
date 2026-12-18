@@ -5723,3 +5723,5 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 /* Despacho taps: big enough for a thumb */
 .plan-move .link, .cal-nav .cal-today { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .inbox-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.client-sees { margin: 0.8rem 0; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--teal-soft); overflow-wrap: anywhere; }
+.client-sees-k { font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-right: 0.3rem; }

@@ -41,7 +41,7 @@ const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + String(n).replace(/\
 
 // c: the case as loadCase gives it; f: Leo's file (leo-file prepare); service: the service.
 // Returns { es, en, de } or null when Leo has nothing better than the lawyer's own answer.
-function replyTo(c, f, service, text) {
+function replyHired(c, f, service, text) {
   const { intent, legal } = intentOf(text);
   const base = `/portal/casos/${c.id}`;
   const lawyer = b('Su abogado ya tiene su mensaje y le responde aquí.', 'Your lawyer already has your message and replies here.', 'Ihre Anwältin oder Ihr Anwalt hat Ihre Nachricht bereits und antwortet hier.');
@@ -87,6 +87,12 @@ function writtenAnswer(text) {
   const i = Math.max(faq('es').indexOf(found.doc), faq('en').indexOf(found.doc), faq('de').indexOf(found.doc));
   const es = faq('es')[i], en = faq('en')[i], de = faq('de')[i];
   return b(`Esto ya lo tenemos respondido: «${es.a}» (${es.u})`, `We have already answered this: “${en.a}” (${en.u})`, `Darauf haben wir schon schriftlich geantwortet: „${de.a}“ (${de.u})`);
+}
+
+// Before hiring, the same answers with the pre-hire wording ("un abogado de LeoDO").
+function replyTo(c, f, service, text) {
+  const r = replyHired(c, f, service, text);
+  return r && !c.quote_accepted_at ? require('./wording').preHireAll(r) : r;
 }
 
 module.exports = { replyTo, intentOf };
