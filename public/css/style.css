@@ -5615,6 +5615,12 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .scan-say { margin: 0; flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
 .scan-x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.2rem; cursor: pointer; }
 .scan-stage { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 0; }
+.scan-opts { position: absolute; left: 0; right: 0; bottom: 0.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; padding: 0 0.5rem; z-index: 2; }
+.scan-opts .scan-chip { min-height: 40px; padding: 0.3rem 0.75rem; background: rgba(13, 17, 23, 0.72); }
+.scan-opts .scan-chip.on { background: #f3c96a; }
+.scan-flash::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; animation: scan-flash 0.35s ease-out; pointer-events: none; }
+@keyframes scan-flash { from { opacity: 0.7; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scan-flash::after { animation: none; } }
 .scan-video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .scan-over, .scan-adjust { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .scan-ring { position: absolute; top: 50%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 5px solid rgba(243, 201, 106, 0.35); border-top-color: #f3c96a; animation: scan-spin 0.9s linear infinite; pointer-events: none; }
@@ -5644,7 +5650,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .scan-page { position: relative; display: grid; gap: 0.4rem; justify-items: center; background: #1c232c; border-radius: 12px; padding: 0.5rem; }
 .scan-page img { width: 100%; max-height: 170px; object-fit: contain; background: #fff; border-radius: 4px; }
 .scan-page-n { position: absolute; top: 0.3rem; left: 0.3rem; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #f3c96a; color: #1b1b1b; font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; }
-.scan-page-acts { display: flex; gap: 0.3rem; }
+.scan-page-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; max-width: 100%; }
+.scan-page { min-width: 0; }
 .scan-mini { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1rem; cursor: pointer; }
 .scan-mini:disabled { opacity: 0.3; }
 @media (max-width: 360px) { .scan-chip { padding: 0.4rem 0.65rem; font-size: 0.9rem; } .scan-shutter { width: 64px; height: 64px; } .scan .scan-go { padding-left: 0.8rem; padding-right: 0.8rem; } }

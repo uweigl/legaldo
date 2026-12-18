@@ -50,6 +50,17 @@ test('scanner finds a straight, a tilted and a strongly turned paper, corners in
   assert.equal(S.detect(photo(W, H, [[0, 0], [1, 0], [1, 1], [0, 1]]), W, H), null);
 });
 
+test('scanner sharpens the corners on a bigger picture', () => {
+  // found on a 220px picture, each corner can be off by a few pixels at full size; refining brings it within 2
+  const big = [[283.4, 71.2], [701.8, 163.5], [598.6, 602.3], [178.2, 509.7]];
+  const small = photo(220, 160, big.map((p) => [p[0] / 4, p[1] / 4]));
+  const rough = S.detect(small, 220, 160);
+  const err = (q) => Math.max(...q.map((p, i) => Math.hypot(p[0] * 880 - big[i][0], p[1] * 640 - big[i][1])));
+  const fine = S.refine(photo(880, 640, big), 880, 640, rough);
+  assert.ok(err(fine) < 2, 'refined error ' + err(fine).toFixed(2) + ' (rough ' + err(rough).toFixed(2) + ')');
+  assert.ok(err(fine) < err(rough));
+});
+
 test('scanner tells a sharp picture from a soft one, and notices dim light and glare', () => {
   const W = 120, H = 120, sharp = new Uint8ClampedArray(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = (y * W + x) * 4, v = (x >> 2) % 2 ? 230 : 30; sharp[p] = sharp[p + 1] = sharp[p + 2] = v; sharp[p + 3] = 255; }
@@ -62,7 +73,7 @@ test('scanner tells a sharp picture from a soft one, and notices dim light and g
   assert.ok(S.light(glare, W, H).glare > 0.9 && S.light(sharp, W, H).glare === 0);
 });
 
-test('scanner turns a page lying on its side upright, either way, and leaves an upright page alone', () => {
+test('scanner turns a page lying on its side or upside down upright, and leaves an upright page alone', () => {
   // an upright page: lines of "text" starting at the same left margin, ending ragged
   const W = 200, H = 260, page = new Uint8ClampedArray(W * H * 4).fill(245);
   const ends = [170, 150, 180, 120, 175, 160, 90, 178, 140, 165, 130, 172, 155, 100];
@@ -77,6 +88,15 @@ test('scanner turns a page lying on its side upright, either way, and leaves an 
   const ccw = new Uint8ClampedArray(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const s = (y * W + x) * 4, nx = y, ny = W - 1 - x, d = (ny * H + nx) * 4; for (let c = 0; c < 4; c++) ccw[d + c] = page[s + c]; }
   assert.equal(S.orient(ccw, H, W), 1);
+  // upside down: two quarter turns
+  const ud = new Uint8ClampedArray(W * H * 4);
+  for (let i = 0; i < W * H; i++) for (let c = 0; c < 4; c++) ud[(W * H - 1 - i) * 4 + c] = page[i * 4 + c];
+  assert.equal(S.orient(ud, W, H), 2);
+  // justified text (every line the same length): no way to tell, so no turn
+  const just = new Uint8ClampedArray(W * H * 4).fill(245);
+  for (let k = 0; k < 14; k++) { const y0 = 20 + k * 16; for (let y = y0; y < y0 + 6; y++) for (let x = 20; x < 180; x++) { const p = (y * W + x) * 4; just[p] = just[p + 1] = just[p + 2] = 20; } }
+  for (let i = 3; i < just.length; i += 4) just[i] = 255;
+  assert.equal(S.orient(just, W, H), 0);
   // a blank page or a photo-like page: no turn
   assert.equal(S.orient(new Uint8ClampedArray(W * H * 4).fill(250), W, H), 0);
 });
