@@ -38,6 +38,7 @@
   <% const A = locals.asset || ((p) => p); %><link rel="stylesheet" href="<%= A('/css/style.css') %>">
   <script src="<%= A('/js/sound.js') %>" defer></script>
   <script src="<%= A('/js/app.js') %>" defer></script>
+  <% if (user) { %><script src="<%= A('/js/scan.js') %>" defer></script><% } %>
   <script src="<%= A('/js/polish.js') %>" defer></script>
   <script src="<%= A('/js/leo-mind.js') %>" defer></script>
   <script src="<%= A('/js/leo-find.js') %>" defer></script>

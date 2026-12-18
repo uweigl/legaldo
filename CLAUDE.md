@@ -42,6 +42,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 - Illustrations are our own SVGs from `scripts/*.js` generators; no photos of people, no state seals or coat of arms.
 - Every page works at 320px wide with no sideways scrolling.
 - Oficina Digital tooltips: put `data-tip="<%= tr(...) %>"` on the element itself (non-interactive ones also get `tabindex="0"`). `public/js/app.js` shows it on hover, keyboard focus, or a long press on touch screens. Tips explain; they never promise times or outcomes.
+- Document scanner (`public/js/scan.js`, phones only, loaded for signed-in users): finds the paper in the camera picture, straightens it, removes shadows and joins several pages into one PDF, all on the phone. It hands the PDF to the upload box it was opened from; nothing leaves the phone until that upload. No libraries.
 - The Oficina Digital installs as an app (PWA): `public/manifest.webmanifest`, `public/sw.js` (never stores pages: they hold private data), install-and-notices page `/portal/app`. Push notices (`src/push.js`) go out from `notify()` with the email's detail-free text; icons come from `scripts/app-icons.js`. Optional env: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`; without them a key pair is made once and kept in the database.
 - Commit messages end with the session's attribution lines; pushing `main` deploys to Render.
 

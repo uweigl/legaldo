@@ -5605,3 +5605,53 @@ html.is-app .pd-appcard { display: none; }
   .site-header .bar:has(.me-seal-link) .me-seal-link .me-seal { width: 2rem; height: 2rem; }
 }
 .site-header .brand-mark { flex: none; }
+/* Document scanner (public/js/scan.js): a full-screen camera on phones */
+.scan-entry { margin: 0.6rem 0 0; display: grid; gap: 0.25rem; justify-items: start; }
+.scan-entry .scan-open-btn { min-height: 44px; }
+.scan-entry-hint { color: var(--muted); font-size: 0.85rem; }
+html.scan-open, html.scan-open body { overflow: hidden; }
+.scan { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #0d1117; color: #fff; font-size: 1rem; }
+.scan-top { display: flex; align-items: center; gap: 0.6rem; padding: calc(0.5rem + env(safe-area-inset-top)) 0.8rem 0.5rem; }
+.scan-say { margin: 0; flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
+.scan-x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.2rem; cursor: pointer; }
+.scan-stage { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 0; }
+.scan-video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.scan-over, .scan-adjust { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.scan-ring { position: absolute; top: 50%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 5px solid rgba(243, 201, 106, 0.35); border-top-color: #f3c96a; animation: scan-spin 0.9s linear infinite; pointer-events: none; }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .scan-ring { animation: none; } }
+.scan-result { max-width: calc(100% - 1.6rem); max-height: calc(100% - 4.6rem); width: auto; height: auto; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6); background: #fff; }
+.scan-modes { position: absolute; left: 0; right: 0; bottom: 0.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; padding: 0 0.5rem; }
+.scan-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.7rem 0.8rem calc(0.7rem + env(safe-area-inset-bottom)); background: #161b22; }
+.scan-left, .scan-right { display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 0; }
+.scan-right { justify-content: flex-end; }
+.scan-chip { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); color: #fff; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.scan-chip.on { background: #f3c96a; border-color: #f3c96a; color: #1b1b1b; }
+.scan-chip:disabled { opacity: 0.45; }
+.scan-shutter { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 5px solid #fff; background: radial-gradient(circle, #fff 0 54%, transparent 56%); cursor: pointer; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35); }
+.scan-shutter:active { transform: scale(0.94); }
+.scan .scan-go { min-height: 48px; white-space: nowrap; }
+.scan-strip { display: flex; gap: 4px; overflow: hidden; max-width: 7rem; }
+.scan-strip img { width: 28px; height: 38px; object-fit: cover; border-radius: 3px; border: 1.5px solid #fff; flex: none; }
+.scan-more { width: min(26rem, calc(100% - 2rem)); display: grid; gap: 0.8rem; justify-items: center; text-align: center; }
+.scan-more .scan-strip { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+.scan-more .scan-strip img { width: 54px; height: 72px; }
+.scan-more-t { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.scan-more-q { margin: 0; color: #d7dde5; }
+.scan-more .btn { width: 100%; justify-content: center; }
+.scan .scan-fin { color: #fff; border-color: rgba(255, 255, 255, 0.5); background: transparent; }
+.scan-pages { list-style: none; margin: 0; padding: 0.8rem; width: 100%; height: 100%; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.8rem; align-content: start; box-sizing: border-box; }
+.scan-page { position: relative; display: grid; gap: 0.4rem; justify-items: center; background: #1c232c; border-radius: 12px; padding: 0.5rem; }
+.scan-page img { width: 100%; max-height: 170px; object-fit: contain; background: #fff; border-radius: 4px; }
+.scan-page-n { position: absolute; top: 0.3rem; left: 0.3rem; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #f3c96a; color: #1b1b1b; font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; }
+.scan-page-acts { display: flex; gap: 0.3rem; }
+.scan-mini { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1rem; cursor: pointer; }
+.scan-mini:disabled { opacity: 0.3; }
+@media (max-width: 360px) { .scan-chip { padding: 0.4rem 0.65rem; font-size: 0.9rem; } .scan-shutter { width: 64px; height: 64px; } .scan .scan-go { padding-left: 0.8rem; padding-right: 0.8rem; } }
+.js .drop .scan-open-btn { display: inline-flex; align-items: center; margin-top: 0; }
+.scan { grid-template-columns: minmax(0, 1fr); width: 100%; }
+.scan-top, .scan-bar, .scan-stage { min-width: 0; }
+.scan .scan-go { white-space: normal; text-align: center; line-height: 1.2; }
+.scan-chip { white-space: normal; line-height: 1.15; }
+.scan-left { flex: 0 1 auto; }
+.scan-right { flex: 1 1 auto; }

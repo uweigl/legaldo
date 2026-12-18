@@ -1020,3 +1020,16 @@ test('Mis documentos lists what is missing, with its upload box, and what the cl
   assert.match(html, /href="\/portal\/documentos"/);
   assert.doesNotMatch(html, /data-ts-cycle/);
 });
+
+test('the document scanner script loads only for signed-in visitors', async () => {
+  const anon = browser();
+  assert.doesNotMatch(await (await anon.get('/')).text(), /\/js\/scan\.js/);
+  const c = browser();
+  await c.post('/empezar', intake('escaner@test.local'));
+  const html = await (await c.get('/portal/documentos')).text();
+  const src = html.match(/src="(\/js\/scan\.js[^"]*)"/);
+  assert.ok(src, 'scan.js on the page');
+  const js = await (await c.get(src[1])).text();
+  assert.match(js, /function makePdf/);
+  assert.doesNotMatch(js, /https?:\/\//); // nothing from elsewhere
+});
