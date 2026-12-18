@@ -81,7 +81,7 @@ function csrfValid(req) {
 
 // Multipart bodies are parsed inside the upload routes, which call csrfValid
 // themselves once multer has run. Only those routes are exempt here.
-const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|pago)|admin\/facturas\/\d+)$/;
+const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d+\/(documentos|pago|nota-de-voz)|admin\/facturas\/\d+)$/;
 
 // The page the form was on (same site only), so "Reload this page" opens a page, not the form's address.
 function backTo(req) {

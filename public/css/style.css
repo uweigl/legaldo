@@ -6027,3 +6027,17 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .inv-form .field { margin-bottom: .7rem; }
 .receipt .receipt-no { font-size: 1.05rem; margin: -.3rem 0 .8rem; }
 .receipt .receipt-amt { font-size: 1.25rem; }
+
+/* Voice notes in a conversation (views/partials/thread.ejs, public/js/app.js) */
+.msg-send { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.voice-rec { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.voice-rec .btn { min-height: 44px; }
+.voice-rec .voice-state { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.voice-rec.is-rec .voice-state { color: var(--coral); font-weight: 600; }
+.voice-rec.is-rec .voice-stop { background: var(--coral); border-color: var(--coral); color: #fff; }
+.voice-rec .voice-drop { min-height: 44px; }
+.msg-voice { margin: .25rem 0 0; display: grid; gap: .35rem; }
+.msg-voice-t { font-weight: 600; font-size: .92em; }
+.msg-voice audio { width: 100%; max-width: 22rem; height: 40px; }
+@media (prefers-reduced-motion: no-preference) { .voice-rec.is-rec .voice-state::first-letter { animation: rec-blink 1s steps(2) infinite; } }
+@keyframes rec-blink { 50% { opacity: .2; } }

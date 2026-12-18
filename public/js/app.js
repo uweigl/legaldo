@@ -1195,7 +1195,12 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     const empty = list.parentNode.querySelector('.empty'); if (empty) empty.remove();
     const li = el('li', 'msg msg-new' + (m.mine ? ' msg-mine' : '')); li.dataset.id = m.id;
     const meta = el('p', 'msg-meta'); meta.append(el('strong', '', m.who), document.createTextNode(' · ' + m.when));
-    li.append(meta, el('p', 'msg-body', m.body));
+    if (m.voice) {
+      const vp = el('p', 'msg-voice'), au = document.createElement('audio');
+      au.controls = true; au.preload = 'none'; au.src = m.voice;
+      vp.append(el('span', 'msg-voice-t', '🎤 ' + (list.dataset.voiceLabel || '') + ' · ' + String(m.body).replace(/^🎤\s*/, '')), au);
+      li.append(meta, vp);
+    } else li.append(meta, el('p', 'msg-body', m.body));
     if (m.leo) { const lp = el('p', 'msg-leo'); lp.append(el('strong', '', '🦉 Leo: '), document.createTextNode(m.leo)); li.append(lp); }
     list.appendChild(li);
     if (!m.mine) {
@@ -4073,4 +4078,66 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     sel.addEventListener('change', show);
     show();
   });
+})();
+
+
+// Voice notes in a case conversation (views/partials/thread.ejs): record with the phone's or computer's microphone,
+// then send. Only shown where the browser can record. The recording stays in this page until it is sent: it
+// is not played back here (the page's security rules allow no in-memory media), and "Borrar" throws it away.
+(function () {
+  var box = document.querySelector('[data-voice-rec]');
+  if (!box || !window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.fetch) return;
+  var t = function (k) { return box.getAttribute('data-t-' + k) || ''; };
+  var TYPES = [['audio/webm;codecs=opus', '.webm'], ['audio/webm', '.webm'], ['audio/mp4', '.m4a'], ['audio/ogg;codecs=opus', '.ogg']];
+  var pick = TYPES.filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x[0]); })[0];
+  if (!pick) return;
+  var max = Number(box.dataset.max) || 300, form = box.closest('form'), csrf = form && form.querySelector('input[name=_csrf]');
+  var rec = null, stream = null, chunks = [], started = 0, timer = 0, blob = null, secs = 0;
+  var mmss = function (n) { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+  var btn = function (cls, label) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; return b; };
+  var startB = btn('btn btn-ghost voice-start', '🎤 ' + t('start'));
+  startB.setAttribute('aria-describedby', 'voice-max');
+  var state = document.createElement('p'); state.className = 'voice-state'; state.setAttribute('aria-live', 'polite');
+  var hint = document.createElement('span'); hint.className = 'voice-max sr-only'; hint.id = 'voice-max'; hint.textContent = t('max');
+  var stopB = btn('btn voice-stop', '■ ' + t('stop')), sendB = btn('btn voice-send', '➤ ' + t('send')), dropB = btn('link voice-drop', t('drop'));
+  var show = function (mode) {
+    startB.hidden = mode !== 'idle'; stopB.hidden = mode !== 'rec'; sendB.hidden = dropB.hidden = mode !== 'ready';
+    box.classList.toggle('is-rec', mode === 'rec');
+    if (mode === 'idle') state.textContent = '';
+  };
+  box.append(startB, state, stopB, sendB, dropB, hint);
+  box.hidden = false; show('idle');
+  var release = function () { if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); }); stream = null; clearInterval(timer); };
+  var stop = function () { if (rec && rec.state !== 'inactive') rec.stop(); };
+  startB.addEventListener('click', function () {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      stream = s; chunks = []; blob = null;
+      rec = new MediaRecorder(s, { mimeType: pick[0] });
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        secs = Math.min(max, (Date.now() - started) / 1000); release();
+        blob = new Blob(chunks, { type: pick[0].split(';')[0] });
+        if (!blob.size || secs < 0.5) { show('idle'); return; }
+        state.textContent = '🎤 ' + t('ready') + ' · ' + mmss(secs); show('ready'); sendB.focus();
+      };
+      rec.start(1000); started = Date.now(); show('rec'); stopB.focus();
+      var tick = function () { var n = (Date.now() - started) / 1000; state.textContent = '● ' + t('rec') + ' ' + mmss(n) + ' / ' + mmss(max); if (n >= max) stop(); };
+      tick(); timer = setInterval(tick, 500);
+    }).catch(function () { state.textContent = t('denied'); });
+  });
+  stopB.addEventListener('click', stop);
+  dropB.addEventListener('click', function () { blob = null; show('idle'); startB.focus(); });
+  sendB.addEventListener('click', function () {
+    if (!blob) return;
+    var fd = new FormData();
+    fd.append('_csrf', csrf ? csrf.value : '');
+    fd.append('secs', String(Math.round(secs)));
+    fd.append('file', blob, 'nota-de-voz-' + new Date().toISOString().slice(0, 16).replace(/\D/g, '') + pick[1]);
+    sendB.disabled = true; state.textContent = t('sending');
+    fetch(box.dataset.url, { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () { blob = null; sendB.disabled = false; location.hash = 'mensajes'; location.reload(); })
+      .catch(function () { sendB.disabled = false; state.textContent = t('failed'); });
+  });
+  addEventListener('pagehide', function () { stop(); release(); });
 })();

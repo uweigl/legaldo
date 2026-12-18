@@ -461,6 +461,14 @@ r.post('/casos/:id/mensajes', anyCase, (req, res) => {
   res.redirect(back(req, '#mensajes'));
 });
 
+// A voice note from the lawyer, recorded in the conversation (public/js/app.js).
+r.post('/casos/:id/nota-de-voz', anyCase, cases.receiveFile, (req, res) => {
+  if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).json({ ok: false }); }
+  if (req.uploadError || !cases.isVoiceFile(req.file)) { cases.discardFile(req); return res.status(400).json({ ok: false }); }
+  cases.addVoice(req.case, req.user, req.file, req.body.secs);
+  res.json({ ok: true });
+});
+
 r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
   if (!sec.csrfValid(req)) {
     cases.discardFile(req);

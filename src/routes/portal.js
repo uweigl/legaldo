@@ -158,6 +158,14 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
   res.redirect(`/portal/casos/${req.case.id}#mensajes`);
 });
 
+// A voice note recorded in the conversation (public/js/app.js). Sent by the page's script, which reloads the thread.
+r.post('/casos/:id/nota-de-voz', ownCase, cases.receiveFile, (req, res) => {
+  if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).json({ ok: false }); }
+  if (req.uploadError || !cases.isVoiceFile(req.file)) { cases.discardFile(req); return res.status(400).json({ ok: false }); }
+  cases.addVoice(req.case, req.user, req.file, req.body.secs);
+  res.json({ ok: true });
+});
+
 function checklistFor(c) {
   const service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
@@ -184,7 +192,7 @@ r.get('/documentos', (req, res) => {
   const docs = myCases.length ? all(
     `SELECT d.id, d.case_id, d.original_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, u.role AS uploader_role
        FROM documents d JOIN users u ON u.id = d.uploader_id
-      WHERE d.case_id IN (${myCases.map(() => '?').join(',')}) AND d.removed_at IS NULL ORDER BY d.id DESC`,
+      WHERE d.case_id IN (${myCases.map(() => '?').join(',')}) AND d.removed_at IS NULL AND d.label IS NOT 'voice' ORDER BY d.id DESC`,
     ...myCases.map((c) => c.id)
   ) : [];
   const fromFirm = docs.filter((d) => d.uploader_role === 'admin');
@@ -469,6 +477,7 @@ function signable(req, res, next) {
   req.doc = d;
   next();
 }
+const AUDIO = { '.webm': 'audio/webm', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' };
 const VIEWABLE = { '.pdf': 'application/pdf', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const viewKind = (name) => { const t = VIEWABLE[path.extname(name || '').toLowerCase()]; return !t ? null : t === 'application/pdf' ? 'pdf' : 'img'; };
 const signView = (req, res, status, errors) =>
@@ -520,6 +529,12 @@ r.get('/archivos/:id', (req, res) => {
   if (req.query.ver && type) {
     res.set({ 'Content-Type': type, 'Content-Disposition': 'inline', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'", 'X-Frame-Options': 'SAMEORIGIN', 'Cache-Control': 'private, no-store' });
     return res.sendFile(file);
+  }
+  // ?oir=1 plays a voice note in the page's own player.
+  const audio = AUDIO[path.extname(d.original_name).toLowerCase()];
+  if (req.query.oir && audio) {
+    res.set({ 'Content-Type': audio, 'Content-Disposition': 'inline', 'Cache-Control': 'private, no-store' });
+    return res.sendFile(file, { headers: { 'Content-Type': audio } });
   }
   res.download(file, d.original_name);
 });

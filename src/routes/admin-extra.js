@@ -86,7 +86,7 @@ function loadCases() {
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
-              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND COALESCE(d.label, '') <> 'payment') AS last_client_doc,
+              WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND COALESCE(d.label, '') NOT IN ('payment', 'voice')) AS last_client_doc,
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
             (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
             (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
@@ -712,8 +712,8 @@ r.get('/clientes/:id', (req, res, next) => {
   const messages = all(`SELECT m.*, au.role AS author_role, c.ref FROM messages m JOIN users au ON au.id = m.author_id JOIN cases c ON c.id = m.case_id
     WHERE m.case_id IN (${inIds}) ORDER BY m.id DESC LIMIT 6`).reverse();
   const docs = all(`SELECT d.*, ud.role AS uploader_role, c.ref FROM documents d JOIN users ud ON ud.id = d.uploader_id JOIN cases c ON c.id = d.case_id
-    WHERE d.case_id IN (${inIds}) AND d.removed_at IS NULL AND COALESCE(d.label, '') <> 'payment' ORDER BY d.id DESC LIMIT 10`);
-  const nDocs = get(`SELECT COUNT(*) AS n FROM documents WHERE case_id IN (${inIds}) AND removed_at IS NULL AND COALESCE(label, '') <> 'payment'`).n;
+    WHERE d.case_id IN (${inIds}) AND d.removed_at IS NULL AND COALESCE(d.label, '') NOT IN ('payment', 'voice') ORDER BY d.id DESC LIMIT 10`);
+  const nDocs = get(`SELECT COUNT(*) AS n FROM documents WHERE case_id IN (${inIds}) AND removed_at IS NULL AND COALESCE(label, '') NOT IN ('payment', 'voice')`).n;
   const consultations = all('SELECT * FROM consultations WHERE user_id = ? ORDER BY starts_at DESC LIMIT 8', u.id);
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', u.id);
   const waiting = conversations(req.user.id).filter((x) => x.user_id === u.id && x.waiting);

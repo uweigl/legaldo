@@ -8,7 +8,10 @@ const services = require('../config/services');
 const { get, all, run, now, UPLOAD_DIR } = require('./db');
 const { notify } = require('./notify');
 
-const ALLOWED_EXT = new Set(['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.doc', '.docx', '.xls', '.xlsx']);
+const ALLOWED_EXT = new Set(['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.doc', '.docx', '.xls', '.xlsx', '.webm', '.ogg', '.m4a', '.mp3']);
+// Voice notes recorded in the conversation (public/js/app.js): what the browser's recorder makes.
+const VOICE_EXT = new Set(['.webm', '.ogg', '.m4a', '.mp3']);
+const VOICE_MAX_SECONDS = 300;
 const MAX_FILE_MB = 15;
 
 const upload = multer({
@@ -94,12 +97,12 @@ function loadCase(id) {
     id
   );
   c.documents = all(
-    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NULL ORDER BY d.id DESC`,
+    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NULL AND d.label IS NOT 'voice' ORDER BY d.id DESC`,
     id
   );
   // Files the client took back: hidden from the client, kept for the lawyer, who can restore them.
   c.removedDocs = all(
-    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NOT NULL ORDER BY d.removed_at DESC`,
+    `SELECT d.*, u.role AS uploader_role FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND d.removed_at IS NOT NULL AND d.label IS NOT 'voice' ORDER BY d.removed_at DESC`,
     id
   );
   return c;
@@ -114,6 +117,19 @@ function addMessage(c, author, body) {
   notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
   return id || true;
 }
+
+// A voice note in the conversation: the audio goes with the case's documents, the message points at it and reads
+// "🎤 m:ss" wherever only text fits (lists, previews, the data export). Leo does not answer it: he reads text only.
+function addVoice(c, author, file, seconds) {
+  const secs = Math.max(1, Math.min(VOICE_MAX_SECONDS, Math.round(Number(seconds) || 0)));
+  addDocument(c, author, file, 'voice');
+  const doc = get('SELECT id FROM documents WHERE case_id = ? AND stored_name = ?', c.id, file.filename);
+  const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, doc_id) VALUES (?,?,?,?,?)', c.id, author.id, `🎤 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, now(), doc.id);
+  // addDocument counted one unread item already; the note is one message, not two.
+  notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
+  return id;
+}
+const isVoiceFile = (file) => Boolean(file) && VOICE_EXT.has(path.extname(file.originalname).toLowerCase());
 
 function addDocument(c, uploader, file, label = null, signRequested = false) {
   // Browsers send the filename as UTF-8 but multer reads it as latin1.
@@ -176,6 +192,7 @@ function threadJson(req, res) {
     who: m.author_role === 'admin' ? firm.name : m.author_name,
     when: res.locals.fmtDateTime(m.created_at),
     body: m.body,
+    voice: m.doc_id ? `/portal/archivos/${m.doc_id}?oir=1` : undefined,
     leo: leoText(m, req.lang),
   }));
   if (messages.some((m) => !m.mine)) markRead(c, req.user);
@@ -184,4 +201,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };

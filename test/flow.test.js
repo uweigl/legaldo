@@ -252,6 +252,28 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, new RegExp(`/portal/archivos/${q.doc_id}`));
   assert.equal((await ana.get(`/portal/archivos/${q.doc_id}`)).status, 200);
 
+  // Voice notes: audio only, on the client's own case, kept out of the document lists, played from the thread
+  const notes = () => get('SELECT COUNT(*) AS n FROM messages WHERE doc_id IS NOT NULL').n;
+  res = await ana.upload(`${caseUrl}/nota-de-voz`, 'nota.pdf', '%PDF-1.4', { fields: { secs: '5' } });
+  assert.equal(res.status, 400);
+  res = await eve.upload(`${caseUrl}/nota-de-voz`, 'nota.webm', 'webm', { fields: { secs: '5' } });
+  assert.equal(res.status, 404);
+  res = await ana.upload(`${caseUrl}/nota-de-voz`, 'nota.webm', 'webm', { csrf: false, fields: { secs: '5' } });
+  assert.equal(res.status, 403);
+  assert.equal(notes(), 0);
+  res = await ana.upload(`${caseUrl}/nota-de-voz`, 'nota-de-voz.webm', 'webm-audio', { fields: { secs: '9999' } });
+  assert.equal(res.status, 200);
+  const note = get('SELECT body, doc_id FROM messages WHERE doc_id IS NOT NULL');
+  assert.equal(note.body, '🎤 5:00');
+  html = await (await ana.get(caseUrl)).text();
+  assert.match(html, new RegExp(`/portal/archivos/${note.doc_id}\\?oir=1`));
+  assert.doesNotMatch(await (await ana.get('/portal/documentos')).text(), /nota-de-voz\.webm/);
+  res = await ana.get(`/portal/archivos/${note.doc_id}?oir=1`);
+  assert.equal(res.headers.get('content-type'), 'audio/webm');
+  res = await law.upload(`/admin/casos/${caseId}/nota-de-voz`, 'respuesta.m4a', 'm4a', { fields: { secs: '12' } });
+  assert.equal(res.status, 200);
+  assert.equal(notes(), 2);
+
   // Sign out ends the session
   await ana.post('/salir');
   assert.equal((await ana.get(caseUrl)).status, 302);
