@@ -1801,3 +1801,27 @@ test('inbox: the lawyer sends a document from the conversation and comes back to
   assert.equal(res.headers.get('location'), `/admin/mensajes?c=${id}#mensajes`);
   assert.match(await (await c.get(caseUrl)).text(), /borrador\.pdf/);
 });
+
+test('pay all or half: the client chooses at hire and can change it until a payment is sent', async () => {
+  const pay = require('../src/pay');
+  const c = browser();
+  let res = await c.post('/empezar', intake('choice@test.local'));
+  const url = res.headers.get('location'), id = url.split('/').pop();
+  let html = await (await c.get(url)).text();
+  assert.match(html, /¿Cómo prefiere pagar\?/);
+  assert.match(html, /La mitad para empezar/);
+  assert.match(html, /Todo al empezar/);
+  await c.post(`${url}/aceptar`, { pay: 'full' });
+  const row = () => get('SELECT * FROM cases WHERE id = ?', id);
+  assert.equal(row().pay_split, 0);
+  assert.equal(pay.plan(row()).due, row().quote_amount);                 // all of it to start
+  html = await (await c.get(url)).text();
+  assert.match(html, /Prefiero pagar la mitad/);
+  await c.post(`${url}/forma-de-pago`, { pay: 'half' });
+  assert.equal(row().pay_split, 1);
+  assert.equal(pay.plan(row()).due, pay.half(row().quote_amount));
+  await c.upload(`${url}/pago`, 'comprobante.png', 'png');
+  assert.equal(row().payment_status, 'reported');
+  await c.post(`${url}/forma-de-pago`, { pay: 'full' });                 // too late: a receipt is in
+  assert.equal(row().pay_split, 1);
+});

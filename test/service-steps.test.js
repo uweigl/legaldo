@@ -18,7 +18,7 @@ test('every service has its steps and its common answers, in both languages', ()
 test('the steps say what the payment rules really charge', () => {
   const [tr, L] = es, pay = require('../src/pay');
   const srl = st.stepsFor('srl', tr, L);
-  assert.ok(srl.steps.some((x) => x.includes('primera mitad (RD$' + pay.half(services.byId.srl.price.dop).toLocaleString('en-US'))));
+  assert.ok(srl.steps.some((x) => x.includes('la mitad (RD$' + pay.half(services.byId.srl.price.dop).toLocaleString('en-US') + ') o todo (RD$' + services.byId.srl.price.dop.toLocaleString('en-US'))));
   const rec = services.list.find((s) => s.pct && s.pct.recovery);
   assert.ok(st.stepsFor(rec.id, tr, L).steps.some((x) => /anticipo de RD\$/.test(x)));
   assert.match(st.stepsFor('srl', tr, L).legal.text, /ONAPI/);   // a written guide gives the legal procedure

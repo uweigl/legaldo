@@ -572,6 +572,10 @@ input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
 .choice-row span { display: block; border: 3px solid var(--line); border-radius: 16px; padding: 1rem; font-size: 1.3rem; font-weight: 700; background: var(--paper); transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease; }
 .choice-row small { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
 .choice-row input:checked + span { border-color: var(--coral); background: #fdeef0; transform: scale(1.02); }
+.pay-choice legend { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.pay-choice .choice-row span { font-size: 1.05rem; }
+.pay-choice .choice-row b { display: block; font-size: 1.2rem; margin-top: 0.15rem; overflow-wrap: anywhere; }
+.pay-switch p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0.4rem 0 0.8rem; }
 .choice-row input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
 .copy-list { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.5rem; }
 .copy-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--sand); border-radius: 12px; padding: 0.7rem 1rem; }

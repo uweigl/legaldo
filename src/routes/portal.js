@@ -460,15 +460,30 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     const p = (services.allById[c.service_id] || {}).price;
     if (p && req.body.currency === 'USD' && c.quote_currency === 'DOP' && c.quote_amount === p.dop)
       run(`UPDATE cases SET quote_amount = ?, quote_currency = 'USD' WHERE id = ?`, p.usd, c.id);
-    const fee = get('SELECT quote_amount, quote_currency FROM cases WHERE id = ?', c.id);
-    const split = !c.advance_pct && pay.splits(services.allById[c.service_id], fee.quote_amount, fee.quote_currency) ? 1 : 0;
-    run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, split, c.id);
+    // All to start, or half: the client's choice (src/pay.js options); half unless they say otherwise
+    const svc = services.allById[c.service_id], fee = { ...c, ...get('SELECT quote_amount, quote_currency FROM cases WHERE id = ?', c.id), quote_accepted_at: null };
+    const pick = pay.choose(fee, svc, req.body.pay === 'full' ? 'full' : 'half') || {};
+    if (pick.quote_amount) run('UPDATE cases SET quote_amount = ? WHERE id = ?', pick.quote_amount, c.id);
+    run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, pick.pay_split || 0, c.id);
     cases.addEvent(c.id, 'accepted');
     notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
     res.flashNow(nowLine(c.id));
   }
   res.redirect(`/portal/casos/${c.id}#expediente`);
+});
+
+// Change between paying all or half to start, until a payment has been sent
+r.post('/casos/:id/forma-de-pago', ownCase, (req, res) => {
+  const c = req.case, svc = services.allById[c.service_id];
+  if (c.quote_accepted_at && pay.canChoose(c, svc)) {
+    const want = req.body.pay === 'full' ? 'full' : 'half', pick = pay.choose(c, svc, want);
+    if (pick.quote_amount) run('UPDATE cases SET quote_amount = ? WHERE id = ?', pick.quote_amount, c.id);
+    else run('UPDATE cases SET pay_split = ? WHERE id = ?', pick.pay_split, c.id);
+    cases.addEvent(c.id, want === 'full' ? 'pay_full' : 'pay_half');
+    res.flash('ok', want === 'full' ? 'Listo: pagará todo al empezar.' : 'Listo: pagará la mitad para empezar y el resto al terminar.', want === 'full' ? 'Done: you will pay it all to start.' : 'Done: you will pay half to start and the rest at the end.', want === 'full' ? 'Erledigt: Sie zahlen alles zum Start.' : 'Erledigt: Sie zahlen die Hälfte zum Start und den Rest am Ende.');
+  }
+  res.redirect(`/portal/casos/${c.id}#honorarios`);
 });
 
 r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {

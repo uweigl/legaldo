@@ -2,11 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert');
 const pay = require('../src/pay');
 
-test('fees split in two halves only when fixed and at or above the minimum', () => {
+test('every one-off fixed fee may be paid in two halves', () => {
   assert.equal(pay.splits({}, 35000, 'DOP'), true);
-  assert.equal(pay.splits({}, pay.MIN.DOP, 'DOP'), true);
-  assert.equal(pay.splits({}, pay.MIN.DOP - 1, 'DOP'), false);
-  assert.equal(pay.splits({}, 100, 'USD'), false);
+  assert.equal(pay.splits({}, 3000, 'DOP'), true);                                          // small fees too: the client chooses
+  assert.equal(pay.splits({}, 100, 'USD'), true);
   assert.equal(pay.splits({ per: { es: 'al mes', en: 'a month', every: true } }, 35000, 'DOP'), false);   // plans
   assert.equal(pay.splits({ per: { es: 'por persona', en: 'per person' } }, 150000, 'DOP'), true);   // a one-off fee per person still splits
   assert.equal(pay.splits({ pct: { es: '20%', en: '20%' } }, 35000, 'DOP'), false);           // percentage fees
@@ -65,4 +64,18 @@ test('the tally says what is paid and what is left, counting only payments the f
   assert.deepEqual([pay.tally(r).paid, pay.tally(r).total, pay.tally(r).open], [35000, 90000, 55000]);
   r.recovered_amount = 50000;                        // 30% is 15,000: the advance already covers it
   assert.deepEqual([pay.tally(r).paid, pay.tally(r).open], [35000, 0]);
+});
+
+test('the client chooses to pay all or half to start, and can change it until a payment is sent', () => {
+  const fixed = { quote_amount: 80000, quote_currency: 'DOP', payment_status: 'none', quote_accepted_at: 'x', pay_split: 1 };
+  assert.deepEqual(pay.options(fixed, {}), { kind: 'fixed', half: 40000, full: 80000, isHalf: true });
+  assert.deepEqual(pay.choose(fixed, {}, 'full'), { pay_split: 0 });
+  assert.deepEqual(pay.choose(fixed, {}, 'half'), { pay_split: 1 });
+  assert.equal(pay.canChoose(fixed, {}), true);
+  assert.equal(pay.canChoose({ ...fixed, payment_status: 'reported' }, {}), false);
+  assert.equal(pay.options({ ...fixed }, { per: { es: 'al mes', en: 'a month', every: true } }), null);   // monthly: no halves
+  const deal = { quote_amount: 30000, advance_pct: 3, advance_min: 60000, payment_status: 'none' };
+  assert.deepEqual(pay.options(deal, {}), { kind: 'deal', half: 30000, full: 60000, isHalf: true });
+  assert.deepEqual(pay.choose(deal, {}, 'full'), { quote_amount: 60000 });
+  assert.equal(pay.options({ quote_amount: 35000, advance_pct: 30, advance_min: null }, {}), null);       // recovery advance: fixed
 });

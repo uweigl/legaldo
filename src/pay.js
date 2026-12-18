@@ -7,17 +7,41 @@ const firm = require('../config/firm');
 const MIN = (firm.split && firm.split.min) || { DOP: 10000, USD: 170 };
 const enabled = !firm.split || firm.split.enabled !== false;
 
-// Is a fee of this size, for this service, paid in two halves?
-function splits(service, amount, currency) {
+// May this fee be paid in two halves? Every one-off fixed fee may: the client chooses to pay it all at the
+// start, or half to start and half when the case is finished. Monthly or yearly fees and percentages may not.
+function splits(service, amount) {
   if (!enabled || !amount) return false;
-  if (service && ((service.per && service.per.every) || service.pct)) return false;   // a monthly or yearly fee, or a percentage
-  return amount >= (MIN[currency] || MIN.DOP);
+  if (service && ((service.per && service.per.every) || service.pct)) return false;
+  return true;
 }
 
 // For public pages: does this service's published price go in two halves?
-const listed = (service) => Boolean(service && service.price && splits(service, service.price.dop, 'DOP'));
+const listed = (service) => Boolean(service && service.price && splits(service, service.price.dop));
 
 const half = (amount) => Math.ceil(amount / 2);
+
+// The client's choice of how much to pay to start, all or half:
+//   fixed fee: all of it, or half now and half at the end (pay_split)
+//   percentage on a deal: the whole published minimum as the advance, or half of it (quote_amount)
+// A recovery advance has no choice. null when there is none.
+//   half/full: the starting payment either way; isHalf: what the case holds now (half until the client says otherwise)
+function options(c, service) {
+  if (c.advance_pct) {
+    if (c.advance_min == null) return null;
+    return { kind: 'deal', half: half(c.advance_min), full: c.advance_min, isHalf: c.quote_amount !== c.advance_min };
+  }
+  if (!splits(service, c.quote_amount)) return null;
+  return { kind: 'fixed', half: half(c.quote_amount), full: c.quote_amount, isHalf: !c.quote_accepted_at || Boolean(c.pay_split) };
+}
+// The choice can still change while nothing has been paid or reported.
+const canChoose = (c, service) => Boolean(options(c, service)) && c.payment_status === 'none';
+// The columns to write for a choice ('full' or 'half')
+function choose(c, service, want) {
+  const o = options(c, service);
+  if (!o) return null;
+  const full = want === 'full';
+  return o.kind === 'deal' ? { quote_amount: full ? o.full : o.half } : { pay_split: full ? 0 : 1 };
+}
 
 // Where a case stands with its payments.
 //   phase: 'first'   the starting payment is the one to make (all of it when the fee is not split)
@@ -79,4 +103,4 @@ function tally(c) {
 // Does the client owe a balance now (a second half, or the rest of a recovery share)?
 const owes = (c) => plan(c).phase === 'balance';
 
-module.exports = { splits, listed, half, plan, owes, tally, MIN };
+module.exports = { splits, listed, half, options, canChoose, choose, plan, owes, tally, MIN };

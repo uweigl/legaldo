@@ -134,7 +134,9 @@ app.use((req, res, next) => {
   res.locals.payTally = pay.tally;
   res.locals.paySplit = pay.listed;
   res.locals.payHalf = pay.half;
-  res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
+  res.locals.paySplitFor = (c) => pay.splits(require('./config/services').allById[c.service_id], c.quote_amount);
+  res.locals.payOptions = (c) => pay.options(c, require('./config/services').allById[c.service_id]);
+  res.locals.payCanChoose = (c) => pay.canChoose(c, require('./config/services').allById[c.service_id]);
   res.locals.preHire = require('./src/wording').preHire;
   res.locals.countries = require('./src/countries');
   res.locals.pwRule = require('./src/password');
