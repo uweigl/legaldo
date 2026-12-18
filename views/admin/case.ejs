@@ -23,8 +23,8 @@
      const STATUS_ICON = { received: '📥', reviewing: '🔎', quoted: '🤝', in_progress: '⚖️', waiting_client: '🙋', completed: '🎉', closed: '📦' };
      const wa = (c.client_phone || '').replace(/\D/g, '');
      const firstName = String(c.client_name || '').trim().split(/\s+/)[0] || tr('el cliente', 'the client');
-     const clientLang = c.client_lang === 'en' ? 'en' : 'es';
-     const langName = clientLang === 'en' ? tr('inglés', 'English') : tr('español', 'Spanish');
+     const clientLang = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es';
+     const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[clientLang] || tr('español', 'Spanish');
      const prefName = { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[c.client_contact_pref];
      const finished = c.status === 'closed' || c.status === 'completed'; %>
 

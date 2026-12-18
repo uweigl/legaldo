@@ -323,7 +323,19 @@ r.post('/casos/:id/notas', anyCase, (req, res) => {
 r.get('/casos/:id/mensajes.json', anyCase, cases.threadJson);
 
 r.post('/casos/:id/mensajes', anyCase, (req, res) => {
-  if (!cases.addMessage(req.case, req.user, req.body.body)) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  // Replying settles the case's "unseen" mark, unless the client also did something else since the firm last wrote
+  // (an upload, a signature, hiring): that stays marked until the lawyer opens the case.
+  const since = (get(`SELECT MAX(m.created_at) AS t FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? AND u.role = 'admin'`, req.case.id) || {}).t || '';
+  const other = get(`SELECT 1 AS x FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? AND u.role <> 'admin' AND d.created_at > ?
+                     UNION SELECT 1 FROM case_events e WHERE e.case_id = ? AND e.kind IN ('accepted','signed','payment_reported','balance_reported','client_removed') AND e.created_at > ?`, req.case.id, since, req.case.id, since);
+  const sent = cases.addMessage(req.case, req.user, req.body.body);
+  if (!sent) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  else if (!other) cases.markRead(req.case, req.user);
+  // Sent from the inbox: stay there, on the same conversation, ready for the next one.
+  if (req.body.back === 'mensajes') {
+    if (sent) res.flash('ok', 'Mensaje enviado. Le llega también un aviso sin el texto.', 'Message sent. They also get a notice without the text.');
+    return res.redirect(`/admin/mensajes?c=${req.case.id}#mensajes`);
+  }
   res.redirect(back(req, '#mensajes'));
 });
 

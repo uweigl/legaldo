@@ -1033,3 +1033,37 @@ test('the document scanner script loads only for signed-in visitors', async () =
   assert.match(js, /function makePdf/);
   assert.doesNotMatch(js, /https?:\/\//); // nothing from elsewhere
 });
+
+test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from there, and offers their saved replies', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('bandeja@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  await c.post(`${caseUrl}/mensajes`, { body: 'PREGUNTA-EN-BANDEJA sobre mi caso' });
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let html = await (await law.get('/admin/mensajes')).text();
+  assert.match(html, /PREGUNTA-EN-BANDEJA/);
+  assert.match(html, new RegExp(`href="/admin/mensajes\\?c=${id}#mensajes"`));
+  assert.match(html, /href="\/admin\/mensajes"[^>]*>Mensajes <span class="dot-count/); // the menu counts who waits
+
+  // A saved reply, with the client's first name filled in, under the conversation's message box.
+  await law.post('/admin/respuestas', { body: 'Hola, {nombre}. RESPUESTA-GUARDADA.', lang: '' });
+  html = await (await law.get(`/admin/mensajes?c=${id}`)).text();
+  assert.match(html, /class="chip chip-own">Hola, Ana\. RESPUESTA-GUARDADA\.</);
+  assert.match(html, /name="back" value="mensajes"/);
+
+  const res = await law.post(`/admin/casos/${id}/mensajes`, { body: 'RESPUESTA-DESDE-BANDEJA', back: 'mensajes' });
+  assert.equal(res.headers.get('location'), `/admin/mensajes?c=${id}#mensajes`);
+  assert.ok(get('SELECT 1 FROM messages WHERE case_id = ? AND body = ?', id, 'RESPUESTA-DESDE-BANDEJA'));
+  html = await (await law.get('/admin/mensajes')).text();
+  assert.doesNotMatch(html, /PREGUNTA-EN-BANDEJA/); // answered: no longer waiting
+  html = await (await law.get('/admin/mensajes?ver=todas')).text();
+  assert.match(html, /Usted: RESPUESTA-DESDE-BANDEJA/);
+
+  // Saved replies are the author's own; another lawyer cannot delete them.
+  const rep = get('SELECT id FROM saved_replies WHERE body LIKE ?', '%RESPUESTA-GUARDADA%');
+  await c.post(`/admin/respuestas/${rep.id}/borrar`);
+  assert.ok(get('SELECT 1 FROM saved_replies WHERE id = ?', rep.id));
+  await law.post(`/admin/respuestas/${rep.id}/borrar`);
+  assert.equal(get('SELECT 1 FROM saved_replies WHERE id = ?', rep.id), undefined);
+});

@@ -179,6 +179,15 @@ addColumn('cases', 'recovered_at', 'TEXT');
 // what each lawyer's plan held on a day (to show progress), tasks moved to a later day, and the morning email.
 addColumn('cases', 'lawyer_id', 'INTEGER REFERENCES users(id)');
 db.exec(`
+-- A lawyer's own ready-made replies, shown as chips under the message box. {nombre} becomes the client's first name.
+CREATE TABLE IF NOT EXISTS saved_replies (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lang TEXT,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS reminders (
   id INTEGER PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

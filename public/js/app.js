@@ -1200,6 +1200,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   if (form && box && send) {
     form.addEventListener('submit', (e) => {
       if (e.defaultPrevented || !box.value.trim()) return;
+      // From the Despacho inbox the page reloads, so the list of who is waiting updates too.
+      if (form.querySelector('input[name="back"][value="mensajes"]')) return;
       e.preventDefault();
       const label = send.textContent; send.disabled = true; send.textContent = list.dataset.sending;
       fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })

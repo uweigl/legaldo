@@ -13,6 +13,8 @@ const { todayDR } = require('../slots');
 const r = express.Router();
 // Pages opened from Leo's plan show a bar back to it.
 r.use((req, res, next) => { res.locals.fromPlan = Boolean(req.query.plan); next(); });
+// The lawyer's own ready-made replies, for every message box in the Despacho.
+r.use((req, res, next) => { res.locals.savedReplies = all('SELECT * FROM saved_replies WHERE user_id = ? ORDER BY id', req.user.id); next(); });
 
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 // A case with no movement for this many days while it waits on the client is offered for a reminder.
@@ -406,6 +408,91 @@ r.get('/', (req, res) => {
     misses: all('SELECT q, n, last_at FROM search_misses ORDER BY n DESC, last_at DESC LIMIT 12'),
     others: rows.filter((c) => c.service_id === 'otro').length,
   });
+});
+
+// ---------- messages: every conversation in one place ----------
+// The lawyer's inbox. A conversation is a case's thread; it "waits" while the last word is the client's.
+// Opening one shows the thread with its reply box beside the list (on a phone, instead of it).
+function conversations(userId) {
+  const rows = all(
+    `SELECT c.id, c.ref, c.service_id, c.status, c.lawyer_id, c.user_id, c.unread_admin,
+            u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.lang AS client_lang,
+            m.id AS last_id, m.body AS last_body, m.created_at AS last_at, au.role AS last_role,
+            (SELECT COUNT(*) FROM messages x WHERE x.case_id = c.id) AS n_msgs,
+            (SELECT MIN(y.created_at) FROM messages y JOIN users yu ON yu.id = y.author_id
+              WHERE y.case_id = c.id AND yu.role <> 'admin'
+                AND y.id > COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0)) AS waiting_since,
+            (SELECT COUNT(*) FROM messages y JOIN users yu ON yu.id = y.author_id
+              WHERE y.case_id = c.id AND yu.role <> 'admin'
+                AND y.id > COALESCE((SELECT MAX(z.id) FROM messages z JOIN users zu ON zu.id = z.author_id WHERE z.case_id = c.id AND zu.role = 'admin'), 0)) AS n_waiting
+       FROM cases c JOIN users u ON u.id = c.user_id
+       JOIN messages m ON m.id = (SELECT MAX(x.id) FROM messages x WHERE x.case_id = c.id)
+       JOIN users au ON au.id = m.author_id
+      ORDER BY m.id DESC`
+  );
+  for (const x of rows) {
+    const s = services.allById[x.service_id];
+    x.service = s || null;
+    x.waiting = x.last_role !== 'admin';
+    x.mine = work.isMine(x, userId);
+    x.days = x.waiting ? daysSince(x.waiting_since || x.last_at) : daysSince(x.last_at);
+    x.hay = norm([x.ref, x.client_name, x.client_email, x.client_phone, s ? s.name.es : x.service_id, s ? s.name.en : '', x.last_body].join(' '));
+  }
+  return rows;
+}
+
+r.get('/mensajes', (req, res) => {
+  const { tr } = res.locals;
+  const team = lawyers();
+  const quien = team.length > 1 && req.query.quien !== 'todos' ? 'mios' : 'todos';
+  const ver = req.query.ver === 'todas' ? 'todas' : 'esperan';
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 80) : '';
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const every = conversations(req.user.id);
+  const scoped = every.filter((x) => quien === 'todos' || x.mine);
+  // Waiting ones: the one that has waited longest first. All: newest first.
+  const waiting = scoped.filter((x) => x.waiting).sort((a, c) => (a.waiting_since || a.last_at).localeCompare(c.waiting_since || c.last_at));
+  let rows = ver === 'esperan' && !q ? waiting : scoped;
+  rows = rows.filter((x) => words.every((w) => x.hay.includes(w)));
+  const selId = Number(req.query.c) || 0;
+  let sel = null;
+  if (selId) {
+    sel = require('../cases').loadCase(selId);
+    if (!sel) return res.redirect('/admin/mensajes');
+    sel.conv = every.find((x) => x.id === selId) || null;
+  }
+  const link = (extra = {}) => '/admin/mensajes' + toQuery({ ver: ver === 'todas' ? 'todas' : '', quien: quien === 'todos' && team.length > 1 ? 'todos' : '', q, ...extra });
+  res.render('admin/messages', {
+    title: tr('Mensajes', 'Messages'), rows, sel, ver, quien, q, team, link,
+    nWaiting: waiting.length, nAll: scoped.length,
+    agoDays: (d) => (d === 0 ? tr('hoy', 'today') : d === 1 ? tr('ayer', 'yesterday') : tr(`hace ${d} días`, `${d} days ago`)),
+    svc: (x) => (x.service ? res.locals.L(x.service.name) : x.service_id),
+    base: sel ? `/admin/casos/${sel.id}` : '',
+    backTo: 'mensajes',
+  });
+});
+
+// ---------- saved replies ----------
+const REPLY_LANGS = ['es', 'en', 'de'];
+r.get('/respuestas', (req, res) => {
+  res.render('admin/replies', { title: res.locals.tr('Mis respuestas', 'My replies'), REPLY_LANGS });
+});
+r.post('/respuestas', (req, res) => {
+  const body = String(req.body.body || '').trim().slice(0, 1000);
+  const lang = REPLY_LANGS.includes(req.body.lang) ? req.body.lang : null;
+  if (!body) res.flash('error', 'Escriba el texto de la respuesta.', 'Write the reply text.');
+  else if (get('SELECT 1 AS x FROM saved_replies WHERE user_id = ? AND body = ?', req.user.id, body)) res.flash('ok', 'Esa respuesta ya estaba guardada.', 'That reply was already saved.');
+  else if (get('SELECT COUNT(*) AS n FROM saved_replies WHERE user_id = ?', req.user.id).n >= 30) res.flash('error', 'Ya tiene 30 respuestas. Borre una para añadir otra.', 'You already have 30 replies. Delete one to add another.');
+  else {
+    run('INSERT INTO saved_replies (user_id, lang, body, created_at) VALUES (?,?,?,?)', req.user.id, lang, body, now());
+    res.flash('ok', 'Respuesta guardada. Aparece bajo cada casilla de mensaje.', 'Reply saved. It shows under every message box.');
+  }
+  res.redirect('/admin/respuestas');
+});
+r.post('/respuestas/:id/borrar', (req, res) => {
+  run('DELETE FROM saved_replies WHERE id = ? AND user_id = ?', Number(req.params.id), req.user.id);
+  res.flash('ok', 'Respuesta borrada.', 'Reply deleted.');
+  res.redirect('/admin/respuestas');
 });
 
 // ---------- clients ----------
