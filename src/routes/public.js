@@ -155,7 +155,7 @@ r.post('/registro', (req, res) => {
   const u = insertUser(v, password, req.lang);
   sec.createSession(res, u.id);
   const lw = u.lawyer_id && get('SELECT name FROM users WHERE id = ?', u.lawyer_id);
-  if (lw) res.flash('ok', 'Su cuenta está creada. ' + lw.name + ' le acompañará en LeoDO: vea sus datos en su Oficina Digital.', 'Your account is created. ' + lw.name + ' will be your lawyer at LeoDO: see their details in your Digital Office.', 'Ihr Konto ist erstellt. ' + lw.name + ' betreut Sie bei LeoDO: Die Kontaktdaten finden Sie in Ihrem Digitalen Büro.');
+  if (lw) res.flash('ok', 'Su cuenta está creada. ' + lw.name + ' le acompañará en Juris: vea sus datos en su Oficina Digital.', 'Your account is created. ' + lw.name + ' will be your lawyer at Juris: see their details in your Digital Office.', 'Ihr Konto ist erstellt. ' + lw.name + ' betreut Sie bei Juris: Die Kontaktdaten finden Sie in Ihrem Digitalen Büro.');
   else res.flash('ok', 'Su cuenta está creada. Bienvenido a su Oficina Digital.', 'Your account is created. Welcome to your Digital Office.', 'Ihr Konto ist erstellt. Willkommen in Ihrem Digitalen Büro.');
   res.redirect(sec.safeNext(next, '/portal'));
 });
@@ -188,7 +188,7 @@ r.get('/empezar', (req, res) => {
     WHERE r.id = ? AND c.user_id = ? AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(req.query.renueva), req.user.id);
   if (rn) {
     form.renueva = rn.id;
-    form.description = res.locals.tr(`Quiero renovar lo que LeoDO tramitó en mi caso ${rn.ref}.`, `I want to renew what LeoDO handled in my case ${rn.ref}.`, `Ich möchte verlängern, was LeoDO in meinem Fall ${rn.ref} erledigt hat.`);
+    form.description = res.locals.tr(`Quiero renovar lo que Juris tramitó en mi caso ${rn.ref}.`, `I want to renew what Juris handled in my case ${rn.ref}.`, `Ich möchte verlängern, was Juris in meinem Fall ${rn.ref} erledigt hat.`);
   }
   intakeView(req, res, 200, form, [], { area });
 });
@@ -237,7 +237,7 @@ r.post('/empezar', (req, res) => {
     'ok',
     `Recibimos su caso. Sus honorarios son el ${pct.n}% ${pct.of.es}; su abogado le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté.`,
     `We received your case. Your fee is ${pct.n}% ${pct.of.en}; your lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready.`,
-    `Wir haben Ihren Fall erhalten. Ihr Honorar beträgt ${pct.n} % ${pct.of.de || pct.of.en}; ein Anwalt oder eine Anwältin von LeoDO bestätigt Ihnen hier, auf welchen Betrag es berechnet wird, und wir benachrichtigen Sie, sobald es so weit ist.`
+    `Wir haben Ihren Fall erhalten. Ihr Honorar beträgt ${pct.n} % ${pct.of.de || pct.of.en}; ein Anwalt oder eine Anwältin von Juris bestätigt Ihnen hier, auf welchen Betrag es berechnet wird, und wir benachrichtigen Sie, sobald es so weit ist.`
   );
   res.redirect(`/portal/casos/${id}`);
 });

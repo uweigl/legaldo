@@ -1,4 +1,4 @@
-// LeoDO document scanner (Oficina Digital, phones): find the paper in the camera picture, straighten it,
+// Juris document scanner (Oficina Digital, phones): find the paper in the camera picture, straighten it,
 // clean it up and put several pages into one PDF, all on the phone. Nothing is sent anywhere until the
 // client uploads the finished PDF through the upload box it was opened from (public/js/app.js does the upload).
 // No libraries: edge finding, perspective correction, shadow removal and the PDF writer are written here.
@@ -620,11 +620,11 @@
       push(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);
       push(p.jpg); push('\nendstream\nendobj\n');
     });
-    // the file's properties: its name, made by the LeoDO scanner, and when (UTF-16 so accents survive)
+    // the file's properties: its name, made by the Juris scanner, and when (UTF-16 so accents survive)
     const u16 = (t) => '<FEFF' + Array.from(String(t || '')).map((ch) => { const c = ch.codePointAt(0); return c > 0xffff ? '003F' : c.toString(16).toUpperCase().padStart(4, '0'); }).join('') + '>';
     const d = new Date(), z = (v) => String(v).padStart(2, '0');
     const stamp = `D:${d.getUTCFullYear()}${z(d.getUTCMonth() + 1)}${z(d.getUTCDate())}${z(d.getUTCHours())}${z(d.getUTCMinutes())}${z(d.getUTCSeconds())}Z`;
-    obj(total, `<< /Title ${u16(title)} /Creator ${u16('LeoDO · escáner')} /Producer ${u16('LeoDO')} /CreationDate (${stamp}) >>`);
+    obj(total, `<< /Title ${u16(title)} /Creator ${u16('Juris · escáner')} /Producer ${u16('Juris')} /CreationDate (${stamp}) >>`);
     const xref = len;
     let x = `xref\n0 ${total + 1}\n0000000000 65535 f \n`;
     for (let i = 1; i <= total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';

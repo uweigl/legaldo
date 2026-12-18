@@ -3899,7 +3899,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
 
 // ---------- Oficina Digital: the page rings when the firm opens a video call ----------
 // The lawyer can call at any time (Despacho → client or case → 📹). Every client page asks every few seconds whether a
-// room is open for them; a new one shows "LeoDO le llama" once, with a soft tone made here (no sound files).
+// room is open for them; a new one shows "Juris le llama" once, with a soft tone made here (no sound files).
 (function () {
   const dlg = document.querySelector('dialog[data-ring]');
   if (!dlg || !window.fetch || typeof dlg.showModal !== 'function') return;

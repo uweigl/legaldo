@@ -64,9 +64,9 @@ r.post('/:token/s', room, (req, res) => {
 r.post('/:token/rechazar', room, (req, res) => {
   if (req.user.role === 'admin') return deny(res);
   if (calls.isActive(req.room)) calls.decline(req.room);
-  res.flash('ok', 'Listo. LeoDO ve que ahora no puede. Si cambia de idea, puede entrar mientras la invitación siga abierta.',
-    'Done. LeoDO sees you cannot talk now. If you change your mind, you can join while the invitation is open.',
-    'Erledigt. LeoDO sieht, dass Sie gerade nicht können. Wenn Sie es sich anders überlegen, können Sie beitreten, solange die Einladung offen ist.');
+  res.flash('ok', 'Listo. Juris ve que ahora no puede. Si cambia de idea, puede entrar mientras la invitación siga abierta.',
+    'Done. Juris sees you cannot talk now. If you change your mind, you can join while the invitation is open.',
+    'Erledigt. Juris sieht, dass Sie gerade nicht können. Wenn Sie es sich anders überlegen, können Sie beitreten, solange die Einladung offen ist.');
   const next = String(req.body.next || '');
   res.redirect(/^\/(portal|cuenta)(\/|$|\?)/.test(next) ? next : '/portal');
 });

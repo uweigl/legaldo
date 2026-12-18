@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<% const peerName = isLawyer ? client.name : (lawyer ? lawyer.name : tr('un abogado de LeoDO', 'a LeoDO lawyer', 'das LeoDO-Anwaltsteam'));
+<% const peerName = isLawyer ? client.name : (lawyer ? lawyer.name : tr('un abogado de Juris', 'a Juris lawyer', 'das Juris-Anwaltsteam'));
    const when = k ? fmtDateTime(k.starts_at) : null; %>
 <section class="wrap section call-page">
   <p class="crumb"><a href="<%= back %>">← <%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
@@ -62,7 +62,7 @@
     </div>
     <p class="call-after" data-call-after hidden><a class="btn" href="<%= back %>"><%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
   </div>
-  <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. LeoDO no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. LeoDO does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. LeoDO zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
+  <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. Juris no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. Juris does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. Juris zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
   <% if (isLawyer) { %><p class="hint call-privacy"><a href="/admin/prueba-video"><%= tr('¿Problemas para conectar? Probar videollamadas', 'Trouble connecting? Test video calls') %></a></p><% } %>
   <% if (isLawyer && !k) { %>
     <form method="post" action="/sala/<%= x.token %>/terminar" class="call-end-all"><%- csrfField %><button class="link" type="submit"><%= tr('Cerrar esta sala para ambos', 'Close this room for both') %></button></form>

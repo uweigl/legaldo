@@ -191,7 +191,7 @@ docs.post('/:id/revision', ownDoc, (req, res) => {
     // addDocument expects the latin1-decoded name multer produces.
     { originalname: Buffer.from(original, 'utf8').toString('latin1'), filename: stored, path: file, mimetype: 'application/msword', size: fs.statSync(file).size }
   );
-  res.flash('ok', 'Enviamos su documento a un abogado. Le responderá aquí con la cotización de la revisión.', 'We sent your document to a lawyer, who will reply here with a quote for the review.', 'Wir haben Ihr Dokument an das LeoDO-Anwaltsteam gesendet. Sie erhalten hier ein Angebot für die Prüfung.');
+  res.flash('ok', 'Enviamos su documento a un abogado. Le responderá aquí con la cotización de la revisión.', 'We sent your document to a lawyer, who will reply here with a quote for the review.', 'Wir haben Ihr Dokument an das Juris-Anwaltsteam gesendet. Sie erhalten hier ein Angebot für die Prüfung.');
   res.redirect(`/portal/casos/${caseId}`);
 });
 

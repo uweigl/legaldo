@@ -135,7 +135,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(caseUrl, /^\/portal\/casos\/\d+$/);
   const caseId = caseUrl.split('/').pop();
   let html = await (await ana.get(caseUrl)).text();
-  assert.match(html, /LD-\d{4}-\d{4}/);
+  assert.match(html, /JR-\d{4}-\d{4}/);
   assert.match(html, /Constitución de SRL/);
   // Published price: no quote to wait for
   assert.match(html, /RD\$50,000/);
@@ -666,7 +666,7 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   await c.post(`${caseUrl}/mensajes`, { body: '¿Cómo le pago?' });
   assert.match(JSON.parse(last().leo_reply).es, /RD\$50,000/);                  // the published price, and how to hire first
   await c.post(`${caseUrl}/mensajes`, { body: '¿Puedo demandar a mi socio?' });
-  assert.match(JSON.parse(last().leo_reply).es, /pregunta para un abogado de LeoDO/); // not hired yet: never "su abogado"
+  assert.match(JSON.parse(last().leo_reply).es, /pregunta para un abogado de Juris/); // not hired yet: never "su abogado"
   assert.doesNotMatch(last().leo_reply, /su abogado|your lawyer|Ihre Anwältin/);
   await c.post(`${caseUrl}/mensajes`, { body: 'Gracias!' });
   assert.equal(last().leo_reply, null);
@@ -857,7 +857,7 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
 
   // The full profile: the card, the consultation hours from the firm's calendar, and the cases with this lawyer.
   const prof = await (await c.get('/portal/mi-abogado')).text();
-  assert.match(prof, /Su abogada · LeoDO/);
+  assert.match(prof, /Su abogada · Juris/);
   assert.match(prof, /Matrícula 12345-678-90/);
   assert.match(prof, /Derecho inmobiliario y de familia\./);
   assert.match(prof, /lunes a viernes, 09:00–17:00/);
@@ -1294,7 +1294,7 @@ test('case dates: the lawyer adds a hearing, the client sees it and gets a calen
   const ics = await c.get(`/portal/casos/${id}/fechas/${d.id}.ics`);
   assert.match(ics.headers.get('content-type'), /text\/calendar/);
   const body = await ics.text();
-  assert.match(body, /SUMMARY:Audiencia · LeoDO/);
+  assert.match(body, /SUMMARY:Audiencia · Juris/);
   assert.match(body, /LOCATION:Palacio de Justicia\\, sala 3/);
   assert.match(body, /DTSTART:\d{8}T133000Z/); // 9:30 in Santo Domingo is 13:30 UTC
   assert.doesNotMatch(body, /conciliaci/);
@@ -1368,7 +1368,7 @@ test('renewals: the lawyer notes when a residency expires; the client sees it, g
   assert.doesNotMatch(await (await other.get(`/empezar?servicio=residencia-renovacion&renueva=${x.id}`)).text(), /name="renueva"/);
   await other.post('/empezar', { service: 'residencia-renovacion', description: 'Quiero renovar mi residencia temporal ahora.', consent: 'on', renueva: String(x.id) });
   assert.equal(get('SELECT started_case_id FROM case_renewals WHERE id = ?', x.id).started_case_id, null);
-  const loc = (await c.post('/empezar', { service: 'residencia-renovacion', description: 'Quiero renovar lo que LeoDO tramitó en mi caso.', consent: 'on', renueva: String(x.id) })).headers.get('location');
+  const loc = (await c.post('/empezar', { service: 'residencia-renovacion', description: 'Quiero renovar lo que Juris tramitó en mi caso.', consent: 'on', renueva: String(x.id) })).headers.get('location');
   const newId = Number(loc.split('#')[0].split('/').pop());
   assert.equal(get('SELECT started_case_id FROM case_renewals WHERE id = ?', x.id).started_case_id, newId);
   assert.doesNotMatch(await (await c.get('/portal')).text(), /id="renovaciones"/);
@@ -1522,7 +1522,7 @@ test('read receipts: each side sees whether the other has seen its latest messag
   await law.get(`/admin/casos/${id}`);
   j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
   assert.equal(j.seen.seen, true);
-  assert.match(await (await c.get(caseUrl)).text(), /msg-seen is-seen[^]*Visto en LeoDO/);
+  assert.match(await (await c.get(caseUrl)).text(), /msg-seen is-seen[^]*Visto en Juris/);
   await law.post(`/admin/casos/${id}/mensajes`, { body: 'Con gusto. ¿Cuál es su pregunta?' });
   assert.match(await (await law.get(`/admin/casos/${id}`)).text(), /el cliente aún no lo ha visto/);
   await c.get(caseUrl);

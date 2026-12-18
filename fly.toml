@@ -1,4 +1,4 @@
-# LeoDO (formerly LegalDO) on Fly.io, set up like Yatá (yata-rd): same account, same region, one machine. The app and volume keep their legaldo names.
+# Juris (formerly LegalDO) on Fly.io, set up like Yatá (yata-rd): same account, same region, one machine. The app and volume keep their legaldo names.
 #
 # Region iad (Ashburn, Virginia): Fly retired Miami; iad is the closest good route to Santo Domingo.
 app = "legaldo-rd"

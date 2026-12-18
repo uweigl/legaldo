@@ -5,7 +5,7 @@
  * kostet" -> "how much does it cost", "mir wurde gekündigt" -> "i was fired"), then word by word, splitting compound
  * words ("Scheidungsanwalt" -> divorce lawyer). Words it does not know are kept as written. Like the rest of Leo, this
  * is rules and a word list: nothing the person writes leaves the page. The person's own German is what goes to the
- * LeoDO lawyer.
+ * Juris lawyer.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

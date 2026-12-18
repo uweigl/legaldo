@@ -1,8 +1,8 @@
 {
   "id": "/portal",
-  "name": "LeoDO · Oficina Digital",
-  "short_name": "LeoDO",
-  "description": "Su Oficina Digital de LeoDO: sus casos, documentos, pagos y mensajes, abierta 24/7.",
+  "name": "Juris · Oficina Digital",
+  "short_name": "Juris",
+  "description": "Su Oficina Digital de Juris: sus casos, documentos, pagos y mensajes, abierta 24/7.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "/portal?app=1",

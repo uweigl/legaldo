@@ -207,7 +207,7 @@ module.exports = {
   ciberseguridad: none(...ADVICE),
   'comercio-internacional': none(...ADVICE),
   'responsabilidad-gerentes': none(...ADVICE),
-  'acuerdo-acreedores': none('Es negociación del abogado con sus acreedores: no hay tasas del Estado.', 'This is the lawyer negotiating with your creditors: there are no state fees.', 'Hier verhandelt das LeoDO-Anwaltsteam mit Ihren Gläubigern: Es fallen keine staatlichen Gebühren an.'),
+  'acuerdo-acreedores': none('Es negociación del abogado con sus acreedores: no hay tasas del Estado.', 'This is the lawyer negotiating with your creditors: there are no state fees.', 'Hier verhandelt das Juris-Anwaltsteam mit Ihren Gläubigern: Es fallen keine staatlichen Gebühren an.'),
   'videovigilancia-empleados': none(...ADVICE),
   'marketing-directo': none(...ADVICE),
   'sanciones-internacionales': none(...ADVICE),

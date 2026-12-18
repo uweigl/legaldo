@@ -29,20 +29,20 @@ r.get('/consultas/:id/calendario.ics', (req, res) => {
   const esc = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   const how = (MODES[k.mode] && (res.locals.L ? res.locals.L(MODES[k.mode]) : MODES[k.mode].es)) || k.mode;
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LeoDO//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Juris//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     `UID:consulta-${k.id}@leodo`,
     `DTSTAMP:${stamp(Date.now())}`,
     `DTSTART:${stamp(k.starts_at)}`,
     `DTEND:${stamp(end)}`,
-    `SUMMARY:${esc(tr('Consulta con LeoDO', 'Consultation with LeoDO', 'Beratung mit LeoDO'))}`,
+    `SUMMARY:${esc(tr('Consulta con Juris', 'Consultation with Juris', 'Beratung mit Juris'))}`,
     `DESCRIPTION:${esc(how + '. ' + tr('Los detalles y el enlace están en su Oficina Digital: ', 'Details and the link are in your Digital Office: ', 'Einzelheiten und der Link sind in Ihrem Digitalen Büro: ') + BASE_URL + '/portal#consultas')}`,
     `URL:${BASE_URL}/portal#consultas`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M', `DESCRIPTION:${esc(tr('Consulta con LeoDO', 'Consultation with LeoDO', 'Beratung mit LeoDO'))}`, 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M', `DESCRIPTION:${esc(tr('Consulta con Juris', 'Consultation with Juris', 'Beratung mit Juris'))}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ];
   res.set('Content-Type', 'text/calendar; charset=utf-8');
-  res.set('Content-Disposition', `attachment; filename="consulta-leodo-${k.id}.ics"`);
+  res.set('Content-Disposition', `attachment; filename="consulta-juris-${k.id}.ics"`);
   res.set('Cache-Control', 'private, no-store');
   res.send(lines.join('\r\n') + '\r\n');
 });
@@ -54,7 +54,7 @@ r.get('/casos/:id/fechas/:did.ics', (req, res) => {
   if (!d) return res.status(404).render('error', { title: '404', code: 404 });
   const tr = res.locals.tr;
   res.set('Content-Type', 'text/calendar; charset=utf-8');
-  res.set('Content-Disposition', `attachment; filename="fecha-leodo-${d.id}.ics"`);
+  res.set('Content-Disposition', `attachment; filename="fecha-juris-${d.id}.ics"`);
   res.set('Cache-Control', 'private, no-store');
   res.send(require('../case-dates').ics(d, tr, require('../notify').BASE_URL));
 });

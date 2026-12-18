@@ -21,7 +21,7 @@ const areas = [
   { id: 'reclamos', name: b('Reclamaciones y litigios', 'Claims & disputes', 'Ansprüche und Streitigkeiten'), blurb: b('Cuando algo salió mal: consumo, seguros, accidentes, deudas, demandas y conflictos, primero por acuerdo y, si hace falta, ante el tribunal.', 'When something went wrong: consumer issues, insurance, accidents, debts, lawsuits and conflicts, first by agreement and, if needed, in court.', 'Wenn etwas schiefgelaufen ist: Verbraucherfragen, Versicherungen, Unfälle, Schulden, Klagen und Konflikte, zuerst durch Einigung und, wenn nötig, vor Gericht.') },
   { id: 'inversion', name: b('Inversión extranjera y turismo', 'Foreign investment & tourism', 'Auslandsinvestitionen und Tourismus'), blurb: b('Invierta en el país con la estructura, los registros y los incentivos correctos.', 'Invest in the country with the right structure, registrations and incentives.', 'Investieren Sie im Land mit der richtigen Struktur, den richtigen Eintragungen und Förderungen.') },
   { id: 'exterior', name: b('Documentos y trámites a distancia', 'Documents & errands from anywhere', 'Dokumente und Behördengänge von überall'), blurb: b('Apostillas, legalizaciones, traducciones y gestiones ante oficinas públicas, sin viajar.', 'Apostilles, legalizations, translations and errands at public offices, without travelling.', 'Apostillen, Legalisationen, Übersetzungen und Behördengänge, ohne zu reisen.') },
-  { id: 'planes', name: b('Consultas y acompañamiento', 'Consultations & support', 'Beratung und Begleitung'), blurb: b('Una consulta, una segunda opinión o un abogado a su lado en una firma, sin cuotas ni suscripciones.', 'A consultation, a second opinion or a lawyer by your side at a signing, with no fees to keep paying.', 'Eine Beratung, eine zweite Meinung oder ein Anwalt oder eine Anwältin von LeoDO an Ihrer Seite bei einer Unterzeichnung, ohne laufende Gebühren oder Abonnements.') },
+  { id: 'planes', name: b('Consultas y acompañamiento', 'Consultations & support', 'Beratung und Begleitung'), blurb: b('Una consulta, una segunda opinión o un abogado a su lado en una firma, sin cuotas ni suscripciones.', 'A consultation, a second opinion or a lawyer by your side at a signing, with no fees to keep paying.', 'Eine Beratung, eine zweite Meinung oder ein Anwalt oder eine Anwältin von Juris an Ihrer Seite bei einer Unterzeichnung, ohne laufende Gebühren oder Abonnements.') },
 ];
 
 const D = {
@@ -556,7 +556,7 @@ const list = [
     null, days(2, 5), [D.id]),
   // Planes
   svc('segunda-opinion', 'planes', ['Segunda opinión legal', 'Legal second opinion', 'Rechtliche Zweitmeinung'],
-    ['Ya tiene abogado o un documento listo para firmar y quiere que otro abogado lo revise con ojos nuevos.', 'You already have a lawyer or a document ready to sign and want another lawyer to look at it with fresh eyes.', 'Sie haben bereits einen Anwalt oder ein unterschriftsreifes Dokument und möchten, dass ein Anwalt oder eine Anwältin von LeoDO es mit frischem Blick prüft.'],
+    ['Ya tiene abogado o un documento listo para firmar y quiere que otro abogado lo revise con ojos nuevos.', 'You already have a lawyer or a document ready to sign and want another lawyer to look at it with fresh eyes.', 'Sie haben bereits einen Anwalt oder ein unterschriftsreifes Dokument und möchten, dass ein Anwalt oder eine Anwältin von Juris es mit frischem Blick prüft.'],
     null, days(1, 3), []),
 
 
@@ -799,10 +799,10 @@ const list = [
     ['Para lo que no puede esperar: un plazo que vence, un arresto, una firma hoy.', 'For what cannot wait: a deadline expiring, an arrest, a signature today.', 'Für das, was nicht warten kann: eine ablaufende Frist, eine Festnahme, eine Unterschrift heute.'],
     null, CASE),
   svc('plan-propietario', 'planes', ['Plan para propietarios en el exterior', 'Plan for property owners abroad', 'Plan für Immobilieneigentümer im Ausland'],
-    ['Un abogado que vigila su inmueble, sus impuestos y sus inquilinos mientras usted está fuera.', 'A lawyer watching your property, taxes and tenants while you are away.', 'Ein Anwalt oder eine Anwältin von LeoDO behält Ihre Immobilie, Steuern und Mieter im Blick, während Sie nicht im Land sind.'],
+    ['Un abogado que vigila su inmueble, sus impuestos y sus inquilinos mientras usted está fuera.', 'A lawyer watching your property, taxes and tenants while you are away.', 'Ein Anwalt oder eine Anwältin von Juris behält Ihre Immobilie, Steuern und Mieter im Blick, während Sie nicht im Land sind.'],
     null, CASE),
   svc('plan-startup', 'planes', ['Plan para startups', 'Startup plan', 'Startup-Plan'],
-    ['Constitución, contratos, marca y rondas con un abogado de cabecera.', 'Formation, contracts, trademark and rounds with a lawyer on call.', 'Gründung, Verträge, Marke und Finanzierungsrunden, mit dem LeoDO-Anwaltsteam auf Abruf.'],
+    ['Constitución, contratos, marca y rondas con un abogado de cabecera.', 'Formation, contracts, trademark and rounds with a lawyer on call.', 'Gründung, Verträge, Marke und Finanzierungsrunden, mit dem Juris-Anwaltsteam auf Abruf.'],
     null, CASE),
 
 
@@ -937,7 +937,7 @@ const list = [
     ['Contratos, títulos y reclamaciones del día a día por una cuota fija.', 'Day-to-day contracts, titles and claims for a flat fee.', 'Verträge, Titel und Forderungen des Alltags zu einer festen Gebühr.'],
     null, CASE),
   svc('plan-salud', 'planes', ['Plan para médicos y centros de salud', 'Plan for doctors & health centres', 'Paket für Ärzte und Gesundheitszentren'],
-    ['Consentimientos, contratos y defensa con un abogado siempre disponible.', 'Consent forms, contracts and defense with a lawyer always available.', 'Einwilligungserklärungen, Verträge und Verteidigung, mit einem jederzeit erreichbaren LeoDO-Anwaltsteam.'],
+    ['Consentimientos, contratos y defensa con un abogado siempre disponible.', 'Consent forms, contracts and defense with a lawyer always available.', 'Einwilligungserklärungen, Verträge und Verteidigung, mit einem jederzeit erreichbaren Juris-Anwaltsteam.'],
     null, CASE),
 
 
@@ -2162,19 +2162,19 @@ const list = [
     ['Coordinamos con abogados del otro país la creación de su empresa y su encaje con la ley dominicana.', 'We coordinate with lawyers abroad to set up your company and fit it with Dominican law.', 'Wir koordinieren mit Anwälten im Ausland die Gründung Ihrer Gesellschaft und ihre Einbindung ins dominikanische Recht.'],
     null, CASE),
   svc('consulta-inicial', 'planes', ['Consulta legal por videollamada', 'Legal consultation by video call', 'Rechtsberatung per Videoanruf'],
-    ['Una sesión con un abogado para entender su caso, sus opciones y los pasos a seguir.', 'One session with a lawyer to understand your case, your options and next steps.', 'Eine Sitzung mit einem Anwalt oder einer Anwältin von LeoDO, um Ihren Fall, Ihre Möglichkeiten und die nächsten Schritte zu verstehen.'],
+    ['Una sesión con un abogado para entender su caso, sus opciones y los pasos a seguir.', 'One session with a lawyer to understand your case, your options and next steps.', 'Eine Sitzung mit einem Anwalt oder einer Anwältin von Juris, um Ihren Fall, Ihre Möglichkeiten und die nächsten Schritte zu verstehen.'],
     null, CASE),
   svc('acompanamiento-firma', 'planes', ['Acompañamiento a una firma, reunión o negociación', 'A lawyer by your side at a signing, meeting or negotiation', 'Anwaltliche Begleitung bei einer Unterzeichnung, einem Treffen oder einer Verhandlung'],
-    ['Un abogado le acompaña, en persona o en línea, para que no firme ni acuerde nada sin entenderlo.', 'A lawyer attends with you, in person or online, so you do not sign or agree to anything unexplained.', 'Ein Anwalt oder eine Anwältin von LeoDO begleitet Sie, vor Ort oder online, damit Sie nichts unterschreiben oder vereinbaren, das Ihnen nicht erklärt wurde.'],
+    ['Un abogado le acompaña, en persona o en línea, para que no firme ni acuerde nada sin entenderlo.', 'A lawyer attends with you, in person or online, so you do not sign or agree to anything unexplained.', 'Ein Anwalt oder eine Anwältin von Juris begleitet Sie, vor Ort oder online, damit Sie nichts unterschreiben oder vereinbaren, das Ihnen nicht erklärt wurde.'],
     null, CASE),
   svc('abogado-externo', 'planes', ['Departamento legal externo para su empresa', 'Outsourced legal department for your company', 'Ausgelagerte Rechtsabteilung für Ihr Unternehmen'],
-    ['Un equipo de abogados que funciona como su departamento legal, con horas fijas al mes.', 'A team of lawyers acting as your in-house legal department, with set monthly hours.', 'Ein LeoDO-Anwaltsteam, das als Ihre interne Rechtsabteilung arbeitet, mit festen monatlichen Stunden.'],
+    ['Un equipo de abogados que funciona como su departamento legal, con horas fijas al mes.', 'A team of lawyers acting as your in-house legal department, with set monthly hours.', 'Ein Juris-Anwaltsteam, das als Ihre interne Rechtsabteilung arbeitet, mit festen monatlichen Stunden.'],
     null, CASE),
   svc('plan-cobros', 'planes', ['Plan de cobranza para empresas', 'Collections plan for businesses', 'Inkassopaket für Unternehmen'],
     ['Gestión mensual de su cartera vencida: cartas, intimaciones, acuerdos de pago y demandas.', 'Monthly handling of your overdue accounts: letters, formal demands, payment agreements and suits.', 'Monatliche Bearbeitung Ihrer überfälligen Forderungen: Schreiben, förmliche Mahnungen, Zahlungsvereinbarungen und Klagen.'],
     null, CASE),
   svc('plan-diaspora', 'planes', ['Plan para dominicanos en el exterior', 'Plan for Dominicans living abroad', 'Paket für im Ausland lebende Dominikaner'],
-    ['Un abogado en el país para sus actas, poderes, familia, herencias y trámites durante todo el año.', 'A lawyer in the country for your records, powers of attorney, family, inheritance and errands all year.', 'Ein LeoDO-Anwaltsteam im Land für Ihre Urkunden, Vollmachten, Familie, Erbschaft und Behördengänge, das ganze Jahr.'],
+    ['Un abogado en el país para sus actas, poderes, familia, herencias y trámites durante todo el año.', 'A lawyer in the country for your records, powers of attorney, family, inheritance and errands all year.', 'Ein Juris-Anwaltsteam im Land für Ihre Urkunden, Vollmachten, Familie, Erbschaft und Behördengänge, das ganze Jahr.'],
     null, CASE),
   svc('plan-extranjeros-residentes', 'planes', ['Plan para extranjeros que viven en el país', 'Plan for foreigners living in the country', 'Paket für Ausländer, die im Land leben'],
     ['Residencia al día, impuestos, contratos, vehículo y consultas en su idioma por una cuota fija.', 'Residency kept current, taxes, contracts, vehicle and consultations in your language for a flat fee.', 'Aufenthaltserlaubnis auf dem neuesten Stand, Steuern, Verträge, Fahrzeug und Beratung in Ihrer Sprache zu einer festen Gebühr.'],
@@ -2186,13 +2186,13 @@ const list = [
     ['Contratos, renovaciones, cobros e intimaciones de sus alquileres por una cuota fija.', 'Leases, renewals, rent collection and formal notices for your rentals for a flat fee.', 'Mietverträge, Verlängerungen, Mieteinzug und förmliche Mitteilungen für Ihre Mietobjekte zu einer festen Gebühr.'],
     null, CASE),
   svc('plan-asfl-iglesias', 'planes', ['Plan para fundaciones, iglesias y asociaciones', 'Plan for foundations, churches and associations', 'Paket für Stiftungen, Kirchen und Vereine'],
-    ['Asambleas, registros, convenios y consultas de su organización con un abogado disponible.', 'Meetings, registrations, agreements and queries for your organisation with a lawyer on call.', 'Versammlungen, Registrierungen, Vereinbarungen und Fragen Ihrer Organisation, mit einem jederzeit erreichbaren LeoDO-Anwaltsteam.'],
+    ['Asambleas, registros, convenios y consultas de su organización con un abogado disponible.', 'Meetings, registrations, agreements and queries for your organisation with a lawyer on call.', 'Versammlungen, Registrierungen, Vereinbarungen und Fragen Ihrer Organisation, mit einem jederzeit erreichbaren Juris-Anwaltsteam.'],
     null, CASE),
   svc('plan-creadores', 'planes', ['Plan para artistas, deportistas y creadores de contenido', 'Plan for artists, athletes and content creators', 'Paket für Künstler, Sportler und Content Creator'],
     ['Revisión de cada contrato y propuesta de marca, registro de sus obras y defensa de su imagen.', 'Review of each contract and brand deal, registration of your work and protection of your image.', 'Prüfung jedes Vertrags und jeder Markenkooperation, Registrierung Ihrer Werke und Schutz Ihres Bildes.'],
     null, CASE),
   svc('plan-conductores', 'planes', ['Plan de asistencia legal para conductores y flotas', 'Legal assistance plan for drivers and fleets', 'Rechtsschutzpaket für Fahrer und Fuhrparks'],
-    ['Un abogado al que llamar tras un accidente, una retención del vehículo o una citación.', 'A lawyer to call after a crash, a vehicle seizure or a summons.', 'Ein LeoDO-Anwaltsteam, das Sie nach einem Unfall, einer Fahrzeugbeschlagnahme oder einer Vorladung anrufen können.'],
+    ['Un abogado al que llamar tras un accidente, una retención del vehículo o una citación.', 'A lawyer to call after a crash, a vehicle seizure or a summons.', 'Ein Juris-Anwaltsteam, das Sie nach einem Unfall, einer Fahrzeugbeschlagnahme oder einer Vorladung anrufen können.'],
     null, CASE),
   svc('plan-cumplimiento', 'planes', ['Oficial de cumplimiento y de datos externo', 'Outsourced compliance and data protection officer', 'Ausgelagerter Compliance- und Datenschutzbeauftragter'],
     ['Apoyo continuo en prevención de lavado, protección de datos, reportes y capacitación.', 'Ongoing support on anti-money-laundering, data protection, reporting and training.', 'Laufende Unterstützung bei Geldwäscheprävention, Datenschutz, Meldungen und Schulungen.'],

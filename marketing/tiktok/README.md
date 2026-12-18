@@ -1,4 +1,4 @@
-# Anuncio de TikTok · LeoDO (21 s, vertical 1080×1920)
+# Anuncio de TikTok · Juris (21 s, vertical 1080×1920)
 
 - `legaldo-tiktok-21s.mp4`: el video listo para subir, con música y efectos originales. No tiene locución: puede grabar la de abajo encima al publicarlo.
 - `make-audio.py` y `soundtrack.wav`: la banda sonora, generada por código (sin muestras ni música de terceros).
@@ -10,14 +10,14 @@
 |---|---|---|
 | 0–3 | ¿Otra mañana perdida esperando a un abogado? | «¿Otra mañana perdida esperando a un abogado?» |
 | 3–6 | En República Dominicana ya no hace falta. | «En República Dominicana ya no hace falta.» |
-| 6–10 | LeoDO · La primera firma de abogados 100% digital del país | «LeoDO: la primera firma de abogados cien por ciento digital del país. Una abogada colegiada, todo desde tu celular.» |
+| 6–10 | Juris · La primera firma de abogados 100% digital del país | «Juris: la primera firma de abogados cien por ciento digital del país. Una abogada colegiada, todo desde tu celular.» |
 | 10–15 | Precio por escrito · Firmas en línea · Tu caso en vivo | «Ves el precio por escrito antes de empezar. Firmas y envías tus documentos en línea. Y sigues tu caso en vivo.» |
 | 15–18 | Santo Domingo · Nueva York · Madrid · Abierta 24/7 | «Estés donde estés, a la hora que sea.» |
 | 18–21 | Cuéntanos tu caso hoy · Enlace en el perfil | «Cuéntanos tu caso hoy. El enlace está en el perfil.» |
 
 ## Texto de la publicación
 
-> ¿Un abogado sin filas ni viajes? 🇩🇴 En LeoDO cuentas tu caso desde el celular, ves el precio por escrito antes de decidir y sigues cada paso en línea. Enlace en el perfil.
+> ¿Un abogado sin filas ni viajes? 🇩🇴 En Juris cuentas tu caso desde el celular, ves el precio por escrito antes de decidir y sigues cada paso en línea. Enlace en el perfil.
 >
 > #abogado #republicadominicana #dominicanos #dominicanosenny #tramites #herencia #divorcio #emprendedores #legaltok
 

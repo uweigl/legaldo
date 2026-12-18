@@ -1,5 +1,5 @@
 // Writes the installable app's icons (the Oficina Digital as a PWA):
-//   public/img/app-icon.svg             the master: the LeoDO shield on a cream tile with a flag-coloured base line
+//   public/img/app-icon.svg             the master: the Juris shield on a cream tile with a flag-coloured base line
 //   public/img/app-{192,512}.png        manifest icons ("any")
 //   public/img/app-maskable-512.png     Android adaptive icon: the shield inside the central safe circle
 //   public/img/apple-touch-icon.png     180px, opaque, for iPhone and iPad home screens

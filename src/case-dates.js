@@ -58,12 +58,12 @@ function ics(d, tr, base) {
   const k = KINDS[d.kind] || KINDS.otro;
   const esc = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const name = tr(k.es, k.en, k.de) + ' · LeoDO';
+  const name = tr(k.es, k.en, k.de) + ' · Juris';
   const when = d.at_time
     ? [`DTSTART:${stamp(Date.parse(isoOf(d)))}`, `DTEND:${stamp(Date.parse(isoOf(d)) + 3600e3)}`]
     : [`DTSTART;VALUE=DATE:${d.on_date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${new Date(Date.parse(d.on_date + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10).replace(/-/g, '')}`];
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LeoDO//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Juris//Oficina Digital//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', `UID:fecha-${d.id}@leodo`, `DTSTAMP:${stamp(Date.now())}`, ...when,
     `SUMMARY:${esc(name)}`,
     d.place ? `LOCATION:${esc(d.place)}` : null,

@@ -333,7 +333,7 @@ Leo plans each lawyer's day from the state of the cases (`src/workday.js`, pure 
 
 ## Private preview on Fly.io (yata.do/LegalDO)
 
-For the firm's own testing, LeoDO runs as its own Fly app, `legaldo-rd` (region `iad`, one machine, a 1 GB volume `legaldo_datos` mounted at `/data` for the database and uploads), set up like Yatá's `yata-rd`. `yata.do/LegalDO` forwards there (a temporary 302 in Yatá's `server.py`, `YATA_LEGALDO_URL`).
+For the firm's own testing, Juris runs as its own Fly app, `legaldo-rd` (region `iad`, one machine, a 1 GB volume `legaldo_datos` mounted at `/data` for the database and uploads), set up like Yatá's `yata-rd`. `yata.do/LegalDO` forwards there (a temporary 302 in Yatá's `server.py`, `YATA_LEGALDO_URL`).
 
 - **Kept out of search engines, no password**: `NOINDEX = "1"` in `fly.toml` marks every page `noindex` and `robots.txt` disallows everything. Remove it the day the firm opens. (A Fly secret `PREVIEW_PASSWORD` would also put the site behind the browser's sign-in box; not used.)
 - **Deploys**: `.github/workflows/fly.yml` deploys on every push to `main` once the repository has the secret `FLY_API_TOKEN` (`fly tokens create org personal`). The first run creates the app and the volume. Optional repository secrets `ADMIN_EMAIL`, `ADMIN_PASSWORD` (the lawyer's first account) and `PREVIEW_PASSWORD` are copied into Fly secrets.

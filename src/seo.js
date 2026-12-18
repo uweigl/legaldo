@@ -3,7 +3,7 @@
 //
 // How a page uses it: nothing is required. `res.render(view, { title })` is enough. A page may also pass
 //   description  { es, en } or a string already in the request language (120-160 characters reads best)
-//   metaTitle    the full <title> when "title · LeoDO" is not what the page wants
+//   metaTitle    the full <title> when "title · Juris" is not what the page wants
 //   canonical    a path (with any content-defining query) when it differs from the requested path
 //   noindex      true to keep the page out of search engines
 //   ogType       'article' for guides and similar (default 'website')
@@ -26,7 +26,7 @@ const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
 
-// The home page leads with the name and says what the firm is: "LeoDO · Firma de abogados digital en República Dominicana".
+// The home page leads with the name and says what the firm is: "Juris · Firma de abogados digital en República Dominicana".
 const HOME_TITLE = b(`${firm.name} · ${firm.descriptor.es} en República Dominicana`, `${firm.name} · ${firm.descriptor.en} in the Dominican Republic`, `${firm.name} · ${firm.descriptor.de || 'Digitale Anwaltskanzlei'} in der Dominikanischen Republik`);
 const DEFAULT_DESCRIPTION = b(
   'Oficina de abogados 100% digital en la República Dominicana. Precios claros, seguimiento en línea de su caso y atención desde cualquier país.',
@@ -222,9 +222,9 @@ const DESCRIPTIONS = {
     'Erstellen Sie Ihr Konto, um einen Fall zu beginnen, Beratungen zu buchen, Dokumente zu unterschreiben und alles in Ihrem Digitalen Büro zu verfolgen.'
   ),
   '/ingresar': b(
-    'Ingrese a su Oficina Digital privada para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado de LeoDO ven lo que hay en su Oficina Digital.',
-    'Sign in to your private Digital Office to see your case status, documents, messages and payments. Only you and your LeoDO lawyer can see what is in your Digital Office.',
-    'Melden Sie sich in Ihrem privaten Digitalen Büro an: Stand, Dokumente, Nachrichten und Zahlungen. Nur Sie und Ihr LeoDO-Anwaltsteam sehen sie.'
+    'Ingrese a su Oficina Digital privada para ver el estado de su caso, sus documentos, mensajes y pagos. Solo usted y su abogado de Juris ven lo que hay en su Oficina Digital.',
+    'Sign in to your private Digital Office to see your case status, documents, messages and payments. Only you and your Juris lawyer can see what is in your Digital Office.',
+    'Melden Sie sich in Ihrem privaten Digitalen Büro an: Stand, Dokumente, Nachrichten und Zahlungen. Nur Sie und Ihr Juris-Anwaltsteam sehen sie.'
   ),
   '/privacidad': b(
     'Política de privacidad: qué datos personales recogemos, para qué los usamos, con quién se comparten y cómo puede ejercer sus derechos sobre ellos.',
@@ -335,7 +335,7 @@ function build(req, res, opts) {
   const failed = res.statusCode >= 400 || Boolean(opts.code && opts.code >= 400);
   const noindex = Boolean(opts.noindex) || failed || PRIVATE.test(pathname) || q.result;
 
-  // Title: "page · LeoDO"; the brand is dropped only when it would push the title past what results show.
+  // Title: "page · Juris"; the brand is dropped only when it would push the title past what results show.
   const base = pick(opts.title) || (pathname === '/' ? pick(HOME_TITLE) : '');
   const branded = pathname === '/' && !pick(opts.title) ? base : base ? `${base} · ${firm.name}` : firm.name;
   const title = pick(opts.metaTitle) || (branded.length <= TITLE_MAX || !base ? branded : base);

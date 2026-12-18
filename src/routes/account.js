@@ -170,10 +170,10 @@ function myData(user) {
       description: c.description,
       fee: p ? { amount: c.quote_amount, currency: c.quote_currency, accepted_at: c.quote_accepted_at, first_payment: c.payment_status, balance: c.balance_status } : null,
       answers: all('SELECT key, value, created_at FROM case_facts WHERE case_id = ? ORDER BY created_at', c.id),
-      messages: all(`SELECT m.created_at, CASE WHEN u.role = 'admin' THEN 'LeoDO' ELSE u.name END AS author, m.body, m.leo_reply
+      messages: all(`SELECT m.created_at, CASE WHEN u.role = 'admin' THEN 'Juris' ELSE u.name END AS author, m.body, m.leo_reply
                        FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? ORDER BY m.id`, c.id)
         .map((m) => ({ created_at: m.created_at, author: m.author, body: m.body, leo: (() => { try { const r = JSON.parse(m.leo_reply || 'null'); return r ? r.es : undefined; } catch (e) { return undefined; } })() })),
-      documents: all(`SELECT d.original_name AS name, d.created_at, CASE WHEN u.role = 'admin' THEN 'LeoDO' ELSE 'cliente' END AS from_who,
+      documents: all(`SELECT d.original_name AS name, d.created_at, CASE WHEN u.role = 'admin' THEN 'Juris' ELSE 'cliente' END AS from_who,
                              d.signed_at, d.signed_name, d.removed_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? ORDER BY d.id`, c.id),
       renewals: all('SELECT due_on, service_id, note, created_at, started_case_id FROM case_renewals WHERE case_id = ? AND cancelled_at IS NULL ORDER BY due_on', c.id),
       // The case history exactly as the client sees it on the case page.
@@ -186,13 +186,13 @@ function myData(user) {
   const logins = all('SELECT * FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20', user.id);
   const invoices = all(`SELECT r.billing_name, r.billing_id, r.created_at AS requested_at, r.done_at AS sent_at, c.ref AS case_ref, r.part, r.consultation_id
                            FROM invoice_requests r LEFT JOIN cases c ON c.id = r.case_id WHERE r.user_id = ? ORDER BY r.id`, user.id);
-  return { exported_at: now(), firm: 'LeoDO', account: u, cases, consultations, invoice_requests: invoices, authorized_people: contacts, recent_sign_ins: logins.map(({ user_id, id, ...x }) => x) };
+  return { exported_at: now(), firm: 'Juris', account: u, cases, consultations, invoice_requests: invoices, authorized_people: contacts, recent_sign_ins: logins.map(({ user_id, id, ...x }) => x) };
 }
 
 r.get('/cuenta/mis-datos.json', sec.requireAuth, (req, res) => {
   if (req.user.role === 'admin') return res.status(404).render('error', { title: '404', code: 404 });
   res.set('Cache-Control', 'no-store');
-  res.attachment(`leodo-mis-datos-${new Date().toISOString().slice(0, 10)}.json`);
+  res.attachment(`juris-mis-datos-${new Date().toISOString().slice(0, 10)}.json`);
   res.type('application/json').send(JSON.stringify(myData(req.user), null, 2));
 });
 

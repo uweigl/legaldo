@@ -1,8 +1,8 @@
-// LeoDO service worker: makes the Oficina Digital installable, shows push notices, and offers a calm
+// Juris service worker: makes the Oficina Digital installable, shows push notices, and offers a calm
 // page when there is no connection. Pages are never stored: they hold private case data. Only the
 // site's public files (styles, scripts, pictures, fonts) are kept, to open faster.
 'use strict';
-const VERSION = 'leodo-1';
+const VERSION = 'juris-1';
 const SHELL = ['/offline.html', '/css/style.css', '/img/app-192.png', '/img/logo-mark.svg', '/img/mascota-cara.svg'];
 
 self.addEventListener('install', (e) => {
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let m = {};
   try { m = e.data ? e.data.json() : {}; } catch (x) { m = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(m.title || 'LeoDO', {
+  e.waitUntil(self.registration.showNotification(m.title || 'Juris', {
     body: m.body || 'Hay novedades en su Oficina Digital.',
     icon: '/img/app-192.png',
     badge: '/img/app-badge-96.png',

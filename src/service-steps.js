@@ -42,35 +42,35 @@ function stepsFor(id, tr, L) {
   else if (s.price) steps.push(tr(`Le confirmamos el precio: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fijo y publicado. Las tasas e impuestos del Estado se pagan aparte.`,
     `We confirm the price: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fixed and published. Government taxes and fees are paid separately.`,
     `Wir bestätigen Ihnen den Preis: RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}, fest und veröffentlicht. Steuern und Gebühren des Staates werden gesondert gezahlt.`));
-  else steps.push(tr('Su abogado le dice el precio al revisar su caso, antes de que usted contrate.', 'Your lawyer tells you the price when reviewing your case, before you hire.', 'Ein Anwalt oder eine Anwältin von LeoDO nennt Ihnen den Preis bei der Prüfung Ihres Falls, bevor Sie beauftragen.'));
+  else steps.push(tr('Su abogado le dice el precio al revisar su caso, antes de que usted contrate.', 'Your lawyer tells you the price when reviewing your case, before you hire.', 'Ein Anwalt oder eine Anwältin von Juris nennt Ihnen den Preis bei der Prüfung Ihres Falls, bevor Sie beauftragen.'));
   steps.push(tr('Revisa el precio y contrata en su Oficina Digital. Contratar no cobra nada.', 'You check the price and hire in your Digital Office. Hiring charges nothing.', 'Sie prüfen den Preis und beauftragen in Ihrem Digitalen Büro. Die Beauftragung kostet nichts.'));
 
   // What he will ask for
   const docs = (s.docs || []).map(L);
   steps.push(docs.length
     ? tr(`Le pido lo necesario y usted lo sube desde el teléfono: ${list(docs.map(low), 'y')}.`, `I ask for what is needed and you upload it from your phone: ${list(docs.map(low), 'and')}.`, `Ich frage nach dem Nötigen, und Sie laden es mit dem Handy hoch: ${list(docs, 'und')}.`)
-    : tr('Este servicio no pide documentos de entrada; si el abogado de LeoDO necesita alguno, se lo pido yo.', 'This service needs no documents up front; if the LeoDO lawyer needs one, I will ask you.', 'Diese Leistung verlangt zu Beginn keine Dokumente; wenn das LeoDO-Anwaltsteam eines braucht, frage ich Sie danach.'));
+    : tr('Este servicio no pide documentos de entrada; si el abogado de Juris necesita alguno, se lo pido yo.', 'This service needs no documents up front; if the Juris lawyer needs one, I will ask you.', 'Diese Leistung verlangt zu Beginn keine Dokumente; wenn das Juris-Anwaltsteam eines braucht, frage ich Sie danach.'));
 
   // How paying goes, exactly as src/pay.js charges it
   const recovery = s.pct && s.pct.recovery, deal = s.pct && !s.pct.recovery && s.pct.min;
-  if (deal) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga un anticipo de RD$${num(Math.ceil(s.pct.min / 2))}, la mitad del mínimo de RD$${num(s.pct.min)}, por transferencia. Se descuenta de sus honorarios.`,
-    `Once I have everything the LeoDO lawyer needs, you pay a RD$${num(Math.ceil(s.pct.min / 2))} advance, half the RD$${num(s.pct.min)} minimum, by bank transfer. It is deducted from your fee.`,
-    `Sobald ich alles habe, was das LeoDO-Anwaltsteam braucht, zahlen Sie per Überweisung einen Vorschuss von RD$${num(Math.ceil(s.pct.min / 2))}, die Hälfte des Mindestbetrags von RD$${num(s.pct.min)}. Er wird von Ihrem Honorar abgezogen.`));
-  else if (recovery) steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
-    `Once I have everything the LeoDO lawyer needs, you pay the RD$${num(s.pct.min)} advance by bank transfer. It is credited toward your ${s.pct.n}% and not returned if nothing is recovered.`,
-    `Sobald ich alles habe, was das LeoDO-Anwaltsteam braucht, zahlen Sie per Überweisung den Vorschuss von RD$${num(s.pct.min)}. Er wird auf Ihre ${s.pct.n} % angerechnet und nicht erstattet, wenn nichts beigetrieben wird.`));
+  if (deal) steps.push(tr(`Cuando ya tengo todo lo que el abogado de Juris necesita, paga un anticipo de RD$${num(Math.ceil(s.pct.min / 2))}, la mitad del mínimo de RD$${num(s.pct.min)}, por transferencia. Se descuenta de sus honorarios.`,
+    `Once I have everything the Juris lawyer needs, you pay a RD$${num(Math.ceil(s.pct.min / 2))} advance, half the RD$${num(s.pct.min)} minimum, by bank transfer. It is deducted from your fee.`,
+    `Sobald ich alles habe, was das Juris-Anwaltsteam braucht, zahlen Sie per Überweisung einen Vorschuss von RD$${num(Math.ceil(s.pct.min / 2))}, die Hälfte des Mindestbetrags von RD$${num(s.pct.min)}. Er wird von Ihrem Honorar abgezogen.`));
+  else if (recovery) steps.push(tr(`Cuando ya tengo todo lo que el abogado de Juris necesita, paga el anticipo de RD$${num(s.pct.min)} por transferencia. Se descuenta de su ${s.pct.n}% y no se devuelve si no se recupera nada.`,
+    `Once I have everything the Juris lawyer needs, you pay the RD$${num(s.pct.min)} advance by bank transfer. It is credited toward your ${s.pct.n}% and not returned if nothing is recovered.`,
+    `Sobald ich alles habe, was das Juris-Anwaltsteam braucht, zahlen Sie per Überweisung den Vorschuss von RD$${num(s.pct.min)}. Er wird auf Ihre ${s.pct.n} % angerechnet und nicht erstattet, wenn nichts beigetrieben wird.`));
   else if (pay.listed(s)) { const h = pay.half(s.price.dop);
-    steps.push(tr(`Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga la primera mitad (RD$${num(h)}) por transferencia y sube el comprobante. Si prefiere, puede pagarla antes.`,
-      `Once I have everything the LeoDO lawyer needs, you pay the first half (RD$${num(h)}) by bank transfer and upload the receipt. You may pay it earlier if you prefer.`,
-      `Sobald ich alles habe, was das LeoDO-Anwaltsteam braucht, zahlen Sie die erste Hälfte (RD$${num(h)}) per Überweisung und laden den Beleg hoch. Wenn Sie möchten, können Sie sie auch früher zahlen.`)); }
-  else steps.push(tr('Cuando ya tengo todo lo que el abogado de LeoDO necesita, paga los honorarios por transferencia y sube el comprobante.', 'Once I have everything the LeoDO lawyer needs, you pay the fee by bank transfer and upload the receipt.', 'Sobald ich alles habe, was das LeoDO-Anwaltsteam braucht, zahlen Sie das Honorar per Überweisung und laden den Beleg hoch.'));
+    steps.push(tr(`Cuando ya tengo todo lo que el abogado de Juris necesita, paga la primera mitad (RD$${num(h)}) por transferencia y sube el comprobante. Si prefiere, puede pagarla antes.`,
+      `Once I have everything the Juris lawyer needs, you pay the first half (RD$${num(h)}) by bank transfer and upload the receipt. You may pay it earlier if you prefer.`,
+      `Sobald ich alles habe, was das Juris-Anwaltsteam braucht, zahlen Sie die erste Hälfte (RD$${num(h)}) per Überweisung und laden den Beleg hoch. Wenn Sie möchten, können Sie sie auch früher zahlen.`)); }
+  else steps.push(tr('Cuando ya tengo todo lo que el abogado de Juris necesita, paga los honorarios por transferencia y sube el comprobante.', 'Once I have everything the Juris lawyer needs, you pay the fee by bank transfer and upload the receipt.', 'Sobald ich alles habe, was das Juris-Anwaltsteam braucht, zahlen Sie das Honorar per Überweisung und laden den Beleg hoch.'));
 
   // The work itself
   const what = L(s.summary).trim().replace(/([^.!?])$/, '$1.');
   const time = s.time ? tr(` Tiempo estimado: ${low(L(s.time)).replace(/\.$/, '')}.`, ` Estimated time: ${low(L(s.time)).replace(/\.$/, '')}.`, ` Geschätzte Dauer: ${L(s.time).replace(/\.$/, '')}.`) : '';
   steps.push(tr(`Su abogado se pone a trabajar. Lo que incluye: ${what}${time} Usted ve cada avance en su Oficina Digital y le escribe cuando quiera.`,
     `Your lawyer gets to work. What it includes: ${what}${time} You see every step in your Digital Office and can message them whenever you like.`,
-    `Ihre Anwältin oder Ihr Anwalt bei LeoDO beginnt mit der Arbeit. Das ist enthalten: ${what}${time} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro und können jederzeit schreiben.`));
+    `Ihre Anwältin oder Ihr Anwalt bei Juris beginnt mit der Arbeit. Das ist enthalten: ${what}${time} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro und können jederzeit schreiben.`));
 
   // The end
   if (deal) steps.push(tr(`Con el valor de la operación se calcula su ${s.pct.n}% (nunca menos de RD$${num(s.pct.min)}) y se descuenta el anticipo; ese saldo se paga antes de cerrar.`, `With the value of the transaction your ${s.pct.n}% is worked out (never below RD$${num(s.pct.min)}) and the advance is deducted; that balance is paid before closing.`, `Mit dem Wert des Geschäfts werden Ihre ${s.pct.n} % berechnet (nie weniger als RD$${num(s.pct.min)}) und der Vorschuss abgezogen; dieser Restbetrag wird vor dem Abschluss gezahlt.`));
@@ -126,13 +126,13 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
       ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma.`,
         `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee.`,
         `„${n}“ kostet ${fee}${s.pct ? '' : ', fest und veröffentlicht: Sie müssen auf kein Angebot warten'}. Das ist das Honorar der Kanzlei.`) + ' ' + (govFacts(s, tr, L) || tr('Las tasas e impuestos del Estado van aparte.', 'Government taxes and fees are separate.', 'Steuern und Gebühren des Staates kommen hinzu.'))
-      : tr(`El precio de «${n}» se lo dice un abogado de LeoDO al revisar su caso, antes de que contrate.`, `A LeoDO lawyer tells you the price of “${n}” when reviewing your case, before you hire.`, `Den Preis für „${n}“ nennt Ihnen ein Anwalt oder eine Anwältin von LeoDO bei der Prüfung Ihres Falls, bevor Sie beauftragen.`),
+      : tr(`El precio de «${n}» se lo dice un abogado de Juris al revisar su caso, antes de que contrate.`, `A Juris lawyer tells you the price of “${n}” when reviewing your case, before you hire.`, `Den Preis für „${n}“ nennt Ihnen ein Anwalt oder eine Anwältin von Juris bei der Prüfung Ihres Falls, bevor Sie beauftragen.`),
     time: time
       ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su Oficina Digital.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your Digital Office.`.replace('; You', '; you'), `„${n}“: ${time}.${varies ? '' : ' Das ist eine Schätzung;'} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro.`)
-      : tr(`Cuánto tarda «${n}» depende del caso: un abogado de LeoDO se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: a LeoDO lawyer tells you when reviewing it.`, `Wie lange „${n}“ dauert, hängt vom Fall ab: Ein Anwalt oder eine Anwältin von LeoDO sagt es Ihnen bei der Prüfung.`),
+      : tr(`Cuánto tarda «${n}» depende del caso: un abogado de Juris se lo dice al revisarlo.`, `How long “${n}” takes depends on the case: a Juris lawyer tells you when reviewing it.`, `Wie lange „${n}“ dauert, hängt vom Fall ab: Ein Anwalt oder eine Anwältin von Juris sagt es Ihnen bei der Prüfung.`),
     docs: docs.length
       ? tr(`Para «${n}» le pido: ${list(docs.map(low), 'y')}. Los sube con una foto desde el teléfono; si falta algo, se lo digo.`, `For “${n}” I ask for: ${list(docs.map(low), 'and')}. You upload them with a photo from your phone; if anything is missing, I will tell you.`, `Für „${n}“ brauche ich: ${list(docs, 'und')}. Sie laden alles als Foto mit dem Handy hoch; wenn etwas fehlt, sage ich es Ihnen.`)
-      : tr(`«${n}» no pide documentos de entrada; si el abogado de LeoDO necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if the LeoDO lawyer needs one, I will ask you.`, `„${n}“ verlangt zu Beginn keine Dokumente; wenn das LeoDO-Anwaltsteam eines braucht, frage ich Sie danach.`),
+      : tr(`«${n}» no pide documentos de entrada; si el abogado de Juris necesita alguno, se lo pido yo.`, `“${n}” needs no documents up front; if the Juris lawyer needs one, I will ask you.`, `„${n}“ verlangt zu Beginn keine Dokumente; wenn das Juris-Anwaltsteam eines braucht, frage ich Sie danach.`),
     includes: tr(`«${n}» incluye: ${L(s.summary).trim()}`, `“${n}” includes: ${L(s.summary).trim()}`, `„${n}“ umfasst: ${L(s.summary).trim()}`),
     fees: govFacts(s, tr, L) || tr('El precio publicado son los honorarios de la firma, y no incluye los impuestos y tasas del Estado (DGII, ONAPI, Registro Mercantil, Registro de Títulos y otros) ni los gastos de terceros: esos van aparte, y se los detallamos antes de cada pago.',
       'The published price is the firm’s fee, and it does not include government taxes and fees (DGII, ONAPI, Mercantile Registry, Title Registry and others) or third-party costs: those are separate, and we itemise them before each payment.',

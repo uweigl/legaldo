@@ -61,9 +61,9 @@ const T = {
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
   leo_reminder: {
-    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de LeoDO. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su Oficina Digital y le digo qué es; toma pocos minutos.`],
-    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from LeoDO. For your lawyer to start I still need something from you on case ${p.ref}. Open your Digital Office and I will tell you what; it takes a few minutes.`],
-    de: [(p) => `Leo wartet darauf, Ihre Akte ${p.ref} zu vervollständigen`, (p) => `Hier ist Leo von LeoDO. Damit Ihre Anwältin oder Ihr Anwalt beginnen kann, brauche ich im Fall ${p.ref} noch etwas von Ihnen. Öffnen Sie Ihr Digitales Büro, dort sage ich Ihnen, was es ist; es dauert nur wenige Minuten.`],
+    es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de Juris. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su Oficina Digital y le digo qué es; toma pocos minutos.`],
+    en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from Juris. For your lawyer to start I still need something from you on case ${p.ref}. Open your Digital Office and I will tell you what; it takes a few minutes.`],
+    de: [(p) => `Leo wartet darauf, Ihre Akte ${p.ref} zu vervollständigen`, (p) => `Hier ist Leo von Juris. Damit Ihre Anwältin oder Ihr Anwalt beginnen kann, brauche ich im Fall ${p.ref} noch etwas von Ihnen. Öffnen Sie Ihr Digitales Büro, dort sage ich Ihnen, was es ist; es dauert nur wenige Minuten.`],
   },
   file_ready: {
     es: [(p) => `Expediente completo: ${p.ref}`, (p) => `Leo terminó de reunir lo que el cliente debía entregar en el caso ${p.ref}. El expediente está preparado para usted.`],
@@ -150,9 +150,9 @@ const T = {
     de: [(p) => `Eine Verlängerung steht an (${p.ref})`, (p) => `Noch ${p.days} Tage bis zu einer Verlängerung aus Ihrem Fall ${p.ref}. Sie können sie in Ihrem Digitalen Büro starten.`],
   },
   video_call: {
-    es: [() => 'Le esperan en una videollamada', () => 'LeoDO le invita a una videollamada ahora. Entre desde su Oficina Digital.'],
-    en: [() => 'A video call is waiting for you', () => 'LeoDO invites you to a video call now. Join from your Digital Office.'],
-    de: [() => 'Ein Videoanruf wartet auf Sie', () => 'LeoDO lädt Sie jetzt zu einem Videoanruf ein. Treten Sie über Ihr Digitales Büro bei.'],
+    es: [() => 'Le esperan en una videollamada', () => 'Juris le invita a una videollamada ahora. Entre desde su Oficina Digital.'],
+    en: [() => 'A video call is waiting for you', () => 'Juris invites you to a video call now. Join from your Digital Office.'],
+    de: [() => 'Ein Videoanruf wartet auf Sie', () => 'Juris lädt Sie jetzt zu einem Videoanruf ein. Treten Sie über Ihr Digitales Büro bei.'],
   },
   consult_cancelled: {
     es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su Oficina Digital.'],

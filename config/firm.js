@@ -6,23 +6,23 @@
 const USD_RATE = 60;
 
 module.exports = {
-  name: 'LeoDO',
+  name: 'Juris',
   // Said next to the name wherever the name alone would not tell people what the firm does: the header, the home title.
   descriptor: { es: 'Firma de abogados digital', en: 'Digital law firm', de: 'Digitale Anwaltskanzlei' },
   // The guide character shown across the site: Leo, an owl in round glasses.
   mascot: 'Leo',
   // The firm's positioning line. It is a factual claim: keep it only while it is true and the firm can support it.
   claim: { es: 'La primera firma de abogados 100% digital de la República Dominicana', en: 'The first fully digital law firm in the Dominican Republic', de: 'Die erste vollständig digitale Anwaltskanzlei der Dominikanischen Republik' },
-  // Kept from the firm's first name (LegalDO) so case references already given out stay valid; it still reads as LeoDO.
-  casePrefix: 'LD',
+  // New case references start with JR (Juris); references already given out (LD-…, from LeoDO and LegalDO) stay valid: a reference is only a label.
+  casePrefix: 'JR',
   lawyer: {
     name: 'Lic. Alanna Estrella Sanchez',
     bar: 'Matrícula CARD No. [00000-000-00]',
     // Who handles each case. A factual promise: keep it only while every case is reviewed and signed by a licensed
     // Dominican lawyer in the country. It names no one: the firm has several lawyers and notaries.
     trust: {
-      es: 'Cada caso lo lleva un abogado dominicano colegiado de LeoDO, que lo revisa, lo firma y responde por él desde Santo Domingo.',
-      en: 'Every case is handled by a licensed Dominican lawyer at LeoDO, who reviews it, signs it and answers for it from Santo Domingo.', de: 'Jeden Fall betreut ein Anwalt oder eine Anwältin von LeoDO mit Zulassung in der Dominikanischen Republik: Er oder sie prüft ihn, unterschreibt ihn und steht von Santo Domingo aus dafür ein.',
+      es: 'Cada caso lo lleva un abogado dominicano colegiado de Juris, que lo revisa, lo firma y responde por él desde Santo Domingo.',
+      en: 'Every case is handled by a licensed Dominican lawyer at Juris, who reviews it, signs it and answers for it from Santo Domingo.', de: 'Jeden Fall betreut ein Anwalt oder eine Anwältin von Juris mit Zulassung in der Dominikanischen Republik: Er oder sie prüft ihn, unterschreibt ihn und steht von Santo Domingo aus dafür ein.',
     },
   },
   email: 'contacto@example.com',

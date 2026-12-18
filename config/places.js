@@ -386,7 +386,7 @@ const places = [
       b(
         'Si vive en Nueva York y tiene un asunto pendiente en la República Dominicana, puede resolverlo con un abogado dominicano sin comprar un pasaje. Trabajamos en línea desde Santo Domingo: no tenemos oficina ni personal en Nueva York, y nos ocupamos únicamente de asuntos de derecho dominicano.',
         'If you live in New York and have a pending matter in the Dominican Republic, you can resolve it with a Dominican lawyer without buying a plane ticket. We work online from Santo Domingo: we have no office or staff in New York, and we handle Dominican-law matters only.',
-        'Wenn Sie in New York leben und eine offene Angelegenheit in der Dominikanischen Republik haben, können Sie sie mit einem Anwalt oder einer Anwältin von LeoDO regeln, ohne ein Flugticket zu kaufen. Wir arbeiten online von Santo Domingo aus: Wir haben weder Büro noch Personal in New York und bearbeiten nur Angelegenheiten nach dominikanischem Recht.',
+        'Wenn Sie in New York leben und eine offene Angelegenheit in der Dominikanischen Republik haben, können Sie sie mit einem Anwalt oder einer Anwältin von Juris regeln, ohne ein Flugticket zu kaufen. Wir arbeiten online von Santo Domingo aus: Wir haben weder Büro noch Personal in New York und bearbeiten nur Angelegenheiten nach dominikanischem Recht.',
       ),
       b(
         'Lo que más pesa cuando se vive lejos es lo que quedó allá: la casa de los padres que nadie ha puesto a nombre de los herederos, el solar que se compró hace años, un matrimonio que terminó en la práctica pero no en los papeles, los hijos nacidos en Estados Unidos que todavía no tienen su acta dominicana. Casi todo empieza por lo mismo: un poder bien hecho para que alguien pueda firmar por usted en el país.',

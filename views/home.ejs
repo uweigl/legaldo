@@ -25,7 +25,7 @@
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
       <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?', 'Interessieren Sie sich noch für „{s}“?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off', 'Dort weitermachen, wo ich aufgehört habe') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss', 'Ausblenden') %>">✕</button></p>
-      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de LeoDO. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the LeoDO owl. I walk with you step by step, from your first question to your final document.', 'Ich bin ' + firm.mascot + ', die Eule von LeoDO. Ich begleite Sie Schritt für Schritt, von Ihrer ersten Frage bis zu Ihrem fertigen Dokument.') }) %>
+      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de Juris. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the Juris owl. I walk with you step by step, from your first question to your final document.', 'Ich bin ' + firm.mascot + ', die Eule von Juris. Ich begleite Sie Schritt für Schritt, von Ihrer ersten Frage bis zu Ihrem fertigen Dokument.') }) %>
     </div>
 
     <div class="stage" data-stage>
@@ -93,7 +93,7 @@
 <section class="section wrap c1-who<%= profile ? ' c1-who-set' : '' %>">
   <div class="split"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320" loading="lazy">
   <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office', 'Gemacht für alle, die keinen Vormittag in einem Büro verlieren können') %></h2>
-  <p class="lead"><%= tr('Su abogado de LeoDO está en Santo Domingo; usted puede estar en cualquier parte.', 'Your LeoDO lawyer is in Santo Domingo; you can be anywhere.', 'Das LeoDO-Anwaltsteam sitzt in Santo Domingo; Sie können überall sein.') %></p></div></div>
+  <p class="lead"><%= tr('Su abogado de Juris está en Santo Domingo; usted puede estar en cualquier parte.', 'Your Juris lawyer is in Santo Domingo; you can be anywhere.', 'Das Juris-Anwaltsteam sitzt in Santo Domingo; Sie können überall sein.') %></p></div></div>
   <form method="post" action="/perfil" class="who" id="quien">
     <%- csrfField %>
     <p class="who-q"><strong><%= tr('¿Cuál es su caso? Elija uno y le mostramos primero lo que le sirve.', 'Which one are you? Pick one and we will show what suits you first.', 'Was trifft auf Sie zu? Wählen Sie, und wir zeigen Ihnen zuerst, was Ihnen hilft.') %></strong></p>
@@ -157,7 +157,7 @@
       <li>
         <img class="step-icon" src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy">
         <h3><%= tr('Siga cada avance', 'Follow every step', 'Jeden Fortschritt verfolgen') %></h3>
-        <p><%= tr('Vea el estado de su caso y escriba a su abogado de LeoDO cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your LeoDO lawyer whenever you want, with no missed calls.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem LeoDO-Anwaltsteam, wann Sie möchten, ohne verpasste Anrufe.') %></p>
+        <p><%= tr('Vea el estado de su caso y escriba a su abogado de Juris cuando quiera, sin llamadas perdidas.', 'See the status of your case and message your Juris lawyer whenever you want, with no missed calls.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem Juris-Anwaltsteam, wann Sie möchten, ohne verpasste Anrufe.') %></p>
       </li>
     </ol></div>
   </div>
@@ -193,7 +193,7 @@
   </details>
   <details>
     <summary><%= tr('¿Mi información está segura?', 'Is my information safe?', 'Sind meine Daten sicher?') %></summary>
-    <p><%= tr('Sus documentos solo los ven usted y su abogado de LeoDO. Todo lo que comparte está amparado por el secreto profesional y lo tratamos conforme a la Ley 172-13 de protección de datos personales.', 'Your documents are visible only to you and your LeoDO lawyer. Everything you share is covered by attorney-client privilege and handled under Dominican Law 172-13 on personal data protection.', 'Ihre Dokumente sehen nur Sie und das LeoDO-Anwaltsteam. Alles, was Sie teilen, unterliegt der anwaltlichen Schweigepflicht und wird nach dem dominikanischen Datenschutzgesetz Ley 172-13 behandelt.') %></p>
+    <p><%= tr('Sus documentos solo los ven usted y su abogado de Juris. Todo lo que comparte está amparado por el secreto profesional y lo tratamos conforme a la Ley 172-13 de protección de datos personales.', 'Your documents are visible only to you and your Juris lawyer. Everything you share is covered by attorney-client privilege and handled under Dominican Law 172-13 on personal data protection.', 'Ihre Dokumente sehen nur Sie und das Juris-Anwaltsteam. Alles, was Sie teilen, unterliegt der anwaltlichen Schweigepflicht und wird nach dem dominikanischen Datenschutzgesetz Ley 172-13 behandelt.') %></p>
   </details>
   <details>
     <summary><%= tr('Vivo fuera del país, ¿en qué horario me atienden?', 'I live abroad. What hours are you available?', 'Ich lebe im Ausland. Zu welchen Zeiten sind Sie erreichbar?') %></summary>
@@ -205,7 +205,7 @@
   <div class="wrap narrow center">
     <img class="cta-leo" src="/img/mascota-vuela.svg" alt="" width="120" height="120" loading="lazy">
     <h2><%= tr('Cuéntenos qué necesita resolver', 'Tell us what you need solved', 'Schildern Sie uns, was Sie lösen möchten') %></h2>
-    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de LeoDO le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your LeoDO lawyer answers you clearly in your Digital Office.', 'Jetzt fünf Minuten. Ihr Fall geht sofort ein, zu jeder Uhrzeit, und das LeoDO-Anwaltsteam antwortet Ihnen klar in Ihrem Digitalen Büro.') %></p>
+    <p><%= tr('Cinco minutos ahora. Su caso entra al momento, a cualquier hora, y su abogado de Juris le responde con claridad en su Oficina Digital.', 'Five minutes now. Your case comes in at once, at any hour, and your Juris lawyer answers you clearly in your Digital Office.', 'Jetzt fünf Minuten. Ihr Fall geht sofort ein, zu jeder Uhrzeit, und das Juris-Anwaltsteam antwortet Ihnen klar in Ihrem Digitalen Büro.') %></p>
     <ul class="cta-assure">
       <li><%= tr('Gratis y sin compromiso', 'Free, no obligation', 'Kostenlos und unverbindlich') %></li>
       <li><%= tr('Precio antes de contratar', 'Price before you hire', 'Preis vor der Beauftragung') %></li>

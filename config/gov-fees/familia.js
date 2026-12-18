@@ -142,8 +142,8 @@ module.exports = {
     notaryAct(b('si la JCE pide la declaración jurada de los esposos', 'if the JCE asks for the spouses’ sworn statement', 'wenn die JCE eine eidesstattliche Erklärung der Ehegatten verlangt')),
     marriage,
   ], note: b('La declaración jurada se legaliza en la Procuraduría, con su propia tasa, que le confirmamos antes de pagar.', 'The sworn statement is legalised at the Attorney General’s Office, with its own fee, which we confirm before you pay.', 'Die eidesstattliche Erklärung wird bei der Procuraduría General legalisiert, mit eigener Gebühr, die wir bestätigen, bevor Sie zahlen.') },
-  'mediacion-familiar': none('La mediación la conduce un mediador de LeoDO: no hay tasas del Estado. Si luego el acuerdo se homologa en el tribunal, sus costos están en ese servicio.',
-    'The mediation is run by a LeoDO mediator: there are no state fees. If the agreement is later approved in court, its costs are in that service.', 'Die Mediation leitet ein Mediator von LeoDO: Es fallen keine staatlichen Gebühren an. Wird die Vereinbarung später gerichtlich bestätigt, stehen deren Kosten in jener Leistung.'),
+  'mediacion-familiar': none('La mediación la conduce un mediador de Juris: no hay tasas del Estado. Si luego el acuerdo se homologa en el tribunal, sus costos están en ese servicio.',
+    'The mediation is run by a Juris mediator: there are no state fees. If the agreement is later approved in court, its costs are in that service.', 'Die Mediation leitet ein Mediator von Juris: Es fallen keine staatlichen Gebühren an. Wird die Vereinbarung später gerichtlich bestätigt, stehen deren Kosten in jener Leistung.'),
 
   // Children
   hijos: kids(),

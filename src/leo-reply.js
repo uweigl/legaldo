@@ -109,7 +109,7 @@ function writtenAnswer(text) {
   return b(`Esto ya lo tenemos respondido: «${es.a}» (${es.u})`, `We have already answered this: “${en.a}” (${en.u})`, `Darauf haben wir schon schriftlich geantwortet: „${de.a}“ (${de.u})`);
 }
 
-// Before hiring, the same answers with the pre-hire wording ("un abogado de LeoDO").
+// Before hiring, the same answers with the pre-hire wording ("un abogado de Juris").
 function replyTo(c, f, service, text) {
   const r = replyHired(c, f, service, text);
   return r && !c.quote_accepted_at ? require('./wording').preHireAll(r) : r;

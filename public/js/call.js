@@ -1,4 +1,4 @@
-// LeoDO video room. Two people, straight between their browsers (WebRTC); the server only relays the setup
+// Juris video room. Two people, straight between their browsers (WebRTC); the server only relays the setup
 // messages (src/calls.js). The lawyer's browser makes the offer; the client's answers. Either side can leave and
 // come back: a "hello" starts a fresh connection.
 (function () {

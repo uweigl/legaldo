@@ -1,15 +1,15 @@
-// Before hiring, the firm speaks of "un abogado de LeoDO" / "a LeoDO lawyer" / "das LeoDO-Anwaltsteam",
+// Before hiring, the firm speaks of "un abogado de Juris" / "a Juris lawyer" / "das Juris-Anwaltsteam",
 // never "su abogado" / "your lawyer" (CLAUDE.md, Wording). Texts written for a hired client pass through
 // preHire() while the case is not hired yet, so one text serves both moments.
 const RULES = [
-  [/\bSu abogado(?: o abogada)?\b/g, 'Un abogado de LeoDO'],
-  [/\bsu abogado(?: o abogada)?\b/g, 'un abogado de LeoDO'],
-  [/\bYour lawyer\b/g, 'A LeoDO lawyer'],
-  [/\byour lawyer\b/g, 'a LeoDO lawyer'],
-  [/Ihrer Anwältin oder Ihrem Anwalt/g, 'dem LeoDO-Anwaltsteam'],
+  [/\bSu abogado(?: o abogada)?\b/g, 'Un abogado de Juris'],
+  [/\bsu abogado(?: o abogada)?\b/g, 'un abogado de Juris'],
+  [/\bYour lawyer\b/g, 'A Juris lawyer'],
+  [/\byour lawyer\b/g, 'a Juris lawyer'],
+  [/Ihrer Anwältin oder Ihrem Anwalt/g, 'dem Juris-Anwaltsteam'],
   // German: capital "Das" where a sentence starts, "das" inside one.
-  [/(^|[.!?]\s+|>\s*)Ihre Anwältin oder Ihre?n? Anwalt/g, '$1Das LeoDO-Anwaltsteam'],
-  [/Ihre Anwältin oder Ihre?n? Anwalt/g, 'das LeoDO-Anwaltsteam'],
+  [/(^|[.!?]\s+|>\s*)Ihre Anwältin oder Ihre?n? Anwalt/g, '$1Das Juris-Anwaltsteam'],
+  [/Ihre Anwältin oder Ihre?n? Anwalt/g, 'das Juris-Anwaltsteam'],
 ];
 
 function preHire(text) {

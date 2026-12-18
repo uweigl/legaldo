@@ -25,12 +25,12 @@ const pages = [
     b('La tarjeta oscura de arriba siempre dice su siguiente paso.', 'The dark card at the top always shows your next step.', 'Die dunkle Karte oben zeigt immer Ihren nächsten Schritt.'),
     b('Para pagar: transfiera, tome una foto del comprobante y súbala.', 'To pay: make the transfer, take a photo of the receipt and upload it.', 'Zum Bezahlen: Überweisen Sie, fotografieren Sie den Beleg und laden Sie ihn hoch.'),
     b('Para sus documentos: toque cada recuadro y elija el archivo o tome una foto.', 'For your documents: tap each box and choose the file or take a photo.', 'Für Ihre Dokumente: Tippen Sie auf jedes Feld und wählen Sie die Datei oder machen Sie ein Foto.'),
-    b('¿Dudas? Escriba en «Mensajes»; un abogado de LeoDO le responde ahí mismo.', 'Questions? Write under “Messages”; a LeoDO lawyer replies right there.', 'Fragen? Schreiben Sie unter „Nachrichten“; das LeoDO-Anwaltsteam antwortet direkt dort.'),
+    b('¿Dudas? Escriba en «Mensajes»; un abogado de Juris le responde ahí mismo.', 'Questions? Write under “Messages”; a Juris lawyer replies right there.', 'Fragen? Schreiben Sie unter „Nachrichten“; das Juris-Anwaltsteam antwortet direkt dort.'),
   ]],
   [/^\/portal\/consulta/, b('Agendar una consulta', 'Booking a consultation', 'Eine Beratung buchen'), [
     b('Toque un día y luego una hora.', 'Tap a day and then a time.', 'Tippen Sie auf einen Tag und dann auf eine Uhrzeit.'),
     b('Elija videollamada, WhatsApp o teléfono.', 'Choose video call, WhatsApp or phone.', 'Wählen Sie Videoanruf, WhatsApp oder Telefon.'),
-    b('El abogado confirma y el enlace aparece en su Oficina Digital.', 'The lawyer confirms and the link appears in your Digital Office.', 'Das LeoDO-Anwaltsteam bestätigt, und der Link erscheint in Ihrem Digitalen Büro.'),
+    b('El abogado confirma y el enlace aparece en su Oficina Digital.', 'The lawyer confirms and the link appears in your Digital Office.', 'Das Juris-Anwaltsteam bestätigt, und der Link erscheint in Ihrem Digitalen Büro.'),
   ]],
   [/^\/portal/, b('Su Oficina Digital', 'Your Digital Office', 'Ihr Digitales Büro'), [
     b('Aquí están todos sus casos, documentos y consultas.', 'All your cases, documents and consultations are here.', 'Hier sind alle Ihre Fälle, Dokumente und Beratungen.'),
@@ -51,7 +51,7 @@ const pages = [
   [/^\/plantillas/, b('Plantillas de documentos', 'Document templates', 'Dokumentvorlagen'), [
     b('Busque por nombre o entre por categoría.', 'Search by name or browse by category.', 'Suchen Sie nach Namen oder stöbern Sie nach Kategorie.'),
     b('Elija una plantilla y complete los espacios.', 'Pick a template and fill in the blanks.', 'Wählen Sie eine Vorlage und füllen Sie die Lücken aus.'),
-    b('Si su caso es delicado, mejor pídale revisión a un abogado.', 'If your matter is sensitive, better ask a lawyer to review it.', 'Wenn Ihre Angelegenheit heikel ist, lassen Sie sie besser von einem Anwalt oder einer Anwältin von LeoDO prüfen.'),
+    b('Si su caso es delicado, mejor pídale revisión a un abogado.', 'If your matter is sensitive, better ask a lawyer to review it.', 'Wenn Ihre Angelegenheit heikel ist, lassen Sie sie besser von einem Anwalt oder einer Anwältin von Juris prüfen.'),
   ]],
   [/^\/servicios/, b('Servicios y precios', 'Services & pricing', 'Leistungen und Preise'), [
     b('Escriba en el buscador lo que necesita, por ejemplo «divorcio».', 'Type what you need in the search box, for example “divorce”.', 'Geben Sie in das Suchfeld ein, was Sie brauchen, zum Beispiel „Scheidung“.'),
