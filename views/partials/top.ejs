@@ -64,6 +64,7 @@
         <a href="/admin/mensajes" <%- /^\/admin\/(mensajes|respuestas)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Mensajes', 'Messages', 'Nachrichten') %><% if (locals.inboxCount) { %> <span class="dot-count dot-inline"><%= inboxCount %><span class="sr-only"> <%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %></span></span><% } %></a>
         <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar', 'Kalender') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations', 'Beratungen') %></a>
+        <a href="/admin/cobros" <%- path === '/admin/cobros' ? 'aria-current="page"' : '' %>><%= tr('Cobros', 'Payments', 'Zahlungen') %></a>
         <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a>
         <a href="/admin/clientes" <%- path.startsWith('/admin/clientes') ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
       <% } else { %>

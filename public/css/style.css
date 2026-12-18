@@ -5795,3 +5795,18 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .pay-prop li { margin: .3rem 0; overflow-wrap: anywhere; }
 .pay-consults { background: #fff; border: 1px solid var(--line, #e4ddd2); border-radius: 12px; padding: 0 1rem; }
 .pay-foot { margin-top: 2rem; }
+
+/* Despacho: Cobros (/admin/cobros) */
+.cb-sum strong { font-size: 1.15rem; }
+.cb-block { margin-bottom: 1.25rem; }
+.cb-block h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.cb-list { list-style: none; padding: 0; margin: 0; }
+.cb-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem .75rem; padding: .7rem 0; border-top: 1px solid var(--line); align-items: start; }
+.cb-row:first-child { border-top: 0; }
+.cb-who { min-width: 0; display: flex; flex-direction: column; }
+.cb-who small { color: var(--muted); overflow-wrap: anywhere; }
+.cb-who a { overflow-wrap: anywhere; }
+.cb-amt { white-space: nowrap; text-align: right; }
+.cb-note { grid-column: 1 / -1; font-size: .9em; color: var(--muted); overflow-wrap: anywhere; }
+.cb-act { grid-column: 1 / -1; }
+.cb-act form { margin: .2rem 0 0; }

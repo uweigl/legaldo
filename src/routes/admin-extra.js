@@ -296,6 +296,54 @@ function todayPlan(userId, cases) {
   return plan;
 }
 
+// Cobros: the money side of every case in one place. Receipts to verify first, then balances owed,
+// then fees accepted and not paid yet, then what came in. Amounts always come from pay.plan.
+const monthOf = (iso) => new Date(Date.parse(iso) + firm.utcOffsetHours * 3600e3).toISOString().slice(0, 7);
+r.get('/cobros', (req, res) => {
+  const pay = require('../pay');
+  const team = lawyers();
+  const quien = team.length > 1 && req.query.quien !== 'todos' ? 'mios' : 'todos';
+  const rows = loadCases().filter((c) => c.quote_accepted_at && (quien === 'todos' || work.isMine(c, req.user.id)));
+  const receiptOf = (c) => get(
+    `SELECT d.id, d.original_name, d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id
+      WHERE d.case_id = ? AND d.label = 'payment' AND u.role <> 'admin' AND d.removed_at IS NULL ORDER BY d.id DESC LIMIT 1`, c.id);
+  const eventAt = (c, kinds) => { const e = get(`SELECT created_at FROM case_events WHERE case_id = ? AND kind IN (${kinds.map(() => '?').join(',')}) ORDER BY id DESC LIMIT 1`, c.id, ...kinds); return e ? e.created_at : null; };
+  const verify = [], owed = [], toRecord = [], waiting = [];
+  for (const c of rows) {
+    const p = pay.plan(c); c.plan = p;
+    if (p.state === 'reported') { c.receipt = receiptOf(c); c.since = (c.receipt && c.receipt.created_at) || c.updated_at; verify.push(c); }
+    else if (p.phase === 'balance') { c.since = eventAt(c, ['recovered', 'status']) || c.updated_at; owed.push(c); }
+    else if (p.phase === 'first') { c.since = c.quote_accepted_at; waiting.push(c); }
+    else if (p.advance && p.owed == null && ['completed', 'closed'].includes(c.status)) { c.since = c.updated_at; toRecord.push(c); }
+  }
+  const consults = all(
+    `SELECT k.*, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id
+      WHERE k.pay_status = 'reported' AND k.status = 'requested' ORDER BY k.receipt_at`);
+  // Collected: the latest confirmation of each payment that is still confirmed today.
+  const months = [monthOf(new Date().toISOString())];
+  { const d = new Date(Date.parse(months[0] + '-15T12:00:00Z')); d.setUTCMonth(d.getUTCMonth() - 1); months.push(d.toISOString().slice(0, 7)); }
+  const got = [];
+  for (const c of rows) {
+    const p = c.plan;
+    // Older records confirmed before the event log existed fall back to the case's last change.
+    if (c.payment_status === 'paid') { const at = eventAt(c, ['paid']) || c.updated_at; if (at) got.push({ c, at, amount: p.first, what: p.advance ? 'advance' : p.split ? 'first' : 'full' }); }
+    if (c.balance_status === 'paid' && p.balance) { const at = eventAt(c, ['balance_paid']); if (at) got.push({ c, at, amount: p.balance, what: 'balance' }); }
+  }
+  got.sort((a, c) => c.at.localeCompare(a.at));
+  const totals = months.map((m) => {
+    const t = {};
+    for (const g of got) if (monthOf(g.at) === m) t[g.c.quote_currency || 'DOP'] = (t[g.c.quote_currency || 'DOP'] || 0) + g.amount;
+    const k = get(`SELECT COUNT(*) AS n FROM consultations WHERE pay_status = 'paid' AND status <> 'cancelled' AND substr(starts_at, 1, 7) = ?`, m).n;
+    return { m, t, consults: k };
+  });
+  const age = (iso) => daysSince(iso);
+  res.render('admin/payments', {
+    title: res.locals.tr('Cobros', 'Payments'), verify: verify.sort((a, c) => a.since.localeCompare(c.since)), consults,
+    owed: owed.sort((a, c) => a.since.localeCompare(c.since)), toRecord, waiting: waiting.sort((a, c) => a.since.localeCompare(c.since)),
+    recent: got.slice(0, 15), totals, age, team, quien, consultPrice: firm.consultation.dop, ...viewHelpers(res),
+  });
+});
+
 const lawyers = () => all(`SELECT id, name, email FROM users WHERE role = 'admin' ORDER BY id`);
 const dayParam = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : null);
 const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? String(s) : null);

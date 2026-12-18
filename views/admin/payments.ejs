@@ -1,0 +1,81 @@
+<%- include('../partials/top') %>
+<%
+  // Cobros (src/routes/admin-extra.js, GET /admin/cobros)
+  const when = (d) => d === 0 ? tr('hoy', 'today') : d === 1 ? tr('ayer', 'yesterday') : tr(`hace ${d} días`, `${d} days ago`);
+  const what = (k) => ({ full: tr('Pago completo', 'Full payment'), first: tr('Primera mitad', 'First half'), advance: tr('Anticipo', 'Advance'), balance: tr('Saldo', 'Balance') })[k];
+  const monthName = (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString(lang === 'en' ? 'en-US' : 'es-DO', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const sumText = (t) => Object.keys(t).length ? Object.keys(t).map((k) => money(t[k], k)).join(' + ') : money(0, 'DOP');
+  const row = (c, amount, note, act) => { %>
+    <li class="cb-row">
+      <span class="cb-who"><a href="/admin/casos/<%= c.id %>#honorarios"><strong><%= c.client_name %></strong></a><small><%= svcName(c) %> · <%= c.ref %></small></span>
+      <strong class="cb-amt"><%= amount %></strong>
+      <span class="cb-note"><%- note %></span>
+      <% if (act) { %><span class="cb-act"><%- act %></span><% } %>
+    </li>
+  <% };
+  const total = (list) => { const t = {}; list.forEach((c) => { t[c.quote_currency || 'DOP'] = (t[c.quote_currency || 'DOP'] || 0) + c.plan.due; }); return sumText(t); };
+%>
+<section class="wrap section cb-page">
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
+  <h1>💵 <%= tr('Cobros', 'Payments') %></h1>
+  <p class="lead"><%= tr('Primero los comprobantes por verificar; después lo que falta cobrar y lo que ya entró.', 'Receipts to verify first; then what is left to collect and what has come in.') %></p>
+  <% if (team.length > 1) { %>
+    <p class="inbox-who"><%= tr('De', 'From') %>:
+      <a href="/admin/cobros" <%- quien === 'mios' ? 'aria-current="true"' : '' %>><%= tr('mis clientes', 'my clients') %></a> ·
+      <a href="/admin/cobros?quien=todos" <%- quien === 'todos' ? 'aria-current="true"' : '' %>><%= tr('toda la firma', 'the whole firm') %></a></p>
+  <% } %>
+
+  <ul class="pay-sum cb-sum">
+    <li class="<%= verify.length + consults.length ? 'is-due' : 'is-paid' %>"><small><%= tr('Comprobantes por verificar', 'Receipts to verify') %></small><strong><%= verify.length + consults.length %></strong></li>
+    <% totals.forEach((t, i) => { %><li class="<%= i ? '' : 'is-paid' %>"><small><%= i ? tr('Cobrado el mes pasado', 'Collected last month') : tr('Cobrado este mes', 'Collected this month') %> · <%= monthName(t.m) %></small><strong><%= sumText(t.t) %></strong><% if (t.consults) { %><small>+ <%= t.consults %> <%= t.consults === 1 ? tr('consulta pagada', 'paid consultation') : tr('consultas pagadas', 'paid consultations') %> (<%= money(t.consults * consultPrice, 'DOP') %>)</small><% } %></li><% }) %>
+  </ul>
+
+  <section class="panel cb-block" aria-labelledby="cb-v">
+    <h2 id="cb-v">📨 <%= tr('Comprobantes por verificar', 'Receipts to verify') %></h2>
+    <% if (!verify.length && !consults.length) { %><p class="empty"><%= tr('Ninguno. Cuando un cliente suba un comprobante, aparece aquí.', 'None. When a client uploads a receipt, it appears here.') %></p><% } %>
+    <ul class="cb-list">
+      <% verify.forEach((c) => { row(c, money(c.plan.due, c.quote_currency),
+           (c.plan.phase === 'balance' ? tr('Saldo', 'Balance') : what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full')) + ' · ' + tr('subido', 'uploaded') + ' ' + when(age(c.since))
+           + (c.receipt ? ' · <a href="/portal/archivos/' + c.receipt.id + '" target="_blank" rel="noopener">' + tr('Abrir comprobante', 'Open receipt') + '</a>' : ''),
+           '<form method="post" action="/admin/casos/' + c.id + '/pago">' + csrfField + '<input type="hidden" name="back" value="cobros"><button class="btn btn-small" type="submit">✅ ' + tr('Confirmar pago', 'Confirm payment') + '</button></form>'); }) %>
+      <% consults.forEach((k) => { %>
+      <li class="cb-row">
+        <span class="cb-who"><strong><%= k.client_name %></strong><small><%= tr('Consulta', 'Consultation') %> · <%= fmtDateTime(k.starts_at) %></small></span>
+        <strong class="cb-amt"><%= money(consultPrice, 'DOP') %></strong>
+        <span class="cb-note"><%= tr('subido', 'uploaded') %> <%= when(age(k.receipt_at || k.created_at)) %></span>
+        <span class="cb-act"><a class="btn btn-small" href="/admin/consultas#k-<%= k.id %>"><%= tr('Verificar en Consultas', 'Verify in Consultations') %></a></span>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="hint"><%= tr('Confirme solo cuando el dinero esté en la cuenta de la firma. Al confirmar, el cliente recibe un aviso sin montos; si fue un error, se deshace desde el caso.', 'Confirm only once the money is in the firm’s account. On confirming, the client gets a notice without amounts; if it was a mistake, undo it from the case.') %></p>
+  </section>
+
+  <section class="panel cb-block" aria-labelledby="cb-o">
+    <h2 id="cb-o">⏳ <%= tr('Saldos por cobrar', 'Balances to collect') %><% if (owed.length) { %> · <%= total(owed) %><% } %></h2>
+    <% if (!owed.length) { %><p class="empty"><%= tr('Ningún saldo pendiente.', 'No balance pending.') %></p><% } %>
+    <ul class="cb-list"><% owed.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), (c.plan.advance ? tr('Saldo sobre lo recuperado', 'Balance on the amount recovered') : tr('Segunda mitad, caso terminado', 'Second half, case finished')) + ' · ' + when(age(c.since))); }) %></ul>
+  </section>
+
+  <% if (toRecord.length) { %>
+  <section class="panel cb-block" aria-labelledby="cb-r">
+    <h2 id="cb-r">🧾 <%= tr('Anote lo recuperado', 'Record the amount recovered') %></h2>
+    <p class="hint"><%= tr('Casos de porcentaje terminados: sin el monto no se puede calcular el saldo.', 'Finished percentage cases: without the amount, the balance cannot be worked out.') %></p>
+    <ul class="cb-list"><% toRecord.forEach((c) => { row(c, c.plan.pct + '%', tr('Anticipo pagado', 'Advance paid') + ': ' + money(c.plan.first, c.quote_currency)); }) %></ul>
+  </section>
+  <% } %>
+
+  <section class="panel cb-block" aria-labelledby="cb-w">
+    <h2 id="cb-w">🤝 <%= tr('Contrataron y aún no pagan', 'Hired, not paid yet') %><% if (waiting.length) { %> · <%= total(waiting) %><% } %></h2>
+    <% if (!waiting.length) { %><p class="empty"><%= tr('Nadie.', 'No one.') %></p><% } %>
+    <ul class="cb-list"><% waiting.forEach((c) => { row(c, money(c.plan.due, c.quote_currency), what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full') + ' · ' + tr('contrató', 'hired') + ' ' + when(age(c.since))); }) %></ul>
+    <p class="hint"><%= tr('Leo le pide el pago al cliente cuando tiene todo lo necesario para empezar.', 'Leo asks the client for the payment once he has everything needed to start.') %></p>
+  </section>
+
+  <section class="panel cb-block" aria-labelledby="cb-g">
+    <h2 id="cb-g">✅ <%= tr('Pagos confirmados recientes', 'Recently confirmed payments') %></h2>
+    <% if (!recent.length) { %><p class="empty"><%= tr('Todavía ninguno.', 'None yet.') %></p><% } %>
+    <ul class="cb-list"><% recent.forEach((g) => { row(g.c, money(g.amount, g.c.quote_currency), what(g.what) + ' · ' + fmtDate(g.at)); }) %></ul>
+  </section>
+  <p class="hint"><%= tr('Solo honorarios de la firma. Los impuestos y tasas del Estado no se cuentan aquí.', 'Firm fees only. Government taxes and fees are not counted here.') %></p>
+</section>
+<%- include('../partials/bottom') %>

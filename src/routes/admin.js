@@ -246,8 +246,11 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
     cases.addEvent(c.id, 'paid');
     if (c.status === 'quoted') cases.addEvent(c.id, 'status', { status: 'in_progress' });
     notify(c.client_email, 'payment_confirmed', { ref: c.ref, caseId: c.id });
-    res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo aquí mismo.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it right here.');
+    if (req.body.back === 'cobros') res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo en el caso.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it on the case.');
+    else res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo aquí mismo.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it right here.');
   }
+  // From the Cobros page the lawyer goes on to the next receipt; the case page keeps the undo button.
+  if (req.body.back === 'cobros') return res.redirect('/admin/cobros');
   res.redirect(back(req, '#honorarios'));
 });
 

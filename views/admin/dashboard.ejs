@@ -98,11 +98,12 @@
           <li><span><%= label %></span><strong><%= n %></strong><% if (top) { %><small><%= Math.round(n * 100 / top) %>%</small><% } %></li>
         <% }) %>
       </ol>
-      <% if (owed) { %><p class="hint"><%= tr('Saldos por cobrar de casos terminados', 'Balances owed on finished cases') %>: <strong><%= owed %></strong></p><% } %>
+      <% if (owed) { %><p class="hint"><a href="/admin/cobros"><%= tr('Saldos por cobrar de casos terminados', 'Balances owed on finished cases') %></a>: <strong><%= owed %></strong></p><% } %>
       </details>
       <p class="quick-links">
         <a class="btn btn-ghost" href="/admin/casos?limpiar=1">🗂️ <%= tr('Todos los casos', 'All cases') %></a>
         <a class="btn btn-ghost" href="/admin/plantillas">📄 <%= tr('Plantillas', 'Templates') %></a>
+        <a class="btn btn-ghost" href="/admin/cobros">💵 <%= tr('Cobros', 'Payments') %></a>
         <a class="btn btn-ghost" href="/admin/prueba-video">🎥 <%= tr('Probar videollamadas', 'Test video calls') %></a>
       </p>
     </aside>

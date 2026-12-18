@@ -1225,3 +1225,23 @@ test('Mis pagos: each fee with what is confirmed and what is due, and nothing of
   await other.post('/empezar', intake('pagos-otro@test.local'));
   assert.doesNotMatch(await (await other.get('/portal/pagos')).text(), new RegExp(`/portal/casos/${id}`));
 });
+
+test('Cobros: a reported receipt waits on the lawyer, confirming it from there returns to the page and counts it as collected', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('cobros@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  await c.post(`${caseUrl}/aceptar`, { currency: 'DOP' });
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let html = await (await law.get('/admin/cobros')).text();
+  assert.match(html, new RegExp(`Contrataron y aún no pagan[^]*/admin/casos/${id}#honorarios`));
+  await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
+  html = await (await law.get('/admin/cobros')).text();
+  assert.match(html, new RegExp(`Comprobantes por verificar</h2>[^]*action="/admin/casos/${id}/pago"`));
+  const res = await law.post(`/admin/casos/${id}/pago`, { back: 'cobros' });
+  assert.equal(res.headers.get('location'), '/admin/cobros');
+  html = await (await law.get('/admin/cobros')).text();
+  assert.match(html, /Cobrado este mes[^<]*<\/small><strong>RD\$[1-9]/);
+  assert.match(html, /Pagos confirmados recientes[^]*Primera mitad/);
+  assert.equal((await c.get('/admin/cobros')).status === 200, false);
+});
