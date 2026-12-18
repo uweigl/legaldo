@@ -1154,6 +1154,33 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   }
 })();
 
+// ---------- Despacho: the Mensajes count stays current while the office is open ----------
+(function () {
+  const link = document.querySelector('a[data-pulse]');
+  if (!link || !window.fetch) return;
+  const url = link.dataset.pulse, sr = link.dataset.pulseSr || '';
+  const base = document.title.replace(/^\(\d+\) /, '');
+  const paint = (n) => {
+    document.querySelectorAll('a[href="/admin/mensajes"]').forEach((a) => {
+      let dot = a.querySelector('.dot-count');
+      if (!n) { if (dot) dot.remove(); return; }
+      if (!dot) { dot = document.createElement('span'); dot.className = 'dot-count' + (a === link ? ' dot-inline' : ''); if (a === link) a.append(' '); a.append(dot); }
+      dot.textContent = n; const s2 = document.createElement('span'); s2.className = 'sr-only'; s2.textContent = ' ' + sr; dot.append(s2);
+    });
+    document.title = (n ? '(' + n + ') ' : '') + base;
+  };
+  const tick = () => {
+    if (document.hidden) return;
+    fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null))
+      .then((j) => { if (j && typeof j.inbox === 'number') paint(j.inbox); })
+      .catch(() => {});
+  };
+  const shown = link.querySelector('.dot-count'); if (shown) paint(parseInt(shown.textContent, 10) || 0);
+  setInterval(tick, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+})();
+
 // ---------- Live conversation on the case page ----------
 (function () {
   const list = document.querySelector('[data-thread]');

@@ -61,7 +61,7 @@
       <% if (user && user.role === 'admin') { %>
         <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases', 'Fälle') %></a>
-        <a href="/admin/mensajes" <%- /^\/admin\/(mensajes|respuestas)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Mensajes', 'Messages', 'Nachrichten') %><% if (locals.inboxCount) { %> <span class="dot-count dot-inline"><%= inboxCount %><span class="sr-only"> <%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %></span></span><% } %></a>
+        <a href="/admin/mensajes" data-pulse="/admin/pulso.json" data-pulse-sr="<%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %>" <%- /^\/admin\/(mensajes|respuestas)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Mensajes', 'Messages', 'Nachrichten') %><% if (locals.inboxCount) { %> <span class="dot-count dot-inline"><%= inboxCount %><span class="sr-only"> <%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %></span></span><% } %></a>
         <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar', 'Kalender') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations', 'Beratungen') %></a>
         <a href="/admin/cobros" <%- path === '/admin/cobros' ? 'aria-current="page"' : '' %>><%= tr('Cobros', 'Payments', 'Zahlungen') %></a>

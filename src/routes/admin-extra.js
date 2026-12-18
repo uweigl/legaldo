@@ -344,6 +344,11 @@ r.get('/cobros', (req, res) => {
   });
 });
 
+// The open Despacho asks every minute or so: conversations waiting, so the badge and the tab title stay current.
+r.get('/pulso.json', (req, res) => {
+  res.set('Cache-Control', 'no-store').json({ inbox: require('../inbox').inboxFor(req.user) });
+});
+
 const lawyers = () => all(`SELECT id, name, email FROM users WHERE role = 'admin' ORDER BY id`);
 const dayParam = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : null);
 const timeParam = (s) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(s || '')) ? String(s) : null);

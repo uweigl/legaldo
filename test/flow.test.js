@@ -1256,3 +1256,14 @@ test('pre-hire wording: a case not hired yet never says "su abogado" outside the
   await c.post(`${caseUrl}/mensajes`, { body: 'Hola' });
   assert.doesNotMatch(await (await c.get(caseUrl)).text(), /Mensajes con su abogado/);
 });
+
+test('Despacho pulse: the waiting-conversation count is available as JSON for lawyers only', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('pulso@test.local'))).headers.get('location').split('#')[0];
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const before = (await (await law.get('/admin/pulso.json')).json()).inbox;
+  await c.post(`${caseUrl}/mensajes`, { body: '¿Me confirma que recibió todo?' });
+  assert.equal((await (await law.get('/admin/pulso.json')).json()).inbox, before + 1);
+  assert.notEqual((await c.get('/admin/pulso.json')).status, 200);
+});

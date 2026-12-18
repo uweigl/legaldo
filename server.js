@@ -55,13 +55,7 @@ function pendingFor(user) {
       OR EXISTS (SELECT 1 FROM documents d WHERE d.case_id = c.id AND d.sign_requested = 1 AND d.signed_at IS NULL))`, user.id).n;
 }
 // Lawyers: conversations whose last word is the client's, on cases that are theirs (or nobody's yet).
-function inboxFor(user) {
-  if (!user || user.role !== 'admin') return 0;
-  return require('./src/db').get(`SELECT COUNT(*) AS n FROM cases c
-      JOIN messages m ON m.id = (SELECT MAX(x.id) FROM messages x WHERE x.case_id = c.id)
-      JOIN users au ON au.id = m.author_id
-     WHERE au.role <> 'admin' AND (c.msg_settled_id IS NULL OR c.msg_settled_id < m.id) AND (c.lawyer_id IS NULL OR c.lawyer_id = ?)`, user.id).n;
-}
+const { inboxFor } = require('./src/inbox');
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: sec.PROD ? '1d' : 0 }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 
