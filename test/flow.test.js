@@ -141,6 +141,8 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, /RD\$50,000/);
   assert.match(html, /Contratar no cobra nada/);
   assert.equal(get('SELECT status AS s FROM cases WHERE id = ?', caseId).s, 'quoted');
+  // While deciding, the first document's upload box is right in Leo's card
+  assert.match(html, /class="leo-pre-docs"[\s\S]*?<form method="post" action="\/portal\/casos\/\d+\/documentos" enctype="multipart\/form-data"[^>]*>\s*<input type="hidden" name="_csrf" value="[^"]+"><input type="hidden" name="slot" value="0">/);
 
   // Validation: weak password and duplicate email are refused
   res = await browser().post('/empezar', { ...intake('weak@test.local'), password: 'short' });
