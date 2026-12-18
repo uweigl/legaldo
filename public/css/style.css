@@ -6130,3 +6130,6 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .np-group legend { padding: 0 0.3rem; }
 .np-group legend .hint { display: block; font-weight: 400; margin: 0.1rem 0 0; }
 .np-group .check { margin: 0.3rem 0 0; }
+/* Sign in with a code: the six digits large and spaced */
+.lc-code { font-size: 1.6rem; letter-spacing: 0.35em; max-width: 11rem; font-variant-numeric: tabular-nums; }
+.lc-alt { margin-top: 1.2rem; }

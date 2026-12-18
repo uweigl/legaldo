@@ -24,6 +24,7 @@
     <div><button class="btn btn-large" type="submit"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></button></div>
   </form>
   <p><%= tr('¿Primera vez aquí?', 'First time here?', 'Zum ersten Mal hier?') %> <a href="/registro<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Cree su cuenta', 'Create your account', 'Erstellen Sie Ihr Konto') %></a> <%= tr('o', 'or', 'oder') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case', 'beginnen Sie Ihren Fall') %></a> <%= tr('(la cuenta se crea en el mismo paso)', '(the account is created in the same step)', '(das Konto wird im selben Schritt erstellt)') %>.</p>
+  <p class="lc-alt">✉️ <a href="/ingresar/codigo<%= next ? '?next=' + encodeURIComponent(next) : '' %>" data-lc-link><strong><%= tr('Ingresar sin contraseña, con un código a su correo', 'Sign in without a password, with a code sent to your email', 'Ohne Passwort anmelden, mit einem Code per E-Mail') %></strong></a></p>
   <p><a href="/recuperar"><%= tr('¿Olvidó su contraseña?', 'Forgot your password?', 'Passwort vergessen?') %></a></p>
 </section>
 <%- include('partials/bottom') %>

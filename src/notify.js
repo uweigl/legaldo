@@ -189,6 +189,11 @@ const T = {
     en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your Digital Office.'],
     de: [() => 'Ihre Beratung wurde abgesagt', () => 'Ihre Beratung wurde abgesagt. Sie können in Ihrem Digitalen Büro eine neue buchen.'],
   },
+  login_code: {
+    es: [(p) => `Su código para ingresar: ${p.code}`, (p) => `Su código para ingresar a su Oficina Digital es ${p.code}. Vale 15 minutos y sirve una sola vez. Si usted no lo pidió, ignore este correo: nadie puede entrar sin él.`],
+    en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],
+    de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Ihr Code für die Anmeldung bei Ihrem Digitalen Büro lautet ${p.code}. Er gilt 15 Minuten und nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne ihn kann sich niemand anmelden.`],
+  },
   password_reset: {
     es: [
       () => 'Restablecer su contraseña',
@@ -232,8 +237,8 @@ function notify(to, key, p = {}) {
   ].join('\n');
 
   // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
-  // A password reset stays email only: it is a link for whoever holds the mailbox.
-  if (u && key !== 'password_reset' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
+  // A password reset or a sign-in code stays email only: it is for whoever holds the mailbox.
+  if (u && key !== 'password_reset' && key !== 'login_code' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
   // The client turned this kind of notice off by email (Mi cuenta → Avisos).
   if (u && !prefs.allowed(u, key, 'email')) return;
   if (TEST) return void outbox.push({ to, key, subject, text, url });

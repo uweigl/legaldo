@@ -482,6 +482,35 @@ test('a client can turn off optional notices by email; the important ones still 
   assert.ok(outbox.slice(sent).some((m) => m.to === 'quiet@test.local' && m.key === 'password_reset'));
 });
 
+test('sign in without a password: a 6-digit code by email, once, with few tries', async () => {
+  const { outbox } = require('../src/notify');
+  await browser().post('/registro', { ...account('codigo@test.local'), consent: 'on' });
+  const v = browser();
+  let sent = outbox.length;
+  let res = await v.post('/ingresar/codigo', { email: 'nadie@test.local' });
+  assert.equal(res.status, 200);                                                   // same answer, nothing sent
+  assert.equal(outbox.length, sent);
+  res = await v.post('/ingresar/codigo', { email: 'codigo@test.local', next: '/portal/pagos' });
+  assert.match(await res.text(), /name="code"/);
+  const mail = outbox.at(-1);
+  assert.equal(mail.key, 'login_code');
+  const code = /(\d{6})/.exec(mail.subject)[1];
+  assert.doesNotMatch(mail.text, /RD\$/);
+  res = await v.post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code: code === '000000' ? '111111' : '000000' });
+  assert.equal(res.status, 401);
+  res = await v.post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code, next: '/portal/pagos' });
+  assert.equal(res.headers.get('location'), '/portal/pagos');
+  assert.equal((await v.get('/portal')).status, 200);
+  // used once
+  assert.equal((await browser().post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code })).status, 401);
+  // five wrong tries end a code
+  await v.post('/ingresar/codigo', { email: 'codigo@test.local' });
+  const code2 = /(\d{6})/.exec(outbox.at(-1).subject)[1], bad = code2 === '123456' ? '654321' : '123456';
+  for (let i = 0; i < 5; i++) await browser().post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code: bad });
+  assert.equal((await browser().post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code: code2 })).status, 401);
+  assert.match(await (await browser().get('/ingresar')).text(), /href="\/ingresar\/codigo"/);
+});
+
 test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
