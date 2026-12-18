@@ -1,0 +1,44 @@
+<%- include('../partials/top') %>
+<%
+  // Opiniones (src/routes/admin-extra.js, GET /admin/opiniones): what clients said when their case was completed.
+  const faces = ['😞', '🙁', '😐', '🙂', '😄'];
+  const avgText = avg == null ? '—' : avg.toFixed(1).replace('.', lang === 'en' ? '.' : ',');
+%>
+<section class="wrap section fb-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>⭐ <%= tr('Opiniones de los clientes', 'Client opinions') %></h1>
+  <p class="lead"><%= tr('Al completar un caso, el cliente puede calificarlo de 1 a 5 y dejar un comentario. Solo la firma lo lee; no se publica.', 'When a case is completed, the client can rate it from 1 to 5 and leave a comment. Only the firm reads it; it is not published.') %></p>
+
+  <% if (!n) { %>
+    <div class="panel empty-state"><p><%= tr('Todavía no hay opiniones. Llegan cuando un caso pasa a «Completado».', 'No opinions yet. They come in when a case moves to “Completed”.') %></p></div>
+  <% } else { %>
+  <div class="fb-summary">
+    <div class="panel fb-avg"><p class="fb-big"><%= avgText %><small>/5</small></p>
+      <p class="hint"><%= n === 1 ? tr('1 opinión', '1 opinion') : tr(n + ' opiniones', n + ' opinions') %> · <%= (finished === 1 ? tr('de 1 caso completado', 'from 1 completed case') : tr('de ' + finished + ' casos completados', 'from ' + finished + ' completed cases')) %></p></div>
+    <div class="panel">
+      <ul class="fb-dist">
+        <% dist.forEach((d) => { %><li><span class="fb-dist-s"><span aria-hidden="true"><%= faces[d.s - 1] %></span> <%= d.s %></span><meter min="0" max="<%= n %>" value="<%= d.n %>" aria-label="<%= d.s %>/5"></meter><span class="fb-dist-n"><%= d.n %></span></li><% }) %>
+      </ul>
+    </div>
+    <% if (Object.keys(byLawyer).length > 1) { %>
+    <div class="panel"><h2 class="fb-h"><%= tr('Por abogado', 'By lawyer') %></h2>
+      <ul class="plain fb-lawyers"><% Object.keys(byLawyer).forEach((k) => { const x = byLawyer[k]; %><li><%= k %> · <strong><%= (x.sum / x.n).toFixed(1) %></strong> <small>(<%= x.n %>)</small></li><% }) %></ul></div>
+    <% } %>
+  </div>
+
+  <ul class="fb-list">
+    <% rows.forEach((x) => { const low = x.score <= 2; %>
+    <li class="panel fb-item fb-s<%= x.score %><%= low && !x.followed_at ? ' fb-open' : '' %>" id="op-<%= x.case_id %>">
+      <p class="fb-score"><span aria-hidden="true"><%= faces[x.score - 1] %></span> <strong><%= x.score %>/5</strong> · <%= fmtDate(x.created_at) %></p>
+      <p class="fb-who"><a href="/admin/clientes/<%= x.client_id %>"><strong><%= x.client_name %></strong></a> · <a href="/admin/casos/<%= x.case_id %>"><%= svc(x.service_id) %> · <%= x.ref %></a><% if (x.lawyer_name) { %> · <%= x.lawyer_name %><% } %></p>
+      <% if (x.comment) { %><blockquote class="fb-comment"><%= x.comment %></blockquote><% } %>
+      <% if (low) { %>
+        <% if (x.followed_at) { %><p class="hint">✓ <%= tr('Se habló con el cliente el', 'Talked to the client on') %> <%= fmtDate(x.followed_at) %></p>
+        <% } else { %><form method="post" action="/admin/opiniones/<%= x.id %>/atendida" class="fb-follow"><%- csrfField %><span class="hint"><%= tr('Leo le puso una llamada en su plan.', 'Leo put a call in your plan.') %></span> <button class="btn btn-small" type="submit"><%= tr('Ya hablé con el cliente', 'I talked to the client') %></button></form><% } %>
+      <% } %>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

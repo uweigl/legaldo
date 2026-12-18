@@ -139,6 +139,7 @@
       <section class="panel" id="estado" data-c6-pane="estado">
         <h2>🚦 <%= tr('Estado del caso', 'Case status') %></h2>
         <p class="c6-state"><span class="badge badge-<%= c.status %>"><span aria-hidden="true"><%= STATUS_ICON[c.status] %></span> <%= caseLabel(c) %></span></p>
+        <% if (c.feedback) { %><p class="fb-line fb-s<%= c.feedback.score %>"><a href="/admin/opiniones#op-<%= c.id %>">⭐ <%= tr('Opinión del cliente', 'Client’s opinion') %>: <strong><%= c.feedback.score %>/5</strong></a><% if (c.feedback.comment) { %> · «<%= c.feedback.comment %>»<% } %></p><% } %>
         <details class="c6-fold" data-c6-auto><summary><%= tr('Cambiar el estado o dejar una nota', 'Change the status or leave a note') %></summary>
         <form method="post" action="<%= base %>/estado" class="stack" data-ux6-status data-current="<%= c.status %>" data-client="<%= c.client_name %>">
           <%- csrfField %>

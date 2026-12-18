@@ -28,6 +28,25 @@
     <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
   <% } %>
+  <% if (c.status === 'completed') { const faces = [['😞', 'Muy mal', 'Very poor', 'Sehr schlecht'], ['🙁', 'Mal', 'Poor', 'Schlecht'], ['😐', 'Regular', 'Okay', 'Mittel'], ['🙂', 'Bien', 'Good', 'Gut'], ['😄', 'Excelente', 'Excellent', 'Ausgezeichnet']]; %>
+  <section class="panel fb-client" id="opinion" aria-labelledby="opinion-h">
+    <% if (c.feedback) { const f = faces[c.feedback.score - 1]; %>
+      <h2 id="opinion-h"><%= tr('Gracias por su opinión', 'Thank you for your opinion', 'Danke für Ihre Meinung') %></h2>
+      <p><span aria-hidden="true"><%= f[0] %></span> <%= tr(f[1], f[2], f[3]) %><% if (c.feedback.comment) { %> · «<%= c.feedback.comment %>»<% } %></p>
+    <% } else { %>
+      <h2 id="opinion-h"><%= tr('¿Cómo le fue con nosotros?', 'How did it go with us?', 'Wie war es mit uns?') %></h2>
+      <form method="post" action="/portal/casos/<%= c.id %>/opinion" class="stack"><%- csrfField %>
+        <fieldset class="fb-faces"><legend class="sr-only"><%= tr('Su calificación', 'Your rating', 'Ihre Bewertung') %></legend>
+          <% faces.forEach((f, i) => { %><label><input type="radio" name="score" value="<%= i + 1 %>" required><span><b aria-hidden="true"><%= f[0] %></b><%= tr(f[1], f[2], f[3]) %></span></label><% }) %>
+        </fieldset>
+        <label for="fb-comment"><%= tr('¿Algo que quiera contarnos?', 'Anything you would like to tell us?', 'Möchten Sie uns etwas sagen?') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+        <textarea id="fb-comment" name="comment" rows="3" maxlength="2000"></textarea>
+        <p class="hint"><%= tr('Solo la lee la firma. No se publica.', 'Only the firm reads it. It is not published.', 'Nur die Kanzlei liest sie. Sie wird nicht veröffentlicht.') %></p>
+        <div><button class="btn" type="submit"><%= tr('Enviar mi opinión', 'Send my opinion', 'Meine Meinung senden') %></button></div>
+      </form>
+    <% } %>
+  </section>
+  <% } %>
   <% if (c.status !== 'closed') { %>
   <p class="case-where"><strong tabindex="0" class="tip-txt" data-tip="<%= tr('Su caso pasa por estos pasos, uno detrás de otro. Leo marca dónde está ahora.', 'Your case goes through these steps, one after another. Leo marks where it is now.', 'Ihr Fall durchläuft diese Schritte nacheinander. Leo zeigt, wo er gerade steht.') %>"><%= tr('Paso ' + (Math.min(step, STEPS.length - 1) + 1) + ' de ' + STEPS.length, 'Step ' + (Math.min(step, STEPS.length - 1) + 1) + ' of ' + STEPS.length, 'Schritt ' + (Math.min(step, STEPS.length - 1) + 1) + ' von ' + STEPS.length) %></strong> <%= tr('del proceso', 'of the process', 'des Verfahrens') %>
     <span class="mini-bar" aria-hidden="true"><% STEPS.forEach((x, i) => { %><i class="<%= i <= step || c.status === 'completed' ? 'on' : '' %>"></i><% }) %></span></p>

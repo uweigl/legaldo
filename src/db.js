@@ -293,6 +293,16 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
   reminded_at TEXT
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
+// The client's opinion when a case is completed: 1 to 5 and an optional comment. Only the firm reads it.
+// followed_at: a lawyer talked to the client about a low score (Leo plans that call, src/workday.js).
+db.exec(`CREATE TABLE IF NOT EXISTS case_feedback (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL UNIQUE REFERENCES cases(id) ON DELETE CASCADE,
+  score INTEGER NOT NULL,
+  comment TEXT,
+  created_at TEXT NOT NULL,
+  followed_at TEXT
+)`);
 // Read receipts: the last message id each side has had on screen, and when.
 addColumn('cases', 'client_read_id', 'INTEGER');
 addColumn('cases', 'client_read_at', 'TEXT');

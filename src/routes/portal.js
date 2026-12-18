@@ -362,6 +362,19 @@ r.post('/casos/:id/monto-pagado', ownCase, (req, res) => {
   res.redirect(back);
 });
 
+// The client's opinion of a completed case: once, 1 to 5 and an optional comment. Only the firm reads it.
+r.post('/casos/:id/opinion', ownCase, (req, res) => {
+  const c = req.case, score = Number(req.body.score);
+  if (c.status !== 'completed' || get('SELECT 1 AS x FROM case_feedback WHERE case_id = ?', c.id)) return res.redirect(`/portal/casos/${c.id}#opinion`);
+  if (!(score >= 1 && score <= 5 && Number.isInteger(score))) {
+    res.flash('error', 'Elija una de las cinco caras.', 'Choose one of the five faces.', 'Wählen Sie eines der fünf Gesichter.');
+    return res.redirect(`/portal/casos/${c.id}#opinion`);
+  }
+  run('INSERT INTO case_feedback (case_id, score, comment, created_at) VALUES (?,?,?,?)', c.id, score, String(req.body.comment || '').trim().slice(0, 2000) || null, now());
+  res.flash('ok', '¡Gracias! Su opinión nos ayuda a trabajar mejor.', 'Thank you! Your opinion helps us work better.', 'Vielen Dank! Ihre Meinung hilft uns, besser zu arbeiten.');
+  res.redirect(`/portal/casos/${c.id}#opinion`);
+});
+
 r.post('/casos/:id/aceptar', ownCase, (req, res) => {
   const c = req.case;
   if (c.quote_amount && !c.quote_accepted_at) {

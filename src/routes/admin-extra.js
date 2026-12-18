@@ -91,6 +91,8 @@ function loadCases() {
             (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
             (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
             (SELECT COUNT(*) FROM case_steps s WHERE s.case_id = c.id) AS plan_n,
+            (SELECT f.score FROM case_feedback f WHERE f.case_id = c.id) AS fb_score,
+            (SELECT f.followed_at FROM case_feedback f WHERE f.case_id = c.id) AS fb_followed,
             (SELECT COUNT(*) FROM case_steps s WHERE s.case_id = c.id AND s.done_at IS NOT NULL) AS plan_done,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
@@ -643,6 +645,25 @@ r.get('/clientes', (req, res) => {
     nuevo: (a, c) => c.id - a.id,
   }[orden]);
   res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
+});
+
+// ---------- opinions: what clients said when their case was completed ----------
+r.get('/opiniones', (req, res) => {
+  const rows = all(`SELECT f.*, c.ref, c.service_id, c.lawyer_id, u.id AS client_id, u.name AS client_name, l.name AS lawyer_name
+    FROM case_feedback f JOIN cases c ON c.id = f.case_id JOIN users u ON u.id = c.user_id LEFT JOIN users l ON l.id = c.lawyer_id
+    ORDER BY (f.score <= 2 AND f.followed_at IS NULL) DESC, f.id DESC LIMIT 300`);
+  const n = rows.length, avg = n ? rows.reduce((s, x) => s + x.score, 0) / n : null;
+  const dist = [5, 4, 3, 2, 1].map((s) => ({ s, n: rows.filter((x) => x.score === s).length }));
+  const byLawyer = {};
+  for (const x of rows) { const k = x.lawyer_name || '—'; (byLawyer[k] = byLawyer[k] || { n: 0, sum: 0 }); byLawyer[k].n++; byLawyer[k].sum += x.score; }
+  const finished = get(`SELECT COUNT(*) AS n FROM cases WHERE status = 'completed'`).n;
+  res.render('admin/opinions', { title: res.locals.tr('Opiniones', 'Opinions'), rows, n, avg, dist, byLawyer, finished, svc: (id) => (services.allById[id] ? res.locals.L(services.allById[id].name) : id) });
+});
+
+r.post('/opiniones/:id/atendida', (req, res) => {
+  run('UPDATE case_feedback SET followed_at = ? WHERE id = ? AND followed_at IS NULL', now(), Number(req.params.id));
+  res.flash('ok', 'Anotado: ya habló con el cliente.', 'Noted: you talked to the client.');
+  res.redirect('/admin/opiniones');
 });
 
 // ---------- one client ----------

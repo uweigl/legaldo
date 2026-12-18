@@ -98,6 +98,10 @@ function caseTasks(c, today, blocked) {
   } else if (c.news && c.turn !== 'done') {
     add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: b('Revise la novedad', 'Look at the update'), href: href(''), due: today, mins: 3, pri: 4 });
   }
+  // A client who rated the finished case 1 or 2: Leo plans a call, until a lawyer notes it was made.
+  if (c.fb_score && c.fb_score <= 2 && !c.fb_followed) {
+    add({ key: `fb:${c.id}`, kind: 'feedback', asap: true, icon: '📞', title: b(`Llame al cliente: calificó el caso con ${c.fb_score} de 5`, `Call the client: they rated the case ${c.fb_score} out of 5`), href: '/admin/opiniones#op-' + c.id, due: today, mins: 15, pri: 2 });
+  }
   if (c.turn === 'client' && c.quiet) {
     add({ key: `nudge:${c.id}`, kind: 'nudge', icon: '✉️', title: b(`Escríbale: ${c.days} días sin movimiento`, `Write to them: ${c.days} days without activity`), href: href('#mensajes'), due: addDays(lastClient, RULES.quietDays), mins: 5, pri: 7, optional: true });
   }

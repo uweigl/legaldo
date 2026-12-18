@@ -87,6 +87,7 @@ function loadCase(id) {
   c.events = all('SELECT * FROM case_events WHERE case_id = ? ORDER BY id DESC', id);
   c.steps = all('SELECT * FROM case_steps WHERE case_id = ? ORDER BY pos, id', id);
   c.dates = require('./case-dates').forCase(id);
+  c.feedback = get('SELECT * FROM case_feedback WHERE case_id = ?', id) || null;
   c.messages = all(
     `SELECT m.*, u.name AS author_name, u.role AS author_role FROM messages m JOIN users u ON u.id = m.author_id
       WHERE m.case_id = ? ORDER BY m.id`,

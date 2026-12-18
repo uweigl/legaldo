@@ -1309,6 +1309,43 @@ test('en trámite: the lawyer notes the file is with an outside office; the case
   assert.equal(get('SELECT outside_at FROM cases WHERE id = ?', id).outside_at, null);
 });
 
+test('opinions: a completed case asks the client once for 1–5; the firm reads it, and a low score puts a call in Leo’s plan', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('opinion@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const other = browser();
+  await other.post('/empezar', intake('otro-opinion@test.local'));
+  // Not completed yet: no question, and a post is ignored.
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /id="opinion"/);
+  await c.post(`${caseUrl}/opinion`, { score: '5' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_feedback WHERE case_id = ?', id).n, 0);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.post(`/admin/casos/${id}/estado`, { status: 'completed' });
+  assert.match(await (await c.get(caseUrl)).text(), /id="opinion"[^]*name="score"/);
+  // Another client cannot rate it; a score outside 1–5 is refused.
+  await other.post(`${caseUrl}/opinion`, { score: '1' });
+  await c.post(`${caseUrl}/opinion`, { score: '9' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_feedback WHERE case_id = ?', id).n, 0);
+  await c.post(`${caseUrl}/opinion`, { score: '2', comment: 'Tardaron en responder' });
+  await c.post(`${caseUrl}/opinion`, { score: '5' }); // once only
+  assert.equal(get('SELECT score FROM case_feedback WHERE case_id = ?', id).score, 2);
+  assert.match(await (await c.get(caseUrl)).text(), /Gracias por su opinión[^]*Tardaron en responder/);
+  // The firm's page, the case page, and Leo's plan.
+  const page = await (await law.get('/admin/opiniones')).text();
+  assert.match(page, new RegExp(`id="op-${id}"[^]*2/5[^]*Tardaron en responder[^]*Ya hablé con el cliente`));
+  assert.match(await (await law.get(`/admin/casos/${id}`)).text(), /Opinión del cliente[^]*2\/5/);
+  const office = require('../src/routes/admin-extra');
+  const today = require('../src/case-dates').todayDR();
+  const tasks = () => require('../src/workday').caseTasks(office.loadCases().find((x) => x.id === id), today, new Set());
+  assert.ok(tasks().some((t) => t.kind === 'feedback'));
+  const fid = get('SELECT id FROM case_feedback WHERE case_id = ?', id).id;
+  await law.post(`/admin/opiniones/${fid}/atendida`);
+  assert.ok(!tasks().some((t) => t.kind === 'feedback'));
+  // Clients cannot open the firm's page.
+  assert.notEqual((await c.get('/admin/opiniones')).status, 200);
+});
+
 test('video calls: short-lived relay passwords follow the TURN REST format, and the check page is for lawyers only', async () => {
   const crypto = require('node:crypto');
   const { turnCredentials } = require('../src/calls');
