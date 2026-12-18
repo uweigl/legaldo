@@ -5810,3 +5810,6 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cb-note { grid-column: 1 / -1; font-size: .9em; color: var(--muted); overflow-wrap: anywhere; }
 .cb-act { grid-column: 1 / -1; }
 .cb-act form { margin: .2rem 0 0; }
+
+/* Bigger taps on client names that are links (Cobros rows, inbox head) */
+.cb-who > a, .inbox-head h2 a { display: inline-block; padding: .6rem 0; margin: -.45rem 0; }
