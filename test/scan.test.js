@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Load the browser script with just enough of a window for it to export its functions.
-const sandbox = { window: {}, matchMedia: () => ({ matches: false }), TextEncoder, Blob, Math, Float32Array, Uint8Array, Uint32Array, Int32Array, Uint8ClampedArray };
+const sandbox = { window: {}, matchMedia: () => ({ matches: false }), TextEncoder, Blob, Math, Float32Array, Uint8Array, Uint32Array, Int32Array, Uint8ClampedArray, Uint16Array };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/scan.js'), 'utf8'), sandbox);
 const S = sandbox.window.LeoScan;
 
@@ -237,4 +237,25 @@ test('scanner finds the true corners of a page with a folded corner and a thumb 
   assert.ok(got, 'found');
   const err = Math.max(...got.map((p, i) => Math.hypot(p[0] * W - quad[i][0], p[1] * H - quad[i][1])));
   assert.ok(err < 3, 'corner error ' + err.toFixed(1) + ' ' + JSON.stringify(got.map((p) => [Math.round(p[0] * W), Math.round(p[1] * H)])));
+});
+
+// Harder photos (test/scan-scenes.js): found on the small preview picture, made exact on the big one, every corner
+// within 9 pixels of 880 (about 1%); nothing found on an empty table. Known limits: on a red-and-white checked cloth
+// the corners are a little off; a page lying on another page with no shadow along most of its edge is taken with the
+// page under it (both look like one paper).
+test('scanner finds the page in hard light and on busy tables, and nothing on an empty one', () => {
+  const { render, shrink, SCENES, W, H } = require('./scan-scenes');
+  const misses = [];
+  for (const sc of SCENES) {
+    const big = render(W, H, sc.q, sc.o), small = shrink(big, W, H, 220, 160);
+    const rough = S.detect(small, 220, 160);
+    if (!sc.q) { if (rough) misses.push(sc.name + ': found a page'); continue; }
+    if (sc.limit === Infinity) continue;
+    if (!rough) { misses.push(sc.name + ': not found'); continue; }
+    const fine = S.refine(big, W, H, rough, 0, { C: S.colours(small, 220, 160), w: 220, h: 160 });
+    const T = sc.q.map((p) => [Math.min(W, Math.max(0, p[0])), Math.min(H, Math.max(0, p[1]))]);
+    const err = Math.min(...[0, 1, 2, 3].map((s) => Math.max(...T.map((p, i) => Math.hypot(fine[(i + s) % 4][0] * W - p[0], fine[(i + s) % 4][1] * H - p[1])))));
+    if (err > (sc.cut ? 40 : sc.limit || 9)) misses.push(sc.name + ': ' + err.toFixed(1) + 'px off');
+  }
+  assert.deepEqual(misses, []);
 });

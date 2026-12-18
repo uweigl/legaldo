@@ -9,7 +9,7 @@
   const FW = 128, FH = 176; // page fingerprint size (see fingerprint)
   const canDT = (() => { try { return !!new DataTransfer(); } catch (e) { return false; } })();
   // for checks in a desktop browser (the functions below are hoisted)
-  window.LeoScan = { detect, refine, trueAspect, pageFormat, fitLine, mrz, inkShare, fingerprint, pageDiff, gutter, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
+  window.LeoScan = { detect, shrinkInto, colours, judge, lineQuads, detectRegion, refine, trueAspect, pageFormat, fitLine, mrz, inkShare, fingerprint, pageDiff, gutter, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
   if (!coarse || !canDT || !window.HTMLCanvasElement) return;
 
   const MAX_PAGES = 20, LONG = 1700, Q = 0.82;
@@ -44,10 +44,257 @@
   const btn = (cls, text, label) => { const b = el('button', cls, text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
 
   // ---------- finding the paper ----------
-  // Paper is bright and has little colour; the table behind it usually is darker or more coloured.
-  // Score each pixel, blur, split with Otsu's threshold, keep the bright region in the middle,
-  // and take its four outermost points along the diagonals as the corners.
+  // Two ways to find it, and a judge. (1) regions: the paper as the bright, colourless region in the middle.
+  // (2) edges: the four longest straight edges of the picture that close a four-sided shape. Uneven light, glare,
+  // a white page on a white table or a bright mug beside it can fool the first; the second does not care about
+  // brightness. Each outline found is then judged by its four sides: along each, the colour just inside must
+  // differ from the colour just outside, as it does at the paper's edge. A thin line (text, tile joints, wood
+  // grain) has the same colour on both sides and does not count. The best-judged outline wins.
   function detect(img, w, h) {
+    const C = colours(img, w, h);
+    // judge them all as they are; then the best few again, each side free to move a few pixels onto the edge
+    // (an outline found from a region or from a crowded set of lines can sit just beside the true edge)
+    const first = lineQuads(C, w, h).map((q) => ({ q, j: judge(C, w, h, q, null, 10) }));
+    first.sort((x, y) => y.j - x.j);
+    const short = first.slice(0, 6);
+    // the region way costs more: only when the edges gave no clear page
+    if (!first.length || first[0].j < 0.9) { const r = detectRegion(img, w, h); if (r) short.push({ q: r, j: 1 }); }
+    let best = null, top = 0;
+    for (const c of short) {
+      if (c.j < 0.12) continue;
+      const out = {}, j = judge(C, w, h, c.q, out);
+      if (j > top) { top = j; best = out.q || c.q; }
+    }
+    detect.last = top;
+    return top >= 0.7 ? best : null;
+  }
+  // How well an outline (corners 0..1) sits on a real edge: for each side, the share of points along it where the
+  // colour just inside differs from the colour just outside, and agrees with its neighbours along the side on which
+  // way it differs. The weakest side counts most: a paper has four. A larger outline, and one over the middle of the
+  // picture, wins a near tie. With `fit`, each side may move up to 3 pixels in or out to where it fits best;
+  // fit.q is then the outline with its sides there. pts: points along each side (28; fewer for a quick look).
+  function judge(C, w, h, qN, fit, pts) {
+    if (!sane(qN, w / h)) return 0;
+    const q = qN.map((p) => [p[0] * w, p[1] * h]);
+    // a page seen from above has corners near 90°; a sharp one (under about 63°) counts against the outline
+    let sq = 1;
+    for (let i = 0; i < 4; i++) {
+      const a = q[(i + 3) % 4], b = q[i], c = q[(i + 1) % 4], v1 = [a[0] - b[0], a[1] - b[1]], v2 = [c[0] - b[0], c[1] - b[1]];
+      const cos = Math.abs(v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) || 1);
+      if (cos > 0.45) sq = Math.min(sq, 1 - (cos - 0.45) * 1.2);
+    }
+    const cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+    const at = (x, y) => { const X = x < 0 ? 0 : x > w - 1 ? w - 1 : (x + 0.5) | 0, Y = y < 0 ? 0 : y > h - 1 ? h - 1 : (y + 0.5) | 0; return (Y * w + X) * 3; };
+    const N = pts || 28, D = new Float32Array(N * 6), ok = new Uint8Array(N), v2s = new Float32Array(6);
+    // the colour step across a line parallel to the side, s pixels further out
+    const stepAt = (px, py, nx, ny, s) => {
+      let d0 = 0, d1 = 0, d2 = 0;
+      for (let o = 2; o <= 5; o++) {
+        const i = at(px + nx * (s - o), py + ny * (s - o)), j = at(px + nx * (s + o), py + ny * (s + o));
+        d0 += C[i] - C[j]; d1 += C[i + 1] - C[j + 1]; d2 += C[i + 2] - C[j + 2];
+      }
+      return (Math.abs(d0) + Math.abs(d1) + Math.abs(d2)) / 4;
+    };
+    // the colour step from just inside to well outside (8–11 pixels): beyond a thin line (a tile joint) the colour
+    // is the inside's again; beyond a paper's edge it is the table's
+    const farStep = (px, py, nx, ny) => {
+      let d0 = 0, d1 = 0, d2 = 0;
+      for (let o = 2; o <= 5; o++) {
+        const i = at(px - nx * o, py - ny * o), j = at(px + nx * (o + 6), py + ny * (o + 6));
+        d0 += C[i] - C[j]; d1 += C[i + 1] - C[j + 1]; d2 += C[i + 2] - C[j + 2];
+      }
+      return (Math.abs(d0) + Math.abs(d1) + Math.abs(d2)) / 4;
+    };
+    // one side from a to b, with n pointing out of the paper. Per point (D, 6 numbers): the colour step inside
+    // minus outside (3), how busy the inside band is (3), its middle brightness (4), a thin line outside (5).
+    const side = (a, b, nx, ny) => {
+      const sIn = [0, 0, 0], sOut = [0, 0, 0]; let seen = 0;
+      for (let k = 0; k < N; k++) {
+        const t = 0.06 + (0.88 * (k + 0.5)) / N, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+        ok[k] = 0;
+        if (px < 1 || py < 1 || px > w - 2 || py > h - 2) continue; // runs off the picture
+        ok[k] = 1; seen++;
+        // the average over a band 2–5 pixels deep on each side: lines of text, whose rows are a few pixels apart,
+        // average out to the same colour on both sides. Just inside a paper's edge is its margin, plain; the edge
+        // of a block of text has text inside: busy. The outside band may be textured (wood, granite) but not
+        // crossed by a thin line (tile joints, a ruled line): that makes a step out of nothing.
+        let d0 = 0, d1 = 0, d2 = 0, lo = 1e9, hi = -1e9;
+        for (let o = 2; o <= 5; o++) {
+          const i = at(px - nx * o, py - ny * o), j = at(px + nx * o, py + ny * o);
+          d0 += C[i] - C[j]; d1 += C[i + 1] - C[j + 1]; d2 += C[i + 2] - C[j + 2];
+          sIn[0] += C[i]; sIn[1] += C[i + 1]; sIn[2] += C[i + 2]; sOut[0] += C[j]; sOut[1] += C[j + 1]; sOut[2] += C[j + 2];
+          const v = C[i] + C[i + 1] + C[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v;
+          v2s[o - 2] = C[j] + C[j + 1] + C[j + 2];
+        }
+        for (let o = 6; o <= 7; o++) { const j = at(px + nx * o, py + ny * o); v2s[o - 2] = C[j] + C[j + 1] + C[j + 2]; }
+        // a line: a point between the band's ends darker (or lighter) than both of them; a step to another colour
+        // (the next square of a tablecloth) is not one
+        let dip = 0;
+        for (let q2 = 1; q2 < 5; q2++) { const e1 = v2s[q2] - v2s[0], e2 = v2s[q2] - v2s[5]; if (e1 * e2 > 0) dip = Math.max(dip, Math.min(Math.abs(e1), Math.abs(e2))); }
+        const o6 = k * 6; D[o6] = d0 / 4; D[o6 + 1] = d1 / 4; D[o6 + 2] = d2 / 4; D[o6 + 3] = hi - lo; D[o6 + 4] = (lo + hi) / 2; D[o6 + 5] = dip;
+      }
+      let good = 0, jumps = 0, prev = -1;
+      for (let k = 0; k < N; k++) { // the inside along a paper's edge is its margin, one colour; a check pattern jumps
+        if (!ok[k]) continue;
+        if (prev >= 0 && Math.abs(D[k * 6 + 4] - D[prev * 6 + 4]) > 90) jumps++;
+        prev = k;
+      }
+      // agrees with a neighbour on which way the colour changes
+      const agree = (k, e) => {
+        if (e < 0 || e >= N || !ok[e]) return false;
+        const p = k * 6, r = e * 6, dot = D[p] * D[r] + D[p + 1] * D[r + 1] + D[p + 2] * D[r + 2];
+        return dot > 0.5 * Math.hypot(D[p], D[p + 1], D[p + 2]) * Math.hypot(D[r], D[r + 1], D[r + 2]);
+      };
+      for (let k = 0; k < N; k++) {
+        if (!ok[k]) continue;
+        // a step of 40 (summed over red, green and blue) counts fully; a faint one, as light fading across the
+        // page, only a little
+        const p = k * 6, m = Math.abs(D[p]) + Math.abs(D[p + 1]) + Math.abs(D[p + 2]); if (m < 8) continue;
+        if (!(agree(k, k - 1) || agree(k, k + 1))) continue;
+        let wt = Math.min(1, (m - 8) / 32);
+        // A faint step (white paper on a white table, near the light where both go almost pure white) counts fully
+        // when it is sharp: here, and not as much 7 pixels further in or further out (whichever is calmer: the
+        // other may be a line of text), and still there well outside. Light fading across a page is the same faint
+        // step everywhere; a tile joint is gone again beyond it.
+        if (wt < 1) {
+          const t = 0.06 + (0.88 * (k + 0.5)) / N, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+          if (Math.min(stepAt(px, py, nx, ny, -7), stepAt(px, py, nx, ny, 7)) * 1.8 < m && farStep(px, py, nx, ny) > m * 0.6) wt = 1;
+        }
+        good += wt * (D[p + 3] > m * 0.6 || D[p + 5] > m * 0.5 ? 0.3 : 1);
+      }
+      return {
+        // a side mostly outside the picture (a page cut off) is not judged by its missing part
+        cov: seen < N * 0.3 ? 0.5 : (good / seen) * (jumps > 2 ? 2 / jumps : 1),
+        in: seen ? sIn.map((v) => v / (seen * 4)) : null, out: seen ? sOut.map((v) => v / (seen * 4)) : null,
+      };
+    };
+    const cov = [], ins = [], outs = [], lines = [];
+    for (let i = 0; i < 4; i++) {
+      const a = q[i], b = q[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      let nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len;
+      if (((a[0] + b[0]) / 2 - cx) * nx + ((a[1] + b[1]) / 2 - cy) * ny < 0) { nx = -nx; ny = -ny; }
+      let best = null, at = 0;
+      // nearest first, and a move only when it clearly fits better: it corrects a side that sits beside the edge,
+      // but does not jump to a stronger edge nearby (a book or a folder next to the page)
+      for (const s of fit ? [0, -1, 1, -2, 2, -3, 3] : [0]) {
+        const r = side([a[0] + nx * s, a[1] + ny * s], [b[0] + nx * s, b[1] + ny * s], nx, ny);
+        if (!best || r.cov > best.cov + 0.05) { best = r; at = s; }
+        if (s === 0 && r.cov >= 0.85) break; // it already sits on the edge
+      }
+      cov.push(best.cov); ins.push(best.in); outs.push(best.out);
+      lines.push({ x: a[0] + nx * at, y: a[1] + ny * at, dx: (b[0] - a[0]) / len, dy: (b[1] - a[1]) / len });
+    }
+    // The paper's colour is inside every side, the table's outside. A side whose inside has the table's colour
+    // (seen outside the other sides) has taken in a strip of table: the edge of a book or a folder beside the page.
+    const dist = (x, y) => Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]);
+    for (let i = 0; i < 4; i++) {
+      if (!ins[i]) continue;
+      const others = [0, 1, 2, 3].filter((j) => j !== i && ins[j]);
+      const likeTable = others.some((j) => outs[j] && dist(ins[i], outs[j]) < 30);
+      const unlikePaper = others.length && others.every((j) => dist(ins[i], ins[j]) > 50);
+      if (likeTable && unlikePaper) cov[i] *= 0.3;
+    }
+    let qq = qN;
+    if (fit) {
+      const m = [0, 1, 2, 3].map((i) => meet(lines[(i + 3) % 4], lines[i]));
+      if (m.every(Boolean)) {
+        const n2 = m.map((p) => [Math.min(1, Math.max(0, p[0] / w)), Math.min(1, Math.max(0, p[1] / h))]);
+        if (sane(n2, w / h)) qq = n2;
+      }
+      fit.q = qq;
+    }
+    const mean = (cov[0] + cov[1] + cov[2] + cov[3]) / 4, low = Math.min(...cov);
+    const inMid = pointIn(q, w / 2, h / 2) ? 0.04 : 0;
+    return mean * Math.min(1, low / 0.55) * sq + 0.06 * quadArea(qq) + inMid;
+  }
+  // the picture's colours as floats, softly blurred (3×3, twice): camera noise and print dots out
+  function colours(img, w, h) {
+    const n = w * h, C = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { C[i * 3] = img[i * 4]; C[i * 3 + 1] = img[i * 4 + 1]; C[i * 3 + 2] = img[i * 4 + 2]; }
+    for (let pass = 0; pass < 2; pass++) {
+      const t = C.slice();
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) for (let k = 0; k < 3; k++) {
+        let v = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) v += t[((y + dy) * w + x + dx) * 3 + k];
+        C[(y * w + x) * 3 + k] = v / 9;
+      }
+    }
+    return C;
+  }
+  function pointIn(q, x, y) {
+    let c = false;
+    for (let i = 0, j = 3; i < 4; j = i++) { const [xi, yi] = q[i], [xj, yj] = q[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; }
+    return c;
+  }
+  // Straight edges by a Hough transform: every edge pixel votes for the lines through it that run across its
+  // gradient. The strongest lines, paired into two nearly parallel pairs that cross each other, give outlines.
+  function lineQuads(C, w, h) {
+    const n = w * h, mag = new Float32Array(n), ang = new Float32Array(n), gxs = new Float32Array(n), gys = new Float32Array(n);
+    const W3 = w * 3;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      let bm = 0, bx = 0, by = 0;
+      for (let k = 0; k < 3; k++) { // the colour channel that changes most here
+        const c = (y * w + x) * 3 + k, tl = C[c - W3 - 3], t = C[c - W3], tr = C[c - W3 + 3], l = C[c - 3], r = C[c + 3], bl = C[c + W3 - 3], b = C[c + W3], br = C[c + W3 + 3];
+        const gx = tr + 2 * r + br - tl - 2 * l - bl, gy = bl + 2 * b + br - tl - 2 * t - tr;
+        const m = gx * gx + gy * gy; if (m > bm) { bm = m; bx = gx; by = gy; }
+      }
+      const m = Math.sqrt(bm) / 4; mag[y * w + x] = m;
+      if (m >= 2.5) { ang[y * w + x] = Math.atan2(by, bx); gxs[y * w + x] = bx / (4 * m); gys[y * w + x] = by / (4 * m); }
+    }
+    const TB = 90, diag = Math.ceil(Math.hypot(w, h)), RB = 2 * diag + 1, acc = new Float32Array(TB * RB);
+    const cs = new Float32Array(TB), sn = new Float32Array(TB);
+    for (let t = 0; t < TB; t++) { cs[t] = Math.cos((t * Math.PI) / TB); sn[t] = Math.sin((t * Math.PI) / TB); }
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      const i = y * w + x, m = mag[i]; if (m < 2.5) continue;
+      // keep only the crest of the edge (thin it across the gradient)
+      const ex = Math.round(gxs[i]), ey = Math.round(gys[i]);
+      if (mag[i + ey * w + ex] > m || mag[i - ey * w - ex] >= m) continue;
+      let a = ang[i]; if (a < 0) a += Math.PI; if (a >= Math.PI) a -= Math.PI;
+      const t0 = Math.round((a / Math.PI) * TB), wt = m >= 4 ? 1 : m / 4;
+      for (let dt = -3; dt <= 3; dt++) {
+        let t = t0 + dt; if (t < 0) t += TB; else if (t >= TB) t -= TB;
+        acc[t * RB + ((x * cs[t] + y * sn[t] + 0.5) | 0) + diag] += wt;
+      }
+    }
+    // the strongest lines, each far from the others
+    const lines = [];
+    for (let pick = 0; pick < 14; pick++) {
+      let bi = -1, bv = Math.max(w, h) * 0.07;
+      for (let i = 0; i < acc.length; i++) if (acc[i] > bv) { bv = acc[i]; bi = i; }
+      if (bi < 0) break;
+      const t = (bi / RB) | 0, rho = (bi % RB) - diag;
+      lines.push({ t, rho, x: rho * cs[t], y: rho * sn[t], dx: -sn[t], dy: cs[t] });
+      for (let dt = -5; dt <= 5; dt++) { // clear its neighbourhood (wrapping at 180°, where the distance turns over)
+        const tt = t + dt, wrap = tt < 0 || tt >= TB, T2 = (tt + TB) % TB, r0 = wrap ? -rho : rho;
+        for (let dr = -6; dr <= 6; dr++) { const rr = r0 + dr + diag; if (rr >= 0 && rr < RB) acc[T2 * RB + rr] = 0; }
+      }
+    }
+    const angle = (A, B) => { const d = Math.abs(A.t - B.t) % TB; return (Math.min(d, TB - d) * 180) / TB; };
+    const gap = (A, B) => Math.abs((B.x - A.x) * A.dy - (B.y - A.y) * A.dx);
+    const pairs = [];
+    for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+      if (angle(lines[i], lines[j]) < 32 && gap(lines[i], lines[j]) > Math.min(w, h) * 0.15) pairs.push([lines[i], lines[j]]);
+    }
+    const out = [];
+    for (let i = 0; i < pairs.length; i++) for (let j = i + 1; j < pairs.length; j++) {
+      const [A, B] = pairs[i], [D, E] = pairs[j];
+      if (angle(A, D) < 40 || angle(B, E) < 40) continue;
+      const pts = [meet(A, D), meet(D, B), meet(B, E), meet(E, A)];
+      if (pts.some((p) => !p || p[0] < -w * 0.04 || p[1] < -h * 0.04 || p[0] > w * 1.04 || p[1] > h * 1.04)) continue;
+      const q = order(pts).map((p) => [Math.min(1, Math.max(0, p[0] / w)), Math.min(1, Math.max(0, p[1] / h))]);
+      if (sane(q, w / h)) out.push(q);
+    }
+    return out;
+  }
+  // corners ordered from the one nearest the top-left, clockwise on screen
+  function order(pick) {
+    const cx = pick.reduce((s, p) => s + p[0], 0) / 4, cy = pick.reduce((s, p) => s + p[1], 0) / 4;
+    const P = pick.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+    let s0 = 0; for (let i = 1; i < 4; i++) if (P[i][0] + P[i][1] < P[s0][0] + P[s0][1]) s0 = i;
+    return [0, 1, 2, 3].map((i) => P[(s0 + i) % 4]);
+  }
+  // (1) Paper is bright and has little colour; the table behind it usually is darker or more coloured.
+  // Score each pixel, blur, split with Otsu's threshold, keep the bright region in the middle.
+  function detectRegion(img, w, h) {
     const n = w * h, s = new Float32Array(n);
     for (let i = 0, p = 0; i < n; i++, p += 4) {
       const r = img[p], g = img[p + 1], b = img[p + 2];
@@ -91,7 +338,7 @@
         }
         found.push({ id, area, edge });
       }
-      const ok = found.filter((r) => r.area >= n * 0.12 && r.area <= n * 0.93 && r.edge < rim * 0.25);
+      const ok = found.filter((r) => r.area >= n * 0.05 && r.area <= n * 0.93 && r.edge < rim * 0.25);
       return ok.find((r) => r.id === lab[centre]) || ok.sort((x, y) => y.area - x.area)[0] || null;
     };
     // 1. paper: bright and with little colour
@@ -146,12 +393,14 @@
       const p = m && Math.hypot(m[0] - c[0], m[1] - c[1]) < short * 0.25 ? m : c;
       return [Math.min(1, Math.max(0, p[0] / w)), Math.min(1, Math.max(0, p[1] / h))];
     });
-    return sane(q) ? q : null;
+    return sane(q, w / h) ? q : null;
   }
   // Sharper corners: the paper was found on a small picture. On a bigger one, look across each side for the step
   // from table to paper, fit a straight line through those points, and meet the lines at the corners.
   // A corner that would move far is left where it was.
-  function refine(img, w, h, quadN, reach) {
+  // check: { C, w, h } of the small picture (colours()); a refined outline that moved far and sits clearly worse there
+  // than the one it started from (a line of the tablecloth beside the page) is not taken.
+  function refine(img, w, h, quadN, reach, check) {
     const q = quadN.map((p) => [p[0] * w, p[1] * h]), r = Math.max(6, Math.round(Math.max(w, h) * (reach || 0.02)));
     const cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
     const at = (x, y) => {
@@ -168,29 +417,56 @@
       const a = q[i], b = q[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       let nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len;
       if (((a[0] + b[0]) / 2 - cx) * nx + ((a[1] + b[1]) / 2 - cy) * ny < 0) { nx = -nx; ny = -ny; } // pointing out of the paper
-      const pts = [];
+      // Across each of 23 places along the side: every clear step from inside to outside (either way: paper on a dark
+      // table, a card on a light one), as [x, y, which way, how much, how far out].
+      const S = [];
       for (let k = 1; k < 24; k++) {
         const t = 0.08 + (0.84 * k) / 24, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
-        // the strongest change from inside to outside, either way (paper on a dark table, a card on a light one)
-        let up = 18, du = null, dn = 18, dd = null;
-        for (let d = -r; d <= r; d++) {
-          const step = at(px + (d - 2) * nx, py + (d - 2) * ny) - at(px + (d + 2) * nx, py + (d + 2) * ny);
-          if (step > up) { up = step; du = d; }
-          if (-step > dn) { dn = -step; dd = d; }
+        const st = [];
+        for (let d = -r; d <= r; d++) st.push(at(px + (d - 2) * nx, py + (d - 2) * ny) - at(px + (d + 2) * nx, py + (d + 2) * ny));
+        let M = 0; for (const v of st) M = Math.max(M, Math.abs(v));
+        const c = [];
+        for (let j = 0; j < st.length; j++) {
+          const v = st[j], m = Math.abs(v);
+          if (m < 5 || m < M * 0.3) continue;
+          if ((j > 0 && Math.abs(st[j - 1]) > m && Math.sign(st[j - 1]) === Math.sign(v)) || (j < st.length - 1 && Math.abs(st[j + 1]) > m && Math.sign(st[j + 1]) === Math.sign(v))) continue;
+          c.push([px + (j - r) * nx, py + (j - r) * ny, Math.sign(v), m, j - r]);
         }
-        if (du !== null) pts.push([px + du * nx, py + du * ny, 1]);
-        if (dd !== null) pts.push([px + dd * nx, py + dd * ny, -1]);
+        S.push(c.sort((x, y) => y[3] - x[3]).slice(0, 4));
       }
-      // keep the direction most points agree on
-      const ups = pts.filter((p) => p[2] > 0), dns = pts.filter((p) => p[2] < 0);
-      pts.length = 0; pts.push(...(ups.length >= dns.length ? ups : dns));
-      if (pts.length < 8) { lines.push(null); continue; }
+      // Lines through two steps of the same kind at different places; the line most places agree with is the edge.
+      // Among lines nearly as well supported, the outermost wins: a dark band printed just inside the page's edge
+      // (a header, a card's stripe) is a straight step too, and often a stronger one, but it is not the edge.
+      // Wood grain or a pattern on the table gives no line that many places agree with.
+      let cands = [];
+      for (let i1 = 0; i1 < S.length; i1++) for (let i2 = i1 + 5; i2 < S.length; i2++) for (const p1 of S[i1]) for (const p2 of S[i2]) {
+        if (p1[2] !== p2[2]) continue;
+        const L = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) || 1, ux = (p2[0] - p1[0]) / L, uy = (p2[1] - p1[1]) / L;
+        let n = 0, w2 = 0, out = 0; const inl = [];
+        for (const c of S) {
+          let bestP = null, bd = 1.6;
+          for (const p of c) { if (p[2] !== p1[2]) continue; const dd = Math.abs((p[0] - p1[0]) * uy - (p[1] - p1[1]) * ux); if (dd < bd) { bd = dd; bestP = p; } }
+          if (bestP) { n++; w2 += bestP[3]; out += bestP[4]; inl.push(bestP); }
+        }
+        cands.push({ n, w: w2, out: out / (n || 1), inl });
+      }
+      if (!cands.length) { lines.push(null); continue; }
+      const most = Math.max(...cands.map((c) => c.n));
+      cands = cands.filter((c) => c.n >= Math.max(8, most * 0.75));
+      if (!cands.length) { lines.push(null); continue; }
+      const strongest = Math.max(...cands.map((c) => c.w / c.n));
+      cands = cands.filter((c) => c.w / c.n >= strongest * 0.4);
+      cands.sort((x, y) => y.out - x.out || y.w - x.w);
+      const pts = cands[0].inl;
       lines.push(fitLine(pts));
     }
-    return q.map((c, i) => {
+    const out = q.map((c, i) => {
       const A = lines[(i + 3) % 4], B = lines[i], m = A && B && meet(A, B);
       return !m || Math.hypot(m[0] - c[0], m[1] - c[1]) > r * 1.5 ? [c[0] / w, c[1] / h] : [Math.min(1, Math.max(0, m[0] / w)), Math.min(1, Math.max(0, m[1] / h))];
     });
+    const moved = Math.max(...out.map((p, i) => Math.hypot((p[0] - quadN[i][0]) * w, (p[1] - quadN[i][1]) * h))) / Math.max(w, h);
+    if (check && moved > 0.018 && judge(check.C, check.w, check.h, out) < judge(check.C, check.w, check.h, quadN) - 0.1) return quadN;
+    return out;
   }
   // A straight line through points (least squares, perpendicular distance), then again through the points that sit
   // on it: a folded corner, a thumb on the edge or a stray mark does not pull it away.
@@ -285,12 +561,7 @@
       for (let j = k + 1; j < n + i; j++) { const t = tri(P[i], P[k], P[j % n]); if (t > a2) { a2 = t; j2 = j % n; } }
       if (j1 >= 0 && j2 >= 0 && a1 + a2 > best) { best = a1 + a2; pick = [P[i], P[j1], P[k], P[j2]]; }
     }
-    if (!pick) return null;
-    // order: start at the corner nearest the top-left, then clockwise on screen
-    const cx = pick.reduce((s, p) => s + p[0], 0) / 4, cy = pick.reduce((s, p) => s + p[1], 0) / 4;
-    pick.sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
-    let s0 = 0; for (let i = 1; i < 4; i++) if (pick[i][0] + pick[i][1] < pick[s0][0] + pick[s0][1]) s0 = i;
-    return [0, 1, 2, 3].map((i) => pick[(s0 + i) % 4]);
+    return pick ? order(pick) : null;
   }
   // ---------- checking the picture ----------
   // Sharpness: how much the brightness changes from one pixel to the next (variance of the Laplacian).
@@ -380,18 +651,34 @@
     }
     return best;
   }
+  // Draw src (a canvas, an image or the video) into ctx at w × h, halving it step by step first: one big step skips
+  // most pixels, and the lines of text on a page turn into harsh noise that hides the paper's edges. Halving averages
+  // them, as a real shrink does. The in-between canvases are kept for the next frame.
+  const halves = [];
+  function shrinkInto(ctx, src, sw, sh, w, h) {
+    let from = src, fw = sw, fh = sh, i = 0;
+    while (fw > w * 2.2 && fh > h * 2.2) {
+      const nw = Math.round(fw / 2), nh = Math.round(fh / 2);
+      const c = halves[i] || (halves[i] = el('canvas')); if (c.width !== nw || c.height !== nh) { c.width = nw; c.height = nh; }
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'medium'; x.drawImage(from, 0, 0, fw, fh, 0, 0, nw, nh);
+      from = c; fw = nw; fh = nh; i++;
+    }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium'; ctx.drawImage(from, 0, 0, fw, fh, 0, 0, w, h);
+  }
   function smallData(canvas, long) {
     const k = Math.min(1, long / Math.max(canvas.width, canvas.height)), w = Math.max(8, Math.round(canvas.width * k)), h = Math.max(8, Math.round(canvas.height * k));
-    const c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(canvas, 0, 0, w, h);
+    const c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); shrinkInto(x, canvas, canvas.width, canvas.height, w, h);
     return { d: x.getImageData(0, 0, w, h).data, w, h };
   }
 
   function quadArea(q) { let a = 0; for (let i = 0; i < 4; i++) { const p = q[i], r = q[(i + 1) % 4]; a += p[0] * r[1] - r[0] * p[1]; } return Math.abs(a) / 2; }
-  function sane(q) {
-    if (quadArea(q) < 0.1) return false;
+  // ar: the picture's width ÷ height, so the corners' angles are measured as they look (0..1 squashes them)
+  function sane(q, ar) {
+    if (quadArea(q) < 0.04) return false;
+    const k = ar || 1;
     for (let i = 0; i < 4; i++) { // convex, with no corner sharper than about 45°
       const a = q[(i + 3) % 4], b = q[i], c = q[(i + 1) % 4];
-      const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [c[0] - b[0], c[1] - b[1]];
+      const v1 = [(a[0] - b[0]) * k, a[1] - b[1]], v2 = [(c[0] - b[0]) * k, c[1] - b[1]];
       const cos = (v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) || 1);
       if (cos > 0.72 || cos < -0.72) return false;
     }
@@ -401,7 +688,7 @@
   function detectCanvas(src) {
     const k = 220 / Math.max(src.width, src.height), w = Math.max(8, Math.round(src.width * k)), h = Math.max(8, Math.round(src.height * k));
     const c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
-    x.drawImage(src, 0, 0, w, h);
+    shrinkInto(x, src, src.width, src.height, w, h);
     return detect(x.getImageData(0, 0, w, h).data, w, h);
   }
 
@@ -410,8 +697,9 @@
     const k = Math.min(1, 1200 / Math.max(src.width, src.height)), w = Math.max(8, Math.round(src.width * k)), h = Math.max(8, Math.round(src.height * k));
     const c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
     x.drawImage(src, 0, 0, w, h);
-    const r = refine(x.getImageData(0, 0, w, h).data, w, h, q, reach);
-    return sane(r) ? r : q;
+    const sm = smallData(src, 220);
+    const r = refine(x.getImageData(0, 0, w, h).data, w, h, q, reach, { C: colours(sm.d, sm.w, sm.h), w: sm.w, h: sm.h });
+    return sane(r, w / h) ? r : q;
   }
   // a rough fingerprint of the picture (16×12 grey cells), to notice when the next page is in place
   function sig(img, w, h) {
@@ -794,7 +1082,7 @@
       timer = setInterval(() => {
         if (!video.videoWidth || busy) return;
         const k = 220 / Math.max(video.videoWidth, video.videoHeight); small.width = Math.round(video.videoWidth * k); small.height = Math.round(video.videoHeight * k);
-        sctx.drawImage(video, 0, 0, small.width, small.height);
+        shrinkInto(sctx, video, video.videoWidth, video.videoHeight, small.width, small.height);
         const data = sctx.getImageData(0, 0, small.width, small.height).data, q = detect(data, small.width, small.height);
         const lit = light(data, small.width, small.height), dark = lit.mean < 55;
         // laminated cards and passport pages shine: say so while there is time to tilt
@@ -818,6 +1106,11 @@
         if (smooth.some((p) => p[0] < 0.012 || p[0] > 0.988 || p[1] < 0.012 || p[1] > 0.988)) { // a side runs off the picture
           still = 0; ring.hidden = true;
           say.textContent = T('Aléjese un poco: parte del papel queda fuera.', 'Move back a little: part of the paper is cut off.', 'Gehen Sie etwas zurück: Ein Teil des Papiers fehlt.');
+          return;
+        }
+        if (kind === 'doc' && quadArea(smooth) < 0.14) { // found, but too small to read well once straightened
+          still = 0; ring.hidden = true;
+          say.textContent = T('Lo veo. Acérquese un poco para que se lea bien.', 'I see it. Come a little closer so it reads well.', 'Ich sehe es. Gehen Sie etwas näher heran, damit es gut lesbar ist.');
           return;
         }
         if (auto && still >= 3) { ring.hidden = false; ring.classList.toggle('go', true); say.textContent = T('¡Quieto! Tomando la foto…', 'Hold still! Taking the photo…', 'Stillhalten! Foto wird aufgenommen…'); }
