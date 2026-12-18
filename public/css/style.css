@@ -257,7 +257,7 @@ input[type='file'] { font: inherit; max-width: 100%; }
 .day-tab { flex: none; font: inherit; font-size: 0.92rem; background: #fff; border: 1.5px solid #b9ae98; border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; color: var(--ink); text-transform: capitalize; }
 .day-tab[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
 .day h3 { font-size: 1.05rem; text-transform: capitalize; margin-top: 0.8rem; }
-.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); gap: 0.5rem; }
 .slot { position: relative; font-weight: 500; }
 .slot input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
 .slot span { display: block; text-align: center; border: 1.5px solid #b9ae98; border-radius: 8px; padding: 0.5rem 0.4rem; background: #fff; }
@@ -356,7 +356,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .doc-list .btn-small { margin-left: 0.4rem; }
 
 /* ---------- template library ---------- */
-.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0.9rem; }
 .tpl-card { display: grid; gap: 0.35rem; align-content: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; text-decoration: none; color: var(--ink); }
 .tpl-card:hover { border-color: var(--teal); box-shadow: var(--shadow); color: var(--ink); }
 .tpl-card strong { font-family: var(--serif); font-size: 1.1rem; }
@@ -1193,7 +1193,7 @@ main { animation: page-in 0.5s var(--settle) backwards; }
 .claim-n { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; font-family: var(--serif); font-size: 1.05rem; color: #fff; background: radial-gradient(circle at 30% 18%, #e4485a, #ce1126 40%, #7d0718); box-shadow: 0 2px 0 #7d0718, 0 4px 8px rgba(150, 9, 28, 0.45), 0 1px 0 rgba(255, 255, 255, 0.5) inset; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); animation: claim-shine 5s ease-in-out infinite; }
 @keyframes claim-shine { 0%, 80%, 100% { transform: none; } 88% { transform: rotate(-10deg) scale(1.1); } 94% { transform: rotate(6deg); } }
 .first-box { margin: 1.5rem 0 2rem; padding: 1.5rem; border-radius: 18px; background: #fff; box-shadow: var(--depth-1); border-top: 6px solid var(--coral); }
-.first-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.6rem 1.2rem; font-weight: 600; }
+.first-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0.6rem 1.2rem; font-weight: 600; }
 .footer-claim { color: #fff; font-weight: 700; max-width: 22rem; }
 .who { margin: 0; } .who-q { margin: 0 0 1rem; }
 .who-card { font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem; width: 100%; border: 2px solid transparent; color: inherit; transition: transform 0.28s var(--spring), box-shadow 0.28s var(--settle), border-color 0.2s ease; }
@@ -2102,6 +2102,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .ux7-money > span { display: flex; align-items: center; padding: 0 0.75rem; background: #e6eef8; border: 1.5px solid var(--line); border-right: 0; border-radius: 12px 0 0 12px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .ux7-money > input { flex: 1; min-width: 0; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
 .ux7-date { display: flex; gap: 0.5rem; align-items: stretch; }
+.ux7-date > * { min-width: 0; }
 .ux7-date > input { flex: 1; min-width: 0; }
 .ux7-date > button { flex: none; min-height: 44px; }
 .ux7-form input::placeholder { color: #767676; opacity: 1; font-style: italic; }
@@ -5998,4 +5999,18 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 }
 @media (max-width: 299px) {
   .site-header .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Under 360px a word too long for its line (German compounds, emails, case references) may break instead of
+   pushing the page sideways; the bottom tab bar's labels get a little smaller so they stay whole; flex and grid children may shrink below their
+   longest word. */
+@media (max-width: 359px) {
+  main, .site-footer { overflow-wrap: anywhere; }
+  .tabbar { padding-inline: 0; }
+  .tabbar a { font-size: 0.64rem; letter-spacing: -0.01em; padding-inline: 0; }
+  main .guide > *, main .guide-say, main .head-row > * { min-width: 0; }
+  main .leo-talk-btn { white-space: normal; max-width: 100%; }
+  main .slot span, main .slot .ux4-mine { white-space: normal; }
+  .ux7-date { flex-wrap: wrap; }
+  .ux7-date > input { flex: 1 1 9rem; }
 }
