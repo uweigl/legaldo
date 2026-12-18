@@ -1334,3 +1334,15 @@ test('Leo answers "¿cómo va mi caso?" with the step of the plan the lawyer wro
   const none = replyTo({ ...c, steps: [] }, f, null, '¿Cómo va mi caso?');
   assert.doesNotMatch(none.es, /plan/);
 });
+
+test('inbox: the lawyer sends a document from the conversation and comes back to it', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('inbox-doc@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get(`/admin/mensajes?c=${id}`)).text(), /Enviar un documento a/);
+  const res = await law.upload(`/admin/casos/${id}/documentos`, 'borrador.pdf', '%PDF-1.4 borrador', { fields: { back: 'mensajes' } });
+  assert.equal(res.headers.get('location'), `/admin/mensajes?c=${id}#mensajes`);
+  assert.match(await (await c.get(caseUrl)).text(), /borrador\.pdf/);
+});

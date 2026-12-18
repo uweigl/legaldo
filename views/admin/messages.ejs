@@ -74,6 +74,17 @@
         <p class="ux6-writeto">✍️ <%= tr('Le escribe a', 'You are writing to') %> <strong><%= c.client_name %></strong> · <%= tr('lee en', 'reads in') %> <strong><%= langName %></strong>.
           <%= tr('Le llega también un aviso por correo, sin el texto.', 'They also get an email notice, without the text.') %></p>
         <%- include('../partials/thread', { base, c, backTo }) %>
+        <details class="inbox-file c6-fold">
+          <summary>📎 <%= tr('Enviar un documento a ' + c.client_name, 'Send a document to ' + c.client_name) %></summary>
+          <form method="post" action="/admin/casos/<%= c.id %>/documentos" enctype="multipart/form-data" class="stack">
+            <%- csrfField %><input type="hidden" name="back" value="mensajes">
+            <label for="inbox-file-in"><%= tr('Archivo', 'File') %> <span class="optional"><%= tr('PDF, imagen, Word o Excel · hasta 15 MB', 'PDF, image, Word or Excel · up to 15 MB') %></span></label>
+            <input id="inbox-file-in" type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx">
+            <label class="check"><input type="checkbox" name="sign"> <span><%= tr('Pedir que lo firme', 'Ask them to sign it') %></span></label>
+            <div><button class="btn" type="submit"><%= tr('Enviar documento', 'Send document') %></button></div>
+            <p class="hint"><%= tr('Queda en los documentos del caso y le llega un aviso por correo, sin el nombre del archivo.', 'It goes into the case documents and they get an email notice, without the file name.') %></p>
+          </form>
+        </details>
       <% } else { %>
         <div class="inbox-none">
           <img src="/img/mascota-guia.svg" alt="" width="96" height="96">

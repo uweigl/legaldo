@@ -407,6 +407,7 @@ r.post('/casos/:id/documentos', anyCase, cases.receiveFile, (req, res) => {
     notify(req.case.client_email, sign ? 'sign_request' : 'new_document', { ref: req.case.ref, caseId: req.case.id });
     res.flash('ok', sign ? 'Documento enviado al cliente para su firma. Se le avisó por correo.' : 'Documento compartido con el cliente. Se le avisó por correo.', sign ? 'Document sent to the client for signature. They were notified by email.' : 'Document shared with the client. They were notified by email.');
   }
+  if (req.body.back === 'mensajes') return res.redirect(`/admin/mensajes?c=${req.case.id}#mensajes`);
   res.redirect(back(req, '#documentos'));
 });
 
