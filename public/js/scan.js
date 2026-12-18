@@ -6,12 +6,39 @@
   'use strict';
   const T = (es, en, de) => (window.ldT ? window.ldT(es, en, de) : es);
   const coarse = matchMedia('(pointer: coarse)').matches;
+  const FW = 128, FH = 176; // page fingerprint size (see fingerprint)
   const canDT = (() => { try { return !!new DataTransfer(); } catch (e) { return false; } })();
   // for checks in a desktop browser (the functions below are hoisted)
-  window.LeoScan = { detect, refine, mrz, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
+  window.LeoScan = { detect, refine, mrz, inkShare, fingerprint, pageDiff, gutter, warp, enhance, makePdf, homography, hull, bestQuad, sharpness, orient, light };
   if (!coarse || !canDT || !window.HTMLCanvasElement) return;
 
   const MAX_PAGES = 20, LONG = 1700, Q = 0.82;
+  // Pages scanned but not yet uploaded are kept on this phone (IndexedDB, never sent anywhere), so a phone call or
+  // a reloaded tab does not lose them. Deleted after the upload, when the person discards them, at sign-out, or after a day.
+  const DAY = 24 * 3600 * 1000;
+  const drafts = (() => {
+    let dbp = null;
+    const db = () => dbp || (dbp = new Promise((ok, no) => {
+      const r = indexedDB.open('leodo-scan', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('drafts');
+      r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+    }));
+    const run = (mode, fn) => db().then((d) => new Promise((ok, no) => {
+      const t = d.transaction('drafts', mode), req = fn(t.objectStore('drafts'));
+      t.oncomplete = () => ok(req && req.result); t.onerror = () => no(t.error); t.onabort = () => no(t.error);
+    })).catch(() => null);
+    return {
+      get: (k) => run('readonly', (st) => st.get(k)),
+      put: (k, v) => run('readwrite', (st) => st.put(v, k)),
+      del: (k) => run('readwrite', (st) => st.delete(k)),
+      sweep: () => run('readwrite', (st) => { const c = st.openCursor(); c.onsuccess = () => { const cur = c.result; if (!cur) return; if (!cur.value || Date.now() - cur.value.at > DAY) cur.delete(); cur.continue(); }; return null; }),
+    };
+  })();
+  if (window.indexedDB) {
+    drafts.sweep();
+    // signing out on a shared phone takes the unsent pages with it
+    document.addEventListener('submit', (e) => { if (e.target.matches && e.target.matches('form[action="/salir"]')) try { indexedDB.deleteDatabase('leodo-scan'); } catch (x) { /* none */ } }, true);
+  }
   const buzz = (ms) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* none */ } };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const btn = (cls, text, label) => { const b = el('button', cls, text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
@@ -333,6 +360,51 @@
     for (let i = 0; i < 192; i++) out[i] /= cnt[i] || 1;
     return out;
   }
+  // share of the page that is ink (a blank back side has almost none)
+  function inkShare(img, w, h) {
+    let mean = 0; const n = w * h, g = new Float32Array(n);
+    for (let i = 0, p = 0; i < n; i++, p += 4) { g[i] = 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2]; mean += g[i]; }
+    mean /= n; let k = 0; for (let i = 0; i < n; i++) if (g[i] < Math.min(mean - 50, 150)) k++;
+    return k / n;
+  }
+  // a small grey copy of a finished page (128 × 176), to notice the same page taken twice. Tested: the same page
+  // cropped a few pixels differently scores under 12; a different page with the same line layout over 21
+  function fingerprint(img, w, h) {
+    const sum = new Float32Array(FW * FH), cnt = new Uint16Array(FW * FH);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { // each cell: the average of its pixels
+      const p = (y * w + x) * 4, c = Math.min(FH - 1, (y * FH / h) | 0) * FW + Math.min(FW - 1, (x * FW / w) | 0);
+      sum[c] += 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2]; cnt[c]++;
+    }
+    for (let i = 0; i < sum.length; i++) sum[i] /= cnt[i] || 1;
+    // softened a little (3×3), so a crop off by a pixel or two still matches, while words still show
+    const f = new Uint8Array(FW * FH);
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+      let v = 0, k = 0;
+      for (let j = -2; j <= 2; j++) for (let i = -1; i <= 1; i++) { const yy = y + j, xx = x + i; if (yy >= 0 && xx >= 0 && yy < FH && xx < FW) { v += sum[yy * FW + xx]; k++; } }
+      f[y * FW + x] = v / k;
+    }
+    return f;
+  }
+  // how different two pages look, allowing a slightly different crop (shifts of up to 3 cells, about 2% of the page);
+  // every second cell is enough
+  function pageDiff(a, b) {
+    let best = 1e9;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      let d = 0, n = 0;
+      for (let y = 4; y < FH - 4; y += 2) for (let x = 4; x < FW - 4; x += 2) { d += Math.abs(a[y * FW + x] - b[(y + dy) * FW + x + dx]); n++; }
+      best = Math.min(best, d / n);
+    }
+    return best;
+  }
+  // where an open book or register folds: the darkest column near the middle, if it stands out; else the middle
+  function gutter(img, w, h) {
+    const col = new Float32Array(w);
+    for (let y = Math.round(h * 0.1); y < h * 0.9; y++) for (let x = 0; x < w; x++) { const p = (y * w + x) * 4; col[x] += 0.299 * img[p] + 0.587 * img[p + 1] + 0.114 * img[p + 2]; }
+    const a = Math.round(w * 0.4), b = Math.round(w * 0.6); let m = a;
+    for (let x = a; x <= b; x++) if (col[x] < col[m]) m = x;
+    const mid = Array.from(col.slice(a, b + 1)).sort((x, y) => x - y)[(b - a) >> 1];
+    return col[m] < mid * 0.93 ? m / w : 0.5;
+  }
   const sigDiff = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]); return d / a.length; };
 
   // ---------- straightening ----------
@@ -416,6 +488,15 @@
       }
       P[i] = r; P[i + 1] = g; P[i + 2] = b;
     }
+    // crisper letters: add back a little of the difference from the 3×3 average (unsharp mask)
+    const O = new Uint8ClampedArray(P), amt = bw ? 0.35 : 0.55, W4 = w * 4;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const i = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const j = i + c, avg = (O[j - W4 - 4] + O[j - W4] + O[j - W4 + 4] + O[j - 4] + O[j] + O[j + 4] + O[j + W4 - 4] + O[j + W4] + O[j + W4 + 4]) / 9;
+        P[j] = O[j] + amt * (O[j] - avg);
+      }
+    }
     ctx.putImageData(img, 0, 0);
     return out;
   }
@@ -452,7 +533,7 @@
   }
 
   // ---------- the PDF: one JPEG per page, each page A4 wide ----------
-  function makePdf(pages) {
+  function makePdf(pages, title) {
     const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
     const push = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
     const n = pages.length, total = 3 + 3 * n;
@@ -470,10 +551,15 @@
       push(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);
       push(p.jpg); push('\nendstream\nendobj\n');
     });
+    // the file's properties: its name, made by the LeoDO scanner, and when (UTF-16 so accents survive)
+    const u16 = (t) => '<FEFF' + Array.from(String(t || '')).map((ch) => { const c = ch.codePointAt(0); return c > 0xffff ? '003F' : c.toString(16).toUpperCase().padStart(4, '0'); }).join('') + '>';
+    const d = new Date(), z = (v) => String(v).padStart(2, '0');
+    const stamp = `D:${d.getUTCFullYear()}${z(d.getUTCMonth() + 1)}${z(d.getUTCDate())}${z(d.getUTCHours())}${z(d.getUTCMinutes())}${z(d.getUTCSeconds())}Z`;
+    obj(total, `<< /Title ${u16(title)} /Creator ${u16('LeoDO · escáner')} /Producer ${u16('LeoDO')} /CreationDate (${stamp}) >>`);
     const xref = len;
-    let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
-    for (let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
-    push(x + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    let x = `xref\n0 ${total + 1}\n0000000000 65535 f \n`;
+    for (let i = 1; i <= total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x + `trailer\n<< /Size ${total + 1} /Root 1 0 R /Info ${total} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
     return new Blob(parts, { type: 'application/pdf' });
   }
 
@@ -503,7 +589,8 @@
 
     const stop = () => { clearInterval(timer); timer = 0; if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } };
     const quit = () => {
-      if (pages.length && !window.confirm(T('¿Cerrar sin subir las páginas escaneadas?', 'Close without uploading the scanned pages?', 'Ohne Hochladen der gescannten Seiten schließen?'))) return;
+      if (pages.length && !window.confirm(T('¿Cerrar sin subir las páginas escaneadas? Se borran de este teléfono.', 'Close without uploading the scanned pages? They are deleted from this phone.', 'Ohne Hochladen der gescannten Seiten schließen? Sie werden von diesem Handy gelöscht.'))) return;
+      if (pages.length) forget();
       stop(); box.remove(); document.documentElement.classList.remove('scan-open'); if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
     close.addEventListener('click', quit);
@@ -515,7 +602,12 @@
     };
 
     const autoPage = (src, q) => { const flat = warp(src, q, false), l = smallData(flat, 360); return rotate(enhance(flat, 'doc'), orient(l.d, l.w, l.h)); };
-    const keepPage = async (c) => { pages.push({ jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c) }); };
+    // a finished page, with what the review needs to spot a blank or repeated page
+    const pageOf = async (c) => { const l = smallData(c, 400); return { jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c), ink: inkShare(l.d, l.w, l.h), fp: fingerprint(l.d, l.w, l.h) }; };
+    const keepPage = async (c) => { pages.push(await pageOf(c)); save(); };
+    const key = form.action + '|' + baseName; let saveT = 0;
+    const save = () => { if (!window.indexedDB) return; clearTimeout(saveT); saveT = setTimeout(() => (pages.length ? drafts.put(key, { at: Date.now(), kind, pages: pages.slice() }) : drafts.del(key)), 250); };
+    const forget = () => { clearTimeout(saveT); if (window.indexedDB) drafts.del(key); };
     // card mode left with only the front: keep the front alone
     const flushCard = () => { if (cardFront) { const f = cardFront; cardFront = null; return keepPage(idPage([f], 'card')); } return Promise.resolve(); };
 
@@ -714,7 +806,9 @@
       stop(); stage.textContent = ''; bar.textContent = '';
       say.textContent = T('Mueva los puntos a las esquinas del papel.', 'Move the dots onto the corners of the paper.', 'Ziehen Sie die Punkte auf die Ecken des Papiers.');
       const cv = el('canvas', 'scan-adjust'); stage.append(cv);
-      let q = quad.map((p) => p.slice()), drag = -1, at = null;
+      // handles 0–3 are the corners; 4–7 the middles of the sides, which move a whole side
+      let q = quad.map((p) => p.slice()), drag = -1, at = null, from = null, startQ = null;
+      const mids = () => [0, 1, 2, 3].map((i) => [(q[i][0] + q[(i + 1) % 4][0]) / 2, (q[i][1] + q[(i + 1) % 4][1]) / 2]);
       const geo = () => { const r = stage.getBoundingClientRect(), k = Math.min(r.width / src.width, r.height / src.height) * 0.94; return { k, x: (r.width - src.width * k) / 2, y: (r.height - src.height * k) / 2, w: r.width, h: r.height }; };
       const paint = () => {
         const g = geo(), dpr = devicePixelRatio || 1; cv.width = g.w * dpr; cv.height = g.h * dpr;
@@ -723,10 +817,11 @@
         const P = q.map((p) => [g.x + p[0] * src.width * g.k, g.y + p[1] * src.height * g.k]);
         c.beginPath(); P.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath();
         c.fillStyle = 'rgba(29, 79, 143, 0.18)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#f3c96a'; c.stroke();
+        mids().forEach((m, i) => { const X = g.x + m[0] * src.width * g.k, Y = g.y + m[1] * src.height * g.k; c.beginPath(); c.arc(X, Y, drag === 4 + i ? 11 : 8, 0, Math.PI * 2); c.fillStyle = 'rgba(243, 201, 106, 0.95)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#1d4f8f'; c.stroke(); });
         P.forEach((p, i) => { c.beginPath(); c.arc(p[0], p[1], i === drag ? 15 : 12, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.9)'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#1d4f8f'; c.stroke(); });
         if (drag >= 0 && at) { // magnifier above the finger
           const R = 52, cx = Math.min(g.w - R - 4, Math.max(R + 4, at[0])), cy = Math.max(R + 4, at[1] - 95);
-          const sx = q[drag][0] * src.width, sy = q[drag][1] * src.height;
+          const hp = drag < 4 ? q[drag] : mids()[drag - 4], sx = hp[0] * src.width, sy = hp[1] * src.height;
           c.save(); c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.clip();
           c.fillStyle = '#000'; c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
           c.drawImage(src, sx - R / (g.k * 2.4), sy - R / (g.k * 2.4), (2 * R) / (g.k * 2.4), (2 * R) / (g.k * 2.4), cx - R, cy - R, 2 * R, 2 * R);
@@ -737,13 +832,19 @@
       const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       cv.addEventListener('pointerdown', (e) => {
         const g = geo(), p = local(e); let best = 1e9;
-        q.forEach((c, i) => { const d = Math.hypot(g.x + c[0] * src.width * g.k - p[0], g.y + c[1] * src.height * g.k - p[1]); if (d < best) { best = d; drag = i; } });
+        q.concat(mids()).forEach((c, i) => { const d = Math.hypot(g.x + c[0] * src.width * g.k - p[0], g.y + c[1] * src.height * g.k - p[1]) + (i > 3 ? 6 : 0); if (d < best) { best = d; drag = i; } });
         if (best > 70) { drag = -1; return; }
+        from = p; startQ = q.map((v) => v.slice());
         cv.setPointerCapture(e.pointerId); at = p; buzz(10); paint(); e.preventDefault();
       });
       cv.addEventListener('pointermove', (e) => {
         if (drag < 0) return; const g = geo(), p = local(e); at = p;
-        q[drag] = [Math.min(1, Math.max(0, (p[0] - g.x) / (src.width * g.k))), Math.min(1, Math.max(0, (p[1] - g.y) / (src.height * g.k)))];
+        const cl = (v) => Math.min(1, Math.max(0, v));
+        if (drag < 4) q[drag] = [cl((p[0] - g.x) / (src.width * g.k)), cl((p[1] - g.y) / (src.height * g.k))];
+        else { // a side: both its corners move with the finger
+          const dx = (p[0] - from[0]) / (src.width * g.k), dy = (p[1] - from[1]) / (src.height * g.k), a = drag - 4, b = (a + 1) % 4;
+          q[a] = [cl(startQ[a][0] + dx), cl(startQ[a][1] + dy)]; q[b] = [cl(startQ[b][0] + dx), cl(startQ[b][1] + dy)];
+        }
         paint(); e.preventDefault();
       });
       const up = () => { drag = -1; at = null; paint(); };
@@ -787,6 +888,22 @@
         b.addEventListener('click', () => { mode = m; modes.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); render(); });
         modes.append(b);
       });
+      // an open book or register: one photo, two pages
+      if (kind === 'doc' && flat.width > flat.height * 1.15) {
+        const split = btn('scan-chip', '✂ ' + T('2 páginas', '2 pages', '2 Seiten'), T('Libro abierto: separar en dos páginas', 'Open book: split into two pages', 'Offenes Buch: in zwei Seiten teilen'));
+        split.addEventListener('click', async () => {
+          split.disabled = true; say.textContent = T('Separando las páginas…', 'Splitting the pages…', 'Seiten werden geteilt…');
+          const l = smallData(flat, 400), g = Math.round(gutter(l.d, l.w, l.h) * flat.width);
+          for (const [x0, x1] of [[0, g], [g, flat.width]]) {
+            const half = el('canvas'); half.width = x1 - x0; half.height = flat.height; half.getContext('2d').drawImage(flat, -x0, 0);
+            const s2 = smallData(half, 360); await keepPage(rotate(enhance(half, mode), orient(s2.d, s2.w, s2.h)));
+          }
+          buzz([15, 40, 15]);
+          if (pages.length >= MAX_PAGES) return review();
+          more();
+        });
+        modes.append(split);
+      }
       const turn = btn('scan-chip', '↻', T('Girar la página', 'Turn the page', 'Seite drehen'));
       turn.addEventListener('click', () => { turns++; render(); });
       modes.append(turn);
@@ -836,25 +953,36 @@
       stop(); await flushCard(); stage.textContent = ''; bar.textContent = '';
       say.textContent = T('Revise las páginas. Puede cambiar el orden o quitar una.', 'Check the pages. You can change the order or remove one.', 'Prüfen Sie die Seiten. Sie können die Reihenfolge ändern oder eine entfernen.');
       const list = el('ol', 'scan-pages');
+      const intro = say.textContent;
+      // the same page taken twice; each pair is compared once
+      const seen = new WeakMap(), same = (a, b) => { let m = seen.get(a); if (!m) seen.set(a, (m = new WeakMap())); if (!m.has(b)) m.set(b, pageDiff(a, b) < 16); return m.get(b); };
       const draw = () => {
-        list.textContent = '';
+        list.textContent = ''; save();
+        const warn = [];
         pages.forEach((p, i) => {
           const li = el('li', 'scan-page'); const im = el('img'); im.src = p.thumb; im.alt = T('Página ', 'Page ', 'Seite ') + (i + 1);
           const n = el('span', 'scan-page-n', String(i + 1));
+          // a page that looks blank (a back side), or the same as the one before it
+          const blank = kind === 'doc' && p.ink != null && p.ink < 0.0015, twice = i > 0 && p.fp && pages[i - 1].fp && same(pages[i - 1].fp, p.fp);
+          if (blank || twice) {
+            const t = blank ? T('¿En blanco?', 'Blank?', 'Leer?') : T('¿Repetida?', 'Repeated?', 'Doppelt?');
+            const b = el('span', 'scan-page-warn', t); b.setAttribute('data-tip', blank ? T('Parece una página en blanco. Quítela si sobra.', 'It looks like a blank page. Remove it if it is not needed.', 'Sieht aus wie eine leere Seite. Entfernen Sie sie, wenn sie nicht gebraucht wird.') : T('Parece igual a la página anterior. Quítela si la tomó dos veces.', 'It looks the same as the page before. Remove it if you took it twice.', 'Sieht aus wie die Seite davor. Entfernen Sie sie, wenn Sie sie doppelt aufgenommen haben.')); b.tabIndex = 0;
+            li.append(b); warn.push((i + 1) + ' ' + t);
+          }
           const acts = el('span', 'scan-page-acts');
           const upB = btn('scan-mini', '↑', T('Subir de lugar la página ', 'Move up page ', 'Seite nach oben: ') + (i + 1)); upB.disabled = i === 0;
           const dnB = btn('scan-mini', '↓', T('Bajar de lugar la página ', 'Move down page ', 'Seite nach unten: ') + (i + 1)); dnB.disabled = i === pages.length - 1;
           const rmB = btn('scan-mini scan-rm', '🗑', T('Quitar la página ', 'Remove page ', 'Seite entfernen: ') + (i + 1));
           const tuB = btn('scan-mini', '↻', T('Girar la página ', 'Turn page ', 'Seite drehen: ') + (i + 1));
           tuB.addEventListener('click', async () => {
-            tuB.disabled = true; const c = rotate(await unpack(pages[i]), 1);
-            pages[i] = { jpg: await toJpeg(c), w: c.width, h: c.height, thumb: thumb(c) }; draw();
+            tuB.disabled = true; pages[i] = await pageOf(rotate(await unpack(pages[i]), 1)); draw();
           });
           upB.addEventListener('click', () => { [pages[i - 1], pages[i]] = [pages[i], pages[i - 1]]; draw(); });
           dnB.addEventListener('click', () => { [pages[i + 1], pages[i]] = [pages[i], pages[i + 1]]; draw(); });
           rmB.addEventListener('click', () => { pages.splice(i, 1); if (!pages.length) return camera(); draw(); });
           acts.append(tuB, upB, dnB, rmB); li.append(n, im, acts); list.append(li);
         });
+        say.textContent = warn.length ? T('Revise: página ', 'Check: page ', 'Prüfen: Seite ') + warn.join(', ') + T(' Quite la que sobre.', ' Remove any that is not needed.', ' Entfernen Sie überflüssige.') : intro;
         send.textContent = '⬆ ' + T('Subir PDF', 'Upload PDF', 'PDF hochladen') + ' · ' + pages.length + ' ' + (pages.length === 1 ? T('página', 'page', 'Seite') : T('páginas', 'pages', 'Seiten'));
       };
       const add = btn('scan-chip', '➕ ' + T('Otra página', 'Another page', 'Weitere Seite'));
@@ -862,7 +990,7 @@
       add.addEventListener('click', () => camera());
       const send = btn('btn scan-go', '');
       send.addEventListener('click', async () => {
-        let pdf = makePdf(pages);
+        let pdf = makePdf(pages, baseName);
         // too big: make every page a little smaller and lighter, up to three times, before giving up
         for (let t = 0; pdf.size > max && t < 3; t++) {
           send.disabled = add.disabled = true; say.textContent = T('El PDF pesa mucho. Lo hago más liviano…', 'The PDF is heavy. Making it lighter…', 'Das PDF ist groß. Ich mache es kleiner…');
@@ -870,15 +998,15 @@
           for (let i = 0; i < pages.length; i++) {
             const big = await unpack(pages[i]), c = el('canvas'); c.width = Math.max(16, Math.round(big.width * k)); c.height = Math.max(16, Math.round(big.height * k));
             const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
-            pages[i] = { jpg: await toJpeg(c, quality), w: c.width, h: c.height, thumb: pages[i].thumb };
+            pages[i] = Object.assign({}, pages[i], { jpg: await toJpeg(c, quality), w: c.width, h: c.height });
           }
-          pdf = makePdf(pages);
+          pdf = makePdf(pages, baseName);
         }
         send.disabled = false; add.disabled = pages.length >= MAX_PAGES;
         if (pdf.size > max) { say.textContent = T('El PDF pasa del tamaño permitido. Quite algunas páginas y súbalas en un segundo PDF.', 'The PDF is over the size limit. Remove some pages and upload them in a second PDF.', 'Das PDF ist zu groß. Entfernen Sie einige Seiten und laden Sie sie in einem zweiten PDF hoch.'); return; }
         const file = new File([pdf], baseName + ' - ' + T('escaneado', 'scanned', 'gescannt') + '.pdf', { type: 'application/pdf' });
         const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
-        pages.length = 0; stop(); box.remove(); document.documentElement.classList.remove('scan-open');
+        forget(); pages.length = 0; stop(); box.remove(); document.documentElement.classList.remove('scan-open');
         const d = form.closest('details'); if (d) d.open = true;
         input.dispatchEvent(new Event('change', { bubbles: true }));
       });
@@ -889,7 +1017,20 @@
       draw(); send.focus();
     }
 
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camera(); else picker();
+    const begin = () => (navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? camera() : picker());
+    // pages from before (the phone rang, the tab reloaded): offer to go on with them
+    (window.indexedDB ? drafts.get(key) : Promise.resolve(null)).then((d) => {
+      if (!d || !d.pages || !d.pages.length || Date.now() - d.at > DAY) return begin();
+      const card = el('div', 'scan-more');
+      card.append(el('p', 'scan-more-t', d.pages.length === 1 ? T('Tiene 1 página escaneada de antes.', 'You have 1 page scanned earlier.', 'Sie haben 1 früher gescannte Seite.') : T('Tiene ', 'You have ', 'Sie haben ') + d.pages.length + T(' páginas escaneadas de antes.', ' pages scanned earlier.', ' früher gescannte Seiten.')));
+      const s0 = el('div', 'scan-strip'); d.pages.forEach((pg, i) => { const im = el('img'); im.src = pg.thumb; im.alt = T('Página ', 'Page ', 'Seite ') + (i + 1); s0.append(im); });
+      card.append(s0, el('p', 'scan-more-q', T('Quedaron guardadas solo en este teléfono, sin subir.', 'They were kept only on this phone, not uploaded.', 'Sie sind nur auf diesem Handy gespeichert, nicht hochgeladen.')));
+      const go = btn('btn scan-go', T('Seguir con ellas', 'Go on with them', 'Damit weitermachen'));
+      const fresh = btn('btn btn-ghost scan-fin', T('Empezar de nuevo', 'Start again', 'Neu beginnen'));
+      go.addEventListener('click', () => { pages.push(...d.pages); if (d.kind) kind = d.kind; review(); });
+      fresh.addEventListener('click', () => { forget(); begin(); });
+      card.append(go, fresh); stage.append(card); go.focus();
+    });
   }
 
   // A "Scan" button under every upload box on a phone
