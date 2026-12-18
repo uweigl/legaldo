@@ -6207,3 +6207,13 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .sl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0; }
 .sl-actions .btn { max-width: 100%; }
 @media print { .sl-list li { break-inside: avoid; } }
+/* Service page: the fee notes sit right under the price, the estimate note right under the time */
+.s2-facts .s2-note, .s2-facts .s2-est { flex-basis: 100%; margin: -0.2rem 0 0.1rem; }
+.s2-facts .s2-halves { margin-top: -0.3rem; }
+@media (max-width: 899px) {
+  .s2-sticky-what small:first-child { display: block; }
+  .s2-sticky-what b span { white-space: nowrap; }
+  .s2-sticky-what { -webkit-line-clamp: 3; }
+}
+@media (max-width: 340px) { .s2-sticky-what small:first-child { display: none; } .s2-sticky-what b { font-size: 0.9rem; } .s2-sticky:not([hidden]) { gap: 0.5rem; padding-left: 0.75rem; padding-right: 0.75rem; } .s2-sticky .btn { padding-left: 0.85rem; padding-right: 0.85rem; } }
+.gov-see { white-space: nowrap; }

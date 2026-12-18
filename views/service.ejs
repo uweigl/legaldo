@@ -9,22 +9,23 @@
   <p class="lead"><%= L(s.summary) %></p>
   <div class="s2-facts">
     <p class="price"><% if (s.price || s.pct) { %><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small><% } %><%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
-    <% if (paySplit(s)) { %><p class="s2-halves"><%= tr('Usted elige: todo al empezar, o la mitad (' + money(payHalf(s.price.dop), 'DOP') + ') para empezar y el resto al terminar.', 'You choose: all of it to start, or half (' + money(payHalf(s.price.dop), 'DOP') + ') to start and the rest when it is finished.', 'Sie wählen: alles zum Start, oder die Hälfte (' + money(payHalf(s.price.dop), 'DOP') + ') zum Start und den Rest bei Abschluss.') %></p><% } %>
-    <p class="s2-time"><small><%= timed ? tr('Tiempo estimado', 'Estimated time', 'Geschätzte Dauer') : tr('Tiempo', 'Timing', 'Dauer') %></small><%= L(s.time) %></p>
-    <% if (nDocs) { %><p class="s2-docs"><small><%= tr('Lo que necesita', 'What you need', 'Was Sie brauchen') %></small><a href="#lo-que-necesita"><%= nDocs === 1 ? tr('1 documento', '1 document', '1 Dokument') : tr(nDocs + ' documentos', nDocs + ' documents', nDocs + ' Dokumente') %></a></p><% } %>
-  </div>
     <% if (s.price) { %>
       <p class="hint s2-note"><%= tr('Ese es el precio de los honorarios de la firma por este servicio.', 'That is the firm’s fee for this service.', 'Das ist das Honorar der Kanzlei für diese Leistung.') %></p>
       <% if (s.per && s.per.stage) { %><p class="hint s2-note"><%= tr('El precio cubre una instancia. Si el caso sigue en apelación u otra instancia, esa etapa se contrata aparte, al precio publicado, y usted decide si continúa.', 'The price covers one stage. If the case goes on to an appeal or another stage, that stage is hired separately, at the published price, and you decide whether to continue.', 'Der Preis deckt eine Instanz ab. Geht der Fall in die Berufung oder eine weitere Instanz, wird diese Phase gesondert zum veröffentlichten Preis beauftragt, und Sie entscheiden, ob Sie weitermachen.') %></p><% } %>
     <% } else if (s.pct && s.pct.min) { const adv = s.pct.recovery ? s.pct.min : Math.ceil(s.pct.min / 2); %>
       <p class="hint s2-note"><%= s.pct.recovery
-        ? tr('Los honorarios de la firma por este servicio son el ' + s.pct.n + '% de lo que se recupere. Para empezar se paga un anticipo de RD$' + adv.toLocaleString('en-US') + ', que se descuenta de ese porcentaje.', 'The firm’s fee for this service is ' + s.pct.n + '% of what is recovered. To start you pay a RD$' + adv.toLocaleString('en-US') + ' advance, credited toward that share.', 'Das Honorar der Kanzlei für diese Leistung beträgt ' + s.pct.n + ' % des beigetriebenen Betrags. Zum Start zahlen Sie einen Vorschuss von RD$' + adv.toLocaleString('en-US') + ', der auf diesen Anteil angerechnet wird.')
+        ? tr('Ese es el precio de los honorarios de la firma por este servicio.', 'That is the firm’s fee for this service.', 'Das ist das Honorar der Kanzlei für diese Leistung.')
         : tr('Los honorarios de la firma por este servicio son un porcentaje, nunca menos del mínimo publicado. Para empezar se paga un anticipo de RD$' + adv.toLocaleString('en-US') + ' (la mitad del mínimo), o el mínimo completo si lo prefiere; cuando se conoce el valor, se paga el resto.', 'The firm’s fee for this service is a percentage, never below the published minimum. To start you pay a RD$' + adv.toLocaleString('en-US') + ' advance (half the minimum), or the whole minimum if you prefer; once the value is known, you pay the rest.', 'Das Honorar der Kanzlei für diese Leistung ist ein Prozentsatz, nie weniger als der veröffentlichte Mindestbetrag. Zum Start zahlen Sie einen Vorschuss von RD$' + adv.toLocaleString('en-US') + ' (die Hälfte des Mindestbetrags) oder, wenn Sie möchten, den ganzen Mindestbetrag; sobald der Wert feststeht, zahlen Sie den Rest.') %></p>
     <% } else if (s.pct) { %>
       <p class="hint s2-note"><%= tr('Los honorarios de la firma por este servicio son un porcentaje: ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula.', 'The firm’s fee for this service is a percentage: ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on.', 'Das Honorar der Kanzlei für diese Leistung ist ein Prozentsatz: ' + price(s.pct) + '. Vor der Beauftragung erhalten Sie schriftlich, auf welchen Betrag er berechnet wird.') %></p>
     <% } else { %>
       <p class="hint s2-note"><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire.', 'Das Honorar für diese Leistung hängt von Ihrem Fall ab. Wir prüfen Ihre Angaben und senden Ihnen den Preis schriftlich; Sie entscheiden, ob Sie beauftragen.') %></p>
     <% } %>
+    <% if (paySplit(s)) { %><p class="s2-halves"><%= tr('Usted elige: todo al empezar, o la mitad (' + money(payHalf(s.price.dop), 'DOP') + ') para empezar y el resto al terminar.', 'You choose: all of it to start, or half (' + money(payHalf(s.price.dop), 'DOP') + ') to start and the rest when it is finished.', 'Sie wählen: alles zum Start, oder die Hälfte (' + money(payHalf(s.price.dop), 'DOP') + ') zum Start und den Rest bei Abschluss.') %></p><% } %>
+    <p class="s2-time"><small><%= timed ? tr('Tiempo estimado', 'Estimated time', 'Geschätzte Dauer') : tr('Tiempo', 'Timing', 'Dauer') %></small><%= L(s.time) %></p>
+    <% if (nDocs) { %><p class="s2-docs"><small><%= tr('Lo que necesita', 'What you need', 'Was Sie brauchen') %></small><a href="#lo-que-necesita"><%= nDocs === 1 ? tr('1 documento', '1 document', '1 Dokument') : tr(nDocs + ' documentos', nDocs + ' documents', nDocs + ' Dokumente') %></a></p><% } %>
+    <% if (timed) { %><p class="hint s2-est"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.', 'Das ist eine Schätzung: Die Bearbeitungszeiten von Behörden und Gerichten liegen nicht in unserer Hand.') %></p><% } %>
+  </div>
   <p class="actions" data-s2-cta>
     <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar ahora', 'Start now', 'Jetzt beginnen') %> →</a>
     <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
@@ -32,7 +33,6 @@
   <%- include('partials/gov-fees', { s }) %>
   <%- include('partials/lawyer-line') %>
   <%- include('partials/seal-line') %>
-  <% if (timed) { %><p class="hint s2-est"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.', 'Das ist eine Schätzung: Die Bearbeitungszeiten von Behörden und Gerichten liegen nicht in unserer Hand.') %></p><% } %>
 </section>
 
 <section class="wrap narrow section-tight s2-folds">
@@ -108,7 +108,7 @@
 <section class="wrap narrow section-tight">
   <div class="panel panel-accent" data-s2-end>
     <h2><%= tr('¿Empezamos?', 'Ready to start?', 'Sollen wir beginnen?') %></h2>
-    <p><%= tr('Cuéntenos su caso en línea. Si prefiere hablar primero con un abogado, agende una consulta.', 'Tell us about your case online. If you would rather talk to a lawyer first, book a consultation.', 'Schildern Sie uns Ihren Fall online. Wenn Sie lieber zuerst mit einem Anwalt oder einer Anwältin sprechen, vereinbaren Sie eine Beratung.') %></p>
+    <p><%= tr('Cuéntenos su caso en línea. Si prefiere hablar primero con un abogado de Juris, agende una consulta.', 'Tell us about your case online. If you would rather talk to a Juris lawyer first, book a consultation.', 'Schildern Sie uns Ihren Fall online. Wenn Sie lieber zuerst mit einem Anwalt oder einer Anwältin von Juris sprechen, vereinbaren Sie eine Beratung.') %></p>
     <p class="actions">
       <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %>: <%= name %> →</a>
       <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
@@ -119,7 +119,7 @@
 
 <%# On a phone, once the first button has scrolled away, the next step stays within reach (public/js/app.js) %>
 <div class="s2-sticky" data-s2-sticky hidden>
-  <p class="s2-sticky-what"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <b><%= price(s.price) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% } else { %><b><%= name %></b><% } %></p>
+  <p class="s2-sticky-what"><% if (s.price) { %><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <b><% price(s.price).split(' · ').forEach((part, i) => { %><%= i ? ' · ' : '' %><span><%= part %></span><% }) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% } else { %><b><%= name %></b><% } %></p>
   <a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %> →</a>
 </div>
 
