@@ -59,7 +59,7 @@
         <p class="inbox-back"><a class="link" href="<%= link({}) %>">← <%= tr('Todas las conversaciones', 'All conversations') %></a></p>
         <div class="inbox-head">
           <div>
-            <h2><%= c.client_name %></h2>
+            <h2><a href="/admin/clientes/<%= c.user_id %>"><%= c.client_name %></a></h2>
             <p class="hint"><%= c.ref %> · <%= sel.conv ? svc(sel.conv) : c.service_id %> · <%= caseLabel(c) %></p>
           </div>
           <a class="btn btn-ghost btn-small" href="/admin/casos/<%= c.id %>"><%= tr('Abrir el caso', 'Open the case') %> →</a>

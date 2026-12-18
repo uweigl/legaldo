@@ -1067,3 +1067,27 @@ test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from th
   await law.post(`/admin/respuestas/${rep.id}/borrar`);
   assert.equal(get('SELECT 1 FROM saved_replies WHERE id = ?', rep.id), undefined);
 });
+
+test('the lawyer’s client page shows the person’s cases, messages and documents, and keeps a private note', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('ficha@test.local'))).headers.get('location').split('#')[0];
+  await c.post(`${caseUrl}/mensajes`, { body: 'MENSAJE-PARA-LA-FICHA' });
+  const uid = get('SELECT id FROM users WHERE email = ?', 'ficha@test.local').id;
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let html = await (await law.get('/admin/clientes')).text();
+  assert.match(html, new RegExp(`href="/admin/clientes/${uid}"`));
+  html = await (await law.get(`/admin/clientes/${uid}`)).text();
+  assert.match(html, /Ana Cliente/);
+  assert.match(html, /MENSAJE-PARA-LA-FICHA/);
+  assert.match(html, /Le espera una respuesta/);
+  await law.post(`/admin/clientes/${uid}/notas`, { note: 'NOTA-PRIVADA-DE-LA-FIRMA' });
+  html = await (await law.get(`/admin/clientes/${uid}`)).text();
+  assert.match(html, /NOTA-PRIVADA-DE-LA-FIRMA/);
+  // The client never sees it, and cannot open the page or write the note.
+  assert.doesNotMatch(await (await c.get('/portal')).text(), /NOTA-PRIVADA-DE-LA-FIRMA/);
+  assert.notEqual((await c.get(`/admin/clientes/${uid}`)).status, 200);
+  await c.post(`/admin/clientes/${uid}/notas`, { note: 'CAMBIADA' });
+  assert.equal(get('SELECT firm_note FROM users WHERE id = ?', uid).firm_note, 'NOTA-PRIVADA-DE-LA-FIRMA');
+  assert.equal((await law.get('/admin/clientes/999999')).status, 404);
+});

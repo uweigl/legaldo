@@ -1,0 +1,128 @@
+<%- include('../partials/top') %>
+<% const wa = (u.phone || '').replace(/\D/g, '');
+   const cl = ['en', 'de'].includes(u.lang) ? u.lang : 'es';
+   const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[cl] || tr('español', 'Spanish');
+   const prefName = { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[u.contact_pref];
+   const open = cs.filter((c) => c.turn !== 'done'), done = cs.filter((c) => c.turn === 'done');
+   const mine = cs.filter((c) => c.turn === 'me').length, news = cs.filter((c) => c.turn !== 'me' && c.news).length; %>
+<section class="wrap section cl-page">
+  <p class="crumb"><a href="/admin/clientes">← <%= tr('Clientes', 'Clients') %></a></p>
+
+  <header class="cl-head">
+    <span class="avatar avatar-<%= u.id % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
+    <div class="cl-id">
+      <p class="eyebrow"><%= tr('Cliente', 'Client') %></p>
+      <h1><%= u.name %></h1>
+      <p class="ux6-who cl-facts">
+        <span class="<%= cl !== lang ? 'ux6-flag' : '' %>">🗣 <%= tr('Lee en', 'Reads in') %> <%= langName %></span>
+        <% if (prefName) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= prefName %></span><% } %>
+        <% if (u.country) { %><span>🌎 <%= u.country %></span><% } %>
+        <% if (u.currency === 'usd') { %><span>💱 <%= tr('Ve precios en US$', 'Sees prices in US$') %></span><% } %>
+        <% if (u.profile && profiles[u.profile]) { %><span>🧭 <%= L(profiles[u.profile].name) %></span><% } %>
+        <span>📅 <%= tr('Cliente desde', 'Client since') %> <%= fmtDate(u.created_at) %></span>
+        <% if (u.last_seen_at) { %><span>👀 <%= tr('Entró por última vez', 'Last visit') %> <%= fmtDate(u.last_seen_at) %></span><% } %>
+      </p>
+    </div>
+  </header>
+
+  <% if (waiting.length || mine || news) { %>
+    <div class="cl-now">
+      <% if (waiting.length) { %><a class="btn" href="/admin/mensajes?c=<%= waiting[0].id %>#mensajes">💬 <%= waiting.length === 1 ? tr('Le espera una respuesta', 'A reply is waiting') : tr(waiting.length + ' conversaciones esperan respuesta', waiting.length + ' conversations await a reply') %> →</a><% } %>
+      <% if (mine) { %><p class="hint"><%= mine === 1 ? tr('1 caso espera algo de usted.', '1 case is waiting on you.') : tr(mine + ' casos esperan algo de usted.', mine + ' cases are waiting on you.') %></p><% } %>
+      <% if (news) { %><p class="hint"><%= news === 1 ? tr('1 caso tiene una novedad sin ver.', '1 case has an unseen update.') : tr(news + ' casos tienen novedades sin ver.', news + ' cases have unseen updates.') %></p><% } %>
+    </div>
+  <% } %>
+
+  <div class="cl-grid">
+    <div class="cl-main">
+      <section class="panel" id="cl-casos">
+        <h2>🗂️ <%= tr('Casos', 'Cases') %> <span class="count"><%= cs.length %></span></h2>
+        <% if (!cs.length) { %><p class="empty"><%= tr('Creó su cuenta, pero aún no ha enviado un caso.', 'They created an account but have not sent a case yet.') %></p><% } %>
+        <ul class="ux5-minicases cl-cases">
+          <% open.concat(done).forEach((c) => { %>
+            <li class="ux5-turn-<%= c.turn %>"><a href="<%= c.href %>">
+              <span class="ux5-mini-main"><strong><%= svcName(c) %></strong><span class="ux5-ref"><%= c.ref %></span></span>
+              <span class="ux5-mini-next"><span class="ux5-turn"><%= turnText(c) %></span> <span aria-hidden="true"><%= STEPS[c.step].icon %></span> <%= c.news ? L(NEWS[c.news]) : stepText(c) %> · <%= ago(c) %></span>
+            </a></li>
+          <% }) %>
+        </ul>
+      </section>
+
+      <section class="panel" id="cl-mensajes">
+        <h2>💬 <%= tr('Últimos mensajes', 'Latest messages') %></h2>
+        <% if (!messages.length) { %><p class="empty"><%= tr('Aún no hay mensajes.', 'No messages yet.') %></p><% } %>
+        <ol class="thread cl-thread">
+          <% messages.forEach((m) => { %>
+            <li class="msg <%= m.author_role === 'admin' ? 'msg-mine' : '' %>">
+              <p class="msg-meta"><strong><%= m.author_role === 'admin' ? firm.name : u.name %></strong> · <%= m.ref %> · <%= fmtDateTime(m.created_at) %></p>
+              <p class="msg-body"><%= m.body.length > 400 ? m.body.slice(0, 400) + '…' : m.body %></p>
+            </li>
+          <% }) %>
+        </ol>
+        <% if (messages.length) { %><p><a class="btn btn-ghost btn-small" href="/admin/mensajes?ver=todas&amp;c=<%= messages[messages.length - 1].case_id %>#mensajes"><%= tr('Leer y responder', 'Read and reply') %> →</a></p><% } %>
+      </section>
+
+      <section class="panel" id="cl-documentos">
+        <h2>📁 <%= tr('Documentos', 'Documents') %> <span class="count"><%= nDocs %></span></h2>
+        <% if (!docs.length) { %><p class="empty"><%= tr('Aún no hay documentos.', 'No documents yet.') %></p><% } %>
+        <ul class="cl-docs">
+          <% docs.forEach((d) => { %>
+            <li><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
+              <span class="hint"><%= d.ref %> · <%= d.uploader_role === 'admin' ? tr('de la firma', 'from the firm') : tr('del cliente', 'from the client') %> · <%= fmtDate(d.created_at) %><% if (d.sign_requested) { %> · <%= d.signed_at ? '✍️ ' + tr('firmado', 'signed') : '⏳ ' + tr('falta la firma', 'awaiting signature') %><% } %></span></li>
+          <% }) %>
+        </ul>
+        <% if (nDocs > docs.length) { %><p class="hint"><%= tr('Estos son los 10 más recientes. El resto está en cada caso.', 'These are the 10 most recent. The rest are in each case.') %></p><% } %>
+      </section>
+
+      <% if (consultations.length) { %>
+      <section class="panel" id="cl-consultas">
+        <h2>📞 <%= tr('Consultas', 'Consultations') %></h2>
+        <ul class="cl-docs cl-consults">
+          <% consultations.forEach((k) => { %>
+            <li><span><%= fmtDateTime(k.starts_at) %> · <%= modeLabel(k.mode) %></span> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></li>
+          <% }) %>
+        </ul>
+        <p><a class="link" href="/admin/consultas"><%= tr('Ir a Consultas', 'Go to Consultations') %> →</a></p>
+      </section>
+      <% } %>
+    </div>
+
+    <aside class="cl-side">
+      <section class="panel cl-contact">
+        <h2><%= tr('Contacto', 'Contact') %></h2>
+        <p><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a></p>
+        <% if (wa.length >= 10) { %><p><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= u.phone %></a></p><% } %>
+        <% if (u.phone) { %><p><a class="btn btn-ghost btn-small" href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>">📞 <%= u.phone %></a></p><% } %>
+        <% if (authorized.length) { %>
+          <h3><%= tr('Personas autorizadas', 'Authorized people') %></h3>
+          <ul class="cl-auth"><% authorized.forEach((a) => { %><li>🤝 <strong><%= a.name %></strong> (<%= a.relation %>) · <%= a.contact %></li><% }) %></ul>
+        <% } %>
+      </section>
+
+      <section class="panel cl-lawyer">
+        <h2><%= tr('Su abogado o abogada', 'Their lawyer') %></h2>
+        <p><%= u.lawyer_name || tr('Sin asignar todavía', 'Not assigned yet') %></p>
+        <% if (team.length > 1) { %>
+          <form method="post" action="/admin/clientes/<%= u.id %>/abogado" class="stack">
+            <%- csrfField %>
+            <label for="cl-law"><%= tr('Pasar este cliente a', 'Hand this client to') %></label>
+            <select id="cl-law" name="lawyer_id"><% team.forEach((l) => { %><option value="<%= l.id %>" <%= l.id === u.lawyer_id ? 'selected' : '' %>><%= l.name %></option><% }) %></select>
+            <p class="hint"><%= tr('Sus casos abiertos pasan también, y su Oficina Digital muestra la ficha de esa persona.', 'Their open cases move too, and their Digital Office shows that person’s card.') %></p>
+            <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Cambiar', 'Change') %></button></div>
+          </form>
+        <% } %>
+      </section>
+
+      <section class="panel" id="nota">
+        <h2>🔒 <%= tr('Nota sobre el cliente', 'Note about the client') %></h2>
+        <form method="post" action="/admin/clientes/<%= u.id %>/notas" class="stack">
+          <%- csrfField %>
+          <label for="cl-note" class="hint"><%= tr('Solo la ve la firma. El cliente nunca la ve.', 'Only the firm sees it. The client never does.') %></label>
+          <textarea id="cl-note" name="note" rows="5" maxlength="5000" placeholder="<%= tr('Ej.: prefiere llamadas por la tarde; su hermana le ayuda con los papeles.', 'E.g.: prefers calls in the afternoon; their sister helps with the papers.') %>"><%= u.firm_note || '' %></textarea>
+          <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Guardar nota', 'Save note') %></button></div>
+        </form>
+      </section>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

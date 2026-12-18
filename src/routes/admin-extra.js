@@ -533,6 +533,49 @@ r.get('/clientes', (req, res) => {
   res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
 });
 
+// ---------- one client ----------
+// Everything about one person on one page: how to reach them, their cases and whose turn each is, the latest
+// messages, documents and consultations, and the firm's private note about them.
+r.get('/clientes/:id', (req, res, next) => {
+  const u = get(`SELECT u.*, l.name AS lawyer_name FROM users u LEFT JOIN users l ON l.id = u.lawyer_id WHERE u.id = ? AND u.role = 'client'`, Number(req.params.id));
+  if (!u) return next();
+  const cs = loadCases().filter((c) => c.user_id === u.id).sort(byPriority);
+  const ids = cs.map((c) => c.id);
+  const inIds = ids.length ? ids.join(',') : '0';
+  const messages = all(`SELECT m.*, au.role AS author_role, c.ref FROM messages m JOIN users au ON au.id = m.author_id JOIN cases c ON c.id = m.case_id
+    WHERE m.case_id IN (${inIds}) ORDER BY m.id DESC LIMIT 6`).reverse();
+  const docs = all(`SELECT d.*, ud.role AS uploader_role, c.ref FROM documents d JOIN users ud ON ud.id = d.uploader_id JOIN cases c ON c.id = d.case_id
+    WHERE d.case_id IN (${inIds}) AND d.removed_at IS NULL AND COALESCE(d.label, '') <> 'payment' ORDER BY d.id DESC LIMIT 10`);
+  const nDocs = get(`SELECT COUNT(*) AS n FROM documents WHERE case_id IN (${inIds}) AND removed_at IS NULL AND COALESCE(label, '') <> 'payment'`).n;
+  const consultations = all('SELECT * FROM consultations WHERE user_id = ? ORDER BY starts_at DESC LIMIT 8', u.id);
+  const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', u.id);
+  const waiting = conversations(req.user.id).filter((x) => x.user_id === u.id && x.waiting);
+  res.render('admin/client', {
+    title: u.name, u, cs, messages, docs, nDocs, consultations, authorized, waiting, team: lawyers(),
+    ...viewHelpers(res),
+  });
+});
+
+r.post('/clientes/:id/notas', (req, res, next) => {
+  const u = get(`SELECT id FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
+  if (!u) return next();
+  run('UPDATE users SET firm_note = ? WHERE id = ?', String(req.body.note || '').slice(0, 5000), u.id);
+  res.flash('ok', 'Nota guardada. Solo la ve la firma.', 'Note saved. Only the firm sees it.');
+  res.redirect(`/admin/clientes/${u.id}#nota`);
+});
+
+// Hands a client to another lawyer: their card in the Oficina Digital and their open cases follow.
+r.post('/clientes/:id/abogado', (req, res, next) => {
+  const u = get(`SELECT id FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
+  if (!u) return next();
+  const to = Number(req.body.lawyer_id);
+  if (!lawyers().some((l) => l.id === to)) return res.redirect(`/admin/clientes/${u.id}`);
+  run('UPDATE users SET lawyer_id = ? WHERE id = ?', to, u.id);
+  run(`UPDATE cases SET lawyer_id = ? WHERE user_id = ? AND status NOT IN ('completed','closed')`, to, u.id);
+  res.flash('ok', 'Listo: el cliente y sus casos abiertos pasan a esa persona. Su Oficina Digital ya muestra su ficha.', 'Done: the client and their open cases move to that person. Their Digital Office already shows that card.');
+  res.redirect(`/admin/clientes/${u.id}`);
+});
+
 module.exports = r;
 module.exports.leoInput = leoInput;
 module.exports.lawyers = lawyers;

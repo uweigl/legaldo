@@ -65,7 +65,7 @@
         <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar', 'Kalender') %></a>
         <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations', 'Beratungen') %></a>
         <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a>
-        <a href="/admin/clientes" <%- path === '/admin/clientes' ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
+        <a href="/admin/clientes" <%- path.startsWith('/admin/clientes') ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
       <% } else { %>
         <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a>
         <a href="/herramientas" <%- /^\/(herramientas|guias|plantillas|glosario)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Recursos', 'Resources', 'Ressourcen') %></a>

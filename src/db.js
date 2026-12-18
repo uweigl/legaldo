@@ -241,6 +241,8 @@ addColumn('users', 'law_langs', 'TEXT');
 addColumn('users', 'law_bio', 'TEXT');
 addColumn('users', 'law_email', 'TEXT');
 addColumn('users', 'law_phone', 'TEXT');
+// The firm's private note about a client (never shown to the client).
+addColumn('users', 'firm_note', 'TEXT');
 // Electronic signature of documents shared by the firm.
 addColumn('documents', 'sign_requested', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('documents', 'sha256', 'TEXT');

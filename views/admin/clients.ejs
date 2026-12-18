@@ -34,7 +34,7 @@
           <div class="ux5-client-head">
             <span class="avatar avatar-<%= u.id % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
             <div class="ux5-client-id">
-              <h2><%= u.name %></h2>
+              <h2><a href="/admin/clientes/<%= u.id %>"><%= u.name %></a></h2>
               <p class="hint"><% if (u.country) { %><span aria-hidden="true">🌎</span> <%= u.country %> · <% } %><%= tr('cliente desde', 'client since') %> <%= fmtDate(u.created_at) %></p>
             </div>
           </div>
@@ -55,7 +55,8 @@
             </ul>
           <% } %>
           <p class="ux5-client-actions">
-            <% if (u.n_cases) { %><a class="btn btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
+            <a class="btn btn-small" href="/admin/clientes/<%= u.id %>">👤 <%= tr('Ficha del cliente', 'Client page') %></a>
+            <% if (u.n_cases) { %><a class="btn btn-ghost btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
             <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener" aria-label="WhatsApp: <%= u.phone %>">💬 WhatsApp</a><% } %>
             <a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>" aria-label="<%= tr('Enviar correo a', 'Email') %> <%= u.email %>">✉️ <%= tr('Correo', 'Email') %></a>
           </p>

@@ -29,7 +29,7 @@
      const finished = c.status === 'closed' || c.status === 'completed'; %>
 
   <p class="ux6-who" data-ux6-case="<%= c.id %>">
-    <a href="#cliente">👤 <strong><%= c.client_name %></strong></a>
+    <a href="/admin/clientes/<%= c.user_id %>" data-tip="<%= tr('Ficha del cliente: todos sus casos, mensajes y documentos.', 'Client page: all their cases, messages and documents.') %>">👤 <strong><%= c.client_name %></strong></a>
     <span class="<%= clientLang !== lang ? 'ux6-flag' : '' %>">🗣 <%= tr('Lee en', 'Reads in') %> <%= langName %></span>
     <% if (prefName) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= prefName %></span><% } %>
     <% if (c.client_country) { %><span>🌎 <%= c.client_country %></span><% } %>

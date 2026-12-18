@@ -5699,3 +5699,24 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .replies-body { white-space: pre-wrap; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
 .replies-meta { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin: 0; }
 .replies-new select { min-height: 44px; font: inherit; max-width: 100%; }
+
+/* ===== DESPACHO: one client's page ===== */
+.cl-head { display: flex; gap: 1rem; align-items: flex-start; margin: 0.6rem 0 1rem; }
+.cl-head h1 { margin: 0.1rem 0 0.4rem; overflow-wrap: anywhere; }
+.cl-head .eyebrow { margin: 0; }
+.cl-id { min-width: 0; }
+.cl-facts { margin: 0; }
+.cl-now { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin-bottom: 1rem; }
+.cl-now .hint { margin: 0; }
+.cl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+@media (min-width: 900px) { .cl-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } }
+.cl-main, .cl-side { display: grid; gap: 1.2rem; min-width: 0; }
+.cl-main .panel, .cl-side .panel { margin: 0; }
+.cl-thread { max-height: none; }
+.cl-docs, .cl-auth { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.cl-docs li { display: grid; gap: 0.1rem; overflow-wrap: anywhere; }
+.cl-contact .btn { white-space: normal; overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+.cl-contact p { margin: 0 0 0.5rem; }
+.cl-side select { min-height: 44px; font: inherit; max-width: 100%; }
+.cl-consults li { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.cl-consults .badge { width: auto; }
