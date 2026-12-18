@@ -7,7 +7,7 @@ const firm = require('../../config/firm');
 const sec = require('../security');
 const { get, all, run, now, UPLOAD_DIR } = require('../db');
 const cases = require('../cases');
-const { listSlots, isOpenSlot, expireHolds } = require('../slots');
+const { listSlots, expireHolds } = require('../slots');
 const { MODES } = require('../format');
 const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + Number(n).toLocaleString('en-US');   // for flash and Leo texts
 const { notify } = require('../notify');
@@ -648,43 +648,16 @@ r.get('/consulta', (req, res) => {
 });
 
 r.post('/consulta', (req, res) => {
-  const slot = String(req.body.slot || '');
-  const mode = MODES[req.body.mode] ? req.body.mode : 'video';
   const { CALL_LANGS } = require('../format');
-  const lang = CALL_LANGS[req.body.lang] ? req.body.lang : (CALL_LANGS[res.locals.lang] ? res.locals.lang : 'es');
+  const mode = MODES[req.body.mode] ? req.body.mode : 'video';
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
-  const caseId = Number(req.body.case_id) || null;
-  const fail = (es, en, de) => {
-    res.flash('error', es, en, de);
-    res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));
-  };
-  // A call by WhatsApp or phone needs a number to call.
-  const phone = String(req.body.phone || req.user.phone || '').trim().slice(0, 40);
-  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return fail('Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.');
-
-  if (topic.length < 5) return fail('Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.');
-  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id)) return fail('Caso no válido.', 'Invalid case.', 'Ungültiger Fall.');
-  if (!isOpenSlot(slot)) return fail('Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.', 'Diese Uhrzeit ist nicht mehr frei. Wählen Sie eine andere.');
-
-  try {
-    run(
-      `INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status, lang) VALUES (?,?,?,?,?,?,'due',?)`,
-      req.user.id,
-      caseId,
-      slot,
-      mode,
-      topic,
-      now(),
-      lang
-    );
-  } catch (e) {
-    // Unique index: someone took the slot between page load and submit.
-    return fail('Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.', 'Diese Uhrzeit wurde gerade vergeben. Wählen Sie eine andere.');
+  const out = require('../slots').book(req.user, { slot: req.body.slot, mode, topic, caseId: req.body.case_id,
+    lang: CALL_LANGS[req.body.lang] ? req.body.lang : res.locals.lang, phone: req.body.call_phone ?? req.body.phone });
+  if (out.error) {
+    res.flash('error', ...out.error);
+    return res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));
   }
-  if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
-  // The time is held, not booked: the client pays first, then the lawyer hears about it.
-  const k = get('SELECT id FROM consultations WHERE user_id = ? AND starts_at = ? AND status = ? ORDER BY id DESC', req.user.id, slot, 'requested');
-  res.redirect(`/portal/consultas/${k.id}/pago`);
+  res.redirect(`/portal/consultas/${out.id}/pago`);
 });
 
 function ownConsult(req, res, next) {

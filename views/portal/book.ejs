@@ -6,12 +6,15 @@
    const drHour = (iso) => (new Date(iso).getUTCHours() + firm.utcOffsetHours + 24) % 24;
    const fmtDayLong = (ymd) => new Intl.DateTimeFormat(i18n.locale(lang), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ymd + 'T12:00:00Z')); %>
 <section class="wrap narrow section ux4-book">
-  <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <% const guest = !user; %>
+  <% if (!guest) { %><p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p><% } %>
   <h1 class="icon-head"><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="48" height="48"><%= rs ? tr('Cambiar mi consulta', 'Change my consultation', 'Meinen Beratungstermin ändern') : tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></h1>
   <p class="lead"><%= firm.consultation.minutes %> <%= tr('minutos con un abogado, por videollamada, WhatsApp o teléfono.', 'minutes with a lawyer, by video call, WhatsApp or phone.', 'Minuten mit einem Anwalt oder einer Anwältin von Juris, per Videoanruf, WhatsApp oder Telefon.') %>
     <%= tr('Costo', 'Fee', 'Kosten') %>: <%= price(firm.consultation) %><%= rs ? '' : tr(', se paga para reservar', ', paid to book', ', zahlbar bei der Buchung') %>.</p>
 
   <%- include('../partials/guide', { pose: 'guia', say: tr('Elija el día y la hora que le convengan y cuénteme el tema. El abogado confirma y le llega el enlace a su Oficina Digital.', 'Pick the day and time that suit you and tell me the topic. The lawyer confirms and the link arrives in your Digital Office.', 'Wählen Sie den Tag und die Uhrzeit, die Ihnen passen, und nennen Sie mir das Thema. Das Juris-Anwaltsteam bestätigt, und der Link erscheint in Ihrem Digitalen Büro.'), live: true, lines: {slot: ['ok', tr('Anotado: {x}, hora de Santo Domingo. Ahora dígame cómo prefiere la consulta y el tema.', 'Noted: {x}, Santo Domingo time. Now tell me how you want to meet and the topic.', 'Notiert: {x}, Uhrzeit Santo Domingo. Sagen Sie mir jetzt, wie Sie sprechen möchten und worum es geht.')], writing: ['firma', tr('Le leo… con una o dos frases basta.', 'I am reading… one or two sentences are enough.', 'Ich lese mit… ein oder zwei Sätze genügen.')], written: ['fiesta', tr('¡Listo! Toque «Reservar y pasar al pago».', 'Done! Tap “Hold the time and pay”.', 'Fertig! Tippen Sie auf „Termin halten und bezahlen“.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['docs', tr('Guardando su horario…', 'Holding your time…', 'Ihr Termin wird gehalten…')]} }) %>
+  <%- include('../partials/errors', { errors: locals.errors || [] }) %>
+  <% if (guest && locals.existing) { %><div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %>&next=<%= encodeURIComponent('/portal/consulta?modo=' + preMode + '&tema=' + encodeURIComponent(preTopic)) %>"><%= tr('Ingresar con ese correo', 'Sign in with that email', 'Mit dieser E-Mail-Adresse anmelden') %></a></p></div><% } %>
   <% if (rs) { %>
     <div class="panel ux4-resched" role="status">
       <h2><%= tr('Su consulta actual', 'Your current consultation', 'Ihr aktueller Beratungstermin') %></h2>
@@ -31,7 +34,7 @@
       <p class="hint"><%= tr('Los horarios se liberan cuando alguien cancela: vuelva a mirar más tarde.', 'Times open up when someone cancels: check again later.', 'Termine werden frei, wenn jemand absagt: Schauen Sie später noch einmal nach.') %></p>
     </div>
   <% } else { %>
-  <form method="post" action="<%= rs ? '/portal/consultas/' + rs.id + '/reprogramar' : '/portal/consulta' %>" class="form" data-ux4-book>
+  <form method="post" action="<%= rs ? '/portal/consultas/' + rs.id + '/reprogramar' : guest ? '/consulta' : '/portal/consulta' %>" class="form" data-ux4-book>
     <%- csrfField %>
     <fieldset>
       <legend><%= tr('1. Día y hora', '1. Day and time', '1. Tag und Uhrzeit') %></legend>
@@ -55,7 +58,7 @@
           <div class="slot-grid">
             <% list.forEach((s) => { %>
               <label class="slot">
-                <input type="radio" name="slot" value="<%= s %>" required data-slot-label="<%= fmtDayLong(d.date) %>, <%= fmtTime(s) %>">
+                <input type="radio" name="slot" value="<%= s %>" required<%= locals.form && form.slot === s ? ' checked' : '' %> data-slot-label="<%= fmtDayLong(d.date) %>, <%= fmtTime(s) %>">
                 <span><%= fmtTime(s) %> <small class="ux4-mine" data-iso="<%= s %>"></small></span>
               </label>
             <% }) %>
@@ -89,7 +92,7 @@
       </div>
       <div class="field" data-phone-for="whatsapp phone" hidden>
         <label for="book-phone"><%= tr('¿A qué número le llamamos?', 'Which number should we call?', 'Unter welcher Nummer sollen wir Sie anrufen?') %></label>
-        <input id="book-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" value="<%= user.phone || '' %>" placeholder="+1 809 555 0000">
+        <input id="book-phone" name="call_phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" value="<%= (locals.form && form.call_phone) || (user && user.phone) || '' %>" placeholder="+1 809 555 0000">
         <p class="hint"><%= tr('Con código de país si está fuera de la República Dominicana.', 'With country code if you are outside the Dominican Republic.', 'Mit Ländervorwahl, wenn Sie außerhalb der Dominikanischen Republik sind.') %></p>
       </div>
       <% if (myCases.length) { %>
@@ -109,6 +112,15 @@
         <p class="hint" id="topic-hint"><%= tr('Con una o dos frases basta. Así el abogado llega preparado.', 'One or two sentences are enough. It lets the lawyer come prepared.', 'Ein oder zwei Sätze genügen. So kann sich das Anwaltsteam vorbereiten.') %></p>
       </div>
     </fieldset>
+    <% if (guest) { %>
+    <fieldset data-calm4-later>
+      <legend><%= tr('3. Sus datos', '3. Your details', '3. Ihre Daten') %></legend>
+      <p class="hint"><%= tr('Con ellos se crea su Oficina Digital, gratis: ahí verá su consulta y el enlace para la llamada.', 'They create your Digital Office, free of charge: your consultation and the call link will be there.', 'Damit wird Ihr Digitales Büro angelegt, kostenlos: Dort sehen Sie Ihre Beratung und den Link zum Gespräch.') %>
+        <%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar?next=<%= encodeURIComponent('/portal/consulta') %>"><%= tr('Ingrese', 'Sign in', 'Anmelden') %></a>.</p>
+      <%- include('../partials/account-fields', { compact: true, form: locals.form || {} }) %>
+      <%- include('../partials/consent') %>
+    </fieldset>
+    <% } %>
     <div class="ux4-summary" id="ux4-summary" hidden aria-live="polite" data-dr="<%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %>" data-mine="<%= tr('Su hora', 'Your time', 'Ihre Uhrzeit') %>">
       <p class="ux4-summary-head">📅 <%= rs ? tr('Nuevo horario', 'New time', 'Neuer Termin') : tr('Su consulta', 'Your consultation', 'Ihre Beratung') %></p>
       <p><strong data-when></strong> <span data-dr-label></span></p>

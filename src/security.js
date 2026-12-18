@@ -102,6 +102,8 @@ function csrfProtect(req, res, next) {
 // ---------- access control ----------
 function requireAuth(req, res, next) {
   // Someone new asking for a consultation is shown how to get one, not a sign-in wall.
+  // The booking page itself is public at /consulta; changing a booked one needs the account.
+  if (!req.user && /^\/portal\/consulta(\?|$)/.test(req.originalUrl) && !/[?&]cambiar=/.test(req.originalUrl)) return res.redirect('/consulta' + req.originalUrl.slice('/portal/consulta'.length));
   if (!req.user && req.originalUrl.startsWith('/portal/consulta')) return res.redirect('/registro?next=' + encodeURIComponent(req.originalUrl));
   if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
   next();

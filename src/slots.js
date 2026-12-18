@@ -58,4 +58,29 @@ function isOpenSlot(iso) {
   return listSlots().some((d) => d.slots.includes(iso));
 }
 
-module.exports = { listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };
+// Hold a consultation time for a client (signed in, or just signed up on the public booking page).
+// Returns { id } or { error: [es, en, de] }. The time is held, not booked: the client pays first.
+function book(user, f) {
+  const { get } = require('./db');
+  const { MODES, CALL_LANGS } = require('./format');
+  const mode = MODES[f.mode] ? f.mode : 'video';
+  const lang = CALL_LANGS[f.lang] ? f.lang : 'es';
+  const topic = String(f.topic || '').trim().slice(0, 1000);
+  const phone = String(f.phone || user.phone || '').trim().slice(0, 40);
+  const caseId = Number(f.caseId) || null;
+  if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return { error: ['Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.'] };
+  if (topic.length < 5) return { error: ['Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.'] };
+  if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, user.id)) return { error: ['Caso no válido.', 'Invalid case.', 'Ungültiger Fall.'] };
+  if (!isOpenSlot(String(f.slot || ''))) return { error: ['Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.', 'Diese Uhrzeit ist nicht mehr frei. Wählen Sie eine andere.'] };
+  try {
+    run(`INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status, lang) VALUES (?,?,?,?,?,?,'due',?)`,
+      user.id, caseId, f.slot, mode, topic, new Date().toISOString(), lang);
+  } catch (e) {
+    // Unique index: someone took the slot between page load and submit.
+    return { error: ['Ese horario acaba de ser reservado. Elija otro.', 'That time was just taken. Choose another.', 'Diese Uhrzeit wurde gerade vergeben. Wählen Sie eine andere.'] };
+  }
+  if (mode !== 'video' && phone !== (user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, user.id);
+  return { id: get('SELECT id FROM consultations WHERE user_id = ? AND starts_at = ? AND status = ? ORDER BY id DESC', user.id, f.slot, 'requested').id };
+}
+
+module.exports = { book, listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };

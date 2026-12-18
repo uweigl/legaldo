@@ -10,7 +10,7 @@ process.env.RATE_LIMIT = 'off';
 process.env.ADMIN_EMAIL = 'lawyer@test.local';
 process.env.ADMIN_PASSWORD = 'correct-horse-battery';
 const { app, bootstrapAdmin } = require('../server');
-const { get } = require('../src/db');
+const { get, run } = require('../src/db');
 const { listSlots } = require('../src/slots');
 
 let server, base;
@@ -302,6 +302,38 @@ test('consultation booking: valid slots only, no double booking', async () => {
   assert.equal(get('SELECT status AS s FROM consultations WHERE id = ?', id).s, 'requested');
   await a.post(`/portal/consultas/${id}/cancelar`);
   assert.ok(listSlots().some((d) => d.slots.includes(slot)));
+});
+
+test('a visitor sees the open times before any account, and books and signs up in one form', async () => {
+  const v = browser();
+  let res = await v.get('/portal/consulta?tema=herencia');
+  assert.equal(res.headers.get('location'), '/consulta?tema=herencia');        // no sign-up wall
+  res = await v.get('/consulta?tema=herencia');
+  const html = await res.text();
+  assert.equal(res.status, 200);
+  assert.match(html, /name="slot"/);
+  assert.match(html, /action="\/consulta"/);
+  assert.match(html, />herencia<\/textarea>/);
+  const slot = listSlots()[0].slots[0];
+  // A missing piece re-shows the page with the chosen time still chosen, and creates nothing
+  res = await v.post('/consulta', { slot, mode: 'video', topic: 'Consulta sobre una herencia', name: 'Ana Pérez', email: 'visita@test.local', password: 'clave-segura-1' });
+  assert.equal(res.status, 400);
+  assert.match(await res.text(), new RegExp('value="' + slot.replace(/\./g, '\\.') + '" required checked'));
+  assert.equal(get('SELECT COUNT(*) AS n FROM users WHERE email = ?', 'visita@test.local').n, 0);
+  res = await v.post('/consulta', { slot, mode: 'video', topic: 'Consulta sobre una herencia', name: 'Ana Pérez', email: 'visita@test.local', password: 'clave-segura-1', consent: 'on', lang: 'en' });
+  assert.match(res.headers.get('location'), /^\/portal\/consultas\/\d+\/pago$/);
+  const k = get('SELECT k.*, u.email FROM consultations k JOIN users u ON u.id = k.user_id WHERE k.starts_at = ? AND k.status = ?', slot, 'requested');
+  assert.equal(k.email, 'visita@test.local');
+  assert.equal(k.lang, 'en');
+  assert.equal((await v.get(res.headers.get('location'))).status, 200);   // signed in, on the payment page
+  // The same email again is offered the sign-in, not a second account
+  const w = browser();
+  res = await w.post('/consulta', { slot: listSlots()[0].slots[0], mode: 'video', topic: 'Otra consulta', name: 'Ana Pérez', email: 'visita@test.local', password: 'clave-segura-1', consent: 'on' });
+  assert.equal(res.status, 400);
+  assert.match(await res.text(), /ingresar\?correo=visita%40test.local/);
+  // Changing a booked consultation still needs the account
+  assert.match((await w.get('/portal/consulta?cambiar=' + k.id)).headers.get('location'), /^\/registro/);
+  run('DELETE FROM consultations');
 });
 
 test('consultation is paid to book: hold, receipt, lawyer verifies, then confirms; unpaid holds expire', async () => {

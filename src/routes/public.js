@@ -173,6 +173,47 @@ r.post('/registro', (req, res) => {
   res.redirect(sec.safeNext(next, '/portal'));
 });
 
+// ---------- consultation for a visitor: the open times first, the account in the same form ----------
+const bookView = (req, res, status, form, errors, existing) => {
+  res.locals.prefill = { topic: clean(form.topic, 1000), mode: require('../format').MODES[form.mode] ? form.mode : 'video' };
+  res.status(status).render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'),
+    days: require('../slots').listSlots(), myCases: [], services, form, errors, existing });
+};
+r.get('/consulta', (req, res) => {
+  const q = req.originalUrl.slice(req.path.length);
+  if (req.user) return res.redirect('/portal/consulta' + q);
+  bookView(req, res, 200, { topic: req.query.tema, mode: req.query.modo }, [], false);
+});
+r.post('/consulta', (req, res) => {
+  if (req.user) return res.redirect(307, '/portal/consulta');
+  const { CALL_LANGS } = require('../format');
+  const f = { slot: clean(req.body.slot, 40), mode: clean(req.body.mode, 20), topic: clean(req.body.topic, 1000), call_phone: clean(req.body.call_phone, 40),
+    lang: CALL_LANGS[req.body.lang] ? req.body.lang : (CALL_LANGS[req.lang] ? req.lang : 'es') };
+  const account = readAccount(req.body);
+  if (!account.v.phone && f.mode !== 'video') account.v.phone = f.call_phone;
+  const form = { ...f, ...account.v };
+  let errors = [];
+  const slots = require('../slots');
+  if (!slots.isOpenSlot(f.slot)) errors.push({ field: 'slot', es: 'Elija un día y una hora libres.', en: 'Choose an open day and time.', de: 'Wählen Sie einen freien Tag und eine freie Uhrzeit.' });
+  if (f.mode !== 'video' && f.call_phone.replace(/\D/g, '').length < 7) errors.push({ field: 'book-phone', es: 'Escriba el número al que debemos llamarle.', en: 'Enter the number we should call you on.', de: 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.' });
+  if (f.topic.length < 5) errors.push({ field: 'topic', es: 'Indique brevemente el tema de la consulta.', en: 'Briefly describe what the consultation is about.', de: 'Beschreiben Sie kurz, worum es in der Beratung geht.' });
+  errors = errors.concat(account.errors);
+  if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
+    errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
+  res.locals.consentOn = req.body.consent === 'on';
+  if (req.body.consent !== 'on')
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
+  if (errors.length) return bookView(req, res, 400, form, errors, account.errors.some((e) => e.exists));
+  const user = insertUser(account.v, account.password, req.lang);
+  const out = slots.book(user, { ...f, phone: f.call_phone });
+  sec.createSession(res, user.id);
+  if (out.error) {   // the time went in the instant between the check and the hold: the account stays, the visitor picks again
+    res.flash('error', ...out.error);
+    return res.redirect('/portal/consulta?modo=' + encodeURIComponent(f.mode) + '&tema=' + encodeURIComponent(f.topic));
+  }
+  res.redirect(`/portal/consultas/${out.id}/pago`);
+});
+
 r.post('/salir', (req, res) => {
   sec.destroySession(req, res);
   res.redirect('/');

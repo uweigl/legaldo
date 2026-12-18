@@ -1710,7 +1710,10 @@ try {
         more.addEventListener('click', () => { const next = buttons[LIMIT]; revealAll(); if (next) next.focus(); });
         tabs.appendChild(more);
       }
-      if (buttons[0]) showDay(buttons[0].dataset.day);
+      const pre = form.querySelector('input[name="slot"]:checked');
+      const preDay = pre && pre.closest('.day');
+      if (preDay) { const b = buttons.find((x) => x.dataset.day === preDay.dataset.day); if (b && b.hidden) revealAll(); showDay(preDay.dataset.day); }
+      else if (buttons[0]) showDay(buttons[0].dataset.day);
     }
     // A required radio hidden in another day cannot show the browser's own message: open its day first
     form.addEventListener('invalid', (e) => {
@@ -1736,6 +1739,7 @@ try {
       sum.hidden = false;
     };
     form.addEventListener('change', (e) => { if (e.target.name === 'slot' || e.target.name === 'mode') paint(); });
+    paint();
 
     // 4. If the request bounces (time just taken, missing number), come back to the same day with the same answers
     const KEY = 'ux4-book';
