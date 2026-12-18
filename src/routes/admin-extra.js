@@ -88,6 +88,8 @@ function loadCases() {
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
             (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
             (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
+            (SELECT COUNT(*) FROM case_steps s WHERE s.case_id = c.id) AS plan_n,
+            (SELECT COUNT(*) FROM case_steps s WHERE s.case_id = c.id AND s.done_at IS NOT NULL) AS plan_done,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
             MAX(COALESCE((SELECT MAX(m.created_at) FROM messages m JOIN users um ON um.id = m.author_id WHERE m.case_id = c.id AND um.role = 'admin'), ''),

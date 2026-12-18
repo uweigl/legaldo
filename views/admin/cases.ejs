@@ -74,7 +74,7 @@
                 <span class="ux5-svc"><%= svcName(c) %> · <span class="ux5-ref"><%= c.ref %></span></span></span>
               <span class="ux5-next">
                 <span class="ux5-turn"><%= turnText(c) %></span>
-                <% if (c.turn !== 'done') { %><span class="ux5-step"><span aria-hidden="true"><%= st.icon %></span> <%= stepText(c) %></span><% } %>
+                <% if (c.turn !== 'done') { %><span class="ux5-step"><span aria-hidden="true"><%= st.icon %></span> <%= stepText(c) %></span><% } %><% if (c.plan_n) { %> <span class="ux5-plan" title="<%= tr('Plan del caso', 'Case plan') %>">🗺️ <%= c.plan_done %>/<%= c.plan_n %></span><% } %>
                 <% if (c.news) { %><span class="ux5-news"><span aria-hidden="true">🔔</span> <%= tr('Sin ver', 'Unseen') %>: <%= L(NEWS[c.news]) %></span><% } %>
               </span>
               <span class="ux5-meta">
