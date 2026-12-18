@@ -34,7 +34,7 @@
     <li class="a2-row" data-filter-item data-keywords="<%= kw(s) %>" data-h="<%= (intents[s.id] || []).join('|') %>">
       <a href="/servicios/<%= s.id %>">
         <span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span>
-        <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee', 'Honorar') %>: <% } %></span><b><%= price(s.price || s.pct) %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i>· ⏱ <%= L(s.time) %></i><% } %></span>
+        <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee', 'Honorar') %>: <% } %></span><% const pp = price(s.price || s.pct).split('; '); %><b><%= pp[0] %><% if (pp[1]) { %><span class="adv">; <%= pp.slice(1).join('; ') %></span><% } %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i><span class="dot">· </span>⏱ <%= L(s.time) %></i><% } %></span>
       </a>
     </li>
     <% }) %>
@@ -75,7 +75,7 @@
   <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.', 'Allgemeine Informationen, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Voraussetzungen und Fristen können sich ändern.') %> <a href="/preguntas"><%= tr('Más preguntas frecuentes', 'More common questions', 'Weitere häufige Fragen') %></a></p>
   <div class="panel panel-accent">
     <h2><%= tr('Cuéntenos su caso', 'Tell us about your case', 'Schildern Sie uns Ihren Fall') %></h2>
-    <p><%= tr('Enviar su caso no tiene costo ni compromiso. Un abogado lo revisa y le responde por su Oficina Digital.', 'Sending your case is free and without obligation. A lawyer reviews it and replies through your Digital Office.', 'Das Senden Ihres Falls ist kostenlos und unverbindlich. Ein Anwalt oder eine Anwältin von Juris prüft ihn und antwortet Ihnen über Ihr Digitales Büro.') %></p>
+    <p><%= tr('Enviar su caso no tiene costo ni compromiso. Un abogado de Juris lo revisa y le responde por su Oficina Digital.', 'Sending your case is free and without obligation. A Juris lawyer reviews it and replies through your Digital Office.', 'Das Senden Ihres Falls ist kostenlos und unverbindlich. Ein Anwalt oder eine Anwältin von Juris prüft ihn und antwortet Ihnen über Ihr Digitales Büro.') %></p>
     <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a> <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p>
   </div>
 </section>

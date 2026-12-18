@@ -3533,6 +3533,7 @@ details.c2-fold-quiet { border: 0; padding: 0; }
   .a2-main span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .a2-meta { text-align: left; }
   .a2-meta i { display: inline; }
+  .a2-row .a2-meta .dot { display: inline; }
   .a2-list.is-ready:not(.searching):not(.is-open) .a2-row:nth-child(n+5) { display: none; }
   .a2-head .icon-head { display: block; }
   .a2-head .icon-head img { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 0.6rem; }
@@ -6217,3 +6218,9 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 }
 @media (max-width: 340px) { .s2-sticky-what small:first-child { display: none; } .s2-sticky-what b { font-size: 0.9rem; } .s2-sticky:not([hidden]) { gap: 0.5rem; padding-left: 0.75rem; padding-right: 0.75rem; } .s2-sticky .btn { padding-left: 0.85rem; padding-right: 0.85rem; } }
 .gov-see { white-space: nowrap; }
+/* Area FAQ shares #preguntas with the home page: keep only the round marker on the right */
+#preguntas.s2-faq > details > summary::before { content: none; display: none; }
+#preguntas.s2-faq > details > summary { margin: 0; padding: 0.9rem 0; }
+/* Catalog and area rows: the dot before the time only when it follows on the same line */
+.cat-meta .dot, .a2-meta .dot { display: none; }
+.cat-meta .adv, .a2-meta .adv { font-weight: 400; }
