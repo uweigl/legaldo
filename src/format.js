@@ -55,6 +55,7 @@ const EVENT_LABELS = {
   outside_back: { es: 'Respuesta de la oficina recibida', en: 'Reply from the office received', de: 'Antwort der Behörde erhalten' },
   date_added: { es: 'Nueva fecha en el caso', en: 'New date on the case', de: 'Neuer Termin im Fall' },
   date_cancelled: { es: 'Fecha cancelada', en: 'Date cancelled', de: 'Termin abgesagt' },
+  doc_request_removed: { es: 'Documento quitado de la lista', en: 'Document removed from the list', de: 'Dokument von der Liste entfernt' },
   renewal_added: { es: 'Fecha de renovación anotada', en: 'Renewal date noted', de: 'Verlängerungsdatum vermerkt' },
   renewal_cancelled: { es: 'Renovación quitada', en: 'Renewal removed', de: 'Verlängerung entfernt' },
   renewal_started: { es: 'Renovación empezada por el cliente', en: 'Renewal started by the client', de: 'Verlängerung vom Mandanten begonnen' },

@@ -287,7 +287,7 @@
         <ol class="req-list">
           <% checklist.forEach((x) => { %>
           <li class="req <%= x.files.length ? 'req-done' : '' %><%= skipped[x.i] ? ' calm4-skipped' : '' %>"<% if (x.i === firstOpen) { %> id="doc-next"<% } %>>
-            <span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : skipped[x.i] ? '–' : x.i + 1 %></span>
+            <span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : skipped[x.i] ? '–' : x.n %></span>
             <div class="req-body">
               <h3><%= L(x.label) %><span class="sr-only"> — <%= x.files.length ? tr('entregado', 'delivered', 'geliefert') : tr('pendiente', 'pending', 'ausstehend') %></span></h3>
               <% if (x.files.length) { %>

@@ -8,6 +8,7 @@
     if (d.label === 'invoice') return tr('Factura con NCF', 'Invoice with NCF', 'Rechnung mit NCF');
     const m = /^req:(\d+)$/.exec(d.label || ''); const c = byId[d.case_id], s = c && svcOf(c);
     if (m && s && s.docs[+m[1]]) return L(s.docs[+m[1]]);
+    const x = m && c && (c.docRequests || []).find((r) => 1000 + r.id === +m[1]); if (x) return x.label;
     return tr('Otro documento', 'Other document', 'Weiteres Dokument');
   };
   const canView = (d) => !!VIEWABLE[(d.original_name.match(/\.[^.]+$/) || [''])[0].toLowerCase()];

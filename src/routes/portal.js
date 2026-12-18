@@ -169,7 +169,7 @@ r.post('/casos/:id/nota-de-voz', ownCase, cases.receiveFile, (req, res) => {
 function checklistFor(c) {
   const service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  return (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  return cases.checklist(c);
 }
 
 // The one thing the client should do now (or a reassurance that nothing is needed).
@@ -341,7 +341,7 @@ function handleUpload(req, res, label, hash = '#documentos') {
 r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   const svc = services.allById[req.case.service_id];
   const slot = Number(req.body && req.body.slot);
-  const label = svc && Number.isInteger(slot) && slot >= 0 && slot < svc.docs.length && String(req.body.slot).trim() !== '' ? `req:${slot}` : null;
+  const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(req.case, slot) ? `req:${slot}` : null;
   if (handleUpload(req, res, label) !== null) return;
   // Tell the client how much of the list is left, so the next move is obvious.
   const left = label ? checklistFor(cases.loadCase(req.case.id)).filter((x) => !x.files.length).length : null;

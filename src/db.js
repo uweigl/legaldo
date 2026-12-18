@@ -293,6 +293,17 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
   reminded_at TEXT
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
+// Documents the lawyer asked for beyond the service's list: each one is a slot of the case's checklist
+// (slot number 1000 + id, files labelled req:<slot>), with its own upload box for the client.
+db.exec(`CREATE TABLE IF NOT EXISTS doc_requests (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  label TEXT NOT NULL,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  cancelled_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS doc_requests_case ON doc_requests(case_id)');
 // Renewals the lawyer noted on a case (src/renewals.js): the day a permit, trademark or lease must be renewed.
 db.exec(`CREATE TABLE IF NOT EXISTS case_renewals (
   id INTEGER PRIMARY KEY,

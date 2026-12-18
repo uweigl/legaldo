@@ -74,6 +74,18 @@ function createCase(user, serviceId, description) {
   return id;
 }
 
+// The documents the client must deliver: the service's list, then what the lawyer asked for on this case.
+// Each item: i (the upload slot), n (its place in the list, from 1), label ({es,en,de}), files (the client's).
+const EXTRA_SLOT = 1000;
+function checklist(c) {
+  const service = services.allById[c.service_id];
+  const mine = (c.documents || []).filter((d) => d.uploader_role !== 'admin');
+  const items = (service ? service.docs : []).map((label, i) => ({ i, label }))
+    .concat((c.docRequests || []).map((x) => ({ i: EXTRA_SLOT + x.id, label: { es: x.label, en: x.label, de: x.label }, extra: x.id })));
+  return items.map((x, k) => ({ ...x, n: k + 1, files: mine.filter((d) => d.label === `req:${x.i}`) }));
+}
+const hasSlot = (c, i) => Number.isInteger(i) && checklist(c).some((x) => x.i === i);
+
 function addEvent(caseId, kind, { status = null, body = null } = {}) {
   const t = now();
   run('INSERT INTO case_events (case_id, kind, status, body, created_at) VALUES (?,?,?,?,?)', caseId, kind, status, body, t);
@@ -91,6 +103,7 @@ function loadCase(id) {
   c.steps = all('SELECT * FROM case_steps WHERE case_id = ? ORDER BY pos, id', id);
   c.dates = require('./case-dates').forCase(id);
   c.renewals = require('./renewals').forCase(id);
+  c.docRequests = all('SELECT * FROM doc_requests WHERE case_id = ? AND cancelled_at IS NULL ORDER BY id', id);
   c.feedback = get('SELECT * FROM case_feedback WHERE case_id = ?', id) || null;
   c.messages = all(
     `SELECT m.*, u.name AS author_name, u.role AS author_role FROM messages m JOIN users u ON u.id = m.author_id
@@ -202,4 +215,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };

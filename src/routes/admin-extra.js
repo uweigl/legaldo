@@ -85,6 +85,7 @@ function loadCases() {
             (SELECT COUNT(*) FROM documents d WHERE d.case_id = c.id AND d.removed_at IS NULL AND d.sign_requested = 1 AND d.signed_at IS NULL) AS unsigned,
             (SELECT COUNT(DISTINCT d.label) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS req_done,
+             (SELECT COUNT(*) FROM doc_requests q WHERE q.case_id = c.id AND q.cancelled_at IS NULL) AS extra_n,
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND COALESCE(d.label, '') NOT IN ('payment', 'voice')) AS last_client_doc,
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
@@ -104,7 +105,7 @@ function loadCases() {
     const s = services.allById[c.service_id];
     c.service = s || null;
     c.area = s ? s.area : '';
-    c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) - c.req_done);
+    c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) + (c.extra_n || 0) - c.req_done);
     // When the case became ready for the firm's work: paid, and the last listed document in.
     c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.updated_at;
     c.step = stepOf(c);

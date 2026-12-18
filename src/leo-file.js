@@ -199,7 +199,7 @@ const put = (c, key, value) => run(`INSERT INTO case_facts (case_id, key, value,
 // "No lo tengo": Leo stops asking for that document and tells the lawyer what the client said about it.
 function skipDocument(c, service, slot, note) {
   const i = Number(slot);
-  if (!service || !Number.isInteger(i) || !service.docs[i]) return false;
+  if (!(service && Number.isInteger(i) && service.docs[i]) && !require('./cases').hasSlot(c, i)) return false;
   put(c, 'doc:' + i, String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) || '-');
   return true;
 }

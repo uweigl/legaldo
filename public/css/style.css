@@ -6062,3 +6062,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .osr-list small { color: var(--muted, #5a6472); }
 .osr-list mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
 .osr-none { margin-top: 1rem; }
+
+/* Documents asked for beyond the service's list (doc_requests): a small tag and a "Quitar" link. */
+.req-extra { margin: 0.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; }
+.req-extra small { color: var(--gold-deep, #8a6a00); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; }
+.req-extra-f { display: inline; margin: 0; }

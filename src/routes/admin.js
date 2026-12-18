@@ -83,7 +83,7 @@ function nextAction(c, checklist) {
 r.get('/casos/:id/informe-leo', anyCase, (req, res) => {
   const c = req.case, service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const checklist = cases.checklist(c);
   res.render('admin/leo-brief', { title: res.locals.tr('Informe de Leo', 'Leo’s brief') + ' · ' + c.ref, c, service, leoFile: require('../leo-file').prepare(c, service, checklist) });
 });
 
@@ -92,7 +92,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
   const c = req.case;
   const service = services.allById[c.service_id];
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const checklist = cases.checklist(c);
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', c.user_id);
   const { todayDR } = require('../slots');
   // A plan for the same service on another case, that this one can start from.
@@ -134,7 +134,7 @@ r.post('/casos/:id/estado', anyCase, (req, res) => {
 r.post('/casos/:id/recordar', anyCase, (req, res) => {
   const c = req.case, service = services.allById[c.service_id], leo = require('../leo-file');
   const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  const checklist = (service ? service.docs : []).map((label, i) => ({ i, label, files: mine.filter((d) => d.label === `req:${i}`) }));
+  const checklist = cases.checklist(c);
   const out = leo.remind(c, leo.prepare(c, service, checklist));
   if (out === 'sent') res.flash('ok', 'Leo le escribió al cliente para recordarle lo que falta.', 'Leo wrote to the client to remind them of what is missing.');
   else if (out === 'recent') res.flash('error', 'Leo ya le recordó hace menos de un día. Mejor no insistir todavía.', 'Leo reminded them less than a day ago. Better not to insist yet.');
@@ -147,10 +147,11 @@ r.post('/casos/:id/recordar', anyCase, (req, res) => {
 r.post('/casos/:id/pedir', anyCase, (req, res) => {
   const c = req.case;
   const service = services.allById[c.service_id];
-  const picked = [].concat(req.body.items || []).map(Number).filter((i) => service && service.docs[i]);
+  const list = cases.checklist(c);
+  const picked = [].concat(req.body.items || []).map(Number).map((i) => list.find((x) => x.i === i)).filter(Boolean);
   const lang = c.client_lang === 'en' ? 'en' : 'es';
   const what = String(req.body.what || '').trim().slice(0, 1500);
-  const parts = picked.map((i) => service.docs[i][lang] || service.docs[i].es);
+  const parts = picked.map((x) => x.label[lang] || x.label.es);
   if (what) parts.push(what);
   if (!parts.length) {
     res.flash('error', 'Marque un documento o escriba qué necesita. No se envió nada al cliente.', 'Tick a document or write what you need. Nothing was sent to the client.');
@@ -159,6 +160,14 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
   if (c.status === 'closed' || c.status === 'completed') {
     res.flash('error', 'Este caso está terminado. Cambie el estado antes de pedir algo al cliente.', 'This case is finished. Change the status before asking the client for something.');
     return res.redirect(back(req, '#pedir'));
+  }
+  // "Add it to the document list": the request becomes a slot of the checklist with its own upload box.
+  if (what && req.body.as_doc) {
+    if (c.docRequests.length >= 20) {
+      res.flash('error', 'Este caso ya tiene muchos documentos pedidos aparte. Quite los que ya no hagan falta.', 'This case already has many extra document requests. Remove the ones no longer needed.');
+      return res.redirect(back(req, '#pedir'));
+    }
+    run('INSERT INTO doc_requests (case_id, label, created_by, created_at) VALUES (?,?,?,?)', c.id, what.replace(/\s+/g, ' ').slice(0, 200), req.user.id, now());
   }
   const body = parts.join(' · ').slice(0, 2000);
   if (c.status !== 'waiting_client') {
@@ -171,6 +180,17 @@ r.post('/casos/:id/pedir', anyCase, (req, res) => {
     notify(c.client_email, 'case_update', { ref: c.ref, caseId: c.id });
   }
   res.flash('ok', 'Solicitud enviada. El cliente la ve en su Oficina Digital y se le avisó por correo. El caso queda en «Esperando al cliente».', 'Request sent. The client sees it in their Digital Office and was notified by email. The case is now “Waiting on client”.');
+  res.redirect(back(req, '#documentos'));
+});
+
+// Take back a document asked for beyond the list (files already sent stay in the case).
+r.post('/casos/:id/pedidos/:rid/quitar', anyCase, (req, res) => {
+  const x = get('SELECT * FROM doc_requests WHERE id = ? AND case_id = ? AND cancelled_at IS NULL', Number(req.params.rid), req.case.id);
+  if (x) {
+    run('UPDATE doc_requests SET cancelled_at = ? WHERE id = ?', now(), x.id);
+    cases.addEvent(req.case.id, 'doc_request_removed', { body: x.label });
+    res.flash('ok', 'Quitado de la lista. El cliente ya no lo ve como pendiente.', 'Removed from the list. The client no longer sees it as pending.');
+  }
   res.redirect(back(req, '#documentos'));
 });
 

@@ -296,9 +296,10 @@
           <span class="mini-bar mini-bar-wide" aria-hidden="true"><% checklist.forEach((x) => { %><i class="<%= x.files.length ? 'on' : '' %>"></i><% }) %></span></div>
         <ol class="req-list req-compact">
           <% checklist.forEach((x) => { %>
-          <li class="req <%= x.files.length ? 'req-done' : '' %>"><span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : x.i + 1 %></span>
+          <li class="req <%= x.files.length ? 'req-done' : '' %>"><span class="req-mark" aria-hidden="true"><%= x.files.length ? '✓' : x.n %></span>
             <div class="req-body"><h3><%= L(x.label) %></h3>
-              <p class="req-files"><% if (!x.files.length) { %><span class="empty"><%= tr('Pendiente', 'Pending') %></span><% } %><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p></div></li>
+              <p class="req-files"><% if (!x.files.length) { %><span class="empty"><%= tr('Pendiente', 'Pending') %></span><% } %><% x.files.forEach((d) => { %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <% }) %></p>
+              <% if (x.extra) { %><p class="req-extra"><small><%= tr('Pedido aparte', 'Asked separately') %></small><% if (!x.files.length) { %> <form method="post" action="<%= base %>/pedidos/<%= x.extra %>/quitar" class="req-extra-f" data-confirm="<%= tr('¿Quitarlo de la lista del cliente?', 'Remove it from the client’s list?') %>"><%- csrfField %><button class="link" type="submit"><%= tr('Quitar', 'Remove') %></button></form><% } %></p><% } %></div></li>
           <% }) %>
         </ol>
         <% } %>
@@ -313,6 +314,7 @@
           <% } %>
           <label for="ask-what"><%= pending.length ? tr('Otra cosa o una aclaración', 'Something else or a clarification') : tr('¿Qué necesita?', 'What do you need?') %> <span class="optional"><%= pending.length ? tr('(opcional)', '(optional)') : '' %></span></label>
           <textarea id="ask-what" name="what" rows="2" maxlength="1500" placeholder="<%= tr('Ej.: foto de ambos lados de su cédula', 'E.g.: photo of both sides of your ID') %>"></textarea>
+          <label class="check"><input type="checkbox" name="as_doc" value="1"> <%= tr('Es un documento: añadirlo a la lista de ' + firstName + ', con su casilla para subirlo', 'It is a document: add it to ' + firstName + '’s list, with its own upload box') %></label>
           <p class="hint">👁 <%= c.quote_accepted_at && c.payment_status === 'paid'
             ? tr(firstName + ' lo verá arriba en su Oficina Digital como «Su abogado le pide: …» y recibe un correo sin detalles.', firstName + ' will see it at the top of their Digital Office as “Your lawyer asks: …” and gets an email with no details.')
             : tr(firstName + ' lo verá en el historial de su caso y recibe un correo sin detalles. Como aún no ha ' + (c.quote_accepted_at ? 'pagado' : 'contratado') + ', su Oficina Digital le sigue mostrando primero ese paso.', firstName + ' will see it in their case history and gets an email with no details. As they have not ' + (c.quote_accepted_at ? 'paid' : 'hired') + ' yet, their Digital Office still shows that step first.') %>
@@ -326,7 +328,7 @@
         <% if (c.documents.length) { %>
         <h3><%= tr('Todos los archivos', 'All files') %></h3>
         <ul class="file-list">
-          <% c.documents.forEach((d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; const slot = /^req:\d+$/.test(d.label || '') && service ? service.docs[d.label.slice(4)] : null; %>
+          <% c.documents.forEach((d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; const slotItem = /^req:\d+$/.test(d.label || '') ? checklist.find((x) => x.i === Number(d.label.slice(4))) : null, slot = slotItem ? slotItem.label : null; %>
             <li class="file <%= d.label === 'payment' && c.payment_status === 'reported' ? 'file-attn' : '' %>">
               <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
               <span class="file-info"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>

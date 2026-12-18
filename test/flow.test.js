@@ -1381,6 +1381,61 @@ test('renewals: the lawyer notes when a residency expires; the client sees it, g
   assert.ok(get('SELECT cancelled_at FROM case_renewals WHERE id = ?', y.id).cancelled_at);
 });
 
+test('extra document requests: the lawyer adds a paper to the client\'s list; the client uploads it in its own box', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('extra-doc@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const other = browser();
+  await other.post('/empezar', intake('otro-extra@test.local'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const cases = require('../src/cases');
+  const nBase = cases.checklist(cases.loadCase(id)).length;
+  const { outbox } = require('../src/notify');
+  const before = outbox.length;
+  await law.post(`/admin/casos/${id}/pedir`, { what: 'Carta de no objeción del banco', as_doc: '1' });
+  const x = get('SELECT * FROM doc_requests WHERE case_id = ?', id);
+  assert.equal(x.label, 'Carta de no objeción del banco');
+  const list = cases.checklist(cases.loadCase(id));
+  assert.equal(list.length, nBase + 1);
+  const item = list[list.length - 1];
+  assert.equal(item.i, 1000 + x.id); assert.equal(item.n, nBase + 1);
+  const mail = outbox.slice(before).find((m) => m.to === 'extra-doc@test.local');
+  assert.ok(mail && !/no objeci/.test(mail.text + mail.subject));
+  // Without the box ticked, it is a message only.
+  await law.post(`/admin/casos/${id}/pedir`, { what: 'Una aclaración sobre la fecha' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM doc_requests WHERE case_id = ?', id).n, 1);
+  // The client sees it in their list with an upload box for that slot.
+  const page = await (await c.get(caseUrl)).text();
+  assert.match(page, /Carta de no objeción del banco/);
+  assert.match(page, new RegExp(`name="slot" value="${item.i}"`) );
+  const docsPage = await (await c.get('/portal/documentos')).text();
+  assert.match(docsPage, /Carta de no objeción del banco/);
+  // Uploading to that slot files it there; another client cannot.
+  const page2 = await (await c.get(caseUrl)).text();
+  const csrf = /name="_csrf" value="([^"]+)"/.exec(page2)[1];
+  assert.equal((await c.upload(`/portal/casos/${id}/documentos`, 'carta.pdf', '%PDF-1.4 carta', { csrf, fields: { slot: String(item.i) } })).status, 302);
+  assert.ok(get('SELECT 1 AS x FROM documents WHERE case_id = ? AND label = ?', id, 'req:' + item.i));
+  assert.ok(cases.checklist(cases.loadCase(id)).find((y) => y.i === item.i).files.length);
+  // "No lo tengo" works for it too.
+  assert.ok(require('../src/leo-file').skipDocument(cases.loadCase(id), null, String(item.i), 'Lo pido al banco'));
+  // A slot number that is not on this case's list is filed without a slot.
+  const otherId = get('SELECT c.id FROM cases c JOIN users u ON u.id = c.user_id WHERE u.email = ?', 'otro-extra@test.local').id;
+  const op = await (await other.get(`/portal/casos/${otherId}`)).text();
+  const ocsrf = /name="_csrf" value="([^"]+)"/.exec(op)[1];
+  await other.upload(`/portal/casos/${otherId}/documentos`, 'x.pdf', '%PDF-1.4 x', { csrf: ocsrf, fields: { slot: String(item.i) } });
+  assert.ok(!get('SELECT 1 AS x FROM documents WHERE case_id = ? AND label = ?', otherId, 'req:' + item.i));
+  // The lawyer sees it marked and can remove a pending one.
+  await law.post(`/admin/casos/${id}/pedir`, { what: 'Copia del contrato anterior', as_doc: '1' });
+  const y = get('SELECT id FROM doc_requests WHERE case_id = ? AND label = ?', id, 'Copia del contrato anterior');
+  assert.match(await (await law.get(`/admin/casos/${id}`)).text(), new RegExp(`/pedidos/${y.id}/quitar`));
+  await law.post(`/admin/casos/${id}/pedidos/${y.id}/quitar`);
+  assert.ok(get('SELECT cancelled_at FROM doc_requests WHERE id = ?', y.id).cancelled_at);
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /Copia del contrato anterior<\/h3>/);
+  assert.notEqual((await c.post(`/admin/casos/${id}/pedidos/${x.id}/quitar`)).status, 200);
+  assert.equal(get('SELECT cancelled_at FROM doc_requests WHERE id = ?', x.id).cancelled_at, null);
+});
+
 test('search my office: the client finds words in their own cases, messages and documents, accent-blind, never another client\'s', async () => {
   const c = browser();
   const caseUrl = (await c.post('/empezar', intake('busca@test.local'))).headers.get('location').split('#')[0];
