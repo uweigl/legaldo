@@ -1483,6 +1483,8 @@ try {
         var firstHit = list.querySelector('input'); if (firstHit) firstHit.focus({ preventScroll: true });
         goTo(pk);
       } else if (b.hasAttribute('data-pk-change')) {
+        // a page that came with one service chosen carries only that card: fetch the page with all of them
+        if (pk.dataset.pkLite) { location.href = pk.dataset.pkLite; return; }
         unfold(); goTo(pk);
       }
     });

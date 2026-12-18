@@ -20,6 +20,7 @@
       <legend><%= tr('1. Su caso', '1. Your case', '1. Ihr Fall') %></legend>
       <% const AREA_ICON = { formar: '🚀', operar: '🗂️', pi: '💡', contratos: '🤝', inmobiliario: '🏠', familia: '👨‍👩‍👧', patrimonio: '🌳', migracion: '🛂', trabajo: '👷', reclamos: '⚖️', inversion: '📈', exterior: '✈️', planes: '⭐' };
          const picked = services.byId[form.service]; const openArea = picked && picked.area ? picked.area : (locals.area || '');
+         const lite = Boolean(picked && picked.area && !locals.allServices && !(locals.errors && errors.length));
          const hints = locals.intents || {};
          const featured = (locals.profile && profile.featured ? profile.featured : []).slice(0, 4);
          const cur = (dop, usd) => lang !== 'es' && usd ? 'US$' + usd.toLocaleString('en-US') : 'RD$' + dop.toLocaleString('en-US');
@@ -29,7 +30,7 @@
          const govOf = (s) => govFixed[s.id] === 'var' ? tr('Según el caso; la lista está en la página del servicio', 'Depends on the case; the list is on the service page', 'Je nach Fall; die Liste steht auf der Seite der Leistung') : govFixed[s.id] ? 'RD$' + govFixed[s.id].toLocaleString('en-US') : tr('Se lo detallamos antes de pagarlo', 'Itemised before it is paid', 'Wird vor der Zahlung einzeln aufgeführt');
          const priceOf = (s) => s.price ? (lang !== 'es' ? 'US$' + s.price.usd.toLocaleString('en-US') : 'RD$' + s.price.dop.toLocaleString('en-US')) + (s.per ? ' ' + L(s.per) : '') : s.pct ? s.pct.n + '% ' + L(s.pct.of) : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie'); %>
       <%# The picker works as plain radio buttons without JavaScript; public/js/ux/1.js turns it into search + areas + a collapsed summary. %>
-      <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"
+      <div class="field pk" id="svc-picker" data-pk data-open="<%= openArea %>"<% if (lite) { %> data-pk-lite="/empezar?todos=1&amp;servicio=<%= picked.id %>"<% } %>
         data-t-results="<%= tr('{n} resultados', '{n} results', '{n} Ergebnisse') %>" data-t-one="<%= tr('1 resultado', '1 result', '1 Ergebnis') %>" data-t-none="<%= tr('Sin resultados para «{q}».', 'No results for “{q}”.', 'Keine Ergebnisse für „{q}“.') %>"
         data-t-more="<%= tr('Ver {n} resultados más', 'Show {n} more results', '{n} weitere Ergebnisse anzeigen') %>" data-t-recent="<%= tr('Visto antes en este dispositivo', 'Seen before on this device', 'Bereits auf diesem Gerät angesehen') %>"
         data-t-need="<%= tr('Elija el servicio que necesita, o toque «No sé cuál elegir».', 'Choose the service you need, or tap “I am not sure which one”.', 'Wählen Sie die Leistung, die Sie brauchen, oder tippen Sie auf „Ich weiß nicht, welche“.') %>"
@@ -86,12 +87,12 @@
             </div>
           </div>
 
-          <% services.areas.forEach((a) => { %>
+          <% services.areas.filter((a) => !lite || a.id === picked.area).forEach((a) => { %>
             <div class="svc-group pk-group" id="pk-g-<%= a.id %>" data-area="<%= a.id %>" role="radiogroup" aria-labelledby="pk-h-<%= a.id %>">
               <button type="button" class="btn btn-ghost btn-small pk-back" data-pk-back hidden><span aria-hidden="true">←</span> <%= tr('Todas las áreas', 'All areas', 'Alle Rechtsgebiete') %></button>
               <h2 class="pk-h" id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h2>
               <div class="svc-cards">
-                <% services.list.filter((s) => s.area === a.id).forEach((s) => { %>
+                <% services.list.filter((s) => s.area === a.id && (!lite || s.id === picked.id)).forEach((s) => { %>
                   <label class="svc-card pk-card" data-kw="<%= kw(s) %>"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
                     <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-start="<%= startOf(s) %>" data-gov="<%= govOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
                     <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
