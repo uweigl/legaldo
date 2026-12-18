@@ -34,6 +34,7 @@
     <% if (prefName) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= prefName %></span><% } %>
     <% if (c.client_country) { %><span>🌎 <%= c.client_country %></span><% } %>
     <% if (c.client_currency === 'usd') { %><span>💱 <%= tr('Ve precios en US$', 'Sees prices in US$') %></span><% } %>
+    <form method="post" action="/admin/casos/<%= c.id %>/videollamada" class="vc-start"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video de LeoDO y avisa al cliente por correo y en su app, sin detalles. Entra desde su Oficina Digital.', 'Opens a LeoDO video room and notifies the client by email and in their app, without details. They join from their Digital Office.') %>">📹 <%= tr('Videollamada', 'Video call') %></button></form>
   </p>
 
   <nav class="jump c6-tabs" data-c6-tabs aria-label="<%= tr('Secciones del caso', 'Case sections') %>">

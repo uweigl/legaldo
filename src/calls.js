@@ -1,0 +1,97 @@
+// Built-in video calls, without a third-party meeting platform.
+//
+// The browsers talk to each other directly (WebRTC): picture and sound are encrypted end to end between the two
+// devices and never pass through our server. The server only relays the short setup messages ("signals") that let
+// the two browsers find each other, and keeps who may enter each room: the room's client and the firm's lawyers.
+//
+// To find a path between two devices behind home routers, browsers ask a STUN server for their public address
+// (no picture, sound or text goes there). Some networks also need a TURN relay, which forwards the encrypted
+// stream. Both are configurable: ICE_SERVERS (JSON, as RTCPeerConnection expects), or STUN_URL plus
+// TURN_URL / TURN_USER / TURN_PASS for the firm's own relay.
+const crypto = require('crypto');
+const { get, all, run, now } = require('./db');
+
+const KINDS = ['hello', 'offer', 'answer', 'ice', 'bye'];
+const ACTIVE_HOURS = 3;
+
+function iceServers() {
+  if (process.env.ICE_SERVERS) { try { const x = JSON.parse(process.env.ICE_SERVERS); if (Array.isArray(x)) return x; } catch (e) { /* fall through */ } }
+  const list = [{ urls: (process.env.STUN_URL || 'stun:stun.cloudflare.com:3478').split(',').map((s) => s.trim()).filter(Boolean) }];
+  if (process.env.TURN_URL) list.push({ urls: process.env.TURN_URL.split(',').map((s) => s.trim()), username: process.env.TURN_USER || '', credential: process.env.TURN_PASS || '' });
+  return list;
+}
+
+const newToken = () => crypto.randomBytes(18).toString('base64url');
+const byToken = (token) => get('SELECT * FROM call_rooms WHERE token = ?', String(token || '').slice(0, 64));
+const canJoin = (room, user) => !!(room && user && (user.role === 'admin' || user.id === room.client_id));
+const isActive = (room) => !!room && !room.ended_at && Date.now() - Date.parse(room.created_at) < 24 * 3600e3;
+
+// The consultation's room: one per consultation, made the first time someone opens it.
+function forConsultation(k, by) {
+  const had = get('SELECT * FROM call_rooms WHERE consultation_id = ?', k.id);
+  if (had) return had;
+  const { id } = run('INSERT INTO call_rooms (token, client_id, case_id, consultation_id, created_by, created_at) VALUES (?,?,?,?,?,?)', newToken(), k.user_id, k.case_id || null, k.id, by || null, now());
+  return get('SELECT * FROM call_rooms WHERE id = ?', id);
+}
+
+// A call the lawyer starts from a case: reuses the case's room while it is still open, otherwise a new one.
+function forCase(c, by) {
+  const had = get(`SELECT * FROM call_rooms WHERE case_id = ? AND consultation_id IS NULL AND ended_at IS NULL AND created_at > ? ORDER BY id DESC LIMIT 1`,
+    c.id, new Date(Date.now() - ACTIVE_HOURS * 3600e3).toISOString());
+  if (had) return { room: had, fresh: false };
+  const { id } = run('INSERT INTO call_rooms (token, client_id, case_id, created_by, created_at) VALUES (?,?,?,?,?)', newToken(), c.user_id, c.id, by || null, now());
+  return { room: get('SELECT * FROM call_rooms WHERE id = ?', id), fresh: true };
+}
+
+// A case call the client should see right now: started by the lawyer in the last few hours and not ended.
+function liveFor(userId) {
+  return get(`SELECT r.*, c.ref FROM call_rooms r LEFT JOIN cases c ON c.id = r.case_id
+    WHERE r.client_id = ? AND r.consultation_id IS NULL AND r.ended_at IS NULL AND r.created_at > ? ORDER BY r.id DESC LIMIT 1`,
+    userId, new Date(Date.now() - ACTIVE_HOURS * 3600e3).toISOString()) || null;
+}
+
+// Who is in the room: each poll says "I am here". Kept in memory; a single server process serves the firm.
+const presence = new Map(); // room id -> Map(user id -> { at, role })
+function here(room, user) {
+  let m = presence.get(room.id);
+  if (!m) presence.set(room.id, (m = new Map()));
+  m.set(user.id, { at: Date.now(), role: user.role });
+}
+function leave(room, user) { const m = presence.get(room.id); if (m) m.delete(user.id); }
+// Whether someone from the other side polled in the last few seconds.
+function otherHere(room, user) {
+  const m = presence.get(room.id);
+  if (!m) return false;
+  for (const [id, x] of m) if (id !== user.id && Date.now() - x.at < 8000 && (user.role === 'admin' ? x.role !== 'admin' : x.role === 'admin')) return true;
+  return false;
+}
+
+function signal(room, user, kind, body) {
+  if (!KINDS.includes(kind)) return false;
+  const text = body == null ? null : String(body).slice(0, 60000);
+  run('INSERT INTO call_signals (room_id, from_id, kind, body, created_at) VALUES (?,?,?,?,?)', room.id, user.id, kind, text, now());
+  if (kind === 'bye') leave(room, user);
+  return true;
+}
+
+// Signals from the other side after the given id. after < 0 asks only for the current position, so a browser
+// that just arrived does not replay an earlier call's setup.
+function signalsFor(room, user, after) {
+  if (after < 0) return { signals: [], last: (get('SELECT MAX(id) AS id FROM call_signals WHERE room_id = ?', room.id).id || 0) };
+  const rows = all('SELECT id, from_id, kind, body FROM call_signals WHERE room_id = ? AND id > ? ORDER BY id LIMIT 200', room.id, after);
+  const last = rows.length ? rows[rows.length - 1].id : after;
+  return { signals: rows.filter((x) => x.from_id !== user.id).map((x) => ({ id: x.id, kind: x.kind, body: x.body })), last };
+}
+
+function end(room) {
+  run('UPDATE call_rooms SET ended_at = ? WHERE id = ? AND ended_at IS NULL', now(), room.id);
+  presence.delete(room.id);
+}
+
+// Setup messages are useless after the call: keep a day, then drop them.
+setInterval(() => {
+  try { run('DELETE FROM call_signals WHERE created_at < ?', new Date(Date.now() - 864e5).toISOString()); } catch (e) { /* db closed in tests */ }
+  for (const [id, m] of presence) { for (const [u, x] of m) if (Date.now() - x.at > 60000) m.delete(u); if (!m.size) presence.delete(id); }
+}, 10 * 60e3).unref();
+
+module.exports = { iceServers, byToken, canJoin, isActive, forConsultation, forCase, liveFor, here, otherHere, signal, signalsFor, end, KINDS };

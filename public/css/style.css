@@ -5726,3 +5726,33 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .client-sees { margin: 0.8rem 0; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--teal-soft); overflow-wrap: anywhere; }
 .client-sees-k { font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-right: 0.3rem; }
 .inbox-next { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--ok-soft); margin: 0 0 0.8rem; } .inbox-next .btn { white-space: normal; overflow-wrap: anywhere; }
+
+/* ===== VIDEO ROOM (/sala/:token) ===== */
+.call-page h1 { overflow-wrap: anywhere; }
+.call { margin-top: 1rem; }
+.call-stage { position: relative; background: #0d1b2e; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; min-height: 260px; max-height: 72vh; width: 100%; }
+@media (max-width: 640px) { .call-stage { aspect-ratio: 3 / 4; } }
+.call-remote { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0d1b2e; display: none; }
+.call.has-remote .call-remote { display: block; }
+.call-wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.8rem; padding: 1.2rem 1.2rem 7rem; text-align: center; color: #fff; }
+.call-wait[hidden] { display: none; }
+.call-status { max-width: 30rem; margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.call-self { position: absolute; right: 0.8rem; bottom: 0.8rem; width: 28%; max-width: 220px; min-width: 96px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 2px solid rgba(255,255,255,0.8); background: #1d2d44; transform: scaleX(-1); }
+.call.self-back .call-self { transform: none; }
+.call:not(.is-in):not(.is-over) .call-self { width: 44%; max-width: 320px; }
+.call.cam-off .call-self, .call.no-cam .call-self { visibility: hidden; }
+.call.is-over .call-self { display: none; }
+.call-timer { position: absolute; left: 0.8rem; top: 0.8rem; background: rgba(0,0,0,0.55); color: #fff; font-variant-numeric: tabular-nums; border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.9rem; }
+.call-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-items: center; margin-top: 0.9rem; }
+.call-btn { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; gap: 0.35rem; align-items: center; }
+.call-btn[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+.call-btn[hidden] { display: none; }
+.call-hang { background: var(--coral); }
+.call-privacy { text-align: center; margin-top: 0.8rem; }
+.call-end-all { text-align: center; }
+/* The invitation a client sees on every page while a lawyer waits in a video room. */
+.call-banner { background: var(--teal); color: #fff; }
+.call-banner .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.call-banner p { margin: 0; }
+.call-banner .btn { background: #fff; color: var(--teal); }
+.vc-start { display: inline; }

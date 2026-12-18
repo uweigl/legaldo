@@ -1997,8 +1997,8 @@ try {
         input.setCustomValidity(bad ? ldT('Pegue el enlace completo, que empiece con https://', 'Paste the full link, starting with https://', 'Fügen Sie den vollständigen Link ein, beginnend mit https://') : '');
         if (form.dataset.status === 'confirmed') { go.disabled = v === input.dataset.saved; go.textContent = !v && input.dataset.saved ? ldT('Quitar enlace y avisar', 'Remove link and notify', 'Link entfernen und benachrichtigen') : label; }
       }
-      if (form.dataset.status === 'requested' && form.dataset.mode === 'video' && !v) go.dataset.confirm = ldT('¿Confirmar la videollamada con ' + form.dataset.client + ' sin enlace todavía? Se le avisa por correo ahora; podrá agregar el enlace después.', 'Confirm the video call with ' + form.dataset.client + ' with no link yet? They are notified by email now; you can add the link later.', 'Den Videoanruf mit ' + form.dataset.client + ' ohne Link bestätigen? Die Benachrichtigung per E-Mail erfolgt jetzt; den Link können Sie später hinzufügen.');
-      else delete go.dataset.confirm;
+      // A video consultation without a link takes place in the built-in video room: nothing to warn about.
+      delete go.dataset.confirm;
     };
     if (input) {
       input.addEventListener('input', sync);

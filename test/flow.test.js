@@ -1102,3 +1102,61 @@ test('the lawyer’s client page shows the person’s cases, messages and docume
   assert.equal(get('SELECT firm_note FROM users WHERE id = ?', uid).firm_note, 'NOTA-PRIVADA-DE-LA-FIRMA');
   assert.equal((await law.get('/admin/clientes/999999')).status, 404);
 });
+
+test('built-in video calls: the lawyer opens a room from a case, only that client and the firm get in, setup messages pass between them', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('video@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const other = browser();
+  await other.post('/empezar', intake('otro-video@test.local'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const { outbox } = require('../src/notify');
+  const before = outbox.length;
+  const res = await law.post(`/admin/casos/${id}/videollamada`);
+  const room = res.headers.get('location');
+  assert.match(room, /^\/sala\/[\w-]{20,}$/);
+  // The client is invited without details, and sees the invitation at the top of their pages.
+  const mail = outbox.slice(before).find((m) => m.to === 'video@test.local');
+  assert.ok(mail && mail.key === 'video_call' && !/SRL|Ana/.test(mail.text));
+  assert.match(await (await c.get('/portal')).text(), new RegExp(`class="call-banner[^]*href="${room}"`));
+  assert.doesNotMatch(await (await other.get('/portal')).text(), /call-banner/);
+  // Starting again while the room is open reuses it, without a second invitation.
+  assert.equal((await law.post(`/admin/casos/${id}/videollamada`)).headers.get('location'), room);
+
+  // Who gets in: the room's client and the firm. Another client and visitors do not.
+  assert.equal((await c.get(room)).status, 200);
+  assert.equal((await law.get(room)).status, 200);
+  assert.equal((await other.get(room)).status, 404);
+  assert.equal((await browser().get(room)).status, 302);
+  assert.equal((await other.post(room + '/s', { kind: 'hello' })).status, 404);
+
+  // Setup messages: each side reads only the other's, from where it joined.
+  const start = (await (await c.get(room + '/s?after=-1')).json()).last;
+  await law.post(room + '/s', { kind: 'offer', body: JSON.stringify({ sid: 'x', d: { type: 'offer', sdp: 'v=0' } }) });
+  await law.post(room + '/s', { kind: 'nonsense', body: '1' });
+  let j = await (await c.get(room + '/s?after=' + start)).json();
+  assert.deepEqual(j.signals.map((s) => s.kind), ['offer']);
+  assert.equal(j.peer, true);
+  j = await (await law.get(room + '/s?after=' + start)).json();
+  assert.deepEqual(j.signals, []); // not its own
+
+  // A sent form without the CSRF token is refused.
+  assert.equal((await c.post(room + '/s', { kind: 'hello' }, { csrf: false })).status, 403);
+
+  // The lawyer closes it for both: the banner goes, the room says so.
+  await law.post(room + '/terminar');
+  assert.doesNotMatch(await (await c.get('/portal')).text(), /call-banner/);
+  assert.match(await (await c.get(room)).text(), /Esta videollamada ya terminó/);
+  assert.equal((await c.post(room + '/s', { kind: 'hello' })).status, 410);
+
+  // A confirmed video consultation has its own room, the same one each time, for its client and the firm.
+  const { run } = require('../src/db');
+  const uid = get('SELECT id FROM users WHERE email = ?', 'video@test.local').id;
+  const k = run(`INSERT INTO consultations (user_id, starts_at, mode, topic, status, created_at) VALUES (?,?,?,?,?,?)`,
+    uid, new Date(Date.now() + 864e5 * 40).toISOString(), 'video', 'Tema', 'confirmed', new Date().toISOString()).id;
+  const kr = (await c.get(`/sala/consulta/${k}`)).headers.get('location');
+  assert.match(kr, /^\/sala\//);
+  assert.equal((await law.get(`/sala/consulta/${k}`)).headers.get('location'), kr);
+  assert.equal((await other.get(`/sala/consulta/${k}`)).status, 404);
+});

@@ -315,6 +315,16 @@ r.post('/casos/:id/documentos/:docId/restaurar', anyCase, (req, res) => {
   res.redirect(back(req, '#documentos'));
 });
 
+// A video call from the case: opens the room and invites the client (email and app notice, without details).
+r.post('/casos/:id/videollamada', anyCase, (req, res) => {
+  const { room, fresh } = require('../calls').forCase(req.case, req.user.id);
+  if (fresh) {
+    cases.addEvent(req.case.id, 'video_call');
+    notify(req.case.client_email, 'video_call', { path: `/sala/${room.token}` });
+  }
+  res.redirect(`/sala/${room.token}`);
+});
+
 r.post('/casos/:id/notas', anyCase, (req, res) => {
   run('UPDATE cases SET internal_notes = ? WHERE id = ?', String(req.body.notes || '').slice(0, 20000), req.case.id);
   res.flash('ok', 'Notas guardadas.', 'Notes saved.');
@@ -455,7 +465,7 @@ r.post('/consultas/:id', (req, res) => {
     notify(k.client_email, 'consult_confirmed');
     if (k.status === 'confirmed') res.flash('ok', link ? 'Enlace actualizado. El cliente lo ve en su Oficina Digital y se le avisó por correo.' : 'Enlace quitado. Se avisó al cliente por correo.', link ? 'Link updated. The client sees it in their Digital Office and was notified by email.' : 'Link removed. The client was notified by email.');
     else if (link || k.mode !== 'video') res.flash('ok', `Consulta con ${k.client_name} confirmada. Se le avisó por correo.`, `Consultation with ${k.client_name} confirmed. They were notified by email.`);
-    else res.flash('ok', `Consulta con ${k.client_name} confirmada y avisada por correo. Falta el enlace de la videollamada: agréguelo aquí cuando lo tenga.`, `Consultation with ${k.client_name} confirmed and notified by email. The video link is still missing: add it here when you have it.`);
+    else res.flash('ok', `Consulta con ${k.client_name} confirmada y avisada por correo. Será en la sala de video de LeoDO: los dos entran desde aquí y desde su Oficina Digital.`, `Consultation with ${k.client_name} confirmed and notified by email. It takes place in the LeoDO video room: you join from here, they join from their Digital Office.`);
   } else if (action === 'cancel' && liveNow) {
     run(`UPDATE consultations SET status = 'cancelled' WHERE id = ?`, k.id);
     notify(k.client_email, 'consult_cancelled');

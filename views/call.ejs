@@ -1,0 +1,57 @@
+<%- include('partials/top') %>
+<% const peerName = isLawyer ? client.name : (lawyer ? lawyer.name : tr('un abogado de LeoDO', 'a LeoDO lawyer', 'das LeoDO-Anwaltsteam'));
+   const when = k ? fmtDateTime(k.starts_at) : null; %>
+<section class="wrap section call-page">
+  <p class="crumb"><a href="<%= back %>">← <%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : tr('Volver a Consultas', 'Back to Consultations')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
+  <p class="eyebrow"><%= k ? tr('Consulta por video', 'Video consultation', 'Video-Beratung') : tr('Videollamada', 'Video call', 'Videoanruf') %><% if (c) { %> · <%= c.ref %><% } %></p>
+  <h1>📹 <%= tr('Con', 'With', 'Mit') %> <%= peerName %></h1>
+  <% if (when) { %><p class="hint"><%= tr('Hora acordada', 'Agreed time', 'Vereinbarte Uhrzeit') %>: <time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time', 'Ihre Uhrzeit') %>"><%= when %></time> · <%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %></p><% } %>
+
+  <% if (ended) { %>
+    <div class="panel empty-state">
+      <p><%= tr('Esta videollamada ya terminó.', 'This video call has ended.', 'Dieser Videoanruf ist beendet.') %></p>
+      <p><a class="btn" href="<%= back %>"><%= tr('Volver', 'Back', 'Zurück') %></a></p>
+    </div>
+  <% } else { %>
+  <form hidden data-call-csrf><%- csrfField %></form>
+  <div class="call" data-call data-url="/sala/<%= x.token %>" data-role="<%= isLawyer ? 'lawyer' : 'client' %>" data-ice="<%= ice %>"
+    data-t-wait="<%= tr('Esperando a ' + peerName + '. La llamada empieza sola cuando entre.', 'Waiting for ' + peerName + '. The call starts by itself when they join.', 'Warten auf ' + peerName + '. Der Anruf beginnt von selbst, sobald die andere Seite beitritt.') %>"
+    data-t-here="<%= tr(peerName + ' ya abrió la sala.', peerName + ' has opened the room.', peerName + ' hat den Raum geöffnet.') %>"
+    data-t-connecting="<%= tr('Conectando…', 'Connecting…', 'Verbindung wird hergestellt …') %>"
+    data-t-on="<%= tr('Conectado', 'Connected', 'Verbunden') %>"
+    data-t-left="<%= tr(peerName + ' salió de la llamada. Si vuelve, la llamada sigue sola.', peerName + ' left the call. If they come back, the call resumes by itself.', peerName + ' hat den Anruf verlassen. Kommt die andere Seite zurück, geht es von selbst weiter.') %>"
+    data-t-failed="<%= tr('No se pudo conectar el video desde esta red. Pruebe con otra conexión (por ejemplo, los datos del celular) o escriba un mensaje para hablar por teléfono.', 'The video could not connect from this network. Try another connection (for example, your phone’s data) or send a message to talk by phone.', 'Das Video konnte über dieses Netz nicht verbunden werden. Versuchen Sie eine andere Verbindung (zum Beispiel die mobilen Daten) oder schreiben Sie eine Nachricht, um zu telefonieren.') %>"
+    data-t-nocam="<%= tr('No pudimos usar su cámara ni su micrófono. Revise que el navegador tenga permiso (el candado junto a la dirección) y vuelva a intentarlo.', 'We could not use your camera or microphone. Check that the browser has permission (the padlock next to the address) and try again.', 'Wir konnten Ihre Kamera und Ihr Mikrofon nicht verwenden. Prüfen Sie, ob der Browser die Erlaubnis hat (das Schloss neben der Adresse), und versuchen Sie es erneut.') %>"
+    data-t-audio="<%= tr('Sin cámara: entra solo con el micrófono.', 'No camera: you join with the microphone only.', 'Keine Kamera: Sie treten nur mit dem Mikrofon bei.') %>"
+    data-t-ended="<%= tr('La llamada terminó. Gracias.', 'The call has ended. Thank you.', 'Der Anruf ist beendet. Vielen Dank.') %>"
+    data-t-closed="<%= tr('La firma terminó esta videollamada.', 'The firm ended this video call.', 'Die Kanzlei hat diesen Videoanruf beendet.') %>"
+    data-t-old="<%= tr('Este navegador no puede hacer videollamadas. Ábralo en Chrome, Safari, Edge o Firefox actualizados.', 'This browser cannot make video calls. Open it in an up-to-date Chrome, Safari, Edge or Firefox.', 'Dieser Browser kann keine Videoanrufe. Öffnen Sie die Seite in einem aktuellen Chrome, Safari, Edge oder Firefox.') %>"
+    data-t-mic-on="<%= tr('Silenciar', 'Mute', 'Stumm') %>" data-t-mic-off="<%= tr('Activar micrófono', 'Unmute', 'Mikrofon an') %>"
+    data-t-cam-on="<%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %>" data-t-cam-off="<%= tr('Encender cámara', 'Camera on', 'Kamera an') %>"
+    data-t-share="<%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %>" data-t-unshare="<%= tr('Dejar de compartir', 'Stop sharing', 'Teilen beenden') %>">
+    <div class="call-stage">
+      <video class="call-remote" data-call-remote autoplay playsinline></video>
+      <div class="call-wait" data-call-wait>
+        <img src="/img/mascota-espera.svg" alt="" width="96" height="96">
+        <p class="call-status" data-call-status role="status" aria-live="polite"><%= tr('Revise cómo se ve y se escucha. Cuando esté listo, entre a la llamada.', 'Check how you look and sound. When you are ready, join the call.', 'Prüfen Sie Bild und Ton. Wenn Sie bereit sind, treten Sie dem Anruf bei.') %></p>
+      </div>
+      <video class="call-self" data-call-self autoplay playsinline muted></video>
+      <span class="call-timer" data-call-timer hidden></span>
+    </div>
+    <div class="call-bar">
+      <button type="button" class="call-btn" data-act="mic" aria-pressed="false">🎙 <span><%= tr('Silenciar', 'Mute', 'Stumm') %></span></button>
+      <button type="button" class="call-btn" data-act="cam" aria-pressed="false">📷 <span><%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %></span></button>
+      <button type="button" class="call-btn" data-act="flip" hidden>🔄 <span><%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %></span></button>
+      <button type="button" class="call-btn" data-act="share" hidden>🖥 <span><%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %></span></button>
+      <button type="button" class="btn btn-large call-join" data-act="join"><%= tr('Entrar a la llamada', 'Join the call', 'Dem Anruf beitreten') %></button>
+      <button type="button" class="btn btn-large call-hang" data-act="hang" hidden>📞 <%= tr('Colgar', 'Hang up', 'Auflegen') %></button>
+    </div>
+  </div>
+  <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. LeoDO no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. LeoDO does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. LeoDO zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
+  <% if (isLawyer && !k) { %>
+    <form method="post" action="/sala/<%= x.token %>/terminar" class="call-end-all"><%- csrfField %><button class="link" type="submit"><%= tr('Cerrar esta sala para ambos', 'Close this room for both') %></button></form>
+  <% } %>
+  <% } %>
+</section>
+<script src="<%= (locals.asset || ((p) => p))('/js/call.js') %>" defer></script>
+<%- include('partials/bottom') %>

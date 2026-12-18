@@ -5,7 +5,7 @@
   <% const MODE_ICON = { video: '🎥', whatsapp: '💬', phone: '📞' };
      const until = (m) => m <= 0 ? '' : m < 60 ? tr('en ' + m + ' min', 'in ' + m + ' min') : m < 1440 ? tr('en ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''), 'in ' + Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '')) : '';
      const toConfirm = groups.today.concat(groups.upcoming).filter((k) => k.status === 'requested' && k.pay_status !== 'due').length;
-     const noLink = groups.today.concat(groups.upcoming).filter((k) => k.status === 'confirmed' && k.mode === 'video' && !k.meeting_link).length; %>
+     const noLink = 0; // video consultations without a link use the built-in video room %>
 
   <% if (rows.length) { %>
   <ul class="ux6-summary" aria-label="<%= tr('Resumen', 'Summary') %>">
@@ -33,7 +33,7 @@
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
             <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
             <% if (k.mode === 'phone' && k.client_phone) { %><a class="btn btn-ghost btn-small" href="tel:<%= k.client_phone.replace(/[^\d+]/g, '') %>">📞 <%= k.client_phone %></a><% } %>
-            <% if (live && k.status === 'confirmed' && k.meeting_link) { %><a class="btn btn-small" href="<%= k.meeting_link %>" target="_blank" rel="noopener noreferrer">🎥 <%= tr('Entrar a la reunión', 'Join the meeting') %></a><% } %></p>
+            <% if (live && k.status === 'confirmed' && k.meeting_link) { %><a class="btn btn-small" href="<%= k.meeting_link %>" target="_blank" rel="noopener noreferrer">🎥 <%= tr('Entrar a la reunión', 'Join the meeting') %></a><% } else if (live && k.status === 'confirmed' && k.mode === 'video') { %><a class="btn btn-small" href="/sala/consulta/<%= k.id %>">📹 <%= tr('Entrar a la sala de video', 'Join the video room') %></a><% } %></p>
         </div>
         <% if (live && k.status === 'requested' && k.pay_status !== 'paid') { %>
         <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions">
@@ -54,9 +54,9 @@
             <p class="hint">📞 <%= k.client_phone ? tr('Llamada al número del cliente: ', 'Call to the client’s number: ') + k.client_phone : tr('El cliente no dejó un número: escríbale para pedirlo.', 'The client left no number: write to ask for it.') %></p>
             <input type="hidden" name="meeting_link" value="">
           <% } else { %>
-          <label for="link-<%= k.id %>"><%= tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= k.mode === 'video' ? tr('(Meet, Zoom, Teams…)', '(Meet, Zoom, Teams…)') : tr('(opcional)', '(optional)') %></span></label>
+          <label for="link-<%= k.id %>"><%= k.mode === 'video' ? tr('Enlace de otra plataforma', 'Link to another platform') : tr('Enlace de la reunión', 'Meeting link') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span></label>
           <input id="link-<%= k.id %>" name="meeting_link" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" placeholder="https://meet.google.com/…" value="<%= typed !== null ? typed : (k.meeting_link || '') %>" data-saved="<%= k.meeting_link || '' %>" aria-describedby="linkhelp-<%= k.id %>" <%= typed !== null ? 'aria-invalid=true' : '' %>>
-          <p class="hint ux6-linkhelp" id="linkhelp-<%= k.id %>" aria-live="polite"><%= k.status === 'confirmed' && !k.meeting_link && k.mode === 'video' ? '⚠️ ' + tr('Confirmada sin enlace: el cliente aún no tiene dónde entrar.', 'Confirmed without a link: the client has nowhere to join yet.') : tr('Pegue el enlace completo. El cliente lo ve en su Oficina Digital, no en el correo.', 'Paste the full link. The client sees it in their Digital Office, not in the email.') %></p>
+          <p class="hint ux6-linkhelp" id="linkhelp-<%= k.id %>" aria-live="polite"><%= k.mode === 'video' ? tr('Déjelo vacío y la consulta se hace en la sala de video de LeoDO, sin otra plataforma. Solo si prefiere otra, pegue aquí su enlace completo.', 'Leave it empty and the consultation happens in the LeoDO video room, with no other platform. Only if you prefer another, paste its full link here.') : tr('Pegue el enlace completo. El cliente lo ve en su Oficina Digital, no en el correo.', 'Paste the full link. The client sees it in their Digital Office, not in the email.') %></p>
           <% } %>
           <button class="btn btn-large btn-block" name="action" value="confirm" type="submit"><%= k.status === 'confirmed' ? tr('Guardar enlace y avisar', 'Save link and notify') : '✅ ' + tr('Confirmar y avisar al cliente', 'Confirm and notify the client') %></button>
           <div class="actions">

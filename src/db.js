@@ -179,6 +179,28 @@ addColumn('cases', 'recovered_at', 'TEXT');
 // what each lawyer's plan held on a day (to show progress), tasks moved to a later day, and the morning email.
 addColumn('cases', 'lawyer_id', 'INTEGER REFERENCES users(id)');
 db.exec(`
+-- Built-in video calls (src/calls.js). A room joins one client and the firm's lawyers, for a consultation or a case.
+-- The picture and sound go straight between the two browsers; the server only passes the short setup messages.
+CREATE TABLE IF NOT EXISTS call_rooms (
+  id INTEGER PRIMARY KEY,
+  token TEXT NOT NULL UNIQUE,
+  client_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  case_id INTEGER REFERENCES cases(id) ON DELETE CASCADE,
+  consultation_id INTEGER REFERENCES consultations(id) ON DELETE CASCADE,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  ended_at TEXT
+);
+CREATE TABLE IF NOT EXISTS call_signals (
+  id INTEGER PRIMARY KEY,
+  room_id INTEGER NOT NULL REFERENCES call_rooms(id) ON DELETE CASCADE,
+  from_id INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  body TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS call_signals_room ON call_signals(room_id, id);
+
 -- A lawyer's own ready-made replies, shown as chips under the message box. {nombre} becomes the client's first name.
 CREATE TABLE IF NOT EXISTS saved_replies (
   id INTEGER PRIMARY KEY,

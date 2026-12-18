@@ -111,9 +111,14 @@ const T = {
     en: [(p) => `Document signed on ${p.ref}`, (p) => `The client signed a document on case ${p.ref}.`],
   },
   consult_confirmed: {
-    es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y el enlace están en su Oficina Digital.'],
-    en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and link are in your Digital Office.'],
-    de: [() => 'Ihre Beratung ist bestätigt', () => 'Ihre Beratung ist bestätigt. Datum, Uhrzeit und Link finden Sie in Ihrem Digitalen Büro.'],
+    es: [() => 'Su consulta fue confirmada', () => 'Su consulta fue confirmada. La fecha, la hora y cómo entrar están en su Oficina Digital.'],
+    en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and how to join are in your Digital Office.'],
+    de: [() => 'Ihre Beratung ist bestätigt', () => 'Ihre Beratung ist bestätigt. Datum, Uhrzeit und wie Sie teilnehmen, finden Sie in Ihrem Digitalen Büro.'],
+  },
+  video_call: {
+    es: [() => 'Le esperan en una videollamada', () => 'LeoDO le invita a una videollamada ahora. Entre desde su Oficina Digital.'],
+    en: [() => 'A video call is waiting for you', () => 'LeoDO invites you to a video call now. Join from your Digital Office.'],
+    de: [() => 'Ein Videoanruf wartet auf Sie', () => 'LeoDO lädt Sie jetzt zu einem Videoanruf ein. Treten Sie über Ihr Digitales Büro bei.'],
   },
   consult_cancelled: {
     es: [() => 'Su consulta fue cancelada', () => 'Su consulta fue cancelada. Puede agendar otra desde su Oficina Digital.'],

@@ -142,6 +142,8 @@ app.use((req, res, next) => {
   res.locals.payHalf = pay.half;
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
   res.locals.preHire = require('./src/wording').preHire;
+  // A video call a lawyer started for this client, shown at the top of every page until it ends.
+  res.locals.liveCall = req.user && req.user.role === 'client' ? require('./src/calls').liveFor(req.user.id) : null;
   res.locals.caseLabel = (c) =>
     c.status === 'quoted' && c.quote_accepted_at
       ? c.payment_status === 'reported' ? TT('Pago en verificación', 'Payment being verified', 'Zahlung wird geprüft') : TT('Contratado', 'Hired', 'Beauftragt')
@@ -180,6 +182,7 @@ app.use('/', require('./src/routes/pwa'));
 app.use('/', library.pub);
 app.use('/', tools.router);
 app.use('/documentos', library.docs);
+app.use('/sala', sec.requireAuth, require('./src/routes/calls'));
 app.use('/portal', sec.requireAuth, require('./src/routes/portal-extra'));
 app.use('/portal', sec.requireAuth, require('./src/routes/portal'));
 app.use('/admin', sec.requireAdmin, require('./src/routes/admin-extra'));

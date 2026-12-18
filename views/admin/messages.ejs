@@ -67,6 +67,7 @@
           </div>
           <span class="inbox-acts">
             <% if (sel.conv && sel.conv.waiting) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Para un «gracias» u otro mensaje que no pide nada. Si el cliente vuelve a escribir, la conversación vuelve a esperar.', 'For a “thank you” or another message that asks for nothing. If the client writes again, the conversation waits again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
+            <form method="post" action="/admin/casos/<%= c.id %>/videollamada" class="inline"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit">📹 <%= tr('Videollamada', 'Video call') %></button></form>
             <a class="btn btn-ghost btn-small" href="/admin/casos/<%= c.id %>"><%= tr('Abrir el caso', 'Open the case') %> →</a>
           </span>
         </div>
