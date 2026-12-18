@@ -7,7 +7,7 @@ const { BASE_URL } = require('../notify');
 
 const r = express.Router();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MIN_PASSWORD = 10;
+const pwRule = require('../password');
 
 const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
 const ip = (req) => req.ip || 'unknown';
@@ -17,19 +17,13 @@ function readAccount(body) {
     name: clean(body.name, 120),
     email: clean(body.email, 200).toLowerCase(),
     phone: clean(body.phone, 40),
-    country: clean(body.country, 80),
+    country: require('../countries').valueOf(clean(body.country, 80)).slice(0, 80),
   };
   const password = String(body.password || '');
   const errors = [];
   if (v.name.length < 3) errors.push({ field: 'name', es: 'Escriba su nombre completo.', en: 'Enter your full name.', de: 'Geben Sie Ihren vollständigen Namen ein.' });
   if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.', de: 'Geben Sie eine gültige E-Mail-Adresse ein.' });
-  if (password.length < MIN_PASSWORD)
-    errors.push({
-      field: 'password',
-      es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`,
-      en: `The password must be at least ${MIN_PASSWORD} characters.`,
-      de: `Das Passwort muss mindestens ${MIN_PASSWORD} Zeichen haben.`,
-    });
+  if (!pwRule.ok(password)) errors.push({ field: 'password', ...pwRule.message });
   if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
     errors.push({
       field: 'email',

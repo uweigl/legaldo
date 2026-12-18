@@ -16,11 +16,11 @@
 <div class="field-row">
   <div class="field">
     <label for="country"><%= tr('País donde vive', 'Country where you live', 'Land, in dem Sie leben') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
-    <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= form.country || '' %>">
+    <%- include('country-pick', { value: form.country }) %>
   </div>
   <div class="field">
     <label for="password"><%= tr('Cree una contraseña', 'Create a password', 'Passwort erstellen') %></label>
-    <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
-    <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Con ella entrará a su Oficina Digital.', 'At least 10 characters. You will use it to open your Digital Office.', 'Mindestens 10 Zeichen. Damit öffnen Sie Ihr Digitales Büro.') %></p>
+    <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="pw-hint">
+    <p class="hint" id="pw-hint"><%= tr('Mínimo 8 caracteres, con al menos un número o un símbolo. Con ella entrará a su Oficina Digital.', 'At least 8 characters, with at least one number or symbol. You will use it to open your Digital Office.', 'Mindestens 8 Zeichen, mit mindestens einer Zahl oder einem Sonderzeichen. Damit öffnen Sie Ihr Digitales Büro.') %></p>
   </div>
 </div>

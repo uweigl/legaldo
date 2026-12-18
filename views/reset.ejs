@@ -11,8 +11,8 @@
       <%- csrfField %>
       <div class="field">
         <label for="password"><%= tr('Contraseña nueva', 'New password', 'Neues Passwort') %></label>
-        <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="pw-hint">
-        <p class="hint" id="pw-hint"><%= tr('Mínimo 10 caracteres. Al guardarla se cierran las sesiones abiertas en otros dispositivos y usted ingresa de nuevo.', 'At least 10 characters. Saving it closes sessions open on other devices and you sign in again.', 'Mindestens 10 Zeichen. Beim Speichern werden offene Sitzungen auf anderen Geräten beendet, und Sie melden sich neu an.') %></p>
+        <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="pw-hint">
+        <p class="hint" id="pw-hint"><%= tr('Mínimo 8 caracteres, con al menos un número o un símbolo. Al guardarla se cierran las sesiones abiertas en otros dispositivos y usted ingresa de nuevo.', 'At least 8 characters, with at least one number or symbol. Saving it closes sessions open on other devices and you sign in again.', 'Mindestens 8 Zeichen, mit mindestens einer Zahl oder einem Sonderzeichen. Beim Speichern werden offene Sitzungen auf anderen Geräten beendet, und Sie melden sich neu an.') %></p>
       </div>
       <div><button class="btn btn-large" type="submit"><%= tr('Guardar contraseña', 'Save password', 'Passwort speichern') %></button></div>
     </form>

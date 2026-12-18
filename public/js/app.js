@@ -3951,3 +3951,126 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   loop();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { clearTimeout(wait); check(); loop(); } });
 })();
+
+// "País donde vive" (views/partials/country-pick.ejs): the <select> becomes a button with the country's flag and a
+// panel with a search box, the five places where most Dominicans live, then every country A–Z. The <select> stays
+// in the form and is what is sent. Where the system has no flag emoji (Windows shows two letters), the two-letter
+// code is shown in a small badge instead.
+(function () {
+  var sels = document.querySelectorAll('select[data-country-pick]');
+  if (!sels.length) return;
+  var flags = (function () {
+    try {
+      var c = document.createElement('canvas').getContext('2d');
+      c.font = '32px sans-serif';
+      return c.measureText('\uD83C\uDDE9\uD83C\uDDF4').width < c.measureText('\uD83C\uDDE9').width * 1.5;
+    } catch (e) { return false; }
+  })();
+  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); };
+  var mark = function (o) {
+    var s = document.createElement('span');
+    if (!o || !o.dataset.code) { s.className = 'cpick-flag cpick-none'; s.textContent = '🌎'; }
+    else if (flags) { s.className = 'cpick-flag'; s.textContent = o.dataset.flag; }
+    else { s.className = 'cpick-flag cpick-code'; s.textContent = o.dataset.code; }
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  };
+  var label = function (o) { return o ? o.textContent.replace(o.dataset.flag || '', '').trim() : ''; };
+  var n = 0;
+  sels.forEach(function (sel) {
+    var id = sel.id, k = ++n;
+    var wrap = document.createElement('div'); wrap.className = 'cpick';
+    sel.parentNode.insertBefore(wrap, sel);
+    sel.id = id + '-native'; sel.className = 'cpick-native'; sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = id; btn.className = 'cpick-btn';
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    var panel = document.createElement('div'); panel.className = 'cpick-panel'; panel.hidden = true;
+    var search = document.createElement('input');
+    search.type = 'search'; search.className = 'cpick-search'; search.placeholder = sel.dataset.search; search.setAttribute('aria-label', sel.dataset.search);
+    search.autocomplete = 'off'; search.setAttribute('role', 'combobox'); search.setAttribute('aria-expanded', 'true');
+    var list = document.createElement('ul'); list.className = 'cpick-list'; list.id = 'cpick-list-' + k; list.setAttribute('role', 'listbox');
+    search.setAttribute('aria-controls', list.id);
+    var none = document.createElement('p'); none.className = 'cpick-empty'; none.textContent = sel.dataset.none; none.hidden = true;
+    panel.append(search, list, none);
+    wrap.append(btn, panel, sel);
+    var items = [];
+    var addOpt = function (o, ul) {
+      if (!o.value) return;
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'cpick-' + k + '-' + items.length; li.className = 'cpick-opt';
+      li.append(mark(o), document.createTextNode(label(o)));
+      li.dataset.value = o.value;
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      li.addEventListener('click', function () { pick(li); });
+      ul.appendChild(li);
+      items.push({ li: li, key: norm(label(o) + ' ' + o.value + ' ' + (o.dataset.code || '')) });
+    };
+    Array.prototype.forEach.call(sel.children, function (ch) {
+      if (ch.tagName === 'OPTGROUP') {
+        var g = document.createElement('li'); g.setAttribute('role', 'group'); g.className = 'cpick-group';
+        var h = document.createElement('p'); h.className = 'cpick-head'; h.id = 'cpick-' + k + '-g' + list.children.length; h.textContent = ch.label;
+        var ul = document.createElement('ul'); ul.setAttribute('role', 'presentation');
+        g.setAttribute('aria-labelledby', h.id); g.append(h, ul); list.appendChild(g);
+        Array.prototype.forEach.call(ch.children, function (o) { addOpt(o, ul); });
+      } else addOpt(ch, list);
+    });
+    var active = null;
+    var show = function () {
+      var o = sel.selectedOptions[0];
+      btn.textContent = '';
+      var t = document.createElement('span'); t.className = 'cpick-name';
+      t.textContent = o && o.value ? label(o) : sel.dataset.empty;
+      btn.classList.toggle('is-empty', !(o && o.value));
+      btn.append(mark(o && o.value ? o : null), t);
+      btn.insertAdjacentHTML('beforeend', '<svg class="cpick-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      items.forEach(function (it) { it.li.setAttribute('aria-selected', it.li.dataset.value === sel.value ? 'true' : 'false'); });
+    };
+    var setActive = function (li) {
+      if (active) active.classList.remove('is-active');
+      active = li;
+      if (li) { li.classList.add('is-active'); search.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+      else search.removeAttribute('aria-activedescendant');
+    };
+    var visible = function () { return items.filter(function (it) { return !it.li.hidden; }).map(function (it) { return it.li; }); };
+    var filter = function () {
+      var q = norm(search.value.trim());
+      items.forEach(function (it) { it.li.hidden = !!q && it.key.indexOf(q) !== 0 && it.key.indexOf(' ' + q) < 0; });
+      list.querySelectorAll('.cpick-group').forEach(function (g) { g.hidden = !g.querySelector('.cpick-opt:not([hidden])'); });
+      var v = visible(); none.hidden = v.length > 0;
+      setActive(q ? v[0] || null : null);
+    };
+    var open = function () {
+      panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.value = ''; filter();
+      var cur = items.filter(function (it) { return it.li.dataset.value === sel.value; })[0];
+      if (cur) { setActive(cur.li); cur.li.scrollIntoView({ block: 'center' }); } else list.scrollTop = 0;
+      // keep the whole panel on screen, above the phone's bottom bar
+      var r = panel.getBoundingClientRect(), bar = document.querySelector('.tabbar'), room = innerHeight - (bar && bar.offsetHeight ? bar.offsetHeight : 0) - 12;
+      if (r.bottom > room) scrollBy({ top: Math.min(r.bottom - room, btn.getBoundingClientRect().top - 80), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (matchMedia('(pointer: fine)').matches) search.focus({ preventScroll: true }); else panel.focus({ preventScroll: true });
+    };
+    var close = function (back) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); setActive(null); if (back) btn.focus(); };
+    var pick = function (li) {
+      if (sel.value !== li.dataset.value) { sel.value = li.dataset.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      show(); close(true);
+    };
+    panel.tabIndex = -1;
+    btn.addEventListener('click', function () { if (panel.hidden) open(); else close(true); });
+    btn.addEventListener('keydown', function (e) { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && panel.hidden) { e.preventDefault(); open(); } });
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', function (e) {
+      var v = visible(), i = v.indexOf(active);
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(v[Math.min(v.length - 1, i + 1)] || null); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(v[Math.max(0, i - 1)] || null); }
+      else if (e.key === 'Home' && !search.value) { e.preventDefault(); setActive(v[0] || null); }
+      else if (e.key === 'End' && !search.value) { e.preventDefault(); setActive(v[v.length - 1] || null); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (active) pick(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') close(false);
+    });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(true); } });
+    document.addEventListener('click', function (e) { if (!panel.hidden && !wrap.contains(e.target)) close(false); });
+    sel.addEventListener('change', show);
+    show();
+  });
+})();

@@ -16,7 +16,7 @@
       <p class="ux6-who cl-facts">
         <span class="<%= cl !== lang ? 'ux6-flag' : '' %>">🗣 <%= tr('Lee en', 'Reads in') %> <%= langName %></span>
         <% if (prefName) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= prefName %></span><% } %>
-        <% if (u.country) { %><span>🌎 <%= u.country %></span><% } %>
+        <% if (u.country) { %><span><span aria-hidden="true"><%= countries.flagOf(u.country) %></span> <%= u.country %></span><% } %>
         <% if (u.currency === 'usd') { %><span>💱 <%= tr('Ve precios en US$', 'Sees prices in US$') %></span><% } %>
         <% if (u.profile && profiles[u.profile]) { %><span>🧭 <%= L(profiles[u.profile].name) %></span><% } %>
         <span>📅 <%= tr('Cliente desde', 'Client since') %> <%= fmtDate(u.created_at) %></span>

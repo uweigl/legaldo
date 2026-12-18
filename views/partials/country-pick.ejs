@@ -1,0 +1,18 @@
+<%# "País donde vive": a real <select> (works without JavaScript) that public/js/app.js turns into a searchable
+    list with flags. The five places where most Dominicans live first (src/countries.js has the sources), then
+    every other country A–Z in the page's language. The value is the Spanish name; an older free-text answer that
+    is not a known country stays selected as written. Locals: value. %>
+<% const cl = countries.list(lang), cur = countries.valueOf(value), known = !cur || cl.top.concat(cl.rest).some((x) => x.value === cur); %>
+<select id="country" name="country" autocomplete="country-name" data-country-pick
+  data-search="<%= tr('Buscar un país', 'Search for a country', 'Land suchen') %>"
+  data-none="<%= tr('Ningún país coincide', 'No country matches', 'Kein Land gefunden') %>"
+  data-empty="<%= tr('Elija un país', 'Choose a country', 'Land wählen') %>">
+  <option value=""><%= tr('Elija un país', 'Choose a country', 'Land wählen') %></option>
+  <% if (!known) { %><option value="<%= cur %>" selected><%= cur %></option><% } %>
+  <optgroup label="<%= tr('Donde viven más dominicanos', 'Where most Dominicans live', 'Wo die meisten Dominikaner leben') %>">
+    <% cl.top.forEach((x) => { %><option value="<%= x.value %>" data-flag="<%= x.flag %>" data-code="<%= x.code %>"<%= x.value === cur ? ' selected' : '' %>><%= x.flag %> <%= x.name %></option><% }) %>
+  </optgroup>
+  <optgroup label="<%= tr('Todos los países (A–Z)', 'All countries (A–Z)', 'Alle Länder (A–Z)') %>">
+    <% cl.rest.forEach((x) => { %><option value="<%= x.value %>" data-flag="<%= x.flag %>" data-code="<%= x.code %>"<%= x.value === cur ? ' selected' : '' %>><%= x.flag %> <%= x.name %></option><% }) %>
+  </optgroup>
+</select>

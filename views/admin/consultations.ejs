@@ -26,7 +26,7 @@
           <p><strong><%= k.client_name %></strong><% if (k.case_id) { %> · <a href="/admin/casos/<%= k.case_id %>"><%= tr('Caso', 'Case') %> <%= k.case_ref %></a><% } %></p>
           <% if (live) { %><p class="ux6-kprefs">
             <span>🗣 <%= k.lang ? tr('Consulta en ', 'Consultation in ') + L(CALL_LANGS[k.lang]).toLowerCase() : k.client_lang === 'en' ? tr('Habla inglés', 'Speaks English') : tr('Habla español', 'Speaks Spanish') %></span>
-            <% if (k.client_country) { %><span>🌎 <%= k.client_country %></span><% } %>
+            <% if (k.client_country) { %><span><span aria-hidden="true"><%= countries.flagOf(k.client_country) %></span> <%= k.client_country %></span><% } %>
             <% if (k.client_contact_pref) { %><span>📣 <%= tr('Prefiere', 'Prefers') %> <%= { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('la Oficina Digital', 'the Digital Office') }[k.client_contact_pref] %></span><% } %>
           </p><% } %>
           <p class="pre"><%= k.topic %></p>

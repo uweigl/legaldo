@@ -33,7 +33,7 @@
       </div>
       <div class="field">
         <label for="country"><%= tr('País donde vive', 'Country where you live', 'Land, in dem Sie leben') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
-        <input id="country" name="country" maxlength="80" autocomplete="country-name" value="<%= val('country') %>">
+        <%- include('partials/country-pick', { value: val('country') }) %>
       </div>
       <dl class="acct-fixed">
         <dt><%= tr('Correo electrónico', 'Email', 'E-Mail') %></dt>
@@ -150,8 +150,8 @@
       </div>
       <div class="field">
         <label for="password"><%= tr('Contraseña nueva', 'New password', 'Neues Passwort') %></label>
-        <input id="password" name="password" type="password" required minlength="10" autocomplete="new-password" aria-describedby="password-hint">
-        <p class="hint" id="password-hint"><%= tr('Mínimo 10 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.', 'At least 10 characters. A phrase of several words is easy to remember and hard to guess.', 'Mindestens 10 Zeichen. Ein Satz aus mehreren Wörtern ist leicht zu merken und schwer zu erraten.') %></p>
+        <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="password-hint">
+        <p class="hint" id="password-hint"><%= tr('Mínimo 8 caracteres, con al menos un número o un símbolo. Una frase de varias palabras es fácil de recordar y difícil de adivinar.', 'At least 8 characters, with at least one number or symbol. A phrase of several words is easy to remember and hard to guess.', 'Mindestens 8 Zeichen, mit mindestens einer Zahl oder einem Sonderzeichen. Ein Satz aus mehreren Wörtern ist leicht zu merken und schwer zu erraten.') %></p>
       </div>
       <p class="acct-note"><span aria-hidden="true">🔒 </span><%= tr('Al cambiarla se cierra la sesión en sus otros dispositivos; este sigue abierto.', 'Changing it signs you out on your other devices; this one stays signed in.', 'Danach werden Sie auf Ihren anderen Geräten abgemeldet; dieses Gerät bleibt angemeldet.') %></p>
       <div><button class="btn" type="submit"><%= tr('Cambiar contraseña', 'Change password', 'Passwort ändern') %></button></div>

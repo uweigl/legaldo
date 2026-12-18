@@ -35,7 +35,7 @@
             <span class="avatar avatar-<%= u.id % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
             <div class="ux5-client-id">
               <h2><a href="/admin/clientes/<%= u.id %>"><%= u.name %></a></h2>
-              <p class="hint"><% if (u.country) { %><span aria-hidden="true">🌎</span> <%= u.country %> · <% } %><%= tr('cliente desde', 'client since') %> <%= fmtDate(u.created_at) %></p>
+              <p class="hint"><% if (u.country) { %><span aria-hidden="true"><%= countries.flagOf(u.country) %></span> <%= u.country %> · <% } %><%= tr('cliente desde', 'client since') %> <%= fmtDate(u.created_at) %></p>
             </div>
           </div>
           <p class="ux5-client-state">

@@ -136,6 +136,8 @@ app.use((req, res, next) => {
   res.locals.payHalf = pay.half;
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
   res.locals.preHire = require('./src/wording').preHire;
+  res.locals.countries = require('./src/countries');
+  res.locals.pwRule = require('./src/password');
   res.locals.msgReceipt = require('./src/cases').receipt;
   { const cd = require('./src/case-dates'); res.locals.dateKinds = cd.KINDS; res.locals.dateIso = cd.isoOf; res.locals.dateToday = cd.todayDR; }
   { const os = require('./src/outside'); res.locals.outsideOffices = os.OFFICES; res.locals.outsideName = (c) => os.nameOf(c, res.locals.L); res.locals.outsideFollow = os.FOLLOW_DAYS; }

@@ -6,11 +6,11 @@ const { get, all, run, now } = require('../db');
 const { notify } = require('../notify');
 
 const r = express.Router();
-const MIN_PASSWORD = 10;
+const pwRule = require('../password');
 const RESET_MINUTES = 60;
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
-const shortPw = { es: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres.`, en: `The password must be at least ${MIN_PASSWORD} characters.`, de: `Das Passwort muss mindestens ${MIN_PASSWORD} Zeichen haben.` };
+const shortPw = pwRule.message;
 
 // ---------- forgot password ----------
 r.get('/recuperar', (req, res) => res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: false }));
@@ -43,7 +43,7 @@ r.post('/restablecer/:token', (req, res) => {
   const reset = findReset(req.params.token);
   if (!reset) return resetView(res, 400, req.params.token, false, []);
   const password = String(req.body.password || '');
-  if (password.length < MIN_PASSWORD) return resetView(res, 400, req.params.token, true, [shortPw]);
+  if (!pwRule.ok(password)) return resetView(res, 400, req.params.token, true, [shortPw]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(password), reset.user_id);
   run('DELETE FROM password_resets WHERE user_id = ?', reset.user_id);
   run('DELETE FROM sessions WHERE user_id = ?', reset.user_id); // sign out everywhere
@@ -94,7 +94,7 @@ r.post('/cuenta/ficha', sec.requireAuth, (req, res) => {
 r.post('/cuenta', sec.requireAuth, (req, res) => {
   const section = ['datos', 'prefs'].includes(req.body.section) ? req.body.section : 'all';
   if (section !== 'prefs') {
-    const name = clean(req.body.name, 120), phone = clean(req.body.phone, 40), country = clean(req.body.country, 80);
+    const name = clean(req.body.name, 120), phone = clean(req.body.phone, 40), country = require('../countries').valueOf(clean(req.body.country, 80)).slice(0, 80);
     if (name.length < 3) return accountView(req, res, 400, [{ field: 'name', es: 'Escriba su nombre completo (al menos 3 letras).', en: 'Enter your full name (at least 3 letters).', de: 'Geben Sie Ihren vollständigen Namen ein (mindestens 3 Buchstaben).' }], { name, phone, country });
     run('UPDATE users SET name = ?, phone = ?, country = ? WHERE id = ?', name, phone, country, req.user.id);
   }
@@ -121,7 +121,7 @@ r.post('/cuenta/clave', sec.requireAuth, (req, res) => {
   const next = String(req.body.password || '');
   if (sec.rateLimited('pw:' + req.user.id, 8, 15 * 60e3) || !sec.verifyPassword(String(req.body.current || ''), u.password_hash))
     return accountView(req, res, 400, [{ field: 'current', es: 'La contraseña actual no es correcta. No se cambió nada.', en: 'The current password is not correct. Nothing was changed.', de: 'Das aktuelle Passwort ist nicht richtig. Es wurde nichts geändert.' }]);
-  if (next.length < MIN_PASSWORD) return accountView(req, res, 400, [{ field: 'password', ...shortPw }]);
+  if (!pwRule.ok(next)) return accountView(req, res, 400, [{ field: 'password', ...shortPw }]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(next), req.user.id);
   // Sign out every other device, keep this one.
   run('DELETE FROM sessions WHERE user_id = ?', req.user.id);
