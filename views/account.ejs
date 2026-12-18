@@ -4,7 +4,7 @@
   const f = locals.form || {};
   const val = (k) => (f[k] !== undefined ? f[k] : (user[k] || ''));
   const full = isClient && contacts.length >= maxContacts;
-  const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')]].concat(isClient ? [['avisos', tr('Avisos', 'Notices', 'Benachrichtigungen')]] : []).concat([['clave', tr('Contraseña', 'Password', 'Passwort')]])
+  const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')]].concat(isClient ? [['avisos', tr('Avisos', 'Notices', 'Benachrichtigungen')], ['vencimientos', tr('Vencimientos', 'Expiry dates', 'Ablaufdaten')]] : []).concat([['clave', tr('Contraseña', 'Password', 'Passwort')]])
     .concat(isClient ? [['contactos', tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen')]] : [])
     .concat([['actividad', tr('Actividad', 'Activity', 'Aktivität')]]);
 %>
@@ -154,6 +154,27 @@
       <% }) %>
       <p class="hint"><%= tr('Los avisos en la app llegan cuando la instaló y los activó:', 'App notices arrive once you installed the app and turned them on:', 'App-Benachrichtigungen kommen, sobald Sie die App installiert und sie eingeschaltet haben:') %> <a href="/portal/app"><%= tr('la app y los avisos', 'the app and notices', 'App und Benachrichtigungen') %></a>.</p>
       <div><button class="btn" type="submit"><%= tr('Guardar avisos', 'Save notices', 'Benachrichtigungen speichern') %></button></div>
+    </fieldset>
+  </form>
+  <% } %>
+
+  <% if (isClient) { %>
+  <form method="post" action="/cuenta/vencimientos" class="form" id="vencimientos">
+    <%- csrfField %>
+    <fieldset>
+      <legend><h2><%= tr('Vencimiento de sus documentos', 'When your documents expire', 'Ablauf Ihrer Dokumente') %></h2></legend>
+      <p class="hint"><%= tr('Opcional. Copie la fecha que dice su documento y le avisamos 90 y 30 días antes, para que lo renueve a tiempo.', 'Optional. Copy the date shown on your document and we remind you 90 and 30 days before, so you can renew it in time.', 'Optional. Übernehmen Sie das Datum aus Ihrem Dokument, und wir erinnern Sie 90 und 30 Tage vorher, damit Sie es rechtzeitig verlängern.') %></p>
+      <div class="field-row">
+        <div class="field">
+          <label for="passport_expires"><%= tr('Mi pasaporte vence el', 'My passport expires on', 'Mein Reisepass läuft ab am') %></label>
+          <input id="passport_expires" name="passport_expires" type="date" value="<%= user.passport_expires || '' %>">
+        </div>
+        <div class="field">
+          <label for="cedula_expires"><%= tr('Mi cédula vence el', 'My ID card (cédula) expires on', 'Mein Personalausweis (cédula) läuft ab am') %></label>
+          <input id="cedula_expires" name="cedula_expires" type="date" value="<%= user.cedula_expires || '' %>">
+        </div>
+      </div>
+      <div><button class="btn" type="submit"><%= tr('Guardar fechas', 'Save dates', 'Daten speichern') %></button></div>
     </fieldset>
   </form>
   <% } %>

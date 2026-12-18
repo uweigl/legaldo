@@ -62,6 +62,20 @@
     </section>
     <% } %>
     <% if (renewals.length) { %><%- include('../partials/renewals-client', { list: renewals, svcs: services }) %><% } %>
+    <% if (idSoon.length) { %>
+    <section class="panel rnw pd-block" id="vencimientos" aria-labelledby="idx-h">
+      <h2 id="idx-h">🪪 <%= tr('Sus documentos de identidad', 'Your ID documents', 'Ihre Ausweisdokumente') %></h2>
+      <ul class="rnw-list">
+        <% idSoon.forEach((x) => { %>
+        <li class="rnw-item<%= x.left <= 30 ? ' is-near' : '' %>">
+          <strong><%= tr('Su ' + x.name.es, 'Your ' + x.name.en, 'Ihr ' + x.name.de) %></strong>
+          <small><%= x.left < 0 ? tr('Venció el', 'Expired on', 'Abgelaufen am') : tr('Vence el', 'Expires on', 'Läuft ab am') %> <%= fmtDay(x.on) %><%= x.left >= 0 ? ' · ' + (x.left === 1 ? tr('falta 1 día', '1 day left', 'noch 1 Tag') : tr('faltan ' + x.left + ' días', x.left + ' days left', 'noch ' + x.left + ' Tage')) : '' %></small>
+        </li>
+        <% }) %>
+      </ul>
+      <p class="hint"><%= tr('Lo renueva la oficina que lo emitió, no la firma. Si algo se complica,', 'The office that issued it renews it, not the firm. If something gets complicated,', 'Die Verlängerung macht die Stelle, die es ausgestellt hat, nicht die Kanzlei. Wenn es kompliziert wird,') %> <a href="/servicios/cedula-pasaporte"><%= tr('le orientamos', 'we can guide you', 'beraten wir Sie') %></a>. <a href="/cuenta#vencimientos"><%= tr('Cambiar fechas', 'Change dates', 'Daten ändern') %></a></p>
+    </section>
+    <% } %>
     <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
     <section class="pd-block pd-appcard" aria-labelledby="pd-app-h">
       <h2 id="pd-app-h"><span aria-hidden="true">📲</span> <%= tr('Su Oficina en el teléfono', 'Your Office on your phone', 'Ihr Büro auf dem Handy') %></h2>

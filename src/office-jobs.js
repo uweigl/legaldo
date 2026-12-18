@@ -90,6 +90,8 @@ function tick(at = new Date()) {
       sent.renewals = (sent.renewals || 0) + 1;
     }
   }
+  // The client's own passport or cédula, if noted: one notice at 90 and at 30 days, from 9:00.
+  if (localHour >= 9) { const n = require('./id-expiry').sendDue(today); if (n) sent.ids = n; }
   // Leo's own follow-ups to quiet clients, in the daytime only.
   if (localHour >= 9 && localHour < 19) {
     const services = require('../config/services'), cases = require('./cases'), leo = require('./leo-file');

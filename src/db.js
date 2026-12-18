@@ -389,7 +389,11 @@ addColumn('cases', 'outside_name', 'TEXT');
 addColumn('cases', 'outside_since', 'TEXT');
 addColumn('cases', 'outside_ref', 'TEXT');
 addColumn('cases', 'outside_checked', 'TEXT');
-addColumn('users', 'notice_prefs', 'TEXT');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
+addColumn('users', 'notice_prefs', 'TEXT');
+addColumn('users', 'passport_expires', 'TEXT');   // the client's own documents (src/id-expiry.js), optional
+addColumn('users', 'cedula_expires', 'TEXT');
+addColumn('users', 'passport_notified', 'INTEGER');
+addColumn('users', 'cedula_notified', 'INTEGER');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

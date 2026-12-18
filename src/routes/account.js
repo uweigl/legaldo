@@ -159,6 +159,13 @@ r.post('/cuenta', sec.requireAuth, (req, res) => {
   res.redirect(section === 'prefs' ? '/cuenta#preferencias' : '/cuenta');
 });
 
+// When the client's own passport and cédula expire (src/id-expiry.js), optional.
+r.post('/cuenta/vencimientos', sec.requireAuth, (req, res) => {
+  require('../id-expiry').save(req.user.id, req.body, req.user);
+  res.flash('ok', 'Guardado. Le avisaremos antes de que venzan.', 'Saved. We will remind you before they expire.', 'Gespeichert. Wir erinnern Sie vor dem Ablauf.');
+  res.redirect('/cuenta#vencimientos');
+});
+
 // Which optional notices the client wants, by email and on the installed app (src/notice-prefs.js).
 r.post('/cuenta/avisos', sec.requireAuth, (req, res) => {
   run('UPDATE users SET notice_prefs = ? WHERE id = ?', require('../notice-prefs').fromForm(req.body), req.user.id);

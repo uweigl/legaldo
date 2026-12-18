@@ -189,6 +189,11 @@ const T = {
     en: [() => 'Your consultation was cancelled', () => 'Your consultation was cancelled. You can book another from your Digital Office.'],
     de: [() => 'Ihre Beratung wurde abgesagt', () => 'Ihre Beratung wurde abgesagt. Sie können in Ihrem Digitalen Büro eine neue buchen.'],
   },
+  id_expiry: {
+    es: [() => 'Un documento de identidad suyo vence pronto', () => 'Un documento de identidad que anotó en su Oficina Digital vence pronto. Renovarlo a tiempo evita retrasos en sus trámites.'],
+    en: [() => 'One of your ID documents expires soon', () => 'An ID document you noted in your Digital Office expires soon. Renewing it in time avoids delays in your procedures.'],
+    de: [() => 'Eines Ihrer Ausweisdokumente läuft bald ab', () => 'Ein Ausweisdokument, das Sie in Ihrem Digitalen Büro eingetragen haben, läuft bald ab. Eine rechtzeitige Verlängerung vermeidet Verzögerungen bei Ihren Verfahren.'],
+  },
   login_code: {
     es: [(p) => `Su código para ingresar: ${p.code}`, (p) => `Su código para ingresar a su Oficina Digital es ${p.code}. Vale 15 minutos y sirve una sola vez. Si usted no lo pidió, ignore este correo: nadie puede entrar sin él.`],
     en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],

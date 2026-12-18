@@ -52,7 +52,7 @@ function destroySession(req, res) {
 function loadUser(req) {
   if (!req.cookies.sid) return null;
   const row = get(
-    `SELECT u.id, u.email, u.name, u.phone, u.country, u.role, u.lang, u.profile, u.currency, u.contact_pref, u.notice_prefs, u.last_seen_at, u.prev_seen_at,
+    `SELECT u.id, u.email, u.name, u.phone, u.country, u.role, u.lang, u.profile, u.currency, u.contact_pref, u.notice_prefs, u.passport_expires, u.cedula_expires, u.last_seen_at, u.prev_seen_at,
             u.lawyer_id, (SELECT l.law_title FROM users l WHERE l.id = u.lawyer_id) AS lawyer_title
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > ?`,

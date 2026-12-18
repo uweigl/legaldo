@@ -12,7 +12,7 @@ const GROUPS = {
     keys: ['case_status', 'case_update', 'new_document', 'case_date', 'case_date_cancelled', 'renewal_added', 'share_uploaded', 'file_ready', 'quote_ready', 'case_received'] },
   reminders: { name: b('Recordatorios', 'Reminders', 'Erinnerungen'),
     hint: b('Lo que falta en su expediente, una fecha mañana, una renovación que se acerca.', 'What your file still needs, a date tomorrow, a renewal coming up.', 'Was Ihrer Akte noch fehlt, ein Termin morgen, eine anstehende Verlängerung.'),
-    keys: ['hire_reminder', 'leo_reminder', 'case_date_soon', 'renewal_soon', 'consult_hold_soon', 'balance_due'] },
+    keys: ['hire_reminder', 'leo_reminder', 'case_date_soon', 'renewal_soon', 'consult_hold_soon', 'balance_due', 'id_expiry'] },
 };
 const GROUP_OF = {};
 for (const [g, x] of Object.entries(GROUPS)) for (const k of x.keys) GROUP_OF[k] = g;
