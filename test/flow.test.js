@@ -1941,3 +1941,38 @@ test('document previews: the page picture is served only to who may open the fil
   r = await b.get(`/portal/archivos/${doc.id}/vista?t=1`);
   assert.equal(r.status, 404);
 });
+
+test('expediente final: a finished case has a printable record and all its documents in one ZIP, only for its client', async () => {
+  const a = browser();
+  const res = await a.post('/empezar', intake('closing@test.local'));
+  const url = res.headers.get('location'), id = url.split('/').pop();
+  await a.upload(`${url}/documentos`, 'carta.pdf', '%PDF-1.4 one');
+  await a.upload(`${url}/documentos`, 'carta.pdf', '%PDF-1.4 two');
+  // not finished yet: no closing file
+  let r = await a.get(`${url}/expediente-final`);
+  assert.equal(r.status, 302);
+  run("UPDATE cases SET status = 'completed' WHERE id = ?", id);
+  run("INSERT INTO case_events (case_id, kind, status, created_at) VALUES (?, 'status', 'completed', ?)", id, new Date().toISOString());
+  run("INSERT INTO case_steps (case_id, pos, text, done_at, created_at) VALUES (?, 1, 'Se presentó la solicitud', ?, ?)", id, new Date().toISOString(), new Date().toISOString());
+  const page = await (await a.get(url)).text();
+  assert.match(page, /Su expediente final/);
+  const html = await (await a.get(`${url}/expediente-final`)).text();
+  assert.match(html, /Expediente final/);
+  assert.match(html, /Se presentó la solicitud/);
+  assert.match(html, /carta\.pdf/);
+  r = await a.get(`${url}/expediente-final.zip`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /application\/zip/);
+  const z = Buffer.from(await r.arrayBuffer());
+  assert.equal(z.readUInt32LE(0), 0x04034b50);
+  const s = z.toString('latin1');
+  assert.ok(s.includes('Mis documentos/carta.pdf') && s.includes('Mis documentos/carta (2).pdf') && s.includes('LEAME.txt'));
+  assert.ok(s.includes('%PDF-1.4 one') && s.includes('%PDF-1.4 two'));
+  // each entry's checksum matches its data
+  const { crc32 } = require('../src/zip');
+  assert.equal(z.readUInt32LE(14), crc32(z.subarray(30 + z.readUInt16LE(26), 30 + z.readUInt16LE(26) + z.readUInt32LE(18))));
+  const b = browser();
+  await b.post('/empezar', intake('closing-stranger@test.local'));
+  assert.equal((await b.get(`${url}/expediente-final.zip`)).status, 404);
+  assert.equal((await b.get(`${url}/expediente-final`)).status, 404);
+});

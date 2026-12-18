@@ -1,0 +1,62 @@
+<%- include('partials/top') %>
+<%
+  // Expediente final (src/routes/portal.js → /portal/casos/:id/expediente-final): the record of a finished case.
+  const done = c.steps.filter((s) => s.done_at);
+  const fromFirm = c.documents.filter((d) => d.uploader_role === 'admin'), mine = c.documents.filter((d) => d.uploader_role !== 'admin');
+  const what = { full: tr('Honorarios', 'Fee', 'Honorar'), first: tr('Primera mitad', 'First half', 'Erste Hälfte'), second: tr('Segunda mitad', 'Second half', 'Zweite Hälfte'), advance: tr('Anticipo', 'Advance', 'Vorschuss'), share: tr('Saldo', 'Balance', 'Restbetrag') };
+  const renew = c.renewals.filter((x) => !x.started_case_id);
+  const kb = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const docList = (list) => { %><ul class="cf-docs"><% list.slice().reverse().forEach((d) => { %><li><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> <span class="hint"><%= fmtDate(d.created_at) %><% if (d.size) { %> · <%= kb(d.size) %><% } %><% if (d.signed_at) { %> · ✍️ <%= tr('firmado', 'signed', 'unterschrieben') %><% } %></span></li><% }) %></ul><% };
+%>
+<section class="wrap narrow section ux4-record-page">
+  <p class="no-print"><a href="<%= back %>">← <%= tr('Volver al caso', 'Back to the case', 'Zurück zum Fall') %> <%= c.ref %></a></p>
+  <p class="no-print actions ux4-record-actions">
+    <button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF', 'Drucken oder als PDF speichern') %></button>
+    <% if (zipOk) { %><a class="btn btn-ghost" href="/portal/casos/<%= c.id %>/expediente-final.zip" download>📦 <%= tr('Descargar todos los documentos (ZIP)', 'Download all documents (ZIP)', 'Alle Dokumente herunterladen (ZIP)') %></a><% } %>
+  </p>
+
+  <article class="record ux4-record closing">
+    <p class="eyebrow"><%= firm.name %> · <%= L(firm.descriptor) %></p>
+    <h1><%= tr('Expediente final', 'Closing file', 'Abschlussakte') %></h1>
+    <p><%= tr('El resumen de su caso terminado. Guárdelo: todo sigue también en su Oficina Digital.', 'The summary of your finished case. Keep it: everything also stays in your Digital Office.', 'Die Übersicht über Ihren abgeschlossenen Fall. Bewahren Sie sie auf: Alles bleibt auch in Ihrem Digitalen Büro.') %></p>
+
+    <dl class="kv">
+      <dt><%= tr('Caso', 'Case', 'Fall') %></dt><dd><%= c.ref %></dd>
+      <dt><%= tr('Servicio', 'Service', 'Leistung') %></dt><dd><%= service ? L(service.name) : c.service_id %></dd>
+      <dt><%= tr('Cliente', 'Client', 'Mandant') %></dt><dd><%= c.client_name %></dd>
+      <% if (lawyerName) { %><dt><%= tr('Abogado o abogada', 'Lawyer', 'Anwältin oder Anwalt') %></dt><dd><%= lawyerName %></dd><% } %>
+      <dt><%= tr('Abierto el', 'Opened on', 'Eröffnet am') %></dt><dd><%= fmtDate(c.created_at) %></dd>
+      <dt><%= tr('Terminado el', 'Finished on', 'Abgeschlossen am') %></dt><dd><%= fmtDate(finishedAt) %></dd>
+    </dl>
+
+    <% if (done.length) { %>
+      <h2><%= tr('Lo que se hizo', 'What was done', 'Was erledigt wurde') %></h2>
+      <ol class="cf-steps"><% done.forEach((s) => { %><li><%= s.text %> <span class="hint"><%= fmtDate(s.done_at) %></span></li><% }) %></ol>
+    <% } %>
+
+    <% if (c.dates.length) { %>
+      <h2><%= tr('Fechas del caso', 'Case dates', 'Termine des Falls') %></h2>
+      <ul class="cf-dates"><% c.dates.forEach((d) => { const k = dateKinds[d.kind] || dateKinds.otro; %><li><span aria-hidden="true"><%= k.icon %></span> <%= L(k) %> · <%= fmtDate(d.on_date + 'T12:00:00Z') %><% if (d.at_time) { %> <%= d.at_time %><% } %><% if (d.title) { %> · <%= d.title %><% } %></li><% }) %></ul>
+    <% } %>
+
+    <h2 id="documentos"><%= tr('Documentos', 'Documents', 'Dokumente') %> (<%= c.documents.length %>)</h2>
+    <% if (!c.documents.length) { %><p class="hint"><%= tr('Este caso no tiene documentos.', 'This case has no documents.', 'Dieser Fall hat keine Dokumente.') %></p><% } %>
+    <% if (fromFirm.length) { %><h3><%= tr('De la firma', 'From the firm', 'Von der Kanzlei') %></h3><% docList(fromFirm) %><% } %>
+    <% if (mine.length) { %><h3><%= tr('Los que usted subió', 'The ones you uploaded', 'Die Sie hochgeladen haben') %></h3><% docList(mine) %><% } %>
+    <% if (c.documents.length && !zipOk) { %><p class="hint no-print"><%= tr('Son demasiados para un solo archivo: descárguelos uno por uno.', 'They are too many for one file: download them one by one.', 'Es sind zu viele für eine Datei: Laden Sie sie einzeln herunter.') %></p><% } %>
+
+    <% if (receipts.length) { %>
+      <h2><%= tr('Pagos', 'Payments', 'Zahlungen') %></h2>
+      <ul class="cf-pay"><% receipts.forEach((rc) => { %><li><a href="/portal/casos/<%= c.id %>/recibo/<%= rc.part %>"><%= tr('Recibo', 'Receipt', 'Quittung') %> <%= rc.no %></a> · <%= what[rc.what] || '' %> · <%= money(rc.amount, rc.currency) %> · <%= fmtDate(rc.at) %></li><% }) %></ul>
+    <% } %>
+
+    <% if (renew.length) { %>
+      <h2><%= tr('Para renovar', 'To renew', 'Zu verlängern') %></h2>
+      <ul class="cf-renew"><% renew.forEach((x) => { const s2 = svcs.allById[x.service_id]; %><li><%= fmtDate(x.due_on + 'T12:00:00Z') %> · <%= s2 ? L(s2.name) : x.service_id %></li><% }) %></ul>
+      <p class="hint"><%= tr('Le avisamos antes de cada fecha.', 'We will remind you before each date.', 'Wir erinnern Sie vor jedem Datum.') %></p>
+    <% } %>
+
+    <p class="hint"><%= tr('Este resumen no reemplaza los documentos originales. Si necesita una copia certificada de alguno, pídala en un mensaje.', 'This summary does not replace the original documents. If you need a certified copy of one, ask for it in a message.', 'Diese Übersicht ersetzt nicht die Originaldokumente. Wenn Sie eine beglaubigte Kopie brauchen, bitten Sie in einer Nachricht darum.') %></p>
+  </article>
+</section>
+<%- include('partials/bottom') %>

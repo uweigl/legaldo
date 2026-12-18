@@ -28,6 +28,13 @@
     <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
   <% } %>
+  <% if (['completed', 'closed'].includes(c.status)) { %>
+  <section class="panel cf-card" aria-labelledby="cf-h">
+    <h2 id="cf-h">🗂️ <%= tr('Su expediente final', 'Your closing file', 'Ihre Abschlussakte') %></h2>
+    <p><%= tr('Lo que se hizo, las fechas, los documentos y los recibos, en una página para imprimir o guardar. Y todos los documentos en un solo archivo.', 'What was done, the dates, the documents and the receipts, on one page to print or save. And all the documents in one file.', 'Was erledigt wurde, die Termine, die Dokumente und die Quittungen auf einer Seite zum Drucken oder Speichern. Und alle Dokumente in einer Datei.') %></p>
+    <p class="actions"><a class="btn" href="/portal/casos/<%= c.id %>/expediente-final"><%= tr('Ver el expediente final', 'See the closing file', 'Abschlussakte ansehen') %></a><% if (c.documents.length) { %> <a class="btn btn-ghost" href="/portal/casos/<%= c.id %>/expediente-final.zip" download>📦 <%= tr('Todos los documentos (ZIP)', 'All documents (ZIP)', 'Alle Dokumente (ZIP)') %></a><% } %></p>
+  </section>
+  <% } %>
   <% if (c.status === 'completed') { const faces = [['😞', 'Muy mal', 'Very poor', 'Sehr schlecht'], ['🙁', 'Mal', 'Poor', 'Schlecht'], ['😐', 'Regular', 'Okay', 'Mittel'], ['🙂', 'Bien', 'Good', 'Gut'], ['😄', 'Excelente', 'Excellent', 'Ausgezeichnet']]; %>
   <section class="panel fb-client" id="opinion" aria-labelledby="opinion-h">
     <% if (c.feedback) { const f = faces[c.feedback.score - 1]; %>

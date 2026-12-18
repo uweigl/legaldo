@@ -510,6 +510,46 @@ r.get('/casos/:id/contratacion', ownCase, (req, res) => {
   res.render('engagement', { title: res.locals.tr('Constancia de contratación', 'Engagement record', 'Mandatsnachweis'), c: req.case, service: services.allById[req.case.service_id], back: `/portal/casos/${req.case.id}` });
 });
 
+// ---------- the closing file (expediente final) ----------
+// When a case is finished: one printable record of it (what was done and when, the dates, the documents, the
+// receipts, what to renew) and every document of the case in one ZIP, to keep outside the Oficina Digital too.
+const finishedAt = (c) => { const e = c.events.find((x) => x.kind === 'status' && ['completed', 'closed'].includes(x.status)); return e ? e.created_at : c.updated_at; };
+const ZIP_MAX = 150 * 1024 * 1024; // more than this goes document by document
+r.get('/casos/:id/expediente-final', ownCase, (req, res) => {
+  const c = req.case;
+  if (!['completed', 'closed'].includes(c.status)) return res.redirect(`/portal/casos/${c.id}`);
+  const lawyer = c.lawyer_id && get("SELECT name FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
+  const bytes = c.documents.reduce((t, d) => t + (d.size || 0), 0);
+  res.render('closing', { title: res.locals.tr('Expediente final', 'Closing file', 'Abschlussakte') + ' ' + c.ref, c, service: services.allById[c.service_id], svcs: services,
+    lawyerName: lawyer ? lawyer.name : null, finishedAt: finishedAt(c), dateKinds: require('../case-dates').KINDS, receipts: billing.caseReceipts(c), zipOk: c.documents.length > 0 && bytes <= ZIP_MAX, back: `/portal/casos/${c.id}` });
+});
+r.get('/casos/:id/expediente-final.zip', ownCase, (req, res) => {
+  const c = req.case, fs = require('node:fs'), { zip, uniqueNames } = require('../zip'), t = res.locals.tr;
+  if (!['completed', 'closed'].includes(c.status) || !c.documents.length) return res.redirect(`/portal/casos/${c.id}`);
+  if (c.documents.reduce((n, d) => n + (d.size || 0), 0) > ZIP_MAX) return res.redirect(`/portal/casos/${c.id}/expediente-final#documentos`);
+  const docs = c.documents.slice().reverse(); // oldest first
+  const folder = (d) => (d.uploader_role === 'admin' ? t('De la firma', 'From the firm', 'Von der Kanzlei') : t('Mis documentos', 'My documents', 'Meine Dokumente'));
+  const names = [];
+  for (const f of [...new Set(docs.map(folder))]) { // unique within each folder
+    const idx = docs.map((d, i) => (folder(d) === f ? i : -1)).filter((i) => i >= 0), u = uniqueNames(idx.map((i) => docs[i].original_name));
+    idx.forEach((i, k) => { names[i] = f + '/' + u[k]; });
+  }
+  const files = [];
+  docs.forEach((d, i) => {
+    try { files.push({ name: names[i], data: fs.readFileSync(path.join(UPLOAD_DIR, path.basename(d.stored_name))), date: new Date(d.created_at) }); } catch (e) { /* a file missing on disk is left out */ }
+  });
+  // a short index, so the folder makes sense on its own
+  const index = [firm.name + ' · ' + t('Expediente final', 'Closing file', 'Abschlussakte'), '', t('Caso', 'Case', 'Fall') + ': ' + c.ref,
+    t('Servicio', 'Service', 'Leistung') + ': ' + (services.allById[c.service_id] ? res.locals.L(services.allById[c.service_id].name) : c.service_id),
+    t('Terminado el', 'Finished on', 'Abgeschlossen am') + ': ' + res.locals.fmtDate(finishedAt(c)), '',
+    ...docs.map((d, i) => '- ' + names[i] + ' (' + res.locals.fmtDate(d.created_at) + ')'), '',
+    t('El resumen imprimible está en su Oficina Digital: ', 'The printable summary is in your Digital Office: ', 'Die druckbare Übersicht finden Sie in Ihrem Digitalen Büro: ') + require('../notify').BASE_URL + `/portal/casos/${c.id}/expediente-final`].join('\r\n');
+  files.unshift({ name: t('LEAME', 'README', 'LIESMICH') + '.txt', data: Buffer.from('\ufeff' + index, 'utf8'), date: new Date() });
+  res.set({ 'Content-Type': 'application/zip', 'Cache-Control': 'private, no-store' });
+  res.attachment(`${c.ref}-${t('expediente-final', 'closing-file', 'abschlussakte')}.zip`);
+  res.send(zip(files));
+});
+
 // ---------- receipts and invoices (src/billing.js) ----------
 // A printable receipt for each payment the firm confirmed.
 const receiptView = (req, res, rc, extra) => res.render('receipt', {
