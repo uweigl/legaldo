@@ -100,3 +100,49 @@ test('scanner turns a page lying on its side or upside down upright, and leaves 
   // a blank page or a photo-like page: no turn
   assert.equal(S.orient(new Uint8ClampedArray(W * H * 4).fill(250), W, H), 0);
 });
+
+test('scanner finds the passport code lines (<<<) and turns them to the bottom', () => {
+  // a passport-like page: a photo block, a few short fields, and two long lines of small even characters near one edge
+  const W = 400, H = 282, page = new Uint8ClampedArray(W * H * 4).fill(235);
+  const box = (x0, y0, x1, y1, v) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const p = (y * W + x) * 4; page[p] = page[p + 1] = page[p + 2] = v; } };
+  box(20, 40, 120, 180, 90); // photo
+  for (let k = 0; k < 6; k++) for (let x = 140; x < 140 + 120 + k * 15; x += 9) box(x, 45 + k * 22, x + 6, 53 + k * 22, 30); // fields
+  for (const y0 of [222, 246]) for (let x = 12; x < W - 12; x += 8) box(x, y0, x + 5, y0 + 12, 25); // the code lines
+  for (let i = 3; i < page.length; i += 4) page[i] = 255;
+  const turn = (src, w, h) => { const out = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = (y * w + x) * 4, d = (x * h + (h - 1 - y)) * 4; for (let c = 0; c < 4; c++) out[d + c] = src[s + c]; } return out; }; // a quarter clockwise
+  const r0 = S.mrz(page, W, H); assert.ok(r0 && r0.turns === 0 && r0.lines === 2, JSON.stringify(r0));
+  const q1 = turn(page, W, H); // code lines now on the left
+  assert.equal(S.mrz(q1, H, W).turns, 3);
+  const q2 = turn(q1, H, W); // upside down
+  assert.equal(S.mrz(q2, W, H).turns, 2);
+  const q3 = turn(q2, W, H); // on the right
+  assert.equal(S.mrz(q3, H, W).turns, 1);
+  // an ordinary letter with ragged lines, and a blank page: no code lines
+  const letter = new Uint8ClampedArray(W * H * 4).fill(245);
+  [300, 250, 330, 180, 310, 270, 220, 320, 150, 290].forEach((end, k) => { for (let y = 20 + k * 25; y < 28 + k * 25; y++) for (let x = 30; x < end; x++) { if ((x >> 2) % 3 === 0) continue; const p = (y * W + x) * 4; letter[p] = letter[p + 1] = letter[p + 2] = 20; } });
+  for (let i = 3; i < letter.length; i += 4) letter[i] = 255;
+  assert.equal(S.mrz(letter, W, H), null);
+  assert.equal(S.mrz(new Uint8ClampedArray(W * H * 4).fill(250), W, H), null);
+});
+
+test('scanner finds a coloured card on a light table, where the card is darker than the table', () => {
+  // the card fades from light blue to pale yellow; its pale end is close to the table's colour
+  const big = [[118, 37], [546, 59], [533, 328], [104, 307]], W = 640, H = 360;
+  const scene = (w, h, k) => {
+    const d = new Uint8ClampedArray(w * h * 4), q = big.map((p) => [p[0] * k, p[1] * k]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let inside = false;
+      for (let i = 0, j = 3; i < 4; j = i++) { const [xi, yi] = q[i], [xj, yj] = q[j]; if ((yi > y + 0.5) !== (yj > y + 0.5) && x + 0.5 < ((xj - xi) * (y + 0.5 - yi)) / (yj - yi) + xi) inside = !inside; }
+      const p = (y * w + x) * 4, t = Math.min(1, Math.max(0, (x / k - 104) / 442));
+      const c = inside ? [159 + 73 * t, 195 + 16 * t, 230 - 76 * t] : [217, 210, 195];
+      if (inside && x / k > 140 && x / k < 240 && y / k > 110 && y / k < 250) c.splice(0, 3, 125, 135, 148); // photo
+      d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
+    }
+    return d;
+  };
+  const rough = S.detect(scene(220, 124, 220 / 640), 220, 124);
+  assert.ok(rough, 'found');
+  const fine = S.refine(scene(W, H, 1), W, H, rough);
+  const err = Math.max(...fine.map((p, i) => Math.hypot(p[0] * W - big[i][0], p[1] * H - big[i][1])));
+  assert.ok(err < 4, 'corner error ' + err.toFixed(1));
+});
