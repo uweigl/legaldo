@@ -2,7 +2,7 @@
 <% const peerName = isLawyer ? client.name : (lawyer ? lawyer.name : tr('un abogado de LeoDO', 'a LeoDO lawyer', 'das LeoDO-Anwaltsteam'));
    const when = k ? fmtDateTime(k.starts_at) : null; %>
 <section class="wrap section call-page">
-  <p class="crumb"><a href="<%= back %>">← <%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : tr('Volver a Consultas', 'Back to Consultations')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
+  <p class="crumb"><a href="<%= back %>">← <%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
   <p class="eyebrow"><%= k ? tr('Consulta por video', 'Video consultation', 'Video-Beratung') : tr('Videollamada', 'Video call', 'Videoanruf') %><% if (c) { %> · <%= c.ref %><% } %></p>
   <h1>📹 <%= tr('Con', 'With', 'Mit') %> <%= peerName %></h1>
   <% if (when) { %><p class="hint"><%= tr('Hora acordada', 'Agreed time', 'Vereinbarte Uhrzeit') %>: <time datetime="<%= k.starts_at %>" data-local data-local-label="<%= tr('su hora', 'your time', 'Ihre Uhrzeit') %>"><%= when %></time> · <%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %></p><% } %>
@@ -26,6 +26,7 @@
     data-t-ended="<%= tr('La llamada terminó. Gracias.', 'The call has ended. Thank you.', 'Der Anruf ist beendet. Vielen Dank.') %>"
     data-t-closed="<%= tr('La firma terminó esta videollamada.', 'The firm ended this video call.', 'Die Kanzlei hat diesen Videoanruf beendet.') %>"
     data-t-old="<%= tr('Este navegador no puede hacer videollamadas. Ábralo en Chrome, Safari, Edge o Firefox actualizados.', 'This browser cannot make video calls. Open it in an up-to-date Chrome, Safari, Edge or Firefox.', 'Dieser Browser kann keine Videoanrufe. Öffnen Sie die Seite in einem aktuellen Chrome, Safari, Edge oder Firefox.') %>"
+    data-t-busy="<%= tr(peerName + ' dijo que ahora no puede. Puede escribirle un mensaje o esperar aquí: si entra, la llamada empieza sola.', peerName + ' said they cannot talk now. You can send them a message or wait here: if they join, the call starts by itself.', peerName + ' kann gerade nicht. Sie können eine Nachricht schreiben oder hier warten: Tritt die andere Seite bei, beginnt der Anruf von selbst.') %>"
     data-t-mic-on="<%= tr('Silenciar', 'Mute', 'Stumm') %>" data-t-mic-off="<%= tr('Activar micrófono', 'Unmute', 'Mikrofon an') %>"
     data-t-cam-on="<%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %>" data-t-cam-off="<%= tr('Encender cámara', 'Camera on', 'Kamera an') %>"
     data-t-share="<%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %>" data-t-unshare="<%= tr('Dejar de compartir', 'Stop sharing', 'Teilen beenden') %>">
@@ -37,15 +38,29 @@
       </div>
       <video class="call-self" data-call-self autoplay playsinline muted></video>
       <span class="call-timer" data-call-timer hidden></span>
+      <span class="call-net" data-call-net hidden role="status">📶 <%= tr('Conexión débil: la imagen puede trabarse.', 'Weak connection: the picture may stutter.', 'Schwache Verbindung: Das Bild kann stocken.') %></span>
     </div>
     <div class="call-bar">
-      <button type="button" class="call-btn" data-act="mic" aria-pressed="false">🎙 <span><%= tr('Silenciar', 'Mute', 'Stumm') %></span></button>
-      <button type="button" class="call-btn" data-act="cam" aria-pressed="false">📷 <span><%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %></span></button>
-      <button type="button" class="call-btn" data-act="flip" hidden>🔄 <span><%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %></span></button>
-      <button type="button" class="call-btn" data-act="share" hidden>🖥 <span><%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %></span></button>
+      <button type="button" class="call-btn" data-act="mic" data-tip="<%= tr('Micrófono', 'Microphone', 'Mikrofon') %>" aria-pressed="false">🎙 <span><%= tr('Silenciar', 'Mute', 'Stumm') %></span></button>
+      <button type="button" class="call-btn" data-act="cam" data-tip="<%= tr('Cámara', 'Camera', 'Kamera') %>" aria-pressed="false">📷 <span><%= tr('Apagar cámara', 'Camera off', 'Kamera aus') %></span></button>
+      <button type="button" class="call-btn" data-act="flip" data-tip="<%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %>" hidden>🔄 <span><%= tr('Girar cámara', 'Flip camera', 'Kamera wechseln') %></span></button>
+      <button type="button" class="call-btn" data-act="share" data-tip="<%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %>" hidden>🖥 <span><%= tr('Compartir pantalla', 'Share screen', 'Bildschirm teilen') %></span></button>
+      <button type="button" class="call-btn" data-act="chat" data-tip="<%= tr('Chat', 'Chat', 'Chat') %>" aria-expanded="false" aria-controls="call-chat" hidden>💬 <span><%= tr('Chat', 'Chat', 'Chat') %></span><b class="call-unread" aria-live="polite"></b></button>
+      <button type="button" class="call-btn" data-act="full" data-tip="<%= tr('Pantalla completa', 'Full screen', 'Vollbild') %>" hidden>⛶ <span><%= tr('Pantalla completa', 'Full screen', 'Vollbild') %></span></button>
+      <button type="button" class="call-btn" data-act="pip" data-tip="<%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %>" hidden>🗗 <span><%= tr('Ventana flotante', 'Floating window', 'Schwebendes Fenster') %></span></button>
       <button type="button" class="btn btn-large call-join" data-act="join"><%= tr('Entrar a la llamada', 'Join the call', 'Dem Anruf beitreten') %></button>
-      <button type="button" class="btn btn-large call-hang" data-act="hang" hidden>📞 <%= tr('Colgar', 'Hang up', 'Auflegen') %></button>
+      <button type="button" class="btn btn-large call-hang" data-act="hang" hidden>📞 <%= isLawyer ? tr('Colgar y terminar', 'Hang up and end') : tr('Colgar', 'Hang up', 'Auflegen') %></button>
     </div>
+    <div class="call-chat" id="call-chat" data-call-chat hidden>
+      <ol class="call-chat-log" data-chat-log aria-live="polite"></ol>
+      <form class="call-chat-form" data-chat-form>
+        <label class="sr-only" for="call-chat-in"><%= tr('Mensaje', 'Message', 'Nachricht') %></label>
+        <input id="call-chat-in" type="text" maxlength="2000" autocomplete="off" disabled placeholder="<%= tr('Escriba aquí, por ejemplo un número o una dirección', 'Type here, for example a number or an address', 'Hier schreiben, zum Beispiel eine Nummer oder eine Adresse') %>">
+        <button class="btn btn-small" type="submit" disabled><%= tr('Enviar', 'Send', 'Senden') %></button>
+      </form>
+      <p class="hint"><%= tr('Este chat no se guarda: desaparece al colgar. Lo importante, escríbalo también en los mensajes del caso.', 'This chat is not kept: it disappears when you hang up. Anything important, also write it in the case messages.', 'Dieser Chat wird nicht gespeichert: Er verschwindet beim Auflegen. Wichtiges schreiben Sie bitte auch in die Nachrichten zum Fall.') %></p>
+    </div>
+    <p class="call-after" data-call-after hidden><a class="btn" href="<%= back %>"><%= isLawyer ? (c ? tr('Volver al caso', 'Back to the case') : k ? tr('Volver a Consultas', 'Back to Consultations') : tr('Volver a la ficha del cliente', 'Back to the client')) : tr('Volver a mi Oficina Digital', 'Back to my Digital Office', 'Zurück zu meinem Digitalen Büro') %></a></p>
   </div>
   <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. LeoDO no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. LeoDO does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. LeoDO zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
   <% if (isLawyer) { %><p class="hint call-privacy"><a href="/admin/prueba-video"><%= tr('¿Problemas para conectar? Probar videollamadas', 'Trouble connecting? Test video calls') %></a></p><% } %>

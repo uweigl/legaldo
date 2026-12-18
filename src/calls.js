@@ -58,6 +58,26 @@ function forCase(c, by) {
   return { room: get('SELECT * FROM call_rooms WHERE id = ?', id), fresh: true };
 }
 
+// A call the lawyer starts from the client's page, with or without a case: reuses the client's open room while it lasts.
+function forClient(clientId, by) {
+  const had = get(`SELECT * FROM call_rooms WHERE client_id = ? AND case_id IS NULL AND consultation_id IS NULL AND ended_at IS NULL AND created_at > ? ORDER BY id DESC LIMIT 1`,
+    clientId, new Date(Date.now() - ACTIVE_HOURS * 3600e3).toISOString());
+  if (had) return { room: had, fresh: false };
+  const { id } = run('INSERT INTO call_rooms (token, client_id, created_by, created_at) VALUES (?,?,?,?)', newToken(), clientId, by || null, now());
+  return { room: get('SELECT * FROM call_rooms WHERE id = ?', id), fresh: true };
+}
+
+// "Ahora no" from the client: the lawyer's room says so until the client opens the room after all.
+function decline(room) { run('UPDATE call_rooms SET declined_at = ? WHERE id = ?', now(), room.id); }
+function undecline(room) { if (room.declined_at) run('UPDATE call_rooms SET declined_at = NULL WHERE id = ?', room.id); }
+
+// How long the two talked, as the browsers measured it (the longest report wins; at most 6 hours).
+function talked(room, secs) {
+  const n = Math.min(Math.max(Math.round(Number(secs) || 0), 0), 6 * 3600);
+  if (n > (room.talk_seconds || 0)) run('UPDATE call_rooms SET talk_seconds = ? WHERE id = ?', n, room.id);
+  return Math.max(n, room.talk_seconds || 0);
+}
+
 // A case call the client should see right now: started by the lawyer in the last few hours and not ended.
 function liveFor(userId) {
   return get(`SELECT r.*, c.ref FROM call_rooms r LEFT JOIN cases c ON c.id = r.case_id
@@ -109,4 +129,4 @@ setInterval(() => {
   for (const [id, m] of presence) { for (const [u, x] of m) if (Date.now() - x.at > 60000) m.delete(u); if (!m.size) presence.delete(id); }
 }, 10 * 60e3).unref();
 
-module.exports = { iceServers, turnCredentials, byToken, canJoin, isActive, forConsultation, forCase, liveFor, here, otherHere, signal, signalsFor, end, KINDS };
+module.exports = { iceServers, turnCredentials, byToken, canJoin, isActive, forConsultation, forCase, forClient, decline, undecline, talked, liveFor, here, otherHere, signal, signalsFor, end, KINDS };

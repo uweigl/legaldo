@@ -298,6 +298,8 @@ addColumn('consultations', 'receipt_name', 'TEXT');
 addColumn('consultations', 'lang', 'TEXT');
 addColumn('consultations', 'receipt_mime', 'TEXT');
 addColumn('consultations', 'receipt_at', 'TEXT');
+addColumn('call_rooms', 'declined_at', 'TEXT');
+addColumn('call_rooms', 'talk_seconds', 'INTEGER');
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

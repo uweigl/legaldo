@@ -1161,6 +1161,54 @@ test('built-in video calls: the lawyer opens a room from a case, only that clien
   assert.equal((await other.get(`/sala/consulta/${k}`)).status, 404);
 });
 
+test('video calls at any time: the lawyer calls a client without a case, the pages ring, "Ahora no" shows in the room, hanging up logs the length', async () => {
+  const c = browser();
+  await c.post('/registro', account('sin-caso-video@test.local'));
+  const uid = get('SELECT id FROM users WHERE email = ?', 'sin-caso-video@test.local').id;
+  const other = browser();
+  await other.post('/registro', account('otro-sin-caso@test.local'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  // Nothing rings before a call; the button is on the client's page.
+  assert.deepEqual(await (await c.get('/sala/activa.json')).json(), { call: null });
+  assert.match(await (await law.get(`/admin/clientes/${uid}`)).text(), new RegExp(`action="/admin/clientes/${uid}/videollamada"`));
+  const { outbox } = require('../src/notify');
+  const before = outbox.length;
+  const room = (await law.post(`/admin/clientes/${uid}/videollamada`)).headers.get('location');
+  assert.match(room, /^\/sala\/[\w-]{20,}$/);
+  assert.ok(outbox.slice(before).some((m) => m.to === 'sin-caso-video@test.local' && m.key === 'video_call'));
+  assert.equal((await law.post(`/admin/clientes/${uid}/videollamada`)).headers.get('location'), room);
+  assert.notEqual((await other.post(`/admin/clientes/${uid}/videollamada`)).headers.get('location'), room);
+  // Every client page can ring: the room is reported to its client only, and the dialog is on the page.
+  assert.equal((await (await c.get('/sala/activa.json')).json()).call.url, room);
+  assert.equal((await (await other.get('/sala/activa.json')).json()).call, null);
+  assert.match(await (await c.get('/portal')).text(), /dialog class="ring[^"]*" data-ring="\/sala\/activa.json"/);
+  assert.doesNotMatch(await (await law.get('/admin')).text(), /data-ring=/);
+  // The lawyer's room links back to the client's page.
+  assert.match(await (await law.get(room)).text(), new RegExp(`href="/admin/clientes/${uid}"`));
+  // "Ahora no": the lawyer's room hears it; opening the room afterwards clears it. Only the room's client can say it.
+  assert.equal((await other.post(room + '/rechazar', { next: '/portal' })).status, 404);
+  const no = await c.post(room + '/rechazar', { next: 'https://example.com/' });
+  assert.equal(no.headers.get('location'), '/portal');
+  assert.equal((await (await law.get(room + '/s?after=-1')).json()).declined, true);
+  await c.get(room);
+  assert.equal((await (await law.get(room + '/s?after=-1')).json()).declined, false);
+  // Hanging up ends it for both and keeps how long they talked.
+  const done = await law.post(room + '/terminar', { secs: '754', ajax: '1' });
+  assert.deepEqual(await done.json(), { ok: true });
+  assert.equal(get('SELECT talk_seconds FROM call_rooms WHERE token = ?', room.split('/').pop()).talk_seconds, 754);
+  assert.equal((await (await c.get('/sala/activa.json')).json()).call, null);
+
+  // From a case, the length goes to the case history.
+  const caseUrl = (await c.post('/empezar', intake('sin-caso-video@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const r2 = (await law.post(`/admin/casos/${id}/videollamada`)).headers.get('location');
+  await law.post(r2 + '/terminar', { secs: '125', ajax: '1' });
+  const ev = get(`SELECT body FROM case_events WHERE case_id = ? AND kind = 'video_call_end'`, id);
+  assert.equal(ev && ev.body, '2 min');
+  assert.match(await (await c.get(caseUrl)).text(), /Videollamada terminada/);
+});
+
 test('video calls: short-lived relay passwords follow the TURN REST format, and the check page is for lawyers only', async () => {
   const crypto = require('node:crypto');
   const { turnCredentials } = require('../src/calls');

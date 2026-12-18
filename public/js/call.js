@@ -21,7 +21,9 @@
   }
 
   var stream = null, pc = null, after = -1, joined = false, pending = [], polling = null, startedAt = 0, tick = null, failTimer = null;
-  var sid = '', peerLeft = false;
+  var sid = '', peerLeft = false, talkedMs = 0, chan = null, unread = 0, statsTimer = null, lastStats = null, declined = false;
+  var stage = $('.call-stage'), chatBox = $('[data-call-chat]'), chatLog = $('[data-chat-log]'), chatForm = $('[data-chat-form]'), netEl = $('[data-call-net]');
+  var baseTitle = document.title, titleFlash = null;
   var micOn = true, camOn = true, sharing = null, facing = 'user', peerWasHere = false;
 
   function setVideo(on) { root.classList.toggle('has-remote', !!on); }
@@ -53,7 +55,8 @@
   }
 
   function closePc() {
-    if (pc) { try { pc.ontrack = pc.onicecandidate = pc.onconnectionstatechange = null; pc.close(); } catch (e) { /* closed */ } }
+    if (pc) { try { pc.ontrack = pc.onicecandidate = pc.onconnectionstatechange = pc.ondatachannel = null; pc.close(); } catch (e) { /* closed */ } }
+    if (chan) { try { chan.close(); } catch (e) { /* closed */ } chan = null; }
     pc = null; pending = []; remote.srcObject = null; setVideo(false); stopTimer();
   }
 
@@ -65,7 +68,57 @@
       timer.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
     }, 1000);
   }
-  function stopTimer() { clearInterval(tick); tick = null; timer.hidden = true; }
+  function stopTimer() { if (tick) talkedMs += Date.now() - startedAt; clearInterval(tick); tick = null; timer.hidden = true; stopStats(); }
+  function talkedSecs() { return Math.round((talkedMs + (tick ? Date.now() - startedAt : 0)) / 1000); }
+
+  // ---- text chat beside the picture: straight between the browsers like the call, never stored ----
+  function chatLine(text, mine) {
+    var li = document.createElement('li');
+    li.className = mine ? 'me' : 'them';
+    li.textContent = text;
+    chatLog.appendChild(li);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    if (!mine && chatBox.hidden) { unread++; btn('chat').querySelector('b').textContent = unread; btn('chat').classList.add('has-unread'); }
+  }
+  function setChan(ch) {
+    chan = ch;
+    ch.onopen = function () { chatForm.querySelector('input').disabled = false; chatForm.querySelector('button').disabled = false; btn('chat').hidden = false; };
+    ch.onclose = function () { chatForm.querySelector('input').disabled = true; chatForm.querySelector('button').disabled = true; };
+    ch.onmessage = function (e) { chatLine(String(e.data).slice(0, 2000), false); };
+  }
+  chatForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = chatForm.querySelector('input'), text = input.value.trim().slice(0, 2000);
+    if (!text || !chan || chan.readyState !== 'open') return;
+    chan.send(text); chatLine(text, true); input.value = ''; input.focus();
+  });
+
+  // ---- how the line is doing: a short hint when the picture is likely to stutter ----
+  function stopStats() { clearInterval(statsTimer); statsTimer = null; lastStats = null; netEl.hidden = true; }
+  function startStats() {
+    if (statsTimer || !pc || !pc.getStats) return;
+    statsTimer = setInterval(function () {
+      if (!pc) return stopStats();
+      pc.getStats().then(function (rep) {
+        var rtt = 0, lost = 0, got = 0;
+        rep.forEach(function (x) {
+          if (x.type === 'candidate-pair' && x.nominated && x.state === 'succeeded' && x.currentRoundTripTime) rtt = x.currentRoundTripTime;
+          if (x.type === 'inbound-rtp' && !x.isRemote) { lost += x.packetsLost || 0; got += x.packetsReceived || 0; }
+        });
+        var loss = 0;
+        if (lastStats) { var dl = lost - lastStats.lost, dg = got - lastStats.got; loss = dl + dg > 0 ? dl / (dl + dg) : 0; }
+        lastStats = { lost: lost, got: got };
+        netEl.hidden = !(rtt > 0.45 || loss > 0.06);
+      }).catch(function () {});
+    }, 4000);
+  }
+
+  function flashTitle(on) {
+    clearInterval(titleFlash); titleFlash = null; document.title = baseTitle;
+    if (!on) return;
+    var t = '● ' + T('here');
+    titleFlash = setInterval(function () { document.title = document.title === baseTitle ? t : baseTitle; }, 1200);
+  }
 
   function newPc() {
     closePc();
@@ -74,11 +127,13 @@
     // Receive picture and sound even when this side has no camera.
     if (!stream || !stream.getVideoTracks().length) pc.addTransceiver('video', { direction: 'recvonly' });
     if (!stream || !stream.getAudioTracks().length) pc.addTransceiver('audio', { direction: 'recvonly' });
+    if (lawyer) setChan(pc.createDataChannel('chat'));
+    else pc.ondatachannel = function (e) { setChan(e.channel); };
     pc.ontrack = function (e) { remote.srcObject = e.streams[0] || new MediaStream([e.track]); setVideo(true); };
     pc.onicecandidate = function (e) { if (e.candidate) send('ice', { sid: sid, c: e.candidate.toJSON ? e.candidate.toJSON() : e.candidate }); };
     pc.onconnectionstatechange = function () {
       var st = pc && pc.connectionState;
-      if (st === 'connected') { peerLeft = false; clearTimeout(failTimer); say(T('on')); waitEl.hidden = true; startTimer(); }
+      if (st === 'connected') { peerLeft = false; declined = false; clearTimeout(failTimer); say(T('on')); waitEl.hidden = true; startTimer(); startStats(); flashTitle(false); }
       else if (st === 'failed') { say(T('failed')); waitEl.hidden = false; if (lawyer) offer(true); }
       else if (st === 'disconnected') { say(T('connecting')); }
     };
@@ -135,12 +190,15 @@
         if (!j) return;
         if (j.ended) { closePc(); say(T('closed')); stop(); return; }
         // Before joining, only who is there matters; setup messages are read once in the call.
-        if (!joined) { if (j.peer !== peerWasHere && j.peer) say(T('here')); peerWasHere = j.peer; return; }
+        declined = !!j.declined;
+        if (j.peer && !peerWasHere && (document.hidden || !joined)) flashTitle(true);
+        if (!j.peer) flashTitle(false);
+        if (!joined) { if (j.peer !== peerWasHere && j.peer) say(T('here')); else if (declined) say(T('busy')); peerWasHere = j.peer; return; }
         var first = after < 0;
         after = j.last;
         if (first && joined) send('hello');
         (j.signals || []).forEach(handle);
-        if (!pc && !root.classList.contains('is-over')) say(peerLeft ? T('left') : j.peer ? T('here') : T('wait'));
+        if (!pc && !root.classList.contains('is-over')) say(peerLeft ? T('left') : j.peer ? T('here') : declined ? T('busy') : T('wait'));
         peerWasHere = j.peer;
       })
       .catch(function () {});
@@ -152,6 +210,8 @@
     joined = true;
     btn('join').hidden = true; btn('hang').hidden = false;
     if (navigator.mediaDevices.getDisplayMedia && !/Android|iPhone|iPad/i.test(navigator.userAgent)) btn('share').hidden = false;
+    btn('full').hidden = !(stage.requestFullscreen || stage.webkitRequestFullscreen || remote.webkitEnterFullscreen);
+    btn('pip').hidden = !(document.pictureInPictureEnabled && remote.requestPictureInPicture);
     root.classList.add('is-in');
     say(T('wait'));
     root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -164,13 +224,23 @@
     clearTimeout(polling); polling = null; joined = false;
     if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
     if (sharing) sharing.getTracks().forEach(function (t) { t.stop(); });
-    btn('hang').hidden = true; btn('share').hidden = true; btn('mic').hidden = true; btn('cam').hidden = true; btn('flip').hidden = true;
+    ['hang', 'share', 'mic', 'cam', 'flip', 'full', 'pip', 'chat'].forEach(function (a) { btn(a).hidden = true; });
+    chatBox.hidden = true; flashTitle(false);
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(function () {});
     root.classList.remove('is-in'); root.classList.add('is-over');
   }
 
+  // The lawyer's "Colgar" ends the call for both, like a phone, and notes how long it lasted in the case history.
+  // The client's only leaves: the lawyer may still be there, and the client can come back.
   function hang() {
-    send('bye');
-    closePc(); stop(); waitEl.hidden = false; say(T('ended'));
+    closePc();
+    if (lawyer) {
+      var data = new URLSearchParams(); data.set('_csrf', csrf); data.set('secs', String(talkedSecs())); data.set('ajax', '1');
+      fetch(url + '/terminar', { method: 'POST', body: data, credentials: 'same-origin' }).catch(function () {});
+    } else send('bye');
+    stop(); waitEl.hidden = false; say(T('ended'));
+    var after = root.querySelector('[data-call-after]'); if (after) after.hidden = false;
   }
 
   function setLabel(b, text, pressed) { b.querySelector('span').textContent = text; b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); }
@@ -185,6 +255,18 @@
     if (!b) return;
     var act = b.getAttribute('data-act');
     if (act === 'join') join();
+    else if (act === 'chat') {
+      chatBox.hidden = !chatBox.hidden; b.setAttribute('aria-expanded', chatBox.hidden ? 'false' : 'true');
+      if (!chatBox.hidden) { unread = 0; b.querySelector('b').textContent = ''; b.classList.remove('has-unread'); chatForm.querySelector('input').focus(); }
+    } else if (act === 'full') {
+      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else if (stage.requestFullscreen) stage.requestFullscreen().catch(function () {});
+      else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
+      else if (remote.webkitEnterFullscreen) remote.webkitEnterFullscreen();
+    } else if (act === 'pip') {
+      if (document.pictureInPictureElement) document.exitPictureInPicture().catch(function () {});
+      else if (root.classList.contains('has-remote')) remote.requestPictureInPicture().catch(function () {});
+    }
     else if (act === 'hang') hang();
     else if (act === 'mic' && stream) {
       micOn = !micOn; stream.getAudioTracks().forEach(function (t) { t.enabled = micOn; });

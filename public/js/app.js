@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // A sent form shows it is working and cannot be sent twice
   document.addEventListener('submit', (e) => {
     const form = e.target;
-    if (form.matches('[data-drop]')) return;
+    if (form.matches('[data-drop], [data-chat-form]')) return;
     if (form._sent) { e.preventDefault(); return; }
     form._sent = true;
     const btn = e.submitter || form.querySelector('button[type=submit]');
@@ -3890,4 +3890,64 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) end(); });
   // Start once the page has settled, so the first stop is where the client is looking
   setTimeout(() => { box.hidden = false; document.documentElement.classList.add('has-tour'); go(); }, 700);
+})();
+
+// ---------- Oficina Digital: the page rings when the firm opens a video call ----------
+// The lawyer can call at any time (Despacho → client or case → 📹). Every client page asks every few seconds whether a
+// room is open for them; a new one shows "LeoDO le llama" once, with a soft tone made here (no sound files).
+(function () {
+  const dlg = document.querySelector('dialog[data-ring]');
+  if (!dlg || !window.fetch || typeof dlg.showModal !== 'function') return;
+  const KEY = 'leodo-ring-seen';
+  const seen = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const mark = (t) => { try { localStorage.setItem(KEY, JSON.stringify(seen().concat(t).slice(-20))); } catch (e) { /* private mode */ } };
+  const join = dlg.querySelector('[data-ring-join]'), no = dlg.querySelector('[data-ring-no]'), ref = dlg.querySelector('[data-ring-ref]');
+  const baseTitle = document.title;
+  let audio = null, beat = null, flash = null, stopAt = 0;
+
+  function tone() {
+    if (Date.now() > stopAt) return quiet();
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+      [[660, 0], [880, 0.22]].forEach(([f, at]) => {
+        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.45);
+      });
+    } catch (e) { /* no sound: the dialog still shows */ }
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+  }
+  function quiet() {
+    clearInterval(beat); clearInterval(flash); beat = flash = null; document.title = baseTitle;
+    if (navigator.vibrate) navigator.vibrate(0);
+  }
+  function ring(call) {
+    mark(call.token);
+    join.href = call.url; no.action = call.url + '/rechazar';
+    if (call.ref) { ref.textContent = call.ref; ref.hidden = false; }
+    const banner = document.querySelector('.call-banner'); if (banner) banner.hidden = true;
+    if (!dlg.open) dlg.showModal();
+    stopAt = Date.now() + 45000; tone(); beat = setInterval(tone, 2600);
+    const t = dlg.dataset.tTitle || '';
+    flash = setInterval(() => { document.title = document.title === t ? baseTitle : t; }, 1200);
+  }
+  dlg.addEventListener('close', quiet);
+  join.addEventListener('click', quiet);
+  no.addEventListener('submit', quiet);
+  function check() {
+    fetch(dlg.dataset.ring, { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null))
+      .then((j) => {
+        if (j && j.call && !seen().includes(j.call.token) && !dlg.open) ring(j.call);
+        else if (j && !j.call && dlg.open) dlg.close();
+      })
+      .catch(() => {});
+  }
+  check();
+  let wait = null;
+  const loop = () => { wait = setTimeout(() => { check(); loop(); }, document.hidden ? 30000 : 12000); };
+  loop();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { clearTimeout(wait); check(); loop(); } });
 })();

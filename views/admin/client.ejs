@@ -23,6 +23,7 @@
         <% if (u.last_seen_at) { %><span>👀 <%= tr('Entró por última vez', 'Last visit') %> <%= fmtDate(u.last_seen_at) %></span><% } %>
       </p>
     </div>
+    <form method="post" action="/admin/clientes/<%= u.id %>/videollamada" class="cl-call"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video ahora, sin cita. Su Oficina Digital suena y le llega un aviso sin detalles.', 'Opens a video room now, no appointment needed. Their Digital Office rings and they get a notice without details.') %>">📹 <%= tr('Videollamada ahora', 'Video call now') %></button></form>
   </header>
 
   <% if (waiting.length || mine || news) { %>

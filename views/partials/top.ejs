@@ -88,6 +88,16 @@
   </div>
 </header>
 <% if (locals.liveCall && !path.startsWith('/sala/')) { %><aside class="call-banner no-print" role="status"><div class="wrap"><p>📹 <%= tr('LeoDO le invita a una videollamada ahora.', 'LeoDO invites you to a video call now.', 'LeoDO lädt Sie jetzt zu einem Videoanruf ein.') %><% if (liveCall.ref) { %> · <%= liveCall.ref %><% } %></p><a class="btn btn-small" href="/sala/<%= liveCall.token %>"><%= tr('Entrar', 'Join', 'Beitreten') %> →</a></div></aside><% } %>
+<% if (locals.user && user.role === 'client' && !path.startsWith('/sala/')) { %><dialog class="ring no-print" data-ring="/sala/activa.json" aria-labelledby="ring-title" data-t-title="<%= tr('📹 LeoDO le llama', '📹 LeoDO is calling', '📹 LeoDO ruft an') %>">
+  <img src="/img/mascota-espera.svg" alt="" width="72" height="72">
+  <h2 id="ring-title"><%= tr('LeoDO le llama por video', 'LeoDO is calling you by video', 'LeoDO ruft Sie per Video an') %></h2>
+  <p class="ring-ref" data-ring-ref hidden></p>
+  <p><%= tr('Antes de entrar puede ver cómo se ve y se escucha.', 'Before joining you can check how you look and sound.', 'Vor dem Beitreten können Sie Bild und Ton prüfen.') %></p>
+  <div class="ring-acts">
+    <a class="btn btn-large" href="/portal" data-ring-join>📹 <%= tr('Entrar', 'Join', 'Beitreten') %></a>
+    <form method="post" action="/portal" data-ring-no><%- csrfField %><input type="hidden" name="next" value="<%= url %>"><button class="btn btn-ghost" type="submit"><%= tr('Ahora no', 'Not now', 'Jetzt nicht') %></button></form>
+  </div>
+</dialog><% } %>
 <% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><aside class="lang-offer no-print" data-lang-offer="en" hidden lang="en" aria-label="Language"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></aside><% if (i18n.isLive('de')) { %><aside class="lang-offer no-print" data-lang-offer="de" hidden lang="de" aria-label="Sprache"><div class="wrap"><span>Lieber auf Deutsch?</span> <a href="/lang/de?next=<%= encodeURIComponent(url) %>">Zur deutschen Seite →</a> <button type="button" class="x" aria-label="Schließen">✕</button></div></aside><% } %><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>

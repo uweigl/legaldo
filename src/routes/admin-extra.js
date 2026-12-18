@@ -670,6 +670,17 @@ r.post('/clientes/:id/notas', (req, res, next) => {
   res.redirect(`/admin/clientes/${u.id}#nota`);
 });
 
+// A video call with the client at any moment, with or without a case or a booked consultation. The client gets a
+// detail-free notice, and any page of their Oficina Digital rings while the room is open.
+r.post('/clientes/:id/videollamada', (req, res, next) => {
+  const u = get(`SELECT id, email FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
+  if (!u) return next();
+  const calls = require('../calls');
+  const { room, fresh } = calls.forClient(u.id, req.user.id);
+  if (fresh) require('../notify').notify(u.email, 'video_call', { path: `/sala/${room.token}` });
+  res.redirect(`/sala/${room.token}`);
+});
+
 // Hands a client to another lawyer: their card in the Oficina Digital and their open cases follow.
 r.post('/clientes/:id/abogado', (req, res, next) => {
   const u = get(`SELECT id FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
