@@ -2184,3 +2184,25 @@ test('varios trámites a la vez: one form opens a case per ticked service, one e
   assert.equal(made[0].quote_amount, svcs.byId.srl.price.dop, 'each at its published price');
   assert.equal(outbox.slice(sent).filter((m) => m.key === 'case_received').length, 1, 'one email for the client');
 });
+
+test('lista para reunir sus papeles: printable per service, shares carry the list, out of search', async () => {
+  const svcs = require('../config/services');
+  const s = svcs.byId.srl;
+  const a = browser();
+  const svc = await (await a.get('/servicios/srl')).text();
+  assert.match(svc, /href="\/servicios\/srl\/lista"/);
+  const r = await a.get('/servicios/srl/lista');
+  assert.equal(r.status, 200);
+  const page = await r.text();
+  assert.match(page, /Lista para reunir sus papeles/);
+  assert.match(page, /noindex/);
+  assert.match(page, /data-print/);
+  assert.match(page, /href="\/empezar\?servicio=srl"/);
+  const wa = page.match(/href="(https:\/\/wa\.me\/\?text=[^"]+)"/)[1].replace(/&amp;/g, '&');
+  const text = decodeURIComponent(wa.split('text=')[1]);
+  for (const d of s.docs) assert.ok(text.includes('☐ ' + d.es), 'WhatsApp text lists ' + d.es);
+  assert.match(text, /\/servicios\/srl$/);
+  const en = await (await a.get('/servicios/srl/lista?hl=en')).text();
+  assert.match(en, /Checklist to gather your papers/);
+  assert.equal((await a.get('/servicios/no-existe/lista')).status, 404);
+});

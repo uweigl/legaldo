@@ -6198,3 +6198,12 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .ms-more { font-size: 0.85rem; }
 .ms-total { font-weight: 600; margin: 0.6rem 0 0.2rem; }
 .ms-link { margin: 0.4rem 0 0.8rem; font-weight: 600; }
+
+/* Lista para reunir sus papeles (/servicios/:id/lista) */
+.sl-list { list-style: none; padding: 0; margin: 1rem 0; }
+.sl-list li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.sl-box { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; border: 2px solid var(--ink); border-radius: 3px; }
+.sl-url { font-size: 0.9rem; overflow-wrap: anywhere; color: var(--muted, #555); }
+.sl-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0; }
+.sl-actions .btn { max-width: 100%; }
+@media print { .sl-list li { break-inside: avoid; } }

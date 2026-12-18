@@ -159,5 +159,24 @@ r.get('/servicios/:id', (req, res, next) => {
   });
 });
 
+// "Lista para reunir sus papeles": the service's document list on one printable page, with WhatsApp and
+// email shares, so a visitor (or a relative in RD) can gather the papers before starting. Out of search.
+r.get('/servicios/:id/lista', (req, res, next) => {
+  const s = services.byId[req.params.id];
+  if (!s || s.id === 'otro' || !s.area || !s.docs.length) return next();
+  const { L, tr } = res.locals;
+  const { BASE_URL } = require('../notify');
+  const url = `${BASE_URL}/servicios/${s.id}`;
+  const head = tr('Lista para reunir sus papeles', 'Checklist to gather your papers', 'Liste zum Sammeln Ihrer Unterlagen');
+  const text = [`${head}: ${L(s.name)} (Juris)`, ...s.docs.map((d) => '☐ ' + L(d)), '', url].join('\n');
+  res.render('service-list', {
+    title: `${head}: ${L(s.name)}`,
+    noindex: true,
+    service: s, head, url,
+    wa: 'https://wa.me/?text=' + encodeURIComponent(text),
+    mail: 'mailto:?subject=' + encodeURIComponent(`${head}: ${L(s.name)}`) + '&body=' + encodeURIComponent(text),
+  });
+});
+
 module.exports = r;
 module.exports.DUPLICATE_OF = DUPLICATE_OF;

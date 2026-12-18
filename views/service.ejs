@@ -44,6 +44,7 @@
       <% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %>
     </ul>
     <p class="hint"><%= tr('Si su caso requiere algo más, se lo decimos al revisarlo.', 'If your case calls for anything else, we tell you when we review it.', 'Wenn Ihr Fall noch etwas anderes erfordert, sagen wir es Ihnen bei der Prüfung.') %></p>
+    <p><a href="/servicios/<%= s.id %>/lista">📋 <%= tr('Lista para imprimir o enviar', 'Checklist to print or send', 'Liste zum Drucken oder Senden') %></a></p>
   <% } else { %>
     <p><%= tr('Los documentos dependen de su situación. Cuéntenos su caso y le indicamos exactamente qué hace falta al revisarlo.', 'The documents depend on your situation. Tell us about your case and we will let you know exactly what is needed when we review it.', 'Die Dokumente hängen von Ihrer Situation ab. Schildern Sie uns Ihren Fall, und wir sagen Ihnen bei der Prüfung genau, was nötig ist.') %></p>
   <% } %>

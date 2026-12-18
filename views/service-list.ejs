@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<% const s = service; %>
+<section class="wrap narrow section sl-page">
+  <p class="no-print"><a href="/servicios/<%= s.id %>">← <%= L(s.name) %></a></p>
+  <p class="eyebrow"><%= head %></p>
+  <h1><%= L(s.name) %></h1>
+  <% if (s.price || s.pct) { %><p class="sl-price"><%= tr('Honorarios', 'Fee', 'Honorar') %>: <strong><%= price(s.price || s.pct) %></strong><% if (s.per) { %> <%= L(s.per) %><% } %></p><% } %>
+  <p><%= tr('Para empezar le pediremos lo siguiente. Puede marcar cada papel cuando lo tenga.', 'To get started we will ask you for the following. You can tick each paper once you have it.', 'Zum Start bitten wir Sie um Folgendes. Sie können jedes Dokument abhaken, sobald Sie es haben.') %></p>
+  <ul class="sl-list">
+    <% s.docs.forEach((d) => { %><li><span class="sl-box" aria-hidden="true"></span><%= L(d) %></li><% }) %>
+  </ul>
+  <p class="hint"><%= tr('Si su caso requiere algo más, se lo decimos al revisarlo. Una foto o un PDF de cada papel basta para empezar.', 'If your case calls for anything else, we tell you when we review it. A photo or a PDF of each paper is enough to start.', 'Wenn Ihr Fall noch etwas anderes erfordert, sagen wir es Ihnen bei der Prüfung. Ein Foto oder ein PDF jedes Dokuments genügt für den Start.') %></p>
+  <p class="sl-url"><%= url %></p>
+  <div class="sl-actions no-print">
+    <button class="btn" type="button" data-print>🖨️ <%= tr('Imprimir o guardar como PDF', 'Print or save as PDF', 'Drucken oder als PDF speichern') %></button>
+    <a class="btn btn-ghost" href="<%= wa %>" rel="noopener" target="_blank"><%= tr('Enviar por WhatsApp', 'Send by WhatsApp', 'Per WhatsApp senden') %></a>
+    <a class="btn btn-ghost" href="<%= mail %>"><%= tr('Enviar por correo', 'Send by email', 'Per E-Mail senden') %></a>
+  </div>
+  <p class="no-print"><a class="btn btn-primary" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a></p>
+</section>
+<%- include('partials/bottom') %>
