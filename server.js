@@ -137,6 +137,7 @@ app.use((req, res, next) => {
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').byId[c.service_id], c.quote_amount, c.quote_currency);
   res.locals.preHire = require('./src/wording').preHire;
   res.locals.msgReceipt = require('./src/cases').receipt;
+  { const cd = require('./src/case-dates'); res.locals.dateKinds = cd.KINDS; res.locals.dateIso = cd.isoOf; res.locals.dateToday = cd.todayDR; }
   // A video call a lawyer started for this client, shown at the top of every page until it ends.
   res.locals.liveCall = req.user && req.user.role === 'client' ? require('./src/calls').liveFor(req.user.id) : null;
   res.locals.caseLabel = (c) =>

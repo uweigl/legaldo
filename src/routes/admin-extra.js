@@ -384,6 +384,16 @@ r.get('/agenda', (req, res) => {
       WHERE r.user_id = ? AND r.done_at IS NOT NULL AND r.due_on BETWEEN ? AND ?`, req.user.id, grid[0], grid[grid.length - 1])) {
     (days[x.due_on] = days[x.due_on] || []).push({ key: 'rem:' + x.id, kind: 'rem', icon: '✅', title: { es: x.text, en: x.text }, who: x.case_ref ? `${x.client_name} · ${x.case_ref}` : '', time: x.at_time, reminderId: x.id, done: true, href: x.case_id ? '/admin/casos/' + x.case_id : '' });
   }
+  // Dates the firm set for clients (hearings, signings…) on this lawyer's cases and the shared ones.
+  const KD = require('../case-dates').KINDS;
+  for (const x of all(`SELECT d.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
+      WHERE d.cancelled_at IS NULL AND d.on_date BETWEEN ? AND ?`, grid[0], grid[grid.length - 1])) {
+    if (x.lawyer_id && x.lawyer_id !== req.user.id) continue;
+    const k = KD[x.kind] || KD.otro;
+    (days[x.on_date] = days[x.on_date] || []).push({ key: 'date:' + x.id, kind: 'date', icon: k.icon, timed: true, title: { es: k.es + (x.title ? ' · ' + x.title : ''), en: k.en + (x.title ? ' · ' + x.title : '') },
+      who: `${x.client_name} · ${x.ref}${x.place ? ' · ' + x.place : ''}`, time: x.at_time, href: `/admin/casos/${x.case_id}#fechas` });
+  }
+  for (const d of Object.keys(days)) days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99'));
   const blocked = Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || '']));
   const fechas = require('../../config/fechas').FECHAS;
   const myCases = loadCases().filter((c) => work.isMine(c, req.user.id) && c.turn !== 'done').sort((a, c) => a.client_name.localeCompare(c.client_name));

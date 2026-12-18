@@ -277,6 +277,22 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   created_at TEXT NOT NULL
 )`);
 db.exec('CREATE INDEX IF NOT EXISTS case_steps_case ON case_steps(case_id, pos)');
+// Dates of a case the client must know (src/case-dates.js): hearing, signing, appointment, deadline.
+db.exec(`CREATE TABLE IF NOT EXISTS case_dates (
+  id INTEGER PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  on_date TEXT NOT NULL,
+  at_time TEXT,
+  title TEXT,
+  place TEXT,
+  attend INTEGER NOT NULL DEFAULT 0,
+  created_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  cancelled_at TEXT,
+  reminded_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS case_dates_case ON case_dates(case_id, on_date)');
 // Read receipts: the last message id each side has had on screen, and when.
 addColumn('cases', 'client_read_id', 'INTEGER');
 addColumn('cases', 'client_read_at', 'TEXT');

@@ -84,7 +84,7 @@ r.get('/', (req, res) => {
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
   const planOf = Object.fromEntries(all(`SELECT s.case_id, COUNT(*) AS n, COALESCE(SUM(s.done_at IS NOT NULL), 0) AS d FROM case_steps s
       JOIN cases c ON c.id = s.case_id WHERE c.user_id = ? GROUP BY s.case_id`, req.user.id).map((x) => [x.case_id, [x.d, x.n]]));
-  res.render('portal/dashboard', { myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { nextDates: require('../case-dates').nextForUser(req.user.id), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.

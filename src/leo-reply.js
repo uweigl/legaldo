@@ -76,7 +76,14 @@ function replyHired(c, f, service, text) {
     const plan = !steps.length ? b('', '', '') : cur
       ? b(` En el plan de su caso va por el paso ${done + 1} de ${steps.length}: «${cur.text}».`, ` In your case plan it is at step ${done + 1} of ${steps.length}: “${cur.text}”.`, ` Im Plan Ihres Falls ist es bei Schritt ${done + 1} von ${steps.length}: „${cur.text}“.`)
       : b(` Los ${steps.length} pasos del plan de su caso están cumplidos.`, ` All ${steps.length} steps of your case plan are done.`, ` Alle ${steps.length} Schritte im Plan Ihres Falls sind erledigt.`);
-    return join(b(`Ahora mismo ${now.es}.${plan.es}`, `Right now ${now.en}.${plan.en}`, `Im Moment ${now.de || now.en}.${plan.de}`));
+    // The next date the lawyer set for the client (hearing, signing…), with day and time as written.
+    const CD = require('./case-dates'), nd = (c.dates || []).find((d) => d.on_date >= CD.todayDR());
+    const k = nd && (CD.KINDS[nd.kind] || CD.KINDS.otro), dmy = nd && nd.on_date.split('-').reverse().join('/');
+    const what = nd ? (nd.title ? ` «${nd.title}»` : '') : '';
+    const next = !nd ? b('', '', '') : b(` Su próxima fecha: ${k.es.toLowerCase()}${what}, el ${dmy}${nd.at_time ? ' a las ' + nd.at_time : ''}.`,
+      ` Your next date: ${k.en.toLowerCase()}${what}, on ${dmy}${nd.at_time ? ' at ' + nd.at_time : ''}.`,
+      ` Ihr nächster Termin: ${k.de}${what}, am ${dmy.replace(/\//g, '.')}${nd.at_time ? ' um ' + nd.at_time + ' Uhr' : ''}.`);
+    return join(b(`Ahora mismo ${now.es}.${plan.es}${next.es}`, `Right now ${now.en}.${plan.en}${next.en}`, `Im Moment ${now.de || now.en}.${plan.de}${next.de}`));
   }
   const answered = !legal && writtenAnswer(text);
   if (answered) return join(answered);

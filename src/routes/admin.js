@@ -369,6 +369,35 @@ r.post('/casos/:id/plan', anyCase, (req, res) => {
   res.redirect(back(req, '#plan-caso'));
 });
 
+// Dates the client must know (src/case-dates.js): adding one tells the client (detail-free), and so does cancelling one
+// that is still ahead. The day before, Leo reminds the client (src/office-jobs.js).
+r.post('/casos/:id/fechas', anyCase, (req, res) => {
+  const c = req.case, dates = require('../case-dates');
+  if (req.body.action === 'cancel') {
+    const d = get('SELECT * FROM case_dates WHERE id = ? AND case_id = ? AND cancelled_at IS NULL', Number(req.body.date), c.id);
+    if (d && dates.cancel(c.id, d.id)) {
+      cases.addEvent(c.id, 'date_cancelled', { body: dates.line(d) });
+      if (d.on_date >= dates.todayDR()) {
+        run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+        notify(c.client_email, 'case_date_cancelled', { ref: c.ref, caseId: c.id });
+      }
+      res.flash('ok', 'Fecha cancelada. El cliente recibió un aviso.', 'Date cancelled. The client got a notice.');
+    }
+    return res.redirect(back(req, '#fechas'));
+  }
+  const out = dates.add(c.id, req.user.id, req.body);
+  if (out.error) {
+    const msg = { date: ['Elija el día.', 'Choose the day.'], past: ['Ese día ya pasó.', 'That day has passed.'], many: ['Este caso ya tiene muchas fechas abiertas. Cancele las que no sigan.', 'This case already has many open dates. Cancel the ones that no longer stand.'] }[out.error];
+    res.flash('error', msg[0], msg[1]);
+  } else {
+    cases.addEvent(c.id, 'date_added', { body: dates.line(out.date) });
+    run('UPDATE cases SET unread_client = unread_client + 1 WHERE id = ?', c.id);
+    notify(c.client_email, 'case_date', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Fecha anotada. El cliente la ve en su caso, recibió un aviso y Leo se la recuerda el día antes.', 'Date added. The client sees it on their case, got a notice, and Leo reminds them the day before.');
+  }
+  res.redirect(back(req, '#fechas'));
+});
+
 r.post('/casos/:id/notas', anyCase, (req, res) => {
   run('UPDATE cases SET internal_notes = ? WHERE id = ?', String(req.body.notes || '').slice(0, 20000), req.case.id);
   res.flash('ok', 'Notas guardadas.', 'Notes saved.');

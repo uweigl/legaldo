@@ -2,6 +2,7 @@
 //   - each working morning from 7:00 (Dominican time), one email per lawyer with how many tasks today's plan has;
 //   - half an hour before a confirmed consultation, an email to the lawyers it concerns;
 //   - half an hour before a reminder the lawyer gave a time, an email to that lawyer;
+//   - the day before a date of a case (hearing, signing…), a reminder to its client;
 //   - Leo's follow-up to a client who went quiet with something still to bring (see leo-file autoRemind).
 // The emails carry no case details (counts and times only), like every email the firm sends.
 const firm = require('../config/firm');
@@ -50,6 +51,16 @@ function tick(at = new Date()) {
     run('UPDATE reminders SET notified_at = ? WHERE id = ?', now(), r.id);
     notify(r.email, 'reminder_due', { time: r.at_time, path: '/admin#plan' });
     sent.reminders++;
+  }
+  // The day before a date of their case, from 9:00, one detail-free reminder to the client.
+  if (localHour >= 9) {
+    const tomorrow = work.addDays(today, 1);
+    for (const d of all(`SELECT d.id, c.id AS case_id, c.ref, u.email FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
+        WHERE d.on_date = ? AND d.cancelled_at IS NULL AND d.reminded_at IS NULL`, tomorrow)) {
+      run('UPDATE case_dates SET reminded_at = ? WHERE id = ?', now(), d.id);
+      notify(d.email, 'case_date_soon', { ref: d.ref, caseId: d.case_id, path: `/portal/casos/${d.case_id}#fechas` });
+      sent.dates = (sent.dates || 0) + 1;
+    }
   }
   // Leo's own follow-ups to quiet clients, in the daytime only.
   if (localHour >= 9 && localHour < 19) {

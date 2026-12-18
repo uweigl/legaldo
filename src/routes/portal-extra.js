@@ -47,6 +47,18 @@ r.get('/consultas/:id/calendario.ics', (req, res) => {
   res.send(lines.join('\r\n') + '\r\n');
 });
 
+// A date of the client's own case as a calendar file (src/case-dates.js decides what it may say).
+r.get('/casos/:id/fechas/:did.ics', (req, res) => {
+  const d = get(`SELECT d.* FROM case_dates d JOIN cases c ON c.id = d.case_id WHERE d.id = ? AND d.case_id = ? AND c.user_id = ? AND d.cancelled_at IS NULL`,
+    Number(req.params.did), Number(req.params.id), req.user.id);
+  if (!d) return res.status(404).render('error', { title: '404', code: 404 });
+  const tr = res.locals.tr;
+  res.set('Content-Type', 'text/calendar; charset=utf-8');
+  res.set('Content-Disposition', `attachment; filename="fecha-leodo-${d.id}.ics"`);
+  res.set('Cache-Control', 'private, no-store');
+  res.send(require('../case-dates').ics(d, tr, require('../notify').BASE_URL));
+});
+
 // Rescheduling reuses the booking page: /portal/consulta?cambiar=ID shows it in "change" mode.
 // The main router renders the page; this only hands the view the consultation being moved.
 r.get('/consulta', (req, res, next) => {

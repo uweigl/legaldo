@@ -51,6 +51,8 @@ const EVENT_LABELS = {
   restored: { es: 'Documento restaurado por la firma', en: 'Document restored by the firm', de: 'Dokument von der Kanzlei wiederhergestellt' },
   signed: { es: 'Documento firmado por el cliente', en: 'Document signed by the client', de: 'Dokument vom Mandanten unterschrieben' },
   video_call: { es: 'Videollamada iniciada por la firma', en: 'Video call started by the firm', de: 'Videoanruf von der Kanzlei gestartet' },
+  date_added: { es: 'Nueva fecha en el caso', en: 'New date on the case', de: 'Neuer Termin im Fall' },
+  date_cancelled: { es: 'Fecha cancelada', en: 'Date cancelled', de: 'Termin abgesagt' },
   video_call_end: { es: 'Videollamada terminada', en: 'Video call ended', de: 'Videoanruf beendet' },
 };
 

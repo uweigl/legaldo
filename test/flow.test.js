@@ -1209,6 +1209,58 @@ test('video calls at any time: the lawyer calls a client without a case, the pag
   assert.match(await (await c.get(caseUrl)).text(), /Videollamada terminada/);
 });
 
+test('case dates: the lawyer adds a hearing, the client sees it and gets a calendar file and a reminder the day before', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('fechas@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const other = browser();
+  await other.post('/empezar', intake('otro-fechas@test.local'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const dates = require('../src/case-dates');
+  const work = require('../src/workday');
+  const tomorrow = work.addDays(dates.todayDR(), 1);
+  const { outbox } = require('../src/notify');
+  let before = outbox.length;
+  // A day in the past is refused.
+  await law.post(`/admin/casos/${id}/fechas`, { action: 'add', kind: 'audiencia', on_date: '2020-01-01' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_dates WHERE case_id = ?', id).n, 0);
+  await law.post(`/admin/casos/${id}/fechas`, { action: 'add', kind: 'audiencia', on_date: tomorrow, at_time: '09:30', title: 'Audiencia de conciliación', place: 'Palacio de Justicia, sala 3', attend: '1' });
+  const d = get('SELECT * FROM case_dates WHERE case_id = ?', id);
+  assert.equal(d.kind, 'audiencia'); assert.equal(d.at_time, '09:30'); assert.equal(d.attend, 1);
+  // The client gets a detail-free notice and sees the date on the case and the dashboard.
+  const mail = outbox.slice(before).find((m) => m.to === 'fechas@test.local');
+  assert.ok(mail && mail.key === 'case_date' && !/conciliaci|Palacio|09:30/.test(mail.text + mail.subject));
+  const page = await (await c.get(caseUrl)).text();
+  assert.match(page, /id="fechas"[^]*Audiencia de conciliación[^]*Palacio de Justicia, sala 3[^]*debe ir en persona/);
+  assert.match(await (await c.get('/portal')).text(), new RegExp(`href="/portal/casos/${id}#fechas"`));
+  assert.match(await (await law.get('/admin/agenda?dia=' + tomorrow)).text(), /Audiencia de conciliación/);
+  // The calendar file: its own client only; kind, time and place, never the lawyer's title.
+  const ics = await c.get(`/portal/casos/${id}/fechas/${d.id}.ics`);
+  assert.match(ics.headers.get('content-type'), /text\/calendar/);
+  const body = await ics.text();
+  assert.match(body, /SUMMARY:Audiencia · LeoDO/);
+  assert.match(body, /LOCATION:Palacio de Justicia\\, sala 3/);
+  assert.match(body, /DTSTART:\d{8}T133000Z/); // 9:30 in Santo Domingo is 13:30 UTC
+  assert.doesNotMatch(body, /conciliaci/);
+  assert.equal((await other.get(`/portal/casos/${id}/fechas/${d.id}.ics`)).status, 404);
+  // The day before, from 9:00 Santo Domingo, one reminder.
+  before = outbox.length;
+  const jobs = require('../src/office-jobs');
+  const atNine = new Date(Date.parse(dates.todayDR() + 'T13:05:00Z'));
+  jobs.tick(atNine); jobs.tick(atNine);
+  assert.equal(outbox.slice(before).filter((m) => m.to === 'fechas@test.local' && m.key === 'case_date_soon').length, 1);
+  // Cancelling tells the client and takes the date off their page.
+  before = outbox.length;
+  await law.post(`/admin/casos/${id}/fechas`, { action: 'cancel', date: String(d.id) });
+  assert.ok(outbox.slice(before).some((m) => m.to === 'fechas@test.local' && m.key === 'case_date_cancelled'));
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /id="fechas"/);
+  assert.equal((await c.get(`/portal/casos/${id}/fechas/${d.id}.ics`)).status, 404);
+  // Clients cannot add dates.
+  assert.notEqual((await c.post(`/admin/casos/${id}/fechas`, { action: 'add', kind: 'cita', on_date: tomorrow })).status, 200);
+  assert.equal(get('SELECT COUNT(*) AS n FROM case_dates WHERE case_id = ? AND cancelled_at IS NULL', id).n, 0);
+});
+
 test('video calls: short-lived relay passwords follow the TURN REST format, and the check page is for lawyers only', async () => {
   const crypto = require('node:crypto');
   const { turnCredentials } = require('../src/calls');
@@ -1381,6 +1433,11 @@ test('Leo answers "¿cómo va mi caso?" with the step of the plan the lawyer wro
   assert.match(r.en, /step 2 of 3/);
   const none = replyTo({ ...c, steps: [] }, f, null, '¿Cómo va mi caso?');
   assert.doesNotMatch(none.es, /plan/);
+  // The next date the lawyer set comes along, with day and time.
+  const day = require('../src/workday').addDays(require('../src/case-dates').todayDR(), 5);
+  const dated = replyTo({ ...c, dates: [{ kind: 'audiencia', on_date: '2020-01-01' }, { kind: 'audiencia', on_date: day, at_time: '09:30', title: 'Audiencia de fondo' }] }, f, null, '¿Cómo va mi caso?');
+  assert.match(dated.es, new RegExp(`próxima fecha: audiencia «Audiencia de fondo», el ${day.split('-').reverse().join('/')} a las 09:30`));
+  assert.match(dated.de, /nächster Termin/);
 });
 
 test('inbox: the lawyer sends a document from the conversation and comes back to it', async () => {

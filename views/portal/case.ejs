@@ -75,6 +75,24 @@
      const balDue = c.quote_amount && payPlan(c).phase === 'balance';
      const tab0 = balDue ? 'honorarios' : signPending.length || finished || st0 === 'doc' ? 'documentos' : st0 === 'hire' || st0 === 'pay' ? 'honorarios' : 'mensajes';
      const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
+  <% const myDates = (c.dates || []).filter((d) => d.on_date >= dateToday()); if (myDates.length) { %>
+  <section class="panel cdate-client" id="fechas" aria-labelledby="fechas-h">
+    <h2 id="fechas-h">📅 <%= myDates.length === 1 ? tr('Fecha importante', 'Important date', 'Wichtiger Termin') : tr('Fechas importantes', 'Important dates', 'Wichtige Termine') %></h2>
+    <ul class="cdate-list">
+      <% myDates.forEach((d) => { const k = dateKinds[d.kind] || dateKinds.otro; %>
+      <li class="cdate">
+        <span class="cdate-ico" aria-hidden="true"><%= k.icon %></span>
+        <span class="cdate-t"><% if (d.title) { %><small class="cdate-kind"><%= L(k) %></small><% } %><strong><%= d.title || L(k) %></strong>
+          <small><% if (d.at_time) { %><time datetime="<%= dateIso(d) %>" data-local data-local-label="<%= tr('su hora', 'your time', 'Ihre Uhrzeit') %>"><%= fmtDateTime(dateIso(d)) %></time> · <%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %><% } else { %><%= fmtDate(dateIso(d)) %><% } %></small>
+          <% if (d.place) { %><small>📍 <%= d.place %></small><% } %>
+          <% if (d.attend) { %><small class="cdate-attend"><%= tr('Usted debe ir en persona. Lleve su documento de identidad.', 'You must attend in person. Bring your ID.', 'Sie müssen persönlich erscheinen. Bringen Sie Ihren Ausweis mit.') %></small><% } %>
+          <a class="pd-ics" href="/portal/casos/<%= c.id %>/fechas/<%= d.id %>.ics" download data-tip="<%= tr('Descarga esta fecha para el calendario de su teléfono o computadora, con un recordatorio. Lleva el tipo, la hora y el lugar; no los detalles del caso.', 'Downloads this date for your phone or computer calendar, with a reminder. It carries the kind, time and place; not the case details.', 'Lädt diesen Termin für den Kalender Ihres Handys oder Computers herunter, mit einer Erinnerung. Er enthält Art, Uhrzeit und Ort, keine Einzelheiten des Falls.') %>"><span aria-hidden="true">📅</span> <%= tr('Añadir a mi calendario', 'Add to my calendar', 'Zu meinem Kalender hinzufügen') %></a></span>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="hint"><%= tr('Leo le recuerda cada fecha el día antes. Si no puede ir, escríbanos en los mensajes del caso.', 'Leo reminds you of each date the day before. If you cannot go, write to us in the case messages.', 'Leo erinnert Sie am Vortag an jeden Termin. Wenn Sie nicht kommen können, schreiben Sie uns in den Nachrichten zum Fall.') %></p>
+  </section>
+  <% } %>
   <% if (c.steps && c.steps.length) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
   <section class="panel cplan-client" id="plan" aria-labelledby="plan-h">
     <h2 id="plan-h">🗺️ <%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>

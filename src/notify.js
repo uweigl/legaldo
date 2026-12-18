@@ -115,6 +115,21 @@ const T = {
     en: [() => 'Your consultation is confirmed', () => 'Your consultation is confirmed. The date, time and how to join are in your Digital Office.'],
     de: [() => 'Ihre Beratung ist bestätigt', () => 'Ihre Beratung ist bestätigt. Datum, Uhrzeit und wie Sie teilnehmen, finden Sie in Ihrem Digitalen Büro.'],
   },
+  case_date: {
+    es: [(p) => `Nueva fecha en su caso ${p.ref}`, (p) => `Hay una fecha nueva en su caso ${p.ref}. El día, la hora y el lugar están en su Oficina Digital.`],
+    en: [(p) => `New date on your case ${p.ref}`, (p) => `There is a new date on your case ${p.ref}. The day, time and place are in your Digital Office.`],
+    de: [(p) => `Neuer Termin in Ihrem Fall ${p.ref}`, (p) => `In Ihrem Fall ${p.ref} gibt es einen neuen Termin. Tag, Uhrzeit und Ort finden Sie in Ihrem Digitalen Büro.`],
+  },
+  case_date_cancelled: {
+    es: [(p) => `Cambio de fecha en su caso ${p.ref}`, (p) => `Una fecha de su caso ${p.ref} fue cancelada. Vea las fechas vigentes en su Oficina Digital.`],
+    en: [(p) => `Date change on your case ${p.ref}`, (p) => `A date on your case ${p.ref} was cancelled. See the current dates in your Digital Office.`],
+    de: [(p) => `Terminänderung in Ihrem Fall ${p.ref}`, (p) => `Ein Termin in Ihrem Fall ${p.ref} wurde abgesagt. Die gültigen Termine finden Sie in Ihrem Digitalen Büro.`],
+  },
+  case_date_soon: {
+    es: [(p) => `Mañana: una fecha de su caso ${p.ref}`, (p) => `Mañana tiene una fecha de su caso ${p.ref}. La hora y el lugar están en su Oficina Digital.`],
+    en: [(p) => `Tomorrow: a date on your case ${p.ref}`, (p) => `Tomorrow there is a date on your case ${p.ref}. The time and place are in your Digital Office.`],
+    de: [(p) => `Morgen: ein Termin in Ihrem Fall ${p.ref}`, (p) => `Morgen ist ein Termin in Ihrem Fall ${p.ref}. Uhrzeit und Ort finden Sie in Ihrem Digitalen Büro.`],
+  },
   video_call: {
     es: [() => 'Le esperan en una videollamada', () => 'LeoDO le invita a una videollamada ahora. Entre desde su Oficina Digital.'],
     en: [() => 'A video call is waiting for you', () => 'LeoDO invites you to a video call now. Join from your Digital Office.'],
