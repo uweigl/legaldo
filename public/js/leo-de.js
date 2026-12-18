@@ -19,6 +19,10 @@
   // ---- Phrases: German turns of phrase and the English Leo's rules expect. Written with umlauts; "ü" also matches
   // "u" and "ue" as typed. Checked in order, the longer phrase first. ----
   var P = [
+    // leaving prison and the country
+    ['(aus dem|aus der) (gefängnis|haft|knast|strafanstalt) (entlassen|gekommen|raus)|(haft|strafe|haftstrafe) (verbüßt|abgesessen|abgebüßt)|aus der haft entlassen', 'released from prison served the sentence'],
+    ['(das )?land (nicht )?verlassen|(nicht )?ausreisen dürfen|darf (nicht )?(ausreisen|reisen|fliegen)', 'leave the country'],
+    ['auf bewährung|bewährung', 'on parole'],
     // asking about a service
     ['(wie ?viel|was) (kostet|kosten|kostete|wurde .{0,20} kosten)( das| es| so etwas| sowas)?', 'how much does it cost'],
     ['wie teuer (ist|sind|wird|wäre)( das| es)?', 'how much is the price'],

@@ -24,6 +24,8 @@ const PURCHASE = b('del precio de compra (mínimo RD$60,000); para empezar se pa
 // One service, one fee. Use { dop } or { pct, of } (and optionally per).
 const BY_ID = {
   'compraventa': { pct: 1.5, of: PURCHASE, min: 60000 },
+  // Mostly filings and follow-up with the Procuraduría and Migración; a motion to the judge when conditions still run.
+  'salida-tras-prision': { dop: 75000 },
   // Residency and nationality: market legal fees are in the low-to-mid thousands of US dollars (docs/price-review.md).
   'residencia-inversion': { dop: 175000, per: PERSON },
   'residencia-temporal': { dop: 150000, per: PERSON },

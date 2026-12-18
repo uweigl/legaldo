@@ -2001,6 +2001,16 @@ const list = [
   svc('ejecucion-pena', 'reclamos', ['Personas condenadas: libertad condicional y derechos en prisión', 'Convicted persons: parole and rights in prison', 'Verurteilte: bedingte Entlassung und Rechte im Gefängnis'],
     ['Libertad condicional, permisos, traslados, cómputo de la pena y condiciones de reclusión ante el juez de ejecución.', 'Parole, leave, transfers, sentence calculation and prison conditions before the sentence-enforcement judge.', 'Bedingte Entlassung, Ausgang, Verlegungen, Strafzeitberechnung und Haftbedingungen vor dem Vollstreckungsrichter.'],
     null, CASE),
+  // After prison: the impedimento de salida stays registered until it is lifted. The lifting is asked from the
+  // Procuraduría General de la República (Departamento de Impedimentos de Salida) or the Dirección General de Migración,
+  // with the court decision that ended the case or the measure (El Día, «Discrecionalidad oficial traba levantar
+  // impedimentos de salida»; Diario Libre, «Procuraduría: más de 4 mil impedimentos de salida»). While parole or
+  // another condition is running, travelling needs the judge's express authorization.
+  svc('salida-tras-prision', 'reclamos', ['Permiso para salir del país después de la cárcel', 'Leaving the country after release from prison', 'Ausreise nach der Haftentlassung'],
+    ['Levantamiento del impedimento de salida ante la Procuraduría y Migración con la decisión del tribunal, o autorización del juez para viajar si aún cumple libertad condicional u otras condiciones.', 'Lifting of the exit ban before the Attorney General’s Office and Migración with the court’s decision, or the judge’s authorization to travel if you are still on parole or under other conditions.', 'Aufhebung des Ausreiseverbots bei der Generalstaatsanwaltschaft und der Migración mit der Gerichtsentscheidung, oder Reiseerlaubnis des Richters, wenn Sie noch auf Bewährung sind oder andere Auflagen erfüllen.'],
+    null, CASE, [D.id,
+      b('La sentencia, el auto de libertad o cualquier papel del tribunal que tenga (si no lo tiene, lo pedimos)', 'The judgment, the release order or any court paper you have (if you have none, we request it)', 'Das Urteil, den Entlassungsbeschluss oder jedes Gerichtsschreiben, das Sie haben (wenn Sie keines haben, beantragen wir es)'),
+      b('Si viaja por algo concreto: el motivo y la fecha (pasaje, cita, trabajo)', 'If you are travelling for something specific: the reason and the date (ticket, appointment, job)', 'Wenn Sie aus einem bestimmten Grund reisen: Grund und Datum (Ticket, Termin, Arbeit)')]),
   svc('revision-penal', 'reclamos', ['Revisión de una condena penal firme', 'Review of a final criminal conviction', 'Wiederaufnahme eines rechtskräftigen Strafurteils'],
     ['Cuando aparecen pruebas nuevas o hubo un error grave después de que la condena quedó definitiva.', 'When new evidence appears or a serious error is found after a conviction became final.', 'Wenn nach Rechtskraft einer Verurteilung neue Beweise auftauchen oder ein schwerer Fehler entdeckt wird.'],
     null, CASE),

@@ -2555,5 +2555,23 @@
    "venta-no-transferida"
   ],
   "note": "unregistered purchase"
+ },
+ {
+  "q": "sali de la carcel hace un mes y quiero irme a trabajar a españa pero tengo impedimento",
+  "lang": "es",
+  "ok": [
+   "salida-tras-prision",
+   "deportacion"
+  ],
+  "note": "salida tras prision"
+ },
+ {
+  "q": "I got out of prison last year, can I travel to the US? immigration stopped me at the airport",
+  "lang": "en",
+  "ok": [
+   "salida-tras-prision",
+   "deportacion"
+  ],
+  "note": "exit ban after release"
  }
 ]
