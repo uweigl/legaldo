@@ -1200,3 +1200,28 @@ test('read receipts: each side sees whether the other has seen its latest messag
   assert.equal(lj.seen.seen, true);
   assert.match(await (await law.get(`/admin/mensajes?c=${id}`)).text(), /Visto por el cliente/);
 });
+
+test('Mis pagos: each fee with what is confirmed and what is due, and nothing of other clients', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('pagos@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  let html;
+  const fresh = browser(); await fresh.post('/registro', account('pagos-nuevo@test.local'));
+  assert.match(await (await fresh.get('/portal/pagos')).text(), /Todavía no hay pagos/);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  html = await (await c.get('/portal/pagos')).text();
+  assert.match(html, /aún sin contratar/);
+  assert.doesNotMatch(html, /Por pagar ahora/);
+  await c.post(`${caseUrl}/aceptar`, { currency: 'DOP' });
+  html = await (await c.get('/portal/pagos')).text();
+  assert.match(html, /Primera mitad, para empezar[^]*RD\$25,000[^]*Por pagar/);
+  assert.match(html, /Por pagar ahora<\/small><strong>RD\$25,000/);
+  await law.post(`/admin/casos/${id}/pago`, { action: 'paid' });
+  html = await (await c.get('/portal/pagos')).text();
+  assert.match(html, /Pagado y confirmado<\/small><strong>RD\$25,000/);
+  assert.match(html, /✅ Confirmado/);
+  const other = browser();
+  await other.post('/empezar', intake('pagos-otro@test.local'));
+  assert.doesNotMatch(await (await other.get('/portal/pagos')).text(), new RegExp(`/portal/casos/${id}`));
+});

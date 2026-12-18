@@ -1,0 +1,77 @@
+<%- include('../partials/top') %>
+<%
+  // Mis pagos (src/routes/portal.js, GET /portal/pagos): what each case costs, what is confirmed, what is due.
+  const nameOf = (it) => it.service ? L(it.service.name) : it.c.ref;
+  const lineName = (k) => ({
+    full: tr('Pago de los honorarios', 'Fee payment', 'Zahlung des Honorars'),
+    first: tr('Primera mitad, para empezar', 'First half, to start', 'Erste Hälfte, zum Start'),
+    second: tr('Segunda mitad, al terminar', 'Second half, when finished', 'Zweite Hälfte, bei Abschluss'),
+    advance: tr('Anticipo, para empezar', 'Advance, to start', 'Vorschuss, zum Start'),
+    share: tr('Saldo de sus honorarios', 'Balance of your fee', 'Restbetrag Ihres Honorars'),
+  })[k];
+  const badge = (state, at) => state === 'paid' ? ['is-paid', '✅ ' + tr('Confirmado', 'Confirmed', 'Bestätigt') + (at ? ' · ' + fmtDate(at) : '')]
+    : state === 'reported' ? ['is-check', '🔎 ' + tr('Comprobante en revisión', 'Receipt being checked', 'Beleg wird geprüft')]
+    : state === 'later' ? ['is-later', tr('Más adelante', 'Later', 'Später')]
+    : ['is-due', tr('Por pagar', 'To pay', 'Zu zahlen')];
+  const hired = items.filter((it) => it.accepted), proposed = items.filter((it) => !it.accepted);
+  const curs = Object.keys(sums);
+%>
+<section class="wrap section md-page pay-page">
+  <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <h1>💳 <%= tr('Mis pagos', 'My payments', 'Meine Zahlungen') %></h1>
+  <p class="lead"><%= tr('Lo que cuesta cada caso, lo que ya está confirmado y lo que queda por pagar. Los honorarios son fijos o un porcentaje: no cambian.', 'What each case costs, what is already confirmed and what is left to pay. Fees are fixed or a percentage: they do not change.', 'Was jeder Fall kostet, was schon bestätigt ist und was noch zu zahlen ist. Die Honorare sind fest oder ein Prozentsatz: Sie ändern sich nicht.') %></p>
+
+  <% if (!items.length && !consults.length) { %>
+    <div class="panel md-empty">
+      <p><%= tr('Todavía no hay pagos. Enviar un caso es gratis y sin compromiso: usted ve el precio antes de decidir si contrata.', 'There are no payments yet. Sending a case is free and without obligation: you see the price before deciding whether to hire.', 'Noch keine Zahlungen. Einen Fall zu senden ist kostenlos und unverbindlich: Sie sehen den Preis, bevor Sie sich entscheiden.') %></p>
+      <p><a class="btn" href="/empezar"><%= tr('Empezar un caso', 'Start a case', 'Einen Fall beginnen') %> →</a></p>
+    </div>
+  <% } %>
+
+  <% if (curs.length) { %>
+  <ul class="pay-sum" aria-label="<%= tr('Resumen', 'Summary', 'Übersicht') %>">
+    <li><small><%= tr('Pagado y confirmado', 'Paid and confirmed', 'Bezahlt und bestätigt') %></small><strong><%= curs.map((k) => money(sums[k].paid, k)).join(' + ') %></strong></li>
+    <% if (curs.some((k) => sums[k].checking)) { %><li class="is-check"><small><%= tr('En revisión', 'Being checked', 'Wird geprüft') %></small><strong><%= curs.filter((k) => sums[k].checking).map((k) => money(sums[k].checking, k)).join(' + ') %></strong></li><% } %>
+    <li class="<%= curs.some((k) => sums[k].due) ? 'is-due' : 'is-paid' %>"><small><%= tr('Por pagar ahora', 'To pay now', 'Jetzt zu zahlen') %></small><strong><%= curs.some((k) => sums[k].due) ? curs.filter((k) => sums[k].due).map((k) => money(sums[k].due, k)).join(' + ') : tr('Nada', 'Nothing', 'Nichts') %></strong></li>
+  </ul>
+  <% } %>
+
+  <% hired.forEach((it) => { const c = it.c, p = it.p; %>
+  <article class="panel pay-case" aria-labelledby="pc-<%= c.id %>">
+    <h2 id="pc-<%= c.id %>"><a href="/portal/casos/<%= c.id %>"><%= nameOf(it) %></a> <small><%= c.ref %></small></h2>
+    <p class="pay-total"><%= tr('Honorarios', 'Fee', 'Honorar') %>:
+      <strong><% if (p.advance) { %><%= p.pct %>%<% if (p.deal) { %> (<%= tr('mínimo', 'minimum', 'mindestens') %> <%= money(p.min, p.currency) %>)<% } %><% if (p.owed != null) { %> = <%= money(p.owed, p.currency) %><% } %><% } else { %><%= money(p.total, p.currency) %><% } %></strong></p>
+    <ul class="pay-lines">
+      <% it.lines.forEach((l) => { const [cls, txt] = badge(l.state, l.at); %>
+      <li class="<%= cls %>"><span class="pl-name"><%= lineName(l.key) %></span><strong class="pl-amt"><%= money(l.amount, p.currency) %></strong><span class="pl-state"><%= txt %></span></li>
+      <% }) %>
+      <% if (p.advance && p.owed == null) { %><li class="is-later"><span class="pl-name"><%= p.deal ? tr('Saldo, al conocer el valor de la operación', 'Balance, once the value of the transaction is known', 'Restbetrag, sobald der Wert des Geschäfts feststeht') : tr('Saldo, solo si se recupera algo', 'Balance, only if something is recovered', 'Restbetrag, nur wenn etwas beigetrieben wird') %></span><strong class="pl-amt">—</strong><span class="pl-state"><%= tr('Más adelante', 'Later', 'Später') %></span></li><% } %>
+    </ul>
+    <% if (it.receipts.length) { %><p class="hint pay-rcpt"><%= tr('Sus comprobantes', 'Your receipts', 'Ihre Belege') %>: <% it.receipts.forEach((d, i) => { %><%= i ? ', ' : '' %><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a> (<%= fmtDate(d.created_at) %>)<% }) %></p><% } %>
+    <p class="pay-acts">
+      <% if (p.due && p.state !== 'reported') { %><a class="btn btn-small" href="/portal/casos/<%= c.id %>#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie') %> →</a><% } %>
+      <% if (c.payment_status === 'paid') { %><a class="btn btn-small btn-ghost" href="/portal/casos/<%= c.id %>/contratacion"><%= tr('Constancia de contratación', 'Engagement record', 'Mandatsnachweis') %></a><% } %>
+    </p>
+  </article>
+  <% }) %>
+
+  <% if (proposed.length) { %>
+  <h2 class="pay-h"><%= tr('Precios recibidos, aún sin contratar', 'Prices received, not hired yet', 'Erhaltene Preise, noch nicht beauftragt') %></h2>
+  <p class="hint"><%= tr('No tiene nada que pagar por estos casos. Contratar es su decisión y no cobra nada en el momento.', 'You have nothing to pay for these cases. Hiring is your decision and charges nothing at that moment.', 'Für diese Fälle ist nichts zu zahlen. Die Beauftragung ist Ihre Entscheidung und kostet in dem Moment nichts.') %></p>
+  <ul class="pay-prop">
+    <% proposed.forEach((it) => { %><li><a href="/portal/casos/<%= it.c.id %>#honorarios"><%= nameOf(it) %></a> · <%= it.p.advance ? it.p.pct + '%' : money(it.c.quote_amount, it.c.quote_currency) %></li><% }) %>
+  </ul>
+  <% } %>
+
+  <% if (consults.length) { %>
+  <h2 class="pay-h"><%= tr('Consultas', 'Consultations', 'Beratungen') %></h2>
+  <ul class="pay-lines pay-consults">
+    <% consults.forEach((k) => { const st = k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'reported' : k.status === 'cancelled' ? 'none' : 'due'; const [cls, txt] = st === 'none' ? ['is-later', tr('Cancelada', 'Cancelled', 'Abgesagt')] : badge(st, null); %>
+    <li class="<%= cls %>"><span class="pl-name"><%= fmtDateTime(k.starts_at) %></span><strong class="pl-amt"><%= money(firm.consultation.dop, 'DOP') %></strong><span class="pl-state"><%= txt %><% if (st === 'due' && k.status === 'requested') { %> · <a href="/portal/consultas/<%= k.id %>/pago"><%= tr('Pagar', 'Pay', 'Bezahlen') %></a><% } %></span></li>
+    <% }) %>
+  </ul>
+  <% } %>
+
+  <p class="hint pay-foot"><%= tr('Los impuestos y tasas del Estado no son honorarios: se pagan aparte y se detallan en cada caso antes de pagarlos. Si algo no cuadra, escriba un mensaje en el caso.', 'Government taxes and fees are not part of the fee: they are paid separately and itemized in each case before you pay them. If something does not add up, write a message in the case.', 'Steuern und staatliche Gebühren gehören nicht zum Honorar: Sie werden getrennt bezahlt und in jedem Fall vor der Zahlung einzeln aufgeführt. Wenn etwas nicht stimmt, schreiben Sie eine Nachricht im Fall.') %></p>
+</section>
+<%- include('../partials/bottom') %>

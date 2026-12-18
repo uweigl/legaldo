@@ -5766,3 +5766,32 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .msg-seen { margin: .35rem 0 0; font-size: .82em; color: var(--muted, #5b6472); }
 .msg-seen span { letter-spacing: -.12em; margin-right: .2em; }
 .msg-seen.is-seen span { color: #1f7a4d; }
+
+/* Mis pagos (/portal/pagos) */
+.pay-sum { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+.pay-sum li { background: #fff; border: 1px solid var(--line, #e4ddd2); border-radius: 12px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
+.pay-sum small { color: var(--muted); }
+.pay-sum strong { font-size: 1.25rem; overflow-wrap: anywhere; }
+.pay-sum .is-due { border-color: #d9a33a; background: #fff8ea; }
+.pay-sum .is-paid strong { color: #1f7a4d; }
+.pay-sum .is-check { background: #f3f6fb; }
+.pay-case h2 { font-size: 1.15rem; margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.pay-case h2 small { font-weight: 400; color: var(--muted); font-size: .8em; white-space: nowrap; }
+.pay-total { margin: 0 0 .6rem; }
+.pay-lines { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.pay-lines li { display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem; padding: .6rem 0; border-top: 1px solid var(--line, #e4ddd2); }
+.pay-lines li:first-child { border-top: 0; }
+.pay-lines .pl-name { min-width: 0; overflow-wrap: anywhere; }
+.pay-lines .pl-amt { text-align: right; white-space: nowrap; }
+.pay-lines .pl-state { grid-column: 1 / -1; font-size: .9em; color: var(--muted); }
+.pay-lines .is-paid .pl-state { color: #1f7a4d; }
+.pay-lines .is-due .pl-state { color: #8a5a00; font-weight: 600; }
+.pay-lines .is-later { opacity: .8; }
+.pay-acts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 0; }
+.pay-acts:empty { display: none; }
+.pay-rcpt a { overflow-wrap: anywhere; }
+.pay-h { font-size: 1.15rem; margin: 2rem 0 .4rem; }
+.pay-prop { padding-left: 1.2rem; }
+.pay-prop li { margin: .3rem 0; overflow-wrap: anywhere; }
+.pay-consults { background: #fff; border: 1px solid var(--line, #e4ddd2); border-radius: 12px; padding: 0 1rem; }
+.pay-foot { margin-top: 2rem; }

@@ -182,6 +182,41 @@ r.get('/documentos', (req, res) => {
   });
 });
 
+// Mis pagos: every fee of every case, what is confirmed, what is being checked and what is due now,
+// plus the consultations. Amounts come from pay.plan (the same as the case page), never recomputed here.
+r.get('/pagos', (req, res) => {
+  const rows = all('SELECT * FROM cases WHERE user_id = ? AND quote_amount IS NOT NULL ORDER BY id DESC', req.user.id);
+  const when = (caseId, kind) => { const e = get('SELECT created_at FROM case_events WHERE case_id = ? AND kind = ? ORDER BY id DESC LIMIT 1', caseId, kind); return e ? e.created_at : null; };
+  const items = rows.map((c) => {
+    const p = pay.plan(c), t = pay.tally(c);
+    const receipts = all(
+      `SELECT d.id, d.original_name, d.created_at FROM documents d JOIN users u ON u.id = d.uploader_id
+        WHERE d.case_id = ? AND d.label = 'payment' AND u.role <> 'admin' AND d.removed_at IS NULL ORDER BY d.id`, c.id);
+    // One row per payment: the first (all of it, the first half or the advance), then the balance when there is one.
+    const lines = [{
+      key: p.advance ? 'advance' : p.split ? 'first' : 'full', amount: p.first,
+      state: c.payment_status, at: c.payment_status === 'paid' ? when(c.id, 'paid') : null,
+    }];
+    if (p.split || (p.advance && p.owed != null && p.balance > 0)) lines.push({
+      key: p.advance ? 'share' : 'second', amount: p.balance,
+      state: c.balance_status === 'paid' ? 'paid' : c.balance_status === 'reported' ? 'reported' : p.phase === 'balance' ? 'due' : 'later',
+      at: c.balance_status === 'paid' ? when(c.id, 'balance_paid') : null,
+    });
+    return { c, p, t, lines, receipts, service: services.allById[c.service_id], accepted: Boolean(c.quote_accepted_at) };
+  });
+  const consults = all(`SELECT * FROM consultations WHERE user_id = ? AND (pay_status IN ('paid','reported') OR status IN ('requested','confirmed','done')) ORDER BY starts_at DESC`, req.user.id);
+  // Totals per currency: confirmed so far, and due now (accepted cases only).
+  const sums = {};
+  const add = (cur, k, n) => { if (!n) return; sums[cur] = sums[cur] || { paid: 0, due: 0, checking: 0 }; sums[cur][k] += n; };
+  for (const it of items) {
+    add(it.p.currency || 'DOP', 'paid', it.t.paid);
+    if (it.accepted && it.p.due && it.p.state !== 'reported') add(it.p.currency || 'DOP', 'due', it.p.due);
+    if (it.accepted && it.p.state === 'reported') add(it.p.currency || 'DOP', 'checking', it.p.due);
+  }
+  for (const k of consults) if (k.status !== 'cancelled') add('DOP', k.pay_status === 'paid' ? 'paid' : k.pay_status === 'reported' ? 'checking' : 'due', k.pay_status === 'paid' || k.pay_status === 'reported' || k.status === 'requested' ? firm.consultation.dop : 0);
+  res.render('portal/payments', { title: res.locals.tr('Mis pagos', 'My payments', 'Meine Zahlungen'), items, consults, sums, services });
+});
+
 function nowLine(caseId, unless) {
   const c = cases.loadCase(caseId);
   const n = c && nextStep(c, checklistFor(c));

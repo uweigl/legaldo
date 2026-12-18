@@ -86,7 +86,7 @@
       <% if (c.quote_amount) { %>
       <section class="panel panel-accent" id="honorarios">
         <h2>💰 <%= tr('Honorarios', 'Fees', 'Honorar') %></h2>
-        <% if (c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c }) %><% } %>
+        <% if (c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c }) %><p class="pd-more"><a href="/portal/pagos">💳 <%= tr('Ver todos mis pagos', 'See all my payments', 'Alle meine Zahlungen ansehen') %> →</a></p><% } %>
         <% const pp = payPlan(c), willSplit = c.quote_accepted_at ? pp.split : paySplitFor(c), ps = pp.state, firstAmt = c.quote_accepted_at ? pp.first : payHalf(c.quote_amount); %>
         <% if (!pp.advance) { %><p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p><% } %>
         <% if (willSplit) { %>
