@@ -1317,7 +1317,7 @@ test('plan del caso: the lawyer writes and ticks steps, the client sees the prog
   const d = browser();
   const url2 = (await d.post('/empezar', intake('plan2@test.local'))).headers.get('location').split('#')[0];
   const id2 = Number(url2.split('/').pop());
-  assert.match(await (await law.get(`/admin/casos/${id2}`)).text(), /Empezar con el plan de su último caso de este servicio/);
+  assert.match(await (await law.get(`/admin/casos/${id2}`)).text(), /Empezar con el último plan de la firma para este servicio/);
   await law.post(`/admin/casos/${id2}/plan`, { action: 'copy' });
   assert.equal(all('SELECT COUNT(*) AS n FROM case_steps WHERE case_id = ? AND done_at IS NULL', id2)[0].n, 3);
   assert.notEqual((await d.post(`/admin/casos/${id2}/plan`, { action: 'add', text: 'x' })).headers.get('location'), `/admin/casos/${id2}#plan-caso`);

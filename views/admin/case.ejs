@@ -180,7 +180,7 @@
         </ol>
         <% } else if (planFrom) { %>
         <form method="post" action="<%= base %>/plan" class="cplan-copy"><%- csrfField %><input type="hidden" name="action" value="copy">
-          <button class="btn btn-ghost" type="submit">📋 <%= tr('Empezar con el plan de su último caso de este servicio', 'Start from the plan of your last case of this service') %> (<%= planFrom.n %> <%= tr('pasos', 'steps') %>)</button></form>
+          <button class="btn btn-ghost" type="submit">📋 <%= tr('Empezar con el último plan de la firma para este servicio', 'Start from the firm’s latest plan for this service') %> (<%= planFrom.n %> <%= tr('pasos', 'steps') %>)</button></form>
         <% } %>
         <form method="post" action="<%= base %>/plan" class="cplan-add"><%- csrfField %><input type="hidden" name="action" value="add">
           <label for="cplan-new"><%= c.steps.length ? tr('Añadir un paso', 'Add a step') : tr('Primer paso', 'First step') %></label>

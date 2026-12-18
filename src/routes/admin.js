@@ -331,7 +331,7 @@ r.post('/casos/:id/videollamada', anyCase, (req, res) => {
   res.redirect(`/sala/${room.token}`);
 });
 
-// The plan of the case: the lawyer writes the steps (or reuses the last plan for the same service) and ticks
+// The plan of the case: the lawyer writes the steps (or starts from the firm's latest plan for the same service) and ticks
 // them; each tick goes to the client's history. Nothing is filled in for the lawyer.
 const MAX_STEPS = 20;
 r.post('/casos/:id/plan', anyCase, (req, res) => {
