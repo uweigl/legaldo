@@ -281,7 +281,7 @@
   <% if (!sideFirst) side(); %>
   </div>
 </section>
-<% if (suggestions.length && !mine.length) { %>
+<% if (suggestions.length) { %>
 <section class="wrap section also pd-also">
   <h2>💡 <%= tr('También le puede servir', 'Also useful for you', 'Das könnte Ihnen auch helfen') %></h2>
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.', 'Was nach einem Fall wie Ihrem oft folgt. Unverbindlich: Sehen Sie sich den Preis an und entscheiden Sie.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.', 'Nach dem, was Sie uns über sich erzählt haben.') %></p>

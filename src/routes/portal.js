@@ -109,7 +109,9 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const lawyer = c.lawyer_id && get("SELECT id, name, law_title FROM users WHERE id = ? AND role = 'admin'", c.lawyer_id);
   // what the State charges on top, shown before hiring like on the service page
   const gov = govFees.get(c.service_id);
-  res.render('portal/case', { title: c.ref, c, service, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  const NEXT = require('../personal').NEXT, haveSvc = new Set(all('SELECT service_id FROM cases WHERE user_id = ?', c.user_id).map((x) => x.service_id));
+  const nextServices = c.status === 'completed' ? (NEXT[c.service_id] || []).filter((id) => !haveSvc.has(id)).map((id) => services.byId[id]).filter(Boolean).slice(0, 2) : [];
+  res.render('portal/case', { title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.

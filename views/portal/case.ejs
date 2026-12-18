@@ -46,6 +46,15 @@
       </form>
     <% } %>
   </section>
+  <% const nextUp = (locals.nextServices || []); if (nextUp.length) { %>
+  <section class="panel also pd-also" aria-labelledby="next-svc-h">
+    <h2 id="next-svc-h">💡 <%= tr('Lo que suele venir después', 'What usually comes next', 'Was oft als Nächstes kommt') %></h2>
+    <p class="hint"><%= tr('Sin compromiso: mire el precio y decida.', 'No obligation: see the price and decide.', 'Unverbindlich: Sehen Sie sich den Preis an und entscheiden Sie.') %></p>
+    <div class="pu-grid">
+      <% nextUp.forEach((s) => { %><a class="pu-card" href="/empezar?servicio=<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><em><%= price(s.price || s.pct) %></em></a><% }) %>
+    </div>
+  </section>
+  <% } %>
   <% } %>
   <% if (c.status !== 'closed') { %>
   <p class="case-where"><strong tabindex="0" class="tip-txt" data-tip="<%= tr('Su caso pasa por estos pasos, uno detrás de otro. Leo marca dónde está ahora.', 'Your case goes through these steps, one after another. Leo marks where it is now.', 'Ihr Fall durchläuft diese Schritte nacheinander. Leo zeigt, wo er gerade steht.') %>"><%= tr('Paso ' + (Math.min(step, STEPS.length - 1) + 1) + ' de ' + STEPS.length, 'Step ' + (Math.min(step, STEPS.length - 1) + 1) + ' of ' + STEPS.length, 'Schritt ' + (Math.min(step, STEPS.length - 1) + 1) + ' von ' + STEPS.length) %></strong> <%= tr('del proceso', 'of the process', 'des Verfahrens') %>

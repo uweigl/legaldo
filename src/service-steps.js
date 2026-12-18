@@ -100,6 +100,21 @@ function govFacts(s, tr, L) {
   return tr(`Además de los honorarios, en «${n}» se paga aparte: ${rows.join('; ')}.${sum} Las fuentes están en la página del servicio.`, `Besides the fee, “${n}” has these separate costs: ${rows.join('; ')}.${sum} The sources are on the service page.`, `Neben dem Honorar fallen bei „${n}“ gesondert an: ${rows.join('; ')}.${sum} Die Quellen stehen auf der Seite der Leistung.`);
 }
 
+// The same, in one line for the price answer: the total when every cost is fixed, otherwise how many there are.
+// The full list stays on the service page and in the answer about state fees.
+function govShort(s, tr, L) {
+  const e = govFees.get(s.id);
+  if (!e) return null;
+  if (e.none) return tr('No hay tasas del Estado ni gastos de terceros.', 'There are no government or third-party costs.', 'Es fallen keine staatlichen Gebühren und keine Kosten Dritter an.');
+  const total = govFees.fixedTotal(e), k = e.items.length;
+  if (total != null) return tr(`Aparte, al Estado y a terceros: RD$${num(total)}${s.price && s.price.dop ? `; en total, RD$${num(s.price.dop + total)}` : ''}. Pregúnteme por las tasas y se las detallo.`,
+    `Separately, to the State and third parties: RD$${num(total)}${s.price && s.price.dop ? `; RD$${num(s.price.dop + total)} in all` : ''}. Ask me about the fees and I will list them.`,
+    `Gesondert an den Staat und an Dritte: RD$${num(total)}${s.price && s.price.dop ? `; insgesamt RD$${num(s.price.dop + total)}` : ''}. Fragen Sie mich nach den Gebühren, dann liste ich sie auf.`);
+  return tr(`Aparte se ${k === 1 ? 'paga 1 cargo' : `pagan ${k} cargos`} al Estado y a terceros, según el caso. Pregúnteme por las tasas y se las detallo.`,
+    `Separately there ${k === 1 ? 'is 1 charge' : `are ${k} charges`} to the State and third parties, depending on the case. Ask me about the fees and I will list them.`,
+    `Gesondert ${k === 1 ? 'fällt 1 Posten' : `fallen ${k} Posten`} an den Staat und an Dritte an, je nach Fall. Fragen Sie mich nach den Gebühren, dann liste ich sie auf.`);
+}
+
 function factsOf(s, tr, L, { per, docs, recovery }) {
   const n = L(s.name), time = s.time ? L(s.time).replace(/\.$/, '') : null, varies = time && /según|depende|depends|varies|case/i.test(time);
   const fee = s.pct ? `${s.pct.n}% ${L(s.pct.of)}` : s.price ? `RD$${num(s.price.dop)} (US$${num(s.price.usd)})${per}` : null;
@@ -125,7 +140,7 @@ function factsOf(s, tr, L, { per, docs, recovery }) {
     price: fee
       ? tr(`«${n}» cuesta ${fee}${s.pct ? '' : ', fijo y publicado: no hay que esperar una cotización'}. Son los honorarios de la firma.`,
         `“${n}” costs ${fee}${s.pct ? '' : ', fixed and published: no need to wait for a quote'}. That is the firm’s fee.`,
-        `„${n}“ kostet ${fee}${s.pct ? '' : ', fest und veröffentlicht: Sie müssen auf kein Angebot warten'}. Das ist das Honorar der Kanzlei.`) + ' ' + (govFacts(s, tr, L) || tr('Las tasas e impuestos del Estado van aparte.', 'Government taxes and fees are separate.', 'Steuern und Gebühren des Staates kommen hinzu.'))
+        `„${n}“ kostet ${fee}${s.pct ? '' : ', fest und veröffentlicht: Sie müssen auf kein Angebot warten'}. Das ist das Honorar der Kanzlei.`) + ' ' + (govShort(s, tr, L) || tr('Las tasas e impuestos del Estado van aparte.', 'Government taxes and fees are separate.', 'Steuern und Gebühren des Staates kommen hinzu.'))
       : tr(`El precio de «${n}» se lo dice un abogado de Juris al revisar su caso, antes de que contrate.`, `A Juris lawyer tells you the price of “${n}” when reviewing your case, before you hire.`, `Den Preis für „${n}“ nennt Ihnen ein Anwalt oder eine Anwältin von Juris bei der Prüfung Ihres Falls, bevor Sie beauftragen.`),
     time: time
       ? tr(`«${n}»: ${low(time)}.${varies ? '' : ' Es un estimado;'} Usted ve cada avance en su Oficina Digital.`.replace('; Usted', '; usted'), `“${n}”: ${low(time)}.${varies ? '' : ' It is an estimate;'} You see every step in your Digital Office.`.replace('; You', '; you'), `„${n}“: ${time}.${varies ? '' : ' Das ist eine Schätzung;'} Sie sehen jeden Fortschritt in Ihrem Digitalen Büro.`)

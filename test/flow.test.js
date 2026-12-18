@@ -1825,6 +1825,7 @@ test('pay all or half: the client chooses at hire and can change it until a paym
   assert.match(html, /La mitad para empezar/);
   assert.match(html, /Todo al empezar/);
   await c.post(`${url}/aceptar`, { pay: 'full' });
+  assert.match(await (await c.get(url)).text(), /Prefiere dejar el pago inicial hecho/);   // paying early is offered, quietly
   const row = () => get('SELECT * FROM cases WHERE id = ?', id);
   assert.equal(row().pay_split, 0);
   assert.equal(pay.plan(row()).due, row().quote_amount);                 // all of it to start

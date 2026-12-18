@@ -87,6 +87,10 @@
         <%- dropzone(base0 + '/documentos', null, false) %>
       </details>
     <% } %>
+    <%# Paying early is allowed (the terms say so): one quiet line while Leo still gathers what the lawyer needs %>
+    <% if (c.quote_accepted_at && c.payment_status === 'none' && ['ask', 'doc'].includes(st.kind) && payPlan(c).phase === 'first') { %>
+      <p class="hint leo-pay-early"><%= tr('¿Prefiere dejar el pago inicial hecho?', 'Would you rather make the starting payment now?', 'Möchten Sie die erste Zahlung schon jetzt leisten?') %> <a href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'So bezahlen Sie') %> →</a></p>
+    <% } %>
   </div>
 
   <% { %>
