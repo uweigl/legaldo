@@ -6182,3 +6182,19 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .bk-page form { margin: 0.8rem 0; }
 .bk-list { list-style: none; padding: 0; margin: 0.4rem 0; }
 .bk-list li { padding: 0.4rem 0; border-top: 1px solid var(--line, #e3e6ec); overflow-wrap: anywhere; }
+/* Varios trámites a la vez */
+.ms-events, .ms-list { list-style: none; padding: 0; margin: 0.6rem 0; }
+.ms-events li { margin-bottom: 0.7rem; }
+.ms-event { display: block; text-decoration: none; color: inherit; }
+.ms-event strong { display: block; font-size: 1.05rem; }
+.ms-event small { display: block; color: var(--muted, #5a6170); margin-top: 0.2rem; overflow-wrap: anywhere; }
+.ms-names { font-size: 0.85rem; }
+.ms-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--line, #e3e6ec); }
+.ms-item { display: flex; gap: 0.6rem; align-items: flex-start; flex: 1 1 14rem; min-width: 0; cursor: pointer; }
+.ms-item input { margin-top: 0.3rem; flex: none; width: 1.15rem; height: 1.15rem; }
+.ms-item span { min-width: 0; overflow-wrap: anywhere; }
+.ms-item strong, .ms-item em { display: block; }
+.ms-item em { font-style: normal; color: var(--muted, #5a6170); font-size: 0.9rem; }
+.ms-more { font-size: 0.85rem; }
+.ms-total { font-weight: 600; margin: 0.6rem 0 0.2rem; }
+.ms-link { margin: 0.4rem 0 0.8rem; font-weight: 600; }

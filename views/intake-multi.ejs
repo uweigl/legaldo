@@ -1,0 +1,77 @@
+<%- include('partials/top') %>
+<%# Varios trámites a la vez (GET/POST /empezar/varios, config/life-events.js). Each ticked service becomes its own case
+    at its published price; nothing is ticked for the visitor and there is no bundle discount. %>
+<% const svc = (id) => services.byId[id];
+   const fixedOf = (s) => (s.price && !(s.per && s.per.every) ? s.price : null); %>
+<section class="wrap narrow section ms-page">
+  <p><a href="/empezar">← <%= tr('Empezar un solo trámite', 'Start a single matter', 'Ein einzelnes Anliegen beginnen') %></a></p>
+  <h1><%= ev ? ev.icon + ' ' + L(ev.name) : tr('Varios trámites a la vez', 'Several matters at once', 'Mehrere Anliegen auf einmal') %></h1>
+  <%- include('partials/errors') %>
+
+  <% if (!ev) { %>
+    <p class="lead"><%= tr('Algunos momentos de la vida traen varios trámites juntos. Elija el suyo, marque los que necesita y envíelos en un solo paso.', 'Some moments in life bring several matters at once. Pick yours, tick the ones you need and send them in one step.', 'Manche Lebenslagen bringen mehrere Anliegen auf einmal. Wählen Sie Ihre, kreuzen Sie an, was Sie brauchen, und senden Sie alles in einem Schritt.') %></p>
+    <ul class="ms-events">
+      <% events.forEach((e) => { %>
+        <li><a class="panel ms-event" href="/empezar/varios?evento=<%= e.id %>">
+          <strong><span aria-hidden="true"><%= e.icon %></span> <%= L(e.name) %></strong>
+          <small><%= L(e.hint) %></small>
+          <small class="ms-names"><%= e.services.map((id) => L(svc(id).name)).join(' · ') %></small>
+        </a></li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="lead"><%= L(ev.hint) %> <%= tr('Marque los que necesita: cada uno se abre como un caso aparte, con su precio y sus documentos.', 'Tick the ones you need: each opens as a separate case, with its own price and documents.', 'Kreuzen Sie an, was Sie brauchen: Jedes wird ein eigener Fall, mit eigenem Preis und eigenen Dokumenten.') %></p>
+    <form method="post" action="/empezar/varios" class="form" data-ms>
+      <%- csrfField %>
+      <input type="hidden" name="evento" value="<%= ev.id %>">
+      <fieldset id="ms-list">
+        <legend><%= tr('1. Qué necesita', '1. What you need', '1. Was Sie brauchen') %></legend>
+        <ul class="ms-list">
+          <% ev.services.forEach((id) => { const s = svc(id), fx = fixedOf(s); %>
+            <li><label class="ms-item">
+              <input type="checkbox" name="servicios" value="<%= id %>" <%= form.picked.includes(id) ? 'checked' : '' %><% if (fx) { %> data-dop="<%= fx.dop %>" data-usd="<%= fx.usd %>"<% } else { %> data-other="1"<% } %>>
+              <span><strong><%= L(s.name) %></strong><em><%= price(s.price || s.pct) %><% if (s.per) { %> <%= L(s.per) %><% } %></em></span>
+            </label>
+            <a class="ms-more" href="/servicios/<%= id %>" target="_blank" rel="noopener"><%= tr('Qué incluye', 'What it includes', 'Was enthalten ist') %></a></li>
+          <% }) %>
+        </ul>
+        <p class="ms-total" data-ms-total aria-live="polite"
+           data-none="<%= tr('Todavía no ha marcado ninguno.', 'You have not ticked any yet.', 'Sie haben noch nichts angekreuzt.') %>"
+           data-sum="<%= tr('Honorarios de lo marcado: {dop} · {usd}', 'Fees for what you ticked: {dop} · {usd}', 'Honorar für das Angekreuzte: {dop} · {usd}') %>"
+           data-other="<%= tr(' más el porcentaje publicado', ' plus the published percentage', ' zuzüglich des veröffentlichten Prozentsatzes') %>"><%= tr('Todavía no ha marcado ninguno.', 'You have not ticked any yet.', 'Sie haben noch nichts angekreuzt.') %></p>
+        <p class="hint"><%= tr('Cada uno a su precio publicado, sin cargos por pedirlos juntos. Los impuestos y tasas del Estado son aparte, como en cada servicio. Enviar no cobra nada: usted contrata cada uno cuando quiera.', 'Each at its published price, with no charge for asking for them together. Government taxes and fees are separate, as for every service. Sending charges nothing: you hire each one when you are ready.', 'Jedes zu seinem veröffentlichten Preis, ohne Aufpreis für die gemeinsame Anfrage. Steuern und Gebühren des Staates kommen hinzu, wie bei jeder Leistung. Das Senden kostet nichts: Sie beauftragen jedes, wann Sie möchten.') %></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><%= tr('2. Su situación', '2. Your situation', '2. Ihre Situation') %></legend>
+        <% if (companies.length) { %>
+        <div class="field">
+          <label for="para"><%= tr('¿Para quién son estos casos?', 'Who are these cases for?', 'Für wen sind diese Fälle?') %></label>
+          <select id="para" name="para">
+            <option value=""><%= tr('Para mí', 'For me', 'Für mich') %></option>
+            <% companies.forEach((co) => { %><option value="<%= co.id %>" <%= form.para === co.id ? 'selected' : '' %>><%= tr('Para', 'For', 'Für') %> <%= co.name %></option><% }) %>
+          </select>
+        </div>
+        <% } %>
+        <div class="field">
+          <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation', 'Schildern Sie uns Ihre Situation') %></label>
+          <textarea id="description" name="description" rows="5" required minlength="20" maxlength="5000" aria-describedby="ms-desc-h"><%= form.description || '' %></textarea>
+          <p class="hint" id="ms-desc-h"><%= tr('Una sola vez, para todos. Los documentos los sube después, en su Oficina Digital.', 'Once, for all of them. You upload the documents afterwards, in your Digital Office.', 'Einmal, für alle. Die Dokumente laden Sie danach in Ihrem Digitalen Büro hoch.') %></p>
+        </div>
+      </fieldset>
+
+      <% if (!user) { %>
+      <fieldset>
+        <legend><%= tr('3. Sus datos', '3. Your details', '3. Ihre Daten') %></legend>
+        <p class="hint"><%= tr('¿Ya tiene cuenta?', 'Already have an account?', 'Sie haben schon ein Konto?') %> <a href="/ingresar?next=<%= encodeURIComponent('/empezar/varios?evento=' + ev.id) %>"><%= tr('Ingrese primero', 'Sign in first', 'Melden Sie sich zuerst an') %></a><% if (existing) { %> · <strong><%= tr('Ese correo ya tiene cuenta.', 'That email already has an account.', 'Diese E-Mail-Adresse hat bereits ein Konto.') %></strong><% } %></p>
+        <%- include('partials/account-fields', { compact: true }) %>
+      </fieldset>
+      <% } %>
+
+      <%- include('partials/consent') %>
+      <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mis casos', 'Send my cases', 'Meine Fälle senden') %></button></div>
+    </form>
+    <p class="hint"><a href="/empezar/varios"><%= tr('Ver otros momentos', 'See other moments', 'Andere Lebenslagen ansehen') %></a></p>
+  <% } %>
+</section>
+<%- include('partials/bottom') %>

@@ -2161,3 +2161,26 @@ test('copia de seguridad: a lawyer downloads the database and every document in 
   assert.ok(get('SELECT 1 AS x FROM backups'));
   assert.equal(require('../src/backup').due(), false);
 });
+
+test('varios trámites a la vez: one form opens a case per ticked service, one email, nothing ticked for the visitor', async () => {
+  const events = require('../config/life-events'), svcs = require('../config/services');
+  for (const e of events) for (const id of e.services) assert.ok(svcs.byId[id], `${e.id}: ${id} is in the catalog`);
+  const a = browser();
+  const page = await (await a.get('/empezar/varios?evento=empresa')).text();
+  assert.match(page, /Abrir mi empresa/);
+  assert.doesNotMatch(page, /name="servicios" value="[^"]+" checked/, 'nothing is ticked for the visitor');
+  // nothing ticked: asked to tick one
+  let r = await a.post('/empezar/varios', { ...account('varios@test.local'), evento: 'empresa', description: 'Queremos abrir una SRL con dos socios y registrar la marca.', consent: 'on' });
+  assert.equal(r.status, 400);
+  const { outbox } = require('../src/notify');
+  const sent = outbox.length;
+  r = await a.post('/empezar/varios', { ...account('varios@test.local'), evento: 'empresa', servicios: ['srl', 'marca', 'no-existe'], description: 'Queremos abrir una SRL con dos socios y registrar la marca.', consent: 'on' });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), '/portal');
+  const uid = get('SELECT id FROM users WHERE email = ?', 'varios@test.local').id;
+  const made = require('../src/db').all('SELECT service_id, description, quote_amount FROM cases WHERE user_id = ? ORDER BY id', uid);
+  assert.deepEqual(made.map((c) => c.service_id), ['srl', 'marca']);
+  assert.match(made[0].description, /Abrir mi empresa: Constitución de SRL, Registro de marca/);
+  assert.equal(made[0].quote_amount, svcs.byId.srl.price.dop, 'each at its published price');
+  assert.equal(outbox.slice(sent).filter((m) => m.key === 'case_received').length, 1, 'one email for the client');
+});

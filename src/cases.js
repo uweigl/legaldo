@@ -40,7 +40,7 @@ function adminEmail() {
   return a ? a.email : firm.email;
 }
 
-function createCase(user, serviceId, description, companyId = null) {
+function createCase(user, serviceId, description, companyId = null, { notifyClient = true } = {}) {
   const t = now();
   const { id } = run(
     'INSERT INTO cases (user_id, company_id, service_id, description, created_at, updated_at, unread_admin) VALUES (?,?,?,?,?,?,1)',
@@ -72,7 +72,7 @@ function createCase(user, serviceId, description, companyId = null) {
     addEvent(id, 'price');
   }
   notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
-  if (user.email) notify(user.email, 'case_received', { ref, caseId: id });
+  if (user.email && notifyClient) notify(user.email, 'case_received', { ref, caseId: id });   // several at once: one email
   return id;
 }
 

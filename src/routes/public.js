@@ -259,6 +259,53 @@ const intakeView = (req, res, status, form, errors, extra = {}) =>
     allServices: Boolean(extra.allServices),
   });
 
+// Varios trámites a la vez (config/life-events.js): one form opens a case for each service the visitor ticks.
+const EVENTS = require('../../config/life-events');
+const multiView = (req, res, status, ev, form, errors, existing) => res.status(status).render('intake-multi', {
+  title: res.locals.tr('Varios trámites a la vez', 'Several matters at once', 'Mehrere Anliegen auf einmal'),
+  events: EVENTS, ev, form, errors, existing: Boolean(existing), services, govFixed,
+  companies: req.user ? require('../companies').forUser(req.user.id) : [],
+});
+r.get('/empezar/varios', (req, res) => {
+  const ev = EVENTS.find((e) => e.id === req.query.evento) || null;
+  multiView(req, res, 200, ev, { picked: [] }, [], false);
+});
+r.post('/empezar/varios', (req, res) => {
+  const ev = EVENTS.find((e) => e.id === req.body.evento);
+  if (!ev) return res.redirect('/empezar/varios');
+  const raw = [].concat(req.body.servicios || []);
+  const picked = ev.services.filter((id) => raw.includes(id) && services.byId[id]);
+  const form = { picked, description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null };
+  let errors = [], account = null;
+  if (!picked.length) errors.push({ field: 'ms-list', es: 'Marque al menos un trámite.', en: 'Tick at least one matter.', de: 'Wählen Sie mindestens ein Anliegen.' });
+  if (form.description.length < 20)
+    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).', de: 'Schildern Sie uns Ihre Situation etwas genauer (mindestens 20 Zeichen).' });
+  if (!req.user) {
+    account = readAccount(req.body);
+    Object.assign(form, account.v);
+    errors = errors.concat(account.errors);
+    if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
+      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
+  }
+  res.locals.consentOn = req.body.consent === 'on';
+  if (req.body.consent !== 'on')
+    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
+  if (errors.length) return multiView(req, res, 400, ev, form, errors, account && account.errors.some((e) => e.exists));
+  let user = req.user;
+  if (!user) {
+    user = insertUser(account.v, account.password, req, res);
+    sec.createSession(res, user.id);
+  }
+  // One case per service; each says what else was asked for together, so the lawyer sees the whole picture.
+  const names = picked.map((id) => services.byId[id].name.es);
+  const ids = picked.map((id, i) => cases.createCase(user, id, form.description + '\n\n(' + ev.name.es + ': ' + names.join(', ') + ')',
+    req.user ? form.para : null, { notifyClient: i === 0 }));
+  res.flash('ok', ids.length === 1 ? 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.' : 'Se crearon sus ' + ids.length + ' casos. Cada uno tiene su precio y sus documentos; contrate cada uno cuando quiera.',
+    ids.length === 1 ? 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.' : 'Your ' + ids.length + ' cases are created. Each has its price and its documents; hire each one when you are ready.',
+    ids.length === 1 ? 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.' : 'Ihre ' + ids.length + ' Fälle sind angelegt. Jeder hat seinen Preis und seine Dokumente; beauftragen Sie jeden, wann Sie möchten.');
+  res.redirect(ids.length === 1 ? `/portal/casos/${ids[0]}` : '/portal');
+});
+
 r.get('/empezar', (req, res) => {
   const asked = (services.allById[req.query.servicio] || {}).mergedInto || req.query.servicio;
   const service = services.byId[asked] ? String(asked) : '';

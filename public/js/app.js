@@ -4300,3 +4300,21 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (list && window.MutationObserver) new MutationObserver(function () { add(); }).observe(list, { childList: true });
   addEventListener('pagehide', stop);
 })();
+
+// Varios trámites a la vez (/empezar/varios): the sum of the fixed fees ticked, in both currencies.
+(function () {
+  var f = document.querySelector('form[data-ms]'), out = f && f.querySelector('[data-ms-total]');
+  if (!f || !out) return;
+  var n = function (x) { return x.toLocaleString('en-US'); };
+  var show = function () {
+    var dop = 0, usd = 0, other = false, any = false;
+    [].forEach.call(f.querySelectorAll('input[name="servicios"]:checked'), function (c) {
+      any = true;
+      if (c.dataset.dop) { dop += Number(c.dataset.dop); usd += Number(c.dataset.usd); } else other = true;
+    });
+    if (!any) { out.textContent = out.dataset.none; return; }
+    out.textContent = (dop ? out.dataset.sum.replace('{dop}', 'RD$' + n(dop)).replace('{usd}', 'US$' + n(usd)) : '') + (other ? (dop ? out.dataset.other : out.dataset.other.trim()) : '');
+  };
+  f.addEventListener('change', show);
+  show();
+})();
