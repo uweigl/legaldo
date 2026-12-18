@@ -277,6 +277,30 @@ addColumn('users', 'firm_note', 'TEXT');
 addColumn('users', 'ref_code', 'TEXT');
 addColumn('users', 'referred_by', 'INTEGER REFERENCES users(id)');
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS users_ref_code ON users(ref_code)');
+// Cuentas de empresa (src/companies.js): a company, its team, and the cases opened for it.
+db.exec(`CREATE TABLE IF NOT EXISTS companies (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  rnc TEXT,
+  created_by INTEGER NOT NULL REFERENCES users(id),
+  created_at TEXT NOT NULL
+)`);
+db.exec(`CREATE TABLE IF NOT EXISTS company_members (
+  id INTEGER PRIMARY KEY,
+  company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id),
+  email TEXT NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'member',
+  token TEXT UNIQUE,
+  invited_by INTEGER REFERENCES users(id),
+  created_at TEXT NOT NULL,
+  accepted_at TEXT,
+  removed_at TEXT
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS company_members_user ON company_members(user_id)');
+db.exec('CREATE INDEX IF NOT EXISTS company_members_co ON company_members(company_id)');
+addColumn('cases', 'company_id', 'INTEGER REFERENCES companies(id)');
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

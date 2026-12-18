@@ -49,8 +49,8 @@ r.get('/consultas/:id/calendario.ics', (req, res) => {
 
 // A date of the client's own case as a calendar file (src/case-dates.js decides what it may say).
 r.get('/casos/:id/fechas/:did.ics', (req, res) => {
-  const d = get(`SELECT d.* FROM case_dates d JOIN cases c ON c.id = d.case_id WHERE d.id = ? AND d.case_id = ? AND c.user_id = ? AND d.cancelled_at IS NULL`,
-    Number(req.params.did), Number(req.params.id), req.user.id);
+  const d = get(`SELECT d.* FROM case_dates d JOIN cases c ON c.id = d.case_id WHERE d.id = ? AND d.case_id = ? AND ${require('../companies').seeSql(req.user.id)} AND d.cancelled_at IS NULL`,
+    Number(req.params.did), Number(req.params.id));
   if (!d) return res.status(404).render('error', { title: '404', code: 404 });
   const tr = res.locals.tr;
   res.set('Content-Type', 'text/calendar; charset=utf-8');

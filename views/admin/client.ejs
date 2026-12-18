@@ -20,6 +20,7 @@
         <% if (u.currency === 'usd') { %><span>💱 <%= tr('Ve precios en US$', 'Sees prices in US$') %></span><% } %>
         <% if (u.profile && profiles[u.profile]) { %><span>🧭 <%= L(profiles[u.profile].name) %></span><% } %>
         <span>📅 <%= tr('Cliente desde', 'Client since') %> <%= fmtDate(u.created_at) %></span>
+        <% companies.forEach((co) => { %><span>🏢 <%= co.name %><%= co.rnc ? ' · RNC ' + co.rnc : '' %> (<%= co.role === 'admin' ? tr('administra', 'admin') : tr('miembro', 'member') %>)</span><% }) %>
         <% if (refBy) { %><span>💌 <%= tr('Le recomendó', 'Recommended by') %> <a href="/admin/clientes/<%= refBy.id %>"><%= refBy.name %></a></span><% } %>
         <% if (refs.length) { %><span>💌 <%= refs.length === 1 ? tr('Recomendó a 1 cliente', 'Recommended 1 client') : tr('Recomendó a ' + refs.length + ' clientes', 'Recommended ' + refs.length + ' clients') %>: <% refs.slice(0, 5).forEach((x, i) => { %><%= i ? ', ' : '' %><a href="/admin/clientes/<%= x.id %>"><%= x.name %></a><% }) %><%= refs.length > 5 ? '…' : '' %></span><% } %>
         <% if (u.last_seen_at) { %><span>👀 <%= tr('Entró por última vez', 'Last visit') %> <%= fmtDate(u.last_seen_at) %></span><% } %>

@@ -1,0 +1,100 @@
+<%- include('../partials/top') %>
+<%# Mi empresa (GET /portal/empresa, src/companies.js): the companies the client is on, their team and their cases. %>
+<% const svcName = (c) => { const s = services.allById[c.service_id]; return s ? L(s.name) : c.ref; };
+   const roleName = (r) => r === 'admin' ? tr('Administra', 'Administrator', 'Verwaltet') : tr('Miembro', 'Member', 'Mitglied'); %>
+<section class="wrap narrow section md-page co-page">
+  <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <h1>🏢 <%= tr('Mi empresa', 'My company', 'Mein Unternehmen') %></h1>
+  <p class="lead"><%= tr('Abra casos a nombre de su empresa y trabaje en ellos con su equipo. Cada persona entra con su propia cuenta.', 'Open cases in your company’s name and work on them with your team. Each person signs in with their own account.', 'Eröffnen Sie Fälle im Namen Ihres Unternehmens und bearbeiten Sie sie mit Ihrem Team. Jede Person meldet sich mit ihrem eigenen Konto an.') %></p>
+
+  <% mine.forEach((co) => { const admin = co.role === 'admin'; %>
+  <article class="panel co-card" id="co-<%= co.id %>">
+    <h2><%= co.name %></h2>
+    <p class="hint"><%= co.rnc ? 'RNC ' + co.rnc + ' · ' : '' %><%= tr('Usted', 'You', 'Sie') %>: <%= roleName(co.role) %></p>
+
+    <h3><%= tr('Casos de la empresa', 'Company cases', 'Fälle des Unternehmens') %></h3>
+    <% if (co.cases.length) { %>
+      <ul class="co-cases">
+        <% co.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%= svcName(c) %></strong> <small><%= c.ref %></small></a></li><% }) %>
+      </ul>
+    <% } else { %>
+      <p class="hint"><%= tr('Todavía no hay casos de la empresa.', 'No company cases yet.', 'Noch keine Fälle des Unternehmens.') %></p>
+    <% } %>
+    <p><a class="btn" href="/empezar?para=<%= co.id %>">➕ <%= tr('Empezar un caso para la empresa', 'Start a case for the company', 'Einen Fall für das Unternehmen beginnen') %></a></p>
+
+    <h3><%= tr('Equipo', 'Team', 'Team') %> <span class="count"><%= co.team.length %></span></h3>
+    <ul class="co-team">
+      <% co.team.forEach((m) => { const me = m.user_id === user.id; %>
+        <li>
+          <span class="co-who"><strong><%= m.user_name || m.name %><%= me ? ' (' + tr('usted', 'you', 'Sie') + ')' : '' %></strong>
+            <small><%= m.email %> · <%= roleName(m.role) %><%= m.accepted_at ? '' : ' · ' + tr('invitación enviada', 'invitation sent', 'Einladung gesendet') %></small></span>
+          <span class="co-acts">
+            <% if (admin && !me) { %>
+              <form method="post" action="/portal/empresa/<%= co.id %>/miembros/<%= m.id %>/rol"><%- csrfField %>
+                <input type="hidden" name="role" value="<%= m.role === 'admin' ? 'member' : 'admin' %>">
+                <button class="btn btn-ghost btn-small" type="submit"><%= m.role === 'admin' ? tr('Quitar administración', 'Remove admin rights', 'Verwaltungsrechte entziehen') : tr('Hacer administrador', 'Make administrator', 'Zur Verwaltung ernennen') %></button>
+              </form>
+            <% } %>
+            <% if (admin || me) { %>
+              <form method="post" action="/portal/empresa/<%= co.id %>/miembros/<%= m.id %>/quitar" data-confirm="<%= me ? tr('¿Salir del equipo? Dejará de ver los casos de la empresa.', 'Leave the team? You will stop seeing the company cases.', 'Das Team verlassen? Sie sehen die Fälle des Unternehmens dann nicht mehr.') : tr('¿Quitar a esta persona del equipo? Dejará de ver los casos de la empresa.', 'Remove this person from the team? They will stop seeing the company cases.', 'Diese Person aus dem Team entfernen? Sie sieht die Fälle des Unternehmens dann nicht mehr.') %>"><%- csrfField %>
+                <button class="btn btn-ghost btn-small" type="submit"><%= me ? tr('Salir del equipo', 'Leave the team', 'Team verlassen') : m.accepted_at ? tr('Quitar', 'Remove', 'Entfernen') : tr('Anular invitación', 'Cancel invitation', 'Einladung zurückziehen') %></button>
+              </form>
+            <% } %>
+          </span>
+        </li>
+      <% }) %>
+    </ul>
+
+    <% if (admin) { %>
+      <% if (co.team.length < max) { %>
+      <details class="co-more">
+        <summary><%= tr('Invitar a alguien', 'Invite someone', 'Jemanden einladen') %></summary>
+        <form method="post" action="/portal/empresa/<%= co.id %>/invitar" class="co-form"><%- csrfField %>
+          <div class="field"><label for="ci-name-<%= co.id %>"><%= tr('Nombre', 'Name', 'Name') %></label><input id="ci-name-<%= co.id %>" name="name" required maxlength="80" autocomplete="off"></div>
+          <div class="field"><label for="ci-mail-<%= co.id %>"><%= tr('Correo', 'Email', 'E-Mail') %></label><input id="ci-mail-<%= co.id %>" name="email" type="email" required maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="ci-role-<%= co.id %>"><%= tr('Puede', 'Can', 'Darf') %></label>
+            <select id="ci-role-<%= co.id %>" name="role">
+              <option value="member"><%= tr('Ver y trabajar en los casos de la empresa', 'See and work on the company cases', 'Die Fälle des Unternehmens sehen und bearbeiten') %></option>
+              <option value="admin"><%= tr('Eso, y además administrar el equipo', 'That, and also manage the team', 'Das und außerdem das Team verwalten') %></option>
+            </select></div>
+          <button class="btn" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button>
+        </form>
+      </details>
+      <% } %>
+      <details class="co-more">
+        <summary><%= tr('Cambiar nombre o RNC', 'Change name or RNC', 'Name oder RNC ändern') %></summary>
+        <form method="post" action="/portal/empresa/<%= co.id %>/datos" class="co-form"><%- csrfField %>
+          <div class="field"><label for="cd-name-<%= co.id %>"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="cd-name-<%= co.id %>" name="name" value="<%= co.name %>" required maxlength="120"></div>
+          <div class="field"><label for="cd-rnc-<%= co.id %>">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="cd-rnc-<%= co.id %>" name="rnc" value="<%= co.rnc || '' %>" inputmode="numeric" maxlength="14"></div>
+          <button class="btn btn-ghost" type="submit"><%= tr('Guardar', 'Save', 'Speichern') %></button>
+        </form>
+      </details>
+    <% } %>
+  </article>
+  <% }) %>
+
+  <% const create = () => { %>
+    <form method="post" action="/portal/empresa" class="co-form"><%- csrfField %>
+      <div class="field"><label for="co-name"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="co-name" name="name" required maxlength="120"></div>
+      <div class="field"><label for="co-rnc">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="co-rnc" name="rnc" inputmode="numeric" maxlength="14" aria-describedby="co-rnc-h"><p class="hint" id="co-rnc-h"><%= tr('9 dígitos. Si trabaja como persona física, puede poner su cédula.', '9 digits. If you trade as an individual, you may enter your cédula.', '9 Ziffern. Wenn Sie als Einzelperson tätig sind, können Sie Ihre Cédula angeben.') %></p></div>
+      <button class="btn" type="submit"><%= tr('Crear la empresa', 'Create the company', 'Unternehmen anlegen') %></button>
+    </form>
+  <% }; %>
+  <section class="panel" id="crear">
+    <% if (mine.length) { %>
+      <details><summary><%= tr('Crear otra empresa', 'Create another company', 'Ein weiteres Unternehmen anlegen') %></summary><% create() %></details>
+    <% } else { %>
+      <h2><%= tr('Crear la cuenta de su empresa', 'Create your company account', 'Das Konto Ihres Unternehmens anlegen') %></h2>
+      <% create() %>
+    <% } %>
+  </section>
+
+  <h2><%= tr('Bueno saber', 'Good to know', 'Gut zu wissen') %></h2>
+  <ul class="ref-notes">
+    <li><%= tr('Todo el equipo ve los casos de la empresa y puede trabajar en ellos: mensajes, documentos, pagos y firmas. Los avisos de esos casos le llegan a todo el equipo.', 'The whole team sees the company cases and can work on them: messages, documents, payments and signatures. Notices about those cases go to the whole team.', 'Das ganze Team sieht die Fälle des Unternehmens und kann daran arbeiten: Nachrichten, Dokumente, Zahlungen und Unterschriften. Mitteilungen zu diesen Fällen gehen an das ganze Team.') %></li>
+    <li><%= tr('Sus casos personales siguen siendo solo suyos: el equipo no los ve.', 'Your personal cases stay yours alone: the team does not see them.', 'Ihre persönlichen Fälle bleiben Ihre eigenen: Das Team sieht sie nicht.') %></li>
+    <li><%= tr('Quien sale del equipo deja de ver los casos de la empresa en ese momento, también los que abrió.', 'Whoever leaves the team stops seeing the company cases at once, including the ones they opened.', 'Wer das Team verlässt, sieht die Fälle des Unternehmens sofort nicht mehr, auch die selbst eröffneten.') %></li>
+    <li><%= tr('Para que la factura lleve el RNC de la empresa, pídala desde Mis pagos con esos datos.', 'For the invoice to carry the company’s RNC, ask for it from My payments with those details.', 'Damit die Rechnung die RNC des Unternehmens trägt, fordern Sie sie unter Meine Zahlungen mit diesen Angaben an.') %></li>
+  </ul>
+</section>
+<%- include('../partials/bottom') %>

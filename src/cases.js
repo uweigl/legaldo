@@ -40,11 +40,12 @@ function adminEmail() {
   return a ? a.email : firm.email;
 }
 
-function createCase(user, serviceId, description) {
+function createCase(user, serviceId, description, companyId = null) {
   const t = now();
   const { id } = run(
-    'INSERT INTO cases (user_id, service_id, description, created_at, updated_at, unread_admin) VALUES (?,?,?,?,?,1)',
+    'INSERT INTO cases (user_id, company_id, service_id, description, created_at, updated_at, unread_admin) VALUES (?,?,?,?,?,?,1)',
     user.id,
+    companyId && require('./companies').membership(companyId, user.id) ? Number(companyId) : null,
     serviceId,
     description,
     t,

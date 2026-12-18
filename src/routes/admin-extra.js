@@ -728,7 +728,7 @@ r.get('/clientes/:id', (req, res, next) => {
   }
   res.render('admin/client', {
     title: u.name, u, cs, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
-    refBy: require('../referrals').recommendedBy(u.id), refs: require('../referrals').recommended(u.id),
+    refBy: require('../referrals').recommendedBy(u.id), companies: require('../companies').forUser(u.id), refs: require('../referrals').recommended(u.id),
     ...viewHelpers(res),
   });
 });

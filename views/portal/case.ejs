@@ -5,7 +5,7 @@
   <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
   <div class="head-row">
     <div>
-      <p class="eyebrow"><%= tr('Caso', 'Case', 'Fall') %> <%= c.ref %></p>
+      <p class="eyebrow"><%= tr('Caso', 'Case', 'Fall') %> <%= c.ref %><% if (locals.company) { %> · 🏢 <a href="/portal/empresa#co-<%= company.id %>"><%= company.name %></a><% if (openedBy) { %> · <%= tr('abierto por', 'opened by', 'eröffnet von') %> <%= openedBy %><% } %><% } %></p>
       <h1><%= service ? L(service.name) : c.service_id %></h1>
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>

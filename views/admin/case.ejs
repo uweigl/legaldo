@@ -6,6 +6,7 @@
     <div>
       <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %> · <%= tr('abierto el', 'opened') %> <%= fmtDate(c.created_at) %></p>
       <h1><%= service ? L(service.name) : c.service_id %></h1>
+      <% if (locals.company) { %><p class="co-line">🏢 <%= tr('Caso de la empresa', 'Company case') %> <strong><%= company.name %></strong><%= company.rnc ? ' · RNC ' + company.rnc : '' %> · <%= tr('Equipo', 'Team') %>: <% team.forEach((m, i) => { %><%= i ? ', ' : '' %><a href="/admin/clientes/<%= m.user_id %>"><%= m.user_name || m.name %></a><%= m.role === 'admin' ? ' (' + tr('administra', 'admin') + ')' : '' %><% }) %>. <%= tr('Los avisos del caso le llegan a todo el equipo.', 'Case notices go to the whole team.') %></p><% } %>
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>

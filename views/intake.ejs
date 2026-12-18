@@ -103,6 +103,16 @@
           <% }) %>
         </div>
       </div>
+      <% if (companies.length) { %>
+      <div class="field">
+        <label for="para"><%= tr('¿Para quién es este caso?', 'Who is this case for?', 'Für wen ist dieser Fall?') %></label>
+        <select id="para" name="para" aria-describedby="para-h">
+          <option value=""><%= tr('Para mí', 'For me', 'Für mich') %></option>
+          <% companies.forEach((co) => { %><option value="<%= co.id %>" <%= form.para === co.id ? 'selected' : '' %>><%= tr('Para', 'For', 'Für') %> <%= co.name %></option><% }) %>
+        </select>
+        <p class="hint" id="para-h"><%= tr('Un caso de la empresa lo ve y lo trabaja todo su equipo.', 'A company case is seen and worked on by its whole team.', 'Einen Fall des Unternehmens sieht und bearbeitet das ganze Team.') %></p>
+      </div>
+      <% } %>
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation', 'Schildern Sie uns Ihre Situation') %></label>
         <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:', 'Nach Ihrer Beschreibung brauchen Sie vielleicht:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service', 'Diese Leistung wählen') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.', 'Erledigt, ich habe „{s}“ gewählt. Sie können es oben ändern.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.', 'Ich habe wiederhergestellt, was Sie beim letzten Mal geschrieben haben. Machen Sie dort weiter, oder löschen Sie es, um neu zu beginnen.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text', 'Gespeicherten Text löschen') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>

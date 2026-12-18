@@ -31,16 +31,17 @@ r.use((req, res, next) => {
   next();
 });
 
-// Loads a case only if it belongs to the signed-in client.
+// Loads a case only if it belongs to the signed-in client, or to a company team they are on (src/companies.js).
 function ownCase(req, res, next) {
   const c = cases.loadCase(Number(req.params.id));
-  if (!c || c.user_id !== req.user.id) return res.status(404).render('error', { title: '404', code: 404 });
+  if (!c || !require('../companies').canUse(c, req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
   req.case = c;
   next();
 }
 r.get('/', (req, res) => {
   expireHolds();
-  const myCases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
+  const see = require('../companies').seeSql(req.user.id);
+  const myCases = all(`SELECT * FROM cases c WHERE ${see} ORDER BY updated_at DESC`);
   const consultations = all(
     `SELECT * FROM consultations WHERE user_id = ? AND status IN ('requested','confirmed') AND starts_at > ? ORDER BY starts_at`,
     req.user.id,
@@ -61,31 +62,30 @@ r.get('/', (req, res) => {
   const waitingMsg = get(
     `SELECT m.id, m.body, m.created_at, c.id AS case_id, c.ref, c.service_id, u.name AS author FROM messages m
        JOIN cases c ON c.id = m.case_id JOIN users u ON u.id = m.author_id
-      WHERE c.user_id = ? AND c.status NOT IN ('completed','closed') AND u.role = 'admin'
+      WHERE ${see} AND c.status NOT IN ('completed','closed') AND u.role = 'admin'
         AND m.id = (SELECT MAX(m2.id) FROM messages m2 WHERE m2.case_id = c.id)
-      ORDER BY m.id DESC LIMIT 1`,
-    req.user.id
+      ORDER BY m.id DESC LIMIT 1`
   ) || null;
   // What the firm did on this client's cases since their previous visit.
   let news = [];
   if (req.user.prev_seen_at && myCases.length) {
     news = all(
       `SELECT e.kind, e.status, e.body, e.created_at, c.id AS case_id, c.ref, c.service_id FROM case_events e JOIN cases c ON c.id = e.case_id
-        WHERE c.user_id = ? AND e.created_at > ? AND e.kind NOT IN ('created','price','accepted','payment_reported','signed') ORDER BY e.created_at DESC LIMIT 4`,
-      req.user.id, req.user.prev_seen_at
+        WHERE ${see} AND e.created_at > ? AND e.kind NOT IN ('created','price','accepted','payment_reported','signed') ORDER BY e.created_at DESC LIMIT 4`,
+      req.user.prev_seen_at
     ).concat(
       all(
         `SELECT 'message' AS kind, NULL AS status, NULL AS body, m.created_at, c.id AS case_id, c.ref, c.service_id FROM messages m JOIN cases c ON c.id = m.case_id
-          WHERE c.user_id = ? AND m.author_id != ? AND m.created_at > ? ORDER BY m.created_at DESC LIMIT 6`,
-        req.user.id, req.user.id, req.user.prev_seen_at
+          WHERE ${see} AND m.author_id != ? AND m.created_at > ? ORDER BY m.created_at DESC LIMIT 6`,
+        req.user.id, req.user.prev_seen_at
       )
     ).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   }
   const suggestions = require('../personal').suggestFor(myCases, req.profileKey);
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
   const planOf = Object.fromEntries(all(`SELECT s.case_id, COUNT(*) AS n, COALESCE(SUM(s.done_at IS NOT NULL), 0) AS d FROM case_steps s
-      JOIN cases c ON c.id = s.case_id WHERE c.user_id = ? GROUP BY s.case_id`, req.user.id).map((x) => [x.case_id, [x.d, x.n]]));
-  res.render('portal/dashboard', { idSoon: require('../id-expiry').soon(req.user, require('../slots').todayDR()), nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), followed: require('../case-shares').sharedWith(req.user.id), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+      JOIN cases c ON c.id = s.case_id WHERE ${see} GROUP BY s.case_id`).map((x) => [x.case_id, [x.d, x.n]]));
+  res.render('portal/dashboard', { idSoon: require('../id-expiry').soon(req.user, require('../slots').todayDR()), nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), followed: require('../case-shares').sharedWith(req.user.id), companyOf: Object.fromEntries(require('../companies').forUser(req.user.id).map((x) => [x.id, x.name])), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
@@ -111,7 +111,10 @@ r.get('/casos/:id', ownCase, (req, res) => {
   const gov = govFees.get(c.service_id);
   const NEXT = require('../personal').NEXT, haveSvc = new Set(all('SELECT service_id FROM cases WHERE user_id = ?', c.user_id).map((x) => x.service_id));
   const nextServices = c.status === 'completed' ? (NEXT[c.service_id] || []).filter((id) => !haveSvc.has(id)).map((id) => services.byId[id]).filter(Boolean).slice(0, 2) : [];
-  res.render('portal/case', { title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  // A company case (src/companies.js): whose it is and who on the team opened it.
+  const company = c.company_id ? require('../companies').byId(c.company_id) : null;
+  const openedBy = company && c.user_id !== req.user.id ? (get('SELECT name FROM users WHERE id = ?', c.user_id) || {}).name : null;
+  res.render('portal/case', { company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
@@ -181,7 +184,7 @@ function checklistFor(c) {
 // what the firm sent (to sign or to keep), what the client delivered, and the documents made from templates.
 r.get('/documentos', (req, res) => {
   const leo = require('../leo-file');
-  const myCases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
+  const myCases = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} ORDER BY id DESC`);
   const byId = {}, missing = [];
   for (const row of myCases) {
     const c = cases.loadCase(row.id); if (!c) continue;
@@ -215,6 +218,65 @@ r.get('/buscar', (req, res) => {
   res.render('portal/search', { title: res.locals.tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen'), q, found: q ? os.search(req.user.id, q) : null, hl: os.highlight, services });
 });
 
+// Cuentas de empresa (src/companies.js): the company, its team, and the invitations. Administrators manage the team;
+// anyone may leave it. Cases opened for the company are the team's (ownCase).
+const coErr = {
+  name: ['Escriba el nombre de la empresa.', 'Enter the company name.', 'Geben Sie den Namen des Unternehmens ein.'],
+  rnc: ['El RNC tiene 9 dígitos (o la cédula 11). Revise el número, o déjelo en blanco.', 'An RNC has 9 digits (or a cédula 11). Check the number, or leave it blank.', 'Eine RNC hat 9 Ziffern (oder eine Cédula 11). Prüfen Sie die Nummer oder lassen Sie das Feld leer.'],
+  email: ['Escriba un correo electrónico válido.', 'Enter a valid email address.', 'Geben Sie eine gültige E-Mail-Adresse ein.'],
+  dup: ['Esa persona ya está en el equipo o ya tiene una invitación.', 'That person is already on the team or already has an invitation.', 'Diese Person ist schon im Team oder hat bereits eine Einladung.'],
+  many: ['El equipo ya tiene el máximo de personas. Quite a alguien antes de invitar.', 'The team already has the most people allowed. Remove someone before inviting.', 'Das Team hat bereits die Höchstzahl an Personen. Entfernen Sie jemanden, bevor Sie einladen.'],
+  'last-admin': ['El equipo necesita al menos un administrador. Nombre a otra persona administradora primero.', 'The team needs at least one administrator. Make someone else an administrator first.', 'Das Team braucht mindestens eine Person mit Verwaltungsrechten. Ernennen Sie zuerst jemand anderen.'],
+};
+const coFlash = (res, k) => res.flash('error', ...(coErr[k] || coErr.name));
+r.get('/empresa', (req, res) => {
+  const co = require('../companies');
+  const mine = co.forUser(req.user.id).map((x) => ({ ...x, team: co.members(x.id),
+    cases: all('SELECT id, ref, service_id, status, user_id FROM cases WHERE company_id = ? ORDER BY updated_at DESC', x.id) }));
+  res.render('portal/company', { title: res.locals.tr('Mi empresa', 'My company', 'Mein Unternehmen'), mine, services, max: co.MAX_MEMBERS });
+});
+r.post('/empresa', (req, res) => {
+  const out = require('../companies').create(req.user, req.body);
+  if (out.error) { coFlash(res, out.error); return res.redirect('/portal/empresa#crear'); }
+  res.flash('ok', 'Empresa creada. Ahora puede invitar a su equipo y abrir casos para la empresa.', 'Company created. You can now invite your team and open cases for the company.', 'Unternehmen angelegt. Sie können jetzt Ihr Team einladen und Fälle für das Unternehmen eröffnen.');
+  res.redirect('/portal/empresa#co-' + out.company.id);
+});
+const coAdmin = (req, res, next) => {
+  const co = require('../companies');
+  if (!co.isAdmin(req.params.cid, req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
+  req.company = co.byId(req.params.cid);
+  next();
+};
+r.post('/empresa/:cid/datos', coAdmin, (req, res) => {
+  const out = require('../companies').update(req.company.id, req.body);
+  if (out.error) coFlash(res, out.error);
+  else res.flash('ok', 'Datos de la empresa guardados.', 'Company details saved.', 'Unternehmensdaten gespeichert.');
+  res.redirect('/portal/empresa#co-' + req.company.id);
+});
+r.post('/empresa/:cid/invitar', coAdmin, (req, res) => {
+  const out = require('../companies').invite(req.company, req.user, req.body);
+  if (out.error) { coFlash(res, out.error); return res.redirect('/portal/empresa#co-' + req.company.id); }
+  notify(out.member.email, 'company_invite', { name: req.user.name.split(' ')[0], path: '/empresa/invitacion/' + out.member.token, lang: req.user.lang });
+  res.flash('ok', 'Invitación enviada a ' + out.member.email + '. Entrará al equipo cuando la acepte con ese correo.', 'Invitation sent to ' + out.member.email + '. They join the team when they accept it with that email.', 'Einladung an ' + out.member.email + ' gesendet. Die Person kommt ins Team, sobald sie mit dieser E-Mail-Adresse annimmt.');
+  res.redirect('/portal/empresa#co-' + req.company.id);
+});
+r.post('/empresa/:cid/miembros/:mid/rol', coAdmin, (req, res) => {
+  const out = require('../companies').setRole(req.company.id, req.params.mid, req.body.role);
+  if (out !== 'ok') coFlash(res, out === 'last-admin' ? out : 'name');
+  res.redirect('/portal/empresa#co-' + req.company.id);
+});
+// An administrator removes someone; anyone removes themself (leaves the team).
+r.post('/empresa/:cid/miembros/:mid/quitar', (req, res) => {
+  const co = require('../companies');
+  const me = co.membership(req.params.cid, req.user.id);
+  if (!me || (me.id !== Number(req.params.mid) && me.role !== 'admin')) return res.status(404).render('error', { title: '404', code: 404 });
+  const out = co.remove(me.company_id, req.params.mid);
+  if (out === 'last-admin') coFlash(res, out);
+  else if (me.id === Number(req.params.mid)) { res.flash('ok', 'Salió del equipo. Ya no verá los casos de la empresa.', 'You left the team. You will no longer see the company cases.', 'Sie haben das Team verlassen. Sie sehen die Fälle des Unternehmens nicht mehr.'); return res.redirect('/portal'); }
+  else res.flash('ok', 'Quitado del equipo. Ya no ve los casos de la empresa.', 'Removed from the team. They no longer see the company cases.', 'Aus dem Team entfernt. Die Person sieht die Fälle des Unternehmens nicht mehr.');
+  res.redirect('/portal/empresa#co-' + me.company_id);
+});
+
 // Recomendar Juris (src/referrals.js): the client's own link. No rewards; the client is never told who used it.
 r.get('/recomendar', (req, res) => {
   const code = require('../referrals').codeFor(req.user.id);
@@ -223,7 +285,7 @@ r.get('/recomendar', (req, res) => {
 });
 
 r.get('/pagos', (req, res) => {
-  const rows = all('SELECT * FROM cases WHERE user_id = ? AND quote_amount IS NOT NULL ORDER BY id DESC', req.user.id);
+  const rows = all(`SELECT * FROM cases c WHERE ${require('../companies').seeSql(req.user.id)} AND quote_amount IS NOT NULL ORDER BY id DESC`);
   const when = (caseId, kind) => { const e = get('SELECT created_at FROM case_events WHERE case_id = ? AND kind = ? ORDER BY id DESC LIMIT 1', caseId, kind); return e ? e.created_at : null; };
   const items = rows.map((c) => {
     const p = pay.plan(c), t = pay.tally(c);
@@ -578,7 +640,7 @@ r.get('/consultas/:id/recibo', ownConsult, (req, res) => {
 r.post('/factura', (req, res) => {
   const caseId = Number(req.body.case_id) || null, consultId = Number(req.body.consult_id) || null, part = Number(req.body.part) === 2 ? 2 : 1;
   let ok = false;
-  if (caseId) { const c = get('SELECT * FROM cases WHERE id = ? AND user_id = ?', caseId, req.user.id); ok = Boolean(c && billing.caseReceipts(c).some((x) => x.part === part)); }
+  if (caseId) { const c = get('SELECT * FROM cases WHERE id = ?', caseId); ok = Boolean(c && require('../companies').canUse(c, req.user.id) && billing.caseReceipts(c).some((x) => x.part === part)); }
   else if (consultId) { const k = get('SELECT * FROM consultations WHERE id = ? AND user_id = ?', consultId, req.user.id); ok = Boolean(k && billing.consultReceipt(k, firm.consultation.dop)); }
   const back = String(req.body.back || '').startsWith('/portal/') ? String(req.body.back) : '/portal/pagos';
   if (!ok) return res.redirect(back);
@@ -637,11 +699,11 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
 // Signature record: the owning client or the lawyer only.
 r.get('/archivos/:id/constancia', (req, res) => {
   const d = get(
-    `SELECT d.*, c.user_id, c.ref, c.id AS case_id, u.name AS client_name, u.email AS client_email
+    `SELECT d.*, c.user_id, c.company_id, c.ref, c.id AS case_id, u.name AS client_name, u.email AS client_email
        FROM documents d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id WHERE d.id = ?`,
     Number(req.params.id)
   );
-  if (!d || !d.signed_at || (req.user.role !== 'admin' && d.user_id !== req.user.id)) return res.status(404).render('error', { title: '404', code: 404 });
+  if (!d || !d.signed_at || (req.user.role !== 'admin' && !require('../companies').canUse(d, req.user.id))) return res.status(404).render('error', { title: '404', code: 404 });
   const back = `${req.user.role === 'admin' ? '/admin' : '/portal'}/casos/${d.case_id}#documentos`;
   res.render('signature', { title: res.locals.tr('Constancia de firma', 'Signature record', 'Unterschriftsnachweis'), d, back });
 });
@@ -649,9 +711,10 @@ r.get('/archivos/:id/constancia', (req, res) => {
 // Who may open a document: the owning client, the lawyer, or a person the client shared the case with
 // (except voice notes, payment receipts and invoices). null otherwise.
 function openable(req) {
-  const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
-  const viaShare = d && d.user_id !== req.user.id && !d.removed_at && !SHARED_HIDDEN.has(d.label) && require('../case-shares').access(d.case_id, req.user.id);
-  if (!d || (req.user.role !== 'admin' && !viaShare && (d.user_id !== req.user.id || d.removed_at))) return null;
+  const d = get('SELECT d.*, c.user_id, c.company_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
+  const mine = d && require('../companies').canUse(d, req.user.id);
+  const viaShare = d && !mine && !d.removed_at && !SHARED_HIDDEN.has(d.label) && require('../case-shares').access(d.case_id, req.user.id);
+  if (!d || (req.user.role !== 'admin' && !viaShare && (!mine || d.removed_at))) return null;
   return d;
 }
 

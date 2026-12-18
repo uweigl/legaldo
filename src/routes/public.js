@@ -107,6 +107,22 @@ r.get('/invitacion/:token', (req, res) => {
   res.status(share ? 200 : 404).render('invite', { title: res.locals.tr('Invitación', 'Invitation', 'Einladung'), share, state: share ? 'signin' : 'gone' });
 });
 
+// Cuentas de empresa (src/companies.js): the link in the team invitation. Signed in with the invited email, it joins.
+r.get('/empresa/invitacion/:token', (req, res) => {
+  const co = require('../companies');
+  const m = co.byToken(req.params.token);
+  const title = res.locals.tr('Invitación de empresa', 'Company invitation', 'Einladung eines Unternehmens');
+  if (req.user && m) {
+    const out = co.accept(m, req.user);
+    if (out === 'ok') {
+      res.flash('ok', 'Ya forma parte del equipo de ' + m.company_name + '. Sus casos están en su Oficina Digital.', 'You are now on the ' + m.company_name + ' team. Its cases are in your Digital Office.', 'Sie gehören jetzt zum Team von ' + m.company_name + '. Die Fälle finden Sie in Ihrem Digitalen Büro.');
+      return res.redirect('/portal/empresa');
+    }
+    return res.status(403).render('company-invite', { title, m, state: out });
+  }
+  res.status(m ? 200 : 404).render('company-invite', { title, m, state: m ? 'signin' : 'gone' });
+});
+
 // ---------- sign in / register ----------
 r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
@@ -239,6 +255,7 @@ const intakeView = (req, res, status, form, errors, extra = {}) =>
     intents: require('../personal').INTENTS,
     area: extra.area || '',
     existing: Boolean(extra.existing),
+    companies: req.user ? require('../companies').forUser(req.user.id) : [],
     allServices: Boolean(extra.allServices),
   });
 
@@ -247,9 +264,11 @@ r.get('/empezar', (req, res) => {
   const service = services.byId[asked] ? String(asked) : '';
   const area = services.areas.some((a) => a.id === req.query.area) ? String(req.query.area) : '';
   const form = { service };
+  // Opened from Mi empresa: the case is for that company (checked again when it is sent).
+  if (req.user && /^\d+$/.test(String(req.query.para || '')) && require('../companies').membership(req.query.para, req.user.id)) form.para = Number(req.query.para);
   // Opened from a renewal in the Oficina Digital (src/renewals.js): the case says what it renews.
   const rn = req.user && /^\d+$/.test(String(req.query.renueva || '')) && require('../db').get(`SELECT r.id, c.ref FROM case_renewals r JOIN cases c ON c.id = r.case_id
-    WHERE r.id = ? AND c.user_id = ? AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(req.query.renueva), req.user.id);
+    WHERE r.id = ? AND ${require('../companies').seeSql(req.user.id)} AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(req.query.renueva));
   if (rn) {
     form.renueva = rn.id;
     form.description = res.locals.tr(`Quiero renovar lo que Juris tramitó en mi caso ${rn.ref}.`, `I want to renew what Juris handled in my case ${rn.ref}.`, `Ich möchte verlängern, was Juris in meinem Fall ${rn.ref} erledigt hat.`);
@@ -258,7 +277,7 @@ r.get('/empezar', (req, res) => {
 });
 
 r.post('/empezar', (req, res) => {
-  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000), renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
+  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null, renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
   let errors = [];
   let account = null;
 
@@ -287,7 +306,7 @@ r.post('/empezar', (req, res) => {
     user = insertUser(account.v, account.password, req, res);
     sec.createSession(res, user.id);
   }
-  const id = cases.createCase(user, form.service, form.description);
+  const id = cases.createCase(user, form.service, form.description, req.user ? form.para : null);   // a company case only for a team member
   if (form.renueva && req.user) {
     const old = require('../db').get('SELECT case_id FROM case_renewals WHERE id = ?', form.renueva);
     if (require('../renewals').started(form.renueva, user.id, id) && old) cases.addEvent(old.case_id, 'renewal_started', { body: (require('../db').get('SELECT ref FROM cases WHERE id = ?', id) || {}).ref });

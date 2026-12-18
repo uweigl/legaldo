@@ -149,6 +149,11 @@ const T = {
     en: [(p) => `Tomorrow: a date on your case ${p.ref}`, (p) => `Tomorrow there is a date on your case ${p.ref}. The time and place are in your Digital Office.`],
     de: [(p) => `Morgen: ein Termin in Ihrem Fall ${p.ref}`, (p) => `Morgen ist ein Termin in Ihrem Fall ${p.ref}. Uhrzeit und Ort finden Sie in Ihrem Digitalen Büro.`],
   },
+  company_invite: {
+    es: [(p) => `${p.name} le invitó al equipo de una empresa en Juris`, (p) => `${p.name} le invitó a trabajar con su empresa en la Oficina Digital de Juris: verá los casos de la empresa y podrá trabajar en ellos. Para aceptar, entre con este mismo correo o cree su cuenta.`],
+    en: [(p) => `${p.name} invited you to a company team at Juris`, (p) => `${p.name} invited you to work with their company in the Juris Digital Office: you will see the company's cases and be able to work on them. To accept, sign in with this same email or create your account.`],
+    de: [(p) => `${p.name} hat Sie in das Team eines Unternehmens bei Juris eingeladen`, (p) => `${p.name} hat Sie eingeladen, im Digitalen Büro von Juris für das Unternehmen zu arbeiten: Sie sehen die Fälle des Unternehmens und können daran mitarbeiten. Melden Sie sich zum Annehmen mit genau dieser E-Mail-Adresse an oder erstellen Sie Ihr Konto.`],
+  },
   share_invite: {
     es: [(p) => `${p.name} le invitó a seguir un caso en Juris`, (p) => `${p.name} le invitó a seguir uno de sus casos en la Oficina Digital de Juris. Para aceptar, entre con este mismo correo o cree su cuenta.`],
     en: [(p) => `${p.name} invited you to follow a case at Juris`, (p) => `${p.name} invited you to follow one of their cases in the Juris Digital Office. To accept, sign in with this same email or create your account.`],
@@ -220,6 +225,11 @@ const outbox = []; // filled in tests only
 function notify(to, key, p = {}) {
   const t = T[key];
   if (!to || !t) return;
+  // A company case (src/companies.js): the client's notice goes to every active member of the team instead.
+  if (p.caseId && !p.team) {
+    const team = require('./companies').teamFor(p.caseId, to);
+    if (team) return void team.forEach((e) => notify(e, key, { ...p, team: true }));
+  }
   const u = get('SELECT id, role, lang, notice_prefs FROM users WHERE email = ?', to);
   const prefs = require('./notice-prefs');
   // German texts not written yet fall back to English

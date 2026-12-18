@@ -37,7 +37,7 @@ const daysLeft = (r, today = todayDR()) => Math.round((Date.parse(r.due_on + 'T1
 const forCase = (caseId) => all('SELECT * FROM case_renewals WHERE case_id = ? AND cancelled_at IS NULL ORDER BY due_on, id', caseId);
 // A client's renewals still to do (not started, not cancelled), soonest first; past ones stay until the lawyer closes them.
 const forUser = (userId) => all(`SELECT r.*, c.ref FROM case_renewals r JOIN cases c ON c.id = r.case_id
-  WHERE c.user_id = ? AND r.cancelled_at IS NULL AND r.started_case_id IS NULL ORDER BY r.due_on, r.id`, userId);
+  WHERE ${require('./companies').seeSql(userId)} AND r.cancelled_at IS NULL AND r.started_case_id IS NULL ORDER BY r.due_on, r.id`);
 // Every open renewal, for Leo's plan in the Despacho.
 const open = () => all(`SELECT r.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_renewals r JOIN cases c ON c.id = r.case_id
   JOIN users u ON u.id = c.user_id WHERE r.cancelled_at IS NULL AND r.started_case_id IS NULL ORDER BY r.due_on`);
@@ -58,8 +58,8 @@ const cancel = (caseId, id) => run('UPDATE case_renewals SET cancelled_at = ? WH
 
 // The client opened the intake from a renewal and sent it: the renewal is on its way, the notices stop.
 function started(renewalId, userId, newCaseId) {
-  const r = get(`SELECT r.id FROM case_renewals r JOIN cases c ON c.id = r.case_id WHERE r.id = ? AND c.user_id = ?
-    AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(renewalId), userId);
+  const r = get(`SELECT r.id FROM case_renewals r JOIN cases c ON c.id = r.case_id WHERE r.id = ? AND ${require('./companies').seeSql(userId)}
+    AND r.cancelled_at IS NULL AND r.started_case_id IS NULL`, Number(renewalId));
   if (!r) return false;
   run('UPDATE case_renewals SET started_case_id = ? WHERE id = ?', newCaseId, r.id);
   return true;

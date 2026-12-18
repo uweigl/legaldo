@@ -27,7 +27,7 @@ const forCase = (caseId) => all('SELECT * FROM case_dates WHERE case_id = ? AND 
 const ahead = (list) => list.filter((d) => d.on_date >= todayDR());
 function nextForUser(userId) {
   return all(`SELECT d.*, c.ref, c.id AS case_id FROM case_dates d JOIN cases c ON c.id = d.case_id
-    WHERE c.user_id = ? AND d.cancelled_at IS NULL AND d.on_date >= ? ORDER BY d.on_date, COALESCE(d.at_time, '99') LIMIT 3`, userId, todayDR());
+    WHERE ${require('./companies').seeSql(userId)} AND d.cancelled_at IS NULL AND d.on_date >= ? ORDER BY d.on_date, COALESCE(d.at_time, '99') LIMIT 3`, todayDR());
 }
 
 const dayParam = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !isNaN(Date.parse(v)) ? String(v) : null);

@@ -2004,3 +2004,65 @@ test('recomendar: a client’s link notes who recommended a new client, for the 
   assert.match(await (await law.get(`/admin/clientes/${ref.id}`)).text(), /Recomendó a 1 cliente/);
   assert.doesNotMatch(await (await a.get('/portal/recomendar')).text(), /recomendado@test/);
 });
+
+test('cuentas de empresa: the team shares the company cases and their notices, never personal ones; leaving ends access', async () => {
+  const { outbox } = require('../src/notify');
+  const a = browser();
+  const personal = (await a.post('/empezar', intake('co-admin@test.local'))).headers.get('location').split('#')[0];
+  await a.post('/portal/empresa', { name: 'Ferretería Ejemplo SRL', rnc: '1-01-1234' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM companies WHERE name = ?', 'Ferretería Ejemplo SRL').n, 0, 'an RNC has 9 digits');
+  await a.post('/portal/empresa', { name: 'Ferretería Ejemplo SRL', rnc: '1-01-12345-6' });
+  const co = get('SELECT * FROM companies WHERE name = ?', 'Ferretería Ejemplo SRL');
+  assert.equal(co.rnc, '101123456');
+  // invite a colleague
+  const sent = outbox.length;
+  await a.post(`/portal/empresa/${co.id}/invitar`, { name: 'Berta', email: 'co-berta@test.local', role: 'member' });
+  const mail = outbox.slice(sent).find((m) => m.key === 'company_invite');
+  assert.ok(mail && mail.to === 'co-berta@test.local');
+  const token = mail.url.split('/').pop();
+  const b = browser();
+  await b.post('/registro', { ...account('co-berta@test.local'), next: '/empresa/invitacion/' + token });
+  let r = await b.get('/empresa/invitacion/' + token);
+  assert.equal(r.status, 302);
+  assert.ok(get('SELECT accepted_at FROM company_members WHERE email = ? AND company_id = ?', 'co-berta@test.local', co.id).accepted_at);
+  // someone else cannot use the same invitation
+  const x = browser();
+  await x.post('/registro', account('co-outsider@test.local'));
+  assert.equal((await x.get('/empresa/invitacion/' + token)).status, 403);
+  // a case for the company; the intake offers the choice
+  assert.match(await (await a.get('/empezar?para=' + co.id)).text(), /Para Ferretería Ejemplo SRL/);
+  const caseUrl = (await a.post('/empezar', { service: 'srl', description: 'Necesitamos registrar la marca de la ferretería.', para: String(co.id), consent: 'on' })).headers.get('location').split('#')[0];
+  const cid = Number(caseUrl.split('/').pop());
+  assert.equal(get('SELECT company_id FROM cases WHERE id = ?', cid).company_id, co.id);
+  // the colleague sees and works on it; the outsider does not; the colleague never sees the personal case
+  r = await b.get(caseUrl);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /Ferretería Ejemplo SRL/);
+  assert.match(await (await b.get('/portal')).text(), new RegExp(`/portal/casos/${cid}`));
+  await b.post(`${caseUrl}/mensajes`, { body: 'MENSAJE-DE-BERTA' });
+  assert.ok(get('SELECT 1 AS x FROM messages WHERE case_id = ? AND body = ?', cid, 'MENSAJE-DE-BERTA'));
+  assert.equal((await b.get(personal)).status, 404);
+  assert.equal((await x.get(caseUrl)).status, 404);
+  // a client notice about the company case reaches the whole team
+  const before = outbox.length;
+  require('../src/notify').notify('co-admin@test.local', 'share_uploaded', { ref: 'X', caseId: cid });
+  assert.deepEqual(outbox.slice(before).map((m) => m.to).sort(), ['co-admin@test.local', 'co-berta@test.local']);
+  // a member cannot manage the team
+  await b.post(`/portal/empresa/${co.id}/invitar`, { name: 'Otro', email: 'co-otro@test.local' });
+  assert.equal(get('SELECT 1 AS x FROM company_members WHERE email = ?', 'co-otro@test.local'), undefined);
+  // the only administrator cannot leave while others remain
+  const me = get('SELECT id FROM company_members WHERE company_id = ? AND email = ?', co.id, 'co-admin@test.local');
+  await a.post(`/portal/empresa/${co.id}/miembros/${me.id}/quitar`);
+  assert.equal(get('SELECT removed_at FROM company_members WHERE id = ?', me.id).removed_at, null);
+  // removed: access ends at once, and the notices stop
+  const bm = get('SELECT id FROM company_members WHERE company_id = ? AND email = ?', co.id, 'co-berta@test.local');
+  await a.post(`/portal/empresa/${co.id}/miembros/${bm.id}/quitar`);
+  assert.equal((await b.get(caseUrl)).status, 404);
+  const after = outbox.length;
+  require('../src/notify').notify('co-admin@test.local', 'share_uploaded', { ref: 'X', caseId: cid });
+  assert.deepEqual(outbox.slice(after).map((m) => m.to), ['co-admin@test.local']);
+  // the lawyer sees whose case it is
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get(`/admin/casos/${cid}`)).text(), /Caso de la empresa/);
+});

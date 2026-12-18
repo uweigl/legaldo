@@ -98,7 +98,9 @@ r.get('/casos/:id', anyCase, (req, res) => {
   // A plan for the same service on another case, that this one can start from.
   const planFrom = c.steps.length ? null : get(`SELECT s.case_id, COUNT(*) AS n FROM case_steps s JOIN cases x ON x.id = s.case_id
                                                  WHERE x.service_id = ? AND x.id <> ? GROUP BY s.case_id ORDER BY s.case_id DESC LIMIT 1`, c.service_id, c.id);
-  res.render('admin/case', { title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
+  const company = c.company_id ? require('../companies').byId(c.company_id) : null;
+  const team = company ? require('../companies').members(company.id).filter((m) => m.accepted_at) : [];
+  res.render('admin/case', { company, team, title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
     shares: require('../case-shares').forCase(c.id), renewSuggest: require('../renewals').suggest(c.service_id), renewServices: require('../renewals').choices(c.service_id), services,
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
     caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),

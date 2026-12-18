@@ -39,7 +39,7 @@ function highlight(text, ws) {
 function search(userId, q) {
   const ws = words(q);
   if (!ws.length) return { words: ws, cases: [], messages: [], documents: [], more: false };
-  const myCases = all('SELECT id, ref, service_id, description, status, created_at FROM cases WHERE user_id = ? ORDER BY id DESC', userId);
+  const myCases = all(`SELECT id, ref, service_id, description, status, created_at FROM cases c WHERE ${require('./companies').seeSql(userId)} ORDER BY id DESC`);
   if (!myCases.length) return { words: ws, cases: [], messages: [], documents: [], more: false };
   const ids = myCases.map((c) => c.id), marks = ids.map(() => '?').join(',');
   const svcText = (c) => { const s = services.allById[c.service_id]; return s ? [s.name.es, s.name.en, s.name.de].join(' ') : ''; };

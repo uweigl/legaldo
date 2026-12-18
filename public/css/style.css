@@ -6152,3 +6152,17 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .ref-box input { width: 100%; min-width: 0; font-size: 0.95rem; }
 .ref-box .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; }
 .ref-notes li { margin-bottom: 0.4rem; }
+/* Cuentas de empresa */
+.co-card h3 { margin-top: 1.1rem; font-size: 1rem; }
+.co-cases, .co-team { list-style: none; padding: 0; margin: 0.4rem 0; }
+.co-cases li, .co-team li { padding: 0.5rem 0; border-top: 1px solid var(--line, #e3e6ec); }
+.co-team li { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
+.co-who { min-width: 0; overflow-wrap: anywhere; }
+.co-who small, .co-cases small { display: block; color: var(--muted, #5a6170); }
+.co-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.co-acts form { margin: 0; }
+.co-more { margin-top: 0.8rem; }
+.co-form { margin-top: 0.6rem; }
+.co-form select { max-width: 100%; }
+.co-line { margin: 0.3rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.pd-co { font-weight: 600; }
