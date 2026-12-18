@@ -5981,3 +5981,21 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .cpick-opt[aria-selected='true'] { font-weight: 600; color: var(--teal); }
 .cpick-opt[aria-selected='true']::after { content: '✓'; margin-left: auto; padding-left: 0.5rem; }
 .cpick-empty { margin: 0; padding: 0.8rem 0.9rem 1rem; color: var(--muted); }
+
+/* Narrow header (under 360px: small phones, or a phone with its page zoom or display size turned up). The
+   "Menú" word steps aside for ☰, and with the client's initials in the bar (or under 300px) so does the
+   wordmark, leaving the shield (both keep their names for screen readers),
+   and the gaps tighten, so the bar fits without sideways scrolling. */
+@media (max-width: 359px) {
+  .site-header .bar { gap: 0.3rem; }
+  .site-header .brand { flex: 0 1 auto; min-width: 0; }
+  .site-header .bar:has(.me-seal-link) .brand { gap: 0; }
+  .site-header .bar:has(.me-seal-link) .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header .nav-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header .nav-toggle-ico { display: inline; font-size: 1.2rem; line-height: 1; }
+  .site-header .nav-toggle { min-width: 44px; min-height: 44px; padding: 0.3rem 0.5rem; }
+  .site-header .find-btn, .site-header .lang-menu { margin-right: 0; }
+}
+@media (max-width: 299px) {
+  .site-header .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
