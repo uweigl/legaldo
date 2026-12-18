@@ -15,7 +15,7 @@ const services = require('../config/services');
 const svc = services.byId.srl;
 assert.match(svc.time.es, /d[ií]as laborables/);
 const kase = (o) => ({ id: 1, ref: 'LD-1', client_name: 'Ana', service_id: svc.id, service: svc, created_at: '2026-12-14T14:00:00Z', updated_at: '2026-12-14T14:00:00Z', lawyer_id: null, turn: 'me', ...o });
-const base = (o = {}) => ({ userId: 1, today: '2026-12-15', blocked: new Set(), consultations: [], reminders: [], cases: [], ...o });
+const base = (o = {}) => ({ userId: 1, today: '2026-12-15', blocked: new Set(['2026-01-01', '2027-01-01']), consultations: [], reminders: [], cases: [], ...o });
 
 test('working days skip weekends and days off; service times are read as deadlines', () => {
   assert.equal(work.addWorkdays('2026-12-18', 1), '2026-12-21');                         // Friday + 1 → Monday
@@ -81,4 +81,12 @@ test('Leo emails the morning plan once and warns half an hour before a timed rem
   assert.equal(mails.length, 2);
   for (const m of mails) { assert.doesNotMatch(m.text, /Audiencia secreta|LD-9/); }
   assert.ok(get('SELECT notified_at FROM reminders').notified_at);
+});
+
+test('Leo asks for the year’s holidays to be blocked while a bookable year has no blocked day, and never guesses them', () => {
+  const keys = (blocked, today = '2026-12-15') => work.allTasks(base({ today, blocked })).filter((t) => t.kind === 'holidays').map((t) => t.key);
+  assert.deepEqual(keys(new Set()), ['holidays:2026', 'holidays:2027']);          // the booking window reaches into January
+  assert.deepEqual(keys(new Set(['2026-12-25'])), ['holidays:2027']);
+  assert.deepEqual(keys(new Set(['2026-12-25', '2027-01-01'])), []);
+  assert.deepEqual(keys(new Set(), '2027-03-10'), ['holidays:2027']);
 });

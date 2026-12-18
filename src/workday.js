@@ -141,6 +141,18 @@ function renewalTasks(x) {
     href: `/admin/casos/${x.case_id}#renovacion`, due: addDays(x.due_on, -30), mins: 10, pri: 5 }];
 }
 
+// The official non-working days change every year (Ley 139-97 moves some of them), so Leo does not guess them:
+// while a year the booking page can reach has no blocked day at all, he asks a lawyer to block that year's holidays.
+function holidayTasks(today, blocked) {
+  const horizon = addDays(today, (firm.hours && firm.hours.horizonDays) || 30);
+  const years = [...new Set([today.slice(0, 4), horizon.slice(0, 4)])];
+  return years.filter((y) => ![...blocked].some((d) => d.startsWith(y + '-'))).map((y) => ({
+    key: `holidays:${y}`, kind: 'holidays', icon: '📅', who: '', href: '/admin/consultas#disponibilidad', due: today, mins: 5, pri: 3,
+    title: b(`Bloquee los días feriados de ${y} en Consultas, según el calendario oficial del Ministerio de Trabajo, para que no se ofrezcan a los clientes`,
+      `Block the ${y} public holidays in Consultations, from the Ministry of Labour's official calendar, so they are not offered to clients`),
+  }));
+}
+
 // Is this case this lawyer's? Unassigned cases belong to everyone.
 const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
 
@@ -152,6 +164,7 @@ function allTasks({ cases, consultations, reminders, renewals = [], userId, toda
   for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
   for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
   for (const x of renewals) if (isMine(x, userId)) out.push(...renewalTasks(x));
+  if (blocked instanceof Set) out.push(...holidayTasks(today, blocked));
   return out;
 }
 
