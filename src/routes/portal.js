@@ -206,6 +206,13 @@ r.get('/documentos', (req, res) => {
 
 // Mis pagos: every fee of every case, what is confirmed, what is being checked and what is due now,
 // plus the consultations. Amounts come from pay.plan (the same as the case page), never recomputed here.
+// Buscar en mi oficina (src/office-search.js): the client's own cases, messages and documents.
+r.get('/buscar', (req, res) => {
+  const os = require('../office-search');
+  const q = String(req.query.q || '').slice(0, 80);
+  res.render('portal/search', { title: res.locals.tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen'), q, found: q ? os.search(req.user.id, q) : null, hl: os.highlight, services });
+});
+
 r.get('/pagos', (req, res) => {
   const rows = all('SELECT * FROM cases WHERE user_id = ? AND quote_amount IS NOT NULL ORDER BY id DESC', req.user.id);
   const when = (caseId, kind) => { const e = get('SELECT created_at FROM case_events WHERE case_id = ? AND kind = ? ORDER BY id DESC LIMIT 1', caseId, kind); return e ? e.created_at : null; };

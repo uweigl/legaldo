@@ -1381,6 +1381,31 @@ test('renewals: the lawyer notes when a residency expires; the client sees it, g
   assert.ok(get('SELECT cancelled_at FROM case_renewals WHERE id = ?', y.id).cancelled_at);
 });
 
+test('search my office: the client finds words in their own cases, messages and documents, accent-blind, never another client\'s', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('busca@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  const other = browser();
+  const otherUrl = (await other.post('/empezar', { ...intake('otro-busca@test.local'), description: 'Necesito una notaría para firmar un poder especial.' })).headers.get('location').split('#')[0];
+  const { run } = require('../src/db');
+  const u = get('SELECT id FROM users WHERE email = ?', 'busca@test.local');
+  run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', id, u.id, 'Mañana llevo la copia de la Cédula a la Notaría <b>Pérez</b>.', new Date().toISOString());
+  run('INSERT INTO documents (case_id, uploader_id, original_name, stored_name, label, created_at) VALUES (?,?,?,?,?,?)', id, u.id, 'cedula-frente.pdf', 'x1.pdf', 'req:0', new Date().toISOString());
+  run('INSERT INTO documents (case_id, uploader_id, original_name, stored_name, label, created_at, removed_at) VALUES (?,?,?,?,?,?,?)', id, u.id, 'cedula-vieja.pdf', 'x2.pdf', 'req:0', new Date().toISOString(), new Date().toISOString());
+  const page = await (await c.get('/portal/buscar?q=notaria+cedula')).text();
+  assert.match(page, /<mark>Cédula<\/mark> a la <mark>Notaría<\/mark> &lt;b&gt;Pérez/);
+  assert.match(page, new RegExp(`href="/portal/casos/${id}#m\\d+"`));
+  assert.doesNotMatch(page, /poder especial/);
+  const docs = await (await c.get('/portal/buscar?q=CEDULA')).text();
+  assert.match(docs, /<mark>cedula<\/mark>-frente\.pdf/);
+  assert.doesNotMatch(docs, /cedula-vieja/);
+  assert.match(await (await c.get('/portal/buscar?q=SRL')).text(), new RegExp(`href="/portal/casos/${id}"`));
+  assert.match(await (await c.get('/portal/buscar?q=zzzqqq')).text(), /No encontramos/);
+  assert.match(await (await other.get('/portal/buscar?q=notaria')).text(), new RegExp(`href="${otherUrl}"`));
+  assert.doesNotMatch(await (await other.get('/portal/buscar?q=cedula')).text(), /cedula-frente|Pérez/);
+  assert.match(await (await c.get('/portal')).text(), /href="\/portal\/buscar"/);
+});
+
 test('en trámite: the lawyer notes the file is with an outside office; the case waits on it, the client sees where, Leo plans a follow-up', async () => {
   const c = browser();
   const caseUrl = (await c.post('/empezar', intake('tramite@test.local'))).headers.get('location').split('#')[0];

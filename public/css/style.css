@@ -6049,3 +6049,16 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .msg-voice audio { width: 100%; max-width: 22rem; height: 40px; }
 @media (prefers-reduced-motion: no-preference) { .voice-rec.is-rec .voice-state::first-letter { animation: rec-blink 1s steps(2) infinite; } }
 @keyframes rec-blink { 50% { opacity: .2; } }
+
+/* Buscar en mi oficina (src/office-search.js) */
+.osr-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0.4rem; }
+.osr-form input[type='search'] { flex: 1 1 12rem; min-width: 0; }
+.osr-form .btn { flex: none; }
+.osr-count { font-weight: 600; margin: 1rem 0 0.4rem; }
+.osr-h { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
+.osr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.osr-list a { display: grid; gap: 0.2rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+.osr-list a:hover, .osr-list a:focus-visible { border-color: var(--gold); }
+.osr-list small { color: var(--muted, #5a6472); }
+.osr-list mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
+.osr-none { margin-top: 1rem; }

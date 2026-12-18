@@ -1,0 +1,41 @@
+<%- include('../partials/top') %>
+<%# Buscar en mi oficina (GET /portal/buscar, src/office-search.js). Results are the client's own; hl() escapes. %>
+<% const svcName = (c) => { const s = services.allById[c.service_id]; return s ? L(s.name) : c.ref; };
+   const n = found ? found.cases.length + found.messages.length + found.documents.length : 0; %>
+<section class="wrap section md-page osr-page">
+  <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <h1>🔎 <%= tr('Buscar en mi oficina', 'Search my office', 'In meinem Büro suchen') %></h1>
+  <form method="get" action="/portal/buscar" class="osr-form" role="search">
+    <label for="osr-q" class="sr-only"><%= tr('Qué busca', 'What you are looking for', 'Wonach Sie suchen') %></label>
+    <input id="osr-q" type="search" name="q" value="<%= q %>" maxlength="80" autocomplete="off" placeholder="<%= tr('Una palabra: cédula, notaría, contrato…', 'A word: ID, notary, contract…', 'Ein Wort: Ausweis, Notar, Vertrag…') %>"<%= q ? '' : ' autofocus' %>>
+    <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+  </form>
+  <p class="hint"><%= tr('Busca en sus casos, en sus mensajes con ' + firm.name + ' y en los nombres de sus documentos. Solo usted ve estos resultados.', 'Searches your cases, your messages with ' + firm.name + ' and the names of your documents. Only you see these results.', 'Sucht in Ihren Fällen, in Ihren Nachrichten mit ' + firm.name + ' und in den Namen Ihrer Dokumente. Nur Sie sehen diese Ergebnisse.') %></p>
+
+  <% if (found && !found.words.length) { %>
+    <p class="panel osr-none"><%= tr('Escriba al menos una palabra de dos letras.', 'Type at least one word of two letters.', 'Geben Sie mindestens ein Wort mit zwei Buchstaben ein.') %></p>
+  <% } else if (found && !n) { %>
+    <p class="panel osr-none"><%= tr('No encontramos «' + q + '» en su oficina. Pruebe con otra palabra o pregúntele a Leo.', 'We did not find “' + q + '” in your office. Try another word or ask Leo.', '„' + q + '“ wurde in Ihrem Büro nicht gefunden. Versuchen Sie ein anderes Wort oder fragen Sie Leo.') %></p>
+  <% } else if (found) { %>
+    <p class="osr-count" role="status"><%= n === 1 ? tr('1 resultado', '1 result', '1 Ergebnis') : tr(n + ' resultados', n + ' results', n + ' Ergebnisse') %><%= found.more ? ' · ' + tr('se muestran los más recientes', 'showing the most recent', 'die neuesten werden gezeigt') : '' %></p>
+    <% if (found.cases.length) { %>
+    <h2 class="osr-h">📁 <%= tr('Casos', 'Cases', 'Fälle') %></h2>
+    <ul class="osr-list">
+      <% found.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%- hl(svcName(c), found.words) %></strong><small><%- hl(c.ref, found.words) %> · <%= fmtDate(c.created_at) %></small><span><%- hl(c.description.slice(0, 160), found.words) %></span></a></li><% }) %>
+    </ul>
+    <% } %>
+    <% if (found.messages.length) { %>
+    <h2 class="osr-h">💬 <%= tr('Mensajes', 'Messages', 'Nachrichten') %></h2>
+    <ul class="osr-list">
+      <% found.messages.forEach((m) => { const c = found.refOf[m.case_id]; %><li><a href="/portal/casos/<%= m.case_id %>#m<%= m.id %>"><small><%= m.role === 'admin' ? firm.name : tr('Usted', 'You', 'Sie') %> · <%= fmtDate(m.created_at) %> · <%= c.ref %></small><span><%- hl(m.snippet, found.words) %></span></a></li><% }) %>
+    </ul>
+    <% } %>
+    <% if (found.documents.length) { %>
+    <h2 class="osr-h">📄 <%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
+    <ul class="osr-list">
+      <% found.documents.forEach((d) => { const c = found.refOf[d.case_id]; %><li><a href="/portal/archivos/<%= d.id %>"><strong><%- hl(d.original_name, found.words) %></strong><small><%= fmtDate(d.created_at) %> · <%= c.ref %></small></a></li><% }) %>
+    </ul>
+    <% } %>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>
