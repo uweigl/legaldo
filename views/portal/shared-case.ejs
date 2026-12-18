@@ -55,7 +55,7 @@
     <% if (docs.length) { %>
     <h3 class="osr-h"><%= tr('En el caso', 'In the case', 'Im Fall') %> · <%= docs.length %></h3>
     <ul class="osr-list"><% docs.forEach((d) => { const ext = (d.original_name.match(/\.[^.]+$/) || [''])[0].toLowerCase(); %>
-      <li><a href="/portal/archivos/<%= d.id %><%= VIEWABLE[ext] ? '?ver=1' : '' %>"><strong><%= d.original_name %></strong><small><%= fmtDate(d.created_at) %> · <%= d.uploader_role === 'admin' ? firm.name : tr('cliente', 'client', 'Mandant') %></small></a></li>
+      <li class="shr-doc"><%- include('../partials/doc-thumb', { d, fallback: '' }) %><a href="/portal/archivos/<%= d.id %><%= VIEWABLE[ext] ? '?ver=1' : '' %>"<%- docPreview(d).can ? ' data-dv="' + d.id + '" data-dv-n="' + docPreview(d).pages + '" data-dv-name="' + escapeAttr(d.original_name) + '"' : '' %>><strong><%= d.original_name %></strong><small><%= fmtDate(d.created_at) %> · <%= d.uploader_role === 'admin' ? firm.name : tr('cliente', 'client', 'Mandant') %></small></a></li>
     <% }) %></ul>
     <% } else if (!missing.length) { %><p class="empty"><%= tr('Todavía no hay documentos.', 'No documents yet.', 'Noch keine Dokumente.') %></p><% } %>
   </section>

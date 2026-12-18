@@ -190,7 +190,7 @@ r.get('/documentos', (req, res) => {
     if (items.length) missing.push({ c, items });
   }
   const docs = myCases.length ? all(
-    `SELECT d.id, d.case_id, d.original_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, u.role AS uploader_role
+    `SELECT d.id, d.case_id, d.original_name, d.stored_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, u.role AS uploader_role
        FROM documents d JOIN users u ON u.id = d.uploader_id
       WHERE d.case_id IN (${myCases.map(() => '?').join(',')}) AND d.removed_at IS NULL AND d.label IS NOT 'voice' ORDER BY d.id DESC`,
     ...myCases.map((c) => c.id)
@@ -597,12 +597,30 @@ r.get('/archivos/:id/constancia', (req, res) => {
   res.render('signature', { title: res.locals.tr('Constancia de firma', 'Signature record', 'Unterschriftsnachweis'), d, back });
 });
 
+// Who may open a document: the owning client, the lawyer, or a person the client shared the case with
+// (except voice notes, payment receipts and invoices). null otherwise.
+function openable(req) {
+  const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
+  const viaShare = d && d.user_id !== req.user.id && !d.removed_at && !SHARED_HIDDEN.has(d.label) && require('../case-shares').access(d.case_id, req.user.id);
+  if (!d || (req.user.role !== 'admin' && !viaShare && (d.user_id !== req.user.id || d.removed_at))) return null;
+  return d;
+}
+
+// The picture of one page, for the previews and the full-screen viewer (src/previews.js). ?t=1: the small one.
+r.get('/archivos/:id/vista', (req, res) => {
+  const d = openable(req);
+  if (!d) return res.status(404).end();
+  require('../previews').page(d, Math.max(1, Number(req.query.p) || 1), req.query.t ? 'thumb' : 'page', (pic) => {
+    if (!pic) return res.status(404).end();
+    res.set({ 'Content-Type': pic.type, 'Content-Disposition': 'inline', 'Content-Security-Policy': "default-src 'none'", 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' });
+    res.sendFile(pic.file, { headers: { 'Content-Type': pic.type } });
+  });
+});
+
 // Document download: the owning client or the lawyer only.
 r.get('/archivos/:id', (req, res) => {
-  const d = get('SELECT d.*, c.user_id FROM documents d JOIN cases c ON c.id = d.case_id WHERE d.id = ?', Number(req.params.id));
-  // A person the client shared the case with may open its documents, except voice notes, payment receipts and invoices.
-  const viaShare = d && d.user_id !== req.user.id && !d.removed_at && !SHARED_HIDDEN.has(d.label) && require('../case-shares').access(d.case_id, req.user.id);
-  if (!d || (req.user.role !== 'admin' && !viaShare && (d.user_id !== req.user.id || d.removed_at))) return res.status(404).render('error', { title: '404', code: 404 });
+  const d = openable(req);
+  if (!d) return res.status(404).render('error', { title: '404', code: 404 });
   const file = path.join(UPLOAD_DIR, path.basename(d.stored_name));
   // ?ver=1 shows PDFs and photos inside our own pages. The type comes from our list, never from the upload,
   // and the response may run nothing and load nothing.

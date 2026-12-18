@@ -16,13 +16,13 @@
   const empty = !missing.length && !toSign.length && !fromFirm.length && !mine.length && !made.length;
   const fileRow = (d, extra) => { %>
     <li class="md-file">
-      <span class="md-ico" aria-hidden="true"><%= /\.pdf$/i.test(d.original_name) ? '📕' : /\.(jpe?g|png|webp|heic)$/i.test(d.original_name) ? '🖼️' : '📄' %></span>
+      <%- include('../partials/doc-thumb', { d, fallback: '<span class="md-ico" aria-hidden="true">' + (/\.pdf$/i.test(d.original_name) ? '📕' : /\.(jpe?g|png|webp|heic)$/i.test(d.original_name) ? '🖼️' : '📄') + '</span>' }) %>
       <span class="md-t">
         <strong><%= d.original_name %></strong>
         <small><%= extra %> · <a href="/portal/casos/<%= d.case_id %>#documentos"><%= caseName(d.case_id) %></a> · <%= fmtDate(d.created_at) %><% if (d.size) { %> · <%= fileSize(d.size) %><% } %></small>
       </span>
       <span class="md-acts">
-        <% if (canView(d)) { %><a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener"><%= tr('Ver', 'View', 'Ansehen') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
+        <% if (canView(d)) { %><a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener"<%- docPreview(d).can ? ' data-dv="' + d.id + '" data-dv-n="' + docPreview(d).pages + '" data-dv-name="' + escapeAttr(d.original_name) + '"' : '' %>><%= tr('Ver', 'View', 'Ansehen') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
         <a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>" download><%= tr('Descargar', 'Download', 'Herunterladen') %><span class="sr-only"> <%= d.original_name %></span></a>
       </span>
     </li>

@@ -337,8 +337,8 @@
         <ul class="file-list">
           <% c.documents.forEach((d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; const slotItem = /^req:\d+$/.test(d.label || '') ? checklist.find((x) => x.i === Number(d.label.slice(4))) : null, slot = slotItem ? slotItem.label : null; %>
             <li class="file <%= d.label === 'payment' && c.payment_status === 'reported' ? 'file-attn' : '' %>">
-              <span class="file-icon file-<%= kind %>" aria-hidden="true"><%= tag %></span>
-              <span class="file-info"><a href="/portal/archivos/<%= d.id %>"><%= d.original_name %></a>
+              <%- include('../partials/doc-thumb', { d, fallback: '<span class="file-icon file-' + kind + '" aria-hidden="true">' + tag + '</span>' }) %>
+              <span class="file-info"><a href="/portal/archivos/<%= d.id %>"<%- docPreview(d).can ? ' data-dv="' + d.id + '" data-dv-n="' + docPreview(d).pages + '" data-dv-name="' + escapeAttr(d.original_name) + '"' : '' %>><%= d.original_name %></a>
                 <small><%= fromFirm ? '⚖️ ' + tr('De la firma', 'From the firm') : d.label === 'payment' ? '💳 ' + tr('Comprobante de pago', 'Proof of payment') : '👤 ' + (slot ? L(slot) : tr('Del cliente', 'From the client')) %> · <%= fileSize(d.size) %> · <%= fmtDate(d.created_at) %></small>
                 <% if (d.sign_requested && d.signed_at) { %><small>✅ <%= tr('Firmado el', 'Signed on') %> <%= fmtDate(d.signed_at) %> · <a href="/portal/archivos/<%= d.id %>/constancia"><%= tr('Ver constancia', 'View record') %></a></small>
                 <% } else if (d.sign_requested) { %><small>✍️ <%= tr('Pendiente de firma del cliente', 'Awaiting the client’s signature') %></small><% } %>

@@ -4150,3 +4150,96 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   };
   open(); addEventListener('hashchange', open);
 })();
+
+// Full-screen document viewer: a tap on a preview ([data-dv], views/partials/doc-thumb.ejs) shows the document
+// over the blurred page, one page at a time, drawn by our own server (/portal/archivos/:id/vista, src/previews.js).
+// Turn pages with the arrows, the keyboard or a swipe; rotate; tap the page to zoom; download the file.
+(function () {
+  var doc = document, T = window.ldT, box, img, stage, nameEl, countEl, prev, next, dl, state = null, back = null;
+  var btn = function (cls, label, text) { var b = doc.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.title = label; b.textContent = text; return b; };
+  var build = function () {
+    box = doc.createElement('div'); box.className = 'dv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.hidden = true;
+    var bar = doc.createElement('div'); bar.className = 'dv-bar';
+    nameEl = doc.createElement('strong'); nameEl.className = 'dv-name';
+    countEl = doc.createElement('span'); countEl.className = 'dv-count'; countEl.setAttribute('aria-live', 'polite');
+    var rot = btn('dv-btn dv-rot', T('Girar la página', 'Rotate the page', 'Seite drehen'), '⟳');
+    dl = doc.createElement('a'); dl.className = 'dv-btn dv-dl'; dl.setAttribute('download', ''); dl.textContent = '⬇'; var dlt = doc.createElement('span'); dlt.className = 'dv-dl-t'; dlt.textContent = T('Descargar', 'Download', 'Herunterladen'); dl.append(dlt); dl.title = dlt.textContent;
+    var x = btn('dv-btn dv-x', T('Cerrar', 'Close', 'Schließen'), '✕');
+    bar.append(nameEl, countEl, rot, dl, x);
+    stage = doc.createElement('div'); stage.className = 'dv-stage';
+    img = doc.createElement('img'); img.className = 'dv-img'; img.alt = '';
+    var msg = doc.createElement('p'); msg.className = 'dv-msg'; msg.textContent = T('No se pudo mostrar esta página. Puede descargar el archivo.', 'This page could not be shown. You can download the file.', 'Diese Seite konnte nicht angezeigt werden. Sie können die Datei herunterladen.');
+    stage.append(img, msg);
+    prev = btn('dv-nav dv-prev', T('Página anterior', 'Previous page', 'Vorherige Seite'), '‹');
+    next = btn('dv-nav dv-next', T('Página siguiente', 'Next page', 'Nächste Seite'), '›');
+    box.append(bar, stage, prev, next);
+    doc.body.append(box);
+    x.addEventListener('click', close);
+    rot.addEventListener('click', function () { state.rot = (state.rot + 90) % 360; fit(); });
+    prev.addEventListener('click', function () { go(state.p - 1); });
+    next.addEventListener('click', function () { go(state.p + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target === stage) close(); });
+    img.addEventListener('click', function () { stage.classList.toggle('dv-zoom'); fit(); });
+    img.addEventListener('load', function () { stage.classList.remove('dv-loading', 'dv-fail'); fit(); });
+    img.addEventListener('error', function () { stage.classList.remove('dv-loading'); stage.classList.add('dv-fail'); });
+    var sx = null, sy = 0;
+    stage.addEventListener('touchstart', function (e) { if (e.touches.length === 1 && !stage.classList.contains('dv-zoom')) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (sx == null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(state.p + (dx < 0 ? 1 : -1));
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (!state) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(state.p + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(state.p - 1); }
+      else if (e.key === 'Tab') {   // keep the focus inside the viewer
+        var f = [].slice.call(box.querySelectorAll('button:not([hidden]), a[href]')).filter(function (el) { return el.offsetParent; });
+        if (!f.length) return;
+        if (e.shiftKey && doc.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && doc.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    addEventListener('resize', function () { if (state) fit(); });
+  };
+  // the page fills the screen whichever way it is turned
+  var fit = function () {
+    if (!state || !img.naturalWidth) return;
+    var turned = state.rot % 180 !== 0, zoom = stage.classList.contains('dv-zoom');
+    var w = stage.clientWidth - 16, h = stage.clientHeight - 16, iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = zoom ? Math.max(1, Math.min(w / iw, h / ih) * 2) : Math.min(w / (turned ? ih : iw), h / (turned ? iw : ih));
+    img.style.width = Math.round(iw * s) + 'px'; img.style.height = Math.round(ih * s) + 'px';
+    img.style.transform = state.rot ? 'rotate(' + state.rot + 'deg)' : '';
+    img.style.margin = turned ? Math.round((iw - ih) * s / 2) + 'px ' + Math.round((ih - iw) * s / 2) + 'px' : '';
+  };
+  var src = function (p) { return '/portal/archivos/' + state.id + '/vista?p=' + p; };
+  var go = function (p) {
+    if (!state || p < 1 || p > state.n) return;
+    state.p = p; state.rot = 0; stage.classList.remove('dv-zoom', 'dv-fail'); stage.classList.add('dv-loading');
+    img.src = src(p);
+    countEl.textContent = state.n > 1 ? T('Página ' + p + ' de ' + state.n, 'Page ' + p + ' of ' + state.n, 'Seite ' + p + ' von ' + state.n) : '';
+    prev.hidden = state.n < 2 || p === 1; next.hidden = state.n < 2 || p === state.n;
+    if (p < state.n) { var pre = new Image(); pre.src = src(p + 1); }
+  };
+  var open = function (a) {
+    if (!box) build();
+    back = a;
+    state = { id: a.getAttribute('data-dv'), n: Math.max(1, Number(a.getAttribute('data-dv-n')) || 1), p: 1, rot: 0 };
+    nameEl.textContent = a.getAttribute('data-dv-name') || '';
+    box.setAttribute('aria-label', nameEl.textContent);
+    dl.href = '/portal/archivos/' + state.id;
+    box.hidden = false; doc.documentElement.classList.add('dv-open');
+    go(1);
+    box.querySelector('.dv-x').focus();
+  };
+  var close = function () {
+    if (!state) return;
+    state = null; box.hidden = true; img.removeAttribute('src'); doc.documentElement.classList.remove('dv-open');
+    if (back && back.focus) back.focus();
+  };
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-dv]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault(); open(a);
+  });
+})();

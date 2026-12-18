@@ -134,6 +134,8 @@ app.use((req, res, next) => {
   res.locals.payTally = pay.tally;
   res.locals.paySplit = pay.listed;
   res.locals.payHalf = pay.half;
+  res.locals.docPreview = (d) => require('./src/previews').info(d);
+  res.locals.escapeAttr = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   res.locals.paySplitFor = (c) => pay.splits(require('./config/services').allById[c.service_id], c.quote_amount);
   res.locals.payOptions = (c) => pay.options(c, require('./config/services').allById[c.service_id]);
   res.locals.payCanChoose = (c) => pay.canChoose(c, require('./config/services').allById[c.service_id]);

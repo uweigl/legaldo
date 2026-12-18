@@ -1825,3 +1825,22 @@ test('pay all or half: the client chooses at hire and can change it until a paym
   await c.post(`${url}/forma-de-pago`, { pay: 'full' });                 // too late: a receipt is in
   assert.equal(row().pay_split, 1);
 });
+
+test('document previews: the page picture is served only to who may open the file, and the lists show it', async () => {
+  const a = browser();
+  const res = await a.post('/empezar', intake('preview@test.local'));
+  const url = res.headers.get('location'), id = url.split('/').pop();
+  const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(30, 7), Buffer.from([0xff, 0xd9])]).toString('latin1');
+  await a.upload(`${url}/documentos`, 'foto.jpg', jpg);
+  const doc = get('SELECT id FROM documents WHERE case_id = ? ORDER BY id DESC', id);
+  let r = await a.get(`/portal/archivos/${doc.id}/vista?t=1`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /image\/jpeg/);
+  assert.match(r.headers.get('content-security-policy'), /default-src 'none'/);
+  const html = await (await a.get(url)).text();
+  assert.match(html, new RegExp(`class="doc-thumb" href="/portal/archivos/${doc.id}" data-dv="${doc.id}" data-dv-n="1"`));
+  const b = browser();
+  await b.post('/empezar', intake('stranger@test.local'));
+  r = await b.get(`/portal/archivos/${doc.id}/vista?t=1`);
+  assert.equal(r.status, 404);
+});

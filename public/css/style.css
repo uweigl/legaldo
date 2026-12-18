@@ -6090,3 +6090,34 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .shr-form input:not([type='checkbox']) { width: 100%; }
 .shr-ref { font-size: 0.6em; color: var(--muted, #5a6472); font-weight: 500; }
 .inv-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Document previews and the full-screen viewer (views/partials/doc-thumb.ejs, public/js/app.js) */
+.doc-thumb { position: relative; flex: 0 0 auto; display: block; width: 48px; height: 64px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 1px 3px rgba(0, 20, 50, 0.15); }
+.doc-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.doc-thumb:hover, .doc-thumb:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.doc-thumb-n { position: absolute; right: 2px; bottom: 2px; min-width: 1.2rem; padding: 0 0.25rem; border-radius: 999px; background: var(--teal); color: #fff; font-size: 0.7rem; font-weight: 700; text-align: center; line-height: 1.2rem; }
+.shr-doc { display: flex; align-items: center; gap: 0.6rem; }
+.dv-open, .dv-open body { overflow: hidden; }
+.dv-open body > *:not(.dv) { filter: blur(6px); }
+.dv { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto 1fr; background: rgba(8, 18, 38, 0.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; }
+.dv[hidden] { display: none; }
+.dv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.6rem 0.8rem; background: rgba(0, 0, 0, 0.35); }
+.dv-name { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; font-size: 0.95rem; }
+.dv-count { font-size: 0.85rem; opacity: 0.85; }
+.dv-btn { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; min-width: 40px; justify-content: center; padding: 0 0.7rem; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font: inherit; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+.dv-btn:hover, .dv-btn:focus-visible { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.dv-stage { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; touch-action: pan-y pinch-zoom; }
+.dv-stage.dv-zoom { overflow: auto; align-items: flex-start; justify-content: flex-start; touch-action: auto; }
+.dv-img { display: block; max-width: none; background: #fff; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); cursor: zoom-in; transition: transform 0.2s ease; }
+.dv-zoom .dv-img { cursor: zoom-out; }
+.dv-loading .dv-img { opacity: 0.35; }
+.dv-msg { display: none; max-width: 22rem; text-align: center; }
+.dv-fail .dv-img { display: none; }
+.dv-fail .dv-msg { display: block; }
+.dv-nav { position: absolute; top: 50%; width: 48px; height: 64px; margin-top: -32px; border: 0; border-radius: 12px; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 2.2rem; line-height: 1; cursor: pointer; }
+.dv-nav:hover, .dv-nav:focus-visible { background: rgba(0, 0, 0, 0.7); }
+.dv-prev { left: 6px; }
+.dv-next { right: 6px; }
+.dv-nav[hidden] { display: none; }
+@media (max-width: 359px) { .dv-dl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .dv-bar { padding: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .dv-img { transition: none; } }
