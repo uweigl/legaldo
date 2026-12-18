@@ -48,6 +48,7 @@
     </div>
   </div>
   <p class="hint call-privacy">🔒 <%= tr('La imagen y el sonido viajan cifrados de un dispositivo al otro. LeoDO no graba ni guarda la llamada.', 'Picture and sound travel encrypted from one device to the other. LeoDO does not record or keep the call.', 'Bild und Ton werden verschlüsselt von Gerät zu Gerät übertragen. LeoDO zeichnet den Anruf nicht auf und speichert ihn nicht.') %></p>
+  <% if (isLawyer) { %><p class="hint call-privacy"><a href="/admin/prueba-video"><%= tr('¿Problemas para conectar? Probar videollamadas', 'Trouble connecting? Test video calls') %></a></p><% } %>
   <% if (isLawyer && !k) { %>
     <form method="post" action="/sala/<%= x.token %>/terminar" class="call-end-all"><%- csrfField %><button class="link" type="submit"><%= tr('Cerrar esta sala para ambos', 'Close this room for both') %></button></form>
   <% } %>

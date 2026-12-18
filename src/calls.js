@@ -5,19 +5,34 @@
 // the two browsers find each other, and keeps who may enter each room: the room's client and the firm's lawyers.
 //
 // To find a path between two devices behind home routers, browsers ask a STUN server for their public address
-// (no picture, sound or text goes there). Some networks also need a TURN relay, which forwards the encrypted
-// stream. Both are configurable: ICE_SERVERS (JSON, as RTCPeerConnection expects), or STUN_URL plus
-// TURN_URL / TURN_USER / TURN_PASS for the firm's own relay.
+// (no picture, sound or text goes there). Some networks (strict offices, some mobile carriers) also need a TURN
+// relay, which forwards the still-encrypted stream. None is set up today; if one is added later, these settings use it:
+//   TURN_URL     e.g. "turn:turn.example.com:3478?transport=udp,turn:turn.example.com:3478?transport=tcp"
+//   TURN_SECRET  the relay's static-auth-secret: each room page gets a username and password valid for a few
+//                hours (coturn's "TURN REST API"), so no lasting password is ever in a web page.
+//   TURN_USER / TURN_PASS  a fixed account instead, if the relay is set up that way.
+// STUN_URL replaces the default STUN server; ICE_SERVERS (JSON, as RTCPeerConnection expects) replaces it all.
 const crypto = require('crypto');
 const { get, all, run, now } = require('./db');
 
 const KINDS = ['hello', 'offer', 'answer', 'ice', 'bye'];
 const ACTIVE_HOURS = 3;
+const TURN_HOURS = 8;
 
-function iceServers() {
+function turnCredentials(userId, secret = process.env.TURN_SECRET, nowMs = Date.now()) {
+  const username = `${Math.floor(nowMs / 1000) + TURN_HOURS * 3600}:${userId}`;
+  const credential = crypto.createHmac('sha1', secret).update(username).digest('base64');
+  return { username, credential };
+}
+
+function iceServers(user) {
   if (process.env.ICE_SERVERS) { try { const x = JSON.parse(process.env.ICE_SERVERS); if (Array.isArray(x)) return x; } catch (e) { /* fall through */ } }
-  const list = [{ urls: (process.env.STUN_URL || 'stun:stun.cloudflare.com:3478').split(',').map((s) => s.trim()).filter(Boolean) }];
-  if (process.env.TURN_URL) list.push({ urls: process.env.TURN_URL.split(',').map((s) => s.trim()), username: process.env.TURN_USER || '', credential: process.env.TURN_PASS || '' });
+  const urls = (v) => String(v || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const list = [{ urls: urls(process.env.STUN_URL || 'stun:stun.cloudflare.com:3478') }];
+  if (process.env.TURN_URL) {
+    const cred = process.env.TURN_SECRET ? turnCredentials(user ? user.id : 0) : { username: process.env.TURN_USER || '', credential: process.env.TURN_PASS || '' };
+    list.push({ urls: urls(process.env.TURN_URL), ...cred });
+  }
   return list;
 }
 
@@ -94,4 +109,4 @@ setInterval(() => {
   for (const [id, m] of presence) { for (const [u, x] of m) if (Date.now() - x.at > 60000) m.delete(u); if (!m.size) presence.delete(id); }
 }, 10 * 60e3).unref();
 
-module.exports = { iceServers, byToken, canJoin, isActive, forConsultation, forCase, liveFor, here, otherHere, signal, signalsFor, end, KINDS };
+module.exports = { iceServers, turnCredentials, byToken, canJoin, isActive, forConsultation, forCase, liveFor, here, otherHere, signal, signalsFor, end, KINDS };

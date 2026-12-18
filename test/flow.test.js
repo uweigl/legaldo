@@ -1160,3 +1160,21 @@ test('built-in video calls: the lawyer opens a room from a case, only that clien
   assert.equal((await law.get(`/sala/consulta/${k}`)).headers.get('location'), kr);
   assert.equal((await other.get(`/sala/consulta/${k}`)).status, 404);
 });
+
+test('video calls: short-lived relay passwords follow the TURN REST format, and the check page is for lawyers only', async () => {
+  const crypto = require('node:crypto');
+  const { turnCredentials } = require('../src/calls');
+  const cr = turnCredentials(7, 'secreto', Date.UTC(2026, 0, 1));
+  const [exp, uid] = cr.username.split(':');
+  assert.equal(uid, '7');
+  assert.equal(Number(exp), Date.UTC(2026, 0, 1) / 1000 + 8 * 3600);
+  assert.equal(cr.credential, crypto.createHmac('sha1', 'secreto').update(cr.username).digest('base64'));
+  const c = browser();
+  await c.post('/empezar', intake('prueba-video@test.local'));
+  assert.equal((await c.get('/admin/prueba-video')).status === 200, false);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const page = await law.get('/admin/prueba-video');
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /data-vt/);
+});

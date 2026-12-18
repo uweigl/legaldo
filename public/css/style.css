@@ -5756,3 +5756,8 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 .call-banner p { margin: 0; }
 .call-banner .btn { background: #fff; color: var(--teal); }
 .vc-start { display: inline; }
+.vt { display: grid; gap: 0.8rem; }
+.vt-self { width: 100%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #0d1b2e; transform: scaleX(-1); }
+.vt-list { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.7rem; }
+.vt-list li { overflow-wrap: anywhere; }
+.vt-list .hint { margin: 0.2rem 0 0; }

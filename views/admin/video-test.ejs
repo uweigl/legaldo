@@ -1,0 +1,21 @@
+<%- include('../partials/top') %>
+<section class="wrap section vt-page">
+  <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
+  <h1>🎥 <%= tr('Probar videollamadas', 'Test video calls') %></h1>
+  <%- include('../partials/guide', { small: true, pose: 'lee', say: tr('Pruebo su cámara, su micrófono y la red. Si el relé de la firma está configurado, compruebo también que la llamada pase por él. No llamo a nadie.', 'I test your camera, your microphone and the network. If the firm’s relay is set up, I also check that a call passes through it. I call no one.') }) %>
+  <div class="panel vt" data-vt data-ice="<%= ice %>" data-relay="<%= relay ? '1' : '' %>"
+    data-t-ok="<%= tr('Bien', 'OK') %>" data-t-bad="<%= tr('Falla', 'Fails') %>" data-t-skip="<%= tr('Sin configurar', 'Not set up') %>" data-t-run="<%= tr('Probando…', 'Testing…') %>">
+    <video class="vt-self" data-vt-self autoplay playsinline muted></video>
+    <ol class="vt-list">
+      <li data-vt-step="media"><strong><%= tr('Cámara y micrófono', 'Camera and microphone') %></strong> <span class="vt-res">—</span>
+        <p class="hint" data-vt-why hidden><%= tr('El navegador no dio permiso o no encontró cámara. Revise el candado junto a la dirección.', 'The browser gave no permission or found no camera. Check the padlock next to the address.') %></p></li>
+      <li data-vt-step="stun"><strong><%= tr('Red: encontrar la dirección pública', 'Network: find the public address') %></strong> <span class="vt-res">—</span>
+        <p class="hint" data-vt-why hidden><%= tr('Esta red no deja consultar el servidor STUN. Las llamadas desde aquí dependerán del relé.', 'This network blocks the STUN server. Calls from here will depend on the relay.') %></p></li>
+      <li data-vt-step="relay"><strong><%= tr('Relé de la firma (TURN)', 'The firm’s relay (TURN)') %></strong> <span class="vt-res">—</span>
+        <p class="hint" data-vt-why hidden><%= relay ? tr('El relé no respondió o no dejó pasar datos. Revise TURN_URL y TURN_SECRET.', 'The relay did not answer or let no data through. Check TURN_URL and TURN_SECRET.') : tr('La firma no usa relé: la mayoría de las llamadas conectan igual; desde algunas redes estrictas, no. Si una llamada no conecta, la sala sugiere otra conexión o hablar por teléfono.', 'The firm uses no relay: most calls connect anyway; from some strict networks they do not. If a call does not connect, the room suggests another connection or a phone call.') %></p></li>
+    </ol>
+    <p><button class="btn btn-large" type="button" data-vt-go><%= tr('Probar ahora', 'Test now') %></button></p>
+  </div>
+</section>
+<script src="<%= (locals.asset || ((p) => p))('/js/call-test.js') %>" defer></script>
+<%- include('../partials/bottom') %>

@@ -32,7 +32,7 @@ r.get('/:token', room, (req, res) => {
   res.render('call', {
     title: res.locals.tr('Videollamada', 'Video call', 'Videoanruf'),
     x, c, k, client, lawyer, isLawyer, ended: !calls.isActive(x),
-    ice: JSON.stringify(calls.iceServers()),
+    ice: JSON.stringify(calls.iceServers(req.user)),
     back: isLawyer ? (c ? `/admin/casos/${c.id}` : '/admin/consultas') : (c ? `/portal/casos/${c.id}` : '/portal'),
   });
 });

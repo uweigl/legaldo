@@ -506,6 +506,15 @@ r.post('/mensajes/:id/resuelto', (req, res, next) => {
   res.redirect('/admin/mensajes');
 });
 
+// ---------- video check ----------
+// One click checks this device's camera and microphone, the network lookup (STUN) and, when the firm's relay is
+// set up (TURN_URL, see src/calls.js), that data really passes through it.
+r.get('/prueba-video', (req, res) => {
+  const calls = require('../calls');
+  res.set('Cache-Control', 'no-store');
+  res.render('admin/video-test', { title: res.locals.tr('Probar videollamadas', 'Test video calls'), ice: JSON.stringify(calls.iceServers(req.user)), relay: !!(process.env.TURN_URL || process.env.ICE_SERVERS) });
+});
+
 // ---------- saved replies ----------
 const REPLY_LANGS = ['es', 'en', 'de'];
 r.get('/respuestas', (req, res) => {
