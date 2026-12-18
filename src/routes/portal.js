@@ -153,6 +153,35 @@ function checklistFor(c) {
 // The one thing the client should do now (or a reassurance that nothing is needed).
 // "What happens now" under a success message: the case's next step after the client's action, in one calm line.
 // Only the step's title: no amounts, no times.
+// Mis documentos: every paper of every case in one place. What is still missing (with its upload box),
+// what the firm sent (to sign or to keep), what the client delivered, and the documents made from templates.
+r.get('/documentos', (req, res) => {
+  const leo = require('../leo-file');
+  const myCases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
+  const byId = {}, missing = [];
+  for (const row of myCases) {
+    const c = cases.loadCase(row.id); if (!c) continue;
+    byId[c.id] = c;
+    if (['completed', 'closed'].includes(c.status)) continue;
+    const service = services.allById[c.service_id];
+    const items = leo.prepare(c, service, checklistFor(c)).docs.items.filter((x) => !x.files.length);
+    if (items.length) missing.push({ c, items });
+  }
+  const docs = myCases.length ? all(
+    `SELECT d.id, d.case_id, d.original_name, d.label, d.size, d.created_at, d.sign_requested, d.signed_at, u.role AS uploader_role
+       FROM documents d JOIN users u ON u.id = d.uploader_id
+      WHERE d.case_id IN (${myCases.map(() => '?').join(',')}) AND d.removed_at IS NULL ORDER BY d.id DESC`,
+    ...myCases.map((c) => c.id)
+  ) : [];
+  const fromFirm = docs.filter((d) => d.uploader_role === 'admin');
+  const toSign = fromFirm.filter((d) => d.sign_requested && !d.signed_at);
+  const made = all('SELECT id, title, updated_at FROM generated_docs WHERE user_id = ? ORDER BY updated_at DESC', req.user.id);
+  res.render('portal/documents', {
+    title: res.locals.tr('Mis documentos', 'My documents', 'Meine Dokumente'),
+    byId, missing, toSign, fromFirm: fromFirm.filter((d) => !toSign.includes(d)), mine: docs.filter((d) => d.uploader_role !== 'admin'), made, VIEWABLE, services,
+  });
+});
+
 function nowLine(caseId, unless) {
   const c = cases.loadCase(caseId);
   const n = c && nextStep(c, checklistFor(c));
@@ -246,13 +275,14 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   if (handleUpload(req, res, label) !== null) return;
   // Tell the client how much of the list is left, so the next move is obvious.
   const left = label ? checklistFor(cases.loadCase(req.case.id)).filter((x) => !x.files.length).length : null;
-  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado y su abogado ya puede verlo.', 'Got it! Your document is saved and your lawyer can see it now.', 'Erhalten! Ihr Dokument ist gespeichert, und Ihre Anwältin oder Ihr Anwalt kann es jetzt sehen.');
-  else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista. Su abogado puede verlos.', 'Got it! You have delivered every document on the list. Your lawyer can see them.', 'Erhalten! Sie haben jedes Dokument der Liste geliefert. Ihre Anwältin oder Ihr Anwalt kann sie sehen.');
-  else res.flash('ok', `¡Recibido! Su documento quedó guardado y su abogado ya puede verlo. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved and your lawyer can see it now. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`);
+  if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado en su caso.', 'Got it! Your document is saved in your case.', 'Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert.');
+  else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista.', 'Got it! You have delivered every document on the list.', 'Erhalten! Sie haben jedes Dokument der Liste geliefert.');
+  else res.flash('ok', `¡Recibido! Su documento quedó guardado en su caso. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved in your case. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`, `Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert. ${left === 1 ? '1 Dokument fehlt' : left + ' Dokumente fehlen'} noch auf der Liste.`);
   // A tiny photo is kept, but Leo asks the client to look at it: the lawyer needs to read it.
   if (req.leoSmall) res.flash('ok', '¡Recibido! La foto se ve muy pequeña y quizás no se lea bien. Si al abrirla no se distingue el texto, tómela otra vez más de cerca y súbala.', 'Got it! The photo looks very small and may not be readable. If you cannot make out the text when you open it, take it again closer up and upload it.', 'Erhalten! Das Foto wirkt sehr klein und ist vielleicht nicht lesbar. Wenn Sie den Text beim Öffnen nicht erkennen, fotografieren Sie näher und laden Sie es erneut hoch.');
   res.flashNow(nowLine(req.case.id, '📤')); // more documents: the message above already counts them
   if (req.body && req.body.back === 'portal') return res.redirect('/portal');
+  if (req.body && req.body.back === 'documentos') return res.redirect('/portal/documentos#faltan');
   res.redirect(`/portal/casos/${req.case.id}${left ? '#expediente' : '#documentos'}`);
 });
 

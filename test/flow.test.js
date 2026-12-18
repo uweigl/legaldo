@@ -811,11 +811,12 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   assert.match(caseHtml, /<a href="\/portal\/mi-abogado" class="case-lw">/);
   assert.match(caseHtml, /Su abogada en este caso/);
   // The card links to the profile; the header's red button is the Oficina Digital,
-  // and the account and sign-out links live inside it.
+  // and the account link lives inside it (sign-out is in Mi cuenta).
   assert.match(html, /<a href="\/portal\/mi-abogado">Ver perfil completo/);
   assert.match(html, /class="btn btn-small nav-office"[^>]*href="\/portal"|href="\/portal"[^>]*class="btn btn-small nav-office"/);
   assert.match(html, /class="pd-acct">[\s\S]*?<a href="\/cuenta" data-tip="Sus datos/);
-  assert.match(html, /class="pd-acct">[\s\S]*?action="\/salir"/);
+  assert.doesNotMatch(html.match(/class="pd-acct">[\s\S]*?<\/div>/)[0], /\/salir/); // sign-out lives in Mi cuenta
+  assert.match(await (await c.get('/cuenta')).text(), /action="\/salir"/);
 
   // A client may not save a lawyer card.
   res = await c.post('/cuenta/ficha', { bar_no: 'x' });
@@ -994,4 +995,28 @@ test('a form sent from a page open too long offers the way back to that page, no
   // A referer from another site is ignored
   const other = await fetch(base + `${caseUrl}/mensajes`, { method: 'POST', redirect: 'manual', headers: { cookie: Object.entries(c.jar).map(([k, v]) => `${k}=${v}`).join('; '), referer: 'https://example.com/x', 'content-type': 'application/x-www-form-urlencoded' }, body: 'body=hola&_csrf=caducado' });
   assert.match(await other.text(), /href="\/portal">/);
+});
+
+test('Mis documentos lists what is missing, with its upload box, and what the client delivered', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('misdocs@test.local'))).headers.get('location');
+  const id = caseUrl.split('/').pop();
+  let html = await (await c.get('/portal/documentos')).text();
+  assert.match(html, /Le falta entregar/);
+  const m = html.match(/action="\/portal\/casos\/(\d+)\/documentos"[\s\S]*?name="slot" value="(\d+)"/);
+  assert.ok(m && m[1] === id, 'upload box for the case');
+  const up = await c.upload(`${caseUrl}/documentos`, 'pasaporte-largo-nombre.pdf', '%PDF-1.4 misdocs', { fields: { slot: m[2], back: 'documentos' } });
+  assert.equal(up.headers.get('location'), '/portal/documentos#faltan');
+  html = await (await c.get('/portal/documentos')).text();
+  assert.match(html, /Lo que usted entregó/);
+  assert.match(html, /pasaporte-largo-nombre\.pdf/);
+  assert.doesNotMatch(html, /su abogado ya puede verlo/i); // pre-hire wording
+  // only one's own papers
+  const other = browser();
+  await other.post('/empezar', intake('otro-misdocs@test.local'));
+  assert.doesNotMatch(await (await other.get('/portal/documentos')).text(), /pasaporte-largo-nombre/);
+  // the dashboard links here; its banner keeps only "Mi cuenta"
+  html = await (await c.get('/portal')).text();
+  assert.match(html, /href="\/portal\/documentos"/);
+  assert.doesNotMatch(html, /data-ts-cycle/);
 });

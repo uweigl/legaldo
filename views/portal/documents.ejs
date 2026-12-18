@@ -1,0 +1,117 @@
+<%- include('../partials/top') %>
+<%
+  // Mis documentos (src/routes/portal.js, GET /portal/documentos): every paper of every case in one place.
+  const svcOf = (c) => services.allById[c.service_id];
+  const caseName = (id) => { const c = byId[id]; return c ? (svcOf(c) ? L(svcOf(c).name) : c.ref) : ''; };
+  const labelOf = (d) => {
+    if (d.label === 'payment') return tr('Comprobante de pago', 'Payment receipt', 'Zahlungsbeleg');
+    const m = /^req:(\d+)$/.exec(d.label || ''); const c = byId[d.case_id], s = c && svcOf(c);
+    if (m && s && s.docs[+m[1]]) return L(s.docs[+m[1]]);
+    return tr('Otro documento', 'Other document', 'Weiteres Dokument');
+  };
+  const canView = (d) => !!VIEWABLE[(d.original_name.match(/\.[^.]+$/) || [''])[0].toLowerCase()];
+  const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx';
+  const empty = !missing.length && !toSign.length && !fromFirm.length && !mine.length && !made.length;
+  const fileRow = (d, extra) => { %>
+    <li class="md-file">
+      <span class="md-ico" aria-hidden="true"><%= /\.pdf$/i.test(d.original_name) ? '📕' : /\.(jpe?g|png|webp|heic)$/i.test(d.original_name) ? '🖼️' : '📄' %></span>
+      <span class="md-t">
+        <strong><%= d.original_name %></strong>
+        <small><%= extra %> · <a href="/portal/casos/<%= d.case_id %>#documentos"><%= caseName(d.case_id) %></a> · <%= fmtDate(d.created_at) %><% if (d.size) { %> · <%= fileSize(d.size) %><% } %></small>
+      </span>
+      <span class="md-acts">
+        <% if (canView(d)) { %><a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>?ver=1" target="_blank" rel="noopener"><%= tr('Ver', 'View', 'Ansehen') %><span class="sr-only"> <%= d.original_name %></span></a><% } %>
+        <a class="btn btn-small btn-ghost" href="/portal/archivos/<%= d.id %>" download><%= tr('Descargar', 'Download', 'Herunterladen') %><span class="sr-only"> <%= d.original_name %></span></a>
+      </span>
+    </li>
+  <% }; %>
+<section class="wrap section md-page">
+  <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
+  <h1>📁 <%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %></h1>
+  <p class="lead"><%= tr('Todos sus papeles en un solo lugar: lo que falta entregar, lo que le envió la firma y lo que usted ya entregó.', 'All your papers in one place: what is still to deliver, what the firm sent you and what you have already delivered.', 'Alle Ihre Unterlagen an einem Ort: was noch fehlt, was Ihnen die Kanzlei geschickt hat und was Sie schon geliefert haben.') %></p>
+
+  <% if (empty) { %>
+    <div class="panel md-empty">
+      <p><%= tr('Todavía no hay documentos. Cuando envíe un caso, aquí verá lo que hace falta y todo lo que se entregue.', 'There are no documents yet. When you send a case, you will see here what is needed and everything delivered.', 'Noch keine Dokumente. Wenn Sie einen Fall senden, sehen Sie hier, was gebraucht wird, und alles, was geliefert wurde.') %></p>
+      <p><a class="btn" href="/empezar"><%= tr('Empezar un caso', 'Start a case', 'Einen Fall beginnen') %> →</a></p>
+    </div>
+  <% } %>
+
+  <% if (toSign.length) { %>
+  <section class="panel md-block md-sign" aria-labelledby="md-sign-h">
+    <h2 id="md-sign-h">✍️ <%= tr('Para firmar', 'To sign', 'Zu unterschreiben') %></h2>
+    <ul class="md-list">
+      <% toSign.forEach((d) => { %>
+      <li class="md-file">
+        <span class="md-ico" aria-hidden="true">✍️</span>
+        <span class="md-t"><strong><%= d.original_name %></strong><small><%= caseName(d.case_id) %> · <%= fmtDate(d.created_at) %></small></span>
+        <span class="md-acts"><a class="btn btn-small" href="/portal/casos/<%= d.case_id %>/firmar/<%= d.id %>"><%= tr('Leer y firmar', 'Read and sign', 'Lesen und unterschreiben') %> →</a></span>
+      </li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
+
+  <% if (missing.length) { %>
+  <section class="panel md-block md-missing" id="faltan" aria-labelledby="md-miss-h">
+    <h2 id="md-miss-h">📤 <%= tr('Le falta entregar', 'Still to deliver', 'Noch zu liefern') %></h2>
+    <p class="hint"><%= tr('Toque «Subir» y tome una foto o elija el archivo. Si no tiene un papel, dígalo en su caso: puede seguir sin él.', 'Tap “Upload” and take a photo or choose the file. If you do not have a paper, say so in your case: you can carry on without it.', 'Tippen Sie auf „Hochladen“ und machen Sie ein Foto oder wählen Sie die Datei. Wenn Sie ein Papier nicht haben, sagen Sie es in Ihrem Fall: Sie können ohne weitermachen.') %></p>
+    <% missing.forEach((g) => { %>
+      <h3 class="md-case"><a href="/portal/casos/<%= g.c.id %>#documentos"><%= caseName(g.c.id) %></a> <small><%= g.c.ref %></small></h3>
+      <ul class="md-list">
+        <% g.items.forEach((x) => { %>
+        <li class="md-need<%= x.skipped ? ' md-skipped' : '' %>">
+          <span class="md-t"><strong><%= L(x.label) %></strong><% if (x.skipped) { %><small><%= tr('Usted dijo que no lo tiene. La firma le dirá si hace falta.', 'You said you do not have it. The firm will tell you if it is needed.', 'Sie haben gesagt, dass Sie es nicht haben. Die Kanzlei sagt Ihnen, ob es nötig ist.') %></small><% } %></span>
+          <details class="md-up">
+            <summary class="btn btn-small<%= x.skipped ? ' btn-ghost' : '' %>">📷 <%= tr('Subir', 'Upload', 'Hochladen') %><span class="sr-only"> <%= L(x.label) %></span></summary>
+            <form method="post" action="/portal/casos/<%= g.c.id %>/documentos" enctype="multipart/form-data" class="drop" data-drop data-max="15">
+              <%- csrfField %><input type="hidden" name="slot" value="<%= x.i %>"><input type="hidden" name="back" value="documentos">
+              <label class="drop-zone"><span class="drop-icon" aria-hidden="true">📷</span>
+                <strong class="drop-title"><%= tr('Toque para tomar foto o elegir archivo', 'Tap to take a photo or choose a file', 'Tippen Sie, um ein Foto aufzunehmen oder eine Datei zu wählen') %></strong>
+                <span class="drop-sub"><%= tr('foto, PDF, Word o Excel · hasta 15 MB', 'photo, PDF, Word or Excel · up to 15 MB', 'Foto, PDF, Word oder Excel · bis 15 MB') %></span>
+                <input type="file" name="file" required accept="<%= ACCEPT %>"></label>
+              <p class="drop-photo-tip"><span aria-hidden="true">📸</span> <%= tr('Para una foto que se lea bien: póngalo sobre una mesa, con buena luz, y que se vean las 4 esquinas.', 'For a photo that reads well: lay it on a table, in good light, with all 4 corners showing.', 'Für ein gut lesbares Foto: Legen Sie es auf einen Tisch, bei gutem Licht, mit allen 4 Ecken im Bild.') %></p>
+              <p class="drop-error" role="alert" hidden></p>
+              <button class="btn" type="submit"><%= tr('Subir archivo', 'Upload file', 'Datei hochladen') %></button>
+            </form>
+          </details>
+        </li>
+        <% }) %>
+      </ul>
+    <% }) %>
+  </section>
+  <% } %>
+
+  <% if (fromFirm.length) { %>
+  <section class="panel md-block" aria-labelledby="md-firm-h">
+    <h2 id="md-firm-h">📨 <%= tr('Enviados por la firma', 'Sent by the firm', 'Von der Kanzlei gesendet') %></h2>
+    <ul class="md-list">
+      <% fromFirm.forEach((d) => { fileRow(d, d.signed_at ? tr('Firmado', 'Signed', 'Unterschrieben') : tr('De la firma', 'From the firm', 'Von der Kanzlei')); }) %>
+    </ul>
+  </section>
+  <% } %>
+
+  <% if (mine.length) { %>
+  <section class="panel md-block" aria-labelledby="md-mine-h">
+    <h2 id="md-mine-h">📄 <%= tr('Lo que usted entregó', 'What you delivered', 'Was Sie geliefert haben') %> <small class="pd-count"><%= mine.length %></small></h2>
+    <ul class="md-list">
+      <% mine.forEach((d) => { fileRow(d, labelOf(d)); }) %>
+    </ul>
+  </section>
+  <% } %>
+
+  <% if (made.length) { %>
+  <section class="panel md-block" aria-labelledby="md-made-h">
+    <h2 id="md-made-h">📝 <%= tr('Documentos que creó', 'Documents you made', 'Von Ihnen erstellte Dokumente') %></h2>
+    <ul class="md-list">
+      <% made.forEach((d) => { %>
+      <li class="md-file"><span class="md-ico" aria-hidden="true">📝</span><span class="md-t"><strong><%= d.title %></strong><small><%= tr('actualizado', 'updated', 'aktualisiert') %> <%= fmtDate(d.updated_at) %></small></span><span class="md-acts"><a class="btn btn-small btn-ghost" href="/documentos/<%= d.id %>"><%= tr('Abrir', 'Open', 'Öffnen') %><span class="sr-only"> <%= d.title %></span></a></span></li>
+      <% }) %>
+    </ul>
+    <p class="pd-more"><a href="/plantillas"><%= tr('Crear otro documento', 'Create another document', 'Weiteres Dokument erstellen') %> →</a></p>
+  </section>
+  <% } %>
+
+  <p class="hint md-foot">🔒 <%= tr('Solo usted y la firma pueden ver estos documentos.', 'Only you and the firm can see these documents.', 'Nur Sie und die Kanzlei können diese Dokumente sehen.') %></p>
+</section>
+<%- include('../partials/bottom') %>
