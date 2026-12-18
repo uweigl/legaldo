@@ -153,4 +153,44 @@ r.post('/cuenta/contactos/:id/eliminar', sec.requireAuth, (req, res) => {
   res.redirect('/cuenta#contactos');
 });
 
+// ---------- a copy of the client's own data ----------
+// Everything the client gave the firm or sees in the Digital Office: profile, cases with the conversation,
+// Leo's notes, the list of documents (names and dates, not the files), payments, consultations and
+// authorized people. The firm's internal notes about the client or a case are not part of it.
+function myData(user) {
+  const services = require('../../config/services');
+  const pay = require('../pay');
+  const label = require('../format').helpers(user.lang === 'en' || user.lang === 'de' ? user.lang : 'es').eventLabel;
+  const u = get('SELECT name, email, phone, country, lang, created_at FROM users WHERE id = ?', user.id);
+  const cases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY id', user.id).map((c) => {
+    const s = services.allById[c.service_id];
+    const p = c.quote_amount != null ? pay.plan(c) : null;
+    return {
+      ref: c.ref, service: s ? s.name.es : c.service_id, status: c.status, created_at: c.created_at,
+      description: c.description,
+      fee: p ? { amount: c.quote_amount, currency: c.quote_currency, accepted_at: c.quote_accepted_at, first_payment: c.payment_status, balance: c.balance_status } : null,
+      answers: all('SELECT key, value, created_at FROM case_facts WHERE case_id = ? ORDER BY created_at', c.id),
+      messages: all(`SELECT m.created_at, CASE WHEN u.role = 'admin' THEN 'LeoDO' ELSE u.name END AS author, m.body, m.leo_reply
+                       FROM messages m JOIN users u ON u.id = m.author_id WHERE m.case_id = ? ORDER BY m.id`, c.id)
+        .map((m) => ({ created_at: m.created_at, author: m.author, body: m.body, leo: (() => { try { const r = JSON.parse(m.leo_reply || 'null'); return r ? r.es : undefined; } catch (e) { return undefined; } })() })),
+      documents: all(`SELECT d.original_name AS name, d.created_at, CASE WHEN u.role = 'admin' THEN 'LeoDO' ELSE 'cliente' END AS from_who,
+                             d.signed_at, d.signed_name, d.removed_at FROM documents d JOIN users u ON u.id = d.uploader_id WHERE d.case_id = ? ORDER BY d.id`, c.id),
+      // The case history exactly as the client sees it on the case page.
+      history: all(`SELECT kind, status, body, created_at FROM case_events WHERE case_id = ? ORDER BY id`, c.id)
+        .map((e) => ({ created_at: e.created_at, what: label(e), note: e.body || undefined })),
+    };
+  });
+  const consultations = all('SELECT starts_at, mode, topic, status, pay_status, lang, created_at FROM consultations WHERE user_id = ? ORDER BY starts_at', user.id);
+  const contacts = all('SELECT name, relation, contact, created_at FROM authorized_contacts WHERE user_id = ? ORDER BY id', user.id);
+  const logins = all('SELECT * FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20', user.id);
+  return { exported_at: now(), firm: 'LeoDO', account: u, cases, consultations, authorized_people: contacts, recent_sign_ins: logins.map(({ user_id, id, ...x }) => x) };
+}
+
+r.get('/cuenta/mis-datos.json', sec.requireAuth, (req, res) => {
+  if (req.user.role === 'admin') return res.status(404).render('error', { title: '404', code: 404 });
+  res.set('Cache-Control', 'no-store');
+  res.attachment(`leodo-mis-datos-${new Date().toISOString().slice(0, 10)}.json`);
+  res.type('application/json').send(JSON.stringify(myData(req.user), null, 2));
+});
+
 module.exports = r;

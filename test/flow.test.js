@@ -1267,3 +1267,24 @@ test('Despacho pulse: the waiting-conversation count is available as JSON for la
   assert.equal((await (await law.get('/admin/pulso.json')).json()).inbox, before + 1);
   assert.notEqual((await c.get('/admin/pulso.json')).status, 200);
 });
+
+test('a copy of my data: the client downloads their own cases and messages, without the firm\'s internal notes', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('misdatos@test.local'))).headers.get('location').split('#')[0];
+  const id = Number(caseUrl.split('/').pop());
+  await c.post(`${caseUrl}/mensajes`, { body: 'Mensaje para la copia.' });
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  await law.post(`/admin/casos/${id}/notas`, { notes: 'NOTA-INTERNA-SECRETA' });
+  assert.match(await (await c.get('/cuenta')).text(), /href="\/cuenta\/mis-datos.json"/);
+  const res = await c.get('/cuenta/mis-datos.json');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-disposition') || '', /attachment/);
+  const text = await res.text();
+  const j = JSON.parse(text);
+  assert.equal(j.account.email, 'misdatos@test.local');
+  assert.equal(j.cases.length, 1);
+  assert.ok(j.cases[0].messages.some((m) => m.body === 'Mensaje para la copia.'));
+  assert.doesNotMatch(text, /NOTA-INTERNA-SECRETA|password_hash|internal_notes|firm_note/);
+  assert.equal((await law.get('/cuenta/mis-datos.json')).status, 404);
+});

@@ -201,6 +201,17 @@
     </fieldset>
   </div>
 
+  <% if (user.role !== 'admin') { %>
+  <div class="form" id="mis-datos">
+    <fieldset>
+      <legend><h2><%= tr('Copia de sus datos', 'A copy of your data', 'Kopie Ihrer Daten') %></h2></legend>
+      <p><%= tr('Descargue en un archivo todo lo que tiene en su Oficina Digital: sus datos, sus casos con los mensajes, sus respuestas a Leo, la lista de sus documentos, sus pagos y consultas, y las personas autorizadas.', 'Download in one file everything in your Digital Office: your details, your cases with the messages, your answers to Leo, the list of your documents, your payments and consultations, and your authorized people.', 'Laden Sie in einer Datei alles herunter, was in Ihrem Digitalen Büro ist: Ihre Angaben, Ihre Fälle mit den Nachrichten, Ihre Antworten an Leo, die Liste Ihrer Dokumente, Ihre Zahlungen und Beratungen sowie die bevollmächtigten Personen.') %></p>
+      <p><a class="btn btn-ghost" href="/cuenta/mis-datos.json" download><span aria-hidden="true">⬇️ </span><%= tr('Descargar mis datos', 'Download my data', 'Meine Daten herunterladen') %></a></p>
+      <p class="hint"><%= tr('Los documentos mismos se descargan uno por uno desde Mis documentos. Guarde el archivo en un lugar seguro: contiene sus datos personales.', 'The documents themselves are downloaded one by one from My documents. Keep the file somewhere safe: it holds your personal data.', 'Die Dokumente selbst laden Sie einzeln unter „Meine Dokumente“ herunter. Bewahren Sie die Datei sicher auf: Sie enthält Ihre persönlichen Daten.') %> <a href="/portal/documentos"><%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %> →</a></p>
+    </fieldset>
+  </div>
+  <% } %>
+
   <form method="post" action="/salir" class="acct-out"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Cerrar sesión en este dispositivo', 'Sign out on this device', 'Auf diesem Gerät abmelden') %></button></form>
 </section>
 <%- include('partials/bottom') %>
