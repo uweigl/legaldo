@@ -106,6 +106,7 @@ module.exports = {
     { what: b('Inventario del notario', 'Notary’s inventory', 'Inventar durch den Notar'), by: 'Notario', kind: 'third', dop: 2000, per: b('por cada sesión de tres horas', 'per three-hour session', 'pro dreistündiger Sitzung'), src: src.notaryLaw },
     { what: b('Traslado del notario', 'Notary’s travel', 'Anfahrt des Notars'), by: 'Notario', kind: 'third', dop: 3000, src: src.notaryLaw },
   ], note: b('Son los mínimos del artículo 66 de la Ley 140-15. La fijación de sellos la ordena el juez de paz.', 'These are the minimums in article 66 of Law 140-15. The sealing is ordered by the justice of the peace.', 'Das sind die Mindestbeträge nach Artikel 66 der Ley 140-15. Die Versiegelung ordnet der Friedensrichter an.') },
+  'seguro-prestamo-fallecido': { checked, items: [deathCert] },
   'bienes-fallecido': { checked, items: [deathCert, estateTax],
     note: join(b('Los seguros de vida del fallecido no pagan impuesto sucesoral. Bancos y aseguradoras suelen pedir la certificación de la DGII de que el impuesto se pagó o no aplica.', 'The deceased’s life insurance pays no inheritance tax. Banks and insurers usually ask for the DGII certificate that the tax was paid or does not apply.', 'Die Lebensversicherung des Verstorbenen ist frei von Erbschaftsteuer. Banken und Versicherungen verlangen meist die Bescheinigung der DGII, dass die Steuer gezahlt wurde oder nicht anfällt.'), exempt) },
   donacion: { checked, items: [

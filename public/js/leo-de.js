@@ -1243,6 +1243,8 @@
     'investitionsbetrug=investment fraud',
     'schneeballsystem pyramidensystem=pyramid scheme',
     'anlagebetrug=investment fraud',
+    'solaranlage solaranlagen photovoltaikanlage photovoltaik solarpaneele solarmodule=solar panels',
+    'stromnetz=power grid', 'stromversorger stromanbieter=power company', 'angeschlossen anschliessen=connected',
     'anlage anlagen=investment',
     'rendite=returns',
     'dividende dividenden=dividends',

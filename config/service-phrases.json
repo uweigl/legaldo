@@ -1666,7 +1666,10 @@
   "money was taken from my account through fraud",
   "how do I file a complaint against my bank with Prousuario",
   "the lender charged me insurance I never asked for",
-  "the bank won't answer my dispute on a charge"
+  "the bank won't answer my dispute on a charge",
+  "la remesadora no me entrega la remesa que me mandaron",
+  "me retuvieron una remesa y no me dicen por qué",
+  "the remittance company is holding the money my family sent"
  ],
  "beneficiario-final": [
   "la DGII me pide declarar el beneficiario final",
@@ -13131,7 +13134,10 @@
   "I typed the wrong account number",
   "the bank charged the same payment twice",
   "money landed in my account that isn't mine",
-  "the person won't give back the money I transferred"
+  "the person won't give back the money I transferred",
+  "mandé una remesa y nunca llegó",
+  "la remesa se la entregaron a otra persona",
+  "I sent a remittance home and it never arrived"
  ],
  "transformacion": [
   "quiero pasar mi EIRL a SRL porque entra un socio",
@@ -14004,5 +14010,88 @@
   "he finished his sentence and was not allowed to fly",
   "after prison they would not let me board the plane",
   "can I travel abroad after serving my sentence"
+ ],
+ "licencia-construccion": [
+  "quiero construir mi casa en mi solar y necesito el permiso",
+  "cómo saco la licencia de construcción para mi casa",
+  "voy a levantar un segundo piso, qué permiso necesito",
+  "estoy en Nueva York y quiero construir en mi terreno en el campo",
+  "el ayuntamiento me pide la no objeción para construir",
+  "necesito los planos aprobados por Vivienda para empezar la obra",
+  "I want to build a house on my land in the DR, what permit do I need",
+  "how do I get a building permit to add a second floor",
+  "I bought a lot and want to start building my villa",
+  "the town council is asking for a no-objection letter before I build"
+ ],
+ "paneles-solares": [
+  "quiero poner paneles solares en mi casa y conectarlos a Edesur",
+  "la distribuidora no me aprueba la medición neta",
+  "puse placas solares y la EDE no me reconoce lo que genero",
+  "el instalador de los paneles no cumplió el contrato",
+  "cómo hago la solicitud de interconexión para mis paneles",
+  "quiero paneles solares en mi negocio y bajar la factura de luz",
+  "I put solar panels on my roof and the power company won't connect them",
+  "how do I get net metering approved for my house",
+  "the solar installer didn't deliver what the contract said",
+  "I want rooftop solar for my store and need the grid connection"
+ ],
+ "planilla-personal": [
+  "tengo que renovar la planilla del Ministerio de Trabajo",
+  "qué es la DGT-3 y cuándo se presenta",
+  "contraté un empleado nuevo y hay que reportarlo al Ministerio",
+  "se me pasó el plazo de la planilla de enero",
+  "el inspector de trabajo me pidió la planilla del personal fijo",
+  "necesito reportar que un empleado renunció en el SIRLA",
+  "I need to file the annual staff register with the Labour Ministry",
+  "what is the DGT-3 form and when is it due",
+  "a labour inspector asked for my staff list",
+  "I hired someone and have to report the change to the ministry"
+ ],
+ "naturalizacion-169-14": [
+  "nací aquí de padres haitianos y estoy en el libro de extranjería",
+  "tengo la residencia por la ley 169-14 y quiero naturalizarme",
+  "soy del grupo B de la ley 169-14, qué sigue",
+  "mis hijos no tienen acta porque yo estoy en el libro de extranjería",
+  "me dieron residencia por el plan de la ley 169 y ya pasaron dos años",
+  "I was born in the DR to foreign parents and I'm in the foreigners' registry",
+  "how do I naturalise under law 169-14",
+  "I have residency from law 169-14 and want citizenship now",
+  "my kids can't get birth certificates because of my status under 169-14"
+ ],
+ "compraventa-mejora": [
+  "quiero vender mi casa pero no tiene título",
+  "voy a comprar una mejora en un terreno sin papeles",
+  "mi casa está en un terreno del Estado y la quiero vender",
+  "compré una casa con un recibo nada más, cómo la pongo en regla",
+  "mi tío me quiere vender su casa y no tiene título",
+  "cómo se hace un contrato de venta de una mejora",
+  "I want to buy a house that has no land title",
+  "how do I sell my house when the land isn't titled",
+  "my relative is selling me a house on state land with no papers",
+  "I bought a house with only a receipt, how do I make it legal",
+  "vendo mi casita que está en un solar del Estado",
+  "la casa no tiene título porque el solar es del Estado",
+  "compro una casa sin título, solo con papel del ayuntamiento"
+ ],
+ "seguro-prestamo-fallecido": [
+  "mi papá murió y el banco nos cobra la hipoteca",
+  "el préstamo tenía seguro de vida y no quieren pagarlo",
+  "el banco dice que el seguro de desgravamen no cubre la deuda",
+  "mi esposo falleció y el préstamo del carro sigue cobrándose",
+  "quiero que el seguro pague el préstamo de mi mamá que murió",
+  "la aseguradora rechazó pagar la deuda de mi difunto",
+  "my father died and the bank wants us to keep paying his mortgage",
+  "the loan had life insurance but the insurer refuses to pay",
+  "my husband passed away and the bank still charges his car loan",
+  "how do I make the loan insurance pay off my mother's debt"
+ ],
+ "responsable-tributario": [
+  "la DGII pide designar un responsable tributario en la empresa",
+  "qué es el responsable del cumplimiento tributario de la ley 25-24",
+  "tengo que nombrar a alguien ante impuestos en mi SRL",
+  "necesito el acta para designar al responsable tributario",
+  "the DGII says my company must appoint a tax compliance officer",
+  "what is the tax compliance officer under law 25-24",
+  "I need a resolution naming the person responsible for taxes in my company"
  ]
 }

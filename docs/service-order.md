@@ -25,6 +25,8 @@ The catalogue is close to saturated. After checking names, summaries, documents 
 
 Fees in RD$. The comparison services are the nearest ones in `services.js`, and the suggested price rounds up from them, as asked.
 
+**Done 2026-12-18:** all seven are in `config/services.js` at the suggested fees, with Spanish and English phrasings (and German words for solar in `public/js/leo-de.js`). Government fees shown only where a source was already on file: `compraventa-mejora` (notary's legalisation, Ley 140-15 art. 66) and `seguro-prestamo-fallecido` (acta de defunción, JCE). No fee is published for the MIVHED licence itself (not confirmed on an official page). Remittance wording (1c) added to `banco-reclamo` and `transferencia-error`. **For the lawyer:** review each new service's text, documents and fee.
+
 #### G1. `licencia-construccion` (inmobiliario)
 - **Name.** es: Licencia de construcción para su casa · en: Building permit for your home
 - **Summary.** es: Planos, no objeción del ayuntamiento y licencia del Ministerio de Vivienda (MIVHED) para construir o ampliar su vivienda. · en: Plans, the town council's no-objection and the Ministry of Housing (MIVHED) licence to build or extend your home.
