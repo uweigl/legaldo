@@ -5577,3 +5577,31 @@ html.is-app .pd-appcard { display: none; }
   .md-file .md-acts { grid-column: 1 / -1; justify-content: flex-start; }
   .md-need { grid-template-columns: minmax(0, 1fr); }
 }
+/* Signed in: the client's initials on the office button (desktop) and beside "Menú" (narrow screens) */
+.me-seal { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; margin-right: 0.45rem; font-family: var(--serif); font-size: 0.82rem; letter-spacing: 0.02em; line-height: 1; color: var(--brass-l, #f3c96a); border: 2px solid transparent; background: radial-gradient(circle at 34% 28%, #2c5288 0%, var(--leather, #0b2a55) 55%, var(--leather-d, #071d3d) 100%) padding-box, var(--brass-grad, linear-gradient(135deg, #f3c96a, #b08d57)) border-box; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); vertical-align: middle; flex: none; }
+.nav-office { display: inline-flex; align-items: center; }
+.me-seal-link { display: none; position: relative; text-decoration: none; min-width: 44px; min-height: 44px; place-items: center; }
+.me-seal-link .me-seal { width: 2.4rem; height: 2.4rem; margin: 0; font-size: 0.95rem; }
+.me-seal-link[aria-current] .me-seal { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--coral); }
+.me-dot { position: absolute; top: 4px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); border: 2px solid var(--paper); }
+@media (max-width: 1120px) { .me-seal-link { display: inline-grid; } }
+.nav-office .dot-inline { margin-left: 0.4rem; }
+@media (max-width: 380px) {
+  .site-header .bar:has(.me-seal-link) { gap: 0.3rem; }
+  .site-header .bar:has(.me-seal-link) .nav-toggle { padding: 0.35rem 0.55rem; }
+  .me-seal-link { min-width: 40px; }
+  .me-seal-link .me-seal { width: 2.1rem; height: 2.1rem; font-size: 0.85rem; }
+}
+.nav-toggle-ico { display: none; }
+@media (max-width: 380px) {
+  .site-header .bar:has(.me-seal-link) .nav-toggle-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header .bar:has(.me-seal-link) .nav-toggle-ico { display: inline; font-size: 1.2rem; line-height: 1; }
+  .site-header .bar:has(.me-seal-link) .nav-toggle { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 340px) {
+  .site-header .bar:has(.me-seal-link) { gap: 3px; }
+  .site-header .bar:has(.me-seal-link) .find-btn, .site-header .bar:has(.me-seal-link) .lang-menu > summary, .site-header .bar:has(.me-seal-link) .nav-toggle { min-width: 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; }
+  .site-header .bar:has(.me-seal-link) .me-seal-link { min-width: 38px; }
+  .site-header .bar:has(.me-seal-link) .me-seal-link .me-seal { width: 2rem; height: 2rem; }
+}
+.site-header .brand-mark { flex: none; }
