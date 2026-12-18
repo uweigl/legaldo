@@ -232,3 +232,27 @@ test('Leo follows up on his own with a quiet client, spaced out and only a few t
   const fresh = mkCase('Me despidieron', { status: 'received' });                    // not hired yet: no follow-ups
   assert.equal(file.autoRemind(fresh, file.prepare(fresh, svc, list()), Date.now() + 10 * day), 'no');
 });
+
+test('a case sent but not hired gets at most two calm notices, and none once the client comes back', () => {
+  const { outbox } = require('../src/notify');
+  run(`INSERT OR IGNORE INTO users (id, email, password_hash, name, created_at) VALUES (3, 'undecided@test.local', 'x', 'Rosa', ?)`, now());
+  const t0 = Date.parse('2026-12-01T14:00:00.000Z'), day = 864e5;
+  const mk = () => {
+    run(`INSERT INTO cases (user_id, service_id, description, created_at, updated_at, quote_amount, quote_currency, status, ref) VALUES (3, ?, 'Me despidieron', ?, ?, 40000, 'DOP', 'quoted', 'JR-2026-9' || abs(random() % 1000))`, svc.id, new Date(t0).toISOString(), now());
+    return require('../src/cases').loadCase(get('SELECT MAX(id) AS id FROM cases').id);
+  };
+  const mails = () => outbox.filter((m) => m.to === 'undecided@test.local').length;
+  const c = mk(), f = () => file.prepare(c, svc, list()), before = mails();
+  assert.equal(file.autoRemind(c, f(), t0 + 1 * day), 'wait');
+  assert.equal(file.autoRemind(c, f(), t0 + 2.1 * day), 'sent');
+  assert.doesNotMatch(outbox[outbox.length - 1].text, /despid|40,000|RD\$/i);       // no details, no amounts
+  assert.equal(file.autoRemind(c, f(), t0 + 5 * day), 'wait');
+  assert.equal(file.autoRemind(c, f(), t0 + 7.2 * day), 'sent');
+  assert.equal(file.autoRemind(c, f(), t0 + 30 * day), 'max');
+  assert.equal(mails() - before, 2);
+  // the client wrote after the first notice: no second one
+  const d = mk();
+  assert.equal(file.autoRemind(d, file.prepare(d, svc, list()), t0 + 2.1 * day), 'sent');
+  run(`INSERT INTO case_facts (case_id, key, value, created_at) VALUES (?, 'fecha', 'x', ?)`, d.id, new Date(t0 + 3 * day).toISOString());
+  assert.equal(file.autoRemind(d, file.prepare(d, svc, list()), t0 + 9 * day), 'back');
+});

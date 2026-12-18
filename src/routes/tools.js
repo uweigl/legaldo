@@ -25,7 +25,7 @@ r.get('/buscar.json', (req, res) => {
   const L = res.locals.L, t = tr(res), kw = require('../personal').keywords;
   const items = [];
   // p: how clients describe the situation (config/service-phrases.json), which the quick search and Leo's finder weigh apart
-  services.list.forEach((s) => items.push({ k: t('Servicio', 'Service', 'Leistung'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, w: require('../personal').baseKeywords(s), p: require('../personal').phrases(s), h: require('../personal').INTENTS[s.id] }));
+  services.list.forEach((s) => items.push({ k: t('Servicio', 'Service', 'Leistung'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, $: res.locals.price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : ''), w: require('../personal').baseKeywords(s), p: require('../personal').phrases(s), h: require('../personal').INTENTS[s.id] }));
   T.catalog.forEach((x) => items.push({ k: t('Herramienta gratuita', 'Free tool', 'Kostenloses Tool'), i: '🧮', t: L(x.name), s: L(x.text), u: `/herramientas/${x.id}` }));
   guides.forEach((g) => items.push({ k: t('Guía', 'Guide', 'Ratgeber'), i: '📖', t: L(g.title), s: L(g.summary), u: `/guias/${g.id}` }));
   if (res.locals.hasTemplates) require('../templates').listTemplates({ publishedOnly: true }).forEach((x) => items.push({ k: t('Plantilla', 'Template', 'Vorlage'), i: '📄', t: L(x.title), s: L(x.summary), u: `/plantillas/${x.id}` }));

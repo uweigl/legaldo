@@ -35,7 +35,7 @@
       <% } %>
       <%# Leo is here every time the client comes in, and says what is true about their cases today %>
       <%- include('../partials/guide', { small: true, pose: mine.length ? 'guia' : ours.length ? 'hola' : 'ok', say:
-        mine.length ? tr('Lo primero hoy es su ' + svcName(mine[0]) + ': ' + L(nexts[mine[0].id].title).toLowerCase() + '. Abajo le marco por dónde seguir.', 'First today is your ' + svcName(mine[0]) + ': ' + L(nexts[mine[0].id].title).toLowerCase() + '. Below I show you where to carry on.', 'Als Erstes heute: ' + svcName(mine[0]) + ' – ' + L(nexts[mine[0].id].title) + '. Unten zeige ich Ihnen, wo es weitergeht.')
+        mine.length ? tr('Lo primero hoy es su ' + svcName(mine[0]) + '. ' + L(nexts[mine[0].id].title) + '. Abajo le marco por dónde seguir.', 'First today is your ' + svcName(mine[0]) + '. ' + L(nexts[mine[0].id].title) + '. Below I show you where to carry on.', 'Als Erstes heute: ' + svcName(mine[0]) + ' – ' + L(nexts[mine[0].id].title) + '. Unten zeige ich Ihnen, wo es weitergeht.')
         : ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
         : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %>
       <% } else { %>

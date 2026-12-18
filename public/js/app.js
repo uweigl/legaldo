@@ -4141,3 +4141,12 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   });
   addEventListener('pagehide', function () { stop(); release(); });
 })();
+
+// A link to a section folded in <details> (the state costs on a service page) opens it
+(function () {
+  var open = function () {
+    var id = location.hash.length > 1 && decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id);
+    for (var e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
+  };
+  open(); addEventListener('hashchange', open);
+})();

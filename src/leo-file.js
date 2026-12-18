@@ -272,7 +272,26 @@ function lastClientActivity(c) {
       UNION ALL SELECT ? )`, c.id, c.id, c.id, c.created_at);
   return r && r.t ? r.t : c.created_at;
 }
+// A case sent but not hired yet: at most two calm notices, 2 and 7 days after the client was last there.
+// Nothing after the client hires, closes it or comes back after a notice. No urgency, no details.
+const HIRE_NUDGE = { firstDays: 2, secondDays: 7, max: 2 };
+function hireRemind(c, at) {
+  if (c.quote_accepted_at || !c.quote_amount || c.status !== 'quoted') return 'no';
+  const answers = answersFor(c.id);
+  const count = Number(answers._hire_reminders || 0);
+  if (count >= HIRE_NUDGE.max) return 'max';
+  const last = Date.parse(lastClientActivity(c));
+  const prev = Date.parse(answers._hire_reminded || '') || 0;
+  if (prev && last > prev) return 'back';                     // the client came back after a notice: no more
+  const quiet = (at - last) / 864e5;
+  if (quiet < (count ? HIRE_NUDGE.secondDays : HIRE_NUDGE.firstDays)) return 'wait';
+  put(c, '_hire_reminded', new Date(at).toISOString());
+  put(c, '_hire_reminders', String(count + 1));
+  require('./notify').notify(c.client_email, 'hire_reminder', { ref: c.ref, caseId: c.id });
+  return 'sent';
+}
 function autoRemind(c, f, at = Date.now()) {
+  if (c.status === 'quoted' && !c.quote_accepted_at) return hireRemind(c, at);
   if (c.status === 'closed' || c.status === 'completed' || !c.quote_accepted_at || !f.clientLeft || f.step.kind === 'hire' || f.step.kind === 'wait') return 'no';
   const answers = answersFor(c.id);
   const count = Number(answers._auto_reminders || 0);
@@ -286,4 +305,4 @@ function autoRemind(c, f, at = Date.now()) {
   return 'sent';
 }
 
-module.exports = { fileFromMessage, autoRemind, lastClientActivity, NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+module.exports = { fileFromMessage, autoRemind, lastClientActivity, NUDGE, HIRE_NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

@@ -7,8 +7,9 @@
   <p><strong><%= tr('Ninguno.', 'None.', 'Keine.') %></strong> <%= tr('Lo que paga por este servicio es solo el precio publicado.', 'What you pay for this service is only the published price.', 'Für diese Leistung zahlen Sie nur den veröffentlichten Preis.') %><% if (g.why) { %> <%= L(g.why) %><% } %></p>
 </section>
 <% } else if (g && rows.length) { %>
-<section class="gov-fees" aria-labelledby="gov-h">
-  <h2 id="gov-h"><%= tr('Lo que se paga aparte, al Estado y a terceros', 'What is paid separately, to the State and third parties', 'Was gesondert an den Staat und an Dritte gezahlt wird') %></h2>
+<details class="gov-fees gov-fold" id="costos-estado">
+  <summary><h2 id="gov-h"><%= tr('Lo que se paga aparte, al Estado y a terceros', 'What is paid separately, to the State and third parties', 'Was gesondert an den Staat und an Dritte gezahlt wird') %></h2>
+    <span class="gov-sum"><% if (locals.govTotal) { %><strong><%= rdx(govTotal) %></strong> <%= tr('en total', 'in all', 'insgesamt') %><% } else { %><%= rows.length === 1 ? tr('1 cargo, según el caso', '1 charge, depending on the case', '1 Posten, je nach Fall') : tr(rows.length + ' cargos, según el caso', rows.length + ' charges, depending on the case', rows.length + ' Posten, je nach Fall') %><% } %> · <span class="gov-see"><%= tr('ver detalle', 'see details', 'Details ansehen') %></span></span></summary>
   <p class="hint"><%= tr('No son honorarios de la firma: los cobra cada institución o profesional, y usted los paga directamente o se los rendimos con recibo.', 'These are not the firm’s fees: each institution or professional charges them, and you pay them directly or we account for them with a receipt.', 'Das ist kein Honorar der Kanzlei: Diese Beträge erhebt die jeweilige Behörde oder Fachperson, und Sie zahlen sie direkt oder wir rechnen sie mit Beleg ab.') %></p>
   <ul class="gov-list">
     <% rows.forEach((r) => { %>
@@ -22,7 +23,7 @@
   <% } %>
   <% if (g.note) { %><p class="hint"><%= L(g.note) %></p><% } %>
   <p class="hint gov-checked"><%= tr('Montos revisados en', 'Amounts checked in', 'Beträge geprüft im') %> <%= g.checked %>. <%= tr('Si una institución cambia su tarifa, se lo decimos antes de pagar.', 'If an institution changes its tariff, we tell you before it is paid.', 'Wenn eine Behörde ihren Tarif ändert, sagen wir es Ihnen vor der Zahlung.') %></p>
-</section>
+</details>
 <% } else { %>
 <p class="hint s2-note"><%= tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) son aparte y se los indicamos antes de pagarlos.', 'Government taxes and fees and third-party costs (notary, process server, publications) are separate, and we tell you what they are before they are paid.', 'Steuern und Gebühren des Staates sowie Kosten Dritter (Notar, Gerichtsvollzieher, Veröffentlichungen) kommen hinzu; wir nennen sie Ihnen, bevor sie gezahlt werden.') %></p>
 <% } %>

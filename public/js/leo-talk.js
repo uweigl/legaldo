@@ -54,7 +54,9 @@
     var li = el('li', 'chat-' + t.who + (fresh ? ' chat-new' : ''));
     if (t.text) li.append(el('p', '', t.text));
     if (t.list) { var ol = el('ol', 'chat-steps'); t.list.forEach(function (x) { ol.append(el('li', '', x)); }); li.append(ol); }
-    (t.links || []).forEach(function (l) { var a = el('a', 'chat-link'); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); });
+    var links = (t.links || []).slice(), top = links[0] && links[0].go;
+    if (top && !links.some(function (l) { return /^\/empezar/.test(l.u); })) links.splice(1, 0, { u: '/empezar?servicio=' + encodeURIComponent(top), t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen'), cls: 'chat-go' });
+    links.forEach(function (l) { var a = el('a', 'chat-link' + (l.cls ? ' ' + l.cls : '')); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); });
     if (t.send) { var b = el('button', 'btn btn-small chat-send', D.send); b.type = 'button'; b.dataset.chatSend = '1'; li.append(b); }
     log.append(li); log.scrollTop = log.scrollHeight;
   };
@@ -119,6 +121,11 @@
     [/^(?!.*(vehiculo|carro|auto|motor|jeepeta|car)).*\b(traspaso|transferencia|compraventa|vender|venta|comprar|compra|buy|buying|sell|selling|purchase)\b.*\b(casa|apartamento|solar|terreno|inmueble|propiedad|house|apartment|land|property|condo|villa)\b/, 'compraventa']];
   var finder = null, FIND_MIN = 0, FIND_NEAR = 0.3, FIND_SURE = 0.45;
   // mode: 'finder' lets a question (strict) fall back to the finder; 'sure' keeps only the finder's sure matches
+  // A service Leo names: its published price on the card, and the way to start it right under the first one
+  var card = function (it) {
+    var id = it.u.split('#').pop();
+    return { u: it.u.replace('/servicios#', '/servicios/'), t: it.show || it.t, s: (it.$ ? it.$ + ' · ' : '') + T('Ver qué incluye →', 'See what is included →', 'Leistungsumfang ansehen →'), go: id };
+  };
   var services = function (text, topic, strict, mode) {
     if (!window.ldIndex) return Promise.resolve([]);
     return index().then(function (items) {
@@ -172,7 +179,7 @@
             if (sh.length && sh[0].near >= FIND_NEAR) sh.filter(function (h) { return h.sc >= sh[0].sc * 0.8; }).forEach(function (h) { if (out.length < 2) add(h.id); });
           }
       }
-      return out.slice(0, 2).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.show || it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; });
+      return out.slice(0, 2).map(card);
     }).catch(function () { return []; });
   };
 
@@ -395,7 +402,7 @@
         if (!ids.length) return false;
         ids = ids.slice(0, 2);
         var pick = TOOLSVC[ids[0]];
-        return (pick && window.ldIndex ? index().then(function (items) { return pick.map(function (id) { return items.filter(function (x) { return x.u === '/servicios#' + id; })[0]; }).filter(Boolean).map(function (it) { return { u: it.u.replace('/servicios#', '/servicios/'), t: it.show || it.t, s: T('Ver precio y qué incluye →', 'See the price and what is included →', 'Preis und Leistungsumfang ansehen →') }; }); }) : services(text, Mind.understand(text).topic)).then(function (found) {
+        return (pick && window.ldIndex ? index().then(function (items) { return pick.map(function (id) { return items.filter(function (x) { return x.u === '/servicios#' + id; })[0]; }).filter(Boolean).map(card); }) : services(text, Mind.understand(text).topic)).then(function (found) {
           return TOOLDOC[ids[0]] ? library().then(function (all) { return [found, all.filter(function (d) { return d.id === TOOLDOC[ids[0]]; })[0]]; }) : [found, null];
         }).then(function (got) {
           var found = got[0], doc = got[1];

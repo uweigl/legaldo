@@ -71,6 +71,7 @@ function createCase(user, serviceId, description) {
     addEvent(id, 'price');
   }
   notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
+  if (user.email) notify(user.email, 'case_received', { ref, caseId: id });
   return id;
 }
 

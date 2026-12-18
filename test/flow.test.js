@@ -401,11 +401,17 @@ test('notifications go to the right person without case details', async () => {
   const { outbox } = require('../src/notify');
   const c = browser();
   const res = await c.post('/empezar', { ...intake('notify@test.local'), description: 'DETALLE-CONFIDENCIAL sobre mi empresa y mis socios.' });
-  const mail = outbox.at(-1);
+  const mail = outbox.at(-2);
   assert.equal(mail.to, 'lawyer@test.local');
   assert.equal(mail.key, 'new_case');
   assert.match(mail.url, /\/admin\/casos\/\d+$/);
   assert.doesNotMatch(mail.text, /DETALLE-CONFIDENCIAL/);
+  // the client gets a detail-free note that the case is in their Digital Office
+  const mine = outbox.at(-1);
+  assert.equal(mine.to, 'notify@test.local');
+  assert.equal(mine.key, 'case_received');
+  assert.match(mine.url, /\/portal\/casos\/\d+$/);
+  assert.doesNotMatch(mine.text, /DETALLE-CONFIDENCIAL|RD\$/);
   assert.equal(res.status, 302);
 });
 

@@ -25,11 +25,11 @@
     <% } else { %>
       <p class="hint s2-note"><%= tr('Los honorarios de este servicio dependen de su caso. Revisamos lo que nos cuenta y le enviamos el precio por escrito; usted decide si contrata.', 'The fee for this service depends on your case. We review what you tell us and send you the price in writing; you decide whether to hire.', 'Das Honorar für diese Leistung hängt von Ihrem Fall ab. Wir prüfen Ihre Angaben und senden Ihnen den Preis schriftlich; Sie entscheiden, ob Sie beauftragen.') %></p>
     <% } %>
-  <%- include('partials/gov-fees', { s }) %>
   <p class="actions" data-s2-cta>
     <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar ahora', 'Start now', 'Jetzt beginnen') %> →</a>
     <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
   </p>
+  <%- include('partials/gov-fees', { s }) %>
   <%- include('partials/lawyer-line') %>
   <%- include('partials/seal-line') %>
   <% if (timed) { %><p class="hint s2-est"><%= tr('Es una estimación: los plazos de las oficinas públicas y de los tribunales no dependen de nosotros.', 'This is an estimate: we do not control how long public offices and courts take.', 'Das ist eine Schätzung: Die Bearbeitungszeiten von Behörden und Gerichten liegen nicht in unserer Hand.') %></p><% } %>
@@ -63,7 +63,7 @@
     <li><strong><%= tr('Reciba el precio por escrito.', 'Get the fee in writing.', 'Erhalten Sie das Honorar schriftlich.') %></strong> <%= tr('Un abogado revisa su caso y le envía los honorarios a su Oficina Digital. No hay compromiso hasta que usted acepte.', 'A lawyer reviews your case and sends the fee to your Digital Office. There is no commitment until you accept.', 'Ein Anwalt oder eine Anwältin von Juris prüft Ihren Fall und sendet das Honorar in Ihr Digitales Büro. Bis Sie annehmen, gehen Sie keine Verpflichtung ein.') %></li>
     <% } %>
     <li><strong><%= tr('Suba y firme sus documentos en la Oficina Digital.', 'Upload and sign your documents in the Digital Office.', 'Laden Sie Ihre Dokumente im Digitalen Büro hoch und unterschreiben Sie sie dort.') %></strong> <%= tr('Le decimos exactamente qué hace falta y usted lo envía desde su teléfono o computadora.', 'We tell you exactly what is needed and you send it from your phone or computer.', 'Wir sagen Ihnen genau, was nötig ist, und Sie senden es vom Handy oder Computer.') %></li>
-    <li><strong><%= tr('Siga cada avance.', 'Follow every step.', 'Verfolgen Sie jeden Fortschritt.') %></strong> <%= tr('Vea el estado de su caso y escriba a su abogado de Juris cuando quiera.', 'See the status of your case and message your Juris lawyer whenever you want.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem Juris-Anwaltsteam, wann Sie möchten.') %></li>
+    <li><strong><%= tr('Siga cada avance.', 'Follow every step.', 'Verfolgen Sie jeden Fortschritt.') %></strong> <%= tr('Vea el estado de su caso y escriba a un abogado de Juris cuando quiera.', 'See the status of your case and message a Juris lawyer whenever you want.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem Juris-Anwaltsteam, wann Sie möchten.') %></li>
   </ol>
 </details>
 

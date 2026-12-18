@@ -38,8 +38,8 @@ const T = {
     de: [(p) => `Neue Nachricht zum Fall ${p.ref}`, (p) => `Sie haben eine neue Nachricht zum Fall ${p.ref}.`],
   },
   quote_accepted: {
-    es: [(p) => `Cotización aceptada en ${p.ref}`, (p) => `El cliente aceptó la cotización del caso ${p.ref}.`],
-    en: [(p) => `Quote accepted on ${p.ref}`, (p) => `The client accepted the quote for case ${p.ref}.`],
+    es: [(p) => `Contratación confirmada: ${p.ref}`, (p) => `El cliente aceptó el precio y contrató el caso ${p.ref}.`],
+    en: [(p) => `Hire confirmed: ${p.ref}`, (p) => `The client accepted the price and hired the firm for case ${p.ref}.`],
   },
   payment_reported: {
     es: [(p) => `Pago reportado en ${p.ref}`, (p) => `El cliente subió un comprobante de pago para el caso ${p.ref}.`],
@@ -60,6 +60,16 @@ const T = {
     de: [(p) => `Neuigkeiten zu Ihrem Fall ${p.ref}`, (p) => `Ihre Anwältin oder Ihr Anwalt hat eine Neuigkeit zum Fall ${p.ref} hinterlassen.`],
   },
   // Leo's two messages. Like every other email, they say that something is waiting, never what.
+  case_received: {
+    es: [(p) => `Su caso ${p.ref} está en su Oficina Digital`, (p) => `Recibimos su caso ${p.ref}. Entre a su Oficina Digital para ver el precio publicado y, si quiere, subir sus documentos. Enviar el caso y subir documentos no le obliga a nada.`],
+    en: [(p) => `Your case ${p.ref} is in your Digital Office`, (p) => `We received your case ${p.ref}. Open your Digital Office to see the published price and, if you wish, upload your documents. Sending the case and uploading documents commits you to nothing.`],
+    de: [(p) => `Ihr Fall ${p.ref} ist in Ihrem Digitalen Büro`, (p) => `Wir haben Ihren Fall ${p.ref} erhalten. Öffnen Sie Ihr Digitales Büro, um den veröffentlichten Preis zu sehen und, wenn Sie möchten, Ihre Dokumente hochzuladen. Den Fall zu senden und Dokumente hochzuladen verpflichtet Sie zu nichts.`],
+  },
+  hire_reminder: {
+    es: [(p) => `Su caso ${p.ref} sigue guardado`, (p) => `Soy Leo, de Juris. Su caso ${p.ref} sigue guardado en su Oficina Digital, con su precio publicado. Cuando quiera, puede contratar o subir sus documentos desde allí; si tiene una pregunta, escríbanos en el caso.`],
+    en: [(p) => `Your case ${p.ref} is still saved`, (p) => `This is Leo, from Juris. Your case ${p.ref} is still saved in your Digital Office, with its published price. Whenever you wish, you can hire us or upload your documents there; if you have a question, write to us on the case.`],
+    de: [(p) => `Ihr Fall ${p.ref} ist weiterhin gespeichert`, (p) => `Hier ist Leo von Juris. Ihr Fall ${p.ref} ist weiterhin in Ihrem Digitalen Büro gespeichert, mit seinem veröffentlichten Preis. Wann immer Sie möchten, können Sie dort die Kanzlei beauftragen oder Ihre Dokumente hochladen; wenn Sie eine Frage haben, schreiben Sie uns im Fall.`],
+  },
   leo_reminder: {
     es: [(p) => `Leo le espera para completar su expediente ${p.ref}`, (p) => `Soy Leo, de Juris. Para que su abogado pueda empezar me falta algo de su parte en el caso ${p.ref}. Entre a su Oficina Digital y le digo qué es; toma pocos minutos.`],
     en: [(p) => `Leo is waiting to complete your file ${p.ref}`, (p) => `This is Leo, from Juris. For your lawyer to start I still need something from you on case ${p.ref}. Open your Digital Office and I will tell you what; it takes a few minutes.`],
@@ -70,9 +80,9 @@ const T = {
     en: [(p) => `File complete: ${p.ref}`, (p) => `Leo has finished gathering what the client had to deliver on case ${p.ref}. The file is prepared for you.`],
   },
   quote_ready: {
-    es: [(p) => `Su cotización para el caso ${p.ref} está lista`, (p) => `Ya puede ver y aceptar la cotización de su caso ${p.ref}.`],
-    en: [(p) => `Your quote for case ${p.ref} is ready`, (p) => `You can now view and accept the quote for your case ${p.ref}.`],
-    de: [(p) => `Ihr Honorarangebot für den Fall ${p.ref} ist bereit`, (p) => `Sie können das Honorarangebot für Ihren Fall ${p.ref} jetzt ansehen und annehmen.`],
+    es: [(p) => `El precio de su caso ${p.ref} está listo`, (p) => `Ya puede ver el precio de su caso ${p.ref} y contratar cuando quiera.`],
+    en: [(p) => `The price for your case ${p.ref} is ready`, (p) => `You can now see the price for your case ${p.ref} and hire us whenever you wish.`],
+    de: [(p) => `Der Preis für Ihren Fall ${p.ref} steht fest`, (p) => `Sie können den Preis für Ihren Fall ${p.ref} jetzt ansehen und die Kanzlei beauftragen, wann Sie möchten.`],
   },
   daily_plan: {
     es: [(p) => `Su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}`, (p) => `Buenos días. Leo preparó su plan de hoy: ${p.n} ${p.n === 1 ? 'tarea' : 'tareas'}, unos ${p.mins} minutos. Ábralo en el Despacho.`],
