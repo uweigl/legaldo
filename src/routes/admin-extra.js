@@ -649,8 +649,15 @@ r.get('/clientes/:id', (req, res, next) => {
   const consultations = all('SELECT * FROM consultations WHERE user_id = ? ORDER BY starts_at DESC LIMIT 8', u.id);
   const authorized = all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', u.id);
   const waiting = conversations(req.user.id).filter((x) => x.user_id === u.id && x.waiting);
+  // Money across the client's hired cases, per currency (pay.tally, as on Mis pagos).
+  const fees = {};
+  for (const c of cs.filter((x) => x.quote_accepted_at)) {
+    const t = require('../pay').tally(c), k = t.currency || 'DOP';
+    fees[k] = fees[k] || { paid: 0, open: 0, checking: false };
+    fees[k].paid += t.paid; fees[k].open += t.open || 0; fees[k].checking = fees[k].checking || t.checking;
+  }
   res.render('admin/client', {
-    title: u.name, u, cs, messages, docs, nDocs, consultations, authorized, waiting, team: lawyers(),
+    title: u.name, u, cs, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
     ...viewHelpers(res),
   });
 });

@@ -46,6 +46,7 @@
             </a></li>
           <% }) %>
         </ul>
+        <% if (Object.keys(fees).length) { %><p class="cl-fees">💵 <% Object.keys(fees).forEach((k, i) => { const f = fees[k]; %><%= i ? ' · ' : '' %><%= tr('Pagado', 'Paid') %> <strong><%= money(f.paid, k) %></strong><% if (f.open) { %>, <%= tr('por cobrar', 'to collect') %> <strong><%= money(f.open, k) %></strong><% } %><% if (f.checking) { %> (<%= tr('hay un comprobante por verificar', 'a receipt is waiting to be verified') %>)<% } %><% }) %> · <a href="/admin/cobros"><%= tr('Cobros', 'Payments') %> →</a></p><% } %>
       </section>
 
       <section class="panel" id="cl-mensajes">
