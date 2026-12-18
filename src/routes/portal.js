@@ -14,6 +14,16 @@ const { notify } = require('../notify');
 
 const r = express.Router();
 
+// Before hiring, notices about a case speak of "un abogado de LeoDO", never "su abogado" (src/wording.js).
+r.use((req, res, next) => {
+  const flash = res.flash;
+  if (flash) res.flash = (type, es, en, de) => {
+    if (req.case && !req.case.quote_accepted_at) ({ es, en, de } = require('../wording').preHireAll({ es, en, de }));
+    return flash(type, es, en, de);
+  };
+  next();
+});
+
 // Admins use the admin panel; keep the Digital Office strictly for clients.
 r.use((req, res, next) => {
   if (req.user.role === 'admin' && !req.path.startsWith('/archivos/')) return res.redirect('/admin');
@@ -138,6 +148,7 @@ r.post('/casos/:id/mensajes', ownCase, (req, res) => {
       const note = { es: `Lo anoté en su expediente (${got('es')}), así que no se lo vuelvo a preguntar.`, en: `I noted it in your file (${got('en')}), so I will not ask again.`, de: `Ich habe es in Ihrer Akte notiert (${got('de')}), daher frage ich nicht noch einmal.` };
       reply = reply ? { es: note.es + ' ' + reply.es, en: note.en + ' ' + reply.en, de: note.de + ' ' + (reply.de || reply.en) } : { es: note.es + ' Su abogado también tiene su mensaje.', en: note.en + ' Your lawyer has your message too.', de: note.de + ' Ihre Anwältin oder Ihr Anwalt hat Ihre Nachricht ebenfalls.' };
     }
+    if (reply && !c.quote_accepted_at) reply = require('../wording').preHireAll(reply);
     if (reply && typeof id === 'number') run('UPDATE messages SET leo_reply = ? WHERE id = ?', JSON.stringify(reply), id);
   }
   if (req.body.back === 'portal') { if (id) { res.flash('ok', 'Mensaje enviado. Queda guardado en su caso, junto con toda la conversación.', 'Message sent. It is saved in your case, with the whole conversation.', 'Nachricht gesendet. Sie ist in Ihrem Fall gespeichert, mit dem ganzen Gespräch.'); res.flashNow(nowLine(req.case.id)); } return res.redirect('/portal'); }

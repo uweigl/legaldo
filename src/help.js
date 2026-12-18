@@ -25,7 +25,7 @@ const pages = [
     b('La tarjeta oscura de arriba siempre dice su siguiente paso.', 'The dark card at the top always shows your next step.', 'Die dunkle Karte oben zeigt immer Ihren nächsten Schritt.'),
     b('Para pagar: transfiera, tome una foto del comprobante y súbala.', 'To pay: make the transfer, take a photo of the receipt and upload it.', 'Zum Bezahlen: Überweisen Sie, fotografieren Sie den Beleg und laden Sie ihn hoch.'),
     b('Para sus documentos: toque cada recuadro y elija el archivo o tome una foto.', 'For your documents: tap each box and choose the file or take a photo.', 'Für Ihre Dokumente: Tippen Sie auf jedes Feld und wählen Sie die Datei oder machen Sie ein Foto.'),
-    b('¿Dudas? Escriba en «Mensajes»; su abogado responde ahí mismo.', 'Questions? Write under “Messages”; your lawyer replies right there.', 'Fragen? Schreiben Sie unter „Nachrichten“; Ihre Anwältin oder Ihr Anwalt antwortet direkt dort.'),
+    b('¿Dudas? Escriba en «Mensajes»; un abogado de LeoDO le responde ahí mismo.', 'Questions? Write under “Messages”; a LeoDO lawyer replies right there.', 'Fragen? Schreiben Sie unter „Nachrichten“; das LeoDO-Anwaltsteam antwortet direkt dort.'),
   ]],
   [/^\/portal\/consulta/, b('Agendar una consulta', 'Booking a consultation', 'Eine Beratung buchen'), [
     b('Toque un día y luego una hora.', 'Tap a day and then a time.', 'Tippen Sie auf einen Tag und dann auf eine Uhrzeit.'),

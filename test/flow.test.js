@@ -1245,3 +1245,14 @@ test('Cobros: a reported receipt waits on the lawyer, confirming it from there r
   assert.match(html, /Pagos confirmados recientes[^]*Primera mitad/);
   assert.equal((await c.get('/admin/cobros')).status === 200, false);
 });
+
+test('pre-hire wording: a case not hired yet never says "su abogado" outside the own-lawyer card', async () => {
+  const c = browser();
+  const caseUrl = (await c.post('/empezar', intake('prehire-page@test.local'))).headers.get('location').split('#')[0];
+  for (const hl of ['es', 'en', 'de']) {
+    const html = (await (await c.get(`${caseUrl}?hl=${hl}`)).text()).replace(/<(a|div)[^>]*class="case-lw"[^]*?<\/\1>/, '');
+    assert.doesNotMatch(html, /su abogad[oa]\b|your lawyer\b|Ihre Anwältin oder Ihr Anwalt|Ihrer Anwältin oder Ihrem Anwalt/i, hl);
+  }
+  await c.post(`${caseUrl}/mensajes`, { body: 'Hola' });
+  assert.doesNotMatch(await (await c.get(caseUrl)).text(), /Mensajes con su abogado/);
+});
