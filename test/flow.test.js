@@ -508,7 +508,9 @@ test('sign in without a password: a 6-digit code by email, once, with few tries'
   const code2 = /(\d{6})/.exec(outbox.at(-1).subject)[1], bad = code2 === '123456' ? '654321' : '123456';
   for (let i = 0; i < 5; i++) await browser().post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code: bad });
   assert.equal((await browser().post('/ingresar/codigo/verificar', { email: 'codigo@test.local', code: code2 })).status, 401);
-  assert.match(await (await browser().get('/ingresar')).text(), /href="\/ingresar\/codigo"/);
+  // The old address of the code page now opens the one sign-in page.
+  res = await browser().get('/ingresar/codigo?correo=codigo%40test.local');
+  assert.equal(res.headers.get('location'), '/ingresar?codigo=1&correo=codigo%40test.local');
 });
 
 test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
@@ -2414,4 +2416,34 @@ test('before hiring, a lawyer can move a case to the service that fits; the pric
   run('UPDATE cases SET quote_accepted_at = NULL WHERE id = ?', id);
   await c.post(`/admin/casos/${id}/servicio`, { service_id: 'srl' });
   assert.equal(get('SELECT service_id FROM cases WHERE id = ?', id).service_id, 'eirl');
+});
+
+test('one sign-in page: email alone sends a code typed on the same page; with a password it signs in', async () => {
+  const { outbox } = require('../src/notify');
+  await browser().post('/registro', { ...account('combo@test.local'), consent: 'on' });
+  const v = browser();
+  let html = await (await v.get('/ingresar')).text();
+  assert.match(html, /data-code="Enviarme un código"/);
+  assert.doesNotMatch(html, /id="password"[^>]*required/);   // the password may stay empty
+  const sent = outbox.length;
+  let res = await v.post('/ingresar', { email: 'combo@test.local', password: '', next: '/portal/pagos' });
+  assert.equal(res.status, 200);
+  html = await res.text();
+  assert.match(html, /action="\/ingresar\/codigo\/verificar"/);
+  assert.match(html, /autocomplete="one-time-code"/);
+  const mail = outbox.slice(sent).find((m) => m.key === 'login_code');
+  assert.ok(mail && /\/ingresar\?codigo=1&correo=combo%40test\.local/.test(mail.url));
+  const code = /(\d{6})/.exec(mail.subject)[1];
+  res = await v.post('/ingresar/codigo/verificar', { email: 'combo@test.local', code, next: '/portal/pagos' });
+  assert.equal(res.headers.get('location'), '/portal/pagos');
+  // The email link opens the code box; an unknown email gets the same page and nothing is sent.
+  assert.match(await (await browser().get('/ingresar?codigo=1&correo=combo%40test.local')).text(), /name="code"/);
+  const before = outbox.length;
+  assert.match(await (await browser().post('/ingresar', { email: 'nobody-here@test.local' })).text(), /name="code"/);
+  assert.equal(outbox.length, before);
+  // A wrong password offers the code instead; the right one signs in as before.
+  html = await (await browser().post('/ingresar', { email: 'combo@test.local', password: 'not-it-1' })).text();
+  assert.match(html, /class="lc-instead"/);
+  res = await browser().post('/ingresar', { email: 'combo@test.local', password: 'una-clave-larga' });
+  assert.equal(res.headers.get('location'), '/portal');
 });

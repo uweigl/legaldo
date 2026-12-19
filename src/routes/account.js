@@ -29,47 +29,7 @@ r.post('/recuperar', (req, res) => {
   res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: true });
 });
 
-// ---------- sign in with a code sent by email (no password needed) ----------
-// Six digits, valid 15 minutes, five tries, one at a time per account. The page answers the same whether or not
-// the account exists. The code is the only thing the email carries.
-const CODE_MINUTES = 15, CODE_TRIES = 5;
-const codeHash = (userId, code) => sha256(userId + ':' + code);
-const codeView = (req, res, status, step, email, errors = []) =>
-  res.status(status).render('login-code', { title: res.locals.tr('Ingresar con un código', 'Sign in with a code', 'Mit einem Code anmelden'), step, email, next: clean((req.body && req.body.next) || req.query.next, 300), errors });
-
-r.get('/ingresar/codigo', (req, res) => codeView(req, res, 200, 'email', clean(req.query.correo).toLowerCase()));
-
-r.post('/ingresar/codigo', (req, res) => {
-  const email = clean(req.body.email).toLowerCase();
-  const limited = sec.rateLimited('code:' + (req.ip || ''), 8, 60 * 60e3) || sec.rateLimited('code:' + email, 4, 60 * 60e3);
-  if (limited) return codeView(req, res, 429, 'email', email, [{ es: 'Demasiados intentos. Espere un rato e intente de nuevo.', en: 'Too many attempts. Wait a while and try again.', de: 'Zu viele Versuche. Warten Sie eine Weile und versuchen Sie es noch einmal.' }]);
-  const u = get('SELECT id, email FROM users WHERE email = ?', email);
-  if (u) {
-    const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
-    run('INSERT OR REPLACE INTO login_codes (user_id, code_hash, expires_at, tries) VALUES (?,?,?,0)', u.id, codeHash(u.id, code), new Date(Date.now() + CODE_MINUTES * 60e3).toISOString());
-    notify(u.email, 'login_code', { code, path: '/ingresar/codigo?correo=' + encodeURIComponent(u.email) });
-  }
-  codeView(req, res, 200, 'code', email);
-});
-
-r.post('/ingresar/codigo/verificar', (req, res) => {
-  const email = clean(req.body.email).toLowerCase(), code = String(req.body.code || '').replace(/\D/g, '');
-  const wrong = () => codeView(req, res, 401, 'code', email, [{ es: 'Ese código no es válido o ya venció. Revíselo, o pida uno nuevo.', en: 'That code is not valid or has expired. Check it, or ask for a new one.', de: 'Dieser Code ist ungültig oder abgelaufen. Prüfen Sie ihn oder fordern Sie einen neuen an.' }]);
-  if (sec.rateLimited('codecheck:' + (req.ip || ''), 20, 15 * 60e3)) return wrong();
-  const u = get('SELECT id, role FROM users WHERE email = ?', email);
-  const row = u && get('SELECT * FROM login_codes WHERE user_id = ? AND expires_at > ?', u.id, now());
-  if (!row || row.tries >= CODE_TRIES) return wrong();
-  const a = Buffer.from(codeHash(u.id, code)), b = Buffer.from(row.code_hash);
-  if (code.length !== 6 || !crypto.timingSafeEqual(a, b)) {
-    run('UPDATE login_codes SET tries = tries + 1 WHERE user_id = ?', u.id);
-    return wrong();
-  }
-  run('DELETE FROM login_codes WHERE user_id = ?', u.id);
-  sec.destroySession(req, res);
-  sec.createSession(res, u.id);
-  run('INSERT INTO logins (user_id, at, ip, agent) VALUES (?,?,?,?)', u.id, new Date().toISOString(), req.ip || null, String(req.get('user-agent') || '').slice(0, 300));
-  res.redirect(sec.safeNext(clean(req.body.next, 300), u.role === 'admin' ? '/admin' : '/portal'));
-});
+// Sign in with a code: on /ingresar itself (src/routes/public.js, src/login-code.js).
 
 const findReset = (token) =>
   /^[a-f0-9]{64}$/.test(token) ? get('SELECT * FROM password_resets WHERE token_hash = ? AND expires_at > ?', sha256(token), now()) : null;

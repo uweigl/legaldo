@@ -124,12 +124,26 @@ r.get('/empresa/invitacion/:token', (req, res) => {
 });
 
 // ---------- sign in / register ----------
+// One sign-in page for both ways in: with the password, or (password left empty) with a 6-digit code sent by
+// email and typed on this same page (src/login-code.js). `correo` pre-fills the box; `codigo=1` opens the
+// code box (the link in the code's email, and the old /ingresar/codigo).
+const loginView = (req, res, status, { step = 'start', email = '', next = '', errors = [] } = {}) =>
+  res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), step, email, next, errors });
+
 r.get('/ingresar', (req, res) => {
   if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
-  // `correo` only pre-fills the box (the intake form sends people here when their email already has an account).
   const email = clean(req.query.correo, 200).toLowerCase();
-  res.render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), next: clean(req.query.next, 300), email: EMAIL_RE.test(email) ? email : '', errors: [] });
+  const ok = EMAIL_RE.test(email);
+  loginView(req, res, 200, { step: ok && req.query.codigo ? 'code' : 'start', email: ok ? email : '', next: clean(req.query.next, 300) });
 });
+
+// The session, and a line in the account's sign-in history (Mi cuenta shows when and from where).
+function signIn(req, res, u) {
+  sec.destroySession(req, res);
+  sec.createSession(res, u.id);
+  run('INSERT INTO logins (user_id, at, ip, agent) VALUES (?,?,?,?)', u.id, new Date().toISOString(), ip(req) || null, String(req.get('user-agent') || '').slice(0, 300));
+  run('DELETE FROM logins WHERE user_id = ? AND id NOT IN (SELECT id FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20)', u.id, u.id);
+}
 
 // Anyone holding a signed file can check it against the fingerprint kept at signing. Nothing about the
 // signer or the case is revealed: only whether that exact file was signed here, and when.
@@ -150,22 +164,50 @@ r.get('/verificar', (req, res) => {
 r.post('/ingresar', (req, res) => {
   const email = clean(req.body.email).toLowerCase();
   const next = clean(req.body.next, 300);
-  const fail = (status, es, en) =>
-    res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), next, email, errors: [{ es, en }] });
+  const password = String(req.body.password || '');
+  const fail = (status, es, en, de, step = 'start') => loginView(req, res, status, { step, email, next, errors: [{ es, en, de }] });
+
+  // Only the email: send a code to type here.
+  if (!password) {
+    if (!EMAIL_RE.test(email)) return fail(400, 'Escriba el correo de su cuenta.', 'Enter your account email.', 'Geben Sie die E-Mail-Adresse Ihres Kontos ein.');
+    if (require('../login-code').send(email, ip(req)) === 'limited')
+      return fail(429, 'Ya pidió varios códigos. Espere un rato, o ingrese con su contraseña.', 'You have asked for several codes. Wait a while, or sign in with your password.', 'Sie haben mehrere Codes angefordert. Warten Sie eine Weile, oder melden Sie sich mit Ihrem Passwort an.');
+    return loginView(req, res, 200, { step: 'code', email, next });
+  }
 
   if (sec.rateLimited('login:' + ip(req), 10, 15 * 60e3))
     return fail(429, 'Demasiados intentos. Espere 15 minutos e intente de nuevo.', 'Too many attempts. Wait 15 minutes and try again.', 'Zu viele Versuche. Warten Sie 15 Minuten und versuchen Sie es noch einmal.');
 
   const u = get('SELECT * FROM users WHERE email = ?', email);
-  if (!u || !sec.verifyPassword(String(req.body.password || ''), u.password_hash))
+  if (!u || !sec.verifyPassword(password, u.password_hash))
     return fail(401, 'Correo o contraseña incorrectos.', 'Incorrect email or password.', 'E-Mail-Adresse oder Passwort falsch.');
 
-  sec.destroySession(req, res);
-  sec.createSession(res, u.id);
-  // Kept so the account page can show the owner when and from where the account was opened.
-  run('INSERT INTO logins (user_id, at, ip, agent) VALUES (?,?,?,?)', u.id, new Date().toISOString(), ip(req) || null, String(req.get('user-agent') || '').slice(0, 300));
-  run('DELETE FROM logins WHERE user_id = ? AND id NOT IN (SELECT id FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 20)', u.id, u.id);
+  signIn(req, res, u);
   res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
+});
+
+// The code from the email, typed on the sign-in page.
+r.post('/ingresar/codigo/verificar', (req, res) => {
+  const email = clean(req.body.email).toLowerCase(), next = clean(req.body.next, 300);
+  const u = require('../login-code').check(email, req.body.code, ip(req));
+  if (!u) return loginView(req, res, 401, { step: 'code', email, next, errors: [{ es: 'Ese código no es válido o ya venció. Revíselo, o pida uno nuevo.', en: 'That code is not valid or has expired. Check it, or ask for a new one.', de: 'Dieser Code ist ungültig oder abgelaufen. Prüfen Sie ihn oder fordern Sie einen neuen an.' }] });
+  signIn(req, res, u);
+  res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
+});
+
+// The old code page: everything happens on /ingresar now.
+r.get('/ingresar/codigo', (req, res) => {
+  const q = new URLSearchParams();
+  const email = clean(req.query.correo, 200).toLowerCase();
+  if (EMAIL_RE.test(email)) { q.set('codigo', '1'); q.set('correo', email); }
+  if (req.query.next) q.set('next', clean(req.query.next, 300));
+  res.redirect('/ingresar' + (q.size ? '?' + q : ''));
+});
+r.post('/ingresar/codigo', (req, res) => {
+  const email = clean(req.body.email).toLowerCase(), next = clean(req.body.next, 300);
+  if (!EMAIL_RE.test(email) || require('../login-code').send(email, ip(req)) === 'limited')
+    return loginView(req, res, EMAIL_RE.test(email) ? 429 : 400, { email, next, errors: [{ es: 'Escriba el correo de su cuenta, o espere un rato si ya pidió varios códigos.', en: 'Enter your account email, or wait a while if you already asked for several codes.', de: 'Geben Sie die E-Mail-Adresse Ihres Kontos ein, oder warten Sie eine Weile, wenn Sie schon mehrere Codes angefordert haben.' }] });
+  loginView(req, res, 200, { step: 'code', email, next });
 });
 
 // A client's Recomendar link: remember it for a month, then show the home page. Nothing is shown to the visitor about who sent it.

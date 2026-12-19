@@ -1,30 +1,63 @@
 <%- include('partials/top') %>
+<%# One page, two ways in (src/routes/public.js): the password, or, with the password left empty, a 6-digit code
+    by email that is typed right here. app.js turns the button into "Enviarme un código" while the password is empty. %>
+<% const nextQ = next ? 'next=' + encodeURIComponent(next) : ''; %>
 <section class="wrap tiny section pg-side-art">
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-acceso.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <h1><%= tr('Ingresar a su Oficina Digital', 'Sign in to your Digital Office', 'Bei Ihrem Digitalen Büro anmelden') %></h1>
-  <%- include('partials/guide', { pose: 'hola', say: tr('¡Qué bueno verle de nuevo! Entre con su correo y su contraseña.', 'Good to see you again! Sign in with your email and password.', 'Schön, Sie wiederzusehen! Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.', 'Ich schaue nicht hin. Ihr Passwort gehört nur Ihnen.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['guia', tr('Un momento…', 'One moment…', 'Einen Moment …')]} }) %>
+  <% if (step === 'code') { %>
+  <%- include('partials/errors') %>
+  <% if (!errors.length) { %><p class="flash flash-ok" role="status">✉️ <%= tr('Si hay una cuenta con ese correo, le enviamos un código de 6 números. Vale 15 minutos.', 'If there is an account with that email, a 6-digit code is on its way. It is valid for 15 minutes.', 'Wenn es ein Konto mit dieser E-Mail-Adresse gibt, ist ein 6-stelliger Code unterwegs. Er gilt 15 Minuten.') %></p><% } %>
+  <form method="post" action="/ingresar/codigo/verificar" class="form" data-lc-form>
+    <%- csrfField %>
+    <input type="hidden" name="next" value="<%= next %>">
+    <input type="hidden" name="email" value="<%= email %>">
+    <div class="field">
+      <label for="code"><%= tr('Código de 6 números', '6-digit code', '6-stelliger Code') %></label>
+      <input id="code" name="code" class="lc-code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" autofocus aria-describedby="code-hint">
+      <p class="hint" id="code-hint"><%= tr('Enviado a', 'Sent to', 'Gesendet an') %> <strong><%= email %></strong> · <a href="/ingresar?correo=<%= encodeURIComponent(email) %><%= nextQ ? '&' + nextQ : '' %>"><%= tr('cambiar', 'change', 'ändern') %></a>. <%= tr('Si no llega en un minuto, revise la carpeta de spam.', 'If it does not arrive within a minute, check your spam folder.', 'Wenn er nicht innerhalb einer Minute ankommt, sehen Sie im Spam-Ordner nach.') %></p>
+    </div>
+    <div><button class="btn btn-large" type="submit"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></button></div>
+  </form>
+  <div class="lc-more">
+    <form method="post" action="/ingresar" class="lc-again" data-lc-again>
+      <%- csrfField %>
+      <input type="hidden" name="next" value="<%= next %>">
+      <input type="hidden" name="email" value="<%= email %>">
+      <button type="submit" class="link" data-wait="<%= tr('Pedir otro código en', 'Ask for another code in', 'Neuen Code anfordern in') %>"><%= tr('Pedir otro código', 'Ask for another code', 'Neuen Code anfordern') %></button>
+    </form>
+    <a href="/ingresar?correo=<%= encodeURIComponent(email) %><%= nextQ ? '&' + nextQ : '' %>#password"><%= tr('Ingresar con mi contraseña', 'Sign in with my password', 'Mit meinem Passwort anmelden') %></a>
+  </div>
+  <% } else { %>
+  <%- include('partials/guide', { pose: 'hola', say: tr('¡Qué bueno verle de nuevo!', 'Good to see you again!', 'Schön, Sie wiederzusehen!'), small: true, lines: {password: ['tapa', tr('No miro. Su contraseña es solo suya.', 'I am not looking. Your password is yours alone.', 'Ich schaue nicht hin. Ihr Passwort gehört nur Ihnen.')], invalid: ['ups', tr('Falta algo. Le llevo al espacio que hay que completar.', 'Something is missing. I will take you to the field to complete.', 'Es fehlt noch etwas. Ich bringe Sie zu dem Feld, das noch auszufüllen ist.')], sending: ['guia', tr('Un momento…', 'One moment…', 'Einen Moment …')]} }) %>
   <%- include('partials/errors') %>
   <% if (locals.next && next.startsWith('/empezar')) { %>
   <div class="ux1-note"><p><%= tr('Al ingresar volverá a su caso en preparación. Lo que escribió se conserva en este dispositivo.', 'After signing in you will return to the case you were preparing. What you wrote is kept on this device.', 'Nach der Anmeldung kehren Sie zu dem Fall zurück, den Sie gerade vorbereiten. Was Sie geschrieben haben, bleibt auf diesem Gerät gespeichert.') %></p></div>
   <% } %>
-  <% if (errors && errors.length) { %>
-  <div class="ux1-note"><p><%= tr('¿No recuerda su contraseña?', 'Cannot remember your password?', 'Passwort vergessen?') %> <a href="/recuperar"><strong><%= tr('Cree una nueva con un enlace a su correo', 'Create a new one with a link sent to your email', 'Erstellen Sie ein neues mit einem Link an Ihre E-Mail-Adresse') %>.</strong></a></p></div>
-  <% } %>
-  <form method="post" action="/ingresar" class="form">
+  <form method="post" action="/ingresar" class="form" data-lc-login>
     <%- csrfField %>
     <input type="hidden" name="next" value="<%= next %>">
     <div class="field">
       <label for="email"><%= tr('Correo electrónico', 'Email', 'E-Mail') %></label>
-      <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="<%= email %>">
+      <input id="email" name="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="<%= email %>"<%= email ? '' : ' autofocus' %>>
     </div>
     <div class="field">
       <label for="password"><%= tr('Contraseña', 'Password', 'Passwort') %></label>
-      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="pw-hint"<%= email ? ' autofocus' : '' %>>
+      <p class="hint" id="pw-hint"><%= tr('¿Sin contraseña a mano? Déjela vacía y le enviamos un código de 6 números a su correo.', 'No password at hand? Leave it empty and we email you a 6-digit code.', 'Passwort nicht zur Hand? Lassen Sie es leer, und wir senden Ihnen einen 6-stelligen Code per E-Mail.') %></p>
     </div>
-    <div><button class="btn btn-large" type="submit"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></button></div>
+    <div><button class="btn btn-large" type="submit" data-pw="<%= tr('Ingresar', 'Sign in', 'Anmelden') %>" data-code="<%= tr('Enviarme un código', 'Email me a code', 'Code per E-Mail senden') %>"><%= tr('Ingresar', 'Sign in', 'Anmelden') %></button></div>
   </form>
-  <p><%= tr('¿Primera vez aquí?', 'First time here?', 'Zum ersten Mal hier?') %> <a href="/registro<%= next ? '?next=' + encodeURIComponent(next) : '' %>"><%= tr('Cree su cuenta', 'Create your account', 'Erstellen Sie Ihr Konto') %></a> <%= tr('o', 'or', 'oder') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case', 'beginnen Sie Ihren Fall') %></a> <%= tr('(la cuenta se crea en el mismo paso)', '(the account is created in the same step)', '(das Konto wird im selben Schritt erstellt)') %>.</p>
-  <p class="lc-alt">✉️ <a href="/ingresar/codigo<%= next ? '?next=' + encodeURIComponent(next) : '' %>" data-lc-link><strong><%= tr('Ingresar sin contraseña, con un código a su correo', 'Sign in without a password, with a code sent to your email', 'Ohne Passwort anmelden, mit einem Code per E-Mail') %></strong></a></p>
-  <p><a href="/recuperar"><%= tr('¿Olvidó su contraseña?', 'Forgot your password?', 'Passwort vergessen?') %></a></p>
+  <% if (errors && errors.length && email) { %>
+  <form method="post" action="/ingresar" class="lc-instead">
+    <%- csrfField %>
+    <input type="hidden" name="next" value="<%= next %>">
+    <input type="hidden" name="email" value="<%= email %>">
+    <p><%= tr('¿No recuerda su contraseña?', 'Cannot remember your password?', 'Passwort vergessen?') %> <button type="submit" class="link"><strong><%= tr('Envíeme un código a ' + email, 'Email a code to ' + email, 'Code an ' + email + ' senden') %></strong></button></p>
+  </form>
+  <% } %>
+  <p><%= tr('¿Primera vez aquí?', 'First time here?', 'Zum ersten Mal hier?') %> <a href="/registro<%= nextQ ? '?' + nextQ : '' %>"><%= tr('Cree su cuenta', 'Create your account', 'Erstellen Sie Ihr Konto') %></a> <%= tr('o', 'or', 'oder') %> <a href="/empezar"><%= tr('empiece su caso', 'start your case', 'beginnen Sie Ihren Fall') %></a> <%= tr('(la cuenta se crea en el mismo paso)', '(the account is created in the same step)', '(das Konto wird im selben Schritt erstellt)') %>.</p>
+  <p><a href="/recuperar"><%= tr('Crear una contraseña nueva', 'Make a new password', 'Ein neues Passwort erstellen') %></a></p>
+  <% } %>
 </section>
 <%- include('partials/bottom') %>

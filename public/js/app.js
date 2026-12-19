@@ -4431,3 +4431,38 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     pre.hidden = false; pre.querySelector('strong').textContent = r.dataset.name; pre.querySelector('em').textContent = r.dataset.price || '';
   });
 })();
+
+// One sign-in page (views/login.ejs): with the password left empty the button sends a code instead; a password
+// filled by the browser counts as typed. On the code step a full code signs in by itself, and "Pedir otro
+// código" rests for 30 seconds so the first email has time to arrive.
+(function () {
+  var doc = document;
+  var login = doc.querySelector('form[data-lc-login]');
+  if (login) {
+    var pw = login.querySelector('#password'), btn = login.querySelector('button[type=submit]');
+    var filled = function () { try { return pw.value !== '' || pw.matches(':autofill'); } catch (e) { try { return pw.matches(':-webkit-autofill'); } catch (e2) { return false; } } };
+    var sync = function () { btn.textContent = filled() ? btn.dataset.pw : btn.dataset.code + ' →'; };
+    ['input', 'change'].forEach(function (k) { pw.addEventListener(k, sync); });
+    sync(); setTimeout(sync, 400); setTimeout(sync, 1500);   // password managers fill a little after load
+    if (location.hash === '#password') pw.focus();
+  }
+  var codeForm = doc.querySelector('form[data-lc-form]');
+  if (codeForm) {
+    var code = codeForm.querySelector('input[name=code]'), sent = false;
+    code.addEventListener('input', function () {
+      var d = code.value.replace(/\D/g, '');
+      if (d.length === 6 && !sent) { sent = true; code.value = d; if (codeForm.requestSubmit) codeForm.requestSubmit(); else codeForm.submit(); }
+      else if (d.length < 6) sent = false;
+    });
+  }
+  var again = doc.querySelector('form[data-lc-again] button');
+  if (again && !doc.querySelector('.errors, [data-errors]')) {
+    var label = again.textContent, left = 30;
+    again.disabled = true;
+    var tick = function () {
+      if (left <= 0) { again.disabled = false; again.textContent = label; return; }
+      again.textContent = again.dataset.wait + ' 0:' + (left < 10 ? '0' : '') + left; left--; setTimeout(tick, 1000);
+    };
+    tick();
+  }
+})();
