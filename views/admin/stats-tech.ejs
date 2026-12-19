@@ -1,0 +1,25 @@
+<%# Estadísticas → Visitantes: systems, browsers, screens and the hosting edge that answered (src/site-insights.js). %>
+<% const EDGE = { mia: 'Miami', iad: 'Ashburn (Virginia)', ewr: 'Nueva Jersey / New Jersey', atl: 'Atlanta', ord: 'Chicago', dfw: 'Dallas', lax: 'Los Ángeles', sjc: 'San José (California)', sea: 'Seattle', bos: 'Boston', den: 'Denver', phx: 'Phoenix',
+     yyz: 'Toronto', yul: 'Montreal', qro: 'Querétaro', gru: 'São Paulo', gig: 'Río de Janeiro', scl: 'Santiago de Chile', bog: 'Bogotá', eze: 'Buenos Aires', lim: 'Lima',
+     mad: 'Madrid', lhr: 'Londres / London', ams: 'Ámsterdam', fra: 'Fráncfort / Frankfurt', cdg: 'París', arn: 'Estocolmo', otp: 'Bucarest', waw: 'Varsovia', jnb: 'Johannesburgo', bom: 'Mumbai', sin: 'Singapur', nrt: 'Tokio', syd: 'Sídney', hkg: 'Hong Kong' };
+   const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
+   const sum = (rows) => rows.reduce((a, r) => a + r.n, 0); %>
+<section class="panel">
+  <h2><%= tr('Aparatos y conexión', 'Devices and connection') %></h2>
+  <div class="st-two st-dist">
+    <div>
+      <h3 class="st-h3"><%= tr('Sistema', 'System') %></h3>
+      <ol class="st-list"><% const ot = sum(beh.os); S.list(beh.os, (k) => k === 'other' ? tr('Otro', 'Other') : k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= pct(r.n, ot) %></span><%- r.bar %></li><% }) %></ol>
+      <h3 class="st-h3"><%= tr('Navegador', 'Browser') %></h3>
+      <ol class="st-list"><% const bt = sum(beh.browsers); S.list(beh.browsers, (k) => k === 'other' ? tr('Otro', 'Other') : k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= pct(r.n, bt) %></span><%- r.bar %></li><% }) %></ol>
+    </div>
+    <div>
+      <h3 class="st-h3"><%= tr('Ancho de pantalla', 'Screen width') %></h3>
+      <ol class="st-list"><% const wt = sum(beh.screens); S.list(beh.screens.filter((x) => x.n), (k) => k + ' px').forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= pct(r.n, wt) %></span><%- r.bar %></li><% }) %></ol>
+      <h3 class="st-h3"><%= tr('Servidor más cercano que respondió', 'Nearest server that answered') %></h3>
+      <% if (!beh.edges.length) { %><p class="hint"><%= tr('Solo en el sitio en vivo.', 'Only on the live site.') %></p><% } else { %>
+      <ol class="st-list"><% const et = sum(beh.edges); S.list(beh.edges, (k) => EDGE[k] || k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= pct(r.n, et) %></span><%- r.bar %></li><% }) %></ol><% } %>
+    </div>
+  </div>
+  <p class="hint"><%= tr('Sin buscar la ubicación de nadie: el servidor de Fly.io más cercano a la conexión de la persona contesta, y solo se cuenta cuál fue. Un visitante de Santo Domingo suele salir por Miami.', 'Without looking up anyone’s location: the Fly.io server nearest to the person’s connection answers, and only which one is counted. A visitor in Santo Domingo usually comes through Miami.') %></p>
+</section>

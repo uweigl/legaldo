@@ -19,6 +19,7 @@ r.post('/leo-chat', (req, res) => {
     const lang = ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es';
     const made = chats.start({ userId: req.user && req.user.role === 'client' ? req.user.id : null, lang, page: req.body.page });
     token = made.token; chat = chats.byToken(token);
+    require('../site-stats').goal(req, 'leo');
   }
   chats.add(chat, lines, req.user && req.user.role === 'client' ? req.user.id : null);
   res.json({ ok: true, t: token || undefined });

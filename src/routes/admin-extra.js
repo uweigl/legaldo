@@ -574,7 +574,7 @@ r.post('/respaldo/descargar', async (req, res, next) => {
 // Estadísticas (src/site-stats.js): visitors, pages, sources, speed and the firm's key numbers over time,
 // for the last 7, 30, 90 or 365 days against the period before; the daily numbers download as CSV.
 const STAT_DAYS = [7, 30, 90, 365];
-const STAT_TABS = ['resumen', 'visitantes', 'servicios', 'casos', 'buscadores', 'velocidad'];
+const STAT_TABS = ['resumen', 'visitantes', 'comportamiento', 'leo', 'servicios', 'casos', 'buscadores', 'velocidad'];
 // Helpers shared by the Estadísticas tabs (views/admin/stats*.ejs).
 function statHelpers(res) {
   const { tr, lang } = res.locals;
@@ -599,13 +599,14 @@ r.get('/estadisticas', (req, res) => {
   const ver = STAT_TABS.includes(req.query.ver) ? req.query.ver : 'resumen';
   const st = require('../site-stats'), tr = res.locals.tr;
   const t = ver === 'resumen' ? replyTimes(days) : { median: null, n: 0 };
-  const tabs = [['resumen', '📈', tr('Resumen', 'Overview')], ['visitantes', '👥', tr('Visitantes', 'Visitors')], ['servicios', '⚖️', tr('Servicios', 'Services')],
+  const tabs = [['resumen', '📈', tr('Resumen', 'Overview')], ['visitantes', '👥', tr('Visitantes', 'Visitors')], ['comportamiento', '🧭', tr('Comportamiento', 'Behaviour')], ['leo', '🦉', 'Leo'], ['servicios', '⚖️', tr('Servicios', 'Services')],
     ['casos', '📂', tr('Casos', 'Cases')], ['buscadores', '🔎', tr('Buscadores e IA', 'Search and AI')], ['velocidad', '⚡', tr('Velocidad', 'Speed')]];
   res.render('admin/stats', {
     title: tr('Estadísticas', 'Statistics'), rep: st.report(days), periods: STAT_DAYS, ver, tabs,
     chart: require('../mini-chart'), S: statHelpers(res),
     reply: t.median == null ? null : hoursText(t.median, tr), replyN: t.n,
     live: ver === 'resumen' ? st.liveNow() : null, goals: ver === 'resumen' ? st.goals() : null,
+    beh: ['visitantes', 'comportamiento'].includes(ver) ? require('../site-insights').behaviour(days) : null, lt: ver === 'leo' ? require('../site-insights').leoTopics(days) : null,
     svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null,
     ...viewHelpers(res),
   });

@@ -1,0 +1,96 @@
+<%# Estadísticas → Comportamiento (src/site-insights.js behaviour): how visits move, read, search and what they lead to. %>
+<% const bh = beh;
+   const pageName = (k) => k === '/portal' ? tr('Oficina Digital', 'Digital Office') : k;
+   const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
+   const gName = { intake: tr('Abrieron el formulario', 'Opened the form'), case: tr('Enviaron un caso', 'Sent a case'), consult: tr('Pidieron una consulta', 'Booked a consultation'),
+     leo: tr('Escribieron a Leo', 'Wrote to Leo'), account: tr('Crearon su cuenta', 'Created an account'), whatsapp: tr('Abrieron WhatsApp', 'Opened WhatsApp'), phone: tr('Tocaron el teléfono', 'Tapped the phone'), email: tr('Tocaron el correo', 'Tapped the email') };
+   const secsName = { '0-10s': tr('menos de 10 s', 'under 10 s'), '10-60s': '10–60 s', '1-3m': '1–3 min', '3-10m': '3–10 min', '10-30m': '10–30 min', '30m+': tr('más de 30 min', 'over 30 min') };
+   const pagesName = (k) => k === '1' ? tr('1 página', '1 page') : k + ' ' + tr('páginas', 'pages');
+   const dur = (s) => s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60 ? (s % 60) + ' s' : ''); %>
+<section class="panel">
+  <h2><%= tr('Las visitas', 'Visits') %></h2>
+  <ul class="st-kpis">
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Visitas', 'Visits') %></span><strong><%= S.N(bh.visits) %></strong><small><%= tr('terminadas; páginas seguidas con menos de 30 minutos entre ellas', 'finished; pages in a row with under 30 minutes between them') %><% if (bh.open) { %> · <%= S.N(bh.open) %> <%= tr('en curso ahora', 'going on now') %><% } %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Páginas por visita', 'Pages per visit') %></span><strong><%= bh.perVisit == null ? '–' : (Math.round(bh.perVisit * 10) / 10).toLocaleString(lang === 'es' ? 'es-DO' : 'en-US') %></strong><small><%= tr('de promedio', 'on average') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Se fueron tras una página', 'Left after one page') %></span><strong><%= pct(bh.bounce, bh.visits) %></strong><small><%= tr('de las visitas', 'of visits') %></small></li>
+  </ul>
+  <div class="st-two st-dist">
+    <div><h3 class="st-h3"><%= tr('Cuántas páginas', 'How many pages') %></h3>
+      <ol class="st-list"><% const pm = Math.max(1, ...bh.pagesDist.map((x) => x.n)); bh.pagesDist.forEach((x) => { %><li><span class="st-name"><%= pagesName(x.key) %></span><span class="st-n"><%= pct(x.n, bh.visits) %></span><%- chart.share(x.n / pm) %></li><% }) %></ol></div>
+    <div><h3 class="st-h3"><%= tr('Cuánto duran', 'How long they last') %></h3>
+      <ol class="st-list"><% const sm = Math.max(1, ...bh.secsDist.map((x) => x.n)); bh.secsDist.forEach((x) => { %><li><span class="st-name"><%= secsName[x.key] %></span><span class="st-n"><%= pct(x.n, bh.visits) %></span><%- chart.share(x.n / sm) %></li><% }) %></ol></div>
+  </div>
+  <p class="hint"><%= tr('Una visita se cierra 30 minutos después de su última página; las abiertas cuando el servidor se reinicia se cierran en ese momento. Sin cookies: dos pestañas de la misma persona cuentan como una visita.', 'A visit closes 30 minutes after its last page; those open when the server restarts close then. No cookies: two tabs from the same person count as one visit.') %></p>
+</section>
+
+<section class="panel">
+  <h2><%= tr('A qué llevan las visitas', 'What visits lead to') %></h2>
+  <ul class="st-goals-row"><% bh.goals.forEach((g) => { %><li><strong><%= S.N(g.n) %></strong><span><%= gName[g.key] %></span></li><% }) %></ul>
+  <h3 class="st-h3"><%= tr('Por fuente', 'By source') %></h3>
+  <% if (!bh.sources.length) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Fuente', 'Source') %></th><th scope="col"><%= tr('Visitas', 'Visits') %></th><th scope="col"><%= tr('Formulario', 'Form') %></th><th scope="col"><%= tr('Casos', 'Cases') %></th><th scope="col"><%= tr('Consultas', 'Consultations') %></th><th scope="col">Leo</th><th scope="col"><%= tr('Contacto', 'Contact') %></th><th scope="col"><%= tr('Visita a caso', 'Visit to case') %></th></tr></thead>
+    <tbody><% bh.sources.forEach((r) => { const g = r.goals; %><tr><th scope="row"><%= r.src === 'direct' ? tr('Directo (sin enlace)', 'Direct (no link)') : r.src %></th><td><%= S.N(r.visits) %></td><td><%= S.N(g.intake) %></td><td><%= S.N(g.case) %></td><td><%= S.N(g.consult) %></td><td><%= S.N(g.leo) %></td><td><%= S.N((g.whatsapp || 0) + (g.phone || 0) + (g.email || 0)) %></td><td><%= pct(g.case || 0, r.visits) %></td></tr><% }) %></tbody>
+  </table>
+  </div><% } %>
+  <% if (bh.campaigns.length) { %>
+  <h3 class="st-h3"><%= tr('Campañas (enlaces con utm_campaign o utm_medium)', 'Campaigns (links with utm_campaign or utm_medium)') %></h3>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Fuente / medio / campaña', 'Source / medium / campaign') %></th><th scope="col"><%= tr('Visitas', 'Visits') %></th><th scope="col"><%= tr('Formulario', 'Form') %></th><th scope="col"><%= tr('Casos', 'Cases') %></th><th scope="col"><%= tr('Consultas', 'Consultations') %></th><th scope="col"><%= tr('Contacto', 'Contact') %></th></tr></thead>
+    <tbody><% bh.campaigns.forEach((r) => { const g = r.goals; %><tr><th scope="row"><%= r.key %></th><td><%= S.N(r.visits) %></td><td><%= S.N(g.intake) %></td><td><%= S.N(g.case) %></td><td><%= S.N(g.consult) %></td><td><%= S.N((g.whatsapp || 0) + (g.phone || 0) + (g.email || 0)) %></td></tr><% }) %></tbody>
+  </table>
+  </div><% } %>
+  <p class="hint"><%= tr('Cada cosa cuenta una vez por visita y solo si pasó en esa misma visita. Para medir una publicación, compártala con etiquetas propias, por ejemplo juris.do/?utm_source=facebook&utm_medium=grupo&utm_campaign=regalia-2026.', 'Each counts once per visit and only if it happened in that same visit. To measure a post, share it with its own tags, for example juris.do/?utm_source=facebook&utm_medium=group&utm_campaign=bonus-2026.') %></p>
+</section>
+
+<section class="panel">
+  <h2><%= tr('Recorridos', 'Journeys') %></h2>
+  <h3 class="st-h3"><%= tr('Las primeras páginas de las visitas', 'The first pages of visits') %></h3>
+  <% if (!bh.journeys.length) { %><p class="hint"><%= tr('Todavía no hay visitas terminadas en este periodo.', 'No finished visits in this period yet.') %></p><% } else { %>
+  <ol class="st-list"><% S.list(bh.journeys, (k) => k.split(' › ').map(pageName).join(' → ')).forEach((r) => { %><li><span class="st-name st-path"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+  <% } %>
+  <h3 class="st-h3"><%= tr('Después de cada página', 'After each page') %></h3>
+  <% if (!bh.flows.length) { %><p class="hint"><%= tr('Todavía nada en este periodo.', 'Nothing in this period yet.') %></p><% } else { %>
+  <ul class="st-flows">
+    <% bh.flows.forEach((f) => { %>
+    <li><strong><%= pageName(f.page) %></strong> <small class="hint"><%= S.N(f.views) %> <%= f.views === 1 ? tr('vista', 'view') : tr('vistas', 'views') %> · <%= tr('salida', 'exit') %> <%= pct(f.exits, f.views) %></small>
+      <% if (f.next.length) { %><span class="st-next"><% f.next.forEach((x, i) => { %><%= i ? ' · ' : '→ ' %><%= pageName(x.key) %> (<%= S.N(x.n) %>)<% }) %></span><% } %></li>
+    <% }) %>
+  </ul><% } %>
+  <h3 class="st-h3"><%= tr('Dónde terminan las visitas', 'Where visits end') %></h3>
+  <% if (!bh.exits.length) { %><p class="hint"><%= tr('Todavía nada en este periodo.', 'Nothing in this period yet.') %></p><% } else { %>
+  <ol class="st-list"><% S.list(bh.exits, pageName).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+  <% } %>
+  <p class="hint"><%= tr('Una página donde muchas visitas terminan sin pedir nada puede necesitar un paso siguiente más claro. Que terminen en «Su caso fue recibido» es lo esperado.', 'A page where many visits end without asking for anything may need a clearer next step. Ending on “Your case was received” is what we want.') %></p>
+</section>
+
+<section class="panel">
+  <h2><%= tr('Cómo se leen las páginas', 'How pages are read') %></h2>
+  <% if (!bh.reading.length) { %><p class="hint"><%= tr('Todavía no hay medidas de los navegadores en este periodo.', 'No measurements from browsers in this period yet.') %></p><% } else { %>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Página', 'Page') %></th><th scope="col"><%= tr('Lecturas', 'Reads') %></th><th scope="col"><%= tr('Tiempo típico en pantalla', 'Average time on screen') %></th><th scope="col"><%= tr('Llegaron a 3/4 de la página', 'Reached 3/4 of the page') %></th></tr></thead>
+    <tbody><% bh.reading.forEach((r) => { %><tr><th scope="row"><%= pageName(r.page) %></th><td><%= S.N(r.n) %></td><td><%= dur(r.secs) %></td><td><%= r.deep == null ? '–' : Math.round(r.deep * 100) + '%' %></td></tr><% }) %></tbody>
+  </table>
+  </div><% } %>
+  <p class="hint"><%= tr('El tiempo cuenta solo mientras la página está a la vista. Si pocos llegan al final de una página larga, lo importante debe ir más arriba.', 'Time counts only while the page is in view. If few reach the end of a long page, what matters should move up.') %></p>
+</section>
+
+<section class="panel">
+  <h2><%= tr('Qué buscan en el sitio', 'What people search for on the site') %></h2>
+  <% if (!bh.searches.length) { %><p class="hint"><%= tr('Nadie ha usado el buscador en este periodo.', 'Nobody used the search box in this period.') %></p><% } else { %>
+  <div class="st-two st-dist">
+    <div><h3 class="st-h3"><%= tr('Lo más buscado', 'Most searched') %> <span class="hint">(<%= S.N(bh.searchTotal) %>)</span></h3>
+      <ol class="st-list"><% S.list(bh.searches, (k) => k).forEach((r) => { %><li><span class="st-name">«<%= r.name %>»</span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol></div>
+    <div><h3 class="st-h3"><%= tr('Sin resultados', 'No results') %></h3>
+      <% if (!bh.searchNone.length) { %><p class="hint"><%= tr('Todas las búsquedas encontraron algo.', 'Every search found something.') %></p><% } else { %>
+      <ol class="st-list"><% S.list(bh.searchNone, (k) => k).forEach((r) => { %><li><span class="st-name">«<%= r.name %>»</span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol><% } %>
+      <h3 class="st-h3"><%= tr('Lo que abrieron después', 'What they opened next') %></h3>
+      <% if (!bh.picks.length) { %><p class="hint"><%= tr('Todavía nada.', 'Nothing yet.') %></p><% } else { %>
+      <ol class="st-list"><% bh.picks.forEach((r) => { const [q, to] = r.key.split(' › '); %><li><span class="st-name">«<%= q %>» → <%= to %></span><span class="st-n"><%= S.N(r.n) %></span></li><% }) %></ol><% } %>
+    </div>
+  </div><% } %>
+  <p class="hint"><%= tr('Solo las palabras: una búsqueda con números, un correo o más de seis palabras no se guarda. Las palabras sin resultado son pistas de servicios o frases que faltan.', 'Only the words: a search with numbers, an email or more than six words is not kept. Words with no result hint at missing services or phrasings.') %></p>
+</section>

@@ -140,6 +140,8 @@
 
   </div>
 
+  <%- include('stats-tech') %>
+
   <section class="panel">
     <h2><%= tr('Cuándo visitan', 'When people visit') %></h2>
     <% const hTotal = rep.hours.flat().reduce((a, b) => a + b, 0);
@@ -186,6 +188,8 @@
     </section>
   </div>
   <% } %>
+  <% if (ver === 'comportamiento') { %><%- include('stats-behaviour') %><% } %>
+  <% if (ver === 'leo') { %><%- include('stats-leo') %><% } %>
   <% if (ver === 'servicios') { %><%- include('stats-services') %><% } %>
   <% if (ver === 'casos') { %><%- include('stats-cases') %><% } %>
   <% if (ver === 'buscadores') { %><%- include('stats-robots') %><% } %>

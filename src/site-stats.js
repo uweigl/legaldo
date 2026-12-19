@@ -39,6 +39,76 @@ function region(header) {
   return m ? m[1].toUpperCase() : '';
 }
 
+// Browser and system families, from the browser's own name for itself.
+function osOf(ua) {
+  return /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'macOS'
+    : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'other';
+}
+function browserOf(ua) {
+  return /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /OPR\/|Opera/.test(ua) ? 'Opera' : /FBAN|FBAV|Instagram/.test(ua) ? 'Facebook / Instagram'
+    : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'other';
+}
+
+// The tag of a link (utm_*), cleaned to short words.
+const tag = (v) => String(v || '').toLowerCase().trim().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
+// ---------- visits ----------
+// A visit is the pages one visitor opens with less than 30 minutes between them. It is kept in memory only while it
+// lasts; when it ends, only totals are written: how many pages, how long, the first three pages, the last page.
+const VISIT_GAP = 30 * 60e3;
+const visits = new Map();   // visitor code → { start, last, n, pages[], src, camp, goals:Set }
+const bucket = (n, edges) => { for (const [lim, label] of edges) if (n <= lim) return label; return edges[edges.length - 1][1]; };
+const PAGES_B = [[1, '1'], [2, '2'], [4, '3-4'], [9, '5-9'], [Infinity, '10+']];
+const SECS_B = [[10, '0-10s'], [60, '10-60s'], [180, '1-3m'], [600, '3-10m'], [1800, '10-30m'], [Infinity, '30m+']];
+function closeVisit(v) {
+  const day = drDayOf(v.last);
+  add(day, 'visits', '');
+  add(day, 'visit_pages', bucket(v.n, PAGES_B));
+  add(day, 'visit_secs', bucket(Math.round((v.last - v.start) / 1000), SECS_B));
+  if (v.n === 1) add(day, 'bounce', '');
+  if (v.pages.length) { add(day, 'exit', v.pages[v.pages.length - 1]); add(day, 'journey', v.pages.slice(0, 3).join(' › ')); }
+}
+function sweepVisits(all = false) {
+  const t = Date.now();
+  for (const [k, v] of visits) if (all || t - v.last > VISIT_GAP) { closeVisit(v); visits.delete(k); }
+}
+const drDayOf = (ms) => new Date(ms - 4 * 3600e3).toISOString().slice(0, 10);
+function visitPage(req, who, p, day) {
+  const t = Date.now();
+  let v = visits.get(who);
+  if (v && t - v.last > VISIT_GAP) { closeVisit(v); v = null; }
+  if (!v) {
+    const src = require('./came-from').sourceOf(req) || 'direct';
+    const camp = tag(req.query && req.query.utm_campaign);
+    const medium = tag(req.query && req.query.utm_medium);
+    v = { start: t, last: t, n: 0, pages: [], src, camp, goals: new Set() };
+    visits.set(who, v);
+    add(day, 'visit_src', src);
+    if (camp || medium) add(day, 'campaign', [src, medium || '-', camp || '-'].join(' / '));
+  } else if (p && v.pages.length && v.pages[v.pages.length - 1] !== p) add(day, 'step', v.pages[v.pages.length - 1] + ' › ' + p);
+  v.last = t; v.n++;
+  if (p && v.pages[v.pages.length - 1] !== p) { v.pages.push(p); if (v.pages.length > 40) v.pages.shift(); }
+}
+
+// Something a visit led to (intake opened, case sent, consultation booked, Leo chat, account, a contact link):
+// counted once per visit, per source and per campaign. Nothing about the person.
+const GOALS_ALL = ['intake', 'case', 'consult', 'leo', 'account', 'whatsapp', 'phone', 'email'];
+function whoOf(req) {
+  const ua = human(req);
+  if (!ua || !salt || (req.user && req.user.role === 'admin')) return null;
+  return crypto.createHmac('sha256', salt).update(String(req.ip) + '|' + ua).digest('base64').slice(0, 16);
+}
+function goal(req, name) {
+  if (!GOALS_ALL.includes(name)) return;
+  const who = whoOf(req), day = todayDR();
+  const v = who && visits.get(who);
+  if (v && v.goals.has(name)) return;
+  if (v) v.goals.add(name);
+  add(day, 'goal', name);
+  add(day, 'goal_src', (v ? v.src : 'unknown') + '|' + name);
+  if (v && v.camp) add(day, 'goal_camp', v.camp + '|' + name);
+}
+
 // What page this was: public paths as they are; anything private (one person's pages) only as its area.
 function pageOf(p) {
   if (/^\/(portal|cuenta|sala|bienvenida|invitacion|empresa\/invitacion)(\/|$)/.test(p)) return '/portal';
@@ -115,7 +185,12 @@ function track(req, res, next) {
     if (day !== today) { today = day; salt = crypto.randomBytes(16); seen = new Set(); }
     const who = crypto.createHmac('sha256', salt).update(String(req.ip) + '|' + ua).digest('base64').slice(0, 16);
     const fresh = !seen.has(who);
-    if (fresh) { seen.add(who); add(day, 'visitors', ''); add(day, 'device', device(ua)); const r = region(req.get('accept-language')); add(day, 'region', r); }
+    if (fresh) {
+      seen.add(who); add(day, 'visitors', ''); add(day, 'device', device(ua)); add(day, 'region', region(req.get('accept-language')));
+      add(day, 'os', osOf(ua)); add(day, 'browser', browserOf(ua));
+      // The hosting edge that answered (Fly.io names the nearest one): where visitors are, roughly, with no lookup.
+      const edge = tag(req.get('fly-region')); if (edge) add(day, 'edge', edge);
+    }
     add(day, 'views', '');
     const p = pageOf(req.path);
     if (p) add(day, 'page', p);
@@ -124,6 +199,8 @@ function track(req, res, next) {
     try { refHost = new URL(String(req.get('referer') || '')).hostname.replace(/^www\./, ''); } catch {}
     if (p && refHost !== String(req.hostname || '').replace(/^www\./, '')) add(day, 'entry', p);
     add(day, 'hour', drClock());
+    visitPage(req, who, p, day);
+    if (/^\/empezar(\/|$)/.test(req.path)) goal(req, 'intake');
     live.set(who, { at: Date.now(), page: p });
     add(day, 'lang', ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es');
     const src = require('./came-from').sourceOf(req);
@@ -139,7 +216,16 @@ function track(req, res, next) {
 const VITALS = { lcp: [2500, 4000], inp: [200, 500], cls: [0.1, 0.25] };
 function vital(req) {
   if (!human(req) || (req.user && req.user.role === 'admin')) return;
-  const day = todayDR();
+  const day = todayDR(), b = req.body || {};
+  // How the page was read: seconds it was in view, how far down it was scrolled, the screen width.
+  const page = pageOf(String(b.page || '').split('?')[0]);
+  const secs = Math.round(Number(b.secs)), scroll = Math.round(Number(b.scroll)), w = Math.round(Number(b.w));
+  if (page && page !== '/portal' && Number.isFinite(secs) && secs >= 0 && secs <= 3600) {
+    add(day, 'read_secs', page, secs); add(day, 'read_n', page);
+    if (Number.isFinite(scroll) && scroll >= 0 && scroll <= 100) add(day, 'scroll', page + '|' + (scroll >= 90 ? '100' : scroll >= 75 ? '75' : scroll >= 50 ? '50' : scroll >= 25 ? '25' : '0'));
+  }
+  if (Number.isFinite(w) && w > 0 && w < 10000) add(day, 'screen', w < 360 ? '<360' : w < 480 ? '360-479' : w < 768 ? '480-767' : w < 1024 ? '768-1023' : w < 1440 ? '1024-1439' : '1440+');
+  for (const c of String(b.clicks || '').split(',')) if (['whatsapp', 'phone', 'email'].includes(c)) goal(req, c);
   for (const [k, [good, poor]] of Object.entries(VITALS)) {
     const v = Number(req.body && req.body[k]);
     if (!Number.isFinite(v) || v < 0 || v > (k === 'cls' ? 10 : 120000)) continue;
@@ -147,8 +233,21 @@ function vital(req) {
   }
 }
 
-setInterval(flush, 60e3).unref();
-process.on('exit', flush);
+setInterval(() => { sweepVisits(); flush(); }, 60e3).unref();
+process.on('exit', () => { sweepVisits(true); flush(); });
+
+// Searches in the site's search box (public/js/app.js): only the words, cleaned like the misses
+// (anything with a number or an @ is dropped whole), how many results, and which result was opened.
+function searched(req, kind) {
+  if (!human(req) || (req.user && req.user.role === 'admin')) return;
+  const raw = String((req.query && req.query.q) || '');
+  const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/[\d@]/.test(raw) || q.length < 3 || q.length > 50 || q.split(' ').length > 6) return;
+  const day = todayDR();
+  if (kind === 'pick') { const to = pageOf(String(req.query.to || '').split('#')[0].split('?')[0]); if (to) add(day, 'search_pick', q + ' › ' + to); return; }
+  add(day, 'search', q);
+  if (Number(req.query.n) === 0) add(day, 'search_none', q);
+}
 
 // ---------- reading ----------
 const nextDay = (d) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
@@ -405,4 +504,6 @@ function csv(days) {
 // Kept for a year and a half, so a year can be compared with the one before.
 function prune() { run('DELETE FROM site_daily WHERE day < ?', since(550)); }
 
-module.exports = { track, vital, flush, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); } };
+const openVisits = () => visits.size;
+
+module.exports = { openVisits, track, vital, goal, searched, osOf, browserOf, flush, sweepVisits, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); visits.clear(); } };

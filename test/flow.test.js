@@ -2227,6 +2227,60 @@ test('estadísticas tabs: robots by name, entry pages, hours, services, cases an
   assert.notEqual((await a.post('/admin/estadisticas/metas', { visitors: '5' })).status, 302);
 });
 
+test('estadísticas behaviour: visits, journeys, reading, searches, campaigns and Leo topics, as totals only', async () => {
+  const st = require('../src/site-stats'), ins = require('../src/site-insights');
+  const { get: g } = require('../src/db');
+  const n = (kind, key = '') => { st.flush(); return (g('SELECT SUM(n) AS n FROM site_daily WHERE kind = ? AND key = ?', kind, key) || {}).n || 0; };
+  st.sweepVisits(true);
+  const ua = { 'user-agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36', 'accept-language': 'es-DO' };
+  const j0 = n('journey', '/ › /servicios › /servicios/srl'), c0 = n('campaign', 'facebook / grupo / prueba-x'), s0 = n('step', '/servicios › /servicios/srl');
+  const i0 = n('goal_src', 'facebook|intake'), gc0 = n('goal_camp', 'prueba-x|intake'), os0 = n('os', 'Android');
+  await fetch(base + '/?utm_source=facebook&utm_medium=grupo&utm_campaign=prueba-x', { headers: ua });
+  await fetch(base + '/servicios', { headers: { ...ua, referer: base + '/' } });
+  await fetch(base + '/servicios/srl', { headers: { ...ua, referer: base + '/servicios' } });
+  await fetch(base + '/empezar?servicio=srl', { headers: { ...ua, referer: base + '/servicios/srl' } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(n('step', '/servicios › /servicios/srl'), s0 + 1, 'page to page');
+  assert.equal(n('campaign', 'facebook / grupo / prueba-x'), c0 + 1);
+  assert.equal(n('goal_src', 'facebook|intake'), i0 + 1, 'the form opened, counted for the visit’s source');
+  assert.equal(n('goal_camp', 'prueba-x|intake'), gc0 + 1);
+  assert.ok(n('os', 'Android') <= os0 + 1);
+  // reading and a WhatsApp tap from the browser
+  const w0 = n('goal', 'whatsapp'), r0 = n('read_n', '/servicios/srl');
+  await fetch(base + '/metricas-web', { method: 'POST', headers: { ...ua, 'content-type': 'application/x-www-form-urlencoded' }, body: 'page=/servicios/srl&secs=42&scroll=80&w=412&clicks=whatsapp' });
+  assert.equal(n('read_n', '/servicios/srl'), r0 + 1);
+  assert.equal(n('goal', 'whatsapp'), w0 + 1);
+  await fetch(base + '/metricas-web', { method: 'POST', headers: { ...ua, 'content-type': 'application/x-www-form-urlencoded' }, body: 'clicks=whatsapp' });
+  assert.equal(n('goal', 'whatsapp'), w0 + 1, 'once per visit');
+  // searches: words only; numbers and emails are dropped whole
+  const q0 = n('search', 'sociedad srl'), p0 = n('search_pick', 'sociedad srl › /servicios/srl');
+  await fetch(base + '/buscar/hecha?q=Sociedad%20SRL&n=4', { headers: ua });
+  await fetch(base + '/buscar/hecha?q=Sociedad%20SRL&to=/servicios/srl', { headers: ua });
+  await fetch(base + '/buscar/hecha?q=cedula%20001-1234567-8&n=0', { headers: ua });
+  assert.equal(n('search', 'sociedad srl'), q0 + 1);
+  assert.equal(n('search_pick', 'sociedad srl › /servicios/srl'), p0 + 1);
+  assert.equal(n('search', 'cedula'), 0);
+  // when the visit ends, only totals remain
+  st.sweepVisits(true);
+  assert.equal(n('journey', '/ › /servicios › /servicios/srl'), j0 + 1);
+  const b = ins.behaviour(7);
+  assert.ok(b.visits >= 1 && b.sources.some((x) => x.src === 'facebook'));
+  // Leo topics come from Leo's own suggestion lines
+  const { run } = require('../src/db'), t = new Date().toISOString();
+  const chat = run('INSERT INTO leo_chats (token_hash, lang, page, started_at, last_at) VALUES (?,?,?,?,?)', 'stats-' + Date.now(), 'es', '/servicios', t, t).id;
+  run('INSERT INTO leo_chat_lines (chat_id, who, body, at) VALUES (?,?,?,?)', chat, 'leo', 'Por lo que me cuenta:\n→ ' + require('../config/services').allById.srl.name.es + ' (RD$1 · Ver qué incluye →)', t);
+  assert.ok(ins.leoTopics(7).services.some((x) => x.key === 'srl'));
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  for (const ver of ['comportamiento', 'leo', 'visitantes']) {
+    const html = await (await law.get('/admin/estadisticas?dias=7&ver=' + ver)).text();
+    assert.doesNotMatch(html, / style="/, ver);
+    if (ver === 'comportamiento') { assert.match(html, /prueba-x/); assert.match(html, /sociedad srl/); }
+    if (ver === 'leo') assert.match(html, /\/servicios\/srl/);
+    if (ver === 'visitantes') assert.match(html, /Android/);
+  }
+});
+
 test('consulta descontada: a paid consultation comes off the first payment of the next case hired, once', async () => {
   const pay = require('../src/pay');
   const firm = require('../config/firm');

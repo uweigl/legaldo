@@ -796,6 +796,7 @@ r.post('/consulta', (req, res) => {
   const topic = String(req.body.topic || '').trim().slice(0, 1000);
   const out = require('../slots').book(req.user, { slot: req.body.slot, mode, topic, caseId: req.body.case_id,
     lang: CALL_LANGS[req.body.lang] ? req.body.lang : res.locals.lang, phone: req.body.call_phone ?? req.body.phone });
+  if (!out.error) require('../site-stats').goal(req, 'consult');
   if (out.error) {
     res.flash('error', ...out.error);
     return res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));

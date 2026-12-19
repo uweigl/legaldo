@@ -60,6 +60,9 @@ r.get('/leo-pasos/:id', (req, res) => {
 
 // A search that found nothing is the best hint of a missing service. Only the words are kept, with a count:
 // no account, no address, and nothing that looks like a name, number or email.
+// Every search (words only, the same rules) and the result opened, as counts for Estadísticas → Comportamiento.
+r.get('/buscar/hecha', (req, res) => { if (!sec.rateLimited('srch:' + (req.ip || ''), 120, 60 * 60e3)) require('../site-stats').searched(req, req.query.to ? 'pick' : 'search'); res.status(204).end(); });
+
 r.get('/buscar/falta', (req, res) => {
   const q = String(req.query.q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const ipKey = 'miss:' + (req.ip || '');

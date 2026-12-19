@@ -973,8 +973,14 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       const a = el('a', 'find-row'); a.href = it.u; a.setAttribute('role', 'option'); if (!still) a.style.animationDelay = Math.min(n, 8) * 28 + 'ms';
       const ic = el('span', 'find-ic', it.i); ic.setAttribute('aria-hidden', 'true');
       const tx = el('span', 'find-tx'); tx.append(el('strong', '', it.t), el('small', '', it.s));
-      a.append(ic, tx, el('span', 'find-kind', it.k)); return a;
+      a.append(ic, tx, el('span', 'find-kind', it.k));
+      // Which result was opened for these words (only the words and the page; Despacho → Estadísticas)
+      a.addEventListener('click', () => { if (input.value.trim()) fetch('/buscar/hecha?q=' + encodeURIComponent(input.value) + '&to=' + encodeURIComponent(it.u), { credentials: 'omit', keepalive: true }).catch(() => {}); });
+      return a;
     };
+    // After a pause, the words and how many results they found are counted (nothing else)
+    let doneT = 0;
+    const noteSearch = (n) => { clearTimeout(doneT); const said = input.value; doneT = setTimeout(() => { if (input.value === said && dlg.open && said.trim()) fetch('/buscar/hecha?q=' + encodeURIComponent(said) + '&n=' + n, { credentials: 'omit' }).catch(() => {}); }, 1800); };
     const mark = (i) => { rows.forEach((r, n) => r.classList.toggle('on', n === i)); at = i; if (rows[i]) rows[i].scrollIntoView({ block: 'nearest' }); };
     const draw = () => {
       const q = plain(input.value).split(/\s+/).filter(Boolean);
@@ -1003,13 +1009,14 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
           const c = el('a', 'find-consult', T.findConsult); c.href = '/portal/consulta';
           none.append(im, el('p', '', T.findNone), el('p', 'find-none-sub', T.findNoneSub), a, c);
           // After a pause, the words (nothing else) are noted so the firm learns what is missing
-          clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
+          noteSearch(found.length); clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
           if (found.length) { found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); }); list.append(none); rows.push(a, c); mark(0); return; }
           list.append(none); rows = [a, c]; at = -1;
           return;
         }
       }
       found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); });
+      if (res) noteSearch(found.length);
       mark(res ? 0 : -1);
     };
     const open = () => {
@@ -4511,25 +4518,48 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   });
 })();
 
-// ---------- Page speed, as visitors feel it (Despacho → Estadísticas) ----------
-// The three Core Web Vitals, measured by the browser itself, go to our server once as plain numbers when the
-// page is left: how long the main content took to show, how fast a tap answered, how much the page jumped.
-// Nothing else is sent. Not in the Despacho, and only where the browser measures them.
+// ---------- Page speed and reading, as visitors feel it (Despacho → Estadísticas) ----------
+// Sent once as plain numbers when the page is left: the three Core Web Vitals the browser measures (how long the
+// main content took to show, how fast a tap answered, how much the page jumped), how many seconds the page was in
+// view, how far down it was scrolled, the screen width, and whether a WhatsApp, phone or email link was used.
+// Nothing typed and nothing about the person. Not in the Despacho.
 (function () {
-  if (!('PerformanceObserver' in window) || !navigator.sendBeacon || /^\/admin(\/|$)/.test(location.pathname)) return;
-  var v = { lcp: null, inp: null, cls: 0 }, sent = false;
+  if (!navigator.sendBeacon || /^\/admin(\/|$)/.test(location.pathname)) return;
+  var v = { lcp: null, inp: null, cls: 0 }, sent = false, hasLcp = false, hasCls = false;
   function watch(type, fn, opts) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(fn); }).observe(Object.assign({ type: type, buffered: true }, opts || {})); return true; } catch (e) { return false; } }
-  var hasLcp = watch('largest-contentful-paint', function (e) { v.lcp = Math.round(e.renderTime || e.startTime); });
-  var hasCls = watch('layout-shift', function (e) { if (!e.hadRecentInput) v.cls += e.value; });
-  watch('event', function (e) { if (e.interactionId && (v.inp == null || e.duration > v.inp)) v.inp = Math.round(e.duration); }, { durationThreshold: 40 });
+  if ('PerformanceObserver' in window) {
+    hasLcp = watch('largest-contentful-paint', function (e) { v.lcp = Math.round(e.renderTime || e.startTime); });
+    hasCls = watch('layout-shift', function (e) { if (!e.hadRecentInput) v.cls += e.value; });
+    watch('event', function (e) { if (e.interactionId && (v.inp == null || e.duration > v.inp)) v.inp = Math.round(e.duration); }, { durationThreshold: 40 });
+  }
+  // Seconds in view (a hidden tab does not count) and the deepest point reached
+  var shown = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, deep = 0, clicks = {};
+  function depth() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    var d = h <= 0 ? 100 : Math.round(Math.min(100, (scrollY / h) * 100));
+    if (d > deep) deep = d;
+  }
+  addEventListener('scroll', function () { if (!depth.t) depth.t = requestAnimationFrame(function () { depth.t = 0; depth(); }); }, { passive: true });
+  addEventListener('load', function () { requestAnimationFrame(depth); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(h) || /^whatsapp:/.test(h)) clicks.whatsapp = 1;
+    else if (/^tel:/.test(h)) clicks.phone = 1;
+    else if (/^mailto:/.test(h)) clicks.email = 1;
+  }, true);
   function send(e) {
-    if (sent || (e.type === 'visibilitychange' && document.visibilityState !== 'hidden')) return;
+    if (since) { shown += Date.now() - since; since = 0; }
+    if (e.type === 'visibilitychange' && document.visibilityState === 'visible') { since = Date.now(); return; }
+    if (sent) return;
     sent = true;
     var b = new URLSearchParams();
     if (hasLcp && v.lcp != null) b.set('lcp', v.lcp);
     if (v.inp != null) b.set('inp', v.inp);
     if (hasCls) b.set('cls', v.cls.toFixed(3));
-    if (b.toString()) navigator.sendBeacon('/metricas-web', b);
+    b.set('page', location.pathname); b.set('secs', Math.round(shown / 1000)); b.set('scroll', deep); b.set('w', innerWidth);
+    var c = Object.keys(clicks); if (c.length) b.set('clicks', c.join(','));
+    navigator.sendBeacon('/metricas-web', b);
   }
   document.addEventListener('visibilitychange', send);
   window.addEventListener('pagehide', send);

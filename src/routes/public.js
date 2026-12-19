@@ -48,6 +48,7 @@ function insertUser(v, password, req, res) {
     now()
   );
   require('../came-from').note(id, req, res);   // the channel they first came from (Despacho → Embudo)
+  require('../site-stats').goal(req, 'account');   // anonymous, Estadísticas → Comportamiento
   require('../referrals').note(id, req, res);   // opened a client's Recomendar link: the firm notes who recommended them
   const lawyer_id = require('../lawyers').assign(id);   // every client has their own lawyer from the start
   return { id, ...v, role: 'client', lawyer_id };
@@ -283,6 +284,7 @@ r.post('/consulta', (req, res) => {
   if (errors.length) return bookView(req, res, 400, form, errors, account.errors.some((e) => e.exists));
   const user = insertUser(account.v, account.password, req, res);
   const out = slots.book(user, { ...f, phone: f.call_phone });
+  if (!out.error) require('../site-stats').goal(req, 'consult');
   sec.createSession(res, user.id);
   if (out.error) {   // the time went in the instant between the check and the hold: the account stays, the visitor picks again
     res.flash('error', ...out.error);
@@ -352,6 +354,7 @@ r.post('/empezar/varios', (req, res) => {
   const names = picked.map((id) => services.byId[id].name.es);
   const ids = picked.map((id, i) => cases.createCase(user, id, form.description + '\n\n(' + ev.name.es + ': ' + names.join(', ') + ')',
     req.user ? form.para : null, { notifyClient: i === 0 }));
+  require('../site-stats').goal(req, 'case');
   res.flash('ok', ids.length === 1 ? 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.' : 'Se crearon sus ' + ids.length + ' casos. Cada uno tiene su precio y sus documentos; contrate cada uno cuando quiera.',
     ids.length === 1 ? 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.' : 'Your ' + ids.length + ' cases are created. Each has its price and its documents; hire each one when you are ready.',
     ids.length === 1 ? 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.' : 'Ihre ' + ids.length + ' Fälle sind angelegt. Jeder hat seinen Preis und seine Dokumente; beauftragen Sie jeden, wann Sie möchten.');
@@ -407,6 +410,7 @@ r.post('/empezar', (req, res) => {
     sec.createSession(res, user.id);
   }
   const id = cases.createCase(user, form.service, form.description, req.user ? form.para : null);   // a company case only for a team member
+  require('../site-stats').goal(req, 'case');
   if (form.renueva && req.user) {
     const old = require('../db').get('SELECT case_id FROM case_renewals WHERE id = ?', form.renueva);
     if (require('../renewals').started(form.renueva, user.id, id) && old) cases.addEvent(old.case_id, 'renewal_started', { body: (require('../db').get('SELECT ref FROM cases WHERE id = ?', id) || {}).ref });

@@ -6345,3 +6345,13 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .st-tbl th[scope="row"] { display: table-cell; font-weight: 500; font-size: 0.9rem; white-space: normal; color: var(--ink); }
 .st-tbl td.st-text, .st-tbl th.st-text { text-align: left; white-space: normal; }
 .st-page .st-two { align-items: start; }
+.st-dist > div { min-width: 0; }
+.st-goals-row { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.6rem; }
+.st-goals-row li { border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem; display: flex; flex-direction: column; min-width: 0; }
+.st-goals-row strong { font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+.st-goals-row span { font-size: 0.85rem; color: var(--muted); }
+.st-path { font-size: 0.92rem; }
+.st-flows { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; }
+.st-flows li { padding: 0.45rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.st-flows li:first-child { border-top: 0; }
+.st-next { display: block; font-size: 0.88rem; color: var(--ink); margin-top: 0.15rem; }
