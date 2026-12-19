@@ -94,7 +94,7 @@
               <h2 class="pk-h" id="pk-h-<%= a.id %>" tabindex="-1"><span aria-hidden="true"><%= AREA_ICON[a.id] || '' %></span> <%= L(a.name) %></h2>
               <div class="svc-cards">
                 <% services.list.filter((s) => s.area === a.id && (!lite || s.id === picked.id)).forEach((s) => { %>
-                  <label class="svc-card pk-card" data-kw="<%= kw(s) %>"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
+                  <label class="svc-card pk-card"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
                     <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-start="<%= startOf(s) %>" data-gov="<%= govOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
                     <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
                   </label>

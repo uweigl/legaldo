@@ -80,7 +80,8 @@ window.ldFind = (function () {
     if (!list.length && top) { list = out.filter((r) => r.hit === top); loose = true; }
     return { list: list.sort((a, b) => b.sc - a.sc), loose };
   };
-  return { plain, rank };
+  // forget(x): words were added to x after it was first ranked (the phrases load with the search index)
+  return { plain, rank, forget: (x) => cache.delete(x) };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -554,10 +555,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const addPhrases = () => {
       if (phrased || !window.ldIndex) return; phrased = true;
       window.ldIndex().then((items) => {
-        const by = {}; items.forEach((it) => { if (it.p && it.u) by[it.u.split('#')[1]] = it.p.join(' '); });
+        const by = {}; items.forEach((it) => { if (it.u && (it.p || it.w)) by[it.u.split('#')[1]] = (it.w || '') + ' ' + (it.p || []).join(' '); });
         scope.querySelectorAll('[data-filter-item]').forEach((el) => {
           const a = el.querySelector('a[href^="/servicios/"]'), id = el.id || (a ? a.getAttribute('href').split('/')[2] : '');
-          if (by[id]) el.dataset.keywords = (el.dataset.keywords || '') + ' ' + by[id];
+          if (by[id]) { el.dataset.keywords = (el.dataset.keywords || '') + ' ' + by[id]; if (window.ldFind) window.ldFind.forget(el); }
         });
         if (box.value.trim()) box.dispatchEvent(new Event('input'));
       }).catch(() => { phrased = false; });
@@ -695,7 +696,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const items = document.querySelectorAll('.grid-4 > *, .steps > li, .tpl-grid > *, .service, main h2');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && items.length < 400) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
-    items.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); } });
+    // The first report on each item says where it is without forcing a layout: only those below the screen fade in later
+    const first = new IntersectionObserver((entries) => entries.forEach((e) => {
+      first.unobserve(e.target);
+      if (!e.isIntersecting && e.boundingClientRect.top > innerHeight) { e.target.classList.add('reveal'); io.observe(e.target); }
+    }));
+    items.forEach((el) => first.observe(el));
   }
 
   // Mobile menu
@@ -1036,12 +1042,15 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   }
 
   // Long reading pages show how far along the reader is
+  // (checked once the page is idle, so measuring its height does not hold up the first paint)
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => {
   if (document.documentElement.scrollHeight > innerHeight * 3 && !document.querySelector('form.form')) {
     const bar = el('i', 'read-prog'); bar.setAttribute('aria-hidden', 'true'); document.querySelector('.site-header').appendChild(bar);
     let tick = false;
     const set = () => { tick = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true }); set();
   }
+  });
 })();
 
 // ---------- Legal terms explained in place, saved services, and a service suggested from what is typed ----------
@@ -1317,7 +1326,7 @@ try {
         var sub = el('small', 'pk-sub');
         sub.appendChild(el('b', '', r.dataset.areaName)); sub.appendChild(document.createTextNode(r.dataset.sum ? ' · ' + r.dataset.sum : ''));
         label.querySelector('span').appendChild(sub);
-        items.push({ r: r, label: label, home: g.querySelector('.svc-cards'), i: i, name: norm(r.dataset.name), sum: norm(r.dataset.sum), kw: norm(label.dataset.kw), hints: (label.dataset.hints || '').split('|').filter(Boolean) });
+        items.push({ r: r, label: label, home: g.querySelector('.svc-cards'), i: i, name: norm(r.dataset.name), sum: norm(r.dataset.sum), kw: '', hints: (label.dataset.hints || '').split('|').filter(Boolean) });
       });
     });
 
@@ -1326,7 +1335,7 @@ try {
     var addPhrases = function () {
       if (phrased || !window.ldIndex) return; phrased = true;
       window.ldIndex().then(function (all) {
-        var by = {}; all.forEach(function (it) { if (it.p && it.u) by[it.u.split('#')[1]] = it.p.join(' '); });
+        var by = {}; all.forEach(function (it) { if (it.u && (it.p || it.w)) by[it.u.split('#')[1]] = (it.w || '') + ' ' + (it.p || []).join(' '); });
         items.forEach(function (it) { if (by[it.r.value]) it.kw += ' ' + norm(by[it.r.value]); });
         if (input.value.trim()) input.dispatchEvent(new Event('input'));
       }).catch(function () { phrased = false; });
@@ -1660,7 +1669,8 @@ try {
   const DR_TZ = 'America/Santo_Domingo';
   const zoneName = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; } };
   const zoneCity = () => zoneName().split('/').pop().replace(/_/g, ' ');
-  const dayKey = (d, tz) => new Intl.DateTimeFormat('en-CA', tz ? { timeZone: tz } : {}).format(d);
+  const dayFmts = {};   // one formatter per zone: making a new one for each date is slow
+  const dayKey = (d, tz) => (dayFmts[tz || ''] || (dayFmts[tz || ''] = new Intl.DateTimeFormat('en-CA', tz ? { timeZone: tz } : {}))).format(d);
   const timeFmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
   const fullFmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
   const away = (d) => d.getTimezoneOffset() !== DR_OFFSET_MIN;
@@ -4373,4 +4383,16 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (lang) lang.addEventListener('toggle', function () { if (lang.open) dds.forEach(function (dd) { shut(dd); }); });
   var toggle = document.querySelector('.nav-toggle');
   if (toggle) toggle.addEventListener('click', function () { dds.forEach(function (dd) { shut(dd); }); });
+})();
+
+// ---------- Endless animations rest while they are off the screen ----------
+// Leo's moving figures and the footer's landscape are SVG drawings: each frame of them restyles the page, so they pause out of sight
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); });
+  }, { rootMargin: '80px 0px' });
+  var watch = function (root) { (root || document).querySelectorAll('svg.leo-live, .paisaje, .lia-face, .cta-leo').forEach(function (n) { if (!n.dataset.animWatch) { n.dataset.animWatch = '1'; io.observe(n); } }); };
+  var go = function () { watch(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

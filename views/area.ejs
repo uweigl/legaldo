@@ -31,7 +31,7 @@
   <% } %>
   <ul class="a2-list" id="area-svc" data-a2-list>
     <% areaServices.forEach((s) => { %>
-    <li class="a2-row" data-filter-item data-keywords="<%= kw(s) %>" data-h="<%= (intents[s.id] || []).join('|') %>">
+    <li class="a2-row" data-filter-item data-h="<%= (intents[s.id] || []).join('|') %>">
       <a href="/servicios/<%= s.id %>">
         <span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span>
         <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee', 'Honorar') %>: <% } %></span><% const pp = price(s.price || s.pct).split('; '); %><b><%= pp[0] %><% if (pp[1]) { %><span class="adv">; <%= pp.slice(1).join('; ') %></span><% } %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i><span class="dot">· </span>⏱ <%= L(s.time) %></i><% } %></span>

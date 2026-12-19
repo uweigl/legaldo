@@ -45,7 +45,16 @@ test('the quick search finds services from everyday words, missing accents and t
 test('the service lists search with everyday phrases and show the way to a lawyer when nothing fits', async () => {
   const page = await html('/servicios');
   assert.match(page, /id="cat-q" data-filter-input="#svc-all" data-filter-smart/);
-  assert.match(page, /id="prestaciones-reclamo" data-filter-item data-keywords="[^"]*" data-h="[^"]*me botaron/);
+  assert.match(page, /id="prestaciones-reclamo" data-filter-item data-h="[^"]*me botaron/);
+  // The search words and phrasings stay out of the page: they come with /buscar.json on first use, once per language
+  assert.doesNotMatch(page, /data-keywords=/);
+  const r1 = await fetch(base + '/buscar.json'), idx = await r1.json();
+  const row = idx.find((x) => x.u === '/servicios#prestaciones-reclamo');
+  assert.ok(row && row.w && row.p.length, 'the index carries the search words and phrasings');
+  const r2 = await fetch(base + '/buscar.json', { headers: { 'If-None-Match': r1.headers.get('etag') } });
+  assert.equal(r2.status, 304);
+  const enIdx = await (await fetch(base + '/buscar.json?hl=en')).json();
+  assert.equal(enIdx.find((x) => x.u === '/servicios#prestaciones-reclamo').k, 'Service');
   const none = /<div class="search-none" data-filter-none hidden>[\s\S]*?<\/div>\s*<\/div>/.exec(page);
   assert.ok(none, 'a hidden no-results panel');
   assert.match(none[0], /href="\/empezar\?servicio=otro"/);

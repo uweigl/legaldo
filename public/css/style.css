@@ -6336,3 +6336,8 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   .lia-talk .chat-face { position: static; margin: 0; padding: .25rem .5rem; }
   .lia-talk .chat-leo-stage, .lia-talk .chat-leo-stage .guide-bird, .lia-talk .chat-leo-stage .leo-live { width: 56px; height: 56px; }
 }
+
+/* Long lists: the browser lays out only the areas near the screen (catalog, area pages, the intake's service picker) */
+.cat-area, .pk .pk-group { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+/* Off-screen endless animations pause (public/js/app.js, "Endless animations rest") */
+.anim-off, .anim-off * { animation-play-state: paused !important; }

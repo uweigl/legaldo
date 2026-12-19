@@ -58,7 +58,7 @@
     if (top && !links.some(function (l) { return /^\/empezar/.test(l.u); })) links.splice(1, 0, { u: '/empezar?servicio=' + encodeURIComponent(top), t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen'), cls: 'chat-go' });
     links.forEach(function (l) { var a = el('a', 'chat-link' + (l.cls ? ' ' + l.cls : '')); a.href = l.u; a.append(el('strong', '', l.t)); if (l.s) a.append(el('small', '', l.s)); li.append(a); });
     if (t.send) { var b = el('button', 'btn btn-small chat-send', D.send); b.type = 'button'; b.dataset.chatSend = '1'; li.append(b); }
-    log.append(li); log.scrollTop = log.scrollHeight;
+    log.append(li); if (fresh) log.scrollTop = log.scrollHeight;
   };
   var push = function (t) { turns.push(t); keep(); draw(t, true); };
   // ---- His face in the chat: what he feels, shown and named, so it can be seen at a glance ----
@@ -521,6 +521,7 @@
   // ---- Wiring ----
   if (!turns.length) turns.push({ who: 'leo', text: D.hello });
   turns.forEach(function (t) { draw(t, false); });
+  requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; });   // once, after the page's own layout
   // perf: on the Spanish and English sites the German reader loads only when someone starts writing, so a
   // German message still gets the offer to switch (it is there long before the first message is sent)
   var deMeta = !DE && document.querySelector('meta[name="leo-de"]');

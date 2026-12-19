@@ -21,8 +21,10 @@ const render = (res, id, view, data = {}) => {
 };
 
 // Everything a visitor can look for, in one small list the quick search reads once.
-r.get('/buscar.json', (req, res) => {
-  const L = res.locals.L, t = tr(res), kw = require('../personal').keywords;
+// The same for everyone in a language: built and compressed once every few minutes (src/perf.js → sendShared).
+r.get('/buscar.json', (req, res) => require('../perf').sendShared(req, res, 'buscar:' + res.locals.tr('es', 'en', 'de') + ':' + (res.locals.hasTemplates ? 1 : 0), () => searchIndex(req, res)));
+function searchIndex(req, res) {
+  const L = res.locals.L, t = tr(res);
   const items = [];
   // p: how clients describe the situation (config/service-phrases.json), which the quick search and Leo's finder weigh apart
   services.list.forEach((s) => items.push({ k: t('Servicio', 'Service', 'Leistung'), i: '⚖️', t: L(s.name), s: L(s.summary), u: `/servicios#${s.id}`, $: res.locals.price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : ''), w: require('../personal').baseKeywords(s), p: require('../personal').phrases(s), h: require('../personal').INTENTS[s.id] }));
@@ -32,8 +34,8 @@ r.get('/buscar.json', (req, res) => {
   glossary.forEach((g) => items.push({ k: t('Glosario', 'Glossary', 'Glossar'), i: '🔤', t: g.term, s: L(g.def), u: '/glosario#' + encodeURIComponent(g.term), w: [g.en, g.de].filter(Boolean).join(' ') }));
   [['/empezar', t('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen'), t('Cuéntenos su situación y reciba el precio.', 'Tell us your situation and get the price.', 'Schildern Sie uns Ihre Situation und erhalten Sie den Preis.')], ['/portal/consulta', t('Agendar una consulta', 'Book a consultation', 'Beratung buchen'), t('Hable con un abogado por video, teléfono o WhatsApp.', 'Talk to a lawyer by video, phone or WhatsApp.', 'Sprechen Sie per Video, Telefon oder WhatsApp mit einem Anwalt oder einer Anwältin von Juris.')], ['/verificar', t('Verificar un documento firmado', 'Verify a signed document', 'Ein unterschriebenes Dokument prüfen'), t('Compruebe que un archivo es el que se firmó.', 'Check that a file is the one that was signed.', 'Prüfen Sie, ob eine Datei die unterschriebene ist.')], ['/seguridad', t('Seguridad', 'Security', 'Sicherheit'), t('Cómo protegemos su información.', 'How we protect your information.', 'Wie wir Ihre Daten schützen.')], ['/nosotros', t('Sobre la firma', 'About the firm', 'Über die Kanzlei'), t('Quién responde por su caso.', 'Who is responsible for your case.', 'Wer für Ihren Fall verantwortlich ist.')], ['/contacto', t('Contacto', 'Contact', 'Kontakt'), t('Cómo escribirnos.', 'How to reach us.', 'So erreichen Sie uns.')]]
     .forEach(([u, title, s]) => items.push({ k: t('Página', 'Page', 'Seite'), i: '➡️', t: title, s, u }));
-  res.set('Cache-Control', 'private, max-age=300').json(items);
-});
+  return items;
+}
 
 // The legal terms only, for the definitions that open where a term stands in a page (public/js/app.js)
 r.get('/glosario.json', (req, res) => {

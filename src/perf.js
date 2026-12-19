@@ -299,7 +299,39 @@ function perf(req, res, next) {
   serveStatic(req, res, next).catch(next);
 }
 
+// ---------- a large JSON that is the same for every visitor: built and compressed once, kept a few minutes ----------
+// sendShared(req, res, key, build, maxAgeSec): build() returns the value; one entry per key (the page language, say).
+const shared = new Map(); // key -> Promise<{ at, etag, raw, br, gzip }>
+const SHARED_TTL = 5 * 60e3;
+async function sharedEntry(key, build) {
+  const now = Date.now();
+  let p = shared.get(key), e = p && (await p.catch(() => null));
+  if (e && now - e.at < SHARED_TTL) return e;
+  p = (async () => {
+    const raw = Buffer.from(JSON.stringify(build()));
+    const [br, gzip] = await Promise.all([promisify(zlib.brotliCompress, raw, brotliOpts(9, raw.length)), promisify(zlib.gzip, raw, { level: 9 })]);
+    return { at: now, raw, br, gzip, etag: 'W/"' + crypto.createHash('sha256').update(raw).digest('base64url').slice(0, 27) + '"' };
+  })();
+  shared.set(key, p);
+  return p;
+}
+async function sendShared(req, res, key, build, maxAge) {
+  const e = await sharedEntry(key, build);
+  res.setHeader('Cache-Control', `private, max-age=${maxAge || 300}`);
+  res.setHeader('ETag', e.etag);
+  addVary(res);
+  const inm = String(req.headers['if-none-match'] || '');
+  if (inm && inm.split(/\s*,\s*/).some((t) => t === e.etag || t === '*')) return res.status(304).end();
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  const enc = OFF ? null : pickEncoding(req.headers['accept-encoding']);
+  const body = enc === 'br' ? e.br : enc === 'gzip' ? e.gzip : e.raw;
+  if (enc) res.setHeader('Content-Encoding', enc);
+  res.setHeader('Content-Length', body.length);
+  return req.method === 'HEAD' ? res.end() : res.end(body);
+}
+
 module.exports = perf;
+module.exports.sendShared = sendShared;
 module.exports.asset = asset;
 module.exports.pickEncoding = pickEncoding;
 module.exports.CACHE = CACHE;
