@@ -12,13 +12,13 @@ const firm = require('../config/firm');
 const data = (file, type) => `data:${type};base64,${fs.readFileSync(path.join(ROOT, file)).toString('base64')}`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Work Sans'; src: url(${data('public/fonts/work-sans-latin-wght-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Public Sans'; src: url(${data('public/fonts/public-sans-latin-wght-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 100 900; }
 @font-face { font-family: 'Libre Caslon Text'; src: url(${data('public/fonts/libre-caslon-text-latin-400-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 400; }
 @font-face { font-family: 'Libre Caslon Text'; src: url(${data('public/fonts/libre-caslon-text-latin-700-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 700; }
 html, body { margin: 0; }
 .card { position: relative; width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box; padding: 70px 80px;
   background: radial-gradient(circle at 100% 0%, #ffe7a8 0 210px, transparent 211px), linear-gradient(180deg, #fbf8f2, #f3ece0);
-  font-family: 'Work Sans', sans-serif; color: #002d62; }
+  font-family: 'Public Sans', sans-serif; color: #002d62; }
 .card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(90deg, #002d62 0 50%, #ce1126 50% 100%); }
 .name { display: flex; align-items: center; gap: 22px; margin: 0; }
 .name img { width: 132px; height: 94px; }

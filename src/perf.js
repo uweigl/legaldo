@@ -74,7 +74,7 @@ const DYNAMIC_TEXT = /^(text\/(html|plain|css|javascript|xml|csv|calendar)|appli
 // after the stylesheet has been downloaded and parsed; the header lets the browser fetch all three at once.
 // `crossorigin` is required for fonts even on the same origin, or the browser downloads them twice.
 const STYLESHEET = '/css/style.css';
-const FONTS = ['/fonts/work-sans-latin-wght-normal.woff2', '/fonts/libre-caslon-text-latin-400-normal.woff2', '/fonts/libre-caslon-text-latin-700-normal.woff2'].filter((f) => fs.existsSync(path.join(PUBLIC_DIR, f)));
+const FONTS = ['/fonts/public-sans-latin-wght-normal.woff2', '/fonts/libre-caslon-text-latin-400-normal.woff2', '/fonts/libre-caslon-text-latin-700-normal.woff2'].filter((f) => fs.existsSync(path.join(PUBLIC_DIR, f)));
 
 // ---------- which encoding the browser takes ----------
 function pickEncoding(header) {
