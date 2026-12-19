@@ -16,11 +16,9 @@
       <div class="hero-assure-row">
       <ul class="hero-assure">
         <li><%= tr('Enviar su caso es gratis y sin compromiso', 'Sending your case is free, with no obligation', 'Das Senden Ihres Falls ist kostenlos und unverbindlich') %></li>
-        <li><%= tr('Precio fijo por escrito antes de empezar', 'A fixed price in writing before anything starts', 'Ein fester Preis schriftlich, bevor etwas beginnt') %></li>
       </ul>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.', 'Es ist {t}, und das Digitale Büro ist weiterhin geöffnet. Sie müssen nicht bis morgen warten.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.', 'Es ist {d}, und wir sind geöffnet: Senden Sie Ihren Fall jetzt.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.', 'Es ist {t}. Beginnen Sie, bevor jede andere Kanzlei öffnet.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
       </div>
-      <%- include('partials/lawyer-line') %>
       <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
@@ -146,6 +144,7 @@
     <li><img src="/img/area-contratos.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify', 'Unterschriften, die jeder prüfen kann') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.', 'Jedes unterschriebene Dokument hat einen digitalen Fingerabdruck.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document', 'Ein Dokument prüfen') %></a></span></li>
     <li><img src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account', 'Sie sehen, wer Ihr Konto öffnet') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.', 'Ihr Konto zeigt jede Anmeldung und lässt Sie andere Sitzungen mit einem Tippen beenden.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a></span></li>
   </ul>
+  <%- include('partials/lawyer-line') %>
 </section>
 
 

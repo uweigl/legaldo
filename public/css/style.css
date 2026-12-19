@@ -6055,7 +6055,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   --sand: var(--calm-bg);
 }
 body { background: var(--calm-bg); }
-main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --paper: #ffffff; background: var(--calm-bg); }
+main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --paper: #ffffff; background: transparent; }
 
 /* 1. The header: a light bar, no flag stripes, round buttons without rims */
 .site-header { border-top: 0; border-bottom: 1px solid var(--calm-edge); background: rgba(255, 253, 249, 0.97); background-image: none; box-shadow: 0 10px 28px -26px rgba(60, 45, 25, 0.45); }
@@ -6137,5 +6137,31 @@ main > .section:first-child, main > .wrap.section:first-child { padding-top: cla
 @keyframes calm-glow { 50% { box-shadow: 0 0 0 7px rgba(206, 17, 38, 0.05); } }
 @media (prefers-reduced-motion: reduce) { .mini-bar:not(.mini-bar-wide) i.on:not(:has(+ i.on)) { animation: none; } }
 .pd .pd-prog .mini-bar { flex: none; }
+
+/* 9. The home hero: one sentence, one button and Leo's office, with the example case folded after it;
+   the "who decides" note sits under "Lo que puede comprobar usted mismo" */
+.c1-pledges .lawyer-line { margin-top: 1.6rem; }
+
+/* 10. The catalog on a phone: each service is its name and its price (with the State's part); the summary
+   and the usual time are on the service's own page */
+@media (max-width: 640px) {
+  .cat .cat-row .cat-main span, .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-main span { display: none; }
+  .cat .cat-row .cat-meta > i, .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-meta i { display: none; }
+  .cat-more .btn.btn-ghost { border-color: transparent; background: transparent; }
+}
+
+/* 11. Slow, quiet motion: things arrive by fading up a little, never by swinging; floating art drifts slowly */
+.js .reveal { transform: translateY(12px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .reveal.in { transform: none; }
+.illus { animation-duration: 10s; }
+@keyframes float { 50% { transform: translateY(-5px); } }
+.lia-face .lid { animation-duration: 7.5s; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .illus { animation: none; } }
+
+/* 12. The sky over every page follows the hour in Santo Domingo, very faintly (class on <body>, views/partials/top.ejs) */
+body.sky-alba { background: linear-gradient(180deg, #fbefe6 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
+body.sky-dia { background: linear-gradient(180deg, #f1f5f8 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
+body.sky-tarde { background: linear-gradient(180deg, #fbeadb 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
+body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
 
 /* ===== END CALM PASS ===== */

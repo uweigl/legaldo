@@ -46,7 +46,9 @@
   <script src="<%= A('/js/leo.js') %>" defer></script>
   <script src="<%= A('/js/leo-talk.js') %>" defer></script>
 </head>
-<body>
+<%# The page carries the hour of Santo Domingo as a faint tint of the sky (dawn, day, dusk, night), like Leo's office scene %>
+<% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), skyNow = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
+<body class="sky-<%= skyNow %>">
 <a class="skip" href="#contenido"><%= tr('Saltar al contenido', 'Skip to content', 'Zum Inhalt springen') %></a>
 <header class="site-header">
   <div class="wrap bar">

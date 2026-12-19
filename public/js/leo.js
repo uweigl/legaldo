@@ -408,11 +408,11 @@
     document.addEventListener('pointermove', function () { eyeMoved = now(); }, { passive: true });
     document.addEventListener('focusin', function () { eyeMoved = now(); });
     (function dart() {
-      setTimeout(dart, 1400 + Math.random() * 2600);
+      setTimeout(dart, 2800 + Math.random() * 4200);   // unhurried: a calm owl looks around now and then
       if (document.hidden || now() - eyeMoved < 3500) return;
       bodies.forEach(function (b) {
         var c = b.leo.classList; if (c.contains('is-asleep') || c.contains('is-cover') || c.contains('is-drag')) return;
-        var far = Math.random() < 0.2;
+        var far = Math.random() < 0.12;
         b.leo.style.setProperty('--px', ((Math.random() - 0.5) * (far ? 5 : 1.6)).toFixed(2) + 'px');
         b.leo.style.setProperty('--py', ((Math.random() - 0.5) * (far ? 2.4 : 1)).toFixed(2) + 'px');
         if (far) b.pulse('blink', 120);
