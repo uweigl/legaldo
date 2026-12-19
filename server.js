@@ -18,9 +18,21 @@ if (sec.PROD) app.set('trust proxy', 1);
 app.use(sec.securityHeaders);
 // Health check for the host (Fly.io polls it): no session, no database write, no redirect.
 app.get('/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
+// One address for the firm. With CANONICAL_HOST set (juris.do on Fly), any other host that reaches the app
+// (www.juris.do, legaldo-rd.fly.dev) is sent there, path and query kept.
+const CANONICAL_HOST = String(process.env.CANONICAL_HOST || '').toLowerCase();
+if (CANONICAL_HOST) {
+  app.use((req, res, next) => {
+    const host = String(req.get('host') || '').toLowerCase().replace(/:\d+$/, '');
+    if (!host || host === CANONICAL_HOST || host === 'localhost' || /^[\d.]+$|^\[/.test(host)) return next();
+    res.redirect(req.method === 'GET' || req.method === 'HEAD' ? 301 : 308, `https://${CANONICAL_HOST}${req.originalUrl}`);
+  });
+}
 // Preview before the firm opens. NOINDEX=1 keeps every page out of search engines (header + robots.txt);
 // PREVIEW_PASSWORD, if also set, puts the whole site behind the browser's sign-in box (any user name).
-if (process.env.NOINDEX === '1' || process.env.PREVIEW_PASSWORD) {
+// Render (free plan, its disk wiped on restart) is only a preview of the code: the firm is at juris.do, so
+// Render's copy always stays out of search engines.
+if (process.env.NOINDEX === '1' || process.env.PREVIEW_PASSWORD || process.env.RENDER) {
   app.use((req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     if (req.path === '/robots.txt') return res.type('text/plain').send('User-agent: *\nDisallow: /\n');

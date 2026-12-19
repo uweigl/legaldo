@@ -1,4 +1,4 @@
-# Juris (formerly LegalDO) on Fly.io, set up like Yatá (yata-rd): same account, same region, one machine. The app and volume keep their legaldo names.
+# Juris (formerly LegalDO) on Fly.io, live at https://juris.do, set up like Yatá (yata-rd): same account, same region, one machine. The app and volume keep their legaldo names.
 #
 # Region iad (Ashburn, Virginia): Fly retired Miami; iad is the closest good route to Santo Domingo.
 app = "legaldo-rd"
@@ -11,12 +11,12 @@ primary_region = "iad"
   PORT = "8080"
   # The database and every uploaded document live on the volume below. Without it, each deploy erases the firm.
   DATA_DIR = "/data"
-  # The address put in emails. Change it when the firm's own domain points here (fly certs create ...).
-  BASE_URL = "https://legaldo-rd.fly.dev"
-  # For now a PREVIEW for our own use, reached from yata.do/LegalDO: no password, but kept out of search engines
-  # (noindex on every page, robots.txt disallows all). Remove this line the day the firm opens to the public.
-  NOINDEX = "1"
-  # (PREVIEW_PASSWORD, as a Fly secret, would also put the whole site behind a password. Not used now.)
+  # The firm's own domain: the address in emails, links, the sitemap and search results.
+  BASE_URL = "https://juris.do"
+  # Every other host that reaches the app (www.juris.do, legaldo-rd.fly.dev) is redirected to juris.do (server.js).
+  CANONICAL_HOST = "juris.do"
+  # Open to the public and to search engines. To hide it again: NOINDEX = "1" (noindex on every page, robots.txt
+  # disallows all), and PREVIEW_PASSWORD as a Fly secret would put the whole site behind a password.
   # ADMIN_EMAIL and ADMIN_PASSWORD (the lawyer's first account) and SMTP_* also go in `fly secrets`, never here.
 
 # SQLite has one writer. A second machine would corrupt the database: do not scale out.

@@ -2,6 +2,7 @@
 # Free plan = preview only. Its disk is wiped on every restart, so accounts,
 # cases and uploaded documents do NOT survive. Before real clients use it,
 # switch to a paid plan, uncomment the disk below and set DATA_DIR to its path.
+# The firm runs on Fly.io at https://juris.do. On Render (env RENDER) server.js keeps every page out of search engines.
 services:
   - type: web
     name: digital-law-firm
