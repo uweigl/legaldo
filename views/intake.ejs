@@ -96,7 +96,7 @@
                 <% services.list.filter((s) => s.area === a.id && (!lite || s.id === picked.id)).forEach((s) => { %>
                   <label class="svc-card pk-card"<% if (hints[s.id]) { %> data-hints="<%= hints[s.id].join('|') %>"<% } %>>
                     <input type="radio" name="service" value="<%= s.id %>" required <%= form.service === s.id ? 'checked' : '' %> data-name="<%= L(s.name) %>" data-price="<%= priceOf(s) %>" data-start="<%= startOf(s) %>" data-gov="<%= govOf(s) %>" data-time="<%= s.time ? L(s.time) : '' %>" data-sum="<%= s.summary ? L(s.summary) : '' %>" data-area-name="<%= L(a.name) %>">
-                    <span><strong><%= L(s.name) %></strong><em><%= priceOf(s) %></em></span>
+                    <span><strong><%= L(s.name) %></strong><em<% if (priceOf(s).length > 28) { %> class="pk-long"<% } %>><%= priceOf(s) %></em></span>
                   </label>
                 <% }) %>
               </div>

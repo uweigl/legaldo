@@ -64,6 +64,10 @@ test('the service lists search with everyday phrases and show the way to a lawye
   assert.match(area, /data-filter-input="#area-svc" data-filter-smart/);
   assert.match(area, /data-h="[^"]*me despidieron/);
   assert.match(area, /class="search-none" data-filter-none hidden/);
+  // The intake's service cards: a long price (a percentage with its advance) goes under the name, not beside it
+  const intake = await html('/empezar');
+  assert.match(intake, /<strong>[^<]+<\/strong><em class="pk-long">30% [^<]+<\/em>/);
+  assert.match(intake, /<strong>[^<]+<\/strong><em>RD\$15,000<\/em>/);
   const en = await html('/servicios?hl=en');
   assert.match(en, /You do not need to know what the service is called/);
 });

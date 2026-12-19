@@ -6322,6 +6322,9 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 }
 /* The intake picker's card is narrow: a long percentage price wraps instead of being cut */
 .svc-card.pk-card em { white-space: normal; }
+/* A long price (a percentage with its advance) goes under the name, so the name keeps its width */
+@media (min-width: 641px) { .pk .pk-card span { grid-template-columns: minmax(min(11rem, 100%), 1fr) auto; } }
+.pk .pk-card em.pk-long { grid-column: 1 / -1; font-size: 0.9rem; line-height: 1.35; }
 /* Leo's chat on phones: the panel fits between the top of the screen and Leo's button, and the chat inside it is a
    column whose message list scrolls, so the text box is always in view (a 320×568 phone could not reach it). */
 @media (max-width: 640px), (max-height: 760px) {
