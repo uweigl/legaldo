@@ -143,6 +143,25 @@ r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
+// "Ya no lo necesito": before hiring, the client can withdraw a case they sent. It closes with their reason in the
+// history; the lawyer gets a detail-free notice. Once hired (or with a payment sent) it goes through the lawyer instead.
+r.post('/casos/:id/retirar', ownCase, (req, res) => {
+  const c = req.case;
+  if (c.quote_accepted_at || ['closed', 'completed'].includes(c.status) || (c.payment_status && c.payment_status !== 'none')) {
+    res.flash('error', 'Este caso ya no se puede retirar desde aquí. Escríbale a su abogado en los mensajes del caso.', 'This case can no longer be withdrawn from here. Write to your lawyer in the case messages.', 'Dieser Fall kann hier nicht mehr zurückgezogen werden. Schreiben Sie Ihrer Anwältin oder Ihrem Anwalt in den Nachrichten des Falls.');
+    return res.redirect(`/portal/casos/${c.id}`);
+  }
+  const REASONS = { resuelto: 'Ya lo resolví', ahora_no: 'Por ahora no lo necesito', otro: 'Otro motivo' };
+  const why = REASONS[req.body.why] || null;
+  const note = String(req.body.note || '').trim().slice(0, 500);
+  const body = ['Retirado por el cliente antes de contratar.', why, note].filter(Boolean).join(' · ');
+  run('UPDATE cases SET status = ?, unread_admin = unread_admin + 1 WHERE id = ?', 'closed', c.id);
+  cases.addEvent(c.id, 'status', { status: 'closed', body });
+  notify(cases.adminEmail(), 'case_withdrawn', { ref: c.ref, caseId: c.id });
+  res.flash('success', 'Listo, retiramos el caso. Si cambia de idea, puede empezarlo de nuevo cuando quiera.', 'Done, the case is withdrawn. If you change your mind, you can start it again whenever you like.', 'Erledigt, der Fall ist zurückgezogen. Wenn Sie es sich anders überlegen, können Sie ihn jederzeit neu beginnen.');
+  res.redirect('/portal');
+});
+
 // The phone number, asked for in "Ahora, solo esto": saved right there, and the client stays on the case.
 r.post('/casos/:id/telefono', ownCase, (req, res) => {
   const phone = String(req.body.phone || '').replace(/\s+/g, ' ').trim().slice(0, 40);

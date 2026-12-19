@@ -6164,4 +6164,16 @@ body.sky-dia { background: linear-gradient(180deg, #f1f5f8 0, rgba(250, 247, 242
 body.sky-tarde { background: linear-gradient(180deg, #fbeadb 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
 body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 242, 0) 560px) no-repeat, var(--calm-bg); }
 
+/* "¿Ya no lo necesita?": a quiet fold at the end of a case not yet hired */
+.case-drop > summary { color: var(--muted); font-weight: 600; }
+.case-drop-why { border: 0; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.case-drop-why legend { font-weight: 600; margin-bottom: 0.3rem; }
+
+/* "Cerrar mi cuenta": a quiet fold at the end of Mi cuenta; the lawyer's decision on the client page */
+.acct-close { margin: 2rem 0 1rem; }
+.acct-close > summary { color: var(--muted); font-weight: 600; }
+.cl-close { border-left: 4px solid var(--gold); }
+.cl-close-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.cl-close-acts form { margin: 0; }
+
 /* ===== END CALM PASS ===== */

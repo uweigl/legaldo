@@ -28,6 +28,22 @@
     </div>
     <form method="post" action="/admin/clientes/<%= u.id %>/videollamada" class="cl-call"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video ahora, sin cita. Su Oficina Digital suena y le llega un aviso sin detalles.', 'Opens a video room now, no appointment needed. Their Digital Office rings and they get a notice without details.') %>">📹 <%= tr('Videollamada ahora', 'Video call now') %></button></form>
   </header>
+  <% if (u.closed_at || u.close_requested_at) { %>
+  <%# Cerrar la cuenta (src/account-close.js): the client asked in Mi cuenta; the lawyer decides here %>
+  <section class="panel cl-close" id="cierre" aria-labelledby="cierre-h">
+    <h2 id="cierre-h"><%= u.closed_at ? tr('Cuenta cerrada', 'Account closed') : tr('Pidió cerrar su cuenta', 'Asked to close the account') %></h2>
+    <% if (u.closed_at) { %>
+      <p><%= tr('Cerrada el', 'Closed on') %> <%= fmtDate(u.closed_at) %>. <%= tr('No puede entrar ni recibe avisos. Sus casos, documentos y recibos siguen aquí.', 'They cannot sign in or get notices. Their cases, documents and receipts stay here.') %></p>
+    <% } else { %>
+      <p><%= tr('El', 'On') %> <%= fmtDate(u.close_requested_at) %><% if (u.close_note) { %>: «<%= u.close_note %>»<% } %></p>
+      <p class="hint"><%= tr('Cerrarla quita la contraseña, el ingreso con código, las sesiones y los avisos; el correo se reemplaza, así que la persona puede crear una cuenta nueva más adelante. Los casos, documentos y recibos se quedan como registro de la firma. Si hay que borrar algo más, hágalo antes de cerrar.', 'Closing removes the password, sign-in by code, sessions and notices; the email is replaced, so the person can create a new account later. Cases, documents and receipts stay as the firm’s record. If something else must be deleted, do it before closing.') %></p>
+      <div class="cl-close-acts">
+        <form method="post" action="/admin/clientes/<%= u.id %>/cierre" data-confirm="<%= tr('¿Cerrar la cuenta de ' + u.name + '? No se puede deshacer desde aquí.', 'Close ' + u.name + '’s account? This cannot be undone from here.') %>"><%- csrfField %><input type="hidden" name="do" value="cerrar"><button class="btn btn-small" type="submit"><%= tr('Cerrar la cuenta y avisarle', 'Close the account and tell them') %></button></form>
+        <form method="post" action="/admin/clientes/<%= u.id %>/cierre"><%- csrfField %><input type="hidden" name="do" value="dejar"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Ya no lo pide', 'They no longer ask for it') %></button></form>
+      </div>
+    <% } %>
+  </section>
+  <% } %>
 
   <% if (waiting.length || mine || news) { %>
     <div class="cl-now">

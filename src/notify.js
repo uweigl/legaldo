@@ -32,6 +32,18 @@ const T = {
     es: [(p) => `Nuevo caso ${p.ref}`, (p) => `${p.name} envió un caso nuevo (${p.ref}).`],
     en: [(p) => `New case ${p.ref}`, (p) => `${p.name} submitted a new case (${p.ref}).`],
   },
+  account_close_request: {
+    es: [() => 'Un cliente pidió cerrar su cuenta', () => 'Un cliente pidió cerrar su cuenta. Lo tiene en su plan de hoy en el Despacho.'],
+    en: [() => 'A client asked to close their account', () => 'A client asked to close their account. It is in your plan for today in the Despacho.'],
+  },
+  account_closed: {
+    es: [() => 'Su cuenta de Juris quedó cerrada', () => 'Cerramos su cuenta de la Oficina Digital, como nos pidió. Si algún día nos necesita, puede crear una cuenta nueva.'],
+    en: [() => 'Your Juris account is closed', () => 'We closed your Digital Office account, as you asked. If you ever need us, you can create a new account.'],
+  },
+  case_withdrawn: {
+    es: [(p) => `Caso retirado ${p.ref}`, (p) => `El cliente retiró el caso ${p.ref} antes de contratar. El motivo está en el historial del caso.`],
+    en: [(p) => `Case withdrawn ${p.ref}`, (p) => `The client withdrew case ${p.ref} before hiring. The reason is in the case history.`],
+  },
   new_message: {
     es: [(p) => `Nuevo mensaje en el caso ${p.ref}`, (p) => `Tiene un mensaje nuevo en el caso ${p.ref}.`],
     en: [(p) => `New message on case ${p.ref}`, (p) => `You have a new message on case ${p.ref}.`],

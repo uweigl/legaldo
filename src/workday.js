@@ -138,6 +138,12 @@ function reminderTasks(r) {
     due: r.due_on, mins: 15, pri: 2, time: r.at_time || null, timed: Boolean(r.at_time), reminderId: r.id, mine: true }];
 }
 
+// A client asked to close their account (src/account-close.js): their lawyer reviews it on the client's page.
+function closingTasks(u) {
+  return [{ key: `close:${u.id}`, kind: 'closing', asap: true, icon: '🗂️', title: b('Revise el pedido de cerrar la cuenta', 'Review the request to close the account'), who: u.name,
+    href: `/admin/clientes/${u.id}#cierre`, due: dayOf(u.close_requested_at) || null, mins: 10, pri: 3 }];
+}
+
 function renewalTasks(x) {
   const dmy = x.due_on.split('-').reverse().join('/');
   return [{ key: `renew:${x.id}`, kind: 'renew', icon: '🔁', title: b(`Ofrezca la renovación: vence el ${dmy}`, `Offer the renewal: it expires on ${dmy}`), who: `${x.client_name} · ${x.ref}`,
@@ -160,13 +166,14 @@ function holidayTasks(today, blocked) {
 const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
 
 // Everything Leo has for a lawyer, on any day.
-function allTasks({ cases, consultations, reminders, renewals = [], userId, today, blocked }) {
+function allTasks({ cases, consultations, reminders, renewals = [], closings = [], userId, today, blocked }) {
   const out = [];
   for (const c of cases) if (isMine(c, userId)) out.push(...caseTasks(c, today, blocked));
   const mineIds = new Set(cases.filter((c) => isMine(c, userId)).map((c) => c.id));
   for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
   for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
   for (const x of renewals) if (isMine(x, userId)) out.push(...renewalTasks(x));
+  for (const u of closings) if (isMine(u, userId)) out.push(...closingTasks(u));
   if (blocked instanceof Set) out.push(...holidayTasks(today, blocked));
   return out;
 }

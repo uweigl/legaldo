@@ -2283,3 +2283,62 @@ test('client usability: the right questions per service, a skipped paper is sett
   assert.equal((await c.post(`/portal/casos/${id}/telefono`, { phone: '12' })).status, 302);
   assert.equal(get("SELECT phone FROM users WHERE email = 'usab-poder@test.local'").phone, '+1 809 555 1234', 'a too-short number is refused');
 });
+
+test('before hiring, a client can withdraw a case they no longer need; the lawyer is told without details', async () => {
+  const c = browser();
+  const res = await c.post('/empezar', intake('withdraw@test.local'));
+  const caseUrl = res.headers.get('location'), caseId = caseUrl.split('/').pop();
+  let html = await (await c.get(caseUrl)).text();
+  assert.match(html, /id="retirar"/);
+  const { outbox } = require('../src/notify'), sent = outbox.length;
+  const out = await c.post(caseUrl + '/retirar', { why: 'ahora_no', note: 'Lo haremos el año que viene' });
+  assert.equal(out.headers.get('location'), '/portal');
+  const row = get('SELECT status FROM cases WHERE id = ?', caseId);
+  assert.equal(row.status, 'closed');
+  const ev = get("SELECT body FROM case_events WHERE case_id = ? AND kind = 'status' ORDER BY id DESC LIMIT 1", caseId);
+  assert.match(ev.body, /Retirado por el cliente.*Por ahora no lo necesito.*año que viene/);
+  const mail = outbox.slice(sent).find((m) => m.key === 'case_withdrawn');
+  assert.ok(mail);
+  assert.ok(!JSON.stringify(mail).includes('año que viene'));   // the reason stays in the Despacho
+  html = await (await c.get(caseUrl)).text();
+  assert.doesNotMatch(html, /id="retirar"/);
+  // A hired case cannot be withdrawn from the Oficina Digital
+  const d = browser();
+  const r2 = await d.post('/empezar', intake('withdraw2@test.local'));
+  const id2 = r2.headers.get('location').split('/').pop();
+  require('../src/db').run('UPDATE cases SET quote_accepted_at = ? WHERE id = ?', new Date().toISOString(), id2);
+  await d.post('/portal/casos/' + id2 + '/retirar', {});
+  assert.notEqual(get('SELECT status FROM cases WHERE id = ?', id2).status, 'closed');
+});
+
+test('a client asks to close their account; Leo plans the review; the lawyer closes it and every way in ends', async () => {
+  const c = browser();
+  await c.post('/registro', account('closeme@test.local'));
+  const u = get('SELECT id FROM users WHERE email = ?', 'closeme@test.local');
+  let html = await (await c.get('/cuenta')).text();
+  assert.match(html, /id="cerrar"/);
+  const { outbox } = require('../src/notify'), sent = outbox.length;
+  await c.post('/cuenta/cerrar', { note: 'Me mudo de país' });
+  assert.ok(get('SELECT close_requested_at FROM users WHERE id = ?', u.id).close_requested_at);
+  assert.ok(outbox.slice(sent).some((m) => m.key === 'account_close_request'));
+  html = await (await c.get('/cuenta')).text();
+  assert.match(html, /Ya no quiero cerrarla/);
+  // Leo puts it in the lawyer's plan
+  const ac = require('../src/account-close');
+  const work = require('../src/workday');
+  const tasks = work.allTasks({ cases: [], consultations: [], reminders: [], closings: ac.open(), userId: get('SELECT lawyer_id FROM users WHERE id = ?', u.id).lawyer_id, today: '2026-12-19', blocked: new Set(['2026-01-01', '2027-01-01']) });
+  assert.ok(tasks.some((t) => t.key === 'close:' + u.id));
+  // The lawyer closes it: the client is signed out and cannot sign in again
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  html = await (await law.get('/admin/clientes/' + u.id)).text();
+  assert.match(html, /Me mudo de país/);
+  await law.post('/admin/clientes/' + u.id + '/cierre', { do: 'cerrar' });
+  const row = get('SELECT closed_at, email FROM users WHERE id = ?', u.id);
+  assert.ok(row.closed_at);
+  assert.notEqual(row.email, 'closeme@test.local');
+  assert.equal((await c.get('/portal')).status, 302);
+  const again = browser();
+  const res = await again.post('/ingresar', { email: 'closeme@test.local', password: 'una-clave-larga' });
+  assert.notEqual(res.headers.get('location'), '/portal');
+});

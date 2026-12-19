@@ -434,7 +434,11 @@ addColumn('users', 'notice_prefs', 'TEXT');
 addColumn('users', 'passport_expires', 'TEXT');   // the client's own documents (src/id-expiry.js), optional
 addColumn('users', 'cedula_expires', 'TEXT');
 addColumn('users', 'passport_notified', 'INTEGER');
-addColumn('users', 'cedula_notified', 'INTEGER');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
+addColumn('users', 'cedula_notified', 'INTEGER');
+// "Cerrar mi cuenta": the client asks (Mi cuenta), a lawyer reviews and closes it from the client's page (src/account-close.js)
+addColumn('users', 'close_requested_at', 'TEXT');
+addColumn('users', 'close_note', 'TEXT');
+addColumn('users', 'closed_at', 'TEXT');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

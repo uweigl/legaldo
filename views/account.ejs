@@ -251,6 +251,23 @@
   </div>
   <% } %>
 
+  <% if (user.role === 'client') { %>
+  <%# Cerrar mi cuenta: a request a Juris lawyer reviews (src/account-close.js); nothing is deleted at once %>
+  <details class="fold acct-close" id="cerrar"<%= user.close_requested_at ? ' open' : '' %>>
+    <summary><%= tr('Cerrar mi cuenta', 'Close my account', 'Mein Konto schließen') %></summary>
+    <% if (user.close_requested_at) { %>
+      <p><%= tr('Pidió cerrar su cuenta el', 'You asked to close your account on', 'Sie haben am') %> <%= fmtDate(user.close_requested_at) %><%= tr('. Un abogado de Juris lo revisa y le confirma por correo cuando quede cerrada.', '. A Juris lawyer reviews it and confirms by email when it is closed.', ' gebeten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft das und bestätigt Ihnen per E-Mail, wenn es geschlossen ist.') %></p>
+      <form method="post" action="/cuenta/cerrar"><%- csrfField %><input type="hidden" name="do" value="no"><button class="btn btn-ghost btn-small" type="submit"><%= tr('Ya no quiero cerrarla', 'I no longer want to close it', 'Ich möchte es doch nicht schließen') %></button></form>
+    <% } else { %>
+      <p class="hint"><%= tr('Puede pedirnos que cerremos su cuenta. Un abogado de Juris revisa el pedido y le confirma por correo qué se borra y qué debe conservar la firma de sus casos. Antes, si quiere, descargue una copia de sus datos.', 'You can ask us to close your account. A Juris lawyer reviews the request and confirms by email what is deleted and what the firm must keep from your cases. Before that, if you like, download a copy of your data.', 'Sie können uns bitten, Ihr Konto zu schließen. Ein Anwalt oder eine Anwältin von Juris prüft die Anfrage und bestätigt Ihnen per E-Mail, was gelöscht wird und was die Kanzlei von Ihren Fällen aufbewahren muss. Laden Sie vorher, wenn Sie möchten, eine Kopie Ihrer Daten herunter.') %></p>
+      <form method="post" action="/cuenta/cerrar" class="stack" data-confirm="<%= tr('¿Pedir que cierren su cuenta?', 'Ask to close your account?', 'Die Schließung Ihres Kontos anfragen?') %>"><%- csrfField %>
+        <label><%= tr('¿Algo que quiera decirnos? (opcional)', 'Anything you want to tell us? (optional)', 'Möchten Sie uns etwas sagen? (optional)') %><input name="note" maxlength="500" autocomplete="off"></label>
+        <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Pedir el cierre de mi cuenta', 'Ask to close my account', 'Schließung meines Kontos anfragen') %></button></div>
+      </form>
+    <% } %>
+  </details>
+  <% } %>
+
   <form method="post" action="/salir" class="acct-out"><%- csrfField %><button class="btn btn-ghost" type="submit"><%= tr('Cerrar sesión en este dispositivo', 'Sign out on this device', 'Auf diesem Gerät abmelden') %></button></form>
 </section>
 <%- include('partials/bottom') %>

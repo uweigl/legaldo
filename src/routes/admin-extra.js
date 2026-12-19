@@ -272,6 +272,7 @@ function leoInput(userId, cases = loadCases()) {
     reminders: all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r
       LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id WHERE r.user_id = ? AND r.done_at IS NULL`, userId),
     renewals: require('../renewals').open(),
+    closings: require('../account-close').open(),
     snoozed: new Map(all('SELECT key, until_day FROM task_snoozes WHERE user_id = ? AND until_day > ?', userId, today).map((x) => [x.key, x.until_day])),
   };
 }
@@ -768,6 +769,23 @@ r.get('/clientes/:id', (req, res, next) => {
     refBy: require('../referrals').recommendedBy(u.id), companies: require('../companies').forUser(u.id), refs: require('../referrals').recommended(u.id),
     ...viewHelpers(res),
   });
+});
+
+// "Cerrar mi cuenta": the lawyer closes the account after reviewing the request, or notes that it was withdrawn
+r.post('/clientes/:id/cierre', (req, res, next) => {
+  const u = get(`SELECT id, name, email, closed_at FROM users WHERE id = ? AND role = 'client'`, Number(req.params.id));
+  if (!u) return next();
+  const ac = require('../account-close');
+  if (req.body.do === 'cerrar' && !u.closed_at) {
+    const email = u.email;
+    ac.close(u.id);
+    require('../notify').notify(email, 'account_closed', {});
+    res.flash('ok', 'Cuenta cerrada. Ya no puede entrar ni recibe avisos; sus casos y documentos siguen en el Despacho.', 'Account closed. They can no longer sign in or get notices; their cases and documents stay in the Despacho.');
+  } else if (req.body.do === 'dejar') {
+    ac.cancel(u.id);
+    res.flash('ok', 'Pedido quitado. La cuenta sigue abierta.', 'Request removed. The account stays open.');
+  }
+  res.redirect(`/admin/clientes/${u.id}#cierre`);
 });
 
 r.post('/clientes/:id/notas', (req, res, next) => {

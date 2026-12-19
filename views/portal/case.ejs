@@ -390,6 +390,22 @@
           <div><button class="btn btn-small" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button></div>
         </form>
       </details>
+      <%# Before hiring, a case the client no longer needs can be withdrawn here (POST /portal/casos/:id/retirar) %>
+      <% if (!c.quote_accepted_at && !['closed', 'completed'].includes(c.status) && (!c.payment_status || c.payment_status === 'none')) { %>
+      <details class="fold case-drop" id="retirar">
+        <summary><%= tr('¿Ya no lo necesita?', 'No longer need it?', 'Brauchen Sie ihn nicht mehr?') %></summary>
+        <p class="hint"><%= tr('Puede retirar este caso. No tiene costo: todavía no lo ha contratado. Si cambia de idea, lo empieza de nuevo cuando quiera.', 'You can withdraw this case. It costs nothing: you have not hired yet. If you change your mind, you can start it again whenever you like.', 'Sie können diesen Fall zurückziehen. Das kostet nichts: Sie haben noch nicht beauftragt. Wenn Sie es sich anders überlegen, beginnen Sie ihn jederzeit neu.') %></p>
+        <form method="post" action="/portal/casos/<%= c.id %>/retirar" class="stack" data-confirm="<%= tr('¿Retirar este caso?', 'Withdraw this case?', 'Diesen Fall zurückziehen?') %>"><%- csrfField %>
+          <fieldset class="case-drop-why"><legend><%= tr('¿Por qué? (opcional)', 'Why? (optional)', 'Warum? (optional)') %></legend>
+            <label class="check"><input type="radio" name="why" value="resuelto"> <%= tr('Ya lo resolví', 'I already sorted it out', 'Ich habe es schon gelöst') %></label>
+            <label class="check"><input type="radio" name="why" value="ahora_no"> <%= tr('Por ahora no lo necesito', 'I do not need it for now', 'Ich brauche es vorerst nicht') %></label>
+            <label class="check"><input type="radio" name="why" value="otro"> <%= tr('Otro motivo', 'Another reason', 'Ein anderer Grund') %></label>
+          </fieldset>
+          <label><%= tr('Algo más que quiera decirnos (opcional)', 'Anything else you want to tell us (optional)', 'Möchten Sie uns noch etwas sagen? (optional)') %><input name="note" maxlength="500" autocomplete="off"></label>
+          <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Retirar este caso', 'Withdraw this case', 'Diesen Fall zurückziehen') %></button></div>
+        </form>
+      </details>
+      <% } %>
     </aside>
   </div>
 </section>

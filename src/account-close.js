@@ -1,0 +1,35 @@
+// "Cerrar mi cuenta". A client asks in Mi cuenta; nothing is deleted at once. Leo puts the request in the lawyer's
+// plan; the lawyer reviews it on the client's page and closes the account there. Closing ends every way in (password,
+// sign-in code, sessions, app notices) and the email notices; the client's cases, documents and receipts stay with
+// the firm as the case record. What the firm must keep, and for how long, is the lawyer's call, not the site's.
+const { get, all, run, now } = require('./db');
+
+function request(userId, note) {
+  run('UPDATE users SET close_requested_at = ?, close_note = ? WHERE id = ? AND role = ? AND closed_at IS NULL',
+    now(), String(note || '').trim().slice(0, 500) || null, userId, 'client');
+}
+
+function cancel(userId) {
+  run('UPDATE users SET close_requested_at = NULL, close_note = NULL WHERE id = ? AND closed_at IS NULL', userId);
+}
+
+// Open requests, for Leo's plan (src/workday.js)
+function open() {
+  return all(`SELECT id, name, lawyer_id, close_requested_at FROM users
+    WHERE role = 'client' AND close_requested_at IS NOT NULL AND closed_at IS NULL`);
+}
+
+// The lawyer closes the account: no password, no sign-in by code (the email becomes a placeholder, so the address
+// can sign up again later as a new account), no sessions, no app notices. The name stays on the case record.
+function close(userId) {
+  const u = get(`SELECT id, email FROM users WHERE id = ? AND role = 'client' AND closed_at IS NULL`, userId);
+  if (!u) return false;
+  run(`UPDATE users SET closed_at = ?, password_hash = '!', email = ?, close_requested_at = COALESCE(close_requested_at, ?) WHERE id = ?`,
+    now(), `cerrada-${u.id}@cuenta-cerrada.invalid`, now(), u.id);
+  run('DELETE FROM sessions WHERE user_id = ?', u.id);
+  run('DELETE FROM login_codes WHERE user_id = ?', u.id);
+  try { run('DELETE FROM push_subs WHERE user_id = ?', u.id); } catch (e) { /* the push table may not exist yet */ }
+  return true;
+}
+
+module.exports = { request, cancel, open, close };
