@@ -3613,6 +3613,30 @@ try {
     });
   }
 
+  // A wide screen: every section stays on the page; the bar stays under the header and marks the section in view
+  if (nav && !show) {
+    var head = doc.querySelector('.site-header');
+    var setTop = function () { if (head) doc.documentElement.style.setProperty('--hdr-h', head.offsetHeight + 'px'); };
+    requestAnimationFrame(setTop); addEventListener('resize', setTop, { passive: true });
+    var tabs = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    // The section in view: one whose top has passed the line just under the bar (read on scroll only)
+    var spyTick = false, picked = null;
+    // A clicked link stays marked until the lawyer scrolls by hand (near the page's end a section cannot reach the bar)
+    nav.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) { picked = a; requestAnimationFrame(spy); } });
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { picked = null; }, { passive: true }); });
+    var spy = function () {
+      spyTick = false;
+      if (picked) { tabs.forEach(function (a) { if (a === picked) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); return; }
+      // (two columns: the passed section whose top is nearest the line, not the last one in the page's order)
+      var line = nav.getBoundingClientRect().bottom + 90, best = null, bestTop = -Infinity;
+      tabs.forEach(function (a) { var t = byHash(a.getAttribute('href')), top = t ? t.getBoundingClientRect().top : Infinity; if (top <= line && top > bestTop) { best = a; bestTop = top; } });
+      if (!best && tabs.length) best = tabs[0];
+      tabs.forEach(function (a) { if (a === best) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', function () { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
+    requestAnimationFrame(spy);
+  }
+
   var go = function (hash) {
     var t = byHash(hash); if (!t) return;
     var name = show && paneOf(hash);
@@ -4395,4 +4419,14 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   var watch = function (root) { (root || document).querySelectorAll('svg.leo-live, .paisaje, .lia-face, .cta-leo').forEach(function (n) { if (!n.dataset.animWatch) { n.dataset.animWatch = '1'; io.observe(n); } }); };
   var go = function () { watch(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+// ---------- Intake reached with a service chosen: the name and price under the title follow a change of service ----------
+(function () {
+  var pre = document.querySelector('.pk-pre'); if (!pre) return;
+  document.addEventListener('change', function (e) {
+    var r = e.target; if (!r || r.name !== 'service' || !r.checked) return;
+    if (!r.dataset.name || r.value === 'otro') { pre.hidden = true; return; }
+    pre.hidden = false; pre.querySelector('strong').textContent = r.dataset.name; pre.querySelector('em').textContent = r.dataset.price || '';
+  });
 })();

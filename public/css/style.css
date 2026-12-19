@@ -6344,3 +6344,24 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .cat-area, .pk .pk-group { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 /* Off-screen endless animations pause (public/js/app.js, "Endless animations rest") */
 .anim-off, .anim-off * { animation-play-state: paused !important; }
+
+/* Lawyer's case page on a wide screen: the section links stay under the header, the one in view marked (public/js/app.js) */
+@media (min-width: 701px) {
+  .c6-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; position: sticky; top: var(--hdr-h, 112px); z-index: 4; margin: 0 0 1rem; padding: 0.5rem 0; background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(0, 45, 98, 0.1); }
+  .c6-tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.85rem; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.18); color: var(--teal); font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+  .c6-tabs a:hover { border-color: var(--teal); }
+  body:has(.c6-tabs) :is([data-c6-pane], #mensajes, #cliente) { scroll-margin-top: calc(var(--hdr-h, 112px) + 4.2rem); }
+}
+/* Touch screens: a client's phone number in the Despacho's list and small text buttons in forms (Borrar…) get a full-size tap area */
+@media (pointer: coarse) { .ux5-client-contact a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; }
+  form.inline button.link { min-height: 44px; padding-inline: 0.4rem; } }
+/* Touch screens: the small links and folds of Mis pagos and the lawyer's card */
+@media (pointer: coarse) {
+  .pay-lines .pl-doc, .ml-firm a, .inv-ask > summary { min-height: 44px; display: inline-flex; align-items: center; }
+  h2[id^="pc-"] > a, .pay-prop li > a { display: inline-block; padding-block: 0.6rem; }
+}
+/* The intake reached with a service chosen: its name and price under the title */
+.pk-pre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: 0.2rem 0 0.8rem; padding: 0.7rem 0.95rem; border: 2px solid #9fd4b5; border-radius: 14px; background: #ecfbf2; }
+.pk-pre span { flex-basis: 100%; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1f6b43; }
+.pk-pre strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+.pk-pre em { font-style: normal; font-weight: 700; color: var(--coral-dark); }

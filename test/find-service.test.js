@@ -68,6 +68,12 @@ test('the service lists search with everyday phrases and show the way to a lawye
   const intake = await html('/empezar');
   assert.match(intake, /<strong>[^<]+<\/strong><em class="pk-long">30% [^<]+<\/em>/);
   assert.match(intake, /<strong>[^<]+<\/strong><em>RD\$15,000<\/em>/);
+  // Reached with a service chosen: the first screen names it and Leo does not ask to choose again
+  assert.doesNotMatch(intake, /class="pk-pre"/);
+  const chosen = await html('/empezar?servicio=srl');
+  assert.match(chosen, /class="pk-pre"><span>Servicio elegido<\/span> <strong>Constitución de SRL<\/strong> <em>RD\$50,000<\/em>/);
+  assert.match(chosen, /Buena elección! El servicio ya está elegido/);
+  assert.doesNotMatch(chosen, /Son tres cosas: elija el servicio/);
   const en = await html('/servicios?hl=en');
   assert.match(en, /You do not need to know what the service is called/);
 });
