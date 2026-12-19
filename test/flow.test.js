@@ -2008,6 +2008,31 @@ test('recomendar: a client’s link notes who recommended a new client, for the 
   assert.doesNotMatch(await (await a.get('/portal/recomendar')).text(), /recomendado@test/);
 });
 
+test('cómo nos encontró: the first link tag or linking site is noted on a new account and counted for the firm', async () => {
+  const cf = require('../src/came-from');
+  const fake = (query, referer) => ({ query, hostname: 'juris.do', get: (h) => (h === 'referer' ? referer : '') });
+  assert.equal(cf.sourceOf(fake({}, 'https://www.google.com.do/')), 'google');
+  assert.equal(cf.sourceOf(fake({}, 'https://l.facebook.com/l.php')), 'facebook');
+  assert.equal(cf.sourceOf(fake({}, 'https://juris.do/servicios')), '', 'our own pages are not a source');
+  assert.equal(cf.sourceOf(fake({}, '')), '');
+  assert.equal(cf.sourceOf(fake({ utm_source: 'Grupo NY <b>' }, 'https://google.com/')), 'grupo-ny-b', 'the tag wins, cleaned');
+  const b = browser();
+  await b.get('/?utm_source=Grupo%20NY');
+  assert.equal(b.jar.origen, 'grupo-ny');
+  await b.get('/?utm_source=otro');
+  assert.equal(b.jar.origen, 'grupo-ny', 'the first source is kept');
+  await b.post('/empezar', intake('vino-de-ny@test.local'));
+  const u = get('SELECT id, came_from FROM users WHERE email = ?', 'vino-de-ny@test.local');
+  assert.equal(u.came_from, 'grupo-ny');
+  assert.equal(b.jar.origen, undefined, 'the cookie is cleared once noted');
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get(`/admin/clientes/${u.id}`)).text(), /Llegó desde grupo-ny/);
+  const fn = await (await law.get('/admin/embudo')).text();
+  assert.match(fn, /Cómo llegaron los clientes nuevos/);
+  assert.match(fn, /<strong>grupo-ny<\/strong>\s*<span>1 cuenta · 1 caso /);
+});
+
 test('cuentas de empresa: the team shares the company cases and their notices, never personal ones; leaving ends access', async () => {
   const { outbox } = require('../src/notify');
   const a = browser();

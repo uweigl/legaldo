@@ -22,7 +22,9 @@
   <% if (S.og.image) { %><meta property="og:image" content="<%= S.og.image %>">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630"><% } %>
-  <meta name="twitter:card" content="<%= S.twitterCard %>">
+  <% if (process.env.GOOGLE_SITE_VERIFICATION) { %><meta name="google-site-verification" content="<%= process.env.GOOGLE_SITE_VERIFICATION %>">
+  <% } %><% if (process.env.BING_SITE_VERIFICATION) { %><meta name="msvalidate.01" content="<%= process.env.BING_SITE_VERIFICATION %>">
+  <% } %>  <meta name="twitter:card" content="<%= S.twitterCard %>">
   <meta name="twitter:title" content="<%= S.title %>">
   <% if (S.description) { %><meta name="twitter:description" content="<%= S.description %>"><% } %>
   <% if (S.og.image) { %><meta name="twitter:image" content="<%= S.og.image %>"><% } %>

@@ -575,7 +575,7 @@ r.post('/respaldo/descargar', async (req, res, next) => {
 // per service and per language, for the last 7, 30 or 90 days.
 r.get('/embudo', (req, res) => {
   const days = [7, 30, 90].includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
-  res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), services, ...viewHelpers(res) });
+  res.render('admin/funnel', { title: res.locals.tr('Embudo por servicio', 'Funnel by service'), rep: require('../funnel-stats').report(days), sources: require('../came-from').report(require('../funnel-stats').since(days)), services, ...viewHelpers(res) });
 });
 
 // ---------- messages: every conversation in one place ----------

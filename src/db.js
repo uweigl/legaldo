@@ -310,6 +310,8 @@ addColumn('users', 'firm_note', 'TEXT');
 // Recomendar Juris (src/referrals.js): the client's own link code, and who recommended a new client.
 addColumn('users', 'ref_code', 'TEXT');
 addColumn('users', 'referred_by', 'INTEGER REFERENCES users(id)');
+// Cómo nos encontró (src/came-from.js): the first channel a new client came from (utm_source or the linking site).
+addColumn('users', 'came_from', 'TEXT');
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS users_ref_code ON users(ref_code)');
 // Cuentas de empresa (src/companies.js): a company, its team, and the cases opened for it.
 db.exec(`CREATE TABLE IF NOT EXISTS companies (

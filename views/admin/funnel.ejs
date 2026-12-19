@@ -33,6 +33,21 @@
   </section>
 
   <section class="panel">
+    <h2><%= tr('Cómo llegaron los clientes nuevos', 'Where new clients came from') %></h2>
+    <% if (!sources.length) { %>
+      <p class="hint"><%= tr('Todavía no hay cuentas nuevas en este periodo.', 'No new accounts in this period yet.') %></p>
+    <% } else { %>
+    <ul class="fn-langs">
+      <% sources.forEach((x) => { %>
+        <li><strong><%= x.src || tr('Directo o sin saber', 'Direct or unknown') %></strong>
+          <span><%= x.accounts %> <%= x.accounts === 1 ? tr('cuenta', 'account') : tr('cuentas', 'accounts') %> · <%= x.sent %> <%= x.sent === 1 ? tr('caso', 'case') : tr('casos', 'cases') %> · <%= x.hired || 0 %> <%= tr('contrataron', 'hired') %> · <%= x.paid || 0 %> <%= tr('pagaron', 'paid') %></span></li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <p class="hint"><%= tr('La primera fuente de cada cuenta: la página que enlazó (google, facebook…) o la etiqueta del enlace. Para saber qué publicación trae clientes, compártala con una etiqueta propia, por ejemplo juris.do/?utm_source=grupo-ny.', 'Each account’s first source: the page that linked here (google, facebook…) or the link’s tag. To see which post brings clients, share it with its own tag, for example juris.do/?utm_source=group-ny.') %></p>
+  </section>
+
+  <section class="panel">
     <h2><%= tr('Por servicio', 'By service') %> <span class="count"><%= rep.rows.length %></span></h2>
     <% if (!rep.rows.length) { %>
       <p class="hint"><%= tr('Todavía no hay datos en este periodo.', 'No data in this period yet.') %></p>

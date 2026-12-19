@@ -47,6 +47,7 @@ function insertUser(v, password, req, res) {
     lang,
     now()
   );
+  require('../came-from').note(id, req, res);   // the channel they first came from (Despacho → Embudo)
   require('../referrals').note(id, req, res);   // opened a client's Recomendar link: the firm notes who recommended them
   const lawyer_id = require('../lawyers').assign(id);   // every client has their own lawyer from the start
   return { id, ...v, role: 'client', lawyer_id };
