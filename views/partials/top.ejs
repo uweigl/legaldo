@@ -118,8 +118,8 @@
         <a class="btn btn-small nav-office" href="/portal" data-tip="<%= tr('Su espacio privado en Juris: sus casos, documentos, pagos y mensajes.', 'Your private space at Juris: your cases, documents, payments and messages.', 'Ihr privater Bereich bei Juris: Ihre Fälle, Dokumente, Zahlungen und Nachrichten.') %>" <%- /^\/(portal(?!\/consulta)|cuenta)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %><% if (pending) { %> <span class="dot-count dot-inline"><%= pending %><span class="sr-only"> <%= (pending === 1 ? tr('pendiente', 'pending', 'offen') : tr('pendientes', 'pending', 'offen')) %></span></span><% } %></a>
         <% } else { %>
         <a href="/ingresar" <%- path === '/ingresar' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></a>
-        <%# On the home page the hero carries the red "Empezar mi caso": here it is a plain link, so it is not said twice in red. %>
-        <a <%- path === '/' ? '' : 'class="btn btn-small" ' %>href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
+        <%# A plain link like the others: the red "Empezar mi caso" belongs to each page's own main button (the hero, a service page). %>
+        <a href="/empezar" <%- path.startsWith('/empezar') ? 'aria-current="page"' : '' %>><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
         <% } %>
       <% } %>
     </nav>
