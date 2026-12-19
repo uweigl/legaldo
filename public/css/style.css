@@ -6365,3 +6365,43 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .pk-pre span { flex-basis: 100%; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1f6b43; }
 .pk-pre strong { font-size: 1.1rem; overflow-wrap: anywhere; }
 .pk-pre em { font-style: normal; font-weight: 700; color: var(--coral-dark); }
+
+/* ---------- Home: calm sections (prices, who, areas) ----------
+   One card look: white, hairline border, soft shadow, generous padding. */
+.hp-sub { color: var(--muted); font-size: 1.05rem; margin: 0.2rem 0 1.2rem; max-width: 40rem; }
+.hp-prices, .hp-areas { padding-block: 2.6rem; }
+.hp-prices h2, .hp-areas h2 { margin-bottom: 0.3rem; }
+.hp-price-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.hp-price-list a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0.85rem; min-height: 64px; padding: 0.75rem 1rem; border-radius: 16px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.1); box-shadow: 0 1px 2px rgba(37, 36, 36, 0.05), 0 8px 20px -14px rgba(0, 45, 98, 0.35); color: var(--ink); text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.hp-price-list a:hover { transform: translateY(-2px); border-color: rgba(0, 45, 98, 0.25); box-shadow: 0 2px 4px rgba(37, 36, 36, 0.06), 0 14px 28px -16px rgba(0, 45, 98, 0.45); }
+.hp-price-list img { width: 40px; height: 40px; }
+.hp-pn { font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
+.hp-pp { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--coral-dark); white-space: nowrap; }
+.hp-more { margin: 1.3rem 0 0; }
+.hp-who { margin: 0 0 1.4rem; }
+.hp-who .hp-sub { margin-bottom: 0.7rem; }
+.hp-who-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hp-who-row button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.4rem 1rem 0.4rem 0.6rem; border-radius: 999px; border: 1px solid rgba(0, 45, 98, 0.18); background: #fff; color: var(--teal); font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.hp-who-row button:hover { border-color: var(--teal); background: #f3f7fc; }
+.hp-who-row img { width: 28px; height: 28px; flex: none; }
+.hp-area-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.hp-area-grid a { display: flex; align-items: center; gap: 0.75rem; height: 100%; min-height: 64px; padding: 0.7rem 0.9rem; border-radius: 16px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.1); box-shadow: 0 1px 2px rgba(37, 36, 36, 0.05); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.hp-area-grid a:hover { transform: translateY(-2px); border-color: rgba(0, 45, 98, 0.25); box-shadow: 0 10px 22px -14px rgba(0, 45, 98, 0.4); }
+.hp-area-grid img { width: 44px; height: 44px; flex: none; }
+.hp-area-grid span { overflow-wrap: break-word; }
+.hp-area-all a { justify-content: center; background: transparent; border-style: dashed; box-shadow: none; color: var(--teal); }
+@media (max-width: 640px) {
+  .hp-prices, .hp-areas { padding-block: 1.8rem; }
+  .hp-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-area-grid span { hyphens: auto; }
+  .hp-area-grid a { flex-direction: column; align-items: flex-start; gap: 0.45rem; font-size: 0.95rem; }
+  .hp-area-grid img { width: 36px; height: 36px; }
+  .hp-area-all a { align-items: center; }
+  .hp-who-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-who-row button { border-radius: 14px; padding: 0.5rem 0.7rem; font-size: 0.88rem; line-height: 1.25; text-align: left; }
+}
+@media (max-width: 299px) { .hp-area-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .hp-price-list a, .hp-area-grid a { transition: none; } .hp-price-list a:hover, .hp-area-grid a:hover { transform: none; } }
+@media (min-width: 700px) { .hp-price-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
+.hp-prices .eyebrow { margin-bottom: 0; }
+.hp-prices .eyebrow + h2 { margin-top: 0.35rem; }

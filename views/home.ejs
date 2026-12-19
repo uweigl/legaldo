@@ -25,7 +25,6 @@
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
       <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?', 'Interessieren Sie sich noch für „{s}“?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off', 'Dort weitermachen, wo ich aufgehört habe') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss', 'Ausblenden') %>">✕</button></p>
-      <%- include('partials/guide', { pose: 'hola', say: tr('Soy ' + firm.mascot + ', el búho de Juris. Le acompaño paso a paso, desde su primera pregunta hasta su documento final.', 'I am ' + firm.mascot + ', the Juris owl. I walk with you step by step, from your first question to your final document.', 'Ich bin ' + firm.mascot + ', die Eule von Juris. Ich begleite Sie Schritt für Schritt, von Ihrer ersten Frage bis zu Ihrem fertigen Dokument.') }) %>
     </div>
 
     <div class="stage" data-stage>
@@ -49,12 +48,6 @@
 </section>
 
 <section class="trust c1-trust">
-  <ul class="wrap trust-list">
-    <li><strong><%= tr('Abogados colegiados', 'Licensed lawyers', 'Zugelassene Anwälte') %></strong><%= tr('Revisan y firman cada caso', 'They review and sign every case', 'Sie prüfen und unterschreiben jeden Fall') %></li>
-    <li><strong><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></strong><%= tr('Sabe cuánto cuesta antes de contratar', 'Know the cost before you hire', 'Sie kennen die Kosten vor der Beauftragung') %></li>
-    <li><strong><%= tr('Todo en línea', 'Everything online', 'Alles online') %></strong><%= tr('Documentos, mensajes y avances en su Oficina Digital', 'Documents, messages and progress in your Digital Office', 'Dokumente, Nachrichten und Fortschritte in Ihrem Digitalen Büro') %></li>
-    <li><strong><%= tr('Confidencial', 'Confidential', 'Vertraulich') %></strong><%= tr('Secreto profesional y datos protegidos', 'Attorney-client privilege and protected data', 'Anwaltliche Schweigepflicht und geschützte Daten') %></li>
-  </ul>
   <%# Facts a visitor can check for themselves. A detail still holding its placeholder in config/firm.js is left out (src/ready.js) %>
   <ul class="wrap proof-line" aria-label="<%= tr('Datos de la firma que usted puede comprobar', 'Firm details you can check', 'Angaben zur Kanzlei, die Sie prüfen können') %>">
     <li><span aria-hidden="true">📍</span> <%= firm.address %></li>
@@ -66,69 +59,49 @@
 </section>
 
 <%# Published prices: the firm's strongest promise, shown with real fees from config/services.js and fixed state fees from config/gov-fees %>
-<% const popular = ['srl', 'divorcio', 'marca', 'poder', 'sucesion', 'prestaciones-reclamo'].map((id) => services.byId[id]).filter(Boolean); %>
+<%# Published prices: the firm's strongest promise, real fees from config/services.js %>
+<% const popular = ['srl', 'divorcio', 'marca', 'sucesion'].map((id) => services.byId[id]).filter(Boolean);
+   const total = services.list.filter((s) => s.area).length; %>
 <% if (popular.length) { %>
-<section class="section wrap c1-prices" id="precios">
+<section class="section wrap hp-prices" id="precios">
   <p class="eyebrow"><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></p>
   <h2><%= tr('Sepa cuánto cuesta antes de escribirnos', 'Know what it costs before you write to us', 'Wissen Sie, was es kostet, bevor Sie uns schreiben') %></h2>
-  <p class="lead"><%= tr('Cada servicio tiene un precio fijo o un porcentaje. Nada es por cotización. Las tasas del Estado se muestran aparte.', 'Every service has a fixed price or a percentage. Nothing is by quote. Government fees are shown separately.', 'Jede Leistung hat einen Festpreis oder einen Prozentsatz. Keine Preise auf Anfrage. Staatliche Gebühren werden gesondert ausgewiesen.') %></p>
-  <ul class="price-grid">
+  <p class="hp-sub"><%= tr('Precio fijo o porcentaje, nunca por cotización. Las tasas del Estado van aparte.', 'A fixed price or a percentage, never by quote. Government fees are separate.', 'Festpreis oder Prozentsatz, nie nach Angebot. Staatliche Gebühren kommen hinzu.') %></p>
+  <ul class="hp-price-list">
     <% popular.forEach((s) => { const p = s.price || s.pct; %>
-    <li class="price-card">
-      <p class="price-head"><img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy"><a class="price-name" href="/servicios/<%= s.id %>"><%= L(s.name) %></a></p>
-      <% if (p && p.n) { %>
-        <p class="price-amt"><b><%= p.n %>%</b> <small><%= L(p.of) %></small></p>
-      <% } else if (p) { %>
-        <p class="price-amt"><b>RD$<%= p.dop.toLocaleString('en-US') %></b> <small>US$<%= p.usd.toLocaleString('en-US') %></small></p>
-      <% } %>
-      <p class="price-gov"><% if (govFixed[s.id] === 'var') { %>+ <%= tr('tasas del Estado, según el caso', 'government fees, depending on the case', 'staatliche Gebühren, je nach Fall') %><% } else if (govFixed[s.id]) { %>+ RD$<%= govFixed[s.id].toLocaleString('en-US') %> <%= tr('al Estado', 'to the State', 'an den Staat') %><% } else { %><%= tr('Sin tasas del Estado fijas', 'No fixed government fees', 'Keine festen staatlichen Gebühren') %><% } %></p>
-      <a class="price-go" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %> <span aria-hidden="true">→</span></a>
-    </li>
+    <li><a href="/servicios/<%= s.id %>">
+      <img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="hp-pn"><%= L(s.name) %></span>
+      <span class="hp-pp"><% if (p && p.n) { %><%= p.n %>%<% } else if (p) { %>RD$<%= p.dop.toLocaleString('en-US') %><% } %></span>
+    </a></li>
     <% }) %>
   </ul>
-  <p class="center"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + services.list.filter((s) => s.area).length + ' servicios y sus precios', 'See all ' + services.list.filter((s) => s.area).length + ' services and prices', 'Alle ' + services.list.filter((s) => s.area).length + ' Leistungen und Preise ansehen') %></a></p>
+  <p class="hp-more"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + total + ' servicios y sus precios', 'See all ' + total + ' services and prices', 'Alle ' + total + ' Leistungen und Preise ansehen') %></a></p>
 </section>
 <% } %>
 
-<section class="section wrap c1-who<%= profile ? ' c1-who-set' : '' %>">
-  <div class="split"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320" loading="lazy">
-  <div><h2><%= tr('Hecho para quien no puede perder una mañana en una oficina', 'Built for people who cannot lose a morning in an office', 'Gemacht für alle, die keinen Vormittag in einem Büro verlieren können') %></h2>
-  <p class="lead"><%= tr('Un abogado de Juris trabaja desde Santo Domingo; usted puede estar en cualquier parte.', 'A Juris lawyer works from Santo Domingo; you can be anywhere.', 'Das Juris-Anwaltsteam sitzt in Santo Domingo; Sie können überall sein.') %></p></div></div>
-  <form method="post" action="/perfil" class="who" id="quien">
+<%- include('partials/para-usted') %>
+
+<section class="section wrap hp-areas" id="areas">
+  <h2><%= tr('En qué le ayudamos', 'What we help with', 'Wobei wir helfen') %></h2>
+  <% if (!profile) { %>
+  <%# Who the visitor is: the next pages show first what suits them (src/personal.js) %>
+  <form method="post" action="/perfil" class="hp-who" id="quien">
     <%- csrfField %>
-    <p class="who-q"><strong><%= tr('¿Cuál es su caso? Elija uno y le mostramos primero lo que le sirve.', 'Which one are you? Pick one and we will show what suits you first.', 'Was trifft auf Sie zu? Wählen Sie, und wir zeigen Ihnen zuerst, was Ihnen hilft.') %></strong></p>
-    <div class="grid-4">
+    <p class="hp-sub"><%= tr('¿Cuál es su caso? Le mostramos primero lo que le sirve.', 'Which one are you? We will show what suits you first.', 'Was trifft auf Sie zu? Wir zeigen Ihnen zuerst, was Ihnen hilft.') %></p>
+    <div class="hp-who-row">
       <% Object.keys(profiles).forEach((k) => { const p = profiles[k]; %>
-      <button class="card card-flat who-card<%= profile && profile.key === k ? ' is-me' : '' %>" type="submit" name="perfil" value="<%= k %>" aria-pressed="<%= profile && profile.key === k ? 'true' : 'false' %>">
-        <img class="area-icon" src="/img/<%= p.icon %>.svg" alt="" width="56" height="56" loading="lazy">
-        <span class="who-name"><%= L(p.name) %></span>
-        <span class="who-lead"><%= L(p.lead) %></span>
-        <span class="who-pick"><%= profile && profile.key === k ? tr('✓ Elegido', '✓ Chosen', '✓ Gewählt') : tr('Este soy yo →', 'This is me →', 'Das bin ich →') %></span>
-      </button>
+      <button type="submit" name="perfil" value="<%= k %>" aria-pressed="false"><img src="/img/<%= p.icon %>.svg" alt="" width="28" height="28" loading="lazy"><span><%= L(p.name) %></span></button>
       <% }) %>
     </div>
   </form>
-</section>
-
-<%- include('partials/para-usted') %>
-
-<section class="section wrap c1-areas" id="areas">
-  <h2><%= tr('En qué le ayudamos', 'What we help with', 'Wobei wir helfen') %></h2>
-  <div class="grid-4" id="areas-lista" data-c1-more="<%= tr('Ver todas las áreas', 'See all areas', 'Alle Rechtsgebiete ansehen') %>">
+  <% } %>
+  <ul class="hp-area-grid">
     <% services.areas.forEach((a) => { %>
-      <article class="card">
-        <img class="area-icon" src="/img/area-<%= a.id %>.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><a href="/areas/<%= a.id %>"><%= L(a.name) %></a></h3>
-        <p><%= L(a.blurb) %></p>
-        <ul class="plain">
-          <% services.list.filter((s) => s.area === a.id).slice(0, 4).forEach((s) => { %>
-            <li><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></li>
-          <% }) %>
-        </ul>
-        <p><a class="more" href="/areas/<%= a.id %>"><%= tr('Ver precios', 'See prices', 'Preise ansehen') %><span class="sr-only">: <%= L(a.name) %></span>&nbsp;<span aria-hidden="true">→</span></a></p>
-      </article>
+    <li><a href="/areas/<%= a.id %>"><img src="/img/area-<%= a.id %>.svg" alt="" width="44" height="44" loading="lazy"><span><%= L(a.name) %></span></a></li>
     <% }) %>
-  </div>
+    <li class="hp-area-all"><a href="/servicios"><span><%= tr('Todos los servicios', 'All services', 'Alle Leistungen') %> <span aria-hidden="true">→</span></span></a></li>
+  </ul>
 </section>
 
 <section class="section band c1-how" id="como-funciona">
@@ -175,7 +148,6 @@
   </ul>
 </section>
 
-<%- include('partials/quotes') %>
 
 <section class="section wrap narrow" id="preguntas">
   <h2><%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></h2>
