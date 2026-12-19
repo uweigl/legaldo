@@ -499,9 +499,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const min = Number(input.getAttribute('minlength')) || 10;
     input.addEventListener('input', () => {
       const v = input.value, kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^\w\s]/].filter((re) => re.test(v)).length;
-      const level = !v ? 0 : v.length < min ? 1 : (v.length >= 14 && kinds >= 2) || (v.length >= 12 && kinds >= 3) ? 3 : 2;
+      // The site's rule (src/password.js): at least 8 characters with a number or a symbol. The bar never says
+      // "Bien" for a password the form will refuse, and the browser's bubble says what is missing.
+      const needsMark = v && v.length >= min && !/[\p{N}]|[^\p{L}\p{N}\s]/u.test(v);
+      const level = !v ? 0 : v.length < min || needsMark ? 1 : (v.length >= 14 && kinds >= 2) || (v.length >= 12 && kinds >= 3) ? 3 : 2;
       meter.className = 'pw-meter pw-' + level;
-      label.textContent = ['', ldT('Muy corta: faltan ' + (min - v.length), 'Too short: ' + (min - v.length) + ' more', 'Zu kurz: noch ' + (min - v.length) + ' Zeichen'), ldT('Bien', 'Good', 'Gut'), ldT('Fuerte', 'Strong', 'Stark')][level];
+      const missing = ldT('Falta un número o un símbolo', 'Add a number or a symbol', 'Es fehlt eine Zahl oder ein Sonderzeichen');
+      label.textContent = ['', needsMark ? missing : ldT('Muy corta: faltan ' + (min - v.length), 'Too short: ' + (min - v.length) + ' more', 'Zu kurz: noch ' + (min - v.length) + ' Zeichen'), ldT('Bien', 'Good', 'Gut'), ldT('Fuerte', 'Strong', 'Stark')][level];
+      input.setCustomValidity(needsMark ? missing : '');
     });
   });
 
@@ -813,7 +818,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Booking: add the visitor's own local time when it differs from Santo Domingo
   const DR_OFFSET_MIN = 240; // UTC-4, no daylight saving
-  const localFmt = new Intl.DateTimeFormat(document.documentElement.lang, { hour: 'numeric', minute: '2-digit' });
+  const localFmt = new Intl.DateTimeFormat({ es: 'es-DO', en: 'en-US', de: 'de-DE' }[document.documentElement.lang] || 'es-DO', { hour: 'numeric', minute: '2-digit' }); // the same clock as the server's times (src/i18n.js locales)
   let differs = false;
   document.querySelectorAll('.slot-local').forEach((el) => {
     const d = new Date(el.dataset.iso);
@@ -1055,6 +1060,13 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       ls.set('ld-saved', on ? cur.filter((x) => x.id !== b.dataset.save) : [{ id: b.dataset.save, name: b.dataset.name }].concat(cur).slice(0, 12));
       paint(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
       if (!on && typeof snd === 'function') snd('ok');
+      // Say where it went: the saved row is often far above the button tapped.
+      const rowNow = document.querySelector('[data-saved-row]');
+      if (!on && rowNow && rowNow.getBoundingClientRect().bottom < 0) {
+        document.querySelectorAll('.ux10-note.save-note').forEach((n) => n.remove());
+        const note = el('p', 'ux10-note save-note', ldT('Guardado. Lo encuentra arriba, en «Sus guardados».', 'Saved. You will find it at the top, under “Your saved services”.', 'Gemerkt. Sie finden es oben unter „Ihre gemerkten Leistungen“.'));
+        note.setAttribute('role', 'status'); document.body.appendChild(note); setTimeout(() => note.remove(), 4000);
+      }
     });
   });
   const rowS = document.querySelector('[data-saved-row]');
@@ -1867,6 +1879,8 @@ try {
   }
 
   var q = form.querySelector('[data-ux5-q]');
+  // The header's 🔎 in the Despacho lands here: the cursor waits in the search box.
+  if (q && location.hash === '#ux5-q') { q.focus(); q.select(); }
   if (q) q.addEventListener('input', function () {
     clearTimeout(timer);
     timer = setTimeout(function () { load(urlFor(), true); }, 220);
@@ -4359,22 +4373,4 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (lang) lang.addEventListener('toggle', function () { if (lang.open) dds.forEach(function (dd) { shut(dd); }); });
   var toggle = document.querySelector('.nav-toggle');
   if (toggle) toggle.addEventListener('click', function () { dds.forEach(function (dd) { shut(dd); }); });
-})();
-
-// Leo's bubble on phones: it slides aside while the page scrolls down and comes back on the way up or at the end.
-(function () {
-  var lia = document.querySelector('[data-lia]');
-  if (!lia || !window.matchMedia) return;
-  var phone = matchMedia('(max-width: 640px)'), last = scrollY, ticking = false;
-  addEventListener('scroll', function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 40;
-      if (!phone.matches || lia.open) { lia.classList.remove('lia-away'); last = y; return; }
-      if (y > last + 8 && y > 120 && !end) lia.classList.add('lia-away');
-      else if (y < last - 8 || end) lia.classList.remove('lia-away');
-      last = y;
-    });
-  }, { passive: true });
 })();

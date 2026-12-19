@@ -96,6 +96,9 @@ function caseTasks(c, today, blocked) {
     const office = require('./outside'), from = dayOf(c.outside_checked) || c.outside_since || lastClient;
     const name = office.nameEs(c), nameEn = c.outside_at === 'otra' && c.outside_name ? c.outside_name : (office.OFFICES[c.outside_at] || office.OFFICES.otra).en;
     add({ key: `do:${c.id}`, kind: 'follow', icon: '🏛️', title: b(`Pregunte por el trámite en ${name}`, `Follow up on the filing at ${nameEn}`), href: href('#tramite'), due: addDays(from, office.FOLLOW_DAYS), mins: 15, pri: 4 });
+  } else if (c.news === 'message') {
+    // The client wrote last, even on a finished case: that is an answer owed, not just an update to look at.
+    add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(lastClient, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.news && c.turn !== 'done') {
     add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: b('Revise la novedad', 'Look at the update'), href: href(''), due: today, mins: 3, pri: 4 });
   }

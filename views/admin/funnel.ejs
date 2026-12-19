@@ -7,7 +7,7 @@
    const langName = { es: tr('Español', 'Spanish'), en: tr('Inglés', 'English'), de: tr('Alemán', 'German') }; %>
 <section class="wrap section fn-page">
   <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
-  <h1>📊 <%= tr('Embudo por servicio', 'Funnel by service') %></h1>
+  <h1>📊 <%= tr('Del inicio al cobro, por servicio', 'From visit to payment, by service') %></h1>
   <p class="hint"><%= tr('Dónde se quedan las personas entre la primera visita y el pago. Las visitas y los formularios abiertos se cuentan sin cookies y sin saber quién es; no cuentan los buscadores ni los abogados de la firma. Una persona que vuelve cuenta otra vez.', 'Where people stop between the first visit and payment. Visits and opened forms are counted without cookies and without knowing who it is; search robots and the firm’s lawyers are not counted. A returning person counts again.') %><% if (rep.countingSince) { %> <%= tr('Contando desde el', 'Counting since') %> <%= fmtDate(rep.countingSince) %>.<% } %></p>
 
   <nav class="fn-period" aria-label="<%= tr('Periodo', 'Period') %>">

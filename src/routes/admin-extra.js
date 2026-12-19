@@ -149,7 +149,8 @@ const SORTS = {
   numero: { label: b('Número de caso (nuevos primero)', 'Case number (newest first)'), fn: (a, c) => c.id - a.id },
 };
 const VIEWS = {
-  mio: { label: b('Le toca a usted', 'Your turn'), test: (c) => c.turn === 'me' || !!c.news },
+  mio: { label: b('Le toca a usted', 'Your turn'), test: (c) => c.turn === 'me' },
+  novedades: { label: b('Novedades sin ver', 'Unseen updates'), test: (c) => !!c.news },
   cliente: { label: b('Le toca al cliente', 'Client’s turn'), test: (c) => c.turn === 'client' },
   tramite: { label: b('En trámite afuera', 'Filed outside'), test: (c) => c.turn === 'out' },
   activos: { label: b('Activos', 'Active'), test: (c) => c.turn !== 'done' },
@@ -703,7 +704,7 @@ r.get('/clientes', (req, res) => {
     u.cases = byUser.get(u.id) || [];
     u.n_cases = u.cases.length;
     u.open = u.cases.filter((c) => c.turn !== 'done');
-    u.mine = u.cases.filter((c) => c.turn === 'me' || c.news).length;
+    u.mine = u.cases.filter((c) => c.turn === 'me').length;
     u.last = u.cases.reduce((m, c) => (c.updated_at > m ? c.updated_at : m), u.created_at);
     u.hay = norm([u.name, u.email, u.phone, u.country, u.authorized, u.cases.map((c) => c.ref).join(' ')].join(' ')) + ' ' + String(u.phone || '').replace(/\D/g, '');
   }
@@ -798,6 +799,16 @@ r.post('/clientes/:id/abogado', (req, res, next) => {
   run(`UPDATE cases SET lawyer_id = ? WHERE user_id = ? AND status NOT IN ('completed','closed')`, to, u.id);
   res.flash('ok', 'Listo: el cliente y sus casos abiertos pasan a esa persona. Su Oficina Digital ya muestra su ficha.', 'Done: the client and their open cases move to that person. Their Digital Office already shows that card.');
   res.redirect(`/admin/clientes/${u.id}`);
+});
+
+// "Marcar novedades como vistas": clears the updates that only ask to be looked at (a new case, an upload, an
+// acceptance…), all at once. A client's message, a payment to verify and a fee to send stay: those need an answer.
+r.post('/novedades/vistas', (req, res) => {
+  const ids = loadCases().filter((c) => c.news && c.news !== 'message' && !['pay', 'reply', 'price'].includes(c.step)).map((c) => c.id);
+  if (ids.length) run(`UPDATE cases SET unread_admin = 0 WHERE id IN (${ids.map(() => '?').join(',')})`, ...ids);
+  res.flash('ok', ids.length === 1 ? '1 novedad marcada como vista.' : `${ids.length} novedades marcadas como vistas.`, ids.length === 1 ? '1 update marked as seen.' : `${ids.length} updates marked as seen.`);
+  const next = String(req.body.next || '');
+  res.redirect(/^\/admin[\w/?=&#-]*$/.test(next) ? next : '/admin');
 });
 
 module.exports = r;

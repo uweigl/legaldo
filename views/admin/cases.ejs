@@ -24,6 +24,12 @@
         <a href="<%= link({ ver: v, paso: '' }) %>" class="ux5-tab ux5-tab-<%= v %>" <%- ver === v ? 'aria-current="true"' : '' %>><span><%= L(VIEWS[v].label) %></span> <strong><%= tabCounts[v] %></strong></a>
       <% }) %>
     </nav>
+    <% if (ver === 'novedades' && tabCounts.novedades) { %>
+      <form method="post" action="/admin/novedades/vistas" class="plan-seen-all"><%- csrfField %><input type="hidden" name="next" value="/admin/casos?ver=novedades">
+        <button class="btn btn-small btn-ghost" type="submit">👀 <%= tr('Marcar como vistas', 'Mark as seen') %></button>
+        <span class="hint"><%= tr('Los mensajes de clientes, los pagos por verificar y los honorarios por enviar se quedan.', 'Client messages, payments to verify and fees to send stay.') %></span>
+      </form>
+    <% } %>
 
     <details class="ux5-more" data-ux5-more <%= nSel ? 'open' : '' %>>
       <summary><span aria-hidden="true">🎚️</span> <%= tr('Filtros y orden', 'Filters and sorting') %><% if (nSel) { %> <span class="count"><%= nSel %></span><% } %></summary>

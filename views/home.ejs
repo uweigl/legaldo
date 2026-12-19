@@ -86,7 +86,7 @@
     </li>
     <% }) %>
   </ul>
-  <p class="center"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + services.list.length + ' servicios y sus precios', 'See all ' + services.list.length + ' services and prices', 'Alle ' + services.list.length + ' Leistungen und Preise ansehen') %></a></p>
+  <p class="center"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + services.list.filter((s) => s.area).length + ' servicios y sus precios', 'See all ' + services.list.filter((s) => s.area).length + ' services and prices', 'Alle ' + services.list.filter((s) => s.area).length + ' Leistungen und Preise ansehen') %></a></p>
 </section>
 <% } %>
 

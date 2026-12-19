@@ -2,7 +2,7 @@
 <% const LN = { es: tr('Clientes en español', 'Spanish-speaking clients'), en: tr('Clientes en inglés', 'English-speaking clients'), de: tr('Clientes en alemán', 'German-speaking clients') }; %>
 <section class="wrap section replies-page">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
-  <h1>✏️ <%= tr('Mis respuestas', 'My replies') %></h1>
+  <h1>✏️ <%= tr('Respuestas guardadas', 'Saved replies') %></h1>
   <%- include('../partials/guide', { small: true, pose: 'idea', say: tr('Escriba aquí lo que contesta a menudo. Le pongo cada respuesta como botón bajo la casilla de mensaje: un toque y queda escrita. Ponga {nombre} y escribo el nombre del cliente.', 'Write here what you often answer. I put each reply as a button under the message box: one tap and it is written. Put {nombre} and I write the client’s first name.') }) %>
 
   <form class="panel stack replies-new" method="post" action="/admin/respuestas">
@@ -27,7 +27,7 @@
       <li class="panel">
         <p class="replies-body"><%= x.body %></p>
         <p class="replies-meta"><span class="ux5-pill"><%= x.lang ? LN[x.lang] : tr('Todos los clientes', 'All clients') %></span>
-          <form method="post" action="/admin/respuestas/<%= x.id %>/borrar" class="inline"><%- csrfField %><button class="link" type="submit" aria-label="<%= tr('Borrar esta respuesta', 'Delete this reply') %>">🗑 <%= tr('Borrar', 'Delete') %></button></form></p>
+          <form method="post" action="/admin/respuestas/<%= x.id %>/borrar" class="inline" data-confirm="<%= tr('¿Borrar esta respuesta guardada?', 'Delete this saved reply?') %>"><%- csrfField %><button class="link" type="submit" aria-label="<%= tr('Borrar esta respuesta', 'Delete this reply') %>">🗑 <%= tr('Borrar', 'Delete') %></button></form></p>
       </li>
     <% }) %>
   </ul>

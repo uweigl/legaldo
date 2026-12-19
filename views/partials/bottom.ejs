@@ -1,6 +1,9 @@
 </main>
-<%- include('paisaje') %>
-<footer class="site-footer<%= locals.user ? " is-in" : "" %>">
+<%# In the Despacho the footer is one quiet line: the site map and the firm's contact are for clients. %>
+<% const slimFoot = !!user && user.role === 'admin' && /^\/admin/.test(path); %>
+<% if (!slimFoot) { %><%- include('paisaje') %><% } %>
+<footer class="site-footer<%= locals.user ? " is-in" : "" %><%= slimFoot ? ' foot-slim' : '' %>">
+  <% if (!slimFoot) { %>
   <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
   <div class="wrap footer-grid foot-top">
@@ -21,6 +24,7 @@
       <p class="rd-clock"><span aria-hidden="true">🕒</span> <%= tr('En Santo Domingo son las', 'In Santo Domingo it is', 'In Santo Domingo ist es') %> <strong data-rd-clock><%= rdTime %></strong></p>
     </div>
   </div>
+  <% } %>
   <%
     // The 13 practice areas, in catalog order. Pages that already carry the catalog pass their own list;
     // elsewhere this copy is used (ids and names from config/services.js).
@@ -33,6 +37,7 @@
     ].map(([id, es, en, de]) => ({ id, name: { es, en, de } }));
     const isAdminUser = !!user && user.role === 'admin';
   %>
+  <% if (!slimFoot) { %>
   <nav class="wrap foot-nav" aria-label="<%= tr('Mapa del sitio', 'Site map', 'Sitemap') %>">
     <div class="foot-col foot-areas">
       <h2><%= tr('Servicios por área', 'Services by area', 'Leistungen nach Rechtsgebiet') %></h2>
@@ -77,6 +82,7 @@
       </ul></details>
     </div>
   </nav>
+  <% } %>
   <div class="wrap fineprint">
     <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.', 'Die Informationen auf dieser Website sind allgemein und stellen keine Rechtsberatung dar. Das Mandatsverhältnis beginnt, wenn die Kanzlei Ihre Beauftragung bestätigt.') %></p>
     <p>© <%= year %> <%= firm.name %> · <%= L(firm.claim) %> 🇩🇴</p>

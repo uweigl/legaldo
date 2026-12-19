@@ -33,7 +33,7 @@
   ];
 %>
 <section class="wrap section pa">
-  <p class="crumbs"><a href="/portal"><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></a> › <%= tr('La app', 'The app', 'Die App') %></p>
+  <p class="crumbs"><% if (user.role === 'admin') { %><a href="/admin"><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a><% } else { %><a href="/portal"><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></a><% } %> › <%= tr('App y avisos', 'App and notices', 'App und Benachrichtigungen') %></p>
   <header class="pa-hero">
     <img class="pa-icon" src="/img/app-192.png" alt="" width="96" height="96">
     <div>

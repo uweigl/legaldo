@@ -3,7 +3,7 @@
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-acceso.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <h1><%= tr('Crear su cuenta', 'Create your account', 'Konto erstellen') %></h1>
   <p class="lead calm3-desk<%= locals.next && next.startsWith('/portal/consulta') ? ' calm3-dup' : '' %>"><%= tr('Su Oficina Digital privada para agendar consultas, enviar documentos y seguir sus casos.', 'Your private Digital Office to book consultations, send documents and follow your cases.', 'Ihr privates Digitales Büro, um Beratungen zu vereinbaren, Dokumente zu senden und Ihre Fälle zu verfolgen.') %></p>
-  <%- include('partials/errors') %>
+  <%- include('partials/errors', { hideExists: Boolean(errors && errors.some((e) => e.exists)) }) %>
   <% if (errors && errors.some((e) => e.exists)) { %>
   <div class="ux1-note"><p class="ux1-links"><a class="btn btn-small" href="/ingresar?correo=<%= encodeURIComponent(form.email || '') %><%= next ? '&next=' + encodeURIComponent(next) : '' %>"><%= tr('Ingresar con ese correo', 'Sign in with that email', 'Mit dieser E-Mail-Adresse anmelden') %></a> <a href="/recuperar"><%= tr('Olvidé mi contraseña', 'I forgot my password', 'Passwort vergessen') %></a></p></div>
   <% } %>

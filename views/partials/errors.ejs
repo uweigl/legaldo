@@ -1,8 +1,9 @@
-<% if (errors && errors.length) { %>
+<%# A page that shows its own box for "this email already has an account" (with the sign-in buttons) passes hideExists. %>
+<% if (errors && errors.length) { const errs = locals.hideExists ? errors.filter((e) => !e.exists) : errors; if (errs.length) { %>
 <div class="flash flash-error" role="alert" data-errors tabindex="-1">
-  <% if (errors.length > 1) { %><p class="errors-k"><%= tr('Revise ' + errors.length + ' cosas para continuar:', 'Please check ' + errors.length + ' things to continue:', 'Bitte prüfen Sie ' + errors.length + ' Punkte, um fortzufahren:') %></p><% } %>
+  <% if (errs.length > 1) { %><p class="errors-k"><%= tr('Revise ' + errs.length + ' cosas para continuar:', 'Please check ' + errs.length + ' things to continue:', 'Bitte prüfen Sie ' + errs.length + ' Punkte, um fortzufahren:') %></p><% } %>
   <ul>
-    <% errors.forEach((e) => { %><li<% if (e.field) { %> data-field="<%= e.field %>"<% } %>><%= tr(e.es, e.en, e.de) %></li><% }) %>
+    <% errs.forEach((e) => { %><li<% if (e.field) { %> data-field="<%= e.field %>"<% } %>><%= tr(e.es, e.en, e.de) %></li><% }) %>
   </ul>
 </div>
-<% } %>
+<% } %><% } %>

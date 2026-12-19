@@ -2083,7 +2083,7 @@ test('embudo por servicio: anonymous visits and opened forms per service and lan
   assert.equal(before('service_view', 'divorcio'), v0 + 1, 'the firm’s own visits do not count');
   assert.equal(require('../src/funnel-stats').BOT.test('Mozilla/5.0 (compatible; Googlebot/2.1)'), true);
   const html = await (await law.get('/admin/embudo?dias=7')).text();
-  assert.match(html, /Embudo por servicio/);
+  assert.match(html, /Del inicio al cobro, por servicio/);
   assert.match(html, /Divorcio/);
   // clients cannot open it
   assert.notEqual((await a.get('/admin/embudo')).status, 200);
@@ -2216,7 +2216,7 @@ test('despacho: says plainly when emails are not being sent, and when the latest
     await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
     const page = await (await law.get('/admin')).text();
     assert.match(page, /Los correos no se están enviando/);
-    assert.match(page, /SMTP_HOST/);
+    assert.match(page, /mail-off[^]*href="\/admin\/correo"/);
   })();
 });
 
