@@ -57,8 +57,14 @@ function createCase(user, serviceId, description, companyId = null, { notifyClie
   const lawyerId = require('./lawyers').assign(user.id);
   if (lawyerId) run('UPDATE cases SET lawyer_id = ? WHERE id = ?', lawyerId, id);
   addEvent(id, 'created');
-  // A service with a published price needs no quote: the client can hire right away.
-  const svc = services.allById[serviceId];
+  applyPrice(id, services.allById[serviceId]);
+  notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
+  if (user.email && notifyClient) notify(user.email, 'case_received', { ref, caseId: id });   // several at once: one email
+  return id;
+}
+
+// A service with a published price needs no quote: the client can hire right away.
+function applyPrice(id, svc) {
   if (svc && svc.price) {
     run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', status = 'quoted' WHERE id = ?`, svc.price.dop, id);
     addEvent(id, 'price');
@@ -71,9 +77,24 @@ function createCase(user, serviceId, description, companyId = null, { notifyClie
     run(`UPDATE cases SET quote_amount = ?, quote_currency = 'DOP', advance_pct = ?, advance_min = ?, status = 'quoted' WHERE id = ?`, Math.ceil(svc.pct.min / 2), svc.pct.n, svc.pct.min, id);
     addEvent(id, 'price');
   }
-  notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
-  if (user.email && notifyClient) notify(user.email, 'case_received', { ref, caseId: id });   // several at once: one email
-  return id;
+}
+
+// "Cambiar el servicio": before hiring and with no payment, the lawyer moves a case to the service that fits.
+// The price becomes the new service's published one (or waits for the lawyer's fee); documents already
+// uploaded stay on the case as other documents, since the new list asks for different papers.
+function changeService(c, serviceId) {
+  const svc = services.byId[serviceId];
+  if (!svc || svc.id === c.service_id) return 'same';
+  if (c.quote_accepted_at || (c.payment_status && c.payment_status !== 'none') || c.consult_credit || ['closed', 'completed'].includes(c.status)) return 'locked';
+  const old = services.allById[c.service_id];
+  run(`UPDATE cases SET service_id = ?, quote_amount = NULL, quote_currency = NULL, quote_note = NULL, advance_pct = NULL, advance_min = NULL,
+       pay_split = 0, status = 'received', unread_client = unread_client + 1, updated_at = ? WHERE id = ?`, svc.id, now(), c.id);
+  run(`UPDATE documents SET label = NULL WHERE case_id = ? AND label LIKE 'req:%' AND CAST(substr(label, 5) AS INTEGER) < ?`, c.id, EXTRA_SLOT);
+  run(`DELETE FROM case_facts WHERE case_id = ? AND key LIKE 'doc:%' AND CAST(substr(key, 5) AS INTEGER) < ?`, c.id, EXTRA_SLOT);
+  run(`DELETE FROM case_facts WHERE case_id = ? AND key = '_gathered'`, c.id);
+  addEvent(c.id, 'service', { body: (old ? old.name.es : c.service_id) + ' → ' + svc.name.es });
+  applyPrice(c.id, svc);
+  return 'ok';
 }
 
 // The documents the client must deliver: the service's list, then what the lawyer asked for on this case.
@@ -217,4 +238,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { changeService, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };

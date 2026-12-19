@@ -35,6 +35,7 @@ const MODES = {
 const EVENT_LABELS = {
   created: { es: 'Caso recibido', en: 'Case received', de: 'Fall eingegangen' },
   price: { es: 'Precio publicado aplicado', en: 'Published price applied', de: 'Veröffentlichter Preis angewendet' },
+  service: { es: 'Servicio ajustado por la firma', en: 'Service set by the firm', de: 'Leistung von der Kanzlei angepasst' },
   quote: { es: 'Honorarios enviados por la firma', en: 'Fee sent by the firm', de: 'Honorar von der Kanzlei mitgeteilt' },
   pay_full: { es: 'El cliente prefiere pagar todo al empezar', en: 'The client prefers to pay it all to start', de: 'Der Mandant zahlt lieber alles zum Start' },
   pay_half: { es: 'El cliente prefiere pagar la mitad para empezar', en: 'The client prefers to pay half to start', de: 'Der Mandant zahlt lieber die Hälfte zum Start' },

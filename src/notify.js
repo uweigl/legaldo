@@ -66,6 +66,11 @@ const T = {
     en: [(p) => `Your case ${p.ref} has a new status`, (p) => `The status of your case ${p.ref} changed.`],
     de: [(p) => `Ihr Fall ${p.ref} hat einen neuen Status`, (p) => `Der Status Ihres Falls ${p.ref} hat sich geändert.`],
   },
+  case_service: {
+    es: [(p) => `Su caso ${p.ref} tiene novedades`, (p) => `Un abogado de Juris ajustó el servicio de su caso ${p.ref} al trámite que corresponde. Véalo en su Oficina Digital.`],
+    en: [(p) => `News on your case ${p.ref}`, (p) => `A Juris lawyer set your case ${p.ref} to the service that fits it. See it in your Digital Office.`],
+    de: [(p) => `Neuigkeiten zu Ihrem Fall ${p.ref}`, (p) => `Ein Anwalt oder eine Anwältin von Juris hat Ihrem Fall ${p.ref} die passende Leistung zugeordnet. Sehen Sie es in Ihrem Digitalen Büro.`],
+  },
   case_update: {
     es: [(p) => `Novedades en su caso ${p.ref}`, (p) => `Su abogado dejó una actualización en el caso ${p.ref}.`],
     en: [(p) => `News on your case ${p.ref}`, (p) => `Your lawyer left an update on case ${p.ref}.`],

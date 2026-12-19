@@ -196,6 +196,20 @@ r.post('/casos/:id/pedidos/:rid/quitar', anyCase, (req, res) => {
   res.redirect(back(req, '#documentos'));
 });
 
+// "Cambiar el servicio": the client picked a service that does not fit. Before hiring and with no payment, the
+// lawyer moves the case; its price and document list become the new service's (src/cases.js changeService).
+r.post('/casos/:id/servicio', anyCase, (req, res) => {
+  const c = req.case;
+  const done = cases.changeService(c, String(req.body.service_id || ''));
+  if (done === 'ok') {
+    notify(c.client_email, 'case_service', { ref: c.ref, caseId: c.id });
+    res.flash('ok', 'Servicio cambiado. El precio y la lista de documentos son los del nuevo servicio; lo ya subido sigue en el caso. Se avisó al cliente.', 'Service changed. The price and the document list are the new service’s; what was uploaded stays on the case. The client was notified.');
+  } else if (done === 'locked') {
+    res.flash('error', 'Este caso ya está contratado, tiene un pago o está terminado: el servicio no se puede cambiar aquí. Abra un caso nuevo para el otro servicio.', 'This case is hired, has a payment or is finished: the service cannot be changed here. Open a new case for the other service.');
+  } else res.flash('error', 'Elija un servicio distinto del actual. No cambió nada.', 'Pick a service other than the current one. Nothing changed.');
+  res.redirect(back(req, '#resumen'));
+});
+
 r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   const c = req.case;
   // Accept what people actually type: "50,000", "50.000", "RD$ 50 000", "1,250.50".

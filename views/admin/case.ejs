@@ -69,6 +69,20 @@
       <section class="panel" data-c6-pane="resumen">
         <h2>🗣️ <%= tr('Lo que pide el cliente', 'What the client asks') %></h2>
         <p class="pre big-quote"><%= c.description %></p>
+        <% if (!c.quote_accepted_at && (!c.payment_status || c.payment_status === 'none') && !c.consult_credit && !['closed', 'completed'].includes(c.status)) { %>
+        <details class="fold case-svc">
+          <summary><%= tr('¿No es el servicio que corresponde? Cambiarlo', 'Not the right service? Change it') %></summary>
+          <form method="post" action="/admin/casos/<%= c.id %>/servicio" class="stack">
+            <%- csrfField %>
+            <label for="svc-new"><%= tr('Servicio que corresponde', 'Service that fits') %></label>
+            <select id="svc-new" name="service_id" required>
+              <% services.areas.forEach((a) => { const xs = services.list.filter((s) => s.area === a.id); if (!xs.length) return; %><optgroup label="<%= L(a.name) %>"><% xs.forEach((s) => { %><option value="<%= s.id %>"<%= s.id === c.service_id ? ' selected' : '' %>><%= L(s.name) %></option><% }) %></optgroup><% }) %>
+            </select>
+            <p class="hint"><%= tr('El precio pasa a ser el publicado del nuevo servicio y la lista de documentos la suya; lo que el cliente ya subió sigue en el caso. Se le avisa sin detalles. Solo antes de contratar y sin pagos.', 'The price becomes the new service’s published one and the document list its own; what the client uploaded stays on the case. They are told without details. Only before hiring and with no payment.') %></p>
+            <div><button class="btn btn-small" type="submit"><%= tr('Cambiar el servicio', 'Change the service') %></button></div>
+          </form>
+        </details>
+        <% } %>
       </section>
 
       <section class="panel panel-accent" id="honorarios" data-c6-pane="honorarios">

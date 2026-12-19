@@ -2383,3 +2383,35 @@ test('a lawyer can show clients they are out of the office until a day', async (
   assert.equal(get('SELECT away_until FROM users WHERE id = ?', lawyer.id).away_until, null);
   assert.doesNotMatch(await (await c.get('/portal')).text(), /class="ml-away"/);
 });
+
+test('before hiring, a lawyer can move a case to the service that fits; the price and list follow it', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const c = browser();
+  await c.post('/registro', account('svc-change@test.local'));
+  const u = get("SELECT id FROM users WHERE email = 'svc-change@test.local'");
+  const services = require('../config/services');
+  let id = require('../src/cases').createCase(u, 'srl', 'Quiero abrir un negocio a mi nombre.');
+  id = typeof id === 'object' ? id.id : id;
+  run('INSERT INTO documents (case_id, uploader_id, original_name, stored_name, label, created_at) VALUES (?,?,?,?,?,?)', id, u.id, 'cedula.pdf', 'svc1.pdf', 'req:0', new Date().toISOString());
+  assert.match(await (await law.get('/admin/casos/' + id)).text(), /action="\/admin\/casos\/\d+\/servicio"/);
+  const { outbox } = require('../src/notify');
+  const sent = outbox.length;
+  await law.post(`/admin/casos/${id}/servicio`, { service_id: 'eirl' });
+  const k = get('SELECT service_id, quote_amount, status FROM cases WHERE id = ?', id);
+  assert.equal(k.service_id, 'eirl');
+  assert.equal(k.quote_amount, services.byId.eirl.price ? services.byId.eirl.price.dop : null);
+  assert.equal(get("SELECT label FROM documents WHERE stored_name = 'svc1.pdf'").label, null);   // kept, as another document
+  const note = outbox.slice(sent).find((m) => m.key === 'case_service');
+  assert.ok(note && note.to === 'svc-change@test.local');
+  assert.doesNotMatch(note.text, /RD\$|EIRL|SRL/);
+  // Once hired, it cannot be moved.
+  run("UPDATE cases SET quote_accepted_at = ? WHERE id = ?", new Date().toISOString(), id);
+  await law.post(`/admin/casos/${id}/servicio`, { service_id: 'srl' });
+  assert.equal(get('SELECT service_id FROM cases WHERE id = ?', id).service_id, 'eirl');
+  assert.doesNotMatch(await (await law.get('/admin/casos/' + id)).text(), /\/servicio"/);
+  // A client cannot do it.
+  run('UPDATE cases SET quote_accepted_at = NULL WHERE id = ?', id);
+  await c.post(`/admin/casos/${id}/servicio`, { service_id: 'srl' });
+  assert.equal(get('SELECT service_id FROM cases WHERE id = ?', id).service_id, 'eirl');
+});
