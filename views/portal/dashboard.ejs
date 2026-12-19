@@ -24,7 +24,6 @@
       <% if (myCases.length) { %>
       <% { %>
       <p class="pd-sum">
-        <% if (mine.length) { %><a class="pd-chip pd-chip-you" href="#le-toca" data-tip="<%= tr('Lo que necesitamos de usted para avanzar: aceptar un precio, pagar, responder una pregunta o subir un documento.', 'What we need from you to move ahead: accept a price, pay, answer a question or upload a document.', 'Was wir von Ihnen brauchen, um weiterzukommen: einen Preis annehmen, bezahlen, eine Frage beantworten oder ein Dokument hochladen.') %>"><b><%= mine.length %></b> <%= mine.length === 1 ? tr('le toca a usted', 'is yours to do', 'Aufgabe für Sie') : tr('le tocan a usted', 'are yours to do', 'Aufgaben für Sie') %></a><% } else { %><span class="pd-chip pd-chip-ok">✅ <%= tr('Nada pendiente de su parte', 'Nothing pending on your side', 'Bei Ihnen ist nichts offen') %></span><% } %>
         <% if (ours.length) { %><a class="pd-chip pd-chip-us" href="#en-nuestras-manos" data-tip="<%= tr('Casos en los que trabajamos nosotros. Por ahora usted no tiene que hacer nada; si necesitamos algo, aparecerá en lo que le toca a usted.', 'Cases we are working on. You do not need to do anything for now; if we need something, it will appear in your to-do list.', 'Fälle, an denen wir arbeiten. Sie müssen im Moment nichts tun; wenn wir etwas brauchen, erscheint es bei Ihren Aufgaben.') %>"><b><%= ours.length %></b> <%= tr('en nuestras manos', 'in our hands', 'in unseren Händen') %></a><% } %>
         <% if (finished.length) { %><a class="pd-chip pd-chip-done" href="#terminados" data-tip="<%= tr('Casos terminados. Sus documentos finales quedan guardados aquí.', 'Finished cases. Your final documents stay saved here.', 'Abgeschlossene Fälle. Ihre endgültigen Dokumente bleiben hier gespeichert.') %>"><b><%= finished.length %></b> <%= finished.length === 1 ? tr('terminado', 'finished', 'abgeschlossen') : tr('terminados', 'finished', 'abgeschlossen') %></a><% } %>
         <% if (nextDates.length) { const nd = nextDates[0], nk = dateKinds[nd.kind] || dateKinds.otro; %><a class="pd-chip pd-chip-cal" href="/portal/casos/<%= nd.case_id %>#fechas" data-tip="<%= tr('La próxima fecha de su caso: audiencia, firma, cita o fecha límite. Ábrala para ver la hora y el lugar.', 'The next date of your case: hearing, signing, appointment or deadline. Open it to see the time and place.', 'Der nächste Termin Ihres Falls: Gerichtstermin, Unterzeichnung, Termin oder Frist. Öffnen Sie ihn für Uhrzeit und Ort.') %>"><%= nk.icon %> <%= L(nk) %> · <%= fmtDay(nd.on_date) %></a><% } %>
@@ -32,10 +31,9 @@
       </p>
       <% } %>
       <%# Leo is here every time the client comes in, and says what is true about their cases today %>
-      <%- include('../partials/guide', { small: true, pose: mine.length ? 'guia' : ours.length ? 'hola' : 'ok', say:
-        mine.length ? tr('Lo primero hoy es su ' + svcName(mine[0]) + '. ' + L(nexts[mine[0].id].title) + '. Abajo le marco por dónde seguir.', 'First today is your ' + svcName(mine[0]) + '. ' + L(nexts[mine[0].id].title) + '. Below I show you where to carry on.', 'Als Erstes heute: ' + svcName(mine[0]) + ' – ' + L(nexts[mine[0].id].title) + '. Unten zeige ich Ihnen, wo es weitergeht.')
-        : ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
-        : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %>
+      <% if (!mine.length) { %><%- include('../partials/guide', { small: true, pose: ours.length ? 'hola' : 'ok', say:
+        ours.length ? tr('No tiene nada pendiente. Su caso está en nuestras manos y yo estoy pendiente de él.', 'You have nothing pending. Your case is in our hands and I am keeping an eye on it.', 'Bei Ihnen ist nichts offen. Ihr Fall ist in unseren Händen, und ich behalte ihn im Blick.')
+        : tr('Todo quedó terminado. Aquí sigo para lo que necesite.', 'Everything is finished. I am still here for whatever you need.', 'Alles ist erledigt. Ich bin weiter für Sie da, wenn Sie etwas brauchen.') }) %><% } %>
       <% } else { %>
       <%# A new client: Leo's welcome and one big button, right in the welcome banner %>
       <%- include('../partials/guide', { small: true, pose: 'hola', say: tr('Soy Leo. Cuénteme qué necesita y le guío paso a paso.', 'I am Leo. Tell me what you need and I will guide you step by step.', 'Ich bin Leo. Sagen Sie mir, was Sie brauchen, und ich begleite Sie Schritt für Schritt.') }) %>
@@ -55,14 +53,14 @@
     <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
     <% if (followed.length) { %>
     <section class="panel pd-block shr-followed" aria-labelledby="shr-f-h">
-      <h2 id="shr-f-h">🤝 <%= tr('Casos que usted sigue', 'Cases you follow', 'Fälle, die Sie verfolgen') %></h2>
+      <h2 id="shr-f-h"><%= tr('Casos que usted sigue', 'Cases you follow', 'Fälle, die Sie verfolgen') %></h2>
       <ul class="osr-list"><% followed.forEach((x) => { const sv = services.allById[x.service_id]; %><li><a href="/portal/compartidos/<%= x.case_id %>"><strong><%= sv ? L(sv.name) : x.ref %></strong><small><%= tr('de', 'of', 'von') %> <%= x.owner_name.split(' ')[0] %> · <%= x.ref %></small></a></li><% }) %></ul>
     </section>
     <% } %>
     <% if (renewals.length) { %><%- include('../partials/renewals-client', { list: renewals, svcs: services }) %><% } %>
     <% if (idSoon.length) { %>
     <section class="panel rnw pd-block" id="vencimientos" aria-labelledby="idx-h">
-      <h2 id="idx-h">🪪 <%= tr('Sus documentos de identidad', 'Your ID documents', 'Ihre Ausweisdokumente') %></h2>
+      <h2 id="idx-h"><%= tr('Sus documentos de identidad', 'Your ID documents', 'Ihre Ausweisdokumente') %></h2>
       <ul class="rnw-list">
         <% idSoon.forEach((x) => { %>
         <li class="rnw-item<%= x.left <= 30 ? ' is-near' : '' %>">
@@ -112,7 +110,7 @@
     <% } %>
     <% if (news.length) { %>
     <section class="panel since pd-block pd-since" aria-labelledby="pd-since-h">
-      <h2 id="pd-since-h">🔔 <%= tr('Desde su última visita', 'Since your last visit', 'Seit Ihrem letzten Besuch') %></h2>
+      <h2 id="pd-since-h"><%= tr('Desde su última visita', 'Since your last visit', 'Seit Ihrem letzten Besuch') %></h2>
       <p class="hint"><%= tr('Lo que hicimos desde el', 'What we did since', 'Was wir getan haben seit') %> <%= fmtDateTime(prevSeen) %></p>
       <ul class="since-list">
         <% news.forEach((e) => { %>
@@ -170,8 +168,13 @@
     </section>
   <% } else if (mine.length) { %>
     <section class="todo pd-todo" id="le-toca" aria-labelledby="pd-todo-h">
-      <h2 id="pd-todo-h">👉 <%= mine.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do', 'Sie haben 1 Aufgabe') : tr('Hoy le tocan ' + mine.length + ' cosas', 'You have ' + mine.length + ' things to do', 'Sie haben ' + mine.length + ' Aufgaben') %></h2>
-      <p class="hint"><%= mine.length === 1 ? tr('Al terminar, el resto lo hacemos nosotros.', 'Once done, we take care of the rest.', 'Danach kümmern wir uns um den Rest.') : tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.', 'Beginnen Sie mit der ersten. Danach kümmern wir uns um den Rest.') %></p>
+      <div class="pd-todo-head">
+        <img class="pd-todo-leo" src="/img/mascota-guia.svg" alt="" width="56" height="56">
+        <div>
+          <h2 id="pd-todo-h"><%= mine.length === 1 ? tr('Hoy le toca 1 cosa', 'You have 1 thing to do', 'Sie haben 1 Aufgabe') : tr('Hoy le tocan ' + mine.length + ' cosas', 'You have ' + mine.length + ' things to do', 'Sie haben ' + mine.length + ' Aufgaben') %></h2>
+          <p class="hint"><%= mine.length === 1 ? tr('Al terminar, el resto lo hacemos nosotros.', 'Once done, we take care of the rest.', 'Danach kümmern wir uns um den Rest.') : tr('Empiece por la primera. Al terminar, el resto lo hacemos nosotros.', 'Start with the first one. Once done, we take care of the rest.', 'Beginnen Sie mit der ersten. Danach kümmern wir uns um den Rest.') %></p>
+        </div>
+      </div>
       <ol class="todo-list pd-todo-list">
         <% mine.forEach((c, i) => { const nx = nexts[c.id]; %>
           <li class="<%= i === 0 ? 'pd-lead' : '' %>">
@@ -206,14 +209,14 @@
     </section>
   <% } else { %>
     <section class="todo todo-clear pd-todo" aria-labelledby="pd-todo-h">
-      <h2 id="pd-todo-h">✅ <%= tr('Usted está al día', 'You are all caught up', 'Sie sind auf dem neuesten Stand') %></h2>
+      <h2 id="pd-todo-h"><%= tr('Usted está al día', 'You are all caught up', 'Sie sind auf dem neuesten Stand') %></h2>
       <p><%= ours.length ? tr('No tiene nada pendiente. Nosotros seguimos trabajando y le avisamos por correo cuando haya novedades: puede cerrar esta página con tranquilidad.', 'Nothing is waiting on you. We keep working and will email you when there is news: you can close this page with peace of mind.', 'Bei Ihnen ist nichts offen. Wir arbeiten weiter und schreiben Ihnen eine E-Mail, sobald es Neuigkeiten gibt: Sie können diese Seite beruhigt schließen.') : tr('No tiene nada pendiente.', 'Nothing is waiting on you.', 'Bei Ihnen ist nichts offen.') %></p>
     </section>
   <% } %>
   <% if (waitingMsg) { const wm = waitingMsg; const short = wm.body.length > 320 ? wm.body.slice(0, 300).replace(/\s+\S*$/, '') + '…' : wm.body; %>
     <section class="panel pd-msg" id="pd-msg" aria-labelledby="pd-msg-h">
       <p class="eyebrow"><%= tr('Le escribió', 'Wrote to you', 'Hat Ihnen geschrieben') %> · <%= wm.ref %></p>
-      <h2 id="pd-msg-h">💬 <%= wm.author %></h2>
+      <h2 id="pd-msg-h"><%= wm.author %></h2>
       <blockquote class="pd-msg-body"><%= short %></blockquote>
       <p class="pd-msg-when"><%= fmtDateTime(wm.created_at) %> · <a href="/portal/casos/<%= wm.case_id %>#mensajes"><%= tr('Ver la conversación', 'See the conversation', 'Gespräch ansehen') %></a></p>
       <form method="post" action="/portal/casos/<%= wm.case_id %>/mensajes" class="pd-msg-reply">
@@ -232,7 +235,7 @@
   <div class="pd-main pd-cases">
     <% if (ours.length) { %>
     <section id="en-nuestras-manos" aria-labelledby="pd-ours-h">
-      <h2 id="pd-ours-h">⚖️ <%= tr('En nuestras manos', 'In our hands', 'In unseren Händen') %> <small class="pd-count"><%= ours.length %></small></h2>
+      <h2 id="pd-ours-h"><%= tr('En nuestras manos', 'In our hands', 'In unseren Händen') %> <small class="pd-count"><%= ours.length %></small></h2>
       <p class="hint pd-sub"><%= tr('Aquí no tiene que hacer nada: le avisamos por correo en cuanto haya un avance.', 'Nothing for you to do here: we email you as soon as there is progress.', 'Hier müssen Sie nichts tun: Wir schreiben Ihnen eine E-Mail, sobald es vorangeht.') %></p>
       <ul class="pd-list">
         <% ours.forEach((c) => { const nx = nexts[c.id]; const s = svc(c); %>
@@ -254,7 +257,7 @@
     <% } %>
     <% if (finished.length) { %>
     <details class="pd-done" id="terminados"<%= finished.length <= 2 || !(mine.length + ours.length) ? ' open' : '' %>>
-      <summary><h2>🎉 <%= tr('Terminados', 'Finished', 'Abgeschlossen') %> <small class="pd-count"><%= finished.length %></small></h2></summary>
+      <summary><h2><%= tr('Terminados', 'Finished', 'Abgeschlossen') %> <small class="pd-count"><%= finished.length %></small></h2></summary>
       <ul class="pd-list">
         <% finished.forEach((c) => { const s = svc(c); %>
           <li><a class="pd-row pd-row-done" href="/portal/casos/<%= c.id %>">
@@ -293,7 +296,7 @@
 </section>
 <% if (suggestions.length) { %>
 <section class="wrap section also pd-also">
-  <h2>💡 <%= tr('También le puede servir', 'Also useful for you', 'Das könnte Ihnen auch helfen') %></h2>
+  <h2><%= tr('También le puede servir', 'Also useful for you', 'Das könnte Ihnen auch helfen') %></h2>
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.', 'Was nach einem Fall wie Ihrem oft folgt. Unverbindlich: Sehen Sie sich den Preis an und entscheiden Sie.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.', 'Nach dem, was Sie uns über sich erzählt haben.') %></p>
   <div class="pu-grid">
     <% suggestions.forEach((s) => { %>

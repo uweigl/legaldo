@@ -30,7 +30,7 @@
   <% } %>
   <% if (['completed', 'closed'].includes(c.status)) { %>
   <section class="panel cf-card" aria-labelledby="cf-h">
-    <h2 id="cf-h">🗂️ <%= tr('Su expediente final', 'Your closing file', 'Ihre Abschlussakte') %></h2>
+    <h2 id="cf-h"><%= tr('Su expediente final', 'Your closing file', 'Ihre Abschlussakte') %></h2>
     <p><%= tr('Lo que se hizo, las fechas, los documentos y los recibos, en una página para imprimir o guardar. Y todos los documentos en un solo archivo.', 'What was done, the dates, the documents and the receipts, on one page to print or save. And all the documents in one file.', 'Was erledigt wurde, die Termine, die Dokumente und die Quittungen auf einer Seite zum Drucken oder Speichern. Und alle Dokumente in einer Datei.') %></p>
     <p class="actions"><a class="btn" href="/portal/casos/<%= c.id %>/expediente-final"><%= tr('Ver el expediente final', 'See the closing file', 'Abschlussakte ansehen') %></a><% if (c.documents.length) { %> <a class="btn btn-ghost" href="/portal/casos/<%= c.id %>/expediente-final.zip" download>📦 <%= tr('Todos los documentos (ZIP)', 'All documents (ZIP)', 'Alle Dokumente (ZIP)') %></a><% } %></p>
   </section>
@@ -55,7 +55,7 @@
   </section>
   <% const nextUp = (locals.nextServices || []); if (nextUp.length) { %>
   <section class="panel also pd-also" aria-labelledby="next-svc-h">
-    <h2 id="next-svc-h">💡 <%= tr('Lo que suele venir después', 'What usually comes next', 'Was oft als Nächstes kommt') %></h2>
+    <h2 id="next-svc-h"><%= tr('Lo que suele venir después', 'What usually comes next', 'Was oft als Nächstes kommt') %></h2>
     <p class="hint"><%= tr('Sin compromiso: mire el precio y decida.', 'No obligation: see the price and decide.', 'Unverbindlich: Sehen Sie sich den Preis an und entscheiden Sie.') %></p>
     <div class="pu-grid">
       <% nextUp.forEach((s) => { %><a class="pu-card" href="/empezar?servicio=<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><em><%= price(s.price || s.pct) %></em></a><% }) %>
@@ -112,14 +112,14 @@
      const skipped = {}; if (lf) lf.docs.items.forEach((x) => { if (x.skipped && !x.files.length) skipped[x.i] = true; }); %>
   <% if (c.outside_at && c.status !== 'completed' && c.status !== 'closed') { %>
   <section class="panel otr-client" id="tramite" aria-labelledby="tramite-h">
-    <h2 id="tramite-h">🏛️ <%= tr('Dónde está su expediente', 'Where your file is', 'Wo Ihre Akte ist') %></h2>
+    <h2 id="tramite-h"><%= tr('Dónde está su expediente', 'Where your file is', 'Wo Ihre Akte ist') %></h2>
     <p><%= tr('Lo presentamos en', 'We filed it with', 'Wir haben sie eingereicht bei') %> <strong><%= outsideName(c) %></strong> <%= tr('el', 'on', 'am') %> <%= fmtDate(c.outside_since + 'T16:00:00Z') %>.<% if (c.outside_ref) { %> <%= tr('Número de expediente', 'File number', 'Aktenzeichen') %>: <strong><%= c.outside_ref %></strong>.<% } %></p>
     <p class="hint"><%= ph(tr('Ahora le toca a esa oficina, que tiene sus propios tiempos. Su abogado le da seguimiento y le avisamos aquí cuando responda. Usted no tiene que hacer nada.', 'It is now up to that office, which keeps its own pace. Your lawyer follows up, and we tell you here when it replies. You do not need to do anything.', 'Jetzt ist diese Stelle am Zug, die ihr eigenes Tempo hat. Ihre Anwältin oder Ihr Anwalt fragt nach, und wir sagen Ihnen hier Bescheid, sobald sie antwortet. Sie müssen nichts tun.')) %></p>
   </section>
   <% } %>
   <% const myDates = (c.dates || []).filter((d) => d.on_date >= dateToday()); if (myDates.length) { %>
   <section class="panel cdate-client" id="fechas" aria-labelledby="fechas-h">
-    <h2 id="fechas-h">📅 <%= myDates.length === 1 ? tr('Fecha importante', 'Important date', 'Wichtiger Termin') : tr('Fechas importantes', 'Important dates', 'Wichtige Termine') %></h2>
+    <h2 id="fechas-h"><%= myDates.length === 1 ? tr('Fecha importante', 'Important date', 'Wichtiger Termin') : tr('Fechas importantes', 'Important dates', 'Wichtige Termine') %></h2>
     <ul class="cdate-list">
       <% myDates.forEach((d) => { const k = dateKinds[d.kind] || dateKinds.otro; %>
       <li class="cdate">
@@ -138,7 +138,7 @@
   <% const myRenewals = (c.renewals || []).filter((x) => !x.started_case_id); if (myRenewals.length) { %><%- include('../partials/renewals-client', { list: myRenewals, svcs }) %><% } %>
   <% if (c.steps && c.steps.length) { const nDone = c.steps.filter((x) => x.done_at).length, nowStep = c.steps.find((x) => !x.done_at); %>
   <section class="panel cplan-client" id="plan" aria-labelledby="plan-h">
-    <h2 id="plan-h">🗺️ <%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>
+    <h2 id="plan-h"><%= tr('El plan de su caso', 'Your case plan', 'Der Plan Ihres Falls') %></h2>
     <p class="cplan-prog"><strong><%= nDone === c.steps.length ? tr('Todos los pasos cumplidos', 'All steps done', 'Alle Schritte erledigt') : tr('Paso ' + (nDone + 1) + ' de ' + c.steps.length, 'Step ' + (nDone + 1) + ' of ' + c.steps.length, 'Schritt ' + (nDone + 1) + ' von ' + c.steps.length) %></strong>
       <progress class="cplan-bar" max="<%= c.steps.length %>" value="<%= nDone %>" aria-hidden="true"></progress></p>
     <ol class="cplan cplan-ro">
@@ -158,7 +158,7 @@
     <div class="col-main">
       <% if (c.quote_amount) { %>
       <section class="panel panel-accent" id="honorarios">
-        <h2>💰 <%= tr('Honorarios', 'Fees', 'Honorar') %></h2>
+        <h2><%= tr('Honorarios', 'Fees', 'Honorar') %></h2>
         <% if (c.quote_accepted_at) { %><%- include('../partials/pay-tally', { c }) %><p class="pd-more"><a href="/portal/pagos">💳 <%= tr('Ver todos mis pagos', 'See all my payments', 'Alle meine Zahlungen ansehen') %> →</a></p><% } %>
         <% const pp = payPlan(c), willSplit = c.quote_accepted_at && pp.split, ps = pp.state, firstAmt = c.quote_accepted_at ? pp.first : payHalf(c.quote_amount); %>
         <% if (!pp.advance) { %><p class="quote-amount"><%= money(c.quote_amount, c.quote_currency) %></p><% } %>
@@ -264,7 +264,7 @@
       <% } %>
 
       <section class="panel" id="documentos">
-        <h2>📁 <%= tr('Sus documentos', 'Your documents', 'Ihre Dokumente') %></h2>
+        <h2><%= tr('Sus documentos', 'Your documents', 'Ihre Dokumente') %></h2>
         <%# The client can take back a file they uploaded by mistake (portal.js, /documentos/:docId/quitar) %>
         <% const rmForm = (d) => { %><% if (d.uploader_id === user.id && d.label !== 'payment' && !d.sign_requested && c.status !== 'closed') { %><form method="post" action="<%= base %>/documentos/<%= d.id %>/quitar" class="file-remove" data-confirm="<%= ph(tr('¿Quitar «' + d.original_name + '»? Su abogado ya no lo verá. Puede subir otro cuando quiera.', 'Remove “' + d.original_name + '”? Your lawyer will no longer see it. You can upload another one whenever you like.', '„' + d.original_name + '“ entfernen? Ihre Anwältin oder Ihr Anwalt sieht es dann nicht mehr. Sie können jederzeit ein anderes hochladen.')) %>"><%- csrfField %><button type="submit" class="link file-remove-btn" data-tip="<%= tr('Si subió el archivo equivocado, quítelo aquí y suba el correcto.', 'If you uploaded the wrong file, remove it here and upload the right one.', 'Wenn Sie die falsche Datei hochgeladen haben, entfernen Sie sie hier und laden Sie die richtige hoch.') %>"><%= tr('Quitar', 'Remove', 'Entfernen') %><span class="sr-only"> <%= d.original_name %></span></button></form><% } %><% }; %>
         <% const fileRow = (d) => { const [tag, kind] = fileIcon(d.original_name); const fromFirm = d.uploader_role === 'admin'; %>
@@ -281,7 +281,7 @@
         <% }; %>
         <% if (signPending.length) { %>
         <div class="sign-first">
-          <h3>✍️ <%= signPending.length === 1 ? ph(tr('Su abogado le envió un documento para firmar', 'Your lawyer sent you a document to sign', 'Ihre Anwältin oder Ihr Anwalt hat Ihnen ein Dokument zum Unterschreiben geschickt')) : ph(tr('Su abogado le envió documentos para firmar', 'Your lawyer sent you documents to sign', 'Ihre Anwältin oder Ihr Anwalt hat Ihnen Dokumente zum Unterschreiben geschickt')) %></h3>
+          <h3><%= signPending.length === 1 ? ph(tr('Su abogado le envió un documento para firmar', 'Your lawyer sent you a document to sign', 'Ihre Anwältin oder Ihr Anwalt hat Ihnen ein Dokument zum Unterschreiben geschickt')) : ph(tr('Su abogado le envió documentos para firmar', 'Your lawyer sent you documents to sign', 'Ihre Anwältin oder Ihr Anwalt hat Ihnen Dokumente zum Unterschreiben geschickt')) %></h3>
           <p class="hint"><%= tr('Lo lee en pantalla y firma escribiendo su nombre. Toma un minuto y recibe una constancia.', 'You read it on screen and sign by typing your name. It takes a minute and you get a record.', 'Sie lesen es auf dem Bildschirm und unterschreiben, indem Sie Ihren Namen eintippen. Das dauert eine Minute, und Sie erhalten einen Nachweis.') %></p>
           <ul class="file-list"><% signPending.forEach(fileRow) %></ul>
         </div>
@@ -350,7 +350,7 @@
 
     <aside class="col-side">
       <%# The milestones show once the case is finished; until then the stamp moments still play, without an extra box. %>
-      <details class="fold<%= c.status === 'completed' ? '' : ' calm-off' %>"><summary>⭐ <%= tr('Sus logros en este caso', 'Your milestones on this case', 'Ihre Etappen in diesem Fall') %></summary>
+      <details class="fold<%= c.status === 'completed' ? '' : ' calm-off' %>"><summary><%= tr('Sus logros en este caso', 'Your milestones on this case', 'Ihre Etappen in diesem Fall') %></summary>
   <% const stamps = [
        ['📨', tr('Caso enviado', 'Case sent', 'Fall gesendet'), true],
        ['🤝', tr('Contratado', 'Hired', 'Beauftragt'), !!c.quote_accepted_at],
@@ -369,14 +369,14 @@
   </section>
       </details>
       <%- include('../partials/timeline') %>
-      <details class="fold"><summary>📝 <%= tr('Lo que nos contó', 'What you told us', 'Was Sie uns erzählt haben') %></summary>
+      <details class="fold"><summary><%= tr('Lo que nos contó', 'What you told us', 'Was Sie uns erzählt haben') %></summary>
         <p class="pre"><%= c.description %></p>
       </details>
       <p><a class="btn btn-ghost btn-block" href="/portal/consulta">📅 <%= tr('Agendar consulta sobre este caso', 'Book a consultation about this case', 'Eine Beratung zu diesem Fall buchen') %></a></p>
       <% if (has.phone) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= firm.whatsapp %>" rel="noopener">💬 WhatsApp</a></p><% } %>
       <%# Family access (src/case-shares.js): people the client trusts to follow this case. %>
       <details class="fold shr-own" id="familia"<%= shares.length ? ' open' : '' %>>
-        <summary>🤝 <%= tr('Personas de confianza', 'Trusted people', 'Vertrauenspersonen') %><% if (shares.length) { %> · <%= shares.length %><% } %></summary>
+        <summary><%= tr('Personas de confianza', 'Trusted people', 'Vertrauenspersonen') %><% if (shares.length) { %> · <%= shares.length %><% } %></summary>
         <p class="hint"><%= tr('Invite a un familiar o a alguien de confianza a seguir este caso, por ejemplo si usted vive fuera. Verá cómo avanza, las fechas y los documentos; no ve los mensajes ni los pagos.', 'Invite a relative or someone you trust to follow this case, for example if you live abroad. They see its progress, dates and documents; not the messages or payments.', 'Laden Sie Angehörige oder eine Vertrauensperson ein, diesen Fall zu verfolgen, zum Beispiel wenn Sie im Ausland leben. Sie sehen Fortschritt, Termine und Dokumente, nicht aber Nachrichten oder Zahlungen.') %></p>
         <% if (shares.length) { %><ul class="shr-list"><% shares.forEach((x) => { %>
           <li><span><strong><%= x.name %></strong><small><%= x.relation ? x.relation + ' · ' : '' %><%= x.can_upload ? tr('ve y sube documentos', 'sees and uploads documents', 'sieht und lädt Dokumente hoch') : tr('solo ve', 'can only see', 'kann nur sehen') %> · <%= x.user_id ? tr('aceptó', 'accepted', 'angenommen') : tr('invitación enviada', 'invitation sent', 'Einladung gesendet') %></small></span>

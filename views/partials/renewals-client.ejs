@@ -1,6 +1,6 @@
 <%# Renewals the lawyer noted (src/renewals.js): the day, how far off, and one button to start. Locals: list, svcs %>
 <section class="panel rnw pd-block" id="renovaciones" aria-labelledby="rnw-h">
-  <h2 id="rnw-h">🔁 <%= list.length === 1 ? tr('Próxima renovación', 'Upcoming renewal', 'Nächste Verlängerung') : tr('Próximas renovaciones', 'Upcoming renewals', 'Nächste Verlängerungen') %></h2>
+  <h2 id="rnw-h"><%= list.length === 1 ? tr('Próxima renovación', 'Upcoming renewal', 'Nächste Verlängerung') : tr('Próximas renovaciones', 'Upcoming renewals', 'Nächste Verlängerungen') %></h2>
   <ul class="rnw-list">
     <% list.forEach((x) => { const sv = svcs.allById[x.service_id], left = Math.round((Date.parse(x.due_on + 'T12:00:00Z') - Date.parse(dateToday() + 'T12:00:00Z')) / 864e5); %>
     <li class="rnw-item<%= left <= 30 ? ' is-near' : '' %>">

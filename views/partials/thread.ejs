@@ -1,5 +1,5 @@
 <section class="panel" id="mensajes">
-  <h2>💬 <%= user.role === 'admin' ? tr('Mensajes con el cliente', 'Messages with the client', 'Nachrichten mit dem Mandanten') : !c.quote_accepted_at ? tr('Mensajes con Juris', 'Messages with Juris', 'Nachrichten mit Juris') : tr('Mensajes con su abogado', 'Messages with your lawyer', 'Nachrichten mit Ihrer Anwältin oder Ihrem Anwalt') %></h2>
+  <h2><%= user.role === 'admin' ? tr('Mensajes con el cliente', 'Messages with the client', 'Nachrichten mit dem Mandanten') : !c.quote_accepted_at ? tr('Mensajes con Juris', 'Messages with Juris', 'Nachrichten mit Juris') : tr('Mensajes con su abogado', 'Messages with your lawyer', 'Nachrichten mit Ihrer Anwältin oder Ihrem Anwalt') %></h2>
   <% if (!c.messages.length) { %>
     <p class="empty"><%= tr('Aún no hay mensajes en este caso.', 'No messages on this case yet.', 'Zu diesem Fall gibt es noch keine Nachrichten.') %></p>
   <% } %>

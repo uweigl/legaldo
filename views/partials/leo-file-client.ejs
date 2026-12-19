@@ -46,7 +46,7 @@
       </form>
       <% const preDoc = f.docs.items.find((x) => !x.files.length && !x.skipped), preLeft = f.docs.total - f.docs.settled; %>
       <% if (preDoc) { %><details class="leo-pre-docs">
-        <summary>📄 <%= tr('¿Ya tiene sus papeles? Puede subir el primero ahora', 'Have your papers ready? You can upload the first one now', 'Haben Sie Ihre Unterlagen? Sie können das erste jetzt hochladen') %></summary>
+        <summary><%= tr('¿Ya tiene sus papeles? Puede subir el primero ahora', 'Have your papers ready? You can upload the first one now', 'Haben Sie Ihre Unterlagen? Sie können das erste jetzt hochladen') %></summary>
         <p><strong><%= L(preDoc.label) %></strong>. <%= tr('Subirlo es gratis y no le compromete.', 'Uploading it is free and commits you to nothing.', 'Das Hochladen ist kostenlos und unverbindlich.') %></p>
         <%- dropzone(base0 + '/documentos', preDoc.i, false) %>
         <details class="leo-skip"><summary><%= tr('No tengo este documento', 'I do not have this document', 'Dieses Dokument habe ich nicht') %></summary>
@@ -66,7 +66,7 @@
       <p><a class="btn btn-xl" href="#honorarios"><%= tr('Ver cómo pagar', 'See how to pay', 'Ansehen, wie Sie zahlen') %> →</a></p>
       <% if (payCanChoose(c)) { const po = payOptions(c); %><p class="hint"><a href="#honorarios"><%= po.isHalf ? tr('¿Prefiere pagar todo de una vez?', 'Would you rather pay it all at once?', 'Lieber alles auf einmal zahlen?') : tr('¿Prefiere pagar solo la mitad ahora?', 'Would you rather pay only half now?', 'Lieber jetzt nur die Hälfte zahlen?') %></a></p><% } %>
     <% } else if (st.kind === 'doc') { %>
-      <h3>📄 <%= L(st.item.label) %></h3>
+      <h3><%= L(st.item.label) %></h3>
       <p class="hint"><%= tr('Una foto clara desde su celular es suficiente.', 'A clear photo from your phone is enough.', 'Ein deutliches Foto mit dem Handy genügt.') %><% if (f.docs.total - f.docs.settled > 1) { %> <%= tr(`Después de este ${f.docs.total - f.docs.settled - 1 === 1 ? 'queda 1 más' : 'quedan ' + (f.docs.total - f.docs.settled - 1) + ' más'}.`, `After this one, ${f.docs.total - f.docs.settled - 1} more to go.`, `Danach ${f.docs.total - f.docs.settled - 1 === 1 ? 'fehlt noch 1 weiteres' : 'fehlen noch ' + (f.docs.total - f.docs.settled - 1) + ' weitere'}.`) %><% } %></p>
       <%- dropzone(base0 + '/documentos', st.item.i, true) %>
       <details class="leo-skip"><summary data-tip="<%= tr('Si no tiene este papel, dígalo aquí. Puede seguir sin él; su abogado o abogada le dirá si hace falta conseguirlo.', 'If you do not have this paper, say so here. You can carry on without it; your lawyer will tell you whether it needs to be obtained.', 'Wenn Sie dieses Dokument nicht haben, sagen Sie es hier. Sie können ohne es weitermachen; Ihre Anwältin oder Ihr Anwalt sagt Ihnen, ob es beschafft werden muss.') %>"><%= tr('No tengo este documento', 'I do not have this document', 'Dieses Dokument habe ich nicht') %></summary>
@@ -101,7 +101,7 @@
     <% } %>
     <% const extras = (c.documents || []).some((d) => d.uploader_role !== 'admin' && !d.label);
        if (f.evidence.length && !extras && ['pay', 'wait', 'phone'].includes(st.kind) && c.quote_accepted_at) { %>
-      <details class="leo-skip leo-evidence"><summary>📎 <%= tr('En su relato menciona', 'In your story you mention', 'In Ihrer Schilderung erwähnen Sie') %> <%= f.evidence.map((e) => L(e.label)).join(', ') %>. <%= tr('Si los tiene, súbalos (opcional).', 'If you have them, upload them (optional).', 'Wenn Sie sie haben, laden Sie sie hoch (optional).') %></summary>
+      <details class="leo-skip leo-evidence"><summary><%= tr('En su relato menciona', 'In your story you mention', 'In Ihrer Schilderung erwähnen Sie') %> <%= f.evidence.map((e) => L(e.label)).join(', ') %>. <%= tr('Si los tiene, súbalos (opcional).', 'If you have them, upload them (optional).', 'Wenn Sie sie haben, laden Sie sie hoch (optional).') %></summary>
         <%- dropzone(base0 + '/documentos', null, false) %>
       </details>
     <% } %>
@@ -114,7 +114,7 @@
   <% { %>
   <div class="leo-parts">
     <details>
-      <summary><span aria-hidden="true">📝</span> <%= tr('Información', 'Information', 'Informationen') %> <b class="<%= f.info.done >= f.info.total ? 'ok' : '' %>"><%= part(f.info.done, f.info.total) %></b></summary>
+      <summary><%= tr('Información', 'Information', 'Informationen') %> <b class="<%= f.info.done >= f.info.total ? 'ok' : '' %>"><%= part(f.info.done, f.info.total) %></b></summary>
       <ul class="leo-file-got">
         <% told.forEach((x) => { %><li>✓ <strong><%= L(x.label) %>:</strong> <%= x.value ? L(x.value) : tr('lo contó en su descripción', 'you told it in your description', 'in Ihrer Beschreibung geschildert') %></li><% }) %>
         <% open.forEach((x) => { %><li class="is-missing">○ <%= L(x.label) %></li><% }) %>
@@ -122,13 +122,13 @@
       </ul>
     </details>
     <details>
-      <summary><span aria-hidden="true">📁</span> <%= tr('Documentos', 'Documents', 'Dokumente') %> <b class="<%= f.docs.settled >= f.docs.total ? 'ok' : '' %>"><%= f.docs.total ? part(f.docs.settled, f.docs.total) : '✓' %></b></summary>
+      <summary><%= tr('Documentos', 'Documents', 'Dokumente') %> <b class="<%= f.docs.settled >= f.docs.total ? 'ok' : '' %>"><%= f.docs.total ? part(f.docs.settled, f.docs.total) : '✓' %></b></summary>
       <% if (!f.docs.total) { %><p class="hint"><%= tr('Este servicio no pide documentos de entrada. Si su abogado necesita alguno, se lo pido yo.', 'This service needs no documents up front. If your lawyer needs one, I will ask you.', 'Diese Leistung verlangt zu Beginn keine Dokumente. Wenn Ihre Anwältin oder Ihr Anwalt eines braucht, frage ich Sie danach.') %></p><% } %>
       <ul class="leo-file-got"><% f.docs.items.forEach((x) => { %><li class="<%= x.files.length ? '' : 'is-missing' %>"><%= x.files.length ? '✓' : x.skipped ? '–' : '○' %> <%= L(x.label) %><% if (x.skipped) { %> <small>(<%= tr('usted dijo que no lo tiene', 'you said you do not have it', 'Sie haben angegeben, es nicht zu haben') %>)</small><% } %></li><% }) %></ul>
       <p><a href="#documentos"><%= tr('Ver y subir documentos', 'See and upload documents', 'Dokumente ansehen und hochladen') %> →</a></p>
     </details>
     <details>
-      <summary><span aria-hidden="true">💳</span> <%= tr('Pago', 'Payment', 'Zahlung') %> <b class="<%= f.pay.done ? 'ok' : '' %>"><%= f.pay.done ? '✓' : f.pay.state === 'reported' ? '⏳' : '0/1' %></b></summary>
+      <summary><%= tr('Pago', 'Payment', 'Zahlung') %> <b class="<%= f.pay.done ? 'ok' : '' %>"><%= f.pay.done ? '✓' : f.pay.state === 'reported' ? '⏳' : '0/1' %></b></summary>
       <p class="hint"><%= payText %></p>
       <% if (c.quote_amount) { %><p><a href="#honorarios"><%= tr('Ver honorarios y pago', 'See fees and payment', 'Honorar und Zahlung ansehen') %> →</a></p><% } %>
     </details>

@@ -13,14 +13,14 @@
 
   <% if (c.steps.length) { %>
   <section class="panel" aria-labelledby="shr-plan-h">
-    <h2 id="shr-plan-h">🗺️ <%= nDone === c.steps.length ? tr('Todos los pasos cumplidos', 'All steps done', 'Alle Schritte erledigt') : tr('Paso ' + (nDone + 1) + ' de ' + c.steps.length, 'Step ' + (nDone + 1) + ' of ' + c.steps.length, 'Schritt ' + (nDone + 1) + ' von ' + c.steps.length) %></h2>
+    <h2 id="shr-plan-h"><%= nDone === c.steps.length ? tr('Todos los pasos cumplidos', 'All steps done', 'Alle Schritte erledigt') : tr('Paso ' + (nDone + 1) + ' de ' + c.steps.length, 'Step ' + (nDone + 1) + ' of ' + c.steps.length, 'Schritt ' + (nDone + 1) + ' von ' + c.steps.length) %></h2>
     <ol class="cplan cplan-ro"><% c.steps.forEach((x) => { %><li class="<%= x.done_at ? 'is-done' : '' %>"><span class="cplan-box" aria-hidden="true"><%= x.done_at ? '✓' : '' %></span><span class="cplan-t"><%= x.text %></span></li><% }) %></ol>
   </section>
   <% } %>
 
   <% if (dAhead.length) { %>
   <section class="panel cdate-client" aria-labelledby="shr-dates-h">
-    <h2 id="shr-dates-h">📅 <%= tr('Fechas', 'Dates', 'Termine') %></h2>
+    <h2 id="shr-dates-h"><%= tr('Fechas', 'Dates', 'Termine') %></h2>
     <ul class="cdate-list"><% dAhead.forEach((d) => { const k = dateKinds[d.kind] || dateKinds.otro; %>
       <li class="cdate"><span class="cdate-ico" aria-hidden="true"><%= k.icon %></span><span class="cdate-t"><strong><%= d.title || L(k) %></strong><small><%= fmtDay(d.on_date) %><%= d.at_time ? ' · ' + d.at_time : '' %><%= d.place ? ' · ' + d.place : '' %></small></span></li>
     <% }) %></ul>
@@ -28,7 +28,7 @@
   <% } %>
 
   <section class="panel" id="documentos" aria-labelledby="shr-docs-h">
-    <h2 id="shr-docs-h">📁 <%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
+    <h2 id="shr-docs-h"><%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
     <% if (missing.length) { %>
     <h3 class="osr-h"><%= tr('Faltan', 'Still missing', 'Fehlen noch') %> · <%= missing.length %></h3>
     <ul class="md-list">
@@ -36,7 +36,7 @@
       <li class="md-need"><span class="md-t"><strong><%= L(x.label) %></strong></span>
         <% if (share.can_upload) { %>
         <details class="md-up">
-          <summary class="btn btn-small">📷 <%= tr('Subir', 'Upload', 'Hochladen') %><span class="sr-only"> <%= L(x.label) %></span></summary>
+          <summary class="btn btn-small"><%= tr('Subir', 'Upload', 'Hochladen') %><span class="sr-only"> <%= L(x.label) %></span></summary>
           <form method="post" action="/portal/compartidos/<%= c.id %>/documentos" enctype="multipart/form-data" class="drop" data-drop data-max="15">
             <%- csrfField %><input type="hidden" name="slot" value="<%= x.i %>">
             <label class="drop-zone"><span class="drop-icon" aria-hidden="true">📷</span>

@@ -41,7 +41,7 @@
 
   <% if (toSign.length) { %>
   <section class="panel md-block md-sign" aria-labelledby="md-sign-h">
-    <h2 id="md-sign-h">✍️ <%= tr('Para firmar', 'To sign', 'Zu unterschreiben') %></h2>
+    <h2 id="md-sign-h"><%= tr('Para firmar', 'To sign', 'Zu unterschreiben') %></h2>
     <ul class="md-list">
       <% toSign.forEach((d) => { %>
       <li class="md-file">
@@ -56,7 +56,7 @@
 
   <% if (missing.length) { %>
   <section class="panel md-block md-missing" id="faltan" aria-labelledby="md-miss-h">
-    <h2 id="md-miss-h">📤 <%= tr('Le falta entregar', 'Still to deliver', 'Noch zu liefern') %></h2>
+    <h2 id="md-miss-h"><%= tr('Le falta entregar', 'Still to deliver', 'Noch zu liefern') %></h2>
     <p class="hint"><%= tr('Toque «Subir» y tome una foto o elija el archivo. Si no tiene un papel, dígalo en su caso: puede seguir sin él.', 'Tap “Upload” and take a photo or choose the file. If you do not have a paper, say so in your case: you can carry on without it.', 'Tippen Sie auf „Hochladen“ und machen Sie ein Foto oder wählen Sie die Datei. Wenn Sie ein Papier nicht haben, sagen Sie es in Ihrem Fall: Sie können ohne weitermachen.') %></p>
     <% missing.forEach((g) => { %>
       <h3 class="md-case"><a href="/portal/casos/<%= g.c.id %>#documentos"><%= caseName(g.c.id) %></a> <small><%= g.c.ref %></small></h3>
@@ -86,7 +86,7 @@
 
   <% if (fromFirm.length) { %>
   <section class="panel md-block" aria-labelledby="md-firm-h">
-    <h2 id="md-firm-h">📨 <%= tr('Enviados por la firma', 'Sent by the firm', 'Von der Kanzlei gesendet') %></h2>
+    <h2 id="md-firm-h"><%= tr('Enviados por la firma', 'Sent by the firm', 'Von der Kanzlei gesendet') %></h2>
     <ul class="md-list">
       <% fromFirm.forEach((d) => { fileRow(d, d.signed_at ? tr('Firmado', 'Signed', 'Unterschrieben') : tr('De la firma', 'From the firm', 'Von der Kanzlei')); }) %>
     </ul>
@@ -95,7 +95,7 @@
 
   <% if (mine.length) { %>
   <section class="panel md-block" aria-labelledby="md-mine-h">
-    <h2 id="md-mine-h">📄 <%= tr('Lo que usted entregó', 'What you delivered', 'Was Sie geliefert haben') %> <small class="pd-count"><%= mine.length %></small></h2>
+    <h2 id="md-mine-h"><%= tr('Lo que usted entregó', 'What you delivered', 'Was Sie geliefert haben') %> <small class="pd-count"><%= mine.length %></small></h2>
     <ul class="md-list">
       <% mine.forEach((d) => { fileRow(d, labelOf(d)); }) %>
     </ul>
@@ -104,7 +104,7 @@
 
   <% if (made.length) { %>
   <section class="panel md-block" aria-labelledby="md-made-h">
-    <h2 id="md-made-h">📝 <%= tr('Documentos que creó', 'Documents you made', 'Von Ihnen erstellte Dokumente') %></h2>
+    <h2 id="md-made-h"><%= tr('Documentos que creó', 'Documents you made', 'Von Ihnen erstellte Dokumente') %></h2>
     <ul class="md-list">
       <% made.forEach((d) => { %>
       <li class="md-file"><span class="md-ico" aria-hidden="true">📝</span><span class="md-t"><strong><%= d.title %></strong><small><%= tr('actualizado', 'updated', 'aktualisiert') %> <%= fmtDate(d.updated_at) %></small></span><span class="md-acts"><a class="btn btn-small btn-ghost" href="/documentos/<%= d.id %>"><%= tr('Abrir', 'Open', 'Öffnen') %><span class="sr-only"> <%= d.title %></span></a></span></li>

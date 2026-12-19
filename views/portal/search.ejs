@@ -19,19 +19,19 @@
   <% } else if (found) { %>
     <p class="osr-count" role="status"><%= n === 1 ? tr('1 resultado', '1 result', '1 Ergebnis') : tr(n + ' resultados', n + ' results', n + ' Ergebnisse') %><%= found.more ? ' · ' + tr('se muestran los más recientes', 'showing the most recent', 'die neuesten werden gezeigt') : '' %></p>
     <% if (found.cases.length) { %>
-    <h2 class="osr-h">📁 <%= tr('Casos', 'Cases', 'Fälle') %></h2>
+    <h2 class="osr-h"><%= tr('Casos', 'Cases', 'Fälle') %></h2>
     <ul class="osr-list">
       <% found.cases.forEach((c) => { %><li><a href="/portal/casos/<%= c.id %>"><strong><%- hl(svcName(c), found.words) %></strong><small><%- hl(c.ref, found.words) %> · <%= fmtDate(c.created_at) %></small><span><%- hl(c.description.slice(0, 160), found.words) %></span></a></li><% }) %>
     </ul>
     <% } %>
     <% if (found.messages.length) { %>
-    <h2 class="osr-h">💬 <%= tr('Mensajes', 'Messages', 'Nachrichten') %></h2>
+    <h2 class="osr-h"><%= tr('Mensajes', 'Messages', 'Nachrichten') %></h2>
     <ul class="osr-list">
       <% found.messages.forEach((m) => { const c = found.refOf[m.case_id]; %><li><a href="/portal/casos/<%= m.case_id %>#m<%= m.id %>"><small><%= m.role === 'admin' ? firm.name : tr('Usted', 'You', 'Sie') %> · <%= fmtDate(m.created_at) %> · <%= c.ref %></small><span><%- hl(m.snippet, found.words) %></span></a></li><% }) %>
     </ul>
     <% } %>
     <% if (found.documents.length) { %>
-    <h2 class="osr-h">📄 <%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
+    <h2 class="osr-h"><%= tr('Documentos', 'Documents', 'Dokumente') %></h2>
     <ul class="osr-list">
       <% found.documents.forEach((d) => { const c = found.refOf[d.case_id]; %><li><a href="/portal/archivos/<%= d.id %>"><strong><%- hl(d.listLabel ? L(d.listLabel) : d.original_name, found.words) %></strong><small><% if (d.listLabel) { %><%- hl(d.original_name, found.words) %> · <% } %><%= fmtDate(d.created_at) %> · <%= c.ref %></small></a></li><% }) %>
     </ul>
