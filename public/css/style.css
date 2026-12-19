@@ -6258,7 +6258,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 
 /* The account menu: the lawyer's initials, beside the language button at every width */
 .me-dd { order: 11; }
-.me-dd-btn { min-height: 44px; padding: .15rem .45rem .15rem .2rem; border-radius: 999px; border: 1.5px solid transparent; }
+.me-dd-btn { position: relative; min-height: 44px; padding: .15rem .45rem .15rem .2rem; border-radius: 999px; border: 1.5px solid transparent; }
 .me-dd-btn .me-seal { margin: 0; width: 2.3rem; height: 2.3rem; font-size: .9rem; }
 .me-dd-btn:hover, .me-dd.open > .me-dd-btn { border-color: rgba(0, 45, 98, .22); background: #fff; }
 .me-dd-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }

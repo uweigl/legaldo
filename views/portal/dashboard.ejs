@@ -19,8 +19,6 @@
   <div class="head-row pd-head">
     <div>
       <p class="eyebrow"><%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></p>
-      <%# The account lives inside the office (the header has no account menu) %>
-      <div class="pd-acct"><a href="/cuenta" data-tip="<%= tr('Sus datos, el tamaño de la letra, los avisos y el botón para salir.', 'Your details, text size, notices and signing out.', 'Ihre Angaben, Schriftgröße, Mitteilungen und Abmelden.') %>"><span aria-hidden="true">👤</span> <%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a></div>
       <h1><%= hi %>, <%= user.name.split(' ')[0] %> <span class="wave" aria-hidden="true">👋</span></h1>
       <% if (myLawyer) { %><a class="pd-lw-chip" href="/portal/mi-abogado" data-tip="<%= tr('Vea el perfil de ' + lawyerWord(user.lawyer_title) + ' y cómo contactarle.', 'See ' + lawyerWord(user.lawyer_title) + '’s profile and how to reach them.', 'Profil und Kontakt: ' + lawyerWord(user.lawyer_title) + '.') %>"><span class="ml-seal ml-seal-sm" aria-hidden="true"><%= myLawyer.initials %></span><span><small><%= myLawyer.title === 'abogada' ? tr('Su abogada', 'Your lawyer', 'Ihre Anwältin') : myLawyer.title === 'abogado' ? tr('Su abogado', 'Your lawyer', 'Ihr Anwalt') : tr('Su abogado o abogada', 'Your lawyer', 'Ihre Anwältin oder Ihr Anwalt') %></small><strong><%= myLawyer.name %></strong></span><span aria-hidden="true">→</span></a><% } %>
       <% if (myCases.length) { %>

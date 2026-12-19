@@ -968,12 +968,13 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   const caseHtml = await (await c.get('/portal/casos/' + (typeof caseId === 'object' ? caseId.id : caseId))).text();
   assert.match(caseHtml, /<a href="\/portal\/mi-abogado" class="case-lw">/);
   assert.match(caseHtml, /Su abogada en este caso/);
-  // The card links to the profile; the header's red button is the Oficina Digital,
-  // and the account link lives inside it (sign-out is in Mi cuenta).
+  // The card links to the profile; the header's red button is the Oficina Digital, and the account
+  // (Mi cuenta, Mis pagos, Salir) is under the client's initials at the top right, not inside the office.
   assert.match(html, /<a href="\/portal\/mi-abogado">Ver perfil completo/);
   assert.match(html, /class="btn btn-small nav-office"[^>]*href="\/portal"|href="\/portal"[^>]*class="btn btn-small nav-office"/);
-  assert.match(html, /class="pd-acct">[\s\S]*?<a href="\/cuenta" data-tip="Sus datos/);
-  assert.doesNotMatch(html.match(/class="pd-acct">[\s\S]*?<\/div>/)[0], /\/salir/); // sign-out lives in Mi cuenta
+  const me = html.slice(html.indexOf('class="dd me-dd'), html.indexOf('<button class="nav-toggle"'));
+  for (const bit of ['href="/portal"', 'href="/portal/pagos"', 'href="/cuenta"', 'action="/salir"']) assert.ok(me.includes(bit), bit);
+  assert.doesNotMatch(html, /class="pd-acct"/);
   assert.match(await (await c.get('/cuenta')).text(), /action="\/salir"/);
 
   // A client may not save a lawyer card.
