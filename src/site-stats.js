@@ -100,6 +100,7 @@ function whoOf(req) {
 }
 function goal(req, name) {
   if (!GOALS_ALL.includes(name)) return;
+  require('./visitor-profiles').goal(req, name);   // only for a visitor who said yes
   const who = whoOf(req), day = todayDR();
   const v = who && visits.get(who);
   if (v && v.goals.has(name)) return;
@@ -200,6 +201,8 @@ function track(req, res, next) {
     if (p && refHost !== String(req.hostname || '').replace(/^www\./, '')) add(day, 'entry', p);
     add(day, 'hour', drClock());
     visitPage(req, who, p, day);
+    const v = visits.get(who);
+    require('./visitor-profiles').page(req, p, { src: v && v.src, camp: v && v.camp, device: device(ua), lang: req.lang });   // only with a yes
     if (/^\/empezar(\/|$)/.test(req.path)) goal(req, 'intake');
     live.set(who, { at: Date.now(), page: p });
     add(day, 'lang', ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es');
@@ -222,6 +225,7 @@ function vital(req) {
   const secs = Math.round(Number(b.secs)), scroll = Math.round(Number(b.scroll)), w = Math.round(Number(b.w));
   if (page && page !== '/portal' && Number.isFinite(secs) && secs >= 0 && secs <= 3600) {
     add(day, 'read_secs', page, secs); add(day, 'read_n', page);
+    require('./visitor-profiles').read(req, page, secs, Number.isFinite(scroll) && scroll >= 0 && scroll <= 100 ? scroll : null);
     if (Number.isFinite(scroll) && scroll >= 0 && scroll <= 100) add(day, 'scroll', page + '|' + (scroll >= 90 ? '100' : scroll >= 75 ? '75' : scroll >= 50 ? '50' : scroll >= 25 ? '25' : '0'));
   }
   if (Number.isFinite(w) && w > 0 && w < 10000) add(day, 'screen', w < 360 ? '<360' : w < 480 ? '360-479' : w < 768 ? '480-767' : w < 1024 ? '768-1023' : w < 1440 ? '1024-1439' : '1440+');
@@ -244,8 +248,9 @@ function searched(req, kind) {
   const q = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (/[\d@]/.test(raw) || q.length < 3 || q.length > 50 || q.split(' ').length > 6) return;
   const day = todayDR();
-  if (kind === 'pick') { const to = pageOf(String(req.query.to || '').split('#')[0].split('?')[0]); if (to) add(day, 'search_pick', q + ' › ' + to); return; }
+  if (kind === 'pick') { const to = pageOf(String(req.query.to || '').split('#')[0].split('?')[0]); if (to) { add(day, 'search_pick', q + ' › ' + to); require('./visitor-profiles').search(req, q, to); } return; }
   add(day, 'search', q);
+  require('./visitor-profiles').search(req, q);
   if (Number(req.query.n) === 0) add(day, 'search_none', q);
 }
 
@@ -506,4 +511,14 @@ function prune() { run('DELETE FROM site_daily WHERE day < ?', since(550)); }
 
 const openVisits = () => visits.size;
 
-module.exports = { openVisits, track, vital, goal, searched, osOf, browserOf, flush, sweepVisits, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); visits.clear(); } };
+// The visit in progress for this request (memory only), so a visitor who says yes on the banner starts their
+// profile with the page and the source they arrived with.
+function visitInfo(req) {
+  const who = whoOf(req), v = who && visits.get(who);
+  return v ? { src: v.src, camp: v.camp, page: v.pages[v.pages.length - 1] || '', device: device(String(req.get('user-agent') || '')) } : null;
+}
+
+// One anonymous count for today (e.g. the consent banner's answers).
+const bump = (kind, key = '') => add(todayDR(), kind, key);
+
+module.exports = { visitInfo, bump, openVisits, track, vital, goal, searched, osOf, browserOf, flush, sweepVisits, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); visits.clear(); } };

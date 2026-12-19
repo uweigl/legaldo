@@ -2281,6 +2281,91 @@ test('estadísticas behaviour: visits, journeys, reading, searches, campaigns an
   }
 });
 
+test('visitor profiles: only after yes; pages, reading, searches and goals; linked at sign-up; deleted on request', async () => {
+  const { get: g, all: al } = require('../src/db');
+  const vp = require('../src/visitor-profiles');
+  require('../src/site-stats').sweepVisits(true);   // test browsers share one IP and agent: start a fresh visit
+  // The banner asks; with no answer nothing is kept about the person.
+  const a = browser();
+  const first = await (await a.get('/?utm_source=instagram&utm_campaign=perfil-prueba')).text();
+  assert.match(first, /data-consent/);
+  assert.match(first, /href="\/privacidad#perfil"/);
+  const before = (g('SELECT COUNT(*) AS n FROM visitor_profiles') || {}).n;
+  await a.get('/servicios');
+  assert.equal((g('SELECT COUNT(*) AS n FROM visitor_profiles') || {}).n, before, 'no profile without a yes');
+  // Yes from the banner (in place): the profile starts with the source the visit came from.
+  const yes = await fetch(base + '/privacidad/preferencias', { method: 'POST', redirect: 'manual',
+    headers: { cookie: Object.entries(a.jar).map(([k, v]) => `${k}=${v}`).join('; '), 'x-consent': '1', 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ _csrf: a.jar.csrf, respuesta: 'si' }) });
+  assert.equal(yes.status, 204);
+  a.jar.jv = /jv=([^;]+)/.exec(yes.headers.getSetCookie().join(';'))[1];
+  assert.match(a.jar.jv, /^[A-Za-z0-9_-]{22}$/);
+  assert.doesNotMatch(await (await a.get('/')).text(), /data-consent/, 'asked once');
+  const p = g('SELECT * FROM visitor_profiles ORDER BY id DESC LIMIT 1');
+  assert.equal(p.first_src, 'instagram');
+  assert.equal(p.first_camp, 'perfil-prueba');
+  await a.get('/servicios/srl');
+  await fetch(base + '/metricas-web', { method: 'POST', headers: { cookie: 'jv=' + a.jar.jv, 'content-type': 'application/x-www-form-urlencoded' }, body: 'page=/servicios/srl&secs=37&scroll=80&w=400' });
+  await fetch(base + '/buscar/hecha?q=Sociedad%20anonima&n=3', { headers: { cookie: 'jv=' + a.jar.jv } });
+  await fetch(base + '/buscar/hecha?q=cedula%20001-1234567-8&n=0', { headers: { cookie: 'jv=' + a.jar.jv } });
+  const ev = al('SELECT kind, key, secs, scroll FROM visitor_events WHERE profile_id = ? ORDER BY id', p.id);
+  assert.ok(ev.some((e) => e.kind === 'page' && e.key === '/servicios/srl'));
+  assert.ok(ev.some((e) => e.kind === 'read' && e.key === '/servicios/srl' && e.secs === 37 && e.scroll === 80));
+  assert.ok(ev.some((e) => e.kind === 'search' && e.key === 'sociedad anonima'));
+  assert.ok(!ev.some((e) => /cedula|\d/.test(e.key) && e.kind === 'search'), 'numbers never kept');
+  // The case is sent: the account takes the profile, and a summary of the way to it is kept.
+  const res = await a.post('/empezar', intake('perfil@test.local'));
+  const caseUrl = res.headers.get('location').split('#')[0];
+  await a.get(caseUrl);
+  const uid = g('SELECT id FROM users WHERE email = ?', 'perfil@test.local').id;
+  const linked = g('SELECT * FROM visitor_profiles WHERE id = ?', p.id);
+  assert.equal(linked.user_id, uid);
+  const sum = JSON.parse(linked.case_summary);
+  assert.ok(sum.visits >= 1 && sum.pages.includes('/servicios/srl'));
+  assert.ok(al("SELECT key FROM visitor_events WHERE profile_id = ? AND kind = 'goal'", p.id).some((e) => e.key === 'case'));
+  assert.ok(!al("SELECT key FROM visitor_events WHERE profile_id = ? AND kind = 'page'", p.id).some((e) => /^\/portal\/./.test(e.key)), 'private pages only as /portal');
+  // The Despacho: the client page, the Perfiles tab, the timeline. A lawyer is never recorded.
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const cl = await (await law.get('/admin/clientes/' + uid)).text();
+  assert.match(cl, /Cómo llegó/);
+  assert.match(cl, /instagram · perfil-prueba/);
+  assert.match(cl, /\/servicios\/srl/);
+  const tab = await (await law.get('/admin/estadisticas?dias=7&ver=perfiles')).text();
+  assert.match(tab, /Perfiles recientes/);
+  assert.match(tab, new RegExp('/admin/estadisticas/perfil/' + p.id));
+  assert.doesNotMatch(tab, / style="/);
+  const tl = await (await law.get('/admin/estadisticas/perfil/' + p.id)).text();
+  assert.match(tl, /sociedad anonima/);
+  assert.match(tl, /Envió un caso/);
+  assert.doesNotMatch(tl, / style="/);
+  assert.doesNotMatch(await (await law.get('/admin')).text(), /data-consent/, 'no banner for lawyers');
+  // Saying no keeps nothing; deleting the history removes it all, also what is on the account.
+  const b = browser();
+  await b.get('/');
+  const nb = (g('SELECT COUNT(*) AS n FROM visitor_profiles') || {}).n;
+  await b.post('/privacidad/preferencias', { respuesta: 'no' });
+  assert.equal(b.jar.jv, 'no');
+  await b.get('/servicios');
+  assert.equal((g('SELECT COUNT(*) AS n FROM visitor_profiles') || {}).n, nb);
+  assert.equal((await a.post('/privacidad/preferencias', {})).status, 400, 'no answer, no change');
+  assert.ok(g('SELECT id FROM visitor_profiles WHERE id = ?', p.id));
+  const del = await a.post('/privacidad/preferencias/borrar');
+  assert.equal(del.status, 302);
+  assert.equal(a.jar.jv, 'no');
+  assert.equal(g('SELECT id FROM visitor_profiles WHERE id = ?', p.id), undefined);
+  assert.equal((g('SELECT COUNT(*) AS n FROM visitor_events WHERE profile_id = ?', p.id) || {}).n, 0);
+  assert.doesNotMatch(await (await law.get('/admin/clientes/' + uid)).text(), /Cómo llegó/);
+  // Old details go after 90 days.
+  const { run } = require('../src/db'), old = new Date(Date.now() - 100 * 864e5).toISOString();
+  const k = run('INSERT INTO visitor_profiles (key, created_at, last_at, visits) VALUES (?,?,?,1)', 'old-' + Date.now(), old, old).id;
+  run("INSERT INTO visitor_events (profile_id, visit, at, kind, key) VALUES (?,1,?,'page','/')", k, old);
+  vp.prune();
+  assert.equal(g('SELECT id FROM visitor_profiles WHERE id = ?', k), undefined);
+  // The privacy policy explains it in every language.
+  for (const hl of ['es', 'en', 'de']) assert.match(await (await fetch(base + '/privacidad?hl=' + hl)).text(), /id="perfil"/, hl);
+});
+
 test('consulta descontada: a paid consultation comes off the first payment of the next case hired, once', async () => {
   const pay = require('../src/pay');
   const firm = require('../config/firm');

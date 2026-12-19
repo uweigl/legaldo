@@ -6,7 +6,7 @@
 <% if (!slimFoot) { %><%- include('paisaje') %><% } %>
 <footer class="site-footer<%= locals.user ? " is-in" : "" %><%= slimFoot ? ' foot-slim' : '' %><%= quietFoot ? ' foot-quiet' : '' %>">
   <% if (quietFoot) { %>
-  <p class="wrap foot-quiet-line"><span>© <%= year %> <%= firm.name %></span> <a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a> <a href="/privacidad"><%= tr('Privacidad', 'Privacy', 'Datenschutz') %></a> <a href="/terminos"><%= tr('Términos', 'Terms', 'Nutzungsbedingungen') %></a></p>
+  <p class="wrap foot-quiet-line"><span>© <%= year %> <%= firm.name %></span> <a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a> <a href="/privacidad"><%= tr('Privacidad', 'Privacy', 'Datenschutz') %></a> <% if (!(locals.user && user.role === 'admin')) { %><a href="/privacidad/preferencias"><%= tr('Preferencias', 'Preferences', 'Einstellungen') %></a> <% } %><a href="/terminos"><%= tr('Términos', 'Terms', 'Nutzungsbedingungen') %></a></p>
   <% } %>
   <% if (!slimFoot && !quietFoot) { %>
   <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
@@ -70,6 +70,7 @@
         <li><a href="/seguridad"><%= tr('Seguridad', 'Security', 'Sicherheit') %></a></li>
         <li><a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a></li>
         <li><a href="/privacidad"><%= tr('Política de privacidad', 'Privacy policy', 'Datenschutzerklärung') %></a></li>
+        <li><a href="/privacidad/preferencias"><%= tr('Preferencias de privacidad', 'Privacy preferences', 'Datenschutz-Einstellungen') %></a></li>
         <li><a href="/terminos"><%= tr('Términos de servicio', 'Terms of service', 'Nutzungsbedingungen') %></a></li>
       </ul></details>
     </div>

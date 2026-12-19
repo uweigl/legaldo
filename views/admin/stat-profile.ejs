@@ -1,0 +1,31 @@
+<%- include('../partials/top') %>
+<%# One visitor profile (src/visitor-profiles.js timeline): only for visitors who accepted on the banner. %>
+<% const p = t.profile;
+   const goalName = { intake: tr('Abrió el formulario', 'Opened the form'), case: tr('Envió un caso', 'Sent a case'), consult: tr('Reservó una consulta', 'Booked a consultation'), leo: tr('Escribió a Leo', 'Wrote to Leo'), account: tr('Creó su cuenta', 'Created an account'), whatsapp: tr('Tocó WhatsApp', 'Tapped WhatsApp'), phone: tr('Tocó el teléfono', 'Tapped the phone'), email: tr('Tocó el correo', 'Tapped email') };
+   const devName = { phone: tr('teléfono', 'phone'), tablet: 'tablet', computer: tr('computadora', 'computer') }; %>
+<section class="wrap section vp-page">
+  <p><a href="/admin/estadisticas?ver=perfiles">← <%= tr('Perfiles', 'Profiles') %></a></p>
+  <h1><%= p.user_name || tr('Visitante ' + p.id, 'Visitor ' + p.id) %></h1>
+  <p class="cl-facts ux6-who">
+    <span>📅 <%= tr('Primera visita', 'First visit') %> <%= fmtDate(p.created_at) %></span>
+    <span>🧭 <%= p.first_src || tr('directo', 'direct') %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
+    <span>👀 <%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %></span>
+    <% if (p.user_id) { %><span>👤 <a href="/admin/clientes/<%= p.user_id %>"><%= tr('Ver la ficha del cliente', 'Open the client page') %></a></span><% } %>
+  </p>
+  <% if (!t.visits.length) { %><p class="hint"><%= tr('El detalle de las visitas ya se borró (90 días).', 'The visit details have been deleted (90 days).') %></p><% } %>
+  <ol class="vp-visits">
+    <% t.visits.forEach((v) => { %>
+    <li class="panel">
+      <h2><%= tr('Visita', 'Visit') %> <%= v.n %> · <%= fmtDateTime(v.at) %></h2>
+      <p class="hint"><%= v.src || tr('directo', 'direct') %><%= v.camp ? ' / ' + v.camp : '' %><%= v.device ? ' · ' + (devName[v.device] || v.device) : '' %><%= v.lang ? ' · ' + v.lang.toUpperCase() : '' %></p>
+      <% if (v.pages.length) { %>
+      <ol class="vp-pages"><% v.pages.forEach((pg) => { %><li><span class="st-path"><%= pg.path %></span><% if (pg.secs != null) { %> <span class="hint"><%= pg.secs < 60 ? pg.secs + ' s' : Math.round(pg.secs / 60) + ' min' %><%= pg.scroll != null ? ' · ' + pg.scroll + '%' : '' %></span><% } %></li><% }) %></ol>
+      <% } %>
+      <% if (v.searches.length) { %><p>🔎 <%= v.searches.join(' · ') %></p><% } %>
+      <% if (v.goals.length) { %><p>✅ <%= v.goals.map((g) => goalName[g] || g).join(' · ') %></p><% } %>
+    </li>
+    <% }) %>
+  </ol>
+  <p class="hint"><%= tr('Solo existe porque la persona aceptó en su navegador que recordemos sus visitas; puede borrarlo cuando quiera. Dentro de la Oficina Digital solo se anota «/portal». El detalle se borra a los 90 días.', 'This exists only because the person accepted in their browser that we remember their visits; they can delete it at any time. Inside the Digital Office only “/portal” is noted. The detail is deleted after 90 days.') %></p>
+</section>
+<%- include('../partials/bottom') %>

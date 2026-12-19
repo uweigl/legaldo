@@ -437,11 +437,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (rd !== mine) { abroad.querySelector('span').textContent = abroad.dataset.text.replace('{local}', mine).replace('{rd}', rd); abroad.hidden = false; }
   }
 
+  // The visitor-profile question (views/partials/visit-consent.ejs): answered in place, the page stays where it is
+  const consent = document.querySelector('[data-consent]');
+  if (consent && window.fetch) consent.querySelectorAll('form').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    fetch(f.action, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'x-consent': '1' }, body: new URLSearchParams(new FormData(f)) })
+      .then((r) => { if (r.ok) consent.remove(); else f.submit(); }, () => f.submit());
+  }));
+
   // A device set to English or German is offered that site once
   const devLang = (navigator.language || '').slice(0, 2).toLowerCase();
   const offer = document.querySelector('[data-lang-offer="' + devLang + '"]');
   // One notice at a time: the offer waits while another notice (national day, a call, a plan task) is showing
-  if (offer && !store.get('ld-lang-offer') && !document.querySelector('.patria-day, .call-banner, .plan-strip')) {
+  if (offer && !store.get('ld-lang-offer') && !document.querySelector('.patria-day, .call-banner, .plan-strip, .consent')) {
     offer.hidden = false;
     offer.querySelector('.x').addEventListener('click', () => { store.set('ld-lang-offer', 1); offer.hidden = true; });
     offer.querySelector('a').addEventListener('click', () => store.set('ld-lang-offer', 1));

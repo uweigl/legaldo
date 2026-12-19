@@ -574,7 +574,7 @@ r.post('/respaldo/descargar', async (req, res, next) => {
 // Estadísticas (src/site-stats.js): visitors, pages, sources, speed and the firm's key numbers over time,
 // for the last 7, 30, 90 or 365 days against the period before; the daily numbers download as CSV.
 const STAT_DAYS = [7, 30, 90, 365];
-const STAT_TABS = ['resumen', 'visitantes', 'comportamiento', 'leo', 'servicios', 'casos', 'buscadores', 'velocidad'];
+const STAT_TABS = ['resumen', 'visitantes', 'comportamiento', 'perfiles', 'leo', 'servicios', 'casos', 'buscadores', 'velocidad'];
 // Helpers shared by the Estadísticas tabs (views/admin/stats*.ejs).
 function statHelpers(res) {
   const { tr, lang } = res.locals;
@@ -599,7 +599,7 @@ r.get('/estadisticas', (req, res) => {
   const ver = STAT_TABS.includes(req.query.ver) ? req.query.ver : 'resumen';
   const st = require('../site-stats'), tr = res.locals.tr;
   const t = ver === 'resumen' ? replyTimes(days) : { median: null, n: 0 };
-  const tabs = [['resumen', '📈', tr('Resumen', 'Overview')], ['visitantes', '👥', tr('Visitantes', 'Visitors')], ['comportamiento', '🧭', tr('Comportamiento', 'Behaviour')], ['leo', '🦉', 'Leo'], ['servicios', '⚖️', tr('Servicios', 'Services')],
+  const tabs = [['resumen', '📈', tr('Resumen', 'Overview')], ['visitantes', '👥', tr('Visitantes', 'Visitors')], ['comportamiento', '🧭', tr('Comportamiento', 'Behaviour')], ['perfiles', '🪪', tr('Perfiles', 'Profiles')], ['leo', '🦉', 'Leo'], ['servicios', '⚖️', tr('Servicios', 'Services')],
     ['casos', '📂', tr('Casos', 'Cases')], ['buscadores', '🔎', tr('Buscadores e IA', 'Search and AI')], ['velocidad', '⚡', tr('Velocidad', 'Speed')]];
   res.render('admin/stats', {
     title: tr('Estadísticas', 'Statistics'), rep: st.report(days), periods: STAT_DAYS, ver, tabs,
@@ -607,9 +607,15 @@ r.get('/estadisticas', (req, res) => {
     reply: t.median == null ? null : hoursText(t.median, tr), replyN: t.n,
     live: ver === 'resumen' ? st.liveNow() : null, goals: ver === 'resumen' ? st.goals() : null,
     beh: ['visitantes', 'comportamiento'].includes(ver) ? require('../site-insights').behaviour(days) : null, lt: ver === 'leo' ? require('../site-insights').leoTopics(days) : null,
-    svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null,
+    svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null, vpr: ver === 'perfiles' ? require('../visitor-profiles').report(days) : null,
     ...viewHelpers(res),
   });
+});
+// One visitor profile's visits (only visitors who accepted; src/visitor-profiles.js).
+r.get('/estadisticas/perfil/:id', (req, res, next) => {
+  const t = require('../visitor-profiles').timeline(Number(req.params.id));
+  if (!t) return next();
+  res.render('admin/stat-profile', { title: res.locals.tr('Perfil de visitas', 'Visit profile'), t, S: statHelpers(res), ...viewHelpers(res) });
 });
 r.post('/estadisticas/metas', (req, res) => {
   const st = require('../site-stats');
@@ -865,6 +871,7 @@ r.get('/clientes/:id', (req, res, next) => {
   res.render('admin/client', {
     title: u.name, u, cs, services, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
     refBy: require('../referrals').recommendedBy(u.id), companies: require('../companies').forUser(u.id), refs: require('../referrals').recommended(u.id),
+    arrived: require('../visitor-profiles').forUser(u.id),
     ...viewHelpers(res),
   });
 });

@@ -38,6 +38,8 @@ const cookieOpts = (extra = {}) => ({ httpOnly: true, sameSite: 'lax', secure: P
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
 function createSession(res, userId) {
+  // A browser that accepted visitor profiles: the profile becomes this account's (a lawyer's is deleted).
+  try { const req = res.req; const u = require('./db').get('SELECT role FROM users WHERE id = ?', userId); if (req && u) require('./visitor-profiles').link(req, userId, u.role); } catch (e) { console.error('[visitor profiles]', e.message); }
   const token = crypto.randomBytes(32).toString('hex');
   const expires = new Date(Date.now() + SESSION_DAYS * 864e5);
   run('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)', sha256(token), userId, expires.toISOString());

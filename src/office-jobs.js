@@ -109,6 +109,7 @@ function start() {
   const run1 = () => {
     try { tick(); } catch (e) { console.error('[leo office]', e.message); }
     try { require('./site-stats').prune(); } catch (e) { console.error('[site stats]', e.message); }
+    try { require('./visitor-profiles').prune(); } catch (e) { console.error('[visitor profiles]', e.message); }
     try { require('./leo-chats').prune(); } catch (e) { console.error('[leo chats]', e.message); }
   };
   setTimeout(run1, 20e3).unref();

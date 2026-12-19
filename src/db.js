@@ -363,6 +363,34 @@ db.exec(`CREATE TABLE IF NOT EXISTS stat_goals (
   set_at TEXT NOT NULL,
   PRIMARY KEY (month, metric)
 )`);
+// Visitor profiles, only for visitors who accepted (src/visitor-profiles.js): one random ID in the first-party
+// cookie jv; its hash is the key. Events are the visits, pages, reading, searches and goals; deleted after 90 days.
+db.exec(`CREATE TABLE IF NOT EXISTS visitor_profiles (
+  id INTEGER PRIMARY KEY,
+  key TEXT NOT NULL UNIQUE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TEXT NOT NULL,
+  last_at TEXT NOT NULL,
+  visits INTEGER NOT NULL DEFAULT 0,
+  pages INTEGER NOT NULL DEFAULT 0,
+  first_src TEXT, first_camp TEXT, first_page TEXT, device TEXT, lang TEXT,
+  linked_at TEXT, visits_at_account INTEGER,
+  case_summary TEXT
+)`);
+db.exec(`CREATE TABLE IF NOT EXISTS visitor_events (
+  id INTEGER PRIMARY KEY,
+  profile_id INTEGER NOT NULL REFERENCES visitor_profiles(id) ON DELETE CASCADE,
+  visit INTEGER NOT NULL,
+  at TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  key TEXT NOT NULL DEFAULT '',
+  secs INTEGER,
+  scroll INTEGER
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS visitor_events_profile ON visitor_events (profile_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS visitor_events_at ON visitor_events (at)');
+db.exec('CREATE INDEX IF NOT EXISTS visitor_profiles_user ON visitor_profiles (user_id)');
+db.exec('CREATE INDEX IF NOT EXISTS visitor_profiles_last ON visitor_profiles (last_at)');
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

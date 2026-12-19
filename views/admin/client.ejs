@@ -152,6 +152,25 @@
         <% } %>
       </section>
 
+      <% if (arrived) { %>
+      <%# Cómo llegó (src/visitor-profiles.js): only when the person accepted visitor profiles in their browser %>
+      <section class="panel cl-arrived" id="como-llego">
+        <h2><%= tr('Cómo llegó', 'How they arrived') %></h2>
+        <ul class="cl-arr">
+          <li><span><%= tr('Primera visita', 'First visit') %></span> <strong><%= fmtDate(arrived.firstAt) %></strong></li>
+          <li><span><%= tr('Llegó por', 'Arrived through') %></span> <strong><%= arrived.src || tr('directo', 'direct') %><%= arrived.camp ? ' · ' + arrived.camp : '' %></strong></li>
+          <% if (arrived.page) { %><li><span><%= tr('Primera página', 'First page') %></span> <strong><%= arrived.page %></strong></li><% } %>
+          <% if (arrived.visitsBefore != null) { %><li><span><%= tr('Visitas antes de la cuenta', 'Visits before the account') %></span> <strong><%= arrived.visitsBefore %></strong></li><% } %>
+          <% if (arrived.summary) { %><li><span><%= tr('Del primer clic al caso', 'From first click to case') %></span> <strong><%= arrived.summary.days < 1 ? tr('el mismo día', 'the same day') : tr(Math.round(arrived.summary.days) + ' días', Math.round(arrived.summary.days) + ' days') %>, <%= arrived.summary.visits === 1 ? tr('1 visita', '1 visit') : tr(arrived.summary.visits + ' visitas', arrived.summary.visits + ' visits') %></strong></li><% } %>
+        </ul>
+        <% if (arrived.summary && arrived.summary.pages.length) { %>
+        <h3 class="cl-arr-h"><%= tr('Lo que leyó antes de enviar el caso', 'What they read before sending the case') %></h3>
+        <ol class="cl-arr-pages"><% arrived.summary.pages.forEach((pg) => { %><li><%= pg %></li><% }) %></ol>
+        <% } %>
+        <% arrived.profiles.filter((p) => p.events).forEach((p) => { %><p><a href="/admin/estadisticas/perfil/<%= p.id %>"><%= tr('Ver sus visitas', 'See their visits') %> →</a></p><% }) %>
+        <p class="hint"><%= tr('Solo porque aceptó en su navegador que recordemos sus visitas. El detalle se borra a los 90 días.', 'Only because they accepted in their browser that we remember their visits. The detail is deleted after 90 days.') %></p>
+      </section>
+      <% } %>
       <section class="panel" id="nota">
         <h2>🔒 <%= tr('Nota sobre el cliente', 'Note about the client') %></h2>
         <form method="post" action="/admin/clientes/<%= u.id %>/notas" class="stack">

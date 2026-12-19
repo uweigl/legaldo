@@ -1,0 +1,47 @@
+<%# Estadísticas → Perfiles (src/visitor-profiles.js report): only visitors who accepted on the banner. %>
+<% const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
+   const answered = vpr.consent.yes + vpr.consent.no;
+   const goalName = { intake: tr('formulario', 'form'), case: tr('caso', 'case'), consult: tr('consulta', 'consultation'), leo: 'Leo', account: tr('cuenta', 'account'), whatsapp: 'WhatsApp', phone: tr('teléfono', 'phone'), email: tr('correo', 'email') };
+   const distRows = ['1', '2', '3-4', '5-9', '10+'].filter((k) => vpr.dist[k]).map((k) => ({ key: k, n: vpr.dist[k] })); %>
+<section class="panel">
+  <h2><%= tr('Quiénes aceptaron', 'Who accepted') %></h2>
+  <ul class="st-kpis">
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Aceptaron el perfil', 'Accepted a profile') %></span><strong><%= pct(vpr.consent.yes, answered) %></strong><small><%= S.N(vpr.consent.yes) %> <%= tr('sí', 'yes') %> · <%= S.N(vpr.consent.no) %> <%= tr('no', 'no') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Perfiles con visitas', 'Profiles with visits') %></span><strong><%= S.N(vpr.active) %></strong><small><%= S.N(vpr.fresh) %> <%= tr('nuevos', 'new') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Volvieron en 7 días', 'Came back within 7 days') %></span><strong><%= vpr.back7 ? pct(vpr.back7.n, vpr.back7.of) : '–' %></strong><small><%= vpr.back7 ? S.N(vpr.back7.n) + ' / ' + S.N(vpr.back7.of) : tr('todavía no', 'not yet') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Volvieron en 30 días', 'Came back within 30 days') %></span><strong><%= vpr.back30 ? pct(vpr.back30.n, vpr.back30.of) : '–' %></strong><small><%= vpr.back30 ? S.N(vpr.back30.n) + ' / ' + S.N(vpr.back30.of) : tr('todavía no', 'not yet') %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('Del primer clic al caso', 'From first click to case') %></span><strong><%= vpr.toCase.n ? S.days(vpr.toCase.days) : '–' %></strong><small><%= vpr.toCase.n ? tr(vpr.toCase.visits + ' visitas (mediana), ' + vpr.toCase.n + ' casos', vpr.toCase.visits + ' visits (median), ' + vpr.toCase.n + ' cases') : tr('todavía no', 'not yet') %></small></li>
+  </ul>
+  <p class="hint"><%= tr('Solo cuentan quienes dijeron que sí en el aviso; los totales de las otras pestañas cuentan a todos. «Volvieron» mira solo perfiles con al menos 7 o 30 días.', 'Only those who said yes on the banner count here; the totals in the other tabs count everyone. “Came back” looks only at profiles at least 7 or 30 days old.') %></p>
+</section>
+
+<div class="st-two">
+  <section class="panel">
+    <h2><%= tr('Visitas por perfil', 'Visits per profile') %></h2>
+    <% if (!distRows.length) { %><p class="hint"><%= tr('Todavía nada.', 'Nothing yet.') %></p><% } else { %>
+    <ol class="st-list"><% S.list(distRows, (k) => k === '1' ? tr('1 visita', '1 visit') : tr(k + ' visitas', k + ' visits')).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol><% } %>
+  </section>
+  <section class="panel">
+    <h2><%= tr('Páginas que leyeron quienes enviaron un caso', 'Pages read by those who sent a case') %></h2>
+    <% if (!vpr.cases || !vpr.pages.length) { %><p class="hint"><%= tr('Aparece cuando un perfil envíe un caso en este periodo.', 'Shows once a profile sends a case in this period.') %></p><% } else { %>
+    <table class="st-tbl">
+      <thead><tr><th><%= tr('Página', 'Page') %></th><th><%= tr('Enviaron caso', 'Sent a case') %></th><th><%= tr('No enviaron', 'Did not') %></th></tr></thead>
+      <tbody><% vpr.pages.forEach((r) => { %><tr><td class="st-path"><%= r.path %></td><td><%= Math.round(r.yes * 100) %>%</td><td><%= Math.round(r.no * 100) %>%</td></tr><% }) %></tbody>
+    </table>
+    <p class="hint"><%= tr('La parte de cada grupo que abrió la página. Una página que leen mucho más quienes envían un caso suele ayudar a decidir.', 'The share of each group that opened the page. A page read much more by those who send a case usually helps people decide.') %></p><% } %>
+  </section>
+</div>
+
+<section class="panel">
+  <h2><%= tr('Perfiles recientes', 'Recent profiles') %></h2>
+  <% if (!vpr.recent.length) { %><p class="hint"><%= tr('Ningún visitante ha aceptado todavía en este periodo.', 'No visitor has accepted yet in this period.') %></p><% } else { %>
+  <ul class="vp-list">
+    <% vpr.recent.forEach((p) => { %>
+    <li>
+      <a href="/admin/estadisticas/perfil/<%= p.id %>"><strong><%= p.user_name || tr('Visitante ' + p.id, 'Visitor ' + p.id) %></strong></a>
+      <span><%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %> · <%= p.pages === 1 ? tr('1 página', '1 page') : tr(p.pages + ' páginas', p.pages + ' pages') %> · <%= p.first_src || tr('directo', 'direct') %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
+      <span class="hint"><%= tr('Última visita', 'Last visit') %> <%= fmtDateTime(p.last_at) %><% if (p.goals) { %> · <%= p.goals.split(',').map((g) => goalName[g] || g).join(', ') %><% } %></span>
+    </li>
+    <% }) %>
+  </ul><% } %>
+</section>
