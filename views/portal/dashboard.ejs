@@ -75,11 +75,7 @@
     </section>
     <% } %>
     <%# Install the Oficina Digital as an app (hidden inside the installed app itself: html.is-app) %>
-    <section class="pd-block pd-appcard" aria-labelledby="pd-app-h">
-      <h2 id="pd-app-h"><span aria-hidden="true">📲</span> <%= tr('Su Oficina en el teléfono', 'Your Office on your phone', 'Ihr Büro auf dem Handy') %></h2>
-      <p><%= tr('Instálela como una app y reciba un aviso cuando haya algo nuevo en su caso.', 'Install it as an app and get a notice when there is something new in your case.', 'Installieren Sie es als App und erhalten Sie eine Benachrichtigung, wenn es in Ihrem Fall etwas Neues gibt.') %></p>
-      <p><a class="btn btn-ghost btn-block" href="/portal/app"><%= tr('Instalar la app', 'Install the app', 'App installieren') %></a></p>
-    </section>
+    <p class="pd-appcard"><a href="/portal/app"><span aria-hidden="true">📲</span> <span><strong><%= tr('Instalar como app', 'Install as an app', 'Als App installieren') %></strong><small><%= tr('Y reciba un aviso cuando haya algo nuevo.', 'And get a notice when there is something new.', 'Und erhalten Sie eine Nachricht, wenn es etwas Neues gibt.') %></small></span> <span aria-hidden="true">→</span></a></p>
     <% if (consultations.length) { %>
     <section id="consultas" class="pd-block">
       <h2><%= tr('Próximas consultas', 'Upcoming consultations', 'Nächste Beratungen') %></h2>

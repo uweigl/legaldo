@@ -4082,7 +4082,13 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 }
 .wrap > .plan-strip { margin: 0.8rem 0 0; }
 .plan-list .plan-done-link { font-size: 0.85rem; color: #1d6b3a; white-space: nowrap; }
-@media (max-width: 700px) { .plan-list li > a .plan-due { align-self: flex-start; padding-top: 0.15rem; } }
+/* Phones: the time goes under the title, so the title keeps the row's width; long titles stop at 3 lines (the full text is on the page it opens). */
+.plan-t strong { font-weight: 600; }
+@media (max-width: 700px) {
+  .plan-list li > a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.6rem; row-gap: 0.1rem; align-items: start; }
+  .plan-list li > a .plan-due { grid-column: 2; font-size: 0.8rem; }
+  .plan-t strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+}
 @media (max-width: 430px) { .secure-strip { font-size: 0.75rem; } .secure-strip .wrap { gap: 0.5rem; padding-block: 0.3rem; } }
 .dash-overview { margin: 0 0 1.5rem; } .dash-overview > summary { font-size: 1.05rem; } .dash-overview[open] > summary { margin-bottom: 0.6rem; }
 .two-col > .col-main, .two-col > .col-side { min-width: 0; }
@@ -5517,10 +5523,12 @@ main:has(.case-office) { background: radial-gradient(120% 60% at 50% 0%, rgba(25
 .leo-parts li, .leo-parts p { overflow-wrap: anywhere; }
 .pd .pd-first .pd-free { text-align: center; }
 /* App card in the dashboard side column; not shown inside the installed app */
-.pd .pd-appcard { margin-top: 1rem; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--paper); border: 1px solid rgba(91, 58, 34, 0.16); box-shadow: 0 10px 22px -18px rgba(60, 38, 8, 0.5); }
-.pd .pd-appcard h2 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-.pd .pd-appcard p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.95rem; }
-.pd .pd-appcard p:last-child { margin: 0; }
+.pd .pd-appcard { margin: 1rem 0 0; }
+.pd .pd-appcard a { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 14px; border: 1px dashed rgba(91, 58, 34, 0.28); color: var(--ink); text-decoration: none; }
+.pd .pd-appcard a:hover { background: var(--paper); border-style: solid; }
+.pd .pd-appcard a > span:first-child { font-size: 1.4rem; }
+.pd .pd-appcard a > span:nth-child(2) { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
+.pd .pd-appcard small { color: var(--muted); font-size: 0.85rem; }
 html.is-app .pd-appcard { display: none; }
 @media (max-width: 420px) {
   html.ts-1 .leo-parts details, html.ts-2 .leo-parts details { padding: 0 0.6rem; }
