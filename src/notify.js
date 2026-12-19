@@ -262,7 +262,18 @@ function notify(to, key, p = {}) {
     console.log(PROD ? `[mail not configured] to=${to} :: ${subject}` : `[mail not configured]\nTo: ${to}\nSubject: ${subject}\n${text}\n`);
     return;
   }
-  transport.sendMail({ from: FROM, to, subject, text }).catch((e) => console.error(`[mail failed] to=${to} :: ${e.message}`));
+  transport.sendMail({ from: FROM, to, subject, text })
+    .then(() => { mailState.lastOk = new Date().toISOString(); })
+    .catch((e) => { mailState.lastFail = { at: new Date().toISOString(), error: String(e.message || e).slice(0, 200) }; console.error(`[mail failed] to=${to} :: ${e.message}`); });
 }
 
-module.exports = { notify, outbox, BASE_URL, mailConfigured: () => Boolean(transport) };
+// For the Despacho's notice: is email set up, and did the latest attempt fail? Kept in memory only (no address,
+// no subject): a restart clears it, and the next email tells again.
+const mailState = { lastOk: null, lastFail: null };
+function mailStatus() {
+  if (!transport) return { configured: false };
+  const failing = Boolean(mailState.lastFail && (!mailState.lastOk || mailState.lastFail.at > mailState.lastOk));
+  return { configured: true, failing, error: failing ? mailState.lastFail.error : null, at: failing ? mailState.lastFail.at : null };
+}
+
+module.exports = { notify, outbox, BASE_URL, mailConfigured: () => Boolean(transport), mailStatus, _mailState: mailState };

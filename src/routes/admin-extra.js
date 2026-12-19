@@ -514,6 +514,7 @@ r.get('/', (req, res) => {
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
     backupDue: require('../backup').due(),
+    mail: require('../notify').mailStatus(),
     title: res.locals.tr('Despacho', 'Firm office'), plan, team,
     replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
     waitingNow: conversations(req.user.id).filter((x) => x.waiting && x.mine).length,

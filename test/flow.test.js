@@ -2206,3 +2206,15 @@ test('lista para reunir sus papeles: printable per service, shares carry the lis
   assert.match(en, /Checklist to gather your papers/);
   assert.equal((await a.get('/servicios/no-existe/lista')).status, 404);
 });
+
+test('despacho: says plainly when emails are not being sent, and when the latest one failed', () => {
+  const n = require('../src/notify');
+  assert.deepEqual(n.mailStatus(), { configured: false }, 'tests run without SMTP');
+  return (async () => {
+    const law = browser();
+    await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+    const page = await (await law.get('/admin')).text();
+    assert.match(page, /Los correos no se están enviando/);
+    assert.match(page, /SMTP_HOST/);
+  })();
+});
