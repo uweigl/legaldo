@@ -1,5 +1,5 @@
-// Oficina Digital icons: on the client's pages every emoji in the rendered HTML becomes a thin line icon
-// (src/icon-paths.js), so the office shows one calm, consistent set however a view or Leo's state wrote it.
+// Line icons: on every page, every emoji in the rendered HTML becomes a thin line icon
+// (src/icon-paths.js), so the site shows one calm, consistent set however a view or Leo's state wrote it.
 // Text marks (✓ ✕ ➤ ☰ © ® ™), country flags and the 1–5 faces of the satisfaction question stay as they are.
 // Inside attributes, <title>, <option> and <textarea> an emoji cannot become a picture, so it is dropped there;
 // Headings (h1–h3) lose their emojis: the words stand alone. <script> and <style> are left untouched. Emojis with no icon here are dropped too.
@@ -8,13 +8,14 @@ const { PATHS } = require('./icon-paths');
 const KEEP = new Set(['✓', '✔', '✕', '✗', '➤', '☰', '©', '®', '™', '😞', '🙁', '😐', '🙂', '😄', '↑', '↓', '↔', '↕']);
 const EMOJI = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
 const OPEN = 'viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
-const OFFICE = /^\/(portal|cuenta|bienvenida|empresa|invitacion|compartidos)(\/|$)/;
 
+const MISSING = new Set();   // emojis with no icon yet (dev aid: icons.MISSING)
 const keyOf = (e) => { const k = e.replace(/\uFE0F/g, ''); return PATHS[k] ? k : [...k][0]; };
 
 // The <svg> for an emoji, or '' when there is none.
 function svg(e) {
   const p = PATHS[keyOf(e)];
+  if (!p && !MISSING.has(e)) { MISSING.add(e); if (process.env.ICONS_DEBUG) console.log('ICON-MISSING', e, JSON.stringify(e)); }
   return p ? `<svg class="ico" ${OPEN}>${p}</svg>` : '';
 }
 
@@ -49,9 +50,9 @@ function swap(html) {
   }).join('');
 }
 
-// Middleware: rendered pages of the Oficina Digital go through swap().
+// Middleware: every rendered page goes through swap() (public site, Oficina Digital and Despacho).
 function office(req, res, next) {
-  if (req.method !== 'GET' || !OFFICE.test(req.path)) return next();
+  if (req.method !== 'GET') return next();
   const render = res.render.bind(res);
   res.render = (view, opts, cb) => {
     if (typeof opts === 'function') { cb = opts; opts = {}; }
@@ -64,4 +65,4 @@ function office(req, res, next) {
   next();
 }
 
-module.exports = { swap, svg, office };
+module.exports = { swap, svg, office, MISSING };
