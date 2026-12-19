@@ -440,7 +440,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // A device set to English or German is offered that site once
   const devLang = (navigator.language || '').slice(0, 2).toLowerCase();
   const offer = document.querySelector('[data-lang-offer="' + devLang + '"]');
-  if (offer && !store.get('ld-lang-offer')) {
+  // One notice at a time: the offer waits while another notice (national day, a call, a plan task) is showing
+  if (offer && !store.get('ld-lang-offer') && !document.querySelector('.patria-day, .call-banner, .plan-strip')) {
     offer.hidden = false;
     offer.querySelector('.x').addEventListener('click', () => { store.set('ld-lang-offer', 1); offer.hidden = true; });
     offer.querySelector('a').addEventListener('click', () => store.set('ld-lang-offer', 1));

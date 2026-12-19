@@ -1,9 +1,14 @@
 </main>
 <%# In the Despacho the footer is one quiet line: the site map and the firm's contact are for clients. %>
 <% const slimFoot = !!user && user.role === 'admin' && /^\/admin/.test(path); %>
+<%# A signed-in client's own pages end calmly: the landscape and one line (the site map is one tap away in the menu). %>
+<% const quietFoot = !!user && user.role !== 'admin' && /^\/(portal|cuenta)(\/|$)/.test(path); %>
 <% if (!slimFoot) { %><%- include('paisaje') %><% } %>
-<footer class="site-footer<%= locals.user ? " is-in" : "" %><%= slimFoot ? ' foot-slim' : '' %>">
-  <% if (!slimFoot) { %>
+<footer class="site-footer<%= locals.user ? " is-in" : "" %><%= slimFoot ? ' foot-slim' : '' %><%= quietFoot ? ' foot-quiet' : '' %>">
+  <% if (quietFoot) { %>
+  <p class="wrap foot-quiet-line"><span>© <%= year %> <%= firm.name %></span> <a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a> <a href="/privacidad"><%= tr('Privacidad', 'Privacy', 'Datenschutz') %></a> <a href="/terminos"><%= tr('Términos', 'Terms', 'Nutzungsbedingungen') %></a></p>
+  <% } %>
+  <% if (!slimFoot && !quietFoot) { %>
   <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
   <div class="wrap footer-grid foot-top">
@@ -37,7 +42,7 @@
     ].map(([id, es, en, de]) => ({ id, name: { es, en, de } }));
     const isAdminUser = !!user && user.role === 'admin';
   %>
-  <% if (!slimFoot) { %>
+  <% if (!slimFoot && !quietFoot) { %>
   <nav class="wrap foot-nav" aria-label="<%= tr('Mapa del sitio', 'Site map', 'Sitemap') %>">
     <div class="foot-col foot-areas">
       <h2><%= tr('Servicios por área', 'Services by area', 'Leistungen nach Rechtsgebiet') %></h2>
@@ -83,10 +88,10 @@
     </div>
   </nav>
   <% } %>
-  <div class="wrap fineprint">
+  <% if (!quietFoot) { %><div class="wrap fineprint">
     <p><%= tr('La información de este sitio es general y no constituye asesoría legal. La relación abogado-cliente inicia cuando la firma confirma su contratación.', 'The information on this site is general and is not legal advice. The attorney-client relationship begins when the firm confirms your engagement.', 'Die Informationen auf dieser Website sind allgemein und stellen keine Rechtsberatung dar. Das Mandatsverhältnis beginnt, wenn die Kanzlei Ihre Beauftragung bestätigt.') %></p>
     <p>© <%= year %> <%= firm.name %> · <%= L(firm.claim) %> 🇩🇴</p>
-  </div>
+  </div><% } %>
 </footer>
 <%
   // Help for page types that src/help.js does not know yet (it would show the catalog or generic steps there).
