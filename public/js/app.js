@@ -4318,3 +4318,45 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   f.addEventListener('change', show);
   show();
 })();
+
+// Despacho header menus ("Más" and the lawyer's account, views/partials/top.ejs): a button opens its panel;
+// Escape, a click outside, opening another menu or the language menu close it. ↓/↑ move through the items.
+(function () {
+  var dds = Array.prototype.slice.call(document.querySelectorAll('[data-dd]'));
+  if (!dds.length) return;
+  var lang = document.querySelector('[data-lang-menu]');
+  function items(dd) { return Array.prototype.slice.call(dd.querySelectorAll('.dd-item')); }
+  function shut(dd, focus) {
+    if (!dd.classList.contains('open')) return;
+    dd.classList.remove('open');
+    var b = dd.querySelector('.dd-btn'); b.setAttribute('aria-expanded', 'false');
+    if (focus) b.focus();
+  }
+  function open(dd) {
+    dds.forEach(function (o) { if (o !== dd) shut(o); });
+    if (lang) lang.open = false;
+    dd.classList.add('open');
+    dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'true');
+  }
+  dds.forEach(function (dd) {
+    var b = dd.querySelector('.dd-btn');
+    b.addEventListener('click', function () { if (dd.classList.contains('open')) shut(dd); else open(dd); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault(); open(dd); var it = items(dd); if (it[0]) it[0].focus();
+    });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); shut(dd, true); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || e.target === b) return;
+      var it = items(dd), i = it.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus();
+    });
+    dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) shut(dd); });
+  });
+  document.addEventListener('click', function (e) { dds.forEach(function (dd) { if (!dd.contains(e.target)) shut(dd); }); });
+  if (lang) lang.addEventListener('toggle', function () { if (lang.open) dds.forEach(function (dd) { shut(dd); }); });
+  var toggle = document.querySelector('.nav-toggle');
+  if (toggle) toggle.addEventListener('click', function () { dds.forEach(function (dd) { shut(dd); }); });
+})();

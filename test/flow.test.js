@@ -2233,3 +2233,21 @@ test('probar el correo: the Despacho shows what is set up, never the password, a
   await client.post('/empezar', intake('mailtest-client@test.local'));
   assert.notEqual((await client.get('/admin/correo')).status, 200, 'not for clients');
 });
+
+test('despacho header: five main links, the rest under "Más", the account under the initials', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const page = await (await law.get('/admin/cobros')).text();
+  const nav = page.slice(page.indexOf('<nav id="nav"'), page.indexOf('</nav>', page.indexOf('<nav id="nav"')));
+  const more = nav.slice(nav.indexOf('id="dd-more"'));
+  const main = nav.slice(0, nav.indexOf('class="dd dd-more"'));
+  for (const href of ['/admin"', '/admin/casos"', '/admin/mensajes"', '/admin/agenda"', '/admin/clientes"']) assert.ok(main.includes('href="' + href), href);
+  for (const href of ['/admin/consultas', '/admin/cobros', '/admin/plantillas', '/admin/respuestas', '/admin/correo', '/admin/respaldo']) assert.ok(more.includes('href="' + href + '"'), href);
+  assert.match(more, /href="\/admin\/cobros" aria-current="page"/, 'the current page is marked inside "Más"');
+  assert.match(nav, /class="dd-btn is-current"/, '"Más" shows that one of its pages is open');
+  const me = page.slice(page.indexOf('class="dd me-dd'), page.indexOf('<button class="nav-toggle"'));
+  assert.match(me, /href="\/cuenta"/);
+  assert.match(me, /href="\/portal\/app"/);
+  assert.match(me, /action="\/salir"/);
+  assert.doesNotMatch(nav, /action="\/salir"/, 'sign-out lives in the account menu');
+});

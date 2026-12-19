@@ -56,17 +56,48 @@
     <%# Signed in: the client's initials, a seal like the lawyer's, mark the office button (and stand beside "Menú" on narrow screens) %>
     <% const meIni = user && user.role !== 'admin' && user.name ? user.name.trim().split(/\s+/).filter((w, i, a) => i === 0 || i === a.length - 1).map((w) => w[0]).join('').toUpperCase() : ''; %>
     <% if (meIni) { %><a class="me-seal-link" href="/portal" aria-label="<%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %>: <%= user.name %><% if (pending) { %> · <%= pending %> <%= tr('pendientes', 'pending', 'offen') %><% } %>" <%- /^\/(portal(?!\/consulta)|cuenta)/.test(path) ? 'aria-current="page"' : '' %>><span class="me-seal" aria-hidden="true"><%= meIni %></span><% if (pending) { %><span class="me-dot" aria-hidden="true"></span><% } %></a><% } %>
+    <% if (user && user.role === 'admin') { const lwIni = String(user.name || user.email || '?').trim().split(/\s+/).filter((w, i, a) => i === 0 || i === a.length - 1).map((w) => w[0]).join('').toUpperCase(); %>
+    <div class="dd me-dd no-print" data-dd>
+      <button class="dd-btn me-dd-btn<%= /^\/(cuenta|portal\/app)/.test(path) ? ' is-current' : '' %>" type="button" aria-expanded="false" aria-controls="dd-me" aria-label="<%= tr('Mi cuenta', 'My account', 'Mein Konto') %>: <%= user.name || user.email %>"><span class="me-seal" aria-hidden="true"><%= lwIni %></span><svg class="dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="dd-panel" id="dd-me">
+        <p class="dd-who"><span class="me-seal" aria-hidden="true"><%= lwIni %></span><span><strong><%= user.name %></strong><small><%= user.email %></small></span></p>
+        <a class="dd-item" href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">👤</span><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
+        <a class="dd-item" href="/portal/app" <%- path === '/portal/app' ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true">📲</span><%= tr('App y avisos', 'App and notices', 'App und Benachrichtigungen') %></a>
+        <form method="post" action="/salir" class="dd-out"><%- csrfField %><button class="dd-item" type="submit"><span class="dd-ico" aria-hidden="true">↪</span><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
+      </div>
+    </div>
+    <% } %>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="nav-toggle-ico" aria-hidden="true">☰</span><span class="nav-toggle-t"><%= tr('Menú', 'Menu', 'Menü') %></span></button>
-    <nav id="nav" class="nav" aria-label="<%= tr('Principal', 'Main', 'Hauptmenü') %>">
+    <nav id="nav" class="nav<%= user && user.role === 'admin' ? ' nav-admin' : '' %>" aria-label="<%= tr('Principal', 'Main', 'Hauptmenü') %>">
       <% if (user && user.role === 'admin') { %>
+        <%# The Despacho's header: the five places a lawyer uses all day (the same as the phone tab bar), then "Más"
+            for the rest; the account menu sits under the lawyer's initials beside the language button. %>
         <a href="/admin" <%- path === '/admin' ? 'aria-current="page"' : '' %>><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a>
         <a href="/admin/casos" <%- path.startsWith('/admin/casos') ? 'aria-current="page"' : '' %>><%= tr('Casos', 'Cases', 'Fälle') %></a>
-        <a href="/admin/mensajes" data-pulse="/admin/pulso.json" data-pulse-sr="<%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %>" <%- /^\/admin\/(mensajes|respuestas)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Mensajes', 'Messages', 'Nachrichten') %><% if (locals.inboxCount) { %> <span class="dot-count dot-inline"><%= inboxCount %><span class="sr-only"> <%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %></span></span><% } %></a>
+        <a href="/admin/mensajes" data-pulse="/admin/pulso.json" data-pulse-sr="<%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %>" <%- /^\/admin\/mensajes/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Mensajes', 'Messages', 'Nachrichten') %><% if (locals.inboxCount) { %> <span class="dot-count dot-inline"><%= inboxCount %><span class="sr-only"> <%= tr('esperan respuesta', 'awaiting reply', 'warten auf Antwort') %></span></span><% } %></a>
         <a href="/admin/agenda" <%- path === '/admin/agenda' ? 'aria-current="page"' : '' %>><%= tr('Agenda', 'Calendar', 'Kalender') %></a>
-        <a href="/admin/consultas" <%- path === '/admin/consultas' ? 'aria-current="page"' : '' %>><%= tr('Consultas', 'Consultations', 'Beratungen') %></a>
-        <a href="/admin/cobros" <%- path === '/admin/cobros' ? 'aria-current="page"' : '' %>><%= tr('Cobros', 'Payments', 'Zahlungen') %></a>
-        <a href="/admin/plantillas" <%- path.startsWith('/admin/plantillas') ? 'aria-current="page"' : '' %>><%= tr('Plantillas', 'Templates', 'Vorlagen') %></a>
         <a href="/admin/clientes" <%- path.startsWith('/admin/clientes') ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
+        <% const moreGroups = [
+             [tr('Día a día', 'Day to day', 'Tagesgeschäft'), [
+               ['/admin/consultas', '📅', tr('Consultas', 'Consultations', 'Beratungen'), (p) => p === '/admin/consultas'],
+               ['/admin/cobros', '💳', tr('Cobros', 'Payments', 'Zahlungen'), (p) => p === '/admin/cobros'],
+               ['/admin/plantillas', '📄', tr('Plantillas', 'Templates', 'Vorlagen'), (p) => p.startsWith('/admin/plantillas')],
+               ['/admin/respuestas', '💬', tr('Respuestas guardadas', 'Saved replies', 'Gespeicherte Antworten'), (p) => p.startsWith('/admin/respuestas')]]],
+             [tr('La firma', 'The firm', 'Die Kanzlei'), [
+               ['/admin/opiniones', '⭐', tr('Opiniones', 'Opinions', 'Bewertungen'), (p) => p.startsWith('/admin/opiniones')],
+               ['/admin/embudo', '📊', tr('Del inicio al cobro', 'From visit to payment', 'Vom Besuch zur Zahlung'), (p) => p.startsWith('/admin/embudo')],
+               ['/admin/respaldo', '💾', tr('Copia de seguridad', 'Backup', 'Datensicherung'), (p) => p.startsWith('/admin/respaldo')],
+               ['/admin/correo', '✉️', tr('Probar el correo', 'Test email', 'E-Mail testen'), (p) => p.startsWith('/admin/correo')],
+               ['/admin/prueba-video', '🎥', tr('Probar videollamadas', 'Test video calls', 'Videoanrufe testen'), (p) => p.startsWith('/admin/prueba-video')]]]];
+           const moreOn = moreGroups.some(([, items]) => items.some((it) => it[3](path))); %>
+        <div class="dd dd-more" data-dd>
+          <button class="dd-btn<%= moreOn ? ' is-current' : '' %>" type="button" aria-expanded="false" aria-controls="dd-more"><%= tr('Más', 'More', 'Mehr') %><svg class="dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dd-panel" id="dd-more">
+            <% moreGroups.forEach(([label, items]) => { %><div class="dd-group"><p class="dd-label"><%= label %></p>
+              <% items.forEach(([href, ico, text, on]) => { %><a class="dd-item" href="<%= href %>" <%- on(path) ? 'aria-current="page"' : '' %>><span class="dd-ico" aria-hidden="true"><%= ico %></span><%= text %></a>
+              <% }) %></div><% }) %>
+          </div>
+        </div>
       <% } else { %>
         <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a>
         <a href="/herramientas" <%- /^\/(herramientas|guias|plantillas|glosario)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Recursos', 'Resources', 'Ressourcen') %></a>
@@ -78,11 +109,6 @@
         <a href="/ingresar" <%- path === '/ingresar' ? 'aria-current="page"' : '' %>><%= tr('Oficina Digital', 'Digital Office', 'Digitales Büro') %></a>
         <a class="btn btn-small" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
         <% } %>
-      <% } %>
-      <% if (user && user.role === 'admin') { %>
-        <a href="/portal/app" <%- path === '/portal/app' ? 'aria-current="page"' : '' %> data-tip="<%= tr('Instale el Despacho en su teléfono o computadora y reciba avisos de casos nuevos, mensajes y pagos.', 'Install the Firm office on your phone or computer and get notices of new cases, messages and payments.', 'Installieren Sie die Kanzlei auf Handy oder Computer und erhalten Sie Benachrichtigungen zu neuen Fällen, Nachrichten und Zahlungen.') %>">📲 <%= tr('Avisos', 'Notices', 'Benachrichtigungen') %></a>
-        <a href="/cuenta" <%- path === '/cuenta' ? 'aria-current="page"' : '' %>><%= tr('Mi cuenta', 'My account', 'Mein Konto') %></a>
-        <form method="post" action="/salir" class="inline"><%- csrfField %><button class="link" type="submit"><%= tr('Salir', 'Sign out', 'Abmelden') %></button></form>
       <% } %>
     </nav>
   </div>
