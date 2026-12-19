@@ -27,8 +27,8 @@
 <section class="wrap section ux5 ux5-dash">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1><%= hi %>, <%= user.name %> <span class="wave" aria-hidden="true">👋</span></h1>
-  <% if (locals.mail && !mail.configured) { %><p class="notice bk-due mail-off">✉️ <strong><%= tr('Los correos no se están enviando.', 'Emails are not being sent.') %></strong> <%= tr('Falta configurar el envío (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS y MAIL_FROM en los secretos del servidor). Hasta entonces no llegan los códigos para ingresar, los cambios de contraseña, las invitaciones ni los avisos a los clientes; los avisos de la app sí.', 'Sending is not set up yet (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM in the server secrets). Until then sign-in codes, password resets, invitations and client notices do not arrive; app notices do.') %></p>
-  <% } else if (locals.mail && mail.failing) { %><p class="notice bk-due mail-off">✉️ <strong><%= tr('El último correo no se pudo enviar.', 'The latest email could not be sent.') %></strong> <%= tr('El servidor de correo respondió:', 'The mail server replied:') %> <code><%= mail.error %></code></p><% } %>
+  <% if (locals.mail && !mail.configured) { %><p class="notice bk-due mail-off">✉️ <strong><%= tr('Los correos no se están enviando.', 'Emails are not being sent.') %></strong> <%= tr('Falta configurar el envío (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS y MAIL_FROM en los secretos del servidor). Hasta entonces no llegan los códigos para ingresar, los cambios de contraseña, las invitaciones ni los avisos a los clientes; los avisos de la app sí.', 'Sending is not set up yet (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and MAIL_FROM in the server secrets). Until then sign-in codes, password resets, invitations and client notices do not arrive; app notices do.') %> <a href="/admin/correo"><%= tr('Probar el correo', 'Test email') %> →</a></p>
+  <% } else if (locals.mail && mail.failing) { %><p class="notice bk-due mail-off">✉️ <strong><%= tr('El último correo no se pudo enviar.', 'The latest email could not be sent.') %></strong> <%= tr('El servidor de correo respondió:', 'The mail server replied:') %> <code><%= mail.error %></code> <a href="/admin/correo"><%= tr('Probar el correo', 'Test email') %> →</a></p><% } %>
   <% if (locals.backupDue) { %><p class="notice bk-due">💾 <%= tr('No hay una copia de seguridad de los últimos 7 días.', 'There is no backup from the last 7 days.') %> <a href="/admin/respaldo"><%= tr('Descargar una ahora', 'Download one now') %> →</a></p><% } %>
   <% const planLeft = plan.main.length + plan.agenda.filter((t) => !t.past).length; %>
   <%- include('../partials/guide', { small: true, pose: planLeft ? 'guia' : 'fiesta', say: planLeft
@@ -119,6 +119,7 @@
         <a class="btn btn-ghost" href="/admin/cobros">💵 <%= tr('Cobros', 'Payments') %></a>
         <a class="btn btn-ghost" href="/admin/opiniones">⭐ <%= tr('Opiniones', 'Opinions') %></a>
         <a class="btn btn-ghost" href="/admin/respaldo">💾 <%= tr('Copia de seguridad', 'Backup') %></a>
+        <a class="btn btn-ghost" href="/admin/correo">✉️ <%= tr('Probar el correo', 'Test email') %></a>
         <a class="btn btn-ghost" href="/admin/prueba-video">🎥 <%= tr('Probar videollamadas', 'Test video calls') %></a>
       </p>
     </aside>

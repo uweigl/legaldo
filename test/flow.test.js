@@ -2218,3 +2218,18 @@ test('despacho: says plainly when emails are not being sent, and when the latest
     assert.match(page, /SMTP_HOST/);
   })();
 });
+
+test('probar el correo: the Despacho shows what is set up, never the password, and says when sending is off', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const page = await (await law.get('/admin/correo')).text();
+  assert.match(page, /Probar el correo/);
+  assert.match(page, /SMTP_USER/);
+  assert.match(page, /action="\/admin\/correo\/probar"/);
+  const r = await law.post('/admin/correo/probar', {});
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /no está configurado/);
+  const client = browser();
+  await client.post('/empezar', intake('mailtest-client@test.local'));
+  assert.notEqual((await client.get('/admin/correo')).status, 200, 'not for clients');
+});

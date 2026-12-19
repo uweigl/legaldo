@@ -6224,3 +6224,11 @@ html.scan-open, html.scan-open body { overflow: hidden; }
 /* Catalog and area rows: the dot before the time only when it follows on the same line */
 .cat-meta .dot, .a2-meta .dot { display: none; }
 .cat-meta .adv, .a2-meta .adv { font-weight: 400; }
+/* Probar el correo (/admin/correo) */
+.ml-ok { border-left: 4px solid #2e7d4f; }
+.ml-bad { border-left: 4px solid var(--coral); }
+.ml-page code { overflow-wrap: anywhere; }
+.ml-set { display: grid; gap: 0.35rem; margin: 0.6rem 0 1rem; }
+.ml-set > div { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; border-bottom: 1px solid var(--line); padding: 0.3rem 0; }
+.ml-set dt { min-width: 7.5rem; margin: 0; }
+.ml-set dd { margin: 0; overflow-wrap: anywhere; }

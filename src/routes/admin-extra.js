@@ -541,6 +541,19 @@ r.get('/', (req, res) => {
 });
 
 // Copia de seguridad (src/backup.js): the whole database and every document in one ZIP, downloaded by a lawyer.
+// Probar el correo: what is set up for sending (never the password) and a button that sends a test to the lawyer.
+r.get('/correo', (req, res) => {
+  const n = require('../notify');
+  res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), result: null,
+    smtp: { host: process.env.SMTP_HOST || '', port: process.env.SMTP_PORT || '', user: process.env.SMTP_USER || '', from: process.env.MAIL_FROM || '' }, ...viewHelpers(res) });
+});
+r.post('/correo/probar', async (req, res, next) => {
+  try {
+    const n = require('../notify');
+    const result = await n.sendTest(req.user.email);
+    res.render('admin/mail', { title: res.locals.tr('Probar el correo', 'Test email'), mail: n.mailStatus(), result, to: req.user.email, smtp: { ...result.settings, from: process.env.MAIL_FROM || '' }, ...viewHelpers(res) });
+  } catch (e) { next(e); }
+});
 r.get('/respaldo', (req, res) => {
   const b = require('../backup');
   res.render('admin/backup', { title: res.locals.tr('Copia de seguridad', 'Backup'), size: b.size(), last: b.last(), history: b.history(), remindDays: b.REMIND_DAYS, ...viewHelpers(res) });

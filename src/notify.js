@@ -276,4 +276,22 @@ function mailStatus() {
   return { configured: true, failing, error: failing ? mailState.lastFail.error : null, at: failing ? mailState.lastFail.at : null };
 }
 
-module.exports = { notify, outbox, BASE_URL, mailConfigured: () => Boolean(transport), mailStatus, _mailState: mailState };
+// Despacho → Probar el correo: send one plain test email now and wait for the mail server's answer, so the lawyer
+// sees on screen whether sending works and, if not, the server's own reason. No case details, no amounts.
+async function sendTest(to) {
+  const settings = { host: process.env.SMTP_HOST || '', port: Number(process.env.SMTP_PORT) || 587, user: process.env.SMTP_USER || '', from: FROM };
+  if (!transport) return { ok: false, configured: false, settings };
+  try {
+    await transport.verify();
+    const info = await transport.sendMail({ from: FROM, to, subject: `${firm.name}: prueba de correo / test email`,
+      text: `Este es un correo de prueba enviado desde el Despacho de ${firm.name}. Si lo recibe, los avisos por correo funcionan.\n\nThis is a test email sent from the ${firm.name} firm office. If you received it, email notices work.\n\n${BASE_URL}` });
+    mailState.lastOk = new Date().toISOString();
+    return { ok: true, configured: true, settings, response: String(info.response || '').slice(0, 200), accepted: (info.accepted || []).length > 0 };
+  } catch (e) {
+    const error = String(e.message || e).slice(0, 300);
+    mailState.lastFail = { at: new Date().toISOString(), error };
+    return { ok: false, configured: true, settings, error, code: e.code || null, responseCode: e.responseCode || null };
+  }
+}
+
+module.exports = { notify, outbox, BASE_URL, mailConfigured: () => Boolean(transport), mailStatus, sendTest, _mailState: mailState };

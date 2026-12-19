@@ -1,0 +1,52 @@
+<%- include('../partials/top') %>
+<%# Probar el correo (GET /admin/correo, POST /admin/correo/probar; src/notify.js sendTest). Never shows the password. %>
+<%
+  // What the mail server's answer usually means, in plain words. Checked in order; the first match wins.
+  const hint = (r) => {
+    const e = String((r && r.error) || '') + ' ' + String((r && r.code) || '') + ' ' + String((r && r.responseCode) || '');
+    if (/EAUTH|535|534|authentication|username and password|invalid login/i.test(e)) return tr('El servidor no aceptó el usuario o la clave. En Brevo (SMTP y API → SMTP) copie el «Login» que termina en @smtp-brevo.com para SMTP_USER y genere una clave nueva para SMTP_PASS.', 'The server did not accept the login or the key. In Brevo (SMTP & API → SMTP) copy the “Login” ending in @smtp-brevo.com for SMTP_USER and generate a new key for SMTP_PASS.');
+    if (/sender|from address|not verified|not allowed to send|unauthori[sz]ed/i.test(e)) return tr('El remitente no está aprobado. En Brevo verifique el dominio juris.do y añada el remitente de MAIL_FROM.', 'The sender is not approved. In Brevo, verify the juris.do domain and add the MAIL_FROM sender.');
+    if (/activat|suspend|account/i.test(e)) return tr('Brevo todavía no permite enviar desde esta cuenta. Complete el perfil de la cuenta en Brevo o escriba a su soporte.', 'Brevo does not allow sending from this account yet. Complete the account profile in Brevo or write to its support.');
+    if (/ETIMEDOUT|ECONNREFUSED|ECONNECTION|ESOCKET|ENOTFOUND|EDNS|timeout|getaddrinfo/i.test(e)) return tr('No se pudo conectar con el servidor de correo. Revise SMTP_HOST (smtp-relay.brevo.com) y SMTP_PORT (587; si no funciona, 2525).', 'Could not connect to the mail server. Check SMTP_HOST (smtp-relay.brevo.com) and SMTP_PORT (587; if that fails, 2525).');
+    return tr('Lea la respuesta del servidor de correo arriba; en Brevo, Transaccional → Registros muestra más detalle.', 'Read the mail server’s answer above; in Brevo, Transactional → Logs shows more detail.');
+  };
+  const rows = [['SMTP_HOST', smtp.host], ['SMTP_PORT', smtp.port], ['SMTP_USER', smtp.user], ['MAIL_FROM', smtp.from]];
+%>
+<section class="wrap narrow section ml-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>✉️ <%= tr('Probar el correo', 'Test email') %></h1>
+  <p class="lead"><%= tr('Envía un correo de prueba a su propia dirección y le muestra aquí la respuesta del servidor de correo.', 'Sends a test email to your own address and shows the mail server’s answer here.') %></p>
+
+  <% if (result) { %>
+    <% if (result.ok) { %>
+      <div class="panel ml-ok" role="status">
+        <p><strong>✅ <%= tr('El servidor de correo aceptó el mensaje.', 'The mail server accepted the message.') %></strong> <%= tr('Debe llegar en unos minutos a', 'It should arrive within a few minutes at') %> <strong><%= to %></strong>. <%= tr('Si no aparece, mire en spam y en Brevo → Transaccional → Registros.', 'If it does not appear, look in spam and in Brevo → Transactional → Logs.') %></p>
+        <% if (result.response) { %><p class="hint"><%= tr('Respuesta', 'Answer') %>: <code><%= result.response %></code></p><% } %>
+      </div>
+    <% } else if (!result.configured) { %>
+      <div class="panel ml-bad" role="alert"><p><strong><%= tr('No se envió: el envío de correo no está configurado en el servidor.', 'Not sent: email sending is not set up on the server.') %></strong></p></div>
+    <% } else { %>
+      <div class="panel ml-bad" role="alert">
+        <p><strong>❌ <%= tr('El correo no se pudo enviar.', 'The email could not be sent.') %></strong></p>
+        <p><%= tr('El servidor de correo respondió', 'The mail server replied') %>: <code><%= result.error %></code></p>
+        <p><%= hint(result) %></p>
+      </div>
+    <% } %>
+  <% } else if (mail.failing) { %>
+    <div class="panel ml-bad"><p><strong><%= tr('El último correo no se pudo enviar.', 'The latest email could not be sent.') %></strong> <code><%= mail.error %></code></p><p><%= hint(mail) %></p></div>
+  <% } %>
+
+  <section class="panel">
+    <h2><%= tr('Lo que tiene configurado el servidor', 'What the server has set up') %></h2>
+    <dl class="ml-set">
+      <% rows.forEach(([k, v]) => { %><div><dt><code><%= k %></code></dt><dd><%= v || tr('— falta', '— missing') %></dd></div><% }) %>
+      <div><dt><code>SMTP_PASS</code></dt><dd><%= mail.configured ? tr('guardada (no se muestra)', 'stored (not shown)') : '—' %></dd></div>
+    </dl>
+    <% if (!mail.configured) { %><p class="hint"><%= tr('Sin SMTP_HOST los correos solo se escriben en el registro del servidor. Se configuran como secretos del servidor (fly secrets set).', 'Without SMTP_HOST emails are only written to the server log. They are set as server secrets (fly secrets set).') %></p><% } %>
+    <form method="post" action="/admin/correo/probar"><%- csrfField %>
+      <button class="btn btn-large" type="submit">✉️ <%= tr('Enviarme un correo de prueba', 'Send me a test email') %></button>
+    </form>
+    <p class="hint"><%= tr('Se envía a', 'It goes to') %> <strong><%= user.email %></strong>.</p>
+  </section>
+</section>
+<%- include('../partials/bottom') %>
