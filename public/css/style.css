@@ -6405,3 +6405,8 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 @media (min-width: 700px) { .hp-price-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
 .hp-prices .eyebrow { margin-bottom: 0; }
 .hp-prices .eyebrow + h2 { margin-top: 0.35rem; }
+/* The case's Precio tab while Leo's card hires: a pointer up, the same form folded */
+.pd-hire-up { margin: 1rem 0 0.4rem; }
+.pd-hire-alt { margin: 0.4rem 0 0; }
+.pd-hire-alt > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pd-hire-alt[open] > summary { margin-bottom: 0.6rem; }
