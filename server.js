@@ -207,6 +207,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/', require('./src/routes/sitemap'));
+app.use('/', require('./src/routes/ai-index'));   // llms.txt, llms-full.txt, IndexNow key
 app.use('/', require('./src/routes/service-pages'));
 app.use('/', require('./src/routes/area-pages'));
 app.use('/', require('./src/routes/place-pages'));
@@ -259,6 +260,7 @@ if (require.main === module) {
   const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`${firm.name} running on http://localhost:${port}`));
   require('./src/office-jobs').start(); // Leo's reminders for the lawyers
+  require('./src/indexnow').start(); // live site only: tells search engines about new and changed pages
 }
 
 module.exports = { app, bootstrapAdmin };

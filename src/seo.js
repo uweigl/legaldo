@@ -327,6 +327,13 @@ function readQuery(req, pathname) {
   return { kept: kept.toString(), result };
 }
 
+const SHORT_TITLE_TAIL = { es: '(abogados en República Dominicana)', en: '(lawyers in the Dominican Republic)', de: '(Anwälte in der Dominikanischen Republik)' };
+const SHORT_DESC_TAIL = {
+  es: 'Juris, firma de abogados digital de la República Dominicana: precios publicados y su caso en línea.',
+  en: 'Juris, the digital law firm of the Dominican Republic: published prices and your case online.',
+  de: 'Juris, die digitale Anwaltskanzlei der Dominikanischen Republik: veröffentlichte Preise, Ihr Fall online.',
+};
+
 function build(req, res, opts) {
   const lang = i18n.isLive(res.locals.lang) ? res.locals.lang : 'es';
   const pick = (v) => (v && typeof v === 'object' ? v[lang] || v.es : v) || '';
@@ -338,11 +345,16 @@ function build(req, res, opts) {
   // Title: "page · Juris"; the brand is dropped only when it would push the title past what results show.
   const base = pick(opts.title) || (pathname === '/' ? pick(HOME_TITLE) : '');
   const branded = pathname === '/' && !pick(opts.title) ? base : base ? `${base} · ${firm.name}` : firm.name;
-  const title = pick(opts.metaTitle) || (branded.length <= TITLE_MAX || !base ? branded : base);
+  let title = pick(opts.metaTitle) || (branded.length <= TITLE_MAX || !base ? branded : base);
+  // A very short title ("Contacto · Juris") says too little in results: it gets where the firm works.
+  if (!pick(opts.metaTitle) && base && title.length < 30) title = `${title} ${pick(SHORT_TITLE_TAIL)}`;
 
   const own = pick(opts.description);
   const mapped = pick(DESCRIPTIONS[pathname]);
-  const description = clamp(own || mapped || (base ? `${base}. ${pick(DEFAULT_DESCRIPTION)}` : pick(DEFAULT_DESCRIPTION)), DESC_MAX);
+  let desc = own || mapped || (base ? `${base}. ${pick(DEFAULT_DESCRIPTION)}` : pick(DEFAULT_DESCRIPTION));
+  // A one-line summary ("Las diferencias que importan al decidir.") is too thin for a result snippet.
+  if (desc.length < 90) desc = `${desc} ${pick(SHORT_DESC_TAIL)}`;
+  const description = clamp(desc, DESC_MAX);
 
   // A page may name its own canonical path; otherwise it is the requested path plus content-defining query.
   const canonPath = typeof opts.canonical === 'string' && opts.canonical.startsWith('/') ? opts.canonical : pathname + (q.kept ? `?${q.kept}` : '');

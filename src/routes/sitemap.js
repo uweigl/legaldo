@@ -29,11 +29,17 @@ r.use((req, res, next) => {
 // The private ones also carry X-Robots-Tag: noindex from server.js.
 const DISALLOW = ['/portal', '/admin', '/cuenta', '/documentos', '/buscar', '/buscar.json', '/glosario.json', '/leo.json', '/leo-pasos', '/ingresar', '/registro', '/recuperar', '/restablecer', '/salir', '/lang/'];
 
+// Training and answer crawlers of the AI assistants (OpenAI, Anthropic, Google, Perplexity, Apple, Common Crawl, Meta…).
+const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'cohere-ai'];
+
 r.get('/robots.txt', (req, res) => {
   // Outside production (a laptop, a preview or staging copy) nothing should be crawled: a second copy of the
   // site in a search index would compete with the real one. Production is NODE_ENV=production, as render.yaml sets.
+  // AI crawlers are welcome on the public pages (the owner's choice): they are named so that it is explicit, and each
+  // gets the same private paths closed, since a named group replaces the * group for that crawler.
+  const rules = DISALLOW.map((p) => `Disallow: ${p}`).join('\n');
   const body = sec.PROD
-    ? `User-agent: *\n${DISALLOW.map((p) => `Disallow: ${p}`).join('\n')}\n\nSitemap: ${BASE_URL}/sitemap.xml\n`
+    ? `User-agent: *\n${rules}\n\n${AI_CRAWLERS.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\n${rules}\n\nSitemap: ${BASE_URL}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n';
   res.type('text/plain').send(body);
 });
@@ -108,3 +114,4 @@ r.get('/sitemap.xml', (req, res) => {
 });
 
 module.exports = r;
+module.exports.entries = entries;

@@ -113,3 +113,25 @@ test('the home and service pages promise a licensed lawyer on each case, and a p
   }
   assert.ok((await (await get('/?hl=en')).text()).includes(firm.lawyer.trust.en));
 });
+
+test('AI indexing: llms.txt and llms-full.txt list the firm and every service with its published fee; IndexNow has its key file', async () => {
+  const short = await (await get('/llms.txt')).text();
+  assert.match(short, /^# Juris\n\n> /);
+  assert.match(short, /## Service areas/);
+  assert.match(short, /\/servicios\/compraventa\?hl=en\): 1\.5% of the purchase price/);
+  assert.doesNotMatch(short, /\[(RNC|Banco)\]|example\.com|0000/, 'no placeholder firm details');
+  const full = await (await get('/llms-full.txt')).text();
+  const services = require('../config/services');
+  const dup = require('../src/routes/service-pages').DUPLICATE_OF;
+  for (const s of services.list.filter((x) => x.area && x.id !== 'otro' && !dup[x.id])) assert.ok(full.includes(`/servicios/${s.id}?hl=en)`), s.id);
+  const indexnow = require('../src/indexnow');
+  const key = indexnow.key();
+  assert.match(key, /^[a-f0-9]{32}$/);
+  const r = await get(`/${key}.txt`);
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), key);
+  assert.equal((await get('/0123456789abcdef0123456789abcdef.txt')).status, 404);
+  const urls = indexnow.urls();
+  assert.ok(urls.some((u) => u.endsWith('/servicios/srl?hl=en')) && urls.some((u) => u.endsWith('/servicios/srl')));
+  assert.equal(indexnow.live(), false, 'never submits from tests or a laptop');
+});
