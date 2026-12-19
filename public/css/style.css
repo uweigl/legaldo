@@ -6241,4 +6241,6 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 textarea.is-enough, input.is-enough { border-color: #0c7a43; transition: border-color 0.3s ease, outline-color 0.3s ease; }
 textarea.is-enough:focus-visible, input.is-enough:focus-visible { outline-color: #0c7a43; border-color: #0c7a43; }
 textarea.is-enough:focus, input.is-enough:focus { box-shadow: 0 1px 2px rgba(37, 36, 36, 0.08) inset, 0 0 0 4px rgba(12, 122, 67, 0.16), 0 8px 16px -8px rgba(12, 122, 67, 0.4); }
+/* The search button's tip comes from app.js (.tip-pop, like every other [data-tip]); its older CSS tip made two */
+.find-btn::after, .find-btn::before { content: none; display: none; }
 /* ===== END CALM PASS ===== */
