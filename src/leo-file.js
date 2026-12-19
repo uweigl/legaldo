@@ -30,6 +30,10 @@ const TOPIC = { contratos: b('Contrato', 'Contract', 'Vertrag'), reclamos: b('Re
 // The service the client chose decides the kind of matter when its area says it; the client's words only decide
 // for areas that cover many kinds (claims, contracts...). Otherwise a trade name could get questions about a house sale.
 const AREA_TOPIC = { trabajo: 'trabajo', familia: 'familia', migracion: 'migracion', formar: 'empresa', inmobiliario: 'inmueble', patrimonio: 'herencia' };
+// Planning, powers and gifts sit in the same area as inheritances but nobody has died: those cases get no
+// inheritance questions ("¿Dejó testamento?" on a power of attorney confuses the client).
+const LIVING = new Set(['poder', 'testamento', 'plan-patrimonial', 'voluntad-anticipada', 'fideicomiso', 'donacion', 'planificacion-mayores', 'fideicomiso-testamentario', 'revocacion-donacion', 'beneficiarios', 'revocacion-poder', 'abuso-poder', 'fideicomiso-reclamo', 'legado-benefico', 'declaracion-patrimonio-funcionario', 'tutor-para-hijos', 'renta-vitalicia']);
+const areaTopic = (service) => service && !LIVING.has(service.id) ? AREA_TOPIC[service.area] || null : null;
 // Areas that cover many kinds of matter: the client's words decide when they clearly name one (a debt, an
 // accident, a rental); otherwise Leo asks the first questions any lawyer in that area asks.
 const AREA_INTAKE = { contratos: 'contratos', reclamos: 'reclamos', pi: 'pi', exterior: 'exterior', inversion: 'inversion', operar: 'operar' };
@@ -66,7 +70,8 @@ function saveAnswer(c, key, value, service, force) {
 // the area covers many kinds and the words clearly name one; otherwise the area's own first questions.
 function topicFor(c, service) {
   const area = service && service.area;
-  if (AREA_TOPIC[area]) return AREA_TOPIC[area];
+  if (areaTopic(service)) return areaTopic(service);
+  if (service && LIVING.has(service.id)) return null;
   const u = Mind.understand(c.description || '', null);
   // "Cobrar" alone is too broad to call a matter a debt; the service name has to say it too.
   const clear = u.topic && u.topic !== 'violencia' && Mind.factsOf(u.topic).length && (u.topic !== 'deuda' || /deuda|cobro|pagare|prestamo|cheque/.test((service && service.id) || ''));
@@ -157,7 +162,7 @@ function worldFor(c, u, topic, answers, at, service) {
   Object.keys(answers).forEach((k) => { if (LABEL[k]) real[k] = answers[k]; });
   const conflicts = Mind.conflicts(c.description || '', real, at).map((x) => Object.assign(x, { label: LABEL[x.key] }));
   // The words name a different kind of matter than the service: the lawyer may want to suggest another service.
-  const fixed = AREA_TOPIC[service && service.area];
+  const fixed = areaTopic(service);
   const mismatch = fixed && u.topic && u.topic !== 'violencia' && u.topic !== fixed && !Mind.mentions(c.description || '', fixed) && !(fixed === 'empresa' && u.topic === 'inmueble') ? { story: TOPIC[u.topic], service: TOPIC[fixed] } : null;
   return { people: w.people.map((r) => b(Mind.ROLE_NAME[r][0], Mind.ROLE_NAME[r][1], Mind.ROLE_NAME[r][2])), orgs: w.orgs, places: w.places, children: w.children,
     amounts: w.amounts.map((a) => ({ text: (a.cur === 'USD' ? 'US$' : 'RD$') + String(a.n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), what: a.what ? b(Mind.PURPOSE_NAME[a.what][0], Mind.PURPOSE_NAME[a.what][1], Mind.PURPOSE_NAME[a.what][2]) : null })),
@@ -305,4 +310,6 @@ function autoRemind(c, f, at = Date.now()) {
   return 'sent';
 }
 
-module.exports = { fileFromMessage, autoRemind, lastClientActivity, NUDGE, HIRE_NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };
+// Checklist slots the client said they do not have.
+const skippedSlots = (caseId) => new Set(all("SELECT key FROM case_facts WHERE case_id = ? AND key LIKE 'doc:%'", caseId).map((r) => Number(r.key.slice(4))));
+module.exports = { skippedSlots, fileFromMessage, autoRemind, lastClientActivity, NUDGE, HIRE_NUDGE, checkUpload, reportPaid, worldFor, prepare, saveAnswer, topicFor, skipDocument, announce, remind, QUESTIONS, LABEL };

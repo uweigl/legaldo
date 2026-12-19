@@ -54,9 +54,9 @@ r.get('/', (req, res) => {
     const cl = c && checklistFor(c);
     const n = c && nextStep(c, cl);
     if (n) nexts[row.id] = n;
-    if (cl && cl.length) docsOf[row.id] = [cl.filter((d) => d.files.length).length, cl.length];
+    if (cl && cl.length) docsOf[row.id] = [cl.filter((d) => !stillOpen(d)).length, cl.length];
     // A document is the next step: the dashboard offers its upload box for the first missing one.
-    if (n && n.icon === '📤') { const x = cl.find((d) => !d.files.length); if (x) quickDoc[row.id] = x; }
+    if (n && n.icon === '📤') { const x = cl.find(stillOpen); if (x) quickDoc[row.id] = x; }
   }
   // The lawyer wrote last on an open case: show that message here with a reply box (newest first, one).
   const waitingMsg = get(
@@ -136,7 +136,18 @@ r.post('/casos/:id/datos', ownCase, (req, res) => {
 
 // "No lo tengo": the client cannot provide one of the listed documents. Leo notes why and stops asking.
 r.post('/casos/:id/no-tengo', ownCase, (req, res) => {
-  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) res.flash('success', 'Anotado. Se lo digo a su abogado y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.', 'Notiert. Ich sage es Ihrer Anwältin oder Ihrem Anwalt, und wir machen mit dem Rest weiter.');
+  if (require('../leo-file').skipDocument(req.case, services.allById[req.case.service_id], req.body.slot, req.body.note)) {
+    if (req.case.quote_accepted_at) res.flash('success', 'Anotado. Se lo digo a su abogado y seguimos con lo demás.', 'Noted. I will tell your lawyer and we carry on with the rest.', 'Notiert. Ich sage es Ihrer Anwältin oder Ihrem Anwalt, und wir machen mit dem Rest weiter.');
+    else res.flash('success', 'Anotado. Un abogado de Juris lo verá y le dirá si hace falta conseguirlo.', 'Noted. A Juris lawyer will see it and tell you whether it needs to be obtained.', 'Notiert. Ein Anwalt oder eine Anwältin von Juris sieht es und sagt Ihnen, ob es beschafft werden muss.');
+  }
+  res.redirect(`/portal/casos/${req.case.id}#expediente`);
+});
+
+// The phone number, asked for in "Ahora, solo esto": saved right there, and the client stays on the case.
+r.post('/casos/:id/telefono', ownCase, (req, res) => {
+  const phone = String(req.body.phone || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if ((phone.match(/\d/g) || []).length < 7) res.flash('error', 'Escriba un número de teléfono con su código, por ejemplo +1 809 555 1234.', 'Enter a phone number with its code, for example +1 809 555 1234.', 'Geben Sie eine Telefonnummer mit Vorwahl ein, zum Beispiel +1 809 555 1234.');
+  else { run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id); res.flash('success', 'Gracias. Su teléfono quedó guardado; puede cambiarlo en Mi cuenta.', 'Thank you. Your phone number is saved; you can change it in My account.', 'Danke. Ihre Telefonnummer ist gespeichert; Sie können sie unter Mein Konto ändern.'); }
   res.redirect(`/portal/casos/${req.case.id}#expediente`);
 });
 
@@ -171,11 +182,13 @@ r.post('/casos/:id/nota-de-voz', ownCase, cases.receiveFile, (req, res) => {
   res.json({ ok: true });
 });
 
+// The case's document list; an item the client said they do not have ("No tengo este documento") is marked
+// `skipped` and counts as settled everywhere a page says what is still missing.
 function checklistFor(c) {
-  const service = services.allById[c.service_id];
-  const mine = c.documents.filter((d) => d.uploader_role !== 'admin');
-  return cases.checklist(c);
+  const skipped = require('../leo-file').skippedSlots(c.id);
+  return cases.checklist(c).map((x) => (skipped.has(x.i) && !x.files.length ? Object.assign({}, x, { skipped: true }) : x));
 }
+const stillOpen = (x) => !x.files.length && !x.skipped;
 
 // The one thing the client should do now (or a reassurance that nothing is needed).
 // "What happens now" under a success message: the case's next step after the client's action, in one calm line.
@@ -191,7 +204,7 @@ r.get('/documentos', (req, res) => {
     byId[c.id] = c;
     if (['completed', 'closed'].includes(c.status)) continue;
     const service = services.allById[c.service_id];
-    const items = leo.prepare(c, service, checklistFor(c)).docs.items.filter((x) => !x.files.length);
+    const items = leo.prepare(c, service, checklistFor(c)).docs.items.filter(stillOpen);
     if (items.length) missing.push({ c, items });
   }
   const docs = myCases.length ? all(
@@ -357,8 +370,8 @@ function nextStep(c, checklist) {
     // Before hiring: "un abogado de Juris", never "su abogado".
     return wait('🧮', b('Un abogado de Juris prepara su acuerdo', 'A Juris lawyer is preparing your agreement', 'Das Juris-Anwaltsteam bereitet Ihre Vereinbarung vor'), b(`${fee.es}Un abogado de Juris le confirma aquí sobre qué suma se calcula y le avisamos en cuanto esté. Mientras tanto puede subir sus documentos.`, `${fee.en}A Juris lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready. Meanwhile you can upload your documents.`, `${fee.de || fee.en || ''}Ein Anwalt oder eine Anwältin von Juris bestätigt hier, auf welche Summe es berechnet wird, und wir melden uns, sobald es so weit ist. In der Zwischenzeit können Sie Ihre Dokumente hochladen.`));
   }
-  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire', 'Bestätigen und beauftragen'), b('Revise el precio y contrate con un toque. Contratar no cobra nada, y sus documentos ya los puede subir.', 'Check the price and hire with one tap. Hiring charges nothing, and you can already upload your documents.', 'Prüfen Sie den Preis und beauftragen Sie mit einem Tippen. Die Beauftragung kostet nichts, und Ihre Dokumente können Sie schon hochladen.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire', 'Preis ansehen und beauftragen'));
-  const missing = checklist.filter((x) => !x.files.length).length;
+  if (!c.quote_accepted_at) return act('🤝', b('Confirme y contrate', 'Confirm and hire', 'Bestätigen und beauftragen'), b('Revise el precio y contrate con un toque. Contratar no le cobra nada hoy, y sus documentos ya los puede subir.', 'Check the price and hire with one tap. Hiring charges nothing, and you can already upload your documents.', 'Prüfen Sie den Preis und beauftragen Sie mit einem Tippen. Die Beauftragung kostet nichts, und Ihre Dokumente können Sie schon hochladen.'), `${base}#honorarios`, b('Ver precio y contratar', 'See price and hire', 'Preis ansehen und beauftragen'));
+  const missing = checklist.filter(stillOpen).length;
   // Leo's questions come before the documents, as on the case page: the client sees the same next thing in both places.
   if (c.payment_status === 'none' && c.status !== 'waiting_client') {
     const lf = require('../leo-file').prepare(c, services.allById[c.service_id], checklist);
@@ -415,7 +428,7 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(req.case, slot) ? `req:${slot}` : null;
   if (handleUpload(req, res, label) !== null) return;
   // Tell the client how much of the list is left, so the next move is obvious.
-  const left = label ? checklistFor(cases.loadCase(req.case.id)).filter((x) => !x.files.length).length : null;
+  const left = label ? checklistFor(cases.loadCase(req.case.id)).filter(stillOpen).length : null;
   if (left === null) res.flash('ok', '¡Recibido! Su documento quedó guardado en su caso.', 'Got it! Your document is saved in your case.', 'Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert.');
   else if (left === 0) res.flash('ok', '¡Recibido! Ya entregó todos los documentos de la lista.', 'Got it! You have delivered every document on the list.', 'Erhalten! Sie haben jedes Dokument der Liste geliefert.');
   else res.flash('ok', `¡Recibido! Su documento quedó guardado en su caso. ${left === 1 ? 'Falta 1 documento' : 'Faltan ' + left + ' documentos'} de la lista.`, `Got it! Your document is saved in your case. ${left === 1 ? '1 document is' : left + ' documents are'} still missing from the list.`, `Erhalten! Ihr Dokument ist in Ihrem Fall gespeichert. ${left === 1 ? '1 Dokument fehlt' : left + ' Dokumente fehlen'} noch auf der Liste.`);

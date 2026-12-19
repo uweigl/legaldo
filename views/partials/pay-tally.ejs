@@ -3,6 +3,7 @@
 <<%= tag %> class="pay-tally<%= locals.inline ? " pay-tally-inline" : "" %><%= t.open === 0 && !t.checking ? ' pay-tally-done' : '' %>">
 <% if (t.open === 0 && !t.checking) { %>✅ <%= tr('Honorarios pagados', 'Fee paid', 'Honorar bezahlt') %>: <strong><%= m(t.paid) %></strong>
 <% } else if (t.open == null) { %>💰 <%= tr('Anticipo pagado', 'Advance paid', 'Vorschuss bezahlt') %>: <strong><%= m(t.paid) %></strong> · <%= (t.deal ? tr('el resto depende del valor de la operación', 'the rest depends on the value of the transaction', 'der Rest hängt vom Wert des Geschäfts ab') : tr('el resto depende de lo que se recupere', 'the rest depends on what is recovered', 'der Rest hängt vom beigetriebenen Betrag ab')) %>
+<% } else if (t.now != null) { %>💰 <%= tr('Por pagar ahora', 'To pay now', 'Jetzt zu zahlen') %>: <strong><%= m(t.now) %></strong> · <%= tr('Al terminar', 'When finished', 'Bei Abschluss') %>: <%= m(t.later) %>
 <% } else { %>💰 <%= tr('Pagado', 'Paid', 'Bezahlt') %>: <strong><%= m(t.paid) %></strong><% if (t.total != null) { %> <%= tr('de', 'of', 'von') %> <%= m(t.total) %><% } %> · <%= t.phase === 'between' ? tr('Al terminar', 'When finished', 'Bei Abschluss') : tr('Pendiente', 'Still to pay', 'Noch offen') %>: <strong><%= m(t.open) %></strong><% } %>
 <% if (t.checking) { %> · 🔎 <%= tr('verificando su comprobante', 'checking your receipt', 'Ihr Beleg wird geprüft') %><% } %>
 </<%= tag %>>

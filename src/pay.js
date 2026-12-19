@@ -100,7 +100,9 @@ function tally(c) {
   const paid = (c.payment_status === 'paid' ? p.first : 0) + (p.balance && c.balance_status === 'paid' ? p.balance : 0);
   const unknown = p.advance && p.recovered == null;
   const total = unknown ? null : p.total;
-  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), checking: p.state === 'reported', currency: p.currency, phase: p.phase, deal: Boolean(p.deal) };
+  // Paid in two halves and nothing paid yet: "now" is the first half, the rest comes at the end (as Mis pagos says).
+  const now = !paid && total != null && p.balance && p.first < total ? p.first : null;
+  return { paid, total, open: total == null ? (paid ? null : p.first) : Math.max(0, total - paid), now, later: now != null ? total - now : null, checking: p.state === 'reported', currency: p.currency, phase: p.phase, deal: Boolean(p.deal) };
 }
 
 // Does the client owe a balance now (a second half, or the rest of a recovery share)?

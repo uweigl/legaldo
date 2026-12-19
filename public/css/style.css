@@ -6300,3 +6300,15 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 @media (max-width: 340px) { .me-dd-btn { min-width: 38px; } .me-dd-btn .me-seal { width: 2rem; height: 2rem; font-size: .82rem; } }
 /* With the links folded into "Menú", the language, account and menu buttons sit together at the right */
 @media (max-width: 1120px) { .site-header .bar:has(.me-dd) > .brand { margin-right: auto; } }
+/* Before hiring, the first upload waits behind one line in "Ahora, solo esto" */
+.leo-pre-docs > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .4rem; color: var(--teal); }
+.leo-pre-docs[open] > summary { margin-bottom: .3rem; }
+/* Leo's bubble steps aside: during the first-visit tour, and on phones while the page scrolls down (back on the way up),
+   so it never sits on the text being read */
+.has-tour .lia:not([open]) { display: none; }
+@media (max-width: 640px) {
+  .lia { transition: transform .25s ease, opacity .25s ease; }
+  .lia.lia-away:not([open]) { transform: translateX(140%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lia { transition: none; } }
+.leo-hire .hint a, .acct .hint a { display: inline-block; padding-block: .55rem; }

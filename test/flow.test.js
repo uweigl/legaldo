@@ -139,7 +139,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   assert.match(html, /Constitución de SRL/);
   // Published price: no quote to wait for
   assert.match(html, /RD\$50,000/);
-  assert.match(html, /Contratar no cobra nada/);
+  assert.match(html, /Contratar no (le )?cobra nada/);
   assert.equal(get('SELECT status AS s FROM cases WHERE id = ?', caseId).s, 'quoted');
   // While deciding, the first document's upload box is right in Leo's card
   assert.match(html, /class="leo-pre-docs"[\s\S]*?<form method="post" action="\/portal\/casos\/\d+\/documentos" enctype="multipart\/form-data"[^>]*>\s*<input type="hidden" name="_csrf" value="[^"]+"><input type="hidden" name="slot" value="0">/);
@@ -917,7 +917,7 @@ test('the client sees at a glance what is paid and what is left, on the case and
   assert.doesNotMatch(html, /class="pay-tally/);           // nothing to tally before hiring
   await b.post(caseUrl + '/aceptar', { currency: 'DOP' });
   html = await (await b.get(caseUrl)).text();
-  assert.match(html, /Pagado: <strong>RD\$0<\/strong> de RD\$50,000 · Pendiente: <strong>RD\$50,000<\/strong>/);
+  assert.match(html, /Por pagar ahora: <strong>RD\$25,000<\/strong> · Al terminar: RD\$25,000/);
   run(`UPDATE cases SET payment_status = 'paid', status = 'in_progress' WHERE id = ?`, id);
   html = await (await b.get(caseUrl)).text();
   assert.match(html, /Pagado: <strong>RD\$25,000<\/strong> de RD\$50,000 · Al terminar: <strong>RD\$25,000<\/strong>/);
@@ -2251,4 +2251,35 @@ test('despacho header: five main links, the rest under "Más", the account under
   assert.match(me, /href="\/portal\/app"/);
   assert.match(me, /action="\/salir"/);
   assert.doesNotMatch(nav, /action="\/salir"/, 'sign-out lives in the account menu');
+});
+
+test('client usability: the right questions per service, a skipped paper is settled everywhere, phone in the card, search by what a paper is', async () => {
+  const c = browser();
+  let res = await c.post('/empezar', { ...account('usab-poder@test.local'), service: 'poder', description: 'Quiero dar un poder a mi hermano para vender una casa en Santiago.' });
+  assert.equal(res.status, 302);
+  const id = Number(/casos\/(\d+)/.exec(res.headers.get('location'))[1]);
+  const leo = require('../src/leo-file');
+  const svc = require('../config/services').allById.poder;
+  assert.equal(leo.topicFor(get('SELECT * FROM cases WHERE id = ?', id), svc), null, 'a power of attorney gets no inheritance questions');
+  assert.equal(leo.topicFor({ description: '' }, require('../config/services').allById.sucesion), 'herencia');
+  let html = await (await c.get(`/portal/casos/${id}`)).text();
+  assert.doesNotMatch(html, /testamento\?/i);
+  assert.match(html, /<details class="leo-pre-docs">[\s\S]*?action="\/portal\/casos\/\d+\/no-tengo"/, '"No tengo este documento" before hiring too');
+  // Upload the first paper as a phone photo name, say the second one is missing.
+  const csrf = /name="_csrf" value="([^"]+)"/.exec(html)[1];
+  await c.upload(`/portal/casos/${id}/documentos`, 'IMG_1234.pdf', '%PDF-1.4 x', { csrf, fields: { slot: '0' } });
+  await c.post(`/portal/casos/${id}/no-tengo`, { slot: '1', note: 'Se lo explico por mensaje' });
+  const dash = await (await c.get('/portal')).text();
+  assert.doesNotMatch(dash, /Falta 1 documento/);
+  const docs = await (await c.get('/portal/documentos')).text();
+  assert.doesNotMatch(docs, /Qué gestiones debe cubrir[\s\S]{0,400}Subir/);
+  // Search finds the photo by what it is on the list.
+  const found = await (await c.get('/portal/buscar?q=cedula')).text();
+  assert.match(found, /IMG_1234\.pdf/);
+  // The phone is saved from the case and the client stays there.
+  res = await c.post(`/portal/casos/${id}/telefono`, { phone: '+1 809 555 1234' });
+  assert.match(res.headers.get('location'), new RegExp(`/portal/casos/${id}#expediente`));
+  assert.equal(get("SELECT phone FROM users WHERE email = 'usab-poder@test.local'").phone, '+1 809 555 1234');
+  assert.equal((await c.post(`/portal/casos/${id}/telefono`, { phone: '12' })).status, 302);
+  assert.equal(get("SELECT phone FROM users WHERE email = 'usab-poder@test.local'").phone, '+1 809 555 1234', 'a too-short number is refused');
 });

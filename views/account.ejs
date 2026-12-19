@@ -5,7 +5,7 @@
   const val = (k) => (f[k] !== undefined ? f[k] : (user[k] || ''));
   const full = isClient && contacts.length >= maxContacts;
   const sections = [['datos', tr('Mis datos', 'My details', 'Meine Daten')], ['preferencias', tr('Preferencias', 'Preferences', 'Einstellungen')]].concat(isClient ? [['avisos', tr('Avisos', 'Notices', 'Benachrichtigungen')], ['vencimientos', tr('Vencimientos', 'Expiry dates', 'Ablaufdaten')]] : []).concat([['clave', tr('Contraseña', 'Password', 'Passwort')]])
-    .concat(isClient ? [['contactos', tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen')]] : [])
+    .concat(isClient ? [['contactos', tr('Con quién podemos hablar', 'Who we may talk to', 'Mit wem wir sprechen dürfen')]] : [])
     .concat([['actividad', tr('Actividad', 'Activity', 'Aktivität')]]);
 %>
 <section class="wrap narrow section acct">
@@ -200,9 +200,9 @@
   <% if (isClient) { %>
   <div class="form" id="contactos">
     <fieldset>
-      <legend><h2><%= tr('Personas autorizadas', 'Authorized people', 'Bevollmächtigte Personen') %></h2></legend>
+      <legend><h2><%= tr('Con quién podemos hablar', 'Who we may talk to', 'Mit wem wir sprechen dürfen') %></h2></legend>
       <p><%= tr('Por el secreto profesional, la firma solo habla de sus asuntos con usted. Si quiere que también podamos informar a un familiar, socio o asistente, agréguelo aquí.', 'Because of professional secrecy, the firm discusses your matters only with you. If you want us to be able to inform a relative, business partner or assistant too, add them here.', 'Wegen der anwaltlichen Schweigepflicht spricht die Kanzlei nur mit Ihnen über Ihre Angelegenheiten. Wenn wir auch einen Angehörigen, Geschäftspartner oder eine Assistenz informieren dürfen, fügen Sie die Person hier hinzu.') %></p>
-      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera.', 'These people do not get access to your Digital Office, and you can remove them at any time.', 'Diese Personen erhalten keinen Zugang zu Ihrem Digitalen Büro, und Sie können sie jederzeit entfernen.') %></p>
+      <p class="hint"><%= tr('Estas personas no reciben acceso a su Oficina Digital, y puede retirarlas cuando quiera. Para que alguien vea un caso y suba documentos, invítelo desde ese caso, en «Personas de confianza».', 'These people do not get access to your Digital Office, and you can remove them at any time. For someone to see a case and upload documents, invite them from that case, under “Trusted people”.', 'Diese Personen erhalten keinen Zugang zu Ihrem Digitalen Büro, und Sie können sie jederzeit entfernen. Damit jemand einen Fall sieht und Dokumente hochlädt, laden Sie die Person in diesem Fall unter „Vertrauenspersonen“ ein.') %></p>
       <% if (contacts.length) { %>
       <h3><%= tr('Autorizadas ahora', 'Authorized now', 'Derzeit bevollmächtigt') %> <span class="acct-count">(<%= contacts.length %> <%= tr('de', 'of', 'von') %> <%= maxContacts %>)</span></h3>
       <ul class="plain contact-list"><% contacts.forEach((c) => { %>

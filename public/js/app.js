@@ -4360,3 +4360,21 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   var toggle = document.querySelector('.nav-toggle');
   if (toggle) toggle.addEventListener('click', function () { dds.forEach(function (dd) { shut(dd); }); });
 })();
+
+// Leo's bubble on phones: it slides aside while the page scrolls down and comes back on the way up or at the end.
+(function () {
+  var lia = document.querySelector('[data-lia]');
+  if (!lia || !window.matchMedia) return;
+  var phone = matchMedia('(max-width: 640px)'), last = scrollY, ticking = false;
+  addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = scrollY, end = y + innerHeight >= document.documentElement.scrollHeight - 40;
+      if (!phone.matches || lia.open) { lia.classList.remove('lia-away'); last = y; return; }
+      if (y > last + 8 && y > 120 && !end) lia.classList.add('lia-away');
+      else if (y < last - 8 || end) lia.classList.remove('lia-away');
+      last = y;
+    });
+  }, { passive: true });
+})();

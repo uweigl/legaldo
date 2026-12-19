@@ -46,15 +46,25 @@ function search(userId, q) {
   const cases = myCases.filter((c) => hasAll([c.ref, c.description, svcText(c)].join(' '), ws));
   const messages = all(`SELECT m.id, m.case_id, m.body, m.created_at, u.role FROM messages m JOIN users u ON u.id = m.author_id
     WHERE m.case_id IN (${marks}) AND m.doc_id IS NULL ORDER BY m.id DESC`, ...ids).filter((m) => hasAll(m.body, ws));
+  // A document is found by its file name and by what it is on the case's list ("Cédula o pasaporte…"):
+  // a phone photo is called IMG_1234.jpg.
+  const svcOf = Object.fromEntries(myCases.map((c) => [c.id, services.allById[c.service_id]]));
+  const asked = Object.fromEntries(all(`SELECT id, label FROM doc_requests WHERE case_id IN (${marks})`, ...ids).map((x) => [x.id, x.label]));
+  const listName = (d) => {
+    const m = /^req:(\d+)$/.exec(d.label || ''); if (!m) return '';
+    const n = Number(m[1]), s = svcOf[d.case_id];
+    if (n >= 1000) return asked[n - 1000] || '';
+    const l = s && s.docs && s.docs[n]; return l ? [l.es, l.en, l.de].join(' ') : '';
+  };
   const documents = all(`SELECT id, case_id, original_name, label, created_at FROM documents
-    WHERE case_id IN (${marks}) AND removed_at IS NULL AND label IS NOT 'voice' ORDER BY id DESC`, ...ids).filter((d) => hasAll(d.original_name, ws));
+    WHERE case_id IN (${marks}) AND removed_at IS NULL AND label IS NOT 'voice' ORDER BY id DESC`, ...ids).filter((d) => hasAll(d.original_name + ' ' + listName(d), ws));
   const refOf = Object.fromEntries(myCases.map((c) => [c.id, c]));
   const more = cases.length + messages.length + documents.length > MAX_HITS;
   return {
     words: ws, more, refOf,
     cases: cases.slice(0, 10),
     messages: messages.slice(0, 20).map((m) => ({ ...m, snippet: snippet(m.body, ws) })),
-    documents: documents.slice(0, 20),
+    documents: documents.slice(0, 20).map((d) => { const m = /^req:(\d+)$/.exec(d.label || ''), n = m ? Number(m[1]) : -1, sv = svcOf[d.case_id]; return { ...d, listLabel: n < 0 ? null : n >= 1000 ? (asked[n - 1000] ? { es: asked[n - 1000], en: asked[n - 1000], de: asked[n - 1000] } : null) : (sv && sv.docs && sv.docs[n]) || null }; }),
   };
 }
 
