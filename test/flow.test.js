@@ -2539,6 +2539,10 @@ test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told
   assert.ok(j.live);
   // No second notice for the same chat.
   assert.equal(outbox.slice(sent).filter((m) => m.key === 'leo_chat').length, 1);
+  // A second chat within the hour: no second email (the app notice still goes).
+  await browser().post('/leo-chat', { lines: JSON.stringify([{ who: 'me', text: 'Otra consulta' }]) });
+  assert.equal(outbox.slice(sent).filter((m) => m.key === 'leo_chat').length, 1);
+  assert.ok(get("SELECT notified_at FROM leo_chats ORDER BY id DESC LIMIT 1").notified_at);
   // Old conversations go after 90 days.
   run('UPDATE leo_chats SET last_at = ? WHERE id = ?', new Date(Date.now() - 91 * 864e5).toISOString(), chat.id);
   require('../src/leo-chats').prune();

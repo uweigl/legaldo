@@ -10,6 +10,8 @@ const KEEP_DAYS = 90;
 const LIVE_MS = 3 * 60e3;   // "en vivo": the visitor wrote within the last 3 minutes
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const MAX = { me: 600, leo: 3000, lawyer: 2000 };
+const EMAIL_EVERY_MS = 60 * 60e3;
+let lastEmail = 0;
 
 const byToken = (t) => (/^[a-f0-9]{48}$/.test(String(t || '')) ? get('SELECT * FROM leo_chats WHERE token_hash = ?', sha256(t)) : null);
 
@@ -33,11 +35,15 @@ function add(chat, lines, userId) {
     if (who === 'me') mine++;
   }
   run('UPDATE leo_chats SET last_at = ?' + (mine ? ', last_visitor_at = ?' : '') + (userId && !chat.user_id ? ', user_id = ' + Number(userId) : '') + ' WHERE id = ?', ...(mine ? [t, t, chat.id] : [t, chat.id]));
-  // The first thing the visitor writes: every lawyer hears about it once, without the words.
+  // The first thing the visitor writes: every lawyer hears about it once, without the words. The app notice goes
+  // for every chat; the email at most once an hour, so a busy day does not use up the mail plan's daily emails
+  // (Brevo's free plan sends 300 a day) that clients' sign-in codes and case notices need.
   if (mine && !chat.notified_at) {
     run('UPDATE leo_chats SET notified_at = ? WHERE id = ?', t, chat.id);
     const { notify } = require('./notify');
-    for (const l of all(`SELECT email FROM users WHERE role = 'admin' AND closed_at IS NULL`)) notify(l.email, 'leo_chat', { path: '/admin/leo/' + chat.id });
+    const email = Date.now() - lastEmail > EMAIL_EVERY_MS;
+    if (email) lastEmail = Date.now();
+    for (const l of all(`SELECT email FROM users WHERE role = 'admin' AND closed_at IS NULL`)) notify(l.email, 'leo_chat', { path: '/admin/leo/' + chat.id, noEmail: !email });
   }
   return mine;
 }

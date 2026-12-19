@@ -285,7 +285,7 @@ function notify(to, key, p = {}) {
     '',
     '—',
     `${firm.name} · ${pickL('Abogados dominicanos colegiados, Santo Domingo', 'Licensed Dominican lawyers, Santo Domingo', 'Zugelassene dominikanische Anwälte, Santo Domingo')}`,
-    pickL('Por su privacidad, este correo no incluye detalles del caso. No responda con información confidencial; use la Oficina Digital.', 'For your privacy this email contains no case details. Please do not reply with confidential information; use the Digital Office.', 'Zu Ihrem Schutz enthält diese E-Mail keine Einzelheiten zu Ihrem Fall. Bitte antworten Sie nicht mit vertraulichen Informationen; nutzen Sie das Digitale Büro.'),
+    pickL('Por su privacidad, este correo no incluye detalles del caso. Este correo no recibe respuestas: para escribirnos, use su Oficina Digital.', 'For your privacy this email contains no case details. Replies to this email are not received: to write to us, use your Digital Office.', 'Zu Ihrem Schutz enthält diese E-Mail keine Einzelheiten zu Ihrem Fall. Antworten auf diese E-Mail kommen nicht an: Schreiben Sie uns bitte über Ihr Digitales Büro.'),
   ].join('\n');
 
   // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
@@ -293,6 +293,7 @@ function notify(to, key, p = {}) {
   if (u && key !== 'password_reset' && key !== 'login_code' && key !== 'email_change_confirm' && key !== 'account_invite' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
   // The client turned this kind of notice off by email (Mi cuenta → Avisos).
   if (u && !prefs.allowed(u, key, 'email')) return;
+  if (p.noEmail) return;   // the app notice only (e.g. Leo's chats after the first email of the hour: src/leo-chats.js)
   if (TEST) return void outbox.push({ to, key, subject, text, url });
   if (!transport) {
     // Outside production, print the whole message so links (e.g. password reset) can be used.
