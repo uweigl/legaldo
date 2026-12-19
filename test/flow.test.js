@@ -2544,3 +2544,21 @@ test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told
   require('../src/leo-chats').prune();
   assert.equal(get('SELECT COUNT(*) AS n FROM leo_chat_lines WHERE chat_id = ?', chat.id).n, 0);
 });
+
+test('home page: the example case is one of twenty real services, with dates counted back from today', async () => {
+  const ex = require('../config/case-examples'), services = require('../config/services');
+  assert.equal(ex.length, 20);
+  assert.equal(new Set(ex.map((e) => e.service)).size, 20);
+  for (const e of ex) {
+    assert.ok(services.allById[e.service], e.service);
+    assert.equal(e.steps.length, 5, e.service);
+    assert.ok(e.at >= 2 && e.at <= 5, e.service);
+    assert.equal(e.days.length, e.at - 1, e.service);
+    assert.ok(e.days.every((d, i) => i === 0 || d <= e.days[i - 1]), e.service);
+    for (const t of [e.title, ...e.steps]) assert.ok(t.es && t.en && t.de, e.service);
+  }
+  const page = await (await fetch(base + '/?ejemplo=marca', { headers: { 'accept-language': 'es' } })).text();
+  assert.match(page, /Registro de marca/);
+  assert.match(page, /cp-at-3/);
+  assert.match(page, /<li class="current"><span>Solicitud depositada en ONAPI/);
+});

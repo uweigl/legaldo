@@ -53,7 +53,16 @@ function insertUser(v, password, req, res) {
 }
 
 // ---------- public pages ----------
-r.get('/', (req, res) => res.render('home', { title: null, services, govFixed }));
+// The example case card: one of config/case-examples.js at random on each visit, its dates counted back from today.
+const caseExamples = require('../../config/case-examples');
+const dayFmt = {};
+function caseExample(lang, want) {
+  const x = caseExamples.find((e) => e.service === want) || caseExamples[Math.floor(Math.random() * caseExamples.length)];   // ?ejemplo=<service> to preview one
+  const loc = { en: 'en-US', de: 'de-DE' }[lang] || 'es-DO';
+  const f = dayFmt[loc] || (dayFmt[loc] = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: require('../../config/firm').timezone }));
+  return { ...x, dates: x.days.map((d) => f.format(new Date(Date.now() - d * 864e5)).replace(/\.$/, '')) };
+}
+r.get('/', (req, res) => res.render('home', { title: null, services, govFixed, example: caseExample(req.lang, req.query.ejemplo) }));
 // What the State charges on top, per service, when it is a fixed sum (the detail and sources are on each page)
 const govFees = require('../../config/gov-fees');
 const govFixed = {};

@@ -6229,4 +6229,16 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .lc-reply textarea { width: 100%; }
 .lc-reply .btn { justify-self: start; }
 .lc-page code { overflow-wrap: anywhere; }
+/* The home page's example case card: the bar follows the step it is on (config/case-examples.js) */
+.c1-hero .case-progress.cp-at-2 b::after { width: 32%; }
+.c1-hero .case-progress.cp-at-3 b::after { width: 52%; }
+.c1-hero .case-progress.cp-at-4 b::after { width: 72%; }
+.c1-hero .case-progress.cp-at-5 b::after { width: 92%; }
+/* The "1st" badge beside the claim: the shape of the Dominican Republic (public/img/rd-forma.svg, scripts/rd-badge.js),
+   the number sitting on the wide body of the island rather than on the Samaná peninsula */
+.claim-n { width: 4.4rem; height: 3.12rem; margin-left: 0.25rem; border-radius: 0; background: url(/img/rd-forma.svg) center / 100% 100% no-repeat; box-shadow: none; padding: 0 1.3rem 0.45rem 0; box-sizing: border-box; font-size: 1.1rem; line-height: 1; filter: drop-shadow(0 3px 4px rgba(150, 9, 28, 0.3)); transform-origin: 40% 50%; }
+/* A text box with an encouragement under it ([data-encourage], app.js): once it holds enough, red turns green */
+textarea.is-enough, input.is-enough { border-color: #0c7a43; transition: border-color 0.3s ease, outline-color 0.3s ease; }
+textarea.is-enough:focus-visible, input.is-enough:focus-visible { outline-color: #0c7a43; border-color: #0c7a43; }
+textarea.is-enough:focus, input.is-enough:focus { box-shadow: 0 1px 2px rgba(37, 36, 36, 0.08) inset, 0 0 0 4px rgba(12, 122, 67, 0.16), 0 8px 16px -8px rgba(12, 122, 67, 0.4); }
 /* ===== END CALM PASS ===== */

@@ -29,15 +29,13 @@
       <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
     <img class="case-leo" src="/img/mascota-lee.svg" alt="" aria-hidden="true" width="150" height="150" decoding="async">
     <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
-      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-0142 <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
-      <p class="case-card-title"><%= tr('Compraventa y transferencia de título', 'Purchase and title transfer', 'Kauf und Eigentumsübertragung') %></p>
-      <p class="case-progress"><span><%= tr('Paso 4 de 5', 'Step 4 of 5', 'Schritt 4 von 5') %></span><b aria-hidden="true"></b></p>
+      <%# One of config/case-examples.js, picked at random per visit (src/routes/public.js) %>
+      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-<%= example.ref %> <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
+      <p class="case-card-title"><%= L(example.title) %></p>
+      <p class="case-progress cp-at-<%= example.at %>"><span><%= tr('Paso ' + example.at + ' de 5', 'Step ' + example.at + ' of 5', 'Schritt ' + example.at + ' von 5') %></span><b aria-hidden="true"></b></p>
       <ol class="mini-steps">
-        <li class="done"><span><%= tr('Caso recibido', 'Case received', 'Fall eingegangen') %></span><time><%= tr('3 mar', 'Mar 3', '3. März') %></time></li>
-        <li class="done"><span><%= tr('Título verificado, sin gravámenes', 'Title verified, no liens', 'Eigentumstitel geprüft, keine Belastungen') %></span><time><%= tr('7 mar', 'Mar 7', '7. März') %></time></li>
-        <li class="done"><span><%= tr('Contrato firmado', 'Contract signed', 'Vertrag unterschrieben') %></span><time><%= tr('12 mar', 'Mar 12', '12. März') %></time></li>
-        <li class="current"><span><%= tr('Impuesto de transferencia pagado en DGII', 'Transfer tax paid at DGII', 'Übertragungssteuer bei der DGII bezahlt') %></span><time><%= tr('Hoy', 'Today', 'Heute') %></time></li>
-        <li><span><%= tr('Título a su nombre', 'Title in your name', 'Eigentumstitel auf Ihren Namen') %></span><time></time></li>
+        <% example.steps.forEach((st, i) => { const n = i + 1; %><li<%- n < example.at ? ' class="done"' : n === example.at ? ' class="current"' : '' %>><span><%= L(st) %></span><time><%= n < example.at ? example.dates[i] : n === example.at ? tr('Hoy', 'Today', 'Heute') : '' %></time></li>
+        <% }) %>
       </ol>
       <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.', 'So sehen Sie es in Ihrem Digitalen Büro.') %></p>
     </aside>

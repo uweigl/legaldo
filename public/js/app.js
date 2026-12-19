@@ -744,6 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
       out.hidden = n === 0;
       out.textContent = n >= min ? '✅ ' + out.dataset.ok : '✍️ ' + out.dataset.short;
       out.classList.toggle('cheer-ok', n >= min);
+      box.classList.toggle('is-enough', n >= min);   // its ring turns from red to green (style.css)
     };
     box.addEventListener('input', upd); upd();
   });
