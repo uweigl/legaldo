@@ -16,6 +16,7 @@
     </div>
     <p class="ml-firm"><a href="/portal/mi-abogado"><%= tr('Ver perfil completo', 'See full profile', 'Ganzes Profil ansehen') %> →</a></p>
   </div>
+  <% if (lw.awayUntil) { %><p class="ml-away"><span aria-hidden="true">🌴</span> <%= tr('Fuera de la oficina hasta el', 'Out of the office until', 'Abwesend bis') %> <strong><%= fmtDay(lw.awayUntil) %></strong>. <%= tr('Puede seguir escribiendo en su caso: todo queda guardado allí.', 'You can keep writing in your case: everything stays saved there.', 'Sie können weiter in Ihrem Fall schreiben: Alles bleibt dort gespeichert.') %></p><% } %>
   <dl class="ml-facts">
     <% if (lw.bar) { %><dt tabindex="0" data-tip="<%= tr('Su número de inscripción en el Colegio de Abogados de la República Dominicana.', 'Their registration number with the Dominican Bar Association (Colegio de Abogados de la República Dominicana).', 'Die Eintragungsnummer bei der dominikanischen Anwaltskammer (Colegio de Abogados de la República Dominicana).') %>"><%= tr('Matrícula', 'Bar number', 'Zulassung') %></dt><dd><%= lw.bar %></dd><% } %>
     <% if (lw.langs.length) { %><dt tabindex="0" data-tip="<%= tr('Los idiomas en los que puede hablar y escribirse con usted.', 'The languages in which you can talk and write to each other.', 'Die Sprachen, in denen Sie miteinander sprechen und schreiben können.') %>"><%= tr('Le atiende en', 'Speaks', 'Spricht') %></dt><dd><%= lw.langs.map((k) => langName[k]).join(', ') %></dd><% } %>

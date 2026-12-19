@@ -109,6 +109,42 @@ r.post('/cuenta/sesiones', sec.requireAuth, (req, res) => {
   res.redirect('/cuenta#actividad');
 });
 
+// ---------- change the sign-in email (Mi cuenta → Cambiar mi correo) ----------
+// The client gives the new address and their password; a link goes to the new address (24 hours, once). Opening it
+// changes the email, and the old address gets a notice, so a change nobody asked for does not go unseen.
+const EMAIL_HOURS = 24;
+const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 120;
+r.post('/cuenta/correo', sec.requireAuth, (req, res) => {
+  if (req.user.role !== 'client') return res.redirect('/cuenta');
+  const email = clean(req.body.email, 120).toLowerCase();
+  const u = get('SELECT password_hash FROM users WHERE id = ?', req.user.id);
+  const fail = (es, en, de) => { res.flash('error', es, en, de); res.redirect('/cuenta#correo'); };
+  if (sec.rateLimited('email:' + req.user.id, 5, 60 * 60e3)) return fail('Demasiados intentos. Vuelva a intentarlo en una hora.', 'Too many tries. Try again in an hour.', 'Zu viele Versuche. Versuchen Sie es in einer Stunde erneut.');
+  if (!validEmail(email)) return fail('Escriba un correo válido, por ejemplo nombre@correo.com.', 'Enter a valid email, for example name@mail.com.', 'Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@mail.com.');
+  if (email === String(req.user.email).toLowerCase()) return fail('Ese ya es su correo.', 'That is already your email.', 'Das ist bereits Ihre E-Mail-Adresse.');
+  if (!sec.verifyPassword(String(req.body.password || ''), u.password_hash)) return fail('La contraseña no es correcta.', 'The password is not correct.', 'Das Passwort ist nicht korrekt.');
+  if (get('SELECT 1 FROM users WHERE email = ?', email)) return fail('Ese correo ya tiene una cuenta en Juris. Use otro o escriba a la firma.', 'That email already has a Juris account. Use another or write to the firm.', 'Diese E-Mail-Adresse hat bereits ein Juris-Konto. Verwenden Sie eine andere oder schreiben Sie der Kanzlei.');
+  const token = crypto.randomBytes(32).toString('hex');
+  run('DELETE FROM email_changes WHERE user_id = ? OR expires_at < ?', req.user.id, now());
+  run('INSERT INTO email_changes (token_hash, user_id, new_email, expires_at) VALUES (?,?,?,?)', sha256(token), req.user.id, email, new Date(Date.now() + EMAIL_HOURS * 3600e3).toISOString());
+  notify(email, 'email_change_confirm', { path: `/cuenta/correo/${token}`, lang: req.user.lang });
+  res.flash('ok', `Le enviamos un enlace a ${email}. Ábralo para confirmar el cambio; hasta entonces sigue entrando con su correo de siempre.`, `We sent a link to ${email}. Open it to confirm the change; until then you keep signing in with your current email.`, `Wir haben einen Link an ${email} gesendet. Öffnen Sie ihn, um die Änderung zu bestätigen; bis dahin melden Sie sich weiter mit Ihrer bisherigen E-Mail-Adresse an.`);
+  res.redirect('/cuenta#correo');
+});
+
+r.get('/cuenta/correo/:token', (req, res) => {
+  const row = get('SELECT * FROM email_changes WHERE token_hash = ? AND expires_at > ?', sha256(String(req.params.token)), now());
+  const to = req.user ? '/cuenta#correo' : '/ingresar';
+  if (!row) { res.flash('error', 'Este enlace ya no sirve: venció o ya se usó. Puede pedir el cambio otra vez en Mi cuenta.', 'This link no longer works: it expired or was already used. You can ask for the change again in My account.', 'Dieser Link funktioniert nicht mehr: Er ist abgelaufen oder wurde schon benutzt. Sie können die Änderung unter Mein Konto erneut anfordern.'); return res.redirect(to); }
+  run('DELETE FROM email_changes WHERE token_hash = ?', row.token_hash);
+  const u = get(`SELECT id, email FROM users WHERE id = ? AND closed_at IS NULL`, row.user_id);
+  if (!u || get('SELECT 1 FROM users WHERE email = ? AND id <> ?', row.new_email, row.user_id)) { res.flash('error', 'No pudimos cambiar el correo: ese correo ya tiene una cuenta.', 'We could not change the email: that address already has an account.', 'Wir konnten die E-Mail-Adresse nicht ändern: Diese Adresse hat bereits ein Konto.'); return res.redirect(to); }
+  run('UPDATE users SET email = ? WHERE id = ?', row.new_email, u.id);
+  notify(u.email, 'email_changed', { lang: get('SELECT lang FROM users WHERE id = ?', u.id).lang });
+  res.flash('ok', 'Listo: desde ahora entra con ' + row.new_email + '.', 'Done: from now on you sign in with ' + row.new_email + '.', 'Erledigt: Ab jetzt melden Sie sich mit ' + row.new_email + ' an.');
+  res.redirect(to);
+});
+
 // "Cerrar mi cuenta" (Mi cuenta): the client asks, or takes the request back; a lawyer reviews and closes it
 r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
   const ac = require('../account-close');
@@ -127,7 +163,7 @@ r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
 const accountView = (req, res, status, errors, form = {}) =>
   res.status(status).render('account', { title: res.locals.tr('Mi cuenta', 'My account', 'Mein Konto'), errors, form,
     notices: { groups: require('../notice-prefs').GROUPS, settings: require('../notice-prefs').settings(req.user.notice_prefs) },
-    law: req.user.role === 'admin' ? get('SELECT law_title, bar_no, law_langs, law_bio, law_email, law_phone FROM users WHERE id = ?', req.user.id) : null, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
+    law: req.user.role === 'admin' ? get('SELECT law_title, bar_no, law_langs, law_bio, law_email, law_phone, away_until FROM users WHERE id = ?', req.user.id) : null, maxContacts: MAX_CONTACTS, contacts: all('SELECT * FROM authorized_contacts WHERE user_id = ? ORDER BY id', req.user.id),
     logins: all('SELECT at, ip, agent FROM logins WHERE user_id = ? ORDER BY id DESC LIMIT 5', req.user.id).map((l) => ({ ...l, device: device(l.agent) })),
     sessionCount: get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', req.user.id, new Date().toISOString()).n });
 
@@ -143,8 +179,10 @@ r.post('/cuenta/ficha', sec.requireAuth, (req, res) => {
   const email = clean(req.body.law_email, 120), phone = clean(req.body.law_phone, 40);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return accountView(req, res, 400, [{ field: 'law_email', es: 'Revise el correo de contacto.', en: 'Check the contact email.', de: 'Prüfen Sie die Kontakt-E-Mail.' }]);
-  run('UPDATE users SET law_title = ?, bar_no = ?, law_langs = ?, law_bio = ?, law_email = ?, law_phone = ? WHERE id = ?',
-    title, clean(req.body.bar_no, 60) || null, langs || null, String(req.body.law_bio || '').trim().slice(0, 700) || null, email || null, phone || null, req.user.id);
+  // "Fuera de la oficina hasta": a day from today on, or nothing
+  const away = /^\d{4}-\d{2}-\d{2}$/.test(String(req.body.away_until || '')) && req.body.away_until >= require('../slots').todayDR() ? req.body.away_until : null;
+  run('UPDATE users SET law_title = ?, bar_no = ?, law_langs = ?, law_bio = ?, law_email = ?, law_phone = ?, away_until = ? WHERE id = ?',
+    title, clean(req.body.bar_no, 60) || null, langs || null, String(req.body.law_bio || '').trim().slice(0, 700) || null, email || null, phone || null, away, req.user.id);
   res.flash('ok', 'Ficha guardada. Sus clientes la ven en su Oficina Digital.', 'Card saved. Your clients see it in their Digital Office.', 'Profil gespeichert. Ihre Mandanten sehen es in ihrem Digitalen Büro.');
   res.redirect('/cuenta#ficha');
 });

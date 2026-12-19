@@ -38,11 +38,23 @@
       <dl class="acct-fixed">
         <dt><%= tr('Correo electrónico', 'Email', 'E-Mail') %></dt>
         <dd><span class="acct-mail"><%= user.email %></span>
-          <span class="hint"><%= tr('Con este correo entra a la Oficina Digital. Para cambiarlo,', 'You sign in with this email. To change it,', 'Mit dieser E-Mail-Adresse melden Sie sich an. Um sie zu ändern,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm', 'schreiben Sie der Kanzlei') %></a>.</span></dd>
+          <span class="hint"><% if (user.role === 'client') { %><%= tr('Con este correo entra a la Oficina Digital. Puede cambiarlo en', 'You sign in with this email. You can change it under', 'Mit dieser E-Mail-Adresse melden Sie sich an. Sie können sie ändern unter') %> <a href="#correo"><%= tr('Cambiar mi correo', 'Change my email', 'Meine E-Mail-Adresse ändern') %></a>.<% } else { %><%= tr('Con este correo entra al Despacho. Para cambiarlo,', 'You sign in to the Despacho with this email. To change it,') %> <a href="/contacto"><%= tr('escriba a la firma', 'write to the firm') %></a>.<% } %></span></dd>
       </dl>
       <div><button class="btn" type="submit"><%= tr('Guardar datos', 'Save details', 'Daten speichern') %></button></div>
     </fieldset>
   </form>
+  <% if (user.role === 'client') { %>
+  <%# Cambiar mi correo: a link to the new address confirms it (src/routes/account.js) %>
+  <details class="fold acct-mailchange" id="correo">
+    <summary><%= tr('Cambiar mi correo', 'Change my email', 'Meine E-Mail-Adresse ändern') %></summary>
+    <form method="post" action="/cuenta/correo" class="stack"><%- csrfField %>
+      <label><%= tr('Correo nuevo', 'New email', 'Neue E-Mail-Adresse') %><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label><%= tr('Su contraseña actual', 'Your current password', 'Ihr aktuelles Passwort') %><input type="password" name="password" required autocomplete="current-password"></label>
+      <p class="hint"><%= tr('Le enviamos un enlace al correo nuevo. El cambio se hace cuando lo abre, y le avisamos también a su correo de ahora.', 'We send a link to the new email. The change happens when you open it, and we also let your current email know.', 'Wir senden einen Link an die neue Adresse. Die Änderung gilt, sobald Sie ihn öffnen, und wir informieren auch Ihre jetzige Adresse.') %></p>
+      <div><button class="btn btn-ghost btn-small" type="submit"><%= tr('Enviar el enlace', 'Send the link', 'Link senden') %></button></div>
+    </form>
+  </details>
+  <% } %>
 
   <% if (user.role === 'admin' && locals.law) { const myLangs = String(law.law_langs || '').split(','); %>
   <%# The card the lawyer's own clients see in their Oficina Digital (src/lawyers.js). %>
@@ -80,6 +92,11 @@
       <div class="field">
         <label for="law_phone"><%= tr('Teléfono o WhatsApp para clientes', 'Phone or WhatsApp for clients', 'Telefon oder WhatsApp für Mandanten') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
         <input id="law_phone" name="law_phone" type="tel" maxlength="40" value="<%= law.law_phone || '' %>">
+      </div>
+      <div class="field">
+        <label for="away_until"><%= tr('Fuera de la oficina hasta', 'Out of the office until', 'Abwesend bis') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+        <input id="away_until" name="away_until" type="date" value="<%= law.away_until || '' %>">
+        <span class="hint"><%= tr('Sus clientes lo ven en su ficha hasta ese día, con una nota: pueden seguir escribiendo y todo queda en su caso. Déjelo vacío cuando esté en la oficina.', 'Your clients see it on your card until that day, with a note: they can keep writing and everything stays in their case. Leave it empty when you are in the office.', 'Ihre Mandanten sehen es bis zu diesem Tag auf Ihrem Profil, mit einem Hinweis: Sie können weiter schreiben, und alles bleibt in ihrem Fall. Lassen Sie es leer, wenn Sie im Büro sind.') %></span>
       </div>
       <div><button class="btn" type="submit"><%= tr('Guardar ficha', 'Save card', 'Profil speichern') %></button></div>
     </fieldset>

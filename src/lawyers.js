@@ -33,7 +33,7 @@ function assign(userId) {
 function cardFor(user) {
   if (!user || user.role !== 'client') return null;
   const id = assign(user.id);
-  const l = id && get('SELECT id, name, law_title, bar_no, law_langs, law_bio, law_email, law_phone FROM users WHERE id = ?', id);
+  const l = id && get('SELECT id, name, law_title, bar_no, law_langs, law_bio, law_email, law_phone, away_until FROM users WHERE id = ?', id);
   if (!l) return null;
   const phone = (l.law_phone || '').trim();
   const digits = phone.replace(/[^\d]/g, '');
@@ -49,6 +49,8 @@ function cardFor(user) {
     phone: phone || null,
     tel: digits ? (phone.trim().startsWith('+') ? '+' : '') + digits : null,
     whatsapp: digits.length >= 10 ? digits.length === 10 ? '1' + digits : digits : null,
+    // "Fuera de la oficina hasta": shown until that day, inclusive
+    awayUntil: l.away_until && l.away_until >= require('./slots').todayDR() ? l.away_until : null,
   };
 }
 

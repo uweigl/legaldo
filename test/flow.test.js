@@ -2342,3 +2342,44 @@ test('a client asks to close their account; Leo plans the review; the lawyer clo
   const res = await again.post('/ingresar', { email: 'closeme@test.local', password: 'una-clave-larga' });
   assert.notEqual(res.headers.get('location'), '/portal');
 });
+
+test('a client changes their sign-in email by a link sent to the new address; the old one is told', async () => {
+  const c = browser();
+  await c.post('/registro', account('oldmail@test.local'));
+  const u = get('SELECT id FROM users WHERE email = ?', 'oldmail@test.local');
+  const { outbox } = require('../src/notify'), sent = outbox.length;
+  await c.post('/cuenta/correo', { email: 'newmail@test.local', password: 'wrong-password-1' });
+  assert.equal(get('SELECT COUNT(*) AS n FROM email_changes WHERE user_id = ?', u.id).n, 0);
+  await c.post('/cuenta/correo', { email: 'newmail@test.local', password: 'una-clave-larga' });
+  const mail = outbox.slice(sent).find((m) => m.key === 'email_change_confirm');
+  assert.ok(mail);
+  assert.equal(mail.to, 'newmail@test.local');
+  assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'oldmail@test.local');   // not until confirmed
+  const link = /\/cuenta\/correo\/[0-9a-f]{64}/.exec(mail.text)[0];
+  await c.get(link);
+  assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'newmail@test.local');
+  assert.ok(outbox.slice(sent).some((m) => m.key === 'email_changed' && m.to === 'oldmail@test.local'));
+  // The link works once
+  await c.get(link);
+  assert.equal(get('SELECT email FROM users WHERE id = ?', u.id).email, 'newmail@test.local');
+});
+
+test('a lawyer can show clients they are out of the office until a day', async () => {
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const lawyer = get("SELECT id FROM users WHERE email = 'lawyer@test.local'");
+  const c = browser();
+  await c.post('/registro', account('away-client@test.local'));
+  run("UPDATE users SET lawyer_id = ? WHERE email = 'away-client@test.local'", lawyer.id);
+  const today = require('../src/slots').todayDR();
+  const later = new Date(Date.parse(today + 'T12:00:00Z') + 5 * 86400000).toISOString().slice(0, 10);
+  assert.match(await (await law.get('/cuenta')).text(), /name="away_until"/);
+  await law.post('/cuenta/ficha', { law_title: 'abogada', away_until: later });
+  assert.equal(get('SELECT away_until FROM users WHERE id = ?', lawyer.id).away_until, later);
+  assert.match(await (await c.get('/portal')).text(), /class="ml-away"[\s\S]*Fuera de la oficina hasta el/);
+  assert.match(await (await c.get('/portal/mi-abogado')).text(), /class="ml-away"/);
+  // A past day is not saved; an empty field clears it.
+  await law.post('/cuenta/ficha', { law_title: 'abogada', away_until: '2020-01-01' });
+  assert.equal(get('SELECT away_until FROM users WHERE id = ?', lawyer.id).away_until, null);
+  assert.doesNotMatch(await (await c.get('/portal')).text(), /class="ml-away"/);
+});

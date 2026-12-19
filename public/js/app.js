@@ -3168,7 +3168,7 @@ try {
     var id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
     var t; try { t = doc.getElementById(id); } catch (e) { return; }
-    var d = t && t.closest('details.c2-fold');
+    var d = t && t.closest('details.c2-fold, details.fold');
     if (d) d.open = true;
   };
   addEventListener('hashchange', openHash);

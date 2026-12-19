@@ -6176,4 +6176,7 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .cl-close-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .cl-close-acts form { margin: 0; }
 
+/* The lawyer's "Fuera de la oficina hasta" note on their card */
+.my-lawyer .ml-away, .ml-away { margin: 0.8rem 0 0.2rem; padding: 0.6rem 0.8rem; border-radius: 12px; background: #f6f2ea; font-size: 0.92rem; }
+
 /* ===== END CALM PASS ===== */

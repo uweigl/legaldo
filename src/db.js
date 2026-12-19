@@ -119,6 +119,12 @@ CREATE TABLE IF NOT EXISTS password_resets (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   expires_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS email_changes (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  new_email TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS blocked_days (
   date TEXT PRIMARY KEY,
   note TEXT
@@ -438,7 +444,9 @@ addColumn('users', 'cedula_notified', 'INTEGER');
 // "Cerrar mi cuenta": the client asks (Mi cuenta), a lawyer reviews and closes it from the client's page (src/account-close.js)
 addColumn('users', 'close_requested_at', 'TEXT');
 addColumn('users', 'close_note', 'TEXT');
-addColumn('users', 'closed_at', 'TEXT');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
+addColumn('users', 'closed_at', 'TEXT');
+// The lawyer's "Fuera de la oficina hasta" (Mi cuenta → Mi ficha): clients see it on the lawyer's card until that day
+addColumn('users', 'away_until', 'TEXT');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

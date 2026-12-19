@@ -35,6 +35,7 @@
         <% lw.langs.forEach((k) => { %><span class="lp-tag"><%= langName[k] %></span><% }) %>
         <span class="lp-tag">📍 Santo Domingo</span>
       </p>
+      <% if (lw.awayUntil) { %><p class="ml-away"><span aria-hidden="true">🌴</span> <%= tr('Fuera de la oficina hasta el', 'Out of the office until', 'Abwesend bis') %> <strong><%= fmtDay(lw.awayUntil) %></strong>. <%= tr('Puede seguir escribiendo en su caso: todo queda guardado allí.', 'You can keep writing in your case: everything stays saved there.', 'Sie können weiter in Ihrem Fall schreiben: Alles bleibt dort gespeichert.') %></p><% } %>
     </div>
     <div class="lp-beside">
       <dl class="lp-plaque">

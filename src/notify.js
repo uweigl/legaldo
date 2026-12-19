@@ -216,6 +216,16 @@ const T = {
     en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],
     de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Ihr Code für die Anmeldung bei Ihrem Digitalen Büro lautet ${p.code}. Er gilt 15 Minuten und nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne ihn kann sich niemand anmelden.`],
   },
+  email_change_confirm: {
+    es: [() => 'Confirme su nuevo correo', () => 'Pidió usar este correo para entrar a su Oficina Digital de Juris. Abra el enlace para confirmarlo; vence en 24 horas. Si usted no lo pidió, ignore este correo.'],
+    en: [() => 'Confirm your new email', () => 'You asked to use this email to sign in to your Juris Digital Office. Open the link to confirm it; it expires in 24 hours. If you did not ask for this, ignore this email.'],
+    de: [() => 'Bestätigen Sie Ihre neue E-Mail-Adresse', () => 'Sie möchten sich mit dieser E-Mail-Adresse bei Ihrem Digitalen Büro von Juris anmelden. Öffnen Sie den Link, um das zu bestätigen; er gilt 24 Stunden. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.'],
+  },
+  email_changed: {
+    es: [() => 'Su correo de ingreso cambió', () => 'El correo con el que entra a su Oficina Digital de Juris cambió. Si usted no hizo este cambio, escríbanos enseguida.'],
+    en: [() => 'Your sign-in email changed', () => 'The email you use to sign in to your Juris Digital Office was changed. If you did not make this change, write to us right away.'],
+    de: [() => 'Ihre Anmelde-E-Mail wurde geändert', () => 'Die E-Mail-Adresse, mit der Sie sich bei Ihrem Digitalen Büro von Juris anmelden, wurde geändert. Wenn Sie das nicht waren, schreiben Sie uns bitte sofort.'],
+  },
   password_reset: {
     es: [
       () => 'Restablecer su contraseña',
@@ -265,7 +275,7 @@ function notify(to, key, p = {}) {
 
   // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
   // A password reset or a sign-in code stays email only: it is for whoever holds the mailbox.
-  if (u && key !== 'password_reset' && key !== 'login_code' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
+  if (u && key !== 'password_reset' && key !== 'login_code' && key !== 'email_change_confirm' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
   // The client turned this kind of notice off by email (Mi cuenta → Avisos).
   if (u && !prefs.allowed(u, key, 'email')) return;
   if (TEST) return void outbox.push({ to, key, subject, text, url });
