@@ -354,6 +354,15 @@ db.exec(`CREATE TABLE IF NOT EXISTS site_daily (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, kind, key)
 )`);
+// Monthly goals on Estadísticas (src/site-stats.js): one target per month and metric.
+db.exec(`CREATE TABLE IF NOT EXISTS stat_goals (
+  month TEXT NOT NULL,
+  metric TEXT NOT NULL,
+  target INTEGER NOT NULL,
+  set_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  set_at TEXT NOT NULL,
+  PRIMARY KEY (month, metric)
+)`);
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

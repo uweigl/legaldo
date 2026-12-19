@@ -1,0 +1,41 @@
+<%# Estadísticas → Casos (src/site-stats.js casesReport): how fast cases move, what is open, each lawyer's work, opinions. %>
+<% const sp = cr.speed; %>
+<section class="panel">
+  <h2><%= tr('Qué tan rápido avanzan', 'How fast cases move') %></h2>
+  <ul class="st-kpis">
+    <li class="st-kpi"><span class="st-k-label"><%= tr('De enviado a contratado', 'From sent to hired') %></span><strong><%= S.days(sp.hire) %></strong><small><%= tr('típico', 'typical') %> · <%= S.cases(sp.hireN) %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('De contratado al primer pago confirmado', 'From hired to first payment confirmed') %></span><strong><%= S.days(sp.pay) %></strong><small><%= tr('típico', 'typical') %> · <%= S.cases(sp.payN) %></small></li>
+    <li class="st-kpi"><span class="st-k-label"><%= tr('De contratado a completado', 'From hired to completed') %></span><strong><%= S.days(sp.done) %></strong><small><%= tr('típico', 'typical') %> · <%= S.cases(sp.doneN) %></small></li>
+  </ul>
+  <p class="hint"><%= tr('«Típico» es la mediana: la mitad de los casos tardó menos. Solo para la firma; al cliente nunca se le promete un tiempo.', '“Typical” is the median: half the cases took less. For the firm only; clients are never promised a time.') %></p>
+</section>
+
+<div class="st-two">
+  <section class="panel">
+    <h2><%= tr('Abiertos ahora', 'Open now') %> <span class="count"><%= cr.openTotal %></span></h2>
+    <% if (!cr.open.length) { %><p class="hint"><%= tr('No hay casos abiertos.', 'No open cases.') %></p><% } else { %>
+    <ol class="st-list"><% S.list(cr.open.map((x) => ({ key: x.status, n: x.n })), (k) => statusLabel(k)).forEach((r) => { %><li><span class="st-name"><a href="/admin/casos?ver=todos"><%= r.name %></a></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+    <% } %>
+  </section>
+
+  <section class="panel">
+    <h2><%= tr('Opiniones de los clientes', 'Client opinions') %></h2>
+    <% const op = cr.opinions; %>
+    <% if (!op.n) { %><p class="hint"><%= tr('Ninguna opinión en este periodo.', 'No opinions in this period.') %></p><% } else { %>
+    <p class="st-live-n"><strong><%= op.avg.toLocaleString(lang === 'es' ? 'es-DO' : 'en-US') %></strong> <%= tr('de 5 de promedio', 'out of 5 on average') %> · <%= S.N(op.n) %> <%= op.n === 1 ? tr('opinión', 'opinion') : tr('opiniones', 'opinions') %></p>
+    <ol class="st-list"><% const mx = Math.max(1, ...op.scores); [5, 4, 3, 2, 1].forEach((k) => { %><li><span class="st-name"><%= k %> ★</span><span class="st-n"><%= S.N(op.scores[k - 1]) %></span><%- chart.share(op.scores[k - 1] / mx) %></li><% }) %></ol>
+    <% } %>
+    <p class="hint"><a href="/admin/opiniones"><%= tr('Leer las opiniones', 'Read the opinions') %></a></p>
+  </section>
+</div>
+
+<section class="panel">
+  <h2><%= tr('Por abogado', 'By lawyer') %></h2>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Abogado o abogada', 'Lawyer') %></th><th scope="col"><%= tr('Clientes', 'Clients') %></th><th scope="col"><%= tr('Casos abiertos', 'Open cases') %></th><th scope="col"><%= tr('Contratados en el periodo', 'Hired in period') %></th><th scope="col"><%= tr('Completados en el periodo', 'Completed in period') %></th><th scope="col"><%= tr('Respuesta típica', 'Typical reply') %></th></tr></thead>
+    <tbody><% cr.lawyers.forEach((l) => { %><tr><th scope="row"><%= l.name %></th><td><%= S.N(l.clients) %></td><td><%= S.N(l.open) %></td><td><%= S.N(l.hired) %></td><td><%= S.N(l.done) %></td><td><%= l.reply == null ? '–' : S.hours(l.reply) %></td></tr><% }) %></tbody>
+  </table>
+  </div>
+  <p class="hint"><%= tr('Para repartir el trabajo, no para comparar personas: cada caso pide un tiempo distinto.', 'To share the work, not to compare people: each case takes its own time.') %></p>
+</section>

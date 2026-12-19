@@ -38,6 +38,10 @@ const live = () => {
 };
 
 // Sends the list when it changed since the last accepted submission (or when forced). Returns what happened.
+// The latest submission, for Despacho → Estadísticas → Buscadores e IA.
+function note(x) { run("INSERT OR REPLACE INTO app_keys (name, value) VALUES ('indexnow_last', ?)", JSON.stringify(x)); }
+function lastSubmission() { const r = get("SELECT value FROM app_keys WHERE name = 'indexnow_last'"); try { return r ? JSON.parse(r.value) : null; } catch { return null; } }
+
 async function submit({ force = false } = {}) {
   const { BASE_URL } = require('./notify');
   const list = urls();
@@ -53,10 +57,15 @@ async function submit({ force = false } = {}) {
       body: JSON.stringify({ host, key: key(), keyLocation: `${BASE_URL}/${key()}.txt`, urlList: list.slice(i, i + MAX) }),
       signal: AbortSignal.timeout(30e3),
     });
-    if (res.status !== 200 && res.status !== 202) throw new Error(`IndexNow answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (res.status !== 200 && res.status !== 202) {
+      const err = `IndexNow answered ${res.status}: ${(await res.text()).slice(0, 200)}`;
+      note({ at: new Date().toISOString(), ok: false, error: err });
+      throw new Error(err);
+    }
     sent += Math.min(MAX, list.length - i);
   }
   run("INSERT OR REPLACE INTO app_keys (name, value) VALUES ('indexnow_sent', ?)", hash);
+  note({ at: new Date().toISOString(), ok: true, sent });
   return { sent };
 }
 
@@ -67,4 +76,4 @@ function start() {
   setInterval(go, 24 * 3600e3).unref();
 }
 
-module.exports = { key, urls, submit, start, live };
+module.exports = { key, urls, submit, start, live, lastSubmission };

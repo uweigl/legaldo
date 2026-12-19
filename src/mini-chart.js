@@ -31,4 +31,29 @@ function rated(good, fair, poor) {
   return `<svg class="mc mc-rated" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">${part(good, 'mc-good')}${part(fair, 'mc-fair')}${part(poor, 'mc-poor')}</svg>`;
 }
 
-module.exports = { columns, share, rated, esc };
+// Weekday × hour grid (7 rows of 24): one hue from light to dark in five steps, a <title> per cell.
+// Its own aspect ratio (not stretched), so the day and hour labels inside stay readable.
+function heat(rows, dayNames, cellText) {
+  const C = 13, G = 2, L = 34, T = 14, W = L + 24 * C, H = T + 7 * C;
+  const max = Math.max(1, ...rows.flat());
+  const step = (v) => (!v ? 0 : Math.min(4, 1 + Math.floor((v / max) * 3.999)));
+  let out = '';
+  for (let h = 0; h < 24; h += 3) out += `<text class="mc-lbl" x="${L + h * C + 1}" y="${T - 4}">${h}h</text>`;
+  // Monday first, as calendars in the Dominican Republic show it.
+  [1, 2, 3, 4, 5, 6, 0].forEach((d, i) => {
+    out += `<text class="mc-lbl" x="0" y="${T + i * C + C - 4}">${esc(dayNames[d])}</text>`;
+    for (let h = 0; h < 24; h++) {
+      const v = rows[d][h];
+      out += `<rect class="mc-h${step(v)}" x="${L + h * C}" y="${T + i * C}" width="${C - G}" height="${C - G}" rx="2"><title>${esc(cellText(d, h, v))}</title></rect>`;
+    }
+  });
+  return `<svg class="mc mc-heat" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cellText(-1, -1, max))}">${out}</svg>`;
+}
+
+// Progress toward a goal: the bar so far, and a thin mark where it should be today (the pace).
+function goal(value, target, pace) {
+  const w = Math.max(0, Math.min(100, (value / (target || 1)) * 100)).toFixed(1), p = Math.max(0, Math.min(100, (pace / (target || 1)) * 100)).toFixed(1);
+  return `<svg class="mc mc-goal" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="mc-track" x="0" y="2" width="100" height="6" rx="3"/><rect class="mc-bar" x="0" y="2" width="${w}" height="6" rx="3"/><line class="mc-pace" x1="${p}" y1="0" x2="${p}" y2="10"/></svg>`;
+}
+
+module.exports = { columns, share, rated, heat, goal, esc };

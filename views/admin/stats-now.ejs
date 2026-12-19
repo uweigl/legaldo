@@ -1,0 +1,42 @@
+<%# Estadísticas → Resumen: who is on the site now and this month's goals (src/site-stats.js liveNow, goals). %>
+<div class="st-two">
+  <section class="panel st-live">
+    <h2><%= tr('Ahora en el sitio', 'On the site now') %></h2>
+    <p class="st-live-n"><strong><%= S.N(live.five) %></strong> <%= live.five === 1 ? tr('persona en los últimos 5 minutos', 'person in the last 5 minutes') : tr('personas en los últimos 5 minutos', 'people in the last 5 minutes') %></p>
+    <p class="hint"><%= S.N(live.thirty) %> <%= tr('en los últimos 30 minutos', 'in the last 30 minutes') %></p>
+    <% if (live.pages.length) { %>
+    <h3 class="st-h3"><%= tr('Qué están viendo', 'What they are looking at') %></h3>
+    <ol class="st-list"><% S.list(live.pages, (k) => k === '/portal' ? tr('Oficina Digital', 'Digital Office') : k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+    <% } %>
+    <p class="hint"><%= tr('Sin saber quiénes son. Se cuenta desde el último reinicio del servidor.', 'Without knowing who they are. Counted since the server last restarted.') %> <a href="/admin/leo"><%= tr('Chats con Leo', 'Chats with Leo') %></a></p>
+  </section>
+
+  <section class="panel st-goals" id="metas">
+    <h2><%= tr('Metas del mes', 'Goals for the month') %> <span class="hint"><%= S.monthName(goals.month) %></span></h2>
+    <% const gName = { visitors: tr('Visitantes', 'Visitors'), cases: tr('Casos enviados', 'Cases sent'), hired: tr('Contrataciones', 'Hires'), money_DOP: tr('Cobrado en RD$', 'Collected in RD$'), money_USD: tr('Cobrado en US$', 'Collected in US$') };
+       const gVal = (k, v) => (k === 'money_DOP' ? money(v, 'DOP') : k === 'money_USD' ? money(v, 'USD') : S.N(v)); %>
+    <% if (!goals.set) { %><p class="hint"><%= tr('Todavía no hay metas para este mes. Ponga las que quiera; las demás se quedan en blanco.', 'No goals for this month yet. Set the ones you want; leave the others blank.') %></p><% } %>
+    <ul class="st-goal-list">
+      <% goals.rows.filter((g) => g.target).forEach((g) => { const ahead = g.value >= g.pace; %>
+      <li>
+        <span class="st-name"><strong><%= gName[g.key] %></strong></span>
+        <span class="st-n"><%= gVal(g.key, g.value) %> / <%= gVal(g.key, g.target) %></span>
+        <%- chart.goal(g.value, g.target, g.pace) %>
+        <small class="<%= ahead ? 'st-ch up' : 'st-ch down' %>"><%= g.pct %>% · <%= ahead ? tr('va al ritmo o por delante', 'on pace or ahead') : tr('va por detrás del ritmo', 'behind pace') %> · <%= tr('a este ritmo llegaría a', 'at this pace it would reach') %> <%= gVal(g.key, g.projected) %></small>
+      </li>
+      <% }) %>
+    </ul>
+    <details class="st-goal-form"<%- goals.set ? '' : ' open' %>>
+      <summary><%= goals.set ? tr('Cambiar las metas', 'Change the goals') : tr('Poner metas', 'Set goals') %></summary>
+      <form method="post" action="/admin/estadisticas/metas" class="stack">
+        <%- csrfField %>
+        <% goals.rows.forEach((g) => { %>
+        <label><%= gName[g.key] %>
+          <input type="text" inputmode="numeric" name="<%= g.key %>" value="<%= g.target || '' %>" autocomplete="off" placeholder="<%= tr('Sin meta', 'No goal') %>"></label>
+        <% }) %>
+        <button class="btn btn-small" type="submit"><%= tr('Guardar las metas', 'Save the goals') %></button>
+      </form>
+      <p class="hint"><%= tr('La línea marca dónde debería ir hoy para llegar a fin de mes. Las metas son de toda la firma y las ve cada abogado.', 'The line marks where it should be today to reach the goal by the end of the month. Goals are for the whole firm and every lawyer sees them.') %></p>
+    </details>
+  </section>
+</div>

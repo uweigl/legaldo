@@ -1,0 +1,50 @@
+<%# Estadísticas → Buscadores e IA (src/site-stats.js robots, src/indexnow.js): which robots read the site. %>
+<% const gName = { search: tr('Buscadores', 'Search engines'), ai: tr('Inteligencia artificial', 'AI'), preview: tr('Vistas previas de enlaces', 'Link previews'), seo: tr('Herramientas SEO', 'SEO tools'), other: tr('Otros robots', 'Other robots') };
+   const spanText = (x) => rob.step > 1 ? tr('semana del ', 'week of ') + S.dayText(x.day) : S.dayText(x.day);
+   const sum = (g) => rob.series.reduce((a, x) => a + x[g], 0);
+   const fileName = { '/robots.txt': 'robots.txt', '/sitemap.xml': 'sitemap', '/llms.txt': 'llms.txt', '/llms-full.txt': 'llms-full' }; %>
+<section class="panel">
+  <h2><%= tr('Quién lee el sitio', 'Who reads the site') %></h2>
+  <div class="st-grid">
+    <% [['search', '🔎'], ['ai', '✨'], ['preview', '🔗']].forEach(([g, ico]) => { %>
+    <figure class="st-tile">
+      <figcaption><span class="st-k-label"><%= ico %> <%= gName[g] %></span><strong><%= S.N(sum(g)) %></strong><small><%= tr('páginas leídas', 'pages read') %></small></figcaption>
+      <%- chart.columns(rob.series.map((x) => ({ v: x[g], label: spanText(x) })), { label: gName[g] }) %>
+      <p class="st-axis"><span><%= S.dayText(rob.from) %></span><span><%= S.dayText(rob.to) %></span></p>
+    </figure>
+    <% }) %>
+  </div>
+  <p class="hint"><%= tr('Los buscadores traen visitas desde Google, Bing y otros; los de inteligencia artificial leen el sitio para ChatGPT, Claude, Perplexity y otros asistentes; las vistas previas son WhatsApp, Facebook o X cuando alguien comparte un enlace. Cada robot dice su propio nombre: son cifras de lo que declaran, no una prueba.', 'Search engines bring visits from Google, Bing and others; AI robots read the site for ChatGPT, Claude, Perplexity and other assistants; previews are WhatsApp, Facebook or X when someone shares a link. Each robot gives its own name: these figures are what they declare, not proof.') %></p>
+</section>
+
+<section class="panel">
+  <h2><%= tr('Por robot', 'By robot') %></h2>
+  <% if (!rob.rows.length) { %><p class="hint"><%= tr('Ningún robot ha pasado en este periodo. En el sitio en vivo suelen llegar en los primeros días.', 'No robot has come by in this period. On the live site they usually arrive within the first days.') %></p><% } else { %>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Robot', 'Robot') %></th><th scope="col" class="st-text"><%= tr('Tipo', 'Kind') %></th><th scope="col"><%= tr('Páginas', 'Pages') %></th><th scope="col" class="st-text"><%= tr('Leyó', 'Read') %></th><th scope="col"><%= tr('Errores', 'Errors') %></th><th scope="col"><%= tr('Última vez', 'Last seen') %></th></tr></thead>
+    <tbody><% rob.rows.forEach((r) => { %><tr><th scope="row"><%= r.name === 'other' ? tr('Otros', 'Others') : r.name %></th><td class="st-text"><%= gName[r.group] %></td><td><%= S.N(r.pages) %></td><td class="st-text st-files"><%= Object.keys(r.files).map((f) => fileName[f] || f).join(', ') || '–' %></td><td><%= S.N(r.errors) %></td><td><%= r.last ? S.dayText(r.last) : '–' %></td></tr><% }) %></tbody>
+  </table>
+  </div><% } %>
+</section>
+
+<div class="st-two">
+  <section class="panel">
+    <h2><%= tr('Páginas que leen más', 'Pages they read most') %></h2>
+    <% if (!rob.top.length) { %><p class="hint"><%= tr('Todavía nada en este periodo.', 'Nothing in this period yet.') %></p><% } else { %>
+    <ol class="st-list"><% S.list(rob.top, (k) => k || tr('(otra)', '(other)')).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= S.N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+    <p class="hint"><%= S.N(rob.crawled) %> <%= tr('páginas distintas leídas en el periodo, de', 'different pages read in the period, out of') %> <%= S.N(rob.sitemapSize) %> <%= tr('en el mapa del sitio (en los tres idiomas).', 'in the sitemap (in all three languages).') %></p>
+    <% } %>
+  </section>
+
+  <section class="panel">
+    <h2><%= tr('Aviso a los buscadores (IndexNow)', 'Notice to search engines (IndexNow)') %></h2>
+    <% const ix = rob.indexnow; %>
+    <% if (!rob.live) { %><p class="hint"><%= tr('Solo en el sitio en vivo (juris.do).', 'Only on the live site (juris.do).') %></p><% } %>
+    <% if (!ix) { %><p class="hint"><%= tr('Todavía no se ha enviado. Se envía sola un minuto después de cada arranque y cada día, cuando cambia la lista de páginas.', 'Not sent yet. It goes by itself a minute after each start and daily, when the list of pages changes.') %></p>
+    <% } else if (ix.ok) { %><p>✅ <%= tr('Enviadas', 'Sent') %> <strong><%= S.N(ix.sent) %></strong> <%= tr('páginas el', 'pages on') %> <%= fmtDate(ix.at) %>.</p>
+    <% } else { %><p>⚠️ <%= tr('El último envío falló el', 'The last sending failed on') %> <%= fmtDate(ix.at) %>: <code><%= ix.error %></code></p><% } %>
+    <p class="hint"><%= tr('IndexNow avisa a Bing, Yandex, Seznam, Naver y Yep. Google se entera por el mapa del sitio en Google Search Console.', 'IndexNow tells Bing, Yandex, Seznam, Naver and Yep. Google learns from the sitemap in Google Search Console.') %></p>
+    <p class="hint"><a href="/robots.txt">robots.txt</a> · <a href="/sitemap.xml">sitemap.xml</a> · <a href="/llms.txt">llms.txt</a></p>
+  </section>
+</div>

@@ -1,0 +1,36 @@
+<%# Estadísticas → Servicios (src/site-stats.js services): demand and results per area and service. %>
+<% const areaName = (id) => { const a = services.areas.find((x) => x.id === id); return a ? L(a.name) : (id || tr('Sin área', 'No area')); };
+   const svcName = (id) => (services.allById[id] ? L(services.allById[id].name) : id === 'otro' ? tr('Otro asunto', 'Other matter') : id);
+   const moneyText = (m) => Object.keys(m).length ? Object.entries(m).map(([c, v]) => money(v, c)).join(' + ') : '–'; %>
+<section class="panel">
+  <h2><%= tr('Por área', 'By area') %></h2>
+  <% if (!svc.areas.length) { %><p class="hint"><%= tr('Todavía no hay datos en este periodo.', 'No data in this period yet.') %></p><% } else { %>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Área', 'Area') %></th><th scope="col"><%= tr('Visitas', 'Visits') %></th><th scope="col"><%= tr('Casos', 'Cases') %></th><th scope="col"><%= tr('Contrataron', 'Hired') %></th><th scope="col"><%= tr('Cobrado', 'Collected') %></th></tr></thead>
+    <tbody><% svc.areas.forEach((a) => { %><tr><th scope="row"><%= areaName(a.id) %></th><td><%= S.N(a.views) %></td><td><%= S.N(a.cases) %></td><td><%= S.N(a.hired) %></td><td><%= moneyText(a.money) %></td></tr><% }) %></tbody>
+  </table>
+  </div><% } %>
+</section>
+
+<section class="panel">
+  <h2><%= tr('Por servicio', 'By service') %> <span class="count"><%= svc.rows.length %></span></h2>
+  <% if (!svc.rows.length) { %><p class="hint"><%= tr('Todavía no hay datos en este periodo.', 'No data in this period yet.') %></p><% } else { %>
+  <div class="st-scroll">
+  <table class="st-tbl">
+    <thead><tr><th scope="col"><%= tr('Servicio', 'Service') %></th><th scope="col"><%= tr('Visitas', 'Visits') %></th><th scope="col"><%= tr('Abrieron el formulario', 'Opened the form') %></th><th scope="col"><%= tr('Casos', 'Cases') %></th><th scope="col"><%= tr('Contrataron', 'Hired') %></th><th scope="col"><%= tr('Cobrado', 'Collected') %></th></tr></thead>
+    <tbody><% svc.rows.slice(0, 40).forEach((r) => { %><tr><th scope="row"><% if (services.allById[r.id]) { %><a href="/servicios/<%= r.id %>"><%= svcName(r.id) %></a><% } else { %><%= svcName(r.id) %><% } %></th><td><%= S.N(r.views) %></td><td><%= S.N(r.opened) %></td><td><%= S.N(r.cases) %></td><td><%= S.N(r.hired) %></td><td><%= moneyText(r.money) %></td></tr><% }) %></tbody>
+  </table>
+  </div>
+  <% if (svc.rows.length > 40) { %><p class="hint"><%= tr('Se muestran los 40 primeros, ordenados por lo cobrado, luego por contrataciones y casos.', 'Showing the first 40, by money collected, then hires and cases.') %></p><% } %>
+  <% } %>
+  <p class="hint"><%= tr('Las visitas y los formularios se cuentan sin saber quién es. Para ver dónde se quedan las personas en cada servicio, use', 'Visits and forms are counted without knowing who it is. To see where people stop for each service, use') %> <a href="/admin/embudo?dias=<%= Math.min(svc.days, 90) %>"><%= tr('Del inicio al cobro', 'From visit to payment') %></a>.</p>
+</section>
+
+<% if (svc.looked.length) { %>
+<section class="panel">
+  <h2><%= tr('Muy vistos, pocas veces pedidos', 'Viewed often, rarely asked for') %></h2>
+  <p class="hint"><%= tr('Servicios con al menos 20 visitas y menos de 1 caso por cada 100. Puede valer la pena revisar su texto, su lista de documentos o cómo se explica el precio.', 'Services with at least 20 visits and fewer than 1 case per 100. Their text, document list or price explanation may be worth a look.') %></p>
+  <ol class="st-list"><% svc.looked.forEach((r) => { %><li><span class="st-name"><a href="/servicios/<%= r.id %>"><%= svcName(r.id) %></a></span><span class="st-n"><%= S.N(r.views) %> <%= tr('visitas', 'visits') %> · <%= S.N(r.cases) %> <%= tr('casos', 'cases') %></span></li><% }) %></ol>
+</section>
+<% } %>

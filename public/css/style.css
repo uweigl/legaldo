@@ -6314,3 +6314,34 @@ svg.mc-rated { height: 10px; margin: 0.35rem 0 0.25rem; }
 .st-r-good { color: var(--ok); }
 .st-r-fair { color: var(--gold); }
 .st-r-poor { color: var(--err); }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.9rem 0 0.2rem; border-bottom: 1px solid var(--line); }
+.st-tabs a { padding: 0.5rem 0.7rem; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.st-tabs a:hover { color: var(--teal); }
+.st-tabs a[aria-current] { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+.st-live-n { margin: 0.2rem 0; }
+.st-live-n strong { font-family: var(--serif); font-size: 2rem; color: var(--ink); }
+svg.mc-heat { max-width: 44rem; height: auto; margin: 0.4rem 0 0.6rem; }
+.mc-lbl { font-size: 8px; fill: var(--muted); font-family: var(--sans); }
+.mc-h0 { fill: #eef1f5; }
+.mc-h1 { fill: #c9d6e8; }
+.mc-h2 { fill: #8ea8cc; }
+.mc-h3 { fill: #4a6f9f; }
+.mc-h4 { fill: var(--teal); }
+svg.mc-goal { height: 10px; grid-column: 1 / -1; }
+.mc-pace { stroke: var(--coral); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.st-goal-list { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
+.st-goal-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.6rem; align-items: baseline; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.st-goal-list li:first-child { border-top: 0; }
+.st-goal-list small { grid-column: 1 / -1; }
+.st-goal-form summary { cursor: pointer; color: var(--teal); }
+.st-goal-form form { margin-top: 0.6rem; max-width: 22rem; }
+.st-tbl { border-collapse: collapse; font-size: 0.9rem; width: 100%; }
+.st-tbl th, .st-tbl td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.st-tbl th[scope="row"], .st-tbl thead th:first-child { text-align: left; min-width: 10rem; }
+.st-tbl thead th { font-weight: 600; color: var(--muted); font-size: 0.82rem; }
+.st-tbl td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-files { white-space: normal !important; font-size: 0.82rem; }
+.st-tbl th { text-transform: none; letter-spacing: normal; }
+.st-tbl th[scope="row"] { display: table-cell; font-weight: 500; font-size: 0.9rem; white-space: normal; color: var(--ink); }
+.st-tbl td.st-text, .st-tbl th.st-text { text-align: left; white-space: normal; }
+.st-page .st-two { align-items: start; }

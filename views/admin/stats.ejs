@@ -34,13 +34,18 @@
 <section class="wrap section st-page">
   <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
   <h1>📈 <%= tr('Estadísticas', 'Statistics') %></h1>
-  <p class="hint"><%= tr('Cuántas personas visitan el sitio, qué leen, de dónde llegan, qué tan rápido carga y cómo van los casos y los cobros. Se cuenta sin cookies y sin guardar direcciones IP; no cuentan los buscadores ni los abogados de la firma.', 'How many people visit the site, what they read, where they come from, how fast it loads, and how cases and payments are going. Counted without cookies and without keeping IP addresses; search robots and the firm’s lawyers are not counted.') %><% if (rep.countingSince) { %> <%= tr('Visitas contadas desde el', 'Visits counted since') %> <%= fmtDate(rep.countingSince) %>.<% } %></p>
+  <p class="hint"><%= tr('Cuántas personas visitan el sitio, qué leen, de dónde llegan, qué tan rápido carga y cómo van los casos y los cobros. Se cuenta sin cookies y sin guardar direcciones IP; no cuentan los buscadores ni los abogados de la firma.', 'How many people visit the site, what they read, where they come from, how fast it loads, and how cases and payments are going. Counted without cookies and without keeping IP addresses; search robots and the firm’s lawyers are not counted.') %><% if (rep.countingSince) { %> <%= tr('Visitas contadas desde el', 'Visits counted since') %> <%= S.longDate(rep.countingSince) %>.<% } %></p>
 
-  <nav class="fn-period" aria-label="<%= tr('Periodo', 'Period') %>">
-    <% periods.forEach((d) => { %><a class="btn btn-small <%= d === rep.days ? '' : 'btn-ghost' %>" href="/admin/estadisticas?dias=<%= d %>" <%- d === rep.days ? 'aria-current="true"' : '' %>><%= d === 365 ? tr('Último año', 'Last year') : tr('Últimos ' + d + ' días', 'Last ' + d + ' days') %></a><% }) %>
+  <nav class="st-tabs" aria-label="<%= tr('Secciones', 'Sections') %>">
+    <% tabs.forEach(([id, ico, label]) => { %><a href="/admin/estadisticas?ver=<%= id %>&amp;dias=<%= rep.days %>" <%- id === ver ? 'aria-current="page"' : '' %>><%= ico %> <%= label %></a><% }) %>
   </nav>
-  <p class="hint st-range"><%= fmtDate(rep.from) %> – <%= fmtDate(rep.to) %> · <%= tr('comparado con', 'compared with') %> <%= fmtDate(rep.prevFrom) %> – <%= fmtDate(rep.prevTo) %></p>
+  <nav class="fn-period" aria-label="<%= tr('Periodo', 'Period') %>">
+    <% periods.forEach((d) => { %><a class="btn btn-small <%= d === rep.days ? '' : 'btn-ghost' %>" href="/admin/estadisticas?ver=<%= ver %>&amp;dias=<%= d %>" <%- d === rep.days ? 'aria-current="true"' : '' %>><%= d === 365 ? tr('Último año', 'Last year') : tr('Últimos ' + d + ' días', 'Last ' + d + ' days') %></a><% }) %>
+  </nav>
+  <p class="hint st-range"><%= S.longDate(rep.from) %> – <%= S.longDate(rep.to) %> · <%= tr('comparado con', 'compared with') %> <%= S.longDate(rep.prevFrom) %> – <%= S.longDate(rep.prevTo) %></p>
 
+  <% if (ver === 'resumen') { %>
+  <%- include('stats-now') %>
   <section class="panel">
     <h2><%= tr('Lo principal', 'Key numbers') %></h2>
     <ul class="st-kpis">
@@ -88,7 +93,9 @@
     </details>
     <p><a class="btn btn-small btn-ghost" href="/admin/estadisticas.csv?dias=<%= rep.days %>">📥 <%= tr('Descargar en CSV (para Excel)', 'Download as CSV (for Excel)') %></a></p>
   </section>
+  <% } %>
 
+  <% if (ver === 'visitantes') { %>
   <div class="st-two">
     <section class="panel">
       <h2><%= tr('Páginas más vistas', 'Most viewed pages') %></h2>
@@ -98,6 +105,17 @@
         <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
         <% }) %>
       </ol><% } %>
+    </section>
+
+    <section class="panel">
+      <h2><%= tr('Por dónde entran', 'Where visits start') %></h2>
+      <% if (!rep.entries.length) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
+      <ol class="st-list">
+        <% list(rep.entries, (k) => k === '/portal' ? tr('Oficina Digital (páginas de clientes)', 'Digital Office (client pages)') : k).forEach((r) => { %>
+        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
+        <% }) %>
+      </ol><% } %>
+      <p class="hint"><%= tr('La primera página de una visita: la que encontraron en un buscador, en una publicación o escribiendo la dirección. Es la que más conviene cuidar.', 'The first page of a visit: the one found in a search engine, in a post or by typing the address. It is the one most worth caring for.') %></p>
     </section>
 
     <section class="panel">
@@ -120,6 +138,34 @@
       <p class="hint"><%= tr('Una pista de dónde viven, sin buscar la ubicación: un navegador en «español (Estados Unidos)» cuenta como Estados Unidos. Muchos navegadores no dicen la región.', 'A hint of where people live, without looking up the location: a browser set to “Spanish (United States)” counts as the United States. Many browsers give no region.') %></p>
     </section>
 
+  </div>
+
+  <section class="panel">
+    <h2><%= tr('Cuándo visitan', 'When people visit') %></h2>
+    <% const hTotal = rep.hours.flat().reduce((a, b) => a + b, 0);
+       const dayNames = [tr('dom', 'Sun'), tr('lun', 'Mon'), tr('mar', 'Tue'), tr('mié', 'Wed'), tr('jue', 'Thu'), tr('vie', 'Fri'), tr('sáb', 'Sat')];
+       const fullDay = [tr('domingo', 'Sunday'), tr('lunes', 'Monday'), tr('martes', 'Tuesday'), tr('miércoles', 'Wednesday'), tr('jueves', 'Thursday'), tr('viernes', 'Friday'), tr('sábado', 'Saturday')];
+       const cell = (d, h, v) => d < 0 ? tr('Páginas vistas por día de la semana y hora', 'Page views by weekday and hour') : fullDay[d] + ', ' + h + ':00–' + h + ':59: ' + v + ' ' + tr('páginas', 'pages'); %>
+    <% if (!hTotal) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
+    <%- chart.heat(rep.hours, dayNames, cell) %>
+    <% const byDay = [1, 2, 3, 4, 5, 6, 0].map((d) => [d, rep.hours[d].reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]);
+       const byHour = Array.from({ length: 24 }, (_, h) => [h, rep.hours.reduce((a, r) => a + r[h], 0)]).sort((a, b) => b[1] - a[1]); %>
+    <p><%= tr('Más visitas el', 'Busiest day:') %> <strong><%= fullDay[byDay[0][0]] %></strong>, <%= tr('y a las', 'and busiest hour:') %> <strong><%= byHour[0][0] %>:00</strong> <%= tr('(hora de Santo Domingo).', '(Santo Domingo time).') %></p>
+    <% } %>
+    <p class="hint"><%= tr('Más oscuro, más páginas vistas. Hora de Santo Domingo; quien visita desde Nueva York o Madrid aparece a la hora de aquí. Útil para saber cuándo publicar y cuándo hay más gente escribiendo a Leo.', 'Darker means more page views. Santo Domingo time; someone visiting from New York or Madrid shows at the time here. Useful to know when to post and when more people write to Leo.') %></p>
+  </section>
+
+  <% if (rep.notfound.length) { %>
+  <section class="panel">
+    <h2><%= tr('Direcciones que no existen', 'Addresses that do not exist') %></h2>
+    <p class="hint"><%= tr('Páginas que alguien pidió y no encontró: un enlace roto en otro sitio o una dirección mal escrita. Si una se repite, conviene arreglar el enlace o crear la página.', 'Pages someone asked for and did not find: a broken link elsewhere or a mistyped address. If one repeats, fix the link or create the page.') %></p>
+    <ol class="st-list"><% list(rep.notfound, (k) => k).forEach((r) => { %><li><span class="st-name"><code><%= r.name %></code></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+  </section>
+  <% } %>
+  <% } %>
+
+  <% if (ver === 'velocidad') { %>
+  <div class="st-two">
     <section class="panel">
       <h2><%= tr('Velocidad', 'Speed') %></h2>
       <% const vName = { lcp: [tr('Contenido principal visible', 'Main content visible'), tr('bueno hasta 2,5 s', 'good up to 2.5 s')], inp: [tr('Respuesta al tocar', 'Response to a tap'), tr('bueno hasta 0,2 s', 'good up to 0.2 s')], cls: [tr('Estabilidad (la página no salta)', 'Stability (the page does not jump)'), tr('bueno hasta 0,1', 'good up to 0.1')] }; %>
@@ -139,13 +185,9 @@
       <p class="<%= sp.errors ? '' : 'hint' %>"><%= sp.errors ? '⚠️ ' : '' %><%= tr('Errores del servidor:', 'Server errors:') %> <strong><%= N(sp.errors) %></strong></p>
     </section>
   </div>
-
-  <% if (rep.notfound.length) { %>
-  <section class="panel">
-    <h2><%= tr('Direcciones que no existen', 'Addresses that do not exist') %></h2>
-    <p class="hint"><%= tr('Páginas que alguien pidió y no encontró: un enlace roto en otro sitio o una dirección mal escrita. Si una se repite, conviene arreglar el enlace o crear la página.', 'Pages someone asked for and did not find: a broken link elsewhere or a mistyped address. If one repeats, fix the link or create the page.') %></p>
-    <ol class="st-list"><% list(rep.notfound, (k) => k).forEach((r) => { %><li><span class="st-name"><code><%= r.name %></code></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %></ol>
-  </section>
   <% } %>
+  <% if (ver === 'servicios') { %><%- include('stats-services') %><% } %>
+  <% if (ver === 'casos') { %><%- include('stats-cases') %><% } %>
+  <% if (ver === 'buscadores') { %><%- include('stats-robots') %><% } %>
 </section>
 <%- include('../partials/bottom') %>

@@ -574,11 +574,47 @@ r.post('/respaldo/descargar', async (req, res, next) => {
 // Estadísticas (src/site-stats.js): visitors, pages, sources, speed and the firm's key numbers over time,
 // for the last 7, 30, 90 or 365 days against the period before; the daily numbers download as CSV.
 const STAT_DAYS = [7, 30, 90, 365];
+const STAT_TABS = ['resumen', 'visitantes', 'servicios', 'casos', 'buscadores', 'velocidad'];
+// Helpers shared by the Estadísticas tabs (views/admin/stats*.ejs).
+function statHelpers(res) {
+  const { tr, lang } = res.locals;
+  const loc = lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US';
+  const nf = new Intl.NumberFormat(loc), df = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const mf = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const chart = require('../mini-chart');
+  return {
+    N: (n) => nf.format(Number(n || 0)),
+    dayText: (d) => df.format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
+    longDate: (d) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
+    cases: (n) => nf.format(n) + ' ' + (n === 1 ? tr('caso', 'case') : tr('casos', 'cases')),
+    monthName: (m) => mf.format(new Date(m + '-15T12:00:00Z')),
+    list: (rows, name) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.map((r) => ({ ...r, name: name(r.key), bar: chart.share(r.n / max) })); },
+    // A duration in days, shown in hours when under a day.
+    days: (d) => (d == null ? '–' : d < 1 ? tr(`${Math.max(1, Math.round(d * 24))} h`, `${Math.max(1, Math.round(d * 24))} h`) : tr(`${Math.round(d)} ${Math.round(d) === 1 ? 'día' : 'días'}`, `${Math.round(d)} ${Math.round(d) === 1 ? 'day' : 'days'}`)),
+    hours: (ms) => hoursText(ms, tr),
+  };
+}
 r.get('/estadisticas', (req, res) => {
   const days = STAT_DAYS.includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
-  const t = replyTimes(days);
-  res.render('admin/stats', { title: res.locals.tr('Estadísticas', 'Statistics'), rep: require('../site-stats').report(days), periods: STAT_DAYS,
-    chart: require('../mini-chart'), reply: t.median == null ? null : hoursText(t.median, res.locals.tr), replyN: t.n, ...viewHelpers(res) });
+  const ver = STAT_TABS.includes(req.query.ver) ? req.query.ver : 'resumen';
+  const st = require('../site-stats'), tr = res.locals.tr;
+  const t = ver === 'resumen' ? replyTimes(days) : { median: null, n: 0 };
+  const tabs = [['resumen', '📈', tr('Resumen', 'Overview')], ['visitantes', '👥', tr('Visitantes', 'Visitors')], ['servicios', '⚖️', tr('Servicios', 'Services')],
+    ['casos', '📂', tr('Casos', 'Cases')], ['buscadores', '🔎', tr('Buscadores e IA', 'Search and AI')], ['velocidad', '⚡', tr('Velocidad', 'Speed')]];
+  res.render('admin/stats', {
+    title: tr('Estadísticas', 'Statistics'), rep: st.report(days), periods: STAT_DAYS, ver, tabs,
+    chart: require('../mini-chart'), S: statHelpers(res),
+    reply: t.median == null ? null : hoursText(t.median, tr), replyN: t.n,
+    live: ver === 'resumen' ? st.liveNow() : null, goals: ver === 'resumen' ? st.goals() : null,
+    svc: ver === 'servicios' ? st.services(days) : null, cr: ver === 'casos' ? st.casesReport(days) : null, rob: ver === 'buscadores' ? st.robots(days) : null,
+    ...viewHelpers(res),
+  });
+});
+r.post('/estadisticas/metas', (req, res) => {
+  const st = require('../site-stats');
+  st.setGoals(st.goals().month, req.body || {}, req.user.id);
+  res.flash('ok', 'Metas guardadas.', 'Goals saved.');
+  res.redirect('/admin/estadisticas#metas');
 });
 r.get('/estadisticas.csv', (req, res) => {
   const days = STAT_DAYS.includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;

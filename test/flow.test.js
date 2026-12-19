@@ -2162,14 +2162,14 @@ test('estadísticas: anonymous visitors, pages, sources and page speed; lawyers 
   await law.get('/guias');
   assert.equal(n('views'), v1);
   for (const d of [7, 30, 90, 365]) assert.equal((await law.get('/admin/estadisticas?dias=' + d)).status, 200);
-  const html = await (await law.get('/admin/estadisticas?dias=30')).text();
+  const html = await (await law.get('/admin/estadisticas?dias=30&ver=visitantes')).text();
   assert.match(html, /Estadísticas/);
   assert.match(html, /Páginas más vistas/);
   assert.match(html, /Estados Unidos/);
   const rep = st.report(30);
   assert.ok(rep.sources.some((x) => x.key === 'grupo-x'));
   assert.ok(rep.vitals.lcp && rep.vitals.lcp.good >= 1);
-  assert.match(html, /<svg class="mc mc-cols"/);
+  assert.match(await (await law.get('/admin/estadisticas?dias=30')).text(), /<svg class="mc mc-cols"/);
   assert.doesNotMatch(html, / style="/);
   const csv = await law.get('/admin/estadisticas.csv?dias=7');
   assert.match(csv.headers.get('content-type'), /text\/csv/);
@@ -2180,6 +2180,51 @@ test('estadísticas: anonymous visitors, pages, sources and page speed; lawyers 
   const a = browser();
   await a.post('/registro', account('stats-' + Date.now() + '@test.local'));
   assert.notEqual((await a.get('/admin/estadisticas')).status, 200);
+});
+
+test('estadísticas tabs: robots by name, entry pages, hours, services, cases and monthly goals', async () => {
+  const st = require('../src/site-stats');
+  const { get: g } = require('../src/db');
+  const n = (kind, key = '') => { st.flush(); return (g('SELECT SUM(n) AS n FROM site_daily WHERE kind = ? AND key = ?', kind, key) || {}).n || 0; };
+  const c0 = n('crawler', 'GPTBot'), f0 = n('crawlfile', 'GPTBot /llms.txt'), v0 = n('views'), e0 = n('entry', '/servicios');
+  const bot = { 'user-agent': 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)' };
+  await fetch(base + '/llms.txt', { headers: bot });
+  await fetch(base + '/servicios', { headers: bot });
+  await fetch(base + '/servicios', { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Firefox/130', referer: 'https://www.google.com/' } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(n('crawler', 'GPTBot'), c0 + 1, 'a robot page counts for the robot');
+  assert.equal(n('crawlfile', 'GPTBot /llms.txt'), f0 + 1);
+  assert.equal(n('views'), v0 + 1, 'robots are not visitors');
+  assert.equal(n('entry', '/servicios'), e0 + 1, 'a page reached from another site starts a visit');
+  assert.equal(st.crawlerOf('Mozilla/5.0 (compatible; Googlebot/2.1)').group, 'search');
+  assert.equal(st.crawlerOf('ClaudeBot/1.0').group, 'ai');
+  assert.ok(st.liveNow().thirty >= 1);
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  for (const ver of ['resumen', 'visitantes', 'servicios', 'casos', 'buscadores', 'velocidad']) {
+    const r = await law.get('/admin/estadisticas?dias=30&ver=' + ver);
+    assert.equal(r.status, 200, ver);
+    const html = await r.text();
+    assert.doesNotMatch(html, / style="/, ver);
+    if (ver === 'buscadores') assert.match(html, /GPTBot/);
+    if (ver === 'visitantes') assert.match(html, /mc-heat/);
+    if (ver === 'casos') assert.match(html, /Por abogado/);
+    if (ver === 'servicios') assert.match(html, /Por área/);
+  }
+  // monthly goals: set, shown with the pace, cleared when left blank
+  const r = await law.post('/admin/estadisticas/metas', { visitors: '1.000', cases: '40', hired: '', money_DOP: 'RD$500,000', money_USD: '' });
+  assert.equal(r.status, 302);
+  const goals = st.goals();
+  assert.equal(goals.rows.find((x) => x.key === 'visitors').target, 1000);
+  assert.equal(goals.rows.find((x) => x.key === 'money_DOP').target, 500000);
+  assert.equal(goals.rows.find((x) => x.key === 'hired').target, null);
+  assert.match(await (await law.get('/admin/estadisticas')).text(), /mc-goal/);
+  await law.post('/admin/estadisticas/metas', { visitors: '', cases: '', hired: '', money_DOP: '', money_USD: '' });
+  assert.equal(st.goals().set, false);
+  // clients cannot set goals
+  const a = browser();
+  await a.post('/registro', account('goals-' + Date.now() + '@test.local'));
+  assert.notEqual((await a.post('/admin/estadisticas/metas', { visitors: '5' })).status, 302);
 });
 
 test('consulta descontada: a paid consultation comes off the first payment of the next case hired, once', async () => {

@@ -49,9 +49,59 @@ function pageOf(p) {
 const human = (req) => { const ua = String(req.get('user-agent') || ''); return ua && !BOT.test(ua) ? ua : ''; };
 const SKIP = /^\/(admin|salud|leo-chat|metricas-web|buscar\.json|leo\.json|leo-pasos|sw\.js|manifest|robots\.txt|sitemap|llms|favicon)|\.(txt|xml|json|ics|pdf|zip|png|jpe?g|svg|webp|ico|css|js|woff2?)$/;
 
+// Robots by the name they give (Buscadores e IA). A robot can claim any name; these are counts, not proof.
+const CRAWLERS = [
+  ['Googlebot', /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google/i, 'search'], ['Bingbot', /bingbot|BingPreview/i, 'search'],
+  ['DuckDuckBot', /DuckDuckBot/i, 'search'], ['DuckAssistBot', /DuckAssistBot/i, 'ai'], ['YandexBot', /Yandex/i, 'search'], ['Baiduspider', /Baiduspider/i, 'search'],
+  ['Applebot', /Applebot/i, 'search'], ['SeznamBot', /SeznamBot/i, 'search'], ['Naver', /Yeti\//i, 'search'], ['PetalBot', /PetalBot/i, 'search'],
+  ['GPTBot', /GPTBot/i, 'ai'], ['OAI-SearchBot', /OAI-SearchBot/i, 'ai'], ['ChatGPT-User', /ChatGPT-User/i, 'ai'],
+  ['ClaudeBot', /ClaudeBot/i, 'ai'], ['Claude-SearchBot', /Claude-SearchBot/i, 'ai'], ['Claude-User', /Claude-User/i, 'ai'],
+  ['PerplexityBot', /PerplexityBot/i, 'ai'], ['Perplexity-User', /Perplexity-User/i, 'ai'], ['CCBot', /CCBot/i, 'ai'],
+  ['Meta', /meta-externalagent|meta-externalfetcher/i, 'ai'], ['Amazonbot', /Amazonbot/i, 'ai'], ['Bytespider', /Bytespider/i, 'ai'],
+  ['MistralAI-User', /MistralAI/i, 'ai'], ['cohere-ai', /cohere/i, 'ai'],
+  ['WhatsApp', /WhatsApp/i, 'preview'], ['Facebook', /facebookexternalhit|facebookcatalog/i, 'preview'], ['X', /Twitterbot/i, 'preview'],
+  ['LinkedIn', /LinkedInBot/i, 'preview'], ['Telegram', /TelegramBot/i, 'preview'], ['Slack', /Slackbot/i, 'preview'],
+  ['AhrefsBot', /AhrefsBot/i, 'seo'], ['SemrushBot', /SemrushBot/i, 'seo'],
+];
+const crawlerOf = (ua) => { for (const [name, re, group] of CRAWLERS) if (re.test(ua)) return { name, group }; return { name: 'other', group: 'other' }; };
+const GROUP = Object.fromEntries(CRAWLERS.map(([n, , g]) => [n, g]));
+const CRAWL_FILES = /^\/(robots\.txt|sitemap\.xml|llms\.txt|llms-full\.txt)$/;
+
+// Who is on the site now: the last page of each visitor in the last 30 minutes, in memory only.
+const live = new Map();   // visitor code → { at, page }
+function liveNow() {
+  const t = Date.now(), pages = {};
+  let five = 0, thirty = 0;
+  for (const [k, v] of live) {
+    if (t - v.at > 30 * 60e3) { live.delete(k); continue; }
+    thirty++; if (t - v.at <= 5 * 60e3) five++;
+    if (v.page) pages[v.page] = (pages[v.page] || 0) + 1;
+  }
+  return { five, thirty, pages: top(pages, 8) };
+}
+
+// Santo Domingo is UTC−4 all year: weekday (0 = Sunday) and hour there.
+const drClock = () => { const d = new Date(Date.now() - 4 * 3600e3); return d.getUTCDay() + '-' + d.getUTCHours(); };
+
+function countRobot(req, res, ua) {
+  const t0 = Date.now();
+  res.on('finish', () => {
+    const day = todayDR(), c = crawlerOf(ua);
+    if (CRAWL_FILES.test(req.path)) { add(day, 'crawlfile', c.name + ' ' + req.path); return; }
+    if (res.statusCode >= 400) { add(day, 'crawl_err', c.name); return; }
+    if (!String(res.get('content-type') || '').startsWith('text/html')) return;
+    add(day, 'crawler', c.name);
+    if (c.name !== 'other') add(day, 'crawled', pageOf(req.path) || '');
+    if (Date.now() - t0 > 1000) add(day, 'crawl_slow', c.name);
+  });
+}
+
 // Middleware: once a page has gone out, count it.
 function track(req, res, next) {
-  if (req.method !== 'GET' || SKIP.test(req.path) || (req.user && req.user.role === 'admin')) return next();
+  if (req.method !== 'GET' || /^\/admin(\/|$)/.test(req.path) || (req.user && req.user.role === 'admin')) return next();
+  const raw = String(req.get('user-agent') || '');
+  if (raw && BOT.test(raw)) { countRobot(req, res, raw); return next(); }
+  if (SKIP.test(req.path)) return next();
   const ua = human(req);
   if (!ua) return next();
   const t0 = process.hrtime.bigint();
@@ -69,6 +119,12 @@ function track(req, res, next) {
     add(day, 'views', '');
     const p = pageOf(req.path);
     if (p) add(day, 'page', p);
+    // The first page of a visit: nothing on our own site linked to it.
+    let refHost = '';
+    try { refHost = new URL(String(req.get('referer') || '')).hostname.replace(/^www\./, ''); } catch {}
+    if (p && refHost !== String(req.hostname || '').replace(/^www\./, '')) add(day, 'entry', p);
+    add(day, 'hour', drClock());
+    live.set(who, { at: Date.now(), page: p });
     add(day, 'lang', ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es');
     const src = require('./came-from').sourceOf(req);
     if (src) add(day, 'source', src);
@@ -126,8 +182,8 @@ function collected(fromIso) {
     let p; try { p = pay.plan(c); } catch { continue; }
     const cur = c.quote_currency || 'DOP';
     const at = c.payment_status === 'paid' ? (c.paid_at || c.updated_at) : null;
-    if (at && at >= fromIso && p.first) out.push({ at, cur, amount: p.first });
-    if (c.balance_status === 'paid' && p.balance && c.balance_at && c.balance_at >= fromIso) out.push({ at: c.balance_at, cur, amount: p.balance });
+    if (at && at >= fromIso && p.first) out.push({ at, cur, amount: p.first, service: c.service_id });
+    if (c.balance_status === 'paid' && p.balance && c.balance_at && c.balance_at >= fromIso) out.push({ at: c.balance_at, cur, amount: p.balance, service: c.service_id });
   }
   return out;
 }
@@ -178,7 +234,10 @@ function report(days) {
     series.push(x);
   }
 
-  const s = sumsBetween(from, to, ['page', 'source', 'lang', 'device', 'region', 'notfound', 'server', 'server_ms', 'server_n', 'errors', 'vital']);
+  const s = sumsBetween(from, to, ['page', 'entry', 'hour', 'source', 'lang', 'device', 'region', 'notfound', 'server', 'server_ms', 'server_n', 'errors', 'vital']);
+  // When people visit: page views per weekday (0 = Sunday) and hour, Santo Domingo time.
+  const hours = Array.from({ length: 7 }, () => Array(24).fill(0));
+  for (const [k, n] of Object.entries(s.hour || {})) { const [d, h] = k.split('-').map(Number); if (hours[d] && h >= 0 && h < 24) hours[d][h] += n; }
   const vit = {};
   for (const [k, n] of Object.entries(s.vital || {})) { const [m, r] = k.split(':'); (vit[m] = vit[m] || { good: 0, fair: 0, poor: 0, n: 0 })[r] += n; vit[m].n += n; }
   const sn = (s.server_n || {})[''] || 0;
@@ -186,10 +245,151 @@ function report(days) {
     days, from, to, step, countingSince: counted && counted.d,
     now: totals(from, to), before: totals(prevFrom, prevTo), prevFrom, prevTo,
     series,
-    pages: top(s.page, 15), sources: top(s.source, 12), langs: top(s.lang), devices: top(s.device), regions: top(s.region, 10), notfound: top(s.notfound, 10),
+    pages: top(s.page, 15), entries: top(s.entry, 10), hours, sources: top(s.source, 12), langs: top(s.lang), devices: top(s.device), regions: top(s.region, 10), notfound: top(s.notfound, 10),
     speed: { n: sn, avg: sn ? Math.round(((s.server_ms || {})[''] || 0) / sn) : null, fast: (s.server || {}).fast || 0, ok: (s.server || {}).ok || 0, slow: (s.server || {}).slow || 0, errors: (s.errors || {})[''] || 0 },
     vitals: vit,
   };
+}
+
+const isoFrom = (day) => new Date(Date.parse(day + 'T04:00:00Z')).toISOString();   // the start of a Santo Domingo day
+const median = (a) => { if (!a.length) return null; const x = a.slice().sort((p, q) => p - q); return x[Math.floor((x.length - 1) / 2)]; };
+const daysBetween = (a, b) => (a && b ? (Date.parse(b) - Date.parse(a)) / 864e5 : null);
+
+// Servicios: demand and results per service and per area for the period.
+function services(days) {
+  flush();
+  const to = todayDR(), from = since(days), fromIso = isoFrom(from);
+  const cat = require('../config/services');
+  const by = {};
+  const row = (id) => (by[id] = by[id] || { id, views: 0, opened: 0, cases: 0, hired: 0, paid: 0, money: {} });
+  for (const x of all(`SELECT step, service_id, SUM(n) AS n FROM funnel_daily WHERE day BETWEEN ? AND ? AND service_id <> '' GROUP BY step, service_id`, from, to)) {
+    row(x.service_id)[x.step === 'service_view' ? 'views' : 'opened'] += x.n;
+  }
+  for (const c of all('SELECT service_id, quote_accepted_at, payment_status FROM cases WHERE created_at >= ?', fromIso)) {
+    const r = row(c.service_id); r.cases++; if (c.quote_accepted_at) r.hired++; if (c.payment_status === 'paid') r.paid++;
+  }
+  for (const g of collected(fromIso)) { const r = row(g.service); r.money[g.cur] = (r.money[g.cur] || 0) + g.amount; }
+  const rows = Object.values(by).map((r) => ({ ...r, area: (cat.allById[r.id] || {}).area || '' }));
+  const areas = {};
+  for (const r of rows) {
+    const a = (areas[r.area] = areas[r.area] || { id: r.area, views: 0, opened: 0, cases: 0, hired: 0, paid: 0, money: {} });
+    for (const k of ['views', 'opened', 'cases', 'hired', 'paid']) a[k] += r[k];
+    for (const [c, v] of Object.entries(r.money)) a.money[c] = (a.money[c] || 0) + v;
+  }
+  const rank = (a, b) => (b.money.DOP || 0) + (b.money.USD || 0) * 60 - (a.money.DOP || 0) - (a.money.USD || 0) * 60 || b.hired - a.hired || b.cases - a.cases || b.views - a.views;
+  // Seen often but rarely asked for: pages worth a better text or price explanation.
+  const looked = rows.filter((r) => r.views >= 20 && r.cases / r.views < 0.01).sort((a, b) => b.views - a.views).slice(0, 8);
+  return { days, from, to, rows: rows.sort(rank), areas: Object.values(areas).sort(rank), looked };
+}
+
+// Casos: how fast cases move, what is open now, each lawyer's work and the clients' opinions.
+function casesReport(days) {
+  const to = todayDR(), from = since(days), fromIso = isoFrom(from);
+  const made = all(`SELECT c.id, c.created_at, c.quote_accepted_at, c.status, c.lawyer_id,
+      (SELECT MIN(created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
+      (SELECT MIN(created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'status' AND e.status = 'completed') AS done_at
+    FROM cases c WHERE c.created_at >= ? OR c.quote_accepted_at >= ?`, fromIso, fromIso);
+  const toHire = [], toPay = [], toDone = [];
+  for (const c of made) {
+    if (c.created_at >= fromIso && c.quote_accepted_at) toHire.push(daysBetween(c.created_at, c.quote_accepted_at));
+    if (c.quote_accepted_at >= fromIso && c.paid_at) toPay.push(daysBetween(c.quote_accepted_at, c.paid_at));
+  }
+  for (const c of all(`SELECT c.quote_accepted_at, MIN(e.created_at) AS done_at FROM cases c JOIN case_events e ON e.case_id = c.id
+      AND e.kind = 'status' AND e.status = 'completed' WHERE c.quote_accepted_at IS NOT NULL GROUP BY c.id HAVING done_at >= ?`, fromIso)) toDone.push(daysBetween(c.quote_accepted_at, c.done_at));
+  const open = all(`SELECT status, COUNT(*) AS n FROM cases WHERE status NOT IN ('completed', 'closed') GROUP BY status ORDER BY n DESC`);
+  // Per lawyer: open cases now, hired and completed in the period, and the typical reply time to their clients.
+  const lawyers = all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`).map((l) => {
+    const n = (sql, ...a) => (get(sql, ...a) || {}).n || 0;
+    return {
+      id: l.id, name: l.name,
+      open: n(`SELECT COUNT(*) AS n FROM cases WHERE lawyer_id = ? AND status NOT IN ('completed', 'closed')`, l.id),
+      hired: n('SELECT COUNT(*) AS n FROM cases WHERE lawyer_id = ? AND quote_accepted_at >= ?', l.id, fromIso),
+      done: n(`SELECT COUNT(DISTINCT c.id) AS n FROM cases c JOIN case_events e ON e.case_id = c.id AND e.kind = 'status' AND e.status = 'completed' WHERE c.lawyer_id = ? AND e.created_at >= ?`, l.id, fromIso),
+      clients: n(`SELECT COUNT(*) AS n FROM users WHERE role = 'client' AND lawyer_id = ?`, l.id),
+      reply: replyMedian(l.id, fromIso),
+    };
+  });
+  const fb = all('SELECT score FROM case_feedback WHERE created_at >= ?', fromIso);
+  const scores = [1, 2, 3, 4, 5].map((k) => fb.filter((f) => f.score === k).length);
+  return {
+    days, from, to,
+    speed: { hire: median(toHire), hireN: toHire.length, pay: median(toPay), payN: toPay.length, done: median(toDone), doneN: toDone.length },
+    open, openTotal: open.reduce((a, r) => a + r.n, 0), lawyers,
+    opinions: { n: fb.length, avg: fb.length ? Math.round((fb.reduce((a, f) => a + f.score, 0) / fb.length) * 10) / 10 : null, scores },
+  };
+}
+
+// The typical time a lawyer took to answer a client's message in the period (null when there were none).
+function replyMedian(lawyerId, fromIso) {
+  const rows = all(`SELECT m.case_id, m.created_at, m.author_id, u.role FROM messages m JOIN users u ON u.id = m.author_id
+    WHERE m.case_id IN (SELECT DISTINCT case_id FROM messages WHERE created_at >= ?) ORDER BY m.case_id, m.id`, fromIso);
+  const waits = [];
+  let cur = null, from = null;
+  for (const m of rows) {
+    if (m.case_id !== cur) { cur = m.case_id; from = null; }
+    if (m.role !== 'admin') { if (!from) from = m.created_at; }
+    else if (from) { if (from >= fromIso && m.author_id === lawyerId) waits.push(Date.parse(m.created_at) - Date.parse(from)); from = null; }
+  }
+  return median(waits);
+}
+
+// Buscadores e IA: which robots read the site, how often, and whether they found robots.txt, the sitemap and llms.txt.
+function robots(days) {
+  flush();
+  const to = todayDR(), from = since(days);
+  const s = sumsBetween(from, to, ['crawler', 'crawlfile', 'crawl_err', 'crawl_slow', 'crawled']);
+  const last = {};
+  for (const r of all(`SELECT key, MAX(day) AS d FROM site_daily WHERE kind = 'crawler' GROUP BY key`)) last[r.key] = r.d;
+  for (const r of all(`SELECT key, MAX(day) AS d FROM site_daily WHERE kind = 'crawlfile' GROUP BY key`)) { const name = r.key.split(' ')[0]; if (!last[name] || r.d > last[name]) last[name] = r.d; }
+  const names = new Set([...Object.keys(s.crawler || {}), ...Object.keys(s.crawlfile || {}).map((k) => k.split(' ')[0]), ...Object.keys(s.crawl_err || {})]);
+  const rows = [...names].map((name) => {
+    const files = {};
+    for (const [k, n] of Object.entries(s.crawlfile || {})) if (k.split(' ')[0] === name) files[k.split(' ')[1]] = n;
+    return { name, group: GROUP[name] || 'other', pages: (s.crawler || {})[name] || 0, errors: (s.crawl_err || {})[name] || 0, slow: (s.crawl_slow || {})[name] || 0, files, last: last[name] || null };
+  }).sort((a, b) => (a.name === 'other') - (b.name === 'other') || b.pages - a.pages || a.name.localeCompare(b.name));
+  // Per day, search and AI robots apart.
+  const byDay = {};
+  for (const r of all(`SELECT day, key, SUM(n) AS n FROM site_daily WHERE kind = 'crawler' AND day BETWEEN ? AND ? GROUP BY day, key`, from, to)) {
+    const g = GROUP[r.key] || 'other'; (byDay[r.day] = byDay[r.day] || {})[g] = ((byDay[r.day] || {})[g] || 0) + r.n;
+  }
+  const step = days > 90 ? 7 : 1, allDays = daysFrom(from, to), series = [];
+  for (let i = 0; i < allDays.length; i += step) {
+    const span = allDays.slice(i, i + step), x = { day: span[0], search: 0, ai: 0, preview: 0 };
+    for (const d of span) for (const g of ['search', 'ai', 'preview']) x[g] += (byDay[d] || {})[g] || 0;
+    series.push(x);
+  }
+  const sitemapSize = (() => { try { return require('./indexnow').urls().length; } catch { return null; } })();
+  return { days, from, to, step, rows, series, crawled: Object.keys(s.crawled || {}).length, top: top(s.crawled, 10), sitemapSize, indexnow: require('./indexnow').lastSubmission(), live: require('./indexnow').live() };
+}
+
+// ---------- monthly goals ----------
+// A lawyer sets targets for the month (visitors, cases, hires, money); the page shows how far along it is and the pace.
+const GOALS = ['visitors', 'cases', 'hired', 'money_DOP', 'money_USD'];
+function goalsFor(month) {
+  const out = {};
+  for (const r of all('SELECT metric, target FROM stat_goals WHERE month = ?', month)) out[r.metric] = r.target;
+  return out;
+}
+function setGoals(month, values, userId) {
+  for (const k of GOALS) {
+    const v = Number(String(values[k] == null ? '' : values[k]).replace(/[.,]\d{1,2}$/, '').replace(/\D/g, ''));
+    if (Number.isFinite(v) && v > 0) run(`INSERT INTO stat_goals (month, metric, target, set_by, set_at) VALUES (?,?,?,?,?)
+      ON CONFLICT(month, metric) DO UPDATE SET target = excluded.target, set_by = excluded.set_by, set_at = excluded.set_at`, month, k, v, userId, new Date().toISOString());
+    else run('DELETE FROM stat_goals WHERE month = ? AND metric = ?', month, k);
+  }
+}
+function goals() {
+  flush();
+  const today = todayDR(), month = today.slice(0, 7), first = month + '-01';
+  const dim = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
+  const day = +today.slice(8, 10);
+  const t = totals(first, today), target = goalsFor(month);
+  const value = (k) => (k.startsWith('money_') ? t.money[k.slice(6)] || 0 : t[k] || 0);
+  const rows = GOALS.map((k) => {
+    const v = value(k), g = target[k] || null;
+    return { key: k, value: v, target: g, pct: g ? Math.round((v * 100) / g) : null, pace: g ? Math.round((g * day) / dim) : null, projected: day ? Math.round((v * dim) / day) : v };
+  });
+  return { month, day, daysInMonth: dim, rows, set: Object.keys(target).length > 0 };
 }
 
 // One row per day, for the CSV download.
@@ -205,4 +405,4 @@ function csv(days) {
 // Kept for a year and a half, so a year can be compared with the one before.
 function prune() { run('DELETE FROM site_daily WHERE day < ?', since(550)); }
 
-module.exports = { track, vital, flush, report, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); } };
+module.exports = { track, vital, flush, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); } };
