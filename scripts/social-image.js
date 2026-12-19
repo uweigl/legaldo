@@ -13,7 +13,8 @@ const data = (file, type) => `data:${type};base64,${fs.readFileSync(path.join(RO
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Work Sans'; src: url(${data('public/fonts/work-sans-latin-wght-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 100 900; }
-@font-face { font-family: 'Fraunces'; src: url(${data('public/fonts/fraunces-latin-full-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Libre Caslon Text'; src: url(${data('public/fonts/libre-caslon-text-latin-400-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Libre Caslon Text'; src: url(${data('public/fonts/libre-caslon-text-latin-700-normal.woff2', 'font/woff2')}) format('woff2'); font-weight: 700; }
 html, body { margin: 0; }
 .card { position: relative; width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box; padding: 70px 80px;
   background: radial-gradient(circle at 100% 0%, #ffe7a8 0 210px, transparent 211px), linear-gradient(180deg, #fbf8f2, #f3ece0);
@@ -21,8 +22,8 @@ html, body { margin: 0; }
 .card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(90deg, #002d62 0 50%, #ce1126 50% 100%); }
 .name { display: flex; align-items: center; gap: 22px; margin: 0; }
 .name img { width: 132px; height: 94px; }
-.name b { font-family: 'Fraunces', serif; font-weight: 600; font-size: 96px; letter-spacing: -1px; line-height: 1; }
-.claim { margin: 34px 0 0; max-width: 700px; font-family: 'Fraunces', serif; font-weight: 500; font-size: 50px; line-height: 1.12; color: #252424; }
+.name b { font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: 96px; letter-spacing: -1px; line-height: 1; }
+.claim { margin: 34px 0 0; max-width: 700px; font-family: 'Libre Caslon Text', serif; font-weight: 400; font-size: 50px; line-height: 1.12; color: #252424; }
 .line { margin: 30px 0 0; max-width: 690px; font-size: 27px; line-height: 1.4; color: #4a4744; }
 .site { position: absolute; left: 80px; bottom: 52px; font-weight: 700; font-size: 30px; color: #ce1126; }
 .leo { position: absolute; right: 60px; bottom: 40px; width: 380px; height: 380px; }

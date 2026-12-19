@@ -93,7 +93,7 @@ See `docs/legalzoom-audit.md` for how the catalog maps to LegalZoom's US offerin
 
 ## Fonts
 
-Body text is Work Sans and headings are Fraunces, both under the SIL Open Font License and served from `public/fonts/` (licence texts included). No third-party font service is used.
+Body text is Work Sans and headings are Libre Caslon Text, both under the SIL Open Font License and served from `public/fonts/` (licence texts included). No third-party font service is used.
 
 ## Logo, illustrations and photos
 

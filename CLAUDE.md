@@ -40,6 +40,7 @@ A change is done when it moves a visitor further down this funnel, or removes a 
 
 - Name: the firm is **Juris** (until December 2026 it was LeoDO; earlier LegalDO). New code takes the name from `firm.name` (`config/firm.js`). New case references start with `JR-`; old `LD-` references stay valid. Technical names on clients' devices (`leodo-scan`, `leodo-ring-seen`, calendar UIDs `@leodo`) keep the old name on purpose, so nothing on a phone is lost or duplicated.
 - Strict CSP: no inline `<script>`, `<style>` or `style=` in views; no third-party assets. JSON-LD only through `src/schema.js`.
+- Type: headings are Libre Caslon Text (400, 700 and italic), body text Work Sans, both served from `public/fonts/` under the SIL Open Font License (preloaded by `src/perf.js`).
 - Illustrations are our own SVGs from `scripts/*.js` generators; no photos of people, no state seals or coat of arms.
 - **Home page example card** (`config/case-examples.js`): one of 20 example cases, each a real catalog service with five steps, picked at random per visit in `src/routes/public.js`; dates are counted back from today. `/?ejemplo=<service id>` shows a given one. Steps describe the usual path, never a time or outcome promise; keep each on one line in all three languages (a test checks the shape).
 - **"1st" badge** beside the claim: the outline of the Dominican Republic (`public/img/rd-forma.svg`, from Natural Earth's public-domain boundary by `scripts/rd-badge.js`), not a seal or flag.
