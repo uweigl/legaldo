@@ -196,6 +196,7 @@ app.use((req, res, next) => {
 
 app.use(require('./src/seo'));
 app.use(require('./src/came-from').mark);
+app.use(require('./src/icons').office);   // Oficina Digital: emojis become line icons
 app.use(sec.csrfProtect);
 
 // Private and account pages must stay out of search engines.

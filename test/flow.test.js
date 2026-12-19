@@ -775,7 +775,7 @@ test('Leo answers a client message at once from the case itself, and leaves lega
   await c.post(`${caseUrl}/mensajes`, { body: 'Gracias!' });
   assert.equal(last().leo_reply, null);
   const html = await (await c.get(caseUrl)).text();
-  assert.match(html, /🦉 Leo:/);
+  assert.match(html, /Leo:/); // the owl emoji became nothing in the office (src/icons.js)
   const j = await (await c.get(`${caseUrl}/mensajes.json?after=0`)).json();
   assert.ok(j.messages.some((m) => m.leo && /RD\$50,000/.test(m.leo)));
 });
@@ -1127,7 +1127,7 @@ test('the dashboard shows the lawyer\'s latest message with a reply box, and the
   await c.post(`${caseUrl}/aceptar`);
   const paid = await c.upload(`${caseUrl}/pago`, 'comprobante.png', 'png');
   assert.equal(paid.status, 302);
-  assert.match(await (await c.get(caseUrl)).text(), /class="flash-now"[^<]*<span[^>]*>➡️<\/span> Lo siguiente: Mientras verificamos su pago, suba sus documentos\./); // what happens now, under the message
+  assert.match(await (await c.get(caseUrl)).text(), /class="flash-now"[^<]*<span[^>]*><svg class="ico"[^]*?<\/svg><\/span> Lo siguiente: Mientras verificamos su pago, suba sus documentos\./); // what happens now, under the message
   await law.post(`/admin/casos/${id}/pago`);
   html = await (await c.get('/portal')).text();
   const m = html.match(/class="drop pd-quick-drop"[\s\S]*?name="slot" value="(\d+)"/);
@@ -1769,7 +1769,7 @@ test('Mis pagos: each fee with what is confirmed and what is due, and nothing of
   await law.post(`/admin/casos/${id}/pago`, { action: 'paid' });
   html = await (await c.get('/portal/pagos')).text();
   assert.match(html, /Pagado y confirmado<\/small><strong>RD\$25,000/);
-  assert.match(html, /✅ Confirmado/);
+  assert.match(html, /<svg class="ico ico-gap"[^]*?<\/svg>Confirmado/);
   const other = browser();
   await other.post('/empezar', intake('pagos-otro@test.local'));
   assert.doesNotMatch(await (await other.get('/portal/pagos')).text(), new RegExp(`/portal/casos/${id}`));
@@ -2031,6 +2031,21 @@ test('cómo nos encontró: the first link tag or linking site is noted on a new 
   const fn = await (await law.get('/admin/embudo')).text();
   assert.match(fn, /Cómo llegaron los clientes nuevos/);
   assert.match(fn, /<strong>grupo-ny<\/strong>\s*<span>1 cuenta · 1 caso /);
+});
+
+test('oficina digital: emojis become line icons, headings keep only their words, attributes and scripts stay clean', async () => {
+  const { swap } = require('../src/icons');
+  const out = swap('<h1>💳 Mis pagos</h1><a title="📅 Cita">📄Recibo</a><option>💬 Chat</option><script>x="📅"</script><p>✓ 🙂 🇩🇴 👋 hola</p>');
+  assert.match(out, /<h1>Mis pagos<\/h1>/);
+  assert.match(out, /title="Cita"><svg class="ico ico-gap"[^]*?<\/svg>Recibo<\/a>/);
+  assert.match(out, /<option>Chat<\/option><script>x="📅"<\/script>/);
+  assert.match(out, /<p>✓ 🙂 🇩🇴 hola<\/p>/);
+  const a = browser();
+  await a.post('/empezar', intake('iconos@test.local'));
+  const page = await (await a.get('/portal')).text();
+  const text = page.replace(/<script[^]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
+  assert.deepEqual(text.match(/\p{Extended_Pictographic}/gu)?.filter((e) => !'✓✕➤☰©®™'.includes(e)) || [], []);
+  assert.match(page, /<svg class="ico"/);
 });
 
 test('cuentas de empresa: the team shares the company cases and their notices, never personal ones; leaving ends access', async () => {

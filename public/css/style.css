@@ -6260,4 +6260,8 @@ textarea.is-enough:focus, input.is-enough:focus { box-shadow: 0 1px 2px rgba(37,
 }
 /* Libre Caslon is wider than the old serif: long German words in card titles break instead of pushing the page sideways. */
 .pu-card { min-width: 0; } .pu-card strong { overflow-wrap: anywhere; hyphens: auto; }
+/* Oficina Digital line icons (src/icons.js): one calm set in place of emojis. */
+svg.ico { width: 1.05em; height: 1.05em; vertical-align: -0.16em; flex: none; display: inline-block; }
+svg.ico-gap { margin-inline-end: 0.35em; }
+.brand-lock svg.ico { width: 10px; height: 10px; vertical-align: 0; color: var(--teal); stroke-width: 2.4; }
 /* ===== END CALM PASS ===== */
