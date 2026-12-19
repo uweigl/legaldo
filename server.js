@@ -19,13 +19,31 @@ app.use(sec.securityHeaders);
 // Health check for the host (Fly.io polls it): no session, no database write, no redirect.
 app.get('/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
 // One address for the firm. With CANONICAL_HOST set (juris.do on Fly), any other host that reaches the app
-// (www.juris.do, legaldo-rd.fly.dev) is sent there, path and query kept.
+// (www.juris.do, legaldo-rd.fly.dev) is sent there, path and query kept, but only while https://<host>/salud
+// answers (checked at start and every 5 minutes): a domain that does not resolve yet, or has no certificate,
+// must never take the site down. Temporary redirects (302/307) until it has answered for a whole day, then
+// permanent ones (301/308): browsers keep a permanent redirect for good.
 const CANONICAL_HOST = String(process.env.CANONICAL_HOST || '').toLowerCase();
 if (CANONICAL_HOST) {
+  const canon = { ok: false, since: 0 };
+  const probe = async () => {
+    let ok = false;
+    try {
+      const r = await fetch(`https://${CANONICAL_HOST}/salud`, { redirect: 'manual', signal: AbortSignal.timeout(8000) });
+      ok = r.status === 200 && (await r.json()).ok === true;
+    } catch { ok = false; }
+    if (ok && !canon.ok) canon.since = Date.now();
+    if (ok !== canon.ok) console.log(`[canonical] https://${CANONICAL_HOST} ${ok ? 'answers: redirecting to it' : 'does not answer: serving every host'}`);
+    canon.ok = ok;
+  };
+  probe();
+  setInterval(probe, 5 * 60e3).unref();
   app.use((req, res, next) => {
     const host = String(req.get('host') || '').toLowerCase().replace(/:\d+$/, '');
-    if (!host || host === CANONICAL_HOST || host === 'localhost' || /^[\d.]+$|^\[/.test(host)) return next();
-    res.redirect(req.method === 'GET' || req.method === 'HEAD' ? 301 : 308, `https://${CANONICAL_HOST}${req.originalUrl}`);
+    if (!canon.ok || !host || host === CANONICAL_HOST || host === 'localhost' || /^[\d.]+$|^\[/.test(host)) return next();
+    const lasting = Date.now() - canon.since > 24 * 3600e3;
+    const safe = req.method === 'GET' || req.method === 'HEAD';
+    res.redirect(safe ? (lasting ? 301 : 302) : (lasting ? 308 : 307), `https://${CANONICAL_HOST}${req.originalUrl}`);
   });
 }
 // Preview before the firm opens. NOINDEX=1 keeps every page out of search engines (header + robots.txt);
