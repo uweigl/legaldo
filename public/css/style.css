@@ -6243,4 +6243,16 @@ textarea.is-enough:focus-visible, input.is-enough:focus-visible { outline-color:
 textarea.is-enough:focus, input.is-enough:focus { box-shadow: 0 1px 2px rgba(37, 36, 36, 0.08) inset, 0 0 0 4px rgba(12, 122, 67, 0.16), 0 8px 16px -8px rgba(12, 122, 67, 0.4); }
 /* The search button's tip comes from app.js (.tip-pop, like every other [data-tip]); its older CSS tip made two */
 .find-btn::after, .find-btn::before { content: none; display: none; }
+/* The visitor's and client's header on a wide screen: a drawn magnifier in the brand blue (not the emoji), one even
+   gap between the search button, the links and the language button, and links a touch larger and firmer */
+.find-ico { display: inline-grid; place-items: center; color: var(--teal); }
+.find-ico svg { display: block; }
+@media (min-width: 1121px) {
+  .site-header .bar:not(:has(.nav-admin)) { gap: 1.5rem; }
+  .site-header .bar:not(:has(.nav-admin)) .find-btn { margin-right: 0; }
+  .site-header .bar:not(:has(.nav-admin)) .lang-menu { margin-left: 0; }
+  .nav:not(.nav-admin) { gap: 1.5rem; font-size: 1rem; }
+  .nav:not(.nav-admin) a:not(.btn) { font-weight: 500; letter-spacing: 0.005em; color: #1f2a3a; padding-block: 0.45rem; }
+  .nav:not(.nav-admin) a:not(.btn):hover { color: var(--teal); }
+}
 /* ===== END CALM PASS ===== */
