@@ -1,0 +1,33 @@
+<%- include('../partials/top') %>
+<%
+  // Chats con Leo (src/routes/admin-extra.js, GET /admin/leo; src/leo-chats.js): every conversation people have
+  // with Leo on the site, newest first. A lawyer can read any of them and join.
+%>
+<section class="wrap section lc-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>🦉 <%= tr('Chats con Leo', 'Chats with Leo') %></h1>
+  <p class="lead"><%= tr('Lo que la gente conversa con Leo en el sitio. Puede leer cualquier conversación y escribir en ella: la persona lo ve en su chat con Leo mientras tenga la página abierta.', 'What people talk about with Leo on the site. You can read any conversation and write in it: the person sees it in their chat with Leo while the page is open.') %></p>
+  <p class="hint"><%= tr('El chat le avisa a la persona que los abogados de Juris pueden leerlo. Se guarda ' + keepDays + ' días.', 'The chat tells the person that Juris lawyers can read it. Kept for ' + keepDays + ' days.') %></p>
+
+  <% if (!rows.length) { %>
+    <div class="panel empty-state"><p><%= tr('Todavía no hay conversaciones. Aparecen aquí cuando alguien le escribe a Leo.', 'No conversations yet. They show up here when someone writes to Leo.') %></p></div>
+  <% } else { %>
+  <ul class="lc-list" data-lc-list>
+    <% rows.forEach((c) => { %>
+    <li class="panel lc-item<%= c.unseen ? ' lc-new' : '' %>">
+      <a class="lc-link" href="/admin/leo/<%= c.id %>">
+        <span class="lc-top">
+          <% if (c.live) { %><span class="lc-live"><%= tr('En vivo', 'Live') %></span><% } %>
+          <strong><%= c.client_name || tr('Visitante', 'Visitor') %></strong>
+          <span class="hint">· <%= LANG_NAME[c.lang] || c.lang %> · <%= fmtDateTime(c.last_at) %></span>
+          <% if (c.unseen) { %><span class="dot-count"><%= c.unseen %><span class="sr-only"> <%= tr('sin leer', 'unread') %></span></span><% } %>
+        </span>
+        <span class="lc-words">“<%= String(c.first_words || '').slice(0, 160) %><%= String(c.first_words || '').length > 160 ? '…' : '' %>”</span>
+        <span class="hint lc-meta"><%= c.n_me === 1 ? tr('1 mensaje', '1 message') : tr(c.n_me + ' mensajes', c.n_me + ' messages') %><% if (c.page) { %> · <%= c.page %><% } %><% if (c.joined_name) { %> · <%= tr('Se unió', 'Joined by') %> <%= c.joined_name %><% } %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

@@ -517,6 +517,7 @@ r.get('/', (req, res) => {
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
     backupDue: require('../backup').due(),
+    leoUnseen: require('../leo-chats').unseenCount(),
     mail: require('../notify').mailStatus(),
     title: res.locals.tr('Despacho', 'Firm office'), plan, team,
     replies: (() => { const t = replyTimes(); return { n: t.n, median: t.median == null ? null : hoursText(t.median, res.locals.tr) }; })(),
@@ -866,6 +867,38 @@ r.post('/clientes/:id/abogado', (req, res, next) => {
 
 // "Marcar novedades como vistas": clears the updates that only ask to be looked at (a new case, an upload, an
 // acceptance…), all at once. A client's message, a payment to verify and a fee to send stay: those need an answer.
+// ---------- Chats con Leo (src/leo-chats.js): every conversation visitors and clients have with Leo ----------
+const leoChats = require('../leo-chats');
+const LANG_NAME = { es: 'Español', en: 'English', de: 'Deutsch' };
+r.get('/leo', (req, res) => {
+  const rows = leoChats.list(150).map((c) => ({ ...c, live: leoChats.isLive(c) }));
+  res.render('admin/leo-chats', { title: res.locals.tr('Chats con Leo', 'Chats with Leo'), rows, LANG_NAME, keepDays: leoChats.KEEP_DAYS });
+});
+const chatLine = (res, x) => ({ id: x.id, who: x.who, text: x.body, name: x.name || '', when: res.locals.fmtDateTime(x.at) });
+r.get('/leo/:id.json', (req, res) => {
+  const c = get('SELECT * FROM leo_chats WHERE id = ?', Number(req.params.id));
+  res.set('Cache-Control', 'no-store');
+  if (!c) return res.status(404).json({ ok: false });
+  const lines = leoChats.lines(c.id, req.query.after).map((x) => chatLine(res, x));
+  if (lines.length) leoChats.markSeen(c.id);
+  res.json({ ok: true, live: leoChats.isLive(c), lines });
+});
+r.get('/leo/:id', (req, res, next) => {
+  const c = get(`SELECT c.*, u.name AS client_name FROM leo_chats c LEFT JOIN users u ON u.id = c.user_id WHERE c.id = ?`, Number(req.params.id));
+  if (!c) return next();
+  const lines = leoChats.lines(c.id).map((x) => chatLine(res, x));
+  leoChats.markSeen(c.id);
+  res.render('admin/leo-chat', { title: res.locals.tr('Chat con Leo', 'Chat with Leo'), c, lines, live: leoChats.isLive(c), LANG_NAME });
+});
+r.post('/leo/:id', (req, res, next) => {
+  const c = get('SELECT id FROM leo_chats WHERE id = ?', Number(req.params.id));
+  if (!c) return next();
+  const ok = leoChats.reply(c.id, req.user, req.body.body);
+  if (req.get('accept') && req.get('accept').includes('application/json')) return res.json({ ok });
+  if (!ok) res.flash('error', 'Escriba un mensaje.', 'Write a message.');
+  res.redirect('/admin/leo/' + c.id + '#escribir');
+});
+
 r.post('/novedades/vistas', (req, res) => {
   const ids = loadCases().filter((c) => c.news && c.news !== 'message' && !['pay', 'reply', 'price'].includes(c.step)).map((c) => c.id);
   if (ids.length) run(`UPDATE cases SET unread_admin = 0 WHERE id IN (${ids.map(() => '?').join(',')})`, ...ids);

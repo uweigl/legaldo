@@ -4,14 +4,16 @@
  * and the kind of matter, shows the service that fits with its published price, asks for the next fact a lawyer
  * would need, takes a short reply as the answer to what he just asked, says back what he understood, answers
  * general questions from the firm's own written answers (/leo.json, matched here in the browser), and offers
- * to pass everything on. Nothing written here leaves the browser until the person
- * chooses to send it; the conversation is kept only for this visit (sessionStorage).
+ * to pass everything on. Leo answers here in the browser; each turn is also copied to the firm's own server
+ * (/leo-chat, src/leo-chats.js) so a Juris lawyer can read along and join, as the chat tells the person. A
+ * lawyer's message comes back through /leo-chat/nuevos. Nothing goes to any third party; in the browser the
+ * conversation is kept only for this visit (sessionStorage).
  */
 (function () {
   'use strict';
   var box = document.querySelector('[data-leo-chat]'), Mind = window.LeoMind;
   if (!box || !Mind) return;
-  var panel = box.closest('details'), log = box.querySelector('[data-chat-log]'), form = box.querySelector('form'), input = form.querySelector('input');
+  var panel = box.closest('details'), log = box.querySelector('[data-chat-log]'), form = box.querySelector('form'), input = form.querySelector('input:not([type=hidden])');
   var D = box.dataset, en = document.documentElement.lang !== 'es';
   var LG = document.documentElement.lang;
   var T = function (es, eng, de) { return LG === 'es' ? es : LG === 'de' && de ? de : eng; };   // German not written yet shows the English
@@ -37,7 +39,9 @@
   var turns = (saved && saved.turns) || [], story = (saved && saved.story) || [], asked = (saved && saved.asked) || {};
   // given: facts answered in conversation; pending: the fact he asked for last; brief: what goes to the lawyer
   var given = (saved && saved.given) || [], pending = (saved && saved.pending) || null, brief = (saved && saved.brief) || [];
-  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.slice(-30), story: story, asked: asked, given: given, pending: pending, brief: brief })); } catch (e) { /* private mode */ } };
+  // sync: the firm's copy of this chat (token, the last lawyer line seen, when the person last wrote)
+  var sync = (saved && saved.sync) || { t: '', after: 0, act: 0 };
+  var keep = function () { try { sessionStorage.setItem('ld-leo-chat', JSON.stringify({ turns: turns.slice(-30), story: story, asked: asked, given: given, pending: pending, brief: brief, sync: sync })); } catch (e) { /* private mode */ } };
 
   // The firm's written answers, fetched once and only when someone asks a question
   var docs = null;
@@ -52,6 +56,7 @@
 
   var draw = function (t, fresh) {
     var li = el('li', 'chat-' + t.who + (fresh ? ' chat-new' : ''));
+    if (t.who === 'lawyer') li.append(el('p', 'chat-name', (t.name || T('Un abogado', 'A lawyer', 'Das Anwaltsteam')) + ' · Juris'));
     if (t.text) li.append(el('p', '', t.text));
     if (t.list) { var ol = el('ol', 'chat-steps'); t.list.forEach(function (x) { ol.append(el('li', '', x)); }); li.append(ol); }
     var links = (t.links || []).slice(), top = links[0] && links[0].go;
@@ -60,7 +65,56 @@
     if (t.send) { var b = el('button', 'btn btn-small chat-send', D.send); b.type = 'button'; b.dataset.chatSend = '1'; li.append(b); }
     log.append(li); if (fresh) log.scrollTop = log.scrollHeight;
   };
-  var push = function (t) { turns.push(t); keep(); draw(t, true); };
+  var push = function (t) { turns.push(t); keep(); draw(t, true); share(t); };
+
+  // ---- The firm's copy: each turn goes to our own server so a Juris lawyer can read along and join ----
+  var csrfIn = form.querySelector('input[name="_csrf"]'), queue = [], busy = false, flushT = null, fails = 0;
+  var asText = function (t) {
+    return [t.text || ''].concat(t.list || [], (t.links || []).map(function (l) { return '→ ' + l.t + (l.s ? ' (' + l.s + ')' : ''); })).filter(Boolean).join('\n');
+  };
+  var flush = function (leaving) {
+    clearTimeout(flushT);
+    if (busy || !queue.length || !csrfIn) return;
+    if (!sync.t && !queue.some(function (x) { return x.who === 'me'; })) return;   // nothing the person wrote yet
+    var batch = queue.splice(0, 12); busy = true;
+    var body = new URLSearchParams({ _csrf: csrfIn.value, t: sync.t || '', lines: JSON.stringify(batch), page: location.pathname });
+    fetch('/leo-chat', { method: 'POST', credentials: 'same-origin', keepalive: !!leaving, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      .then(function (r) { return r.ok ? r.json() : r.status === 429 || r.status >= 500 ? null : { ok: false }; })   // refused: let it go
+      .then(function (j) { if (j && j.t) { sync.t = j.t; keep(); } if (j) fails = 0; else if (++fails < 5) queue = batch.concat(queue); })
+      .catch(function () { if (++fails < 5) queue = batch.concat(queue); })
+      .then(function () { busy = false; if (queue.length && !leaving) flushT = setTimeout(flush, 1500 * (fails + 1)); if (sync.t) watch(); });
+  };
+  var share = function (t) {
+    if (t.who !== 'me' && t.who !== 'leo') return;
+    var text = asText(t); if (!text) return;
+    queue.push({ who: t.who, text: text });
+    if (t.who === 'me') { sync.act = Date.now(); keep(); }
+    clearTimeout(flushT); flushT = setTimeout(flush, t.who === 'me' ? 300 : 900);
+  };
+  window.addEventListener('pagehide', function () { flush(true); });
+  // What a lawyer wrote: asked for every few seconds while the chat is open, less often while it is folded,
+  // and not at all half an hour after the person last wrote.
+  var pollT = null;
+  var watch = function () {
+    if (pollT || !sync.t) return;
+    var tick = function () {
+      pollT = null;
+      if (!sync.t || Date.now() - (sync.act || 0) > 30 * 60e3) return;
+      var next = function () { pollT = setTimeout(tick, panel && panel.open && !document.hidden ? 4000 : 20000); };
+      if (document.hidden) return next();
+      getJSON('/leo-chat/nuevos?t=' + encodeURIComponent(sync.t) + '&after=' + (sync.after || 0)).then(function (j) {
+        (j.lines || []).forEach(function (x) {
+          sync.after = Math.max(sync.after || 0, x.id);
+          var t = { who: 'lawyer', text: x.text, name: x.name }; turns.push(t); draw(t, true);
+          box.classList.add('chat-started');
+          if (panel && !panel.open) panel.classList.add('lia-news');
+          snd('good'); mood('listening', 4000);
+        });
+        keep();
+      }).catch(function () { /* try again later */ }).then(next);
+    };
+    pollT = setTimeout(tick, 1500);
+  };
   // ---- His face in the chat: what he feels, shown and named, so it can be seen at a glance ----
   var moodEl = box.querySelector('[data-chat-mood]'), moodAt = 0, moodNow = '', moodOff = null;
   var MOODS = {
@@ -544,14 +598,15 @@
       try { localStorage.setItem('ld-draft-intake', JSON.stringify({ v: brief.join('\n'), t: Date.now() })); } catch (err) { /* private mode */ }
       location.href = '/empezar#description';
     }
-    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; given = []; pending = null; brief = []; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
+    if (e.target.closest('[data-chat-clear]')) { turns = [{ who: 'leo', text: D.hello }]; story = []; asked = {}; given = []; pending = null; brief = []; sync = { t: '', after: 0, act: 0 }; queue = []; clearTimeout(pollT); pollT = null; keep(); log.textContent = ''; draw(turns[0], false); box.classList.remove('chat-started'); input.focus(); }
   });
   if (turns.length > 1) box.classList.add('chat-started');
+  if (sync.t) watch();
 
   // Any "talk to me" button, anywhere on the page, opens the conversation
   var open = function () { if (panel) panel.open = true; setTimeout(function () { input.focus(); log.scrollTop = log.scrollHeight; }, 60); mood(turns.length > 1 ? 'listening' : 'joy', 5000); };
   document.addEventListener('click', function (e) { if (e.target.closest('[data-leo-talk]')) { e.preventDefault(); setTimeout(open, 0); } });   // after the page's own outside-click handler
-  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); if (!moodNow) mood(turns.length > 1 ? 'listening' : 'joy', 5000); } });
+  if (panel) panel.addEventListener('toggle', function () { if (panel.open) { panel.classList.remove('lia-news'); setTimeout(function () { input.focus({ preventScroll: true }); }, 60); if (!moodNow) mood(turns.length > 1 ? 'listening' : 'joy', 5000); } });
   // Once the page is being read, his button folds to his face so it does not sit on the content
   if (panel) {
     var mini = function () { panel.classList.toggle('is-mini', window.scrollY > 260); };

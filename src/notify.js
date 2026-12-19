@@ -221,6 +221,11 @@ const T = {
     en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],
     de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Ihr Code für die Anmeldung bei Ihrem Digitalen Büro lautet ${p.code}. Er gilt 15 Minuten und nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne ihn kann sich niemand anmelden.`],
   },
+  leo_chat: {
+    es: [() => 'Alguien está hablando con Leo', () => 'Una persona empezó a hablar con Leo en el sitio. Puede leer la conversación y unirse desde el Despacho, en Chats con Leo.'],
+    en: [() => 'Someone is talking with Leo', () => 'Someone started talking with Leo on the website. You can read the conversation and join it from the Firm office, under Chats with Leo.'],
+    de: [() => 'Jemand spricht mit Leo', () => 'Jemand hat auf der Website ein Gespräch mit Leo begonnen. Sie können es im Kanzleibüro unter „Chats mit Leo“ lesen und sich einschalten.'],
+  },
   account_invite: {
     es: [() => 'Su Oficina Digital en Juris está lista', () => 'Un abogado de Juris abrió su cuenta, como lo conversaron. Abra el enlace para entrar, aceptar los términos y, si quiere, elegir una contraseña. El enlace vale 7 días. Si no conoce a Juris, ignore este correo.'],
     en: [() => 'Your Juris Digital Office is ready', () => 'A Juris lawyer opened your account, as you discussed. Open the link to sign in, accept the terms and, if you like, choose a password. The link is valid for 7 days. If you do not know Juris, ignore this email.'],

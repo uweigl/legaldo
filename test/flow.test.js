@@ -2484,3 +2484,63 @@ test('a lawyer opens an account for a client who called; the client accepts the 
   await law.post('/admin/clientes/nuevo', { name: 'Otra Persona', email: 'rosa-llamo@test.local' });
   assert.equal(get("SELECT name FROM users WHERE email = 'rosa-llamo@test.local'").name, 'Rosa Llamada');
 });
+
+test('chats with Leo: the visitor’s turns reach the Despacho, lawyers are told once without the words, and a lawyer can join', async () => {
+  const { outbox } = require('../src/notify');
+  const sent = outbox.length;
+  const v = browser();
+  await v.get('/');
+  // Leo's hello alone keeps nothing.
+  let j = await (await v.post('/leo-chat', { lines: JSON.stringify([{ who: 'leo', text: 'Soy Leo.' }]), page: '/' })).json();
+  assert.ok(j.ok && !j.t);
+  // Without the CSRF token nothing is taken.
+  assert.equal((await v.post('/leo-chat', { lines: JSON.stringify([{ who: 'me', text: 'hola' }]) }, { csrf: false })).status, 403);
+  j = await (await v.post('/leo-chat', { lines: JSON.stringify([{ who: 'me', text: 'Me despidieron sin pagarme la cesantía' }, { who: 'leo', text: 'Lo siento. Esto le puede servir: Prestaciones laborales' }]), page: '/servicios' })).json();
+  assert.match(j.t, /^[a-f0-9]{48}$/);
+  const t = j.t;
+  await v.post('/leo-chat', { t, lines: JSON.stringify([{ who: 'me', text: '¿Cuánto cuesta?' }, { who: 'evil', text: 'x' }]) });
+  const chat = get('SELECT * FROM leo_chats ORDER BY id DESC LIMIT 1');
+  assert.equal(get('SELECT COUNT(*) AS n FROM leo_chat_lines WHERE chat_id = ?', chat.id).n, 3);
+  assert.equal(chat.page, '/servicios');
+  // Every lawyer gets one notice, without what the visitor wrote.
+  const notes = outbox.slice(sent).filter((m) => m.key === 'leo_chat');
+  assert.equal(notes.length, 1);
+  assert.ok(!/cesant|despid|cuesta/i.test(notes[0].subject + notes[0].text));
+  assert.match(notes[0].url, new RegExp('/admin/leo/' + chat.id + '$'));
+  // Clients and visitors cannot open the Despacho's list.
+  assert.notEqual((await v.get('/admin/leo')).status, 200);
+  // The lawyer sees it, reads it and joins.
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let res = await law.get('/admin');
+  assert.match(await res.text(), /conversación con Leo tiene mensajes/);
+  res = await law.get('/admin/leo');
+  assert.match(await res.text(), /Me despidieron sin pagarme/);
+  res = await law.get('/admin/leo/' + chat.id);
+  const page = await res.text();
+  assert.match(page, /¿Cuánto cuesta\?/);
+  assert.match(page, /data-lc-thread/);
+  assert.equal(require('../src/leo-chats').unseenCount(), 0);
+  res = await law.post('/admin/leo/' + chat.id, { body: 'Hola, soy abogado de Juris. Le ayudo con su cesantía.' });
+  assert.equal(res.status, 302);
+  // The visitor's chat gets the lawyer's message; a wrong token gets nothing.
+  j = await (await v.get('/leo-chat/nuevos?t=' + t + '&after=0')).json();
+  assert.equal(j.lines.length, 1);
+  assert.match(j.lines[0].text, /Le ayudo con su cesantía/);
+  assert.ok(j.lines[0].name);
+  j = await (await v.get('/leo-chat/nuevos?t=' + t + '&after=' + j.lines[0].id)).json();
+  assert.equal(j.lines.length, 0);
+  j = await (await v.get('/leo-chat/nuevos?t=' + 'a'.repeat(48))).json();
+  assert.equal(j.lines.length, 0);
+  // The polled thread carries new lines for the lawyer.
+  await v.post('/leo-chat', { t, lines: JSON.stringify([{ who: 'me', text: 'Gracias, sí' }]) });
+  j = await (await law.get('/admin/leo/' + chat.id + '.json?after=0')).json();
+  assert.equal(j.lines.at(-1).text, 'Gracias, sí');
+  assert.ok(j.live);
+  // No second notice for the same chat.
+  assert.equal(outbox.slice(sent).filter((m) => m.key === 'leo_chat').length, 1);
+  // Old conversations go after 90 days.
+  run('UPDATE leo_chats SET last_at = ? WHERE id = ?', new Date(Date.now() - 91 * 864e5).toISOString(), chat.id);
+  require('../src/leo-chats').prune();
+  assert.equal(get('SELECT COUNT(*) AS n FROM leo_chat_lines WHERE chat_id = ?', chat.id).n, 0);
+});

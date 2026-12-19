@@ -90,6 +90,7 @@
         <a href="/admin/clientes" <%- path.startsWith('/admin/clientes') ? 'aria-current="page"' : '' %>><%= tr('Clientes', 'Clients', 'Mandanten') %></a>
         <% const moreGroups = [
              [tr('Día a día', 'Day to day', 'Tagesgeschäft'), [
+               ['/admin/leo', '🦉', tr('Chats con Leo', 'Chats with Leo', 'Chats mit Leo'), (p) => p.startsWith('/admin/leo')],
                ['/admin/consultas', '📅', tr('Consultas', 'Consultations', 'Beratungen'), (p) => p === '/admin/consultas'],
                ['/admin/cobros', '💳', tr('Cobros', 'Payments', 'Zahlungen'), (p) => p === '/admin/cobros'],
                ['/admin/plantillas', '📄', tr('Plantillas', 'Templates', 'Vorlagen'), (p) => p.startsWith('/admin/plantillas')],

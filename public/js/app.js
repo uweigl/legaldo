@@ -4466,3 +4466,46 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     tick();
   }
 })();
+
+// Chat con Leo en el Despacho (views/admin/leo-chat.ejs): new lines arrive as the person writes, and the lawyer's
+// message is sent without leaving the page.
+(function () {
+  var thread = document.querySelector('[data-lc-thread]');
+  if (!thread) return;
+  var names = {}; try { names = JSON.parse(thread.dataset.lcNames || '{}'); } catch (e) { /* defaults */ }
+  var after = Number(thread.dataset.lcAfter) || 0, src = thread.dataset.lcSrc, live = document.querySelector('[data-lc-live]');
+  var form = document.querySelector('[data-lc-reply]'), busy = false;
+  var add = function (x) {
+    if (thread.querySelector('[data-id="' + x.id + '"]')) return;
+    var li = document.createElement('li'); li.className = 'lc-line lc-' + x.who + ' lc-fresh'; li.dataset.id = x.id;
+    var who = document.createElement('p'); who.className = 'lc-who';
+    who.textContent = (x.who === 'lawyer' ? x.name : names[x.who] || x.who) + ' · ';
+    var when = document.createElement('span'); when.className = 'hint'; when.textContent = x.when; who.append(when);
+    var body = document.createElement('div'); body.className = 'lc-body'; body.textContent = x.text;
+    li.append(who, body); thread.append(li);
+    after = Math.max(after, x.id);
+  };
+  var nearEnd = function () { return window.innerHeight + window.scrollY > document.body.scrollHeight - 300; };
+  var check = function () {
+    if (busy || document.hidden) return Promise.resolve();
+    busy = true;
+    return fetch(src + '?after=' + after, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return;
+      if (live) live.hidden = !j.live;
+      var end = nearEnd();
+      j.lines.forEach(add);
+      if (j.lines.length && end && form) form.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }).catch(function () { /* next time */ }).then(function () { busy = false; });
+  };
+  setInterval(check, 4000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+  if (form) form.addEventListener('submit', function (e) {
+    var ta = form.querySelector('textarea'); if (!ta.value.trim()) return;
+    e.preventDefault();
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    fetch(form.action, { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { if (!r.ok) throw 0; ta.value = ''; return check(); })
+      .catch(function () { form.submit(); })
+      .then(function () { btn.disabled = false; ta.focus(); });
+  });
+})();

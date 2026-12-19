@@ -4758,7 +4758,7 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
 .pd .pd-short button:hover { color: var(--coral-dark); }
 
 /* Tooltips in the Oficina Digital (data-tip; app.js places the bubble). Touch opens them with a long press. */
-.tip-pop { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 16px)); background: var(--ink, #0b1f3a); color: #fff; border-radius: 12px; padding: .6rem .85rem; font-size: .9rem; line-height: 1.45; font-weight: 500; box-shadow: 0 14px 32px -10px rgba(0, 20, 50, .55); pointer-events: none; }
+.tip-pop { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 16px)); background: var(--teal); color: #fff; border-radius: 12px; padding: .6rem .85rem; font-size: .9rem; line-height: 1.45; font-weight: 500; box-shadow: 0 14px 32px -10px rgba(0, 20, 50, .55); pointer-events: none; }
 .tip-pop::after { content: ""; position: absolute; left: var(--tip-x, 50%); bottom: -6px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
 .tip-pop.below::after { bottom: auto; top: -6px; }
 .tip-pop.in { animation: term-in .22s cubic-bezier(.2, 1.4, .4, 1); }
@@ -5949,7 +5949,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .plan-seen-all { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .4rem 0 .9rem; }
 .plan-seen-all .btn { min-height: 44px; }
 @media (min-width: 700px) { .ux5-tabs { flex-wrap: wrap; overflow-x: visible; } }
-.foot-slim { padding-block: 1rem; } .foot-slim .fineprint { margin: 0; }
+.foot-slim { padding-block: 1rem; } .foot-slim .fineprint { margin-block: 0; }
 /* Touch screens: Leo's suggestion chips and "Respóndale a Leo" are full-size taps */
 @media (pointer: coarse) {
   .chat-chips button, .leo-talk-btn { min-height: 44px; }
@@ -6199,4 +6199,34 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .c1-trust .proof-line a { color: var(--teal); }
 @media (max-width: 720px) { .c1-trust .proof-line { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; } .c1-trust .proof-line li { align-items: baseline; } }
 
+/* Chats con Leo: the visitor's chat (a lawyer's bubble, the privacy line) and the Despacho's pages */
+.chat-lawyer { background: #fff; border: 1px solid var(--teal); border-bottom-left-radius: 5px; justify-self: start; }
+.chat-log .chat-lawyer .chat-name { font-size: 0.78rem; font-weight: 700; color: var(--teal); margin-bottom: 0.15rem; }
+.chat-privacy { margin: 0; font-size: 0.78rem; color: var(--muted, #5b6470); line-height: 1.35; }
+.chat-privacy a { color: var(--teal); }
+.lia.lia-news:not([open]) summary::after { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 2px #fff; margin-left: -0.2rem; }
+.lc-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+.lc-item { padding: 0; }
+.lc-link { display: grid; gap: 0.3rem; padding: 0.9rem 1rem; color: inherit; text-decoration: none; border-radius: inherit; }
+.lc-link:hover { background: var(--sand); }
+.lc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.lc-words { color: var(--ink); overflow-wrap: anywhere; }
+.lc-new { border-left: 3px solid var(--coral); }
+.lc-live { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; color: #0b6b3a; background: #e6f5ec; border-radius: 999px; padding: 0.1rem 0.55rem; }
+.lc-live::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #18a058; }
+.lc-live[hidden] { display: none; }
+.lc-thread { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; gap: 0.6rem; }
+.lc-line { max-width: min(42rem, 92%); padding: 0.6rem 0.85rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.lc-line .lc-who { margin: 0 0 0.2rem; font-size: 0.8rem; font-weight: 700; }
+.lc-body { white-space: pre-line; overflow-wrap: anywhere; }
+.lc-me { justify-self: end; background: var(--teal); color: #fff; border-color: var(--teal); }
+.lc-me .hint { color: rgba(255, 255, 255, 0.85); }
+.lc-leo { background: var(--sand); }
+.lc-lawyer { border-color: var(--teal); }
+.lc-lawyer .lc-who { color: var(--teal); }
+.lc-fresh { animation: dot-in 0.4s ease both; }
+.lc-reply { display: grid; gap: 0.5rem; }
+.lc-reply textarea { width: 100%; }
+.lc-reply .btn { justify-self: start; }
+.lc-page code { overflow-wrap: anywhere; }
 /* ===== END CALM PASS ===== */

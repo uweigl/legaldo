@@ -208,6 +208,7 @@ app.use('/', require('./src/routes/service-pages'));
 app.use('/', require('./src/routes/area-pages'));
 app.use('/', require('./src/routes/place-pages'));
 app.use('/', require('./src/routes/faq'));
+app.use('/', require('./src/routes/leo-live'));
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));
 app.use('/', require('./src/routes/pwa'));

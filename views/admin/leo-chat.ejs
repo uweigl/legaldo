@@ -1,0 +1,33 @@
+<%- include('../partials/top') %>
+<%
+  // One conversation with Leo (GET /admin/leo/:id). The lawyer reads it as it happens (polled by public/js/app.js,
+  // "Chat con Leo en el Despacho") and writes in it; the person sees the lawyer's message in their chat with Leo.
+%>
+<section class="wrap section lc-page">
+  <p class="crumb"><a href="/admin/leo">← <%= tr('Chats con Leo', 'Chats with Leo') %></a></p>
+  <h1>🦉 <%= c.client_name || tr('Visitante', 'Visitor') %></h1>
+  <p class="hint">
+    <span class="lc-live" data-lc-live <%- live ? '' : 'hidden' %>><%= tr('En vivo', 'Live') %></span>
+    <%= LANG_NAME[c.lang] || c.lang %> · <%= tr('Empezó', 'Started') %> <%= fmtDateTime(c.started_at) %><% if (c.page) { %> · <%= tr('en', 'on') %> <code><%= c.page %></code><% } %>
+    <% if (c.user_id) { %> · <a href="/admin/clientes/<%= c.user_id %>"><%= tr('Ver la ficha del cliente', 'See the client page') %></a><% } %>
+  </p>
+
+  <ol class="lc-thread" data-lc-thread data-lc-src="/admin/leo/<%= c.id %>.json" data-lc-after="<%= lines.length ? lines[lines.length - 1].id : 0 %>"
+      data-lc-names='<%= JSON.stringify({ me: c.client_name || tr("Visitante", "Visitor"), leo: "Leo" }) %>'>
+    <% lines.forEach((x) => { %>
+    <li class="lc-line lc-<%= x.who %>" data-id="<%= x.id %>">
+      <p class="lc-who"><%= x.who === 'me' ? (c.client_name || tr('Visitante', 'Visitor')) : x.who === 'leo' ? 'Leo' : x.name %> · <span class="hint"><%= x.when %></span></p>
+      <div class="lc-body"><%= x.text %></div>
+    </li>
+    <% }) %>
+  </ol>
+
+  <form method="post" action="/admin/leo/<%= c.id %>" class="panel lc-reply" id="escribir" data-lc-reply>
+    <%- csrfField %>
+    <label for="lc-body"><%= tr('Escribir en el chat', 'Write in the chat') %></label>
+    <textarea id="lc-body" name="body" rows="3" maxlength="2000" required placeholder="<%= c.lang === 'en' ? 'Hello, I am a Juris lawyer. How can I help?' : c.lang === 'de' ? 'Guten Tag, ich bin Anwalt/Anwältin bei Juris. Wie kann ich helfen?' : 'Hola, soy abogado/a de Juris. ¿En qué le puedo ayudar?' %>"></textarea>
+    <p class="hint"><%= tr('La persona lo ve en su chat con Leo, con su nombre, mientras tenga la página abierta. Escriba en el idioma del chat:', 'The person sees it in their chat with Leo, with your name, while the page is open. Write in the chat’s language:') %> <strong><%= LANG_NAME[c.lang] || c.lang %></strong>.</p>
+    <button class="btn" type="submit"><%= tr('Enviar', 'Send') %></button>
+  </form>
+</section>
+<%- include('../partials/bottom') %>

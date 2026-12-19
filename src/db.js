@@ -134,6 +134,29 @@ CREATE TABLE IF NOT EXISTS blocked_days (
   date TEXT PRIMARY KEY,
   note TEXT
 );
+CREATE TABLE IF NOT EXISTS leo_chats (
+  id INTEGER PRIMARY KEY,
+  token_hash TEXT UNIQUE NOT NULL,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  lang TEXT,
+  page TEXT,
+  started_at TEXT NOT NULL,
+  last_at TEXT NOT NULL,
+  last_visitor_at TEXT,
+  notified_at TEXT,
+  seen_line INTEGER NOT NULL DEFAULT 0,
+  joined_by INTEGER
+);
+CREATE TABLE IF NOT EXISTS leo_chat_lines (
+  id INTEGER PRIMARY KEY,
+  chat_id INTEGER NOT NULL REFERENCES leo_chats(id) ON DELETE CASCADE,
+  who TEXT NOT NULL CHECK (who IN ('me','leo','lawyer')),
+  lawyer_id INTEGER,
+  body TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS leo_chat_lines_chat ON leo_chat_lines(chat_id, id);
+CREATE INDEX IF NOT EXISTS leo_chats_last ON leo_chats(last_at);
 `);
 
 db.exec(`
