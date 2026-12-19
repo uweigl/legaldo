@@ -6188,4 +6188,11 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .lm-panel::after { display: none; }
 .site-header details, .site-header details:last-of-type { border: 0; }
 
+/* The home page's line of checkable facts: a quiet band, text centred in it, no dark bar with a gold edge */
+.c1-trust { background: transparent; border-top: 1px solid rgba(60, 45, 25, 0.1); border-bottom: 1px solid rgba(60, 45, 25, 0.1); color: var(--muted); }
+.c1-trust .proof-line { border-top: 0; padding: 1.1rem 0; justify-content: center; align-items: center; color: var(--muted); }
+.c1-trust .proof-line li { align-items: center; }
+.c1-trust .proof-line a { color: var(--teal); }
+@media (max-width: 720px) { .c1-trust .proof-line { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.55rem; } .c1-trust .proof-line li { align-items: baseline; } }
+
 /* ===== END CALM PASS ===== */
