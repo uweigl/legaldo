@@ -4510,3 +4510,27 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
       .then(function () { btn.disabled = false; ta.focus(); });
   });
 })();
+
+// ---------- Page speed, as visitors feel it (Despacho → Estadísticas) ----------
+// The three Core Web Vitals, measured by the browser itself, go to our server once as plain numbers when the
+// page is left: how long the main content took to show, how fast a tap answered, how much the page jumped.
+// Nothing else is sent. Not in the Despacho, and only where the browser measures them.
+(function () {
+  if (!('PerformanceObserver' in window) || !navigator.sendBeacon || /^\/admin(\/|$)/.test(location.pathname)) return;
+  var v = { lcp: null, inp: null, cls: 0 }, sent = false;
+  function watch(type, fn, opts) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(fn); }).observe(Object.assign({ type: type, buffered: true }, opts || {})); return true; } catch (e) { return false; } }
+  var hasLcp = watch('largest-contentful-paint', function (e) { v.lcp = Math.round(e.renderTime || e.startTime); });
+  var hasCls = watch('layout-shift', function (e) { if (!e.hadRecentInput) v.cls += e.value; });
+  watch('event', function (e) { if (e.interactionId && (v.inp == null || e.duration > v.inp)) v.inp = Math.round(e.duration); }, { durationThreshold: 40 });
+  function send(e) {
+    if (sent || (e.type === 'visibilitychange' && document.visibilityState !== 'hidden')) return;
+    sent = true;
+    var b = new URLSearchParams();
+    if (hasLcp && v.lcp != null) b.set('lcp', v.lcp);
+    if (v.inp != null) b.set('inp', v.inp);
+    if (hasCls) b.set('cls', v.cls.toFixed(3));
+    if (b.toString()) navigator.sendBeacon('/metricas-web', b);
+  }
+  document.addEventListener('visibilitychange', send);
+  window.addEventListener('pagehide', send);
+})();

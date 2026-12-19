@@ -1,0 +1,151 @@
+<%- include('../partials/top') %>
+<%# Estadísticas (GET /admin/estadisticas, src/site-stats.js, charts from src/mini-chart.js). Counts only: nothing names a person. %>
+<% const N = (n) => Number(n || 0).toLocaleString(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US');
+   const now = rep.now, before = rep.before;
+   // The change against the period before, in words a lawyer reads at a glance.
+   const change = (a, b) => {
+     if (!b) return a ? { cls: 'up', text: tr('nuevo en este periodo', 'new this period') } : { cls: '', text: tr('igual que antes', 'same as before') };
+     const p = Math.round((a - b) * 100 / b);
+     return p === 0 ? { cls: '', text: tr('igual que el periodo anterior', 'same as the period before') }
+       : { cls: p > 0 ? 'up' : 'down', text: (p > 0 ? '↑ ' : '↓ ') + Math.abs(p) + '% ' + tr('frente al periodo anterior', 'vs the period before') };
+   };
+   const dayFmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+   const dayText = (d) => dayFmt.format(new Date(d + 'T12:00:00Z'));
+   const spanText = (x) => rep.step > 1 ? tr('semana del ', 'week of ') + dayText(x.day) : dayText(x.day);
+   const pts = (k) => rep.series.map((x) => ({ v: x[k], label: spanText(x) }));
+   const curs = [...new Set([...Object.keys(now.money), ...Object.keys(before.money)])].sort();
+   const conv = (a, b) => (b && a <= b ? (Math.round(a * 1000 / b) / 10).toLocaleString(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US') + '%' : '–');
+   const tiles = [
+     ['visitors', '👥', tr('Visitantes', 'Visitors'), tr('Personas distintas por día, sumadas', 'Different people per day, added up')],
+     ['views', '📄', tr('Páginas vistas', 'Page views'), tr('Cada página abierta', 'Every page opened')],
+     ['accounts', '👤', tr('Cuentas nuevas', 'New accounts'), tr('Clientes que crearon su cuenta', 'Clients who created their account')],
+     ['cases', '📂', tr('Casos enviados', 'Cases sent'), tr('Desde el formulario o por un abogado', 'From the form or by a lawyer')],
+     ['hired', '🤝', tr('Contrataciones', 'Hired'), tr('Clientes que aceptaron el precio', 'Clients who accepted the price')],
+     ['consults', '📅', tr('Consultas pedidas', 'Consultations booked'), ''],
+     ['leo', '🦉', tr('Chats con Leo', 'Chats with Leo'), tr('Conversaciones en que la persona escribió', 'Conversations where the person wrote')],
+   ];
+   const langName = { es: tr('Español', 'Spanish'), en: tr('Inglés', 'English'), de: tr('Alemán', 'German') };
+   const devName = { phone: tr('Teléfono', 'Phone'), tablet: tr('Tableta', 'Tablet'), computer: tr('Computadora', 'Computer') };
+   let regionName = (c) => c;
+   try { const dn = new Intl.DisplayNames([lang], { type: 'region' }); regionName = (c) => { try { return dn.of(c) || c; } catch (e) { return c; } }; } catch (e) {}
+   const flag = (c) => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map((x) => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
+   const list = (rows, name) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.map((r) => ({ ...r, name: name(r.key), bar: chart.share(r.n / max) })); };
+   const sumOf = (rows) => rows.reduce((a, r) => a + r.n, 0); %>
+<section class="wrap section st-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>📈 <%= tr('Estadísticas', 'Statistics') %></h1>
+  <p class="hint"><%= tr('Cuántas personas visitan el sitio, qué leen, de dónde llegan, qué tan rápido carga y cómo van los casos y los cobros. Se cuenta sin cookies y sin guardar direcciones IP; no cuentan los buscadores ni los abogados de la firma.', 'How many people visit the site, what they read, where they come from, how fast it loads, and how cases and payments are going. Counted without cookies and without keeping IP addresses; search robots and the firm’s lawyers are not counted.') %><% if (rep.countingSince) { %> <%= tr('Visitas contadas desde el', 'Visits counted since') %> <%= fmtDate(rep.countingSince) %>.<% } %></p>
+
+  <nav class="fn-period" aria-label="<%= tr('Periodo', 'Period') %>">
+    <% periods.forEach((d) => { %><a class="btn btn-small <%= d === rep.days ? '' : 'btn-ghost' %>" href="/admin/estadisticas?dias=<%= d %>" <%- d === rep.days ? 'aria-current="true"' : '' %>><%= d === 365 ? tr('Último año', 'Last year') : tr('Últimos ' + d + ' días', 'Last ' + d + ' days') %></a><% }) %>
+  </nav>
+  <p class="hint st-range"><%= fmtDate(rep.from) %> – <%= fmtDate(rep.to) %> · <%= tr('comparado con', 'compared with') %> <%= fmtDate(rep.prevFrom) %> – <%= fmtDate(rep.prevTo) %></p>
+
+  <section class="panel">
+    <h2><%= tr('Lo principal', 'Key numbers') %></h2>
+    <ul class="st-kpis">
+      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('De visita a caso', 'Visit to case') %></span><strong><%= conv(now.cases, now.visitors) %></strong>
+        <small><%= now.cases > now.visitors ? tr('Aún no: las visitas se cuentan desde hace poco y hay más casos que visitantes contados.', 'Not yet: visits have only been counted for a short while, and there are more cases than counted visitors.') : tr('casos enviados por cada 100 visitantes', 'cases sent per 100 visitors') %><% if (before.visitors) { %> · <%= tr('antes', 'before') %> <%= conv(before.cases, before.visitors) %><% } %></small></li>
+      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('De caso a contratación', 'Case to hire') %></span><strong><%= conv(now.hired, now.cases) %></strong>
+        <small><%= tr('contrataciones por cada 100 casos enviados', 'hires per 100 cases sent') %><% if (before.cases) { %> · <%= tr('antes', 'before') %> <%= conv(before.hired, before.cases) %><% } %></small></li>
+      <% curs.forEach((cur) => { const c = change(now.money[cur] || 0, before.money[cur] || 0); %>
+      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('Cobrado y confirmado', 'Collected and confirmed') %></span><strong><%= money(now.money[cur] || 0, cur) %></strong>
+        <small class="st-ch <%= c.cls %>"><%= c.text %></small></li>
+      <% }) %>
+      <% if (!curs.length) { %><li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('Cobrado y confirmado', 'Collected and confirmed') %></span><strong>RD$0</strong><small><%= tr('Ningún pago confirmado en este periodo.', 'No payment confirmed in this period.') %></small></li><% } %>
+      <li class="st-kpi st-kpi-hero"><span class="st-k-label"><%= tr('Tiempo típico de respuesta', 'Typical reply time') %></span><strong><%= reply || '–' %></strong>
+        <small><%= replyN ? tr('la mitad de los mensajes de clientes se respondió antes (' + replyN + ' respuestas)', 'half of client messages were answered sooner (' + replyN + ' replies)') : tr('Sin respuestas en este periodo.', 'No replies in this period.') %></small></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2><%= tr('Día a día', 'Day by day') %><% if (rep.step > 1) { %> <span class="hint"><%= tr('(por semana)', '(by week)') %></span><% } %></h2>
+    <div class="st-grid">
+      <% tiles.forEach(([k, ico, title, sub]) => { const c = change(now[k], before[k]); %>
+      <figure class="st-tile">
+        <figcaption><span class="st-k-label"><%= ico %> <%= title %></span><strong><%= N(now[k]) %></strong><small class="st-ch <%= c.cls %>"><%= c.text %></small></figcaption>
+        <%- chart.columns(pts(k), { label: title + ': ' + N(now[k]) }) %>
+        <p class="st-axis"><span><%= dayText(rep.from) %></span><span><%= dayText(rep.to) %></span></p>
+        <% if (sub) { %><p class="hint st-sub"><%= sub %></p><% } %>
+      </figure>
+      <% }) %>
+      <% curs.forEach((cur) => { %>
+      <figure class="st-tile">
+        <figcaption><span class="st-k-label">💳 <%= tr('Cobrado', 'Collected') %> (<%= cur === 'USD' ? 'US$' : 'RD$' %>)</span><strong><%= money(now.money[cur] || 0, cur) %></strong></figcaption>
+        <%- chart.columns(rep.series.map((x) => ({ v: x.money[cur] || 0, text: money(x.money[cur] || 0, cur), label: spanText(x) })), { label: tr('Cobrado', 'Collected') }) %>
+        <p class="st-axis"><span><%= dayText(rep.from) %></span><span><%= dayText(rep.to) %></span></p>
+      </figure>
+      <% }) %>
+    </div>
+    <details class="st-table">
+      <summary><%= tr('Ver las cifras en una tabla', 'See the numbers as a table') %></summary>
+      <div class="st-scroll">
+      <table>
+        <thead><tr><th scope="col"><%= rep.step > 1 ? tr('Semana', 'Week') : tr('Día', 'Day') %></th><% tiles.forEach(([, , title]) => { %><th scope="col"><%= title %></th><% }) %><% curs.forEach((cur) => { %><th scope="col"><%= tr('Cobrado', 'Collected') %> <%= cur === 'USD' ? 'US$' : 'RD$' %></th><% }) %></tr></thead>
+        <tbody><% rep.series.slice().reverse().forEach((x) => { %><tr><th scope="row"><%= dayText(x.day) %></th><% tiles.forEach(([k]) => { %><td><%= N(x[k]) %></td><% }) %><% curs.forEach((cur) => { %><td><%= N(x.money[cur] || 0) %></td><% }) %></tr><% }) %></tbody>
+      </table>
+      </div>
+    </details>
+    <p><a class="btn btn-small btn-ghost" href="/admin/estadisticas.csv?dias=<%= rep.days %>">📥 <%= tr('Descargar en CSV (para Excel)', 'Download as CSV (for Excel)') %></a></p>
+  </section>
+
+  <div class="st-two">
+    <section class="panel">
+      <h2><%= tr('Páginas más vistas', 'Most viewed pages') %></h2>
+      <% if (!rep.pages.length) { %><p class="hint"><%= tr('Todavía no hay visitas contadas en este periodo.', 'No visits counted in this period yet.') %></p><% } else { %>
+      <ol class="st-list">
+        <% list(rep.pages, (k) => k === '/portal' ? tr('Oficina Digital (páginas de clientes)', 'Digital Office (client pages)') : k).forEach((r) => { %>
+        <li><span class="st-name"><% if (r.key === '/portal') { %><%= r.name %><% } else { %><a href="<%= r.key %>"><%= r.name %></a><% } %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li>
+        <% }) %>
+      </ol><% } %>
+    </section>
+
+    <section class="panel">
+      <h2><%= tr('De dónde llegan', 'Where visitors come from') %></h2>
+      <% if (!rep.sources.length) { %><p class="hint"><%= tr('Nadie llegó desde otro sitio en este periodo (o llegaron escribiendo la dirección).', 'Nobody came from another site in this period (or they typed the address).') %></p><% } else { %>
+      <ol class="st-list">
+        <% list(rep.sources, (k) => k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %>
+      </ol><% } %>
+      <p class="hint"><%= tr('Las visitas que llegan desde otro sitio o con una etiqueta en el enlace (?utm_source=…). Quién se hizo cliente está en', 'Visits that came from another site or with a tag in the link (?utm_source=…). Who became a client is in') %> <a href="/admin/embudo?dias=<%= Math.min(rep.days, 90) %>"><%= tr('Del inicio al cobro', 'From visit to payment') %></a>.</p>
+    </section>
+
+    <section class="panel">
+      <h2><%= tr('Idioma, aparato y región', 'Language, device and region') %></h2>
+      <h3 class="st-h3"><%= tr('Idioma de la página', 'Page language') %></h3>
+      <ol class="st-list"><% const lt = sumOf(rep.langs); list(rep.langs, (k) => langName[k] || k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= conv(r.n, lt) %></span><%- r.bar %></li><% }) %></ol>
+      <h3 class="st-h3"><%= tr('Aparato', 'Device') %></h3>
+      <ol class="st-list"><% const dt = sumOf(rep.devices); list(rep.devices, (k) => devName[k] || k).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= conv(r.n, dt) %></span><%- r.bar %></li><% }) %></ol>
+      <h3 class="st-h3"><%= tr('Región del idioma del navegador', 'Region of the browser’s language') %></h3>
+      <ol class="st-list"><% list(rep.regions, (k) => k ? flag(k) + ' ' + regionName(k) : tr('Sin región', 'No region')).forEach((r) => { %><li><span class="st-name"><%= r.name %></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+      <p class="hint"><%= tr('Una pista de dónde viven, sin buscar la ubicación: un navegador en «español (Estados Unidos)» cuenta como Estados Unidos. Muchos navegadores no dicen la región.', 'A hint of where people live, without looking up the location: a browser set to “Spanish (United States)” counts as the United States. Many browsers give no region.') %></p>
+    </section>
+
+    <section class="panel">
+      <h2><%= tr('Velocidad', 'Speed') %></h2>
+      <% const vName = { lcp: [tr('Contenido principal visible', 'Main content visible'), tr('bueno hasta 2,5 s', 'good up to 2.5 s')], inp: [tr('Respuesta al tocar', 'Response to a tap'), tr('bueno hasta 0,2 s', 'good up to 0.2 s')], cls: [tr('Estabilidad (la página no salta)', 'Stability (the page does not jump)'), tr('bueno hasta 0,1', 'good up to 0.1')] }; %>
+      <% if (!Object.keys(rep.vitals).length) { %><p class="hint"><%= tr('Todavía no hay medidas de los navegadores de los visitantes.', 'No measurements from visitors’ browsers yet.') %></p><% } else { %>
+      <ul class="st-vitals">
+        <% ['lcp', 'inp', 'cls'].filter((k) => rep.vitals[k]).forEach((k) => { const v = rep.vitals[k]; %>
+        <li><span class="st-name"><strong><%= vName[k][0] %></strong> <small class="hint"><%= vName[k][1] %></small></span>
+          <%- chart.rated(v.good, v.fair, v.poor) %>
+          <span class="st-rates"><span class="st-r st-r-good">✓ <%= tr('bueno', 'good') %> <%= conv(v.good, v.n) %></span> <span class="st-r st-r-fair"><%= tr('regular', 'fair') %> <%= conv(v.fair, v.n) %></span> <span class="st-r st-r-poor">✕ <%= tr('lento', 'poor') %> <%= conv(v.poor, v.n) %></span> <small class="hint">(<%= N(v.n) %>)</small></span></li>
+        <% }) %>
+      </ul><% } %>
+      <p class="hint"><%= tr('Medido en el navegador de cada visitante (Core Web Vitals, con los límites de Google, que los toma en cuenta para ordenar los resultados).', 'Measured in each visitor’s browser (Core Web Vitals, with Google’s limits, which it weighs when ranking results).') %></p>
+      <h3 class="st-h3"><%= tr('Nuestro servidor', 'Our server') %></h3>
+      <% const sp = rep.speed; %>
+      <% if (!sp.n) { %><p class="hint"><%= tr('Sin páginas contadas todavía.', 'No pages counted yet.') %></p><% } else { %>
+      <p><%= tr('Prepara cada página en', 'Prepares each page in') %> <strong><%= N(sp.avg) %> ms</strong> <%= tr('de promedio', 'on average') %>; <%= conv(sp.fast, sp.n) %> <%= tr('en menos de 0,2 s y', 'in under 0.2 s and') %> <%= conv(sp.slow, sp.n) %> <%= tr('en más de 1 s.', 'over 1 s.') %></p><% } %>
+      <p class="<%= sp.errors ? '' : 'hint' %>"><%= sp.errors ? '⚠️ ' : '' %><%= tr('Errores del servidor:', 'Server errors:') %> <strong><%= N(sp.errors) %></strong></p>
+    </section>
+  </div>
+
+  <% if (rep.notfound.length) { %>
+  <section class="panel">
+    <h2><%= tr('Direcciones que no existen', 'Addresses that do not exist') %></h2>
+    <p class="hint"><%= tr('Páginas que alguien pidió y no encontró: un enlace roto en otro sitio o una dirección mal escrita. Si una se repite, conviene arreglar el enlace o crear la página.', 'Pages someone asked for and did not find: a broken link elsewhere or a mistyped address. If one repeats, fix the link or create the page.') %></p>
+    <ol class="st-list"><% list(rep.notfound, (k) => k).forEach((r) => { %><li><span class="st-name"><code><%= r.name %></code></span><span class="st-n"><%= N(r.n) %></span><%- r.bar %></li><% }) %></ol>
+  </section>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

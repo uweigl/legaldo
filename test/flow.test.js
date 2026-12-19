@@ -2131,6 +2131,57 @@ test('embudo por servicio: anonymous visits and opened forms per service and lan
   assert.notEqual((await a.get('/admin/embudo')).status, 200);
 });
 
+test('estadísticas: anonymous visitors, pages, sources and page speed; lawyers and robots not counted', async () => {
+  const st = require('../src/site-stats');
+  const { get: g } = require('../src/db');
+  const n = (kind, key = '') => { st.flush(); return (g('SELECT SUM(n) AS n FROM site_daily WHERE kind = ? AND key = ?', kind, key) || {}).n || 0; };
+  const v0 = n('views'), p0 = n('page', '/guias'), s0 = n('source', 'grupo-x'), d0 = n('device', 'phone'), nf0 = n('notfound', '/no-existe-aqui');
+  const phone = { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Mobile Safari', 'accept-language': 'es-US,es;q=0.9' };
+  await fetch(base + '/guias?utm_source=grupo-x', { headers: phone });
+  await fetch(base + '/guias', { headers: phone });
+  await fetch(base + '/no-existe-aqui', { headers: phone });
+  await fetch(base + '/guias', { headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(n('views'), v0 + 2, 'two pages by a person; the robot is not counted');
+  assert.equal(n('page', '/guias'), p0 + 2);
+  assert.equal(n('source', 'grupo-x'), s0 + 1);
+  assert.equal(n('notfound', '/no-existe-aqui'), nf0 + 1);
+  assert.ok(n('device', 'phone') <= d0 + 1, 'the same visitor counts once a day');
+  assert.equal(st.pageOf('/portal/casos/12'), '/portal', 'private pages only as their area');
+  assert.equal(st.region('es-US,es;q=0.9'), 'US');
+  // page speed from the browser, rated with Google's limits
+  const g0 = n('vital', 'lcp:good'), p1 = n('vital', 'cls:poor');
+  const r = await fetch(base + '/metricas-web', { method: 'POST', headers: { ...phone, 'content-type': 'application/x-www-form-urlencoded' }, body: 'lcp=1800&cls=0.4&inp=abc' });
+  assert.equal(r.status, 204);
+  assert.equal(n('vital', 'lcp:good'), g0 + 1);
+  assert.equal(n('vital', 'cls:poor'), p1 + 1);
+  // the lawyer's own visits do not count, and the page shows the numbers
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  const v1 = n('views');
+  await law.get('/guias');
+  assert.equal(n('views'), v1);
+  for (const d of [7, 30, 90, 365]) assert.equal((await law.get('/admin/estadisticas?dias=' + d)).status, 200);
+  const html = await (await law.get('/admin/estadisticas?dias=30')).text();
+  assert.match(html, /Estadísticas/);
+  assert.match(html, /Páginas más vistas/);
+  assert.match(html, /Estados Unidos/);
+  const rep = st.report(30);
+  assert.ok(rep.sources.some((x) => x.key === 'grupo-x'));
+  assert.ok(rep.vitals.lcp && rep.vitals.lcp.good >= 1);
+  assert.match(html, /<svg class="mc mc-cols"/);
+  assert.doesNotMatch(html, / style="/);
+  const csv = await law.get('/admin/estadisticas.csv?dias=7');
+  assert.match(csv.headers.get('content-type'), /text\/csv/);
+  const lines = (await csv.text()).trim().split('\n');
+  assert.match(lines[0], /^day,visitors,page_views,new_accounts,cases_sent,hired/);
+  assert.equal(lines.length, 8, 'one row per day');
+  // clients cannot open it
+  const a = browser();
+  await a.post('/registro', account('stats-' + Date.now() + '@test.local'));
+  assert.notEqual((await a.get('/admin/estadisticas')).status, 200);
+});
+
 test('consulta descontada: a paid consultation comes off the first payment of the next case hired, once', async () => {
   const pay = require('../src/pay');
   const firm = require('../config/firm');

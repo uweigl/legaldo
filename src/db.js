@@ -346,6 +346,14 @@ db.exec(`CREATE TABLE IF NOT EXISTS funnel_daily (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, step, service_id, lang)
 )`);
+// Estadísticas (src/site-stats.js): anonymous counts per day, kind (views, visitors, page, source…) and key.
+db.exec(`CREATE TABLE IF NOT EXISTS site_daily (
+  day TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  key TEXT NOT NULL DEFAULT '',
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind, key)
+)`);
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

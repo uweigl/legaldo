@@ -198,6 +198,10 @@ app.use((req, res, next) => {
 app.use(require('./src/icons').office);   // every page: emojis become line icons
 app.use(require('./src/seo'));
 app.use(require('./src/came-from').mark);
+app.use(require('./src/site-stats').track);   // Estadísticas: anonymous counts per day
+// Page speed from visitors' browsers (public/js/app.js, sendBeacon): numbers only, before the CSRF check
+// because a beacon carries no form token; the worst a forged one can do is nudge a count.
+app.post('/metricas-web', (req, res) => { if (!sec.rateLimited('vitals:' + req.ip, 30, 3600e3)) require('./src/site-stats').vital(req); res.status(204).end(); });
 app.use(sec.csrfProtect);
 
 // Private and account pages must stay out of search engines.

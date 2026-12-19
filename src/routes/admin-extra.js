@@ -571,6 +571,21 @@ r.post('/respaldo/descargar', async (req, res, next) => {
   try { await b.write(res, req.user, require('../../config/firm').name); res.end(); } catch (e) { if (!res.headersSent) return next(e); res.destroy(e); }
 });
 
+// Estadísticas (src/site-stats.js): visitors, pages, sources, speed and the firm's key numbers over time,
+// for the last 7, 30, 90 or 365 days against the period before; the daily numbers download as CSV.
+const STAT_DAYS = [7, 30, 90, 365];
+r.get('/estadisticas', (req, res) => {
+  const days = STAT_DAYS.includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
+  const t = replyTimes(days);
+  res.render('admin/stats', { title: res.locals.tr('Estadísticas', 'Statistics'), rep: require('../site-stats').report(days), periods: STAT_DAYS,
+    chart: require('../mini-chart'), reply: t.median == null ? null : hoursText(t.median, res.locals.tr), replyN: t.n, ...viewHelpers(res) });
+});
+r.get('/estadisticas.csv', (req, res) => {
+  const days = STAT_DAYS.includes(Number(req.query.dias)) ? Number(req.query.dias) : 30;
+  res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="estadisticas-${todayDR()}-${days}d.csv"`, 'Cache-Control': 'no-store' });
+  res.send(require('../site-stats').csv(days));
+});
+
 // Embudo por servicio (src/funnel-stats.js): visits, intakes opened, cases sent, documents, hired and paid,
 // per service and per language, for the last 7, 30 or 90 days.
 r.get('/embudo', (req, res) => {
