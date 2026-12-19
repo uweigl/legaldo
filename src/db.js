@@ -125,6 +125,11 @@ CREATE TABLE IF NOT EXISTS email_changes (
   new_email TEXT NOT NULL,
   expires_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS invites (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS blocked_days (
   date TEXT PRIMARY KEY,
   note TEXT
@@ -446,7 +451,10 @@ addColumn('users', 'close_requested_at', 'TEXT');
 addColumn('users', 'close_note', 'TEXT');
 addColumn('users', 'closed_at', 'TEXT');
 // The lawyer's "Fuera de la oficina hasta" (Mi cuenta → Mi ficha): clients see it on the lawyer's card until that day
-addColumn('users', 'away_until', 'TEXT');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
+addColumn('users', 'away_until', 'TEXT');
+// "Nuevo cliente" (src/invites.js): an account a lawyer opened; the person accepts the terms at /bienvenida first
+addColumn('users', 'terms_pending', 'INTEGER NOT NULL DEFAULT 0');
+addColumn('users', 'invited_by', 'INTEGER REFERENCES users(id)');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

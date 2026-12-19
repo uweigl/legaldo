@@ -2447,3 +2447,40 @@ test('one sign-in page: email alone sends a code typed on the same page; with a 
   res = await browser().post('/ingresar', { email: 'combo@test.local', password: 'una-clave-larga' });
   assert.equal(res.headers.get('location'), '/portal');
 });
+
+test('a lawyer opens an account for a client who called; the client accepts the terms before anything else', async () => {
+  const { outbox } = require('../src/notify');
+  const law = browser();
+  await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  assert.match(await (await law.get('/admin/clientes')).text(), /action="\/admin\/clientes\/nuevo"/);
+  const sent = outbox.length;
+  let res = await law.post('/admin/clientes/nuevo', { name: 'Rosa Llamada', email: 'rosa-llamo@test.local', phone: '8095550111', lang: 'en', service_id: 'srl', description: 'Quiere abrir una SRL con su hermano.' });
+  const u = get("SELECT id, password_hash, terms_pending, lawyer_id FROM users WHERE email = 'rosa-llamo@test.local'");
+  assert.equal(res.headers.get('location'), '/admin/clientes/' + u.id);
+  assert.equal(u.terms_pending, 1);
+  assert.equal(u.password_hash, '!');
+  assert.equal(get('SELECT COUNT(*) AS n FROM cases WHERE user_id = ? AND service_id = ?', u.id, 'srl').n, 1);
+  const mail = outbox.slice(sent).find((m) => m.key === 'account_invite');
+  assert.ok(mail && mail.to === 'rosa-llamo@test.local');
+  assert.match(mail.subject, /Digital Office/);   // in the language the lawyer chose
+  assert.ok(!outbox.slice(sent).some((m) => m.key === 'case_received'));   // one email, not two
+  // The link signs in, and the office waits for the terms.
+  const c = browser();
+  res = await c.get(new URL(mail.url).pathname);
+  assert.equal(res.headers.get('location'), '/bienvenida');
+  assert.equal((await c.get('/portal')).headers.get('location'), '/bienvenida');
+  assert.equal((await c.get(new URL(mail.url).pathname)).headers.get('location'), '/ingresar');   // used once
+  res = await c.post('/bienvenida', { password: '' });
+  assert.equal(res.status, 400);
+  res = await c.post('/bienvenida', { consent: 'on', password: 'una-clave-larga' });
+  assert.equal(res.headers.get('location'), '/portal');
+  assert.equal((await c.get('/portal')).status, 200);
+  assert.equal((await browser().post('/ingresar', { email: 'rosa-llamo@test.local', password: 'una-clave-larga' })).headers.get('location'), '/portal');
+  // A second case, opened from the client's page.
+  res = await law.post(`/admin/clientes/${u.id}/caso`, { service_id: 'eirl', description: 'También una EIRL para su tienda.' });
+  assert.match(res.headers.get('location'), /^\/admin\/casos\/\d+$/);
+  assert.equal(get('SELECT COUNT(*) AS n FROM cases WHERE user_id = ?', u.id).n, 2);
+  // An email that already has an account is not taken over.
+  await law.post('/admin/clientes/nuevo', { name: 'Otra Persona', email: 'rosa-llamo@test.local' });
+  assert.equal(get("SELECT name FROM users WHERE email = 'rosa-llamo@test.local'").name, 'Rosa Llamada');
+});

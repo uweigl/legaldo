@@ -1,0 +1,18 @@
+<%- include('partials/top') %>
+<%# An account a lawyer opened for the client (src/invites.js): the terms first, a password if they want one. %>
+<section class="wrap tiny section">
+  <h1><%= tr('Le damos la bienvenida a su Oficina Digital', 'Welcome to your Digital Office', 'Willkommen in Ihrem Digitalen Büro') %></h1>
+  <%- include('partials/guide', { pose: 'hola', say: tr('Hola, ' + user.name.split(' ')[0] + '. Un abogado de Juris abrió esta cuenta para usted. Falta un paso y entra.', 'Hello, ' + user.name.split(' ')[0] + '. A Juris lawyer opened this account for you. One step and you are in.', 'Hallo, ' + user.name.split(' ')[0] + '. Ein Anwalt oder eine Anwältin von Juris hat dieses Konto für Sie eröffnet. Noch ein Schritt, und Sie sind drin.'), small: true }) %>
+  <%- include('partials/errors') %>
+  <form method="post" action="/bienvenida" class="form">
+    <%- csrfField %>
+    <div class="field">
+      <label for="password"><%= tr('Elija una contraseña', 'Choose a password', 'Wählen Sie ein Passwort') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
+      <input id="password" name="password" type="password" minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="pw-hint">
+      <p class="hint" id="pw-hint"><%= L(pwRule.hint) %> <%= tr('Si la deja vacía, entra siempre con un código que le enviamos a', 'Leave it empty and you always sign in with a code we send to', 'Lassen Sie es leer, und Sie melden sich immer mit einem Code an, den wir senden an') %> <strong><%= user.email %></strong>.</p>
+    </div>
+    <%- include('partials/consent') %>
+    <div><button class="btn btn-large" type="submit"><%= tr('Entrar a mi Oficina Digital', 'Enter my Digital Office', 'Mein Digitales Büro öffnen') %> →</button></div>
+  </form>
+</section>
+<%- include('partials/bottom') %>

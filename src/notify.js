@@ -221,6 +221,11 @@ const T = {
     en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],
     de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Ihr Code für die Anmeldung bei Ihrem Digitalen Büro lautet ${p.code}. Er gilt 15 Minuten und nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne ihn kann sich niemand anmelden.`],
   },
+  account_invite: {
+    es: [() => 'Su Oficina Digital en Juris está lista', () => 'Un abogado de Juris abrió su cuenta, como lo conversaron. Abra el enlace para entrar, aceptar los términos y, si quiere, elegir una contraseña. El enlace vale 7 días. Si no conoce a Juris, ignore este correo.'],
+    en: [() => 'Your Juris Digital Office is ready', () => 'A Juris lawyer opened your account, as you discussed. Open the link to sign in, accept the terms and, if you like, choose a password. The link is valid for 7 days. If you do not know Juris, ignore this email.'],
+    de: [() => 'Ihr Digitales Büro bei Juris ist bereit', () => 'Ein Anwalt oder eine Anwältin von Juris hat Ihr Konto eröffnet, wie besprochen. Öffnen Sie den Link, um sich anzumelden, die Bedingungen anzunehmen und, wenn Sie möchten, ein Passwort zu wählen. Der Link gilt 7 Tage. Wenn Sie Juris nicht kennen, ignorieren Sie diese E-Mail.'],
+  },
   email_change_confirm: {
     es: [() => 'Confirme su nuevo correo', () => 'Pidió usar este correo para entrar a su Oficina Digital de Juris. Abra el enlace para confirmarlo; vence en 24 horas. Si usted no lo pidió, ignore este correo.'],
     en: [() => 'Confirm your new email', () => 'You asked to use this email to sign in to your Juris Digital Office. Open the link to confirm it; it expires in 24 hours. If you did not ask for this, ignore this email.'],
@@ -280,7 +285,7 @@ function notify(to, key, p = {}) {
 
   // The same notice on the person's installed Oficina Digital (phone, computer), as detail-free as the email.
   // A password reset or a sign-in code stays email only: it is for whoever holds the mailbox.
-  if (u && key !== 'password_reset' && key !== 'login_code' && key !== 'email_change_confirm' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
+  if (u && key !== 'password_reset' && key !== 'login_code' && key !== 'email_change_confirm' && key !== 'account_invite' && prefs.allowed(u, key, 'push')) require('./push').send(u.id, { title: firm.name, body: tl[1](p), url: url.slice(BASE_URL.length) || '/', tag: p.caseId ? 'case-' + p.caseId : key });
   // The client turned this kind of notice off by email (Mi cuenta → Avisos).
   if (u && !prefs.allowed(u, key, 'email')) return;
   if (TEST) return void outbox.push({ to, key, subject, text, url });

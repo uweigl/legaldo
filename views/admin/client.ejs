@@ -28,6 +28,12 @@
     </div>
     <form method="post" action="/admin/clientes/<%= u.id %>/videollamada" class="cl-call"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit" data-tip="<%= tr('Abre una sala de video ahora, sin cita. Su Oficina Digital suena y le llega un aviso sin detalles.', 'Opens a video room now, no appointment needed. Their Digital Office rings and they get a notice without details.') %>">📹 <%= tr('Videollamada ahora', 'Video call now') %></button></form>
   </header>
+  <% if (u.terms_pending && !u.closed_at) { %>
+  <section class="panel cl-invite">
+    <p>✉️ <%= tr('La firma abrió esta cuenta. ' + u.name.split(' ')[0] + ' aún no ha entrado a aceptar los términos.', 'The firm opened this account. ' + u.name.split(' ')[0] + ' has not signed in to accept the terms yet.') %></p>
+    <form method="post" action="/admin/clientes/<%= u.id %>/invitacion"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Enviar el enlace otra vez', 'Send the link again') %></button></form>
+  </section>
+  <% } %>
   <% if (u.closed_at || u.close_requested_at) { %>
   <%# Cerrar la cuenta (src/account-close.js): the client asked in Mi cuenta; the lawyer decides here %>
   <section class="panel cl-close" id="cierre" aria-labelledby="cierre-h">
@@ -58,6 +64,17 @@
       <section class="panel" id="cl-casos">
         <h2>🗂️ <%= tr('Casos', 'Cases') %> <span class="count"><%= cs.length %></span></h2>
         <% if (!cs.length) { %><p class="empty"><%= tr('Creó su cuenta, pero aún no ha enviado un caso.', 'They created an account but have not sent a case yet.') %></p><% } %>
+        <details class="fold cl-newcase" id="nuevo-caso">
+          <summary><%= tr('＋ Abrir un caso para este cliente', '＋ Open a case for this client') %></summary>
+          <form method="post" action="/admin/clientes/<%= u.id %>/caso" class="stack">
+            <%- csrfField %>
+            <label for="ncase-svc"><%= tr('Servicio', 'Service') %></label>
+            <%- include('../partials/service-select', { id: 'ncase-svc', selected: '' }) %>
+            <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %><textarea name="description" rows="3" required minlength="10" maxlength="4000"></textarea></label>
+            <p class="hint"><%= tr('Como si lo hubiera enviado el cliente: precio publicado, su abogado o abogada, y un aviso sin detalles.', 'As if the client had sent it: published price, their lawyer, and a detail-free notice.') %></p>
+            <div><button class="btn btn-small" type="submit"><%= tr('Abrir el caso', 'Open the case') %></button></div>
+          </form>
+        </details>
         <ul class="ux5-minicases cl-cases">
           <% open.concat(done).forEach((c) => { %>
             <li class="ux5-turn-<%= c.turn %>"><a href="<%= c.href %>">

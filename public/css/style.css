@@ -6179,6 +6179,10 @@ body.sky-noche { background: linear-gradient(180deg, #e9ecf4 0, rgba(250, 247, 2
 .acct-close > summary { color: var(--muted); font-weight: 600; }
 .cl-close { border-left: 4px solid var(--gold); }
 .cl-close-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.cl-invite { border-left: 4px solid var(--teal); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.cl-invite p, .cl-invite form { margin: 0; }
+.cl-new { margin: 0.4rem 0 1.2rem; }
+.cl-newcase { margin: 0 0 1rem; }
 .cl-close-acts form { margin: 0; }
 
 /* The lawyer's "Fuera de la oficina hasta" note on their card */

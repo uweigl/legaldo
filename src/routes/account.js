@@ -29,6 +29,37 @@ r.post('/recuperar', (req, res) => {
   res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: true });
 });
 
+// ---------- an account a lawyer opened (src/invites.js) ----------
+r.get('/bienvenida/:token', (req, res) => {
+  res.set('Referrer-Policy', 'no-referrer');
+  const u = require('../invites').use(req.params.token);
+  if (!u) {
+    res.flash('error', 'Ese enlace ya se usó o venció. Ingrese con un código a su correo, o pídale a Juris otro enlace.', 'That link was already used or has expired. Sign in with a code sent to your email, or ask Juris for a new link.', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Melden Sie sich mit einem Code per E-Mail an, oder bitten Sie Juris um einen neuen Link.');
+    return res.redirect('/ingresar');
+  }
+  sec.destroySession(req, res);
+  sec.createSession(res, u.id);
+  res.redirect('/bienvenida');
+});
+const welcomeView = (req, res, status, errors) => res.status(status).render('welcome', { title: res.locals.tr('Le damos la bienvenida', 'Welcome', 'Willkommen'), errors });
+r.get('/bienvenida', (req, res) => {
+  if (!req.user) return res.redirect('/ingresar');
+  if (!req.user.terms_pending) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
+  welcomeView(req, res, 200, []);
+});
+r.post('/bienvenida', (req, res) => {
+  if (!req.user || !req.user.terms_pending) return res.redirect('/portal');
+  const password = String(req.body.password || '');
+  const errors = [];
+  res.locals.consentOn = req.body.consent === 'on';
+  if (req.body.consent !== 'on') errors.push({ field: 'consent', es: 'Para continuar, acepte la política de privacidad y los términos.', en: 'To continue, accept the privacy policy and terms.', de: 'Um fortzufahren, nehmen Sie die Datenschutzerklärung und die Nutzungsbedingungen an.' });
+  if (password && !pwRule.ok(password)) errors.push({ field: 'password', ...pwRule.message });
+  if (errors.length) return welcomeView(req, res, 400, errors);
+  run('UPDATE users SET terms_pending = 0' + (password ? ', password_hash = ?' : '') + ' WHERE id = ?', ...(password ? [sec.hashPassword(password), req.user.id] : [req.user.id]));
+  res.flash('ok', 'Listo. Esta es su Oficina Digital.', 'All set. This is your Digital Office.', 'Fertig. Das ist Ihr Digitales Büro.');
+  res.redirect('/portal');
+});
+
 // Sign in with a code: on /ingresar itself (src/routes/public.js, src/login-code.js).
 
 const findReset = (token) =>

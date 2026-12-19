@@ -3,6 +3,7 @@
 // sorted and exported.
 const express = require('express');
 const services = require('../../config/services');
+const cases = require('../cases');
 const firm = require('../../config/firm');
 const sec = require('../security');
 const { get, all, run, now } = require('../db');
@@ -718,7 +719,7 @@ r.get('/clientes', (req, res) => {
     reciente: (a, c) => (a.last < c.last ? 1 : a.last > c.last ? -1 : 0),
     nuevo: (a, c) => c.id - a.id,
   }[orden]);
-  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
+  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: {}, rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
 });
 
 // ---------- opinions: what clients said when their case was completed ----------
@@ -738,6 +739,50 @@ r.post('/opiniones/:id/atendida', (req, res) => {
   run('UPDATE case_feedback SET followed_at = ? WHERE id = ? AND followed_at IS NULL', now(), Number(req.params.id));
   res.flash('ok', 'Anotado: ya habló con el cliente.', 'Noted: you talked to the client.');
   res.redirect('/admin/opiniones');
+});
+
+// ---------- a client who called or came in: the lawyer opens the account (src/invites.js) ----------
+// The person gets a link to accept the terms (and choose a password if they want); with a service, their first
+// case is opened too, as if they had sent it, at the published price.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+r.post('/clientes/nuevo', (req, res) => {
+  const clean = (v, n) => String(v || '').trim().slice(0, n);
+  const v = { name: clean(req.body.name, 120), email: clean(req.body.email, 200).toLowerCase(), phone: clean(req.body.phone, 40),
+    country: require('../countries').valueOf(clean(req.body.country, 80)).slice(0, 80), lang: ['es', 'en', 'de'].includes(req.body.lang) ? req.body.lang : 'es' };
+  const sid = services.byId[req.body.service_id] ? req.body.service_id : null;
+  const desc = clean(req.body.description, 4000);
+  const fail = (es, en) => { res.flash('error', es, en); res.redirect('/admin/clientes#nuevo'); };
+  if (v.name.length < 3) return fail('Escriba el nombre completo del cliente. No se creó nada.', 'Enter the client’s full name. Nothing was created.');
+  if (!EMAIL_RE.test(v.email)) return fail('Escriba un correo válido: el cliente entra con él. No se creó nada.', 'Enter a valid email: the client signs in with it. Nothing was created.');
+  const had = get('SELECT id, role FROM users WHERE email = ?', v.email);
+  if (had) { res.flash('error', 'Ya hay una cuenta con ese correo. Ábrale el caso desde su página.', 'There is already an account with that email. Open the case from their page.'); return res.redirect(had.role === 'client' ? '/admin/clientes/' + had.id + '#nuevo-caso' : '/admin/clientes'); }
+  if (sid && desc.length < 10) return fail('Escriba en unas palabras lo que el cliente necesita, para abrir su caso. No se creó nada.', 'Write in a few words what the client needs, to open their case. Nothing was created.');
+  const id = require('../invites').create(req.user, v);
+  if (sid) cases.createCase({ id, email: v.email, name: v.name }, sid, desc, null, { notifyClient: false });
+  res.flash('ok', 'Cuenta creada. ' + v.name + ' recibió un enlace para entrar y aceptar los términos (vale 7 días).' + (sid ? ' Su caso ya está abierto.' : ''), 'Account created. ' + v.name + ' got a link to sign in and accept the terms (valid 7 days).' + (sid ? ' Their case is open.' : ''));
+  res.redirect('/admin/clientes/' + id);
+});
+
+r.post('/clientes/:id/invitacion', (req, res) => {
+  const u = get(`SELECT id, email, lang FROM users WHERE id = ? AND role = 'client' AND terms_pending = 1 AND closed_at IS NULL`, Number(req.params.id));
+  if (u) { require('../invites').send(u); res.flash('ok', 'Enlace enviado otra vez. El anterior ya no sirve.', 'Link sent again. The previous one no longer works.'); }
+  res.redirect('/admin/clientes/' + Number(req.params.id));
+});
+
+// "Abrir un caso para este cliente": the same as the client sending it (their lawyer, the published price, the
+// detail-free "case received" email).
+r.post('/clientes/:id/caso', (req, res) => {
+  const u = get(`SELECT id, email, name FROM users WHERE id = ? AND role = 'client' AND closed_at IS NULL`, Number(req.params.id));
+  if (!u) return res.redirect('/admin/clientes');
+  const sid = services.byId[req.body.service_id] ? req.body.service_id : null;
+  const desc = String(req.body.description || '').trim().slice(0, 4000);
+  if (!sid || desc.length < 10) {
+    res.flash('error', 'Elija el servicio y escriba en unas palabras lo que el cliente necesita. No se abrió nada.', 'Choose the service and write in a few words what the client needs. Nothing was opened.');
+    return res.redirect('/admin/clientes/' + u.id + '#nuevo-caso');
+  }
+  const id = cases.createCase(u, sid, desc);
+  res.flash('ok', 'Caso abierto. El cliente lo ve en su Oficina Digital y recibió un aviso sin detalles.', 'Case opened. The client sees it in their Digital Office and got a detail-free notice.');
+  res.redirect('/admin/casos/' + id);
 });
 
 // ---------- one client ----------
@@ -765,7 +810,7 @@ r.get('/clientes/:id', (req, res, next) => {
     fees[k].paid += t.paid; fees[k].open += t.open || 0; fees[k].checking = fees[k].checking || t.checking;
   }
   res.render('admin/client', {
-    title: u.name, u, cs, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
+    title: u.name, u, cs, services, messages, docs, nDocs, consultations, authorized, waiting, fees, team: lawyers(),
     refBy: require('../referrals').recommendedBy(u.id), companies: require('../companies').forUser(u.id), refs: require('../referrals').recommended(u.id),
     ...viewHelpers(res),
   });

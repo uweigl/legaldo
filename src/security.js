@@ -52,7 +52,7 @@ function destroySession(req, res) {
 function loadUser(req) {
   if (!req.cookies.sid) return null;
   const row = get(
-    `SELECT u.id, u.email, u.name, u.phone, u.country, u.role, u.lang, u.profile, u.currency, u.contact_pref, u.notice_prefs, u.passport_expires, u.cedula_expires, u.last_seen_at, u.prev_seen_at, u.close_requested_at,
+    `SELECT u.id, u.email, u.name, u.phone, u.country, u.role, u.lang, u.profile, u.currency, u.contact_pref, u.notice_prefs, u.passport_expires, u.cedula_expires, u.last_seen_at, u.prev_seen_at, u.close_requested_at, u.terms_pending,
             u.lawyer_id, (SELECT l.law_title FROM users l WHERE l.id = u.lawyer_id) AS lawyer_title
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ? AND s.expires_at > ?`,
@@ -106,6 +106,8 @@ function requireAuth(req, res, next) {
   if (!req.user && /^\/portal\/consulta(\?|$)/.test(req.originalUrl) && !/[?&]cambiar=/.test(req.originalUrl)) return res.redirect('/consulta' + req.originalUrl.slice('/portal/consulta'.length));
   if (!req.user && req.originalUrl.startsWith('/portal/consulta')) return res.redirect('/registro?next=' + encodeURIComponent(req.originalUrl));
   if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
+  // An account a lawyer opened (src/invites.js): the terms come first.
+  if (req.user.terms_pending && req.user.role === 'client') return res.redirect('/bienvenida');
   next();
 }
 

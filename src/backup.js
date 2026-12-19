@@ -38,7 +38,7 @@ function snapshot() {
   const file = path.join(DATA_DIR, `backup-${process.pid}-${Date.now()}.db`);
   db.exec(`VACUUM INTO '${file.replace(/'/g, "''")}'`);
   const copy = new DatabaseSync(file);
-  for (const t of ['sessions', 'login_codes']) { try { copy.exec(`DELETE FROM ${t}`); } catch { /* table not there */ } }
+  for (const t of ['sessions', 'login_codes', 'password_resets', 'email_changes', 'invites']) { try { copy.exec(`DELETE FROM ${t}`); } catch { /* table not there */ } }
   copy.exec('VACUUM');
   copy.close();
   return file;

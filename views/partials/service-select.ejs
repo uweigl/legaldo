@@ -1,0 +1,5 @@
+<%# Every offered service, grouped by area (Despacho forms). Locals: id, selected (a service id or ''). %>
+<select id="<%= id %>" name="service_id"<%= locals.optional ? '' : ' required' %>>
+  <% if (!selected) { %><option value=""><%= tr('Elija el servicio…', 'Choose the service…') %></option><% } %>
+  <% services.areas.forEach((a) => { const xs = services.list.filter((s) => s.area === a.id); if (!xs.length) return; %><optgroup label="<%= L(a.name) %>"><% xs.forEach((s) => { %><option value="<%= s.id %>"<%= s.id === selected ? ' selected' : '' %>><%= L(s.name) %></option><% }) %></optgroup><% }) %>
+</select>

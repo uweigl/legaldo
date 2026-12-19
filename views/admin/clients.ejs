@@ -2,6 +2,23 @@
 <section class="wrap section ux5 ux5-clients">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1>👥 <%= tr('Clientes', 'Clients') %> <span class="count"><%= total %></span></h1>
+  <details class="fold cl-new" id="nuevo">
+    <summary><%= tr('＋ Nuevo cliente (llamó o vino a la oficina)', '＋ New client (called or came to the office)') %></summary>
+    <form method="post" action="/admin/clientes/nuevo" class="stack">
+      <%- csrfField %>
+      <label><%= tr('Nombre completo', 'Full name') %><input name="name" required minlength="3" maxlength="120" autocomplete="off"></label>
+      <label><%= tr('Correo (con él entra a su Oficina Digital)', 'Email (they sign in with it)') %><input name="email" type="email" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label><%= tr('Teléfono', 'Phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="phone" type="tel" maxlength="40" autocomplete="off"></label>
+      <label><%= tr('País donde vive', 'Country of residence') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="country" maxlength="80" autocomplete="off"></label>
+      <label><%= tr('Idioma de sus correos', 'Language of their emails') %>
+        <select name="lang"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+      <label><%= tr('Su primer caso', 'Their first case') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span>
+        <%- include('../partials/service-select', { id: 'nc-svc', selected: '', optional: true }) %></label>
+      <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %> <span class="optional"><%= tr('(si eligió un servicio)', '(if you chose a service)') %></span><textarea name="description" rows="3" maxlength="4000"></textarea></label>
+      <p class="hint"><%= tr('Recibe un correo con un enlace (7 días) para entrar, aceptar la política de privacidad y los términos y, si quiere, elegir una contraseña. Usted queda como su abogado o abogada. El caso, si lo abre, tiene el precio publicado del servicio.', 'They get an email with a link (7 days) to sign in, accept the privacy policy and terms and, if they like, choose a password. You become their lawyer. The case, if you open one, has the service’s published price.') %></p>
+      <div><button class="btn btn-small" type="submit"><%= tr('Crear la cuenta y enviar el enlace', 'Create the account and send the link') %></button></div>
+    </form>
+  </details>
   <% if (!total) { %>
     <div class="panel empty-state"><img class="illus" src="/img/ilustracion-distancia.svg" alt="" width="480" height="320"><p><%= tr('Aún no hay clientes registrados.', 'No clients registered yet.') %></p></div>
   <% } else { %>
