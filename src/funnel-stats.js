@@ -10,7 +10,7 @@ const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegra
 
 function count(req, step, serviceId) {
   if (!STEPS.includes(step) || req.method !== 'GET') return;
-  if (req.user && req.user.role === 'admin') return;
+  if (req.replayView || (req.user && req.user.role === 'admin')) return;
   const ua = String(req.get('user-agent') || '');
   if (!ua || BOT.test(ua)) return;
   const lang = ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es';

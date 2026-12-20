@@ -611,6 +611,18 @@ r.get('/estadisticas', (req, res) => {
     ...viewHelpers(res),
   });
 });
+// Watching one recording of a public page (src/replays.js, public/js/replay-play.js).
+r.get('/estadisticas/grabacion/:id.json', (req, res, next) => {
+  const rp = require('../replays').one(Number(req.params.id));
+  if (!rp) return next();
+  res.set('Cache-Control', 'no-store').json({ id: rp.id, page: rp.page, lang: rp.lang || 'es', w: rp.w, h: rp.h, ms: rp.ms, events: rp.events });
+});
+r.get('/estadisticas/grabacion/:id', (req, res, next) => {
+  const rp = require('../replays').one(Number(req.params.id));
+  if (!rp) return next();
+  delete rp.events;
+  res.render('admin/replay', { title: res.locals.tr('Grabación', 'Recording'), rp, ...viewHelpers(res) });
+});
 // One visitor profile's visits (src/visitor-profiles.js).
 // A client asked for their visit history to be deleted.
 r.post('/clientes/:id/historial-visitas/borrar', (req, res) => {
@@ -622,7 +634,8 @@ r.post('/clientes/:id/historial-visitas/borrar', (req, res) => {
 r.get('/estadisticas/perfil/:id', (req, res, next) => {
   const t = require('../visitor-profiles').timeline(Number(req.params.id));
   if (!t) return next();
-  res.render('admin/stat-profile', { title: res.locals.tr('Perfil de visitas', 'Visit profile'), t, S: statHelpers(res), ...viewHelpers(res) });
+  const recs = require('../replays').forProfile(t.profile.id);
+  res.render('admin/stat-profile', { title: res.locals.tr('Perfil de visitas', 'Visit profile'), t, recs, S: statHelpers(res), ...viewHelpers(res) });
 });
 r.post('/estadisticas/metas', (req, res) => {
   const st = require('../site-stats');

@@ -30,7 +30,7 @@ function sourceOf(req) {
 
 // Middleware: the first source wins and is kept until an account is created (or 30 days).
 function mark(req, res, next) {
-  if (req.method === 'GET' && !req.user && !(req.cookies && req.cookies[COOKIE])) {
+  if (req.method === 'GET' && !req.user && !req.replayView && !(req.cookies && req.cookies[COOKIE])) {
     const ua = String(req.get('user-agent') || '');
     const src = ua && !BOT.test(ua) ? sourceOf(req) : '';
     if (src) res.cookie(COOKIE, src, require('./security').cookieOpts({ maxAge: DAYS * 864e5 }));

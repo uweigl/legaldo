@@ -5978,7 +5978,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 }
 
 /* Long lists: the browser lays out only the areas near the screen (catalog, area pages, the intake's service picker) */
-.cat-area, .pk .pk-group { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+.cat-area, .pk .pk-group { content-visibility: auto; contain-intrinsic-block-size: auto 640px; }
 /* Off-screen endless animations pause (public/js/app.js, "Endless animations rest") */
 .anim-off, .anim-off * { animation-play-state: paused !important; }
 
@@ -6370,3 +6370,20 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .cl-arr li strong { overflow-wrap: anywhere; min-width: 0; }
 .cl-arr-h { font-size: 0.95rem; margin: 0.9rem 0 0.3rem; }
 .cl-arr-pages { margin: 0; padding-left: 1.3rem; font-size: 0.9rem; }
+/* Recording player (views/admin/replay.ejs, public/js/replay-play.js): the page in a frame scaled to fit, the pointer
+   and taps drawn over it. Sizes and positions are set by the script through the CSSOM. */
+.rp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 0.7rem; }
+.rp-controls input[type=range] { flex: 1 1 12rem; min-width: 0; }
+.rp-speed { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; white-space: nowrap; }
+.rp-time { font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.rp-stage { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #eef1f4; max-width: 100%; min-height: 8rem; }
+.rp-box { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.rp-box iframe { display: block; border: 0; pointer-events: none; background: #fff; }
+.rp-cursor { position: absolute; left: 0; top: 0; width: 16px; height: 22px; margin: -1px 0 0 -1px; background: #10222a; clip-path: polygon(0 0, 0 78%, 26% 60%, 44% 100%, 58% 94%, 40% 56%, 72% 56%); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); pointer-events: none; transition: transform 80ms linear; z-index: 2; }
+.rp-taps { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.rp-tap { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d4a017; animation: rp-tap 0.7s ease-out forwards; }
+@keyframes rp-tap { from { opacity: 1; scale: 0.4; } to { opacity: 0; scale: 1.6; } }
+.rp-typing { min-height: 1.4em; margin-top: 0.4rem; }
+.rp-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; overflow-wrap: anywhere; }
+.vp-recs { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: 0.9rem; }
+.vp-recs a { overflow-wrap: anywhere; }

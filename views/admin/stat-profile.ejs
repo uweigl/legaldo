@@ -10,6 +10,7 @@
     <span>📅 <%= tr('Primera visita', 'First visit') %> <%= fmtDate(p.created_at) %></span>
     <span>🧭 <%= p.first_src || tr('directo', 'direct') %><%= p.first_camp ? ' / ' + p.first_camp : '' %></span>
     <span>👀 <%= p.visits === 1 ? tr('1 visita', '1 visit') : tr(p.visits + ' visitas', p.visits + ' visits') %></span>
+    <% if (recs.length) { %><span>➤ <a href="/admin/estadisticas/grabacion/<%= recs[0].id %>?seguir=1"><%= tr('Ver todas sus grabaciones seguidas', 'Watch all their recordings in a row') %></a></span><% } %>
     <% if (p.user_id) { %><span>👤 <a href="/admin/clientes/<%= p.user_id %>"><%= tr('Ver la ficha del cliente', 'Open the client page') %></a></span><% } %>
   </p>
   <% if (!t.visits.length) { %><p class="hint"><%= tr('El detalle de las visitas ya se borró (90 días).', 'The visit details have been deleted (90 days).') %></p><% } %>
@@ -21,11 +22,14 @@
       <% if (v.pages.length) { %>
       <ol class="vp-pages"><% v.pages.forEach((pg) => { %><li><span class="st-path"><%= pg.path %></span><% if (pg.secs != null) { %> <span class="hint"><%= pg.secs < 60 ? pg.secs + ' s' : Math.round(pg.secs / 60) + ' min' %><%= pg.scroll != null ? ' · ' + pg.scroll + '%' : '' %></span><% } %></li><% }) %></ol>
       <% } %>
+      <% const vr = recs.filter((r) => r.visit === v.n); if (vr.length) { %>
+      <ul class="vp-recs"><% vr.forEach((r) => { %><li><a href="/admin/estadisticas/grabacion/<%= r.id %>">➤ <%= r.page %> (<%= Math.floor(r.ms / 60000) %>:<%= String(Math.round(r.ms / 1000) % 60).padStart(2, '0') %>)</a></li><% }) %></ul>
+      <% } %>
       <% if (v.searches.length) { %><p>🔎 <%= v.searches.join(' · ') %></p><% } %>
       <% if (v.goals.length) { %><p>✅ <%= v.goals.map((g) => goalName[g] || g).join(' · ') %></p><% } %>
     </li>
     <% }) %>
   </ol>
-  <p class="hint"><%= tr('Un navegador, por su código al azar: sin dirección IP. Dentro de la Oficina Digital solo se anota «/portal». El detalle se borra a los 90 días.', 'One browser, by its random code: no IP address. Inside the Digital Office only “/portal” is noted. The detail is deleted after 90 days.') %></p>
+  <p class="hint"><%= tr('Un navegador, por su código al azar: sin dirección IP. Dentro de la Oficina Digital solo se anota «/portal» y no se graba. El detalle se borra a los 90 días; las grabaciones, a los 30.', 'One browser, by its random code: no IP address. Inside the Digital Office only “/portal” is noted and nothing is recorded. The detail is deleted after 90 days; recordings after 30.') %></p>
 </section>
 <%- include('../partials/bottom') %>

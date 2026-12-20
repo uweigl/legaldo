@@ -169,7 +169,7 @@ function countRobot(req, res, ua) {
 
 // Middleware: once a page has gone out, count it.
 function track(req, res, next) {
-  if (req.method !== 'GET' || /^\/admin(\/|$)/.test(req.path) || (req.user && req.user.role === 'admin')) return next();
+  if (req.method !== 'GET' || req.replayView || /^\/admin(\/|$)/.test(req.path) || (req.user && req.user.role === 'admin')) return next();
   const raw = String(req.get('user-agent') || '');
   if (raw && BOT.test(raw)) { countRobot(req, res, raw); return next(); }
   if (SKIP.test(req.path)) return next();
@@ -202,7 +202,9 @@ function track(req, res, next) {
     add(day, 'hour', drClock());
     visitPage(req, who, p, day);
     const v = visits.get(who);
-    require('./visitor-profiles').page(req, p, { src: v && v.src, camp: v && v.camp, device: device(ua), lang: req.lang });   // only with a yes
+    // The service this page is about (a service page, or the intake with one chosen): the profile's interests.
+    const sm = /^\/servicios\/([\w-]+)$/.exec(req.path), svc = sm ? sm[1] : /^\/empezar(\/|$)/.test(req.path) ? String(req.query.servicio || '') : '';
+    require('./visitor-profiles').page(req, p, { src: v && v.src, camp: v && v.camp, device: device(ua), lang: req.lang, service: svc });
     if (/^\/empezar(\/|$)/.test(req.path)) goal(req, 'intake');
     live.set(who, { at: Date.now(), page: p });
     add(day, 'lang', ['es', 'en', 'de'].includes(req.lang) ? req.lang : 'es');

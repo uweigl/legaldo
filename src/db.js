@@ -391,6 +391,30 @@ db.exec('CREATE INDEX IF NOT EXISTS visitor_events_profile ON visitor_events (pr
 db.exec('CREATE INDEX IF NOT EXISTS visitor_events_at ON visitor_events (at)');
 db.exec('CREATE INDEX IF NOT EXISTS visitor_profiles_user ON visitor_profiles (user_id)');
 db.exec('CREATE INDEX IF NOT EXISTS visitor_profiles_last ON visitor_profiles (last_at)');
+// Recordings of how a visitor used one public page (src/replays.js): pointer, scroll, taps, which field was typed in and
+// how many characters (never the text). Kept 30 days.
+db.exec(`CREATE TABLE IF NOT EXISTS visitor_replays (
+  id INTEGER PRIMARY KEY,
+  profile_id INTEGER NOT NULL REFERENCES visitor_profiles(id) ON DELETE CASCADE,
+  rid TEXT NOT NULL UNIQUE,
+  visit INTEGER NOT NULL,
+  page TEXT NOT NULL,
+  lang TEXT,
+  w INTEGER, h INTEGER,
+  started_at TEXT NOT NULL,
+  last_at TEXT NOT NULL,
+  ms INTEGER NOT NULL DEFAULT 0,
+  n INTEGER NOT NULL DEFAULT 0,
+  bytes INTEGER NOT NULL DEFAULT 0
+)`);
+db.exec(`CREATE TABLE IF NOT EXISTS replay_chunks (
+  replay_id INTEGER NOT NULL REFERENCES visitor_replays(id) ON DELETE CASCADE,
+  seq INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  PRIMARY KEY (replay_id, seq)
+)`);
+db.exec('CREATE INDEX IF NOT EXISTS visitor_replays_profile ON visitor_replays (profile_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS visitor_replays_last ON visitor_replays (last_at)');
 // The plan of a case: steps the lawyer writes and ticks; the client sees them on the case page.
 db.exec(`CREATE TABLE IF NOT EXISTS case_steps (
   id INTEGER PRIMARY KEY,

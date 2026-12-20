@@ -26,7 +26,7 @@ const tokenOf = (req) => { const v = String((req.cookies && req.cookies[COOKIE])
 
 // Middleware: every visitor's browser gets its random ID on the first page (not robots, not lawyers).
 function mark(req, res, next) {
-  if (req.method === 'GET' && !isLawyer(req) && human(req) && !tokenOf(req) && !/^\/(admin|salud|metricas-web|sw\.js)(\/|$)|\.[a-z0-9]{2,5}$/i.test(req.path)) {
+  if (req.method === 'GET' && !req.replayView && !isLawyer(req) && human(req) && !tokenOf(req) && !/^\/(admin|salud|metricas-web|sw\.js)(\/|$)|\.[a-z0-9]{2,5}$/i.test(req.path)) {
     const token = crypto.randomBytes(16).toString('base64url').slice(0, 22);
     res.cookie(COOKIE, token, require('./security').cookieOpts({ maxAge: COOKIE_DAYS * 864e5 }));
     req.cookies[COOKIE] = token;
@@ -70,6 +70,8 @@ function page(req, p, info = {}) {
       info.src || 'direct', info.camp || null, p || null, info.device || null, info.lang || null, pr.id);
   }
   let added = 0;
+  if (info.service && require('../config/services').allById[info.service] &&
+      !get("SELECT 1 FROM visitor_events WHERE profile_id = ? AND visit = ? AND kind = 'service' AND key = ?", pr.id, pr.visits, info.service)) event(pr, 'service', info.service);
   if (p) {
     const last = get("SELECT key FROM visitor_events WHERE profile_id = ? AND visit = ? AND kind = 'page' ORDER BY id DESC LIMIT 1", pr.id, pr.visits);
     if (!last || last.key !== p) { event(pr, 'page', p); added = 1; }
@@ -82,6 +84,12 @@ function read(req, p, secs, scroll) {
   if (!p || p === '/portal') return;
   const pr = profileOf(req);
   if (pr && pr.visits) event(pr, 'read', p, { secs, scroll: Number.isFinite(scroll) ? scroll : null });
+}
+
+// A Leo chat this browser started: the profile points at it, so the lawyer can read it from the timeline.
+function leoChat(req, chatId) {
+  const pr = profileOf(req);
+  if (pr && pr.visits && chatId) event(pr, 'leo_chat', String(chatId));
 }
 
 // Words searched in the site's search box (already cleaned by site-stats.searched), or the result opened.
@@ -191,4 +199,4 @@ function report(days) {
   };
 }
 
-module.exports = { COOKIE, KEEP_DAYS, mark, forgetUser, page, read, search, goal, link, prune, forUser, timeline, report };
+module.exports = { COOKIE, KEEP_DAYS, mark, forgetUser, page, read, search, goal, leoChat, link, prune, forUser, timeline, report, profileOf, tokenOf };

@@ -93,6 +93,12 @@ app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use((req, res, next) => {
   req.cookies = sec.parseCookies(req.headers.cookie);
   req.user = sec.loadUser(req);
+  // A lawyer watching a visitor's recording (Estadísticas → Perfiles, src/replays.js): the player frames the public page
+  // as a signed-out visitor sees it. Nothing is counted, no cookie is given, and only our own pages may frame it.
+  if (req.user && req.user.role === 'admin' && req.method === 'GET' && req.query.grabacion === '1' && !/^\/(admin|portal|cuenta|sala)(\/|$)/.test(req.path)) {
+    req.replayView = true; req.user = null; res.locals.replayView = true;
+    res.set({ 'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'", 'X-Frame-Options': 'SAMEORIGIN', 'X-Robots-Tag': 'noindex' });
+  }
   // A visit starts after 30 quiet minutes; the previous visit's time is what "since your last visit" compares against.
   if (req.user) {
     const quiet = req.user.last_seen_at ? Date.now() - Date.parse(req.user.last_seen_at) : Infinity;
@@ -202,6 +208,9 @@ app.use(require('./src/visitor-profiles').mark);   // each visitor's random ID (
 app.use(require('./src/site-stats').track);   // Estadísticas: anonymous counts per day
 // Page speed and reading from visitors' browsers (public/js/app.js, sendBeacon): numbers only, before the CSRF check
 // because a beacon carries no form token; the worst a forged one can do is nudge a count.
+// Recordings of how a visitor used a public page (public/js/replay.js → src/replays.js), also before the CSRF check:
+// sent by sendBeacon, tied to the browser's own visitor-profile cookie, every event checked again on our side.
+app.post('/grabacion', express.text({ type: 'text/plain', limit: '256kb' }), (req, res) => { if (!sec.rateLimited('rec:' + req.ip, 3000, 3600e3)) require('./src/replays').save(req, req.body); res.status(204).end(); });
 app.post('/metricas-web', (req, res) => { if (!sec.rateLimited('vitals:' + req.ip, 300, 3600e3)) require('./src/site-stats').vital(req); res.status(204).end(); });
 app.use(sec.csrfProtect);
 

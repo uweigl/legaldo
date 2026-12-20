@@ -20,6 +20,7 @@ r.post('/leo-chat', (req, res) => {
     const made = chats.start({ userId: req.user && req.user.role === 'client' ? req.user.id : null, lang, page: req.body.page });
     token = made.token; chat = chats.byToken(token);
     require('../site-stats').goal(req, 'leo');
+    require('../visitor-profiles').leoChat(req, made.id);   // the profile's timeline links to this chat
   }
   chats.add(chat, lines, req.user && req.user.role === 'client' ? req.user.id : null);
   res.json({ ok: true, t: token || undefined });

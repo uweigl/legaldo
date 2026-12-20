@@ -1,0 +1,41 @@
+<%- include('../partials/top') %>
+<%# One recording (src/replays.js): the public page as a signed-out visitor sees it, in a frame without scripts, with the
+    visitor's pointer, taps, scrolling, folds and typing (as dots: the text is never recorded) played over it by
+    public/js/replay-play.js. %>
+<% const secs = Math.round(rp.ms / 1000), len = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
+   const devName = { phone: tr('teléfono', 'phone'), tablet: 'tablet', computer: tr('computadora', 'computer') }; %>
+<section class="wrap section rp-page">
+  <p><a href="/admin/estadisticas/perfil/<%= rp.profile_id %>">← <%= rp.user_name || tr('Visitante ' + rp.profile_id, 'Visitor ' + rp.profile_id) %></a></p>
+  <h1><%= rp.page %></h1>
+  <p class="cl-facts ux6-who">
+    <span>📅 <%= fmtDateTime(rp.started_at) %></span>
+    <span>⏱ <%= len %></span>
+    <% if (rp.w) { %><span>🖥 <%= rp.w %> × <%= rp.h %><%= rp.device ? ' · ' + (devName[rp.device] || rp.device) : '' %></span><% } %>
+    <span><%= tr('Visita', 'Visit') %> <%= rp.visit %></span>
+  </p>
+  <div class="rp-player" data-replay="/admin/estadisticas/grabacion/<%= rp.id %>.json">
+    <div class="rp-controls">
+      <button type="button" class="btn btn-small" data-rp-play><%= tr('Reproducir', 'Play') %></button>
+      <label class="rp-speed"><%= tr('Velocidad', 'Speed') %>
+        <select data-rp-speed><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+      <label class="check rp-skip"><input type="checkbox" data-rp-skip checked> <span><%= tr('Saltar pausas', 'Skip pauses') %></span></label>
+      <input type="range" min="0" max="<%= rp.ms %>" value="0" step="100" data-rp-seek aria-label="<%= tr('Posición', 'Position') %>">
+      <span class="rp-time" data-rp-time>0:00 / <%= len %></span>
+    </div>
+    <div class="rp-stage" data-rp-stage>
+      <div class="rp-box" data-rp-box>
+        <iframe data-rp-frame sandbox="allow-same-origin" title="<%= tr('Página grabada', 'Recorded page') %>" data-src="<%= rp.page %><%= rp.page.includes('?') ? '&' : '?' %>grabacion=1&amp;hl=<%= rp.lang || 'es' %>"></iframe>
+        <div class="rp-cursor" data-rp-cursor hidden></div>
+        <div class="rp-taps" data-rp-taps></div>
+      </div>
+    </div>
+    <p class="rp-typing hint" data-rp-typing aria-live="polite"></p>
+  </div>
+  <p class="rp-nav">
+    <% if (rp.prev) { %><a href="/admin/estadisticas/grabacion/<%= rp.prev.id %>">← <%= rp.prev.page %></a><% } %>
+    <% if (rp.next) { %><a href="/admin/estadisticas/grabacion/<%= rp.next.id %>" data-rp-next><%= rp.next.page %> →</a><% } %>
+  </p>
+  <p class="hint"><%= tr('Lo escrito se ve como puntos: solo se graba cuántos caracteres hay en cada campo, nunca el texto (en una contraseña, ni eso). Menús, búsquedas y el chat de Leo no se repiten; la página se muestra como es hoy. Fuera de la Oficina Digital. Se borra a los 30 días.', 'Typing shows as dots: only how many characters are in each field is recorded, never the text (for a password, not even that). Menus, searches and the Leo chat are not replayed; the page shows as it is today. Not in the Digital Office. Deleted after 30 days.') %></p>
+</section>
+<script src="<%= locals.asset ? asset('/js/replay-play.js') : '/js/replay-play.js' %>" defer></script>
+<%- include('../partials/bottom') %>
