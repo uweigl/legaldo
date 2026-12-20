@@ -1,8 +1,8 @@
-# Deploys LegalDO to Fly.io (app legaldo-rd, region iad) on every push to main.
-# Needs one repository secret: FLY_API_TOKEN (an org token: `fly tokens create org personal`).
-# The first run creates the app and the volume. Optional secrets ADMIN_EMAIL and ADMIN_PASSWORD
-# create the lawyer's account on first start (passed to Fly as Fly secrets). No preview password:
-# NOINDEX in fly.toml keeps search engines out.
+# Deploys Juris to Fly.io (app legaldo-rd, region iad, live at https://juris.do) on every push to main,
+# once the tests pass. Needs one repository secret: FLY_API_TOKEN (a deploy token for this app:
+# `fly tokens create deploy -a legaldo-rd`; the owner saves it in GitHub, it never goes in the repo).
+# Without it the run only says so and deploys nothing. Optional secrets ADMIN_EMAIL and ADMIN_PASSWORD
+# create the lawyer's account on first start (passed to Fly as Fly secrets).
 name: Deploy to Fly.io
 
 on:
@@ -43,6 +43,18 @@ jobs:
       - uses: actions/checkout@v4
         if: env.FLY_API_TOKEN != ''
 
+      - uses: actions/setup-node@v4
+        if: env.FLY_API_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Tests (nothing is deployed if one fails)
+        if: env.FLY_API_TOKEN != ''
+        run: |
+          npm ci
+          npm test
+
       - uses: superfly/flyctl-actions/setup-flyctl@master
         if: env.FLY_API_TOKEN != ''
 
@@ -60,7 +72,7 @@ jobs:
         if: env.FLY_API_TOKEN != '' && env.ADMIN_EMAIL != '' && env.ADMIN_PASSWORD != ''
         run: flyctl secrets set ADMIN_EMAIL="$ADMIN_EMAIL" ADMIN_PASSWORD="$ADMIN_PASSWORD" --app "$APP" --stage
 
-      - name: No password on the preview (search engines are kept out by NOINDEX in fly.toml)
+      - name: No password on the site (it is public)
         if: env.FLY_API_TOKEN != ''
         run: |
           if flyctl secrets list --app "$APP" | grep -q PREVIEW_PASSWORD; then
@@ -91,7 +103,7 @@ jobs:
         if: env.FLY_API_TOKEN != ''
         run: |
           for i in $(seq 1 20); do
-            if curl -fsS "https://$APP.fly.dev/salud"; then echo; exit 0; fi
+            if curl -fsS "https://juris.do/salud"; then echo; exit 0; fi
             sleep 6
           done
-          echo "::error::https://$APP.fly.dev/salud did not answer"; exit 1
+          echo "::error::https://juris.do/salud did not answer"; exit 1
