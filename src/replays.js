@@ -2,21 +2,37 @@
 // public/js/replay.js sends, every few seconds and when the page is left, a list of small events:
 //   [t, 'v', width, height]      the window's size            [t, 's', y]              how far down the page
 //   [t, 'm', x, y]               the pointer (page coords)     [t, 'c', x, y]           a tap or click
-//   [t, 'f', field] / 'b'        a field got / lost focus      [t, 'k', field, length]  typing: how many characters
+//   [t, 'f', field] / 'b'        a field got / lost focus
+//   [t, 'y', field, start, removed, text]   typing: the text put in at start, replacing `removed` characters
+//                                (removed -1: the field's whole text, sent the first time it changes)
+//   [t, 'k', field, length]      something typed where the text is not read: -1 for passwords and sign-in codes
+//                                (older recordings: every field, by its length)
 //   [t, 'x', field, value]       a box ticked, a choice made (0/1 or the option's index)
 //   [t, 'd', index, open]        a fold (<details>) opened or closed
-// A field is "<form index>:<name>" (radio "name=value"): names the firm wrote, never what was typed. A password's length
-// is not kept either (-1). Only public pages, only a browser with a visitor profile (src/visitor-profiles.js), never
-// lawyers. Every event is checked and written again here; nothing the browser sent is stored as it came.
+//   [t, 'a', path, tag, attr, v] the page's script changed the class, hidden or CSS order of an element the server sent
+//                                (path "r.1.0.3": its position among the elements the server sent)
+//   [t, 'T', path, tag, text]    the page's script set the text of an element that holds only text ("21 resultados")
+//   [t, 'o', path, tag, [i…]]    the page's script put an element's children in a new order (by their place as sent;
+//                                one left out was taken off the page)
+//   [t, 'S', path, top, left]    a box inside the page scrolled
+//   [t, 't', visible]            the tab went to the background (0) or came back (1)
+// A field is "<form index>:<name or id>" (radio "name=value"; 99 = outside a form). What is typed is kept (the owner's
+// choice; /privacidad#grabacion says so); passwords and sign-in codes never leave the browser.
+// Only public pages, only a browser with a visitor profile (src/visitor-profiles.js), never lawyers.
+// Every event is checked and written again here; nothing the browser sent is stored as it came.
 // Deleted after 30 days, and with the profile.
 const { get, all, run } = require('./db');
 
 const KEEP_DAYS = 30;
-const MAX_BYTES = 600 * 1024;   // per page view
+const MAX_BYTES = 1500 * 1024;   // per page view (a catalog search moves hundreds of rows)
 const MAX_CHUNKS = 400;
 const RID = /^[A-Za-z0-9_-]{16,32}$/;
 const FIELD = /^\d{1,2}:[\w.[\]-]{1,40}(=[\w .@-]{0,40})?$/;
+const PATH = /^r(\.\d{1,4}){0,60}$/;
+const MAX_TEXT = 5000;
 const int = (v, lo, hi) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+
+const okPath = (e) => typeof e[2] === 'string' && e[2].length <= 200 && PATH.test(e[2]) && typeof e[3] === 'string' && /^[a-z][a-z0-9-]{0,20}$/.test(e[3]);
 
 function clean(e) {
   if (!Array.isArray(e) || e.length < 2) return null;
@@ -31,6 +47,26 @@ function clean(e) {
     case 'k': { const n = int(e[3], -1, 5000); return typeof e[2] === 'string' && FIELD.test(e[2]) && n != null ? [t, k, e[2], n] : null; }
     case 'x': { const v = int(e[3], 0, 500); return typeof e[2] === 'string' && FIELD.test(e[2]) && v != null ? [t, k, e[2], v] : null; }
     case 'd': { const i = int(e[2], 0, 500), o = e[3] ? 1 : 0; return i == null ? null : [t, k, i, o]; }
+    case 'y': {
+      const s = int(e[3], 0, 100000), r = int(e[4], -1, 100000);
+      if (typeof e[2] !== 'string' || !FIELD.test(e[2]) || s == null || r == null || typeof e[5] !== 'string') return null;
+      return [t, k, e[2], s, r, e[5].replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, MAX_TEXT)];
+    }
+    case 'a': {
+      if (typeof e[2] !== 'string' || e[2].length > 200 || !PATH.test(e[2]) || typeof e[3] !== 'string' || !/^[a-z][a-z0-9-]{0,20}$/.test(e[3])) return null;
+      if (e[4] === 'class') return typeof e[5] === 'string' ? [t, k, e[2], e[3], 'class', e[5].replace(/[^\w :-]/g, '').slice(0, 300)] : null;
+      if (e[4] === 'hidden') return [t, k, e[2], e[3], 'hidden', e[5] ? 1 : 0];
+      if (e[4] === 'order') { if (e[5] === '') return [t, k, e[2], e[3], 'order', '']; const o = int(e[5], -100000, 100000); return o == null ? null : [t, k, e[2], e[3], 'order', String(o)]; }
+      return null;
+    }
+    case 'S': { const a = int(e[3], 0, 200000), b = int(e[4], 0, 200000); return typeof e[2] === 'string' && e[2].length <= 200 && PATH.test(e[2]) && a != null && b != null ? [t, k, e[2], a, b] : null; }
+    case 't': return [t, k, e[2] ? 1 : 0];
+    case 'T': return okPath(e) && typeof e[4] === 'string' ? [t, k, e[2], e[3], e[4].replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, 300)] : null;
+    case 'o': {
+      if (!okPath(e) || !Array.isArray(e[4]) || e[4].length > 2000) return null;
+      const order = e[4].map((i) => int(i, 0, 5000));
+      return order.includes(null) ? null : [t, k, e[2], e[3], order];
+    }
     default: return null;
   }
 }
@@ -82,7 +118,10 @@ function one(id) {
   events.sort((a, b) => a[0] - b[0]);
   const prev = get('SELECT id, page FROM visitor_replays WHERE profile_id = ? AND id < ? AND n > 0 ORDER BY id DESC LIMIT 1', rp.profile_id, id) || null;
   const next = get('SELECT id, page FROM visitor_replays WHERE profile_id = ? AND id > ? AND n > 0 ORDER BY id LIMIT 1', rp.profile_id, id) || null;
-  return { ...rp, events, prev, next };
+  // The Leo chats of the same visit: the chat's messages are drawn by script, so the player links to them instead.
+  const chats = all("SELECT DISTINCT key FROM visitor_events WHERE profile_id = ? AND visit = ? AND kind = 'leo_chat'", rp.profile_id, rp.visit)
+    .map((c) => Number(c.key)).filter((n) => n > 0);
+  return { ...rp, events, prev, next, chats };
 }
 
 function prune() {

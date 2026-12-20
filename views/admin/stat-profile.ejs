@@ -26,6 +26,8 @@
       <ul class="vp-recs"><% vr.forEach((r) => { %><li><a href="/admin/estadisticas/grabacion/<%= r.id %>">➤ <%= r.page %> (<%= Math.floor(r.ms / 60000) %>:<%= String(Math.round(r.ms / 1000) % 60).padStart(2, '0') %>)</a></li><% }) %></ul>
       <% } %>
       <% if (v.searches.length) { %><p>🔎 <%= v.searches.join(' · ') %></p><% } %>
+      <% if (v.services.length) { %><p>📌 <%= tr('Miró', 'Looked at') %>: <% v.services.forEach((s, i) => { %><%= i ? ' · ' : '' %><a href="/servicios/<%= s.id %>"><%= tr(s.name.es, s.name.en) %></a><% }) %></p><% } %>
+      <% if (v.chats.length) { %><p>💬 <% v.chats.forEach((c, i) => { %><%= i ? ' · ' : '' %><a href="/admin/leo/<%= c %>"><%= tr('Leer el chat con Leo', 'Read the Leo chat') %></a><% }) %></p><% } %>
       <% if (v.goals.length) { %><p>✅ <%= v.goals.map((g) => goalName[g] || g).join(' · ') %></p><% } %>
     </li>
     <% }) %>

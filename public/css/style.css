@@ -6384,6 +6384,8 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .rp-tap { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d4a017; animation: rp-tap 0.7s ease-out forwards; }
 @keyframes rp-tap { from { opacity: 1; scale: 0.4; } to { opacity: 0; scale: 1.6; } }
 .rp-typing { min-height: 1.4em; margin-top: 0.4rem; }
+.rp-note { min-height: 1.4em; margin: 0.2rem 0 0; color: var(--accent-ink, #7a4b00); font-weight: 600; }
+.rp-note:empty { display: none; }
 .rp-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; overflow-wrap: anywhere; }
 .vp-recs { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: 0.9rem; }
 .vp-recs a { overflow-wrap: anywhere; }

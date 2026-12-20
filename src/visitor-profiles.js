@@ -151,13 +151,15 @@ function timeline(id) {
   if (!p) return null;
   const visits = new Map();
   for (const e of all('SELECT * FROM visitor_events WHERE profile_id = ? ORDER BY id', id)) {
-    if (!visits.has(e.visit)) visits.set(e.visit, { n: e.visit, at: e.at, src: '', camp: '', device: '', lang: '', pages: [], searches: [], goals: [] });
+    if (!visits.has(e.visit)) visits.set(e.visit, { n: e.visit, at: e.at, src: '', camp: '', device: '', lang: '', pages: [], searches: [], goals: [], chats: [], services: [] });
     const v = visits.get(e.visit);
     if (e.kind === 'visit') { const [src, camp, device, lang] = e.key.split('|'); Object.assign(v, { at: e.at, src, camp, device, lang }); }
     else if (e.kind === 'page') v.pages.push({ path: e.key, at: e.at, secs: null, scroll: null });
     else if (e.kind === 'read') { const pg = [...v.pages].reverse().find((x) => x.path === e.key && x.secs == null); if (pg) { pg.secs = e.secs; pg.scroll = e.scroll; } }
     else if (e.kind === 'search') v.searches.push(e.key);
     else if (e.kind === 'goal') v.goals.push(e.key);
+    else if (e.kind === 'leo_chat' && !v.chats.includes(Number(e.key))) v.chats.push(Number(e.key));
+    else if (e.kind === 'service') { const s = require('../config/services').byId[e.key]; if (s && !v.services.some((x) => x.id === e.key)) v.services.push({ id: e.key, name: s.name }); }
     v.last = e.at;
   }
   return { profile: { ...p, summary: parse(p.case_summary) }, visits: [...visits.values()].reverse() };

@@ -2352,7 +2352,7 @@ test('visitor profiles: every visitor without asking; pages, reading, searches a
   assert.equal((await fetch(base + '/privacidad/preferencias')).status, 404);
 });
 
-test('grabaciones: a visitor’s pointer, taps, scroll and fields are recorded on public pages, never the text; lawyers watch them signed out', async () => {
+test('grabaciones: a visitor’s pointer, taps, scroll, menus and typing are recorded on public pages, never passwords; lawyers watch them signed out', async () => {
   const { get: g, run: r } = require('../src/db');
   const rec = require('../src/replays');
   require('../src/site-stats').sweepVisits(true);
@@ -2361,18 +2361,23 @@ test('grabaciones: a visitor’s pointer, taps, scroll and fields are recorded o
   assert.match(page, /\/js\/replay(\.[0-9a-f]+)?\.js/, 'the recorder is on public pages');
   const send = (body, jv = a.jar.jv) => fetch(base + '/grabacion', { method: 'POST', headers: { cookie: 'jv=' + jv, 'content-type': 'text/plain' }, body: JSON.stringify(body) });
   const rid = 'rec' + Date.now() + 'abcdefgh';
-  const ev = [[0, 'v', 390, 800], [120, 'm', 50, 60], [300, 'c', 52, 61], [400, 's', 900], [500, 'f', '0:description'], [700, 'k', '0:description', 12],
-    [800, 'k', '0:password', -1], [900, 'x', '0:consent', 1], [950, 'd', 2, 1],
-    [1000, 'k', '0:description', 'Mi cédula es 001-1234567-8'], [1100, 'f', 'Mi texto secreto que no es un campo'], [1200, 'zz', 1, 2], 'basura'];
+  const ev = [[0, 'v', 390, 800], [120, 'm', 50, 60], [300, 'c', 52, 61], [400, 's', 900], [500, 'f', '0:description'], [700, 'y', '0:description', 0, -1, 'Quiero abrir una SRL'],
+    [800, 'k', '0:password', -1], [900, 'x', '0:consent', 1], [950, 'd', 2, 1], [960, 'y', '0:description', 20, 0, ' con mi socio'],
+    [970, 'a', 'r.1.0', 'header', 'class', 'top nav-open'], [980, 'S', 'r.1.2', 40, 0], [990, 't', 0], [995, 'y', '99:q', 0, -1, 'divorcio'],
+    [996, 'T', 'r.1.2.0', 'p', '21 resultados'], [997, 'o', 'r.1.2', 'div', [1, 0, 2]], [998, 'a', 'r.1.2.1', 'li', 'order', '3'], [999, 'a', 'r.1.2.1', 'li', 'order', 'x'],
+    [1000, 'k', '0:description', 'texto donde va un número'], [1050, 'a', 'r.1;alert(1)', 'div', 'class', 'x'], [1060, 'a', 'r.1', 'div', 'style', 'color:red'],
+    [1100, 'f', 'Mi texto secreto que no es un campo'], [1200, 'zz', 1, 2], 'basura'];
   assert.equal((await send({ r: rid, s: 0, p: '/empezar?servicio=srl', l: 'es', w: 390, h: 800, e: ev })).status, 204);
   const rp = g('SELECT * FROM visitor_replays WHERE rid = ?', rid);
   assert.ok(rp, 'stored');
   assert.equal(rp.page, '/empezar?servicio=srl', 'only a chosen service is kept from the query');
   await send({ r: 'q' + rid, s: 0, p: '/servicios?q=cedula%20001-1234567-8', e: [[0, 'v', 390, 800]] });
   assert.equal(g('SELECT page FROM visitor_replays WHERE rid = ?', 'q' + rid).page, '/servicios');
-  assert.equal(rp.n, 9, 'only well-formed events');
+  assert.equal(rp.n, 17, 'only well-formed events');
   const raw = g('SELECT data FROM replay_chunks WHERE replay_id = ?', rp.id).data;
-  assert.doesNotMatch(raw, /cédula|001-1234567|secreto|basura/, 'nothing typed is ever kept');
+  assert.match(raw, /Quiero abrir una SRL/, 'what is typed is kept (the owner’s choice)');
+  assert.match(raw, /divorcio/, 'also outside a form (the search box, Leo’s chat)');
+  assert.doesNotMatch(raw, /secreto|basura|alert|color:red|texto donde/, 'nothing else as it came');
   // The Oficina Digital, a browser with no profile and someone else’s recording are refused.
   await send({ r: 'portal' + rid, s: 0, p: '/portal/casos/1', e: ev });
   assert.equal(g('SELECT id FROM visitor_replays WHERE rid = ?', 'portal' + rid), undefined);
@@ -2381,19 +2386,22 @@ test('grabaciones: a visitor’s pointer, taps, scroll and fields are recorded o
   const b = browser();
   await b.get('/');
   await send({ r: rid, s: 1, p: '/', e: [[2000, 'm', 1, 1]] }, b.jar.jv);
-  assert.equal(g('SELECT n FROM visitor_replays WHERE id = ?', rp.id).n, 9, 'another browser cannot add to it');
+  assert.equal(g('SELECT n FROM visitor_replays WHERE id = ?', rp.id).n, 17, 'another browser cannot add to it');
   // The lawyer watches it from the profile; the recorded page is framed signed out, uncounted, with no cookie.
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
   assert.doesNotMatch(await (await law.get('/')).text(), /\/js\/replay(\.[0-9a-f]+)?\.js/, 'a lawyer is never recorded');
   const tl = await (await law.get('/admin/estadisticas/perfil/' + rp.profile_id)).text();
   assert.match(tl, new RegExp('/admin/estadisticas/grabacion/' + rp.id));
+  r("INSERT INTO visitor_events (profile_id, visit, at, kind, key) VALUES (?,?,?,'leo_chat','4242')", rp.profile_id, rp.visit, new Date().toISOString());
+  assert.match(await (await law.get('/admin/estadisticas/perfil/' + rp.profile_id)).text(), /\/admin\/leo\/4242/, 'the visit’s Leo chat is linked');
   const pl = await (await law.get('/admin/estadisticas/grabacion/' + rp.id)).text();
+  assert.match(pl, /\/admin\/leo\/4242/);
   assert.match(pl, /data-replay/);
   assert.match(pl, /sandbox="allow-same-origin"/);
   assert.doesNotMatch(pl, / style="/);
   const js = await (await law.get('/admin/estadisticas/grabacion/' + rp.id + '.json')).json();
-  assert.equal(js.events.length, 9);
+  assert.equal(js.events.length, 17);
   assert.equal(js.events[0][1], 'v');
   assert.notEqual((await a.get('/admin/estadisticas/grabacion/' + rp.id + '.json')).status, 200, 'not for visitors');
   const views0 = g("SELECT COUNT(*) AS n FROM visitor_events WHERE kind = 'page'").n;

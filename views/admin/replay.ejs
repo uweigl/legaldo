@@ -1,6 +1,6 @@
 <%- include('../partials/top') %>
 <%# One recording (src/replays.js): the public page as a signed-out visitor sees it, in a frame without scripts, with the
-    visitor's pointer, taps, scrolling, folds and typing (as dots: the text is never recorded) played over it by
+    visitor's pointer, taps, scrolling, folds, menus and typing played over it by
     public/js/replay-play.js. %>
 <% const secs = Math.round(rp.ms / 1000), len = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
    const devName = { phone: tr('teléfono', 'phone'), tablet: 'tablet', computer: tr('computadora', 'computer') }; %>
@@ -30,12 +30,14 @@
       </div>
     </div>
     <p class="rp-typing hint" data-rp-typing aria-live="polite"></p>
+    <p class="rp-note" data-rp-note aria-live="polite"></p>
   </div>
+  <% if (rp.chats && rp.chats.length) { %><p>💬 <% rp.chats.forEach((c, i) => { %><%= i ? ' · ' : '' %><a href="/admin/leo/<%= c %>"><%= tr('Leer el chat con Leo de esta visita', 'Read the Leo chat from this visit') %></a><% }) %></p><% } %>
   <p class="rp-nav">
     <% if (rp.prev) { %><a href="/admin/estadisticas/grabacion/<%= rp.prev.id %>">← <%= rp.prev.page %></a><% } %>
     <% if (rp.next) { %><a href="/admin/estadisticas/grabacion/<%= rp.next.id %>" data-rp-next><%= rp.next.page %> →</a><% } %>
   </p>
-  <p class="hint"><%= tr('Lo escrito se ve como puntos: solo se graba cuántos caracteres hay en cada campo, nunca el texto (en una contraseña, ni eso). Menús, búsquedas y el chat de Leo no se repiten; la página se muestra como es hoy. Fuera de la Oficina Digital. Se borra a los 30 días.', 'Typing shows as dots: only how many characters are in each field is recorded, never the text (for a password, not even that). Menus, searches and the Leo chat are not replayed; the page shows as it is today. Not in the Digital Office. Deleted after 30 days.') %></p>
+  <p class="hint"><%= tr('Se ve lo que escribió, salvo contraseñas y códigos de acceso (puntos). Lo que el script de la página dibuja por sí mismo (resultados de búsqueda, mensajes del chat de Leo) no se repite: el chat está en «Chats con Leo». La página se muestra como es hoy. Nada en la Oficina Digital. Se borra a los 30 días.', 'What they typed shows, except passwords and sign-in codes (dots). What the page’s script draws by itself (search results, Leo chat messages) is not replayed: the chat is in “Leo chats”. The page shows as it is today. Nothing in the Digital Office. Deleted after 30 days.') %></p>
 </section>
 <script src="<%= locals.asset ? asset('/js/replay-play.js') : '/js/replay-play.js' %>" defer></script>
 <%- include('../partials/bottom') %>
