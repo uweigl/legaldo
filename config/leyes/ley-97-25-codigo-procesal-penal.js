@@ -132,4 +132,5 @@ module.exports = {
     { name: 'Constitución de la República Dominicana 2024, artículo 40 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 11221)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf', fetched: '2026-12-20', ocr: false },
 };

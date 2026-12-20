@@ -139,4 +139,5 @@ module.exports = {
     { name: 'Poder Judicial: Código Procesal Penal (derechos del imputado y de la víctima, PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_Procesal_Penal.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/51b149c0-52cb-4676-9f50-9d9a5d232b7f/content', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso (Senado, 10 de abril de 2007), antes de su promulgación; sin modificaciones posteriores', en: 'text as passed by Congress (Senate, 10 April 2007), before promulgation; without later amendments' }, ocr: false },
 };

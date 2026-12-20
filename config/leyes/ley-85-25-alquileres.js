@@ -161,4 +161,5 @@ module.exports = {
     { name: 'Acento: Las principales novedades de la nueva ley de alquileres (opinión, 2026)', url: 'https://acento.com.do/opinion/las-principales-novedades-de-la-nueva-ley-de-alquileres-9615992.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 11211)', url: 'https://consultoria.gov.do/api/document/3403704', fetched: '2026-12-20', ocr: false },
 };

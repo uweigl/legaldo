@@ -142,4 +142,5 @@ module.exports = {
     { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, artículo 71 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/06259023-b4b7-4f09-a312-afea827733a0/download', fetched: '2026-12-20', edition: { es: 'texto original de 1992, sin las modificaciones posteriores', en: 'original 1992 text, without later amendments' }, ocr: false },
 };

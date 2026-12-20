@@ -149,4 +149,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios, art. 24 (PDF)', url: 'https://consultoria.gov.do/api/document/3403704' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_5038-1958.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de la Ley 108-05 de Registro Inmobiliario, según la edición del Registro Inmobiliario', en: 'text with the changes made by Law 108-05 on Land Registry, as published by the Registro Inmobiliario' }, ocr: false },
 };

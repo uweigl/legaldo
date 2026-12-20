@@ -136,4 +136,5 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Ley 87-01 y sus modificaciones, actualizada a julio de 2020 (PDF)', url: 'https://sb.gob.do/media/qd4piiir/ley_8701_y_sus_modificaciones_actualizado_julio_2020_2.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://sb.gob.do/media/qd4piiir/ley_8701_y_sus_modificaciones_actualizado_julio_2020_2.pdf', fetched: '2026-12-20', edition: { es: 'compilación con sus modificaciones hasta las leyes 397-19 y 13-20 (actualizada a julio de 2020), sin sus notas al pie', en: 'compilation with its amendments up to Laws 397-19 and 13-20 (updated to July 2020), without its footnotes' }, ocr: false },
 };

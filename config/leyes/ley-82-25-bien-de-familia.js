@@ -142,4 +142,5 @@ module.exports = {
     { name: 'Acento: Promulgan Ley 82-25 que fortalece el Plan Nacional de Titulación (15 de agosto de 2025)', url: 'https://acento.com.do/actualidad/promulgan-ley-82-25-que-fortalece-el-plan-nacional-de-titulacion-9537655.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario (Gaceta Oficial núm. 11211)', url: 'https://ri.gob.do/wp-content/uploads/2026/10/Ley-n%C3%BAm.-82-25-sobre-Bien-de-Familia.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -133,4 +133,5 @@ module.exports = {
     { name: 'Ministerio de Interior y Policía: servicio Licencia de Armas de Fuego', url: 'https://mip.gob.do/servicios/licencia-de-armas-de-fuego/' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Interior y Policía (Gaceta Oficial núm. 10854)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley-631-16-armas.pdf', fetched: '2026-12-20', ocr: false },
 };

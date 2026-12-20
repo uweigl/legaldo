@@ -146,4 +146,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: promulgación de la Ley 88-26 sobre la responsabilidad penal de las personas jurídicas', url: 'https://consultoria.gov.do/noticias/poder-ejecutivo-promulga-ley-88-26-que-modifica-art-31-de-ley-44-26-del-27072026-relativo-a-entrada-en-vigencia-de-arts-8-9-10-y-11-de-la-ley-organica-74-25-que-instituye-el-codigo-penal-rd-6910' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial núm. 11257, edición especial)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf', fetched: '2026-12-20', edition: { es: 'texto unificado con las modificaciones de la Ley 44-26 (edición especial de la Gaceta Oficial), sin sus notas al pie', en: 'unified text with the changes made by Law 44-26 (special edition of the Gaceta Oficial), without its footnotes' }, ocr: false },
 };

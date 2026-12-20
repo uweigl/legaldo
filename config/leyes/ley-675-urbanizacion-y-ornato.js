@@ -143,4 +143,5 @@ module.exports = {
     { name: 'Acento: Construcciones en República Dominicana deben cumplir estrictos requisitos legales antes de iniciar obras (23 de marzo de 2026)', url: 'https://acento.com.do/actualidad/construcciones-en-republica-dominicana-deben-cumplir-estrictos-requisitos-legales-antes-de-iniciar-obras-9644758.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_675.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones hasta la Ley 687 de 1982 publicado por el Registro Inmobiliario, sin sus notas al pie', en: 'text with the amendments up to Law 687 of 1982 as published by the Registro Inmobiliario, without its footnotes' }, ocr: false },
 };
