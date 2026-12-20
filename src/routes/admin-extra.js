@@ -999,6 +999,39 @@ function textRow(law) {
     srcUrl: law.fulltext.url + (pg && /\.pdf$/i.test(law.fulltext.url) ? '#page=' + pg : ''),
   };
 }
+// Videos de leyes (/admin/videos): for every law, the script of its explainer, the short vertical clips and what to post
+// with each on every platform (tracked links back to the law), from src/law-video.js. A finished video goes in
+// config/law-videos.js and public/video/leyes/; then its public page and the law page's player appear.
+const LVID = () => require('../law-video');
+const vidLang = (req) => (['es', 'en', 'de'].includes(req.query.lengua) ? req.query.lengua : 'es');
+r.get('/videos', (req, res) => {
+  const leyes = require('../../config/leyes');
+  const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
+  const rows = leyes.laws.filter((l) => !tema || l.topic === tema).map((l) => ({ law: l, v: LVID().video(l.id), seconds: LVID().script(l).seconds, clips: LVID().clips(l).length }));
+  rows.sort((a, b) => Number(Boolean(b.v)) - Number(Boolean(a.v)) || Object.keys(leyes.TOPICS).indexOf(a.law.topic) - Object.keys(leyes.TOPICS).indexOf(b.law.topic));
+  res.render('admin/law-videos', { title: res.locals.tr('Videos de leyes', 'Law videos'), rows, tema, leyes, label: LT().label, done: LVID().published().length });
+});
+r.get('/videos/:id', (req, res) => {
+  const law = require('../../config/leyes').byId[req.params.id];
+  if (!law) return res.status(404).render('error', { title: '404', code: 404 });
+  const lang = vidLang(req);
+  res.render('admin/law-video', { title: LT().label(law, res.locals.L), law, lengua: lang, label: LT().label, v: LVID().video(law.id), script: LVID().script(law, lang), clips: LVID().clips(law, lang), captions: LVID().captions(law, lang) });
+});
+r.get(/^\/videos\/([a-z0-9-]+)\/guion\.(srt|txt)$/, (req, res) => {
+  req.params.id = req.params[0]; req.params.ext = req.params[1];
+  const law = require('../../config/leyes').byId[req.params.id];
+  if (!law) return res.status(404).end();
+  const lang = vidLang(req);
+  const L = LVID();
+  const body = req.params.ext === 'srt' ? L.srt(law, lang) : [
+    L.title(law, lang), '',
+    ...L.script(law, lang).scenes.map((sc) => `[${sc.kind}, ~${sc.seconds} s]${sc.show ? ' (' + sc.show + ')' : ''}\n${sc.say}\n`),
+    '---', '', ...L.clips(law, lang).map((c) => `Clip ${c.n} (~${c.seconds} s)\n${c.hook}\n${c.say}\n${c.end}\n`),
+  ].join('\n');
+  res.type(req.params.ext === 'srt' ? 'application/x-subrip' : 'text/plain; charset=utf-8')
+    .set('Content-Disposition', `attachment; filename="${law.id}-${lang}.${req.params.ext}"`).send(body);
+});
+
 r.get('/textos', (req, res) => {
   const leyes = require('../../config/leyes');
   const rows = leyes.laws.filter((l) => l.fulltext && l.fulltext.ocr).map(textRow);

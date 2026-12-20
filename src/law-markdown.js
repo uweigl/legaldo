@@ -32,6 +32,7 @@ function lawMarkdown(law, lang, { hasText = false, label } = {}) {
     `- ${en ? 'Official name' : 'Nombre oficial'}: ${law.official}`,
     law.date ? `- ${en ? 'Date' : 'Fecha'}: ${law.date}${law.gaceta ? ` (${law.gaceta})` : ''}` : null,
     `- ${en ? 'Status' : 'Estado'}: ${st[en ? 1 : 0]}${law.status.note ? '. ' + L(law.status.note) : ''}`,
+    require('./law-video').video(law.id) ? `- ${en ? 'Video explaining it, with its transcript' : 'Video que la explica, con lo que dice escrito'}: ${BASE_URL}/leyes/${law.id}/video${hl}` : null,
     hasText ? `- ${en ? 'Full official text (Spanish), hosted by Juris' : 'Texto completo oficial, en Juris'}: ${BASE_URL}/leyes/${law.id}/texto${hl} (${en ? 'source' : 'fuente'}: ${law.fulltext.name}, ${law.fulltext.url})` : null,
     `- ${en ? 'Explained in plain words at' : 'Explicada en palabras sencillas en'}: ${page}`,
     `- ${en ? 'Checked against its sources on' : 'Revisada contra sus fuentes el'}: ${law.checked}`,

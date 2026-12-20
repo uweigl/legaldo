@@ -1,0 +1,32 @@
+<%- include('../partials/top') %>
+<%# One law's video kit (GET /admin/videos/:id): script, cuts, captions per network (src/law-video.js). %>
+<section class="wrap narrow section lv-page">
+  <p class="crumb"><a href="/admin/videos">← <%= tr('Videos de leyes', 'Law videos') %></a></p>
+  <h1><%= label(law, L) %><% if (law.kind === 'ley') { %>: <%= L(law.short) %><% } %></h1>
+  <p><% if (v) { %><span class="lt-state is-on"><%= tr('Publicado', 'Published') %></span> <a href="/leyes/<%= law.id %>/video"><%= tr('Ver su página', 'See its page') %></a><% } else { %><span class="lt-state"><%= tr('Guion listo, sin video todavía', 'Script ready, no video yet') %></span><% } %> · <a href="/leyes/<%= law.id %>"><%= tr('La ley en la Biblioteca', 'The law in the Library') %></a></p>
+  <nav class="filters" aria-label="<%= tr('Idioma del guion', 'Script language') %>"><% [['es', 'Español'], ['en', 'English'], ['de', 'Deutsch']].forEach(([k, n]) => { %><a href="/admin/videos/<%= law.id %>?lengua=<%= k %>"<% if (lengua === k) { %> aria-current="page"<% } %>><%= n %></a><% }) %></nav>
+
+  <h2><%= tr('El guion', 'The script') %> <small class="muted">~<%= Math.floor(script.seconds / 60) %>:<%= String(script.seconds % 60).padStart(2, '0') %></small></h2>
+  <p class="actions"><a class="btn btn-small" href="/admin/videos/<%= law.id %>/guion.txt?lengua=<%= lengua %>"><%= tr('Descargar el guion (.txt)', 'Download the script (.txt)') %></a> <a class="btn btn-ghost btn-small" href="/admin/videos/<%= law.id %>/guion.srt?lengua=<%= lengua %>"><%= tr('Subtítulos (.srt)', 'Subtitles (.srt)') %></a></p>
+  <ol class="lv-scenes">
+    <% const KN = { hook: tr('Gancho', 'Hook'), intro: tr('Presentación', 'Intro'), answer: tr('Respuesta', 'Answer'), 'gives-title': tr('Le da', 'Gives'), gives: tr('Le da', 'Gives'), 'asks-title': tr('Le pide', 'Asks'), asks: tr('Le pide', 'Asks'), story: tr('Ejemplo', 'Example'), joke: tr('Chiste', 'Joke'), close: tr('Cierre', 'Close') }; %>
+    <% script.scenes.forEach((sc) => { %><li><p class="lv-k"><span class="lw-k"><%= KN[sc.kind] || sc.kind %></span> ~<%= sc.seconds %> s<% if (sc.show) { %> · <%= tr('En pantalla:', 'On screen:') %> <%= sc.show %><% } %></p><p><%= sc.say %></p></li><% }) %>
+  </ol>
+
+  <h2><%= tr('Cortes verticales (TikTok, Reels, Shorts)', 'Vertical cuts (TikTok, Reels, Shorts)') %></h2>
+  <p class="hint"><%= tr('Cada corte se sostiene solo: la pregunta como gancho en el primer segundo, la respuesta y el cierre con la dirección.', 'Each cut stands alone: the question as the hook in the first second, the answer and the close with the address.') %></p>
+  <ol class="lv-scenes">
+    <% clips.forEach((c) => { %><li><p class="lv-k"><span class="lw-k"><%= tr('Corte', 'Cut') %> <%= c.n %></span> ~<%= c.seconds %> s</p><p><strong><%= c.hook %></strong></p><p><%= c.say %></p><p class="muted"><%= c.end %></p></li><% }) %>
+  </ol>
+
+  <h2><%= tr('Para publicar en cada red', 'To post on each network') %></h2>
+  <p class="hint"><%= tr('Cada texto lleva su enlace con utm_source: las visitas que traiga se ven en Estadísticas y en "Cómo nos encontró" de cada cliente.', 'Each text carries its link with utm_source: the visits it brings show in Statistics and in each client’s "How they found us".') %></p>
+  <div class="lv-caps">
+    <% Object.values(captions).forEach((c) => { %><div class="lv-cap">
+      <p class="lv-k"><strong><%= c.label %></strong> <button type="button" class="btn btn-ghost btn-small copy" data-copy="<%= (c.title ? c.title + '\n\n' : '') + c.text %>" data-done="<%= tr('¡Copiado!', 'Copied!') %>" hidden><%= tr('Copiar', 'Copy') %></button></p>
+      <% if (c.title) { %><p><strong><%= c.title %></strong></p><% } %>
+      <pre class="lv-pre"><%= c.text %></pre>
+    </div><% }) %>
+  </div>
+</section>
+<%- include('../partials/bottom') %>

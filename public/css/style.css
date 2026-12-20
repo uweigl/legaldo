@@ -6654,3 +6654,22 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-search { flex-wrap: nowrap; }
 .lw-search .btn { flex: none; }
 @media (max-width: 359px) { .lw-search { flex-wrap: wrap; } }
+/* the law videos (/leyes/:id/video, /leyes/videos, the law page's player) */
+.lwv-player { margin: 1rem 0; }
+.lwv-player video, .lw-video video { width: 100%; max-height: 78vh; background: #111; border-radius: var(--radius); display: block; }
+.lw-video { margin: 1.2rem 0; }
+.lw-video p { margin: 0.4rem 0 0; }
+.lwv-clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 0.8rem; }
+.lwv-clips video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #111; border-radius: 12px; }
+.lwv-transcript { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+.lwv-transcript .lwv-hook { font-family: var(--serif); font-size: 1.25rem; }
+.lwv-transcript .lwv-gives-title, .lwv-transcript .lwv-asks-title { font-weight: 700; margin-bottom: 0.2rem; }
+.lwv-social { color: var(--muted); }
+/* Despacho: Videos de leyes */
+.lv-scenes { padding-left: 1.4rem; }
+.lv-scenes li { margin-bottom: 0.8rem; }
+.lv-scenes p { margin: 0.15rem 0; }
+.lv-k { font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.lv-caps { display: grid; gap: 0.9rem; }
+.lv-cap { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; min-width: 0; }
+.lv-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.93rem; margin: 0.3rem 0 0; }

@@ -18,6 +18,10 @@
     <% if (law.rights && law.rights.length) { %><div class="lw-gives" id="le-da"><h2><%= tr('Lo que la ley le da', 'What the law gives you', 'Was Ihnen das Gesetz gibt') %></h2><ul><% law.rights.forEach((x) => { %><li><%= L(x) %></li><% }) %></ul></div><% } %>
     <% if (law.duties && law.duties.length) { %><div class="lw-asks" id="le-pide"><h2><%= tr('Lo que la ley le pide', 'What the law asks of you', 'Was das Gesetz von Ihnen verlangt') %></h2><ul><% law.duties.forEach((x) => { %><li><%= L(x) %></li><% }) %></ul></div><% } %>
   </section><% } %>
+  <% if (locals.video) { %><section class="lw-video" aria-label="<%= tr('La ley en video', 'The law on video', 'Das Gesetz im Video') %>">
+    <video controls playsinline preload="none" poster="<%= video.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= video.file %>"><track kind="captions" src="/leyes/<%= law.id %>/video.vtt" srclang="<%= video.lang || 'es' %>" default></video>
+    <p><a href="/leyes/<%= law.id %>/video"><%= tr('Véala en video, con lo que dice escrito', 'Watch it on video, with the transcript', 'Im Video ansehen, mit dem Text') %> →</a></p>
+  </section><% } %>
   <%# Pass it on: most Dominicans share by WhatsApp. The message carries the law's name, the first thing it gives and the page. %>
   <% const pageUrl = locals.seo && seo.canonical; if (pageUrl) { const waText = (law.kind === 'ley' && law.number ? name + ' (' + L(law.short) + ')' : L(law.short)) + (law.rights && law.rights.length ? ': ' + L(law.rights[0]) : '') + ' ' + tr('Explicada fácil en la Biblioteca Juris:', 'Explained in plain words in the Juris Library:', 'Einfach erklärt in der Juris-Bibliothek:') + ' ' + pageUrl; %>
   <p class="lw-share"><a class="btn btn-small btn-wa" href="https://wa.me/?text=<%= encodeURIComponent(waText) %>" rel="noopener" target="_blank">💬 <%= tr('Compartir por WhatsApp', 'Share on WhatsApp', 'Per WhatsApp teilen') %></a> <span class="hint"><%= tr('¿Conoce a alguien a quien le sirva? Mándesela.', 'Know someone it would help? Send it to them.', 'Kennen Sie jemanden, dem es hilft? Schicken Sie es weiter.') %></span></p>

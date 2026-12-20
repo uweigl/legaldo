@@ -1,0 +1,30 @@
+<%- include('partials/top') %>
+<%# One law's explainer video (/leyes/:id/video, src/routes/laws.js): served from our own site, with subtitles from its
+    script (src/law-video.js) and the full transcript below, so people and search engines can read what it says. %>
+<% const mins = Math.floor(v.seconds / 60), rest = v.seconds % 60; const len = (mins ? mins + ' min ' : '') + (rest ? rest + ' s' : ''); %>
+<section class="wrap narrow section lwv-page">
+  <p class="crumb"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a> · <a href="/leyes/<%= law.id %>"><%= name %></a></p>
+  <p class="eyebrow"><%= tr('Video', 'Video', 'Video') %> · <%= len %></p>
+  <h1><%= name %><% if (law.kind === 'ley') { %>: <%= L(law.short) %><% } %>, <%= tr('en video', 'on video', 'im Video') %></h1>
+  <figure class="lwv-player">
+    <video controls playsinline preload="metadata" poster="<%= v.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= v.file %>">
+      <track kind="captions" src="/leyes/<%= law.id %>/video.vtt" srclang="<%= spoken %>" label="<%= { es: 'Español', en: 'English', de: 'Deutsch' }[spoken] %>" default>
+    </video>
+    <% if (spoken !== lang) { %><figcaption class="hint"><%= tr('', 'The video is in Spanish, with subtitles.', 'Das Video ist auf Spanisch, mit Untertiteln.') %></figcaption><% } %>
+  </figure>
+  <p class="actions"><a class="btn" href="/leyes/<%= law.id %>"><%= tr('Leer la ley explicada', 'Read the law explained', 'Das erklärte Gesetz lesen') %></a> <a class="btn btn-ghost" href="https://wa.me/?text=<%= encodeURIComponent(name + ' ' + tr('en video, explicada fácil:', 'on video, explained simply:', 'im Video, einfach erklärt:') + ' ' + (locals.seo && seo.canonical || '')) %>" rel="noopener"><%= tr('Compartir por WhatsApp', 'Share on WhatsApp', 'Per WhatsApp teilen') %></a></p>
+  <% if (v.social && Object.keys(v.social).length) { %><p class="lwv-social"><%= tr('También en:', 'Also on:', 'Auch auf:') %> <% Object.entries(v.social).forEach(([k, u], i) => { %><%= i ? ' · ' : '' %><a href="<%= u %>" rel="noopener"><%= { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn' }[k] || k %></a><% }) %></p><% } %>
+  <% if (v.clips && v.clips.length) { %><h2><%= tr('En corto', 'In short', 'Kurz gefasst') %></h2>
+  <div class="lwv-clips"><% v.clips.forEach((c) => { %><video controls playsinline preload="none" poster="<%= v.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= c.file %>"></video><% }) %></div><% } %>
+  <section class="lwv-transcript" id="transcripcion">
+    <h2><%= tr('Lo que dice el video', 'What the video says', 'Was das Video sagt') %></h2>
+    <% scenes.forEach((sc) => { %><p class="lwv-<%= sc.kind %>"><%= sc.say %></p><% }) %>
+  </section>
+  <% const top1 = lawServices[0]; if (top1) { %><aside class="lw-next">
+    <p class="lw-next-q"><strong><%= tr('¿Le toca de cerca?', 'Does it touch you?', 'Betrifft es Sie?') %></strong> <%= tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') %></p>
+    <p class="lw-next-svc"><a href="/servicios/<%= top1.id %>"><%= L(top1.name) %></a> · <span class="price-inline"><%= price(top1.price || top1.pct) %></span></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= top1.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a></p>
+  </aside><% } %>
+  <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso.', 'General information in plain words that does not replace a lawyer’s advice for your case.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen.') %> <a href="/leyes/videos"><%= tr('Todos los videos', 'All videos', 'Alle Videos') %></a></p>
+</section>
+<%- include('partials/bottom') %>

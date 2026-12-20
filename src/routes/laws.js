@@ -52,7 +52,7 @@ r.get('/leyes', (req, res) => {
       `${leyes.laws.length} laws of the Dominican Republic explained in plain words: work, land, family, renting, traffic, taxes and more, with the official source.`,
       `${leyes.laws.length} Gesetze der Dominikanischen Republik in einfachen Worten: Arbeit, Land, Familie, Miete, Verkehr, Steuern und mehr, mit amtlicher Quelle.`),
     noindex: Boolean(q),
-    ...locals, lawWeek: require('../law-week').lawOfWeek(),
+    ...locals, lawWeek: require('../law-week').lawOfWeek(), videoCount: LV().published().length,
   });
 });
 // Words to finish the one being typed in the search box, in the page's language (cached by the browser for a day)
@@ -107,6 +107,42 @@ function timeline() {
   for (const l of leyes.laws) (l.history || []).forEach((h, i) => rows.push({ year: Number(h.year), h, law: l, first: i === 0 }));
   return rows.sort((a, b) => a.year - b.year || a.law.id.localeCompare(b.law.id));
 }
+// ---------- the video library (src/law-video.js; the videos themselves in config/law-videos.js) ----------
+const LV = () => require('../law-video');
+r.get('/leyes/videos', (req, res, next) => {
+  const list = LV().published();
+  if (!list.length) return next();   // no page until there is a video to show
+  const t = tr(res);
+  res.render('law-videos', {
+    title: t('Videos de la Biblioteca Juris: las leyes dominicanas en un minuto', 'Juris Library videos: Dominican laws in a minute', 'Videos der Juris-Bibliothek: dominikanische Gesetze in einer Minute'),
+    description: t('Videos cortos que explican las leyes dominicanas en palabras sencillas: lo que le dan, lo que le piden y un ejemplo de la vida real.', 'Short videos explaining Dominican laws in plain words: what they give you, what they ask of you and a real-life example.', 'Kurze Videos, die dominikanische Gesetze in einfachen Worten erklären: was sie Ihnen geben, was sie verlangen, und ein Beispiel aus dem Leben.'),
+    list, LV: LV(), label, leyes,
+  });
+});
+r.get('/leyes/:id/video', (req, res) => {
+  const law = leyes.byId[req.params.id];
+  const v = law && LV().video(law.id);
+  if (!v) return res.status(404).render('error', { title: '404', code: 404 });
+  const t = tr(res);
+  const lang = res.locals.lang;
+  const name = label(law, res.locals.L);
+  res.render('law-video', {
+    title: t(`${name} en video, explicada fácil`, `${name} on video, explained simply`, `${name} im Video, einfach erklärt`),
+    description: res.locals.L(law.summary),
+    law, v, name, label, leyes,
+    // what the video says, scene by scene, in the language it is spoken in (the page's, when it is spoken in it)
+    scenes: LV().script(law, v.lang || 'es').scenes, spoken: v.lang || 'es', lang,
+    lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
+  });
+});
+// Subtitles for the player, from the same script (WebVTT)
+r.get('/leyes/:id/video.vtt', (req, res) => {
+  const law = leyes.byId[req.params.id];
+  const v = law && LV().video(law.id);
+  if (!v) return res.status(404).end();
+  res.type('text/vtt').set('Cache-Control', 'public, max-age=3600').send('WEBVTT\n\n' + LV().srt(law, v.lang || 'es').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2'));
+});
+
 r.get('/leyes/historia', (req, res) => {
   const t = tr(res);
   const rows = timeline();
@@ -181,6 +217,7 @@ r.get('/leyes/:id', (req, res) => {
     // The phone tab bar's Empezar opens the intake with the law's first service already chosen
     tabStart: (law.services || []).some((id) => services.byId[id]) ? '/empezar?servicio=' + law.services.find((id) => services.byId[id]) : '/empezar?servicio=otro',
     relatedLaws: (law.related || []).map((id) => leyes.byId[id]).filter(Boolean),
+    video: LV().video(law.id),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
     text: fullText(law),
@@ -194,6 +231,10 @@ r.get('/leyes/:id', (req, res) => {
 
 // Built on each call: a text a lawyer releases joins the sitemap at once
 // A law page's lastmod is the day it was last checked against its sources (`checked`)
-const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched }))];
+const paths = () => {
+  const vids = LV().published();
+  return ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched })),
+    ...(vids.length ? ['/leyes/videos'] : []), ...vids.map((l) => ({ path: `/leyes/${l.id}/video`, lastmod: LV().video(l.id).uploaded }))];
+};
 const forget = (id) => { textCache.delete(id); lawSearch.reset(); };
 module.exports = { router: r, paths, label, search, shown, fullText, rawText, review, forget, TEXT_DIR };

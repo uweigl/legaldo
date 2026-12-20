@@ -232,6 +232,7 @@ function graph(locals = {}) {
   if (/^\/servicios\/[^/]+\/?$/.test(path)) nodes.push(service(locals.service, lang, url));
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
   if (/^\/leyes\/[^/]+\/?$/.test(path) && locals.law) nodes.push(...(legislation(locals.law, lang, url) || []));
+  if ((/^\/leyes\/[^/]+\/?$/.test(path) && locals.law && locals.video) || (/^\/leyes\/[^/]+\/video\/?$/.test(path) && locals.law && locals.v)) nodes.push(videoObject(locals.law, locals.video || locals.v, lang));
   const toolId = (/^\/herramientas\/([a-z0-9-]+)/.exec(path) || [])[1];
   const tool = toolId && require('./tools').catalog.find((t) => t.id === toolId);
   if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
@@ -239,6 +240,30 @@ function graph(locals = {}) {
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
   if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || /^\/leyes\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
+}
+
+// A law's explainer video (config/law-videos.js), on its own page and on the law's: served from our site, with the
+// transcript it speaks (src/law-video.js), about the law it explains
+function videoObject(l, v, lang) {
+  if (!l || !v || !v.file) return null;
+  const abs = (p) => (/^https?:/.test(p) ? p : `${BASE_URL}${p}`);
+  const name = l.kind === 'ley' && l.number ? `Ley ${l.number}: ${text(l.short, 'es')}` : text(l.short, 'es');
+  return clean({
+    '@type': 'VideoObject',
+    '@id': `${BASE_URL}/leyes/${l.id}/video#video`,
+    name: `${name}, explicada fácil`,
+    description: text(l.summary, v.lang || 'es'),
+    thumbnailUrl: abs(v.poster || `/img/leyes/${l.id}.webp`),
+    uploadDate: v.uploaded || undefined,
+    duration: v.seconds ? `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S` : undefined,
+    contentUrl: abs(v.file),
+    url: `${BASE_URL}/leyes/${l.id}/video`,
+    inLanguage: v.lang || 'es',
+    transcript: require('./law-video').transcript(l, v.lang || 'es'),
+    about: { '@id': `${BASE_URL}/leyes/${l.id}#ley` },
+    publisher: { '@id': FIRM_ID },
+    isAccessibleForFree: true,
+  });
 }
 
 // Safe inside <script>: no "<" survives, so "</script>" and "<!--" cannot end or confuse the block.
@@ -250,4 +275,4 @@ function script(locals) {
   return g ? `<script type="application/ld+json">${serialize(g)}</script>` : '';
 }
 
-module.exports = { graph, script, serialize, breadcrumbs, legalService, webSite, service, article, legislation, faqPage, termSet };
+module.exports = { graph, script, serialize, breadcrumbs, legalService, webSite, service, article, legislation, videoObject, faqPage, termSet };

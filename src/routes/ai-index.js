@@ -104,7 +104,7 @@ r.get('/llms-full.txt', (req, res) => {
     out.push(`### ${lawLabel(l, true)}: ${l.short.en} (${l.short.es})`, '', `${l.official}${l.date ? ', ' + l.date : ''}. Status: ${{ vigente: 'in force', modificada: 'in force, amended', derogada: 'repealed' }[l.status.code]}. ${l.summary.en}`, '');
     if (l.rights && l.rights.length) out.push('What it gives a person:', ...l.rights.map((x) => '- ' + x.en), '');
     if (l.duties && l.duties.length) out.push('What it asks:', ...l.duties.map((x) => '- ' + x.en), '');
-    out.push(`Explained: ${BASE_URL}/leyes/${l.id}?hl=en (Spanish: ${BASE_URL}/leyes/${l.id}; Markdown: ${BASE_URL}/leyes/${l.id}.md)${laws.fullText(l) ? `. Full official text: ${BASE_URL}/leyes/${l.id}/texto` : ''}. Checked ${l.checked}.`, '');
+    out.push(`Explained: ${BASE_URL}/leyes/${l.id}?hl=en (Spanish: ${BASE_URL}/leyes/${l.id}; Markdown: ${BASE_URL}/leyes/${l.id}.md)${laws.fullText(l) ? `. Full official text: ${BASE_URL}/leyes/${l.id}/texto` : ''}. Checked ${l.checked}.${require('../law-video').video(l.id) ? ` Video with transcript: ${BASE_URL}/leyes/${l.id}/video` : ''}`, '');
   }
   out.push('The law explanations are general information, not legal advice for a particular case; for a case of your own, a Juris lawyer can take it at a published fee.', '');
   res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(out.join('\n'));

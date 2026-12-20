@@ -170,3 +170,53 @@ test('the library is easy to find: header, tab bar, home band with the law of th
   const page = await (await get('/leyes/ley-85-25-alquileres')).text();
   assert.match(page, /href="https:\/\/wa\.me\/\?text=[^"]*%2Fleyes%2Fley-85-25-alquileres"/);
 });
+
+test('every law has a video kit for the Despacho; a finished video gets its page, player, subtitles and VideoObject', async () => {
+  const LV = require('../src/law-video');
+  const law = leyes.byId['ley-16-92-codigo-de-trabajo'];
+  // the script says only what the file says: every line comes from its fields
+  const said = LV.script(law).scenes.map((x) => x.say);
+  assert.ok(said.includes(law.faq[0].q.es) && said.includes(law.rights[0].es) && said.includes(law.story.es));
+  for (const l of leyes.laws) { const sc = LV.script(l); assert.ok(sc.seconds > 30 && sc.seconds < 400, l.id + ' ' + sc.seconds); }
+  const cap = LV.captions(law);
+  assert.match(cap.tiktok.text, /utm_source=tiktok&utm_medium=video&utm_campaign=ley-16-92-codigo-de-trabajo/);
+  assert.ok(cap.youtube.title.length <= 100);
+  assert.match(LV.srt(law), /^1\n00:00:00,000 --> 00:00:0\d,\d{3}\n/);
+  // no video yet: no public page
+  assert.equal((await get('/leyes/' + law.id + '/video')).status, 404);
+  assert.equal((await get('/leyes/videos')).status, 404);
+  // a finished video
+  const vids = require('../config/law-videos');
+  vids[law.id] = { file: '/video/leyes/' + law.id + '.mp4', seconds: 95, uploaded: '2026-12-20', lang: 'es' };
+  try {
+    const page = await (await get('/leyes/' + law.id + '/video')).text();
+    assert.match(page, /<video [^>]*src="\/video\/leyes\/ley-16-92-codigo-de-trabajo\.mp4"/);
+    assert.match(page, /<track kind="captions" src="\/leyes\/ley-16-92-codigo-de-trabajo\/video\.vtt"/);
+    const video = ld(page).find((n) => n['@type'] === 'VideoObject');
+    assert.ok(video && video.duration === 'PT1M35S' && video.transcript.includes(law.rights[0].es));
+    const vtt = await get('/leyes/' + law.id + '/video.vtt');
+    assert.match(vtt.headers.get('content-type'), /text\/vtt/);
+    assert.match(await vtt.text(), /^WEBVTT\n\n1\n00:00:00\.000 --> /);
+    assert.match(await (await get('/leyes/' + law.id)).text(), /class="lw-video"/);
+    assert.match(await (await get('/leyes/videos')).text(), new RegExp('href="/leyes/' + law.id + '/video"'));
+    assert.ok((await (await get('/sitemap.xml')).text()).includes('/leyes/' + law.id + '/video'));
+    assert.match(await (await get('/leyes/' + law.id + '.md')).text(), /\/video/);
+  } finally { delete vids[law.id]; }
+  // the Despacho's kit
+  const email = 'lawyer-laws@test.local', password = 'correct-horse-battery';
+  require('../src/db').run("INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?,?,?,'admin',?)", email, require('../src/security').hashPassword(password), 'Lawyer', new Date().toISOString());
+  const jar = {};
+  const H = () => ({ cookie: Object.entries(jar).map(([k, v]) => k + '=' + v).join('; '), 'accept-language': 'es' });
+  const take = (r) => { for (const c of r.headers.getSetCookie()) { const [pair] = c.split(';'); const i = pair.indexOf('='); jar[pair.slice(0, i)] = pair.slice(i + 1); } return r; };
+  take(await fetch(base + '/ingresar', { headers: H() }));
+  take(await fetch(base + '/ingresar', { method: 'POST', headers: H(), redirect: 'manual', body: new URLSearchParams({ _csrf: jar.csrf, email, password }) }));
+  const list = await (await fetch(base + '/admin/videos', { headers: H() })).text();
+  assert.match(list, /Videos de leyes/);
+  for (const l of leyes.laws) assert.ok(list.includes('href="/admin/videos/' + l.id + '"'), l.id);
+  const kit = await (await fetch(base + '/admin/videos/' + law.id, { headers: H() })).text();
+  assert.match(kit, /utm_source=tiktok/);
+  const srt = await fetch(base + '/admin/videos/' + law.id + '/guion.srt?lengua=en', { headers: H() });
+  assert.equal(srt.status, 200);
+  assert.match(srt.headers.get('content-disposition'), /ley-16-92-codigo-de-trabajo-en\.srt/);
+});
+
