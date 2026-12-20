@@ -25,6 +25,15 @@ module.exports = {
     es: 'El Ministerio Público es la institución de los fiscales. Ellos investigan los delitos, acusan ante el juez en nombre de la sociedad y deben proteger a víctimas y testigos. Esta ley dice cómo está organizado, qué principios debe seguir y qué puede usted esperar de un fiscal, sea víctima o sea la persona investigada.',
     en: 'The Public Prosecution Service is the institution of prosecutors ("fiscales"). They investigate crimes, bring charges before the judge on behalf of society and must protect victims and witnesses. This law says how it is organised, which principles it must follow and what you can expect from a prosecutor, whether you are a victim or the person under investigation.',
   },
+  rights: [
+    { es: 'Si usted es víctima, el fiscal debe ayudarle en el proceso, atender sus pedidos y explicarle sus derechos.', en: 'If you are a victim, the prosecutor must help you in the process, hear your requests and explain your rights.' },
+    { es: 'El fiscal tiene que informarle el resultado de la investigación y avisarle si cierra o archiva el caso.', en: 'The prosecutor must tell you the result of the investigation and notify you if the case is closed or filed away.' },
+    { es: 'Si su vida o la de un testigo corre peligro, el fiscal debe protegerles, y también a la familia.', en: 'If your life or a witness’s is in danger, the prosecutor must protect you, and your family too.' },
+    { es: 'Si lo investigan a usted, el fiscal debe buscar también las pruebas que le favorecen y velar porque conozca sus derechos.', en: 'If you are under investigation, the prosecutor must also look for evidence in your favour and make sure you know your rights.' },
+    { es: 'Si un familiar está preso sin base legal o en malas condiciones, puede tocar la puerta de la fiscalía.', en: 'If a relative is held without legal basis or in bad conditions, you can go to the prosecutor’s office.' },
+    { es: 'El certificado de no antecedentes penales lo emite el Ministerio Público.', en: 'The no-criminal-record certificate is issued by the Public Ministry.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Qué es el Ministerio Público?', en: 'What is the Public Prosecution Service?' },

@@ -24,6 +24,18 @@ module.exports = {
     es: 'La Ley 352-98 protege a las personas envejecientes, o sea, a los mayores de 65 años. Les da derechos frente a la familia, el Estado y los negocios, y un carnet con descuentos en pasajes, clínicas y otras cosas. Crea además el consejo del Estado que vela por ellos y vigila los hogares de ancianos.',
     en: 'Law 352-98 protects older persons, meaning people over 65. It gives them rights towards their family, the State and businesses, and a card with discounts on fares, clinics and other things. It also creates the State council that looks after them and inspects care homes.',
   },
+  rights: [
+    { es: 'Si tiene más de 65 años, puede sacar un carnet con descuentos: dura cinco años.', en: 'If you are over 65, you can get a discount card: it lasts five years.' },
+    { es: 'Con el carnet: 30 % menos en espectáculos y guaguas de pueblo a pueblo, 20 % menos en carros públicos fuera de horas pico.', en: 'With the card: 30% off shows and buses between towns, 20% off shared taxis outside rush hours.' },
+    { es: 'También 15 % menos en clínicas privadas, 10 % en consultas privadas y estudios gratis en escuelas del Estado.', en: 'Also 15% off private clinics, 10% off private consultations, and free study in State schools.' },
+    { es: 'Tiene derecho a quedarse con su familia, primero con los hijos, y a una pensión alimenticia de sus parientes.', en: 'You have the right to stay with your family, first with your children, and to support from your relatives.' },
+    { es: 'Le toca ser atendido primero y tener asiento preferencial; y nadie lo puede detener solo por no tener casa.', en: 'You get served first and a priority seat; and nobody can arrest you just for having no home.' },
+    { es: 'Si lo detienen, la policía debe avisar a su familia dentro de 24 horas.', en: 'If you are arrested, the police must tell your family within 24 hours.' },
+  ],
+  duties: [
+    { es: 'El carnet es suyo: no se presta ni se pasa a otra persona.', en: 'The card is yours: you can’t lend it or pass it to someone else.' },
+    { es: 'Si usted tiene un hogar de ancianos, necesita autorización, y se renueva cada cinco años.', en: 'If you run a care home, you need a permit, renewed every five years.' },
+  ],
   parts: [
     {
       h: { es: '¿Quién es envejeciente para esta ley?', en: 'Who counts as an older person under this law?' },

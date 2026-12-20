@@ -19,6 +19,19 @@ module.exports = {
     es: 'La Ley 146-02 regula los seguros, los reaseguros y las fianzas en el país, y a las compañías que los venden. La vigila la Superintendencia de Seguros. Para la mayoría de la gente, donde más se siente es en el seguro del vehículo, el que todo el mundo llama "seguro de ley", que la Ley 63-17 de tránsito hace obligatorio.',
     en: 'Law 146-02 regulates insurance, reinsurance and bonds in the country, and the companies that sell them. The Superintendency of Insurance oversees it. For most people, where it matters most is vehicle insurance, what everyone calls the "seguro de ley" (legal minimum insurance), which transit Law 63-17 makes compulsory.',
   },
+  rights: [
+    { es: 'Si alguien con seguro de ley le choca o le hiere, el seguro de ese vehículo cubre sus daños y lesiones.', en: 'If someone with compulsory insurance hits you or injures you, that vehicle’s insurance covers your damage and injuries.' },
+    { es: 'Cuando la aseguradora acepta su reclamo y acuerdan el monto, tiene que pagarle en no más de 60 días.', en: 'Once the insurer accepts your claim and the amount is agreed, it must pay you within 60 days.' },
+    { es: 'Si la aseguradora no le contesta o no se ponen de acuerdo, puede ir a la Superintendencia de Seguros para que les ayude a llegar a un acuerdo.', en: 'If the insurer doesn’t answer or you can’t agree, you can go to the Insurance Superintendency to help you reach an agreement.' },
+    { es: 'Si un tribunal condena al conductor y obliga a la aseguradora, la víctima cobra primero de la póliza, hasta su límite.', en: 'If a court rules against the driver and binds the insurer, the victim is paid first from the policy, up to its limit.' },
+  ],
+  duties: [
+    { es: 'Todo dueño de vehículo, motor incluido, tiene que tener seguro con una compañía autorizada.', en: 'Every vehicle owner, motorbikes included, must have insurance with an authorised company.' },
+    { es: 'Andar sin seguro cuesta una multa de uno a cinco salarios mínimos, y le retienen el vehículo hasta que lo compre.', en: 'Driving uninsured costs a fine of one to five minimum wages, and the vehicle is held until you buy a policy.' },
+    { es: 'Si tiene un accidente, debe dar su nombre, dirección, licencia y datos del seguro, y ayudar a los heridos.', en: 'If you have an accident, you must give your name, address, licence and insurance details, and help the injured.' },
+    { es: 'Avise a su aseguradora dentro del plazo de su póliza y tome fotos del lugar y de los daños.', en: 'Tell your insurer within your policy’s deadline and take photos of the scene and the damage.' },
+    { es: 'El seguro de ley no paga su propio vehículo, y si el daño pasa del límite de la póliza, lo que falte puede salir de su bolsillo.', en: 'Compulsory insurance doesn’t pay for your own vehicle, and if the harm exceeds the policy limit, the rest may come out of your pocket.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué regula esta ley?', en: 'What does this law regulate?' },
@@ -51,7 +64,7 @@ module.exports = {
     {
       h: { es: '¿Cómo reclamo a la aseguradora?', en: 'How do I claim from the insurer?' },
       p: {
-        es: 'La Superintendencia de Seguros ha publicado lo que normalmente piden las aseguradoras: el aviso del siniestro (lo que pasó) en el plazo de la póliza, el formulario de reclamación lleno, fotos o videos de los daños, la prueba de que el vehículo es suyo (la matrícula o el contrato de venta notarizado y legalizado), copia del marbete del seguro vigente, copia de la cédula y el presupuesto de reparación original. La aseguradora puede pedir otros papeles razonables.\n\nCuando la aseguradora acepta el reclamo y se acuerda la indemnización, debe pagar en un plazo no mayor de 60 días.',
+        es: 'La Superintendencia de Seguros ha dicho lo que suelen pedir las aseguradoras. Primero, el aviso del siniestro, o sea, contar lo que pasó, en el plazo de la póliza. Luego, el formulario de reclamo lleno y fotos o videos de los daños. También la prueba de que el vehículo es suyo: la matrícula, o el contrato de venta notarizado y legalizado. Y copia del marbete del seguro vigente, copia de la cédula y el presupuesto original de la reparación. La aseguradora puede pedir otros papeles, si son razonables.\n\nSi la aseguradora acepta el reclamo y se ponen de acuerdo en el monto, tiene que pagar en 60 días o menos.',
         en: 'The Superintendency of Insurance has published what insurers usually ask for: notice of the claim (what happened) within the policy\'s period, the completed claim form, photos or videos of the damage, proof that the vehicle is yours (the registration or a notarised and legalised sales contract), a copy of the valid insurance sticker, a copy of your cédula and the original repair estimate. The insurer may ask for other reasonable papers.\n\nOnce the insurer accepts the claim and the compensation is agreed, it must pay within no more than 60 days.',
       },
     },

@@ -24,6 +24,13 @@ module.exports = {
     es: 'Durante más de veinte años, la Ley 76-02 del 19 de julio de 2002 fue el Código Procesal Penal: la ley que dice cómo se investiga y se juzga un delito. En 2015 la reformó la Ley 10-15. Desde diciembre de 2025 ya no rige: la sustituyó la Ley 97-25.',
     en: 'For more than twenty years, Law 76-02 of 19 July 2002 was the Criminal Procedure Code: the law on how a crime is investigated and tried. In 2015 it was reformed by Law 10-15. Since December 2025 it no longer applies: Law 97-25 replaced it.',
   },
+  rights: [
+    { es: 'Esta ley ya no rige: hoy manda la Ley 97-25. Si lo acusan, se presume que es inocente hasta una sentencia firme.', en: 'This law no longer applies: Law 97-25 does now. If you are accused, you are presumed innocent until a final judgment.' },
+    { es: 'Puede quedarse callado y tiene derecho a un abogado. Si no puede pagarlo, el Estado le da uno.', en: 'You can stay silent and you have the right to a lawyer. If you can’t pay, the State gives you one.' },
+    { es: 'Si es víctima, puede participar en el proceso.', en: 'If you are the victim, you can take part in the case.' },
+    { es: 'Si su caso empezó con la ley vieja, las reglas nuevas no se le pueden aplicar si lo perjudican: se aplica la más favorable.', en: 'If your case began under the old law, the new rules cannot be applied if they harm you: the more favourable one applies.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Qué ley la sustituyó?', en: 'Which law replaced it?' },

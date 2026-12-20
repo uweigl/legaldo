@@ -24,6 +24,19 @@ module.exports = {
     es: 'Esta ley protege el nombre y el logo con que la gente reconoce su negocio y sus productos, y también los inventos. La oficina encargada es ONAPI, la Oficina Nacional de la Propiedad Industrial. Si usted vende su propio queso, su café o su champú, o tiene un salón con un nombre que la gente ya conoce, esta ley le interesa.',
     en: 'This law protects the name and logo by which people recognise your business and products, and also inventions. The office in charge is ONAPI, the National Industrial Property Office. If you sell your own cheese, coffee or shampoo, or run a salon whose name people already know, this law matters to you.',
   },
+  rights: [
+    { es: 'Si registra su marca en ONAPI, nadie más la puede usar, y el registro dura diez años renovables.', en: 'If you register your brand with ONAPI, nobody else can use it, and the registration lasts ten renewable years.' },
+    { es: 'El nombre de su negocio está protegido desde que lo empieza a usar, aunque no lo haya registrado.', en: 'Your business name is protected from when you start using it, even if you haven’t registered it.' },
+    { es: 'Si inventa algo nuevo, puede pedir una patente que dura veinte años.', en: 'If you invent something new, you can apply for a patent that lasts twenty years.' },
+    { es: 'Si le copian la marca, puede ir al tribunal para que paren, le paguen y destruyan lo falsificado.', en: 'If someone copies your brand, you can go to court to make them stop, pay you and destroy the fakes.' },
+    { es: 'Si alguien pide una marca igual a la suya, tiene 45 días después del aviso para oponerse.', en: 'If someone applies for a brand like yours, you have 45 days after the notice to object.' },
+  ],
+  duties: [
+    { es: 'Debe renovar la marca en los seis meses antes de que venza; después hay seis meses de gracia con recargo.', en: 'You must renew the brand in the six months before it expires; after that there are six months of grace with a surcharge.' },
+    { es: 'Si no usa su marca en el país por tres años seguidos, cualquiera puede pedir que se la cancelen.', en: 'If you don’t use your brand in the country for three years in a row, anyone can ask for it to be cancelled.' },
+    { es: 'Si deja de usar el nombre de su negocio más de cinco años seguidos sin causa, lo pierde.', en: 'If you stop using your business name for more than five years in a row without cause, you lose it.' },
+    { es: 'Si le reclaman por usar una marca o un nombre, no lo ignore: conteste a tiempo.', en: 'If someone complains that you are using their brand or name, don’t ignore it: answer in time.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué protege esta ley?', en: 'What does this law protect?' },

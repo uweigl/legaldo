@@ -24,6 +24,12 @@ module.exports = {
     es: 'Durante casi veinte años, la Ley 340-06 dijo cómo compraba el Estado dominicano. Mucha gente todavía la nombra, pero desde el 28 de enero de 2026 las reglas son las de la Ley 47-25 de Contrataciones Públicas. Esta página le cuenta qué hacía la ley vieja y dónde buscar hoy.',
     en: 'For almost twenty years, Law 340-06 set out how the Dominican State bought things. Many people still mention it, but since 28 January 2026 the rules are those of Law 47-25 on Public Procurement. This page tells you what the old law did and where to look today.',
   },
+  rights: [
+    { es: 'Esta ley ya no rige: hoy las compras del Estado siguen la Ley 47-25, vigente desde el 28 de enero de 2026.', en: 'This law no longer applies: today State purchases follow Law 47-25, in force since 28 January 2026.' },
+    { es: 'Si su negocio es una MIPYME, con la ley nueva la reserva de compras para MIPYMES subió al 30 %, según la DGCP.', en: 'If your business is an MSME, under the new law the share of purchases reserved for MSMEs went up to 30%, according to the DGCP.' },
+    { es: 'Si su compra con el Estado empezó antes de la ley nueva, sigue su propio camino: el reglamento nuevo es para las que empezaron después.', en: 'If your deal with the State began before the new law, it follows its own path: the new rules are for those that began after.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Qué hacía la Ley 340-06?', en: 'What did Law 340-06 do?' },

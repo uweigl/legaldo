@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Ley 108-05, del 23 de marzo de 2005, es la ley que dice cómo un terreno pasa a tener título y cómo se registra todo lo que le pasa: ventas, hipotecas, herencias, divisiones. La aplican los tribunales de tierras, el Registro de Títulos y Mensuras Catastrales. Para quien tiene una finca, es la ley que convierte "esto es mío" en un papel que el Estado garantiza.',
     en: 'Law 108-05 of 23 March 2005 says how land gets a title and how everything that happens to it is recorded: sales, mortgages, inheritances, divisions. It is applied by the land courts, the Title Registry and the Land Survey office. For anyone with a farm, it is the law that turns "this is mine" into a paper the State guarantees.',
   },
+  rights: [
+    { es: 'Con su terreno registrado, el Estado garantiza que es suyo, y ese derecho no se pierde con el tiempo.', en: 'Once your land is registered, the State guarantees it is yours, and that right is not lost with time.' },
+    { es: 'Si su tierra nunca ha tenido título, puede pedir el saneamiento para registrarla por primera vez.', en: 'If your land has never had a title, you can ask for a saneamiento to register it for the first time.' },
+    { es: 'Si tiene una constancia anotada, puede hacer un deslinde para medir su porción y sacar su propio título.', en: 'If you have a constancia anotada, you can do a deslinde to measure your portion and get your own title.' },
+    { es: 'Si un intruso se mete en su finca con título, puede pedir al Abogado del Estado la ayuda de la fuerza pública para sacarlo.', en: 'If an intruder gets onto your titled farm, you can ask the State Attorney for police help to remove them.' },
+    { es: 'Si muere el dueño, los herederos pueden pedir al tribunal de tierras que diga quiénes heredan y que se parta la finca.', en: 'If the owner dies, the heirs can ask the land court to say who inherits and to divide the farm.' },
+    { es: 'Si perdió algo por aplicar la ley, sin culpa suya y de buena fe, existe un fondo de garantía para indemnizarle.', en: 'If you lost something through the law’s application, without fault and in good faith, a guarantee fund exists to compensate you.' },
+  ],
+  duties: [
+    { es: 'Usted debe registrar su compra en el Registro de Títulos: una carta de venta guardada en una funda pesa poco.', en: 'You must register your purchase at the Title Registry: a sale letter kept in a bag counts for little.' },
+    { es: 'Antes de comprar, pida una certificación del Registro de Títulos para saber si el terreno tiene deudas o cargas.', en: 'Before buying, ask the Title Registry for a certificate to know if the land has debts or charges.' },
+    { es: 'Para registrar un terreno hace falta una mensura hecha por un agrimensor y aprobada por Mensuras Catastrales.', en: 'To register land you need a survey done by a surveyor and approved by the Cadastral Survey office.' },
+  ],
   parts: [
     {
       h: { es: '¿Por qué un título y no solo una carta de venta?', en: 'Why a title and not just a bill of sale?' },
@@ -57,7 +70,7 @@ module.exports = {
     {
       h: { es: 'Herencias, divisiones e intrusos', en: 'Inheritances, divisions and squatters' },
       p: {
-        es: 'Cuando muere el dueño de una finca registrada, los herederos pueden pedir al tribunal de tierras la determinación de herederos junto con la partición. Cualquier copropietario o coheredero puede pedir la partición, y toda partición abarca el terreno completo.\n\nSi alguien se metió en su terreno registrado sin permiso, el dueño con certificado de título puede pedir al Abogado del Estado el auxilio de la fuerza pública para el desalojo, con plazos para que el ocupante se vaya o presente sus razones. Si la persona entró con su permiso (un medianero, un familiar), el desalojo va por la justicia ordinaria.',
+        es: 'Cuando muere el dueño de una finca con título, los herederos pueden ir al tribunal de tierras. Allí piden que se diga quiénes son los herederos y que se parta la finca. Cualquier dueño en común o heredero puede pedir la partición. Y toda partición abarca el terreno completo.\n\n¿Alguien se metió en su terreno con título sin su permiso? El dueño con certificado de título puede pedir ayuda al Abogado del Estado. Este puede mandar la fuerza pública para sacar al intruso. Hay plazos para que la persona se vaya o diga sus razones. Pero si la persona entró con su permiso, como un medianero o un familiar, el desalojo va por la justicia ordinaria.',
         en: 'When the owner of a registered farm dies, the heirs can ask the land court to name the heirs together with the division of the land. Any co-owner or co-heir can ask for division, and every division covers the whole property.\n\nIf someone moved onto your registered land without permission, the owner with a certificate of title can ask the State Attorney (Abogado del Estado) for police assistance to evict, with deadlines for the occupant to leave or file objections. If the person came in with your permission (a sharecropper, a relative), eviction goes through the ordinary courts.',
       },
     },

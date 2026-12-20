@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Constitución es la ley madre del país: ninguna ley, decreto ni resolución puede ir en contra de ella, y si lo hace, no vale. Dice cómo se organiza el Estado y, sobre todo, qué derechos tiene usted y cómo defenderlos. La que rige hoy fue proclamada el 27 de octubre de 2024.',
     en: 'The Constitution is the country\'s mother law: no law, decree or regulation may go against it, and if one does, it is void. It sets out how the State is organised and, above all, what rights you have and how to defend them. The one in force today was proclaimed on 27 October 2024.',
   },
+  rights: [
+    { es: 'Nadie lo puede discriminar por su color, edad, discapacidad, nacionalidad, religión, opinión política o condición social.', en: 'Nobody may discriminate against you for your colour, age, disability, nationality, religion, political opinion or social status.' },
+    { es: 'Nadie lo puede meter preso sin orden escrita de un juez, salvo que lo agarren cometiendo el delito.', en: 'Nobody can jail you without a judge’s written order, unless you are caught in the act.' },
+    { es: 'Si lo detienen, en 48 horas tienen que llevarlo ante un juez o soltarlo. Puede llamar enseguida a su familia o a un abogado.', en: 'If you are detained, within 48 hours they must take you before a judge or let you go. You can call your family or a lawyer right away.' },
+    { es: 'Usted es inocente hasta que una sentencia firme diga lo contrario, y no tiene que declarar contra usted mismo.', en: 'You are innocent until a final judgment says otherwise, and you don’t have to testify against yourself.' },
+    { es: 'El Estado solo le puede quitar su casa o su finca por utilidad pública o interés social, y pagándole antes su justo valor.', en: 'The State can take your home or farm only for public use or social interest, and only after paying you its fair value.' },
+    { es: 'Si le violan un derecho, puede pedir un amparo: es gratis y sin formalidades.', en: 'If one of your rights is violated, you can ask for an amparo: it is free and has no formalities.' },
+  ],
+  duties: [
+    { es: 'Usted debe cumplir las leyes, votar si puede hacerlo y pagar impuestos según lo que puede.', en: 'You must obey the laws, vote if you are able to, and pay taxes according to what you can.' },
+    { es: 'El papá y la mamá, aunque se separen, tienen que alimentar, criar, educar y mantener a sus hijos.', en: 'Father and mother, even if they separate, must feed, raise, educate and support their children.' },
+    { es: 'Su propiedad trae obligaciones con la comunidad: la Constitución dice que tiene una función social.', en: 'Your property carries duties to the community: the Constitution says it has a social function.' },
+  ],
   parts: [
     {
       h: { es: '¿Por qué la Constitución manda más que cualquier ley?', en: 'Why does the Constitution outrank every other law?' },

@@ -69,6 +69,10 @@ test('leo finds the written answer to common questions, asked in other words', (
   // the law library answers in its own pool, never from a repealed law
   assert.match(rank('¿qué dice la ley de alquileres?', laws(es)).doc.u, /^\/leyes\/ley-85-25/);
   assert.ok(!laws(es).some((d) => /ley-4314|ley-659-|ley-76-02/.test(d.u)));
+  // what a law gives and asks, as a list
+  const d = rank('¿qué derechos me da el código de trabajo?', laws(es)).doc;
+  assert.match(d.u, /^\/leyes\/ley-16-92/);
+  assert.match(d.a, /^• /);
 });
 
 test('leo does not answer what he has not got written, and the most specific word decides', () => {

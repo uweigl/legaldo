@@ -25,6 +25,17 @@ module.exports = {
     es: 'El Defensor del Pueblo es una autoridad independiente que vigila que las oficinas del Estado y las empresas que dan servicios públicos (luz, agua y otros) traten bien a la gente y cumplan la ley. Usted puede ir a quejarse sin pagar nada. No es un tribunal, pero puede investigar, llamar la atención al funcionario y hacer pública la falta.',
     en: 'The Ombudsman is an independent authority that checks that State offices and companies providing public services (electricity, water and others) treat people properly and obey the law. You can complain to it free of charge. It is not a court, but it can investigate, admonish the official and make the fault public.',
   },
+  rights: [
+    { es: 'Puede quejarse ante el Defensor del Pueblo si una oficina del Estado o una empresa de luz, agua u otro servicio público lo trata mal.', en: 'You can complain to the Ombudsman if a State office or a power, water or other public service company treats you badly.' },
+    { es: 'Quejarse no le cuesta nada: no se paga impuesto ni tasa.', en: 'Complaining costs nothing: there is no tax or fee.' },
+    { es: 'Puede poner la queja por escrito, de palabra o por cualquier medio; si no sabe firmar, pone su huella.', en: 'You can complain in writing, by word of mouth or any other way; if you can’t sign, you use your fingerprint.' },
+    { es: 'La oficina investigada debe responder en 15 días hábiles, y el Defensor decide en 60 días hábiles.', en: 'The office under investigation must reply within 15 working days, and the Ombudsman decides within 60 working days.' },
+    { es: 'Si rechazan su queja, se lo tienen que decir por escrito.', en: 'If your complaint is rejected, you must be told in writing.' },
+  ],
+  duties: [
+    { es: 'Tiene un año para quejarse desde que se enteró del problema; después, el Defensor ya no está obligado a aceptarla.', en: 'You have one year to complain from when you learned of the problem; after that, the Ombudsman no longer has to accept it.' },
+    { es: 'Su queja debe llevar sus datos y una explicación de lo que pasó.', en: 'Your complaint must include your details and an explanation of what happened.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hace el Defensor del Pueblo?', en: 'What does the Ombudsman do?' },

@@ -26,6 +26,14 @@ module.exports = {
     es: 'Esta es la ley de los jóvenes. Es el marco que dice cómo el Estado debe actuar a favor de la juventud y creó la institución que hoy es el Ministerio de la Juventud. Para esta ley, joven es toda persona, hombre o mujer, de 15 a 35 años. Aquí le explicamos qué hace ese Ministerio y en qué le puede ayudar: becas, ayudas para estudiar, cursos y apoyo para emprender.',
     en: 'This is the law on young people. It is the framework for how the State must act for youth, and it created the body that is today the Ministry of Youth. For this law, a young person is anyone, man or woman, aged 15 to 35. Here we explain what that Ministry does and how it can help you: scholarships, study grants, courses and support to start a business.',
   },
+  rights: [
+    { es: 'Si tiene de 15 a 35 años, esta ley es para usted.', en: 'If you are 15 to 35 years old, this law is for you.' },
+    { es: 'Si estudia en la universidad y es de pocos recursos, puede pedir ayuda directa o beca al Ministerio de la Juventud.', en: 'If you are a university student with little money, you can ask the Youth Ministry for direct help or a scholarship.' },
+    { es: 'Puede entregar los papeles de becas y ayudas en su provincia o municipio, donde el Ministerio tenga acuerdos con centros de estudio.', en: 'You can hand in scholarship and aid papers in your province or town, where the Ministry has agreements with schools.' },
+    { es: 'Si quiere emprender, el Ministerio le orienta para conseguir préstamos pequeños y armar su plan de negocio.', en: 'If you want to start a business, the Ministry guides you to get small loans and build your business plan.' },
+    { es: 'El Ministerio debe promover que los jóvenes consigan un empleo digno.', en: 'The Ministry must help young people find decent work.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Quién es joven para esta ley?', en: 'Who counts as young under this law?' },
@@ -46,7 +54,7 @@ module.exports = {
     {
       h: { es: '¿Me pueden ayudar a pagar la universidad?', en: 'Can they help me pay for university?' },
       p: {
-        es: 'El Viceministerio de Desarrollo de Programas dirige la ayuda directa del Ministerio para jóvenes universitarios de pocos recursos y sirve de enlace con universidades del país y del extranjero. Antes de dar una beca, hace un estudio socioeconómico, o sea, revisa cómo vive usted y su familia para ver si de verdad la necesita. También lleva la información de los convenios de becas con universidades de aquí y de fuera, y dirige una ayuda económica a las asociaciones de estudiantes universitarios registradas en cada municipio.\n\nLas reglas y los montos de cada programa los fija el Ministerio, y cambian; pregunte allí cuáles están abiertos.',
+        es: 'De eso se ocupa el Viceministerio de Desarrollo de Programas. Dirige la ayuda directa del Ministerio para los jóvenes universitarios de pocos recursos. Y sirve de enlace con universidades del país y de fuera. Antes de dar una beca, hace un estudio socioeconómico. O sea, revisa cómo vive usted y su familia, para ver si de verdad la necesita.\n\nTambién guarda la información de los convenios de becas con universidades de aquí y de fuera. Y dirige una ayuda en dinero para las asociaciones de estudiantes universitarios registradas en cada municipio.\n\nLas reglas y los montos de cada programa los fija el Ministerio, y cambian. Pregunte allí cuáles están abiertos.',
         en: 'The Programme Development Vice-Ministry runs the Ministry’s direct aid for low-income university students and links up with universities at home and abroad. Before granting a scholarship, it does a socio-economic study, meaning it checks how you and your family live to see whether you really need it. It also keeps the information on scholarship agreements with universities here and abroad, and runs financial support for registered university student associations in each municipality.\n\nThe Ministry sets each programme’s rules and amounts, and they change; ask there which ones are open.',
       },
       art: 'dinero',
@@ -70,7 +78,7 @@ module.exports = {
     {
       h: { es: '¿Quién piensa las políticas para los jóvenes?', en: 'Who designs youth policies?' },
       p: {
-        es: 'El Viceministerio de Políticas Públicas diseña y supervisa las políticas del Estado para el desarrollo integral de los jóvenes en lo económico, lo social y lo político, buscando espacios más justos e inclusivos para que cada joven pueda cumplir su proyecto de vida. También propone ideas para nuevas leyes que atiendan las necesidades de la juventud, y coordina políticas con las instituciones en cada territorio, incluidas las de convivencia y orden público.\n\nEn pocas palabras: la Ley 49-00 da el marco, y el Ministerio lo pone a caminar con programas.',
+        es: 'Eso le toca al Viceministerio de Políticas Públicas. Diseña y vigila los planes del Estado para que los jóvenes crezcan bien en lo económico, lo social y lo político. Busca que haya espacios más justos y abiertos a todos, para que cada joven pueda cumplir su proyecto de vida.\n\nTambién propone ideas para nuevas leyes que atiendan lo que necesita la juventud. Y se pone de acuerdo con las instituciones de cada lugar en sus planes, también los de convivencia y orden público.\n\nEn pocas palabras: la Ley 49-00 da el marco, y el Ministerio lo pone a caminar con programas.',
         en: 'The Public Policy Vice-Ministry designs and oversees the State’s policies for the integral development of young people in economic, social and political life, seeking fairer and more inclusive spaces so each young person can carry out their life plan. It also proposes ideas for new laws to meet young people’s needs, and coordinates policies with institutions in each area, including those on community life and public order.\n\nIn short: Law 49-00 provides the framework, and the Ministry puts it to work through programmes.',
       },
       art: 'gobierno',

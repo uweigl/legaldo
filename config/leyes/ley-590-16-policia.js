@@ -25,6 +25,17 @@ module.exports = {
     es: 'La Policía Nacional existe para proteger la vida y los derechos de la gente y mantener el orden. Esta ley dice cuál es su misión, qué principios deben seguir los agentes, cuándo pueden usar la fuerza, qué está prohibido y dónde puede usted quejarse si un agente actúa mal. Conocerla ayuda a que el trato sea respetuoso de los dos lados.',
     en: 'The National Police exists to protect people\'s lives and rights and to keep order. This law sets its mission, the principles officers must follow, when they may use force, what is forbidden and where you can complain if an officer acts wrongly. Knowing it helps keep the dealings respectful on both sides.',
   },
+  rights: [
+    { es: 'Nadie lo puede detener sin orden escrita de un juez, salvo que lo agarren cometiendo el delito.', en: 'Nobody can arrest you without a written order from a judge, unless you are caught in the act.' },
+    { es: 'El agente que lo detiene tiene que identificarse y llevar su número visible. Apúntelo.', en: 'The officer who arrests you must identify themselves and wear a visible number. Write it down.' },
+    { es: 'Si lo detienen, puede llamar enseguida a su familia, a un abogado o a una persona de confianza.', en: 'If you are arrested, you can call your family, a lawyer or someone you trust straight away.' },
+    { es: 'Tienen que llevarlo ante un juez dentro de las 48 horas, o soltarlo.', en: 'They must take you before a judge within 48 hours, or let you go.' },
+    { es: 'Nadie le puede dar golpes, torturas ni malos tratos, y el agente no se puede excusar diciendo que cumplía órdenes.', en: 'Nobody may beat, torture or mistreat you, and the officer cannot excuse it by saying they were following orders.' },
+    { es: 'Si un agente actúa mal, puede quejarse en Asuntos Internos o la Inspectoría General; si es un delito, también en la fiscalía.', en: 'If an officer acts wrongly, you can complain to Internal Affairs or the Inspectorate General; if it is a crime, also to the prosecutor.' },
+  ],
+  duties: [
+    { es: 'Si lo detienen, mantenga la calma y no se resista. Los reclamos se hacen después, por las vías correctas.', en: 'If you are arrested, stay calm and don’t resist. Complaints are made afterwards, through the proper channels.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué está la Policía?', en: 'What is the Police for?' },
@@ -58,7 +69,7 @@ module.exports = {
     {
       h: { es: '¿Qué le está prohibido a un agente?', en: 'What is an officer forbidden to do?' },
       p: {
-        es: 'La ley llama faltas muy graves, entre otras: abusar de sus funciones causando daño grave a las personas, dar tratos inhumanos, degradantes o discriminatorios a quien está bajo custodia policial, consumir alcohol o drogas durante el servicio, y discriminar por raza, religión, sexo, edad, opinión u otra condición.\n\nTampoco puede divulgar datos de una investigación sin permiso del Ministerio Público. Y la ley prohíbe asignar agentes para proteger a personas particulares o a empresas privadas.',
+        es: 'La ley llama faltas muy graves, entre otras, estas: abusar del cargo y hacerle daño grave a la gente. Maltratar, humillar o discriminar a quien está preso en manos de la Policía. Beber alcohol o usar drogas en el servicio. Y discriminar a alguien por su raza, religión, sexo, edad, opinión u otra cosa.\n\nEl agente tampoco puede contar datos de una investigación sin permiso del Ministerio Público. Y la ley prohíbe poner agentes a cuidar a personas particulares o a empresas privadas.',
         en: 'The law lists as very serious misconduct, among others: abusing their powers in a way that seriously harms people, inflicting inhuman, degrading or discriminatory treatment on anyone in police custody, using alcohol or drugs on duty, and discriminating on grounds of race, religion, sex, age, opinion or any other condition.\n\nNor may they disclose details of an investigation without the Public Prosecution Service\'s permission. And the law forbids assigning officers to protect private individuals or private companies.',
       },
     },

@@ -24,6 +24,17 @@ module.exports = {
     es: "La Ley 169-14 se aprobó en mayo de 2014, después de la Sentencia TC/0168/13 del Tribunal Constitucional. Busca una salida para dos grupos de personas nacidas en el país: las que el propio Estado inscribió en el Registro Civil con documentos que no eran los correctos, y las hijas e hijos de padres extranjeros en situación irregular que nunca fueron inscritos.",
     en: "Law 169-14 was passed in May 2014, after Constitutional Court ruling TC/0168/13. It seeks a solution for two groups of people born in the country: those whom the State itself entered in the Civil Registry on documents that were not the proper ones, and the children of foreign parents with irregular migration status who were never registered.",
   },
+  rights: [
+    { es: 'Si nació aquí entre 1929 y 2007 y el Estado lo inscribió con papeles que no eran los correctos, la JCE debe regularizar su acta sin que usted haga trámites.', en: 'If you were born here between 1929 and 2007 and the State registered you with the wrong papers, the JCE must fix your record without you doing any paperwork.' },
+    { es: 'Si es del grupo A, la JCE le da cédula, con el mismo número si ya la tenía.', en: 'If you are in group A, the JCE gives you an ID card, with the same number if you had one before.' },
+    { es: 'El Estado reconoce lo que usted hizo con esos papeles: su matrimonio, sus hijos o una compra.', en: 'The State recognises what you did with those papers: your marriage, your children or a purchase.' },
+    { es: 'Si es del grupo B y se regularizó, puede pedir la naturalización dos años después de obtener su categoría migratoria.', en: 'If you are in group B and got regularised, you can apply for naturalisation two years after getting your migration status.' },
+    { es: 'Nada de lo que da esta ley le puede costar dinero: no hay tasa ni costo para los beneficiarios.', en: 'Nothing this law grants can cost you money: there is no fee or charge for those it covers.' },
+  ],
+  duties: [
+    { es: 'Quien diga algo falso al pedir el registro o la naturalización puede recibir de dos a cinco años de cárcel y una multa.', en: 'Anyone who lies when applying for registration or naturalisation can get two to five years in prison and a fine.' },
+    { es: 'Para naturalizarse por esta vía tiene que presentar una certificación de que no tiene antecedentes penales.', en: 'To naturalise this way you must present a certificate showing you have no criminal record.' },
+  ],
   parts: [
     {
       h: { es: "¿Por qué existe esta ley?", en: "Why does this law exist?" },

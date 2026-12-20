@@ -24,6 +24,21 @@ module.exports = {
     es: 'Esta ley de 1958 es la que manda en los edificios de apartamentos, torres y residenciales divididos por unidades. Dice qué es suyo solo, qué es de todos, quién paga el mantenimiento y cómo se toman las decisiones entre vecinos.',
     en: 'This 1958 law governs apartment buildings, towers and other properties divided into units. It says what belongs to you alone, what belongs to everyone, who pays for upkeep and how neighbours make decisions together.',
   },
+  rights: [
+    { es: 'Su apartamento es suyo, y también le toca su parte del techo, los pasillos, el ascensor y el patio.', en: 'Your apartment is yours, and you also own your share of the roof, hallways, lift and yard.' },
+    { es: 'Puede vender, hipotecar o alquilar su apartamento sin pedirle permiso a los vecinos.', en: 'You can sell, mortgage or rent out your apartment without asking the neighbours for permission.' },
+    { es: 'Tiene derecho a votar en la asamblea según el peso de su unidad, y puede mandar a otra persona a votar por usted.', en: 'You have the right to vote in the assembly according to your unit’s weight, and you can send someone to vote for you.' },
+    { es: 'Nadie le puede cambiar el porcentaje de su cuota si no están de acuerdo todos los dueños, sin faltar uno.', en: 'Nobody can change your share of the fees unless every single owner agrees.' },
+    { es: 'Si el edificio no tiene administrador, usted puede pedirle al juez de paz que nombre uno.', en: 'If the building has no administrator, you can ask the justice of the peace to name one.' },
+    { es: 'Si alquila en un condominio, la Ley 85-25 le da voz en las reuniones y asambleas.', en: 'If you rent in a condominium, Law 85-25 gives you a voice in the meetings and assemblies.' },
+  ],
+  duties: [
+    { es: 'Usted debe pagar su cuota de mantenimiento, viva o no en el apartamento y use o no la piscina o el ascensor.', en: 'You must pay your maintenance fee, whether or not you live there and whether or not you use the pool or lift.' },
+    { es: 'Si no paga, la deuda se puede inscribir en el Registro de Títulos y queda pegada al apartamento.', en: 'If you don’t pay, the debt can be registered at the Title Registry and stays attached to the apartment.' },
+    { es: 'No puede hacer cambios que pongan en peligro el edificio, le cambien la cara o molesten la tranquilidad de los vecinos.', en: 'You cannot make changes that endanger the building, change how it looks or disturb the neighbours’ peace.' },
+    { es: 'Tiene que usar su unidad para lo que dice el reglamento. Las reparaciones de adentro las paga usted.', en: 'You have to use your unit for what the rules say. Repairs inside your apartment are on you.' },
+    { es: 'Antes de vender, avísele al administrador y ponga al día su cuota.', en: 'Before you sell, tell the administrator and bring your fees up to date.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es mío y qué es de todos?', en: 'What is mine and what belongs to everyone?' },

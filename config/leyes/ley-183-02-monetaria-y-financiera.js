@@ -24,6 +24,18 @@ module.exports = {
     es: 'Esta ley pone las reglas del dinero y de los bancos en la República Dominicana. Dice quién hace los billetes, quién vigila a los bancos, qué tienen que cuidar los bancos de sus clientes y qué pasa con el dinero de la gente si un banco quiebra. De ella sale también el derecho a reclamarle al banco ante ProUsuario.',
     en: 'This law sets the rules for money and banks in the Dominican Republic. It says who prints the banknotes, who supervises banks, what banks must protect for their customers and what happens to people\'s money if a bank fails. It is also the basis for the right to complain about a bank to ProUsuario.',
   },
+  rights: [
+    { es: 'Su banco tiene que guardar en secreto lo que usted tiene y hace con su dinero, salvo las excepciones de la ley.', en: 'Your bank must keep secret what you have and do with your money, except in the cases the law names.' },
+    { es: 'Si su banco quiebra, el Fondo de Contingencia le garantiza sus depósitos hasta RD$1,860,000.', en: 'If your bank fails, the Contingency Fund guarantees your deposits up to RD$1,860,000.' },
+    { es: 'Puede reclamarle al banco sin pagar nada, y el banco tiene hasta 30 días para responderle (45 en casos complicados).', en: 'You can complain to your bank free of charge, and the bank has up to 30 days to reply (45 in complex cases).' },
+    { es: 'Si el banco no le responde o no le convence, puede reclamar en ProUsuario, que tiene 60 días para resolver.', en: 'If the bank doesn’t reply or you aren’t satisfied, you can complain to ProUsuario, which has 60 days to decide.' },
+    { es: 'Los bancos solo pueden usar su historial de deudas para conocer su riesgo, no para otra cosa.', en: 'Banks can only use your debt history to judge your risk, not for anything else.' },
+  ],
+  duties: [
+    { es: 'Primero reclame en el banco, por escrito, y guarde la constancia o el número de reclamación.', en: 'First complain to the bank, in writing, and keep the receipt or the complaint number.' },
+    { es: 'Tiene 90 días para ir a ProUsuario, desde la respuesta del banco o desde el día en que debió responder.', en: 'You have 90 days to go to ProUsuario, from the bank’s reply or from the day it should have replied.' },
+    { es: 'Si no mueve una cuenta en diez años, se considera abandonada y el dinero puede pasar al Banco Central.', en: 'If you don’t use an account for ten years, it is considered abandoned and the money can go to the Central Bank.' },
+  ],
   parts: [
     {
       h: { es: '¿Quién manda en el dinero del país?', en: 'Who is in charge of the country\'s money?' },
@@ -35,8 +47,8 @@ module.exports = {
     {
       h: { es: '¿Quién puede guardar el dinero de la gente?', en: 'Who may take people\'s deposits?' },
       p: {
-        es: 'Recibir dinero del público de forma habitual para prestárselo a otros se llama intermediación financiera. La ley dice que solo pueden hacerlo las entidades autorizadas y vigiladas: bancos múltiples, bancos de ahorro y crédito, corporaciones de crédito, asociaciones de ahorros y préstamos y entidades públicas. Las cooperativas tienen sus propias leyes.\n\nSi alguien le ofrece guardar su dinero con intereses muy altos y no es una entidad autorizada, desconfíe. Antes de depositar, pregunte en la Superintendencia de Bancos si esa entidad tiene permiso.',
-        en: 'Regularly taking money from the public to lend it to others is called financial intermediation. The law says only authorised, supervised entities may do it: multiple banks, savings and credit banks, credit corporations, savings and loan associations and public entities. Cooperatives have their own laws.\n\nIf someone offers to keep your money at very high interest and is not an authorised entity, be wary. Before depositing, ask the Superintendency of Banks whether that entity has a licence.',
+        es: 'Cuando alguien recibe dinero de la gente, una y otra vez, para prestárselo a otros, eso se llama intermediación financiera. La ley dice que solo lo pueden hacer las entidades que tienen permiso y están vigiladas. Son los bancos múltiples, los bancos de ahorro y crédito, las corporaciones de crédito, las asociaciones de ahorros y préstamos y las entidades públicas. Las cooperativas tienen sus propias leyes.\n\nSi alguien le ofrece guardar su dinero con intereses muy altos y no tiene permiso, desconfíe. Antes de depositar, pregunte en la Superintendencia de Bancos si esa entidad tiene permiso.',
+        en: 'When someone takes money from the public, again and again, to lend it to others, that is called financial intermediation. The law says only licensed and supervised entities can do it. These are multiple banks, savings and credit banks, credit corporations, savings and loan associations and public entities. Cooperatives have their own laws.\n\nIf someone offers to keep your money at very high interest and has no licence, be wary. Before depositing, ask the Superintendency of Banks whether that entity is licensed.',
       },
     },
     {

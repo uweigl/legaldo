@@ -24,6 +24,22 @@ module.exports = {
     es: 'El Código Civil es la ley de la vida diaria entre particulares: cómo se hace un contrato, qué es ser dueño, qué pasa con los bienes cuando alguien muere, cómo se reparten los bienes de un matrimonio y quién paga cuando uno le causa un daño a otro. Aquí le explicamos las partes que más se encuentran en la vida.',
     en: 'The Civil Code is the law of everyday life between private people: how a contract is made, what owning something means, what happens to property when someone dies, how a married couple\'s property is shared, and who pays when one person harms another. Here we explain the parts people meet most often.',
   },
+  rights: [
+    { es: 'Nadie le puede quitar su propiedad, salvo por utilidad pública y pagándole una justa indemnización.', en: 'Nobody can take your property, except for public use and with fair compensation.' },
+    { es: 'Lo que su tierra produce, la cosecha y las crías, es suyo.', en: 'What your land produces, the harvest and the young animals, is yours.' },
+    { es: 'Si su finca queda encerrada, sin salida al camino, puede reclamar un paso por el terreno del vecino, pagando el daño que cause.', en: 'If your farm is shut in with no way out to the road, you can claim a path across a neighbour’s land, paying for the harm it causes.' },
+    { es: 'Los hijos heredan a sus padres por partes iguales: hembras o varones, mayores o menores, de cualquier matrimonio.', en: 'Children inherit from their parents in equal shares: girls or boys, older or younger, from any marriage.' },
+    { es: 'Si alguien le causa un daño, aunque sea por descuido, tiene que pagárselo.', en: 'If someone harms you, even through carelessness, they have to pay for it.' },
+    { es: 'Si se casó sin contrato de bienes, ninguno de los dos puede vender ni hipotecar un bien común sin la firma del otro.', en: 'If you married without a property contract, neither spouse can sell or mortgage shared property without the other’s consent.' },
+  ],
+  duties: [
+    { es: 'Usted debe cumplir lo que firmó en un contrato, y de buena fe.', en: 'You must keep what you signed in a contract, in good faith.' },
+    { es: 'Si dice que ya pagó, usted tiene que probarlo. Guarde los recibos.', en: 'If you say you already paid, you have to prove it. Keep your receipts.' },
+    { es: 'Su terreno tiene que recibir el agua que baja sola de la finca de arriba; no puede hacerle un dique para trancarla.', en: 'Your land must take the water that flows down on its own from the farm above; you can’t build a dam to block it.' },
+    { es: 'Usted responde por los daños que causen sus hijos menores que viven con usted, sus empleados en el trabajo, su animal o su vehículo.', en: 'You answer for harm caused by your minor children living with you, your employees at work, your animal or your vehicle.' },
+    { es: 'Si le dañaron algo sin intención, por lo general tiene seis meses para reclamar; si fue a propósito, un año. Después se pierde.', en: 'If someone harmed you by accident, you usually have six months to claim; if on purpose, one year. After that it is lost.' },
+    { es: 'Si hace su testamento a mano, tiene que escribirlo todo usted, con la fecha y su firma; si no, no vale.', en: 'If you write your will by hand, you must write all of it yourself, with the date and your signature; otherwise it is not valid.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hace válido un contrato?', en: 'What makes a contract valid?' },

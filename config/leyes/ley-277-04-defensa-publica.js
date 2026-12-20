@@ -25,6 +25,18 @@ module.exports = {
     es: 'Esta ley creó la Oficina Nacional de Defensa Pública: abogados pagados por el Estado que defienden gratis a la persona acusada de un delito que no tiene abogado. La idea es sencilla: nadie debe ir solo ante un juez penal porque no tiene con qué pagar.',
     en: 'This law created the National Public Defence Office: lawyers paid by the State who defend, free of charge, a person accused of a crime who has no lawyer. The idea is simple: nobody should face a criminal judge alone because they cannot pay.',
   },
+  rights: [
+    { es: 'Si lo acusan de un delito y no tiene con qué pagar abogado, le toca un defensor público gratis.', en: 'If you are accused of a crime and can’t pay a lawyer, you get a free public defender.' },
+    { es: 'El defensor lo acompaña desde el primer momento del caso hasta que usted sale del sistema penal, con apelaciones y todo.', en: 'The defender is with you from the first step of the case until you leave the criminal system, appeals included.' },
+    { es: 'El servicio trabaja las 24 horas, también domingos y días feriados.', en: 'The service works 24 hours a day, Sundays and holidays too.' },
+    { es: 'Lo que usted le cuenta a su defensor queda entre los dos, y puede hablar con él antes de declarar.', en: 'What you tell your defender stays between the two of you, and you can talk to them before you make a statement.' },
+    { es: 'Puede quedarse callado sin que eso se use en su contra.', en: 'You can stay silent, and it can’t be used against you.' },
+    { es: 'Si no está conforme con su defensor, puede quejarse ante la Oficina de Control del Servicio, o cambiarlo por un abogado privado.', en: 'If you’re not happy with your defender, you can complain to the Service Control Office, or switch to a private lawyer.' },
+  ],
+  duties: [
+    { es: 'Si lo detienen y no tiene abogado, dígalo claro para que el juez le ponga un defensor público.', en: 'If you are arrested and have no lawyer, say so clearly so the judge assigns you a public defender.' },
+    { es: 'Si se comprueba que usted sí podía pagar y usó el servicio, quizás tenga que pagar la tarifa que fije el Consejo.', en: 'If it turns out you could pay and you used the service, you may have to pay the fee the Council sets.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un defensor público?', en: 'What is a public defender?' },

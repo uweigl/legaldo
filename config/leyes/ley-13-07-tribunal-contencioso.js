@@ -24,11 +24,24 @@ module.exports = {
     es: 'Cuando una oficina del Estado, la DGII o un ayuntamiento toma una decisión que usted considera injusta o ilegal, esta ley le dice a qué tribunal ir, en cuánto tiempo y cómo pedirle al juez que frene esa decisión mientras se decide el caso. En lenguaje de abogados, eso es lo "contencioso administrativo" (pleitos contra la Administración) y lo "contencioso tributario" (pleitos sobre impuestos).',
     en: 'When a State office, the tax authority (DGII) or a town council makes a decision you consider unfair or unlawful, this law tells you which court to go to, how long you have and how to ask the judge to halt that decision while the case is decided. In lawyers\' terms, that is "contencioso administrativo" (lawsuits against the Administration) and "contencioso tributario" (tax lawsuits).',
   },
+  rights: [
+    { es: 'Si una oficina del Estado, la DGII o el ayuntamiento toma una decisión injusta contra usted, puede demandarla ante un tribunal.', en: 'If a State office, the DGII or the town council makes an unfair decision against you, you can take it to court.' },
+    { es: 'Puede ir directo al tribunal: no tiene que reclamar primero en la oficina.', en: 'You can go straight to court: you don’t have to complain to the office first.' },
+    { es: 'Fuera del Distrito Nacional y la provincia Santo Domingo, su pleito con el ayuntamiento lo ve el juzgado de su lugar.', en: 'Outside the National District and Santo Domingo province, your case against the town council is heard by your local court.' },
+    { es: 'Puede pedir al juez que frene la decisión mientras se ve el caso: hace audiencia en 5 días y decide en no más de 5 días.', en: 'You can ask the judge to halt the decision while the case goes on: a hearing within 5 days and a ruling within 5 days at most.' },
+    { es: 'Si el Estado o el municipio le causó un daño, puede reclamar que se lo paguen.', en: 'If the State or the town council harmed you, you can claim compensation.' },
+  ],
+  duties: [
+    { es: 'Por regla general, tiene 30 días desde que le notifican la decisión para demandar.', en: 'As a rule, you have 30 days from being notified of the decision to sue.' },
+    { es: 'Si la autoridad actuó a la fuerza, sin decisión escrita, tiene solo 10 días.', en: 'If the authority acted by force, with no written decision, you have only 10 days.' },
+    { es: 'Para reclamar que le paguen un daño, tiene un año desde el hecho.', en: 'To claim payment for harm, you have one year from the event.' },
+    { es: 'Anote la fecha en que recibió la notificación: los plazos son cortos y no esperan.', en: 'Write down the date you got the notice: the deadlines are short and don’t wait.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué tribunal ve los pleitos contra el Estado?', en: 'Which court hears lawsuits against the State?' },
       p: {
-        es: 'Antes de esta ley, el Tribunal Superior Administrativo lo ejercía la Cámara de Cuentas, un órgano que no era parte del Poder Judicial. La Ley 13-07 pasó esos casos, y los del tribunal monetario y financiero, al Tribunal Contencioso Tributario, que desde entonces se llamó Tribunal Contencioso Tributario y Administrativo.\n\nHoy se le conoce como Tribunal Superior Administrativo (TSA). La Constitución lo define como una jurisdicción especializada, dividida en salas, cuyas decisiones se pueden recurrir en casación ante la Suprema Corte de Justicia. Según el Poder Judicial, tiene jurisdicción nacional, cinco salas y 17 jueces, y recibe expedientes de todo el país.',
+        es: 'Antes de esta ley, los casos del Tribunal Superior Administrativo los veía la Cámara de Cuentas. Pero la Cámara de Cuentas no era parte del Poder Judicial. La Ley 13-07 pasó esos casos al Tribunal Contencioso Tributario. También le pasó los casos del tribunal monetario y financiero. Desde entonces se llamó Tribunal Contencioso Tributario y Administrativo.\n\nHoy se le conoce como Tribunal Superior Administrativo (TSA). La Constitución dice que es una jurisdicción especializada, dividida en salas. Sus fallos se pueden llevar en casación ante la Suprema Corte de Justicia. Según el Poder Judicial, ve casos de todo el país. Tiene cinco salas y 17 jueces.',
         en: 'Before this law, the Tribunal Superior Administrativo was run by the Cámara de Cuentas (audit court), a body outside the Judiciary. Law 13-07 moved those cases, and those of the monetary and financial court, to the Tax Court, which from then on was called the Tribunal Contencioso Tributario y Administrativo.\n\nToday it is known as the Tribunal Superior Administrativo (TSA). The Constitution defines it as a specialised court, divided into chambers, whose decisions may be appealed in cassation to the Supreme Court. According to the Judiciary, it has national jurisdiction, five chambers and 17 judges, and receives files from the whole country.',
       },
     },

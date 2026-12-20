@@ -24,6 +24,19 @@ module.exports = {
     es: 'El seguro agropecuario es un seguro para el que siembra o cría. Si una sequía, un ciclón, una inundación o una plaga le daña la cosecha, o se le mueren los animales, la aseguradora le paga una parte de lo perdido. La Ley 157-09 lo creó, dijo que el Estado ayuda a pagar la prima y puso a la Dirección General de Riesgos Agropecuarios (DIGERA) a cargo.',
     en: 'Agricultural insurance is insurance for people who grow crops or raise animals. If a drought, hurricane, flood or pest damages your crop, or your animals die, the insurer pays part of the loss. Law 157-09 created it, said the State helps pay the premium, and put the Directorate General of Agricultural Risks (DIGERA) in charge.',
   },
+  rights: [
+    { es: 'Si una sequía, un ciclón, una inundación o una plaga le daña la cosecha, el seguro le paga una parte de lo perdido.', en: 'If a drought, hurricane, flood or pest damages your crop, the insurance pays part of what you lost.' },
+    { es: 'Si se le muere un animal por accidente o enfermedad, el seguro de ganado le paga por cada animal perdido.', en: 'If an animal dies from an accident or disease, livestock insurance pays you for each animal lost.' },
+    { es: 'El Estado le ayuda a pagar la prima: ese descuento se le aplica al firmar la póliza.', en: 'The State helps you pay the premium: the discount is applied when you sign the policy.' },
+    { es: 'Puede asegurarse solo o en grupo, a través de una cooperativa o una asociación de productores.', en: 'You can insure on your own or in a group, through a cooperative or a producers’ association.' },
+    { es: 'Si no está de acuerdo con la aseguradora, el Ministerio de Agricultura puede servir de árbitro.', en: 'If you disagree with the insurer, the Ministry of Agriculture can act as arbiter.' },
+  ],
+  duties: [
+    { es: 'Si pide un préstamo agrícola con dinero público, como en el Banco Agrícola, debe contratar el seguro antes.', en: 'If you take a farm loan with public money, such as from the Banco Agrícola, you must buy the insurance first.' },
+    { es: 'Si asegura un rubro, tiene que incluir todas sus parcelas o todos sus animales de ese rubro, no solo una parte.', en: 'If you insure a crop or herd, you must include all your plots or animals of that kind, not just some.' },
+    { es: 'Debe cumplir las normas técnicas de la DIGERA para cuidar ese cultivo o esos animales.', en: 'You must follow DIGERA’s technical rules for caring for that crop or those animals.' },
+    { es: 'El seguro no paga lo que se pierde por descuido. Lea la póliza antes de firmar.', en: 'The insurance doesn’t pay for losses due to carelessness. Read the policy before signing.' },
+  ],
   parts: [
     {
       h: { es: '¿Contra qué me protege?', en: 'What does it protect me against?' },
@@ -66,7 +79,7 @@ module.exports = {
     {
       h: { es: '¿Quién vende el seguro y quién vigila?', en: 'Who sells the insurance and who oversees it?' },
       p: {
-        es: 'Solo pueden vender este seguro las compañías autorizadas por la Superintendencia de Seguros para el ramo agrícola y pecuario. La Superintendencia vigila a las aseguradoras.\n\nEl Ministerio de Agricultura es el responsable de aplicar la ley, y lo hace por medio de la DIGERA, que tiene un directorio donde se sientan el Ministro de Agricultura, Hacienda, la Superintendencia de Seguros, organizaciones de productores y de la reforma agraria, las aseguradoras y el Banco Agrícola. La ley también creó el Fondo Dominicano de Apoyo al Seguro Agropecuario, que el Ministerio de Hacienda debe poner cada año en el presupuesto para el apoyo del Estado a las primas.',
+        es: 'Este seguro solo lo pueden vender las compañías que la Superintendencia de Seguros autoriza para el ramo agrícola y pecuario. La Superintendencia vigila a las aseguradoras.\n\nQuien aplica la ley es el Ministerio de Agricultura, por medio de la DIGERA. La DIGERA tiene un directorio. Allí se sientan el Ministro de Agricultura, Hacienda, la Superintendencia de Seguros, las aseguradoras y el Banco Agrícola. También grupos de productores y de la reforma agraria. La ley además creó el Fondo Dominicano de Apoyo al Seguro Agropecuario. Con ese fondo el Estado ayuda a pagar las primas. Hacienda lo debe poner cada año en el presupuesto.',
         en: 'Only companies authorised by the Superintendency of Insurance for the agricultural and livestock line can sell this insurance. The Superintendency supervises insurers.\n\nThe Ministry of Agriculture is responsible for applying the law, through DIGERA, whose board includes the Minister of Agriculture, Finance, the Superintendency of Insurance, producers\' and agrarian reform organisations, the insurers and the Banco Agrícola. The law also created the Dominican Fund to Support Agricultural Insurance, which the Ministry of Finance must include in the budget each year for the State\'s premium support.',
       },
     },

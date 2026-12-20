@@ -24,6 +24,12 @@ module.exports = {
     es: 'La Ley 12-06 es la ley de salud mental del país. Su objetivo es proteger el derecho de toda persona a la mejor atención disponible cuando su mente o sus emociones necesitan ayuda. En 2026 el Senado estudia una ley nueva que la cambiaría, pero mientras no se apruebe, esta es la que rige.',
     en: 'Law 12-06 is the country\'s mental health law. Its aim is to protect everyone\'s right to the best available care when their mind or emotions need help. In 2026 the Senate is studying a new law that would replace it, but until that is passed, this is the law in force.',
   },
+  rights: [
+    { es: 'Tiene derecho a la mejor atención disponible cuando su mente o sus emociones necesitan ayuda.', en: 'You have the right to the best care available when your mind or emotions need help.' },
+    { es: 'Puede buscar ayuda en un hospital o en el centro de salud de su zona, igual que para cualquier otra enfermedad.', en: 'You can seek help at a hospital or your local health centre, just as for any other illness.' },
+    { es: 'Si le niegan la atención o lo tratan mal por su condición, un abogado de Juris puede orientarle sobre sus derechos.', en: 'If you are refused care or treated badly because of your condition, a Juris lawyer can advise you on your rights.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Para qué sirve esta ley?', en: 'What is this law for?' },

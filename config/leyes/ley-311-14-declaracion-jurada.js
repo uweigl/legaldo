@@ -27,11 +27,24 @@ module.exports = {
     es: 'Esta ley obliga a los funcionarios públicos de cierto nivel a decir, bajo juramento, qué tienen cuando entran al cargo y qué tienen cuando salen. Así el pueblo puede comparar. La Constitución ya manda que el funcionario pruebe siempre de dónde salieron sus bienes; esta ley dice cómo, cuándo y ante quién.',
     en: 'This law requires public officials above a certain level to state, under oath, what they own when they take office and what they own when they leave. That way the public can compare. The Constitution already requires officials to always prove where their assets came from; this law says how, when and before whom.',
   },
+  rights: [
+    { es: 'Puede ver en la página de la Cámara de Cuentas lo que declararon los funcionarios, menos la parte confidencial.', en: 'You can see what officials declared on the Chamber of Accounts website, except the confidential part.' },
+    { es: 'Puede denunciar una declaración que crea falsa, y la Cámara de Cuentas la tiene que revisar.', en: 'You can report a declaration you think is false, and the Chamber of Accounts has to review it.' },
+    { es: 'Ni el secreto bancario ni el fiscal frenan a la Cámara de Cuentas ni al Ministerio Público en esa revisión.', en: 'Neither bank secrecy nor tax secrecy can stop the Chamber of Accounts or the prosecutors in that review.' },
+    { es: 'Si usted es funcionario, sus números de cuenta y la dirección de su casa no se publican.', en: 'If you are an official, your account numbers and home address are not published.' },
+  ],
+  duties: [
+    { es: 'Si su cargo está en la lista, declare sus bienes ante notario dentro de los 30 días de entrar al cargo.', en: 'If your post is on the list, declare your assets before a notary within 30 days of taking office.' },
+    { es: 'Al salir del cargo, presente su declaración final dentro de los 30 días.', en: 'When you leave office, file your final declaration within 30 days.' },
+    { es: 'Si no declara a tiempo o deja fuera un bien, es falta grave según la Ley 41-08.', en: 'If you don’t declare on time or leave out an asset, it is a serious offence under Law 41-08.' },
+    { es: 'Si miente en la declaración, la pena es de uno a dos años de prisión y multa de 20 a 40 salarios mínimos.', en: 'If you lie in the declaration, the penalty is one to two years in prison and a fine of 20 to 40 minimum wages.' },
+    { es: 'Tiene que probar, cuando se lo pidan, que lo que ganó en el cargo vino de forma legal.', en: 'When asked, you must prove that what you gained in office came legally.' },
+  ],
   parts: [
     {
       h: { es: '¿Quiénes tienen que declarar sus bienes?', en: 'Who must declare their assets?' },
       p: {
-        es: 'La lista es larga. Entre otros: el presidente y el vicepresidente, los senadores y diputados, los jueces, el procurador y los fiscales, los ministros y viceministros, los miembros de la Junta Central Electoral y de la Cámara de Cuentas, el gobernador del Banco Central, los alcaldes, vicealcaldes, regidores y tesoreros municipales, los directores de distritos municipales, los embajadores y cónsules, los directores generales, los gobernadores provinciales, los jefes militares y de la Policía con mando, el rector de la UASD y los encargados de compras de muchas instituciones.\n\nTambién entran los funcionarios de cualquier institución del Estado que se cree en el futuro y que maneje fondos públicos.',
+        es: 'La lista es larga. Entran, entre otros, estos cargos. El presidente y el vicepresidente. Los senadores y diputados. Los jueces, el procurador y los fiscales. Los ministros y viceministros. Los miembros de la Junta Central Electoral y de la Cámara de Cuentas. El gobernador del Banco Central.\n\nTambién los alcaldes, vicealcaldes, regidores y tesoreros de los municipios, y los directores de distritos municipales. Los embajadores y cónsules. Los directores generales y los gobernadores de provincia. Los jefes militares y de la Policía con mando. El rector de la UASD. Y los encargados de compras de muchas instituciones.\n\nTambién entran los funcionarios de cualquier institución del Estado que se cree en el futuro y que maneje fondos públicos.',
         en: 'The list is long. Among others: the president and vice-president, senators and deputies, judges, the attorney general and prosecutors, ministers and vice-ministers, members of the Junta Central Electoral and the Cámara de Cuentas (the audit chamber), the Central Bank governor, mayors, deputy mayors, councillors and municipal treasurers, heads of municipal districts, ambassadors and consuls, directors general, provincial governors, military and police chiefs in command, the rector of the UASD (the state university) and the purchasing heads of many institutions.\n\nIt also covers officials of any state institution created in the future that manages public funds.',
       },
       art: 'gobierno',

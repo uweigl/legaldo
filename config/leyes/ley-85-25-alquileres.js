@@ -24,6 +24,21 @@ module.exports = {
     es: 'Desde agosto de 2025, la Ley 85-25 es la que manda cuando usted alquila una casa, un apartamento o un local, o cuando usted es el dueño que alquila. Reemplazó las reglas viejas de 1955 y 1959 y puso todo en un solo texto: qué debe decir el contrato, cuánto depósito se puede pedir, cuánto puede subir el alquiler y cómo se saca a un inquilino, siempre con un juez.',
     en: 'Since August 2025, Law 85-25 governs renting a house, apartment or shop in the Dominican Republic, whether you are the tenant or the landlord. It replaced the old rules from 1955 and 1959 and gathered everything in one text: what the lease must say, how much deposit may be asked, how much the rent may rise and how a tenant may be evicted, always through a judge.',
   },
+  rights: [
+    { es: 'Por una vivienda, no le pueden pedir más de dos meses de depósito.', en: 'For a home, they cannot ask you for more than two months’ deposit.' },
+    { es: 'Si el contrato no dice otra cosa, no le pueden subir el alquiler de su casa más del 10 %.', en: 'Unless the contract says otherwise, your home rent cannot go up more than 10 %.' },
+    { es: 'Nadie lo puede sacar de la casa por su cuenta: hace falta la sentencia de un juez.', en: 'Nobody can throw you out on their own: it takes a judge’s ruling.' },
+    { es: 'Si el dueño quiere la casa porque se venció el contrato, tiene que avisarle por lo menos 90 días antes.', en: 'If the landlord wants the house back because the contract ended, they must give you at least 90 days’ notice.' },
+    { es: 'El dueño tiene cinco días desde que recibe la casa para decirle por escrito, con pruebas, si se queda con parte del depósito.', en: 'The landlord has five days from getting the house back to tell you in writing, with proof, if they are keeping part of the deposit.' },
+    { es: 'Si venden la casa, el dueño nuevo tiene que respetar su contrato. Y el dueño le tiene que dar recibo de lo que paga.', en: 'If the house is sold, the new owner must respect your contract. And the landlord must give you a receipt for what you pay.' },
+  ],
+  duties: [
+    { es: 'Usted debe pagar a tiempo, cuidar la casa y arreglar lo que usted o los suyos rompan.', en: 'You must pay on time, look after the house and fix what you or your family break.' },
+    { es: 'No puede subalquilar ni prestar la casa sin permiso escrito del dueño; si lo hace, le pueden terminar el contrato.', en: 'You cannot sublet or lend the house without the landlord’s written permission; if you do, the contract can be ended.' },
+    { es: 'No tumbe ni mueva paredes sin permiso, y devuelva la casa como la recibió.', en: 'Don’t knock down or move walls without permission, and return the house as you got it.' },
+    { es: 'Si es dueño, no saque a nadie sin sentencia: se expone a sanciones de la Ley 396-19.', en: 'If you are the landlord, don’t evict anyone without a ruling: you face penalties under Law 396-19.' },
+    { es: 'Si pierde el caso, tiene quince días desde que le notifican la sentencia para apelar.', en: 'If you lose the case, you have fifteen days from being served the judgment to appeal.' },
+  ],
   parts: [
     {
       h: { es: '¿A qué alquileres se aplica?', en: 'Which rentals does it cover?' },

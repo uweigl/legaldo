@@ -26,6 +26,15 @@ module.exports = {
     es: 'Esta ley creó las casas de acogida o refugios: lugares seguros y temporales donde una mujer que sufre violencia en su casa puede quedarse con sus hijos, lejos de quien la maltrata. Las casas dependen del Ministerio de la Mujer. Si usted o alguien cercano está en peligro ahora mismo, llame al 9-1-1.',
     en: 'This law created shelters (casas de acogida): safe, temporary places where a woman facing violence at home can stay with her children, away from the person abusing her. The shelters belong to the Ministry of Women. If you or someone close to you is in danger right now, call 9-1-1.',
   },
+  rights: [
+    { es: 'Si sufre violencia en su casa, puede ir a una casa de acogida: un lugar seguro donde quedarse un tiempo, lejos de quien la maltrata.', en: 'If you suffer violence at home, you can go to a shelter: a safe place to stay for a while, away from the person hurting you.' },
+    { es: 'Puede llevar a sus hijos con usted al refugio.', en: 'You can take your children with you to the shelter.' },
+    { es: 'Además del techo, le toca apoyo para su salud, ayuda legal y apoyo social para volver a pararse.', en: 'Besides a roof, you get health care, legal help and social support to get back on your feet.' },
+    { es: 'Puede llamar al *212 del Ministerio de la Mujer: es gratis, confidencial y funciona las 24 horas. En una emergencia, al 9-1-1.', en: 'You can call *212, the Ministry of Women’s line: free, confidential and open 24 hours. In an emergency, call 9-1-1.' },
+    { es: 'No necesita tener los papeles listos para pedir ayuda. Lo primero es estar a salvo usted y sus hijos.', en: 'You don’t need your papers ready to ask for help. First comes keeping you and your children safe.' },
+    { es: 'Puede estar a salvo en el refugio mientras su denuncia contra el agresor avanza en la fiscalía.', en: 'You can stay safe in the shelter while your complaint against the abuser moves forward at the prosecutor’s office.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Qué es una casa de acogida?', en: 'What is a shelter?' },

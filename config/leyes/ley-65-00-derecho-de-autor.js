@@ -24,6 +24,19 @@ module.exports = {
     es: 'Esta ley protege lo que una persona crea: una canción, un libro, una foto, un dibujo, un programa de computadora. Dice quién es el dueño, qué puede hacer con su obra y por cuánto tiempo. También importa a negocios como colmados, salones y colmadones que ponen música para sus clientes. La oficina encargada es la ONDA, la Oficina Nacional de Derecho de Autor.',
     en: 'This law protects what a person creates: a song, a book, a photo, a drawing, a computer program. It says who owns it, what the owner can do with the work and for how long. It also matters to businesses such as stores, salons and bars that play music for customers. The office in charge is ONDA, the National Copyright Office.',
   },
+  rights: [
+    { es: 'Su canción, su libro, su foto o su dibujo es suyo desde que lo crea, aunque no lo registre.', en: 'Your song, book, photo or drawing is yours from the moment you create it, even without registering it.' },
+    { es: 'Puede registrar su obra en la ONDA. Es voluntario, pero sirve de prueba si hay pleito.', en: 'You can register your work with ONDA. It is voluntary, but it serves as proof if there is a dispute.' },
+    { es: 'Siempre tiene derecho a que digan que la obra es suya y a que no la deformen.', en: 'You always have the right to be named as the author and to stop your work being distorted.' },
+    { es: 'Usted decide quién copia, vende o pone su obra al público. Ese derecho dura toda su vida y setenta años más para sus herederos.', en: 'You decide who copies, sells or plays your work in public. That right lasts your whole life and seventy more years for your heirs.' },
+    { es: 'Puede citar a un autor diciendo su nombre, o hacer una sola copia de un libro para su uso personal.', en: 'You can quote an author giving their name, or make a single copy of a book for your personal use.' },
+  ],
+  duties: [
+    { es: 'Si pone música para los clientes de su colmado o salón, necesita licencia de la sociedad que cobra por los autores.', en: 'If you play music for customers in your shop or salon, you need a licence from the society that collects for authors.' },
+    { es: 'Si usa esa música sin licencia, tiene que pagar la tarifa con un recargo del 50 % por todo el tiempo de uso.', en: 'If you use that music without a licence, you must pay the fee plus a 50 % surcharge for the whole time of use.' },
+    { es: 'No puede copiar, vender ni difundir obras ajenas sin permiso: son seis meses a tres años de prisión y multa.', en: 'You cannot copy, sell or spread other people’s works without permission: six months to three years in prison and a fine.' },
+    { es: 'Si encarga un logo o unas fotos, ponga por escrito de quién quedan los derechos.', en: 'If you commission a logo or photos, put in writing who keeps the rights.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué cosas protege?', en: 'What does it protect?' },
@@ -73,7 +86,7 @@ module.exports = {
     {
       h: { es: '¿A dónde voy?', en: 'Where do I go?' },
       p: {
-        es: 'La ONDA lleva el registro de obras y de contratos sobre derechos, vigila a las sociedades de gestión colectiva y puede intervenir como conciliadora o árbitro en los conflictos, cuando las partes lo piden (artículo 187). Desde diciembre de 2017 está adscrita al Ministerio de Industria, Comercio y Mipymes.\n\nSi usted quiere registrar su obra, firmar un contrato para ceder o licenciar sus derechos, cobrar regalías o responder a un reclamo por música en su negocio, un abogado de Juris puede ayudarle.',
+        es: 'La ONDA lleva el registro de obras y de contratos sobre derechos. También vigila a las sociedades que cobran por los autores. Y si las partes se lo piden, puede ayudar a arreglar un pleito o decidirlo como árbitro (artículo 187). Desde diciembre de 2017 depende del Ministerio de Industria, Comercio y Mipymes.\n\n¿Quiere registrar su obra? ¿Firmar un contrato para pasar o prestar sus derechos? ¿Cobrar regalías? ¿Le reclaman por la música de su negocio? Un abogado de Juris puede ayudarle.',
         en: 'ONDA keeps the registry of works and of contracts about rights, supervises collective management societies and can act as conciliator or arbitrator in disputes when the parties ask (article 187). Since December 2017 it has been attached to the Ministry of Industry, Commerce and SMEs.\n\nIf you want to register your work, sign a contract assigning or licensing your rights, collect royalties, or answer a claim about music in your business, a Juris lawyer can help.',
       },
     },

@@ -18,6 +18,18 @@ module.exports = {
     es: 'Esta ley dice que lo que se hace por la computadora o el celular también vale ante la ley. Un contrato hecho por correo, un documento en PDF o un mensaje no pierden valor solo por no estar en papel. También crea la firma digital y pone al INDOTEL a vigilar a las empresas que la dan.',
     en: 'This law says that what is done by computer or phone also counts before the law. A contract made by email, a PDF document or a message does not lose value just because it is not on paper. It also creates the digital signature and puts INDOTEL (the telecommunications regulator) in charge of the companies that issue it.',
   },
+  rights: [
+    { es: 'Un contrato hecho por correo o por mensaje vale: no pierde fuerza solo por no estar en papel.', en: 'A contract made by email or message is valid: it doesn’t lose force just because it isn’t on paper.' },
+    { es: 'Puede presentar sus correos y mensajes como prueba ante un tribunal o una oficina pública.', en: 'You can present your emails and messages as evidence before a court or a public office.' },
+    { es: 'La firma digital, si cumple la ley, vale igual que su firma a mano.', en: 'A digital signature that meets the law counts the same as your handwritten signature.' },
+    { es: 'Comprar por internet no le quita sus derechos como cliente.', en: 'Buying online doesn’t take away your rights as a customer.' },
+  ],
+  duties: [
+    { es: 'Si tiene firma digital, debe guardar su clave en secreto, sin que nadie más la conozca.', en: 'If you have a digital signature, you must keep your key secret, so no one else knows it.' },
+    { es: 'Si pierde la clave o se la roban, debe pedir enseguida que suspendan o revoquen su certificado; si no, responde usted.', en: 'If you lose your key or it is stolen, you must ask right away to suspend or revoke your certificate; otherwise you answer for it.' },
+    { es: 'Debe dar información verdadera a la entidad de certificación; si da datos falsos, responde por lo que pase.', en: 'You must give true information to the certification body; if you give false data, you answer for what happens.' },
+    { es: 'Algunos actos todavía necesitan notario o registro según otras leyes, aunque se acuerden por internet.', en: 'Some acts still need a notary or registration under other laws, even if agreed online.' },
+  ],
   parts: [
     {
       h: { es: 'Lo digital también vale', en: 'Digital also counts' },
@@ -64,7 +76,7 @@ module.exports = {
     {
       h: { es: '¿Quién vigila? El INDOTEL', en: 'Who oversees it? INDOTEL' },
       p: {
-        es: 'El Instituto Dominicano de las Telecomunicaciones (INDOTEL) vigila y controla a las entidades de certificación. Si una incumple, el INDOTEL puede amonestarla, multarla hasta con el equivalente a dos mil salarios mínimos mensuales, suspender sus actividades, separar a los responsables, prohibirle trabajar en eso por diez años o quitarle la autorización.\n\nLa ley dejó vigentes las normas que protegen al consumidor: comprar por internet no le quita sus derechos como cliente.',
+        es: 'El Instituto Dominicano de las Telecomunicaciones (INDOTEL) vigila a las entidades de certificación. Si una no cumple, el INDOTEL puede castigarla. Puede llamarle la atención o ponerle una multa de hasta dos mil salarios mínimos al mes. Puede parar su trabajo o sacar a los responsables. Puede prohibirle hacer ese trabajo por diez años, o quitarle el permiso.\n\nLa ley dejó vivas las reglas que protegen al cliente. Comprar por internet no le quita sus derechos.',
         en: 'The Dominican Telecommunications Institute (INDOTEL) oversees and controls certification entities. If one fails its duties, INDOTEL may warn it, fine it up to the equivalent of two thousand monthly minimum wages, suspend its activities, remove those responsible, bar it from the business for ten years or revoke its authorisation.\n\nThe law kept consumer protection rules in force: buying online does not take away your rights as a customer.',
       },
     },

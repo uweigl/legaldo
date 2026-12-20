@@ -18,6 +18,18 @@ module.exports = {
     es: 'La Ley 137-11, del 13 de junio de 2011, organiza el Tribunal Constitucional y explica los caminos para defender los derechos que da la Constitución. El más usado por la gente es el amparo: una acción rápida y gratis para que un juez detenga una violación de sus derechos fundamentales.',
     en: 'Law 137-11 of 13 June 2011 organises the Constitutional Court and sets out the paths to defend the rights the Constitution grants. The one people use most is amparo: a fast, free action asking a judge to stop a violation of fundamental rights.',
   },
+  rights: [
+    { es: 'Si alguien le viola un derecho fundamental, puede pedir un amparo: es gratis, rápido y sin formalidades complicadas.', en: 'If someone violates a fundamental right of yours, you can ask for an amparo: it is free, fast and without complicated formalities.' },
+    { es: 'El amparo sirve contra una autoridad y también contra una empresa, un vecino o una institución privada.', en: 'The amparo works against an authority and also against a company, a neighbour or a private institution.' },
+    { es: 'Si una oficina del Estado no cumple una ley, puede pedir a un juez que la obligue con un amparo de cumplimiento.', en: 'If a State office doesn’t obey a law, you can ask a judge to make it comply with an amparo de cumplimiento.' },
+    { es: 'Puede saber qué datos suyos guardan en un registro y pedir que los corrijan o los quiten si son falsos.', en: 'You can find out what data about you is kept in a registry and ask to correct or remove it if false.' },
+    { es: 'Si pierde el amparo, puede llevar la sentencia al Tribunal Constitucional con un recurso de revisión.', en: 'If you lose the amparo, you can take the judgment to the Constitutional Court with a review appeal.' },
+  ],
+  duties: [
+    { es: 'Tiene sesenta días desde que se enteró de la violación para poner el amparo; si se pasa, el juez puede no verlo.', en: 'You have sixty days from learning of the violation to file the amparo; if you miss it, the judge may refuse to hear it.' },
+    { es: 'Para el amparo de cumplimiento, primero reclame por escrito a la autoridad y espere quince días laborables.', en: 'For an amparo de cumplimiento, first complain in writing to the authority and wait fifteen working days.' },
+    { es: 'Para recurrir una sentencia de amparo tiene solo cinco días.', en: 'To appeal an amparo judgment you have only five days.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el Tribunal Constitucional?', en: 'What is the Constitutional Court?' },

@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Ley 631-16 controla las armas de fuego, las municiones y las armas blancas en la República Dominicana. Su meta es prevenir el uso de armas por la población y promover el desarme poco a poco. El Ministerio de Interior y Policía (MIP) es quien da las licencias y aplica la ley.',
     en: 'Law 631-16 controls firearms, ammunition and bladed weapons in the Dominican Republic. Its goal is to prevent the use of weapons by the population and promote gradual disarmament. The Ministry of the Interior and Police (MIP) issues the licences and applies the law.',
   },
+  rights: [
+    { es: 'Puede andar con su machete o su cuchillo: la ley los deja fuera de la prohibición de armas blancas.', en: 'You can carry your machete or knife: the law leaves them out of the ban on bladed weapons.' },
+    { es: 'Si necesita para su oficio un instrumento con filo, puede llevarlo mientras trabaja.', en: 'If your trade needs a bladed tool, you can carry it while you work.' },
+    { es: 'Con licencia del Ministerio de Interior y Policía, puede tener un arma en casa para defensa, deporte, colección o para cuidar un inmueble.', en: 'With a licence from the Interior and Police Ministry, you can keep a gun at home for defence, sport, collecting or guarding a property.' },
+  ],
+  duties: [
+    { es: 'Para tener un arma de fuego necesita licencia. Sin ella, son tres a cinco años de prisión, multa y le quitan el arma.', en: 'You need a licence to have a gun. Without one, it is three to five years in prison, a fine and the gun is taken.' },
+    { es: 'No puede portar puñales, navajas ni dagas de más de tres pulgadas: son uno a dos años de prisión y multa.', en: 'You cannot carry daggers or blades longer than three inches: one to two years in prison and a fine.' },
+    { es: 'La licencia dura un año. Si la renueva tarde, paga un recargo del tres por ciento por mes.', en: 'The licence lasts one year. If you renew late, you pay a three percent surcharge per month.' },
+    { es: 'Si tiene licencia, guarde el arma en lugar seguro, pórtela escondida y no la lleve a sitios donde se bebe alcohol.', en: 'If you have a licence, keep the gun safe, carry it hidden and don’t take it where alcohol is served.' },
+    { es: 'Si se le pierde o se la roban, avise en setenta y dos horas al MIP, la fiscalía o la Policía.', en: 'If it is lost or stolen, report it within seventy-two hours to the MIP, the prosecutor or the Police.' },
+    { es: 'No enseñe el arma en la calle ni tire tiros al aire: se castiga aunque tenga licencia.', en: 'Don’t show your gun in the street or fire into the air: it is punished even if you have a licence.' },
+  ],
   parts: [
     {
       h: { es: '¿Puedo tener un arma de fuego?', en: 'Can I have a firearm?' },
@@ -42,7 +55,7 @@ module.exports = {
     {
       h: { es: '¿Cómo se saca la licencia?', en: 'How do you get the licence?' },
       p: {
-        es: 'Según el Ministerio de Interior y Policía, usted escoge el arma en una armería autorizada, paga el servicio en la plataforma del MIP o en el Banreservas, y se hace las pruebas: antidoping, polígono, psiquiátrica o psicológica, balística y biometría (las dos últimas no aplican a las escopetas).\n\nEntre los papeles que pide el MIP están dos fotos 2x2, la cédula (o la residencia permanente y el pasaporte si es extranjero), una declaración jurada sobre por qué necesita el arma, la certificación de compra de la armería, el certificado de no antecedentes penales y el pago de los impuestos. Al final lo citan a Material Bélico para entregarle el arma y la licencia.',
+        es: 'El Ministerio de Interior y Policía lo explica así. Primero usted escoge el arma en una armería autorizada. Luego paga el servicio en la plataforma del MIP o en el Banreservas. Después se hace las pruebas: antidoping, polígono, psiquiátrica o psicológica, balística y biometría. Las dos últimas no van para las escopetas.\n\nEl MIP le pide, entre otros papeles: dos fotos 2x2 y la cédula (si es extranjero, la residencia permanente y el pasaporte). También una declaración jurada que diga por qué necesita el arma. Y la constancia de compra de la armería, el papel de no antecedentes penales y el pago de los impuestos. Al final lo citan a Material Bélico para entregarle el arma y la licencia.',
         en: 'According to the Ministry of the Interior and Police, you choose the gun at an authorised gun shop, pay for the service on the MIP platform or at Banreservas, and take the tests: drug test, shooting range, psychiatric or psychological, ballistics and biometrics (the last two do not apply to shotguns).\n\nThe papers the MIP asks for include two 2x2 photos, the cédula (or permanent residence card and passport for foreigners), a sworn statement on why you need the gun, the gun shop’s purchase certificate, the criminal record certificate and proof of the taxes paid. At the end you are called to Material Bélico to receive the gun and the licence.',
       },
     },

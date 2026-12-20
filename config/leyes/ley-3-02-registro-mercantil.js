@@ -24,6 +24,20 @@ module.exports = {
     es: 'El Registro Mercantil es la libreta oficial donde constan los comerciantes y las empresas del país. Lo llevan las Cámaras de Comercio y Producción, bajo la supervisión de lo que la ley llama Secretaría de Industria y Comercio (hoy Ministerio de Industria, Comercio y Mipymes). Esta ley dice quién tiene que anotarse, en qué plazo, qué hay que avisar y qué pasa si no lo hace.',
     en: 'The Commercial Registry is the official book where the country\'s traders and companies are recorded. It is kept by the Chambers of Commerce and Production, supervised by what the law calls the Secretariat of Industry and Commerce (today the Ministry of Industry, Commerce and SMEs). This law says who must register, by when, what must be reported, and what happens if you do not.',
   },
+  rights: [
+    { es: 'Lo que usted inscribe en el Registro Mercantil sirve de prueba: nadie puede decir después que no lo sabía.', en: 'What you record in the Commercial Registry is proof: nobody can later say they didn’t know.' },
+    { es: 'Puede revisar los libros del Registro, tomar notas y pedir copias, para saber con quién hace negocio.', en: 'You can look at the Registry’s books, take notes and ask for copies, to know who you’re doing business with.' },
+    { es: 'Si se registra tarde pero va por su cuenta y explica el retraso, no le ponen la multa.', en: 'If you register late but go on your own and explain the delay, you don’t get the fine.' },
+    { es: 'Si se le pierde un documento registrado, la Cámara le da un certificado que vale igual que el original.', en: 'If you lose a registered document, the Chamber gives you a certificate worth the same as the original.' },
+  ],
+  duties: [
+    { es: 'Si vende o da servicios como oficio, tiene que pedir su registro dentro del mes en que abrió el negocio.', en: 'If you sell or provide services as your trade, you must apply to register within the month you opened.' },
+    { es: 'Si pasa más de un mes sin registrarse, la multa puede llegar a tres salarios mínimos.', en: 'If you go more than a month without registering, the fine can be up to three minimum wages.' },
+    { es: 'Tiene que renovar su registro cada dos años en la Cámara de Comercio.', en: 'You must renew your registration every two years at the Chamber of Commerce.' },
+    { es: 'Avise los cambios del negocio (nombre, dirección, actividad, capital); si no, la multa es el 50 % del salario mínimo.', en: 'Report changes to your business (name, address, activity, capital); if not, the fine is 50% of the minimum wage.' },
+    { es: 'Si cierra un tiempo sin hacer asamblea, avise por escrito a la Cámara y diga por cuánto tiempo.', en: 'If you close for a while without a meeting, tell the Chamber in writing and say for how long.' },
+    { es: 'No dé datos falsos al registro: eso se castiga según el Código Penal.', en: 'Don’t give false information to the registry: it is punished under the Penal Code.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el Registro Mercantil?', en: 'What is the Commercial Registry?' },

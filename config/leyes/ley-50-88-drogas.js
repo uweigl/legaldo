@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley 50-88 es la ley de drogas de la República Dominicana. Prohíbe sembrar, fabricar, vender y llevar drogas sin permiso, y castiga más fuerte a quien vende o trafica que a quien solo tiene una cantidad pequeña. También crea la Dirección Nacional de Control de Drogas (DNCD) y prevé tratamiento para las personas con adicción.',
     en: 'Law 50-88 is the drug law of the Dominican Republic. It forbids growing, making, selling and carrying drugs without permission, and punishes those who sell or traffic more harshly than those who only hold a small amount. It also creates the National Drug Control Directorate (DNCD) and provides for treatment of people with an addiction.',
   },
+  rights: [
+    { es: 'Si lo acusan, tiene derecho a guardar silencio y a que lo traten como inocente mientras no haya sentencia.', en: 'If you are accused, you have the right to stay silent and to be treated as innocent until there is a sentence.' },
+    { es: 'Tiene derecho a un abogado; si no puede pagarlo, el Estado le asigna un defensor.', en: 'You have the right to a lawyer; if you can’t pay, the State assigns you a defender.' },
+    { es: 'Si es adicto, el tribunal puede mandarlo a tratamiento, y ese tiempo cuenta como parte de la pena.', en: 'If you are addicted, the court can send you to treatment, and that time counts toward the sentence.' },
+    { es: 'Si se cura por completo y presenta el certificado del centro, el juez puede dictar su descargo definitivo.', en: 'If you recover fully and present the centre’s certificate, the judge can grant your final discharge.' },
+    { es: 'Puede informar de un punto de drogas en su comunidad a la DNCD o al Ministerio Público.', en: 'You can report a drug spot in your community to the DNCD or the prosecutors.' },
+  ],
+  duties: [
+    { es: 'No siembre marihuana, coca ni amapola: está prohibido en todo el país.', en: 'Don’t grow marijuana, coca or poppy: it is banned across the country.' },
+    { es: 'Tener una cantidad pequeña de droga se castiga con seis meses a dos años de prisión y multa de RD$1,500 a RD$2,500.', en: 'Having a small amount of drugs is punished with six months to two years in prison and a fine of RD$1,500 to RD$2,500.' },
+    { es: 'Vender o servir de intermediario cuesta de tres a diez años de prisión y multa de RD$10,000 a RD$50,000.', en: 'Selling or acting as a go-between costs three to ten years in prison and a fine of RD$10,000 to RD$50,000.' },
+    { es: 'No preste ni alquile su casa o negocio sabiendo que lo usan para drogas: lo castigan y pueden cerrar el lugar.', en: 'Don’t lend or rent your home or business knowing it’s used for drugs: you can be punished and the place closed.' },
+    { es: 'Si está en tratamiento por adicción y lo abandona, ese tiempo no se le cuenta en la pena.', en: 'If you are in addiction treatment and quit, that time doesn’t count toward your sentence.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué prohíbe esta ley?', en: 'What does this law forbid?' },

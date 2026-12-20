@@ -25,6 +25,18 @@ module.exports = {
     es: 'Esta ley es para los negocios chiquitos y medianos: el colmado, el taller, la finca que vende, la repostería de la casa. Dice quién cuenta como micro, pequeña o mediana empresa (MIPYME) y pone al Estado a apoyarlas con crédito, capacitación y una parte de sus compras. Vale para negocios del campo y de la ciudad, formales o no.',
     en: 'This law is for small and medium businesses: the corner shop, the workshop, the farm that sells, the home bakery. It says who counts as a micro, small or medium enterprise (MIPYME) and has the State support them with credit, training and a share of its purchases. It covers rural and urban businesses, formal or not.',
   },
+  rights: [
+    { es: 'Si su negocio es chiquito o mediano, del campo o de la ciudad, formal o no, esta ley es para usted.', en: 'If your business is small or medium, rural or urban, formal or not, this law is for you.' },
+    { es: 'Puede sacar gratis el certificado MIPYME en el Ministerio de Industria, Comercio y Mipymes.', en: 'You can get the MSME certificate for free from the Ministry of Industry, Commerce and MSMEs.' },
+    { es: 'El Estado debe comprarle por lo menos el 15 % a las MIPYMES, si ofrecen lo que necesita; el 20 % si las dirigen mujeres.', en: 'The State must buy at least 15% from MSMEs, if they offer what it needs; 20% if women run them.' },
+    { es: 'Si el precio, la calidad y la entrega son iguales, el Estado debe preferir a las MIPYMES del país.', en: 'If price, quality and delivery are equal, the State must prefer local MSMEs.' },
+    { es: 'Puede buscar préstamos del FOMIPYMES a través de cooperativas, bancos y otras entidades autorizadas.', en: 'You can seek loans from FOMIPYMES through cooperatives, banks and other authorised lenders.' },
+    { es: 'Puede recibir capacitación, ayuda técnica y consultorías del Consejo PROMIPYMES.', en: 'You can get training, technical help and consulting from the PROMIPYMES Council.' },
+  ],
+  duties: [
+    { es: 'El certificado MIPYME vale un año como máximo: hay que renovarlo.', en: 'The MSME certificate lasts one year at most: you have to renew it.' },
+    { es: 'Para venderle al Estado, siga las reglas de las compras públicas e inscríbase como proveedor.', en: 'To sell to the State, follow the public procurement rules and register as a supplier.' },
+  ],
   parts: [
     {
       h: { es: '¿Mi negocio es una MIPYME?', en: 'Is my business an MSME?' },
@@ -59,7 +71,7 @@ module.exports = {
     {
       h: { es: 'Crédito y apoyo', en: 'Credit and support' },
       p: {
-        es: 'La ley creó el FOMIPYMES, un fondo para dar financiamiento a micro, pequeñas y medianas empresas, después de evaluar si el proyecto es viable. Ese dinero llega a través de cooperativas de ahorro y crédito, bancos y otras entidades financieras autorizadas.\n\nTambién creó el Consejo Nacional PROMIPYMES, adscrito hoy al Ministerio de Industria, Comercio y Mipymes, para promover capacitación, asistencia técnica y consultorías en todo el país. Desde la Ley 37-17, la política de desarrollo de las MIPYMES está a cargo del Ministerio, que también hace la clasificación y expide los certificados.',
+        es: 'La ley creó el FOMIPYMES. Es un fondo que presta dinero a las micro, pequeñas y medianas empresas. Antes de prestar, mira si el proyecto puede funcionar. Ese dinero llega a través de cooperativas de ahorro y crédito, bancos y otras entidades de crédito autorizadas.\n\nTambién creó el Consejo Nacional PROMIPYMES. Hoy está unido al Ministerio de Industria, Comercio y Mipymes. Su trabajo es llevar cursos, ayuda técnica y consejos de expertos a todo el país. Desde la Ley 37-17, el Ministerio está a cargo de la política para que las MIPYMES crezcan. Él también hace la clasificación y da los certificados.',
         en: 'The law created FOMIPYMES, a fund to finance micro, small and medium businesses after assessing whether the project is viable. The money flows through savings and credit cooperatives, banks and other authorised financial institutions.\n\nIt also created the PROMIPYMES National Council, now attached to the Ministry of Industry, Commerce and MSMEs, to promote training, technical assistance and consulting across the country. Since Law 37-17, MSME development policy is the Ministry\'s job, which also does the classification and issues the certificates.',
       },
       art: 'dinero',

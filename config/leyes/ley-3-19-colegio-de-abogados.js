@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 3-19 crea el Colegio de Abogados de la República Dominicana (CARD) y fija quién puede trabajar como abogado en el país. Todo abogado que ejerza tiene que estar inscrito en el Colegio, y el Colegio tiene tribunales que castigan a los abogados que faltan a la ética.',
     en: 'Law 3-19 creates the Bar Association of the Dominican Republic (CARD) and sets who may work as a lawyer in the country. Every practising lawyer must be registered with the Bar, and the Bar has tribunals that sanction lawyers who breach ethics.',
   },
+  rights: [
+    { es: 'Puede pedirle a cualquier abogado su carnet vigente del Colegio; los jueces solo aceptan abogados con carnet.', en: 'You can ask any lawyer for their current Bar card; judges only accept lawyers with one.' },
+    { es: 'Si un abogado le falla, puede poner una queja ante el Colegio de Abogados.', en: 'If a lawyer lets you down, you can file a complaint with the Bar Association.' },
+    { es: 'El abogado le debe a su cliente conocimiento, cuidado, prudencia, lealtad y honor.', en: 'A lawyer owes the client knowledge, care, prudence, loyalty and honour in their work.' },
+    { es: 'El Colegio debe tener un servicio gratis de ayuda y defensa para personas de pocos recursos.', en: 'The Bar must run a free help and defence service for people with little money.' },
+    { es: 'La queja no le quita el derecho de reclamar su dinero o denunciar por otras vías.', en: 'A complaint doesn’t stop you from claiming your money or reporting it in other ways.' },
+    { es: 'Hacerse pasar por abogado se castiga con dos a tres años de prisión y multa.', en: 'Pretending to be a lawyer is punished with two to three years in prison and a fine.' },
+  ],
+  duties: [
+    { es: 'Si se va a quejar de un abogado, hágalo antes de doce meses desde la falta; después ya no se puede.', en: 'If you want to complain about a lawyer, do it within twelve months of the fault; after that you can’t.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hace el Colegio de Abogados?', en: 'What does the Bar Association do?' },
@@ -35,7 +46,7 @@ module.exports = {
     {
       h: { es: '¿Quién puede trabajar como abogado?', en: 'Who may work as a lawyer?' },
       p: {
-        es: 'Para ejercer la abogacía en la República Dominicana hacen falta tres cosas: un título de licenciado o doctor en Derecho de una universidad dominicana habilitada (o un título extranjero revalidado por una universidad nacional), el exequátur (la autorización del Estado para ejercer) y la inscripción como miembro del Colegio.\n\nAntes de empezar, el abogado jura ante el Colegio respetar la Constitución, las leyes y las normas de ética. Inscribirse es obligatorio para todo profesional del Derecho que quiera ejercer. No pueden ser miembros los condenados por delitos penales con sentencia firme ni los suspendidos.',
+        es: 'Para trabajar como abogado en la República Dominicana hacen falta tres cosas. Primero, un título de licenciado o doctor en Derecho de una universidad dominicana habilitada. Si el título es de fuera, una universidad del país lo tiene que revalidar. Segundo, el exequátur, que es el permiso del Estado para ejercer. Tercero, estar inscrito como miembro del Colegio.\n\nAntes de empezar, el abogado jura ante el Colegio que va a respetar la Constitución, las leyes y las reglas de ética. Inscribirse es obligatorio para todo el que estudió Derecho y quiera ejercer. No pueden ser miembros los que tienen una condena penal firme ni los que están suspendidos.',
         en: 'To practise law in the Dominican Republic three things are needed: a law degree (licenciado or doctor) from an authorised Dominican university (or a foreign degree revalidated by a national university), the exequátur (State authorisation to practise) and registration as a member of the Bar.\n\nBefore starting, the lawyer swears before the Bar to respect the Constitution, the laws and the ethics rules. Registration is mandatory for every law professional who wants to practise. People convicted of crimes by final judgment and those suspended cannot be members.',
       },
     },

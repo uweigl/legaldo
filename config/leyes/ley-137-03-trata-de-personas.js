@@ -24,11 +24,24 @@ module.exports = {
     es: 'La Ley 137-03 castiga dos delitos graves: la trata de personas, que es captar y mover a alguien para explotarlo, y el tráfico ilícito de migrantes, que es cobrar por meter o sacar personas del país por la vía ilegal. También protege a las víctimas y les da derecho a atención y asistencia legal.',
     en: 'Law 137-03 punishes two serious crimes: human trafficking, which is recruiting and moving someone to exploit them, and migrant smuggling, which is charging to take people into or out of the country illegally. It also protects victims and gives them the right to care and legal assistance.',
   },
+  rights: [
+    { es: 'Si es víctima de trata, el Estado debe guardar en secreto su identidad y su privacidad en el proceso.', en: 'If you are a trafficking victim, the State must keep your identity and privacy confidential in the process.' },
+    { es: 'Tiene derecho a asistencia legal y a atención física, psicológica y social.', en: 'You have the right to legal help and to physical, psychological and social care.' },
+    { es: 'La ley le garantiza alojamiento, atención médica, educación, capacitación y oportunidades de empleo.', en: 'The law guarantees you housing, medical care, education, training and job opportunities.' },
+    { es: 'Hay trata aunque la víctima haya dicho que sí: su consentimiento no libra al culpable.', en: 'It is trafficking even if the victim said yes: their consent doesn’t excuse the guilty.' },
+    { es: 'Puede denunciar ante el Ministerio Público, que tiene una fiscalía especial para la trata y el tráfico de migrantes.', en: 'You can report it to the Public Ministry, which has a special prosecutor’s office for trafficking and migrant smuggling.' },
+    { es: 'Si lo acusan, tiene derecho a un abogado, a guardar silencio y a ser tratado como inocente hasta la sentencia.', en: 'If you are accused, you have the right to a lawyer, to stay silent and to be treated as innocent until judgment.' },
+  ],
+  duties: [
+    { es: 'No puede cobrar por meter o sacar a nadie del país por la vía ilegal: es delito con años de cárcel.', en: 'You can’t charge to take anyone into or out of the country illegally: it is a crime with years in prison.' },
+    { es: 'Ayudar, aunque sea solo llevando el bote o prestando la casa, puede contar como complicidad, con la misma pena.', en: 'Helping, even just by steering the boat or lending your house, can count as complicity, with the same penalty.' },
+    { es: 'Intentarlo, aunque no se logre, se castiga como si se hubiera hecho.', en: 'Trying it, even if it doesn’t work, is punished as if it had been done.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es la trata de personas?', en: 'What is human trafficking?' },
       p: {
-        es: 'Es captar, transportar, trasladar, recibir o esconder a una persona usando amenazas, fuerza, engaño, rapto, abuso de poder, su necesidad, o pagando a quien tiene autoridad sobre ella, para explotarla.\n\nLa explotación puede ser sexual, pornografía, trabajos o servicios forzados, servidumbre por deudas (trabajar sin fin para pagar una deuda que nunca baja), matrimonio forzado, adopción irregular, obligar a pedir limosna, esclavitud o sacarle órganos. La ley dice que hay trata aunque la víctima haya dicho que sí. Una oferta de trabajo en otro país o en otra ciudad que suena demasiado buena es la trampa más común.',
+        es: 'Trata es captar, llevar, mover, recibir o esconder a una persona para explotarla. Para eso usan amenazas, fuerza, engaño o rapto. O abusan de su poder o de la necesidad de la víctima. O le pagan a quien manda sobre ella.\n\nLa explotación puede ser sexual o de pornografía. Puede ser obligar a trabajar o a dar servicios. Puede ser la servidumbre por deudas: trabajar sin fin para pagar una deuda que nunca baja. También el matrimonio a la fuerza, la adopción irregular, obligar a pedir limosna, la esclavitud o sacarle órganos. La ley dice que hay trata aunque la víctima haya dicho que sí. La trampa más común es una oferta de trabajo en otro país o en otra ciudad que suena demasiado buena.',
         en: 'It is recruiting, transporting, moving, receiving or hiding a person through threats, force, deception, abduction, abuse of power, their need, or by paying whoever has authority over them, in order to exploit them.\n\nThe exploitation can be sexual, pornography, forced labour or services, debt bondage (working endlessly to pay a debt that never goes down), forced marriage, irregular adoption, forced begging, slavery or organ removal. The law says it is trafficking even if the victim said yes. A job offer abroad or in another city that sounds too good is the most common trap.',
       },
     },
@@ -49,7 +62,7 @@ module.exports = {
     {
       h: { es: 'Los derechos de la víctima', en: 'The victim’s rights' },
       p: {
-        es: 'El Estado debe proteger la privacidad y la identidad de la víctima de trata, con confidencialidad en el proceso. La víctima tiene derecho a asistencia legal para que su voz se escuche en el juicio, y a atención física, psicológica y social, con información sobre sus derechos.\n\nLa ley garantiza alojamiento adecuado, atención médica, acceso a la educación, capacitación y oportunidades de empleo. Las multas que se cobran a los culpables se destinan a indemnizar a las víctimas. Y si la víctima ayuda a identificar a los organizadores, el Ministerio Público puede excluirla de la persecución penal.',
+        es: 'El Estado debe cuidar la privacidad de la víctima de trata y guardar en secreto quién es. El proceso es confidencial. La víctima tiene derecho a ayuda legal, para que su voz se oiga en el juicio. También tiene derecho a atención física, psicológica y social, y a que le expliquen sus derechos.\n\nLa ley le garantiza un buen lugar donde vivir, atención médica, escuela, cursos y chances de empleo. Las multas que pagan los culpables van a pagarles a las víctimas. Y si la víctima ayuda a encontrar a los que organizaron todo, el Ministerio Público puede dejarla fuera de la acusación.',
         en: 'The State must protect the privacy and identity of trafficking victims, with confidentiality in the proceedings. Victims have the right to legal assistance so their voice is heard at trial, and to physical, psychological and social care, with information about their rights.\n\nThe law guarantees suitable housing, medical care, access to education, training and job opportunities. The fines collected from offenders go to compensating victims. And if a victim helps identify the organisers, the Public Prosecutor’s Office can exclude them from prosecution.',
       },
       art: 'familia',
@@ -57,7 +70,7 @@ module.exports = {
     {
       h: { es: '¿Dónde pedir ayuda o denunciar?', en: 'Where to get help or report it?' },
       p: {
-        es: 'El Ministerio Público tiene una fiscalía especializada, la Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT), y las denuncias se presentan ante el Ministerio Público. La ley encarga además su cumplimiento a la Secretaría (hoy Ministerio) de la Mujer, a la de Relaciones Exteriores, a la Procuraduría General de la República y a la Dirección General de Migración.\n\nEl Ministerio Público pide a la gente que reconozca la trata, la rechace y la denuncie. Guarde los mensajes, los nombres, los números y las promesas que le hicieron, y llévelos cuando vaya a denunciar.',
+        es: 'Las denuncias se ponen ante el Ministerio Público. Allí hay una fiscalía especial para estos casos: la Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT). La ley también encarga hacerla cumplir a otras oficinas: la Secretaría de la Mujer (hoy es un Ministerio), la de Relaciones Exteriores, la Procuraduría General de la República y la Dirección General de Migración.\n\nEl Ministerio Público le pide a la gente tres cosas: que sepa ver la trata, que la rechace y que la denuncie. Guarde los mensajes, los nombres, los números y lo que le prometieron. Llévelo todo cuando vaya a denunciar.',
         en: 'The Public Prosecutor’s Office has a specialised unit, the Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT), and reports are filed with the Public Prosecutor’s Office. The law also entrusts its enforcement to the Secretariat (now Ministry) of Women, Foreign Affairs, the Attorney General’s Office and the General Directorate of Migration.\n\nThe Public Prosecutor’s Office asks people to recognise trafficking, reject it and report it. Keep the messages, names, numbers and promises made, and bring them when you go to report.',
       },
       art: 'seguridad',

@@ -25,6 +25,20 @@ module.exports = {
     es: 'Antes de 1992 el dominicano cargaba dos papeles: la cédula de identidad personal y el carné de registro electoral. La Ley 8-92 los juntó en uno solo, la Cédula de Identidad y Electoral, y puso la cédula y el registro civil en manos de la Junta Central Electoral (JCE). Hoy las reglas del día a día de la cédula están en la ley electoral, la Ley 20-23.',
     en: 'Before 1992 Dominicans carried two papers: the personal identity card and the voter registration card. Law 8-92 merged them into one, the Cédula de Identidad y Electoral (identity and voter card), and placed the cédula and the civil registry under the Junta Central Electoral (JCE, the electoral board). Today the everyday rules on the cédula are in the electoral law, Law 20-23.',
   },
+  rights: [
+    { es: 'Todo ciudadano tiene derecho a sacar su cédula.', en: 'Every citizen has the right to get an ID card.' },
+    { es: 'Declarar un nacimiento en el país no le cuesta nada.', en: 'Registering a birth in the country costs you nothing.' },
+    { es: 'Una vez tiene su cédula, no hace falta renovarla salvo que se pierda, se dañe, cambien sus datos o se venza.', en: 'Once you have your ID card, you don’t need to renew it unless it is lost, damaged, your details change or it expires.' },
+    { es: 'Su número de cédula es el mismo de su pasaporte, su licencia, su registro de contribuyente y su seguro social.', en: 'Your ID number is the same on your passport, driving licence, taxpayer record and social security.' },
+    { es: 'Los muchachos desde los 12 años pueden sacar una cédula de identidad que no sirve para votar, si quieren.', en: 'Young people from age 12 can get an ID card that is not for voting, if they wish.' },
+  ],
+  duties: [
+    { es: 'Usted tiene el deber de sacar su cédula, y tiene que ir en persona con su acta de nacimiento.', en: 'You have the duty to get your ID card, and you must go in person with your birth certificate.' },
+    { es: 'Nadie puede tener más de una inscripción.', en: 'Nobody may have more than one registration.' },
+    { es: 'Si se casa o se divorcia, tiene que presentar la cédula en el centro de cedulación más cercano. Los duplicados y cambios se pagan.', en: 'If you marry or divorce, you must take your ID card to the nearest ID centre. Duplicates and changes are paid for.' },
+    { es: 'Cambie su cédula vieja: según la JCE, deja de valer dentro del país el 31 de marzo de 2027.', en: 'Swap your old ID card: according to the JCE, it stops being valid inside the country on 31 March 2027.' },
+    { es: 'No compre ni venda cédulas: es un delito electoral de uno a tres años de reclusión.', en: 'Don’t buy or sell ID cards: it is an electoral crime carrying one to three years in prison.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hizo la Ley 8-92?', en: 'What did Law 8-92 do?' },

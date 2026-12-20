@@ -42,6 +42,10 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   const html = await (await get('/leyes/' + l.id)).text();
   assert.ok(html.includes(l.parts[0].h.es.replace(/&/g, '&amp;').replace(/"/g, '&#34;').replace(/'/g, '&#39;').slice(0, 20)));
   if (l.services.length) assert.match(html, /\/empezar\?servicio=/);
+  // what the law gives and what it asks, at the top
+  assert.match(html, /Lo que la ley le da/);
+  if (l.duties.length) assert.match(html, /Lo que la ley le pide/);
+  assert.ok(html.includes(l.rights[0].es.replace(/&/g, '&amp;').replace(/"/g, '&#34;').replace(/'/g, '&#39;').slice(0, 30)));
   assert.ok(!/su abogad[oa]\b/i.test(html.replace(/Su abogad[oa] o abogada/g, '')));
   const g = ld(html);
   const law = g.find((n) => n['@type'] === 'Legislation');

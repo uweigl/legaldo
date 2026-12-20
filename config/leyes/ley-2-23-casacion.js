@@ -25,6 +25,17 @@ module.exports = {
     es: 'La casación es el último escalón de un pleito: se le pide a la Suprema Corte de Justicia que revise si los jueces aplicaron bien la ley. No es un juicio nuevo. Esta ley dice cuándo se puede ir en casación en asuntos civiles, comerciales, laborales, de tierras, contra el Estado y de impuestos, en qué plazo y cómo.',
     en: 'Cassation is the last step of a lawsuit: you ask the Supreme Court of Justice to check whether the judges applied the law correctly. It is not a new trial. This law says when cassation is allowed in civil, commercial, labour, land, administrative and tax matters, by when and how.',
   },
+  rights: [
+    { es: 'Si cree que los jueces aplicaron mal la ley, puede pedirle a la Suprema Corte que revise la sentencia.', en: 'If you think the judges applied the law wrongly, you can ask the Supreme Court to review the ruling.' },
+    { es: 'En divorcio, separación de bienes, nulidad de matrimonio o cancelación de hipoteca, ir en casación detiene la sentencia.', en: 'In divorce, separation of property, annulment of marriage or mortgage cancellation, going to cassation puts the ruling on hold.' },
+    { es: 'En los demás casos, puede pedir que suspendan la sentencia si ejecutarla le causaría daños graves.', en: 'In other cases, you can ask for the ruling to be suspended if enforcing it would cause you serious harm.' },
+    { es: 'Si la otra parte va en casación, usted tiene 10 días hábiles para depositar su defensa.', en: 'If the other side goes to cassation, you have 10 working days to file your defence.' },
+  ],
+  duties: [
+    { es: 'Tiene veinte días hábiles desde que le notifican la sentencia; en referimientos y embargo inmobiliario, solo diez.', en: 'You have twenty working days from being served the ruling; in urgent proceedings and property seizure, only ten.' },
+    { es: 'El recurso lo firma un abogado y lleva copia auténtica de la sentencia; sin ella no se admite.', en: 'The appeal must be signed by a lawyer and include a certified copy of the ruling; without it, it is not admitted.' },
+    { es: 'Si pierde, paga las costas; y si el recurso fue de mala fe, le pueden poner multas.', en: 'If you lose, you pay the costs; and if the appeal was in bad faith, you can be fined.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es la casación?', en: 'What is cassation?' },

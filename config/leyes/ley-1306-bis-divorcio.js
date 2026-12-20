@@ -25,6 +25,19 @@ module.exports = {
     es: 'La Ley 1306-bis dice cómo se termina un matrimonio por divorcio en la República Dominicana. Explica cuándo la pareja se puede divorciar de acuerdo, cuándo uno solo puede pedirlo por una causa, y qué hay que hacer después de la sentencia para que el divorcio quede escrito en el registro civil.',
     en: 'Law 1306-bis sets out how a marriage ends by divorce in the Dominican Republic. It explains when a couple can divorce by agreement, when one spouse alone can ask for it on a ground, and what must be done after the judgment so the divorce is written into the civil register.',
   },
+  rights: [
+    { es: 'Puede divorciarse de acuerdo con su pareja, o pedir el divorcio solo por una causa que la ley reconoce.', en: 'You can divorce by agreement with your spouse, or ask for it alone for a cause the law recognises.' },
+    { es: 'Si se casaron sin separación de bienes, lo que compraron juntos se reparte por mitad, salvo que acuerden otra cosa.', en: 'If you married without separate property, what you bought together is split in half, unless you agree otherwise.' },
+    { es: 'La pensión de los hijos que fija la sentencia de divorcio tiene la misma fuerza que la de un juez de paz o de niños.', en: 'Child support set in the divorce judgment has the same force as one set by a justice of the peace or a children’s judge.' },
+    { es: 'Si no le pagan la manutención, puede ir al juzgado de paz para que se aplique la pena.', en: 'If child support isn’t paid, you can go to the justice of the peace so the penalty is applied.' },
+    { es: 'La mujer divorciada no tiene que esperar diez meses para volver a casarse: el Tribunal Constitucional anuló esa regla.', en: 'A divorced woman doesn’t have to wait ten months to remarry: the Constitutional Court struck down that rule.' },
+  ],
+  duties: [
+    { es: 'El divorcio no borra sus obligaciones con los hijos.', en: 'Divorce doesn’t erase your duties to your children.' },
+    { es: 'Si ganó un divorcio por causa, tiene dos meses para pronunciarlo ante el oficial del estado civil; si no, pierde la sentencia.', en: 'If you won a divorce for cause, you have two months to have it pronounced before the civil registry officer; otherwise the judgment is lost.' },
+    { es: 'Antes de pronunciarlo, tiene que citar al otro por acto de alguacil.', en: 'Before it is pronounced, you must summon the other spouse by bailiff’s notice.' },
+    { es: 'Para casarse otra vez, debe presentar el acta de divorcio.', en: 'To marry again, you must show the divorce certificate.' },
+  ],
   parts: [
     {
       h: { es: '¿De cuántas formas se puede divorciar uno?', en: 'In how many ways can you divorce?' },

@@ -24,6 +24,21 @@ module.exports = {
     es: 'Esta es la ley que dice cómo se forma una empresa en la República Dominicana: los tipos de compañía, cuánto dinero hay que poner, quién manda y qué pasa con las deudas. Si usted tiene un colmado, una finca que vende o un salón y quiere ponerlo a nombre de una empresa, esta ley le toca.',
     en: 'This is the law that says how a company is formed in the Dominican Republic: the types of company, how much money must be put in, who runs it and what happens with its debts. If you own a grocery store, a farm that sells, or a beauty salon and want to put it under a company, this law applies to you.',
   },
+  rights: [
+    { es: 'En una SRL, sus cosas personales no responden por las deudas de la empresa: usted arriesga lo que aportó.', en: 'In an SRL, your personal things don’t answer for the company’s debts: you risk what you put in.' },
+    { es: 'Puede tener una EIRL usted solo, con su patrimonio separado del de la empresa.', en: 'You can have an EIRL on your own, with your assets separate from the company’s.' },
+    { es: 'Para formar una SRL no hace falta notario: basta un documento firmado por los socios en dos originales.', en: 'To form an SRL you don’t need a notary: a document signed by the partners in two originals is enough.' },
+    { es: 'Puede aportar cosas, no solo dinero: un motor, un local o mercancía.', en: 'You can contribute things, not just money: a motorbike, premises or goods.' },
+    { es: 'Puede formar una empresa con su esposa o esposo, si es una SRL, una SAS o una SA.', en: 'You can form a company with your spouse, if it is an SRL, an SAS or an SA.' },
+  ],
+  duties: [
+    { es: 'Matricule la empresa en el Registro Mercantil dentro del mes de firmar el acto o hacer la asamblea.', en: 'Register the company in the Commercial Registry within a month of signing the deed or holding the meeting.' },
+    { es: 'Si firma a nombre de la empresa antes de que esté matriculada, responde usted con lo suyo.', en: 'If you sign for the company before it is registered, you answer with your own things.' },
+    { es: 'Ponga "S.R.L." o "E.I.R.L." junto al nombre; si no, los socios responden con lo suyo.', en: 'Put "S.R.L." or "E.I.R.L." next to the name; if not, the partners answer with their own things.' },
+    { es: 'Una SRL necesita por lo menos cien mil pesos de capital, pagado completo al formarla.', en: 'An SRL needs at least one hundred thousand pesos of capital, fully paid when it is formed.' },
+    { es: 'Deposite el dinero de las cuotas en una cuenta a nombre de la empresa dentro de ocho días; no se saca hasta la matrícula.', en: 'Deposit the share money in an account in the company’s name within eight days; it can’t be withdrawn until registration.' },
+    { es: 'Todo contrato entre la empresa y un gerente o socio lo tienen que aprobar antes los socios.', en: 'Any contract between the company and a manager or partner must first be approved by the partners.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué sirve tener una empresa y no hacerlo todo a mi nombre?', en: 'Why have a company instead of doing everything in my own name?' },

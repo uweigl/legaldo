@@ -24,6 +24,16 @@ module.exports = {
     es: 'El Código de Comercio es la ley vieja del comercio dominicano, del siglo XIX. Habla de los comerciantes, de los actos de comercio y de papeles como la letra de cambio y el pagaré. Con los años, leyes nuevas le fueron quitando pedazos: las compañías pasaron a la Ley 479-08 y las quiebras a la Ley 141-15. Pero sigue vivo y se usa para llenar lo que las leyes nuevas no dicen.',
     en: 'The Commercial Code is the old law of Dominican trade, from the nineteenth century. It deals with merchants, commercial acts and papers such as bills of exchange and promissory notes. Over the years, newer laws took pieces away: companies went to Law 479-08 and bankruptcy to Law 141-15. But it is still alive and is used to fill in what the newer laws do not say.',
   },
+  rights: [
+    { es: 'Puede usar el pagaré o la letra de cambio para cobrar o pagar: siguen existiendo.', en: 'You can use a promissory note or a bill of exchange to collect or pay: they still exist.' },
+    { es: 'Si su negocio tiene deudas que no puede pagar, puede usar los procesos de la Ley 141-15 de Reestructuración.', en: 'If your business has debts it can’t pay, you can use the procedures of Law 141-15 on Restructuring.' },
+    { es: 'Sus libros de contabilidad bien llevados son su mejor prueba si hay un pleito o una revisión de la DGII.', en: 'Well-kept accounting books are your best proof if there is a lawsuit or a tax (DGII) review.' },
+  ],
+  duties: [
+    { es: 'Si se dedica al comercio de forma habitual, tiene que inscribirse en el Registro Mercantil de la Cámara de Comercio y Producción.', en: 'If you trade regularly, you must register in the Commercial Registry at the Chamber of Commerce and Production.' },
+    { es: 'Usted debe llevar los libros de contabilidad en español, anotando cada operación a medida que pasa.', en: 'You must keep your accounting books in Spanish, writing down each transaction as it happens.' },
+    { es: 'Tiene que guardar esos libros en orden por diez años.', en: 'You must keep those books in order for ten years.' },
+  ],
   parts: [
     {
       h: { es: '¿De cuándo es y sigue vigente?', en: 'How old is it and is it still in force?' },

@@ -25,11 +25,23 @@ module.exports = {
     es: 'La Ley 985 de 1945 trataba de los hijos nacidos fuera del matrimonio, que entonces se llamaban "hijos naturales". Hacía diferencias entre ellos y los hijos del matrimonio, sobre todo en la herencia. Esas diferencias ya no existen: hoy todos los hijos son iguales ante la ley.',
     en: 'Law 985 of 1945 dealt with children born outside marriage, then called "natural children". It treated them differently from children born in marriage, above all in inheritance. Those differences no longer exist: today all children are equal before the law.',
   },
+  rights: [
+    { es: 'Todos los hijos son iguales: el de afuera, el del matrimonio y el adoptado heredan lo mismo.', en: 'All children are equal: those born outside marriage, inside it or adopted inherit the same.' },
+    { es: 'Si el padre no quiere reconocer, la madre puede demandarlo desde que el niño nace hasta que cumple 18 años.', en: 'If the father won’t acknowledge the child, the mother can sue from birth until the child turns 18.' },
+    { es: 'Después de los 18, el hijo puede reclamar quién es su padre en cualquier momento: eso no prescribe.', en: 'After 18, the child can claim who their father is at any time: it never expires.' },
+    { es: 'La prueba de ADN se puede usar para saber quién es el padre.', en: 'A DNA test can be used to find out who the father is.' },
+    { es: 'Su acta de nacimiento no dice si sus padres se casaron: solo quiénes son.', en: 'Your birth certificate doesn’t say whether your parents married: only who they are.' },
+    { es: 'Si el padre murió o no puede, el abuelo o la abuela paterna puede reconocer al nieto.', en: 'If the father died or cannot do it, the paternal grandfather or grandmother can acknowledge the grandchild.' },
+  ],
+  duties: [
+    { es: 'Para reconocer a su hijo, el padre va al oficial del estado civil con su cédula, la de la madre y el acta del niño.', en: 'To acknowledge his child, the father goes to the civil registrar with his ID card, the mother’s, and the child’s birth record.' },
+    { es: 'Si el hijo ya es mayor de edad, tiene que estar de acuerdo con el reconocimiento.', en: 'If the child is already an adult, they must agree to the acknowledgement.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué decía la Ley 985?', en: 'What did Law 985 say?' },
       p: {
-        es: 'La ley de 1945 volvió a poner diferencias entre el hijo nacido dentro del matrimonio y el hijo nacido fuera de él, en especial a la hora de heredar. Según un estudio publicado en 2023, su artículo 10 hacía que, si el difunto dejaba hijos del matrimonio, al hijo de afuera le tocara solo la mitad de lo que le tocaba a cada hijo del matrimonio.\n\nTambién tenía reglas sobre el reconocimiento, como la que permitía que el abuelo o la abuela paterna reconocieran al nieto cuando el padre había muerto o no podía hacerlo.',
+        es: 'La ley de 1945 volvió a poner diferencias entre el hijo del matrimonio y el hijo de afuera. Se notaba sobre todo en la herencia. Un estudio de 2023 lo explica así: según su artículo 10, si el muerto dejaba hijos del matrimonio, al hijo de afuera le tocaba solo la mitad de lo que le tocaba a cada uno de ellos.\n\nTambién tenía reglas para reconocer a un hijo. Por ejemplo, el abuelo o la abuela del lado del padre podía reconocer al nieto si el padre había muerto o no podía hacerlo.',
         en: 'The 1945 law brought back differences between a child born in marriage and a child born outside it, especially when it came to inheriting. According to a study published in 2023, its article 10 meant that, if the deceased left children of the marriage, the child born outside it received only half of what each child of the marriage received.\n\nIt also had rules on recognition, such as the one allowing the paternal grandfather or grandmother to recognise the grandchild when the father had died or could not do it.',
       },
     },

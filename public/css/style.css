@@ -6447,3 +6447,17 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
   .lw-card > span:last-child { font-size: 0.9rem; }
 }
 @media (max-width: 299px) { .lw-card { grid-template-columns: 60px minmax(0, 1fr); } .lw-card img { width: 60px; } }
+
+/* Biblioteca Juris: what the law gives you and what it asks of you, side by side (one column on phones) */
+.lw-deal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.9rem; margin: 1.4rem 0; }
+.lw-deal > div { border-radius: var(--radius); padding: 0.9rem 1.1rem; }
+.lw-deal h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.lw-deal ul { margin: 0; padding: 0; list-style: none; }
+.lw-deal li { position: relative; padding-left: 1.6rem; margin: 0.45rem 0; overflow-wrap: anywhere; }
+.lw-deal li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.lw-gives { background: #eaf6ee; border-left: 4px solid #2f8a4f; }
+.lw-gives h2 { color: #1f6b3c; }
+.lw-gives li::before { content: "✓"; color: #1f6b3c; }
+.lw-asks { background: #fdf3e2; border-left: 4px solid #c9822a; }
+.lw-asks h2 { color: #8a5214; }
+.lw-asks li::before { content: "→"; color: #8a5214; }

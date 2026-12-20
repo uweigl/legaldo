@@ -24,6 +24,18 @@ module.exports = {
     es: 'El Código Penal dice qué es delito; el Código Procesal Penal dice cómo se investiga y se juzga: quién acusa, qué derechos tiene la persona acusada, qué puede hacer la víctima y cuánto puede durar un proceso. Desde diciembre de 2025 rige uno nuevo, la Ley 97-25, que sustituyó al de 2002.',
     en: 'The Penal Code says what a crime is; the Criminal Procedure Code says how it is investigated and tried: who prosecutes, what rights the accused has, what the victim can do and how long a case may last. Since December 2025 a new one applies, Law 97-25, which replaced the 2002 code.',
   },
+  rights: [
+    { es: 'Si lo acusan, se presume que es inocente. Es la acusación la que tiene que probar su culpa, no usted su inocencia.', en: 'If you are accused, you are presumed innocent. It is for the prosecution to prove your guilt, not for you to prove your innocence.' },
+    { es: 'Puede quedarse callado sin que eso se use en su contra, y tener abogado desde el primer momento. Si no puede pagarlo, el Estado le da uno.', en: 'You can stay silent without it being used against you, and have a lawyer from the very start. If you can’t pay, the State gives you one.' },
+    { es: 'Si lo arrestan, puede comunicarse enseguida con una persona de su confianza, y lo tienen que llevar ante un juez en cuarenta y ocho horas o soltarlo.', en: 'If you are arrested, you can contact someone you trust right away, and you must be brought before a judge within forty-eight hours or released.' },
+    { es: 'La prisión preventiva es la última opción y no puede pasar de doce meses, salvo una prórroga de seis.', en: 'Pre-trial detention is the last option and cannot go past twelve months, except for one six-month extension.' },
+    { es: 'Si usted es la víctima, le toca información, protección, y ayuda legal, médica y psicológica gratis si no tiene recursos.', en: 'If you are the victim, you get information, protection, and free legal, medical and psychological help if you can’t afford it.' },
+    { es: 'Un proceso penal no puede durar más de cuatro años, con doce meses más para los recursos si hay condena.', en: 'A criminal case cannot last more than four years, with twelve more months for appeals if there is a conviction.' },
+  ],
+  duties: [
+    { es: 'Si es víctima de un delito que depende de su queja, como amenazas o estafa simple, usted tiene que presentar la denuncia o querella.', en: 'If you are the victim of a crime that depends on your complaint, such as threats or simple fraud, you have to file the report or complaint.' },
+    { es: 'Si le ponen una medida, como presentarse cada cierto tiempo o no salir del país, tiene que cumplirla.', en: 'If you are given a measure, such as reporting regularly or not leaving the country, you have to comply with it.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué derechos tengo si me acusan de algo?', en: 'What rights do I have if I am accused?' },

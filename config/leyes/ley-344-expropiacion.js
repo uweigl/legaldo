@@ -24,6 +24,15 @@ module.exports = {
     es: 'A veces el Estado necesita un terreno para una carretera, una escuela o un acueducto. La expropiación es el camino legal para quedarse con una propiedad privada por utilidad pública o interés social. La Constitución pone la regla de oro: primero se paga el justo valor. La Ley 344 de 1943 dice cómo se hace.',
     en: 'Sometimes the State needs land for a road, a school or a water system. Expropriation is the legal way to take private property for public use or social interest. The Constitution sets the golden rule: fair value is paid first. Law 344 of 1943 sets out the procedure.',
   },
+  rights: [
+    { es: 'El Estado solo le puede quitar su terreno por utilidad pública o interés social, y pagándole primero el justo valor.', en: 'The State can only take your land for public use or social interest, and by paying you its fair value first.' },
+    { es: 'El precio se pone de acuerdo con usted; si no se ponen de acuerdo, lo fija un tribunal.', en: 'The price is agreed with you; if you can’t agree, a court sets it.' },
+    { es: 'Si el Estado no actúa, usted mismo puede ir al juez para que fije el precio.', en: 'If the State doesn’t act, you can go to the judge yourself to have the price set.' },
+    { es: 'Mientras no le paguen todo, el terreno no se pasa a otro nombre en el Registro de Títulos.', en: 'Until you are paid in full, the land can’t be transferred to another name at the Title Registry.' },
+    { es: 'Solo pueden entrar antes de pagarle si hay Estado de Emergencia o de Defensa, y con una tasación al día.', en: 'They can only enter before paying you in a State of Emergency or Defence, with an up-to-date valuation.' },
+    { es: 'Del pago le retienen el 5 %, pero no es un regalo: cuenta a su favor como adelanto del Impuesto sobre la Renta.', en: '5% of the payment is withheld, but it isn’t a gift: it counts in your favour as an advance on income tax.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿El Estado me puede quitar mi terreno?', en: 'Can the State take my land?' },
@@ -44,7 +53,7 @@ module.exports = {
     {
       h: { es: '¿Y si no estamos de acuerdo con el precio?', en: 'What if we do not agree on the price?' },
       p: {
-        es: 'La Ley 344, tal como la dejó la Ley 108-05, dice que si no hay acuerdo sobre el valor, el Estado, el municipio o el Distrito Nacional (o el dueño perjudicado si el Estado no actúa) presenta una instancia ante el juez de primera instancia o el tribunal de jurisdicción original (de tierras), según el caso, pidiendo la expropiación y que se fije el precio.\n\nSi la expropiación afecta solo una parte del terreno, hay que presentar un plano de subdivisión aprobado por Mensuras Catastrales. El juez ordena anotar el proceso en el registro del inmueble, y cuando la sentencia queda firme, ordena registrar el inmueble a nombre de quien corresponda.',
+        es: '¿Qué pasa si no hay acuerdo sobre el valor? La Ley 344, tal como la dejó la Ley 108-05, da un camino. El Estado, el municipio o el Distrito Nacional van ante el juez con un escrito llamado instancia. Si el Estado no actúa, lo puede hacer el dueño perjudicado. El escrito pide la expropiación y que se fije el precio. Va ante el juez de primera instancia o ante el tribunal de tierras (de jurisdicción original), según el caso.\n\nSi solo se toma una parte del terreno, hay que llevar un plano de subdivisión aprobado por Mensuras Catastrales. El juez manda anotar el proceso en el registro del inmueble. Y cuando la sentencia queda firme, manda registrar el inmueble a nombre de quien corresponda.',
         en: 'Law 344, as rewritten by Law 108-05, says that if there is no agreement on value, the State, municipality or National District (or the affected owner if the State does nothing) files a petition with the court of first instance or the land court, as applicable, asking for the expropriation and for the price to be set.\n\nIf only part of the land is taken, a subdivision plan approved by the Cadastral Survey office must be filed. The judge orders the process noted on the property\'s register, and once the judgment is final, orders the property registered to whoever is entitled.',
       },
       art: 'justicia',

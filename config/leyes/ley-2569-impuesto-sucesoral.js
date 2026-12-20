@@ -25,6 +25,19 @@ module.exports = {
     es: 'Cuando una persona fallece y deja casa, finca, cuentas o un motor, sus herederos reciben esos bienes y la ley les pide pagar un impuesto: el impuesto sucesoral. La misma ley cobra un impuesto cuando alguien regala bienes en vida, que es el impuesto sobre donaciones. Los dos los maneja la Dirección General de Impuestos Internos (DGII).',
     en: 'When a person dies and leaves a house, a farm, accounts or a motorbike, the heirs receive those assets and the law asks them to pay a tax: the inheritance tax. The same law taxes giving property away during one’s lifetime, which is the gift tax. Both are handled by the tax authority, the Dirección General de Impuestos Internos (DGII).',
   },
+  rights: [
+    { es: 'Si la herencia vale menos de RD$1,000,000, no paga impuesto; para hijos o padres, el límite es RD$2,000,000 (DGII, 2026).', en: 'If the inheritance is worth under RD$1,000,000, no tax is due; for children or parents, the limit is RD$2,000,000 (DGII, 2026).' },
+    { es: 'Puede descontar las deudas del fallecido, los gastos del funeral y lo que se les debía a sus trabajadores.', en: 'You can deduct the deceased’s debts, the funeral costs and what was owed to their workers.' },
+    { es: 'Los seguros de vida del fallecido y el bien de familia no pagan este impuesto.', en: 'The deceased’s life insurance and the protected family home don’t pay this tax.' },
+    { es: 'Si no le da tiempo, puede pedir una prórroga de hasta 105 días más, antes de que se venzan los 90.', en: 'If you run out of time, you can ask for an extension of up to 105 more days, before the 90 run out.' },
+    { es: 'Puede pedir un acuerdo de pago, o una reconsideración en 30 días si no está de acuerdo con el cálculo.', en: 'You can ask for a payment plan, or for reconsideration within 30 days if you disagree with the calculation.' },
+  ],
+  duties: [
+    { es: 'Cuando alguien muere, los herederos deben declarar a la DGII dentro de 90 días y pagar el 3 % de la herencia.', en: 'When someone dies, the heirs must declare to the DGII within 90 days and pay 3% of the estate.' },
+    { es: 'Si declara tarde, le cobran un recargo del 10 % hasta el 50 %, según el atraso.', en: 'If you declare late, you are charged a surcharge of 10% up to 50%, depending on how late.' },
+    { es: 'Mientras no pague, no puede vender ni hipotecar los bienes heredados, ni ponerlos a su nombre.', en: 'Until you pay, you can’t sell or mortgage the inherited property, or put it in your name.' },
+    { es: 'Si le regalan un terreno en vida, debe declararlo dentro de 30 días.', en: 'If you are given land as a gift, you must declare it within 30 days.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué bienes pagan este impuesto?', en: 'Which assets pay this tax?' },

@@ -24,6 +24,22 @@ module.exports = {
     es: 'Esta ley protege a quien compra un producto o paga por un servicio, y le pone reglas claras a quien vende. Creó a Pro Consumidor, la institución que recibe las quejas. Sirve tanto a la señora que compró una nevera que no enfría como al dueño del colmado que quiere vender sin problemas.',
     en: 'This law protects anyone who buys a product or pays for a service, and sets clear rules for sellers. It created Pro Consumidor, the agency that takes complaints. It serves both the woman who bought a fridge that does not cool and the store owner who wants to sell without trouble.',
   },
+  rights: [
+    { es: 'Tiene derecho a que lo que compra no ponga en peligro su vida, su salud ni su seguridad.', en: 'You have the right to buy things that don’t endanger your life, health or safety.' },
+    { es: 'Le toca información clara y en español: precio, calidad, peso, ingredientes y riesgos.', en: 'You get clear information in Spanish: price, quality, weight, ingredients and risks.' },
+    { es: 'Si le vendieron algo malo sin avisarle, usted escoge: devolverlo con su dinero, una rebaja o que se lo cambien.', en: 'If you were sold something faulty without warning, you choose: return it for your money, a discount, or a replacement.' },
+    { es: 'En garantía, la reparación es gratis; si no queda bien, puede pedir cambio, rebaja o devolución.', en: 'Under warranty, repairs are free; if it isn’t fixed properly, you can ask for a replacement, discount or refund.' },
+    { es: 'No le pueden cobrar más por pagar con tarjeta: el precio no cambia según cómo pague.', en: 'You can’t be charged more for paying by card: the price doesn’t change with how you pay.' },
+    { es: 'Puede quejarse gratis en Pro Consumidor, en persona, por teléfono o por internet.', en: 'You can complain for free at Pro Consumidor, in person, by phone or online.' },
+  ],
+  duties: [
+    { es: 'Reclame a tiempo: en general, las acciones de esta ley prescriben a los dos años del último hecho.', en: 'Claim in time: in general, claims under this law expire two years after the last event.' },
+    { es: 'Si tiene negocio, ponga los precios a la vista, claros y en pesos dominicanos.', en: 'If you run a business, show prices openly, clearly and in Dominican pesos.' },
+    { es: 'Tiene que darle factura o comprobante al cliente, con lo vendido, la cantidad, el valor y los impuestos.', en: 'You must give the customer an invoice or receipt, with what was sold, the quantity, the price and the taxes.' },
+    { es: 'Saque de los anaqueles lo vencido; si no, responde civil y penalmente. Y no toque la fecha de vencimiento.', en: 'Take expired goods off the shelves; if not, you are liable in civil and criminal law. And don’t alter the expiry date.' },
+    { es: 'Si lo que vende es usado o tiene un defecto, dígalo claro.', en: 'If what you sell is used or has a defect, say so clearly.' },
+    { es: 'La libra tiene que ser una libra: el peso y la medida deben ser exactos.', en: 'A pound has to be a pound: weights and measures must be exact.' },
+  ],
   parts: [
     {
       h: { es: '¿Cuáles son mis derechos como consumidor?', en: 'What are my rights as a consumer?' },

@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley Sectorial Forestal pone las reglas para cuidar, sembrar y aprovechar los bosques del país. Dice cuándo hace falta permiso para cortar árboles, cómo el que siembra madera asegura su derecho a cortarla, qué papeles lleva el camión de madera y qué castigo tiene el que tumba monte sin autorización. El que la aplica es el Ministerio de Medio Ambiente y Recursos Naturales.',
     en: 'The Forestry Law sets the rules to protect, plant and use the country\'s forests. It says when you need a permit to cut trees, how a timber grower secures the right to harvest, what papers a timber truck must carry and what penalty awaits anyone who clears forest without permission. It is applied by the Ministry of Environment and Natural Resources.',
   },
+  rights: [
+    { es: 'Si usted sembró la madera, la ley le garantiza el derecho a cortarla con el Certificado de Plantación con Derecho al Corte.', en: 'If you planted the timber, the law guarantees your right to cut it with the Plantation Certificate with Right to Cut.' },
+    { es: 'Puede inscribir su terreno en el Registro Público de la Propiedad Forestal para recibir los beneficios de la ley.', en: 'You can register your land in the Public Forest Property Registry to get the law’s benefits.' },
+    { es: 'Si presenta un plan de manejo hecho por un regente forestal, el Ministerio tiene 60 días para responderle.', en: 'If you file a management plan prepared by a forest regent, the Ministry has 60 days to answer you.' },
+    { es: 'Si le retienen la madera para revisarla y en tres días hábiles no deciden, se la tienen que devolver.', en: 'If your timber is held for checking and no decision comes within three working days, it must be given back.' },
+  ],
+  duties: [
+    { es: 'Usted debe tener permiso del Ministerio de Medio Ambiente para cortar árboles o desmontar. Pregunte antes de prender la motosierra.', en: 'You need a permit from the Environment Ministry to cut trees or clear land. Ask before you start the chainsaw.' },
+    { es: 'Cortar sin permiso se castiga con dos a tres años de prisión, multa, y le pueden quitar la madera, la motosierra y hasta el camión.', en: 'Cutting without a permit means two to three years in prison, a fine, and they can take the timber, the chainsaw and even the truck.' },
+    { es: 'Antes de cortar su plantación, avise a Medio Ambiente por lo menos 15 días antes para sacar la carta de ruta.', en: 'Before cutting your plantation, tell the Environment office at least 15 days ahead to get the route permit.' },
+    { es: 'No puede usar fuego en las montañas sin autorización. Prender un incendio forestal a propósito lleva de cuatro a diez años de prisión.', en: 'You cannot use fire in the mountains without authorisation. Starting a forest fire on purpose carries four to ten years in prison.' },
+    { es: 'Si ve fuego en el monte, tiene que reportarlo al Ministerio.', en: 'If you see a fire in the woods, you must report it to the Ministry.' },
+    { es: 'No compre, cargue ni esconda madera de un corte ilegal: la ley lo trata como cómplice.', en: 'Don’t buy, haul or hide timber from an illegal cut: the law treats you as an accomplice.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué cuenta como bosque?', en: 'What counts as a forest?' },
@@ -36,7 +50,7 @@ module.exports = {
     {
       h: { es: '¿Necesito permiso para cortar un árbol?', en: 'Do I need a permit to cut a tree?' },
       p: {
-        es: 'Para aprovechar el bosque (sacar madera u otros productos) hace falta autorización del Ministerio de Medio Ambiente, y es ese Ministerio el que emite los permisos para cortar árboles y para desmontar (quitar los árboles y arbustos de un terreno). El reglamento dice qué tipo de permiso corresponde en cada caso.\n\nLos árboles de especies amenazadas o en peligro, y los árboles que son patrimonio histórico, solo se pueden cortar si ponen en peligro la vida de alguien, por un problema de salud del árbol, o por interés científico o de conservación, con autorización del Ministerio junto al Jardín Botánico Nacional. Antes de picar con el machete o prender la motosierra, pregunte en la oficina de Medio Ambiente más cercana.',
+        es: 'Para sacar madera u otras cosas del bosque hace falta permiso del Ministerio de Medio Ambiente. Ese Ministerio da los permisos para cortar árboles y para desmontar (quitar los árboles y matas de un terreno). El reglamento dice qué permiso toca en cada caso.\n\nHay árboles con más cuidado: los de especies amenazadas o en peligro, y los que son patrimonio histórico. Esos solo se pueden cortar en estos casos: si ponen en peligro la vida de alguien, si el árbol está enfermo, o por razones de ciencia o de conservación. Y hace falta permiso del Ministerio junto al Jardín Botánico Nacional. Antes de picar con el machete o prender la motosierra, pregunte en la oficina de Medio Ambiente más cercana.',
         en: 'To use the forest (take out timber or other products) you need authorisation from the Ministry of Environment, and that Ministry issues permits to cut trees and to clear land (remove the trees and shrubs from a plot). The regulation says which kind of permit applies in each case.\n\nTrees of threatened or endangered species, and trees that are historic heritage, may only be cut if they endanger someone\'s life, because of a tree health problem, or for scientific or conservation reasons, with authorisation from the Ministry together with the National Botanical Garden. Before you swing the machete or start the chainsaw, ask at the nearest Environment office.',
       },
       art: 'bosque',

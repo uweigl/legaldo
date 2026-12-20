@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 4990, del 29 de agosto de 1958, es la ley de sanidad vegetal: la que permite al Estado tomar medidas contra plagas y enfermedades peligrosas de las plantas y poner cuarentena dentro del país. Es vieja, pero sigue siendo la base para cuidar los cultivos y para que lo que sembramos pueda venderse afuera.',
     en: 'Law 4990 of 29 August 1958 is the plant health law: it lets the State take measures against dangerous plant pests and diseases and impose quarantine within the country. It is old, but it is still the basis for protecting crops and for making sure what we grow can be sold abroad.',
   },
+  rights: [
+    { es: 'El Estado puede tomar medidas y poner cuarentena para que una plaga no pase de una finca enferma a la suya.', en: 'The State can take measures and set a quarantine so a pest doesn’t spread from a sick farm to yours.' },
+    { es: 'Agricultura puede prohibir la entrada de frutas y plantas de fuera que cargan una plaga peligrosa, para cuidar las cosechas de aquí.', en: 'Agriculture can ban fruit and plants from abroad that carry a dangerous pest, to protect crops here.' },
+    { es: 'Las trampas y las inspecciones en las fincas son las que mantienen abierto el mercado de afuera para lo que usted siembra.', en: 'Traps and farm inspections are what keep foreign markets open for what you grow.' },
+  ],
+  duties: [
+    { es: 'Si ve una plaga rara en su finca, avise a la oficina de Agricultura de su zona antes de que se riegue.', en: 'If you see a strange pest on your farm, tell your local Agriculture office before it spreads.' },
+    { es: 'No traiga frutas ni plantas del extranjero a la libre: Agricultura puede prohibirlas y Cuarentena Vegetal revisa el equipaje.', en: 'Don’t bring fruit or plants from abroad freely: Agriculture can ban them and Plant Quarantine checks luggage.' },
+    { es: 'Si hay cuarentena, no saque plantas, frutas ni tierra de la zona con plaga hacia una zona sana.', en: 'If there is a quarantine, don’t take plants, fruit or soil from the pest zone to a healthy one.' },
+    { es: 'Para echar químicos en más de cien hectáreas en el campo, hace falta una evaluación de impacto ambiental.', en: 'Spraying chemicals over more than one hundred hectares in the countryside needs an environmental impact assessment.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué sirve la sanidad vegetal?', en: 'What is plant health for?' },

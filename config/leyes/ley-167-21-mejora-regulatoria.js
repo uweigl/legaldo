@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 167-21 es la ley contra el "vuelva mañana". Obliga a las oficinas del Estado a decir con claridad qué papeles piden y por qué, a no pedir lo que no está publicado, a abrir ventanillas únicas y a consultar a la gente antes de sacar reglas nuevas. El Ministerio de Administración Pública (MAP) es el que vigila que se cumpla.',
     en: 'Law 167-21 is the law against "come back tomorrow". It requires State offices to say clearly which papers they ask for and why, not to ask for anything that is not published, to open one-stop windows, and to consult people before issuing new rules. The Ministry of Public Administration (MAP) oversees compliance.',
   },
+  rights: [
+    { es: 'Si una oficina del Estado le pide un papel, le tiene que decir qué norma lo exige y cuándo se publicó.', en: 'If a State office asks you for a document, it must tell you which rule requires it and when it was published.' },
+    { es: 'Nadie le puede exigir un requisito o un pago que no esté en el Registro Único de Mejora Regulatoria.', en: 'Nobody can demand a requirement or a payment that is not in the Single Regulatory Improvement Register.' },
+    { es: 'Si su solicitud está incompleta, la oficina le debe decir una sola vez y por escrito todo lo que falta.', en: 'If your application is incomplete, the office must tell you once and in writing everything that is missing.' },
+    { es: 'Puede opinar sobre una regla nueva antes de que salga: la consulta dura 45 o 20 días hábiles.', en: 'You can comment on a new rule before it comes out: the consultation lasts 45 or 20 working days.' },
+    { es: 'Lo que le cobren por un trámite debe reflejar el costo real de ese trámite.', en: 'What you are charged for a procedure must reflect its real cost.' },
+    { es: 'Si le piden un papel no publicado o le cobran algo que no aparece, puede reclamar con los recursos de la Ley 107-13.', en: 'If you are asked for an unpublished document or charged something not listed, you can complain using Law 107-13.' },
+  ],
+  duties: [
+    { es: 'Cuando le digan por escrito lo que falta, usted tiene hasta 10 días hábiles para completar o aclarar.', en: 'When told in writing what is missing, you have up to 10 working days to complete or clarify it.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién obliga esta ley?', en: 'Who must follow this law?' },

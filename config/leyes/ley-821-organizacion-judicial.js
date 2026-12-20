@@ -27,6 +27,15 @@ module.exports = {
     es: 'La Ley 821 de 1927 organizó los tribunales del país por distritos judiciales, y ha sido cambiada muchas veces. Hoy la Constitución y los códigos dicen qué ve cada tribunal. Aquí le explicamos, de abajo hacia arriba, a qué puerta tocar: el juzgado de paz, el juzgado de primera instancia, la corte de apelación y la Suprema Corte de Justicia.',
     en: 'Law 821 of 1927 organised the country\'s courts by judicial districts, and it has been changed many times. Today the Constitution and the codes say what each court hears. Here we explain, from the bottom up, which door to knock on: the justice of the peace, the court of first instance, the court of appeal and the Supreme Court of Justice.',
   },
+  rights: [
+    { es: 'La justicia es gratis: a ningún juez se le paga por decidir su caso.', en: 'Justice is free: no judge is paid to decide your case.' },
+    { es: 'Si no está de acuerdo con una sentencia, puede pedir que la revise un tribunal más alto, dentro de los plazos de la ley.', en: 'If you disagree with a judgment, you can ask a higher court to review it, within the legal deadlines.' },
+    { es: 'Los pleitos de alquiler y los cobros pequeños los ve el juzgado de paz, el tribunal más cercano a usted.', en: 'Rent disputes and small debts go to the justice of the peace, the court closest to you.' },
+    { es: 'Si lo acusan y no tiene abogado, el Estado le da un defensor público.', en: 'If you are accused and have no lawyer, the State gives you a public defender.' },
+    { es: 'Si alguien está preso de forma ilegal, se puede pedir un hábeas corpus para que un juez lo revise.', en: 'If someone is held unlawfully, a habeas corpus can be filed so a judge reviews it.' },
+    { es: 'En casos de violencia contra la mujer o en la familia, el juez de paz puede dar protección urgente si el otro juez no está.', en: 'In cases of violence against women or in the family, the justice of the peace can give urgent protection if the other judge isn’t available.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Cómo están ordenados los tribunales?', en: 'How are the courts arranged?' },

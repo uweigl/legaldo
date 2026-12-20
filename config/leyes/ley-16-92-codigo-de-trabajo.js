@@ -24,6 +24,20 @@ module.exports = {
     es: 'El Código de Trabajo es la ley que pone las reglas entre el patrón y la persona que trabaja para él. Dice cuántas horas se trabaja, cuántos días de vacaciones le tocan, cuándo se paga el doble sueldo y qué le deben si lo botan. Vale para el que trabaja en una oficina, en un colmado o en una finca.',
     en: 'The Labour Code is the law that sets the rules between an employer and the people who work for them. It says how many hours you work, how many days of holiday you get, when the Christmas salary is paid and what you are owed if you are let go. It covers office workers, shop workers and farm workers alike.',
   },
+  rights: [
+    { es: 'Aunque no haya firmado nada, si trabaja para alguien bajo sus órdenes y cobra, ya tiene contrato de trabajo.', en: 'Even if you signed nothing, if you work for someone under their orders and get paid, you already have an employment contract.' },
+    { es: 'Le toca un descanso de 36 horas seguidas cada semana, y la jornada no pasa de 8 horas al día ni 44 a la semana.', en: 'You get 36 hours of rest in a row each week, and the working day may not exceed 8 hours a day or 44 a week.' },
+    { es: 'Le tocan 14 días laborables de vacaciones pagadas después de un año con el mismo patrón, y 18 después de cinco años.', en: 'You get 14 paid working days of holiday after one year with the same employer, and 18 after five years.' },
+    { es: 'Le toca el doble sueldo a más tardar el 20 de diciembre, aunque no haya trabajado el año completo.', en: 'You get the Christmas salary by 20 December at the latest, even if you did not work the whole year.' },
+    { es: 'Si lo botan sin decir que hizo algo mal, le deben preaviso y cesantía, pagados dentro de 10 días.', en: 'If you are let go without being accused of any fault, you are owed notice and severance, paid within 10 days.' },
+    { es: 'Si trabaja en una casa de familia, le tocan 9 horas seguidas de descanso entre un día y otro, y dos semanas de vacaciones pagadas por año.', en: 'If you work in a family home, you get 9 hours of rest in a row between working days, and two weeks of paid holiday a year.' },
+  ],
+  duties: [
+    { es: 'Si lo botan o usted se va, tiene dos meses para reclamar preaviso y cesantía; después ya no se puede.', en: 'If you are let go or you leave, you have two months to claim notice and severance; after that you can’t.' },
+    { es: 'Si se va porque el patrón falló, tiene que avisar al patrón y a Trabajo en 48 horas; si no, la ley lo toma como sin causa justa.', en: 'If you leave because the employer broke the rules, you must tell the employer and the labour office within 48 hours; if not, the law treats it as without just cause.' },
+    { es: 'Si usted es el patrón y bota a alguien por una falta, tiene 48 horas para comunicarlo al trabajador y a Trabajo.', en: 'If you are the employer and dismiss someone for a fault, you have 48 hours to tell the worker and the labour office.' },
+    { es: 'Si usted es el patrón y paga tarde el preaviso y la cesantía, debe un día de salario más por cada día de atraso.', en: 'If you are the employer and pay notice and severance late, you owe one extra day of wages for each day late.' },
+  ],
   parts: [
     {
       h: { es: '¿Tengo contrato aunque no firmé nada?', en: 'Do I have a contract even if I signed nothing?' },
@@ -83,6 +97,14 @@ module.exports = {
       },
       art: 'justicia',
     },
+    {
+      h: { es: '¿Y si trabajo en una casa de familia?', en: 'What if I work in a family home?' },
+      p: {
+        es: 'El Código tiene reglas propias para el trabajo doméstico. Es trabajadora doméstica la que cocina, limpia o cuida en una casa de familia, de forma fija, y sin que ese trabajo deje negocio al patrón. El que trabaja para el condominio no cuenta como doméstico. Este contrato se rige solo por las reglas especiales de esa parte del Código.\n\nSi usted vive y come en la casa, eso vale como la mitad del sueldo en dinero, salvo otro acuerdo. No hay horario fijo, pero entre un día y otro le tocan por lo menos 9 horas seguidas de descanso. También le toca el descanso de la semana, dos semanas de vacaciones pagadas por cada año y el doble sueldo en diciembre. El patrón debe darle permiso para ir a la escuela o al médico, si cuadra con su horario o en los días acordados. Y si se enferma por contagio de alguien de la familia, cobra su sueldo completo hasta que se sane.\n\nAdemás, el Comité Nacional de Salarios, en su Resolución CNS-02-2025, fijó un salario mínimo de RD$13,000 al mes para el trabajo doméstico, desde el 1 de mayo de 2025.',
+        en: 'The Code has its own rules for domestic work. A domestic worker is someone who cooks, cleans or cares for people in a family home, on a regular basis, where the work brings the employer no business profit. People working for a condominium do not count as domestic workers. This contract is governed only by the special rules in that part of the Code.\n\nIf you live and eat in the house, that counts as half of your cash wage, unless agreed otherwise. There are no fixed hours, but between one working day and the next you get at least 9 hours of rest in a row. You also get the weekly rest, two weeks of paid holiday for each year and the Christmas salary in December. The employer must let you go to school or to the doctor, if it fits your hours or on the agreed days. And if you catch an illness from someone in the family, you get your full wage until you recover.\n\nOn top of that, the National Wages Committee, in its Resolution CNS-02-2025, set a minimum wage of RD$13,000 a month for domestic work, from 1 May 2025.',
+      },
+      art: 'casa',
+    },
   ],
   story: {
     es: 'Ramón trabaja hace tres años en una finca de fresas en Constanza. Un viernes el capataz le dice: "Ramón, desde el lunes no vengas, que el patrón está recortando gente". Nadie le habla de ninguna falta. Ramón no sabe si eso es un despido o qué. Su prima, que trabaja en Santiago, le explica que eso suena a desahucio: el patrón tiene que darle el preaviso de 28 días o pagárselo, más la cesantía de 21 días de salario por cada año trabajado, y todo dentro de 10 días. También le toca la parte del salario de Navidad y las vacaciones que no cogió. Ramón anota la fecha en una libreta, porque la prima le dijo algo que no se le olvida: para reclamar preaviso y cesantía hay dos meses, no más.',
@@ -129,6 +151,7 @@ module.exports = {
     { name: 'Ministerio de Trabajo: Código de Trabajo (Ley 16-92) y normas complementarias (PDF)', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf' },
     { name: 'Ministerio de Trabajo: Marco legal', url: 'https://mt.gob.do/sobre-nosotros/marco-legal-2/' },
     { name: 'Acento: La reforma al Código de Trabajo sigue pendiente en el Congreso (16 de marzo de 2026)', url: 'https://acento.com.do/economia/reforma-al-codigo-de-trabajo-sigue-pendiente-en-el-congreso-tras-mas-de-un-ano-de-debates-9640361.html' },
+    { name: 'Comité Nacional de Salarios: Resolución CNS-02-2025, salario mínimo para las trabajadoras y los trabajadores domésticos (PDF, Ministerio de Trabajo)', url: 'https://mt.gob.do/transparencia/wp-content/uploads/sites/2/2025/09/RESOLUCION-CNS-02-2025-DE-LAS-TRABAJADORAS-Y-TRABAJADORES-DOMESTICOS-1.pdf' },
   ],
   checked: '2026-12-20',
 };

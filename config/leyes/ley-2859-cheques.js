@@ -24,6 +24,16 @@ module.exports = {
     es: 'La Ley de Cheques es de 1951 y todavía es la que manda cuando alguien paga con cheque. Pone las reglas del cheque y castiga a quien da un cheque sin fondos. Con el nuevo Código Penal, que empezó a regir en agosto de 2026, esta ley especial se mantiene.',
     en: 'The Cheques Act dates from 1951 and is still the law that applies when someone pays by cheque. It sets the rules for cheques and punishes anyone who writes a cheque without funds. With the new Penal Code, in force since August 2026, this special law remains in place.',
   },
+  rights: [
+    { es: 'Si le dan un cheque sin fondos, la ley castiga a quien se lo dio, y puede ir ante la justicia.', en: 'If you get a cheque without funds, the law punishes whoever gave it, and you can go to court.' },
+    { es: 'Un cheque cobrado por foto o de forma digital vale igual que el papel, y la imagen sirve de prueba.', en: 'A cheque cashed by photo or digitally counts the same as paper, and the image is proof.' },
+    { es: 'Puede pedir un cheque certificado o de administración en negocios grandes: el banco ya apartó el dinero.', en: 'In big deals you can ask for a certified or cashier’s cheque: the bank has already set the money aside.' },
+  ],
+  duties: [
+    { es: 'No dé un cheque si no tiene el dinero en la cuenta: el cheque sin fondos se castiga y puede terminar en un caso penal.', en: 'Don’t write a cheque without money in the account: a bounced cheque is punished and can become a criminal case.' },
+    { es: 'Si le rebota un cheque, guárdelo tal como está, con el sello del banco; no lo rompa ni lo tache.', en: 'If a cheque bounces, keep it as it is, with the bank’s stamp; don’t tear it or cross it out.' },
+    { es: 'Su cheque debe llevar la suma en números y en letras, los nombres, el banco, la fecha y su firma igual a la del banco.', en: 'Your cheque must show the amount in numbers and words, the names, the bank, the date, and your signature as the bank has it.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un cheque, dicho fácil?', en: 'What is a cheque, in plain words?' },

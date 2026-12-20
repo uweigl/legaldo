@@ -24,6 +24,18 @@ module.exports = {
     es: "La Ley 66-97 es la ley que organiza la educación en el país. Dice que todo el que vive aquí tiene derecho a estudiar, que la escuela pública es gratis, cuáles son los niveles de la escuela y qué les toca al Estado, a los maestros y a los padres.",
     en: "Law 66-97 is the law that organises education in the Dominican Republic. It says that everyone who lives here has the right to study, that public schooling is free, what the school levels are, and what the State, teachers and parents must do.",
   },
+  rights: [
+    { es: 'Todo el que vive en el país tiene derecho a estudiar, sin importar su raza, religión, dinero o de dónde venga.', en: 'Everyone who lives in the country has the right to study, whatever their race, religion, money or background.' },
+    { es: 'La escuela pública es gratis en los niveles inicial, básico y medio.', en: 'Public school is free at the early, basic and secondary levels.' },
+    { es: 'Los niños que lo necesiten tienen derecho al desayuno escolar gratis.', en: 'Children who need it have the right to a free school breakfast.' },
+    { es: 'Los niños con discapacidad o con problemas para aprender tienen derecho a educación especial, gratis.', en: 'Children with a disability or learning difficulties have the right to free special education.' },
+    { es: 'Puede escoger la escuela de sus hijos, y en la pública pedir por escrito que no reciban la clase de religión.', en: 'You can choose your children’s school, and in public school ask in writing that they skip religion class.' },
+    { es: 'Si usted dejó la escuela de chiquito, puede volver: la ley tiene educación para adultos y a distancia.', en: 'If you left school as a child, you can go back: the law has adult and distance education.' },
+  ],
+  duties: [
+    { es: 'Usted debe poner a sus hijos en la escuela en la edad que dice la ley: el último año del inicial, a los cinco, y el básico, desde los seis.', en: 'You must enrol your children at the age the law sets: the last early-years grade at five, and basic school from six.' },
+    { es: 'Tiene que interesarse por cómo van sus hijos, apoyar a los maestros y enseñarles a respetar el estudio.', en: 'You have to follow how your children are doing, support the teachers and teach them to respect learning.' },
+  ],
   parts: [
     {
       h: { es: "¿Quién tiene derecho a ir a la escuela?", en: "Who has the right to go to school?" },

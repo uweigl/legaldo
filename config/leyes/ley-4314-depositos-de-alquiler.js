@@ -24,6 +24,15 @@ module.exports = {
     es: 'Durante setenta años, la Ley 4314 obligó a los dueños a guardar en el Banco Agrícola el depósito que pagaban los inquilinos. En agosto de 2025 la Ley 85-25 la derogó. Esta página le cuenta qué decía la ley vieja, porque mucha gente todavía la menciona, y le dice dónde están hoy las reglas.',
     en: 'For seventy years, Law 4314 required landlords to keep tenants\' deposits at Banco Agrícola. In August 2025 Law 85-25 repealed it. This page explains what the old law said, since many people still mention it, and where the rules are today.',
   },
+  rights: [
+    { es: 'Esta ley ya no rige: hoy el depósito de alquiler sigue la Ley 85-25, de agosto de 2025.', en: 'This law no longer applies: today rental deposits follow Law 85-25, of August 2025.' },
+    { es: 'Con la ley nueva, para vivienda el dueño le puede pedir de depósito hasta dos meses de alquiler, no más.', en: 'Under the new law, for a home the landlord can ask a deposit of up to two months’ rent, no more.' },
+    { es: 'Si entrega la casa bien, le devuelven el depósito; si el dueño quiere quedarse con algo, lo explica por escrito, con pruebas, en cinco días.', en: 'If you hand the home back in good shape, you get the deposit back; if the landlord wants to keep some, they explain it in writing, with proof, within five days.' },
+    { es: 'Las diferencias del depósito en vivienda las resuelve el juez de paz.', en: 'Disputes over a home deposit are settled by the justice of the peace.' },
+  ],
+  duties: [
+    { es: 'Si su depósito se hizo con la ley vieja, guarde el contrato y el recibo del Banco Agrícola: son su prueba.', en: 'If your deposit was made under the old law, keep the contract and the Banco Agrícola receipt: they are your proof.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué decía la Ley 4314?', en: 'What did Law 4314 say?' },

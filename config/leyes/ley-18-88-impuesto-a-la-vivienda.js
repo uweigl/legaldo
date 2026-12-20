@@ -24,6 +24,19 @@ module.exports = {
     es: 'El IPI es un impuesto de cada año que se paga a Impuestos Internos (DGII) cuando el valor de todas sus propiedades juntas pasa de cierta cantidad. La mayoría de las familias no llega a ese tope y no paga nada. Esta página le explica quién paga, cuánto, qué queda fuera y qué hacer si no está de acuerdo con el valor que le pusieron.',
     en: 'IPI is a yearly tax paid to the tax office (DGII) when the combined value of all your properties passes a certain amount. Most families stay below it and pay nothing. This page explains who pays, how much, what is left out and what to do if you disagree with the value assigned.',
   },
+  rights: [
+    { es: 'Si todas sus propiedades juntas valen menos de RD$10,695,494 (cifra de 2026), usted no paga IPI.', en: 'If all your properties together are worth less than RD$10,695,494 (2026 figure), you pay no IPI.' },
+    { es: 'Si tiene 65 años o más y su casa es lo único que tiene, esa casa no paga IPI.', en: 'If you are 65 or older and your home is all the property you have, that home pays no IPI.' },
+    { es: 'Su finca, su conuco o su potrero en el campo, si son para labores agropecuarias, no cuentan para el IPI.', en: 'Your farm, smallholding or pasture in the countryside, if used for farming, doesn’t count for IPI.' },
+    { es: 'Si paga, paga solo el 1 % de lo que pase del tope, no del total.', en: 'If you pay, you pay only 1% of what goes over the limit, not of the total.' },
+    { es: 'Si cree que le pusieron un valor muy alto a su inmueble, puede pedir que lo revalúen.', en: 'If you think your property was valued too high, you can ask for it to be revalued.' },
+  ],
+  duties: [
+    { es: 'Si le toca pagar, debe presentar la declaración jurada en los primeros 60 días del año.', en: 'If you have to pay, you must file the sworn return in the first 60 days of the year.' },
+    { es: 'Se paga en dos cuotas: la DGII indica el 11 de marzo y el 11 de septiembre.', en: 'It is paid in two instalments: the DGII says 11 March and 11 September.' },
+    { es: 'Si paga tarde, le cobran un recargo y un 1.10 % de interés por cada mes de atraso.', en: 'If you pay late, you are charged a surcharge and 1.10% interest for each month late.' },
+    { es: 'Sin el recibo del IPI, el notario y el registro de títulos no deben hacer su venta o hipoteca.', en: 'Without the IPI receipt, the notary and the title registry should not process your sale or mortgage.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el IPI y quién lo paga?', en: 'What is IPI and who pays it?' },

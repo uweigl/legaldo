@@ -24,6 +24,19 @@ module.exports = {
     es: "La Ley 1683, de 1948, es la ley que dice cómo una persona extranjera puede hacerse dominicana. Hoy el trámite se hace ante el Ministerio de Interior y Policía, que revisa los papeles, hace un examen de cultura general dominicana y, si el Presidente concede la naturalización por decreto, toma el juramento.",
     en: "Law 1683 of 1948 is the law that says how a foreign person can become Dominican. Today the process is handled by the Ministry of the Interior and Police, which reviews the papers, gives a general knowledge exam on Dominican culture and, if the President grants naturalisation by decree, administers the oath.",
   },
+  rights: [
+    { es: 'Si es extranjero mayor de edad y cumple el tiempo de residencia, puede pedir hacerse dominicano.', en: 'If you are a foreign adult and meet the residence time, you can apply to become Dominican.' },
+    { es: 'Si está casado con una persona dominicana, puede pedir la naturalización con seis meses de residencia.', en: 'If you are married to a Dominican, you can apply for naturalisation after six months of residence.' },
+    { es: 'Si ya es residente permanente, puede optar por naturalizarse después de dos años seguidos de residencia permanente.', en: 'If you are already a permanent resident, you can apply after two years in a row of permanent residence.' },
+    { es: 'Sus hijos menores de 18 años y solteros se hacen dominicanos cuando usted se naturaliza, si tiene la guarda.', en: 'Your unmarried children under 18 become Dominican when you naturalise, if you have custody.' },
+    { es: 'Un viaje fuera de no más de un año, con intención de volver, no le corta la residencia.', en: 'A trip abroad of no more than a year, meaning to come back, does not break your residence.' },
+  ],
+  duties: [
+    { es: 'Tiene que presentar acta de nacimiento y certificado de no antecedentes, traducidos al español si hace falta.', en: 'You must present a birth certificate and a clean criminal record, translated into Spanish if needed.' },
+    { es: 'Tiene que pasar un examen de cultura general dominicana antes de jurar.', en: 'You must pass a general Dominican culture test before taking the oath.' },
+    { es: 'Si usa papeles falsos, puede ir preso de seis meses a dos años y le quitan la naturalización.', en: 'If you use false papers, you can go to prison for six months to two years and lose the naturalisation.' },
+    { es: 'Si se muda fuera en el primer año, o se va y no vuelve en diez años, le pueden revocar la naturalización.', en: 'If you move abroad in the first year, or leave and don’t return in ten years, your naturalisation can be revoked.' },
+  ],
   parts: [
     {
       h: { es: "¿Quién puede naturalizarse?", en: "Who can be naturalised?" },
@@ -35,7 +48,7 @@ module.exports = {
     {
       h: { es: "¿Y si soy residente por la Ley de Migración?", en: "What if I am a resident under the Migration Law?" },
       p: {
-        es: "El reglamento de la Ley General de Migración (Decreto 631-11, artículo 52) dice que el extranjero que ya es residente permanente puede optar por la naturalización después de dos años seguidos de residencia permanente, siguiendo el procedimiento de la Ley 1683.\n\nEl Ministerio de Interior y Policía tiene tres caminos: la naturalización ordinaria, la naturalización por matrimonio con una persona dominicana y la naturalización privilegiada. Los dos primeros se piden en línea o en persona.",
+        es: 'El reglamento de la Ley General de Migración es el Decreto 631-11. Su artículo 52 dice algo importante. El extranjero que ya es residente permanente puede pedir la naturalización después de dos años seguidos de residencia permanente. Para eso sigue los pasos de la Ley 1683.\n\nEl Ministerio de Interior y Policía tiene tres caminos. Uno es la naturalización ordinaria. Otro es la naturalización por matrimonio con una persona dominicana. Y el tercero es la naturalización privilegiada. Los dos primeros se piden en línea o en persona.',
         en: "The regulation of the General Migration Law (Decree 631-11, article 52) says a foreigner who is already a permanent resident may apply for naturalisation after two continuous years of permanent residence, following the procedure of Law 1683.\n\nThe Ministry of the Interior and Police offers three routes: ordinary naturalisation, naturalisation by marriage to a Dominican, and privileged naturalisation. The first two can be requested online or in person.",
       },
     },

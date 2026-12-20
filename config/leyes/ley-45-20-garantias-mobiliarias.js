@@ -24,6 +24,20 @@ module.exports = {
     es: 'Esta ley dice cómo se puede usar lo que uno tiene, que no sea tierra ni casa, para respaldar un préstamo: la cosecha, las vacas, el tractor, la motocicleta, la mercancía del colmado o lo que le deben sus clientes. Reemplazó la vieja prenda agrícola de la Ley de Fomento Agrícola y creó un registro electrónico donde se anotan esas garantías.',
     en: 'This law says how you can use what you own, other than land or a house, to back a loan: your crop, your cows, your tractor, your motorbike, the goods in your shop or what your customers owe you. It replaced the old agricultural pledge of the Agricultural Development Law and created an electronic registry where those guarantees are recorded.',
   },
+  rights: [
+    { es: 'Puede usar su cosecha, sus vacas, su tractor, su motor o su mercancía para respaldar un préstamo.', en: 'You can use your crop, cattle, tractor, motorbike or stock to back a loan.' },
+    { es: 'Por lo general usted se queda con la cosa y la sigue trabajando mientras paga.', en: 'Usually you keep the item and go on using it while you pay.' },
+    { es: 'No hace falta notario: basta un contrato escrito, en papel o electrónico.', en: 'You don’t need a notary: a written contract, on paper or electronic, is enough.' },
+    { es: 'Hasta antes de la subasta, puede pagar lo que debe más los gastos y parar todo.', en: 'Up until the auction, you can pay what you owe plus costs and stop everything.' },
+    { es: 'Si le incautan los bienes, tiene tres días calendario para objetar ante el juez de paz, con pruebas.', en: 'If your goods are seized, you have three calendar days to object before the justice of the peace, with proof.' },
+    { es: 'Cuando termine de pagar, el acreedor le devuelve lo suyo y cancela la garantía en el SEGM.', en: 'When you finish paying, the lender gives back what is yours and cancels the security in the SEGM.' },
+  ],
+  duties: [
+    { es: 'Si se queda con la cosa, cuídela, deje que el acreedor la revise, pague sus gastos e impuestos y asegúrela si hace falta.', en: 'If you keep the item, look after it, let the lender inspect it, pay its costs and taxes, and insure it if needed.' },
+    { es: 'Si le avisan la ejecución, ya no puede vender ni traspasar libremente los bienes.', en: 'Once you are notified of enforcement, you can no longer freely sell or transfer the goods.' },
+    { es: 'Lea con calma la parte del cobro sin juez antes de firmar: en la ejecución tiene solo tres días francos para defenderse.', en: 'Read the out-of-court collection clause carefully before signing: in enforcement you have only three clear days to defend yourself.' },
+    { es: 'Cuando termine de pagar, pida siempre la constancia de la cancelación.', en: 'When you finish paying, always ask for proof of the cancellation.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué cosas puedo dar en garantía?', en: 'What can I pledge as collateral?' },

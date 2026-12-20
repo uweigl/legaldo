@@ -24,6 +24,17 @@ module.exports = {
     es: 'Cuando una empresa o el Estado necesita dinero, puede vender al público bonos, acciones o cuotas de fondos de inversión. A eso se le llama mercado de valores. La Ley 249-17 pone las reglas: quién puede vender esas inversiones, quién vigila (la Superintendencia del Mercado de Valores) y qué derechos tiene usted como inversionista. Su meta, dice la ley, es proteger al público que invierte y que la información sea verdadera, suficiente y a tiempo.',
     en: 'When a company or the State needs money, it can sell bonds, shares or units of investment funds to the public. That is called the securities market. Law 249-17 sets the rules: who may sell those investments, who supervises (the Superintendency of the Securities Market) and what rights you have as an investor. Its goal, the law says, is to protect the investing public and make sure information is true, sufficient and timely.',
   },
+  rights: [
+    { es: 'Antes de invertir, puede revisar en el Registro público de la Superintendencia si la empresa y el producto están inscritos.', en: 'Before investing, you can check the Superintendency’s public Register to see if the company and product are listed.' },
+    { es: 'Como inversionista, tiene derecho a cobrar lo que dicen el contrato y el prospecto, y a voz y voto en las asambleas.', en: 'As an investor, you have the right to be paid what the contract and prospectus say, and to speak and vote at meetings.' },
+    { es: 'Si la empresa que emitió los valores se liquida, le toca recibir su parte.', en: 'If the company that issued the securities is wound up, you are entitled to your share.' },
+    { es: 'Tiene cinco años para reclamarle a la empresa por la información de una oferta pública, desde que la conoció.', en: 'You have five years to claim against the company over a public offering’s information, from when you learned it.' },
+  ],
+  duties: [
+    { es: 'Lea el prospecto antes de firmar, o pida que se lo expliquen: ahí están los riesgos.', en: 'Read the prospectus before signing, or ask for it to be explained: the risks are in it.' },
+    { es: 'Sepa que la autorización de la Superintendencia no le garantiza que va a ganar.', en: 'Know that the Superintendency’s approval doesn’t guarantee you will make money.' },
+    { es: 'Si trabaja en una empresa del mercado, debe guardar reserva y no negociar con información que el público no conoce.', en: 'If you work at a market firm, you must keep confidential and not trade on information the public doesn’t have.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un valor?', en: 'What is a security?' },
@@ -57,8 +68,8 @@ module.exports = {
     {
       h: { es: '¿Qué derechos tengo como inversionista?', en: 'What rights do I have as an investor?' },
       p: {
-        es: 'Entre otros, la ley le da derecho a cobrar lo que representan sus valores según el contrato y el prospecto, a participar con voz y voto en las asambleas de tenedores, y a recibir lo que le toque si el emisor se liquida.\n\nTambién prohíbe la manipulación del mercado, y presume que los directivos, ejecutivos y empleados de las empresas del mercado tienen información privilegiada (datos que el público todavía no conoce), por lo que deben guardar reserva y no negociar con ella. Para reclamar a la empresa por la información de una oferta pública, la ley da un plazo de cinco años desde que usted conoció esa información.',
-        en: 'Among others, the law gives you the right to collect what your securities represent under the contract and prospectus, to take part with voice and vote in holders\' meetings, and to receive your share if the issuer is wound up.\n\nIt also forbids market manipulation, and presumes that directors, executives and employees of market companies have inside information (facts the public does not know yet), so they must keep it confidential and not trade on it. To hold someone responsible for the information in a public offering, the law gives five years from when you learned of that information.',
+        es: 'La ley le da varios derechos como inversionista. Entre otros: cobrar lo que valen sus valores, según el contrato y el prospecto. Hablar y votar en las asambleas de los que tienen esos valores. Y recibir lo que le toque si la empresa que los emitió se liquida.\n\nLa ley también prohíbe manipular el mercado. Y da por hecho que los directivos, jefes y empleados de las empresas del mercado tienen información privilegiada, o sea, datos que el público todavía no conoce. Por eso deben guardar el secreto y no pueden negociar con esos datos. Si quiere reclamarle a la empresa por la información de una oferta pública, tiene cinco años. Se cuentan desde que usted conoció esa información.',
+        en: 'The law gives you several rights as an investor. Among others: to be paid what your securities are worth, under the contract and the prospectus. To speak and vote at the holders’ meetings. And to receive your share if the issuing company is wound up.\n\nThe law also bans market manipulation. And it assumes that directors, managers and employees of market firms have inside information, meaning data the public does not yet know. So they must keep it secret and cannot trade on it. If you want to claim against the company over the information in a public offering, you have five years. They are counted from when you learned that information.',
       },
       art: 'justicia',
     },

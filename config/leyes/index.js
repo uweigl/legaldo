@@ -1,5 +1,7 @@
-// Biblioteca de leyes (/leyes): Dominican laws, each explained so that anyone, a farmer in his or her conuco
-// included, can follow it. One file per law in this folder (`<id>.js`); this file loads them all.
+// Biblioteca Juris (/leyes): Dominican laws explained so that ordinary Dominicans (a farmer in the conuco, a home
+// cleaner, anyone with primary school) learn what the law gives them and what it asks of them, and enjoy reading it.
+// The same text will feed short animated videos for social media. Readability: node scripts/law-readability.js.
+// One file per law in this folder (`<id>.js`); this file loads them all.
 // `node scripts/check-laws.js` checks every file; a test runs it too.
 //
 // The shape of one law (Spanish is the source; English beside it; German pages show the English text):
@@ -18,6 +20,10 @@
 //   intro     { es, en } two or three sentences: what the law is for
 //   parts     [{ h: { es, en }, p: { es, en }, art?: one of ART }] 4–10 short sections, in plain words. A blank line
 //             in p starts a new paragraph. `art` adds a small drawing beside that section.
+//   rights    [{ es, en }] 2–6 lines: what the law gives a person (a right, a benefit, a protection), each one line
+//             a farmer or a home cleaner understands at once, starting with what they get ("Le toca…", "Puede…")
+//   duties    [{ es, en }] 0–6 lines: what the law asks of a person ("Usted debe…"), with the cost of skipping it when
+//             the file says it; [] when the law asks nothing of an ordinary person
 //   story     { es, en } a short everyday example: how the law shows up in someone's life
 //   joke      { es, en } | null a light Dominican joke or saying, kind to everyone; null on laws about violence,
 //             abuse, children at risk, crimes or grief

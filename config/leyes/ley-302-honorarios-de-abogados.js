@@ -24,6 +24,18 @@ module.exports = {
     es: 'La Ley 302 de 1964 dice cómo se cobran los honorarios de los abogados (lo que se le paga al abogado por su trabajo). Fija un mínimo por cada actuación, permite que abogado y cliente pacten más, y explica cómo el abogado presenta su cuenta al juez y cómo se puede discutir esa cuenta.',
     en: 'Law 302 of 1964 says how lawyers’ fees (what a lawyer is paid for their work) are charged. It sets a minimum for each task, lets lawyer and client agree to more, and explains how the lawyer submits the bill to the judge and how that bill can be disputed.',
   },
+  rights: [
+    { es: 'Si pierde un pleito y lo condenan en costas, solo le pueden cobrar los honorarios mínimos de la ley, no lo que el otro pactó aparte con el abogado que contrató.', en: 'If you lose a case and must pay costs, you can only be charged the law’s minimum fees, not what the other side agreed with their lawyer.' },
+    { es: 'Puede discutir la cuenta del abogado ante el tribunal superior, con un escrito, dentro de los diez días de recibirla.', en: 'You can challenge a lawyer’s bill before the higher court, in writing, within ten days of receiving it.' },
+    { es: 'La cuenta del abogado debe decir, partida por partida, qué hizo y qué gastos avanzó.', en: 'The lawyer’s bill must list, item by item, what they did and what costs they paid.' },
+    { es: 'Puede cambiar de abogado cuando quiera, cumpliendo con pagarle al primero.', en: 'You can change lawyers when you want, as long as you pay the first one.' },
+  ],
+  duties: [
+    { es: 'Si ya empezó un caso y quiere cambiar de abogado, primero páguele al anterior sus honorarios y gastos.', en: 'If a case has started and you want to change lawyers, first pay the previous one their fees and costs.' },
+    { es: 'Si discute la cuenta, diga qué partidas quiere rebajar o quitar; si no, el reclamo es nulo.', en: 'If you challenge the bill, say which items to reduce or remove; if not, the challenge is void.' },
+    { es: 'No deje pasar los diez días: lo que decida el tribunal no admite recurso.', en: 'Don’t let the ten days go by: the court’s decision can’t be appealed.' },
+    { es: 'Si pierde un pleito, el juez puede mandarlo a pagar las costas, que incluyen los honorarios del abogado del que ganó.', en: 'If you lose a case, the judge can order you to pay costs, including the winner’s lawyer’s fees.' },
+  ],
   parts: [
     {
       h: { es: '¿Cuánto puede cobrar un abogado?', en: 'How much may a lawyer charge?' },

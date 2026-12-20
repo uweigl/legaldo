@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Ley 248-12 protege a los animales y dice qué le toca a quien tiene uno: darle comida, agua, vacunas y buen trato. Pone reglas para los burros, mulos y caballos de trabajo, y castiga el descuido, el maltrato y la crueldad con multas y hasta cárcel. Cualquier persona puede denunciar.',
     en: 'Law 248-12 protects animals and sets out what anyone who keeps one must do: give it food, water, vaccines and good treatment. It sets rules for working donkeys, mules and horses, and punishes neglect, mistreatment and cruelty with fines and even prison. Anyone can report.',
   },
+  rights: [
+    { es: 'Cualquier persona puede denunciar el maltrato o la crueldad contra un animal.', en: 'Anyone can report mistreatment or cruelty to an animal.' },
+    { es: 'Si las autoridades no cumplen esta ley, usted puede exigirles que la cumplan, incluso ante la justicia.', en: 'If the authorities don’t enforce this law, you can demand they do, even in court.' },
+    { es: 'Si hay un animal muerto en su calle, el ayuntamiento tiene el deber de recogerlo.', en: 'If there is a dead animal in your street, the town council has a duty to remove it.' },
+    { es: 'Su burro, mulo o caballo de trabajo tiene derecho a un día de descanso a la semana y a sombra.', en: 'Your working donkey, mule or horse is entitled to one day of rest a week and shade.' },
+  ],
+  duties: [
+    { es: 'Si tiene un animal, debe darle comida, agua y limpieza, y llevar al día sus vacunas, sobre todo contra la rabia.', en: 'If you have an animal, you must give it food, water and keep it clean, and keep its vaccines up to date, especially rabies.' },
+    { es: 'La carga de un animal de trabajo no puede pasar de un tercio de su peso, y debe comer y beber al menos cada 5 horas.', en: 'A working animal’s load can’t exceed a third of its weight, and it must eat and drink at least every 5 hours.' },
+    { es: 'Si atropella un animal, tiene que ayudarlo; dejarlo tirado cuenta como crueldad.', en: 'If you hit an animal, you must help it; leaving it there counts as cruelty.' },
+    { es: 'Abandonar o envenenar un animal es crueldad: de 6 meses a 1 año de prisión y de 25 a 50 salarios mínimos.', en: 'Abandoning or poisoning an animal is cruelty: 6 months to 1 year in prison and 25 to 50 minimum wages.' },
+    { es: 'Descuidar a su animal se castiga con 1 a 3 meses de prisión y de 5 a 10 salarios mínimos.', en: 'Neglecting your animal carries 1 to 3 months in prison and 5 to 10 minimum wages.' },
+  ],
   parts: [
     {
       h: { es: 'Si usted tiene un animal, esto le toca', en: 'If you keep an animal, this is your job' },

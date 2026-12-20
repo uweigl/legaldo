@@ -25,6 +25,22 @@ module.exports = {
     es: 'Esta ley, que mucha gente llama el Código del Menor, protege a todo niño, niña y adolescente desde que nace hasta que cumple 18 años. Dice qué le deben dar el papá y la mamá, quién se queda con los muchachos cuando los padres se separan, cómo son las visitas y qué hace falta para que un menor salga del país.',
     en: 'This law, which many people call the Minors’ Code, protects every child and adolescent from birth until the age of 18. It says what the father and mother must provide, who keeps the children when the parents separate, how visits work and what is needed for a minor to leave the country.',
   },
+  rights: [
+    { es: 'Todos los hijos tienen los mismos derechos, también en la herencia, nazcan dentro o fuera del matrimonio.', en: 'All children have the same rights, inheritance included, whether born in or out of marriage.' },
+    { es: 'Su hijo tiene derecho a comida, techo, ropa, médico, medicinas, recreo y escuela, de parte del papá y la mamá.', en: 'Your child has the right to food, a home, clothes, a doctor, medicine, play and school from both father and mother.' },
+    { es: 'Si el papá no paga, puede pedir la pensión en la fiscalía del juzgado de paz donde vive el niño, por escrito o de palabra.', en: 'If the father doesn’t pay, you can claim support at the justice of the peace prosecutor’s office where the child lives, in writing or by word of mouth.' },
+    { es: 'Con sentencia, el patrón tiene que descontar la pensión del sueldo, sin pasar de la mitad.', en: 'With a judgment, the employer must take the support from the wages, up to half.' },
+    { es: 'La mujer embarazada puede reclamar los gastos del embarazo, el parto y hasta tres meses después.', en: 'A pregnant woman can claim the costs of pregnancy, birth and up to three months after.' },
+    { es: 'El niño tiene derecho a ver a su papá y a su mamá, aunque uno no tenga la guarda, y a que el juez lo oiga.', en: 'A child has the right to see both father and mother, even if one doesn’t have custody, and to be heard by the judge.' },
+  ],
+  duties: [
+    { es: 'El papá y la mamá deben mantener a sus hijos hasta los 18 años; si el hijo tiene una discapacidad, hasta que pueda mantenerse solo.', en: 'Father and mother must support their children until 18; if the child has a disability, until they can support themselves.' },
+    { es: 'Si se niega a pagar la pensión después de que se la piden, puede ir dos años preso, hasta que pague todo.', en: 'If you refuse to pay support after being asked, you can get two years in prison, suspended once you pay it all.' },
+    { es: 'Si debe pensión, solo puede salir del país pagando por adelantado un año de pensión y con una fianza.', en: 'If you owe support, you can only leave the country by paying a year in advance and giving a bond.' },
+    { es: 'Si estorba las visitas, le toca un día de cárcel por cada día de falta, hasta seis meses.', en: 'If you block visits, you get a day in jail for each day of the breach, up to six months.' },
+    { es: 'Para que su hijo viaje con un solo padre, hace falta el permiso escrito del otro; con otra persona, una autorización notarial.', en: 'For your child to travel with one parent, the other’s written consent is needed; with someone else, a notarised authorisation.' },
+    { es: 'Llevar a un menor fuera del país sin esa autorización se multa con 3 a 20 salarios mínimos.', en: 'Taking a minor abroad without that authorisation is fined 3 to 20 minimum wages.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién protege esta ley?', en: 'Who does this law protect?' },

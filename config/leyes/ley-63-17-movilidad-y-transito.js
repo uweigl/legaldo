@@ -24,6 +24,21 @@ module.exports = {
     es: 'La Ley 63-17 es la ley de tránsito de la República Dominicana. Dice quién manda en las calles y carreteras, qué papeles necesita para manejar un carro o un motor, qué está prohibido y cuánto cuestan las multas. Le sirve igual al que maneja una guagua, al motoconchista y al que va a pie.',
     en: 'Law 63-17 is the traffic law of the Dominican Republic. It says who is in charge of streets and roads, what papers you need to drive a car or a motorcycle, what is forbidden and how fines are worked out. It matters to the bus driver, the motorcycle-taxi driver and the pedestrian alike.',
   },
+  rights: [
+    { es: 'Si un agente de la DIGESETT lo para, tiene que decirle por qué y enseñarle su identificación.', en: 'If a DIGESETT officer stops you, they must tell you why and show you their ID.' },
+    { es: 'Le toca 30 días para pagar la multa o reclamarla ante el tribunal. Si paga por su cuenta, paga lo más bajo.', en: 'You get 30 days to pay a fine or challenge it in court. If you pay on your own, you pay the lowest amount.' },
+    { es: 'Si da positivo en el alcoholímetro, se puede ir antes de las cuatro horas si un familiar o amigo se hace cargo de llevarlo.', en: 'If you fail the breath test, you can leave before the four hours are up if a relative or friend takes charge of driving you.' },
+    { es: 'Si es víctima de un accidente, cobra primero del seguro del vehículo culpable.', en: 'If you are the victim of an accident, you are paid first from the at-fault vehicle’s insurance.' },
+    { es: 'Puede renovar la licencia sin costo extra en los tres meses antes de que venza.', en: 'You can renew your licence at no extra cost in the three months before it expires.' },
+  ],
+  duties: [
+    { es: 'En motor, usted y su pasajero tienen que llevar casco y chaleco. Máximo dos personas, y nunca niños menores de ocho años.', en: 'On a motorbike, you and your passenger must wear a helmet and reflective vest. Two people at most, and never children under eight.' },
+    { es: 'Todos en el carro usan cinturón, y el celular no se usa en la mano. Los niños de hasta 12 años van atrás.', en: 'Everyone in the car wears a seat belt, and no phone in hand. Children up to 12 ride in the back.' },
+    { es: 'No maneje bebido: el tope es 0.5 en carro, 0.2 en motor y cero si maneja guagua pública, carga o con permiso de aprendizaje.', en: 'Don’t drive drunk: the limit is 0.5 in a car, 0.2 on a motorbike and zero for public transport, freight or learners.' },
+    { es: 'Su vehículo tiene que tener seguro. Sin seguro, la multa es de uno a cinco salarios mínimos y le retienen el vehículo.', en: 'Your vehicle must be insured. Without insurance, the fine is one to five minimum wages and the vehicle is held.' },
+    { es: 'Si no paga ni reclama la multa en 30 días, se la cobran con recargo, y no puede renovar licencia, placa ni seguro.', en: 'If you neither pay nor challenge a fine within 30 days, it is charged with a surcharge, and you can’t renew your licence, plate or insurance.' },
+    { es: 'Para dar motoconcho necesita licencia de operación del ayuntamiento, y el motor con placa, matrícula y seguro al día.', en: 'To run a motorbike taxi you need an operating licence from the town hall, and the bike with plate, registration and insurance up to date.' },
+  ],
   parts: [
     {
       h: { es: '¿Quién manda en el tránsito: el INTRANT o la DIGESETT?', en: 'Who is in charge: INTRANT or DIGESETT?' },

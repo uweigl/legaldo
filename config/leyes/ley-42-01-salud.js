@@ -24,6 +24,21 @@ module.exports = {
     es: "La Ley 42-01 es la ley que organiza la salud en el país. Dice quién manda en la salud pública, qué derechos tiene usted cuando va a un hospital o a una clínica, y qué le toca a usted para cuidar su salud y la de los demás. Su artículo 28 es la lista de derechos del paciente que todo el mundo debería conocer.",
     en: "Law 42-01 is the law that organises health care in the Dominican Republic. It says who leads public health, what rights you have when you go to a hospital or a clinic, and what you must do to look after your own health and other people's. Its article 28 is the list of patients' rights that everyone should know.",
   },
+  rights: [
+    { es: 'Si llega con una emergencia, cualquier centro del Sistema Nacional de Servicios de Salud lo tiene que atender.', en: 'If you arrive with an emergency, any centre in the National Health Services System must treat you.' },
+    { es: 'Tiene derecho a que lo traten con respeto y sin discriminación por su edad, etnia, religión, sexo, situación económica o discapacidad.', en: 'You have the right to be treated with respect and without discrimination for your age, ethnicity, religion, sex, economic situation or disability.' },
+    { es: 'Le toca que le expliquen claro qué tiene, cómo puede seguir y qué tratamientos hay.', en: 'You have the right to a clear explanation of what you have, how it may go and what treatments exist.' },
+    { es: 'Usted decide si acepta o rechaza un tratamiento; para una operación de grave riesgo hace falta su firma.', en: 'You decide whether to accept or refuse treatment; a high-risk operation needs your written consent.' },
+    { es: 'Su expediente médico es privado, y puede pedir que todo su proceso quede por escrito.', en: 'Your medical record is private, and you can ask for your whole care to be put in writing.' },
+    { es: 'El Estado debe dar prioridad a los pobres: embarazadas, niños hasta 14 años, envejecientes y personas con discapacidad.', en: 'The State must give priority to poor people: pregnant women, children up to 14, older people and people with disabilities.' },
+  ],
+  duties: [
+    { es: 'Usted debe cuidar su salud y la de su familia, sobre todo de los niños, los envejecientes y las personas con discapacidad.', en: 'You must look after your health and your family’s, especially children, older people and people with disabilities.' },
+    { es: 'No haga cosas que dañen la salud de los demás.', en: 'Don’t do things that harm other people’s health.' },
+    { es: 'Mantenga limpio y sano el lugar donde vive y trabaja.', en: 'Keep the place where you live and work clean and healthy.' },
+    { es: 'Las vacunas que ordena Salud Pública son obligatorias, y el perro de la finca también se vacuna contra la rabia.', en: 'The vaccines Public Health orders are compulsory, and the farm dog gets its rabies shot too.' },
+    { es: 'Cumpla las indicaciones de las autoridades de salud y deles información verdadera cuando la pidan.', en: 'Follow the health authorities’ instructions and give them true information when they ask.' },
+  ],
   parts: [
     {
       h: { es: "¿Para qué sirve esta ley?", en: "What is this law for?" },
@@ -35,7 +50,7 @@ module.exports = {
     {
       h: { es: "¿Quién tiene derecho a la salud?", en: "Who has the right to health care?" },
       p: {
-        es: "Según el artículo 3, todos los dominicanos y dominicanas, y los extranjeros que tienen su residencia en el país, tienen derecho a que se promueva su salud, a que se prevengan las enfermedades y a que se proteja, recupere y rehabilite su salud, sin discriminación alguna.\n\nPara los extranjeros que no son residentes, la ley dice que el derecho se garantiza en la forma que digan las leyes, los convenios internacionales y los acuerdos entre países.\n\nLa ley también dice que el Estado debe dar prioridad a las personas pobres y, entre ellas, a las mujeres embarazadas, los niños y niñas hasta los 14 años, los envejecientes y las personas con discapacidad (artículo 30).",
+        es: "El artículo 3 dice quién tiene este derecho. Lo tienen todos los dominicanos y dominicanas. También los extranjeros que tienen su residencia en el país. Todos tienen derecho a que se cuide su salud y se prevengan las enfermedades. Y a que su salud se proteja, se recupere y se rehabilite, sin discriminación de ningún tipo.\n\n¿Y los extranjeros que no son residentes? Para ellos, el derecho se garantiza como digan las leyes, los convenios internacionales y los acuerdos entre países.\n\nLa ley también dice a quién se atiende primero. El Estado debe dar prioridad a las personas pobres. Y entre ellas, a las mujeres embarazadas, los niños y niñas hasta los 14 años, los envejecientes y las personas con discapacidad (artículo 30).",
         en: "Under article 3, all Dominicans, and foreigners who reside in the country, have the right to health promotion, disease prevention and the protection, recovery and rehabilitation of their health, without any discrimination.\n\nFor non-resident foreigners, the law says the right is guaranteed in the way set by the laws, international conventions and agreements between countries.\n\nThe law also says the State must give priority to poor people and, among them, to pregnant women, children up to 14, older people and people with disabilities (article 30).",
       },
     },

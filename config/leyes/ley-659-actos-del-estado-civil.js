@@ -24,6 +24,14 @@ module.exports = {
     es: 'Durante casi 80 años, la Ley 659 del 17 de julio de 1944 fue la ley de las actas de nacimiento, matrimonio, divorcio y defunción. En enero de 2023 la Ley 4-23 la derogó, o sea, la dejó sin efecto, y puso reglas nuevas para el registro civil.',
     en: 'For almost 80 years, Law 659 of 17 July 1944 was the law for birth, marriage, divorce and death records. In January 2023 Law 4-23 repealed it, that is, took it out of force, and set new rules for the civil register.',
   },
+  rights: [
+    { es: 'La Ley 659 ya no vale: sus actas hoy se rigen por la Ley 4-23, y la Junta Central Electoral guarda los libros, también los viejos.', en: 'Law 659 no longer applies: your records now fall under Law 4-23, and the Central Electoral Board keeps the books, old ones too.' },
+    { es: 'Si el libro donde estaba su acta se dañó o se perdió, puede pedir a la JCE que la reconstruya con lo que quede u otros papeles.', en: 'If the book with your record was damaged or lost, you can ask the JCE to rebuild it from what is left or other papers.' },
+    { es: 'Nadie puede casar a un menor de 18 años, en ninguna circunstancia.', en: 'Nobody may marry a person under 18, under any circumstances.' },
+  ],
+  duties: [
+    { es: 'Si uno de los padres es dominicano, hoy hay 180 días para declarar el nacimiento, según la Ley 4-23.', en: 'If one parent is Dominican, there are now 180 days to declare a birth, under Law 4-23.' },
+  ],
   parts: [
     {
       h: { es: '¿La Ley 659 todavía vale?', en: 'Is Law 659 still valid?' },

@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 139-97 es la que pasa ciertos días feriados para el lunes, para que el descanso quede pegado al fin de semana y no corte la semana de trabajo por la mitad. No crea feriados nuevos: solo dice cuándo se disfrutan. Cada año el Ministerio de Trabajo publica el calendario con lo que se mueve y lo que no.',
     en: 'Law 139-97 is the law that moves certain public holidays to a Monday, so the day off sits next to the weekend instead of cutting the working week in half. It does not create new holidays: it only says when they are taken. Every year the Ministry of Labour publishes the calendar showing what moves and what does not.',
   },
+  rights: [
+    { es: 'Si el feriado cae martes o miércoles, descansa el lunes de antes; si cae jueves o viernes, el lunes de después.', en: 'If the holiday falls on Tuesday or Wednesday, you rest the Monday before; if Thursday or Friday, the Monday after.' },
+    { es: 'Si le toca trabajar un feriado, le pagan doble: el salario del día más un 100%.', en: 'If you have to work on a holiday, you get double pay: the day’s wage plus 100%.' },
+    { es: 'Si el feriado se pasó para el lunes, su día libre y su pago doble son el lunes, no la fecha vieja.', en: 'If the holiday moved to Monday, your day off and your double pay are on Monday, not the old date.' },
+    { es: 'La ley se aplica en todos los establecimientos del país.', en: 'The law applies in every workplace in the country.' },
+  ],
+  duties: [
+    { es: 'El día de la semana en que caía el feriado movido se trabaja normal.', en: 'The weekday on which a moved holiday originally fell is a normal working day.' },
+    { es: 'Si el feriado cae sábado o domingo, no se pasa para el lunes: ese lunes se trabaja.', en: 'If the holiday falls on Saturday or Sunday, it doesn’t move to Monday: that Monday is a working day.' },
+    { es: 'Guíese por el calendario oficial del Ministerio de Trabajo, no por el grupo de WhatsApp.', en: 'Follow the Ministry of Labour’s official calendar, not the WhatsApp group.' },
+  ],
   parts: [
     {
       h: { es: '¿Cómo funciona el cambio para el lunes?', en: 'How does the move to Monday work?' },

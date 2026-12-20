@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 127, del 27 de enero de 1964, es la ley de las cooperativas: las agropecuarias del campo, las de ahorro y crédito, las de producción y trabajo y otras. Dice cómo se forma una cooperativa, quién la vigila y qué derechos tienen sus socios. La aplica el Instituto de Desarrollo y Crédito Cooperativo (IDECOOP).',
     en: 'Law 127 of 27 January 1964 is the cooperatives law: farm cooperatives, savings-and-credit cooperatives, production and work cooperatives and others. It says how a cooperative is formed, who supervises it and what rights its members have. It is applied by the Institute for Cooperative Development and Credit (IDECOOP).',
   },
+  rights: [
+    { es: 'Con quince personas o más pueden formar una cooperativa para comprar, vender, producir o prestarse dinero juntos.', en: 'Fifteen or more people can form a cooperative to buy, sell, produce or lend money together.' },
+    { es: 'En la asamblea, cada socio tiene un voto: el que tiene más dinero no vale más.', en: 'At the assembly, each member has one vote: the one with more money doesn’t count for more.' },
+    { es: 'Los estatutos tienen que darles a todos los socios los mismos derechos y deberes.', en: 'The bylaws must give all members the same rights and duties.' },
+    { es: 'Con el decreto de incorporación, la cooperativa existe ante la ley y recibe ventajas de impuestos.', en: 'With the incorporation decree, the cooperative exists before the law and gets tax benefits.' },
+  ],
+  duties: [
+    { es: 'Para formar la cooperativa, deben hacer una asamblea, aprobar los estatutos y pedir la incorporación al IDECOOP.', en: 'To form the cooperative, you must hold an assembly, approve the bylaws and apply for incorporation at IDECOOP.' },
+    { es: 'Sus ahorros en una cooperativa no tienen la garantía de los bancos: lea sus estados auditados y no ponga todo en un solo sitio.', en: 'Your savings in a cooperative don’t have the banks’ guarantee: read its audited statements and don’t put everything in one place.' },
+    { es: 'Guarde su libreta, sus recibos de aportes y las actas de asamblea: son la prueba de lo que es suyo.', en: 'Keep your passbook, your contribution receipts and the assembly minutes: they prove what is yours.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es una cooperativa?', en: 'What is a cooperative?' },
@@ -42,7 +53,7 @@ module.exports = {
     {
       h: { es: '¿Qué hace el IDECOOP y qué es la incorporación?', en: 'What does the IDECOOP do and what is incorporation?' },
       p: {
-        es: 'Después de la asamblea, la cooperativa pide su incorporación al IDECOOP, que la lleva al Poder Ejecutivo. El Presidente de la República dicta un decreto que "concede el beneficio de la incorporación": desde ahí la cooperativa tiene personalidad jurídica (existe ante la ley, puede firmar contratos y tener bienes) y los beneficios de la ley, sobre todo ventajas de impuestos.\n\nAsí salieron, por ejemplo, los decretos 413-21 y 559-22, con cooperativas agropecuarias de pueblos como Peralta, en Azua, o Canastica, en San Cristóbal. El IDECOOP además fiscaliza a las cooperativas y puede intervenirlas o disolverlas si caen en problemas.',
+        es: 'Después de la asamblea, la cooperativa le pide al IDECOOP su incorporación. El IDECOOP lleva el pedido al Poder Ejecutivo. Luego el Presidente de la República firma un decreto que "concede el beneficio de la incorporación". Desde ese día la cooperativa tiene personalidad jurídica. Eso quiere decir que existe ante la ley: puede firmar contratos y tener bienes. También recibe los beneficios de la ley, sobre todo ventajas de impuestos.\n\nAsí salieron, por ejemplo, los decretos 413-21 y 559-22. En ellos había cooperativas del campo de pueblos como Peralta, en Azua, o Canastica, en San Cristóbal. El IDECOOP además vigila a las cooperativas. Si caen en problemas, puede intervenirlas o cerrarlas.',
         en: 'After the assembly, the cooperative asks the IDECOOP for incorporation, and the IDECOOP takes it to the Executive. The President issues a decree that "grants the benefit of incorporation": from then on the cooperative has legal personality (it exists in law, can sign contracts and own property) and the law\'s benefits, mainly tax advantages.\n\nThat is how, for example, decrees 413-21 and 559-22 came out, with farm cooperatives from towns like Peralta in Azua or Canastica in San Cristóbal. The IDECOOP also supervises cooperatives and can take them over or dissolve them if they get into trouble.',
       },
     },

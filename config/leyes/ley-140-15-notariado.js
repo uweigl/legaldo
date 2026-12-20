@@ -24,6 +24,19 @@ module.exports = {
     es: 'Cada vez que usted vende un solar, da un poder o reconoce una deuda, casi seguro pasa por un notario. La Ley 140-15 dice quién puede ser notario, qué hace, qué no puede hacer y por qué un papel hecho ante notario pesa tanto. También creó el Colegio Dominicano de Notarios.',
     en: 'Whenever you sell a plot, grant a power of attorney or acknowledge a debt, you almost certainly go through a notary. Law 140-15 says who can be a notary, what notaries do, what they may not do, and why a document made before a notary carries so much weight. It also created the Dominican College of Notaries.',
   },
+  rights: [
+    { es: 'Lo que el notario dice que vio se cree como cierto: su documento tiene fecha cierta y pesa mucho en un pleito.', en: 'What the notary says they saw is taken as true: your document has a certain date and carries great weight in a lawsuit.' },
+    { es: 'Si pierde su copia, el original sigue guardado en el protocolo del notario, y él o ella puede darle otra.', en: 'If you lose your copy, the original stays in the notary’s record book, and the notary can give you another.' },
+    { es: 'El notario tiene que explicarle el acto, guardar el secreto y ser imparcial.', en: 'The notary must explain the act to you, keep it confidential and be impartial.' },
+    { es: 'Si un notario le causa un daño directo con su trabajo, tiene que pagárselo.', en: 'If a notary causes you direct harm through their work, they must pay for it.' },
+    { es: 'Puede quejarse de un notario ante el Colegio Dominicano de Notarios.', en: 'You can complain about a notary to the Dominican College of Notaries.' },
+    { es: 'Si vive fuera, el cónsul dominicano puede notarizar actos que se van a usar en el país.', en: 'If you live abroad, the Dominican consul can notarise acts to be used in the country.' },
+  ],
+  duties: [
+    { es: 'Para ir al notario, lleve su cédula u otro documento de identidad: el notario tiene que identificarle.', en: 'When you go to the notary, bring your ID card or another identity document: the notary must identify you.' },
+    { es: 'Lea antes de firmar: el notario le explica, pero la firma es suya.', en: 'Read before you sign: the notary explains, but the signature is yours.' },
+    { es: 'Por cada acto que deba certificarse o inscribirse en un registro, se paga un recibo notarial.', en: 'For each act that must be certified or entered in a registry, a notarial stamp fee is paid.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hace un notario?', en: 'What does a notary do?' },

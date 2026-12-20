@@ -24,6 +24,18 @@ module.exports = {
     es: 'Esta ley dice que cualquier persona puede pedirle información a una oficina del Estado y que el Estado tiene que dársela, salvo unos pocos casos que la misma ley señala. Sirve para saber en qué se gasta el dinero público, quién cobra qué, qué obras se van a hacer en su comunidad y cómo va un trámite.',
     en: 'This law says that anyone may ask a State office for information and the State must provide it, except in a few cases the law itself lists. It is how you find out what public money is spent on, who is paid what, which works are planned for your community and how a file is progressing.',
   },
+  rights: [
+    { es: 'Cualquier persona puede pedirle información a una oficina del Estado; no hace falta ser abogado ni periodista.', en: 'Anyone can ask a State office for information; you don’t need to be a lawyer or a journalist.' },
+    { es: 'Le tienen que responder en 15 días hábiles, con 10 días más solo una vez y avisándole antes por escrito.', en: 'They must reply within 15 working days, with 10 more days only once and telling you in writing first.' },
+    { es: 'Pedir y ver la información es gratis; solo le pueden cobrar un costo razonable por las copias.', en: 'Asking for and seeing the information is free; they can only charge a reasonable cost for copies.' },
+    { es: 'Si le dicen que no, se lo tienen que decir por escrito en 5 días laborables y darle la razón legal.', en: 'If they say no, they must tell you in writing within 5 working days and give the legal reason.' },
+    { es: 'Si no le contestan a tiempo, puede ir al superior y, si tampoco responde, presentar un amparo.', en: 'If they don’t reply in time, you can go to the superior and, if that fails too, file an amparo.' },
+    { es: 'Puede ver en el portal de la institución el presupuesto, las compras y los sueldos de los empleados.', en: 'You can see the budget, purchases and staff salaries on the institution’s website.' },
+  ],
+  duties: [
+    { es: 'Su solicitud debe ser por escrito, con su nombre, qué quiere, a quién se lo pide, para qué y dónde responderle.', en: 'Your request must be in writing, with your name, what you want, who you’re asking, why and where to reply.' },
+    { es: 'Si el superior tampoco le sirve, tiene 15 días hábiles para ir al Tribunal Superior Administrativo.', en: 'If the superior doesn’t help either, you have 15 working days to go to the Superior Administrative Court.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién le puedo pedir información?', en: 'Who can I ask for information?' },

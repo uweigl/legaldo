@@ -50,6 +50,14 @@ function check(file) {
     pair(l.intro, 'intro', 700);
     if (!Array.isArray(l.parts) || l.parts.length < 4 || l.parts.length > 10) err('parts: 4–10 sections');
     else l.parts.forEach((p, i) => { pair(p.h, `parts[${i}].h`, 90); pair(p.p, `parts[${i}].p`, 1600); if (p.art !== undefined && !ART.includes(p.art)) err(`parts[${i}].art "${p.art}"`); });
+    // What the law gives a person and what it asks of them, in a line each (the top of the page; also the spine of a
+    // short video). rights: 2–6 lines; duties: 0–6 (some laws ask nothing of a person directly).
+    {
+      if (!Array.isArray(l.rights) || l.rights.length < 2 || l.rights.length > 6) err('rights: 2–6 lines');
+      else l.rights.forEach((x, i) => pair(x, `rights[${i}]`, 200));
+      if (!Array.isArray(l.duties) || l.duties.length > 6) err('duties: 0–6 lines');
+      else l.duties.forEach((x, i) => pair(x, `duties[${i}]`, 200));
+    }
     pair(l.story, 'story', 1200);
     if (l.joke !== null) pair(l.joke, 'joke', 400);
     if (l.articles !== undefined) {

@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Ley 379 de 1981 es la vieja ley de pensiones de los empleados públicos: maestros, enfermeras, empleados de ministerios y ayuntamientos que trabajaron para el Estado. Dice cuándo uno se puede retirar con pensión, cómo se calcula y qué reciben los familiares cuando el pensionado muere. Desde la Ley 87-01 ya no entra gente nueva, pero todavía cubre a miles.',
     en: 'Law 379 of 1981 is the old pensions law for public employees: teachers, nurses, ministry and municipal staff who worked for the State. It says when you can retire on a pension, how it is calculated and what relatives receive when the pensioner dies. Since Law 87-01 no new people join it, but it still covers thousands.',
   },
+  rights: [
+    { es: 'Si trabajó para el Estado 20 años o más y tiene 60 años, le toca una pensión de por vida.', en: 'If you worked for the State 20 years or more and are 60, you get a pension for life.' },
+    { es: 'Su pensión no puede ser menor que el salario mínimo nacional y no paga impuestos.', en: 'Your pension can’t be less than the national minimum wage and pays no taxes.' },
+    { es: 'Tiene derecho a que la pensión se actualice cada cierto tiempo con el costo de la vida.', en: 'You have the right to have your pension updated from time to time with the cost of living.' },
+    { es: 'Si se enferma y no puede trabajar, con más de cinco años de servicio puede recibir pensión, con el aval de tres médicos del Estado.', en: 'If you fall ill and can’t work, with more than five years of service you can get a pension, certified by three State doctors.' },
+    { es: 'Si muere, sus hijos menores y sus padres que dependían de usted reciben 12 mensualidades completas de su pensión.', en: 'If you die, your minor children and the parents who depended on you get 12 full monthly payments of your pension.' },
+    { es: 'Si autoriza un descuento del 2 %, su familia sigue cobrando cuando usted muera.', en: 'If you authorise a 2% deduction, your family keeps receiving money after you die.' },
+  ],
+  duties: [
+    { es: 'Si cumple 30 años de servicio y 65 de edad, o 35 años de servicio, el retiro es obligatorio.', en: 'If you reach 30 years of service and age 65, or 35 years of service, retirement is compulsory.' },
+    { es: 'No puede cobrar más de una pensión por esta ley.', en: 'You can’t collect more than one pension under this law.' },
+    { es: 'Si vuelve a cobrar sueldo en el Estado, deja de recibir la pensión.', en: 'If you go back on a State salary, your pension stops.' },
+  ],
   parts: [
     {
       h: { es: '¿Esta ley todavía me toca a mí?', en: 'Does this law still apply to me?' },

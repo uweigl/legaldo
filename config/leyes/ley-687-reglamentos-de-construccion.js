@@ -26,6 +26,18 @@ module.exports = {
     es: 'La Ley 687, promulgada el 27 de julio de 1982, es la que hace que construir en el país tenga reglas técnicas obligatorias: cómo calcular una columna, cómo resistir un temblor, cómo poner las tuberías. Creó el sistema para hacer esos reglamentos y le dio al Estado el poder de parar, cerrar y hasta mandar a demoler una obra que ponga en peligro a la gente.',
     en: 'Law 687, enacted on 27 July 1982, is what makes building in the Dominican Republic subject to mandatory technical rules: how to design a column, how to withstand an earthquake, how to lay pipes. It created the system for making those regulations and gave the State the power to stop, close and even have demolished works that endanger people.',
   },
+  rights: [
+    { es: 'Si le paran la obra, tienen que avisarle por escrito y decirle qué corregir.', en: 'If your building work is stopped, they must tell you in writing and say what to fix.' },
+    { es: 'Si le cierran la obra, le tocan tres meses desde el aviso para corregir, y puede pedir más tiempo si el caso lo requiere.', en: 'If your work is closed, you get three months from the notice to make corrections, and you can ask for more time if the case needs it.' },
+    { es: 'Solo un tribunal puede ordenar que le demuelan, y después de la sentencia definitiva le tocan 30 días para hacerlo usted.', en: 'Only a court can order demolition, and after the final judgment you get 30 days to do it yourself.' },
+  ],
+  duties: [
+    { es: 'Usted debe construir con licencia, siguiendo los planos aprobados y con un ingeniero o encargado responsable. Si no, le paran la obra.', en: 'You must build with a licence, following the approved plans and with a responsible engineer or manager. If not, your work is stopped.' },
+    { es: 'No puede impedir la inspección de su obra.', en: 'You cannot block the inspection of your building work.' },
+    { es: 'Violar los reglamentos cuesta una multa del 3 al 6 % de lo que vale toda la obra, prisión de 10 días a 6 meses, o las dos.', en: 'Breaking the regulations costs a fine of 3 to 6 % of the whole project’s value, 10 days to 6 months in prison, or both.' },
+    { es: 'Si no tenía licencia, paga además el doble de los impuestos. Y pagar la multa no le quita tener que corregir.', en: 'If you had no licence, you also pay double the taxes. And paying the fine doesn’t free you from making the corrections.' },
+    { es: 'Si no demuele a tiempo, el Estado lo hace y se lo cobra a usted.', en: 'If you don’t demolish in time, the State does it and charges you.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un reglamento técnico?', en: 'What is a technical regulation?' },
@@ -38,7 +50,7 @@ module.exports = {
     {
       h: { es: '¿Quién hace las reglas hoy?', en: 'Who makes the rules today?' },
       p: {
-        es: 'La Ley 687 creó la Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines, como la autoridad para definir la política de reglamentación, y la Dirección General de Reglamentos y Sistemas, ambas en Obras Públicas.\n\nEn 2021, la Ley 160-21 cambió el cuadro: creó el Consejo Nacional de Regulaciones Técnicas para Edificaciones (CONARTED), dentro del Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED), para los reglamentos de viviendas y edificaciones, y le dio al MIVHED la inspección de las edificaciones privadas. Obras Públicas se quedó con el sistema de la Ley 687 para sus obras, como carreteras y puentes, y el ministro de Vivienda entró a la comisión.\n\nCon ese sistema nuevo, el MIVHED oficializó en abril de 2026 el Código de Construcción de la República Dominicana.',
+        es: 'La Ley 687 creó dos oficinas en Obras Públicas. Una es la Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines: es la que decide cómo se hacen las reglas. La otra es la Dirección General de Reglamentos y Sistemas.\n\nEn 2021, la Ley 160-21 cambió las cosas. Creó el CONARTED (Consejo Nacional de Regulaciones Técnicas para Edificaciones). Ese consejo está dentro del Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) y hace las reglas de casas y edificios. Al MIVHED también le tocó revisar las obras privadas. Obras Públicas se quedó con el sistema de la Ley 687 para sus obras, como carreteras y puentes. Y el ministro de Vivienda entró a la comisión.\n\nCon ese sistema nuevo, el MIVHED hizo oficial en abril de 2026 el Código de Construcción de la República Dominicana.',
         en: 'Law 687 created the National Commission for Technical Regulations of Engineering, Architecture and Related Fields, as the authority setting regulatory policy, and the General Directorate of Regulations and Systems, both within Public Works.\n\nIn 2021, Law 160-21 changed the picture: it created the National Council of Technical Regulations for Buildings (CONARTED), within the Ministry of Housing, Habitat and Buildings (MIVHED), for housing and building regulations, and gave MIVHED the inspection of private buildings. Public Works kept Law 687\'s system for its own works, such as roads and bridges, and the Housing minister joined the commission.\n\nUnder that new system, MIVHED made the Building Code of the Dominican Republic official in April 2026.',
       },
       art: 'gobierno',

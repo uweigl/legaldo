@@ -25,6 +25,19 @@ module.exports = {
     es: 'La Ley 675 es de 1944, pero todavía se cita todos los días cuando hay pleitos entre vecinos por una pared, una verja o una casa pegada al lindero. Pone reglas para dividir terrenos en solares con calles, para el ornato (que el pueblo se vea bonito y ordenado) y para la seguridad de las construcciones. Parte de ella fue derogada en 1982, pero lo que más le importa al vecino sigue vivo.',
     en: 'Law 675 dates from 1944, yet it is cited every day in disputes between neighbours over a wall, a fence or a house built against the boundary. It sets rules for dividing land into lots with streets, for public ornament (keeping the town tidy and pleasant) and for building safety. Part of it was repealed in 1982, but what matters most to neighbours still stands.',
   },
+  rights: [
+    { es: 'En barrios residenciales, su vecino no puede construir a menos de tres metros del lindero de su lado.', en: 'In residential neighbourhoods, your neighbour cannot build less than three metres from the boundary on your side.' },
+    { es: 'Si su vecino construye pegado sin respetar eso, puede quejarse en la Oficina de Planeamiento Urbano del ayuntamiento.', en: 'If your neighbour builds right up against you without respecting that, you can complain to the town hall’s Urban Planning Office.' },
+    { es: 'Si le ordenan demoler, le toca un plazo de 30 días desde que le notifican la sentencia.', en: 'If you are ordered to demolish, you get 30 days from when the judgment is served on you.' },
+  ],
+  duties: [
+    { es: 'Usted debe dejar tres metros entre su casa y la acera, y entre los lados de la casa y los linderos.', en: 'You must leave three metres between your house and the pavement, and between the sides of the house and the boundaries.' },
+    { es: 'Si su solar da a la calle, tiene que tenerlo cercado y limpio.', en: 'If your lot faces the street, you must keep it fenced and clean.' },
+    { es: 'Construir sin licencia o sin seguir los planos se castiga con multa, prisión o las dos, y el juez puede mandar a demoler.', en: 'Building without a licence or off the approved plans is punished with a fine, prison or both, and the judge can order demolition.' },
+    { es: 'No puede romper la calle ni la acera para una obra sin permiso del ayuntamiento.', en: 'You cannot break up the street or pavement for works without the town hall’s permission.' },
+    { es: 'No deje materiales ni escombros en la calle fuera de horas de trabajo si estorban el paso.', en: 'Don’t leave materials or rubble in the street outside working hours if they block the way.' },
+    { es: 'Si le ponen un letrero de peligro público en su casa, busque ayuda pronto: el desalojo puede ser en 48 horas.', en: 'If a public-danger sign is put on your house, get help quickly: the eviction can be within 48 hours.' },
+  ],
   parts: [
     {
       h: { es: '¿A cuántos metros del lindero puedo construir?', en: 'How far from the boundary must I build?' },

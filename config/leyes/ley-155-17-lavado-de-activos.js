@@ -24,6 +24,18 @@ module.exports = {
     es: 'Esta ley persigue el lavado de activos, que es tratar de hacer pasar por limpio el dinero que salió de un delito, y el dinero que se usa para el terrorismo. Para lograrlo, obliga a los bancos y a muchos negocios a conocer bien a sus clientes. Por eso le piden papeles y le preguntan de dónde viene su dinero.',
     en: 'This law fights money laundering, which is trying to pass off money from a crime as clean, and money used for terrorism. To do so, it requires banks and many businesses to know their customers well. That is why they ask you for papers and where your money comes from.',
   },
+  rights: [
+    { es: 'Depositar lo que ganó vendiendo su cosecha o un vehículo es legal: el reporte del banco no es una acusación.', en: 'Depositing what you earned selling your harvest or a vehicle is legal: the bank’s report is not an accusation.' },
+    { es: 'Puede viajar con dinero en efectivo: llevarlo no es delito, si lo declara cuando la ley lo pide.', en: 'You can travel with cash: carrying it isn’t a crime, if you declare it when the law requires.' },
+    { es: 'El banco le pide lo mismo a todos los clientes, al que vende yuca y al que vende yates.', en: 'The bank asks the same of every customer, whether they sell cassava or yachts.' },
+  ],
+  duties: [
+    { es: 'Cuando el banco le pida actualizar sus datos, hágalo; si se niega, puede que le cierren o le limiten la cuenta.', en: 'When the bank asks you to update your details, do it; if you refuse, your account may be closed or limited.' },
+    { es: 'Si entra o sale del país con US$10,000 o más en efectivo o valores, tiene que declararlo en el formulario de Aduanas.', en: 'If you enter or leave the country with US$10,000 or more in cash or securities, you must declare it on the Customs form.' },
+    { es: 'Tenga a mano la prueba de dónde viene su dinero: facturas, contratos, recibos de remesas.', en: 'Keep proof of where your money comes from: invoices, contracts, remittance receipts.' },
+    { es: 'Esconder o usar dinero sabiendo que salió de un delito se castiga con diez a veinte años de prisión.', en: 'Hiding or using money knowing it came from a crime is punished with ten to twenty years in prison.' },
+    { es: 'Si su negocio es una banca, casa de empeño, joyería o venta de vehículos, también le toca conocer a sus clientes y reportar.', en: 'If your business is a betting shop, pawnshop, jewellery shop or vehicle dealer, you too must know your customers and report.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es lavar dinero?', en: 'What is money laundering?' },
@@ -64,7 +76,7 @@ module.exports = {
     {
       h: { es: 'No son solo los bancos', en: 'It is not only banks' },
       p: {
-        es: 'La ley llama "sujetos obligados" a quienes deben cumplir estas reglas. Además de bancos y financieras, están los casinos y las bancas de lotería y apuestas, las casas de empeño, las joyerías, los agentes inmobiliarios cuando intervienen en compras y ventas, las constructoras, quienes venden vehículos de forma habitual, y los abogados, notarios y contadores cuando manejan dinero de clientes, compran o venden inmuebles o crean empresas.\n\nPor eso el notario o el dealer también le pueden pedir documentos y preguntar por el origen del dinero.',
+        es: 'La ley llama "sujetos obligados" a quienes deben cumplir estas reglas. No son solo los bancos y las financieras. También están los casinos y las bancas de lotería y apuestas. Y las casas de empeño, las joyerías y las constructoras. Y los agentes de bienes raíces, cuando ayudan a comprar o vender. Y quien vende carros de forma habitual. Los abogados, notarios y contadores también entran, cuando manejan dinero de clientes, compran o venden casas y terrenos, o forman empresas.\n\nPor eso el notario o el dealer también le pueden pedir papeles y preguntarle de dónde viene el dinero.',
         en: 'The law calls those who must follow these rules "obligated parties". Besides banks and lenders, they include casinos and lottery and betting shops, pawnshops, jewellers, real estate agents when involved in purchases and sales, construction companies, regular vehicle dealers, and lawyers, notaries and accountants when they handle client money, buy or sell property or set up companies.\n\nThat is why a notary or a car dealer may also ask you for documents and where the money came from.',
       },
     },

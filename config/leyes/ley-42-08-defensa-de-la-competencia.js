@@ -24,6 +24,19 @@ module.exports = {
     es: 'Esta ley busca que los negocios compitan limpio, para que la gente consiga mejores precios y más opciones. Prohíbe que los competidores se pongan de acuerdo para subir precios, que el más grande abuse de su fuerza y que alguien le robe clientes a otro con engaños. Creó a ProCompetencia, la Comisión Nacional de Defensa de la Competencia.',
     en: 'This law aims to make businesses compete fairly, so that people get better prices and more choice. It forbids competitors from agreeing to raise prices, the biggest player from abusing its power, and anyone from taking another\'s customers through deceit. It created ProCompetencia, the National Commission for the Defence of Competition.',
   },
+  rights: [
+    { es: 'Tiene derecho a que los negocios compitan limpio, para conseguir mejores precios y más opciones.', en: 'You have the right to businesses competing fairly, so you get better prices and more choice.' },
+    { es: 'Si le roban clientes con trampas, puede ir directo al juez sin pasar antes por ProCompetencia.', en: 'If someone steals your customers with tricks, you can go straight to the judge without going to ProCompetencia first.' },
+    { es: 'Puede pedir al juez que pare la trampa, que se corrijan las mentiras y que le paguen los daños.', en: 'You can ask the judge to stop the trick, correct the lies and pay you damages.' },
+    { es: 'Puede denunciar por escrito un acuerdo de precios ante ProCompetencia; tiene treinta días hábiles para decidir si procede.', en: 'You can report a price-fixing deal in writing to ProCompetencia; it has thirty working days to decide if it goes ahead.' },
+    { es: 'Si usted no tiene otro suplidor, la empresa grande no se puede negar sin razón a venderle lo que vende a otros.', en: 'If you have no other supplier, the big company can’t refuse without reason to sell you what it sells to others.' },
+  ],
+  duties: [
+    { es: 'Si tiene negocio, no se ponga de acuerdo con la competencia para subir precios o repartirse clientes: multa de 30 a 3,000 salarios mínimos.', en: 'If you run a business, don’t agree with competitors to raise prices or share customers: a fine of 30 to 3,000 minimum wages.' },
+    { es: 'No arregle con otros quién gana una licitación: multa de 200 a 3,000 salarios mínimos.', en: 'Don’t fix with others who wins a tender: a fine of 200 to 3,000 minimum wages.' },
+    { es: 'No imite el nombre, el letrero o la etiqueta de otro negocio, ni hable mal de él con mentiras.', en: 'Don’t copy another business’s name, sign or label, or badmouth it with lies.' },
+    { es: 'Reclame a tiempo: las acciones de esta ley se pierden al año de que termina la conducta.', en: 'Claim in time: actions under this law expire one year after the conduct ends.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién se le aplica?', en: 'Who does it apply to?' },

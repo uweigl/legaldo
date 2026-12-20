@@ -26,6 +26,19 @@ module.exports = {
     es: 'La Ley 6132 de 1962 es la ley de prensa del país: dice que expresar lo que uno piensa es libre, sin censura previa, y pone límites cuando se ataca la honra de las personas. También da el derecho a pedir una rectificación cuando un medio publica algo falso sobre usted. Parte de ella fue anulada por el Tribunal Constitucional, y hoy convive con el nuevo Código Penal.',
     en: 'Law 6132 of 1962 is the country\'s press law: it says expressing what you think is free, without prior censorship, and sets limits when people\'s honour is attacked. It also gives a right to ask for a correction when a media outlet publishes something false about you. Part of it was struck down by the Constitutional Court, and today it sits alongside the new Penal Code.',
   },
+  rights: [
+    { es: 'Puede decir lo que piensa sin censura previa, mientras no ataque la honra de otros.', en: 'You can say what you think without prior censorship, as long as you don’t attack other people’s honour.' },
+    { es: 'Si un medio publica algo falso sobre usted, puede pedir que lo corrijan, y la corrección es gratis.', en: 'If a news outlet publishes something false about you, you can ask them to correct it, and the correction is free.' },
+    { es: 'Si el medio se niega a corregir, puede ir a un tribunal, que debe decidir dentro de los diez días.', en: 'If the outlet refuses to correct it, you can go to a court, which must decide within ten days.' },
+    { es: 'Puede criticar a un funcionario por corrupción o por los servicios públicos, si tiene pruebas y verificó la información.', en: 'You can criticise an official over corruption or public services, if you have evidence and checked the information.' },
+    { es: 'Puede publicar un periódico sin pedir permiso: basta con depositar antes una declaración en Interior y Policía.', en: 'You can publish a newspaper without asking permission: you just file a statement with the Interior and Police Ministry first.' },
+  ],
+  duties: [
+    { es: 'No puede decir en público que alguien hizo algo que dañe su buen nombre, ni insultarlo en público: eso es difamación e injuria.', en: 'You cannot say in public that someone did something that harms their good name, nor insult them in public: that is defamation and insult.' },
+    { es: 'Tiene dos meses desde la publicación para pedir la rectificación. Después ya no se puede.', en: 'You have two months from publication to ask for a correction. After that you can’t.' },
+    { es: 'No puede publicar quién es un menor de dieciséis años separado de sus padres, salvo autorización.', en: 'You cannot publish the identity of a child under sixteen separated from their parents, unless authorised.' },
+    { es: 'Si la crítica es afrentosa y daña la honra, puede tener que pagar daños.', en: 'If the criticism is insulting and harms someone’s honour, you may have to pay damages.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué dice la ley sobre la libertad de expresión?', en: 'What does the law say about freedom of expression?' },

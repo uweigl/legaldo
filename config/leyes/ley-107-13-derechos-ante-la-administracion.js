@@ -24,6 +24,20 @@ module.exports = {
     es: 'Esta ley pone las reglas del trato entre usted y cualquier oficina del Estado: ministerios, direcciones, instituciones autónomas y ayuntamientos. Dice que usted tiene derecho a una "buena administración": que le atiendan con cortesía, le contesten a tiempo, le expliquen por qué deciden lo que deciden y le paguen si le causan un daño.',
     en: 'This law sets the rules for dealings between you and any State office: ministries, directorates, autonomous agencies and town councils. It says you have a right to "good administration": to be treated courteously, answered in time, told the reasons for decisions, and compensated if they cause you harm.',
   },
+  rights: [
+    { es: 'Tiene derecho a que la oficina le explique por escrito por qué decidió lo que decidió.', en: 'You have the right to have the office explain in writing why it decided what it did.' },
+    { es: 'Si la norma del trámite no fija plazo, la oficina tiene dos meses para resolver, y solo lo puede alargar un mes más.', en: 'If the rules of the procedure set no deadline, the office has two months to decide, and can extend it by one month at most.' },
+    { es: 'No le pueden pedir otra vez un papel que entregó a la misma oficina hace menos de seis meses, salvo que algo haya cambiado.', en: 'They can’t ask again for a paper you gave the same office less than six months ago, unless something changed.' },
+    { es: 'Tiene derecho a recibir copia sellada de lo que entrega, a ver su expediente y a que lo traten con cortesía.', en: 'You have the right to a stamped copy of what you hand in, to see your file and to be treated with courtesy.' },
+    { es: 'Las personas con discapacidad, los niños, las embarazadas y los envejecientes tienen derecho a atención preferente.', en: 'People with disabilities, children, pregnant women and older people have the right to priority service.' },
+    { es: 'Si el Estado le causa un daño por actuar mal o por no actuar, tiene derecho a que se lo paguen.', en: 'If the State harms you by acting unlawfully or failing to act, you have the right to be compensated.' },
+  ],
+  duties: [
+    { es: 'Usted debe actuar de buena fe, tratar con respeto al personal y colaborar con el trámite.', en: 'You must act in good faith, treat staff with respect and cooperate with the procedure.' },
+    { es: 'No puede presentar papeles falsos ni hacer trampas para atrasar el trámite.', en: 'You can’t hand in false papers or play tricks to delay the procedure.' },
+    { es: 'Si quiere reclamar una decisión, tiene 30 días para el recurso o para ir al tribunal.', en: 'If you want to challenge a decision, you have 30 days for the appeal or to go to court.' },
+    { es: 'Para pedir que el Estado le pague un daño tiene dos años desde el hecho o desde que se vio el daño; después se pierde.', en: 'To claim compensation from the State you have two years from the event or from when the harm showed; after that it is lost.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién obliga esta ley?', en: 'Who must follow this law?' },

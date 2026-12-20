@@ -26,6 +26,16 @@ module.exports = {
     es: 'En el campo hay muchos niños, y también adultos, que nunca fueron declarados: no tienen acta de nacimiento. Sin acta no hay cédula, y sin cédula cuesta ir a la escuela, cobrar, casarse o votar. En 2007 el Congreso aprobó esta ley para abrir, por un tiempo, un camino más fácil y gratis para declarar a los niños que se habían quedado sin acta.',
     en: 'In the countryside many children, and adults too, were never registered: they have no birth certificate. Without it there is no cédula (ID card), and without a cédula it is hard to go to school, get paid, marry or vote. In 2007 Congress passed this law to open, for a limited time, an easier and free way to register children who had been left without a birth record.',
   },
+  rights: [
+    { es: 'Aunque la amnistía de esta ley se acabó, el derecho a ser declarado no se pierde.', en: 'Although this law’s amnesty has ended, the right to be registered is never lost.' },
+    { es: 'Hoy, por la Ley 4-23, todo nacimiento en el país se registra sin costo.', en: 'Today, under Law 4-23, every birth in the country is registered free of charge.' },
+    { es: 'Las copias del acta no dicen si la declaración fue a tiempo o tardía.', en: 'Copies of the birth record don’t say whether it was registered on time or late.' },
+    { es: 'Si es adulto y nunca lo declararon, la Ley 4-23 tiene un camino para usted, aunque sus padres hayan muerto.', en: 'If you are an adult who was never registered, Law 4-23 has a path for you, even if your parents have died.' },
+  ],
+  duties: [
+    { es: 'Si pasaron 180 días desde el parto, la declaración es tardía y la hace una persona mayor de edad con cédula.', en: 'If 180 days have passed since the birth, it is a late registration, made by an adult with an ID card.' },
+    { es: 'Si es adulto sin acta, tiene que ir en persona, con su cédula y un papel que confirme quién es.', en: 'If you are an adult with no birth record, you must go in person, with your ID card and a paper that confirms who you are.' },
+  ],
   parts: [
     {
       h: { es: '¿Por qué hizo falta esta ley?', en: 'Why was this law needed?' },

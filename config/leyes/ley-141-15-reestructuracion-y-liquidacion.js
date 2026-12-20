@@ -24,6 +24,20 @@ module.exports = {
     es: 'Esta ley reemplazó la vieja "quiebra". Sirve para cuando un negocio, sea una empresa o una persona que comercia, ya no puede pagar lo que debe. Su meta es doble: proteger a los acreedores (a quienes se les debe) y, si se puede, salvar el negocio con un plan de pagos. Si no se puede salvar, ordena cómo se venden los bienes y se reparte el dinero.',
     en: 'This law replaced the old "bankruptcy" rules. It is for when a business, whether a company or an individual trader, can no longer pay what it owes. Its goal is twofold: to protect creditors (those who are owed) and, if possible, to save the business with a payment plan. If it cannot be saved, it sets out how assets are sold and the money shared out.',
   },
+  rights: [
+    { es: 'Si su negocio ya no puede pagar lo que debe, puede pedir la reestructuración para salvarlo con un plan de pagos.', en: 'If your business can no longer pay its debts, you can ask for restructuring to save it with a payment plan.' },
+    { es: 'Mientras se negocia, se paran las demandas, los embargos, los desalojos y los intereses, con algunas excepciones.', en: 'While talks go on, lawsuits, seizures, evictions and interest are halted, with some exceptions.' },
+    { es: 'Durante el proceso, no le pueden cortar la luz ni el agua por estar en reestructuración.', en: 'During the process, they can’t cut off your power or water because you are in restructuring.' },
+    { es: 'Si le deben a usted al menos cincuenta salarios mínimos, puede pedir la reestructuración de su deudor.', en: 'If you are owed at least fifty minimum wages, you can ask for your debtor’s restructuring.' },
+    { es: 'Si la empresa donde trabaja se liquida, los trabajadores cobran primero.', en: 'If the company you work for is liquidated, workers get paid first.' },
+    { es: 'Para deudas totales de hasta diez millones de pesos hay un procedimiento más corto.', en: 'For total debts of up to ten million pesos there is a shorter procedure.' },
+  ],
+  duties: [
+    { es: 'Aun en reestructuración, tiene que seguir pagando la pensión de sus hijos y a sus trabajadores.', en: 'Even in restructuring, you must keep paying your children’s support and your workers.' },
+    { es: 'Si su negocio es una empresa, la solicitud la tiene que aprobar su asamblea de socios u órgano de gobierno.', en: 'If your business is a company, the request must be approved by its partners’ meeting or governing body.' },
+    { es: 'El plan se debe aprobar en 120 días hábiles, con una prórroga posible de 60; si no, se pasa a liquidación.', en: 'The plan must be approved within 120 working days, with a possible 60-day extension; otherwise it goes to liquidation.' },
+    { es: 'Esconder bienes u otros fraudes se castiga como bancarrota.', en: 'Hiding assets or other fraud is punished as bankruptcy fraud.' },
+  ],
   parts: [
     {
       h: { es: '¿A quién se le aplica?', en: 'Who does it apply to?' },

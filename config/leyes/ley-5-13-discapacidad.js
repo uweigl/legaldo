@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley 5-13 busca que las personas con discapacidad tengan los mismos derechos y las mismas oportunidades que todo el mundo. Crea el CONADIS, que es la oficina del Estado que vela por esos derechos, y pone reglas sobre trabajo, estudio, vivienda, transporte y edificios. También castiga a quien no cumpla.',
     en: 'Law 5-13 aims to give persons with disabilities the same rights and the same opportunities as everyone else. It creates CONADIS, the State body that looks after those rights, and sets rules on work, education, housing, transport and buildings. It also penalises those who do not comply.',
   },
+  rights: [
+    { es: 'Le tocan los mismos derechos y oportunidades que a todo el mundo, y que le digan "persona con discapacidad".', en: 'You have the same rights and chances as everyone, and the right to be called a "person with a disability".' },
+    { es: 'En el Estado, por lo menos el 5 % de los empleados deben ser personas con discapacidad; en las empresas privadas, el 2 %.', en: 'In the State, at least 5% of staff must be people with disabilities; in private companies, 2%.' },
+    { es: 'En las viviendas del Estado, por lo menos el 8 % es para personas con discapacidad, y no se cobra el inicial.', en: 'In State housing, at least 8% goes to people with disabilities, with no down payment.' },
+    { es: 'No paga impuestos en los equipos que necesita, y puede traer un vehículo exento cada cinco años.', en: 'You pay no taxes on the equipment you need, and you can import a tax-free vehicle every five years.' },
+    { es: 'Si es sordo, en los tribunales tiene derecho a un intérprete de lengua de señas.', en: 'If you are deaf, you have the right to a sign-language interpreter in court.' },
+    { es: 'El CONADIS le da el certificado de discapacidad y tiene un departamento de asistencia legal.', en: 'CONADIS gives you the disability certificate and has a legal aid department.' },
+  ],
+  duties: [
+    { es: 'No se parquee en un espacio para personas con discapacidad: la multa es el 15 % de un salario mínimo.', en: 'Don’t park in a disabled space: the fine is 15% of a minimum wage.' },
+    { es: 'Si usted es patrón, cumpla la cuota de empleo; si no, la multa va de 5 a 20 salarios mínimos.', en: 'If you are an employer, meet the hiring quota; if not, the fine is 5 to 20 minimum wages.' },
+    { es: 'La familia tiene que cuidar y apoyar a su pariente con discapacidad; si lo discrimina, la pueden denunciar.', en: 'Families must care for and support their relative with a disability; if they discriminate, they can be reported.' },
+    { es: 'El vehículo exento es uno cada cinco años: si no lo usa, el derecho no se acumula.', en: 'The tax-free vehicle is one every five years: if you don’t use it, the right doesn’t build up.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el CONADIS y qué hace por usted?', en: 'What is CONADIS and what does it do for you?' },

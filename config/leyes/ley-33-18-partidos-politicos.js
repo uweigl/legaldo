@@ -24,6 +24,20 @@ module.exports = {
     es: 'Esta ley regula el derecho de todos los ciudadanos a formar partidos, agrupaciones y movimientos políticos o a entrar en ellos, y a salirse cuando quieran. Pone las reglas de cómo se forman, cómo se manejan por dentro, de dónde sacan su dinero y quién los vigila. La Junta Central Electoral es la encargada de aplicarla.',
     en: 'This law governs every citizen\'s right to form or join political parties, groupings and movements, and to leave them whenever they wish. It sets the rules on how they are formed, run internally, funded and supervised. The Junta Central Electoral (electoral board) is in charge of applying it.',
   },
+  rights: [
+    { es: 'Puede formar un partido, entrar en uno o salirse cuando quiera.', en: 'You can form a party, join one, or leave whenever you want.' },
+    { es: 'Puede renunciar sin dar razones: vale con solo entregarla al presidente del partido.', en: 'You can resign without giving reasons: handing it to the party president is enough.' },
+    { es: 'Como miembro, puede pedir información, elegir y ser elegido, y vigilar cómo los dirigentes usan los bienes.', en: 'As a member, you can ask for information, vote and run, and check how leaders use the assets.' },
+    { es: 'Nadie lo puede botar del partido sin citarlo, escucharlo y juzgarlo, con una decisión por escrito; si no, la expulsión no vale.', en: 'Nobody can expel you without summoning, hearing and judging you, with a written decision; otherwise the expulsion is void.' },
+    { es: 'Si le violan sus derechos, reclame primero dentro del partido; después puede ir al Tribunal Superior Electoral.', en: 'If your rights are violated, first complain inside the party; then you can go to the Superior Electoral Court.' },
+    { es: 'Las listas de candidatos deben tener entre 40 % y 60 % de hombres y de mujeres.', en: 'Candidate lists must have between 40% and 60% of men and of women.' },
+  ],
+  duties: [
+    { es: 'Solo puede estar en un partido a la vez: si se afilia a otro, deja el anterior en ese momento.', en: 'You can only be in one party at a time: if you join another, you leave the first one at that moment.' },
+    { es: 'Si es militar, policía, juez, fiscal o trabaja en la Junta Central Electoral, no se puede afiliar.', en: 'If you are in the military or police, a judge, a prosecutor or work at the Central Electoral Board, you can’t join a party.' },
+    { es: 'Si va a entrar a uno de esos cargos, debe declarar bajo juramento si está afiliado.', en: 'If you are taking one of those posts, you must declare under oath whether you belong to a party.' },
+    { es: 'No le puede imponer a un subordinado que le dé dinero a un partido: ese aporte está prohibido.', en: 'You can’t force someone who works under you to give money to a party: that contribution is forbidden.' },
+  ],
   parts: [
     {
       h: { es: '¿Partido, agrupación o movimiento: cuál es la diferencia?', en: 'Party, grouping or movement: what is the difference?' },
@@ -64,7 +78,7 @@ module.exports = {
     {
       h: { es: '¿De dónde sale el dinero de los partidos y quién lo vigila?', en: 'Where does party money come from and who oversees it?' },
       p: {
-        es: 'Los partidos reciben dinero del Estado, que se reparte según los votos que sacaron en la última elección, y también pueden recibir aportes privados dentro de lo que permite la ley. Están prohibidos, entre otros, los aportes de instituciones públicas (fuera del aporte que fija la ley), de gobiernos extranjeros, de personas ligadas a actividades ilícitas, los de origen desconocido, y los que un jefe le imponga a un subordinado.\n\nUna unidad especializada de control financiero de la Junta Central Electoral supervisa ese dinero. Las infracciones a esta ley las juzga el Tribunal Superior Electoral, sin perjuicio de los delitos que vean los tribunales penales.',
+        es: 'Los partidos reciben dinero del Estado. Ese dinero se reparte según los votos que sacaron en la última elección. También pueden recibir aportes privados, dentro de lo que permite la ley.\n\nHay aportes prohibidos, entre otros: los de instituciones públicas (fuera del aporte que fija la ley), los de gobiernos de otros países, los de personas ligadas a actividades ilegales y los que no se sabe de dónde vienen. Tampoco vale el aporte que un jefe le obliga a dar a alguien que trabaja bajo su mando.\n\nUna unidad de la Junta Central Electoral vigila ese dinero. Las faltas a esta ley las juzga el Tribunal Superior Electoral. Y si hay un delito, también lo pueden ver los tribunales penales.',
         en: 'Parties receive money from the State, shared out according to the votes they won in the last election, and may also receive private contributions within the limits of the law. Forbidden contributions include those from public institutions (beyond the contribution set by law), from foreign governments, from people linked to illegal activities, of unknown origin, and those a boss imposes on a subordinate.\n\nA specialised financial control unit of the Junta Central Electoral oversees that money. Breaches of this law are judged by the Tribunal Superior Electoral, without prejudice to crimes heard by the criminal courts.',
       },
       art: 'dinero',

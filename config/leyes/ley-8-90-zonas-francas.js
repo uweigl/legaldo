@@ -24,6 +24,17 @@ module.exports = {
     es: "La Ley 8-90 busca que se abran zonas francas en todo el país para crear empleos y traer divisas. Una zona franca es un área cerrada donde se instalan fábricas y empresas de servicios que venden sobre todo al extranjero, y que a cambio pagan muy pocos impuestos. La ley también dice que esas empresas deben cumplir las leyes de trabajo como cualquier otra.",
     en: "Law 8-90 aims to have free zones opened across the country to create jobs and bring in foreign currency. A free zone is a fenced area where factories and service companies set up, selling mainly abroad, and in return pay very few taxes. The law also says these companies must comply with labour laws like any other.",
   },
+  rights: [
+    { es: 'Si trabaja en zona franca, le tocan los mismos derechos del Código de Trabajo: salario, vacaciones, prestaciones y seguridad social.', en: 'If you work in a free zone, you get the same Labour Code rights: wages, holidays, severance and social security.' },
+    { es: 'Solo le pueden pagar salario de aprendiz por tres meses, o seis en la frontera.', en: 'They can only pay you an apprentice wage for three months, or six near the border.' },
+    { es: 'Si lo cancelan y la misma empresa lo vuelve a contratar, no lo pueden poner otra vez como aprendiz.', en: 'If you are let go and the same company hires you again, they cannot put you back on as an apprentice.' },
+    { es: 'Su lugar de trabajo debe tener agua potable, áreas verdes, sitio para comer y atención para emergencias médicas.', en: 'Your workplace must have drinking water, green areas, a place to eat and care for medical emergencies.' },
+    { es: 'Si tiene una empresa de zona franca, no paga impuesto sobre la renta, ITBIS ni de importación por 15 años, o 20 en la frontera.', en: 'If you run a free-zone company, you pay no income tax, ITBIS or import duties for 15 years, or 20 near the border.' },
+  ],
+  duties: [
+    { es: 'Si tiene empresa de zona franca, debe cumplir las leyes de trabajo, la seguridad social y el INFOTEP como cualquier otra.', en: 'If you run a free-zone company, you must follow labour law, social security and INFOTEP rules like any other.' },
+    { es: 'Si va a cerrar, tiene que avisar al Consejo con tres meses de anticipación. Si no, no puede sacar sus bienes.', en: 'If you are going to close, you must tell the Council three months ahead. If not, you cannot take your assets out.' },
+  ],
   parts: [
     {
       h: { es: "¿Qué es una zona franca?", en: "What is a free zone?" },

@@ -25,11 +25,20 @@ module.exports = {
     es: 'La Ley 6232, del 25 de febrero de 1963, es la que creó las Oficinas de Planeamiento Urbano de los ayuntamientos, esas que revisan sus planos y le dan el permiso de uso de suelo. Durante casi sesenta años fue la base del uso de suelo en los pueblos. Desde 2022, ese régimen lo maneja la Ley 368-22, pero las oficinas siguen ahí.',
     en: 'Law 6232 of 25 February 1963 created the town halls\' Urban Planning Offices, the ones that review your plans and grant the land-use permit. For almost sixty years it was the basis of land use in Dominican towns. Since 2022 that regime is governed by Law 368-22, but the offices remain.',
   },
+  rights: [
+    { es: 'Puede ir a la Oficina de Planeamiento Urbano de su ayuntamiento para que le digan si lo que quiere construir cabe en esa zona.', en: 'You can go to your town hall’s Urban Planning Office to find out whether what you want to build fits in that area.' },
+    { es: 'El permiso de uso de suelo lo da esa oficina de la alcaldía, no los regidores.', en: 'The land-use permit is issued by that town hall office, not by the councillors.' },
+    { es: 'Si su pueblo no tiene oficina propia, puede preguntar en el ayuntamiento cómo se tramita.', en: 'If your town has no office of its own, you can ask at the town hall how it is handled.' },
+  ],
+  duties: [
+    { es: 'Si va a construir o a cambiar el uso de un local, su primera parada es la Oficina de Planeamiento Urbano.', en: 'If you are going to build or change what a building is used for, your first stop is the Urban Planning Office.' },
+    { es: 'Después del uso de suelo, tiene que sacar la licencia de construcción en el MIVHED.', en: 'After the land-use permit, you have to get the building licence from the MIVHED.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué hizo esta ley?', en: 'What did this law do?' },
       p: {
-        es: 'Creó las Oficinas de Planeamiento Urbano (la OPU que usted oye nombrar en el ayuntamiento) como cuerpos técnicos que asesoran y que dependen directamente del síndico, que hoy llamamos alcalde. Su artículo 1 decía que se crearían en los municipios de 50,000 habitantes o más, y por eso, según un informe del Senado de 2019, un alto porcentaje de los ayuntamientos no tenía una.\n\nSu artículo 8, según el Tribunal Constitucional, dice que dar el permiso para edificaciones, construcciones y usos de suelo le corresponde a esas oficinas de planeamiento urbano de las alcaldías.',
+        es: 'Creó las Oficinas de Planeamiento Urbano. Es la OPU que usted oye nombrar en el ayuntamiento. Son oficinas de técnicos que dan consejo. Responden directo al síndico, que hoy llamamos alcalde. Su artículo 1 decía que se harían en los pueblos de 50,000 habitantes o más. Por eso, según un informe del Senado de 2019, muchos ayuntamientos no tenían una.\n\nSu artículo 8, según el Tribunal Constitucional, dice quién da el permiso para hacer edificios, construir y usar el suelo: esas oficinas de planeamiento urbano de las alcaldías.',
         en: 'It created the Urban Planning Offices (the OPU you hear about at the town hall) as technical advisory bodies answering directly to the síndico, today called the mayor. Its article 1 said they would be created in municipalities of 50,000 inhabitants or more, and so, according to a 2019 Senate report, a high share of town halls had none.\n\nIts article 8, according to the Constitutional Court, gives those mayoral urban planning offices the power to grant permits for buildings, construction and land use.',
       },
       art: 'gobierno',

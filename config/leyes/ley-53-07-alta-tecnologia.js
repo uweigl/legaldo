@@ -24,6 +24,21 @@ module.exports = {
     es: 'La Ley 53-07 castiga los delitos que se cometen con un celular, una computadora o internet: entrar en la cuenta de otro, estafar por mensajes, hacerse pasar por otra persona o chantajear. También crea las oficinas que investigan estos casos, como el DICAT de la Policía Nacional.',
     en: 'Law 53-07 punishes crimes committed with a phone, a computer or the internet: getting into someone else’s account, scamming by message, pretending to be someone else or blackmail. It also creates the units that investigate these cases, such as the DICAT of the National Police.',
   },
+  rights: [
+    { es: 'Si le hackean el WhatsApp o lo estafan por internet, puede denunciar ante el DICAT de la Policía o ante el Ministerio Público.', en: 'If your WhatsApp is hacked or you are scammed online, you can report it to the Police DICAT or the Public Prosecutor.' },
+    { es: 'Nadie puede entrar en su celular, su computadora o su cuenta sin su permiso, aunque sea "solo para ver".', en: 'Nobody may get into your phone, computer or account without your permission, even "just to look".' },
+    { es: 'Nadie puede espiar sus mensajes ni sus llamadas sin orden de un juez.', en: 'Nobody may spy on your messages or calls without a judge’s order.' },
+    { es: 'Si alguien le pide dinero para no publicar sus fotos, eso es chantaje y se castiga con uno a cinco años de prisión.', en: 'If someone asks you for money not to publish your photos, that is blackmail, punished with one to five years in prison.' },
+    { es: 'Además de la pena para el culpable, el juez puede ordenar que le paguen a usted por el daño.', en: 'Besides the punishment, the judge can order the guilty person to pay you for the harm.' },
+    { es: 'Si lo acusan a usted, tiene derecho a un abogado y a defenderse.', en: 'If you are accused, you have the right to a lawyer and to defend yourself.' },
+  ],
+  duties: [
+    { es: 'No puede entrar en la cuenta de otro sin permiso: son tres meses a un año de prisión y multa.', en: 'You cannot get into someone else’s account without permission: three months to a year in prison and a fine.' },
+    { es: 'No puede hacerse pasar por otra persona por internet: son tres meses a siete años de prisión y multa.', en: 'You cannot pretend to be someone else online: three months to seven years in prison and a fine.' },
+    { es: 'No puede insultar ni difamar a nadie por redes o mensajes: son tres meses a un año de prisión y multa.', en: 'You cannot insult or defame anyone on social media or by message: three months to a year in prison and a fine.' },
+    { es: 'No puede pasar a otros fotos o videos tomados en privado sin permiso. Si son íntimos, son cinco a diez años de prisión.', en: 'You cannot pass on photos or videos taken in private without permission. If they are intimate, it is five to ten years in prison.' },
+    { es: 'Si es víctima, tiene que poner su denuncia o querella para que el fiscal mueva el caso. Vaya pronto y guarde las pruebas.', en: 'If you are the victim, you have to file a report or complaint for the prosecutor to move the case. Go soon and keep the evidence.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué prohíbe esta ley?', en: 'What does this law forbid?' },
@@ -49,7 +64,7 @@ module.exports = {
     {
       h: { es: '¿Dónde denuncio?', en: 'Where do I report it?' },
       p: {
-        es: 'La ley crea el DICAT (Departamento de Investigación de Crímenes y Delitos de Alta Tecnología), que es parte de la Policía Nacional y tiene la tarea de investigar todas las denuncias de estos delitos. El Ministerio Público tiene además una fiscalía especializada, la Procuraduría Especializada contra los Crímenes y Delitos de Alta Tecnología (Pedatec).\n\nVaya pronto. La ley obliga a las compañías de internet y teléfono a guardar los datos de conexión por lo menos noventa días, y esos datos ayudan a encontrar al culpable. Lleve capturas de pantalla, números, enlaces, fechas y los comprobantes de cualquier pago.',
+        es: 'La ley crea el DICAT. Es un departamento de la Policía Nacional. Su tarea es investigar todas las denuncias de estos delitos. El Ministerio Público tiene además su propia fiscalía para esto: la Pedatec (Procuraduría Especializada contra los Crímenes y Delitos de Alta Tecnología).\n\nVaya pronto. Las compañías de internet y de teléfono tienen que guardar los datos de conexión por lo menos noventa días. Esos datos ayudan a dar con el culpable. Lleve capturas de pantalla, números, enlaces, fechas y los comprobantes de cualquier pago.',
         en: 'The law creates the DICAT (High-Technology Crimes Investigation Department), which is part of the National Police and is tasked with investigating every report of these crimes. The Public Prosecutor’s Office also has a specialised unit, the Procuraduría Especializada contra los Crímenes y Delitos de Alta Tecnología (Pedatec).\n\nGo soon. The law requires internet and phone companies to keep connection data for at least ninety days, and that data helps find the culprit. Bring screenshots, numbers, links, dates and the receipts of any payment.',
       },
       art: 'seguridad',

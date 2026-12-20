@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley 135-11 protege a las personas que viven con VIH o SIDA y busca frenar el virus. Dice que la prueba es voluntaria y que el resultado es secreto, que nadie puede ser discriminado ni despedido por tener el virus, y que el Estado debe dar el tratamiento. También castiga a quien rompa estas reglas.',
     en: 'Law 135-11 protects people living with HIV or AIDS and aims to stop the virus. It says the test is voluntary and the result confidential, that nobody may be discriminated against or dismissed for having the virus, and that the State must provide treatment. It also punishes those who break these rules.',
   },
+  rights: [
+    { es: 'La prueba del VIH es voluntaria y su resultado es secreto: no se le dice a nadie sin su permiso.', en: 'The HIV test is voluntary and your result is secret: no one is told without your permission.' },
+    { es: 'Ningún patrón le puede pedir la prueba del VIH para contratarlo, dejarlo en el puesto ni subirlo.', en: 'No employer can ask you for an HIV test to hire you, keep you or promote you.' },
+    { es: 'Si lo botan por tener VIH, el despido no vale: puede volver si quiere y le pagan un año de salario mínimo.', en: 'If you are fired for having HIV, the firing is void: you can go back if you want and you get a year of minimum wage.' },
+    { es: 'No tiene que decirle a su jefe que tiene VIH.', en: 'You don’t have to tell your boss you have HIV.' },
+    { es: 'Tiene derecho a atención completa y a los antirretrovirales, que el Estado suministra.', en: 'You have the right to full care and to antiretroviral medicine, which the State supplies.' },
+    { es: 'Después de un accidente con sangre o una violación, tiene derecho a un tratamiento para evitar el contagio dentro de 48 horas.', en: 'After an accident with blood or a rape, you have the right to treatment to prevent infection within 48 hours.' },
+  ],
+  duties: [
+    { es: 'Si sabe que tiene VIH, debe decírselo a su pareja sexual; si no, puede ir de 2 a 5 años a la cárcel.', en: 'If you know you have HIV, you must tell your sexual partner; otherwise you can get 2 to 5 years in prison.' },
+    { es: 'Transmitir el virus a propósito se castiga con 20 años.', en: 'Passing on the virus on purpose is punished with 20 years.' },
+    { es: 'Si es patrón, no puede exigir la prueba: la multa es de 25 a 50 salarios mínimos.', en: 'If you are an employer, you can’t demand the test: the fine is 25 to 50 minimum wages.' },
+    { es: 'No puede revelar el resultado de otra persona sin su permiso: la multa es de no menos de 10 salarios mínimos.', en: 'You can’t reveal someone else’s result without their permission: the fine is at least 10 minimum wages.' },
+  ],
   parts: [
     {
       h: { es: 'Su resultado es suyo: la prueba es voluntaria y secreta', en: 'Your result is yours: the test is voluntary and confidential' },

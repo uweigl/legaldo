@@ -24,6 +24,19 @@ module.exports = {
     es: 'Esta ley protege la información de usted que está guardada en archivos y bases de datos, del Estado o de empresas privadas. Le da derecho a saber qué datos tienen de usted, para qué los usan, y a pedir que los corrijan o los borren cuando están mal. Una parte grande de la ley trata de los burós de crédito, que la ley llama Sociedades de Información Crediticia (SIC).',
     en: 'This law protects information about you kept in files and databases, whether held by the State or private companies. It gives you the right to know what data they hold about you and what it is used for, and to have it corrected or deleted when it is wrong. A large part of the law deals with credit bureaus, which the law calls Sociedades de Información Crediticia (SIC).',
   },
+  rights: [
+    { es: 'Puede pedirle su reporte al buró de crédito gratis cuatro veces al año, y se lo tienen que dar en 5 días hábiles.', en: 'You can ask the credit bureau for your report free four times a year, and they must give it to you within 5 working days.' },
+    { es: 'Si un dato suyo está mal, tienen que corregirlo en 10 días hábiles después de comprobarlo, sin cobrarle nada.', en: 'If your data is wrong, they must fix it within 10 working days after checking, without charging you.' },
+    { es: 'Una deuda no puede salir en el buró más de 48 meses.', en: 'A debt can’t show on the credit bureau for more than 48 months.' },
+    { es: 'Si usted fue fiador, el atraso del deudor no puede salir en su reporte ni bajarle el puntaje.', en: 'If you were a guarantor, the borrower’s late payments can’t show on your report or lower your score.' },
+    { es: 'Nadie puede usar ni pasarle a otro sus datos sin su permiso, salvo las excepciones de la ley.', en: 'Nobody can use or pass on your data without your permission, except in the cases the law allows.' },
+    { es: 'Si el mal uso de sus datos le hizo daño, tiene derecho a que le paguen ese daño.', en: 'If misuse of your data harmed you, you have the right to be paid for that harm.' },
+  ],
+  duties: [
+    { es: 'Para reclamar al buró, tiene que hacerlo por escrito, diciendo qué dato está mal y con copia de sus pruebas.', en: 'To complain to the credit bureau, you must do it in writing, saying which data is wrong, with copies of your proof.' },
+    { es: 'Después del trámite ante el buró, tiene 10 días hábiles para ir al tribunal.', en: 'After the complaint process with the bureau, you have 10 working days to go to court.' },
+    { es: 'Quien meta datos falsos a sabiendas o entre sin permiso a una base de datos puede pagar una multa de 10 a 50 salarios mínimos.', en: 'Anyone who knowingly enters false data or breaks into a database can be fined 10 to 50 minimum wages.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué protege esta ley?', en: 'What does this law protect?' },
@@ -57,8 +70,8 @@ module.exports = {
     {
       h: { es: '¿Qué no puede guardar el buró?', en: 'What may the credit bureau not keep?' },
       p: {
-        es: 'La ley prohíbe a los burós guardar o mostrar los saldos y movimientos de sus cuentas corrientes y de ahorro, sus certificados de depósito, ni nada sobre su vida sentimental, su salud física o mental, su religión, sus ideas políticas o su orientación sexual.\n\nLos datos más delicados en general (opiniones políticas, religión, salud, vida sexual, afiliación sindical) solo se pueden usar con su permiso expreso y por escrito, salvo las excepciones que la ley señala.',
-        en: 'The law forbids credit bureaus from keeping or showing the balances and movements of your current and savings accounts, your certificates of deposit, or anything about your love life, your physical or mental health, your religion, your political views or your sexual orientation.\n\nThe most sensitive data in general (political opinions, religion, health, sex life, union membership) may only be used with your express written consent, except in the cases the law lists.',
+        es: 'Hay cosas que el buró no puede guardar ni mostrar. No puede mostrar los saldos ni los movimientos de sus cuentas corrientes y de ahorro. Tampoco sus certificados de depósito. Y nada de su vida de pareja, su salud del cuerpo o de la mente, su religión, sus ideas políticas o su orientación sexual.\n\nHay datos que son más delicados: lo que usted piensa de política, su religión, su salud, su vida sexual o si está en un sindicato. Esos datos solo se pueden usar si usted da su permiso claro y por escrito, salvo las excepciones que dice la ley.',
+        en: 'There are things the credit bureau can’t keep or show. It can’t show the balances or movements of your current and savings accounts. Nor your certificates of deposit. And nothing about your love life, your physical or mental health, your religion, your political views or your sexual orientation.\n\nSome data is more sensitive: your political opinions, your religion, your health, your sex life or whether you are in a union. That data can only be used with your clear, written permission, except in the cases the law names.',
       },
     },
     {

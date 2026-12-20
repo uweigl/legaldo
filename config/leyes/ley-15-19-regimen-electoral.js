@@ -24,6 +24,11 @@ module.exports = {
     es: 'La Ley 15-19 fue la ley electoral dominicana desde febrero de 2019. En febrero de 2023 la derogó la Ley 20-23, que es la que rige hoy las elecciones, la cédula y el trabajo de la Junta Central Electoral. Si usted encontró una referencia a la 15-19 en un documento viejo, lea la Ley 20-23.',
     en: 'Law 15-19 was the Dominican electoral law from February 2019. In February 2023 it was repealed by Law 20-23, which now governs elections, the cédula (national ID) and the work of the Junta Central Electoral. If you find a reference to 15-19 in an old document, read Law 20-23 instead.',
   },
+  rights: [
+    { es: 'Hoy sus reglas para votar, la cédula y la Junta Central Electoral están en la Ley 20-23, no en esta: vea esa página.', en: 'Today your rules on voting, the ID card and the Central Electoral Board are in Law 20-23, not this one: see that page.' },
+    { es: 'Si tiene un caso que empezó con la ley vieja y siguió con la nueva, un abogado de Juris puede revisar qué regla le toca.', en: 'If you have a case that began under the old law and continued under the new one, a Juris lawyer can check which rule applies.' },
+  ],
+  duties: [],
   parts: [
     {
       h: { es: '¿Todavía sirve la Ley 15-19?', en: 'Is Law 15-19 still valid?' },

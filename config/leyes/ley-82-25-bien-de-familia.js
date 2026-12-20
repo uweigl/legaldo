@@ -24,6 +24,19 @@ module.exports = {
     es: 'El bien de familia es un candado que la ley le pone a un inmueble para que la familia no se quede sin techo. Mientras dure, esa casa o ese terreno no se puede vender ni embargar. La Ley 82-25, de agosto de 2025, junta en una sola ley las reglas para ponerle ese candado, para renunciar a él y para quitarlo de las viviendas que entregó el Estado.',
     en: 'A "bien de familia" is a padlock the law puts on a property so the family is not left without a roof. While it lasts, that house or land cannot be sold or seized. Law 82-25 of August 2025 brings together in one law the rules to put that padlock on, to give it up, and to remove it from homes handed out by the State.',
   },
+  rights: [
+    { es: 'Puede proteger su casa o su finca como bien de familia: así nadie la puede embargar ni usted venderla mientras dure.', en: 'You can protect your house or farm as family property: then nobody can seize it, nor can you sell it, while it lasts.' },
+    { es: 'Puede hacerlo para usted o a favor de sus hijos, nietos, padres, hermanos, su esposa o esposo, o su pareja.', en: 'You can do it for yourself or for your children, grandchildren, parents, siblings, spouse or partner.' },
+    { es: 'Ponerlo o quitarlo no paga impuestos; solo la tasa del Registro de Títulos.', en: 'Setting it up or removing it pays no taxes; only the Title Registry fee.' },
+    { es: 'Si su casa del Estado tiene la nota, puede pedir que se la quiten si se muda, si hay enfermedad grave o una pobreza muy dura.', en: 'If your State-built house carries the note, you can ask to have it removed if you move, if there is serious illness or very hard poverty.' },
+    { es: 'Si usted mismo lo puso, puede renunciar ante notario y llevar el acto al Registro de Títulos.', en: 'If you set it up yourself, you can give it up before a notary and take the deed to the Title Registry.' },
+  ],
+  duties: [
+    { es: 'Para ponerlo, la propiedad tiene que estar libre de hipotecas y cargas, y ser toda suya (o de usted y su pareja, de acuerdo los dos).', en: 'To set it up, the property must be free of mortgages and charges, and be all yours (or yours and your partner’s, both agreeing).' },
+    { es: 'Solo se hace sobre un inmueble, y no puede usarse para hacerle trampa a quien usted le debe.', en: 'It covers only one property, and it cannot be used to cheat the people you owe.' },
+    { es: 'Mientras tenga la nota, no puede usar la casa como garantía de un préstamo.', en: 'While it carries the note, you cannot use the house as security for a loan.' },
+    { es: 'Si debe impuestos, mantenimiento del condominio o pensión de alimentos, un juez puede quitar la protección.', en: 'If you owe taxes, condominium fees or child support, a judge can remove the protection.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un bien de familia?', en: 'What is a "bien de familia"?' },

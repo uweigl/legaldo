@@ -24,6 +24,20 @@ module.exports = {
     es: "La Ley 171-07 invita a los jubilados y a las personas que viven de rentas del exterior a mudarse a la República Dominicana. Les da una vía rápida para la residencia y varias rebajas de impuestos sobre su casa, su carro, su mudanza y su pensión. Sirve tanto para extranjeros como para dominicanos que vivieron fuera.",
     en: "Law 171-07 invites retirees and people who live on income from abroad to move to the Dominican Republic. It gives them a fast track to residence and several tax breaks on their home, car, household goods and pension. It covers foreigners and also Dominicans who lived abroad.",
   },
+  rights: [
+    { es: 'Si cobra una pensión del exterior de al menos US$1,500 al mes, puede venir a vivir al país con residencia por esta ley.', en: 'If you get a pension from abroad of at least US$1,500 a month, you can come to live here with residence under this law.' },
+    { es: 'Migración debe aprobar su tarjeta de residencia en un máximo de 45 días laborables, si todo está bien.', en: 'Migration must approve your residence card within 45 working days at most, if everything is in order.' },
+    { es: 'Su pensión o renta declarada no paga impuesto sobre la renta, y la primera casa que compre no paga impuesto de transferencia.', en: 'Your declared pension or income pays no income tax, and the first home you buy pays no transfer tax.' },
+    { es: 'Puede traer su mudanza y las herramientas de su oficio sin pagar aranceles, y tiene una rebaja para importar un carro.', en: 'You can bring your household goods and work tools without paying duties, and you get a discount to import a car.' },
+    { es: 'Si es dominicano y vivió por lo menos diez años fuera, también le tocan estos beneficios.', en: 'If you are Dominican and lived at least ten years abroad, these benefits also apply to you.' },
+    { es: 'Puede trabajar con salario aquí, pagando los impuestos de ese salario como cualquier empleado.', en: 'You can work for a wage here, paying the taxes on that wage like any employee.' },
+  ],
+  duties: [
+    { es: 'Para renovar la residencia, tiene que probar que la pensión o la renta se recibió en el país.', en: 'To renew your residence, you must prove the pension or income was received in the country.' },
+    { es: 'Antes de usar las exenciones, debe tramitarlas en el Ministerio de Hacienda, y la pensión igual se declara cada año.', en: 'Before using the exemptions, you must process them at the Ministry of Finance, and the pension is still declared every year.' },
+    { es: 'No puede vender ni traspasar el carro en cinco años sin pagar la diferencia de impuestos.', en: 'You can’t sell or transfer the car within five years without paying the tax difference.' },
+    { es: 'Si da información falsa para aprovecharse, paga una multa del doble de los impuestos que debía.', en: 'If you give false information to take advantage, you pay a fine of double the taxes you owed.' },
+  ],
   parts: [
     {
       h: { es: "¿A quién le sirve esta ley?", en: "Who is this law for?" },

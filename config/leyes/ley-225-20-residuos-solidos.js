@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley 225-20 es la ley de la basura. Dice quién se encarga de recogerla, qué tiene que hacer usted con la suya, qué está prohibido (como quemarla o tirarla en la cañada) y quién multa. Busca que el país deje los vertederos a cielo abierto y aproveche lo que se puede reciclar.',
     en: 'Law 225-20 is the rubbish law. It says who must collect waste, what you must do with yours, what is forbidden (such as burning it or dumping it in a ravine) and who issues fines. It aims to end open-air dumps and make use of what can be recycled.',
   },
+  rights: [
+    { es: 'Tiene derecho a que el ayuntamiento le recoja la basura de forma accesible, periódica y eficiente.', en: 'You have the right to have the town council collect your rubbish in an accessible, regular and efficient way.' },
+    { es: 'Si su comunidad no tiene recogida, puede reclamarla al ayuntamiento: la ley está de su lado.', en: 'If your community has no collection, you can demand it from the town council: the law is on your side.' },
+    { es: 'Lo que el ayuntamiento le cobra por la basura solo se puede usar en el servicio de basura.', en: 'What the council charges you for rubbish can only be spent on the rubbish service.' },
+    { es: 'Si le ponen una multa, se la tienen que notificar por alguacil, y usted puede recurrirla.', en: 'If you are fined, you must be served notice by a bailiff, and you can appeal it.' },
+  ],
+  duties: [
+    { es: 'No puede quemar basura a cielo abierto, ni en el patio ni en la finca.', en: 'You can’t burn rubbish in the open, not in the yard and not on the farm.' },
+    { es: 'No puede tirar basura ni escombros en la calle, la cañada, el río, el mar o un solar baldío.', en: 'You can’t dump rubbish or rubble in the street, a gully, a river, the sea or an empty lot.' },
+    { es: 'Debe separar su basura en orgánica e inorgánica y sacarla en el horario que diga el ayuntamiento.', en: 'You must separate your rubbish into organic and inorganic and put it out at the times the council sets.' },
+    { es: 'Debe pagarle al ayuntamiento por la recogida de la basura.', en: 'You must pay the town council for rubbish collection.' },
+    { es: 'Si su perro u otro animal ensucia, la responsabilidad es suya.', en: 'If your dog or other animal makes a mess, you are responsible.' },
+    { es: 'Tirar basura en la calle se multa hasta con 50 salarios mínimos, y además tiene que limpiar.', en: 'Dumping rubbish in the street can be fined up to 50 minimum wages, and you also have to clean up.' },
+  ],
   parts: [
     {
       h: { es: '¿Puedo quemar la basura en el patio?', en: 'Can I burn rubbish in my yard?' },
@@ -50,8 +64,8 @@ module.exports = {
     {
       h: { es: '¿Qué tiene que hacer el ayuntamiento?', en: 'What must the town council do?' },
       p: {
-        es: 'Los ayuntamientos y las juntas de distritos municipales son los responsables de que en su territorio haya recogida de basura accesible, periódica y eficiente para todos los habitantes, separada por tipos. También deben barrer calles y espacios públicos y limpiar cunetas, ríos y playas cuando les toque.\n\nAdemás deben tener un plan municipal de residuos, aprobar ordenanzas (reglas del municipio), hacer campañas para enseñar a separar, organizar a los recicladores de base (los que recogen material para reciclar) y cobrar la tasa por el servicio. Lo que cobran por la basura solo se puede usar en el servicio de basura.\n\nSi su comunidad no tiene recogida, la ley está de su lado para reclamarla al ayuntamiento.',
-        en: 'Town councils and municipal district boards are responsible for making sure everyone in their territory has accessible, regular and efficient rubbish collection, sorted by type. They must also sweep streets and public spaces and clean gutters, rivers and beaches where it falls to them.\n\nThey must also have a municipal waste plan, pass local ordinances, run campaigns teaching people to sort, organise grassroots recyclers (the people who collect material for recycling) and charge the service fee. What they collect for rubbish may only be spent on the rubbish service.\n\nIf your community has no collection, the law is on your side when you ask the council for it.',
+        es: 'Los ayuntamientos y las juntas de distritos municipales responden por la basura en su territorio. Tienen que darle a todo el mundo una recogida fácil de usar, que pase seguido y que funcione bien, separada por tipos. También deben barrer las calles y los espacios públicos. Y limpiar cunetas, ríos y playas cuando les toque.\n\nAdemás deben tener un plan municipal de basura. Deben aprobar ordenanzas, que son las reglas del municipio. Deben hacer campañas para enseñar a separar. Deben organizar a los recicladores de base, los que recogen material para reciclar. Y deben cobrar la tasa por el servicio. Lo que cobran por la basura solo se puede usar en el servicio de basura.\n\nSi su comunidad no tiene recogida, la ley está de su lado para reclamarla al ayuntamiento.',
+        en: 'Town councils and municipal district boards are responsible for rubbish in their area. They must give everyone a collection that is easy to use, comes often and works well, separated by type. They must also sweep streets and public spaces. And clean ditches, rivers and beaches when it is their job.\n\nThey must also have a municipal waste plan. They must pass ordinances, which are the municipality’s rules. They must run campaigns to teach people to separate. They must organise grassroots recyclers, the people who collect material for recycling. And they must charge the fee for the service. What they charge for rubbish can only be used for the rubbish service.\n\nIf your community has no collection, the law is on your side to demand it from the town council.',
       },
     },
     {

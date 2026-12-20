@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 253-12 fue la gran reforma fiscal de 2012. No es un código nuevo: es una ley que cambió muchos artículos del Código Tributario y de otras leyes para que el Estado cobrara más, después de que la Estrategia Nacional de Desarrollo pidiera un pacto fiscal. Muchas de sus reglas todavía se sienten en el bolsillo de todo el mundo.',
     en: 'Law 253-12 was the big tax reform of 2012. It is not a new code: it is a law that changed many articles of the Tax Code and other laws so the State would collect more, after the National Development Strategy called for a fiscal pact. Many of its rules are still felt in everyone\'s pocket.',
   },
+  rights: [
+    { es: 'Si el banco le retiene el 10 % de los intereses, ese es pago único: no tiene que hacer nada más.', en: 'If the bank withholds 10% of your interest, that is a final payment: you don’t have to do anything else.' },
+    { es: 'Si gana poco, puede declarar para pedir que le devuelvan lo que el banco le retuvo de los intereses.', en: 'If you earn little, you can file a return to ask for the interest withheld by the bank to be refunded.' },
+    { es: 'Si alquila a una empresa, el 15 % que le retienen es hoy pago único y definitivo (Ley 30-26).', en: 'If you rent to a company, the 15% withheld is now a final payment (Law 30-26).' },
+  ],
+  duties: [
+    { es: 'Si tiene un negocio de venta al detalle, bar o restaurante que compra más de RD$50,000 al mes, paga RD$12,000 al año.', en: 'If you have a retail shop, bar or restaurant that buys over RD$50,000 a month, you pay RD$12,000 a year.' },
+    { es: 'Si tiene una banca de lotería, necesita licencia de Hacienda, y no la puede mudar sin permiso.', en: 'If you run a lottery outlet, you need a licence from the Finance Ministry, and you can’t move it without permission.' },
+    { es: 'Si su empresa paga alquiler a una persona u honorarios a un profesional independiente, debe retener el 15 % (Ley 30-26).', en: 'If your company pays rent to a person or fees to a self-employed professional, it must withhold 15% (Law 30-26).' },
+    { es: 'Las compras por courier pagan sus impuestos, aunque sean de poco valor.', en: 'Courier purchases pay their taxes, even if they are of low value.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué se hizo esta ley?', en: 'Why was this law made?' },

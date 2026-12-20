@@ -24,6 +24,18 @@ module.exports = {
     es: 'La Ley 5879, del 27 de abril de 1962, es la ley de la reforma agraria: la que creó el Instituto Agrario Dominicano (IAD) para repartir tierra del Estado a familias campesinas. Si a usted o a sus padres les dieron una parcela del IAD, esta ley y las que la acompañan le dicen qué puede hacer con ella y qué no.',
     en: 'Law 5879 of 27 April 1962 is the agrarian reform law: it created the Dominican Agrarian Institute (IAD) to hand State land to farming families. If you or your parents were given an IAD parcel, this law and the laws around it say what you may and may not do with it.',
   },
+  rights: [
+    { es: 'Si el IAD le dio una parcela, es para que usted y su familia la trabajen.', en: 'If the IAD gave you a plot, it is for you and your family to work.' },
+    { es: 'Puede pedir el título definitivo de su parcela. Con él, su derecho queda registrado y protegido por el Estado.', en: 'You can ask for the final title to your plot. With it, your right is registered and protected by the State.' },
+    { es: 'Nadie le puede comprar, alquilar ni quitar por deuda su parcela: la ley lo prohíbe y eso protege a su familia.', en: 'Nobody can buy, rent or take your plot for a debt: the law forbids it, and that protects your family.' },
+    { es: 'Aunque el IAD se esté reorganizando, sus derechos como parcelero siguen en la ley.', en: 'Even while the IAD is being reorganised, your rights as a plot holder remain in the law.' },
+  ],
+  duties: [
+    { es: 'No puede vender, regalar, alquilar ni empeñar su parcela de la reforma agraria. Ese papel le puede traer problemas a los dos.', en: 'You cannot sell, give away, rent or pawn your land reform plot. That paper can bring trouble to both sides.' },
+    { es: 'Para pedir el título, reúna su cédula, los papeles del IAD y pruebas de que usted vive y trabaja la parcela.', en: 'To ask for the title, gather your ID card, your IAD papers and proof that you live on and work the plot.' },
+    { es: 'Si su título dice "bien de familia", pregunte antes de firmar cualquier cosa.', en: 'If your title says "family property", ask before you sign anything.' },
+    { es: 'En lomas con pendiente de 60 % o más no se ara: solo se siembran frutales y árboles de madera.', en: 'On slopes of 60 % or more you may not plough: only fruit and timber trees may be planted.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué sirve la reforma agraria?', en: 'What is the agrarian reform for?' },

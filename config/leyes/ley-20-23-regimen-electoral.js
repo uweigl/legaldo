@@ -24,6 +24,20 @@ module.exports = {
     es: 'Esta es la ley que organiza las elecciones en la República Dominicana. Dice cómo se vota, quién puede votar, qué hace la Junta Central Electoral (JCE) y cómo funciona la cédula. Sustituyó en 2023 a la Ley 15-19.',
     en: 'This is the law that organises elections in the Dominican Republic. It says how people vote, who may vote, what the Junta Central Electoral (JCE, the electoral board) does and how the cédula (national ID card) works. In 2023 it replaced Law 15-19.',
   },
+  rights: [
+    { es: 'Votar es su derecho, y nadie puede averiguar por quién votó usted.', en: 'Voting is your right, and nobody can find out who you voted for.' },
+    { es: 'El día de elecciones no es laborable; si tiene que trabajar, el patrón le da tiempo para votar sin descontarle.', en: 'Election day is a day off; if you must work, your employer gives you time to vote without docking your pay.' },
+    { es: 'Si tiene una discapacidad, es adulto mayor o está embarazada, tiene preferencia en la fila.', en: 'If you have a disability, are elderly or pregnant, you go first in the queue.' },
+    { es: 'Si no puede votar solo, puede entrar con una persona de su confianza, con permiso del presidente del colegio.', en: 'If you can’t vote alone, you can go in with someone you trust, with the polling station chair’s permission.' },
+    { es: 'Si vive fuera, puede votar para presidente y para los diputados del exterior.', en: 'If you live abroad, you can vote for president and for the overseas deputies.' },
+    { es: 'Si no lo dejan votar, puede pedir amparo ante cualquier juez o junta electoral, por escrito o de palabra.', en: 'If you are stopped from voting, you can ask for protection from any judge or electoral board, in writing or by word of mouth.' },
+  ],
+  duties: [
+    { es: 'Usted debe sacar su cédula y presentarla para votar; sin ella no puede votar.', en: 'You must get your ID card and show it to vote; without it you can’t vote.' },
+    { es: 'Si se casa, se divorcia o cambia de nombre, tiene que llevar su cédula al centro de cedulación.', en: 'If you marry, divorce or change your name, you must take your ID card to the ID centre.' },
+    { es: 'Si va a mudar su voto, hágalo con tiempo: la inscripción se cierra 120 días antes de las elecciones.', en: 'If you are moving where you vote, do it early: registration closes 120 days before the elections.' },
+    { es: 'No puede enseñar su boleta: el voto secreto también es un deber.', en: 'You can’t show your ballot: the secret vote is also a duty.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es la Junta Central Electoral?', en: 'What is the Junta Central Electoral?' },
@@ -64,16 +78,16 @@ module.exports = {
     {
       h: { es: '¿Y si vivo en el extranjero?', en: 'What if I live abroad?' },
       p: {
-        es: 'Los dominicanos que viven fuera pueden votar para presidente y vicepresidente y para los diputados que representan a la comunidad dominicana en el exterior. Para eso necesita su cédula de identidad y electoral y estar inscrito en el Registro de Electores Residentes en el Exterior. Esa inscripción es voluntaria y se hace presentando la cédula.\n\nSi usted tiene otra nacionalidad, también puede votar, siempre que cumpla los requisitos y el país de su otra nacionalidad no lo prohíba.',
-        en: 'Dominicans living abroad may vote for president and vice president and for the deputies who represent the Dominican community abroad. You need your cédula de identidad y electoral and to be on the Register of Voters Residing Abroad. Registration is voluntary and done by presenting your cédula.\n\nIf you hold another nationality, you may vote too, as long as you meet the requirements and the country of your other nationality does not forbid it.',
+        es: 'Si usted vive fuera del país, también puede votar. Vota para presidente y vicepresidente. Y vota para los diputados que representan a los dominicanos en el exterior. Para eso necesita dos cosas: su cédula de identidad y electoral, y estar inscrito en el Registro de Electores Residentes en el Exterior. Inscribirse es voluntario. Solo hay que presentar la cédula.\n\nSi usted tiene otra nacionalidad, también puede votar. Debe cumplir los requisitos, y el país de su otra nacionalidad no se lo debe prohibir.',
+        en: 'If you live outside the country, you can still vote. You vote for president and vice-president. And you vote for the deputies who represent Dominicans abroad. For that you need two things: your identity and electoral card, and to be registered in the Register of Voters Living Abroad. Registering is voluntary. You only need to show your card.\n\nIf you have another nationality, you can vote too. You must meet the requirements, and the country of your other nationality must not forbid it.',
       },
       art: 'viaje',
     },
     {
       h: { es: '¿Qué hago si no me dejan votar?', en: 'What can I do if I am prevented from voting?' },
       p: {
-        es: 'Si a usted le impiden votar o le violan sus derechos, su libertad o su seguridad durante la elección, puede pedir amparo (una protección rápida) por usted mismo o por medio de otra persona, por escrito o de palabra, ante cualquier juez o autoridad, y en especial ante las juntas electorales o el Tribunal Superior Electoral.\n\nLa ley también castiga los delitos electorales, y creó una Procuraduría Especializada, dentro de la Procuraduría General de la República, para investigarlos y perseguirlos.',
-        en: 'If you are prevented from voting or your rights, liberty or safety are violated during the election, you may seek amparo (fast protection) yourself or through someone else, in writing or orally, before any judge or authority, and especially before the electoral boards or the Tribunal Superior Electoral (electoral court).\n\nThe law also punishes electoral offences, and created a Specialised Prosecutor\'s Office, within the Attorney General\'s Office, to investigate and prosecute them.',
+        es: '¿Le impidieron votar? ¿Le violaron sus derechos, su libertad o su seguridad durante la elección? Entonces puede pedir amparo, que es una protección rápida. Lo puede pedir usted mismo o por medio de otra persona. Puede ser por escrito o de palabra. Puede ir ante cualquier juez o autoridad, y sobre todo ante las juntas electorales o el Tribunal Superior Electoral.\n\nLa ley también castiga los delitos en las elecciones. Para eso creó una Procuraduría Especializada, dentro de la Procuraduría General de la República. Ella investiga y persigue esos delitos.',
+        en: 'Were you stopped from voting? Were your rights, freedom or safety violated during the election? Then you can ask for amparo, which is fast protection. You can ask for it yourself or through someone else. It can be in writing or by word of mouth. You can go to any judge or authority, and above all to the electoral boards or the Superior Electoral Court.\n\nThe law also punishes election crimes. For that it created a Specialised Prosecutor’s Office, within the Attorney General’s Office. It investigates and prosecutes those crimes.',
       },
       art: 'justicia',
     },

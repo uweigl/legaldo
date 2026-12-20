@@ -24,6 +24,22 @@ module.exports = {
     es: 'La Ley General de Electricidad organiza cómo se produce, se lleva y se vende la luz en el país. A usted le importa porque dice qué le debe la empresa distribuidora de su zona, cuándo le pueden cortar, cómo reclamar una factura y qué pasa si alguien se roba la corriente.',
     en: 'The General Electricity Law organises how power is generated, carried and sold in the Dominican Republic. It matters to you because it says what the distribution company in your area owes you, when it may cut you off, how to dispute a bill and what happens when someone steals power.',
   },
+  rights: [
+    { es: 'La empresa de luz tiene que darle servicio si usted lo pide, y compensarle la energía que no le dio por fallas.', en: 'The power company must serve you if you ask, and compensate you for power it failed to deliver.' },
+    { es: 'Puede poner su propio medidor dentro de su casa para comparar con lo que le facturan.', en: 'You can put your own meter inside your home to compare with what you are billed.' },
+    { es: 'Si le cortan por falta de pago y usted estaba al día, la empresa le debe el triple de su pago promedio del último año.', en: 'If they cut you off for non-payment and you were up to date, the company owes you three times your average monthly payment over the last year.' },
+    { es: 'Si teniendo medidor le cobran por promedio dos meses seguidos o más, la empresa le debe cuatro veces lo facturado así.', en: 'If you have a meter and they bill you by average two months in a row or more, the company owes you four times what it billed that way.' },
+    { es: 'Si la factura viene mal, puede reclamar en la distribuidora y, si no le resuelven, en Protecom.', en: 'If your bill is wrong, you can complain to the distributor and, if not solved, to Protecom.' },
+    { es: 'Por un acta de fraude sola no le pueden cortar: hace falta orden de un juez o decisión de la Superintendencia.', en: 'They can’t cut you off on a fraud report alone: it takes a court order or a decision of the Superintendency.' },
+  ],
+  duties: [
+    { es: 'Usted debe pagar la factura dentro de 30 días; si no, le pueden cortar, aunque diga que no le llegó.', en: 'You must pay your bill within 30 days; otherwise they can cut you off, even if you say it never arrived.' },
+    { es: 'Mientras reclama, pague el promedio de sus tres últimas facturas para que no le corten.', en: 'While you complain, pay the average of your last three bills so they don’t cut you off.' },
+    { es: 'Si no le resuelven en la distribuidora, tiene diez días laborables desde la respuesta para ir a Protecom.', en: 'If the distributor doesn’t solve it, you have ten working days from its answer to go to Protecom.' },
+    { es: 'Robarse la luz, tocar el medidor o reconectarse usted mismo es delito: en una casa, de tres a veinte días de cárcel o multa.', en: 'Stealing power, tampering with the meter or reconnecting yourself is a crime: for a home, three to twenty days in jail or a fine.' },
+    { es: 'No construya debajo de las líneas de alta tensión: esa franja es una servidumbre y construir ahí se castiga.', en: 'Don’t build under high-voltage lines: that strip is an easement and building there is punished.' },
+    { es: 'Comprar cables o piezas eléctricas sin factura que diga de dónde salieron ya se toma como culpa.', en: 'Buying cables or electrical parts without an invoice showing where they came from already counts as guilt.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué le debe la empresa de luz?', en: 'What does the power company owe you?' },

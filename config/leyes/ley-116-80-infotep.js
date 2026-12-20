@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 116 de 1980 creó el INFOTEP, el instituto que enseña oficios y técnicas a los trabajadores y a los jóvenes que quieren aprender uno: mecánica, cocina, electricidad, costura y mucho más. Lo pagan en gran parte las empresas, con un aporte sobre lo que pagan de sueldo, y lo dirigen juntos el Estado, los patronos y los trabajadores.',
     en: 'Law 116 of 1980 created INFOTEP, the institute that teaches trades and technical skills to workers and to young people who want to learn one: mechanics, cooking, electrical work, sewing and much more. It is largely paid for by companies, through a contribution on the wages they pay, and it is run jointly by the State, employers and workers.',
   },
+  rights: [
+    { es: 'Puede aprender un oficio en el INFOTEP, mejorar el que tiene o aprender otro, tenga empleo o no.', en: 'You can learn a trade at INFOTEP, improve the one you have or learn a new one, whether or not you have a job.' },
+    { es: 'Si aprendió un oficio por su cuenta, puede buscar que el INFOTEP se lo certifique si pasa las pruebas de nivel.', en: 'If you learned a trade on your own, you can seek an INFOTEP certificate if you pass the level tests.' },
+    { es: 'El 1% para el INFOTEP lo paga el patrón: no se lo descuentan de su sueldo.', en: 'The 1% for INFOTEP is paid by the employer: it isn’t taken from your wages.' },
+    { es: 'Si es patrón, el INFOTEP le da un comprobante para deducir sus aportes en sus cuentas de impuestos.', en: 'If you are an employer, INFOTEP gives you a receipt so you can deduct your contributions in your tax accounts.' },
+  ],
+  duties: [
+    { es: 'Si es patrón, debe pagar cada mes al INFOTEP el 1% de los sueldos fijos de su nómina.', en: 'If you are an employer, you must pay INFOTEP 1% of your fixed payroll every month.' },
+    { es: 'Si no paga ese aporte, la ley castiga con multa, prisión o las dos.', en: 'If you don’t pay that contribution, the law punishes it with a fine, prison or both.' },
+    { es: 'Como trabajador, aporta el 0.5% de su bonificación, una vez al año; el patrón se lo retiene y lo entrega.', en: 'As a worker, you give 0.5% of your bonus once a year; the employer withholds it and pays it in.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el INFOTEP?', en: 'What is INFOTEP?' },

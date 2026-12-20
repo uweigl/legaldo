@@ -25,6 +25,20 @@ module.exports = {
     es: 'Esta ley creó el Sistema Dominicano de Seguridad Social. Es la que hace que, cuando usted trabaja con un patrón, una parte de su sueldo y otra parte que pone el patrón vayan a su pensión, a su seguro de salud y a un seguro por si se accidenta en el trabajo. También tiene un camino para el que trabaja por su cuenta y para el que no tiene con qué pagar.',
     en: 'This law created the Dominican Social Security System. It is the reason why, when you work for an employer, part of your pay and a larger part from the employer go to your pension, your health insurance and an insurance in case you are hurt at work. It also has a route for self-employed people and for those who cannot afford to pay.',
   },
+  rights: [
+    { es: 'Si trabaja con un patrón, le toca pensión, seguro de salud para su familia y seguro por accidentes de trabajo.', en: 'If you work for an employer, you get a pension, family health insurance and work-accident insurance.' },
+    { es: 'El patrón paga el 70 % de su pensión y su salud, y el seguro de accidentes de trabajo completo.', en: 'Your employer pays 70 % of your pension and health insurance, and all of the work-accident insurance.' },
+    { es: 'Usted escoge su AFP y su ARS, y puede cambiarse una vez al año avisando con 30 días. Ninguna ARS lo puede rechazar.', en: 'You choose your pension fund and health insurer, and can switch once a year with 30 days’ notice. No insurer can turn you down.' },
+    { es: 'Puede pensionarse a los 60 años con 360 meses cotizados, o a los 55 si juntó lo suficiente.', en: 'You can retire at 60 with 360 months of contributions, or at 55 if you have saved enough.' },
+    { es: 'Si se accidenta trabajando, lo cubren aunque el patrón esté atrasado en pagar. También en el camino de ida y vuelta.', en: 'If you are hurt at work, you are covered even if your employer is behind on payments. On the way to and from work too.' },
+    { es: 'Si trabaja por su cuenta, ganando poco, o no tiene trabajo, hay caminos donde el Estado paga o ayuda.', en: 'If you work for yourself, earn little or have no job, there are schemes where the State pays or helps.' },
+  ],
+  duties: [
+    { es: 'Si es patrón, tiene que inscribir a sus trabajadores, reportar el sueldo real y pagar en los primeros tres días hábiles del mes.', en: 'If you are an employer, you must register your workers, report their real pay and pay within the first three working days of the month.' },
+    { es: 'Si el patrón no lo inscribe y por eso usted pierde lo que le toca, él le debe responder por los daños.', en: 'If your employer doesn’t register you and you lose benefits because of it, they owe you for the harm.' },
+    { es: 'Tiene cinco años desde el accidente de trabajo para reclamar ese seguro. Después ya no se puede.', en: 'You have five years from a work accident to claim that insurance. After that you can’t.' },
+    { es: 'En el trabajo, usted debe seguir las reglas de seguridad.', en: 'At work, you must follow the safety rules.' },
+  ],
   parts: [
     {
       h: { es: '¿Quién entra en la seguridad social?', en: 'Who is covered by social security?' },

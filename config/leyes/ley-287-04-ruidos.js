@@ -24,6 +24,20 @@ module.exports = {
     es: 'La Ley 287-04 es la ley contra el ruido que hace daño o que molesta. Con los cambios de la Ley 90-19, el ruido de más es un delito ambiental: el colmado con la música a todo volumen, el carro con bocinas o la fiesta que no termina pueden recibir multas, y si repiten, cierre y hasta cárcel. Cualquier persona puede denunciar.',
     en: 'Law 287-04 is the law against harmful or disturbing noise. With the changes made by Law 90-19, excessive noise is an environmental offence: the colmado with music at full blast, the car with loudspeakers or the party that never ends can be fined and, if they do it again, closed down and even jailed. Anyone can report it.',
   },
+  rights: [
+    { es: 'Tiene derecho a vivir sin ruido que le haga daño o lo moleste, venga de donde venga.', en: 'You have the right to live without noise that harms or bothers you, wherever it comes from.' },
+    { es: 'Puede denunciar el ruido ante la Procuraduría de Medio Ambiente, el Departamento Anti Ruidos de la Policía o llamando al 9-1-1.', en: 'You can report noise to the Environment Prosecutor, the Police Anti-Noise Department, or by calling 9-1-1.' },
+    { es: 'Puede pedir que paren un ruido, y la autoridad debe actuar de inmediato, aunque el ruido esté dentro del límite.', en: 'You can ask for a noise to be stopped, and the authorities must act at once, even if it is within the limit.' },
+    { es: 'Cerca de hospitales, escuelas, iglesias y casas hay zonas de tranquilidad: ahí el ruido cuesta de 10 a 30 salarios mínimos.', en: 'Near hospitals, schools, churches and homes there are quiet zones: noise there costs 10 to 30 minimum wages.' },
+    { es: 'Si la policía se lleva un equipo o un vehículo, debe darle al dueño una copia del acta.', en: 'If the police take equipment or a vehicle, they must give the owner a copy of the report.' },
+  ],
+  duties: [
+    { es: 'En su casa, baje la música si le dan un aviso; si sigue, la multa es de 2 a 10 salarios mínimos.', en: 'At home, turn the music down if you are warned; if it goes on, the fine is 2 to 10 minimum wages.' },
+    { es: 'Si tiene colmado, bar o negocio, no se pase de ruido: la multa va de 3 a 20 salarios mínimos.', en: 'If you run a colmado, bar or business, keep the noise down: the fine is 3 to 20 minimum wages.' },
+    { es: 'Si el negocio repite, la multa es el doble, puede haber cárcel de 1 a 3 años y cierre del negocio.', en: 'If the business does it again, the fine doubles, and there can be 1 to 3 years in prison and closure.' },
+    { es: 'No ande con bocinas, música alterada o sin silenciador en el carro: multa de 5 a 30 salarios mínimos.', en: 'Don’t drive with loudspeakers, modified sound systems or no muffler: a fine of 5 to 30 minimum wages.' },
+    { es: 'Para una fiesta del pueblo con más volumen, hay que pedirlo en el ayuntamiento, con la no objeción de Medio Ambiente.', en: 'For a town festival with louder music, you must ask the town council, with Environment’s no-objection certificate.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué ruido prohíbe la ley?', en: 'What noise does the law forbid?' },

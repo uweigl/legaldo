@@ -24,6 +24,21 @@ module.exports = {
     es: 'El Código Tributario es la ley madre de los impuestos internos del país. Dice quién tiene que pagar, cómo se declara, qué pasa si uno se atrasa y cómo defenderse si la DGII (Dirección General de Impuestos Internos) le cobra algo que usted cree que no debe. En 2026 la Ley 30-26 le hizo cambios importantes.',
     en: 'The Tax Code is the main law for the country\'s internal taxes. It says who must pay, how to file, what happens if you pay late and how to defend yourself if the DGII (the tax office) charges you something you believe you do not owe. In 2026 Law 30-26 made important changes to it.',
   },
+  rights: [
+    { es: 'Sacar el RNC como persona física es gratis, por la Oficina Virtual o en una oficina de la DGII.', en: 'Getting your RNC as an individual is free, online or at a DGII office.' },
+    { es: 'Si no está de acuerdo con lo que la DGII le cobra, puede pedir una reconsideración por escrito.', en: 'If you disagree with what the DGII charges you, you can ask in writing for reconsideration.' },
+    { es: 'Mientras se decide su reconsideración, no tiene que pagar el impuesto ni los recargos que está discutiendo.', en: 'While your reconsideration is being decided, you don’t have to pay the disputed tax or surcharges.' },
+    { es: 'Si debe, puede hacer un acuerdo de pago: paga el 15% de una vez y el resto en cuotas, por lo general hasta 12 meses.', en: 'If you owe, you can make a payment plan: pay 15% up front and the rest in instalments, usually up to 12 months.' },
+    { es: 'Si usted mismo corrige un atraso antes de que lo llamen, le rebajan el 90% del recargo.', en: 'If you fix a late filing yourself before they call you, 90% of the surcharge is waived.' },
+  ],
+  duties: [
+    { es: 'Si hace negocios, tiene que inscribirse en el RNC dentro de dos meses de empezar.', en: 'If you do business, you must register for an RNC within two months of starting.' },
+    { es: 'Tiene que dar facturas con comprobante fiscal y guardar libros y recibos por diez años.', en: 'You must give invoices with a tax receipt number and keep books and receipts for ten years.' },
+    { es: 'El ITBIS que cobra no es suyo: debe declararlo y pagarlo cada mes, dentro de los primeros 20 días del mes siguiente.', en: 'The ITBIS you collect isn’t yours: you must file and pay it every month, within the first 20 days of the next month.' },
+    { es: 'Si no es asalariado, presente su declaración de renta (IR-1) a más tardar el 31 de marzo.', en: 'If you aren’t on a salary, file your income tax return (IR-1) by 31 March.' },
+    { es: 'Pagar tarde cuesta un recargo de 3% por mes, hasta el 100% del impuesto, más intereses.', en: 'Paying late costs a 3% surcharge per month, up to 100% of the tax, plus interest.' },
+    { es: 'No inscribirse, no declarar o no dar factura se castiga con multa de 5 a 30 salarios mínimos.', en: 'Not registering, not filing or not giving invoices is fined 5 to 30 minimum wages.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué trae este código?', en: 'What is in this code?' },

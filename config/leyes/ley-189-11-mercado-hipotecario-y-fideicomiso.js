@@ -24,6 +24,18 @@ module.exports = {
     es: 'Esta ley de 2011 trajo al país el fideicomiso, la figura que hoy usan muchos proyectos para vender apartamentos en planos. También creó beneficios para la vivienda de bajo costo, cuentas de ahorro para comprar casa y un camino más corto para que el banco cobre una hipoteca que no se paga.',
     en: 'This 2011 law brought the trust (fideicomiso) to the Dominican Republic, the tool many developers now use to sell apartments off plan. It also created benefits for low-cost housing, savings accounts to buy a home, and a shorter procedure for lenders to enforce an unpaid mortgage.',
   },
+  rights: [
+    { es: 'Si compra en planos con fideicomiso, el terreno y el dinero del proyecto quedan aparte de las otras deudas del constructor.', en: 'If you buy off-plan through a trust, the land and project money are kept apart from the builder’s other debts.' },
+    { es: 'Si compra su primera vivienda en un fideicomiso de bajo costo calificado, le toca un bono que le devuelve el ITBIS de la construcción.', en: 'If you buy your first home in an approved low-cost trust, you get a bonus that returns the ITBIS paid on building it.' },
+    { es: 'Esa primera vivienda de bajo costo no paga impuesto de transferencia al terminar de pagarla.', en: 'That first low-cost home pays no transfer tax once you finish paying for it.' },
+    { es: 'Puede pedir a su patrón que le descuente del sueldo para una cuenta de ahorro para la casa, hasta el 30 % del salario.', en: 'You can ask your employer to deduct part of your wage into a home savings account, up to 30% of your salary.' },
+    { es: 'El dinero de esa cuenta de ahorro para la casa no se puede embargar.', en: 'The money in that home savings account can’t be seized.' },
+  ],
+  duties: [
+    { es: 'Un fideicomiso de palabra no vale: tiene que hacerse por escrito ante notario o con firmas legalizadas.', en: 'A verbal trust is not valid: it must be done in writing before a notary or with notarised signatures.' },
+    { es: 'Si recibió el bono, no puede alquilar ni traspasar la vivienda en cinco años; si lo hace, devuelve el bono.', en: 'If you got the bonus, you can’t rent out or transfer the home for five years; if you do, you return the bonus.' },
+    { es: 'Si le llega un mandamiento de pago por la hipoteca y no paga todo en quince días, se convierte en embargo.', en: 'If you get a payment demand on your mortgage and don’t pay it all within fifteen days, it becomes a seizure.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es un fideicomiso, en palabras sencillas?', en: 'What is a trust, in plain words?' },

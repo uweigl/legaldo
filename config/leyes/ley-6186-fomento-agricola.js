@@ -24,6 +24,17 @@ module.exports = {
     es: 'La Ley 6186, del 12 de febrero de 1963, es la ley del Banco Agrícola de la República Dominicana: el banco del Estado que presta para sembrar, criar y vender lo que produce el campo. También tenía las reglas de la prenda agrícola, que desde 2020 pasaron a la Ley 45-20 de Garantías Mobiliarias.',
     en: 'Law 6186 of 12 February 1963 is the law of the Banco Agrícola de la República Dominicana: the State bank that lends to sow, raise livestock and sell what the countryside produces. It also held the rules of the farm pledge, which since 2020 are in Secured Transactions Law 45-20.',
   },
+  rights: [
+    { es: 'El Banco Agrícola está para prestarle al pequeño y mediano productor para sembrar, criar y vender lo que saca del campo.', en: 'The Agricultural Bank is there to lend to small and medium farmers to plant, raise animals and sell what the land gives.' },
+    { es: 'Puede pedir préstamos agrícolas, para animales y agroforestales, y abrir cuentas de ahorro y certificados.', en: 'You can ask for farming, livestock and agroforestry loans, and open savings accounts and certificates.' },
+    { es: 'Puede dejar su cosecha guardada como garantía de un préstamo mientras espera mejor precio.', en: 'You can leave your stored harvest as security for a loan while you wait for a better price.' },
+    { es: 'Puede dar su cosecha, su ganado o sus máquinas como garantía y seguir teniéndolos mientras paga.', en: 'You can pledge your harvest, livestock or machines as security and keep them while you pay.' },
+  ],
+  duties: [
+    { es: 'Antes de firmar un préstamo, lea qué bienes da en garantía y pregunte la tasa, las cuotas y qué pasa si se pierde la cosecha.', en: 'Before signing a loan, read what you are pledging and ask about the rate, the payments and what happens if the harvest is lost.' },
+    { es: 'Pida copia de todo lo que firme.', en: 'Ask for a copy of everything you sign.' },
+    { es: 'Si firmó una prenda antes de 2020, esa prenda tiene que pasarse al sistema electrónico de garantías.', en: 'If you signed a pledge before 2020, it has to be moved to the electronic security-interest system.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué es el Banco Agrícola y de dónde viene?', en: 'What is the Banco Agrícola and where does it come from?' },

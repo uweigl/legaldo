@@ -26,6 +26,16 @@ module.exports = {
     es: 'La Ley 368-22, promulgada el 22 de diciembre de 2022, pone orden en dónde se puede construir y para qué se puede usar cada pedazo de tierra en el país: casas, negocios, fábricas, hoteles, siembras o bosque. Manda a hacer planes de ordenamiento en los distintos niveles del Estado, desde el nacional hasta el municipal, y reemplazó el viejo sistema de uso de suelo de la Ley 6232 de 1963.',
     en: 'Law 368-22, enacted on 22 December 2022, sets the rules on where building is allowed and what each piece of land in the country may be used for: homes, shops, factories, hotels, crops or forest. It calls for planning schemes at the different levels of the State, from national to municipal, and replaced the old land-use system of Law 6232 of 1963.',
   },
+  rights: [
+    { es: 'Puede participar en las decisiones sobre el uso del suelo de su lugar.', en: 'You can take part in decisions about how land is used where you live.' },
+    { es: 'El permiso de uso de suelo lo da la Oficina de Planeamiento Urbano de la alcaldía, no los regidores.', en: 'The land-use permit comes from the town hall’s Urban Planning Office, not the councillors.' },
+    { es: 'El Gobierno central no le puede pasar por encima al ayuntamiento por el Consejo de Ministros para decidir el uso de suelo.', en: 'The central government can’t override the town council through the Council of Ministers to decide land use.' },
+  ],
+  duties: [
+    { es: 'Antes de construir o abrir algo, pida el permiso de uso de suelo en Planeamiento Urbano de su alcaldía.', en: 'Before building or opening something, ask for the land-use permit at your town hall’s Urban Planning Office.' },
+    { es: 'El uso de suelo no es la licencia de construcción: esa se pide aparte en el Ministerio de la Vivienda (MIVHED).', en: 'Land use isn’t the building licence: you ask for that separately at the Housing Ministry (MIVHED).' },
+    { es: 'Para un proyecto turístico hacen falta el permiso de uso de suelo del gobierno local y la no objeción de Turismo.', en: 'A tourism project needs the local land-use permit and the Tourism Ministry’s no-objection.' },
+  ],
   parts: [
     {
       h: { es: '¿Para qué sirve esta ley?', en: 'What is this law for?' },
@@ -45,7 +55,7 @@ module.exports = {
     {
       h: { es: '¿Y si mi municipio es pequeño?', en: 'What if my municipality is small?' },
       p: {
-        es: 'No todos los ayuntamientos ni distritos municipales manejan el uso de suelo por su cuenta. Según comentaristas que estudian la ley, su artículo 24 permite gestionar y autorizar el uso de suelo, a través de una Oficina de Planeamiento Urbano, a los ayuntamientos y juntas de distrito municipal de más de 15,000 habitantes.\n\nEl reglamento de la ley (Decreto 396-25, de julio de 2025) dice, según la prensa, que el ministerio a cargo certificará qué distritos municipales cumplen esas condiciones. Si usted vive en un distrito municipal pequeño, pregunte primero en su junta de distrito y luego en el ayuntamiento del municipio al que pertenece.',
+        es: 'No todos los ayuntamientos ni distritos municipales manejan el uso de suelo por su cuenta. Hay comentaristas que estudian la ley. Según ellos, su artículo 24 pone una condición: tener más de 15,000 habitantes. Los ayuntamientos y juntas de distrito municipal que pasan de ese número pueden manejar y autorizar el uso de suelo, a través de una Oficina de Planeamiento Urbano.\n\nEl reglamento de la ley es el Decreto 396-25, de julio de 2025. Según la prensa, dice que el ministerio a cargo va a certificar qué distritos municipales cumplen esas condiciones. Si usted vive en un distrito municipal pequeño, pregunte primero en su junta de distrito. Luego pregunte en el ayuntamiento del municipio al que pertenece.',
         en: 'Not every town hall or municipal district handles land use on its own. According to commentators who study the law, its article 24 lets town halls and municipal district boards of more than 15,000 inhabitants manage and authorise land use through an Urban Planning Office.\n\nThe law\'s regulation (Decree 396-25, July 2025) says, according to the press, that the ministry in charge will certify which municipal districts meet those conditions. If you live in a small municipal district, ask first at your district board and then at the town hall of the municipality it belongs to.',
       },
     },

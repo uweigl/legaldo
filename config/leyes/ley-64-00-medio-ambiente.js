@@ -24,6 +24,19 @@ module.exports = {
     es: 'La Ley 64-00, promulgada el 18 de agosto de 2000, es la ley general del medio ambiente: creó el hoy Ministerio de Medio Ambiente y Recursos Naturales y puso las reglas para cuidar el agua, el suelo, los bosques y el aire. Al que trabaja la tierra le toca de cerca: dice qué se puede sembrar en una loma, cuánto hay que dejar en la orilla del río y cuándo hace falta un permiso.',
     en: 'Law 64-00, enacted on 18 August 2000, is the general environment law: it created what is now the Ministry of Environment and Natural Resources and set the rules to protect water, soil, forests and air. It matters to anyone who farms: it says what may be grown on a hillside, how much to leave on a riverbank and when a permit is needed.',
   },
+  rights: [
+    { es: 'Tiene derecho a vivir en un ambiente sano.', en: 'You have the right to live in a healthy environment.' },
+    { es: 'Puede denunciar un daño al ambiente aunque no le haya tocado a su finca, en Medio Ambiente o en la Procuraduría del Medio Ambiente.', en: 'You can report harm to the environment even if it didn’t touch your land, to the Environment Ministry or the Environmental Prosecutor.' },
+    { es: 'Si le contaminaron el río o le tumbaron un árbol, puede reclamar que le reparen lo suyo.', en: 'If your river was polluted or your tree cut down, you can claim repair of what is yours.' },
+    { es: 'Puede aprovechar los árboles que sembró para vender madera, en cuencas medias y bajas y en suelos llanos.', en: 'You can harvest trees you planted to sell timber, in middle and lower watersheds and on flat land.' },
+  ],
+  duties: [
+    { es: 'Antes de empezar una obra o actividad que pueda dañar el ambiente, usted debe sacar el permiso o la licencia ambiental.', en: 'Before starting any work or activity that may harm the environment, you must get the environmental permit or licence.' },
+    { es: 'Debe dejar 30 metros sin tocar a cada lado de ríos y arroyos, y alrededor de lagos y presas.', en: 'You must leave 30 metres untouched on each side of rivers and streams, and around lakes and reservoirs.' },
+    { es: 'En lomas con pendiente de 60 % o más no se ara: solo frutales y árboles de madera.', en: 'On slopes of 60 % or more you may not plough: only fruit and timber trees.' },
+    { es: 'No puede tumbar bosque nativo ni tirar basura o escombros en los ríos.', en: 'You cannot cut down native forest or dump rubbish or rubble in rivers.' },
+    { es: 'Si daña el ambiente, la multa va de medio salario mínimo a tres mil, y tiene que reparar el daño.', en: 'If you harm the environment, the fine runs from half a minimum wage to three thousand, and you must repair the damage.' },
+  ],
   parts: [
     {
       h: { es: '¿Qué protege esta ley?', en: 'What does this law protect?' },

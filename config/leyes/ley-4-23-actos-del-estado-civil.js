@@ -25,6 +25,21 @@ module.exports = {
     es: 'Esta ley pone las reglas del registro civil, el lugar donde queda escrito que usted nació, se casó, se divorció o murió. Lo lleva la Junta Central Electoral (JCE) en sus oficialías del estado civil. La ley de 2023 reemplazó la vieja Ley 659 de 1944 y abrió la puerta al registro electrónico.',
     en: 'This law sets the rules of the civil register, where it is written that you were born, married, divorced or died. It is kept by the Junta Central Electoral (JCE, the electoral board) in its civil registry offices. The 2023 law replaced the old Law 659 of 1944 and opened the way to an electronic register.',
   },
+  rights: [
+    { es: 'Declarar a su bebé es gratis.', en: 'Registering your baby is free.' },
+    { es: 'Si se le pasó el plazo, no pierde el derecho: puede hacer la declaración tardía, y el acta no lo dice.', en: 'If you missed the deadline, you don’t lose the right: you can register late, and the certificate won’t say so.' },
+    { es: 'El hijo lleva el apellido del papá y el de la mamá, y a los 18 puede cambiar el orden una sola vez.', en: 'A child carries the father’s and the mother’s surnames, and at 18 can change the order once.' },
+    { es: 'Si el papá no reconoce al hijo, la madre lo puede demandar hasta que el hijo cumpla 18, y el hijo después en cualquier momento.', en: 'If the father won’t recognise the child, the mother can sue until the child turns 18, and the child at any time after.' },
+    { es: 'Las actas no pueden decir si un hijo nació dentro o fuera del matrimonio.', en: 'Certificates can’t say whether a child was born in or out of marriage.' },
+    { es: 'Si su acta tiene un error pequeño, la JCE lo corrige y debe contestarle en no más de 30 días.', en: 'If your certificate has a small mistake, the JCE fixes it and must answer within 30 days.' },
+  ],
+  duties: [
+    { es: 'Declare a su bebé dentro de los 180 días del parto.', en: 'Register your baby within 180 days of the birth.' },
+    { es: 'Si el parto fue en la casa sin médico, repórtelo al centro de salud más cercano para que le den el certificado de nacido vivo.', en: 'If the birth was at home without a doctor, report it to the nearest health centre to get the live birth certificate.' },
+    { es: 'Si usted es el papá y no está casado con la madre, tiene que ir en persona con su cédula para reconocer al hijo.', en: 'If you are the father and not married to the mother, you must go in person with your ID to recognise the child.' },
+    { es: 'Para casarse hay que tener 18 años cumplidos; antes, en ningún caso.', en: 'You must be 18 to marry; never before.' },
+    { es: 'Una muerte que no se declaró antes del entierro se declara dentro de los 60 días.', en: 'A death not registered before the burial must be registered within 60 days.' },
+  ],
   parts: [
     {
       h: { es: '¿Cuánto tiempo tengo para declarar a mi bebé?', en: 'How long do I have to register my baby?' },
