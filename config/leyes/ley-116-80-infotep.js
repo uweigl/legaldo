@@ -5,8 +5,8 @@ module.exports = {
   kind: 'ley',
   short: { es: 'Ley del INFOTEP (formación técnico profesional)', en: 'INFOTEP Law (vocational training)' },
   official: 'Ley núm. 116, que crea el Instituto Nacional de Formación Técnico Profesional (INFOTEP)',
-  date: null,
-  gaceta: null,
+  date: '1980-01-16',
+  gaceta: 'G. O. núm. 9522',
   status: {
     code: 'vigente',
     note: {
@@ -127,4 +127,5 @@ module.exports = {
     { name: 'Senado: proyecto aprobado en 2007 que modifica la Ley 116 del INFOTEP', url: 'https://memoriahistorica.senadord.gob.do/items/149eb104-c6f6-429a-8055-0bfc8a328002' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1980)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1980_Tomo1_1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1980 (páginas 238–257 del tomo), sin las modificaciones posteriores', en: 'original 1980 text (pages 238–257 of the volume), without later changes' }, ocr: true },
 };

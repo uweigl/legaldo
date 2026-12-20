@@ -136,4 +136,5 @@ module.exports = {
     { name: 'Acento: La fullería ya no se queda en la mesa (24 de octubre de 2026)', url: 'https://acento.com.do/opinion/la-fulleria-ya-no-se-queda-en-la-mesa-9776650.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1951)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1951_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1951 (páginas 153–171 del tomo), sin las modificaciones posteriores', en: 'original 1951 text (pages 153–171 of the volume), without later changes' }, ocr: true },
 };
