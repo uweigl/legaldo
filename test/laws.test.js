@@ -52,6 +52,39 @@ test('the library lists every law by topic, and its search works without script'
   assert.equal((await get('/leyes/no-existe')).status, 404);
 });
 
+test('the library search ranks by meaning, answers, corrects slips, jumps to articles and draws live results', async () => {
+  const search = require('../src/law-search');
+  const top = (q, lang) => search.search(q, { lang }).rows.map((r) => r.law.id);
+  assert.equal(top('16-92')[0], 'ley-16-92-codigo-de-trabajo');
+  assert.equal(top('1692')[0], 'ley-16-92-codigo-de-trabajo');
+  assert.equal(top('vacasiones')[0], 'ley-16-92-codigo-de-trabajo');   // a slip of a letter is corrected
+  assert.deepEqual(search.search('vacasiones').fixed, [{ from: 'vacasiones', to: 'vacaciones' }]);
+  assert.ok(top('alquiler deposito').slice(0, 2).includes('ley-85-25-alquileres'));
+  assert.ok(top('Mietkaution', 'de').slice(0, 2).includes('ley-85-25-alquileres'));   // German through Leo's glossary
+  assert.equal(top('heren')[0] && search.search('heren').terms[0].pre, true);   // the word being typed is a beginning
+  // the page: a quick answer, marked words, links to the line, topic filters, the case box
+  const html = await (await get('/leyes?q=' + encodeURIComponent('alquiler deposito'))).text();
+  assert.match(html, /class="lw-answer"/);
+  assert.match(html, /<mark>dep[oó]sito<\/mark>/i);
+  assert.match(html, /href="\/leyes\/[a-z0-9-]+#le-da:~:text=/);
+  assert.match(html, /class="lw-facets"/);
+  assert.match(html, /href="\/servicios\?q=alquiler%20deposito"/);
+  // "art. 177" opens the article in the official text
+  const art = await (await get('/leyes?q=' + encodeURIComponent('Ley 16-92 art. 177'))).text();
+  assert.match(art, /href="\/leyes\/ley-16-92-codigo-de-trabajo\/texto#art-177"/);
+  // as the visitor types: the results alone, not indexed; and the words to finish the one being typed
+  const part = await get('/leyes?parcial=1&q=' + encodeURIComponent('despido emb'));
+  assert.equal(part.status, 200);
+  const frag = await part.text();
+  assert.ok(frag.trim().startsWith('<div id="lw-results"') && !frag.includes('<html'));
+  assert.match(part.headers.get('x-robots-tag') || '', /noindex/);
+  const words = await (await get('/leyes/palabras.json')).json();
+  assert.ok(words.length > 500 && words.includes('herencia'));
+  // a topic filter narrows the list
+  const only = await (await get('/leyes?q=herencia&tema=dinero')).text();
+  assert.ok(!only.includes('href="/leyes/codigo-civil"') || !only.includes('class="lw-hit-head lw-nav" href="/leyes/codigo-civil"'));
+});
+
 test('a law page explains it, ends on the firm’s services and carries Legislation, FAQ and breadcrumbs', async () => {
   const l = leyes.laws.find((x) => x.number && x.services && x.services.length) || leyes.laws[0];
   const html = await (await get('/leyes/' + l.id)).text();

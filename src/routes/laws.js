@@ -26,43 +26,39 @@ function body(l) {
 const WORDS = new Map(leyes.laws.map((l) => [l.id, words(l)]));
 const BODY = new Map(leyes.laws.map((l) => [l.id, body(l)]));
 const STOP = new Set(['de', 'la', 'el', 'del', 'los', 'las', 'que', 'en', 'y', 'the', 'of', 'law', 'me', 'mi', 'mis', 'se', 'un', 'una', 'por', 'con', 'sin', 'no', 'si', 'lo', 'le', 'les', 'su', 'sus', 'es', 'al', 'para', 'como', 'my', 'a', 'an', 'to', 'in', 'for', 'is', 'i', 'and', 'or']);
-// "me despidieron" finds "despido": a word counts by its first six letters (numbers whole)
-const stemOf = (w) => (/\d/.test(w) ? w : w.slice(0, Math.max(4, Math.min(w.length, 6))));
-// Laws ranked by how many of the words they have, a word in the names counting three times one in the text;
-// only the laws with the most words found are shown. German is read through Leo's glossary, as the chat does.
+// The search lives in src/law-search.js; this keeps the plain list of laws found, best first
+const lawSearch = require('../law-search');
 function search(q, lang) {
-  let text = fold(q);
-  if (lang === 'de') { try { text += ' ' + fold(require('../../public/js/leo-de.js').gloss(q)); } catch { /* glossary missing: German words only */ } }
-  const terms = [...new Set(text.replace(/^ley\s+/, 'ley ').split(/[^a-z0-9-]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stemOf))];
-  if (!terms.length) return leyes.laws;
-  const scored = leyes.laws.map((l) => {
-    let hits = 0, score = 0;
-    const name = fold([l.number, l.short.es, l.short.en].join(' ')), text = BODY.get(l.id);
-    terms.forEach((w) => {
-      const many = Math.min(5, text.split(w).length - 1) * 0.3;   // a law that talks about it often comes first
-      if (name.includes(w)) { hits++; score += 6 + many; } else if (WORDS.get(l.id).includes(w)) { hits++; score += 3 + many; } else if (many) { hits++; score += 1 + many; }
-    });
-    return { l, hits, score };
-  }).filter((x) => x.hits);
-  const best = Math.max(0, ...scored.map((x) => x.hits));
-  return scored.filter((x) => x.hits === best).sort((a, b) => b.score - a.score).map((x) => x.l);
+  return String(q || '').trim() ? lawSearch.search(q, { lang }).rows.map((x) => x.law) : leyes.laws;
 }
 
 r.get('/leyes', (req, res) => {
   const t = tr(res);
-  const q = String(req.query.q || '').slice(0, 80).trim();
-  const found = q ? search(q, res.locals.lang) : leyes.laws;
-  // A search shows one list, best match first; without one, the laws go by topic
-  const groups = q ? (found.length ? [{ id: 'resultados', name: { es: 'Resultados', en: 'Results', de: 'Ergebnisse' }, items: found.slice(0, 24) }] : [])
-    : Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: found.filter((l) => l.topic === id) })).filter((g) => g.items.length);
+  const raw = String(req.query.q || '').slice(0, 80);
+  const q = raw.trim();
+  const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
+  // The search box asks for the results alone as the visitor types (public/js/law-search.js); the words as typed,
+  // so the last one counts as a beginning while it is being written
+  const found = q ? lawSearch.results(req.query.parcial ? raw : q, { lang: res.locals.lang, topic: tema, L: res.locals.L }) : null;
+  const groups = q ? [] : Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: leyes.laws.filter((l) => l.topic === id) })).filter((g) => g.items.length);
+  const locals = { leyes, groups, q, tema, found, total: leyes.laws.length, label };
+  if (req.query.parcial) {
+    res.set({ 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' });
+    return res.render('partials/law-results', locals);
+  }
   res.render('laws', {
     title: t('Biblioteca Juris: leyes dominicanas explicadas fácil', 'Juris Library: Dominican laws in plain words', 'Juris-Bibliothek: dominikanische Gesetze einfach erklärt'),
     description: t(`${leyes.laws.length} leyes de la República Dominicana explicadas en palabras sencillas: trabajo, tierra, familia, alquiler, tránsito, impuestos y más, con su fuente oficial.`,
       `${leyes.laws.length} laws of the Dominican Republic explained in plain words: work, land, family, renting, traffic, taxes and more, with the official source.`,
       `${leyes.laws.length} Gesetze der Dominikanischen Republik in einfachen Worten: Arbeit, Land, Familie, Miete, Verkehr, Steuern und mehr, mit amtlicher Quelle.`),
     noindex: Boolean(q),
-    leyes, groups, q, total: leyes.laws.length, shown: found.length, label, lawWeek: require('../law-week').lawOfWeek(),
+    ...locals, lawWeek: require('../law-week').lawOfWeek(),
   });
+});
+// Words to finish the one being typed in the search box, in the page's language (cached by the browser for a day)
+r.get('/leyes/palabras.json', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.json(lawSearch.completions(res.locals.lang));
 });
 
 // The full official text of a law, kept as plain text in config/leyes/texto/<id>.txt (paragraphs split by a blank
@@ -199,5 +195,5 @@ r.get('/leyes/:id', (req, res) => {
 // Built on each call: a text a lawyer releases joins the sitemap at once
 // A law page's lastmod is the day it was last checked against its sources (`checked`)
 const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched }))];
-const forget = (id) => textCache.delete(id);
+const forget = (id) => { textCache.delete(id); lawSearch.reset(); };
 module.exports = { router: r, paths, label, search, shown, fullText, rawText, review, forget, TEXT_DIR };

@@ -1,0 +1,57 @@
+<%# The /leyes results: drawn here for the page and, as the visitor types, for public/js/law-search.js (?parcial=1).
+    `found` comes from src/law-search.js: each passage's words as [text, marked] pieces, escaped here. %>
+<% const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+   const M = (segs) => (segs || []).map(([t, m]) => (m ? '<mark>' + esc(t) + '</mark>' : esc(t))).join('');
+   const hlq = lang !== 'es' ? '&hl=' + lang : ''; %>
+<div id="lw-results" class="lw-results" data-lw-results data-n="<%= q ? found.total : '' %>">
+<% if (q) { %>
+<section class="wrap section-tight lw-found">
+  <p class="hint lw-count" role="status"><% if (found.total) { %><%= tr(`${found.total} de ${total} leyes con “${q}”.`, `${found.total} of ${total} laws match “${q}”.`, `${found.total} von ${total} Gesetzen passen zu „${q}“.`) %><% } else { %><%= tr(`Ninguna ley con “${q}”. Pruebe con otra palabra o con el número, o vea abajo los servicios.`, `No law matches “${q}”. Try another word or the number, or see the services below.`, `Kein Gesetz passt zu „${q}“. Versuchen Sie ein anderes Wort oder die Nummer, oder sehen Sie unten die Leistungen.`) %><% } %> <a href="/leyes<%= lang !== 'es' ? '?hl=' + lang : '' %>" data-lw-clear><%= tr('Ver todas', 'See all', 'Alle ansehen') %></a></p>
+  <% if (found.fixed.length) { %><p class="lw-fixed"><%= tr('Buscamos', 'We searched for', 'Gesucht nach') %> <% found.fixed.forEach((f, i) => { %><%= i ? ', ' : '' %><strong><%= f.to %></strong> <span class="muted">(<%= tr('usted escribió', 'you wrote', 'Sie schrieben') %> <%= f.from %>)</span><% }) %>.</p><% } %>
+  <% if (found.jump) { const J = found.jump; %><aside class="lw-jump">
+    <p class="lw-answer-k"><%= tr('El artículo', 'The article', 'Der Artikel') %> · <%= label(J.law, L) %></p>
+    <p class="lw-jump-t"><%- M(J.segs) %></p>
+    <p><a class="btn btn-small lw-nav" href="<%= J.url %>"><%= tr('Leer el artículo ' + J.n, 'Read article ' + J.n, 'Artikel ' + J.n + ' lesen') %> →</a><% if (lang !== 'es') { %> <small class="muted"><%= tr('', '(official text, in Spanish)', '(amtlicher Text, auf Spanisch)') %></small><% } %></p>
+  </aside><% } %>
+  <% if (found.answer) { const A = found.answer; %><aside class="lw-answer" aria-label="<%= tr('Respuesta rápida', 'Quick answer', 'Kurze Antwort') %>">
+    <p class="lw-answer-k"><span class="lw-spark" aria-hidden="true"></span><%= tr('Respuesta rápida', 'Quick answer', 'Kurze Antwort') %> · <%= A.label %></p>
+    <% if (A.head) { %><p class="lw-answer-h"><%- M(A.head) %></p><% } %>
+    <p class="lw-answer-t"><%- M(A.segs) %></p>
+    <p class="lw-answer-from"><a class="lw-nav" href="<%= A.url %>"><%= label(A.law, L) %><%= A.law.kind === 'ley' ? ' · ' + L(A.law.short) : '' %> →</a></p>
+  </aside><% } %>
+  <% const topics = Object.entries(found.facets || {}).sort((a, b) => b[1] - a[1]); if (topics.length > 1) { %><nav class="lw-facets" aria-label="<%= tr('Filtrar por tema', 'Filter by topic', 'Nach Thema filtern') %>">
+    <a href="/leyes?q=<%= encodeURIComponent(q) %><%= hlq %>" data-tema=""<% if (!tema) { %> aria-current="true"<% } %>><%= tr('Todas', 'All', 'Alle') %> <span><%= Object.values(found.facets).reduce((a, b) => a + b, 0) %></span></a>
+    <% topics.forEach(([id, n]) => { %><a href="/leyes?q=<%= encodeURIComponent(q) %>&tema=<%= id %><%= hlq %>" data-tema="<%= id %>"<% if (tema === id) { %> aria-current="true"<% } %>><%= L(leyes.TOPICS[id]) %> <span><%= n %></span></a><% }) %>
+  </nav><% } %>
+  <% if (found.rows.length) { %><ol class="lw-hits">
+  <% found.rows.forEach((x, i) => { const l = x.law; %><li class="lw-hit">
+    <a class="lw-hit-head lw-nav" href="/leyes/<%= l.id %>">
+      <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="<%= i < 3 ? 'eager' : 'lazy' %>" decoding="async">
+      <span class="lw-num"><%= l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')) %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %> · <%= L(leyes.TOPICS[l.topic]) %></span>
+      <strong><%- M(x.short) %></strong>
+      <span class="lw-hit-sum"><%- M(x.summary) %></span>
+    </a>
+    <% if (x.snippets.length) { %><ul class="lw-snips"><% x.snippets.forEach((s) => { %><li><a class="lw-nav" href="<%= s.url %>"><span class="lw-k lw-k-<%= s.kind %>"><%= s.label %></span><% if (s.head) { %> <b><%- M(s.head) %></b><% } %> <span class="lw-snip-t"><%- M(s.segs) %></span><% if (s.spanish && lang !== 'es') { %> <small class="muted"><%= tr('', '(Spanish)', '(Spanisch)') %></small><% } %></a></li><% }) %></ul><% } %>
+  </li><% }) %>
+  </ol><% } %>
+  <%# A search is often a situation, not a law: the services for those words and a lawyer are one tap away %>
+  <div class="lw-case<%= found.total ? '' : ' lw-case-none' %>"><p><strong><%= found.total ? tr('¿Tiene un caso?', 'Do you have a case?', 'Haben Sie einen Fall?') : tr('¿Es un problema que tiene ahora?', 'Is it a problem you have now?', 'Ist es ein Problem, das Sie gerade haben?') %></strong> <%= tr('Un abogado de Juris puede encargarse, con precio publicado.', 'A Juris lawyer can handle it, at a published price.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis.') %></p>
+    <p class="actions"><a class="btn<%= found.total ? ' btn-ghost btn-small' : '' %>" href="/servicios?q=<%= encodeURIComponent(q) %><%= hlq %>"><%= tr('Ver los servicios para “' + q + '”', 'See the services for “' + q + '”', 'Leistungen zu „' + q + '“ ansehen') %></a> <a class="c2-alt" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us about my case', 'Meinen Fall schildern') %></a></p></div>
+</section>
+<% } else { %>
+<% if (groups.length > 1) { %><nav class="wrap filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>
+<% groups.forEach((g) => { %>
+<section class="wrap section-tight lw-group" id="<%= g.id %>">
+  <h2><%= L(g.name) %></h2>
+  <div class="lw-grid">
+  <% g.items.forEach((l) => { %><a class="lw-card" href="/leyes/<%= l.id %>">
+    <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+    <% const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
+    <strong><%= L(l.short) %></strong>
+    <span><%= L(l.summary) %></span>
+  </a><% }) %>
+  </div>
+</section>
+<% }) %>
+<% } %>
+</div>

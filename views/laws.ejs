@@ -1,38 +1,26 @@
 <%- include('partials/top') %>
-<section class="wrap section page-head lw-head">
+<section class="wrap section page-head lw-head<%= q ? " lw-on" : "" %>" data-lw-head>
   <img class="lw-hero" src="/img/leyes/biblioteca.webp" alt="" width="480" height="300" loading="eager" decoding="async">
   <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
   <h1><%= tr('Las leyes dominicanas, explicadas como se las explicaría un vecino', 'Dominican laws, explained the way a neighbour would', 'Dominikanische Gesetze, erklärt wie von einem Nachbarn') %></h1>
   <p class="lead"><%= tr(`${total} leyes que tocan la vida diaria: el trabajo, la tierra, la familia, la casa, el negocio, la calle. Cada una en palabras sencillas: lo que la ley le da, lo que le pide, un ejemplo de la vida real y la fuente oficial.`, `${total} laws that touch daily life: work, land, family, home, business, the street. Each in plain words: what the law gives you, what it asks of you, a real-life example and the official source.`, `${total} Gesetze aus dem Alltag: Arbeit, Land, Familie, Wohnung, Geschäft, Straße. Jedes in einfachen Worten (auf Englisch): was es Ihnen gibt, was es verlangt, ein Beispiel aus dem Leben und die amtliche Quelle.`) %></p>
-  <form class="lw-search" method="get" action="/leyes" role="search">
-    <label for="lw-q" class="sr-only"><%= tr('Buscar una ley', 'Search for a law', 'Ein Gesetz suchen') %></label>
-    <input id="lw-q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="<%= tr('Ej.: 16-92, alquiler, herencia, motor', 'E.g. 16-92, renting, inheritance, motorbike', 'Z. B. 16-92, Miete, Erbschaft') %>" autocomplete="off">
+  <form class="lw-search" method="get" action="/leyes" role="search" data-lw-search>
+    <label for="lw-q" class="sr-only"><%= tr('Buscar en las leyes', 'Search the laws', 'In den Gesetzen suchen') %></label>
+    <span class="lw-qwrap"><input id="lw-q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="<%= tr('Escriba lo que le pasa o el número: me botaron, 16-92…', 'Say what happened or the number: fired, 16-92…', 'Schreiben Sie, was passiert ist, oder die Nummer: Kündigung, 16-92 …') %>" autocomplete="off" spellcheck="false" aria-controls="lw-results" aria-describedby="lw-q-tip"><span class="lw-ghost" aria-hidden="true" hidden><span class="lw-ghost-typed"></span><span class="lw-ghost-rest"></span></span></span>
     <% if (lang !== 'es') { %><input type="hidden" name="hl" value="<%= lang %>"><% } %>
+    <% if (tema) { %><input type="hidden" name="tema" value="<%= tema %>"><% } %>
     <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
   </form>
+  <p id="lw-q-tip" class="lw-tip"><%= tr('Busca en lo que cada ley le da y le pide, sus preguntas y sus artículos, mientras escribe. Pruebe “art. 177” después del número.', 'Searches what each law gives and asks, its questions and its articles, as you type. Try “art. 177” after the number.', 'Durchsucht, was jedes Gesetz gibt und verlangt, seine Fragen und Artikel, während Sie tippen. Versuchen Sie „Art. 177“ nach der Nummer.') %></p>
+  <% const tries = lang === 'de' ? ['Kündigung schwanger', 'Mietkaution', 'Erbe ohne Testament', 'Urlaub', 'Gesetz 16-92 Art. 177'] : lang === 'en' ? ['fired while pregnant', 'rent deposit', 'inheritance without a will', 'vacation days', 'Law 16-92 art. 177'] : ['me botaron embarazada', 'depósito del alquiler', 'herencia sin testamento', 'vacaciones', 'Ley 16-92 art. 177']; %>
+  <p class="lw-try" data-lw-tries<% if (q) { %> hidden<% } %>><span><%= tr('Pruebe:', 'Try:', 'Probieren Sie:') %></span> <% tries.forEach((x) => { %><a class="chip" href="/leyes?q=<%= encodeURIComponent(x) %><%= lang !== 'es' ? '&hl=' + lang : '' %>" data-lw-try="<%= x %>"><%= x %></a> <% }) %></p>
   <p class="lw-histlink"><a href="/leyes/historia"><%= tr('La historia dominicana contada por sus leyes', 'Dominican history told through its laws', 'Die dominikanische Geschichte, erzählt durch ihre Gesetze') %> →</a></p>
-  <% if (!q && locals.lawWeek) { %><div class="lw-week"><%- include('partials/law-week', { wl: lawWeek, compact: true }) %></div><% } %>
-  <% if (q) { %><p class="hint" aria-live="polite"><%= shown ? tr(`${shown} de ${total} leyes con “${q}”.`, `${shown} of ${total} laws match “${q}”.`, `${shown} von ${total} Gesetzen passen zu „${q}“.`) : tr(`Ninguna ley con “${q}”. Pruebe con otra palabra o con el número, o vea abajo los servicios.`, `No law matches “${q}”. Try another word or the number, or see the services below.`, `Kein Gesetz passt zu „${q}“. Versuchen Sie ein anderes Wort oder die Nummer, oder sehen Sie unten die Leistungen.`) %> <a href="/leyes"><%= tr('Ver todas', 'See all', 'Alle ansehen') %></a></p><% } %>
-  <%# A search is often a situation, not a law: the services for those words and a lawyer are one tap away %>
-  <% if (q) { %><div class="lw-case<%= shown ? '' : ' lw-case-none' %>"><p><strong><%= shown ? tr('¿Tiene un caso?', 'Do you have a case?', 'Haben Sie einen Fall?') : tr('¿Es un problema que tiene ahora?', 'Is it a problem you have now?', 'Ist es ein Problem, das Sie gerade haben?') %></strong> <%= tr('Un abogado de Juris puede encargarse, con precio publicado.', 'A Juris lawyer can handle it, at a published price.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis.') %></p>
-    <p class="actions"><a class="btn<%= shown ? ' btn-ghost btn-small' : '' %>" href="/servicios?q=<%= encodeURIComponent(q) %>"><%= tr('Ver los servicios para “' + q + '”', 'See the services for “' + q + '”', 'Leistungen zu „' + q + '“ ansehen') %></a> <a class="c2-alt" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us about my case', 'Meinen Fall schildern') %></a></p></div><% } %>
-  <% if (!q && groups.length > 1) { %><nav class="filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>
+  <% if (locals.lawWeek) { %><div class="lw-week"<% if (q) { %> hidden<% } %> data-lw-week><%- include('partials/law-week', { wl: lawWeek, compact: true }) %></div><% } %>
 </section>
-<% groups.forEach((g) => { %>
-<section class="wrap section-tight lw-group" id="<%= g.id %>">
-  <h2><%= L(g.name) %></h2>
-  <div class="lw-grid">
-  <% g.items.forEach((l) => { %><a class="lw-card" href="/leyes/<%= l.id %>">
-    <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
-    <% const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
-    <strong><%= L(l.short) %></strong>
-    <span><%= L(l.summary) %></span>
-  </a><% }) %>
-  </div>
-</section>
-<% }) %>
+<%- include('partials/law-results') %>
 <section class="wrap narrow section-tight">
   <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso. Las leyes cambian: cada página dice de qué fuente sale y el día en que la leímos. No están todas las leyes del país; vamos sumando las que más tocan la vida de la gente.', 'General information in plain words that does not replace a lawyer’s advice for your case. Laws change: each page names its source and the day we read it. Not every law of the country is here yet; we keep adding the ones that touch people’s lives most.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Gesetze ändern sich: Jede Seite nennt ihre Quelle und den Tag, an dem wir sie gelesen haben. Noch sind nicht alle Gesetze des Landes hier; wir ergänzen die, die das Leben der Menschen am meisten berühren.') %></p>
   <p><a href="/guias"><%= tr('Guías de trámites', 'Guides to procedures', 'Ratgeber zu Verfahren') %></a> · <a href="/glosario"><%= tr('Glosario legal', 'Legal glossary', 'Rechtsglossar') %></a> · <a href="/servicios"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a></p>
 </section>
+<script src="<%= (locals.asset || ((p) => p))('/js/law-search.js') %>" defer></script>
 <%- include('partials/bottom') %>
