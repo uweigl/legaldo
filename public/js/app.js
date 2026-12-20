@@ -1184,8 +1184,10 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       });
       no.addEventListener('click', () => { dismissed = true; box.hidden = true; });
     };
-    window.ldIndex().then((items) => { svc = items.filter((x) => x.u.startsWith('/servicios#') && x.h); think(); }).catch(() => {});
-    ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(think, 600); });
+    // The search index loads only once someone types here with no service chosen (it is the page's heaviest file)
+    let asked = false;
+    const load = () => { if (asked || radios.some((r) => r.checked)) return; asked = true; window.ldIndex().then((items) => { svc = items.filter((x) => x.u.startsWith('/servicios#') && x.h); think(); }).catch(() => {}); };
+    ta.addEventListener('input', () => { load(); clearTimeout(timer); timer = setTimeout(think, 600); });
     radios.forEach((r) => r.addEventListener('change', () => { if (!dismissed) box.hidden = true; }));
   }
 })();
@@ -1435,7 +1437,7 @@ try {
       var r = checked(); if (!r) return;
       q('[data-pk-name]').textContent = r.dataset.name;
       q('[data-pk-price]').textContent = r.dataset.price || '';
-      var time = q('[data-pk-time]'); time.textContent = r.dataset.time || ''; time.hidden = !r.dataset.time;
+      var time = q('[data-pk-time]'); time.textContent = r.dataset.time ? ldT('Tiempo estimado: ', 'Estimated time: ', 'Geschätzte Dauer: ') + r.dataset.time.replace(/^⏱\s*/, '') : ''; time.hidden = !r.dataset.time;
       var sum = q('[data-pk-sum]'); sum.textContent = r.dataset.sum || ''; sum.hidden = !r.dataset.sum;
       chosen.hidden = false; body.hidden = true; pk.classList.add('is-chosen');
       syncValidity();
@@ -3684,8 +3686,8 @@ try {
   if (bar && cta && 'IntersectionObserver' in window) {
     let past = false, atEnd = false;
     const set = () => { const on = past && !atEnd; bar.hidden = !on; document.body.classList.toggle('s2-sticky-on', on); };
-    // Shown once the first "Start" button has scrolled up out of view, and not while the closing "Start" is on screen
-    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(cta);
+    // Shown whenever the first "Start" button is out of view (below the first screen too), and not while the closing "Start" is on screen
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting; set(); }).observe(cta);
     if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; set(); }).observe(end);
   }
   const docs = document.querySelector('.s2-docs a'), fold = document.getElementById('lo-que-necesita');
@@ -4431,16 +4433,6 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   var watch = function (root) { (root || document).querySelectorAll('svg.leo-live, .paisaje, .lia-face, .cta-leo').forEach(function (n) { if (!n.dataset.animWatch) { n.dataset.animWatch = '1'; io.observe(n); } }); };
   var go = function () { watch(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-})();
-
-// ---------- Intake reached with a service chosen: the name and price under the title follow a change of service ----------
-(function () {
-  var pre = document.querySelector('.pk-pre'); if (!pre) return;
-  document.addEventListener('change', function (e) {
-    var r = e.target; if (!r || r.name !== 'service' || !r.checked) return;
-    if (!r.dataset.name || r.value === 'otro') { pre.hidden = true; return; }
-    pre.hidden = false; pre.querySelector('strong').textContent = r.dataset.name; pre.querySelector('em').textContent = r.dataset.price || '';
-  });
 })();
 
 // One sign-in page (views/login.ejs): with the password left empty the button sends a code instead; a password

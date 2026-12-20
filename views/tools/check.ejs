@@ -27,7 +27,7 @@
       <% if (s) { %><p class="t8-gap-link no-print"><a href="/empezar?servicio=<%= s.id %>"><%= tr('Resolverlo con la firma', 'Sort it out with the firm', 'Mit der Kanzlei in Ordnung bringen') %>: <%= L(s.name) %> →</a></p><% } %>
     </li><% }) %></ol>
     <% if (result.gaps.some((g) => q[g.id] === 'ns')) { %><p class="hint"><%= tr('Las respuestas «No sé» se cuentan como pendientes hasta que pueda confirmarlas.', '“Not sure” answers count as open items until you can confirm them.', 'Antworten mit „Weiß nicht“ zählen als offene Punkte, bis Sie sie bestätigen können.') %></p><% } %>
-    <p class="actions no-print"><a class="btn" href="/portal/consulta"><%= tr('Revisarlo con un abogado', 'Review it with a lawyer', 'Mit einem Anwalt oder einer Anwältin prüfen') %></a></p><% } %>
+    <p class="actions no-print"><a class="btn" href="/consulta"><%= tr('Revisarlo con un abogado', 'Review it with a lawyer', 'Mit einem Anwalt oder einer Anwältin prüfen') %></a></p><% } %>
     <p class="hint"><%= tr('Este resultado solo refleja sus respuestas a estas preguntas; no revisa documentos ni sustituye la opinión de un abogado.', 'This result only reflects your answers to these questions; it does not review documents or replace a lawyer’s opinion.', 'Dieses Ergebnis spiegelt nur Ihre Antworten auf diese Fragen wider; es prüft keine Dokumente und ersetzt keine anwaltliche Einschätzung.') %></p>
     <%- include('_share', { shareNote: tr('El enlace incluye sus respuestas. Nosotros no las guardamos.', 'The link includes your answers. We do not store them.', 'Der Link enthält Ihre Antworten. Wir speichern sie nicht.') }) %>
   </div>

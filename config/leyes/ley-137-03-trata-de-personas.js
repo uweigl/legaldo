@@ -120,7 +120,7 @@ module.exports = {
       a: { es: 'La ley protege a la víctima: le garantiza privacidad, atención y asistencia legal. Si ayuda a identificar a los organizadores, el Ministerio Público puede excluirla de la persecución penal.', en: 'The law protects the victim: it guarantees privacy, care and legal assistance. If the victim helps identify the organisers, the Public Prosecutor’s Office can exclude them from prosecution.' },
     },
   ],
-  services: ['victimas', 'querella', 'defensa-penal'],
+  services: ['victimas', 'querella', 'defensa-penal', 'estafa-visas'],
   related: ['ley-74-25-codigo-penal', 'ley-285-04-migracion', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-53-07-alta-tecnologia'],
   sources: [
     { name: 'Ministerio de Interior y Policía: Ley núm. 137-03 (PDF)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.137-03%20Sobre%20Tr%C3%A1fico%20Ilicito%20de%20Migraci%C3%B3n%20y%20Trata%20de%20Personas.pdf' },

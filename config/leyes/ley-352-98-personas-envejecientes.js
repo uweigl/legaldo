@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'Cualquier persona puede denunciarlo ante el Consejo Nacional de la Persona Envejeciente. Si hay un peligro inmediato, llame también a la policía o al 9-1-1.', en: 'Anyone can report it to the National Council for Older Persons. If there is immediate danger, also call the police or 9-1-1.' },
     },
   ],
-  services: ['adultos-mayores', 'planificacion-mayores', 'tutela'],
+  services: ['adultos-mayores', 'planificacion-mayores', 'tutela', 'guarderias-hogares', 'alimentos-padres', 'residencia-mayores'],
   related: ['ley-87-01-seguridad-social', 'ley-42-01-salud', 'ley-171-07-jubilados-y-rentistas', 'constitucion-dominicana'],
   sources: [
     { name: 'Senado de la República: Expediente 2269, Ley núm. 352-98 sobre Protección de la Persona Envejeciente, texto aprobado y comunicación de promulgación (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/32113104-a04e-4702-a11a-2cd20b0b5344/download' },

@@ -127,7 +127,7 @@ module.exports = {
       a: { es: 'En el Ministerio de Medio Ambiente o en la Procuraduría para la Defensa del Medio Ambiente. Cualquier persona puede denunciar, aunque el daño no sea en su terreno.', en: 'At the Ministry of Environment or the Environmental Prosecutor\'s Office. Anyone may report it, even if the harm is not on their land.' },
     },
   ],
-  services: ['ambiental', 'cumplimiento-ambiental', 'ambiental-litigio', 'frente-mar-areas-protegidas'],
+  services: ['ambiental', 'cumplimiento-ambiental', 'ambiental-litigio', 'frente-mar-areas-protegidas', 'terrenos-costa-areas-protegidas'],
   related: ['ley-202-04-areas-protegidas', 'ley-5852-dominio-de-aguas', 'ley-225-20-residuos-solidos', 'ley-5879-reforma-agraria', 'constitucion-dominicana'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 64-00 General sobre Medio Ambiente y Recursos Naturales (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_64-00.pdf' },

@@ -125,7 +125,7 @@ module.exports = {
       a: { es: 'Vaya a un centro de salud de inmediato. La ley manda dar la profilaxis post exposición dentro de 48 horas en casos de accidente o violación.', en: 'Go to a health centre at once. The law requires post-exposure prophylaxis to be given within 48 hours after an accident or rape.' },
     },
   ],
-  services: ['despido-revision', 'acoso-laboral', 'querella', 'negligencia-medica'],
+  services: ['despido-revision', 'acoso-laboral', 'querella', 'negligencia-medica', 'privacidad-trabajo'],
   related: ['ley-42-01-salud', 'ley-16-92-codigo-de-trabajo', 'ley-87-01-seguridad-social', 'ley-172-13-proteccion-de-datos'],
   sources: [
     { name: 'Senado de la República: Ley sobre VIH y SIDA, texto final aprobado por ambas cámaras en mayo de 2011 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/84006752-6115-4649-a60d-8f62ff1d0945/download' },

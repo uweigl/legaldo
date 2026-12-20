@@ -28,7 +28,7 @@
   </div>
   <p class="actions" data-s2-cta>
     <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar ahora', 'Start now', 'Jetzt beginnen') %> →</a>
-    <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
+    <a class="c2-alt" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
   </p>
   <%- include('partials/gov-fees', { s }) %>
   <%- include('partials/lawyer-line') %>
@@ -123,7 +123,7 @@
     <p><%= tr('Cuéntenos su caso en línea. Si prefiere hablar primero con un abogado de Juris, agende una consulta.', 'Tell us about your case online. If you would rather talk to a Juris lawyer first, book a consultation.', 'Schildern Sie uns Ihren Fall online. Wenn Sie lieber zuerst mit einem Anwalt oder einer Anwältin von Juris sprechen, vereinbaren Sie eine Beratung.') %></p>
     <p class="actions">
       <a class="btn btn-large" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %>: <%= name %> →</a>
-      <a class="c2-alt" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
+      <a class="c2-alt" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
     </p>
   </div>
 </section>

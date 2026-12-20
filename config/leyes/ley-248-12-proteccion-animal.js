@@ -126,7 +126,7 @@ module.exports = {
       a: { es: 'Cualquier persona. La ley dice que todos tienen el deber de denunciar la crueldad, y que todo ciudadano puede exigir a las autoridades que cumplan la ley.', en: 'Anyone. The law says everyone has a duty to report cruelty, and that any citizen can demand that the authorities comply with the law.' },
     },
   ],
-  services: ['querella', 'vecinos', 'ambiental-litigio'],
+  services: ['querella', 'vecinos', 'ambiental-litigio', 'animales-mascotas'],
   related: ['ley-64-00-medio-ambiente', 'ley-176-07-municipios', 'ley-4990-sanidad-vegetal', 'ley-74-25-codigo-penal'],
   sources: [
     { name: 'Senado de la República: Ley sobre Protección Animal y Tenencia Responsable, texto final aprobado en julio de 2012 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/71e89ee7-00c9-40a8-97d9-9d646a03f5ca/download' },

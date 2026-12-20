@@ -78,4 +78,12 @@ const year = (l) => { const m = /-(\d{2,4})$/.exec(l.number || ''); if (!m) retu
 laws.sort((a, b) => (a.kind === 'constitucion' ? -1 : 0) - (b.kind === 'constitucion' ? -1 : 0) || (a.kind === 'codigo' ? -1 : 0) - (b.kind === 'codigo' ? -1 : 0) || year(b) - year(a) || a.id.localeCompare(b.id));
 const byId = Object.fromEntries(laws.map((l) => [l.id, l]));
 
-module.exports = { laws, byId, TOPICS, img, year };
+// The laws in force behind one catalog service, the closest first (service pages, a client's case page): the laws that
+// name the service among their own first three (their main services) lead, the broader law first (the code that governs
+// it before a special law that also touches it), then the laws where it comes later
+const lawsFor = (serviceId, max = 4) => laws.filter((l) => (l.services || []).includes(serviceId) && l.status.code !== 'derogada')
+  .map((l) => [l, l.services.indexOf(serviceId) < 3 ? 0 : 1])
+  .sort((a, b) => (a[1] - b[1]) || (b[0].services.length - a[0].services.length) || (laws.indexOf(a[0]) - laws.indexOf(b[0])))
+  .map(([l]) => l).slice(0, max);
+
+module.exports = { laws, byId, TOPICS, img, year, lawsFor };

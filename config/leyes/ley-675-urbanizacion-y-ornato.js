@@ -129,7 +129,7 @@ module.exports = {
       a: { es: 'Según el artículo 111, la persona puede ser condenada a multa, prisión o ambas, a pagar el doble de los impuestos y de lo que habrían costado los planos, y el juez puede ordenar suspender o demoler la obra.', en: 'Under article 111, the person may be sentenced to a fine, imprisonment or both, to pay double the taxes and double the cost of the plans, and the judge may order the works suspended or demolished.' },
     },
   ],
-  services: ['servidumbre', 'obra-vecina', 'obra-paralizada', 'actualizacion-mensura'],
+  services: ['servidumbre', 'obra-vecina', 'obra-paralizada', 'subdivision'],
   related: ['ley-687-reglamentos-de-construccion', 'ley-160-21-vivienda', 'ley-368-22-ordenamiento-territorial', 'ley-6232-planeamiento-urbano', 'ley-176-07-municipios', 'codigo-civil'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 675 sobre Urbanización, Ornato Público y Construcciones, texto con sus modificaciones (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_675.pdf' },

@@ -136,7 +136,7 @@ module.exports = {
       a: { es: 'El porcentaje que fija el reglamento solo puede cambiarse con el acuerdo de todos los interesados, sin faltar ninguno.', en: 'The percentage set in the bylaws can only be changed with the agreement of every owner concerned.' },
     },
   ],
-  services: ['vecinos', 'administracion-condominio', 'condominio', 'modificacion-condominio'],
+  services: ['vecinos', 'administracion-condominio', 'condominio', 'modificacion-condominio', 'airbnb-condominio', 'filtraciones'],
   related: ['ley-108-05-registro-inmobiliario', 'ley-85-25-alquileres', 'codigo-civil', 'ley-18-88-impuesto-a-la-vivienda'],
   sources: [
     { name: 'DGII: texto de la Ley 5038 sobre Condominios (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/5038.pdf' },

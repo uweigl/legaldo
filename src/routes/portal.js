@@ -114,7 +114,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
   // A company case (src/companies.js): whose it is and who on the team opened it.
   const company = c.company_id ? require('../companies').byId(c.company_id) : null;
   const openedBy = company && c.user_id !== req.user.id ? (get('SELECT name FROM users WHERE id = ?', c.user_id) || {}).name : null;
-  res.render('portal/case', { caseLaws: require('../../config/leyes').laws.filter((l) => (l.services || []).includes(c.service_id) && l.status.code !== 'derogada').slice(0, 2), creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  res.render('portal/case', { caseLaws: require('../../config/leyes').lawsFor(c.service_id, 2), creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.
@@ -820,7 +820,24 @@ r.get('/consultas/:id/pago', ownConsult, (req, res) => {
   if (k.pay_status === 'paid') return res.redirect('/portal#consultas');
   const holdHours = (firm.consultation && firm.consultation.holdHours) || 24;
   const holdUntil = new Date(Math.min(Date.parse(k.created_at) + holdHours * 3600e3, Date.parse(k.starts_at))).toISOString();
-  res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation', 'Beratung bezahlen'), k, holdUntil, ref: 'C-' + k.id });
+  const asked = Boolean(get(`SELECT id FROM reminders WHERE text LIKE ? AND done_at IS NULL`, `%consulta C-${k.id} %`));
+  res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation', 'Beratung bezahlen'), k, holdUntil, ref: 'C-' + k.id, asked, myLawyer: require('../lawyers').cardFor(req.user) });
+});
+
+// No bank details on the site yet: the client asks for them here (a consultation has no case to write in). The client's
+// lawyer (or the firm) gets a detail-free notice, and Leo's plan gets the task until the lawyer ticks it.
+r.post('/consultas/:id/datos', ownConsult, (req, res) => {
+  const k = req.consult, back = `/portal/consultas/${k.id}/pago`;
+  if (!sec.csrfValid(req)) return res.status(403).render('error', { title: '403', code: 403 });
+  if (k.status !== 'requested' || k.pay_status === 'paid') return res.redirect(back);
+  const tag = `consulta C-${k.id} `;
+  if (!get(`SELECT id FROM reminders WHERE text LIKE ? AND done_at IS NULL`, `%${tag}%`)) {
+    const lawyer = (req.user.lawyer_id && get(`SELECT id, email FROM users WHERE id = ? AND role = 'admin'`, req.user.lawyer_id)) || get(`SELECT id, email FROM users WHERE email = ?`, cases.adminEmail());
+    if (lawyer) run('INSERT INTO reminders (user_id, case_id, due_on, at_time, text, created_at) VALUES (?,?,?,?,?,?)', lawyer.id, null, require('../slots').todayDR(), null, `Envíe los datos de pago de la ${tag}a ${req.user.name || req.user.email} (${req.user.email})`, now());
+    notify(lawyer ? lawyer.email : cases.adminEmail(), 'consult_bank', { name: req.user.name, ref: 'C-' + k.id });
+  }
+  res.flash('ok', 'Listo: el abogado de Juris le envía los datos de la cuenta. Cuando pague, suba aquí el comprobante.', 'Done: the Juris lawyer sends you the account details. Once you pay, upload the receipt here.', 'Erledigt: Das Juris-Anwaltsteam schickt Ihnen die Kontodaten. Laden Sie hier den Beleg hoch, sobald Sie bezahlt haben.');
+  res.redirect(back);
 });
 
 r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {

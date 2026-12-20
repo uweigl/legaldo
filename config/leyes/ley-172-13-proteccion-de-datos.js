@@ -134,7 +134,7 @@ module.exports = {
       a: { es: 'Es la acción ante el juez para conocer los datos que tienen de usted y exigir que los corrijan, actualicen o borren. Sigue el procedimiento rápido del amparo.', en: 'It is the court action to learn what data is held about you and demand it be corrected, updated or deleted. It follows the fast amparo procedure.' },
     },
   ],
-  services: ['buro-credito', 'derechos-datos', 'datos-personales'],
+  services: ['buro-credito', 'derechos-datos', 'datos-personales', 'ciberseguridad', 'derecho-olvido', 'prestamos-apps', 'videovigilancia-empleados', 'marketing-directo', 'menores-redes', 'privacidad-trabajo', 'acoso-cobradores', 'terminos-web'],
   related: ['ley-200-04-acceso-a-la-informacion', 'ley-183-02-monetaria-y-financiera', 'ley-358-05-proteccion-al-consumidor', 'ley-53-07-alta-tecnologia', 'ley-137-11-tribunal-constitucional'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley núm. 172-13 sobre Protección de Datos Personales (PDF)', url: 'https://www.sb.gob.do/media/4i1ploou/ley17213.pdf' },

@@ -130,7 +130,7 @@ module.exports = {
       a: { es: 'La ley lo exime de todo impuesto. Sí se paga la tasa por servicio del Registro de Títulos y los honorarios del notario que hace el acto auténtico.', en: 'The law exempts it from all taxes. You do pay the Title Registry service fee and the fees of the notary who prepares the authentic deed.' },
     },
   ],
-  services: ['certificacion-inmueble', 'titulacion-estado', 'titulo'],
+  services: ['titulacion-estado', 'titulo', 'bien-de-familia'],
   related: ['ley-108-05-registro-inmobiliario', 'ley-5879-reforma-agraria', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-140-15-notariado'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 82-25 sobre Bien de Familia, G. O. 11211 del 15 de agosto de 2025 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/2026/10/Ley-n%C3%BAm.-82-25-sobre-Bien-de-Familia.pdf' },

@@ -147,7 +147,7 @@ module.exports = {
       a: { es: 'Sí. Necesita licencia de operación del ayuntamiento (coordinada con el INTRANT), y el motor debe estar inscrito en el registro municipal con placa, matrícula, seguro vigente y prueba de que usted puede usarlo. Le piden cédula, licencia, no antecedentes penales y prueba de que vive en el municipio.', en: 'Yes. You need an operating licence from the town council (coordinated with INTRANT), and the motorcycle must be in the municipal register with plate, registration, valid insurance and proof you may use it. They ask for your ID, licence, clean record and proof you live in the municipality.' },
     },
   ],
-  services: ['multas-transito', 'accidente-transito', 'accidente-sin-seguro', 'transporte-permisos'],
+  services: ['multas-transito', 'accidente-transito', 'accidente-sin-seguro', 'transporte-permisos', 'empresa-transporte', 'rent-car', 'licencia-conducir', 'licencia-extranjera'],
   related: ['ley-146-02-seguros-y-fianzas', 'ley-176-07-municipios', 'ley-74-25-codigo-penal', 'ley-76-02-codigo-procesal-penal'],
   sources: [
     { name: 'DGII: Ley núm. 63-17, de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial (PDF, G. O. 10875)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf' },

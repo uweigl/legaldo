@@ -160,7 +160,7 @@ r.get('/servicios/:id', (req, res, next) => {
     area: services.areas.find((a) => a.id === s.area),
     related: related(s),
     guides: guides.filter((g) => g.service === s.id),
-    serviceLaws: require('../../config/leyes').laws.filter((l) => (l.services || []).includes(s.id) && l.status.code !== 'derogada').slice(0, 4),
+    serviceLaws: require('../../config/leyes').lawsFor(s.id, 4),
     terms: glossary.filter((t) => t.service === s.id),
     tools: toolsFor(s),
     faqs: faqs(s, L(s.name), res.locals),

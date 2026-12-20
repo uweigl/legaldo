@@ -119,7 +119,7 @@ module.exports = {
       a: { es: 'Entre sus servicios están el registro de contratos de alquiler, las certificaciones y el retiro de los depósitos de alquiler.', en: 'Its services include registering lease contracts, issuing certificates and paying out rent deposits.' },
     },
   ],
-  services: ['garantia-mobiliaria', 'revision-prestamo', 'agro', 'deudas'],
+  services: ['garantia-mobiliaria', 'agro'],
   related: ['ley-5879-reforma-agraria', 'ley-4314-depositos-de-alquiler', 'ley-183-02-monetaria-y-financiera', 'ley-127-64-cooperativas', 'ley-108-05-registro-inmobiliario'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley núm. 45-20 de Garantías Mobiliarias, G. O. 10972 (PDF)', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf' },

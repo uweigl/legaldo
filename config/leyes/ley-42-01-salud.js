@@ -134,7 +134,7 @@ module.exports = {
       a: { es: "Los extranjeros residentes tienen los mismos derechos que los dominicanos según el artículo 3. Para los no residentes, el derecho se garantiza según las leyes, convenios y acuerdos que apliquen.", en: "Resident foreigners have the same rights as Dominicans under article 3. For non-residents, the right is guaranteed according to the applicable laws, conventions and agreements." },
     },
   ],
-  services: ["expediente-clinico", "negligencia-medica", "amparo-salud", "ars-reclamo"],
+  services: ["expediente-clinico", "negligencia-medica", "amparo-salud", "ars-reclamo", "registro-sanitario", "habilitacion-salud", "farmaceutico", "practica-medica", "restaurantes-bares", "cirugia-estetica", "retencion-clinica", "fabrica-alimentos"],
   related: ["ley-87-01-seguridad-social", "ley-5-13-discapacidad", "ley-352-98-personas-envejecientes", "ley-172-13-proteccion-de-datos", "constitucion-dominicana"],
   sources: [
     { name: "Procuraduría General de la República: Ley núm. 42-01, Ley General de Salud (PDF)", url: "https://www.pgr.gob.do/wp-content/uploads/2026/07/Ley-42-01-General-de-Salud.pdf" },

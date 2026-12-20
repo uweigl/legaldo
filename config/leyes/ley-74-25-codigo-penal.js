@@ -133,7 +133,7 @@ module.exports = {
       a: { es: 'En salarios mínimos del sector público, tomando el que estaba vigente en el gobierno central al momento del hecho (artículo 24). Por eso la cifra en pesos cambia con el tiempo.', en: 'In public-sector minimum wages, using the one in force in central government at the time of the act (article 24). That is why the peso amount changes over time.' },
     },
   ],
-  services: ['defensa-penal', 'querella', 'victimas', 'invasion'],
+  services: ['defensa-penal', 'querella', 'victimas', 'invasion', 'imagenes-intimas', 'estafa-inmobiliaria', 'agresion-sexual', 'suplantacion-identidad', 'estafa-visas', 'fraude-empleado', 'amenazas-acoso', 'estafa-abuso-confianza', 'falsificacion-firma', 'penal-economico', 'robo-recuperacion', 'violencia', 'acusado-violencia'],
   related: ['ley-97-25-codigo-procesal-penal', 'constitucion-dominicana', 'ley-50-88-drogas', 'ley-631-16-armas', 'ley-24-97-violencia-intrafamiliar'],
   sources: [
     { name: 'Gaceta Oficial núm. 11257, edición especial: Código Penal (Ley 74-25) con las modificaciones de la Ley 44-26 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },

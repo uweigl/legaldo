@@ -120,7 +120,7 @@ module.exports = {
       a: { es: 'Con un recurso de reconsideración ante la institución y, luego, un recurso jerárquico impropio ante la DGCP. Se pueden pedir medidas cautelares. Los plazos son cortos.', en: 'With a request for reconsideration to the institution and then a "recurso jerárquico impropio" before the DGCP. Interim measures can be requested. Deadlines are short.' },
     },
   ],
-  services: ['proveedor-estado', 'licitacion-impugnacion', 'consorcio', 'inhabilitacion-proveedor'],
+  services: ['proveedor-estado', 'licitacion-impugnacion', 'consorcio', 'inhabilitacion-proveedor', 'concesiones', 'contratos-estado', 'certificacion-mipymes', 'ejecucion-contrato-estado'],
   related: ['ley-340-06-compras-y-contrataciones', 'ley-488-08-mipymes', 'ley-107-13-derechos-ante-la-administracion', 'ley-13-07-tribunal-contencioso'],
   sources: [
     { name: 'DGII: Decreto núm. 52-26, Reglamento de aplicación de la Ley núm. 47-25 de Contrataciones Públicas (28 de enero de 2026)', url: 'https://dgii.gov.do/transparencia/marcoLegal/Documents/Decretos/52-26.pdf' },

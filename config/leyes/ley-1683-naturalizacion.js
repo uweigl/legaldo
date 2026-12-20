@@ -129,7 +129,7 @@ module.exports = {
       a: { es: "La que da el Presidente por decreto, sin los requisitos ordinarios, a extranjeros que prestaron servicios eminentes al país o a la humanidad. No puede darse a más de cinco personas por año.", en: "Naturalisation granted by presidential decree, without the ordinary requirements, to foreigners who rendered eminent services to the country or to humanity. It may not be granted to more than five people a year." },
     },
   ],
-  services: ["nacionalidad", "doble-nacionalidad", "apostilla", "traduccion"],
+  services: ["nacionalidad", "doble-nacionalidad"],
   related: ["ley-285-04-migracion", "ley-169-14-regimen-especial", "ley-171-07-jubilados-y-rentistas", "constitucion-dominicana"],
   sources: [
     { name: "DGII: Ley núm. 1683 sobre Naturalización, con sus modificaciones (PDF)", url: "https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/1683.pdf" },

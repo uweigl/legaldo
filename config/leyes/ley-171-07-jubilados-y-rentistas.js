@@ -137,7 +137,7 @@ module.exports = {
       a: { es: "La Ley 171-07 dice que sí, pagando los impuestos de ese salario como cualquier empleado (artículo 15). La Ley de Migración pide, para jubilados y rentistas, autorización de Migración y de Trabajo.", en: "Law 171-07 says yes, paying the taxes on that salary like any employee (article 15). The Migration Law requires retirees and rentistas to have authorisation from Migration and the Labour Ministry." },
     },
   ],
-  services: ["residencia-inversion", "impuestos-pensionados", "residencia-renovacion", "cedula-extranjero"],
+  services: ["residencia-inversion", "impuestos-pensionados", "residencia-renovacion", "cedula-extranjero", "retorno", "relocalizacion"],
   related: ["ley-285-04-migracion", "ley-1683-naturalizacion", "ley-18-88-impuesto-a-la-vivienda", "ley-11-92-codigo-tributario"],
   sources: [
     { name: "DGII: Ley núm. 171-07 sobre Incentivos Especiales a los Pensionados y Rentistas de fuente extranjera (PDF)", url: "https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/171-07.pdf" },

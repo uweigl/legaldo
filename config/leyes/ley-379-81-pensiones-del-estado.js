@@ -125,7 +125,7 @@ module.exports = {
       a: { es: 'La ley dice que estas pensiones quedan exentas de impuestos fiscales.', en: 'The law says these pensions are exempt from taxes.' },
     },
   ],
-  services: ['pension-afp', 'fe-de-vida', 'recurso-administrativo'],
+  services: ['pension-afp', 'fe-de-vida', 'recurso-administrativo', 'pension-servidor-publico'],
   related: ['ley-87-01-seguridad-social', 'ley-41-08-funcion-publica', 'ley-107-13-derechos-ante-la-administracion'],
   sources: [
     { name: 'Senado, Memoria Histórica: expediente 609 de 1981, proyecto de ley sobre pensiones y jubilaciones del Estado (texto aprobado y aviso de promulgación del 11 de diciembre de 1981 con el núm. 379)', url: 'https://memoriahistorica.senadord.gob.do/items/a2b3b4d3-a6cb-4c07-9ce2-948d3b0afa76' },

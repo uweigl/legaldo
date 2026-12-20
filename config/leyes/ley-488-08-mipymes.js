@@ -115,7 +115,7 @@ module.exports = {
       a: { es: 'Sí, la ley cuenta como MIPYME toda unidad económica según su tamaño, y uno de sus fines es ayudar a que los negocios informales pasen a ser formales. Formalizarse le abre la puerta a programas de apoyo y a las compras del Estado.', en: 'Yes, the law counts any economic unit as an MSME by its size, and one of its aims is to help informal businesses become formal. Formalising opens the door to support programmes and State purchasing.' },
     },
   ],
-  services: ['formalizacion-negocio', 'persona-fisica', 'proveedor-estado', 'chequeo-legal'],
+  services: ['formalizacion-negocio', 'persona-fisica', 'proveedor-estado', 'chequeo-legal', 'certificacion-mipymes'],
   related: ['ley-479-08-sociedades-comerciales', 'ley-3-02-registro-mercantil', 'ley-127-64-cooperativas', 'ley-11-92-codigo-tributario'],
   sources: [
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 488-08 de MIPYMES (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/LEY_488-08_MIPYMES.pdf' },

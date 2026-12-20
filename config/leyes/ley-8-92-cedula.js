@@ -127,7 +127,7 @@ module.exports = {
       a: { es: 'Sí. Aunque la Ley 8-92 los hacía gratis, la Ley 20-23 dice que la JCE cobra una tasa por los duplicados y los cambios de datos.', en: 'Yes. Although Law 8-92 made them free, Law 20-23 says the JCE charges a fee for duplicates and changes of details.' },
     },
   ],
-  services: ['cedula-problemas', 'actas-civil', 'cedula-pasaporte', 'acta-cedula-suspendida'],
+  services: ['cedula-problemas', 'actas-civil', 'cedula-pasaporte', 'acta-cedula-suspendida', 'suplantacion-identidad', 'cedula-extranjero'],
   related: ['ley-20-23-regimen-electoral', 'ley-4-23-actos-del-estado-civil', 'ley-218-07-declaracion-tardia', 'ley-15-19-regimen-electoral'],
   sources: [
     { name: 'Senado (memoria histórica): Ley núm. 8-92 sobre Cédula, texto (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/06259023-b4b7-4f09-a312-afea827733a0/download' },

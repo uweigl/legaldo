@@ -23,7 +23,10 @@
   </ul>
   <% } else { %>
   <h2>1. <%= tr('Datos para la transferencia', 'Transfer details', 'Überweisungsdaten') %></h2>
-  <p><%= tr('Escríbanos por mensaje desde su Oficina Digital y le enviamos los datos de la cuenta. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Send us a message from your Digital Office and we send you the account details. For your safety, do not pay to accounts you receive any other way.', 'Schreiben Sie uns eine Nachricht aus Ihrem Digitalen Büro, und wir schicken Ihnen die Kontodaten. Zu Ihrer Sicherheit: Zahlen Sie nicht auf Konten, die Sie auf anderem Weg erhalten.') %></p>
+  <p><%= tr('Pídanos los datos de la cuenta con este botón y el abogado de Juris se los envía. Por su seguridad, no pague a cuentas que reciba por otra vía.', 'Ask us for the account details with this button and the Juris lawyer sends them to you. For your safety, do not pay to accounts you receive any other way.', 'Fordern Sie die Kontodaten mit dieser Schaltfläche an, und das Juris-Anwaltsteam schickt sie Ihnen. Zu Ihrer Sicherheit: Zahlen Sie nicht auf Konten, die Sie auf anderem Weg erhalten.') %></p>
+  <% if (asked) { %><p class="hint">✅ <%= tr('Ya los pidió: el abogado de Juris se los envía.', 'You already asked: the Juris lawyer sends them to you.', 'Bereits angefordert: Das Juris-Anwaltsteam schickt sie Ihnen.') %></p>
+  <% } else { %><form method="post" action="/portal/consultas/<%= k.id %>/datos" class="pay-ask"><%- csrfField %><button class="btn" type="submit">💬 <%= tr('Pedir los datos de la cuenta', 'Ask for the account details', 'Kontodaten anfordern') %></button></form><% } %>
+  <% if (locals.myLawyer) { %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: null }) %><% } %>
   <ul class="copy-list"><li><span><small><%= tr('Monto', 'Amount', 'Betrag') %></small><strong><%= amount %></strong></span></li><li><span><small><%= tr('Concepto (escríbalo en la transferencia)', 'Reference (write it on the transfer)', 'Verwendungszweck (bei der Überweisung angeben)') %></small><strong><%= ref %></strong></span></li></ul>
   <% } %>
   <h2>2. <%= tr('Suba una foto del comprobante', 'Upload a photo of the receipt', 'Laden Sie ein Foto des Belegs hoch') %></h2>

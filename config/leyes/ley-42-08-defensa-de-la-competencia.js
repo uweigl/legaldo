@@ -122,7 +122,7 @@ module.exports = {
       a: { es: 'Las acciones de esta ley prescriben al año, contado desde que cesa la conducta contraria a la competencia (artículo 56).', en: 'Actions under this law expire one year after the anticompetitive conduct ends (article 56).' },
     },
   ],
-  services: ['competencia-desleal', 'libre-competencia', 'litigio-pi'],
+  services: ['competencia-desleal', 'libre-competencia'],
   related: ['ley-358-05-proteccion-al-consumidor', 'ley-20-00-propiedad-industrial', 'ley-479-08-sociedades-comerciales', 'ley-488-08-mipymes'],
   sources: [
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 42-08 sobre la Defensa de la Competencia (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_No._42-08_Sobre_la_Defensa_de_la_Competencia.pdf' },

@@ -127,7 +127,7 @@ module.exports = {
       a: { es: 'No. La ley prohíbe a los obligados y a sus empleados revelar que enviaron información a la UAF o que revisan una operación.', en: 'No. The law forbids obligated parties and their staff from revealing that they sent information to the UAF or are reviewing a transaction.' },
     },
   ],
-  services: ['cuenta-bloqueada', 'lavado', 'lavado-inspecciones', 'defensa-penal'],
+  services: ['cuenta-bloqueada', 'lavado', 'lavado-inspecciones', 'defensa-penal', 'beneficiario-final', 'cuenta-bancaria', 'regulatorio-financiero', 'casas-empeno-prestamos', 'sanciones-internacionales', 'origen-fondos', 'efectivo-retenido', 'penal-economico'],
   related: ['ley-183-02-monetaria-y-financiera', 'ley-74-25-codigo-penal', 'ley-11-92-codigo-tributario'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley 155-17 contra el lavado de activos y el financiamiento del terrorismo (PDF)', url: 'https://sb.gob.do/media/4fod21i0/ley155-17-contra-el-lavado-de-activos-financiamiento-del-terrorismo.pdf' },

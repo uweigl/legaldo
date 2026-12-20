@@ -131,7 +131,7 @@ module.exports = {
       a: { es: 'Si se casaron bajo la comunidad de bienes, lo común se liquida y se reparte en partes iguales, salvo que los esposos acuerden otra cosa.', en: 'If you married under community of property, the shared property is settled and divided in equal shares, unless the spouses agree otherwise.' },
     },
   ],
-  services: ['divorcio', 'divorcio-contencioso', 'particion-divorcio', 'divorcio-no-registrado'],
+  services: ['divorcio', 'divorcio-contencioso', 'particion-divorcio', 'divorcio-no-registrado', 'medidas-provisionales-divorcio', 'divorcio-conyuge-ausente', 'divorcio-extranjeros'],
   related: ['ley-4-23-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'codigo-civil', 'ley-24-97-violencia-intrafamiliar'],
   sources: [
     { name: 'Junta Central Electoral: Manual del Oficial del Estado Civil, capítulo IX, El Divorcio (PDF)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=20231&language=es-ES&PortalId=1&TabId=240' },

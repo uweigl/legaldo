@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'Lo emite el Ministerio Público, que por ley administra el registro de antecedentes penales.', en: 'It is issued by the prosecution service, which by law runs the criminal record register.' },
     },
   ],
-  services: ['querella', 'victimas', 'querella-archivada', 'antecedentes'],
+  services: ['querella', 'victimas', 'querella-archivada', 'antecedentes', 'retiro-ficha'],
   related: ['ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'ley-277-04-defensa-publica', 'ley-590-16-policia', 'constitucion-dominicana'],
   sources: [
     { name: 'Procuraduría General de la República: Ley núm. 133-11, Orgánica del Ministerio Público (PDF)', url: 'https://www.pgr.gob.do/wp-content/uploads/2019/03/Ley-No.-133-11.pdf' },

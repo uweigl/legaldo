@@ -57,6 +57,10 @@ const T = {
     es: [(p) => `Pago reportado en ${p.ref}`, (p) => `El cliente subió un comprobante de pago para el caso ${p.ref}.`],
     en: [(p) => `Payment reported on ${p.ref}`, (p) => `The client uploaded proof of payment for case ${p.ref}.`],
   },
+  consult_bank: {
+    es: [(p) => `Datos de pago pedidos: ${p.ref}`, (p) => `${p.name} pide los datos de la cuenta para pagar la consulta ${p.ref}. Están en el plan de Leo.`],
+    en: [(p) => `Payment details requested: ${p.ref}`, (p) => `${p.name} asks for the account details to pay for consultation ${p.ref}. It is in Leo's plan.`],
+  },
   consult_requested: {
     es: [() => 'Nueva solicitud de consulta', (p) => `${p.name} solicitó una consulta.`],
     en: [() => 'New consultation request', (p) => `${p.name} requested a consultation.`],

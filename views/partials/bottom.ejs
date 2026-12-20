@@ -81,7 +81,7 @@
         <li><a href="/admin"><%= tr('Despacho', 'Firm office', 'Kanzlei-Büro') %></a></li>
         <% } else { %>
         <li><a href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></li>
-        <li><a href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></li>
+        <li><a href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></li>
         <li><a href="<%= user ? '/portal' : '/ingresar' %>"><%= user ? tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') : tr('Ingresar a mi Oficina Digital', 'Sign in to my Digital Office', 'Bei meinem Digitalen Büro anmelden') %></a></li>
         <% } %>
         <% i18n.LIVE.filter((l) => l !== lang).forEach((l) => { %><li><a href="/lang/<%= l %>?next=<%= encodeURIComponent(locals.url || '/') %>" lang="<%= l %>"><%= i18n.ALL[l].name %></a></li><% }) %>
@@ -172,8 +172,8 @@
   const tabs = isAdminUser
     ? [['/admin', '🏛️', tr('Despacho', 'Firm', 'Kanzlei'), /^\/admin\/?$/], ['/admin/casos', '🗂️', tr('Casos', 'Cases', 'Fälle'), /^\/admin\/casos/], ['/admin/agenda', '🗓️', tr('Agenda', 'Calendar', 'Kalender'), /^\/admin\/agenda/], ['/admin/mensajes', '💬', tr('Mensajes', 'Messages', 'Nachrichten'), /^\/admin\/(mensajes|respuestas)/], ['/admin/clientes', '👥', tr('Clientes', 'Clients', 'Mandanten'), /^\/admin\/clientes/]]
     : user
-    ? [['/portal', '🏠', tr('Mi oficina', 'My office', 'Mein Büro'), /^\/portal(?!\/(consulta|documentos))/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Nuevo caso', 'New case', 'Neuer Fall'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book', 'Beratung'), /^\/portal\/consulta/], ['/portal/documentos', '📁', tr('Papeles', 'Files', 'Dateien'), /^\/portal\/documentos/]]
-    : [['/', '🏠', tr('Inicio', 'Home', 'Start'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], ['/empezar', '➕', tr('Empezar', 'Start', 'Beginnen'), /^\/empezar/], ['/leyes', '📚', tr('Leyes', 'Laws', 'Gesetze'), /^\/leyes(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in', 'Anmelden'), /^\/(ingresar|registro|recuperar|restablecer)/]];
+    ? [['/portal', '🏠', tr('Mi oficina', 'My office', 'Mein Büro'), /^\/portal(?!\/(consulta|documentos))/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], [locals.tabStart || '/empezar', '➕', tr('Nuevo caso', 'New case', 'Neuer Fall'), /^\/empezar/], ['/portal/consulta', '📅', tr('Consulta', 'Book', 'Beratung'), /^\/portal\/consulta/], ['/portal/documentos', '📁', tr('Papeles', 'Files', 'Dateien'), /^\/portal\/documentos/]]
+    : [['/', '🏠', tr('Inicio', 'Home', 'Start'), /^\/$/], ['/servicios', '⚖️', tr('Servicios', 'Services', 'Leistungen'), /^\/(servicios|areas)(\/|$)/], [locals.tabStart || '/empezar', '➕', tr('Empezar', 'Start', 'Beginnen'), /^\/empezar/], ['/leyes', '📚', tr('Leyes', 'Laws', 'Gesetze'), /^\/leyes(\/|$)/], ['/ingresar', '👤', tr('Ingresar', 'Sign in', 'Anmelden'), /^\/(ingresar|registro|recuperar|restablecer)/]];
 %>
 <nav class="tabbar no-print<%= user ? '' : ' tabbar-guest' %>" aria-label="<%= tr('Accesos rápidos', 'Quick access', 'Schnellzugriff') %>">
   <% const tabTips = user && !isAdminUser ? [

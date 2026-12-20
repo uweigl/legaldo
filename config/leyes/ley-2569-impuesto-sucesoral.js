@@ -128,7 +128,7 @@ module.exports = {
       a: { es: 'La DGII cobra la misma tasa del impuesto sobre la renta de las empresas, 27 % desde 2015. Cuando la ley presume una donación entre parientes, aplica la tasa sucesoral, 3 % en 2026.', en: 'The DGII charges the corporate income tax rate, 27% since 2015. When the law presumes a gift between relatives, it applies the inheritance rate, 3% in 2026.' },
     },
   ],
-  services: ['impuesto-sucesoral', 'sucesion', 'traspaso-inmueble-heredado', 'donacion-inmueble'],
+  services: ['impuesto-sucesoral', 'sucesion', 'traspaso-inmueble-heredado', 'donacion-inmueble', 'particion-amigable', 'bienes-fallecido', 'plan-patrimonial', 'donacion', 'sucesion-internacional', 'herencia-empresa', 'sucesion-antigua', 'legado-benefico'],
   related: ['ley-11-92-codigo-tributario', 'ley-108-05-registro-inmobiliario', 'codigo-civil', 'ley-985-filiacion'],
   sources: [
     { name: 'DGII: Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones, texto con sus modificaciones (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf' },

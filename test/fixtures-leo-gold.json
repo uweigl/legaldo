@@ -2573,5 +2573,38 @@
    "deportacion"
   ],
   "note": "exit ban after release"
+ },
+ {
+  "q": "mi casero no me devuelve el depósito",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "depósito, primera persona"
+ },
+ {
+  "q": "el dueño no me devuelve el depósito",
+  "lang": "es",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "depósito"
+ },
+ {
+  "q": "me despidieron",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo",
+   "despido-revision"
+  ],
+  "note": "despido corto"
+ },
+ {
+  "q": "my landlord won't give back my deposit",
+  "lang": "en",
+  "ok": [
+   "inquilino"
+  ],
+  "note": "deposit"
  }
 ]

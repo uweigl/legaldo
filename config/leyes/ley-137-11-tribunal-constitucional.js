@@ -118,7 +118,7 @@ module.exports = {
       a: { es: 'El recurso de revisión ante el Tribunal Constitucional se presenta dentro de cinco días (artículo 95 de la Ley 137-11).', en: 'The review appeal before the Constitutional Court must be filed within five days (article 95 of Law 137-11).' },
     },
   ],
-  services: ['amparo', 'amparo-salud', 'inconstitucionalidad', 'apelacion'],
+  services: ['amparo', 'amparo-salud', 'inconstitucionalidad', 'apelacion', 'accion-colectiva'],
   related: ['constitucion-dominicana', 'ley-13-07-tribunal-contencioso', 'ley-107-13-derechos-ante-la-administracion', 'ley-172-13-proteccion-de-datos'],
   sources: [
     { name: 'Constitución de la República Dominicana 2024, artículos 70 a 72 y 184 a 188 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },

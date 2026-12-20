@@ -121,7 +121,7 @@ module.exports = {
       a: { es: 'La ley castiga al dueño o inquilino que presta o usa un lugar sabiendo que se usa para drogas, y puede ordenar el cierre del establecimiento. Si sospecha algo en una propiedad suya, actúe pronto y busque orientación.', en: 'The law punishes an owner or tenant who lends or uses a place knowing it is used for drugs, and can order the premises closed. If you suspect something in a property of yours, act soon and get advice.' },
     },
   ],
-  services: ['defensa-penal', 'salidas-alternas', 'adolescente-penal'],
+  services: ['defensa-penal', 'salidas-alternas'],
   related: ['ley-74-25-codigo-penal', 'ley-76-02-codigo-procesal-penal', 'ley-155-17-lavado-de-activos', 'ley-631-16-armas'],
   sources: [
     { name: 'Ministerio de Interior y Policía: Ley núm. 50-88 sobre Drogas y Sustancias Controladas (PDF)', url: 'https://mip.gob.do/wp-content/uploads/2026/02/Ley-No.50-88-sobre-Drogas-y-Sustancias-Controladas.pdf' },

@@ -129,7 +129,7 @@ module.exports = {
       a: { es: 'La Constitución dice que la justicia se administra gratuitamente: no se le paga al juez. Pero hay otros gastos, como abogado, alguacil, copias y, si se pierde, las costas.', en: 'The Constitution says justice is administered free of charge: you do not pay the judge. But there are other costs, such as a lawyer, a bailiff, copies and, if you lose, costs.' },
     },
   ],
-  services: ['consulta-inicial', 'demanda-civil', 'apelacion', 'inquilino'],
+  services: ['demanda-civil', 'apelacion'],
   related: ['ley-2-23-casacion', 'codigo-de-procedimiento-civil', 'ley-97-25-codigo-procesal-penal', 'constitucion-dominicana', 'ley-13-07-tribunal-contencioso', 'ley-277-04-defensa-publica'],
   sources: [
     { name: 'Constitución de la República Dominicana 2024, artículos 149 a 168 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },

@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'Los extranjeros no residentes no pueden. Un extranjero con residencia permanente puede solicitarla con su tarjeta de residencia y su pasaporte, cumpliendo los demás requisitos.', en: 'Non-resident foreigners cannot. A foreigner with permanent residence can apply with the residence card and passport, meeting the other requirements.' },
     },
   ],
-  services: ['licencia-armas', 'defensa-penal'],
+  services: ['licencia-armas', 'defensa-penal', 'seguridad-privada'],
   related: ['ley-74-25-codigo-penal', 'ley-76-02-codigo-procesal-penal', 'ley-24-97-violencia-intrafamiliar', 'ley-50-88-drogas'],
   sources: [
     { name: 'Ministerio de Interior y Policía: Ley núm. 631-16 (PDF)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley-631-16-armas.pdf' },

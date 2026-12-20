@@ -298,8 +298,13 @@ test('consultation booking: valid slots only, no double booking', async () => {
   assert.equal(get('SELECT COUNT(*) AS n FROM consultations').n, 1);
   assert.ok(!listSlots().some((d) => d.slots.includes(slot)));
 
-  // Cancelling frees the slot again
   const id = get('SELECT id FROM consultations').id;
+  // Without bank details on the site, the client asks for them here: one task in the lawyer's plan, however often they tap
+  assert.equal((await b.post(`/portal/consultas/${id}/datos`)).status, 404);
+  await a.post(`/portal/consultas/${id}/datos`);
+  await a.post(`/portal/consultas/${id}/datos`);
+  assert.equal(get(`SELECT COUNT(*) AS n FROM reminders WHERE text LIKE ? AND done_at IS NULL`, `%consulta C-${id} %`).n, 1);
+  // Cancelling frees the slot again
   await b.post(`/portal/consultas/${id}/cancelar`); // not the owner: no effect
   assert.equal(get('SELECT status AS s FROM consultations WHERE id = ?', id).s, 'requested');
   await a.post(`/portal/consultas/${id}/cancelar`);
@@ -409,7 +414,7 @@ test('Leo plans the lawyer’s day: reminders in the plan and the calendar, done
   // Bad input is refused
   await law.post('/admin/recordatorios', { text: '', due_on: day });
   await law.post('/admin/recordatorios', { text: 'x', due_on: 'mañana' });
-  assert.equal(get(`SELECT COUNT(*) AS n FROM reminders`).n, 1);
+  assert.equal(get(`SELECT COUNT(*) AS n FROM reminders WHERE text NOT LIKE '%consulta C-%'`).n, 1);
 });
 
 test('password reset by emailed link, and account settings', async () => {
@@ -2954,4 +2959,12 @@ test('home page: the example case is one of twenty real services, with dates cou
   assert.match(page, /Registro de marca/);
   assert.match(page, /cp-at-3/);
   assert.match(page, /<li class="current"><span>Solicitud depositada en ONAPI/);
+});
+
+test('consultations are never offered on official Dominican holidays (config/feriados.js)', () => {
+  const feriados = Object.values(require('../config/feriados')).flat();
+  // From a Monday a week before Christmas 2026, far enough to cover the new year's first holidays
+  const days = listSlots(new Date('2026-12-14T12:00:00Z')).map((d) => d.date);
+  for (const f of feriados) assert.ok(!days.includes(f), f + ' is offered');
+  assert.ok(days.includes('2026-12-24'), 'Christmas Eve is a working day unless a lawyer blocks it');
 });

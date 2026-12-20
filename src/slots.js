@@ -30,7 +30,8 @@ function listSlots(nowDate = new Date()) {
     )
   );
 
-  const blocked = new Set(all('SELECT date FROM blocked_days').map((r) => r.date));
+  // Days a lawyer blocked by hand, plus the official non-working days (config/feriados.js)
+  const blocked = new Set([...all('SELECT date FROM blocked_days').map((r) => r.date), ...Object.values(require('../config/feriados')).flat()]);
 
   // "Local" DR date expressed through UTC getters.
   const local = new Date(nowDate.getTime() + offsetMs);

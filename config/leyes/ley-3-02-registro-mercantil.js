@@ -135,7 +135,7 @@ module.exports = {
       a: { es: 'La ley deja que cada Cámara de Comercio y Producción fije sus tarifas (artículo 8), así que hay que consultarlas en la Cámara de su provincia.', en: 'The law lets each Chamber of Commerce and Production set its own fees (article 8), so check with the Chamber in your province.' },
     },
   ],
-  services: ['persona-fisica', 'formalizacion-negocio', 'regularizacion', 'srl'],
+  services: ['persona-fisica', 'formalizacion-negocio', 'regularizacion', 'srl', 'cumplimiento', 'modificacion', 'certificaciones', 'sucursal'],
   related: ['ley-479-08-sociedades-comerciales', 'ley-20-00-propiedad-industrial', 'ley-488-08-mipymes', 'ley-11-92-codigo-tributario'],
   sources: [
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 3-02 sobre Registro Mercantil (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%203-02%20Registro%20Mercantil.pdf' },

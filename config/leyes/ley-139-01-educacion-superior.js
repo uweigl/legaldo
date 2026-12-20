@@ -134,7 +134,7 @@ module.exports = {
       a: { es: 'La ley dice que la reválida es una facultad del Estado, que se hace a través de la institución de educación superior pública, según los reglamentos y con la certificación del MESCYT.', en: 'The law says revalidation is a power of the State, carried out through the public higher education institution, under the regulations and with the MESCYT’s certification.' },
     },
   ],
-  services: ['educacion-reclamo', 'titulos-academicos', 'educacion'],
+  services: ['educacion-reclamo', 'titulos-academicos', 'educacion', 'convalidacion-estudios'],
   related: ['ley-66-97-educacion', 'ley-49-00-juventud', 'ley-358-05-proteccion-al-consumidor'],
   sources: [
     { name: 'DGII: Ley núm. 139-01 de Educación Superior, Ciencia y Tecnología (PDF escaneado)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/139-01.pdf' },

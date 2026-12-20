@@ -134,7 +134,7 @@ module.exports = {
       a: { es: 'Reproducir, distribuir o comunicar obras sin autorización puede castigarse con prisión de seis meses a tres años y multa de cincuenta a mil salarios mínimos (artículo 169).', en: 'Reproducing, distributing or communicating works without authorisation can be punished with six months to three years in prison and a fine of fifty to one thousand minimum wages (article 169).' },
     },
   ],
-  services: ['derecho-autor', 'regalias-gestion-colectiva', 'cesion-pi', 'defensa-infraccion-pi'],
+  services: ['derecho-autor', 'regalias-gestion-colectiva', 'cesion-pi', 'defensa-infraccion-pi', 'software', 'musica-entretenimiento', 'auditoria-pi', 'musica-en-negocios', 'retiro-contenido', 'permisos-uso-obras', 'contrato-editorial', 'creativos-encargos', 'licencias-software-auditoria', 'videojuegos-esports', 'cable-internet-contenidos', 'espectaculos-permisos', 'litigio-pi', 'contrato-tecnologia'],
   related: ['ley-20-00-propiedad-industrial', 'ley-126-02-comercio-electronico', 'ley-53-07-alta-tecnologia', 'ley-479-08-sociedades-comerciales'],
   sources: [
     { name: 'ONDA: Ley 65-00 sobre Derecho de Autor, con las modificaciones de la Ley 424-06 (PDF)', url: 'https://onda.gob.do/wp-content/uploads/2023/06/Ley-65-00.pdf' },

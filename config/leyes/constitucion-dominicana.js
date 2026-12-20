@@ -135,7 +135,7 @@ module.exports = {
       a: { es: 'Sí. El artículo 55 dice que la unión singular y estable entre un hombre y una mujer, libres de impedimento para casarse, que forman un hogar de hecho, genera derechos y deberes personales y sobre los bienes, de conformidad con la ley.', en: 'Yes. Article 55 says that a single, stable union between a man and a woman free to marry, who keep a de facto home, creates personal and property rights and duties, as the law provides.' },
     },
   ],
-  services: ['amparo', 'inconstitucionalidad', 'contencioso-administrativo', 'expropiacion'],
+  services: ['amparo', 'inconstitucionalidad', 'contencioso-administrativo', 'expropiacion', 'union-libre', 'nacionalidad-descendencia', 'extradicion', 'derechos-humanos', 'publicidad-imagen', 'derecho-olvido', 'inmueble-pareja', 'bienes-union-libre', 'conviviente-sobreviviente', 'conyuge-sobreviviente', 'renuncia-recuperacion-nacionalidad', 'detencion-migratoria', 'familiar-detenido', 'prision-injusta', 'accion-colectiva', 'doble-nacionalidad', 'nacionalidad'],
   related: ['ley-137-11-tribunal-constitucional', 'codigo-civil', 'ley-97-25-codigo-procesal-penal', 'ley-344-expropiacion', 'ley-20-23-regimen-electoral'],
   sources: [
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },

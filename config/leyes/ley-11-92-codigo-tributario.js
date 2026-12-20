@@ -144,7 +144,7 @@ module.exports = {
       a: { es: 'No. Según la DGII, la inscripción de una persona física en el RNC es gratuita y se puede hacer por la Oficina Virtual o en una oficina de la DGII.', en: 'No. According to the DGII, registering an individual in the RNC is free and can be done online through the Oficina Virtual or at a DGII office.' },
     },
   ],
-  services: ['fiscal', 'regularizacion-fiscal', 'fiscalizacion-dgii', 'ncf'],
+  services: ['fiscal', 'regularizacion-fiscal', 'fiscalizacion-dgii', 'ncf', 'rnc', 'regimen-simplificado', 'impuestos-diaspora', 'freelance-exterior', 'planificacion-fiscal', 'cese-temporal', 'sanciones-internacionales', 'ganancia-capital-inmueble', 'residencia-fiscal', 'doble-tributacion', 'ganancia-capital', 'cierre-rnc-personal', 'precios-transferencia', 'pagos-exterior', 'establecimiento-permanente', 'dividendos-socios', 'anticipos-activos', 'reembolso-impuestos', 'consulta-dgii', 'cobro-coactivo-dgii', 'prescripcion-fiscal', 'responsabilidad-fiscal-socios', 'delito-tributario', 'diagnostico-fiscal'],
   related: ['ley-253-12-fortalecimiento-recaudatorio', 'ley-488-08-mipymes', 'ley-479-08-sociedades-comerciales', 'ley-13-07-tribunal-contencioso'],
   sources: [
     { name: 'DGII: Código Tributario, Ley 11-92 (texto con modificaciones, PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/11-92.pdf' },

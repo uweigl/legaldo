@@ -127,7 +127,7 @@ module.exports = {
       a: { es: 'Sí, los fiscales seguían aplicándola en noviembre de 2026. El nuevo Código Penal, en vigor desde agosto de 2026, agrega delitos como la difusión de contenido íntimo y el acoso cibernético.', en: 'Yes, prosecutors were still applying it in November 2026. The new Penal Code, in force since August 2026, adds offences such as sharing intimate content and cyber-harassment.' },
     },
   ],
-  services: ['delitos-digitales', 'prueba-digital', 'querella', 'difamacion-injuria'],
+  services: ['delitos-digitales', 'prueba-digital', 'querella', 'difamacion-injuria', 'ciberseguridad', 'imagenes-intimas', 'suplantacion-identidad'],
   related: ['ley-74-25-codigo-penal', 'ley-76-02-codigo-procesal-penal', 'ley-172-13-proteccion-de-datos', 'ley-126-02-comercio-electronico'],
   sources: [
     { name: 'DGII: Ley núm. 53-07 sobre Crímenes y Delitos de Alta Tecnología (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/53-07.pdf' },

@@ -27,7 +27,7 @@
     if (LG !== 'de' || !DE) return window.ldIndex();
     return enIdx || (enIdx = Promise.all([window.ldIndex(), getJSON('/buscar.json?hl=en')]).then(function (r) {
       var shown = {}; r[0].forEach(function (x) { shown[x.u] = x; });
-      return r[1].map(function (x) { var g = shown[x.u]; return Object.assign({}, x, { show: g ? g.t : x.t }); });
+      return r[1].map(function (x) { var g = shown[x.u]; return Object.assign({}, x, { show: g ? g.t : x.t, $: g && g.$ ? g.$ : x.$ }); });
     }).catch(function () { return window.ldIndex(); }));
   };
   var plain = Mind.plain;
@@ -146,6 +146,8 @@
   };
 
   // ---- What he can answer without knowing the case ----
+  // A general question about rights, with no topic yet ("¿qué derechos tengo?")
+  var RIGHTS_Q = /^((que|cuales) (son )?(mis |los )?derechos( tengo| tiene| me tocan| me da| me dan)?( como \w+)?|mis derechos|conocer mis derechos|what (are )?(my )?rights( do i have)?( as an? \w+)?|(what|which) rights (do i have|have i)( as an? \w+)?|my rights|know my rights)\??$/;
   var INTENTS = [
     [/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hello|hi|hey|good (morning|afternoon|evening))\b/, 'joy', function () { return [{ text: T('¡Hola! Cuénteme con sus palabras qué le pasa y le digo por dónde empezar.', 'Hello! Tell me in your own words what is going on and I will tell you where to start.', 'Hallo! Erzählen Sie mir in Ihren eigenen Worten, worum es geht, und ich sage Ihnen, wo Sie anfangen.') }]; }],
     [/\b(quien eres|que eres|con quien (hablo|estoy hablando)|who am i (talking|speaking) (to|with)|eres (un |una )?(robot|bot|abogad[oa]|persona|humano|real|ia|inteligencia artificial|maquina|chatgpt)|who are you|are you (a |an )?(robot|bot|lawyer|human|person|real|ai|chatgpt))\b/, 'shy', function () { return [{ text: T('Soy Leo, el búho de Juris. No soy abogado ni una persona, y tampoco una inteligencia artificial que inventa respuestas: respondo con lo que la firma tiene escrito, y lo que no sé se lo digo. Le ayudo a encontrar el servicio que necesita y a contarle su caso al abogado, que es quien le responde.', 'I am Leo, the Juris owl. I am not a lawyer or a person, nor an AI that makes answers up: I answer from what the firm has written, and when I do not know, I say so. I help you find the service you need and tell your case to the lawyer, who is the one who answers you.', 'Ich bin Leo, die Eule von Juris. Ich bin kein Anwalt und kein Mensch, und auch keine künstliche Intelligenz, die Antworten erfindet: Ich antworte mit dem, was die Kanzlei geschrieben hat, und was ich nicht weiß, sage ich Ihnen. Ich helfe Ihnen, die passende Leistung zu finden und Ihren Fall dem Juris-Anwaltsteam zu schildern, das Ihnen dann antwortet.') }]; }],
@@ -155,7 +157,7 @@
     [/\b(lo voy a pensar|voy a pensarlo|lo pienso|lo pensare|dejame pensarlo|dejeme pensarlo|despues (le|les|te) escribo|luego (vuelvo|le escribo)|i will think about it|i'll think about it|let me think)\b/, 'tender', function () { return [{ text: T('Claro, piénselo con calma: no hay prisa ni compromiso. La oficina digital está abierta las 24 horas, todos los días; cuando quiera, aquí estoy.', 'Of course, take your time: there is no rush and no commitment. The digital office is open 24 hours a day, every day; whenever you like, I am here.', 'Natürlich, überlegen Sie in Ruhe: Es gibt keine Eile und keine Verpflichtung. Das Digitale Büro ist rund um die Uhr geöffnet, jeden Tag; wann immer Sie möchten, bin ich hier.') }]; }],
     [/\b((eso )?no es (lo que|eso lo que) (pregunte|quise decir|quiero|necesito)|no me (entendiste|entendio|entiende)|me entendiste mal|that'?s not what i (asked|meant)|you (did not|didn'?t) understand)\b/, 'sorry', function () { return [{ text: T('Perdone, le entendí mal. Dígamelo con otras palabras, o cuénteme su caso y se lo paso al abogado, que sí puede responderle.', 'Sorry, I misunderstood. Tell me in other words, or tell me your case and I will pass it to the lawyer, who can answer you.', 'Entschuldigung, da habe ich Sie falsch verstanden. Sagen Sie es mir mit anderen Worten, oder erzählen Sie mir Ihren Fall, und ich gebe ihn an das Juris-Anwaltsteam weiter, das Ihnen antworten kann.'), links: [{ u: '/empezar', t: T('Enviar mi caso', 'Send my case', 'Meinen Fall senden') }] }]; }],
     // A general question about rights, with no topic yet: the library, then one question for the topic (a named topic goes to the law itself)
-    [/^((que|cuales) (son )?(mis |los )?derechos( tengo| tiene| me tocan)?|mis derechos|conocer mis derechos|what (are )?(my )?rights( do i have)?|what rights do i have|my rights|know my rights)\??$/, 'listening', function () { return [{ text: T('La Biblioteca Juris explica las leyes dominicanas en palabras sencillas: lo que cada una le da y lo que le pide. Dígame el tema (alquiler, trabajo, herencia, tránsito, familia…) y le digo qué ley le toca.', 'The Juris Library explains Dominican laws in plain words: what each one gives you and what it asks of you. Tell me the topic (rent, work, inheritance, traffic, family…) and I will tell you which law applies.', 'Die Juris-Bibliothek erklärt die dominikanischen Gesetze in einfachen Worten: was jedes Ihnen gibt und was es von Ihnen verlangt. Nennen Sie mir das Thema (Miete, Arbeit, Erbe, Verkehr, Familie …), und ich sage Ihnen, welches Gesetz gilt.'), links: [{ u: '/leyes', t: T('Abrir la Biblioteca Juris', 'Open the Juris Library', 'Die Juris-Bibliothek öffnen') }] }]; }],
+    [RIGHTS_Q, 'listening', function () { return [{ text: T('La Biblioteca Juris explica las leyes dominicanas en palabras sencillas: lo que cada una le da y lo que le pide. Dígame el tema (alquiler, trabajo, herencia, tránsito, familia…) y le digo qué ley le toca.', 'The Juris Library explains Dominican laws in plain words: what each one gives you and what it asks of you. Tell me the topic (rent, work, inheritance, traffic, family…) and I will tell you which law applies.', 'Die Juris-Bibliothek erklärt die dominikanischen Gesetze in einfachen Worten: was jedes Ihnen gibt und was es von Ihnen verlangt. Nennen Sie mir das Thema (Miete, Arbeit, Erbe, Verkehr, Familie …), und ich sage Ihnen, welches Gesetz gilt.'), links: [{ u: '/leyes', t: T('Abrir la Biblioteca Juris', 'Open the Juris Library', 'Die Juris-Bibliothek öffnen') }] }]; }],
     [/^(tengo|tenia|hay) (una )?(pregunta|duda|consulta)|^(una|otra) (pregunta|duda)|^(i have|got) a question|^quick question/, 'listening', function () { return [{ text: T('Claro, dígame. Le respondo con lo que la firma tiene escrito, o le digo con honestidad si no lo sé.', 'Of course, go ahead. I answer with what the firm has written, or tell you honestly if I do not know.', 'Gern, fragen Sie. Ich antworte mit dem, was die Kanzlei geschrieben hat, oder sage Ihnen ehrlich, wenn ich es nicht weiß.') }]; }],
     [/^(gracias|muchas gracias|mil gracias|thanks|thank you)\b/, 'grateful', function () { return [{ text: say('gratitude') || T('Con mucho gusto.', 'My pleasure.', 'Sehr gern.') }]; }],
     [/\b(que (dia|fecha) es hoy|que dia es|que hora es|what (day|date|time) is it|what is the date)\b/, 'bright', function () { var d = new Date(); return [{ text: T('Hoy es ', 'Today is ', 'Heute ist ') + d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }) + T(', y son las ', ', and it is ', ', und es ist ') + d.toLocaleTimeString(LOC, { hour: 'numeric', minute: '2-digit' }) + T('. La oficina digital está abierta: recibe casos a cualquier hora, todos los días.', '. The digital office is open: it takes cases at any hour, every day.', ' Uhr. Das Digitale Büro ist geöffnet: Es nimmt Fälle rund um die Uhr an, jeden Tag.') }]; }],
@@ -348,10 +350,36 @@
       if (!hit || (hit.sure ? hit.score < (general ? 0.7 : 0.8) : hit.score < 1)) return false;
       // a law answers only when it is clearly the one asked about: a wrong law is worse than none
       if (which === '_law' && !(hit.sure && hit.score >= 0.95)) return false;
-      var d = hit.doc._show || hit.doc, links = linksOf(d).slice(0, 1);
-      if (d.sv) links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') });
-      pending = null;
-      leoSays(feelFirst([{ text: (d.lw ? T('La Biblioteca Juris lo explica así: ', 'The Juris Library explains it like this: ', 'Die Juris-Bibliothek erklärt es so: ') : T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ')) + d.a, links: links }]), 'bright');
+      sayDoc(hit.doc);
+      return true;
+    });
+  };
+  // A guide's passage or a law's answer; a law's ends on its service, with Empezar, and that service becomes the one talked about
+  var sayDoc = function (doc) {
+    var d = doc._show || doc, links = linksOf(d).slice(0, 1);
+    if (d.sv) {
+      links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') });
+      if (d.lw) { links.push({ u: '/empezar?servicio=' + d.sv, t: T('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') }); asked.lastSvc = d.sv; keep(); }
+    }
+    pending = null;
+    leoSays(feelFirst([{ text: (d.lw ? T('La Biblioteca Juris lo explica así: ', 'The Juris Library explains it like this: ', 'Die Juris-Bibliothek erklärt es so: ') : T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ')) + d.a, links: links }]), 'bright');
+  };
+  // The law page being read (/leyes/<id>): its questions come first there, and its first service is the one "¿cuánto cuesta?" is about
+  var pageLaw = (location.pathname.match(/^\/leyes\/([a-z0-9-]+)\/?$/) || [])[1] || null;
+  var LAWISH = /\b(derechos?|ley|leyes|codigo|constitucion|law|laws|rights?|entitled)\b/;
+  var lawDocs = function (list) { return list._page || (list._page = pool(list, '_law').filter(function (d) { return (d.u || '').split('#')[0].replace(/\/texto$/, '') === '/leyes/' + pageLaw; })); };
+  if (pageLaw) library().then(function (list) { var d = lawDocs(list).filter(function (x) { return x.sv; })[0]; if (d) { pageSvc = pageSvc || d.sv; if (!asked.lastSvc) { asked.lastSvc = d.sv; keep(); } } }).catch(function () {});
+  var fromPageLaw = function (text, p) {
+    if (!pageLaw) return Promise.resolve(false);
+    return library().then(function (list) {
+      var mine = lawDocs(list);
+      if (!mine.length) return false;
+      // "¿qué derechos tengo (como inquilino)?" on the page: this law's rights
+      var rights = (RIGHTS_Q.test(p) || /^(que|cuales|what)\b.*\b(derechos|rights)\b/.test(p)) && mine.filter(function (d) { return d.lk === 'rights'; })[0];
+      if (rights) { sayDoc(rights); return true; }
+      var hit = Mind.rank(text, mine);
+      if (!hit || hit.score < 0.6) return false;
+      sayDoc(hit.doc);
       return true;
     });
   };
@@ -414,7 +442,9 @@
     // A story of something painful comes first; a question that carries a feeling is still answered
     var story = !!feel.top && !isQ;
     feelNow = feel.top && isQ ? feel.top : null;
-    var asks = p.length < 160 && !answer.inner && !story && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
+    // "mi casero no me devuelve el depósito": the story of a problem, not a question for the FAQ; it goes to the services
+    var problem = !isQ && !pending && /^(mi|mis|el|la|los|las) [a-z]+( [a-z]+)? no (me|nos|le|les|quiere|quieren)\b|^no me (quiere|quieren|devuelve|devuelven|paga|pagan|dan|da|deja|dejan)\b|^me (deben|despidieron|botaron|cancelaron|desalojaron|quieren (sacar|desalojar|botar))\b|^(my|the) [a-z]+ (won'?t|will not|doesn'?t|does not|refuses to)\b|^i (was|got) (fired|evicted)\b/.test(p);
+    var asks = p.length < 160 && !answer.inner && !story && !problem && !/\bconsultas?\b/.test(p) ? aspectsOf(p) : [];
     var short = p.length < 160 && !answer.inner && !story;
     if (!asks.length && asked.lastAsks && !pending && p.length < 45 && /^(y|and) (el|la|los|las|un|una|unos|unas|de|del|para|por|en|the|a|an|for)?\b/.test(p.replace(/^[¿¡\s]+/, '')) && !/^(y|and) (si|if)\b/.test(p.replace(/^[¿¡\s]+/, ''))) asks = asked.lastAsks.slice();
     // "¿qué documentos necesito?" asks which ones (the service's list), not how the Digital Office takes them
@@ -446,12 +476,18 @@
           return fromLibrary(said + ' ' + it.t).then(function (ok) { return ok || fromGuides(said + ' ' + it.t); }).then(function (ok) { if (ok) pending = null; return ok; });
         });
       },
+      // 0r. "¿qué derechos tengo?": on a law page, that law's rights; elsewhere, the library and one question for the topic
+      function () { if (!(short && !pending && RIGHTS_Q.test(p.replace(/^[¿¡\s]+/, '')))) return false; return fromPageLaw(text, p.replace(/^[¿¡\s]+/, '')).then(function (ok) { if (ok) return true; var it = INTENTS.filter(function (x) { return x[0] === RIGHTS_Q; })[0]; leoSays(it[2](), it[1]); return true; }); },
+      // 0l. on a law page, a question is first about that law
+      function () { return short && !pending && !asks.length && (isQ || LAWISH.test(p)) && fromPageLaw(text, p.replace(/^[¿¡\s]+/, '')); },
+      // 0m. a question that names rights or a law ("¿qué derechos me da la ley de alquileres?") goes to the library before the FAQ and glossary
+      function () { return short && isQ && !pending && !doYouQ && !asks.length && LAWISH.test(p) && fromGuides(text, true, '_law'); },
       // 0b. a question the firm has answered in writing almost word for word ("¿es seguro enviar mis documentos?")
-      function () { return short && (isQ || (p.length < 60 && !pending)) && !which && !doYouQ && (asks.indexOf('steps') < 0 || START_Q.test(p.replace(/^[¿¡\s]+/, ''))) && fromLibrary(text, needs || asks.length && !namesSomething(text) ? 'firm' : true); },
+      function () { return short && !problem && (isQ || (p.length < 60 && !pending)) && !which && !doYouQ && (asks.indexOf('steps') < 0 || START_Q.test(p.replace(/^[¿¡\s]+/, ''))) && fromLibrary(text, needs || asks.length && !namesSomething(text) ? 'firm' : true); },
       // 1. a question about a service named in it: its price, time, documents, steps...
       function () { return forService && svcAnswer(text, asks, 'named'); },
       // 2. a question the firm has already answered in writing (how we work, the FAQ, the areas, the tools' rules)
-      function () { return short && (isQ || (p.length < 60 && !pending)) && !which && !doYouQ && !needs && fromLibrary(text); },
+      function () { return short && !problem && (isQ || (p.length < 60 && !pending)) && !which && !doYouQ && !needs && fromLibrary(text); },
       // 2b. a question one of the free tools answers with the person's own numbers ("¿cuánto me corresponde?",
       // "¿cuánto pago en total por traspasar una casa de 5 millones?", "¿SRL o EIRL?"): the tool, then the closest services
       function () {
@@ -504,6 +540,11 @@
     // "¿hacen casos penales?": yes, they take every case; the services closest to it
     var doYou = (isQ && !pending && p.length < 110 && !FREE.test(p) && DO_YOU.test(p.replace(/^[¿¡\s]+/, ''))) || NEED_LAWYER.test(p);
     var generalQ = isQ && !pending && !doYou && p.length < 110 && GENERAL_Q.test(p.replace(/^[¿¡\s]+/, ''));
+    if (generalQ && !rest.lawTried) return library().then(function (list) {
+      var hit = Mind.rank(text, pool(list, '_law'));
+      if (hit && hit.sure && hit.score >= 0.75) { sayDoc(hit.doc); return; }
+      rest.lawTried = true; rest(text, p, isQ, feel, orig); rest.lawTried = false;
+    });
     if (generalQ) return services(text, Mind.understand(text).topic).then(function (found) {
       if (found.length) asked.lastSvc = found[0].u.split('/').pop();
       feelNow = feel.top || null;

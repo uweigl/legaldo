@@ -146,7 +146,7 @@ module.exports = {
       a: { es: 'Sí. Salvo motivos graves, el padre y la madre no pueden oponerse a que el niño se relacione con sus abuelos. Si no se ponen de acuerdo, la sala civil del Tribunal de Niños, Niñas y Adolescentes fija cómo será esa relación.', en: 'Yes. Except for serious reasons, the father and mother may not oppose the child’s relationship with the grandparents. If they cannot agree, the civil chamber of the Children and Adolescents Court sets how that relationship will work.' },
     },
   ],
-  services: ['hijos', 'viaje-menor', 'demandado-pension', 'cambio-guarda'],
+  services: ['hijos', 'viaje-menor', 'demandado-pension', 'cambio-guarda', 'adopcion', 'restitucion-menores', 'pension-exterior', 'bienes-menor', 'revision-pension', 'visitas-abuelos', 'guarda-familiar', 'autoridad-parental', 'retencion-menor-local', 'permiso-judicial-menor', 'reubicacion-menor', 'impedimento-salida-menor', 'acoso-escolar', 'menores-redes', 'alimentos-embarazo', 'adopcion-hijo-conyuge', 'adopcion-internacional', 'guarda-emigracion-menor', 'pension-demandado-exterior', 'pasantias-menores', 'embargo-salario-empleador', 'tutor-para-hijos', 'guarderias-hogares', 'desacuerdo-padres', 'proteccion-menores', 'adolescente-penal'],
   related: ['ley-1306-bis-divorcio', 'ley-4-23-actos-del-estado-civil', 'ley-985-filiacion', 'ley-24-97-violencia-intrafamiliar', 'ley-74-25-codigo-penal'],
   sources: [
     { name: 'Poder Judicial: Código para el Sistema de Protección y los Derechos Fundamentales de Niños, Niñas y Adolescentes, edición 2007 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_NNA.pdf' },

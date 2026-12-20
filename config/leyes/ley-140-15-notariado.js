@@ -125,7 +125,7 @@ module.exports = {
       a: { es: 'Ante el Colegio Dominicano de Notarios, que, si la queja es seria, la tramita a la Suprema Corte de Justicia (artículo 53). Si el notario le causó un daño directo, también responde civilmente (artículo 54).', en: 'With the Dominican College of Notaries, which, if the complaint is serious, forwards it to the Supreme Court (article 53). If the notary caused you direct harm, he or she is also civilly liable (article 54).' },
     },
   ],
-  services: ['notarial', 'poder', 'declaracion-jurada', 'firma-desde-exterior'],
+  services: ['notarial', 'poder', 'declaracion-jurada', 'firma-desde-exterior', 'reconocimiento-deuda', 'testamento', 'regimen-matrimonial', 'acta-comprobacion-inmueble', 'notoriedad', 'busqueda-testamento', 'revocacion-poder', 'misma-persona', 'testamento-extranjeros', 'preservacion-pruebas', 'plan-patrimonial'],
   related: ['codigo-civil', 'ley-108-05-registro-inmobiliario', 'ley-3-19-colegio-de-abogados', 'codigo-de-procedimiento-civil'],
   sources: [
     { name: 'DGII: Ley núm. 140-15 del Notariado, Gaceta Oficial núm. 10809 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },

@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'Los decretos 115-25 y 209-25 de 2025 ordenaron planificar su fusión y reorganización, con una comisión presidida por el ministro de Agricultura. Pregunte en su oficina local o en Agricultura dónde se tramita hoy su caso.', en: 'Decrees 115-25 and 209-25 of 2025 ordered the planning of its merger and reorganisation, with a commission chaired by the Minister of Agriculture. Ask at your local office or at Agriculture where your matter is handled today.' },
     },
   ],
-  services: ['parceleros-iad', 'titulacion-estado', 'litis-tierras', 'sucesion'],
+  services: ['parceleros-iad', 'titulacion-estado'],
   related: ['ley-108-05-registro-inmobiliario', 'ley-6186-fomento-agricola', 'ley-64-00-medio-ambiente', 'constitucion-dominicana', 'ley-5852-dominio-de-aguas'],
   sources: [
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 145 de 1975 sobre parcelas de la reforma agraria (PDF)', url: 'https://consultoria.gov.do/api/document/3303818' },

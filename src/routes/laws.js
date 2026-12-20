@@ -13,23 +13,48 @@ function label(l, L) {
   if (l.kind === 'ley' && l.number) return `${L({ es: 'Ley', en: 'Law', de: 'Gesetz' })} ${l.number}`;
   return L(l.short);
 }
-// Accent-blind words of a law, for the search box: number (with and without "ley"), names, summary, topic.
+// Accent-blind words of a law, for the search box: its names first (number with and without "ley", names, summary,
+// topic), then what it says (what it gives and asks, its parts' headings, the questions people ask), which count for less.
+const L2 = (v) => (v && typeof v === 'object' ? [v.es, v.en].filter(Boolean).join(' ') : v || '');
 function words(l) {
   const t = leyes.TOPICS[l.topic] || {};
   return fold([l.number, l.number && `ley ${l.number} law ${l.number}`, l.number && l.number.replace('-', ' '), l.short.es, l.short.en, l.official, l.summary.es, l.summary.en, t.es, t.en].filter(Boolean).join(' '));
 }
+function body(l) {
+  return fold([].concat(l.rights || [], l.duties || [], (l.parts || []).map((x) => x.h), (l.faq || []).map((f) => f.q)).map(L2).join(' '));
+}
 const WORDS = new Map(leyes.laws.map((l) => [l.id, words(l)]));
-function search(q) {
-  const terms = fold(q).replace(/^ley\s+/, 'ley ').split(/\s+/).filter((w) => w.length > 1 && !['de', 'la', 'el', 'del', 'los', 'las', 'que', 'en', 'y', 'the', 'of', 'law'].includes(w));
+const BODY = new Map(leyes.laws.map((l) => [l.id, body(l)]));
+const STOP = new Set(['de', 'la', 'el', 'del', 'los', 'las', 'que', 'en', 'y', 'the', 'of', 'law', 'me', 'mi', 'mis', 'se', 'un', 'una', 'por', 'con', 'sin', 'no', 'si', 'lo', 'le', 'les', 'su', 'sus', 'es', 'al', 'para', 'como', 'my', 'a', 'an', 'to', 'in', 'for', 'is', 'i', 'and', 'or']);
+// "me despidieron" finds "despido": a word counts by its first six letters (numbers whole)
+const stemOf = (w) => (/\d/.test(w) ? w : w.slice(0, Math.max(4, Math.min(w.length, 6))));
+// Laws ranked by how many of the words they have, a word in the names counting three times one in the text;
+// only the laws with the most words found are shown. German is read through Leo's glossary, as the chat does.
+function search(q, lang) {
+  let text = fold(q);
+  if (lang === 'de') { try { text += ' ' + fold(require('../../public/js/leo-de.js').gloss(q)); } catch { /* glossary missing: German words only */ } }
+  const terms = [...new Set(text.replace(/^ley\s+/, 'ley ').split(/[^a-z0-9-]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stemOf))];
   if (!terms.length) return leyes.laws;
-  return leyes.laws.filter((l) => terms.every((w) => WORDS.get(l.id).includes(w)));
+  const scored = leyes.laws.map((l) => {
+    let hits = 0, score = 0;
+    const name = fold([l.number, l.short.es, l.short.en].join(' ')), text = BODY.get(l.id);
+    terms.forEach((w) => {
+      const many = Math.min(5, text.split(w).length - 1) * 0.3;   // a law that talks about it often comes first
+      if (name.includes(w)) { hits++; score += 6 + many; } else if (WORDS.get(l.id).includes(w)) { hits++; score += 3 + many; } else if (many) { hits++; score += 1 + many; }
+    });
+    return { l, hits, score };
+  }).filter((x) => x.hits);
+  const best = Math.max(0, ...scored.map((x) => x.hits));
+  return scored.filter((x) => x.hits === best).sort((a, b) => b.score - a.score).map((x) => x.l);
 }
 
 r.get('/leyes', (req, res) => {
   const t = tr(res);
   const q = String(req.query.q || '').slice(0, 80).trim();
-  const found = q ? search(q) : leyes.laws;
-  const groups = Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: found.filter((l) => l.topic === id) })).filter((g) => g.items.length);
+  const found = q ? search(q, res.locals.lang) : leyes.laws;
+  // A search shows one list, best match first; without one, the laws go by topic
+  const groups = q ? (found.length ? [{ id: 'resultados', name: { es: 'Resultados', en: 'Results', de: 'Ergebnisse' }, items: found.slice(0, 24) }] : [])
+    : Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: found.filter((l) => l.topic === id) })).filter((g) => g.items.length);
   res.render('laws', {
     title: t('Biblioteca Juris: leyes dominicanas explicadas fácil', 'Juris Library: Dominican laws in plain words', 'Juris-Bibliothek: dominikanische Gesetze einfach erklärt'),
     description: t(`${leyes.laws.length} leyes de la República Dominicana explicadas en palabras sencillas: trabajo, tierra, familia, alquiler, tránsito, impuestos y más, con su fuente oficial.`,
@@ -157,6 +182,8 @@ r.get('/leyes/:id', (req, res) => {
     description: L(law.summary),
     law, name, both, leyes, label,
     lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
+    // The phone tab bar's Empezar opens the intake with the law's first service already chosen
+    tabStart: (law.services || []).some((id) => services.byId[id]) ? '/empezar?servicio=' + law.services.find((id) => services.byId[id]) : '/empezar?servicio=otro',
     relatedLaws: (law.related || []).map((id) => leyes.byId[id]).filter(Boolean),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),

@@ -143,7 +143,7 @@ module.exports = {
       a: { es: 'Tras diez años sin movimiento se considera abandonada. Si nadie la reclama seis meses después de publicada, el dinero pasa al Banco Central, donde se puede reclamar por diez años más.', en: 'After ten years without activity it is considered abandoned. If nobody claims it six months after publication, the money goes to the Central Bank, where it can be claimed for ten more years.' },
     },
   ],
-  services: ['banco-reclamo', 'cuenta-bloqueada', 'deudas', 'carta-saldo'],
+  services: ['banco-reclamo', 'cuenta-bloqueada', 'deudas', 'carta-saldo', 'cuenta-bancaria', 'regulatorio-financiero', 'financiamiento-empresa', 'transferencia-error', 'cuenta-inactiva', 'revision-prestamo'],
   related: ['ley-155-17-lavado-de-activos', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-127-64-cooperativas', 'ley-358-05-proteccion-al-consumidor'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley 183-02 Monetaria y Financiera (PDF)', url: 'https://sb.gob.do/media/c3hhtvb1/ley-no-183-02-monetaria-y-financiera.pdf' },

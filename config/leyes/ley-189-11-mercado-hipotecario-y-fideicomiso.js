@@ -128,7 +128,7 @@ module.exports = {
       a: { es: 'En el procedimiento de esta ley, si no paga todo en quince días desde el mandamiento de pago, este se convierte en embargo. Después vienen otros pasos antes de la subasta. Si recibe un mandamiento de pago, busque ayuda enseguida.', en: 'Under this law\'s procedure, if you do not pay in full within fifteen days of the demand for payment, it becomes a seizure. Further steps follow before the auction. If you receive a demand, seek help right away.' },
     },
   ],
-  services: ['vivienda-bajo-costo', 'fideicomiso-negocios', 'prestamo-hipotecario', 'ejecucion-hipotecaria'],
+  services: ['vivienda-bajo-costo', 'fideicomiso-negocios', 'prestamo-hipotecario', 'ejecucion-hipotecaria', 'hipoteca', 'fideicomiso', 'proyecto-inmobiliario', 'fideicomiso-testamentario', 'subasta-inmueble', 'fideicomiso-reclamo', 'proyecto-paralizado'],
   related: ['ley-108-05-registro-inmobiliario', 'ley-5038-condominios', 'ley-183-02-monetaria-y-financiera', 'ley-18-88-impuesto-a-la-vivienda'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley 189-11 con sus modificaciones (PDF)', url: 'https://www.sb.gob.do/media/b21lbghf/0-ley-189-11-sin-enlaces.pdf' },

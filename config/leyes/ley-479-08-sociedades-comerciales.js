@@ -138,7 +138,7 @@ module.exports = {
       a: { es: 'Es una sociedad anónima simplificada, de dos o más personas, cuyos socios responden solo hasta lo que aportan y que organiza su gobierno con bastante libertad en los estatutos. Pide un capital autorizado de al menos tres millones de pesos, con al menos el 10 % suscrito y pagado (artículo 369-6).', en: 'It is a simplified stock company of two or more people, whose shareholders are liable only up to their contributions and which can organise its governance quite freely in the bylaws. It requires authorised capital of at least three million pesos, with at least 10% subscribed and paid (article 369-6).' },
     },
   ],
-  services: ['srl', 'eirl', 'sas', 'acuerdo-socios'],
+  services: ['srl', 'eirl', 'sas', 'acuerdo-socios', 'cumplimiento', 'modificacion', 'actas', 'transformacion', 'libros', 'inversion-startup', 'compra-empresa', 'sucursal', 'gobierno-corporativo', 'planificacion-fiscal', 'salida-socios', 'holding-familiar', 'sociedad-profesional', 'fusion-escision', 'responsabilidad-gerentes', 'socio-minoritario', 'preparar-venta', 'herencia-empresa', 'plan-acciones-empleados', 'socio-inversionista', 'aporte-inmueble-sociedad', 'dividendos-socios', 'responsabilidad-fiscal-socios', 'disolucion', 'regularizacion'],
   related: ['ley-3-02-registro-mercantil', 'ley-20-00-propiedad-industrial', 'ley-488-08-mipymes', 'ley-11-92-codigo-tributario', 'ley-141-15-reestructuracion-y-liquidacion'],
   sources: [
     { name: 'DGII: Ley 479-08 con las modificaciones de la Ley 31-11 (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/479-08.pdf' },

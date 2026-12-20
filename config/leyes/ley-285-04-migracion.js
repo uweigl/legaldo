@@ -136,7 +136,7 @@ module.exports = {
       a: { es: "Un permiso de hasta seis meses que la DGM puede dar al residente que debe ausentarse más allá del vencimiento de su residencia, o a quien tiene su carnet en trámite (artículo 79).", en: "A permit of up to six months that the DGM may grant to a resident who must be away beyond the expiry of their residence, or to someone whose card is still being processed (article 79)." },
     },
   ],
-  services: ["residencia-temporal", "residencia-renovacion", "cumplimiento-migratorio-empresa", "deportacion"],
+  services: ["residencia-temporal", "residencia-renovacion", "cumplimiento-migratorio-empresa", "deportacion", "permiso-trabajo", "recurso-migratorio", "reunificacion", "visa-negocios", "certificacion-migratoria", "cambio-categoria-migratoria", "permiso-reentrada", "trabajadores-temporeros", "trabajo-remoto-extranjeros", "residencia-religiosos-voluntarios", "visa-turista-invitacion", "venezolanos-normalizacion", "detencion-migratoria", "relocalizacion", "trabajador-extranjero-derechos", "personal-extranjero-8020", "nacimiento-hijo-extranjeros", "residencia-inversion"],
   related: ["ley-1683-naturalizacion", "ley-171-07-jubilados-y-rentistas", "ley-169-14-regimen-especial", "ley-16-92-codigo-de-trabajo"],
   sources: [
     { name: "DGII: Ley núm. 285-04, General de Migración (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Ley285-04.pdf" },

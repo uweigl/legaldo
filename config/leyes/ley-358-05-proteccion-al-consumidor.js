@@ -136,7 +136,7 @@ module.exports = {
       a: { es: 'Por regla general, dos años desde el último hecho que causó el problema, salvo que la ley fije otro plazo (artículo 134). No lo deje para última hora.', en: 'As a rule, two years from the last act that caused the problem, unless the law sets another term (article 134). Do not leave it to the last minute.' },
     },
   ],
-  services: ['consumidor', 'defensa-proconsumidor', 'consumo-empresas', 'contrato-adhesion'],
+  services: ['consumidor', 'defensa-proconsumidor', 'consumo-empresas', 'contrato-adhesion', 'sorteos', 'aerolineas', 'turismo-inmobiliario', 'publicidad-imagen', 'prestamos-apps', 'compras-internet', 'plataformas-intermediacion', 'marketing-directo', 'contratos-modelo', 'tiempo-compartido', 'acoso-cobradores', 'vehiculo-defectuoso', 'proyecto-paralizado'],
   related: ['ley-42-08-defensa-de-la-competencia', 'ley-126-02-comercio-electronico', 'ley-172-13-proteccion-de-datos', 'ley-107-13-derechos-ante-la-administracion'],
   sources: [
     { name: 'Pro Consumidor: Ley 358-05 General de Protección de los Derechos del Consumidor o Usuario (PDF)', url: 'https://www.proconsumidor.gob.do/files/Ley_General_de_Proteccin_de_los_Derechos_del_Consumidor_o_Usuario_No__358-05.pdf' },

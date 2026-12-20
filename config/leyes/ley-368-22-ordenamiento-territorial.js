@@ -117,7 +117,7 @@ module.exports = {
       a: { es: 'El Decreto 396-25, de julio de 2025, aprobó el Reglamento de Aplicación de la Ley 368-22. Según la prensa, obliga a los gobiernos locales a diseñar y aprobar sus planes de ordenamiento territorial.', en: 'Decree 396-25, of July 2025, approved the implementing regulation of Law 368-22. According to the press, it requires local governments to design and approve their territorial planning schemes.' },
     },
   ],
-  services: ['ambiental', 'municipal', 'due-diligence-terreno', 'licencia-construccion'],
+  services: ['ambiental', 'municipal', 'due-diligence-terreno', 'licencia-construccion', 'subdivision', 'proyecto-inmobiliario'],
   related: ['ley-6232-planeamiento-urbano', 'ley-160-21-vivienda', 'ley-675-urbanizacion-y-ornato', 'ley-176-07-municipios', 'ley-64-00-medio-ambiente', 'ley-202-04-areas-protegidas'],
   sources: [
     { name: 'Hacienda: Ley núm. 45-25 que dispone la fusión del Ministerio de Hacienda y el Ministerio de Economía, Planificación y Desarrollo (PDF, 21 de julio de 2025)', url: 'https://www.hacienda.gob.do/wp-content/uploads/2025/07/Ley-45-25.pdf' },

@@ -125,7 +125,7 @@ module.exports = {
       a: { es: 'La sanción disciplinaria no paga daños por sí sola, pero la ley aclara que no impide las acciones civiles y penales que correspondan. Reclamar el dinero es un camino aparte.', en: 'A disciplinary sanction does not pay damages by itself, but the law makes clear it does not prevent any civil and criminal actions that apply. Claiming the money back is a separate path.' },
     },
   ],
-  services: ['reclamo-profesional', 'cambio-abogado'],
+  services: ['reclamo-profesional', 'cambio-abogado', 'colegios-profesionales'],
   related: ['ley-302-honorarios-de-abogados', 'ley-140-15-notariado', 'constitucion-dominicana', 'ley-137-11-tribunal-constitucional'],
   sources: [
     { name: 'DGII: Ley núm. 3-19 que crea el Colegio de Abogados de la República Dominicana (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/3-19.pdf' },

@@ -130,7 +130,7 @@ module.exports = {
       a: { es: 'Sí. La ley dice que el servicio se presta hasta que el imputado designe un abogado privado.', en: 'Yes. The law says the service is provided until the accused appoints a private lawyer.' },
     },
   ],
-  services: ['defensa-penal', 'habeas-corpus', 'consulta-urgente'],
+  services: ['defensa-penal', 'habeas-corpus', 'consulta-urgente', 'familiar-detenido'],
   related: ['ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'constitucion-dominicana', 'ley-133-11-ministerio-publico', 'ley-590-16-policia'],
   sources: [
     { name: 'Senado de la República, Memoria Histórica: expediente de la Ley que crea el Servicio Nacional de Defensa Pública, con la comunicación de su promulgación como Ley 277-04 el 12 de agosto de 2004 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/dcf69a2f-a743-4da6-95ec-d8009e964dd2/content' },

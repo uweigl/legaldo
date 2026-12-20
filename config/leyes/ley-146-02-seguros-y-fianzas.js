@@ -117,7 +117,7 @@ module.exports = {
       a: { es: 'Después de reclamar a la aseguradora, puede acudir a la Dirección Jurídica de la Superintendencia de Seguros, que actúa como amigable componedor cuando no hay respuesta o hay desacuerdo.', en: 'After complaining to the insurer, you can go to the Legal Department of the Superintendency of Insurance, which acts as a friendly mediator when there is no answer or a dispute.' },
     },
   ],
-  services: ['seguro-reclamo', 'accidente-sin-seguro', 'seguros-contratos'],
+  services: ['seguro-reclamo', 'accidente-sin-seguro', 'seguros-contratos', 'seguro-prestamo-fallecido', 'seguros-intermediarios', 'fianzas-garantias-bancarias', 'beneficiarios', 'muerte-por-accidente', 'accidente-transito'],
   related: ['ley-63-17-movilidad-y-transito', 'ley-358-05-proteccion-al-consumidor', 'ley-183-02-monetaria-y-financiera'],
   sources: [
     { name: 'DGII: Ley 63-17 de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf' },

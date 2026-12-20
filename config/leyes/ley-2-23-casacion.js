@@ -130,7 +130,7 @@ module.exports = {
       a: { es: 'No cabe oposición. Las decisiones que ponen fin al proceso solo pueden ir en revisión constitucional ante el Tribunal Constitucional, y se puede pedir corregir un error puramente material.', en: 'No opposition is allowed. Decisions ending the case can only go to constitutional review before the Constitutional Court, and a purely clerical error can be corrected.' },
     },
   ],
-  services: ['apelacion', 'demanda-civil', 'demanda-laboral', 'consulta-inicial'],
+  services: ['apelacion', 'demanda-civil', 'demanda-laboral'],
   related: ['codigo-de-procedimiento-civil', 'ley-821-organizacion-judicial', 'ley-137-11-tribunal-constitucional', 'ley-16-92-codigo-de-trabajo', 'ley-97-25-codigo-procesal-penal'],
   sources: [
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 2-23 sobre Recurso de Casación, G. O. núm. 11095 del 17 de enero de 2023 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley.2_23_Casacion_nueva.pdf' },

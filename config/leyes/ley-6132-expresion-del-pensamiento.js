@@ -131,7 +131,7 @@ module.exports = {
       a: { es: 'Sí. Las críticas sobre corrupción, políticas y servicios públicos no son difamación si se apoyan en pruebas y una verificación razonable. Un funcionario solo puede querellarse por lo que afecte su vida íntima o privada, o por ofensas claramente difamatorias o injuriosas.', en: 'Yes. Criticism of corruption, public policy and services is not defamation if backed by evidence and reasonable checking. An official can only press charges over their intimate or private life, or clearly defamatory or insulting remarks.' },
     },
   ],
-  services: ['difamacion-injuria', 'defensa-periodistas', 'delitos-digitales', 'consulta-inicial'],
+  services: ['difamacion-injuria', 'defensa-periodistas', 'delitos-digitales', 'medios-comunicacion', 'rectificacion-medios'],
   related: ['ley-74-25-codigo-penal', 'constitucion-dominicana', 'ley-137-11-tribunal-constitucional', 'ley-53-07-alta-tecnologia', 'ley-172-13-proteccion-de-datos', 'ley-97-25-codigo-procesal-penal'],
   sources: [
     { name: 'Ministerio de Interior y Policía: Ley núm. 6132 de Expresión y Difusión del Pensamiento, promulgada el 15 de diciembre de 1962 (PDF)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.6132,%20de%20Expresi%C3%B3n%20y%20Difusi%C3%B3n%20del%20Pensamiento.pdf' },

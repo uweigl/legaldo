@@ -136,7 +136,7 @@ module.exports = {
       a: { es: 'Ya no como figura aparte. La Ley 45-20 derogó esos artículos de la Ley 6186 y toda prenda se trata ahora como garantía mobiliaria. Las prendas firmadas antes siguen con las reglas de su tiempo, salvo acuerdo para pasarlas a la ley nueva.', en: 'Not as a separate figure. Law 45-20 repealed those articles of Law 6186 and every pledge is now treated as movable collateral. Pledges signed earlier keep their old rules, unless the parties agree to move them to the new law.' },
     },
   ],
-  services: ['garantia-mobiliaria', 'pagare', 'deudas', 'levantamiento-embargo'],
+  services: ['garantia-mobiliaria', 'pagare', 'deudas', 'levantamiento-embargo', 'casas-empeno-prestamos', 'factoring', 'vehiculo-financiado', 'financiamiento-empresa'],
   related: ['ley-6186-fomento-agricola', 'ley-157-09-seguro-agropecuario', 'ley-488-08-mipymes', 'ley-183-02-monetaria-y-financiera'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley núm. 45-20 de Garantías Mobiliarias, G. O. 10972 (PDF)', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf' },

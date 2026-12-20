@@ -149,7 +149,7 @@ module.exports = {
       a: { es: 'El cónyuge que vivía con él, la pareja de hecho, o los padres, hijos o abuelos que vivían ahí pueden quedarse con el contrato hasta que termine, si garantizan el pago. Tienen treinta días para decirlo por escrito; si nadie lo hace, el contrato termina.', en: 'The spouse living there, a de facto partner, or parents, children or grandparents who lived there may take over the lease until it ends if payment is guaranteed. They have thirty days to say so in writing; if nobody does, the lease ends.' },
     },
   ],
-  services: ['alquiler', 'inquilino', 'desalojo', 'registro-alquiler'],
+  services: ['alquiler', 'inquilino', 'desalojo', 'registro-alquiler', 'alquiler-gestion', 'alquiler-opcion-compra', 'fiador-alquiler'],
   related: ['ley-4314-depositos-de-alquiler', 'ley-5038-condominios', 'codigo-civil', 'codigo-de-procedimiento-civil'],
   sources: [
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios, G. O. 11211 (PDF)', url: 'https://consultoria.gov.do/api/document/3403704' },

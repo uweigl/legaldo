@@ -139,7 +139,7 @@ module.exports = {
       a: { es: 'No de inmediato. La ley dice que la distribuidora no puede suspender el servicio solo por el acta: necesita orden judicial o decisión de la Superintendencia de Electricidad. Igual queda la obligación de pagar la energía si se prueba el fraude.', en: 'Not immediately. The law says the distributor cannot suspend service on the report alone: it needs a court order or a Superintendency of Electricity decision. The duty to pay for the energy remains if the fraud is proven.' },
     },
   ],
-  services: ['servicios-publicos', 'fraude-electrico', 'accidente-electrico'],
+  services: ['servicios-publicos', 'fraude-electrico', 'accidente-electrico', 'paneles-solares'],
   related: ['ley-57-07-energias-renovables', 'ley-358-05-proteccion-al-consumidor', 'ley-107-13-derechos-ante-la-administracion', 'ley-344-expropiacion'],
   sources: [
     { name: 'MICM: Ley General de Electricidad núm. 125-01, modificada por la Ley núm. 186-07 (texto consolidado, PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20186-07%20que%20modifica%20Ley%20General%20de%20Electricidad%20No.125-01.pdf' },

@@ -135,7 +135,7 @@ module.exports = {
       a: { es: 'La Ley núm. 4-23, Orgánica de los Actos del Estado Civil, de enero de 2023, que la derogó.', en: 'Law 4-23, the Organic Law on Civil Status Records, of January 2023, which repealed it.' },
     },
   ],
-  services: ['declaracion-tardia', 'actas-civil', 'paternidad', 'cambio-nombre'],
+  services: ['declaracion-tardia', 'actas-civil', 'paternidad', 'cambio-nombre', 'nacionalidad-descendencia', 'matrimonio-extranjero', 'expediente-migratorio-exterior', 'solteria', 'defuncion-exterior', 'apellidos', 'matrimonio-religioso', 'defuncion-tardia', 'nulidad-acta', 'notoriedad', 'identidad-genero', 'ascendencia', 'repatriacion-restos', 'matrimonio-por-poder', 'misma-persona', 'cambio-nombre-exterior', 'matrimonio-civil', 'nacimiento-hijo-extranjeros'],
   related: ['ley-659-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-985-filiacion', 'ley-1-21-matrimonio-infantil', 'ley-1306-bis-divorcio'],
   sources: [
     { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, G. O. núm. 11096 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },

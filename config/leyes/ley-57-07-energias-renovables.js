@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'La Comisión Nacional de Energía (CNE) evalúa y certifica los proyectos y los equipos. Aduanas aplica la exención de importación y la DGII aplica el crédito en el impuesto sobre la renta, ambas con la certificación de la CNE.', en: 'The National Energy Commission (CNE) assesses and certifies projects and equipment. Customs applies the import exemption and the DGII applies the income tax credit, both on the CNE\'s certification.' },
     },
   ],
-  services: ['incentivos-sectoriales', 'energia', 'telecom-energia'],
+  services: ['incentivos-sectoriales', 'energia', 'telecom-energia', 'paneles-solares'],
   related: ['ley-125-01-electricidad', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-225-20-residuos-solidos', 'ley-64-00-medio-ambiente'],
   sources: [
     { name: 'DGII: Ley núm. 57-07, de Incentivo a las Energías Renovables y Regímenes Especiales (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/57-07.pdf' },

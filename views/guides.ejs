@@ -35,7 +35,7 @@
     <p class="price"><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
     <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.', 'Honorar der Kanzlei. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
     <p><a href="/servicios/<%= s.id %>"><%= tr('Ver qué incluye este servicio', 'See what this service includes', 'Ansehen, was diese Leistung umfasst') %> →</a></p>
-    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %></a> <a class="btn btn-ghost" href="/portal/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p></div><% } %>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %></a> <a class="btn btn-ghost" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p></div><% } %>
   <% if (related.length) { %><h2><%= tr('Guías relacionadas', 'Related guides', 'Passende Ratgeber') %></h2>
   <ul class="plain"><% related.forEach((g) => { %><li><a href="/guias/<%= g.id %>"><%= L(g.title) %></a></li><% }) %></ul><% } %>
 </article>

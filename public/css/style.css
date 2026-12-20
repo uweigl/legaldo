@@ -5998,10 +5998,6 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   h2[id^="pc-"] > a, .pay-prop li > a { display: inline-block; padding-block: 0.6rem; }
 }
 /* The intake reached with a service chosen: its name and price under the title */
-.pk-pre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: 0.2rem 0 0.8rem; padding: 0.7rem 0.95rem; border: 2px solid #9fd4b5; border-radius: 14px; background: #ecfbf2; }
-.pk-pre span { flex-basis: 100%; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1f6b43; }
-.pk-pre strong { font-size: 1.1rem; overflow-wrap: anywhere; }
-.pk-pre em { font-style: normal; font-weight: 700; color: var(--coral-dark); }
 
 /* ---------- Home: calm sections (prices, who, areas) ----------
    One card look: white, hairline border, soft shadow, generous padding. */
@@ -6566,3 +6562,27 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .case-laws { margin: 1.4rem 0; }
 .case-laws h2 { font-size: 1.15rem; margin-bottom: 0.2rem; }
 .pd-lweek { max-width: 720px; }
+
+/* Law pages: the next step close to the top (views/law.ejs) */
+.lw-next { margin: 1.4rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent, #237d76); border-radius: 10px; background: var(--paper); }
+.lw-next p { margin: 0 0 0.5rem; }
+.lw-next .actions { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.lw-next-svc a { font-weight: 700; }
+.lw-next-svc small { color: var(--muted); }
+
+/* Intake with a service already chosen: the choice is one line, so the description box is on the first screen */
+.pk-is-pre .pk-chosen-k, .pk-is-pre .pk-chosen-sum { display: none; }
+.pk-is-pre .pk-chosen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; padding: 0.6rem 0.8rem; }
+.pk-is-pre .pk-chosen[hidden] { display: none; }
+.pk-is-pre .pk-chosen p { margin: 0; }
+.pk-is-pre .pk-chosen .btn { margin: 0; }
+.pk-is-pre > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pk-is-pre .pk-chosen-name { flex-basis: 100%; }
+.pk-is-pre .pk-chosen-meta { display: flex; flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.92rem; }
+.pk-is-pre .pk-chosen [data-pk-change] { padding: 0.2rem 0.6rem; }
+.lw-sticky .s2-sticky-what small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Law search: a case is one tap away (views/laws.ejs) */
+.lw-case { margin: 0.8rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.lw-case p { margin: 0 0 0.4rem; }
+.lw-case .actions { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.lw-case-none { border-left: 4px solid #237d76; }

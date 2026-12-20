@@ -114,7 +114,7 @@ module.exports = {
       a: { es: 'El Código Tributario manda conservarlos en orden por diez años, escritos en español.', en: 'The Tax Code requires keeping them in order for ten years, written in Spanish.' },
     },
   ],
-  services: ['persona-fisica', 'pagare', 'cobro', 'reestructuracion'],
+  services: ['persona-fisica', 'pagare', 'cobro', 'reestructuracion', 'venta-bienes', 'suministro', 'corretaje', 'maritimo-aereo', 'consignacion', 'carga-reclamo'],
   related: ['ley-479-08-sociedades-comerciales', 'ley-141-15-reestructuracion-y-liquidacion', 'ley-3-02-registro-mercantil', 'ley-11-92-codigo-tributario'],
   sources: [
     { name: 'DGII: Ley núm. 479-08 de Sociedades Comerciales (artículo 526: deroga el Título III del Código de Comercio)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/479-08.pdf' },

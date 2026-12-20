@@ -132,7 +132,7 @@ module.exports = {
       a: { es: "No. En diciembre de 2026 sigue vigente, aunque se discute un anteproyecto de nueva ley de educación.", en: "No. As of December 2026 it is still in force, although a draft new education law is being discussed." },
     },
   ],
-  services: ["educacion-reclamo", "desacuerdo-padres", "educacion"],
+  services: ["educacion-reclamo", "desacuerdo-padres", "educacion", "acoso-escolar", "convalidacion-estudios", "docentes-salud-publica"],
   related: ["ley-136-03-codigo-de-ninos-ninas-y-adolescentes", "ley-5-13-discapacidad", "constitucion-dominicana", "ley-42-01-salud"],
   sources: [
     { name: "DGII: Ley 66-97, Ley General de Educación (PDF)", url: "https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/66-97.pdf" },

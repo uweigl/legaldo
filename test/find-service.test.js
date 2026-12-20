@@ -58,7 +58,7 @@ test('the service lists search with everyday phrases and show the way to a lawye
   const none = /<div class="search-none" data-filter-none hidden>[\s\S]*?<\/div>\s*<\/div>/.exec(page);
   assert.ok(none, 'a hidden no-results panel');
   assert.match(none[0], /href="\/empezar\?servicio=otro"/);
-  assert.match(none[0], /href="\/portal\/consulta"/);
+  assert.match(none[0], /href="\/consulta"/);
 
   const area = await html('/areas/trabajo');
   assert.match(area, /data-filter-input="#area-svc" data-filter-smart/);
@@ -68,11 +68,11 @@ test('the service lists search with everyday phrases and show the way to a lawye
   const intake = await html('/empezar');
   assert.match(intake, /<strong>[^<]+<\/strong><em class="pk-long">30% [^<]+<\/em>/);
   assert.match(intake, /<strong>[^<]+<\/strong><em>RD\$15,000<\/em>/);
-  // Reached with a service chosen: the first screen names it and Leo does not ask to choose again
-  assert.doesNotMatch(intake, /class="pk-pre"/);
+  // Reached with a service chosen: the form comes first (the choice on one line, no Leo bubble above it), and nothing asks to choose again
+  assert.doesNotMatch(intake, /pk-is-pre/);
   const chosen = await html('/empezar?servicio=srl');
-  assert.match(chosen, /class="pk-pre"><span>Servicio elegido<\/span> <strong>Constitución de SRL<\/strong> <em>RD\$50,000<\/em>/);
-  assert.match(chosen, /Buena elección! El servicio ya está elegido/);
+  assert.match(chosen, /class="field pk pk-is-pre"/);
+  assert.match(chosen, /value="srl" required checked/);
   assert.doesNotMatch(chosen, /Son tres cosas: elija el servicio/);
   const en = await html('/servicios?hl=en');
   assert.match(en, /You do not need to know what the service is called/);

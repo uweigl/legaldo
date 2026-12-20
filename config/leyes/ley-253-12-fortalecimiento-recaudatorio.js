@@ -123,7 +123,7 @@ module.exports = {
       a: { es: 'La Ley 253-12 lo había puesto en 10%. La Ley 30-26 de 2026 lo subió a 15% cuando una persona física alquila bienes y quien paga es un agente de retención, como una empresa, y lo hizo pago único y definitivo.', en: 'Law 253-12 had set it at 10%. Law 30-26 of 2026 raised it to 15% when an individual rents out property and the payer is a withholding agent, such as a company, and made it a single, final payment.' },
     },
   ],
-  services: ['fiscal', 'impuestos-personales', 'diagnostico-fiscal', 'regularizacion-fiscal'],
+  services: ['fiscal', 'impuestos-personales', 'diagnostico-fiscal', 'regularizacion-fiscal', 'precios-transferencia', 'dividendos-socios'],
   related: ['ley-11-92-codigo-tributario', 'ley-18-88-impuesto-a-la-vivienda', 'ley-2569-impuesto-sucesoral'],
   sources: [
     { name: 'DGII: Ley 253-12 (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/253-12.pdf' },

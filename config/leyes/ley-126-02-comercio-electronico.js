@@ -121,7 +121,7 @@ module.exports = {
       a: { es: 'El INDOTEL, que vigila y controla a las entidades de certificación y puede sancionarlas.', en: 'INDOTEL, which oversees and controls certification entities and can sanction them.' },
     },
   ],
-  services: ['firma-digital', 'comercio-electronico', 'contrato-tecnologia', 'terminos-web'],
+  services: ['firma-digital', 'comercio-electronico', 'contrato-tecnologia', 'terminos-web', 'compras-internet', 'plataformas-intermediacion', 'preservacion-pruebas'],
   related: ['ley-172-13-proteccion-de-datos', 'ley-358-05-proteccion-al-consumidor', 'ley-53-07-alta-tecnologia'],
   sources: [
     { name: 'DGII: Ley 126-02 sobre Comercio Electrónico, Documentos y Firmas Digitales (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/126-02.pdf' },

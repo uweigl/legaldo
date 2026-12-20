@@ -127,7 +127,7 @@ module.exports = {
       a: { es: 'El dueño con certificado de título puede pedir al Abogado del Estado el auxilio de la fuerza pública, con plazos para que el ocupante se vaya o presente sus razones. Si la persona entró con su permiso, se va a la justicia ordinaria.', en: 'The owner with a certificate of title can ask the State Attorney for police assistance, with deadlines for the occupant to leave or object. If the person entered with your permission, it goes to the ordinary courts.' },
     },
   ],
-  services: ['venta-no-transferida', 'deslinde', 'constancia-anotada-compra', 'titulo'],
+  services: ['venta-no-transferida', 'deslinde', 'constancia-anotada-compra', 'titulo', 'compraventa', 'hipoteca', 'duplicado-titulo', 'particion-inmueble', 'subdivision', 'compra-extranjeros', 'turismo-inmobiliario', 'mejoras', 'compraventa-mejora', 'rectificacion-titulo', 'ocupante-sin-contrato', 'aporte-inmueble-sociedad', 'proteccion-registral', 'limpieza-titulo', 'expediente-rechazado-registro', 'inmueble-hipotecado-venta', 'sucesion-antigua', 'certificacion-inmueble', 'litis-tierras', 'actualizacion-mensura', 'invasion', 'traspaso-inmueble-heredado', 'donacion-inmueble'],
   related: ['ley-5879-reforma-agraria', 'codigo-civil', 'ley-140-15-notariado', 'ley-2569-impuesto-sucesoral', 'ley-5852-dominio-de-aguas'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 108-05 de Registro Inmobiliario, con las modificaciones de la Ley 51-07 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_108-05.pdf' },

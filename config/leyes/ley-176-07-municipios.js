@@ -129,7 +129,7 @@ module.exports = {
       a: { es: 'Sí. Cada ayuntamiento debe tener una Oficina de Acceso a la Información Municipal, y usted puede consultar sus archivos y pedir copias según la Ley 200-04.', en: 'Yes. Each council must have a Municipal Information Access Office, and you may consult its records and ask for copies under Law 200-04.' },
     },
   ],
-  services: ['municipal', 'terreno-municipal', 'licencia-construccion', 'acceso-informacion'],
+  services: ['municipal', 'terreno-municipal', 'licencia-construccion', 'acceso-informacion', 'restaurantes-bares', 'vendedores-espacio-publico'],
   related: ['ley-200-04-acceso-a-la-informacion', 'ley-107-13-derechos-ante-la-administracion', 'ley-13-07-tribunal-contencioso', 'ley-20-23-regimen-electoral', 'ley-225-20-residuos-solidos'],
   sources: [
     { name: 'Ley núm. 176-07 del Distrito Nacional y los Municipios (PDF, ri.gob.do)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_176-07.pdf' },

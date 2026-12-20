@@ -117,7 +117,7 @@ module.exports = {
       a: { es: 'Según la DGII, Hacienda retiene el 5% como pago a cuenta del Impuesto sobre la Renta, sea persona física o empresa.', en: 'According to the DGII, the Ministry of Finance withholds 5% as an advance payment of income tax, for individuals and companies alike.' },
     },
   ],
-  services: ['expropiacion', 'obras-publicas-terreno', 'litis-tierras', 'certificacion-inmueble'],
+  services: ['expropiacion', 'obras-publicas-terreno'],
   related: ['constitucion-dominicana', 'ley-108-05-registro-inmobiliario', 'ley-137-11-tribunal-constitucional', 'ley-13-07-tribunal-contencioso'],
   sources: [
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, art. 51 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },

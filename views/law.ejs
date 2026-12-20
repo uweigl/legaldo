@@ -22,8 +22,17 @@
   <% const pageUrl = locals.seo && seo.canonical; if (pageUrl) { const waText = (law.kind === 'ley' && law.number ? name + ' (' + L(law.short) + ')' : L(law.short)) + (law.rights && law.rights.length ? ': ' + L(law.rights[0]) : '') + ' ' + tr('Explicada fácil en la Biblioteca Juris:', 'Explained in plain words in the Juris Library:', 'Einfach erklärt in der Juris-Bibliothek:') + ' ' + pageUrl; %>
   <p class="lw-share"><a class="btn btn-small btn-wa" href="https://wa.me/?text=<%= encodeURIComponent(waText) %>" rel="noopener" target="_blank">💬 <%= tr('Compartir por WhatsApp', 'Share on WhatsApp', 'Per WhatsApp teilen') %></a> <span class="hint"><%= tr('¿Conoce a alguien a quien le sirva? Mándesela.', 'Know someone it would help? Send it to them.', 'Kennen Sie jemanden, dem es hilft? Schicken Sie es weiter.') %></span></p>
   <% } %>
+  <%# The next step, close to the top: the law's first service with its price; all of them are under #servicios. A phone also keeps it in the sticky bar (public/js/app.js). %>
+  <% const top1 = lawServices[0]; if (top1) { %><aside class="lw-next" data-s2-cta aria-label="<%= tr('Un abogado de Juris puede encargarse', 'A Juris lawyer can handle it', 'Das Juris-Anwaltsteam kann das übernehmen') %>">
+    <p class="lw-next-q"><strong><%= tr('¿Le toca de cerca?', 'Does it touch you?', 'Betrifft es Sie?') %></strong> <%= tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') %></p>
+    <p class="lw-next-svc"><a href="/servicios/<%= top1.id %>"><%= L(top1.name) %></a> · <span class="price-inline"><%= price(top1.price || top1.pct) %></span><% if (top1.per) { %> <small><%= L(top1.per) %></small><% } %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= top1.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a><% if (lawServices.length > 1) { %> <a class="lw-next-all" href="#servicios"><%= tr('Ver los ' + lawServices.length + ' servicios', 'See the ' + lawServices.length + ' services', 'Die ' + lawServices.length + ' Leistungen ansehen') %> ↓</a><% } %></p>
+  </aside><% } else { %><aside class="lw-next" data-s2-cta>
+    <p class="lw-next-q"><strong><%= tr('¿Le toca algo de esta ley?', 'Does something in this law touch you?', 'Betrifft Sie etwas aus diesem Gesetz?') %></strong> <%= tr('Cuéntenos su caso; enviarlo no tiene costo.', 'Tell us about your case; sending it is free.', 'Schildern Sie uns Ihren Fall; das Senden ist kostenlos.') %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us my case', 'Meinen Fall schildern') %></a> <a class="btn btn-ghost" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a></p>
+  </aside><% } %>
 
-  <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.history && law.history.length) { %><li><a href="#historia"><%= tr('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes') %></a></li><% } %><% if (law.quiz && law.quiz.length) { %><li><a href="#pruebe"><%= tr('¿Usted sabe? Pruébese', 'Do you know? Try yourself', 'Wissen Sie es? Probieren Sie es') %></a></li><% } %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %></ol></nav><% } %>
+  <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.history && law.history.length) { %><li><a href="#historia"><%= tr('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes') %></a></li><% } %><% if (law.quiz && law.quiz.length) { %><li><a href="#pruebe"><%= tr('¿Usted sabe? Pruébese', 'Do you know? Try yourself', 'Wissen Sie es? Probieren Sie es') %></a></li><% } %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %><% if (lawServices.length) { %><li><a href="#servicios"><%= tr('Si esta ley le toca de cerca', 'If this law touches you', 'Wenn dieses Gesetz Sie betrifft') %></a></li><% } %></ol></nav><% } %>
 
   <% law.parts.forEach((p, i) => { %>
   <section class="lw-part" id="p<%= i + 1 %>">
@@ -65,13 +74,17 @@
     <% law.faq.forEach((f) => { %><details><summary><%= L(f.q) %></summary><% paras(f.a).forEach((x) => { %><p><%= x %></p><% }) %></details><% }) %>
   </section><% } %>
 
-  <% if (lawServices.length) { %><section class="lw-help">
+  <% if (lawServices.length) { %><section class="lw-help" id="servicios" data-s2-end>
     <h2><%= tr('Si esta ley le toca de cerca', 'If this law touches you', 'Wenn dieses Gesetz Sie betrifft') %></h2>
     <p><%= tr('Un abogado de Juris puede encargarse, con precio publicado. Nada es por cotización.', 'A Juris lawyer can handle it, at a published price. Nothing is by quote.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis. Nichts nach Angebot.') %></p>
     <% lawServices.forEach((s) => { %><div class="panel panel-accent"><h3><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h3><p><%= L(s.summary) %></p>
       <p class="price"><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
       <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a></p></div><% }) %>
     <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.', 'Honorar der Kanzlei. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
+  </section><% } else { %><section class="lw-help" id="servicios" data-s2-end>
+    <h2><%= tr('Si esta ley le toca de cerca', 'If this law touches you', 'Wenn dieses Gesetz Sie betrifft') %></h2>
+    <p><%= tr('Un abogado de Juris puede ayudarle. Cuéntenos su caso o agende una consulta; enviar el caso no tiene costo.', 'A Juris lawyer can help. Tell us about your case or book a consultation; sending the case is free.', 'Ein Anwalt oder eine Anwältin von Juris kann helfen. Schildern Sie uns Ihren Fall oder buchen Sie eine Beratung; das Senden ist kostenlos.') %></p>
+    <p class="actions"><a class="btn" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us my case', 'Meinen Fall schildern') %></a> <a class="btn btn-ghost" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung buchen') %></a></p>
   </section><% } %>
 
   <section class="lw-card-facts" aria-label="<%= tr('Ficha de la ley', 'About this law', 'Angaben zum Gesetz') %>">
@@ -94,4 +107,8 @@
     <ul class="plain"><% more.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><strong><%= label(l, L) %></strong><% if (l.kind === 'ley') { %>: <%= L(l.short) %><% } %></a></li><% }) %></ul>
   </section><% } %>
 </article>
+<% if (lawServices[0]) { const s1 = lawServices[0]; %><div class="s2-sticky lw-sticky" data-s2-sticky hidden>
+  <p class="s2-sticky-what"><small><%= L(s1.name) %></small><b><%= price(s1.price || s1.pct) %></b></p>
+  <a class="btn" href="/empezar?servicio=<%= s1.id %>"><%= tr('Empezar', 'Start', 'Beginnen') %> →</a>
+</div><% } %>
 <%- include('partials/bottom') %>

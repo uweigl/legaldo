@@ -116,7 +116,7 @@ module.exports = {
       a: { es: 'La Ley 41-08 da 15 días francos para el recurso de reconsideración, 15 para el jerárquico y 30 para ir al tribunal contencioso administrativo. Cada plazo cuenta desde que recibe la decisión anterior.', en: 'Law 41-08 gives 15 clear days for reconsideration, 15 for the hierarchical appeal and 30 to go to the administrative court. Each deadline runs from receiving the previous decision.' },
     },
   ],
-  services: ['recurso-administrativo', 'despido-revision'],
+  services: ['recurso-administrativo', 'despido-revision', 'servidor-publico', 'carrera-administrativa', 'docentes-salud-publica'],
   related: ['ley-16-92-codigo-de-trabajo', 'ley-107-13-derechos-ante-la-administracion', 'ley-13-07-tribunal-contencioso'],
   sources: [
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 41-08 de Función Pública (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_41-08_de_Funcion_Publica.pdf' },

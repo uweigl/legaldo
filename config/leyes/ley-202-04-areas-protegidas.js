@@ -124,7 +124,7 @@ module.exports = {
       a: { es: 'Sí, si cumple los objetivos de conservación y los requisitos del reglamento. Se pide al Ministerio de Medio Ambiente, que la declara por resolución; usted conserva la propiedad, puede recibir incentivos como el pago por servicios ambientales y debe tener un plan de manejo aprobado.', en: 'Yes, if it meets the conservation goals and the regulation\'s requirements. You apply to the Ministry of Environment, which declares it by resolution; you keep ownership, may receive incentives such as payment for environmental services, and must have an approved management plan.' },
     },
   ],
-  services: ['ambiental', 'ambiental-litigio', 'cumplimiento-ambiental'],
+  services: ['ambiental', 'ambiental-litigio', 'cumplimiento-ambiental', 'terrenos-costa-areas-protegidas', 'frente-mar-areas-protegidas'],
   related: ['ley-64-00-medio-ambiente', 'ley-108-05-registro-inmobiliario', 'ley-344-expropiacion', 'ley-5852-dominio-de-aguas', 'ley-158-01-turismo'],
   sources: [
     { name: 'Registro Inmobiliario: Ley Sectorial de Áreas Protegidas núm. 202-04 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_202-04.pdf' },

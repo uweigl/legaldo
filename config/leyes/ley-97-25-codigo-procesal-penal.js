@@ -123,7 +123,7 @@ module.exports = {
       a: { es: 'La difamación y la injuria son de acción privada (artículo 33), y el código prohíbe practicar el arresto por infracciones de acción privada (artículo 280). Tampoco cabe prisión preventiva en ellas (artículo 230).', en: 'Defamation and insult are private-prosecution offences (article 33), and the code forbids arrest for private-prosecution offences (article 280). Pre-trial detention is not allowed for them either (article 230).' },
     },
   ],
-  services: ['defensa-penal', 'querella', 'victimas', 'salidas-alternas'],
+  services: ['defensa-penal', 'querella', 'victimas', 'salidas-alternas', 'retiro-ficha', 'extradicion', 'agresion-sexual', 'familiar-detenido', 'revision-coercion', 'ejecucion-pena', 'salida-tras-prision', 'bienes-incautados', 'caso-pendiente-exterior', 'prision-injusta', 'robo-recuperacion', 'revision-penal', 'querella-archivada', 'acusado-violencia', 'habeas-corpus'],
   related: ['ley-74-25-codigo-penal', 'constitucion-dominicana', 'ley-76-02-codigo-procesal-penal', 'ley-137-11-tribunal-constitucional'],
   sources: [
     { name: 'Gaceta Oficial núm. 11221: Ley núm. 97-25 que instituye el Código Procesal Penal (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },

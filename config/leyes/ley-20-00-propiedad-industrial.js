@@ -129,7 +129,7 @@ module.exports = {
       a: { es: 'Sí. ONAPI recibe la solicitud de forma presencial o electrónica, con un formulario que indica la marca, los productos o servicios, sus clases y los datos del solicitante, más el pago de las tasas. ONAPI publica las tasas vigentes en su página.', en: 'Yes. ONAPI accepts applications in person or electronically, with a form stating the mark, the goods or services, their classes and the applicant\'s details, plus payment of the fees. ONAPI publishes the current fees on its website.' },
     },
   ],
-  services: ['busqueda-marca', 'marca', 'nombre-comercial', 'marca-gestion'],
+  services: ['busqueda-marca', 'marca', 'nombre-comercial', 'marca-gestion', 'lema-rotulo', 'marca-objecion', 'patente', 'busqueda-patente', 'franquicia', 'software', 'marca-internacional', 'indicacion-geografica', 'franquicia-expansion', 'marca-cancelacion', 'marca-colectiva', 'marca-personal', 'medidas-frontera', 'auditoria-pi', 'patente-exterior', 'cesion-pi', 'litigio-pi', 'defensa-infraccion-pi'],
   related: ['ley-65-00-derecho-de-autor', 'ley-42-08-defensa-de-la-competencia', 'ley-479-08-sociedades-comerciales', 'ley-3-02-registro-mercantil'],
   sources: [
     { name: 'ONAPI: Ley 20-00 sobre Propiedad Industrial (PDF)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal?download=62:ley-no-20-00-sobre-propiedad-industrial' },

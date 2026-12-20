@@ -125,7 +125,7 @@ module.exports = {
       a: { es: 'Ya no. Al principio cubría ciertos polos turísticos; la Ley 195-13 la extendió a las regiones con potencial turístico o ecoturístico de todo el territorio nacional.', en: 'Not any more. At first it covered certain tourist zones; Law 195-13 extended it to regions with tourism or ecotourism potential across the whole country.' },
     },
   ],
-  services: ['confotur', 'due-diligence', 'inversion-registro', 'alquiler-vacacional'],
+  services: ['confotur', 'alquiler-vacacional', 'turismo-inmobiliario', 'hoteles', 'confotur-comprador'],
   related: ['ley-64-00-medio-ambiente', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-108-05-registro-inmobiliario'],
   sources: [
     { name: 'DGII: Ley 158-01 de Fomento al Desarrollo Turístico, con sus modificaciones de 2002 y 2004 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf' },

@@ -117,7 +117,7 @@ module.exports = {
       a: { es: 'La ley de 1980 castiga la falta de pago del 1 % con multa, prisión o ambas, y si es una empresa, las penas recaen sobre sus gerentes o representantes. También prevé recargos por pagar tarde.', en: 'The 1980 law punishes failure to pay the 1% with a fine, prison or both, and if it is a company, the penalties fall on its managers or representatives. It also provides for surcharges for late payment.' },
     },
   ],
-  services: ['empleador', 'auditoria-laboral', 'planilla-personal'],
+  services: ['empleador', 'auditoria-laboral', 'deuda-tss'],
   related: ['ley-16-92-codigo-de-trabajo', 'ley-87-01-seguridad-social', 'ley-488-08-mipymes'],
   sources: [
     { name: 'Senado, Memoria Histórica: expediente 209 de 1980, proyecto de ley que crea el INFOTEP (textos aprobados por el Senado y la Cámara de Diputados)', url: 'https://memoriahistorica.senadord.gob.do/items/b88ac1ad-d83d-4a94-8fcd-34bbc8fdca55' },

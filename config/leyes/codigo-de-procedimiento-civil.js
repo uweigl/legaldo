@@ -128,7 +128,7 @@ module.exports = {
       a: { es: 'Según el artículo 14 de la Ley 2-23, veinte días hábiles desde la notificación de la sentencia, salvo que una ley fije otro plazo, y diez días hábiles en materia de referimientos.', en: 'Under article 14 of Law 2-23, twenty working days from service of the judgment, unless a law sets another period, and ten working days in référé matters.' },
     },
   ],
-  services: ['defensa-demanda', 'demanda-civil', 'apelacion', 'embargo-conservatorio'],
+  services: ['defensa-demanda', 'demanda-civil', 'apelacion', 'embargo-conservatorio', 'ejecucion', 'oferta-real-pago', 'tercero-embargado', 'bienes-embargados-tercero', 'acto-alguacil', 'subasta-inmueble', 'divorcio-conyuge-ausente', 'particion-judicial', 'inventario-sellos', 'referimiento', 'sentencia-en-defecto', 'suspension-ejecucion', 'subasta-judicial', 'ejecucion-hipotecaria', 'levantamiento-embargo'],
   related: ['codigo-civil', 'constitucion-dominicana', 'ley-140-15-notariado', 'ley-302-honorarios-de-abogados', 'ley-4314-depositos-de-alquiler'],
   sources: [
     { name: 'Registro Inmobiliario: Código de Procedimiento Civil de la República Dominicana (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Procedimiento_Civil.pdf' },

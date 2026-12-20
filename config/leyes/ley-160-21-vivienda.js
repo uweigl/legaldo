@@ -137,7 +137,7 @@ module.exports = {
       a: { es: 'Es el conjunto de reglas técnicas para diseñar y construir en el país, en cinco volúmenes, oficializado por el MIVHED con la Resolución 007-2026 del 10 de abril de 2026, después de la aprobación del CONARTED, el consejo que creó esta ley.', en: 'It is the set of technical rules for designing and building in the country, in five volumes, made official by MIVHED through Resolution 007-2026 of 10 April 2026 after approval by CONARTED, the council this law created.' },
     },
   ],
-  services: ['licencia-construccion', 'obra-paralizada', 'construccion', 'vivienda-estado'],
+  services: ['licencia-construccion', 'obra-paralizada', 'construccion', 'vivienda-estado', 'proyecto-inmobiliario'],
   related: ['ley-687-reglamentos-de-construccion', 'ley-368-22-ordenamiento-territorial', 'ley-675-urbanizacion-y-ornato', 'ley-6232-planeamiento-urbano', 'ley-176-07-municipios', 'ley-107-13-derechos-ante-la-administracion'],
   sources: [
     { name: 'Senado de la República, Memoria Histórica: expediente de la Ley que crea el Ministerio de la Vivienda, Hábitat y Edificaciones, con el texto aprobado por ambas cámaras (julio de 2021, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/224465d4-fb8f-410e-bf35-ac33c7a7607d/download' },

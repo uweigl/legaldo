@@ -100,7 +100,7 @@ module.exports = {
       a: { es: 'El 10 de octubre de cada año, según la Ley 197-19, que lo declaró Día Nacional de la Atención a la Salud Mental.', en: '10 October each year, under Law 197-19, which declared it National Mental Health Care Day.' },
     },
   ],
-  services: ['negligencia-medica', 'ars-reclamo', 'tutela', 'amparo'],
+  services: ['negligencia-medica', 'ars-reclamo', 'tutela', 'amparo', 'salud-mental'],
   related: ['ley-42-01-salud', 'ley-87-01-seguridad-social', 'ley-5-13-discapacidad', 'constitucion-dominicana'],
   sources: [
     { name: 'Senado de la República: expediente 00850-2018 (Ley 197-19), que cita la Ley sobre Salud Mental núm. 12-06 del 3 de febrero de 2006 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/a5748096-df78-440b-9cfa-20f2008bed79/download' },

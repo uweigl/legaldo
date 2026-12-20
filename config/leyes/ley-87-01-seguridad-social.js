@@ -126,7 +126,7 @@ module.exports = {
       a: { es: 'El patrón está obligado a inscribirlo y pagar a tiempo, y responde por los daños si por su culpa usted pierde beneficios. La DIDA orienta a los afiliados, y un abogado de Juris puede revisar su caso.', en: 'The employer must register you and pay on time, and is liable for the damage if you lose benefits through their fault. DIDA advises members, and a Juris lawyer can review your case.' },
     },
   ],
-  services: ['empleador-no-paga-tss', 'pension-afp', 'accidente-trabajo', 'ars-reclamo'],
+  services: ['empleador-no-paga-tss', 'pension-afp', 'accidente-trabajo', 'ars-reclamo', 'bienes-fallecido', 'seguridad-salud-trabajo', 'dependientes-seguro', 'beneficiarios', 'convenio-seguridad-social', 'maternidad', 'historial-tss', 'retiro-fondos-afp', 'enfermedad-licencia-medica', 'muerte-trabajador', 'pension-servidor-publico', 'deuda-tss', 'empleador-extranjero-sin-entidad', 'accidente-empleador', 'conviviente-sobreviviente', 'empleador'],
   related: ['ley-16-92-codigo-de-trabajo', 'ley-42-01-salud', 'ley-5-13-discapacidad'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley 87-01 y sus modificaciones, actualizada a julio de 2020 (PDF)', url: 'https://sb.gob.do/media/qd4piiir/ley_8701_y_sus_modificaciones_actualizado_julio_2020_2.pdf' },
