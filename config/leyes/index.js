@@ -8,14 +8,14 @@
 //   id        URL slug, `ley-16-92-codigo-de-trabajo` (/leyes/<id>): "ley-<number>-<everyday name>", or the code's name
 //   number    '16-92' as published, or null (codes without a number, the Constitution)
 //   kind      'ley' | 'codigo' | 'constitucion'
-//   short     { es, en } the everyday name ("Código de Trabajo")
+//   short     { es, en, de } the everyday name (de: optional, shown on German pages) ("Código de Trabajo")
 //   official  the full Spanish title as published
 //   date      promulgation date 'YYYY-MM-DD', only when a source gives it; else null
 //   gaceta    Gaceta Oficial number as published ('G. O. núm. 10875'), only when a source gives it; else null
 //   status    { code: 'vigente' | 'modificada' | 'derogada', note: { es, en } | null } — the note names the laws
 //             that changed or replaced it, from a source
 //   topic     one of TOPICS below
-//   summary   { es, en } one sentence, at most 160 characters: the page's description in search results
+//   summary   { es, en, de } one sentence, at most 160 characters: the page's description in search results
 //   intro     { es, en } two or three sentences: what the law is for
 //   parts     [{ h: { es, en }, p: { es, en } }] 4–10 short sections, in plain words. A blank line
 //             in p starts a new paragraph.
@@ -51,19 +51,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const TOPICS = {
-  base: { es: 'La Constitución y los códigos', en: 'The Constitution and the codes' },
-  campo: { es: 'Campo, tierra y agua', en: 'Farming, land and water' },
-  trabajo: { es: 'Trabajo y seguridad social', en: 'Work and social security' },
-  familia: { es: 'Familia, niñez y estado civil', en: 'Family, children and civil status' },
-  casa: { es: 'Casa, alquiler y propiedad', en: 'Home, renting and property' },
-  negocios: { es: 'Negocios y empresas', en: 'Business and companies' },
-  dinero: { es: 'Impuestos, bancos y dinero', en: 'Taxes, banks and money' },
-  transito: { es: 'Tránsito y vehículos', en: 'Traffic and vehicles' },
-  derechos: { es: 'Derechos frente al Estado', en: 'Rights before the State' },
-  justicia: { es: 'Delitos y tribunales', en: 'Crimes and courts' },
-  salud: { es: 'Salud, educación y protección', en: 'Health, education and protection' },
-  migracion: { es: 'Migración y nacionalidad', en: 'Migration and nationality' },
-  ambiente: { es: 'Medio ambiente y energía', en: 'Environment and energy' },
+  base: { es: 'La Constitución y los códigos', en: 'The Constitution and the codes', de: 'Die Verfassung und die Gesetzbücher' },
+  campo: { es: 'Campo, tierra y agua', en: 'Farming, land and water', de: 'Landwirtschaft, Boden und Wasser' },
+  trabajo: { es: 'Trabajo y seguridad social', en: 'Work and social security', de: 'Arbeit und soziale Sicherheit' },
+  familia: { es: 'Familia, niñez y estado civil', en: 'Family, children and civil status', de: 'Familie, Kinder und Personenstand' },
+  casa: { es: 'Casa, alquiler y propiedad', en: 'Home, renting and property', de: 'Wohnen, Miete und Eigentum' },
+  negocios: { es: 'Negocios y empresas', en: 'Business and companies', de: 'Geschäfte und Unternehmen' },
+  dinero: { es: 'Impuestos, bancos y dinero', en: 'Taxes, banks and money', de: 'Steuern, Banken und Geld' },
+  transito: { es: 'Tránsito y vehículos', en: 'Traffic and vehicles', de: 'Verkehr und Fahrzeuge' },
+  derechos: { es: 'Derechos frente al Estado', en: 'Rights before the State', de: 'Rechte gegenüber dem Staat' },
+  justicia: { es: 'Delitos y tribunales', en: 'Crimes and courts', de: 'Straftaten und Gerichte' },
+  salud: { es: 'Salud, educación y protección', en: 'Health, education and protection', de: 'Gesundheit, Bildung und Schutz' },
+  migracion: { es: 'Migración y nacionalidad', en: 'Migration and nationality', de: 'Migration und Staatsangehörigkeit' },
+  ambiente: { es: 'Medio ambiente y energía', en: 'Environment and energy', de: 'Umwelt und Energie' },
 };
 // Each law's picture is its own: public/img/leyes/<id>.webp, drawn by scripts/law-art.js (one scene per id, never shared)
 const img = (id) => '/img/leyes/' + id + '.webp';

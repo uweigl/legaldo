@@ -3,7 +3,7 @@ module.exports = {
   id: 'codigo-de-procedimiento-civil',
   number: null,
   kind: 'codigo',
-  short: { es: 'Código de Procedimiento Civil', en: 'Code of Civil Procedure' },
+  short: { es: 'Código de Procedimiento Civil', en: 'Code of Civil Procedure', de: 'Zivilprozessordnung' },
   official: 'Código de Procedimiento Civil de la República Dominicana',
   date: null,
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'El Código de Procedimiento Civil explicado fácil: demanda, emplazamiento, sentencia en defecto, apelación, embargos y lo que no le pueden embargar.',
     en: 'The Code of Civil Procedure in plain words: lawsuits, summons, default judgments, appeals, seizures and what cannot be seized from you.',
+    de: 'Die Zivilprozessordnung einfach erklärt: Klage, Ladung, Versäumnisurteil, Berufung, Pfändungen und was man Ihnen nicht pfänden darf.',
   },
   intro: {
     es: 'Si el Código Civil dice qué derechos tiene usted, el Código de Procedimiento Civil dice cómo reclamarlos ante un tribunal: cómo se demanda, cómo se avisa a la otra parte, qué pasa si alguien no va a la audiencia, cómo se apela y cómo se cobra con un embargo. Aquí le explicamos las partes que más se encuentran en la vida.',
     en: 'If the Civil Code says what rights you have, the Code of Civil Procedure says how to claim them in court: how to sue, how the other side is notified, what happens if someone does not attend, how to appeal, and how a debt is collected by seizure. Here we explain the parts people meet most often.',
   },
   rights: [
-    { es: 'Si lo demandan, el alguacil tiene que entregarle el papel a usted mismo o en su casa.', en: 'If you are sued, the bailiff has to hand the paper to you in person or at your home.' },
+    { es: 'Si lo demandan, el alguacil tiene que entregarle el papel a usted mismo o en su casa.', en: 'If you are sued, the bailiff has to hand the paper to you in person or at your home.', de: 'Wenn Sie verklagt werden, muss der Gerichtsvollzieher (alguacil) Ihnen das Schriftstück persönlich oder bei Ihnen zu Hause übergeben.' },
     { es: 'Si perdió el caso y la ley permite apelar, tiene un mes para hacerlo.', en: 'If you lost the case and the law allows an appeal, you have one month to file it.' },
     { es: 'Si lo condenaron sin oírle, a veces puede pedir al mismo tribunal que vuelva a ver el caso. Eso se llama oposición.', en: 'If you were judged without being heard, you can sometimes ask the same court to look at the case again. That is called opposition.' },
     { es: 'Por regla general, no le pueden embargar su cama, su ropa, sus herramientas de trabajo ni la comida de su familia para un mes.', en: 'As a rule, they can’t seize your bed, your clothes, your work tools or your family’s food for a month.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-183-02-monetaria-y-financiera',
   number: '183-02',
   kind: 'ley',
-  short: { es: 'Ley Monetaria y Financiera', en: 'Monetary and Financial Law' },
+  short: { es: 'Ley Monetaria y Financiera', en: 'Monetary and Financial Law', de: 'Währungs- und Finanzgesetz' },
   official: 'Ley núm. 183-02 que aprueba la Ley Monetaria y Financiera',
   date: '2002-11-21',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 183-02, Monetaria y Financiera, explicada fácil: Banco Central, Superintendencia de Bancos, secreto bancario y cómo reclamarle al banco en ProUsuario.',
     en: 'Law 183-02, the Monetary and Financial Law, made simple: Central Bank, bank regulator, bank secrecy and how to complain about a bank through ProUsuario.',
+    de: 'Die Ley 183-02, das Währungs- und Finanzgesetz, einfach erklärt: Zentralbank, Bankenaufsicht, Bankgeheimnis und wie Sie sich über ProUsuario beschweren.',
   },
   intro: {
     es: 'Esta ley pone las reglas del dinero y de los bancos en la República Dominicana. Dice quién hace los billetes, quién vigila a los bancos, qué tienen que cuidar los bancos de sus clientes y qué pasa con el dinero de la gente si un banco quiebra. De ella sale también el derecho a reclamarle al banco ante ProUsuario.',
     en: 'This law sets the rules for money and banks in the Dominican Republic. It says who prints the banknotes, who supervises banks, what banks must protect for their customers and what happens to people\'s money if a bank fails. It is also the basis for the right to complain about a bank to ProUsuario.',
   },
   rights: [
-    { es: 'Su banco tiene que guardar en secreto lo que usted tiene y hace con su dinero, salvo las excepciones de la ley.', en: 'Your bank must keep secret what you have and do with your money, except in the cases the law names.' },
+    { es: 'Su banco tiene que guardar en secreto lo que usted tiene y hace con su dinero, salvo las excepciones de la ley.', en: 'Your bank must keep secret what you have and do with your money, except in the cases the law names.', de: 'Ihre Bank muss geheim halten, was Sie besitzen und mit Ihrem Geld tun, außer in den Fällen, die das Gesetz nennt.' },
     { es: 'Si su banco quiebra, el Fondo de Contingencia le garantiza sus depósitos hasta RD$1,860,000.', en: 'If your bank fails, the Contingency Fund guarantees your deposits up to RD$1,860,000.' },
     { es: 'Puede reclamarle al banco sin pagar nada, y el banco tiene hasta 30 días para responderle (45 en casos complicados).', en: 'You can complain to your bank free of charge, and the bank has up to 30 days to reply (45 in complex cases).' },
     { es: 'Si el banco no le responde o no le convence, puede reclamar en ProUsuario, que tiene 60 días para resolver.', en: 'If the bank doesn’t reply or you aren’t satisfied, you can complain to ProUsuario, which has 60 days to decide.' },

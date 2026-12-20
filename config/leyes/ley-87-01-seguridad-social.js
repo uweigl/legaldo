@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-87-01-seguridad-social',
   number: '87-01',
   kind: 'ley',
-  short: { es: 'Ley de Seguridad Social', en: 'Social Security Law' },
+  short: { es: 'Ley de Seguridad Social', en: 'Social Security Law', de: 'Sozialversicherungsgesetz' },
   official: 'Ley núm. 87-01 que crea el Sistema Dominicano de Seguridad Social',
   date: '2001-05-09',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 87-01 de Seguridad Social explicada fácil: AFP y pensión, ARS y seguro de salud, riesgos laborales y la TSS.',
     en: 'Law 87-01 on Dominican social security made simple: AFP pensions, ARS health insurance, workplace accidents and the TSS.',
+    de: 'Die Ley 87-01 über die dominikanische Sozialversicherung einfach erklärt: AFP-Renten, ARS-Krankenversicherung, Arbeitsunfälle und die TSS.',
   },
   intro: {
     es: 'Esta ley creó el Sistema Dominicano de Seguridad Social. Es la que hace que, cuando usted trabaja con un patrón, una parte de su sueldo y otra parte que pone el patrón vayan a su pensión, a su seguro de salud y a un seguro por si se accidenta en el trabajo. También tiene un camino para el que trabaja por su cuenta y para el que no tiene con qué pagar.',
     en: 'This law created the Dominican Social Security System. It is the reason why, when you work for an employer, part of your pay and a larger part from the employer go to your pension, your health insurance and an insurance in case you are hurt at work. It also has a route for self-employed people and for those who cannot afford to pay.',
   },
   rights: [
-    { es: 'Si trabaja con un patrón, le toca pensión, seguro de salud para su familia y seguro por accidentes de trabajo.', en: 'If you work for an employer, you get a pension, family health insurance and work-accident insurance.' },
+    { es: 'Si trabaja con un patrón, le toca pensión, seguro de salud para su familia y seguro por accidentes de trabajo.', en: 'If you work for an employer, you get a pension, family health insurance and work-accident insurance.', de: 'Wenn Sie für einen Arbeitgeber arbeiten, stehen Ihnen eine Rente, eine Krankenversicherung für Ihre Familie und eine Versicherung gegen Arbeitsunfälle zu.' },
     { es: 'El patrón paga el 70 % de su pensión y su salud, y el seguro de accidentes de trabajo completo.', en: 'Your employer pays 70 % of your pension and health insurance, and all of the work-accident insurance.' },
     { es: 'Usted escoge su AFP y su ARS, y puede cambiarse una vez al año avisando con 30 días. Ninguna ARS lo puede rechazar.', en: 'You choose your pension fund and health insurer, and can switch once a year with 30 days’ notice. No insurer can turn you down.' },
     { es: 'Puede pensionarse a los 60 años con 360 meses cotizados, o a los 55 si juntó lo suficiente.', en: 'You can retire at 60 with 360 months of contributions, or at 55 if you have saved enough.' },

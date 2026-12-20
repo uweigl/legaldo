@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-225-20-residuos-solidos',
   number: '225-20',
   kind: 'ley',
-  short: { es: 'Ley de Residuos Sólidos (basura)', en: 'Solid Waste Law' },
+  short: { es: 'Ley de Residuos Sólidos (basura)', en: 'Solid Waste Law', de: 'Gesetz über feste Abfälle (Müll)' },
   official: 'Ley núm. 225-20, General de Gestión Integral y Coprocesamiento de Residuos Sólidos',
   date: '2020-09-30',
   gaceta: 'G. O. núm. 10990',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 225-20 de residuos sólidos explicada fácil: la basura, la prohibición de quemarla, separar en casa y lo que debe hacer el ayuntamiento.',
     en: 'Law 225-20 on solid waste made simple: rubbish, the ban on burning it, sorting at home and what the town council must do.',
+    de: 'Die Ley 225-20 über feste Abfälle einfach erklärt: der Müll, das Verbot, ihn zu verbrennen, Trennung zu Hause und was die Gemeinde tun muss.',
   },
   intro: {
     es: 'La Ley 225-20 es la ley de la basura. Dice quién se encarga de recogerla, qué tiene que hacer usted con la suya, qué está prohibido (como quemarla o tirarla en la cañada) y quién multa. Busca que el país deje los vertederos a cielo abierto y aproveche lo que se puede reciclar.',
     en: 'Law 225-20 is the rubbish law. It says who must collect waste, what you must do with yours, what is forbidden (such as burning it or dumping it in a ravine) and who issues fines. It aims to end open-air dumps and make use of what can be recycled.',
   },
   rights: [
-    { es: 'Tiene derecho a que el ayuntamiento le recoja la basura de forma accesible, periódica y eficiente.', en: 'You have the right to have the town council collect your rubbish in an accessible, regular and efficient way.' },
+    { es: 'Tiene derecho a que el ayuntamiento le recoja la basura de forma accesible, periódica y eficiente.', en: 'You have the right to have the town council collect your rubbish in an accessible, regular and efficient way.', de: 'Sie haben das Recht, dass die Gemeinde Ihren Müll gut erreichbar, regelmäßig und zuverlässig abholt.' },
     { es: 'Si su comunidad no tiene recogida, puede reclamarla al ayuntamiento: la ley está de su lado.', en: 'If your community has no collection, you can demand it from the town council: the law is on your side.' },
     { es: 'Lo que el ayuntamiento le cobra por la basura solo se puede usar en el servicio de basura.', en: 'What the council charges you for rubbish can only be spent on the rubbish service.' },
     { es: 'Si le ponen una multa, se la tienen que notificar por alguacil, y usted puede recurrirla.', en: 'If you are fined, you must be served notice by a bailiff, and you can appeal it.' },

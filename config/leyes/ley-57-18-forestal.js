@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-57-18-forestal',
   number: '57-18',
   kind: 'ley',
-  short: { es: 'Ley Sectorial Forestal', en: 'Forestry Law' },
+  short: { es: 'Ley Sectorial Forestal', en: 'Forestry Law', de: 'Forstgesetz' },
   official: 'Ley Sectorial Forestal de la República Dominicana, núm. 57-18',
   date: '2018-12-10',
   gaceta: 'G. O. núm. 10924',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 57-18 Forestal explicada fácil: permiso para cortar árboles, plantaciones con derecho al corte, carta de ruta para la madera, fuego y multas.',
     en: 'Forestry Law 57-18 made simple: permits to cut trees, plantations with cutting rights, transport papers for timber, fire rules and penalties.',
+    de: 'Die Ley 57-18 über Forstwirtschaft einfach erklärt: Genehmigung zum Baumfällen, Pflanzungen mit Fällrecht, Transportpapiere für Holz, Feuer und Strafen.',
   },
   intro: {
     es: 'La Ley Sectorial Forestal pone las reglas para cuidar, sembrar y aprovechar los bosques del país. Dice cuándo hace falta permiso para cortar árboles, cómo el que siembra madera asegura su derecho a cortarla, qué papeles lleva el camión de madera y qué castigo tiene el que tumba monte sin autorización. El que la aplica es el Ministerio de Medio Ambiente y Recursos Naturales.',
     en: 'The Forestry Law sets the rules to protect, plant and use the country\'s forests. It says when you need a permit to cut trees, how a timber grower secures the right to harvest, what papers a timber truck must carry and what penalty awaits anyone who clears forest without permission. It is applied by the Ministry of Environment and Natural Resources.',
   },
   rights: [
-    { es: 'Si usted sembró la madera, la ley le garantiza el derecho a cortarla con el Certificado de Plantación con Derecho al Corte.', en: 'If you planted the timber, the law guarantees your right to cut it with the Plantation Certificate with Right to Cut.' },
+    { es: 'Si usted sembró la madera, la ley le garantiza el derecho a cortarla con el Certificado de Plantación con Derecho al Corte.', en: 'If you planted the timber, the law guarantees your right to cut it with the Plantation Certificate with Right to Cut.', de: 'Wenn Sie das Holz gepflanzt haben, garantiert Ihnen das Gesetz das Recht, es mit der Pflanzungsbescheinigung mit Fällrecht zu fällen.' },
     { es: 'Puede inscribir su terreno en el Registro Público de la Propiedad Forestal para recibir los beneficios de la ley.', en: 'You can register your land in the Public Forest Property Registry to get the law’s benefits.' },
     { es: 'Si presenta un plan de manejo hecho por un regente forestal, el Ministerio tiene 60 días para responderle.', en: 'If you file a management plan prepared by a forest regent, the Ministry has 60 days to answer you.' },
     { es: 'Si le retienen la madera para revisarla y en tres días hábiles no deciden, se la tienen que devolver.', en: 'If your timber is held for checking and no decision comes within three working days, it must be given back.' },

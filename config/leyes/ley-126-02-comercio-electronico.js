@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-126-02-comercio-electronico',
   number: '126-02',
   kind: 'ley',
-  short: { es: 'Ley de Comercio Electrónico, Documentos y Firmas Digitales', en: 'E-Commerce, Digital Documents and Digital Signatures Law' },
+  short: { es: 'Ley de Comercio Electrónico, Documentos y Firmas Digitales', en: 'E-Commerce, Digital Documents and Digital Signatures Law', de: 'Gesetz über elektronischen Handel, digitale Dokumente und digitale Signaturen' },
   official: 'Ley núm. 126-02 sobre el Comercio Electrónico, Documentos y Firmas Digitales',
   date: '2002-09-04',
   gaceta: null,
@@ -12,13 +12,14 @@ module.exports = {
   summary: {
     es: 'La Ley 126-02 de comercio electrónico y firma digital explicada fácil: contratos por internet, correos y mensajes como prueba y firma digital.',
     en: 'Law 126-02 on e-commerce and digital signatures made simple: online contracts, emails and messages as evidence, and digital signatures.',
+    de: 'Die Ley 126-02 über E-Commerce und digitale Signatur einfach erklärt: Verträge im Internet, E-Mails und Nachrichten als Beweis und die digitale Signatur.',
   },
   intro: {
     es: 'Esta ley dice que lo que se hace por la computadora o el celular también vale ante la ley. Un contrato hecho por correo, un documento en PDF o un mensaje no pierden valor solo por no estar en papel. También crea la firma digital y pone al INDOTEL a vigilar a las empresas que la dan.',
     en: 'This law says that what is done by computer or phone also counts before the law. A contract made by email, a PDF document or a message does not lose value just because it is not on paper. It also creates the digital signature and puts INDOTEL (the telecommunications regulator) in charge of the companies that issue it.',
   },
   rights: [
-    { es: 'Un contrato hecho por correo o por mensaje vale: no pierde fuerza solo por no estar en papel.', en: 'A contract made by email or message is valid: it doesn’t lose force just because it isn’t on paper.' },
+    { es: 'Un contrato hecho por correo o por mensaje vale: no pierde fuerza solo por no estar en papel.', en: 'A contract made by email or message is valid: it doesn’t lose force just because it isn’t on paper.', de: 'Ein Vertrag per E-Mail oder Nachricht gilt: Er verliert seine Kraft nicht, nur weil er nicht auf Papier steht.' },
     { es: 'Puede presentar sus correos y mensajes como prueba ante un tribunal o una oficina pública.', en: 'You can present your emails and messages as evidence before a court or a public office.' },
     { es: 'La firma digital, si cumple la ley, vale igual que su firma a mano.', en: 'A digital signature that meets the law counts the same as your handwritten signature.' },
     { es: 'Comprar por internet no le quita sus derechos como cliente.', en: 'Buying online doesn’t take away your rights as a customer.' },

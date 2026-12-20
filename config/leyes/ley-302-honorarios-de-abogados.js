@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-302-honorarios-de-abogados',
   number: '302',
   kind: 'ley',
-  short: { es: 'Ley de Honorarios de los Abogados', en: 'Lawyers’ Fees Law' },
+  short: { es: 'Ley de Honorarios de los Abogados', en: 'Lawyers’ Fees Law', de: 'Gesetz über Anwaltshonorare' },
   official: 'Ley núm. 302 sobre Honorarios de los Abogados',
   date: '1964-06-18',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 302 de honorarios de abogados explicada fácil: cuánto puede cobrar un abogado, el estado de gastos y honorarios, las costas y cómo impugnarlo.',
     en: 'Law 302 on lawyers’ fees in plain words: what a lawyer may charge, the statement of costs and fees, court costs and how to challenge it.',
+    de: 'Die Ley 302 über Anwaltshonorare einfach erklärt: was ein Anwalt verlangen darf, die Kosten- und Honoraraufstellung, Gerichtskosten und Widerspruch.',
   },
   intro: {
     es: 'La Ley 302 de 1964 dice cómo se cobran los honorarios de los abogados (lo que se le paga al abogado por su trabajo). Fija un mínimo por cada actuación, permite que abogado y cliente pacten más, y explica cómo el abogado presenta su cuenta al juez y cómo se puede discutir esa cuenta.',
     en: 'Law 302 of 1964 says how lawyers’ fees (what a lawyer is paid for their work) are charged. It sets a minimum for each task, lets lawyer and client agree to more, and explains how the lawyer submits the bill to the judge and how that bill can be disputed.',
   },
   rights: [
-    { es: 'Si pierde un pleito y lo condenan en costas, solo le pueden cobrar los honorarios mínimos de la ley, no lo que el otro pactó aparte con el abogado que contrató.', en: 'If you lose a case and must pay costs, you can only be charged the law’s minimum fees, not what the other side agreed with their lawyer.' },
+    { es: 'Si pierde un pleito y lo condenan en costas, solo le pueden cobrar los honorarios mínimos de la ley, no lo que el otro pactó aparte con el abogado que contrató.', en: 'If you lose a case and must pay costs, you can only be charged the law’s minimum fees, not what the other side agreed with their lawyer.', de: 'Wenn Sie einen Prozess verlieren und die Kosten tragen müssen, darf man Ihnen nur die gesetzlichen Mindesthonorare berechnen, nicht das, was die Gegenseite mit ihrem Anwalt vereinbart hat.' },
     { es: 'Puede discutir la cuenta del abogado ante el tribunal superior, con un escrito, dentro de los diez días de recibirla.', en: 'You can challenge a lawyer’s bill before the higher court, in writing, within ten days of receiving it.' },
     { es: 'La cuenta del abogado debe decir, partida por partida, qué hizo y qué gastos avanzó.', en: 'The lawyer’s bill must list, item by item, what they did and what costs they paid.' },
     { es: 'Puede cambiar de abogado cuando quiera, cumpliendo con pagarle al primero.', en: 'You can change lawyers when you want, as long as you pay the first one.' },

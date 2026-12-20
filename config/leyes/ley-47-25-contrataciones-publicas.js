@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-47-25-contrataciones-publicas',
   number: '47-25',
   kind: 'ley',
-  short: { es: 'Ley de Contrataciones Públicas', en: 'Public Procurement Law' },
+  short: { es: 'Ley de Contrataciones Públicas', en: 'Public Procurement Law', de: 'Gesetz über öffentliche Auftragsvergabe' },
   official: 'Ley núm. 47-25, de Contrataciones Públicas',
   date: '2025-07-28',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 47-25 de contrataciones públicas explicada fácil: cómo venderle al Estado, registro de proveedor, MIPYMES y cómo reclamar.',
     en: 'Law 47-25 on public procurement made simple: how to sell to the State, supplier registry, small businesses and how to appeal.',
+    de: 'Die Ley 47-25 über öffentliche Aufträge einfach erklärt: wie Sie an den Staat verkaufen, das Lieferantenregister, kleine Unternehmen und Beschwerden.',
   },
   intro: {
     es: 'El Estado compra de todo: comida para escuelas, medicinas, uniformes, obras, computadoras. La Ley 47-25 dice cómo tiene que comprar para que sea limpio y abierto, y cómo usted, con su negocio, puede venderle. Sustituyó a la vieja Ley 340-06 y empezó a regir el 28 de enero de 2026. La Dirección General de Contrataciones Públicas (DGCP) es la que dirige el sistema.',
     en: 'The State buys everything: school food, medicine, uniforms, public works, computers. Law 47-25 says how it must buy so that it is clean and open, and how you, with your business, can sell to it. It replaced the old Law 340-06 and began to apply on 28 January 2026. The General Directorate of Public Procurement (DGCP) runs the system.',
   },
   rights: [
-    { es: 'Cualquier persona o empresa, dominicana o extranjera, puede inscribirse como proveedor y venderle al Estado.', en: 'Any person or company, Dominican or foreign, can register as a supplier and sell to the State.' },
+    { es: 'Cualquier persona o empresa, dominicana o extranjera, puede inscribirse como proveedor y venderle al Estado.', en: 'Any person or company, Dominican or foreign, can register as a supplier and sell to the State.', de: 'Jede Person und jedes Unternehmen, dominikanisch oder ausländisch, kann sich als Lieferant eintragen und an den Staat verkaufen.' },
     { es: 'Hay una parte de las compras del Estado guardada para las MIPYMES y para las MIPYMES de mujeres.', en: 'Part of the State’s purchases is set aside for MSMEs and for women-led MSMEs.' },
     { es: 'Si es MIPYME, puede participar aunque esté atrasada con impuestos o Seguridad Social, si el atraso no pasa de seis meses.', en: 'If you are an MSME, you can take part even if you are behind on taxes or Social Security, as long as it’s six months or less.' },
     { es: 'Si es MIPYME y gana, su garantía de cumplimiento es solo el 1 % del monto, no el 4 %.', en: 'If you are an MSME and win, your performance guarantee is only 1% of the amount, not 4%.' },

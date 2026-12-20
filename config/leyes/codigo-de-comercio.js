@@ -3,7 +3,7 @@ module.exports = {
   id: 'codigo-de-comercio',
   number: null,
   kind: 'codigo',
-  short: { es: 'Código de Comercio', en: 'Commercial Code' },
+  short: { es: 'Código de Comercio', en: 'Commercial Code', de: 'Handelsgesetzbuch' },
   official: 'Código de Comercio de la República Dominicana',
   date: null,
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'El Código de Comercio dominicano explicado fácil: qué es un comerciante, los actos de comercio, los libros, el pagaré y qué partes ya no rigen.',
     en: 'The Dominican Commercial Code made simple: who is a merchant, commercial acts, books, promissory notes and which parts no longer apply.',
+    de: 'Das dominikanische Handelsgesetzbuch einfach erklärt: wer Kaufmann ist, Handelsgeschäfte, Bücher, der Schuldschein und was nicht mehr gilt.',
   },
   intro: {
     es: 'El Código de Comercio es la ley vieja del comercio dominicano, del siglo XIX. Habla de los comerciantes, de los actos de comercio y de papeles como la letra de cambio y el pagaré. Con los años, leyes nuevas le fueron quitando pedazos: las compañías pasaron a la Ley 479-08 y las quiebras a la Ley 141-15. Pero sigue vivo y se usa para llenar lo que las leyes nuevas no dicen.',
     en: 'The Commercial Code is the old law of Dominican trade, from the nineteenth century. It deals with merchants, commercial acts and papers such as bills of exchange and promissory notes. Over the years, newer laws took pieces away: companies went to Law 479-08 and bankruptcy to Law 141-15. But it is still alive and is used to fill in what the newer laws do not say.',
   },
   rights: [
-    { es: 'Puede usar el pagaré o la letra de cambio para cobrar o pagar: siguen existiendo.', en: 'You can use a promissory note or a bill of exchange to collect or pay: they still exist.' },
+    { es: 'Puede usar el pagaré o la letra de cambio para cobrar o pagar: siguen existiendo.', en: 'You can use a promissory note or a bill of exchange to collect or pay: they still exist.', de: 'Sie können den Schuldschein (pagaré) oder den Wechsel zum Kassieren oder Bezahlen nutzen: Es gibt sie weiterhin.' },
     { es: 'Si su negocio tiene deudas que no puede pagar, puede usar los procesos de la Ley 141-15 de Reestructuración.', en: 'If your business has debts it can’t pay, you can use the procedures of Law 141-15 on Restructuring.' },
     { es: 'Sus libros de contabilidad bien llevados son su mejor prueba si hay un pleito o una revisión de la DGII.', en: 'Well-kept accounting books are your best proof if there is a lawsuit or a tax (DGII) review.' },
   ],

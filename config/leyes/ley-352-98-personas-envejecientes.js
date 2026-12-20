@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-352-98-personas-envejecientes',
   number: '352-98',
   kind: 'ley',
-  short: { es: 'Ley de protección de la persona envejeciente', en: 'Older Persons Protection Act' },
+  short: { es: 'Ley de protección de la persona envejeciente', en: 'Older Persons Protection Act', de: 'Gesetz zum Schutz älterer Menschen' },
   official: 'Ley núm. 352-98 sobre Protección de la Persona Envejeciente',
   date: '1998-08-15',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 352-98 de envejecientes explicada fácil: el carnet, los descuentos, el derecho a vivir con la familia, la pensión alimenticia y las denuncias.',
     en: 'Law 352-98 on older persons made simple: the card, the discounts, the right to live with family, maintenance from relatives and complaints.',
+    de: 'Die Ley 352-98 über ältere Menschen einfach erklärt: der Ausweis, Rabatte, das Recht, bei der Familie zu leben, Unterhalt von Angehörigen und Anzeigen.',
   },
   intro: {
     es: 'La Ley 352-98 protege a las personas envejecientes, o sea, a los mayores de 65 años. Les da derechos frente a la familia, el Estado y los negocios, y un carnet con descuentos en pasajes, clínicas y otras cosas. Crea además el consejo del Estado que vela por ellos y vigila los hogares de ancianos.',
     en: 'Law 352-98 protects older persons, meaning people over 65. It gives them rights towards their family, the State and businesses, and a card with discounts on fares, clinics and other things. It also creates the State council that looks after them and inspects care homes.',
   },
   rights: [
-    { es: 'Si tiene más de 65 años, puede sacar un carnet con descuentos: dura cinco años.', en: 'If you are over 65, you can get a discount card: it lasts five years.' },
+    { es: 'Si tiene más de 65 años, puede sacar un carnet con descuentos: dura cinco años.', en: 'If you are over 65, you can get a discount card: it lasts five years.', de: 'Wenn Sie über 65 sind, können Sie einen Rabattausweis bekommen: Er gilt fünf Jahre.' },
     { es: 'Con el carnet: 30 % menos en espectáculos y guaguas de pueblo a pueblo, 20 % menos en carros públicos fuera de horas pico.', en: 'With the card: 30% off shows and buses between towns, 20% off shared taxis outside rush hours.' },
     { es: 'También 15 % menos en clínicas privadas, 10 % en consultas privadas y estudios gratis en escuelas del Estado.', en: 'Also 15% off private clinics, 10% off private consultations, and free study in State schools.' },
     { es: 'Tiene derecho a quedarse con su familia, primero con los hijos, y a una pensión alimenticia de sus parientes.', en: 'You have the right to stay with your family, first with your children, and to support from your relatives.' },

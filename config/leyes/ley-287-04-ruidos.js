@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-287-04-ruidos',
   number: '287-04',
   kind: 'ley',
-  short: { es: 'Ley contra los ruidos nocivos y molestos', en: 'Harmful and Disturbing Noise Act' },
+  short: { es: 'Ley contra los ruidos nocivos y molestos', en: 'Harmful and Disturbing Noise Act', de: 'Gesetz gegen schädlichen und störenden Lärm' },
   official: 'Ley núm. 287-04 sobre Prevención, Supresión y Limitación de Ruidos Nocivos y Molestos que producen Contaminación Sonora',
   date: '2004-08-15',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 287-04 de ruidos, con los cambios de la Ley 90-19, explicada fácil: el colmadón, el carro con bocinas, las multas y cómo denunciar.',
     en: 'Law 287-04 on noise, with the changes made by Law 90-19, made simple: the loud colmado, cars with speakers, the fines and how to report.',
+    de: 'Die Ley 287-04 über Lärm, mit den Änderungen der Ley 90-19, einfach erklärt: der laute Colmado, Autos mit Lautsprechern, Bußgelder und Anzeige.',
   },
   intro: {
     es: 'La Ley 287-04 es la ley contra el ruido que hace daño o que molesta. Con los cambios de la Ley 90-19, el ruido de más es un delito ambiental: el colmado con la música a todo volumen, el carro con bocinas o la fiesta que no termina pueden recibir multas, y si repiten, cierre y hasta cárcel. Cualquier persona puede denunciar.',
     en: 'Law 287-04 is the law against harmful or disturbing noise. With the changes made by Law 90-19, excessive noise is an environmental offence: the colmado with music at full blast, the car with loudspeakers or the party that never ends can be fined and, if they do it again, closed down and even jailed. Anyone can report it.',
   },
   rights: [
-    { es: 'Tiene derecho a vivir sin ruido que le haga daño o lo moleste, venga de donde venga.', en: 'You have the right to live without noise that harms or bothers you, wherever it comes from.' },
+    { es: 'Tiene derecho a vivir sin ruido que le haga daño o lo moleste, venga de donde venga.', en: 'You have the right to live without noise that harms or bothers you, wherever it comes from.', de: 'Sie haben das Recht, ohne Lärm zu leben, der Ihnen schadet oder Sie stört, woher er auch kommt.' },
     { es: 'Puede denunciar el ruido ante la Procuraduría de Medio Ambiente, el Departamento Anti Ruidos de la Policía o llamando al 9-1-1.', en: 'You can report noise to the Environment Prosecutor, the Police Anti-Noise Department, or by calling 9-1-1.' },
     { es: 'Puede pedir que paren un ruido, y la autoridad debe actuar de inmediato, aunque el ruido esté dentro del límite.', en: 'You can ask for a noise to be stopped, and the authorities must act at once, even if it is within the limit.' },
     { es: 'Cerca de hospitales, escuelas, iglesias y casas hay zonas de tranquilidad: ahí el ruido cuesta de 10 a 30 salarios mínimos.', en: 'Near hospitals, schools, churches and homes there are quiet zones: noise there costs 10 to 30 minimum wages.' },

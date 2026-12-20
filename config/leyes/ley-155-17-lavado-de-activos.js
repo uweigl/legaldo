@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-155-17-lavado-de-activos',
   number: '155-17',
   kind: 'ley',
-  short: { es: 'Ley contra el Lavado de Activos', en: 'Anti-Money Laundering Law' },
+  short: { es: 'Ley contra el Lavado de Activos', en: 'Anti-Money Laundering Law', de: 'Gesetz gegen Geldwäsche' },
   official: 'Ley núm. 155-17 contra el Lavado de Activos y el Financiamiento del Terrorismo',
   date: '2017-06-01',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 155-17 contra el lavado de activos explicada fácil: por qué el banco le pregunta de dónde viene su dinero y qué reportan los bancos.',
     en: 'Law 155-17 against money laundering made simple: why the bank asks where your money comes from and what banks must report.',
+    de: 'Die Ley 155-17 gegen Geldwäsche einfach erklärt: warum die Bank fragt, woher Ihr Geld kommt, und was die Banken melden müssen.',
   },
   intro: {
     es: 'Esta ley persigue el lavado de activos, que es tratar de hacer pasar por limpio el dinero que salió de un delito, y el dinero que se usa para el terrorismo. Para lograrlo, obliga a los bancos y a muchos negocios a conocer bien a sus clientes. Por eso le piden papeles y le preguntan de dónde viene su dinero.',
     en: 'This law fights money laundering, which is trying to pass off money from a crime as clean, and money used for terrorism. To do so, it requires banks and many businesses to know their customers well. That is why they ask you for papers and where your money comes from.',
   },
   rights: [
-    { es: 'Depositar lo que ganó vendiendo su cosecha o un vehículo es legal: el reporte del banco no es una acusación.', en: 'Depositing what you earned selling your harvest or a vehicle is legal: the bank’s report is not an accusation.' },
+    { es: 'Depositar lo que ganó vendiendo su cosecha o un vehículo es legal: el reporte del banco no es una acusación.', en: 'Depositing what you earned selling your harvest or a vehicle is legal: the bank’s report is not an accusation.', de: 'Geld einzuzahlen, das Sie mit Ihrer Ernte oder einem Fahrzeug verdient haben, ist legal: Die Meldung der Bank ist keine Anklage.' },
     { es: 'Puede viajar con dinero en efectivo: llevarlo no es delito, si lo declara cuando la ley lo pide.', en: 'You can travel with cash: carrying it isn’t a crime, if you declare it when the law requires.' },
     { es: 'El banco le pide lo mismo a todos los clientes, al que vende yuca y al que vende yates.', en: 'The bank asks the same of every customer, whether they sell cassava or yachts.' },
   ],

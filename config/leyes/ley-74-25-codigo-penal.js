@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-74-25-codigo-penal',
   number: '74-25',
   kind: 'ley',
-  short: { es: 'Código Penal (nuevo)', en: 'Penal Code (new)' },
+  short: { es: 'Código Penal (nuevo)', en: 'Penal Code (new)', de: 'Strafgesetzbuch (neu)' },
   official: 'Ley núm. 74-25, Orgánica que instituye el Código Penal de la República Dominicana',
   date: '2025-08-03',
   gaceta: 'G. O. núm. 11208',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'El nuevo Código Penal, Ley 74-25, explicado fácil: qué cambió desde 1884, penas, robo, invasión de terrenos, legítima defensa y cuándo empezó.',
     en: 'The new Penal Code, Law 74-25, in plain words: what changed since 1884, penalties, theft, land invasion, self-defence and when it began.',
+    de: 'Das neue Strafgesetzbuch, Ley 74-25, einfach erklärt: was sich seit 1884 geändert hat, Strafen, Diebstahl, Landbesetzung, Notwehr und seit wann es gilt.',
   },
   intro: {
     es: 'El Código Penal dice qué conductas son delitos y qué castigo lleva cada una. El país usó durante más de un siglo el Código Penal de 1884. La Ley 74-25 lo sustituyó por un código nuevo, que se empezó a aplicar en agosto de 2026 y que ya fue modificado por la Ley 44-26.',
     en: 'The Penal Code says which acts are crimes and what punishment each carries. For more than a century the country used the 1884 Penal Code. Law 74-25 replaced it with a new code, which began to apply in August 2026 and has already been amended by Law 44-26.',
   },
   rights: [
-    { es: 'Nadie lo puede castigar por algo que no estaba prohibido por ley antes de que lo hiciera.', en: 'Nobody can punish you for something that wasn’t banned by law before you did it.' },
+    { es: 'Nadie lo puede castigar por algo que no estaba prohibido por ley antes de que lo hiciera.', en: 'Nobody can punish you for something that wasn’t banned by law before you did it.', de: 'Niemand darf Sie für etwas bestrafen, das nicht schon gesetzlich verboten war, bevor Sie es getan haben.' },
     { es: 'Nadie responde por lo que hizo otro.', en: 'Nobody answers for what someone else did.' },
     { es: 'Si alguien se mete en su finca o su casa sin permiso, es delito. Si la ocupa, son dos a tres años de prisión.', en: 'If someone enters your farm or home without permission, it is a crime. If they occupy it, it is two to three years in prison.' },
     { es: 'Puede defenderse de quien intenta entrar a la fuerza o con engaño en su casa habitada: la ley lo considera legítima defensa.', en: 'You can defend yourself against someone trying to break into your occupied home by force or trickery: the law treats it as self-defence.' },

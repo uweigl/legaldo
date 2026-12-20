@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-2569-impuesto-sucesoral',
   number: '2569',
   kind: 'ley',
-  short: { es: 'Ley de Impuesto sobre Sucesiones y Donaciones', en: 'Inheritance and Gift Tax Law' },
+  short: { es: 'Ley de Impuesto sobre Sucesiones y Donaciones', en: 'Inheritance and Gift Tax Law', de: 'Gesetz über die Erbschaft- und Schenkungsteuer' },
   official: 'Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones',
   date: '1950-12-04',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 2569 de impuesto sucesoral explicada fácil: tasa del 3 %, plazo de 90 días, qué se descuenta, exenciones y el impuesto a las donaciones.',
     en: 'Law 2569 on inheritance tax made simple: the 3% rate, the 90-day deadline, deductions, exemptions and the gift tax.',
+    de: 'Die Ley 2569 über die Erbschaftsteuer einfach erklärt: der Satz von 3 %, die Frist von 90 Tagen, Abzüge, Befreiungen und die Schenkungsteuer.',
   },
   intro: {
     es: 'Cuando una persona fallece y deja casa, finca, cuentas o un motor, sus herederos reciben esos bienes y la ley les pide pagar un impuesto: el impuesto sucesoral. La misma ley cobra un impuesto cuando alguien regala bienes en vida, que es el impuesto sobre donaciones. Los dos los maneja la Dirección General de Impuestos Internos (DGII).',
     en: 'When a person dies and leaves a house, a farm, accounts or a motorbike, the heirs receive those assets and the law asks them to pay a tax: the inheritance tax. The same law taxes giving property away during one’s lifetime, which is the gift tax. Both are handled by the tax authority, the Dirección General de Impuestos Internos (DGII).',
   },
   rights: [
-    { es: 'Si la herencia vale menos de RD$1,000,000, no paga impuesto; para hijos o padres, el límite es RD$2,000,000 (DGII, 2026).', en: 'If the inheritance is worth under RD$1,000,000, no tax is due; for children or parents, the limit is RD$2,000,000 (DGII, 2026).' },
+    { es: 'Si la herencia vale menos de RD$1,000,000, no paga impuesto; para hijos o padres, el límite es RD$2,000,000 (DGII, 2026).', en: 'If the inheritance is worth under RD$1,000,000, no tax is due; for children or parents, the limit is RD$2,000,000 (DGII, 2026).', de: 'Ist das Erbe weniger als RD$1,000,000 wert, fällt keine Steuer an; für Kinder oder Eltern liegt die Grenze bei RD$2,000,000 (DGII, 2026).' },
     { es: 'Puede descontar las deudas del fallecido, los gastos del funeral y lo que se les debía a sus trabajadores.', en: 'You can deduct the deceased’s debts, the funeral costs and what was owed to their workers.' },
     { es: 'Los seguros de vida del fallecido y el bien de familia no pagan este impuesto.', en: 'The deceased’s life insurance and the protected family home don’t pay this tax.' },
     { es: 'Si no le da tiempo, puede pedir una prórroga de hasta 105 días más, antes de que se venzan los 90.', en: 'If you run out of time, you can ask for an extension of up to 105 more days, before the 90 run out.' },

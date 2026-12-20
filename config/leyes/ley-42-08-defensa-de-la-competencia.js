@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-42-08-defensa-de-la-competencia',
   number: '42-08',
   kind: 'ley',
-  short: { es: 'Ley de Defensa de la Competencia (ProCompetencia)', en: 'Competition Law (ProCompetencia)' },
+  short: { es: 'Ley de Defensa de la Competencia (ProCompetencia)', en: 'Competition Law (ProCompetencia)', de: 'Wettbewerbsgesetz (ProCompetencia)' },
   official: 'Ley núm. 42-08 sobre la Defensa de la Competencia',
   date: '2008-01-16',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 42-08 de Defensa de la Competencia explicada fácil: acuerdos de precios prohibidos, abuso del grande, competencia desleal y ProCompetencia.',
     en: 'Law 42-08 on competition, made simple: banned price-fixing, abuse by dominant firms, unfair competition and ProCompetencia.',
+    de: 'Die Ley 42-08 über Wettbewerb einfach erklärt: verbotene Preisabsprachen, Missbrauch durch marktbeherrschende Firmen, unlauterer Wettbewerb und ProCompetencia.',
   },
   intro: {
     es: 'Esta ley busca que los negocios compitan limpio, para que la gente consiga mejores precios y más opciones. Prohíbe que los competidores se pongan de acuerdo para subir precios, que el más grande abuse de su fuerza y que alguien le robe clientes a otro con engaños. Creó a ProCompetencia, la Comisión Nacional de Defensa de la Competencia.',
     en: 'This law aims to make businesses compete fairly, so that people get better prices and more choice. It forbids competitors from agreeing to raise prices, the biggest player from abusing its power, and anyone from taking another\'s customers through deceit. It created ProCompetencia, the National Commission for the Defence of Competition.',
   },
   rights: [
-    { es: 'Tiene derecho a que los negocios compitan limpio, para conseguir mejores precios y más opciones.', en: 'You have the right to businesses competing fairly, so you get better prices and more choice.' },
+    { es: 'Tiene derecho a que los negocios compitan limpio, para conseguir mejores precios y más opciones.', en: 'You have the right to businesses competing fairly, so you get better prices and more choice.', de: 'Sie haben das Recht, dass Unternehmen fair konkurrieren, damit Sie bessere Preise und mehr Auswahl bekommen.' },
     { es: 'Si le roban clientes con trampas, puede ir directo al juez sin pasar antes por ProCompetencia.', en: 'If someone steals your customers with tricks, you can go straight to the judge without going to ProCompetencia first.' },
     { es: 'Puede pedir al juez que pare la trampa, que se corrijan las mentiras y que le paguen los daños.', en: 'You can ask the judge to stop the trick, correct the lies and pay you damages.' },
     { es: 'Puede denunciar por escrito un acuerdo de precios ante ProCompetencia; tiene treinta días hábiles para decidir si procede.', en: 'You can report a price-fixing deal in writing to ProCompetencia; it has thirty working days to decide if it goes ahead.' },

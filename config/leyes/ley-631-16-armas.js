@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-631-16-armas',
   number: '631-16',
   kind: 'ley',
-  short: { es: 'Ley de Control de Armas', en: 'Firearms Control Law' },
+  short: { es: 'Ley de Control de Armas', en: 'Firearms Control Law', de: 'Waffenkontrollgesetz' },
   official: 'Ley núm. 631-16 para el Control y Regulación de Armas, Municiones y Materiales Relacionados',
   date: '2016-08-02',
   gaceta: 'G. O. núm. 10854',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 631-16 de armas explicada fácil: quién puede tener licencia, edad mínima, cómo portar el arma, penas por porte ilegal y el machete.',
     en: 'Law 631-16 on firearms in plain words: who can get a licence, minimum age, how to carry, penalties for illegal carrying, and the machete.',
+    de: 'Die Ley 631-16 über Waffen einfach erklärt: wer einen Waffenschein bekommt, Mindestalter, wie man die Waffe trägt, Strafen für illegales Tragen und die Machete.',
   },
   intro: {
     es: 'La Ley 631-16 controla las armas de fuego, las municiones y las armas blancas en la República Dominicana. Su meta es prevenir el uso de armas por la población y promover el desarme poco a poco. El Ministerio de Interior y Policía (MIP) es quien da las licencias y aplica la ley.',
     en: 'Law 631-16 controls firearms, ammunition and bladed weapons in the Dominican Republic. Its goal is to prevent the use of weapons by the population and promote gradual disarmament. The Ministry of the Interior and Police (MIP) issues the licences and applies the law.',
   },
   rights: [
-    { es: 'Puede andar con su machete o su cuchillo: la ley los deja fuera de la prohibición de armas blancas.', en: 'You can carry your machete or knife: the law leaves them out of the ban on bladed weapons.' },
+    { es: 'Puede andar con su machete o su cuchillo: la ley los deja fuera de la prohibición de armas blancas.', en: 'You can carry your machete or knife: the law leaves them out of the ban on bladed weapons.', de: 'Sie dürfen Ihre Machete oder Ihr Messer bei sich tragen: Das Gesetz nimmt sie vom Verbot von Stichwaffen aus.' },
     { es: 'Si necesita para su oficio un instrumento con filo, puede llevarlo mientras trabaja.', en: 'If your trade needs a bladed tool, you can carry it while you work.' },
     { es: 'Con licencia del Ministerio de Interior y Policía, puede tener un arma en casa para defensa, deporte, colección o para cuidar un inmueble.', en: 'With a licence from the Interior and Police Ministry, you can keep a gun at home for defence, sport, collecting or guarding a property.' },
   ],

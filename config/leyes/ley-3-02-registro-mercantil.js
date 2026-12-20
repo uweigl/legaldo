@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-3-02-registro-mercantil',
   number: '3-02',
   kind: 'ley',
-  short: { es: 'Ley de Registro Mercantil', en: 'Commercial Registry Law' },
+  short: { es: 'Ley de Registro Mercantil', en: 'Commercial Registry Law', de: 'Handelsregistergesetz' },
   official: 'Ley núm. 3-02 sobre Registro Mercantil',
   date: '2002-01-18',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 3-02 de Registro Mercantil explicada fácil: quién debe registrarse en la Cámara de Comercio, en qué plazo, cada cuánto se renueva y las multas.',
     en: 'Law 3-02 on the Commercial Registry, made simple: who must register at the Chamber of Commerce, by when, how often to renew, and the fines.',
+    de: 'Die Ley 3-02 über das Registro Mercantil einfach erklärt: wer sich bei der Handelskammer eintragen muss, bis wann, wie oft erneuern und die Bußgelder.',
   },
   intro: {
     es: 'El Registro Mercantil es la libreta oficial donde constan los comerciantes y las empresas del país. Lo llevan las Cámaras de Comercio y Producción, bajo la supervisión de lo que la ley llama Secretaría de Industria y Comercio (hoy Ministerio de Industria, Comercio y Mipymes). Esta ley dice quién tiene que anotarse, en qué plazo, qué hay que avisar y qué pasa si no lo hace.',
     en: 'The Commercial Registry is the official book where the country\'s traders and companies are recorded. It is kept by the Chambers of Commerce and Production, supervised by what the law calls the Secretariat of Industry and Commerce (today the Ministry of Industry, Commerce and SMEs). This law says who must register, by when, what must be reported, and what happens if you do not.',
   },
   rights: [
-    { es: 'Lo que usted inscribe en el Registro Mercantil sirve de prueba: nadie puede decir después que no lo sabía.', en: 'What you record in the Commercial Registry is proof: nobody can later say they didn’t know.' },
+    { es: 'Lo que usted inscribe en el Registro Mercantil sirve de prueba: nadie puede decir después que no lo sabía.', en: 'What you record in the Commercial Registry is proof: nobody can later say they didn’t know.', de: 'Was Sie im Registro Mercantil (Handelsregister) eintragen, gilt als Beweis: Niemand kann später sagen, er habe es nicht gewusst.' },
     { es: 'Puede revisar los libros del Registro, tomar notas y pedir copias, para saber con quién hace negocio.', en: 'You can look at the Registry’s books, take notes and ask for copies, to know who you’re doing business with.' },
     { es: 'Si se registra tarde pero va por su cuenta y explica el retraso, no le ponen la multa.', en: 'If you register late but go on your own and explain the delay, you don’t get the fine.' },
     { es: 'Si se le pierde un documento registrado, la Cámara le da un certificado que vale igual que el original.', en: 'If you lose a registered document, the Chamber gives you a certificate worth the same as the original.' },

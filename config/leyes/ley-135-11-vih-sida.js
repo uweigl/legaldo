@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-135-11-vih-sida',
   number: '135-11',
   kind: 'ley',
-  short: { es: 'Ley de VIH y SIDA', en: 'HIV and AIDS Act' },
+  short: { es: 'Ley de VIH y SIDA', en: 'HIV and AIDS Act', de: 'HIV- und AIDS-Gesetz' },
   official: 'Ley núm. 135-11 sobre VIH y SIDA',
   date: '2011-06-07',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 135-11 de VIH y SIDA explicada fácil: la prueba es voluntaria y secreta, nadie lo puede botar del trabajo por el VIH y tiene derecho a tratamiento.',
     en: 'Law 135-11 on HIV and AIDS made simple: testing is voluntary and confidential, nobody can fire you for HIV and you have a right to treatment.',
+    de: 'Die Ley 135-11 über HIV und AIDS einfach erklärt: Test freiwillig und vertraulich, keine Entlassung wegen HIV und Ihr Recht auf Behandlung.',
   },
   intro: {
     es: 'La Ley 135-11 protege a las personas que viven con VIH o SIDA y busca frenar el virus. Dice que la prueba es voluntaria y que el resultado es secreto, que nadie puede ser discriminado ni despedido por tener el virus, y que el Estado debe dar el tratamiento. También castiga a quien rompa estas reglas.',
     en: 'Law 135-11 protects people living with HIV or AIDS and aims to stop the virus. It says the test is voluntary and the result confidential, that nobody may be discriminated against or dismissed for having the virus, and that the State must provide treatment. It also punishes those who break these rules.',
   },
   rights: [
-    { es: 'La prueba del VIH es voluntaria y su resultado es secreto: no se le dice a nadie sin su permiso.', en: 'The HIV test is voluntary and your result is secret: no one is told without your permission.' },
+    { es: 'La prueba del VIH es voluntaria y su resultado es secreto: no se le dice a nadie sin su permiso.', en: 'The HIV test is voluntary and your result is secret: no one is told without your permission.', de: 'Der HIV-Test ist freiwillig und Ihr Ergebnis ist geheim: Ohne Ihre Erlaubnis erfährt es niemand.' },
     { es: 'Ningún patrón le puede pedir la prueba del VIH para contratarlo, dejarlo en el puesto ni subirlo.', en: 'No employer can ask you for an HIV test to hire you, keep you or promote you.' },
     { es: 'Si lo botan por tener VIH, el despido no vale: puede volver si quiere y le pagan un año de salario mínimo.', en: 'If you are fired for having HIV, the firing is void: you can go back if you want and you get a year of minimum wage.' },
     { es: 'No tiene que decirle a su jefe que tiene VIH.', en: 'You don’t have to tell your boss you have HIV.' },

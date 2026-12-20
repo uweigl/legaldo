@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-50-88-drogas',
   number: '50-88',
   kind: 'ley',
-  short: { es: 'Ley de Drogas y Sustancias Controladas', en: 'Drugs and Controlled Substances Law' },
+  short: { es: 'Ley de Drogas y Sustancias Controladas', en: 'Drugs and Controlled Substances Law', de: 'Gesetz über Drogen und kontrollierte Substanzen' },
   official: 'Ley núm. 50-88 sobre Drogas y Sustancias Controladas de la República Dominicana',
   date: '1988-05-30',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 50-88 de drogas explicada fácil: qué prohíbe, cómo se castiga la simple posesión y el tráfico, y qué pasa con quien tiene una adicción.',
     en: 'Law 50-88 on drugs in plain words: what it forbids, how simple possession and trafficking are punished, and what happens to people with an addiction.',
+    de: 'Die Ley 50-88 über Drogen einfach erklärt: was sie verbietet, wie einfacher Besitz und Handel bestraft werden und was mit Menschen mit einer Sucht geschieht.',
   },
   intro: {
     es: 'La Ley 50-88 es la ley de drogas de la República Dominicana. Prohíbe sembrar, fabricar, vender y llevar drogas sin permiso, y castiga más fuerte a quien vende o trafica que a quien solo tiene una cantidad pequeña. También crea la Dirección Nacional de Control de Drogas (DNCD) y prevé tratamiento para las personas con adicción.',
     en: 'Law 50-88 is the drug law of the Dominican Republic. It forbids growing, making, selling and carrying drugs without permission, and punishes those who sell or traffic more harshly than those who only hold a small amount. It also creates the National Drug Control Directorate (DNCD) and provides for treatment of people with an addiction.',
   },
   rights: [
-    { es: 'Si lo acusan, tiene derecho a guardar silencio y a que lo traten como inocente mientras no haya sentencia.', en: 'If you are accused, you have the right to stay silent and to be treated as innocent until there is a sentence.' },
+    { es: 'Si lo acusan, tiene derecho a guardar silencio y a que lo traten como inocente mientras no haya sentencia.', en: 'If you are accused, you have the right to stay silent and to be treated as innocent until there is a sentence.', de: 'Wenn Sie beschuldigt werden, haben Sie das Recht zu schweigen und als unschuldig zu gelten, solange kein Urteil vorliegt.' },
     { es: 'Tiene derecho a un abogado; si no puede pagarlo, el Estado le asigna un defensor.', en: 'You have the right to a lawyer; if you can’t pay, the State assigns you a defender.' },
     { es: 'Si es adicto, el tribunal puede mandarlo a tratamiento, y ese tiempo cuenta como parte de la pena.', en: 'If you are addicted, the court can send you to treatment, and that time counts toward the sentence.' },
     { es: 'Si se cura por completo y presenta el certificado del centro, el juez puede dictar su descargo definitivo.', en: 'If you recover fully and present the centre’s certificate, the judge can grant your final discharge.' },

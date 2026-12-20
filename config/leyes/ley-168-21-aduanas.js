@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-168-21-aduanas',
   number: '168-21',
   kind: 'ley',
-  short: { es: 'Ley de Aduanas', en: 'Customs Law' },
+  short: { es: 'Ley de Aduanas', en: 'Customs Law', de: 'Zollgesetz' },
   official: 'Ley núm. 168-21 de Aduanas de la República Dominicana',
   date: '2021-08-09',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 168-21 de Aduanas explicada fácil: qué declara el viajero, maletas y regalos, compras por courier, importar, multas y contrabando.',
     en: 'Customs Law 168-21 made simple: what travellers declare, luggage and gifts, courier shopping, importing, fines and smuggling.',
+    de: 'Das Zollgesetz Ley 168-21 einfach erklärt: was Reisende angeben, Koffer und Geschenke, Einkäufe per Kurier, Einfuhr, Bußgelder und Schmuggel.',
   },
   intro: {
     es: 'Todo lo que entra o sale del país pasa por la Aduana: la maleta del que viene de Nueva York, el paquete que usted pidió por internet y el contenedor de una tienda. La Ley 168-21 dice cómo se hace. Reemplazó una ley de 1953 y busca que el comercio sea más fácil, que se cobren los impuestos que tocan y que no entre lo prohibido.',
     en: 'Everything that comes into or leaves the country goes through Customs: the suitcase of someone flying in from New York, the parcel you ordered online and a shop\'s container. Law 168-21 says how. It replaced a 1953 law and aims to make trade easier, collect the taxes that are due and keep out what is forbidden.',
   },
   rights: [
-    { es: 'Puede traer su equipaje personal sin pagar impuestos.', en: 'You can bring your personal luggage without paying taxes.' },
+    { es: 'Puede traer su equipaje personal sin pagar impuestos.', en: 'You can bring your personal luggage without paying taxes.', de: 'Sie dürfen Ihr persönliches Gepäck ohne Steuern mitbringen.' },
     { es: 'Si usted vive fuera y lleva seis meses sin venir, puede traer regalos libres de impuestos del 1 de diciembre al 7 de enero, hasta el monto que fija la Aduana.', en: 'If you live abroad and have not come for six months, you can bring tax-free gifts from 1 December to 7 January, up to the amount Customs sets.' },
     { es: 'Una familia que llega junta puede llenar un solo formulario de declaración.', en: 'A family arriving together can fill in a single declaration form.' },
     { es: 'Antes de importar, puede pedirle a la Aduana una respuesta por escrito sobre cómo se clasifica o se valora su mercancía.', en: 'Before importing, you can ask Customs for a written answer on how your goods are classified or valued.' },

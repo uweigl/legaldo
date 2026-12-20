@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-141-15-reestructuracion-y-liquidacion',
   number: '141-15',
   kind: 'ley',
-  short: { es: 'Ley de Reestructuración y Liquidación de Empresas (la antigua quiebra)', en: 'Business Restructuring and Liquidation Law (formerly bankruptcy)' },
+  short: { es: 'Ley de Reestructuración y Liquidación de Empresas (la antigua quiebra)', en: 'Business Restructuring and Liquidation Law (formerly bankruptcy)', de: 'Gesetz über Sanierung und Liquidation von Unternehmen (früher Konkurs)' },
   official: 'Ley núm. 141-15 de Reestructuración y Liquidación de Empresas y Personas Físicas Comerciantes',
   date: '2015-08-07',
   gaceta: 'G. O. núm. 10809',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 141-15 de reestructuración explicada fácil: qué hacer si su negocio no puede pagar sus deudas, cómo se negocia un plan y cuándo se liquida.',
     en: 'Law 141-15 on restructuring, made simple: what to do if your business cannot pay its debts, how a payment plan is negotiated, and when it is wound up.',
+    de: 'Die Ley 141-15 über Sanierung einfach erklärt: was tun, wenn Ihr Betrieb seine Schulden nicht zahlen kann, wie ein Zahlungsplan entsteht, wann aufgelöst wird.',
   },
   intro: {
     es: 'Esta ley reemplazó la vieja "quiebra". Sirve para cuando un negocio, sea una empresa o una persona que comercia, ya no puede pagar lo que debe. Su meta es doble: proteger a los acreedores (a quienes se les debe) y, si se puede, salvar el negocio con un plan de pagos. Si no se puede salvar, ordena cómo se venden los bienes y se reparte el dinero.',
     en: 'This law replaced the old "bankruptcy" rules. It is for when a business, whether a company or an individual trader, can no longer pay what it owes. Its goal is twofold: to protect creditors (those who are owed) and, if possible, to save the business with a payment plan. If it cannot be saved, it sets out how assets are sold and the money shared out.',
   },
   rights: [
-    { es: 'Si su negocio ya no puede pagar lo que debe, puede pedir la reestructuración para salvarlo con un plan de pagos.', en: 'If your business can no longer pay its debts, you can ask for restructuring to save it with a payment plan.' },
+    { es: 'Si su negocio ya no puede pagar lo que debe, puede pedir la reestructuración para salvarlo con un plan de pagos.', en: 'If your business can no longer pay its debts, you can ask for restructuring to save it with a payment plan.', de: 'Wenn Ihr Betrieb seine Schulden nicht mehr zahlen kann, können Sie die Sanierung beantragen, um ihn mit einem Zahlungsplan zu retten.' },
     { es: 'Mientras se negocia, se paran las demandas, los embargos, los desalojos y los intereses, con algunas excepciones.', en: 'While talks go on, lawsuits, seizures, evictions and interest are halted, with some exceptions.' },
     { es: 'Durante el proceso, no le pueden cortar la luz ni el agua por estar en reestructuración.', en: 'During the process, they can’t cut off your power or water because you are in restructuring.' },
     { es: 'Si le deben a usted al menos cincuenta salarios mínimos, puede pedir la reestructuración de su deudor.', en: 'If you are owed at least fifty minimum wages, you can ask for your debtor’s restructuring.' },

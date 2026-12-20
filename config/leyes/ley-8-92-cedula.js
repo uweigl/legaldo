@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-8-92-cedula',
   number: '8-92',
   kind: 'ley',
-  short: { es: 'Ley de la Cédula de Identidad y Electoral', en: 'Identity and Voter Card Law' },
+  short: { es: 'Ley de la Cédula de Identidad y Electoral', en: 'Identity and Voter Card Law', de: 'Gesetz über den Personal- und Wahlausweis' },
   official: 'Ley núm. 8-92 sobre Cédula',
   date: '1992-04-13',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 8-92 de la cédula explicada fácil: por qué la cédula sirve para votar e identificarse, quién la saca, cuándo se renueva y qué ley la rige hoy.',
     en: 'Law 8-92 on the cédula made simple: why one card is both ID and voter card, who gets it, when it is renewed and which law governs it today.',
+    de: 'Die Ley 8-92 über die Cédula einfach erklärt: warum ein Ausweis zugleich Wahlausweis ist, wer ihn bekommt, wann er erneuert wird und welches Gesetz heute gilt.',
   },
   intro: {
     es: 'Antes de 1992 el dominicano cargaba dos papeles: la cédula de identidad personal y el carné de registro electoral. La Ley 8-92 los juntó en uno solo, la Cédula de Identidad y Electoral, y puso la cédula y el registro civil en manos de la Junta Central Electoral (JCE). Hoy las reglas del día a día de la cédula están en la ley electoral, la Ley 20-23.',
     en: 'Before 1992 Dominicans carried two papers: the personal identity card and the voter registration card. Law 8-92 merged them into one, the Cédula de Identidad y Electoral (identity and voter card), and placed the cédula and the civil registry under the Junta Central Electoral (JCE, the electoral board). Today the everyday rules on the cédula are in the electoral law, Law 20-23.',
   },
   rights: [
-    { es: 'Todo ciudadano tiene derecho a sacar su cédula.', en: 'Every citizen has the right to get an ID card.' },
+    { es: 'Todo ciudadano tiene derecho a sacar su cédula.', en: 'Every citizen has the right to get an ID card.', de: 'Jeder Bürger hat das Recht, seinen Personalausweis zu bekommen.' },
     { es: 'Declarar un nacimiento en el país no le cuesta nada.', en: 'Registering a birth in the country costs you nothing.' },
     { es: 'Una vez tiene su cédula, no hace falta renovarla salvo que se pierda, se dañe, cambien sus datos o se venza.', en: 'Once you have your ID card, you don’t need to renew it unless it is lost, damaged, your details change or it expires.' },
     { es: 'Su número de cédula es el mismo de su pasaporte, su licencia, su registro de contribuyente y su seguro social.', en: 'Your ID number is the same on your passport, driving licence, taxpayer record and social security.' },

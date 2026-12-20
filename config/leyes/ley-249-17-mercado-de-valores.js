@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-249-17-mercado-de-valores',
   number: '249-17',
   kind: 'ley',
-  short: { es: 'Ley del Mercado de Valores', en: 'Securities Market Law' },
+  short: { es: 'Ley del Mercado de Valores', en: 'Securities Market Law', de: 'Wertpapiermarktgesetz' },
   official: 'Ley núm. 249-17, del Mercado de Valores de la República Dominicana, que deroga y sustituye la Ley núm. 19-00, del 8 de mayo de 2000',
   date: '2017-12-19',
   gaceta: 'G. O. núm. 10900',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 249-17 del mercado de valores explicada fácil: bonos, acciones y fondos de inversión, quién vigila y cómo cuidar su dinero.',
     en: 'Law 249-17 on the securities market made simple: bonds, shares and investment funds, who supervises and how to protect your money.',
+    de: 'Die Ley 249-17 über den Wertpapiermarkt einfach erklärt: Anleihen, Aktien und Investmentfonds, wer die Aufsicht hat und wie Sie Ihr Geld schützen.',
   },
   intro: {
     es: 'Cuando una empresa o el Estado necesita dinero, puede vender al público bonos, acciones o cuotas de fondos de inversión. A eso se le llama mercado de valores. La Ley 249-17 pone las reglas: quién puede vender esas inversiones, quién vigila (la Superintendencia del Mercado de Valores) y qué derechos tiene usted como inversionista. Su meta, dice la ley, es proteger al público que invierte y que la información sea verdadera, suficiente y a tiempo.',
     en: 'When a company or the State needs money, it can sell bonds, shares or units of investment funds to the public. That is called the securities market. Law 249-17 sets the rules: who may sell those investments, who supervises (the Superintendency of the Securities Market) and what rights you have as an investor. Its goal, the law says, is to protect the investing public and make sure information is true, sufficient and timely.',
   },
   rights: [
-    { es: 'Antes de invertir, puede revisar en el Registro público de la Superintendencia si la empresa y el producto están inscritos.', en: 'Before investing, you can check the Superintendency’s public Register to see if the company and product are listed.' },
+    { es: 'Antes de invertir, puede revisar en el Registro público de la Superintendencia si la empresa y el producto están inscritos.', en: 'Before investing, you can check the Superintendency’s public Register to see if the company and product are listed.', de: 'Bevor Sie investieren, können Sie im öffentlichen Register der Aufsichtsbehörde prüfen, ob Firma und Produkt eingetragen sind.' },
     { es: 'Como inversionista, tiene derecho a cobrar lo que dicen el contrato y el prospecto, y a voz y voto en las asambleas.', en: 'As an investor, you have the right to be paid what the contract and prospectus say, and to speak and vote at meetings.' },
     { es: 'Si la empresa que emitió los valores se liquida, le toca recibir su parte.', en: 'If the company that issued the securities is wound up, you are entitled to your share.' },
     { es: 'Tiene cinco años para reclamarle a la empresa por la información de una oferta pública, desde que la conoció.', en: 'You have five years to claim against the company over a public offering’s information, from when you learned it.' },

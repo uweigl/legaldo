@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-18-88-impuesto-a-la-vivienda',
   number: '18-88',
   kind: 'ley',
-  short: { es: 'Impuesto al Patrimonio Inmobiliario (IPI)', en: 'Real Estate Property Tax (IPI)' },
+  short: { es: 'Impuesto al Patrimonio Inmobiliario (IPI)', en: 'Real Estate Property Tax (IPI)', de: 'Grundsteuer auf Immobilienvermögen (IPI)' },
   official: 'Ley núm. 18-88 sobre el Impuesto al Patrimonio Inmobiliario (IPI)',
   date: '1988-02-05',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 18-88 del IPI explicada fácil: quién paga el impuesto a la propiedad, el monto exento de 2026, las exenciones y cuándo se paga a la DGII.',
     en: 'Law 18-88 on IPI made simple: who pays the property tax, the 2026 exempt amount, the exemptions and when to pay the DGII.',
+    de: 'Die Ley 18-88 über die IPI einfach erklärt: wer die Grundsteuer zahlt, der steuerfreie Betrag 2026, die Befreiungen und wann Sie an die DGII zahlen.',
   },
   intro: {
     es: 'El IPI es un impuesto de cada año que se paga a Impuestos Internos (DGII) cuando el valor de todas sus propiedades juntas pasa de cierta cantidad. La mayoría de las familias no llega a ese tope y no paga nada. Esta página le explica quién paga, cuánto, qué queda fuera y qué hacer si no está de acuerdo con el valor que le pusieron.',
     en: 'IPI is a yearly tax paid to the tax office (DGII) when the combined value of all your properties passes a certain amount. Most families stay below it and pay nothing. This page explains who pays, how much, what is left out and what to do if you disagree with the value assigned.',
   },
   rights: [
-    { es: 'Si todas sus propiedades juntas valen menos de RD$10,695,494 (cifra de 2026), usted no paga IPI.', en: 'If all your properties together are worth less than RD$10,695,494 (2026 figure), you pay no IPI.' },
+    { es: 'Si todas sus propiedades juntas valen menos de RD$10,695,494 (cifra de 2026), usted no paga IPI.', en: 'If all your properties together are worth less than RD$10,695,494 (2026 figure), you pay no IPI.', de: 'Wenn alle Ihre Immobilien zusammen weniger als RD$10,695,494 wert sind (Betrag für 2026), zahlen Sie keine IPI.' },
     { es: 'Si tiene 65 años o más y su casa es lo único que tiene, esa casa no paga IPI.', en: 'If you are 65 or older and your home is all the property you have, that home pays no IPI.' },
     { es: 'Su finca, su conuco o su potrero en el campo, si son para labores agropecuarias, no cuentan para el IPI.', en: 'Your farm, smallholding or pasture in the countryside, if used for farming, doesn’t count for IPI.' },
     { es: 'Si paga, paga solo el 1 % de lo que pase del tope, no del total.', en: 'If you pay, you pay only 1% of what goes over the limit, not of the total.' },

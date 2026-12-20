@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-6186-fomento-agricola',
   number: '6186',
   kind: 'ley',
-  short: { es: 'Ley de Fomento Agrícola', en: 'Agricultural Development Law' },
+  short: { es: 'Ley de Fomento Agrícola', en: 'Agricultural Development Law', de: 'Gesetz zur Förderung der Landwirtschaft' },
   official: 'Ley núm. 6186 de Fomento Agrícola',
   date: '1963-02-12',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 6186 de Fomento Agrícola, explicada fácil: el Banco Agrícola, el crédito para la finca y cómo se garantiza hoy un préstamo con la cosecha.',
     en: 'Agricultural Development Law 6186 made simple: the Banco Agrícola, credit for the farm and how a loan is secured with the harvest today.',
+    de: 'Die Ley 6186 zur Agrarförderung einfach erklärt: die Banco Agrícola, Kredite für den Hof und wie ein Kredit heute mit der Ernte abgesichert wird.',
   },
   intro: {
     es: 'La Ley 6186, del 12 de febrero de 1963, es la ley del Banco Agrícola de la República Dominicana: el banco del Estado que presta para sembrar, criar y vender lo que produce el campo. También tenía las reglas de la prenda agrícola, que desde 2020 pasaron a la Ley 45-20 de Garantías Mobiliarias.',
     en: 'Law 6186 of 12 February 1963 is the law of the Banco Agrícola de la República Dominicana: the State bank that lends to sow, raise livestock and sell what the countryside produces. It also held the rules of the farm pledge, which since 2020 are in Secured Transactions Law 45-20.',
   },
   rights: [
-    { es: 'El Banco Agrícola está para prestarle al pequeño y mediano productor para sembrar, criar y vender lo que saca del campo.', en: 'The Agricultural Bank is there to lend to small and medium farmers to plant, raise animals and sell what the land gives.' },
+    { es: 'El Banco Agrícola está para prestarle al pequeño y mediano productor para sembrar, criar y vender lo que saca del campo.', en: 'The Agricultural Bank is there to lend to small and medium farmers to plant, raise animals and sell what the land gives.', de: 'Die Landwirtschaftsbank (Banco Agrícola) ist dafür da, kleinen und mittleren Erzeugern Kredite zu geben, um zu säen, Tiere zu halten und zu verkaufen, was das Land hergibt.' },
     { es: 'Puede pedir préstamos agrícolas, para animales y agroforestales, y abrir cuentas de ahorro y certificados.', en: 'You can ask for farming, livestock and agroforestry loans, and open savings accounts and certificates.' },
     { es: 'Puede dejar su cosecha guardada como garantía de un préstamo mientras espera mejor precio.', en: 'You can leave your stored harvest as security for a loan while you wait for a better price.' },
     { es: 'Puede dar su cosecha, su ganado o sus máquinas como garantía y seguir teniéndolos mientras paga.', en: 'You can pledge your harvest, livestock or machines as security and keep them while you pay.' },

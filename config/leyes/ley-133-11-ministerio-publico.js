@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-133-11-ministerio-publico',
   number: '133-11',
   kind: 'ley',
-  short: { es: 'Ley Orgánica del Ministerio Público', en: 'Public Prosecution Service Law' },
+  short: { es: 'Ley Orgánica del Ministerio Público', en: 'Public Prosecution Service Law', de: 'Gesetz über die Staatsanwaltschaft' },
   official: 'Ley núm. 133-11, Orgánica del Ministerio Público',
   date: '2011-06-07',
   gaceta: 'G. O. núm. 10621',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'Ley 133-11 del Ministerio Público explicada fácil: qué hace el fiscal, cómo dirige a la policía, qué le debe a la víctima y cómo vigila las cárceles.',
     en: 'Law 133-11 on the Public Prosecution Service made simple: what prosecutors do, how they direct the police, what they owe victims and how they monitor jails.',
+    de: 'Die Ley 133-11 über die Staatsanwaltschaft einfach erklärt: was sie tut, wie sie die Polizei leitet, was sie Opfern schuldet und wie sie Gefängnisse überwacht.',
   },
   intro: {
     es: 'El Ministerio Público es la institución de los fiscales. Ellos investigan los delitos, acusan ante el juez en nombre de la sociedad y deben proteger a víctimas y testigos. Esta ley dice cómo está organizado, qué principios debe seguir y qué puede usted esperar de un fiscal, sea víctima o sea la persona investigada.',
     en: 'The Public Prosecution Service is the institution of prosecutors ("fiscales"). They investigate crimes, bring charges before the judge on behalf of society and must protect victims and witnesses. This law says how it is organised, which principles it must follow and what you can expect from a prosecutor, whether you are a victim or the person under investigation.',
   },
   rights: [
-    { es: 'Si usted es víctima, el fiscal debe ayudarle en el proceso, atender sus pedidos y explicarle sus derechos.', en: 'If you are a victim, the prosecutor must help you in the process, hear your requests and explain your rights.' },
+    { es: 'Si usted es víctima, el fiscal debe ayudarle en el proceso, atender sus pedidos y explicarle sus derechos.', en: 'If you are a victim, the prosecutor must help you in the process, hear your requests and explain your rights.', de: 'Wenn Sie Opfer sind, muss die Staatsanwaltschaft Ihnen im Verfahren helfen, Ihre Anliegen anhören und Ihnen Ihre Rechte erklären.' },
     { es: 'El fiscal tiene que informarle el resultado de la investigación y avisarle si cierra o archiva el caso.', en: 'The prosecutor must tell you the result of the investigation and notify you if the case is closed or filed away.' },
     { es: 'Si su vida o la de un testigo corre peligro, el fiscal debe protegerles, y también a la familia.', en: 'If your life or a witness’s is in danger, the prosecutor must protect you, and your family too.' },
     { es: 'Si lo investigan a usted, el fiscal debe buscar también las pruebas que le favorecen y velar porque conozca sus derechos.', en: 'If you are under investigation, the prosecutor must also look for evidence in your favour and make sure you know your rights.' },

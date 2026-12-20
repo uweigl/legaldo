@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-253-12-fortalecimiento-recaudatorio',
   number: '253-12',
   kind: 'ley',
-  short: { es: 'Ley de Fortalecimiento de la Capacidad Recaudatoria (reforma fiscal de 2012)', en: 'Revenue Strengthening Law (2012 tax reform)' },
+  short: { es: 'Ley de Fortalecimiento de la Capacidad Recaudatoria (reforma fiscal de 2012)', en: 'Revenue Strengthening Law (2012 tax reform)', de: 'Gesetz zur Stärkung der Steuereinnahmen (Steuerreform 2012)' },
   official: 'Ley núm. 253-12 sobre el Fortalecimiento de la Capacidad Recaudatoria del Estado para la Sostenibilidad Fiscal y el Desarrollo Sostenible',
   date: '2012-11-09',
   gaceta: 'G. O. núm. 10697',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 253-12, la reforma fiscal de 2012, explicada fácil: ITBIS 18%, impuesto a la vivienda, retenciones a intereses, dividendos y alquileres.',
     en: 'Law 253-12, the 2012 Dominican tax reform, made simple: 18% ITBIS, the property tax, withholding on interest, dividends and rent.',
+    de: 'Die Ley 253-12, die dominikanische Steuerreform von 2012, einfach erklärt: 18 % ITBIS, Grundsteuer, Quellensteuer auf Zinsen, Dividenden und Mieten.',
   },
   intro: {
     es: 'La Ley 253-12 fue la gran reforma fiscal de 2012. No es un código nuevo: es una ley que cambió muchos artículos del Código Tributario y de otras leyes para que el Estado cobrara más, después de que la Estrategia Nacional de Desarrollo pidiera un pacto fiscal. Muchas de sus reglas todavía se sienten en el bolsillo de todo el mundo.',
     en: 'Law 253-12 was the big tax reform of 2012. It is not a new code: it is a law that changed many articles of the Tax Code and other laws so the State would collect more, after the National Development Strategy called for a fiscal pact. Many of its rules are still felt in everyone\'s pocket.',
   },
   rights: [
-    { es: 'Si el banco le retiene el 10 % de los intereses, ese es pago único: no tiene que hacer nada más.', en: 'If the bank withholds 10% of your interest, that is a final payment: you don’t have to do anything else.' },
+    { es: 'Si el banco le retiene el 10 % de los intereses, ese es pago único: no tiene que hacer nada más.', en: 'If the bank withholds 10% of your interest, that is a final payment: you don’t have to do anything else.', de: 'Wenn die Bank 10 % Ihrer Zinsen einbehält, ist das eine abschließende Zahlung: Sie müssen sonst nichts tun.' },
     { es: 'Si gana poco, puede declarar para pedir que le devuelvan lo que el banco le retuvo de los intereses.', en: 'If you earn little, you can file a return to ask for the interest withheld by the bank to be refunded.' },
     { es: 'Si alquila a una empresa, el 15 % que le retienen es hoy pago único y definitivo (Ley 30-26).', en: 'If you rent to a company, the 15% withheld is now a final payment (Law 30-26).' },
   ],

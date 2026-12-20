@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-985-filiacion',
   number: '985',
   kind: 'ley',
-  short: { es: 'Ley 985 de Filiación', en: 'Law 985 on Filiation' },
+  short: { es: 'Ley 985 de Filiación', en: 'Law 985 on Filiation', de: 'Ley 985 über die Abstammung' },
   official: 'Ley núm. 985 sobre filiación de los hijos naturales',
   date: '1945-08-31',
   gaceta: 'G. O. núm. 6321',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 985 de 1945 sobre hijos naturales, explicada fácil: qué queda de ella y cómo se reconoce hoy a un hijo y se prueba la paternidad.',
     en: 'Law 985 of 1945 on children born outside marriage, made simple: what is left of it and how a child is recognised and paternity proven today.',
+    de: 'Die Ley 985 von 1945 über nichteheliche Kinder einfach erklärt: was davon bleibt und wie man heute ein Kind anerkennt und die Vaterschaft beweist.',
   },
   intro: {
     es: 'La Ley 985 de 1945 trataba de los hijos nacidos fuera del matrimonio, que entonces se llamaban "hijos naturales". Hacía diferencias entre ellos y los hijos del matrimonio, sobre todo en la herencia. Esas diferencias ya no existen: hoy todos los hijos son iguales ante la ley.',
     en: 'Law 985 of 1945 dealt with children born outside marriage, then called "natural children". It treated them differently from children born in marriage, above all in inheritance. Those differences no longer exist: today all children are equal before the law.',
   },
   rights: [
-    { es: 'Todos los hijos son iguales: el de afuera, el del matrimonio y el adoptado heredan lo mismo.', en: 'All children are equal: those born outside marriage, inside it or adopted inherit the same.' },
+    { es: 'Todos los hijos son iguales: el de afuera, el del matrimonio y el adoptado heredan lo mismo.', en: 'All children are equal: those born outside marriage, inside it or adopted inherit the same.', de: 'Alle Kinder sind gleich: Ob außerhalb oder innerhalb der Ehe geboren oder adoptiert, sie erben gleich viel.' },
     { es: 'Si el padre no quiere reconocer, la madre puede demandarlo desde que el niño nace hasta que cumple 18 años.', en: 'If the father won’t acknowledge the child, the mother can sue from birth until the child turns 18.' },
     { es: 'Después de los 18, el hijo puede reclamar quién es su padre en cualquier momento: eso no prescribe.', en: 'After 18, the child can claim who their father is at any time: it never expires.' },
     { es: 'La prueba de ADN se puede usar para saber quién es el padre.', en: 'A DNA test can be used to find out who the father is.' },

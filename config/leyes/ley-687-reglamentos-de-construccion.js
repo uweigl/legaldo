@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-687-reglamentos-de-construccion',
   number: '687',
   kind: 'ley',
-  short: { es: 'Ley de Reglamentos Técnicos de Construcción (seguridad de las obras)', en: 'Building Technical Regulations Law (construction safety)' },
+  short: { es: 'Ley de Reglamentos Técnicos de Construcción (seguridad de las obras)', en: 'Building Technical Regulations Law (construction safety)', de: 'Gesetz über technische Bauvorschriften (Bausicherheit)' },
   official: 'Ley núm. 687 que crea un sistema de elaboración de reglamentos técnicos para la preparación y ejecución de proyectos y obras relativos a la ingeniería, la arquitectura y ramas afines',
   date: '1982-07-27',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 687 de 1982 explicada fácil: reglamentos técnicos obligatorios, suspensión y clausura de obras, demolición y multas de 3 a 6% de la obra.',
     en: 'Law 687 of 1982 made simple: mandatory technical regulations, stopping and closing works, demolition and fines of 3 to 6% of the works.',
+    de: 'Die Ley 687 von 1982 einfach erklärt: verbindliche technische Vorschriften, Baustopp und Schließung, Abriss und Bußgelder von 3 bis 6 % des Bauwerts.',
   },
   intro: {
     es: 'La Ley 687, promulgada el 27 de julio de 1982, es la que hace que construir en el país tenga reglas técnicas obligatorias: cómo calcular una columna, cómo resistir un temblor, cómo poner las tuberías. Creó el sistema para hacer esos reglamentos y le dio al Estado el poder de parar, cerrar y hasta mandar a demoler una obra que ponga en peligro a la gente.',
     en: 'Law 687, enacted on 27 July 1982, is what makes building in the Dominican Republic subject to mandatory technical rules: how to design a column, how to withstand an earthquake, how to lay pipes. It created the system for making those regulations and gave the State the power to stop, close and even have demolished works that endanger people.',
   },
   rights: [
-    { es: 'Si le paran la obra, tienen que avisarle por escrito y decirle qué corregir.', en: 'If your building work is stopped, they must tell you in writing and say what to fix.' },
+    { es: 'Si le paran la obra, tienen que avisarle por escrito y decirle qué corregir.', en: 'If your building work is stopped, they must tell you in writing and say what to fix.', de: 'Wenn Ihre Baustelle gestoppt wird, muss man Ihnen das schriftlich mitteilen und sagen, was Sie korrigieren müssen.' },
     { es: 'Si le cierran la obra, le tocan tres meses desde el aviso para corregir, y puede pedir más tiempo si el caso lo requiere.', en: 'If your work is closed, you get three months from the notice to make corrections, and you can ask for more time if the case needs it.' },
     { es: 'Solo un tribunal puede ordenar que le demuelan, y después de la sentencia definitiva le tocan 30 días para hacerlo usted.', en: 'Only a court can order demolition, and after the final judgment you get 30 days to do it yourself.' },
   ],

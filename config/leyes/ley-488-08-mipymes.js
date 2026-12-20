@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-488-08-mipymes',
   number: '488-08',
   kind: 'ley',
-  short: { es: 'Ley de MIPYMES', en: 'Small Business (MIPYMES) Law' },
+  short: { es: 'Ley de MIPYMES', en: 'Small Business (MIPYMES) Law', de: 'Gesetz über Kleinunternehmen (MIPYMES)' },
   official: 'Ley núm. 488-08 que establece un Régimen Regulatorio para el Desarrollo y Competitividad de las Micro, Pequeñas y Medianas Empresas (MIPYMES)',
   date: '2008-12-19',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 488-08 de MIPYMES explicada fácil: qué es una micro, pequeña o mediana empresa, el registro, el crédito y las compras del Estado.',
     en: 'Law 488-08 on Dominican small businesses made simple: what counts as micro, small or medium, the register, credit and State purchasing.',
+    de: 'Die Ley 488-08 über Kleinunternehmen einfach erklärt: was als Kleinst-, Klein- oder Mittelbetrieb gilt, das Register, Kredite und Einkäufe des Staates.',
   },
   intro: {
     es: 'Esta ley es para los negocios chiquitos y medianos: el colmado, el taller, la finca que vende, la repostería de la casa. Dice quién cuenta como micro, pequeña o mediana empresa (MIPYME) y pone al Estado a apoyarlas con crédito, capacitación y una parte de sus compras. Vale para negocios del campo y de la ciudad, formales o no.',
     en: 'This law is for small and medium businesses: the corner shop, the workshop, the farm that sells, the home bakery. It says who counts as a micro, small or medium enterprise (MIPYME) and has the State support them with credit, training and a share of its purchases. It covers rural and urban businesses, formal or not.',
   },
   rights: [
-    { es: 'Si su negocio es chiquito o mediano, del campo o de la ciudad, formal o no, esta ley es para usted.', en: 'If your business is small or medium, rural or urban, formal or not, this law is for you.' },
+    { es: 'Si su negocio es chiquito o mediano, del campo o de la ciudad, formal o no, esta ley es para usted.', en: 'If your business is small or medium, rural or urban, formal or not, this law is for you.', de: 'Wenn Ihr Unternehmen klein oder mittelgroß ist, auf dem Land oder in der Stadt, formell oder nicht, ist dieses Gesetz für Sie.' },
     { es: 'Puede sacar gratis el certificado MIPYME en el Ministerio de Industria, Comercio y Mipymes.', en: 'You can get the MSME certificate for free from the Ministry of Industry, Commerce and MSMEs.' },
     { es: 'El Estado debe comprarle por lo menos el 15 % a las MIPYMES, si ofrecen lo que necesita; el 20 % si las dirigen mujeres.', en: 'The State must buy at least 15% from MSMEs, if they offer what it needs; 20% if women run them.' },
     { es: 'Si el precio, la calidad y la entrega son iguales, el Estado debe preferir a las MIPYMES del país.', en: 'If price, quality and delivery are equal, the State must prefer local MSMEs.' },

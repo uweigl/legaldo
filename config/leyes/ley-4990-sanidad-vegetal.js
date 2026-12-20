@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-4990-sanidad-vegetal',
   number: '4990',
   kind: 'ley',
-  short: { es: 'Ley de Sanidad Vegetal', en: 'Plant Health Law' },
+  short: { es: 'Ley de Sanidad Vegetal', en: 'Plant Health Law', de: 'Pflanzenschutzgesetz' },
   official: 'Ley núm. 4990 sobre Sanidad Vegetal',
   date: '1958-08-29',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 4990 de Sanidad Vegetal, explicada fácil: plagas, cuarentena, la mosca de la fruta, exportar mangos y qué pide Agricultura al productor.',
     en: 'Plant Health Law 4990 made simple: pests, quarantine, the fruit fly, exporting mangoes and what the Ministry of Agriculture asks of growers.',
+    de: 'Die Ley 4990 über Pflanzenschutz einfach erklärt: Schädlinge, Quarantäne, die Fruchtfliege, Mango-Export und was das Agrarministerium von Erzeugern verlangt.',
   },
   intro: {
     es: 'La Ley 4990, del 29 de agosto de 1958, es la ley de sanidad vegetal: la que permite al Estado tomar medidas contra plagas y enfermedades peligrosas de las plantas y poner cuarentena dentro del país. Es vieja, pero sigue siendo la base para cuidar los cultivos y para que lo que sembramos pueda venderse afuera.',
     en: 'Law 4990 of 29 August 1958 is the plant health law: it lets the State take measures against dangerous plant pests and diseases and impose quarantine within the country. It is old, but it is still the basis for protecting crops and for making sure what we grow can be sold abroad.',
   },
   rights: [
-    { es: 'El Estado puede tomar medidas y poner cuarentena para que una plaga no pase de una finca enferma a la suya.', en: 'The State can take measures and set a quarantine so a pest doesn’t spread from a sick farm to yours.' },
+    { es: 'El Estado puede tomar medidas y poner cuarentena para que una plaga no pase de una finca enferma a la suya.', en: 'The State can take measures and set a quarantine so a pest doesn’t spread from a sick farm to yours.', de: 'Der Staat kann Maßnahmen ergreifen und eine Quarantäne verhängen, damit ein Schädling nicht von einem kranken Hof auf Ihren übergreift.' },
     { es: 'Agricultura puede prohibir la entrada de frutas y plantas de fuera que cargan una plaga peligrosa, para cuidar las cosechas de aquí.', en: 'Agriculture can ban fruit and plants from abroad that carry a dangerous pest, to protect crops here.' },
     { es: 'Las trampas y las inspecciones en las fincas son las que mantienen abierto el mercado de afuera para lo que usted siembra.', en: 'Traps and farm inspections are what keep foreign markets open for what you grow.' },
   ],

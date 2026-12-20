@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-125-01-electricidad',
   number: '125-01',
   kind: 'ley',
-  short: { es: 'Ley General de Electricidad', en: 'General Electricity Law' },
+  short: { es: 'Ley General de Electricidad', en: 'General Electricity Law', de: 'Allgemeines Stromgesetz' },
   official: 'Ley núm. 125-01, General de Electricidad',
   date: '2001-07-26',
   gaceta: 'G. O. núm. 10095',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 125-01 de electricidad explicada fácil: sus derechos ante la distribuidora, cortes, factura mal hecha, Protecom y fraude eléctrico.',
     en: 'Law 125-01 on electricity made simple: your rights with the power company, cut-offs, wrong bills, Protecom and electricity theft.',
+    de: 'Die Ley 125-01 über Strom einfach erklärt: Ihre Rechte gegenüber dem Stromversorger, Abschaltungen, falsche Rechnungen, Protecom und Stromdiebstahl.',
   },
   intro: {
     es: 'La Ley General de Electricidad organiza cómo se produce, se lleva y se vende la luz en el país. A usted le importa porque dice qué le debe la empresa distribuidora de su zona, cuándo le pueden cortar, cómo reclamar una factura y qué pasa si alguien se roba la corriente.',
     en: 'The General Electricity Law organises how power is generated, carried and sold in the Dominican Republic. It matters to you because it says what the distribution company in your area owes you, when it may cut you off, how to dispute a bill and what happens when someone steals power.',
   },
   rights: [
-    { es: 'La empresa de luz tiene que darle servicio si usted lo pide, y compensarle la energía que no le dio por fallas.', en: 'The power company must serve you if you ask, and compensate you for power it failed to deliver.' },
+    { es: 'La empresa de luz tiene que darle servicio si usted lo pide, y compensarle la energía que no le dio por fallas.', en: 'The power company must serve you if you ask, and compensate you for power it failed to deliver.', de: 'Der Stromversorger muss Sie beliefern, wenn Sie es verlangen, und Ihnen den Strom ausgleichen, den er wegen Störungen nicht geliefert hat.' },
     { es: 'Puede poner su propio medidor dentro de su casa para comparar con lo que le facturan.', en: 'You can put your own meter inside your home to compare with what you are billed.' },
     { es: 'Si le cortan por falta de pago y usted estaba al día, la empresa le debe el triple de su pago promedio del último año.', en: 'If they cut you off for non-payment and you were up to date, the company owes you three times your average monthly payment over the last year.' },
     { es: 'Si teniendo medidor le cobran por promedio dos meses seguidos o más, la empresa le debe cuatro veces lo facturado así.', en: 'If you have a meter and they bill you by average two months in a row or more, the company owes you four times what it billed that way.' },

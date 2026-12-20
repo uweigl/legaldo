@@ -135,3 +135,10 @@ test('AI indexing: llms.txt and llms-full.txt list the firm and every service wi
   assert.ok(urls.some((u) => u.endsWith('/servicios/srl?hl=en')) && urls.some((u) => u.endsWith('/servicios/srl')));
   assert.equal(indexnow.live(), false, 'never submits from tests or a laptop');
 });
+
+test('public.css is style.css without the office-only rules, and up to date (scripts/split-css.js)', () => {
+  const { execFileSync } = require('node:child_process');
+  const path = require('node:path');
+  // Throws when public.css was not made again after a change to style.css: run `node scripts/split-css.js`.
+  execFileSync(process.execPath, [path.join(__dirname, '../scripts/split-css.js'), '--check'], { stdio: 'pipe' });
+});

@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-139-01-educacion-superior',
   number: '139-01',
   kind: 'ley',
-  short: { es: 'Ley de Educación Superior, Ciencia y Tecnología', en: 'Higher Education, Science and Technology Law' },
+  short: { es: 'Ley de Educación Superior, Ciencia y Tecnología', en: 'Higher Education, Science and Technology Law', de: 'Gesetz über Hochschulbildung, Wissenschaft und Technologie' },
   official: 'Ley núm. 139-01 que crea el Sistema Nacional de Educación Superior, Ciencia y Tecnología, y la Secretaría de Estado de Educación Superior, Ciencia y Tecnología',
   date: null,
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 139-01 de educación superior explicada fácil: universidades e institutos, el MESCYT, evaluación, cierre, títulos, becas y crédito educativo.',
     en: 'Law 139-01 on higher education made simple: universities and institutes, the MESCYT, evaluation, closures, degrees, scholarships and student loans.',
+    de: 'Die Ley 139-01 über Hochschulbildung einfach erklärt: Universitäten und Institute, das MESCYT, Bewertung, Schließung, Abschlüsse, Stipendien und Studienkredite.',
   },
   intro: {
     es: 'Esta es la ley de las universidades y de todo lo que se estudia después del bachillerato. Creó el sistema de educación superior, ciencia y tecnología, y la secretaría que hoy es el Ministerio de Educación Superior, Ciencia y Tecnología (MESCYT). Dice quién puede abrir una universidad, cómo se vigila su calidad, qué pasa si la cierran y cómo se ayuda a pagar los estudios.',
     en: 'This is the law on universities and on everything studied after secondary school. It created the higher education, science and technology system, and the secretariat that is today the Ministry of Higher Education, Science and Technology (MESCYT). It says who may open a university, how its quality is checked, what happens if it is closed and how studies can be paid for.',
   },
   rights: [
-    { es: 'Ninguna universidad lo puede discriminar por su nacionalidad, raza, sexo, condición social, religión o política.', en: 'No university can discriminate against you for your nationality, race, sex, social status, religion or politics.' },
+    { es: 'Ninguna universidad lo puede discriminar por su nacionalidad, raza, sexo, condición social, religión o política.', en: 'No university can discriminate against you for your nationality, race, sex, social status, religion or politics.', de: 'Keine Universität darf Sie wegen Ihrer Nationalität, Herkunft, Ihres Geschlechts, Ihrer sozialen Stellung, Religion oder politischen Meinung benachteiligen.' },
     { es: 'Si cierran su universidad, el MESCYT puede gestionar sus notas y diplomas, reconocer lo estudiado y ayudarle a pasarse a otra.', en: 'If your university is closed, MESCYT can arrange your grades and diplomas, recognise what you studied and help you move to another.' },
     { es: 'El Estado tiene un crédito educativo para estudiantes con talento y un fondo de becas para gente de pocos recursos.', en: 'The State has student loans for talented students and a scholarship fund for people with few resources.' },
     { es: 'El MESCYT legaliza su título para usarlo en un trámite o fuera del país.', en: 'MESCYT legalises your degree so you can use it in a procedure or abroad.' },

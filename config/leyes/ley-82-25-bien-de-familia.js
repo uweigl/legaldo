@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-82-25-bien-de-familia',
   number: '82-25',
   kind: 'ley',
-  short: { es: 'Ley de Bien de Familia', en: 'Family Home Protection Law' },
+  short: { es: 'Ley de Bien de Familia', en: 'Family Home Protection Law', de: 'Gesetz zum Schutz des Familienheims' },
   official: 'Ley núm. 82-25 sobre Bien de Familia. Deroga la Ley núm. 1024 del año 1928 y la Ley núm. 339 del año 1963, así como la Ley núm. 472 del 1964, que constituye en Bien de Familia los inmuebles adjudicados por el Instituto Nacional de la Vivienda. Deroga los párrafos IV y VI del artículo 4 de la Ley núm. 3105 del año 1951, sobre Barrios de Mejoramiento Social',
   date: '2025-08-07',
   gaceta: 'G. O. núm. 11211',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 82-25 de Bien de Familia explicada fácil: cómo proteger su casa o finca para que no la embarguen, y cómo quitar esa nota del título.',
     en: 'Law 82-25 on the family home, made simple: how to shield your house or land from seizure, and how to remove that note from your title.',
+    de: 'Die Ley 82-25 über das Familienheim einfach erklärt: wie Sie Ihr Haus oder Land vor Pfändung schützen und wie Sie diesen Vermerk aus Ihrem Titel löschen.',
   },
   intro: {
     es: 'El bien de familia es un candado que la ley le pone a un inmueble para que la familia no se quede sin techo. Mientras dure, esa casa o ese terreno no se puede vender ni embargar. La Ley 82-25, de agosto de 2025, junta en una sola ley las reglas para ponerle ese candado, para renunciar a él y para quitarlo de las viviendas que entregó el Estado.',
     en: 'A "bien de familia" is a padlock the law puts on a property so the family is not left without a roof. While it lasts, that house or land cannot be sold or seized. Law 82-25 of August 2025 brings together in one law the rules to put that padlock on, to give it up, and to remove it from homes handed out by the State.',
   },
   rights: [
-    { es: 'Puede proteger su casa o su finca como bien de familia: así nadie la puede embargar ni usted venderla mientras dure.', en: 'You can protect your house or farm as family property: then nobody can seize it, nor can you sell it, while it lasts.' },
+    { es: 'Puede proteger su casa o su finca como bien de familia: así nadie la puede embargar ni usted venderla mientras dure.', en: 'You can protect your house or farm as family property: then nobody can seize it, nor can you sell it, while it lasts.', de: 'Sie können Ihr Haus oder Ihren Hof als Familiengut schützen: Dann kann niemand es pfänden, und Sie können es nicht verkaufen, solange der Schutz besteht.' },
     { es: 'Puede hacerlo para usted o a favor de sus hijos, nietos, padres, hermanos, su esposa o esposo, o su pareja.', en: 'You can do it for yourself or for your children, grandchildren, parents, siblings, spouse or partner.' },
     { es: 'Ponerlo o quitarlo no paga impuestos; solo la tasa del Registro de Títulos.', en: 'Setting it up or removing it pays no taxes; only the Title Registry fee.' },
     { es: 'Si su casa del Estado tiene la nota, puede pedir que se la quiten si se muda, si hay enfermedad grave o una pobreza muy dura.', en: 'If your State-built house carries the note, you can ask to have it removed if you move, if there is serious illness or very hard poverty.' },

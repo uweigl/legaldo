@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-64-00-medio-ambiente',
   number: '64-00',
   kind: 'ley',
-  short: { es: 'Ley General de Medio Ambiente', en: 'General Environment Law' },
+  short: { es: 'Ley General de Medio Ambiente', en: 'General Environment Law', de: 'Allgemeines Umweltgesetz' },
   official: 'Ley núm. 64-00 General sobre Medio Ambiente y Recursos Naturales',
   date: '2000-08-18',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 64-00 de Medio Ambiente, explicada fácil: cortar árboles, ríos, permisos ambientales, quemas, multas y cómo denunciar un daño.',
     en: 'Environment Law 64-00 made simple: cutting trees, rivers, environmental permits, burning, fines and how to report damage.',
+    de: 'Die Ley 64-00 über Umwelt einfach erklärt: Bäume fällen, Flüsse, Umweltgenehmigungen, Abbrennen, Bußgelder und wie Sie einen Schaden anzeigen.',
   },
   intro: {
     es: 'La Ley 64-00, promulgada el 18 de agosto de 2000, es la ley general del medio ambiente: creó el hoy Ministerio de Medio Ambiente y Recursos Naturales y puso las reglas para cuidar el agua, el suelo, los bosques y el aire. Al que trabaja la tierra le toca de cerca: dice qué se puede sembrar en una loma, cuánto hay que dejar en la orilla del río y cuándo hace falta un permiso.',
     en: 'Law 64-00, enacted on 18 August 2000, is the general environment law: it created what is now the Ministry of Environment and Natural Resources and set the rules to protect water, soil, forests and air. It matters to anyone who farms: it says what may be grown on a hillside, how much to leave on a riverbank and when a permit is needed.',
   },
   rights: [
-    { es: 'Tiene derecho a vivir en un ambiente sano.', en: 'You have the right to live in a healthy environment.' },
+    { es: 'Tiene derecho a vivir en un ambiente sano.', en: 'You have the right to live in a healthy environment.', de: 'Sie haben das Recht, in einer gesunden Umwelt zu leben.' },
     { es: 'Puede denunciar un daño al ambiente aunque no le haya tocado a su finca, en Medio Ambiente o en la Procuraduría del Medio Ambiente.', en: 'You can report harm to the environment even if it didn’t touch your land, to the Environment Ministry or the Environmental Prosecutor.' },
     { es: 'Si le contaminaron el río o le tumbaron un árbol, puede reclamar que le reparen lo suyo.', en: 'If your river was polluted or your tree cut down, you can claim repair of what is yours.' },
     { es: 'Puede aprovechar los árboles que sembró para vender madera, en cuencas medias y bajas y en suelos llanos.', en: 'You can harvest trees you planted to sell timber, in middle and lower watersheds and on flat land.' },

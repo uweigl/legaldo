@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-127-64-cooperativas',
   number: '127-64',
   kind: 'ley',
-  short: { es: 'Ley de Asociaciones Cooperativas', en: 'Cooperatives Law' },
+  short: { es: 'Ley de Asociaciones Cooperativas', en: 'Cooperatives Law', de: 'Genossenschaftsgesetz' },
   official: 'Ley núm. 127 sobre Asociaciones Cooperativas',
   date: '1964-01-27',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 127-64 de Cooperativas, explicada fácil: cómo se forma una cooperativa, el IDECOOP, los socios y qué pasa con sus ahorros.',
     en: 'Cooperatives Law 127-64 made simple: how a cooperative is formed, the IDECOOP, the members and what happens to your savings.',
+    de: 'Das Genossenschaftsgesetz Ley 127-64 einfach erklärt: wie eine Genossenschaft entsteht, das IDECOOP, die Mitglieder und was mit Ihren Ersparnissen geschieht.',
   },
   intro: {
     es: 'La Ley 127, del 27 de enero de 1964, es la ley de las cooperativas: las agropecuarias del campo, las de ahorro y crédito, las de producción y trabajo y otras. Dice cómo se forma una cooperativa, quién la vigila y qué derechos tienen sus socios. La aplica el Instituto de Desarrollo y Crédito Cooperativo (IDECOOP).',
     en: 'Law 127 of 27 January 1964 is the cooperatives law: farm cooperatives, savings-and-credit cooperatives, production and work cooperatives and others. It says how a cooperative is formed, who supervises it and what rights its members have. It is applied by the Institute for Cooperative Development and Credit (IDECOOP).',
   },
   rights: [
-    { es: 'Con quince personas o más pueden formar una cooperativa para comprar, vender, producir o prestarse dinero juntos.', en: 'Fifteen or more people can form a cooperative to buy, sell, produce or lend money together.' },
+    { es: 'Con quince personas o más pueden formar una cooperativa para comprar, vender, producir o prestarse dinero juntos.', en: 'Fifteen or more people can form a cooperative to buy, sell, produce or lend money together.', de: 'Fünfzehn oder mehr Personen können eine Genossenschaft gründen, um gemeinsam zu kaufen, zu verkaufen, zu produzieren oder sich Geld zu leihen.' },
     { es: 'En la asamblea, cada socio tiene un voto: el que tiene más dinero no vale más.', en: 'At the assembly, each member has one vote: the one with more money doesn’t count for more.' },
     { es: 'Los estatutos tienen que darles a todos los socios los mismos derechos y deberes.', en: 'The bylaws must give all members the same rights and duties.' },
     { es: 'Con el decreto de incorporación, la cooperativa existe ante la ley y recibe ventajas de impuestos.', en: 'With the incorporation decree, the cooperative exists before the law and gets tax benefits.' },

@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-6232-planeamiento-urbano',
   number: '6232',
   kind: 'ley',
-  short: { es: 'Ley de Planificación Urbana (oficinas de planeamiento urbano)', en: 'Urban Planning Law (urban planning offices)' },
+  short: { es: 'Ley de Planificación Urbana (oficinas de planeamiento urbano)', en: 'Urban Planning Law (urban planning offices)', de: 'Gesetz über Stadtplanung (Stadtplanungsämter)' },
   official: 'Ley núm. 6232 que establece un proceso de planificación urbana e introduce modificaciones orgánicas a las instituciones municipales',
   date: '1963-02-25',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 6232 de 1963 explicada fácil: creó las oficinas de planeamiento urbano de los ayuntamientos. Qué sigue vivo y qué cambió con la Ley 368-22.',
     en: 'Law 6232 of 1963 made simple: it created town-hall urban planning offices. What still stands and what changed with Law 368-22.',
+    de: 'Die Ley 6232 von 1963 einfach erklärt: Sie schuf die Stadtplanungsämter der Gemeinden. Was noch gilt und was sich mit der Ley 368-22 geändert hat.',
   },
   intro: {
     es: 'La Ley 6232, del 25 de febrero de 1963, es la que creó las Oficinas de Planeamiento Urbano de los ayuntamientos, esas que revisan sus planos y le dan el permiso de uso de suelo. Durante casi sesenta años fue la base del uso de suelo en los pueblos. Desde 2022, ese régimen lo maneja la Ley 368-22, pero las oficinas siguen ahí.',
     en: 'Law 6232 of 25 February 1963 created the town halls\' Urban Planning Offices, the ones that review your plans and grant the land-use permit. For almost sixty years it was the basis of land use in Dominican towns. Since 2022 that regime is governed by Law 368-22, but the offices remain.',
   },
   rights: [
-    { es: 'Puede ir a la Oficina de Planeamiento Urbano de su ayuntamiento para que le digan si lo que quiere construir cabe en esa zona.', en: 'You can go to your town hall’s Urban Planning Office to find out whether what you want to build fits in that area.' },
+    { es: 'Puede ir a la Oficina de Planeamiento Urbano de su ayuntamiento para que le digan si lo que quiere construir cabe en esa zona.', en: 'You can go to your town hall’s Urban Planning Office to find out whether what you want to build fits in that area.', de: 'Sie können beim Stadtplanungsamt Ihrer Gemeinde erfahren, ob das, was Sie bauen wollen, in diese Zone passt.' },
     { es: 'El permiso de uso de suelo lo da esa oficina de la alcaldía, no los regidores.', en: 'The land-use permit is issued by that town hall office, not by the councillors.' },
     { es: 'Si su pueblo no tiene oficina propia, puede preguntar en el ayuntamiento cómo se tramita.', en: 'If your town has no office of its own, you can ask at the town hall how it is handled.' },
   ],

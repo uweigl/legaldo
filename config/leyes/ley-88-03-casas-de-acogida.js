@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-88-03-casas-de-acogida',
   number: '88-03',
   kind: 'ley',
-  short: { es: 'Ley de Casas de Acogida o Refugios', en: 'Shelters for Victims of Domestic Violence Law' },
+  short: { es: 'Ley de Casas de Acogida o Refugios', en: 'Shelters for Victims of Domestic Violence Law', de: 'Gesetz über Schutzhäuser für Opfer häuslicher Gewalt' },
   official: 'Ley núm. 88-03 que instituye las Casas de Acogida o Refugios en todo el territorio nacional, para albergar mujeres, niños, niñas y adolescentes víctimas de violencia intrafamiliar o doméstica',
   date: '2003-05-01',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 88-03 de casas de acogida explicada fácil: refugio seguro para mujeres, niños y adolescentes víctimas de violencia, quién las dirige y cómo pedir ayuda.',
     en: 'Law 88-03 on shelters made simple: a safe refuge for women, children and teenagers facing domestic violence, who runs them and how to ask for help.',
+    de: 'Die Ley 88-03 einfach erklärt: sichere Schutzhäuser für Frauen, Kinder und Jugendliche bei häuslicher Gewalt, wer sie leitet und wie Sie Hilfe bekommen.',
   },
   intro: {
     es: 'Esta ley creó las casas de acogida o refugios: lugares seguros y temporales donde una mujer que sufre violencia en su casa puede quedarse con sus hijos, lejos de quien la maltrata. Las casas dependen del Ministerio de la Mujer. Si usted o alguien cercano está en peligro ahora mismo, llame al 9-1-1.',
     en: 'This law created shelters (casas de acogida): safe, temporary places where a woman facing violence at home can stay with her children, away from the person abusing her. The shelters belong to the Ministry of Women. If you or someone close to you is in danger right now, call 9-1-1.',
   },
   rights: [
-    { es: 'Si sufre violencia en su casa, puede ir a una casa de acogida: un lugar seguro donde quedarse un tiempo, lejos de quien la maltrata.', en: 'If you suffer violence at home, you can go to a shelter: a safe place to stay for a while, away from the person hurting you.' },
+    { es: 'Si sufre violencia en su casa, puede ir a una casa de acogida: un lugar seguro donde quedarse un tiempo, lejos de quien la maltrata.', en: 'If you suffer violence at home, you can go to a shelter: a safe place to stay for a while, away from the person hurting you.', de: 'Wenn Sie zu Hause Gewalt erleben, können Sie in ein Schutzhaus gehen: einen sicheren Ort, an dem Sie eine Zeit lang bleiben können, fern von der Person, die Ihnen wehtut.' },
     { es: 'Puede llevar a sus hijos con usted al refugio.', en: 'You can take your children with you to the shelter.' },
     { es: 'Además del techo, le toca apoyo para su salud, ayuda legal y apoyo social para volver a pararse.', en: 'Besides a roof, you get health care, legal help and social support to get back on your feet.' },
     { es: 'Puede llamar al *212 del Ministerio de la Mujer: es gratis, confidencial y funciona las 24 horas. En una emergencia, al 9-1-1.', en: 'You can call *212, the Ministry of Women’s line: free, confidential and open 24 hours. In an emergency, call 9-1-1.' },

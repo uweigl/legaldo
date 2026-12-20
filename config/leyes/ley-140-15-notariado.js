@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-140-15-notariado',
   number: '140-15',
   kind: 'ley',
-  short: { es: 'Ley del Notariado', en: 'Notaries Law' },
+  short: { es: 'Ley del Notariado', en: 'Notaries Law', de: 'Notariatsgesetz' },
   official: 'Ley núm. 140-15 del Notariado e instituye el Colegio Dominicano de Notarios',
   date: '2015-08-07',
   gaceta: 'G. O. núm. 10809',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 140-15 del Notariado explicada fácil: qué hace un notario, acto auténtico o legalización de firmas, el protocolo, y qué no puede hacer.',
     en: 'Law 140-15 on Notaries in plain words: what a notary does, authentic deeds versus certified signatures, the protocol, and what a notary may not do.',
+    de: 'Die Ley 140-15 über das Notariat einfach erklärt: was ein Notar tut, öffentliche Urkunde oder Beglaubigung, das Protokoll und was er nicht darf.',
   },
   intro: {
     es: 'Cada vez que usted vende un solar, da un poder o reconoce una deuda, casi seguro pasa por un notario. La Ley 140-15 dice quién puede ser notario, qué hace, qué no puede hacer y por qué un papel hecho ante notario pesa tanto. También creó el Colegio Dominicano de Notarios.',
     en: 'Whenever you sell a plot, grant a power of attorney or acknowledge a debt, you almost certainly go through a notary. Law 140-15 says who can be a notary, what notaries do, what they may not do, and why a document made before a notary carries so much weight. It also created the Dominican College of Notaries.',
   },
   rights: [
-    { es: 'Lo que el notario dice que vio se cree como cierto: su documento tiene fecha cierta y pesa mucho en un pleito.', en: 'What the notary says they saw is taken as true: your document has a certain date and carries great weight in a lawsuit.' },
+    { es: 'Lo que el notario dice que vio se cree como cierto: su documento tiene fecha cierta y pesa mucho en un pleito.', en: 'What the notary says they saw is taken as true: your document has a certain date and carries great weight in a lawsuit.', de: 'Was der Notar bezeugt, gilt als wahr: Ihr Dokument hat ein sicheres Datum und hat in einem Rechtsstreit großes Gewicht.' },
     { es: 'Si pierde su copia, el original sigue guardado en el protocolo del notario, y él o ella puede darle otra.', en: 'If you lose your copy, the original stays in the notary’s record book, and the notary can give you another.' },
     { es: 'El notario tiene que explicarle el acto, guardar el secreto y ser imparcial.', en: 'The notary must explain the act to you, keep it confidential and be impartial.' },
     { es: 'Si un notario le causa un daño directo con su trabajo, tiene que pagárselo.', en: 'If a notary causes you direct harm through their work, they must pay for it.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-169-14-regimen-especial",
   number: "169-14",
   kind: "ley",
-  short: { es: "Ley 169-14 de régimen especial y naturalización", en: "Law 169-14 on the special regime and naturalisation" },
+  short: { es: "Ley 169-14 de régimen especial y naturalización", en: "Law 169-14 on the special regime and naturalisation", de: 'Ley 169-14 über das Sonderregime und die Einbürgerung' },
   official: "Ley núm. 169-14 que establece un régimen especial para personas nacidas en el territorio nacional inscritas irregularmente en el Registro Civil dominicano y sobre naturalización",
   date: "2014-05-23",
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 169-14 explicada fácil: el grupo A (actas regularizadas por la JCE), el grupo B (libro de extranjería) y la naturalización después de dos años.",
     en: "Dominican Law 169-14 in plain words: group A (records regularised by the JCE), group B (foreigners' register) and naturalisation after two years.",
+    de: 'Die dominikanische Ley 169-14 einfach erklärt: Gruppe A (von der JCE geregelte Urkunden), Gruppe B (Ausländerregister) und die Einbürgerung nach zwei Jahren.',
   },
   intro: {
     es: "La Ley 169-14 se aprobó en mayo de 2014, después de la Sentencia TC/0168/13 del Tribunal Constitucional. Busca una salida para dos grupos de personas nacidas en el país: las que el propio Estado inscribió en el Registro Civil con documentos que no eran los correctos, y las hijas e hijos de padres extranjeros en situación irregular que nunca fueron inscritos.",
     en: "Law 169-14 was passed in May 2014, after Constitutional Court ruling TC/0168/13. It seeks a solution for two groups of people born in the country: those whom the State itself entered in the Civil Registry on documents that were not the proper ones, and the children of foreign parents with irregular migration status who were never registered.",
   },
   rights: [
-    { es: 'Si nació aquí entre 1929 y 2007 y el Estado lo inscribió con papeles que no eran los correctos, la JCE debe regularizar su acta sin que usted haga trámites.', en: 'If you were born here between 1929 and 2007 and the State registered you with the wrong papers, the JCE must fix your record without you doing any paperwork.' },
+    { es: 'Si nació aquí entre 1929 y 2007 y el Estado lo inscribió con papeles que no eran los correctos, la JCE debe regularizar su acta sin que usted haga trámites.', en: 'If you were born here between 1929 and 2007 and the State registered you with the wrong papers, the JCE must fix your record without you doing any paperwork.', de: 'Wenn Sie zwischen 1929 und 2007 hier geboren sind und der Staat Sie mit falschen Papieren eingetragen hat, muss die JCE Ihre Urkunde berichtigen, ohne dass Sie etwas beantragen.' },
     { es: 'Si es del grupo A, la JCE le da cédula, con el mismo número si ya la tenía.', en: 'If you are in group A, the JCE gives you an ID card, with the same number if you had one before.' },
     { es: 'El Estado reconoce lo que usted hizo con esos papeles: su matrimonio, sus hijos o una compra.', en: 'The State recognises what you did with those papers: your marriage, your children or a purchase.' },
     { es: 'Si es del grupo B y se regularizó, puede pedir la naturalización dos años después de obtener su categoría migratoria.', en: 'If you are in group B and got regularised, you can apply for naturalisation two years after getting your migration status.' },

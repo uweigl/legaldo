@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-2-23-casacion',
   number: '2-23',
   kind: 'ley',
-  short: { es: 'Ley de Casación', en: 'Cassation Law' },
+  short: { es: 'Ley de Casación', en: 'Cassation Law', de: 'Kassationsgesetz' },
   official: 'Ley núm. 2-23 sobre Recurso de Casación',
   date: '2023-01-17',
   gaceta: 'G. O. núm. 11095',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 2-23 de casación explicada fácil: qué es ir a la Suprema Corte, contra qué sentencias se puede, el plazo de 20 días hábiles y los costos.',
     en: 'Law 2-23 on cassation made simple: what taking a case to the Supreme Court means, which judgments qualify, the 20-working-day deadline and the costs.',
+    de: 'Die Ley 2-23 über die Kassation einfach erklärt: was der Gang zum Obersten Gerichtshof bedeutet, welche Urteile gehen, die Frist von 20 Werktagen, die Kosten.',
   },
   intro: {
     es: 'La casación es el último escalón de un pleito: se le pide a la Suprema Corte de Justicia que revise si los jueces aplicaron bien la ley. No es un juicio nuevo. Esta ley dice cuándo se puede ir en casación en asuntos civiles, comerciales, laborales, de tierras, contra el Estado y de impuestos, en qué plazo y cómo.',
     en: 'Cassation is the last step of a lawsuit: you ask the Supreme Court of Justice to check whether the judges applied the law correctly. It is not a new trial. This law says when cassation is allowed in civil, commercial, labour, land, administrative and tax matters, by when and how.',
   },
   rights: [
-    { es: 'Si cree que los jueces aplicaron mal la ley, puede pedirle a la Suprema Corte que revise la sentencia.', en: 'If you think the judges applied the law wrongly, you can ask the Supreme Court to review the ruling.' },
+    { es: 'Si cree que los jueces aplicaron mal la ley, puede pedirle a la Suprema Corte que revise la sentencia.', en: 'If you think the judges applied the law wrongly, you can ask the Supreme Court to review the ruling.', de: 'Wenn Sie meinen, dass die Richter das Gesetz falsch angewandt haben, können Sie den Obersten Gerichtshof bitten, das Urteil zu überprüfen.' },
     { es: 'En divorcio, separación de bienes, nulidad de matrimonio o cancelación de hipoteca, ir en casación detiene la sentencia.', en: 'In divorce, separation of property, annulment of marriage or mortgage cancellation, going to cassation puts the ruling on hold.' },
     { es: 'En los demás casos, puede pedir que suspendan la sentencia si ejecutarla le causaría daños graves.', en: 'In other cases, you can ask for the ruling to be suspended if enforcing it would cause you serious harm.' },
     { es: 'Si la otra parte va en casación, usted tiene 10 días hábiles para depositar su defensa.', en: 'If the other side goes to cassation, you have 10 working days to file your defence.' },

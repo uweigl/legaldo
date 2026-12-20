@@ -74,6 +74,7 @@ const DYNAMIC_TEXT = /^(text\/(html|plain|css|javascript|xml|csv|calendar)|appli
 // after the stylesheet has been downloaded and parsed; the header lets the browser fetch all three at once.
 // `crossorigin` is required for fonts even on the same origin, or the browser downloads them twice.
 const STYLESHEET = '/css/style.css';
+const PUBLIC_SHEET = '/css/public.css';
 const FONTS = ['/fonts/public-sans-latin-wght-normal.woff2', '/fonts/libre-caslon-text-latin-400-normal.woff2', '/fonts/libre-caslon-text-latin-700-normal.woff2'].filter((f) => fs.existsSync(path.join(PUBLIC_DIR, f)));
 
 // ---------- which encoding the browser takes ----------
@@ -250,7 +251,8 @@ function wrapDynamic(req, res) {
 
     // Preload hints: only on real pages, not on redirects, 304s or errors.
     if (html && status === 200 && !res.getHeader('Content-Disposition')) {
-      const links = [`<${used.has(STYLESHEET) ? asset(STYLESHEET) : STYLESHEET}>; rel=preload; as=style`, ...FONTS.map((f) => `<${f}>; rel=preload; as=font; type="font/woff2"; crossorigin`)];
+      const sheet = used.has(PUBLIC_SHEET) ? PUBLIC_SHEET : STYLESHEET;   // public pages take public.css (scripts/split-css.js)
+      const links = [`<${used.has(sheet) ? asset(sheet) : sheet}>; rel=preload; as=style`, ...FONTS.map((f) => `<${f}>; rel=preload; as=font; type="font/woff2"; crossorigin`)];
       const cur = res.getHeader('Link');
       res.setHeader('Link', (cur ? [].concat(cur) : []).concat(links).join(', '));
     }

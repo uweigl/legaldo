@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-5-13-discapacidad',
   number: '5-13',
   kind: 'ley',
-  short: { es: 'Ley de igualdad de derechos de las personas con discapacidad', en: 'Equal Rights of Persons with Disabilities Act' },
+  short: { es: 'Ley de igualdad de derechos de las personas con discapacidad', en: 'Equal Rights of Persons with Disabilities Act', de: 'Gesetz über die Gleichberechtigung von Menschen mit Behinderung' },
   official: 'Ley Orgánica sobre Igualdad de Derechos de las Personas con Discapacidad núm. 5-13',
   date: '2013-01-15',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 5-13 de discapacidad explicada fácil: CONADIS, certificado, cuota de empleo, vivienda, exenciones, parqueos y accesibilidad.',
     en: 'Law 5-13 on disability rights made simple: CONADIS, certificate, job quota, housing, tax exemptions, parking and accessibility.',
+    de: 'Die Ley 5-13 einfach erklärt: CONADIS, Bescheinigung, Beschäftigungsquote, Wohnen, Steuerbefreiungen, Parkplätze und Barrierefreiheit.',
   },
   intro: {
     es: 'La Ley 5-13 busca que las personas con discapacidad tengan los mismos derechos y las mismas oportunidades que todo el mundo. Crea el CONADIS, que es la oficina del Estado que vela por esos derechos, y pone reglas sobre trabajo, estudio, vivienda, transporte y edificios. También castiga a quien no cumpla.',
     en: 'Law 5-13 aims to give persons with disabilities the same rights and the same opportunities as everyone else. It creates CONADIS, the State body that looks after those rights, and sets rules on work, education, housing, transport and buildings. It also penalises those who do not comply.',
   },
   rights: [
-    { es: 'Le tocan los mismos derechos y oportunidades que a todo el mundo, y que le digan "persona con discapacidad".', en: 'You have the same rights and chances as everyone, and the right to be called a "person with a disability".' },
+    { es: 'Le tocan los mismos derechos y oportunidades que a todo el mundo, y que le digan "persona con discapacidad".', en: 'You have the same rights and chances as everyone, and the right to be called a "person with a disability".', de: 'Sie haben dieselben Rechte und Chancen wie alle anderen und das Recht, „Person mit Behinderung“ genannt zu werden.' },
     { es: 'En el Estado, por lo menos el 5 % de los empleados deben ser personas con discapacidad; en las empresas privadas, el 2 %.', en: 'In the State, at least 5% of staff must be people with disabilities; in private companies, 2%.' },
     { es: 'En las viviendas del Estado, por lo menos el 8 % es para personas con discapacidad, y no se cobra el inicial.', en: 'In State housing, at least 8% goes to people with disabilities, with no down payment.' },
     { es: 'No paga impuestos en los equipos que necesita, y puede traer un vehículo exento cada cinco años.', en: 'You pay no taxes on the equipment you need, and you can import a tax-free vehicle every five years.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-379-81-pensiones-del-estado',
   number: '379-81',
   kind: 'ley',
-  short: { es: 'Ley de pensiones y jubilaciones del Estado', en: 'State Pensions and Retirement Law' },
+  short: { es: 'Ley de pensiones y jubilaciones del Estado', en: 'State Pensions and Retirement Law', de: 'Gesetz über staatliche Renten und Ruhestand' },
   official: 'Ley núm. 379, que establece un nuevo régimen de jubilaciones y pensiones del Estado dominicano para los funcionarios y empleados públicos',
   date: '1981-12-11',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 379-81 de pensiones del Estado explicada fácil: 60 años y 20 de servicio, retiro automático, pensión por enfermedad y a quién cubre hoy.',
     en: 'Law 379-81 on State pensions made simple: age 60 and 20 years of service, automatic retirement, disability pension and who it covers today.',
+    de: 'Die Ley 379-81 über staatliche Renten einfach erklärt: 60 Jahre und 20 Dienstjahre, automatischer Ruhestand, Rente bei Krankheit und wen sie heute erfasst.',
   },
   intro: {
     es: 'La Ley 379 de 1981 es la vieja ley de pensiones de los empleados públicos: maestros, enfermeras, empleados de ministerios y ayuntamientos que trabajaron para el Estado. Dice cuándo uno se puede retirar con pensión, cómo se calcula y qué reciben los familiares cuando el pensionado muere. Desde la Ley 87-01 ya no entra gente nueva, pero todavía cubre a miles.',
     en: 'Law 379 of 1981 is the old pensions law for public employees: teachers, nurses, ministry and municipal staff who worked for the State. It says when you can retire on a pension, how it is calculated and what relatives receive when the pensioner dies. Since Law 87-01 no new people join it, but it still covers thousands.',
   },
   rights: [
-    { es: 'Si trabajó para el Estado 20 años o más y tiene 60 años, le toca una pensión de por vida.', en: 'If you worked for the State 20 years or more and are 60, you get a pension for life.' },
+    { es: 'Si trabajó para el Estado 20 años o más y tiene 60 años, le toca una pensión de por vida.', en: 'If you worked for the State 20 years or more and are 60, you get a pension for life.', de: 'Wenn Sie 20 Jahre oder länger für den Staat gearbeitet haben und 60 sind, steht Ihnen eine lebenslange Rente zu.' },
     { es: 'Su pensión no puede ser menor que el salario mínimo nacional y no paga impuestos.', en: 'Your pension can’t be less than the national minimum wage and pays no taxes.' },
     { es: 'Tiene derecho a que la pensión se actualice cada cierto tiempo con el costo de la vida.', en: 'You have the right to have your pension updated from time to time with the cost of living.' },
     { es: 'Si se enferma y no puede trabajar, con más de cinco años de servicio puede recibir pensión, con el aval de tres médicos del Estado.', en: 'If you fall ill and can’t work, with more than five years of service you can get a pension, certified by three State doctors.' },

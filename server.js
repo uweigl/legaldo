@@ -69,6 +69,13 @@ if (process.env.PREVIEW_PASSWORD) {
   });
 }
 app.use(require('./src/perf'));
+// The Oficina Digital's and the Despacho's pages take the whole style.css; every other page takes public.css, the same
+// without the office-only rules (scripts/split-css.js), so public pages download and parse less (views/partials/top.ejs)
+app.use((req, res, next) => {
+  const render = res.render;
+  res.render = function (view, ...rest) { if (/^(portal|admin)\/|^call$/.test(String(view))) res.locals.officeCss = true; return render.call(this, view, ...rest); };
+  next();
+});
 
 // How many things are genuinely waiting on this person right now. Shown as a badge; never inflated.
 function pendingFor(user) {

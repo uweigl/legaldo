@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-5852-dominio-de-aguas',
   number: '5852',
   kind: 'ley',
-  short: { es: 'Ley de Aguas (Dominio de Aguas Terrestres)', en: 'Water Law (Inland Waters and Public Water Distribution)' },
+  short: { es: 'Ley de Aguas (Dominio de Aguas Terrestres)', en: 'Water Law (Inland Waters and Public Water Distribution)', de: 'Wassergesetz (Binnengewässer und öffentliche Wasserverteilung)' },
   official: 'Ley núm. 5852 sobre Dominio de Aguas Terrestres y Distribución de Aguas Públicas',
   date: '1962-03-29',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 5852 de aguas, explicada fácil: de quién es el agua, el riego, el INDRHI, las juntas de regantes y los permisos para usar ríos y pozos.',
     en: 'Water Law 5852 made simple: who owns the water, irrigation, the INDRHI, irrigation boards and permits to use rivers and wells.',
+    de: 'Die Ley 5852 über Wasser einfach erklärt: wem das Wasser gehört, Bewässerung, das INDRHI, Bewässerungsverbände und Genehmigungen für Flüsse und Brunnen.',
   },
   intro: {
     es: 'La Ley 5852, del 29 de marzo de 1962, es la ley que todavía ordena cómo se reparten las aguas públicas del país: la del río, el canal y el pozo. Para el agricultor es la ley del riego. Junto a ella trabajan la Constitución, la Ley 64-00 de Medio Ambiente y la ley que creó el INDRHI.',
     en: 'Law 5852 of 29 March 1962 is the law that still governs how the country\'s public waters are shared out: river, canal and well water. For a farmer it is the irrigation law. Alongside it work the Constitution, Environment Law 64-00 and the law that created the INDRHI.',
   },
   rights: [
-    { es: 'Puede usar el agua del río para beber, comer y asearse usted, su familia y sus animales, sin perjudicar a otros.', en: 'You can use river water to drink, cook and wash for yourself, your family and your animals, without harming others.' },
+    { es: 'Puede usar el agua del río para beber, comer y asearse usted, su familia y sus animales, sin perjudicar a otros.', en: 'You can use river water to drink, cook and wash for yourself, your family and your animals, without harming others.', de: 'Sie dürfen Flusswasser zum Trinken, Kochen und Waschen für sich, Ihre Familie und Ihre Tiere nutzen, ohne anderen zu schaden.' },
     { es: 'En tiempo de sequía, el agua para la gente va primero que cualquier otro uso.', en: 'In a drought, water for people comes before any other use.' },
     { es: 'El agua es de todos: nadie la puede vender, embargar ni hacerse dueño de ella.', en: 'Water belongs to everyone: nobody can sell it, seize it or become its owner.' },
     { es: 'Si riega de un canal público, puede ser parte de su junta de regantes, que maneja el agua y cuida los canales.', en: 'If you irrigate from a public canal, you can be part of your irrigation board, which runs the water and looks after the canals.' },

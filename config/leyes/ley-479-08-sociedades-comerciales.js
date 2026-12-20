@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-479-08-sociedades-comerciales',
   number: '479-08',
   kind: 'ley',
-  short: { es: 'Ley de Sociedades Comerciales (SRL, EIRL, SAS, SA)', en: 'Commercial Companies Law (SRL, EIRL, SAS, SA)' },
+  short: { es: 'Ley de Sociedades Comerciales (SRL, EIRL, SAS, SA)', en: 'Commercial Companies Law (SRL, EIRL, SAS, SA)', de: 'Gesetz über Handelsgesellschaften (SRL, EIRL, SAS, SA)' },
   official: 'Ley núm. 479-08, General de las Sociedades Comerciales y Empresas Individuales de Responsabilidad Limitada',
   date: '2008-12-11',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 479-08 de sociedades explicada fácil: qué es una SRL, una EIRL, una SAS o una SA, cuánto capital piden y cómo se registra su empresa.',
     en: 'Law 479-08 on companies, made simple: what an SRL, EIRL, SAS or SA is, how much capital each needs, and how to register your company.',
+    de: 'Die Ley 479-08 über Gesellschaften einfach erklärt: was eine SRL, EIRL, SAS oder SA ist, wie viel Kapital jede braucht und wie Sie Ihre Firma eintragen.',
   },
   intro: {
     es: 'Esta es la ley que dice cómo se forma una empresa en la República Dominicana: los tipos de compañía, cuánto dinero hay que poner, quién manda y qué pasa con las deudas. Si usted tiene un colmado, una finca que vende o un salón y quiere ponerlo a nombre de una empresa, esta ley le toca.',
     en: 'This is the law that says how a company is formed in the Dominican Republic: the types of company, how much money must be put in, who runs it and what happens with its debts. If you own a grocery store, a farm that sells, or a beauty salon and want to put it under a company, this law applies to you.',
   },
   rights: [
-    { es: 'En una SRL, sus cosas personales no responden por las deudas de la empresa: usted arriesga lo que aportó.', en: 'In an SRL, your personal things don’t answer for the company’s debts: you risk what you put in.' },
+    { es: 'En una SRL, sus cosas personales no responden por las deudas de la empresa: usted arriesga lo que aportó.', en: 'In an SRL, your personal things don’t answer for the company’s debts: you risk what you put in.', de: 'In einer SRL haften Ihre privaten Sachen nicht für die Schulden der Firma: Sie riskieren, was Sie eingebracht haben.' },
     { es: 'Puede tener una EIRL usted solo, con su patrimonio separado del de la empresa.', en: 'You can have an EIRL on your own, with your assets separate from the company’s.' },
     { es: 'Para formar una SRL no hace falta notario: basta un documento firmado por los socios en dos originales.', en: 'To form an SRL you don’t need a notary: a document signed by the partners in two originals is enough.' },
     { es: 'Puede aportar cosas, no solo dinero: un motor, un local o mercancía.', en: 'You can contribute things, not just money: a motorbike, premises or goods.' },

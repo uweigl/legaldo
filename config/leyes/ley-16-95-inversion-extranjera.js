@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-16-95-inversion-extranjera',
   number: '16-95',
   kind: 'ley',
-  short: { es: 'Ley de Inversión Extranjera', en: 'Foreign Investment Law' },
+  short: { es: 'Ley de Inversión Extranjera', en: 'Foreign Investment Law', de: 'Gesetz über Auslandsinvestitionen' },
   official: 'Ley núm. 16-95 sobre Inversión Extranjera',
   date: '1995-11-20',
   gaceta: 'G. O. núm. 9915',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 16-95 de inversión extranjera explicada fácil: trato igual, registro de la inversión, envío de ganancias al exterior y lo que no se permite.',
     en: 'Foreign Investment Law 16-95 made simple: equal treatment, registering the investment, sending profits abroad and what is not allowed.',
+    de: 'Das Gesetz über Auslandsinvestitionen Ley 16-95 einfach erklärt: Gleichbehandlung, Eintragung der Investition, Gewinne ins Ausland senden und was verboten ist.',
   },
   intro: {
     es: 'Esta ley dice cómo puede invertir en el país una persona o empresa de afuera. Le da los mismos derechos que a un inversionista dominicano. Le pide registrar su inversión. Y le deja mandar al exterior sus ganancias y su capital, después de pagar los impuestos. Ojo: un dominicano que vive fuera y trae su dinero también cuenta como inversionista extranjero.',
     en: 'This law says how a foreign person or company may invest in the Dominican Republic. It gives them the same rights as a Dominican investor, asks them to register the investment, and lets them send their profits and capital abroad after paying taxes. Note: a Dominican who lives abroad and brings money in also counts as a foreign investor.',
   },
   rights: [
-    { es: 'Si usted invierte desde afuera, tiene los mismos derechos y deberes que un inversionista dominicano.', en: 'If you invest from abroad, you have the same rights and duties as a Dominican investor.' },
+    { es: 'Si usted invierte desde afuera, tiene los mismos derechos y deberes que un inversionista dominicano.', en: 'If you invest from abroad, you have the same rights and duties as a Dominican investor.', de: 'Wenn Sie aus dem Ausland investieren, haben Sie die gleichen Rechte und Pflichten wie ein dominikanischer Investor.' },
     { es: 'Puede mandar sus ganancias al exterior sin pedir permiso, después de pagar el impuesto sobre la renta.', en: 'You can send your profits abroad without asking permission, after paying income tax.' },
     { es: 'Si vende su parte o cierra la empresa, puede sacar del país el capital que registró.', en: 'If you sell your share or close the company, you can take out of the country the capital you registered.' },
     { es: 'Si vive fuera y es dominicano, el dinero que trae para invertir cuenta como inversión extranjera.', en: 'If you are Dominican and live abroad, the money you bring in to invest counts as foreign investment.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-344-expropiacion',
   number: '344',
   kind: 'ley',
-  short: { es: 'Ley de Expropiación', en: 'Expropriation Law' },
+  short: { es: 'Ley de Expropiación', en: 'Expropriation Law', de: 'Enteignungsgesetz' },
   official: 'Ley núm. 344 que establece un procedimiento especial para las expropiaciones intentadas por el Estado, el Distrito de Santo Domingo o las Comunes',
   date: '1943-07-29',
   gaceta: 'G. O. núm. 5951',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 344 de expropiación explicada fácil: cuándo el Estado puede quitarle un terreno, el justo valor, el pago previo, la urgencia y el tribunal.',
     en: 'Expropriation Law 344 made simple: when the State may take your land, fair value, prior payment, urgency and the courts.',
+    de: 'Die Ley 344 über Enteignung einfach erklärt: wann der Staat Ihr Land nehmen darf, der gerechte Wert, Zahlung vorab, Dringlichkeit und die Gerichte.',
   },
   intro: {
     es: 'A veces el Estado necesita un terreno para una carretera, una escuela o un acueducto. La expropiación es el camino legal para quedarse con una propiedad privada por utilidad pública o interés social. La Constitución pone la regla de oro: primero se paga el justo valor. La Ley 344 de 1943 dice cómo se hace.',
     en: 'Sometimes the State needs land for a road, a school or a water system. Expropriation is the legal way to take private property for public use or social interest. The Constitution sets the golden rule: fair value is paid first. Law 344 of 1943 sets out the procedure.',
   },
   rights: [
-    { es: 'El Estado solo le puede quitar su terreno por utilidad pública o interés social, y pagándole primero el justo valor.', en: 'The State can only take your land for public use or social interest, and by paying you its fair value first.' },
+    { es: 'El Estado solo le puede quitar su terreno por utilidad pública o interés social, y pagándole primero el justo valor.', en: 'The State can only take your land for public use or social interest, and by paying you its fair value first.', de: 'Der Staat darf Ihnen Ihr Land nur für öffentliche Zwecke oder im sozialen Interesse nehmen und muss Ihnen vorher den gerechten Wert zahlen.' },
     { es: 'El precio se pone de acuerdo con usted; si no se ponen de acuerdo, lo fija un tribunal.', en: 'The price is agreed with you; if you can’t agree, a court sets it.' },
     { es: 'Si el Estado no actúa, usted mismo puede ir al juez para que fije el precio.', en: 'If the State doesn’t act, you can go to the judge yourself to have the price set.' },
     { es: 'Mientras no le paguen todo, el terreno no se pasa a otro nombre en el Registro de Títulos.', en: 'Until you are paid in full, the land can’t be transferred to another name at the Title Registry.' },

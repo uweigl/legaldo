@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-675-urbanizacion-y-ornato',
   number: '675',
   kind: 'ley',
-  short: { es: 'Ley de Urbanizaciones y Ornato Público (linderos y verjas)', en: 'Urbanisation and Public Ornament Law (setbacks and fences)' },
+  short: { es: 'Ley de Urbanizaciones y Ornato Público (linderos y verjas)', en: 'Urbanisation and Public Ornament Law (setbacks and fences)', de: 'Gesetz über Bebauung und öffentliches Ortsbild (Grenzabstände und Zäune)' },
   official: 'Ley núm. 675 sobre Urbanización, Ornato Público y Construcciones',
   date: '1944-08-14',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 675 de 1944 explicada fácil: los tres metros de los linderos, verjas, aceras, solares cercados, casas en peligro y multas por construir sin licencia.',
     en: 'Law 675 of 1944 made simple: the three-metre setbacks, fences, pavements, fenced lots, unsafe buildings and fines for building without a licence.',
+    de: 'Die Ley 675 von 1944 einfach erklärt: drei Meter Grenzabstand, Zäune, Gehwege, umzäunte Grundstücke, unsichere Gebäude und Bußgelder für Bauen ohne Genehmigung.',
   },
   intro: {
     es: 'La Ley 675 es de 1944, pero todavía se cita todos los días cuando hay pleitos entre vecinos por una pared, una verja o una casa pegada al lindero. Pone reglas para dividir terrenos en solares con calles, para el ornato (que el pueblo se vea bonito y ordenado) y para la seguridad de las construcciones. Parte de ella fue derogada en 1982, pero lo que más le importa al vecino sigue vivo.',
     en: 'Law 675 dates from 1944, yet it is cited every day in disputes between neighbours over a wall, a fence or a house built against the boundary. It sets rules for dividing land into lots with streets, for public ornament (keeping the town tidy and pleasant) and for building safety. Part of it was repealed in 1982, but what matters most to neighbours still stands.',
   },
   rights: [
-    { es: 'En barrios residenciales, su vecino no puede construir a menos de tres metros del lindero de su lado.', en: 'In residential neighbourhoods, your neighbour cannot build less than three metres from the boundary on your side.' },
+    { es: 'En barrios residenciales, su vecino no puede construir a menos de tres metros del lindero de su lado.', en: 'In residential neighbourhoods, your neighbour cannot build less than three metres from the boundary on your side.', de: 'In Wohnvierteln darf Ihr Nachbar nicht näher als drei Meter an der Grenze zu Ihrer Seite bauen.' },
     { es: 'Si su vecino construye pegado sin respetar eso, puede quejarse en la Oficina de Planeamiento Urbano del ayuntamiento.', en: 'If your neighbour builds right up against you without respecting that, you can complain to the town hall’s Urban Planning Office.' },
     { es: 'Si le ordenan demoler, le toca un plazo de 30 días desde que le notifican la sentencia.', en: 'If you are ordered to demolish, you get 30 days from when the judgment is served on you.' },
   ],

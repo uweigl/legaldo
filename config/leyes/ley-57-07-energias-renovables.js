@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-57-07-energias-renovables',
   number: '57-07',
   kind: 'ley',
-  short: { es: 'Ley de Energías Renovables', en: 'Renewable Energy Incentives Law' },
+  short: { es: 'Ley de Energías Renovables', en: 'Renewable Energy Incentives Law', de: 'Fördergesetz für erneuerbare Energien' },
   official: 'Ley núm. 57-07, de Incentivo al Desarrollo de Fuentes Renovables de Energía y de sus Regímenes Especiales',
   date: '2007-05-07',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 57-07 de energías renovables explicada fácil: paneles solares en casa o en la finca, impuestos que no paga y el crédito del 40 %.',
     en: 'Law 57-07 on renewable energy made simple: solar panels at home or on the farm, taxes you do not pay and the 40% tax credit.',
+    de: 'Die Ley 57-07 über erneuerbare Energien einfach erklärt: Solarmodule zu Hause oder auf dem Hof, Steuern, die Sie nicht zahlen, und 40 % Steuergutschrift.',
   },
   intro: {
     es: 'La Ley 57-07 premia a quien produce energía con el sol, el viento, el agua, la biomasa o el biogás. A usted le interesa si quiere poner paneles solares en su casa, su negocio o su finca: dice qué equipos entran sin pagar impuestos y qué rebaja puede tener en el impuesto sobre la renta.',
     en: 'Law 57-07 rewards those who produce energy from the sun, wind, water, biomass or biogas. It matters to you if you want solar panels on your home, business or farm: it says which equipment comes in tax-free and what reduction you may get on income tax.',
   },
   rights: [
-    { es: 'Los paneles solares, baterías, inversores y calentadores solares de la lista entran sin pagar impuestos de importación ni ITBIS, si la CNE lo recomienda.', en: 'Solar panels, batteries, inverters and solar water heaters on the list come in free of import duties and ITBIS, if the CNE recommends it.' },
+    { es: 'Los paneles solares, baterías, inversores y calentadores solares de la lista entran sin pagar impuestos de importación ni ITBIS, si la CNE lo recomienda.', en: 'Solar panels, batteries, inverters and solar water heaters on the list come in free of import duties and ITBIS, if the CNE recommends it.', de: 'Solarmodule, Batterien, Wechselrichter und Solar-Warmwasserbereiter auf der Liste kommen ohne Einfuhrzölle und ohne ITBIS ins Land, wenn die CNE es empfiehlt.' },
     { es: 'Si pone su propia energía solar en su casa o negocio, sea dueño o inquilino, puede tener un crédito de hasta el 40 % del costo de los equipos en el impuesto sobre la renta.', en: 'If you install your own solar power at home or at your business, as owner or tenant, you can get a credit of up to 40 % of the equipment cost on income tax.' },
     { es: 'Ese crédito se descuenta en tres años, un 33.33 % cada año. Le sirve si usted paga impuesto sobre la renta.', en: 'That credit is taken over three years, 33.33 % each year. It helps you if you pay income tax.' },
     { es: 'Si produce su propia luz con excedentes, puede mandar a la red hasta el 50 % de lo que produce, a los precios que fija la SIE.', en: 'If you produce your own power with surplus, you can send up to 50 % of what you produce to the grid, at prices set by the SIE.' },

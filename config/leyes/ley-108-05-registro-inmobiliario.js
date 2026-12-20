@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-108-05-registro-inmobiliario',
   number: '108-05',
   kind: 'ley',
-  short: { es: 'Ley de Registro Inmobiliario', en: 'Real Estate Registration Law' },
+  short: { es: 'Ley de Registro Inmobiliario', en: 'Real Estate Registration Law', de: 'Grundbuchgesetz' },
   official: 'Ley núm. 108-05 de Registro Inmobiliario',
   date: '2005-03-23',
   gaceta: 'G. O. núm. 10316',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 108-05 de Registro Inmobiliario, explicada fácil: título, saneamiento, mensura, deslinde y por qué una carta de venta no basta.',
     en: 'Real Estate Registration Law 108-05 made simple: title, first registration, survey, boundary process and why a bill of sale is not enough.',
+    de: 'Das Grundbuchgesetz Ley 108-05 einfach erklärt: Titel, Ersteintragung, Vermessung, Abgrenzung und warum ein einfacher Kaufbrief nicht genügt.',
   },
   intro: {
     es: 'La Ley 108-05, del 23 de marzo de 2005, es la ley que dice cómo un terreno pasa a tener título y cómo se registra todo lo que le pasa: ventas, hipotecas, herencias, divisiones. La aplican los tribunales de tierras, el Registro de Títulos y Mensuras Catastrales. Para quien tiene una finca, es la ley que convierte "esto es mío" en un papel que el Estado garantiza.',
     en: 'Law 108-05 of 23 March 2005 says how land gets a title and how everything that happens to it is recorded: sales, mortgages, inheritances, divisions. It is applied by the land courts, the Title Registry and the Land Survey office. For anyone with a farm, it is the law that turns "this is mine" into a paper the State guarantees.',
   },
   rights: [
-    { es: 'Con su terreno registrado, el Estado garantiza que es suyo, y ese derecho no se pierde con el tiempo.', en: 'Once your land is registered, the State guarantees it is yours, and that right is not lost with time.' },
+    { es: 'Con su terreno registrado, el Estado garantiza que es suyo, y ese derecho no se pierde con el tiempo.', en: 'Once your land is registered, the State guarantees it is yours, and that right is not lost with time.', de: 'Ist Ihr Grundstück eingetragen, garantiert der Staat, dass es Ihnen gehört, und dieses Recht geht mit der Zeit nicht verloren.' },
     { es: 'Si su tierra nunca ha tenido título, puede pedir el saneamiento para registrarla por primera vez.', en: 'If your land has never had a title, you can ask for a saneamiento to register it for the first time.' },
     { es: 'Si tiene una constancia anotada, puede hacer un deslinde para medir su porción y sacar su propio título.', en: 'If you have a constancia anotada, you can do a deslinde to measure your portion and get your own title.' },
     { es: 'Si un intruso se mete en su finca con título, puede pedir al Abogado del Estado la ayuda de la fuerza pública para sacarlo.', en: 'If an intruder gets onto your titled farm, you can ask the State Attorney for police help to remove them.' },

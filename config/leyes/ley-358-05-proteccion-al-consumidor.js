@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-358-05-proteccion-al-consumidor',
   number: '358-05',
   kind: 'ley',
-  short: { es: 'Ley de Protección al Consumidor (Pro Consumidor)', en: 'Consumer Protection Law (Pro Consumidor)' },
+  short: { es: 'Ley de Protección al Consumidor (Pro Consumidor)', en: 'Consumer Protection Law (Pro Consumidor)', de: 'Verbraucherschutzgesetz (Pro Consumidor)' },
   official: 'Ley núm. 358-05, General de Protección de los Derechos del Consumidor o Usuario',
   date: '2005-09-09',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 358-05 de Protección al Consumidor explicada fácil: sus derechos al comprar, garantías, precios, facturas y cómo reclamar en Pro Consumidor.',
     en: 'Law 358-05 on consumer protection, made simple: your rights when buying, warranties, prices, receipts and how to complain to Pro Consumidor.',
+    de: 'Die Ley 358-05 über Verbraucherschutz einfach erklärt: Ihre Rechte beim Kauf, Garantien, Preise, Belege und wie Sie sich bei Pro Consumidor beschweren.',
   },
   intro: {
     es: 'Esta ley protege a quien compra un producto o paga por un servicio, y le pone reglas claras a quien vende. Creó a Pro Consumidor, la institución que recibe las quejas. Sirve tanto a la señora que compró una nevera que no enfría como al dueño del colmado que quiere vender sin problemas.',
     en: 'This law protects anyone who buys a product or pays for a service, and sets clear rules for sellers. It created Pro Consumidor, the agency that takes complaints. It serves both the woman who bought a fridge that does not cool and the store owner who wants to sell without trouble.',
   },
   rights: [
-    { es: 'Tiene derecho a que lo que compra no ponga en peligro su vida, su salud ni su seguridad.', en: 'You have the right to buy things that don’t endanger your life, health or safety.' },
+    { es: 'Tiene derecho a que lo que compra no ponga en peligro su vida, su salud ni su seguridad.', en: 'You have the right to buy things that don’t endanger your life, health or safety.', de: 'Sie haben das Recht, dass das, was Sie kaufen, weder Ihr Leben noch Ihre Gesundheit oder Sicherheit gefährdet.' },
     { es: 'Le toca información clara y en español: precio, calidad, peso, ingredientes y riesgos.', en: 'You get clear information in Spanish: price, quality, weight, ingredients and risks.' },
     { es: 'Si le vendieron algo malo sin avisarle, usted escoge: devolverlo con su dinero, una rebaja o que se lo cambien.', en: 'If you were sold something faulty without warning, you choose: return it for your money, a discount, or a replacement.' },
     { es: 'En garantía, la reparación es gratis; si no queda bien, puede pedir cambio, rebaja o devolución.', en: 'Under warranty, repairs are free; if it isn’t fixed properly, you can ask for a replacement, discount or refund.' },

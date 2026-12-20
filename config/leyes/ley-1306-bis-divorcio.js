@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-1306-bis-divorcio',
   number: '1306-bis',
   kind: 'ley',
-  short: { es: 'Ley de Divorcio', en: 'Divorce Law' },
+  short: { es: 'Ley de Divorcio', en: 'Divorce Law', de: 'Scheidungsgesetz' },
   official: 'Ley núm. 1306-bis sobre Divorcio',
   date: null,
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 1306-bis de Divorcio explicada fácil: mutuo acuerdo, causas, los hijos, la pensión y el plazo de dos meses para pronunciar el divorcio.',
     en: 'Law 1306-bis, the Dominican Divorce Law, made simple: mutual consent, grounds, children, support and the two-month deadline to register the divorce.',
+    de: 'Die Ley 1306-bis, das dominikanische Scheidungsgesetz, einfach erklärt: Einvernehmen, Gründe, Kinder, Unterhalt und die Frist von zwei Monaten zur Eintragung.',
   },
   intro: {
     es: 'La Ley 1306-bis dice cómo se termina un matrimonio por divorcio en la República Dominicana. Explica cuándo la pareja se puede divorciar de acuerdo, cuándo uno solo puede pedirlo por una causa, y qué hay que hacer después de la sentencia para que el divorcio quede escrito en el registro civil.',
     en: 'Law 1306-bis sets out how a marriage ends by divorce in the Dominican Republic. It explains when a couple can divorce by agreement, when one spouse alone can ask for it on a ground, and what must be done after the judgment so the divorce is written into the civil register.',
   },
   rights: [
-    { es: 'Puede divorciarse de acuerdo con su pareja, o pedir el divorcio solo por una causa que la ley reconoce.', en: 'You can divorce by agreement with your spouse, or ask for it alone for a cause the law recognises.' },
+    { es: 'Puede divorciarse de acuerdo con su pareja, o pedir el divorcio solo por una causa que la ley reconoce.', en: 'You can divorce by agreement with your spouse, or ask for it alone for a cause the law recognises.', de: 'Sie können sich im Einvernehmen mit Ihrem Partner scheiden lassen oder die Scheidung allein aus einem gesetzlich anerkannten Grund beantragen.' },
     { es: 'Si se casaron sin separación de bienes, lo que compraron juntos se reparte por mitad, salvo que acuerden otra cosa.', en: 'If you married without separate property, what you bought together is split in half, unless you agree otherwise.' },
     { es: 'La pensión de los hijos que fija la sentencia de divorcio tiene la misma fuerza que la de un juez de paz o de niños.', en: 'Child support set in the divorce judgment has the same force as one set by a justice of the peace or a children’s judge.' },
     { es: 'Si no le pagan la manutención, puede ir al juzgado de paz para que se aplique la pena.', en: 'If child support isn’t paid, you can go to the justice of the peace so the penalty is applied.' },

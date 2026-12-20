@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-491-06-aviacion-civil',
   number: '491-06',
   kind: 'ley',
-  short: { es: 'Ley de Aviación Civil (IDAC y JAC)', en: 'Civil Aviation Law (IDAC and JAC)' },
+  short: { es: 'Ley de Aviación Civil (IDAC y JAC)', en: 'Civil Aviation Law (IDAC and JAC)', de: 'Gesetz über die Zivilluftfahrt (IDAC und JAC)' },
   official: 'Ley núm. 491-06 de Aviación Civil de la República Dominicana',
   date: '2006-12-22',
   gaceta: 'G. O. núm. 10399',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 491-06 de aviación civil explicada fácil: el IDAC, la Junta de Aviación Civil, su equipaje, los daños en un vuelo y dónde quejarse.',
     en: 'Civil Aviation Law 491-06 made simple: IDAC, the Civil Aviation Board, your luggage, harm on a flight and where to complain.',
+    de: 'Die Ley 491-06 über Zivilluftfahrt einfach erklärt: das IDAC, die Junta de Aviación Civil, Ihr Gepäck, Schäden auf einem Flug und wo Sie sich beschweren.',
   },
   intro: {
     es: 'Esta ley pone las reglas de los aviones, los aeropuertos y las líneas aéreas en el país. Creó el IDAC, que cuida la seguridad de los vuelos, y le dio a la Junta de Aviación Civil (JAC) el trabajo de manejar la parte de negocio: permisos, rutas y tarifas. Para usted, que viaja, dice quién responde si le pasa algo a usted o a su maleta, y dónde puede quejarse.',
     en: 'This law sets the rules for aircraft, airports and airlines in the country. It created IDAC, which looks after flight safety, and gave the Junta de Aviación Civil (JAC, Civil Aviation Board) the business side: permits, routes and fares. For you as a traveller, it says who answers if something happens to you or your suitcase, and where you can complain.',
   },
   rights: [
-    { es: 'Si se pierde, se daña o se atrasa la maleta que usted entregó, la línea aérea tiene que pagarle el daño.', en: 'If the bag you checked is lost, damaged or delayed, the airline must pay for the harm.' },
+    { es: 'Si se pierde, se daña o se atrasa la maleta que usted entregó, la línea aérea tiene que pagarle el daño.', en: 'If the bag you checked is lost, damaged or delayed, the airline must pay for the harm.', de: 'Wenn Ihr aufgegebener Koffer verloren geht, beschädigt wird oder verspätet ankommt, muss die Fluggesellschaft den Schaden ersetzen.' },
     { es: 'Si usted sufre una lesión por causa del viaje, la línea aérea tiene que indemnizarle.', en: 'If you are injured because of the trip, the airline must compensate you.' },
     { es: 'Las líneas aéreas tienen que publicar sus horarios, vuelos y tarifas para que usted los conozca.', en: 'Airlines must publish their schedules, flights and fares for you to see.' },
     { es: 'Puede presentar una queja por escrito ante el director del IDAC si alguien viola esta ley.', en: 'You can file a written complaint with IDAC’s director if someone breaks this law.' },

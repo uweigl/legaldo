@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-202-04-areas-protegidas',
   number: '202-04',
   kind: 'ley',
-  short: { es: 'Ley de Áreas Protegidas', en: 'Protected Areas Law' },
+  short: { es: 'Ley de Áreas Protegidas', en: 'Protected Areas Law', de: 'Gesetz über Schutzgebiete' },
   official: 'Ley núm. 202-04, Ley Sectorial de Áreas Protegidas',
   date: '2004-07-30',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 202-04 de áreas protegidas explicada fácil: parques nacionales, qué no se puede hacer en ellos, multas y qué pasa con su terreno.',
     en: 'Law 202-04 on protected areas made simple: national parks, what you may not do there, fines and what happens to your land.',
+    de: 'Die Ley 202-04 über Schutzgebiete einfach erklärt: Nationalparks, was dort verboten ist, Bußgelder und was mit Ihrem Grundstück geschieht.',
   },
   intro: {
     es: 'La Ley 202-04 organiza los parques nacionales, reservas y demás áreas protegidas del país, que juntos forman el Sistema Nacional de Áreas Protegidas. Dice qué se puede y qué no se puede hacer dentro de ellos, quién los cuida y qué pasa con quien los daña. Le interesa mucho si tiene conuco, finca o ganado cerca de una loma, un río o una costa protegida.',
     en: 'Law 202-04 organises the country\'s national parks, reserves and other protected areas, which together form the National System of Protected Areas. It says what may and may not be done inside them, who looks after them and what happens to whoever damages them. It matters a great deal if you farm or keep cattle near a protected mountain, river or coast.',
   },
   rights: [
-    { es: 'Si tiene título inscrito antes del 18 de agosto de 2000, la ley reconoce su propiedad dentro del área protegida.', en: 'If your title was registered before 18 August 2000, the law recognises your property inside the protected area.' },
+    { es: 'Si tiene título inscrito antes del 18 de agosto de 2000, la ley reconoce su propiedad dentro del área protegida.', en: 'If your title was registered before 18 August 2000, the law recognises your property inside the protected area.', de: 'Wurde Ihr Titel vor dem 18. August 2000 eingetragen, erkennt das Gesetz Ihr Eigentum im Schutzgebiet an.' },
     { es: 'Si el Estado necesita su terreno privado y no hay acuerdo, tiene que expropiarlo.', en: 'If the State needs your private land and there is no agreement, it has to expropriate it.' },
     { es: 'Puede pedir que su finca sea reserva privada y recibir incentivos, como que le paguen por cuidar el bosque y el agua.', en: 'You can ask for your farm to become a private reserve and get incentives, like being paid to care for the forest and water.' },
     { es: 'Su comunidad o su asociación pueden participar en el manejo de un área protegida y en sus beneficios, como el ecoturismo.', en: 'Your community or association can take part in managing a protected area and in its benefits, like ecotourism.' },

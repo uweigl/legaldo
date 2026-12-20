@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-65-00-derecho-de-autor',
   number: '65-00',
   kind: 'ley',
-  short: { es: 'Ley de Derecho de Autor', en: 'Copyright Law' },
+  short: { es: 'Ley de Derecho de Autor', en: 'Copyright Law', de: 'Urheberrechtsgesetz' },
   official: 'Ley núm. 65-00 sobre Derecho de Autor',
   date: '2000-08-21',
   gaceta: 'G. O. núm. 10056',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 65-00 de Derecho de Autor explicada fácil: quién es dueño de una canción, una foto o un programa, cuánto dura y qué hacer en ONDA.',
     en: 'Law 65-00 on copyright, made simple: who owns a song, a photo or a program, how long it lasts and what to do at ONDA.',
+    de: 'Die Ley 65-00 über Urheberrecht einfach erklärt: wem ein Lied, ein Foto oder ein Programm gehört, wie lange das Recht gilt und was Sie bei der ONDA tun.',
   },
   intro: {
     es: 'Esta ley protege lo que una persona crea: una canción, un libro, una foto, un dibujo, un programa de computadora. Dice quién es el dueño, qué puede hacer con su obra y por cuánto tiempo. También importa a negocios como colmados, salones y colmadones que ponen música para sus clientes. La oficina encargada es la ONDA, la Oficina Nacional de Derecho de Autor.',
     en: 'This law protects what a person creates: a song, a book, a photo, a drawing, a computer program. It says who owns it, what the owner can do with the work and for how long. It also matters to businesses such as stores, salons and bars that play music for customers. The office in charge is ONDA, the National Copyright Office.',
   },
   rights: [
-    { es: 'Su canción, su libro, su foto o su dibujo es suyo desde que lo crea, aunque no lo registre.', en: 'Your song, book, photo or drawing is yours from the moment you create it, even without registering it.' },
+    { es: 'Su canción, su libro, su foto o su dibujo es suyo desde que lo crea, aunque no lo registre.', en: 'Your song, book, photo or drawing is yours from the moment you create it, even without registering it.', de: 'Ihr Lied, Ihr Buch, Ihr Foto oder Ihre Zeichnung gehört Ihnen ab dem Moment, in dem Sie es schaffen, auch ohne Registrierung.' },
     { es: 'Puede registrar su obra en la ONDA. Es voluntario, pero sirve de prueba si hay pleito.', en: 'You can register your work with ONDA. It is voluntary, but it serves as proof if there is a dispute.' },
     { es: 'Siempre tiene derecho a que digan que la obra es suya y a que no la deformen.', en: 'You always have the right to be named as the author and to stop your work being distorted.' },
     { es: 'Usted decide quién copia, vende o pone su obra al público. Ese derecho dura toda su vida y setenta años más para sus herederos.', en: 'You decide who copies, sells or plays your work in public. That right lasts your whole life and seventy more years for your heirs.' },

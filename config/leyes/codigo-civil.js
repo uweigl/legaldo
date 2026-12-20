@@ -3,7 +3,7 @@ module.exports = {
   id: 'codigo-civil',
   number: null,
   kind: 'codigo',
-  short: { es: 'Código Civil', en: 'Civil Code' },
+  short: { es: 'Código Civil', en: 'Civil Code', de: 'Zivilgesetzbuch' },
   official: 'Código Civil de la República Dominicana',
   date: null,
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'El Código Civil dominicano explicado fácil: contratos, compraventa, propiedad, linderos, herencia, testamento, bienes del matrimonio y daños.',
     en: 'The Dominican Civil Code in plain words: contracts, sales, property, boundaries, inheritance, wills, marital property and damages.',
+    de: 'Das dominikanische Zivilgesetzbuch einfach erklärt: Verträge, Kauf, Eigentum, Grenzen, Erbe, Testament, eheliches Vermögen und Schäden.',
   },
   intro: {
     es: 'El Código Civil es la ley de la vida diaria entre particulares: cómo se hace un contrato, qué es ser dueño, qué pasa con los bienes cuando alguien muere, cómo se reparten los bienes de un matrimonio y quién paga cuando uno le causa un daño a otro. Aquí le explicamos las partes que más se encuentran en la vida.',
     en: 'The Civil Code is the law of everyday life between private people: how a contract is made, what owning something means, what happens to property when someone dies, how a married couple\'s property is shared, and who pays when one person harms another. Here we explain the parts people meet most often.',
   },
   rights: [
-    { es: 'Nadie le puede quitar su propiedad, salvo por utilidad pública y pagándole una justa indemnización.', en: 'Nobody can take your property, except for public use and with fair compensation.' },
+    { es: 'Nadie le puede quitar su propiedad, salvo por utilidad pública y pagándole una justa indemnización.', en: 'Nobody can take your property, except for public use and with fair compensation.', de: 'Niemand darf Ihnen Ihr Eigentum nehmen, außer für das Gemeinwohl und gegen eine gerechte Entschädigung.' },
     { es: 'Lo que su tierra produce, la cosecha y las crías, es suyo.', en: 'What your land produces, the harvest and the young animals, is yours.' },
     { es: 'Si su finca queda encerrada, sin salida al camino, puede reclamar un paso por el terreno del vecino, pagando el daño que cause.', en: 'If your farm is shut in with no way out to the road, you can claim a path across a neighbour’s land, paying for the harm it causes.' },
     { es: 'Los hijos heredan a sus padres por partes iguales: hembras o varones, mayores o menores, de cualquier matrimonio.', en: 'Children inherit from their parents in equal shares: girls or boys, older or younger, from any marriage.' },

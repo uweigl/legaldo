@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-158-01-turismo',
   number: '158-01',
   kind: 'ley',
-  short: { es: 'Ley de Incentivo al Turismo (CONFOTUR)', en: 'Tourism Incentives Law (CONFOTUR)' },
+  short: { es: 'Ley de Incentivo al Turismo (CONFOTUR)', en: 'Tourism Incentives Law (CONFOTUR)', de: 'Gesetz zur Tourismusförderung (CONFOTUR)' },
   official: 'Ley núm. 158-01 que establece la Ley de Fomento al Desarrollo Turístico para los polos de escaso desarrollo y nuevos polos en provincias y localidades de gran potencialidad, y crea el Fondo Oficial de Promoción Turística',
   date: '2001-10-09',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 158-01 de turismo (CONFOTUR) explicada fácil: qué proyectos califican, qué impuestos no pagan, por cuántos años y cómo se pide.',
     en: 'Law 158-01 on tourism incentives (CONFOTUR) made simple: which projects qualify, which taxes are exempt, for how long and how to apply.',
+    de: 'Die Ley 158-01 zur Tourismusförderung (CONFOTUR) einfach erklärt: welche Projekte gelten, welche Steuern entfallen, wie lange und wie Sie es beantragen.',
   },
   intro: {
     es: 'Esta ley da beneficios de impuestos a quien invierte en turismo en la República Dominicana: hoteles, parques, restaurantes, marinas, campos de golf y negocios pequeños que viven del turista. Al principio era solo para ciertas zonas con poco desarrollo; desde 2013 vale para todo el país. La aplica un consejo llamado CONFOTUR.',
     en: 'This law gives tax benefits to those who invest in tourism in the Dominican Republic: hotels, parks, restaurants, marinas, golf courses and small businesses that live off tourists. At first it covered only certain underdeveloped areas; since 2013 it applies to the whole country. It is applied by a council called CONFOTUR.',
   },
   rights: [
-    { es: 'Si invierte en turismo (un hotel, un restaurante, una marina o una pyme que vive del turista), puede pedir que lo liberen de impuestos.', en: 'If you invest in tourism (a hotel, a restaurant, a marina or a small business that lives off tourists), you can ask to be freed from taxes.' },
+    { es: 'Si invierte en turismo (un hotel, un restaurante, una marina o una pyme que vive del turista), puede pedir que lo liberen de impuestos.', en: 'If you invest in tourism (a hotel, a restaurant, a marina or a small business that lives off tourists), you can ask to be freed from taxes.', de: 'Wenn Sie in den Tourismus investieren (ein Hotel, ein Restaurant, eine Marina oder ein kleiner Betrieb, der von Touristen lebt), können Sie eine Steuerbefreiung beantragen.' },
     { es: 'Un proyecto aprobado no paga el impuesto sobre la renta por 15 años, contados desde que se termina de construir y equipar.', en: 'An approved project pays no income tax for 15 years, counted from when it is finished and equipped.' },
     { es: 'Mientras dure la exención, nadie le puede poner impuestos o tasas nuevas al proyecto.', en: 'While the exemption lasts, nobody can put new taxes or fees on the project.' },
     { es: 'El CONFOTUR tiene 60 días en total para aprobar o rechazar su solicitud, y debe dar sus razones.', en: 'CONFOTUR has 60 days in total to approve or reject your application, and must give its reasons.' },

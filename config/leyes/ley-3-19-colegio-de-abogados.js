@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-3-19-colegio-de-abogados',
   number: '3-19',
   kind: 'ley',
-  short: { es: 'Ley del Colegio de Abogados', en: 'Bar Association Law' },
+  short: { es: 'Ley del Colegio de Abogados', en: 'Bar Association Law', de: 'Gesetz über die Anwaltskammer' },
   official: 'Ley núm. 3-19 que crea el Colegio de Abogados de la República Dominicana',
   date: '2019-01-24',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 3-19 del Colegio de Abogados (CARD) explicada fácil: quién puede ejercer, cómo saber si un abogado es real y cómo poner una queja.',
     en: 'Law 3-19 on the Dominican Bar (CARD) in plain words: who may practise, how to tell a lawyer is real and how to file a complaint.',
+    de: 'Die Ley 3-19 über die Anwaltskammer (CARD) einfach erklärt: wer als Anwalt arbeiten darf, wie Sie echte Anwälte erkennen und wie Sie sich beschweren.',
   },
   intro: {
     es: 'La Ley 3-19 crea el Colegio de Abogados de la República Dominicana (CARD) y fija quién puede trabajar como abogado en el país. Todo abogado que ejerza tiene que estar inscrito en el Colegio, y el Colegio tiene tribunales que castigan a los abogados que faltan a la ética.',
     en: 'Law 3-19 creates the Bar Association of the Dominican Republic (CARD) and sets who may work as a lawyer in the country. Every practising lawyer must be registered with the Bar, and the Bar has tribunals that sanction lawyers who breach ethics.',
   },
   rights: [
-    { es: 'Puede pedirle a cualquier abogado su carnet vigente del Colegio; los jueces solo aceptan abogados con carnet.', en: 'You can ask any lawyer for their current Bar card; judges only accept lawyers with one.' },
+    { es: 'Puede pedirle a cualquier abogado su carnet vigente del Colegio; los jueces solo aceptan abogados con carnet.', en: 'You can ask any lawyer for their current Bar card; judges only accept lawyers with one.', de: 'Sie können jeden Anwalt nach seinem gültigen Kammerausweis fragen; Gerichte lassen nur Anwälte mit Ausweis zu.' },
     { es: 'Si un abogado le falla, puede poner una queja ante el Colegio de Abogados.', en: 'If a lawyer lets you down, you can file a complaint with the Bar Association.' },
     { es: 'El abogado le debe a su cliente conocimiento, cuidado, prudencia, lealtad y honor.', en: 'A lawyer owes the client knowledge, care, prudence, loyalty and honour in their work.' },
     { es: 'El Colegio debe tener un servicio gratis de ayuda y defensa para personas de pocos recursos.', en: 'The Bar must run a free help and defence service for people with little money.' },

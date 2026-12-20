@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-12-06-salud-mental',
   number: '12-06',
   kind: 'ley',
-  short: { es: 'Ley de Salud Mental', en: 'Mental Health Act' },
+  short: { es: 'Ley de Salud Mental', en: 'Mental Health Act', de: 'Gesetz über psychische Gesundheit' },
   official: 'Ley núm. 12-06 sobre Salud Mental',
   date: '2006-02-03',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 12-06 de Salud Mental explicada fácil: su derecho a la mejor atención disponible, el 10 de octubre y la reforma que estudia el Senado.',
     en: 'Law 12-06, the Dominican Mental Health Act, made simple: your right to the best available care, 10 October and the reform before the Senate.',
+    de: 'Die Ley 12-06 über psychische Gesundheit einfach erklärt: Ihr Recht auf die beste verfügbare Versorgung, der 10. Oktober und die Reform im Senat.',
   },
   intro: {
     es: 'La Ley 12-06 es la ley de salud mental del país. Su objetivo es proteger el derecho de toda persona a la mejor atención disponible cuando su mente o sus emociones necesitan ayuda. En 2026 el Senado estudia una ley nueva que la cambiaría, pero mientras no se apruebe, esta es la que rige.',
     en: 'Law 12-06 is the country\'s mental health law. Its aim is to protect everyone\'s right to the best available care when their mind or emotions need help. In 2026 the Senate is studying a new law that would replace it, but until that is passed, this is the law in force.',
   },
   rights: [
-    { es: 'Tiene derecho a la mejor atención disponible cuando su mente o sus emociones necesitan ayuda.', en: 'You have the right to the best care available when your mind or emotions need help.' },
+    { es: 'Tiene derecho a la mejor atención disponible cuando su mente o sus emociones necesitan ayuda.', en: 'You have the right to the best care available when your mind or emotions need help.', de: 'Sie haben das Recht auf die beste verfügbare Versorgung, wenn Ihre Seele oder Ihre Gefühle Hilfe brauchen.' },
     { es: 'Puede buscar ayuda en un hospital o en el centro de salud de su zona, igual que para cualquier otra enfermedad.', en: 'You can seek help at a hospital or your local health centre, just as for any other illness.' },
     { es: 'Si le niegan la atención o lo tratan mal por su condición, un abogado de Juris puede orientarle sobre sus derechos.', en: 'If you are refused care or treated badly because of your condition, a Juris lawyer can advise you on your rights.' },
   ],

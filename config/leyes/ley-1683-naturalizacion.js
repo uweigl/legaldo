@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-1683-naturalizacion",
   number: "1683",
   kind: "ley",
-  short: { es: "Ley 1683 sobre Naturalización", en: "Law 1683 on Naturalisation" },
+  short: { es: "Ley 1683 sobre Naturalización", en: "Law 1683 on Naturalisation", de: 'Ley 1683 über die Einbürgerung' },
   official: "Ley núm. 1683 sobre Naturalización",
   date: "1948-04-16",
   gaceta: "G. O. núm. 6782",
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 1683 sobre Naturalización explicada fácil: cómo un extranjero se hace dominicano, cuánto tiempo de residencia, papeles, examen y juramento.",
     en: "Dominican Law 1683 on Naturalisation in plain words: how a foreigner becomes Dominican, residence time, documents, the exam and the oath.",
+    de: 'Die dominikanische Ley 1683 über die Einbürgerung einfach erklärt: wie ein Ausländer Dominikaner wird, Aufenthaltsdauer, Papiere, Prüfung und Eid.',
   },
   intro: {
     es: "La Ley 1683, de 1948, es la ley que dice cómo una persona extranjera puede hacerse dominicana. Hoy el trámite se hace ante el Ministerio de Interior y Policía, que revisa los papeles, hace un examen de cultura general dominicana y, si el Presidente concede la naturalización por decreto, toma el juramento.",
     en: "Law 1683 of 1948 is the law that says how a foreign person can become Dominican. Today the process is handled by the Ministry of the Interior and Police, which reviews the papers, gives a general knowledge exam on Dominican culture and, if the President grants naturalisation by decree, administers the oath.",
   },
   rights: [
-    { es: 'Si es extranjero mayor de edad y cumple el tiempo de residencia, puede pedir hacerse dominicano.', en: 'If you are a foreign adult and meet the residence time, you can apply to become Dominican.' },
+    { es: 'Si es extranjero mayor de edad y cumple el tiempo de residencia, puede pedir hacerse dominicano.', en: 'If you are a foreign adult and meet the residence time, you can apply to become Dominican.', de: 'Wenn Sie volljährige Ausländerin oder volljähriger Ausländer sind und die Aufenthaltsdauer erfüllen, können Sie die Einbürgerung beantragen.' },
     { es: 'Si está casado con una persona dominicana, puede pedir la naturalización con seis meses de residencia.', en: 'If you are married to a Dominican, you can apply for naturalisation after six months of residence.' },
     { es: 'Si ya es residente permanente, puede optar por naturalizarse después de dos años seguidos de residencia permanente.', en: 'If you are already a permanent resident, you can apply after two years in a row of permanent residence.' },
     { es: 'Sus hijos menores de 18 años y solteros se hacen dominicanos cuando usted se naturaliza, si tiene la guarda.', en: 'Your unmarried children under 18 become Dominican when you naturalise, if you have custody.' },

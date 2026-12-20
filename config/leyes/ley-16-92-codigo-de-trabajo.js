@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-16-92-codigo-de-trabajo',
   number: '16-92',
   kind: 'ley',
-  short: { es: 'Código de Trabajo', en: 'Labour Code' },
+  short: { es: 'Código de Trabajo', en: 'Labour Code', de: 'Arbeitsgesetzbuch' },
   official: 'Ley núm. 16-92 que aprueba el Código de Trabajo de la República Dominicana',
   date: '1992-05-29',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 16-92, Código de Trabajo, explicada fácil: contrato, horario, vacaciones, salario de Navidad, desahucio, despido y prestaciones.',
     en: 'Law 16-92, the Dominican Labour Code, made simple: contract, hours, holidays, Christmas pay, notice, dismissal and severance.',
+    de: 'Die Ley 16-92, das dominikanische Arbeitsgesetzbuch, einfach erklärt: Vertrag, Arbeitszeit, Urlaub, Weihnachtsgeld, Kündigung, Entlassung und Abfindung.',
   },
   intro: {
     es: 'El Código de Trabajo es la ley que pone las reglas entre el patrón y la persona que trabaja para él. Dice cuántas horas se trabaja, cuántos días de vacaciones le tocan, cuándo se paga el doble sueldo y qué le deben si lo botan. Vale para el que trabaja en una oficina, en un colmado o en una finca.',
     en: 'The Labour Code is the law that sets the rules between an employer and the people who work for them. It says how many hours you work, how many days of holiday you get, when the Christmas salary is paid and what you are owed if you are let go. It covers office workers, shop workers and farm workers alike.',
   },
   rights: [
-    { es: 'Aunque no haya firmado nada, si trabaja para alguien bajo sus órdenes y cobra, ya tiene contrato de trabajo.', en: 'Even if you signed nothing, if you work for someone under their orders and get paid, you already have an employment contract.' },
+    { es: 'Aunque no haya firmado nada, si trabaja para alguien bajo sus órdenes y cobra, ya tiene contrato de trabajo.', en: 'Even if you signed nothing, if you work for someone under their orders and get paid, you already have an employment contract.', de: 'Auch wenn Sie nichts unterschrieben haben: Wenn Sie für jemanden nach dessen Anweisungen arbeiten und bezahlt werden, haben Sie bereits einen Arbeitsvertrag.' },
     { es: 'Le toca un descanso de 36 horas seguidas cada semana, y la jornada no pasa de 8 horas al día ni 44 a la semana.', en: 'You get 36 hours of rest in a row each week, and the working day may not exceed 8 hours a day or 44 a week.' },
     { es: 'Le tocan 14 días laborables de vacaciones pagadas después de un año con el mismo patrón, y 18 después de cinco años.', en: 'You get 14 paid working days of holiday after one year with the same employer, and 18 after five years.' },
     { es: 'Le toca el doble sueldo a más tardar el 20 de diciembre, aunque no haya trabajado el año completo.', en: 'You get the Christmas salary by 20 December at the latest, even if you did not work the whole year.' },

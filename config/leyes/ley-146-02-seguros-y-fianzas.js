@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-146-02-seguros-y-fianzas',
   number: '146-02',
   kind: 'ley',
-  short: { es: 'Ley sobre Seguros y Fianzas', en: 'Insurance and Bonds Law' },
+  short: { es: 'Ley sobre Seguros y Fianzas', en: 'Insurance and Bonds Law', de: 'Versicherungs- und Bürgschaftsgesetz' },
   official: 'Ley núm. 146-02 sobre Seguros y Fianzas de la República Dominicana',
   date: '2002-09-09',
   gaceta: null,
@@ -13,13 +13,14 @@ module.exports = {
   summary: {
     es: 'La Ley 146-02 de Seguros y Fianzas explicada fácil: el seguro de ley del vehículo, qué cubre, cómo reclamar y la Superintendencia de Seguros.',
     en: 'Law 146-02 on Insurance and Bonds made simple: compulsory vehicle insurance, what it covers, how to claim and the Superintendency of Insurance.',
+    de: 'Die Ley 146-02 über Versicherungen und Bürgschaften einfach erklärt: die Kfz-Pflichtversicherung, was sie deckt, wie Sie Ansprüche stellen, die Aufsicht.',
   },
   intro: {
     es: 'La Ley 146-02 regula los seguros, los reaseguros y las fianzas en el país, y a las compañías que los venden. La vigila la Superintendencia de Seguros. Para la mayoría de la gente, donde más se siente es en el seguro del vehículo, el que todo el mundo llama "seguro de ley", que la Ley 63-17 de tránsito hace obligatorio.',
     en: 'Law 146-02 regulates insurance, reinsurance and bonds in the country, and the companies that sell them. The Superintendency of Insurance oversees it. For most people, where it matters most is vehicle insurance, what everyone calls the "seguro de ley" (legal minimum insurance), which transit Law 63-17 makes compulsory.',
   },
   rights: [
-    { es: 'Si alguien con seguro de ley le choca o le hiere, el seguro de ese vehículo cubre sus daños y lesiones.', en: 'If someone with compulsory insurance hits you or injures you, that vehicle’s insurance covers your damage and injuries.' },
+    { es: 'Si alguien con seguro de ley le choca o le hiere, el seguro de ese vehículo cubre sus daños y lesiones.', en: 'If someone with compulsory insurance hits you or injures you, that vehicle’s insurance covers your damage and injuries.', de: 'Wenn jemand mit Pflichtversicherung Sie anfährt oder verletzt, deckt die Versicherung dieses Fahrzeugs Ihre Schäden und Verletzungen.' },
     { es: 'Cuando la aseguradora acepta su reclamo y acuerdan el monto, tiene que pagarle en no más de 60 días.', en: 'Once the insurer accepts your claim and the amount is agreed, it must pay you within 60 days.' },
     { es: 'Si la aseguradora no le contesta o no se ponen de acuerdo, puede ir a la Superintendencia de Seguros para que les ayude a llegar a un acuerdo.', en: 'If the insurer doesn’t answer or you can’t agree, you can go to the Insurance Superintendency to help you reach an agreement.' },
     { es: 'Si un tribunal condena al conductor y obliga a la aseguradora, la víctima cobra primero de la póliza, hasta su límite.', en: 'If a court rules against the driver and binds the insurer, the victim is paid first from the policy, up to its limit.' },

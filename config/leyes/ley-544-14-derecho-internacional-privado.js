@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-544-14-derecho-internacional-privado',
   number: '544-14',
   kind: 'ley',
-  short: { es: 'Ley de Derecho Internacional Privado', en: 'Private International Law Act' },
+  short: { es: 'Ley de Derecho Internacional Privado', en: 'Private International Law Act', de: 'Gesetz über internationales Privatrecht' },
   official: 'Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana',
   date: '2014-12-05',
   gaceta: null,
@@ -14,13 +14,14 @@ module.exports = {
   summary: {
     es: 'La Ley 544-14 explicada fácil: qué ley y qué juez valen cuando su caso toca dos países: bodas, herencias, divorcios y sentencias de afuera.',
     en: 'Law 544-14 made simple: which law and which court apply when your case touches two countries: weddings, inheritances, divorces and foreign judgments.',
+    de: 'Die Ley 544-14 einfach erklärt: welches Recht und Gericht gilt, wenn Ihr Fall zwei Länder betrifft: Hochzeiten, Erbschaften, Scheidungen, ausländische Urteile.',
   },
   intro: {
     es: 'Millones de dominicanos viven con un pie aquí y otro afuera. Se casan en Nueva York, compran una casa en Moca o heredan de un tío en Madrid. Cuando un caso toca dos países, esta ley contesta tres preguntas: qué juez lo puede conocer, qué ley se aplica y cómo vale aquí una sentencia de afuera.',
     en: 'Millions of Dominicans live with one foot here and one abroad. They marry in New York, buy a house in Moca or inherit from an uncle in Madrid. When a case touches two countries, this law answers three questions: which court may hear it, which law applies, and how a foreign judgment takes effect here.',
   },
   rights: [
-    { es: 'Si usted es extranjero o vive fuera, puede ir a los tribunales dominicanos igual que un dominicano.', en: 'If you are a foreigner or live abroad, you can go to the Dominican courts just like a Dominican.' },
+    { es: 'Si usted es extranjero o vive fuera, puede ir a los tribunales dominicanos igual que un dominicano.', en: 'If you are a foreigner or live abroad, you can go to the Dominican courts just like a Dominican.', de: 'Wenn Sie Ausländer sind oder im Ausland leben, können Sie sich genauso an dominikanische Gerichte wenden wie Dominikaner.' },
     { es: 'No le pueden pedir una fianza o depósito solo por ser extranjero o por no vivir en el país.', en: 'They cannot ask you for a bond or deposit just for being a foreigner or for not living in the country.' },
     { es: 'Su boda en el extranjero vale aquí si fue válida en el lugar donde se casó.', en: 'Your wedding abroad is valid here if it was valid where you married.' },
     { es: 'Una sentencia de otro país puede valer aquí, con un trámite que se llama exequátur.', en: 'A judgment from another country can take effect here, through a procedure called exequátur.' },

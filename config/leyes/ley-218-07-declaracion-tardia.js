@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-218-07-declaracion-tardia',
   number: '218-07',
   kind: 'ley',
-  short: { es: 'Ley de Amnistía de Declaración Tardía de Nacimiento', en: 'Late Birth Registration Amnesty Law' },
+  short: { es: 'Ley de Amnistía de Declaración Tardía de Nacimiento', en: 'Late Birth Registration Amnesty Law', de: 'Amnestiegesetz für die verspätete Geburtsanmeldung' },
   official: 'Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento',
   date: null,
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 218-07 de amnistía de declaración tardía explicada fácil: qué hizo por los niños sin acta y cómo se declara hoy a quien nunca fue declarado.',
     en: 'Law 218-07, the late birth registration amnesty, made simple: what it did for children without a birth record and how to register someone today.',
+    de: 'Die Ley 218-07, die Amnestie für verspätete Geburtsanmeldung, einfach erklärt: was sie für Kinder ohne Geburtsurkunde tat und wie man heute jemanden anmeldet.',
   },
   intro: {
     es: 'En el campo hay muchos niños, y también adultos, que nunca fueron declarados: no tienen acta de nacimiento. Sin acta no hay cédula, y sin cédula cuesta ir a la escuela, cobrar, casarse o votar. En 2007 el Congreso aprobó esta ley para abrir, por un tiempo, un camino más fácil y gratis para declarar a los niños que se habían quedado sin acta.',
     en: 'In the countryside many children, and adults too, were never registered: they have no birth certificate. Without it there is no cédula (ID card), and without a cédula it is hard to go to school, get paid, marry or vote. In 2007 Congress passed this law to open, for a limited time, an easier and free way to register children who had been left without a birth record.',
   },
   rights: [
-    { es: 'Aunque la amnistía de esta ley se acabó, el derecho a ser declarado no se pierde.', en: 'Although this law’s amnesty has ended, the right to be registered is never lost.' },
+    { es: 'Aunque la amnistía de esta ley se acabó, el derecho a ser declarado no se pierde.', en: 'Although this law’s amnesty has ended, the right to be registered is never lost.', de: 'Auch wenn die Amnestie dieses Gesetzes vorbei ist: Das Recht, angemeldet zu werden, geht nie verloren.' },
     { es: 'Hoy, por la Ley 4-23, todo nacimiento en el país se registra sin costo.', en: 'Today, under Law 4-23, every birth in the country is registered free of charge.' },
     { es: 'Las copias del acta no dicen si la declaración fue a tiempo o tardía.', en: 'Copies of the birth record don’t say whether it was registered on time or late.' },
     { es: 'Si es adulto y nunca lo declararon, la Ley 4-23 tiene un camino para usted, aunque sus padres hayan muerto.', en: 'If you are an adult who was never registered, Law 4-23 has a path for you, even if your parents have died.' },

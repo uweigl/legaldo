@@ -6,7 +6,7 @@ module.exports = {
   id: 'ley-311-14-declaracion-jurada',
   number: '311-14',
   kind: 'ley',
-  short: { es: 'Ley de Declaración Jurada de Patrimonio', en: 'Public Officials’ Asset Declaration Law' },
+  short: { es: 'Ley de Declaración Jurada de Patrimonio', en: 'Public Officials’ Asset Declaration Law', de: 'Gesetz über die Vermögenserklärung von Amtsträgern' },
   official: 'Ley núm. 311-14 que instituye el Sistema Nacional Autorizado y Uniforme de Declaraciones Juradas de Patrimonio de los Funcionarios y Servidores Públicos',
   date: null,
   gaceta: null,
@@ -21,13 +21,14 @@ module.exports = {
   summary: {
     es: 'La Ley 311-14 de declaración jurada de patrimonio explicada fácil: qué funcionarios declaran sus bienes, plazos, la Cámara de Cuentas y las sanciones.',
     en: 'Law 311-14 on asset declarations made simple: which officials declare their assets, deadlines, the Cámara de Cuentas and the penalties.',
+    de: 'Die Ley 311-14 über Vermögenserklärungen einfach erklärt: welche Amtsträger ihr Vermögen offenlegen, Fristen, die Cámara de Cuentas und die Strafen.',
   },
   intro: {
     es: 'Esta ley obliga a los funcionarios públicos de cierto nivel a decir, bajo juramento, qué tienen cuando entran al cargo y qué tienen cuando salen. Así el pueblo puede comparar. La Constitución ya manda que el funcionario pruebe siempre de dónde salieron sus bienes; esta ley dice cómo, cuándo y ante quién.',
     en: 'This law requires public officials above a certain level to state, under oath, what they own when they take office and what they own when they leave. That way the public can compare. The Constitution already requires officials to always prove where their assets came from; this law says how, when and before whom.',
   },
   rights: [
-    { es: 'Puede ver en la página de la Cámara de Cuentas lo que declararon los funcionarios, menos la parte confidencial.', en: 'You can see what officials declared on the Chamber of Accounts website, except the confidential part.' },
+    { es: 'Puede ver en la página de la Cámara de Cuentas lo que declararon los funcionarios, menos la parte confidencial.', en: 'You can see what officials declared on the Chamber of Accounts website, except the confidential part.', de: 'Auf der Website des Rechnungshofs (Cámara de Cuentas) können Sie sehen, was Amtsträger erklärt haben, außer dem vertraulichen Teil.' },
     { es: 'Puede denunciar una declaración que crea falsa, y la Cámara de Cuentas la tiene que revisar.', en: 'You can report a declaration you think is false, and the Chamber of Accounts has to review it.' },
     { es: 'Ni el secreto bancario ni el fiscal frenan a la Cámara de Cuentas ni al Ministerio Público en esa revisión.', en: 'Neither bank secrecy nor tax secrecy can stop the Chamber of Accounts or the prosecutors in that review.' },
     { es: 'Si usted es funcionario, sus números de cuenta y la dirección de su casa no se publican.', en: 'If you are an official, your account numbers and home address are not published.' },

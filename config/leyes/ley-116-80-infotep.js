@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-116-80-infotep',
   number: '116-80',
   kind: 'ley',
-  short: { es: 'Ley del INFOTEP (formación técnico profesional)', en: 'INFOTEP Law (vocational training)' },
+  short: { es: 'Ley del INFOTEP (formación técnico profesional)', en: 'INFOTEP Law (vocational training)', de: 'INFOTEP-Gesetz (Berufsausbildung)' },
   official: 'Ley núm. 116, que crea el Instituto Nacional de Formación Técnico Profesional (INFOTEP)',
   date: '1980-01-16',
   gaceta: 'G. O. núm. 9522',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 116-80 del INFOTEP explicada fácil: para qué sirve, el 1 % que paga el patrón, el 0.5 % de la bonificación y los cursos.',
     en: 'Law 116-80 on INFOTEP made simple: what it is for, the 1% the employer pays, the 0.5% of the bonus, and the training courses.',
+    de: 'Die Ley 116-80 über das INFOTEP einfach erklärt: wozu es dient, das 1 % des Arbeitgebers, die 0,5 % der Gratifikation und die Kurse.',
   },
   intro: {
     es: 'La Ley 116 de 1980 creó el INFOTEP, el instituto que enseña oficios y técnicas a los trabajadores y a los jóvenes que quieren aprender uno: mecánica, cocina, electricidad, costura y mucho más. Lo pagan en gran parte las empresas, con un aporte sobre lo que pagan de sueldo, y lo dirigen juntos el Estado, los patronos y los trabajadores.',
     en: 'Law 116 of 1980 created INFOTEP, the institute that teaches trades and technical skills to workers and to young people who want to learn one: mechanics, cooking, electrical work, sewing and much more. It is largely paid for by companies, through a contribution on the wages they pay, and it is run jointly by the State, employers and workers.',
   },
   rights: [
-    { es: 'Puede aprender un oficio en el INFOTEP, mejorar el que tiene o aprender otro, tenga empleo o no.', en: 'You can learn a trade at INFOTEP, improve the one you have or learn a new one, whether or not you have a job.' },
+    { es: 'Puede aprender un oficio en el INFOTEP, mejorar el que tiene o aprender otro, tenga empleo o no.', en: 'You can learn a trade at INFOTEP, improve the one you have or learn a new one, whether or not you have a job.', de: 'Sie können beim INFOTEP einen Beruf lernen, Ihren eigenen verbessern oder einen neuen lernen, ob Sie Arbeit haben oder nicht.' },
     { es: 'Si aprendió un oficio por su cuenta, puede buscar que el INFOTEP se lo certifique si pasa las pruebas de nivel.', en: 'If you learned a trade on your own, you can seek an INFOTEP certificate if you pass the level tests.' },
     { es: 'El 1% para el INFOTEP lo paga el patrón: no se lo descuentan de su sueldo.', en: 'The 1% for INFOTEP is paid by the employer: it isn’t taken from your wages.' },
     { es: 'Si es patrón, el INFOTEP le da un comprobante para deducir sus aportes en sus cuentas de impuestos.', en: 'If you are an employer, INFOTEP gives you a receipt so you can deduct your contributions in your tax accounts.' },

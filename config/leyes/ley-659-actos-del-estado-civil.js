@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-659-actos-del-estado-civil',
   number: '659',
   kind: 'ley',
-  short: { es: 'Ley 659 de Actos del Estado Civil (derogada)', en: 'Law 659 on Civil Status Records (repealed)' },
+  short: { es: 'Ley 659 de Actos del Estado Civil (derogada)', en: 'Law 659 on Civil Status Records (repealed)', de: 'Ley 659 über Personenstandsurkunden (aufgehoben)' },
   official: 'Ley núm. 659 sobre Actos del Estado Civil',
   date: '1944-07-17',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 659 de 1944 sobre actas del estado civil ya no está vigente: la reemplazó la Ley 4-23. Qué cambió y dónde buscar las reglas de hoy.',
     en: 'Law 659 of 1944 on civil status records is no longer in force: Law 4-23 replaced it. What changed and where to find today’s rules.',
+    de: 'Die Ley 659 von 1944 über Personenstandsurkunden gilt nicht mehr: Die Ley 4-23 hat sie ersetzt. Was sich geändert hat und wo Sie die heutigen Regeln finden.',
   },
   intro: {
     es: 'Durante casi 80 años, la Ley 659 del 17 de julio de 1944 fue la ley de las actas de nacimiento, matrimonio, divorcio y defunción. En enero de 2023 la Ley 4-23 la derogó, o sea, la dejó sin efecto, y puso reglas nuevas para el registro civil.',
     en: 'For almost 80 years, Law 659 of 17 July 1944 was the law for birth, marriage, divorce and death records. In January 2023 Law 4-23 repealed it, that is, took it out of force, and set new rules for the civil register.',
   },
   rights: [
-    { es: 'La Ley 659 ya no vale: sus actas hoy se rigen por la Ley 4-23, y la Junta Central Electoral guarda los libros, también los viejos.', en: 'Law 659 no longer applies: your records now fall under Law 4-23, and the Central Electoral Board keeps the books, old ones too.' },
+    { es: 'La Ley 659 ya no vale: sus actas hoy se rigen por la Ley 4-23, y la Junta Central Electoral guarda los libros, también los viejos.', en: 'Law 659 no longer applies: your records now fall under Law 4-23, and the Central Electoral Board keeps the books, old ones too.', de: 'Die Ley 659 gilt nicht mehr: Ihre Urkunden richten sich heute nach der Ley 4-23, und die Zentrale Wahlbehörde verwahrt die Bücher, auch die alten.' },
     { es: 'Si el libro donde estaba su acta se dañó o se perdió, puede pedir a la JCE que la reconstruya con lo que quede u otros papeles.', en: 'If the book with your record was damaged or lost, you can ask the JCE to rebuild it from what is left or other papers.' },
     { es: 'Nadie puede casar a un menor de 18 años, en ninguna circunstancia.', en: 'Nobody may marry a person under 18, under any circumstances.' },
   ],

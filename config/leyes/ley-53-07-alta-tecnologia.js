@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-53-07-alta-tecnologia',
   number: '53-07',
   kind: 'ley',
-  short: { es: 'Ley de Crímenes y Delitos de Alta Tecnología', en: 'High-Technology Crimes Law' },
+  short: { es: 'Ley de Crímenes y Delitos de Alta Tecnología', en: 'High-Technology Crimes Law', de: 'Gesetz über Hightech-Kriminalität' },
   official: 'Ley núm. 53-07 sobre Crímenes y Delitos de Alta Tecnología',
   date: '2007-04-23',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 53-07 de delitos de alta tecnología, explicada fácil: estafas por WhatsApp, cuentas hackeadas, chantaje, fotos íntimas y dónde denunciar.',
     en: 'Law 53-07 on high-tech crimes in plain words: WhatsApp scams, hacked accounts, blackmail, intimate photos and where to report.',
+    de: 'Die Ley 53-07 über Hightech-Delikte einfach erklärt: Betrug über WhatsApp, gehackte Konten, Erpressung, intime Fotos und wo Sie Anzeige erstatten.',
   },
   intro: {
     es: 'La Ley 53-07 castiga los delitos que se cometen con un celular, una computadora o internet: entrar en la cuenta de otro, estafar por mensajes, hacerse pasar por otra persona o chantajear. También crea las oficinas que investigan estos casos, como el DICAT de la Policía Nacional.',
     en: 'Law 53-07 punishes crimes committed with a phone, a computer or the internet: getting into someone else’s account, scamming by message, pretending to be someone else or blackmail. It also creates the units that investigate these cases, such as the DICAT of the National Police.',
   },
   rights: [
-    { es: 'Si le hackean el WhatsApp o lo estafan por internet, puede denunciar ante el DICAT de la Policía o ante el Ministerio Público.', en: 'If your WhatsApp is hacked or you are scammed online, you can report it to the Police DICAT or the Public Prosecutor.' },
+    { es: 'Si le hackean el WhatsApp o lo estafan por internet, puede denunciar ante el DICAT de la Policía o ante el Ministerio Público.', en: 'If your WhatsApp is hacked or you are scammed online, you can report it to the Police DICAT or the Public Prosecutor.', de: 'Wenn Ihr WhatsApp gehackt wird oder Sie online betrogen werden, können Sie bei der DICAT der Polizei oder bei der Staatsanwaltschaft Anzeige erstatten.' },
     { es: 'Nadie puede entrar en su celular, su computadora o su cuenta sin su permiso, aunque sea "solo para ver".', en: 'Nobody may get into your phone, computer or account without your permission, even "just to look".' },
     { es: 'Nadie puede espiar sus mensajes ni sus llamadas sin orden de un juez.', en: 'Nobody may spy on your messages or calls without a judge’s order.' },
     { es: 'Si alguien le pide dinero para no publicar sus fotos, eso es chantaje y se castiga con uno a cinco años de prisión.', en: 'If someone asks you for money not to publish your photos, that is blackmail, punished with one to five years in prison.' },

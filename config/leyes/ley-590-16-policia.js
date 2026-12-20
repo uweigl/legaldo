@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-590-16-policia',
   number: '590-16',
   kind: 'ley',
-  short: { es: 'Ley Orgánica de la Policía Nacional', en: 'National Police Law' },
+  short: { es: 'Ley Orgánica de la Policía Nacional', en: 'National Police Law', de: 'Gesetz über die Nationalpolizei' },
   official: 'Ley núm. 590-16, Orgánica de la Policía Nacional',
   date: '2016-07-15',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'Ley 590-16 de la Policía Nacional explicada fácil: qué puede y qué no puede hacer un agente, el uso de la fuerza, su número visible y cómo quejarse.',
     en: 'Law 590-16 on the National Police made simple: what an officer may and may not do, use of force, the visible ID number and how to complain.',
+    de: 'Die Ley 590-16 über die Nationalpolizei einfach erklärt: was ein Polizist darf und was nicht, Gewaltanwendung, die sichtbare Dienstnummer und Beschwerden.',
   },
   intro: {
     es: 'La Policía Nacional existe para proteger la vida y los derechos de la gente y mantener el orden. Esta ley dice cuál es su misión, qué principios deben seguir los agentes, cuándo pueden usar la fuerza, qué está prohibido y dónde puede usted quejarse si un agente actúa mal. Conocerla ayuda a que el trato sea respetuoso de los dos lados.',
     en: 'The National Police exists to protect people\'s lives and rights and to keep order. This law sets its mission, the principles officers must follow, when they may use force, what is forbidden and where you can complain if an officer acts wrongly. Knowing it helps keep the dealings respectful on both sides.',
   },
   rights: [
-    { es: 'Nadie lo puede detener sin orden escrita de un juez, salvo que lo agarren cometiendo el delito.', en: 'Nobody can arrest you without a written order from a judge, unless you are caught in the act.' },
+    { es: 'Nadie lo puede detener sin orden escrita de un juez, salvo que lo agarren cometiendo el delito.', en: 'Nobody can arrest you without a written order from a judge, unless you are caught in the act.', de: 'Niemand darf Sie ohne schriftliche Anordnung eines Richters festnehmen, außer Sie werden auf frischer Tat ertappt.' },
     { es: 'El agente que lo detiene tiene que identificarse y llevar su número visible. Apúntelo.', en: 'The officer who arrests you must identify themselves and wear a visible number. Write it down.' },
     { es: 'Si lo detienen, puede llamar enseguida a su familia, a un abogado o a una persona de confianza.', en: 'If you are arrested, you can call your family, a lawyer or someone you trust straight away.' },
     { es: 'Tienen que llevarlo ante un juez dentro de las 48 horas, o soltarlo.', en: 'They must take you before a judge within 48 hours, or let you go.' },

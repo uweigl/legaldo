@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-340-06-compras-y-contrataciones',
   number: '340-06',
   kind: 'ley',
-  short: { es: 'Ley de Compras y Contrataciones (antigua)', en: 'Purchasing and Contracting Law (old)' },
+  short: { es: 'Ley de Compras y Contrataciones (antigua)', en: 'Purchasing and Contracting Law (old)', de: 'Gesetz über Beschaffung und Auftragsvergabe (alt)' },
   official: 'Ley núm. 340-06 sobre Compras y Contrataciones de Bienes, Servicios, Obras y Concesiones',
   date: '2006-08-18',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 340-06 de compras y contrataciones ya no rige: la sustituyó la Ley 47-25 en enero de 2026. Qué cambió y dónde están las reglas hoy.',
     en: 'Law 340-06 on purchasing and contracting no longer applies: Law 47-25 replaced it in January 2026. What changed and where the rules are today.',
+    de: 'Die Ley 340-06 über Beschaffung gilt nicht mehr: Die Ley 47-25 hat sie im Januar 2026 ersetzt. Was sich geändert hat und wo die Regeln heute stehen.',
   },
   intro: {
     es: 'Durante casi veinte años, la Ley 340-06 dijo cómo compraba el Estado dominicano. Mucha gente todavía la nombra, pero desde el 28 de enero de 2026 las reglas son las de la Ley 47-25 de Contrataciones Públicas. Esta página le cuenta qué hacía la ley vieja y dónde buscar hoy.',
     en: 'For almost twenty years, Law 340-06 set out how the Dominican State bought things. Many people still mention it, but since 28 January 2026 the rules are those of Law 47-25 on Public Procurement. This page tells you what the old law did and where to look today.',
   },
   rights: [
-    { es: 'Esta ley ya no rige: hoy las compras del Estado siguen la Ley 47-25, vigente desde el 28 de enero de 2026.', en: 'This law no longer applies: today State purchases follow Law 47-25, in force since 28 January 2026.' },
+    { es: 'Esta ley ya no rige: hoy las compras del Estado siguen la Ley 47-25, vigente desde el 28 de enero de 2026.', en: 'This law no longer applies: today State purchases follow Law 47-25, in force since 28 January 2026.', de: 'Dieses Gesetz gilt nicht mehr: Heute richten sich die Einkäufe des Staates nach der Ley 47-25, in Kraft seit dem 28. Januar 2026.' },
     { es: 'Si su negocio es una MIPYME, con la ley nueva la reserva de compras para MIPYMES subió al 30 %, según la DGCP.', en: 'If your business is an MSME, under the new law the share of purchases reserved for MSMEs went up to 30%, according to the DGCP.' },
     { es: 'Si su compra con el Estado empezó antes de la ley nueva, sigue su propio camino: el reglamento nuevo es para las que empezaron después.', en: 'If your deal with the State began before the new law, it follows its own path: the new rules are for those that began after.' },
   ],

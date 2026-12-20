@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-49-00-juventud',
   number: '49-00',
   kind: 'ley',
-  short: { es: 'Ley General de Juventud', en: 'General Youth Law' },
+  short: { es: 'Ley General de Juventud', en: 'General Youth Law', de: 'Allgemeines Jugendgesetz' },
   official: 'Ley núm. 49-00, Ley General de Juventud, que crea la Secretaría de Estado de la Juventud',
   date: '2000-07-26',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 49-00, Ley General de Juventud, explicada fácil: quién es joven (15 a 35 años), el Ministerio de la Juventud, becas, ayudas y emprendimiento.',
     en: 'Law 49-00, the General Youth Law, made simple: who counts as young (15 to 35), the Ministry of Youth, scholarships, grants and entrepreneurship.',
+    de: 'Die Ley 49-00, das Allgemeine Jugendgesetz, einfach erklärt: wer als jung gilt (15 bis 35), das Jugendministerium, Stipendien, Zuschüsse und Gründungen.',
   },
   intro: {
     es: 'Esta es la ley de los jóvenes. Es el marco que dice cómo el Estado debe actuar a favor de la juventud y creó la institución que hoy es el Ministerio de la Juventud. Para esta ley, joven es toda persona, hombre o mujer, de 15 a 35 años. Aquí le explicamos qué hace ese Ministerio y en qué le puede ayudar: becas, ayudas para estudiar, cursos y apoyo para emprender.',
     en: 'This is the law on young people. It is the framework for how the State must act for youth, and it created the body that is today the Ministry of Youth. For this law, a young person is anyone, man or woman, aged 15 to 35. Here we explain what that Ministry does and how it can help you: scholarships, study grants, courses and support to start a business.',
   },
   rights: [
-    { es: 'Si tiene de 15 a 35 años, esta ley es para usted.', en: 'If you are 15 to 35 years old, this law is for you.' },
+    { es: 'Si tiene de 15 a 35 años, esta ley es para usted.', en: 'If you are 15 to 35 years old, this law is for you.', de: 'Wenn Sie 15 bis 35 Jahre alt sind, ist dieses Gesetz für Sie.' },
     { es: 'Si estudia en la universidad y es de pocos recursos, puede pedir ayuda directa o beca al Ministerio de la Juventud.', en: 'If you are a university student with little money, you can ask the Youth Ministry for direct help or a scholarship.' },
     { es: 'Puede entregar los papeles de becas y ayudas en su provincia o municipio, donde el Ministerio tenga acuerdos con centros de estudio.', en: 'You can hand in scholarship and aid papers in your province or town, where the Ministry has agreements with schools.' },
     { es: 'Si quiere emprender, el Ministerio le orienta para conseguir préstamos pequeños y armar su plan de negocio.', en: 'If you want to start a business, the Ministry guides you to get small loans and build your business plan.' },

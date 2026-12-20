@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-20-23-regimen-electoral',
   number: '20-23',
   kind: 'ley',
-  short: { es: 'Ley Orgánica del Régimen Electoral', en: 'Electoral Law' },
+  short: { es: 'Ley Orgánica del Régimen Electoral', en: 'Electoral Law', de: 'Wahlgesetz' },
   official: 'Ley núm. 20-23 Orgánica del Régimen Electoral. Deroga la Ley núm. 15-19, Orgánica del Régimen Electoral y sus modificaciones',
   date: '2023-02-17',
   gaceta: 'G. O. núm. 11100',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 20-23 de régimen electoral explicada fácil: la cédula, cómo inscribirse y votar, el horario, la Junta Central Electoral y el voto en el exterior.',
     en: 'Electoral Law 20-23 made simple: the cédula, how to register and vote, polling hours, the Junta Central Electoral and voting abroad.',
+    de: 'Das Wahlgesetz Ley 20-23 einfach erklärt: die cédula, wie Sie sich eintragen und wählen, die Wahlzeiten, die Junta Central Electoral und Wählen im Ausland.',
   },
   intro: {
     es: 'Esta es la ley que organiza las elecciones en la República Dominicana. Dice cómo se vota, quién puede votar, qué hace la Junta Central Electoral (JCE) y cómo funciona la cédula. Sustituyó en 2023 a la Ley 15-19.',
     en: 'This is the law that organises elections in the Dominican Republic. It says how people vote, who may vote, what the Junta Central Electoral (JCE, the electoral board) does and how the cédula (national ID card) works. In 2023 it replaced Law 15-19.',
   },
   rights: [
-    { es: 'Votar es su derecho, y nadie puede averiguar por quién votó usted.', en: 'Voting is your right, and nobody can find out who you voted for.' },
+    { es: 'Votar es su derecho, y nadie puede averiguar por quién votó usted.', en: 'Voting is your right, and nobody can find out who you voted for.', de: 'Wählen ist Ihr Recht, und niemand darf herausfinden, wen Sie gewählt haben.' },
     { es: 'El día de elecciones no es laborable; si tiene que trabajar, el patrón le da tiempo para votar sin descontarle.', en: 'Election day is a day off; if you must work, your employer gives you time to vote without docking your pay.' },
     { es: 'Si tiene una discapacidad, es adulto mayor o está embarazada, tiene preferencia en la fila.', en: 'If you have a disability, are elderly or pregnant, you go first in the queue.' },
     { es: 'Si no puede votar solo, puede entrar con una persona de su confianza, con permiso del presidente del colegio.', en: 'If you can’t vote alone, you can go in with someone you trust, with the polling station chair’s permission.' },

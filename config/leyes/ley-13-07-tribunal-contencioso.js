@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-13-07-tribunal-contencioso',
   number: '13-07',
   kind: 'ley',
-  short: { es: 'Ley del Tribunal Contencioso Tributario y Administrativo', en: 'Administrative and Tax Court Law' },
+  short: { es: 'Ley del Tribunal Contencioso Tributario y Administrativo', en: 'Administrative and Tax Court Law', de: 'Gesetz über das Verwaltungs- und Steuergericht' },
   official: 'Ley núm. 13-07 (traspasa las competencias del Tribunal Superior Administrativo al Tribunal Contencioso Tributario y Administrativo)',
   date: '2007-02-05',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 13-07 explicada fácil: cómo demandar al Estado o a un ayuntamiento, el plazo de 30 días, el Tribunal Superior Administrativo y las medidas cautelares.',
     en: 'Law 13-07 made simple: how to sue the State or a town council, the 30-day deadline, the administrative court and interim measures.',
+    de: 'Die Ley 13-07 einfach erklärt: wie Sie den Staat oder eine Gemeinde verklagen, die Frist von 30 Tagen, das Verwaltungsgericht und vorläufige Maßnahmen.',
   },
   intro: {
     es: 'Cuando una oficina del Estado, la DGII o un ayuntamiento toma una decisión que usted considera injusta o ilegal, esta ley le dice a qué tribunal ir, en cuánto tiempo y cómo pedirle al juez que frene esa decisión mientras se decide el caso. En lenguaje de abogados, eso es lo "contencioso administrativo" (pleitos contra la Administración) y lo "contencioso tributario" (pleitos sobre impuestos).',
     en: 'When a State office, the tax authority (DGII) or a town council makes a decision you consider unfair or unlawful, this law tells you which court to go to, how long you have and how to ask the judge to halt that decision while the case is decided. In lawyers\' terms, that is "contencioso administrativo" (lawsuits against the Administration) and "contencioso tributario" (tax lawsuits).',
   },
   rights: [
-    { es: 'Si una oficina del Estado, la DGII o el ayuntamiento toma una decisión injusta contra usted, puede demandarla ante un tribunal.', en: 'If a State office, the DGII or the town council makes an unfair decision against you, you can take it to court.' },
+    { es: 'Si una oficina del Estado, la DGII o el ayuntamiento toma una decisión injusta contra usted, puede demandarla ante un tribunal.', en: 'If a State office, the DGII or the town council makes an unfair decision against you, you can take it to court.', de: 'Wenn eine staatliche Stelle, die DGII oder die Gemeinde gegen Sie ungerecht entscheidet, können Sie vor Gericht klagen.' },
     { es: 'Puede ir directo al tribunal: no tiene que reclamar primero en la oficina.', en: 'You can go straight to court: you don’t have to complain to the office first.' },
     { es: 'Fuera del Distrito Nacional y la provincia Santo Domingo, su pleito con el ayuntamiento lo ve el juzgado de su lugar.', en: 'Outside the National District and Santo Domingo province, your case against the town council is heard by your local court.' },
     { es: 'Puede pedir al juez que frene la decisión mientras se ve el caso: hace audiencia en 5 días y decide en no más de 5 días.', en: 'You can ask the judge to halt the decision while the case goes on: a hearing within 5 days and a ruling within 5 days at most.' },

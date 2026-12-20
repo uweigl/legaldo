@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-6132-expresion-del-pensamiento',
   number: '6132',
   kind: 'ley',
-  short: { es: 'Ley de Expresión y Difusión del Pensamiento', en: 'Freedom of Expression and Press Law' },
+  short: { es: 'Ley de Expresión y Difusión del Pensamiento', en: 'Freedom of Expression and Press Law', de: 'Gesetz über Meinungs- und Pressefreiheit' },
   official: 'Ley núm. 6132 de Expresión y Difusión del Pensamiento',
   date: '1962-12-15',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'Ley 6132 de expresión del pensamiento explicada fácil: libertad de prensa, derecho a rectificación, difamación y lo que anuló el Tribunal Constitucional.',
     en: 'Law 6132 on freedom of expression made simple: press freedom, the right of correction, defamation and what the Constitutional Court struck down.',
+    de: 'Die Ley 6132 über Meinungsfreiheit einfach erklärt: Pressefreiheit, das Recht auf Richtigstellung, Verleumdung und was das Verfassungsgericht aufgehoben hat.',
   },
   intro: {
     es: 'La Ley 6132 de 1962 es la ley de prensa del país: dice que expresar lo que uno piensa es libre, sin censura previa, y pone límites cuando se ataca la honra de las personas. También da el derecho a pedir una rectificación cuando un medio publica algo falso sobre usted. Parte de ella fue anulada por el Tribunal Constitucional, y hoy convive con el nuevo Código Penal.',
     en: 'Law 6132 of 1962 is the country\'s press law: it says expressing what you think is free, without prior censorship, and sets limits when people\'s honour is attacked. It also gives a right to ask for a correction when a media outlet publishes something false about you. Part of it was struck down by the Constitutional Court, and today it sits alongside the new Penal Code.',
   },
   rights: [
-    { es: 'Puede decir lo que piensa sin censura previa, mientras no ataque la honra de otros.', en: 'You can say what you think without prior censorship, as long as you don’t attack other people’s honour.' },
+    { es: 'Puede decir lo que piensa sin censura previa, mientras no ataque la honra de otros.', en: 'You can say what you think without prior censorship, as long as you don’t attack other people’s honour.', de: 'Sie dürfen ohne Vorzensur sagen, was Sie denken, solange Sie nicht die Ehre anderer verletzen.' },
     { es: 'Si un medio publica algo falso sobre usted, puede pedir que lo corrijan, y la corrección es gratis.', en: 'If a news outlet publishes something false about you, you can ask them to correct it, and the correction is free.' },
     { es: 'Si el medio se niega a corregir, puede ir a un tribunal, que debe decidir dentro de los diez días.', en: 'If the outlet refuses to correct it, you can go to a court, which must decide within ten days.' },
     { es: 'Puede criticar a un funcionario por corrupción o por los servicios públicos, si tiene pruebas y verificó la información.', en: 'You can criticise an official over corruption or public services, if you have evidence and checked the information.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-20-00-propiedad-industrial',
   number: '20-00',
   kind: 'ley',
-  short: { es: 'Ley de Propiedad Industrial (marcas, nombres comerciales y patentes)', en: 'Industrial Property Law (trademarks, trade names and patents)' },
+  short: { es: 'Ley de Propiedad Industrial (marcas, nombres comerciales y patentes)', en: 'Industrial Property Law (trademarks, trade names and patents)', de: 'Gesetz über gewerbliches Eigentum (Marken, Handelsnamen und Patente)' },
   official: 'Ley núm. 20-00 sobre Propiedad Industrial',
   date: '2000-05-08',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 20-00 de Propiedad Industrial explicada fácil: cómo proteger su marca, su nombre comercial o su invento en ONAPI, cuánto dura y cómo se renueva.',
     en: 'Law 20-00 on industrial property, made simple: how to protect your brand, trade name or invention at ONAPI, how long it lasts and how to renew it.',
+    de: 'Die Ley 20-00 über gewerbliches Eigentum einfach erklärt: wie Sie Marke, Handelsnamen oder Erfindung bei ONAPI schützen, wie lange es gilt, wie Sie verlängern.',
   },
   intro: {
     es: 'Esta ley protege el nombre y el logo con que la gente reconoce su negocio y sus productos, y también los inventos. La oficina encargada es ONAPI, la Oficina Nacional de la Propiedad Industrial. Si usted vende su propio queso, su café o su champú, o tiene un salón con un nombre que la gente ya conoce, esta ley le interesa.',
     en: 'This law protects the name and logo by which people recognise your business and products, and also inventions. The office in charge is ONAPI, the National Industrial Property Office. If you sell your own cheese, coffee or shampoo, or run a salon whose name people already know, this law matters to you.',
   },
   rights: [
-    { es: 'Si registra su marca en ONAPI, nadie más la puede usar, y el registro dura diez años renovables.', en: 'If you register your brand with ONAPI, nobody else can use it, and the registration lasts ten renewable years.' },
+    { es: 'Si registra su marca en ONAPI, nadie más la puede usar, y el registro dura diez años renovables.', en: 'If you register your brand with ONAPI, nobody else can use it, and the registration lasts ten renewable years.', de: 'Wenn Sie Ihre Marke bei ONAPI eintragen, darf sie niemand sonst nutzen, und die Eintragung gilt zehn Jahre und lässt sich verlängern.' },
     { es: 'El nombre de su negocio está protegido desde que lo empieza a usar, aunque no lo haya registrado.', en: 'Your business name is protected from when you start using it, even if you haven’t registered it.' },
     { es: 'Si inventa algo nuevo, puede pedir una patente que dura veinte años.', en: 'If you invent something new, you can apply for a patent that lasts twenty years.' },
     { es: 'Si le copian la marca, puede ir al tribunal para que paren, le paguen y destruyan lo falsificado.', en: 'If someone copies your brand, you can go to court to make them stop, pay you and destroy the fakes.' },

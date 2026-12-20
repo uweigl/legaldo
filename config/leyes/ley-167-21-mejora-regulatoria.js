@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-167-21-mejora-regulatoria',
   number: '167-21',
   kind: 'ley',
-  short: { es: 'Ley de Mejora Regulatoria y Simplificación de Trámites', en: 'Regulatory Improvement and Simplification of Procedures Law' },
+  short: { es: 'Ley de Mejora Regulatoria y Simplificación de Trámites', en: 'Regulatory Improvement and Simplification of Procedures Law', de: 'Gesetz über bessere Regulierung und einfachere Verfahren' },
   official: 'Ley núm. 167-21, de Mejora Regulatoria y Simplificación de Trámites',
   date: '2021-08-09',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 167-21 de simplificación de trámites explicada fácil: qué papeles le pueden pedir, ventanillas únicas y consulta pública.',
     en: 'Law 167-21 on simplifying procedures made simple: which papers the State may ask for, one-stop windows and public consultation.',
+    de: 'Die Ley 167-21 über einfachere Verfahren einfach erklärt: welche Papiere der Staat verlangen darf, zentrale Anlaufstellen und öffentliche Anhörung.',
   },
   intro: {
     es: 'La Ley 167-21 es la ley contra el "vuelva mañana". Obliga a las oficinas del Estado a decir con claridad qué papeles piden y por qué, a no pedir lo que no está publicado, a abrir ventanillas únicas y a consultar a la gente antes de sacar reglas nuevas. El Ministerio de Administración Pública (MAP) es el que vigila que se cumpla.',
     en: 'Law 167-21 is the law against "come back tomorrow". It requires State offices to say clearly which papers they ask for and why, not to ask for anything that is not published, to open one-stop windows, and to consult people before issuing new rules. The Ministry of Public Administration (MAP) oversees compliance.',
   },
   rights: [
-    { es: 'Si una oficina del Estado le pide un papel, le tiene que decir qué norma lo exige y cuándo se publicó.', en: 'If a State office asks you for a document, it must tell you which rule requires it and when it was published.' },
+    { es: 'Si una oficina del Estado le pide un papel, le tiene que decir qué norma lo exige y cuándo se publicó.', en: 'If a State office asks you for a document, it must tell you which rule requires it and when it was published.', de: 'Wenn eine staatliche Stelle ein Dokument von Ihnen verlangt, muss sie Ihnen sagen, welche Vorschrift es fordert und wann sie veröffentlicht wurde.' },
     { es: 'Nadie le puede exigir un requisito o un pago que no esté en el Registro Único de Mejora Regulatoria.', en: 'Nobody can demand a requirement or a payment that is not in the Single Regulatory Improvement Register.' },
     { es: 'Si su solicitud está incompleta, la oficina le debe decir una sola vez y por escrito todo lo que falta.', en: 'If your application is incomplete, the office must tell you once and in writing everything that is missing.' },
     { es: 'Puede opinar sobre una regla nueva antes de que salga: la consulta dura 45 o 20 días hábiles.', en: 'You can comment on a new rule before it comes out: the consultation lasts 45 or 20 working days.' },

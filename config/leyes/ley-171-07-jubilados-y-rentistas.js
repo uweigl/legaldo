@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-171-07-jubilados-y-rentistas",
   number: "171-07",
   kind: "ley",
-  short: { es: "Ley de incentivos para jubilados y rentistas", en: "Incentives for retirees and rentistas" },
+  short: { es: "Ley de incentivos para jubilados y rentistas", en: "Incentives for retirees and rentistas", de: 'Anreize für Ruheständler und rentistas' },
   official: "Ley núm. 171-07 sobre Incentivos Especiales a los Pensionados y Rentistas de fuente extranjera",
   date: "2007-07-13",
   gaceta: "G. O. núm. 10425",
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 171-07 explicada fácil: residencia para jubilados y rentistas de fuente extranjera, US$1,500 o US$2,000 al mes, y sus exenciones de impuestos.",
     en: "Dominican Law 171-07 in plain words: residence for retirees and people with foreign income, US$1,500 or US$2,000 a month, and the tax exemptions.",
+    de: 'Die dominikanische Ley 171-07 einfach erklärt: Aufenthalt für Ruheständler und Menschen mit Auslandseinkommen, US$1,500 oder US$2,000 im Monat, Steuervorteile.',
   },
   intro: {
     es: "La Ley 171-07 invita a los jubilados y a las personas que viven de rentas del exterior a mudarse a la República Dominicana. Les da una vía rápida para la residencia y varias rebajas de impuestos sobre su casa, su carro, su mudanza y su pensión. Sirve tanto para extranjeros como para dominicanos que vivieron fuera.",
     en: "Law 171-07 invites retirees and people who live on income from abroad to move to the Dominican Republic. It gives them a fast track to residence and several tax breaks on their home, car, household goods and pension. It covers foreigners and also Dominicans who lived abroad.",
   },
   rights: [
-    { es: 'Si cobra una pensión del exterior de al menos US$1,500 al mes, puede venir a vivir al país con residencia por esta ley.', en: 'If you get a pension from abroad of at least US$1,500 a month, you can come to live here with residence under this law.' },
+    { es: 'Si cobra una pensión del exterior de al menos US$1,500 al mes, puede venir a vivir al país con residencia por esta ley.', en: 'If you get a pension from abroad of at least US$1,500 a month, you can come to live here with residence under this law.', de: 'Wenn Sie eine Rente aus dem Ausland von mindestens US$1,500 im Monat beziehen, können Sie mit einem Aufenthalt nach diesem Gesetz hier leben.' },
     { es: 'Migración debe aprobar su tarjeta de residencia en un máximo de 45 días laborables, si todo está bien.', en: 'Migration must approve your residence card within 45 working days at most, if everything is in order.' },
     { es: 'Su pensión o renta declarada no paga impuesto sobre la renta, y la primera casa que compre no paga impuesto de transferencia.', en: 'Your declared pension or income pays no income tax, and the first home you buy pays no transfer tax.' },
     { es: 'Puede traer su mudanza y las herramientas de su oficio sin pagar aranceles, y tiene una rebaja para importar un carro.', en: 'You can bring your household goods and work tools without paying duties, and you get a discount to import a car.' },

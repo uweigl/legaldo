@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-4-23-actos-del-estado-civil',
   number: '4-23',
   kind: 'ley',
-  short: { es: 'Ley de Actos del Estado Civil', en: 'Civil Status Records Law' },
+  short: { es: 'Ley de Actos del Estado Civil', en: 'Civil Status Records Law', de: 'Personenstandsgesetz' },
   official: 'Ley núm. 4-23, Orgánica de los Actos del Estado Civil',
   date: '2023-01-18',
   gaceta: 'G. O. núm. 11096',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 4-23 de actos del estado civil explicada fácil: declarar un nacimiento, la declaración tardía, reconocer un hijo y corregir un acta.',
     en: 'Law 4-23 on civil status records made simple: registering a birth, late registration, recognising a child and correcting a certificate.',
+    de: 'Die Ley 4-23 über Personenstandsurkunden einfach erklärt: eine Geburt anmelden, die verspätete Anmeldung, ein Kind anerkennen und eine Urkunde berichtigen.',
   },
   intro: {
     es: 'Esta ley pone las reglas del registro civil, el lugar donde queda escrito que usted nació, se casó, se divorció o murió. Lo lleva la Junta Central Electoral (JCE) en sus oficialías del estado civil. La ley de 2023 reemplazó la vieja Ley 659 de 1944 y abrió la puerta al registro electrónico.',
     en: 'This law sets the rules of the civil register, where it is written that you were born, married, divorced or died. It is kept by the Junta Central Electoral (JCE, the electoral board) in its civil registry offices. The 2023 law replaced the old Law 659 of 1944 and opened the way to an electronic register.',
   },
   rights: [
-    { es: 'Declarar a su bebé es gratis.', en: 'Registering your baby is free.' },
+    { es: 'Declarar a su bebé es gratis.', en: 'Registering your baby is free.', de: 'Die Anmeldung Ihres Babys ist kostenlos.' },
     { es: 'Si se le pasó el plazo, no pierde el derecho: puede hacer la declaración tardía, y el acta no lo dice.', en: 'If you missed the deadline, you don’t lose the right: you can register late, and the certificate won’t say so.' },
     { es: 'El hijo lleva el apellido del papá y el de la mamá, y a los 18 puede cambiar el orden una sola vez.', en: 'A child carries the father’s and the mother’s surnames, and at 18 can change the order once.' },
     { es: 'Si el papá no reconoce al hijo, la madre lo puede demandar hasta que el hijo cumpla 18, y el hijo después en cualquier momento.', en: 'If the father won’t recognise the child, the mother can sue until the child turns 18, and the child at any time after.' },

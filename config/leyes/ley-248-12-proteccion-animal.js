@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-248-12-proteccion-animal',
   number: '248-12',
   kind: 'ley',
-  short: { es: 'Ley de protección animal y tenencia responsable', en: 'Animal Protection and Responsible Ownership Act' },
+  short: { es: 'Ley de protección animal y tenencia responsable', en: 'Animal Protection and Responsible Ownership Act', de: 'Tierschutzgesetz und verantwortungsvolle Tierhaltung' },
   official: 'Ley núm. 248-12 sobre Protección Animal y Tenencia Responsable',
   date: '2012-08-09',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 248-12 de protección animal explicada fácil: deberes del dueño, animales de carga, maltrato, crueldad, multas y cómo denunciar.',
     en: 'Law 248-12 on animal protection made simple: owners\' duties, working animals, mistreatment, cruelty, fines and how to report.',
+    de: 'Die Ley 248-12 über Tierschutz einfach erklärt: Pflichten der Halter, Arbeitstiere, Misshandlung, Grausamkeit, Bußgelder und wie Sie Anzeige erstatten.',
   },
   intro: {
     es: 'La Ley 248-12 protege a los animales y dice qué le toca a quien tiene uno: darle comida, agua, vacunas y buen trato. Pone reglas para los burros, mulos y caballos de trabajo, y castiga el descuido, el maltrato y la crueldad con multas y hasta cárcel. Cualquier persona puede denunciar.',
     en: 'Law 248-12 protects animals and sets out what anyone who keeps one must do: give it food, water, vaccines and good treatment. It sets rules for working donkeys, mules and horses, and punishes neglect, mistreatment and cruelty with fines and even prison. Anyone can report.',
   },
   rights: [
-    { es: 'Cualquier persona puede denunciar el maltrato o la crueldad contra un animal.', en: 'Anyone can report mistreatment or cruelty to an animal.' },
+    { es: 'Cualquier persona puede denunciar el maltrato o la crueldad contra un animal.', en: 'Anyone can report mistreatment or cruelty to an animal.', de: 'Jeder Mensch kann Misshandlung oder Grausamkeit gegen ein Tier anzeigen.' },
     { es: 'Si las autoridades no cumplen esta ley, usted puede exigirles que la cumplan, incluso ante la justicia.', en: 'If the authorities don’t enforce this law, you can demand they do, even in court.' },
     { es: 'Si hay un animal muerto en su calle, el ayuntamiento tiene el deber de recogerlo.', en: 'If there is a dead animal in your street, the town council has a duty to remove it.' },
     { es: 'Su burro, mulo o caballo de trabajo tiene derecho a un día de descanso a la semana y a sombra.', en: 'Your working donkey, mule or horse is entitled to one day of rest a week and shade.' },

@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-42-01-salud",
   number: "42-01",
   kind: "ley",
-  short: { es: "Ley General de Salud", en: "General Health Law" },
+  short: { es: "Ley General de Salud", en: "General Health Law", de: "Allgemeines Gesundheitsgesetz" },
   official: "Ley núm. 42-01, Ley General de Salud",
   date: "2001-03-08",
   gaceta: "G. O. núm. 10075",
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 42-01, Ley General de Salud, explicada fácil: sus derechos como paciente, la emergencia, su expediente y lo que le toca a usted.",
     en: "Law 42-01, the Dominican General Health Law, in plain words: your rights as a patient, emergencies, your medical record and your own duties.",
+    de: "Die Ley 42-01, das Allgemeine Gesundheitsgesetz, einfach erklärt: Ihre Rechte als Patient, Notfälle, Ihre Krankenakte und Ihre eigenen Pflichten.",
   },
   intro: {
     es: "La Ley 42-01 es la ley que organiza la salud en el país. Dice quién manda en la salud pública, qué derechos tiene usted cuando va a un hospital o a una clínica, y qué le toca a usted para cuidar su salud y la de los demás. Su artículo 28 es la lista de derechos del paciente que todo el mundo debería conocer.",
     en: "Law 42-01 is the law that organises health care in the Dominican Republic. It says who leads public health, what rights you have when you go to a hospital or a clinic, and what you must do to look after your own health and other people's. Its article 28 is the list of patients' rights that everyone should know.",
   },
   rights: [
-    { es: 'Si llega con una emergencia, cualquier centro del Sistema Nacional de Servicios de Salud lo tiene que atender.', en: 'If you arrive with an emergency, any centre in the National Health Services System must treat you.' },
+    { es: 'Si llega con una emergencia, cualquier centro del Sistema Nacional de Servicios de Salud lo tiene que atender.', en: 'If you arrive with an emergency, any centre in the National Health Services System must treat you.', de: 'Wenn Sie mit einem Notfall kommen, muss jede Einrichtung des Nationalen Gesundheitsdienstes Sie behandeln.' },
     { es: 'Tiene derecho a que lo traten con respeto y sin discriminación por su edad, etnia, religión, sexo, situación económica o discapacidad.', en: 'You have the right to be treated with respect and without discrimination for your age, ethnicity, religion, sex, economic situation or disability.' },
     { es: 'Le toca que le expliquen claro qué tiene, cómo puede seguir y qué tratamientos hay.', en: 'You have the right to a clear explanation of what you have, how it may go and what treatments exist.' },
     { es: 'Usted decide si acepta o rechaza un tratamiento; para una operación de grave riesgo hace falta su firma.', en: 'You decide whether to accept or refuse treatment; a high-risk operation needs your written consent.' },

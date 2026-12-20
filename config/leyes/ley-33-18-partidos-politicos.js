@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-33-18-partidos-politicos',
   number: '33-18',
   kind: 'ley',
-  short: { es: 'Ley de Partidos, Agrupaciones y Movimientos Políticos', en: 'Political Parties Law' },
+  short: { es: 'Ley de Partidos, Agrupaciones y Movimientos Políticos', en: 'Political Parties Law', de: 'Parteiengesetz' },
   official: 'Ley núm. 33-18 de Partidos, Agrupaciones y Movimientos Políticos',
   date: '2018-08-13',
   gaceta: 'G. O. núm. 10917',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 33-18 de partidos políticos explicada fácil: qué es un partido, una agrupación y un movimiento, cómo afiliarse o renunciar y los derechos del afiliado.',
     en: 'Law 33-18 on political parties made simple: what a party, a political grouping and a movement are, how to join or leave, and members\' rights.',
+    de: 'Die Ley 33-18 einfach erklärt: was eine Partei, eine politische Gruppierung und eine Bewegung sind, wie Sie ein- oder austreten und die Rechte der Mitglieder.',
   },
   intro: {
     es: 'Esta ley regula el derecho de todos los ciudadanos a formar partidos, agrupaciones y movimientos políticos o a entrar en ellos, y a salirse cuando quieran. Pone las reglas de cómo se forman, cómo se manejan por dentro, de dónde sacan su dinero y quién los vigila. La Junta Central Electoral es la encargada de aplicarla.',
     en: 'This law governs every citizen\'s right to form or join political parties, groupings and movements, and to leave them whenever they wish. It sets the rules on how they are formed, run internally, funded and supervised. The Junta Central Electoral (electoral board) is in charge of applying it.',
   },
   rights: [
-    { es: 'Puede formar un partido, entrar en uno o salirse cuando quiera.', en: 'You can form a party, join one, or leave whenever you want.' },
+    { es: 'Puede formar un partido, entrar en uno o salirse cuando quiera.', en: 'You can form a party, join one, or leave whenever you want.', de: 'Sie können eine Partei gründen, einer beitreten oder austreten, wann Sie wollen.' },
     { es: 'Puede renunciar sin dar razones: vale con solo entregarla al presidente del partido.', en: 'You can resign without giving reasons: handing it to the party president is enough.' },
     { es: 'Como miembro, puede pedir información, elegir y ser elegido, y vigilar cómo los dirigentes usan los bienes.', en: 'As a member, you can ask for information, vote and run, and check how leaders use the assets.' },
     { es: 'Nadie lo puede botar del partido sin citarlo, escucharlo y juzgarlo, con una decisión por escrito; si no, la expulsión no vale.', en: 'Nobody can expel you without summoning, hearing and judging you, with a written decision; otherwise the expulsion is void.' },

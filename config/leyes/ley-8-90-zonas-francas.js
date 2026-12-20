@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-8-90-zonas-francas",
   number: "8-90",
   kind: "ley",
-  short: { es: "Ley de Zonas Francas", en: "Free Zones Law" },
+  short: { es: "Ley de Zonas Francas", en: "Free Zones Law", de: "Freizonengesetz" },
   official: "Ley núm. 8-90 sobre Fomento de Zonas Francas",
   date: "1990-01-15",
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 8-90 de Zonas Francas explicada fácil: qué es una zona franca, sus exenciones de impuestos y lo que dice para los trabajadores.",
     en: "Dominican Free Zones Law 8-90 in plain words: what a free zone is, its tax exemptions and what it says for the workers.",
+    de: "Die Ley 8-90 über dominikanische Freizonen einfach erklärt: was eine Freizone ist, ihre Steuerbefreiungen und was sie für die Beschäftigten vorsieht.",
   },
   intro: {
     es: "La Ley 8-90 busca que se abran zonas francas en todo el país para crear empleos y traer divisas. Una zona franca es un área cerrada donde se instalan fábricas y empresas de servicios que venden sobre todo al extranjero, y que a cambio pagan muy pocos impuestos. La ley también dice que esas empresas deben cumplir las leyes de trabajo como cualquier otra.",
     en: "Law 8-90 aims to have free zones opened across the country to create jobs and bring in foreign currency. A free zone is a fenced area where factories and service companies set up, selling mainly abroad, and in return pay very few taxes. The law also says these companies must comply with labour laws like any other.",
   },
   rights: [
-    { es: 'Si trabaja en zona franca, le tocan los mismos derechos del Código de Trabajo: salario, vacaciones, prestaciones y seguridad social.', en: 'If you work in a free zone, you get the same Labour Code rights: wages, holidays, severance and social security.' },
+    { es: 'Si trabaja en zona franca, le tocan los mismos derechos del Código de Trabajo: salario, vacaciones, prestaciones y seguridad social.', en: 'If you work in a free zone, you get the same Labour Code rights: wages, holidays, severance and social security.', de: 'Wenn Sie in einer Freizone arbeiten, haben Sie dieselben Rechte aus dem Arbeitsgesetzbuch: Lohn, Urlaub, Abfindung und Sozialversicherung.' },
     { es: 'Solo le pueden pagar salario de aprendiz por tres meses, o seis en la frontera.', en: 'They can only pay you an apprentice wage for three months, or six near the border.' },
     { es: 'Si lo cancelan y la misma empresa lo vuelve a contratar, no lo pueden poner otra vez como aprendiz.', en: 'If you are let go and the same company hires you again, they cannot put you back on as an apprentice.' },
     { es: 'Su lugar de trabajo debe tener agua potable, áreas verdes, sitio para comer y atención para emergencias médicas.', en: 'Your workplace must have drinking water, green areas, a place to eat and care for medical emergencies.' },

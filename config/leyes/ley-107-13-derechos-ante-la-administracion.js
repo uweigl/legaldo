@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-107-13-derechos-ante-la-administracion',
   number: '107-13',
   kind: 'ley',
-  short: { es: 'Ley de Derechos ante la Administración y Procedimiento Administrativo', en: 'Law on Rights before the Public Administration' },
+  short: { es: 'Ley de Derechos ante la Administración y Procedimiento Administrativo', en: 'Law on Rights before the Public Administration', de: 'Gesetz über Ihre Rechte gegenüber der Verwaltung' },
   official: 'Ley núm. 107-13 sobre los Derechos de las Personas en sus Relaciones con la Administración y de Procedimiento Administrativo',
   date: '2013-08-06',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 107-13 explicada fácil: sus derechos ante una oficina del Estado, plazos para que le respondan, recursos y cómo reclamar daños.',
     en: 'Law 107-13 made simple: your rights before a government office, deadlines to get an answer, appeals and how to claim damages.',
+    de: 'Die Ley 107-13 einfach erklärt: Ihre Rechte gegenüber einer staatlichen Stelle, Fristen für eine Antwort, Rechtsbehelfe und wie Sie Schadenersatz fordern.',
   },
   intro: {
     es: 'Esta ley pone las reglas del trato entre usted y cualquier oficina del Estado: ministerios, direcciones, instituciones autónomas y ayuntamientos. Dice que usted tiene derecho a una "buena administración": que le atiendan con cortesía, le contesten a tiempo, le expliquen por qué deciden lo que deciden y le paguen si le causan un daño.',
     en: 'This law sets the rules for dealings between you and any State office: ministries, directorates, autonomous agencies and town councils. It says you have a right to "good administration": to be treated courteously, answered in time, told the reasons for decisions, and compensated if they cause you harm.',
   },
   rights: [
-    { es: 'Tiene derecho a que la oficina le explique por escrito por qué decidió lo que decidió.', en: 'You have the right to have the office explain in writing why it decided what it did.' },
+    { es: 'Tiene derecho a que la oficina le explique por escrito por qué decidió lo que decidió.', en: 'You have the right to have the office explain in writing why it decided what it did.', de: 'Sie haben das Recht, dass die Behörde Ihnen schriftlich erklärt, warum sie so entschieden hat.' },
     { es: 'Si la norma del trámite no fija plazo, la oficina tiene dos meses para resolver, y solo lo puede alargar un mes más.', en: 'If the rules of the procedure set no deadline, the office has two months to decide, and can extend it by one month at most.' },
     { es: 'No le pueden pedir otra vez un papel que entregó a la misma oficina hace menos de seis meses, salvo que algo haya cambiado.', en: 'They can’t ask again for a paper you gave the same office less than six months ago, unless something changed.' },
     { es: 'Tiene derecho a recibir copia sellada de lo que entrega, a ver su expediente y a que lo traten con cortesía.', en: 'You have the right to a stamped copy of what you hand in, to see your file and to be treated with courtesy.' },

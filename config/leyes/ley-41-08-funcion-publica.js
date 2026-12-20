@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-41-08-funcion-publica',
   number: '41-08',
   kind: 'ley',
-  short: { es: 'Ley de Función Pública', en: 'Civil Service Law' },
+  short: { es: 'Ley de Función Pública', en: 'Civil Service Law', de: 'Gesetz über den öffentlichen Dienst' },
   official: 'Ley núm. 41-08 de Función Pública y crea la Secretaría de Estado de Administración Pública',
   date: '2008-01-16',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 41-08 de Función Pública explicada fácil: derechos del empleado público, vacaciones, carrera, cese, indemnización y recursos.',
     en: 'Law 41-08 on the Dominican civil service made simple: public employees\' rights, holidays, career, dismissal, compensation and appeals.',
+    de: 'Die Ley 41-08 über den öffentlichen Dienst einfach erklärt: Rechte der Staatsbediensteten, Urlaub, Laufbahn, Entlassung, Abfindung und Rechtsmittel.',
   },
   intro: {
     es: 'La Ley de Función Pública pone las reglas de trabajo de las personas nombradas para trabajar en el Estado, los ayuntamientos y las entidades autónomas. Quien trabaja en un ministerio, en una dirección general o en el ayuntamiento del pueblo casi siempre está bajo esta ley y no bajo el Código de Trabajo. Dice cómo se entra, qué derechos tiene, cómo lo pueden sacar y cómo reclamar.',
     en: 'The Civil Service Law sets the working rules for people appointed to work for the State, municipalities and autonomous bodies. Anyone working in a ministry, a government directorate or the town council is usually under this law rather than the Labour Code. It says how you get in, what your rights are, how you can be removed and how to appeal.',
   },
   rights: [
-    { es: 'Si trabaja en el Estado, le tocan vacaciones pagadas: de 15 a 30 días laborables según sus años de servicio.', en: 'If you work for the State, you get paid holidays: 15 to 30 working days depending on your years of service.' },
+    { es: 'Si trabaja en el Estado, le tocan vacaciones pagadas: de 15 a 30 días laborables según sus años de servicio.', en: 'If you work for the State, you get paid holidays: 15 to 30 working days depending on your years of service.', de: 'Wenn Sie für den Staat arbeiten, steht Ihnen bezahlter Urlaub zu: 15 bis 30 Arbeitstage, je nach Ihren Dienstjahren.' },
     { es: 'Le toca el sueldo 13 si trabajó por lo menos tres meses en el año.', en: 'You get the 13th-month salary if you worked at least three months in the year.' },
     { es: 'Si es de carrera y lo botan contra la ley, le deben devolver el puesto y pagarle los sueldos que no cobró.', en: 'If you are a career employee and are dismissed unlawfully, they must give you back your job and pay the wages you missed.' },
     { es: 'Si es de estatuto simplificado, con más de un año, y lo sacan sin justa causa, le toca un mes de sueldo por año, hasta 18 meses.', en: 'If you are a simplified-status employee with over a year and are let go without just cause, you get a month’s pay per year, up to 18 months.' },

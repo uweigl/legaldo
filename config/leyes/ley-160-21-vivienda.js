@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-160-21-vivienda',
   number: '160-21',
   kind: 'ley',
-  short: { es: 'Ley del Ministerio de Vivienda (MIVHED) y licencias de construcción', en: 'Housing Ministry (MIVHED) and Building Permits Law' },
+  short: { es: 'Ley del Ministerio de Vivienda (MIVHED) y licencias de construcción', en: 'Housing Ministry (MIVHED) and Building Permits Law', de: 'Gesetz über das Wohnungsministerium (MIVHED) und Baugenehmigungen' },
   official: 'Ley núm. 160-21 que crea el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED)',
   date: null,
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 160-21 del Ministerio de Vivienda (MIVHED) explicada fácil: licencia de construcción, inspecciones, normas técnicas y vivienda digna.',
     en: 'Law 160-21 on the Housing Ministry (MIVHED) made simple: building permits, inspections, technical codes and decent housing.',
+    de: 'Die Ley 160-21 über das Wohnungsministerium (MIVHED) einfach erklärt: Baugenehmigung, Kontrollen, technische Normen und würdiges Wohnen.',
   },
   intro: {
     es: 'La Ley 160-21 creó el Ministerio de la Vivienda, Hábitat y Edificaciones, que la gente llama MIVHED. Es la oficina del Gobierno que da las licencias para construir casas y edificios, públicos y privados, que dicta las normas técnicas de construcción y que inspecciona las obras. También se quedó con el trabajo del viejo INVI y de la OISOE, que desaparecieron.',
     en: 'Law 160-21 created the Ministry of Housing, Habitat and Buildings, known as MIVHED. It is the government office that issues licences to build houses and buildings, public and private, sets the technical building rules and inspects works. It also took over the work of the old INVI and OISOE, which were abolished.',
   },
   rights: [
-    { es: 'Puede pedir la licencia para construir su casa al MIVHED, y la ley le pide al ministerio una ventanilla única para no dar tantas vueltas.', en: 'You can ask the MIVHED for the licence to build your house, and the law asks the ministry for a one-stop window so you don’t run around.' },
+    { es: 'Puede pedir la licencia para construir su casa al MIVHED, y la ley le pide al ministerio una ventanilla única para no dar tantas vueltas.', en: 'You can ask the MIVHED for the licence to build your house, and the law asks the ministry for a one-stop window so you don’t run around.', de: 'Sie können die Genehmigung für den Bau Ihres Hauses beim MIVHED beantragen, und das Gesetz verlangt vom Ministerium eine zentrale Anlaufstelle, damit Sie nicht von Amt zu Amt laufen.' },
     { es: 'Si construye su casa por etapas, puede pedirle al MIVHED asistencia técnica.', en: 'If you build your house in stages, you can ask the MIVHED for technical help.' },
     { es: 'Si al lado levantan una obra que usted cree peligrosa o sin licencia, puede denunciarla ante el MIVHED.', en: 'If a building next door looks dangerous or unlicensed to you, you can report it to the MIVHED.' },
     { es: 'Puede consultar los registros públicos para ver si un supervisor o un gestor urbano está habilitado antes de pagarle.', en: 'You can check the public registers to see if a supervisor or a planning agent is licensed before you pay them.' },

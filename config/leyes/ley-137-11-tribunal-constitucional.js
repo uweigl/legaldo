@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-137-11-tribunal-constitucional',
   number: '137-11',
   kind: 'ley',
-  short: { es: 'Ley del Tribunal Constitucional y el amparo', en: 'Constitutional Court and Amparo Law' },
+  short: { es: 'Ley del Tribunal Constitucional y el amparo', en: 'Constitutional Court and Amparo Law', de: 'Gesetz über das Verfassungsgericht und den amparo' },
   official: 'Ley núm. 137-11, Orgánica del Tribunal Constitucional y de los Procedimientos Constitucionales',
   date: '2011-06-13',
   gaceta: null,
@@ -12,13 +12,14 @@ module.exports = {
   summary: {
     es: 'La Ley 137-11 explicada fácil: qué es el amparo, el plazo de 60 días, el amparo de cumplimiento, el hábeas data y cómo se llega al Tribunal Constitucional.',
     en: 'Law 137-11 in plain words: what amparo is, the 60-day limit, amparo to enforce a law, habeas data, and how cases reach the Constitutional Court.',
+    de: 'Die Ley 137-11 einfach erklärt: der amparo, die Frist von 60 Tagen, der amparo zur Durchsetzung eines Gesetzes, habeas data und der Weg zum Verfassungsgericht.',
   },
   intro: {
     es: 'La Ley 137-11, del 13 de junio de 2011, organiza el Tribunal Constitucional y explica los caminos para defender los derechos que da la Constitución. El más usado por la gente es el amparo: una acción rápida y gratis para que un juez detenga una violación de sus derechos fundamentales.',
     en: 'Law 137-11 of 13 June 2011 organises the Constitutional Court and sets out the paths to defend the rights the Constitution grants. The one people use most is amparo: a fast, free action asking a judge to stop a violation of fundamental rights.',
   },
   rights: [
-    { es: 'Si alguien le viola un derecho fundamental, puede pedir un amparo: es gratis, rápido y sin formalidades complicadas.', en: 'If someone violates a fundamental right of yours, you can ask for an amparo: it is free, fast and without complicated formalities.' },
+    { es: 'Si alguien le viola un derecho fundamental, puede pedir un amparo: es gratis, rápido y sin formalidades complicadas.', en: 'If someone violates a fundamental right of yours, you can ask for an amparo: it is free, fast and without complicated formalities.', de: 'Wenn jemand eines Ihrer Grundrechte verletzt, können Sie einen amparo beantragen: kostenlos, schnell und ohne komplizierte Formalitäten.' },
     { es: 'El amparo sirve contra una autoridad y también contra una empresa, un vecino o una institución privada.', en: 'The amparo works against an authority and also against a company, a neighbour or a private institution.' },
     { es: 'Si una oficina del Estado no cumple una ley, puede pedir a un juez que la obligue con un amparo de cumplimiento.', en: 'If a State office doesn’t obey a law, you can ask a judge to make it comply with an amparo de cumplimiento.' },
     { es: 'Puede saber qué datos suyos guardan en un registro y pedir que los corrijan o los quiten si son falsos.', en: 'You can find out what data about you is kept in a registry and ask to correct or remove it if false.' },

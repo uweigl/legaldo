@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-153-98-telecomunicaciones',
   number: '153-98',
   kind: 'ley',
-  short: { es: 'Ley General de Telecomunicaciones (INDOTEL)', en: 'General Telecommunications Law (INDOTEL)' },
+  short: { es: 'Ley General de Telecomunicaciones (INDOTEL)', en: 'General Telecommunications Law (INDOTEL)', de: 'Allgemeines Telekommunikationsgesetz (INDOTEL)' },
   official: 'Ley núm. 153-98, General de Telecomunicaciones',
   date: '1998-05-27',
   gaceta: 'G. O. núm. 9983',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 153-98 de telecomunicaciones explicada fácil: el INDOTEL, sus derechos con el celular, el internet y el cable, y cómo reclamar una factura.',
     en: 'Telecommunications Law 153-98 made simple: INDOTEL, your rights with your mobile, internet and cable, and how to dispute a bill.',
+    de: 'Das Telekommunikationsgesetz Ley 153-98 einfach erklärt: das INDOTEL, Ihre Rechte bei Handy, Internet und Kabel und wie Sie eine Rechnung beanstanden.',
   },
   intro: {
     es: 'Esta ley pone las reglas del teléfono, el celular, el internet, el cable, la radio y la televisión. Creó el INDOTEL, la institución del Estado que vigila a las compañías y recibe las quejas de la gente. Con ella y con los reglamentos del INDOTEL, usted puede reclamar una factura mal hecha sin que le corten el servicio.',
     en: 'This law sets the rules for landlines, mobiles, internet, cable, radio and television. It created INDOTEL, the State body that oversees the companies and takes people\'s complaints. With it and INDOTEL\'s regulations, you can dispute a wrong bill without having your service cut off.',
   },
   rights: [
-    { es: 'Puede escoger la compañía de teléfono o internet que más le convenga.', en: 'You can choose the phone or internet company that suits you best.' },
+    { es: 'Puede escoger la compañía de teléfono o internet que más le convenga.', en: 'You can choose the phone or internet company that suits you best.', de: 'Sie können die Telefon- oder Internetfirma wählen, die am besten zu Ihnen passt.' },
     { es: 'Lo que usted habla o manda por teléfono o internet es secreto: solo un juez puede ordenar que lo intervengan.', en: 'What you say or send by phone or internet is secret: only a judge can order it to be tapped.' },
     { es: 'La compañía tiene que recibir sus quejas, y darle gratis información de las tarifas.', en: 'The company must take your complaints, and give you rate information for free.' },
     { es: 'Mientras reclama una factura, no le pueden cortar el servicio ni cobrarle lo que está reclamando.', en: 'While you dispute a bill, they can’t cut your service or make you pay the disputed amount.' },

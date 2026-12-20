@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-176-07-municipios',
   number: '176-07',
   kind: 'ley',
-  short: { es: 'Ley del Distrito Nacional y los Municipios', en: 'Municipalities Law' },
+  short: { es: 'Ley del Distrito Nacional y los Municipios', en: 'Municipalities Law', de: 'Gemeindegesetz' },
   official: 'Ley núm. 176-07 del Distrito Nacional y los Municipios',
   date: '2007-07-17',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 176-07 de municipios explicada fácil: qué hace el ayuntamiento, la junta de distrito municipal, el presupuesto participativo y cómo reclamar.',
     en: 'Law 176-07 on municipalities made simple: what the town council does, municipal district boards, participatory budgeting and how to complain.',
+    de: 'Die Ley 176-07 über die Gemeinden einfach erklärt: was die Gemeindeverwaltung tut, die Gemeindebezirke, der Bürgerhaushalt und wie Sie sich beschweren.',
   },
   intro: {
     es: 'Esta ley organiza los ayuntamientos de los municipios y del Distrito Nacional, y también los distritos municipales. Dice qué servicios le tocan al ayuntamiento, cómo se gobierna, en qué tiene que gastar el dinero y cómo usted, como munícipe (vecino del municipio), puede participar y reclamar.',
     en: 'This law organises the town councils of the municipalities and the Distrito Nacional, as well as municipal districts. It says which services belong to the council, how it is governed, what it must spend its money on and how you, as a munícipe (resident of the municipality), can take part and complain.',
   },
   rights: [
-    { es: 'Tiene derecho a usar los servicios del ayuntamiento y a exigir que se presten bien.', en: 'You have the right to use the town council’s services and to demand they are provided well.' },
+    { es: 'Tiene derecho a usar los servicios del ayuntamiento y a exigir que se presten bien.', en: 'You have the right to use the town council’s services and to demand they are provided well.', de: 'Sie haben das Recht, die Dienste der Gemeinde zu nutzen und zu verlangen, dass sie gut erbracht werden.' },
     { es: 'Puede consultar los archivos del ayuntamiento y sacar copias; cada ayuntamiento debe tener una oficina de información.', en: 'You can look at the town council’s records and get copies; each council must have an information office.' },
     { es: 'Puede ayudar a decidir qué obras se hacen en su barrio o paraje con el presupuesto participativo.', en: 'You can help decide which works are done in your neighbourhood or village through participatory budgeting.' },
     { es: 'Todo municipio debe darle, entre otros, recogida de basura, limpieza de calles, cementerio, parques y bomberos.', en: 'Every municipality must provide, among others, rubbish collection, street cleaning, a cemetery, parks and firefighters.' },

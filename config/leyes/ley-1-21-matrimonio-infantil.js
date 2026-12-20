@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-1-21-matrimonio-infantil',
   number: '1-21',
   kind: 'ley',
-  short: { es: 'Ley que prohíbe el matrimonio infantil', en: 'Child Marriage Ban Law' },
+  short: { es: 'Ley que prohíbe el matrimonio infantil', en: 'Child Marriage Ban Law', de: 'Gesetz gegen die Kinderehe' },
   official: 'Ley núm. 1-21 que modifica y deroga varias disposiciones del Código Civil y de la Ley núm. 659 de 1944, sobre Actos del Estado Civil. Prohíbe el matrimonio entre personas menores de 18 años',
   date: '2021-01-06',
   gaceta: 'G. O. núm. 11004',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 1-21 explicada fácil: en República Dominicana nadie menor de 18 años puede casarse, en ninguna circunstancia, ni con permiso.',
     en: 'Law 1-21 made simple: in the Dominican Republic nobody under 18 may marry, under any circumstance, not even with permission.',
+    de: 'Die Ley 1-21 einfach erklärt: In der Dominikanischen Republik darf niemand unter 18 Jahren heiraten, unter keinen Umständen, auch nicht mit Erlaubnis.',
   },
   intro: {
     es: 'Antes de 2021, el Código Civil y la Ley 659 no cerraban del todo la puerta al matrimonio de menores de edad. La Ley 1-21, de enero de 2021, la cerró: ahora las personas menores de 18 años no pueden casarse en ninguna circunstancia.',
     en: 'Before 2021, the Civil Code and Law 659 did not fully close the door to the marriage of minors. Law 1-21, of January 2021, closed it: people under 18 may now not marry under any circumstance.',
   },
   rights: [
-    { es: 'Ninguna niña ni ningún niño menor de 18 años puede ser casado, en ninguna circunstancia.', en: 'No girl or boy under 18 can be married, under any circumstances.' },
+    { es: 'Ninguna niña ni ningún niño menor de 18 años puede ser casado, en ninguna circunstancia.', en: 'No girl or boy under 18 can be married, under any circumstances.', de: 'Kein Mädchen und kein Junge unter 18 Jahren darf verheiratet werden, unter keinen Umständen.' },
     { es: 'Ni el permiso de los padres, ni el de un juez, ni un embarazo abren la puerta al matrimonio de un menor.', en: 'Neither the parents’ permission, nor a judge’s, nor a pregnancy opens the door to marrying a minor.' },
     { es: 'Si un menor está siendo maltratado o abusado, lo protegen el Código de Niños, Niñas y Adolescentes y el Código Penal. En una emergencia, llame al 9-1-1.', en: 'If a minor is being mistreated or abused, the Children’s Code and the Criminal Code protect them. In an emergency, call 9-1-1.' },
   ],

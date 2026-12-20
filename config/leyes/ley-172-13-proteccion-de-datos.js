@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-172-13-proteccion-de-datos',
   number: '172-13',
   kind: 'ley',
-  short: { es: 'Ley de Protección de Datos Personales', en: 'Personal Data Protection Law' },
+  short: { es: 'Ley de Protección de Datos Personales', en: 'Personal Data Protection Law', de: 'Gesetz zum Schutz personenbezogener Daten' },
   official: 'Ley núm. 172-13 que tiene por objeto la protección integral de los datos personales asentados en archivos, registros públicos, bancos de datos u otros medios técnicos de tratamiento de datos destinados a dar informes, sean estos públicos o privados',
   date: '2013-12-13',
   gaceta: 'G. O. núm. 10737',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 172-13 de protección de datos explicada fácil: el buró de crédito, cómo ver y corregir sus datos, cuánto tiempo guardan una deuda y el hábeas data.',
     en: 'Law 172-13 on data protection made simple: the credit bureau, how to see and correct your data, how long a debt stays on file, and habeas data.',
+    de: 'Die Ley 172-13 zum Datenschutz einfach erklärt: Kreditauskunftei, Ihre Daten sehen und berichtigen, wie lange eine Schuld gespeichert bleibt, habeas data.',
   },
   intro: {
     es: 'Esta ley protege la información de usted que está guardada en archivos y bases de datos, del Estado o de empresas privadas. Le da derecho a saber qué datos tienen de usted, para qué los usan, y a pedir que los corrijan o los borren cuando están mal. Una parte grande de la ley trata de los burós de crédito, que la ley llama Sociedades de Información Crediticia (SIC).',
     en: 'This law protects information about you kept in files and databases, whether held by the State or private companies. It gives you the right to know what data they hold about you and what it is used for, and to have it corrected or deleted when it is wrong. A large part of the law deals with credit bureaus, which the law calls Sociedades de Información Crediticia (SIC).',
   },
   rights: [
-    { es: 'Puede pedirle su reporte al buró de crédito gratis cuatro veces al año, y se lo tienen que dar en 5 días hábiles.', en: 'You can ask the credit bureau for your report free four times a year, and they must give it to you within 5 working days.' },
+    { es: 'Puede pedirle su reporte al buró de crédito gratis cuatro veces al año, y se lo tienen que dar en 5 días hábiles.', en: 'You can ask the credit bureau for your report free four times a year, and they must give it to you within 5 working days.', de: 'Sie können Ihren Bericht bei der Kreditauskunftei viermal im Jahr kostenlos anfordern, und Sie müssen ihn innerhalb von 5 Werktagen bekommen.' },
     { es: 'Si un dato suyo está mal, tienen que corregirlo en 10 días hábiles después de comprobarlo, sin cobrarle nada.', en: 'If your data is wrong, they must fix it within 10 working days after checking, without charging you.' },
     { es: 'Una deuda no puede salir en el buró más de 48 meses.', en: 'A debt can’t show on the credit bureau for more than 48 months.' },
     { es: 'Si usted fue fiador, el atraso del deudor no puede salir en su reporte ni bajarle el puntaje.', en: 'If you were a guarantor, the borrower’s late payments can’t show on your report or lower your score.' },

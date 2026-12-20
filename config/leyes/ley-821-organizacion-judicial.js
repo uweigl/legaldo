@@ -6,7 +6,7 @@ module.exports = {
   id: 'ley-821-organizacion-judicial',
   number: '821',
   kind: 'ley',
-  short: { es: 'Ley de Organización Judicial', en: 'Judicial Organisation Law' },
+  short: { es: 'Ley de Organización Judicial', en: 'Judicial Organisation Law', de: 'Gerichtsverfassungsgesetz' },
   official: 'Ley núm. 821 de Organización Judicial, del 21 de noviembre de 1927, y sus modificaciones',
   date: '1927-11-21',
   gaceta: null,
@@ -21,13 +21,14 @@ module.exports = {
   summary: {
     es: 'Ley 821 de Organización Judicial explicada fácil: juzgado de paz, primera instancia, corte de apelación y Suprema Corte, y qué ve cada uno.',
     en: 'Law 821 on judicial organisation made simple: justice of the peace, first instance, court of appeal and Supreme Court, and what each one hears.',
+    de: 'Die Ley 821 zur Gerichtsorganisation einfach erklärt: Friedensgericht, erste Instanz, Berufungsgericht, Oberster Gerichtshof und wofür jedes zuständig ist.',
   },
   intro: {
     es: 'La Ley 821 de 1927 organizó los tribunales del país por distritos judiciales, y ha sido cambiada muchas veces. Hoy la Constitución y los códigos dicen qué ve cada tribunal. Aquí le explicamos, de abajo hacia arriba, a qué puerta tocar: el juzgado de paz, el juzgado de primera instancia, la corte de apelación y la Suprema Corte de Justicia.',
     en: 'Law 821 of 1927 organised the country\'s courts by judicial districts, and it has been changed many times. Today the Constitution and the codes say what each court hears. Here we explain, from the bottom up, which door to knock on: the justice of the peace, the court of first instance, the court of appeal and the Supreme Court of Justice.',
   },
   rights: [
-    { es: 'La justicia es gratis: a ningún juez se le paga por decidir su caso.', en: 'Justice is free: no judge is paid to decide your case.' },
+    { es: 'La justicia es gratis: a ningún juez se le paga por decidir su caso.', en: 'Justice is free: no judge is paid to decide your case.', de: 'Die Justiz ist kostenlos: Kein Richter wird dafür bezahlt, Ihren Fall zu entscheiden.' },
     { es: 'Si no está de acuerdo con una sentencia, puede pedir que la revise un tribunal más alto, dentro de los plazos de la ley.', en: 'If you disagree with a judgment, you can ask a higher court to review it, within the legal deadlines.' },
     { es: 'Los pleitos de alquiler y los cobros pequeños los ve el juzgado de paz, el tribunal más cercano a usted.', en: 'Rent disputes and small debts go to the justice of the peace, the court closest to you.' },
     { es: 'Si lo acusan y no tiene abogado, el Estado le da un defensor público.', en: 'If you are accused and have no lawyer, the State gives you a public defender.' },

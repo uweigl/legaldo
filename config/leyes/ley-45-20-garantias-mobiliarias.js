@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-45-20-garantias-mobiliarias',
   number: '45-20',
   kind: 'ley',
-  short: { es: 'Ley de Garantías Mobiliarias', en: 'Movable Collateral Law' },
+  short: { es: 'Ley de Garantías Mobiliarias', en: 'Movable Collateral Law', de: 'Gesetz über Mobiliarsicherheiten' },
   official: 'Ley núm. 45-20 de Garantías Mobiliarias',
   date: '2020-02-18',
   gaceta: 'G. O. núm. 10972',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 45-20 de Garantías Mobiliarias explicada fácil: cómo dar en garantía la cosecha, el ganado o el tractor para un préstamo, y qué pasa si no paga.',
     en: 'Law 45-20 on movable collateral, made simple: pledging your crop, cattle or tractor for a loan, and what happens if you do not pay.',
+    de: 'Die Ley 45-20 über Mobiliarsicherheiten einfach erklärt: Ernte, Vieh oder Traktor als Kreditsicherheit geben, und was passiert, wenn Sie nicht zahlen.',
   },
   intro: {
     es: 'Esta ley dice cómo se puede usar lo que uno tiene, que no sea tierra ni casa, para respaldar un préstamo: la cosecha, las vacas, el tractor, la motocicleta, la mercancía del colmado o lo que le deben sus clientes. Reemplazó la vieja prenda agrícola de la Ley de Fomento Agrícola y creó un registro electrónico donde se anotan esas garantías.',
     en: 'This law says how you can use what you own, other than land or a house, to back a loan: your crop, your cows, your tractor, your motorbike, the goods in your shop or what your customers owe you. It replaced the old agricultural pledge of the Agricultural Development Law and created an electronic registry where those guarantees are recorded.',
   },
   rights: [
-    { es: 'Puede usar su cosecha, sus vacas, su tractor, su motor o su mercancía para respaldar un préstamo.', en: 'You can use your crop, cattle, tractor, motorbike or stock to back a loan.' },
+    { es: 'Puede usar su cosecha, sus vacas, su tractor, su motor o su mercancía para respaldar un préstamo.', en: 'You can use your crop, cattle, tractor, motorbike or stock to back a loan.', de: 'Sie können Ihre Ernte, Ihr Vieh, Ihren Traktor, Ihr Motorrad oder Ihre Ware als Sicherheit für einen Kredit nutzen.' },
     { es: 'Por lo general usted se queda con la cosa y la sigue trabajando mientras paga.', en: 'Usually you keep the item and go on using it while you pay.' },
     { es: 'No hace falta notario: basta un contrato escrito, en papel o electrónico.', en: 'You don’t need a notary: a written contract, on paper or electronic, is enough.' },
     { es: 'Hasta antes de la subasta, puede pagar lo que debe más los gastos y parar todo.', en: 'Up until the auction, you can pay what you owe plus costs and stop everything.' },

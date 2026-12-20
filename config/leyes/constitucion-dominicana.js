@@ -3,7 +3,7 @@ module.exports = {
   id: 'constitucion-dominicana',
   number: null,
   kind: 'constitucion',
-  short: { es: 'Constitución de la República', en: 'Constitution of the Republic' },
+  short: { es: 'Constitución de la República', en: 'Constitution of the Republic', de: 'Verfassung der Republik' },
   official: 'Constitución de la República Dominicana, proclamada el 27 de octubre de 2024',
   date: '2024-10-27',
   gaceta: 'G. O. núm. 11170',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Constitución dominicana de 2024 explicada fácil: sus derechos, el debido proceso, la propiedad, la familia, el amparo y lo que cambió en 2024.',
     en: 'The 2024 Dominican Constitution in plain words: your rights, due process, property, family, amparo, and what changed in 2024.',
+    de: 'Die dominikanische Verfassung von 2024 einfach erklärt: Ihre Rechte, faires Verfahren, Eigentum, Familie, der amparo und was sich 2024 änderte.',
   },
   intro: {
     es: 'La Constitución es la ley madre del país: ninguna ley, decreto ni resolución puede ir en contra de ella, y si lo hace, no vale. Dice cómo se organiza el Estado y, sobre todo, qué derechos tiene usted y cómo defenderlos. La que rige hoy fue proclamada el 27 de octubre de 2024.',
     en: 'The Constitution is the country\'s mother law: no law, decree or regulation may go against it, and if one does, it is void. It sets out how the State is organised and, above all, what rights you have and how to defend them. The one in force today was proclaimed on 27 October 2024.',
   },
   rights: [
-    { es: 'Nadie lo puede discriminar por su color, edad, discapacidad, nacionalidad, religión, opinión política o condición social.', en: 'Nobody may discriminate against you for your colour, age, disability, nationality, religion, political opinion or social status.' },
+    { es: 'Nadie lo puede discriminar por su color, edad, discapacidad, nacionalidad, religión, opinión política o condición social.', en: 'Nobody may discriminate against you for your colour, age, disability, nationality, religion, political opinion or social status.', de: 'Niemand darf Sie wegen Ihrer Hautfarbe, Ihres Alters, einer Behinderung, Ihrer Nationalität, Religion, politischen Meinung oder sozialen Stellung benachteiligen.' },
     { es: 'Nadie lo puede meter preso sin orden escrita de un juez, salvo que lo agarren cometiendo el delito.', en: 'Nobody can jail you without a judge’s written order, unless you are caught in the act.' },
     { es: 'Si lo detienen, en 48 horas tienen que llevarlo ante un juez o soltarlo. Puede llamar enseguida a su familia o a un abogado.', en: 'If you are detained, within 48 hours they must take you before a judge or let you go. You can call your family or a lawyer right away.' },
     { es: 'Usted es inocente hasta que una sentencia firme diga lo contrario, y no tiene que declarar contra usted mismo.', en: 'You are innocent until a final judgment says otherwise, and you don’t have to testify against yourself.' },

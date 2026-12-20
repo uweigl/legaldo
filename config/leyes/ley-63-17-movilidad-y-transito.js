@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-63-17-movilidad-y-transito',
   number: '63-17',
   kind: 'ley',
-  short: { es: 'Ley de Tránsito y Movilidad', en: 'Traffic and Mobility Law' },
+  short: { es: 'Ley de Tránsito y Movilidad', en: 'Traffic and Mobility Law', de: 'Verkehrs- und Mobilitätsgesetz' },
   official: 'Ley núm. 63-17, de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial de la República Dominicana',
   date: '2017-02-21',
   gaceta: 'G. O. núm. 10875',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 63-17 de tránsito explicada fácil: licencia, casco en el motor, alcohol, seguro, multas, puntos, INTRANT y DIGESETT.',
     en: 'Law 63-17, the Dominican traffic law, made simple: licence, motorcycle helmets, alcohol, insurance, fines, points, INTRANT and DIGESETT.',
+    de: 'Die Ley 63-17, das dominikanische Verkehrsgesetz, einfach erklärt: Führerschein, Motorradhelm, Alkohol, Versicherung, Bußgelder, Punkte, INTRANT und DIGESETT.',
   },
   intro: {
     es: 'La Ley 63-17 es la ley de tránsito de la República Dominicana. Dice quién manda en las calles y carreteras, qué papeles necesita para manejar un carro o un motor, qué está prohibido y cuánto cuestan las multas. Le sirve igual al que maneja una guagua, al motoconchista y al que va a pie.',
     en: 'Law 63-17 is the traffic law of the Dominican Republic. It says who is in charge of streets and roads, what papers you need to drive a car or a motorcycle, what is forbidden and how fines are worked out. It matters to the bus driver, the motorcycle-taxi driver and the pedestrian alike.',
   },
   rights: [
-    { es: 'Si un agente de la DIGESETT lo para, tiene que decirle por qué y enseñarle su identificación.', en: 'If a DIGESETT officer stops you, they must tell you why and show you their ID.' },
+    { es: 'Si un agente de la DIGESETT lo para, tiene que decirle por qué y enseñarle su identificación.', en: 'If a DIGESETT officer stops you, they must tell you why and show you their ID.', de: 'Wenn ein Beamter der DIGESETT Sie anhält, muss er Ihnen sagen, warum, und Ihnen seinen Ausweis zeigen.' },
     { es: 'Le toca 30 días para pagar la multa o reclamarla ante el tribunal. Si paga por su cuenta, paga lo más bajo.', en: 'You get 30 days to pay a fine or challenge it in court. If you pay on your own, you pay the lowest amount.' },
     { es: 'Si da positivo en el alcoholímetro, se puede ir antes de las cuatro horas si un familiar o amigo se hace cargo de llevarlo.', en: 'If you fail the breath test, you can leave before the four hours are up if a relative or friend takes charge of driving you.' },
     { es: 'Si es víctima de un accidente, cobra primero del seguro del vehículo culpable.', en: 'If you are the victim of an accident, you are paid first from the at-fault vehicle’s insurance.' },

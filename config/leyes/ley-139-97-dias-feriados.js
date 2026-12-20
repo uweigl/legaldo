@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-139-97-dias-feriados',
   number: '139-97',
   kind: 'ley',
-  short: { es: 'Ley de días feriados (traslado a los lunes)', en: 'Public Holidays Law (moving holidays to Mondays)' },
+  short: { es: 'Ley de días feriados (traslado a los lunes)', en: 'Public Holidays Law (moving holidays to Mondays)', de: 'Feiertagsgesetz (Verlegung auf den Montag)' },
   official: 'Ley núm. 139-97, del 19 de junio de 1997, mediante la cual los días feriados del calendario que coincidan con los días martes, miércoles, jueves o viernes son trasladados de fecha',
   date: '1997-06-19',
   gaceta: 'G. O. núm. 9957',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 139-97 de días feriados explicada fácil: qué feriados se mueven al lunes, cuáles nunca se mueven y cuánto le pagan si trabaja ese día.',
     en: 'Law 139-97 on public holidays made simple: which holidays move to Monday, which never move, and what you are paid if you work that day.',
+    de: 'Die Ley 139-97 über Feiertage einfach erklärt: welche Feiertage auf den Montag rücken, welche nie, und was Sie bekommen, wenn Sie an dem Tag arbeiten.',
   },
   intro: {
     es: 'La Ley 139-97 es la que pasa ciertos días feriados para el lunes, para que el descanso quede pegado al fin de semana y no corte la semana de trabajo por la mitad. No crea feriados nuevos: solo dice cuándo se disfrutan. Cada año el Ministerio de Trabajo publica el calendario con lo que se mueve y lo que no.',
     en: 'Law 139-97 is the law that moves certain public holidays to a Monday, so the day off sits next to the weekend instead of cutting the working week in half. It does not create new holidays: it only says when they are taken. Every year the Ministry of Labour publishes the calendar showing what moves and what does not.',
   },
   rights: [
-    { es: 'Si el feriado cae martes o miércoles, descansa el lunes de antes; si cae jueves o viernes, el lunes de después.', en: 'If the holiday falls on Tuesday or Wednesday, you rest the Monday before; if Thursday or Friday, the Monday after.' },
+    { es: 'Si el feriado cae martes o miércoles, descansa el lunes de antes; si cae jueves o viernes, el lunes de después.', en: 'If the holiday falls on Tuesday or Wednesday, you rest the Monday before; if Thursday or Friday, the Monday after.', de: 'Fällt der Feiertag auf Dienstag oder Mittwoch, ruhen Sie am Montag davor; fällt er auf Donnerstag oder Freitag, am Montag danach.' },
     { es: 'Si le toca trabajar un feriado, le pagan doble: el salario del día más un 100%.', en: 'If you have to work on a holiday, you get double pay: the day’s wage plus 100%.' },
     { es: 'Si el feriado se pasó para el lunes, su día libre y su pago doble son el lunes, no la fecha vieja.', en: 'If the holiday moved to Monday, your day off and your double pay are on Monday, not the old date.' },
     { es: 'La ley se aplica en todos los establecimientos del país.', en: 'The law applies in every workplace in the country.' },

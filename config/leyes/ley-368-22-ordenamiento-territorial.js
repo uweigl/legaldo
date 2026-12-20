@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-368-22-ordenamiento-territorial',
   number: '368-22',
   kind: 'ley',
-  short: { es: 'Ley de Ordenamiento Territorial y Uso de Suelo', en: 'Land-Use and Territorial Planning Law' },
+  short: { es: 'Ley de Ordenamiento Territorial y Uso de Suelo', en: 'Land-Use and Territorial Planning Law', de: 'Gesetz über Raumordnung und Bodennutzung' },
   official: 'Ley núm. 368-22 de Ordenamiento Territorial, Uso de Suelo y Asentamientos Humanos. Crea el Sistema Nacional de Información Territorial',
   date: '2022-12-22',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 368-22 de ordenamiento territorial explicada fácil: uso de suelo, planes municipales, quién da el permiso y qué cambió desde 2022.',
     en: 'Law 368-22 on land use and territorial planning made simple: land-use permits, municipal plans, who grants them and what changed since 2022.',
+    de: 'Die Ley 368-22 über Raumordnung einfach erklärt: Genehmigungen zur Bodennutzung, Gemeindepläne, wer sie erteilt und was sich seit 2022 geändert hat.',
   },
   intro: {
     es: 'La Ley 368-22, promulgada el 22 de diciembre de 2022, pone orden en dónde se puede construir y para qué se puede usar cada pedazo de tierra en el país: casas, negocios, fábricas, hoteles, siembras o bosque. Manda a hacer planes de ordenamiento en los distintos niveles del Estado, desde el nacional hasta el municipal, y reemplazó el viejo sistema de uso de suelo de la Ley 6232 de 1963.',
     en: 'Law 368-22, enacted on 22 December 2022, sets the rules on where building is allowed and what each piece of land in the country may be used for: homes, shops, factories, hotels, crops or forest. It calls for planning schemes at the different levels of the State, from national to municipal, and replaced the old land-use system of Law 6232 of 1963.',
   },
   rights: [
-    { es: 'Puede participar en las decisiones sobre el uso del suelo de su lugar.', en: 'You can take part in decisions about how land is used where you live.' },
+    { es: 'Puede participar en las decisiones sobre el uso del suelo de su lugar.', en: 'You can take part in decisions about how land is used where you live.', de: 'Sie können bei Entscheidungen mitreden, wie der Boden dort genutzt wird, wo Sie leben.' },
     { es: 'El permiso de uso de suelo lo da la Oficina de Planeamiento Urbano de la alcaldía, no los regidores.', en: 'The land-use permit comes from the town hall’s Urban Planning Office, not the councillors.' },
     { es: 'El Gobierno central no le puede pasar por encima al ayuntamiento por el Consejo de Ministros para decidir el uso de suelo.', en: 'The central government can’t override the town council through the Council of Ministers to decide land use.' },
   ],

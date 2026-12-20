@@ -6,7 +6,7 @@ module.exports = {
   id: 'ley-122-05-asociaciones-sin-fines-de-lucro',
   number: '122-05',
   kind: 'ley',
-  short: { es: 'Ley de Asociaciones sin Fines de Lucro', en: 'Non-Profit Associations Law' },
+  short: { es: 'Ley de Asociaciones sin Fines de Lucro', en: 'Non-Profit Associations Law', de: 'Gesetz über gemeinnützige Vereinigungen' },
   official: 'Ley núm. 122-05 para la Regulación y Fomento de las Asociaciones sin Fines de Lucro en la República Dominicana',
   date: '2005-04-08',
   gaceta: null,
@@ -21,13 +21,14 @@ module.exports = {
   summary: {
     es: 'La Ley 122-05 explicada fácil: cómo se forma y se registra una asociación, fundación, club o junta de vecinos, y qué debe cumplir cada año.',
     en: 'Law 122-05 made simple: how an association, foundation, club or neighbours\' board is formed and registered, and what it must do each year.',
+    de: 'Die Ley 122-05 einfach erklärt: wie ein Verein, eine Stiftung, ein Club oder ein Nachbarschaftsrat gegründet und eingetragen wird und was jedes Jahr zu tun ist.',
   },
   intro: {
     es: 'Una junta de vecinos, un club deportivo, una asociación de estudiantes, una fundación o un grupo de iglesia: todos son asociaciones sin fines de lucro. Se juntan para ayudar, no para repartirse ganancias. La Ley 122-05 dice cómo nacen ante la ley, cómo se registran y qué apoyo del Estado pueden pedir.',
     en: 'A neighbours\' board, a sports club, a student association, a foundation or a church group: all are non-profit associations. They come together to help, not to share profits. Law 122-05 says how they come into being in law, how they register and what State support they can request.',
   },
   rights: [
-    { es: 'Puede formar con otras personas una asociación, fundación o club sin fines de lucro.', en: 'You can form a non-profit association, foundation or club with other people.' },
+    { es: 'Puede formar con otras personas una asociación, fundación o club sin fines de lucro.', en: 'You can form a non-profit association, foundation or club with other people.', de: 'Sie können mit anderen Menschen einen gemeinnützigen Verein, eine Stiftung oder einen Club gründen.' },
     { es: 'Una vez incorporada, su asociación tiene vida propia ante la ley: puede firmar, tener cuenta y recibir fondos a su nombre.', en: 'Once incorporated, your association has its own legal life: it can sign, hold an account and receive funds in its own name.' },
     { es: 'Una asociación registrada puede pedir fondos públicos en la convocatoria del presupuesto del Estado.', en: 'A registered association can apply for public funds in the State budget\'s call.' },
     { es: 'Puede participar en espacios de diálogo con el Estado y recibir apoyo para fortalecerse.', en: 'It can take part in dialogue with the State and get support to grow stronger.' },

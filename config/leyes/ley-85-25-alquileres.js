@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-85-25-alquileres',
   number: '85-25',
   kind: 'ley',
-  short: { es: 'Ley de Alquileres y Desahucios', en: 'Rental and Eviction Law' },
+  short: { es: 'Ley de Alquileres y Desahucios', en: 'Rental and Eviction Law', de: 'Miet- und Räumungsgesetz' },
   official: 'Ley núm. 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios',
   date: '2025-08-14',
   gaceta: 'G. O. núm. 11211',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 85-25 de alquileres explicada fácil: contrato, depósito de dos meses, aumentos, desalojo, avisos de 90 días y qué juez conoce el caso.',
     en: 'Rental Law 85-25 made simple: lease, two-month deposit, rent increases, eviction, 90-day notices and which court hears the case.',
+    de: 'Die Ley 85-25 über Mieten einfach erklärt: Mietvertrag, Kaution von zwei Monaten, Mieterhöhungen, Räumung, 90-Tage-Fristen und welches Gericht zuständig ist.',
   },
   intro: {
     es: 'Desde agosto de 2025, la Ley 85-25 es la que manda cuando usted alquila una casa, un apartamento o un local, o cuando usted es el dueño que alquila. Reemplazó las reglas viejas de 1955 y 1959 y puso todo en un solo texto: qué debe decir el contrato, cuánto depósito se puede pedir, cuánto puede subir el alquiler y cómo se saca a un inquilino, siempre con un juez.',
     en: 'Since August 2025, Law 85-25 governs renting a house, apartment or shop in the Dominican Republic, whether you are the tenant or the landlord. It replaced the old rules from 1955 and 1959 and gathered everything in one text: what the lease must say, how much deposit may be asked, how much the rent may rise and how a tenant may be evicted, always through a judge.',
   },
   rights: [
-    { es: 'Por una vivienda, no le pueden pedir más de dos meses de depósito.', en: 'For a home, they cannot ask you for more than two months’ deposit.' },
+    { es: 'Por una vivienda, no le pueden pedir más de dos meses de depósito.', en: 'For a home, they cannot ask you for more than two months’ deposit.', de: 'Für eine Wohnung darf man von Ihnen nicht mehr als zwei Monatsmieten Kaution verlangen.' },
     { es: 'Si el contrato no dice otra cosa, no le pueden subir el alquiler de su casa más del 10 %.', en: 'Unless the contract says otherwise, your home rent cannot go up more than 10 %.' },
     { es: 'Nadie lo puede sacar de la casa por su cuenta: hace falta la sentencia de un juez.', en: 'Nobody can throw you out on their own: it takes a judge’s ruling.' },
     { es: 'Si el dueño quiere la casa porque se venció el contrato, tiene que avisarle por lo menos 90 días antes.', en: 'If the landlord wants the house back because the contract ended, they must give you at least 90 days’ notice.' },

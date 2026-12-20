@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-288-05-buros-de-credito',
   number: '288-05',
   kind: 'ley',
-  short: { es: 'Ley de los burós de crédito (2005)', en: 'Credit Bureau Law (2005)' },
+  short: { es: 'Ley de los burós de crédito (2005)', en: 'Credit Bureau Law (2005)', de: 'Gesetz über Kreditauskunfteien (2005)' },
   official: 'Ley núm. 288-05 que regula las Sociedades de Intermediación Crediticia y de Protección al Titular de la Información',
   date: '2005-08-18',
   gaceta: 'G. O. núm. 10332',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 288-05 de los burós de crédito ya no rige: qué decía del reporte, los reclamos y los siete años, y qué dice hoy la Ley 172-13.',
     en: 'Credit bureau Law 288-05 is no longer in force: what it said about reports, complaints and the seven years, and what Law 172-13 says today.',
+    de: 'Die Ley 288-05 über Kreditauskunfteien gilt nicht mehr: was sie zu Auskünften, Beschwerden und den sieben Jahren sagte und was heute die Ley 172-13 sagt.',
   },
   intro: {
     es: 'La Ley 288-05 fue la primera que puso reglas a los burós de crédito, las empresas que guardan la historia de lo que usted debe y paga. En 2013 la Ley 172-13 la quitó y puso reglas nuevas, mejores para usted. Esta página le cuenta qué decía la ley vieja, porque mucha gente todavía la nombra, y le dice dónde están hoy sus derechos.',
     en: 'Law 288-05 was the first to set rules for credit bureaus, the companies that keep the record of what you owe and pay. In 2013 Law 172-13 replaced it with new rules that are better for you. This page explains what the old law said, since many people still mention it, and where your rights are today.',
   },
   rights: [
-    { es: 'Esta ley ya no rige: hoy el buró de crédito sigue la Ley 172-13, de diciembre de 2013.', en: 'This law no longer applies: today credit bureaus follow Law 172-13, of December 2013.' },
+    { es: 'Esta ley ya no rige: hoy el buró de crédito sigue la Ley 172-13, de diciembre de 2013.', en: 'This law no longer applies: today credit bureaus follow Law 172-13, of December 2013.', de: 'Dieses Gesetz gilt nicht mehr: Heute richten sich Kreditauskunfteien nach der Ley 172-13 vom Dezember 2013.' },
     { es: 'Con la ley de hoy, puede pedir su reporte gratis cuatro veces al año, y se lo dan en cinco días hábiles.', en: 'Under today’s law, you can ask for your report free four times a year, and you get it within five working days.' },
     { es: 'Con la ley de hoy, una deuda no puede salir en su reporte más de 48 meses; la ley vieja decía 84.', en: 'Under today’s law, a debt can’t show on your report for more than 48 months; the old law said 84.' },
     { es: 'Desde 2005, el atraso de otra persona no puede salir en el reporte de quien fue su fiador.', en: 'Since 2005, someone else’s late payments can’t show on the report of the person who was their guarantor.' },

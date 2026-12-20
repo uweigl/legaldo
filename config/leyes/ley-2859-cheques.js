@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-2859-cheques',
   number: '2859',
   kind: 'ley',
-  short: { es: 'Ley de Cheques', en: 'Cheques Act' },
+  short: { es: 'Ley de Cheques', en: 'Cheques Act', de: 'Scheckgesetz' },
   official: 'Ley núm. 2859 sobre Cheques',
   date: '1951-04-30',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 2859 de Cheques explicada fácil: qué debe tener un cheque, el cheque sin fondos, el cheque digital y qué cambió con el nuevo Código Penal.',
     en: 'Law 2859, the Dominican Cheques Act, made simple: what a cheque must have, bounced cheques, digital cheques and what the new Penal Code changed.',
+    de: 'Die Ley 2859, das dominikanische Scheckgesetz, einfach erklärt: was ein Scheck braucht, ungedeckte und digitale Schecks, was das neue Strafgesetzbuch änderte.',
   },
   intro: {
     es: 'La Ley de Cheques es de 1951 y todavía es la que manda cuando alguien paga con cheque. Pone las reglas del cheque y castiga a quien da un cheque sin fondos. Con el nuevo Código Penal, que empezó a regir en agosto de 2026, esta ley especial se mantiene.',
     en: 'The Cheques Act dates from 1951 and is still the law that applies when someone pays by cheque. It sets the rules for cheques and punishes anyone who writes a cheque without funds. With the new Penal Code, in force since August 2026, this special law remains in place.',
   },
   rights: [
-    { es: 'Si le dan un cheque sin fondos, la ley castiga a quien se lo dio, y puede ir ante la justicia.', en: 'If you get a cheque without funds, the law punishes whoever gave it, and you can go to court.' },
+    { es: 'Si le dan un cheque sin fondos, la ley castiga a quien se lo dio, y puede ir ante la justicia.', en: 'If you get a cheque without funds, the law punishes whoever gave it, and you can go to court.', de: 'Wenn Sie einen ungedeckten Scheck bekommen, bestraft das Gesetz den, der ihn ausgestellt hat, und Sie können vor Gericht gehen.' },
     { es: 'Un cheque cobrado por foto o de forma digital vale igual que el papel, y la imagen sirve de prueba.', en: 'A cheque cashed by photo or digitally counts the same as paper, and the image is proof.' },
     { es: 'Puede pedir un cheque certificado o de administración en negocios grandes: el banco ya apartó el dinero.', en: 'In big deals you can ask for a certified or cashier’s cheque: the bank has already set the money aside.' },
   ],

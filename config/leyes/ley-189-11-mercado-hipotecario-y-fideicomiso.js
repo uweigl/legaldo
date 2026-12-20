@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-189-11-mercado-hipotecario-y-fideicomiso',
   number: '189-11',
   kind: 'ley',
-  short: { es: 'Ley de Mercado Hipotecario y Fideicomiso', en: 'Mortgage Market and Trust Law' },
+  short: { es: 'Ley de Mercado Hipotecario y Fideicomiso', en: 'Mortgage Market and Trust Law', de: 'Gesetz über Hypothekenmarkt und Treuhand' },
   official: 'Ley núm. 189-11 para el Desarrollo del Mercado Hipotecario y el Fideicomiso en la República Dominicana',
   date: '2011-07-16',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 189-11 explicada fácil: fideicomiso, comprar apartamento en planos, vivienda de bajo costo, bono ITBIS y qué pasa si no paga la hipoteca.',
     en: 'Law 189-11 made simple: trusts, buying off plan, low-cost housing, the ITBIS housing bonus and what happens if you miss mortgage payments.',
+    de: 'Die Ley 189-11 einfach erklärt: Treuhand, Kauf vom Plan, günstiger Wohnraum, der ITBIS-Wohnbonus und was passiert, wenn Sie die Hypothek nicht zahlen.',
   },
   intro: {
     es: 'Esta ley de 2011 trajo al país el fideicomiso, la figura que hoy usan muchos proyectos para vender apartamentos en planos. También creó beneficios para la vivienda de bajo costo, cuentas de ahorro para comprar casa y un camino más corto para que el banco cobre una hipoteca que no se paga.',
     en: 'This 2011 law brought the trust (fideicomiso) to the Dominican Republic, the tool many developers now use to sell apartments off plan. It also created benefits for low-cost housing, savings accounts to buy a home, and a shorter procedure for lenders to enforce an unpaid mortgage.',
   },
   rights: [
-    { es: 'Si compra en planos con fideicomiso, el terreno y el dinero del proyecto quedan aparte de las otras deudas del constructor.', en: 'If you buy off-plan through a trust, the land and project money are kept apart from the builder’s other debts.' },
+    { es: 'Si compra en planos con fideicomiso, el terreno y el dinero del proyecto quedan aparte de las otras deudas del constructor.', en: 'If you buy off-plan through a trust, the land and project money are kept apart from the builder’s other debts.', de: 'Wenn Sie vom Plan über eine Treuhand kaufen, bleiben Grundstück und Projektgeld getrennt von den übrigen Schulden des Bauträgers.' },
     { es: 'Si compra su primera vivienda en un fideicomiso de bajo costo calificado, le toca un bono que le devuelve el ITBIS de la construcción.', en: 'If you buy your first home in an approved low-cost trust, you get a bonus that returns the ITBIS paid on building it.' },
     { es: 'Esa primera vivienda de bajo costo no paga impuesto de transferencia al terminar de pagarla.', en: 'That first low-cost home pays no transfer tax once you finish paying for it.' },
     { es: 'Puede pedir a su patrón que le descuente del sueldo para una cuenta de ahorro para la casa, hasta el 30 % del salario.', en: 'You can ask your employer to deduct part of your wage into a home savings account, up to 30% of your salary.' },

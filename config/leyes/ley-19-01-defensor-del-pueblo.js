@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-19-01-defensor-del-pueblo',
   number: '19-01',
   kind: 'ley',
-  short: { es: 'Ley del Defensor del Pueblo', en: 'Ombudsman Law' },
+  short: { es: 'Ley del Defensor del Pueblo', en: 'Ombudsman Law', de: 'Gesetz über den Bürgerbeauftragten' },
   official: 'Ley núm. 19-01 que crea el Defensor del Pueblo',
   date: '2001-02-01',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 19-01 del Defensor del Pueblo explicada fácil: cuándo quejarse de una oficina pública o un servicio público, cómo y en qué plazo.',
     en: 'Law 19-01 on the Ombudsman (Defensor del Pueblo) made simple: when to complain about a public office or public service, how, and by when.',
+    de: 'Die Ley 19-01 über den Bürgerbeauftragten (Defensor del Pueblo) einfach erklärt: wann Sie sich über Behörden oder öffentliche Dienste beschweren, wie, bis wann.',
   },
   intro: {
     es: 'El Defensor del Pueblo es una autoridad independiente que vigila que las oficinas del Estado y las empresas que dan servicios públicos (luz, agua y otros) traten bien a la gente y cumplan la ley. Usted puede ir a quejarse sin pagar nada. No es un tribunal, pero puede investigar, llamar la atención al funcionario y hacer pública la falta.',
     en: 'The Ombudsman is an independent authority that checks that State offices and companies providing public services (electricity, water and others) treat people properly and obey the law. You can complain to it free of charge. It is not a court, but it can investigate, admonish the official and make the fault public.',
   },
   rights: [
-    { es: 'Puede quejarse ante el Defensor del Pueblo si una oficina del Estado o una empresa de luz, agua u otro servicio público lo trata mal.', en: 'You can complain to the Ombudsman if a State office or a power, water or other public service company treats you badly.' },
+    { es: 'Puede quejarse ante el Defensor del Pueblo si una oficina del Estado o una empresa de luz, agua u otro servicio público lo trata mal.', en: 'You can complain to the Ombudsman if a State office or a power, water or other public service company treats you badly.', de: 'Sie können sich beim Defensor del Pueblo beschweren, wenn eine staatliche Stelle oder ein Strom-, Wasser- oder anderer öffentlicher Versorger Sie schlecht behandelt.' },
     { es: 'Quejarse no le cuesta nada: no se paga impuesto ni tasa.', en: 'Complaining costs nothing: there is no tax or fee.' },
     { es: 'Puede poner la queja por escrito, de palabra o por cualquier medio; si no sabe firmar, pone su huella.', en: 'You can complain in writing, by word of mouth or any other way; if you can’t sign, you use your fingerprint.' },
     { es: 'La oficina investigada debe responder en 15 días hábiles, y el Defensor decide en 60 días hábiles.', en: 'The office under investigation must reply within 15 working days, and the Ombudsman decides within 60 working days.' },

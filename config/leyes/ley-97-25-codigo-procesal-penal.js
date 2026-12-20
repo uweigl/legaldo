@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-97-25-codigo-procesal-penal',
   number: '97-25',
   kind: 'ley',
-  short: { es: 'Código Procesal Penal (nuevo)', en: 'Criminal Procedure Code (new)' },
+  short: { es: 'Código Procesal Penal (nuevo)', en: 'Criminal Procedure Code (new)', de: 'Strafprozessordnung (neu)' },
   official: 'Ley núm. 97-25, Orgánica que instituye el Código Procesal Penal de la República Dominicana',
   date: '2025-12-07',
   gaceta: 'G. O. núm. 11221',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'El nuevo Código Procesal Penal, Ley 97-25, explicado fácil: sus derechos si le acusan, prisión preventiva, la víctima, la querella y los plazos.',
     en: 'The new Criminal Procedure Code, Law 97-25, in plain words: your rights if accused, pre-trial detention, the victim, complaints and time limits.',
+    de: 'Die neue Strafprozessordnung, Ley 97-25, einfach erklärt: Ihre Rechte als Beschuldigter, Untersuchungshaft, das Opfer, Strafanzeigen und Fristen.',
   },
   intro: {
     es: 'El Código Penal dice qué es delito; el Código Procesal Penal dice cómo se investiga y se juzga: quién acusa, qué derechos tiene la persona acusada, qué puede hacer la víctima y cuánto puede durar un proceso. Desde diciembre de 2025 rige uno nuevo, la Ley 97-25, que sustituyó al de 2002.',
     en: 'The Penal Code says what a crime is; the Criminal Procedure Code says how it is investigated and tried: who prosecutes, what rights the accused has, what the victim can do and how long a case may last. Since December 2025 a new one applies, Law 97-25, which replaced the 2002 code.',
   },
   rights: [
-    { es: 'Si lo acusan, se presume que es inocente. Es la acusación la que tiene que probar su culpa, no usted su inocencia.', en: 'If you are accused, you are presumed innocent. It is for the prosecution to prove your guilt, not for you to prove your innocence.' },
+    { es: 'Si lo acusan, se presume que es inocente. Es la acusación la que tiene que probar su culpa, no usted su inocencia.', en: 'If you are accused, you are presumed innocent. It is for the prosecution to prove your guilt, not for you to prove your innocence.', de: 'Wenn Sie beschuldigt werden, gelten Sie als unschuldig. Die Anklage muss Ihre Schuld beweisen, nicht Sie Ihre Unschuld.' },
     { es: 'Puede quedarse callado sin que eso se use en su contra, y tener abogado desde el primer momento. Si no puede pagarlo, el Estado le da uno.', en: 'You can stay silent without it being used against you, and have a lawyer from the very start. If you can’t pay, the State gives you one.' },
     { es: 'Si lo arrestan, puede comunicarse enseguida con una persona de su confianza, y lo tienen que llevar ante un juez en cuarenta y ocho horas o soltarlo.', en: 'If you are arrested, you can contact someone you trust right away, and you must be brought before a judge within forty-eight hours or released.' },
     { es: 'La prisión preventiva es la última opción y no puede pasar de doce meses, salvo una prórroga de seis.', en: 'Pre-trial detention is the last option and cannot go past twelve months, except for one six-month extension.' },

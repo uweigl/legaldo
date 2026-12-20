@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes',
   number: '136-03',
   kind: 'ley',
-  short: { es: 'Código de Niños, Niñas y Adolescentes', en: 'Children and Adolescents Code' },
+  short: { es: 'Código de Niños, Niñas y Adolescentes', en: 'Children and Adolescents Code', de: 'Kinder- und Jugendgesetzbuch' },
   official: 'Ley núm. 136-03 que crea el Código para el Sistema de Protección y los Derechos Fundamentales de Niños, Niñas y Adolescentes',
   date: '2003-08-07',
   gaceta: null,
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 136-03, Código del Menor, explicada fácil: manutención, guarda, visitas y permiso para que un niño viaje fuera del país.',
     en: 'Law 136-03, the Dominican Children’s Code, made simple: child support, custody, visits and permission for a child to travel abroad.',
+    de: 'Die Ley 136-03, das dominikanische Kindergesetzbuch, einfach erklärt: Kindesunterhalt, Sorge, Umgang und die Erlaubnis für Reisen eines Kindes ins Ausland.',
   },
   intro: {
     es: 'Esta ley, que mucha gente llama el Código del Menor, protege a todo niño, niña y adolescente desde que nace hasta que cumple 18 años. Dice qué le deben dar el papá y la mamá, quién se queda con los muchachos cuando los padres se separan, cómo son las visitas y qué hace falta para que un menor salga del país.',
     en: 'This law, which many people call the Minors’ Code, protects every child and adolescent from birth until the age of 18. It says what the father and mother must provide, who keeps the children when the parents separate, how visits work and what is needed for a minor to leave the country.',
   },
   rights: [
-    { es: 'Todos los hijos tienen los mismos derechos, también en la herencia, nazcan dentro o fuera del matrimonio.', en: 'All children have the same rights, inheritance included, whether born in or out of marriage.' },
+    { es: 'Todos los hijos tienen los mismos derechos, también en la herencia, nazcan dentro o fuera del matrimonio.', en: 'All children have the same rights, inheritance included, whether born in or out of marriage.', de: 'Alle Kinder haben die gleichen Rechte, auch beim Erbe, ob in oder außerhalb der Ehe geboren.' },
     { es: 'Su hijo tiene derecho a comida, techo, ropa, médico, medicinas, recreo y escuela, de parte del papá y la mamá.', en: 'Your child has the right to food, a home, clothes, a doctor, medicine, play and school from both father and mother.' },
     { es: 'Si el papá no paga, puede pedir la pensión en la fiscalía del juzgado de paz donde vive el niño, por escrito o de palabra.', en: 'If the father doesn’t pay, you can claim support at the justice of the peace prosecutor’s office where the child lives, in writing or by word of mouth.' },
     { es: 'Con sentencia, el patrón tiene que descontar la pensión del sueldo, sin pasar de la mitad.', en: 'With a judgment, the employer must take the support from the wages, up to half.' },

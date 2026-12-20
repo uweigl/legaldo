@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-285-04-migracion",
   number: "285-04",
   kind: "ley",
-  short: { es: "Ley General de Migración", en: "General Migration Law" },
+  short: { es: "Ley General de Migración", en: "General Migration Law", de: 'Allgemeines Migrationsgesetz' },
   official: "Ley núm. 285-04, Ley General de Migración",
   date: "2004-08-15",
   gaceta: "G. O. núm. 10291",
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 285-04 de Migración explicada fácil: residencia temporal y permanente, no residentes, carnet, trabajo, empleadores y Dirección General de Migración.",
     en: "Dominican Migration Law 285-04 in plain words: temporary and permanent residence, non-residents, residence cards, work, employers and the DGM.",
+    de: 'Das Migrationsgesetz Ley 285-04 einfach erklärt: befristeter und dauerhafter Aufenthalt, Nichtansässige, Aufenthaltskarte, Arbeit, Arbeitgeber und die DGM.',
   },
   intro: {
     es: "La Ley 285-04 ordena quién entra, quién se queda y quién sale del país. Dice qué tipos de permiso de estadía existen para los extranjeros, qué papeles deben tener, qué trabajos pueden hacer y qué deben cumplir quienes los contratan. Su reglamento, el Decreto 631-11, explica los pasos y los requisitos.",
     en: "Law 285-04 regulates who enters, who stays and who leaves the Dominican Republic. It sets out the types of permission to stay that exist for foreigners, which documents they must hold, what work they may do and what their employers must comply with. Its regulation, Decree 631-11, explains the steps and requirements.",
   },
   rights: [
-    { es: 'Si usted es extranjero y está legal en el país, tiene derechos civiles y todo trámite debe respetar la Constitución.', en: 'If you are a foreigner here legally, you have civil rights, and every procedure must respect the Constitution.' },
+    { es: 'Si usted es extranjero y está legal en el país, tiene derechos civiles y todo trámite debe respetar la Constitución.', en: 'If you are a foreigner here legally, you have civil rights, and every procedure must respect the Constitution.', de: 'Wenn Sie als Ausländerin oder Ausländer legal hier sind, haben Sie Bürgerrechte, und jedes Verfahren muss die Verfassung achten.' },
     { es: 'Si tiene permiso para trabajar, lo protegen las mismas leyes de trabajo.', en: 'If you are allowed to work, the labour laws protect you.' },
     { es: 'El cónyuge y los hijos menores o solteros de un dominicano o de un residente permanente pueden ser residentes permanentes.', en: 'The spouse and minor or unmarried children of a Dominican or a permanent resident can become permanent residents.' },
     { es: 'Si le dan una orden de salida, debe venir con sus razones por escrito y decirle qué recursos legales tiene.', en: 'If you get an order to leave, it must give its reasons in writing and tell you what legal remedies you have.' },

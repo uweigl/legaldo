@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-277-04-defensa-publica',
   number: '277-04',
   kind: 'ley',
-  short: { es: 'Ley de Defensa Pública', en: 'Public Defence Law' },
+  short: { es: 'Ley de Defensa Pública', en: 'Public Defence Law', de: 'Gesetz über die öffentliche Verteidigung' },
   official: 'Ley núm. 277-04 que crea el Servicio Nacional de Defensa Pública',
   date: '2004-08-12',
   gaceta: 'G. O. núm. 10290',
@@ -19,13 +19,14 @@ module.exports = {
   summary: {
     es: 'La Ley 277-04 de Defensa Pública explicada fácil: quién tiene derecho a un abogado gratis en un caso penal, desde cuándo y cómo pedirlo.',
     en: 'Law 277-04 on public defence made simple: who gets a free lawyer in a criminal case, from when, and how to ask for one.',
+    de: 'Die Ley 277-04 über die öffentliche Verteidigung einfach erklärt: wer im Strafverfahren einen kostenlosen Anwalt bekommt, ab wann und wie man ihn beantragt.',
   },
   intro: {
     es: 'Esta ley creó la Oficina Nacional de Defensa Pública: abogados pagados por el Estado que defienden gratis a la persona acusada de un delito que no tiene abogado. La idea es sencilla: nadie debe ir solo ante un juez penal porque no tiene con qué pagar.',
     en: 'This law created the National Public Defence Office: lawyers paid by the State who defend, free of charge, a person accused of a crime who has no lawyer. The idea is simple: nobody should face a criminal judge alone because they cannot pay.',
   },
   rights: [
-    { es: 'Si lo acusan de un delito y no tiene con qué pagar abogado, le toca un defensor público gratis.', en: 'If you are accused of a crime and can’t pay a lawyer, you get a free public defender.' },
+    { es: 'Si lo acusan de un delito y no tiene con qué pagar abogado, le toca un defensor público gratis.', en: 'If you are accused of a crime and can’t pay a lawyer, you get a free public defender.', de: 'Wenn Sie einer Straftat beschuldigt werden und keinen Anwalt bezahlen können, bekommen Sie kostenlos einen Pflichtverteidiger (defensor público).' },
     { es: 'El defensor lo acompaña desde el primer momento del caso hasta que usted sale del sistema penal, con apelaciones y todo.', en: 'The defender is with you from the first step of the case until you leave the criminal system, appeals included.' },
     { es: 'El servicio trabaja las 24 horas, también domingos y días feriados.', en: 'The service works 24 hours a day, Sundays and holidays too.' },
     { es: 'Lo que usted le cuenta a su defensor queda entre los dos, y puede hablar con él antes de declarar.', en: 'What you tell your defender stays between the two of you, and you can talk to them before you make a statement.' },

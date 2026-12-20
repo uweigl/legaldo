@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-15-19-regimen-electoral',
   number: '15-19',
   kind: 'ley',
-  short: { es: 'Ley Orgánica de Régimen Electoral de 2019 (derogada)', en: 'Electoral Law of 2019 (repealed)' },
+  short: { es: 'Ley Orgánica de Régimen Electoral de 2019 (derogada)', en: 'Electoral Law of 2019 (repealed)', de: 'Wahlgesetz von 2019 (aufgehoben)' },
   official: 'Ley núm. 15-19, Orgánica de Régimen Electoral',
   date: '2019-02-18',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 15-19 de régimen electoral ya no está vigente: la sustituyó la Ley 20-23 en febrero de 2023. Aquí le decimos dónde buscar las reglas de hoy.',
     en: 'Electoral Law 15-19 is no longer in force: Law 20-23 replaced it in February 2023. Here is where to find today\'s rules.',
+    de: 'Das Wahlgesetz Ley 15-19 gilt nicht mehr: Im Februar 2023 trat die Ley 20-23 an seine Stelle. Hier sehen Sie, wo die heutigen Regeln stehen.',
   },
   intro: {
     es: 'La Ley 15-19 fue la ley electoral dominicana desde febrero de 2019. En febrero de 2023 la derogó la Ley 20-23, que es la que rige hoy las elecciones, la cédula y el trabajo de la Junta Central Electoral. Si usted encontró una referencia a la 15-19 en un documento viejo, lea la Ley 20-23.',
     en: 'Law 15-19 was the Dominican electoral law from February 2019. In February 2023 it was repealed by Law 20-23, which now governs elections, the cédula (national ID) and the work of the Junta Central Electoral. If you find a reference to 15-19 in an old document, read Law 20-23 instead.',
   },
   rights: [
-    { es: 'Hoy sus reglas para votar, la cédula y la Junta Central Electoral están en la Ley 20-23, no en esta: vea esa página.', en: 'Today your rules on voting, the ID card and the Central Electoral Board are in Law 20-23, not this one: see that page.' },
+    { es: 'Hoy sus reglas para votar, la cédula y la Junta Central Electoral están en la Ley 20-23, no en esta: vea esa página.', en: 'Today your rules on voting, the ID card and the Central Electoral Board are in Law 20-23, not this one: see that page.', de: 'Ihre Regeln zum Wählen, zur cédula und zur Junta Central Electoral stehen heute in der Ley 20-23, nicht in diesem Gesetz: Sehen Sie dort nach.' },
     { es: 'Si tiene un caso que empezó con la ley vieja y siguió con la nueva, un abogado de Juris puede revisar qué regla le toca.', en: 'If you have a case that began under the old law and continued under the new one, a Juris lawyer can check which rule applies.' },
   ],
   duties: [],

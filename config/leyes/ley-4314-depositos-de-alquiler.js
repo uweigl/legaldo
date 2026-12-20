@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-4314-depositos-de-alquiler',
   number: '4314',
   kind: 'ley',
-  short: { es: 'Ley de depósitos de alquiler (Banco Agrícola)', en: 'Rental Deposits Law (Banco Agrícola)' },
+  short: { es: 'Ley de depósitos de alquiler (Banco Agrícola)', en: 'Rental Deposits Law (Banco Agrícola)', de: 'Gesetz über Mietkautionen (Banco Agrícola)' },
   official: 'Ley núm. 4314 que regula la prestación, aplicación y devolución de los valores exigidos en depósitos por los dueños de casas a sus inquilinos',
   date: '1955-10-22',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 4314 del depósito de alquiler en el Banco Agrícola ya no está vigente: qué decía y qué manda hoy la Ley 85-25 de alquileres.',
     en: 'Law 4314 on rental deposits at Banco Agrícola is no longer in force: what it said and what rental Law 85-25 requires today.',
+    de: 'Die Ley 4314 über Mietkautionen bei der Banco Agrícola gilt nicht mehr: was sie sagte und was heute die Ley 85-25 über Mieten verlangt.',
   },
   intro: {
     es: 'Durante setenta años, la Ley 4314 obligó a los dueños a guardar en el Banco Agrícola el depósito que pagaban los inquilinos. En agosto de 2025 la Ley 85-25 la derogó. Esta página le cuenta qué decía la ley vieja, porque mucha gente todavía la menciona, y le dice dónde están hoy las reglas.',
     en: 'For seventy years, Law 4314 required landlords to keep tenants\' deposits at Banco Agrícola. In August 2025 Law 85-25 repealed it. This page explains what the old law said, since many people still mention it, and where the rules are today.',
   },
   rights: [
-    { es: 'Esta ley ya no rige: hoy el depósito de alquiler sigue la Ley 85-25, de agosto de 2025.', en: 'This law no longer applies: today rental deposits follow Law 85-25, of August 2025.' },
+    { es: 'Esta ley ya no rige: hoy el depósito de alquiler sigue la Ley 85-25, de agosto de 2025.', en: 'This law no longer applies: today rental deposits follow Law 85-25, of August 2025.', de: 'Dieses Gesetz gilt nicht mehr: Heute richtet sich die Mietkaution nach der Ley 85-25 vom August 2025.' },
     { es: 'Con la ley nueva, para vivienda el dueño le puede pedir de depósito hasta dos meses de alquiler, no más.', en: 'Under the new law, for a home the landlord can ask a deposit of up to two months’ rent, no more.' },
     { es: 'Si entrega la casa bien, le devuelven el depósito; si el dueño quiere quedarse con algo, lo explica por escrito, con pruebas, en cinco días.', en: 'If you hand the home back in good shape, you get the deposit back; if the landlord wants to keep some, they explain it in writing, with proof, within five days.' },
     { es: 'Las diferencias del depósito en vivienda las resuelve el juez de paz.', en: 'Disputes over a home deposit are settled by the justice of the peace.' },

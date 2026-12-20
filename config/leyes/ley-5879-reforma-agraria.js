@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-5879-reforma-agraria',
   number: '5879',
   kind: 'ley',
-  short: { es: 'Ley de Reforma Agraria', en: 'Agrarian Reform Law' },
+  short: { es: 'Ley de Reforma Agraria', en: 'Agrarian Reform Law', de: 'Agrarreformgesetz' },
   official: 'Ley núm. 5879 de Reforma Agraria',
   date: '1962-04-27',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 5879 de Reforma Agraria, explicada fácil: el IAD, las parcelas, qué puede y qué no puede hacer el parcelero y el título definitivo.',
     en: 'Agrarian Reform Law 5879 made simple: the IAD, the parcels, what a settler may and may not do with the land, and the final title.',
+    de: 'Die Ley 5879 über die Agrarreform einfach erklärt: das IAD, die Parzellen, was Siedler mit dem Land tun dürfen und was nicht, und der endgültige Titel.',
   },
   intro: {
     es: 'La Ley 5879, del 27 de abril de 1962, es la ley de la reforma agraria: la que creó el Instituto Agrario Dominicano (IAD) para repartir tierra del Estado a familias campesinas. Si a usted o a sus padres les dieron una parcela del IAD, esta ley y las que la acompañan le dicen qué puede hacer con ella y qué no.',
     en: 'Law 5879 of 27 April 1962 is the agrarian reform law: it created the Dominican Agrarian Institute (IAD) to hand State land to farming families. If you or your parents were given an IAD parcel, this law and the laws around it say what you may and may not do with it.',
   },
   rights: [
-    { es: 'Si el IAD le dio una parcela, es para que usted y su familia la trabajen.', en: 'If the IAD gave you a plot, it is for you and your family to work.' },
+    { es: 'Si el IAD le dio una parcela, es para que usted y su familia la trabajen.', en: 'If the IAD gave you a plot, it is for you and your family to work.', de: 'Wenn das IAD Ihnen eine Parzelle gegeben hat, ist sie dafür da, dass Sie und Ihre Familie sie bewirtschaften.' },
     { es: 'Puede pedir el título definitivo de su parcela. Con él, su derecho queda registrado y protegido por el Estado.', en: 'You can ask for the final title to your plot. With it, your right is registered and protected by the State.' },
     { es: 'Nadie le puede comprar, alquilar ni quitar por deuda su parcela: la ley lo prohíbe y eso protege a su familia.', en: 'Nobody can buy, rent or take your plot for a debt: the law forbids it, and that protects your family.' },
     { es: 'Aunque el IAD se esté reorganizando, sus derechos como parcelero siguen en la ley.', en: 'Even while the IAD is being reorganised, your rights as a plot holder remain in the law.' },

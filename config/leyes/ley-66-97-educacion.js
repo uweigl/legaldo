@@ -3,7 +3,7 @@ module.exports = {
   id: "ley-66-97-educacion",
   number: "66-97",
   kind: "ley",
-  short: { es: "Ley General de Educación", en: "General Education Law" },
+  short: { es: "Ley General de Educación", en: "General Education Law", de: "Allgemeines Bildungsgesetz" },
   official: "Ley núm. 66-97, Ley General de Educación",
   date: null,
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: "La Ley 66-97, Ley General de Educación, explicada fácil: derecho a la escuela, escuela pública gratis, niveles, desayuno escolar y deberes de los padres.",
     en: "Law 66-97, the Dominican General Education Law, in plain words: the right to school, free public schooling, school levels, school breakfast, parents' duties.",
+    de: "Die Ley 66-97, das Allgemeine Bildungsgesetz, einfach erklärt: Recht auf Schule, kostenlose öffentliche Schule, Schulstufen, Schulfrühstück, Elternpflichten.",
   },
   intro: {
     es: "La Ley 66-97 es la ley que organiza la educación en el país. Dice que todo el que vive aquí tiene derecho a estudiar, que la escuela pública es gratis, cuáles son los niveles de la escuela y qué les toca al Estado, a los maestros y a los padres.",
     en: "Law 66-97 is the law that organises education in the Dominican Republic. It says that everyone who lives here has the right to study, that public schooling is free, what the school levels are, and what the State, teachers and parents must do.",
   },
   rights: [
-    { es: 'Todo el que vive en el país tiene derecho a estudiar, sin importar su raza, religión, dinero o de dónde venga.', en: 'Everyone who lives in the country has the right to study, whatever their race, religion, money or background.' },
+    { es: 'Todo el que vive en el país tiene derecho a estudiar, sin importar su raza, religión, dinero o de dónde venga.', en: 'Everyone who lives in the country has the right to study, whatever their race, religion, money or background.', de: 'Jeder, der im Land lebt, hat das Recht zu lernen, unabhängig von Abstammung, Religion, Geld oder Herkunft.' },
     { es: 'La escuela pública es gratis en los niveles inicial, básico y medio.', en: 'Public school is free at the early, basic and secondary levels.' },
     { es: 'Los niños que lo necesiten tienen derecho al desayuno escolar gratis.', en: 'Children who need it have the right to a free school breakfast.' },
     { es: 'Los niños con discapacidad o con problemas para aprender tienen derecho a educación especial, gratis.', en: 'Children with a disability or learning difficulties have the right to free special education.' },

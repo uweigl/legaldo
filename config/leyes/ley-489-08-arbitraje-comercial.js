@@ -4,7 +4,7 @@ module.exports = {
   id: 'ley-489-08-arbitraje-comercial',
   number: '489-08',
   kind: 'ley',
-  short: { es: 'Ley de Arbitraje Comercial', en: 'Commercial Arbitration Law' },
+  short: { es: 'Ley de Arbitraje Comercial', en: 'Commercial Arbitration Law', de: 'Gesetz über Handelsschiedsverfahren' },
   official: 'Ley núm. 489-08 sobre Arbitraje Comercial',
   date: '2008-12-19',
   gaceta: 'G. O. núm. 10502',
@@ -13,13 +13,14 @@ module.exports = {
   summary: {
     es: 'La Ley 489-08 de arbitraje explicada fácil: cómo resolver un pleito de negocios con árbitros en vez de tribunales, y cuándo se puede anular el laudo.',
     en: 'Arbitration Law 489-08 made simple: how to settle a business dispute with arbitrators instead of the courts, and when the award can be set aside.',
+    de: 'Die Ley 489-08 über Schiedsverfahren einfach erklärt: Geschäftsstreit vor Schiedsrichtern statt vor Gericht lösen und wann der Schiedsspruch aufhebbar ist.',
   },
   intro: {
     es: 'El arbitraje es otra manera de resolver un pleito de negocios. En vez de ir al tribunal, las partes escogen a una o más personas neutrales, los árbitros, que oyen a los dos y deciden. Su decisión se llama laudo y obliga como una sentencia. Esta ley, de 2008, dice cómo se pacta, cómo se hace y cómo se cumple.',
     en: 'Arbitration is another way to settle a business dispute. Instead of going to court, the parties choose one or more neutral people, the arbitrators, who hear both sides and decide. Their decision is called an award and binds like a judgment. This 2008 law says how it is agreed, how it works and how it is enforced.',
   },
   rights: [
-    { es: 'Puede pactar con su socio o cliente que un pleito lo decidan árbitros y no un tribunal.', en: 'You can agree with your partner or client that a dispute will be decided by arbitrators, not a court.' },
+    { es: 'Puede pactar con su socio o cliente que un pleito lo decidan árbitros y no un tribunal.', en: 'You can agree with your partner or client that a dispute will be decided by arbitrators, not a court.', de: 'Sie können mit Ihrem Partner oder Kunden vereinbaren, dass ein Streit von Schiedsrichtern entschieden wird, nicht von einem Gericht.' },
     { es: 'Si lo demandan en un tribunal y había pacto de arbitraje, puede pedir que el juez se declare incompetente.', en: 'If you are sued in court and there was an arbitration agreement, you can ask the judge to decline the case.' },
     { es: 'Puede escoger los árbitros, el lugar, el idioma y las reglas del proceso.', en: 'You can choose the arbitrators, the place, the language and the rules of the process.' },
     { es: 'Los árbitros deben tratar a las dos partes igual y guardar en secreto lo que conocen del caso.', en: 'The arbitrators must treat both sides equally and keep what they learn about the case confidential.' },

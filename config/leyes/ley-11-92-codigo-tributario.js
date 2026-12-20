@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-11-92-codigo-tributario',
   number: '11-92',
   kind: 'ley',
-  short: { es: 'Código Tributario', en: 'Tax Code' },
+  short: { es: 'Código Tributario', en: 'Tax Code', de: 'Steuergesetzbuch' },
   official: 'Ley núm. 11-92 que aprueba el Código Tributario de la República Dominicana',
   date: '1992-05-16',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 11-92, Código Tributario, explicada fácil: RNC, ITBIS, impuesto sobre la renta, facturas, recargos de la DGII y cambios de 2026.',
     en: 'Law 11-92, the Dominican Tax Code, made simple: RNC, ITBIS (VAT), income tax, invoices, DGII surcharges and the 2026 changes.',
+    de: 'Die Ley 11-92, das dominikanische Steuergesetzbuch, einfach erklärt: RNC, ITBIS (MwSt.), Einkommensteuer, Rechnungen, DGII-Zuschläge und die Änderungen 2026.',
   },
   intro: {
     es: 'El Código Tributario es la ley madre de los impuestos internos del país. Dice quién tiene que pagar, cómo se declara, qué pasa si uno se atrasa y cómo defenderse si la DGII (Dirección General de Impuestos Internos) le cobra algo que usted cree que no debe. En 2026 la Ley 30-26 le hizo cambios importantes.',
     en: 'The Tax Code is the main law for the country\'s internal taxes. It says who must pay, how to file, what happens if you pay late and how to defend yourself if the DGII (the tax office) charges you something you believe you do not owe. In 2026 Law 30-26 made important changes to it.',
   },
   rights: [
-    { es: 'Sacar el RNC como persona física es gratis, por la Oficina Virtual o en una oficina de la DGII.', en: 'Getting your RNC as an individual is free, online or at a DGII office.' },
+    { es: 'Sacar el RNC como persona física es gratis, por la Oficina Virtual o en una oficina de la DGII.', en: 'Getting your RNC as an individual is free, online or at a DGII office.', de: 'Die RNC als Privatperson zu beantragen ist kostenlos, online oder in einem Büro der DGII.' },
     { es: 'Si no está de acuerdo con lo que la DGII le cobra, puede pedir una reconsideración por escrito.', en: 'If you disagree with what the DGII charges you, you can ask in writing for reconsideration.' },
     { es: 'Mientras se decide su reconsideración, no tiene que pagar el impuesto ni los recargos que está discutiendo.', en: 'While your reconsideration is being decided, you don’t have to pay the disputed tax or surcharges.' },
     { es: 'Si debe, puede hacer un acuerdo de pago: paga el 15% de una vez y el resto en cuotas, por lo general hasta 12 meses.', en: 'If you owe, you can make a payment plan: pay 15% up front and the rest in instalments, usually up to 12 months.' },

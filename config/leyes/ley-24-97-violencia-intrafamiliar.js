@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-24-97-violencia-intrafamiliar',
   number: '24-97',
   kind: 'ley',
-  short: { es: 'Ley 24-97 de Violencia Intrafamiliar', en: 'Law 24-97 on Domestic Violence' },
+  short: { es: 'Ley 24-97 de Violencia Intrafamiliar', en: 'Law 24-97 on Domestic Violence', de: 'Ley 24-97 über häusliche Gewalt' },
   official: 'Ley núm. 24-97 que introduce modificaciones al Código Penal y al Código para la Protección de Niños, Niñas y Adolescentes',
   date: '1997-01-27',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'Ley 24-97 de violencia intrafamiliar: qué dice hoy el nuevo Código Penal, dónde denunciar y cómo funcionan las órdenes de protección.',
     en: 'Law 24-97 on domestic violence: what the new Penal Code says today, where to report and how protection orders work.',
+    de: 'Ley 24-97 über häusliche Gewalt: was das neue Strafgesetzbuch heute sagt, wo Sie Anzeige erstatten und wie Schutzanordnungen funktionieren.',
   },
   intro: {
     es: 'Durante años la Ley 24-97 fue la ley que castigaba la violencia dentro de la familia y contra la mujer, y la que creó las órdenes de protección. Mucha gente todavía la busca por ese nombre. Hoy esas reglas están en el nuevo Código Penal, la Ley 74-25. Aquí le explicamos qué dicen y a dónde ir por ayuda.',
     en: 'For years Law 24-97 was the law that punished violence within the family and against women, and the one that brought in protection orders. Many people still search for it by that name. Today those rules are in the new Penal Code, Law 74-25. Here we explain what they say and where to go for help.',
   },
   rights: [
-    { es: 'Si está en peligro, llame al 9-1-1; para orientación, la línea *212 del Ministerio de la Mujer es gratis y funciona las 24 horas.', en: 'If you are in danger, call 911; for guidance, the Ministry of Women’s *212 line is free and open 24 hours.' },
+    { es: 'Si está en peligro, llame al 9-1-1; para orientación, la línea *212 del Ministerio de la Mujer es gratis y funciona las 24 horas.', en: 'If you are in danger, call 911; for guidance, the Ministry of Women’s *212 line is free and open 24 hours.', de: 'Wenn Sie in Gefahr sind, rufen Sie 911 an; zur Beratung ist die Linie *212 des Frauenministeriums kostenlos und rund um die Uhr erreichbar.' },
     { es: 'No tiene que esperar a tener golpes: hoy el Código Penal también castiga las amenazas, el control del dinero y el acoso.', en: 'You don’t have to wait to be hit: today the Penal Code also punishes threats, control of money and harassment.' },
     { es: 'Puede pedir una orden de protección para que el agresor no se le acerque, no se comunique con usted o salga de la casa.', en: 'You can ask for a protection order so the abuser can’t come near you, contact you, or must leave the home.' },
     { es: 'La orden puede darle la custodia temporal de los hijos y obligar al agresor a devolver lo que escondió o rompió.', en: 'The order can give you temporary custody of the children and make the abuser return what they hid or broke.' },

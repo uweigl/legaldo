@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-137-03-trata-de-personas',
   number: '137-03',
   kind: 'ley',
-  short: { es: 'Ley sobre Tráfico Ilícito de Migrantes y Trata de Personas', en: 'Migrant Smuggling and Human Trafficking Law' },
+  short: { es: 'Ley sobre Tráfico Ilícito de Migrantes y Trata de Personas', en: 'Migrant Smuggling and Human Trafficking Law', de: 'Gesetz gegen Schleusung und Menschenhandel' },
   official: 'Ley núm. 137-03 sobre Tráfico Ilícito de Migrantes y Trata de Personas',
   date: '2003-08-07',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 137-03 explicada fácil: qué es la trata de personas, qué es el tráfico de migrantes, los derechos de las víctimas y dónde pedir ayuda.',
     en: 'Law 137-03 in plain words: what human trafficking is, what migrant smuggling is, victims’ rights and where to get help.',
+    de: 'Die Ley 137-03 einfach erklärt: was Menschenhandel ist, was Schleusung von Migranten ist, die Rechte der Opfer und wo Sie Hilfe bekommen.',
   },
   intro: {
     es: 'La Ley 137-03 castiga dos delitos graves: la trata de personas, que es captar y mover a alguien para explotarlo, y el tráfico ilícito de migrantes, que es cobrar por meter o sacar personas del país por la vía ilegal. También protege a las víctimas y les da derecho a atención y asistencia legal.',
     en: 'Law 137-03 punishes two serious crimes: human trafficking, which is recruiting and moving someone to exploit them, and migrant smuggling, which is charging to take people into or out of the country illegally. It also protects victims and gives them the right to care and legal assistance.',
   },
   rights: [
-    { es: 'Si es víctima de trata, el Estado debe guardar en secreto su identidad y su privacidad en el proceso.', en: 'If you are a trafficking victim, the State must keep your identity and privacy confidential in the process.' },
+    { es: 'Si es víctima de trata, el Estado debe guardar en secreto su identidad y su privacidad en el proceso.', en: 'If you are a trafficking victim, the State must keep your identity and privacy confidential in the process.', de: 'Wenn Sie Opfer von Menschenhandel sind, muss der Staat im Verfahren Ihre Identität und Ihre Privatsphäre geheim halten.' },
     { es: 'Tiene derecho a asistencia legal y a atención física, psicológica y social.', en: 'You have the right to legal help and to physical, psychological and social care.' },
     { es: 'La ley le garantiza alojamiento, atención médica, educación, capacitación y oportunidades de empleo.', en: 'The law guarantees you housing, medical care, education, training and job opportunities.' },
     { es: 'Hay trata aunque la víctima haya dicho que sí: su consentimiento no libra al culpable.', en: 'It is trafficking even if the victim said yes: their consent doesn’t excuse the guilty.' },

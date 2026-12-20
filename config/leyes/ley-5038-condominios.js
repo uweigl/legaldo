@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-5038-condominios',
   number: '5038',
   kind: 'ley',
-  short: { es: 'Ley de Condominios', en: 'Condominium Law' },
+  short: { es: 'Ley de Condominios', en: 'Condominium Law', de: 'Wohnungseigentumsgesetz' },
   official: 'Ley núm. 5038 que instituye un sistema especial para la propiedad por pisos o departamentos',
   date: '1958-11-21',
   gaceta: 'G. O. núm. 8308',
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 5038 de Condominios explicada fácil: su apartamento, las áreas comunes, la cuota de mantenimiento, el reglamento, la asamblea y el administrador.',
     en: 'Condominium Law 5038 made simple: your unit, the common areas, maintenance fees, the bylaws, the owners meeting and the administrator.',
+    de: 'Die Ley 5038 über Wohnungseigentum einfach erklärt: Ihre Wohnung, Gemeinschaftsflächen, Hausgeld, Hausordnung, Eigentümerversammlung und Verwalter.',
   },
   intro: {
     es: 'Esta ley de 1958 es la que manda en los edificios de apartamentos, torres y residenciales divididos por unidades. Dice qué es suyo solo, qué es de todos, quién paga el mantenimiento y cómo se toman las decisiones entre vecinos.',
     en: 'This 1958 law governs apartment buildings, towers and other properties divided into units. It says what belongs to you alone, what belongs to everyone, who pays for upkeep and how neighbours make decisions together.',
   },
   rights: [
-    { es: 'Su apartamento es suyo, y también le toca su parte del techo, los pasillos, el ascensor y el patio.', en: 'Your apartment is yours, and you also own your share of the roof, hallways, lift and yard.' },
+    { es: 'Su apartamento es suyo, y también le toca su parte del techo, los pasillos, el ascensor y el patio.', en: 'Your apartment is yours, and you also own your share of the roof, hallways, lift and yard.', de: 'Ihre Wohnung gehört Ihnen, und dazu Ihr Anteil an Dach, Fluren, Aufzug und Hof.' },
     { es: 'Puede vender, hipotecar o alquilar su apartamento sin pedirle permiso a los vecinos.', en: 'You can sell, mortgage or rent out your apartment without asking the neighbours for permission.' },
     { es: 'Tiene derecho a votar en la asamblea según el peso de su unidad, y puede mandar a otra persona a votar por usted.', en: 'You have the right to vote in the assembly according to your unit’s weight, and you can send someone to vote for you.' },
     { es: 'Nadie le puede cambiar el porcentaje de su cuota si no están de acuerdo todos los dueños, sin faltar uno.', en: 'Nobody can change your share of the fees unless every single owner agrees.' },

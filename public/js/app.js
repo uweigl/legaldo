@@ -573,7 +573,16 @@ document.addEventListener('DOMContentLoaded', () => {
       let q = norm(box.value.trim()), loose = false;
       let shown = 0;
       const all = [...scope.querySelectorAll('[data-filter-item]')];
-      const found = smart && q ? window.ldFind.rank(box.value, all, (el) => ({ t: nameOf(el) ? nameOf(el).textContent : '', b: el.textContent + ' ' + (el.dataset.keywords || ''), h: el.dataset.h ? el.dataset.h.split('|') : [] })) : null;
+      // German is read through Leo's glossary too, against the English phrasings each service carries: a sentence by the
+      // English first, then the German names (99 of 150 German test messages right in the top two, against 23 without);
+      // a word or two by both together, so the German names still count (test/fixtures-leo-gold-de.json)
+      const fields = (el) => ({ t: nameOf(el) ? nameOf(el).textContent : '', b: el.textContent + ' ' + (el.dataset.keywords || ''), h: el.dataset.h ? el.dataset.h.split('|') : [] });
+      const gl = smart && q && document.documentElement.lang === 'de' && window.LeoDE ? window.LeoDE.gloss(box.value) : '';
+      let found = smart && q ? window.ldFind.rank(box.value, all, fields) : null;
+      if (gl && norm(gl) !== q) {
+        if (q.split(' ').length < 3) found = window.ldFind.rank(box.value + ' ' + gl, all, fields) || found;
+        else { const g = window.ldFind.rank(gl, all, fields); if (g && !g.loose) { const seen = new Set(g.list.map((r) => r.x)); found = { loose: false, list: g.list.concat(found ? found.list.filter((r) => !seen.has(r.x)) : []) }; } }
+      }
       if (smart && q && !found) q = '';   // only small words such as "mi" or "de": show everything
       if (found) {
         loose = found.loose;

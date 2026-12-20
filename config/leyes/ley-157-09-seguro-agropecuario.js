@@ -3,7 +3,7 @@ module.exports = {
   id: 'ley-157-09-seguro-agropecuario',
   number: '157-09',
   kind: 'ley',
-  short: { es: 'Ley del Seguro Agropecuario', en: 'Agricultural Insurance Law' },
+  short: { es: 'Ley del Seguro Agropecuario', en: 'Agricultural Insurance Law', de: 'Gesetz über die Agrarversicherung' },
   official: 'Ley núm. 157-09 sobre el Seguro Agropecuario en la República Dominicana',
   date: '2009-04-03',
   gaceta: null,
@@ -18,13 +18,14 @@ module.exports = {
   summary: {
     es: 'La Ley 157-09 del Seguro Agropecuario explicada fácil: cómo asegurar la siembra y el ganado contra sequía, ciclón o plagas, y cuánto pone el Estado.',
     en: 'Law 157-09 on agricultural insurance, made simple: insuring crops and livestock against drought, hurricanes or pests, and how much the State pays.',
+    de: 'Die Ley 157-09 über die Agrarversicherung einfach erklärt: Ernte und Vieh gegen Dürre, Wirbelsturm oder Schädlinge versichern und wie viel der Staat zahlt.',
   },
   intro: {
     es: 'El seguro agropecuario es un seguro para el que siembra o cría. Si una sequía, un ciclón, una inundación o una plaga le daña la cosecha, o se le mueren los animales, la aseguradora le paga una parte de lo perdido. La Ley 157-09 lo creó, dijo que el Estado ayuda a pagar la prima y puso a la Dirección General de Riesgos Agropecuarios (DIGERA) a cargo.',
     en: 'Agricultural insurance is insurance for people who grow crops or raise animals. If a drought, hurricane, flood or pest damages your crop, or your animals die, the insurer pays part of the loss. Law 157-09 created it, said the State helps pay the premium, and put the Directorate General of Agricultural Risks (DIGERA) in charge.',
   },
   rights: [
-    { es: 'Si una sequía, un ciclón, una inundación o una plaga le daña la cosecha, el seguro le paga una parte de lo perdido.', en: 'If a drought, hurricane, flood or pest damages your crop, the insurance pays part of what you lost.' },
+    { es: 'Si una sequía, un ciclón, una inundación o una plaga le daña la cosecha, el seguro le paga una parte de lo perdido.', en: 'If a drought, hurricane, flood or pest damages your crop, the insurance pays part of what you lost.', de: 'Wenn Dürre, Wirbelsturm, Überschwemmung oder Schädlinge Ihre Ernte schädigen, zahlt die Versicherung einen Teil des Verlusts.' },
     { es: 'Si se le muere un animal por accidente o enfermedad, el seguro de ganado le paga por cada animal perdido.', en: 'If an animal dies from an accident or disease, livestock insurance pays you for each animal lost.' },
     { es: 'El Estado le ayuda a pagar la prima: ese descuento se le aplica al firmar la póliza.', en: 'The State helps you pay the premium: the discount is applied when you sign the policy.' },
     { es: 'Puede asegurarse solo o en grupo, a través de una cooperativa o una asociación de productores.', en: 'You can insure on your own or in a group, through a cooperative or a producers’ association.' },

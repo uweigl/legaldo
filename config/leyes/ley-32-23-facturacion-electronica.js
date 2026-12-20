@@ -5,7 +5,7 @@ module.exports = {
   id: 'ley-32-23-facturacion-electronica',
   number: '32-23',
   kind: 'ley',
-  short: { es: 'Ley de Facturación Electrónica', en: 'Electronic Invoicing Law' },
+  short: { es: 'Ley de Facturación Electrónica', en: 'Electronic Invoicing Law', de: 'Gesetz über die elektronische Rechnung' },
   official: 'Ley núm. 32-23 de Facturación Electrónica de la República Dominicana',
   date: '2023-05-16',
   gaceta: null,
@@ -20,13 +20,14 @@ module.exports = {
   summary: {
     es: 'La Ley 32-23 explicada fácil: qué es la factura electrónica (e-CF), quién debe usarla, el facturador gratuito de la DGII, plazos y ayudas.',
     en: 'Law 32-23 made simple: what the electronic invoice (e-CF) is, who must use it, the DGII\'s free invoicing tool, deadlines and incentives.',
+    de: 'Die Ley 32-23 einfach erklärt: was die elektronische Rechnung (e-CF) ist, wer sie nutzen muss, das Gratis-Rechnungsprogramm der DGII, Fristen und Anreize.',
   },
   intro: {
     es: 'La factura de papel con su NCF se está despidiendo. La Ley 32-23, de mayo de 2023, dice que toda persona o empresa que vende bienes o servicios en el país tiene que dar factura electrónica, llamada e-CF. La ley dio plazos por tamaño del negocio, y la DGII tiene una herramienta gratis para los pequeños.',
     en: 'The paper invoice with its NCF is on its way out. Law 32-23, of May 2023, says every person or company that sells goods or services in the country must issue an electronic invoice, called an e-CF. The law set deadlines by business size, and the DGII has a free tool for small businesses.',
   },
   rights: [
-    { es: 'Si su negocio es pequeño y cumple las condiciones, puede facturar gratis con el facturador de la DGII.', en: 'If your business is small and meets the conditions, you can invoice for free with the DGII\'s tool.' },
+    { es: 'Si su negocio es pequeño y cumple las condiciones, puede facturar gratis con el facturador de la DGII.', en: 'If your business is small and meets the conditions, you can invoice for free with the DGII\'s tool.', de: 'Wenn Ihr Unternehmen klein ist und die Bedingungen erfüllt, können Sie mit dem Programm der DGII kostenlos Rechnungen ausstellen.' },
     { es: 'Puede elegir cómo facturar: con su propio sistema, con un proveedor autorizado o con la herramienta gratis de la DGII.', en: 'You can choose how to invoice: with your own system, with an authorised provider or with the DGII\'s free tool.' },
     { es: 'La factura electrónica vale igual que la de papel ante la ley.', en: 'An electronic invoice is as legally valid as a paper one.' },
     { es: 'Si su cliente no factura en electrónico, usted le puede dar una copia impresa de la factura.', en: 'If your customer does not use e-invoicing, you can give them a printed copy of the invoice.' },
