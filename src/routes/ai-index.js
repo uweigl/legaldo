@@ -57,7 +57,7 @@ r.get('/llms.txt', (req, res) => {
     '## Guides',
     ...guides.map((g) => `- [${g.title.en}](${BASE_URL}/guias/${g.id}?hl=en): ${g.summary.en}`),
     '',
-    '## Dominican laws explained in plain words',
+    '## Juris Library: Dominican laws explained in plain words',
     ...require('../../config/leyes').laws.map((l) => `- [${require('./laws').label(l, (v) => v.en)}: ${l.short.en}](${BASE_URL}/leyes/${l.id}?hl=en): ${l.summary.en}`),
     '',
     '## Free tools',

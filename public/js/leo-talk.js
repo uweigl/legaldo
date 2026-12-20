@@ -349,7 +349,7 @@
       var d = hit.doc._show || hit.doc, links = linksOf(d).slice(0, 1);
       if (d.sv) links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') });
       pending = null;
-      leoSays(feelFirst([{ text: (d.lw ? T('Nuestra biblioteca de leyes lo explica así: ', 'Our law library explains it like this: ', 'Unsere Gesetzesbibliothek erklärt es so: ') : T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ')) + d.a, links: links }]), 'bright');
+      leoSays(feelFirst([{ text: (d.lw ? T('La Biblioteca Juris lo explica así: ', 'The Juris Library explains it like this: ', 'Die Juris-Bibliothek erklärt es so: ') : T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ')) + d.a, links: links }]), 'bright');
       return true;
     });
   };

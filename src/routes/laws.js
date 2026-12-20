@@ -1,4 +1,4 @@
-// Biblioteca de leyes: /leyes (every law, by topic, with a search that works without script) and /leyes/:id (one law
+// Biblioteca Juris (the law library): /leyes (every law, by topic, with a search that works without script) and /leyes/:id (one law
 // explained in plain words). The laws live in config/leyes/<id>.js; the drawings come from scripts/law-art.js.
 const express = require('express');
 const leyes = require('../../config/leyes');
@@ -31,7 +31,7 @@ r.get('/leyes', (req, res) => {
   const found = q ? search(q) : leyes.laws;
   const groups = Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: found.filter((l) => l.topic === id) })).filter((g) => g.items.length);
   res.render('laws', {
-    title: t('Biblioteca de leyes dominicanas explicadas fácil', 'Dominican laws explained in plain words', 'Dominikanische Gesetze einfach erklärt'),
+    title: t('Biblioteca Juris: leyes dominicanas explicadas fácil', 'Juris Library: Dominican laws in plain words', 'Juris-Bibliothek: dominikanische Gesetze einfach erklärt'),
     description: t(`${leyes.laws.length} leyes de la República Dominicana explicadas en palabras sencillas: trabajo, tierra, familia, alquiler, tránsito, impuestos y más, con su fuente oficial.`,
       `${leyes.laws.length} laws of the Dominican Republic explained in plain words: work, land, family, renting, traffic, taxes and more, with the official source.`,
       `${leyes.laws.length} Gesetze der Dominikanischen Republik in einfachen Worten: Arbeit, Land, Familie, Miete, Verkehr, Steuern und mehr, mit amtlicher Quelle.`),

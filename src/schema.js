@@ -11,7 +11,7 @@ const PRIVATE = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
 const SECTIONS = {
   servicios: { es: 'Servicios y precios', en: 'Services & pricing', de: 'Leistungen und Preise' },
   guias: { es: 'Guías legales', en: 'Legal guides', de: 'Rechtsratgeber' },
-  leyes: { es: 'Biblioteca de leyes', en: 'Law library', de: 'Gesetzesbibliothek' },
+  leyes: { es: 'Biblioteca Juris', en: 'Juris Library', de: 'Juris-Bibliothek' },
   glosario: { es: 'Glosario legal', en: 'Legal glossary', de: 'Rechtsglossar' },
   herramientas: { es: 'Herramientas gratuitas', en: 'Free tools', de: 'Kostenlose Werkzeuge' },
   plantillas: { es: 'Plantillas de documentos', en: 'Document templates', de: 'Dokumentvorlagen' },

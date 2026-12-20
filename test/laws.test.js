@@ -1,4 +1,4 @@
-// Biblioteca de leyes: every law file passes the checker, the pages render with their structured data, and the
+// Biblioteca Juris: every law file passes the checker, the pages render with their structured data, and the
 // search works without script.
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
@@ -47,7 +47,7 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   const law = g.find((n) => n['@type'] === 'Legislation');
   assert.ok(law && law.legislationJurisdiction && law.name === l.official);
   assert.ok(g.find((n) => n['@type'] === 'FAQPage').mainEntity.length >= 3);
-  assert.deepEqual(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name).slice(1, 2), ['Biblioteca de leyes']);
+  assert.deepEqual(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name).slice(1, 2), ['Biblioteca Juris']);
   // English page, and German shows the English text
   assert.ok((await (await get('/leyes/' + l.id + '?hl=en')).text()).includes(l.short.en.replace(/&/g, '&amp;').replace(/'/g, '&#39;')));
   const sm = await (await get('/sitemap.xml')).text();
