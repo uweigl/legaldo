@@ -1,0 +1,10 @@
+<%- include('partials/top') %>
+<section class="wrap section narrow">
+  <h1><%= tr('Entrando a su Oficina Digital…', 'Signing you in to your Digital Office…', 'Sie werden bei Ihrem Digitalen Büro angemeldet…') %></h1>
+  <form method="post" action="/ingresar/enlace" data-autosubmit>
+    <input type="hidden" name="token" value="<%= token %>">
+    <p><%= tr('Si no pasa nada en un momento, toque el botón.', 'If nothing happens in a moment, tap the button.', 'Wenn gleich nichts passiert, tippen Sie auf die Schaltfläche.') %></p>
+    <button class="btn" type="submit"><%= tr('Entrar', 'Sign in', 'Anmelden') %></button>
+  </form>
+</section>
+<%- include('partials/bottom') %>

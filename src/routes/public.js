@@ -206,6 +206,21 @@ r.post('/ingresar/codigo/verificar', (req, res) => {
   res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
 });
 
+// The one-click link in the code's email. The page posts itself at once (public/js/app.js, form[data-autosubmit]), so
+// a person is signed in without typing; email scanners that only open the link do not use it up. Without script, one
+// button. The token never reaches the stats, recordings or a referrer.
+r.get('/ingresar/enlace/:token', (req, res) => {
+  res.set('Referrer-Policy', 'no-referrer').set('Cache-Control', 'no-store');
+  res.render('login-link', { title: res.locals.tr('Entrando…', 'Signing in…', 'Anmeldung…'), token: clean(req.params.token, 80), noindex: true });
+});
+r.post('/ingresar/enlace', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const u = require('../login-code').checkLink(req.body.token, ip(req));
+  if (!u) return loginView(req, res, 401, { errors: [{ es: 'Ese enlace ya se usó o venció. Pida otro código y entre con el nuevo enlace.', en: 'That link was already used or has expired. Ask for a new code and use the new link.', de: 'Dieser Link wurde schon verwendet oder ist abgelaufen. Fordern Sie einen neuen Code an und verwenden Sie den neuen Link.' }] });
+  signIn(req, res, u);
+  res.redirect(u.role === 'admin' ? '/admin' : '/portal');
+});
+
 // The old code page: everything happens on /ingresar now.
 r.get('/ingresar/codigo', (req, res) => {
   const q = new URLSearchParams();

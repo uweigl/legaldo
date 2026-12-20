@@ -54,13 +54,48 @@ const ground = (y = 236) => `<rect y="${y}" width="480" height="${300 - y}" fill
 const seaBand = (y = 200) => `<rect y="${y}" width="480" height="${300 - y}" fill="url(#sea)"/>${[0, 1, 2].map((i) => `<path d="M${20 + i * 150} ${y + 14 + i * 8} q14-6 28 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>`).join('')}`;
 
 // Plants and animals
-// Palma real: tall smooth grey trunk, green crownshaft, arching fronds
-const palma = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 Q-7-60 -3-118 L3-118 Q7-60 5 0z" fill="#c9c4b8"/><path d="M-3-118 h6 v-20 h-6z" fill="#7fbf5a"/>
-<g fill="none" stroke="${LEAF}" stroke-width="5" stroke-linecap="round"><path d="M0-138 Q-30-150 -54-124"/><path d="M0-138 Q30-152 56-126"/><path d="M0-138 Q-12-166 -34-170"/><path d="M0-138 Q14-168 36-170"/><path d="M0-138 Q-36-130 -46-100"/><path d="M0-138 Q36-130 46-102"/></g>
-<g fill="none" stroke="${LEAF2}" stroke-width="2" stroke-dasharray="3 3"><path d="M0-138 Q-30-150 -54-124"/><path d="M0-138 Q30-152 56-126"/></g></g>`;
-// Coconut palm, leaning, for the coast
-const coco = (x, y, s = 1, lean = 1) => `<g transform="translate(${x} ${y}) scale(${s * lean} ${s})"><path d="M0 0 Q6-50 22-96" stroke="#9a7a4e" stroke-width="8" fill="none" stroke-linecap="round"/>
-<g fill="${LEAF}"><path d="M22-96 Q-8-110-30-90 Q-6-100 22-92z"/><path d="M22-96 Q50-116 74-98 Q48-104 22-92z"/><path d="M22-96 Q0-86-8-60 Q8-84 22-92z"/><path d="M22-96 Q44-86 50-62 Q34-84 22-92z"/><path d="M22-96 Q22-122 36-126 Q26-110 22-96z"/></g><circle cx="18" cy="-90" r="5" fill="#6b4a22"/><circle cx="26" cy="-89" r="5" fill="#6b4a22"/></g>`;
+// Palm fronds drawn as real ones: a curved midrib (a quadratic from the crown through c to e) with many narrow
+// leaflets on both sides, longest near the middle, shorter at the tip, each bent down by its own weight.
+// droop: how much the leaflets hang (royal palm leaflets hang more than a coconut's).
+const r1 = (v) => Math.round(v * 10) / 10;
+function frond(cx, cy, ex, ey, { n = 16, len = 15, droop = 0.6, col = LEAF, dark = LEAF3, w = 1.5 } = {}) {
+  const at = (t) => [2 * (1 - t) * t * cx + t * t * ex, 2 * (1 - t) * t * cy + t * t * ey];
+  const tan = (t) => { const dx = 2 * (1 - t) * cx + 2 * t * (ex - cx), dy = 2 * (1 - t) * cy + 2 * t * (ey - cy), m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]; };
+  let top = '', under = '';
+  for (let i = 1; i <= n; i++) {
+    const t = 0.06 + 0.94 * i / (n + 1), [px, py] = at(t), [tx, ty] = tan(t);
+    const L0 = len * Math.sin(Math.PI * (0.18 + 0.72 * t)) * (1 - 0.35 * t);
+    for (const side of [1, -1]) {
+      const L = L0 * (0.82 + 0.3 * ((Math.sin((i * 12.9898 + side * 78.233 + cx) * 43758.5453) % 1 + 1) % 1)); // steady jitter, same every run
+      let dx = tx * 0.6 - ty * side, dy = ty * 0.6 + tx * side;
+      dy += droop; const m = Math.hypot(dx, dy); dx /= m; dy /= m;
+      const qx = px + dx * L * 0.55, qy = py + dy * L * 0.55 - L * 0.12, fx = px + dx * L, fy = py + dy * L + L * droop * 0.25;
+      const d = `M${r1(px)} ${r1(py)}Q${r1(qx)} ${r1(qy)} ${r1(fx)} ${r1(fy)}`;
+      if (side === 1) top += d; else under += d;
+    }
+  }
+  return `<path d="${under}" stroke="${dark}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${top}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>` +
+    `<path d="M0 0Q${cx} ${cy} ${ex} ${ey}" stroke="${dark}" stroke-width="${w * 1.4}" fill="none" stroke-linecap="round"/>`;
+}
+// Palma real: tall smooth grey trunk swelling a little, green crownshaft, a full crown of arching fronds
+const PALMA_CROWN = [[-26, -30, -60, -6], [26, -32, 62, -8], [-14, -36, -40, -40], [16, -38, 42, -38], [-4, -40, -10, -50], [6, -40, 14, -50],
+  [-30, -8, -52, 22], [30, -8, 54, 20], [-16, 4, -26, 34], [18, 4, 28, 32]];
+let palmaCrown = null;
+const palma = (x, y, s = 1) => {
+  if (!palmaCrown) palmaCrown = PALMA_CROWN.map(([cx, cy, ex, ey], i) => frond(cx, cy, ex, ey, { n: 18, len: 15, droop: 0.9, col: i < 6 ? LEAF2 : LEAF, dark: i < 6 ? LEAF : LEAF3, w: 1.3 })).join('');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 Q-9-40 -6-70 Q-3-100 -3-120 L3-120 Q3-100 6-70 Q9-40 5 0z" fill="#c9c4b8"/>
+<path d="M-2-118 Q-5-60 -3 0" stroke="#e4e0d6" stroke-width="2" fill="none"/>${[-24, -48, -72, -96].map((v) => `<path d="M-6 ${v} q6 2 12 0" stroke="#aaa598" stroke-width="1" fill="none"/>`).join('')}
+<path d="M-4-120 Q-5-132 -2-142 L2-142 Q5-132 4-120z" fill="#7fbf5a"/><g transform="translate(0 -142)">${palmaCrown}</g></g>`;
+};
+// Coconut palm, leaning, for the coast: a ringed, curved trunk, drooping fronds and a bunch of coconuts
+const COCO_CROWN = [[-18, -14, -50, 6], [20, -18, 56, 2], [-6, -20, -22, -30], [10, -22, 28, -28], [-20, 2, -34, 30], [22, 2, 38, 28], [2, 8, 4, 36]];
+let cocoCrown = null;
+const coco = (x, y, s = 1, lean = 1) => {
+  if (!cocoCrown) cocoCrown = COCO_CROWN.map(([cx, cy, ex, ey], i) => frond(cx, cy, ex, ey, { n: 14, len: 12, droop: 0.45, col: i < 4 ? LEAF2 : LEAF, dark: i < 4 ? LEAF : LEAF3, w: 1.4 })).join('');
+  return `<g transform="translate(${x} ${y}) scale(${s * lean} ${s})"><path d="M0 0 Q6-50 22-96" stroke="#9a7a4e" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M0 0 Q6-50 22-96" stroke="#7a5c36" stroke-width="8" fill="none" stroke-dasharray="1.5 7"/>
+<g transform="translate(22 -96)">${cocoCrown}</g><circle cx="18" cy="-90" r="5" fill="#6b4a22"/><circle cx="26" cy="-89" r="5" fill="#6b4a22"/><circle cx="22" cy="-84" r="4.5" fill="#7d5a2c"/></g>`;
+};
 // Flamboyán: a wide umbrella crown in red-orange bloom
 const flamboyan = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0 Q-4-30-2-46 L-30-70 M-2-46 L26-74 M-2-46 L0-78" stroke="#6b4a2e" stroke-width="8" fill="none" stroke-linecap="round"/>
 <path d="M-74-74 Q-60-108 -10-108 Q50-114 76-84 Q84-66 56-62 Q0-56 -50-62 Q-80-62 -74-74z" fill="${LEAF3}"/>

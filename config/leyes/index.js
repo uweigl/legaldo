@@ -37,6 +37,11 @@
 //   related   other law ids in this folder
 //   sources   [{ name, url }] where every fact on the page comes from (https), at least one
 //   checked   'YYYY-MM-DD' the day the sources were read
+//   fulltext  { name, url, fetched: 'YYYY-MM-DD', edition?: { es, en }, ocr: bool, checkedBy?: 'name' } the full
+//             official text, copied word for word into config/leyes/texto/<id>.txt (paragraphs split by a blank line,
+//             one article per paragraph) and shown at /leyes/<id>/texto. Ley 65-00 art. 41 allows reproducing laws when
+//             the source is named and the text matches the official edition: a text read by OCR from a scan (ocr: true)
+//             is shown only once a person compared it with the official copy (checkedBy)
 // Rules: facts only from the sources; no times or outcomes promised; before hiring it is "un abogado de Juris"
 // ("él o ella"), never "su abogado"; usted in Spanish; no HTML in the text.
 const fs = require('node:fs');

@@ -13,6 +13,7 @@
   <% if (lang === 'de') { %><p class="hint"><%= 'Diese Erklärung gibt es auf Spanisch und Englisch; hier steht die englische Fassung.' %></p><% } %>
   <div class="lw-intro"><% paras(law.intro).forEach((p) => { %><p class="lead"><%= p %></p><% }) %></div>
 
+  <% if (text) { %><p class="lw-fulltext-link"><a class="btn btn-ghost" href="/leyes/<%= law.id %>/texto"><%= tr('Leer el texto completo de la ley', 'Read the full text of the law', 'Den vollständigen Gesetzestext lesen') %></a></p><% } %>
   <% if ((law.rights && law.rights.length) || (law.duties && law.duties.length)) { %><section class="lw-deal" aria-label="<%= tr('La ley en corto', 'The law in short', 'Das Gesetz in Kürze') %>">
     <% if (law.rights && law.rights.length) { %><div class="lw-gives"><h2><%= tr('Lo que la ley le da', 'What the law gives you', 'Was Ihnen das Gesetz gibt') %></h2><ul><% law.rights.forEach((x) => { %><li><%= L(x) %></li><% }) %></ul></div><% } %>
     <% if (law.duties && law.duties.length) { %><div class="lw-asks"><h2><%= tr('Lo que la ley le pide', 'What the law asks of you', 'Was das Gesetz von Ihnen verlangt') %></h2><ul><% law.duties.forEach((x) => { %><li><%= L(x) %></li><% }) %></ul></div><% } %>
@@ -52,7 +53,7 @@
 
   <% if (law.articles && law.articles.length) { %><section class="lw-articles">
     <h2><%= tr('Los artículos que más se usan', 'The articles used most', 'Die wichtigsten Artikel') %></h2>
-    <dl><% law.articles.forEach((a) => { %><dt><%= tr('Artículo', 'Article', 'Artikel') %> <%= a.n %></dt><dd><%= L(a) %></dd><% }) %></dl>
+    <dl><% law.articles.forEach((a) => { %><dt><% if (text) { %><a href="/leyes/<%= law.id %>/texto#art-<%= String(a.n).toLowerCase().replace(/\s+/g, '-') %>"><%= tr('Artículo', 'Article', 'Artikel') %> <%= a.n %></a><% } else { %><%= tr('Artículo', 'Article', 'Artikel') %> <%= a.n %><% } %></dt><dd><%= L(a) %></dd><% }) %></dl>
     <p class="hint"><%= tr('Explicados con nuestras palabras. Para la letra exacta, vea el texto oficial abajo.', 'Explained in our words. For the exact wording, see the official text below.', 'In unseren Worten erklärt. Den genauen Wortlaut finden Sie im amtlichen Text unten.') %></p>
   </section><% } %>
 
@@ -78,6 +79,7 @@
       <% if (law.date) { %><dt><%= tr('Promulgada', 'Enacted', 'Verkündet') %></dt><dd><%= fmtDate(law.date) %></dd><% } %>
       <% if (law.gaceta) { %><dt><%= tr('Gaceta Oficial', 'Official Gazette', 'Amtsblatt (Gaceta Oficial)') %></dt><dd><%= law.gaceta %></dd><% } %>
       <dt><%= tr('Estado', 'Status', 'Status') %></dt><dd><%= stName %></dd>
+      <% if (text) { %><dt><%= tr('Texto completo', 'Full text', 'Volltext') %></dt><dd><a href="/leyes/<%= law.id %>/texto"><%= tr('Léalo aquí', 'Read it here', 'Hier lesen') %></a> (<%= law.fulltext.name %>)</dd><% } %>
       <dt><%= tr('Fuentes', 'Sources', 'Quellen') %></dt><dd><ul class="plain"><% law.sources.forEach((s) => { %><li><a href="<%= s.url %>" rel="noopener" target="_blank"><%= s.name %></a></li><% }) %></ul></dd>
       <dt><%= tr('Revisada', 'Checked', 'Geprüft') %></dt><dd><%= fmtDate(law.checked) %></dd>
     </dl>

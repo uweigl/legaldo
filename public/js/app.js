@@ -85,6 +85,9 @@ window.ldFind = (function () {
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  // The sign-in link from the email posts itself once (a link scanner that only opens the page never signs in).
+  const auto = document.querySelector('form[data-autosubmit]');
+  if (auto && !auto.dataset.sent) { auto.dataset.sent = '1'; setTimeout(() => auto.requestSubmit ? auto.requestSubmit() : auto.submit(), 300); }
   // ---- Sound: every kind of interaction has its own soft tone (see sound.js) ----
   const snd = (name) => { if (window.LegalSound) window.LegalSound.play(name); };
   document.addEventListener('pointerdown', (e) => {

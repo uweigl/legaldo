@@ -63,7 +63,23 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   assert.deepEqual(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name).slice(1, 2), ['Biblioteca Juris']);
   // English page, and German shows the English text
   assert.ok((await (await get('/leyes/' + l.id + '?hl=en')).text()).includes(l.short.en.replace(/&/g, '&amp;').replace(/'/g, '&#39;')));
+  // the full official text, hosted with us, with its source, article anchors and a jump form
+  const withText = leyes.laws.find((x) => x.fulltext && !x.fulltext.ocr);
+  if (withText) {
+    const lp = await (await get('/leyes/' + withText.id)).text();
+    assert.match(lp, new RegExp('/leyes/' + withText.id + '/texto"'));
+    const tx = await (await get('/leyes/' + withText.id + '/texto')).text();
+    assert.ok(tx.includes(withText.fulltext.url) && /artículo 41 de la Ley 65-00/.test(tx) && /id="art-1"/.test(tx));
+    const jump = await get('/leyes/' + withText.id + '/texto/ir?art=2', { redirect: 'manual' });
+    assert.equal(jump.status, 303);
+    assert.match(jump.headers.get('location'), /#art-2$/);
+    assert.match(await (await get('/leyes/' + withText.id + '/texto.txt')).text(), /^.+\nFuente: /);
+    assert.ok(ld(lp).find((n) => n['@type'] === 'Legislation').workExample);
+  }
+  const noText = leyes.laws.find((x) => !x.fulltext || (x.fulltext.ocr && !x.fulltext.checkedBy));
+  if (noText) assert.equal((await get('/leyes/' + noText.id + '/texto')).status, 404);
   const sm = await (await get('/sitemap.xml')).text();
   assert.ok(sm.includes('/leyes/' + l.id));
+  if (withText) assert.ok(sm.includes('/leyes/' + withText.id + '/texto'));
   assert.match(await (await get('/llms.txt')).text(), /Dominican laws explained/);
 });

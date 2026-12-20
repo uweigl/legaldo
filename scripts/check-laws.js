@@ -81,6 +81,24 @@ function check(file) {
     else l.related.forEach((r) => { if (r === l.id) err('related: not itself'); else if (!allIds.has(r)) console.warn(`  note ${base}: related "${r}" has no file yet`); });
     if (!Array.isArray(l.sources) || !l.sources.length) err('sources: at least one');
     else l.sources.forEach((s, i) => { if (!s || typeof s.name !== 'string' || !s.name.trim()) err(`sources[${i}].name`); if (!/^https:\/\/[^\s]+$/.test((s && s.url) || '')) err(`sources[${i}].url: https`); });
+    // The full official text (config/leyes/texto/<id>.txt): where it was copied from, and that it is really there
+    if (l.fulltext === undefined) console.warn(`  note ${base}: no full text yet`);
+    else {
+      const f = l.fulltext || {};
+      if (typeof f.name !== 'string' || !f.name.trim()) err('fulltext.name: who publishes the copy');
+      if (!/^https:\/\/[^\s]+$/.test(f.url || '')) err('fulltext.url: https');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fetched || '')) err('fulltext.fetched: YYYY-MM-DD');
+      if (f.edition !== undefined) pair(f.edition, 'fulltext.edition', 160);
+      if (typeof f.ocr !== 'boolean') err('fulltext.ocr: true when read by OCR from a scan');
+      const tf = path.join(DIR, 'texto', base + '.txt');
+      if (!fs.existsSync(tf)) err('fulltext: config/leyes/texto/' + base + '.txt is missing');
+      else {
+        const tx = fs.readFileSync(tf, 'utf8');
+        if (tx.length < 800) err('fulltext: the text is too short to be the whole law');
+        if (/<[a-z/!]/i.test(tx.slice(0, 5000))) err('fulltext: plain text, no HTML');
+        (l.articles || []).forEach((a) => { const n = String(a.n).split(/\s/)[0]; if (!new RegExp('(ART[IÍ]CULO|Art[ií]culo|Art\\.|ART\\.)\\s*' + n + '\\b').test(tx)) console.warn(`  note ${base}: article ${a.n} not found in the full text`); });
+      }
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checked || '')) err('checked: YYYY-MM-DD');
   }
   if (errs.length) { bad++; console.log(`✗ ${path.basename(file)}\n  - ${errs.join('\n  - ')}`); } else console.log(`✓ ${path.basename(file)}`);

@@ -147,4 +147,5 @@ module.exports = {
     { name: 'ONAPI: Ley 424-06 de implementación del DR-CAFTA (PDF)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal?download=63:ley-no-424-06-implementacion-tratado-libre-comercio-entre-rd-centro-america-ee-uu' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'ONDA (Oficina Nacional de Derecho de Autor)', url: 'https://onda.gob.do/wp-content/uploads/2023/06/Ley-65-00.pdf', fetched: '2026-12-20', edition: { es: 'con las modificaciones de la Ley 424-06', en: 'with the changes made by Law 424-06' }, ocr: false },
 };

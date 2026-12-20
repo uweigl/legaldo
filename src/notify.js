@@ -217,9 +217,9 @@ const T = {
     de: [() => 'Eines Ihrer Ausweisdokumente läuft bald ab', () => 'Ein Ausweisdokument, das Sie in Ihrem Digitalen Büro eingetragen haben, läuft bald ab. Eine rechtzeitige Verlängerung vermeidet Verzögerungen bei Ihren Verfahren.'],
   },
   login_code: {
-    es: [(p) => `Su código para ingresar: ${p.code}`, (p) => `Su código para ingresar a su Oficina Digital es ${p.code}. Vale 15 minutos y sirve una sola vez. Si usted no lo pidió, ignore este correo: nadie puede entrar sin él.`],
-    en: [(p) => `Your sign-in code: ${p.code}`, (p) => `Your code to sign in to your Digital Office is ${p.code}. It is valid for 15 minutes and works once. If you did not ask for it, ignore this email: nobody can get in without it.`],
-    de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Ihr Code für die Anmeldung bei Ihrem Digitalen Büro lautet ${p.code}. Er gilt 15 Minuten und nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne ihn kann sich niemand anmelden.`],
+    es: [(p) => `Su código para ingresar: ${p.code}`, (p) => `Para entrar a su Oficina Digital, toque el enlace de abajo: entra directo, sin escribir nada. O escriba este código en la página: ${p.code}. El enlace y el código valen 15 minutos y sirven una sola vez. Si usted no lo pidió, ignore este correo: nadie puede entrar sin él.`],
+    en: [(p) => `Your sign-in code: ${p.code}`, (p) => `To sign in to your Digital Office, tap the link below: it takes you straight in, nothing to type. Or enter this code on the page: ${p.code}. The link and the code are valid for 15 minutes and work once. If you did not ask for it, ignore this email: nobody can get in without it.`],
+    de: [(p) => `Ihr Anmeldecode: ${p.code}`, (p) => `Um sich bei Ihrem Digitalen Büro anzumelden, tippen Sie auf den Link unten: Sie sind sofort angemeldet, ohne etwas einzugeben. Oder geben Sie diesen Code auf der Seite ein: ${p.code}. Link und Code gelten 15 Minuten und nur einmal. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail: Ohne sie kann sich niemand anmelden.`],
   },
   leo_chat: {
     es: [() => 'Alguien está hablando con Leo', () => 'Una persona empezó a hablar con Leo en el sitio. Puede leer la conversación y unirse desde el Despacho, en Chats con Leo.'],
@@ -281,7 +281,7 @@ function notify(to, key, p = {}) {
   const text = [
     tl[1](p),
     '',
-    pickL('Abrir: ', 'Open: ', 'Öffnen: ') + url,
+    (key === 'login_code' ? pickL('Entrar ahora: ', 'Sign in now: ', 'Jetzt anmelden: ') : pickL('Abrir: ', 'Open: ', 'Öffnen: ')) + url,
     '',
     '—',
     `${firm.name} · ${pickL('Abogados dominicanos colegiados, Santo Domingo', 'Licensed Dominican lawyers, Santo Domingo', 'Zugelassene dominikanische Anwälte, Santo Domingo')}`,

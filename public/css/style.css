@@ -6479,3 +6479,17 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-q p { margin: 0.6rem 0 0; }
 .lw-yes { color: #1f6b3c; }
 .lw-no { color: #ce1126; }
+
+/* Biblioteca Juris: the full text of a law */
+.lw-fulltext-link { margin: 0.8rem 0 0; }
+.lw-text { max-width: 46rem; }
+.lw-text h1 { font-size: clamp(1.4rem, 4vw, 2rem); overflow-wrap: anywhere; }
+.lw-text-note { background: var(--sand); border-radius: var(--radius); padding: 0.8rem 1rem; margin: 1rem 0; }
+.lw-text-note p { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.lw-text-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 0.8rem 0 1.2rem; }
+.lw-goto { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.lw-goto input { width: 6rem; }
+.lw-text-body p { margin: 0 0 0.9rem; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
+.lw-text-body p[id] { scroll-margin-top: 5rem; }
+.lw-text-body p[id]:target { background: #fff6d6; border-radius: 6px; box-shadow: 0 0 0 6px #fff6d6; }
+.lw-text-h { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; text-transform: none; overflow-wrap: anywhere; }

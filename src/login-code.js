@@ -1,6 +1,7 @@
 // Sign in with a code sent by email, on the same page as the password (/ingresar).
 // Six digits, valid 15 minutes, five tries, one at a time per account. The page answers the same whether or not
-// the account exists. The code is the only thing the email carries.
+// the account exists. The same email carries a one-click link (/ingresar/enlace/<token>, 32 random bytes, only its
+// hash kept) that signs in without typing: it lives and dies with the code, and using either one ends both.
 const crypto = require('node:crypto');
 const sec = require('./security');
 const { get, run, now } = require('./db');
@@ -16,8 +17,9 @@ function send(email, ip) {
   const u = get('SELECT id, email FROM users WHERE email = ? AND closed_at IS NULL', email);
   if (u) {
     const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
-    run('INSERT OR REPLACE INTO login_codes (user_id, code_hash, expires_at, tries) VALUES (?,?,?,0)', u.id, codeHash(u.id, code), new Date(Date.now() + CODE_MINUTES * 60e3).toISOString());
-    notify(u.email, 'login_code', { code, path: '/ingresar?codigo=1&correo=' + encodeURIComponent(u.email) });
+    const token = crypto.randomBytes(32).toString('base64url');
+    run('INSERT OR REPLACE INTO login_codes (user_id, code_hash, expires_at, tries, link_hash) VALUES (?,?,?,0,?)', u.id, codeHash(u.id, code), new Date(Date.now() + CODE_MINUTES * 60e3).toISOString(), sha256('link:' + token));
+    notify(u.email, 'login_code', { code, path: '/ingresar/enlace/' + token });
   }
   return 'sent';
 }
@@ -38,4 +40,14 @@ function check(email, rawCode, ip) {
   return u;
 }
 
-module.exports = { send, check, CODE_MINUTES };
+// The user the email's link signs in, or null. The link works once, within the code's 15 minutes.
+function checkLink(rawToken, ip) {
+  const token = String(rawToken || '');
+  if (!/^[A-Za-z0-9_-]{40,60}$/.test(token) || sec.rateLimited('linkcheck:' + (ip || ''), 20, 15 * 60e3)) return null;
+  const row = get('SELECT user_id FROM login_codes WHERE link_hash = ? AND expires_at > ?', sha256('link:' + token), now());
+  if (!row) return null;
+  run('DELETE FROM login_codes WHERE user_id = ?', row.user_id);
+  return get('SELECT id, role FROM users WHERE id = ? AND closed_at IS NULL', row.user_id) || null;
+}
+
+module.exports = { send, check, checkLink, CODE_MINUTES };

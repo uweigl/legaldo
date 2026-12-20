@@ -40,6 +40,36 @@ r.get('/leyes', (req, res) => {
   });
 });
 
+// The full official text of a law, kept as plain text in config/leyes/texto/<id>.txt (paragraphs split by a blank
+// line) and shown at /leyes/:id/texto. Reproduced under Ley 65-00 art. 41, which allows reproducing laws when the
+// source is named and the text matches the official edition: so a text read by OCR from a scan (fulltext.ocr) waits
+// for a person to check it (fulltext.checkedBy) before it is shown.
+const fs = require('node:fs');
+const path = require('node:path');
+const TEXT_DIR = path.join(__dirname, '..', '..', 'config', 'leyes', 'texto');
+const HEAD = /^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|PARTE|DISPOSICIONES|PRE[AÁ]MBULO|CONSIDERANDO|VISTA|VISTOS)\b/i;
+const ART = /^(?:ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*(\d+)(?:\s*(bis|ter|quater))?\b/;
+const textCache = new Map();
+function fullText(law) {
+  if (!law || !law.fulltext || (law.fulltext.ocr && !law.fulltext.checkedBy)) return null;
+  if (textCache.has(law.id)) return textCache.get(law.id);
+  let raw = null;
+  try { raw = fs.readFileSync(path.join(TEXT_DIR, law.id + '.txt'), 'utf8'); } catch { raw = null; }
+  let out = null;
+  if (raw && raw.trim()) {
+    const seen = new Set();
+    const blocks = raw.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((t) => {
+      const m = ART.exec(t);
+      let id = null;
+      if (m) { id = 'art-' + m[1] + (m[2] ? '-' + m[2].toLowerCase() : ''); if (seen.has(id)) id = null; else seen.add(id); }
+      return { t, id, head: !m && HEAD.test(t) && t.length < 200 };
+    });
+    out = { blocks, articles: seen.size, words: raw.split(/\s+/).length };
+  }
+  textCache.set(law.id, out);
+  return out;
+}
+
 // The country's history told through its laws: every law's history line on one timeline, oldest first
 function timeline() {
   const rows = [];
@@ -64,6 +94,35 @@ r.get('/leyes/historia', (req, res) => {
   });
 });
 
+r.get('/leyes/:id/texto', (req, res) => {
+  const law = leyes.byId[req.params.id];
+  const text = fullText(law);
+  if (!text) return res.status(404).render('error', { title: '404', code: 404 });
+  const L = res.locals.L;
+  const t = tr(res);
+  const name = label(law, L);
+  res.render('law-text', {
+    title: t(`Texto completo: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`, `Full text: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`, `Volltext: ${law.kind === 'ley' && law.number ? name + ' · ' : ''}${law.short.es}`),
+    description: t(`El texto completo de la ${law.official.slice(0, 90)}, como lo publica ${law.fulltext.name}. Con su explicación fácil en Juris.`,
+      `The full text of ${law.official.slice(0, 90)}, as published by ${law.fulltext.name}, with its plain-words explanation.`,
+      `Der vollständige Text von ${law.official.slice(0, 90)}, wie ihn ${law.fulltext.name} veröffentlicht.`),
+    law, name, text,
+  });
+});
+// "Ir al artículo": a form that works without script
+r.get('/leyes/:id/texto/ir', (req, res) => {
+  const law = leyes.byId[req.params.id];
+  if (!fullText(law)) return res.status(404).render('error', { title: '404', code: 404 });
+  const n = String(req.query.art || '').toLowerCase().replace(/[^0-9a-z]/g, ' ').trim().replace(/\s+/g, '-').slice(0, 16);
+  res.redirect(303, `/leyes/${law.id}/texto${req.query.hl ? '?hl=' + encodeURIComponent(String(req.query.hl).slice(0, 2)) : ''}${n ? '#art-' + n : ''}`);
+});
+r.get('/leyes/:id/texto.txt', (req, res) => {
+  const law = leyes.byId[req.params.id];
+  if (!fullText(law)) return res.status(404).type('text').send('No encontrado');
+  res.type('text/plain; charset=utf-8').set('Content-Disposition', `inline; filename="${law.id}.txt"`)
+    .send(`${law.official}\nFuente: ${law.fulltext.name} — ${law.fulltext.url} (descargado el ${law.fulltext.fetched})\nReproducido en juris.do conforme al art. 41 de la Ley 65-00. Para fines oficiales vale la edición oficial.\n\n` + fs.readFileSync(path.join(TEXT_DIR, law.id + '.txt'), 'utf8'));
+});
+
 r.get('/leyes/:id', (req, res) => {
   const law = leyes.byId[req.params.id];
   if (!law) return res.status(404).render('error', { title: '404', code: 404 });
@@ -81,8 +140,9 @@ r.get('/leyes/:id', (req, res) => {
     relatedLaws: (law.related || []).map((id) => leyes.byId[id]).filter(Boolean),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
+    text: fullText(law),
   });
 });
 
-const paths = ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`)];
-module.exports = { router: r, paths, label, search };
+const paths = ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`), ...leyes.laws.filter((l) => fullText(l)).map((l) => `/leyes/${l.id}/texto`)];
+module.exports = { router: r, paths, label, search, fullText };

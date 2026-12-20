@@ -39,7 +39,7 @@
   <%# asset() adds ?v=<content hash>, so these files can be cached for a year and still change with each deploy (src/perf.js). %>
   <% const A = locals.asset || ((p) => p); %><link rel="stylesheet" href="<%= A('/css/style.css') %>">
   <script src="<%= A('/js/sound.js') %>" defer></script>
-  <%# replay.js before app.js: it notes which elements the server sent. %><% if (!locals.replayView && !(user && user.role === 'admin') && !/^\/(portal|cuenta|sala|admin|bienvenida|invitacion|empresa\/invitacion)(\/|$)/.test(path)) { %><script src="<%= A('/js/replay.js') %>" defer></script><% } %>
+  <%# replay.js before app.js: it notes which elements the server sent. %><% if (!locals.replayView && !(user && user.role === 'admin') && !/^\/(portal|cuenta|sala|admin|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(path)) { %><script src="<%= A('/js/replay.js') %>" defer></script><% } %>
   <script src="<%= A('/js/app.js') %>" defer></script>
   <% if (user) { %><script src="<%= A('/js/scan.js') %>" defer></script><% } %>
   <script src="<%= A('/js/polish.js') %>" defer></script>

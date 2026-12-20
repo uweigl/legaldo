@@ -166,6 +166,11 @@ function legislation(l, lang, url) {
     legislationLegalForce: status,
     inLanguage: 'es',
     sameAs: (l.sources || []).map((s) => s.url).filter((u) => /^https:/.test(u)).slice(0, 3),
+    // the full text we host (/leyes/<id>/texto), once it is shown (an OCR copy waits for a person's check)
+    workExample: l.fulltext && !(l.fulltext.ocr && !l.fulltext.checkedBy) ? {
+      '@type': 'LegislationObject', url: `${BASE_URL}/leyes/${l.id}/texto`, encodingFormat: 'text/html', inLanguage: 'es',
+      legislationLegalValue: 'https://schema.org/UnofficialLegalValue', isBasedOn: l.fulltext.url,
+    } : undefined,
   });
   const explained = clean({
     '@type': 'Article',

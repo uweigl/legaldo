@@ -513,6 +513,31 @@ test('sign in without a password: a 6-digit code by email, once, with few tries'
   assert.equal(res.headers.get('location'), '/ingresar?codigo=1&correo=codigo%40test.local');
 });
 
+test('the code email also carries a one-click sign-in link, used once, ended by the code', async () => {
+  const { outbox } = require('../src/notify');
+  await browser().post('/registro', { ...account('enlace@test.local'), consent: 'on' });
+  await browser().post('/ingresar/codigo', { email: 'enlace@test.local' });
+  const link = /https?:\/\/[^\s]*(\/ingresar\/enlace\/[A-Za-z0-9_-]+)/.exec(outbox.at(-1).text)[1];
+  const v = browser();
+  let res = await v.get(link);                                                     // opening it signs nobody in
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
+  const html = await res.text();
+  assert.match(html, /data-autosubmit/);
+  assert.equal((await v.get('/portal')).status, 302);
+  const token = link.split('/').pop();
+  res = await v.post('/ingresar/enlace', { token });
+  assert.equal(res.headers.get('location'), '/portal');
+  assert.equal((await v.get('/portal')).status, 200);
+  assert.equal((await browser().post('/ingresar/enlace', { token })).status, 401);   // once
+  // the code ends the link too
+  await browser().post('/ingresar/codigo', { email: 'enlace@test.local' });
+  const m = outbox.at(-1), code = /(\d{6})/.exec(m.subject)[1], tok2 = /\/ingresar\/enlace\/([A-Za-z0-9_-]+)/.exec(m.text)[1];
+  await browser().post('/ingresar/codigo/verificar', { email: 'enlace@test.local', code });
+  assert.equal((await browser().post('/ingresar/enlace', { token: tok2 })).status, 401);
+  assert.equal((await browser().post('/ingresar/enlace', { token: 'x'.repeat(43) })).status, 401);
+});
+
 test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
@@ -2762,11 +2787,11 @@ test('one sign-in page: email alone sends a code typed on the same page; with a 
   assert.match(html, /action="\/ingresar\/codigo\/verificar"/);
   assert.match(html, /autocomplete="one-time-code"/);
   const mail = outbox.slice(sent).find((m) => m.key === 'login_code');
-  assert.ok(mail && /\/ingresar\?codigo=1&correo=combo%40test\.local/.test(mail.url));
+  assert.ok(mail && /\/ingresar\/enlace\/[A-Za-z0-9_-]{40,}$/.test(mail.url));             // the one-click link
   const code = /(\d{6})/.exec(mail.subject)[1];
   res = await v.post('/ingresar/codigo/verificar', { email: 'combo@test.local', code, next: '/portal/pagos' });
   assert.equal(res.headers.get('location'), '/portal/pagos');
-  // The email link opens the code box; an unknown email gets the same page and nothing is sent.
+  // The code-box address still works; an unknown email gets the same page and nothing is sent.
   assert.match(await (await browser().get('/ingresar?codigo=1&correo=combo%40test.local')).text(), /name="code"/);
   const before = outbox.length;
   assert.match(await (await browser().post('/ingresar', { email: 'nobody-here@test.local' })).text(), /name="code"/);

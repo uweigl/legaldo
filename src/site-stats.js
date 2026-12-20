@@ -112,7 +112,7 @@ function goal(req, name) {
 
 // What page this was: public paths as they are; anything private (one person's pages) only as its area.
 function pageOf(p) {
-  if (/^\/(portal|cuenta|sala|bienvenida|invitacion|empresa\/invitacion)(\/|$)/.test(p)) return '/portal';
+  if (/^\/(portal|cuenta|sala|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(p)) return '/portal';
   if (p.length > 120 || !/^\/[\w\-./%~]*$/.test(p)) return '';
   return p.length > 1 ? p.replace(/\/+$/, '') : p;
 }
