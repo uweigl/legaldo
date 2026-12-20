@@ -318,7 +318,8 @@
     if (d.u && seen.indexOf(d.u) < 0 && seen.indexOf(d.u.split('#')[0]) < 0) out.push({ u: d.u, t: d.g ? T('Ver en el glosario', 'See it in the glossary', 'Im Glossar ansehen') : T('Leer más', 'Read more', 'Mehr lesen') });
     return out;
   };
-  var pool = function (list, name) { return list[name] || (list[name] = list.filter(name === '_guide' ? function (d) { return d.d; } : function (d) { return !d.d; })); };
+  // Three pools: the firm's written answers, the guides' passages (d), and the law library's questions (lw), tried in that order
+  var pool = function (list, name) { return list[name] || (list[name] = list.filter(name === '_guide' ? function (d) { return d.d; } : name === '_law' ? function (d) { return d.lw; } : function (d) { return !d.d && !d.lw; })); };
   // The written answer, then (when a service is being talked about) what that service adds
   var fromLibrary = function (text, exact) {
     return library().then(function (list) {
@@ -339,14 +340,16 @@
     });
   };
   // A passage of one of the guides, when no written question fits
-  var fromGuides = function (text, general) {
+  var fromGuides = function (text, general, which) {
     return library().then(function (list) {
-      var hit = Mind.rank(text, pool(list, '_guide'));
+      var hit = Mind.rank(text, pool(list, which || '_guide'));
       if (!hit || (hit.sure ? hit.score < (general ? 0.7 : 0.8) : hit.score < 1)) return false;
+      // a law answers only when it is clearly the one asked about: a wrong law is worse than none
+      if (which === '_law' && !(hit.sure && hit.score >= 0.95)) return false;
       var d = hit.doc._show || hit.doc, links = linksOf(d).slice(0, 1);
       if (d.sv) links.push({ u: '/servicios/' + d.sv, t: T('Ver el servicio y su precio', 'See the service and its price', 'Leistung und Preis ansehen') });
       pending = null;
-      leoSays(feelFirst([{ text: T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ') + d.a, links: links }]), 'bright');
+      leoSays(feelFirst([{ text: (d.lw ? T('Nuestra biblioteca de leyes lo explica así: ', 'Our law library explains it like this: ', 'Unsere Gesetzesbibliothek erklärt es so: ') : T('Nuestra guía lo explica así: ', 'Our guide explains it like this: ', 'Unser Leitfaden erklärt es so: ')) + d.a, links: links }]), 'bright');
       return true;
     });
   };
@@ -485,7 +488,9 @@
         });
       },
       // 4. a passage of a guide
-      function () { return short && isQ && !pending && !doYouQ && fromGuides(text, GENERAL_Q.test(p.replace(/^[¿¡\s]+/, ''))); }
+      function () { return short && isQ && !pending && !doYouQ && fromGuides(text, GENERAL_Q.test(p.replace(/^[¿¡\s]+/, ''))); },
+      // 5. a question the law library answers (/leyes)
+      function () { return short && isQ && !pending && !doYouQ && fromGuides(text, GENERAL_Q.test(p.replace(/^[¿¡\s]+/, '')), '_law'); }
     ]).then(function (done) { if (!done) { feelNow = null; rest(text, p, isQ, feel, orig); } });
   };
 

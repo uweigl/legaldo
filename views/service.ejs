@@ -68,13 +68,17 @@
   </ol>
 </details>
 
-<% if (guides.length || terms.length) { %>
+<% const sLaws = locals.serviceLaws || []; if (guides.length || terms.length || sLaws.length) { %>
 <details class="c2-fold">
   <summary><h2><%= tr('Para entender mejor este trámite', 'To understand this service better', 'Um dieses Verfahren besser zu verstehen') %></h2></summary>
   <% if (guides.length) { %>
   <div class="tpl-grid">
     <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
   </div>
+  <% } %>
+  <% if (sLaws.length) { %>
+  <h3><%= tr('Las leyes detrás de este trámite, explicadas fácil', 'The laws behind this service, in plain words', 'Die Gesetze hinter dieser Leistung, einfach erklärt') %></h3>
+  <ul class="plain"><% sLaws.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><strong><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></strong><% if (l.kind === 'ley') { %>: <%= L(l.short) %><% } %></a></li><% }) %></ul>
   <% } %>
   <% if (terms.length) { %>
   <h3><%= tr('Términos que verá en el proceso', 'Terms you will come across', 'Begriffe, die Ihnen begegnen werden') %></h3>

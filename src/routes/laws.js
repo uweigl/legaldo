@@ -16,7 +16,7 @@ function label(l, L) {
 // Accent-blind words of a law, for the search box: number (with and without "ley"), names, summary, topic.
 function words(l) {
   const t = leyes.TOPICS[l.topic] || {};
-  return fold([l.number, l.number && `ley ${l.number}`, l.number && l.number.replace('-', ' '), l.short.es, l.short.en, l.official, l.summary.es, l.summary.en, t.es, t.en].filter(Boolean).join(' '));
+  return fold([l.number, l.number && `ley ${l.number} law ${l.number}`, l.number && l.number.replace('-', ' '), l.short.es, l.short.en, l.official, l.summary.es, l.summary.en, t.es, t.en].filter(Boolean).join(' '));
 }
 const WORDS = new Map(leyes.laws.map((l) => [l.id, words(l)]));
 function search(q) {

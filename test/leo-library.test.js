@@ -7,7 +7,8 @@ const T = require('../src/tools');
 
 const es = build((o) => (o && typeof o === 'object' ? o.es : o));
 const en = build((o) => (o && typeof o === 'object' ? o.en : o));
-const main = (docs) => docs.filter((d) => !d.d);
+const main = (docs) => docs.filter((d) => !d.d && !d.lw);
+const laws = (docs) => docs.filter((d) => d.lw);
 const guides = (docs) => docs.filter((d) => d.d);
 
 test("leo's library: every answer is written, and links only to the site's own pages", () => {
@@ -65,6 +66,9 @@ test('leo finds the written answer to common questions, asked in other words', (
   assert.match(rank('When do I pay?', main(en)).doc.q, /when/i);
   // a guide passage when no written question fits
   assert.match(rank('¿cuál es la diferencia entre SRL y EIRL?', guides(es)).doc.u, /persona-fisica-eirl-o-srl|srl-eirl-sas/);
+  // the law library answers in its own pool, never from a repealed law
+  assert.match(rank('¿qué dice la ley de alquileres?', laws(es)).doc.u, /^\/leyes\/ley-85-25/);
+  assert.ok(!laws(es).some((d) => /ley-4314|ley-659-|ley-76-02/.test(d.u)));
 });
 
 test('leo does not answer what he has not got written, and the most specific word decides', () => {

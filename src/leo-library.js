@@ -2,7 +2,7 @@
 // Leo matches a question against q (and a) in the visitor's browser: nothing they write is sent anywhere.
 //
 // Nothing here is new law: each answer is a text the site already publishes (FAQ, glossary, area pages, the tools'
-// questions and sourced rules, the guides), with a link to where it is published.
+// questions and sourced rules, the guides, the law library), with a link to where it is published.
 //   p: 1   the steps of working with the firm and questions about the firm (config/leo-process.js), asked first
 //   g: 1   a glossary term
 //   d: 1   a passage of a guide: tried last, because a passage answers less directly than a written question
@@ -79,6 +79,14 @@ function build(L) {
   // The guides, passage by passage
   guides.forEach((g) => g.sections.forEach((s) => docs.push({ q: L(s[0]) + ' · ' + L(g.title), a: L(s[1]), u: '/guias/' + g.id, d: 1, sv: g.service || null,
     l: [{ u: '/guias/' + g.id, t: L(g.title) }] })));
+  // The law library (/leyes): what each law is about, and the questions its page answers. Repealed laws are left
+  // out, so Leo never answers from a law that no longer applies. Their own pool (lw), tried after the guides.
+  require('../config/leyes').laws.filter((l) => l.status.code !== 'derogada').forEach((l) => {
+    const name = (l.kind === 'ley' && l.number ? L({ es: 'Ley', en: 'Law', de: 'Gesetz' }) + ' ' + l.number + ' · ' : '') + L(l.short);
+    const link = [{ u: '/leyes/' + l.id, t: name }];
+    docs.push({ q: L({ es: '¿Qué dice la ', en: 'What does the ' }) + name + '?', a: L(l.intro).split(/\n\s*\n/)[0], k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link });
+    l.faq.forEach((f) => docs.push({ q: L(f.q) + ' · ' + name, a: L(f.a).split(/\n\s*\n/)[0], k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link }));
+  });
   return docs;
 }
 
