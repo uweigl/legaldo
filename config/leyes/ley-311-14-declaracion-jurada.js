@@ -145,4 +145,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Código Penal, Ley 74-25 con las modificaciones de la Ley 44-26, artículos 297, 391 y 393 (Gaceta Oficial núm. 11257, PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Procuraduría General de la República (Portal de Transparencia)', url: 'https://transparencia.pgr.gob.do/descarga/1138/leyes/109353/ley-311-14-sobre-declaracion-jurada-de-patrimonio-8-de-agosto-2014.pdf', fetched: '2026-12-20', edition: { es: 'reproducción de la Gaceta Oficial núm. 10768 del 11 de agosto de 2014', en: 'reprint of Gaceta Oficial no. 10768 of 11 August 2014' }, ocr: false, page: 1 },
 };

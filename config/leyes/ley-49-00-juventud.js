@@ -130,4 +130,5 @@ module.exports = {
     { name: 'Acento: Apoyo y cuidado para los jóvenes, por Dinorah García Romero (31 de enero de 2022)', url: 'https://acento.com.do/opinion/apoyo-y-cuidado-para-los-jovenes-9028550.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de la Juventud', url: 'https://juventud.gob.do/wp-content/uploads/2020/07/Ley-general-de-juventud-49-00-ministerio-de-la-juventud-republica-dominicana.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2000; no incluye el cambio del artículo 48 ni los artículos 48.1 a 48.6 que agregó la Ley 10-21', en: 'original 2000 text; without the change to article 48 or the articles 48.1 to 48.6 added by Law 10-21' }, ocr: false },
 };

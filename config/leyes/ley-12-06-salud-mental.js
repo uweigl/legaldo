@@ -114,4 +114,5 @@ module.exports = {
     { name: 'Acento: Perspectiva del impacto de la aprobación de la nueva ley de salud mental (11 de octubre de 2025)', url: 'https://acento.com.do/opinion/perspectiva-del-impacto-de-la-aprobacion-de-la-nueva-ley-de-salud-mental-9562420.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Servicio Nacional de Salud (SNS)', url: 'https://sns.gob.do/descargas/1023/leyes/45053/ley-12-06-sobre-salud-mental-3.pdf', fetched: '2026-12-20', ocr: false },
 };
