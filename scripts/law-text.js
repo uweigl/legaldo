@@ -46,12 +46,13 @@ const HEAD = /^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|PARTE)\b/;
 const START = /^(P[AÁ]RRAFO|Párrafo|PÁRRAFO|[a-z]\)|\d{1,2}\)|\d{1,2}\.\s|[IVXL]+\.\s|[-•·]\s|CONSIDERANDO|Considerando|VISTA|Vista|VISTOS|HA DADO LA SIGUIENTE|DADA en|DADA EN|PROMULGO|Promulgo)/;
 
 function clean(pgs) {
-  // Lines that repeat on at least 40% of pages (headers, footers), and bare page numbers
+  // Lines that repeat on at least 40% of pages (headers, footers), and bare page numbers. Only from 10 pages: in a
+  // short law a signature or a place name can sit on 40% of the pages and is part of the law.
   // A list mark alone on its line ("1.", "a)", "II.-") repeats on many pages too, but it is part of the law.
   const LISTMARK = /^(\d{1,3}|#|[a-zñ]|[ivxl]{1,6})\s*[.)\-–]+\s*-?$/i;
   const count = new Map();
   for (const p of pgs) for (const l of new Set(p.map(norm).filter(Boolean))) count.set(l, (count.get(l) || 0) + 1);
-  const repeated = new Set([...count].filter(([l, n]) => pgs.length >= 4 && n >= pgs.length * 0.4 && l.length < 120 && !LISTMARK.test(l)).map(([l]) => l));
+  const repeated = new Set([...count].filter(([l, n]) => pgs.length >= 10 && n >= 3 && n >= pgs.length * 0.4 && l.length < 120 && !LISTMARK.test(l)).map(([l]) => l));
   const lines = [];
   for (const p of pgs) for (const raw of p) {
     const l = raw.replace(/\u00ad/g, '').replace(/[ \t]+/g, ' ').trim();

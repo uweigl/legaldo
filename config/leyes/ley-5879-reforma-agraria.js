@@ -100,8 +100,8 @@ module.exports = {
     en: 'A friend wanted to rent the parcel "just for a little while" (un chin, Dominican for a tiny bit). Don Ramón answered: "Compadre, the law says no, and the rice says no too."',
   },
   articles: [
-    { n: '1', es: 'Ley 145 de 1975, artículo 1: prohíbe a toda persona o empresa adquirir por compra, donación, arrendamiento, ejecución hipotecaria o usufructo las parcelas asignadas a agricultores por la reforma agraria, con sus accesorios.', en: 'Law 145 of 1975, article 1: forbids any person or company from acquiring by purchase, donation, lease, mortgage foreclosure or usufruct the parcels given to farmers by the agrarian reform, with their fixtures.' },
-    { n: '122', es: 'Ley 64-00, artículo 122: en suelos de montaña con pendiente de 60 % o más no se aplican las leyes de reforma agraria ni se permiten nuevos asentamientos.', en: 'Law 64-00, article 122: on mountain soils with a slope of 60% or more the agrarian reform laws do not apply and no new settlements are allowed.' },
+    { n: '1', ley: 'otra', es: 'Ley 145 de 1975, artículo 1: prohíbe a toda persona o empresa adquirir por compra, donación, arrendamiento, ejecución hipotecaria o usufructo las parcelas asignadas a agricultores por la reforma agraria, con sus accesorios.', en: 'Law 145 of 1975, article 1: forbids any person or company from acquiring by purchase, donation, lease, mortgage foreclosure or usufruct the parcels given to farmers by the agrarian reform, with their fixtures.' },
+    { n: '122', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00, artículo 122: en suelos de montaña con pendiente de 60 % o más no se aplican las leyes de reforma agraria ni se permiten nuevos asentamientos.', en: 'Law 64-00, article 122: on mountain soils with a slope of 60% or more the agrarian reform laws do not apply and no new settlements are allowed.' },
   ],
   faq: [
     {
@@ -138,4 +138,5 @@ module.exports = {
     { name: 'Acento: el IAD y la entrega de títulos definitivos a parceleros (2022)', url: 'https://acento.com.do/actualidad/iad-saneara-tierras-y-otorgara-titulos-definitivos-a-parceleros-de-ramon-santana-9042558.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 302–320 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 302–320 of the volume), without later changes' }, ocr: true },
 };

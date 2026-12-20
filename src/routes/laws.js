@@ -141,6 +141,11 @@ r.get('/leyes/:id', (req, res) => {
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
     text: fullText(law),
+    // Where an article's number links: its own law's text, or the other law it belongs to (`ley`), when that text is shown
+    artHref: (a) => {
+      const owner = a.ley ? leyes.byId[a.ley] : law;
+      return owner && fullText(owner) ? `/leyes/${owner.id}/texto#art-${String(a.n).toLowerCase().replace(/\s+/g, '-')}` : null;
+    },
   });
 });
 

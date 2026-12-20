@@ -139,4 +139,5 @@ module.exports = {
     { name: 'Acento: MIVHED y SINEDOM capacitan profesionales sobre el nuevo Código de Construcción (4 de agosto de 2026)', url: 'https://acento.com.do/actualidad/mivhed-y-sinedom-capacitan-a-cerca-de-200-profesionales-en-santiago-sobre-el-nuevo-codigo-de-construccion-de-la-republica-dominicana-9731004.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1982)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1982_Tomo1_3.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1982 (páginas 225–240 del tomo), sin las modificaciones posteriores', en: 'original 1982 text (pages 225–240 of the volume), without later changes' }, ocr: true },
 };

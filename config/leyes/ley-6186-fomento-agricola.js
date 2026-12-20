@@ -128,4 +128,5 @@ module.exports = {
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 659 de 1965 que modifica la Ley 6186 (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20659%20Modifica%20varios%20articulos%20de%20la%20ley%206186%20de%20Fomento%20Agricola.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1963)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1963 (páginas 139–238 del tomo), sin las modificaciones posteriores', en: 'original 1963 text (pages 139–238 of the volume), without later changes' }, ocr: true },
 };

@@ -101,10 +101,10 @@ module.exports = {
     en: 'At the irrigation board everybody agrees the water belongs to all. The fight starts when they have to decide whose turn comes first.',
   },
   articles: [
-    { n: '126', es: 'Ley 64-00: todas las aguas del país son del Estado; no hay propiedad privada del agua ni derechos adquiridos sobre ella.', en: 'Law 64-00: all waters of the country belong to the State; there is no private ownership of water nor acquired rights over it.' },
-    { n: '127', es: 'Ley 64-00: toda persona puede usar el agua para sus necesidades vitales, las de su familia y sus animales, sin perjudicar a otros ni desviar, represar o dañar el cauce.', en: 'Law 64-00: everyone may use water for their basic needs and those of their family and animals, without harming others or diverting, damming or damaging the riverbed.' },
-    { n: '129', es: 'Ley 64-00: franja de protección obligatoria de 30 metros en ambas orillas de ríos y arroyos y alrededor de lagos, lagunas y embalses.', en: 'Law 64-00: mandatory 30-metre protection strip on both banks of rivers and streams and around lakes, lagoons and reservoirs.' },
-    { n: '196', es: 'Ley 64-00: modifica el artículo 4 de la Ley 5852 y pasa al Ministerio de Medio Ambiente las concesiones y permisos de aguas subterráneas.', en: 'Law 64-00: amends article 4 of Law 5852 and moves groundwater concessions and permits to the Ministry of Environment.' },
+    { n: '126', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: todas las aguas del país son del Estado; no hay propiedad privada del agua ni derechos adquiridos sobre ella.', en: 'Law 64-00: all waters of the country belong to the State; there is no private ownership of water nor acquired rights over it.' },
+    { n: '127', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: toda persona puede usar el agua para sus necesidades vitales, las de su familia y sus animales, sin perjudicar a otros ni desviar, represar o dañar el cauce.', en: 'Law 64-00: everyone may use water for their basic needs and those of their family and animals, without harming others or diverting, damming or damaging the riverbed.' },
+    { n: '129', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: franja de protección obligatoria de 30 metros en ambas orillas de ríos y arroyos y alrededor de lagos, lagunas y embalses.', en: 'Law 64-00: mandatory 30-metre protection strip on both banks of rivers and streams and around lakes, lagoons and reservoirs.' },
+    { n: '196', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: modifica el artículo 4 de la Ley 5852 y pasa al Ministerio de Medio Ambiente las concesiones y permisos de aguas subterráneas.', en: 'Law 64-00: amends article 4 of Law 5852 and moves groundwater concessions and permits to the Ministry of Environment.' },
   ],
   faq: [
     {
@@ -141,4 +141,5 @@ module.exports = {
     { name: 'Acento: tarifas de riego y la Ley 5852 (septiembre de 2026)', url: 'https://acento.com.do/opinion/mercantilizacion-y-desposesion-hidrica-en-la-republica-dominicana-9758304.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 172–206 of the volume), without later changes' }, ocr: true },
 };

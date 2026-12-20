@@ -71,7 +71,7 @@ function check(file) {
     if (l.joke !== null) pair(l.joke, 'joke', 400);
     if (l.articles !== undefined) {
       if (!Array.isArray(l.articles)) err('articles: a list');
-      else l.articles.forEach((a, i) => { if (!/^[0-9]+( ?(bis|ter|[a-z]))?$/i.test(String(a.n || ''))) err(`articles[${i}].n "${a.n}": the article number`); pair(a, `articles[${i}]`, 600); });
+      else l.articles.forEach((a, i) => { if (!/^[0-9]+( ?(bis|ter|[a-z]))?$/i.test(String(a.n || ''))) err(`articles[${i}].n "${a.n}": the article number`); pair(a, `articles[${i}]`, 600); if (a.ley !== undefined && a.ley !== 'otra' && !fs.existsSync(path.join(DIR, a.ley + '.js'))) err(`articles[${i}].ley "${a.ley}": a law id in the library, or 'otra'`); });
     }
     if (!Array.isArray(l.faq) || l.faq.length < 3 || l.faq.length > 6) err('faq: 3–6 questions');
     else l.faq.forEach((f, i) => { pair(f.q, `faq[${i}].q`, 160); pair(f.a, `faq[${i}].a`, 900); });
@@ -96,7 +96,7 @@ function check(file) {
         const tx = fs.readFileSync(tf, 'utf8');
         if (tx.length < 800) err('fulltext: the text is too short to be the whole law');
         if (/<[a-z/!]/i.test(tx.slice(0, 5000))) err('fulltext: plain text, no HTML');
-        (l.articles || []).forEach((a) => { const n = String(a.n).split(/\s/)[0]; if (!new RegExp('(ART[IÍ]CULO|Art[ií]culo|Art\\.|ART\\.)\\s*' + n + '\\b').test(tx)) console.warn(`  note ${base}: article ${a.n} not found in the full text`); });
+        (l.articles || []).filter((a) => !a.ley).forEach((a) => { const n = String(a.n).split(/\s/)[0]; if (!new RegExp('(ART[IÍ]CULO|Art[ií]culo|Art\\.|ART\\.)\\s*' + n + '\\b').test(tx)) console.warn(`  note ${base}: article ${a.n} not found in the full text`); });
       }
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checked || '')) err('checked: YYYY-MM-DD');

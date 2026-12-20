@@ -99,10 +99,10 @@ module.exports = {
   ],
   joke: null,
   articles: [
-    { n: '124', es: 'Ley 74-25: define la violencia doméstica o intrafamiliar y sus formas, y fija penas de dos a cinco años o de cinco a diez años según el caso.', en: 'Law 74-25: defines domestic violence and its forms, with penalties of two to five or five to ten years depending on the case.' },
-    { n: '127', es: 'Ley 74-25: define la violencia de género y la castiga con cinco a diez años de prisión.', en: 'Law 74-25: defines gender violence and punishes it with five to ten years in prison.' },
-    { n: '131', es: 'Ley 74-25: tipos de órdenes de protección que puede dictar el juez.', en: 'Law 74-25: the kinds of protection orders a judge can issue.' },
-    { n: '133', es: 'Ley 74-25: violar una orden de protección se castiga con dos a tres años de prisión.', en: 'Law 74-25: breaking a protection order carries two to three years in prison.' },
+    { n: '124', ley: 'ley-74-25-codigo-penal', es: 'Ley 74-25: define la violencia doméstica o intrafamiliar y sus formas, y fija penas de dos a cinco años o de cinco a diez años según el caso.', en: 'Law 74-25: defines domestic violence and its forms, with penalties of two to five or five to ten years depending on the case.' },
+    { n: '127', ley: 'ley-74-25-codigo-penal', es: 'Ley 74-25: define la violencia de género y la castiga con cinco a diez años de prisión.', en: 'Law 74-25: defines gender violence and punishes it with five to ten years in prison.' },
+    { n: '131', ley: 'ley-74-25-codigo-penal', es: 'Ley 74-25: tipos de órdenes de protección que puede dictar el juez.', en: 'Law 74-25: the kinds of protection orders a judge can issue.' },
+    { n: '133', ley: 'ley-74-25-codigo-penal', es: 'Ley 74-25: violar una orden de protección se castiga con dos a tres años de prisión.', en: 'Law 74-25: breaking a protection order carries two to three years in prison.' },
   ],
   faq: [
     {

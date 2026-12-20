@@ -109,9 +109,9 @@ module.exports = {
     en: 'Leo says: taking a rent dispute straight to the Supreme Court is like seeing a heart surgeon for a gnat bite. Start at the justice of the peace: it is closer and knows the subject.',
   },
   articles: [
-    { n: '149', es: 'Constitución: la justicia se administra gratuitamente por el Poder Judicial, y toda decisión puede ser recurrida ante un tribunal superior según las condiciones de la ley.', en: 'Constitution: justice is administered free of charge by the Judiciary, and every decision can be challenged before a higher court under the conditions set by law.' },
-    { n: '159', es: 'Constitución: las cortes de apelación conocen las apelaciones y, en primera instancia, las causas penales contra ciertos funcionarios, como jueces de primera instancia, fiscales, gobernadores y alcaldes.', en: 'Constitution: courts of appeal hear appeals and, at first instance, criminal cases against certain officials, such as first-instance judges, prosecutors, governors and mayors.' },
-    { n: '162', es: 'Constitución: la ley fija el número de juzgados de paz, sus atribuciones, su territorio y su organización.', en: 'Constitution: the law sets the number of justice of the peace courts, their powers, territory and organisation.' },
+    { n: '149', ley: 'constitucion-dominicana', es: 'Constitución: la justicia se administra gratuitamente por el Poder Judicial, y toda decisión puede ser recurrida ante un tribunal superior según las condiciones de la ley.', en: 'Constitution: justice is administered free of charge by the Judiciary, and every decision can be challenged before a higher court under the conditions set by law.' },
+    { n: '159', ley: 'constitucion-dominicana', es: 'Constitución: las cortes de apelación conocen las apelaciones y, en primera instancia, las causas penales contra ciertos funcionarios, como jueces de primera instancia, fiscales, gobernadores y alcaldes.', en: 'Constitution: courts of appeal hear appeals and, at first instance, criminal cases against certain officials, such as first-instance judges, prosecutors, governors and mayors.' },
+    { n: '162', ley: 'constitucion-dominicana', es: 'Constitución: la ley fija el número de juzgados de paz, sus atribuciones, su territorio y su organización.', en: 'Constitution: the law sets the number of justice of the peace courts, their powers, territory and organisation.' },
   ],
   faq: [
     {

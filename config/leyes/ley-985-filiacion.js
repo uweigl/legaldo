@@ -6,8 +6,8 @@ module.exports = {
   kind: 'ley',
   short: { es: 'Ley 985 de Filiación', en: 'Law 985 on Filiation' },
   official: 'Ley núm. 985 sobre filiación de los hijos naturales',
-  date: null,
-  gaceta: null,
+  date: '1945-08-31',
+  gaceta: 'G. O. núm. 6321',
   status: {
     code: 'modificada',
     note: {
@@ -122,4 +122,5 @@ module.exports = {
     { name: 'Acento: La vuelta a la constitucionalidad (3), 24 de abril de 2023, sobre la Ley 985 y la herencia', url: 'https://acento.com.do/opinion/la-vuelta-a-la-constitucionalidad-3-9190565.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1945)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1945_tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1945 (páginas 533–535 del tomo), sin las modificaciones posteriores', en: 'original 1945 text (pages 533–535 of the volume), without later changes' }, ocr: true },
 };
