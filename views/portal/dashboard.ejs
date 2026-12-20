@@ -294,6 +294,10 @@
   <% if (!sideFirst) side(); %>
   </div>
 </section>
+<% if (locals.lawWeek) { %>
+<%# Ley de la semana from the Biblioteca Juris (src/law-week.js) %>
+<section class="wrap section-tight pd-lweek" aria-label="<%= tr('Ley de la semana', 'Law of the week', 'Gesetz der Woche') %>"><%- include('../partials/law-week', { wl: lawWeek, compact: true }) %></section>
+<% } %>
 <% if (suggestions.length) { %>
 <section class="wrap section also pd-also">
   <h2><%= tr('También le puede servir', 'Also useful for you', 'Das könnte Ihnen auch helfen') %></h2>

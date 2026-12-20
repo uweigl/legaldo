@@ -77,6 +77,28 @@
 </section>
 <% } %>
 
+<%# Biblioteca Juris on the home page: the law of the week (src/law-week.js), three laws most people live under, and the library's search %>
+<% if (locals.lawWeek) { %>
+<section class="section wrap hp-laws" id="biblioteca">
+  <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
+  <h2><%= tr('Conozca sus derechos', 'Know your rights', 'Kennen Sie Ihre Rechte') %></h2>
+  <p class="hp-sub"><%= tr(lawTotal + ' leyes dominicanas explicadas en palabras sencillas: lo que la ley le da y lo que le pide. Gratis y sin cuenta.', lawTotal + ' Dominican laws explained in plain words: what the law gives you and what it asks of you. Free, no account needed.', lawTotal + ' dominikanische Gesetze in einfachen Worten erklärt: was das Gesetz Ihnen gibt und was es von Ihnen verlangt. Kostenlos und ohne Konto.') %></p>
+  <div class="hp-laws-grid">
+    <%- include('partials/law-week', { wl: lawWeek }) %>
+    <div class="hp-laws-more">
+      <% lawPicks.forEach((l) => { %><a class="hp-law" href="/leyes/<%= l.id %>"><img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span><b><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></b> <%= l.kind === 'ley' ? L(l.short) : '' %></span></a>
+      <% }) %>
+      <form class="lw-search hp-law-search" action="/leyes" method="get" role="search">
+        <label class="sr-only" for="hp-law-q"><%= tr('Buscar una ley', 'Search for a law', 'Ein Gesetz suchen') %></label>
+        <input id="hp-law-q" name="q" type="search" placeholder="<%= tr('Ej.: alquiler, despido, herencia', 'E.g. rent, fired, inheritance', 'Z. B. Miete, Kündigung, Erbe') %>">
+        <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+      </form>
+    </div>
+  </div>
+  <p class="hp-more"><a class="btn btn-ghost" href="/leyes"><%= tr('Ver las ' + lawTotal + ' leyes', 'See all ' + lawTotal + ' laws', 'Alle ' + lawTotal + ' Gesetze ansehen') %></a></p>
+</section>
+<% } %>
+
 <%- include('partials/para-usted') %>
 
 <section class="section wrap hp-areas" id="areas">

@@ -205,7 +205,7 @@ module.exports = {
       + k.building({ x: 300, y: 218, w: 120, h: 48, paint: '#efe0c4', roof: 'tile', rh: 14, win: 'persiana', winCol: '#3a6a8a', nwin: 3 })
       + k.palma(150, 230, 0.62) + k.palma(342, 228, 0.58)
       + k.palma(40, 266, 1.15) + k.palma(446, 262, 1.1)
-      + lectern(240, 286, 1.35) + k.owl(330, 290, 0.7, true);
+      + lectern(240, 286, 1.35) + k.owl(330, 290, 0.42, true);
   }],
   // Código Civil: on a wooden table, the thick civil-code volumes, two wedding rings, a ring of house keys and a deed; a window behind
   'codigo-civil': ['indoor', () => k.room({ wall: '#e4d6b8', floorY: 300, skirting: false })
@@ -214,7 +214,7 @@ module.exports = {
     + tome(34, 270, 160, 24, '#5a1a14', 'CÓDIGO CIVIL') + tome(42, 246, 148, 22, '#1f3a5a', 'CÓDIGO CIVIL') + tome(38, 224, 154, 22, '#2f4a2a', 'CÓDIGO CIVIL')
     + flatPaper(222, 224, 96, 110, -6, { lines: 10, sig: true, stamp: '#2a4a8a' }, 0.4)
     + goldRings(342, 278, 2.2) + k.keys(388, 236, 1.3, 14)
-    + k.owl(452, 266, 0.66, true)],
+    + k.owl(452, 266, 0.42, true)],
   // Código de Comercio: an old merchant's counter with the ledger open, brass scales, sacks of coffee and cacao, shelves of jars behind
   'codigo-de-comercio': ['indoor', () => k.room({ wall: '#d6c29c', floorY: 250, floor: 'tile', floorCol: '#a8683e' })
     + jarShelves(150, 24, 330, 140, 3)
@@ -222,7 +222,7 @@ module.exports = {
     + k.openBook(212, 150, 124, 34, '#2a3a2a') + k.pen(300, 182, 34, -12)
     + k.scales(420, 184, 0.62)
     + k.sack(118, 284, 1.45, '#a8865a', 'CACAO') + k.sack(52, 294, 1.55, '#bca070', 'CAFÉ')
-    + k.owl(118, 222, 0.6)],
+    + k.owl(118, 222, 0.42)],
   // Código de Procedimiento Civil: a courthouse corridor, a bench piled with tied case files, the wall clock and tall doors
   'codigo-de-procedimiento-civil': ['indoor', () => k.room({ wall: '#e6dbc2', floorY: 240, floor: 'tile', floorCol: '#bdb3a2', wainscot: '#5e4028' })
     + tallDoor(46, 240, 104, 180) + k.signBoard(66, 34, 64, 13, 'SALA 2', { posts: false, size: 8, fg: '#2a2a2a' })
@@ -231,7 +231,7 @@ module.exports = {
     + k.bench(196, 270, 150, 1.3)
     + k.expediente(206, 236, 86, 14, -1) + k.expediente(212, 222, 80, 14, 2) + k.expediente(204, 208, 86, 14, -2) + k.expediente(220, 195, 74, 13, 3)
     + k.expediente(298, 236, 62, 14, 1, '#8ab0c8') + k.expediente(300, 222, 58, 14, -3, '#e0cc96')
-    + k.owl(378, 250, 0.62, true)],
+    + k.owl(378, 250, 0.42, true)],
   // Ley 47-25 de Contrataciones Públicas: sealed bid envelopes stacked on an office table beside a locked box marked OFERTAS
   'ley-47-25-contrataciones-publicas': ['indoor', () => {
     let env = ''; for (let i = 0; i < 6; i++) env += flatEnv(46 + R(-3, 3), 270 - i * 5, 150, 34, i % 2 ? '#efe2bf' : '#e6d6ae', i === 5);
@@ -248,21 +248,56 @@ module.exports = {
       + k.calendar(60, 34, 70, 80, [2, 4]) + k.cabinet(390, 182, 70, 150)
       + deskTop(186, '#8a6a46')
       + env + box + k.pen(200, 280, 40, -8, '#1f3a7a')
-      + k.owl(352, 168, 0.55, true);
+      + k.owl(352, 168, 0.42, true);
   }],
-  // Ley 74-25, Código Penal: a high barred window on a plain wall and a shaft of light falling across the floor; calm
+  // Ley 74-25, Código Penal: a quiet cell-block corridor in one-point perspective, barred cells on both sides,
+  // a high barred window at the far end throwing a shaft of light along the polished floor; calm, empty
   'ley-74-25-codigo-penal': ['indoor', () => {
-    const wx = 290, wy = 40, ww = 110, wh = 78;
-    let bars = ''; for (let i = 0; i < 6; i++) bars += `<path d="M${n1(150 + i * 21)} 248l-30 46" stroke="#1a140c" stroke-width="5" opacity=".3" filter="url(#b1)"/>`;
-    let motes = ''; for (let i = 0; i < 50; i++) { const t = k.rnd(); motes += `<circle cx="${n1(wx + R(0, ww) - t * 140)}" cy="${n1(wy + wh + t * 170)}" r="${n1(R(0.4, 1))}" fill="#fff6d8" opacity="${n1(R(0.3, 0.8))}"/>`; }
-    return k.room({ wall: '#c6bca6', floorY: 236, floor: 'granito', floorCol: '#9d978a', skirting: true })
-      + rect(wx - 12, wy - 10, ww + 24, wh + 22, vgrad('#b0a690', 0.05, -0.2)) + rect(wx - 12, wy + wh + 6, ww + 24, 6, '#d6ccb6')
-      + k.wallWindow(wx, wy, ww, wh, k.sky() + k.cloud(350, 74, 80, 20) + k.cloud(320, 54, 50, 14), '#b8ae9a', null)
-      + k.barsOver(wx, wy, ww, wh, 7)
-      + `<path d="M${wx} ${wy + wh}h${ww}L270 250H128z" fill="#fff2d0" opacity=".3" filter="url(#b8)"/><path d="M${wx + 10} ${wy + wh}h${ww - 20}L262 250H140z" fill="#fff6dc" opacity=".22" filter="url(#b3)"/>` + motes
-      + `<path d="M150 248H290L258 296H110z" fill="#fff0c8" opacity=".45" filter="url(#b2)"/>` + bars
-      + k.bench(18, 276, 100, 1.25, '#6a5a44') + k.book(36, 238, 54, 9, '#2a3a5a')
-      + k.owl(212, 284, 0.85, true);
+    const VX = 250, VY = 142, HW = 262, CE = -168, FL = 168, ZB = 3.4;
+    const px = (side, z) => n1(VX + (side * HW) / z), py = (yo, z) => n1(VY + yo / z);
+    const quad = (side, z0, z1, y0, y1) => `M${px(side, z0)} ${py(y0, z0)}L${px(side, z1)} ${py(y0, z1)}L${px(side, z1)} ${py(y1, z1)}L${px(side, z0)} ${py(y1, z0)}z`;
+    // shell: ceiling, floor, the two walls (cream above, green-grey below), the back wall
+    let s = rect(0, 0, 480, 300, '#3a3a34');
+    s += f(`<path d="M${px(-1, 0.9)} ${py(CE, 0.9)}H${px(1, 0.9)}L${px(1, ZB)} ${py(CE, ZB)}H${px(-1, ZB)}z" fill="${vgrad('#bdb7a6', -0.25, 0.05)}"/>`, 'stain', 'grit');
+    s += f(`<path d="M${px(-1, 0.9)} ${py(FL, 0.9)}H${px(1, 0.9)}L${px(1, ZB)} ${py(FL, ZB)}H${px(-1, ZB)}z" fill="${lg([[0, '#8e8a80'], [1, '#6e6a62']])}"/>`, 'mt', 'grit');
+    for (const side of [-1, 1]) {
+      const lit = side < 0 ? 0.04 : -0.1;
+      s += f(`<path d="${quad(side, 0.9, ZB, CE, 40)}" fill="${shade('#d6ceb6', lit)}"/>`, 'stain', 'mt', 'grit');
+      s += f(`<path d="${quad(side, 0.9, ZB, 40, FL)}" fill="${shade('#6f8478', lit)}"/>`, 'mt', 'grit', 'peel');
+      s += `<path d="M${px(side, 0.9)} ${py(40, 0.9)}L${px(side, ZB)} ${py(40, ZB)}" stroke="#3e4a42" stroke-width="2"/>`;
+    }
+    // floor joints running back, and cross joints closing up with distance
+    for (let i = -6; i <= 6; i++) s += `<path d="M${n1(VX + i * 90)} 310L${n1(VX + (i * 90) / ZB)} ${py(FL, ZB)}" stroke="#2a2824" stroke-width=".6" opacity=".25"/>`;
+    for (let z = 1; z < ZB; z += 0.35) s += `<path d="M${px(-1, z)} ${py(FL, z)}H${px(1, z)}" stroke="#2a2824" stroke-width=".6" opacity=".2"/>`;
+    // the back wall with its high barred window and a steel door
+    const bx0 = px(-1, ZB), bx1 = px(1, ZB), by0 = py(CE, ZB), by1 = py(FL, ZB);
+    s += f(rect(bx0, by0, bx1 - bx0, by1 - by0, vgrad('#d0c8b0', 0, -0.1)), 'stain', 'grit') + rect(bx0, VY + 40 / ZB, bx1 - bx0, by1 - VY - 40 / ZB, '#5f7468');
+    s += rect(232, 116, 40, by1 - 116, vgrad('#4a5450', 0.05, -0.2)) + rect(236, 120, 32, 10, '#22282a') + `<circle cx="265" cy="${n1((116 + by1) / 2 + 4)}" r="1.4" fill="#c9ced2"/>`;
+    s += rect(212, 98, 80, 10, '#f2ecdc') + label(252, 106, 'PABELLÓN B', 7, '#2a2a2a');
+    s += k.wallWindow(272, 64, 46, 26, k.sky() + k.cloud(300, 74, 40, 10), '#b8ae9a', null) + k.barsOver(272, 64, 46, 26, 5);
+    // the shaft of light from the far window, spreading down the corridor to a bright patch on the floor
+    s += `<path d="M272 90H318L360 262H170z" fill="#fff2d0" opacity=".16" filter="url(#b8)"/>`;
+    s += `<path d="M196 216H330L366 270H150z" fill="#fff0c8" opacity=".32" filter="url(#b5)"/>`;
+    for (let i = 0; i < 5; i++) s += `<path d="M${n1(206 + i * 28)} 218L${n1(186 + i * 40)} 268" stroke="#2a2418" stroke-width="3.6" opacity=".18" filter="url(#b1)"/>`;
+    // reflections of the light on the polished floor
+    s += `<ellipse cx="295" cy="${py(FL, ZB) + 4}" rx="34" ry="3" fill="#fff6dc" opacity=".35" filter="url(#b2)"/>`;
+    // three cells a side: a dark opening, a bunk glimpsed inside, then the bars on the wall plane
+    for (const side of [-1, 1]) for (const [z0, z1] of [[0.92, 1.42], [1.6, 2.15], [2.32, 2.85]]) {
+      s += `<path d="${quad(side, z0, z1, -112, FL)}" fill="${lg([[0, '#1a1c1a'], [1, '#2e302a']])}"/>`;
+      s += `<path d="${quad(side, z0 + 0.04, z1 - 0.04, 52, 66)}" fill="${side < 0 ? '#5a5448' : '#4a463c'}" opacity=".9"/>`;
+      s += `<path d="${quad(side, z0 + 0.04, z1 - 0.04, 66, 72)}" fill="#1a1a16" opacity=".6"/>`;
+      s += `<path d="M${px(side, z0)} ${py(-112, z0)}L${px(side, z1)} ${py(-112, z1)}" stroke="#2a2c2c" stroke-width="${n1(5 / z0)}"/>`;
+      const n = Math.round(9 * (z1 - z0) / 0.5);
+      for (let i = 0; i <= n; i++) {
+        const z = 1 / (1 / z0 + ((1 / z1 - 1 / z0) * i) / n), x = px(side, z), w = n1(3.4 / z);
+        s += rect(x - w / 2, py(-112, z), w, py(FL, z) - py(-112, z), '#24272a') + rect(x - w / 2 + (side < 0 ? w * 0.55 : 0), py(-112, z), w * 0.35, py(FL, z) - py(-112, z), '#7a8288', 'opacity=".7"');
+      }
+      for (const yo of [-60, 100]) s += `<path d="M${px(side, z0)} ${py(yo, z0)}L${px(side, z1)} ${py(yo, z1)}" stroke="#2a2c2e" stroke-width="${n1(4 / z0)}"/>`;
+    }
+    // ceiling lamps along the middle, and their glow
+    for (const z of [1.25, 1.9, 2.7]) s += `<ellipse cx="${VX}" cy="${py(CE + 6, z)}" rx="${n1(70 / z)}" ry="${n1(16 / z)}" fill="#fff6dc" opacity=".22" filter="url(#b5)"/>` + rect(VX - 34 / z, py(CE + 4, z), 68 / z, 6 / z, '#f6f2e2');
+    s += `<rect width="480" height="300" fill="${lg([[0, '#000', 0.25], [0.5, '#000', 0], [1, '#000', 0.15]], 0, 0, 1, 0)}"/>`;
+    return s + k.owl(302, 286, 0.44, true);
   }],
   // Ley 82-25 de Bien de Familia: a modest family house with a porch, plants and laundry, behind a fence with a padlocked gate
   'ley-82-25-bien-de-familia': ['morning', () => {
@@ -282,7 +317,7 @@ module.exports = {
       + k.croton(130, 340, 262)
       + k.verja(0, 188, 286, 16, '#e6ddc8') + k.verja(286, 480, 286, 16, '#e6ddc8') + gate
       + k.blades(286, 300, 60)
-      + k.owl(194, 236, 0.55);
+      + k.owl(194, 236, 0.42);
   }],
   // Ley 97-25, Código Procesal Penal: a courtroom with the judge's bench and gavel, microphones, the witness stand and the wooden railing
   'ley-97-25-codigo-procesal-penal': ['indoor', () => {
@@ -296,7 +331,7 @@ module.exports = {
       + `<path d="M316 126V84Q316 74 326 74H354Q364 74 364 84V126z" fill="${lg([[0, '#1a1210'], [0.6, '#3a2418'], [1, '#22160e']], 0, 0, 1, 0)}"/>`
       + dais + k.gavel(286, 132, 1.25) + k.mic(392, 132, 0.95) + flatPaper(330, 120, 40, 30, 4, { lines: 5 }, 0.3)
       + witness + k.mic(118, 176, 0.7)
-      + rail + k.owl(92, 258, 0.6);
+      + rail + k.owl(92, 258, 0.42);
   }],
   // Ley 2-23 de Casación: a large neoclassical court building with columns and wide steps, in the morning
   'ley-2-23-casacion': ['morning', () => {
@@ -316,20 +351,24 @@ module.exports = {
     for (let i = 0; i < 7; i++) { const sy = floor + i * 3.8, inset = 10 - i * 4; b += f(rect(x0 + inset - i * 2, sy, x1 - x0 - 2 * inset + i * 4, 4, vgrad('#e8e0ce', 0.1, -0.2)), 'grit') + rect(x0 + inset - i * 2, sy + 3.4, x1 - x0 - 2 * inset + i * 4, 0.8, '#000', 'opacity=".2"'); }
     return k.sky() + k.cloud(110, 56, 120, 26) + k.cloud(380, 72, 90, 22) + k.cordillera(184) + k.ground(222, 'concrete')
       + b + k.palma(18, 262, 1.2) + k.palma(462, 258, 1.15) + k.shrubs(30, 116, 244) + k.shrubs(364, 450, 244)
-      + k.owl(300, 244, 0.55, true);
+      + k.owl(300, 244, 0.42, true);
   }],
-  // Ley 20-23 del Régimen Electoral: a school classroom used as a polling place, the clear ballot box with ballots and a cardboard voting booth
+  // Ley 20-23 del Régimen Electoral: a school classroom used as a polling place, seen close: the clear ballot box with
+  // folded ballots and a cardboard voting booth standing on the table, the chalkboard and pennants behind
   'ley-20-23-regimen-electoral': ['indoor', () => {
-    const booth = shadow(380, 214, 50, 4, 0.4) + `<path d="M336 214L346 140H414L424 214z" fill="${vgrad('#b8925a', 0.08, -0.15)}"/>`
-      + f(`<path d="M346 140L330 150V214H336z" fill="#9a7444"/><path d="M414 140L432 150V214H424z" fill="#a88050"/><path d="M346 140H414L418 146H342z" fill="#c9a46a"/>`, 'grit')
-      + `<path d="M380 140V214" stroke="#8a6a3a" stroke-width=".6" opacity=".5"/>` + rect(362, 156, 36, 12, '#f2ecdc') + label(380, 165, 'VOTE', 8, '#1f3a7a');
-    return k.room({ wall: '#efe2bf', floorY: 238, floor: 'tile', floorCol: '#cbb89c', wainscot: '#5a8a84' })
-      + k.chalkboard(30, 48, 170, 92) + k.pennants(-10, 490, 14, ['#c8141e', '#f2ecdc', '#1f3a7a', '#e8c030', '#2a8a4a']) + k.pennants(-10, 490, 30, ['#2a8a4a', '#e8862a', '#f2ecdc', '#7a4a8a'])
-      + k.wallWindow(384, 64, 72, 82, k.sky() + k.ground(126, 'dirt') + k.flamboyan(420, 146, 0.5), '#f4efe6', '#3a7a8a')
-      + pupitre(60, 236, 1.1) + pupitre(112, 236, 1.1)
-      + k.table(150, 222, 300, { col: '#8a6038' })
-      + `<g clip-path="${k.clip('<rect x="160" y="130" width="110" height="92"/>')}">${k.ballotBox(220, 216, 1.3)}</g>` + booth + k.paper(270, 190, 24, 18, -10, { lines: 3, title: false })
-      + k.owl(300, 216, 0.55);
+    const bt = 214;
+    const booth = shadow(360, bt, 84, 5, 0.45)
+      + f(`<path d="M300 ${bt}L304 92H414L418 ${bt}z" fill="${lg([[0, '#a8824e'], [0.6, '#c49c62'], [1, '#d6b078']], 0, 0, 1, 0)}"/>`, 'grit', 'mt')
+      + f(`<path d="M304 92L268 112V${bt + 6}L300 ${bt}z" fill="${vgrad('#8a6638', 0.04, -0.2)}"/><path d="M414 92L452 110V${bt + 8}L418 ${bt}z" fill="${vgrad('#d9b47c', 0.06, -0.1)}"/>`, 'grit')
+      + `<path d="M304 92H414L420 99H298z" fill="#e0be86"/><path d="M359 99V${bt}" stroke="#8a6a3a" stroke-width=".8" opacity=".5"/><path d="M304 92L268 112" stroke="#6a4a24" stroke-width="1"/>`
+      + rect(334, 112, 50, 18, '#f2ecdc') + rect(334, 112, 50, 18, 'none', 'stroke="#1f3a7a" stroke-width="1"') + label(359, 125.5, 'VOTO', 12, '#1f3a7a');
+    let ballots = ''; for (let i = 0; i < 5; i++) ballots += flatPaper(36 + i * 1.5, 206 - i * 2.2, 70, 50, -4 + i * 2, { lines: 5, title: true }, 0.4);
+    return k.room({ wall: '#efe2bf', floorY: 284, floor: 'tile', floorCol: '#cbb89c', wainscot: '#5a8a84' })
+      + k.chalkboard(22, 40, 196, 104, 'MESA 12') + k.pennants(-10, 490, 12, ['#c8141e', '#f2ecdc', '#1f3a7a', '#e8c030', '#2a8a4a'])
+      + k.wallWindow(392, 40, 66, 80, k.sky() + k.ground(104, 'dirt') + k.flamboyan(424, 126, 0.5), '#f4efe6', '#3a7a8a')
+      + k.table(6, 236, 468, { depth: 46, col: '#8a6038', front: 16 })
+      + k.ballotBox(184, bt + 2, 2.1) + booth + ballots + k.pencil(232, 228, 50, -8)
+      + k.owl(250, bt + 4, 0.42, true);
   }],
   // Ley 4-23 de los Actos del Estado Civil: the civil registry desk with the big open registry book, a rubber stamp, ink pad and pen; old registers behind
   'ley-4-23-actos-del-estado-civil': ['indoor', () => {
@@ -343,7 +382,7 @@ module.exports = {
       + ledger + k.ribbon(193, 268, 20, '#7a1a14', '#7a1a14')
       + k.stampTool(366, 262, 1.35, '#1f3a7a') + k.pen(340, 290, 52, -8, '#1f2a5a')
       + flatPaper(350, 212, 70, 70, 8, { lines: 6, stamp: '#1f3a7a' }, 0.4)
-      + k.owl(410, 150, 0.6, true);
+      + k.owl(410, 150, 0.42, true);
   }],
   // Ley 368-22 de Ordenamiento Territorial: an elevated view over a valley town, the river, tidy blocks of houses, patchwork fields and the mountains
   'ley-368-22-ordenamiento-territorial': ['noon', () => {
@@ -373,7 +412,7 @@ module.exports = {
       + rect(0, hz - 4, 480, 40, lg([[0, '#e4edf2', 0.6], [1, '#e4edf2', 0]]))
       + f(`<path d="M300 300Q330 262 400 252T480 244V300z" fill="${lg([[0, '#5a7a2a'], [1, '#3a5a1a']])}"/>`, 'mt', 'grit') + k.blades(252, 300, 70)
       + f(`<path d="M392 262Q394 248 410 246Q428 246 432 258Q434 266 412 266Q394 266 392 262z" fill="${vgrad('#9a948a', 0.15, -0.25)}"/>`, 'grit')
-      + k.owl(414, 252, 0.7, true);
+      + k.owl(414, 252, 0.42, true);
   }],
   // Ley 1-21 contra el matrimonio infantil: a school desk with notebooks, pencils and a backpack by an open window onto a schoolyard with a flamboyán
   'ley-1-21-matrimonio-infantil': ['indoor', () => k.room({ wall: '#f0dfa8', floorY: 300, skirting: false })
@@ -382,20 +421,21 @@ module.exports = {
     + k.backpack(84, 262, 1.25, '#1f4a8a')
     + flat(k.notebook(0, 0, 70, 90, -8, '#c8281a'), 150, 214, 0.42) + flat(k.notebook(0, 0, 70, 90, 6, '#2a6a4a'), 190, 222, 0.42) + flat(k.notebook(0, 0, 66, 88, -2, '#e8c030'), 260, 218, 0.42)
     + k.pencil(320, 262, 58, -8) + k.pencil(330, 278, 48, 12)
-    + k.owl(392, 162, 0.55, true)],
+    + k.owl(392, 162, 0.42, true)],
   // Ley 160-21 del Ministerio de la Vivienda: a concrete-block house going up, with rebar, a wheelbarrow, a scaffold and the permit pinned on a board
   'ley-160-21-vivienda': ['noon', () => {
     const wall = (x0, x1, yb, yt, gaps = []) => { let s = ''; for (let r = 0, y = yb; y > yt; r++, y -= 9) for (let x = x0 - (r % 2) * 9; x < x1; x += 18) { const bx = Math.max(x, x0), bw = Math.min(x + 17.4, x1) - bx; if (bw <= 0 || gaps.some(([gx0, gx1, gy0, gy1]) => bx + bw > gx0 && bx < gx1 && y - 9 < gy1 && y > gy0)) continue; s += rect(bx, y - 8.6, bw, 8.6, vgrad('#aaa69c', 0.06, -0.1)); } return f(s, 'grit', 'mt'); };
     const col = (x, yb, yt) => f(rect(x, yt, 12, yb - yt, cyl('#a8a49a', 0.3)), 'grit') + [2, 6, 10].map((dx) => `<path d="M${x + dx} ${yt}v-22" stroke="#7a4a2a" stroke-width="1.1"/>`).join('');
-    const board = `<path d="M44 222v44M86 222v44" stroke="#6a4a2e" stroke-width="3"/>` + f(rect(36, 186, 58, 44, vgrad('#c9a46a', 0.05, -0.1)), 'woodv', 'grit') + k.paper(44, 192, 42, 33, 0, { lines: 6, stamp: '#b81a1a', sig: true }) + `<circle cx="65" cy="194" r="1.6" fill="#c8141e"/>`;
-    return k.sky() + k.cloud(120, 54, 110, 26) + k.cloud(400, 36, 70, 18) + k.cordillera(176) + k.ground(216, 'dirt')
+    const board = `<g transform="translate(76 4)"><path d="M44 222v44M86 222v44" stroke="#6a4a2e" stroke-width="3"/>` + f(rect(36, 186, 58, 44, vgrad('#c9a46a', 0.05, -0.1)), 'woodv', 'grit') + k.paper(44, 192, 42, 33, 0, { lines: 6, stamp: '#b81a1a', sig: true }) + `<circle cx="65" cy="194" r="1.6" fill="#c8141e"/></g>`;
+    // the camera close on the house going up: the whole yard drawn as before, then framed 1.4× nearer
+    return `<g transform="translate(-140 -120.4) scale(1.4)">` + k.sky() + k.cloud(220, 120, 110, 26) + k.cloud(400, 100, 70, 18) + k.cordillera(176) + k.ground(216, 'dirt')
         + k.cast(150, 252, 240, 50, 0.22)
       + wall(150, 400, 252, 160, [[196, 236, 190, 222], [300, 352, 192, 252]]) + rect(196, 222, 40, 3, '#9a968c')
       + col(146, 252, 148) + col(266, 252, 148) + col(394, 252, 148)
       + k.scaffold(404, 252, 60, 110)
       + f(`<path d="M100 288Q130 248 170 290z" fill="${vgrad('#d9c39a', 0.1, -0.15)}"/>`, 'grit') + k.wheelbarrow(214, 292, 1.25)
       + k.blocks(300, 290, 3, 4) + board + k.blades(250, 300, 30, ['#6a7a3a', '#8a8a4a'])
-      + k.owl(336, 263, 0.55, true);
+      + k.owl(336, 263, 0.3, true) + '</g>';
   }],
   // Ley 167-21 de Mejora Regulatoria: a government service hall with counter windows, a ticket-number display, stanchions and empty chairs
   'ley-167-21-mejora-regulatoria': ['indoor', () => {
@@ -410,7 +450,7 @@ module.exports = {
       + counter(0, 480, 160, 226, '#b89a6a', 8)
       + belt + posts.map((px) => k.stanchion(px, 272, 1.1)).join('')
       + waitChairs(14, 296, 3, 1.15) + waitChairs(330, 296, 3, 1.15)
-      + k.owl(94, 270, 0.6, true);
+      + k.owl(94, 270, 0.42, true);
   }],
   // Ley 225-20 de Residuos Sólidos: a clean street corner with green, yellow and blue recycling bins, a royal palm and the garbage truck at the curb
   'ley-225-20-residuos-solidos': ['morning', () => k.sky() + k.cloud(100, 50, 120, 28) + k.cloud(320, 70, 80, 20) + k.cordillera(168) + k.ground(214, 'concrete')
@@ -421,7 +461,7 @@ module.exports = {
     + k.palma(148, 252, 0.95)
     + k.bin(194, 254, 1.5, '#2a7a3a') + k.bin(236, 254, 1.5, '#e0b020') + k.bin(278, 254, 1.5, '#2a5aa8')
     + garbageTruck(396, 292, 0.95)
-    + k.owl(194, 190, 0.5, true)],
+    + k.owl(194, 190, 0.42, true)],
   // Ley 45-20 de Garantías Mobiliarias: a pickup truck and a tractor in a farm yard, a paper tag hanging on the windshield
   'ley-45-20-garantias-mobiliarias': ['golden', () => k.sky() + k.cloud(140, 66, 120, 26) + k.cloud(360, 48, 80, 18) + k.cordillera(176) + k.ground(214, 'dirt')
     + k.building({ x: 286, y: 230, w: 150, h: 58, paint: '#9a5a3a', roof: 'zinc', rh: 22, wood: true, win: 'none', nwin: 0, door: 'wood', doorCol: '#4a3020' })
@@ -430,7 +470,7 @@ module.exports = {
     + k.car(150, 284, 1.75, '#d8d2c6', false, 'pickup')
     + `<g transform="translate(166 219) rotate(6)"><path d="M3-6v6" stroke="#3a3a3a" stroke-width=".6"/><rect x="-2" y="0" width="11" height="14" fill="#f6f2e2"/><rect x="0" y="3" width="7" height="1" fill="#c8141e"/><rect x="0" y="6" width="6" height=".8" fill="#4a4a4a"/><rect x="0" y="8.5" width="7" height=".8" fill="#4a4a4a"/></g>`
     + k.tractor(374, 290, 1.7, '#c8281a') + k.blades(250, 300, 50, ['#8a7a3a', '#6a6a2a'])
-    + k.owl(100, 238, 0.55, true)],
+    + k.owl(100, 238, 0.42, true)],
   // Ley 15-19 del Régimen Electoral (repealed): an old wooden ballot box archived on a storage shelf among cardboard boxes, in dim dusty light
   'ley-15-19-regimen-electoral': ['lamp', () => {
     let dust = ''; for (let i = 0; i < 70; i++) { const t = k.rnd(); dust += `<circle cx="${n1(400 - t * 140 + R(-30, 30))}" cy="${n1(70 + t * 200)}" r="${n1(R(0.4, 1.1))}" fill="#fff6d8" opacity="${n1(R(0.3, 0.8))}"/>`; }
@@ -443,7 +483,7 @@ module.exports = {
       + k.archiveBox(60, 252, 46, 36) + k.archiveBox(116, 252, 46, 36) + k.archiveBox(176, 252, 46, 32, false) + k.archiveBox(236, 252, 46, 36) + k.archiveBox(300, 252, 46, 36)
       + web + dust
       + rect(0, 0, 480, 300, k.rg([[0, '#000', 0], [0.7, '#000', 0.15], [1, '#000', 0.45]], 0.55, 0.45, 0.7))
-      + k.owl(262, 180, 0.58, true);
+      + k.owl(262, 180, 0.42, true);
   }],
   // Ley 3-19 del Colegio de Abogados: a lawyer's office with the black robe on its hanger, law books on the shelves, a framed diploma and the desk
   'ley-3-19-colegio-de-abogados': ['indoor', () => k.room({ wall: '#d6cab0', floorY: 250, floor: 'wood' })
@@ -452,7 +492,7 @@ module.exports = {
     + robe(412, 40, 0.9)
     + k.table(200, 236, 200, { col: '#5a3418' })
     + tome(214, 224, 80, 14, '#5a1a14') + tome(220, 210, 70, 12, '#1f3a5a') + flatPaper(300, 210, 56, 40, 6, { lines: 6, sig: true }, 0.4) + k.pen(310, 230, 36, -10) + k.cup(370, 230)
-    + k.owl(240, 197, 0.55, true)],
+    + k.owl(240, 197, 0.42, true)],
   // Ley 33-18 de Partidos Políticos: a town street strung with plain coloured pennants and blank coloured posters pasted on a wall
   'ley-33-18-partidos-politicos': ['noon', () => {
     let posters = ''; const cols = ['#c8281a', '#1f4a9a', '#2a8a4a', '#e8c030', '#7a3a8a', '#e8862a', '#f2ecdc', '#c8281a', '#1f4a9a', '#2a8a4a'];
@@ -466,7 +506,7 @@ module.exports = {
       + f(rect(30, 200, 280, 64, vgrad('#e6ddc8', 0.05, -0.15)), 'mt', 'stain', 'grit') + rect(28, 196, 284, 5, '#f2ecde') + k.cast(30, 264, 160, 30, 0.25)
       + posters
       + k.road(268, 32, false)
-      + k.owl(290, 198, 0.55, true);
+      + k.owl(290, 198, 0.42, true);
   }],
   // Ley 57-18 Forestal: a Hispaniolan pine forest on a mountain slope, and a nursery of pine seedlings in bags in front
   'ley-57-18-forestal': ['morning', () => {
@@ -477,13 +517,14 @@ module.exports = {
     let bags = '';
     for (let r = 0; r < 4; r++) { const y = 252 + r * 14 + r * r * 1.5, s = 0.85 + r * 0.2; for (let x = 150 - r * 16 + (r % 2) * 6; x < 476; x += 12 * s + 1) bags += shadow(x - 2, y, 5 * s, 1.2, 0.35) + rect(x - 4.5 * s, y - 9 * s, 9 * s, 9 * s, cyl('#1f1f1f', 0.45)) + `<path d="M${n1(x)} ${n1(y - 9 * s)}v${n1(-5 * s)}" stroke="#5a4a2a" stroke-width="${n1(0.8 * s)}"/>` + `<path d="M${n1(x)} ${n1(y - 16 * s)}l${n1(-4 * s)} ${n1(4 * s)}M${n1(x)} ${n1(y - 16 * s)}l${n1(4 * s)} ${n1(4 * s)}M${n1(x)} ${n1(y - 17 * s)}v${n1(5 * s)}M${n1(x)} ${n1(y - 14 * s)}l${n1(-3 * s)} ${n1(3.4 * s)}M${n1(x)} ${n1(y - 14 * s)}l${n1(3 * s)} ${n1(3.4 * s)}" stroke="${k.pick(['#4a8a32', '#5a9a3a', '#3a7a2a'])}" stroke-width="${n1(0.8 * s)}"/>`; }
     const frame = [140, 300, 470].map((px) => `<path d="M${px} 300V226" stroke="#7a5a3a" stroke-width="3.2"/>`).join('') + `<path d="M130 226H480" stroke="#7a5a3a" stroke-width="3"/>` + rect(130, 222, 350, 8, '#1f3a2a', 'opacity=".55"');
-    return k.sky() + k.cloud(110, 40, 110, 22)
-      + k.range({ base: 120, peaks: [[120, 40, 90], [380, 60, 120]], amp: 8, col: '#8ea4b4', haze: 0.5 })
+    // framed 1.35× nearer, on the nursery and the young pine wood behind it
+    return `<g transform="translate(-167.4 -105.3) scale(1.35)">` + k.sky() + k.cloud(260, 100, 110, 22)
+      + k.range({ base: 120, peaks: [[220, 40, 90], [380, 60, 120]], amp: 8, col: '#8ea4b4', haze: 0.5 })
       + f(`<path d="M0 ${n1(slope(0))}${Array.from({ length: 25 }, (_, i) => `L${i * 20} ${n1(slope(i * 20))}`).join('')}L480 300H0z" fill="${lg([[0, '#4a6a3a'], [1, '#3a5a28']])}"/>`, 'mt', 'grit')
       + pines + rect(0, 120, 480, 80, lg([[0, '#e8eef0', 0], [0.6, '#e8eef0', 0.28], [1, '#e8eef0', 0]]))
       + f(rect(0, 240, 480, 60, lg([[0, '#6a4a30'], [1, '#4a3420']])), 'mt', 'grit')
-      + frame + bags + k.signBoard(26, 228, 60, 16, 'VIVERO', { size: 9, fg: '#2a4a2a' })
-      + k.owl(56, 230, 0.55, true);
+      + frame + bags + k.signBoard(272, 212, 60, 16, 'VIVERO', { size: 9, fg: '#2a4a2a', posts: false })
+      + k.owl(196, 224, 0.31, true) + '</g>';
   }],
   // Ley 155-17 contra el Lavado de Activos: an open suitcase of banknote bundles under a desk lamp, and a money-counting machine
   'ley-155-17-lavado-de-activos': ['lamp', () => {
@@ -507,7 +548,7 @@ module.exports = {
     return k.room({ wall: '#3e3630', floorY: 300, skirting: false })
       + deskTop(198, '#4a2a16')
       + `<g transform="translate(120 0) scale(-1 1)">${k.lamp(60, 244, 1.5)}</g>` + c + m + k.notes(352, 296, 2, -12)
-      + k.owl(456, 278, 0.58, true);
+      + k.owl(456, 278, 0.42, true);
   }],
   // Ley 249-17 del Mercado de Valores: a desk at a city window at dusk, a laptop with a stock chart, printed bond certificates and a cup of coffee
   'ley-249-17-mercado-de-valores': ['dusk', () => {
@@ -519,7 +560,7 @@ module.exports = {
       + flat(`<g transform="rotate(-10)">${bond('#2a6a4a')}</g>`, 40, 238, 0.5) + flat(`<g transform="rotate(4)">${bond('#6a3a2a')}</g>`, 60, 236, 0.5)
       + k.laptop(220, 282, 160, k.scrChart(152, 92, true))
       + k.cup(428, 282, 1.2)
-      + k.owl(172, 268, 0.58, true);
+      + k.owl(172, 268, 0.42, true);
   }],
   // Ley 63-17 de Movilidad y Tránsito: an intersection with a traffic light at red, the zebra crossing, a guagua and a motoconcho waiting, casitas behind
   'ley-63-17-movilidad-y-transito': ['noon', () => {
@@ -534,7 +575,7 @@ module.exports = {
       + f(rect(0, 288, 480, 12, vgrad('#cfcabe')), 'grit') + rect(0, 288, 480, 2, '#e6e0d2')
       + k.guagua(160, 276, 0.95) + k.moto(40, 278, 0.9, '#b81a1a')
       + k.trafficLight(440, 298, 1.1, 'red')
-      + k.owl(440, 144, 0.45, true);
+      + k.owl(262, 297, 0.42, true);
   }],
   // Ley 590-16 de la Policía Nacional: a small blue-and-white police booth on a street corner at evening, a patrol motorbike beside it
   'ley-590-16-policia': ['dusk', () => {
@@ -554,7 +595,7 @@ module.exports = {
       + f(rect(0, 234, 480, 30, vgrad('#bdb8ac')), 'grit') + k.road(266, 34, false)
       + b + lampPost + `<ellipse cx="410" cy="262" rx="40" ry="5" fill="#ffd890" opacity=".25" filter="url(#b3)"/>`
       + k.moto(150, 268, 0.95, '#1f4a9a') + `<rect x="133" y="236" width="5" height="3.4" rx="1" fill="#3a7aff"/><circle cx="135.5" cy="237.7" r="5" fill="#3a7aff" opacity=".4" filter="url(#b2)"/>`
-      + k.owl(266, 150, 0.5, true);
+      + k.owl(266, 150, 0.42, true);
   }],
   // Ley 631-16 de Armas: a closed steel safe in a quiet room with a permit card lying on top; no guns shown
   'ley-631-16-armas': ['indoor', () => {
@@ -566,7 +607,7 @@ module.exports = {
       + f(`<path d="M100 276H380L350 252H130z" fill="${vgrad('#7a2a22', 0.1, -0.2)}"/>`, 'grit') + `<path d="M100 276H380L350 252H130z" fill="none" stroke="#c9a060" stroke-width="1.4" opacity=".6"/>`
       + top + k.safe(sx, sy, sw, sh) + card
       + k.pottedPlant(64, 256, 1.2)
-      + k.owl(270, 118, 0.55, true);
+      + k.owl(270, 118, 0.42, true);
   }],
   // Ley 140-15 del Notariado: a notary's desk under the lamp, the bound protocol book, a fountain pen, the stamp and signed papers on a leather blotter
   'ley-140-15-notariado': ['lamp', () => {
@@ -580,6 +621,6 @@ module.exports = {
       + flatPaper(196, 226, 96, 120, -6, { lines: 9, sig: true }, 0.4) + flatPaper(232, 222, 96, 120, 5, { lines: 9, sig: true, stamp: '#8a1a14' }, 0.4)
       + k.pen(220, 280, 64, -10, '#1a1a1a') + k.stampTool(352, 242, 1.1, '#6a1a14')
       + `<g transform="translate(860 0) scale(-1 1)">${k.lamp(430, 232, 1.45)}</g>`
-      + k.owl(70, 226, 0.55, true);
+      + k.owl(70, 226, 0.42, true);
   }],
 };

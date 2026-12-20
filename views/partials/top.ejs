@@ -117,7 +117,8 @@
         </div>
       <% } else { %>
         <a href="/servicios" <%- path === '/servicios' ? 'aria-current="page"' : '' %>><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a>
-        <a href="/herramientas" <%- /^\/(herramientas|guias|leyes|plantillas|glosario)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Recursos', 'Resources', 'Ressourcen') %></a>
+        <a href="/leyes" <%- /^\/leyes/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Biblioteca', 'Law library', 'Gesetze') %></a>
+        <a href="/herramientas" <%- /^\/(herramientas|guias|plantillas|glosario)/.test(path) ? 'aria-current="page"' : '' %>><%= tr('Recursos', 'Resources', 'Ressourcen') %></a>
         <a href="/portal/consulta" <%- path === '/portal/consulta' ? 'aria-current="page"' : '' %>><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
         <% if (user) { %>
         <%# Signed in, the red button is the client's own office; the account (with Salir) is under their initials at the top right. %>

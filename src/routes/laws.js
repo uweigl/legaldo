@@ -36,7 +36,7 @@ r.get('/leyes', (req, res) => {
       `${leyes.laws.length} laws of the Dominican Republic explained in plain words: work, land, family, renting, traffic, taxes and more, with the official source.`,
       `${leyes.laws.length} Gesetze der Dominikanischen Republik in einfachen Worten: Arbeit, Land, Familie, Miete, Verkehr, Steuern und mehr, mit amtlicher Quelle.`),
     noindex: Boolean(q),
-    leyes, groups, q, total: leyes.laws.length, shown: found.length, label,
+    leyes, groups, q, total: leyes.laws.length, shown: found.length, label, lawWeek: require('../law-week').lawOfWeek(),
   });
 });
 

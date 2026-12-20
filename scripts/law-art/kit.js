@@ -368,6 +368,7 @@ function bookshelf(x, y, w, h, rows = 4, col = '#5a3a22') {
 // Leo, a real burrowing owl (the cucú of the Dominican savanna): long legs, spotted brown back, pale barred breast,
 // white brows, yellow eyes. s = 1 is about 50 px tall; flip faces left.
 function owl(x, y, s = 1, flip = false) {
+  s *= 1.3; // Leo reads as a speck on the library's cards below this; scenes keep their own scale numbers
   let spots = ''; for (let i = 0; i < 22; i++) { const a = R(0, Math.PI * 2), r = Math.sqrt(rnd()); spots += `<circle cx="${n1(Math.cos(a) * 9 * r)}" cy="${n1(-50 + Math.sin(a) * 6 * r)}" r="${n1(R(0.4, 0.8))}" fill="#f2e6cc"/>`; }
   for (let i = 0; i < 16; i++) spots += `<circle cx="${n1(R(7, 11.5))}" cy="${n1(R(-38, -18))}" r="${n1(R(0.5, 1))}" fill="#efe2c4"/>`;
   let bars = ''; for (let yy = -33; yy < -15; yy += 2.6) bars += `<path d="M${n1(R(-6.5, -4))} ${n1(yy + R(-0.5, 0.5))}q3 1 ${n1(R(4, 6))} 0M${n1(R(0.5, 2))} ${n1(yy + R(-0.5, 0.5))}q3 1 ${n1(R(3.5, 5))} 0" stroke="#7a5a3a" stroke-width=".9" fill="none" opacity=".8"/>`;

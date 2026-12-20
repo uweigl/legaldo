@@ -1,0 +1,11 @@
+<%# Ley de la semana (src/law-week.js): one law featured all week. `wl` is the law; `compact` makes the small card for the Oficina Digital. %>
+<% const wlName = wl.kind === 'ley' && wl.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + wl.number : L(wl.short); %>
+<a class="lweek<%= locals.compact ? ' lweek-compact' : '' %>" href="/leyes/<%= wl.id %>">
+  <img src="/img/leyes/<%= wl.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+  <span class="lweek-body">
+    <span class="lweek-tag"><%= tr('Ley de la semana', 'Law of the week', 'Gesetz der Woche') %></span>
+    <strong><%= wlName %><% if (wl.kind === 'ley') { %>: <%= L(wl.short) %><% } %></strong>
+    <span class="lweek-gives"><b><%= tr('Le da:', 'It gives you:', 'Es gibt Ihnen:') %></b> <%= L(wl.rights[0]) %></span>
+    <span class="lweek-go"><%= tr('Leerla explicada fácil', 'Read it in plain words', 'Einfach erklärt lesen') %> →</span>
+  </span>
+</a>

@@ -85,7 +85,7 @@ r.get('/', (req, res) => {
   const myLawyer = require('../lawyers').cardFor(req.user);   // the client's own lawyer, assigned at sign-up
   const planOf = Object.fromEntries(all(`SELECT s.case_id, COUNT(*) AS n, COALESCE(SUM(s.done_at IS NOT NULL), 0) AS d FROM case_steps s
       JOIN cases c ON c.id = s.case_id WHERE ${see} GROUP BY s.case_id`).map((x) => [x.case_id, [x.d, x.n]]));
-  res.render('portal/dashboard', { idSoon: require('../id-expiry').soon(req.user, require('../slots').todayDR()), nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), followed: require('../case-shares').sharedWith(req.user.id), companyOf: Object.fromEntries(require('../companies').forUser(req.user.id).map((x) => [x.id, x.name])), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
+  res.render('portal/dashboard', { lawWeek: require('../law-week').lawOfWeek(), idSoon: require('../id-expiry').soon(req.user, require('../slots').todayDR()), nextDates: require('../case-dates').nextForUser(req.user.id), renewals: require('../renewals').forUser(req.user.id), followed: require('../case-shares').sharedWith(req.user.id), companyOf: Object.fromEntries(require('../companies').forUser(req.user.id).map((x) => [x.id, x.name])), myLawyer, news, quickDoc, docsOf, planOf, waitingMsg, suggestions, prevSeen: req.user.prev_seen_at, nexts, title: res.locals.tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro'), myCases, consultations, services, myDocs });
 });
 
 // The client's own lawyer, in full: who they are, how to reach them, and the cases they handle for this client.
@@ -114,7 +114,7 @@ r.get('/casos/:id', ownCase, (req, res) => {
   // A company case (src/companies.js): whose it is and who on the team opened it.
   const company = c.company_id ? require('../companies').byId(c.company_id) : null;
   const openedBy = company && c.user_id !== req.user.id ? (get('SELECT name FROM users WHERE id = ?', c.user_id) || {}).name : null;
-  res.render('portal/case', { creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
+  res.render('portal/case', { caseLaws: require('../../config/leyes').laws.filter((l) => (l.services || []).includes(c.service_id) && l.status.code !== 'derogada').slice(0, 2), creditSoon: require('../consult-credit').preview(c, req.user.id), company, openedBy, title: c.ref, c, service, nextServices, shares: require('../case-shares').forCase(c.id), svcs: require('../../config/services'), checklist, next: nextStep(c, checklist), leoFile, askAgain, lawyerName: lawyer ? lawyer.name : null, lawyerTitle: lawyer ? lawyer.law_title : null, lawyerIsMine: !!(lawyer && lawyer.id === req.user.lawyer_id), gov, govLines: govFees.lines(gov, res.locals.L), govTotal: govFees.fixedTotal(gov) });
 });
 
 // An answer to one of Leo's questions about the case. It goes into the file he prepares for the lawyer.

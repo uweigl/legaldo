@@ -64,7 +64,13 @@ function caseExample(lang, want) {
   const f = dayFmt[loc] || (dayFmt[loc] = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: require('../../config/firm').timezone }));
   return { ...x, dates: x.days.map((d) => f.format(new Date(Date.now() - d * 864e5)).replace(/\.$/, '')) };
 }
-r.get('/', (req, res) => res.render('home', { title: null, services, govFixed, example: caseExample(req.lang, req.query.ejemplo) }));
+// The home page's library band: the law of the week and three laws most people live under (never the same one twice)
+const HOME_LAWS = ['ley-85-25-alquileres', 'ley-16-92-codigo-de-trabajo', 'ley-63-17-movilidad-y-transito', 'codigo-civil'];
+r.get('/', (req, res) => {
+  const leyes = require('../../config/leyes'), lawWeek = require('../law-week').lawOfWeek();
+  const lawPicks = HOME_LAWS.map((id) => leyes.byId[id]).filter((l) => l && (!lawWeek || l.id !== lawWeek.id)).slice(0, 3);
+  res.render('home', { title: null, services, govFixed, example: caseExample(req.lang, req.query.ejemplo), lawWeek, lawPicks, lawTotal: leyes.laws.length });
+});
 // What the State charges on top, per service, when it is a fixed sum (the detail and sources are on each page)
 const govFees = require('../../config/gov-fees');
 const govFixed = {};

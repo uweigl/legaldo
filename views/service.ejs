@@ -68,17 +68,25 @@
   </ol>
 </details>
 
-<% const sLaws = locals.serviceLaws || []; if (guides.length || terms.length || sLaws.length) { %>
+<% const sLaws = locals.serviceLaws || []; %>
+<% if (sLaws.length) { %>
+<%# The laws behind this service, shown open (not in the fold below): picture, name and the first thing the law gives %>
+<section class="svc-laws" aria-labelledby="svc-laws-h">
+  <h2 id="svc-laws-h"><%= sLaws.length === 1 ? tr('La ley detrás de este trámite', 'The law behind this service', 'Das Gesetz hinter dieser Leistung') : tr('Las leyes detrás de este trámite', 'The laws behind this service', 'Die Gesetze hinter dieser Leistung') %></h2>
+  <p class="hint"><%= tr('Explicadas fácil en la Biblioteca Juris: lo que la ley le da y lo que le pide.', 'Explained in plain words in the Juris Library: what the law gives you and what it asks of you.', 'Einfach erklärt in der Juris-Bibliothek: was das Gesetz Ihnen gibt und was es von Ihnen verlangt.') %></p>
+  <div class="svc-laws-list">
+    <% sLaws.forEach((l) => { %><a class="hp-law" href="/leyes/<%= l.id %>"><img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span><b><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></b><% if (l.kind === 'ley') { %> <%= L(l.short) %><% } %><% if ((l.rights || []).length) { %><small><%= L(l.rights[0]) %></small><% } %></span></a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+<% if (guides.length || terms.length) { %>
 <details class="c2-fold">
   <summary><h2><%= tr('Para entender mejor este trámite', 'To understand this service better', 'Um dieses Verfahren besser zu verstehen') %></h2></summary>
   <% if (guides.length) { %>
   <div class="tpl-grid">
     <% guides.forEach((g) => { %><a class="tpl-card" href="/guias/<%= g.id %>"><img class="card-icon" src="/img/tool-guias.svg" alt="" width="48" height="48" loading="lazy"><strong><%= L(g.title) %></strong><span><%= L(g.summary) %></span></a><% }) %>
   </div>
-  <% } %>
-  <% if (sLaws.length) { %>
-  <h3><%= tr('Las leyes detrás de este trámite, explicadas fácil', 'The laws behind this service, in plain words', 'Die Gesetze hinter dieser Leistung, einfach erklärt') %></h3>
-  <ul class="plain"><% sLaws.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><strong><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></strong><% if (l.kind === 'ley') { %>: <%= L(l.short) %><% } %></a></li><% }) %></ul>
   <% } %>
   <% if (terms.length) { %>
   <h3><%= tr('Términos que verá en el proceso', 'Terms you will come across', 'Begriffe, die Ihnen begegnen werden') %></h3>

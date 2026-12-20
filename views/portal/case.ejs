@@ -390,6 +390,17 @@
           <div><button class="btn btn-small" type="submit"><%= tr('Enviar invitación', 'Send invitation', 'Einladung senden') %></button></div>
         </form>
       </details>
+      <%# La ley detrás de su caso: the library's laws for this case's service, to read while the case moves %>
+      <% if ((locals.caseLaws || []).length) { %>
+      <section class="case-laws" aria-labelledby="case-laws-h">
+        <h2 id="case-laws-h"><%= caseLaws.length === 1 ? tr('La ley detrás de su caso', 'The law behind your case', 'Das Gesetz hinter Ihrem Fall') : tr('Las leyes detrás de su caso', 'The laws behind your case', 'Die Gesetze hinter Ihrem Fall') %></h2>
+        <p class="hint"><%= tr('Mientras avanza, entienda lo que la ley le da y lo que le pide, en palabras sencillas.', 'While it moves along, see what the law gives you and what it asks of you, in plain words.', 'Während er vorankommt: was das Gesetz Ihnen gibt und was es von Ihnen verlangt, in einfachen Worten.') %></p>
+        <div class="svc-laws-list">
+          <% caseLaws.forEach((l) => { %><a class="hp-law" href="/leyes/<%= l.id %>"><img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span><b><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></b><% if (l.kind === 'ley') { %> <%= L(l.short) %><% } %></span></a>
+          <% }) %>
+        </div>
+      </section>
+      <% } %>
       <%# Before hiring, a case the client no longer needs can be withdrawn here (POST /portal/casos/:id/retirar) %>
       <% if (!c.quote_accepted_at && !['closed', 'completed'].includes(c.status) && (!c.payment_status || c.payment_status === 'none')) { %>
       <details class="fold case-drop" id="retirar">

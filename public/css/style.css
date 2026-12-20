@@ -6526,3 +6526,43 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 }
 @keyframes cp-drive { from { left: var(--pad); } }
 @media (prefers-reduced-motion: reduce) { .c1-hero .cp-bus { animation: none; } }
+
+/* Ley de la semana (views/partials/law-week.ejs) and the home page's library band (#biblioteca) */
+.lweek { display: grid; grid-template-columns: 1fr; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); min-width: 0; }
+.lweek img { width: 100%; height: auto; aspect-ratio: 8 / 5; display: block; }
+.lweek-body { display: grid; gap: 0.45rem; padding: 1rem 1.2rem 1.2rem; min-width: 0; }
+.lweek-tag { justify-self: start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; background: #1f7f78; border-radius: 99px; padding: 0.15rem 0.6rem; }
+.lweek strong { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+.lweek-gives { color: var(--ink); overflow-wrap: anywhere; }
+.lweek-go { color: var(--teal); font-weight: 700; }
+.lweek:hover { border-color: var(--teal); box-shadow: var(--shadow); color: var(--ink); }
+.lweek-compact { grid-template-columns: 112px minmax(0, 1fr); align-items: center; }
+.lweek-compact img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+.lweek-compact .lweek-body { padding: 0.7rem 0.9rem; gap: 0.3rem; }
+.lweek-compact strong { font-size: 1.05rem; }
+.lweek-compact .lweek-gives { font-size: 0.93rem; }
+@media (max-width: 420px) { .lweek-compact { grid-template-columns: 1fr; } .lweek-compact img { aspect-ratio: 8 / 5; height: auto; } }
+.hp-laws-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.2rem; align-items: start; }
+.hp-laws-more { display: grid; gap: 0.7rem; min-width: 0; }
+.hp-law { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0.8rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); min-width: 0; }
+.hp-law img { width: 120px; height: 75px; object-fit: cover; display: block; }
+.hp-law span { padding-right: 0.8rem; overflow-wrap: anywhere; font-size: 0.97rem; }
+.hp-law b { font-family: var(--serif); }
+.hp-law:hover { border-color: var(--teal); box-shadow: var(--shadow); color: var(--ink); }
+.hp-law-search { margin: 0.3rem 0 0; max-width: none; }
+@media (max-width: 760px) { .hp-laws-grid { grid-template-columns: 1fr; } }
+@media (max-width: 359px) { .hp-law { grid-template-columns: 88px minmax(0, 1fr); } .hp-law img { width: 88px; height: 55px; } }
+/* The laws behind a service (views/service.ejs), open on the page with their pictures */
+.svc-laws { margin: 1.6rem 0; }
+.svc-laws h2 { margin-bottom: 0.2rem; }
+.svc-laws-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+.svc-laws .hp-law small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; line-height: 1.35; }
+.svc-laws .hp-law { align-items: start; }
+.svc-laws .hp-law span { padding: 0.55rem 0.8rem 0.55rem 0; }
+.lw-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 1rem 0; }
+.btn-wa { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.btn-wa:hover { background: #17733e; border-color: #17733e; color: #fff; }
+.lw-week { max-width: 640px; margin: 1rem 0 0.4rem; }
+.case-laws { margin: 1.4rem 0; }
+.case-laws h2 { font-size: 1.15rem; margin-bottom: 0.2rem; }
+.pd-lweek { max-width: 720px; }

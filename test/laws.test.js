@@ -119,3 +119,21 @@ test('for AI assistants: each law as Markdown, linked from the page, llms.txt an
   assert.match((await get('/servicios/' + l.services[0])).headers.get('link'), /\.md>; rel="alternate"/);
   assert.equal((await get('/servicios/no-existe.md')).status, 404);
 });
+
+test('the library is easy to find: header, tab bar, home band with the law of the week, service pages, WhatsApp share', async () => {
+  const { lawOfWeek, weekOf } = require('../src/law-week');
+  const mon = new Date('2026-12-21T12:00:00Z'), sun = new Date('2026-12-27T12:00:00Z'), next = new Date('2026-12-28T12:00:00Z');
+  assert.equal(weekOf(mon), weekOf(sun), 'one law all week, Monday to Sunday');
+  assert.equal(weekOf(next), weekOf(mon) + 1);
+  const wl = lawOfWeek();
+  assert.ok(wl && wl.rights.length && wl.status.code !== 'derogada');
+  const home = await (await get('/')).text();
+  assert.match(home, /href="\/leyes"[^>]*>Biblioteca</, 'the header links the library');
+  assert.ok(home.includes('id="biblioteca"') && home.includes('href="/leyes/' + wl.id + '"') && home.includes('Ley de la semana'));
+  assert.match(home, /class="tabbar[\s\S]*href="\/leyes"/, 'the phone tab bar has the library');
+  assert.ok((await (await get('/leyes')).text()).includes('href="/leyes/' + wl.id + '"'));
+  const svc = await (await get('/servicios/alquiler')).text();
+  assert.match(svc, /class="svc-laws"[\s\S]*href="\/leyes\/ley-85-25-alquileres"/);
+  const page = await (await get('/leyes/ley-85-25-alquileres')).text();
+  assert.match(page, /href="https:\/\/wa\.me\/\?text=[^"]*%2Fleyes%2Fley-85-25-alquileres"/);
+});
