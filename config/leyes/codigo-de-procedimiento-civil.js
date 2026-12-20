@@ -89,6 +89,17 @@ module.exports = {
     es: 'Don Tito, productor de leche en Hato Mayor, le debía a una casa agrícola por un tanque de enfriamiento. Un día llegó un alguacil con un mandamiento de pago. Don Tito se fue a la galería con el papel en la mano, preocupado por sus vacas. Su hijo leyó el Código de Procedimiento Civil y le dijo que la ley no deja embargar una vaca escogida por él, ni la cama ni las herramientas de trabajo; pero que el tanque sí podía embargarse, porque la deuda era justamente por él. Con eso claro, Don Tito fue con un abogado de Juris a la casa agrícola y firmaron un acuerdo de pago. Las vacas siguieron dando leche y el tanque siguió enfriándola.',
     en: 'Don Tito, a dairy farmer in Hato Mayor, owed a farm supply store for a cooling tank. One day a bailiff arrived with a payment demand. Don Tito sat on the porch with the paper in his hand, worried about his cows. His son read the Code of Civil Procedure and told him the law does not allow seizing one cow of his choice, nor the bed or work tools; but the tank could be seized, because the debt was precisely for it. With that clear, Don Tito went with a Juris lawyer to the store and they signed a payment agreement. The cows kept giving milk and the tank kept cooling it.',
   },
+  history: [
+    { year: '1884', es: 'El 17 de abril de 1884, por el Decreto 2214, el país adopta su Código de Procedimiento Civil, el mismo día que el Código Civil.', en: 'On 17 April 1884, by Decree 2214, the country adopts its Code of Civil Procedure, the same day as the Civil Code.' },
+    { year: '1978', es: 'Las leyes 834 y 845 cambian el código: la 834 sustituye partes como la prueba por testigos y los referimientos.', en: 'Laws 834 and 845 change the code: Law 834 replaces parts such as witness evidence and urgent summary hearings.' },
+    { year: '1998', es: 'La Ley 38-98 le hace más cambios al código.', en: 'Law 38-98 makes further changes to the code.' },
+    { year: '2023', es: 'La Ley 2-23 pone reglas nuevas para el recurso de casación ante la Suprema Corte, con un plazo de veinte días hábiles.', en: 'Law 2-23 sets new rules for appeals to the Supreme Court (casación), with a deadline of twenty working days.' },
+  ],
+  quiz: [
+    { q: { es: 'Si me embargan, me pueden quitar hasta la cama donde duermo.', en: 'If my goods are seized, they can even take the bed I sleep in.' }, true: false, a: { es: 'No. Por regla general no le pueden embargar su cama, su ropa, sus herramientas de trabajo ni la comida de su familia para un mes.', en: 'No. As a rule they cannot seize your bed, your clothes, your work tools or your family’s food for a month.' } },
+    { q: { es: 'Si no voy a la audiencia, el tribunal puede decidir sin oírme.', en: 'If I do not go to the hearing, the court can decide without hearing me.' }, true: true, a: { es: 'Sí. Si no se presenta, el tribunal puede fallar en defecto. Por eso no guarde el acto de alguacil en la gaveta.', en: 'Yes. If you do not appear, the court can rule by default. So do not leave the bailiff’s notice in a drawer.' } },
+    { q: { es: 'Para apelar una sentencia civil tengo un año.', en: 'I have a year to appeal a civil judgment.' }, true: false, a: { es: 'No. En materia civil y comercial el plazo para apelar es de un mes.', en: 'No. In civil and commercial cases the deadline to appeal is one month.' } },
+  ],
   joke: {
     es: 'Dice Compai Fello: "El alguacil es como el aguacero de mayo: uno sabe que viene, pero siempre llega cuando uno tiene la ropa tendía."',
     en: 'Compai Fello (a friendly neighbour) says: "The bailiff is like the May downpour: you know it is coming, but it always arrives when your washing is out on the line."',
@@ -126,6 +137,7 @@ module.exports = {
   sources: [
     { name: 'Registro Inmobiliario: Código de Procedimiento Civil de la República Dominicana (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Procedimiento_Civil.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 2-23 sobre Recurso de Casación (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley.2_23_Casacion_nueva.pdf' },
+    { name: 'Senado, Memoria Histórica: proyecto de Código Civil (cita el Código de Procedimiento Civil, Decreto 2214 del 17 de abril de 1884)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/5c9bd581-8ee9-4be1-98be-2af3d06c3540/download' },
   ],
   checked: '2026-12-20',
 };

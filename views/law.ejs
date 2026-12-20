@@ -18,7 +18,7 @@
     <% if (law.duties && law.duties.length) { %><div class="lw-asks"><h2><%= tr('Lo que la ley le pide', 'What the law asks of you', 'Was das Gesetz von Ihnen verlangt') %></h2><ul><% law.duties.forEach((x) => { %><li><%= L(x) %></li><% }) %></ul></div><% } %>
   </section><% } %>
 
-  <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %></ol></nav><% } %>
+  <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.history && law.history.length) { %><li><a href="#historia"><%= tr('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes') %></a></li><% } %><% if (law.quiz && law.quiz.length) { %><li><a href="#pruebe"><%= tr('¿Usted sabe? Pruébese', 'Do you know? Try yourself', 'Wissen Sie es? Probieren Sie es') %></a></li><% } %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %></ol></nav><% } %>
 
   <% law.parts.forEach((p, i) => { %>
   <section class="lw-part<%= p.art ? ' lw-has-art' : '' %>" id="p<%= i + 1 %>">
@@ -27,6 +27,12 @@
     <% paras(p.p).forEach((x) => { %><p><%= x %></p><% }) %>
   </section>
   <% }) %>
+
+  <% if (law.history && law.history.length) { %><section class="lw-history" id="historia">
+    <h2><%= tr('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes') %></h2>
+    <ol class="lw-timeline"><% law.history.forEach((h) => { %><li><span class="lw-year"><%= h.year %></span><p><%= L(h) %></p></li><% }) %></ol>
+    <p class="hint"><a href="/leyes/historia#y<%= law.history[0].year %>"><%= tr('Vea todas las leyes en la historia dominicana', 'See every law in Dominican history', 'Alle Gesetze in der dominikanischen Geschichte') %> →</a></p>
+  </section><% } %>
 
   <% if (law.story) { %><aside class="lw-story" aria-label="<%= tr('Un ejemplo', 'An example', 'Ein Beispiel') %>">
     <p class="eyebrow"><%= tr('Así se ve en la vida real', 'What it looks like in real life', 'So sieht es im Leben aus') %></p>
@@ -37,6 +43,12 @@
     <img src="/img/mascota-fiesta.svg" alt="" width="72" height="72" loading="lazy">
     <p><strong><%= tr('Leo dice:', 'Leo says:', 'Leo sagt:') %></strong> <%= L(law.joke) %></p>
   </aside><% } %>
+
+  <% if (law.quiz && law.quiz.length) { %><section class="lw-quiz" id="pruebe">
+    <h2><%= tr('¿Usted sabe? Pruébese', 'Do you know? Try yourself', 'Wissen Sie es? Probieren Sie es') %></h2>
+    <p class="hint"><%= tr('¿Verdadero o falso? Piénselo y toque para ver la respuesta.', 'True or false? Think about it, then tap to see the answer.', 'Wahr oder falsch? Überlegen Sie und tippen Sie für die Antwort.') %></p>
+    <% law.quiz.forEach((x, i) => { %><details class="lw-q"><summary><span class="lw-qn"><%= i + 1 %></span> <%= L(x.q) %></summary><p><strong class="<%= x.true ? 'lw-yes' : 'lw-no' %>"><%= x.true ? tr('Verdadero.', 'True.', 'Wahr.') : tr('Falso.', 'False.', 'Falsch.') %></strong> <%= L(x.a) %></p></details><% }) %>
+  </section><% } %>
 
   <% if (law.articles && law.articles.length) { %><section class="lw-articles">
     <h2><%= tr('Los artículos que más se usan', 'The articles used most', 'Die wichtigsten Artikel') %></h2>

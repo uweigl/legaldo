@@ -76,6 +76,16 @@ module.exports = {
     es: 'En Moca, veinte productores de leche se cansaron de vender cada uno por su lado al precio que les ponían. Se reunieron en la enramada de don Toño, hicieron su asamblea constitutiva, aprobaron los estatutos y eligieron a doña Yolanda como presidenta. Pidieron la incorporación al IDECOOP y, cuando salió el decreto, la cooperativa ya pudo comprar un tanque de frío a su nombre. Ahora venden la leche juntos y discuten el precio con una sola voz. En la asamblea, don Toño, que tiene más vacas que nadie, vota igual que el más chiquito: un socio, un voto.',
     en: 'In Moca, twenty dairy farmers got tired of each selling on his own at whatever price they were offered. They met under Don Toño\'s shelter, held their founding assembly, approved the by-laws and elected Doña Yolanda as president. They asked the IDECOOP for incorporation and, once the decree came out, the cooperative could buy a cooling tank in its own name. Now they sell milk together and negotiate the price with one voice. At the assembly, Don Toño, who has more cows than anyone, votes the same as the smallest farmer: one member, one vote.',
   },
+  history: [
+    { year: '1964', es: 'El 27 de enero de 1964 se dicta la Ley 127, la ley de las cooperativas del campo, de ahorro y de trabajo.', en: 'On 27 January 1964 Law 127 is issued, the law for farm, savings and worker cooperatives.' },
+    { year: '2025', es: 'El Fondo Monetario Internacional recomienda una ley nueva para las cooperativas de ahorro y crédito, y el Presidente anuncia un proyecto.', en: 'The International Monetary Fund recommends a new law for savings and credit cooperatives, and the President announces a bill.' },
+    { year: '2026', es: 'A octubre de 2026 ese proyecto todavía no es ley: sigue rigiendo la de 1964.', en: 'As of October 2026 that bill is still not law: the 1964 law still applies.' },
+  ],
+  quiz: [
+    { q: { es: 'En la asamblea, el socio que tiene más dinero tiene más votos.', en: 'At the assembly, the member with more money has more votes.' }, true: false, a: { es: 'No. Cada socio tiene un voto: el que tiene más dinero no vale más.', en: 'No. Each member has one vote: having more money does not make you count more.' } },
+    { q: { es: 'Mis ahorros en la cooperativa tienen la misma garantía que en un banco.', en: 'My savings in a cooperative have the same guarantee as in a bank.' }, true: false, a: { es: 'No. Las cooperativas no están cubiertas por el fondo que protege los depósitos de los bancos.', en: 'No. Cooperatives are not covered by the fund that protects bank deposits.' } },
+    { q: { es: 'Para formar una cooperativa hacen falta por lo menos quince personas.', en: 'At least fifteen people are needed to form a cooperative.' }, true: true, a: { es: 'Sí. La Ley 127-64 pide un mínimo de quince personas.', en: 'Yes. Law 127-64 requires at least fifteen people.' } },
+  ],
   joke: {
     es: 'En la asamblea de la cooperativa hay un solo voto por socio, pero opiniones, cada uno trae tres y un chin.',
     en: 'At the cooperative assembly each member has just one vote, but everyone brings three opinions and a chin (Dominican for "a little bit") more.',

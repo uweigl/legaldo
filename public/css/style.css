@@ -6461,3 +6461,21 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-asks { background: #fdf3e2; border-left: 4px solid #c9822a; }
 .lw-asks h2 { color: #8a5214; }
 .lw-asks li::before { content: "→"; color: #8a5214; }
+
+/* Biblioteca Juris: a law's history as a timeline, and the true-or-false game */
+.lw-history { margin: 2rem 0; }
+.lw-timeline { list-style: none; margin: 0.6rem 0 0; padding: 0 0 0 1.1rem; border-left: 3px solid #e3c34d; }
+.lw-timeline li { position: relative; margin: 0 0 1rem; padding-left: 0.2rem; }
+.lw-timeline li::before { content: ""; position: absolute; left: -1.55rem; top: 0.35rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #ce1126; border: 2px solid #fff; }
+.lw-year { display: inline-block; font-weight: 700; color: #002d62; background: #fdf3e2; border-radius: 999px; padding: 0 0.6rem; font-size: 0.92rem; }
+.lw-timeline p { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+.lw-century h2 { margin-top: 2rem; }
+.lw-histlink { margin: 0.6rem 0 0; }
+.lw-quiz { margin: 2rem 0; background: #eef3fb; border-radius: var(--radius); padding: 1rem 1.1rem; }
+.lw-quiz h2 { margin-top: 0; }
+.lw-q { background: #fff; border-radius: var(--radius); margin: 0.6rem 0; padding: 0.7rem 0.9rem; }
+.lw-q summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.lw-qn { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #002d62; color: #fff; font-size: 0.85rem; margin-right: 0.3rem; }
+.lw-q p { margin: 0.6rem 0 0; }
+.lw-yes { color: #1f6b3c; }
+.lw-no { color: #ce1126; }

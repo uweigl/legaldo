@@ -1,7 +1,7 @@
 // How easy each law page is to read in Spanish: the INFLESZ scale (Szigriszt-Pazos), 206.835 − 62.3 × syllables per
 // word − words per sentence. Above 65 is easy (what a farmer, a home cleaner or anyone with primary school follows),
 // 55–65 is normal, under 55 is hard. Counts the parts a visitor reads: intro, the parts, the story, the FAQ answers,
-// and rights and duties. Usage: node scripts/law-readability.js [id …]   (prints the hardest first)
+// rights and duties, the history and the quiz. Usage: node scripts/law-readability.js [id …]   (prints the hardest first)
 const leyes = require('../config/leyes');
 
 const V = 'aeiouáéíóúü';
@@ -27,7 +27,8 @@ function score(text) {
   return Math.round(206.835 - 62.3 * (syl / words.length) - words.length / Math.max(1, sentences.length));
 }
 const textOf = (l) => [l.intro.es, ...l.parts.map((p) => p.p.es), l.story.es, ...l.faq.map((f) => f.a.es),
-  ...(l.rights || []).map((r) => r.es), ...(l.duties || []).map((r) => r.es)].join('\n');
+  ...(l.rights || []).map((r) => r.es), ...(l.duties || []).map((r) => r.es), ...(l.history || []).map((h) => h.es),
+  ...(l.quiz || []).flatMap((x) => [x.q.es, x.a.es])].join('\n');
 const band = (s) => (s >= 65 ? 'fácil' : s >= 55 ? 'normal' : 'difícil');
 
 module.exports = { score, syllables, textOf, band };

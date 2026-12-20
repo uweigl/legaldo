@@ -40,6 +40,30 @@ r.get('/leyes', (req, res) => {
   });
 });
 
+// The country's history told through its laws: every law's history line on one timeline, oldest first
+function timeline() {
+  const rows = [];
+  for (const l of leyes.laws) (l.history || []).forEach((h, i) => rows.push({ year: Number(h.year), h, law: l, first: i === 0 }));
+  return rows.sort((a, b) => a.year - b.year || a.law.id.localeCompare(b.law.id));
+}
+r.get('/leyes/historia', (req, res) => {
+  const t = tr(res);
+  const rows = timeline();
+  const centuries = [];
+  for (const x of rows) {
+    const c = Math.floor(x.year / 100) + 1;
+    if (!centuries.length || centuries[centuries.length - 1].c !== c) centuries.push({ c, rows: [] });
+    centuries[centuries.length - 1].rows.push(x);
+  }
+  res.render('laws-history', {
+    title: t('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte'),
+    description: t('De la Constitución de San Cristóbal a las leyes de hoy: la historia de la República Dominicana contada por sus leyes, en palabras sencillas.',
+      'From the San Cristóbal Constitution to today’s laws: the history of the Dominican Republic told through its laws, in plain words.',
+      'Von der Verfassung von San Cristóbal bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze.'),
+    centuries, label, total: rows.length,
+  });
+});
+
 r.get('/leyes/:id', (req, res) => {
   const law = leyes.byId[req.params.id];
   if (!law) return res.status(404).render('error', { title: '404', code: 404 });
@@ -60,5 +84,5 @@ r.get('/leyes/:id', (req, res) => {
   });
 });
 
-const paths = ['/leyes', ...leyes.laws.map((l) => `/leyes/${l.id}`)];
+const paths = ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`)];
 module.exports = { router: r, paths, label, search };

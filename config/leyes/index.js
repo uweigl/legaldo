@@ -25,6 +25,10 @@
 //   duties    [{ es, en }] 0–6 lines: what the law asks of a person ("Usted debe…"), with the cost of skipping it when
 //             the file says it; [] when the law asks nothing of an ordinary person
 //   story     { es, en } a short everyday example: how the law shows up in someone's life
+//   history   [{ year: '1992', es, en }] 1–6 lines, oldest first: why the law was made, what came before it, what
+//             changed or replaced it; each line from a source the file names (shown on the page and on /leyes/historia)
+//   quiz      [{ q: { es, en }, true: true|false, a: { es, en } }] exactly 3 true-or-false questions, mixed answers,
+//             from the file's own facts; the answer says why in a line. Fun, never a trick on a technicality
 //   joke      { es, en } | null a light Dominican joke or saying, kind to everyone; null on laws about violence,
 //             abuse, children at risk, crimes or grief
 //   articles  [{ n: '177', es, en }] optional: key articles, each one read in a source

@@ -87,6 +87,16 @@ module.exports = {
     es: 'A Yokasta, de veinte años, le escribió por Instagram una mujer de San Pedro de Macorís ofreciéndole trabajo de camarera en el extranjero, con pasaje pagado y "un sueldo en dólares". Solo tenía que entregarle su pasaporte "para los trámites". La tía de Yokasta, que vende frituras en el malecón, desconfió: nadie da tanto sin pedir algo. Fueron juntas a la fiscalía, contaron todo y llevaron las capturas de los mensajes. La fiscalía especializada investigó a la reclutadora. Yokasta se quedó con su pasaporte y con su libertad.',
     en: 'Yokasta, twenty years old, got an Instagram message from a woman in San Pedro de Macorís offering her a waitress job abroad, with the ticket paid and "a salary in dollars". She only had to hand over her passport "for the paperwork". Yokasta’s aunt, who sells fried food on the seafront, was suspicious: nobody gives that much without asking for something. They went together to the prosecutor’s office, told everything and brought screenshots of the messages. The specialised unit investigated the recruiter. Yokasta kept her passport and her freedom.',
   },
+  history: [
+    { year: '2003', es: 'Como el país no tenía una ley clara contra la trata y el tráfico de migrantes, el 7 de agosto de 2003 se promulga la Ley 137-03.', en: 'Since the country had no clear law against trafficking and migrant smuggling, Law 137-03 is enacted on 7 August 2003.' },
+    { year: '2025', es: 'La Ley 46-25 sube las penas de la trata, quita su prescripción y deja de tomar en cuenta el consentimiento de la víctima.', en: 'Law 46-25 raises penalties for trafficking, removes its time limit and stops taking the victim’s consent into account.' },
+    { year: '2026', es: 'En noviembre de 2026 los fiscales aplican la ley con esos cambios.', en: 'In November 2026 prosecutors apply the law with those changes.' },
+  ],
+  quiz: [
+    { q: { es: 'Si la víctima dijo que sí, ya no es trata.', en: 'If the victim said yes, it is no longer trafficking.' }, true: false, a: { es: 'No. Hay trata aunque la víctima haya dicho que sí: su consentimiento no libra al culpable.', en: 'No. It is trafficking even if the victim agreed: their consent does not free the guilty party.' } },
+    { q: { es: 'El que solo lleva el bote o presta la casa también puede ir preso.', en: 'Someone who only drives the boat or lends the house can also go to prison.' }, true: true, a: { es: 'Sí. Ayudar, aunque sea así, puede contar como complicidad, con la misma pena.', en: 'Yes. Helping, even like that, can count as complicity, with the same penalty.' } },
+    { q: { es: 'A la víctima de trata la castigan junto con los culpables.', en: 'The trafficking victim is punished along with the guilty.' }, true: false, a: { es: 'No. La ley protege a la víctima: le garantiza privacidad, atención y asistencia legal.', en: 'No. The law protects the victim: it guarantees privacy, care and legal assistance.' } },
+  ],
   joke: null,
   articles: [
     { n: '1', es: 'Define la trata de personas y el tráfico ilícito de migrantes, y explica qué se entiende por explotación.', en: 'Defines human trafficking and migrant smuggling, and explains what counts as exploitation.' },

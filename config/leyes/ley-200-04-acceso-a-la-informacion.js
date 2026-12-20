@@ -93,6 +93,18 @@ module.exports = {
     es: 'En una sección de Bonao, los vecinos llevaban dos años oyendo que "ya viene" el arreglo del camino que baja a la carretera. Don Félix, que cultiva yuca y tiene un motorcito para sacar la cosecha, se cansó de esperar. Su nieta le ayudó a escribir una carta al ayuntamiento pidiendo el presupuesto aprobado para ese camino y el contrato de la obra, si existía. La llevaron a la Oficina de Acceso a la Información y les sellaron la copia. A los diez días hábiles llegó la respuesta: el dinero estaba en el presupuesto, pero la obra no se había licitado. Con ese papel en la mano, la junta de vecinos fue al cabildo abierto y pidió que se incluyera en el presupuesto participativo del año siguiente.',
     en: 'In a rural section near Bonao, the neighbours had spent two years hearing that the repair of the road down to the highway was "coming soon". Don Félix, who grows cassava and has a small motorbike to take out his harvest, got tired of waiting. His granddaughter helped him write a letter to the town council asking for the approved budget for that road and the works contract, if there was one. They took it to the Information Access Office and got their copy stamped. Ten working days later the answer came: the money was in the budget, but the works had never been put out to tender. With that paper in hand, the neighbourhood association went to the open council meeting and asked for it to be included in the next year\'s participatory budget.',
   },
+  history: [
+    { year: '1977', es: 'El Congreso ratifica dos tratados de derechos humanos que reconocen el derecho de toda persona a buscar y recibir información.', en: 'Congress ratifies two human rights treaties that recognise everyone’s right to seek and receive information.' },
+    { year: '2004', es: 'El 28 de julio se promulga la Ley 200-04. Saber lo que hace el Gobierno deja a la gente juzgar a sus representantes y fortalece la democracia, dice la ley.', en: 'On 28 July Law 200-04 is enacted. Knowing what the Government does lets people judge their representatives and strengthens democracy, the law says.' },
+    { year: '2005', es: 'El Decreto 130-05 aprueba el reglamento que explica cómo aplicar la ley.', en: 'Decree 130-05 approves the regulation that explains how to apply the law.' },
+    { year: '2007', es: 'La ley de municipios, Ley 176-07, manda a cada ayuntamiento a tener una Oficina de Acceso a la Información Municipal.', en: 'The municipalities law, Law 176-07, requires every town council to have a Municipal Information Access Office.' },
+    { year: '2013', es: 'La Ley 107-13 reconoce el derecho de acceso a la información y la nombra como la ley que lo regula.', en: 'Law 107-13 recognises the right of access to information and names this as the law that governs it.' },
+  ],
+  quiz: [
+    { q: { es: 'Para pedir información al Estado hay que ser periodista o abogado.', en: 'To ask the State for information you must be a journalist or a lawyer.' }, true: false, a: { es: 'No. Cualquier persona puede pedirla, por escrito y diciendo para qué la quiere.', en: 'No. Anyone can ask for it, in writing and saying what it’s for.' } },
+    { q: { es: 'Si no le contestan a tiempo, la ley lo cuenta como si le hubieran dicho que no, y puede reclamar.', en: 'If they don’t answer in time, the law counts it as a no, and you can challenge it.' }, true: true, a: { es: 'Sí. Puede ir al superior de la institución y, si tampoco responde, presentar un amparo.', en: 'Yes. You can go to the head of the institution and, if they don’t answer either, file an amparo.' } },
+    { q: { es: 'Pedir información pública cuesta dinero.', en: 'Asking for public information costs money.' }, true: false, a: { es: 'No. Pedirla y verla es gratis. Solo le pueden cobrar un costo razonable por las copias.', en: 'No. Asking and looking are free. They can only charge a reasonable cost for copies.' } },
+  ],
   joke: {
     es: 'Don Félix dice que antes, para saber algo del ayuntamiento, había que esperar a que el chisme llegara al colmado. Ahora manda la carta y en 15 días hábiles le llega la verdad sellada, que dura más que el chisme.',
     en: 'Don Félix says that before, to find out anything about the town council, you had to wait for the gossip to reach the colmado (the corner shop). Now he sends a letter and within 15 working days the stamped truth arrives, and it lasts longer than the gossip.',
@@ -133,6 +145,7 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Ley núm. 200-04 (PDF, edición de la Comisión Nacional de Ética y Combate a la Corrupción)', url: 'https://www.sb.gob.do/media/txeemcgn/ley-200-04.pdf' },
     { name: 'Superintendencia de Bancos: Ley núm. 107-13 (artículo 4.21, derecho de acceso a la información) (PDF)', url: 'https://www.sb.gob.do/media/bson0xuh/ley-no-107-13.pdf' },
     { name: 'Ley núm. 176-07 del Distrito Nacional y los Municipios, artículo 225 (Oficina de Acceso a la Información Municipal) (PDF, ri.gob.do)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_176-07.pdf' },
+    { name: 'Senado, Memoria Histórica: Ley de Mejora Regulatoria y Simplificación de Trámites, que cita el Decreto 130-05, reglamento de la Ley 200-04 (2021)', url: 'https://memoriahistorica.senadord.gob.do/items/3b127913-efa9-4fa5-bab3-b373cc8a6183' },
   ],
   checked: '2026-12-20',
 };

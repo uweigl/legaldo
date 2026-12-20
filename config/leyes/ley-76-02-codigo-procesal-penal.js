@@ -65,6 +65,16 @@ module.exports = {
     es: 'Yokasta estudia derecho en La Vega y tenía su Código Procesal Penal de 2002 lleno de notas y subrayados, con las reformas de 2015 pegadas con cinta. En diciembre de 2025 su profesor llegó al aula con la Gaceta Oficial núm. 11221 y les dijo: "Guarden ese libro de recuerdo". Ella buscó el artículo 469 de la Ley 97-25 y ahí estaba: la 76-02, la 10-15 y la 361-22, derogadas. Esa misma tarde compró un código nuevo y empezó a subrayar otra vez, esta vez con un marcador de otro color.',
     en: 'Yokasta studies law in La Vega and had her 2002 Criminal Procedure Code full of notes and highlights, with the 2015 amendments taped in. In December 2025 her professor walked in with Official Gazette no. 11221 and said: "Keep that book as a souvenir." She looked up article 469 of Law 97-25 and there it was: 76-02, 10-15 and 361-22, repealed. That same afternoon she bought the new code and started highlighting again, this time in another colour.',
   },
+  history: [
+    { year: '2002', es: 'Se promulga la Ley 76-02, el 19 de julio. Es el Código Procesal Penal: la ley que dice cómo se investiga y se juzga un delito.', en: 'Law 76-02 is enacted on 19 July. It is the Code of Criminal Procedure: the law on how crimes are investigated and tried.' },
+    { year: '2015', es: 'El 6 de febrero, la Ley 10-15 la reforma.', en: 'On 6 February, Law 10-15 reforms it.' },
+    { year: '2025', es: 'El 7 de diciembre se promulga la Ley 97-25, un Código Procesal Penal nuevo. Deroga la 76-02, su reforma de 2015 y la Ley 361-22.', en: 'On 7 December Law 97-25 is enacted, a new Code of Criminal Procedure. It repeals Law 76-02, its 2015 reform and Law 361-22.' },
+  ],
+  quiz: [
+    { q: { es: 'La Ley 76-02 sigue siendo el Código Procesal Penal del país.', en: 'Law 76-02 is still the country’s Code of Criminal Procedure.' }, true: false, a: { es: 'Falso. Desde diciembre de 2025 rige la Ley 97-25, que derogó la 76-02.', en: 'False. Since December 2025 Law 97-25 applies, and it repealed Law 76-02.' } },
+    { q: { es: 'Si lo acusan y no puede pagar un abogado, el Estado le da uno.', en: 'If you are accused and can’t pay for a lawyer, the State gives you one.' }, true: true, a: { es: 'Cierto. Ese derecho viene de la Constitución y sigue en el código nuevo, igual que la presunción de inocencia.', en: 'True. That right comes from the Constitution and stays in the new code, like the presumption of innocence.' } },
+    { q: { es: 'Si su caso empezó con la ley vieja, le pueden aplicar una regla nueva aunque lo perjudique.', en: 'If your case began under the old law, a new rule can be applied even if it hurts you.' }, true: false, a: { es: 'Falso. Las reglas nuevas se aplican de inmediato, salvo cuando perjudican al acusado: ahí se aplica la más favorable.', en: 'False. New rules apply right away, except when they hurt the accused: then the more favourable one applies.' } },
+  ],
   joke: null,
   faq: [
     {

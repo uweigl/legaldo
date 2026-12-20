@@ -63,6 +63,15 @@ module.exports = {
     es: 'Don Rafael, que vive en Puerto Plata, encontró en una gaveta una hoja de orientación electoral de 2020 que citaba la Ley 15-19, y se la llevó a su nieto para preguntarle si todavía valía. El nieto buscó y le explicó que esa ley se había cambiado en 2023 por la Ley 20-23, y que las reglas de hoy había que leerlas en la nueva. Don Rafael guardó la hoja vieja "de recuerdo" y apuntó el número nuevo en la libreta donde lleva sus papeles importantes.',
     en: 'Don Rafael, who lives in Puerto Plata, found in a drawer a 2020 voter information sheet citing Law 15-19, and took it to his grandson to ask whether it still applied. The grandson looked it up and explained that the law had been replaced in 2023 by Law 20-23, and that today\'s rules had to be read in the new one. Don Rafael kept the old sheet "as a souvenir" and wrote the new number in the notebook where he keeps his important papers.',
   },
+  history: [
+    { year: '2019', es: 'El 18 de febrero de 2019 se promulga la Ley 15-19, Orgánica de Régimen Electoral.', en: 'On 18 February 2019 Law 15-19, the Organic Electoral Law, is enacted.' },
+    { year: '2023', es: 'El 17 de febrero de 2023 la Ley 20-23 la deroga y la sustituye. Desde entonces las reglas de las elecciones están en la ley nueva.', en: 'On 17 February 2023 Law 20-23 repeals and replaces it. Since then the election rules are in the new law.' },
+  ],
+  quiz: [
+    { q: { es: 'La Ley 15-19 sigue siendo la ley electoral de hoy.', en: 'Law 15-19 is still today’s electoral law.' }, true: false, a: { es: 'No. La derogó y sustituyó la Ley 20-23, de febrero de 2023.', en: 'No. Law 20-23, of February 2023, repealed and replaced it.' } },
+    { q: { es: 'Las reglas de hoy para votar y la cédula están en la Ley 20-23.', en: 'Today’s rules on voting and the ID card are in Law 20-23.' }, true: true, a: { es: 'Sí. La Ley 20-23 es la que rige las elecciones, la cédula y el trabajo de la Junta Central Electoral.', en: 'Yes. Law 20-23 governs elections, the ID card and the work of the Central Electoral Board.' } },
+    { q: { es: 'La Ley 20-23 se promulgó en 2019.', en: 'Law 20-23 was enacted in 2019.' }, true: false, a: { es: 'No. Se promulgó el 17 de febrero de 2023 y se publicó en la Gaceta Oficial el 21 de febrero de 2023.', en: 'No. It was enacted on 17 February 2023 and published in the Official Gazette on 21 February 2023.' } },
+  ],
   joke: null,
   faq: [
     {

@@ -86,6 +86,15 @@ module.exports = {
     es: 'Don Federico tiene una finca de cacao en Hato Mayor y heredó un revólver de su papá que nunca registró. Lo tenía guardado en una gaveta "por si acaso". Un día su nieto le explicó que tener un arma sin licencia es delito, con años de prisión y multa, y que además don Federico ya pasaba los treinta años, así que podía averiguar si cumplía los requisitos. Don Federico fue con un abogado de Juris a ver cómo poner el arma en regla o entregarla al Ministerio de Interior y Policía. El machete, eso sí, sigue colgado en la galería, donde la ley lo deja tranquilo.',
     en: 'Don Federico has a cocoa farm in Hato Mayor and inherited a revolver from his father that he never registered. He kept it in a drawer "just in case". One day his grandson explained that having a gun without a licence is a crime, with years in prison and a fine, and that since Don Federico was over thirty he could find out whether he met the requirements. Don Federico went to a Juris lawyer to see how to put the gun in order or hand it over to the Ministry of the Interior and Police. The machete, however, still hangs on the porch, where the law leaves it alone.',
   },
+  history: [
+    { year: '1965', es: 'La Ley 36 pone las reglas sobre el comercio, el porte y la tenencia de armas.', en: 'Law 36 sets the rules on the trade, carrying and possession of weapons.' },
+    { year: '2016', es: 'Se promulga la Ley 631-16, el 2 de agosto, y sustituye a la Ley 36. Su meta es prevenir el uso de armas por la población y promover el desarme poco a poco.', en: 'Law 631-16 is enacted on 2 August and replaces Law 36. Its aim is to prevent the public’s use of weapons and to encourage gradual disarmament.' },
+  ],
+  quiz: [
+    { q: { es: 'Andar con su machete por el camino es ilegal.', en: 'Carrying your machete along the road is illegal.' }, true: false, a: { es: 'Falso. La ley prohíbe puñales, navajas y dagas de cierto tamaño, pero deja fuera los cuchillos y los machetes.', en: 'False. The law bans daggers, switchblades and similar blades of a certain size, but leaves out knives and machetes.' } },
+    { q: { es: 'Con 25 años ya puede sacar licencia para un arma de fuego.', en: 'At 25 you can already get a firearm licence.' }, true: false, a: { es: 'Falso. Los menores de treinta años no pueden tener licencia de armas.', en: 'False. People under thirty cannot hold a firearm licence.' } },
+    { q: { es: 'Si se le pierde o le roban el arma, tiene 72 horas para reportarlo.', en: 'If your gun is lost or stolen, you have 72 hours to report it.' }, true: true, a: { es: 'Cierto. La pérdida, el daño o el robo del arma o de la licencia se reporta en setenta y dos horas.', en: 'True. Loss, damage or theft of the gun or the licence must be reported within seventy-two hours.' } },
+  ],
   joke: null,
   articles: [
     { n: '21', es: 'Las licencias son personales e intransferibles y duran un año; renovarlas tarde lleva un recargo del tres por ciento mensual.', en: 'Licences are personal and non-transferable and last one year; renewing late carries a surcharge of three percent a month.' },

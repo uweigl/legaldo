@@ -34,6 +34,13 @@ test('the library lists every law by topic, and its search works without script'
   assert.ok(found.includes(`href="/leyes/${withNumber.id}"`));
   assert.match(found, /name="robots" content="noindex/);
   assert.match(await (await get('/leyes?q=zzzqqq')).text(), /Ninguna ley/);
+  // the country's history told through its laws, oldest first, each line linking its law
+  const hist = await (await get('/leyes/historia')).text();
+  assert.match(hist, /Las leyes en la historia dominicana/);
+  const years = [...hist.matchAll(/class="lw-year">(\d{4})</g)].map((m) => Number(m[1]));
+  assert.ok(years.length >= leyes.laws.filter((l) => l.history && l.history.length).length);
+  assert.deepEqual(years, [...years].sort((a, b) => a - b));
+  assert.ok((await (await get('/sitemap.xml')).text()).includes('/leyes/historia'));
   assert.equal((await get('/leyes/no-existe')).status, 404);
 });
 
@@ -44,6 +51,8 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   if (l.services.length) assert.match(html, /\/empezar\?servicio=/);
   // what the law gives and what it asks, at the top
   assert.match(html, /Lo que la ley le da/);
+  if (l.history) assert.match(html, /id="historia"/);
+  if (l.quiz) assert.equal((html.match(/class="lw-q"/g) || []).length, 3);
   if (l.duties.length) assert.match(html, /Lo que la ley le pide/);
   assert.ok(html.includes(l.rights[0].es.replace(/&/g, '&amp;').replace(/"/g, '&#34;').replace(/'/g, '&#39;').slice(0, 30)));
   assert.ok(!/su abogad[oa]\b/i.test(html.replace(/Su abogad[oa] o abogada/g, '')));

@@ -10,6 +10,7 @@
     <% if (lang !== 'es') { %><input type="hidden" name="hl" value="<%= lang %>"><% } %>
     <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
   </form>
+  <p class="lw-histlink"><a href="/leyes/historia"><%= tr('La historia dominicana contada por sus leyes', 'Dominican history told through its laws', 'Die dominikanische Geschichte, erzählt durch ihre Gesetze') %> →</a></p>
   <% if (q) { %><p class="hint" aria-live="polite"><%= shown ? tr(`${shown} de ${total} leyes con “${q}”.`, `${shown} of ${total} laws match “${q}”.`, `${shown} von ${total} Gesetzen passen zu „${q}“.`) : tr(`Ninguna ley con “${q}”. Pruebe con otra palabra o con el número.`, `No law matches “${q}”. Try another word or the number.`, `Kein Gesetz passt zu „${q}“. Versuchen Sie ein anderes Wort oder die Nummer.`) %> <a href="/leyes"><%= tr('Ver todas', 'See all', 'Alle ansehen') %></a></p><% } %>
   <% if (!q && groups.length > 1) { %><nav class="filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>
 </section>

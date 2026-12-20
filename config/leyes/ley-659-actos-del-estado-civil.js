@@ -67,6 +67,16 @@ module.exports = {
     es: 'Doña Fefa, de Barahona, guardaba un papel de 1998 que decía que su acta se corregía "según la Ley 659". Cuando su nieto quiso arreglar una letra mal escrita en su propia acta, ella le dio el papel. En la oficialía le explicaron que esa ley ya no está vigente: ahora los errores pequeños se corrigen ante la JCE con la Ley 4-23, llenando un formulario y llevando los papeles que prueban el dato correcto.',
     en: 'Doña Fefa, from Barahona, kept a 1998 paper saying her record was corrected "under Law 659". When her grandson wanted to fix a misspelt letter on his own certificate, she handed him the paper. At the registry office they explained that this law is no longer in force: small errors are now corrected at the JCE under Law 4-23, by filling in a form and bringing the papers that prove the right detail.',
   },
+  history: [
+    { year: '1944', es: 'Se promulga la Ley 659, el 17 de julio. Por casi 80 años es la ley de las actas de nacimiento, matrimonio, divorcio y defunción.', en: 'Law 659 is enacted on 17 July. For almost 80 years it is the law of birth, marriage, divorce and death records.' },
+    { year: '2021', es: 'La Ley 1-21 cambia tres de sus artículos y prohíbe casar a menores de 18 años.', en: 'Law 1-21 changes three of its articles and bans marriage under 18.' },
+    { year: '2023', es: 'En enero, la Ley 4-23 la deroga. El Congreso explica que la vieja ley ya no respondía al registro civil de hoy y que hacía falta usar las nuevas tecnologías.', en: 'In January, Law 4-23 repeals it. Congress explains the old law no longer fit today’s civil registry and that new technology was needed.' },
+  ],
+  quiz: [
+    { q: { es: 'Si uno de los padres es dominicano, hay 180 días para declarar el nacimiento.', en: 'If one parent is Dominican, there are 180 days to register a birth.' }, true: true, a: { es: 'Cierto. Ese es el plazo que pone hoy la Ley 4-23, la que reemplazó a la 659.', en: 'True. That is the deadline set today by Law 4-23, which replaced Law 659.' } },
+    { q: { es: 'Con permiso de los padres, una muchacha de 16 años se puede casar.', en: 'With her parents’ permission, a 16-year-old girl can marry.' }, true: false, a: { es: 'Falso. Desde la Ley 1-21, y hoy con la Ley 4-23, nadie menor de 18 años se puede casar, en ninguna circunstancia.', en: 'False. Since Law 1-21, and now under Law 4-23, no one under 18 can marry, under any circumstances.' } },
+    { q: { es: 'Si el libro viejo donde estaba su acta se dañó, su acta se perdió para siempre.', en: 'If the old book holding your record was damaged, your record is lost forever.' }, true: false, a: { es: 'Falso. Puede pedir a la Junta Central Electoral que reconstruya el acta con lo que quede del folio, un extracto anterior u otros papeles.', en: 'False. You can ask the Central Electoral Board to rebuild the record from what is left of the page, an earlier extract or other papers.' } },
+  ],
   joke: {
     es: 'Dice Leo: la Ley 659 se jubiló en 2023 después de casi 80 años de trabajo. Ni el motor del compadre aguanta tanto.',
     en: 'Leo says: Law 659 retired in 2023 after almost 80 years of work. Not even the compadre’s (old friend’s) motorbike lasts that long.',

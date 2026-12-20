@@ -64,6 +64,19 @@ module.exports = {
     es: 'Don Ezequiel tiene una ferretería en San Francisco de Macorís y le vende al ayuntamiento desde hace años. En enero de 2026 llegó a una reunión diciendo "según la 340-06...", y la encargada de compras le sonrió: "Don Ezequiel, esa ya se retiró, ahora es la 47-25". Él revisó su registro de proveedor, aprendió a usar el sistema electrónico y siguió participando. Ahora dice que él también se actualizó, "igualito que el celular".',
     en: 'Don Ezequiel has a hardware store in San Francisco de Macorís and has sold to the town council for years. In January 2026 he walked into a meeting saying "according to 340-06...", and the purchasing officer smiled: "Don Ezequiel, that one retired, now it is 47-25." He checked his supplier registration, learned to use the electronic system and kept bidding. Now he says he got updated too, "just like the cellphone".',
   },
+  history: [
+    { year: '2006', es: 'El 18 de agosto se promulga la Ley 340-06, que ordena cómo compra el Estado y crea la Dirección General de Contrataciones Públicas. Ese mismo año la modifica la Ley 449-06.', en: 'On 18 August Law 340-06 is promulgated, setting rules for how the State buys and creating the Public Procurement Directorate. That same year Law 449-06 amends it.' },
+    { year: '2008', es: 'La Ley 488-08 de las MIPYMES manda al Estado guardar una parte de sus compras para los negocios chiquitos y medianos, con una parte especial para los de mujeres.', en: 'MSME Law 488-08 tells the State to set aside part of its purchasing for small and medium businesses, with a special share for women-owned ones.' },
+    { year: '2020', es: 'La Ley 47-20 de Alianzas Público-Privadas le quita la parte de las concesiones.', en: 'Public-Private Partnerships Law 47-20 takes the concessions part out of it.' },
+    { year: '2023', es: 'En septiembre sale su último reglamento, el Decreto 416-23.', en: 'In September its last regulation, Decree 416-23, is issued.' },
+    { year: '2025', es: 'El 28 de julio se promulga la Ley 47-25 de Contrataciones Públicas, que viene a sustituirla.', en: 'On 28 July Public Procurement Law 47-25 is promulgated to replace it.' },
+    { year: '2026', es: 'El 28 de enero entra en vigencia la Ley 47-25 con su reglamento, el Decreto 52-26, y la Ley 340-06 queda atrás después de casi veinte años.', en: 'On 28 January Law 47-25 takes effect with its regulation, Decree 52-26, and Law 340-06 is left behind after almost twenty years.' },
+  ],
+  quiz: [
+    { q: { es: 'Hoy las compras del Estado se siguen haciendo con la Ley 340-06.', en: 'State purchases are still made under Law 340-06 today.' }, true: false, a: { es: 'No. Desde el 28 de enero de 2026 rige la Ley 47-25 de Contrataciones Públicas.', en: 'No. Since 28 January 2026 Public Procurement Law 47-25 applies.' } },
+    { q: { es: 'Con la ley nueva, la reserva de compras del Estado para las MIPYMES subió.', en: 'Under the new law, the share of State purchasing reserved for small businesses went up.' }, true: true, a: { es: 'Sí. Según la DGCP, pasó del 20 % de antes al 30 % con la Ley 47-25.', en: 'Yes. According to the DGCP, it went from 20% before to 30% under Law 47-25.' } },
+    { q: { es: 'Una licitación que empezó antes de 2026 tiene que empezar de nuevo con las reglas nuevas.', en: 'A tender that started before 2026 must start over under the new rules.' }, true: false, a: { es: 'No. El reglamento nuevo se aplica a las compras que empezaron después; las que ya estaban en marcha siguen su propio camino.', en: 'No. The new regulation applies to purchases started afterwards; those already under way follow their own path.' } },
+  ],
   joke: {
     es: 'La 340-06 se retiró después de casi veinte años. Dicen que pidió su liquidación por el sistema electrónico, pero todavía estaba cargando.',
     en: 'Law 340-06 retired after almost twenty years. They say it asked for its severance through the electronic system, but the page was still loading.',

@@ -58,6 +58,15 @@ function check(file) {
       if (!Array.isArray(l.duties) || l.duties.length > 6) err('duties: 0–6 lines');
       else l.duties.forEach((x, i) => pair(x, `duties[${i}]`, 200));
     }
+    // The law's history (oldest first, each line from a source) and a three-question true-or-false game
+    {
+      if (!Array.isArray(l.history) || l.history.length < 1 || l.history.length > 6) err('history: 1–6 lines');
+      else l.history.forEach((h, i) => { if (!/^\d{4}$/.test(String(h.year)) || Number(h.year) < 1492 || Number(h.year) > 2100) err(`history[${i}].year: a year like 1992`); if (i && Number(h.year) < Number(l.history[i - 1].year)) err(`history[${i}]: oldest first`); pair(h, `history[${i}]`, 260); });
+    }
+    {
+      if (!Array.isArray(l.quiz) || l.quiz.length !== 3) err('quiz: 3 questions');
+      else { l.quiz.forEach((x, i) => { pair(x.q, `quiz[${i}].q`, 200); pair(x.a, `quiz[${i}].a`, 300); if (typeof x.true !== 'boolean') err(`quiz[${i}].true: true or false`); }); if (l.quiz.every((x) => x.true) || l.quiz.every((x) => !x.true)) err('quiz: mix true and false answers'); }
+    }
     pair(l.story, 'story', 1200);
     if (l.joke !== null) pair(l.joke, 'joke', 400);
     if (l.articles !== undefined) {

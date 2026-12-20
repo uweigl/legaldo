@@ -96,6 +96,19 @@ module.exports = {
     es: 'Ramón y Altagracia se casaron en Moca hace doce años. Ya no se entienden, pero se respetan, y quieren terminar sin pelear. Se sientan en la galería con una libreta y anotan todo: la casita, el motor, el pedazo de tierra con plátanos y la deuda de la cooperativa. Acuerdan que los dos hijos se quedan con ella y cuánto pasará él cada mes. Con ese acuerdo por escrito van por mutuo consentimiento. Cuando sale la sentencia, todavía falta un paso: pronunciar el divorcio ante el oficial del estado civil. Solo entonces el acta de matrimonio dice que están divorciados, y Altagracia puede sacar su acta para lo que necesite.',
     en: 'Ramón and Altagracia married in Moca twelve years ago. They no longer get along, but they respect each other and want to end it without fighting. They sit on the porch with a notebook and write everything down: the little house, the motorbike, the plot of land with plantains and the cooperative loan. They agree the two children will stay with her and how much he will send each month. With that written agreement they go for mutual consent. When the judgment comes out, one step is still missing: registering the divorce with the civil registrar. Only then does the marriage record say they are divorced, and Altagracia can get her certificate for whatever she needs.',
   },
+  history: [
+    { year: '1937', es: 'El 21 de mayo de 1937 se dicta la Ley 1306-bis sobre Divorcio, que todavía rige con cambios.', en: 'On 21 May 1937 Divorce Law 1306-bis is issued; it still applies, with changes.' },
+    { year: '1954', es: 'La Ley 3992 cambia el artículo 27, el de los límites al divorcio de mutuo acuerdo.', en: 'Law 3992 changes article 27, on the limits to divorce by mutual consent.' },
+    { year: '1971', es: 'La Ley 142 agrega un párrafo al artículo 28 de la ley de divorcio.', en: 'Law 142 adds a paragraph to article 28 of the divorce law.' },
+    { year: '2015', es: 'El Tribunal Constitucional anula el artículo 35: la mujer divorciada ya no tiene que esperar diez meses para casarse otra vez.', en: 'The Constitutional Court strikes down article 35: a divorced woman no longer has to wait ten months to remarry.' },
+    { year: '2021', es: 'El Tribunal Constitucional acoge una acción contra el artículo 27, por considerar esos límites contrarios a la Constitución.', en: 'The Constitutional Court upholds a challenge to article 27, finding those limits contrary to the Constitution.' },
+    { year: '2023', es: 'La Ley 4-23 de actos del estado civil pasa a regir también el pronunciamiento del divorcio ante el oficial.', en: 'Civil Registry Law 4-23 now also governs the pronouncement of the divorce before the registrar.' },
+  ],
+  quiz: [
+    { q: { es: 'La mujer divorciada tiene que esperar diez meses para volver a casarse.', en: 'A divorced woman must wait ten months to remarry.' }, true: false, a: { es: 'No. El Tribunal Constitucional anuló esa regla del artículo 35 en la sentencia TC/0070/15.', en: 'No. The Constitutional Court struck down that rule in article 35 in ruling TC/0070/15.' } },
+    { q: { es: 'Con el divorcio se acaban también mis obligaciones con los hijos.', en: 'Divorce also ends my obligations to my children.' }, true: false, a: { es: 'No. El divorcio no borra sus obligaciones con los hijos.', en: 'No. Divorce does not erase your obligations to your children.' } },
+    { q: { es: 'Si gano un divorcio por causa y no lo pronuncio a tiempo, puedo perder la sentencia.', en: 'If I win a fault-based divorce and do not have it pronounced in time, I can lose the judgment.' }, true: true, a: { es: 'Sí. Tiene dos meses para pronunciarlo ante el oficial del estado civil; si los deja pasar, pierde la sentencia.', en: 'Yes. You have two months to have it pronounced before the registrar; if you let them pass, you lose the judgment.' } },
+  ],
   joke: {
     es: 'Dice Leo: un divorcio sin pronunciar es como un sancocho sin sal: ya se cocinó todo, pero todavía no está listo para servir.',
     en: 'Leo says: an unregistered divorce is like a sancocho (the Dominican stew) without salt: everything is cooked, but it is not ready to serve yet.',
@@ -130,6 +143,7 @@ module.exports = {
     { name: 'Poder Judicial: Código de Niños, Niñas y Adolescentes, arts. 94 y 197 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_NNA.pdf' },
     { name: 'Acento: Divorcio en la República Dominicana (21 de febrero de 2018), sobre TC/0070/15 y las causas', url: 'https://acento.com.do/opinion/divorcio-la-republica-dominicana-8539001.html' },
     { name: 'Acento: Ley de divorcio, test de legalidad y jurisprudencia constitucional (8 de agosto de 2021), sobre el artículo 27', url: 'https://acento.com.do/opinion/ley-de-divorcio-test-de-legalidad-y-jurisprudencia-constitucional-8973153.html' },
+    { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 165/2021 sobre el proyecto de ley de divorcio (cita la Ley 1306-bis del 21 de mayo de 1937)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/244e3599-208f-41bd-9cc1-b313fd7d4e54/download' },
   ],
   checked: '2026-12-20',
 };

@@ -104,6 +104,17 @@ module.exports = {
     es: 'Yokasta alquila un apartamentico en Puerto Plata, cerca del malecón. Cuando se mudó, el dueño le pidió tres meses de depósito, y ella, que había leído sobre la ley nueva, le dijo con educación que para vivienda el tope son dos. Quedaron en dos y en ponerlo en el Banco de Reservas con copia del contrato. Al año, el dueño le habló de subir el alquiler un veinte por ciento. Yokasta sacó su contrato: no decía nada del aumento. Le explicó que, así, la ley no permite más del diez. El dueño se rascó la cabeza, revisó la ley con su sobrino y aceptó el diez. Los dos siguen en paz, y él todavía le regala mangos de su patio.',
     en: 'Yokasta rents a small apartment in Puerto Plata near the seafront. When she moved in, the landlord asked for three months\' deposit; she had read about the new law and politely said the cap for housing is two. They settled on two, placed at Banco de Reservas with a copy of the lease. A year later he talked about a twenty per cent increase. Yokasta took out her lease: it said nothing about increases. She explained that in that case the law allows no more than ten. He scratched his head, checked the law with his nephew and agreed to ten. They still get along, and he still gives her mangoes from his yard.',
   },
+  history: [
+    { year: '1955', es: 'La Ley 4314 pone las reglas de los depósitos de alquiler.', en: 'Law 4314 sets the rules on rental deposits.' },
+    { year: '1959', es: 'El Decreto 4807 pone las reglas del Control de Alquileres de Casas y Desahucios.', en: 'Decree 4807 sets the rules of the Control of House Rents and Evictions.' },
+    { year: '1988', es: 'La Ley 17-88 modifica la ley de los depósitos.', en: 'Law 17-88 amends the deposits law.' },
+    { year: '2025', es: 'Se promulga la Ley 85-25, el 14 de agosto. Reemplaza las reglas viejas y pone todo en un solo texto: depósito, aumentos y desalojo, siempre con un juez.', en: 'Law 85-25 is enacted on 14 August. It replaces the old rules and puts everything in one text: deposits, increases and eviction, always through a judge.' },
+  ],
+  quiz: [
+    { q: { es: 'Por un apartamento le pueden pedir tres meses de depósito.', en: 'For an apartment they can ask for three months’ deposit.' }, true: false, a: { es: 'Falso. Por una vivienda, el depósito no puede pasar de dos meses de alquiler.', en: 'False. For a home, the deposit can’t be more than two months’ rent.' } },
+    { q: { es: 'Si el contrato no dice nada, el dueño le puede subir el alquiler lo que quiera.', en: 'If the contract says nothing, the landlord can raise the rent as much as they like.' }, true: false, a: { es: 'Falso. En vivienda, si el aumento no se acordó por escrito, no puede pasar del 10 %.', en: 'False. For a home, if the increase wasn’t agreed in writing, it can’t go above 10%.' } },
+    { q: { es: 'Para sacar a un inquilino de la casa hace falta la sentencia de un juez.', en: 'To remove a tenant from the home, a judge’s ruling is needed.' }, true: true, a: { es: 'Cierto. Nadie puede sacar a un inquilino por su cuenta. El dueño que lo haga se expone a sanciones.', en: 'True. No one may remove a tenant on their own. A landlord who does is open to penalties.' } },
+  ],
   joke: {
     es: 'Antes el alquiler se cerraba con un apretón de manos y un «tranquilo, compai». Con la ley nueva, mejor póngalo por escrito: la memoria del compadre no tiene sello.',
     en: 'Renting used to be sealed with a handshake and a "relax, compai". Under the new law, better put it in writing: your buddy\'s memory has no official stamp.',

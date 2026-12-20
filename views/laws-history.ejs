@@ -1,0 +1,15 @@
+<%- include('partials/top') %>
+<section class="wrap section page-head lw-head">
+  <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a></p>
+  <img class="lw-hero" src="/img/leyes/constitucion.svg" alt="" width="480" height="300" loading="eager" decoding="async">
+  <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
+  <h1><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
+  <p class="lead"><%= tr('Cada ley nació en un momento del país. Aquí están en orden, de la más vieja a la más nueva: qué pasaba, qué cambió y qué vino después. Toque una para leerla completa.', 'Every law was born at a moment in the country’s life. Here they are in order, oldest to newest: what was happening, what changed and what came next. Tap one to read it in full.', 'Jedes Gesetz entstand in einem bestimmten Moment des Landes. Hier stehen sie der Reihe nach, vom ältesten zum neuesten. Tippen Sie eines an, um es ganz zu lesen.') %></p>
+  <% if (!centuries.length) { %><p><%= tr('Pronto.', 'Soon.', 'Bald.') %></p><% } %>
+  <% centuries.forEach((c) => { %><section class="lw-century">
+    <h2><%= tr('Siglo', 'Century', 'Jahrhundert') %> <%= ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'][c.c] || c.c %></h2>
+    <ol class="lw-timeline"><% let last = null; c.rows.forEach((x) => { %><li<% if (x.year !== last) { %> id="y<%= x.year %>"<% } %>><span class="lw-year"><%= x.year %></span><p><a href="/leyes/<%= x.law.id %>#historia"><strong><%= x.law.kind === 'ley' && x.law.number ? label(x.law, L) + ' · ' + L(x.law.short) : L(x.law.short) %>:</strong></a> <%= L(x.h) %></p></li><% last = x.year; }) %></ol>
+  </section><% }) %>
+  <p class="hint"><%= tr('Explicado con nuestras palabras, desde las fuentes que cada ley nombra. No sustituye el consejo de un abogado de Juris.', 'Explained in our words, from the sources each law names. It does not replace advice from a Juris lawyer.', 'In unseren Worten erklärt, aus den Quellen jedes Gesetzes. Es ersetzt nicht den Rat eines Anwalts oder einer Anwältin von Juris.') %></p>
+</section>
+<%- include('partials/bottom') %>

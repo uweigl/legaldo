@@ -75,6 +75,17 @@ module.exports = {
     es: 'En un campo de Elías Piña, la familia de Yudelka, que tiene 16 años, quería que se casara con un hombre mayor "para que tuviera quien la mantuviera". Fueron a la oficialía con la idea de firmar un permiso de los padres. El oficial les explicó que desde 2021 eso no existe: ninguna persona menor de 18 años puede casarse, ni con permiso de los padres ni de un juez. Yudelka siguió en el liceo, y su maestra la ayudó a buscar orientación.',
     en: 'In a village in Elías Piña, the family of Yudelka, who is 16, wanted her to marry an older man "so she would have someone to support her". They went to the registry office planning to sign a parental permission. The registrar explained that since 2021 that no longer exists: nobody under 18 can marry, not with the parents’ permission nor a judge’s. Yudelka stayed in secondary school, and her teacher helped her find guidance.',
   },
+  history: [
+    { year: '1991', es: 'El país ratifica la Convención sobre los Derechos del Niño y se compromete a acabar con las costumbres que dañan la salud de los niños.', en: 'The country ratifies the Convention on the Rights of the Child and commits to ending customs that harm children’s health.' },
+    { year: '2014', es: 'Una encuesta de la Oficina Nacional de Estadística y UNICEF encuentra que el 36 % de las mujeres de 20 a 24 años se había casado o unido antes de los 18.', en: 'A survey by the National Statistics Office and UNICEF finds that 36% of women aged 20 to 24 had married or moved in with a partner before 18.' },
+    { year: '2021', es: 'El 6 de enero de 2021 se promulga la Ley 1-21: nadie menor de 18 años puede casarse, en ninguna circunstancia.', en: 'On 6 January 2021 Law 1-21 is enacted: no one under 18 can marry, under any circumstances.' },
+    { year: '2023', es: 'La Ley 4-23 de actos del estado civil reemplaza la vieja Ley 659 y repite la misma regla.', en: 'Civil Registry Law 4-23 replaces the old Law 659 and repeats the same rule.' },
+  ],
+  quiz: [
+    { q: { es: 'Con el permiso de los padres, una muchacha de 16 años se puede casar.', en: 'With her parents’ permission, a 16-year-old girl can marry.' }, true: false, a: { es: 'No. Desde 2021 ninguna persona menor de 18 años puede casarse, ni con permiso de los padres ni de un juez.', en: 'No. Since 2021 no one under 18 can marry, not with their parents’ permission nor a judge’s.' } },
+    { q: { es: 'Si la menor está embarazada, entonces sí la pueden casar.', en: 'If the girl is pregnant, then she can be married.' }, true: false, a: { es: 'No. Ni un embarazo abre la puerta al matrimonio de un menor de 18 años.', en: 'No. Not even a pregnancy opens the door to marrying someone under 18.' } },
+    { q: { es: 'Para casarse hay que probarle la edad al oficial del estado civil.', en: 'To marry you must prove your age to the civil registrar.' }, true: true, a: { es: 'Sí. Los dos tienen que haber cumplido 18 años y presentar las pruebas de su edad al oficial del estado civil.', en: 'Yes. Both must be 18 or older and show proof of age to the civil registrar.' } },
+  ],
   joke: null,
   articles: [
     { n: '3', es: 'Cambia el artículo 144 del Código Civil: los menores de 18 años no pueden casarse en ninguna circunstancia.', en: 'Amends article 144 of the Civil Code: people under 18 may not marry under any circumstance.' },

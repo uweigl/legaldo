@@ -68,6 +68,17 @@ module.exports = {
     es: 'Doña Altagracia alquiló por veinte años una casita en Moca, y el depósito lo había puesto el dueño en el Banco Agrícola cuando todavía regía la Ley 4314. Este año se mudó a casa de su hija en La Vega. Fue con su contrato viejo y el recibo amarillito del banco, que tenía guardado dentro de la Biblia. El dueño firmó la autorización, y doña Altagracia salió del banco con su depósito y los intereses de todos esos años. Dice que nunca un papel le había dado tanta alegría.',
     en: 'Doña Altagracia rented a little house in Moca for twenty years, and the landlord had placed her deposit at Banco Agrícola back when Law 4314 applied. This year she moved in with her daughter in La Vega. She brought her old lease and the yellowed bank receipt she kept inside her Bible. The landlord signed the authorisation, and she left the bank with her deposit plus the interest of all those years. She says no piece of paper ever made her so happy.',
   },
+  history: [
+    { year: '1955', es: 'El 22 de octubre se promulga la Ley 4314: los dueños tienen que guardar en el Banco Agrícola el depósito que les paga el inquilino.', en: 'On 22 October Law 4314 is promulgated: landlords must lodge the tenant’s deposit with the Banco Agrícola.' },
+    { year: '1959', es: 'El Decreto 4807 pone reglas de control de alquileres de casas y desahucios, que también durarán hasta 2025.', en: 'Decree 4807 sets rules on rent control and evictions, which also last until 2025.' },
+    { year: '1988', es: 'La Ley 17-88 modifica la Ley 4314.', en: 'Law 17-88 amends Law 4314.' },
+    { year: '2025', es: 'El 14 de agosto se promulga la Ley 85-25 de Alquileres, que deroga la Ley 4314, la 17-88 y el Decreto 4807. Llevar el depósito al banco deja de ser obligatorio.', en: 'On 14 August Rental Law 85-25 is promulgated, repealing Law 4314, Law 17-88 and Decree 4807. Lodging the deposit with a bank is no longer compulsory.' },
+  ],
+  quiz: [
+    { q: { es: 'Hoy el dueño todavía está obligado a llevar el depósito al Banco Agrícola.', en: 'Today the landlord is still required to lodge the deposit with the Banco Agrícola.' }, true: false, a: { es: 'Ya no. Con la Ley 85-25 solo se deposita en el Banco Agrícola o en Banreservas si las partes lo acuerdan.', en: 'Not any more. Under Law 85-25 it goes to the Banco Agrícola or Banreservas only if both sides agree.' } },
+    { q: { es: 'Con la ley nueva, para una casa el dueño puede pedir hasta dos meses de depósito.', en: 'Under the new law, a landlord can ask for up to two months’ deposit for a home.' }, true: true, a: { es: 'Sí. Para vivienda el tope es dos meses de alquiler; en locales comerciales lo acuerdan las partes.', en: 'Yes. For homes the cap is two months’ rent; for business premises the parties agree.' } },
+    { q: { es: 'Si el depósito se hizo con la ley vieja, el recibo del Banco Agrícola ya no sirve para nada.', en: 'If the deposit was made under the old law, the Banco Agrícola receipt is now worthless.' }, true: false, a: { es: 'Guárdelo: junto con el contrato, es su prueba de cuánto pagó y dónde está el dinero.', en: 'Keep it: together with the lease, it proves how much you paid and where the money is.' } },
+  ],
   joke: {
     es: 'La 4314 se jubiló después de setenta años de servicio. Y todavía hay quien la nombra en el colmado como si siguiera trabajando.',
     en: 'Law 4314 retired after seventy years of service. Yet some people still quote it at the colmado (the corner shop) as if it were on duty.',

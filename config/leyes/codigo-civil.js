@@ -99,6 +99,19 @@ module.exports = {
     es: 'Don Chepe murió en Constanza y dejó una finca de ajo, una casita y tres hijos. Su viuda, Doña Nena, creía que todo pasaba a los hijos y que ella se quedaba en el aire. Una sobrina que trabaja en Bonao le explicó el Código Civil: como estaban casados en comunidad y la finca la compraron juntos, la mitad ya era de ella (artículo 1474), y la otra mitad, la de Don Chepe, se reparte entre los tres hijos por partes iguales (artículo 745). Los hijos se sentaron en la mesa de la cocina con un abogado de Juris y firmaron una partición amigable. Nadie peleó, y el ajo se siguió sembrando.',
     en: 'Don Chepe died in Constanza and left a garlic farm, a small house and three children. His widow, Doña Nena, thought everything went to the children and she was left with nothing. A niece who works in Bonao explained the Civil Code: since they were married under community property and bought the farm together, half was already hers (article 1474), and the other half, Don Chepe\'s, is shared among the three children equally (article 745). The children sat at the kitchen table with a Juris lawyer and signed an amicable partition. Nobody fought, and the garlic kept being planted.',
   },
+  history: [
+    { year: '1884', es: 'El 17 de abril de 1884, por el Decreto 2213, el país adopta como ley el Código Civil francés, traducido y adaptado a la ley dominicana.', en: 'On 17 April 1884, by Decree 2213, the country adopts the French Civil Code as law, translated and adapted to Dominican law.' },
+    { year: '1935', es: 'La Ley 935 cambia las reglas de la partición, el reparto de los bienes entre herederos o dueños en común.', en: 'Law 935 changes the rules on partition, the sharing of property among heirs or co-owners.' },
+    { year: '1941', es: 'La Ley 585 cambia las reglas de la prescripción, los plazos después de los cuales se pierde el derecho a reclamar.', en: 'Law 585 changes the rules on prescription, the time limits after which the right to claim is lost.' },
+    { year: '1997', es: 'El Poder Ejecutivo nombra una comisión para revisar y poner al día el código, que ya tenía más de cien años.', en: 'The Executive appoints a commission to review and update the code, which was already more than a hundred years old.' },
+    { year: '2001', es: 'La Ley 189-01 dice que el esposo y la esposa administran juntos los bienes comunes: para vender o hipotecar hace falta la firma de los dos.', en: 'Law 189-01 says husband and wife manage shared property together: selling or mortgaging it needs both signatures.' },
+    { year: '2017', es: 'El Senado estudia un proyecto de Código Civil nuevo que mantiene la raíz francesa; mientras no se apruebe, rige el de 1884 con sus cambios.', en: 'The Senate studies a bill for a new Civil Code that keeps the French roots; until one is passed, the 1884 code with its changes applies.' },
+  ],
+  quiz: [
+    { q: { es: 'Si hago mi testamento a mano, vale aunque no le ponga la fecha.', en: 'If I write my will by hand, it is valid even without a date.' }, true: false, a: { es: 'No. El testamento a mano tiene que estar escrito completo, con la fecha y la firma de quien lo hace. Si falta algo, no vale.', en: 'No. A handwritten will must be written in full, dated and signed by the person making it. If anything is missing, it is not valid.' } },
+    { q: { es: 'Las hijas heredan lo mismo que los hijos varones.', en: 'Daughters inherit the same as sons.' }, true: true, a: { es: 'Sí. Los hijos heredan a sus padres por partes iguales: hembras o varones, mayores o menores, de cualquier matrimonio.', en: 'Yes. Children inherit from their parents in equal shares: girls or boys, older or younger, from any marriage.' } },
+    { q: { es: 'Si me caso sin contrato de bienes, puedo vender la casa común sin la firma de mi pareja.', en: 'If I marry without a property agreement, I can sell our shared house without my spouse’s signature.' }, true: false, a: { es: 'No. Desde la Ley 189-01, para vender o hipotecar un bien común hace falta el consentimiento de los dos esposos.', en: 'No. Since Law 189-01, selling or mortgaging shared property needs the consent of both spouses.' } },
+  ],
   joke: {
     es: 'Dice el viejo en el colmado: "El Código Civil tiene más de dos mil artículos, pero el que más se cumple en el campo es el del cuaderno: lo que no está apuntao, no se cobra."',
     en: 'The old man at the colmado (corner grocery) says: "The Civil Code has more than two thousand articles, but the one most obeyed in the countryside is the notebook rule: if it is not written down, it does not get paid."',
@@ -137,6 +150,8 @@ module.exports = {
   sources: [
     { name: 'Registro Inmobiliario: Código Civil de la República Dominicana, edición de agosto de 2007 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Civil_RD.pdf' },
     { name: 'Registro Inmobiliario: Constitución y códigos (página que enlaza el Código Civil)', url: 'https://ri.gob.do/?page_id=785' },
+    { name: 'Senado, Memoria Histórica: proyecto de Código Civil (considerandos sobre el Decreto 2213 de 1884 y la comisión de 1997)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/5c9bd581-8ee9-4be1-98be-2af3d06c3540/download' },
+    { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 361/2017 sobre el proyecto de Código Civil', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/7c2eca47-b9d5-4c0b-b699-4afb2cb3a1fd/download' },
   ],
   checked: '2026-12-20',
 };

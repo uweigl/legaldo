@@ -88,6 +88,7 @@ function build(L) {
     // What the law gives a person and what it asks of them, one line each, read as a short list
     const lines = (xs) => xs.map((x) => '• ' + L(x)).join('\n');
     if (l.rights && l.rights.length) docs.push({ q: L({ es: '¿Qué derechos me da la ', en: 'What rights does the ' }) + name + L({ es: '? ¿Qué me toca?', en: ' give me? What am I entitled to?' }), a: lines(l.rights), k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link });
+    if (l.history && l.history.length) docs.push({ q: L({ es: '¿Cuál es la historia de la ', en: 'What is the history of the ' }) + name + L({ es: '? ¿De dónde viene?', en: '? Where does it come from?' }), a: l.history.map((h) => '• ' + h.year + ': ' + L(h)).join('\n'), k: name, u: '/leyes/' + l.id + '#historia', lw: 1, sv: null, l: link });
     if (l.duties && l.duties.length) docs.push({ q: L({ es: '¿Qué me obliga la ', en: 'What does the ' }) + name + L({ es: '? ¿Qué tengo que hacer?', en: ' require of me? What must I do?' }), a: lines(l.duties), k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link });
     l.faq.forEach((f) => docs.push({ q: L(f.q) + ' · ' + name, a: L(f.a).split(/\n\s*\n/)[0], k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link }));
   });
