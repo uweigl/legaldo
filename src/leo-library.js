@@ -81,6 +81,7 @@ function build(L) {
     l: [{ u: '/guias/' + g.id, t: L(g.title) }] })));
   // The law library (/leyes): what each law is about, and the questions its page answers. Repealed laws are left
   // out, so Leo never answers from a law that no longer applies. Their own pool (lw), tried after the guides.
+  const shownText = require('./routes/laws').shown;
   require('../config/leyes').laws.filter((l) => l.status.code !== 'derogada').forEach((l) => {
     const name = (l.kind === 'ley' && l.number ? L({ es: 'Ley', en: 'Law', de: 'Gesetz' }) + ' ' + l.number + ' · ' : '') + L(l.short);
     const link = [{ u: '/leyes/' + l.id, t: name }];
@@ -90,6 +91,10 @@ function build(L) {
     if (l.rights && l.rights.length) docs.push({ q: L({ es: '¿Qué derechos me da la ', en: 'What rights does the ' }) + name + L({ es: '? ¿Qué me toca?', en: ' give me? What am I entitled to?' }), a: lines(l.rights), k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link });
     if (l.history && l.history.length) docs.push({ q: L({ es: '¿Cuál es la historia de la ', en: 'What is the history of the ' }) + name + L({ es: '? ¿De dónde viene?', en: '? Where does it come from?' }), a: l.history.map((h) => '• ' + h.year + ': ' + L(h)).join('\n'), k: name, u: '/leyes/' + l.id + '#historia', lw: 1, sv: null, l: link });
     if (l.duties && l.duties.length) docs.push({ q: L({ es: '¿Qué me obliga la ', en: 'What does the ' }) + name + L({ es: '? ¿Qué tengo que hacer?', en: ' require of me? What must I do?' }), a: lines(l.duties), k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link });
+    // Where to read the law word for word: only when its official text is shown on the site
+    if (shownText(l)) docs.push({ q: L({ es: '¿Dónde leo el texto completo de la ', en: 'Where can I read the full text of the ' }) + name + L({ es: '? ¿Qué dice la ley palabra por palabra?', en: '? What does the law say word for word?' }),
+      a: L({ es: 'El texto completo está en Juris, tal como lo publica ', en: 'The full text is on Juris, as published by ' }) + l.fulltext.name + L({ es: '. Al lado está la explicación fácil.', en: '. The plain-words explanation is right beside it.' }),
+      k: name, u: '/leyes/' + l.id + '/texto', lw: 1, sv: null, l: [{ u: '/leyes/' + l.id + '/texto', t: L({ es: 'Texto completo', en: 'Full text' }) + ' · ' + name }] });
     l.faq.forEach((f) => docs.push({ q: L(f.q) + ' · ' + name, a: L(f.a).split(/\n\s*\n/)[0], k: name, u: '/leyes/' + l.id, lw: 1, sv: (l.services || [])[0] || null, l: link }));
   });
   return docs;

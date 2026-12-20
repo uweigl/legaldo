@@ -162,4 +162,4 @@ r.get('/leyes/:id', (req, res) => {
 // Built on each call: a text a lawyer releases joins the sitemap at once
 const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`), ...leyes.laws.filter((l) => fullText(l)).map((l) => `/leyes/${l.id}/texto`)];
 const forget = (id) => textCache.delete(id);
-module.exports = { router: r, paths, label, search, fullText, rawText, review, forget, TEXT_DIR };
+module.exports = { router: r, paths, label, search, shown, fullText, rawText, review, forget, TEXT_DIR };

@@ -73,6 +73,8 @@ test('leo finds the written answer to common questions, asked in other words', (
   const d = rank('¿qué derechos me da el código de trabajo?', laws(es)).doc;
   assert.match(d.u, /^\/leyes\/ley-16-92/);
   assert.match(d.a, /^• /);
+  // where to read the law word for word
+  assert.match(rank('¿dónde leo el texto completo de la ley de alquileres?', laws(es)).doc.u, /^\/leyes\/ley-85-25[^/]*\/texto$/);
 });
 
 test('leo does not answer what he has not got written, and the most specific word decides', () => {
