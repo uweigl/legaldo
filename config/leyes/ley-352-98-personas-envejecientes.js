@@ -1,0 +1,119 @@
+// Ley núm. 352-98 sobre Protección de la Persona Envejeciente. Sources at the end (Senado: expediente with the approved text and promulgation letter).
+module.exports = {
+  id: 'ley-352-98-personas-envejecientes',
+  number: '352-98',
+  kind: 'ley',
+  short: { es: 'Ley de protección de la persona envejeciente', en: 'Older Persons Protection Act' },
+  official: 'Ley núm. 352-98 sobre Protección de la Persona Envejeciente',
+  date: '1998-08-15',
+  gaceta: null,
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Vigente. En el Congreso ha habido proyectos para reformarla y llamarla "Ley de Protección a la Persona Adulta Mayor", pero no se ha encontrado una ley nueva aprobada.',
+      en: 'In force. Congress has seen bills to reform it and rename it the "Older Adult Protection Act", but no new law has been found to have passed.',
+    },
+  },
+  topic: 'familia',
+  art: 'familia',
+  summary: {
+    es: 'La Ley 352-98 de envejecientes explicada fácil: el carnet, los descuentos, el derecho a vivir con la familia, la pensión alimenticia y las denuncias.',
+    en: 'Law 352-98 on older persons made simple: the card, the discounts, the right to live with family, maintenance from relatives and complaints.',
+  },
+  intro: {
+    es: 'La Ley 352-98 protege a las personas envejecientes, o sea, a los mayores de 65 años. Les da derechos frente a la familia, el Estado y los negocios, y un carnet con descuentos en pasajes, clínicas y otras cosas. Crea además el consejo del Estado que vela por ellos y vigila los hogares de ancianos.',
+    en: 'Law 352-98 protects older persons, meaning people over 65. It gives them rights towards their family, the State and businesses, and a card with discounts on fares, clinics and other things. It also creates the State council that looks after them and inspects care homes.',
+  },
+  parts: [
+    {
+      h: { es: '¿Quién es envejeciente para esta ley?', en: 'Who counts as an older person under this law?' },
+      p: {
+        es: 'Para la ley, envejeciente es la persona de más de 65 años. También puede serlo alguien más joven si ya está pasando por el proceso de envejecimiento, por ejemplo por una enfermedad que lo desgastó antes de tiempo.\n\nLa ley crea el Consejo Nacional de la Persona Envejeciente, unido a la que entonces era la Secretaría de Salud Pública (hoy Ministerio de Salud). Ese consejo es el que da el carnet, recibe las denuncias y vigila los hogares y centros donde cuidan a los mayores.',
+        en: 'Under the law, an older person is someone over 65. Someone younger can also qualify if they are already going through the ageing process, for example because of an illness that wore them down early.\n\nThe law creates the National Council for Older Persons, attached to what was then the Public Health Secretariat (today the Ministry of Health). That council issues the card, receives complaints and inspects the homes and centres where older people are cared for.',
+      },
+    },
+    {
+      h: { es: 'El carnet y los descuentos', en: 'The card and the discounts' },
+      p: {
+        es: 'El consejo da un carnet de exoneración después de un estudio de su situación económica. El carnet dura cinco años y no se presta ni se pasa a otra persona. Con él, el dominicano mayor de 65 años tiene, entre otros: 30 % menos en espectáculos; 30 % menos en las guaguas de un pueblo a otro; 20 % menos en carros públicos, menos de 6 a 9 de la mañana y de 4 a 6 de la tarde; 15 % menos en clínicas y hospitales privados; y 10 % menos en consultas médicas privadas.\n\nTambién tiene un punto menos de interés en el préstamo para su propia casa, estudios gratis en escuelas del Estado y una ventanilla preferencial en oficinas públicas y bancos.',
+        en: 'The council issues an exemption card after a study of your financial situation. The card lasts five years and cannot be lent or passed to anyone else. With it, a Dominican over 65 gets, among other things: 30% off shows and events; 30% off buses between towns; 20% off shared taxis (carros públicos), except from 6 to 9 in the morning and from 4 to 6 in the afternoon; 15% off private clinics and hospitals; and 10% off private medical consultations.\n\nThey also get one percentage point less interest on the loan for their own home, free tuition at State schools and a priority window in public offices and banks.',
+      },
+      art: 'dinero',
+    },
+    {
+      h: { es: 'El derecho a vivir con la familia', en: 'The right to live with family' },
+      p: {
+        es: 'La persona envejeciente tiene derecho a quedarse con su familia. La ley pone un orden: primero los hijos, y después los nietos o los hermanos. No es un favor: es un derecho.\n\nTambién tiene derecho a una pensión alimenticia de sus parientes. Una pensión alimenticia es una ayuda en dinero para comer, vestirse, curarse y vivir. Si el viejo crió a los hijos, la ley dice que ahora les toca a ellos. Si un hijo se hace el loco, se puede reclamar.',
+        en: 'An older person has the right to stay with their family. The law sets an order: first the children, and then the grandchildren or the siblings. It is not a favour: it is a right.\n\nThey also have the right to maintenance (pensión alimenticia) from their relatives. Maintenance is money to cover food, clothing, health care and living. If the parent raised the children, the law says it is now their turn. If a son or daughter looks the other way, it can be claimed.',
+      },
+      art: 'familia',
+    },
+    {
+      h: { es: 'Respeto en la calle, el trabajo y la policía', en: 'Respect in the street, at work and with the police' },
+      p: {
+        es: 'La persona mayor tiene derecho a ser atendida primero y a tener asiento preferencial. Tiene derecho a trabajar si puede y quiere, y la ley habla de su derecho a vivienda y medicinas.\n\nSi la policía detiene a una persona envejeciente, debe avisar a la familia dentro de 24 horas. Y a nadie mayor se le puede detener solo por no tener casa: estar sin techo no es un delito.',
+        en: 'An older person has the right to be served first and to a priority seat. They have the right to work if they can and want to, and the law speaks of their right to housing and medicines.\n\nIf the police detain an older person, they must tell the family within 24 hours. And no older person may be detained just for having no home: being homeless is not a crime.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: 'Hogares de ancianos: permiso y visitas', en: 'Care homes: licence and inspections' },
+      p: {
+        es: 'Un hogar o centro que cuide a personas mayores necesita una autorización, que se renueva cada cinco años. El consejo debe inspeccionarlo por lo menos dos veces al año.\n\nSi un centro falla, la ley permite amonestarlo (darle un aviso), suspenderlo o cerrarlo. A los cuidadores que discriminan o maltratan se les da un aviso por escrito. Si la institución no está de acuerdo con una decisión del consejo, tiene 5 días laborables para recurrirla, o sea, para pedir que la revisen.',
+        en: 'A home or centre that cares for older people needs an authorisation, renewed every five years. The council must inspect it at least twice a year.\n\nIf a centre fails, the law allows a warning, a suspension or closure. Carers who discriminate or mistreat get a written warning. If the institution disagrees with a council decision, it has 5 working days to appeal, that is, to ask for it to be reviewed.',
+      },
+      art: 'salud',
+    },
+    {
+      h: { es: 'Cualquiera puede denunciar', en: 'Anyone can report' },
+      p: {
+        es: 'Si usted ve que a una persona mayor la maltratan, la abandonan o le quitan lo suyo, cualquier persona puede denunciarlo ante el consejo. No hace falta ser familia.\n\nLa ley también declara el 1 de octubre Día Nacional del Envejeciente. Y dice de dónde sale el dinero para todo esto: una parte del presupuesto de Salud, una parte del de los ayuntamientos para salud, y el 1 % de los primeros premios de la lotería.',
+        en: 'If you see an older person being mistreated, abandoned or stripped of what is theirs, anyone can report it to the council. You do not need to be family.\n\nThe law also declares 1 October National Day of Older Persons. And it says where the money for all this comes from: a share of the Health budget, a share of the town halls\' health budgets, and 1% of the lottery\'s first prizes.',
+      },
+    },
+  ],
+  story: {
+    es: 'Don Pancho tiene 74 años y vive solo en un campo de Monte Plata desde que enviudó. Va al médico a la capital cada mes y el pasaje se le come la pensión. Su nieta le dice que con el carnet del consejo de envejecientes tiene descuento en la guagua entre pueblos y en la consulta privada. Don Pancho hace el estudio, saca el carnet y ahora lo enseña con orgullo al chofer. La nieta también le recuerda que sus hijos le deben ayuda: la ley les pide una pensión alimenticia para él. Un hijo que vive en Santiago no aporta nada. Don Pancho no quiere pleito, pero acepta que un abogado de Juris le escriba al hijo para ponerse de acuerdo por las buenas.',
+    en: 'Don Pancho is 74 and has lived alone in the countryside of Monte Plata since he was widowed. He sees a doctor in the capital every month and the fare eats up his pension. His granddaughter tells him that with the older persons council\'s card he gets a discount on buses between towns and on private consultations. Don Pancho does the assessment, gets the card and now shows it proudly to the driver. His granddaughter also reminds him that his children owe him support: the law asks them for maintenance for him. One son who lives in Santiago contributes nothing. Don Pancho does not want a fight, but he agrees to let a Juris lawyer write to his son to reach an agreement amicably.',
+  },
+  joke: {
+    es: 'Don Pancho enseña el carnet de envejeciente en la guagua, en la clínica y en el colmado. En el colmado no le dan descuento, pero dice que así por lo menos le respetan el turno en el dominó.',
+    en: 'Don Pancho shows his older persons\' card on the bus, at the clinic and at the colmado (corner shop). The colmado gives no discount, but he says at least that way they respect his turn at dominoes.',
+  },
+  articles: [
+    { n: '1', es: 'Envejeciente es la persona mayor de 65 años, o más joven si ya pasa por el proceso de envejecimiento.', en: 'An older person is someone over 65, or younger if already going through the ageing process.' },
+    { n: '2', es: 'El consejo da un carnet de exoneración tras un estudio socioeconómico; dura cinco años y no se puede transferir.', en: 'The council issues an exemption card after a socio-economic study; it lasts five years and cannot be transferred.' },
+    { n: '3', es: 'Derecho a permanecer con la familia: primero los hijos, luego los nietos o hermanos.', en: 'Right to remain with the family: first the children, then grandchildren or siblings.' },
+    { n: '5', es: 'La policía debe avisar a la familia de una detención dentro de 24 horas.', en: 'The police must notify the family of a detention within 24 hours.' },
+    { n: '13', es: 'Derecho a una pensión alimenticia de sus parientes.', en: 'Right to maintenance from relatives.' },
+    { n: '14', es: 'No se puede detener a una persona mayor solo por no tener hogar.', en: 'An older person may not be detained solely for being homeless.' },
+    { n: '44', es: 'El 1 de octubre es el Día Nacional del Envejeciente.', en: '1 October is National Day of Older Persons.' },
+    { n: '46', es: 'Descuentos con el carnet: 30 % en espectáculos y guaguas interurbanas, 20 % en carros públicos fuera de horas pico, 15 % en clínicas privadas, 10 % en consultas privadas, y otros beneficios.', en: 'Card discounts: 30% on events and intercity buses, 20% on shared taxis outside rush hours, 15% at private clinics, 10% on private consultations, and other benefits.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué descuentos tienen los envejecientes en República Dominicana?', en: 'What discounts do older people get in the Dominican Republic?' },
+      a: { es: 'Con el carnet del consejo, el dominicano mayor de 65 años tiene 30 % en espectáculos y en guaguas entre pueblos, 20 % en carros públicos fuera de las horas pico, 15 % en clínicas y hospitales privados, 10 % en consultas privadas, un punto menos de interés en el préstamo de su casa, estudios gratis en escuelas del Estado y ventanilla preferencial.', en: 'With the council\'s card, a Dominican over 65 gets 30% off events and buses between towns, 20% off shared taxis outside rush hours, 15% off private clinics and hospitals, 10% off private consultations, one point less interest on their home loan, free tuition at State schools and a priority window.' },
+    },
+    {
+      q: { es: '¿Los hijos están obligados a mantener a sus padres mayores?', en: 'Must children support their elderly parents?' },
+      a: { es: 'La Ley 352-98 dice que la persona envejeciente tiene derecho a una pensión alimenticia de sus parientes y derecho a permanecer con su familia, primero con los hijos. Si no hay acuerdo, se puede reclamar.', en: 'Law 352-98 says an older person has the right to maintenance from relatives and the right to remain with their family, first with the children. If there is no agreement, it can be claimed.' },
+    },
+    {
+      q: { es: '¿Cuánto dura el carnet de envejeciente?', en: 'How long does the older persons\' card last?' },
+      a: { es: 'Cinco años. Lo da el consejo después de un estudio de su situación económica, y no se puede pasar a otra persona.', en: 'Five years. The council issues it after a study of your financial situation, and it cannot be passed to anyone else.' },
+    },
+    {
+      q: { es: '¿Dónde denuncio el maltrato a una persona mayor?', en: 'Where do I report abuse of an older person?' },
+      a: { es: 'Cualquier persona puede denunciarlo ante el Consejo Nacional de la Persona Envejeciente. Si hay un peligro inmediato, llame también a la policía o al 9-1-1.', en: 'Anyone can report it to the National Council for Older Persons. If there is immediate danger, also call the police or 9-1-1.' },
+    },
+  ],
+  services: ['adultos-mayores', 'planificacion-mayores', 'tutela'],
+  related: ['ley-87-01-seguridad-social', 'ley-42-01-salud', 'ley-171-07-jubilados-y-rentistas', 'constitucion-dominicana'],
+  sources: [
+    { name: 'Senado de la República: Expediente 2269, Ley núm. 352-98 sobre Protección de la Persona Envejeciente, texto aprobado y comunicación de promulgación (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/32113104-a04e-4702-a11a-2cd20b0b5344/download' },
+    { name: 'Senado de la República: DETEREL 400/2021 sobre el proyecto de Ley de Protección a la Persona Adulta Mayor (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/91323333-8366-4651-b591-fbe2e1ec7cc8/download' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 352-98 del 15 de agosto de 1998 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
+  ],
+  checked: '2026-12-20',
+};

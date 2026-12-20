@@ -1,0 +1,114 @@
+// Ley núm. 135-11 sobre VIH y SIDA. Sources at the end (Senado: final text approved by both chambers; CONAVIHSIDA report).
+module.exports = {
+  id: 'ley-135-11-vih-sida',
+  number: '135-11',
+  kind: 'ley',
+  short: { es: 'Ley de VIH y SIDA', en: 'HIV and AIDS Act' },
+  official: 'Ley núm. 135-11 sobre VIH y SIDA',
+  date: '2011-06-07',
+  gaceta: null,
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Vigente. Derogó la Ley 55-93 y el Decreto 32-01, que regían el antiguo COPRESIDA, y creó el CONAVIHSIDA.',
+      en: 'In force. It repealed Law 55-93 and Decree 32-01, which governed the former COPRESIDA, and created CONAVIHSIDA.',
+    },
+  },
+  topic: 'salud',
+  art: 'salud',
+  summary: {
+    es: 'La Ley 135-11 de VIH y SIDA explicada fácil: la prueba es voluntaria y secreta, nadie lo puede botar del trabajo por el VIH y tiene derecho a tratamiento.',
+    en: 'Law 135-11 on HIV and AIDS made simple: testing is voluntary and confidential, nobody can fire you for HIV and you have a right to treatment.',
+  },
+  intro: {
+    es: 'La Ley 135-11 protege a las personas que viven con VIH o SIDA y busca frenar el virus. Dice que la prueba es voluntaria y que el resultado es secreto, que nadie puede ser discriminado ni despedido por tener el virus, y que el Estado debe dar el tratamiento. También castiga a quien rompa estas reglas.',
+    en: 'Law 135-11 protects people living with HIV or AIDS and aims to stop the virus. It says the test is voluntary and the result confidential, that nobody may be discriminated against or dismissed for having the virus, and that the State must provide treatment. It also punishes those who break these rules.',
+  },
+  parts: [
+    {
+      h: { es: 'Su resultado es suyo: la prueba es voluntaria y secreta', en: 'Your result is yours: the test is voluntary and confidential' },
+      p: {
+        es: 'La regla general es que la prueba del VIH es voluntaria y se hace con su permiso por escrito. El resultado es confidencial, o sea, secreto: no se le dice a nadie sin su permiso, y usted no tiene que contárselo a su jefe.\n\nHay pocos casos en que la prueba es obligatoria: cuando un juez la ordena en un caso penal, cuando alguien dona sangre u órganos, y en el embarazo. Para menores de 15 años se necesita el permiso de los padres; los jóvenes de 16 a 18 años pueden pedir la prueba ellos mismos. Quien revele el resultado sin permiso puede pagar una multa de no menos de 10 salarios mínimos.',
+        en: 'The general rule is that the HIV test is voluntary and done with your written consent. The result is confidential, that is, secret: nobody is told without your permission, and you do not have to tell your employer.\n\nThere are a few cases where testing is compulsory: when a judge orders it in a criminal case, when someone donates blood or organs, and during pregnancy. Under-15s need their parents\' consent; young people aged 16 to 18 can ask for the test themselves. Anyone who discloses a result without permission can be fined no less than 10 minimum wages.',
+      },
+    },
+    {
+      h: { es: 'En el trabajo: no le pueden exigir la prueba ni botarlo', en: 'At work: no test can be demanded and no dismissal' },
+      p: {
+        es: 'Un patrón no le puede pedir la prueba del VIH para contratarlo, para dejarlo en el puesto ni para subirlo de puesto. Exigirla en una empresa privada se castiga con una multa de 25 a 50 salarios mínimos.\n\nSi a usted lo despiden o le hacen desahucio (le terminan el contrato) por tener VIH, la ley dice que eso es nulo, o sea, que no vale. Un despido por VIH se castiga con una multa de no menos de 100 salarios mínimos; usted puede volver al trabajo si quiere, y además le pagan un año de salario mínimo. También tiene derecho a pedir un cambio de ambiente de trabajo si su salud lo necesita.',
+        en: 'An employer may not ask for an HIV test to hire you, to keep you in your job or to promote you. Demanding it in a private company is punished with a fine of 25 to 50 minimum wages.\n\nIf you are dismissed or given notice (your contract ended) because you have HIV, the law says it is null, that is, it does not count. A dismissal because of HIV is punished with a fine of no less than 100 minimum wages; you can return to work if you want, and you are also paid one year of minimum wage. You also have the right to ask for a change of work environment if your health requires it.',
+      },
+      art: 'trabajo',
+    },
+    {
+      h: { es: 'Nadie lo puede discriminar', en: 'Nobody may discriminate against you' },
+      p: {
+        es: 'La ley vale para todo el que vive en el país, sin importar quién sea, y protege también a los extranjeros. Nadie puede ser discriminado por tener VIH: ni en la escuela, ni en el hospital, ni en el barrio. Las escuelas no pueden exigir la prueba, y a una persona con VIH no se le puede aislar.\n\nUn centro de salud o un médico que niegue la atención a alguien por tener VIH puede ser multado. Una persona o una empresa que discrimine también. Si le pasa, usted tiene derecho a ir a la justicia, y esos juicios se hacen a puertas cerradas para cuidar su privacidad.',
+        en: 'The law covers everyone living in the country, whoever they are, and also protects foreigners. Nobody may be discriminated against for having HIV: not at school, not in hospital, not in the neighbourhood. Schools may not require the test, and a person with HIV may not be isolated.\n\nA health centre or doctor who refuses care to someone because of HIV can be fined. So can a person or a company that discriminates. If it happens to you, you have the right to go to court, and those trials are held behind closed doors to protect your privacy.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: 'Tratamiento y prevención', en: 'Treatment and prevention' },
+      p: {
+        es: 'La persona con VIH tiene derecho a una atención completa, incluidos los antirretrovirales, que son las medicinas que mantienen el virus bajo control. La ley dice que el Estado los suministra.\n\nSi usted tuvo un accidente con sangre o sufrió una violación, existe la profilaxis post exposición: un tratamiento para evitar el contagio, que la ley manda dar dentro de 48 horas. No espere: vaya a un centro de salud de inmediato. La ley también pide condones disponibles, por ejemplo dos por cama en hoteles y moteles.',
+        en: 'A person with HIV has the right to full care, including antiretrovirals, the medicines that keep the virus under control. The law says the State supplies them.\n\nIf you had an accident involving blood or suffered a rape, there is post-exposure prophylaxis: a treatment to prevent infection, which the law requires to be given within 48 hours. Do not wait: go to a health centre at once. The law also requires condoms to be available, for example two per bed in hotels and motels.',
+      },
+      art: 'salud',
+    },
+    {
+      h: { es: 'Las obligaciones de quien vive con el virus', en: 'The duties of a person living with the virus' },
+      p: {
+        es: 'La ley también pone deberes. Quien sabe que tiene VIH y no se lo dice a su pareja sexual puede ser castigado con 2 a 5 años de reclusión, que es cárcel. Quien transmite el virus a propósito enfrenta una pena de 20 años.\n\nEsto no es para asustar a nadie, sino para cuidar a la pareja. Con tratamiento y con condón, la vida sigue. Si tiene dudas sobre qué le toca hacer, hable en confianza con su médico o con un abogado de Juris.',
+        en: 'The law also sets duties. Someone who knows they have HIV and does not tell their sexual partner can be punished with 2 to 5 years of imprisonment. Someone who transmits the virus on purpose faces a sentence of 20 years.\n\nThis is not meant to frighten anyone but to protect partners. With treatment and condoms, life goes on. If you are unsure what you need to do, speak in confidence with your doctor or with a Juris lawyer.',
+      },
+    },
+    {
+      h: { es: 'El CONAVIHSIDA', en: 'CONAVIHSIDA' },
+      p: {
+        es: 'La ley crea el Consejo Nacional para el VIH y el SIDA, CONAVIHSIDA, unido al Ministerio de Salud. Ese consejo coordina la respuesta del país al virus. Reemplazó al antiguo COPRESIDA, que había creado la Ley 55-93.\n\nEl Ministerio de Salud es el que pone las sanciones administrativas, como las multas a clínicas y centros. Los casos de cárcel van ante los tribunales.',
+        en: 'The law creates the National Council for HIV and AIDS, CONAVIHSIDA, attached to the Ministry of Health. That council coordinates the country\'s response to the virus. It replaced the former COPRESIDA, which Law 55-93 had created.\n\nThe Ministry of Health imposes the administrative sanctions, such as fines on clinics and centres. Cases involving prison go before the courts.',
+      },
+    },
+  ],
+  story: {
+    es: 'Wilson trabaja en un hotel de Bávaro. En una consulta de rutina se enteró de que tiene VIH y empezó su tratamiento. Meses después, alguien en recursos humanos le dijo que la empresa quería "chequeos de sangre para todo el personal". Wilson se asustó, pero una consejera del centro de salud le explicó que la Ley 135-11 no permite pedir la prueba del VIH para mantener el puesto, que su resultado es secreto y que no tiene que contárselo al jefe. También le dijo que, si lo botaran por eso, el despido sería nulo. Wilson guardó el mensaje que le mandaron y pidió orientación a un abogado de Juris, en confianza. Sigue trabajando y tomando sus medicinas, y nadie en el hotel tiene por qué saber más.',
+    en: 'Wilson works at a hotel in Bávaro. At a routine check-up he learned he has HIV and started treatment. Months later, someone in human resources told him the company wanted "blood checks for all staff". Wilson was scared, but a counsellor at the health centre explained that Law 135-11 does not allow an HIV test to be demanded to keep a job, that his result is confidential and that he does not have to tell his employer. She also told him that if he were fired for it, the dismissal would be null. Wilson kept the message they sent him and asked a Juris lawyer for advice, in confidence. He is still working and taking his medicines, and nobody at the hotel needs to know more.',
+  },
+  joke: null,
+  articles: [
+    { n: '6', es: 'Derecho al trabajo; el empleador no puede exigir la prueba del VIH para contratar, mantener o ascender.', en: 'Right to work; the employer may not demand an HIV test to hire, keep or promote.' },
+    { n: '9', es: 'El despido por causa del VIH es nulo.', en: 'Dismissal because of HIV is null.' },
+    { n: '13', es: 'Confidencialidad; no hay obligación de informar al empleador.', en: 'Confidentiality; there is no duty to inform the employer.' },
+    { n: '21', es: 'Crea el CONAVIHSIDA, adscrito al Ministerio de Salud.', en: 'Creates CONAVIHSIDA, attached to the Ministry of Health.' },
+    { n: '51', es: 'La prueba es voluntaria y requiere consentimiento escrito.', en: 'Testing is voluntary and requires written consent.' },
+    { n: '59', es: 'Profilaxis post exposición dentro de 48 horas en caso de accidente o violación.', en: 'Post-exposure prophylaxis within 48 hours after an accident or rape.' },
+    { n: '78', es: 'No informar a la pareja sexual: de 2 a 5 años de reclusión.', en: 'Failing to inform a sexual partner: 2 to 5 years of imprisonment.' },
+    { n: '90', es: 'Despido por VIH: multa de no menos de 100 salarios mínimos, reintegro si se desea y un año de salario mínimo al trabajador.', en: 'Dismissal for HIV: fine of no less than 100 minimum wages, reinstatement if wanted and one year of minimum wage to the worker.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Me pueden pedir la prueba del VIH para un trabajo en República Dominicana?', en: 'Can an employer ask me for an HIV test in the Dominican Republic?' },
+      a: { es: 'No. La Ley 135-11 prohíbe exigir la prueba para contratar, mantener o ascender a una persona. En una empresa privada, exigirla se castiga con una multa de 25 a 50 salarios mínimos.', en: 'No. Law 135-11 forbids demanding the test to hire, keep or promote someone. In a private company, demanding it is punished with a fine of 25 to 50 minimum wages.' },
+    },
+    {
+      q: { es: '¿Me pueden despedir por tener VIH?', en: 'Can I be fired for having HIV?' },
+      a: { es: 'No. El despido o desahucio por VIH es nulo. La ley castiga el despido con una multa de no menos de 100 salarios mínimos, el reintegro si el trabajador lo quiere y el pago de un año de salario mínimo.', en: 'No. Dismissal or termination because of HIV is null. The law punishes dismissal with a fine of no less than 100 minimum wages, reinstatement if the worker wants it and payment of one year of minimum wage.' },
+    },
+    {
+      q: { es: '¿Tengo que decirle a mi jefe que tengo VIH?', en: 'Do I have to tell my employer I have HIV?' },
+      a: { es: 'No. Su resultado es confidencial y la ley dice que no tiene obligación de informarlo al empleador.', en: 'No. Your result is confidential and the law says you have no duty to tell your employer.' },
+    },
+    {
+      q: { es: '¿Qué hago si tuve una exposición al VIH?', en: 'What should I do after a possible HIV exposure?' },
+      a: { es: 'Vaya a un centro de salud de inmediato. La ley manda dar la profilaxis post exposición dentro de 48 horas en casos de accidente o violación.', en: 'Go to a health centre at once. The law requires post-exposure prophylaxis to be given within 48 hours after an accident or rape.' },
+    },
+  ],
+  services: ['despido-revision', 'acoso-laboral', 'querella', 'negligencia-medica'],
+  related: ['ley-42-01-salud', 'ley-16-92-codigo-de-trabajo', 'ley-87-01-seguridad-social', 'ley-172-13-proteccion-de-datos'],
+  sources: [
+    { name: 'Senado de la República: Ley sobre VIH y SIDA, texto final aprobado por ambas cámaras en mayo de 2011 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/84006752-6115-4649-a60d-8f62ff1d0945/download' },
+    { name: 'Senado de la República: CONAVIHSIDA, Memoria institucional 2019, que cita la Ley 135-11 del 7 de junio de 2011 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/9bd35f46-2a95-4fda-b58c-ea780a0c1cde/download' },
+  ],
+  checked: '2026-12-20',
+};

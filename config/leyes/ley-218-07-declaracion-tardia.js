@@ -1,0 +1,116 @@
+// Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento. Sources at the end. The final text of the law was
+// not reachable from this session (its usual hosts are blocked); its content is taken from the Senate's own records of
+// the bill (the bill and the Justice Committee's report with the changes it approved), and today's rules from Ley 4-23.
+module.exports = {
+  id: 'ley-218-07-declaracion-tardia',
+  number: '218-07',
+  kind: 'ley',
+  short: { es: 'Ley de Amnistía de Declaración Tardía de Nacimiento', en: 'Late Birth Registration Amnesty Law' },
+  official: 'Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento',
+  date: null,
+  gaceta: null,
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Fue una ley de plazo fijo: abrió una amnistía de tres años contados desde su promulgación en 2007, que ya terminó. Ninguna ley la ha derogado de forma expresa, pero hoy la declaración tardía de nacimiento se hace según la Ley 4-23 de Actos del Estado Civil (2023).',
+      en: 'It was a fixed-term law: it opened a three-year amnesty counted from its promulgation in 2007, which has ended. No law has expressly repealed it, but late birth registration is now done under Law 4-23 on Civil Status Records (2023).',
+    },
+  },
+  topic: 'familia',
+  art: 'ninez',
+  summary: {
+    es: 'La Ley 218-07 de amnistía de declaración tardía explicada fácil: qué hizo por los niños sin acta y cómo se declara hoy a quien nunca fue declarado.',
+    en: 'Law 218-07, the late birth registration amnesty, made simple: what it did for children without a birth record and how to register someone today.',
+  },
+  intro: {
+    es: 'En el campo hay muchos niños, y también adultos, que nunca fueron declarados: no tienen acta de nacimiento. Sin acta no hay cédula, y sin cédula cuesta ir a la escuela, cobrar, casarse o votar. En 2007 el Congreso aprobó esta ley para abrir, por un tiempo, un camino más fácil y gratis para declarar a los niños que se habían quedado sin acta.',
+    en: 'In the countryside many children, and adults too, were never registered: they have no birth certificate. Without it there is no cédula (ID card), and without a cédula it is hard to go to school, get paid, marry or vote. In 2007 Congress passed this law to open, for a limited time, an easier and free way to register children who had been left without a birth record.',
+  },
+  parts: [
+    {
+      h: { es: '¿Por qué hizo falta esta ley?', en: 'Why was this law needed?' },
+      p: {
+        es: 'Antes de esta ley, declarar tarde a un niño era un lío. Había que buscar una certificación de que el niño no estaba declarado en ninguna oficialía del lugar, y pasar por el fiscal y por el tribunal. Eso costaba pasajes, días de trabajo y dinero que una familia pobre no tenía.\n\nEl proyecto que presentaron en el Senado decía que casi uno de cada cinco dominicanos menores de 16 años no tenía acta de nacimiento. La ley se llamó amnistía porque daba un plazo de gracia, un tiempo especial para ponerse al día sin tantas trabas.',
+        en: 'Before this law, registering a child late was a headache. You had to get a certificate saying the child was not registered at any registry office in the area, and go through the prosecutor and the court. That meant bus fares, lost work days and money a poor family did not have.\n\nThe bill filed in the Senate said almost one in five Dominicans under 16 had no birth certificate. The law was called an amnesty because it gave a grace period, a special time to catch up without so many hurdles.',
+      },
+    },
+    {
+      h: { es: '¿A quién ayudaba la amnistía?', en: 'Who did the amnesty help?' },
+      p: {
+        es: 'Durante tres años, contados desde que se promulgó la ley en 2007, se podía declarar de forma especial a todo niño o niña de hasta 12 años que nunca había sido declarado.\n\nTambién podían entrar los muchachos de 13 a 16 años, pero con un requisito más: el director de la escuela donde estudiaba el muchacho tenía que ir ante el oficial del estado civil y declarar bajo juramento, y hacía falta una certificación de aprobación del director del distrito escolar de Educación. Los mayores de 16 y los adultos no entraban en la amnistía: seguían el camino normal de la ley de actos del estado civil.',
+        en: 'For three years, counted from the law’s promulgation in 2007, any boy or girl up to 12 who had never been registered could be registered in a special way.\n\nTeenagers from 13 to 16 could also use it, with one more requirement: the director of the youngster’s school had to appear before the registrar and make a sworn statement, and an approval certificate from the Education district director was needed. People over 16 and adults were not covered by the amnesty: they followed the normal route of the civil records law.',
+      },
+      art: 'ninez',
+    },
+    {
+      h: { es: '¿Cómo se declaraba con la amnistía?', en: 'How was a child registered under the amnesty?' },
+      p: {
+        es: 'Se llevaba al niño en persona ante el oficial del estado civil del lugar donde vivía quien lo declaraba. Allí se hacía una declaración jurada de palabra, con testigos que tuvieran cédula. El oficial podía pedir otros papeles para estar seguro, como la tarjeta de vacunas, una constancia de la escuela o la fe de bautismo.\n\nLas actas se anotaban en un libro especial, el Libro de Nacimiento Tardío con Amnistía. No había que ratificarlas en el tribunal, así que la familia podía sacar el acta enseguida, y el acta era gratis. Mentir en esa declaración era un delito, el perjurio, con cárcel y multa.',
+        en: 'The child was taken in person to the registrar of the place where the person declaring lived. There a spoken sworn statement was made, with witnesses who had a cédula. The registrar could ask for other papers to be sure, such as the vaccination card, a school record or the baptism record.\n\nThe records went into a special book, the Late Birth Registration with Amnesty Book. They did not need to be ratified in court, so the family could get the certificate right away, and it was free. Lying in that statement was a crime, perjury, punished with prison and a fine.',
+      },
+    },
+    {
+      h: { es: '¿Y la escuela mientras tanto?', en: 'And school in the meantime?' },
+      p: {
+        es: 'Muchos niños sin acta se quedaban fuera de la escuela. Por eso la comisión de justicia del Senado agregó una regla: Educación debía tomar medidas para inscribir a esos niños de manera provisional en la escuela mientras la familia hacía el trámite de la declaración.\n\nEsa inscripción en la escuela no valía como acta: no probaba el nacimiento, ni quiénes eran los padres, ni la nacionalidad. Era solo para que el muchacho no perdiera clases mientras se arreglaban los papeles.',
+        en: 'Many children without a birth record were kept out of school. So the Senate’s justice committee added a rule: the Education ministry had to take steps to enrol those children provisionally while the family completed the registration.\n\nThat school enrolment did not count as a birth record: it did not prove the birth, who the parents were or nationality. It was only so the child would not miss classes while the papers were sorted out.',
+      },
+      art: 'ideas',
+    },
+    {
+      h: { es: 'La amnistía ya se acabó: ¿qué se hace hoy?', en: 'The amnesty is over: what is done today?' },
+      p: {
+        es: 'El plazo de tres años de esta ley terminó hace tiempo. Pero el derecho a ser declarado no se pierde. Hoy manda la Ley 4-23 de Actos del Estado Civil, de 2023.\n\nCon esa ley, todo nacimiento ocurrido en el país se registra sin costo. Si ya pasaron los 180 días después del parto, la declaración se hace fuera de plazo (tardía): la puede hacer cualquier persona mayor de edad que tenga cédula, y el oficial investiga primero que lo declarado sea verdad. Una buena noticia: las copias del acta no dicen si la declaración fue a tiempo o tardía.',
+        en: 'This law’s three-year window ended long ago. But the right to be registered is never lost. Today the rules are in Law 4-23 on Civil Status Records, of 2023.\n\nUnder that law, every birth in the country is registered free of charge. If more than 180 days have passed since the birth, the registration is made out of time (late): any adult with a cédula can make it, and the registrar first checks that what is declared is true. Good news: copies of the certificate do not say whether the registration was on time or late.',
+      },
+      art: 'familia',
+    },
+    {
+      h: { es: '¿Y si es un adulto que nunca fue declarado?', en: 'What if an adult was never registered?' },
+      p: {
+        es: 'Pasa mucho con gente mayor del campo que usó cédula toda la vida pero nunca tuvo acta. La Ley 4-23 tiene un camino para ellos. Se pide en la oficialía del lugar de nacimiento que dice la cédula, o del lugar donde vive la persona.\n\nSe lleva copia de la cédula vieja o de la actual, la cédula de quien declara (mejor un familiar) y algún papel que confirme quién es la persona, como un acta de matrimonio, el acta de nacimiento de un hijo o la fe de bautismo. La persona tiene que ir en persona. Si los padres murieron, la Junta Central Electoral (JCE) puede autorizar que declare otra persona.',
+        en: 'This happens a lot with older country people who used a cédula all their lives but never had a birth record. Law 4-23 has a route for them. You apply at the registry office of the place of birth shown on the cédula, or where the person lives.\n\nYou bring a copy of the old or current cédula, the cédula of the person declaring (preferably a relative) and some paper confirming who the person is, such as a marriage certificate, a child’s birth certificate or a baptism record. The person must attend in person. If the parents have died, the Junta Central Electoral (JCE, the electoral and civil registry board) can authorise someone else to declare.',
+      },
+      art: 'datos',
+    },
+  ],
+  story: {
+    es: 'Yokasta vive en una loma de Elías Piña y su hijo Wilkin tiene 9 años. Cuando nació, en la casa y con la ayuda de una vecina, nadie lo fue a declarar: la oficialía quedaba lejos y siempre había otra cosa que pagar. En la escuela le dijeron que necesitaba el acta. Yokasta fue a la oficialía del pueblo con su cédula y la de su hermano, que sirvió de declarante. Llevaron la tarjeta de vacunas y una constancia de la escuela. El oficial hizo sus preguntas, revisó los papeles y, después de comprobar los datos, inscribió a Wilkin. Ahora el niño tiene acta, y en ninguna parte dice que fue tardía.',
+    en: 'Yokasta lives on a hillside in Elías Piña and her son Wilkin is 9. When he was born, at home with a neighbour’s help, nobody went to register him: the registry office was far away and there was always something else to pay for. At school they said he needed his birth certificate. Yokasta went to the town registry office with her cédula and her brother’s, who acted as declarant. They took the vaccination card and a school record. The registrar asked his questions, checked the papers and, after verifying the details, registered Wilkin. Now the boy has his certificate, and nowhere does it say it was late.',
+  },
+  joke: {
+    es: 'Dice don Fello en la galería: la frase más cara del campo es "ahorita lo declaro". Ese ahorita se estira más que un chicle y cuando uno viene a ver, el muchacho ya tiene bigote.',
+    en: 'Don Fello says on the porch: the most expensive phrase in the countryside is "ahorita lo declaro" (I will register him in a little while). That little while stretches like chewing gum, and before you know it the boy has a moustache.',
+  },
+  faq: [
+    {
+      q: { es: '¿Todavía está abierta la amnistía de la Ley 218-07?', en: 'Is the Law 218-07 amnesty still open?' },
+      a: { es: 'No. La amnistía duraba tres años desde que se promulgó la ley en 2007. Hoy la declaración tardía se hace con las reglas de la Ley 4-23 de Actos del Estado Civil.', en: 'No. The amnesty lasted three years from the law’s promulgation in 2007. Today late registration follows the rules of Law 4-23 on Civil Status Records.' },
+    },
+    {
+      q: { es: '¿Cuánto cuesta declarar tarde a un niño?', en: 'How much does it cost to register a child late?' },
+      a: { es: 'La Ley 4-23 dice que todo nacimiento ocurrido en el país se registra sin costo alguno en el Registro Civil.', en: 'Law 4-23 says every birth in the country is registered in the Civil Register at no cost.' },
+    },
+    {
+      q: { es: '¿Quién puede hacer una declaración tardía de nacimiento?', en: 'Who can make a late birth registration?' },
+      a: { es: 'Con la Ley 4-23, cualquier persona mayor de edad que tenga su cédula. El oficial del estado civil investiga antes de inscribirla.', en: 'Under Law 4-23, any adult who has a cédula. The registrar investigates before registering it.' },
+    },
+    {
+      q: { es: 'Tengo cédula pero nunca me declararon, ¿qué hago?', en: 'I have a cédula but was never registered: what do I do?' },
+      a: { es: 'Vaya a la oficialía del lugar de nacimiento que dice su cédula o de donde vive, con copia de su cédula, la cédula de quien lo declara (mejor un familiar) y un papel que confirme quién es usted, como la fe de bautismo. Tiene que ir en persona.', en: 'Go to the registry office of the birthplace on your cédula or where you live, with a copy of your cédula, the cédula of the person declaring you (preferably a relative) and a paper confirming who you are, such as a baptism record. You must attend in person.' },
+    },
+    {
+      q: { es: '¿El acta dice que fue una declaración tardía?', en: 'Does the certificate say it was a late registration?' },
+      a: { es: 'No. La Ley 4-23 manda que las copias de las actas no digan si la declaración fue a tiempo o tardía.', en: 'No. Law 4-23 says copies of certificates must not state whether the registration was on time or late.' },
+    },
+  ],
+  services: ['declaracion-tardia', 'actas-civil'],
+  related: ['ley-4-23-actos-del-estado-civil', 'ley-659-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-8-92-cedula'],
+  sources: [
+    { name: 'Senado: informe de la Comisión de Justicia sobre el proyecto de ley de declaración tardía de nacimiento, con los cambios aprobados (2007, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/ac8e078e-237c-4716-ba54-fb82f3f07bea/download' },
+    { name: 'Senado: Proyecto de Ley de Amnistía de Declaración Tardía de Nacimiento (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/e368afe9-3e0b-4439-a947-f95d247aa5b7/download' },
+    { name: 'Senado: informe sobre el proyecto de modificación de la Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento (noviembre de 2007, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/dd465fb1-c262-43c5-857d-3b393423ec51/download' },
+    { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, artículos 69, 71, 73, 89 a 93 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
+  ],
+  checked: '2026-12-20',
+};

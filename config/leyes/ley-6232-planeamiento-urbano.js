@@ -1,0 +1,91 @@
+// Ley núm. 6232 que establece un proceso de planificación urbana (1963). Short page: Ley 368-22 replaced its
+// land-use regime (Tribunal Constitucional, TC/1373/25). Sources at the end.
+module.exports = {
+  id: 'ley-6232-planeamiento-urbano',
+  number: '6232',
+  kind: 'ley',
+  short: { es: 'Ley de Planificación Urbana (oficinas de planeamiento urbano)', en: 'Urban Planning Law (urban planning offices)' },
+  official: 'Ley núm. 6232 que establece un proceso de planificación urbana e introduce modificaciones orgánicas a las instituciones municipales',
+  date: '1963-02-25',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Según el Tribunal Constitucional (sentencia TC/1373/25), la Ley 368-22 de Ordenamiento Territorial sustituye el régimen de usos de suelo que regulaba la Ley 6232. Las oficinas de planeamiento urbano que esta ley creó siguen dando los permisos de uso de suelo.',
+      en: 'According to the Constitutional Court (ruling TC/1373/25), Law 368-22 on Territorial Planning replaces the land-use regime governed by Law 6232. The urban planning offices this law created still grant land-use permits.',
+    },
+  },
+  topic: 'casa',
+  art: 'gobierno',
+  summary: {
+    es: 'La Ley 6232 de 1963 explicada fácil: creó las oficinas de planeamiento urbano de los ayuntamientos. Qué sigue vivo y qué cambió con la Ley 368-22.',
+    en: 'Law 6232 of 1963 made simple: it created town-hall urban planning offices. What still stands and what changed with Law 368-22.',
+  },
+  intro: {
+    es: 'La Ley 6232, del 25 de febrero de 1963, es la que creó las Oficinas de Planeamiento Urbano de los ayuntamientos, esas que revisan sus planos y le dan el permiso de uso de suelo. Durante casi sesenta años fue la base del uso de suelo en los pueblos. Desde 2022, ese régimen lo maneja la Ley 368-22, pero las oficinas siguen ahí.',
+    en: 'Law 6232 of 25 February 1963 created the town halls\' Urban Planning Offices, the ones that review your plans and grant the land-use permit. For almost sixty years it was the basis of land use in Dominican towns. Since 2022 that regime is governed by Law 368-22, but the offices remain.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué hizo esta ley?', en: 'What did this law do?' },
+      p: {
+        es: 'Creó las Oficinas de Planeamiento Urbano (la OPU que usted oye nombrar en el ayuntamiento) como cuerpos técnicos que asesoran y que dependen directamente del síndico, que hoy llamamos alcalde. Su artículo 1 decía que se crearían en los municipios de 50,000 habitantes o más, y por eso, según un informe del Senado de 2019, un alto porcentaje de los ayuntamientos no tenía una.\n\nSu artículo 8, según el Tribunal Constitucional, dice que dar el permiso para edificaciones, construcciones y usos de suelo le corresponde a esas oficinas de planeamiento urbano de las alcaldías.',
+        en: 'It created the Urban Planning Offices (the OPU you hear about at the town hall) as technical advisory bodies answering directly to the síndico, today called the mayor. Its article 1 said they would be created in municipalities of 50,000 inhabitants or more, and so, according to a 2019 Senate report, a high share of town halls had none.\n\nIts article 8, according to the Constitutional Court, gives those mayoral urban planning offices the power to grant permits for buildings, construction and land use.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿Qué parte cambió con la Ley 368-22?', en: 'Which part changed with Law 368-22?' },
+      p: {
+        es: 'En la sentencia TC/1373/25, del 12 de diciembre de 2025, el Tribunal Constitucional dijo dos cosas claras:\n\nPrimero, que la Ley 368-22 de Ordenamiento Territorial sustituye el régimen de usos de suelo que regulaba la Ley 6232. O sea, las reglas sobre cómo se decide el uso de cada terreno ahora salen de la ley nueva y de sus planes.\n\nSegundo, que el permiso de uso de suelo dentro de los municipios sigue a cargo de las oficinas de planeamiento urbano de las alcaldías, y que la Ley 176-07 de los municipios nunca cambió ese mandato del artículo 8. Por eso el Tribunal dejó atrás su criterio anterior y dijo que el Concejo de Regidores no puede dar esos permisos, con efecto hacia el futuro.',
+        en: 'In ruling TC/1373/25 of 12 December 2025, the Constitutional Court said two clear things:\n\nFirst, that Law 368-22 on Territorial Planning replaces the land-use regime governed by Law 6232. That is, the rules on how each plot\'s use is decided now come from the new law and its plans.\n\nSecond, that the land-use permit within municipalities remains with the mayoral urban planning offices, and that Law 176-07 on municipalities never changed that mandate in article 8. So the Court left its earlier view behind and said the Council of Aldermen may not grant those permits, with effect going forward.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: '¿Qué tengo que hacer yo, en la práctica?', en: 'What do I do, in practice?' },
+      p: {
+        es: 'Si va a construir o a cambiar el uso de un local, su primera parada en el pueblo es la Oficina de Planeamiento Urbano del ayuntamiento. Ahí le dicen si lo que usted quiere hacer cabe en esa zona.\n\nDespués viene la licencia de construcción, que hoy da el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) según la Ley 160-21.\n\nSi su municipio es pequeño y no tiene oficina propia, pregunte en el ayuntamiento cómo se tramita: la Ley 368-22 tiene sus propias reglas sobre qué ayuntamientos y distritos municipales pueden manejar el uso de suelo.',
+        en: 'If you are going to build or change the use of premises, your first stop in town is the town hall\'s Urban Planning Office. There they tell you whether what you want fits in that zone.\n\nThen comes the building licence, issued today by the Ministry of Housing, Habitat and Buildings (MIVHED) under Law 160-21.\n\nIf your municipality is small and has no office of its own, ask at the town hall how it is handled: Law 368-22 has its own rules on which town halls and municipal districts may manage land use.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: 'Lo que no sabemos con certeza', en: 'What we cannot confirm' },
+      p: {
+        es: 'No pudimos leer el texto completo de la Ley 6232 en una fuente oficial. Por eso esta página solo explica lo que dicen el Tribunal Constitucional y un informe técnico del Senado sobre ella. Si su caso depende de otro artículo de esta ley, un abogado de Juris puede revisarlo con el texto oficial en la mano. Y recuerde: en el ayuntamiento le pueden decir qué reglas aplican hoy en su municipio.',
+        en: 'We could not read the full text of Law 6232 from an official source. So this page only explains what the Constitutional Court and a Senate technical report say about it. If your case turns on another article of this law, a Juris lawyer can check it against the official text. And remember: the town hall can tell you which rules apply in your municipality today.',
+      },
+    },
+  ],
+  story: {
+    es: 'En Bonao, Yudelka quería convertir la marquesina de su casa en un salón de belleza. Su tía le dijo que fuera donde un regidor conocido. Ella fue mejor a la Oficina de Planeamiento Urbano de la alcaldía, llevó una foto de la casa y un dibujito del salón. Le explicaron qué uso permitía la calle y qué papeles le faltaban. Tardó un chin más de lo que ella quería, pero el día que abrió, el letrero del salón estaba colgado y el papel del ayuntamiento, enmarcado al lado del espejo.',
+    en: 'In Bonao, Yudelka wanted to turn her carport into a beauty salon. Her aunt told her to see an alderman she knew. Instead she went to the mayor\'s Urban Planning Office with a photo of the house and a little sketch of the salon. They explained what use the street allowed and which papers she was missing. It took a chin (a bit) longer than she wanted, but on opening day the salon sign was up and the town-hall paper was framed beside the mirror.',
+  },
+  joke: {
+    es: 'La Ley 6232 es de 1963. Tiene más años que la nevera de la abuela, y como la nevera, todavía hay una parte que funciona.',
+    en: 'Law 6232 dates from 1963. It is older than grandma\'s fridge, and like the fridge, one part of it still works.',
+  },
+  faq: [
+    {
+      q: { es: '¿Qué es la Ley 6232?', en: 'What is Law 6232?' },
+      a: { es: 'Es la ley del 25 de febrero de 1963 que estableció un proceso de planificación urbana y creó las Oficinas de Planeamiento Urbano de los ayuntamientos.', en: 'It is the law of 25 February 1963 that set up an urban planning process and created the town halls\' Urban Planning Offices.' },
+    },
+    {
+      q: { es: '¿Sigue vigente la Ley 6232?', en: 'Is Law 6232 still in force?' },
+      a: { es: 'En parte. El Tribunal Constitucional dijo en la sentencia TC/1373/25 que la Ley 368-22 sustituye el régimen de usos de suelo de la Ley 6232, pero que el permiso de uso de suelo sigue a cargo de las oficinas de planeamiento urbano de las alcaldías.', en: 'In part. The Constitutional Court said in ruling TC/1373/25 that Law 368-22 replaces Law 6232\'s land-use regime, but that the land-use permit remains with the mayoral urban planning offices.' },
+    },
+    {
+      q: { es: '¿Los regidores pueden aprobar un uso de suelo?', en: 'Can the town councillors approve a land use?' },
+      a: { es: 'Según la sentencia TC/1373/25, no: el Concejo de Regidores no es competente para dar permisos de uso de suelo a casos concretos. Ese criterio vale desde esa decisión hacia el futuro.', en: 'Under ruling TC/1373/25, no: the Council of Aldermen is not competent to grant land-use permits in particular cases. That view applies from that decision onwards.' },
+    },
+  ],
+  services: ['municipal', 'licencia-construccion', 'obra-paralizada'],
+  related: ['ley-368-22-ordenamiento-territorial', 'ley-176-07-municipios', 'ley-160-21-vivienda', 'ley-675-urbanizacion-y-ornato'],
+  sources: [
+    { name: 'Tribunal Constitucional: sentencia TC/1373/25, sobre los permisos de uso de suelo y la Ley 6232 (12 de diciembre de 2025)', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc137325' },
+    { name: 'Senado de la República, Memoria Histórica: informe técnico DETEREL 201/2019 sobre el proyecto de ley de trámites ante las Oficinas de Planeamiento Urbano (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/92cc7408-e20d-4b50-adf4-4526ddd202a7/download' },
+    { name: 'Tribunal Constitucional: sentencia TC/0179/26, que aplica el cambio de criterio de la TC/1373/25', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc017926' },
+  ],
+  checked: '2026-12-20',
+};

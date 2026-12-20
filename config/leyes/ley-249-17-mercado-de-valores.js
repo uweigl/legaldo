@@ -1,0 +1,113 @@
+// Ley núm. 249-17, del Mercado de Valores. Sources at the end (DGII copies of Ley 249-17 and Ley 163-21).
+module.exports = {
+  id: 'ley-249-17-mercado-de-valores',
+  number: '249-17',
+  kind: 'ley',
+  short: { es: 'Ley del Mercado de Valores', en: 'Securities Market Law' },
+  official: 'Ley núm. 249-17, del Mercado de Valores de la República Dominicana, que deroga y sustituye la Ley núm. 19-00, del 8 de mayo de 2000',
+  date: '2017-12-19',
+  gaceta: 'G. O. núm. 10900',
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Sigue vigente. Sustituyó a la antigua Ley 19-00 del Mercado de Valores. La Ley núm. 163-21 cambió en 2021 las reglas de impuestos de los fondos de inversión y otros patrimonios autónomos (artículos 330 y 331) y corrigió el título de la ley.',
+      en: 'Still in force. It replaced the old Securities Market Law 19-00. Law 163-21 changed in 2021 the tax rules for investment funds and other autonomous estates (articles 330 and 331) and corrected the law\'s title.',
+    },
+  },
+  topic: 'dinero',
+  art: 'dinero',
+  summary: {
+    es: 'La Ley 249-17 del mercado de valores explicada fácil: bonos, acciones y fondos de inversión, quién vigila y cómo cuidar su dinero.',
+    en: 'Law 249-17 on the securities market made simple: bonds, shares and investment funds, who supervises and how to protect your money.',
+  },
+  intro: {
+    es: 'Cuando una empresa o el Estado necesita dinero, puede vender al público bonos, acciones o cuotas de fondos de inversión. A eso se le llama mercado de valores. La Ley 249-17 pone las reglas: quién puede vender esas inversiones, quién vigila (la Superintendencia del Mercado de Valores) y qué derechos tiene usted como inversionista. Su meta, dice la ley, es proteger al público que invierte y que la información sea verdadera, suficiente y a tiempo.',
+    en: 'When a company or the State needs money, it can sell bonds, shares or units of investment funds to the public. That is called the securities market. Law 249-17 sets the rules: who may sell those investments, who supervises (the Superintendency of the Securities Market) and what rights you have as an investor. Its goal, the law says, is to protect the investing public and make sure information is true, sufficient and timely.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es un valor?', en: 'What is a security?' },
+      p: {
+        es: 'Un valor es un papel, hoy casi siempre electrónico, que le da un derecho. Un bono es como prestarle dinero a una empresa o al Estado a cambio de intereses. Una acción lo hace dueño de un pedacito de una empresa. Una cuota de un fondo de inversión lo hace parte de un fondo donde mucha gente junta su dinero y una empresa especializada lo invierte.\n\nCuando esos valores se ofrecen al público en general, se llama oferta pública, y ahí entra esta ley.',
+        en: 'A security is a paper, today almost always electronic, that gives you a right. A bond is like lending money to a company or the State in exchange for interest. A share makes you owner of a small piece of a company. A unit in an investment fund makes you part of a fund where many people pool their money and a specialised company invests it.\n\nWhen those securities are offered to the general public, it is called a public offering, and that is where this law comes in.',
+      },
+    },
+    {
+      h: { es: '¿Quién vigila este mercado?', en: 'Who supervises this market?' },
+      p: {
+        es: 'La Superintendencia del Mercado de Valores (SIMV). Es un organismo autónomo del Estado que regula y fiscaliza a todas las personas y empresas que operan en el mercado de valores. Por encima está el Consejo Nacional del Mercado de Valores, su órgano superior, que formula las políticas del mercado.\n\nLa Superintendencia lleva un Registro abierto al público donde se inscriben las empresas que participan en el mercado y los valores autorizados. Antes de invertir, usted puede revisar en ese Registro si la empresa y el producto están inscritos.',
+        en: 'The Superintendency of the Securities Market (SIMV). It is an autonomous State body that regulates and supervises every person and company working in the securities market. Above it is the National Securities Market Council, its highest body, which sets the market\'s policies.\n\nThe Superintendency keeps a Registry open to the public, where the companies taking part in the market and the authorised securities are entered. Before investing, you can check in that Registry whether the company and the product are registered.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿Cualquiera puede venderme una inversión?', en: 'Can anyone sell me an investment?' },
+      p: {
+        es: 'No. Solo la Superintendencia puede autorizar una oferta pública de valores en todo el país. Si alguien anuncia por cualquier medio, redes sociales incluidas, una inversión que parece oferta pública sin estar autorizada, la Superintendencia puede intervenir y ordenar que se suspenda de inmediato, además de otras acciones civiles y penales.\n\nY comprar o vender valores por cuenta de otros, o poner en contacto al que vende con el que compra, es trabajo exclusivo de los intermediarios de valores autorizados, los llamados puestos de bolsa. Si el que le ofrece "ganancias seguras" no está inscrito, eso es una señal de alarma.',
+        en: 'No. Only the Superintendency can authorise a public offering of securities anywhere in the country. If someone advertises, by any means including social media, an investment that looks like a public offering without authorisation, the Superintendency can step in and order it suspended immediately, besides other civil and criminal actions.\n\nAnd buying or selling securities for others, or bringing seller and buyer together, is the exclusive work of authorised securities intermediaries, known as brokerage firms (puestos de bolsa). If whoever offers you "guaranteed profits" is not registered, that is a warning sign.',
+      },
+    },
+    {
+      h: { es: '¿La autorización garantiza que voy a ganar?', en: 'Does authorisation guarantee I will make money?' },
+      p: {
+        es: 'No, y la ley lo dice claro. Que la Superintendencia autorice una oferta e inscriba un valor no quiere decir que certifique que la empresa es solvente, ni el precio, ni la ganancia. La información es responsabilidad de quien la presenta. Por eso toda publicidad de emisores e intermediarios tiene que llevar esa advertencia.\n\nLos riesgos de cada emisión deben quedar explicados en el prospecto, que es el documento que describe la inversión. Léalo antes de firmar, o pida que se lo expliquen.',
+        en: 'No, and the law says so plainly. The Superintendency authorising an offering and registering a security does not mean it certifies that the company is solvent, nor the price, nor the return. The information is the responsibility of whoever presents it. That is why all advertising by issuers and intermediaries must carry that warning.\n\nThe risks of each issue must be explained in the prospectus, the document that describes the investment. Read it before signing, or ask someone to explain it.',
+      },
+    },
+    {
+      h: { es: '¿Qué derechos tengo como inversionista?', en: 'What rights do I have as an investor?' },
+      p: {
+        es: 'Entre otros, la ley le da derecho a cobrar lo que representan sus valores según el contrato y el prospecto, a participar con voz y voto en las asambleas de tenedores, y a recibir lo que le toque si el emisor se liquida.\n\nTambién prohíbe la manipulación del mercado, y presume que los directivos, ejecutivos y empleados de las empresas del mercado tienen información privilegiada (datos que el público todavía no conoce), por lo que deben guardar reserva y no negociar con ella. Para reclamar a la empresa por la información de una oferta pública, la ley da un plazo de cinco años desde que usted conoció esa información.',
+        en: 'Among others, the law gives you the right to collect what your securities represent under the contract and prospectus, to take part with voice and vote in holders\' meetings, and to receive your share if the issuer is wound up.\n\nIt also forbids market manipulation, and presumes that directors, executives and employees of market companies have inside information (facts the public does not know yet), so they must keep it confidential and not trade on it. To hold someone responsible for the information in a public offering, the law gives five years from when you learned of that information.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: '¿Qué pasa con quien viola la ley?', en: 'What happens to whoever breaks the law?' },
+      p: {
+        es: 'La Superintendencia puede sancionar. Para las faltas muy graves y graves, la ley fija multas de millones de pesos que se ajustan cada año con la inflación, y puede suspender o limitar sus operaciones por un tiempo. En las muy graves, si el infractor ganó más que la multa máxima, la multa puede ser igual a esa ganancia, y hasta se le puede quitar la autorización para operar.\n\nSi usted cree que un puesto de bolsa, un fondo o una persona no autorizada le hizo perder dinero de forma indebida, guarde todos los papeles y mensajes. Un abogado de Juris puede revisar el caso y decirle qué camino tiene.',
+        en: 'The Superintendency can impose sanctions. For very serious and serious offences, the law sets fines of millions of pesos adjusted every year for inflation, and it can suspend or limit their operations for a time. For very serious ones, if the offender gained more than the maximum fine, the fine can equal that gain, and their licence to operate can even be revoked.\n\nIf you believe a brokerage firm, a fund or an unauthorised person made you lose money improperly, keep all papers and messages. A Juris lawyer can review the case and tell you which path you have.',
+      },
+    },
+  ],
+  story: {
+    es: 'Doña Yolanda vendió una vaca en Monte Plata y quería poner a trabajar ese dinero. Un primo le habló de un "fondo" por WhatsApp que pagaba ganancias enormes cada semana. Su hija le dijo: "Mami, antes de dar un peso, busque si están en el Registro de la Superintendencia". No estaban. En cambio, el fondo que le ofrecieron en un puesto de bolsa sí aparecía, y le entregaron un prospecto que decía claramente que la ganancia no estaba garantizada. Doña Yolanda leyó despacio, preguntó lo que no entendió y decidió con calma. Ahora, cuando alguien le promete hacerla rica en un mes, ella contesta: "Eso solo pasa en las novelas, mi amor".',
+    en: 'Doña Yolanda sold a cow in Monte Plata and wanted to put that money to work. A cousin told her about a "fund" on WhatsApp that paid huge profits every week. Her daughter said: "Mom, before you hand over a peso, check whether they are in the Superintendency\'s Registry." They were not. The fund offered at a brokerage firm, on the other hand, did appear, and she was given a prospectus that said clearly the return was not guaranteed. Doña Yolanda read slowly, asked about what she did not understand and decided calmly. Now, when someone promises to make her rich in a month, she answers: "That only happens in soap operas, sweetheart."',
+  },
+  joke: {
+    es: 'Mi compadre dice que invirtió en "acciones". Resulta que eran acciones de gracias, porque cada vez que le preguntan por la ganancia contesta: "Gracias a Dios estamos vivos".',
+    en: 'My compadre says he invested in "shares". Turns out the only thing he shares is gratitude, because whenever someone asks about his profit he answers: "Thank God we are alive."',
+  },
+  articles: [
+    { n: '1', es: 'Objeto: un mercado de valores ordenado, eficiente y transparente que proteja al público inversionista y reduzca el riesgo para todo el sistema.', en: 'Purpose: an orderly, efficient and transparent securities market that protects the investing public and reduces risk to the whole system.' },
+    { n: '48', es: 'Solo la Superintendencia autoriza ofertas públicas de valores y puede ordenar suspender las que se hagan sin autorización.', en: 'Only the Superintendency authorises public offerings of securities and can order unauthorised ones suspended.' },
+    { n: '53', es: 'La autorización no garantiza la solvencia del emisor ni la ganancia; la publicidad debe decirlo.', en: 'Authorisation does not guarantee the issuer\'s solvency or the return; advertising must say so.' },
+    { n: '155', es: 'La intermediación de valores es exclusiva de los intermediarios de valores autorizados.', en: 'Securities intermediation is exclusive to authorised securities intermediaries.' },
+    { n: '358', es: 'Deroga y sustituye la Ley 19-00 del Mercado de Valores, del 8 de mayo de 2000.', en: 'Repeals and replaces Securities Market Law 19-00 of 8 May 2000.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué ley regula el mercado de valores en República Dominicana?', en: 'Which law regulates the securities market in the Dominican Republic?' },
+      a: { es: 'La Ley 249-17, del 19 de diciembre de 2017, que sustituyó a la Ley 19-00. La Ley 163-21 le hizo cambios en 2021 sobre los impuestos de los fondos y otros patrimonios autónomos.', en: 'Law 249-17 of 19 December 2017, which replaced Law 19-00. Law 163-21 amended it in 2021 regarding taxes on funds and other autonomous estates.' },
+    },
+    {
+      q: { es: '¿Cómo sé si una inversión está autorizada en RD?', en: 'How do I know if an investment is authorised in the DR?' },
+      a: { es: 'Busque a la empresa y al producto en el Registro del Mercado de Valores de la Superintendencia, que está abierto al público. Solo la Superintendencia puede autorizar ofertas públicas de valores.', en: 'Look up the company and the product in the Superintendency\'s Securities Market Registry, which is open to the public. Only the Superintendency can authorise public offerings of securities.' },
+    },
+    {
+      q: { es: '¿Qué es la SIMV?', en: 'What is the SIMV?' },
+      a: { es: 'Es la Superintendencia del Mercado de Valores, el organismo autónomo del Estado que regula y fiscaliza a quienes operan en el mercado de valores y protege a los inversionistas.', en: 'It is the Superintendency of the Securities Market, the autonomous State body that regulates and supervises those working in the securities market and protects investors.' },
+    },
+    {
+      q: { es: '¿Un fondo de inversión autorizado me garantiza ganancias?', en: 'Does an authorised investment fund guarantee me profits?' },
+      a: { es: 'No. La ley dice que la autorización no certifica la solvencia ni la rentabilidad, y que la publicidad debe advertirlo. Los riesgos deben estar explicados en el prospecto.', en: 'No. The law says authorisation does not certify solvency or returns, and advertising must warn of this. The risks must be explained in the prospectus.' },
+    },
+  ],
+  services: ['mercado-valores', 'inversionista-reclamo', 'fraude-inversiones'],
+  related: ['ley-183-02-monetaria-y-financiera', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-479-08-sociedades-comerciales', 'ley-155-17-lavado-de-activos'],
+  sources: [
+    { name: 'DGII: Ley núm. 249-17, del Mercado de Valores (texto con Gaceta Oficial núm. 10900)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/249-17.pdf' },
+    { name: 'DGII: Ley núm. 163-21, que modifica los artículos 330 y 331 de la Ley 249-17', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/163-21.pdf' },
+  ],
+  checked: '2026-12-20',
+};

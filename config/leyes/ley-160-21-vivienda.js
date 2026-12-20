@@ -1,0 +1,130 @@
+// Ley núm. 160-21 que crea el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED). Sources at the end.
+// Article numbers follow the text approved by both chambers (Senate archive, July 2021).
+module.exports = {
+  id: 'ley-160-21-vivienda',
+  number: '160-21',
+  kind: 'ley',
+  short: { es: 'Ley del Ministerio de Vivienda (MIVHED) y licencias de construcción', en: 'Housing Ministry (MIVHED) and Building Permits Law' },
+  official: 'Ley núm. 160-21 que crea el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED)',
+  date: null,
+  gaceta: null,
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Suprimió el Instituto Nacional de la Vivienda (INVI) y la Oficina de Ingenieros Supervisores de Obras del Estado (OISOE), derogó la Ley 5892 de 1962 (que creó el INVI) y la Ley 5150 de 1959 (que creó la Dirección General de Edificaciones), y modificó la Ley 687 de 1982 y la Ley 189-11.',
+      en: 'It abolished the National Housing Institute (INVI) and the Office of Supervising Engineers of State Works (OISOE), repealed Law 5892 of 1962 (which created INVI) and Law 5150 of 1959 (which created the General Directorate of Buildings), and amended Law 687 of 1982 and Law 189-11.',
+    },
+  },
+  topic: 'casa',
+  art: 'casa',
+  summary: {
+    es: 'La Ley 160-21 del Ministerio de Vivienda (MIVHED) explicada fácil: licencia de construcción, inspecciones, normas técnicas y vivienda digna.',
+    en: 'Law 160-21 on the Housing Ministry (MIVHED) made simple: building permits, inspections, technical codes and decent housing.',
+  },
+  intro: {
+    es: 'La Ley 160-21 creó el Ministerio de la Vivienda, Hábitat y Edificaciones, que la gente llama MIVHED. Es la oficina del Gobierno que da las licencias para construir casas y edificios, públicos y privados, que dicta las normas técnicas de construcción y que inspecciona las obras. También se quedó con el trabajo del viejo INVI y de la OISOE, que desaparecieron.',
+    en: 'Law 160-21 created the Ministry of Housing, Habitat and Buildings, known as MIVHED. It is the government office that issues licences to build houses and buildings, public and private, sets the technical building rules and inspects works. It also took over the work of the old INVI and OISOE, which were abolished.',
+  },
+  parts: [
+    {
+      h: { es: '¿Quién me da la licencia para construir?', en: 'Who gives me the licence to build?' },
+      p: {
+        es: 'La ley le da al MIVHED la tarea de emitir las licencias para construir edificaciones públicas y privadas. Dentro del ministerio, el Viceministerio de Normas, Reglamentaciones y Tramitaciones recibe y revisa los proyectos (los planos y papeles de la obra) para aprobarlos y dar la licencia y los permisos. La ley también le pide montar una ventanilla única, para que usted no tenga que andar de oficina en oficina.\n\nLa ley no dice que las casas pequeñas queden fuera: habla de edificaciones públicas y privadas en general. Los detalles de cada trámite están en reglamentos y en las reglas del propio ministerio, así que antes de echar la primera zapata pregunte qué le toca a su obra.',
+        en: 'The law gives MIVHED the job of issuing licences to build public and private buildings. Inside the ministry, the Vice-Ministry of Standards, Regulations and Procedures receives and reviews projects (the plans and papers for the works) to approve them and grant the licence and permits. The law also asks it to set up a one-stop window so you do not have to go from office to office.\n\nThe law does not say small houses are left out: it speaks of public and private buildings in general. The details of each procedure are in regulations and in the ministry\'s own rules, so before pouring the first footing ask what applies to your works.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: '¿Y el ayuntamiento qué pinta?', en: 'And what does the town hall do?' },
+      p: {
+        es: 'Mucho. La misma ley dice que el MIVHED no se encarga de los proyectos de urbanización (cuando se divide un terreno en solares con calles) ni de los permisos de uso de suelo (el papel que dice si en ese lugar se puede construir una casa, un negocio o una fábrica). Esas dos cosas siguen con los ayuntamientos, según la Ley 176-07 de los municipios y otras leyes.\n\nEn la práctica, para construir usted tiene que hablar con los dos: el ayuntamiento, por el uso de suelo, y el MIVHED, por la licencia de construcción. La ley le pide al ministerio definir los pasos para tramitar licencias junto con los gobiernos locales. Según el proyecto, también pueden hacer falta permisos de Medio Ambiente o, en zonas turísticas, de Turismo.',
+        en: 'A lot. The same law says MIVHED does not handle urbanisation projects (dividing land into lots with streets) or land-use permits (the paper saying whether a house, shop or factory may be built in that place). Those two stay with the town halls, under Law 176-07 on municipalities and other laws.\n\nIn practice, to build you must deal with both: the town hall for land use, and MIVHED for the building licence. The law asks the ministry to define the steps for licences together with local governments. Depending on the project, permits from the Environment Ministry or, in tourist areas, from the Tourism Ministry may also be needed.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿Quién revisa que la obra esté bien hecha?', en: 'Who checks that the works are done properly?' },
+      p: {
+        es: 'El Viceministerio de Construcción tiene que inspeccionar las obras para que se hagan según los reglamentos técnicos, las especificaciones y los planos aprobados. También investiga las denuncias por violar las normas de construcción y revisa los diseños y cálculos técnicos de viviendas y edificios, públicos y privados. Además debe verificar que las edificaciones cumplan las reglas de medio ambiente.\n\nSi a su lado están levantando un edificio que usted cree peligroso, o sin licencia, esa es una de las puertas donde se puede quejar. Y si usted es quien construye, una buena noticia: la ley manda a ese viceministerio a dar asistencia técnica a la construcción asistida y progresiva (la casa que se va haciendo por etapas) a quien la pida.',
+        en: 'The Vice-Ministry of Construction must inspect works so they follow the technical regulations, specifications and approved plans. It also investigates complaints about breaches of building rules and reviews the designs and technical calculations of homes and buildings, public and private. It must also check that buildings meet environmental rules.\n\nIf next door someone is putting up a building you think is dangerous, or has no licence, this is one of the doors where you can complain. And if you are the one building, good news: the law tells that vice-ministry to give technical help with assisted and progressive building (the house built in stages) to anyone who asks.',
+      },
+      art: 'seguridad',
+    },
+    {
+      h: { es: 'Las reglas técnicas: el CONARTED y el Código de Construcción', en: 'The technical rules: CONARTED and the Building Code' },
+      p: {
+        es: 'La ley creó el Consejo Nacional de Regulaciones Técnicas para Edificaciones (CONARTED), que depende del MIVHED. Su trabajo es discutir y aprobar los reglamentos técnicos de ingeniería y arquitectura para construir. La ley explica que un reglamento técnico es un conjunto de reglas de cumplimiento obligatorio, basadas en la ciencia, la tecnología y la experiencia. O sea: no son consejos, son reglas.\n\nCon ese sistema, el MIVHED oficializó en 2026 el Código de Construcción de la República Dominicana, por la Resolución 007-2026 del 10 de abril de 2026, aprobado por el CONARTED. Tiene cinco volúmenes, que cubren la seguridad estructural, las cargas, el diseño sísmico (contra terremotos), las cimentaciones y las instalaciones de agua, electricidad y mecánicas, entre otras cosas.',
+        en: 'The law created the National Council of Technical Regulations for Buildings (CONARTED), under MIVHED. Its job is to discuss and approve the engineering and architecture technical regulations for building. The law explains that a technical regulation is a set of mandatory rules based on science, technology and experience. In other words: not advice, rules.\n\nThrough that system, MIVHED made the Building Code of the Dominican Republic official in 2026, by Resolution 007-2026 of 10 April 2026, approved by CONARTED. It has five volumes covering structural safety, loads, seismic (earthquake) design, foundations and water, electrical and mechanical installations, among other things.',
+      },
+      art: 'ideas',
+    },
+    {
+      h: { es: 'Maestros constructores, supervisores y gestores: quién puede firmar', en: 'Master builders, supervisors and agents: who may sign' },
+      p: {
+        es: 'El MIVHED habilita (da permiso para trabajar) a los gestores urbanos, los supervisores técnicos privados, los evaluadores estructurales, los laboratorios de ensayos, los evaluadores de estudios de suelo y los maestros constructores, según los requisitos de los reglamentos.\n\nLa ley crea registros públicos que cualquiera puede consultar: uno de supervisores de construcción, uno de evaluadores estructuralistas y uno de gestores urbanos (las personas que pueden llevar sus planos y solicitudes de licencia). Antes de pagarle a alguien que le promete sacar la licencia, vale la pena ver si está en ese registro.\n\nA quien esté habilitado y falle, el ministerio le puede dar una amonestación escrita, suspenderle la licencia o cancelársela. Usar documentos falsos es causa de suspensión. La persona sancionada puede recurrir según la Ley 107-13.',
+        en: 'MIVHED licenses urban agents, private technical supervisors, structural assessors, testing laboratories, soil-study assessors and master builders, under the requirements set in regulations.\n\nThe law creates public registers anyone can consult: one of construction supervisors, one of structural assessors and one of urban agents (the people who may file your plans and licence applications). Before paying someone who promises to get your licence, it is worth checking that register.\n\nA licensed professional who fails may receive a written warning, a suspension or cancellation of the licence. Using false documents is a ground for suspension. The person sanctioned may appeal under Law 107-13.',
+      },
+    },
+    {
+      h: { es: '¿Qué es una vivienda digna, según esta ley?', en: 'What is decent housing under this law?' },
+      p: {
+        es: 'La ley dice que una vivienda es digna cuando cumple siete cosas: seguridad en la tenencia (que usted esté protegido por la ley, sea dueño, inquilino o de otra forma); servicios como agua potable, luz, baño, drenaje y recogida de basura; un costo que no le impida cubrir lo demás; que sea habitable, que proteja del frío, la lluvia, el calor y de riesgos de la estructura; que sea asequible; que esté en un lugar con acceso a trabajo, salud y escuelas, y no en sitios contaminados; y que respete la cultura de la gente.\n\nTambién reconoce varios tipos: de bajo costo, media, sostenible, social y la vivienda progresiva, que empieza con un núcleo donde se puede vivir y va creciendo con la familia.',
+        en: 'The law says a home is decent when it meets seven points: secure tenure (you are legally protected, whether owner, tenant or otherwise); services such as drinking water, electricity, a bathroom, drainage and rubbish collection; a cost that does not stop you covering other needs; habitability, protecting from cold, rain, heat and structural risks; affordability; a location with access to work, health care and schools, not in contaminated places; and respect for people\'s culture.\n\nIt also recognises several types: low-cost, middle, sustainable, social and progressive housing, which starts with a liveable core and grows with the family.',
+      },
+      art: 'familia',
+    },
+    {
+      h: { es: '¿Qué pasó con el INVI y la OISOE?', en: 'What happened to INVI and OISOE?' },
+      p: {
+        es: 'La ley suprimió el Instituto Nacional de la Vivienda (INVI) y la Oficina de Ingenieros Supervisores de Obras del Estado (OISOE), y pasó sus funciones, sus bienes y sus obras al MIVHED. También pasó al MIVHED lo que hacía la Dirección General de Edificaciones del Ministerio de Obras Públicas.\n\nDesde entonces, cuando una ley o un reglamento viejo dice que Obras Públicas se encarga de construir viviendas y edificaciones públicas, se entiende que habla del MIVHED. Obras Públicas se quedó con carreteras, puentes, caminos vecinales, parques, puertos, aeropuertos y obras parecidas.\n\nSi usted tiene un papel de una casa del INVI o un trámite pendiente con esas oficinas, ahora el lugar para preguntar es el MIVHED.',
+        en: 'The law abolished the National Housing Institute (INVI) and the Office of Supervising Engineers of State Works (OISOE), and moved their functions, assets and works to MIVHED. It also moved to MIVHED what the General Directorate of Buildings of the Public Works Ministry used to do.\n\nSince then, when an old law or regulation says Public Works handles building public housing and buildings, it is read as referring to MIVHED. Public Works kept roads, bridges, rural roads, parks, ports, airports and similar works.\n\nIf you hold a paper for an INVI house or have a pending matter with those offices, the place to ask is now MIVHED.',
+      },
+    },
+  ],
+  story: {
+    es: 'Don Ramón vive en Moca y por fin juntó para echarle el segundo piso a su casa, para la hija que se casa en diciembre. Su compadre le dijo: «Eso no lleva papeles, eso es tuyo». Pero la hija, que trabaja en una oficina en Santiago, buscó la ley y le explicó que el uso de suelo es con el ayuntamiento y la licencia con el MIVHED, y que un supervisor registrado puede revisar si las columnas de abajo aguantan otro piso. Don Ramón refunfuñó por el gasto, pero el ingeniero encontró que las varillas de la primera planta eran muy finas para cargar más. Hicieron el refuerzo primero. Hoy el segundo piso está de pie, y el compadre ya está preguntando por el número del ingeniero.',
+    en: 'Don Ramón lives in Moca and finally saved enough to add a second floor for his daughter, who marries in December. His buddy told him: "That needs no papers, it\'s yours." But the daughter, who works in an office in Santiago, looked up the law and explained that land use goes through the town hall and the licence through MIVHED, and that a registered supervisor could check whether the columns below could carry another floor. Don Ramón grumbled about the cost, but the engineer found the ground-floor rebar was too thin to carry more. They reinforced it first. Today the second floor stands, and the buddy is already asking for the engineer\'s number.',
+  },
+  joke: {
+    es: 'En el campo hay dos tipos de casa: la que se hizo con licencia, y la que se hizo «ahorita le saco los papeles». La segunda lleva veinte años esperando el ahorita.',
+    en: 'In the countryside there are two kinds of house: the one built with a licence, and the one built with "I\'ll get the papers ahorita" (in a little while). The second has been waiting twenty years for ahorita.',
+  },
+  articles: [
+    { n: '12', es: 'Entre las atribuciones del MIVHED: emitir las licencias para la construcción de edificaciones públicas y privadas, emitir los reglamentos técnicos y definir, con los gobiernos locales, los pasos para permisos y licencias.', en: 'MIVHED\'s powers include issuing licences to build public and private buildings, issuing technical regulations and defining, with local governments, the steps for permits and licences.' },
+    { n: '13', es: 'Quedan fuera del MIVHED los proyectos de urbanización y los permisos de uso de suelo, que siguen las ordenanzas de los ayuntamientos según la Ley 176-07.', en: 'Urbanisation projects and land-use permits are outside MIVHED and follow town-hall ordinances under Law 176-07.' },
+    { n: '17', es: 'Requisitos de una vivienda digna: seguridad en la tenencia, servicios, gastos soportables, habitabilidad, asequibilidad, lugar adecuado y adecuación cultural.', en: 'Requirements for decent housing: secure tenure, services, bearable costs, habitability, affordability, suitable location and cultural adequacy.' },
+    { n: '37', es: 'Crea el Consejo Nacional de Regulaciones Técnicas para Edificaciones (CONARTED), dependiente del MIVHED.', en: 'Creates the National Council of Technical Regulations for Buildings (CONARTED), under MIVHED.' },
+    { n: '80', es: 'Sanciones a las personas habilitadas: amonestación escrita, suspensión temporal o definitiva de la licencia de operación, y cancelación de la licencia.', en: 'Sanctions on licensed persons: written warning, temporary or permanent suspension of the operating licence, and cancellation.' },
+    { n: '92', es: 'Suprime el Instituto Nacional de la Vivienda (INVI); el artículo 93 suprime la OISOE.', en: 'Abolishes the National Housing Institute (INVI); article 93 abolishes OISOE.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Dónde se saca la licencia de construcción en República Dominicana?', en: 'Where do you get a building permit in the Dominican Republic?' },
+      a: { es: 'La Ley 160-21 le da al Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) la tarea de emitir las licencias de construcción de edificaciones públicas y privadas. El permiso de uso de suelo, en cambio, lo da el ayuntamiento.', en: 'Law 160-21 gives the Ministry of Housing, Habitat and Buildings (MIVHED) the job of issuing building licences for public and private buildings. The land-use permit, however, comes from the town hall.' },
+    },
+    {
+      q: { es: '¿El MIVHED da el permiso de uso de suelo?', en: 'Does MIVHED issue the land-use permit?' },
+      a: { es: 'No. La ley excluye del MIVHED los permisos de uso de suelo y los proyectos de urbanización; esos se rigen por las ordenanzas de los ayuntamientos, según la Ley 176-07.', en: 'No. The law excludes land-use permits and urbanisation projects from MIVHED; they are governed by town-hall ordinances under Law 176-07.' },
+    },
+    {
+      q: { es: '¿Qué pasó con el INVI?', en: 'What happened to INVI?' },
+      a: { es: 'La Ley 160-21 suprimió el Instituto Nacional de la Vivienda (INVI) y derogó la ley que lo creó. Sus funciones, bienes y obras pasaron al MIVHED.', en: 'Law 160-21 abolished the National Housing Institute (INVI) and repealed the law that created it. Its functions, assets and works passed to MIVHED.' },
+    },
+    {
+      q: { es: '¿Cómo sé si un supervisor o gestor está autorizado?', en: 'How do I know if a supervisor or agent is authorised?' },
+      a: { es: 'La ley crea registros de consulta pública de supervisores de construcción, de evaluadores estructuralistas y de gestores urbanos, habilitados por el MIVHED. Pida al ministerio que le confirme si la persona aparece en el registro.', en: 'The law creates public registers of construction supervisors, structural assessors and urban agents licensed by MIVHED. Ask the ministry to confirm whether the person is on the register.' },
+    },
+    {
+      q: { es: '¿Qué es el Código de Construcción de 2026?', en: 'What is the 2026 Building Code?' },
+      a: { es: 'Es el conjunto de reglas técnicas para diseñar y construir en el país, en cinco volúmenes, oficializado por el MIVHED con la Resolución 007-2026 del 10 de abril de 2026, después de la aprobación del CONARTED, el consejo que creó esta ley.', en: 'It is the set of technical rules for designing and building in the country, in five volumes, made official by MIVHED through Resolution 007-2026 of 10 April 2026 after approval by CONARTED, the council this law created.' },
+    },
+  ],
+  services: ['licencia-construccion', 'obra-paralizada', 'construccion', 'vivienda-estado'],
+  related: ['ley-687-reglamentos-de-construccion', 'ley-368-22-ordenamiento-territorial', 'ley-675-urbanizacion-y-ornato', 'ley-6232-planeamiento-urbano', 'ley-176-07-municipios', 'ley-107-13-derechos-ante-la-administracion'],
+  sources: [
+    { name: 'Senado de la República, Memoria Histórica: expediente de la Ley que crea el Ministerio de la Vivienda, Hábitat y Edificaciones, con el texto aprobado por ambas cámaras (julio de 2021, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/224465d4-fb8f-410e-bf35-ac33c7a7607d/download' },
+    { name: 'Acento: MIVHED y SINEDOM capacitan profesionales sobre el nuevo Código de Construcción (4 de agosto de 2026)', url: 'https://acento.com.do/actualidad/mivhed-y-sinedom-capacitan-a-cerca-de-200-profesionales-en-santiago-sobre-el-nuevo-codigo-de-construccion-de-la-republica-dominicana-9731004.html' },
+    { name: 'Acento: Construcciones en República Dominicana deben cumplir estrictos requisitos legales antes de iniciar obras (23 de marzo de 2026)', url: 'https://acento.com.do/actualidad/construcciones-en-republica-dominicana-deben-cumplir-estrictos-requisitos-legales-antes-de-iniciar-obras-9644758.html' },
+  ],
+  checked: '2026-12-20',
+};

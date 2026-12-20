@@ -1,0 +1,116 @@
+// Ley núm. 49-00, Ley General de Juventud. Sources at the end. The full text of the law could not be opened in this
+// session (the ministry's site was blocked), so this page explains only what the sources read say: the age range and
+// aim (Acento, 2022) and the ministry's structure and duties as rewritten by Ley 10-21 (articles 19 to 25).
+module.exports = {
+  id: 'ley-49-00-juventud',
+  number: '49-00',
+  kind: 'ley',
+  short: { es: 'Ley General de Juventud', en: 'General Youth Law' },
+  official: 'Ley núm. 49-00, Ley General de Juventud, que crea la Secretaría de Estado de la Juventud',
+  date: '2000-07-26',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'En vigor. La antigua Secretaría de Estado de la Juventud es hoy el Ministerio de la Juventud. La Ley 10-21, de febrero de 2021, cambió el artículo 48 (quién forma el Ministerio) y agregó los artículos 48.1 a 48.6 con las tareas de sus seis viceministerios.',
+      en: 'In force. The former State Secretariat of Youth is today the Ministry of Youth. Law 10-21 of February 2021 amended article 48 (who makes up the Ministry) and added articles 48.1 to 48.6 with the duties of its six vice-ministries.',
+    },
+  },
+  topic: 'derechos',
+  art: 'ideas',
+  summary: {
+    es: 'La Ley 49-00, Ley General de Juventud, explicada fácil: quién es joven (15 a 35 años), el Ministerio de la Juventud, becas, ayudas y emprendimiento.',
+    en: 'Law 49-00, the General Youth Law, made simple: who counts as young (15 to 35), the Ministry of Youth, scholarships, grants and entrepreneurship.',
+  },
+  intro: {
+    es: 'Esta es la ley de los jóvenes. Es el marco que dice cómo el Estado debe actuar a favor de la juventud y creó la institución que hoy es el Ministerio de la Juventud. Para esta ley, joven es toda persona, hombre o mujer, de 15 a 35 años. Aquí le explicamos qué hace ese Ministerio y en qué le puede ayudar: becas, ayudas para estudiar, cursos y apoyo para emprender.',
+    en: 'This is the law on young people. It is the framework for how the State must act for youth, and it created the body that is today the Ministry of Youth. For this law, a young person is anyone, man or woman, aged 15 to 35. Here we explain what that Ministry does and how it can help you: scholarships, study grants, courses and support to start a business.',
+  },
+  parts: [
+    {
+      h: { es: '¿Quién es joven para esta ley?', en: 'Who counts as young under this law?' },
+      p: {
+        es: 'La Ley 49-00 considera jóvenes a los hombres y mujeres de 15 a 35 años. O sea, que el muchacho que acaba de salir de la escuela y la señora de 34 que está levantando su negocio de dulces entran en el mismo grupo.\n\nLa ley es un marco legal, político e institucional: dice cómo deben actuar el Estado y la sociedad en los asuntos de la juventud, y busca el desarrollo integral de los jóvenes, es decir, que crezcan bien en todo: estudios, trabajo, salud y participación en su comunidad.',
+        en: 'Law 49-00 treats men and women aged 15 to 35 as young people. So the boy who just left school and the 34-year-old woman building her sweets business fall in the same group.\n\nThe law is a legal, political and institutional framework: it says how the State and society must act on youth matters, and it aims at the integral development of young people, meaning that they grow well in everything: studies, work, health and taking part in their community.',
+      },
+      art: 'ideas',
+    },
+    {
+      h: { es: '¿Qué es el Ministerio de la Juventud?', en: 'What is the Ministry of Youth?' },
+      p: {
+        es: 'La ley creó la Secretaría de Estado de la Juventud, que hoy se llama Ministerio de la Juventud. Desde la Ley 10-21 de 2021, el Ministerio lo forman un ministro o ministra y seis viceministerios: Técnico y de Planificación; Administrativo y Financiero; Desarrollo de Programas; Extensión Regional; Emprendimiento; y Políticas Públicas.\n\nLos dos primeros se ocupan de la casa por dentro: planes, presupuesto y cuentas. Los otros cuatro son los que llegan a los jóvenes, y se los explicamos abajo. La organización interna de cada uno la fija un reglamento.',
+        en: 'The law created the State Secretariat of Youth, today called the Ministry of Youth. Since Law 10-21 of 2021, the Ministry is made up of a minister and six vice-ministries: Technical and Planning; Administration and Finance; Programme Development; Regional Outreach; Entrepreneurship; and Public Policy.\n\nThe first two look after the house from inside: plans, budget and accounts. The other four are the ones that reach young people, and we explain them below. The internal organisation of each is set by regulation.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿Me pueden ayudar a pagar la universidad?', en: 'Can they help me pay for university?' },
+      p: {
+        es: 'El Viceministerio de Desarrollo de Programas dirige la ayuda directa del Ministerio para jóvenes universitarios de pocos recursos y sirve de enlace con universidades del país y del extranjero. Antes de dar una beca, hace un estudio socioeconómico, o sea, revisa cómo vive usted y su familia para ver si de verdad la necesita. También lleva la información de los convenios de becas con universidades de aquí y de fuera, y dirige una ayuda económica a las asociaciones de estudiantes universitarios registradas en cada municipio.\n\nLas reglas y los montos de cada programa los fija el Ministerio, y cambian; pregunte allí cuáles están abiertos.',
+        en: 'The Programme Development Vice-Ministry runs the Ministry’s direct aid for low-income university students and links up with universities at home and abroad. Before granting a scholarship, it does a socio-economic study, meaning it checks how you and your family live to see whether you really need it. It also keeps the information on scholarship agreements with universities here and abroad, and runs financial support for registered university student associations in each municipality.\n\nThe Ministry sets each programme’s rules and amounts, and they change; ask there which ones are open.',
+      },
+      art: 'dinero',
+    },
+    {
+      h: { es: '¿Tengo que ir a la capital?', en: 'Do I have to go to the capital?' },
+      p: {
+        es: 'No siempre. El Viceministerio de Extensión Regional coordina que los papeles para becas, ayudas directas y otros programas para jóvenes meritorios o necesitados se reciban en cada provincia y municipio donde el Ministerio tiene acuerdos con los centros de estudio. También vigila que los directores y supervisores provinciales apliquen las políticas de juventud en todo el país.\n\nY da seguimiento a los seminarios, cursos y talleres, aquí o fuera, de los jóvenes que reciben esos beneficios, procurando que lo aprendido se ponga al servicio de su propia comunidad. O sea: lo que aprende en el curso, que se note en el barrio.',
+        en: 'Not always. The Regional Outreach Vice-Ministry arranges for papers for scholarships, direct aid and other programmes for deserving or needy young people to be received in each province and municipality where the Ministry has agreements with schools and universities. It also checks that provincial directors and supervisors apply youth policies across the country.\n\nAnd it follows up on the seminars, courses and workshops, here or abroad, of the young people who receive those benefits, so that what they learn serves their own community. In other words: what you learn on the course should show back in the neighbourhood.',
+      },
+      art: 'campo',
+    },
+    {
+      h: { es: '¿Y si quiero emprender o buscar trabajo?', en: 'What if I want to start a business or find work?' },
+      p: {
+        es: 'Para eso está el Viceministerio de Emprendimiento. Sus tareas son apoyar las iniciativas de los jóvenes que quieren emprender, promover que consigan un empleo digno, orientarles para acceder a microfinanciamiento (préstamos pequeños para arrancar un negocio) y dar asesoría para convertir una idea en un plan de negocio. También vigila que los proyectos de los jóvenes emprendedores se lleven a cabo y duren.\n\nSi usted ya tiene su negocito, como un puesto de frutas o un taller de motores, recuerde que para formalizarlo hay otras leyes, como la de las mipymes.',
+        en: 'That is what the Entrepreneurship Vice-Ministry is for. Its tasks are to support young people who want to start businesses, promote their access to decent work, guide them towards microfinance (small loans to get a business going) and give advice to turn an idea into a business plan. It also checks that young entrepreneurs’ projects are carried out and last.\n\nIf you already have a small business, such as a fruit stand or a motorbike repair shop, remember that other laws, such as the one on small businesses (mipymes), cover making it formal.',
+      },
+      art: 'negocio',
+    },
+    {
+      h: { es: '¿Quién piensa las políticas para los jóvenes?', en: 'Who designs youth policies?' },
+      p: {
+        es: 'El Viceministerio de Políticas Públicas diseña y supervisa las políticas del Estado para el desarrollo integral de los jóvenes en lo económico, lo social y lo político, buscando espacios más justos e inclusivos para que cada joven pueda cumplir su proyecto de vida. También propone ideas para nuevas leyes que atiendan las necesidades de la juventud, y coordina políticas con las instituciones en cada territorio, incluidas las de convivencia y orden público.\n\nEn pocas palabras: la Ley 49-00 da el marco, y el Ministerio lo pone a caminar con programas.',
+        en: 'The Public Policy Vice-Ministry designs and oversees the State’s policies for the integral development of young people in economic, social and political life, seeking fairer and more inclusive spaces so each young person can carry out their life plan. It also proposes ideas for new laws to meet young people’s needs, and coordinates policies with institutions in each area, including those on community life and public order.\n\nIn short: Law 49-00 provides the framework, and the Ministry puts it to work through programmes.',
+      },
+      art: 'gobierno',
+    },
+  ],
+  story: {
+    es: 'Daniela tiene 19 años, vive en un campo de Dajabón y quería estudiar enfermería, pero en su casa el dinero no daba. Una profesora le dijo que el Ministerio de la Juventud recibe solicitudes de becas y ayudas en las provincias. Daniela llevó sus papeles a la oficina provincial y, como parte del proceso, le hicieron un estudio socioeconómico: preguntaron cuántos viven en la casa, de qué trabajan sus padres y cuánto entra al mes. Mientras esperaba la respuesta, se apuntó en un taller gratuito del mismo Ministerio. Ella dice que, salga lo que salga, ya aprendió a no quedarse con la duda.',
+    en: 'Daniela is 19, lives in the countryside of Dajabón and wanted to study nursing, but money at home did not stretch. A teacher told her that the Ministry of Youth takes scholarship and grant applications in the provinces. Daniela took her papers to the provincial office and, as part of the process, they did a socio-economic study: how many people live in the house, what her parents do and how much comes in each month. While she waited for an answer, she signed up for a free workshop from the same Ministry. She says that, whatever happens, she has already learned not to stay with the doubt.',
+  },
+  joke: {
+    es: 'Según la ley, uno es joven hasta los 35. Según la abuela, uno es "un muchachito" hasta que se casa. Y según el que juega dominó en la esquina, uno es joven mientras gane.',
+    en: 'By law, you are young until 35. According to grandma, you are "un muchachito" (just a kid) until you get married. And according to the man playing dominoes on the corner, you are young as long as you keep winning.',
+  },
+  articles: [
+    { n: '48', es: 'Forman el Ministerio de la Juventud un ministro o ministra y seis viceministerios (texto de la Ley 10-21, que además agregó los artículos 48.1 a 48.6 con las tareas de cada uno: becas y ayudas a universitarios, recepción de documentos en provincias, emprendimiento y políticas públicas).', en: 'The Ministry of Youth is made up of a minister and six vice-ministries (wording of Law 10-21, which also added articles 48.1 to 48.6 with each one’s duties: scholarships and aid for university students, receiving papers in the provinces, entrepreneurship and public policy).' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué edad hay que tener para ser joven según la Ley 49-00?', en: 'What age counts as young under Law 49-00?' },
+      a: { es: 'La Ley General de Juventud considera jóvenes a los hombres y mujeres de 15 a 35 años.', en: 'The General Youth Law treats men and women aged 15 to 35 as young people.' },
+    },
+    {
+      q: { es: '¿El Ministerio de la Juventud da becas?', en: 'Does the Ministry of Youth give scholarships?' },
+      a: { es: 'Sí, entre sus tareas está la ayuda directa a universitarios de pocos recursos y los estudios socioeconómicos a quienes piden beca. Los programas abiertos y sus requisitos los fija el Ministerio en cada momento.', en: 'Yes, its tasks include direct aid for low-income university students and socio-economic studies of scholarship applicants. The Ministry sets which programmes are open and their requirements at any time.' },
+    },
+    {
+      q: { es: '¿Dónde entrego los papeles para una beca o ayuda?', en: 'Where do I hand in papers for a scholarship or grant?' },
+      a: { es: 'La ley encarga al Viceministerio de Extensión Regional recibir esos documentos en las provincias y municipios donde el Ministerio tiene acuerdos con centros de estudio. Pregunte en la oficina provincial del Ministerio.', en: 'The law tasks the Regional Outreach Vice-Ministry with receiving those papers in the provinces and municipalities where the Ministry has agreements with schools and universities. Ask at the Ministry’s provincial office.' },
+    },
+    {
+      q: { es: '¿La Ley 49-00 sigue vigente?', en: 'Is Law 49-00 still in force?' },
+      a: { es: 'Sí. La Ley 10-21 de 2021 la modificó: cambió el artículo 48 y agregó los artículos 48.1 a 48.6 sobre los viceministerios del Ministerio de la Juventud.', en: 'Yes. Law 10-21 of 2021 amended it: it changed article 48 and added articles 48.1 to 48.6 on the vice-ministries of the Ministry of Youth.' },
+    },
+  ],
+  services: [],
+  related: ['ley-139-01-educacion-superior', 'ley-66-97-educacion', 'ley-488-08-mipymes', 'ley-16-92-codigo-de-trabajo'],
+  sources: [
+    { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 10-21 que crea y agrega viceministerios y modifica las leyes que rigen los ministerios, artículos 19 a 25 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/Leyes/Ley-10-21_Ley_Que_Crea_y_Agrega_Viceministerios_y_Modifica_Las_Leyes_Que_Rigen_Los_Ministerios_Del_Gobierno_Central.pdf' },
+    { name: 'Senado de la República: informe técnico DETEREL 396/2008, que cita la Ley núm. 49-00, del 26 de julio de 2000, Ley General de la Juventud', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/93d634f1-bc06-49ec-bc54-7a7cdaa9e0e1/download' },
+    { name: 'Acento: Apoyo y cuidado para los jóvenes, por Dinorah García Romero (31 de enero de 2022)', url: 'https://acento.com.do/opinion/apoyo-y-cuidado-para-los-jovenes-9028550.html' },
+  ],
+  checked: '2026-12-20',
+};

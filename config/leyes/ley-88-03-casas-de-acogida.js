@@ -1,0 +1,117 @@
+// Ley núm. 88-03 que instituye las Casas de Acogida o Refugios. Sources at the end. The law's own PDF (Ministerio de la
+// Mujer, OAS) was not reachable from this session; its date, purpose and article 5 come from Senate documents that cite
+// or quote it, and today's help lines and measures from official and press sources of 2026.
+module.exports = {
+  id: 'ley-88-03-casas-de-acogida',
+  number: '88-03',
+  kind: 'ley',
+  short: { es: 'Ley de Casas de Acogida o Refugios', en: 'Shelters for Victims of Domestic Violence Law' },
+  official: 'Ley núm. 88-03 que instituye las Casas de Acogida o Refugios en todo el territorio nacional, para albergar mujeres, niños, niñas y adolescentes víctimas de violencia intrafamiliar o doméstica',
+  date: '2003-05-01',
+  gaceta: null,
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'En vigor. La desarrollan los Decretos 1467-04 y 1518-04 de 2004. En 2026 se trabaja en el proyecto de una ley integral contra la violencia hacia las mujeres (llamada Ley Mirabal), que todavía no ha sido aprobada.',
+      en: 'In force. It is implemented by Decrees 1467-04 and 1518-04 of 2004. In 2026 work continues on a draft comprehensive law on violence against women (called the Ley Mirabal), which has not yet been passed.',
+    },
+  },
+  topic: 'familia',
+  art: 'seguridad',
+  summary: {
+    es: 'La Ley 88-03 de casas de acogida explicada fácil: refugio seguro para mujeres, niños y adolescentes víctimas de violencia, quién las dirige y cómo pedir ayuda.',
+    en: 'Law 88-03 on shelters made simple: a safe refuge for women, children and teenagers facing domestic violence, who runs them and how to ask for help.',
+  },
+  intro: {
+    es: 'Esta ley creó las casas de acogida o refugios: lugares seguros y temporales donde una mujer que sufre violencia en su casa puede quedarse con sus hijos, lejos de quien la maltrata. Las casas dependen del Ministerio de la Mujer. Si usted o alguien cercano está en peligro ahora mismo, llame al 9-1-1.',
+    en: 'This law created shelters (casas de acogida): safe, temporary places where a woman facing violence at home can stay with her children, away from the person abusing her. The shelters belong to the Ministry of Women. If you or someone close to you is in danger right now, call 9-1-1.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es una casa de acogida?', en: 'What is a shelter?' },
+      p: {
+        es: 'Es un refugio, un lugar seguro y por un tiempo, para mujeres, niños, niñas y adolescentes que sufren violencia dentro de la familia o en la casa. La ley de 2003 mandó que estas casas existan en todo el territorio nacional.\n\nNo es una cárcel ni un castigo: es una casa para estar a salvo mientras la persona se recupera y busca cómo seguir su vida. Los hijos pueden ir con su mamá.',
+        en: 'It is a refuge, a safe place for a period of time, for women, children and teenagers facing violence within the family or at home. The 2003 law required these shelters to exist throughout the country.\n\nIt is not a prison or a punishment: it is a home in which to be safe while the person recovers and works out how to go on with her life. Children can go with their mother.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: '¿Para qué sirven?', en: 'What are they for?' },
+      p: {
+        es: 'Según la ley, las casas tienen dos fines principales. Primero, proteger a las mujeres, niños, niñas y adolescentes de la muerte violenta y de la agresión física, sicológica o sexual de su agresor, en el momento en que piden protección a las autoridades.\n\nSegundo, darles apoyo social, legal y de salud. Es decir, que además de un techo seguro, la persona reciba ayuda para su salud, orientación para sus papeles y su caso, y apoyo para volver a pararse.',
+        en: 'Under the law, the shelters have two main aims. First, to protect women, children and teenagers from violent death and from physical, psychological or sexual aggression by their abuser, at the moment they ask the authorities for protection.\n\nSecond, to give them social, legal and health support. That is, besides a safe roof, the person gets help with her health, guidance on her papers and her case, and support to get back on her feet.',
+      },
+    },
+    {
+      h: { es: '¿Quién dirige las casas de acogida?', en: 'Who runs the shelters?' },
+      p: {
+        es: 'El artículo 5 de la ley dice que las casas dependen de la Secretaría de Estado de la Mujer, que hoy es el Ministerio de la Mujer. Las dirige un consejo que preside ese ministerio, con una representante de Salud Pública, una representación de la Procuraduría General de la República, una del organismo rector de los niños, niñas y adolescentes, y una de una organización sin fines de lucro que trabaje ayudando a víctimas.\n\nLa ley las puso así para que haya una relación directa entre las casas y las autoridades que deben prevenir los hechos de sangre. Dos decretos de 2004, el 1467-04 y el 1518-04, aprobaron los reglamentos para aplicar la ley.',
+        en: 'Article 5 of the law says the shelters depend on the State Secretariat for Women, today the Ministry of Women. They are run by a council chaired by that ministry, with a representative of Public Health, one of the Attorney General’s Office, one of the governing body for children and adolescents, and one of a non-profit organisation that helps victims.\n\nThe law set them up this way so there is a direct link between the shelters and the authorities that must prevent violent deaths. Two 2004 decrees, 1467-04 and 1518-04, approved the regulations for applying the law.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿A dónde llamo si necesito ayuda?', en: 'Where do I call if I need help?' },
+      p: {
+        es: 'Si hay una emergencia en este momento, llame al 9-1-1.\n\nEl Ministerio de la Mujer, que es el que tiene a su cargo las casas de acogida, tiene la línea *212: es gratis, confidencial y funciona las 24 horas. La Procuraduría recibe reportes por la Línea Vida, al 809-200-1202.\n\nNo hace falta tener todos los papeles listos para pedir ayuda. Lo primero es estar a salvo usted y sus hijos.',
+        en: 'If there is an emergency right now, call 9-1-1.\n\nThe Ministry of Women, which is in charge of the shelters, has the *212 line: it is free, confidential and open 24 hours. The Attorney General’s Office takes reports through Línea Vida, at 809-200-1202.\n\nYou do not need all your papers ready to ask for help. The first thing is for you and your children to be safe.',
+      },
+      art: 'seguridad',
+    },
+    {
+      h: { es: 'Lo nuevo en 2026: Puntos VIDA y más apoyo', en: 'New in 2026: Puntos VIDA and more support' },
+      p: {
+        es: 'En diciembre de 2025 el Decreto 683-25 declaró de interés nacional crear Puntos VIDA en las instituciones públicas del Poder Ejecutivo. Son espacios privados donde personal entrenado atiende a la víctima de forma confidencial y la conecta con el 9-1-1 y la línea *212. Desde junio de 2026 el Ministerio de Interior y Policía los certifica.\n\nEn julio de 2026 el Gobierno anunció medidas para las mujeres en casas de acogida: cuidar que no pierdan su empleo, que sus hijos sigan en la escuela, que tengan servicios de salud, y más programas de apoyo sicológico, legal y para ganarse su propio dinero.',
+        en: 'In December 2025 Decree 683-25 declared it a national priority to create Puntos VIDA in executive-branch public institutions. They are private spaces where trained staff attend a victim confidentially and connect her with 9-1-1 and the *212 line. Since June 2026 the Ministry of the Interior and Police certifies them.\n\nIn July 2026 the Government announced measures for women in shelters: making sure they keep their jobs, that their children stay in school, that they have health services, and more psychological, legal and economic-independence programmes.',
+      },
+    },
+    {
+      h: { es: '¿Y la ley de violencia?', en: 'And the violence law?' },
+      p: {
+        es: 'La casa de acogida protege. Castigar al agresor y pedir órdenes de protección es otro camino, el de la denuncia ante la fiscalía, que se rige por las leyes de violencia intrafamiliar y por el Código Penal.\n\nLas dos cosas pueden ir juntas: la mujer puede estar a salvo en un refugio mientras su denuncia avanza. Un abogado de Juris, él o ella, puede explicarle los pasos de la denuncia y de la orden de protección.',
+        en: 'A shelter protects. Punishing the abuser and seeking protection orders is another path, a complaint to the prosecutor, governed by the domestic violence laws and the Penal Code.\n\nBoth can go together: a woman can be safe in a shelter while her complaint moves forward. A Juris lawyer can explain the steps of the complaint and the protection order.',
+      },
+      art: 'justicia',
+    },
+  ],
+  story: {
+    es: 'Altagracia vive en un campo de San José de Ocoa con sus dos hijos. Una noche, después de otra pelea, una vecina le dio el número *212. Al otro día, desde el teléfono de la vecina, Altagracia llamó. La escucharon sin prisa y la orientaron sobre cómo ponerse a salvo y cómo poner la denuncia. Pasó un tiempo con sus hijos en una casa de acogida. Allí los niños siguieron con sus clases y ella recibió atención y orientación legal. Hoy vive con su hermana en Baní y trabaja en una panadería.',
+    en: 'Altagracia lives in a rural area of San José de Ocoa with her two children. One night, after another fight, a neighbour gave her the number *212. The next day, from the neighbour’s phone, Altagracia called. They listened without hurry and advised her on how to get safe and how to file a complaint. She spent some time with her children in a shelter. There the children kept up with school and she received care and legal guidance. Today she lives with her sister in Baní and works at a bakery.',
+  },
+  joke: null,
+  articles: [
+    { n: '5', es: 'Las casas dependen del Ministerio de la Mujer y las dirige un consejo que él preside, con Salud Pública, la Procuraduría, el órgano rector de la niñez y una organización que ayuda a víctimas.', en: 'The shelters depend on the Ministry of Women and are run by a council it chairs, with Public Health, the Attorney General’s Office, the governing body for children and an organisation that helps victims.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué es la Ley 88-03?', en: 'What is Law 88-03?' },
+      a: { es: 'Es la ley de 2003 que creó las casas de acogida o refugios en todo el país, para albergar a mujeres, niños, niñas y adolescentes víctimas de violencia intrafamiliar o doméstica.', en: 'It is the 2003 law that created shelters throughout the country for women, children and teenagers who are victims of domestic violence.' },
+    },
+    {
+      q: { es: '¿Quién está a cargo de las casas de acogida?', en: 'Who is in charge of the shelters?' },
+      a: { es: 'El Ministerio de la Mujer. Las dirige un consejo que preside ese ministerio, con Salud Pública, la Procuraduría, el órgano rector de la niñez y una organización que ayuda a víctimas.', en: 'The Ministry of Women. A council chaired by that ministry runs them, with Public Health, the Attorney General’s Office, the governing body for children and an organisation that helps victims.' },
+    },
+    {
+      q: { es: '¿A qué número llamo si sufro violencia?', en: 'What number do I call if I suffer violence?' },
+      a: { es: 'En una emergencia, al 9-1-1. El Ministerio de la Mujer atiende la línea *212, gratis, confidencial y las 24 horas. La Procuraduría recibe reportes en la Línea Vida, 809-200-1202.', en: 'In an emergency, 9-1-1. The Ministry of Women runs the *212 line, free, confidential and 24 hours. The Attorney General’s Office takes reports on Línea Vida, 809-200-1202.' },
+    },
+    {
+      q: { es: '¿Puedo llevar a mis hijos a la casa de acogida?', en: 'Can I take my children to the shelter?' },
+      a: { es: 'Sí. La ley creó las casas para albergar a las mujeres y también a los niños, niñas y adolescentes víctimas de violencia en la familia.', en: 'Yes. The law created the shelters for women and also for children and teenagers who are victims of family violence.' },
+    },
+    {
+      q: { es: '¿Qué son los Puntos VIDA?', en: 'What are Puntos VIDA?' },
+      a: { es: 'Espacios privados en instituciones públicas donde personal entrenado atiende a víctimas de violencia de forma confidencial y las conecta con el 9-1-1 y la línea *212. Los creó el Decreto 683-25 y los certifica el Ministerio de Interior y Policía.', en: 'Private spaces in public institutions where trained staff attend victims of violence confidentially and connect them with 9-1-1 and the *212 line. Decree 683-25 created them and the Ministry of the Interior and Police certifies them.' },
+    },
+  ],
+  services: ['violencia'],
+  related: ['ley-24-97-violencia-intrafamiliar', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-74-25-codigo-penal', 'ley-137-03-trata-de-personas'],
+  sources: [
+    { name: 'Senado: resolución que pide al Ministerio de la Mujer una casa de acogida en La Romana (2011), con la fecha, los fines y la dirección de las casas según la Ley 88-03 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/af636834-524c-4655-91f8-0219c7e4fce0/content' },
+    { name: 'Senado, Dirección Técnica de Revisión Legislativa: opinión DETEREL 424/2018, que cita el artículo 5 de la Ley 88-03 y los Decretos 1467-04 y 1518-04 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/a73c5471-97c4-4b60-ade6-252ef0bbe329/download' },
+    { name: 'Ministerio de Interior y Policía: Resolución MIP-RR-0003-2026 sobre la certificación de los Puntos VIDA (PDF)', url: 'https://mip.gob.do/wp-content/uploads/2023/06/Resolucion-num.-MIP-RR-0003-2026-Punto-Vida_removed.pdf' },
+    { name: 'Acento: Gobierno anuncia medidas para reforzar la protección de mujeres víctimas de violencia en las casas de acogida (6 de julio de 2026)', url: 'https://acento.com.do/actualidad/gobierno-anuncia-medidas-para-reforzar-la-proteccion-de-mujeres-victimas-de-violencia-en-las-casas-de-acogida-9713015.html' },
+    { name: 'Acento: nota del 27 de septiembre de 2026 con las líneas de ayuda (*212, Línea Vida 809-200-1202, 9-1-1)', url: 'https://acento.com.do/actualidad/thiara-quiso-terminar-una-relacion-marcada-por-el-maltrato-y-ahora-lucha-por-sobrevivir-en-una-cama-de-hospital-9760105.html' },
+  ],
+  checked: '2026-12-20',
+};
