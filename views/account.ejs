@@ -266,13 +266,6 @@
       <p class="hint"><%= tr('Los documentos mismos se descargan uno por uno desde Mis documentos. Guarde el archivo en un lugar seguro: contiene sus datos personales.', 'The documents themselves are downloaded one by one from My documents. Keep the file somewhere safe: it holds your personal data.', 'Die Dokumente selbst laden Sie einzeln unter „Meine Dokumente“ herunter. Bewahren Sie die Datei sicher auf: Sie enthält Ihre persönlichen Daten.') %> <a href="/portal/documentos"><%= tr('Mis documentos', 'My documents', 'Meine Dokumente') %> →</a></p>
     </fieldset>
   </div>
-  <div class="form" id="historial">
-    <fieldset>
-      <legend><h2><%= tr('Historial de visitas', 'Visit history', 'Besuchsverlauf') %></h2></legend>
-      <p><%= tr('Si usted lo permitió, Juris recuerda sus visitas al sitio en este navegador. Puede cambiar su respuesta o borrar ese historial.', 'If you allowed it, Juris remembers your visits to the site in this browser. You can change your answer or delete that history.', 'Wenn Sie es erlaubt haben, merkt sich Juris Ihre Besuche der Website in diesem Browser. Sie können Ihre Antwort ändern oder diesen Verlauf löschen.') %></p>
-      <p><a class="btn btn-ghost" href="/privacidad/preferencias"><%= tr('Preferencias de privacidad', 'Privacy preferences', 'Datenschutz-Einstellungen') %></a></p>
-    </fieldset>
-  </div>
   <% } %>
 
   <% if (user.role === 'client') { %>

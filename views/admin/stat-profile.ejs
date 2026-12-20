@@ -1,5 +1,5 @@
 <%- include('../partials/top') %>
-<%# One visitor profile (src/visitor-profiles.js timeline): only for visitors who accepted on the banner. %>
+<%# One visitor profile (src/visitor-profiles.js timeline): one browser's visits. %>
 <% const p = t.profile;
    const goalName = { intake: tr('Abrió el formulario', 'Opened the form'), case: tr('Envió un caso', 'Sent a case'), consult: tr('Reservó una consulta', 'Booked a consultation'), leo: tr('Escribió a Leo', 'Wrote to Leo'), account: tr('Creó su cuenta', 'Created an account'), whatsapp: tr('Tocó WhatsApp', 'Tapped WhatsApp'), phone: tr('Tocó el teléfono', 'Tapped the phone'), email: tr('Tocó el correo', 'Tapped email') };
    const devName = { phone: tr('teléfono', 'phone'), tablet: 'tablet', computer: tr('computadora', 'computer') }; %>
@@ -26,6 +26,6 @@
     </li>
     <% }) %>
   </ol>
-  <p class="hint"><%= tr('Solo existe porque la persona aceptó en su navegador que recordemos sus visitas; puede borrarlo cuando quiera. Dentro de la Oficina Digital solo se anota «/portal». El detalle se borra a los 90 días.', 'This exists only because the person accepted in their browser that we remember their visits; they can delete it at any time. Inside the Digital Office only “/portal” is noted. The detail is deleted after 90 days.') %></p>
+  <p class="hint"><%= tr('Un navegador, por su código al azar: sin dirección IP. Dentro de la Oficina Digital solo se anota «/portal». El detalle se borra a los 90 días.', 'One browser, by its random code: no IP address. Inside the Digital Office only “/portal” is noted. The detail is deleted after 90 days.') %></p>
 </section>
 <%- include('../partials/bottom') %>

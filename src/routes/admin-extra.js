@@ -611,7 +611,14 @@ r.get('/estadisticas', (req, res) => {
     ...viewHelpers(res),
   });
 });
-// One visitor profile's visits (only visitors who accepted; src/visitor-profiles.js).
+// One visitor profile's visits (src/visitor-profiles.js).
+// A client asked for their visit history to be deleted.
+r.post('/clientes/:id/historial-visitas/borrar', (req, res) => {
+  const id = Number(req.params.id);
+  require('../visitor-profiles').forgetUser(id);
+  res.flash('ok', 'Historial de visitas borrado.', 'Visit history deleted.');
+  res.redirect('/admin/clientes/' + id);
+});
 r.get('/estadisticas/perfil/:id', (req, res, next) => {
   const t = require('../visitor-profiles').timeline(Number(req.params.id));
   if (!t) return next();

@@ -511,14 +511,4 @@ function prune() { run('DELETE FROM site_daily WHERE day < ?', since(550)); }
 
 const openVisits = () => visits.size;
 
-// The visit in progress for this request (memory only), so a visitor who says yes on the banner starts their
-// profile with the page and the source they arrived with.
-function visitInfo(req) {
-  const who = whoOf(req), v = who && visits.get(who);
-  return v ? { src: v.src, camp: v.camp, page: v.pages[v.pages.length - 1] || '', device: device(String(req.get('user-agent') || '')) } : null;
-}
-
-// One anonymous count for today (e.g. the consent banner's answers).
-const bump = (kind, key = '') => add(todayDR(), kind, key);
-
-module.exports = { visitInfo, bump, openVisits, track, vital, goal, searched, osOf, browserOf, flush, sweepVisits, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); visits.clear(); } };
+module.exports = { openVisits, track, vital, goal, searched, osOf, browserOf, flush, sweepVisits, report, services, casesReport, robots, goals, setGoals, GOALS, liveNow, crawlerOf, csv, prune, device, region, pageOf, VITALS, _reset: () => { pending = new Map(); today = ''; seen = new Set(); visits.clear(); } };

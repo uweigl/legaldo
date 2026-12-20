@@ -139,7 +139,6 @@
   </div>
 </dialog><% } %>
 <% if (lang === 'es' && !(locals.user && user.role === 'admin')) { %><aside class="lang-offer no-print" data-lang-offer="en" hidden lang="en" aria-label="Language"><div class="wrap"><span>Prefer English?</span> <a href="/lang/en?next=<%= encodeURIComponent(url) %>">Switch to English →</a> <button type="button" class="x" aria-label="Dismiss">✕</button></div></aside><% if (i18n.isLive('de')) { %><aside class="lang-offer no-print" data-lang-offer="de" hidden lang="de" aria-label="Sprache"><div class="wrap"><span>Lieber auf Deutsch?</span> <a href="/lang/de?next=<%= encodeURIComponent(url) %>">Zur deutschen Seite →</a> <button type="button" class="x" aria-label="Schließen">✕</button></div></aside><% } %><% } %>
-<% if (locals.askConsent) { %><%- include('visit-consent') %><% } %>
 <% if (locals.patria) { %>
 <div class="patria-day no-print" role="note"><div class="wrap"><img class="bandera" src="/img/bandera-rd.svg" alt="" width="56" height="35"><img src="/img/mascota-fiesta.svg" alt="" width="52" height="52"><p><%= L(patria) %></p></div></div>
 <% } %>

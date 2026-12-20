@@ -148,7 +148,6 @@ app.use((req, res, next) => {
     csrfField: `<input type="hidden" name="_csrf" value="${csrf}">`,
     year: new Date().getFullYear(),
     hasTemplates: anyPublished(),
-    askConsent: require('./src/visitor-profiles').asks(req),   // the visitor-profile banner (partials/visit-consent.ejs)
     pending: pendingFor(req.user),
     inboxCount: inboxFor(req.user),
   });
@@ -199,6 +198,7 @@ app.use((req, res, next) => {
 app.use(require('./src/icons').office);   // every page: emojis become line icons
 app.use(require('./src/seo'));
 app.use(require('./src/came-from').mark);
+app.use(require('./src/visitor-profiles').mark);   // each visitor's random ID (cookie jv), before the page is counted
 app.use(require('./src/site-stats').track);   // Estadísticas: anonymous counts per day
 // Page speed and reading from visitors' browsers (public/js/app.js, sendBeacon): numbers only, before the CSRF check
 // because a beacon carries no form token; the worst a forged one can do is nudge a count.
@@ -217,7 +217,6 @@ app.use('/', require('./src/routes/service-pages'));
 app.use('/', require('./src/routes/area-pages'));
 app.use('/', require('./src/routes/place-pages'));
 app.use('/', require('./src/routes/faq'));
-app.use('/', require('./src/routes/privacy-prefs'));   // the visitor-profile yes or no
 app.use('/', require('./src/routes/leo-live'));
 app.use('/', require('./src/routes/public'));
 app.use('/', require('./src/routes/account'));

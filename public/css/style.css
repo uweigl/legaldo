@@ -6358,14 +6358,6 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 
 /* Visitor profiles: the consent band under the header (views/partials/consent.ejs), the preferences page,
    and the Despacho's profile views (Estadísticas → Perfiles, the timeline, "Cómo llegó" on a client page). */
-.consent { background: var(--paper); border-bottom: 1px solid var(--line); font-size: 0.93rem; }
-.consent-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.6rem; }
-.consent-in p { flex: 1 1 18rem; min-width: 0; margin: 0; }
-.consent-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.consent-acts form { margin: 0; }
-.consent-acts .btn { min-height: 44px; }
-.pp-acts { margin: 1rem 0 1.5rem; }
-.pp-now { margin-top: 1.2rem; }
 .vp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; }
 .vp-list li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .vp-visits { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
@@ -6378,8 +6370,3 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .cl-arr li strong { overflow-wrap: anywhere; min-width: 0; }
 .cl-arr-h { font-size: 0.95rem; margin: 0.9rem 0 0.3rem; }
 .cl-arr-pages { margin: 0; padding-left: 1.3rem; font-size: 0.9rem; }
-@media (max-width: 359px) {
-  .consent { font-size: 0.88rem; }
-  .consent-acts { gap: 0.4rem; }
-  .consent-acts .btn { padding-inline: 0.65rem; font-size: 0.86rem; }
-}

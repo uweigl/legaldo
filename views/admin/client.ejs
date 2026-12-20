@@ -153,7 +153,7 @@
       </section>
 
       <% if (arrived) { %>
-      <%# Cómo llegó (src/visitor-profiles.js): only when the person accepted visitor profiles in their browser %>
+      <%# Cómo llegó (src/visitor-profiles.js): the visits of the browsers this client signed in from %>
       <section class="panel cl-arrived" id="como-llego">
         <h2><%= tr('Cómo llegó', 'How they arrived') %></h2>
         <ul class="cl-arr">
@@ -168,7 +168,11 @@
         <ol class="cl-arr-pages"><% arrived.summary.pages.forEach((pg) => { %><li><%= pg %></li><% }) %></ol>
         <% } %>
         <% arrived.profiles.filter((p) => p.events).forEach((p) => { %><p><a href="/admin/estadisticas/perfil/<%= p.id %>"><%= tr('Ver sus visitas', 'See their visits') %> →</a></p><% }) %>
-        <p class="hint"><%= tr('Solo porque aceptó en su navegador que recordemos sus visitas. El detalle se borra a los 90 días.', 'Only because they accepted in their browser that we remember their visits. The detail is deleted after 90 days.') %></p>
+        <p class="hint"><%= tr('De los navegadores donde ingresó a su cuenta. El detalle se borra a los 90 días.', 'From the browsers where they signed in. The detail is deleted after 90 days.') %></p>
+        <details class="fold"><summary><%= tr('Borrar su historial de visitas', 'Delete their visit history') %></summary>
+          <p class="hint"><%= tr('Si el cliente lo pide (Ley 172-13). Borra sus visitas y el resumen de cómo llegó; no se puede deshacer.', 'If the client asks (Law 172-13). Deletes their visits and the summary of how they arrived; it cannot be undone.') %></p>
+          <form method="post" action="/admin/clientes/<%= u.id %>/historial-visitas/borrar"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Borrar el historial', 'Delete the history') %></button></form>
+        </details>
       </section>
       <% } %>
       <section class="panel" id="nota">

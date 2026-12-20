@@ -1,18 +1,16 @@
-<%# Estadísticas → Perfiles (src/visitor-profiles.js report): only visitors who accepted on the banner. %>
+<%# Estadísticas → Perfiles (src/visitor-profiles.js report): each visitor's browser, by its random ID. %>
 <% const pct = (a, b) => (b ? Math.round((a * 100) / b) + '%' : '–');
-   const answered = vpr.consent.yes + vpr.consent.no;
    const goalName = { intake: tr('formulario', 'form'), case: tr('caso', 'case'), consult: tr('consulta', 'consultation'), leo: 'Leo', account: tr('cuenta', 'account'), whatsapp: 'WhatsApp', phone: tr('teléfono', 'phone'), email: tr('correo', 'email') };
    const distRows = ['1', '2', '3-4', '5-9', '10+'].filter((k) => vpr.dist[k]).map((k) => ({ key: k, n: vpr.dist[k] })); %>
 <section class="panel">
-  <h2><%= tr('Quiénes aceptaron', 'Who accepted') %></h2>
+  <h2><%= tr('Los perfiles', 'The profiles') %></h2>
   <ul class="st-kpis">
-    <li class="st-kpi"><span class="st-k-label"><%= tr('Aceptaron el perfil', 'Accepted a profile') %></span><strong><%= pct(vpr.consent.yes, answered) %></strong><small><%= S.N(vpr.consent.yes) %> <%= tr('sí', 'yes') %> · <%= S.N(vpr.consent.no) %> <%= tr('no', 'no') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Perfiles con visitas', 'Profiles with visits') %></span><strong><%= S.N(vpr.active) %></strong><small><%= S.N(vpr.fresh) %> <%= tr('nuevos', 'new') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Volvieron en 7 días', 'Came back within 7 days') %></span><strong><%= vpr.back7 ? pct(vpr.back7.n, vpr.back7.of) : '–' %></strong><small><%= vpr.back7 ? S.N(vpr.back7.n) + ' / ' + S.N(vpr.back7.of) : tr('todavía no', 'not yet') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Volvieron en 30 días', 'Came back within 30 days') %></span><strong><%= vpr.back30 ? pct(vpr.back30.n, vpr.back30.of) : '–' %></strong><small><%= vpr.back30 ? S.N(vpr.back30.n) + ' / ' + S.N(vpr.back30.of) : tr('todavía no', 'not yet') %></small></li>
     <li class="st-kpi"><span class="st-k-label"><%= tr('Del primer clic al caso', 'From first click to case') %></span><strong><%= vpr.toCase.n ? S.days(vpr.toCase.days) : '–' %></strong><small><%= vpr.toCase.n ? tr(vpr.toCase.visits + ' visitas (mediana), ' + vpr.toCase.n + ' casos', vpr.toCase.visits + ' visits (median), ' + vpr.toCase.n + ' cases') : tr('todavía no', 'not yet') %></small></li>
   </ul>
-  <p class="hint"><%= tr('Solo cuentan quienes dijeron que sí en el aviso; los totales de las otras pestañas cuentan a todos. «Volvieron» mira solo perfiles con al menos 7 o 30 días.', 'Only those who said yes on the banner count here; the totals in the other tabs count everyone. “Came back” looks only at profiles at least 7 or 30 days old.') %></p>
+  <p class="hint"><%= tr('Un perfil es un navegador: la misma persona en el teléfono y en la computadora son dos perfiles hasta que ingresa a su cuenta en ambos. Quien borra las cookies empieza otro. «Volvieron» mira solo perfiles con al menos 7 o 30 días.', 'A profile is a browser: the same person on a phone and a computer is two profiles until they sign in on both. Someone who clears cookies starts another. “Came back” looks only at profiles at least 7 or 30 days old.') %></p>
 </section>
 
 <div class="st-two">
@@ -34,7 +32,7 @@
 
 <section class="panel">
   <h2><%= tr('Perfiles recientes', 'Recent profiles') %></h2>
-  <% if (!vpr.recent.length) { %><p class="hint"><%= tr('Ningún visitante ha aceptado todavía en este periodo.', 'No visitor has accepted yet in this period.') %></p><% } else { %>
+  <% if (!vpr.recent.length) { %><p class="hint"><%= tr('Todavía no hay visitas en este periodo.', 'No visits yet in this period.') %></p><% } else { %>
   <ul class="vp-list">
     <% vpr.recent.forEach((p) => { %>
     <li>
