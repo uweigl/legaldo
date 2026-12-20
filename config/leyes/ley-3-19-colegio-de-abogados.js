@@ -133,4 +133,5 @@ module.exports = {
     { name: 'DGII: Ley núm. 3-19 que crea el Colegio de Abogados de la República Dominicana (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/3-19.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/3-19.pdf', fetched: '2026-12-20', edition: { es: 'copia del original firmado y promulgado el 24 de enero de 2019', en: 'copy of the signed original promulgated on 24 January 2019' }, ocr: true },
 };

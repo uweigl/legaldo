@@ -144,4 +144,5 @@ module.exports = {
     { name: "DGII: Decreto 631-11, Reglamento de aplicación de la Ley 285-04 (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Reglamento285-04.pdf" },
   ],
   checked: "2026-12-20",
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Ley285-04.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -144,4 +144,5 @@ module.exports = {
     { name: 'ONAPI: Registro de nombre comercial (requisitos)', url: 'https://www.onapi.gob.do/index.php/servicios/signos-distintivos/nombres-comerciales/registro-de-nombre-comercial-2023' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'ONAPI (Oficina Nacional de la Propiedad Industrial)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal?download=62:ley-no-20-00-sobre-propiedad-industrial', fetched: '2026-12-20', ocr: false },
 };

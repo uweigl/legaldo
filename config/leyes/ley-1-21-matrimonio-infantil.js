@@ -117,4 +117,5 @@ module.exports = {
     { name: 'Acento: Abinader promulga ley que prohíbe matrimonio infantil (enero de 2021)', url: 'https://acento.com.do/actualidad/abinader-promulga-ley-que-prohibe-matrimonio-infantil-y-crea-gabinete-de-la-mujer-8899544.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial No. 11004)', url: 'https://www.consultoria.gov.do/api/document/3397698', fetched: '2026-12-20', ocr: false },
 };

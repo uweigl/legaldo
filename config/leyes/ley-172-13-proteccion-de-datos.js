@@ -144,4 +144,5 @@ module.exports = {
     { name: 'Superintendencia de Bancos: ficha de la Ley núm. 172-13 (estatus vigente)', url: 'https://www.sb.gob.do/regulacion/leyes/ley-no-172-13-proteccion-de-los-datos/' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/4i1ploou/ley17213.pdf', fetched: '2026-12-20', ocr: false },
 };

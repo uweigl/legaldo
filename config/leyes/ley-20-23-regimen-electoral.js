@@ -153,4 +153,5 @@ module.exports = {
     { name: 'Acento: editorial sobre la sentencia TC/0788/24 y los artículos 156 y 157 de la Ley 20-23 (17/12/2024)', url: 'https://acento.com.do/editorial/una-extralimitacion-manipuladora-del-tribunal-constitucional-9435541.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Junta Central Electoral (Gaceta Oficial núm. 11100)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download', fetched: '2026-12-20', ocr: false },
 };

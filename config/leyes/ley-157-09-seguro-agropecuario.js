@@ -138,4 +138,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: ley de 2011 que modifica la Ley 157-09 (PDF de la Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3366854' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3361989', fetched: '2026-12-20', ocr: true },
 };

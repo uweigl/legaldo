@@ -149,4 +149,5 @@ module.exports = {
     { name: 'Acento: A propósito del anteproyecto de ley de educación (8 de diciembre de 2026)', url: 'https://acento.com.do/opinion/a-proposito-del-anteproyecto-de-ley-de-educacion-9803630.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/139-01.pdf', fetched: '2026-12-20', ocr: true },
 };

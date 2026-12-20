@@ -150,4 +150,5 @@ module.exports = {
     { name: 'Acento: "¿Modernización o desmembramiento?", sobre el proyecto de reforma de la Ley 479-08 (30 de junio de 2026)', url: 'https://acento.com.do/opinion/modernizacion-o-desmembramiento-9708791.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/479-08.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado con las modificaciones de la Ley 31-11', en: 'consolidated text with the changes made by Law 31-11' }, ocr: false },
 };

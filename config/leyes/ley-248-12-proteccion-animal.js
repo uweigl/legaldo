@@ -140,4 +140,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 248-12 del 9 de agosto de 2012 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/71e89ee7-00c9-40a8-97d9-9d646a03f5ca/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso, según el archivo del Senado (sin la promulgación)', en: 'text as passed by Congress, from the Senate archive (without the promulgation)' }, ocr: false },
 };

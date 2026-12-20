@@ -133,4 +133,5 @@ module.exports = {
     { name: 'Senado, Memoria Histórica: Memoria Institucional 2025 del Ministerio de Hacienda y Economía', url: 'https://memoriahistorica.senadord.gob.do/items/621c09b0-d1bc-4f31-830c-5fadc906400d' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/compras-y-contrataciones/Ley-No.47-25-de-Contrataciones-Publicas.pdf', fetched: '2026-12-20', ocr: false },
 };

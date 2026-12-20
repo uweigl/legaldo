@@ -139,4 +139,5 @@ module.exports = {
     { name: 'Poder Judicial: "Tribunal Superior Administrativo decide más de 10 mil 800 casos en los últimos dos años" (artículo 164 de la Constitución, salas y jueces)', url: 'https://poderjudicial.gob.do/tribunal-superior-administrativo-decide-mas-de-10-mil-800-casos-en-los-ultimos-dos-anos/' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/13-07.pdf', fetched: '2026-12-20', ocr: false },
 };

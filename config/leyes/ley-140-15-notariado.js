@@ -134,4 +134,5 @@ module.exports = {
     { name: 'DGII: Ley núm. 140-15 del Notariado, Gaceta Oficial núm. 10809 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial No. 10809', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/140-15.pdf', fetched: '2026-12-20', ocr: false },
 };

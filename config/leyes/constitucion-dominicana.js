@@ -150,4 +150,5 @@ module.exports = {
     { name: 'Procuraduría General de la República: Ley núm. 133-11 (cita la Constitución proclamada el 26 de enero de 2010, PDF)', url: 'https://www.pgr.gob.do/wp-content/uploads/2019/03/Ley-No.-133-11.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf', fetched: '2026-12-20', ocr: false },
 };

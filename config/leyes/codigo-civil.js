@@ -154,4 +154,5 @@ module.exports = {
     { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 361/2017 sobre el proyecto de Código Civil', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/7c2eca47-b9d5-4c0b-b699-4afb2cb3a1fd/download' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario (Poder Judicial)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Civil_RD.pdf', fetched: '2026-12-20', edition: { es: 'edición de agosto de 2007, con las modificaciones anotadas hasta esa fecha', en: 'August 2007 edition, with the changes noted up to that date' }, ocr: false },
 };

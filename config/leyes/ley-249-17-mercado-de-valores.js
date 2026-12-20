@@ -131,4 +131,5 @@ module.exports = {
     { name: 'DGII: Ley núm. 163-21, que modifica los artículos 330 y 331 de la Ley 249-17', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/163-21.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/249-17.pdf', fetched: '2026-12-20', ocr: false },
 };

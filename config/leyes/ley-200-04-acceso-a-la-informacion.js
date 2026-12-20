@@ -148,4 +148,5 @@ module.exports = {
     { name: 'Senado, Memoria Histórica: Ley de Mejora Regulatoria y Simplificación de Trámites, que cita el Decreto 130-05, reglamento de la Ley 200-04 (2021)', url: 'https://memoriahistorica.senadord.gob.do/items/3b127913-efa9-4fa5-bab3-b373cc8a6183' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/txeemcgn/ley-200-04.pdf', fetched: '2026-12-20', edition: { es: 'edición de 2006 de la Comisión Nacional de Ética y Combate a la Corrupción', en: '2006 edition by the National Commission on Ethics and the Fight against Corruption' }, ocr: false },
 };

@@ -143,4 +143,5 @@ module.exports = {
     { name: "Acento: Los derechos de los pacientes (artículo 28 de la Ley 42-01)", url: "https://acento.com.do/opinion/los-derechos-de-los-pacientes-8184251.html" },
   ],
   checked: "2026-12-20",
+  fulltext: { name: 'Procuraduría General de la República', url: 'https://www.pgr.gob.do/wp-content/uploads/2026/07/Ley-42-01-General-de-Salud.pdf', fetched: '2026-12-20', ocr: false },
 };

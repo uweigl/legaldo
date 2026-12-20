@@ -136,4 +136,5 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Ley 155-17 (ficha, estatus vigente)', url: 'https://sb.gob.do/regulacion/leyes/ley-no-155-17-lavado-de-activos-y-el-financiamiento-del-terrorismo/' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://sb.gob.do/media/4fod21i0/ley155-17-contra-el-lavado-de-activos-financiamiento-del-terrorismo.pdf', fetched: '2026-12-20', ocr: true },
 };

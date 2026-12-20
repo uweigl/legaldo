@@ -137,4 +137,5 @@ module.exports = {
     { name: 'Registro Inmobiliario: Marco legal, leyes', url: 'https://ri.gob.do/?page_id=606' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario (Poder Judicial)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_108-05.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de la Ley 51-07', en: 'text with the changes made by Law 51-07' }, ocr: false },
 };

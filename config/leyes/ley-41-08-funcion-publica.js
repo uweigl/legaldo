@@ -126,4 +126,5 @@ module.exports = {
     { name: 'DGII: Ley 158-01, nota sobre el Decreto 56-10 que cambia el nombre de las Secretarías de Estado a Ministerios (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_41-08_de_Funcion_Publica.pdf', fetched: '2026-12-20', ocr: true },
 };

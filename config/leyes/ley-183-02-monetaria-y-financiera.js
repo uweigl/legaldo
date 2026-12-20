@@ -152,4 +152,5 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Tercera Resolución de la Junta Monetaria del 19 de marzo de 2026, Reglamento de Protección al Usuario (PDF)', url: 'https://sb.gob.do/media/cwljkxke/tercera-resoluci%C3%B3n-jm-19-marzo-2026-aprobaci%C3%B3n-modificaci%C3%B3n-integral-reglamento-prousuario.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://sb.gob.do/media/c3hhtvb1/ley-no-183-02-monetaria-y-financiera.pdf', fetched: '2026-12-20', ocr: false },
 };

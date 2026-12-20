@@ -127,4 +127,5 @@ module.exports = {
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 37-17 unificada (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Unificacioin_de_Ley_No.__37-17_rv._27102025.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/LEY_488-08_MIPYMES.pdf', fetched: '2026-12-20', ocr: false },
 };

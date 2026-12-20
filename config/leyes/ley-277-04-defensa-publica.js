@@ -142,4 +142,5 @@ module.exports = {
     { name: 'Acento: ¿Puede la Defensa Pública cobrar por sus servicios a imputados comprobablemente solventes? (24 de marzo de 2025)', url: 'https://acento.com.do/opinion/puede-la-defensa-publica-cobrar-por-sus-servicios-a-imputados-comprobablemente-solventes-9473853.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/dcf69a2f-a743-4da6-95ec-d8009e964dd2/content', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), no la impresión de la Gaceta Oficial', en: 'text as approved by Congress (Senate file), not the Official Gazette print' }, ocr: true },
 };

@@ -148,4 +148,5 @@ module.exports = {
     { name: "DGII: Ley núm. 285-04, General de Migración (artículo 98) (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Ley285-04.pdf" },
   ],
   checked: "2026-12-20",
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/171-07.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -140,4 +140,5 @@ module.exports = {
     { name: "DGII: Decreto 631-11, Reglamento de la Ley 285-04 (artículo 52 y datos de la Ley 1683) (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Reglamento285-04.pdf" },
   ],
   checked: "2026-12-20",
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/1683.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII, con las modificaciones posteriores anotadas en cada artículo', en: 'DGII consolidated text, with later changes noted in each article' }, ocr: false },
 };

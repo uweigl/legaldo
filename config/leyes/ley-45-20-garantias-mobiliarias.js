@@ -149,4 +149,5 @@ module.exports = {
     { name: 'Acento: Vigencia, derogaciones y modificaciones de la Ley 45-20 (3 de marzo de 2020)', url: 'https://acento.com.do/opinion/vigencia-derogaciones-y-modificaciones-de-la-ley-45-20-sobre-garantias-mobiliarias-8789444.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf', fetched: '2026-12-20', ocr: false },
 };

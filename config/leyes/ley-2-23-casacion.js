@@ -140,4 +140,5 @@ module.exports = {
     { name: 'Gaceta Oficial núm. 11221: Ley núm. 97-25, Código Procesal Penal, artículos 441 a 444 (casación penal) (PDF)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley.2_23_Casacion_nueva.pdf', fetched: '2026-12-20', ocr: false },
 };

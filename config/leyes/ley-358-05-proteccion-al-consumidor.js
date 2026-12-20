@@ -151,4 +151,5 @@ module.exports = {
     { name: 'Acento: críticas a la sentencia del TC sobre la facultad sancionadora de Pro Consumidor (13 de diciembre de 2024)', url: 'https://acento.com.do/actualidad/condenan-sentencia-del-tc-que-anula-facultad-sancionadora-de-proconsumidor-9434502.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Pro Consumidor', url: 'https://www.proconsumidor.gob.do/files/Ley_General_de_Proteccin_de_los_Derechos_del_Consumidor_o_Usuario_No__358-05.pdf', fetched: '2026-12-20', ocr: true },
 };

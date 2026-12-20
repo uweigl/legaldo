@@ -103,4 +103,5 @@ module.exports = {
     { name: 'Acento: Nueva Ley 47-25 de Contrataciones Públicas entra en vigencia este miércoles (27 de enero de 2026)', url: 'https://acento.com.do/actualidad/nueva-ley-47-25-de-contrataciones-publicas-entra-en-vigencia-este-miercoles-9612043.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20340-06%20%20Compras%20y%20Contrataciones%20de%20Bienes%20Servicios%20Obras%20y%20Concesiones.pdf', fetched: '2026-12-20', ocr: false },
 };

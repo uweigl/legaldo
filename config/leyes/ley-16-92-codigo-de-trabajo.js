@@ -166,4 +166,5 @@ module.exports = {
     { name: 'Comité Nacional de Salarios: Resolución CNS-02-2025, salario mínimo para las trabajadoras y los trabajadores domésticos (PDF, Ministerio de Trabajo)', url: 'https://mt.gob.do/transparencia/wp-content/uploads/sites/2/2025/09/RESOLUCION-CNS-02-2025-DE-LAS-TRABAJADORAS-Y-TRABAJADORES-DOMESTICOS-1.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Trabajo', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf', fetched: '2026-12-20', edition: { es: 'edición del Ministerio de Trabajo, sin sus notas al pie; incluye la modificación de la Ley 103-99', en: 'Ministry of Labour edition, without its footnotes; includes the change made by Law 103-99' }, ocr: false },
 };

@@ -133,4 +133,5 @@ module.exports = {
     { name: 'Poder Judicial: Código Procesal Penal (derechos del imputado y de la víctima, PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_Procesal_Penal.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/2026/02/Ley-No.50-88-sobre-Drogas-y-Sustancias-Controladas.pdf', fetched: '2026-12-20', ocr: true },
 };

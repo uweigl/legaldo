@@ -140,4 +140,5 @@ module.exports = {
     { name: 'CONADIS: Gobierno y sociedad civil impulsan reforma integral de la ley de discapacidad (octubre de 2026)', url: 'https://conadis.gob.do/noticias/gobierno-y-sociedad-civil-impulsan-reforma-integral-de-la-ley-de-discapacidad-en-taller-de-consulta/' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'CONADIS (Consejo Nacional de Discapacidad)', url: 'https://conadis.gob.do/wp-content/uploads/2024/06/Ley-5-13.pdf', fetched: '2026-12-20', ocr: false },
 };

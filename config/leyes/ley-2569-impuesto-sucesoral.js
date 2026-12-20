@@ -140,4 +140,5 @@ module.exports = {
     { name: 'DGII: Guía del Contribuyente núm. 19, Impuesto sobre Donaciones (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/4-Guia%2019%20-%20Impuesto%20sobre%20Donaciones.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 288-04 y 173-07 y notas sobre la sentencia TC/0033/12', en: 'DGII consolidated text with the changes of Laws 288-04 and 173-07 and notes on ruling TC/0033/12' }, ocr: false },
 };

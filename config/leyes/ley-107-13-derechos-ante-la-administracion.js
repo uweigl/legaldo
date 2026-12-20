@@ -140,4 +140,5 @@ module.exports = {
     { name: 'Poder Judicial: Ley núm. 13-07, artículo 5 (plazo de 30 días para recurrir) (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_13_07.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/bson0xuh/ley-no-107-13.pdf', fetched: '2026-12-20', ocr: false },
 };

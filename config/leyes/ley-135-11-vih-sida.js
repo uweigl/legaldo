@@ -136,4 +136,5 @@ module.exports = {
     { name: 'Senado de la República: CONAVIHSIDA, Memoria institucional 2019, que cita la Ley 135-11 del 7 de junio de 2011 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/9bd35f46-2a95-4fda-b58c-ea780a0c1cde/download' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/84006752-6115-4649-a60d-8f62ff1d0945/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (mayo de 2011), antes de su promulgación', en: 'text as approved by Congress (May 2011), before it was promulgated' }, ocr: false },
 };

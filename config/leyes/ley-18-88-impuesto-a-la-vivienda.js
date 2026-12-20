@@ -140,4 +140,5 @@ module.exports = {
     { name: 'DGII: Resolución DDG-AR1-2026-00001 de ajustes por inflación para 2026 (PDF)', url: 'https://dgii.gov.do/legislacion/resoluciones/Documents/DDG-%20AR1-2026-00001.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20sobre%20Tenencia,%20Transferencia%20y%20Organizaci%C3%B3n%20de%20Patrimonio/18-88.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 288-04 y 253-12', en: 'DGII consolidated text with the changes made by Laws 288-04 and 253-12' }, ocr: false },
 };

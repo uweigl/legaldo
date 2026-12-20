@@ -134,4 +134,5 @@ module.exports = {
     { name: 'Registro Inmobiliario: Ley Sectorial de Áreas Protegidas núm. 202-04 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_202-04.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_202-04.pdf', fetched: '2026-12-20', ocr: false },
 };

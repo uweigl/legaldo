@@ -134,4 +134,5 @@ module.exports = {
     { name: 'Constitución de la República Dominicana 2024, artículos 169 a 171 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Procuraduría General de la República (Escuela Nacional del Ministerio Público)', url: 'https://www.pgr.gob.do/wp-content/uploads/2019/03/Ley-No.-133-11.pdf', fetched: '2026-12-20', ocr: false },
 };

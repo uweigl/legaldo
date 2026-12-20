@@ -139,4 +139,5 @@ module.exports = {
     { name: 'DGII: Ley 141-15 de Reestructuración y Liquidación de Empresas y Personas Físicas Comerciantes (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/141-15.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial No. 10809', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/141-15.pdf', fetched: '2026-12-20', ocr: false },
 };

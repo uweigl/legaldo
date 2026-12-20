@@ -142,4 +142,5 @@ module.exports = {
     { name: 'DGII: Resolución DDG-AR1-2026-00001 de ajustes por inflación para 2026 (PDF)', url: 'https://dgii.gov.do/legislacion/resoluciones/Documents/DDG-%20AR1-2026-00001.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/b21lbghf/0-ley-189-11-sin-enlaces.pdf', fetched: '2026-12-20', ocr: false },
 };

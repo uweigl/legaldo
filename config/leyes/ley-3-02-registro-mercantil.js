@@ -146,4 +146,5 @@ module.exports = {
     { name: 'DGII: Ley 479-08 con las modificaciones de la Ley 31-11 (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/479-08.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%203-02%20Registro%20Mercantil.pdf', fetched: '2026-12-20', ocr: false },
 };

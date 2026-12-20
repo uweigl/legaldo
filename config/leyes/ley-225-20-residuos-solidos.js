@@ -139,4 +139,5 @@ module.exports = {
     { name: 'DGII: Aviso 02-26, actualización de los montos de la contribución especial para la gestión integral de residuos sólidos (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/avisosInformativos/Documents/2026/02-26.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyestributarias/documents/leyes%20de%20instituciones%20y%20fondos%20de%20terceros/225-20.pdf', fetched: '2026-12-20', ocr: false },
 };

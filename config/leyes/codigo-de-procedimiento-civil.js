@@ -140,4 +140,5 @@ module.exports = {
     { name: 'Senado, Memoria Histórica: proyecto de Código Civil (cita el Código de Procedimiento Civil, Decreto 2214 del 17 de abril de 1884)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/5c9bd581-8ee9-4be1-98be-2af3d06c3540/download' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario (Poder Judicial)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Procedimiento_Civil.pdf', fetched: '2026-12-20', edition: { es: 'edición del Registro Inmobiliario (archivo de 2009) con las modificaciones anotadas y leyes complementarias intercaladas', en: 'Registro Inmobiliario edition (2009 file) with the changes noted and related laws inserted' }, ocr: false },
 };

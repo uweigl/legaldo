@@ -158,4 +158,5 @@ module.exports = {
     { name: 'DGII: Reglamento 1-18 del ISC (cita la fecha de la Ley 11-92, PDF)', url: 'https://dgii.gov.do/legislacion/reglamentos/Documents/2018/01-18.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/11-92.pdf', fetched: '2026-12-20', edition: { es: 'texto actualizado por la DGII con modificaciones posteriores, hasta la Ley 253-12', en: 'text updated by DGII with later changes, up to Law 253-12' }, ocr: false },
 };

@@ -108,4 +108,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios, G. O. 11211 (PDF)', url: 'https://consultoria.gov.do/api/document/3403704' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/4314.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de la Ley 17-88', en: 'text with the changes made by Law 17-88' }, ocr: false },
 };

@@ -47,9 +47,11 @@ const START = /^(P[AÁ]RRAFO|Párrafo|PÁRRAFO|[a-z]\)|\d{1,2}\)|\d{1,2}\.\s|[IV
 
 function clean(pgs) {
   // Lines that repeat on at least 40% of pages (headers, footers), and bare page numbers
+  // A list mark alone on its line ("1.", "a)", "II.-") repeats on many pages too, but it is part of the law.
+  const LISTMARK = /^(\d{1,3}|#|[a-zñ]|[ivxl]{1,6})\s*[.)\-–]+\s*-?$/i;
   const count = new Map();
   for (const p of pgs) for (const l of new Set(p.map(norm).filter(Boolean))) count.set(l, (count.get(l) || 0) + 1);
-  const repeated = new Set([...count].filter(([l, n]) => pgs.length >= 4 && n >= pgs.length * 0.4 && l.length < 120).map(([l]) => l));
+  const repeated = new Set([...count].filter(([l, n]) => pgs.length >= 4 && n >= pgs.length * 0.4 && l.length < 120 && !LISTMARK.test(l)).map(([l]) => l));
   const lines = [];
   for (const p of pgs) for (const raw of p) {
     const l = raw.replace(/\u00ad/g, '').replace(/[ \t]+/g, ' ').trim();
@@ -66,7 +68,7 @@ function clean(pgs) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (!l) { if (/[.:;]$/.test(cur)) flush(); continue; }
-    if (ART.test(l) || HEAD.test(l) || START.test(l)) { flush(); cur = l; if (HEAD.test(l) && l === l.toUpperCase() && l.length < 120) flush(); continue; }
+    if (ART.test(l) || HEAD.test(l) || START.test(l) || /^(\d{1,3}|[a-z]|[IVXL]{1,6})\s*[.)]-?$/.test(l)) { flush(); cur = l; if (HEAD.test(l) && l === l.toUpperCase() && l.length < 120) flush(); continue; }
     if (!cur) { cur = l; continue; }
     if (/[A-Za-zÁÉÍÓÚáéíóúñÑ]-$/.test(cur) && /^[a-záéíóúñ]/.test(l)) cur = cur.slice(0, -1) + l;
     else cur += ' ' + l;

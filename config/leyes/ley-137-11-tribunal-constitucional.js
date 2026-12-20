@@ -132,4 +132,5 @@ module.exports = {
     { name: 'Acento: Amparo y control de legalidad (artículo 70.1 de la Ley 137-11 y precedente TC/0182/18)', url: 'https://acento.com.do/opinion/amparo-y-control-de-legalidad-9142928.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/6e399144-23ab-47f2-93df-777b61de6a75/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Senado el 30 de marzo de 2011, antes de su promulgación; no incluye los cambios de la Ley 145-11', en: 'text as approved by the Senate on 30 March 2011, before promulgation; without the changes of Law 145-11' }, ocr: false },
 };

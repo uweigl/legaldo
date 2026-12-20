@@ -138,4 +138,5 @@ module.exports = {
     { name: 'Acento: 25 años de una ley con gran impacto, CONFOTUR 3.0', url: 'https://acento.com.do/opinion/25-anos-de-una-ley-con-gran-impacto-confotur-3-0-9765939.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 184-02 y 318-04', en: 'DGII consolidated text with the changes made by Laws 184-02 and 318-04' }, ocr: false },
 };

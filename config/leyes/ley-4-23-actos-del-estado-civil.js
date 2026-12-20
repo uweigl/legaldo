@@ -145,4 +145,5 @@ module.exports = {
     { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, G. O. núm. 11096 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Junta Central Electoral (Gaceta Oficial núm. 11096)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?EntryId=24763&Command=Core_Download&language=es-ES&PortalId=1&TabId=190', fetched: '2026-12-20', ocr: false },
 };
