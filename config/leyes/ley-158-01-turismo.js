@@ -1,0 +1,115 @@
+// Ley núm. 158-01 de Fomento al Desarrollo Turístico (CONFOTUR). Sources at the end (texts published by the DGII).
+module.exports = {
+  id: 'ley-158-01-turismo',
+  number: '158-01',
+  kind: 'ley',
+  short: { es: 'Ley de Incentivo al Turismo (CONFOTUR)', en: 'Tourism Incentives Law (CONFOTUR)' },
+  official: 'Ley núm. 158-01 que establece la Ley de Fomento al Desarrollo Turístico para los polos de escaso desarrollo y nuevos polos en provincias y localidades de gran potencialidad, y crea el Fondo Oficial de Promoción Turística',
+  date: '2001-10-09',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Vigente con cambios de las Leyes 184-02, 318-04 y 195-13. La Ley 195-13 extendió los incentivos a todo el territorio nacional y subió la exención de 10 a 15 años.',
+      en: 'In force, amended by Laws 184-02, 318-04 and 195-13. Law 195-13 extended the incentives to the whole country and raised the exemption period from 10 to 15 years.',
+    },
+  },
+  topic: 'negocios',
+  art: 'viaje',
+  summary: {
+    es: 'La Ley 158-01 de turismo (CONFOTUR) explicada fácil: qué proyectos califican, qué impuestos no pagan, por cuántos años y cómo se pide.',
+    en: 'Law 158-01 on tourism incentives (CONFOTUR) made simple: which projects qualify, which taxes are exempt, for how long and how to apply.',
+  },
+  intro: {
+    es: 'Esta ley da beneficios de impuestos a quien invierte en turismo en la República Dominicana: hoteles, parques, restaurantes, marinas, campos de golf y negocios pequeños que viven del turista. Al principio era solo para ciertas zonas con poco desarrollo; desde 2013 vale para todo el país. La aplica un consejo llamado CONFOTUR.',
+    en: 'This law gives tax benefits to those who invest in tourism in the Dominican Republic: hotels, parks, restaurants, marinas, golf courses and small businesses that live off tourists. At first it covered only certain underdeveloped areas; since 2013 it applies to the whole country. It is applied by a council called CONFOTUR.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué proyectos pueden acogerse?', en: 'Which projects can qualify?' },
+      p: {
+        es: 'Pueden pedir los beneficios las personas o empresas domiciliadas en el país que inviertan en actividades turísticas como estas: hoteles, resorts y complejos hoteleros; locales para convenciones, ferias, festivales y conciertos; cruceros que usen un puerto dominicano como puerto madre; parques de diversión, ecológicos o temáticos; marinas y puertos deportivos; acuarios, restaurantes, campos de golf e instalaciones deportivas; pequeñas y medianas empresas que viven del turismo, como la artesanía o las plantas ornamentales; y servicios básicos para el turismo, como acueductos, plantas de tratamiento o recogida de basura.\n\nLas villas, solares, apartamentos y amarres que forman parte de un proyecto clasificado también pueden recibir las exenciones.',
+        en: 'Benefits are open to people or companies domiciled in the country who invest in tourism activities such as: hotels, resorts and hotel complexes; venues for conventions, fairs, festivals and concerts; cruise lines using a Dominican port as home port; amusement, ecological or theme parks; marinas and sports ports; aquariums, restaurants, golf courses and sports facilities; small and medium businesses that live off tourism, such as crafts or ornamental plants; and basic services for tourism, such as water supply, treatment plants or waste collection.\n\nVillas, plots, apartments and moorings that are part of a classified project can also receive the exemptions.',
+      },
+    },
+    {
+      h: { es: '¿Qué impuestos no se pagan?', en: 'Which taxes are exempt?' },
+      p: {
+        es: 'Las empresas aprobadas quedan exentas al 100 % de varios impuestos. Del impuesto sobre la renta. De los impuestos por formar la compañía o aumentar su capital, de los impuestos por traspasar inmuebles y del impuesto a las viviendas suntuarias y solares no edificados (IVSS). De las tasas y derechos por planos, estudios, supervisión y construcción de la obra. Y de los impuestos de importación y el ITBIS sobre las maquinarias, equipos y materiales necesarios para construir y equipar por primera vez el proyecto.\n\nAdemás, los préstamos a estas empresas y sus intereses no pagan impuestos ni retenciones, y quien invierte puede rebajar de su renta neta hasta un 20 % cada año, durante un máximo de cinco años.',
+        en: 'Approved companies are 100% exempt from several taxes. Income tax. Taxes on forming the company or raising its capital, real-estate transfer taxes, and the tax on luxury homes and vacant plots (IVSS). Fees and charges for plans, studies, supervision and construction of the works. And import duties and ITBIS (VAT) on the machinery, equipment and materials needed to build and first equip the project.\n\nIn addition, loans to these companies and their interest are free of tax and withholding, and investors may deduct up to 20% of their net taxable income each year, for at most five years.',
+      },
+      art: 'impuestos',
+    },
+    {
+      h: { es: '¿Por cuánto tiempo duran los beneficios?', en: 'How long do the benefits last?' },
+      p: {
+        es: 'Desde la Ley 195-13, la exención dura 15 años, contados desde que se terminan la construcción y el equipamiento del proyecto. Antes eran 10 años, y la ley nueva dijo que los 15 años también valen para los proyectos ya clasificados que estaban usando las exenciones.\n\nPero hay una condición seria: el proyecto aprobado tiene que empezar a operar, de forma continua, en un plazo que nunca puede pasar de tres años. Si no arranca en ese tiempo, pierde de una vez el derecho a la exención. Mientras dure el período de exención, la ley prohíbe que le pongan nuevos impuestos o tasas al proyecto.',
+        en: 'Since Law 195-13 the exemption lasts 15 years, counted from the end of the project\'s construction and equipping. It used to be 10 years, and the new law said the 15 years also apply to already classified projects that were using the exemptions.\n\nBut there is a serious condition: the approved project must start operating, continuously, within a period that can never exceed three years. If it does not start in time, it loses the exemption outright. For as long as the exemption period lasts, the law forbids new taxes or charges on the project.',
+      },
+    },
+    {
+      h: { es: '¿Cómo se pide y quién decide?', en: 'How do you apply and who decides?' },
+      p: {
+        es: 'La solicitud de clasificación se deposita en el Ministerio de Turismo. La decide el Consejo de Fomento Turístico (CONFOTUR), que preside el Ministro de Turismo y donde se sientan, entre otros, Hacienda, Medio Ambiente, Cultura y la asociación de hoteles. La ley le da un plazo de 60 días en total para aprobar o rechazar, con sus razones.\n\nEl expediente lleva, entre otras cosas, un estudio de impacto ambiental aprobado por Medio Ambiente, un anteproyecto de arquitectura e ingeniería hecho por profesionales dominicanos habilitados (o a través de una firma local) y, si el proyecto maneja combustible o mucho tráfico de barcos, un plan contra derrames. Sin licencia ambiental no se otorga ningún incentivo.',
+        en: 'The application for classification is filed with the Ministry of Tourism. It is decided by the Tourism Development Council (CONFOTUR), chaired by the Minister of Tourism, with Finance, Environment, Culture and the hotel association among its members. The law gives it 60 days in total to approve or reject, with reasons.\n\nThe file includes, among other things, an environmental impact study approved by the Ministry of Environment, an architectural and engineering draft by licensed Dominican professionals (or through a local firm) and, if the project handles fuel or heavy boat traffic, a spill contingency plan. No incentive is granted without an environmental licence.',
+      },
+      art: 'gobierno',
+    },
+    {
+      h: { es: '¿Y si compro una villa o un apartamento en un proyecto CONFOTUR?', en: 'What if I buy a villa or apartment in a CONFOTUR project?' },
+      p: {
+        es: 'La ley dice que las exenciones las aprovechan las personas que compran o invierten directamente con el promotor o desarrollador de un proyecto clasificado. Pero si después usted le vende a otra persona, ese segundo comprador ya no recibe los beneficios.\n\nEl promotor puede vender solares, villas o apartamentos a los compradores sin pedir permiso especial. Lo que sí necesita aprobación del CONFOTUR es traspasar el proyecto en sí, es decir, la propiedad y el control de la operación; el consejo tiene 60 días para responder. Antes de firmar, pida ver la resolución de clasificación del proyecto y revisar bien qué cubre.',
+        en: 'The law says exemptions benefit people who buy or invest directly with the promoter or developer of a classified project. But if you later sell to someone else, that second buyer no longer gets the benefits.\n\nThe promoter may sell plots, villas or apartments to buyers without special permission. What does need CONFOTUR approval is transferring the project itself, meaning ownership and control of the operation; the council has 60 days to answer. Before signing, ask to see the project\'s classification resolution and check carefully what it covers.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: '¿Qué pasa con los hoteles viejos y con quien incumple?', en: 'What about older hotels and those who break the rules?' },
+      p: {
+        es: 'Los hoteles que ya existían y tienen por lo menos cinco años de construidos pueden traer sin ITBIS ni otros impuestos las maquinarias, equipos y materiales para modernizarse. Si tienen por lo menos 15 años y se remodelan en más de la mitad para seguir como hotel, reciben todo el régimen de exención.\n\nLos beneficios se pierden si la empresa incumple las reglas del turismo, el plan de ordenamiento de la zona o daña el medio ambiente. Quien viola la ley pierde los incentivos y tiene que pagar los impuestos que dejó de pagar. Los inspectores del Ministerio de Turismo pueden levantar actas que van a la fiscalía.',
+        en: 'Existing hotels at least five years old may bring in the machinery, equipment and materials for modernising free of ITBIS and other taxes. If they are at least 15 years old and more than half is rebuilt to remain a hotel, they get the full exemption regime.\n\nBenefits are lost if the company breaks tourism rules or the area\'s zoning plan, or harms the environment. Whoever breaks the law loses the incentives and must pay the taxes it did not pay. Ministry of Tourism inspectors can draw up reports that go to the prosecutor.',
+      },
+      art: 'bosque',
+    },
+  ],
+  story: {
+    es: 'Chelo y su esposo tienen un terreno frente al mar en Barahona, con unas matas de uva de playa y mucho viento sabroso. Sueñan con hacer cinco cabañas ecológicas y un restaurantito. Un amigo les dice que con la Ley 158-01 podrían no pagar impuestos por 15 años. Pero Chelo, que no se cree nada sin ver el papel, averigua primero: tienen que depositar la solicitud en el Ministerio de Turismo, conseguir el estudio de impacto ambiental, el anteproyecto de un arquitecto habilitado, y después de terminar la obra tienen tres años como máximo para abrir. "O sea", dice Chelo, "el beneficio es bueno, pero hay que hacer la tarea completa, no un chin".',
+    en: 'Chelo and her husband own a seafront plot in Barahona, with a few sea grape bushes and a lovely breeze. They dream of building five eco-cabins and a small restaurant. A friend tells them that under Law 158-01 they might pay no taxes for 15 years. But Chelo, who believes nothing until she sees the paper, checks first: they must file the application with the Ministry of Tourism, get the environmental impact study and a draft from a licensed architect, and once the works are finished they have three years at most to open. "So," says Chelo, "the benefit is good, but you have to do all the homework, not just a chin (a little bit)."',
+  },
+  joke: {
+    es: 'Mi compadre quiere acogerse a CONFOTUR con su enramada: dice que tiene restaurante, parque temático y campo de golf. El parque es el patio con las gallinas y el golf es la tapita.',
+    en: 'My compadre (close friend) wants CONFOTUR benefits for his thatched shack: he says it has a restaurant, a theme park and a golf course. The park is the yard with the hens and the golf is bottle-cap ball.',
+  },
+  articles: [
+    { n: '3', es: 'Lista las actividades turísticas de especial interés: hoteles, convenciones, cruceros, parques, marinas, restaurantes, golf, pymes del turismo e infraestructura de servicios.', en: 'Lists tourism activities of special interest: hotels, conventions, cruises, parks, marinas, restaurants, golf, tourism SMEs and service infrastructure.' },
+    { n: '4', es: 'Exención del 100 % de impuesto sobre la renta, impuestos de constitución y transferencia inmobiliaria, IVSS, y de importación e ITBIS sobre equipos para construir y equipar.', en: '100% exemption from income tax, company formation and real-estate transfer taxes, IVSS, and import duties and ITBIS on equipment to build and fit out.' },
+    { n: '7', es: 'Exención por 15 años desde el fin de la construcción (Ley 195-13), con un máximo de tres años para empezar a operar.', en: 'Exemption for 15 years from the end of construction (Law 195-13), with at most three years to start operating.' },
+    { n: '10', es: 'El CONFOTUR debe aprobar o rechazar cada expediente en un plazo total de 60 días.', en: 'CONFOTUR must approve or reject each file within 60 days in total.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué es CONFOTUR?', en: 'What is CONFOTUR?' },
+      a: { es: 'Es el Consejo de Fomento Turístico creado por la Ley 158-01. Lo preside el Ministro de Turismo y decide qué proyectos turísticos reciben las exenciones de impuestos de esa ley.', en: 'The Tourism Development Council created by Law 158-01. It is chaired by the Minister of Tourism and decides which tourism projects receive the law\'s tax exemptions.' },
+    },
+    {
+      q: { es: '¿Por cuántos años son las exenciones de la Ley 158-01?', en: 'How many years do Law 158-01 exemptions last?' },
+      a: { es: '15 años desde que termina la construcción y el equipamiento del proyecto, según la Ley 195-13. El proyecto tiene como máximo tres años para empezar a operar o pierde la exención.', en: '15 years from the end of the project\'s construction and equipping, under Law 195-13. The project has at most three years to start operating or it loses the exemption.' },
+    },
+    {
+      q: { es: 'Si compro un apartamento en un proyecto CONFOTUR, ¿pago impuesto de transferencia?', en: 'If I buy an apartment in a CONFOTUR project, do I pay transfer tax?' },
+      a: { es: 'La ley exime de los impuestos de transferencia inmobiliaria a quien compra directamente al promotor de un proyecto clasificado; quien compre después, de segunda mano, no recibe ese beneficio. Conviene revisar la resolución de clasificación del proyecto antes de firmar.', en: 'The law exempts real-estate transfer taxes for those buying directly from the promoter of a classified project; a later, second-hand buyer does not get that benefit. It is wise to check the project\'s classification resolution before signing.' },
+    },
+    {
+      q: { es: '¿La Ley 158-01 vale solo para algunas provincias?', en: 'Does Law 158-01 apply only to some provinces?' },
+      a: { es: 'Ya no. Al principio cubría ciertos polos turísticos; la Ley 195-13 la extendió a las regiones con potencial turístico o ecoturístico de todo el territorio nacional.', en: 'Not any more. At first it covered certain tourist zones; Law 195-13 extended it to regions with tourism or ecotourism potential across the whole country.' },
+    },
+  ],
+  services: ['confotur', 'due-diligence', 'inversion-registro', 'alquiler-vacacional'],
+  related: ['ley-64-00-medio-ambiente', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-108-05-registro-inmobiliario'],
+  sources: [
+    { name: 'DGII: Ley 158-01 de Fomento al Desarrollo Turístico, con sus modificaciones de 2002 y 2004 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf' },
+    { name: 'DGII: Ley 195-13 que modifica la Ley 158-01 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/195-13.pdf' },
+    { name: 'Acento: 25 años de una ley con gran impacto, CONFOTUR 3.0', url: 'https://acento.com.do/opinion/25-anos-de-una-ley-con-gran-impacto-confotur-3-0-9765939.html' },
+  ],
+  checked: '2026-12-20',
+};

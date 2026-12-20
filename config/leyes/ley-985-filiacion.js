@@ -1,0 +1,103 @@
+// Ley núm. 985 sobre filiación de los hijos naturales (1945). Repealed by Ley 136-03 in all that is contrary to
+// it; today recognition and paternity follow Ley 136-03 and Ley 4-23. Sources at the end.
+module.exports = {
+  id: 'ley-985-filiacion',
+  number: '985',
+  kind: 'ley',
+  short: { es: 'Ley 985 de Filiación', en: 'Law 985 on Filiation' },
+  official: 'Ley núm. 985 sobre filiación de los hijos naturales',
+  date: null,
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'La Ley núm. 136-03 (artículo 487) la derogó en todo lo que le sea contrario. Hoy el reconocimiento de hijos y la investigación de paternidad se rigen por la Ley 136-03 y por la Ley núm. 4-23 de Actos del Estado Civil, y todos los hijos tienen los mismos derechos, también en la herencia.',
+      en: 'Law 136-03 (article 487) repealed it in everything that conflicts with it. Today recognition of children and paternity claims are governed by Law 136-03 and by Law 4-23 on Civil Status Records, and all children have the same rights, including inheritance.',
+    },
+  },
+  topic: 'familia',
+  art: 'familia',
+  summary: {
+    es: 'La Ley 985 de 1945 sobre hijos naturales, explicada fácil: qué queda de ella y cómo se reconoce hoy a un hijo y se prueba la paternidad.',
+    en: 'Law 985 of 1945 on children born outside marriage, made simple: what is left of it and how a child is recognised and paternity proven today.',
+  },
+  intro: {
+    es: 'La Ley 985 de 1945 trataba de los hijos nacidos fuera del matrimonio, que entonces se llamaban "hijos naturales". Hacía diferencias entre ellos y los hijos del matrimonio, sobre todo en la herencia. Esas diferencias ya no existen: hoy todos los hijos son iguales ante la ley.',
+    en: 'Law 985 of 1945 dealt with children born outside marriage, then called "natural children". It treated them differently from children born in marriage, above all in inheritance. Those differences no longer exist: today all children are equal before the law.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué decía la Ley 985?', en: 'What did Law 985 say?' },
+      p: {
+        es: 'La ley de 1945 volvió a poner diferencias entre el hijo nacido dentro del matrimonio y el hijo nacido fuera de él, en especial a la hora de heredar. Según un estudio publicado en 2023, su artículo 10 hacía que, si el difunto dejaba hijos del matrimonio, al hijo de afuera le tocara solo la mitad de lo que le tocaba a cada hijo del matrimonio.\n\nTambién tenía reglas sobre el reconocimiento, como la que permitía que el abuelo o la abuela paterna reconocieran al nieto cuando el padre había muerto o no podía hacerlo.',
+        en: 'The 1945 law brought back differences between a child born in marriage and a child born outside it, especially when it came to inheriting. According to a study published in 2023, its article 10 meant that, if the deceased left children of the marriage, the child born outside it received only half of what each child of the marriage received.\n\nIt also had rules on recognition, such as the one allowing the paternal grandfather or grandmother to recognise the grandchild when the father had died or could not do it.',
+      },
+    },
+    {
+      h: { es: '¿Sigue vigente?', en: 'Is it still in force?' },
+      p: {
+        es: 'Solo en lo poco que no choca con las leyes nuevas. El Código de Niños, Niñas y Adolescentes, Ley 136-03, dice en su artículo 487 que deroga la Ley 985 en la parte que sea contraria a ese Código.\n\nY ese Código dice algo que choca de frente con la vieja diferencia: todos los hijos, nacidos de una unión libre, de un matrimonio o adoptados, tienen los mismos derechos, incluida la herencia. Además, prohíbe usar nombres que discriminen a una persona por cómo nació. Así que la regla de la "mitad" ya no se aplica.',
+        en: 'Only in the little that does not clash with newer laws. The Children and Adolescents Code, Law 136-03, says in its article 487 that it repeals Law 985 in so far as it conflicts with that Code.\n\nAnd that Code says something that directly clashes with the old difference: all children, born of a common-law union, of a marriage or adopted, have the same rights, including inheritance. It also forbids using labels that discriminate against a person for how they were born. So the "half share" rule no longer applies.',
+      },
+      art: 'herencia',
+    },
+    {
+      h: { es: '¿Cómo reconoce hoy un padre a su hijo?', en: 'How does a father recognise his child today?' },
+      p: {
+        es: 'De manera voluntaria, ante el oficial del estado civil de cualquier lugar del país, cuando el niño nace o después. También puede hacerlo por testamento o por acto ante notario. Lleva su cédula, la de la madre y el acta de nacimiento del hijo. El reconocimiento puede hacerse antes de que el niño nazca, y vale si nace vivo.\n\nSi el padre murió, está ausente o no puede, el abuelo o la abuela paterna puede hacer el reconocimiento, como ya permitía la vieja ley. Si el hijo ya es mayor de edad, tiene que estar de acuerdo.',
+        en: 'Voluntarily, before the civil registrar of any place in the country, when the child is born or later. He can also do it by will or by a notarial deed. He brings his cédula (ID card), the mother’s and the child’s birth certificate. Recognition can be made before the child is born, and it is valid if the child is born alive.\n\nIf the father has died, is absent or cannot do it, the paternal grandfather or grandmother can make the recognition, as the old law already allowed. If the child is already an adult, the child must agree.',
+      },
+      art: 'ninez',
+    },
+    {
+      h: { es: '¿Y si el padre no quiere reconocer?', en: 'What if the father refuses to recognise the child?' },
+      p: {
+        es: 'Entonces se va al tribunal. La madre puede demandar el reconocimiento desde que el niño nace hasta que cumple 18 años. Si ella falta o no puede, lo hace el responsable o tutor del niño. Después de los 18, el propio hijo puede reclamar su filiación en cualquier momento: estas acciones no prescriben.\n\nLa ley permite la investigación de paternidad y las pruebas científicas, como la de ADN, para confirmar o negar quién es el padre. Mientras tanto, si ya hay una sentencia de pensión, la demanda de paternidad no la detiene.',
+        en: 'Then you go to court. The mother can sue for recognition from the child’s birth until the child turns 18. If she is absent or cannot, the child’s guardian does it. After 18, the child can claim their filiation at any time: these claims do not expire.\n\nThe law allows paternity investigations and scientific tests, such as DNA, to confirm or deny who the father is. Meanwhile, if there is already a support judgment, the paternity claim does not suspend it.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: '¿Qué dicen hoy las actas?', en: 'What do records say today?' },
+      p: {
+        es: 'Nada sobre cómo nació la persona. La Ley 4-23 prohíbe toda mención sobre la naturaleza de la filiación en los registros civiles y en los documentos de identidad. Su acta dice quiénes son su papá y su mamá, no si se casaron.\n\nEl hijo lleva el primer apellido del padre y el primer apellido de la madre. Si el papá lo reconoce más tarde, su apellido pasa a ir primero.',
+        en: 'Nothing about how the person was born. Law 4-23 forbids any mention of the nature of filiation in civil records and identity documents. Your certificate says who your father and mother are, not whether they were married.\n\nThe child carries the father’s first surname and the mother’s first surname. If the father recognises the child later, his surname goes first.',
+      },
+    },
+  ],
+  story: {
+    es: 'Wilkin nació en Cotuí y creció con su mamá. Su papá, un agricultor de arroz, nunca fue a la oficialía. Cuando el papá murió, sus hermanos de padre le dijeron que a él "le tocaba la mitad, porque era de afuera". Wilkin, ya de 25 años, consultó y supo que esa regla de la vieja Ley 985 ya no se aplica: hoy todos los hijos son iguales en la herencia. Como su papá no lo había reconocido, primero tuvo que reclamar su filiación ante el tribunal, algo que un hijo mayor de edad puede hacer en cualquier momento. Con el reconocimiento anotado en su acta, entró en la sucesión como uno más.',
+    en: 'Wilkin was born in Cotuí and grew up with his mother. His father, a rice farmer, never went to the registry office. When the father died, Wilkin’s half-siblings told him he "only got half, because he was from outside the marriage". Wilkin, now 25, asked around and learned that this rule of old Law 985 no longer applies: today all children are equal in inheritance. Since his father had not recognised him, he first had to claim his filiation in court, which an adult child can do at any time. With the recognition noted on his certificate, he entered the estate like any other heir.',
+  },
+  joke: {
+    es: 'Dice Leo: en la herencia ya no hay hijos de primera y de segunda. Lo único que se reparte por mitad hoy es el último pedazo de dulce de leche.',
+    en: 'Leo says: in inheritance there are no longer first-class and second-class children. The only thing split in half today is the last piece of dulce de leche (milk fudge).',
+  },
+  faq: [
+    {
+      q: { es: '¿Está vigente la Ley 985 sobre hijos naturales?', en: 'Is Law 985 on natural children in force?' },
+      a: { es: 'Solo en lo que no contradiga la Ley 136-03, que la derogó en todo lo contrario. Las reglas de hoy sobre reconocimiento y paternidad están en la Ley 136-03 y en la Ley 4-23.', en: 'Only where it does not contradict Law 136-03, which repealed everything that conflicts. Today’s rules on recognition and paternity are in Law 136-03 and Law 4-23.' },
+    },
+    {
+      q: { es: '¿Un hijo de afuera hereda igual que los del matrimonio?', en: 'Does a child born outside marriage inherit equally?' },
+      a: { es: 'Sí. La Ley 136-03 dice que todos los hijos, nacidos de una unión libre, de un matrimonio o adoptados, tienen los mismos derechos, incluidos los de herencia.', en: 'Yes. Law 136-03 says all children, whether born of a common-law union, of a marriage or adopted, have the same rights, including inheritance rights.' },
+    },
+    {
+      q: { es: '¿Hasta cuándo puede la madre demandar el reconocimiento?', en: 'Until when can the mother sue for recognition?' },
+      a: { es: 'Hasta que el hijo cumpla 18 años. Después, el hijo puede reclamar su filiación él mismo en cualquier momento.', en: 'Until the child turns 18. After that, the child can claim filiation personally at any time.' },
+    },
+    {
+      q: { es: '¿Puede el abuelo reconocer a un nieto?', en: 'Can a grandfather recognise a grandchild?' },
+      a: { es: 'Sí. Si el padre murió, está ausente o no puede, el abuelo o la abuela paterna puede hacer el reconocimiento, según la Ley 4-23. Si el padre fallecido tampoco había sido reconocido, se pueden hacer los dos reconocimientos.', en: 'Yes. If the father has died, is absent or cannot, the paternal grandfather or grandmother can make the recognition, under Law 4-23. If the deceased father had not been recognised either, both recognitions can be made.' },
+    },
+  ],
+  services: ['paternidad', 'heredero-no-reconocido', 'paternidad-post-mortem'],
+  related: ['ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-4-23-actos-del-estado-civil', 'codigo-civil', 'ley-2569-impuesto-sucesoral'],
+  sources: [
+    { name: 'Poder Judicial: Código de Niños, Niñas y Adolescentes, arts. 61 a 66, 179, 180 y 487 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_NNA.pdf' },
+    { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, arts. 85 y 121 a 133 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
+    { name: 'Junta Central Electoral: Manual del Oficial del Estado Civil (cita el art. 2 de la Ley 985) (PDF)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=20231&language=es-ES&PortalId=1&TabId=240' },
+    { name: 'Acento: La vuelta a la constitucionalidad (3), 24 de abril de 2023, sobre la Ley 985 y la herencia', url: 'https://acento.com.do/opinion/la-vuelta-a-la-constitucionalidad-3-9190565.html' },
+  ],
+  checked: '2026-12-20',
+};

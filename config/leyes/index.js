@@ -1,0 +1,63 @@
+// Biblioteca de leyes (/leyes): Dominican laws, each explained so that anyone, a farmer in his or her conuco
+// included, can follow it. One file per law in this folder (`<id>.js`); this file loads them all.
+// `node scripts/check-laws.js` checks every file; a test runs it too.
+//
+// The shape of one law (Spanish is the source; English beside it; German pages show the English text):
+//   id        URL slug, `ley-16-92-codigo-de-trabajo` (/leyes/<id>): "ley-<number>-<everyday name>", or the code's name
+//   number    '16-92' as published, or null (codes without a number, the Constitution)
+//   kind      'ley' | 'codigo' | 'constitucion'
+//   short     { es, en } the everyday name ("Código de Trabajo")
+//   official  the full Spanish title as published
+//   date      promulgation date 'YYYY-MM-DD', only when a source gives it; else null
+//   gaceta    Gaceta Oficial number as published ('G. O. núm. 10875'), only when a source gives it; else null
+//   status    { code: 'vigente' | 'modificada' | 'derogada', note: { es, en } | null } — the note names the laws
+//             that changed or replaced it, from a source
+//   topic     one of TOPICS below
+//   art       the illustration at the top: one of ART below (public/img/leyes/<art>.svg, scripts/law-art.js)
+//   summary   { es, en } one sentence, at most 160 characters: the page's description in search results
+//   intro     { es, en } two or three sentences: what the law is for
+//   parts     [{ h: { es, en }, p: { es, en }, art?: one of ART }] 4–10 short sections, in plain words. A blank line
+//             in p starts a new paragraph. `art` adds a small drawing beside that section.
+//   story     { es, en } a short everyday example: how the law shows up in someone's life
+//   joke      { es, en } | null a light Dominican joke or saying, kind to everyone; null on laws about violence,
+//             abuse, children at risk, crimes or grief
+//   articles  [{ n: '177', es, en }] optional: key articles, each one read in a source
+//   faq       [{ q: { es, en }, a: { es, en } }] 3–6 questions people really ask
+//   services  ids from config/services.js the firm offers for it (the page ends on them)
+//   related   other law ids in this folder
+//   sources   [{ name, url }] where every fact on the page comes from (https), at least one
+//   checked   'YYYY-MM-DD' the day the sources were read
+// Rules: facts only from the sources; no times or outcomes promised; before hiring it is "un abogado de Juris"
+// ("él o ella"), never "su abogado"; usted in Spanish; no HTML in the text.
+const fs = require('node:fs');
+const path = require('node:path');
+
+const TOPICS = {
+  base: { es: 'La Constitución y los códigos', en: 'The Constitution and the codes' },
+  campo: { es: 'Campo, tierra y agua', en: 'Farming, land and water' },
+  trabajo: { es: 'Trabajo y seguridad social', en: 'Work and social security' },
+  familia: { es: 'Familia, niñez y estado civil', en: 'Family, children and civil status' },
+  casa: { es: 'Casa, alquiler y propiedad', en: 'Home, renting and property' },
+  negocios: { es: 'Negocios y empresas', en: 'Business and companies' },
+  dinero: { es: 'Impuestos, bancos y dinero', en: 'Taxes, banks and money' },
+  transito: { es: 'Tránsito y vehículos', en: 'Traffic and vehicles' },
+  derechos: { es: 'Derechos frente al Estado', en: 'Rights before the State' },
+  justicia: { es: 'Delitos y tribunales', en: 'Crimes and courts' },
+  salud: { es: 'Salud, educación y protección', en: 'Health, education and protection' },
+  migracion: { es: 'Migración y nacionalidad', en: 'Migration and nationality' },
+  ambiente: { es: 'Medio ambiente y energía', en: 'Environment and energy' },
+};
+const ART = ['campo', 'tierra', 'agua', 'bosque', 'trabajo', 'familia', 'ninez', 'casa', 'herencia', 'negocio', 'impuestos',
+  'dinero', 'transito', 'salud', 'viaje', 'datos', 'justicia', 'constitucion', 'energia', 'seguridad', 'ideas', 'gobierno', 'consumo'];
+
+const dir = __dirname;
+const laws = fs.readdirSync(dir)
+  .filter((f) => /^[a-z0-9-]+\.js$/.test(f) && f !== 'index.js')
+  .map((f) => require(path.join(dir, f)))
+  .filter((l) => l && l.id);
+// The order on the index: the Constitution and codes first, then by number's year (newest first) within a topic.
+const year = (l) => { const m = /-(\d{2,4})$/.exec(l.number || ''); if (!m) return 0; const y = Number(m[1]); return y < 100 ? (y > 30 ? 1900 + y : 2000 + y) : y; };
+laws.sort((a, b) => (a.kind === 'constitucion' ? -1 : 0) - (b.kind === 'constitucion' ? -1 : 0) || (a.kind === 'codigo' ? -1 : 0) - (b.kind === 'codigo' ? -1 : 0) || year(b) - year(a) || a.id.localeCompare(b.id));
+const byId = Object.fromEntries(laws.map((l) => [l.id, l]));
+
+module.exports = { laws, byId, TOPICS, ART, year };

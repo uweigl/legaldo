@@ -1,0 +1,108 @@
+// Ley núm. 6186 de Fomento Agrícola (1963): the Banco Agrícola and farm credit. Sources at the end.
+module.exports = {
+  id: 'ley-6186-fomento-agricola',
+  number: '6186',
+  kind: 'ley',
+  short: { es: 'Ley de Fomento Agrícola', en: 'Agricultural Development Law' },
+  official: 'Ley núm. 6186 de Fomento Agrícola',
+  date: '1963-02-12',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Sigue vigente con cambios en artículos específicos, entre ellos la Ley núm. 659 de 1965. La Ley núm. 45-20 de Garantías Mobiliarias (2020) derogó los artículos 169 al 198, 200 y 202 al 225, donde estaba la vieja prenda agrícola, y cambió el artículo 201.',
+      en: 'Still in force with changes to specific articles, among them Law 659 of 1965. Secured Transactions Law 45-20 (2020) repealed articles 169 to 198, 200 and 202 to 225, where the old farm pledge was, and rewrote article 201.',
+    },
+  },
+  topic: 'campo',
+  art: 'dinero',
+  summary: {
+    es: 'La Ley 6186 de Fomento Agrícola, explicada fácil: el Banco Agrícola, el crédito para la finca y cómo se garantiza hoy un préstamo con la cosecha.',
+    en: 'Agricultural Development Law 6186 made simple: the Banco Agrícola, credit for the farm and how a loan is secured with the harvest today.',
+  },
+  intro: {
+    es: 'La Ley 6186, del 12 de febrero de 1963, es la ley del Banco Agrícola de la República Dominicana: el banco del Estado que presta para sembrar, criar y vender lo que produce el campo. También tenía las reglas de la prenda agrícola, que desde 2020 pasaron a la Ley 45-20 de Garantías Mobiliarias.',
+    en: 'Law 6186 of 12 February 1963 is the law of the Banco Agrícola de la República Dominicana: the State bank that lends to sow, raise livestock and sell what the countryside produces. It also held the rules of the farm pledge, which since 2020 are in Secured Transactions Law 45-20.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es el Banco Agrícola y de dónde viene?', en: 'What is the Banco Agrícola and where does it come from?' },
+      p: {
+        es: 'El banco nació el 1 de junio de 1945, por la Ley 908, con el nombre de Banco de Crédito Agrícola e Hipotecario. En 1948 cambió de nombre para prestar también a la industria. Desde el 12 de febrero de 1963 se rige por la Ley 6186 de Fomento Agrícola, con los cambios que se le han hecho a artículos específicos.\n\nSegún su memoria de 2024, el Banco Agrícola tiene 32 sucursales y 32 oficinas de negocios en todo el país. Lo dirige un Directorio Ejecutivo presidido por el Administrador General, con miembros nombrados por el Poder Ejecutivo, la mayoría del sector privado y uno del Ministerio de Agricultura.',
+        en: 'The bank was born on 1 June 1945, by Law 908, as the Banco de Crédito Agrícola e Hipotecario. In 1948 it changed its name to lend to industry too. Since 12 February 1963 it is governed by Agricultural Development Law 6186, with the changes made to specific articles.\n\nAccording to its 2024 annual report, the Banco Agrícola has 32 branches and 32 business offices across the country. It is run by an Executive Board chaired by the General Administrator, with members named by the Executive, most from the private sector and one from the Ministry of Agriculture.',
+      },
+    },
+    {
+      h: { es: '¿Para qué existe el banco, según la ley?', en: 'What is the bank for, under the law?' },
+      p: {
+        es: 'La ley le da tareas claras. Entre ellas: apoyar la oferta de alimentos básicos con crédito a pequeños y medianos productores; dar crédito para producir más y sembrar cosas distintas; ayudar con crédito a las empresas agropecuarias que se crean con la reforma agraria; apoyar la venta de las cosechas para que los precios no se vuelvan locos; crear empleo en el campo, y recibir ahorros del público para prestar al sector agropecuario.\n\nDicho en corto: es el banco que entiende que la yuca no se cosecha en un mes y que el ganado no paga cuotas los viernes.',
+        en: 'The law gives it clear tasks. Among them: support the supply of basic food with credit to small and medium producers; lend to grow more and to diversify crops; give credit to farm businesses created under the agrarian reform; support the sale of harvests so prices stay steady; create rural jobs; and take savings from the public to lend to agriculture.\n\nIn short: it is the bank that understands cassava is not harvested in a month and cattle do not pay instalments on Fridays.',
+      },
+    },
+    {
+      h: { es: '¿Qué servicios ofrece hoy?', en: 'What services does it offer today?' },
+      p: {
+        es: 'Su memoria de 2024 menciona préstamos agrícolas, pecuarios (para animales) y agroforestales; préstamos de comercialización con pignoración (cuando usted deja su cosecha guardada como garantía mientras espera mejor precio); factoring y préstamos a microempresas; cuentas de ahorro y certificados.\n\nEl Banco Agrícola también recibe el registro de contratos de alquiler y los depósitos de alquiler, y guarda el dinero de las garantías que imponen los tribunales. Por eso mucha gente de la ciudad, que nunca ha sembrado un plátano, también tiene que ir al Banco Agrícola.',
+        en: 'Its 2024 report lists farm, livestock and agroforestry loans; marketing loans with pignoración (you leave your stored harvest as security while waiting for a better price); factoring and micro-business loans; savings accounts and certificates.\n\nThe Banco Agrícola also takes the registration of lease contracts and rent deposits, and holds the money of guarantees set by the courts. That is why many city people who never planted a plantain also have to visit the Banco Agrícola.',
+      },
+    },
+    {
+      h: { es: '¿Qué era la prenda agrícola sin desapoderamiento?', en: 'What was the farm pledge without dispossession?' },
+      p: {
+        es: 'Por décadas, la Ley 6186 permitía la prenda sin desapoderamiento: usted daba como garantía de un préstamo sus frutos cosechados o por cosechar, sus animales y sus productos, o sus equipos y máquinas, pero se quedaba con ellos, cuidándolos y usándolos. Así lo decía el artículo 200, como lo dejó la Ley 659 de 1965.\n\nEse contrato se firmaba ante un Juez de Paz y, si el acreedor era el Banco Agrícola, bastaba la firma de dos funcionarios del banco con su sello. Quien vendía o escondía lo que había dado en prenda podía ir preso.',
+        en: 'For decades Law 6186 allowed the pledge without dispossession: you gave as security for a loan your harvested or future crops, your animals and their products, or your equipment and machines, but you kept them, caring for and using them. Article 200 said so, as worded by Law 659 of 1965.\n\nThat contract was signed before a Justice of the Peace and, if the lender was the Banco Agrícola, the signatures of two bank officials with the bank seal were enough. Whoever sold or hid the pledged goods could go to jail.',
+      },
+    },
+    {
+      h: { es: '¿Y ahora, cómo se garantiza un préstamo con la cosecha?', en: 'And now, how is a loan secured with the harvest?' },
+      p: {
+        es: 'La Ley 45-20 de Garantías Mobiliarias, publicada en febrero de 2020, derogó los artículos de la Ley 6186 donde estaba la prenda (del 169 al 198, el 200 y del 202 al 225). Hoy todo eso se llama garantía mobiliaria. La propia Ley 45-20 nombra entre los bienes que pueden darse en garantía los frutos y las cosechas, el ganado y la maquinaria agrícola.\n\nLa garantía se hace pública inscribiéndola en el Sistema Electrónico de Garantías Mobiliarias. Salvo otro acuerdo, esa inscripción dura cinco años y se puede renovar. Las prendas hechas antes de la nueva ley siguen con la ley de su tiempo, pero deben pasarse al sistema electrónico.',
+        en: 'Secured Transactions Law 45-20, published in February 2020, repealed the articles of Law 6186 that held the pledge (169 to 198, 200 and 202 to 225). Today all of that is called a secured interest (garantía mobiliaria). Law 45-20 itself lists among the goods that can be given as security fruit and harvests, livestock and farm machinery.\n\nThe security becomes public by entering it in the Electronic Secured Transactions System. Unless agreed otherwise, the entry lasts five years and can be renewed. Pledges made before the new law keep the law of their time, but must be moved to the electronic system.',
+      },
+    },
+    {
+      h: { es: 'Antes de firmar un préstamo', en: 'Before you sign a loan' },
+      p: {
+        es: 'Lea qué bienes está dando en garantía: si pone "toda la cosecha" o "todo el ganado", eso es mucho. Pregunte la tasa, las cuotas y qué pasa si llueve de más o de menos y la cosecha se pierde. Pida copia de todo lo que firme.\n\nSi el préstamo es con hipoteca de su finca, recuerde que también queda anotado en el Registro de Títulos. Un abogado de Juris puede leer el contrato con usted antes de firmar, para que el préstamo le sirva a la finca y no al revés.',
+        en: 'Read which goods you are giving as security: if it says "the whole harvest" or "all the cattle", that is a lot. Ask the rate, the instalments and what happens if it rains too much or too little and the crop is lost. Get a copy of everything you sign.\n\nIf the loan carries a mortgage on your farm, remember it is also noted at the Title Registry. A Juris lawyer can read the contract with you before you sign, so the loan works for the farm and not the other way round.',
+      },
+    },
+  ],
+  story: {
+    es: 'Doña Mercedes tiene una finca de cacao en San Francisco de Macorís. Quería cambiar la bomba del riego y fue a la sucursal del Banco Agrícola. El oficial le explicó que podía dar en garantía la cosecha que viene y la bomba nueva, sin entregarlas: ella sigue usando la bomba y cosechando su cacao, y la garantía se inscribe en el sistema electrónico. Antes de firmar, su hijo le leyó el contrato completo y vieron que solo comprometía la cosecha de un año, no la finca. Doña Mercedes firmó tranquila y se fue a la casa a contarle a la vecina que la bomba ahora "es del banco y mía, pero la que la usa soy yo".',
+    en: 'Doña Mercedes has a cocoa farm in San Francisco de Macorís. She wanted to replace the irrigation pump and went to the Banco Agrícola branch. The officer explained she could give as security the coming harvest and the new pump without handing them over: she keeps using the pump and harvesting her cocoa, and the security is entered in the electronic system. Before signing, her son read her the whole contract and they saw it only tied up one year of harvest, not the farm. Doña Mercedes signed calmly and went home to tell her neighbour the pump is now "the bank\'s and mine, but I\'m the one who uses it".',
+  },
+  joke: {
+    es: 'En el campo hay dos cosas que nunca llegan a tiempo: la lluvia cuando uno la pide y la cuota cuando uno la debe.',
+    en: 'In the countryside two things never come on time: the rain when you ask for it and the instalment when you owe it.',
+  },
+  articles: [
+    { n: '201', es: 'Artículo 201 de la Ley 6186, como lo reescribió la Ley 45-20: se puede dar garantía mobiliaria sobre bienes ya gravados sin permiso del primer acreedor, y sobre muebles que se van a incorporar a un inmueble si la garantía se inscribe antes, salvo que la hipoteca del inmueble ya los comprenda.', en: 'Article 201 of Law 6186, as rewritten by Law 45-20: a secured interest can be given on goods already encumbered without the first lender\'s consent, and on movables about to be attached to land if it is entered first, unless the land\'s mortgage already covers them.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué ley rige el Banco Agrícola?', en: 'Which law governs the Banco Agrícola?' },
+      a: { es: 'La Ley 6186 de Fomento Agrícola, del 12 de febrero de 1963, con las modificaciones hechas a artículos específicos.', en: 'Agricultural Development Law 6186 of 12 February 1963, with the changes made to specific articles.' },
+    },
+    {
+      q: { es: '¿Todavía existe la prenda agrícola sin desapoderamiento?', en: 'Does the farm pledge without dispossession still exist?' },
+      a: { es: 'Las prendas nuevas ya no se hacen con la Ley 6186: la Ley 45-20 derogó esos artículos y hoy se usa la garantía mobiliaria, que se inscribe en el Sistema Electrónico de Garantías Mobiliarias. Las prendas firmadas antes siguen con la ley de su tiempo, pero deben trasladarse a ese sistema.', en: 'New pledges are no longer made under Law 6186: Law 45-20 repealed those articles and today a secured interest is used, entered in the Electronic Secured Transactions System. Pledges signed before keep the law of their time but must be moved to that system.' },
+    },
+    {
+      q: { es: '¿Puedo dar mi cosecha o mis vacas como garantía de un préstamo?', en: 'Can I give my harvest or my cows as security for a loan?' },
+      a: { es: 'Sí. La Ley 45-20 menciona los frutos y las cosechas, el ganado y la maquinaria agrícola entre los bienes que pueden darse en garantía, y usted puede seguir teniéndolos mientras paga.', en: 'Yes. Law 45-20 lists fruit and harvests, livestock and farm machinery among the goods that can be given as security, and you can keep them while you pay.' },
+    },
+    {
+      q: { es: '¿Por qué se depositan los alquileres en el Banco Agrícola?', en: 'Why are rent deposits made at the Banco Agrícola?' },
+      a: { es: 'Entre sus servicios están el registro de contratos de alquiler, las certificaciones y el retiro de los depósitos de alquiler.', en: 'Its services include registering lease contracts, issuing certificates and paying out rent deposits.' },
+    },
+  ],
+  services: ['garantia-mobiliaria', 'revision-prestamo', 'agro', 'deudas'],
+  related: ['ley-5879-reforma-agraria', 'ley-4314-depositos-de-alquiler', 'ley-183-02-monetaria-y-financiera', 'ley-127-64-cooperativas', 'ley-108-05-registro-inmobiliario'],
+  sources: [
+    { name: 'Superintendencia de Bancos: Ley núm. 45-20 de Garantías Mobiliarias, G. O. 10972 (PDF)', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf' },
+    { name: 'Banco Agrícola: Memoria institucional 2024 (PDF, publicada en sb.gob.do)', url: 'https://www.sb.gob.do/media/evimlnio/31-de-diciembre-2024.pdf' },
+    { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 659 de 1965 que modifica la Ley 6186 (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20659%20Modifica%20varios%20articulos%20de%20la%20ley%206186%20de%20Fomento%20Agricola.pdf' },
+  ],
+  checked: '2026-12-20',
+};

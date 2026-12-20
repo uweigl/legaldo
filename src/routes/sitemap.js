@@ -70,6 +70,7 @@ function entries() {
     '/guias',
     ...guides.map((g) => `/guias/${g.id}`),
     '/glosario',
+    ...require('./laws').paths,
     '/herramientas',
     // The document review tool answers 404 unless it is switched on.
     ...T.catalog.filter((t) => t.id !== 'revisar-documento' || ai.enabled()).map((t) => `/herramientas/${t.id}`),

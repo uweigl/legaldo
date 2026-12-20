@@ -1,0 +1,75 @@
+<%- include('partials/top') %>
+<% const paras = (v) => String(L(v) || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+   const topic = leyes.TOPICS[law.topic];
+   const st = law.status || {};
+   const stName = { vigente: tr('Vigente', 'In force', 'In Kraft'), modificada: tr('Vigente, con cambios', 'In force, amended', 'In Kraft, geändert'), derogada: tr('Derogada (ya no rige)', 'Repealed (no longer in force)', 'Aufgehoben (gilt nicht mehr)') }[st.code] || '';
+   const fmtDate = (d) => { try { return new Intl.DateTimeFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch { return d; } }; %>
+<article class="wrap narrow section lw-law">
+  <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca de leyes', 'Law library', 'Gesetzesbibliothek') %></a><% if (topic) { %> · <a href="/leyes#<%= law.topic %>"><%= L(topic) %></a><% } %></p>
+  <img class="lw-hero" src="/img/leyes/<%= law.art %>.svg" alt="" width="480" height="300" decoding="async">
+  <p class="eyebrow"><% if (law.kind === 'ley' && law.number) { %><%= name %> · <%= tr('explicada fácil', 'explained simply', 'einfach erklärt') %><% } else { %><%= tr('Explicado fácil', 'Explained simply', 'Einfach erklärt') %><% } %></p>
+  <h1><%= both || law.kind !== 'ley' ? L(law.short) : name %></h1>
+  <p class="lw-status lw-<%= st.code %>"><%= stName %></p><% if (st.note && L(st.note)) { %><p class="hint lw-note"><%= L(st.note) %></p><% } %>
+  <% if (lang === 'de') { %><p class="hint"><%= 'Diese Erklärung gibt es auf Spanisch und Englisch; hier steht die englische Fassung.' %></p><% } %>
+  <div class="lw-intro"><% paras(law.intro).forEach((p) => { %><p class="lead"><%= p %></p><% }) %></div>
+
+  <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %></ol></nav><% } %>
+
+  <% law.parts.forEach((p, i) => { %>
+  <section class="lw-part<%= p.art ? ' lw-has-art' : '' %>" id="p<%= i + 1 %>">
+    <% if (p.art) { %><img class="lw-mini" src="/img/leyes/<%= p.art %>.svg" alt="" width="480" height="300" loading="lazy" decoding="async"><% } %>
+    <h2><%= L(p.h) %></h2>
+    <% paras(p.p).forEach((x) => { %><p><%= x %></p><% }) %>
+  </section>
+  <% }) %>
+
+  <% if (law.story) { %><aside class="lw-story" aria-label="<%= tr('Un ejemplo', 'An example', 'Ein Beispiel') %>">
+    <p class="eyebrow"><%= tr('Así se ve en la vida real', 'What it looks like in real life', 'So sieht es im Leben aus') %></p>
+    <% paras(law.story).forEach((x) => { %><p><%= x %></p><% }) %>
+  </aside><% } %>
+
+  <% if (law.joke) { %><aside class="lw-joke" aria-label="<%= tr('Leo dice', 'Leo says', 'Leo sagt') %>">
+    <img src="/img/mascota-fiesta.svg" alt="" width="72" height="72" loading="lazy">
+    <p><strong><%= tr('Leo dice:', 'Leo says:', 'Leo sagt:') %></strong> <%= L(law.joke) %></p>
+  </aside><% } %>
+
+  <% if (law.articles && law.articles.length) { %><section class="lw-articles">
+    <h2><%= tr('Los artículos que más se usan', 'The articles used most', 'Die wichtigsten Artikel') %></h2>
+    <dl><% law.articles.forEach((a) => { %><dt><%= tr('Artículo', 'Article', 'Artikel') %> <%= a.n %></dt><dd><%= L(a) %></dd><% }) %></dl>
+    <p class="hint"><%= tr('Explicados con nuestras palabras. Para la letra exacta, vea el texto oficial abajo.', 'Explained in our words. For the exact wording, see the official text below.', 'In unseren Worten erklärt. Den genauen Wortlaut finden Sie im amtlichen Text unten.') %></p>
+  </section><% } %>
+
+  <% if (law.faq.length) { %><section class="lw-faq" id="preguntas">
+    <h2><%= tr('Preguntas que la gente hace', 'Questions people ask', 'Fragen, die Menschen stellen') %></h2>
+    <% law.faq.forEach((f) => { %><details><summary><%= L(f.q) %></summary><% paras(f.a).forEach((x) => { %><p><%= x %></p><% }) %></details><% }) %>
+  </section><% } %>
+
+  <% if (lawServices.length) { %><section class="lw-help">
+    <h2><%= tr('Si esta ley le toca de cerca', 'If this law touches you', 'Wenn dieses Gesetz Sie betrifft') %></h2>
+    <p><%= tr('Un abogado de Juris puede encargarse, con precio publicado. Nada es por cotización.', 'A Juris lawyer can handle it, at a published price. Nothing is by quote.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis. Nichts nach Angebot.') %></p>
+    <% lawServices.forEach((s) => { %><div class="panel panel-accent"><h3><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h3><p><%= L(s.summary) %></p>
+      <p class="price"><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
+      <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a></p></div><% }) %>
+    <p class="hint"><%= tr('Honorarios de la firma. Los impuestos y tasas del Estado y los gastos de terceros son aparte.', 'The firm’s fee. Government taxes and fees and third-party costs are separate.', 'Honorar der Kanzlei. Steuern und Gebühren des Staates sowie Kosten Dritter kommen hinzu.') %></p>
+  </section><% } %>
+
+  <section class="lw-card-facts" aria-label="<%= tr('Ficha de la ley', 'About this law', 'Angaben zum Gesetz') %>">
+    <h2><%= tr('Ficha de la ley', 'About this law', 'Angaben zum Gesetz') %></h2>
+    <dl>
+      <dt><%= tr('Nombre oficial', 'Official title', 'Amtlicher Titel') %></dt><dd lang="es"><%= law.official %></dd>
+      <% if (law.number) { %><dt><%= tr('Número', 'Number', 'Nummer') %></dt><dd><%= law.number %></dd><% } %>
+      <% if (law.date) { %><dt><%= tr('Promulgada', 'Enacted', 'Verkündet') %></dt><dd><%= fmtDate(law.date) %></dd><% } %>
+      <% if (law.gaceta) { %><dt><%= tr('Gaceta Oficial', 'Official Gazette', 'Amtsblatt (Gaceta Oficial)') %></dt><dd><%= law.gaceta %></dd><% } %>
+      <dt><%= tr('Estado', 'Status', 'Status') %></dt><dd><%= stName %></dd>
+      <dt><%= tr('Fuentes', 'Sources', 'Quellen') %></dt><dd><ul class="plain"><% law.sources.forEach((s) => { %><li><a href="<%= s.url %>" rel="noopener" target="_blank"><%= s.name %></a></li><% }) %></ul></dd>
+      <dt><%= tr('Revisada', 'Checked', 'Geprüft') %></dt><dd><%= fmtDate(law.checked) %></dd>
+    </dl>
+    <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Si una ley cambió después de esa fecha, cuenta la ley nueva.', 'General information that does not replace a lawyer’s advice for your case. If a law changed after that date, the new law counts.', 'Allgemeine Informationen, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Hat sich ein Gesetz nach diesem Datum geändert, gilt das neue.') %></p>
+  </section>
+
+  <% const more = relatedLaws.concat(sameTopic).slice(0, 6); if (more.length) { %><section class="lw-more">
+    <h2><%= tr('Leyes que van de la mano', 'Laws that go with it', 'Gesetze, die dazugehören') %></h2>
+    <ul class="plain"><% more.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><strong><%= label(l, L) %></strong><% if (l.kind === 'ley') { %>: <%= L(l.short) %><% } %></a></li><% }) %></ul>
+  </section><% } %>
+</article>
+<%- include('partials/bottom') %>

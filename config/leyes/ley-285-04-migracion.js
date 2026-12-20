@@ -1,0 +1,123 @@
+// Ley núm. 285-04, Ley General de Migración, and its regulation (Decreto 631-11). Sources at the end.
+module.exports = {
+  id: "ley-285-04-migracion",
+  number: "285-04",
+  kind: "ley",
+  short: { es: "Ley General de Migración", en: "General Migration Law" },
+  official: "Ley núm. 285-04, Ley General de Migración",
+  date: "2004-08-15",
+  gaceta: "G. O. núm. 10291",
+  status: {
+    code: "vigente",
+    note: {
+      es: "Sigue vigente. Su reglamento de aplicación es el Decreto 631-11, del 19 de octubre de 2011.",
+      en: "Still in force. Its implementing regulation is Decree 631-11 of 19 October 2011.",
+    },
+  },
+  topic: "migracion",
+  art: "viaje",
+  summary: {
+    es: "La Ley 285-04 de Migración explicada fácil: residencia temporal y permanente, no residentes, carnet, trabajo, empleadores y Dirección General de Migración.",
+    en: "Dominican Migration Law 285-04 in plain words: temporary and permanent residence, non-residents, residence cards, work, employers and the DGM.",
+  },
+  intro: {
+    es: "La Ley 285-04 ordena quién entra, quién se queda y quién sale del país. Dice qué tipos de permiso de estadía existen para los extranjeros, qué papeles deben tener, qué trabajos pueden hacer y qué deben cumplir quienes los contratan. Su reglamento, el Decreto 631-11, explica los pasos y los requisitos.",
+    en: "Law 285-04 regulates who enters, who stays and who leaves the Dominican Republic. It sets out the types of permission to stay that exist for foreigners, which documents they must hold, what work they may do and what their employers must comply with. Its regulation, Decree 631-11, explains the steps and requirements.",
+  },
+  parts: [
+    {
+      h: { es: "¿Quién se encarga de la migración?", en: "Who is in charge of migration?" },
+      p: {
+        es: "La ley pone a cargo al Ministerio de Interior y Policía, que la aplica a través de la Dirección General de Migración, la DGM (artículo 5). La DGM controla quién entra y sale del país, lleva el registro de los pasajeros y vigila que los extranjeros estén en regla (artículo 6).\n\nLa ley también crea el Consejo Nacional de Migración, que coordina la política migratoria (artículo 7), y el Instituto Nacional de Migración (artículo 11). Los consulados dominicanos en el exterior dan las visas y pueden recibir solicitudes de residencia de quien todavía está fuera (artículo 44).",
+        en: "The law places the Ministry of the Interior and Police in charge, acting through the Dirección General de Migración, the DGM (article 5). The DGM controls who enters and leaves the country, keeps the register of passengers and checks that foreigners are in good standing (article 6).\n\nThe law also creates the National Migration Council, which coordinates migration policy (article 7), and the National Migration Institute (article 11). Dominican consulates abroad issue visas and may receive residence applications from people who are still outside the country (article 44).",
+      },
+    },
+    {
+      h: { es: "Residente o no residente: ¿cuál es la diferencia?", en: "Resident or non-resident: what is the difference?" },
+      p: {
+        es: "La ley divide a los extranjeros en dos grupos (artículo 29):\n\nResidentes: los que vienen con intención de vivir aquí. Pueden ser permanentes, si vienen para quedarse para siempre, o temporales, si vienen por un tiempo mientras dure la actividad que los trajo (artículo 31).\n\nNo residentes: los que vienen sin intención de quedarse a vivir (artículo 32). Por ejemplo turistas, personas de negocios, tripulantes, pasajeros en tránsito, trabajadores temporeros con contrato, estudiantes, grupos deportivos o artísticos, y habitantes de la frontera que vienen a pequeño comercio y vuelven a su casa el mismo día (artículo 36).",
+        en: "The law divides foreigners into two groups (article 29):\n\nResidents: those who come intending to live here. They may be permanent, if they come to stay for good, or temporary, if they come for a period while the activity that brought them lasts (article 31).\n\nNon-residents: those who come without intending to settle (article 32). For example tourists, business visitors, crew members, passengers in transit, temporary workers under contract, students, sports or artistic groups, and border residents who come for small trade and return home the same day (article 36).",
+      },
+    },
+    {
+      h: { es: "¿Quién puede ser residente permanente o temporal?", en: "Who can be a permanent or temporary resident?" },
+      p: {
+        es: "Pueden ser residentes permanentes (artículo 33): los profesionales y trabajadores con oficios que el país necesita; los inversionistas; los jubilados, pensionados o rentistas con un ingreso fijo que viene de fuera; y el cónyuge y los hijos menores o solteros de un dominicano o de un residente permanente.\n\nPueden ser residentes temporales (artículo 35), entre otros: científicos, profesionales, periodistas, deportistas y artistas contratados aquí; empresarios, inversionistas y gerentes; técnicos y trabajadores muy calificados; religiosos; asilados y refugiados; y el cónyuge y los hijos menores de todos ellos.\n\nLa residencia temporal dura hasta un año y se renueva cada año mientras siga la actividad (artículo 39). La permanente es por tiempo indefinido, salvo que se cancele.",
+        en: "Permanent residents may be (article 33): professionals and skilled workers the country needs; investors; retirees, pensioners or people living on a fixed income from abroad (rentistas); and the spouse and minor or unmarried children of a Dominican or of a permanent resident.\n\nTemporary residents may be (article 35), among others: scientists, professionals, journalists, athletes and artists hired here; business owners, investors and managers; technicians and highly skilled workers; members of religious orders; people granted asylum or refugee status; and the spouse and minor children of all of them.\n\nTemporary residence lasts up to one year and is renewed each year while the activity continues (article 39). Permanent residence is indefinite unless cancelled.",
+      },
+    },
+    {
+      h: { es: "¿Cómo se pide la residencia y cuánto dura el carnet?", en: "How do I apply, and how long does the card last?" },
+      p: {
+        es: "La solicitud se hace ante la DGM; quien está fuera puede empezar por un consulado dominicano (artículo 44). Quien entra con visa de residencia debe presentarse a la DGM dentro de los 30 días de su llegada para completar el trámite y registrarse (artículo 71).\n\nEl residente permanente recibe un carnet válido por un año y luego uno de cuatro años, renovable (artículo 75). Según el reglamento, el residente temporal puede pedir el cambio a permanente a partir de los cinco años de residencia temporal, y la solicitud se pone 45 días antes de cumplirlos (Decreto 631-11, artículos 50 y 51). Con diez años o más como residente permanente, la ley prevé un carnet de residencia definitiva (artículo 46).\n\nEl reglamento pide que los papeles vayan en español y con cuatro juegos de copias.",
+        en: "The application is made to the DGM; someone abroad may start at a Dominican consulate (article 44). Anyone who enters with a residence visa must report to the DGM within 30 days of arrival to complete the process and register (article 71).\n\nA permanent resident receives a card valid for one year and then one valid for four years, renewable (article 75). Under the regulation, a temporary resident may apply to become permanent after five years of temporary residence, filing 45 days before reaching them (Decree 631-11, articles 50 and 51). After ten years or more as a permanent resident, the law provides for a definitive residence card (article 46).\n\nThe regulation asks for documents in Spanish with four sets of copies.",
+      },
+    },
+    {
+      h: { es: "¿Qué derechos y deberes tiene el extranjero?", en: "What rights and duties do foreigners have?" },
+      p: {
+        es: "Los extranjeros autorizados a quedarse tienen derechos civiles (artículos 22 y 23), y todo trámite que les toque, en una oficina o en un tribunal, debe respetar las garantías de la Constitución y los tratados (artículo 24). Si pueden trabajar, los protegen las leyes laborales (artículo 26).\n\nSus deberes: tener al día y llevar encima su documento migratorio, y mostrarlo cuando la autoridad lo pida (artículo 25). Avisar a la DGM de un cambio de dirección o de actividad dentro de 30 días (artículo 73).\n\nSi necesita salir del país más tiempo del que le queda a su residencia, o su carnet está en trámite, la DGM puede darle un permiso de reentrada de hasta seis meses (artículo 79).",
+        en: "Foreigners authorised to stay have civil rights (articles 22 and 23), and any procedure that concerns them, in an office or a court, must respect the guarantees of the Constitution and treaties (article 24). If they are allowed to work, labour laws protect them (article 26).\n\nTheir duties: keep their migration document valid, carry it and show it when the authority asks (article 25). Tell the DGM about a change of address or activity within 30 days (article 73).\n\nIf you must be away longer than your residence has left, or your card is still in process, the DGM may grant a re-entry permit of up to six months (article 79).",
+      },
+    },
+    {
+      h: { es: "¿Quién puede trabajar, y qué le toca al patrón?", en: "Who may work, and what must employers do?" },
+      p: {
+        es: "El residente permanente puede hacer cualquier trabajo; el jubilado o rentista necesita autorización de la DGM y de Trabajo (artículo 98). El residente temporal trabaja en lo que le autorizaron (artículo 99). Los no residentes no pueden hacer trabajo pagado, salvo los temporeros, los habitantes fronterizos, los grupos artísticos o deportivos y los estudiantes, y solo en aquello para lo que entraron (artículo 100).\n\nEl patrón que contrata a un extranjero debe pedirle su carnet de residencia, su cédula de extranjero o su carnet de temporero (artículo 102). Si contrata a alguien no habilitado, puede pagar multas de cinco a treinta salarios mínimos (artículo 132) y los gastos de una deportación (artículo 104). Y aun así debe pagarle al trabajador los salarios que le debe (artículo 105).",
+        en: "A permanent resident may do any work; a retiree or rentista needs authorisation from the DGM and the Labour Ministry (article 98). A temporary resident works in what was authorised (article 99). Non-residents may not do paid work, except temporary workers, border residents, artistic or sports groups and students, and only in what they were admitted for (article 100).\n\nAn employer hiring a foreigner must ask for the residence card, foreigner's cédula or temporary worker card (article 102). Hiring someone not authorised can bring fines of five to thirty minimum wages (article 132) and the cost of a deportation (article 104). Even so, the employer must pay the worker the wages owed (article 105).",
+      },
+    },
+    {
+      h: { es: "¿Y si Migración ordena una salida del país?", en: "What if Migration orders someone to leave?" },
+      p: {
+        es: "La ley dice que toda deportación o expulsión debe hacerse con respeto a los derechos humanos (artículo 27). La decisión debe tener sus razones por escrito e informar a la persona de los recursos legales que tiene, respetando el debido proceso (artículo 137). El extranjero que está legal en el país y recibe una orden así puede usar los recursos que dan las leyes (artículo 138).\n\nSi a usted, a un familiar o a un empleado le llega una decisión de Migración, no deje pasar el tiempo: un abogado de Juris puede revisar los papeles y los caminos que hay.",
+        en: "The law says every deportation or expulsion must respect human rights (article 27). The decision must give its reasons in writing and tell the person what legal remedies they have, respecting due process (article 137). A foreigner who is lawfully in the country and receives such an order may use the remedies the laws provide (article 138).\n\nIf you, a relative or an employee receive a decision from Migration, do not let time pass: a Juris lawyer can review the papers and the options available.",
+      },
+    },
+  ],
+  story: {
+    es: "Mr. Peter llegó a Sosúa con visa de residencia para trabajar como gerente en un hotel. Los primeros días andaba entre el trabajo y la playa, hasta que la contadora del hotel, Doña Mildred, le recordó que tenía 30 días para presentarse en Migración. Juntos armaron el expediente: todo en español, con sus cuatro juegos de copias, y su contrato de trabajo. Le dieron su residencia temporal. Cuando lo mudaron a Puerto Plata, Doña Mildred volvió a la carga: «Mr. Peter, son 30 días para avisar el cambio de dirección». Él ya lo tenía anotado en la nevera, al lado del número del colmado.",
+    en: "Mr. Peter came to Sosúa on a residence visa to work as a hotel manager. For his first few days he went back and forth between work and the beach, until the hotel accountant, Doña Mildred, reminded him he had 30 days to report to Migration. Together they put the file together: everything in Spanish, with its four sets of copies, and his employment contract. He was granted temporary residence. When he was moved to Puerto Plata, Doña Mildred was at it again: «Mr. Peter, you have 30 days to report the change of address». He already had it written on the fridge, next to the colmado's (corner shop's) phone number.",
+  },
+  joke: {
+    es: "El reglamento pide cuatro juegos de copias. Por eso la fotocopiadora frente a Migración abre antes que el colmado, y el dueño saluda a todo el mundo con un «¿cuatro juegos, verdad?».",
+    en: "The regulation asks for four sets of copies. That is why the photocopy shop across from the Migration office opens before the colmado (the corner shop), and the owner greets everyone with «Four sets, right?».",
+  },
+  articles: [
+    { n: "29", es: "Los extranjeros pueden ser admitidos como residentes o como no residentes.", en: "Foreigners may be admitted as residents or as non-residents." },
+    { n: "33", es: "Quiénes pueden ser residentes permanentes: inmigrantes con calificación que el país necesita, inversionistas, jubilados, pensionados o rentistas, y parientes de dominicanos o de residentes permanentes.", en: "Who may be a permanent resident: qualified immigrants the country needs, investors, retirees, pensioners or rentistas, and relatives of Dominicans or permanent residents." },
+    { n: "39", es: "El residente permanente reside de forma indefinida; el temporal, hasta un año renovable cada año.", en: "A permanent resident stays indefinitely; a temporary resident up to one year, renewable yearly." },
+    { n: "75", es: "Carnet de residencia permanente: primero por un año y después por cuatro años renovables.", en: "Permanent residence card: first for one year, then for four years, renewable." },
+    { n: "102", es: "El empleador debe verificar que el extranjero que contrata está legal y habilitado para trabajar.", en: "Employers must verify that the foreigner they hire is lawfully present and allowed to work." },
+    { n: "137", es: "La deportación o expulsión debe ser motivada e informar al extranjero de sus recursos legales.", en: "A deportation or expulsion must state its reasons and inform the foreigner of their legal remedies." },
+  ],
+  faq: [
+    {
+      q: { es: "¿Cuáles son los tipos de residencia en República Dominicana?", en: "What types of residence exist in the Dominican Republic?" },
+      a: { es: "La Ley 285-04 distingue residentes permanentes y temporales, y no residentes (turistas, negocios, estudiantes, temporeros y otros). Además, el residente permanente con diez años o más puede recibir un carnet de residencia definitiva.", en: "Law 285-04 distinguishes permanent and temporary residents, and non-residents (tourists, business visitors, students, temporary workers and others). A permanent resident of ten years or more may also receive a definitive residence card." },
+    },
+    {
+      q: { es: "¿Cuánto tiempo hay que tener la residencia temporal para pedir la permanente?", en: "How long must I hold temporary residence before applying for permanent?" },
+      a: { es: "Según el reglamento (Decreto 631-11), a partir de los cinco años de residencia temporal, presentando la solicitud 45 días antes de cumplirlos. El Director de Migración puede reducir el plazo en casos de alto interés nacional.", en: "Under the regulation (Decree 631-11), from five years of temporary residence, filing 45 days before reaching them. The Director of Migration may shorten the period in cases of high national interest." },
+    },
+    {
+      q: { es: "¿Cuánto tiempo tengo para registrarme si entro con visa de residencia?", en: "How long do I have to register if I enter on a residence visa?" },
+      a: { es: "La ley dice que debe presentarse ante la Dirección General de Migración dentro de los 30 días de haber entrado al país (artículo 71).", en: "The law says you must report to the Dirección General de Migración within 30 days of entering the country (article 71)." },
+    },
+    {
+      q: { es: "¿Puedo contratar a un extranjero sin residencia?", en: "Can I hire a foreigner without residence?" },
+      a: { es: "La ley exige al empleador verificar que el extranjero está habilitado para trabajar (artículo 102). Contratar a alguien no habilitado puede costar multas de cinco a treinta salarios mínimos y los gastos de deportación, y no lo libra de pagar los salarios debidos.", en: "The law requires employers to verify that the foreigner is allowed to work (article 102). Hiring someone who is not can mean fines of five to thirty minimum wages and the cost of deportation, and does not free the employer from paying wages owed." },
+    },
+    {
+      q: { es: "¿Qué es el permiso de reentrada?", en: "What is a re-entry permit?" },
+      a: { es: "Un permiso de hasta seis meses que la DGM puede dar al residente que debe ausentarse más allá del vencimiento de su residencia, o a quien tiene su carnet en trámite (artículo 79).", en: "A permit of up to six months that the DGM may grant to a resident who must be away beyond the expiry of their residence, or to someone whose card is still being processed (article 79)." },
+    },
+  ],
+  services: ["residencia-temporal", "residencia-renovacion", "cumplimiento-migratorio-empresa", "deportacion"],
+  related: ["ley-1683-naturalizacion", "ley-171-07-jubilados-y-rentistas", "ley-169-14-regimen-especial", "ley-16-92-codigo-de-trabajo"],
+  sources: [
+    { name: "DGII: Ley núm. 285-04, General de Migración (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Ley285-04.pdf" },
+    { name: "DGII: Decreto 631-11, Reglamento de aplicación de la Ley 285-04 (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Reglamento285-04.pdf" },
+  ],
+  checked: "2026-12-20",
+};

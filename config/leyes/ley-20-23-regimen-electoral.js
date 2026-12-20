@@ -1,0 +1,130 @@
+// Ley núm. 20-23, Orgánica del Régimen Electoral. Sources at the end.
+module.exports = {
+  id: 'ley-20-23-regimen-electoral',
+  number: '20-23',
+  kind: 'ley',
+  short: { es: 'Ley Orgánica del Régimen Electoral', en: 'Electoral Law' },
+  official: 'Ley núm. 20-23 Orgánica del Régimen Electoral. Deroga la Ley núm. 15-19, Orgánica del Régimen Electoral y sus modificaciones',
+  date: '2023-02-17',
+  gaceta: 'G. O. núm. 11100',
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Vigente. Derogó y sustituyó la Ley 15-19. El Tribunal Constitucional, en la sentencia TC/0788/24, declaró inconstitucionales sus artículos 156 y 157, sobre las candidaturas independientes.',
+      en: 'In force. It repealed and replaced Law 15-19. In ruling TC/0788/24 the Constitutional Court struck down its articles 156 and 157, on independent candidacies.',
+    },
+  },
+  topic: 'derechos',
+  art: 'gobierno',
+  summary: {
+    es: 'La Ley 20-23 de régimen electoral explicada fácil: la cédula, cómo inscribirse y votar, el horario, la Junta Central Electoral y el voto en el exterior.',
+    en: 'Electoral Law 20-23 made simple: the cédula, how to register and vote, polling hours, the Junta Central Electoral and voting abroad.',
+  },
+  intro: {
+    es: 'Esta es la ley que organiza las elecciones en la República Dominicana. Dice cómo se vota, quién puede votar, qué hace la Junta Central Electoral (JCE) y cómo funciona la cédula. Sustituyó en 2023 a la Ley 15-19.',
+    en: 'This is the law that organises elections in the Dominican Republic. It says how people vote, who may vote, what the Junta Central Electoral (JCE, the electoral board) does and how the cédula (national ID card) works. In 2023 it replaced Law 15-19.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es la Junta Central Electoral?', en: 'What is the Junta Central Electoral?' },
+      p: {
+        es: 'Es la máxima autoridad que organiza las elecciones. Tiene un presidente y cuatro miembros, con sus suplentes, que elige el Senado por cuatro años con el voto de dos terceras partes de los senadores presentes. Tiene autonomía, es decir, no depende de otro poder del Estado para su trabajo. Su sede está en Santo Domingo, pero trabaja en todo el país y en el exterior.\n\nDebajo de ella están las juntas electorales de cada municipio, las oficinas que organizan el voto en el exterior (OCLEE) y los colegios electorales, que son las mesas donde usted vota.',
+        en: 'It is the highest authority that organises elections. It has a president and four members, with alternates, elected by the Senate for four years by two thirds of the senators present. It is autonomous, that is, it does not depend on another branch of the State for its work. Its seat is in Santo Domingo, but it works across the country and abroad.\n\nBelow it are the electoral boards of each municipality, the offices that organise voting abroad (OCLEE) and the colegios electorales, the polling stations where you vote.',
+      },
+    },
+    {
+      h: { es: 'La cédula: ¿quién la saca y cuándo se cambia?', en: 'The cédula: who gets one and when is it replaced?' },
+      p: {
+        es: 'Todo ciudadano tiene el deber y el derecho de sacar su cédula. Hay dos tipos. La cédula de identidad y electoral es la que se usa para votar. La cédula de identidad (de otro color, que dice "NO VOTA") es para los menores desde los doce años que la quieran sacar, para militares y policías en servicio y para los extranjeros residentes. Para sacarla hay que ir en persona y llevar el acta de nacimiento.\n\nUna vez que la tiene, no hace falta renovarla, salvo que se pierda o se dañe mucho, que usted cambie de nombre o de estado civil (por ejemplo, al casarse o divorciarse), o que se venza. Si cambia de nombre o de estado civil, tiene que presentarla en el centro de cedulación más cercano. Los duplicados y los cambios de datos llevan una tasa que fija la JCE.',
+        en: 'Every citizen has the duty and the right to get a cédula. There are two kinds. The cédula de identidad y electoral is the one used to vote. The cédula de identidad (a different colour, marked "NO VOTA", does not vote) is for minors from twelve who want one, serving military and police, and foreign residents. You must go in person and bring your birth certificate.\n\nOnce you have it, it does not need renewing, unless it is lost or badly damaged, you change your name or civil status (for example, on marrying or divorcing), or it expires. If your name or civil status changes, you must present it at the nearest cédula centre. Duplicates and data changes carry a fee set by the JCE.',
+      },
+      art: 'datos',
+    },
+    {
+      h: { es: '¿Quién puede votar y dónde?', en: 'Who can vote and where?' },
+      p: {
+        es: 'La inscripción en el registro electoral es personal, obligatoria y gratis para todo dominicano apto para votar. También se inscribe a quien va a cumplir dieciocho años antes o el mismo día de las próximas elecciones. Usted se inscribe según el lugar donde vive de manera habitual.\n\nOjo con las fechas: la inscripción con fines electorales se suspende desde 120 días antes de las primeras elecciones ordinarias hasta 30 días después de las últimas. Si piensa mudar su voto, hágalo con tiempo.\n\nNo pueden votar los miembros de las Fuerzas Armadas y de la Policía Nacional, ni quien tenga una condena criminal firme mientras dure, ni quien esté bajo interdicción judicial.',
+        en: 'Registration on the electoral roll is personal, compulsory and free for every Dominican able to vote. Anyone turning eighteen before or on the day of the next elections is registered too. You register according to where you usually live.\n\nWatch the dates: registration for voting purposes is suspended from 120 days before the first ordinary elections until 30 days after the last. If you plan to move your vote, do it in good time.\n\nMembers of the Armed Forces and National Police cannot vote, nor can someone with a final criminal sentence while it lasts, nor someone under judicial interdiction.',
+      },
+    },
+    {
+      h: { es: '¿Cómo es el día de votar?', en: 'What happens on election day?' },
+      p: {
+        es: 'La votación es en un solo día, de 7 de la mañana a 5 de la tarde, salvo que la JCE alargue el horario por una razón atendible. A las 5 cierran la entrada, pero votan todos los que ya estén en la fila.\n\nUsted hace fila por orden de llegada. Tienen preferencia, entre otros, las personas con discapacidad, los adultos mayores y las embarazadas. Entregue su cédula de identidad y electoral para que verifiquen que usted está en el padrón; sin ella no puede votar. Marque la boleta, dóblela y échela en la urna. Firma o pone su huella en la lista y le entintan el dedo índice de la mano izquierda.\n\nSi usted no puede votar solo, con permiso del presidente del colegio puede entrar con una persona de su confianza. Una misma persona no puede ayudar a más de dos.',
+        en: 'Voting takes place on a single day, from 7 in the morning to 5 in the afternoon, unless the JCE extends it for good reason. At 5 the doors close, but everyone already in line gets to vote.\n\nYou queue in order of arrival. Priority goes, among others, to people with disabilities, older adults and pregnant women. Hand over your cédula de identidad y electoral so they can check you are on the roll; without it you cannot vote. Mark the ballot, fold it and put it in the box. You sign or leave your fingerprint on the list and your left index finger is inked.\n\nIf you cannot vote alone, with the polling station president\'s permission you may bring a person you trust. One person may not help more than two voters.',
+      },
+    },
+    {
+      h: { es: 'El voto es secreto y ese día es libre', en: 'The vote is secret and the day is a holiday' },
+      p: {
+        es: 'El secreto del voto es un derecho y también un deber: nadie puede averiguar por quién votó usted, y usted no puede enseñar su boleta.\n\nEl día de las elecciones no es laborable donde se vota. Si su trabajo no se puede parar, el patrón tiene que darle el tiempo para ir a votar sin descontarle nada del sueldo.\n\nDesde 24 horas antes de la elección hasta 12 horas después de cerrar la votación no se puede vender ni repartir bebidas alcohólicas, salvo en los hoteles de zonas turísticas que la JCE identifique. La campaña termina a las doce de la noche del jueves antes de las elecciones, y en los ocho días antes de votar no se pueden publicar encuestas.\n\nNadie puede detener a un votante en las 24 horas antes del cierre, salvo en flagrante delito o con orden escrita de un juez.',
+        en: 'The secrecy of the vote is a right and also a duty: nobody may find out whom you voted for, and you may not show your ballot.\n\nElection day is not a working day where voting takes place. If your job cannot stop, the employer must give you time to vote without docking your pay.\n\nFrom 24 hours before the election until 12 hours after polls close, alcoholic drinks may not be sold or handed out, except in hotels in tourist zones identified by the JCE. Campaigning ends at midnight on the Thursday before the election, and polls may not be published in the eight days before voting.\n\nNobody may arrest a voter in the 24 hours before polls close, except when caught in the act or with a judge\'s written order.',
+      },
+    },
+    {
+      h: { es: '¿Y si vivo en el extranjero?', en: 'What if I live abroad?' },
+      p: {
+        es: 'Los dominicanos que viven fuera pueden votar para presidente y vicepresidente y para los diputados que representan a la comunidad dominicana en el exterior. Para eso necesita su cédula de identidad y electoral y estar inscrito en el Registro de Electores Residentes en el Exterior. Esa inscripción es voluntaria y se hace presentando la cédula.\n\nSi usted tiene otra nacionalidad, también puede votar, siempre que cumpla los requisitos y el país de su otra nacionalidad no lo prohíba.',
+        en: 'Dominicans living abroad may vote for president and vice president and for the deputies who represent the Dominican community abroad. You need your cédula de identidad y electoral and to be on the Register of Voters Residing Abroad. Registration is voluntary and done by presenting your cédula.\n\nIf you hold another nationality, you may vote too, as long as you meet the requirements and the country of your other nationality does not forbid it.',
+      },
+      art: 'viaje',
+    },
+    {
+      h: { es: '¿Qué hago si no me dejan votar?', en: 'What can I do if I am prevented from voting?' },
+      p: {
+        es: 'Si a usted le impiden votar o le violan sus derechos, su libertad o su seguridad durante la elección, puede pedir amparo (una protección rápida) por usted mismo o por medio de otra persona, por escrito o de palabra, ante cualquier juez o autoridad, y en especial ante las juntas electorales o el Tribunal Superior Electoral.\n\nLa ley también castiga los delitos electorales, y creó una Procuraduría Especializada, dentro de la Procuraduría General de la República, para investigarlos y perseguirlos.',
+        en: 'If you are prevented from voting or your rights, liberty or safety are violated during the election, you may seek amparo (fast protection) yourself or through someone else, in writing or orally, before any judge or authority, and especially before the electoral boards or the Tribunal Superior Electoral (electoral court).\n\nThe law also punishes electoral offences, and created a Specialised Prosecutor\'s Office, within the Attorney General\'s Office, to investigate and prosecute them.',
+      },
+      art: 'justicia',
+    },
+  ],
+  story: {
+    es: 'Yokasta se casó en Higüey en agosto y se mudó a la casa de su esposo, en otro municipio. En la oficina de su cooperativa le dijeron que su cédula todavía decía "soltera" y la dirección vieja. Ella leyó que, al cambiar de estado civil, la cédula hay que llevarla al centro de cedulación, y que el registro electoral se cierra 120 días antes de las primeras elecciones. Fue en septiembre con su acta de matrimonio, pagó la tasa del cambio de datos y actualizó también su dirección. Cuando llegaron las elecciones, votó en la escuela de su nuevo barrio, a cinco minutos a pie, en vez de coger dos guaguas.',
+    en: 'Yokasta got married in Higüey in August and moved to her husband\'s house, in another municipality. At her credit union\'s office they told her that her cédula still said "single" and showed the old address. She read that, when your civil status changes, the cédula must be taken to the cédula centre, and that the electoral roll closes 120 days before the first elections. She went in September with her marriage certificate, paid the data-change fee and updated her address too. When the elections came, she voted at the school in her new neighbourhood, five minutes\' walk away, instead of taking two guaguas (minibuses).',
+  },
+  joke: {
+    es: 'El día de las elecciones la fila más larga del barrio no es la del colegio electoral: es la del colmado a las cuatro de la tarde del día antes, porque desde ahí ya no se vende ni una cerveza.',
+    en: 'On election day the longest line in the neighbourhood is not at the polling station: it is at the colmado (corner shop) at four in the afternoon the day before, because from then on not a single beer can be sold.',
+  },
+  articles: [
+    { n: '5', es: 'El sufragio es universal, igual, directo y secreto.', en: 'Suffrage is universal, equal, direct and secret.' },
+    { n: '13', es: 'La JCE tiene un presidente y cuatro miembros con suplentes, elegidos por el Senado por cuatro años con dos tercios de los senadores presentes.', en: 'The JCE has a president and four members with alternates, elected by the Senate for four years by two thirds of the senators present.' },
+    { n: '80', es: 'La cédula no se renueva salvo pérdida o deterioro, cambio de nombre o estado civil, o caducidad.', en: 'The cédula is not renewed except for loss or damage, change of name or civil status, or expiry.' },
+    { n: '85', es: 'La inscripción con fines electorales se suspende desde 120 días antes de las primeras elecciones ordinarias hasta 30 días después de las últimas.', en: 'Registration for voting is suspended from 120 days before the first ordinary elections until 30 days after the last.' },
+    { n: '229', es: 'El día de elecciones no es laborable; quien deba trabajar tiene derecho al tiempo para votar sin rebaja de salario.', en: 'Election day is not a working day; anyone who must work is entitled to time to vote without loss of pay.' },
+    { n: '236', es: 'Se vota en un solo día, de 7:00 a. m. a 5:00 p. m., presentando la cédula de identidad y electoral.', en: 'Voting takes place on one day, from 7 a.m. to 5 p.m., showing the cédula de identidad y electoral.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿A qué hora abren y cierran los colegios electorales?', en: 'What time do polling stations open and close?' },
+      a: { es: 'De 7 de la mañana a 5 de la tarde, salvo que la JCE amplíe el horario. A las 5 se cierra la entrada, pero votan quienes ya están en la fila.', en: 'From 7 a.m. to 5 p.m., unless the JCE extends it. At 5 entry closes, but those already in line still vote.' },
+    },
+    {
+      q: { es: '¿Puedo votar con la cédula vencida o sin cédula?', en: 'Can I vote with an expired cédula or without one?' },
+      a: { es: 'La ley exige presentar la cédula de identidad y electoral para verificar que usted está en el padrón; sin ella no se puede votar. Si la suya está vencida, dañada o con datos viejos, renuévela con tiempo en la JCE.', en: 'The law requires you to show your cédula de identidad y electoral to check you are on the roll; without it you cannot vote. If yours is expired, damaged or out of date, renew it in good time at the JCE.' },
+    },
+    {
+      q: { es: '¿Me tienen que dar el día libre en el trabajo para votar?', en: 'Does my employer have to give me time off to vote?' },
+      a: { es: 'El día de elecciones no es laborable. Si su trabajo no se puede suspender, el empleador debe darle el tiempo necesario para votar sin descontarle el salario.', en: 'Election day is not a working day. If your work cannot stop, the employer must give you the time needed to vote without docking your pay.' },
+    },
+    {
+      q: { es: '¿Qué ley sustituyó a la Ley 15-19?', en: 'Which law replaced Law 15-19?' },
+      a: { es: 'La Ley 20-23, Orgánica del Régimen Electoral, promulgada el 17 de febrero de 2023 y publicada en la Gaceta Oficial núm. 11100.', en: 'Law 20-23, the Organic Law of the Electoral Regime, promulgated on 17 February 2023 and published in Gaceta Oficial no. 11100.' },
+    },
+    {
+      q: { es: '¿Puedo votar desde el extranjero?', en: 'Can I vote from abroad?' },
+      a: { es: 'Sí, para presidente y vicepresidente y para los diputados del exterior, si tiene su cédula de identidad y electoral y está inscrito en el Registro de Electores Residentes en el Exterior.', en: 'Yes, for president and vice president and for the overseas deputies, if you have your cédula de identidad y electoral and are on the Register of Voters Residing Abroad.' },
+    },
+    {
+      q: { es: '¿Cuándo se cambia la cédula después de casarse?', en: 'When do I change my cédula after marrying?' },
+      a: { es: 'La ley pide presentar la cédula en el centro de cedulación cada vez que cambie su nombre o su estado civil. El cambio de datos lleva una tasa fijada por la JCE.', en: 'The law asks you to present your cédula at the cédula centre whenever your name or civil status changes. The data change carries a fee set by the JCE.' },
+    },
+  ],
+  services: ['cedula-problemas', 'cedula-pasaporte', 'partidos'],
+  related: ['ley-33-18-partidos-politicos', 'ley-4-23-actos-del-estado-civil', 'constitucion-dominicana', 'ley-176-07-municipios', 'ley-137-11-tribunal-constitucional'],
+  sources: [
+    { name: 'Junta Central Electoral: Ley núm. 20-23, Gaceta Oficial núm. 11100 (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
+    { name: 'Acento: editorial sobre la sentencia TC/0788/24 y los artículos 156 y 157 de la Ley 20-23 (17/12/2024)', url: 'https://acento.com.do/editorial/una-extralimitacion-manipuladora-del-tribunal-constitucional-9435541.html' },
+  ],
+  checked: '2026-12-20',
+};

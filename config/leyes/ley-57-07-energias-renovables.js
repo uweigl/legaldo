@@ -1,0 +1,114 @@
+// Ley núm. 57-07, de Incentivo al Desarrollo de Fuentes Renovables de Energía y de sus Regímenes Especiales. Sources at the end.
+module.exports = {
+  id: 'ley-57-07-energias-renovables',
+  number: '57-07',
+  kind: 'ley',
+  short: { es: 'Ley de Energías Renovables', en: 'Renewable Energy Incentives Law' },
+  official: 'Ley núm. 57-07, de Incentivo al Desarrollo de Fuentes Renovables de Energía y de sus Regímenes Especiales',
+  date: '2007-05-07',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Modificada por la Ley 253-12 (que eliminó las exenciones del impuesto sobre la renta de los artículos 10 y 23 y bajó al 40 % el crédito del artículo 12), por la Ley 115-15 y por la Ley 225-20 (que cambiaron el artículo 5). Su reglamento vigente es el Decreto 65-23, que sustituyó al Decreto 202-08.',
+      en: 'Amended by Law 253-12 (which removed the income tax exemptions in articles 10 and 23 and cut the article 12 credit to 40%), by Law 115-15 and by Law 225-20 (which changed article 5). Its current regulation is Decree 65-23, which replaced Decree 202-08.',
+    },
+  },
+  topic: 'ambiente',
+  art: 'energia',
+  summary: {
+    es: 'La Ley 57-07 de energías renovables explicada fácil: paneles solares en casa o en la finca, impuestos que no paga y el crédito del 40 %.',
+    en: 'Law 57-07 on renewable energy made simple: solar panels at home or on the farm, taxes you do not pay and the 40% tax credit.',
+  },
+  intro: {
+    es: 'La Ley 57-07 premia a quien produce energía con el sol, el viento, el agua, la biomasa o el biogás. A usted le interesa si quiere poner paneles solares en su casa, su negocio o su finca: dice qué equipos entran sin pagar impuestos y qué rebaja puede tener en el impuesto sobre la renta.',
+    en: 'Law 57-07 rewards those who produce energy from the sun, wind, water, biomass or biogas. It matters to you if you want solar panels on your home, business or farm: it says which equipment comes in tax-free and what reduction you may get on income tax.',
+  },
+  parts: [
+    {
+      h: { es: '¿Para qué sirve esta ley?', en: 'What is this law for?' },
+      p: {
+        es: 'La ley quiere que el país dependa menos del petróleo que se compra afuera, que haya más inversión en energía limpia y que la producción de luz no esté toda en un solo sitio. Para eso da incentivos (ventajas en impuestos y financiamiento) a proyectos de energía renovable que demuestren que son viables en lo físico, lo técnico, lo ambiental y lo económico.\n\nEntran, por ejemplo, las instalaciones solares de cualquier tamaño, los parques de viento, las pequeñas hidroeléctricas de hasta 5 megavatios, las plantas de biomasa y de biocombustibles, las fincas energéticas (sembradas para producir energía) y los calentadores solares de agua.\n\nQuien revisa y recomienda los incentivos es la Comisión Nacional de Energía (CNE).',
+        en: 'The law aims to make the country less dependent on imported oil, attract investment in clean energy and spread power production around the country. To do so it gives incentives (tax and financing advantages) to renewable energy projects that show they are physically, technically, environmentally and financially viable.\n\nEligible projects include solar installations of any size, wind farms, small hydro plants of up to 5 megawatts, biomass and biofuel plants, energy farms (planted to produce energy) and solar water heaters.\n\nThe body that reviews and recommends the incentives is the National Energy Commission (CNE).',
+      },
+    },
+    {
+      h: { es: 'Los paneles entran sin impuestos', en: 'Panels come in tax-free' },
+      p: {
+        es: 'Con la recomendación de la CNE, los equipos para producir energía renovable quedan libres del 100 % de los impuestos de importación, y también del ITBIS y de los impuestos a la venta final. La ley trae una lista de equipos que entran en ese beneficio. Entre ellos:\n\nPaneles solares y celdas solares, baterías estacionarias de larga duración, inversores, los inversores que permiten mandar a la red la energía sobrante, calentadores solares de agua, turbinas de agua y de viento, y digestores para hacer biogás con los desechos de la finca.\n\nLa Dirección General de Aduanas aplica la exención con la certificación o resolución favorable de la CNE, según el reglamento.',
+        en: 'With the CNE\'s recommendation, equipment for producing renewable energy is exempt from 100% of import duties, and also from ITBIS (the Dominican VAT) and taxes on the final sale. The law lists the equipment that qualifies. It includes:\n\nSolar panels and cells, long-life stationary batteries, inverters, the inverters that send surplus power to the grid, solar water heaters, water and wind turbines, and digesters to make biogas from farm waste.\n\nThe Customs Directorate applies the exemption on the CNE\'s favourable certification or resolution, according to the regulation.',
+      },
+      art: 'energia',
+    },
+    {
+      h: { es: 'El crédito en el impuesto sobre la renta: hoy es hasta 40 %', en: 'The income tax credit: now up to 40%' },
+      p: {
+        es: 'El artículo 12 premia al que cambia o amplía su casa, su negocio o su industria para producir su propia energía renovable, sea dueño o inquilino. Al principio era hasta el 75 % del costo de los equipos; la Ley 253-12 lo bajó al 40 %.\n\nEse crédito se descuenta del impuesto sobre la renta en los tres años siguientes, un 33.33 % cada año. Como es un descuento de ese impuesto, sirve a quien paga impuesto sobre la renta.\n\nPara tenerlo, el proyecto tiene que estar aprobado y la CNE debe certificarlo después de inspeccionar los equipos; la DGII pide esa certificación. No cuentan los estudios, los gastos administrativos ni la obra civil o el edificio: solo los equipos.',
+        en: 'Article 12 rewards anyone, owner or tenant, who converts or expands a home, business or factory to produce its own renewable energy. Originally it was up to 75% of the equipment cost; Law 253-12 cut it to 40%.\n\nThe credit is taken off income tax over the next three years, 33.33% each year. Since it reduces that tax, it helps people who pay income tax.\n\nTo get it, the project must be approved and the CNE must certify it after inspecting the equipment; the DGII requires that certificate. Studies, administrative costs and civil works or buildings do not count: only the equipment.',
+      },
+    },
+    {
+      h: { es: 'Producir su propia luz y vender lo que sobra', en: 'Making your own power and selling the surplus' },
+      p: {
+        es: 'El reglamento de la ley (Decreto 65-23) llama autoproductor a quien produce energía renovable para su propio consumo. Puede hacerse solo o en grupo con otros vecinos o socios; en grupo, todos responden juntos.\n\nHay dos formas: sin excedentes, con un aparato que impide mandar energía a la red; y con excedentes, en la que usted puede inyectar a la red la energía que le sobra. El autoproductor puede mandar a la red hasta el 50 % de lo que produce, a los precios que fija la Superintendencia de Electricidad (SIE). La SIE es la que pone las reglas para instalar, conectar y vender esos excedentes.\n\nOjo: si vende la instalación o deja de producir antes de tiempo, debe avisar a la CNE y devolver parte de los incentivos, según la vida útil que falte (el reglamento cuenta 20 años).',
+        en: 'The law\'s regulation (Decree 65-23) calls anyone who produces renewable energy for their own use a self-producer. You can do it alone or as a group with neighbours or partners; in a group, everyone is jointly responsible.\n\nThere are two forms: without surplus, with a device that stops power going to the grid; and with surplus, where you may feed spare energy into the grid. A self-producer may send up to 50% of its output to the grid, at prices set by the Superintendency of Electricity (SIE). The SIE sets the rules for installing, connecting and selling that surplus.\n\nNote: if you sell the installation or stop producing early, you must tell the CNE and return part of the incentives in proportion to the remaining useful life (the regulation counts 20 years).',
+      },
+    },
+    {
+      h: { es: 'Proyectos de la comunidad o la cooperativa', en: 'Community and cooperative projects' },
+      p: {
+        es: 'Las organizaciones comunitarias, asociaciones de productores y cooperativas registradas que quieran montar un proyecto pequeño de energía renovable, de hasta 500 kilovatios y para uso de la comunidad, pueden pedir financiamiento a las tasas más bajas del mercado por hasta el 75 % del costo de la obra y su instalación.\n\nPara eso la CNE separa cada año el 20 % del fondo para energía renovable y ahorro de energía que viene de la ley de impuestos a los combustibles (Ley 112-00).\n\nEsto le puede servir a una asociación de caficultores o a una cooperativa de la loma que quiera luz solar para su centro de acopio o su escuela.',
+        en: 'Community organisations, producers\' associations and registered cooperatives that want a small renewable energy project, of up to 500 kilowatts and for community use, may apply for financing at the lowest market rates for up to 75% of the cost of the works and installation.\n\nFor this the CNE sets aside each year 20% of the renewable energy and energy saving fund that comes from the fuel tax law (Law 112-00).\n\nThis can help a coffee growers\' association or a hill-country cooperative that wants solar power for its collection centre or its school.',
+      },
+    },
+    {
+      h: { es: 'Lo que la ley ya no da', en: 'What the law no longer gives' },
+      p: {
+        es: 'La ley original liberaba del impuesto sobre la renta, por diez años, los ingresos de vender energía renovable y de vender e instalar ciertos equipos hechos en el país, y también los de los biocombustibles. La Ley 253-12, de 2012, eliminó esas exenciones de los artículos 10 y 23.\n\nPor eso, si alguien le vende un sistema solar diciéndole que "con la 57-07 no paga renta por diez años" o que "le devuelven el 75 %", esa información es vieja. Hoy lo que queda para la casa y el negocio es la exención en la importación y el ITBIS de los equipos de la lista, y el crédito de hasta el 40 % para el autoproductor.',
+        en: 'The original law exempted from income tax, for ten years, income from selling renewable energy and from selling and installing certain locally made equipment, as well as biofuel income. Law 253-12, of 2012, removed those exemptions in articles 10 and 23.\n\nSo if someone sells you a solar system saying "with 57-07 you pay no income tax for ten years" or "you get 75% back", that information is out of date. What remains today for homes and businesses is the import and ITBIS exemption on listed equipment, and the credit of up to 40% for self-producers.',
+      },
+    },
+  ],
+  story: {
+    es: 'Don Fello tiene una granja de cerdos en Moca y cada mes la factura de luz se le comía la ganancia. Su hija, que estudia en Santiago, le leyó la Ley 57-07: los digestores para hacer biogás y los paneles solares están en la lista de equipos sin impuestos de importación ni ITBIS. Antes de comprar, fueron a preguntar a la CNE qué papeles hacían falta para la certificación, y el vendedor que les prometía "el 75 % de vuelta" se quedó sin cliente, porque ya eso es el 40 %. Hoy el biogás calienta las parideras y los paneles mueven las bombas de agua. "Lo único que todavía huele mal en esta granja", dice don Fello, "es la cuenta de lo que yo pagaba antes".',
+    en: 'Don Fello has a pig farm in Moca, and every month the power bill ate his profit. His daughter, a student in Santiago, read him Law 57-07: biogas digesters and solar panels are on the list of equipment free of import duty and ITBIS. Before buying, they asked the CNE which papers the certification needed, and the salesman promising "75% back" lost a customer, because it is 40% now. Today the biogas warms the farrowing pens and the panels run the water pumps. "The only thing on this farm that still stinks," says Don Fello, "is what I used to pay".',
+  },
+  joke: {
+    es: 'Con paneles en el techo, el sol de agosto por fin trabaja para uno y no al revés.',
+    en: 'With panels on the roof, the August sun finally works for you instead of the other way round.',
+  },
+  articles: [
+    { n: '5', es: 'Qué proyectos pueden recibir incentivos: solares de cualquier tamaño, eólicos, hidroeléctricas de hasta 5 MW, biomasa, biocombustibles y otros.', en: 'Which projects may receive incentives: solar of any size, wind, hydro up to 5 MW, biomass, biofuels and others.' },
+    { n: '9', es: 'Exención del 100 % de impuestos de importación, y del ITBIS, para los equipos de la lista, con recomendación de la CNE.', en: '100% exemption from import duties, and from ITBIS, for listed equipment, on the CNE\'s recommendation.' },
+    { n: '12', es: 'Crédito en el impuesto sobre la renta para autoproductores (hoy hasta 40 % del costo de los equipos, por la Ley 253-12), en tres años.', en: 'Income tax credit for self-producers (now up to 40% of equipment cost, by Law 253-12), over three years.' },
+    { n: '13', es: 'Financiamiento de hasta el 75 % para proyectos comunitarios de hasta 500 kW.', en: 'Financing of up to 75% for community projects of up to 500 kW.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Los paneles solares pagan impuestos en República Dominicana?', en: 'Do solar panels pay taxes in the Dominican Republic?' },
+      a: { es: 'La Ley 57-07 exime del 100 % de los impuestos de importación, del ITBIS y de los impuestos a la venta final a los paneles y otros equipos de su lista, cuando la CNE lo recomienda. La exención la aplica Aduanas con la certificación de la CNE.', en: 'Law 57-07 exempts the panels and other listed equipment from 100% of import duties, ITBIS and final sale taxes, when the CNE recommends it. Customs applies the exemption with the CNE\'s certification.' },
+    },
+    {
+      q: { es: '¿Cuánto es el crédito fiscal por instalar paneles solares?', en: 'How much is the tax credit for installing solar panels?' },
+      a: { es: 'Hasta el 40 % del costo de los equipos, como crédito único contra el impuesto sobre la renta, descontado en tres años (33.33 % cada año). Antes era hasta 75 %, pero la Ley 253-12 lo redujo. Necesita la certificación de la CNE.', en: 'Up to 40% of the equipment cost, as a one-time credit against income tax, taken over three years (33.33% a year). It used to be up to 75%, but Law 253-12 reduced it. You need the CNE\'s certification.' },
+    },
+    {
+      q: { es: '¿Puedo vender a la red la luz que me sobra?', en: 'Can I sell my surplus power to the grid?' },
+      a: { es: 'Según el reglamento (Decreto 65-23), el autoproductor en la modalidad con excedentes puede inyectar a la red hasta el 50 % de lo que produce, a los precios que fija la Superintendencia de Electricidad, que también pone las reglas de conexión.', en: 'Under the regulation (Decree 65-23), a self-producer in the surplus mode may feed up to 50% of its output into the grid, at prices set by the Superintendency of Electricity, which also sets the connection rules.' },
+    },
+    {
+      q: { es: '¿Quién aprueba los incentivos de la Ley 57-07?', en: 'Who approves Law 57-07 incentives?' },
+      a: { es: 'La Comisión Nacional de Energía (CNE) evalúa y certifica los proyectos y los equipos. Aduanas aplica la exención de importación y la DGII aplica el crédito en el impuesto sobre la renta, ambas con la certificación de la CNE.', en: 'The National Energy Commission (CNE) assesses and certifies projects and equipment. Customs applies the import exemption and the DGII applies the income tax credit, both on the CNE\'s certification.' },
+    },
+  ],
+  services: ['incentivos-sectoriales', 'energia', 'telecom-energia'],
+  related: ['ley-125-01-electricidad', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-225-20-residuos-solidos', 'ley-64-00-medio-ambiente'],
+  sources: [
+    { name: 'DGII: Ley núm. 57-07, de Incentivo a las Energías Renovables y Regímenes Especiales (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/57-07.pdf' },
+    { name: 'DGII: Ley núm. 253-12, artículo 32 (PDF, G. O. 10697)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Codigo%20Tributario%20y%20Leyes%20que%20lo%20modifican%20y%20complementan/253-12.pdf' },
+    { name: 'DGII: Ley núm. 115-15 que modifica el artículo 5 de la Ley 57-07 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/115-15.pdf' },
+    { name: 'MICM: Decreto núm. 65-23, Reglamento de aplicación de la Ley 57-07 (PDF, G. O. 11101)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/decretos/2023/Decreto_65-23_que_establece_el_Reglamento_de_aplicacion_L.57-07_de_Incetivos_Energia_Renovable.pdf' },
+    { name: 'DGII: Ley núm. 225-20, artículo 174 (modifica el artículo 5 de la Ley 57-07) (PDF)', url: 'https://dgii.gov.do/legislacion/leyestributarias/documents/leyes%20de%20instituciones%20y%20fondos%20de%20terceros/225-20.pdf' },
+  ],
+  checked: '2026-12-20',
+};

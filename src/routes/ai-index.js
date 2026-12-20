@@ -57,6 +57,9 @@ r.get('/llms.txt', (req, res) => {
     '## Guides',
     ...guides.map((g) => `- [${g.title.en}](${BASE_URL}/guias/${g.id}?hl=en): ${g.summary.en}`),
     '',
+    '## Dominican laws explained in plain words',
+    ...require('../../config/leyes').laws.map((l) => `- [${require('./laws').label(l, (v) => v.en)}: ${l.short.en}](${BASE_URL}/leyes/${l.id}?hl=en): ${l.summary.en}`),
+    '',
     '## Free tools',
     ...T.catalog.filter((t) => t.id !== 'revisar-documento').map((t) => `- [${t.name.en}](${BASE_URL}/herramientas/${t.id}?hl=en)`),
     '',
@@ -67,7 +70,7 @@ r.get('/llms.txt', (req, res) => {
     `- [How client information is protected](${BASE_URL}/seguridad?hl=en)`,
     `- [Privacy policy](${BASE_URL}/privacidad?hl=en)`,
     '',
-    'The guides and tools give general information, not legal advice for a particular case.',
+    'The guides, law explanations and tools give general information, not legal advice for a particular case.',
     '',
   ];
   res.type('text/plain; charset=utf-8').set('Cache-Control', 'public, max-age=3600').send(out.join('\n'));

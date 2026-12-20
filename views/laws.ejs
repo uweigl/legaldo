@@ -1,0 +1,33 @@
+<%- include('partials/top') %>
+<section class="wrap section page-head lw-head">
+  <img class="lw-hero" src="/img/leyes/constitucion.svg" alt="" width="480" height="300" loading="eager" decoding="async">
+  <p class="eyebrow"><%= tr('Biblioteca de leyes', 'Law library', 'Gesetzesbibliothek') %></p>
+  <h1><%= tr('Las leyes dominicanas, explicadas como se las explicaría un vecino', 'Dominican laws, explained the way a neighbour would', 'Dominikanische Gesetze, erklärt wie von einem Nachbarn') %></h1>
+  <p class="lead"><%= tr(`${total} leyes que tocan la vida diaria: el trabajo, la tierra, la familia, la casa, el negocio, la calle. Cada una en palabras sencillas, con un ejemplo de la vida real y la fuente oficial.`, `${total} laws that touch daily life: work, land, family, home, business, the street. Each in plain words, with a real-life example and the official source.`, `${total} Gesetze aus dem Alltag: Arbeit, Land, Familie, Wohnung, Geschäft, Straße. Jedes in einfachen Worten (auf Englisch), mit einem Beispiel aus dem Leben und der amtlichen Quelle.`) %></p>
+  <form class="lw-search" method="get" action="/leyes" role="search">
+    <label for="lw-q" class="sr-only"><%= tr('Buscar una ley', 'Search for a law', 'Ein Gesetz suchen') %></label>
+    <input id="lw-q" name="q" type="search" value="<%= q %>" maxlength="80" placeholder="<%= tr('Ej.: 16-92, alquiler, herencia, motor', 'E.g. 16-92, renting, inheritance, motorbike', 'Z. B. 16-92, Miete, Erbschaft') %>" autocomplete="off">
+    <% if (lang !== 'es') { %><input type="hidden" name="hl" value="<%= lang %>"><% } %>
+    <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+  </form>
+  <% if (q) { %><p class="hint" aria-live="polite"><%= shown ? tr(`${shown} de ${total} leyes con “${q}”.`, `${shown} of ${total} laws match “${q}”.`, `${shown} von ${total} Gesetzen passen zu „${q}“.`) : tr(`Ninguna ley con “${q}”. Pruebe con otra palabra o con el número.`, `No law matches “${q}”. Try another word or the number.`, `Kein Gesetz passt zu „${q}“. Versuchen Sie ein anderes Wort oder die Nummer.`) %> <a href="/leyes"><%= tr('Ver todas', 'See all', 'Alle ansehen') %></a></p><% } %>
+  <% if (!q && groups.length > 1) { %><nav class="filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>
+</section>
+<% groups.forEach((g) => { %>
+<section class="wrap section-tight lw-group" id="<%= g.id %>">
+  <h2><%= L(g.name) %></h2>
+  <div class="lw-grid">
+  <% g.items.forEach((l) => { %><a class="lw-card" href="/leyes/<%= l.id %>">
+    <img src="/img/leyes/<%= l.art %>.svg" alt="" width="480" height="300" loading="lazy" decoding="async">
+    <% const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
+    <strong><%= L(l.short) %></strong>
+    <span><%= L(l.summary) %></span>
+  </a><% }) %>
+  </div>
+</section>
+<% }) %>
+<section class="wrap narrow section-tight">
+  <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso. Las leyes cambian: cada página dice de qué fuente sale y el día en que la leímos. No están todas las leyes del país; vamos sumando las que más tocan la vida de la gente.', 'General information in plain words that does not replace a lawyer’s advice for your case. Laws change: each page names its source and the day we read it. Not every law of the country is here yet; we keep adding the ones that touch people’s lives most.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Gesetze ändern sich: Jede Seite nennt ihre Quelle und den Tag, an dem wir sie gelesen haben. Noch sind nicht alle Gesetze des Landes hier; wir ergänzen die, die das Leben der Menschen am meisten berühren.') %></p>
+  <p><a href="/guias"><%= tr('Guías de trámites', 'Guides to procedures', 'Ratgeber zu Verfahren') %></a> · <a href="/glosario"><%= tr('Glosario legal', 'Legal glossary', 'Rechtsglossar') %></a> · <a href="/servicios"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a></p>
+</section>
+<%- include('partials/bottom') %>

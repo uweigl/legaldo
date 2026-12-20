@@ -1,0 +1,56 @@
+// Biblioteca de leyes: every law file passes the checker, the pages render with their structured data, and the
+// search works without script.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-laws-'));
+process.env.RATE_LIMIT = 'off';
+const { app } = require('../server');
+const leyes = require('../config/leyes');
+
+let server, base;
+before(async () => { server = app.listen(0); await new Promise((r) => server.once('listening', r)); base = `http://127.0.0.1:${server.address().port}`; });
+after(() => { server.close(); fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); });
+const get = (p) => fetch(base + p, { redirect: 'manual', headers: { 'accept-language': 'es' } });
+const ld = (html) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
+
+test('every law file passes scripts/check-laws.js and has its drawings', () => {
+  assert.ok(leyes.laws.length >= 20, `only ${leyes.laws.length} laws`);
+  execFileSync(process.execPath, [path.join(__dirname, '../scripts/check-laws.js')], { stdio: 'pipe' });
+  for (const l of leyes.laws) {
+    for (const a of [l.art, ...l.parts.map((p) => p.art).filter(Boolean)]) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/leyes', a + '.svg')), `${l.id}: ${a}.svg`);
+  }
+});
+
+test('the library lists every law by topic, and its search works without script', async () => {
+  const html = await (await get('/leyes')).text();
+  for (const l of leyes.laws) assert.ok(html.includes(`href="/leyes/${l.id}"`), l.id);
+  const withNumber = leyes.laws.find((l) => l.number);
+  const found = await (await get('/leyes?q=' + encodeURIComponent(withNumber.number))).text();
+  assert.ok(found.includes(`href="/leyes/${withNumber.id}"`));
+  assert.match(found, /name="robots" content="noindex/);
+  assert.match(await (await get('/leyes?q=zzzqqq')).text(), /Ninguna ley/);
+  assert.equal((await get('/leyes/no-existe')).status, 404);
+});
+
+test('a law page explains it, ends on the firm’s services and carries Legislation, FAQ and breadcrumbs', async () => {
+  const l = leyes.laws.find((x) => x.number && x.services && x.services.length) || leyes.laws[0];
+  const html = await (await get('/leyes/' + l.id)).text();
+  assert.ok(html.includes(l.parts[0].h.es.replace(/&/g, '&amp;').replace(/"/g, '&#34;').replace(/'/g, '&#39;').slice(0, 20)));
+  if (l.services.length) assert.match(html, /\/empezar\?servicio=/);
+  assert.ok(!/su abogad[oa]\b/i.test(html.replace(/Su abogad[oa] o abogada/g, '')));
+  const g = ld(html);
+  const law = g.find((n) => n['@type'] === 'Legislation');
+  assert.ok(law && law.legislationJurisdiction && law.name === l.official);
+  assert.ok(g.find((n) => n['@type'] === 'FAQPage').mainEntity.length >= 3);
+  assert.deepEqual(g.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name).slice(1, 2), ['Biblioteca de leyes']);
+  // English page, and German shows the English text
+  assert.ok((await (await get('/leyes/' + l.id + '?hl=en')).text()).includes(l.short.en.replace(/&/g, '&amp;').replace(/'/g, '&#39;')));
+  const sm = await (await get('/sitemap.xml')).text();
+  assert.ok(sm.includes('/leyes/' + l.id));
+  assert.match(await (await get('/llms.txt')).text(), /Dominican laws explained/);
+});

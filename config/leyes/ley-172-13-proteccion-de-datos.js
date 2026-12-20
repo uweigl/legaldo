@@ -1,0 +1,125 @@
+// Ley núm. 172-13, sobre protección integral de los datos personales. Sources at the end.
+module.exports = {
+  id: 'ley-172-13-proteccion-de-datos',
+  number: '172-13',
+  kind: 'ley',
+  short: { es: 'Ley de Protección de Datos Personales', en: 'Personal Data Protection Law' },
+  official: 'Ley núm. 172-13 que tiene por objeto la protección integral de los datos personales asentados en archivos, registros públicos, bancos de datos u otros medios técnicos de tratamiento de datos destinados a dar informes, sean estos públicos o privados',
+  date: '2013-12-13',
+  gaceta: 'G. O. núm. 10737',
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Vigente. Derogó la Ley 288-05 sobre las Sociedades de Información Crediticia (los burós de crédito). La Superintendencia de Bancos la lista como vigente.',
+      en: 'In force. It repealed Law 288-05 on credit information companies (credit bureaus). The Superintendencia de Bancos lists it as in force.',
+    },
+  },
+  topic: 'derechos',
+  art: 'datos',
+  summary: {
+    es: 'La Ley 172-13 de protección de datos explicada fácil: el buró de crédito, cómo ver y corregir sus datos, cuánto tiempo guardan una deuda y el hábeas data.',
+    en: 'Law 172-13 on data protection made simple: the credit bureau, how to see and correct your data, how long a debt stays on file, and habeas data.',
+  },
+  intro: {
+    es: 'Esta ley protege la información de usted que está guardada en archivos y bases de datos, del Estado o de empresas privadas. Le da derecho a saber qué datos tienen de usted, para qué los usan, y a pedir que los corrijan o los borren cuando están mal. Una parte grande de la ley trata de los burós de crédito, que la ley llama Sociedades de Información Crediticia (SIC).',
+    en: 'This law protects information about you kept in files and databases, whether held by the State or private companies. It gives you the right to know what data they hold about you and what it is used for, and to have it corrected or deleted when it is wrong. A large part of the law deals with credit bureaus, which the law calls Sociedades de Información Crediticia (SIC).',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué protege esta ley?', en: 'What does this law protect?' },
+      p: {
+        es: 'Sus datos personales: su nombre, su cédula, su dirección, lo que debe y lo que paga, y otras cosas que digan quién es usted. La ley pide que esos datos sean ciertos, estén al día y se usen solo para lo que se recogieron.\n\nComo regla, nadie puede usar ni pasarle a otro sus datos sin su permiso libre, claro y por escrito (o por un medio parecido). Antes de pedírselo, le tienen que decir para qué los quieren, quién los va a tener y cómo puede usted verlos y corregirlos. La ley tiene excepciones: por ejemplo, el Estado cuando cumple sus funciones, los datos que salen de un contrato que usted firmó, y los bancos y burós de crédito con los datos de sus préstamos.',
+        en: 'Your personal data: your name, your ID number, your address, what you owe and what you pay, and anything else that identifies you. The law requires that data to be true, up to date and used only for the purpose it was collected for.\n\nAs a rule, nobody may use your data or pass it to someone else without your free, clear consent in writing (or by a similar means). Before asking, they must tell you what it is for, who will hold it and how you can see and correct it. The law has exceptions: for example, the State carrying out its functions, data arising from a contract you signed, and banks and credit bureaus with the data on your loans.',
+      },
+    },
+    {
+      h: { es: '¿Cómo veo lo que dice el buró de crédito de mí?', en: 'How do I see what the credit bureau says about me?' },
+      p: {
+        es: 'Usted puede pedirle su reporte de crédito al buró gratis cuatro veces al año, con al menos tres meses entre una vez y otra. Lo puede ver en las oficinas del buró o, si lo pide, por una plataforma segura en internet. El buró tiene hasta 5 días hábiles para entregárselo, claro y completo.\n\nCon cualquier otra base de datos, pública o privada, pasa algo parecido: después de pedirlo en persona o por acto de alguacil (una notificación que lleva un alguacil del tribunal), tienen 5 días hábiles para decirle qué datos tienen de usted. Si no cumplen, usted puede ir a un juzgado de primera instancia.',
+        en: 'You may ask the credit bureau for your credit report free of charge four times a year, at least three months apart. You can see it at the bureau\'s offices or, if you ask, through a secure online platform. The bureau has up to 5 working days to deliver it, clear and complete.\n\nThe same applies to any other database, public or private: after you ask in person or by acto de alguacil (a notice served by a court bailiff), they have 5 working days to tell you what data they hold on you. If they do not, you may go to a court of first instance.',
+      },
+      art: 'dinero',
+    },
+    {
+      h: { es: '¿Y si mis datos están mal?', en: 'What if my data is wrong?' },
+      p: {
+        es: 'Tiene derecho a que los corrijan, los actualicen o, cuando corresponda, los borren. Cuando el responsable de la base de datos comprueba el error, tiene hasta 10 días hábiles para corregirlo, y no le puede cobrar nada por eso. Mientras revisan, cada vez que den información suya tienen que decir que ese dato está en revisión.\n\nCon el buró hay un trámite especial. Usted presenta su reclamación por escrito o por acto de alguacil, diciendo cuál dato está mal y con copia de sus pruebas (el recibo de saldo, la carta del banco). El buró la manda al banco o negocio que dio el dato en un plazo de 10 días hábiles, y ese banco tiene 10 días hábiles para responder. Mientras tanto, el registro lleva la nota "Registro Impugnado por Hábeas Data". Si el banco no responde a tiempo, el buró tiene que cambiar o quitar el dato como usted pidió.',
+        en: 'You have the right to have it corrected, updated or, where appropriate, deleted. Once the database holder confirms the error, it has up to 10 working days to correct it, and cannot charge you for it. While they check, whenever they give out your information they must say that item is under review.\n\nWith the credit bureau there is a special procedure. You file your claim in writing or by acto de alguacil, saying which item is wrong and attaching copies of your proof (the paid-off receipt, the bank\'s letter). The bureau sends it to the bank or business that supplied the data within 10 working days, and that business has 10 working days to answer. Meanwhile the record carries the note "Registro Impugnado por Hábeas Data". If the business does not answer in time, the bureau must change or remove the item as you asked.',
+      },
+    },
+    {
+      h: { es: '¿Cuánto tiempo puede salir una deuda en el buró?', en: 'How long can a debt appear on the credit report?' },
+      p: {
+        es: 'La ley pone un límite de 48 meses (cuatro años). Para préstamos por cuotas de hasta 48 meses, se cuentan desde que se abrió el préstamo. Para préstamos más largos que estén vencidos, y para tarjetas de crédito y líneas de crédito atrasadas, se cuentan desde el último pago que usted hizo. Ese límite no aplica si hay una sentencia firme que condenó a la persona por un delito relacionado con ese crédito.\n\nSi usted paga completo un préstamo que estaba como "Legal" o "Incobrable" y se cierra, a los doce meses de cancelado el buró ya no puede mostrar esas palabras en el historial, aunque su puntaje todavía pueda sentirlo.\n\nY una buena noticia para el fiador: el atraso del deudor no puede aparecer en el reporte del fiador ni bajarle su puntaje.',
+        en: 'The law sets a limit of 48 months (four years). For instalment loans of up to 48 months, it counts from when the loan was opened. For longer loans in arrears, and for overdue credit cards and credit lines, it counts from your last payment. The limit does not apply when a final judgment convicted the person of an offence related to that credit.\n\nIf you pay off in full a loan marked "Legal" or "Incobrable" (uncollectable) and it is closed, twelve months after it was paid the bureau may no longer show those words in the history, even if your score may still feel it.\n\nAnd good news for guarantors: the borrower\'s arrears may not appear on the guarantor\'s report or lower the guarantor\'s score.',
+      },
+    },
+    {
+      h: { es: '¿Qué no puede guardar el buró?', en: 'What may the credit bureau not keep?' },
+      p: {
+        es: 'La ley prohíbe a los burós guardar o mostrar los saldos y movimientos de sus cuentas corrientes y de ahorro, sus certificados de depósito, ni nada sobre su vida sentimental, su salud física o mental, su religión, sus ideas políticas o su orientación sexual.\n\nLos datos más delicados en general (opiniones políticas, religión, salud, vida sexual, afiliación sindical) solo se pueden usar con su permiso expreso y por escrito, salvo las excepciones que la ley señala.',
+        en: 'The law forbids credit bureaus from keeping or showing the balances and movements of your current and savings accounts, your certificates of deposit, or anything about your love life, your physical or mental health, your religion, your political views or your sexual orientation.\n\nThe most sensitive data in general (political opinions, religion, health, sex life, union membership) may only be used with your express written consent, except in the cases the law lists.',
+      },
+    },
+    {
+      h: { es: '¿Qué es el hábeas data?', en: 'What is habeas data?' },
+      p: {
+        es: 'Es una acción ante el juez para conocer qué datos suyos guardan en un archivo y, si están errados, desactualizados o no los podían guardar, pedir que los corrijan, actualicen o borren. La puede presentar usted, su tutor, sus herederos o alguien con su poder. Se pone ante el juez del domicilio de quien tiene los datos y sigue el procedimiento del amparo, que es rápido.\n\nSi la reclamación es contra un dato del buró, primero se hace el trámite de reclamación ante el buró. Después de terminarlo, usted tiene 10 días hábiles para ir al tribunal.\n\nSi el mal uso de sus datos le causó daños, la ley dice que usted tiene derecho a ser indemnizado (que le paguen el daño).',
+        en: 'It is a court action to find out what data about you a file holds and, if it is wrong, out of date or should never have been kept, to have it corrected, updated or deleted. You, your guardian, your heirs or someone with your power of attorney can bring it. It is filed before the judge where the data holder is domiciled and follows the amparo procedure, which is fast.\n\nIf the complaint is about a credit bureau item, the bureau\'s claim procedure comes first. Once it is over, you have 10 working days to go to court.\n\nIf misuse of your data caused you harm, the law says you are entitled to compensation.',
+      },
+      art: 'justicia',
+    },
+    {
+      h: { es: '¿Quién vigila a los burós y qué castigos hay?', en: 'Who supervises the credit bureaus and what are the penalties?' },
+      p: {
+        es: 'Los burós solo pueden trabajar con permiso de la Junta Monetaria y están bajo la vigilancia de la Superintendencia de Bancos. La Superintendencia los puede multar, por ejemplo, si meten datos prohibidos, si le niegan a usted ver su reporte o si no corrigen un dato después de que usted ganó la reclamación.\n\nLa persona que a sabiendas meta datos falsos en un archivo, entre sin permiso a una base de datos o revele datos que debía guardar en secreto puede recibir una multa de 10 a 50 salarios mínimos, además de pagar los daños.',
+        en: 'Credit bureaus may only operate with the Junta Monetaria\'s authorisation and are supervised by the Superintendencia de Bancos (the bank regulator). The Superintendencia can fine them, for example, for including forbidden data, refusing to let you see your report, or not correcting an item after you won your claim.\n\nAnyone who knowingly enters false data into a file, breaks into a database or discloses data they were bound to keep secret can be fined 10 to 50 minimum wages, on top of paying for the harm.',
+      },
+    },
+  ],
+  story: {
+    es: 'Doña Carmen vende dulces de coco y habichuelas con dulce en Baní. Quiso sacar un préstamo para un horno nuevo y en la financiera le dijeron que no: el buró la mostraba con una tarjeta "Incobrable". Pero esa tarjeta ella la había saldado hacía más de un año. Pidió su reporte gratis, vio el error y llevó al buró una carta con copia del recibo de saldo. Su registro quedó marcado como impugnado y el buró mandó la reclamación al banco. El banco confirmó el pago y el dato se corrigió. Doña Carmen guardó todos los papeles en una funda, "por si acaso", y volvió a la financiera con su reporte nuevo.',
+    en: 'Doña Carmen sells coconut sweets and habichuelas con dulce (a sweet bean dessert) in Baní. She applied for a loan for a new oven and the lender said no: the credit bureau showed her with an "Incobrable" (uncollectable) card. But she had paid that card off more than a year earlier. She asked for her free report, saw the error and took the bureau a letter with a copy of the paid-off receipt. Her record was marked as disputed and the bureau sent the claim to the bank. The bank confirmed the payment and the item was corrected. Doña Carmen kept all the papers in a bag, "just in case", and went back to the lender with her new report.',
+  },
+  joke: {
+    es: 'En el colmado del barrio el fiao se apunta en una libreta, y cuando uno paga, el colmadero lo tacha delante de uno. Ahora la ley le pide al buró que haga lo mismo, pero con sello y en días hábiles.',
+    en: 'At the neighbourhood colmado (corner shop) credit is written down in a notebook, and when you pay, the owner crosses it out in front of you. Now the law asks the credit bureau to do the same, but with a stamp and in working days.',
+  },
+  articles: [
+    { n: '8', es: 'Comprobado el error, el responsable del banco de datos tiene hasta 10 días hábiles para corregir, actualizar o suprimir el dato, sin cobrarle nada.', en: 'Once the error is confirmed, the database holder has up to 10 working days to correct, update or delete the data, free of charge.' },
+    { n: '11', es: 'Usted puede pedir su reporte de crédito gratis cuatro veces al año, con al menos tres meses entre una y otra.', en: 'You may request your credit report free four times a year, at least three months apart.' },
+    { n: '12', es: 'El buró debe entregar el reporte en un plazo no mayor de 5 días hábiles.', en: 'The bureau must deliver the report within 5 working days at most.' },
+    { n: '25', es: 'Trámite de reclamación ante el buró: plazos de 10 días hábiles para el buró y para quien dio el dato, nota de "Registro Impugnado por Hábeas Data" y 10 días hábiles para ir a los tribunales después.', en: 'Claim procedure with the bureau: 10 working days for the bureau and for the data supplier, the note "Registro Impugnado por Hábeas Data", and 10 working days afterwards to go to court.' },
+    { n: '64', es: 'Las deudas se muestran en los reportes por un máximo de 48 meses, contados según el tipo de crédito.', en: 'Debts are shown on reports for at most 48 months, counted according to the type of credit.' },
+    { n: '68', es: 'El atraso del deudor no puede perjudicar el reporte del fiador; doce meses después de saldar un crédito "Legal" o "Incobrable" esas palabras ya no se publican.', en: 'The borrower\'s arrears may not harm the guarantor\'s report; twelve months after paying off a "Legal" or "Incobrable" credit those words are no longer shown.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Cuántas veces al año puedo ver gratis mi reporte de crédito?', en: 'How many times a year can I see my credit report for free?' },
+      a: { es: 'Cuatro veces al año, con al menos tres meses entre una y otra. El buró tiene hasta 5 días hábiles para entregárselo.', en: 'Four times a year, at least three months apart. The bureau has up to 5 working days to deliver it.' },
+    },
+    {
+      q: { es: '¿Cuánto tiempo dura una deuda en el buró de crédito en República Dominicana?', en: 'How long does a debt stay on the credit bureau in the Dominican Republic?' },
+      a: { es: 'La ley fija un máximo de 48 meses. Según el tipo de crédito, se cuentan desde que se abrió el préstamo o desde el último pago. Si usted salda un crédito marcado "Legal" o "Incobrable", esas palabras dejan de mostrarse a los doce meses.', en: 'The law sets a maximum of 48 months. Depending on the type of credit, it counts from when the loan was opened or from the last payment. If you pay off a credit marked "Legal" or "Incobrable", those words stop being shown after twelve months.' },
+    },
+    {
+      q: { es: '¿Cómo saco mi nombre del buró si ya pagué?', en: 'How do I clear my name with the credit bureau if I already paid?' },
+      a: { es: 'Pida su reporte, y si el dato está mal presente una reclamación por escrito al buró con la prueba del pago. El buró la envía al banco, que debe responder en 10 días hábiles; si no responde, el buró debe corregir el dato. Un abogado de Juris puede llevar la reclamación por usted.', en: 'Get your report and, if the item is wrong, file a written claim with the bureau with proof of payment. The bureau sends it to the bank, which must answer within 10 working days; if it does not, the bureau must correct the item. A Juris lawyer can handle the claim for you.' },
+    },
+    {
+      q: { es: '¿Me pueden poner en el buró por la deuda de alguien de quien fui fiador?', en: 'Can my credit report be hurt by a debt I guaranteed?' },
+      a: { es: 'La ley prohíbe que el atraso del deudor aparezca en el reporte del fiador o le baje el puntaje. Si le pasa, puede usar el trámite de reclamación de la ley.', en: 'The law forbids the borrower\'s arrears from appearing on the guarantor\'s report or lowering the guarantor\'s score. If it happens, you can use the law\'s claim procedure.' },
+    },
+    {
+      q: { es: '¿Qué es una acción de hábeas data?', en: 'What is a habeas data action?' },
+      a: { es: 'Es la acción ante el juez para conocer los datos que tienen de usted y exigir que los corrijan, actualicen o borren. Sigue el procedimiento rápido del amparo.', en: 'It is the court action to learn what data is held about you and demand it be corrected, updated or deleted. It follows the fast amparo procedure.' },
+    },
+  ],
+  services: ['buro-credito', 'derechos-datos', 'datos-personales'],
+  related: ['ley-200-04-acceso-a-la-informacion', 'ley-183-02-monetaria-y-financiera', 'ley-358-05-proteccion-al-consumidor', 'ley-53-07-alta-tecnologia', 'ley-137-11-tribunal-constitucional'],
+  sources: [
+    { name: 'Superintendencia de Bancos: Ley núm. 172-13 sobre Protección de Datos Personales (PDF)', url: 'https://www.sb.gob.do/media/4i1ploou/ley17213.pdf' },
+    { name: 'Superintendencia de Bancos: ficha de la Ley núm. 172-13 (estatus vigente)', url: 'https://www.sb.gob.do/regulacion/leyes/ley-no-172-13-proteccion-de-los-datos/' },
+  ],
+  checked: '2026-12-20',
+};

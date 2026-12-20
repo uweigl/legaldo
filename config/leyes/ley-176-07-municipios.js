@@ -1,0 +1,122 @@
+// Ley núm. 176-07 del Distrito Nacional y los Municipios. Sources at the end.
+module.exports = {
+  id: 'ley-176-07-municipios',
+  number: '176-07',
+  kind: 'ley',
+  short: { es: 'Ley del Distrito Nacional y los Municipios', en: 'Municipalities Law' },
+  official: 'Ley núm. 176-07 del Distrito Nacional y los Municipios',
+  date: '2007-07-17',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Vigente con cambios. Entre otros, la Ley 75-25 de 2025 modificó el artículo 21, que reparte en porcentajes el dinero del ayuntamiento (por ejemplo, subió del 4 % al 5 % lo destinado a programas de educación, salud y género). Hoy al síndico se le llama alcalde y al jefe del distrito municipal, director, como en la Ley electoral 20-23.',
+      en: 'In force with changes. Among others, Law 75-25 of 2025 amended article 21, which splits the council\'s money into percentages (for example, raising the share for education, health and gender programmes from 4% to 5%). Today the síndico is called the alcalde (mayor) and the head of a municipal district its director, as in Electoral Law 20-23.',
+    },
+  },
+  topic: 'derechos',
+  art: 'gobierno',
+  summary: {
+    es: 'La Ley 176-07 de municipios explicada fácil: qué hace el ayuntamiento, la junta de distrito municipal, el presupuesto participativo y cómo reclamar.',
+    en: 'Law 176-07 on municipalities made simple: what the town council does, municipal district boards, participatory budgeting and how to complain.',
+  },
+  intro: {
+    es: 'Esta ley organiza los ayuntamientos de los municipios y del Distrito Nacional, y también los distritos municipales. Dice qué servicios le tocan al ayuntamiento, cómo se gobierna, en qué tiene que gastar el dinero y cómo usted, como munícipe (vecino del municipio), puede participar y reclamar.',
+    en: 'This law organises the town councils of the municipalities and the Distrito Nacional, as well as municipal districts. It says which services belong to the council, how it is governed, what it must spend its money on and how you, as a munícipe (resident of the municipality), can take part and complain.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es el ayuntamiento y quién lo manda?', en: 'What is the town council and who runs it?' },
+      p: {
+        es: 'El ayuntamiento es el gobierno de su municipio. Tiene autonomía: maneja sus propios asuntos, su dinero y sus bienes.\n\nTiene dos partes que se vigilan entre sí. El concejo municipal, formado por los regidores, hace las normas del municipio (las ordenanzas y resoluciones) y fiscaliza; no administra. La parte ejecutiva la dirige el alcalde (la ley de 2007 lo llama síndico), que representa al ayuntamiento, dirige los servicios, nombra a los empleados y ejecuta lo que aprueba el concejo.\n\nAlcalde, vicealcalde y regidores los eligen los munícipes con su voto.',
+        en: 'The town council (ayuntamiento) is your municipality\'s government. It is autonomous: it runs its own affairs, money and property.\n\nIt has two parts that check each other. The municipal council, made up of the regidores (councillors), makes the municipality\'s rules (ordinances and resolutions) and oversees; it does not administer. The executive side is led by the alcalde (mayor; the 2007 law calls him or her síndico), who represents the council, runs the services, appoints staff and carries out what the council approves.\n\nThe mayor, deputy mayor and councillors are elected by the residents\' vote.',
+      },
+    },
+    {
+      h: { es: '¿Qué le toca hacer al ayuntamiento?', en: 'What must the town council do?' },
+      p: {
+        es: 'La ley le da al ayuntamiento, como cosa propia, asuntos como el tránsito en las calles y caminos, el uso del espacio público, los bomberos, el planeamiento urbano y la disciplina urbanística (que se construya según las reglas), los parques y áreas verdes, la limpieza y la recogida de basura, el alumbrado público, los mercados, mataderos y cementerios, los caminos rurales, aceras y contenes, y el transporte público urbano.\n\nComo servicios mínimos obligatorios en todo municipio están, entre otros: cementerios, recogida y disposición de la basura, limpieza de calles, mantenimiento de calles, aceras y caminos rurales, plazas y parques, biblioteca pública, instalaciones deportivas, matadero, mercado, defensa civil y bomberos. Las autopistas y carreteras entre municipios son del Gobierno central.',
+        en: 'The law gives the council, as its own responsibility, matters such as traffic on streets and roads, use of public space, firefighting, urban planning and building control, parks and green areas, street cleaning and rubbish collection, street lighting, markets, slaughterhouses and cemeteries, rural roads, pavements and kerbs, and urban public transport.\n\nMinimum compulsory services in every municipality include: cemeteries, rubbish collection and disposal, street cleaning, upkeep of streets, pavements and rural roads, squares and parks, a public library, sports facilities, a slaughterhouse, a market, civil defence and firefighting. Motorways and roads between municipalities belong to central government.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: '¿Y la junta de distrito municipal?', en: 'And the municipal district board?' },
+      p: {
+        es: 'Un distrito municipal es una parte del municipio, creada por ley, que se administra con cierta independencia pero bajo la coordinación del municipio al que pertenece. Lo gobiernan un director y una junta de distrito municipal con 3 vocales, que hacen un papel parecido al del concejo de regidores. Se eligen por voto directo de los que viven en el distrito.\n\nLa junta se encarga, en su territorio, de cosas como calles, aceras, caminos vecinales y puentes; cementerios; alumbrado público; recogida de basura y limpieza; registro de marcas y señales de animales; y vigilancia de caminos, campos, fuentes y ríos. Si usted vive en el campo, muchas veces su primera puerta es la junta de distrito.',
+        en: 'A municipal district is part of a municipality, created by law, that is run with some independence but under the coordination of its municipality. It is governed by a director and a municipal district board with 3 vocales (members), who play a role similar to the council of regidores. They are elected by direct vote of the district\'s residents.\n\nThe board handles, within its territory, things like streets, pavements, local roads and bridges; cemeteries; street lighting; rubbish collection and cleaning; the register of livestock brands and marks; and watching over roads, fields, springs and rivers. If you live in the countryside, the district board is often your first door.',
+      },
+      art: 'campo',
+    },
+    {
+      h: { es: '¿En qué se tiene que gastar el dinero?', en: 'What must the money be spent on?' },
+      p: {
+        es: 'El ayuntamiento recibe dinero del Presupuesto Nacional y cobra sus propios arbitrios y tasas. La ley no le deja gastarlo como quiera: el artículo 21 pone topes en porcentajes para el pago de personal y el funcionamiento, un mínimo para obras e inversión, y una parte para programas de educación, salud y género. Esos porcentajes se cambiaron en 2025 con la Ley 75-25.\n\nEl ayuntamiento debe publicar periódicamente cómo va su gasto, sobre todo la inversión, en boletines, en su página web u otros medios.',
+        en: 'The council receives money from the national budget and collects its own local taxes and fees. The law does not let it spend as it pleases: article 21 sets percentage caps for staff and running costs, a minimum for works and investment, and a share for education, health and gender programmes. Those percentages were changed in 2025 by Law 75-25.\n\nThe council must regularly publish how its spending is going, especially investment, in bulletins, on its website or by other means.',
+      },
+      art: 'dinero',
+    },
+    {
+      h: { es: '¿Qué es el presupuesto participativo?', en: 'What is participatory budgeting?' },
+      p: {
+        es: 'Es el sistema para que los vecinos decidan juntos qué obras hace el ayuntamiento con la parte del dinero que va para inversión. Funciona por asambleas: primero asambleas comunitarias en cada paraje o sector; luego asambleas de sección o de barrio, con delegados que escogen las obras dándole prioridad a las comunidades con más pobreza o menos servicios; y al final un cabildo abierto o asamblea municipal que aprueba el Plan de Inversión Municipal y elige un comité de seguimiento.\n\nEse plan es obligatorio: el ayuntamiento tiene que meterlo en el presupuesto del año. Las comunidades eligen comités de obra para vigilar cada obra, y el alcalde rinde cuentas dos veces al año ante los delegados.',
+        en: 'It is the system through which residents decide together which works the council carries out with the share of money set aside for investment. It works through assemblies: first community assemblies in each hamlet or neighbourhood; then section or neighbourhood assemblies, with delegates who choose the works, giving priority to the poorest or least-served communities; and finally an open council meeting (cabildo abierto) or municipal assembly that approves the Municipal Investment Plan and elects a monitoring committee.\n\nThat plan is binding: the council must put it in the year\'s budget. Communities elect works committees to watch each project, and the mayor reports twice a year to the delegates.',
+      },
+    },
+    {
+      h: { es: '¿Cómo participo y cómo reclamo?', en: 'How do I take part and how do I complain?' },
+      p: {
+        es: 'Como munícipe usted tiene derecho a usar los servicios municipales, a exigir que se presten bien, a participar en la gestión, a consultar los archivos del ayuntamiento y sacar copias, y a reclamar contra lo que le perjudique. Cada ayuntamiento debe tener una Oficina de Acceso a la Información Municipal.\n\nLas vías de participación son el derecho de petición, el referéndum y el plebiscito municipal (que pueden pedir el 5 % de los inscritos en el registro electoral del municipio), el cabildo abierto y el presupuesto participativo.\n\nContra una decisión del ayuntamiento puede presentar un recurso de reconsideración ante el mismo órgano que la tomó, dentro de un mes desde que se la notificaron, o ir directo a la vía contencioso-administrativa.',
+        en: 'As a resident you have the right to use municipal services, to demand they are provided properly, to take part in local government, to consult the council\'s records and get copies, and to complain against whatever harms you. Each council must have a Municipal Information Access Office.\n\nThe ways to take part are the right of petition, the municipal referendum and plebiscite (which 5% of those on the municipality\'s electoral roll may request), the open council meeting and participatory budgeting.\n\nAgainst a council decision you may file a recurso de reconsideración with the same body that made it, within one month of being notified, or go straight to the administrative courts.',
+      },
+      art: 'justicia',
+    },
+  ],
+  story: {
+    es: 'En un paraje de San Juan de la Maguana, cuando llovía, el camino a los conucos se volvía un lodazal y los productores de habichuelas perdían la cosecha esperando que secara. Doña Altagracia, presidenta de la junta de vecinos, fue a la asamblea comunitaria del presupuesto participativo y propuso el arreglo del camino. Los delegados de la sección lo pusieron entre las prioridades, porque el paraje no tenía ningún otro servicio, y el cabildo abierto lo aprobó en el Plan de Inversión Municipal. Al año siguiente, cuando empezó la obra, la comunidad eligió un comité de obra. Doña Altagracia lo preside y pasa por la obra cada mañana con su libreta.',
+    en: 'In a hamlet near San Juan de la Maguana, whenever it rained the road to the smallholdings turned into a mud bath and the bean growers lost their harvest waiting for it to dry. Doña Altagracia, president of the neighbourhood association, went to the participatory budget\'s community assembly and proposed fixing the road. The section delegates put it among the priorities, because the hamlet had no other service, and the open council meeting approved it in the Municipal Investment Plan. The next year, when work began, the community elected a works committee. Doña Altagracia chairs it and passes by the works every morning with her notebook.',
+  },
+  joke: {
+    es: 'En el cabildo abierto del pueblo todo el mundo pidió su obra, y el único acuerdo unánime fue que la asamblea siguiente empezara después del juego de dominó.',
+    en: 'At the town\'s open council meeting everyone asked for their own project, and the only unanimous agreement was that the next assembly should start after the dominoes game.',
+  },
+  articles: [
+    { n: '15', es: 'Derechos y deberes de los munícipes: elegir y ser elegido, usar los servicios, exigir que se presten con eficiencia, participar, consultar archivos y reclamar.', en: 'Residents\' rights and duties: to elect and be elected, use services, demand efficient service, take part, consult records and complain.' },
+    { n: '19', es: 'Competencias propias del ayuntamiento: tránsito, espacio público, bomberos, urbanismo, áreas verdes, higiene, caminos y aceras, mercados, cementerios, alumbrado, basura y transporte urbano, entre otras.', en: 'The council\'s own powers: traffic, public space, firefighting, planning, green areas, hygiene, roads and pavements, markets, cemeteries, lighting, rubbish and urban transport, among others.' },
+    { n: '80', es: 'El distrito municipal lo gobiernan un director y una junta de distrito municipal de 3 vocales.', en: 'A municipal district is governed by a director and a district board of 3 members.' },
+    { n: '138', es: 'El recurso de reconsideración contra actos municipales se presenta dentro de un mes desde la notificación, sin impedir ir directo a la vía contencioso-administrativa.', en: 'The recurso de reconsideración against municipal acts is filed within one month of notification, without preventing a direct challenge in the administrative courts.' },
+    { n: '236', es: 'Instituye el Presupuesto Participativo Municipal para que los ciudadanos participen en la discusión, elaboración y seguimiento del presupuesto de inversión.', en: 'Establishes Municipal Participatory Budgeting so citizens take part in discussing, drafting and monitoring the investment budget.' },
+    { n: '247', es: 'Es obligatorio incluir en el presupuesto del año el Plan de Inversión Municipal decidido en el cabildo abierto.', en: 'The Municipal Investment Plan decided at the open council meeting must be included in the year\'s budget.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Qué servicios tiene que dar el ayuntamiento?', en: 'What services must the town council provide?' },
+      a: { es: 'En todo municipio, entre otros: cementerios, recogida de basura, limpieza y mantenimiento de calles, aceras y caminos rurales, parques, biblioteca pública, instalaciones deportivas, matadero, mercado, defensa civil y bomberos.', en: 'In every municipality, among others: cemeteries, rubbish collection, cleaning and upkeep of streets, pavements and rural roads, parks, a public library, sports facilities, a slaughterhouse, a market, civil defence and firefighting.' },
+    },
+    {
+      q: { es: '¿Qué es una junta de distrito municipal?', en: 'What is a municipal district board?' },
+      a: { es: 'Es el gobierno de un distrito municipal: un director y 3 vocales elegidos por los residentes. Se ocupa de calles, caminos, alumbrado, basura, cementerios y otros servicios en su territorio, bajo la coordinación del municipio.', en: 'It is the government of a municipal district: a director and 3 members elected by residents. It handles streets, roads, lighting, rubbish, cemeteries and other services in its area, coordinated by the municipality.' },
+    },
+    {
+      q: { es: '¿Cómo funciona el presupuesto participativo municipal?', en: 'How does municipal participatory budgeting work?' },
+      a: { es: 'Por asambleas: comunitarias, luego de sección o barrio, y al final un cabildo abierto que aprueba el Plan de Inversión Municipal. El ayuntamiento tiene que incluir ese plan en su presupuesto.', en: 'Through assemblies: community ones, then section or neighbourhood ones, and finally an open council meeting that approves the Municipal Investment Plan. The council must include that plan in its budget.' },
+    },
+    {
+      q: { es: '¿Cómo reclamo una decisión del ayuntamiento?', en: 'How do I challenge a town council decision?' },
+      a: { es: 'Puede presentar un recurso de reconsideración ante el órgano que la tomó dentro de un mes, o ir directo a la vía contencioso-administrativa. Fuera del Distrito Nacional y la provincia Santo Domingo, esos casos los ve el juzgado de primera instancia, según la Ley 13-07. Un abogado de Juris puede orientarle.', en: 'You may file a recurso de reconsideración with the body that made it within one month, or go straight to the administrative courts. Outside the Distrito Nacional and Santo Domingo province, those cases go to the court of first instance, under Law 13-07. A Juris lawyer can advise you.' },
+    },
+    {
+      q: { es: '¿Puedo pedirle información al ayuntamiento?', en: 'Can I ask the town council for information?' },
+      a: { es: 'Sí. Cada ayuntamiento debe tener una Oficina de Acceso a la Información Municipal, y usted puede consultar sus archivos y pedir copias según la Ley 200-04.', en: 'Yes. Each council must have a Municipal Information Access Office, and you may consult its records and ask for copies under Law 200-04.' },
+    },
+  ],
+  services: ['municipal', 'terreno-municipal', 'licencia-construccion', 'acceso-informacion'],
+  related: ['ley-200-04-acceso-a-la-informacion', 'ley-107-13-derechos-ante-la-administracion', 'ley-13-07-tribunal-contencioso', 'ley-20-23-regimen-electoral', 'ley-225-20-residuos-solidos'],
+  sources: [
+    { name: 'Ley núm. 176-07 del Distrito Nacional y los Municipios (PDF, ri.gob.do)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_176-07.pdf' },
+    { name: 'Acento: "La cultura en los márgenes del presupuesto" (cita la Ley 75-25 que modificó el artículo 21)', url: 'https://acento.com.do/cultura/la-cultura-en-los-margenes-del-presupuesto-asimetrias-territoriales-y-el-imperativo-de-una-articulacion-nacional-iv-9805067.html' },
+    { name: 'Junta Central Electoral: Ley núm. 20-23, artículo 96 (alcaldes, directores y vocales de distritos municipales) (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
+    { name: 'Poder Judicial: Ley núm. 13-07, artículo 3 (contencioso administrativo municipal) (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_13_07.pdf' },
+  ],
+  checked: '2026-12-20',
+};

@@ -1,0 +1,109 @@
+// Ley núm. 146-02 sobre Seguros y Fianzas, with the compulsory vehicle insurance of Ley 63-17. Sources at the end.
+// The full text of Ley 146-02 could not be opened in this session; the page keeps to what the sources below say.
+module.exports = {
+  id: 'ley-146-02-seguros-y-fianzas',
+  number: '146-02',
+  kind: 'ley',
+  short: { es: 'Ley sobre Seguros y Fianzas', en: 'Insurance and Bonds Law' },
+  official: 'Ley núm. 146-02 sobre Seguros y Fianzas de la República Dominicana',
+  date: '2002-09-09',
+  gaceta: null,
+  status: { code: 'vigente', note: null },
+  topic: 'dinero',
+  art: 'transito',
+  summary: {
+    es: 'La Ley 146-02 de Seguros y Fianzas explicada fácil: el seguro de ley del vehículo, qué cubre, cómo reclamar y la Superintendencia de Seguros.',
+    en: 'Law 146-02 on Insurance and Bonds made simple: compulsory vehicle insurance, what it covers, how to claim and the Superintendency of Insurance.',
+  },
+  intro: {
+    es: 'La Ley 146-02 regula los seguros, los reaseguros y las fianzas en el país, y a las compañías que los venden. La vigila la Superintendencia de Seguros. Para la mayoría de la gente, donde más se siente es en el seguro del vehículo, el que todo el mundo llama "seguro de ley", que la Ley 63-17 de tránsito hace obligatorio.',
+    en: 'Law 146-02 regulates insurance, reinsurance and bonds in the country, and the companies that sell them. The Superintendency of Insurance oversees it. For most people, where it matters most is vehicle insurance, what everyone calls the "seguro de ley" (legal minimum insurance), which transit Law 63-17 makes compulsory.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué regula esta ley?', en: 'What does this law regulate?' },
+      p: {
+        es: 'Todas las operaciones de seguros, reaseguros y fianzas en el país se rigen por la Ley 146-02. Un seguro es un contrato en que usted paga una prima (la cuota) y la aseguradora se compromete a pagar si ocurre lo que cubre la póliza. Una fianza es una garantía que una aseguradora da para que una persona o empresa cumpla lo que prometió.\n\nLas pólizas se tienen que suscribir en el país con aseguradoras autorizadas por la Superintendencia de Seguros.',
+        en: 'All insurance, reinsurance and bond operations in the country are governed by Law 146-02. Insurance is a contract in which you pay a premium and the insurer promises to pay if what the policy covers happens. A bond (fianza) is a guarantee an insurer gives that a person or company will do what it promised.\n\nPolicies must be underwritten in the country by insurers authorised by the Superintendency of Insurance.',
+      },
+    },
+    {
+      h: { es: 'El seguro de ley: todo vehículo tiene que tenerlo', en: 'Compulsory insurance: every vehicle must have it' },
+      p: {
+        es: 'La Ley 63-17 de tránsito dice que todos los dueños de vehículos de motor, sin excepción, tienen que comprar una póliza de seguro con una compañía autorizada por la Superintendencia de Seguros. Eso incluye el motor.\n\nSi lo paran sin seguro vigente, la multa es de uno a cinco salarios mínimos del sector público centralizado, y la DIGESETT le retiene el vehículo hasta que compre o renueve la póliza. Si una institución no le pone seguro a sus vehículos, sus funcionarios responden por las indemnizaciones.',
+        en: 'Transit Law 63-17 says all owners of motor vehicles, without exception, must buy an insurance policy from a company authorised by the Superintendency of Insurance. That includes motorcycles.\n\nIf you are stopped without valid insurance, the fine is one to five minimum wages of the central public sector, and DIGESETT (the traffic police) holds the vehicle until the policy is bought or renewed. If an institution does not insure its vehicles, its officers are liable for the compensation.',
+      },
+    },
+    {
+      h: { es: '¿Qué cubre y qué no cubre el seguro de ley?', en: 'What the compulsory insurance covers and does not cover' },
+      p: {
+        es: 'Según lo que explicó la Superintendencia de Seguros, el seguro de ley solo cubre dos cosas: los daños que usted le haga a la propiedad de otro, como el carro o la verja del vecino, y las lesiones o la muerte que cause a otras personas. Es un seguro para los demás.\n\nNo cubre su propio vehículo. Si quiere que le paguen los daños de su carro, por un choque, un robo o una inundación, tiene que comprar una cobertura de daños propios, lo que la gente llama "seguro full".',
+        en: 'As the Superintendency of Insurance has explained, compulsory insurance covers only two things: damage you cause to someone else\'s property, such as the neighbour\'s car or fence, and injuries or death you cause to other people. It is insurance for others.\n\nIt does not cover your own vehicle. If you want your own car\'s damage paid, from a crash, theft or flood, you must buy own-damage cover, what people call "seguro full" (comprehensive insurance).',
+      },
+    },
+    {
+      h: { es: 'Si tiene un accidente', en: 'If you have an accident' },
+      p: {
+        es: 'La Ley 63-17 manda que todo conductor envuelto en un accidente dé su nombre, su dirección, su número de licencia, la identificación del vehículo y el marbete del seguro a la persona perjudicada, a quien la acompañe o al agente. También manda ayudar a los heridos y llevarlos a recibir atención médica, salvo que moverlos sea peligroso o no quieran.\n\nDespués, avise a su aseguradora cuanto antes, dentro del plazo que diga su póliza. Tome fotos del lugar y de los daños.',
+        en: 'Law 63-17 requires every driver involved in an accident to give their name, address, licence number, the vehicle\'s identification and the insurance sticker to the injured person, anyone with them or the officer. It also requires helping the injured and getting them medical care, unless moving them is dangerous or they refuse.\n\nThen notify your insurer as soon as possible, within the period your policy sets. Take photos of the scene and the damage.',
+      },
+    },
+    {
+      h: { es: '¿Cómo reclamo a la aseguradora?', en: 'How do I claim from the insurer?' },
+      p: {
+        es: 'La Superintendencia de Seguros ha publicado lo que normalmente piden las aseguradoras: el aviso del siniestro (lo que pasó) en el plazo de la póliza, el formulario de reclamación lleno, fotos o videos de los daños, la prueba de que el vehículo es suyo (la matrícula o el contrato de venta notarizado y legalizado), copia del marbete del seguro vigente, copia de la cédula y el presupuesto de reparación original. La aseguradora puede pedir otros papeles razonables.\n\nCuando la aseguradora acepta el reclamo y se acuerda la indemnización, debe pagar en un plazo no mayor de 60 días.',
+        en: 'The Superintendency of Insurance has published what insurers usually ask for: notice of the claim (what happened) within the policy\'s period, the completed claim form, photos or videos of the damage, proof that the vehicle is yours (the registration or a notarised and legalised sales contract), a copy of the valid insurance sticker, a copy of your cédula and the original repair estimate. The insurer may ask for other reasonable papers.\n\nOnce the insurer accepts the claim and the compensation is agreed, it must pay within no more than 60 days.',
+      },
+    },
+    {
+      h: { es: 'Si la aseguradora no le responde', en: 'If the insurer does not answer' },
+      p: {
+        es: 'Primero reclame por escrito a la aseguradora y guarde copia. Si no le contesta, o si no se ponen de acuerdo, la Superintendencia de Seguros recuerda que los usuarios pueden acudir a su Dirección Jurídica, que actúa como amigable componedor, es decir, como un tercero que ayuda a las dos partes a llegar a un acuerdo.\n\nTambién tiene un Centro de Atención al Usuario que orienta por chat, correo y teléfono.',
+        en: 'First complain in writing to the insurer and keep a copy. If it does not answer, or you cannot agree, the Superintendency of Insurance reminds users that they may turn to its Legal Department, which acts as an amigable componedor (friendly mediator), a third party who helps both sides reach an agreement.\n\nIt also has a User Service Centre that gives guidance by chat, email and phone.',
+      },
+    },
+    {
+      h: { es: 'Si el caso llega a los tribunales', en: 'If the case goes to court' },
+      p: {
+        es: 'Cuando un tribunal condena al conductor a pagar daños y hace la sentencia oponible a la aseguradora (es decir, que la aseguradora también queda obligada), la Ley 63-17 dice que la víctima cobra primero el monto de la póliza, hasta su límite. Si la póliza no alcanza para todo, reclama el resto por las vías que la ley indica, como la garantía que haya prestado el conductor.\n\nPor eso importa saber el límite de su póliza: si causa un daño mayor, lo que falte puede salir de su bolsillo.',
+        en: 'When a court orders the driver to pay damages and makes the judgment enforceable against the insurer (meaning the insurer is bound too), Law 63-17 says the victim first collects the policy amount, up to its limit. If the policy does not cover everything, the rest is claimed through the means the law sets, such as the bond the driver posted.\n\nThat is why your policy limit matters: if you cause greater damage, what is missing may come out of your own pocket.',
+      },
+    },
+  ],
+  story: {
+    es: 'Wander hace delivery en su motor por las calles de La Vega. Un aguacero lo hizo resbalar y le rompió el retrovisor a una yipeta parqueada. Como tenía su seguro de ley al día, le dio al dueño su nombre, su licencia y el marbete, y llamó a la aseguradora esa misma tarde. La aseguradora le pagó el retrovisor al dueño de la yipeta. Pero cuando Wander preguntó por la goma y el foco de su motor, le explicaron que el seguro de ley no cubre lo suyo, solo lo de los demás. "Entonces mi seguro es más bueno con la yipeta que conmigo", dijo, y se puso a averiguar cuánto cuesta un plan con daños propios.',
+    en: 'Wander does deliveries on his motorbike around La Vega. A downpour made him skid and he broke the mirror of a parked SUV. Since his compulsory insurance was up to date, he gave the owner his name, licence and insurance sticker, and called the insurer that same afternoon. The insurer paid the SUV owner for the mirror. But when Wander asked about his bike\'s tyre and headlight, they explained that compulsory insurance does not cover his own things, only other people\'s. "So my insurance is nicer to the SUV than to me", he said, and started asking how much an own-damage plan costs.',
+  },
+  joke: {
+    es: 'El seguro de ley es como el vecino bueno: le paga la verja rota al de al lado, pero a usted ni un cafecito.',
+    en: 'Compulsory insurance is like the good neighbour: it pays for the broken fence next door, but does not even offer you a little coffee.',
+  },
+  faq: [
+    {
+      q: { es: '¿Qué cubre el seguro de ley de un carro en República Dominicana?', en: 'What does compulsory car insurance cover in the Dominican Republic?' },
+      a: { es: 'Según la Superintendencia de Seguros, solo los daños a la propiedad ajena y las lesiones o la muerte de terceros. No cubre los daños a su propio vehículo.', en: 'According to the Superintendency of Insurance, only damage to others\' property and injury or death of third parties. It does not cover damage to your own vehicle.' },
+    },
+    {
+      q: { es: '¿Cuál es la multa por andar sin seguro?', en: 'What is the fine for driving without insurance?' },
+      a: { es: 'La Ley 63-17 fija una multa de uno a cinco salarios mínimos del sector público centralizado, y la DIGESETT retiene el vehículo hasta que se compre o renueve la póliza.', en: 'Law 63-17 sets a fine of one to five minimum wages of the central public sector, and DIGESETT holds the vehicle until the policy is bought or renewed.' },
+    },
+    {
+      q: { es: '¿En cuánto tiempo tiene que pagar la aseguradora?', en: 'How long does the insurer have to pay?' },
+      a: { es: 'La Superintendencia de Seguros ha indicado que, una vez aceptada la reclamación y acordada la indemnización, la aseguradora debe pagar en un plazo no mayor de 60 días.', en: 'The Superintendency of Insurance has said that once the claim is accepted and the compensation agreed, the insurer must pay within no more than 60 days.' },
+    },
+    {
+      q: { es: '¿Dónde me quejo de una aseguradora?', en: 'Where do I complain about an insurer?' },
+      a: { es: 'Después de reclamar a la aseguradora, puede acudir a la Dirección Jurídica de la Superintendencia de Seguros, que actúa como amigable componedor cuando no hay respuesta o hay desacuerdo.', en: 'After complaining to the insurer, you can go to the Legal Department of the Superintendency of Insurance, which acts as a friendly mediator when there is no answer or a dispute.' },
+    },
+  ],
+  services: ['seguro-reclamo', 'accidente-sin-seguro', 'seguros-contratos'],
+  related: ['ley-63-17-movilidad-y-transito', 'ley-358-05-proteccion-al-consumidor', 'ley-183-02-monetaria-y-financiera'],
+  sources: [
+    { name: 'DGII: Ley 63-17 de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf' },
+    { name: 'DGII: Reglamento 1-18 del ISC (define los servicios de seguro según la Ley 146-02 y cita su fecha, PDF)', url: 'https://dgii.gov.do/legislacion/reglamentos/Documents/2018/01-18.pdf' },
+    { name: 'DGII: Decreto 420-23 (cita la Ley 146-02 del 9 de septiembre de 2002, PDF)', url: 'https://www.dgii.gov.do/legislacion/decretos/Documents/2023/Decreto420-23.pdf' },
+    { name: 'Acento: Documentos que debes entregar al seguro si tu carro sufrió daños por inundación (08-11-2022)', url: 'https://acento.com.do/economia/documentos-que-debes-entregar-al-seguro-si-tu-carro-sufrio-danos-por-inundacion-9128291.html' },
+    { name: 'Acento: Superintendencia de Seguros llama a la prevención ante lluvias (11-04-2026)', url: 'https://acento.com.do/actualidad/superintendencia-de-seguros-llama-a-la-prevencion-ante-lluvias-y-exhorta-a-revisar-coberturas-por-inundaciones-9657758.html' },
+  ],
+  checked: '2026-12-20',
+};

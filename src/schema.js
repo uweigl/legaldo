@@ -11,6 +11,7 @@ const PRIVATE = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
 const SECTIONS = {
   servicios: { es: 'Servicios y precios', en: 'Services & pricing', de: 'Leistungen und Preise' },
   guias: { es: 'Guías legales', en: 'Legal guides', de: 'Rechtsratgeber' },
+  leyes: { es: 'Biblioteca de leyes', en: 'Law library', de: 'Gesetzesbibliothek' },
   glosario: { es: 'Glosario legal', en: 'Legal glossary', de: 'Rechtsglossar' },
   herramientas: { es: 'Herramientas gratuitas', en: 'Free tools', de: 'Kostenlose Werkzeuge' },
   plantillas: { es: 'Plantillas de documentos', en: 'Document templates', de: 'Dokumentvorlagen' },
@@ -148,6 +149,44 @@ function article(g, lang, url) {
   });
 }
 
+// A Dominican law page: the law itself (schema.org Legislation) and our plain-words explanation of it (an Article
+// about it). Only what the page shows: number, official title, date and status when the sources give them.
+function legislation(l, lang, url) {
+  if (!l || !l.id) return null;
+  const status = { vigente: 'https://schema.org/InForce', modificada: 'https://schema.org/InForce', derogada: 'https://schema.org/NotInForce' }[l.status && l.status.code];
+  const law = clean({
+    '@type': 'Legislation',
+    '@id': `${url}#ley`,
+    name: l.official,
+    alternateName: text(l.short, 'es'),
+    legislationIdentifier: l.number ? `Ley ${l.number}` : undefined,
+    legislationType: { ley: 'Ley', codigo: 'Código', constitucion: 'Constitución' }[l.kind],
+    legislationDate: l.date || undefined,
+    legislationJurisdiction: COUNTRY,
+    legislationLegalForce: status,
+    inLanguage: 'es',
+    sameAs: (l.sources || []).map((s) => s.url).filter((u) => /^https:/.test(u)).slice(0, 3),
+  });
+  const explained = clean({
+    '@type': 'Article',
+    '@id': `${url}#articulo`,
+    headline: text(l.short, lang).slice(0, 110),
+    description: text(l.summary, lang),
+    inLanguage: lang === 'de' ? 'en' : lang,
+    url,
+    mainEntityOfPage: url,
+    image: `${BASE_URL}/img/leyes/${l.art}.svg`,
+    about: { '@id': `${url}#ley` },
+    articleSection: (l.parts || []).map((p) => text(p.h, lang)).filter(Boolean),
+    dateModified: l.checked || undefined,
+    citation: (l.sources || []).map((s) => s.url),
+    author: { '@id': FIRM_ID },
+    publisher: { '@id': FIRM_ID },
+    isPartOf: { '@id': SITE_ID },
+  });
+  return [law, explained];
+}
+
 function faqPage(faqs, lang, url) {
   if (!Array.isArray(faqs)) return null;
   const mainEntity = faqs
@@ -187,12 +226,13 @@ function graph(locals = {}) {
   const nodes = [legalService(lang, has, place), webSite(), breadcrumbs(path, lang, locals.title)];
   if (/^\/servicios\/[^/]+\/?$/.test(path)) nodes.push(service(locals.service, lang, url));
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
+  if (/^\/leyes\/[^/]+\/?$/.test(path) && locals.law) nodes.push(...(legislation(locals.law, lang, url) || []));
   const toolId = (/^\/herramientas\/([a-z0-9-]+)/.exec(path) || [])[1];
   const tool = toolId && require('./tools').catalog.find((t) => t.id === toolId);
   if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
-  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
+  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || /^\/leyes\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
 }
 
@@ -205,4 +245,4 @@ function script(locals) {
   return g ? `<script type="application/ld+json">${serialize(g)}</script>` : '';
 }
 
-module.exports = { graph, script, serialize, breadcrumbs, legalService, webSite, service, article, faqPage, termSet };
+module.exports = { graph, script, serialize, breadcrumbs, legalService, webSite, service, article, legislation, faqPage, termSet };

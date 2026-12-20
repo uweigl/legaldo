@@ -6389,3 +6389,61 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .rp-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; overflow-wrap: anywhere; }
 .vp-recs { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: 0.9rem; }
 .vp-recs a { overflow-wrap: anywhere; }
+
+/* Biblioteca de leyes (/leyes, views/laws.ejs and law.ejs; drawings from scripts/law-art.js) */
+.lw-hero { display: block; width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); margin: 0 0 1.2rem; }
+.lw-head .lw-hero { max-width: 360px; }
+.lw-search { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.2rem 0 0.6rem; max-width: 560px; }
+.lw-search input { flex: 1 1 12rem; min-width: 0; }
+.lw-topics { margin-top: 1rem; }
+.lw-group { content-visibility: auto; contain-intrinsic-block-size: auto 700px; }
+.lw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 0.9rem; }
+.lw-card { display: grid; gap: 0.3rem; align-content: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 0 1rem; overflow: hidden; text-decoration: none; color: var(--ink); min-width: 0; }
+.lw-card img { width: 100%; height: auto; aspect-ratio: 8 / 5; display: block; margin-bottom: 0.4rem; }
+.lw-card > span, .lw-card > strong { padding: 0 1rem; overflow-wrap: anywhere; }
+.lw-card strong { font-family: var(--serif); font-size: 1.1rem; }
+.lw-card > span:last-child { color: var(--muted); font-size: 0.95rem; }
+.lw-card:hover { border-color: var(--teal); box-shadow: var(--shadow); color: var(--ink); }
+.lw-num { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); text-transform: uppercase; }
+.lw-law h1 { overflow-wrap: anywhere; }
+.lw-crumbs { font-size: 0.95rem; }
+.lw-note { margin: -0.4rem 0 1rem; }
+.lw-status { display: inline-block; font-size: 0.9rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: #e7f3ec; color: var(--ok); margin: 0 0 1rem; }
+.lw-status.lw-derogada { background: #fbe9ea; color: #8f0c1c; }
+.lw-status.lw-modificada { background: #fbf2dc; color: #5c430d; }
+.lw-toc { background: var(--sand); border-radius: var(--radius); padding: 0.9rem 1.2rem; margin: 1.4rem 0; }
+.lw-toc p { margin: 0 0 0.4rem; }
+.lw-toc ol { margin: 0; padding-left: 1.3rem; }
+.lw-toc li { margin: 0.2rem 0; }
+.lw-part { margin: 1.8rem 0; }
+.lw-part::after { content: ''; display: table; clear: both; }
+.lw-mini { float: right; width: 38%; max-width: 220px; height: auto; border-radius: 10px; margin: 0.3rem 0 0.6rem 1rem; }
+.lw-story { background: #eef6f8; border-left: 4px solid #3f8fb0; border-radius: var(--radius); padding: 1rem 1.2rem; margin: 2rem 0; }
+.lw-story .eyebrow { color: #1f5f7a; margin-bottom: 0.4rem; }
+.lw-story p:last-child { margin-bottom: 0; }
+.lw-joke { display: flex; gap: 0.9rem; align-items: center; background: #fff8e6; border: 1px dashed #e0b84a; border-radius: var(--radius); padding: 0.9rem 1.1rem; margin: 2rem 0; }
+.lw-joke img { flex: 0 0 auto; width: 64px; height: 64px; }
+.lw-joke p { margin: 0; }
+.lw-articles dl, .lw-card-facts dl { margin: 0; }
+.lw-articles dt { font-weight: 700; color: var(--teal); margin-top: 0.9rem; }
+.lw-articles dd { margin: 0.2rem 0 0; }
+.lw-faq { margin: 2rem 0; }
+.lw-help .panel { margin: 0.8rem 0; }
+.lw-card-facts { border-top: 1px solid var(--line); margin-top: 2.2rem; padding-top: 0.6rem; font-size: 0.95rem; }
+.lw-card-facts dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; }
+.lw-card-facts dt { font-weight: 600; color: var(--muted); }
+.lw-card-facts dd { margin: 0; overflow-wrap: anywhere; }
+.lw-card-facts ul { margin: 0; }
+@media (max-width: 520px) {
+  .lw-mini { float: none; display: block; width: 100%; max-width: 320px; margin: 0 0 0.8rem; }
+  .lw-card-facts dl { grid-template-columns: minmax(0, 1fr); }
+  .lw-card-facts dd { margin-bottom: 0.5rem; }
+}
+@media (max-width: 359px) { .lw-joke { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 520px) {
+  .lw-card { grid-template-columns: 88px minmax(0, 1fr); column-gap: 0.8rem; padding: 0.7rem 0.8rem; }
+  .lw-card img { grid-row: 1 / span 3; width: 88px; border-radius: 8px; margin: 0; align-self: start; }
+  .lw-card > span, .lw-card > strong { padding: 0; }
+  .lw-card > span:last-child { font-size: 0.9rem; }
+}
+@media (max-width: 299px) { .lw-card { grid-template-columns: 60px minmax(0, 1fr); } .lw-card img { width: 60px; } }

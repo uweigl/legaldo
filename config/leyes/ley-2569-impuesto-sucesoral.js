@@ -1,0 +1,118 @@
+// Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones (1950), as amended. Sources at the end (the DGII's
+// consolidated text and its taxpayer guides of 2026).
+module.exports = {
+  id: 'ley-2569-impuesto-sucesoral',
+  number: '2569',
+  kind: 'ley',
+  short: { es: 'Ley de Impuesto sobre Sucesiones y Donaciones', en: 'Inheritance and Gift Tax Law' },
+  official: 'Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones',
+  date: '1950-12-04',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Vigente con cambios. La Ley núm. 288-04 fijó la tasa en 3 % y la Ley núm. 173-07 el plazo de 90 días para declarar. El Tribunal Constitucional, en la sentencia TC/0033/12, anuló el artículo 7 (recargo para herederos que viven en el extranjero) y otras disposiciones. La DGII aplica también reglas del Código Tributario y de leyes posteriores.',
+      en: 'In force with changes. Law 288-04 set the rate at 3% and Law 173-07 the 90-day filing deadline. The Constitutional Court, in ruling TC/0033/12, struck down article 7 (a surcharge for heirs living abroad) and other provisions. The DGII also applies rules from the Tax Code and later laws.',
+    },
+  },
+  topic: 'dinero',
+  art: 'herencia',
+  summary: {
+    es: 'La Ley 2569 de impuesto sucesoral explicada fácil: tasa del 3 %, plazo de 90 días, qué se descuenta, exenciones y el impuesto a las donaciones.',
+    en: 'Law 2569 on inheritance tax made simple: the 3% rate, the 90-day deadline, deductions, exemptions and the gift tax.',
+  },
+  intro: {
+    es: 'Cuando una persona fallece y deja casa, finca, cuentas o un motor, sus herederos reciben esos bienes y la ley les pide pagar un impuesto: el impuesto sucesoral. La misma ley cobra un impuesto cuando alguien regala bienes en vida, que es el impuesto sobre donaciones. Los dos los maneja la Dirección General de Impuestos Internos (DGII).',
+    en: 'When a person dies and leaves a house, a farm, accounts or a motorbike, the heirs receive those assets and the law asks them to pay a tax: the inheritance tax. The same law taxes giving property away during one’s lifetime, which is the gift tax. Both are handled by the tax authority, the Dirección General de Impuestos Internos (DGII).',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué bienes pagan este impuesto?', en: 'Which assets pay this tax?' },
+      p: {
+        es: 'Pagan todos los bienes que están en el país, sean casas, terrenos, vehículos o dinero, haya o no testamento. Los bienes muebles, como cuentas y acciones, pagan aunque estén fuera del país, si la persona fallecida era dominicana o vivía en la República Dominicana.\n\nEl impuesto lo pagan los herederos, los sucesores y quienes reciben algo por testamento (los legatarios). Cada uno paga sobre su parte.',
+        en: 'All assets located in the country are taxed, whether houses, land, vehicles or money, with or without a will. Movable assets, such as accounts and shares, are taxed even if they are abroad, if the deceased was Dominican or lived in the Dominican Republic.\n\nThe tax is paid by the heirs, successors and anyone receiving something under a will (legatees). Each pays on their own share.',
+      },
+      art: 'casa',
+    },
+    {
+      h: { es: '¿Cuánto hay que pagar?', en: 'How much has to be paid?' },
+      p: {
+        es: 'La tasa es de 3 % de la masa sucesoral, o sea, de todo lo que deja la persona, después de restar lo que la ley permite descontar.\n\nSe descuentan, entre otras cosas: las deudas del fallecido que consten por escrito; los gastos de la última enfermedad que quedaron sin pagar; los impuestos que dejó pendientes; los gastos del funeral; lo que se les debía a sus trabajadores; los gastos de sellos e inventario; y las hipotecas sobre inmuebles en el país, sin pasar del valor del inmueble.',
+        en: 'The rate is 3% of the estate, that is, of everything the person leaves, after subtracting what the law allows to be deducted.\n\nDeductions include: the deceased’s debts recorded in writing; unpaid costs of the last illness; taxes left unpaid; funeral costs; what was owed to the deceased’s workers; the costs of seals and inventory; and mortgages on property in the country, up to the property’s value.',
+      },
+      art: 'impuestos',
+    },
+    {
+      h: { es: '¿Hay herencias que no pagan?', en: 'Are some inheritances exempt?' },
+      p: {
+        es: 'Sí. Según la guía de la DGII de julio de 2026, no pagan las herencias de menos de RD$1,000,000, y cuando los herederos son parientes directos (hijos o padres) el límite sube a RD$2,000,000. La DGII dice que estos montos se ajustan cada año por la inflación.\n\nTampoco pagan: el bien de familia protegido por la ley, los seguros de vida del fallecido, lo que se deja a instituciones públicas o de caridad reconocidas por el Estado, las cuentas de fondos de pensiones hasta 5 salarios mínimos y las cuentas en asociaciones de ahorros y préstamos hasta RD$3,000.',
+        en: 'Yes. According to the DGII’s guide of July 2026, inheritances under RD$1,000,000 do not pay, and when the heirs are direct relatives (children or parents) the limit rises to RD$2,000,000. The DGII says these amounts are adjusted every year for inflation.\n\nAlso exempt: a family homestead protected by law (bien de familia), the deceased’s life insurance, bequests to public or State-recognised charitable institutions, pension fund accounts up to 5 minimum wages, and savings and loan association accounts up to RD$3,000.',
+      },
+    },
+    {
+      h: { es: '¿Cuándo y dónde se declara?', en: 'When and where is it filed?' },
+      p: {
+        es: 'La declaración jurada de sucesiones se presenta dentro de los 90 días después del fallecimiento. La puede firmar uno de los herederos o un abogado apoderado, ante notario, en el formulario de la DGII. Se deposita en la oficina de Impuestos Internos más cercana a la última dirección donde vivió la persona fallecida.\n\nSe lleva el acta de defunción, las cédulas, las actas de nacimiento de los herederos, el acta de matrimonio si la hay, el testamento si existe, los títulos de los bienes, las certificaciones de los bancos y las facturas de los gastos que se van a descontar. Si no da tiempo, antes de los 90 días se puede pedir una prórroga de hasta 105 días más, en dos partes de 60 y 45 días.',
+        en: 'The sworn inheritance return is filed within 90 days after the death. One of the heirs or an authorised lawyer can sign it, before a notary, on the DGII form. It is lodged at the tax office nearest the deceased’s last address.\n\nYou bring the death certificate, ID cards, the heirs’ birth certificates, the marriage certificate if any, the will if one exists, the property titles, bank certificates and receipts for the expenses to be deducted. If there is not enough time, before the 90 days are up you can ask for an extension of up to 105 more days, in two parts of 60 and 45 days.',
+      },
+    },
+    {
+      h: { es: '¿Qué pasa si declaro tarde o no pago?', en: 'What if I file late or do not pay?' },
+      p: {
+        es: 'Declarar tarde trae un recargo sobre el impuesto: 10 % si es hasta un mes tarde, y sube por tramos hasta 50 % si pasa más de un año. Después de que la DGII calcula el impuesto, hay 30 días para pagar, y se puede pedir un acuerdo de pago. Si no está de acuerdo con el cálculo, puede pedir una reconsideración dentro de 30 días.\n\nLo más importante para el campo: mientras no se pague, los bienes heredados no se pueden vender ni hipotecar sin permiso de la DGII, el Registro de Títulos no entrega el título a nombre de los herederos y el notario no puede hacer la venta.',
+        en: 'Filing late brings a surcharge on the tax: 10% if up to a month late, rising in steps to 50% after more than a year. After the DGII calculates the tax, there are 30 days to pay, and a payment plan can be requested. If you disagree with the calculation, you can ask for reconsideration within 30 days.\n\nMost important for farm families: until it is paid, inherited property cannot be sold or mortgaged without the DGII’s permission, the Title Registry will not issue the title in the heirs’ names, and a notary cannot draw up the sale.',
+      },
+      art: 'tierra',
+    },
+    {
+      h: { es: '¿Y si regalo un terreno en vida?', en: 'What if I give away land while alive?' },
+      p: {
+        es: 'Eso es una donación, y también paga impuesto. Lo paga quien recibe, salvo que el acto diga que lo paga quien dona. Según la DGII, la tasa es la misma del impuesto sobre la renta de las empresas vigente al momento de la donación, que es 27 % desde 2015. La declaración se presenta dentro de los 30 días de la donación.\n\nOjo: si un padre le "vende" a un hijo, o entre esposos o hermanos, la ley puede presumir que fue una donación. En esos casos la DGII aplica la tasa del impuesto sucesoral, que en 2026 es 3 %. No pagan las donaciones a instituciones de caridad reconocidas, las que crean un bien de familia, ni las de bajo valor (para 2026, hasta el monto exento del impuesto sobre la renta, RD$480,000.01 según la DGII).',
+        en: 'That is a gift, and it is taxed too. The recipient pays, unless the deed says the giver pays. According to the DGII, the rate is the corporate income tax rate in force at the time of the gift, which has been 27% since 2015. The return is filed within 30 days of the gift.\n\nNote: if a parent "sells" to a child, or between spouses or siblings, the law may presume it was a gift. In those cases the DGII applies the inheritance tax rate, 3% in 2026. Exempt are gifts to recognised charities, gifts that create a family homestead, and low-value gifts (for 2026, up to the income tax exempt amount, RD$480,000.01 according to the DGII).',
+      },
+    },
+  ],
+  story: {
+    es: 'Cuando murió don Pancho, sus tres hijos heredaron la finca de cacao en Castillo y una cuenta en la cooperativa. Pasaron meses sin hacer nada, hasta que uno quiso vender su parte y el notario le dijo que sin el pago del impuesto sucesoral no se podía. Fueron a la oficina de Impuestos Internos de San Francisco de Macorís con el acta de defunción, sus cédulas y actas, el título de la finca y la factura del funeral, que se descuenta. Como declararon tarde, les tocó pagar un recargo. La hermana mayor dijo: "Si hubiéramos venido en los primeros 90 días, ese dinero era para abono".',
+    en: 'When don Pancho died, his three children inherited the cocoa farm in Castillo and an account at the cooperative. Months went by without them doing anything, until one wanted to sell his share and the notary told him it could not be done without paying the inheritance tax. They went to the tax office in San Francisco de Macorís with the death certificate, their ID cards and birth certificates, the farm title and the funeral receipt, which is deductible. Since they filed late, they had to pay a surcharge. The eldest sister said: "If we had come in the first 90 days, that money would have gone on fertiliser".',
+  },
+  joke: {
+    es: 'Dice Leo: la DGII acepta cheque certificado, transferencia y pago en el banco. Lo que todavía no acepta es un racimo de plátanos, por muy maduro que esté.',
+    en: 'Leo says: the DGII accepts certified cheques, transfers and bank payments. What it still does not accept is a bunch of plantains, however ripe.',
+  },
+  articles: [
+    { n: '6', es: 'Fija la tasa del impuesto sucesoral en 3 % de la masa sucesoral, después de las deducciones (modificado por la Ley 288-04).', en: 'Sets the inheritance tax at 3% of the estate after deductions (amended by Law 288-04).' },
+    { n: '26', es: 'La declaración de sucesiones se hace dentro de 90 días de abierta la sucesión; la de donaciones, dentro de 30 días (modificado por la Ley 173-07).', en: 'The inheritance return is filed within 90 days of the opening of the estate; the gift return within 30 days (amended by Law 173-07).' },
+    { n: '36', es: 'Sin el pago del impuesto, los bienes heredados o donados no se pueden vender ni gravar sin autorización, ni se expide el título.', en: 'Without payment of the tax, inherited or gifted property cannot be sold or encumbered without authorisation, nor is the title issued.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Cuánto es el impuesto sucesoral en República Dominicana?', en: 'How much is inheritance tax in the Dominican Republic?' },
+      a: { es: 'El 3 % de la masa sucesoral, después de restar las deudas, los gastos funerarios y los demás descuentos que permite la ley.', en: '3% of the estate, after subtracting debts, funeral costs and the other deductions the law allows.' },
+    },
+    {
+      q: { es: '¿Cuál es el plazo para declarar una sucesión?', en: 'What is the deadline to file an inheritance return?' },
+      a: { es: '90 días después del fallecimiento. Antes de que se venzan se puede pedir a la DGII una prórroga de hasta 105 días, en dos partes de 60 y 45 días.', en: '90 days after the death. Before they run out you can ask the DGII for an extension of up to 105 days, in two parts of 60 and 45 days.' },
+    },
+    {
+      q: { es: '¿Qué pasa si no pago el impuesto sucesoral?', en: 'What happens if I do not pay the inheritance tax?' },
+      a: { es: 'Se acumulan recargos e intereses, y los bienes no se pueden vender, hipotecar ni pasar a nombre de los herederos en el Registro de Títulos sin el pago o una autorización de la DGII.', en: 'Surcharges and interest build up, and the property cannot be sold, mortgaged or put in the heirs’ names at the Title Registry without payment or DGII authorisation.' },
+    },
+    {
+      q: { es: '¿Desde qué monto se paga impuesto por una herencia?', en: 'From what amount is an inheritance taxed?' },
+      a: { es: 'Según la guía de la DGII de julio de 2026, las herencias menores de RD$1,000,000 no pagan, y para hijos o padres el límite es RD$2,000,000. Estos montos se ajustan cada año por inflación.', en: 'According to the DGII’s July 2026 guide, inheritances under RD$1,000,000 are exempt, and for children or parents the limit is RD$2,000,000. These amounts are adjusted yearly for inflation.' },
+    },
+    {
+      q: { es: '¿Cuánto se paga por una donación?', en: 'How much tax is paid on a gift?' },
+      a: { es: 'La DGII cobra la misma tasa del impuesto sobre la renta de las empresas, 27 % desde 2015. Cuando la ley presume una donación entre parientes, aplica la tasa sucesoral, 3 % en 2026.', en: 'The DGII charges the corporate income tax rate, 27% since 2015. When the law presumes a gift between relatives, it applies the inheritance rate, 3% in 2026.' },
+    },
+  ],
+  services: ['impuesto-sucesoral', 'sucesion', 'traspaso-inmueble-heredado', 'donacion-inmueble'],
+  related: ['ley-11-92-codigo-tributario', 'ley-108-05-registro-inmobiliario', 'codigo-civil', 'ley-985-filiacion'],
+  sources: [
+    { name: 'DGII: Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones, texto con sus modificaciones (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf' },
+    { name: 'DGII: Guía del Contribuyente núm. 20, Impuesto sobre Sucesiones (julio de 2026) (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/2-Guia%2020%20-%20Gu%C3%ADa%20Impuesto%20sobre%20Sucesiones.pdf' },
+    { name: 'DGII: Guía del Contribuyente núm. 19, Impuesto sobre Donaciones (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/4-Guia%2019%20-%20Impuesto%20sobre%20Donaciones.pdf' },
+  ],
+  checked: '2026-12-20',
+};

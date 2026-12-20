@@ -1,0 +1,113 @@
+// Ley núm. 137-03 sobre Tráfico Ilícito de Migrantes y Trata de Personas. Sources at the end.
+module.exports = {
+  id: 'ley-137-03-trata-de-personas',
+  number: '137-03',
+  kind: 'ley',
+  short: { es: 'Ley sobre Tráfico Ilícito de Migrantes y Trata de Personas', en: 'Migrant Smuggling and Human Trafficking Law' },
+  official: 'Ley núm. 137-03 sobre Tráfico Ilícito de Migrantes y Trata de Personas',
+  date: '2003-08-07',
+  gaceta: null,
+  status: {
+    code: 'modificada',
+    note: {
+      es: 'Modificada en 2025 por la Ley 46-25, que según la prensa aumentó las penas de la trata, eliminó su prescripción y dejó de tomar en cuenta el consentimiento de la víctima. Los fiscales la aplicaban así en noviembre de 2026.',
+      en: 'Amended in 2025 by Law 46-25, which according to the press raised the penalties for trafficking, removed its statute of limitations and stopped taking the victim’s consent into account. Prosecutors were applying it this way in November 2026.',
+    },
+  },
+  topic: 'justicia',
+  art: 'justicia',
+  summary: {
+    es: 'La Ley 137-03 explicada fácil: qué es la trata de personas, qué es el tráfico de migrantes, los derechos de las víctimas y dónde pedir ayuda.',
+    en: 'Law 137-03 in plain words: what human trafficking is, what migrant smuggling is, victims’ rights and where to get help.',
+  },
+  intro: {
+    es: 'La Ley 137-03 castiga dos delitos graves: la trata de personas, que es captar y mover a alguien para explotarlo, y el tráfico ilícito de migrantes, que es cobrar por meter o sacar personas del país por la vía ilegal. También protege a las víctimas y les da derecho a atención y asistencia legal.',
+    en: 'Law 137-03 punishes two serious crimes: human trafficking, which is recruiting and moving someone to exploit them, and migrant smuggling, which is charging to take people into or out of the country illegally. It also protects victims and gives them the right to care and legal assistance.',
+  },
+  parts: [
+    {
+      h: { es: '¿Qué es la trata de personas?', en: 'What is human trafficking?' },
+      p: {
+        es: 'Es captar, transportar, trasladar, recibir o esconder a una persona usando amenazas, fuerza, engaño, rapto, abuso de poder, su necesidad, o pagando a quien tiene autoridad sobre ella, para explotarla.\n\nLa explotación puede ser sexual, pornografía, trabajos o servicios forzados, servidumbre por deudas (trabajar sin fin para pagar una deuda que nunca baja), matrimonio forzado, adopción irregular, obligar a pedir limosna, esclavitud o sacarle órganos. La ley dice que hay trata aunque la víctima haya dicho que sí. Una oferta de trabajo en otro país o en otra ciudad que suena demasiado buena es la trampa más común.',
+        en: 'It is recruiting, transporting, moving, receiving or hiding a person through threats, force, deception, abduction, abuse of power, their need, or by paying whoever has authority over them, in order to exploit them.\n\nThe exploitation can be sexual, pornography, forced labour or services, debt bondage (working endlessly to pay a debt that never goes down), forced marriage, irregular adoption, forced begging, slavery or organ removal. The law says it is trafficking even if the victim said yes. A job offer abroad or in another city that sounds too good is the most common trap.',
+      },
+    },
+    {
+      h: { es: '¿Qué es el tráfico ilícito de migrantes?', en: 'What is migrant smuggling?' },
+      p: {
+        es: 'Es ayudar a que una persona entre, salga o pase por el país sin cumplir los requisitos legales, a cambio de dinero u otro beneficio. Comete este delito quien lo promueve, lo organiza, lo financia, transporta a la gente por tierra, mar o aire, o colabora de cualquier forma.\n\nLos viajes en yola son el ejemplo más conocido, y la vida de los pasajeros corre peligro. La ley también castiga a quien falsifica pasaportes o documentos de viaje o consigue visados por vía ilegal. Si alguien muere o queda herido, o si quien lo hizo es un funcionario o un militar, la pena aumenta.',
+        en: 'It is helping a person enter, leave or pass through the country without meeting the legal requirements, in exchange for money or another benefit. The crime is committed by whoever promotes, organises or finances it, transports people by land, sea or air, or helps in any way.\n\nTrips by yola (small open boat) are the best-known example, and passengers’ lives are at risk. The law also punishes anyone who forges passports or travel documents or obtains visas illegally. If someone dies or is injured, or if the person responsible is a public official or a member of the armed forces, the penalty increases.',
+      },
+    },
+    {
+      h: { es: '¿Qué penas trae?', en: 'What are the penalties?' },
+      p: {
+        es: 'El texto original de 2003 ya castigaba estos delitos con reclusión: de diez a quince años el tráfico de migrantes y de quince a veinte años la trata, más multas en salarios mínimos. La reforma de 2025, la Ley 46-25, subió las penas de la trata.\n\nLa tentativa (intentarlo aunque no se logre) se castiga como si se hubiera hecho, y los cómplices reciben la misma pena que el autor. Hay agravantes que suman cinco años más, por ejemplo si la víctima es menor de dieciocho años, si hay varias víctimas, si se trata de un grupo organizado o si el autor es pariente o pareja de la víctima. Las empresas también pueden ser castigadas, hasta con su cierre.',
+        en: 'The original 2003 text already punished these crimes with imprisonment: ten to fifteen years for migrant smuggling and fifteen to twenty years for trafficking, plus fines in minimum wages. The 2025 reform, Law 46-25, raised the penalties for trafficking.\n\nAn attempt (trying even if it fails) is punished as if it had been done, and accomplices get the same penalty as the main offender. Aggravating circumstances add five more years, for example if the victim is under eighteen, if there are several victims, if an organised group is involved or if the offender is a relative or partner of the victim. Companies can also be punished, even with closure.',
+      },
+    },
+    {
+      h: { es: 'Los derechos de la víctima', en: 'The victim’s rights' },
+      p: {
+        es: 'El Estado debe proteger la privacidad y la identidad de la víctima de trata, con confidencialidad en el proceso. La víctima tiene derecho a asistencia legal para que su voz se escuche en el juicio, y a atención física, psicológica y social, con información sobre sus derechos.\n\nLa ley garantiza alojamiento adecuado, atención médica, acceso a la educación, capacitación y oportunidades de empleo. Las multas que se cobran a los culpables se destinan a indemnizar a las víctimas. Y si la víctima ayuda a identificar a los organizadores, el Ministerio Público puede excluirla de la persecución penal.',
+        en: 'The State must protect the privacy and identity of trafficking victims, with confidentiality in the proceedings. Victims have the right to legal assistance so their voice is heard at trial, and to physical, psychological and social care, with information about their rights.\n\nThe law guarantees suitable housing, medical care, access to education, training and job opportunities. The fines collected from offenders go to compensating victims. And if a victim helps identify the organisers, the Public Prosecutor’s Office can exclude them from prosecution.',
+      },
+      art: 'familia',
+    },
+    {
+      h: { es: '¿Dónde pedir ayuda o denunciar?', en: 'Where to get help or report it?' },
+      p: {
+        es: 'El Ministerio Público tiene una fiscalía especializada, la Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT), y las denuncias se presentan ante el Ministerio Público. La ley encarga además su cumplimiento a la Secretaría (hoy Ministerio) de la Mujer, a la de Relaciones Exteriores, a la Procuraduría General de la República y a la Dirección General de Migración.\n\nEl Ministerio Público pide a la gente que reconozca la trata, la rechace y la denuncie. Guarde los mensajes, los nombres, los números y las promesas que le hicieron, y llévelos cuando vaya a denunciar.',
+        en: 'The Public Prosecutor’s Office has a specialised unit, the Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT), and reports are filed with the Public Prosecutor’s Office. The law also entrusts its enforcement to the Secretariat (now Ministry) of Women, Foreign Affairs, the Attorney General’s Office and the General Directorate of Migration.\n\nThe Public Prosecutor’s Office asks people to recognise trafficking, reject it and report it. Keep the messages, names, numbers and promises made, and bring them when you go to report.',
+      },
+      art: 'seguridad',
+    },
+    {
+      h: { es: 'Si a usted lo acusan', en: 'If you are the one accused' },
+      p: {
+        es: 'Como en todo caso penal, usted tiene derecho a un abogado, a guardar silencio y a ser tratado como inocente hasta que haya sentencia. Las penas de esta ley son altas, así que conviene buscar defensa desde el primer día.\n\nTenga presente que el consentimiento de la víctima no sirve de excusa en la trata, y que haber "solo llevado el bote" o "solo prestado la casa" puede contar como complicidad, con la misma pena que el autor.',
+        en: 'As in any criminal case, you have the right to a lawyer, to remain silent and to be treated as innocent until there is a judgment. The penalties in this law are high, so it is wise to get a defence from day one.\n\nBear in mind that the victim’s consent is no excuse in trafficking, and that having "only driven the boat" or "only lent the house" can count as complicity, with the same penalty as the main offender.',
+      },
+    },
+  ],
+  story: {
+    es: 'A Yokasta, de veinte años, le escribió por Instagram una mujer de San Pedro de Macorís ofreciéndole trabajo de camarera en el extranjero, con pasaje pagado y "un sueldo en dólares". Solo tenía que entregarle su pasaporte "para los trámites". La tía de Yokasta, que vende frituras en el malecón, desconfió: nadie da tanto sin pedir algo. Fueron juntas a la fiscalía, contaron todo y llevaron las capturas de los mensajes. La fiscalía especializada investigó a la reclutadora. Yokasta se quedó con su pasaporte y con su libertad.',
+    en: 'Yokasta, twenty years old, got an Instagram message from a woman in San Pedro de Macorís offering her a waitress job abroad, with the ticket paid and "a salary in dollars". She only had to hand over her passport "for the paperwork". Yokasta’s aunt, who sells fried food on the seafront, was suspicious: nobody gives that much without asking for something. They went together to the prosecutor’s office, told everything and brought screenshots of the messages. The specialised unit investigated the recruiter. Yokasta kept her passport and her freedom.',
+  },
+  joke: null,
+  articles: [
+    { n: '1', es: 'Define la trata de personas y el tráfico ilícito de migrantes, y explica qué se entiende por explotación.', en: 'Defines human trafficking and migrant smuggling, and explains what counts as exploitation.' },
+    { n: '2', es: 'Castiga a quien promueva, financie, transporte o colabore en la entrada o salida ilegal de personas a cambio de un beneficio.', en: 'Punishes anyone who promotes, finances, transports or helps with the illegal entry or exit of people in exchange for a benefit.' },
+    { n: '3', es: 'Castiga la trata de personas aun con el consentimiento de la víctima; la Ley 46-25 aumentó su pena.', en: 'Punishes human trafficking even with the victim’s consent; Law 46-25 raised its penalty.' },
+    { n: '7', es: 'Lista los agravantes, como la muerte o lesión de la víctima, que sea menor de edad o que el autor sea funcionario.', en: 'Lists aggravating circumstances, such as the victim’s death or injury, the victim being a minor or the offender being a public official.' },
+    { n: '10', es: 'Las víctimas reciben atención física, psicológica y social, alojamiento, atención médica, educación y oportunidades de empleo.', en: 'Victims receive physical, psychological and social care, housing, medical care, education and job opportunities.' },
+  ],
+  faq: [
+    {
+      q: { es: '¿Cuál es la diferencia entre trata de personas y tráfico de migrantes?', en: 'What is the difference between human trafficking and migrant smuggling?' },
+      a: { es: 'En el tráfico de migrantes se cobra por pasar a alguien de un país a otro por la vía ilegal. En la trata se capta o mueve a la persona para explotarla, aunque no cruce ninguna frontera y aunque haya dicho que sí.', en: 'In migrant smuggling someone is charged to be taken from one country to another illegally. In trafficking a person is recruited or moved in order to be exploited, even without crossing any border and even if they said yes.' },
+    },
+    {
+      q: { es: '¿Cuál es la pena por trata de personas en República Dominicana?', en: 'What is the penalty for human trafficking in the Dominican Republic?' },
+      a: { es: 'El texto original de la Ley 137-03 fijaba de quince a veinte años de reclusión y multa. La Ley 46-25 de 2025 subió esas penas, y hay agravantes que suman cinco años más.', en: 'The original text of Law 137-03 set fifteen to twenty years’ imprisonment and a fine. Law 46-25 of 2025 raised those penalties, and aggravating circumstances add five more years.' },
+    },
+    {
+      q: { es: '¿Dónde denuncio un caso de trata?', en: 'Where do I report a trafficking case?' },
+      a: { es: 'Ante el Ministerio Público, que tiene una fiscalía especializada en trata y tráfico de migrantes (PETT). Lleve los mensajes, nombres y números que tenga.', en: 'With the Public Prosecutor’s Office, which has a unit specialised in trafficking and migrant smuggling (PETT). Bring any messages, names and numbers you have.' },
+    },
+    {
+      q: { es: '¿Castigan a la víctima de trata?', en: 'Is the trafficking victim punished?' },
+      a: { es: 'La ley protege a la víctima: le garantiza privacidad, atención y asistencia legal. Si ayuda a identificar a los organizadores, el Ministerio Público puede excluirla de la persecución penal.', en: 'The law protects the victim: it guarantees privacy, care and legal assistance. If the victim helps identify the organisers, the Public Prosecutor’s Office can exclude them from prosecution.' },
+    },
+  ],
+  services: ['victimas', 'querella', 'defensa-penal'],
+  related: ['ley-74-25-codigo-penal', 'ley-285-04-migracion', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-53-07-alta-tecnologia'],
+  sources: [
+    { name: 'Ministerio de Interior y Policía: Ley núm. 137-03 (PDF)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.137-03%20Sobre%20Tr%C3%A1fico%20Ilicito%20de%20Migraci%C3%B3n%20y%20Trata%20de%20Personas.pdf' },
+    { name: 'Acento: la Ley 46-25 y la Procuraduría Especializada (PETT) (8 de septiembre de 2025)', url: 'https://acento.com.do/actualidad/trata-de-personas-la-esclavitud-moderna-que-la-justicia-dominicana-busca-erradicar-9546430.html' },
+    { name: 'Acento: algunas novedades legales de 2025 (Ley 46-25)', url: 'https://acento.com.do/opinion/algunas-novedades-legales-de-2025-9598129.html' },
+    { name: 'Acento: la fiscalía aplica la Ley 137-03 modificada por la Ley 46-25 (11 de noviembre de 2026)', url: 'https://acento.com.do/actualidad/imponen-tres-meses-de-prision-preventiva-a-dos-investigados-por-trata-y-explotacion-sexual-de-menores-en-santiago-9788144.html' },
+    { name: 'Poder Judicial: Código Procesal Penal (derechos del imputado y de la víctima, PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_Procesal_Penal.pdf' },
+  ],
+  checked: '2026-12-20',
+};
