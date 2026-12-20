@@ -136,4 +136,5 @@ module.exports = {
     { name: 'DGII: Ley núm. 225-20, artículo 174 (modifica el artículo 5 de la Ley 57-07) (PDF)', url: 'https://dgii.gov.do/legislacion/leyestributarias/documents/leyes%20de%20instituciones%20y%20fondos%20de%20terceros/225-20.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (Gaceta Oficial)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_57-07_Sobre_Energias_Renovables.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2007, sin las modificaciones de las leyes 253-12, 115-15 y 225-20', en: 'original 2007 text, without the changes made by Laws 253-12, 115-15 and 225-20' }, ocr: true },
 };

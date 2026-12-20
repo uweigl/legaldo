@@ -143,4 +143,5 @@ module.exports = {
     { name: 'Poder Judicial: Ley núm. 13-07, artículo 3 (contencioso administrativo municipal) (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_13_07.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_176-07.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2007, sin las modificaciones posteriores (entre ellas la Ley 75-25)', en: 'original 2007 text, without later amendments (including Law 75-25)' }, ocr: true },
 };

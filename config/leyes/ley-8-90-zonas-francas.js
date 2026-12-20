@@ -136,4 +136,5 @@ module.exports = {
     { name: "Procuraduría General de la República: Ley núm. 42-01, Ley General de Salud (artículo 31) (PDF)", url: "https://www.pgr.gob.do/wp-content/uploads/2026/07/Ley-42-01-General-de-Salud.pdf" },
   ],
   checked: "2026-12-20",
+  fulltext: { name: 'Dirección General de Impuestos Internos (DGII)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/8-90.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de leyes posteriores (entre ellas la Ley 56-07), según la edición de la DGII, sin sus notas al margen', en: 'text with the changes made by later laws (among them Law 56-07), as published by the DGII, without its margin notes' }, ocr: false },
 };

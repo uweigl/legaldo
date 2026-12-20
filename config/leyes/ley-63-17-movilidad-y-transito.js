@@ -155,4 +155,5 @@ module.exports = {
     { name: 'DGII: Ley núm. 63-17, de Movilidad, Transporte Terrestre, Tránsito y Seguridad Vial (PDF, G. O. 10875)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Dirección General de Impuestos Internos (DGII), Gaceta Oficial núm. 10875', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf', fetched: '2026-12-20', ocr: false },
 };

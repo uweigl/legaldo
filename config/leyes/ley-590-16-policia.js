@@ -128,4 +128,5 @@ module.exports = {
     { name: 'Acento: Senado aprueba en segunda lectura reforma a la Ley Orgánica de la Policía Nacional (julio de 2026)', url: 'https://acento.com.do/actualidad/senado-aprueba-en-segunda-lectura-reforma-a-la-ley-organica-de-la-policia-nacional-9717209.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/2026/02/Ley_590-16_Organica-de-la-Policia-Nacional.pdf', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso y promulgado, en copia escaneada del Congreso Nacional', en: 'text as passed by Congress and promulgated, in a scanned copy from the National Congress' }, ocr: true },
 };

@@ -135,4 +135,5 @@ module.exports = {
     { name: 'Acento: Mejores regulaciones igual a instituciones públicas más efectivas (22 de agosto de 2023; reglamento, Decreto 486-22)', url: 'https://acento.com.do/opinion/mejores-regulaciones-igual-a-instituciones-publicas-mas-efectivas-9237522.html' },
   ],
   checked: '2026-12-20',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/ccac10bc-0ad8-4de0-a990-b796f21b517b/content', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Senado el 27 de julio de 2021 (copia firmada del Congreso), sin la modificación de la Ley 14-25', en: 'text as passed by the Senate on 27 July 2021 (signed Congress copy), without the change made by Law 14-25' }, ocr: true },
 };
