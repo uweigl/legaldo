@@ -1,6 +1,6 @@
 <%- include('partials/top') %>
 <section class="wrap section page-head lw-head">
-  <img class="lw-hero" src="/img/leyes/constitucion.svg" alt="" width="480" height="300" loading="eager" decoding="async">
+  <img class="lw-hero" src="/img/leyes/biblioteca.webp" alt="" width="480" height="300" loading="eager" decoding="async">
   <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
   <h1><%= tr('Las leyes dominicanas, explicadas como se las explicaría un vecino', 'Dominican laws, explained the way a neighbour would', 'Dominikanische Gesetze, erklärt wie von einem Nachbarn') %></h1>
   <p class="lead"><%= tr(`${total} leyes que tocan la vida diaria: el trabajo, la tierra, la familia, la casa, el negocio, la calle. Cada una en palabras sencillas: lo que la ley le da, lo que le pide, un ejemplo de la vida real y la fuente oficial.`, `${total} laws that touch daily life: work, land, family, home, business, the street. Each in plain words: what the law gives you, what it asks of you, a real-life example and the official source.`, `${total} Gesetze aus dem Alltag: Arbeit, Land, Familie, Wohnung, Geschäft, Straße. Jedes in einfachen Worten (auf Englisch): was es Ihnen gibt, was es verlangt, ein Beispiel aus dem Leben und die amtliche Quelle.`) %></p>
@@ -19,7 +19,7 @@
   <h2><%= L(g.name) %></h2>
   <div class="lw-grid">
   <% g.items.forEach((l) => { %><a class="lw-card" href="/leyes/<%= l.id %>">
-    <img src="/img/leyes/<%= l.art %>.svg" alt="" width="480" height="300" loading="lazy" decoding="async">
+    <img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
     <% const num = l.kind === 'ley' && l.number ? label(l, L) : (l.kind === 'codigo' ? tr('Código', 'Code', 'Gesetzbuch') : tr('Constitución', 'Constitution', 'Verfassung')); %><span class="lw-num"><%= num %><% if (l.status && l.status.code === 'derogada') { %> · <%= tr('derogada', 'repealed', 'aufgehoben') %><% } %></span>
     <strong><%= L(l.short) %></strong>
     <span><%= L(l.summary) %></span>

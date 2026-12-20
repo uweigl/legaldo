@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'impuestos',
   summary: {
     es: 'La Ley 253-12, la reforma fiscal de 2012, explicada fácil: ITBIS 18%, impuesto a la vivienda, retenciones a intereses, dividendos y alquileres.',
     en: 'Law 253-12, the 2012 Dominican tax reform, made simple: 18% ITBIS, the property tax, withholding on interest, dividends and rent.',
@@ -56,7 +55,6 @@ module.exports = {
         es: 'La ley cambió la Ley 18-88, la del impuesto a la vivienda. Desde entonces se cobra un 1% al año sobre el patrimonio inmobiliario de las personas físicas, según el valor que fija Catastro Nacional. En 2012 la ley dijo que paga quien tenga viviendas que, juntas y con el solar, valgan más de RD$6,500,000, y también quien tenga solares urbanos sin construir. Pregunte a la DGII el monto que rige este año.\n\nLa ley añadió que, cuando se eliminara el impuesto a los activos, este impuesto se cobraría también sobre los inmuebles de las empresas.',
         en: 'The law changed Law 18-88, the housing tax. Since then 1% a year is charged on the real estate of individuals, based on the value set by the National Cadastre. In 2012 the law said the tax applies to those whose homes, together and with their land, are worth more than RD$6,500,000, and also to those owning unbuilt urban plots. Ask the DGII for the amount in force this year.\n\nThe law added that, once the asset tax was eliminated, this tax would also apply to companies\' real estate.',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Los intereses del banco y los dividendos', en: 'Bank interest and dividends' },
@@ -64,7 +62,6 @@ module.exports = {
         es: 'Desde esta ley, cuando un banco o cualquier otro le paga intereses a una persona que vive en el país, retiene el 10% y lo entrega a la DGII. Ese 10% es pago único: usted no tiene que hacer nada más. Si gana poco, la ley le permite declarar para pedir que le devuelvan lo retenido.\n\nLo mismo con los dividendos, que son las ganancias que una empresa reparte a sus socios: quien los paga retiene el 10% y lo entrega a la DGII como pago único y definitivo.',
         en: 'Since this law, when a bank or anyone else pays interest to a person living in the country, it withholds 10% and pays it to the DGII. That 10% is final: you do not have to do anything else. If you earn little, the law lets you file a return to ask for the withheld amount back.\n\nThe same goes for dividends, the profits a company shares out to its partners: whoever pays them withholds 10% and pays it to the DGII as a single, final payment.',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Si usted cobra alquiler o trabaja por su cuenta', en: 'If you collect rent or work for yourself' },

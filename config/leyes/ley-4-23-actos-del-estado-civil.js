@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'familia',
   summary: {
     es: 'La Ley 4-23 de actos del estado civil explicada fácil: declarar un nacimiento, la declaración tardía, reconocer un hijo y corregir un acta.',
     en: 'Law 4-23 on civil status records made simple: registering a birth, late registration, recognising a child and correcting a certificate.',
@@ -47,7 +46,6 @@ module.exports = {
         es: 'Si el niño nace en el país y por lo menos uno de los padres es dominicano, hay 180 días desde el parto para inscribirlo. Se hace en la oficialía del lugar donde nació, o donde vive uno de los padres, o en la delegación de oficialía del hospital, si allí funciona una. Si nace fuera del país, también son 180 días, ante el consulado o la embajada.\n\nEl registro es gratis. Lo puede declarar el papá o la mamá. Si ellos faltan, pueden hacerlo los abuelos, los tíos, los hermanos, quien tenga la guarda del niño, el médico o quien ayudó en el parto.',
         en: 'If the child is born in the country and at least one parent is Dominican, you have 180 days from the birth to register. It is done at the registry office where the baby was born or where one parent lives, or at the hospital’s registry desk, if it has one. If the baby is born abroad, it is also 180 days, at the consulate or embassy.\n\nRegistration is free. The father or the mother can declare the birth. If they are missing, grandparents, uncles and aunts, siblings, whoever has custody of the child, the doctor or whoever helped at the birth can do it.',
       },
-      art: 'ninez',
     },
     {
       h: { es: '¿Qué papeles llevo para declarar el nacimiento?', en: 'What papers do I take to register the birth?' },
@@ -69,7 +67,6 @@ module.exports = {
         es: 'El papá puede reconocer a su hijo ante el oficial del estado civil de cualquier lugar del país, cuando nace o después, por testamento o por acto ante notario. Lleva su cédula, la de la madre y el acta de nacimiento del hijo. Si el papá murió, está ausente o no puede, el abuelo o la abuela paterna puede hacer el reconocimiento.\n\nSi el hijo ya es mayor de edad, hace falta que él esté de acuerdo. Si el papá no quiere reconocer, la madre puede demandarlo ante el tribunal hasta que el hijo cumpla 18, y el hijo puede reclamar después en cualquier momento. Las actas no pueden decir si un hijo nació dentro o fuera del matrimonio.',
         en: 'A father can recognise his child before the registrar of any place in the country, at birth or later, by will or by a notarial deed. He brings his cédula, the mother’s and the child’s birth certificate. If the father has died, is absent or cannot do it, the paternal grandfather or grandmother can make the recognition.\n\nIf the child is already an adult, the child must agree. If the father refuses to recognise the child, the mother can sue in court until the child turns 18, and the child can claim at any time afterwards. Records may not say whether a child was born in or out of marriage.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Qué apellidos lleva el niño?', en: 'Which surnames does the child carry?' },
@@ -84,7 +81,6 @@ module.exports = {
         es: 'Depende del error. Los errores pequeños se corrigen por la vía administrativa ante la JCE: una letra cambiada en el nombre, abreviaturas, un dato que está bien en un libro y mal en el otro, o el número de cédula que faltó. Se llena un formulario con los papeles que prueban el dato correcto, y la Dirección de Registro Civil debe contestar en no más de 30 días.\n\nLo que cambia en serio el acta, o lo que la JCE rechazó, va al Tribunal Superior Electoral (TSE) como rectificación. Se pide en la junta electoral del municipio. El cambio de nombre también se pide al TSE. Y si un libro viejo se dañó o se perdió, se puede pedir a la JCE que reconstruya el acta.',
         en: 'It depends on the mistake. Small errors are corrected administratively at the JCE: a wrong letter in a name, abbreviations, a detail that is right in one book and wrong in the other, or a missing ID number. You fill in a form with the papers proving the right detail, and the Civil Registry Directorate must answer within 30 days.\n\nChanges that really alter the record, or that the JCE refused, go to the Tribunal Superior Electoral (TSE, the electoral court) as a rectification. You file it at the municipal electoral board. A change of name is also requested from the TSE. And if an old register book was damaged or lost, you can ask the JCE to rebuild the record.',
       },
-      art: 'datos',
     },
     {
       h: { es: 'Matrimonio, divorcio y defunción', en: 'Marriage, divorce and death' },

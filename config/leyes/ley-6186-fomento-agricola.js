@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'dinero',
   summary: {
     es: 'La Ley 6186 de Fomento Agrícola, explicada fácil: el Banco Agrícola, el crédito para la finca y cómo se garantiza hoy un préstamo con la cosecha.',
     en: 'Agricultural Development Law 6186 made simple: the Banco Agrícola, credit for the farm and how a loan is secured with the harvest today.',

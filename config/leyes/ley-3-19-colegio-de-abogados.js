@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 3-19 del Colegio de Abogados (CARD) explicada fácil: quién puede ejercer, cómo saber si un abogado es real y cómo poner una queja.',
     en: 'Law 3-19 on the Dominican Bar (CARD) in plain words: who may practise, how to tell a lawyer is real and how to file a complaint.',
@@ -56,7 +55,6 @@ module.exports = {
         es: 'Pídale su carnet del Colegio. La ley dice que a todo abogado inscrito se le da un carnet, y que los jueces solo aceptan como representantes de otras personas a abogados identificados con su carnet vigente. Si alguien dice ser abogado y no puede mostrarlo, desconfíe.\n\nLas suspensiones y expulsiones de abogados se publican en el boletín del Colegio y en su página web, y se notifican a los tribunales y a la Procuraduría. Una oficina de abogados no puede usar nombres comerciales de fantasía: se identifica con los apellidos de los abogados, y puede llamarse bufete, despacho u oficina de abogados, como "Bufete Pérez".',
         en: 'Ask for the Bar card. The law says every registered lawyer is issued a card, and that judges only accept as representatives of other people lawyers identified with a valid card. If someone claims to be a lawyer and cannot show it, be wary.\n\nSuspensions and expulsions of lawyers are published in the Bar’s bulletin and on its website, and are notified to the courts and the Attorney General’s Office. A law office cannot use made-up trade names: it is known by the lawyers’ surnames, and may be called a bufete, despacho or law office, as in "Bufete Pérez".',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Qué pasa con el falso abogado?', en: 'What happens to a fake lawyer?' },

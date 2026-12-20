@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'bosque',
   summary: {
     es: 'La Ley 64-00 de Medio Ambiente, explicada fácil: cortar árboles, ríos, permisos ambientales, quemas, multas y cómo denunciar un daño.',
     en: 'Environment Law 64-00 made simple: cutting trees, rivers, environmental permits, burning, fines and how to report damage.',

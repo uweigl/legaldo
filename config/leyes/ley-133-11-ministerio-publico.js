@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'Ley 133-11 del Ministerio Público explicada fácil: qué hace el fiscal, cómo dirige a la policía, qué le debe a la víctima y cómo vigila las cárceles.',
     en: 'Law 133-11 on the Public Prosecution Service made simple: what prosecutors do, how they direct the police, what they owe victims and how they monitor jails.',
@@ -41,7 +40,6 @@ module.exports = {
         es: 'Es el órgano del sistema de justicia que lleva la política del Estado contra el crimen, dirige la investigación penal y ejerce la acción penal pública. Acción penal pública quiere decir llevar a una persona ante el juez por un delito en nombre de toda la sociedad, no solo de la víctima.\n\nEstá formado por el procurador general de la República, sus adjuntos, los procuradores de corte, los procuradores fiscales y los fiscalizadores, que son el primer nivel. Tiene autonomía: maneja su propio presupuesto y no está subordinado a otros órganos del Estado.',
         en: 'It is the part of the justice system that carries out the State\'s policy against crime, directs criminal investigations and brings public prosecutions. A public prosecution means taking a person before the judge for an offence on behalf of all of society, not only the victim.\n\nIt is made up of the Attorney General of the Republic, the deputies, the appeal court prosecutors, the district prosecutors and the "fiscalizadores", the entry level. It is autonomous: it manages its own budget and does not answer to other State bodies.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿El fiscal manda a la policía?', en: 'Does the prosecutor direct the police?' },

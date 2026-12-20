@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'negocio',
   summary: {
     es: 'La Ley 127-64 de Cooperativas, explicada fácil: cómo se forma una cooperativa, el IDECOOP, los socios y qué pasa con sus ahorros.',
     en: 'Cooperatives Law 127-64 made simple: how a cooperative is formed, the IDECOOP, the members and what happens to your savings.',

@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'ideas',
   summary: {
     es: 'Ley 6132 de expresión del pensamiento explicada fácil: libertad de prensa, derecho a rectificación, difamación y lo que anuló el Tribunal Constitucional.',
     en: 'Law 6132 on freedom of expression made simple: press freedom, the right of correction, defamation and what the Constitutional Court struck down.',
@@ -46,7 +45,6 @@ module.exports = {
         es: 'Su primer artículo dice que es libre la expresión del pensamiento, salvo que se atente contra la honra de las personas, el orden social o la paz pública. La ley nació con la idea de prohibir toda censura previa y todo control del gobierno sobre lo que se publica.\n\nPor eso un periódico se puede publicar sin pedir permiso: basta con depositar antes una declaración en el Ministerio de Interior y Policía. Cada publicación debe decir quién la imprime.',
         en: 'Its first article says expression of thought is free, unless it attacks people\'s honour, social order or public peace. The law was born with the idea of forbidding any prior censorship and any government control over what is published.\n\nThat is why a newspaper can be published without asking for permission: filing a declaration beforehand with the Ministry of the Interior and Police is enough. Every publication must say who prints it.',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Puedo pedir que corrijan algo falso que publicaron sobre mí?', en: 'Can I ask for a correction of something false published about me?' },

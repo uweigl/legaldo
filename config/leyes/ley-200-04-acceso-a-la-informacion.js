@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 200-04 de acceso a la información pública explicada fácil: cómo pedirle datos al Estado, el plazo de 15 días hábiles y qué hacer si no le contestan.',
     en: 'Law 200-04 on access to public information made simple: how to ask the State for records, the 15 working-day deadline and what to do if there is no answer.',
@@ -57,7 +56,6 @@ module.exports = {
         es: 'La solicitud se hace por escrito y debe llevar: su nombre completo y sus datos, qué información quiere (lo más claro posible), a qué institución se la pide, por qué la quiere y dónde o cómo quiere que le respondan (dirección, correo o teléfono).\n\nSi a su carta le falta algo, la oficina tiene que decírselo para que usted lo complete, y la oficina que recibe las solicitudes le debe ayudar. Si usted la llevó a la oficina equivocada, esa oficina no la puede botar: tiene que enviarla a la que corresponde.\n\nGuarde siempre una copia con el sello de recibido y la fecha. Ese papel vale oro si después tiene que reclamar.',
         en: 'The request is made in writing and must include: your full name and details, what information you want (as clearly as possible), which institution you are asking, why you want it and where or how you want the answer (address, email or phone).\n\nIf something is missing, the office must tell you so you can complete it, and the office that receives requests must help you. If you took it to the wrong office, that office cannot throw it away: it must forward it to the right one.\n\nAlways keep a copy stamped as received, with the date. That paper is worth gold if you later need to complain.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Cuánto tiempo tienen para contestarme?', en: 'How long do they have to answer?' },
@@ -86,7 +84,6 @@ module.exports = {
         es: 'Tiene varios caminos. Primero, puede recurrir ante el superior jerárquico de la institución (el jefe del que le dijo que no) para que decida. Si esa respuesta tampoco le sirve, la ley le da 15 días hábiles para ir al Tribunal Superior Administrativo.\n\nSi no le contestan a tiempo, ni la institución ni el superior, puede presentar un amparo (una acción rápida ante el tribunal para proteger un derecho) para que el juez le ordene a la institución responder. Lleve las copias selladas de sus cartas.\n\nEl funcionario que niegue u obstaculice el acceso sin razón puede ir de seis meses a dos años a prisión y quedar cinco años sin poder ocupar cargos públicos.',
         en: 'You have several routes. First, you may appeal to the institution\'s hierarchical superior (the boss of whoever said no) for a decision. If that answer does not satisfy you either, the law gives you 15 working days to go to the Tribunal Superior Administrativo (the administrative court).\n\nIf neither the institution nor the superior answers in time, you may file an amparo (a fast court action to protect a right) so the judge orders the institution to answer. Bring your stamped copies.\n\nAn official who arbitrarily refuses or blocks access can face six months to two years in prison and be barred from public office for five years.',
       },
-      art: 'justicia',
     },
   ],
   story: {

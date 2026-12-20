@@ -182,4 +182,4 @@ function general(tr) {
   };
 }
 
-module.exports = { stepsFor, general, PROCEDURE };
+module.exports = { stepsFor, general, govFacts, PROCEDURE };

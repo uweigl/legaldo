@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 85-25 de alquileres explicada fácil: contrato, depósito de dos meses, aumentos, desalojo, avisos de 90 días y qué juez conoce el caso.',
     en: 'Rental Law 85-25 made simple: lease, two-month deposit, rent increases, eviction, 90-day notices and which court hears the case.',
@@ -53,7 +52,6 @@ module.exports = {
         es: 'El contrato debe tener, por lo menos: los datos de las partes, la dirección exacta, una descripción del inmueble y de cómo está (y de los muebles, si los hay), para qué se va a usar, cuánto se paga, cuándo, dónde y cómo, la fecha en que termina, el domicilio para las notificaciones y la fecha del contrato.\n\nEl alquiler se paga por mes, salvo otro acuerdo, y el dueño tiene que darle recibo de lo que usted paga. El dueño puede pedir un fiador solidario (una persona que responde si usted no paga). La comisión del corredor la paga quien lo contrató, y los gastos legales del contrato se dividen a mitad entre dueño e inquilino. Si el contrato fue de palabra, para vivienda se entiende que dura por lo menos un año.',
         en: 'The lease must include at least: the parties\' details, the exact address, a description of the property and its condition (and of any furniture), what it will be used for, the rent and when, where and how it is paid, the end date, the address for notices and the date of the lease.\n\nRent is paid monthly unless agreed otherwise, and the landlord must give a receipt. The landlord may ask for a joint guarantor (fiador solidario) who answers if the tenant does not pay. The broker\'s commission is paid by whoever hired the broker, and the legal costs of the lease are split half and half. A verbal lease for housing is presumed to last at least one year.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Cuánto depósito me pueden pedir y cómo me lo devuelven?', en: 'How much deposit can be asked, and how is it returned?' },
@@ -61,7 +59,6 @@ module.exports = {
         es: 'Para una vivienda, el dueño puede pedir como depósito hasta dos meses de alquiler, no más. Para un local comercial, la cantidad la acuerdan las partes.\n\nSi las dos partes están de acuerdo, el dueño puede llevar el depósito, con una copia del contrato, a la sucursal del Banco Agrícola o del Banco de Reservas del lugar del inmueble. Ese dinero gana un interés parecido al de una cuenta de ahorro.\n\nCuando usted entrega la casa en las condiciones del contrato, el dueño le devuelve el depósito o le autoriza por escrito a sacarlo del banco. Si el dueño quiere quedarse con una parte por daños, tiene que decírselo por escrito en no más de cinco días calendario desde que recibió la casa, con pruebas como fotos y cotizaciones. Si usted no está de acuerdo, puede ir al juez de paz.',
         en: 'For housing, the landlord may ask for a deposit of up to two months\' rent, no more. For business premises, the parties agree the amount.\n\nIf both sides agree, the landlord may place the deposit, with a copy of the lease, at the Banco Agrícola or Banco de Reservas branch where the property is. The money earns interest similar to a savings account.\n\nWhen you hand back the property as the lease requires, the landlord returns the deposit or authorises you in writing to withdraw it from the bank. To keep part of it for damage, the landlord must tell you in writing within five calendar days of getting the property back, with evidence such as photos and quotes. If you disagree, you can go to the justice of the peace.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Cuánto me pueden subir el alquiler?', en: 'How much can the rent go up?' },
@@ -83,7 +80,6 @@ module.exports = {
         es: 'El contrato termina por acuerdo de los dos, por llegar la fecha final con aviso previo, porque la casa se destruya o quede inhabitable, por no pagar o no cumplir, o porque se use para algo ilegal.\n\nNadie puede sacar a un inquilino por su cuenta: hace falta una sentencia de un juez. Quien haga un desalojo sin las formalidades de esta ley se expone a las sanciones de la Ley 396-19 sobre fuerza pública.\n\nPara vivienda, el caso lo conoce el juzgado de paz del lugar. Antes de demandar, hay que intimar (exigir por acto de alguacil) a la otra parte con un plazo no mayor de diez días calendario. Si es por falta de pago, el juicio es rápido: se decide en no más de dos audiencias, salvo que el juez necesite una tercera. Para terminar por llegada del término, el aviso debe darse por lo menos 90 días antes (180 días si es un local comercial).',
         en: 'A lease ends by mutual agreement, by reaching its end date after notice, if the property is destroyed or made uninhabitable, for non-payment or other breach, or if it is used for something illegal.\n\nNobody may throw a tenant out on their own: a court judgment is needed. Anyone who evicts without the formalities of this law faces the sanctions of Law 396-19 on the use of police force.\n\nFor housing, the local justice of the peace hears the case. Before suing, the other party must be given formal notice by bailiff, with a period of no more than ten calendar days. For non-payment the procedure is summary: decided in no more than two hearings unless the judge needs a third. To end a lease at its term, notice must be given at least 90 days before (180 days for business premises).',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Después de la sentencia: apelación y mudanza', en: 'After the judgment: appeal and moving out' },

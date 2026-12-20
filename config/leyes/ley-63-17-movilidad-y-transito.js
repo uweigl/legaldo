@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'transito',
-  art: 'transito',
   summary: {
     es: 'La Ley 63-17 de tránsito explicada fácil: licencia, casco en el motor, alcohol, seguro, multas, puntos, INTRANT y DIGESETT.',
     en: 'Law 63-17, the Dominican traffic law, made simple: licence, motorcycle helmets, alcohol, insurance, fines, points, INTRANT and DIGESETT.',
@@ -60,7 +59,6 @@ module.exports = {
         es: 'El que maneja el motor y el pasajero tienen que llevar casco protector homologado (aprobado según las normas del INTRANT) y chaleco reflectante. En el motor van como máximo dos personas, contando al que maneja, y está prohibido llevar niños menores de ocho años.\n\nTampoco se puede ir más de dos motores en paralelo, agarrarse de otro vehículo en marcha, ni meterse por túneles, pasos a desnivel o en vía contraria. Violar esto cuesta una multa de uno a tres salarios mínimos y puntos de la licencia.\n\nSi usted cobra por llevar gente (motoconcho), necesita licencia de operación del ayuntamiento, coordinada con el INTRANT, y el motor debe estar en el registro municipal con placa, matrícula y seguro al día. El número de la placa va detrás en el casco y en el chaleco del motorista y del pasajero.',
         en: 'Both rider and passenger must wear an approved (homologated) helmet meeting INTRANT standards and a reflective vest. A motorcycle may carry at most two people, rider included, and children under eight may not ride at all.\n\nYou may not ride more than two abreast, hold on to a moving vehicle, or go through tunnels, underpasses or against traffic. Breaking these rules costs a fine of one to three minimum wages plus licence points.\n\nIf you charge to carry people (a motoconcho, the Dominican motorcycle taxi), you need an operating licence from the town council (ayuntamiento), coordinated with INTRANT, and the motorcycle must be in the municipal register with plate, registration and valid insurance. The plate number goes on the back of the rider\'s and passenger\'s helmet and vest.',
       },
-      art: 'transito',
     },
     {
       h: { es: 'Cinturón, celular, niños y velocidad', en: 'Seat belts, phones, children and speed' },

@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'La Ley 488-08 de MIPYMES explicada fácil: qué es una micro, pequeña o mediana empresa, el registro, el crédito y las compras del Estado.',
     en: 'Law 488-08 on Dominican small businesses made simple: what counts as micro, small or medium, the register, credit and State purchasing.',
@@ -58,7 +57,6 @@ module.exports = {
         es: 'La Ley 187-17 creó el Registro de Empresas MIPYMES, a cargo del Ministerio de Industria, Comercio y Mipymes. Allí le certifican en qué categoría está su negocio. El registro es gratis y voluntario, y el certificado vale por un máximo de un año, así que hay que renovarlo.\n\n¿Para qué sirve? Las instituciones que tienen programas para MIPYMES tienen que usar esta misma clasificación. Con el certificado en la mano, a usted se le hace más fácil demostrar que su negocio califica cuando busca un programa de apoyo o quiere venderle al Estado.',
         en: 'Law 187-17 created the MSME Business Register, run by the Ministry of Industry, Commerce and MSMEs. There they certify which category your business is in. Registration is free and voluntary, and the certificate is valid for at most one year, so it must be renewed.\n\nWhat is it for? Institutions with programmes for MSMEs must use this same classification. With the certificate in hand, it is easier to show that your business qualifies when you look for a support programme or want to sell to the State.',
       },
-      art: 'datos',
     },
     {
       h: { es: 'Venderle al Estado', en: 'Selling to the State' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'La ley manda que las instituciones del Estado, cuando compran bienes y servicios, le compren por lo menos el 15 % a las MIPYMES, siempre que ellas ofrezcan lo que el Estado necesita. Si la MIPYME la dirigen mujeres con más del 50 % del capital, la ley habla de un 20 % de las compras.\n\nAdemás, cuando el precio, la calidad y la capacidad de entrega son iguales, las entidades públicas deben preferir a las MIPYMES del país. Para participar hay que seguir las reglas de las compras públicas, así que conviene tener el negocio en regla y registrado como proveedor del Estado.',
         en: 'The law requires State institutions, when buying goods and services, to buy at least 15% from MSMEs, as long as MSMEs offer what the State needs. If the MSME is run by women holding more than 50% of the capital, the law speaks of 20% of purchases.\n\nIn addition, when price, quality and delivery capacity are equal, public bodies must prefer the country\'s MSMEs. To take part you must follow the public procurement rules, so it pays to have the business in order and registered as a State supplier.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: 'Crédito y apoyo', en: 'Credit and support' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'La ley creó el FOMIPYMES. Es un fondo que presta dinero a las micro, pequeñas y medianas empresas. Antes de prestar, mira si el proyecto puede funcionar. Ese dinero llega a través de cooperativas de ahorro y crédito, bancos y otras entidades de crédito autorizadas.\n\nTambién creó el Consejo Nacional PROMIPYMES. Hoy está unido al Ministerio de Industria, Comercio y Mipymes. Su trabajo es llevar cursos, ayuda técnica y consejos de expertos a todo el país. Desde la Ley 37-17, el Ministerio está a cargo de la política para que las MIPYMES crezcan. Él también hace la clasificación y da los certificados.',
         en: 'The law created FOMIPYMES, a fund to finance micro, small and medium businesses after assessing whether the project is viable. The money flows through savings and credit cooperatives, banks and other authorised financial institutions.\n\nIt also created the PROMIPYMES National Council, now attached to the Ministry of Industry, Commerce and MSMEs, to promote training, technical assistance and consulting across the country. Since Law 37-17, MSME development policy is the Ministry\'s job, which also does the classification and issues the certificates.',
       },
-      art: 'dinero',
     },
   ],
   story: {

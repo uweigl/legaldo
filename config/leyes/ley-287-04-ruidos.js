@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'casa',
   summary: {
     es: 'La Ley 287-04 de ruidos, con los cambios de la Ley 90-19, explicada fácil: el colmadón, el carro con bocinas, las multas y cómo denunciar.',
     en: 'Law 287-04 on noise, with the changes made by Law 90-19, made simple: the loud colmado, cars with speakers, the fines and how to report.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'Los colmados, las tiendas de licores, los bares, los clubes de día y de noche, las cafeterías y otros negocios abiertos que hacen ruido pueden recibir una multa de 3 a 20 salarios mínimos. Lo mismo vale para los sitios públicos hechos para que las familias se diviertan.\n\nSi el negocio repite la falta, la multa es el doble y puede haber prisión de 1 a 3 años. Además se le puede cerrar el negocio de 30 a 180 días, o para siempre. Si el negocio es de una empresa, el dueño y el encargado responden los dos por las multas.',
         en: 'Colmados (corner shops), liquor stores, bars, day and night clubs, cafeterias and other open businesses that make noise can be fined 3 to 20 minimum wages. The same applies to public places meant for families to enjoy themselves.\n\nIf the business repeats the offence, the fine is doubled and there can be 1 to 3 years in prison. The business can also be closed for 30 to 180 days, or for good. If the business belongs to a company, both the owner and the person in charge answer for the fines.',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'El carro con bocinas', en: 'The car with loudspeakers' },
@@ -60,7 +58,6 @@ module.exports = {
         es: 'En la calle, el vehículo con bocinas o con equipo de música alterado, o sea, que no es el que traía de fábrica, o sin silenciador en el escape, se castiga con una multa de 5 a 30 salarios mínimos. Si repite, la multa se duplica y se le puede quitar el vehículo y el equipo.\n\nLa ley original ya pedía que los vehículos tuvieran silenciador y permitía inmovilizarlos, es decir, no dejarlos andar. Las ambulancias, los bomberos y otros vehículos de emergencia no entran en esta prohibición cuando usan su sirena.',
         en: 'On the street, a vehicle with loudspeakers or an altered sound system, meaning one that did not come from the factory, or without a silencer on the exhaust, is fined 5 to 30 minimum wages. For a repeat offence the fine is doubled and the vehicle and the equipment can be seized.\n\nThe original law already required vehicles to have a silencer and allowed them to be immobilised, that is, stopped from being driven. Ambulances, fire engines and other emergency vehicles are not covered by this ban when using their sirens.',
       },
-      art: 'transito',
     },
     {
       h: { es: 'Las zonas de tranquilidad y la casa del vecino', en: 'Quiet zones and the neighbour\'s house' },
@@ -68,7 +65,6 @@ module.exports = {
         es: 'Hay zonas de tranquilidad, que son lugares donde se pide más silencio: calles y avenidas, zonas de viviendas, condominios y los alrededores de hospitales, colegios, escuelas e iglesias. Hacer ruido allí cuesta una multa de 10 a 30 salarios mínimos.\n\nEn una casa, si el ruido dura más de 15 minutos, primero se le da un aviso o llamado de atención para que lo baje. Si sigue después de ese primer aviso, la multa es de 2 a 10 salarios mínimos. Para todos los demás casos, la multa va de 2 a 30 salarios mínimos, según lo grave del hecho.',
         en: 'There are quiet zones, places where more silence is required: streets and avenues, residential areas, condominiums and the surroundings of hospitals, schools and churches. Making noise there costs a fine of 10 to 30 minimum wages.\n\nIn a home, if the noise lasts more than 15 minutes, a warning is given first so it is turned down. If it continues after that first warning, the fine is 2 to 10 minimum wages. For all other cases, the fine ranges from 2 to 30 minimum wages, depending on how serious it is.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Dónde denuncio el ruido?', en: 'Where do I report noise?' },
@@ -76,7 +72,6 @@ module.exports = {
         es: 'Cualquier persona, grupo, o entidad pública o privada puede denunciar o querellarse, o sea, presentar una acusación formal. Puede hacerlo ante la Procuraduría Especializada para la Defensa del Medio Ambiente, ante el Departamento Anti Ruidos de la Policía Nacional o llamando al 9-1-1.\n\nLa Procuraduría de Medio Ambiente es la que hace cumplir la ley y pone las sanciones, con el apoyo técnico del Ministerio de Medio Ambiente. Si la policía se lleva equipos o un vehículo, debe levantar un acta, que es un papel que dice qué se llevó, y darle copia al dueño. Anote las fechas y horas del ruido: eso ayuda a su denuncia.',
         en: 'Any person, group, or public or private body can report it or file a formal complaint (querella). This can be done at the Specialised Prosecutor\'s Office for the Environment, at the National Police Anti-Noise Department or by calling 9-1-1.\n\nThe Environment Prosecutor\'s Office enforces the law and imposes the sanctions, with technical support from the Ministry of the Environment. If the police take equipment or a vehicle, they must write up a record (acta) of what was taken and give the owner a copy. Write down the dates and times of the noise: it helps your complaint.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Fiestas patronales, eventos y caravanas políticas', en: 'Patron saint festivals, events and political rallies' },
@@ -84,7 +79,6 @@ module.exports = {
         es: 'Para una actividad especial, como una fiesta del pueblo o un concierto, los ayuntamientos pueden fijar zonas de tolerancia al ruido, o sea, lugares donde se permite más volumen. Para eso hace falta una certificación de no objeción de Medio Ambiente. La solicitud se hace en el ayuntamiento del lugar.\n\nY en las actividades de los partidos políticos, el nivel de ruido lo regula la Junta Central Electoral. Así que la caravana con la guagua anunciadora también tiene reglas, aunque a veces no lo parezca.',
         en: 'For a special event, such as a town festival or a concert, town halls can set noise tolerance zones, meaning places where more volume is allowed. That requires a no-objection certificate from the Environment authorities. The request is made at the local town hall.\n\nAnd at political party events, noise levels are regulated by the Central Electoral Board (JCE). So the campaign caravan with its loudspeaker truck has rules too, even if it does not always seem that way.',
       },
-      art: 'gobierno',
     },
   ],
   story: {

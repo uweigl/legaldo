@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'campo',
   summary: {
     es: 'La Ley 225-20 de residuos sólidos explicada fácil: la basura, la prohibición de quemarla, separar en casa y lo que debe hacer el ayuntamiento.',
     en: 'Law 225-20 on solid waste made simple: rubbish, the ban on burning it, sorting at home and what the town council must do.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'La ley prohíbe poner basura, escombros o desechos peligrosos en la calle, en solares baldíos, barrancas, cañadas, desagües y alcantarillas, en ríos, arroyos y el mar, en cuevas, en áreas protegidas y en las zonas rurales.\n\nLos escombros de una construcción o demolición solo pueden ir al lugar autorizado para ellos, no a la orilla de la carretera.\n\nTirar basura en la calle, la acera, el parque, la carretera, el camino, el río o el mar es una infracción. Y si su perro u otro animal ensucia, la responsabilidad es del dueño.',
         en: 'The law forbids putting rubbish, rubble or hazardous waste in the street, on vacant lots, in gullies, ravines, drains and sewers, in rivers, streams and the sea, in caves, in protected areas and in rural areas.\n\nConstruction or demolition rubble may only go to the place authorised for it, not to the roadside.\n\nThrowing rubbish in the street, on the pavement, in a park, on a road or path, or in a river or the sea is an offence. And if your dog or another animal makes a mess, the owner is responsible.',
       },
-      art: 'agua',
     },
     {
       h: { es: '¿Qué le toca a usted en su casa?', en: 'What is your part at home?' },

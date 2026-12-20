@@ -10,7 +10,6 @@ module.exports = {
   gaceta: null,
   status: { code: 'vigente', note: null },
   topic: 'dinero',
-  art: 'transito',
   summary: {
     es: 'La Ley 146-02 de Seguros y Fianzas explicada fácil: el seguro de ley del vehículo, qué cubre, cómo reclamar y la Superintendencia de Seguros.',
     en: 'Law 146-02 on Insurance and Bonds made simple: compulsory vehicle insurance, what it covers, how to claim and the Superintendency of Insurance.',

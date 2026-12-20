@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'El nuevo Código Penal, Ley 74-25, explicado fácil: qué cambió desde 1884, penas, robo, invasión de terrenos, legítima defensa y cuándo empezó.',
     en: 'The new Penal Code, Law 74-25, in plain words: what changed since 1884, penalties, theft, land invasion, self-defence and when it began.',
@@ -66,7 +65,6 @@ module.exports = {
         es: 'Para quien vive del campo, esto importa mucho. El código distingue dos cosas:\n\nLa violación de propiedad (artículo 269, como lo dejó la Ley 44-26): meterse en una propiedad urbana o rural, pública o privada, sin el permiso del dueño, del inquilino o del usufructuario. Se castiga con uno a dos años de prisión menor y multa. Pasar por un predio de manera eventual y por casualidad no es violación de propiedad.\n\nLa invasión u ocupación (artículo 270): ocupar la propiedad ajena. Lleva de dos a tres años de prisión menor y multa, y la misma pena para quien la patrocinó u ordenó. Si hay violencia, armas, dos o más personas, un funcionario metido o si levantan mejoras (casitas, cercas, siembras), pasa a ser invasión agravada, con cinco a diez años de prisión mayor (artículo 271).',
         en: 'For people who live off the land this matters a lot. The code separates two things:\n\nTrespass (article 269, as amended by Law 44-26): entering urban or rural, public or private property without the consent of the owner, tenant or usufructuary. It carries one to two years of prisión menor and a fine. Crossing a plot occasionally and by chance is not trespass.\n\nInvasion or occupation (article 270): occupying someone else\'s property. It carries two to three years of prisión menor and a fine, with the same penalty for whoever sponsored or ordered it. With violence, weapons, two or more people, an official involved, or if they put up improvements (huts, fences, crops), it becomes aggravated invasion, with five to ten years of prisión mayor (article 271).',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Qué dice sobre el robo?', en: 'What does it say about theft?' },
@@ -88,7 +86,6 @@ module.exports = {
         es: 'Sí. Por primera vez el país tiene un régimen general de responsabilidad penal de las personas jurídicas (empresas, asociaciones y otras entidades), en los artículos 8 al 11.\n\nPero esos artículos todavía no se aplican. La Ley 44-26 les dio tres meses más desde el 5 de agosto de 2026, y luego la Ley 88-26 amplió el plazo: entrarán en vigencia a los dieciocho meses contados desde el 5 de noviembre de 2026. La razón que da la ley es que las empresas, sobre todo las pequeñas, las cooperativas y las asociaciones sin fines de lucro, necesitan tiempo para prepararse con programas de cumplimiento y controles internos.\n\nSi usted tiene un negocio, ese tiempo es para organizarse. Para las personas físicas, el resto del código ya rige.',
         en: 'Yes. For the first time the country has a general regime of criminal liability for legal persons (companies, associations and other entities), in articles 8 to 11.\n\nBut those articles do not apply yet. Law 44-26 gave them three more months from 5 August 2026, and then Law 88-26 extended the period: they take effect eighteen months counted from 5 November 2026. The reason the law gives is that companies, especially small ones, cooperatives and non-profits, need time to prepare compliance programmes and internal controls.\n\nIf you run a business, that time is for getting organised. For individuals, the rest of the code already applies.',
       },
-      art: 'negocio',
     },
   ],
   story: {

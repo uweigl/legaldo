@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'ideas',
   summary: {
     es: 'La Ley 49-00, Ley General de Juventud, explicada fácil: quién es joven (15 a 35 años), el Ministerio de la Juventud, becas, ayudas y emprendimiento.',
     en: 'Law 49-00, the General Youth Law, made simple: who counts as young (15 to 35), the Ministry of Youth, scholarships, grants and entrepreneurship.',
@@ -41,7 +40,6 @@ module.exports = {
         es: 'La Ley 49-00 considera jóvenes a los hombres y mujeres de 15 a 35 años. O sea, que el muchacho que acaba de salir de la escuela y la señora de 34 que está levantando su negocio de dulces entran en el mismo grupo.\n\nLa ley es un marco legal, político e institucional: dice cómo deben actuar el Estado y la sociedad en los asuntos de la juventud, y busca el desarrollo integral de los jóvenes, es decir, que crezcan bien en todo: estudios, trabajo, salud y participación en su comunidad.',
         en: 'Law 49-00 treats men and women aged 15 to 35 as young people. So the boy who just left school and the 34-year-old woman building her sweets business fall in the same group.\n\nThe law is a legal, political and institutional framework: it says how the State and society must act on youth matters, and it aims at the integral development of young people, meaning that they grow well in everything: studies, work, health and taking part in their community.',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Qué es el Ministerio de la Juventud?', en: 'What is the Ministry of Youth?' },
@@ -49,7 +47,6 @@ module.exports = {
         es: 'La ley creó la Secretaría de Estado de la Juventud, que hoy se llama Ministerio de la Juventud. Desde la Ley 10-21 de 2021, el Ministerio lo forman un ministro o ministra y seis viceministerios: Técnico y de Planificación; Administrativo y Financiero; Desarrollo de Programas; Extensión Regional; Emprendimiento; y Políticas Públicas.\n\nLos dos primeros se ocupan de la casa por dentro: planes, presupuesto y cuentas. Los otros cuatro son los que llegan a los jóvenes, y se los explicamos abajo. La organización interna de cada uno la fija un reglamento.',
         en: 'The law created the State Secretariat of Youth, today called the Ministry of Youth. Since Law 10-21 of 2021, the Ministry is made up of a minister and six vice-ministries: Technical and Planning; Administration and Finance; Programme Development; Regional Outreach; Entrepreneurship; and Public Policy.\n\nThe first two look after the house from inside: plans, budget and accounts. The other four are the ones that reach young people, and we explain them below. The internal organisation of each is set by regulation.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Me pueden ayudar a pagar la universidad?', en: 'Can they help me pay for university?' },
@@ -57,7 +54,6 @@ module.exports = {
         es: 'De eso se ocupa el Viceministerio de Desarrollo de Programas. Dirige la ayuda directa del Ministerio para los jóvenes universitarios de pocos recursos. Y sirve de enlace con universidades del país y de fuera. Antes de dar una beca, hace un estudio socioeconómico. O sea, revisa cómo vive usted y su familia, para ver si de verdad la necesita.\n\nTambién guarda la información de los convenios de becas con universidades de aquí y de fuera. Y dirige una ayuda en dinero para las asociaciones de estudiantes universitarios registradas en cada municipio.\n\nLas reglas y los montos de cada programa los fija el Ministerio, y cambian. Pregunte allí cuáles están abiertos.',
         en: 'The Programme Development Vice-Ministry runs the Ministry’s direct aid for low-income university students and links up with universities at home and abroad. Before granting a scholarship, it does a socio-economic study, meaning it checks how you and your family live to see whether you really need it. It also keeps the information on scholarship agreements with universities here and abroad, and runs financial support for registered university student associations in each municipality.\n\nThe Ministry sets each programme’s rules and amounts, and they change; ask there which ones are open.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Tengo que ir a la capital?', en: 'Do I have to go to the capital?' },
@@ -65,7 +61,6 @@ module.exports = {
         es: 'No siempre. El Viceministerio de Extensión Regional coordina que los papeles para becas, ayudas directas y otros programas para jóvenes meritorios o necesitados se reciban en cada provincia y municipio donde el Ministerio tiene acuerdos con los centros de estudio. También vigila que los directores y supervisores provinciales apliquen las políticas de juventud en todo el país.\n\nY da seguimiento a los seminarios, cursos y talleres, aquí o fuera, de los jóvenes que reciben esos beneficios, procurando que lo aprendido se ponga al servicio de su propia comunidad. O sea: lo que aprende en el curso, que se note en el barrio.',
         en: 'Not always. The Regional Outreach Vice-Ministry arranges for papers for scholarships, direct aid and other programmes for deserving or needy young people to be received in each province and municipality where the Ministry has agreements with schools and universities. It also checks that provincial directors and supervisors apply youth policies across the country.\n\nAnd it follows up on the seminars, courses and workshops, here or abroad, of the young people who receive those benefits, so that what they learn serves their own community. In other words: what you learn on the course should show back in the neighbourhood.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿Y si quiero emprender o buscar trabajo?', en: 'What if I want to start a business or find work?' },
@@ -73,7 +68,6 @@ module.exports = {
         es: 'Para eso está el Viceministerio de Emprendimiento. Sus tareas son apoyar las iniciativas de los jóvenes que quieren emprender, promover que consigan un empleo digno, orientarles para acceder a microfinanciamiento (préstamos pequeños para arrancar un negocio) y dar asesoría para convertir una idea en un plan de negocio. También vigila que los proyectos de los jóvenes emprendedores se lleven a cabo y duren.\n\nSi usted ya tiene su negocito, como un puesto de frutas o un taller de motores, recuerde que para formalizarlo hay otras leyes, como la de las mipymes.',
         en: 'That is what the Entrepreneurship Vice-Ministry is for. Its tasks are to support young people who want to start businesses, promote their access to decent work, guide them towards microfinance (small loans to get a business going) and give advice to turn an idea into a business plan. It also checks that young entrepreneurs’ projects are carried out and last.\n\nIf you already have a small business, such as a fruit stand or a motorbike repair shop, remember that other laws, such as the one on small businesses (mipymes), cover making it formal.',
       },
-      art: 'negocio',
     },
     {
       h: { es: '¿Quién piensa las políticas para los jóvenes?', en: 'Who designs youth policies?' },
@@ -81,7 +75,6 @@ module.exports = {
         es: 'Eso le toca al Viceministerio de Políticas Públicas. Diseña y vigila los planes del Estado para que los jóvenes crezcan bien en lo económico, lo social y lo político. Busca que haya espacios más justos y abiertos a todos, para que cada joven pueda cumplir su proyecto de vida.\n\nTambién propone ideas para nuevas leyes que atiendan lo que necesita la juventud. Y se pone de acuerdo con las instituciones de cada lugar en sus planes, también los de convivencia y orden público.\n\nEn pocas palabras: la Ley 49-00 da el marco, y el Ministerio lo pone a caminar con programas.',
         en: 'The Public Policy Vice-Ministry designs and oversees the State’s policies for the integral development of young people in economic, social and political life, seeking fairer and more inclusive spaces so each young person can carry out their life plan. It also proposes ideas for new laws to meet young people’s needs, and coordinates policies with institutions in each area, including those on community life and public order.\n\nIn short: Law 49-00 provides the framework, and the Ministry puts it to work through programmes.',
       },
-      art: 'gobierno',
     },
   ],
   story: {

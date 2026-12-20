@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 15-19 de régimen electoral ya no está vigente: la sustituyó la Ley 20-23 en febrero de 2023. Aquí le decimos dónde buscar las reglas de hoy.',
     en: 'Electoral Law 15-19 is no longer in force: Law 20-23 replaced it in February 2023. Here is where to find today\'s rules.',

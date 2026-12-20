@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'herencia',
   summary: {
     es: 'La Ley 2569 de impuesto sucesoral explicada fácil: tasa del 3 %, plazo de 90 días, qué se descuenta, exenciones y el impuesto a las donaciones.',
     en: 'Law 2569 on inheritance tax made simple: the 3% rate, the 90-day deadline, deductions, exemptions and the gift tax.',
@@ -45,7 +44,6 @@ module.exports = {
         es: 'Pagan todos los bienes que están en el país, sean casas, terrenos, vehículos o dinero, haya o no testamento. Los bienes muebles, como cuentas y acciones, pagan aunque estén fuera del país, si la persona fallecida era dominicana o vivía en la República Dominicana.\n\nEl impuesto lo pagan los herederos, los sucesores y quienes reciben algo por testamento (los legatarios). Cada uno paga sobre su parte.',
         en: 'All assets located in the country are taxed, whether houses, land, vehicles or money, with or without a will. Movable assets, such as accounts and shares, are taxed even if they are abroad, if the deceased was Dominican or lived in the Dominican Republic.\n\nThe tax is paid by the heirs, successors and anyone receiving something under a will (legatees). Each pays on their own share.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Cuánto hay que pagar?', en: 'How much has to be paid?' },
@@ -53,7 +51,6 @@ module.exports = {
         es: 'La tasa es de 3 % de la masa sucesoral, o sea, de todo lo que deja la persona, después de restar lo que la ley permite descontar.\n\nSe descuentan, entre otras cosas: las deudas del fallecido que consten por escrito; los gastos de la última enfermedad que quedaron sin pagar; los impuestos que dejó pendientes; los gastos del funeral; lo que se les debía a sus trabajadores; los gastos de sellos e inventario; y las hipotecas sobre inmuebles en el país, sin pasar del valor del inmueble.',
         en: 'The rate is 3% of the estate, that is, of everything the person leaves, after subtracting what the law allows to be deducted.\n\nDeductions include: the deceased’s debts recorded in writing; unpaid costs of the last illness; taxes left unpaid; funeral costs; what was owed to the deceased’s workers; the costs of seals and inventory; and mortgages on property in the country, up to the property’s value.',
       },
-      art: 'impuestos',
     },
     {
       h: { es: '¿Hay herencias que no pagan?', en: 'Are some inheritances exempt?' },
@@ -75,7 +72,6 @@ module.exports = {
         es: 'Declarar tarde trae un recargo sobre el impuesto: 10 % si es hasta un mes tarde, y sube por tramos hasta 50 % si pasa más de un año. Después de que la DGII calcula el impuesto, hay 30 días para pagar, y se puede pedir un acuerdo de pago. Si no está de acuerdo con el cálculo, puede pedir una reconsideración dentro de 30 días.\n\nLo más importante para el campo: mientras no se pague, los bienes heredados no se pueden vender ni hipotecar sin permiso de la DGII, el Registro de Títulos no entrega el título a nombre de los herederos y el notario no puede hacer la venta.',
         en: 'Filing late brings a surcharge on the tax: 10% if up to a month late, rising in steps to 50% after more than a year. After the DGII calculates the tax, there are 30 days to pay, and a payment plan can be requested. If you disagree with the calculation, you can ask for reconsideration within 30 days.\n\nMost important for farm families: until it is paid, inherited property cannot be sold or mortgaged without the DGII’s permission, the Title Registry will not issue the title in the heirs’ names, and a notary cannot draw up the sale.',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Y si regalo un terreno en vida?', en: 'What if I give away land while alive?' },

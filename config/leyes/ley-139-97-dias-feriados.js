@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'trabajo',
   summary: {
     es: 'La Ley 139-97 de días feriados explicada fácil: qué feriados se mueven al lunes, cuáles nunca se mueven y cuánto le pagan si trabaja ese día.',
     en: 'Law 139-97 on public holidays made simple: which holidays move to Monday, which never move, and what you are paid if you work that day.',
@@ -56,7 +55,6 @@ module.exports = {
         es: 'Según los calendarios del Ministerio de Trabajo, los que se mueven cuando caen de martes a viernes son cuatro: el 6 de enero (Santos Reyes), el 26 de enero (natalicio de Duarte), el 1 de mayo (Día del Trabajo) y el 6 de noviembre (Día de la Constitución).\n\nEjemplos reales: en 2026 los Reyes cayeron martes 6 y el feriado se disfrutó el lunes 5; el 1 de mayo cayó viernes y se pasó al lunes 4; el 6 de noviembre cayó viernes y se pasó al lunes 9. En 2027 Duarte cae martes 26 y el feriado es el lunes 25 de enero. Cuando Duarte cae lunes, como en 2026, se queda en su día.',
         en: 'According to the Ministry of Labour\'s calendars, four holidays move when they fall between Tuesday and Friday: 6 January (Epiphany, "Santos Reyes"), 26 January (Duarte\'s birthday), 1 May (Labour Day) and 6 November (Constitution Day).\n\nReal examples: in 2026 Epiphany fell on Tuesday the 6th and the holiday was taken on Monday the 5th; 1 May fell on a Friday and moved to Monday the 4th; 6 November fell on a Friday and moved to Monday the 9th. In 2027 Duarte\'s day falls on Tuesday the 26th and the holiday is Monday 25 January. When Duarte\'s day falls on a Monday, as in 2026, it stays put.',
       },
-      art: 'trabajo',
     },
     {
       h: { es: '¿Cuánto me pagan si trabajo un feriado?', en: 'How much am I paid if I work on a holiday?' },

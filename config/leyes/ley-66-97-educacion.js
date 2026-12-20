@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "salud",
-  art: "ninez",
   summary: {
     es: "La Ley 66-97, Ley General de Educación, explicada fácil: derecho a la escuela, escuela pública gratis, niveles, desayuno escolar y deberes de los padres.",
     en: "Law 66-97, the Dominican General Education Law, in plain words: the right to school, free public schooling, school levels, school breakfast, parents' duties.",

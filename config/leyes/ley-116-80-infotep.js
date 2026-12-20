@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'ideas',
   summary: {
     es: 'La Ley 116-80 del INFOTEP explicada fácil: para qué sirve, el 1 % que paga el patrón, el 0.5 % de la bonificación y los cursos.',
     en: 'Law 116-80 on INFOTEP made simple: what it is for, the 1% the employer pays, the 0.5% of the bonus, and the training courses.',
@@ -49,7 +48,6 @@ module.exports = {
         es: 'Según el texto aprobado en 1980, el INFOTEP se financia con el uno por ciento (1 %) del total de los sueldos o salarios fijos que pagan cada mes las empresas privadas, y también las entidades públicas, mixtas o autónomas que hacen negocios con fines de lucro. Ese 1 % lo pone el patrón, no se le descuenta al trabajador.\n\nPor ejemplo, si la nómina fija de un negocio es de 200,000 pesos al mes, el aporte al INFOTEP es de 2,000 pesos ese mes. La ley también manda que el aporte se entregue cada mes y deja que el INFOTEP revise los registros de empleados para comprobar la cuenta.',
         en: 'According to the text passed in 1980, INFOTEP is funded by one percent (1%) of the total fixed wages or salaries that private companies pay each month, and also public, mixed or autonomous entities that carry on profit-making business. That 1% is paid by the employer; it is not deducted from the worker.\n\nFor example, if a business\'s fixed payroll is 200,000 pesos a month, the INFOTEP contribution is 2,000 pesos that month. The law also requires the contribution to be paid monthly and lets INFOTEP check employee records to verify the figure.',
       },
-      art: 'impuestos',
     },
     {
       h: { es: '¿Y el trabajador paga algo?', en: 'Does the worker pay anything?' },
@@ -78,7 +76,6 @@ module.exports = {
         es: 'Mucho, si lo aprovecha. La ley le pide al INFOTEP organizar cursos para adultos, formar a los jóvenes con un contrato de aprendizaje, hacer programas con las empresas dentro del mismo lugar de trabajo y certificar lo que usted sabe hacer.\n\nEso último es clave para mucha gente del campo y de los barrios: la ley autoriza al INFOTEP a dar títulos, diplomas y certificados no solo a sus alumnos, sino a cualquier trabajador que pase las pruebas de nivel, sin importar dónde aprendió. O sea, si usted aprendió a soldar con su tío, puede buscar que le reconozcan ese saber con un papel.',
         en: 'A lot, if you use it. The law asks INFOTEP to run courses for adults, to train young people through an apprenticeship contract, to set up programmes with companies inside the workplace itself, and to certify what you know how to do.\n\nThat last point matters to many people in the countryside and in poor neighbourhoods: the law authorises INFOTEP to award titles, diplomas and certificates not only to its students but to any worker who passes the skill tests, wherever they learned. So if you learned welding from your uncle, you can seek to have that skill recognised on paper.',
       },
-      art: 'ideas',
     },
   ],
   story: {

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'tierra',
   summary: {
     es: 'La Ley 108-05 de Registro Inmobiliario, explicada fácil: título, saneamiento, mensura, deslinde y por qué una carta de venta no basta.',
     en: 'Real Estate Registration Law 108-05 made simple: title, first registration, survey, boundary process and why a bill of sale is not enough.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'Mucha gente en el campo compra con una "carta de venta" firmada ante un notario, y ahí se queda. El problema: para la Ley 108-05, el registro es el que hace nacer el derecho. Lo que está inscrito en el Registro de Títulos se presume exacto, y sobre un terreno registrado no hay más derechos ni cargas que los inscritos.\n\nEso quiere decir que, si el vendedor le vende la misma tierra a otro que sí registra, o se muere y sus hijos no saben de su compra, su carta de venta pesa poco. El derecho registrado no se pierde con el tiempo y el Estado lo garantiza. Una carta guardada en una funda, no.',
         en: 'Many people in the countryside buy with a "carta de venta" (bill of sale) signed before a notary, and stop there. The problem: under Law 108-05, registration is what creates the right. What is entered at the Title Registry is presumed correct, and registered land carries no rights or charges other than those entered.\n\nSo if the seller sells the same land to someone who does register, or dies and his children do not know about your purchase, your bill of sale carries little weight. A registered right is not lost over time and the State guarantees it. A letter kept in a plastic bag does not.',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Qué es el certificado de título?', en: 'What is the certificate of title?' },

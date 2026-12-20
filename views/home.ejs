@@ -29,10 +29,11 @@
       <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
     <img class="case-leo" src="/img/mascota-lee.svg" alt="" aria-hidden="true" width="150" height="150" decoding="async">
     <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
-      <%# One of config/case-examples.js, picked at random per visit (src/routes/public.js) %>
+      <%# One of config/case-examples.js, picked at random per visit (src/routes/public.js). The progress bar is a road:
+          a painted guagua (public/img/guagua.svg) parks at the step the case is on; the five stops are the steps %>
       <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-<%= example.ref %> <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
       <p class="case-card-title"><%= L(example.title) %></p>
-      <p class="case-progress cp-at-<%= example.at %>"><span><%= tr('Paso ' + example.at + ' de 5', 'Step ' + example.at + ' of 5', 'Schritt ' + example.at + ' von 5') %></span><b aria-hidden="true"></b></p>
+      <p class="case-progress cp-at-<%= example.at %>"><span><%= tr('Paso ' + example.at + ' de 5', 'Step ' + example.at + ' of 5', 'Schritt ' + example.at + ' von 5') %></span><b aria-hidden="true"><% for (let n = 1; n <= 5; n++) { %><i class="cp-stop cp-s<%= n %><%= n < example.at ? ' done' : n === example.at ? ' current' : '' %>"></i><% } %><img class="cp-bus" src="/img/guagua.svg" alt="" width="66" height="32" decoding="async"></b></p>
       <ol class="mini-steps">
         <% example.steps.forEach((st, i) => { const n = i + 1; %><li<%- n < example.at ? ' class="done"' : n === example.at ? ' class="current"' : '' %>><span><%= L(st) %></span><time><%= n < example.at ? example.dates[i] : n === example.at ? tr('Hoy', 'Today', 'Heute') : '' %></time></li>
         <% }) %>

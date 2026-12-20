@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'energia',
   summary: {
     es: 'La Ley 57-07 de energías renovables explicada fácil: paneles solares en casa o en la finca, impuestos que no paga y el crédito del 40 %.',
     en: 'Law 57-07 on renewable energy made simple: solar panels at home or on the farm, taxes you do not pay and the 40% tax credit.',
@@ -50,7 +49,6 @@ module.exports = {
         es: 'Con la recomendación de la CNE, los equipos para producir energía renovable quedan libres del 100 % de los impuestos de importación, y también del ITBIS y de los impuestos a la venta final. La ley trae una lista de equipos que entran en ese beneficio. Entre ellos:\n\nPaneles solares y celdas solares, baterías estacionarias de larga duración, inversores, los inversores que permiten mandar a la red la energía sobrante, calentadores solares de agua, turbinas de agua y de viento, y digestores para hacer biogás con los desechos de la finca.\n\nLa Dirección General de Aduanas aplica la exención con la certificación o resolución favorable de la CNE, según el reglamento.',
         en: 'With the CNE\'s recommendation, equipment for producing renewable energy is exempt from 100% of import duties, and also from ITBIS (the Dominican VAT) and taxes on the final sale. The law lists the equipment that qualifies. It includes:\n\nSolar panels and cells, long-life stationary batteries, inverters, the inverters that send surplus power to the grid, solar water heaters, water and wind turbines, and digesters to make biogas from farm waste.\n\nThe Customs Directorate applies the exemption on the CNE\'s favourable certification or resolution, according to the regulation.',
       },
-      art: 'energia',
     },
     {
       h: { es: 'El crédito en el impuesto sobre la renta: hoy es hasta 40 %', en: 'The income tax credit: now up to 40%' },

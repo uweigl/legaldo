@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'La Ley 140-15 del Notariado explicada fácil: qué hace un notario, acto auténtico o legalización de firmas, el protocolo, y qué no puede hacer.',
     en: 'Law 140-15 on Notaries in plain words: what a notary does, authentic deeds versus certified signatures, the protocol, and what a notary may not do.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'Hay dos formas comunes de ir al notario:\n\nEl acto auténtico (el acta notarial): el notario redacta el documento, lo firma con su sello y guarda el original en su protocolo (artículo 30). A usted le entrega copias. La ley dice que esta debe ser la forma normal, porque da más seguridad.\n\nEl acto bajo firma privada con firmas legalizadas: el documento lo hacen las partes, y el notario da fe de que esas personas firmaron delante de él o ella (artículo 16, párrafo II). La ley dice que el acto bajo firma privada debe ser la excepción, para asuntos de menor importancia (artículo 2).\n\nEn los dos casos, el notario debe identificar a cada persona con su cédula o, si no está obligada a tenerla, con otro documento de identidad (artículo 30).',
         en: 'There are two common ways to use a notary:\n\nThe authentic deed (notarial act): the notary drafts the document, signs and seals it, and keeps the original in his or her protocol (article 30). You receive copies. The law says this should be the normal form, because it gives more certainty.\n\nThe private document with certified signatures: the parties draw up the document, and the notary attests that those people signed it in his or her presence (article 16, paragraph II). The law says private documents should be the exception, for less important matters (article 2).\n\nEither way, the notary must identify each person by their identity card (cédula) or, if they are not required to have one, another identity document (article 30).',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Dónde queda guardado mi documento?', en: 'Where is my document kept?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'El artículo 22 pide, entre otras cosas: ser dominicano con sus derechos civiles y políticos; tener título de doctor o licenciado en Derecho de una universidad reconocida; no haber sido condenado a pena aflictiva o infamante ni sancionado por el Colegio de Abogados o la Suprema Corte (salvo una amonestación); haber ejercido como abogado por lo menos cinco años; y aprobar la formación en Derecho Notarial de la Escuela Nacional de Capacitación Notarial.\n\nLa Suprema Corte de Justicia lo nombra, el Poder Ejecutivo le da el exequátur y el Colegio Dominicano de Notarios lo registra (artículo 17). El cargo es de por vida, salvo que lo pierda en los casos que dice la ley.\n\nSi usted vive fuera, los cónsules dominicanos también pueden hacer de notario para actos que se van a usar en el país (artículo 21).',
         en: 'Article 22 requires, among other things: being Dominican with full civil and political rights; holding a law degree from a recognised university; no conviction to a severe or infamous penalty and no sanction by the Bar Association or the Supreme Court (other than a warning); at least five years\' practice as a lawyer; and passing the notarial law training of the National Notarial Training School.\n\nThe Supreme Court appoints the notary, the Executive grants the "exequátur" (authorisation) and the College of Notaries registers him or her (article 17). The office is for life, unless lost in the cases the law sets out.\n\nIf you live abroad, Dominican consuls can also act as notaries for deeds to be used in the country (article 21).',
       },
-      art: 'viaje',
     },
     {
       h: { es: '¿Qué no puede hacer un notario?', en: 'What may a notary not do?' },

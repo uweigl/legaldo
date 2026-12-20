@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 82-25 de Bien de Familia explicada fácil: cómo proteger su casa o finca para que no la embarguen, y cómo quitar esa nota del título.',
     en: 'Law 82-25 on the family home, made simple: how to shield your house or land from seizure, and how to remove that note from your title.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'Cualquier persona que sea dueña de un inmueble puede declararlo bien de familia, para ella misma o a favor de sus hijos y nietos, de sus padres, de sus hermanos u otros parientes, de su esposo o esposa, o de su pareja en unión libre. Las empresas no pueden hacerlo.\n\nHay condiciones: el inmueble tiene que estar libre de hipotecas, cargas y anotaciones, y usted tiene que ser dueño de todo, no de un pedazo. La excepción es cuando lo comparte con su esposo o pareja de unión estable: ahí deben estar de acuerdo los dos. Y se hace sobre un solo inmueble, con la declaración de que no se busca perjudicar a nadie a quien usted le deba.',
         en: 'Any person who owns a property can declare it a family home, for themselves or for their children and grandchildren, parents, siblings or other relatives, their husband or wife, or their common-law partner. Companies cannot do this.\n\nThere are conditions: the property must be free of mortgages, charges and entries, and you must own all of it, not a share. The exception is when you share it with your spouse or stable partner: then both must agree. It is done on a single property, with a statement that it is not meant to harm anyone you owe money to.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Cómo se pone el candado?', en: 'How is the padlock put on?' },
@@ -59,7 +57,6 @@ module.exports = {
         es: 'Primero se deposita en el Registro de Títulos del lugar donde está el inmueble un escrito (la instancia) diciendo que usted quiere hacerlo bien de familia. Eso deja una anotación provisional en el título que dura tres meses, solo como aviso.\n\nDespués, ante un notario, usted firma una declaración jurada en un acto auténtico con sus datos, los de la persona que se beneficia, la descripción del inmueble y la constancia de que está libre de cargas. Si el dueño es un menor de edad, lo hace el tutor con permiso del consejo de familia. El bien de familia existe desde que ese acto se inscribe en el Registro de Títulos. La ley dice que no se paga ningún impuesto por esto, pero sí la tasa del Registro.',
         en: 'First, a written request (the instancia) is filed at the Title Registry where the property is located, saying you want to make it a family home. That leaves a provisional note on the title for three months, only as a notice.\n\nThen, before a notary, you sign a sworn statement in an authentic deed with your details, those of the beneficiary, a description of the property and confirmation that it is free of charges. If the owner is a minor, the guardian does it with the family council\'s approval. The family home exists from the moment that deed is recorded at the Title Registry. The law says no tax is paid for this, but the Registry\'s service fee is.',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Y las casas que da el Gobierno?', en: 'What about homes handed out by the Government?' },
@@ -67,7 +64,6 @@ module.exports = {
         es: 'Las viviendas construidas con dinero público dentro de los planes de mejoramiento social del Estado, en el campo o en la ciudad, quedan como bien de familia desde que se inscribe el traspaso al nuevo dueño. Lo mismo pasa con los apartamentos de esos planes, salvo los proyectos de vivienda de bajo costo de la ley del mercado hipotecario.\n\nPero no todo lo que viene del Estado queda bloqueado. Los terrenos y viviendas que una persona compra al Estado pagando, con financiamiento, y que no son parte de esos planes, no son bien de familia. Y el Registro solo pone la nota cuando el contrato o la institución dicen que la casa se hizo con fondos públicos. Por eso muchos terrenos titulados por el Plan Nacional de Titulación quedan libres para vender o hipotecar.',
         en: 'Homes built with public money under the State\'s social improvement plans, in the countryside or in town, become family homes from the moment the transfer to the new owner is recorded. The same goes for flats in those plans, except low-cost housing projects under the mortgage market law.\n\nBut not everything that comes from the State is blocked. Land and homes a person buys from the State, paying for them with financing, outside those plans, are not family homes. And the Registry only adds the note when the contract or the institution says the home was built with public funds. That is why many plots titled under the National Titling Plan are free to sell or mortgage.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Cómo se quita si yo mismo lo puse?', en: 'How do I remove it if I put it on myself?' },
@@ -82,7 +78,6 @@ module.exports = {
         es: 'Para las viviendas de los planes sociales se pide la desafectación (quitar la nota). La ley acepta estas causas: que usted tenga que mudarse a otro lugar; enfermedad terminal, catastrófica o crónica suya o de su familia; una pobreza tan dura que no le deja mantener a la familia; que en la casa no vivan menores, envejecientes ni personas con discapacidad; u otra situación que la institución que le dio la casa considere.\n\nUsted firma un acto auténtico con la causa, la institución que hizo el traspaso lo evalúa y, si lo autoriza, le da una certificación. Con las dos cosas va al Registro de Títulos. Si la casa se inscribió antes de esta ley y el contrato no decía que era de fondos públicos ni de reforma agraria, se puede pedir quitar la nota al Registro con una instancia.',
         en: 'For homes from social plans you apply for "desafectación" (removing the note). The law accepts these reasons: you have to move elsewhere; a terminal, catastrophic or chronic illness of yours or your family\'s; hardship so severe you cannot support your family; no minors, elderly or disabled people living in the home; or another situation the institution that gave you the home accepts.\n\nYou sign an authentic deed stating the reason, the institution that made the transfer assesses it and, if it agrees, gives you a certificate. With both you go to the Title Registry. If the home was recorded before this law and the contract did not say it was built with public funds or was agrarian reform land, you can ask the Registry to remove the note with a written request.',
       },
-      art: 'justicia',
     },
   ],
   story: {

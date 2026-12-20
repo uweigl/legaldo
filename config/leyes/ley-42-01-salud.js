@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "salud",
-  art: "salud",
   summary: {
     es: "La Ley 42-01, Ley General de Salud, explicada fácil: sus derechos como paciente, la emergencia, su expediente y lo que le toca a usted.",
     en: "Law 42-01, the Dominican General Health Law, in plain words: your rights as a patient, emergencies, your medical record and your own duties.",

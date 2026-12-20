@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 19-01 del Defensor del Pueblo explicada fácil: cuándo quejarse de una oficina pública o un servicio público, cómo y en qué plazo.',
     en: 'Law 19-01 on the Ombudsman (Defensor del Pueblo) made simple: when to complain about a public office or public service, how, and by when.',
@@ -71,7 +70,6 @@ module.exports = {
         es: 'Si la acepta, el Defensor investiga de forma sencilla y le avisa a la oficina de que se trata. El funcionario de más alto rango de esa oficina debe responder en no más de 15 días hábiles; si no lo hace, se considera que está obstruyendo el trabajo del Defensor. La ley le da al Defensor 60 días hábiles para decidir, contados desde que recibió la queja.\n\nAl final, le notifica a usted y a la oficina el resultado. Toda oficina pública está obligada a colaborar, y el Defensor puede entrar a inspeccionar.',
         en: 'If accepted, the Ombudsman investigates informally and notifies the office concerned. The highest-ranking official there must answer within 15 working days; if not, they are treated as obstructing the Ombudsman. The law gives the Ombudsman 60 working days to decide, counted from receipt of the complaint.\n\nFinally, you and the office are notified of the outcome. Every public office must cooperate, and the Ombudsman may inspect.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Puede obligar a la oficina a cambiar su decisión?', en: 'Can it force the office to change its decision?' },

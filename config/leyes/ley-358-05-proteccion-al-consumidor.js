@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'consumo',
   summary: {
     es: 'La Ley 358-05 de Protección al Consumidor explicada fácil: sus derechos al comprar, garantías, precios, facturas y cómo reclamar en Pro Consumidor.',
     en: 'Law 358-05 on consumer protection, made simple: your rights when buying, warranties, prices, receipts and how to complain to Pro Consumidor.',
@@ -54,7 +53,6 @@ module.exports = {
         es: 'Si usted tiene un negocio, estas reglas son para usted:\n\nLos precios deben estar a la vista del público, claros y en pesos dominicanos. No se puede cobrar distinto según la forma de pago (artículo 87).\n\nEn ofertas y promociones hay que decir las bases y cuánto duran. El precio anunciado debe incluir los impuestos o avisar que no están incluidos (artículos 45 y 46).\n\nA iguales condiciones, el mismo precio y la misma calidad para todos los clientes (artículo 47).\n\nHay que entregar al cliente una factura o comprobante, escrito o digital, con lo vendido, la cantidad, el valor y los impuestos (artículo 99).\n\nY si el producto es usado o tiene algún defecto, hay que decirlo de forma clara (artículo 65).',
         en: 'If you run a business, these rules are for you:\n\nPrices must be displayed to the public, clearly and in Dominican pesos. You cannot charge differently depending on how the customer pays (article 87).\n\nFor offers and promotions you must state the terms and how long they last. The advertised price must include taxes or warn that they are not included (articles 45 and 46).\n\nUnder equal conditions, the same price and quality for every customer (article 47).\n\nYou must give the customer an invoice or receipt, paper or digital, showing what was sold, the quantity, the value and the taxes (article 99).\n\nAnd if the product is used or has a defect, you must say so clearly (article 65).',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Productos vencidos y el peso justo', en: 'Expired products and honest weight' },
@@ -62,7 +60,6 @@ module.exports = {
         es: 'Todo el que vende al público está obligado a retirar de los anaqueles los productos que ya vencieron. Si no lo hace, responde civil y penalmente (artículo 44).\n\nEstá prohibido cambiar o borrar la fecha de vencimiento de alimentos, medicinas y otros productos que se dañan. La ley lo considera un fraude con riesgo para la salud (artículo 43).\n\nPro Consumidor puede actuar, por su cuenta o por denuncia, cuando el peso o la medida de lo que se vende no es exacto, o cuando falla la calidad (artículo 51).\n\nEn el colmado esto se traduce en algo sencillo: la libra de arroz tiene que ser una libra, y el salami de la nevera, del año corriente.',
         en: 'Anyone selling to the public must remove expired products from the shelves. Otherwise they are civilly and criminally liable (article 44).\n\nIt is forbidden to change or erase the expiry date of food, medicine and other perishables. The law treats it as fraud that endangers health (article 43).\n\nPro Consumidor can act, on its own or on a complaint, when the weight or measure of what is sold is not accurate, or when quality falls short (article 51).\n\nAt the corner store this means something simple: a pound of rice has to be a pound, and the salami in the fridge has to be from this year.',
       },
-      art: 'consumo',
     },
     {
       h: { es: '¿Qué pasa si lo que compré salió malo?', en: 'What if what I bought turns out faulty?' },
@@ -77,7 +74,6 @@ module.exports = {
         es: 'Los bienes duraderos, como electrodomésticos, motores o teléfonos, tienen una garantía legal por defectos que afecten su buen funcionamiento (artículo 66). El vendedor debe darle una garantía escrita, por lo menos en español, que diga quién la da, qué producto cubre, por cuánto tiempo, en qué condiciones y dónde se repara (artículo 68). No le pueden cobrar extra por la garantía ni por las piezas o el servicio durante ese tiempo (artículo 67).\n\nMientras dure la garantía, la reparación es gratis. Si el producto no se puede arreglar bien, usted puede escoger que se lo cambien, que le rebajen el precio o que le devuelvan lo pagado (artículo 70).\n\nPara reparaciones, el taller debe darle un presupuesto escrito (artículo 77).',
         en: 'Durable goods, such as appliances, motorbikes or phones, carry a legal warranty against defects that affect proper working (article 66). The seller must give you a written warranty, at least in Spanish, stating who gives it, what product it covers, for how long, on what conditions and where repairs are done (article 68). You cannot be charged extra for the warranty or for parts or service during that time (article 67).\n\nWhile the warranty lasts, repair is free. If the product cannot be properly fixed, you may choose a replacement, a price reduction or a refund (article 70).\n\nFor repairs, the workshop must give you a written estimate (article 77).',
       },
-      art: 'energia',
     },
     {
       h: { es: '¿Cómo reclamo en Pro Consumidor?', en: 'How do I complain to Pro Consumidor?' },
@@ -85,7 +81,6 @@ module.exports = {
         es: 'Primero hable con el vendedor. Si no se resuelve, puede poner una reclamación en Pro Consumidor. Según la institución, el servicio es gratis y se piden: la descripción de lo que pasó, la factura o recibo, copia de su cédula, la prueba de que habló con el vendedor (puede ser verbal) y la garantía o el anuncio de la oferta, si los tiene. Se puede hacer en persona, por teléfono o por internet.\n\nLa ley prevé una audiencia de conciliación, una reunión para buscar un acuerdo. El conciliador debe citar a las partes dentro de los cinco días hábiles de recibir la solicitud, y usted puede ir con o sin abogado (artículo 128).\n\nOjo con el tiempo: en general, las acciones de esta ley prescriben a los dos años del último hecho (artículo 134).',
         en: 'First talk to the seller. If that fails, you can file a claim with Pro Consumidor. According to the agency the service is free and it asks for: a description of what happened, the invoice or receipt, a copy of your ID, proof you spoke to the seller (it can be verbal) and the warranty or the offer\'s advert, if you have them. It can be done in person, by phone or online.\n\nThe law provides for a conciliation hearing, a meeting to seek an agreement. The conciliator must summon the parties within five working days of receiving the request, and you may attend with or without a lawyer (article 128).\n\nMind the clock: as a rule, actions under this law expire two years after the last violating act (article 134).',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Multas y contratos de letra chiquita', en: 'Fines and small-print contracts' },

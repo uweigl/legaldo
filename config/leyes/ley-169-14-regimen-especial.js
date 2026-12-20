@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "migracion",
-  art: "familia",
   summary: {
     es: "La Ley 169-14 explicada fácil: el grupo A (actas regularizadas por la JCE), el grupo B (libro de extranjería) y la naturalización después de dos años.",
     en: "Dominican Law 169-14 in plain words: group A (records regularised by the JCE), group B (foreigners' register) and naturalisation after two years.",

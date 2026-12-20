@@ -6417,7 +6417,6 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-toc li { margin: 0.2rem 0; }
 .lw-part { margin: 1.8rem 0; }
 .lw-part::after { content: ''; display: table; clear: both; }
-.lw-mini { float: right; width: 38%; max-width: 220px; height: auto; border-radius: 10px; margin: 0.3rem 0 0.6rem 1rem; }
 .lw-story { background: #eef6f8; border-left: 4px solid #3f8fb0; border-radius: var(--radius); padding: 1rem 1.2rem; margin: 2rem 0; }
 .lw-story .eyebrow { color: #1f5f7a; margin-bottom: 0.4rem; }
 .lw-story p:last-child { margin-bottom: 0; }
@@ -6435,7 +6434,6 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-card-facts dd { margin: 0; overflow-wrap: anywhere; }
 .lw-card-facts ul { margin: 0; }
 @media (max-width: 520px) {
-  .lw-mini { float: none; display: block; width: 100%; max-width: 320px; margin: 0 0 0.8rem; }
   .lw-card-facts dl { grid-template-columns: minmax(0, 1fr); }
   .lw-card-facts dd { margin-bottom: 0.5rem; }
 }
@@ -6502,3 +6500,29 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lt-state.is-on { background: #e3f3e6; }
 .lt-area { width: 100%; min-height: 60vh; font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: .75rem; border: 1px solid var(--line, #d8d2c6); border-radius: 8px; box-sizing: border-box; }
 .lt-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.25rem; }
+
+/* The example case card, Dominican style: a band of cement tiles (mosaico, public/img/mosaico.svg) along its top,
+   a turquoise louvred shutter (persiana) behind it, and the progress bar drawn as a road where a painted guagua
+   (public/img/guagua.svg) parks at the step the case is on; the five stops are the five steps */
+@media (min-width: 961px) {
+  .c1-hero .case-card, .c1-hero .case-card.tilt, .c1-hero .case-card:hover { border-top: 0; padding-top: 2.1rem; overflow: hidden; }
+  .c1-hero .case-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 18px; background: url(/img/mosaico.svg) 0 0 / 18px 18px repeat-x; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12); }
+  .c1-hero .stage::before { background:
+      linear-gradient(90deg, transparent calc(50% - 5px), #17635d calc(50% - 5px), #2a8d85 50%, #17635d calc(50% + 5px), transparent calc(50% + 5px)),
+      repeating-linear-gradient(180deg, #3fb3a8 0 3px, #2a9a90 3px 11px, #1b6f68 11px 13px, #0f4f4a 13px 14px);
+    border: 10px solid #237d76; box-shadow: inset 0 0 0 2px #46b8ad, inset 0 0 40px rgba(0, 0, 0, 0.25), 0 30px 60px -28px rgba(0, 45, 98, 0.5); }
+  .c1-hero .case-progress { margin-bottom: 1rem; }
+  .c1-hero .case-progress b { height: 38px; border-radius: 0; background: none; overflow: visible; --pad: 30px; }
+  .c1-hero .case-progress b::after { display: none; }
+  .c1-hero .case-progress b::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-radius: 6px;
+    background: linear-gradient(90deg, transparent 0 4px, #f1d36a 4px 14px, transparent 14px) 8px 50% / 22px 2px repeat-x, linear-gradient(#4a5260, #363c47); }
+  .c1-hero .cp-stop { position: absolute; bottom: 15px; left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--k)); width: 2px; height: 14px; margin-left: -1px; background: #8b98a6; }
+  .c1-hero .cp-stop::after { content: ''; position: absolute; top: -6px; left: -4px; width: 10px; height: 7px; border-radius: 2px; background: #c9d3e1; }
+  .c1-hero .cp-stop.done::after { background: #2e8b57; }
+  .c1-hero .cp-stop.current { opacity: 0; }
+  .c1-hero .cp-s1 { --k: 0; } .c1-hero .cp-s2 { --k: 0.25; } .c1-hero .cp-s3 { --k: 0.5; } .c1-hero .cp-s4 { --k: 0.75; } .c1-hero .cp-s5 { --k: 1; }
+  .c1-hero .cp-bus { position: absolute; bottom: 4px; width: 76px; height: auto; left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--at, 0)); margin-left: -46px; animation: cp-drive 1.4s cubic-bezier(.25, .8, .3, 1) both; }
+  .c1-hero .cp-at-1 .cp-bus { --at: 0; } .c1-hero .cp-at-2 .cp-bus { --at: 0.25; } .c1-hero .cp-at-3 .cp-bus { --at: 0.5; } .c1-hero .cp-at-4 .cp-bus { --at: 0.75; } .c1-hero .cp-at-5 .cp-bus { --at: 1; }
+}
+@keyframes cp-drive { from { left: var(--pad); } }
+@media (prefers-reduced-motion: reduce) { .c1-hero .cp-bus { animation: none; } }

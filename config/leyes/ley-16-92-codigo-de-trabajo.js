@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'trabajo',
   summary: {
     es: 'La Ley 16-92, Código de Trabajo, explicada fácil: contrato, horario, vacaciones, salario de Navidad, desahucio, despido y prestaciones.',
     en: 'Law 16-92, the Dominican Labour Code, made simple: contract, hours, holidays, Christmas pay, notice, dismissal and severance.',
@@ -59,7 +58,6 @@ module.exports = {
         es: 'El Código tiene un capítulo para el trabajo del campo. Son trabajadores del campo los que trabajan de manera fija y habitual en una empresa agrícola, ganadera o forestal. Llevar frutos, animales o madera hasta donde se venden o se procesan también cuenta como trabajo del campo.\n\nA estas empresas se les aplica todo el Código, menos las reglas de horario y de cierre de establecimientos. Pero ojo: aun en la finca, la jornada no puede pasar de 10 horas al día. Y si en la finca le mandan a hacer albañilería o plomería, ese trabajo se rige por las reglas normales del contrato.',
         en: 'The Code has a chapter on farm work. Farm workers are those who work on a regular, ongoing basis for an agricultural, livestock or forestry business. Carrying crops, animals or timber to where they are sold or processed also counts as farm work.\n\nThe whole Code applies to these businesses, except the rules on working hours and closing times. But note: even on a farm, the working day may not exceed 10 hours. And if you are sent to do masonry or plumbing on the farm, that work follows the ordinary contract rules.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿Cuántos días de vacaciones me tocan?', en: 'How many days of holiday do I get?' },
@@ -95,7 +93,6 @@ module.exports = {
         es: 'Este es el punto donde más gente pierde. Las demandas por despido o dimisión, y el cobro del preaviso y la cesantía, prescriben en dos meses, o sea, después de dos meses ya no se pueden reclamar. Casi todos los demás reclamos entre patrón y trabajador prescriben en tres meses. El plazo empieza a contar el día después de que se termina el contrato.\n\nAdemás, nunca se pueden reclamar derechos nacidos más de un año antes de terminar el contrato. Si lo botaron o usted se fue, no lo deje para "ahorita": busque ayuda pronto.',
         en: 'This is where most people lose out. Claims for dismissal or resignation for cause, and for notice pay and severance, expire after two months. Almost all other claims between employer and worker expire after three months. The clock starts the day after the contract ends.\n\nOn top of that, rights that arose more than one year before the contract ended can never be claimed. If you were let go or you left, do not leave it for later: get help soon.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Y si trabajo en una casa de familia?', en: 'What if I work in a family home?' },
@@ -103,7 +100,6 @@ module.exports = {
         es: 'El Código tiene reglas propias para el trabajo doméstico. Es trabajadora doméstica la que cocina, limpia o cuida en una casa de familia, de forma fija, y sin que ese trabajo deje negocio al patrón. El que trabaja para el condominio no cuenta como doméstico. Este contrato se rige solo por las reglas especiales de esa parte del Código.\n\nSi usted vive y come en la casa, eso vale como la mitad del sueldo en dinero, salvo otro acuerdo. No hay horario fijo, pero entre un día y otro le tocan por lo menos 9 horas seguidas de descanso. También le toca el descanso de la semana, dos semanas de vacaciones pagadas por cada año y el doble sueldo en diciembre. El patrón debe darle permiso para ir a la escuela o al médico, si cuadra con su horario o en los días acordados. Y si se enferma por contagio de alguien de la familia, cobra su sueldo completo hasta que se sane.\n\nAdemás, el Comité Nacional de Salarios, en su Resolución CNS-02-2025, fijó un salario mínimo de RD$13,000 al mes para el trabajo doméstico, desde el 1 de mayo de 2025.',
         en: 'The Code has its own rules for domestic work. A domestic worker is someone who cooks, cleans or cares for people in a family home, on a regular basis, where the work brings the employer no business profit. People working for a condominium do not count as domestic workers. This contract is governed only by the special rules in that part of the Code.\n\nIf you live and eat in the house, that counts as half of your cash wage, unless agreed otherwise. There are no fixed hours, but between one working day and the next you get at least 9 hours of rest in a row. You also get the weekly rest, two weeks of paid holiday for each year and the Christmas salary in December. The employer must let you go to school or to the doctor, if it fits your hours or on the agreed days. And if you catch an illness from someone in the family, you get your full wage until you recover.\n\nOn top of that, the National Wages Committee, in its Resolution CNS-02-2025, set a minimum wage of RD$13,000 a month for domestic work, from 1 May 2025.',
       },
-      art: 'casa',
     },
   ],
   story: {

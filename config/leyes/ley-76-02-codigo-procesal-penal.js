@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 76-02, Código Procesal Penal de 2002, ya no rige: la derogó la Ley 97-25 en diciembre de 2025. Aquí le explicamos qué la sustituye.',
     en: 'Law 76-02, the 2002 Criminal Procedure Code, no longer applies: Law 97-25 repealed it in December 2025. Here is what replaced it.',

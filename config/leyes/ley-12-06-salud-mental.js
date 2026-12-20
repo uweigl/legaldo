@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'salud',
-  art: 'salud',
   summary: {
     es: 'La Ley 12-06 de Salud Mental explicada fácil: su derecho a la mejor atención disponible, el 10 de octubre y la reforma que estudia el Senado.',
     en: 'Law 12-06, the Dominican Mental Health Act, made simple: your right to the best available care, 10 October and the reform before the Senate.',
@@ -58,7 +57,6 @@ module.exports = {
         es: 'En el Senado se presentaron varios proyectos en 2025: uno que deroga, o sea, quita, la Ley 12-06; otro que cambia algunos de sus artículos; y otro de reforma completa. En octubre de 2026 una comisión especial del Senado dio un informe favorable a una nueva Ley Orgánica sobre Salud Mental, basada en el proyecto que deroga la 12-06. Las propuestas ponen el peso en la atención en la comunidad, cerca de la casa de la persona.\n\nEl 2 de diciembre de 2026 el pleno del Senado leyó el proyecto hasta el artículo 47 y lo dejó sobre la mesa para seguir otro día. Hasta que se apruebe en las dos cámaras y se promulgue, la Ley 12-06 sigue vigente.',
         en: 'Several bills were filed in the Senate in 2025: one that repeals Law 12-06; another that changes some of its articles; and another for a complete reform. In October 2026 a special Senate committee reported in favour of a new Organic Mental Health Act, based on the bill that repeals 12-06. The proposals put the weight on care in the community, close to the person\'s home.\n\nOn 2 December 2026 the full Senate read the bill up to article 47 and left it on the table to continue another day. Until it is passed by both chambers and promulgated, Law 12-06 remains in force.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: 'Si usted o alguien de su casa necesita ayuda', en: 'If you or someone at home needs help' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'Si alguien está en peligro, piensa en hacerse daño o en hacerle daño a otro, llame al 9-1-1 o vaya a la emergencia del hospital más cercano. No lo deje para mañana.\n\nSi lo que pasa es más lento, como una tristeza que no se va, nervios que no dejan dormir o un trago que ya manda en la casa, empiece por el centro de salud de su zona. Y si le niegan la atención o lo tratan mal por su condición, un abogado de Juris puede orientarle sobre sus derechos.',
         en: 'If someone is in danger, or is thinking of harming themselves or someone else, call 9-1-1 or go to the nearest hospital emergency room. Do not leave it for tomorrow.\n\nIf what is happening is slower, like a sadness that will not lift, nerves that keep you from sleeping or drinking that has taken over the home, start at your local health centre. And if you are refused care or mistreated because of your condition, a Juris lawyer can advise you on your rights.',
       },
-      art: 'salud',
     },
   ],
   story: {

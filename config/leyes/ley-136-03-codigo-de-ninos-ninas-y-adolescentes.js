@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'ninez',
   summary: {
     es: 'La Ley 136-03, Código del Menor, explicada fácil: manutención, guarda, visitas y permiso para que un niño viaje fuera del país.',
     en: 'Law 136-03, the Dominican Children’s Code, made simple: child support, custody, visits and permission for a child to travel abroad.',
@@ -55,7 +54,6 @@ module.exports = {
         es: 'La ley llama alimentos a todo lo que el muchacho necesita para vivir y crecer: comida, techo, ropa, médico, medicinas, recreo y escuela. No es solo el plato de comida. Están obligados el papá, la mamá o la persona responsable.\n\nSi el hijo tiene una discapacidad física o mental, la obligación sigue aunque cumpla 18, hasta que pueda mantenerse solo. Si el papá o la mamá mueren, la ley pasa la carga a los hermanos mayores de edad, a los abuelos y a otros parientes cercanos, y si no hay nadie, al Estado. La mujer embarazada también puede reclamar los gastos del embarazo, el parto y hasta tres meses después del parto.',
         en: 'The law calls support everything a child needs to live and grow: food, a roof, clothes, a doctor, medicine, play and school. It is not just a plate of food. The father, the mother or the responsible person must provide it.\n\nIf the child has a physical or mental disability, the duty continues past 18, until the child can support themselves. If the father or mother dies, the law passes the duty to adult siblings, grandparents and other close relatives, and if there is no one, to the State. A pregnant woman can also claim the costs of pregnancy, birth and up to three months after the birth.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Cómo se pide la pensión si el papá no paga?', en: 'How do I claim support if the father does not pay?' },
@@ -91,7 +89,6 @@ module.exports = {
         es: 'Ningún menor puede viajar fuera del país si no va con su papá, su mamá o la persona responsable. Si viaja con otra persona, como una tía o un vecino, hace falta una autorización legalizada por un notario. Si uno de los padres va a salir con el hijo, necesita el consentimiento por escrito del otro. Si falta el papá o la mamá, quien tiene la guarda presenta una certificación del Tribunal de Niños, Niñas y Adolescentes.\n\nCuando los padres no se ponen de acuerdo sobre el viaje, decide el juez de niños, niñas y adolescentes. Quien transporte a un menor sin esa autorización puede recibir una multa de 3 a 20 salarios mínimos.',
         en: 'No minor may travel abroad unless accompanied by their father, mother or the responsible person. If the child travels with someone else, such as an aunt or a neighbour, a written authorisation legalised by a notary is needed. If one parent is leaving with the child, they need the other parent’s written consent. If the father or mother is absent, the person with custody presents a certificate from the Children and Adolescents Court.\n\nWhen the parents cannot agree on the trip, the children’s judge decides. Anyone who transports a minor without that authorisation can be fined 3 to 20 minimum wages.',
       },
-      art: 'viaje',
     },
     {
       h: { es: '¿Hasta cuándo se puede reclamar la pensión?', en: 'Until when can support be claimed?' },

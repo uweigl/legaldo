@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 277-04 de Defensa Pública explicada fácil: quién tiene derecho a un abogado gratis en un caso penal, desde cuándo y cómo pedirlo.',
     en: 'Law 277-04 on public defence made simple: who gets a free lawyer in a criminal case, from when, and how to ask for one.',
@@ -65,7 +64,6 @@ module.exports = {
         es: 'Muchas veces no hay que pedirlo: el nuevo Código Procesal Penal dice que todo imputado tiene derecho a un abogado de su elección desde el primer momento, y que si no lo tiene, el juez ordena a la Oficina Nacional de Defensa Pública que le asigne uno. Si eso no se cumple, el procedimiento puede anularse.\n\nSi a usted o a un familiar lo detienen, diga claro que no tiene abogado. El Código también permite que una persona de confianza del detenido proponga un defensor ante la autoridad, por escrito o de palabra. La ley además manda a los defensores visitar con regularidad los lugares de detención.',
         en: 'Often you do not have to ask: the new Criminal Procedure Code says every accused person has the right to a lawyer of their choice from the first moment, and if they have none, the judge orders the National Public Defence Office to assign one. If this is not done, the proceedings can be annulled.\n\nIf you or a relative is detained, say clearly that you have no lawyer. The Code also lets someone the detained person trusts propose a defender to the authority, in writing or orally. The law also tells defenders to visit places of detention regularly.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Lo que le cuento al defensor queda entre los dos?', en: 'Does what I tell the defender stay between us?' },

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'campo',
   summary: {
     es: 'La Ley 157-09 del Seguro Agropecuario explicada fácil: cómo asegurar la siembra y el ganado contra sequía, ciclón o plagas, y cuánto pone el Estado.',
     en: 'Law 157-09 on agricultural insurance, made simple: insuring crops and livestock against drought, hurricanes or pests, and how much the State pays.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'En la agricultura y en los bosques plantados, el seguro puede cubrir los daños por sequía, viento fuerte, inundación, ciclón, exceso de lluvia o granizo, incendio, plagas y enfermedades, y otras desgracias de la naturaleza, siempre que un estudio técnico haya mostrado que ese riesgo se puede asegurar. También puede cubrir los daños a las estructuras y equipos de producción.\n\nEn la ganadería cubre la muerte del animal o el tener que sacrificarlo por accidente o enfermedad, la pérdida de su capacidad de producir, y lo que se pierde cuando el Estado aplica un programa para erradicar una enfermedad. Ojo: cubre lo que pasó aunque usted hizo lo normal para evitarlo, no lo que se perdió por descuido.',
         en: 'In farming and planted forests, the insurance can cover damage from drought, strong wind, flood, hurricane, excess rain or hail, fire, pests and diseases, and other natural misfortunes, provided a technical study has shown that risk can be insured. It can also cover damage to production structures and equipment.\n\nFor livestock it covers the death of the animal or having to put it down because of an accident or illness, the loss of its ability to produce, and losses when the State applies a programme to eradicate a disease. Note: it covers what happened even though you took the usual steps to prevent it, not losses from neglect.',
       },
-      art: 'agua',
     },
     {
       h: { es: '¿Estoy obligado a asegurarme?', en: 'Do I have to take out insurance?' },
@@ -59,7 +57,6 @@ module.exports = {
         es: 'Cada año el Gobierno aprueba un Plan Anual de Seguros Agropecuarios, que dice qué cultivos, qué animales y qué zonas se pueden asegurar y cuánto aporta el Estado a la prima (lo que se paga por el seguro). La ley pone un piso y un techo: en el conjunto del plan, el aporte del Estado no puede ser menos del 25 % ni más del 50 % del total de las primas del año.\n\nEl Ministerio de Agricultura, por medio de la DIGERA, fija para cada rubro qué parte paga el productor y qué parte paga el Estado, dando más apoyo a lo que considera estratégico. Esa ayuda se descuenta del precio de la póliza al firmarla, y la DIGERA le paga su parte a la aseguradora.',
         en: 'Every year the Government approves an Annual Agricultural Insurance Plan, which says which crops, animals and areas can be insured and how much the State contributes to the premium (the price of the insurance). The law sets a floor and a ceiling: across the plan, the State\'s share may not be under 25% or over 50% of the year\'s total premiums.\n\nThe Ministry of Agriculture, through DIGERA, sets for each product what share the farmer pays and what share the State pays, giving more support to what it considers strategic. That help is taken off the policy price when you sign, and DIGERA pays its share to the insurer.',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Lo que la póliza le pide a usted', en: 'What the policy asks of you' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'En los cultivos, la indemnización (el pago por el daño) se calcula como un porcentaje del valor total de la cosecha asegurada, según cuánto se dañó y lo que diga la póliza sobre coberturas, franquicias y deducibles. En el ganado se paga por cada animal perdido, restando lo que se pueda recuperar del animal.\n\nLa forma de tasar el daño, los requisitos de los peritos y el plazo para pagar siguen la Ley 146-02 de Seguros y Fianzas. Si usted no está de acuerdo con la aseguradora sobre un tema del seguro agropecuario, la ley le da al Ministerio de Agricultura el papel de árbitro, en los términos de esa misma ley.',
         en: 'For crops, the indemnity (the payment for the loss) is worked out as a percentage of the total value of the insured crop, depending on how much was damaged and what the policy says about cover, excess and deductibles. For livestock it is paid per animal lost, minus anything that can be recovered from the animal.\n\nHow damage is assessed, the requirements for loss adjusters and the deadline to pay follow Law 146-02 on Insurance and Bonds. If you disagree with the insurer on an agricultural insurance matter, the law gives the Ministry of Agriculture the role of arbitrator, on the terms of that same law.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Quién vende el seguro y quién vigila?', en: 'Who sells the insurance and who oversees it?' },

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'base',
-  art: 'constitucion',
   summary: {
     es: 'La Constitución dominicana de 2024 explicada fácil: sus derechos, el debido proceso, la propiedad, la familia, el amparo y lo que cambió en 2024.',
     en: 'The 2024 Dominican Constitution in plain words: your rights, due process, property, family, amparo, and what changed in 2024.',
@@ -58,7 +57,6 @@ module.exports = {
         es: 'El artículo 40 protege su libertad. Nadie puede meterle preso sin una orden escrita y explicada de un juez, salvo que le agarren en el momento mismo de cometer un delito (eso se llama flagrante delito). Quien le detiene tiene que identificarse y decirle sus derechos. Usted puede comunicarse enseguida con su familia, con un abogado o con una persona de confianza, y ellos tienen derecho a saber dónde está y por qué.\n\nDentro de las cuarenta y ocho horas de la detención, le tienen que llevar ante un juez o soltarle. Nadie va preso por una deuda que no venga de un delito. Y el artículo 69 añade que usted se presume inocente hasta que una sentencia firme diga lo contrario, que no está obligado a declarar contra usted mismo y que toda prueba conseguida violando la ley es nula.',
         en: 'Article 40 protects your liberty. Nobody may jail you without a written, reasoned order from a judge, unless you are caught in the very act of committing a crime (called flagrante delicto). Whoever detains you must identify themselves and tell you your rights. You may immediately contact your family, a lawyer or someone you trust, and they have the right to know where you are and why.\n\nWithin forty-eight hours of the arrest you must be brought before a judge or released. Nobody goes to jail for a debt that does not come from a crime. Article 69 adds that you are presumed innocent until a final judgment says otherwise, that you cannot be forced to testify against yourself, and that any evidence obtained by breaking the law is void.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Me pueden quitar mi finca o mi casa?', en: 'Can they take my farm or my house?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'El artículo 51 reconoce y garantiza el derecho de propiedad: usted puede usar, disfrutar y disponer de lo suyo. Pero la propiedad tiene una función social, o sea, trae obligaciones con la comunidad.\n\nEl Estado solo puede quitarle un bien por una causa justificada de utilidad pública o interés social, y pagándole antes su justo valor, fijado por acuerdo o por un tribunal (eso es la expropiación). Solo en un estado de emergencia o de defensa el pago puede no ser previo. No se permite la confiscación por razones políticas.\n\nPara el campo, el mismo artículo dice que es de interés social que la tierra se use para fines útiles, que se elimine poco a poco el latifundio (las fincas enormes sin trabajar), y que el Estado promueva la reforma agraria y el acceso a la propiedad con título.',
         en: 'Article 51 recognises and guarantees the right to property: you may use, enjoy and dispose of what is yours. But property has a social function, meaning it carries duties towards the community.\n\nThe State may only take a property for a justified reason of public utility or social interest, and by paying you its fair value first, set by agreement or by a court (that is expropriation). Only in a state of emergency or defence may payment come afterwards. Confiscation for political reasons is not allowed.\n\nFor farming areas, the same article says it is in the social interest that land be put to useful purposes, that large idle estates be gradually eliminated, and that the State promote agrarian reform and access to titled property.',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Qué dice sobre la familia y los hijos?', en: 'What does it say about family and children?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'El artículo 55 dice que la familia es el fundamento de la sociedad. Se forma por matrimonio o por la voluntad responsable de formarla. La unión libre estable entre un hombre y una mujer sin impedimento para casarse, que forman un hogar, también genera derechos y deberes, según la ley. Los matrimonios religiosos tienen efectos civiles en los términos de la ley.\n\nTodos los hijos son iguales ante la ley, nazcan dentro o fuera del matrimonio, y está prohibido poner en las actas o en la cédula de qué tipo de unión nació la persona. Toda persona tiene derecho a un nombre, al apellido del padre y de la madre, y a ser declarada gratis en el registro civil. Y el padre y la madre, aunque se separen o se divorcien, siguen teniendo el deber compartido de alimentar, criar, educar y mantener a sus hijos.',
         en: 'Article 55 says the family is the foundation of society. It is formed by marriage or by the responsible decision to form one. A stable de facto union between a man and a woman free to marry, who keep a home together, also creates rights and duties under the law. Religious marriages have civil effects as the law provides.\n\nAll children are equal before the law, whether born inside or outside marriage, and records and identity cards may not state what kind of union a person was born from. Everyone has the right to a name, to the surnames of father and mother, and to be registered free of charge in the civil registry. Father and mother, even after separating or divorcing, keep the shared duty to feed, raise, educate and support their children.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Cómo defiendo mis derechos si me los violan?', en: 'How do I defend my rights if they are violated?' },
@@ -89,7 +85,6 @@ module.exports = {
         es: 'Los derechos que vimos arriba siguen igual. Los cambios de 2024 tocan sobre todo la política y la justicia. Por ejemplo:\n\nLa regla para elegir al presidente (artículo 124: cuatro años, un segundo período seguido como máximo y nunca más) quedó protegida: el artículo 268 dice que ninguna reforma de la Constitución podrá tocar esa regla. Y el artículo 278 dice que ningún funcionario elegido puede beneficiarse de una reforma hecha durante su mandato sobre las reglas de su propio cargo.\n\nLa Cámara de Diputados baja de 178 a 158 diputados elegidos por provincia (artículo 81). Y cambió la forma de escoger al Procurador General de la República: ahora lo propone el Presidente y lo designa el Consejo Nacional de la Magistratura (artículo 171).',
         en: 'The rights described above stay the same. The 2024 changes mainly concern politics and justice. For example:\n\nThe rule for electing the president (article 124: four years, at most one more consecutive term and never again) is now locked in: article 268 says no constitutional reform may touch that rule. Article 278 says no elected official may benefit from a reform, made during their term, of the rules for their own office.\n\nThe Chamber of Deputies goes down from 178 to 158 deputies elected by province (article 81). And the way the Attorney General is chosen changed: the President now proposes the person and the National Council of the Judiciary appoints them (article 171).',
       },
-      art: 'gobierno',
     },
   ],
   story: {

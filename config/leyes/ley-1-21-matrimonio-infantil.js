@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'ninez',
   summary: {
     es: 'La Ley 1-21 explicada fácil: en República Dominicana nadie menor de 18 años puede casarse, en ninguna circunstancia, ni con permiso.',
     en: 'Law 1-21 made simple: in the Dominican Republic nobody under 18 may marry, under any circumstance, not even with permission.',
@@ -61,7 +60,6 @@ module.exports = {
         es: 'El Congreso explicó que el matrimonio infantil y las uniones tempranas dañan sobre todo a las niñas y adolescentes: les cortan los estudios y las exponen a la violencia, al abuso y al embarazo precoz.\n\nLa ley cita una encuesta de 2014 de la Oficina Nacional de Estadística y UNICEF según la cual el 36 % de las mujeres de 20 a 24 años se había casado o unido antes de los 18. El país también se había comprometido, al firmar la Convención sobre los Derechos del Niño, a acabar con las prácticas que dañan a los niños.',
         en: 'Congress explained that child marriage and early unions harm girls and adolescents above all: they cut short their schooling and expose them to violence, abuse and early pregnancy.\n\nThe law cites a 2014 survey by the National Statistics Office and UNICEF finding that 36% of women aged 20 to 24 had married or entered a union before 18. By signing the Convention on the Rights of the Child, the country had also committed to ending practices that harm children.',
       },
-      art: 'salud',
     },
     {
       h: { es: '¿Y si hay un menor en riesgo?', en: 'What if a minor is at risk?' },

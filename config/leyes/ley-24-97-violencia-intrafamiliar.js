@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'seguridad',
   summary: {
     es: 'Ley 24-97 de violencia intrafamiliar: qué dice hoy el nuevo Código Penal, dónde denunciar y cómo funcionan las órdenes de protección.',
     en: 'Law 24-97 on domestic violence: what the new Penal Code says today, where to report and how protection orders work.',
@@ -57,7 +56,6 @@ module.exports = {
         es: 'Cuando la violencia es psicológica, verbal, económica, patrimonial o de persecución, la pena es de dos a cinco años de prisión y una multa. Cuando hay fuerza física, es de cinco a diez años y una multa mayor.\n\nTambién son de cinco a diez años los casos más graves, por ejemplo: si hay un arma, si se hace delante de niños, si hay amenazas de muerte, si se encierra a la víctima, si la víctima es un niño, una persona mayor, enferma, con discapacidad o embarazada, o si el agresor ya tenía una orden de protección en contra. Si la violencia causa la muerte o una lesión permanente, las penas suben mucho más.',
         en: 'When the violence is psychological, verbal, economic, property-related or stalking, the penalty is two to five years in prison and a fine. When there is physical force, it is five to ten years and a larger fine.\n\nThe most serious cases also carry five to ten years, for example: if there is a weapon, if it happens in front of children, if there are death threats, if the victim is locked in, if the victim is a child, an older, ill, disabled or pregnant person, or if the aggressor already had a protection order against them. If the violence causes death or permanent injury, the penalties rise much higher.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué es la violencia de género?', en: 'What is gender violence?' },
@@ -72,7 +70,6 @@ module.exports = {
         es: 'Es una orden del juez, provisional, para evitar que la violencia empiece o se repita. Se dicta contra la persona acusada y a favor de la víctima, por el tiempo que el juez considere necesario. Mientras el caso llega al juez, el Ministerio Público puede dictar órdenes provisionales, y el tribunal tiene que confirmarlas en 48 horas.\n\nLa orden puede, por ejemplo: prohibir que el agresor la moleste, se acerque a su casa o su trabajo o la contacte; sacarlo temporalmente de la casa; darle a usted la custodia temporal de los hijos; prohibirle sacar a los niños de donde viven; obligarlo a devolver las cosas que escondió o rompió, o a no vender los bienes comunes.',
         en: 'It is a temporary court order to stop violence from starting or happening again. It is issued against the accused person and in favour of the victim, for as long as the judge finds necessary. While the case reaches the judge, the Public Ministry can issue provisional orders, which the court must confirm within 48 hours.\n\nThe order can, for example: forbid the aggressor to bother you, come near your home or work, or contact you; remove them from the home for a time; give you temporary custody of the children; forbid them to take the children away from where they live; make them return things they hid or broke, or forbid them to sell shared property.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: '¿Y si la persona no respeta la orden?', en: 'What if the person ignores the order?' },

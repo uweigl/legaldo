@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'familia',
   summary: {
     es: 'La Ley 352-98 de envejecientes explicada fácil: el carnet, los descuentos, el derecho a vivir con la familia, la pensión alimenticia y las denuncias.',
     en: 'Law 352-98 on older persons made simple: the card, the discounts, the right to live with family, maintenance from relatives and complaints.',
@@ -50,7 +49,6 @@ module.exports = {
         es: 'El consejo da un carnet de exoneración después de un estudio de su situación económica. El carnet dura cinco años y no se presta ni se pasa a otra persona. Con él, el dominicano mayor de 65 años tiene, entre otros: 30 % menos en espectáculos; 30 % menos en las guaguas de un pueblo a otro; 20 % menos en carros públicos, menos de 6 a 9 de la mañana y de 4 a 6 de la tarde; 15 % menos en clínicas y hospitales privados; y 10 % menos en consultas médicas privadas.\n\nTambién tiene un punto menos de interés en el préstamo para su propia casa, estudios gratis en escuelas del Estado y una ventanilla preferencial en oficinas públicas y bancos.',
         en: 'The council issues an exemption card after a study of your financial situation. The card lasts five years and cannot be lent or passed to anyone else. With it, a Dominican over 65 gets, among other things: 30% off shows and events; 30% off buses between towns; 20% off shared taxis (carros públicos), except from 6 to 9 in the morning and from 4 to 6 in the afternoon; 15% off private clinics and hospitals; and 10% off private medical consultations.\n\nThey also get one percentage point less interest on the loan for their own home, free tuition at State schools and a priority window in public offices and banks.',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'El derecho a vivir con la familia', en: 'The right to live with family' },
@@ -58,7 +56,6 @@ module.exports = {
         es: 'La persona envejeciente tiene derecho a quedarse con su familia. La ley pone un orden: primero los hijos, y después los nietos o los hermanos. No es un favor: es un derecho.\n\nTambién tiene derecho a una pensión alimenticia de sus parientes. Una pensión alimenticia es una ayuda en dinero para comer, vestirse, curarse y vivir. Si el viejo crió a los hijos, la ley dice que ahora les toca a ellos. Si un hijo se hace el loco, se puede reclamar.',
         en: 'An older person has the right to stay with their family. The law sets an order: first the children, and then the grandchildren or the siblings. It is not a favour: it is a right.\n\nThey also have the right to maintenance (pensión alimenticia) from their relatives. Maintenance is money to cover food, clothing, health care and living. If the parent raised the children, the law says it is now their turn. If a son or daughter looks the other way, it can be claimed.',
       },
-      art: 'familia',
     },
     {
       h: { es: 'Respeto en la calle, el trabajo y la policía', en: 'Respect in the street, at work and with the police' },
@@ -66,7 +63,6 @@ module.exports = {
         es: 'La persona mayor tiene derecho a ser atendida primero y a tener asiento preferencial. Tiene derecho a trabajar si puede y quiere, y la ley habla de su derecho a vivienda y medicinas.\n\nSi la policía detiene a una persona envejeciente, debe avisar a la familia dentro de 24 horas. Y a nadie mayor se le puede detener solo por no tener casa: estar sin techo no es un delito.',
         en: 'An older person has the right to be served first and to a priority seat. They have the right to work if they can and want to, and the law speaks of their right to housing and medicines.\n\nIf the police detain an older person, they must tell the family within 24 hours. And no older person may be detained just for having no home: being homeless is not a crime.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Hogares de ancianos: permiso y visitas', en: 'Care homes: licence and inspections' },
@@ -74,7 +70,6 @@ module.exports = {
         es: 'Un hogar o centro que cuide a personas mayores necesita una autorización, que se renueva cada cinco años. El consejo debe inspeccionarlo por lo menos dos veces al año.\n\nSi un centro falla, la ley permite amonestarlo (darle un aviso), suspenderlo o cerrarlo. A los cuidadores que discriminan o maltratan se les da un aviso por escrito. Si la institución no está de acuerdo con una decisión del consejo, tiene 5 días laborables para recurrirla, o sea, para pedir que la revisen.',
         en: 'A home or centre that cares for older people needs an authorisation, renewed every five years. The council must inspect it at least twice a year.\n\nIf a centre fails, the law allows a warning, a suspension or closure. Carers who discriminate or mistreat get a written warning. If the institution disagrees with a council decision, it has 5 working days to appeal, that is, to ask for it to be reviewed.',
       },
-      art: 'salud',
     },
     {
       h: { es: 'Cualquiera puede denunciar', en: 'Anyone can report' },

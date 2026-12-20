@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'bosque',
   summary: {
     es: 'La Ley 202-04 de áreas protegidas explicada fácil: parques nacionales, qué no se puede hacer en ellos, multas y qué pasa con su terreno.',
     en: 'Law 202-04 on protected areas made simple: national parks, what you may not do there, fines and what happens to your land.',
@@ -43,7 +42,6 @@ module.exports = {
         es: 'Las áreas protegidas guardan muestras de los bosques, montañas, costas y mares del país. La ley dice que sirven, entre otras cosas, para proteger las cuencas de los ríos y el agua, conservar las plantas y animales (sobre todo los que solo existen aquí o están en peligro), cuidar cuevas y lugares arqueológicos, dar espacio a la ciencia y la educación, y permitir un turismo que no destruya.\n\nDicho en palabras de campo: el agua que llega a su conuco muchas veces nace en una loma protegida. Si esa loma se tumba y se quema, el arroyo se seca.\n\nEl Ministerio de Medio Ambiente y Recursos Naturales es quien administra el sistema y aprueba un plan de manejo para cada área.',
         en: 'Protected areas keep samples of the country\'s forests, mountains, coasts and seas. The law says they serve, among other things, to protect river basins and water, conserve plants and animals (especially those found only here or endangered), look after caves and archaeological sites, make room for science and education, and allow tourism that does not destroy.\n\nIn farm terms: the water that reaches your plot often starts on a protected hillside. If that hillside is cleared and burned, the stream dries up.\n\nThe Ministry of Environment and Natural Resources runs the system and approves a management plan for each area.',
       },
-      art: 'agua',
     },
     {
       h: { es: 'Los tipos de área protegida', en: 'Types of protected area' },
@@ -58,7 +56,6 @@ module.exports = {
         es: 'En las reservas científicas, los parques nacionales, los monumentos naturales y los refugios de vida silvestre, la ley castiga a quien invada u ocupe el terreno, destruya, queme, siembre, cace, abra minas, meta animales domésticos (vacas, chivos, cerdos) o construya casas, edificios, caminos o veredas.\n\nEn un parque nacional sí se permite la investigación, la educación, la recreación y el ecoturismo, y las obras de protección y de uso público que estén en el plan de manejo y que autorice el Ministerio.\n\nLa ley también dice que el sistema es irreducible: sus áreas no se deben achicar, ni en partes ni en total.',
         en: 'In scientific reserves, national parks, natural monuments and wildlife refuges, the law punishes anyone who invades or occupies the land, destroys, burns, plants crops, hunts, opens mines, brings in domestic animals (cattle, goats, pigs) or builds houses, buildings, roads or paths.\n\nIn a national park, research, education, recreation and ecotourism are allowed, as are protection works and public-use facilities that are in the management plan and authorised by the Ministry.\n\nThe law also says the system is irreducible: its areas must not be shrunk, in part or in whole.',
       },
-      art: 'bosque',
     },
     {
       h: { es: '¿Qué pasa si alguien daña un área protegida?', en: 'What happens if someone damages a protected area?' },
@@ -73,7 +70,6 @@ module.exports = {
         es: 'Los terrenos del Estado dentro de un área protegida no se pueden vender ni adquirir por el paso del tiempo, y nadie puede tener derechos privados sobre ellos. Por eso, "tener años ahí" no lo hace dueño de un pedazo de parque.\n\nPero si usted tiene título de propiedad inscrito en el registro antes de la Ley General de Medio Ambiente (del 18 de agosto de 2000), la ley reconoce su propiedad. Eso sí: antes de venderle a otro, el Estado tiene derecho a comprársela primero, pagando o compensando.\n\nSi el Estado necesita un terreno privado y no hay acuerdo con el dueño, debe ir por la vía de la expropiación. Un abogado de Juris puede revisar su título y los límites del área.',
         en: 'State land inside a protected area cannot be sold or acquired by the passage of time, and no one can hold private rights over it. So "having been there for years" does not make you owner of a piece of a park.\n\nBut if you have a property title registered before the General Environment Law (of 18 August 2000), the law recognises your ownership. However, before you sell to someone else, the State has the right to buy it first, paying or compensating you.\n\nIf the State needs private land and there is no agreement with the owner, it must go through expropriation. A Juris lawyer can review your title and the area\'s boundaries.',
       },
-      art: 'tierra',
     },
     {
       h: { es: 'Reservas privadas y participación de la comunidad', en: 'Private reserves and community participation' },

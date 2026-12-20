@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'dinero',
   summary: {
     es: 'La Ley 249-17 del mercado de valores explicada fácil: bonos, acciones y fondos de inversión, quién vigila y cómo cuidar su dinero.',
     en: 'Law 249-17 on the securities market made simple: bonds, shares and investment funds, who supervises and how to protect your money.',
@@ -49,7 +48,6 @@ module.exports = {
         es: 'La Superintendencia del Mercado de Valores (SIMV). Es un organismo autónomo del Estado que regula y fiscaliza a todas las personas y empresas que operan en el mercado de valores. Por encima está el Consejo Nacional del Mercado de Valores, su órgano superior, que formula las políticas del mercado.\n\nLa Superintendencia lleva un Registro abierto al público donde se inscriben las empresas que participan en el mercado y los valores autorizados. Antes de invertir, usted puede revisar en ese Registro si la empresa y el producto están inscritos.',
         en: 'The Superintendency of the Securities Market (SIMV). It is an autonomous State body that regulates and supervises every person and company working in the securities market. Above it is the National Securities Market Council, its highest body, which sets the market\'s policies.\n\nThe Superintendency keeps a Registry open to the public, where the companies taking part in the market and the authorised securities are entered. Before investing, you can check in that Registry whether the company and the product are registered.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Cualquiera puede venderme una inversión?', en: 'Can anyone sell me an investment?' },
@@ -71,7 +69,6 @@ module.exports = {
         es: 'La ley le da varios derechos como inversionista. Entre otros: cobrar lo que valen sus valores, según el contrato y el prospecto. Hablar y votar en las asambleas de los que tienen esos valores. Y recibir lo que le toque si la empresa que los emitió se liquida.\n\nLa ley también prohíbe manipular el mercado. Y da por hecho que los directivos, jefes y empleados de las empresas del mercado tienen información privilegiada, o sea, datos que el público todavía no conoce. Por eso deben guardar el secreto y no pueden negociar con esos datos. Si quiere reclamarle a la empresa por la información de una oferta pública, tiene cinco años. Se cuentan desde que usted conoció esa información.',
         en: 'The law gives you several rights as an investor. Among others: to be paid what your securities are worth, under the contract and the prospectus. To speak and vote at the holders’ meetings. And to receive your share if the issuing company is wound up.\n\nThe law also bans market manipulation. And it assumes that directors, managers and employees of market firms have inside information, meaning data the public does not yet know. So they must keep it secret and cannot trade on it. If you want to claim against the company over the information in a public offering, you have five years. They are counted from when you learned that information.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué pasa con quien viola la ley?', en: 'What happens to whoever breaks the law?' },

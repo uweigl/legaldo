@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 189-11 explicada fácil: fideicomiso, comprar apartamento en planos, vivienda de bajo costo, bono ITBIS y qué pasa si no paga la hipoteca.',
     en: 'Law 189-11 made simple: trusts, buying off plan, low-cost housing, the ITBIS housing bonus and what happens if you miss mortgage payments.',
@@ -50,7 +49,6 @@ module.exports = {
         es: 'El fideicomiso se hace por escrito ante notario, o en un documento privado con las firmas legalizadas por notario. Un fideicomiso de palabra no vale. Si el acto no dice que se puede revocar, se presume irrevocable (no se puede deshacer) una vez que el fiduciario lo acepta.\n\nSolo pueden ser fiduciarios ciertas personas jurídicas: sociedades dominicanas que se dedican solo a eso, los bancos múltiples, las asociaciones de ahorros y préstamos y otras entidades financieras autorizadas por la Junta Monetaria.\n\nEl acto se registra en el Registro Mercantil de la Cámara de Comercio del domicilio del fiduciario, además de los registros que pidan los bienes (un terreno, por ejemplo, en el Registro de Títulos). Frente a otras personas, el fideicomiso vale desde que se inscribe.',
         en: 'A trust is made in writing before a notary, or in a private document with signatures legalised by a notary. A verbal trust is void. Unless the deed says it can be revoked, it is presumed irrevocable once the trustee accepts it.\n\nOnly certain legal entities may act as trustees: Dominican companies devoted solely to that, multiple-service banks, savings and loan associations and other financial entities authorised by the Monetary Board.\n\nThe deed is registered at the Mercantile Registry of the Chamber of Commerce where the trustee is based, plus any registry the assets require (land at the Title Registry, for example). Toward third parties, the trust takes effect from registration.',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Comprar un apartamento en planos con fideicomiso', en: 'Buying an apartment off plan through a trust' },
@@ -58,7 +56,6 @@ module.exports = {
         es: 'La ley crea el fideicomiso de inversión inmobiliaria y de desarrollo inmobiliario: un patrimonio aparte, manejado por una fiduciaria, para invertir en proyectos en diseño o en construcción, terminarlos y venderlos o alquilarlos. Muchos proyectos de apartamentos se hacen así.\n\nPara usted, que compra en planos, la idea clave es que el terreno y el dinero del proyecto quedan en ese patrimonio separado, no revueltos con las otras deudas del constructor. Antes de firmar, pregunte el nombre de la fiduciaria, pida ver el acto del fideicomiso y su registro, lea qué dice sobre las entregas y los pagos, y no pague en efectivo sin recibo. Si el proyecto dice ser de bajo costo, en la página de la DGII se puede buscar el RNC del fideicomiso para ver si está calificado.',
         en: 'The law creates the real estate investment and development trust: a separate estate run by a trustee to invest in projects at the design or construction stage, finish them and sell or rent them. Many apartment projects are built this way.\n\nFor an off-plan buyer, the key idea is that the project\'s land and money sit in that separate estate, not mixed with the developer\'s other debts. Before signing, ask for the trustee\'s name, see the trust deed and its registration, read what it says about deliveries and payments, and never pay cash without a receipt. If the project claims to be low-cost housing, you can look up the trust\'s tax number (RNC) on the DGII website to see whether it qualifies.',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Vivienda de bajo costo: el tope, el bono y la exención', en: 'Low-cost housing: the price cap, the bonus and the exemption' },
@@ -66,7 +63,6 @@ module.exports = {
         es: 'Un proyecto de vivienda de bajo costo es uno cuyas unidades se venden a un precio igual o menor al tope de la ley, que se ajusta cada año por la inflación. La DGII informa que el tope para 2026 es de RD$5,450,851.12. El Instituto Nacional de la Vivienda (INVI) es quien califica los proyectos.\n\nSi usted compra su primera vivienda en un fideicomiso de bajo costo calificado, tiene derecho a un bono que le devuelve el ITBIS que se pagó en materiales y servicios al construirla, y sirve para completar el inicial o abonar al préstamo. Además, queda exento del impuesto de transferencia al terminar de pagar.\n\nOjo con las condiciones que pone la DGII: tiene que ser su primera y única vivienda (si está casado en comunidad de bienes, la de los dos), y vivirla usted o su familia cercana. No se puede alquilar ni traspasar por lo menos cinco años; si lo hace, tiene que devolver el bono.',
         en: 'A low-cost housing project sells units at or below the legal price cap, adjusted each year for inflation. The DGII reports the cap for 2026 as RD$5,450,851.12. The National Housing Institute (INVI) certifies projects.\n\nIf you buy your first home through a certified low-cost housing trust, you are entitled to a bonus refunding the ITBIS (VAT) paid on materials and services to build it, and it can top up the down payment or reduce the loan. You are also exempt from the transfer tax when you finish paying.\n\nMind the DGII\'s conditions: it must be your first and only home (for spouses under community property, both of you), lived in by you or close family. It may not be rented or transferred for at least five years; if it is, the bonus must be repaid.',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Ahorrar para la casa desde el salario', en: 'Saving for a home straight from your salary' },
@@ -74,7 +70,6 @@ module.exports = {
         es: 'La ley creó las cuentas de ahorro programado para comprar vivienda. Usted abre la cuenta en el banco o asociación que prefiera y le pide por escrito a su patrón que le descuente del salario una suma cada mes para depositarla ahí. Ese descuento no puede pasar del treinta por ciento (30%) de su salario.\n\nEl dinero de esa cuenta es para el inicial o las cuotas de una vivienda construida bajo esta ley, y no se puede embargar. Los pagos de la compra que salgan de esa cuenta no pagan impuestos de transferencias bancarias o cheques, ni comisiones del banco pagador.',
         en: 'The law created programmed savings accounts for buying a home. You open the account at the bank or association of your choice and ask your employer in writing to deduct an amount from your salary each month and deposit it there. The deduction may not exceed thirty per cent (30%) of your salary.\n\nThe money is for the down payment or instalments on a home built under this law, and it cannot be seized. Purchase payments from the account are free of bank-transfer and cheque taxes, and of the paying bank\'s fees.',
       },
-      art: 'trabajo',
     },
     {
       h: { es: '¿Qué pasa si no pago la hipoteca?', en: 'What happens if I stop paying the mortgage?' },
@@ -82,7 +77,6 @@ module.exports = {
         es: 'La ley trae un procedimiento especial de embargo inmobiliario que puede usar cualquier acreedor con una hipoteca convencional (la que se firma en un contrato). Empieza con un mandamiento de pago: un acto de alguacil que le exige pagar y le advierte que, si no paga, se convierte en embargo sobre el inmueble.\n\nSi en quince días desde que se lo notifican usted no paga todo lo que debe, el mandamiento se convierte en embargo de pleno derecho, se inscribe en el Registro de Títulos y sigue el camino hacia la venta en pública subasta. Pagar una parte no detiene el proceso por sí solo.\n\nSi su apartamento está en condominio y usted debe tres meses o más de mantenimiento, el banco, si así se pactó, puede pagarlos y sumárselos a la deuda de la hipoteca.',
         en: 'The law provides a special foreclosure procedure available to any creditor with a contractual mortgage. It starts with a demand for payment: a bailiff\'s notice requiring payment and warning that, if unpaid, it becomes a seizure of the property.\n\nIf you do not pay the full amount within fifteen days of notice, the demand automatically becomes a seizure, is registered at the Title Registry and moves toward a public auction. Paying part does not by itself stop the process.\n\nIf your apartment is in a condominium and you owe three months or more of maintenance fees, the lender, if the mortgage says so, may pay them and add them to the mortgage debt.',
       },
-      art: 'justicia',
     },
   ],
   story: {

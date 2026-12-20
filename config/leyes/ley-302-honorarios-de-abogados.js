@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'dinero',
   summary: {
     es: 'La Ley 302 de honorarios de abogados explicada fácil: cuánto puede cobrar un abogado, el estado de gastos y honorarios, las costas y cómo impugnarlo.',
     en: 'Law 302 on lawyers’ fees in plain words: what a lawyer may charge, the statement of costs and fees, court costs and how to challenge it.',
@@ -57,7 +56,6 @@ module.exports = {
         es: 'Después de una sentencia que condena en costas, el abogado deposita en la secretaría del tribunal un estado detallado de sus honorarios y de los gastos de la parte que representó. El juez, o el presidente de la corte, lo aprueba si está correcto, en los cinco días que siguen al depósito. Ese estado debe decir partida por partida qué actuaciones hizo el abogado y qué gastos avanzó.\n\nSi el trabajo no terminó en una sentencia con costas (una asesoría, una representación, un trámite), el abogado deposita su estado en el Juzgado de Primera Instancia de su domicilio. Los causados ante el Tribunal de Tierras los aprueba su presidente.',
         en: 'After a judgment ordering costs, the lawyer files with the court clerk a detailed statement of their fees and the expenses of the party they represented. The judge, or the president of the court, approves it if correct, within five days of filing. The statement must list item by item what the lawyer did and what expenses they advanced.\n\nIf the work did not end in a judgment with costs (advice, representation, a procedure), the lawyer files the statement with the Court of First Instance of their domicile. Those incurred before the Land Court are approved by its president.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Puedo discutir la cuenta del abogado?', en: 'Can I dispute the lawyer’s bill?' },
@@ -79,7 +77,6 @@ module.exports = {
         es: 'La cuota litis es el acuerdo en que el abogado cobra una parte de lo que se gane en el pleito, en vez de (o además de) un monto fijo. La ley reconoce este contrato (artículo 3) como una forma de pactar los honorarios, y conviene tenerlo por escrito para presentarlo cuando se cobre.\n\nLa ley exonera de impuestos el registro o la transcripción del contrato de cuota litis y de los documentos que prueban los honorarios. Pero la DGII ha aclarado que esa exención no alcanza el 2% del impuesto sobre registro y conservación de hipotecas. Además, la Suprema Corte ha dicho que los beneficios de esta ley son solo para los abogados como personas, no para empresas.',
         en: 'A cuota litis is an agreement where the lawyer is paid a share of what is won in the case, instead of (or besides) a fixed amount. The law recognises this contract (article 3) as a way to agree fees, and it is worth having it in writing to present when collecting.\n\nThe law exempts from tax the registration or transcription of the cuota litis contract and the documents proving the fees. But the DGII has clarified that this exemption does not cover the 2% tax on registration and preservation of mortgages. And the Supreme Court has said this law’s benefits are only for lawyers as individuals, not for companies.',
       },
-      art: 'dinero',
     },
   ],
   story: {

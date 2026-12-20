@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'seguridad',
   summary: {
     es: 'La Ley 631-16 de armas explicada fácil: quién puede tener licencia, edad mínima, cómo portar el arma, penas por porte ilegal y el machete.',
     en: 'Law 631-16 on firearms in plain words: who can get a licence, minimum age, how to carry, penalties for illegal carrying, and the machete.',
@@ -79,7 +78,6 @@ module.exports = {
         es: 'La ley prohíbe portar navajas, puñales, estiletes, dagas, sables o cualquier instrumento con filo o punta de más de tres pulgadas de largo por media pulgada de ancho. Quien los porte puede recibir de uno a dos años de prisión y multa, y se los quitan.\n\nPero la misma ley dice que los cuchillos y los machetes quedan fuera de esa prohibición. También pueden portar estos instrumentos las personas que los necesitan para su oficio mientras trabajan, y los guardacampestres dentro de las fincas que cuidan. Así que el agricultor puede ir tranquilo con su machete al conuco.',
         en: 'The law forbids carrying pocket knives, daggers, stilettos, sabres or any sharp or pointed instrument longer than three inches by half an inch wide. Anyone carrying them can get one to two years in prison and a fine, and they are confiscated.\n\nBut the same law says knives and machetes are outside that ban. People who need these tools for their trade may also carry them while working, and rural guards within the farms they watch. So a farmer can head to the conuco (small farm plot) with a machete without worry.',
       },
-      art: 'campo',
     },
   ],
   story: {

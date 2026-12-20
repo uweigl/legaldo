@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'dinero',
   summary: {
     es: 'La Ley 45-20 de Garantías Mobiliarias explicada fácil: cómo dar en garantía la cosecha, el ganado o el tractor para un préstamo, y qué pasa si no paga.',
     en: 'Law 45-20 on movable collateral, made simple: pledging your crop, cattle or tractor for a loan, and what happens if you do not pay.',
@@ -45,7 +44,6 @@ module.exports = {
         es: 'Casi cualquier cosa que tenga valor y que no sea un inmueble: una máquina, un vehículo, la mercancía, las cuentas por cobrar, los derechos de un contrato. La ley nombra de forma expresa las cosechas, el valor futuro de la madera en pie y todo lo que sale de la actividad agrícola o ganadera. También dice que el ganado, las cosechas y la maquinaria agrícola siguen siendo bienes muebles para esta ley, aunque estén en la finca.\n\nSe puede dar en garantía lo que usted tiene hoy o lo que tendrá mañana, como la próxima cosecha. Lo que no entra son los aviones, los barcos y lo que por ley se hipoteca, como la tierra y la casa.',
         en: 'Almost anything with value that is not real estate: a machine, a vehicle, stock, accounts receivable, rights under a contract. The law expressly names crops, the future value of standing timber and anything coming from farming or livestock. It also says cattle, crops and farm machinery remain movable property for this law, even when they are on the farm.\n\nYou can pledge what you own today or what you will own tomorrow, such as the next harvest. What is left out is aircraft, ships and what the law puts under mortgage, such as land and houses.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿Me quitan el tractor mientras pago?', en: 'Do they take my tractor while I pay?' },
@@ -67,7 +65,6 @@ module.exports = {
         es: 'Cuando usted se queda con la cosa, la garantía se hace pública inscribiéndola en el Sistema Electrónico de Garantías Mobiliarias (SEGM), un registro en internet a cargo del Ministerio de Industria, Comercio y Mipymes. Desde esa inscripción vale frente a todo el mundo, y el que inscribe primero cobra primero. Una garantía inscrita va por delante de otra que no se inscribió, aunque esa sea más vieja.\n\nLa inscripción dura cinco años y se puede renovar antes de que venza. Cualquier persona puede pedir una certificación del sistema, pagando la tasa. Para los vehículos, la DGII pide esa certificación del SEGM para anotar o quitar la garantía en el registro de vehículos de motor.',
         en: 'When you keep the item, the collateral is made public by recording it in the Electronic Movable Collateral System (SEGM), an online registry run under the Ministry of Industry, Trade and SMEs. From that entry it holds against everyone, and whoever records first is paid first. A recorded charge ranks ahead of one that was not recorded, even if that one is older.\n\nThe entry lasts five years and can be renewed before it expires. Anyone can request a certificate from the system by paying the fee. For vehicles, the DGII asks for that SEGM certificate to record or remove the charge in the motor vehicle registry.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Qué pasa si no pago?', en: 'What happens if I do not pay?' },
@@ -75,7 +72,6 @@ module.exports = {
         es: 'El acreedor inscribe un formulario de ejecución en el SEGM y el sistema le avisa por correo electrónico. Desde ese momento usted ya no puede vender ni traspasar libremente los bienes. Si en el contrato no se pactó cómo entregarlos, el acreedor puede pedir al juez de paz que ordene incautarlos, sin oírle a usted primero; usted tiene tres días calendario después de la incautación para objetar ante ese mismo juez, con pruebas.\n\nLuego viene la subasta o la venta directa, por la vía judicial o la extrajudicial que se haya acordado. En las dos, usted tiene un plazo corto, de tres días francos, y solo puede defenderse probando que ya pagó o que la deuda prescribió. Hasta antes de la subasta, puede pagar lo que debe más los gastos y parar todo.',
         en: 'The creditor records an enforcement form in the SEGM and the system notifies you by email. From then on you can no longer freely sell or transfer the goods. If the contract did not set how they will be handed over, the creditor can ask the justice of the peace to order their seizure without hearing you first; you have three calendar days after the seizure to object before that same judge, with evidence.\n\nThen comes the auction or direct sale, by the court route or the out-of-court route agreed. In both, you have a short deadline of three clear days and can only defend yourself by proving you already paid or that the debt has expired. Up until the auction, you can pay what you owe plus costs and stop it all.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Cuando termino de pagar', en: 'When I finish paying' },

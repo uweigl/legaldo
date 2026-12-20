@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'energia',
   summary: {
     es: 'La Ley 125-01 de electricidad explicada fácil: sus derechos ante la distribuidora, cortes, factura mal hecha, Protecom y fraude eléctrico.',
     en: 'Law 125-01 on electricity made simple: your rights with the power company, cut-offs, wrong bills, Protecom and electricity theft.',
@@ -47,7 +46,6 @@ module.exports = {
         es: 'La empresa distribuidora está obligada a darle servicio a quien lo pida, en los plazos y condiciones del reglamento. Usted, por su parte, firma un contrato de suministro y paga lo que consume.\n\nEl medidor es de la empresa. Pero la ley le permite poner su propio medidor dentro de su casa, para comparar lo que usted ve con lo que le facturan.\n\nCuando la luz se va por fallas, la empresa debe compensar a los usuarios regulados (los clientes comunes) por la energía que no les dio, según las normas que fija la Superintendencia de Electricidad (SIE). Esa compensación nunca puede ser menor al 150 % del precio de la tarifa de esa energía.',
         en: 'The distribution company must supply anyone who asks, within the times and conditions set by regulation. You, in turn, sign a supply contract and pay for what you use.\n\nThe meter belongs to the company. But the law lets you install your own meter inside your property to compare it with what you are billed.\n\nWhen power fails, the company must compensate regulated customers (ordinary customers) for the energy not supplied, under rules set by the Superintendency of Electricity (SIE). That compensation can never be less than 150% of the tariff price of that energy.',
       },
-      art: 'energia',
     },
     {
       h: { es: '¿Cuándo me pueden cortar la luz?', en: 'When can they cut off my power?' },

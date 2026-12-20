@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'La Ley 42-08 de Defensa de la Competencia explicada fácil: acuerdos de precios prohibidos, abuso del grande, competencia desleal y ProCompetencia.',
     en: 'Law 42-08 on competition, made simple: banned price-fixing, abuse by dominant firms, unfair competition and ProCompetencia.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'La ley prohíbe los acuerdos entre competidores, escritos o de palabra, que levanten barreras sin justificación (artículo 5). Por ejemplo:\n\nPonerse de acuerdo en los precios o los descuentos, o intercambiar información con ese fin.\n\nArreglar entre todos quién gana una licitación o una subasta pública.\n\nRepartirse los clientes, las zonas o los suplidores.\n\nLimitar la producción o la venta.\n\nSacar a un competidor del mercado o impedirle entrar.\n\nEn el campo, eso sería que los compradores de cacao de una zona se junten para pagar todos el mismo precio bajo al productor, o que los colmados de un pueblo pacten subir juntos el gas. Esos acuerdos no valen: la ley dice que son nulos (artículo 61).',
         en: 'The law forbids agreements between competitors, written or verbal, that raise barriers without justification (article 5). For example:\n\nAgreeing on prices or discounts, or exchanging information to that end.\n\nArranging among themselves who wins a public tender or auction.\n\nDividing up customers, areas or suppliers.\n\nLimiting production or sales.\n\nPushing a competitor out of the market or keeping it from entering.\n\nIn farming country, that would be the cocoa buyers of an area getting together to all pay growers the same low price, or the stores of a town agreeing to raise the price of gas together. Such agreements have no effect: the law says they are void (article 61).',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Cuando el grande abusa', en: 'When the big player abuses its power' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'Es desleal todo acto contrario a la buena fe que busca quitarle clientes a otro de forma ilegítima (artículo 10). La ley pone ejemplos (artículo 11):\n\nEngañar con publicidad falsa.\n\nConfundir al público imitando el nombre, el letrero, el envase o la etiqueta de otro negocio.\n\nCompararse con otro diciendo cosas falsas o que no se pueden comprobar.\n\nCopiar sistemáticamente a un competidor para no dejarlo crecer.\n\nUsar sin permiso los secretos de otra empresa.\n\nSacar ventaja por no cumplir las normas que el otro sí cumple.\n\nHablar mal de otro negocio con cosas que no son ciertas.\n\nEmpujar a los empleados o clientes de otro a romper sus contratos, con engaño o para sacarlo del mercado.',
         en: 'Any act contrary to good faith that seeks to take another\'s customers illegitimately is unfair (article 10). The law gives examples (article 11):\n\nDeceiving with false advertising.\n\nConfusing the public by imitating another business\'s name, sign, packaging or label.\n\nComparing yourself to another with false or unverifiable claims.\n\nSystematically copying a competitor to keep it from growing.\n\nUsing another company\'s secrets without permission.\n\nGaining an edge by breaking rules the other one follows.\n\nBadmouthing another business with things that are not true.\n\nPushing another\'s employees or customers to break their contracts, through deceit or to drive it out of the market.',
       },
-      art: 'negocio',
     },
     {
       h: { es: '¿Qué puedo hacer si me hacen competencia desleal?', en: 'What can I do if I suffer unfair competition?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'Usted puede ir directamente al juzgado de primera instancia del domicilio de quien le hizo el daño, sin pasar antes por ProCompetencia (artículo 12). Puede pedir que el juez declare que el acto es desleal y ordene que pare, que se corrijan las informaciones falsas y que le paguen los daños si hubo intención o culpa (artículo 55).\n\nTambién puede ir por la vía administrativa ante ProCompetencia, pero en ese caso tiene que esperar la resolución final de la Comisión antes de reclamar los daños en los tribunales (artículo 12).\n\nCuidado con el reloj: las acciones de esta ley prescriben al año de que la conducta termine (artículo 56).',
         en: 'You can go straight to the court of first instance where the wrongdoer is domiciled, without first going to ProCompetencia (article 12). You can ask the judge to declare the act unfair and order it to stop, to have false information corrected, and to award damages if there was intent or fault (article 55).\n\nYou can also take the administrative route before ProCompetencia, but then you must wait for the Commission\'s final decision before claiming damages in court (article 12).\n\nWatch the clock: actions under this law expire one year after the conduct ends (article 56).',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'ProCompetencia, las denuncias y las multas', en: 'ProCompetencia, complaints and fines' },

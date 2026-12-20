@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'salud',
-  art: 'ideas',
   summary: {
     es: 'La Ley 139-01 de educación superior explicada fácil: universidades e institutos, el MESCYT, evaluación, cierre, títulos, becas y crédito educativo.',
     en: 'Law 139-01 on higher education made simple: universities and institutes, the MESCYT, evaluation, closures, degrees, scholarships and student loans.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'La ley tiene tres niveles. El técnico superior da títulos como técnico superior, tecnólogo o profesorado. El de grado da títulos de licenciado, ingeniero, arquitecto, médico y otros. El de postgrado da especialidades, maestrías y doctorados.\n\nY hay tres clases de centros. Los institutos técnicos de estudios superiores enseñan carreras técnicas. Los institutos especializados dan grado y postgrado, pero solo en ciertas áreas aprobadas. Las universidades pueden dar los tres niveles en todas las áreas. Para dar doctorados, necesitan un programa de investigación en esa área. Ninguno de estos centros puede discriminar a nadie. Ni por su nacionalidad, ni por su raza, ni por su sexo. Tampoco por su condición social, su religión o su política.',
         en: 'The law has three levels. Higher technical gives titles such as higher technician, technologist or teaching certificate. Undergraduate (grado) gives degrees such as licenciado, engineer, architect, doctor of medicine and others. Postgraduate gives specialisations, master’s degrees and doctorates.\n\nAnd there are three kinds of institution. Higher technical institutes teach technical programmes. Specialised institutes give undergraduate and postgraduate degrees in certain approved areas. Universities can give all three levels in every area; to award doctorates they need a research programme in that area. None of these institutions may discriminate by nationality, ethnicity, sex, social status, religion or politics.',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Quién manda en las universidades?', en: 'Who oversees universities?' },
@@ -52,7 +50,6 @@ module.exports = {
         es: 'El MESCYT es el órgano del Gobierno que fomenta, reglamenta y vigila todo el sistema. Por encima está un consejo nacional, el CONESCyT, que es el máximo gobierno del sistema: aprueba los reglamentos, la creación de universidades y su suspensión o cierre.\n\nDesde la Ley 10-21 de 2021, el Ministerio tiene siete viceministerios, entre ellos uno de Educación Superior, uno de Ciencia y Tecnología y uno de Evaluación y Acreditación de las instituciones.',
         en: 'The MESCYT is the government body that promotes, regulates and supervises the whole system. Above it sits a national council, the CONESCyT, the system’s highest governing body: it approves the regulations, the creation of universities and their suspension or closure.\n\nSince Law 10-21 of 2021, the Ministry has seven vice-ministries, including one for Higher Education, one for Science and Technology and one for Evaluation and Accreditation of institutions.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Cómo se abre una universidad?', en: 'How is a university opened?' },
@@ -67,7 +64,6 @@ module.exports = {
         es: 'El MESCYT evalúa a las universidades por lo menos cada cinco años. Si encuentra fallas, la institución tiene hasta tres años para corregirlas, según la gravedad. Si las faltas son graves o se repiten, el Ministerio recomienda las medidas del reglamento.\n\nAparte, existe la acreditación: una evaluación voluntaria que hacen asociaciones privadas sin fines de lucro, con profesores de otras instituciones, y que certifica que una universidad o una carrera cumple estándares de calidad. Además, antes de entrar a la universidad hay una prueba diagnóstica obligatoria a cargo del Ministerio; cada universidad puede usar sus resultados para admitir y para cursos de nivelación.',
         en: 'The MESCYT evaluates universities at least every five years. If it finds shortcomings, the institution has up to three years to fix them, depending on how serious they are. If the faults are serious or repeated, the Ministry recommends the measures set by regulation.\n\nSeparately there is accreditation: a voluntary evaluation by private non-profit associations, with academics from other institutions, certifying that a university or programme meets quality standards. Also, before entering university there is a compulsory diagnostic test run by the Ministry; each university may use its results for admission and for catch-up courses.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Y si cierran mi universidad?', en: 'What if my university is closed?' },
@@ -82,7 +78,6 @@ module.exports = {
         es: 'Entre las funciones del ministro está certificar y legalizar los títulos y otros documentos académicos que dan las universidades del país. Esa legalización es la que se pide, por ejemplo, para usar el título en un trámite o fuera del país.\n\nSi usted estudió en el extranjero, la reválida de ese título es una facultad del Estado dominicano. La hace la institución de educación superior pública, cumpliendo los reglamentos, con la certificación del MESCYT. Y si quiere pasar de un centro a otro, la ley pide al Ministerio crear mecanismos para facilitar esos traslados, y cada universidad fija sus reglas de equivalencias.',
         en: 'One of the minister’s duties is to certify and legalise degrees and other academic documents issued by the country’s universities. That legalisation is what is asked for, for example, to use a degree in an official procedure or abroad.\n\nIf you studied abroad, revalidating that degree is a power of the Dominican State. It is done by the public higher education institution, under the regulations, with the MESCYT’s certification. And to move from one institution to another, the law asks the Ministry to create ways to make transfers easier, and each university sets its own equivalence rules.',
       },
-      art: 'datos',
     },
     {
       h: { es: 'Becas y crédito educativo', en: 'Scholarships and student loans' },
@@ -90,7 +85,6 @@ module.exports = {
         es: 'La ley dice que el Estado financia la educación superior pública y ayuda a financiar la privada. El presupuesto del MESCYT debe tener, entre otros, un programa nacional de crédito educativo para que todo estudiante con talento y dedicación pueda estudiar, y un fondo de becas para personas de pocos recursos o para carreras que el Estado considere prioritarias. También creó el FONDOCYT, un fondo para la investigación científica.\n\nOjo con los préstamos: las entidades de crédito educativo pueden pedir a su empleador que le descuente las cuotas del sueldo, y el empleador que no cumpla esa orden paga un recargo.',
         en: 'The law says the State funds public higher education and helps fund private higher education. The MESCYT budget must include, among others, a national student loan programme so that every talented and dedicated student can study, and a scholarship fund for people of limited means or for programmes the State considers a priority. It also created FONDOCYT, a fund for scientific research.\n\nA word on loans: student loan entities can ask your employer to deduct the instalments from your salary, and an employer who ignores that order pays a surcharge.',
       },
-      art: 'dinero',
     },
   ],
   story: {

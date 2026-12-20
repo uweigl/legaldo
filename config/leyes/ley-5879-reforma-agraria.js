@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'tierra',
   summary: {
     es: 'La Ley 5879 de Reforma Agraria, explicada fácil: el IAD, las parcelas, qué puede y qué no puede hacer el parcelero y el título definitivo.',
     en: 'Agrarian Reform Law 5879 made simple: the IAD, the parcels, what a settler may and may not do with the land, and the final title.',

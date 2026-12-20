@@ -18,7 +18,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 311-14 de declaración jurada de patrimonio explicada fácil: qué funcionarios declaran sus bienes, plazos, la Cámara de Cuentas y las sanciones.',
     en: 'Law 311-14 on asset declarations made simple: which officials declare their assets, deadlines, the Cámara de Cuentas and the penalties.',
@@ -47,7 +46,6 @@ module.exports = {
         es: 'La lista es larga. Entran, entre otros, estos cargos. El presidente y el vicepresidente. Los senadores y diputados. Los jueces, el procurador y los fiscales. Los ministros y viceministros. Los miembros de la Junta Central Electoral y de la Cámara de Cuentas. El gobernador del Banco Central.\n\nTambién los alcaldes, vicealcaldes, regidores y tesoreros de los municipios, y los directores de distritos municipales. Los embajadores y cónsules. Los directores generales y los gobernadores de provincia. Los jefes militares y de la Policía con mando. El rector de la UASD. Y los encargados de compras de muchas instituciones.\n\nTambién entran los funcionarios de cualquier institución del Estado que se cree en el futuro y que maneje fondos públicos.',
         en: 'The list is long. Among others: the president and vice-president, senators and deputies, judges, the attorney general and prosecutors, ministers and vice-ministers, members of the Junta Central Electoral and the Cámara de Cuentas (the audit chamber), the Central Bank governor, mayors, deputy mayors, councillors and municipal treasurers, heads of municipal districts, ambassadors and consuls, directors general, provincial governors, military and police chiefs in command, the rector of the UASD (the state university) and the purchasing heads of many institutions.\n\nIt also covers officials of any state institution created in the future that manages public funds.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Cuándo se declara?', en: 'When is the declaration made?' },
@@ -62,7 +60,6 @@ module.exports = {
         es: 'La declaración es un inventario de bienes, firmado y autenticado por un notario. Incluye los datos de la persona y de su cónyuge, de dónde vienen sus ingresos, sus cuentas de banco y ahorros en el país y en el exterior, todo lo que tiene y todo lo que debe la pareja, si es socio de alguna empresa o miembro de alguna junta, y sus casas, fincas, vehículos y otros bienes, registrados o no, con lo que valen.\n\nHay que llevar los papeles que prueban que esos bienes son suyos. Ese inventario no paga impuestos de legalización.',
         en: 'The declaration is an inventory of assets, signed and authenticated by a notary. It includes the details of the person and their spouse, where their income comes from, their bank accounts and savings at home and abroad, everything the couple owns and owes, whether they are a partner in a company or sit on a board, and their houses, farms, vehicles and other assets, registered or not, with their value.\n\nThe papers proving those assets are theirs must be attached. The inventory pays no legalisation taxes.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Quién la recibe y la revisa?', en: 'Who receives and checks it?' },
@@ -77,7 +74,6 @@ module.exports = {
         es: 'Sí, una parte. La Cámara de Cuentas publica en su página web la parte no confidencial de cada declaración. Muchas instituciones también la ponen en su portal de transparencia.\n\nLo que no se publica es la sección confidencial: los números de cuentas de banco, los números de matrícula de los inmuebles y sus direcciones. Esa parte solo se abre en una investigación y con autorización de la autoridad competente. Así se cuida la seguridad del funcionario y su familia, sin esconder cuánto tiene.',
         en: 'Yes, part of it. The Cámara de Cuentas publishes the non-confidential part of each declaration on its website. Many institutions also post it on their transparency portal.\n\nWhat is not published is the confidential section: bank account numbers, property registration numbers and addresses. That part is opened only in an investigation and with authorisation from the competent authority. This protects the official’s and their family’s safety without hiding how much they own.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Qué pasa si no declara o miente?', en: 'What if an official does not declare or lies?' },
@@ -85,7 +81,6 @@ module.exports = {
         es: 'Si no declara a tiempo, o deja fuera algún bien, comete una falta grave según la Ley 41-08 de Función Pública, con las sanciones de esa ley. Si al final del cargo no cumplió, el Ministerio Público abre una investigación por posible enriquecimiento ilícito.\n\nSi falsea los datos, la Ley 311-14 lo castiga con uno a dos años de prisión y una multa de 20 a 40 salarios mínimos del Gobierno Central. Además, todo funcionario tiene que probar que lo que ganó en el cargo vino de forma legal cuando la autoridad se lo pida; si no puede, se puede pedir en justicia que se confisquen esos bienes. Hoy el nuevo Código Penal castiga el enriquecimiento ilícito con cinco a diez años de prisión mayor y multa.',
         en: 'If an official does not declare on time, or leaves an asset out, it is a serious offence under Law 41-08 on the Civil Service, with that law’s penalties. If they did not comply by the end of their term, prosecutors open an investigation for possible illicit enrichment.\n\nFalsifying the data is punished by Law 311-14 with one to two years in prison and a fine of 20 to 40 central government minimum wages. Also, every official must prove that what they gained in office came lawfully when the authority asks; if they cannot, a court can be asked to confiscate those assets. Today the new Penal Code punishes illicit enrichment with five to ten years’ imprisonment and a fine.',
       },
-      art: 'justicia',
     },
   ],
   story: {

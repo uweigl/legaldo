@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'bosque',
   summary: {
     es: 'La Ley 57-18 Forestal explicada fácil: permiso para cortar árboles, plantaciones con derecho al corte, carta de ruta para la madera, fuego y multas.',
     en: 'Forestry Law 57-18 made simple: permits to cut trees, plantations with cutting rights, transport papers for timber, fire rules and penalties.',
@@ -45,7 +44,6 @@ module.exports = {
         es: 'Para esta ley, un bosque es un terreno de por lo menos media hectárea, que son unas ocho tareas, con árboles que cubren más del 40 % y que pueden llegar a medir cinco metros o más cuando crecen. Puede ser natural o sembrado por la gente.\n\nAdemás, la ley dice que los terrenos con más de 60 % de pendiente (las lomas muy paradas) solo pueden usarse para bosque. Y da prioridad a conservar los árboles alrededor de presas y ríos, en las zonas donde nace el agua y en los terrenos que se erosionan fácil. Si su finca tiene un nacimiento o una cañada, esos árboles tienen protección especial.',
         en: 'For this law, a forest is land of at least half a hectare, about eight tareas (a local land unit), with trees covering more than 40% that can grow to five metres or more. It may be natural or planted.\n\nThe law also says land with a slope over 60% (very steep hillsides) may only be used for forest. And it gives priority to keeping trees around reservoirs and rivers, in areas where water springs up, and on land that erodes easily. If your farm has a spring or a stream, those trees have special protection.',
       },
-      art: 'agua',
     },
     {
       h: { es: '¿Necesito permiso para cortar un árbol?', en: 'Do I need a permit to cut a tree?' },
@@ -53,7 +51,6 @@ module.exports = {
         es: 'Para sacar madera u otras cosas del bosque hace falta permiso del Ministerio de Medio Ambiente. Ese Ministerio da los permisos para cortar árboles y para desmontar (quitar los árboles y matas de un terreno). El reglamento dice qué permiso toca en cada caso.\n\nHay árboles con más cuidado: los de especies amenazadas o en peligro, y los que son patrimonio histórico. Esos solo se pueden cortar en estos casos: si ponen en peligro la vida de alguien, si el árbol está enfermo, o por razones de ciencia o de conservación. Y hace falta permiso del Ministerio junto al Jardín Botánico Nacional. Antes de picar con el machete o prender la motosierra, pregunte en la oficina de Medio Ambiente más cercana.',
         en: 'To use the forest (take out timber or other products) you need authorisation from the Ministry of Environment, and that Ministry issues permits to cut trees and to clear land (remove the trees and shrubs from a plot). The regulation says which kind of permit applies in each case.\n\nTrees of threatened or endangered species, and trees that are historic heritage, may only be cut if they endanger someone\'s life, because of a tree health problem, or for scientific or conservation reasons, with authorisation from the Ministry together with the National Botanical Garden. Before you swing the machete or start the chainsaw, ask at the nearest Environment office.',
       },
-      art: 'bosque',
     },
     {
       h: { es: 'Si yo sembré la madera, ¿puedo cortarla?', en: 'If I planted the timber, can I cut it?' },
@@ -61,7 +58,6 @@ module.exports = {
         es: 'Sí, y la ley lo garantiza. El Estado reconoce el derecho a cortar y aprovechar las plantaciones forestales y los sistemas agroforestales sembrados para producir, por medio de un Certificado de Plantación con Derecho al Corte, que usted pide y el Ministerio certifica. La ley lo llama el instrumento fundamental para proteger al productor que convirtió su finca a bosque.\n\nPara recibir los beneficios de la ley, inscriba su terreno en el Registro Público de la Propiedad Forestal, en la oficina más cercana del Ministerio. Los cortes, ventas y contratos sobre esa propiedad se deben registrar a más tardar cuatro meses después de hechos. Si va a manejar un bosque con un plan de manejo, lo prepara un regente forestal (un técnico acreditado), y el Ministerio tiene 60 días para responder.',
         en: 'Yes, and the law guarantees it. The State recognises the right to cut and use forest plantations and agroforestry systems planted for production, through a Certificate of Plantation with Cutting Rights, which you request and the Ministry certifies. The law calls it the key tool to protect the grower who turned the farm over to forest.\n\nTo receive the law\'s benefits, register your land in the Public Forest Property Registry at the nearest Ministry office. Cuts, sales and contracts on that property must be registered within four months. If you manage a forest under a management plan, a forestry regent (an accredited technician) prepares it, and the Ministry has 60 days to reply.',
       },
-      art: 'campo',
     },
     {
       h: { es: 'Los papeles del camión de madera', en: 'Papers for the timber truck' },
@@ -69,7 +65,6 @@ module.exports = {
         es: 'Cuando el dueño de una plantación quiere hacer un corte, tiene que avisar a la oficina de Medio Ambiente más cercana por lo menos 15 días antes, para sacar la carta de ruta: el documento del Ministerio que ampara la madera en el camino hacia el aserradero, el comprador o el almacén. El conduce es el papel que firma el propio dueño para llevar la madera hasta el aserradero o hasta esa oficina.\n\nLa madera aserrada que va de una provincia a otra viaja con la factura del aserradero. Si el camión no lleva los papeles y no se puede probar de dónde salió la madera, se la incautan, y la madera que se sacó sin permiso se confisca a favor del Ministerio. El Ministerio puede retenerla tres días hábiles para comprobar si es legal; si en ese plazo no decide, la devuelve.',
         en: 'When a plantation owner wants to make a cut, they must notify the nearest Environment office at least 15 days in advance to obtain the route permit (carta de ruta): the Ministry\'s document covering the timber on its way to the sawmill, buyer or store. The "conduce" is the paper the owner signs to take the timber to the sawmill or to that office.\n\nSawn timber moving from one province to another travels with the sawmill\'s invoice. If the truck lacks the papers and the timber\'s origin cannot be proven, it is seized, and timber taken without a permit is confiscated for the Ministry. The Ministry may hold it for three working days to check whether it is legal; if it has not decided by then, it gives it back.',
       },
-      art: 'transito',
     },
     {
       h: { es: '¿Puedo quemar para limpiar el conuco?', en: 'Can I burn to clear my plot?' },
@@ -77,7 +72,6 @@ module.exports = {
         es: 'La ley prohíbe usar fuego en las montañas, salvo en los casos, épocas y zonas que autorice el Ministerio de Medio Ambiente según el reglamento. O sea, la quema no es libre: pregunte antes y, si le autorizan, siga las condiciones.\n\nTodo el mundo, no solo las empresas, debe reportar al Ministerio cualquier fuego que vea en el monte. Cuando hay incendios grandes o mucho riesgo, el Ministerio puede declarar alerta y cerrar el paso a las zonas en peligro. Y los dueños de terrenos deben dar facilidades para las obras temporales que hagan falta para apagar un incendio.',
         en: 'The law forbids the use of fire in the mountains, except in the cases, seasons and areas the Ministry of Environment authorises under the regulation. In other words, burning is not a free choice: ask first and, if you are authorised, follow the conditions.\n\nEveryone, not only companies, must report to the Ministry any fire they see in the hills. When there are large fires or high risk, the Ministry can declare an alert and close off the areas at risk. And landowners must allow the temporary works needed to put out a fire.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: '¿Qué castigo tiene cortar sin permiso?', en: 'What is the penalty for cutting without a permit?' },
@@ -85,7 +79,6 @@ module.exports = {
         es: 'Cortar, tumbar o destruir árboles o bosque sin autorización, cortar en zonas de protección o dañar especies protegidas se castiga con prisión de dos a tres años y una multa de siete a nueve salarios mínimos del sector público. Prender a propósito un incendio forestal lleva de cuatro a diez años de prisión. Usar papeles falsos o llevar madera sin autorización, de uno a dos años.\n\nAdemás, el que hace el daño debe repararlo o pagarlo, y el tribunal o la autoridad pueden decomisar la madera, la motosierra, el equipo y hasta el camión. La ley también trata como cómplice al que compra, transporta o esconde madera de un corte ilegal. Si lo acusan, un abogado de Juris puede revisar su caso.',
         en: 'Cutting, felling or destroying trees or forest without authorisation, cutting in protected zones or harming protected species is punished with two to three years in prison and a fine of seven to nine public-sector minimum wages. Deliberately starting a forest fire carries four to ten years in prison. Using false papers or moving timber without authorisation, one to two years.\n\nThe person who causes the damage must also repair or pay for it, and the court or authority can confiscate the timber, the chainsaw, the equipment and even the truck. The law also treats as an accomplice anyone who buys, carries or hides timber from an illegal cut. If you are accused, a Juris lawyer can review your case.',
       },
-      art: 'justicia',
     },
   ],
   story: {

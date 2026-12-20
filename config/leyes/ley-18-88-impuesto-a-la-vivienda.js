@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'impuestos',
   summary: {
     es: 'La Ley 18-88 del IPI explicada fácil: quién paga el impuesto a la propiedad, el monto exento de 2026, las exenciones y cuándo se paga a la DGII.',
     en: 'Law 18-88 on IPI made simple: who pays the property tax, the 2026 exempt amount, the exemptions and when to pay the DGII.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'El IPI es el Impuesto al Patrimonio Inmobiliario. Lo pagan las personas físicas (la gente, no las empresas) cuyo patrimonio de inmuebles, sumado todo, pasa del monto exento. Cuenta su casa, sus apartamentos, sus locales y oficinas, y los solares en la ciudad, tengan construcción o no. También lo pagan los fideicomisos, sobre todo el valor de sus inmuebles.\n\nLa ley nació en 1988 para gravar la "vivienda suntuaria" (las casas de lujo) y los solares urbanos sin construir. En 2012, la Ley 253-12 la cambió y la dejó como un impuesto sobre el patrimonio inmobiliario total de las personas.',
         en: 'IPI is the Real Estate Property Tax. It is paid by individuals (people, not companies) whose real estate, added together, is worth more than the exempt amount. Your home, apartments, shops and offices, and urban lots with or without buildings all count. Trusts (fideicomisos) also pay it, on the full value of their real estate.\n\nThe law began in 1988 as a tax on "luxury housing" and vacant urban lots. In 2012, Law 253-12 changed it into a tax on an individual\'s total real estate.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Cuánto se paga en 2026?', en: 'How much is due in 2026?' },
@@ -52,7 +50,6 @@ module.exports = {
         es: 'Según la DGII, para el año 2026 el monto exento para personas físicas es de RD$10,695,494. Si todas sus propiedades juntas valen menos que eso, usted no paga IPI. Si valen más, paga el uno por ciento (1%) de lo que pase de esa cantidad, no del total.\n\nEjemplo de números redondos: si sus inmuebles valen RD$12,695,494, lo que pasa del tope son RD$2,000,000, y el uno por ciento de eso son RD$20,000 al año.\n\nEl monto exento sube cada año según la inflación. Los fideicomisos no tienen ese monto exento: pagan el 1% sobre el valor de sus inmuebles. El valor que cuenta es el que fija la administración (la DGII, con la Dirección General del Catastro Nacional), no el precio que usted cree que vale.',
         en: 'According to the DGII, for 2026 the exempt amount for individuals is RD$10,695,494. If all your property together is worth less, you pay no IPI. If it is worth more, you pay one per cent (1%) of the amount above that figure, not of the total.\n\nA round example: property worth RD$12,695,494 is RD$2,000,000 above the threshold, and one per cent of that is RD$20,000 a year.\n\nThe exempt amount is adjusted every year for inflation. Trusts do not get the exempt amount: they pay 1% on the value of their real estate. The value used is the one set by the authorities (DGII, with the National Cadastre), not the price you think it is worth.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Quién no paga? Las exenciones', en: 'Who does not pay? The exemptions' },
@@ -60,7 +57,6 @@ module.exports = {
         es: 'Según la DGII, para 2026 están exentos:\n\nLos inmuebles de un patrimonio que no llega al monto exento. La vivienda de una persona de 65 años o más, siempre que esa vivienda sea lo único que tiene en inmuebles. Los terrenos en zonas rurales dedicados a labores agropecuarias: su finca de cacao, su conuco o su potrero no cuentan. Los inmuebles acogidos a la Ley 158-01 de Fomento Turístico que pertenecen a los primeros compradores (personas físicas). Y los fideicomisos de viviendas de bajo costo y los de oferta pública.\n\nLa ley también excluye los muebles, equipos, plantas eléctricas, mercancías y otras cosas que estén dentro de los inmuebles. Y no pagan las edificaciones y solares del Estado, de instituciones benéficas, de organizaciones religiosas y las residencias diplomáticas de gobiernos extranjeros.',
         en: 'According to the DGII, for 2026 the following are exempt:\n\nProperty in an estate below the exempt amount. The home of a person aged 65 or over, provided it is that person\'s only real estate. Rural land used for farming or livestock: your cocoa farm, crop plot or pasture does not count. Property under the Tourism Law 158-01 owned by its first buyers (individuals). And low-cost housing trusts and public-offering trusts.\n\nThe law also leaves out furniture, equipment, generators, goods and other movable items inside the property. Buildings and lots of the State, charities, religious organisations and diplomatic residences of foreign governments do not pay either.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿Cuándo y dónde se paga?', en: 'When and where is it paid?' },
@@ -82,7 +78,6 @@ module.exports = {
         es: 'Si usted cree que la DGII le puso un valor muy alto a su inmueble, puede pedir que lo revalúen. Se deposita en la Administración Local el formulario de solicitud de inspección del inmueble (y, si la declaración resultó gravada, el de rectificativa), con la cédula del representante si lo hace otra persona.\n\nSi la revisión de la Administración Local no le convence, puede presentar ante la DGII un recurso de reconsideración pidiendo una nueva tasación, o presentar un avalúo hecho por la Dirección General del Catastro Nacional. Guarde copia de todo lo que deposite, con su sello de recibido.',
         en: 'If you think the DGII valued your property too high, you can ask for a revaluation. File the property inspection request form at your local office (plus the amendment form if the return turned out taxable), with the representative\'s ID if someone else files.\n\nIf the local office\'s review does not satisfy you, you can file a request for reconsideration with the DGII asking for a new appraisal, or submit an appraisal made by the National Cadastre. Keep a stamped copy of everything you file.',
       },
-      art: 'justicia',
     },
   ],
   story: {

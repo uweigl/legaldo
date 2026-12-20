@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 33-18 de partidos políticos explicada fácil: qué es un partido, una agrupación y un movimiento, cómo afiliarse o renunciar y los derechos del afiliado.',
     en: 'Law 33-18 on political parties made simple: what a party, a political grouping and a movement are, how to join or leave, and members\' rights.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'Para afiliarse hay que ser ciudadano inscrito en el registro electoral. Usted solo puede estar en un partido, agrupación o movimiento a la vez: si se afilia a otro, renuncia en ese mismo momento al anterior.\n\nPuede renunciar cuando quiera, sin dar razones. La renuncia vale con solo presentarla al presidente de la organización, que debe mandar copia a la Junta Central Electoral dentro de los treinta días siguientes. Guarde su copia con el sello de recibido.\n\nCada organización lleva un registro de sus afiliados y le entrega una copia actualizada a la Junta Central Electoral cada año.',
         en: 'To join you must be a citizen on the electoral roll. You may belong to only one party, grouping or movement at a time: joining another means resigning from the previous one at that moment.\n\nYou may resign whenever you like, without giving reasons. The resignation takes effect simply by handing it to the organisation\'s president, who must send a copy to the Junta Central Electoral within thirty days. Keep your stamped copy.\n\nEach organisation keeps a register of its members and gives an updated copy to the Junta Central Electoral every year.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Quién no se puede afiliar?', en: 'Who may not join?' },
@@ -81,7 +79,6 @@ module.exports = {
         es: 'Los partidos reciben dinero del Estado. Ese dinero se reparte según los votos que sacaron en la última elección. También pueden recibir aportes privados, dentro de lo que permite la ley.\n\nHay aportes prohibidos, entre otros: los de instituciones públicas (fuera del aporte que fija la ley), los de gobiernos de otros países, los de personas ligadas a actividades ilegales y los que no se sabe de dónde vienen. Tampoco vale el aporte que un jefe le obliga a dar a alguien que trabaja bajo su mando.\n\nUna unidad de la Junta Central Electoral vigila ese dinero. Las faltas a esta ley las juzga el Tribunal Superior Electoral. Y si hay un delito, también lo pueden ver los tribunales penales.',
         en: 'Parties receive money from the State, shared out according to the votes they won in the last election, and may also receive private contributions within the limits of the law. Forbidden contributions include those from public institutions (beyond the contribution set by law), from foreign governments, from people linked to illegal activities, of unknown origin, and those a boss imposes on a subordinate.\n\nA specialised financial control unit of the Junta Central Electoral oversees that money. Breaches of this law are judged by the Tribunal Superior Electoral, without prejudice to crimes heard by the criminal courts.',
       },
-      art: 'dinero',
     },
   ],
   story: {

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 379-81 de pensiones del Estado explicada fácil: 60 años y 20 de servicio, retiro automático, pensión por enfermedad y a quién cubre hoy.',
     en: 'Law 379-81 on State pensions made simple: age 60 and 20 years of service, automatic retirement, disability pension and who it covers today.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'La regla de la ley es esta: el empleado civil que haya trabajado para el Estado por lo menos 20 años, sumando todos los lugares donde trabajó, y haya cumplido 60 años de edad, puede recibir su jubilación con pensión de por vida.\n\nHay dos casos en que el retiro es automático y obligatorio: cuando cumple 30 años de servicio y 65 de edad, y cuando cumple 35 años de servicio, sin importar la edad. Los años se suman aunque haya trabajado en distintas oficinas del Estado, en instituciones autónomas o descentralizadas, o en la administración central.',
         en: 'The law\'s rule is this: a civil employee who has worked for the State for at least 20 years, adding up every place they worked, and has reached age 60, can retire on a lifelong pension.\n\nThere are two cases in which retirement is automatic and compulsory: on reaching 30 years of service and age 65, and on reaching 35 years of service, whatever the age. Years are added together even if you worked in different State offices, in autonomous or decentralised bodies, or in central government.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Cuánto me van a pagar?', en: 'How much will I be paid?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'La ley piensa en eso. El Presidente puede dar pensión a empleados que no tienen la edad ni los años del retiro normal, pero que tienen más de cinco años de servicio, cuando tres médicos al servicio de un hospital del Estado certifican que sufren una invalidez, una enfermedad seria o un impedimento que no les deja trabajar, y prueban que no tienen otros medios para mantenerse.\n\nEsa pensión también se calcula sobre el promedio del sueldo de los últimos tres años, con un porcentaje que sube según los años trabajados, y puede ser temporal o de por vida.',
         en: 'The law provides for that. The President may grant a pension to employees who lack the age or years for normal retirement but have more than five years of service, when three doctors working for a State hospital certify that they suffer a disability, a serious illness or an impairment that prevents them from working, and they show they have no other means of support.\n\nThat pension is also calculated on the average salary of the last three years, with a percentage that rises with years worked, and it may be temporary or for life.',
       },
-      art: 'salud',
     },
     {
       h: { es: '¿Qué le queda a mi familia si yo muero?', en: 'What does my family get if I die?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'Cuando muere un jubilado o pensionado, la ley manda pagar el valor de 12 mensualidades completas de su pensión a sus hijos menores y a sus padres, si dependían de él o de ella.\n\nAdemás, el pensionado puede autorizar que le descuenten un 2 % de su pensión para que, cuando muera, sus familiares sigan cobrando: 40 % para el cónyuge, 30 % para los hijos menores en partes iguales y 30 % para los padres que dependían de él. Si no hay padres, la mitad va al cónyuge y la mitad a los hijos. Ese beneficio termina si el cónyuge se casa de nuevo o cuando los hijos llegan a la mayoría de edad.',
         en: 'When a retiree or pensioner dies, the law requires 12 full monthly payments of their pension to be paid to their minor children and to their parents, if they depended on the deceased.\n\nIn addition, the pensioner may authorise a 2% deduction from the pension so that, on their death, relatives keep receiving it: 40% for the spouse, 30% for the minor children in equal shares and 30% for dependent parents. If there are no parents, half goes to the spouse and half to the children. The benefit ends if the spouse remarries or when the children come of age.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Cómo se pide la pensión?', en: 'How do you apply for the pension?' },

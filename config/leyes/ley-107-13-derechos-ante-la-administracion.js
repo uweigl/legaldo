@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 107-13 explicada fácil: sus derechos ante una oficina del Estado, plazos para que le respondan, recursos y cómo reclamar daños.',
     en: 'Law 107-13 made simple: your rights before a government office, deadlines to get an answer, appeals and how to claim damages.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'La ley trae una lista larga. Entre los más útiles:\n\nQue le expliquen por escrito las razones de una decisión. Que le resuelvan en un plazo razonable. Que le escuchen antes de tomar una medida que le perjudique. No tener que llevar papeles que la oficina ya tiene. Recibir copia sellada de lo que usted entrega. Saber quién lleva su expediente y cómo va. Ver su expediente. Que le notifiquen las decisiones por escrito o por medios electrónicos en no más de cinco días hábiles. Ser tratado con cortesía. Presentar quejas y recursos.\n\nLas personas con discapacidad, los niños, las embarazadas y los adultos mayores tienen derecho a atención especial y preferente.',
         en: 'The law has a long list. Among the most useful:\n\nTo be told in writing the reasons for a decision. To have your matter resolved in a reasonable time. To be heard before a measure that harms you is taken. Not to have to bring papers the office already holds. To get a stamped copy of what you hand in. To know who is handling your file and how it is going. To see your file. To be notified of decisions in writing or electronically within no more than five working days. To be treated courteously. To file complaints and appeals.\n\nPeople with disabilities, children, pregnant women and older adults are entitled to special, priority attention.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Y qué me toca a mí?', en: 'And what is expected of me?' },
@@ -74,7 +72,6 @@ module.exports = {
         es: 'Tiene dos recursos administrativos, y los dos son opcionales: puede usarlos o ir directo al tribunal.\n\nEl recurso de reconsideración se presenta ante la misma oficina que decidió. El recurso jerárquico se presenta ante el superior; en la Administración central, ante el ministro. Ambos se presentan por escrito, en el mismo plazo que tiene usted para ir al tribunal, que es de 30 días según la Ley 13-07. La oficina tiene 30 días para resolver; si no lo hace, usted puede darlo por negado e ir al tribunal sin que se le venza el plazo.\n\nAl resolver su recurso, la oficina no puede dejarle peor de lo que estaba. Presentar el recurso no frena la decisión por sí solo, pero puede pedir que la suspendan si le causa un daño grave.',
         en: 'You have two administrative appeals, and both are optional: you may use them or go straight to court.\n\nThe recurso de reconsideración is filed with the same office that decided. The recurso jerárquico goes to the superior; in central government, to the minister. Both are filed in writing within the same period you have to go to court, which is 30 days under Law 13-07. The office has 30 days to decide; if it does not, you may treat it as refused and go to court without your deadline running out.\n\nWhen deciding your appeal, the office cannot leave you worse off than before. Filing does not by itself stop the decision, but you may ask for it to be suspended if it would cause you serious harm.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Y si el Estado me causa un daño?', en: 'What if the State causes me harm?' },

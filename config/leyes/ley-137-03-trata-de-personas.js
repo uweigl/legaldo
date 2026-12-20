@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 137-03 explicada fácil: qué es la trata de personas, qué es el tráfico de migrantes, los derechos de las víctimas y dónde pedir ayuda.',
     en: 'Law 137-03 in plain words: what human trafficking is, what migrant smuggling is, victims’ rights and where to get help.',
@@ -65,7 +64,6 @@ module.exports = {
         es: 'El Estado debe cuidar la privacidad de la víctima de trata y guardar en secreto quién es. El proceso es confidencial. La víctima tiene derecho a ayuda legal, para que su voz se oiga en el juicio. También tiene derecho a atención física, psicológica y social, y a que le expliquen sus derechos.\n\nLa ley le garantiza un buen lugar donde vivir, atención médica, escuela, cursos y chances de empleo. Las multas que pagan los culpables van a pagarles a las víctimas. Y si la víctima ayuda a encontrar a los que organizaron todo, el Ministerio Público puede dejarla fuera de la acusación.',
         en: 'The State must protect the privacy and identity of trafficking victims, with confidentiality in the proceedings. Victims have the right to legal assistance so their voice is heard at trial, and to physical, psychological and social care, with information about their rights.\n\nThe law guarantees suitable housing, medical care, access to education, training and job opportunities. The fines collected from offenders go to compensating victims. And if a victim helps identify the organisers, the Public Prosecutor’s Office can exclude them from prosecution.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Dónde pedir ayuda o denunciar?', en: 'Where to get help or report it?' },
@@ -73,7 +71,6 @@ module.exports = {
         es: 'Las denuncias se ponen ante el Ministerio Público. Allí hay una fiscalía especial para estos casos: la Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT). La ley también encarga hacerla cumplir a otras oficinas: la Secretaría de la Mujer (hoy es un Ministerio), la de Relaciones Exteriores, la Procuraduría General de la República y la Dirección General de Migración.\n\nEl Ministerio Público le pide a la gente tres cosas: que sepa ver la trata, que la rechace y que la denuncie. Guarde los mensajes, los nombres, los números y lo que le prometieron. Llévelo todo cuando vaya a denunciar.',
         en: 'The Public Prosecutor’s Office has a specialised unit, the Procuraduría Especializada contra el Tráfico Ilícito de Migrantes y Trata de Personas (PETT), and reports are filed with the Public Prosecutor’s Office. The law also entrusts its enforcement to the Secretariat (now Ministry) of Women, Foreign Affairs, the Attorney General’s Office and the General Directorate of Migration.\n\nThe Public Prosecutor’s Office asks people to recognise trafficking, reject it and report it. Keep the messages, names, numbers and promises made, and bring them when you go to report.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Si a usted lo acusan', en: 'If you are the one accused' },

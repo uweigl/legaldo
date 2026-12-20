@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "migracion",
-  art: "viaje",
   summary: {
     es: "La Ley 285-04 de Migración explicada fácil: residencia temporal y permanente, no residentes, carnet, trabajo, empleadores y Dirección General de Migración.",
     en: "Dominican Migration Law 285-04 in plain words: temporary and permanent residence, non-residents, residence cards, work, employers and the DGM.",

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "migracion",
-  art: "viaje",
   summary: {
     es: "La Ley 171-07 explicada fácil: residencia para jubilados y rentistas de fuente extranjera, US$1,500 o US$2,000 al mes, y sus exenciones de impuestos.",
     en: "Dominican Law 171-07 in plain words: residence for retirees and people with foreign income, US$1,500 or US$2,000 a month, and the tax exemptions.",

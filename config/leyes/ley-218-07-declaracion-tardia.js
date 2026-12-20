@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'ninez',
   summary: {
     es: 'La Ley 218-07 de amnistía de declaración tardía explicada fácil: qué hizo por los niños sin acta y cómo se declara hoy a quien nunca fue declarado.',
     en: 'Law 218-07, the late birth registration amnesty, made simple: what it did for children without a birth record and how to register someone today.',
@@ -50,7 +49,6 @@ module.exports = {
         es: 'Durante tres años, contados desde que se promulgó la ley en 2007, se podía declarar de forma especial a todo niño o niña de hasta 12 años que nunca había sido declarado.\n\nTambién podían entrar los muchachos de 13 a 16 años, pero con un requisito más: el director de la escuela donde estudiaba el muchacho tenía que ir ante el oficial del estado civil y declarar bajo juramento, y hacía falta una certificación de aprobación del director del distrito escolar de Educación. Los mayores de 16 y los adultos no entraban en la amnistía: seguían el camino normal de la ley de actos del estado civil.',
         en: 'For three years, counted from the law’s promulgation in 2007, any boy or girl up to 12 who had never been registered could be registered in a special way.\n\nTeenagers from 13 to 16 could also use it, with one more requirement: the director of the youngster’s school had to appear before the registrar and make a sworn statement, and an approval certificate from the Education district director was needed. People over 16 and adults were not covered by the amnesty: they followed the normal route of the civil records law.',
       },
-      art: 'ninez',
     },
     {
       h: { es: '¿Cómo se declaraba con la amnistía?', en: 'How was a child registered under the amnesty?' },
@@ -65,7 +63,6 @@ module.exports = {
         es: 'Muchos niños sin acta se quedaban fuera de la escuela. Por eso la comisión de justicia del Senado agregó una regla: Educación debía tomar medidas para inscribir a esos niños de manera provisional en la escuela mientras la familia hacía el trámite de la declaración.\n\nEsa inscripción en la escuela no valía como acta: no probaba el nacimiento, ni quiénes eran los padres, ni la nacionalidad. Era solo para que el muchacho no perdiera clases mientras se arreglaban los papeles.',
         en: 'Many children without a birth record were kept out of school. So the Senate’s justice committee added a rule: the Education ministry had to take steps to enrol those children provisionally while the family completed the registration.\n\nThat school enrolment did not count as a birth record: it did not prove the birth, who the parents were or nationality. It was only so the child would not miss classes while the papers were sorted out.',
       },
-      art: 'ideas',
     },
     {
       h: { es: 'La amnistía ya se acabó: ¿qué se hace hoy?', en: 'The amnesty is over: what is done today?' },
@@ -73,7 +70,6 @@ module.exports = {
         es: 'El plazo de tres años de esta ley terminó hace tiempo. Pero el derecho a ser declarado no se pierde. Hoy manda la Ley 4-23 de Actos del Estado Civil, de 2023.\n\nCon esa ley, todo nacimiento ocurrido en el país se registra sin costo. Si ya pasaron los 180 días después del parto, la declaración se hace fuera de plazo (tardía): la puede hacer cualquier persona mayor de edad que tenga cédula, y el oficial investiga primero que lo declarado sea verdad. Una buena noticia: las copias del acta no dicen si la declaración fue a tiempo o tardía.',
         en: 'This law’s three-year window ended long ago. But the right to be registered is never lost. Today the rules are in Law 4-23 on Civil Status Records, of 2023.\n\nUnder that law, every birth in the country is registered free of charge. If more than 180 days have passed since the birth, the registration is made out of time (late): any adult with a cédula can make it, and the registrar first checks that what is declared is true. Good news: copies of the certificate do not say whether the registration was on time or late.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Y si es un adulto que nunca fue declarado?', en: 'What if an adult was never registered?' },
@@ -81,7 +77,6 @@ module.exports = {
         es: 'Pasa mucho con gente mayor del campo que usó cédula toda la vida pero nunca tuvo acta. La Ley 4-23 tiene un camino para ellos. Se pide en la oficialía del lugar de nacimiento que dice la cédula, o del lugar donde vive la persona.\n\nSe lleva copia de la cédula vieja o de la actual, la cédula de quien declara (mejor un familiar) y algún papel que confirme quién es la persona, como un acta de matrimonio, el acta de nacimiento de un hijo o la fe de bautismo. La persona tiene que ir en persona. Si los padres murieron, la Junta Central Electoral (JCE) puede autorizar que declare otra persona.',
         en: 'This happens a lot with older country people who used a cédula all their lives but never had a birth record. Law 4-23 has a route for them. You apply at the registry office of the place of birth shown on the cédula, or where the person lives.\n\nYou bring a copy of the old or current cédula, the cédula of the person declaring (preferably a relative) and some paper confirming who the person is, such as a marriage certificate, a child’s birth certificate or a baptism record. The person must attend in person. If the parents have died, the Junta Central Electoral (JCE, the electoral and civil registry board) can authorise someone else to declare.',
       },
-      art: 'datos',
     },
   ],
   story: {

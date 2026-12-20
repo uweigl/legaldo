@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'dinero',
   summary: {
     es: 'La Ley 183-02, Monetaria y Financiera, explicada fácil: Banco Central, Superintendencia de Bancos, secreto bancario y cómo reclamarle al banco en ProUsuario.',
     en: 'Law 183-02, the Monetary and Financial Law, made simple: Central Bank, bank regulator, bank secrecy and how to complain about a bank through ProUsuario.',

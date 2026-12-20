@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 340-06 de compras y contrataciones ya no rige: la sustituyó la Ley 47-25 en enero de 2026. Qué cambió y dónde están las reglas hoy.',
     en: 'Law 340-06 on purchasing and contracting no longer applies: Law 47-25 replaced it in January 2026. What changed and where the rules are today.',

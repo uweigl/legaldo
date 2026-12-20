@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "migracion",
-  art: "gobierno",
   summary: {
     es: "La Ley 1683 sobre Naturalización explicada fácil: cómo un extranjero se hace dominicano, cuánto tiempo de residencia, papeles, examen y juramento.",
     en: "Dominican Law 1683 on Naturalisation in plain words: how a foreigner becomes Dominican, residence time, documents, the exam and the oath.",

@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'seguridad',
   summary: {
     es: 'La Ley 687 de 1982 explicada fácil: reglamentos técnicos obligatorios, suspensión y clausura de obras, demolición y multas de 3 a 6% de la obra.',
     en: 'Law 687 of 1982 made simple: mandatory technical regulations, stopping and closing works, demolition and fines of 3 to 6% of the works.',
@@ -45,7 +44,6 @@ module.exports = {
         es: 'La ley lo define como un conjunto de reglas de cumplimiento obligatorio, con especificaciones técnicas basadas en lo que la ciencia, la tecnología y la experiencia ya han comprobado. No es un consejo del ingeniero: es la regla.\n\nLos reglamentos sirven de base para preparar y hacer proyectos y obras de ingeniería, arquitectura y ramas afines. La ley deja fuera los proyectos de urbanización (dividir terrenos en solares con calles), que siguen las reglas de los ayuntamientos.\n\nCualquiera puede proponer un reglamento: el Estado, un gremio técnico o profesional, o una persona del ramo. La propuesta pasa por cuatro etapas: se prepara, se coordina, la aprueba la comisión y la expide el Poder Ejecutivo.',
         en: 'The law defines it as a set of mandatory rules, with technical specifications based on what science, technology and experience have already proven. It is not the engineer\'s advice: it is the rule.\n\nRegulations are the basis for preparing and carrying out engineering, architecture and related projects and works. The law leaves out urbanisation projects (dividing land into lots with streets), which follow town-hall rules.\n\nAnyone may propose a regulation: the State, a technical or professional body, or a person in the field. A proposal goes through four stages: it is drafted, coordinated, approved by the commission and issued by the Executive.',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Quién hace las reglas hoy?', en: 'Who makes the rules today?' },
@@ -53,7 +51,6 @@ module.exports = {
         es: 'La Ley 687 creó dos oficinas en Obras Públicas. Una es la Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines: es la que decide cómo se hacen las reglas. La otra es la Dirección General de Reglamentos y Sistemas.\n\nEn 2021, la Ley 160-21 cambió las cosas. Creó el CONARTED (Consejo Nacional de Regulaciones Técnicas para Edificaciones). Ese consejo está dentro del Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) y hace las reglas de casas y edificios. Al MIVHED también le tocó revisar las obras privadas. Obras Públicas se quedó con el sistema de la Ley 687 para sus obras, como carreteras y puentes. Y el ministro de Vivienda entró a la comisión.\n\nCon ese sistema nuevo, el MIVHED hizo oficial en abril de 2026 el Código de Construcción de la República Dominicana.',
         en: 'Law 687 created the National Commission for Technical Regulations of Engineering, Architecture and Related Fields, as the authority setting regulatory policy, and the General Directorate of Regulations and Systems, both within Public Works.\n\nIn 2021, Law 160-21 changed the picture: it created the National Council of Technical Regulations for Buildings (CONARTED), within the Ministry of Housing, Habitat and Buildings (MIVHED), for housing and building regulations, and gave MIVHED the inspection of private buildings. Public Works kept Law 687\'s system for its own works, such as roads and bridges, and the Housing minister joined the commission.\n\nUnder that new system, MIVHED made the Building Code of the Dominican Republic official in April 2026.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Cuándo pueden parar una obra?', en: 'When can works be stopped?' },
@@ -61,7 +58,6 @@ module.exports = {
         es: 'El artículo 17 manda suspender (parar) toda obra en construcción que:\n\nno cumpla los reglamentos;\nno tenga la autorización o licencia;\nno esté bajo la vigilancia de un director o encargado responsable;\nno siga el proyecto aprobado; o\nhaya impedido la inspección.\n\nLa suspensión se comunica por escrito al dueño o encargado, con recomendaciones. Se levanta cuando se saca la licencia o cuando la autoridad certifica que se corrigió el problema.\n\nUn consejo de vecino: la obra sin ingeniero responsable o sin licencia es justo la que esta ley manda a parar. Más barato es hacerlo bien desde el principio.',
         en: 'Article 17 orders the suspension (stopping) of any works under way that:\n\ndo not meet the regulations;\nhave no authorisation or licence;\nare not supervised by a responsible director or person in charge;\ndo not follow the approved project; or\nhave blocked inspection.\n\nThe suspension is communicated in writing to the owner or person in charge, with recommendations. It is lifted once the licence is obtained or the authority certifies that the problem was corrected.\n\nA neighbourly tip: works with no responsible engineer or no licence are exactly what this law orders stopped. Doing it right from the start costs less.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Clausura y demolición: cuando hay peligro', en: 'Closure and demolition: when there is danger' },
@@ -69,7 +65,6 @@ module.exports = {
         es: 'Si una obra en construcción, por esas fallas, pone en peligro la seguridad pública, o si una obra terminada no sigue el proyecto aprobado o se usa para otra cosa y eso daña la seguridad o el ornato, la autoridad puede cerrarla en todo o en parte (clausura, artículo 18).\n\nEl dueño tiene tres meses desde el aviso para hacer las correcciones que le ordenen, y puede pedir más tiempo si el caso lo requiere. Si no se puede corregir, o si no lo hace a tiempo, el tribunal ordena demoler lo clausurado. Después de la sentencia definitiva, el dueño tiene 30 días para demoler; si no lo hace, el Estado demuele a costa del dueño, y si este no paga, sus inmuebles quedan gravados por ese gasto. Si la obra está ocupada, la sentencia ordena desalojarla en 15 días.',
         en: 'If works under way endanger public safety because of those failings, or finished works do not follow the approved project or are used for something else and that harms safety or public ornament, the authority may close them fully or partly (closure, article 18).\n\nThe owner has three months from notice to make the ordered corrections, and may ask for more time if needed. If it cannot be corrected, or is not done in time, the court orders the closed part demolished. After the final judgment, the owner has 30 days to demolish; otherwise the State demolishes at the owner\'s cost, and if unpaid, the owner\'s real estate is charged with that cost. If the building is occupied, the judgment orders it vacated within 15 days.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿De cuánto son las multas?', en: 'How large are the fines?' },
@@ -77,7 +72,6 @@ module.exports = {
         es: 'Quien viole esta ley o sus reglamentos puede ser condenado a una multa del 3 al 6 por ciento del monto total de la obra, según la tasación de la autoridad, o a prisión de 10 días a 6 meses, o a las dos, según la gravedad (artículo 23). Si además no tenía licencia, paga el doble de los impuestos de la ley.\n\nSi quien violó la ley es una empresa, la prisión se aplica a su presidente, su administrador o su representante legal (artículo 24). Y pagar la pena no le quita la obligación de corregir lo que estaba mal (artículo 25).\n\nFíjese: la multa se calcula sobre lo que vale toda la obra. En un edificio grande, eso no es un chin.',
         en: 'Anyone who breaks this law or its regulations may be fined 3 to 6 per cent of the total value of the works, as assessed by the authority, or imprisoned for 10 days to 6 months, or both, depending on the seriousness (article 23). If there was also no licence, the person pays double the taxes due.\n\nIf a company broke the law, imprisonment applies to its president, manager or legal representative (article 24). And paying the penalty does not remove the duty to correct what was wrong (article 25).\n\nNote: the fine is a share of the value of the whole works. On a large building, that is no chin (small amount).',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Lo que esta ley le cambió a la Ley 675', en: 'What this law changed in Law 675' },

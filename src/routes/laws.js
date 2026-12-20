@@ -133,9 +133,19 @@ r.get('/leyes/:id/texto.txt', (req, res) => {
     .send(`${law.official}\nFuente: ${law.fulltext.name} — ${law.fulltext.url} (descargado el ${law.fulltext.fetched})\nReproducido en juris.do conforme al art. 41 de la Ley 65-00. Para fines oficiales vale la edición oficial.\n\n` + rawText(law));
 });
 
+// The same law as Markdown, for AI assistants and search tools (src/law-markdown.js); ?hl=en for English
+r.get(/^\/leyes\/([a-z0-9-]+)\.md$/, (req, res) => {
+  const law = leyes.byId[req.params[0]];
+  if (!law) return res.status(404).type('text').send('No encontrado');
+  const lang = res.locals.lang && res.locals.lang !== 'es' ? 'en' : 'es';
+  res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang })
+    .send(require('../law-markdown').lawMarkdown(law, lang, { hasText: Boolean(fullText(law)), label }));
+});
+
 r.get('/leyes/:id', (req, res) => {
   const law = leyes.byId[req.params.id];
   if (!law) return res.status(404).render('error', { title: '404', code: 404 });
+  res.set('Link', `<${require('../notify').BASE_URL}/leyes/${law.id}.md${res.locals.lang && res.locals.lang !== 'es' ? '?hl=en' : ''}>; rel="alternate"; type="text/markdown"`);
   const L = res.locals.L;
   const t = tr(res);
   const name = label(law, L);
@@ -160,6 +170,7 @@ r.get('/leyes/:id', (req, res) => {
 });
 
 // Built on each call: a text a lawyer releases joins the sitemap at once
-const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`), ...leyes.laws.filter((l) => fullText(l)).map((l) => `/leyes/${l.id}/texto`)];
+// A law page's lastmod is the day it was last checked against its sources (`checked`)
+const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => ({ path: `/leyes/${l.id}`, lastmod: l.checked })), ...leyes.laws.filter((l) => fullText(l)).map((l) => ({ path: `/leyes/${l.id}/texto`, lastmod: l.fulltext.fetched }))];
 const forget = (id) => textCache.delete(id);
 module.exports = { router: r, paths, label, search, shown, fullText, rawText, review, forget, TEXT_DIR };

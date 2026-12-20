@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'tierra',
   summary: {
     es: 'La Ley 368-22 de ordenamiento territorial explicada fácil: uso de suelo, planes municipales, quién da el permiso y qué cambió desde 2022.',
     en: 'Law 368-22 on land use and territorial planning made simple: land-use permits, municipal plans, who grants them and what changed since 2022.',
@@ -50,7 +49,6 @@ module.exports = {
         es: 'El permiso de uso de suelo es el papel que dice si en su solar se puede hacer lo que usted quiere hacer. En diciembre de 2025 el Tribunal Constitucional aclaró, en la sentencia TC/1373/25, que con la Ley 368-22 ese permiso, dentro de los municipios, sigue a cargo de la Oficina de Planeamiento Urbano que depende de la alcaldía, porque es una función administrativa.\n\nEl Tribunal también dijo que, de ahí en adelante, el Concejo de Regidores (los regidores del ayuntamiento) no tiene competencia para dar ese tipo de permiso a un caso concreto. Ese cambio vale para el futuro.\n\nOjo: el uso de suelo no es la licencia de construcción. Esa la da el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED), según la Ley 160-21.',
         en: 'The land-use permit is the paper saying whether what you want to do on your lot is allowed there. In December 2025 the Constitutional Court made clear, in ruling TC/1373/25, that under Law 368-22 this permit, within municipalities, remains with the Urban Planning Office that answers to the mayor\'s office, because it is an administrative task.\n\nThe Court also said that from then on the Council of Aldermen (the town councillors) has no power to grant that kind of permit in a particular case. That change applies going forward.\n\nNote: the land-use permit is not the building licence. That one comes from the Ministry of Housing, Habitat and Buildings (MIVHED), under Law 160-21.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Y si mi municipio es pequeño?', en: 'What if my municipality is small?' },
@@ -65,7 +63,6 @@ module.exports = {
         es: 'La ley ordena hacer planes de ordenamiento territorial en los distintos niveles, entre ellos un Plan Nacional y los planes municipales. Según la prensa, el reglamento de 2025 obliga a los gobiernos locales a diseñar y aprobar su plan municipal de ordenamiento territorial, y pide que las oficinas de planeamiento urbano autoricen los proyectos según el tipo de suelo de cada municipio.\n\nPara zonas aptas para proyectos turísticos, el reglamento pide dos cosas: el permiso de uso de suelo del gobierno local y la no objeción del Ministerio de Turismo.\n\nMientras un municipio no tenga su plan, la ley trae un régimen de transición (artículos 66 a 73, según quienes la estudian), con herramientas como la delimitación del suelo urbano, que marca hasta dónde llega el pueblo.',
         en: 'The law calls for territorial planning schemes at the different levels, among them a National Plan and municipal plans. According to the press, the 2025 regulation requires local governments to design and approve their municipal plan, and asks urban planning offices to authorise projects according to each municipality\'s types of land.\n\nIn areas suited to tourism projects, the regulation asks for two things: the local government\'s land-use permit and a no-objection from the Ministry of Tourism.\n\nUntil a municipality has its plan, the law has a transition regime (articles 66 to 73, according to those who study it), with tools such as marking out urban land, which shows where the town ends.',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Qué ministerio está a cargo hoy?', en: 'Which ministry is in charge today?' },
@@ -80,7 +77,6 @@ module.exports = {
         es: 'En diciembre de 2023, con la sentencia TC/1146/23, el Tribunal Constitucional declaró contrarios a la Constitución el artículo 26 (inciso 6, párrafo I) y el artículo 28 (párrafo I) de esta ley. Esas partes dejaban que el Consejo de Ministros autorizara proyectos que afectan el uso de suelo. El Tribunal dijo que el Consejo de Ministros no tiene esa facultad y que eso chocaba con la autonomía de los ayuntamientos.\n\nEn palabras sencillas: el Gobierno central no puede pasarle por encima al ayuntamiento para decidir el uso de suelo de un proyecto por esa vía.',
         en: 'In December 2023, in ruling TC/1146/23, the Constitutional Court declared article 26 (item 6, paragraph I) and article 28 (paragraph I) of this law contrary to the Constitution. Those parts let the Council of Ministers authorise projects affecting land use. The Court said the Council of Ministers has no such power and that it clashed with the autonomy of town halls.\n\nIn plain words: the central government cannot override the town hall on a project\'s land use that way.',
       },
-      art: 'justicia',
     },
   ],
   story: {

@@ -9,7 +9,6 @@ module.exports = {
   gaceta: null,
   status: { code: 'vigente', note: null },
   topic: 'derechos',
-  art: 'constitucion',
   summary: {
     es: 'La Ley 137-11 explicada fácil: qué es el amparo, el plazo de 60 días, el amparo de cumplimiento, el hábeas data y cómo se llega al Tribunal Constitucional.',
     en: 'Law 137-11 in plain words: what amparo is, the 60-day limit, amparo to enforce a law, habeas data, and how cases reach the Constitutional Court.',
@@ -37,7 +36,6 @@ module.exports = {
         es: 'Es el tribunal que cuida que se respete la Constitución y los derechos fundamentales. Según la Constitución (artículos 184 al 187), sus decisiones son definitivas y obligan a todos los poderes públicos y órganos del Estado: son precedentes que todos deben seguir. Lo forman trece jueces, decide con nueve votos o más, y cada juez está un solo período de nueve años; el tribunal se renueva por partes cada tres años.\n\nEntre otras cosas, conoce las acciones directas de inconstitucionalidad contra leyes, decretos, reglamentos, resoluciones y ordenanzas, que puede presentar cualquier persona con un interés legítimo (artículo 185 de la Constitución). Y revisa las sentencias de amparo cuando alguien las recurre. La Ley 137-11 dice cómo trabaja y cómo se llevan esos casos.',
         en: 'It is the court that ensures the Constitution and fundamental rights are respected. Under the Constitution (articles 184 to 187), its decisions are final and bind all public powers and State bodies: they are precedents everyone must follow. It has thirteen judges, decides with nine or more votes, and each judge serves a single nine-year term; the court is partly renewed every three years.\n\nAmong other things, it hears direct actions of unconstitutionality against laws, decrees, regulations, resolutions and ordinances, which anyone with a legitimate interest may bring (article 185 of the Constitution). It also reviews amparo judgments when someone appeals them. Law 137-11 says how it works and how those cases proceed.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Qué es el amparo, en palabras sencillas?', en: 'What is amparo, in plain words?' },
@@ -59,7 +57,6 @@ module.exports = {
         es: 'Para eso existe el amparo de cumplimiento (artículos 104 al 108). Sirve para que un juez ordene a un funcionario o autoridad que cumpla una ley o un acto administrativo que se niega a cumplir.\n\nAntes hay que pedirlo por escrito: el artículo 107 exige que usted primero le reclame a la autoridad que cumpla, y que esta no haya contestado en los quince días laborables siguientes. Después de eso, tiene sesenta días para presentar el amparo. No hace falta agotar antes la vía administrativa.\n\nNo procede, por ejemplo, contra el Tribunal Constitucional, el Poder Judicial o el Tribunal Superior Electoral, ni para exigir al Congreso que apruebe una ley, ni si no se hizo el reclamo previo (artículo 108).',
         en: 'That is what amparo to enforce compliance is for (articles 104 to 108). It asks a judge to order an official or authority to comply with a law or administrative act it refuses to carry out.\n\nYou must ask in writing first: article 107 requires that you first demand compliance from the authority and that it has not answered within the next fifteen working days. After that, you have sixty days to file the amparo. You do not need to exhaust the administrative route first.\n\nIt is not available, for example, against the Constitutional Court, the Judiciary or the Superior Electoral Court, nor to demand that Congress pass a law, nor if the prior demand was not made (article 108).',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Y si pierdo el amparo?', en: 'What if I lose the amparo?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'Además del amparo ordinario y el de cumplimiento, la ley regula el amparo colectivo (para derechos de muchas personas, como el medio ambiente), el amparo electoral y el hábeas data, que sigue el mismo procedimiento del amparo.\n\nEl hábeas data le permite saber qué datos suyos guardan en registros públicos o privados (un buró de crédito, una base de datos del Estado) y pedir que los corrijan, los actualicen o los quiten si son falsos o discriminatorios (artículo 70 de la Constitución).\n\nY cualquier juez del país puede dejar de aplicar una ley en un caso concreto si la considera contraria a la Constitución: es el control difuso (artículo 188 de la Constitución).',
         en: 'Besides ordinary amparo and amparo to enforce compliance, the law regulates collective amparo (for rights shared by many, such as the environment), electoral amparo, and habeas data, which follows the same procedure as amparo.\n\nHabeas data lets you find out what data about you is kept in public or private records (a credit bureau, a State database) and ask for it to be corrected, updated or removed if false or discriminatory (article 70 of the Constitution).\n\nAnd any judge in the country may decline to apply a law in a specific case if it considers it contrary to the Constitution: that is diffuse review (article 188 of the Constitution).',
       },
-      art: 'datos',
     },
   ],
   story: {

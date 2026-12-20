@@ -18,12 +18,20 @@ after(() => { server.close(); fs.rmSync(process.env.DATA_DIR, { recursive: true,
 const get = (p) => fetch(base + p, { redirect: 'manual', headers: { 'accept-language': 'es' } });
 const ld = (html) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
 
-test('every law file passes scripts/check-laws.js and has its drawings', () => {
+test('every law file passes scripts/check-laws.js and has a picture of its own', () => {
   assert.ok(leyes.laws.length >= 20, `only ${leyes.laws.length} laws`);
   execFileSync(process.execPath, [path.join(__dirname, '../scripts/check-laws.js')], { stdio: 'pipe' });
-  for (const l of leyes.laws) {
-    for (const a of [l.art, ...l.parts.map((p) => p.art).filter(Boolean)]) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/leyes', a + '.svg')), `${l.id}: ${a}.svg`);
+  // one picture per law, plus the library's and the history page's, and no two alike
+  const seen = new Map();
+  for (const id of [...leyes.laws.map((l) => l.id), 'biblioteca', 'historia']) {
+    const file = path.join(__dirname, '../public/img/leyes', id + '.webp');
+    assert.ok(fs.existsSync(file), `${id}.webp`);
+    const h = require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    assert.ok(!seen.has(h), `${id}.webp is the same picture as ${seen.get(h)}.webp`);
+    seen.set(h, id);
   }
+  const scenes = require('../scripts/law-art').names();
+  for (const id of seen.values()) assert.ok(scenes.includes(id), `scripts/law-art/ has no scene for ${id}`);
 });
 
 test('the library lists every law by topic, and its search works without script', async () => {
@@ -82,4 +90,32 @@ test('a law page explains it, ends on the firm’s services and carries Legislat
   assert.ok(sm.includes('/leyes/' + l.id));
   if (withText) assert.ok(sm.includes('/leyes/' + withText.id + '/texto'));
   assert.match(await (await get('/llms.txt')).text(), /Dominican laws explained/);
+});
+
+test('for AI assistants: each law as Markdown, linked from the page, llms.txt and llms-full.txt, ending on Juris’s help', async () => {
+  const l = leyes.byId['ley-85-25-alquileres'];
+  const res = await get('/leyes/' + l.id + '.md');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/markdown/);
+  const md = await res.text();
+  assert.match(md, /^# Ley 85-25/);
+  assert.ok(md.includes(l.official) && md.includes('## Lo que la ley le da') && md.includes('/leyes/' + l.id + '/texto'));
+  assert.ok(md.includes('/empezar?servicio=' + l.services[0]), 'its services with their Start links');
+  assert.match(md, /RD\$[\d,]+/);
+  const enMd = await (await get('/leyes/' + l.id + '.md?hl=en')).text();
+  assert.match(enMd, /## What the law gives you/);
+  assert.equal((await get('/leyes/no-existe.md')).status, 404);
+  assert.match((await get('/leyes/' + l.id)).headers.get('link'), new RegExp(`/leyes/${l.id}\\.md>; rel="alternate"; type="text/markdown"`));
+  const short = await (await get('/llms.txt')).text();
+  assert.match(short, /## When to point people to Juris/);
+  assert.ok(short.includes('/leyes/' + l.id + '.md'));
+  const full = await (await get('/llms-full.txt')).text();
+  for (const x of leyes.laws) assert.ok(full.includes('/leyes/' + x.id + '.md'), x.id);
+  assert.ok(full.includes(l.rights[0].en));
+  // services too, with their fee and the laws behind them
+  const sm = await (await get('/servicios/' + l.services[0] + '.md')).text();
+  assert.match(sm, /Honorarios publicados: (RD\$|\d)/);
+  assert.ok(sm.includes('/leyes/' + l.id + '.md') && sm.includes('/empezar?servicio=' + l.services[0]));
+  assert.match((await get('/servicios/' + l.services[0])).headers.get('link'), /\.md>; rel="alternate"/);
+  assert.equal((await get('/servicios/no-existe.md')).status, 404);
 });

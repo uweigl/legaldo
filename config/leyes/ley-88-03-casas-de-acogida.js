@@ -17,7 +17,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'seguridad',
   summary: {
     es: 'La Ley 88-03 de casas de acogida explicada fácil: refugio seguro para mujeres, niños y adolescentes víctimas de violencia, quién las dirige y cómo pedir ayuda.',
     en: 'Law 88-03 on shelters made simple: a safe refuge for women, children and teenagers facing domestic violence, who runs them and how to ask for help.',
@@ -42,7 +41,6 @@ module.exports = {
         es: 'Es un refugio, un lugar seguro y por un tiempo, para mujeres, niños, niñas y adolescentes que sufren violencia dentro de la familia o en la casa. La ley de 2003 mandó que estas casas existan en todo el territorio nacional.\n\nNo es una cárcel ni un castigo: es una casa para estar a salvo mientras la persona se recupera y busca cómo seguir su vida. Los hijos pueden ir con su mamá.',
         en: 'It is a refuge, a safe place for a period of time, for women, children and teenagers facing violence within the family or at home. The 2003 law required these shelters to exist throughout the country.\n\nIt is not a prison or a punishment: it is a home in which to be safe while the person recovers and works out how to go on with her life. Children can go with their mother.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Para qué sirven?', en: 'What are they for?' },
@@ -57,7 +55,6 @@ module.exports = {
         es: 'El artículo 5 de la ley dice que las casas dependen de la Secretaría de Estado de la Mujer, que hoy es el Ministerio de la Mujer. Las dirige un consejo que preside ese ministerio, con una representante de Salud Pública, una representación de la Procuraduría General de la República, una del organismo rector de los niños, niñas y adolescentes, y una de una organización sin fines de lucro que trabaje ayudando a víctimas.\n\nLa ley las puso así para que haya una relación directa entre las casas y las autoridades que deben prevenir los hechos de sangre. Dos decretos de 2004, el 1467-04 y el 1518-04, aprobaron los reglamentos para aplicar la ley.',
         en: 'Article 5 of the law says the shelters depend on the State Secretariat for Women, today the Ministry of Women. They are run by a council chaired by that ministry, with a representative of Public Health, one of the Attorney General’s Office, one of the governing body for children and adolescents, and one of a non-profit organisation that helps victims.\n\nThe law set them up this way so there is a direct link between the shelters and the authorities that must prevent violent deaths. Two 2004 decrees, 1467-04 and 1518-04, approved the regulations for applying the law.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿A dónde llamo si necesito ayuda?', en: 'Where do I call if I need help?' },
@@ -65,7 +62,6 @@ module.exports = {
         es: 'Si hay una emergencia en este momento, llame al 9-1-1.\n\nEl Ministerio de la Mujer, que es el que tiene a su cargo las casas de acogida, tiene la línea *212: es gratis, confidencial y funciona las 24 horas. La Procuraduría recibe reportes por la Línea Vida, al 809-200-1202.\n\nNo hace falta tener todos los papeles listos para pedir ayuda. Lo primero es estar a salvo usted y sus hijos.',
         en: 'If there is an emergency right now, call 9-1-1.\n\nThe Ministry of Women, which is in charge of the shelters, has the *212 line: it is free, confidential and open 24 hours. The Attorney General’s Office takes reports through Línea Vida, at 809-200-1202.\n\nYou do not need all your papers ready to ask for help. The first thing is for you and your children to be safe.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Lo nuevo en 2026: Puntos VIDA y más apoyo', en: 'New in 2026: Puntos VIDA and more support' },
@@ -80,7 +76,6 @@ module.exports = {
         es: 'La casa de acogida protege. Castigar al agresor y pedir órdenes de protección es otro camino, el de la denuncia ante la fiscalía, que se rige por las leyes de violencia intrafamiliar y por el Código Penal.\n\nLas dos cosas pueden ir juntas: la mujer puede estar a salvo en un refugio mientras su denuncia avanza. Un abogado de Juris, él o ella, puede explicarle los pasos de la denuncia y de la orden de protección.',
         en: 'A shelter protects. Punishing the abuser and seeking protection orders is another path, a complaint to the prosecutor, governed by the domestic violence laws and the Penal Code.\n\nBoth can go together: a woman can be safe in a shelter while her complaint moves forward. A Juris lawyer can explain the steps of the complaint and the protection order.',
       },
-      art: 'justicia',
     },
   ],
   story: {

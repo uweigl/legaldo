@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 675 de 1944 explicada fácil: los tres metros de los linderos, verjas, aceras, solares cercados, casas en peligro y multas por construir sin licencia.',
     en: 'Law 675 of 1944 made simple: the three-metre setbacks, fences, pavements, fenced lots, unsafe buildings and fines for building without a licence.',
@@ -45,7 +44,6 @@ module.exports = {
         es: 'El artículo 13 dice que en los barrios residenciales las edificaciones no pueden levantarse a menos de tres metros de la alineación de la acera, ni a menos de tres metros entre los lados de la casa y los linderos del solar por esos lados. El lindero es la raya que separa su solar del de su vecino.\n\nEl artículo 14 permite casas gemelas y pegadas en barrios obreros, siempre que haya una justificación.\n\nOjo: en algunas calles de Santo Domingo la ley pide distancias mayores, y los ayuntamientos pueden tener sus propias reglas. Antes de echar la zapata, pregunte en la Oficina de Planeamiento Urbano.',
         en: 'Article 13 says that in residential neighbourhoods buildings may not stand less than three metres from the pavement line, nor less than three metres between the sides of the house and the lot\'s boundaries on those sides. The boundary (lindero) is the line between your lot and your neighbour\'s.\n\nArticle 14 allows twin and adjoining houses in workers\' neighbourhoods, as long as there is a justification.\n\nNote: on some streets of Santo Domingo the law asks for larger distances, and town halls may have their own rules. Before pouring the footing, ask at the Urban Planning Office.',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Verjas y cercas: ¿cómo deben ser?', en: 'Fences and walls: what must they be like?' },
@@ -53,7 +51,6 @@ module.exports = {
         es: 'Quien tenga un solar o terreno que da a la calle está obligado a mantenerlo cercado y limpio (artículo 22). Dentro de las zonas urbanas, la cerca puede ser una verja ornamental de bloques, cemento, ladrillo o algo parecido; una verja de madera de 3 pies de alto, según lo que apruebe el ayuntamiento; o una mata viva de arbustos (como el pino o el croton) de no menos de 4 pies, con las plantas a no más de 2 pies una de otra, para que quede tupida.\n\nLas verjas no pueden dañar la línea de las aceras y calles ni la armonía del conjunto, y mejor si dejan ver el jardín de enfrente (artículo 11). En las calles principales que nombra el artículo 16, las verjas tienen que ser de material permanente, no de madera, alambre suelto ni zinc (artículo 23).',
         en: 'Anyone with a lot facing the street must keep it fenced and clean (article 22). Within urban areas the fence may be an ornamental wall of blocks, cement, brick or similar; a wooden fence 3 feet high, as approved by the town hall; or a hedge of shrubs (such as casuarina or croton) of at least 4 feet, with plants no more than 2 feet apart so it grows thick.\n\nFences must not spoil the line of pavements and streets or the harmony of the whole, and should preferably let the front garden be seen (article 11). On the main streets listed in article 16, fences must be of permanent material, not wood, loose wire or zinc (article 23).',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Si quiere dividir un terreno en solares', en: 'If you want to divide land into lots' },
@@ -61,7 +58,6 @@ module.exports = {
         es: 'Quien quiera urbanizar (dividir un terreno en solares con calles) necesita una autorización por escrito del ayuntamiento, pedida por el dueño o su representante (artículo 2). Los planos deben hacerlos ingenieros (artículo 4). Mientras los planos no estén aprobados, no se dan permisos para construir en ese terreno (artículo 5).\n\nCuando se aprueba el proyecto, los terrenos marcados para calles, avenidas y parques pasan a ser del público, sin pago (artículo 6). La ley fija el ancho mínimo de las calles en 14 metros y el de las avenidas en 25 (artículo 7), y la parte pavimentada de las aceras en por lo menos 1.50 metros (artículo 10).\n\nSi le venden un solar en un proyecto sin aprobar, pregunte en el ayuntamiento antes de pagar.',
         en: 'Anyone who wants to urbanise (divide land into lots with streets) needs written authorisation from the town hall, requested by the owner or their representative (article 2). Plans must be drawn by engineers (article 4). Until the plans are approved, no building permits are given on that land (article 5).\n\nOnce the project is approved, land marked for streets, avenues and parks becomes public, without payment (article 6). The law sets the minimum width of streets at 14 metres and of avenues at 25 (article 7), and the paved part of pavements at no less than 1.50 metres (article 10).\n\nIf someone sells you a lot in an unapproved project, ask at the town hall before paying.',
       },
-      art: 'tierra',
     },
     {
       h: { es: 'Casas en peligro, estorbos y lo «lesivo al ornato»', en: 'Unsafe buildings, obstructions and harm to ornament' },
@@ -69,7 +65,6 @@ module.exports = {
         es: 'La ley llama peligro público a toda construcción que amenace la seguridad de quienes viven ahí, los vecinos o quien pase; estorbo público a la que impide el desarrollo de la ciudad; y lesiva al ornato a la que daña la belleza del pueblo (artículo 29).\n\nEl síndico (hoy alcalde) o el jefe del distrito municipal puede declarar un edificio terminado en una de esas situaciones y poner un letrero visible (artículo 30). Luego el ayuntamiento decide qué hay que hacer y en qué plazo, y el caso va al Juzgado de Paz, que puede ordenar las obras y el desalojo. En caso de peligro público, el desalojo es dentro de las 48 horas de notificada la sentencia; en los otros casos, dentro de tres meses.\n\nSi a usted le ponen el letrero, busque ayuda pronto: los plazos de este procedimiento son muy cortos.',
         en: 'The law calls a public danger any building that threatens the safety of its occupants, neighbours or passers-by; a public obstruction one that blocks the development of the town; and harmful to ornament one that spoils the town\'s appearance (article 29).\n\nThe síndico (today the mayor) or the head of the municipal district may declare a finished building to be in one of those situations and put up a visible sign (article 30). The town hall then decides what must be done and by when, and the case goes to the justice of the peace, who may order the works and eviction. For a public danger, eviction is within 48 hours of notice of the judgment; in the other cases, within three months.\n\nIf you get that sign, seek help quickly: the deadlines in this procedure are very short.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: '¿Qué pasa si construyo sin licencia?', en: 'What if I build without a licence?' },
@@ -77,7 +72,6 @@ module.exports = {
         es: 'El artículo 111, que sigue vivo, castiga a quien construye sin la licencia de construcción, o con licencia pero sin seguir los planos aprobados. La pena es multa, prisión o las dos, según la gravedad, y además pagar el doble de los impuestos dejados de pagar y el doble de lo que habrían costado los planos. El juez puede ordenar suspender o demoler la obra, en todo o en parte. Si ordena demoler, el dueño tiene 30 días desde que le notifican la sentencia, y quien ocupe la obra debe salir en los primeros 15 días. Si el dueño no lo hace, las autoridades pueden demoler a su costa.\n\nLas multas de la ley están en pesos de los años cincuenta, pero la demolición duele igual hoy. Además, la Ley 687 de 1982 trae sus propias sanciones.',
         en: 'Article 111, still in force, punishes building without a building licence, or with one but not following the approved plans. The penalty is a fine, imprisonment or both depending on the seriousness, plus paying double the unpaid taxes and double what the plans would have cost. The judge may order the works suspended or demolished, fully or partly. If demolition is ordered, the owner has 30 days from notice of the judgment, and occupants must leave within the first 15 days. If the owner does not act, the authorities may demolish at the owner\'s cost.\n\nThe law\'s fines are in 1950s pesos, but a demolition hurts just as much today. Law 687 of 1982 also has its own sanctions.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Otras reglas del ornato que tocan su casa', en: 'Other ornament rules affecting your home' },

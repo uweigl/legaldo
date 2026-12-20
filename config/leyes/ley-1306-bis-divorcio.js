@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'familia',
   summary: {
     es: 'La Ley 1306-bis de Divorcio explicada fácil: mutuo acuerdo, causas, los hijos, la pensión y el plazo de dos meses para pronunciar el divorcio.',
     en: 'Law 1306-bis, the Dominican Divorce Law, made simple: mutual consent, grounds, children, support and the two-month deadline to register the divorce.',
@@ -59,7 +58,6 @@ module.exports = {
         es: 'El divorcio no borra las obligaciones con los hijos. En un divorcio, la guarda (con quién viven los muchachos) la decide el juez de Primera Instancia en lo civil. Más adelante, si hace falta cambiarla, se va al Tribunal de Niños, Niñas y Adolescentes.\n\nLa pensión que fija una sentencia de divorcio tiene la misma fuerza que la que da un juez de paz o de niños. Si no se paga, la parte interesada puede ir al juzgado de paz para que se aplique la pena por no pagar la manutención que señala el Código de Niños, Niñas y Adolescentes.',
         en: 'Divorce does not erase duties to the children. In a divorce, custody (who the children live with) is decided by the civil Court of First Instance. Later, if it needs to change, you go to the Children and Adolescents Court.\n\nSupport set in a divorce judgment has the same force as support ordered by a justice of the peace or a children’s judge. If it is not paid, the person concerned can go to the justice of the peace court so the penalty for unpaid child support in the Children’s Code is applied.',
       },
-      art: 'ninez',
     },
     {
       h: { es: '¿Y la casa, el motor y lo que compramos juntos?', en: 'And the house, the motorbike and what we bought together?' },
@@ -67,7 +65,6 @@ module.exports = {
         es: 'Si se casaron sin separación de bienes, lo que compraron durante el matrimonio forma una comunidad. Al divorciarse hay que liquidarla, o sea, repartirla. Si no se ponen de acuerdo de otra manera, los bienes se reparten en partes iguales.\n\nJunto con el divorcio se pueden llevar otros asuntos, como la manutención de los hijos y el reparto de los bienes. Por eso conviene hacer una lista completa de todo lo que tienen: la finca, la casa, el motor, las cuentas y también las deudas.',
         en: 'If you married without a separation-of-property agreement, what you bought during the marriage forms a community. On divorce it has to be settled, that is, divided. Unless you agree otherwise, the property is split in equal shares.\n\nOther matters can go along with the divorce, such as child support and dividing the property. That is why it helps to make a full list of everything you own: the farm, the house, the motorbike, the accounts, and the debts too.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Qué es pronunciar el divorcio?', en: 'What does registering the divorce mean?' },
@@ -89,7 +86,6 @@ module.exports = {
         es: 'Si se casaron en la República Dominicana y se divorciaron en el extranjero, la sentencia de afuera también se transcribe en el registro de divorcios del país. Así el acta de matrimonio dominicana deja constancia del divorcio.\n\nLa ley también tiene una regla especial para extranjeros que se divorcian por mutuo consentimiento en el país, con la presencia de uno solo de los esposos. Si alguno de los dos vive fuera, un abogado de Juris puede revisar qué camino le toca.',
         en: 'If you married in the Dominican Republic and divorced abroad, the foreign judgment is also transcribed into the country’s divorce register. That way the Dominican marriage record shows the divorce.\n\nThe law also has a special rule for foreigners who divorce by mutual consent in the country with only one spouse present. If either of you lives abroad, a Juris lawyer can review which road applies to you.',
       },
-      art: 'viaje',
     },
   ],
   story: {

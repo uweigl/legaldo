@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'El Código de Comercio dominicano explicado fácil: qué es un comerciante, los actos de comercio, los libros, el pagaré y qué partes ya no rigen.',
     en: 'The Dominican Commercial Code made simple: who is a merchant, commercial acts, books, promissory notes and which parts no longer apply.',
@@ -48,7 +47,6 @@ module.exports = {
         es: 'Es, dicho fácil, una operación de negocio. El código no da una definición general; en sus artículos 632 y 633 hace una lista de los actos que considera comerciales. Así lo explicó la comisión que preparó un proyecto de código nuevo para el Senado en el año 2000.\n\nEsto importa porque otras leyes se apoyan en esa idea. La Ley 479-08 dice que hay sociedad comercial cuando dos o más personas ponen bienes en común para hacer actos de comercio o explotar una actividad comercial organizada, y repartir ganancias y pérdidas.',
         en: 'Put simply, it is a business transaction. The code gives no general definition; in its articles 632 and 633 it lists the acts it considers commercial. That is how the committee that prepared a draft new code for the Senate in 2000 explained it.\n\nThis matters because other laws rest on that idea. Law 479-08 says there is a commercial company when two or more people put assets together to carry out commercial acts or run an organised commercial activity, and share profits and losses.',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Si me dedico al comercio, ¿qué tengo que hacer?', en: 'If I work in trade, what must I do?' },
@@ -56,7 +54,6 @@ module.exports = {
         es: 'Hoy esas obligaciones están sobre todo en leyes más nuevas. La Ley 3-02 dice que las personas y empresas que se dedican de manera habitual al comercio se inscriben en el Registro Mercantil, que es público y obligatorio y lo llevan las Cámaras de Comercio y Producción. Allí también se certifican los libros de registro de operaciones de los comerciantes.\n\nY el Código Tributario manda llevar los libros obligatorios de contabilidad, en español y anotando las operaciones a medida que pasan, y guardarlos en orden por diez años. Esos libros son su mejor prueba si un día hay un pleito o una revisión de la DGII.',
         en: 'Today those duties are mostly in newer laws. Law 3-02 says that people and businesses regularly engaged in trade register in the Commercial Registry, which is public and mandatory and is kept by the Chambers of Commerce and Production. The merchants\' books of operations are also certified there.\n\nAnd the Tax Code requires keeping the mandatory accounting books, in Spanish and recording transactions as they happen, and storing them in order for ten years. Those books are your best evidence if there is ever a lawsuit or a DGII review.',
       },
-      art: 'impuestos',
     },
     {
       h: { es: '¿Qué partes del código ya no se usan?', en: 'Which parts of the code are no longer used?' },
@@ -71,7 +68,6 @@ module.exports = {
         es: 'Siguen existiendo. Un pagaré a la orden es un papel donde alguien promete pagar una suma en una fecha. Según la comisión del Senado del año 2000, en la ley dominicana el pagaré a la orden se rige por remisión a las reglas que el código escribió para la letra de cambio, que es una orden de pago a un tercero. La Ley 141-15 todavía nombra la letra de cambio, el pagaré a la orden y el cheque como formas de pago. El cheque tiene su propia ley, la 2859 de 1951.\n\nSi va a prestar o cobrar con un pagaré, que un abogado de Juris lo revise antes de firmar: un detalle mal escrito puede complicar el cobro.',
         en: 'They still exist. A promissory note (pagaré a la orden) is a paper in which someone promises to pay a sum on a date. According to the Senate committee of 2000, in Dominican law the promissory note is governed by reference to the rules the code wrote for the bill of exchange, which is an order to pay a third party. Law 141-15 still names the bill of exchange, the promissory note and the cheque as means of payment. Cheques have their own law, Law 2859 of 1951.\n\nIf you are going to lend or collect with a promissory note, have a Juris lawyer review it before signing: one badly written detail can complicate collection.',
       },
-      art: 'dinero',
     },
   ],
   story: {

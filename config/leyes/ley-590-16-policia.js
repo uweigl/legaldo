@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'seguridad',
   summary: {
     es: 'Ley 590-16 de la Policía Nacional explicada fácil: qué puede y qué no puede hacer un agente, el uso de la fuerza, su número visible y cómo quejarse.',
     en: 'Law 590-16 on the National Police made simple: what an officer may and may not do, use of force, the visible ID number and how to complain.',
@@ -43,7 +42,6 @@ module.exports = {
         es: 'Entre sus funciones están: proteger la vida y la integridad de las personas, garantizar que todos puedan ejercer sus derechos, prevenir los delitos, vigilar el tránsito en calles y carreteras e investigar los accidentes, y cuidar edificios y lugares públicos.\n\nLa Policía también investiga los delitos, pero bajo la dirección del Ministerio Público (la fiscalía), como manda la Constitución. Y solo puede hacer detenciones en los casos que la ley permite.',
         en: 'Its functions include protecting people\'s lives and safety, making sure everyone can exercise their rights, preventing crime, overseeing traffic on streets and highways and investigating accidents, and guarding public buildings and places.\n\nThe Police also investigates crimes, but under the direction of the Public Prosecution Service, as the Constitution requires. And it may only make arrests in the cases the law allows.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: '¿Qué principios debe seguir un agente?', en: 'Which principles must an officer follow?' },

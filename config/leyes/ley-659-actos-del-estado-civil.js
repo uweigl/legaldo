@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'familia',
-  art: 'familia',
   summary: {
     es: 'La Ley 659 de 1944 sobre actas del estado civil ya no está vigente: la reemplazó la Ley 4-23. Qué cambió y dónde buscar las reglas de hoy.',
     en: 'Law 659 of 1944 on civil status records is no longer in force: Law 4-23 replaced it. What changed and where to find today’s rules.',
@@ -46,7 +45,6 @@ module.exports = {
         es: 'El Congreso explicó que la Ley 659, por lo vieja, ya no respondía a la forma de llevar el registro civil de hoy y que hacía falta una reforma completa que usara las nuevas tecnologías. También quiso recoger en una sola ley los avances del Congreso, del Tribunal Constitucional, de la Suprema Corte, de la Junta Central Electoral y del Tribunal Superior Electoral.\n\nPor eso la Ley 4-23 habla de un registro civil único y electrónico, con un número único de identidad para cada persona.',
         en: 'Congress explained that Law 659, being so old, no longer fitted the way the civil register is kept today and that a full reform using new technology was needed. It also wanted to gather in one law the advances made by Congress, the Constitutional Court, the Supreme Court, the electoral board (JCE) and the electoral court (TSE).\n\nThat is why Law 4-23 speaks of a single electronic civil register, with a unique identity number for each person.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Mis actas viejas siguen sirviendo?', en: 'Are my old records still good?' },

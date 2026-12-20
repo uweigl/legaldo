@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'salud',
-  art: 'salud',
   summary: {
     es: 'La Ley 135-11 de VIH y SIDA explicada fácil: la prueba es voluntaria y secreta, nadie lo puede botar del trabajo por el VIH y tiene derecho a tratamiento.',
     en: 'Law 135-11 on HIV and AIDS made simple: testing is voluntary and confidential, nobody can fire you for HIV and you have a right to treatment.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'Un patrón no le puede pedir la prueba del VIH para contratarlo, para dejarlo en el puesto ni para subirlo de puesto. Exigirla en una empresa privada se castiga con una multa de 25 a 50 salarios mínimos.\n\nSi a usted lo despiden o le hacen desahucio (le terminan el contrato) por tener VIH, la ley dice que eso es nulo, o sea, que no vale. Un despido por VIH se castiga con una multa de no menos de 100 salarios mínimos; usted puede volver al trabajo si quiere, y además le pagan un año de salario mínimo. También tiene derecho a pedir un cambio de ambiente de trabajo si su salud lo necesita.',
         en: 'An employer may not ask for an HIV test to hire you, to keep you in your job or to promote you. Demanding it in a private company is punished with a fine of 25 to 50 minimum wages.\n\nIf you are dismissed or given notice (your contract ended) because you have HIV, the law says it is null, that is, it does not count. A dismissal because of HIV is punished with a fine of no less than 100 minimum wages; you can return to work if you want, and you are also paid one year of minimum wage. You also have the right to ask for a change of work environment if your health requires it.',
       },
-      art: 'trabajo',
     },
     {
       h: { es: 'Nadie lo puede discriminar', en: 'Nobody may discriminate against you' },
@@ -60,7 +58,6 @@ module.exports = {
         es: 'La ley vale para todo el que vive en el país, sin importar quién sea, y protege también a los extranjeros. Nadie puede ser discriminado por tener VIH: ni en la escuela, ni en el hospital, ni en el barrio. Las escuelas no pueden exigir la prueba, y a una persona con VIH no se le puede aislar.\n\nUn centro de salud o un médico que niegue la atención a alguien por tener VIH puede ser multado. Una persona o una empresa que discrimine también. Si le pasa, usted tiene derecho a ir a la justicia, y esos juicios se hacen a puertas cerradas para cuidar su privacidad.',
         en: 'The law covers everyone living in the country, whoever they are, and also protects foreigners. Nobody may be discriminated against for having HIV: not at school, not in hospital, not in the neighbourhood. Schools may not require the test, and a person with HIV may not be isolated.\n\nA health centre or doctor who refuses care to someone because of HIV can be fined. So can a person or a company that discriminates. If it happens to you, you have the right to go to court, and those trials are held behind closed doors to protect your privacy.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Tratamiento y prevención', en: 'Treatment and prevention' },
@@ -68,7 +65,6 @@ module.exports = {
         es: 'La persona con VIH tiene derecho a una atención completa, incluidos los antirretrovirales, que son las medicinas que mantienen el virus bajo control. La ley dice que el Estado los suministra.\n\nSi usted tuvo un accidente con sangre o sufrió una violación, existe la profilaxis post exposición: un tratamiento para evitar el contagio, que la ley manda dar dentro de 48 horas. No espere: vaya a un centro de salud de inmediato. La ley también pide condones disponibles, por ejemplo dos por cama en hoteles y moteles.',
         en: 'A person with HIV has the right to full care, including antiretrovirals, the medicines that keep the virus under control. The law says the State supplies them.\n\nIf you had an accident involving blood or suffered a rape, there is post-exposure prophylaxis: a treatment to prevent infection, which the law requires to be given within 48 hours. Do not wait: go to a health centre at once. The law also requires condoms to be available, for example two per bed in hotels and motels.',
       },
-      art: 'salud',
     },
     {
       h: { es: 'Las obligaciones de quien vive con el virus', en: 'The duties of a person living with the virus' },

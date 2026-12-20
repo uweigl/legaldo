@@ -6,7 +6,7 @@
    const fmtDate = (d) => { try { return new Intl.DateTimeFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch { return d; } }; %>
 <article class="wrap narrow section lw-law">
   <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a><% if (topic) { %> · <a href="/leyes#<%= law.topic %>"><%= L(topic) %></a><% } %></p>
-  <img class="lw-hero" src="/img/leyes/<%= law.art %>.svg" alt="" width="480" height="300" decoding="async">
+  <img class="lw-hero" src="/img/leyes/<%= law.id %>.webp" alt="" width="480" height="300" decoding="async">
   <p class="eyebrow"><% if (law.kind === 'ley' && law.number) { %><%= name %> · <%= tr('explicada fácil', 'explained simply', 'einfach erklärt') %><% } else { %><%= tr('Explicado fácil', 'Explained simply', 'Einfach erklärt') %><% } %></p>
   <h1><%= both || law.kind !== 'ley' ? L(law.short) : name %></h1>
   <p class="lw-status lw-<%= st.code %>"><%= stName %></p><% if (st.note && L(st.note)) { %><p class="hint lw-note"><%= L(st.note) %></p><% } %>
@@ -22,8 +22,7 @@
   <% if (law.parts.length > 3) { %><nav class="lw-toc" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><p><strong><%= tr('En esta página', 'On this page', 'Auf dieser Seite') %></strong></p><ol><% law.parts.forEach((p, i) => { %><li><a href="#p<%= i + 1 %>"><%= L(p.h) %></a></li><% }) %><% if (law.history && law.history.length) { %><li><a href="#historia"><%= tr('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes') %></a></li><% } %><% if (law.quiz && law.quiz.length) { %><li><a href="#pruebe"><%= tr('¿Usted sabe? Pruébese', 'Do you know? Try yourself', 'Wissen Sie es? Probieren Sie es') %></a></li><% } %><% if (law.faq.length) { %><li><a href="#preguntas"><%= tr('Preguntas de la gente', 'What people ask', 'Was Menschen fragen') %></a></li><% } %></ol></nav><% } %>
 
   <% law.parts.forEach((p, i) => { %>
-  <section class="lw-part<%= p.art ? ' lw-has-art' : '' %>" id="p<%= i + 1 %>">
-    <% if (p.art) { %><img class="lw-mini" src="/img/leyes/<%= p.art %>.svg" alt="" width="480" height="300" loading="lazy" decoding="async"><% } %>
+  <section class="lw-part" id="p<%= i + 1 %>">
     <h2><%= L(p.h) %></h2>
     <% paras(p.p).forEach((x) => { %><p><%= x %></p><% }) %>
   </section>

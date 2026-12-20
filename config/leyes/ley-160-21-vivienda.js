@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 160-21 del Ministerio de Vivienda (MIVHED) explicada fácil: licencia de construcción, inspecciones, normas técnicas y vivienda digna.',
     en: 'Law 160-21 on the Housing Ministry (MIVHED) made simple: building permits, inspections, technical codes and decent housing.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'La ley le da al MIVHED la tarea de emitir las licencias para construir edificaciones públicas y privadas. Dentro del ministerio, el Viceministerio de Normas, Reglamentaciones y Tramitaciones recibe y revisa los proyectos (los planos y papeles de la obra) para aprobarlos y dar la licencia y los permisos. La ley también le pide montar una ventanilla única, para que usted no tenga que andar de oficina en oficina.\n\nLa ley no dice que las casas pequeñas queden fuera: habla de edificaciones públicas y privadas en general. Los detalles de cada trámite están en reglamentos y en las reglas del propio ministerio, así que antes de echar la primera zapata pregunte qué le toca a su obra.',
         en: 'The law gives MIVHED the job of issuing licences to build public and private buildings. Inside the ministry, the Vice-Ministry of Standards, Regulations and Procedures receives and reviews projects (the plans and papers for the works) to approve them and grant the licence and permits. The law also asks it to set up a one-stop window so you do not have to go from office to office.\n\nThe law does not say small houses are left out: it speaks of public and private buildings in general. The details of each procedure are in regulations and in the ministry\'s own rules, so before pouring the first footing ask what applies to your works.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Y el ayuntamiento qué pinta?', en: 'And what does the town hall do?' },
@@ -52,7 +50,6 @@ module.exports = {
         es: 'Mucho. La misma ley dice que el MIVHED no se encarga de los proyectos de urbanización (cuando se divide un terreno en solares con calles) ni de los permisos de uso de suelo (el papel que dice si en ese lugar se puede construir una casa, un negocio o una fábrica). Esas dos cosas siguen con los ayuntamientos, según la Ley 176-07 de los municipios y otras leyes.\n\nEn la práctica, para construir usted tiene que hablar con los dos: el ayuntamiento, por el uso de suelo, y el MIVHED, por la licencia de construcción. La ley le pide al ministerio definir los pasos para tramitar licencias junto con los gobiernos locales. Según el proyecto, también pueden hacer falta permisos de Medio Ambiente o, en zonas turísticas, de Turismo.',
         en: 'A lot. The same law says MIVHED does not handle urbanisation projects (dividing land into lots with streets) or land-use permits (the paper saying whether a house, shop or factory may be built in that place). Those two stay with the town halls, under Law 176-07 on municipalities and other laws.\n\nIn practice, to build you must deal with both: the town hall for land use, and MIVHED for the building licence. The law asks the ministry to define the steps for licences together with local governments. Depending on the project, permits from the Environment Ministry or, in tourist areas, from the Tourism Ministry may also be needed.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Quién revisa que la obra esté bien hecha?', en: 'Who checks that the works are done properly?' },
@@ -60,7 +57,6 @@ module.exports = {
         es: 'El Viceministerio de Construcción tiene que inspeccionar las obras para que se hagan según los reglamentos técnicos, las especificaciones y los planos aprobados. También investiga las denuncias por violar las normas de construcción y revisa los diseños y cálculos técnicos de viviendas y edificios, públicos y privados. Además debe verificar que las edificaciones cumplan las reglas de medio ambiente.\n\nSi a su lado están levantando un edificio que usted cree peligroso, o sin licencia, esa es una de las puertas donde se puede quejar. Y si usted es quien construye, una buena noticia: la ley manda a ese viceministerio a dar asistencia técnica a la construcción asistida y progresiva (la casa que se va haciendo por etapas) a quien la pida.',
         en: 'The Vice-Ministry of Construction must inspect works so they follow the technical regulations, specifications and approved plans. It also investigates complaints about breaches of building rules and reviews the designs and technical calculations of homes and buildings, public and private. It must also check that buildings meet environmental rules.\n\nIf next door someone is putting up a building you think is dangerous, or has no licence, this is one of the doors where you can complain. And if you are the one building, good news: the law tells that vice-ministry to give technical help with assisted and progressive building (the house built in stages) to anyone who asks.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Las reglas técnicas: el CONARTED y el Código de Construcción', en: 'The technical rules: CONARTED and the Building Code' },
@@ -68,7 +64,6 @@ module.exports = {
         es: 'La ley creó el Consejo Nacional de Regulaciones Técnicas para Edificaciones (CONARTED). Depende del MIVHED. Su trabajo es discutir y aprobar las reglas técnicas de ingeniería y arquitectura para construir. La ley dice que un reglamento técnico es un grupo de reglas que hay que cumplir. Están basadas en la ciencia, la técnica y la experiencia. O sea: no son consejos, son reglas.\n\nCon ese sistema, el MIVHED hizo oficial en 2026 el Código de Construcción de la República Dominicana. Lo hizo con la Resolución 007-2026 del 10 de abril de 2026, después de que lo aprobó el CONARTED. Tiene cinco tomos. Cubren, entre otras cosas, la seguridad de la estructura, las cargas, el diseño contra terremotos (sísmico), los cimientos y las instalaciones de agua, luz y mecánicas.',
         en: 'The law created the National Council for Technical Building Regulations (CONARTED). It comes under the MIVHED. Its job is to discuss and approve the technical engineering and architecture rules for building. The law says a technical regulation is a set of rules that must be followed. They are based on science, technology and experience. In other words: they are not advice, they are rules.\n\nWith that system, the MIVHED made the Building Code of the Dominican Republic official in 2026. It did so with Resolution 007-2026 of 10 April 2026, after CONARTED approved it. It has five volumes. They cover, among other things, structural safety, loads, earthquake (seismic) design, foundations and water, electrical and mechanical installations.',
       },
-      art: 'ideas',
     },
     {
       h: { es: 'Maestros constructores, supervisores y gestores: quién puede firmar', en: 'Master builders, supervisors and agents: who may sign' },
@@ -83,7 +78,6 @@ module.exports = {
         es: 'La ley dice que una vivienda es digna cuando cumple siete cosas: seguridad en la tenencia (que usted esté protegido por la ley, sea dueño, inquilino o de otra forma); servicios como agua potable, luz, baño, drenaje y recogida de basura; un costo que no le impida cubrir lo demás; que sea habitable, que proteja del frío, la lluvia, el calor y de riesgos de la estructura; que sea asequible; que esté en un lugar con acceso a trabajo, salud y escuelas, y no en sitios contaminados; y que respete la cultura de la gente.\n\nTambién reconoce varios tipos: de bajo costo, media, sostenible, social y la vivienda progresiva, que empieza con un núcleo donde se puede vivir y va creciendo con la familia.',
         en: 'The law says a home is decent when it meets seven points: secure tenure (you are legally protected, whether owner, tenant or otherwise); services such as drinking water, electricity, a bathroom, drainage and rubbish collection; a cost that does not stop you covering other needs; habitability, protecting from cold, rain, heat and structural risks; affordability; a location with access to work, health care and schools, not in contaminated places; and respect for people\'s culture.\n\nIt also recognises several types: low-cost, middle, sustainable, social and progressive housing, which starts with a liveable core and grows with the family.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Qué pasó con el INVI y la OISOE?', en: 'What happened to INVI and OISOE?' },

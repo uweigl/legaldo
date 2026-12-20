@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'justicia',
   summary: {
     es: 'La Ley 13-07 explicada fácil: cómo demandar al Estado o a un ayuntamiento, el plazo de 30 días, el Tribunal Superior Administrativo y las medidas cautelares.',
     en: 'Law 13-07 made simple: how to sue the State or a town council, the 30-day deadline, the administrative court and interim measures.',
@@ -58,7 +57,6 @@ module.exports = {
         es: 'Para no obligar a todo el mundo a viajar a la capital, la ley dice que los pleitos entre las personas y los municipios los ve el juzgado de primera instancia de su lugar, en sus funciones civiles, en una sola instancia. Eso aplica en todo el país menos en el Distrito Nacional y la provincia Santo Domingo, donde va al tribunal administrativo.\n\nAhí entran también las demandas por daños contra el municipio y sus funcionarios, y la vía de hecho del ayuntamiento. Quedan fuera los casos por accidentes con vehículos de motor.',
         en: 'So that not everyone has to travel to the capital, the law says disputes between people and municipalities are heard by the local court of first instance, acting in civil matters, in a single instance. That applies everywhere except the Distrito Nacional and Santo Domingo province, where they go to the administrative court.\n\nThis also covers damages claims against the municipality and its officials, and unlawful de facto action by the council. Cases arising from motor vehicle accidents are excluded.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿Cuánto tiempo tengo para demandar?', en: 'How long do I have to sue?' },

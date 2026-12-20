@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'datos',
   summary: {
     es: 'La Ley 8-92 de la cédula explicada fácil: por qué la cédula sirve para votar e identificarse, quién la saca, cuándo se renueva y qué ley la rige hoy.',
     en: 'Law 8-92 on the cédula made simple: why one card is both ID and voter card, who gets it, when it is renewed and which law governs it today.',
@@ -46,7 +45,6 @@ module.exports = {
         es: 'Hizo tres cosas grandes. Primero, la oficina de la cédula y las oficialías del estado civil (donde se declaran los nacimientos) pasaron a depender de la JCE, que nombra a su personal.\n\nSegundo, la JCE juntó la cédula de identidad personal y el carné electoral en un solo documento: la Cédula de Identidad y Electoral, la que usted usa para todo y para votar.\n\nTercero, mandó que el número de la cédula fuera el mismo número en el pasaporte, la licencia de conducir, el registro de contribuyente y el seguro social. Por eso su cédula es su número para casi todo.',
         en: 'It did three big things. First, the cédula office and the civil registry offices (where births are registered) were placed under the JCE, which appoints their staff.\n\nSecond, the JCE merged the personal identity card and the voter card into one document: the Cédula de Identidad y Electoral, the one you use for everything, including voting.\n\nThird, it required the cédula number to be the same number on the passport, driving licence, taxpayer registration and social security. That is why your cédula is your number for almost everything.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Quién saca la cédula y qué se lleva?', en: 'Who gets a cédula and what do you bring?' },
@@ -68,7 +66,6 @@ module.exports = {
         es: 'En abril de 2026 la JCE empezó a cambiar las cédulas por una nueva, de policarbonato y con chip, en más de 190 centros del país. Para cambiarla se lleva la cédula vigente o vencida, y el acta de nacimiento si es la primera vez. Los menores van con el papá, la mamá o el tutor.\n\nLa nueva cédula dura según la edad: hasta los 18 años para quien la saca a los 16 o 17; 12 años de 18 a 35; 16 años de 36 a 60; y 20 años desde los 61. Según el calendario que anunció la JCE, la cédula vieja deja de valer dentro del país el 31 de marzo de 2027. Revise su turno en la JCE, porque va por fecha.',
         en: 'In April 2026 the JCE began replacing cédulas with a new one, made of polycarbonate with a chip, at more than 190 centres in the country. To change it you bring your current or expired cédula, and your birth certificate if it is the first time. Minors go with their father, mother or guardian.\n\nThe new cédula lasts according to age: until 18 for those who get it at 16 or 17; 12 years from 18 to 35; 16 years from 36 to 60; and 20 years from 61. Under the schedule the JCE announced, the old cédula stops being valid in the country on 31 March 2027. Check your turn with the JCE, as it goes by date.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Para qué me piden la cédula?', en: 'What do I need the cédula for?' },
@@ -83,7 +80,6 @@ module.exports = {
         es: 'La Ley 8-92 también dijo que las declaraciones de nacimiento, de reconocimiento de un hijo y de defunción son gratis, y que también es gratis el acta de nacimiento que se pide para la escuela o para sacar o renovar la cédula.\n\nHoy la Ley 4-23 de Actos del Estado Civil confirma que todo nacimiento ocurrido en el país se registra sin costo. Si a usted le falta el acta o la cédula tiene un error, empiece por la oficialía o el centro de cedulación de su municipio.',
         en: 'Law 8-92 also said that registering a birth, the recognition of a child and a death is free, and so is the birth certificate requested for school or to get or renew the cédula.\n\nToday Law 4-23 on Civil Status Records confirms that every birth in the country is registered free of charge. If you lack a birth certificate or your cédula has a mistake, start at your municipality’s registry office or cédula centre.',
       },
-      art: 'familia',
     },
   ],
   story: {

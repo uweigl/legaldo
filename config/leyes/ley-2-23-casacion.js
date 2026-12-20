@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 2-23 de casación explicada fácil: qué es ir a la Suprema Corte, contra qué sentencias se puede, el plazo de 20 días hábiles y los costos.',
     en: 'Law 2-23 on cassation made simple: what taking a case to the Supreme Court means, which judgments qualify, the 20-working-day deadline and the costs.',
@@ -64,7 +63,6 @@ module.exports = {
         es: 'Veinte días hábiles, contados desde que le notifican la sentencia, salvo que otra ley diga otro plazo. En los referimientos y en el embargo inmobiliario el plazo es de diez días hábiles. Los plazos se cuentan siempre en días hábiles (los días en que trabaja la secretaría de la Suprema Corte) y con aumento por la distancia.\n\nOjo: la notificación de la sentencia pone a correr el plazo para las dos partes, la que notifica y la notificada. Si se le pasa el plazo, la puerta se cierra.',
         en: 'Twenty working days from when you are served with the judgment, unless another law sets a different period. For urgent rulings ("referimientos") and property foreclosures the period is ten working days. Periods are always counted in working days (days the Supreme Court registry is open), extended for distance.\n\nNote: serving the judgment starts the clock for both sides, the one serving and the one served. Miss the deadline and the door closes.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Cómo se pone el recurso?', en: 'How is the appeal filed?' },

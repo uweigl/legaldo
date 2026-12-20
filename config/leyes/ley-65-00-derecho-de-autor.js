@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'ideas',
   summary: {
     es: 'La Ley 65-00 de Derecho de Autor explicada fácil: quién es dueño de una canción, una foto o un programa, cuánto dura y qué hacer en ONDA.',
     en: 'Law 65-00 on copyright, made simple: who owns a song, a photo or a program, how long it lasts and what to do at ONDA.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'No. El derecho de autor nace en el momento en que usted crea la obra (artículo 3). Los registros que da la ley sirven para dar publicidad y más seguridad, pero no hacerlos no le quita sus derechos.\n\nAun así, registrar en la ONDA es una buena prueba si un día hay una pelea sobre quién la hizo primero. El registro es voluntario (artículo 150), y la ONDA registra libros, canciones, fotografías, programas de computadora, diseños, planos y muchas otras obras.\n\nSolo una persona de carne y hueso puede ser autora. Una empresa puede ser titular de los derechos, por ejemplo porque se los cedieron, pero no es "autora" (artículo 5).',
         en: 'No. Copyright arises the moment you create the work (article 3). The registrations the law provides give publicity and more certainty, but skipping them does not take away your rights.\n\nEven so, registering with ONDA is good evidence if one day there is a dispute about who made it first. Registration is voluntary (article 150), and ONDA registers books, songs, photographs, computer programs, designs, plans and many other works.\n\nOnly a flesh-and-blood person can be an author. A company can hold the rights, for example because they were assigned to it, but it is not the "author" (article 5).',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Qué derechos tiene el autor?', en: 'What rights does the author have?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'Poner música para que la oigan los clientes es "comunicar la obra al público", y eso necesita autorización. La ley incluye expresamente poner en un lugar abierto al público lo que suena por radio o televisión (artículo 19).\n\nEn la práctica, esa autorización la dan las sociedades de gestión colectiva, que son asociaciones que cobran en nombre de autores, artistas y productores. Pueden fijar tarifas, que la ONDA debe aprobar y que deben publicarse (artículo 164). Las tarifas deben ser proporcionales a lo que el negocio gana con la música, aunque en algunos casos pueden ser una suma fija (artículo 165).\n\nQuien usa ese repertorio sin licencia debe pagar, como indemnización, un recargo del 50 % sobre la tarifa por todo el tiempo de uso (artículo 164).',
         en: 'Playing music for customers to hear is "communicating the work to the public", and that requires authorisation. The law expressly includes playing what comes over the radio or TV in a place open to the public (article 19).\n\nIn practice, that authorisation comes from collective management societies, associations that collect on behalf of authors, performers and producers. They may set tariffs, which ONDA must approve and which must be published (article 164). Tariffs must be proportional to what the business earns from the music, though in some cases they can be a fixed sum (article 165).\n\nAnyone who uses that repertoire without a licence must pay, as compensation, a 50% surcharge on the tariff for the whole period of use (article 164).',
       },
-      art: 'negocio',
     },
     {
       h: { es: '¿Cuánto tiempo dura el derecho?', en: 'How long does copyright last?' },
@@ -81,7 +78,6 @@ module.exports = {
         es: 'La ley tiene excepciones, pero se leen de forma estricta y no pueden dañar la explotación normal de la obra (artículo 30). Por ejemplo:\n\nCitar a un autor copiando lo necesario, siempre que diga el nombre del autor y de la obra (artículo 31).\n\nHacer una sola copia de una obra literaria o científica para uso personal y sin fines de lucro (artículo 37).\n\nPintar, dibujar o fotografiar para uso personal las obras que están fijas en calles y plazas (artículo 39).\n\nFuera de esas excepciones, copiar, vender o difundir obras ajenas sin permiso puede ser delito, con prisión de seis meses a tres años y multa de cincuenta a mil salarios mínimos (artículo 169).',
         en: 'The law has exceptions, but they are read strictly and cannot harm the normal exploitation of the work (article 30). For example:\n\nQuoting an author, copying what is needed, as long as you name the author and the work (article 31).\n\nMaking a single copy of a literary or scientific work for personal use and not for profit (article 37).\n\nPainting, drawing or photographing, for personal use, works permanently placed in streets and squares (article 39).\n\nOutside those exceptions, copying, selling or spreading other people\'s works without permission can be a crime, with six months to three years in prison and a fine of fifty to one thousand minimum wages (article 169).',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿A dónde voy?', en: 'Where do I go?' },

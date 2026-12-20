@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DIR = path.join(__dirname, '..', 'config', 'leyes');
-const { TOPICS, ART } = require(path.join(DIR, 'index.js'));
+const { TOPICS } = require(path.join(DIR, 'index.js'));
 const services = require('../config/services');
 
 const files = process.argv.slice(2).length
@@ -45,11 +45,12 @@ function check(file) {
     if (!l.status || !['vigente', 'modificada', 'derogada'].includes(l.status.code)) err('status.code: vigente | modificada | derogada');
     else if (l.status.note !== null) pair(l.status.note, 'status.note');
     if (!TOPICS[l.topic]) err(`topic "${l.topic}": one of ${Object.keys(TOPICS).join(', ')}`);
-    if (!ART.includes(l.art)) err(`art "${l.art}": one of ${ART.join(', ')}`);
+    if (!fs.existsSync(path.join(__dirname, '..', 'public', 'img', 'leyes', base + '.webp'))) err(`its picture public/img/leyes/${base}.webp: add a scene in scripts/law-art/ and run node scripts/law-art.js ${base}`);
+    if (l.art !== undefined) err('art: each law has its own picture now (public/img/leyes/<id>.webp); remove the field');
     pair(l.summary, 'summary', 160);
     pair(l.intro, 'intro', 700);
     if (!Array.isArray(l.parts) || l.parts.length < 4 || l.parts.length > 10) err('parts: 4–10 sections');
-    else l.parts.forEach((p, i) => { pair(p.h, `parts[${i}].h`, 90); pair(p.p, `parts[${i}].p`, 1600); if (p.art !== undefined && !ART.includes(p.art)) err(`parts[${i}].art "${p.art}"`); });
+    else l.parts.forEach((p, i) => { pair(p.h, `parts[${i}].h`, 90); pair(p.p, `parts[${i}].p`, 1600); if (p.art !== undefined) err(`parts[${i}].art: section drawings were removed`); });
     // What the law gives a person and what it asks of them, in a line each (the top of the page; also the spine of a
     // short video). rights: 2–6 lines; duties: 0–6 (some laws ask nothing of a person directly).
     {

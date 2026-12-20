@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'salud',
-  art: 'salud',
   summary: {
     es: 'La Ley 5-13 de discapacidad explicada fácil: CONADIS, certificado, cuota de empleo, vivienda, exenciones, parqueos y accesibilidad.',
     en: 'Law 5-13 on disability rights made simple: CONADIS, certificate, job quota, housing, tax exemptions, parking and accessibility.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'La ley pone una cuota de empleo, que es una parte fija de los puestos. En el sector público, por lo menos el 5 % de los empleados deben ser personas con discapacidad. En las empresas privadas, el 2 %.\n\nSi el jefe de una institución o de una empresa no cumple esa cuota, la ley le pone una multa de 5 a 20 salarios mínimos. Tener una discapacidad no es razón para dejarlo fuera de un trabajo que usted puede hacer. Si lo tratan distinto en el trabajo por su discapacidad, un abogado de Juris puede orientarle.',
         en: 'The law sets an employment quota, a fixed share of the jobs. In the public sector, at least 5% of employees must be persons with disabilities. In private companies, 2%.\n\nIf the head of a public body or a company does not meet that quota, the law sets a fine of 5 to 20 minimum wages. Having a disability is no reason to keep you out of a job you can do. If you are treated differently at work because of your disability, a Juris lawyer can advise you.',
       },
-      art: 'trabajo',
     },
     {
       h: { es: 'Vivienda y estudios', en: 'Housing and education' },
@@ -60,7 +58,6 @@ module.exports = {
         es: 'En los proyectos de vivienda del Estado, por lo menos el 8 % de las casas o apartamentos deben ir a personas con discapacidad, y no se les cobra el inicial. En los proyectos privados la meta es el 2 %.\n\nEn los estudios, las universidades y los colegios privados deben dar becas que sumen el 1 % de su matrícula, o sea, de sus estudiantes inscritos, a personas con discapacidad. La idea es que nadie se quede sin estudiar porque la escuela o el bolsillo no se lo permiten.',
         en: 'In State housing projects, at least 8% of the houses or flats must go to persons with disabilities, and they are not charged the down payment. In private projects the target is 2%.\n\nIn education, private universities and schools must give scholarships equal to 1% of their enrolment, that is, of their registered students, to persons with disabilities. The idea is that nobody misses out on studying because the school or the wallet will not allow it.',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Exenciones: menos impuestos en lo que usted necesita', en: 'Exemptions: less tax on what you need' },
@@ -68,7 +65,6 @@ module.exports = {
         es: 'Una exención es cuando el Estado no le cobra un impuesto. La ley exonera los equipos y aparatos que una persona con discapacidad necesita. También permite traer un vehículo exento cada cinco años, sin acumular el derecho si no lo usa. Ese vehículo tampoco paga los impuestos de placa y de revista.\n\nAdemás, la ley quita el impuesto en la compra o traspaso de un inmueble para la persona con discapacidad. Estas solicitudes se hacen a través del CONADIS. Lleve su certificado y pregunte allí qué papeles le piden.',
         en: 'An exemption is when the State does not charge you a tax. The law exempts the equipment and devices a person with a disability needs. It also allows one tax-free vehicle every five years, without piling up the right if it is not used. That vehicle also does not pay the plate and inspection (revista) taxes.\n\nThe law also removes the tax on buying or transferring a property for the person with a disability. These requests go through CONADIS. Take your certificate and ask there which papers they need.',
       },
-      art: 'impuestos',
     },
     {
       h: { es: 'Calles, edificios, guaguas y parqueos', en: 'Streets, buildings, buses and parking' },
@@ -76,7 +72,6 @@ module.exports = {
         es: 'La ley pide que los edificios y lugares públicos sean accesibles, o sea, que una persona en silla de ruedas o con otra discapacidad pueda entrar y moverse. Los semáforos deben tener señales de sonido, y los teatros y cines deben guardar el 2 % de sus asientos para sillas de ruedas. El CONADIS debe buscar transporte público adaptado.\n\nUna obra que no cumpla las reglas de accesibilidad se cierra, y si sigue después del cierre paga el 20 % de lo que costaba. Y quien se parquea en un espacio para personas con discapacidad paga una multa del 15 % de un salario mínimo, que pone la autoridad de tránsito.',
         en: 'The law requires buildings and public places to be accessible, meaning a person in a wheelchair or with another disability can get in and move around. Traffic lights must have sound signals, and theatres and cinemas must keep 2% of their seats for wheelchairs. CONADIS must seek adapted public transport.\n\nBuilding work that ignores the accessibility rules is closed, and if it continues after closure it pays 20% of its budgeted value. And anyone who parks in a space for persons with disabilities pays a fine of 15% of a minimum wage, imposed by the traffic authority.',
       },
-      art: 'transito',
     },
     {
       h: { es: 'La familia y la ayuda legal', en: 'Family and legal help' },
@@ -84,7 +79,6 @@ module.exports = {
         es: 'La ley también habla de la familia: tiene deberes de cuidado y apoyo con su pariente con discapacidad. Una familia que discrimine a su pariente con discapacidad puede ser denunciada ante la procuraduría fiscal, que es la oficina del Ministerio Público.\n\nEn los tribunales, la persona sorda tiene derecho a un intérprete de lengua de señas. La ley crea dentro del CONADIS un departamento de asistencia legal. Y también crea un fondo nacional, el FONADIS, para apoyar estos programas.',
         en: 'The law also speaks about the family: it has duties of care and support towards its relative with a disability. A family that discriminates against its relative with a disability can be reported to the procuraduría fiscal, the public prosecutor\'s office.\n\nIn court, a deaf person has the right to a sign-language interpreter. The law creates a legal assistance department within CONADIS. It also creates a national fund, FONADIS, to support these programmes.',
       },
-      art: 'familia',
     },
   ],
   story: {

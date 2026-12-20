@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'dinero',
   summary: {
     es: 'La Ley 141-15 de reestructuración explicada fácil: qué hacer si su negocio no puede pagar sus deudas, cómo se negocia un plan y cuándo se liquida.',
     en: 'Law 141-15 on restructuring, made simple: what to do if your business cannot pay its debts, how a payment plan is negotiated, and when it is wound up.',
@@ -59,7 +58,6 @@ module.exports = {
         es: 'Cuando se pide la reestructuración, y hasta que se apruebe un plan o se pase a liquidación, se suspenden, con algunas excepciones (artículo 54):\n\nLas demandas por dinero contra el deudor.\n\nLos embargos, desalojos y otras ejecuciones de los acreedores.\n\nLos intereses y las penalidades de los contratos.\n\nLos pagos de deudas viejas, de antes de la solicitud.\n\nEl cobro forzoso de créditos fiscales.\n\nPero no se detienen la pensión de alimentos de los hijos, los pagos a los trabajadores ni los pagos indispensables para seguir operando (artículo 55). Y las empresas de servicios públicos, como la luz y el agua, no pueden cortarle el servicio por este proceso (artículo 58).',
         en: 'Once restructuring is requested, and until a plan is approved or the case moves to liquidation, the following are suspended, with some exceptions (article 54):\n\nLawsuits for money against the debtor.\n\nSeizures, evictions and other enforcement by creditors.\n\nInterest and contractual penalties.\n\nPayments of old debts, from before the request.\n\nForced collection of tax debts.\n\nBut child support, payments to workers and payments essential to keep operating do not stop (article 55). And public utility companies, such as electricity and water, cannot cut off service because of this process (article 58).',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Quién es quién en el proceso?', en: 'Who is who in the process?' },
@@ -67,7 +65,6 @@ module.exports = {
         es: 'El caso lo lleva un tribunal especial de reestructuración y liquidación del domicilio del deudor (artículos 22 y 23). Mientras esos tribunales no estuvieran creados, la ley mandó que los casos los conocieran los juzgados civiles del Distrito Nacional y de Santiago (artículo 236). Un abogado de Juris puede confirmar qué tribunal le toca hoy.\n\nEl tribunal nombra ayudantes, que deben ser personas físicas (artículo 7):\n\nEl verificador, que revisa las cuentas del negocio y le informa al tribunal.\n\nEl conciliador, que guía la negociación entre el deudor y sus acreedores.\n\nEl liquidador, si al final hay que vender los bienes.\n\nLos acreedores pueden tener un asesor, y los trabajadores también (artículos 15 y 20).',
         en: 'The case is heard by a special restructuring and liquidation court of the debtor\'s domicile (articles 22 and 23). Until those courts were set up, the law sent cases to the civil courts of the National District and Santiago (article 236). A Juris lawyer can confirm which court handles your case today.\n\nThe court appoints officers, who must be individuals (article 7):\n\nThe verifier, who reviews the business\'s accounts and reports to the court.\n\nThe conciliator, who guides the negotiation between the debtor and its creditors.\n\nThe liquidator, if in the end the assets must be sold.\n\nCreditors may have an adviser, and so may workers (articles 15 and 20).',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'El plan de reestructuración', en: 'The restructuring plan' },
@@ -75,7 +72,6 @@ module.exports = {
         es: 'El corazón del proceso es el plan: un acuerdo sobre cómo y cuándo se va a pagar. Lo prepara el conciliador o lo propone una de las partes, y lo deben aprobar los acreedores con las mayorías que pide la ley, y también el deudor cuando el plan no salió de él (artículo 131). Luego el tribunal revisa que cumpla los requisitos.\n\nEl plan debe aprobarse en un máximo de 120 días hábiles desde que se nombra al conciliador; el tribunal puede dar una prórroga de 60 días hábiles. Si se vence el plazo sin plan, el conciliador pide la liquidación (artículo 132).\n\nAntes incluso de ir al tribunal, el deudor y sus acreedores pueden llegar a un acuerdo previo de plan (artículo 30). Y para deudas totales que no pasan de diez millones de pesos hay un procedimiento abreviado (artículo 62).',
         en: 'The heart of the process is the plan: an agreement on how and when debts will be paid. The conciliator prepares it or one of the parties proposes it, and it must be approved by the creditors with the majorities the law requires, and also by the debtor when the plan did not come from it (article 131). Then the court checks it meets the requirements.\n\nThe plan must be approved within at most 120 working days from the conciliator\'s appointment; the court may grant a 60-working-day extension. If time runs out with no plan, the conciliator asks for liquidation (article 132).\n\nEven before going to court, the debtor and its creditors can reach a prior plan agreement (article 30). And for total debts of no more than ten million pesos there is a shortened procedure (article 62).',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Si no hay salvación: la liquidación', en: 'If it cannot be saved: liquidation' },
@@ -83,7 +79,6 @@ module.exports = {
         es: 'La liquidación judicial es vender lo que tiene el negocio para pagar a quienes se les debe. Puede pedirla el deudor en cualquier momento, o el verificador o el conciliador cuando el negocio no tiene arreglo o no coopera, o cuando no se cumple el plan (artículo 146).\n\nLos trabajadores van primero: sus créditos, protegidos por los privilegios del Código de Trabajo, deben pagarse dentro de los diez días de la sentencia que abre la liquidación, si el liquidador tiene fondos; si no alcanza, se les paga en partes con lo primero que entre (artículo 168).\n\nLa ley también castiga con penas el fraude, como esconder bienes, en el delito que llama bancarrota (artículos 224 y siguientes).',
         en: 'Court-ordered liquidation means selling what the business has to pay those it owes. The debtor can request it at any time, or the verifier or conciliator when the business cannot be saved or will not cooperate, or when the plan is not honoured (article 146).\n\nWorkers come first: their claims, protected by the Labour Code\'s priorities, must be paid within ten days of the ruling opening liquidation, if the liquidator has funds; if not, they are paid in parts from the first money that comes in (article 168).\n\nThe law also punishes fraud, such as hiding assets, through the offence it calls bankruptcy fraud (articles 224 onward).',
       },
-      art: 'trabajo',
     },
   ],
   story: {

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'agua',
   summary: {
     es: 'La Ley 5852 de aguas, explicada fácil: de quién es el agua, el riego, el INDRHI, las juntas de regantes y los permisos para usar ríos y pozos.',
     en: 'Water Law 5852 made simple: who owns the water, irrigation, the INDRHI, irrigation boards and permits to use rivers and wells.',

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'datos',
   summary: {
     es: 'La Ley 172-13 de protección de datos explicada fácil: el buró de crédito, cómo ver y corregir sus datos, cuánto tiempo guardan una deuda y el hábeas data.',
     en: 'Law 172-13 on data protection made simple: the credit bureau, how to see and correct your data, how long a debt stays on file, and habeas data.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'Usted puede pedirle su reporte de crédito al buró gratis cuatro veces al año, con al menos tres meses entre una vez y otra. Lo puede ver en las oficinas del buró o, si lo pide, por una plataforma segura en internet. El buró tiene hasta 5 días hábiles para entregárselo, claro y completo.\n\nCon cualquier otra base de datos, pública o privada, pasa algo parecido: después de pedirlo en persona o por acto de alguacil (una notificación que lleva un alguacil del tribunal), tienen 5 días hábiles para decirle qué datos tienen de usted. Si no cumplen, usted puede ir a un juzgado de primera instancia.',
         en: 'You may ask the credit bureau for your credit report free of charge four times a year, at least three months apart. You can see it at the bureau\'s offices or, if you ask, through a secure online platform. The bureau has up to 5 working days to deliver it, clear and complete.\n\nThe same applies to any other database, public or private: after you ask in person or by acto de alguacil (a notice served by a court bailiff), they have 5 working days to tell you what data they hold on you. If they do not, you may go to a court of first instance.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Y si mis datos están mal?', en: 'What if my data is wrong?' },
@@ -80,7 +78,6 @@ module.exports = {
         es: 'Es una acción ante el juez para conocer qué datos suyos guardan en un archivo y, si están errados, desactualizados o no los podían guardar, pedir que los corrijan, actualicen o borren. La puede presentar usted, su tutor, sus herederos o alguien con su poder. Se pone ante el juez del domicilio de quien tiene los datos y sigue el procedimiento del amparo, que es rápido.\n\nSi la reclamación es contra un dato del buró, primero se hace el trámite de reclamación ante el buró. Después de terminarlo, usted tiene 10 días hábiles para ir al tribunal.\n\nSi el mal uso de sus datos le causó daños, la ley dice que usted tiene derecho a ser indemnizado (que le paguen el daño).',
         en: 'It is a court action to find out what data about you a file holds and, if it is wrong, out of date or should never have been kept, to have it corrected, updated or deleted. You, your guardian, your heirs or someone with your power of attorney can bring it. It is filed before the judge where the data holder is domiciled and follows the amparo procedure, which is fast.\n\nIf the complaint is about a credit bureau item, the bureau\'s claim procedure comes first. Once it is over, you have 10 working days to go to court.\n\nIf misuse of your data caused you harm, the law says you are entitled to compensation.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Quién vigila a los burós y qué castigos hay?', en: 'Who supervises the credit bureaus and what are the penalties?' },

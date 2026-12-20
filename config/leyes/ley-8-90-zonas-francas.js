@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: "negocios",
-  art: "negocio",
   summary: {
     es: "La Ley 8-90 de Zonas Francas explicada fácil: qué es una zona franca, sus exenciones de impuestos y lo que dice para los trabajadores.",
     en: "Dominican Free Zones Law 8-90 in plain words: what a free zone is, its tax exemptions and what it says for the workers.",

@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'salud',
   summary: {
     es: 'La Ley 87-01 de Seguridad Social explicada fácil: AFP y pensión, ARS y seguro de salud, riesgos laborales y la TSS.',
     en: 'Law 87-01 on Dominican social security made simple: AFP pensions, ARS health insurance, workplace accidents and the TSS.',
@@ -60,7 +59,6 @@ module.exports = {
         es: 'Su ahorro para la vejez va a una cuenta personal que maneja una AFP (Administradora de Fondos de Pensiones). Usted escoge la AFP. Ninguna AFP le puede negar la entrada y usted no puede estar en dos a la vez, aunque trabaje con dos patrones. Puede cambiarse una vez al año, avisando con 30 días, y la AFP le debe informar cada seis meses cuánto tiene ahorrado.\n\nPara pensionarse por vejez, la ley pide tener 60 años y haber cotizado por lo menos 360 meses (30 años), o tener 55 años y haber juntado lo suficiente para una pensión mayor que la mitad de la pensión mínima.',
         en: 'Your old-age savings go into a personal account run by an AFP (pension fund manager). You choose the AFP. No AFP can refuse you, and you cannot be in two at once, even with two employers. You can switch once a year with 30 days\' notice, and the AFP must tell you every six months how much you have saved.\n\nTo retire on an old-age pension, the law requires being 60 and having contributed for at least 360 months (30 years), or being 55 and having saved enough for a pension higher than half of the minimum pension.',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'La ARS y su seguro de salud', en: 'The ARS and your health insurance' },
@@ -68,7 +66,6 @@ module.exports = {
         es: 'El Seguro Familiar de Salud se maneja a través de una ARS (Administradora de Riesgos de Salud). Usted escoge la ARS para toda su familia: su pareja registrada, sus hijos menores de 18 años (o de 21 si estudian, o de cualquier edad si tienen discapacidad) y sus padres si dependen de usted. Ninguna ARS lo puede rechazar por su edad, su sexo, su salud o su trabajo.\n\nSi no está contento, puede cambiar de ARS una vez al año, avisando con 30 días. Ojo: este seguro no cubre los accidentes de tránsito, que van por el seguro obligatorio del vehículo, ni los accidentes de trabajo, que van por riesgos laborales.',
         en: 'Family Health Insurance is run through an ARS (health risk administrator). You choose the ARS for your whole family: your registered partner, your children under 18 (or 21 if studying, or any age if they have a disability) and your parents if they depend on you. No ARS may refuse you for your age, sex, health or job.\n\nIf you are unhappy, you can change ARS once a year with 30 days\' notice. Note: this insurance does not cover traffic accidents, which go through the vehicle\'s compulsory insurance, nor work accidents, which go through workplace risk insurance.',
       },
-      art: 'salud',
     },
     {
       h: { es: '¿Y si me accidento trabajando?', en: 'What if I am hurt at work?' },
@@ -76,7 +73,6 @@ module.exports = {
         es: 'El seguro de riesgos laborales cubre las lesiones y enfermedades que usted sufra por el trabajo. También cubre los accidentes de tránsito en horas de trabajo o en el camino de ida y vuelta al trabajo.\n\nAunque el patrón esté atrasado en pagar este seguro, usted no pierde su derecho: el sistema le tiene que dar las prestaciones y después cobrarle al patrón lo que debe, con multas e intereses. Para reclamar los beneficios de este seguro hay cinco años, contados desde el día siguiente al accidente o hecho que lo causó. Usted, por su parte, debe seguir las reglas de seguridad del trabajo.',
         en: 'Workplace risk insurance covers injuries and illnesses you suffer because of your work. It also covers traffic accidents during working hours or on the way to and from work.\n\nEven if the employer is behind on paying this insurance, you keep your right: the system must provide the benefits and then collect what the employer owes, with fines and interest. You have five years to claim these benefits, counted from the day after the accident or event that caused it. For your part, you must follow the workplace safety rules.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: '¿Qué pasa si el patrón no me inscribe?', en: 'What if my employer does not register me?' },

@@ -9,7 +9,6 @@ module.exports = {
   gaceta: null,
   status: { code: 'vigente', note: null },
   topic: 'negocios',
-  art: 'datos',
   summary: {
     es: 'La Ley 126-02 de comercio electrónico y firma digital explicada fácil: contratos por internet, correos y mensajes como prueba y firma digital.',
     en: 'Law 126-02 on e-commerce and digital signatures made simple: online contracts, emails and messages as evidence, and digital signatures.',

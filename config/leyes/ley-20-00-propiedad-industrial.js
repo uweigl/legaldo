@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'ideas',
   summary: {
     es: 'La Ley 20-00 de Propiedad Industrial explicada fácil: cómo proteger su marca, su nombre comercial o su invento en ONAPI, cuánto dura y cómo se renueva.',
     en: 'Law 20-00 on industrial property, made simple: how to protect your brand, trade name or invention at ONAPI, how long it lasts and how to renew it.',
@@ -58,7 +57,6 @@ module.exports = {
         es: 'El registro de una marca vence a los diez años desde que se concedió (artículo 81), y se puede renovar por periodos de diez años, una y otra vez (artículo 82).\n\nLa renovación se pide dentro de los seis meses antes de que venza. Si se le pasa, hay un plazo de gracia de seis meses después del vencimiento, pagando un recargo (artículo 83). Con la renovación se presenta una declaración jurada sobre cómo y con qué frecuencia usa la marca.\n\nOjo con dejarla dormida: si una marca no se usa en el país durante tres años seguidos, cualquier interesado puede pedir que se cancele, salvo que haya un motivo justificado (artículo 93).',
         en: 'A trademark registration expires ten years after it was granted (article 81), and can be renewed for further ten-year periods, again and again (article 82).\n\nRenewal is requested within the six months before expiry. If you miss it, there is a six-month grace period after expiry, paying a surcharge (article 83). With the renewal you file a sworn statement on how and how often you use the mark.\n\nBeware of letting it sleep: if a mark is not used in the country for three years in a row, any interested party can ask for it to be cancelled, unless there is a justified reason (article 93).',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'El nombre de su negocio', en: 'The name of your business' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'El nombre comercial funciona distinto de la marca. El derecho a usarlo solo usted nace con su primer uso en el comercio, y la ley lo protege aunque no esté registrado (artículo 113). Se pierde si lo deja de usar por más de cinco años seguidos sin causa justificada.\n\nAun así, registrarlo en ONAPI tiene ventajas: crea la presunción de que usted lo adoptó y lo usa de buena fe, y el registro dura diez años renovables (artículo 116). Con él usted puede actuar contra quien use un nombre igual o tan parecido que confunda a la gente (artículo 115).\n\nNo se admiten nombres contrarios a la moral o que confundan al público sobre quién es la empresa (artículo 114).',
         en: 'A trade name works differently from a trademark. The exclusive right to it arises from its first use in commerce, and the law protects it even if unregistered (article 113). It is lost if you stop using it for more than five consecutive years without good reason.\n\nEven so, registering it at ONAPI has advantages: it creates a presumption that you adopted and use it in good faith, and registration lasts ten years, renewable (article 116). With it you can act against anyone using an identical name, or one so similar it confuses people (article 115).\n\nNames that are against morality or that mislead the public about who the company is are not accepted (article 114).',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Inventos: patentes y modelos de utilidad', en: 'Inventions: patents and utility models' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'Si usted inventa algo nuevo, por ejemplo una máquina para descascarar café, puede pedir una patente. La patente dura veinte años desde que presenta la solicitud en el país (artículo 27, según la Ley 424-06). El modelo de utilidad, para mejoras más sencillas de un objeto o herramienta, dura quince años desde la solicitud (artículo 53). El diseño industrial, que protege la apariencia de un producto, dura cinco años y se puede prorrogar dos veces por cinco años más (artículo 67).\n\nNo todo se patenta. La ley excluye, entre otros, los descubrimientos de lo que ya existe en la naturaleza, los métodos de negocio, los programas de computadora y las plantas y animales (artículo 2, según la Ley 424-06).',
         en: 'If you invent something new, say a machine to hull coffee, you can apply for a patent. A patent lasts twenty years from the date you file the application in the country (article 27, as amended by Law 424-06). A utility model, for simpler improvements to an object or tool, lasts fifteen years from filing (article 53). An industrial design, which protects a product\'s appearance, lasts five years and can be extended twice for five more (article 67).\n\nNot everything can be patented. The law excludes, among others, discoveries of what already exists in nature, business methods, computer programs, and plants and animals (article 2, as amended by Law 424-06).',
       },
-      art: 'ideas',
     },
     {
       h: { es: '¿Qué hago si me copian?', en: 'What do I do if someone copies me?' },
@@ -82,7 +78,6 @@ module.exports = {
         es: 'Si alguien vende productos con su marca o con una parecida, usted puede ir a los tribunales. La ley permite pedir que paren, que le paguen una indemnización, que se decomisen los productos y que se destruyan los falsificados, entre otras medidas (artículo 173, según la Ley 424-06). También hay vías administrativas ante ONAPI, como la oposición y la cancelación.\n\nY si es a usted a quien le reclaman por usar un nombre o una marca, no lo ignore: conteste a tiempo.\n\nPara buscar, registrar, renovar o defender su marca, un abogado de Juris puede llevar el trámite con usted.',
         en: 'If someone sells products with your mark or a similar one, you can go to court. The law allows you to ask that they stop, pay compensation, have the goods seized and the counterfeits destroyed, among other measures (article 173, as amended by Law 424-06). There are also administrative routes at ONAPI, such as opposition and cancellation.\n\nAnd if it is you who receives a claim for using a name or mark, do not ignore it: answer in time.\n\nTo search for, register, renew or defend your mark, a Juris lawyer can handle the process with you.',
       },
-      art: 'justicia',
     },
   ],
   story: {

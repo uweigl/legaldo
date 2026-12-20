@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'El nuevo Código Procesal Penal, Ley 97-25, explicado fácil: sus derechos si le acusan, prisión preventiva, la víctima, la querella y los plazos.',
     en: 'The new Criminal Procedure Code, Law 97-25, in plain words: your rights if accused, pre-trial detention, the victim, complaints and time limits.',
@@ -57,7 +56,6 @@ module.exports = {
         es: 'Mientras dura el proceso, el juez puede imponer medidas para asegurar que la persona no se escape ni dañe la investigación. El artículo 230 las enumera, de la más suave a la más dura: una garantía económica (fianza), no salir del país o del pueblo, quedar bajo vigilancia de alguien, presentarse cada cierto tiempo, un localizador electrónico, arresto en la casa y, la última, la prisión preventiva.\n\nLa prisión preventiva es la excepción, no la regla: solo cabe si no se puede evitar la fuga con una medida menor, para proteger pruebas o si la libertad pone en peligro a la víctima, a testigos o a la sociedad (artículo 238). No puede durar más de doce meses (artículo 245), con una sola prórroga de seis meses en ciertos casos (artículo 246). Si vence, la persona sale sin más trámite.',
         en: 'While the case runs, the judge may impose measures so the person does not flee or harm the investigation. Article 230 lists them from mildest to hardest: a financial guarantee (bail), not leaving the country or town, supervision by someone, reporting regularly, an electronic tag, house arrest and, last, pre-trial detention.\n\nPre-trial detention is the exception, not the rule: it is only allowed if flight cannot be prevented with a lesser measure, to protect evidence, or if freedom endangers the victim, witnesses or society (article 238). It may not last more than twelve months (article 245), with a single six-month extension in certain cases (article 246). When it expires, the person is released without further steps.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Si yo soy la víctima, ¿qué puedo hacer?', en: 'If I am the victim, what can I do?' },

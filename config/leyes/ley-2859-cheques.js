@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'dinero',
   summary: {
     es: 'La Ley 2859 de Cheques explicada fácil: qué debe tener un cheque, el cheque sin fondos, el cheque digital y qué cambió con el nuevo Código Penal.',
     en: 'Law 2859, the Dominican Cheques Act, made simple: what a cheque must have, bounced cheques, digital cheques and what the new Penal Code changed.',
@@ -55,7 +54,6 @@ module.exports = {
         es: 'La Ley 2859 castiga a quien emite, o sea, da, un cheque sin fondos. Es una de las pocas deudas que, además de cobrarse, puede terminar en un proceso penal, que es un caso ante el juez por un delito. La Ley 62-00, del año 2000, cambió los artículos 66 y 68 de esta ley.\n\nSi a usted le rebotó un cheque, guárdelo tal como está, con el sello o la nota del banco. No lo rompa ni lo tache: ese papel es su prueba. Un abogado de Juris puede decirle cuál es el camino que le conviene, si cobrar por las buenas, intimar el pago por escrito o ir ante la justicia.',
         en: 'Law 2859 punishes anyone who issues, that is, gives, a cheque without funds. It is one of the few debts that, besides being collected, can end in a criminal case, meaning a case before a judge for an offence. Law 62-00, from 2000, changed articles 66 and 68 of this law.\n\nIf a cheque bounced on you, keep it exactly as it is, with the bank\'s stamp or note. Do not tear it or cross it out: that paper is your evidence. A Juris lawyer can tell you which path suits you, whether to collect amicably, demand payment in writing or go to court.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué cambió con el nuevo Código Penal?', en: 'What changed with the new Penal Code?' },
@@ -63,7 +61,6 @@ module.exports = {
         es: 'El nuevo Código Penal, la Ley 74-25, empezó a regir el 3 de agosto de 2026. Ese código no habla del cheque y no puso la Ley de Cheques en su lista de leyes derogadas, o sea, quitadas. Además dice que siguen vigentes las leyes especiales que castigan delitos que el código no trae. Por eso el cheque sin fondos se sigue rigiendo por la Ley 2859.\n\nAparte, el Código Penal castiga la estafa, que es sacarle dinero o bienes a alguien con engaño, con tres a cinco años de prisión y una multa de 9 a 15 salarios mínimos del sector público. Si un caso es cheque sin fondos, estafa o las dos cosas, lo decide el juez.',
         en: 'The new Penal Code, Law 74-25, came into force on 3 August 2026. That code does not mention cheques and did not put the Cheques Act on its list of repealed laws. It also says that special laws punishing offences the code does not cover remain in force. So the bounced cheque is still governed by Law 2859.\n\nSeparately, the Penal Code punishes fraud (estafa), which is getting money or goods from someone by deceit, with three to five years in prison and a fine of 9 to 15 public-sector minimum wages. Whether a case is a bounced cheque, fraud or both is for the judge to decide.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'El cheque digital: la foto también cuenta', en: 'The digital cheque: the image counts too' },
@@ -78,7 +75,6 @@ module.exports = {
         es: 'Cuando el negocio es grande, como la venta de un terreno o de un vehículo, mucha gente pide un cheque certificado o un cheque de administración (también llamado de gerencia). En esos cheques el banco ya apartó el dinero, así que el riesgo de que rebote es mucho menor que con un cheque personal.\n\nAun así, mire bien que el cheque sea real: llame al banco por su número oficial, no al número que le den en el mismo papel. Los tumbes con cheques falsos existen, y el que se apura es el que pierde.',
         en: 'When the deal is big, such as selling land or a vehicle, many people ask for a certified cheque or a manager\'s cheque (also called a "gerencia" cheque). With these the bank has already set the money aside, so the risk of bouncing is much lower than with a personal cheque.\n\nEven so, make sure the cheque is real: call the bank on its official number, not the number printed on the paper itself. Scams with fake cheques happen, and whoever rushes is the one who loses.',
       },
-      art: 'negocio',
     },
   ],
   story: {

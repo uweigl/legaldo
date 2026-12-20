@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'impuestos',
   summary: {
     es: 'La Ley 11-92, Código Tributario, explicada fácil: RNC, ITBIS, impuesto sobre la renta, facturas, recargos de la DGII y cambios de 2026.',
     en: 'Law 11-92, the Dominican Tax Code, made simple: RNC, ITBIS (VAT), income tax, invoices, DGII surcharges and the 2026 changes.',

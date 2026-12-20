@@ -18,7 +18,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'Ley 821 de Organización Judicial explicada fácil: juzgado de paz, primera instancia, corte de apelación y Suprema Corte, y qué ve cada uno.',
     en: 'Law 821 on judicial organisation made simple: justice of the peace, first instance, court of appeal and Supreme Court, and what each one hears.',
@@ -43,7 +42,6 @@ module.exports = {
         es: 'Piense en una escalera de cuatro escalones. Abajo, los juzgados de paz. Luego, los juzgados de primera instancia, uno por distrito judicial, que en los distritos grandes se dividen en cámaras o salas (civil, penal y otras). Más arriba, las cortes de apelación. Y en la cima, la Suprema Corte de Justicia.\n\nAl lado de esa escalera hay tribunales especiales que crean otras leyes: de trabajo, de tierras, de niños, niñas y adolescentes, y los de lo contencioso administrativo para pleitos con el Estado.',
         en: 'Think of a ladder with four rungs. At the bottom, the justice of the peace courts. Next, the courts of first instance, one per judicial district, which in large districts are split into chambers (civil, criminal and others). Higher up, the courts of appeal. At the top, the Supreme Court of Justice.\n\nBeside that ladder there are special courts created by other laws: labour, land, children and adolescents, and administrative courts for cases against the State.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué ve el juzgado de paz?', en: 'What does the justice of the peace hear?' },

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'viaje',
   summary: {
     es: 'La Ley 158-01 de turismo (CONFOTUR) explicada fácil: qué proyectos califican, qué impuestos no pagan, por cuántos años y cómo se pide.',
     en: 'Law 158-01 on tourism incentives (CONFOTUR) made simple: which projects qualify, which taxes are exempt, for how long and how to apply.',
@@ -51,7 +50,6 @@ module.exports = {
         es: 'Las empresas aprobadas quedan exentas al 100 % de varios impuestos. Del impuesto sobre la renta. De los impuestos por formar la compañía o aumentar su capital, de los impuestos por traspasar inmuebles y del impuesto a las viviendas suntuarias y solares no edificados (IVSS). De las tasas y derechos por planos, estudios, supervisión y construcción de la obra. Y de los impuestos de importación y el ITBIS sobre las maquinarias, equipos y materiales necesarios para construir y equipar por primera vez el proyecto.\n\nAdemás, los préstamos a estas empresas y sus intereses no pagan impuestos ni retenciones, y quien invierte puede rebajar de su renta neta hasta un 20 % cada año, durante un máximo de cinco años.',
         en: 'Approved companies are 100% exempt from several taxes. Income tax. Taxes on forming the company or raising its capital, real-estate transfer taxes, and the tax on luxury homes and vacant plots (IVSS). Fees and charges for plans, studies, supervision and construction of the works. And import duties and ITBIS (VAT) on the machinery, equipment and materials needed to build and first equip the project.\n\nIn addition, loans to these companies and their interest are free of tax and withholding, and investors may deduct up to 20% of their net taxable income each year, for at most five years.',
       },
-      art: 'impuestos',
     },
     {
       h: { es: '¿Por cuánto tiempo duran los beneficios?', en: 'How long do the benefits last?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'La solicitud se deja en el Ministerio de Turismo. La decide el Consejo de Fomento Turístico (CONFOTUR). Lo preside el Ministro de Turismo. Ahí se sientan, entre otros, Hacienda, Medio Ambiente, Cultura y la asociación de hoteles. La ley le da 60 días en total para aprobar o rechazar, y debe dar sus razones.\n\nEl expediente lleva varias cosas. Una es un estudio de impacto ambiental aprobado por Medio Ambiente. Otra es un anteproyecto de arquitectura e ingeniería, hecho por profesionales dominicanos habilitados o por medio de una firma local. Si el proyecto maneja combustible o mucho tráfico de barcos, lleva también un plan contra derrames. Sin licencia ambiental no se da ningún incentivo.',
         en: 'The application is filed with the Ministry of Tourism. The Tourism Promotion Council (CONFOTUR) decides it. The Minister of Tourism chairs it. Its members include, among others, Finance, Environment, Culture and the hotel association. The law gives it 60 days in total to approve or reject, and it must give its reasons.\n\nThe file contains several things. One is an environmental impact study approved by the Environment Ministry. Another is a draft architecture and engineering design, made by licensed Dominican professionals or through a local firm. If the project handles fuel or heavy boat traffic, it also needs a spill plan. Without an environmental licence no incentive is granted.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Y si compro una villa o un apartamento en un proyecto CONFOTUR?', en: 'What if I buy a villa or apartment in a CONFOTUR project?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'La ley dice que las exenciones las aprovechan las personas que compran o invierten directamente con el promotor o desarrollador de un proyecto clasificado. Pero si después usted le vende a otra persona, ese segundo comprador ya no recibe los beneficios.\n\nEl promotor puede vender solares, villas o apartamentos a los compradores sin pedir permiso especial. Lo que sí necesita aprobación del CONFOTUR es traspasar el proyecto en sí, es decir, la propiedad y el control de la operación; el consejo tiene 60 días para responder. Antes de firmar, pida ver la resolución de clasificación del proyecto y revisar bien qué cubre.',
         en: 'The law says exemptions benefit people who buy or invest directly with the promoter or developer of a classified project. But if you later sell to someone else, that second buyer no longer gets the benefits.\n\nThe promoter may sell plots, villas or apartments to buyers without special permission. What does need CONFOTUR approval is transferring the project itself, meaning ownership and control of the operation; the council has 60 days to answer. Before signing, ask to see the project\'s classification resolution and check carefully what it covers.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Qué pasa con los hoteles viejos y con quien incumple?', en: 'What about older hotels and those who break the rules?' },
@@ -82,7 +78,6 @@ module.exports = {
         es: 'Los hoteles que ya existían y tienen por lo menos cinco años de construidos pueden traer sin ITBIS ni otros impuestos las maquinarias, equipos y materiales para modernizarse. Si tienen por lo menos 15 años y se remodelan en más de la mitad para seguir como hotel, reciben todo el régimen de exención.\n\nLos beneficios se pierden si la empresa incumple las reglas del turismo, el plan de ordenamiento de la zona o daña el medio ambiente. Quien viola la ley pierde los incentivos y tiene que pagar los impuestos que dejó de pagar. Los inspectores del Ministerio de Turismo pueden levantar actas que van a la fiscalía.',
         en: 'Existing hotels at least five years old may bring in the machinery, equipment and materials for modernising free of ITBIS and other taxes. If they are at least 15 years old and more than half is rebuilt to remain a hotel, they get the full exemption regime.\n\nBenefits are lost if the company breaks tourism rules or the area\'s zoning plan, or harms the environment. Whoever breaks the law loses the incentives and must pay the taxes it did not pay. Ministry of Tourism inspectors can draw up reports that go to the prosecutor.',
       },
-      art: 'bosque',
     },
   ],
   story: {

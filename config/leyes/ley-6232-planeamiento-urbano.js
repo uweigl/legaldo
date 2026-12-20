@@ -16,7 +16,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 6232 de 1963 explicada fácil: creó las oficinas de planeamiento urbano de los ayuntamientos. Qué sigue vivo y qué cambió con la Ley 368-22.',
     en: 'Law 6232 of 1963 made simple: it created town-hall urban planning offices. What still stands and what changed with Law 368-22.',
@@ -41,7 +40,6 @@ module.exports = {
         es: 'Creó las Oficinas de Planeamiento Urbano. Es la OPU que usted oye nombrar en el ayuntamiento. Son oficinas de técnicos que dan consejo. Responden directo al síndico, que hoy llamamos alcalde. Su artículo 1 decía que se harían en los pueblos de 50,000 habitantes o más. Por eso, según un informe del Senado de 2019, muchos ayuntamientos no tenían una.\n\nSu artículo 8, según el Tribunal Constitucional, dice quién da el permiso para hacer edificios, construir y usar el suelo: esas oficinas de planeamiento urbano de las alcaldías.',
         en: 'It created the Urban Planning Offices (the OPU you hear about at the town hall) as technical advisory bodies answering directly to the síndico, today called the mayor. Its article 1 said they would be created in municipalities of 50,000 inhabitants or more, and so, according to a 2019 Senate report, a high share of town halls had none.\n\nIts article 8, according to the Constitutional Court, gives those mayoral urban planning offices the power to grant permits for buildings, construction and land use.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Qué parte cambió con la Ley 368-22?', en: 'Which part changed with Law 368-22?' },
@@ -49,7 +47,6 @@ module.exports = {
         es: 'En la sentencia TC/1373/25, del 12 de diciembre de 2025, el Tribunal Constitucional dijo dos cosas claras:\n\nPrimero, que la Ley 368-22 de Ordenamiento Territorial sustituye el régimen de usos de suelo que regulaba la Ley 6232. O sea, las reglas sobre cómo se decide el uso de cada terreno ahora salen de la ley nueva y de sus planes.\n\nSegundo, que el permiso de uso de suelo dentro de los municipios sigue a cargo de las oficinas de planeamiento urbano de las alcaldías, y que la Ley 176-07 de los municipios nunca cambió ese mandato del artículo 8. Por eso el Tribunal dejó atrás su criterio anterior y dijo que el Concejo de Regidores no puede dar esos permisos, con efecto hacia el futuro.',
         en: 'In ruling TC/1373/25 of 12 December 2025, the Constitutional Court said two clear things:\n\nFirst, that Law 368-22 on Territorial Planning replaces the land-use regime governed by Law 6232. That is, the rules on how each plot\'s use is decided now come from the new law and its plans.\n\nSecond, that the land-use permit within municipalities remains with the mayoral urban planning offices, and that Law 176-07 on municipalities never changed that mandate in article 8. So the Court left its earlier view behind and said the Council of Aldermen may not grant those permits, with effect going forward.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué tengo que hacer yo, en la práctica?', en: 'What do I do, in practice?' },
@@ -57,7 +54,6 @@ module.exports = {
         es: 'Si va a construir o a cambiar el uso de un local, su primera parada en el pueblo es la Oficina de Planeamiento Urbano del ayuntamiento. Ahí le dicen si lo que usted quiere hacer cabe en esa zona.\n\nDespués viene la licencia de construcción, que hoy da el Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) según la Ley 160-21.\n\nSi su municipio es pequeño y no tiene oficina propia, pregunte en el ayuntamiento cómo se tramita: la Ley 368-22 tiene sus propias reglas sobre qué ayuntamientos y distritos municipales pueden manejar el uso de suelo.',
         en: 'If you are going to build or change the use of premises, your first stop in town is the town hall\'s Urban Planning Office. There they tell you whether what you want fits in that zone.\n\nThen comes the building licence, issued today by the Ministry of Housing, Habitat and Buildings (MIVHED) under Law 160-21.\n\nIf your municipality is small and has no office of its own, ask at the town hall how it is handled: Law 368-22 has its own rules on which town halls and municipal districts may manage land use.',
       },
-      art: 'casa',
     },
     {
       h: { es: 'Lo que no sabemos con certeza', en: 'What we cannot confirm' },

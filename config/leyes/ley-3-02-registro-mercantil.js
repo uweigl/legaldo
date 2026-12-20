@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'La Ley 3-02 de Registro Mercantil explicada fácil: quién debe registrarse en la Cámara de Comercio, en qué plazo, cada cuánto se renueva y las multas.',
     en: 'Law 3-02 on the Commercial Registry, made simple: who must register at the Chamber of Commerce, by when, how often to renew, and the fines.',
@@ -59,7 +58,6 @@ module.exports = {
         es: 'Si usted es persona física o una sociedad de hecho (socios que trabajan juntos sin haber formado empresa), la solicitud se presenta dentro del mes en que empezó a vender o abrió el negocio (artículo 5).\n\nSi es una sociedad comercial, dentro del mes siguiente a la asamblea o junta que la formó, con los documentos de constitución (artículo 5).\n\nLa solicitud lleva datos como su nombre, cédula, actividad, dirección, inversión en el negocio y referencias (artículo 10). La Cámara da un formulario y puede pedir papeles que prueben lo que usted dijo (artículo 11). Las tarifas las fija cada Cámara (artículo 8).',
         en: 'If you are an individual or a de facto partnership (partners working together without having formed a company), the application is filed within the month in which you started trading or opened the business (article 5).\n\nIf it is a commercial company, within the month after the meeting that formed it, with the incorporation documents (article 5).\n\nThe application includes details such as your name, ID, activity, address, investment in the business and references (article 10). The Chamber provides a form and can ask for papers proving what you declared (article 11). Each Chamber sets its own fees (article 8).',
       },
-      art: 'trabajo',
     },
     {
       h: { es: 'Cada dos años: la renovación', en: 'Every two years: renewal' },
@@ -81,7 +79,6 @@ module.exports = {
         es: 'Quien comercia como oficio y pasa más de un mes sin estar inscrito puede recibir una multa de hasta tres salarios mínimos. Pero la ley trae una puerta abierta: si usted mismo, por su voluntad, presenta la solicitud y explica el retraso, esa multa no se aplica (artículo 23). Las multas las pone el Ministerio de Industria y Comercio mediante resolución motivada.\n\nNo avisar los cambios del negocio se sanciona con el 50 % del salario mínimo vigente (artículo 25). Dar datos falsos al registro se castiga según el Código Penal (artículo 24).\n\nAdemás, la ley pide copia del certificado de Registro Mercantil para inscribirse en el RNC de Impuestos Internos (artículo 28).',
         en: 'Anyone trading as an occupation who goes more than a month without being registered may be fined up to three minimum wages. But the law leaves a door open: if you yourself, voluntarily, file the application and explain the delay, the fine does not apply (article 23). Fines are imposed by the Ministry of Industry and Commerce through a reasoned decision.\n\nFailing to report changes in the business is fined 50% of the current minimum wage (article 25). Giving false data to the registry is punished under the Penal Code (article 24).\n\nThe law also requires a copy of the Commercial Registry certificate to enrol in the tax register (RNC) of the tax office (article 28).',
       },
-      art: 'dinero',
     },
     {
       h: { es: 'Un registro abierto a todos', en: 'A registry open to everyone' },

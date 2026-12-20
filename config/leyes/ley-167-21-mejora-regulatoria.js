@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 167-21 de simplificación de trámites explicada fácil: qué papeles le pueden pedir, ventanillas únicas y consulta pública.',
     en: 'Law 167-21 on simplifying procedures made simple: which papers the State may ask for, one-stop windows and public consultation.',
@@ -49,7 +48,6 @@ module.exports = {
         es: 'No. La ley dice que cuando una oficina pide un trámite o un requisito, le debe indicar con precisión qué norma lo exige y la fecha en que se publicó. Y debe dar la información del trámite por canales donde usted no tenga que ir en persona, salvo que la ley lo exija.\n\nAdemás, las autoridades solo pueden exigir trámites, requisitos o pagos que estén inscritos en el Registro Único de Mejora Regulatoria, que es la plataforma oficial donde cada institución debe publicar sus procedimientos. Si un requisito no está ahí, no se lo pueden exigir.',
         en: 'No. The law says that when an office requires a procedure or a requirement, it must tell you exactly which rule demands it and the date that rule was published. It must also give the information about the procedure through channels that do not require you to go in person, unless the law requires it.\n\nIn addition, authorities may only demand procedures, requirements or fees that are entered in the Single Registry for Regulatory Improvement, the official platform where each institution must publish its procedures. If a requirement is not there, they cannot demand it.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Y si mi solicitud está incompleta?', en: 'What if my application is incomplete?' },
@@ -64,7 +62,6 @@ module.exports = {
         es: 'Es un solo lugar, en persona o en internet, donde se entregan los papeles y se hace el trámite de permisos, licencias, certificaciones y otros, sin dar vueltas de oficina en oficina. La ley manda a las instituciones públicas crearlas, físicas y virtuales. El MAP debe hacer que funcionen ágiles, y la OGTIC (la oficina de tecnología del gobierno) apoya la plataforma.\n\nLa ley también pide que las oficinas del Estado se pasen la información entre ellas por medios electrónicos, para que usted no tenga que cargar el mismo papel de un lado para otro.',
         en: 'It is a single place, in person or online, where you hand in papers and process permits, licences, certificates and more, without going from office to office. The law requires public institutions to create them, both physical and online. The MAP must keep them running smoothly, and OGTIC (the government\'s technology office) supports the platform.\n\nThe law also asks State offices to share information with each other electronically, so you do not have to carry the same paper from one place to another.',
       },
-      art: 'gobierno',
     },
     {
       h: { es: '¿Puedo opinar antes de que saquen una regla nueva?', en: 'Can I comment before a new rule is issued?' },

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'casa',
   summary: {
     es: 'La Ley 5038 de Condominios explicada fácil: su apartamento, las áreas comunes, la cuota de mantenimiento, el reglamento, la asamblea y el administrador.',
     en: 'Condominium Law 5038 made simple: your unit, the common areas, maintenance fees, the bylaws, the owners meeting and the administrator.',
@@ -46,7 +45,6 @@ module.exports = {
         es: 'En un condominio usted es dueño de su unidad: su apartamento, su local o su casa dentro del proyecto. Además, usted es dueño "en común" (junto con los demás) del terreno y de las partes que sirven a todos: el techo, las paredes de carga, las escaleras, los pasillos, el ascensor, las tuberías generales y el patio.\n\nEsas partes comunes no se pueden separar de su unidad. Si usted vende su apartamento, su pedazo de las áreas comunes se va con él, aunque el contrato no lo diga. Cada dueño recibe su propio certificado de título, que dice cuál es su unidad, qué parte le toca de lo común y cuántos votos tiene en la asamblea.',
         en: 'In a condominium you own your unit outright: your apartment, shop or house within the project. You also co-own, together with everyone else, the land and the parts that serve all: the roof, the structural walls, stairs, hallways, lift, main pipes and the yard.\n\nThose common parts cannot be separated from your unit. If you sell your apartment, your share of the common areas goes with it even if the contract says nothing. Each owner gets a certificate of title showing the unit, the share of the common parts and the number of votes at the owners meeting.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Tengo que pagar la cuota de mantenimiento?', en: 'Do I have to pay the maintenance fee?' },
@@ -54,7 +52,6 @@ module.exports = {
         es: 'Sí. Cada dueño tiene que poner su parte para cuidar, reparar y administrar las áreas comunes. Si no se acordó otra cosa, esa parte va según el valor de su unidad, mirando su tamaño y dónde está. El porcentaje de cada uno se fija en el reglamento, y para cambiarlo hace falta que estén de acuerdo todos los dueños, sin faltar uno.\n\nLos gastos de cada año se hacen según un presupuesto que aprueban los dueños. Si el consorcio (todos los dueños juntos) lo decide o el reglamento lo dice, también hay que aportar para el seguro del edificio. Que usted no use la piscina o el ascensor no le quita la obligación de pagar su parte.',
         en: 'Yes. Every owner must contribute to the care, repair and management of the common areas. Unless agreed otherwise, the share follows the value of your unit, taking into account its size and location. Each owner\'s percentage is set in the bylaws and can only be changed with the agreement of every single owner.\n\nOrdinary expenses follow a yearly budget approved by the owners. If the owners association or the bylaws so provide, owners must also contribute to building insurance. Not using the pool or the lift does not free you from paying your share.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Qué pasa si un vecino no paga?', en: 'What happens if a neighbour does not pay?' },
@@ -83,7 +80,6 @@ module.exports = {
         es: 'Todos los dueños juntos forman, por ley, un consorcio de propietarios, que tiene personalidad jurídica (puede actuar como una persona ante la justicia). Las decisiones se toman por mayoría de votos en asambleas bien convocadas, y cada dueño vota según el peso de su unidad. Usted puede mandar a otra persona, dueño o no, a votar por usted.\n\nEl administrador cumple lo que decide la asamblea, cuida las áreas comunes, puede ordenar arreglos pequeños sin pedir permiso y lleva los libros de actas y de cuentas. Si el edificio no tiene administrador, cualquier dueño puede pedirle al juez de paz que nombre uno, citando a los demás. Si el reglamento no dice cómo convocar, se puede convocar con tres días de anticipación, por aviso en un periódico nacional y carta certificada a cada dueño.',
         en: 'By law all owners together form an owners association (consorcio) with legal personality, so it can act in court. Decisions are taken by majority vote at properly called meetings, and each owner votes according to the weight of the unit. You may send another person, owner or not, to vote for you.\n\nThe administrator carries out the meeting\'s decisions, looks after the common areas, may order minor repairs without prior approval and keeps the minutes and accounts. If there is no administrator, any owner may ask the justice of the peace to appoint one, summoning the others. If the bylaws are silent on notice, a meeting may be called three days ahead by notice in a national newspaper and certified letter to each owner.',
       },
-      art: 'familia',
     },
     {
       h: { es: '¿Dónde se resuelven los pleitos del condominio?', en: 'Where are condominium disputes decided?' },
@@ -91,7 +87,6 @@ module.exports = {
         es: 'Los pleitos entre dueños sobre el manejo y el uso de las áreas comunes, o sobre cómo se interpreta el reglamento, los conoce la Jurisdicción Inmobiliaria (los tribunales de tierras). La Ley 108-05 de Registro Inmobiliario dice que el Tribunal de Jurisdicción Original es el que conoce los asuntos de esta ley que tengan que ver con derechos, cargas y gravámenes registrados.\n\nSi usted alquila en un condominio, la Ley 85-25 de alquileres le da derecho a participar con voz en las reuniones y asambleas, y le pide cumplir el reglamento. Antes de llegar a un tribunal, casi siempre conviene una conversación en el pasillo y una carta clara.',
         en: 'Disputes between owners about managing and using the common areas, or about how the bylaws are read, go to the land courts (Jurisdicción Inmobiliaria). Law 108-05 on Real Estate Registration says the court of first instance of that system (Tribunal de Jurisdicción Original) hears matters under this law relating to registered rights, charges and encumbrances.\n\nIf you rent in a condominium, the rental law 85-25 lets you speak (without voting) at meetings and requires you to follow the bylaws. Before going to court, a talk in the hallway and a clear letter usually help.',
       },
-      art: 'justicia',
     },
   ],
   story: {

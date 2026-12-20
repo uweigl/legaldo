@@ -15,11 +15,10 @@
 //   status    { code: 'vigente' | 'modificada' | 'derogada', note: { es, en } | null } — the note names the laws
 //             that changed or replaced it, from a source
 //   topic     one of TOPICS below
-//   art       the illustration at the top: one of ART below (public/img/leyes/<art>.svg, scripts/law-art.js)
 //   summary   { es, en } one sentence, at most 160 characters: the page's description in search results
 //   intro     { es, en } two or three sentences: what the law is for
-//   parts     [{ h: { es, en }, p: { es, en }, art?: one of ART }] 4–10 short sections, in plain words. A blank line
-//             in p starts a new paragraph. `art` adds a small drawing beside that section.
+//   parts     [{ h: { es, en }, p: { es, en } }] 4–10 short sections, in plain words. A blank line
+//             in p starts a new paragraph.
 //   rights    [{ es, en }] 2–6 lines: what the law gives a person (a right, a benefit, a protection), each one line
 //             a farmer or a home cleaner understands at once, starting with what they get ("Le toca…", "Puede…")
 //   duties    [{ es, en }] 0–6 lines: what the law asks of a person ("Usted debe…"), with the cost of skipping it when
@@ -66,8 +65,8 @@ const TOPICS = {
   migracion: { es: 'Migración y nacionalidad', en: 'Migration and nationality' },
   ambiente: { es: 'Medio ambiente y energía', en: 'Environment and energy' },
 };
-const ART = ['campo', 'tierra', 'agua', 'bosque', 'trabajo', 'familia', 'ninez', 'casa', 'herencia', 'negocio', 'impuestos',
-  'dinero', 'transito', 'salud', 'viaje', 'datos', 'justicia', 'constitucion', 'energia', 'seguridad', 'ideas', 'gobierno', 'consumo'];
+// Each law's picture is its own: public/img/leyes/<id>.webp, drawn by scripts/law-art.js (one scene per id, never shared)
+const img = (id) => '/img/leyes/' + id + '.webp';
 
 const dir = __dirname;
 const laws = fs.readdirSync(dir)
@@ -79,4 +78,4 @@ const year = (l) => { const m = /-(\d{2,4})$/.exec(l.number || ''); if (!m) retu
 laws.sort((a, b) => (a.kind === 'constitucion' ? -1 : 0) - (b.kind === 'constitucion' ? -1 : 0) || (a.kind === 'codigo' ? -1 : 0) - (b.kind === 'codigo' ? -1 : 0) || year(b) - year(a) || a.id.localeCompare(b.id));
 const byId = Object.fromEntries(laws.map((l) => [l.id, l]));
 
-module.exports = { laws, byId, TOPICS, ART, year };
+module.exports = { laws, byId, TOPICS, img, year };

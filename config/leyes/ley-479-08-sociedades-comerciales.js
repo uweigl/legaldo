@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'negocio',
   summary: {
     es: 'La Ley 479-08 de sociedades explicada fácil: qué es una SRL, una EIRL, una SAS o una SA, cuánto capital piden y cómo se registra su empresa.',
     en: 'Law 479-08 on companies, made simple: what an SRL, EIRL, SAS or SA is, how much capital each needs, and how to register your company.',
@@ -53,7 +52,6 @@ module.exports = {
         es: 'La ley reconoce varios tipos (artículo 3). Para un negocio pequeño, los que más se ven son:\n\nLa SRL: de 2 a 50 socios (artículo 93). El capital mínimo es de cien mil pesos, dividido en cuotas de al menos cien pesos (artículo 91), y hay que pagarlo completo al formarla (artículo 92).\n\nLa EIRL: para una sola persona física, que es la dueña de todo. Una empresa no puede ser dueña de una EIRL (artículo 450).\n\nLa SAS (sociedad anónima simplificada): de dos o más personas, con un capital autorizado de al menos tres millones de pesos (artículos 369-1 y 369-6).\n\nLa SA (sociedad anónima): pide un capital autorizado mínimo de treinta millones de pesos (artículo 160). Es para negocios grandes.',
         en: 'The law recognises several types (article 3). For a small business the usual ones are:\n\nThe SRL: from 2 to 50 partners (article 93). Minimum capital is one hundred thousand pesos, split into shares of at least one hundred pesos each (article 91), and it must be fully paid when the company is formed (article 92).\n\nThe EIRL: for one natural person who owns everything. A company cannot own an EIRL (article 450).\n\nThe SAS (simplified stock company): two or more people, with authorised capital of at least three million pesos (articles 369-1 and 369-6).\n\nThe SA (stock company): requires minimum authorised capital of thirty million pesos (article 160). It is meant for big businesses.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Cómo nace la empresa y cuándo hay que registrarla?', en: 'How is the company born and when must it be registered?' },
@@ -82,7 +80,6 @@ module.exports = {
         es: 'Los socios se reúnen en asamblea. La asamblea ordinaria aprueba las cuentas, decide cómo repartir las ganancias y nombra o quita a los gerentes (artículo 114).\n\nPara evitar que el gerente "se sirva con la cuchara grande", la ley pide que todo contrato entre la empresa y un gerente o socio sea aprobado antes por los socios (artículo 103). También prohíbe que la empresa preste a gerentes o socios cuando todos esos préstamos pasen del 15 % del patrimonio neto (artículo 104).\n\nLos esposos solo pueden ser socios entre sí en una SRL, una SAS o una SA (artículo 19).\n\nUn buen acuerdo de socios por escrito ahorra muchos pleitos. Es mejor hablar claro hoy que pelear mañana en la galería.',
         en: 'Partners meet in a general meeting. The ordinary meeting approves the accounts, decides how to share profits and appoints or removes managers (article 114).\n\nTo stop a manager from "serving himself with the big spoon", the law requires every contract between the company and a manager or partner to be approved beforehand by the partners (article 103). It also forbids the company from lending to managers or partners when all such loans exceed 15% of net equity (article 104).\n\nSpouses can only be partners with each other in an SRL, SAS or SA (article 19).\n\nA good written partners\' agreement saves many disputes. Better to speak plainly today than to fight tomorrow on the porch.',
       },
-      art: 'familia',
     },
     {
       h: { es: 'Cambios, cierre y dónde pedir ayuda', en: 'Changes, closing down and where to get help' },

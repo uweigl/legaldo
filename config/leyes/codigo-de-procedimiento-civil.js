@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'base',
-  art: 'justicia',
   summary: {
     es: 'El Código de Procedimiento Civil explicado fácil: demanda, emplazamiento, sentencia en defecto, apelación, embargos y lo que no le pueden embargar.',
     en: 'The Code of Civil Procedure in plain words: lawsuits, summons, default judgments, appeals, seizures and what cannot be seized from you.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'Una demanda empieza con un emplazamiento: un acto que un alguacil le entrega a usted (el acto de alguacil). El artículo 61 dice lo que tiene que decir, bajo pena de que no valga: la fecha y el lugar, el nombre y domicilio de quien demanda, el abogado que lo representa, el alguacil, a quién se entregó la copia, qué se reclama y por qué, y el tribunal.\n\nEl alguacil tiene que entregarlo a usted mismo o en su casa (artículo 68). Si no encuentra a nadie de la familia ni empleados, se lo deja a un vecino, que firma.\n\nNo deje el papel en la gaveta. Los plazos se cuentan desde esa entrega, sin contar el día en que se la hicieron ni el día final, y se alargan un día por cada treinta kilómetros de distancia (artículo 1033).',
         en: 'A lawsuit starts with a summons: a document a bailiff delivers to you (the "acto de alguacil"). Article 61 says what it must contain, or it is void: date and place, the claimant\'s name and address, their lawyer, the bailiff, who received the copy, what is claimed and why, and the court.\n\nThe bailiff must hand it to you personally or at your home (article 68). If nobody from the household or staff is there, it is left with a neighbour, who signs.\n\nDo not leave the paper in a drawer. Time limits run from that delivery, not counting the day of delivery or the final day, and are extended by one day for every thirty kilometres of distance (article 1033).',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Qué pasa si no voy a la audiencia?', en: 'What if I do not go to the hearing?' },
@@ -74,7 +72,6 @@ module.exports = {
         es: 'El código tiene varios embargos:\n\nEl embargo conservatorio (artículo 48): si hay urgencia y el cobro parece en peligro, un juez puede autorizar al acreedor a inmovilizar bienes muebles del deudor antes de la sentencia.\n\nEl embargo retentivo (artículo 557): el acreedor congela el dinero o bienes del deudor que tiene un tercero, como un banco. No puede inmovilizar más del doble de la deuda.\n\nEl embargo ejecutivo (artículo 583): para llevarse y vender los muebles del deudor, primero hay que hacerle un mandamiento de pago por lo menos un día antes.\n\nEl embargo inmobiliario (artículo 673): para una casa o un terreno, también empieza con un mandamiento de pago.\n\nSi a usted le llega un mandamiento de pago, todavía hay tiempo de negociar o de defenderse.',
         en: 'The code has several kinds of seizure:\n\nProtective seizure (article 48): if there is urgency and collection seems at risk, a judge may let the creditor freeze the debtor\'s movable property before judgment.\n\nGarnishment (article 557): the creditor freezes the debtor\'s money or goods held by a third party, such as a bank. It may not freeze more than double the debt.\n\nExecution seizure (article 583): to take and sell the debtor\'s movable property, a payment demand ("mandamiento de pago") must be served at least one day before.\n\nReal estate seizure (article 673): for a house or land, it also starts with a payment demand.\n\nIf you receive a payment demand, there is still time to negotiate or defend yourself.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Qué no me pueden embargar?', en: 'What cannot be seized from me?' },
@@ -82,7 +79,6 @@ module.exports = {
         es: 'El artículo 592 protege lo que una familia necesita para vivir y trabajar. No se pueden embargar, entre otras cosas: la cama de diario de la persona y de sus hijos que viven con ella, y la ropa que usan; las herramientas de trabajo de los obreros para su oficio; los granos y la comida para mantener a la familia durante un mes; y, a elección de la persona embargada, una vaca, tres ovejas o dos chivos, con la paja, la yerba o el alimento para sostenerlos un mes.\n\nHay excepciones (artículo 593): esos bienes sí se pueden embargar, por ejemplo, para pagar a quien los vendió o prestó el dinero para comprarlos, o por la comida suministrada a la familia.\n\nO sea, al que debe le pueden cobrar, pero no le pueden dejar sin cama, sin machete y sin su vaquita.',
         en: 'Article 592 protects what a family needs to live and work. The following, among others, cannot be seized: the everyday bed of the person and of the children living with them, and the clothes they wear; workers\' tools needed for their trade; grain and food to keep the family for one month; and, at the debtor\'s choice, one cow, three sheep or two goats, with the straw, grass or feed to keep them for a month.\n\nThere are exceptions (article 593): those goods can be seized, for example, to pay whoever sold them or lent the money to buy them, or for food supplied to the family.\n\nIn other words, a debtor can be made to pay, but cannot be left without a bed, a machete and the family cow.',
       },
-      art: 'campo',
     },
   ],
   story: {

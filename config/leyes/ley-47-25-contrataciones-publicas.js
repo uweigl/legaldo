@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'negocios',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 47-25 de contrataciones públicas explicada fácil: cómo venderle al Estado, registro de proveedor, MIPYMES y cómo reclamar.',
     en: 'Law 47-25 on public procurement made simple: how to sell to the State, supplier registry, small businesses and how to appeal.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'Primero, inscribirse en el Registro de Proveedor del Estado. Es el registro oficial y único de las personas y empresas, dominicanas o extranjeras, que quieren participar en las compras públicas, y lo maneja la DGCP. La idea es que sus datos estén ahí una vez, para no entregar los mismos papeles en cada institución.\n\nDespués, estar atento a las compras que publican las instituciones en el Sistema Electrónico de Contrataciones Públicas. La ley hace obligatorio usar ese sistema, así que casi todo el proceso pasa por internet.',
         en: 'First, register in the State Supplier Registry. It is the official, single registry of people and companies, Dominican or foreign, who want to take part in public purchases, and the DGCP runs it. The idea is that your data is there once, so you do not hand in the same papers at every institution.\n\nThen, keep an eye on the purchases institutions publish in the Electronic Public Procurement System. The law makes that system mandatory, so almost the whole process happens online.',
       },
-      art: 'negocio',
     },
     {
       h: { es: '¿De qué maneras compra el Estado?', en: 'In what ways does the State buy?' },
@@ -66,7 +64,6 @@ module.exports = {
         es: 'Una garantía es una fianza o depósito que asegura que usted va a cumplir. El reglamento pide dos. La garantía de seriedad de la oferta es el 1 % del monto que usted ofrece y va dentro del sobre con la oferta económica. Si gana, da la garantía de fiel cumplimiento del contrato, que es el 4 % del monto adjudicado. Para las MIPYMES, la garantía de fiel cumplimiento es solo el 1 % del monto adjudicado.\n\nLea siempre el pliego de condiciones (el documento que explica qué se compra y cómo participar): ahí se dice cuánto tiempo debe durar cada garantía.',
         en: 'A guarantee is a bond or deposit that ensures you will comply. The regulation asks for two. The bid guarantee is 1% of the amount you offer and goes in the envelope with the price offer. If you win, you give the performance guarantee, which is 4% of the amount awarded. For MSMEs, the performance guarantee is only 1% of the amount awarded.\n\nAlways read the bidding terms (pliego de condiciones, the document explaining what is being bought and how to take part): it says how long each guarantee must last.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Y si creo que la compra fue injusta?', en: 'What if I think the purchase was unfair?' },
@@ -74,7 +71,6 @@ module.exports = {
         es: 'Usted puede reclamar. Primero, con un recurso de reconsideración ante la misma institución que compró. Después, con un recurso jerárquico impropio ante la DGCP, que revisa si la institución respetó las reglas. La DGCP puede anular la decisión en todo o en parte, pero no puede escoger ella misma al ganador. Mientras tanto, se pueden pedir medidas cautelares, es decir, que se detenga algo para que el daño no se haga mayor.\n\nSi a su recurso le falta información, le dan 5 días hábiles para completarlo; si no lo completa, se archiva. Los plazos son cortos, así que conviene que un abogado de Juris lo revise enseguida.',
         en: 'You can appeal. First, with a request for reconsideration to the same institution that made the purchase. Then, with a "recurso jerárquico impropio" before the DGCP, which checks whether the institution followed the rules. The DGCP can annul the decision in whole or in part, but it cannot choose the winner itself. Meanwhile, you can ask for interim measures, meaning that something is paused so the harm does not grow.\n\nIf your appeal is missing information, you get 5 working days to complete it; if you do not, it is filed away. Deadlines are short, so it is wise to have a Juris lawyer review it right away.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Qué pasó con la Ley 340-06?', en: 'What happened to Law 340-06?' },

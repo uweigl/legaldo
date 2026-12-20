@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'campo',
-  art: 'campo',
   summary: {
     es: 'La Ley 4990 de Sanidad Vegetal, explicada fácil: plagas, cuarentena, la mosca de la fruta, exportar mangos y qué pide Agricultura al productor.',
     en: 'Plant Health Law 4990 made simple: pests, quarantine, the fruit fly, exporting mangoes and what the Ministry of Agriculture asks of growers.',

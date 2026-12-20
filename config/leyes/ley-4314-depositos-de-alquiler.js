@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'casa',
-  art: 'dinero',
   summary: {
     es: 'La Ley 4314 del depósito de alquiler en el Banco Agrícola ya no está vigente: qué decía y qué manda hoy la Ley 85-25 de alquileres.',
     en: 'Law 4314 on rental deposits at Banco Agrícola is no longer in force: what it said and what rental Law 85-25 requires today.',
@@ -54,7 +53,6 @@ module.exports = {
         es: 'Con la Ley 85-25, para vivienda el dueño puede pedir como depósito hasta dos meses de alquiler. En locales comerciales lo acuerdan las partes.\n\nLlevar el depósito al banco ya no es una obligación: si las partes lo acuerdan, el dueño puede depositarlo, con una copia del contrato, en el Banco Agrícola o en el Banco de Reservas del lugar del inmueble. Ese dinero gana un interés parecido al de una cuenta de ahorro.\n\nAl final, si usted entrega la casa bien, el dueño le devuelve el depósito o le autoriza a sacarlo. Si quiere retener algo, debe explicarlo por escrito, con pruebas, en no más de cinco días calendario. Las diferencias las resuelve el juez de paz en vivienda.',
         en: 'Under Law 85-25, for housing the landlord may ask for a deposit of up to two months\' rent. For business premises the parties agree it.\n\nPlacing the deposit in a bank is no longer mandatory: if the parties agree, the landlord may deposit it, with a copy of the lease, at Banco Agrícola or Banco de Reservas where the property is. It earns interest similar to a savings account.\n\nAt the end, if you return the property in good order, the landlord returns the deposit or authorises you to withdraw it. To keep any of it, the landlord must explain in writing, with evidence, within five calendar days. For housing, disputes go to the justice of the peace.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Qué hago si mi depósito se hizo con la ley vieja?', en: 'What if my deposit was made under the old law?' },

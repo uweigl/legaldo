@@ -180,7 +180,7 @@ function legislation(l, lang, url) {
     inLanguage: lang === 'de' ? 'en' : lang,
     url,
     mainEntityOfPage: url,
-    image: `${BASE_URL}/img/leyes/${l.art}.svg`,
+    image: `${BASE_URL}/img/leyes/${l.id}.webp`,
     about: { '@id': `${url}#ley` },
     articleSection: (l.parts || []).map((p) => text(p.h, lang)).filter(Boolean),
     dateModified: l.checked || undefined,

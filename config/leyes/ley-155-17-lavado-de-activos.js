@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'dinero',
-  art: 'dinero',
   summary: {
     es: 'La Ley 155-17 contra el lavado de activos explicada fácil: por qué el banco le pregunta de dónde viene su dinero y qué reportan los bancos.',
     en: 'Law 155-17 against money laundering made simple: why the bank asks where your money comes from and what banks must report.',
@@ -71,7 +70,6 @@ module.exports = {
         es: 'Toda persona, dominicana o extranjera, que entre o salga del país por aire, mar o tierra tiene que declarar, en el formulario de Aduanas, si lleva dinero en efectivo, valores o instrumentos al portador por US$10,000 o más, o su equivalente en otra moneda.\n\nLa declaración pide quién lleva el dinero, de quién es, de dónde viene, a dónde va, cuánto es y para qué se va a usar. Llevar el dinero no es delito; no declararlo es lo que le trae problemas.',
         en: 'Anyone, Dominican or foreign, entering or leaving the country by air, sea or land must declare, on the Customs form, whether they carry cash, securities or bearer instruments of US$10,000 or more, or the equivalent in another currency.\n\nThe declaration asks who carries the money, whose it is, where it comes from, where it is going, how much it is and what it will be used for. Carrying the money is not a crime; failing to declare it is what gets you in trouble.',
       },
-      art: 'viaje',
     },
     {
       h: { es: 'No son solo los bancos', en: 'It is not only banks' },

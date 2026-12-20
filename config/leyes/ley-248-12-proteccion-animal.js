@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'ambiente',
-  art: 'campo',
   summary: {
     es: 'La Ley 248-12 de protección animal explicada fácil: deberes del dueño, animales de carga, maltrato, crueldad, multas y cómo denunciar.',
     en: 'Law 248-12 on animal protection made simple: owners\' duties, working animals, mistreatment, cruelty, fines and how to report.',
@@ -44,7 +43,6 @@ module.exports = {
         es: 'Quien tiene o cría un animal debe mantenerlo limpio, darle comida y agua, y evitar que se escape a la calle o a la finca del vecino. También debe llevar un control de sus vacunas oficiales, sobre todo contra la rabia.\n\nEso es lo que la ley llama tenencia responsable: tener el animal y hacerse cargo de él. Un perro no es un adorno para el patio ni un timbre que ladra: es un ser vivo que depende de usted.',
         en: 'Anyone who keeps or breeds an animal must keep it clean, give it food and water, and stop it escaping into the street or the neighbour\'s land. They must also keep track of the animal\'s official vaccines, above all against rabies.\n\nThat is what the law calls responsible ownership: having the animal and taking care of it. A dog is not a yard ornament or a barking doorbell: it is a living being that depends on you.',
       },
-      art: 'familia',
     },
     {
       h: { es: 'El burro, el mulo y el caballo de trabajo', en: 'The working donkey, mule and horse' },
@@ -52,7 +50,6 @@ module.exports = {
         es: 'Los animales de trabajo también tienen derechos. La carga no puede pasar de un tercio del peso del animal: si el burro pesa 300 libras, no le eche más de 100. Hay que cuidarle el lomo, no se le pone a trabajar si está enfermo, y debe recibir comida y agua por lo menos cada 5 horas.\n\nLe toca un día de descanso a la semana y sombra. No se le puede dar golpes de más, y si se cae, hay que descargarlo. En las ciudades la ley prohíbe los carretones tirados por animales para vender comida o cargar cosas; el Estado debe ofrecer vehículos para reemplazarlos.',
         en: 'Working animals have rights too. The load may not exceed one third of the animal\'s weight: if the donkey weighs 300 pounds, do not load more than 100. You must protect its back, it may not be worked while sick, and it must get food and water at least every 5 hours.\n\nIt is owed one day of rest a week and shade. It may not be beaten excessively, and if it falls, it must be unloaded. In cities the law bans animal-drawn carts for selling food or hauling goods; the State must offer vehicles to replace them.',
       },
-      art: 'campo',
     },
     {
       h: { es: 'Descuido, maltrato y crueldad: no es lo mismo', en: 'Neglect, mistreatment and cruelty are not the same' },
@@ -60,7 +57,6 @@ module.exports = {
         es: 'La ley separa tres faltas. La negligencia es el descuido: no darle agua, comida o atención. El maltrato es hacerle daño, por ejemplo ponerlo a pelear; la ley deja fuera las lidias de gallos. La crueldad es lo más grave: abandonar al animal, envenenarlo o atropellarlo a propósito.\n\nLas penas suben con la falta. Por negligencia, de 1 a 3 meses de prisión y de 5 a 10 salarios mínimos de multa. Por maltrato, de 3 a 6 meses y de 10 a 20 salarios mínimos. Por crueldad, de 6 meses a 1 año y de 25 a 50 salarios mínimos. Si se repite, la pena es el doble.',
         en: 'The law separates three offences. Neglect is carelessness: not giving water, food or care. Mistreatment is causing harm, for example making animals fight; the law leaves cockfights out. Cruelty is the most serious: abandoning the animal, poisoning it or running it over on purpose.\n\nThe penalties rise with the offence. For neglect, 1 to 3 months in prison and a fine of 5 to 10 minimum wages. For mistreatment, 3 to 6 months and 10 to 20 minimum wages. For cruelty, 6 months to 1 year and 25 to 50 minimum wages. If it is repeated, the penalty is doubled.',
       },
-      art: 'justicia',
     },
     {
       h: { es: 'Si atropella un animal en la carretera', en: 'If you run over an animal on the road' },
@@ -68,7 +64,6 @@ module.exports = {
         es: 'Quien atropella un animal debe ayudarlo. Dejarlo tirado en la carretera cuenta como crueldad, con las penas de la crueldad.\n\nY a los ayuntamientos les toca recoger los animales muertos en la vía pública. Si en su calle hay uno, avise al ayuntamiento: es su deber recogerlo, y nadie quiere esa sorpresa en la puerta de la casa.',
         en: 'Anyone who runs over an animal must help it. Leaving it lying on the road counts as cruelty, with the penalties for cruelty.\n\nAnd town halls are responsible for collecting dead animals from public roads. If there is one in your street, tell the town hall: collecting it is their duty, and nobody wants that surprise at their front door.',
       },
-      art: 'transito',
     },
     {
       h: { es: 'Venta de animales y circos', en: 'Selling animals and circuses' },
@@ -76,7 +71,6 @@ module.exports = {
         es: 'Vender animales en sitios no autorizados se castiga con el cierre del lugar, una multa de 3 a 6 salarios mínimos (los que fija la Tesorería de la Seguridad Social) y de 1 a 3 meses de servicio social, o sea, trabajo para la comunidad, en lugares que cuidan animales.\n\nLa ley también prohíbe los circos con animales. Los leones y los elefantes no son para hacer piruetas por un boleto.',
         en: 'Selling animals in unauthorised places is punished with closure of the place, a fine of 3 to 6 minimum wages (as set by the Social Security Treasury) and 1 to 3 months of social service, that is, community work, at places that care for animals.\n\nThe law also bans circuses with animals. Lions and elephants are not there to do tricks for a ticket.',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Cómo denunciar', en: 'How to report' },
@@ -84,7 +78,6 @@ module.exports = {
         es: 'La ley dice que todo el mundo tiene el deber de informar sobre los animales sin dueño que andan por la calle y de denunciar la crueldad. La Policía Nacional y los ayuntamientos pueden crear unidades de policía animal.\n\nSi las autoridades no hacen su trabajo, cualquier ciudadano tiene derecho a exigirles que cumplan la ley, incluso ante la justicia. La ley también pidió crear albergues para animales. Si ve un caso de crueldad, anote la fecha, el lugar y, si puede, tome fotos sin ponerse en peligro. Un abogado de Juris puede orientarle sobre cómo presentar la denuncia.',
         en: 'The law says everyone has a duty to report stray animals in the streets and to report cruelty. The National Police and town halls may set up animal police units.\n\nIf the authorities do not do their job, any citizen has the right to demand that they comply with the law, including in court. The law also called for animal shelters to be set up. If you see a case of cruelty, note the date and place and, if you can, take photos without putting yourself at risk. A Juris lawyer can advise you on how to file the complaint.',
       },
-      art: 'justicia',
     },
   ],
   story: {

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'datos',
   summary: {
     es: 'La Ley 53-07 de delitos de alta tecnología, explicada fácil: estafas por WhatsApp, cuentas hackeadas, chantaje, fotos íntimas y dónde denunciar.',
     en: 'Law 53-07 on high-tech crimes in plain words: WhatsApp scams, hacked accounts, blackmail, intimate photos and where to report.',
@@ -67,7 +66,6 @@ module.exports = {
         es: 'La ley crea el DICAT. Es un departamento de la Policía Nacional. Su tarea es investigar todas las denuncias de estos delitos. El Ministerio Público tiene además su propia fiscalía para esto: la Pedatec (Procuraduría Especializada contra los Crímenes y Delitos de Alta Tecnología).\n\nVaya pronto. Las compañías de internet y de teléfono tienen que guardar los datos de conexión por lo menos noventa días. Esos datos ayudan a dar con el culpable. Lleve capturas de pantalla, números, enlaces, fechas y los comprobantes de cualquier pago.',
         en: 'The law creates the DICAT (High-Technology Crimes Investigation Department), which is part of the National Police and is tasked with investigating every report of these crimes. The Public Prosecutor’s Office also has a specialised unit, the Procuraduría Especializada contra los Crímenes y Delitos de Alta Tecnología (Pedatec).\n\nGo soon. The law requires internet and phone companies to keep connection data for at least ninety days, and that data helps find the culprit. Bring screenshots, numbers, links, dates and the receipts of any payment.',
       },
-      art: 'seguridad',
     },
     {
       h: { es: 'Sus derechos si usted es la víctima', en: 'Your rights if you are the victim' },

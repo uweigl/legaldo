@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'justicia',
-  art: 'justicia',
   summary: {
     es: 'La Ley 50-88 de drogas explicada fácil: qué prohíbe, cómo se castiga la simple posesión y el tráfico, y qué pasa con quien tiene una adicción.',
     en: 'Law 50-88 on drugs in plain words: what it forbids, how simple possession and trafficking are punished, and what happens to people with an addiction.',
@@ -66,7 +65,6 @@ module.exports = {
         es: 'La ley distingue entre el aficionado (quien empieza a usar drogas), el habituado (quien las usa con frecuencia) y el adicto o farmacodependiente (quien depende de ellas). Cuando a alguien lo someten como simple poseedor, el fiscal puede enviarlo a una Comisión Multidisciplinaria de médicos que evalúa si es adicto.\n\nSi lo es, la comisión puede recomendar al tribunal que reciba tratamiento en un centro público o privado. El tiempo de rehabilitación cuenta como parte de la pena, y si la persona se cura por completo y presenta el certificado del centro, el juez puede dictar su descargo definitivo. Si abandona el tratamiento, ese tiempo no se le cuenta.',
         en: 'The law distinguishes between the beginner (someone starting to use drugs), the habitual user (who uses them often) and the addict or drug-dependent person (who depends on them). When someone is charged as a simple holder, the prosecutor can send them to a Multidisciplinary Commission of doctors that assesses whether they are addicted.\n\nIf so, the commission can recommend to the court that they receive treatment in a public or private centre. Time in rehabilitation counts as part of the sentence, and if the person fully recovers and presents the centre’s certificate, the judge can issue a final discharge. If they abandon treatment, that time is not counted.',
       },
-      art: 'salud',
     },
     {
       h: { es: 'Sus derechos si a usted lo acusan', en: 'Your rights if you are accused' },
@@ -81,7 +79,6 @@ module.exports = {
         es: 'La ley crea la Dirección Nacional de Control de Drogas (DNCD), que depende del Poder Ejecutivo. Su tarea es hacer cumplir esta ley, prevenir y perseguir el consumo, la venta y el tráfico de drogas en todo el país, e investigar y preparar los casos para llevarlos a la justicia.\n\nSi usted sabe de un punto de venta de drogas en su comunidad, puede informarlo a la DNCD o al Ministerio Público. Si un familiar necesita ayuda por una adicción, buscar tratamiento a tiempo es lo más importante: la ley misma prefiere la rehabilitación para quien de verdad es adicto.',
         en: 'The law creates the National Drug Control Directorate (DNCD), which reports to the Executive Branch. Its task is to enforce this law, prevent and pursue drug use, sale and trafficking throughout the country, and investigate and prepare cases for the courts.\n\nIf you know of a drug selling point in your community, you can report it to the DNCD or the Public Prosecutor’s Office. If a relative needs help with an addiction, getting treatment in time matters most: the law itself prefers rehabilitation for people who are truly addicted.',
       },
-      art: 'seguridad',
     },
   ],
   story: {

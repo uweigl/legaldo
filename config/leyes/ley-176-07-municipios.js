@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 176-07 de municipios explicada fácil: qué hace el ayuntamiento, la junta de distrito municipal, el presupuesto participativo y cómo reclamar.',
     en: 'Law 176-07 on municipalities made simple: what the town council does, municipal district boards, participatory budgeting and how to complain.',
@@ -49,7 +48,6 @@ module.exports = {
         es: 'La ley le da al ayuntamiento muchos asuntos como cosa propia. Por ejemplo: el tránsito en las calles y caminos y el uso del espacio público. Los bomberos. El plan de la ciudad y que se construya según las reglas. Los parques y áreas verdes. La limpieza y la recogida de basura. La luz de las calles. Los mercados, mataderos y cementerios. Los caminos del campo, las aceras y los contenes. Y el transporte público dentro de la ciudad.\n\nHay servicios que todo municipio tiene que dar sí o sí. Entre otros: cementerio, recogida y disposición de la basura, limpieza de calles, arreglo de calles, aceras y caminos rurales, plazas y parques, biblioteca pública, canchas y lugares de deporte, matadero, mercado, defensa civil y bomberos. Las autopistas y carreteras entre municipios son del Gobierno central.',
         en: 'The law gives the town council many matters as its own. For example: traffic on streets and roads and the use of public space. Firefighters. The town plan and making sure building follows the rules. Parks and green areas. Cleaning and rubbish collection. Street lighting. Markets, slaughterhouses and cemeteries. Country roads, pavements and kerbs. And public transport within the town.\n\nSome services every municipality must provide, no matter what. Among others: a cemetery, rubbish collection and disposal, street cleaning, repair of streets, pavements and rural roads, squares and parks, a public library, sports courts and facilities, a slaughterhouse, a market, civil defence and firefighters. Motorways and roads between municipalities belong to central government.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Y la junta de distrito municipal?', en: 'And the municipal district board?' },
@@ -57,7 +55,6 @@ module.exports = {
         es: 'Un distrito municipal es una parte del municipio, creada por ley, que se administra con cierta independencia pero bajo la coordinación del municipio al que pertenece. Lo gobiernan un director y una junta de distrito municipal con 3 vocales, que hacen un papel parecido al del concejo de regidores. Se eligen por voto directo de los que viven en el distrito.\n\nLa junta se encarga, en su territorio, de cosas como calles, aceras, caminos vecinales y puentes; cementerios; alumbrado público; recogida de basura y limpieza; registro de marcas y señales de animales; y vigilancia de caminos, campos, fuentes y ríos. Si usted vive en el campo, muchas veces su primera puerta es la junta de distrito.',
         en: 'A municipal district is part of a municipality, created by law, that is run with some independence but under the coordination of its municipality. It is governed by a director and a municipal district board with 3 vocales (members), who play a role similar to the council of regidores. They are elected by direct vote of the district\'s residents.\n\nThe board handles, within its territory, things like streets, pavements, local roads and bridges; cemeteries; street lighting; rubbish collection and cleaning; the register of livestock brands and marks; and watching over roads, fields, springs and rivers. If you live in the countryside, the district board is often your first door.',
       },
-      art: 'campo',
     },
     {
       h: { es: '¿En qué se tiene que gastar el dinero?', en: 'What must the money be spent on?' },
@@ -65,7 +62,6 @@ module.exports = {
         es: 'El ayuntamiento recibe dinero del Presupuesto Nacional y cobra sus propios arbitrios y tasas. La ley no le deja gastarlo como quiera: el artículo 21 pone topes en porcentajes para el pago de personal y el funcionamiento, un mínimo para obras e inversión, y una parte para programas de educación, salud y género. Esos porcentajes se cambiaron en 2025 con la Ley 75-25.\n\nEl ayuntamiento debe publicar periódicamente cómo va su gasto, sobre todo la inversión, en boletines, en su página web u otros medios.',
         en: 'The council receives money from the national budget and collects its own local taxes and fees. The law does not let it spend as it pleases: article 21 sets percentage caps for staff and running costs, a minimum for works and investment, and a share for education, health and gender programmes. Those percentages were changed in 2025 by Law 75-25.\n\nThe council must regularly publish how its spending is going, especially investment, in bulletins, on its website or by other means.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Qué es el presupuesto participativo?', en: 'What is participatory budgeting?' },
@@ -80,7 +76,6 @@ module.exports = {
         es: 'Como munícipe, usted tiene derechos. Puede usar los servicios del municipio y exigir que se presten bien. Puede participar en lo que hace el ayuntamiento. Puede ver sus archivos y sacar copias. Y puede reclamar contra lo que le haga daño. Cada ayuntamiento debe tener una Oficina de Acceso a la Información Municipal.\n\nHay varias formas de participar. El derecho de petición. El referéndum y el plebiscito municipal, que los puede pedir el 5 % de los inscritos en el registro electoral del municipio. El cabildo abierto. Y el presupuesto participativo.\n\nSi no está de acuerdo con una decisión del ayuntamiento, tiene dos caminos. Puede pedir una reconsideración al mismo órgano que la tomó, dentro de un mes desde que se la notificaron. O puede ir directo a la vía contencioso-administrativa.',
         en: 'As a resident, you have rights. You can use the municipal services and demand they are provided well. You can take part in what the council does. You can look at its records and get copies. And you can complain about anything that harms you. Every town council must have a Municipal Information Access Office.\n\nThere are several ways to take part. The right of petition. The municipal referendum and plebiscite, which 5% of those on the municipality’s electoral roll can request. The open town meeting (cabildo abierto). And participatory budgeting.\n\nIf you disagree with a council decision, you have two paths. You can ask the same body that made it to reconsider, within one month of being notified. Or you can go straight to the administrative courts.',
       },
-      art: 'justicia',
     },
   ],
   story: {

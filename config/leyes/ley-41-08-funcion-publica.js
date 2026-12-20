@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'trabajo',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 41-08 de Función Pública explicada fácil: derechos del empleado público, vacaciones, carrera, cese, indemnización y recursos.',
     en: 'Law 41-08 on the Dominican civil service made simple: public employees\' rights, holidays, career, dismissal, compensation and appeals.',
@@ -64,7 +63,6 @@ module.exports = {
         es: 'Depende de su clase. Si usted es de estatuto simplificado, tiene más de un año y lo sacan sin justa causa, le toca una indemnización de un mes de sueldo por cada año trabajado (o fracción de más de seis meses), con un tope de 18 meses. Una empleada de estatuto simplificado embarazada solo puede ser despedida por las faltas más graves que dice la ley.\n\nSi usted es de carrera y eliminan su puesto, no hay otro vacante y no le toca pensión, recibe la misma indemnización de un mes por año, con tope de 18 meses. La institución tiene 15 días para tramitar el pago desde que se declara injustificado el cese, y el pago debe hacerse en no más de 90 días desde que empieza el trámite.',
         en: 'It depends on your kind. If you are simplified-status staff, have more than a year and are removed without just cause, you are owed one month\'s salary for each year worked (or part over six months), capped at 18 months. A pregnant simplified-status employee can only be dismissed for the most serious faults in the law.\n\nIf you are a career official and your post is abolished, with no other vacancy and no pension due, you receive the same compensation of one month per year, capped at 18 months. The institution has 15 days to process payment from when the removal is declared unjustified, and payment must be made within 90 days of starting the process.',
       },
-      art: 'dinero',
     },
     {
       h: { es: '¿Cómo reclamo si me tratan injustamente?', en: 'How do I appeal if I am treated unfairly?' },
@@ -72,7 +70,6 @@ module.exports = {
         es: 'La ley da tres escalones. Primero, el recurso de reconsideración: una carta a la misma autoridad que tomó la decisión, dentro de 15 días francos desde que recibe la decisión. Si en 30 días no le contestan, se toma como que dijeron que no.\n\nSegundo, el recurso jerárquico, ante el superior de esa autoridad, también dentro de 15 días francos. Tercero, si no le dan la razón, el recurso contencioso administrativo ante el tribunal, dentro de 30 días francos. Si lleva su caso a conciliación ante la Comisión de Personal de su institución, el plazo de la reconsideración se detiene hasta que le entreguen el acta. Como son plazos cortos y cuentan de una forma especial, conviene que un abogado de Juris los revise con usted.',
         en: 'The law gives three steps. First, a request for reconsideration: a letter to the same authority that made the decision, within 15 clear days from receiving it. If there is no answer in 30 days, it counts as a no.\n\nSecond, a hierarchical appeal to that authority\'s superior, also within 15 clear days. Third, if you still lose, an administrative court action, within 30 clear days. If you take your case to conciliation before your institution\'s Personnel Commission, the reconsideration deadline is paused until you receive the record. Since the deadlines are short and counted in a special way, it is worth having a Juris lawyer check them with you.',
       },
-      art: 'justicia',
     },
   ],
   story: {

@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'base',
-  art: 'familia',
   summary: {
     es: 'El Código Civil dominicano explicado fácil: contratos, compraventa, propiedad, linderos, herencia, testamento, bienes del matrimonio y daños.',
     en: 'The Dominican Civil Code in plain words: contracts, sales, property, boundaries, inheritance, wills, marital property and damages.',
@@ -47,7 +46,6 @@ module.exports = {
         es: 'Un contrato es un acuerdo en el que una o más personas se obligan a dar, hacer o no hacer algo (artículo 1101). Para que valga hacen falta cuatro cosas (artículo 1108): que la persona que se obliga esté de acuerdo, que tenga capacidad para contratar, que haya un objeto claro y que la causa sea lícita. Si el acuerdo se dio por error, por violencia o por engaño, no hay consentimiento válido (artículo 1109).\n\nUna vez hecho bien, el contrato es ley para quienes lo firmaron: no se puede deshacer sino por acuerdo de ambos o por las causas que la ley permite, y se debe cumplir de buena fe (artículo 1134). Quien reclama que le cumplan tiene que probarlo, y quien dice que ya pagó tiene que probar el pago (artículo 1315). Por eso: todo por escrito, y guarde los recibos.',
         en: 'A contract is an agreement in which one or more people bind themselves to give, do or not do something (article 1101). To be valid it needs four things (article 1108): the consent of the person who binds themselves, their capacity to contract, a definite object, and a lawful cause. Consent given by mistake, under violence or through fraud is not valid (article 1109).\n\nOnce properly made, the contract is law for those who signed it: it can only be undone by mutual agreement or for reasons the law allows, and must be performed in good faith (article 1134). Whoever demands performance must prove it, and whoever says they already paid must prove payment (article 1315). So: everything in writing, and keep your receipts.',
       },
-      art: 'negocio',
     },
     {
       h: { es: 'Compré un terreno o un animal: ¿cuándo es mío?', en: 'I bought land or an animal: when is it mine?' },
@@ -62,7 +60,6 @@ module.exports = {
         es: 'La propiedad es el derecho de gozar y disponer de las cosas del modo más completo, siempre que no se haga un uso prohibido por las leyes (artículo 544). Nadie puede obligarle a ceder su propiedad sino por utilidad pública y con justa indemnización (artículo 545). Lo que su tierra produce, la cosecha y las crías, también es suyo (artículo 546), y ser dueño del suelo incluye lo de encima y lo de abajo (artículo 552).\n\nCon el vecino hay reglas de convivencia, llamadas servidumbres. Por ejemplo, el terreno de abajo tiene que recibir el agua que baja sola del terreno de arriba, y el de abajo no puede hacer un dique para trancarla (artículo 640). Y si su finca queda encerrada, sin salida a la vía pública, puede reclamar un paso por los terrenos vecinos, pagando el daño que cause (artículo 682).',
         en: 'Property is the right to enjoy and dispose of things in the fullest way, as long as the use is not forbidden by law (article 544). Nobody can force you to give up your property except for public utility and with fair compensation (article 545). What your land produces, crops and young animals, is also yours (article 546), and owning the ground includes what is above and below it (article 552).\n\nWith neighbours there are rules for living side by side, called servitudes. For example, lower land must receive water that flows down naturally from higher land, and the lower owner may not build a dam to block it (article 640). And if your plot is landlocked, with no way out to a public road, you can claim a right of way across neighbouring land, paying for the damage it causes (article 682).',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Quién hereda cuando alguien muere?', en: 'Who inherits when someone dies?' },
@@ -70,7 +67,6 @@ module.exports = {
         es: 'Heredan los hijos y descendientes, los padres y abuelos, y los demás parientes (hermanos, tíos, primos), en el orden que fija el código (artículo 731). Los hijos heredan a sus padres sin importar si son hembras o varones, ni quién nació primero, ni si son de distintos matrimonios, y heredan por partes iguales (artículo 745).\n\nEl esposo o la esposa que sobrevive hereda los bienes propios del difunto solo si no quedan parientes con derecho a heredar (artículo 767); si nadie hereda, los bienes van al Estado (artículo 768). Pero ojo: si estaban casados en comunidad, la mitad de los bienes comunes ya es del cónyuge que sobrevive (artículo 1474), así que eso no se reparte como herencia.\n\nNadie está obligado a quedarse con una herencia en común para siempre: siempre se puede pedir la partición (artículo 815).',
         en: 'Children and descendants inherit, then parents and grandparents, and other relatives (siblings, uncles and aunts, cousins), in the order the code sets (article 731). Children inherit from their parents regardless of sex, birth order, or being from different marriages, and they inherit in equal shares (article 745).\n\nThe surviving husband or wife inherits the deceased\'s own property only if there are no relatives entitled to inherit (article 767); if nobody inherits, it goes to the State (article 768). But note: if they were married under community property, half of the common property already belongs to the surviving spouse (article 1474), so that half is not shared out as inheritance.\n\nNobody is forced to keep an inheritance undivided forever: partition can always be requested (article 815).',
       },
-      art: 'herencia',
     },
     {
       h: { es: '¿Puedo dejarle todo a un solo hijo en un testamento?', en: 'Can I leave everything to one child in a will?' },
@@ -85,7 +81,6 @@ module.exports = {
         es: 'Si la pareja se casa sin hacer un contrato de bienes, rige la comunidad (artículo 1400). Entran en la comunidad los muebles, los frutos y rentas que se ganen durante el matrimonio y todos los inmuebles que se compren durante el matrimonio (artículo 1401). Un inmueble se considera de la comunidad salvo que se pruebe que uno de los dos ya lo tenía antes de casarse o que lo recibió por herencia o donación (artículo 1402).\n\nDesde la Ley 189-01, el marido y la mujer administran juntos los bienes comunes, y para venderlos o hipotecarlos hace falta el consentimiento de los dos (artículo 1421). Cuando la comunidad se termina, por divorcio o por muerte, lo que queda se reparte por mitad (artículo 1474).',
         en: 'If a couple marries without a property agreement, community property applies (article 1400). The community includes movable property, the income and returns earned during the marriage, and all real estate bought during the marriage (article 1401). Real estate is presumed to be community property unless it is proven that one spouse owned it before marrying or received it by inheritance or gift (article 1402).\n\nSince Law 189-01, husband and wife manage the common property together, and selling or mortgaging it requires both spouses\' consent (article 1421). When the community ends, by divorce or death, what remains is split in half (article 1474).',
       },
-      art: 'familia',
     },
     {
       h: { es: 'Si alguien me causa un daño, ¿me tiene que pagar?', en: 'If someone harms me, do they have to pay?' },

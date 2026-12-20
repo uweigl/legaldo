@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 344 de expropiación explicada fácil: cuándo el Estado puede quitarle un terreno, el justo valor, el pago previo, la urgencia y el tribunal.',
     en: 'Expropriation Law 344 made simple: when the State may take your land, fair value, prior payment, urgency and the courts.',
@@ -40,7 +39,6 @@ module.exports = {
         es: 'Solo en ciertas condiciones. El artículo 51 de la Constitución dice que nadie puede ser privado de su propiedad sino por una causa justificada de utilidad pública o de interés social, y con el pago previo de su justo valor. Ese valor se fija por acuerdo entre usted y el Estado, o por sentencia de un tribunal.\n\nLa única excepción al pago previo es cuando se ha declarado un Estado de Emergencia o de Defensa: ahí la indemnización puede venir después. Fuera de eso, primero se paga y después se toma.\n\nLa Ley 344 sirve para las expropiaciones que hacen el Estado, el Distrito Nacional y los municipios (que la ley vieja llama "comunes").',
         en: 'Only under certain conditions. Article 51 of the Constitution says no one may be deprived of property except for a justified cause of public use or social interest, and with prior payment of its fair value. That value is set by agreement between you and the State or by a court judgment.\n\nThe only exception to prior payment is a declared State of Emergency or of Defence: then compensation may come later. Otherwise, payment comes first and the taking after.\n\nLaw 344 governs expropriations by the State, the National District and the municipalities (called "comunes" in the old wording).',
       },
-      art: 'constitucion',
     },
     {
       h: { es: '¿Cómo empieza una expropiación?', en: 'How does an expropriation start?' },
@@ -48,7 +46,6 @@ module.exports = {
         es: 'Por lo general empieza con un decreto del Presidente que declara de utilidad pública e interés social la compra de ciertos terrenos, con el número de parcela, la superficie y para qué obra se necesitan. Esos decretos se publican en la Gaceta Oficial y citan la Ley 344.\n\nEl decreto suele decir que, si no se llega a un acuerdo amigable con los dueños, la Dirección General de Bienes Nacionales hará los procedimientos para obtener la expropiación.\n\nSi su parcela aparece en un decreto, no se asuste, pero tampoco se quede quieto: busque el decreto, revise que la parcela sea la suya y prepare sus papeles (título, plano, recibos, fotos de lo que tiene sembrado o construido).',
         en: 'It usually starts with a presidential decree declaring the purchase of certain land to be of public use and social interest, listing the parcel numbers, the area and the works it is needed for. These decrees are published in the Official Gazette and cite Law 344.\n\nThe decree typically says that if no friendly agreement is reached with the owners, the Directorate General of National Assets (Bienes Nacionales) will pursue the expropriation.\n\nIf your parcel appears in a decree, do not panic, but do not sit still either: find the decree, check the parcel is yours and gather your papers (title, survey plan, receipts, photos of what you have planted or built).',
       },
-      art: 'tierra',
     },
     {
       h: { es: '¿Y si no estamos de acuerdo con el precio?', en: 'What if we do not agree on the price?' },
@@ -56,7 +53,6 @@ module.exports = {
         es: '¿Qué pasa si no hay acuerdo sobre el valor? La Ley 344, tal como la dejó la Ley 108-05, da un camino. El Estado, el municipio o el Distrito Nacional van ante el juez con un escrito llamado instancia. Si el Estado no actúa, lo puede hacer el dueño perjudicado. El escrito pide la expropiación y que se fije el precio. Va ante el juez de primera instancia o ante el tribunal de tierras (de jurisdicción original), según el caso.\n\nSi solo se toma una parte del terreno, hay que llevar un plano de subdivisión aprobado por Mensuras Catastrales. El juez manda anotar el proceso en el registro del inmueble. Y cuando la sentencia queda firme, manda registrar el inmueble a nombre de quien corresponda.',
         en: 'Law 344, as rewritten by Law 108-05, says that if there is no agreement on value, the State, municipality or National District (or the affected owner if the State does nothing) files a petition with the court of first instance or the land court, as applicable, asking for the expropriation and for the price to be set.\n\nIf only part of the land is taken, a subdivision plan approved by the Cadastral Survey office must be filed. The judge orders the process noted on the property\'s register, and once the judgment is final, orders the property registered to whoever is entitled.',
       },
-      art: 'justicia',
     },
     {
       h: { es: '¿Pueden entrar antes de pagarme? La urgencia', en: 'Can they move in before paying? Urgency' },
@@ -71,7 +67,6 @@ module.exports = {
         es: 'La Ley 108-05 de Registro Inmobiliario protege al dueño: cuando un inmueble es expropiado por el Estado, el Registrador de Títulos no registra el traspaso de ningún derecho sobre ese inmueble hasta que se demuestre que el dueño registrado recibió del Estado la totalidad de lo que le corresponde.\n\nY si hay un pleito sobre quién es el dueño, eso no detiene la expropiación: según el párrafo del artículo 15 de la Ley 344, el tribunal que conoce el pleito nombra un guardián que representa a los que se disputan la propiedad. El Estado también puede excluir terrenos de una expropiación con otro decreto.',
         en: 'Real Estate Registration Law 108-05 protects the owner: when property is expropriated by the State, the Title Registrar will not register a transfer of any right in it until it is shown that the registered owner has received the full amount owed by the State.\n\nA dispute over who owns the land does not stop the expropriation: under the paragraph of article 15 of Law 344, the court hearing the dispute appoints a guardian to represent those claiming the property. The State may also exclude land from an expropriation by a later decree.',
       },
-      art: 'casa',
     },
     {
       h: { es: '¿Cobro completo? El impuesto que retienen', en: 'Do I get it all? The tax withheld' },
@@ -79,7 +74,6 @@ module.exports = {
         es: 'La DGII recuerda que, cuando el Ministerio de Hacienda paga una expropiación hecha bajo la Ley 344, debe retener el cinco por ciento (5%) como pago a cuenta del Impuesto sobre la Renta, sea el dueño una persona o una empresa. Ese cinco por ciento no es un regalo al Estado: es un adelanto de impuestos que cuenta a su favor en su declaración.\n\nEl mismo aviso aclara que, aunque usted ceda su crédito a otra persona o firme un poder o un contrato de cuota litis (pagar al abogado con una parte de lo que se cobre), la retención sigue igual.',
         en: 'The DGII notes that when the Ministry of Finance pays an expropriation made under Law 344, it must withhold five per cent (5%) as an advance payment of income tax, whether the owner is a person or a company. That five per cent is not a gift to the State: it is a tax prepayment credited in your return.\n\nThe same notice says the withholding still applies if you assign your claim to someone else or sign a power of attorney or contingency-fee agreement (paying a lawyer with a share of what is recovered).',
       },
-      art: 'impuestos',
     },
   ],
   story: {

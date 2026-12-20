@@ -15,7 +15,6 @@ module.exports = {
     },
   },
   topic: 'derechos',
-  art: 'gobierno',
   summary: {
     es: 'La Ley 20-23 de régimen electoral explicada fácil: la cédula, cómo inscribirse y votar, el horario, la Junta Central Electoral y el voto en el exterior.',
     en: 'Electoral Law 20-23 made simple: the cédula, how to register and vote, polling hours, the Junta Central Electoral and voting abroad.',
@@ -52,7 +51,6 @@ module.exports = {
         es: 'Todo ciudadano tiene el deber y el derecho de sacar su cédula. Hay dos tipos. La cédula de identidad y electoral es la que se usa para votar. La cédula de identidad (de otro color, que dice "NO VOTA") es para los menores desde los doce años que la quieran sacar, para militares y policías en servicio y para los extranjeros residentes. Para sacarla hay que ir en persona y llevar el acta de nacimiento.\n\nUna vez que la tiene, no hace falta renovarla, salvo que se pierda o se dañe mucho, que usted cambie de nombre o de estado civil (por ejemplo, al casarse o divorciarse), o que se venza. Si cambia de nombre o de estado civil, tiene que presentarla en el centro de cedulación más cercano. Los duplicados y los cambios de datos llevan una tasa que fija la JCE.',
         en: 'Every citizen has the duty and the right to get a cédula. There are two kinds. The cédula de identidad y electoral is the one used to vote. The cédula de identidad (a different colour, marked "NO VOTA", does not vote) is for minors from twelve who want one, serving military and police, and foreign residents. You must go in person and bring your birth certificate.\n\nOnce you have it, it does not need renewing, unless it is lost or badly damaged, you change your name or civil status (for example, on marrying or divorcing), or it expires. If your name or civil status changes, you must present it at the nearest cédula centre. Duplicates and data changes carry a fee set by the JCE.',
       },
-      art: 'datos',
     },
     {
       h: { es: '¿Quién puede votar y dónde?', en: 'Who can vote and where?' },
@@ -81,7 +79,6 @@ module.exports = {
         es: 'Si usted vive fuera del país, también puede votar. Vota para presidente y vicepresidente. Y vota para los diputados que representan a los dominicanos en el exterior. Para eso necesita dos cosas: su cédula de identidad y electoral, y estar inscrito en el Registro de Electores Residentes en el Exterior. Inscribirse es voluntario. Solo hay que presentar la cédula.\n\nSi usted tiene otra nacionalidad, también puede votar. Debe cumplir los requisitos, y el país de su otra nacionalidad no se lo debe prohibir.',
         en: 'If you live outside the country, you can still vote. You vote for president and vice-president. And you vote for the deputies who represent Dominicans abroad. For that you need two things: your identity and electoral card, and to be registered in the Register of Voters Living Abroad. Registering is voluntary. You only need to show your card.\n\nIf you have another nationality, you can vote too. You must meet the requirements, and the country of your other nationality must not forbid it.',
       },
-      art: 'viaje',
     },
     {
       h: { es: '¿Qué hago si no me dejan votar?', en: 'What can I do if I am prevented from voting?' },
@@ -89,7 +86,6 @@ module.exports = {
         es: '¿Le impidieron votar? ¿Le violaron sus derechos, su libertad o su seguridad durante la elección? Entonces puede pedir amparo, que es una protección rápida. Lo puede pedir usted mismo o por medio de otra persona. Puede ser por escrito o de palabra. Puede ir ante cualquier juez o autoridad, y sobre todo ante las juntas electorales o el Tribunal Superior Electoral.\n\nLa ley también castiga los delitos en las elecciones. Para eso creó una Procuraduría Especializada, dentro de la Procuraduría General de la República. Ella investiga y persigue esos delitos.',
         en: 'Were you stopped from voting? Were your rights, freedom or safety violated during the election? Then you can ask for amparo, which is fast protection. You can ask for it yourself or through someone else. It can be in writing or by word of mouth. You can go to any judge or authority, and above all to the electoral boards or the Superior Electoral Court.\n\nThe law also punishes election crimes. For that it created a Specialised Prosecutor’s Office, within the Attorney General’s Office. It investigates and prosecutes those crimes.',
       },
-      art: 'justicia',
     },
   ],
   story: {
