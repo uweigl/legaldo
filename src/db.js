@@ -203,7 +203,17 @@ function addColumn(table, column, type) {
   if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
 }
 addColumn('cases', 'quote_accepted_ip', 'TEXT');
-addColumn('login_codes', 'link_hash', 'TEXT'); // the one-click sign-in link in the code's email (sha256 of its token)
+addColumn('login_codes', 'link_hash', 'TEXT');
+// Biblioteca Juris: a lawyer's check of a law's OCR text (Despacho → Textos de leyes). `text` is the corrected text
+// (null keeps the file's), `checked_by` set means it was compared with the source and is shown on the site.
+db.exec(`CREATE TABLE IF NOT EXISTS law_text_reviews (
+  law_id TEXT PRIMARY KEY,
+  text TEXT,
+  edited_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  edited_at TEXT,
+  checked_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  checked_at TEXT
+)`); // the one-click sign-in link in the code's email (sha256 of its token)
 addColumn('documents', 'removed_at', 'TEXT'); // set when the client takes a file back; the lawyer can restore it
 // Half to start, half at the end: whether this case's fee is split, and where the second half stands.
 addColumn('cases', 'pay_split', 'INTEGER NOT NULL DEFAULT 0');

@@ -6493,3 +6493,12 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-text-body p[id] { scroll-margin-top: 5rem; }
 .lw-text-body p[id]:target { background: #fff6d6; border-radius: 6px; box-shadow: 0 0 0 6px #fff6d6; }
 .lw-text-h { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; text-transform: none; overflow-wrap: anywhere; }
+
+/* Despacho → Textos de leyes por revisar */
+.lt-list { list-style: none; padding: 0; margin: 1rem 0; }
+.lt-row { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line, #e6e1d8); }
+.lt-row .hint { flex-basis: 100%; margin: 0; }
+.lt-state { font-size: .85rem; padding: .05rem .5rem; border-radius: 999px; background: #f4efe4; }
+.lt-state.is-on { background: #e3f3e6; }
+.lt-area { width: 100%; min-height: 60vh; font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: .75rem; border: 1px solid var(--line, #d8d2c6); border-radius: 8px; box-sizing: border-box; }
+.lt-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.25rem; }

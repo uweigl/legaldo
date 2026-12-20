@@ -87,7 +87,9 @@ function pendingFor(user) {
 // Lawyers: conversations whose last word is the client's, on cases that are theirs (or nobody's yet).
 const { inboxFor } = require('./src/inbox');
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: sec.PROD ? '1d' : 0 }));
-app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+// Forms stay small, except a law's whole text a lawyer saves in the Despacho (Textos de leyes)
+const formSmall = express.urlencoded({ extended: false, limit: '100kb' }), formText = express.urlencoded({ extended: false, limit: '2mb' });
+app.use((req, res, next) => (req.method === 'POST' && /^\/admin\/textos\/[a-z0-9-]+$/.test(req.path) ? formText : formSmall)(req, res, next));
 
 // Per-request context: cookies, language, user, CSRF token, flash, helpers.
 app.use((req, res, next) => {

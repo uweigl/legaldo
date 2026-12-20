@@ -141,5 +141,5 @@ module.exports = {
     { name: 'Acento: tarifas de riego y la Ley 5852 (septiembre de 2026)', url: 'https://acento.com.do/opinion/mercantilizacion-y-desposesion-hidrica-en-la-republica-dominicana-9758304.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 172–206 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 172–206 of the volume), without later changes' }, ocr: true, page: 175 },
 };

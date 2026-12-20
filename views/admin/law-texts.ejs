@@ -1,0 +1,24 @@
+<%- include('../partials/top') %>
+<%# Textos de leyes por revisar (GET /admin/textos, src/routes/admin-extra.js). %>
+<section class="wrap narrow section lt-page">
+  <p class="crumb"><a href="/admin">← <%= tr('Despacho', 'Firm office') %></a></p>
+  <h1>📚 <%= tr('Textos de leyes por revisar', 'Law texts to check') %></h1>
+  <p class="lead"><%= tr('Estos textos se leyeron de un escaneo, y el escáner se equivoca. No se muestran en la Biblioteca Juris hasta que un abogado o una abogada de la firma los compare con la fuente, corrija lo mal leído y los publique.', 'These texts were read from a scan, and the scanner makes mistakes. They are not shown in the Juris Library until one of the firm’s lawyers compares them with the source, corrects what was misread and publishes them.') %></p>
+  <% const todo = rows.filter((x) => !x.shown).length; %>
+  <p><strong><%= todo %></strong> <%= tr('por revisar', 'to check') %> · <%= rows.length - todo %> <%= tr('publicados', 'published') %></p>
+  <ul class="lt-list">
+    <% rows.forEach((x) => { %>
+    <li class="lt-row">
+      <a href="/admin/textos/<%= x.law.id %>"><strong><%= label(x.law, L) %></strong></a>
+      <span class="lt-state <%= x.shown ? 'is-on' : '' %>"><%= x.shown ? tr('Publicado', 'Published') : (x.rv && x.rv.text ? tr('Corregido en parte', 'Partly corrected') : tr('Sin revisar', 'Not checked')) %></span>
+      <span class="hint"><%= x.law.fulltext.name %></span>
+    </li>
+    <% }) %>
+  </ul>
+  <% if (missing.length) { %>
+  <h2><%= tr('Leyes sin texto completo todavía', 'Laws without a full text yet') %></h2>
+  <p class="hint"><%= tr('No encontramos una copia oficial que se pueda descargar. Si la firma tiene una (la Gaceta Oficial impresa, un PDF de una institución), se puede añadir con scripts/law-text.js.', 'We found no official copy that can be downloaded. If the firm has one (the printed Gaceta Oficial, an institution’s PDF), it can be added with scripts/law-text.js.') %></p>
+  <p><%= missing.map((l) => label(l, L)).join(' · ') %></p>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,38 @@
+<%- include('../partials/top') %>
+<%# One law's text to check (GET/POST /admin/textos/:id, src/routes/admin-extra.js). %>
+<% const law = row.law, ft = law.fulltext; %>
+<section class="wrap section lt-page">
+  <p class="crumb"><a href="/admin/textos">← <%= tr('Textos de leyes', 'Law texts') %></a></p>
+  <h1><%= label(law, L) %></h1>
+  <p class="lead"><%= law.official %></p>
+  <section class="panel">
+    <p><strong><%= row.shown ? tr('Publicado en el sitio', 'Published on the site') : tr('Todavía no se muestra en el sitio', 'Not shown on the site yet') %></strong>
+      <% if (row.shown) { %> · <a href="/leyes/<%= law.id %>/texto"><%= tr('Ver la página', 'See the page') %></a><% } %></p>
+    <p><%= tr('Fuente', 'Source') %>: <a href="<%= row.srcUrl %>" rel="noopener" target="_blank"><%= ft.name %></a><% if (ft.edition) { %> · <%= L(ft.edition) %><% } %></p>
+    <% if (row.ocr) { %><p class="hint"><%= tr('Texto leído por el escáner (OCR).', 'Text read by the scanner (OCR).') %></p><% } %>
+    <% if (editedBy) { %><p class="hint"><%= tr('Corregido por', 'Corrected by') %> <%= editedBy %> · <%= fmtDateTime(row.rv.edited_at) %></p><% } %>
+    <% if (checkedBy) { %><p class="hint"><%= tr('Comparado y publicado por', 'Compared and published by') %> <%= checkedBy %> · <%= fmtDateTime(row.rv.checked_at) %></p><% } %>
+    <p class="hint"><%= tr('Artículos encontrados', 'Articles found') %>: <%= rep.articles %><% if (rep.max) { %> (<%= tr('hasta el', 'up to') %> <%= rep.max %>)<% } %><% if (rep.gaps.length) { %> · <%= tr('no se encuentran', 'not found') %>: <%= rep.gaps.join(', ') %><% } %></p>
+  </section>
+  <h2><%= tr('Cómo revisarlo', 'How to check it') %></h2>
+  <ul class="ref-notes">
+    <li><%= tr('Abra la fuente al lado y lea el texto completo contra ella, artículo por artículo.', 'Open the source beside it and read the whole text against it, article by article.') %></li>
+    <li><%= tr('Corrija solo lo que el escáner leyó mal: letras, números de artículo, palabras cortadas. Deje la ortografía y las palabras del original tal como están, aunque hoy se escriban distinto (Ley 65-00, art. 41: el texto debe coincidir con la edición oficial).', 'Correct only what the scanner misread: letters, article numbers, split words. Keep the original’s spelling and words as they are, even if they are written differently today (Ley 65-00, art. 41: the text must match the official edition).') %></li>
+    <li><%= tr('Cada párrafo va separado por una línea en blanco. Un artículo empieza su propio párrafo con «Art.» o «Artículo» y su número, para que el enlace al artículo funcione.', 'Each paragraph is separated by a blank line. An article starts its own paragraph with «Art.» or «Artículo» and its number, so the link to the article works.') %></li>
+    <li><%= tr('Puede guardar y seguir otro día. Publíquelo solo cuando lo haya comparado entero.', 'You can save and continue another day. Publish it only once you have compared all of it.') %></li>
+  </ul>
+  <form method="post" action="/admin/textos/<%= law.id %>" class="lt-form"><%- csrfField %>
+    <label for="lt-text" class="sr-only"><%= tr('Texto de la ley', 'Text of the law') %></label>
+    <textarea id="lt-text" name="text" class="lt-area" spellcheck="false" lang="es"><%= text %></textarea>
+    <div class="lt-actions">
+      <button class="btn btn-ghost" type="submit" name="action" value="guardar"><%= tr('Guardar sin publicar', 'Save without publishing') %></button>
+      <button class="btn" type="submit" name="action" value="publicar"><%= row.shown ? tr('Guardar y mantener publicado', 'Save and keep published') : tr('Lo comparé entero: publicar', 'I compared all of it: publish') %></button>
+    </div>
+  </form>
+  <% if (row.shown && row.ocr) { %>
+  <form method="post" action="/admin/textos/<%= law.id %>"><%- csrfField %>
+    <button class="btn btn-ghost btn-small" type="submit" name="action" value="retirar"><%= tr('Retirar del sitio', 'Withdraw from the site') %></button>
+  </form>
+  <% } %>
+</section>
+<%- include('../partials/bottom') %>

@@ -90,6 +90,7 @@ function check(file) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(f.fetched || '')) err('fulltext.fetched: YYYY-MM-DD');
       if (f.edition !== undefined) pair(f.edition, 'fulltext.edition', 160);
       if (typeof f.ocr !== 'boolean') err('fulltext.ocr: true when read by OCR from a scan');
+      if (f.page !== undefined && !(Number.isInteger(f.page) && f.page > 0)) err('fulltext.page: the PDF page where the law starts');
       const tf = path.join(DIR, 'texto', base + '.txt');
       if (!fs.existsSync(tf)) err('fulltext: config/leyes/texto/' + base + '.txt is missing');
       else {

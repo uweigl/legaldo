@@ -123,5 +123,5 @@ module.exports = {
     { name: 'Acento: productores piden un sistema nacional de sanidad e inocuidad (octubre de 2026)', url: 'https://acento.com.do/economia/adha-pide-cambios-estructurales-en-las-politicas-publicas-para-el-sector-agropecuario-9780749.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1958)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1958_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1958 (páginas 775–780 del tomo), sin las modificaciones posteriores', en: 'original 1958 text (pages 775–780 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1958)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1958_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1958 (páginas 775–780 del tomo), sin las modificaciones posteriores', en: 'original 1958 text (pages 775–780 of the volume), without later changes' }, ocr: true, page: 775 },
 };

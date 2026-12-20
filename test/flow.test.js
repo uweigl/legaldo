@@ -538,6 +538,40 @@ test('the code email also carries a one-click sign-in link, used once, ended by 
   assert.equal((await browser().post('/ingresar/enlace', { token: 'x'.repeat(43) })).status, 401);
 });
 
+test('Despacho → Textos de leyes: a lawyer corrects an OCR text and publishes it; withdrawing hides it again', async () => {
+  const leyes = require('../config/leyes');
+  const law = leyes.laws.find((l) => l.fulltext && l.fulltext.ocr && !l.fulltext.checkedBy);
+  assert.ok(law, 'an OCR text waiting for a check');
+  const pub = browser();
+  assert.equal((await pub.get(`/leyes/${law.id}/texto`)).status, 404);              // hidden until checked
+  assert.equal((await browser().get('/admin/textos')).status, 302);                  // lawyers only
+  const lw = browser();
+  await lw.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });
+  let html = await (await lw.get('/admin/textos')).text();
+  assert.match(html, new RegExp(`/admin/textos/${law.id}`));
+  html = await (await lw.get(`/admin/textos/${law.id}`)).text();
+  assert.match(html, /name="text"/);
+  const original = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'config', 'leyes', 'texto', law.id + '.txt'), 'utf8');
+  // something that looks like code is refused
+  await lw.post(`/admin/textos/${law.id}`, { text: original + '\n<script>x</script>', action: 'guardar' });
+  assert.equal(require('../src/db').get('SELECT text FROM law_text_reviews WHERE law_id = ?', law.id)?.text || null, null);
+  // a corrected text, saved without publishing, stays hidden
+  const fixed = original.trim() + '\n\nLÍNEA CORREGIDA EN LA PRUEBA\n';
+  await lw.post(`/admin/textos/${law.id}`, { text: fixed, action: 'guardar' });
+  assert.equal((await pub.get(`/leyes/${law.id}/texto`)).status, 404);
+  // published: the page, the .txt and the sitemap show the corrected text
+  await lw.post(`/admin/textos/${law.id}`, { text: fixed, action: 'publicar' });
+  html = await (await pub.get(`/leyes/${law.id}/texto`)).text();
+  assert.match(html, /LÍNEA CORREGIDA EN LA PRUEBA/);
+  assert.match(await (await pub.get(`/leyes/${law.id}/texto.txt`)).text(), /LÍNEA CORREGIDA EN LA PRUEBA/);
+  assert.match(await (await pub.get('/sitemap.xml')).text(), new RegExp(`/leyes/${law.id}/texto`));
+  // withdrawn: hidden again
+  await lw.post(`/admin/textos/${law.id}`, { action: 'retirar' });
+  assert.equal((await pub.get(`/leyes/${law.id}/texto`)).status, 404);
+  require('../src/db').run('DELETE FROM law_text_reviews WHERE law_id = ?', law.id);
+  require('../src/routes/laws').forget(law.id);
+});
+
 test('blocked days remove consultation slots; engagement record needs acceptance', async () => {
   const law = browser();
   await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' });

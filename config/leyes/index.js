@@ -43,7 +43,9 @@
 //             official text, copied word for word into config/leyes/texto/<id>.txt (paragraphs split by a blank line,
 //             one article per paragraph) and shown at /leyes/<id>/texto. Ley 65-00 art. 41 allows reproducing laws when
 //             the source is named and the text matches the official edition: a text read by OCR from a scan (ocr: true)
-//             is shown only once a person compared it with the official copy (checkedBy)
+//             is shown only once a person compared it with the official copy (checkedBy, or a lawyer's check in the
+//             Despacho → Textos de leyes, /admin/textos); page: the PDF page where the law starts, so the Despacho opens
+//             the source there
 // Rules: facts only from the sources; no times or outcomes promised; before hiring it is "un abogado de Juris"
 // ("él o ella"), never "su abogado"; usted in Spanish; no HTML in the text.
 const fs = require('node:fs');

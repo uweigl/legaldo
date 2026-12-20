@@ -108,5 +108,5 @@ module.exports = {
     { name: 'Tribunal Constitucional: sentencia TC/0179/26, que aplica el cambio de criterio de la TC/1373/25', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc017926' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1963)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1963 (páginas 400–406 del tomo), sin las modificaciones posteriores', en: 'original 1963 text (pages 400–406 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1963)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1963 (páginas 400–406 del tomo), sin las modificaciones posteriores', en: 'original 1963 text (pages 400–406 of the volume), without later changes' }, ocr: true, page: 398 },
 };

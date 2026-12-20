@@ -986,6 +986,68 @@ r.post('/novedades/vistas', (req, res) => {
   res.redirect(/^\/admin[\w/?=&#-]*$/.test(next) ? next : '/admin');
 });
 
+// Textos de leyes (Biblioteca Juris): a text read by OCR from a scan is hidden until a lawyer compares it with the
+// source. Here the lawyer opens the source at the law's pages, corrects what the scanner misread, and publishes it.
+// Ley 65-00 art. 41: the text must match the official edition word for word, so corrections only undo misreadings.
+const LT = () => require('./laws');
+function textRow(law) {
+  const rv = LT().review(law.id);
+  const pg = law.fulltext.page;
+  return {
+    law, rv, ocr: Boolean(law.fulltext.ocr),
+    shown: Boolean(LT().fullText(law)),
+    srcUrl: law.fulltext.url + (pg && /\.pdf$/i.test(law.fulltext.url) ? '#page=' + pg : ''),
+  };
+}
+r.get('/textos', (req, res) => {
+  const leyes = require('../../config/leyes');
+  const rows = leyes.laws.filter((l) => l.fulltext && l.fulltext.ocr).map(textRow);
+  rows.sort((a, b) => Number(a.shown) - Number(b.shown) || LT().label(a.law, res.locals.L).localeCompare(LT().label(b.law, res.locals.L)));
+  res.render('admin/law-texts', { title: res.locals.tr('Textos de leyes por revisar', 'Law texts to check'), rows, label: LT().label, missing: leyes.laws.filter((l) => !l.fulltext) });
+});
+r.get('/textos/:id', (req, res) => {
+  const law = require('../../config/leyes').byId[req.params.id];
+  if (!law || !law.fulltext) return res.status(404).render('error', { title: '404', code: 404 });
+  const row = textRow(law);
+  const text = LT().rawText(law) || '';
+  const { report } = require('../../scripts/law-text');
+  const rep = report(text.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()));
+  const who = (id) => id && (get('SELECT name FROM users WHERE id = ?', id) || {}).name;
+  res.set('Cache-Control', 'no-store').render('admin/law-text-edit', { title: LT().label(law, res.locals.L), row, text, rep, editedBy: who(row.rv && row.rv.edited_by), checkedBy: who(row.rv && row.rv.checked_by), label: LT().label });
+});
+r.post('/textos/:id', (req, res) => {
+  const law = require('../../config/leyes').byId[req.params.id];
+  if (!law || !law.fulltext) return res.status(404).render('error', { title: '404', code: 404 });
+  const back = `/admin/textos/${law.id}`;
+  const action = String(req.body.action || '');
+  const ts = now();
+  if (!get('SELECT 1 FROM law_text_reviews WHERE law_id = ?', law.id)) run('INSERT INTO law_text_reviews (law_id) VALUES (?)', law.id);
+  if (action === 'retirar') {
+    run('UPDATE law_text_reviews SET checked_by = NULL, checked_at = NULL WHERE law_id = ?', law.id);
+    LT().forget(law.id);
+    res.flash('ok', 'Retirado: el texto ya no se muestra en el sitio.', 'Withdrawn: the text is no longer shown on the site.');
+    return res.redirect(303, back);
+  }
+  if (req.body.text !== undefined) {
+    const text = String(req.body.text).replace(/\r\n?/g, '\n').trim() + '\n';
+    if (text.length < 800 || /<[a-z!/]/i.test(text)) {
+      res.flash('error', 'No se guardó: el texto es muy corto o tiene algo que parece código (un "<" seguido de una letra).', 'Not saved: the text is too short or holds something that looks like code (a "<" followed by a letter).');
+      return res.redirect(303, back);
+    }
+    let file = '';
+    try { file = require('node:fs').readFileSync(require('node:path').join(LT().TEXT_DIR, law.id + '.txt'), 'utf8'); } catch { file = ''; }
+    const changed = text.trim() !== file.trim();
+    run('UPDATE law_text_reviews SET text = ?, edited_by = CASE WHEN ? THEN ? ELSE edited_by END, edited_at = CASE WHEN ? THEN ? ELSE edited_at END WHERE law_id = ?',
+      changed ? text : null, changed ? 1 : 0, req.user.id, changed ? 1 : 0, ts, law.id);
+  }
+  if (action === 'publicar') {
+    run('UPDATE law_text_reviews SET checked_by = ?, checked_at = ? WHERE law_id = ?', req.user.id, ts, law.id);
+    res.flash('ok', 'Publicado: el texto completo ya se muestra en la página de la ley.', 'Published: the full text now shows on the law’s page.');
+  } else res.flash('ok', 'Guardado. Todavía no se muestra: publíquelo cuando lo haya comparado entero.', 'Saved. It is not shown yet: publish it once you have compared all of it.');
+  LT().forget(law.id);
+  res.redirect(303, back);
+});
+
 module.exports = r;
 module.exports.leoInput = leoInput;
 module.exports.lawyers = lawyers;

@@ -137,5 +137,5 @@ module.exports = {
     { name: 'DGII: Consulta técnica sobre el párrafo III del artículo 9 de la Ley 302 (21 de mayo de 2025) (PDF)', url: 'https://dgii.gov.do/legislacion/consultas/Consultas%20Tecnicas%202025/Mayo/Consulta%2035-Ley%20no.302%20de%20Honorarios%20de%20Abogados.pdf' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1964)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1964_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1964 (páginas 736–790 del tomo), sin las modificaciones posteriores', en: 'original 1964 text (pages 736–790 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1964)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1964_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1964 (páginas 736–790 del tomo), sin las modificaciones posteriores', en: 'original 1964 text (pages 736–790 of the volume), without later changes' }, ocr: true, page: 736 },
 };

@@ -50,11 +50,21 @@ const TEXT_DIR = path.join(__dirname, '..', '..', 'config', 'leyes', 'texto');
 const HEAD = /^(LIBRO|T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N|PARTE|DISPOSICIONES|PRE[AÁ]MBULO|CONSIDERANDO|VISTA|VISTOS)\b/i;
 const ART = /^(?:ART[IÍ]CULO|Art[ií]culo|Art\.|ART\.)\s*(\d+)(?:\s*(bis|ter|quater))?\b/;
 const textCache = new Map();
+// A lawyer's check in the Despacho (law_text_reviews) releases an OCR text and may hold the corrected text.
+function review(id) {
+  try { return require('../db').get('SELECT * FROM law_text_reviews WHERE law_id = ?', id) || null; } catch { return null; }
+}
+// The text as it is served: the reviewed one when a lawyer corrected it, else the file's
+function rawText(law) {
+  const rv = review(law.id);
+  if (rv && rv.text) return rv.text;
+  try { return fs.readFileSync(path.join(TEXT_DIR, law.id + '.txt'), 'utf8'); } catch { return null; }
+}
+const shown = (law) => Boolean(law && law.fulltext && (!law.fulltext.ocr || law.fulltext.checkedBy || (review(law.id) || {}).checked_by));
 function fullText(law) {
-  if (!law || !law.fulltext || (law.fulltext.ocr && !law.fulltext.checkedBy)) return null;
+  if (!shown(law)) return null;
   if (textCache.has(law.id)) return textCache.get(law.id);
-  let raw = null;
-  try { raw = fs.readFileSync(path.join(TEXT_DIR, law.id + '.txt'), 'utf8'); } catch { raw = null; }
+  const raw = rawText(law);
   let out = null;
   if (raw && raw.trim()) {
     const seen = new Set();
@@ -120,7 +130,7 @@ r.get('/leyes/:id/texto.txt', (req, res) => {
   const law = leyes.byId[req.params.id];
   if (!fullText(law)) return res.status(404).type('text').send('No encontrado');
   res.type('text/plain; charset=utf-8').set('Content-Disposition', `inline; filename="${law.id}.txt"`)
-    .send(`${law.official}\nFuente: ${law.fulltext.name} — ${law.fulltext.url} (descargado el ${law.fulltext.fetched})\nReproducido en juris.do conforme al art. 41 de la Ley 65-00. Para fines oficiales vale la edición oficial.\n\n` + fs.readFileSync(path.join(TEXT_DIR, law.id + '.txt'), 'utf8'));
+    .send(`${law.official}\nFuente: ${law.fulltext.name} — ${law.fulltext.url} (descargado el ${law.fulltext.fetched})\nReproducido en juris.do conforme al art. 41 de la Ley 65-00. Para fines oficiales vale la edición oficial.\n\n` + rawText(law));
 });
 
 r.get('/leyes/:id', (req, res) => {
@@ -149,5 +159,7 @@ r.get('/leyes/:id', (req, res) => {
   });
 });
 
-const paths = ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`), ...leyes.laws.filter((l) => fullText(l)).map((l) => `/leyes/${l.id}/texto`)];
-module.exports = { router: r, paths, label, search, fullText };
+// Built on each call: a text a lawyer releases joins the sitemap at once
+const paths = () => ['/leyes', '/leyes/historia', ...leyes.laws.map((l) => `/leyes/${l.id}`), ...leyes.laws.filter((l) => fullText(l)).map((l) => `/leyes/${l.id}/texto`)];
+const forget = (id) => textCache.delete(id);
+module.exports = { router: r, paths, label, search, fullText, rawText, review, forget, TEXT_DIR };

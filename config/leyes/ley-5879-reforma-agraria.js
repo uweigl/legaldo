@@ -138,5 +138,5 @@ module.exports = {
     { name: 'Acento: el IAD y la entrega de títulos definitivos a parceleros (2022)', url: 'https://acento.com.do/actualidad/iad-saneara-tierras-y-otorgara-titulos-definitivos-a-parceleros-de-ramon-santana-9042558.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 302–320 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 302–320 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 302–320 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 302–320 of the volume), without later changes' }, ocr: true, page: 305 },
 };

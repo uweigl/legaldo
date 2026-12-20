@@ -127,5 +127,5 @@ module.exports = {
     { name: 'Senado: proyecto aprobado en 2007 que modifica la Ley 116 del INFOTEP', url: 'https://memoriahistorica.senadord.gob.do/items/149eb104-c6f6-429a-8055-0bfc8a328002' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1980)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1980_Tomo1_1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1980 (páginas 238–257 del tomo), sin las modificaciones posteriores', en: 'original 1980 text (pages 238–257 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1980)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1980_Tomo1_1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1980 (páginas 238–257 del tomo), sin las modificaciones posteriores', en: 'original 1980 text (pages 238–257 of the volume), without later changes' }, ocr: true, page: 238 },
 };

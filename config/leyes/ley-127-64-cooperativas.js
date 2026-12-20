@@ -126,5 +126,5 @@ module.exports = {
     { name: 'Acento: los depósitos en cooperativas no tienen garantía; estado del proyecto de ley (octubre de 2026)', url: 'https://acento.com.do/economia/su-banco-tiene-sus-depositos-asegurados-su-cooperativa-no-9773233.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1964)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1964_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1964 (páginas 52–73 del tomo), sin las modificaciones posteriores', en: 'original 1964 text (pages 52–73 of the volume), without later changes' }, ocr: true },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1964)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1964_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1964 (páginas 52–73 del tomo), sin las modificaciones posteriores', en: 'original 1964 text (pages 52–73 of the volume), without later changes' }, ocr: true, page: 52 },
 };
