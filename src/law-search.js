@@ -26,7 +26,7 @@ const SAME = {
   hijo: ['child', 'children'], tierra: ['land', 'terreno'], land: ['tierra', 'terreno', 'inmueble'], titulo: ['title'], title: ['titulo'],
   carro: ['vehiculo', 'vehicle'], car: ['vehiculo', 'carro'], motor: ['motocicleta', 'motorcycle'], licenc: ['license'], licens: ['licencia'],
   multa: ['fine'], fine: ['multa'], impues: ['tax'], tax: ['impuesto'], salari: ['wage', 'salary'], sueldo: ['salario', 'wage'], wage: ['salario'],
-  vacati: ['vacaciones'], vacaci: ['vacation'], regali: ['christmas', 'salario'], doble: ['regalia'], empres: ['company', 'sociedad'], compan: ['empresa', 'sociedad'],
+  vacati: ['vacaciones'], vacaci: ['vacation'], extra: ['extraordinaria', 'overtime'], usura: ['interes', 'intereses'], usurer: ['interes'], overti: ['extraordinaria'], regali: ['christmas', 'salario'], doble: ['regalia'], empres: ['company', 'sociedad'], compan: ['empresa', 'sociedad'],
   visa: ['residencia'], reside: ['residence', 'residencia'], pasapo: ['passport'], passpo: ['pasaporte'], cedula: ['identity'], golpe: ['violencia'], abuse: ['violencia', 'abuso'],
 };
 
@@ -145,10 +145,14 @@ function parse(q, lang, ix) {
     let s = stem(w);
     if (last && w.length >= 3 && starting(s, ix).length) { terms.push({ w, s, pre: true }); return; }
     if (w.length < 2) return;
-    if (!ix.post.has(s) && w.length >= 4 && !/\d/.test(w)) {
+    // an everyday word the library never uses ("usura") stands for its twin, not for a spelling slip
+    const twin = !ix.post.has(s) && (SAME[s] || []).find((x) => ix.post.has(stem(x)));
+    if (twin) { if (!terms.some((t) => t.s === stem(twin))) terms.push({ w: twin, s: stem(twin) }); return; }
+    if (!ix.post.has(s) && w.length >= 5 && !/\d/.test(w)) {   // short words are too easily another word
       const f = fix(w, ix);
       if (f) { fixed.push({ from: w, to: f }); s = stem(f); w = f; }
     }
+    if (terms.some((t) => t.s === s)) return;
     if (ix.post.has(s)) terms.push({ w, s });
     else terms.push({ w, s, none: true });
   });
@@ -172,7 +176,9 @@ function search(q, opts = {}) {
   const per = p.terms.map((t) => {
     const keys = t.pre ? starting(t.s, ix) : [t.s];
     const hits = new Map();
-    keys.forEach((k) => (ix.post.get(k) || []).forEach((i) => hits.set(i, (hits.get(i) || 0) + ix.passages[i].tf.get(k) * (k === t.s ? 1 : 0.8))));
+    // a word being typed that is already a whole word ("casa") counts its longer words ("casación") much less
+    const other = t.pre && ix.post.has(t.s) ? 0.3 : 0.8;
+    keys.forEach((k) => (ix.post.get(k) || []).forEach((i) => hits.set(i, (hits.get(i) || 0) + ix.passages[i].tf.get(k) * (k === t.s ? 1 : other))));
     const idf = Math.log(1 + (ix.N - hits.size + 0.5) / (hits.size + 0.5));
     return { t, hits, idf };
   });
@@ -185,6 +191,21 @@ function search(q, opts = {}) {
     if (!pass.has(i)) pass.set(i, { i, score: 0, terms: new Set() });
     const x = pass.get(i); x.score += v; x.terms.add(ti);
   }));
+  // Words side by side, as they were written ("horas extras", "impuesto sobre la renta"), count more: checked on the
+  // best few hundred passages, by their words in order
+  if (want > 1) {
+    const order = p.terms.filter((t) => !t.extra);
+    [...pass.values()].filter((x) => x.terms.size > 1).sort((a, b) => b.score - a.score).slice(0, 300).forEach((x) => {
+      const P = ix.passages[x.i];
+      const seq = (fold([P.t.es, P.t.en].filter(Boolean).join(' ')).match(WORD) || []).filter((w) => !STOP.has(w)).map(stem);
+      const is = (k, t) => (t.pre ? k.startsWith(t.s) : k === t.s);
+      let pairs = 0;
+      for (let a = 0; a < order.length - 1; a++) {
+        for (let i = 0; i < seq.length - 1; i++) if (is(seq[i], order[a]) && is(seq[i + 1], order[a + 1])) { pairs++; break; }
+      }
+      if (pairs) x.score *= 1 + 0.8 * pairs;
+    });
+  }
   const byLaw = new Map();
   pass.forEach((x) => {
     const P = ix.passages[x.i];
@@ -206,8 +227,10 @@ function search(q, opts = {}) {
   });
   // Laws missing one word only come after those with all, and only when they are close
   const most = Math.max(0, ...rows.map((r) => r.hits));
+  // Ranked by how well, weighed by how many of the words the law holds (a law missing one of four words can still lead)
+  const rank = (r) => r.score * Math.pow(want ? Math.min(1, r.hits / want) : 1, 2);
   rows = rows.filter((r) => (p.law && r.law.id === p.law.id) || r.hits >= Math.max(1, most - (want > 2 ? 1 : 0)))
-    .sort((a, b) => (b.hits - a.hits) || (b.score - a.score));
+    .sort((a, b) => rank(b) - rank(a));
   const facets = {};
   rows.forEach((r) => { facets[r.law.topic] = (facets[r.law.topic] || 0) + 1; });
   if (opts.topic && leyes.TOPICS[opts.topic]) rows = rows.filter((r) => r.law.topic === opts.topic);

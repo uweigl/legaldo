@@ -111,10 +111,15 @@ module.exports = {
   articles: [
     { n: '73', es: 'Plazo de 180 días desde el parto para registrar el nacimiento cuando uno o ambos padres son dominicanos.', en: 'A 180-day deadline from the birth to register it when one or both parents are Dominican.' },
     { n: '85', es: 'El inscrito lleva el primer apellido del padre y el de la madre; a los 18 puede cambiar el orden una vez.', en: 'The child carries the father’s and the mother’s first surnames; at 18 the order can be changed once.' },
+    { n: '134', es: 'Quien quiera cambiar su nombre, quitarle o añadirle otro, lo pide al Tribunal Superior Electoral con una instancia que explique las razones y los papeles que la apoyan; si lo acepta, la JCE lo anota en todas las actas.', en: 'Anyone who wants to change their first name, or remove or add one, asks the Tribunal Superior Electoral (electoral court) in a written request with the reasons and supporting papers; if granted, the JCE notes it on every record.' },
     { n: '149', es: 'Los menores de 18 años no pueden casarse en ninguna circunstancia.', en: 'People under 18 may not marry under any circumstance.' },
     { n: '191', es: 'Errores que la JCE corrige por la vía administrativa.', en: 'Errors the JCE corrects administratively.' },
   ],
   faq: [
+    {
+      q: { es: '¿Cómo hago un cambio de nombre?', en: 'How do I change my name?' },
+      a: { es: 'El cambio de nombre se pide al Tribunal Superior Electoral (TSE), en su secretaría o en la junta electoral, con una instancia que explique por qué y los papeles que lo apoyan. Si el TSE lo acepta, la JCE anota el nombre nuevo en todas sus actas (artículo 134). El orden de los apellidos es otra cosa: se cambia una sola vez, al cumplir 18.', en: 'A name change is requested from the Tribunal Superior Electoral (TSE), at its office or the local electoral board, in a written request explaining why, with supporting papers. If the TSE grants it, the JCE writes the new name on all your records (article 134). The order of surnames is different: it can be changed once, at 18.' },
+    },
     {
       q: { es: '¿Cuántos días tengo para declarar a un recién nacido?', en: 'How many days do I have to register a newborn?' },
       a: { es: '180 días desde el parto, si uno o ambos padres son dominicanos. El registro es gratis.', en: '180 days from the birth if one or both parents are Dominican. Registration is free.' },

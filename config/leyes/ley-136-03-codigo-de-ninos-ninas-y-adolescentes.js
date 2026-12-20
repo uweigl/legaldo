@@ -139,7 +139,7 @@ module.exports = {
       a: { es: 'El consentimiento por escrito del otro padre o madre. Si el niño viaja con alguien que no es su padre, madre o responsable, hace falta una autorización legalizada por un notario.', en: 'The written consent of the other parent. If the child travels with someone who is not a parent or guardian, a notarised authorisation is needed.' },
     },
     {
-      q: { es: '¿Hasta qué edad se paga la pensión alimenticia?', en: 'Until what age is child support paid?' },
+      q: { es: '¿Hasta qué edad se paga la pensión alimenticia de los hijos?', en: 'Until what age is child support paid?' },
       a: { es: 'Por regla general, hasta los 18 años. Si el hijo tiene una discapacidad y no puede mantenerse solo, sigue después de los 18. Lo que ya se debía por sentencia o acuerdo escrito se puede seguir cobrando.', en: 'As a rule, until 18. If the child has a disability and cannot support themselves, it continues after 18. Amounts already owed under a judgment or written agreement can still be collected.' },
     },
     {

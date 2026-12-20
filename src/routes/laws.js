@@ -39,7 +39,7 @@ r.get('/leyes', (req, res) => {
   const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
   // The search box asks for the results alone as the visitor types (public/js/law-search.js); the words as typed,
   // so the last one counts as a beginning while it is being written
-  const found = q ? lawSearch.results(req.query.parcial ? raw : q, { lang: res.locals.lang, topic: tema, L: res.locals.L }) : null;
+  const found = q ? lawSearch.results(req.query.parcial ? raw : q + ' ', { lang: res.locals.lang, topic: tema, L: res.locals.L }) : null;
   const groups = q ? [] : Object.entries(leyes.TOPICS).map(([id, name]) => ({ id, name, items: leyes.laws.filter((l) => l.topic === id) })).filter((g) => g.items.length);
   const locals = { leyes, groups, q, tema, found, total: leyes.laws.length, label };
   if (req.query.parcial) {
