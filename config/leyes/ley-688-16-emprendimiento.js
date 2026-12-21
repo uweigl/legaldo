@@ -7,7 +7,7 @@ module.exports = {
   short: { es: 'Ley de Emprendimiento', en: 'Entrepreneurship Law', de: 'Gesetz über Unternehmensgründung' },
   official: 'Ley núm. 688-16 de Emprendimiento (Régimen Especial para el Fomento a la Creación y Formalización de Empresas)',
   date: '2016-11-18',
-  gaceta: null,
+  gaceta: 'G. O. núm. 10863',
   status: { code: 'vigente', note: null },
   topic: 'negocios',
   summary: {
@@ -126,6 +126,7 @@ module.exports = {
   services: ['formalizacion-negocio', 'eirl', 'srl', 'inversion-startup'],
   related: ['ley-488-08-mipymes', 'ley-479-08-sociedades-comerciales', 'ley-87-01-seguridad-social', 'ley-122-05-asociaciones-sin-fines-de-lucro'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2016, núm. 10863 del 25 de noviembre de 2016, Ley núm. 688-16 de Emprendimiento (PDF del año, páginas 5577–5590)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2016.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 688-16 de Emprendimiento (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/Leyes/2016/Ley_no._688_16.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Decreto 103-19, Reglamento de Aplicación General de la Ley 688-16 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/decretos/2019/Decreto_No._103-19_que_dicta_el_Reglamento_de_Aplicacion_General_de_la_Ley_688-16_de_Emprendimiento.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Memorias RD-Emprende 2022-2023 (PDF)', url: 'https://micm.gob.do/wp-content/uploads/2024/04/MEMORIAS_RD_EMPRENDE_2023_Version_final.pdf' },

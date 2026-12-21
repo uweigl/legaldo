@@ -1,7 +1,7 @@
 // Ley núm. 491-06 de Aviación Civil de la República Dominicana (IDAC y Junta de Aviación Civil). The articles were read
-// in the 2006 text (G. O. 10399). Ley 17-24 (6 June 2024) changed 26 articles, per IDAC's 2024 annual report; its own
-// text could not be read (the JAC's and the Presidency's sites are out of this session's reach), so the page says so.
-// The delay and cancellation answer keeps to what the law says; the JAC's own passenger guide could not be read either.
+// in the 2006 text (G. O. 10399) and checked against Ley 17-24 (G. O. 11151 of 6 June 2024, the JAC's copy), which did
+// not change any article cited here; it changed definitions, registration, licences, the JAC's make-up, investigations,
+// the sanction procedure and the fines. Delays and cancellations follow the JAC's Guía del Usuario del Transporte Aéreo.
 module.exports = {
   id: 'ley-491-06-aviacion-civil',
   number: '491-06',
@@ -13,8 +13,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente con cambios. La Ley 67-13, de abril de 2013, cambió reglas del presupuesto del IDAC, de los aviones arrendados y de las empresas aéreas nacionales. La Ley 17-24, del 6 de junio de 2024, cambió 26 artículos, entre ellos reglas de la matrícula de los aviones. Los artículos de esta página se leyeron en el texto de 2006: todavía no pudimos leer el texto de la Ley 17-24, así que alguno de ellos puede haber cambiado.',
-      en: 'In force with changes. Law 67-13, of April 2013, changed rules on IDAC\'s budget, leased aircraft and national airlines. Law 17-24, of 6 June 2024, changed 26 articles, among them rules on aircraft registration. The articles on this page were read in the 2006 text: we have not yet been able to read the text of Law 17-24, so some of them may have changed.',
+      es: 'Vigente con cambios. La Ley 67-13, de abril de 2013, cambió reglas del presupuesto del IDAC, de los aviones arrendados y de las empresas aéreas nacionales. La Ley 17-24, de junio de 2024, cambió reglas de la matrícula y las licencias, la forma de sancionar del IDAC y las multas. Los artículos que citamos en esta página no los cambió.',
+      en: 'In force with changes. Law 67-13, of April 2013, changed rules on IDAC\'s budget, leased aircraft and national airlines. Law 17-24, of June 2024, changed rules on registration and licences, how IDAC sanctions, and the fines. It did not change the articles cited on this page.',
     },
   },
   topic: 'transito',
@@ -37,7 +37,7 @@ module.exports = {
   duties: [
     { es: 'A bordo, usted tiene que obedecer al piloto al mando: pasajeros y tripulantes están bajo su autoridad.', en: 'On board, you must obey the pilot in command: passengers and crew are under their authority.' },
     { es: 'No lleve en su equipaje mercancías peligrosas fuera de las reglas internacionales del transporte aéreo.', en: 'Don’t carry dangerous goods in your luggage outside the international air transport rules.' },
-    { es: 'Quien vuela un aparato o hace trabajos aéreos sin cumplir la ley y los reglamentos puede ser multado por el IDAC.', en: 'Anyone who flies an aircraft or does aerial work without following the law and regulations can be fined by IDAC.' },
+    { es: 'Quien vuela un aparato o hace trabajos aéreos sin cumplir la ley y los reglamentos puede recibir del IDAC una multa o la suspensión de su permiso o licencia.', en: 'Anyone who flies an aircraft or does aerial work without following the law and regulations can be fined by IDAC or have their permit or licence suspended.' },
   ],
   parts: [
     {
@@ -71,8 +71,8 @@ module.exports = {
     {
       h: { es: '¿Y si mi vuelo se atrasa o lo cancelan?', en: 'And if my flight is delayed or cancelled?' },
       p: {
-        es: 'La ley no lo dice. No tiene un artículo sobre vuelos atrasados o cancelados, ni sobre reembolsos o montos. Lo que sí dice es que las líneas aéreas tienen que publicar sus horarios y tarifas, y que la JAC vigila esa parte del negocio.\n\nLa JAC tiene mostradores en los aeropuertos de Las Américas, del Cibao y José Francisco Peña Gómez. Allí orienta a los pasajeros sobre sus reclamos a las líneas aéreas.\n\nSi usted pasó por eso, guarde su pasaje, los correos de la línea y los recibos de lo que tuvo que pagar.',
-        en: 'The law does not say. It has no article on delayed or cancelled flights, refunds or amounts. What it does say is that airlines must publish schedules and fares, and that the JAC oversees that side of the business.\n\nThe JAC has counters at Las Américas, Cibao and José Francisco Peña Gómez airports. There it guides passengers on their claims against airlines.\n\nIf this happened to you, keep your ticket, the airline\'s emails and the receipts for what you had to pay.',
+        es: 'La ley no tiene un artículo sobre vuelos atrasados o cancelados. La Junta de Aviación Civil (JAC) lo explica en su Guía del Usuario del Transporte Aéreo.\n\nSi lo dejan en tierra porque vendieron el vuelo de más, o la línea cancela el vuelo por su culpa, la línea debe montarlo en el próximo vuelo a su destino, en otra línea o por otro medio. Los gastos de ese cambio corren por cuenta de la línea: hotel, transporte, comida y llamadas.\n\nSi cambia el vuelo o la hora, la línea debe avisarle por la vía más rápida. Si le toca un reembolso, se hace según las condiciones de su tarifa.\n\nReclame primero en el mostrador de la línea, o por correo o teléfono, mejor en el país donde pasó. Si no le compensan, puede reclamar ante la línea o ante los organismos del país que corresponden. La División de Facilitación de la JAC le orienta: 809-689-4167. Guarde su pasaje, los correos y los recibos.',
+        en: 'The law has no article on delayed or cancelled flights. The Junta de Aviación Civil (JAC) explains it in its Air Transport User Guide.\n\nIf you are left behind because the flight was overbooked, or the airline cancels the flight through its own fault, it must put you on the next flight to your destination, on another airline or by other transport. The costs of that change are on the airline: hotel, transport, meals and phone calls.\n\nIf the flight or time changes, the airline must tell you by the fastest means. If a refund applies, it follows the conditions of your fare.\n\nClaim first at the airline counter, or by email or phone, preferably in the country where it happened. If you are not compensated, you can claim with the airline or with the competent national bodies. The JAC\'s Facilitation Division can guide you: 809-689-4167. Keep your ticket, the emails and the receipts.',
       },
     },
     {
@@ -85,8 +85,8 @@ module.exports = {
     {
       h: { es: 'A bordo manda el piloto', en: 'On board, the pilot is in charge' },
       p: {
-        es: 'La ley dice que los pasajeros y la tripulación están bajo la autoridad del piloto al mando. Si él o la tripulación le dan una orden por seguridad, hay que cumplirla.\n\nTambién dice que quien entrega carga o equipaje para un vuelo debe seguir las reglas internacionales sobre mercancías peligrosas.\n\nY el IDAC puede poner multas a quien viole la ley o sus reglamentos. Esto vale también para quien hace trabajos aéreos, como fumigar un sembradío desde el aire.',
-        en: 'The law says passengers and crew are under the authority of the pilot in command. If the pilot or crew give you an order for safety, you must follow it.\n\nIt also says anyone handing over cargo or luggage for a flight must follow the international rules on dangerous goods.\n\nAnd IDAC can fine anyone who breaks the law or its regulations. That also covers aerial work, such as spraying a field from the air.',
+        es: 'La ley dice que los pasajeros y la tripulación están bajo la autoridad del piloto al mando. Si él o la tripulación le dan una orden por seguridad, hay que cumplirla.\n\nTambién dice que quien entrega carga o equipaje para un vuelo debe seguir las reglas internacionales sobre mercancías peligrosas.\n\nY el IDAC puede poner multas a quien viole la ley o sus reglamentos. Esto vale también para quien hace trabajos aéreos, como fumigar un sembradío desde el aire.\n\nDesde 2024 las faltas son leves, moderadas o graves. Según la falta, la multa va de 3 a 1,100 salarios mínimos, o le suspenden o le quitan el permiso o la licencia. Antes de sancionar, el IDAC le dice de qué lo acusa y le da 15 días hábiles para defenderse.',
+        en: 'The law says passengers and crew are under the authority of the pilot in command. If the pilot or crew give you an order for safety, you must follow it.\n\nIt also says anyone handing over cargo or luggage for a flight must follow the international rules on dangerous goods.\n\nAnd IDAC can fine anyone who breaks the law or its regulations. That also covers aerial work, such as spraying a field from the air.\n\nSince 2024 offences are minor, moderate or serious. Depending on the offence, the fine runs from 3 to 1,100 minimum wages, or the permit or licence is suspended or cancelled. Before sanctioning, IDAC tells the person what they are charged with and gives them 15 working days to defend themselves.',
       },
     },
   ],
@@ -98,7 +98,7 @@ module.exports = {
     { year: '1969', es: 'La Ley 505 de Aeronáutica Civil, del 10 de noviembre, pone las reglas de la aviación en el país.', en: 'Civil Aeronautics Law 505, of 10 November, sets the rules for aviation in the country.' },
     { year: '2006', es: 'Se promulga la Ley 491-06, el 22 de diciembre. Reemplaza la Ley 505, crea el IDAC y da a la Junta de Aviación Civil la parte de negocio del transporte aéreo.', en: 'Law 491-06 is promulgated on 22 December. It replaces Law 505, creates IDAC and gives the Civil Aviation Board the business side of air transport.' },
     { year: '2013', es: 'La Ley 67-13, del 12 de abril, cambia reglas del presupuesto del IDAC, de los aviones arrendados y de las empresas aéreas nacionales.', en: 'Law 67-13, of 12 April, changes rules on IDAC\'s budget, leased aircraft and national airlines.' },
-    { year: '2024', es: 'El Senado aprueba el 30 de abril un proyecto del Poder Ejecutivo para cambiar la ley. La Ley 17-24, del 6 de junio, cambia 26 artículos, entre ellos reglas de la matrícula de los aviones, como pidió una auditoría de 2023.', en: 'On 30 April the Senate approves an Executive bill to amend the law. Law 17-24, of 6 June, changes 26 articles, among them rules on aircraft registration, as a 2023 audit required.' },
+    { year: '2024', es: 'El Senado aprueba el 30 de abril un proyecto del Poder Ejecutivo para cambiar la ley, y los diputados el 29 de mayo. La Ley 17-24 se promulga el 5 de junio. Ordena las faltas en leves, moderadas y graves, con sus multas, como pidió una auditoría de 2023.', en: 'On 30 April the Senate approves an Executive bill to amend the law, and the Chamber of Deputies on 29 May. Law 17-24 is enacted on 5 June. It sorts offences into minor, moderate and serious, each with its fines, as a 2023 audit required.' },
   ],
   quiz: [
     { q: { es: 'Si se pierde la maleta que usted entregó, la línea aérea tiene que pagarle el daño.', en: 'If the bag you checked is lost, the airline must pay for the harm.' }, true: true, a: { es: 'Cierto. La ley obliga a la línea a indemnizar la pérdida, el daño o el atraso del equipaje facturado.', en: 'True. The law requires the airline to compensate loss, damage or delay of checked luggage.' } },
@@ -128,7 +128,7 @@ module.exports = {
     },
     {
       q: { es: 'Me cancelaron el vuelo. ¿Qué puedo pedir?', en: 'My flight was cancelled. What can I ask for?' },
-      a: { es: 'La ley no lo dice: no tiene reglas sobre vuelos cancelados, reembolsos ni montos. Reclame primero a la línea aérea y pida un número del reclamo. La JAC orienta a los pasajeros sobre sus reclamos en sus mostradores de los aeropuertos. Guarde su pasaje y los recibos.', en: 'The law does not say: it has no rules on cancelled flights, refunds or amounts. Claim first with the airline and ask for a claim number. The JAC guides passengers on their claims at its airport counters. Keep your ticket and receipts.' },
+      a: { es: 'La ley no lo dice, pero la guía de la JAC sí: si cancelan su vuelo por causa de la línea, o lo dejan fuera por sobreventa, la línea debe llevarlo en el próximo vuelo, en otra línea o por otro medio, y pagar hotel, transporte, comida y llamadas. Un reembolso va según las condiciones de su tarifa. Reclame primero a la línea; si no le compensa, la JAC le orienta en el 809-689-4167.', en: 'The law does not say, but the JAC\'s guide does: if your flight is cancelled through the airline\'s fault, or you are bumped by overbooking, the airline must take you on the next flight, on another airline or by other transport, and pay hotel, transport, meals and calls. A refund follows the conditions of your fare. Claim with the airline first; if it does not compensate you, the JAC can guide you on 809-689-4167.' },
     },
     {
       q: { es: '¿Dónde pongo una queja contra una línea aérea?', en: 'Where do I file a complaint against an airline?' },
@@ -140,9 +140,9 @@ module.exports = {
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2006, núm. 10399 del 28 de diciembre de 2006, Ley 491-06 (PDF del año, páginas 5677–5750)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2006.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2013, núm. 10713 del 25 de abril de 2013, Ley 67-13 que modifica la Ley 491-06 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2013.pdf' },
-    { name: 'Instituto Dominicano de Aviación Civil (IDAC): Memoria institucional 2024 (Ley 17-24 del 6 de junio de 2024, que modificó 26 artículos de la Ley 491-06), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/898af64c-a48b-486e-98d3-dff914057eab/content' },
-    { name: 'Senado de la República: Acta núm. 0217, sesión del 30 de abril de 2024 (iniciativa 02836-2024, que modifica la Ley 491-06, aprobada en segunda lectura)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/fb783ab8-43d1-429e-9e58-44c8c06a592d/content' },
-    { name: 'Junta de Aviación Civil (JAC): Memoria institucional 2023 (orientación a los usuarios del transporte aéreo en los aeropuertos), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/5342a45e-ae8a-493b-8ed5-3c698f3a0c96/content' },
+    { name: 'Junta de Aviación Civil: Ley núm. 17-24 que introduce modificaciones a la Ley núm. 491-06, Gaceta Oficial núm. 11151 del 6 de junio de 2024 (PDF)', url: 'https://jac.gob.do/wp-content/uploads/2023/10/Ley-Num.-17-24.pdf' },
+    { name: 'Junta de Aviación Civil: Guía del Usuario del Transporte Aéreo (PDF)', url: 'https://jac.gob.do/wp-content/uploads/2025/05/Guia-del-Usuario-Del-Transporte-Aereo.pdf' },
+    { name: 'Instituto Dominicano de Aviación Civil (IDAC): Memoria institucional 2024 (la Ley 17-24 respondió a la auditoría IASA de septiembre de 2023), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/898af64c-a48b-486e-98d3-dff914057eab/content' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10399, 28 de diciembre de 2006)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2006.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial (páginas 5677–5750 del tomo de 2006), sin los cambios de la Ley 67-13 ni de leyes posteriores', en: 'original text published in the Official Gazette (pages 5677–5750 of the 2006 volume), without the changes made by Law 67-13 or later laws' }, ocr: false, page: 5677 },
