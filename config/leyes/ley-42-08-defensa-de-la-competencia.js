@@ -130,5 +130,5 @@ module.exports = {
     { name: 'Acento: ProCompetencia entrega anteproyecto de reforma a la Ley 42-08 (26 de febrero de 2026)', url: 'https://acento.com.do/economia/procompetencia-entrega-anteproyecto-de-reforma-a-la-ley-42-08-9629957.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_No._42-08_Sobre_la_Defensa_de_la_Competencia.pdf', fetched: '2026-12-20', ocr: true },
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley_No._42-08_Sobre_la_Defensa_de_la_Competencia.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

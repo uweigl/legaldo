@@ -1,15 +1,15 @@
 // Ley núm. 122-05 para la Regulación y Fomento de las Asociaciones sin Fines de Lucro en la República Dominicana.
-// The law's own text could not be reached today (the Procuraduría's site refused the request); every fact here comes
-// from official pages that apply it: the Ministerio de la Juventud (steps and documents), ONAPI (arts. 5 and 6),
-// Pro Consumidor (its regulation, art. 50) and Senate documents (date and purpose). Sources at the end.
+// Date, Gaceta number, its path through Congress and arts. 5, 6, 50 and 60 were read in the promulgated text, Gaceta
+// Oficial núm. 10318 of 13 April 2005 (Biblioteca del Congreso, 2005 volume, PDF pages 1228–1255); the steps and
+// documents come from official pages that apply it (Ministerio de la Juventud, ONAPI, Pro Consumidor). Sources at the end.
 module.exports = {
   id: 'ley-122-05-asociaciones-sin-fines-de-lucro',
   number: '122-05',
   kind: 'ley',
   short: { es: 'Ley de Asociaciones sin Fines de Lucro', en: 'Non-Profit Associations Law', de: 'Gesetz über gemeinnützige Vereinigungen' },
-  official: 'Ley núm. 122-05 para la Regulación y Fomento de las Asociaciones sin Fines de Lucro en la República Dominicana',
+  official: 'Ley núm. 122-05 sobre Regulación y Fomento de las Asociaciones sin Fines de Lucro en la República Dominicana',
   date: '2005-04-08',
-  gaceta: null,
+  gaceta: 'G. O. núm. 10318',
   status: {
     code: 'vigente',
     note: {
@@ -51,8 +51,8 @@ module.exports = {
     {
       h: { es: 'Nacer ante la ley: la incorporación', en: 'Coming to life in law: incorporation' },
       p: {
-        es: 'Un grupo de amigos que se reúne no es todavía una asociación ante la ley. Para eso hace falta la incorporación.\n\nLa ley dice que la asociación solo tiene personalidad jurídica después de incorporarse. Desde ese día puede firmar contratos, abrir una cuenta, recibir fondos y tener bienes a su nombre.\n\nLa incorporación se pide en la Procuraduría General de la República o en la Corte de Apelación que corresponda. Al final, la asociación recibe su resolución de incorporación y su certificado del Registro Nacional de Incorporación.',
-        en: 'A group of friends who meet is not yet an association in law. For that, incorporation is needed.\n\nThe law says an association has legal personality only after it is incorporated. From that day it can sign contracts, open an account, receive funds and own property in its name.\n\nIncorporation is requested at the Procuraduría General de la República or the relevant Court of Appeal. In the end, the association receives its incorporation resolution and its National Incorporation Registry certificate.',
+        es: 'Un grupo de amigos que se reúne no es todavía una asociación ante la ley. Para eso hace falta la incorporación.\n\nLa ley dice que la asociación solo tiene personalidad jurídica después de incorporarse. Además, en un mes debe depositar sus papeles en el tribunal y publicar un resumen en un periódico. Desde entonces puede firmar contratos, abrir una cuenta, recibir fondos y tener bienes a su nombre.\n\nLa incorporación se pide en la Procuraduría General de la República o en la Corte de Apelación que corresponda. Al final, la asociación recibe su resolución de incorporación y su certificado del Registro Nacional de Incorporación.',
+        en: 'A group of friends who meet is not yet an association in law. For that, incorporation is needed.\n\nThe law says an association has legal personality only after it is incorporated. Within a month it must also file its papers at the court and publish a summary in a newspaper. From then on it can sign contracts, open an account, receive funds and own property in its name.\n\nIncorporation is requested at the Procuraduría General de la República or the relevant Court of Appeal. In the end, the association receives its incorporation resolution and its National Incorporation Registry certificate.',
       },
     },
     {
@@ -89,7 +89,8 @@ module.exports = {
     en: 'In a La Vega neighbourhood, doña Altagracia and her neighbours cleaned the ravine every Saturday and wanted to fix the ball field. They called themselves "United Neighbours\' Board", but only in a notebook. When they wanted to ask for help, they were told they first had to exist in law. They registered the name at ONAPI in doña Altagracia\'s name, wrote their bylaws, held their assembly and incorporated. They got the RNC and registered with the CASFL. The following year, the board could apply for funds in the State\'s call. The ball field has new lights, and the name now belongs to the board.',
   },
   history: [
-    { year: '2005', es: 'Se promulga la Ley 122-05 para regular y fomentar las asociaciones sin fines de lucro. Las fuentes oficiales la fechan en 2005.', en: 'Law 122-05 is enacted to regulate and promote non-profit associations. Official sources date it to 2005.' },
+    { year: '1920', es: 'La Orden Ejecutiva 520, del 26 de julio, pone las reglas para las asociaciones que no buscan ganar dinero. Rige por 85 años.', en: 'Executive Order 520, of 26 July, sets the rules for associations that do not seek profit. It governs for 85 years.' },
+    { year: '2005', es: 'La Cámara de Diputados aprueba la ley en diciembre de 2004 y el Senado el 22 de febrero. Se promulga el 8 de abril como Ley 122-05 y sale en la Gaceta Oficial el 13 de abril. Sustituye la Orden Ejecutiva 520.', en: 'The Chamber of Deputies approves the law in December 2004 and the Senate on 22 February. It is enacted on 8 April as Law 122-05 and appears in the Gaceta Oficial on 13 April. It replaces Executive Order 520.' },
     { year: '2008', es: 'El Decreto 40-08, del 16 de enero, pone el reglamento de la ley.', en: 'Decree 40-08, of 16 January, sets the law\'s regulation.' },
     { year: '2023', es: 'El CASFL y el Ministerio de la Juventud animan a las asociaciones estudiantiles a registrarse para pedir fondos del presupuesto.', en: 'The CASFL and the Ministry of Youth encourage student associations to register so they can apply for budget funds.' },
   ],
@@ -103,8 +104,10 @@ module.exports = {
     en: 'Every neighbours\' board has the one who never misses a meeting but never pays dues. The law cannot fix that, but at least with registered minutes it is clear who voted for the collection.',
   },
   articles: [
-    { n: '5', es: 'Junto con el artículo 6: la asociación, fundación o federación adquiere personalidad jurídica solo después de su incorporación (así lo explica ONAPI).', en: 'Together with article 6: an association, foundation or federation acquires legal personality only after incorporation (as ONAPI explains it).' },
-    { n: '50', es: 'Establece beneficios para las asociaciones; el reglamento de Pro Consumidor lo cita para las asociaciones de consumidores inscritas.', en: 'Sets benefits for associations; the Pro Consumidor regulation cites it for registered consumer associations.' },
+    { n: '5', es: 'La Procuraduría decide la incorporación en 60 días. La asociación es persona jurídica solo después de depositar sus papeles y publicar un resumen en un periódico, dentro de un mes.', en: 'The Procuraduría decides on incorporation within 60 days. The association is a legal person only after filing its papers and publishing a summary in a newspaper, within one month.' },
+    { n: '6', es: 'Ya incorporada, la asociación puede ir a los tribunales, firmar contratos, comprar, vender y tomar préstamos a su nombre.', en: 'Once incorporated, the association can go to court, sign contracts, buy, sell and borrow in its own name.' },
+    { n: '50', es: 'La asociación constituida y autorizada a operar no paga impuestos, tasas ni contribuciones, nacionales o municipales, ni impuestos por las donaciones y herencias que reciba.', en: 'An association that is set up and authorised to operate pays no national or municipal taxes, fees or levies, nor taxes on the gifts and bequests it receives.' },
+    { n: '60', es: 'La ley sustituye la Orden Ejecutiva 520, de 1920, y lo que le sea contrario.', en: 'The law replaces Executive Order 520 of 1920 and anything contrary to it.' },
   ],
   faq: [
     {
@@ -131,6 +134,7 @@ module.exports = {
   services: ['asfl', 'asfl-cumplimiento', 'asociacion-residencial', 'iglesias', 'clubes-deportivos', 'asociaciones-gremios', 'ong-extranjera', 'legado-benefico'],
   related: ['ley-358-05-proteccion-al-consumidor', 'ley-176-07-municipios', 'ley-11-92-codigo-tributario', 'ley-20-00-propiedad-industrial'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2005, núm. 10318 del 13 de abril de 2005, Ley núm. 122-05 (PDF del año, páginas 1228–1255)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2005.pdf' },
     { name: 'Ministerio de la Juventud: Habilitación sectorial a las asociaciones sin fines de lucro (requisitos y pasos)', url: 'https://juventud.gob.do/servicios-de-juventud/habilitacion-sectorial-a-las-asociaciones-sin-fines-de-lucro-asfl/' },
     { name: 'Ministerio de la Juventud: Ministerios de la Juventud y Economía orientan a las asociaciones estudiantiles sobre los beneficios de acogerse a la Ley 122-05', url: 'https://juventud.gob.do/ministerios-de-la-juventud-y-economia-orientan-a-las-asociaciones-estudiantiles-sobre-los-beneficios-de-acogerse-a-la-ley-122-05/' },
     { name: 'ONAPI: guía de registro de nombres comerciales (asociaciones, fundaciones y federaciones, artículos 5 y 6 de la Ley 122-05)', url: 'https://onapi.gob.do/images/LI_SD-00V1.pdf' },

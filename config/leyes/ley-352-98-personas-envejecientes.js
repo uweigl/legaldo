@@ -133,5 +133,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 352-98 del 15 de agosto de 1998 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/32113104-a04e-4702-a11a-2cd20b0b5344/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), no la impresión de la Gaceta Oficial', en: 'text as approved by Congress (Senate file), not the Official Gazette print' }, ocr: true },
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/32113104-a04e-4702-a11a-2cd20b0b5344/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), no la impresión de la Gaceta Oficial', en: 'text as approved by Congress (Senate file), not the Official Gazette print' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

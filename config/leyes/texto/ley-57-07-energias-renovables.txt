@@ -33,7 +33,7 @@ CONSIDERANDO TRIGÉSIMO: Que con la firma del CAFTA-RD/TLC entrarán en vigencia
 
 VISTAS: Las leyes: No.2071, del 31 de julio del 1949, que obliga añadir alcohol anhidro a la gasolina que se venda en el país como combustible para explosión interna; No.64-00, del 18 de agosto del 2000, sobre Medio Ambiente y Recursos Naturales; No.112-00, del 29 de noviembre del 2000, que establece un Impuesto al Consumo de Combustibles Fósiles y Derivados del Petróleo (Ley de Hidrocarburos); No.125-01, del 26 de julio del 2001, sobre Electricidad, y su Reglamento.
 
-VISTOS: Los Decretos: No.557-02, sobre Generación Eléctrica con Biomasa en los Ingenios; No.732-02, sobre Incentivo al Etanol Carburante; No.58-05, sobre creación del TIBI a partir del antiguo INDOTEC.
+VISTOS: Los Decretos: No.557-02, sobre Generación Eléctrica con Biomasa en los Ingenios; No.732-02, sobre Incentivo al Etanol Carburante; No.58-05, sobre creación del IIBI a partir del antiguo INDOTEC.
 
 HA DADO LA SIGUIENTE LEY:
 
@@ -53,17 +53,17 @@ e) Bloques horarios: Son períodos en los que los costos de generación son simi
 
 f) CNE: Comisión Nacional de Energía: Es la institución estatal creada por la Ley No.125-01, encargada principalmente de trazar la política del Estado dominicano en el sector energía y la responsable de dar seguimiento al cumplimiento de la presente ley;
 
-2) Co-generadores: Son aquellas entidades o empresas que utilizan la energía producida en sus procesos a fin de generar electricidad para su consumo propio y, eventualmente, para la venta de sus excedentes;
+g) Co-generadores: Son aquellas entidades o empresas que utilizan la energía producida en sus procesos a fin de generar electricidad para su consumo propio y, eventualmente, para la venta de sus excedentes;
 
 h) Concesión definitiva: Autorización del Poder Ejecutivo que otorga al interesado el derecho a construir y explotar obras eléctricas, de acuerdo a la presente ley o cualquier otra ley en la materia;
 
-1) Concesión provisional: Resolución administrativa de la Superintendencia de Electricidad, que otorga la facultad de ingresar a terrenos públicos o privados para realizar estudios y prospecciones relacionadas con obras eléctricas;
+i) Concesión provisional: Resolución administrativa de la Superintendencia de Electricidad, que otorga la facultad de ingresar a terrenos públicos o privados para realizar estudios y prospecciones relacionadas con obras eléctricas;
 
-1) Consumo Nacional de Energía Eléctrica: La suma total de energía eléctrica entregada a las redes de comercialización; no incluye el autoconsumo mediante instalaciones privadas y/o plantas privadas de emergencia;
+j) Consumo Nacional de Energía Eléctrica: La suma total de energía eléctrica entregada a las redes de comercialización; no incluye el autoconsumo mediante instalaciones privadas y/o plantas privadas de emergencia;
 
 k) Costo marginal de suministro: Costo en que se incurre para suministrar una unidad adicional de producto para un nivel dado de producción;
 
-1) Costo medio: Son los costos totales, por unidad de energía y potencia, correspondientes a la inversión, operación y mantenimiento de un sistema eléctrico en condiciones de eficiencia;
+l) Costo medio: Son los costos totales, por unidad de energía y potencia, correspondientes a la inversión, operación y mantenimiento de un sistema eléctrico en condiciones de eficiencia;
 
 m) Costo total actualizado: Suma de costos ocurridos en distintas fechas, actualizadas a un instante determinado, mediante la tasa de descuento que corresponda;
 
@@ -73,17 +73,17 @@ El procedimiento para determinar el derecho de conexión es el establecido en el
 
 ñ) Derecho de uso: Es el pago que tienen derecho a percibir los propietarios de las líneas y subestaciones del sistema de transmisión por concepto del uso de dicho sistema por parte de terceros. El procedimiento para determinar el derecho de uso se establece en el Reglamento para la Aplicación de la Ley General de Electricidad;
 
-0) Empresa de distribución: Empresa eléctrica cuyo objetivo principal es operar un sistema de distribución y es responsable de abastecer de energía eléctrica a sus usuarios finales;
+o) Empresa de distribución: Empresa eléctrica cuyo objetivo principal es operar un sistema de distribución y es responsable de abastecer de energía eléctrica a sus usuarios finales;
 
 p) Empresa de transmisión: Empresa de Transmisión Eléctrica Dominicana (ETED), empresa eléctrica estatal cuyo objetivo principal es operar un sistema de transmisión interconectado para dar servicio de transporte de electricidad a todo el territorio nacional;
 
-4) Empresa hidroeléctrica: Empresa de Generación Hidroeléctrica Dominicana (EGEHID), empresa eléctrica estatal cuyo objetivo principal es construir y operar las unidades hidroeléctricas construidas por el Estado;
+q) Empresa hidroeléctrica: Empresa de Generación Hidroeléctrica Dominicana (EGEHID), empresa eléctrica estatal cuyo objetivo principal es construir y operar las unidades hidroeléctricas construidas por el Estado;
 
 r) Energía: Todo aquello que se puede convertir en trabajo;
 
 s) Energía firme: Es la máxima producción esperada de energía eléctrica neta en un período de tiempo en condiciones de hidrológica seca para las unidades de generación hidroeléctrica y de indisponibilidad esperada para las unidades de generación térmica;
 
-t) Energía no convencional: Incluye a todas las energías renovables, salvo a las hidroeléctricas mayores de 5MW y al uso energético de la biomasa. Puede incluir otras energías de origen no renovable, pero en aplicaciones especiales como de cogeneración o de nuevas aplicaciones con beneficios similares a las renovables en cuanto a ahorrar combustibles fósiles y no contaminar,
+t) Energía no convencional: Incluye a todas las energías renovables, salvo a las hidroeléctricas mayores de 5MW y al uso energético de la biomasa. Puede incluir otras energías de origen no renovable, pero en aplicaciones especiales como de cogeneración o de nuevas aplicaciones con beneficios similares a las renovables en cuanto a ahorrar combustibles fósiles y no contaminar;
 
 u) Equipos de medición: Conjunto de equipos y herramientas tecnológicas para medir y registrar la electricidad entregada en los puntos de medición;
 
@@ -101,7 +101,7 @@ d) Origen atómico, que permite el desarrollo de la energía nuclear;
 
 e) Otras. Estas fuentes pueden ser divididas en renovables (el sol, viento, mareas, olas, biomasa, geotérmica, hidráulica etc.) y no renovables como (el petróleo, el gas natural, el carbón mineral y la energía atómica).
 
-Xx) Fuentes renovables de energía: Incluye todas aquellas fuentes que son capaces de ser continuamente restablecidas después de algún aprovechamiento, sin alteraciones apreciables al medio ambiente o son tan abundantes para ser aprovechables durante «milenios sin desgaste significativo. Se incluyen los residuos urbanos, agrícolas e industriales derivados de la biomasa;
+x) Fuentes renovables de energía: Incluye todas aquellas fuentes que son capaces de ser continuamente restablecidas después de algún aprovechamiento, sin alteraciones apreciables al medio ambiente o son tan abundantes para ser aprovechables durante milenios sin desgaste significativo. Se incluyen los residuos urbanos, agrícolas e industriales derivados de la biomasa;
 
 y) Generación de energía eléctrica con fuentes renovables: La electricidad que sea generada utilizando como fuente primaria el sol, el viento, la biomasa, el biogas, los desperdicios orgánicos o municipales, las olas, las mareas, las corrientes de agua, la energía geotérmica y/o cualquiera otra fuente renovable no utilizada hasta ahora en proporciones significativas. Se incluye también en esta definición a las pequeñas (micro y mini) hidroeléctricas que operan con corrientes y/o saltos hidráulicos y las energías no convencionales que resulten equivalentes a las renovables en cuanto al medio ambiente y al ahorro de combustibles importados;
 
@@ -123,13 +123,13 @@ gg) Permiso: Es la autorización otorgada por la autoridad competente, previa ap
 
 hh) Plantas hidrolizadoras: Plantas de procesamiento de los almidones, celulosas y materiales lignocelulósicos de vegetales (biomasa) por procesos de hidrólisis y procesos fermentativos destinadas exclusivamente a la producción de licores azucarados para su fermentación en plantas de producción de etanol biocarburante;
 
-11) Potencia conectada: Potencia máxima que es capaz de demandar un usuario final dada la capacidad de la conexión y de sus instalaciones;
+ii) Potencia conectada: Potencia máxima que es capaz de demandar un usuario final dada la capacidad de la conexión y de sus instalaciones;
 
-11) Potencia de punta: Potencia máxima en la curva de carga anual;
+jj) Potencia de punta: Potencia máxima en la curva de carga anual;
 
 kk) Potencia disponible: Se entiende por potencia disponible en cada instante, la mayor potencia que puede operar la planta, descontadas las detenciones programadas por mantenimiento, las distensiones forzadas y las limitaciones de potencia debidas a fallas de las instalaciones;
 
-11) Potencia firme: Es la potencia que puede suministrar cada unidad generadora durante las horas pico con alta seguridad, según lo define el Reglamento para la Aplicación de la Ley General de Electricidad;
+ll) Potencia firme: Es la potencia que puede suministrar cada unidad generadora durante las horas pico con alta seguridad, según lo define el Reglamento para la Aplicación de la Ley General de Electricidad;
 
 mm) Prima: Compensación para garantizar la rentabilidad de la inversión en energía con fuentes renovables. La prima es una variable a reglamentarse por la Superintendencia de Electricidad (SIE);
 
@@ -141,11 +141,11 @@ oo) Servicio de Utilidad Pública de Distribución: Suministro, a precios regula
 
 pp) Servidumbre: Carga impuesta sobre un inmueble obligando al dueño a consentir ciertos actos de uso o abstenerse de ejercer ciertos derechos inherentes a la propiedad;
 
-qq) S.LEF.: Es la Superintendencia de Electricidad. Es la institución de carácter estatal encargada de la regulación del sector energético nacional;
+qq) S.I.E.: Es la Superintendencia de Electricidad. Es la institución de carácter estatal encargada de la regulación del sector energético nacional;
 
 rr) Sistema de Transmisión: Conjunto de líneas y subestaciones de alta tensión que conectan las subestaciones de las centrales generadores con el seleccionador de barra del interruptor de alta del transformador de potencia en las subestaciones de distribución y de los demás centros de consumo. El centro de control de energía y el despacho de carga forman parte del sistema de transmisión;
 
-ss) Sistema Interconectado o Sistema Eléctrico Nacional Interconectado (SEND: Conjunto de instalaciones de unidades eléctricas generadoras, líneas de transmisión, subestaciones eléctricas y de líneas de distribución, interconectadas entre sí, que permite generar, transportar y distribuir electricidad, bajo la programación de operaciones del organismo coordinador;
+ss) Sistema Interconectado o Sistema Eléctrico Nacional Interconectado (SENI): Conjunto de instalaciones de unidades eléctricas generadoras, líneas de transmisión, subestaciones eléctricas y de líneas de distribución, interconectadas entre sí, que permite generar, transportar y distribuir electricidad, bajo la programación de operaciones del organismo coordinador;
 
 tt) Usuario o consumidor final: Corresponde a la persona natural o jurídica, cliente de la empresa suministradora, que utiliza la energía eléctrica para su consumo;
 
@@ -163,7 +163,7 @@ zz) Cuota del mercado energético: Porcentajes o metas del consumo total de ener
 
 CAPÍTULO II
 
-ALCANCE, OBJETIVOS Y AMBITO DE APLICACION
+ALCANCE, OBJETIVOS Y ÁMBITO DE APLICACIÓN
 
 Artículo 2.- Alcance de la ley. La presente ley constituye el marco normativo y regulatorio básico que se ha de aplicar en todo el territorio nacional, para incentivar y regular el desarrollo y la inversión en proyectos que aprovechen cualquier fuente de energía renovable y que procuren acogerse a dichos incentivos.
 
@@ -181,11 +181,11 @@ e) Mitigar los impactos ambientales negativos de las operaciones energéticas co
 
 f) Propiciar la inversión social comunitaria en proyectos de energías renovables;
 
-2) Contribuir a la descentralización de la producción de energía eléctrica y biocombustibles, para aumentar la competencia del mercado entre las diferentes ofertas de energía; y
+g) Contribuir a la descentralización de la producción de energía eléctrica y biocombustibles, para aumentar la competencia del mercado entre las diferentes ofertas de energía; y
 
-h) Contribuir al logro de las metas propuestas en el Plan Energético Nacional especificamente en lo relacionado con las fuentes de energías renovables, incluyendo los biocombustibles.
+h) Contribuir al logro de las metas propuestas en el Plan Energético Nacional específicamente en lo relacionado con las fuentes de energías renovables, incluyendo los biocombustibles.
 
-Artículo 4.- Límite de la oferta regional. Sólo en lo que respecta a la generación de energía eléctrica con fuentes de energías renovables destinada a la red (SEND), la SIE en coordinación con la CNE, establecerá límites a la concentración de la oferta por provincia o región, y al porcentaje de penetración de la potencia eléctrica en cada sub-estación del sistema de transmisión, con la finalidad de propiciar seguridad en la estabilidad del flujo eléctrico inyectado al SENI conforme al desarrollo nacional y regional equilibrado de estas fuentes de energía, cuando las infraestructuras y los recursos disponibles lo permitan. Los reglamentos de la ley incluirán una referencia a los criterios básicos de la oferta regional en función de los recursos disponibles e infraestructuras necesarias.
+Artículo 4.- Límite de la oferta regional. Sólo en lo que respecta a la generación de energía eléctrica con fuentes de energías renovables destinada a la red (SENI), la SIE en coordinación con la CNE, establecerá límites a la concentración de la oferta por provincia o región, y al porcentaje de penetración de la potencia eléctrica en cada sub-estación del sistema de transmisión, con la finalidad de propiciar seguridad en la estabilidad del flujo eléctrico inyectado al SENI conforme al desarrollo nacional y regional equilibrado de estas fuentes de energía, cuando las infraestructuras y los recursos disponibles lo permitan. Los reglamentos de la ley incluirán una referencia a los criterios básicos de la oferta regional en función de los recursos disponibles e infraestructuras necesarias.
 
 Artículo 5.- Ámbito de aplicación. Podrán acogerse a los incentivos establecidos en esta ley, previa demostración de su viabilidad física, técnica, medioambiental y financiera, todos los proyectos de instalaciones públicas, privadas, mixtas, corporativas y/o cooperativas de producción de energía o de producción de bio-combustibles, de fuentes:
 
@@ -201,15 +201,15 @@ e) Centrales eléctricas que como combustible principal usen biomasa primaria, q
 
 f) Plantas de producción de bio-combustibles (destilerías o bio-refinerías) de cualquier magnitud o volumen de producción;
 
-2) Fincas Energéticas, plantaciones e infraestructuras agropecuarias O agroindustriales de cualquier magnitud destinadas exclusivamente a la producción de biomasa con destino a consumo energético, de aceites vegetales o de presión para fabricación de biodiesel, así como plantas hidrolizadoras productoras de licores de azúcares (glucosas, xilosas y otros) para fabricación de etanol carburante y/o para energía y/o bio-combustibles);
+g) Fincas Energéticas, plantaciones e infraestructuras agropecuarias O agroindustriales de cualquier magnitud destinadas exclusivamente a la producción de biomasa con destino a consumo energético, de aceites vegetales o de presión para fabricación de biodiesel, así como plantas hidrolizadoras productoras de licores de azúcares (glucosas, xilosas y otros) para fabricación de etanol carburante y/o para energía y/o bio-combustibles);
 
 h) Instalaciones de explotación de energías oceánicas, ya sea de las olas, las corrientes marinas, las diferencias térmicas de aguas oceánicas etc., de cualquier magnitud;
 
-1) Instalaciones termo-solares de media temperatura dedicadas a la obtención de agua caliente sanitaria y acondicionamiento de aire en asociación con equipos de absorción para producción de frío.
+i) Instalaciones termo-solares de media temperatura dedicadas a la obtención de agua caliente sanitaria y acondicionamiento de aire en asociación con equipos de absorción para producción de frío.
 
 Párrafo I- Estos límites establecidos por proyecto podrán ser ampliados hasta ser duplicados, pero sólo cuando los proyectos y las concesiones hayan instalado al menos el 50% del tamaño original solicitado y sujeto a cumplir con los plazos que establezcan los reglamentos en todo el proceso de aprobación e instalación, y se haya completado el financiamiento y la compra de al menos el 50% del proyecto original. La ampliación de concesiones seguirá la tramitación administrativa de las concesiones, de acuerdo con lo indicado en el Artículo 15 para las concesiones en el régimen especial de electricidad y en el artículo para el régimen especial de biocombustibles.
 
-Párrafo I.- En el caso de potenciales hidroeléctricos que no superen los 3 MW, el Estado permitirá y otorgará concesiones a empresas privadas o particulares, que cumplan con los reglamentos pertinentes de la presente ley, interesados en explotar los potenciales hidroeléctricos existentes naturales o artificiales que no estén siendo explotados, aún en infraestructuras del propio Estado. Como excepción al Párrafo IV del Artículo 41 y 131 de la Ley General de Electricidad. Dichas concesiones hidroeléctricas a empresas privadas, o a cooperativas o asociaciones, deberán estar sujetas a requisitos de diseño y operación donde se salvaguarden los usos del agua alternos y prioritarios, de manera que éstos no resulten perjudicados por el uso energético del agua y, al respecto, los reglamentos complementarios a la presente ley deberán contemplar hacer cumplir este objetivo, junto con los requisitos medio ambientales de protección de las cuencas.
+Párrafo II.- En el caso de potenciales hidroeléctricos que no superen los 5 MW, el Estado permitirá y otorgará concesiones a empresas privadas o particulares, que cumplan con los reglamentos pertinentes de la presente ley, interesados en explotar los potenciales hidroeléctricos existentes naturales o artificiales que no estén siendo explotados, aún en infraestructuras del propio Estado. Como excepción al Párrafo IV del Artículo 41 y 131 de la Ley General de Electricidad. Dichas concesiones hidroeléctricas a empresas privadas, o a cooperativas o asociaciones, deberán estar sujetas a requisitos de diseño y operación donde se salvaguarden los usos del agua alternos y prioritarios, de manera que éstos no resulten perjudicados por el uso energético del agua y, al respecto, los reglamentos complementarios a la presente ley deberán contemplar hacer cumplir este objetivo, junto con los requisitos medio ambientales de protección de las cuencas.
 
 Artículo 6.- De la Comisión Nacional de Energía. La Comisión Nacional de Energía es la institución estatal creada conforme al Artículo 7 de la ley General de Electricidad No.125- 01, del 26 de julio del 2001, encargada principalmente de trazar la política del Estado dominicano en el sector energía y la responsable de dar seguimiento al cumplimiento de la presente ley.
 
@@ -225,7 +225,7 @@ c) Un representante de la Secretaría de Economía, Planificación y Desarrollo;
 
 d) Un representante de la Corporación Dominicana de Empresas Eléctricas Estatales (CDEEE).
 
-Párrafo IL- El Organismo Asesor contará con los siguientes miembros ad-hoc, que serán convocados según los casos, cuando las características del proyecto así lo requieran:
+Párrafo II.- El Organismo Asesor contará con los siguientes miembros ad-hoc, que serán convocados según los casos, cuando las características del proyecto así lo requieran:
 
 a) Un representante de la Secretaría de Estado de Agricultura;
 
@@ -235,25 +235,25 @@ c) Un representante de la Superintendencia de Electricidad (SIE);
 
 d) Un representante de Empresa de Generación Hidroeléctrica Dominicana (EGEHID);
 
-e) Un representante de Instituto de Innovación en Biotecnología e Industria (IBD;
+e) Un representante de Instituto de Innovación en Biotecnología e Industria (IIBI);
 
-f) Un representante de Instituto Nacional de Recursos Hidráulicos (INDR HD);
+f) Un representante de Instituto Nacional de Recursos Hidráulicos (INDRHI);
 
 g) Un representante de Empresa de Transmisión Eléctrica Dominicana (ETED);
 
-h) Un representante de la Dirección General de Impuestos Internos (DGID);;
+h) Un representante de la Dirección General de Impuestos Internos (DGII);
 
 i) Un representante de la Dirección General de Aduanas (DGA);
 
-3) Un representante del Instituto de Energía de la UASD;
+j) Un representante del Instituto de Energía de la UASD;
 
 k) Un representante de la Refinería Dominicana de Petróleo;
 
-1) Un representante del Consejo Estatal del Azúcar (CEA);
+l) Un representante del Consejo Estatal del Azúcar (CEA);
 
 m) Un representante de la Dirección General de Normas y Sistemas de Calidad (DIGENOR).
 
-Párrafo IM.- La CNE podrá tomar opinión de los productores asociados de energías renovables.
+Párrafo III.- La CNE podrá tomar opinión de los productores asociados de energías renovables.
 
 Artículo8.- Atribuciones de la Comisión Nacional de Energía (CNE):
 
@@ -267,23 +267,23 @@ d) Disponer de las acciones administrativas y judiciales pertinentes dirigidas a
 
 e) Conocer y decidir sobre los recursos de revisión que le sean sometidos por las partes interesadas dentro de los plazos previstos por el reglamento;
 
-1 Rendir un informe anual, al Congreso Nacional, sobre la ejecución de los planes y programas de desarrollo de las fuentes renovables de energía; y
+f) Rendir un informe anual, al Congreso Nacional, sobre la ejecución de los planes y programas de desarrollo de las fuentes renovables de energía; y
 
-2) Cumplir con los reglamentos dictados por el Poder Ejecutivo sobre los procedimientos que regularán su funcionamiento en la aplicación de la ley.
+g) Cumplir con los reglamentos dictados por el Poder Ejecutivo sobre los procedimientos que regularán su funcionamiento en la aplicación de la ley.
 
-Párrafo L- Son funciones de la CNE consignar y supervisar, mediante la aplicación del reglamento correspondiente, el uso transparente y eficiente de los fondos públicos especializados en virtud de la Ley No.112-00, del 29 de noviembre del 2000, que establece un impuesto al consumo de combustibles fósiles y derivados del petróleo y de la Ley General de Electricidad, No.125-01, del 26 de julio del 2001, destinados especificamente a programas y proyectos de incentivos al desarrollo de las fuentes renovables de energía a nivel nacional y a programas de eficiencia y uso racional de energía.
+Párrafo L- Son funciones de la CNE consignar y supervisar, mediante la aplicación del reglamento correspondiente, el uso transparente y eficiente de los fondos públicos especializados en virtud de la Ley No.112-00, del 29 de noviembre del 2000, que establece un impuesto al consumo de combustibles fósiles y derivados del petróleo y de la Ley General de Electricidad, No.125-01, del 26 de julio del 2001, destinados específicamente a programas y proyectos de incentivos al desarrollo de las fuentes renovables de energía a nivel nacional y a programas de eficiencia y uso racional de energía.
 
-Párrafo (.- La CNE, de conformidad con el reglamento de los usos de los fondos destinados en el párrafo anterior, dispondrá las asignaciones necesarias para el adecuado equipamiento y capacitación del Instituto de Innovación en Biotecnología e Industria (IIBD, así como de otras instituciones similares oficiales o académicas con el objetivo de que dichas instituciones estén en condiciones de proporcionar el soporte científico y tecnológico adecuado tanto para los proyectos de investigación y desarrollo en la materia que se impulsen, como para la evaluación y fiscalización de los proyectos autorizados.
+Párrafo II.- La CNE, de conformidad con el reglamento de los usos de los fondos destinados en el párrafo anterior, dispondrá las asignaciones necesarias para el adecuado equipamiento y capacitación del Instituto de Innovación en Biotecnología e Industria (IIBI), así como de otras instituciones similares oficiales o académicas con el objetivo de que dichas instituciones estén en condiciones de proporcionar el soporte científico y tecnológico adecuado tanto para los proyectos de investigación y desarrollo en la materia que se impulsen, como para la evaluación y fiscalización de los proyectos autorizados.
 
-CAPÍTULO II
+CAPÍTULO III
 
-INCENTIVOS GENERALES A LA PRODUCCION Y AL USO DE ENERGÍA RENOVABLE
+INCENTIVOS GENERALES A LA PRODUCCIÓN Y AL USO DE ENERGÍA RENOVABLE
 
 Artículo 9.- Exención de impuestos. La Comisión Nacional de Energía (CNE) recomendará la exención de todo tipo de impuestos de importación a los equipos, maquinarias y accesorios importados por las empresas o personas individuales, necesarios para la producción de energía de fuentes renovables contemplados en el Párrafo II del presente artículo, que de acuerdo con el reglamento de la presente ley apliquen a los incentivos que ésta crea. La exención será del 100% de dichos impuestos. Este incentivo incluye también la importación de los equipos de transformación, transmisión e interconexión de energía eléctrica al SENI. Para los proyectos basados en fuentes renovables, que cumplan con esta ley. Los equipos y materiales dentro de este capítulo quedan también exentos del pago del Impuesto de Transferencia a los Bienes Industrializados y Servicios (ITBIS) y de todos los impuestos a la venta final.
 
 Párrafo L- La CNE previa consulta con el Organismo Asesor, recomendará en su informe anual al Congreso Nacional la ampliación de la lista de equipos, partes y sistemas que por su utilidad y por el uso de fuentes renovables de energía sean susceptibles de beneficiarse en el futuro del régimen de exenciones consignado en este Capítulo.
 
-Párrafo I.- Lista de equipos, partes y sistemas a recibir exención aduanera inicial son las siguientes:
+Párrafo II.- Lista de equipos, partes y sistemas a recibir exención aduanera inicial son las siguientes:
 
 a) Paneles fotovoltaicos y celdas solares individuales para ensamblar los paneles en el país. (partidas aduanales: 85.41, 8541.40, 8541.40.10 y 8541.90.00);
 
@@ -297,29 +297,29 @@ e) Equipos generadores de hidrógeno y sus purificadores, rectificadores y medid
 
 f) Inversores sincrónicos para poder despachar a la red la energía sobrante en la medición neta;
 
-2) Turbinas hidráulicas y sus reguladores (partidas: 84.10, 8410.11.00, 8410.12.00 y 8410.90.00);
+g) Turbinas hidráulicas y sus reguladores (partidas: 84.10, 8410.11.00, 8410.12.00 y 8410.90.00);
 
 h) Turbinas o motores de viento o generadores eólicos (partidas: 84.12, 8412.80.10 y 8412.90);
 
-1) Calentadores solares de agua o de producción de vapor que pueden ser de caucho, plástico o metálicos y adoptar cualquier tecnología, o sea: placa plana, tubos al vacío o de espejos parabólicos o cualquier combinación de éstos (partida: 84.19);
+i) Calentadores solares de agua o de producción de vapor que pueden ser de caucho, plástico o metálicos y adoptar cualquier tecnología, o sea: placa plana, tubos al vacío o de espejos parabólicos o cualquier combinación de éstos (partida: 84.19);
 
-3) Partes y componentes necesarios para ensamblar en el país los colectores solares para calentar agua (partida: 84.19);
+j) Partes y componentes necesarios para ensamblar en el país los colectores solares para calentar agua (partida: 84.19);
 
 k) Turbinas de vapor de potencia no superior a 80 MW y calderas de vapor mixtas, basadas únicamente en la combustión de los recursos biomásicos y desechos municipales e industriales. Se podrán incluir equipos que usen combustible auxiliar en aplicaciones especiales, siempre que éste no pase de un 20% del combustible utilizado (partidas: turbinas 84.06, 8406.10.00, 8406.82.00 y 8406.90.00, calderas: 84.02, 8402.90.00 y 8402.19.00, y 84.04: aparatos auxiliares de calderas de las partidas 84.02n);
 
-1) Turbinas y equipos accesorios de conversión de la energía de origen marino: de las olas, de las mareas, de las corrientes profundas o del gradiente térmico (partidas: 84.10, 8410.11.00, 8410.12.00 y 8410.90.00);
+l) Turbinas y equipos accesorios de conversión de la energía de origen marino: de las olas, de las mareas, de las corrientes profundas o del gradiente térmico (partidas: 84.10, 8410.11.00, 8410.12.00 y 8410.90.00);
 
 m) Equipos generadores de gas pobre, gas de aire o gas de agua, digestores y equipos depuradores para la producción de biogas a partir de los desechos biomásicos agrícolas, generadores de acetileno y generadores similares de gases por vía húmeda incluso con sus depuradores (partidas: 84.05 y 8405.90.00);
 
 n) Equipos para la producción de alcohol combustible, biodiesel y de combustibles sintéticos a partir de productos y desechos agrícolas o industriales (partidas: 84.19, 8419.40.00 y 8419.50).
 
-Artículo 10.- Exención del Impuesto sobre la Renta. Se liberan por un período de diez años (10) años a partir del inicio de sus operaciones, y con vigencia máxima hasta el año 2020, del pago del impuesto sobre la renta sobre los ingresos derivados de la generación y venta de electricidad, agua caliente, vapor, fuerza motriz, biocombustibles o combustibles sintéticos señalados, generados a base de fuentes de energía renovables, así como de los ingresos derivados de la venta e instalación de los equipos, partes y sistemas que se describen en el Artículo 8, Párrafo II de la presente ley, producidos en el territorio nacional con un valor agregado mínimo del 35%, a las empresas cuyas instalaciones hayan sido aprobadas por la CNE, según lo expuesto en los Artículos 5 y 7, Párrafos 1 y II respectivamente, y que se dediquen a la producción y venta de tales energías, equipos, partes y sistemas.
+Artículo 10.- Exención del Impuesto sobre la Renta. Se liberan por un período de diez años (10) años a partir del inicio de sus operaciones, y con vigencia máxima hasta el año 2020, del pago del impuesto sobre la renta sobre los ingresos derivados de la generación y venta de electricidad, agua caliente, vapor, fuerza motriz, biocombustibles o combustibles sintéticos señalados, generados a base de fuentes de energía renovables, así como de los ingresos derivados de la venta e instalación de los equipos, partes y sistemas que se describen en el Artículo 8, Párrafo II de la presente ley, producidos en el territorio nacional con un valor agregado mínimo del 35%, a las empresas cuyas instalaciones hayan sido aprobadas por la CNE, según lo expuesto en los Artículos 5 y 7, Párrafos I y II respectivamente, y que se dediquen a la producción y venta de tales energías, equipos, partes y sistemas.
 
 Artículo 11.- Reducción de impuestos al financiamiento externo. Se reduce a 5% el impuesto por concepto de pago de intereses por financiamiento externo establecido en el Artículo 306 del Código Tributario, modificado por la Lley de Reforma Tributaria No.557- 05, del 13 de diciembre del 2005, para aquellos proyectos desarrollados bajo el amparo de la presente ley.
 
-Artículo 12.- Incentivo fiscal a los autoproductores. En función de la tecnología de energías renovables asociada a cada proyecto, se otorga hasta un 753% del costo de la inversión en equipos, como crédito único al impuesto sobre la renta, a los propietarios o inquilinos de viviendas familiares, casas comerciales o industriales que cambien o amplíen para sistemas de fuentes renovables en la provisión de su autoconsumo energético privado y cuyos proyectos hayan sido aprobados por los organismos competentes. Dicho crédito fiscal será descontado en los tres (3) años siguientes al impuesto sobre la renta anual a ser pagado por el beneficiario del mismo en proporción del 33.33%. La Dirección General de Impuestos Internos, requerirá una certificación de la Comisión Nacional de Energía respecto a la autenticidad de dicha solicitud. La CNE y la Dirección General de Impuestos Internos regularán el procedimiento de obtención de este incentivo fiscal.
+Artículo 12.- Incentivo fiscal a los autoproductores. En función de la tecnología de energías renovables asociada a cada proyecto, se otorga hasta un 75% del costo de la inversión en equipos, como crédito único al impuesto sobre la renta, a los propietarios o inquilinos de viviendas familiares, casas comerciales o industriales que cambien o amplíen para sistemas de fuentes renovables en la provisión de su autoconsumo energético privado y cuyos proyectos hayan sido aprobados por los organismos competentes. Dicho crédito fiscal será descontado en los tres (3) años siguientes al impuesto sobre la renta anual a ser pagado por el beneficiario del mismo en proporción del 33.33%. La Dirección General de Impuestos Internos, requerirá una certificación de la Comisión Nacional de Energía respecto a la autenticidad de dicha solicitud. La CNE y la Dirección General de Impuestos Internos regularán el procedimiento de obtención de este incentivo fiscal.
 
-Párrafo M.- Los reglamentos incluirán los límites de incentivos aplicables a cada tecnología.
+Párrafo II.- Los reglamentos incluirán los límites de incentivos aplicables a cada tecnología.
 
 Artículo 13.- Incentivo a proyectos comunitarios. Todas aquellas instituciones de interés social (organizaciones comunitarias, asociaciones de productores, cooperativas registradas e incorporadas) que deseen desarrollar fuentes de energía renovables a pequeña escala (hasta 500Kw) y destinado a uso comunitario, podrán acceder a fondos de financiamientos a las tasas más bajas del mercado para proyectos de desarrollo, por un monto de hasta el 75% del costo total de la obra y su instalación. A estos fines la CNE afectará anualmente el 20% de los recursos ingresados al fondo para desarrollo de energía renovable y ahorro de energía, previsto en la Ley No.112-00, del 29 de noviembre del 2000, que establece un impuesto al consumo de combustibles fósiles y derivados del petróleo.
 
@@ -355,23 +355,23 @@ d) Facilitar a la administración información sobre producción, consumo, venta
 
 e) Cumplir con las normas sobre permisos y estudios ambientales requeridas por la Ley General sobre Medio Ambiente y Recursos Naturales No.64-00, del 18 de agosto del 2000, y sus reglamentos.
 
-Artículo 18.- Régimen retributivo. Los titulares de las instalaciones con potencias inferiores o iguales a las establecidas en el Artículo 3 de la presente ley e inscritas definitivamente en el Registro de Instalaciones de Producción de Régimen Especial no tendrán la obligación de formular ofertas al mercado mayorista para dichas instalaciones, pero tendrán el derecho de vender la producción de la energía eléctrica a los distribuidores al costo marginal del mercado de producción de energía eléctrica, complementado o promediado su caso por una prima o incentivo de compensación por las externalidades positivas y que el mercado no cubre o de garantía financiera a largo plazo, según la coyuntura del mercado de los fósiles y su determinación en los costos medio y marginales del mercado local. Se entiende por costo medio, los costos totales, por unidad de energía y potencia, correspondiente a la inversión, operación y mantenimiento de un sistema eléctrico en condiciones de eficiencia. Se entiende por costo marginal, el costo en que se incurre para suministrar una unidad adicional de producto para un nivel dado de producción. La retribución que los productores (Generadores) sujetos al régimen especial obtienen por la cesión de energía eléctrica será:
+Artículo 18.- Régimen retributivo. Los titulares de las instalaciones con potencias inferiores o iguales a las establecidas en el Artículo 5 de la presente ley e inscritas definitivamente en el Registro de Instalaciones de Producción de Régimen Especial no tendrán la obligación de formular ofertas al mercado mayorista para dichas instalaciones, pero tendrán el derecho de vender la producción de la energía eléctrica a los distribuidores al costo marginal del mercado de producción de energía eléctrica, complementado o promediado su caso por una prima o incentivo de compensación por las externalidades positivas y que el mercado no cubre o de garantía financiera a largo plazo, según la coyuntura del mercado de los fósiles y su determinación en los costos medio y marginales del mercado local. Se entiende por costo medio, los costos totales, por unidad de energía y potencia, correspondiente a la inversión, operación y mantenimiento de un sistema eléctrico en condiciones de eficiencia. Se entiende por costo marginal, el costo en que se incurre para suministrar una unidad adicional de producto para un nivel dado de producción. La retribución que los productores (Generadores) sujetos al régimen especial obtienen por la cesión de energía eléctrica será:
 
 R = Cm + Pr Siendo R = Retribución en pesos/kwh, efectivamente servidos.
 
-Cm = Costo marginal del SENI Pr = Prima para cada tipo de fuente renovable de generación eléctrica. La CNE recomendará a la SIE, un precio mínimo por cada tipo de energía renovable entregada al SENL Dicho precio servirá para garantizar un valor mínimo a retribuir a las energías renovables que mantendrá los incentivos adecuados a las inversiones. De la misma manera se autoriza a la CNE a recomendar a la SIE el precio máximo correspondiente a cada tipo de energía renovable. Estos valores de referencia (mínimo y máximo) deberán ser revisados anualmente. Los reglamentos que complementen la presente ley para cada una de las actividades del régimen especial de producción de electricidad a partir de fuentes de energías renovables, definirán las primas que en cada caso sean de aplicación, de manera periódica, teniendo como objetivo la articulación de un marco regulatorio estable y duradero, que garantice la rentabilidad financiera a largo plazo de los proyectos según los estándares internacionales para cada tipo, y que garantice además la compensación por los beneficios ecológicos y económicos que el país espera de las energías renovables.
+Cm = Costo marginal del SENI Pr = Prima para cada tipo de fuente renovable de generación eléctrica. La CNE recomendará a la SIE, un precio mínimo por cada tipo de energía renovable entregada al SENI. Dicho precio servirá para garantizar un valor mínimo a retribuir a las energías renovables que mantendrá los incentivos adecuados a las inversiones. De la misma manera se autoriza a la CNE a recomendar a la SIE el precio máximo correspondiente a cada tipo de energía renovable. Estos valores de referencia (mínimo y máximo) deberán ser revisados anualmente. Los reglamentos que complementen la presente ley para cada una de las actividades del régimen especial de producción de electricidad a partir de fuentes de energías renovables, definirán las primas que en cada caso sean de aplicación, de manera periódica, teniendo como objetivo la articulación de un marco regulatorio estable y duradero, que garantice la rentabilidad financiera a largo plazo de los proyectos según los estándares internacionales para cada tipo, y que garantice además la compensación por los beneficios ecológicos y económicos que el país espera de las energías renovables.
 
 Artículo 19.- Cuotas del mercado energético. La CNE, previa consulta con el Organismo Asesor podrá, en función de los resultados que genere esta ley, establecer o reservar una cuota obligatoria del mercado total de energía eléctrica y/o del de los combustibles -del total del consumo nacional anual registrado por el SENI y por la REFIDOMSA, respectivamente- a ser garantizado para ser aceptado y pagado fuera del Mercado Spot en el caso de energía eléctrica —o del mercado de importación, en el caso de los combustibles- a las energías de fuentes renovables y/o a los biocombustibles.
 
-Artículo 20.- De los excedentes de electricidad enviados a las redes. Las Empresas Distribuidoras estarán obligadas a comprarles sus excedentes a precios regulados por la STE, previo estudio y recomendación del CNE, a los usuarios regulados y no regulados que instalen sistemas para aprovechar recursos renovables para producir electricidad con la posibilidad de generar excedentes que pueden ser enviados a las redes del SENI Las transacciones económicas relativas a estas ventas se ajustarán a lo establecido en la Ley General de Electricidad, No.125-01, del 26 de julio del 2001, y su Reglamento.
+Artículo 20.- De los excedentes de electricidad enviados a las redes. Las Empresas Distribuidoras estarán obligadas a comprarles sus excedentes a precios regulados por la SIE, previo estudio y recomendación del CNE, a los usuarios regulados y no regulados que instalen sistemas para aprovechar recursos renovables para producir electricidad con la posibilidad de generar excedentes que pueden ser enviados a las redes del SENI. Las transacciones económicas relativas a estas ventas se ajustarán a lo establecido en la Ley General de Electricidad, No.125-01, del 26 de julio del 2001, y su Reglamento.
 
 Párrafo.- En el caso de que cualquier innovación tecnológica permita nuevas formas de energía renovable no previstas en los reglamentos, la CNE podrá de manera ad-hoc, aplicar como período de evaluación, dentro de los reglamentos vigentes aquel período que considere más apropiado para la regulación de la nueva fuente de energía.
 
-Artículo 21.- Todas las autoridades del subsector eléctrico procurarán que el 253% de las necesidades del servicio para el año 2025, sean suplidas a partir de fuentes de energías renovables. Para el año 2015, por lo menos un 10% de la energía comprada por las empresas distribuidoras y comercializadoras provendrán de fuentes de energías renovables.
+Artículo 21.- Todas las autoridades del subsector eléctrico procurarán que el 25% de las necesidades del servicio para el año 2025, sean suplidas a partir de fuentes de energías renovables. Para el año 2015, por lo menos un 10% de la energía comprada por las empresas distribuidoras y comercializadoras provendrán de fuentes de energías renovables.
 
 CAPÍTULO V
 
-REGIMEN ESPECIAL DE LOS BIOCOMBUSTIBLES
+RÉGIMEN ESPECIAL DE LOS BIOCOMBUSTIBLES
 
 Artículo 22.- De la institución del régimen especial de los biocombustibles. Se instituye un régimen especial del uso de biocombustibles a partir de la vigencia de la presente ley. Los combustibles fósiles que se utilicen en los vehículos de motor de combustión interna para el transporte terrestre en el territorio nacional, deben ser mezclados con proporciones específicas de biocombustibles. Las proporciones de mezclas deben de ser establecidas gradualmente por la CNE en colaboración con las demás instituciones pertinentes, tomando en cuenta la capacidad de oferta del país de los citados combustibles, las necesidades de garantizar un mercado a los productores locales de dichos combustibles y la tolerancia de los motores de combustión a dichas mezclas sin necesidad de alteraciones a las funciones mecánica o estructura de los vehículos en cuestión. Los productores de biocombustibles venderán sus productos terminados a las empresas mayoristas para que realicen las mezclas con los combustibles fósiles y en su caso su aditivación. Son las empresas mayoristas quienes hacen las funciones de distribución. Se usará primordialmente alcohol carburante (bio-etanol) extraído a partir del procesamiento de la caña de azúcar o de cualquier otra biomasa en el país, para mezclas en el caso de las gasolinas, y bio-diesel (gasoil vegetal) obtenido de cultivos oleaginosos nacionales o de aceites e importación en caso de déficit de materias primas, para el caso de mezclas con el combustible diesel o gasoil. Cuando la producción nacional resulte insuficiente para asegurar el suministro de un servicio adecuado, previa recomendación de la Comisión Nacional de Energía (CNE) la Secretaría de Estado de Industria y Comercio (SEIC) autorizará las importaciones que resulten necesarias a este fin.
 
@@ -383,13 +383,13 @@ Párrafo L- Las exenciones de tasas indicadas en este artículo incluyen maquina
 
 Párrafo IL.- Quedan excluidos de todas las exenciones fiscales establecidas en esta ley, todos los biocombustibles, alcoholes, aceites vegetales y licores azucarados con fines no carburantes y los no destinados para el mercado energético local. La producción de biocombustibles destinados al mercado externo podrá gozar de dichas exenciones sólo si compra o adquiere la materia prima local básica (biomasa sólida o líquida: caña de azúcar, licores azucarados, biomasa oleaginosa o aceites vegetales etc.) en moneda dura, similar a como opera una zona franca industrial.
 
-Párrafo HIL- Para acceder a los beneficios de la presente ley, las empresas productoras de biocombustible elaborado a partir de la producción en plantaciones agrícolas, deberán cumplir con los programas de mecanización de cultivos que formulará la Comisión Nacional de Energía, así como con las normas laborales y de migración vigentes.
+Párrafo III.- Para acceder a los beneficios de la presente ley, las empresas productoras de biocombustible elaborado a partir de la producción en plantaciones agrícolas, deberán cumplir con los programas de mecanización de cultivos que formulará la Comisión Nacional de Energía, así como con las normas laborales y de migración vigentes.
 
 Artículo 24.- Del Régimen Retributivo de los Biocombustibles. Se establecen y garantizan precios solamente de los biocombustibles sujetos a ser mezclados con los combustibles fósiles de consumo local y regulados por la Secretaría de Estado de Industria y Comercio (SEIC) y para los porcentajes o volúmenes de mezclas establecidas para cada tipo de combustible del mercado local.
 
 a) De los precios a los productores de biocombustibles. El precio de retribución o compra será determinado por el mercado a través de la oferta y la demanda, hasta un precio tope determinado por el SEIC.
 
-P BioC =(PIBc + PPD 2+C En donde: P BioC = Precio final del biocombustible local. PIBc = Precio del mercado internacional del Biocombustible en cuestión. PPI = Precio de Paridad da Importación local (SEIC). C = Canon o prima de compensación del biocombustible.
+P BioC = (PIBc + PPI) /2 ± C En donde: P BioC = Precio final del biocombustible local. PIBc = Precio del mercado internacional del Biocombustible en cuestión. PPI = Precio de Paridad da Importación local (SEIC). C = Canon o prima de compensación del biocombustible.
 
 b) De los precios a los consumidores de biocombustibles en expendios de gasolineras y/o equivalentes en el mercado nacional. Se determinará un precio oficial de venta en las gasolineras y bombas de expendio al detalle que contemple el mismo mecanismo que ya aplica la SEIC para determinar los precios de los hidrocarburos, pero donde se sustituirá el Precio de Paridad de Importación (PPI) por el del Precio Final del Biocombustible Local (PBiocC) y no se incluirá, en el cómputo al precio final del combustible mezclado, la alícuota que corresponda al impuesto (el diferencial) al hidrocarburo fósil sustituido, en beneficio del consumidor, pues no es aplicable en razón del Artículo 22 de la presente ley, así como tampoco aplican los costos asociados a la importación.
 
@@ -401,9 +401,9 @@ PBc% = Precio oficial del Biocombustible (P BioC) según porcentaje del mismo en
 
 Párrafo L- Los reglamentos que complementen la presente ley para cada uno de los tipos de bio-combustibles a ser mezclados o sustituidos por los combustibles fósiles del Régimen Especial de Producción a partir de fuentes de energías renovables, definirán los valores del Canon o primas de compensación —positivas o negativas- que en cada caso sean de aplicación, de manera periódica, teniendo como objetivo la articulación de un marco regulatorio estable y duradero, que garantice la rentabilidad financiera a largo plazo de los proyectos renovables según los estándares internacionales para cada tipo, y garantice además la compensación por los beneficios ecológicos y económicos (externalidades positivas) que el país reciba de dichas fuentes renovables.
 
-Párrafo IL- Mientras el volumen de producción local de biocombustibles no sobrepase el diez por ciento (10%) del consumo nacional para cada renglón, la mezcla con los hidrocarburos será obligatoria en la proporción disponible al volumen de producción y siempre que cumplan con las normas de calidad en todos los expendios. Sobrepasada la capacidad del diez por ciento del volumen del mercado nacional, los expendios podrán discriminar la oferta, vendiendo por separado combustible mezclado y no mezclado, sólo cuando el mezclado con biocombustible resulte en un precio menor que el de los hidrocarburos por separado y en beneficio del consumidor.
+Párrafo II.- Mientras el volumen de producción local de biocombustibles no sobrepase el diez por ciento (10%) del consumo nacional para cada renglón, la mezcla con los hidrocarburos será obligatoria en la proporción disponible al volumen de producción y siempre que cumplan con las normas de calidad en todos los expendios. Sobrepasada la capacidad del diez por ciento del volumen del mercado nacional, los expendios podrán discriminar la oferta, vendiendo por separado combustible mezclado y no mezclado, sólo cuando el mezclado con biocombustible resulte en un precio menor que el de los hidrocarburos por separado y en beneficio del consumidor.
 
-Párrafo !IL- Excepcional y transitoriamente se considerará la posibilidad de utilizar biocombustibles puros, sin mezcla con combustibles fósiles, en flotas de las instituciones y organismos públicos o en actividades de demostración y sensibilización. La CNE promoverá la difusión y adopción del sistema Flexfuel o cualquier otro similar.
+Párrafo III.- Excepcional y transitoriamente se considerará la posibilidad de utilizar biocombustibles puros, sin mezcla con combustibles fósiles, en flotas de las instituciones y organismos públicos o en actividades de demostración y sensibilización. La CNE promoverá la difusión y adopción del sistema Flexfuel o cualquier otro similar.
 
 Artículo 25.- Las empresas dedicadas a la producción de alcohol carburante o de biodiesel, o de cualquier otro biocombustible, y que hubieren acordado suministrar al mercado local para garantizarse una cuota de dicho mercado podrán, una vez satisfecha las necesidades acordadas de abastecimientos internos del mencionado producto, exportar los excedentes, si los hubiere.
 
@@ -411,7 +411,7 @@ Artículo 26.- Las empresas azucareras que instalen destilerías anexas a sus in
 
 Artículo 27.- Los Reglamentos, Plazos y Elaboración. La CNE, en colaboración con las otras instituciones del Organismo Consultivo, y con las demás instituciones que estime pertinente, redactará un Reglamento para cada tipo de energía renovable.
 
-Cada reglamento deberá elaborarse en un plazo no mayor de 90 días hábiles, a partir de la promulgación de la presente ley, dándosele prioridad al de las energías con mayores demandas de desarrollo e inversión. De igual manera elaborará el reglamento al que se refiere el Párrafo MlIdel Artículo 7.
+Cada reglamento deberá elaborarse en un plazo no mayor de 90 días hábiles, a partir de la promulgación de la presente ley, dándosele prioridad al de las energías con mayores demandas de desarrollo e inversión. De igual manera elaborará el reglamento al que se refiere el Párrafo III del Artículo 7.
 
 Artículo 28.- El reglamento correspondiente a la presente ley, relativo a mezclas de combustibles fósiles, su distribución, expendio capacidad instalada y consumo de las mezclas de combustibles fósiles y alcohol carburante, será formulado por la Secretaría de Estado de Industria y Comercio (SEIC), previo estudio y recomendación del CNE, 90 días después de la promulgación de la presente ley.
 
@@ -431,7 +431,7 @@ Artículo 33.- Entrada en vigencia. La presente ley entra en vigencia a partir d
 
 DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la República Dominicana, a los diecisiete (17) días del mes de enero del año dos mil siete; años 163 de la Independencia y 144 de la Restauración. Julio César Valentín Jiminián, Presidente María Cleofia Sánchez Lora, Teodoro Ursino Reyes, Secretaria Secretario
 
-DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la República Dominicana, a los veinticuatro (24) días del mes de abril del año dos mil siete (2007), años 164 de la Independencia y 144 de la Restauración. Reinaldo Pared Pérez Presidente Diego Aquino Acosta Rojas, Amarilis Santana Cedano, Secretario Secretaria LEONEL FERNANDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
+DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la República Dominicana, a los veinticuatro (24) días del mes de abril del año dos mil siete (2007); años 164 de la Independencia y 144 de la Restauración. Reinaldo Pared Pérez Presidente Diego Aquino Acosta Rojas, Amarilis Santana Cedano, Secretario Secretaria LEONEL FERNANDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
 
 PROMULGO la presente Ley y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 

@@ -131,5 +131,5 @@ module.exports = {
     { name: 'Poder Judicial: Código Procesal Penal (derechos del imputado y de la víctima, PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_Procesal_Penal.pdf' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.137-03%20Sobre%20Tr%C3%A1fico%20Ilicito%20de%20Migraci%C3%B3n%20y%20Trata%20de%20Personas.pdf', fetched: '2026-12-20', ocr: true },
+  fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.137-03%20Sobre%20Tr%C3%A1fico%20Ilicito%20de%20Migraci%C3%B3n%20y%20Trata%20de%20Personas.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

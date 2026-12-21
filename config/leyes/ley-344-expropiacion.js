@@ -129,5 +129,5 @@ module.exports = {
     { name: 'Acento: El TC y la adecuación constitucional de la declaratoria de urgencia en los casos de expropiación forzosa (opinión, 2021)', url: 'https://acento.com.do/opinion/el-tc-y-la-adecuacion-constitucional-de-la-declaratoria-de-urgencia-en-los-casos-de-expropiacion-forzosa-8925050.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1943)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1943_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1943 (páginas 458–463 del tomo), sin las modificaciones posteriores', en: 'original 1943 text (pages 458–463 of the volume), without later changes' }, ocr: true, page: 458 },
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1943)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1943_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1943 (páginas 458–463 del tomo), sin las modificaciones posteriores', en: 'original 1943 text (pages 458–463 of the volume), without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 458 },
 };

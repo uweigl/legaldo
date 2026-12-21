@@ -132,5 +132,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 90-19 del 8 de abril de 2019 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/24da2606-4537-4d42-9323-40a764d8213e/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), sin las modificaciones de la Ley 90-19', en: 'text as approved by Congress (Senate file), without the changes made by Law 90-19' }, ocr: true },
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/24da2606-4537-4d42-9323-40a764d8213e/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), sin las modificaciones de la Ley 90-19', en: 'text as approved by Congress (Senate file), without the changes made by Law 90-19' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

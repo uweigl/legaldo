@@ -40,7 +40,7 @@ ARTÍCULO 2.- El Seguro Agropecuario a que se refiere la presente ley se adecuar
 
 El cumplimiento de este objetivo se llevará a cabo de manera progresiva, en la medida en que se dispongan los estudios técnicos que demuestren la viabilidad de las coberturas y de las correspondientes dotaciones económicas necesarias para su efectiva aplicación. Tercero: La aplicación de la presente ley y el del seguro agropecuario se promueve con la participación de las cooperativas y las organizaciones de productores agropecuarios legalmente reconocidas. Cuarto: El modelo de aseguramiento se fundamenta en la aplicación de la técnica aseguradora. Corresponde a las entidades aseguradoras la gestión y tramitación del seguro agropecuario; para estos fines, el Estado estimulará la participación de las entidades aseguradoras del país en esta modalidad de aseguramiento. Quinto: El Estado velará por el control, extensión y aplicación del seguro agropecuario, disponiendo para esta finalidad de los medios e instrumentos a que se refiere esta ley. El Estado, mediante planes y programas específicos, establece la política nacional en materia de seguros agropecuarios, la cual se integra a la política de ordenación agraria y será diseñada para que actúe como instrumento de apoyo a los objetivos de la política agraria dominicana. Para fomentar el interés del seguro entre los productores agropecuarios, el Estado participa en el pago de las primas y además, orienta las ayudas públicas que son concedidas tras la ocurrencia de una catástrofe a los sectores y zonas no asegurables. Se estimula la investigación estadística y actuarial, así como la prevención de riesgos y el asesoramiento a los asegurados, en colaboración con los organismos e instituciones competentes.
 
-CAPÍTULO HI
+CAPÍTULO II
 
 Del Ambito De Aplicación
 
@@ -48,21 +48,21 @@ ARTÍCULO 3.- El seguro agropecuario se establece bajo el principio de la univer
 
 Párrafo I.- El seguro agropecuario establecido por la presente ley abarca diversos rubros correspondientes a las producciones agrícolas, pecuarias y forestales presentes en el país.
 
-Párrafo H.- La incorporación al seguro de las diferentes zonas productoras y los rubros correspondientes, se aplicará de forma progresiva, en la medida en que se dispongan de los estudios técnicos y actuariales precisos que definan las condiciones para la cobertura de los riesgos, se delimiten las zonas marginales para el desarrollo de los cultivos y se habiliten los presupuestos públicos necesarios para facilitar su aplicación.
+Párrafo II.- La incorporación al seguro de las diferentes zonas productoras y los rubros correspondientes, se aplicará de forma progresiva, en la medida en que se dispongan de los estudios técnicos y actuariales precisos que definan las condiciones para la cobertura de los riesgos, se delimiten las zonas marginales para el desarrollo de los cultivos y se habiliten los presupuestos públicos necesarios para facilitar su aplicación.
 
-Párrafo TI. El Poder Ejecutivo, a través de la Secretaría de Estado de Agricultura tiene la responsabilidad de establecer anualmente las zonas de producción y los rubros que podrán acogerse a lo previsto en la presente ley.
+Párrafo III. El Poder Ejecutivo, a través de la Secretaría de Estado de Agricultura tiene la responsabilidad de establecer anualmente las zonas de producción y los rubros que podrán acogerse a lo previsto en la presente ley.
 
-CAPÍTULO II
+CAPÍTULO III
 
 De los Riesgos Asegurables
 
 ARTÍCULO 4.- Son objetos de aseguramiento los daños ocasionados en las producciones agrícolas, pecuarias y forestales causadas por variaciones anormales de agentes naturales, siempre y cuando los medios técnicos de lucha preventiva normales no hayan podido ser utilizados por los afectados, por razones no imputables a ellos, o porque dichos medios hayan resultado ineficaces.
 
-Párrafo IL- Son además, objeto de aseguramiento, los daños producidos por fenómenos naturales sobre las estructuras y equipos de producción.
+Párrafo I.- Son además, objeto de aseguramiento, los daños producidos por fenómenos naturales sobre las estructuras y equipos de producción.
 
 Párrafo I.- En las producciones agrícolas y forestales, se aseguran los daños causados por sequía, viento fuerte, inundación, ciclón, exceso de lluvia, granizo, incendio, plagas y enfermedades y otras adversidades derivadas de fenómenos naturales, siempre que su asegurabilidad, se constate previamente, con el correspondiente estudio técnico.
 
-Párrafo TITL.- En las producciones pecuarias son asegurables las consecuencias económicas resultantes de la muerte o sacrificio de los animales, por accidente o enfermedad, las derivadas de la pérdida de la capacidad productiva de los animales o las ocasionadas por la aplicación de programas nacionales de erradicación de enfermedades.
+Párrafo III.- En las producciones pecuarias son asegurables las consecuencias económicas resultantes de la muerte o sacrificio de los animales, por accidente o enfermedad, las derivadas de la pérdida de la capacidad productiva de los animales o las ocasionadas por la aplicación de programas nacionales de erradicación de enfermedades.
 
 Párrafo TV.- Quedan excluidos de la cobertura del seguro agropecuario al que se refiere la presente ley, los siniestros que por su extensión e importancia sean calificados por el Poder Ejecutivo como zonas de desastre o calamidad nacional.
 
@@ -112,17 +112,17 @@ ARTÍCULO 12.- Las pólizas del seguro agropecuario contienen como declaración 
 
 Párrafo I.- Las pólizas de seguro establecen los porcentajes de cobertura y franquicia que resulten adecuadas para una más eficaz protección de los productores asegurados. Dichos porcentajes se fijan teniendo como objetivo la compensación, de al menos, los costos de producción asumidos por el productor y las necesidades de financiamiento de la producción.
 
-Párrafo IL- En los seguros forestales y otras modalidades de aseguramiento, la determinación del valor de los bienes asegurados se llevará a cabo conforme a la normativa específica que se establezca en el Reglamento de la presente ley.
+Párrafo II.- En los seguros forestales y otras modalidades de aseguramiento, la determinación del valor de los bienes asegurados se llevará a cabo conforme a la normativa específica que se establezca en el Reglamento de la presente ley.
 
 ARTÍCULO 13.- la Secretaría de Estado de Agricultura, a través de la Dirección General de Riesgos Agropecuarios, establecerá para cada rubro la parte de prima a pagar por los productores y la que corresponda aportar al Estado de acuerdo con la dotación presupuestaria que, para cada ejercicio, se establezca en el Presupuesto de Ingresos y Ley de Gastos Públicos.
 
-Párrafo I- En la determinación de la parte de la prima que corresponda pagar al Estado se considerará lo que establezca la Secretaría de Estado de Agricultura en materia de política agrícola nacional respecto a las actividades productivas que se consideren estratégicas, el nivel de riesgo al que se encuentran expuestas las diferentes zonas y producciones y las características de las explotaciones.
+Párrafo I.- En la determinación de la parte de la prima que corresponda pagar al Estado se considerará lo que establezca la Secretaría de Estado de Agricultura en materia de política agrícola nacional respecto a las actividades productivas que se consideren estratégicas, el nivel de riesgo al que se encuentran expuestas las diferentes zonas y producciones y las características de las explotaciones.
 
-Párrafo IL.- En el proceso de definición de los criterios para la asignación del porcentaje de subvención sobre el monto de la prima que recibirán los asegurados, se contará con la participación de las organizaciones de productores agropecuarios más reconocidas del sector.
+Párrafo II.- En el proceso de definición de los criterios para la asignación del porcentaje de subvención sobre el monto de la prima que recibirán los asegurados, se contará con la participación de las organizaciones de productores agropecuarios más reconocidas del sector.
 
-Párrafo II.- En el momento de la formalización del contrato, la tramitación del pago correspondiente a la subvención del Estado a la prima del seguro, se deducirá del costo de la póliza. La Dirección General de Riesgos Agropecuarios saldará a las compañías aseguradoras el monto de dichas subvenciones.
+Párrafo III.- En el momento de la formalización del contrato, la tramitación del pago correspondiente a la subvención del Estado a la prima del seguro, se deducirá del costo de la póliza. La Dirección General de Riesgos Agropecuarios saldará a las compañías aseguradoras el monto de dichas subvenciones.
 
-CAPITULO VIH
+CAPITULO VII
 
 De las Indemnizaciones por Siniestros
 
@@ -130,7 +130,7 @@ ARTÍCULO 14.- El procedimiento para la valoración de los daños, los requisito
 
 Párrafo I.- En los casos en que resulte necesario, la Secretaría de Estado de Agricultura, en colaboración con la Superintendencia de Seguros, establecerá las normas complementarias a tener en cuenta en las tasaciones o avalúos para el proceso de valoración e indemnización a los distintos rubros asegurables.
 
-Párrafo I.- Para el establecimiento de dichas normas se tendrá en cuenta a las compañías aseguradoras que operen en el seguro agropecuario y las asociaciones y organizaciones de productores agropecuarios más representativas.
+Párrafo II.- Para el establecimiento de dichas normas se tendrá en cuenta a las compañías aseguradoras que operen en el seguro agropecuario y las asociaciones y organizaciones de productores agropecuarios más representativas.
 
 ARTÍCULO 15.- Las indemnizaciones en las producciones agrícolas se calculan en base a un porcentaje del valor total de la cosecha o producción asegurada. Dicho porcentaje se establece aplicando al porcentaje de daño causado sobre la producción asegurada, por los riesgos amparados en la póliza, las coberturas, franquicias, deducibles y demás elementos contractuales previstos en el contrato de seguro.
 
@@ -148,11 +148,11 @@ ARTÍCULO 18.- El productor agropecuario que se acoja a esta modalidad de seguro
 
 ARTÍCULO 19.- El productor asegurado debe cumplir las normas técnicas que, para el manejo del rubro asegurado y la gestión de los riesgos, sean establecidas por la Dirección General de Riesgos Agropecuarios adscrita a la Secretaría de Estado de Agricultura. CAPÍITULO IX De las Compañías Aseguradoras
 
-ARTÍCULO 20.- Pueden actuar como aseguradores en esta modalidad de seguro aquellas compañías aseguradoras que cuenten con la correspondiente autorización de la Superintendencia de Seguros para operar en el ramo “agrícola y pecuario”, incluido en el apartado de seguros generales, previsto en el Capítulo 11 de la Ley No. 146-02 sobre Seguros y Fianzas.
+ARTÍCULO 20.- Pueden actuar como aseguradores en esta modalidad de seguro aquellas compañías aseguradoras que cuenten con la correspondiente autorización de la Superintendencia de Seguros para operar en el ramo “agrícola y pecuario”, incluido en el apartado de seguros generales, previsto en el Capítulo II de la Ley No. 146-02 sobre Seguros y Fianzas.
 
 Párrafo.- Las compañías aseguradoras que participen en esta modalidad de aseguramiento pueden hacerlo aisladamente o a través de sistemas de coaseguro para la distribución del riesgo.
 
-ARTÍCULO 21.- Las compañías aseguradoras que participen en el seguro agropecuario deben ajustar su actividad y procedimientos de gestión a lo establecido en la Ley No. 146- 02 sobre Seguros y Fianzas.
+ARTÍCULO 21.- Las compañías aseguradoras que participen en el seguro agropecuario deben ajustar su actividad y procedimientos de gestión a lo establecido en la Ley No. 146-02 sobre Seguros y Fianzas.
 
 -S0-
 
@@ -178,15 +178,15 @@ e) Realizar los estudios necesarios para la ampliación de las coberturas asegur
 
 f) Divulgar y fomentar el uso del seguro agropecuario y proveer asesoramiento a los asegurados.
 
-8) Administrar los fondos de apoyo al seguro agropecuario que se incluyan en el Presupuesto de Ingresos y Ley de Gastos Públicos del Gobierno Central.
+g) Administrar los fondos de apoyo al seguro agropecuario que se incluyan en el Presupuesto de Ingresos y Ley de Gastos Públicos del Gobierno Central.
 
 Todas aquellas actividades que sean necesarias para el cumplimento de lo establecido en la presente ley.
 
-ARTÍCULO 23.- Para la ejecución de las funciones que en la presente ley le son encomendadas a la Secretaría de Estado de Agricultura, se crea, dotada de personalidad -S1- jurídica propia, la Dirección General de Riesgos Agropecuarios (DIGERA), adscrita a la Secretaría de Estado de Agricultura.
+ARTÍCULO 23.- Para la ejecución de las funciones que en la presente ley le son encomendadas a la Secretaría de Estado de Agricultura, se crea, dotada de personalidad jurídica propia, la Dirección General de Riesgos Agropecuarios (DIGERA), adscrita a la Secretaría de Estado de Agricultura.
 
 Párrafo L- La Dirección General de Riesgos Agropecuarios se establece como un organismo colegiado conformado por un Directorio compuesto de la siguiente manera y en los términos en que reglamentariamente se establezca: Secretaría de Estado de Agricultura, que lo preside; Secretaría de Estado de Hacienda; Superintendencia de Seguros; La Junta Agro empresarial Dominicana, Inc. (JAD); El Consejo Nacional de Productores de la Reforma Agraria; La Cámara Dominicana de Aseguradores; La Asociación Dominicana de Hacendados y Agricultores, Inc. (ADHA); El (la) Director (a) General con voz pero sin voto, quien tendrá las funciones de Secretario del Directorio Ejecutivo de la DIGERA.
 
-Párrafo T.- El Director General de Riesgos Agropecuarios será designado por el Poder Ejecutivo de una terna que le será presentada por el Directorio, para un período de seis (6) años, pudiendo ser reconfirmado por períodos similares siempre que las partes lo consideren apropiado.
+Párrafo II.- El Director General de Riesgos Agropecuarios será designado por el Poder Ejecutivo de una terna que le será presentada por el Directorio, para un período de seis (6) años, pudiendo ser reconfirmado por períodos similares siempre que las partes lo consideren apropiado.
 
 ARTÍCULO 24.- La Dirección General de Riesgos Agropecuarios se constituye con la misión de favorecer el desarrollo e implantación del seguro agropecuario, para universalizar la protección del sector productor dominicano ante las consecuencias que se derivan del acaecimiento de fenómenos naturales no controlables.
 
@@ -210,9 +210,9 @@ Fondo Dominicano de Contingencias Agropecuarias
 
 ARTÍCULO 27.- Se crea, dependiendo de la Secretaría de Estado de Agricultura y gestionado por la Dirección General de Riesgos Agropecuarios (DIGERA), el Fondo Dominicano de Contingencias Agropecuarias, con el objetivo de proporcionar una garantía básica a los productores cuyas operaciones se vean afectadas por desastres naturales causados por riesgos no asegurables.
 
-Párrafo L- Para la aplicación de lo previsto en este artículo, se considera que se ha registrado un “desastre natural” cuando la pérdida registrada supere el 30% de la producción media de un agricultor determinado durante los tres años anteriores o de su producción media trienal basada en el período quinquenal anterior, excluidos los valores más alto y más bajo.
+Párrafo I.- Para la aplicación de lo previsto en este artículo, se considera que se ha registrado un “desastre natural” cuando la pérdida registrada supere el 30% de la producción media de un agricultor determinado durante los tres años anteriores o de su producción media trienal basada en el período quinquenal anterior, excluidos los valores más alto y más bajo.
 
-Párrafo I[.- En los términos que establezca el Reglamento y en los casos justificados se puede completar, mediante este Fondo, la cobertura del reaseguro necesario para el funcionamiento del seguro agropecuario establecido por la presente ley.
+Párrafo II.- En los términos que establezca el Reglamento y en los casos justificados se puede completar, mediante este Fondo, la cobertura del reaseguro necesario para el funcionamiento del seguro agropecuario establecido por la presente ley.
 
 CAPITULO XIII
 
@@ -234,7 +234,7 @@ ARTÍCULO 33.- En todo lo no previsto en la presente ley se acatará lo dispuest
 
 DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los diez (10) días del mes de marzo del año dos mil nueve (2009); años 166 de la Independencia y 146 de la Restauración. Reinaldo Pared Pérez Presidente Dionis Alfonso Sánchez Carrasco Rubén Darío Cruz Ubiera Secretario Secretario
 
-DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los veintitrés (23) días del mes de marzo del año dos mil nueve (2009); años 166 de la Independencia y 146 de la Restauración. Julio César Valentín Jiminián Presidente Alfonso Crisóstomo Vásquez Juana Mercedes Vicente Moronta Secretario Secretaria -S4- LEONEL FERNANDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
+DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los veintitrés (23) días del mes de marzo del año dos mil nueve (2009); años 166 de la Independencia y 146 de la Restauración. Julio César Valentín Jiminián Presidente Alfonso Crisóstomo Vásquez Juana Mercedes Vicente Moronta Secretario Secretaria LEONEL FERNANDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
 
 PROMULGO la presente Ley y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 

@@ -1,6 +1,6 @@
 Ley No. 126-02 sobre el Comercio Electrónico, Documentos y Firmas Digitales. EL CONGRESO NACIONAL En Nombre de la República Ley No. 126-02
 
-CONSIDERANDO: Que el cambio cada vez más acelerado de la tecnología informática y de las telecomunicaciones, combinado con el crecimiento exponencial de la interconexión digital de las naciones, está generando una profunda transformación del quehacer humano en todas sus dimensiones, y por ende del orden social y de la economía elobal;
+CONSIDERANDO: Que el cambio cada vez más acelerado de la tecnología informática y de las telecomunicaciones, combinado con el crecimiento exponencial de la interconexión digital de las naciones, está generando una profunda transformación del quehacer humano en todas sus dimensiones, y por ende del orden social y de la economía global;
 
 CONSIDERANDO: Que esta convergencia tecnológica ha revolucionado la forma en la que la sociedad produce, guarda y utiliza la información;
 
@@ -70,11 +70,11 @@ b) Documento digital: La información codificada en forma digital sobre un sopor
 
 c) Mensajes de datos: La información generada, enviada, recibida, almacenada o comunicada por medios electrónicos, ópticos o similares, como pudieran ser, entre otros, el intercambio electrónico de datos (EDI), el correo electrónico, el telegrama, el télex o el telefax;
 
-d) Intercambio electrónico de datos (EDD): La transmisión electrónica de información de una computadora a otra, cuando la información está estructurada conforme a alguna norma técnica convenida al efecto;
+d) Intercambio electrónico de datos (EDI): La transmisión electrónica de información de una computadora a otra, cuando la información está estructurada conforme a alguna norma técnica convenida al efecto;
 
 e) Iniciador: Toda persona que, al tenor de un mensaje de datos, haya actuado por su cuenta o en cuyo nombre se haya actuado, para enviar o generar dicho mensaje antes de ser archivado, si este es el caso, pero que no lo haya hecho a título de intermediario con respecto a ese mensaje;
 
-19) Destinatario: La persona designada por el iniciador para recibir el mensaje, pero que no esté actuando a título de intermediario con respecto a ese mensaje;
+f) Destinatario: La persona designada por el iniciador para recibir el mensaje, pero que no esté actuando a título de intermediario con respecto a ese mensaje;
 
 8) Intermediario: Toda persona que, en relación con un determinado mensaje de datos, actuando por cuenta de otra, envíe, reciba o archive dicho mensaje o preste algún otro servicio con respecto a él;
 
@@ -82,11 +82,11 @@ h) Sistema de información: Se entenderá por esto todo sistema utilizado para g
 
 1) Firma digital: Se entenderá como un valor numérico que se adhiere a un mensaje de datos y que, utilizando un procedimiento matemático conocido, vinculado a la clave del iniciador y al texto del mensaje, permite determinar que este valor se ha obtenido exclusivamente con la clave del iniciador y el texto del mensaje, y que el mensaje inicial no ha sido modificado después de efectuada la transmisión;
 
-3) Criptografía: Es la rama de las matemáticas aplicadas y la ciencia informática que se ocupa de la transformación de documentos digitales o mensajes de datos de su representación original a una representación ininteligible e indescifrable que protege y preserva su contenido y forma, y de la recuperación del documento o mensaje de datos original a partir de ésta;
+j) Criptografía: Es la rama de las matemáticas aplicadas y la ciencia informática que se ocupa de la transformación de documentos digitales o mensajes de datos de su representación original a una representación ininteligible e indescifrable que protege y preserva su contenido y forma, y de la recuperación del documento o mensaje de datos original a partir de ésta;
 
-k) Entidad de certificación: Es aquella institución o persona jurídica que, autorizada conforme a la presente ley, está facultada para emitir certificados en relación con las firmas digitales de las personas, ofrecer o facilitar los servicios de registro y estampado cronológico de la transmisión y recepción de mensajes de datos, así como cumplir LE otras funciones relativas a las comunicaciones basadas en las firmas digitales;
+k) Entidad de certificación: Es aquella institución o persona jurídica que, autorizada conforme a la presente ley, está facultada para emitir certificados en relación con las firmas digitales de las personas, ofrecer o facilitar los servicios de registro y estampado cronológico de la transmisión y recepción de mensajes de datos, así como cumplir otras funciones relativas a las comunicaciones basadas en las firmas digitales;
 
-ID Certificado: Es el documento digital emitido y firmado digitalmente por una entidad de certificación, que identifica unívocamente a un suscritor durante el período de vigencia del certificado, y que se constituye en prueba de que dicho suscriptor es fuente u originador del contenido de un documento digital o mensaje de datos que incorpore su certificado asociado;
+l) Certificado: Es el documento digital emitido y firmado digitalmente por una entidad de certificación, que identifica unívocamente a un suscritor durante el período de vigencia del certificado, y que se constituye en prueba de que dicho suscriptor es fuente u originador del contenido de un documento digital o mensaje de datos que incorpore su certificado asociado;
 
 m) Repositorio: Es un sistema de información para el almacenamiento y recuperación de certificados u otro tipo de información relevante para la expedición y validación de los mismos;
 
@@ -94,7 +94,7 @@ n) Suscriptor: Es la persona que contrata con una entidad de certificación la e
 
 ñ) Usuario: Es la persona que sin ser suscriptor y sin contratar los servicios de emisión de certificados de una entidad de certificación, puede, sinembargo, validar la integridad y autenticidad de un documento digital o de un mensaje de datos, con base en un certificado del suscriptor originador del mensaje;
 
-0) Revocar un certificado: Finalizar definitivamente el período de validez de un certificado, desde una fecha específica, en adelante;
+o) Revocar un certificado: Finalizar definitivamente el período de validez de un certificado, desde una fecha específica, en adelante;
 
 p) Suspender un certificado: Interrumpir temporalmente el período operacional de un certificado desde una fecha específica, en adelante.
 
@@ -108,17 +108,17 @@ Las cuestiones relativas a materias que se rijan por la presente ley, y que no e
 
 3. Promover y apoyar la implantación de nuevas tecnologías;
 
-4, Promover la uniformidad de aplicación de la ley, y
+4. Promover la uniformidad de aplicación de la ley, y
 
 5. Apoyar las prácticas comerciales.
 
 ARTICULO 4.- Reconocimiento jurídico de los documentos digitales y mensajes de datos. No se negarán efectos jurídicos, validez o fuerza obligatoria a todo tipo de información por la sola razón de que esté en forma de documento digital o mensaje de datos.
 
-TÍTULO IH
+TÍTULO II
 
 APLICACIÓN DE LOS REQUISITOS JURÍDICOS DE LOS DOCUMENTOS DIGITALES Y MENSAJES DE DATOS
 
-ARTICULO $5.- Constancia por escrito. Cuando cualquier norma requiera que la información conste por escrito, dicho requisito quedará satisfecho con un documento digital o mensaje de datos, si la información que éste contiene es accesible para su posterior consulta y si el documento digital o mensaje de datos cumple con los requisitos de validez establecidos en la presente ley.
+ARTICULO 5.- Constancia por escrito. Cuando cualquier norma requiera que la información conste por escrito, dicho requisito quedará satisfecho con un documento digital o mensaje de datos, si la información que éste contiene es accesible para su posterior consulta y si el documento digital o mensaje de datos cumple con los requisitos de validez establecidos en la presente ley.
 
 Lo dispuesto en este artículo se aplicará tanto si el requisito establecido en cualquier norma constituye una obligación, como si las normas prevén consecuencias en el caso de que la información no conste por escrito.
 
@@ -129,8 +129,6 @@ Párrafo.- En toda interacción con entidad pública que requiera de documento f
 Lo dispuesto en este artículo se aplicará tanto si el requisito establecido en cualquier norma constituye una obligación, como si las normas simplemente prevén consecuencias en el caso de que no exista una firma.
 
 ARTICULO 7.- Original. Cuando cualquier norma requiera que la información sea presentada y conservada en su forma original, ese requisito quedará satisfecho con un documento digital o un mensaje de datos, si:
-
--9_
 
 a) Existe una garantía confiable de que se ha conservado la integridad de la información, a partir del momento en que se generó por primera vez su forma definitiva, como documento digital, mensaje de datos u otra forma;
 
@@ -152,7 +150,7 @@ ARTICULO 11.- Conservación de los documentos digitales y mensajes de datos. Cua
 
 2. Que los documentos digitales o mensajes de datos sean conservados en el formato en que se hayan generado, enviado o recibido o en algún formato que permita demostrar que produce con exactitud la información originalmente generada, enviada o recibida;
 
-3. En el caso del mensaje de datos que se conserve, de haber alguna, toda información que permita determinar el origen, el destino, la fecha y a la hora en que fue enviado o recibido el mensaje, y 4, En el caso de documento digital que se conserve para efectos legales, toda información que permita determinar la fecha y hora en que el documento digital fue entregado para su conservación, la persona o personas que crearon el documento, la persona que entregó el documento y la persona receptora del mismo para conservación.
+3. En el caso del mensaje de datos que se conserve, de haber alguna, toda información que permita determinar el origen, el destino, la fecha y a la hora en que fue enviado o recibido el mensaje, y 4. En el caso de documento digital que se conserve para efectos legales, toda información que permita determinar la fecha y hora en que el documento digital fue entregado para su conservación, la persona o personas que crearon el documento, la persona que entregó el documento y la persona receptora del mismo para conservación.
 
 Párrafo.- La información que tenga por única finalidad facilitar el acceso al documento digital o el envío o recepción de los mensajes de datos no estará sujeta a la obligación de conservación, salvo aquella información asociada con un mensaje de datos que constituya prueba de su transmisión desde su origen hasta su destino, incluyendo pero no limitado al enrutamiento del mensaje dentro de la red de datos respectiva, su número secuencial único y las fechas y horas exactas de recepción y retransmisión e identificadores universales de cada servidor o nodo de comunicaciones que esté involucrado en la transmisión original del mensaje.
 
@@ -196,9 +194,9 @@ a) Toda comunicación del destinatario, automatizada o no, o
 
 b) Todo acto del destinatario que baste para indicar al iniciador que se ha recibido el mensaje de datos.
 
-Párrafo L.- Si el iniciador ha solicitado o acordado con el destinatario que se acuse recibo del mensaje de datos, y expresamente aquél ha indicado que los efectos del mensaje de datos estarán condicionados a la recepción de un acuse de recibo, se considerará que el mensaje de datos no ha sido enviado en tanto que no se haya recepcionado el acuse de recibo.
+Párrafo I.- Si el iniciador ha solicitado o acordado con el destinatario que se acuse recibo del mensaje de datos, y expresamente aquél ha indicado que los efectos del mensaje de datos estarán condicionados a la recepción de un acuse de recibo, se considerará que el mensaje de datos no ha sido enviado en tanto que no se haya recepcionado el acuse de recibo.
 
-Párrafo H.- Si el iniciador ha solicitado o acordado con el destinatario que se acuse recibo del mensaje de datos, pero aquél no indicó expresadamente que los efectos del mensaje de datos están condicionados a la recepción del acuse de recibo y, si no se ha recibido acuse en el plazo fijado o convenido, no se ha fijado o convenido ningún plazo, en un plazo no mayor de cuarenta y ocho (48) horas, a partir del momento del envío o el vencimiento del plazo fijado o convenido, el iniciador:
+Párrafo II.- Si el iniciador ha solicitado o acordado con el destinatario que se acuse recibo del mensaje de datos, pero aquél no indicó expresadamente que los efectos del mensaje de datos están condicionados a la recepción del acuse de recibo y, si no se ha recibido acuse en el plazo fijado o convenido, no se ha fijado o convenido ningún plazo, en un plazo no mayor de cuarenta y ocho (48) horas, a partir del momento del envío o el vencimiento del plazo fijado o convenido, el iniciador:
 
 a) Podrá dar aviso al destinatario de que no ha recibido el acuse del recibo por medio verificable y fijar un nuevo plazo para su recepción, el cual será de cuarenta y ocho (48) horas, contadas a partir del momento del envío del nuevo mensaje de datos, y
 
@@ -220,7 +218,7 @@ ARTICULO 23.- Efectos jurídicos. Los Artículos 20, 21 y 22 de la presente ley 
 
 ARTICULO 24.- Tiempo del envío de un mensaje de datos. De no convenir otra cosa el iniciador y el destinatario, el mensaje de datos se tendrá por expedido cuando ingrese en un sistema de información que no esté bajo control del iniciador o de la persona que envió el mensaje de datos en nombre de éste.
 
-ARTICULO 235.- Tiempo de la recepción de un mensaje de datos. De no convenir otra cosa el iniciador y el destinatario, el momento de la recepción de un mensaje de datos se determinará como sigue:
+ARTICULO 25.- Tiempo de la recepción de un mensaje de datos. De no convenir otra cosa el iniciador y el destinatario, el momento de la recepción de un mensaje de datos se determinará como sigue:
 
 a) Si el destinatario ha designado un sistema de información para la recepción de mensaje de datos, la recepción tendrá lugar:
 
@@ -246,11 +244,11 @@ ARTICULO 28.- Concesión de derechos o adquisición de obligaciones por medio de
 
 Párrafo L- Para los fines de este artículo, el nivel de confiabilidad requerido será determinado a la luz de los fines para los que se transfirió el derecho o la obligación y de todas las circunstancias del caso, incluido cualquier acuerdo pertinente.
 
-Párrafo IL- Cuando se aplique obligatoriamente una norma jurídica a un contrato registrado o del que se haya dejado constancia en un documento emitido en papel, esa norma no dejará de aplicarse a dicho contrato del que se haya dejado constancia en uno o más mensajes de datos por razón de que el contrato conste en ese mensaje o esos mensajes de datos en lugar de constar en documentos emitidos en papel.
+Párrafo II.- Cuando se aplique obligatoriamente una norma jurídica a un contrato registrado o del que se haya dejado constancia en un documento emitido en papel, esa norma no dejará de aplicarse a dicho contrato del que se haya dejado constancia en uno o más mensajes de datos por razón de que el contrato conste en ese mensaje o esos mensajes de datos en lugar de constar en documentos emitidos en papel.
 
 PARTE II
 
-COMERCIO ELECTRÓNICO EN MATERIA DE TRANSPORTE DE MERCANCIAS
+COMERCIO ELECTRÓNICO EN MATERIA DE TRANSPORTE DE MERCANCÍAS
 
 ARTICULO 29.- Actos relacionados con los contratos de transporte de mercancías. Sin perjuicio de lo dispuesto en la presente ley, este capítulo será aplicable a cualquiera de los siguientes actos que guarde relación con un contrato de transporte de mercancías, o con su cumplimiento, sin que la lista sea taxativa:
 
@@ -278,7 +276,7 @@ b) Autorización para proceder a la entrega de las mercancías;
 
 c) Notificación de la pérdida de las mercancías o de los daños que hayan sufrido.
 
-4, Cualquier otra notificación o declaración relativa al cumplimiento del contrato.
+4. Cualquier otra notificación o declaración relativa al cumplimiento del contrato.
 
 5. Promesa de hacer entrega de las mercancías a la persona designada o a una persona autorizada para reclamar dicha entrega.
 
@@ -290,15 +288,15 @@ Párrafo.- En complemento a las disposiciones establecidas en esta ley, para los
 
 ARTICULO 30.- Documentos de transporte.- Con sujeción a lo dispuesto en el Párrafo II del presente artículo, en los casos en que la ley requiera que alguno de los actos enunciados en el Artículo 28 de la presente ley se lleve a cabo por escrito o mediante documento emitido en papel, ese requisito quedará satisfecho cuando el acto se lleve a cabo por medio de uno o más documentos digitales o mensajes de datos.
 
-Párrafo L- Lo anterior será aplicable, tanto si el requisito previsto en él está expresado en forma de obligación o si la ley simplemente prevé consecuencias en el caso de que no se lleve a cabo el acto por escrito o mediante un documento emitido en papel.
+Párrafo I.- Lo anterior será aplicable, tanto si el requisito previsto en él está expresado en forma de obligación o si la ley simplemente prevé consecuencias en el caso de que no se lleve a cabo el acto por escrito o mediante un documento emitido en papel.
 
-Párrafo H.- Cuando se utilicen uno o más documentos digitales o mensajes de datos para llevar a cabo alguno de los actos enunciados en los numerales 6 y 7 del Artículo 29, no será válido ningún documento emitido en papel para llevar a cabo cualquiera de estos actos, a menos que se haya puesto fin al uso de documento digital o mensaje de datos para sustituirlo por el de documentos emitidos en papel. Todo documento con soporte en papel que se emita en esas circunstancias deberá contener la declaración en tal sentido. La sustitución de documentos digitales o mensajes de datos por documentos emitidos en papel no afectará los derechos ni las obligaciones de las partes.
+Párrafo II.- Cuando se utilicen uno o más documentos digitales o mensajes de datos para llevar a cabo alguno de los actos enunciados en los numerales 6 y 7 del Artículo 29, no será válido ningún documento emitido en papel para llevar a cabo cualquiera de estos actos, a menos que se haya puesto fin al uso de documento digital o mensaje de datos para sustituirlo por el de documentos emitidos en papel. Todo documento con soporte en papel que se emita en esas circunstancias deberá contener la declaración en tal sentido. La sustitución de documentos digitales o mensajes de datos por documentos emitidos en papel no afectará los derechos ni las obligaciones de las partes.
 
-Párrafo TIL- El Artículo 28 de la presente ley y, en particular, el Párrafo II de dicho artículo serán aplicables a contratos de transporte de mercancías que estén consignados o de los cuales se haya dejado constancia en papel.
+Párrafo III.- El Artículo 28 de la presente ley y, en particular, el Párrafo II de dicho artículo serán aplicables a contratos de transporte de mercancías que estén consignados o de los cuales se haya dejado constancia en papel.
 
 TÍTULO IV
 
-FIRMAS DIGITALES, CERTICADOS Y ENTIDADES DE CERTIFICACION
+FIRMAS DIGITALES, CERTICADOS Y ENTIDADES DE CERTIFICACIÓN
 
 CAPÍTULO I
 
@@ -310,7 +308,7 @@ ARTICULO 31.- Atributos de una firma digital. El uso de una firma digital tendr�
 
 2. Es susceptible de ser verificada;
 
-3. Está bajo el control exclusivo de la persona que la usa; 4, Está ligada a la información, documento digital o mensaje al que está asociada, de tal manera que si éstos son cambiados, la firma digital es invalidada, y
+3. Está bajo el control exclusivo de la persona que la usa; 4. Está ligada a la información, documento digital o mensaje al que está asociada, de tal manera que si éstos son cambiados, la firma digital es invalidada, y
 
 5. Está conforme a las reglamentaciones adoptadas por el Poder Ejecutivo.
 
@@ -320,7 +318,7 @@ ARTICULO 33.- Mensajes de datos firmados digitalmente. Se entenderá que un mens
 
 Cuando una firma digital haya sido fijada en un mensaje de datos se presume que el suscriptor de aquella tenía la intención de acreditar ese mensaje de datos y de ser vinculado con el contenido del mismo.
 
-ARTICULO 34.- Documentos digitales firmados digitalmente. Se entenderá que un documento digital ha sido firmado digitalmente por una o más partes si el simbolo o la metodología adoptada por cada una de las partes cumplen con un procedimiento de autenticación o seguridad establecido por el reglamento de la presente ley. Cuando una o más firmas digitales hayan sido fijadas en un documento digital, se presume que las partes firmantes tenían la intención de acreditar ese documento digital y de ser vinculadas con el contenido del mismo.
+ARTICULO 34.- Documentos digitales firmados digitalmente. Se entenderá que un documento digital ha sido firmado digitalmente por una o más partes si el símbolo o la metodología adoptada por cada una de las partes cumplen con un procedimiento de autenticación o seguridad establecido por el reglamento de la presente ley. Cuando una o más firmas digitales hayan sido fijadas en un documento digital, se presume que las partes firmantes tenían la intención de acreditar ese documento digital y de ser vinculadas con el contenido del mismo.
 
 CAPÍTULO II
 
@@ -364,15 +362,15 @@ d) Si la autorización para operar como entidad de certificación ha sido revoca
 
 e) Los límites impuestos a la entidad de certificación en la autorización para operar;
 
-f) Cualquier evento que sustancialmente afecte la capacidad de la entidad de certificación para operar,
+f) Cualquier evento que sustancialmente afecte la capacidad de la entidad de certificación para operar;
 
-9) Cualquier información que se requiera mediante reglamento.
+g) Cualquier información que se requiera mediante reglamento.
 
 ARTICULO 39.- Remuneración por la prestación de servicios. La remuneración por los servicios de las entidades de certificación será establecida libremente por éstas, a menos que el Instituto Dominicano de las Telecomunicaciones (INDOTEL), mediante resolución motivada, determine que, en un caso concreto, no existen en el mercado de servicios las condiciones suficientes para asegurar una competencia efectiva y sostenible.
 
 ARTICULO 40.- Obligaciones de las entidades de certificación. Las entidades de certificación tendrán, entre otras, las siguientes obligaciones:
 
-a) Emitir certificados conforme a lo solicitado o acordado por el suscriptor,
+a) Emitir certificados conforme a lo solicitado o acordado por el suscriptor;
 
 b) Implementar los sistemas de seguridad para garantizar la emisión y creación de firmas digitales;
 
@@ -384,13 +382,13 @@ e) Atender oportunamente las solicitudes y reclamaciones hechas por los suscript
 
 f) Efectuar los avisos y publicaciones conforme a lo establecido en la presente ley y sus reglamentos;
 
-8) Suministrar la información que le requieran las entidades administrativas competentes o judiciales en relación con las firmas digitales y certificados emitidos y, en general, sobre cualquier mensaje de datos que se encuentre bajo su custodia y administración;
+g) Suministrar la información que le requieran las entidades administrativas competentes o judiciales en relación con las firmas digitales y certificados emitidos y, en general, sobre cualquier mensaje de datos que se encuentre bajo su custodia y administración;
 
 h) Actualizar sus elementos técnicos para la generación de firmas digitales, la emisión de certificados sobre la autenticidad de las mismas, la conservación y archivo de documentos soportados en mensajes de datos y todo otro servicio autorizado, sujeto a los reglamentos necesarios para garantizar la protección a los consumidores de sus servicios;
 
-1) Facilitar la realización de las auditorías por parte del Instituto Dominicano de las Telecomunicaciones (INDOTEL);
+i) Facilitar la realización de las auditorías por parte del Instituto Dominicano de las Telecomunicaciones (INDOTEL);
 
-3) Publicar en un repositorio su práctica de auditoría de certificación, sujeto a los términos y condiciones dispuestos en los reglamentos.
+j) Publicar en un repositorio su práctica de auditoría de certificación, sujeto a los términos y condiciones dispuestos en los reglamentos.
 
 ARTICULO 41.- Terminación unilateral. Salvo acuerdo entre las partes, la entidad de certificación podrá dar por terminado el acuerdo de vinculación con el suscriptor, dando preaviso de un plazo no menor de noventa (90) días. Vencido este término, la entidad de certificación revocará los certificados que se encuentren pendientes de expiración.
 
@@ -412,7 +410,7 @@ ARTICULO 44.- Contenido de los certificados. Un certificado emitido por una enti
 
 3. El nombre, la dirección y el lugar donde realiza actividades la entidad de certificación;
 
-4, La clave pública del usuario;
+4. La clave pública del usuario;
 
 5. La metodología para verificar la firma digital del suscriptor impuesta en el mensaje de datos;
 
@@ -446,19 +444,19 @@ En el caso de presentarse una cualquiera de las anteriores situaciones, si el su
 
 2. Por muerte del suscriptor, sujeto a los medios de prueba y publicidad prescritos por el derecho común;
 
-3. Por ausencia o desaparición definitivamente declarada por autoridad competente, de acuerdo a lo prescrito por el derecho común; 4, Por liquidación del suscriptor en el caso de las personas jurídicas;
+3. Por ausencia o desaparición definitivamente declarada por autoridad competente, de acuerdo a lo prescrito por el derecho común; 4. Por liquidación del suscriptor en el caso de las personas jurídicas;
 
 5. Por la confirmación de que alguna información o hecho contenido en el certificado es falso;
 
 6. La clave privada de la entidad de certificación o su sistema de seguridad ha sido comprometido de manera material que afecte la confiabilidad del certificado;
 
-7. Por el cese de actividades de la entidad de certificación y $. Por orden judicial o de entidad administrativa competente.
+7. Por el cese de actividades de la entidad de certificación y 8. Por orden judicial o de entidad administrativa competente.
 
 ARTICULO 50.- Notificación de la suspensión o renovación de un certificado. Una vez registrada la suspensión o revocación de un certificado, la entidad de certificación debe publicar, en forma inmediata, un aviso de suspensión o revocación en todos los repositorios en los cuales la entidad de certificación publicó el certificado. También deberá notificar de este hecho a las personas que soliciten información acerca de una firma digital verificable por remisión al certificado suspendido o revocado. Si los repositorios en los cuales se publicó el certificado no existen al momento de la publicación del aviso, o los mismos son desconocidos, la entidad de certificación deberá publicar dicho aviso en un repositorio que designe el Instituto Dominicano de las Telecomunicaciones (INDOTEL) para tal efecto.
 
 ARTICULO 51.- Registro de certificado. Toda entidad de certificación autorizada llevará un registro de todos los certificados emitidos, que se encuentre a disposición del público, en el cual se deben indicar las fechas de emisión, expiración y los registros de suspensión, revocación o reactivación de los mismos.
 
-ARTICULO 532.- Término de conservación de los registros. Los registros de certificados expedidos por una entidad de certificación deben ser conservados por el término de cuarenta (40) años, contados a partir de la fecha de la revocación o expiración del correspondiente certificado.
+ARTICULO 52.- Término de conservación de los registros. Los registros de certificados expedidos por una entidad de certificación deben ser conservados por el término de cuarenta (40) años, contados a partir de la fecha de la revocación o expiración del correspondiente certificado.
 
 CAPÍTULO IV
 
@@ -494,7 +492,7 @@ ARTICULO 56.- Funciones.- El Instituto Dominicano de las Telecomunicaciones (IND
 
 3. Efectuar las auditorías de que trata la presente ley;
 
-4, Definir reglamentariamente los requerimientos técnicos que califiquen la idoneidad de las actividades desarrolladas por las entidades de certificación;
+4. Definir reglamentariamente los requerimientos técnicos que califiquen la idoneidad de las actividades desarrolladas por las entidades de certificación;
 
 5. Evaluar las actividades desarrolladas por las entidades de certificación autorizadas conforme a los requerimientos definidos en los reglamentos técnicos;
 
@@ -502,7 +500,7 @@ ARTICULO 56.- Funciones.- El Instituto Dominicano de las Telecomunicaciones (IND
 
 7. Requerir en cualquier momento a las entidades de certificación para que suministren información relacionada con los certificados, las firmas digitales emitidas y los documentos en soporte informático que custodien o administren;
 
-$. Imponer sanciones a las entidades de certificación por el incumplimiento o cumplimiento parcial de las obligaciones derivadas de la prestación del servicio;
+8. Imponer sanciones a las entidades de certificación por el incumplimiento o cumplimiento parcial de las obligaciones derivadas de la prestación del servicio;
 
 9. Ordenar la revocación o suspensión de certificados cuando la entidad de certificación los emita sin el cumplimiento de las formalidades legales;
 
@@ -524,7 +522,7 @@ ARTICULO 57. Faltas y sanciones. El Instituto Dominicano de las Telecomunicacion
 
 3. Suspender de inmediato todas o algunas de las actividades de la entidad infractora;
 
-4, Separar de los cargos que ocupan en la entidad de certificación sancionada a los administradores o empleados responsables. También se les prohibirá a los infractores trabajar en empresas similares por el término de diez (10) años;
+4. Separar de los cargos que ocupan en la entidad de certificación sancionada a los administradores o empleados responsables. También se les prohibirá a los infractores trabajar en empresas similares por el término de diez (10) años;
 
 5. Prohibir a la entidad de certificación infractora prestar directa o indirectamente los servicios de entidad de certificación por el término de diez (10) años, y
 
@@ -542,7 +540,7 @@ b) Garantizar que la información que mantienen se conserve íntegra, exacta y r
 
 c) Ofrecer y facilitar los servicios de registro y estampado cronológico en la transmisión y recepción de mensajes de datos;
 
-d) Ofrecer los servicios de archivo y conservación de mensajes de datos, M
+d) Ofrecer los servicios de archivo y conservación de mensajes de datos, y
 
 e) Mantener un registro de las publicaciones de los certificados revocados o suspendidos.
 
@@ -550,7 +548,7 @@ CAPÍTULO VII
 
 DISPOSICIONES VARIAS
 
-ARTICULO 539.- Certificaciones recíprocas. Los certificados digitales emitidos por entidades de certificación extranjeras podrán ser reconocidos en los mismos términos y condiciones exigidos en la ley para la emisión de certificados por parte de las entidades de certificación nacionales, siempre que tales certificados sean reconocidos por una entidad de certificación autorizada que garantice, en la misma forma que lo hace con sus propios certificados, la regularidad de los detalles del certificado, así como su validez y vigencia.
+ARTICULO 59.- Certificaciones recíprocas. Los certificados digitales emitidos por entidades de certificación extranjeras podrán ser reconocidos en los mismos términos y condiciones exigidos en la ley para la emisión de certificados por parte de las entidades de certificación nacionales, siempre que tales certificados sean reconocidos por una entidad de certificación autorizada que garantice, en la misma forma que lo hace con sus propios certificados, la regularidad de los detalles del certificado, así como su validez y vigencia.
 
 ARTICULO 60.- Incorporación por emisión. Salvo acuerdo en contrario entre las partes, cuando en un documento digital o mensaje de datos se haga remisión total o parcial a directrices, normas, estándares, acuerdos, cláusulas, condiciones o términos fácilmente accesibles con la intención de incorporarlos como parte del contenido o hacerlos vinculantes jurídicamente, se presume que esos términos están incorporados por remisión a ese documento digital o mensaje de datos. Entre las partes, y conforme a la ley, esos términos serán jurídicamente válidos como si hubieran sido incorporados en su totalidad en el documento digital o mensaje de datos.
 
@@ -558,7 +556,7 @@ TÍTULO V
 
 REGLAMENTO Y VIGENCIA
 
-CAPÍTULO 1
+CAPÍTULO I
 
 DE LA REGLAMENTACIÓN
 
@@ -566,7 +564,7 @@ ARTICULO 61.- Reglamentación. El Poder Ejecutivo reglamentará la presente ley 
 
 De conformidad con la reglamentación que se dicte, el Instituto Dominicano de las Telecomunicaciones (INDOTEL) contará con un término adicional de seis (6) meses, para organizar y asignar a una de sus dependencias la función de control y vigencia de las actividades realizadas por las entidades de certificación, sin perjuicio de que, para tal efecto, el Poder Ejecutivo cree una unidad especializada.
 
-CAPÍTULO IH
+CAPÍTULO II
 
 VIGENCIA Y DEROGATORIAS
 
@@ -576,7 +574,7 @@ DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nac
 
 Rafaela Alburquerque Presidenta Ambrosina Saviñón Cáceres Germán Castro García Secretaria Secretario Ad-Hoc.
 
-DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los catorce (14) días del mes de agosto del año dos mil dos (2002), años 159 de la Independencia y 139 de la Restauración. Andrés Bautista García Presidente Ramiro Espino Fermín Julio A. González Burell Secretario Secretario Ad-Hoc. HIPOLITO MEJIA Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
+DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los catorce (14) días del mes de agosto del año dos mil dos (2002); años 159 de la Independencia y 139 de la Restauración. Andrés Bautista García Presidente Ramiro Espino Fermín Julio A. González Burell Secretario Secretario Ad-Hoc. HIPOLITO MEJIA Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
 
 PROMULGO la presente Ley y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 

@@ -52,17 +52,17 @@ e) Libre Competencia: Es la posibilidad de acceder a los mercados, a ofertar bie
 
 f) Mercado Relevante: El ramo de la actividad económica y la zona geográfica correspondiente, definido de forma que abarque todos los bienes o servicios sustituibles, y todos los competidores inmediatos, a los que el consumidor podría acudir a corto plazo si una restricción o abuso diera lugar a un aumento significativo de los precios;
 
-8) Posición Dominante: El control del mercado relevante que disfruta un agente económico, por sí o conjuntamente con otros, y que le brinda el poder de obstaculizar el mantenimiento de una competencia efectiva o le permita actuar en dicho mercado con independencia del comportamiento de sus competidores, clientes o consumidores. La posesión de una posición dominante en el mercado o su incremento, por sí solo, no constituye una violación a la presente ley;
+g) Posición Dominante: El control del mercado relevante que disfruta un agente económico, por sí o conjuntamente con otros, y que le brinda el poder de obstaculizar el mantenimiento de una competencia efectiva o le permita actuar en dicho mercado con independencia del comportamiento de sus competidores, clientes o consumidores. La posesión de una posición dominante en el mercado o su incremento, por sí solo, no constituye una violación a la presente ley;
 
 h) Práctica Concertada: Todo comportamiento de hecho entre agentes económicos competidores voluntariamente dirigido a anular la competencia entre ellos.
 
-CAPÍTULO H
+CAPÍTULO II
 
-DE LOS ACUERDOS, DECISIONES Y PRACTICAS CONTRARIAS A LA LIBRE COMPETENCIA Y DEL ABUSO DE POSICION DOMINANTE
+DE LOS ACUERDOS, DECISIONES Y PRÁCTICAS CONTRARIAS A LA LIBRE COMPETENCIA Y DEL ABUSO DE POSICIÓN DOMINANTE
 
 SECCIÓN I
 
-DE LOS ACUERDOS, DECISIONES Y PRACTICAS CONTRARIAS A LA LIBRE COMPETENCIA
+DE LOS ACUERDOS, DECISIONES Y PRÁCTICAS CONTRARIAS A LA LIBRE COMPETENCIA
 
 Artículo 5.- De las prácticas concertadas y acuerdos anticompetitivos. Quedan prohibidas las prácticas, los actos, convenios y acuerdos entre agentes económicos competidores, sean éstos expresos o tácitos, escritos o verbales, que tengan por objeto o que produzcan o puedan producir el efecto de imponer injustificadamente barreras en el mercado. Se incluyen dentro de las prácticas concertadas y acuerdos anticompetitivos las siguientes conductas:
 
@@ -96,25 +96,25 @@ f) La aplicación, en las relaciones comerciales o de servicios, de condiciones 
 
 Artículo 7.- Calificación de una conducta anticompetitiva. La calificación de una conducta empresarial como anticompetitiva estará sujeta a las siguientes condiciones:
 
-1. Las conductas enumeradas en el Artículo 3 de esta ley serán prohibidas, siempre que sean ejecutadas o planificadas entre competidores que actúan concertadamente, salvo que ellas sean accesorias o complementarias a una integración o asociación convenida que haya sido adoptada para lograr una mayor eficiencia de la actividad productiva o para promover la innovación o la inversión productiva;
+1. Las conductas enumeradas en el Artículo 5 de esta ley serán prohibidas, siempre que sean ejecutadas o planificadas entre competidores que actúan concertadamente, salvo que ellas sean accesorias o complementarias a una integración o asociación convenida que haya sido adoptada para lograr una mayor eficiencia de la actividad productiva o para promover la innovación o la inversión productiva;
 
 2. En la evaluación de las imputaciones de abuso de posición dominante, se examinará la contribución o reducción de dicha conducta a la eficiencia económica, mediante el análisis del efecto neto de dicha conducta; es decir, si sus efectos anticompetitivos superan los efectos pro-competitivos, o de incremento de la eficiencia económica o viceversa.
 
 Párrafo L- A tales fines, corresponde a quien persigue una sanción demostrar el efecto anticompetitivo de la conducta, mientras al agente económico investigado le corresponde demostrar posibles efectos pro-competitivos o de eficiencia económica.
 
-Párrafo IL- Asimismo, la parte actuante deberá presentar indicios que demuestren la capacidad individual o colectiva de los sujetos investigados para crear barreras injustificadas a terceros en el mercado.
+Párrafo II.- Asimismo, la parte actuante deberá presentar indicios que demuestren la capacidad individual o colectiva de los sujetos investigados para crear barreras injustificadas a terceros en el mercado.
 
-Párrafo II.- A los efectos de establecer la capacidad individual o colectiva de los sujetos investigados para crear barreras injustificadas a terceros en el mercado, se deberá comprobar que aquéllos tienen una posición individual o colectiva dominante sobre el mercado relevante.
+Párrafo III.- A los efectos de establecer la capacidad individual o colectiva de los sujetos investigados para crear barreras injustificadas a terceros en el mercado, se deberá comprobar que aquéllos tienen una posición individual o colectiva dominante sobre el mercado relevante.
 
 Párrafo IV.- La obtención de una posición dominante en el mercado o su incremento, por sí sola, no constituye una violación a la presente ley.
 
-SECCIÓN II
+SECCIÓN III
 
-DEL MERCADO RELEVANTE Y DE LA DETERMINACION DE LA POSICION DOMINANTE
+DEL MERCADO RELEVANTE Y DE LA DETERMINACIÓN DE LA POSICIÓN DOMINANTE
 
 Artículo 8.- Mercado relevante. Para determinar el mercado relevante, deberán ser considerados los siguientes elementos:
 
-a) Identificación del producto o servicio cuyo mercado relevante se va a determinar,
+a) Identificación del producto o servicio cuyo mercado relevante se va a determinar;
 
 b) Identificación del área geográfica correspondiente;
 
@@ -138,7 +138,7 @@ d) Las posibilidades de acceso de los demás participantes del mercado a fuentes
 
 e) La relación concurrencial y el comportamiento reciente de los participantes.
 
-CAPÍTULO II
+CAPÍTULO III
 
 DE LA COMPETENCIA DESLEAL
 
@@ -160,7 +160,7 @@ e) Actos violatorios del secreto empresarial. La apropiación, divulgación o ex
 
 f) Incumplimiento a normas. Sin perjuicio de las disposiciones y medidas que fuesen aplicables conforme a la norma infringida, constituye competencia desleal prevalerse en el mercado de una ventaja competitiva resultante del incumplimiento de una norma legal o técnica directamente relevante a la actividad, los productos, los servicios o el establecimiento de quien incumple la norma, o la simple infracción de normas que tengan por objeto la regulación de la actividad concurrencial. En estos casos la ventaja debe ser significativa y generar un perjuicio a los competidores como consecuencia directa de la infracción cometida por el agente económico;
 
-8) Actos de denigración. La propagación de noticias o la realización o difusión de manifestaciones sobre la actividad, el producto, las prestaciones, el establecimiento o las relaciones comerciales de un tercero o de sus gestores, que puedan menoscabar su crédito en el mercado a no ser que sean exactas, verdaderas y pertinentes;
+g) Actos de denigración. La propagación de noticias o la realización o difusión de manifestaciones sobre la actividad, el producto, las prestaciones, el establecimiento o las relaciones comerciales de un tercero o de sus gestores, que puedan menoscabar su crédito en el mercado a no ser que sean exactas, verdaderas y pertinentes;
 
 h) Inducción a la infracción contractual. La inducción intencional a trabajadores, proveedores, clientes y demás obligados a infringir los deberes contractuales básicos que han contraído con los competidores. La inducción a la terminación regular de un contrato o el aprovechamiento en beneficio propio o de un tercero de una infracción contractual ajena sólo se reputará desleal, cuando siendo conocida, tenga por objeto la difusión o explotación de un secreto industrial o empresarial o vaya acompañada de circunstancias tales como el engaño, la intención de eliminar a un competidor del mercado u otras análogas.
 
@@ -176,11 +176,11 @@ DE LA PROMOCIÓN DE LA CULTURA DE LA COMPETENCIA
 
 Artículo 13.- De las facultades para promover la simplificación de trámites. Los entes reguladores de la administración pública central, autónoma y descentralizada, así como las autoridades municipales velarán para que en el cumplimiento de sus funciones no se establezcan trabas o interferencias indebidas a los particulares, que puedan obstaculizar su derecho a la libre empresa y competencia.
 
-Párrafo L- Los trámites se sustentarán en la presunción de veracidad de la información y documentación entregada por los ciudadanos, salvo disposición legal en contrario.
+Párrafo I.- Los trámites se sustentarán en la presunción de veracidad de la información y documentación entregada por los ciudadanos, salvo disposición legal en contrario.
 
-Párrafo M.- Los trámites administrativos deberán estar acompañados de un idóneo mecanismo de control posterior, así como de sanciones aplicadas con rigor a quienes violen la confianza dispensada por la administración pública.
+Párrafo II.- Los trámites administrativos deberán estar acompañados de un idóneo mecanismo de control posterior, así como de sanciones aplicadas con rigor a quienes violen la confianza dispensada por la administración pública.
 
-Párrafo (IL- La Comisión Nacional de Defensa de la Competencia podrá recomendar iniciativas para promover la simplificación de trámites administrativos.
+Párrafo III.- La Comisión Nacional de Defensa de la Competencia podrá recomendar iniciativas para promover la simplificación de trámites administrativos.
 
 Párrafo IV.- Por reglamento se establecerán los derechos de los administrados y la simplificación y racionalización de los trámites para evitar que estos se conviertan en barreras de acceso al mercado.
 
@@ -190,7 +190,7 @@ Artículo 15.- Tratamiento de las ayudas estatales. El Estado no adoptará ni ma
 
 Párrafo.- La Comisión Nacional de Defensa de la Competencia examinará los efectos sobre las condiciones de competencia de los subsidios, ayudas estatales o incentivos otorgados a empresas públicas o privadas, con cargo a los recursos públicos y procederá, si fuere el caso, a solicitar a los poderes públicos, mediante un informe de recomendación motivado, la supresión o modificación de tales subsidios, así como la adopción de las demás medidas conducentes al restablecimiento de la competencia.
 
-TÍTULO H1
+TÍTULO II
 
 DE LAS AUTORIDADES NACIONALES DE DEFENSA DE LA COMPETENCIA
 
@@ -212,9 +212,9 @@ Artículo 20.- Relación con otros entes reguladores de mercado. Los actos admin
 
 Párrafo I- El ente regulador deberá formular su consulta al Consejo Directivo de la Comisión Nacional de Defensa de la Competencia, vía el Director Ejecutivo. El Consejo Directivo de la Comisión Nacional de Defensa de la Competencia deberá responder mediante oficio, en un plazo de quince (15) días después de haber recibido la consulta, con una opinión motivada de carácter público y no vinculante en la que podrá incluir recomendaciones específicas al ente regulador actuante. En caso de vencimiento del plazo señalado, sin haberse recibido dictamen de la Comisión, el ente regulador en cuestión, podrá entender que se ha aceptado tácitamente su decisión.
 
-Párrafo IL- En el caso de que una parte interesada someta directamente a la Comisión Nacional de Defensa de la Competencia una denuncia por práctica anticompetitiva, que de conformidad con la legislación vigente sea de la competencia jurisdiccional de un organismo sectorial, la Comisión Nacional de Defensa de la Competencia deberá responder, mediante oficio debidamente motivado, refiriendo la parte interesada al organismo sectorial competente.
+Párrafo II.- En el caso de que una parte interesada someta directamente a la Comisión Nacional de Defensa de la Competencia una denuncia por práctica anticompetitiva, que de conformidad con la legislación vigente sea de la competencia jurisdiccional de un organismo sectorial, la Comisión Nacional de Defensa de la Competencia deberá responder, mediante oficio debidamente motivado, refiriendo la parte interesada al organismo sectorial competente.
 
-Párrafo TIIL- En los casos señalados en los párrafos precedentes, tanto la Comisión como el ente regulador actuante, deberán aplicar de manera principal, el derecho de la competencia establecido en normativa especial que rige al ente regulador actuante y con carácter supletorio, en el caso de que la primera resulte silente, oscura o ambigua, se aplicará la normativa prevista en la presente legislación general.
+Párrafo III.- En los casos señalados en los párrafos precedentes, tanto la Comisión como el ente regulador actuante, deberán aplicar de manera principal, el derecho de la competencia establecido en normativa especial que rige al ente regulador actuante y con carácter supletorio, en el caso de que la primera resulte silente, oscura o ambigua, se aplicará la normativa prevista en la presente legislación general.
 
 Artículo 21.- Del financiamiento de sus operaciones. Las actividades y operaciones de la Comisión Nacional de Defensa de la Competencia serán financiadas con las siguientes fuentes de recursos:
 
@@ -232,9 +232,9 @@ Párrafo.- Los miembros del Consejo Directivo, el Director Ejecutivo, así como 
 
 Artículo 23.- Normas de conducta. Ningún funcionario o empleado de la Comisión Nacional de Defensa a la Competencia podrá revelar información confidencial obtenida en el ejercicio de sus funciones. La revelación de tales informaciones será sancionada con el cese de las funciones de dicho empleado, sin perjuicio de las acciones civiles o penales en su contra.
 
-Párrafo L- Ningún funcionario o empleado de la Comisión Nacional de Defensa de la Competencia, mientras esté en el ejercicio de su cargo, podrá recibir pago alguno por ningún concepto de empresas reguladas por el presente ordenamiento. Dicha prohibición se extenderá por el período de un (1) año posterior al abandono del cargo para los miembros del Consejo Directivo y para el Director Ejecutivo.
+Párrafo I.- Ningún funcionario o empleado de la Comisión Nacional de Defensa de la Competencia, mientras esté en el ejercicio de su cargo, podrá recibir pago alguno por ningún concepto de empresas reguladas por el presente ordenamiento. Dicha prohibición se extenderá por el período de un (1) año posterior al abandono del cargo para los miembros del Consejo Directivo y para el Director Ejecutivo.
 
-Párrafo IL- Serán prohibidos los contactos informales o individuales entre las partes interesadas y el personal de la Comisión Nacional de Defensa a la Competencia, sobre temas pendientes de resolución por el organismo. Toda comunicación o contacto de la Comisión con los interesados tendrá un carácter formal y las decisiones o actos de la Comisión serán accesibles a los interesados o sus representantes, ya sea participando en reuniones o conociendo las actas respectivas, en la forma en que lo reglamente la Comisión.
+Párrafo II.- Serán prohibidos los contactos informales o individuales entre las partes interesadas y el personal de la Comisión Nacional de Defensa a la Competencia, sobre temas pendientes de resolución por el organismo. Toda comunicación o contacto de la Comisión con los interesados tendrá un carácter formal y las decisiones o actos de la Comisión serán accesibles a los interesados o sus representantes, ya sea participando en reuniones o conociendo las actas respectivas, en la forma en que lo reglamente la Comisión.
 
 Artículo 24.- Impedimentos posteriores a la cesación del cargo. Los miembros del Consejo Directivo y el Director Ejecutivo, de la Comisión Nacional de Defensa de la Competencia no podrán ser empleados ni prestar servicios, en ninguna categoría o modalidad, en las empresas que hayan sido objeto de investigación bajo su responsabilidad, así como las empresas asociadas, filiales o subsidiarias de ésta, por un período de un (1) año luego de dejar de pertenecer a la Comisión Nacional de Defensa de la Competencia. En caso de incumplimiento de esta disposición, se aplicará a la empresa empleadora una penalidad por incumplimiento no menor de un dos por ciento (2%) de sus ingresos brutos del año fiscal anual precedente. Si se tratare de una empresa que no hubiere alcanzado un año de operaciones, la penalidad por incumplimiento se calculará sobre su ingreso bruto anualizado, estimado en base a lo que hubiere ingresado durante el período que haya estado operando.
 
@@ -248,11 +248,11 @@ Artículo 26.- Integración y Designación. El Consejo Directivo de la Comisión
 
 a) Cinco (5) candidatos serán presentados al Senado de la República para una elección de tres (3) miembros que, en el primer período de funcionamiento de la Comisión, durarán en sus funciones dos (2) años; y,
 
-b) Cinco (3) candidatos serán presentados a la Cámara de Diputados de la República Dominicana, para una elección de dos (2) miembros que durarán en sus funciones, desde el mismo primer período de funcionamiento de la Comisión, cinco (5) años.
+b) Cinco (5) candidatos serán presentados a la Cámara de Diputados de la República Dominicana, para una elección de dos (2) miembros que durarán en sus funciones, desde el mismo primer período de funcionamiento de la Comisión, cinco (5) años.
 
 Párrafo L- La renovación de los Directores de la Comisión se hará parcialmente cada tres (3) años para un período de cinco (3) años en funciones. Es decir, se nombrarán a tres (3) y a dos (2) directores sucesivamente, en la misma forma establecida en este artículo de la ley, a más tardar un mes después de haberse vencido la fecha de los respectivos nombramientos.
 
-Párrafo M.- Los miembros del Consejo Directivo durante el período para el cual fueren designados tendrán el carácter de inamovibles, con la salvedad de lo previsto en el Artículo 28 de esta ley. El Presidente del Consejo será escogido de entre sus miembros mediante votación efectuada por los mismos directores, según procedimiento que se establezca en el reglamento de esta ley y los estatutos de la Comisión.
+Párrafo II.- Los miembros del Consejo Directivo durante el período para el cual fueren designados tendrán el carácter de inamovibles, con la salvedad de lo previsto en el Artículo 28 de esta ley. El Presidente del Consejo será escogido de entre sus miembros mediante votación efectuada por los mismos directores, según procedimiento que se establezca en el reglamento de esta ley y los estatutos de la Comisión.
 
 Artículo 27.- Calificación de los miembros del Consejo Directivo. Para ser miembro del Consejo Directivo de la Comisión Nacional de Defensa de la Competencia es necesario reunir los siguientes requisitos:
 
@@ -262,7 +262,7 @@ b) Tener más de 25 años de edad;
 
 c) Ser profesional del derecho, la economía, las ciencias administrativas o finanzas, con estudios especializados en alguna de las siguientes disciplinas: derecho de la competencia, regulación económica, análisis económico de la ley, finanzas corporativas, resolución alternativa de conflictos o arbitraje internacional;
 
-d) Tener experiencia creíble por más de cinco (3) años en alguna de las áreas anteriormente señaladas o en el ejercicio empresarial; y,
+d) Tener experiencia creíble por más de cinco (5) años en alguna de las áreas anteriormente señaladas o en el ejercicio empresarial; y,
 
 e) No desempeñar ningún cargo o empleo de cualquier naturaleza con excepción de la actividad docente.
 
@@ -280,7 +280,7 @@ e) Tener militancia política activa;
 
 f) Las personas que hayan sido declaradas en cesación de pago o en quiebra, así como aquéllas contra las cuales estuvieren pendientes procedimientos de quiebra;
 
-8) Aquellas personas declaradas legal o judicialmente incapaces; o,
+g) Aquellas personas declaradas legal o judicialmente incapaces; o,
 
 h) Aquellas personas que se encuentren en situación de conflicto de interés en razón del ejercicio de sus actividades profesionales o económicas.
 
@@ -308,23 +308,23 @@ b) Asegurar el cumplimiento del objetivo y disposiciones de la presente ley, por
 
 c) Celebrar audiencias para la comparecencia, con derecho de participación en los debates y formulación de pedimentos, de los presuntos responsables, denunciantes y perjudicados por la comisión de conductas sancionadas por la presente ley, así como para la audición de testigos y peritos, a fin de recibirles declaración y ordenar careos;
 
-d) Acceder a los lugares objeto de inspección con el consentimiento de los ocupantes o mediante orden judicial, la que será solicitada por el Consejo Directivo ante el juez competente, y deberá realizarse con el auxilio del Ministerio Público, conforme el procedimiento establecido en el Código Procesal Penal. En tal diligencia se deberá autorizar el secuestro si hubiere la necesidad de ello. El ¡juez competente deberá resolver la petición en un plazo no mayor de cuarenta y ocho (48) horas;
+d) Acceder a los lugares objeto de inspección con el consentimiento de los ocupantes o mediante orden judicial, la que será solicitada por el Consejo Directivo ante el juez competente, y deberá realizarse con el auxilio del Ministerio Público, conforme el procedimiento establecido en el Código Procesal Penal. En tal diligencia se deberá autorizar el secuestro si hubiere la necesidad de ello. El juez competente deberá resolver la petición en un plazo no mayor de cuarenta y ocho (48) horas;
 
 e) Proponer la adopción de medidas cautelares y correctivas que juzgue necesarias para asegurar el cumplimiento de los objetivos y disposiciones de la presente ley; en tal sentido, conceder autorizaciones a la Dirección Ejecutiva para que practique diligencias probatorias, exámenes de documentos privados de empresas, allanamientos y cualquier otra medida que ésta solicite en el curso de una investigación administrativa o para el aseguramiento de pruebas, conforme las disposiciones establecidas en el Código Procesal Penal;
 
 f) Solicitar al juez competente las medidas cautelares que estime pertinentes. La petición deberá ser resuelta en un plazo no mayor de cuarenta y ocho (48) horas;
 
-8) Conocer de las solicitudes de revocación de las medidas cautelares y correctivas ordenadas por la Dirección Ejecutiva, a petición de parte;
+g) Conocer de las solicitudes de revocación de las medidas cautelares y correctivas ordenadas por la Dirección Ejecutiva, a petición de parte;
 
 h) Requerir a los agentes económicos e instituciones del Estado información y documentación necesarias, incluyendo libros de actas, registros contables e informaciones estadísticas, de conformidad con el Artículo 46 de la presente ley;
 
-1) Dirimir, de acuerdo a los principios y normas de la presente ley y sus reglamentos, en resguardo del interés público, los diferendos entre empresas, y entre empresas y sus clientes o usuarios, en la materia regida por este ordenamiento;
+i) Dirimir, de acuerdo a los principios y normas de la presente ley y sus reglamentos, en resguardo del interés público, los diferendos entre empresas, y entre empresas y sus clientes o usuarios, en la materia regida por este ordenamiento;
 
-3) Dictar resoluciones reglamentarias de carácter general y de carácter especial en las materias de su competencia, así como para el buen funcionamiento administrativo de la Comisión;
+j) Dictar resoluciones reglamentarias de carácter general y de carácter especial en las materias de su competencia, así como para el buen funcionamiento administrativo de la Comisión;
 
 k) Imponer sanciones por la comisión de faltas administrativas previstas en la presente ley y decretar la suspensión de los actos infractores; así como, ordenar las medidas e imponer obligaciones contra el agente económico o persona sancionada, a los fines de corregir la distorsión en el mercado y restaurar la competencia;
 
-D Dictaminar el inicio del procedimiento de consulta pública de los proyectos de reglamento de la presente ley, conforme lo establecido en la reglamentación;
+l) Dictaminar el inicio del procedimiento de consulta pública de los proyectos de reglamento de la presente ley, conforme lo establecido en la reglamentación;
 
 m) Pronunciar dictámenes no vinculantes solicitados por otros entes reguladores del mercado, de conformidad con el procedimiento establecido en el Artículo 20 de la presente ley;
 
@@ -350,7 +350,7 @@ w) Fijar las remuneraciones de los miembros del Consejo Directivo, del Director 
 
 Artículo 22 de esta ley;
 
-Xx) Aprobar y firmar los contratos en los que participe la Comisión Nacional de Defensa de la Competencia que excedan los niveles de aprobación del Director Ejecutivo;
+x) Aprobar y firmar los contratos en los que participe la Comisión Nacional de Defensa de la Competencia que excedan los niveles de aprobación del Director Ejecutivo;
 
 y) Nombrar y remover funcionarios y técnicos de la Comisión Nacional de Defensa de la Competencia, previa recomendación de la Dirección Ejecutiva;
 
@@ -376,11 +376,11 @@ e) Suscribir los contratos que se requieran para el desarrollo de las actividade
 
 f) Ejercer funciones de jefatura en relación al personal de la Comisión;
 
-8) Resolver las cuestiones no asignadas al pleno del Consejo Directivo; y,
+g) Resolver las cuestiones no asignadas al pleno del Consejo Directivo; y,
 
 h) Cualquier otra función que le sea delegada por el Consejo Directivo.
 
-CAPÍTULO HI
+CAPÍTULO III
 
 DE LA DIRECCIÓN EJECUTIVA
 
@@ -398,17 +398,17 @@ e) Proponer al Consejo Directivo medidas y acciones que tengan por objeto facili
 
 f) Realizar estudios e investigaciones en los sectores económicos para analizar el grado de competencia de los mismos, así como la existencia de prácticas restrictivas de la competencia, y sus respectivas recomendaciones;
 
-9) Mantener relaciones de cooperación con organismos extranjeros homólogos;
+g) Mantener relaciones de cooperación con organismos extranjeros homólogos;
 
 h) Solicitar y administrar en nombre de la Comisión el auxilio de la fuerza pública, en los casos que proceda;
 
-1) Hacer las veces del secretario en las sesiones del Consejo y en tal sentido levantar actas de las reuniones y preparar proyectos de resolución a la firma de los miembros del Consejo;
+i) Hacer las veces del secretario en las sesiones del Consejo y en tal sentido levantar actas de las reuniones y preparar proyectos de resolución a la firma de los miembros del Consejo;
 
-1) Expedir copias de las actas, decisiones y documentos que estén bajo su custodia o que estén depositados por ante el Consejo, con la aprobación de su Presidente;
+j) Expedir copias de las actas, decisiones y documentos que estén bajo su custodia o que estén depositados por ante el Consejo, con la aprobación de su Presidente;
 
 k) Dirigir, coordinar y controlar los asuntos administrativos de las diferentes dependencias técnicas y administrativas de la Comisión, así como prestarles apoyo en el ejercicio de sus funciones;
 
-ID) Elaborar y someter a la aprobación del Consejo el plan de trabajo, programas y proyectos, así como el presupuesto anual de operaciones de la Comisión;
+l) Elaborar y someter a la aprobación del Consejo el plan de trabajo, programas y proyectos, así como el presupuesto anual de operaciones de la Comisión;
 
 m) Administrar los recursos económicos y financieros de la Comisión;
 
@@ -438,11 +438,11 @@ e) Un Departamento Legal.
 
 Párrafo L- La Dirección Ejecutiva podrá solicitar al Consejo Directivo la creación de otras unidades administrativas que requiera para el mejor desenvolvimiento de sus actividades, solicitud que deberá estar debidamente motivada.
 
-Párrafo I.- El Director Ejecutivo y los Subdirectores estarán sujetos a los mismos requisitos de calificación y a las incompatibilidades para desempeñar el cargo que los miembros del Consejo Directivo.
+Párrafo II.- El Director Ejecutivo y los Subdirectores estarán sujetos a los mismos requisitos de calificación y a las incompatibilidades para desempeñar el cargo que los miembros del Consejo Directivo.
 
-TITULO HMI
+TÍTULO III
 
-PROCEDIMIENTO DE APLICACION DE LA LEY
+PROCEDIMIENTO DE APLICACIÓN DE LA LEY
 
 CAPÍTULO I
 
@@ -458,11 +458,11 @@ Artículo 36.- Del inicio de las investigaciones. Para la investigación, preven
 
 Párrafo.- Cualquier persona con interés legítimo puede formular una instancia motivada ante la Dirección Ejecutiva, la que iniciará expediente cuando se observen indicios racionales, basados en los principios y normas de la presente ley, que sustancien la existencia de la denuncia.
 
-Artículo 37.- De las denuncias de parte interesada. La denuncia se hará por escrito ante la Dirección Ejecutiva de la Comisión Nacional de Defensa de la Competencia y el denunciante deberá señalar al presunto responsable y deberá describir en que consiste la 70- práctica o violación de la ley y el daño o perjuicio que se le ha causado o se le pueda causar en un futuro, incluyendo en el escrito de denuncia los elementos que configuren el tipo de práctica anticompetitiva y los argumentos que demuestren que el denunciante ha sufrido o puede sufrir un daño o perjuicio económico sustancial.
+Artículo 37.- De las denuncias de parte interesada. La denuncia se hará por escrito ante la Dirección Ejecutiva de la Comisión Nacional de Defensa de la Competencia y el denunciante deberá señalar al presunto responsable y deberá describir en que consiste la práctica o violación de la ley y el daño o perjuicio que se le ha causado o se le pueda causar en un futuro, incluyendo en el escrito de denuncia los elementos que configuren el tipo de práctica anticompetitiva y los argumentos que demuestren que el denunciante ha sufrido o puede sufrir un daño o perjuicio económico sustancial.
 
-Párrafo L- El denunciante podrá someter la evidencia que sustenta su denuncia por ante la Dirección Ejecutiva la cual tendrá un plazo de treinta (30) días hábiles, contados a partir de su presentación, para pronunciarse sobre su procedencia. Si la denuncia fuera declarada procedente, la Dirección Ejecutiva instruirá las investigaciones.
+Párrafo I.- El denunciante podrá someter la evidencia que sustenta su denuncia por ante la Dirección Ejecutiva la cual tendrá un plazo de treinta (30) días hábiles, contados a partir de su presentación, para pronunciarse sobre su procedencia. Si la denuncia fuera declarada procedente, la Dirección Ejecutiva instruirá las investigaciones.
 
-Párrafo I.- En los casos en que el denunciante no tenga la evidencia necesaria para probar una determinada práctica anticompetitiva, la Dirección Ejecutiva podrá realizar investigaciones preliminares a fin de obtener dicha evidencia, para lo cual podrá requerir informes o documentos relevantes, así como citar a declarar a quienes tengan relación con los casos de que se trate, previo a pronunciarse sobre la admisibilidad de la denuncia, la que deberá quedar debidamente justificada.
+Párrafo II.- En los casos en que el denunciante no tenga la evidencia necesaria para probar una determinada práctica anticompetitiva, la Dirección Ejecutiva podrá realizar investigaciones preliminares a fin de obtener dicha evidencia, para lo cual podrá requerir informes o documentos relevantes, así como citar a declarar a quienes tengan relación con los casos de que se trate, previo a pronunciarse sobre la admisibilidad de la denuncia, la que deberá quedar debidamente justificada.
 
 Párrafo MIL- En caso de desestimación de la denuncia, la Dirección Ejecutiva deberá emitir decisión motivada de su rechazo.
 
@@ -484,9 +484,9 @@ Artículo 42.- De la instrucción de pruebas, de las inspecciones e investigacio
 
 Párrafo I.- En caso de negativa de las personas a comparecer o a permitir el acceso o control de los documentos y registros contables, la Dirección Ejecutiva, una vez obtenida la autorización judicial correspondiente, podrá solicitar el auxilio de la fuerza pública para obligarlas a cumplir el requerimiento. La obstrucción o impedimento de la actividad de inspectoría, podrá ser sancionada por la Dirección Ejecutiva con una multa igual a la establecida en el Artículo 64 de esta ley.
 
-Párrafo IL- Todos los elementos de pruebas que recopile el Director Ejecutivo serán válidos, siempre y cuando hayan sido obtenidos lícitamente y de conformidad a las disposiciones de la presente ley y del Código Procesal Penal.
+Párrafo II.- Todos los elementos de pruebas que recopile el Director Ejecutivo serán válidos, siempre y cuando hayan sido obtenidos lícitamente y de conformidad a las disposiciones de la presente ley y del Código Procesal Penal.
 
-Párrafo TIL- En los casos en que se realicen interrogatorios a una persona física o a los administradores o representantes de una persona jurídica imputada de cometer alguna infracción a la presente ley, deberá ser requerida la presencia de su abogado defensor y se deberá levantar un acta que será firmada por la persona física o los administradores o representantes de una persona jurídica interrogada, todo esto a pena de nulidad. En caso de que la parte se negara a firmar el acta, se hará constar.
+Párrafo III.- En los casos en que se realicen interrogatorios a una persona física o a los administradores o representantes de una persona jurídica imputada de cometer alguna infracción a la presente ley, deberá ser requerida la presencia de su abogado defensor y se deberá levantar un acta que será firmada por la persona física o los administradores o representantes de una persona jurídica interrogada, todo esto a pena de nulidad. En caso de que la parte se negara a firmar el acta, se hará constar.
 
 Artículo 43.- Instrucción del expediente sancionador. La instrucción del expediente cumplirá con el procedimiento siguiente:
 
@@ -496,7 +496,7 @@ Artículo 43.- Instrucción del expediente sancionador. La instrucción del expe
 
 Párrafo.- La resolución de desestimación de la Dirección Ejecutiva podrá ser objeto de recurso jerárquico por ante el Consejo Directivo, dentro de un plazo de diez (10) días hábiles contados a partir de la notificación de la decisión de la Dirección Ejecutiva.
 
-El Consejo Directivo deberá pronunciarse sobre dicho recurso en un plazo no mayor de veinte (20) días hábiles. Esta resolución mo admite recurso ulterior y se limitará a determinar si procede o no admitir el recurso. En caso de admisibilidad del recurso jerárquico, el Consejo Directivo ordenará al Director Ejecutivo emitir un informe de instrucción.
+El Consejo Directivo deberá pronunciarse sobre dicho recurso en un plazo no mayor de veinte (20) días hábiles. Esta resolución no admite recurso ulterior y se limitará a determinar si procede o no admitir el recurso. En caso de admisibilidad del recurso jerárquico, el Consejo Directivo ordenará al Director Ejecutivo emitir un informe de instrucción.
 
 Artículo 44.- De los plazos y etapas del procedimiento de instrucción. Para el conocimiento y tramitación de casos previstos en esta ley, se observará el siguiente procedimiento en la fase de instrucción:
 
@@ -512,7 +512,7 @@ e) Una vez comunicados y deliberados todos los medios de prueba, la Dirección E
 
 Artículo 45.- Información de actuaciones al Consejo Directivo. La Dirección Ejecutiva dará cuenta, en un plazo de tres (3) días hábiles, al Consejo Directivo de las denuncias recibidas, del archivo de las actuaciones, y de las resoluciones que decida sobre la incoación de expedientes, hayan sido iniciadas de oficio o a instancia de parte interesada.
 
-SECCIÓN HI
+SECCIÓN III
 
 DEL PROCEDIMIENTO DECISORIO ANTE EL CONSEJO DIRECTIVO DE LA COMISIÓN NACIONAL DE DEFENSA DE LA COMPETENCIA
 
@@ -534,9 +534,9 @@ El Consejo Directivo podrá también requerir la presencia en la audiencia de aq
 
 Artículo 49.- De la resolución del expediente. El Consejo Directivo, concluidos los debates y las actuaciones, dictará resolución en el plazo máximo de cuarenta y cinto (45) días hábiles.
 
-Párrafo L- Las resoluciones del Consejo Directivo tienen carácter ejecutorio, no obstante cualquier recurso y son susceptibles del recurso de reconsideración, a opción de la parte interesada, en los diez (10) días hábiles siguientes a la notificación de la resolución. Dicho recurso de reconsideración deberá ser decidido por el Consejo Directivo en los treinta (30) días hábiles siguientes de haberlo recibido. El vencimiento del plazo para recurrir en reconsideración o el conocimiento o decisión del recurso, pone fin a la vía administrativa.
+Párrafo I.- Las resoluciones del Consejo Directivo tienen carácter ejecutorio, no obstante cualquier recurso y son susceptibles del recurso de reconsideración, a opción de la parte interesada, en los diez (10) días hábiles siguientes a la notificación de la resolución. Dicho recurso de reconsideración deberá ser decidido por el Consejo Directivo en los treinta (30) días hábiles siguientes de haberlo recibido. El vencimiento del plazo para recurrir en reconsideración o el conocimiento o decisión del recurso, pone fin a la vía administrativa.
 
-Párrafo M.- El Consejo Directivo podrá, de oficio o a petición de parte, acordar la suspensión de los efectos del acto recurrido, en el caso de que su ejecución pudiera causar grave perjuicio al interesado, o si la impugnación se fundamenta en la nulidad absoluta del acto.
+Párrafo II.- El Consejo Directivo podrá, de oficio o a petición de parte, acordar la suspensión de los efectos del acto recurrido, en el caso de que su ejecución pudiera causar grave perjuicio al interesado, o si la impugnación se fundamenta en la nulidad absoluta del acto.
 
 Artículo 50.- Contenido de las resoluciones del Consejo Directivo. Todas las resoluciones del Consejo Directivo de la Comisión Nacional de Defensa de la Competencia deberán estar debidamente motivadas. Aquéllas dictadas para la solución de una denuncia o actuación de oficio instruida por el Director Ejecutivo, como mínimo deberán contener:
 
@@ -552,23 +552,23 @@ e) La orden de la cesación de las prácticas prohibidas por la ley, en un plazo
 
 f) El monto y el criterio de fijación de las multas aplicadas a los agentes económicos sancionados, si fuere el caso, de conformidad con los Artículos 61 y 62 de la presente ley;
 
-9) Las medidas ordenadas y obligaciones impuestas por la Comisión Nacional de Defensa de la Competencia contra el agente económico o persona sancionada, a los fines de corregir la distorsión en el mercado y restaurar la competencia;
+g) Las medidas ordenadas y obligaciones impuestas por la Comisión Nacional de Defensa de la Competencia contra el agente económico o persona sancionada, a los fines de corregir la distorsión en el mercado y restaurar la competencia;
 
 h) La orden de remoción de los efectos de las prácticas prohibidas contrarias a la competencia, en el caso de que aplique;
 
-1) El dispositivo de la resolución que deberá incluir la compensación de los gastos en que haya incurrido la parte gananciosa; y,
+i) El dispositivo de la resolución que deberá incluir la compensación de los gastos en que haya incurrido la parte gananciosa; y,
 
-1) La adopción de otras decisiones que la ley le faculte, en el caso de que aplique.
+j) La adopción de otras decisiones que la ley le faculte, en el caso de que aplique.
 
 Párrafo.- Las resoluciones sancionadoras del Consejo Directivo, una vez notificadas a los interesados, se publicarán en el portal de internet de la Comisión Nacional de Defensa de la Competencia. El Consejo Directivo podrá asimismo decidir la publicación de sus resoluciones no sancionadoras.
 
 CAPÍTULO II
 
-DE LAS ACCIONES ANTE EL TRIBUNAL SUPERIOR ADMINISTRATIVO Y DEL RECURSO DE CASACION
+DE LAS ACCIONES ANTE EL TRIBUNAL SUPERIOR ADMINISTRATIVO Y DEL RECURSO DE CASACIÓN
 
-Artículo 31.- Del Tribunal Superior Administrativo. Las decisiones dictadas por el Consejo Directivo de la Comisión Nacional de Defensa de la Competencia serán objeto de un recurso contencioso administrativo, conocidas en última instancia por el Tribunal Superior Administrativo, el cual tendrá las atribuciones previstas en esta ley y se regirá por el procedimiento establecido en la ley que instituye la Jurisdicción Contencioso- Administrativa.
+Artículo 51.- Del Tribunal Superior Administrativo. Las decisiones dictadas por el Consejo Directivo de la Comisión Nacional de Defensa de la Competencia serán objeto de un recurso contencioso administrativo, conocidas en última instancia por el Tribunal Superior Administrativo, el cual tendrá las atribuciones previstas en esta ley y se regirá por el procedimiento establecido en la ley que instituye la Jurisdicción Contencioso- Administrativa.
 
-Artículo 32.- Atribuciones del Tribunal Superior Administrativo en materias tratadas por esta ley. El Tribunal Superior Administrativo, sin perjuicio de las atribuciones que le son conferidas en otras leyes, tendrá las siguientes atribuciones:
+Artículo 52.- Atribuciones del Tribunal Superior Administrativo en materias tratadas por esta ley. El Tribunal Superior Administrativo, sin perjuicio de las atribuciones que le son conferidas en otras leyes, tendrá las siguientes atribuciones:
 
 a) Conocer y resolver en última instancia jurisdiccional los procesos relacionados con las materias objeto de la presente ley que hayan sido decididas por el Consejo Directivo de la Comisión Nacional de Defensa de la Competencia;
 
@@ -578,11 +578,11 @@ c) Disponer que el Procurador General Administrativo ejecute sentencias, con el 
 
 d) En general, conocer y resolver en última instancia acerca de las acciones previstas en esta ley, contra las cuales se hayan agotado los recursos contemplados en la misma.
 
-Artículo 353.- Del Procurador General Administrativo. El interés público estará representado ante el Tribunal Superior Administrativo por el Procurador General Administrativo, quien tendrá las facultades conferidas por la ley que instituye la Jurisdicción Contencioso Administrativa.
+Artículo 53.- Del Procurador General Administrativo. El interés público estará representado ante el Tribunal Superior Administrativo por el Procurador General Administrativo, quien tendrá las facultades conferidas por la ley que instituye la Jurisdicción Contencioso Administrativa.
 
 Artículo 54.- Del Recurso de Casación. Las sentencias del Tribunal Superior Administrativo se considerarán dictadas en última instancia y serán susceptibles del recurso de casación conforme las disposiciones establecidas para la materia civil y comercial por la Ley de Procedimiento de Casación, No.3726, del 29 de diciembre de 1953, y sus modificaciones, o por la que la sustituya.
 
-CAPÍTULO IH
+CAPÍTULO III
 
 DE LAS ACCIONES JUDICIALES DERIVADAS DE LOS ACTOS DE COMPETENCIA DESLEAL
 
@@ -596,9 +596,9 @@ c) Acción en reparación de los daños y perjuicios ocasionados por el acto, si
 
 Párrafo L- La parte demandante podrá, mediante una misma instancia, incoar varias de las acciones anteriormente previstas.
 
-Párrafo H.- Cualquier persona que participe en el mercado, cuyos intereses económicos resulten directamente perjudicados o amenazados por el acto de competencia desleal, está legitimada para el ejercicio de las acciones previstas anteriormente.
+Párrafo II.- Cualquier persona que participe en el mercado, cuyos intereses económicos resulten directamente perjudicados o amenazados por el acto de competencia desleal, está legitimada para el ejercicio de las acciones previstas anteriormente.
 
-Párrafo TIIL- Las acciones previstas en el presente artículo podrán ejercitarse contra 77- cualquier persona que haya realizado u ordenado el acto de competencia desleal o haya comprobadamente cooperado a su realización.
+Párrafo III.- Las acciones previstas en el presente artículo podrán ejercitarse contra cualquier persona que haya realizado u ordenado el acto de competencia desleal o haya comprobadamente cooperado a su realización.
 
 CAPÍTULO IV
 
@@ -624,21 +624,21 @@ a) Por haber incurrido en las prácticas contempladas en el Artículo 5, Incisos
 
 b) Por haber incurrido en las prácticas establecidas en el Artículo 5, Inciso b), los actores de esta violación, deberán pagar unas multas mínimas equivalentes a 200 veces el salario mínimo y máximas equivalentes a 3000 veces el salario mínimo;
 
-c) Por haber incurrido en las prácticas enumeradas en el Artículo 6, multas mínimas equivalentes de 30 veces el salario mínimo a un máximo de 3000 veces el salario mínimo, y,
+c) Por haber incurrido en las prácticas enumeradas en el Artículo 6, multas mínimas equivalentes de 30 veces el salario mínimo a un máximo de 3000 veces el salario mínimo; y,
 
 d) Por haber proporcionado información falsa a la Comisión, multa equivalente a un mínimo de 50 veces el salario mínimo y máxima equivalente a 200 veces el salario mínimo.
 
 Párrafo L- Las personas naturales que participen directamente, como cómplices o encubridores en las prácticas antes enumeradas, en su carácter personal y de funcionarios; o actuando en representación de persona jurídica, serán castigadas conforme lo establecido en el Código Procesal Penal de la República Dominicana.
 
-Párrafo M.- En caso de reincidencia, se podrá imponer una multa adicional hasta por el doble de la que corresponda.
+Párrafo II.- En caso de reincidencia, se podrá imponer una multa adicional hasta por el doble de la que corresponda.
 
-Párrafo TIIL- El pago de la sanción no implica la convalidación de la situación irregular, debiendo el infractor cesar de inmediato los actos que dieron lugar a la sanción.
+Párrafo III.- El pago de la sanción no implica la convalidación de la situación irregular, debiendo el infractor cesar de inmediato los actos que dieron lugar a la sanción.
 
 Párrafo IV.- El monto de estas sanciones podrá ser aumentado mensualmente, en un tres (3%) por ciento del monto original, cada vez, si en el plazo previsto para su pago no hubieren sido canceladas por el agente incumplidor.
 
 Párrafo V.- Los acuerdos anticompetitivos y prácticas concertadas sancionadas por esta ley no producirán efectos jurídicos y las obligaciones que emanen de los mismos serán nulas de pleno derecho.
 
-Párrafo VÍI- Se entenderá como salario mínimo el salario mínimo oficial aplicable al sector de actividad a que corresponda la empresa o persona sujeta a la violación de que se trate.
+Párrafo VI.- Se entenderá como salario mínimo el salario mínimo oficial aplicable al sector de actividad a que corresponda la empresa o persona sujeta a la violación de que se trate.
 
 Artículo 62.- Criterios para imposición de sanciones. La Comisión Nacional de Defensa de la Competencia, para determinar la gravedad de la infracción e imponer sanciones, utilizará los siguientes criterios:
 
@@ -652,9 +652,9 @@ d) La premeditación e intencionalidad;
 
 e) La participación del agente económico en el mercado y capacidad económica, así como el tamaño de los mercados afectados;
 
-f) El tiempo que ha durado el acuerdo, práctica o conducta prohibida, y,
+f) El tiempo que ha durado el acuerdo, práctica o conducta prohibida; y,
 
-9) Reincidencia y antecedentes del infractor.
+g) Reincidencia y antecedentes del infractor.
 
 Artículo 63.- De los daños y perjuicios causados. Los agentes económicos que hayan demostrado durante el procedimiento administrativo sancionador de una conducta restrictiva de la competencia, haber sufrido daños y perjuicios por causa de la misma, podrán deducir su acción por la vía judicial, para obtener la indemnización correspondiente.
 
@@ -686,12 +686,12 @@ Párrafo.- Cualquier otra dependencia administrativa que fuera creada en el futu
 
 Artículo 70.- Derogación. La presente ley deroga y sustituye cualquier otra legislación que le sea contraria, con excepción de lo dispuesto por legislaciones sectoriales en materia de competencia, en consonancia con lo establecido en el Artículo 19 de esta ley.
 
-DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los cuatro (4) días del mes de septiembre del año dos mil siete (2007); años 164 de la Independencia y 145 de la Restauración. Julio César Valentín Jiminián Presidente María Cleofía Sánchez Lora Teodoro Ursino Reyes Secretaria Secretario -S1-
+DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los cuatro (4) días del mes de septiembre del año dos mil siete (2007); años 164 de la Independencia y 145 de la Restauración. Julio César Valentín Jiminián Presidente María Cleofia Sánchez Lora Teodoro Ursino Reyes Secretaria Secretario
 
-DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los once (11) días del mes de diciembre del año dos mil siete (2007), años 164 de la Independencia y 145 de la Restauración. Reinaldo Pared Pérez Presidente Rubén Darío Cruz Ubiera Dionis Alfonso Sánchez Carrasco Secretario Secretario LEONEL FERNÁNDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
+DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los once (11) días del mes de diciembre del año dos mil siete (2007); años 164 de la Independencia y 145 de la Restauración. Reinaldo Pared Pérez Presidente Rubén Darío Cruz Ubiera Dionis Alfonso Sánchez Carrasco Secretario Secretario LEONEL FERNÁNDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
 
 PROMULGO la presente Ley y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 
-DADA en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los dieciséis (16) días del mes de enero del año dos mil ocho (2008); años 164 de la Independencia y 143 de la Restauración.
+DADA en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los dieciséis (16) días del mes de enero del año dos mil ocho (2008); años 164 de la Independencia y 145 de la Restauración.
 
 LEONEL FERNÁNDEZ

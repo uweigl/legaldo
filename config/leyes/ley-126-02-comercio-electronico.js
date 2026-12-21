@@ -129,5 +129,5 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Circular SB 005-15 (cita la Ley 126-02 del 4 de septiembre de 2002, PDF)', url: 'https://www.sb.gob.do/media/cvtlpqzc/circular-sb-no-005-15.pdf' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/126-02.pdf', fetched: '2026-12-20', ocr: true },
+  fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/126-02.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

@@ -33,7 +33,7 @@ module.exports = {
   ],
   duties: [
     { es: 'Reclame primero a su compañía, dentro de los tres meses del problema, y pida el número del reclamo.', en: 'Complain to your company first, within three months of the problem, and ask for the complaint number.' },
-    { es: 'Si no le resuelven, tiene 45 días para llevar el caso al INDOTEL; si se le pasa, pierde ese paso.', en: 'If it isn’t solved, you have 45 days to take the case to INDOTEL; if you miss it, you lose that step.' },
+    { es: 'Si no le resuelven, tiene 45 días para llevar el caso al INDOTEL, desde que la compañía le contesta o se le vence su plazo; si se le pasa, pierde ese paso.', en: 'If it isn’t solved, you have 45 days to take the case to INDOTEL, from when the company answers or its deadline runs out; if you miss it, you lose that step.' },
     { es: 'Siga pagando lo que no está en el reclamo y lo que consuma después, o le pueden cobrar mora.', en: 'Keep paying what is not in dispute and what you use afterwards, or you can be charged late fees.' },
     { es: 'No use el teléfono ni el internet para cometer delitos o estorbar a la justicia: la ley lo prohíbe.', en: 'Don’t use phone or internet to commit crimes or obstruct justice: the law forbids it.' },
   ],
@@ -76,8 +76,8 @@ module.exports = {
     {
       h: { es: '¿Cómo reclamo una factura o un mal servicio?', en: 'How do I dispute a bill or poor service?' },
       p: {
-        es: 'Paso 1: reclame a su compañía, en persona, por teléfono o como ella lo ofrezca, dentro de los tres meses. Para una factura, se cuenta desde la fecha límite de pago. Pida el número del reclamo y el nombre de quien lo atendió.\n\nPaso 2: la compañía tiene quince días para contestar si es de factura, y siete si es otra cosa.\n\nPaso 3: si no contesta o no le resuelve, tiene 45 días para llevar el caso al INDOTEL. El INDOTEL trata de que se pongan de acuerdo; si no, el caso va a sus Cuerpos Colegiados, que deciden.\n\nMientras reclama, no le pueden cortar el servicio por lo que está en reclamo ni negarse a recibirle la queja.',
-        en: 'Step 1: complain to your company, in person, by phone or as it offers, within three months. For a bill, this runs from the payment due date. Ask for the complaint number and the name of who served you.\n\nStep 2: the company has fifteen days to answer about a bill, and seven for anything else.\n\nStep 3: if it does not answer or fix it, you have 45 days to take the case to INDOTEL. INDOTEL tries to bring both sides to agreement; if not, the case goes to its Cuerpos Colegiados (decision panels), which decide.\n\nWhile you complain, they cannot cut your service over the disputed amount or refuse to take your complaint.',
+        es: 'Paso 1: reclame a su compañía, en persona, por teléfono o como ella lo ofrezca, dentro de los tres meses. Para una factura, se cuenta desde la fecha límite de pago. Pida el número del reclamo y el nombre de quien lo atendió.\n\nPaso 2: la compañía tiene quince días para contestar si es de factura, y siete si es otra cosa. Son días corridos, contando sábados y domingos.\n\nPaso 3: si no contesta o no le resuelve, tiene 45 días corridos para llevar el caso al INDOTEL. Se cuentan desde que la compañía le contesta o desde que se le vence su plazo. El INDOTEL trata de que se pongan de acuerdo; si no, el caso va a sus Cuerpos Colegiados, que deciden.\n\nMientras reclama, no le pueden cortar el servicio por lo que está en reclamo ni negarse a recibirle la queja.',
+        en: 'Step 1: complain to your company, in person, by phone or as it offers, within three months. For a bill, this runs from the payment due date. Ask for the complaint number and the name of who served you.\n\nStep 2: the company has fifteen days to answer about a bill, and seven for anything else. These are calendar days, weekends included.\n\nStep 3: if it does not answer or fix it, you have 45 calendar days to take the case to INDOTEL. They run from when the company answers or from when its deadline runs out. INDOTEL tries to bring both sides to agreement; if not, the case goes to its Cuerpos Colegiados (decision panels), which decide.\n\nWhile you complain, they cannot cut your service over the disputed amount or refuse to take your complaint.',
       },
     },
   ],
@@ -124,7 +124,7 @@ module.exports = {
     },
     {
       q: { es: '¿Cuánto tiempo tengo para reclamar?', en: 'How long do I have to complain?' },
-      a: { es: 'Tres meses desde el problema; en facturas, desde la fecha límite de pago. Si alguien usó su identidad para contratar un servicio, puede reclamar cuando se entere, sin ese plazo.', en: 'Three months from the problem; for bills, from the payment due date. If someone used your identity to sign up for a service, you can complain when you find out, without that limit.' },
+      a: { es: 'Tres meses desde el problema; en un servicio que falla, desde que usted se da cuenta; en facturas, desde la fecha límite de pago. Si alguien usó su identidad para contratar un servicio, puede reclamar cuando se entere, sin ese plazo.', en: 'Three months from the problem; for a faulty service, from when you notice it; for bills, from the payment due date. If someone used your identity to sign up for a service, you can complain when you find out, without that limit.' },
     },
   ],
   services: ['servicios-publicos', 'consumidor', 'telecom-energia'],
@@ -134,6 +134,8 @@ module.exports = {
     { name: 'INDOTEL: Ley General de Telecomunicaciones núm. 153-98, edición con notas (PDF)', url: 'https://indotel.gob.do/wp-content/uploads/2022/10/ley-general-de-telecomunicaciones-153-98-d.pdf' },
     { name: 'INDOTEL: Resolución 062-17, Reglamento sobre los derechos y obligaciones de los usuarios y prestadoras (PDF)', url: 'https://indotel.gob.do/wp-content/uploads/2022/10/res-062-17-reglamento-de-los-derechos-y-obligaciones-1.pdf' },
     { name: 'INDOTEL: Resolución 091-2020, Reglamento para la solución de controversias entre usuarios y prestadoras (PDF)', url: 'https://indotel.gob.do/wp-content/uploads/2022/10/reglamento-para-la-solucion-de-controversias-entre-los-usuarios-y-las-prestadoras-de-servicios-publicos-de-telecomunicaciones-resolucion-num-091-2020.pdf' },
+    { name: 'INDOTEL: Reglamentos (lista los reglamentos de las resoluciones 062-17 y 091-2020)', url: 'https://indotel.gob.do/transparencia/documentos/reglamentos/' },
+    { name: 'INDOTEL: Preguntas frecuentes del usuario (plazos de 3 meses, 15 y 7 días, y 45 días)', url: 'https://indotel.gob.do/dau/preguntas-frecuentes-del-usuario/' },
     { name: 'Acento: Indotel abre proceso de reforma de la Ley General de Telecomunicaciones 153-98 (15 de junio de 2025)', url: 'https://acento.com.do/actualidad/indotel-abre-proceso-de-reforma-de-ley-general-de-telecomunicaciones-153-98-para-responder-retos-del-siglo-xxi-9511211.html' },
   ],
   checked: '2026-12-20',

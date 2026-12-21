@@ -50,9 +50,11 @@ function script(l, lang = 'es') {
   say('intro', named ? sum : `${title(l, lang)}. ${sum}`, T(lang, 'El cuadro de la ley', 'The law’s picture', 'Das Bild des Gesetzes'));
   if (faq) say('answer', pick(faq.a, lang), T(lang, 'La respuesta, en letras grandes', 'The answer, in large letters', 'Die Antwort, in großer Schrift'));
   const rights = (l.rights || []).slice(0, 4), duties = (l.duties || []).slice(0, 3);
-  if (rights.length) say('gives-title', T(lang, 'Lo que la ley le da:', 'What the law gives you:', 'Was Ihnen das Gesetz gibt:'), T(lang, 'Título en verde', 'Title in green', 'Titel in Grün'));
+  // a repealed law no longer gives or asks anything: its lines say what applies now
+  const gone = l.status && l.status.code === 'derogada';
+  if (rights.length) say('gives-title', gone ? T(lang, 'Lo que hay que saber:', 'What to know:', 'Was Sie wissen sollten:') : T(lang, 'Lo que la ley le da:', 'What the law gives you:', 'Was Ihnen das Gesetz gibt:'), T(lang, 'Título en verde', 'Title in green', 'Titel in Grün'));
   rights.forEach((x) => say('gives', pick(x, lang), T(lang, 'Una escena de la vida diaria', 'A scene from daily life', 'Eine Szene aus dem Alltag')));
-  if (duties.length) say('asks-title', T(lang, 'Y lo que le pide:', 'And what it asks of you:', 'Und was es von Ihnen verlangt:'), T(lang, 'Título en dorado', 'Title in gold', 'Titel in Gold'));
+  if (duties.length) say('asks-title', gone ? T(lang, 'Y lo que le toca hacer:', 'And what to do:', 'Und was Sie tun sollten:') : T(lang, 'Y lo que le pide:', 'And what it asks of you:', 'Und was es von Ihnen verlangt:'), T(lang, 'Título en dorado', 'Title in gold', 'Titel in Gold'));
   duties.forEach((x) => say('asks', pick(x, lang), T(lang, 'Una escena de la vida diaria', 'A scene from daily life', 'Eine Szene aus dem Alltag')));
   if (l.story) say('story', pick(l.story, lang), T(lang, 'La historia, contada con dibujos', 'The story, told in drawings', 'Die Geschichte, in Bildern erzählt'));
   if (l.joke) say('joke', pick(l.joke, lang), T(lang, 'Leo se ríe', 'Leo laughs', 'Leo lacht'));

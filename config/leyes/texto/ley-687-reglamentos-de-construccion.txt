@@ -1,12 +1,12 @@
-Ley No. 687, que crea un sistema de elaboración de reglamentos técnicos para preparación y ejecución relativos a la ingenierfa, la arquitectura y ramas afines. G. 0.No. 9593 del 30 de julio de 1982
+Ley No. 687, que crea un sistema de elaboración de reglamentos técnicos para preparación y ejecución relativos a la ingeniería, la arquitectura y ramas afines. G. 0.No. 9593 del 30 de julio de 1982
 
 EL CONGRESO NACIONAL En Nombre de la Republica
 
 NUMERO: 687
 
-CONSIDERANDO: Que el Estado debe velar para que las instituciones estatales con atribuciones en materia de formulación de proyectos de ingeniería, arquitectura y ramas afines, ast como en materia de construcción de obras de transporte y edificaciones, e igualmente las personas del sector privado que realicen obras de esta naturaleza, lleven a cabo las mismas según un sistema de reglamentaciones técnicas que garanticen la seguridad de la estructuras, los requisitos de habitabilidad, la preservación de la ecología y demás normas relativas a las obras de transporte y edificaciones;
+CONSIDERANDO: Que el Estado debe velar para que las instituciones estatales con atribuciones en materia de formulación de proyectos de ingeniería, arquitectura y ramas afines, así como en materia de construcción de obras de transporte y edificaciones, e igualmente las personas del sector privado que realicen obras de esta naturaleza, lleven a cabo las mismas según un sistema de reglamentaciones técnicas que garanticen la seguridad de la estructuras, los requisitos de habitabilidad, la preservación de la ecología y demás normas relativas a las obras de transporte y edificaciones;
 
-CONSIDERANDO: Que el Estado debe definir una politica de reglamentacion acorde a la tecnología que modernam ente rige las disciplinas de la ingenieria, la arquitectura y ramas afines, y que es de vital importancia la creación de un sistema de reglamentación que contemple la elaboración y control de los proyectos relativos a la ingeniería, la arquitectura y ramas afines;
+CONSIDERANDO: Que el Estado debe definir una politica de reglamentacion acorde a la tecnología que modernamente rige las disciplinas de la ingenieria, la arquitectura y ramas afines, y que es de vital importancia la creación de un sistema de reglamentación que contemple la elaboración y control de los proyectos relativos a la ingeniería, la arquitectura y ramas afines;
 
 HA DADO LA SIGUIENTE LEY:
 
@@ -58,7 +58,7 @@ c) La aprobacion por la Comision Nacional de Reglamentos Técnicos de Ingenierí
 
 d) La expedicion por el Poder Ejecutivo.
 
-CAPITULO Il DE LA COMISION NACIONAL DE REGLAMENTOS TECNICOS DE INGENIERIA, ARQUITECTURA Y RAMAS AFINES
+CAPITULO II DE LA COMISION NACIONAL DE REGLAMENTOS TECNICOS DE INGENIERIA, ARQUITECTURA Y RAMAS AFINES
 
 Art. 7.— La Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines, queda integrada de la manera siguiente:
 
@@ -84,21 +84,21 @@ j) El Administrador General de la Corporacion Dominicana de Electricidad;
 
 k) El Gerente General del Banco Nacional de la Vivienda;
 
-1) El Presidente del Colegio Dominicano de Ingenieros, Arquítectos y Agrimensores;
+l) El Presidente del Colegio Dominicano de Ingenieros, Arquítectos y Agrimensores;
 
 m) El Presidente de la Asociación de Bancos Hipotecarios;
 
-n)El Presidente del Instituto Dominicano del Cemento y del Concreto;
+n) El Presidente del Instituto Dominicano del Cemento y del Concreto;
 
-ñ)El Presidente de la Cámara Dominicana de la Construcción;
+ñ) El Presidente de la Cámara Dominicana de la Construcción;
 
-o)El Presidente de la Sociedad Dominicana de Sismología e Ingeniería.
+o) El Presidente de la Sociedad Dominicana de Sismología e Ingeniería.
 
 PARRAFO 1: En caso de ausencia del Secretario de Estado de Obras Públicas y Comunicaciones, hará de Presidente de la Comisión el Secretario de Estado de mayor edad entre los presentes en la sesión.
 
 PARRAFO Il: Los Miembros de esta Comisión pueden hacerse representar por un funcionario de su dependencia con alto nivel en esa área técnica, procurando que sea la misma persona durante el mayor tiempo posible, a fin de mantener la necesaria coherencia y uniformidad de criterio.
 
-PARRAPO Ill: El Titular o su representante son, en cada caso, portavoces de sus respectivas instituciones, y sus opiniones y/o actuaciones serán consideradas como la posicion oficial de la entidad que reptesente.
+PARRAFO III: El Titular o su representante son, en cada caso, portavoces de sus respectivas instituciones, y sus opiniones y/o actuaciones serán consideradas como la posicion oficial de la entidad que represente.
 
 PARRAFO IV: El Director General de Reglamentos y Sistemas fungirá como Secretario de la Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines, con derecho a voz pero no a voto. En caso de inasistencia de dicho Director General éste enviará un representante que lo sustituirá como Secretario.
 
@@ -122,7 +122,7 @@ d) Elaborar y modificar los procesimientos internos de estudio y adopción de lo
 
 e) Formar comités especializados, de acuerdo a los procedimientos internos, para resolver los conflictos derivados de la interpretación de los reglamentos técnicos por parte de los usua- rios O por parte de los organismos oficiales competentes. Dichos comités especializados estudiarán cada caso en particular y.rendirán un informe para conocimiento y decisión de la Comision Nacional de Reglamentos Tecnicos de Ingeniería, Arquitectura y Ramas Afines;
 
-f) Conocer y aprobar el proyecto de presupuesto anual'de !: Comision Nacional y de la Dirección General de Reglamentos y Sistemas, que debera presentar el Director General de esta última;
+f) Conocer y aprobar el proyecto de presupuesto anual de la Comision Nacional y de la Dirección General de Reglamentos y Sistemas, que debera presentar el Director General de esta última;
 
 g) Conocer y aprobar la memoria anual que deberá presentarle el Director General de Reglamentos y Sistemas;
 
@@ -134,9 +134,9 @@ j) Establecer consultas a traves de la Direccion General de Reglamentos y Sistem
 
 k) Aprobar la contratación de consultorías o asesorías externas de técnicos nacionales o extranjeros que el buen funcionamiento de la Dirección General de Reglamentos y Sistemas requieran; y
 
-1) Ejercer todas las demás funciones dentro del ambito de la reglamentación técnica relacionadas con la ingeniería, la arquitectura y ramas afines que no hayan sido especificamente mencionadas en esta Ley.
+l) Ejercer todas las demás funciones dentro del ambito de la reglamentación técnica relacionadas con la ingeniería, la arquitectura y ramas afines que no hayan sido especificamente mencionadas en esta Ley.
 
-CAPITULO IM
+CAPITULO III
 
 DE LA DIRECCIÓN GENERAL DE REGLAMENTOS Y SISTEMAS
 
@@ -172,7 +172,7 @@ a) Preparar proyectos de reglamentos técnicos de ingeniería, arquitectura y ra
 
 b) Estudiar y coordinar los diferentes anteproyectos técnicos que sean preparados por las instituciones o personas calificadas para tales fines; y
 
-2) Establecer consultas con los comités técnicos.
+c) Establecer consultas con los comités técnicos.
 
 Art. 13.— La Sección de Coordinación y Supervision de Aplicación de Reglamentos, tiene a su cargo:
 
@@ -194,11 +194,11 @@ DEL DIRECTOR GENERAL DE REGLAMENTOS Y SISTEMAS
 
 Art, 15.- El Director General es el titular de la Direccion General de Reglamentos y Sistemas, yse encarga de dirigir y controlar el funcionamiento de las secciones. Dicho Director tendrá, en especial, las funciones y atribuciones siguientes:
 
-a) Fungir como Secretario General de la Comisión Nacional de Reglamentos Tecnicos de Ingenierfa, Arquitectura y Ramas Afines;
+a) Fungir como Secretario General de la Comisión Nacional de Reglamentos Tecnicos de Ingeniería, Arquitectura y Ramas Afines;
 
 b) Integrar los comités tecnicos;
 
-c) Presentar los reglamentos técnicos a la Comisión Nacional de Reglamentos Técnicos de Ingenieria, Arquitectura y Ramas Afines, para su conocimiento, discusion'y aprobacion.
+c) Presentar los reglamentos técnicos a la Comisión Nacional de Reglamentos Técnicos de Ingenieria, Arquitectura y Ramas Afines, para su conocimiento, discusion y aprobacion.
 
 d) Establecer consultas con los miembros de los comités técnicos y con los organismos del Estado vinculados a dichos comités, a fin de que éstos ofrezcan un adecuado asesoramiento a la Comisión Nacional de Reglamentos Técnicos de Ingeniería, Arquitectura y Ramas Afines;
 
@@ -222,7 +222,7 @@ a) Que no se ajuste a las disposiciones establecias en los Reglamentos que expid
 
 b)Que no esté provista de la correspondiente autorización o licencia;
 
-€) Que no se encuentre bajo la vigilancia responsable de un director o encargado;
+c) Que no se encuentre bajo la vigilancia responsable de un director o encargado;
 
 d) Que no se ajuste al proyecto aprobado; y
 
@@ -230,7 +230,7 @@ e) Que de alguna forma se haya obstaculizado o impedido la inspección o cualqui
 
 Art. 18.— La Secretaría de Estado de Obras Publicas y Comunicaciones, a través de sus departamentos correspondientes, ordenará la clausura total o parcial de una obra, en los siguientes casos:
 
-a) Cuando se trate de una obra en ejecución que, a eonsecuencia de una de las violaciones señaladas en el artículo anterior, presente elementos que atenten contra la seguridad pública;
+a) Cuando se trate de una obra en ejecución que, a consecuencia de una de las violaciones señaladas en el artículo anterior, presente elementos que atenten contra la seguridad pública;
 
 b) Cuando se trate de una obra terminada que no se ajuste al proyecto aprobado o que, por darsele un uso diferente al autorizado, perjudique la seguridad o el ornato publico.
 
@@ -242,9 +242,9 @@ PARRAFO: Si la suspensión tuviera su causa en una de las irregularidades previs
 
 Art. 21.— La clausura de una obra podrá ser levantada por la Secretaría de Estado de Obras Públicas y Comunicaciones, en caso de que sea posible corregir los elementos que atenten contra la seguridad pública y después que se hayan ejecutado los trabajos de corrección en la forma y condiciones ordenadas por dicha Secretaría de Estado.
 
-El propietario de la obra deberá realizar estos trabajos en un plazo de ires (3) meses, a partir de la comunicación correspondiente, pudiendo solicitar una prorroga a la Secretaría de Estado de Obras Públicas y Comunicaciones cuando el caso así lo requiera.
+El propietario de la obra deberá realizar estos trabajos en un plazo de tres (3) meses, a partir de la comunicación correspondiente, pudiendo solicitar una prorroga a la Secretaría de Estado de Obras Públicas y Comunicaciones cuando el caso así lo requiera.
 
-Art 22.— En el caso de que la clausura no sea susceptible de ser levantada, así como cuando el propietario no ejecute los trala bajos de correccion en el plazo que se le ha otorgado, el tribunal ordenará la demolición de la obra en la medida en que ésta ha sido clausurada.
+Art 22.— En el caso de que la clausura no sea susceptible de ser levantada, así como cuando el propietario no ejecute los trabajos de correccion en el plazo que se le ha otorgado, el tribunal ordenará la demolición de la obra en la medida en que ésta ha sido clausurada.
 
 Después de ordenada la demolición de la obra, el propietario deberá proceder a la misma en un plazo de treinta (30) días, a partir de la notificación de la sentencia definitiva. En caso de que el propietario no obtempere a esta disposición, la Secretaría de Estado de Obras Públicas y Comunicaciones procederá a la demolición de la obra por cuenta de dicho propietario. Si éste no cubre los gastos, sus inmuebles quedan gravados con un privilegio en favor del Estado Dominicano, por el valor de dichos gastos, el cual será inscrito en el Registro de Títulos o en el Registro Civil y Conservaduría de Hipotecas correspondientes, con la sola presentación de un estado de los gastos de la demolicion.
 
@@ -258,7 +258,7 @@ DE LAS SANCIONES
 
 Art. 23.— Las infracciones a las disposiciones establecidas en esta Ley o en los Reglamentos que expida el Poder Ejecutivo serán condenadas a una multa del 3 al 6 por ciento del monto total de la obra, conforme a tasación hecha por la Secretaría de Estado de Obras Publicas y Comunicaciones, a través de sus departamentos correspondientes, o a prisión correccional de 10 días a 6 meses o a ambas penas a la vez, según la gravedad del caso.
 
-PARRAFO: Cuando no se haya obtenido la licencia, la sentencia condenará, ademas, a pagar el doble de los impuestos establecidos por la Ley, en la Colecturía de Rentas Internas o en la Tesorería Municipal correspondiente, que pondrá a disposición de los respectivos Ayuntamientos la parte de los impuestos a que tienen derecho de conformidad con el artículo 42 de Ja Ley No. 675 de 1944, modificado por la Ley No. 3509 de 1953 .
+PARRAFO: Cuando no se haya obtenido la licencia, la sentencia condenará, ademas, a pagar el doble de los impuestos establecidos por la Ley, en la Colecturía de Rentas Internas o en la Tesorería Municipal correspondiente, que pondrá a disposición de los respectivos Ayuntamientos la parte de los impuestos a que tienen derecho de conformidad con el artículo 42 de la Ley No. 675 de 1944, modificado por la Ley No. 3509 de 1953 .
 
 Art. 24.— Encaso de que las indicadas infracciones sean cometidas por personas morales, las penas de prisión correccional serán dispuestas y aplicadas a su presidente, a su administrador o al funcionario que fuere su representante legal.
 
@@ -266,11 +266,11 @@ Art. 25.— La aplicación de una pena no eximirá al infractor de la obligació
 
 Art. 26.— La Secretaría de Estado de Obras Publicas y Comunicaciones se encargará de someter, ante el Procurador Fiscal competente, a toda persona o entidad que viole las disposiciones establecidas en la presente Ley o en los Reglamentos que expida el Poder Ejecutivo.
 
-CAPITULO VI
+CAPITULO VII
 
 DISPOSICIONES GENERALES
 
-Art. 27.— Las erogaciones que conlleve el funcionamiento de la Comisión Nacional de Reglameutos Tecnicos de Ingeniería, Arquitectura y Ramas Afines y de la Dirección General de Reglamentos y Sistemas estarán consignadas en el presupuesto de la Secretaría de Estado de Obras Públicas y Comunicaciones.
+Art. 27.— Las erogaciones que conlleve el funcionamiento de la Comisión Nacional de Reglamentos Tecnicos de Ingeniería, Arquitectura y Ramas Afines y de la Dirección General de Reglamentos y Sistemas estarán consignadas en el presupuesto de la Secretaría de Estado de Obras Públicas y Comunicaciones.
 
 Art. 28.— Los reglamentos técnicos aprobados por la Comisión Nacional de Reglamentos Técnicos de Ingenieria, Arquitectura y Ramas Afines, serán sometidos al Poder Ejecutivo para su consideración y expedicion.
 
@@ -282,11 +282,11 @@ Art. 31.— Queda modificado, en su parte capital, el artículo 30 de la Ley No.
 
 “Art. 30.— Corresponde al Síndico del Distrito Nacional, a los Síndicos Municipales y a los Jefes de Distritos Municipales declarar, en sus respectivas jurisdicciones, cuando un edificio terminado constituye un Peligro Público, un Estorbo Publico o es Lesivo al Ornato. Esta declaración irá acompañada de la colocación, en lugar visible del edificio, de un cartel o letrero que exprese tal circunstancia.”
 
-Art. 32.— La presente Ley deroga el Capitulo 1V, con excepción del articulo 42, modificado por la Ley No. 3509, de 1953; el Capitulo V y el Capitulo VI, con excepción de los artículos 107, 108 y 111, con sus modificaciones, todos de la Ley No. 675, sobre Urbanizaciones, Ornato Público y Construcciones, de 1944, asi como cualquier otra ley o parte de Ley que le sea contraria.
+Art. 32.— La presente Ley deroga el Capitulo IV, con excepción del articulo 42, modificado por la Ley No. 3509, de 1953; el Capitulo V y el Capitulo VI, con excepción de los artículos 107, 108 y 111, con sus modificaciones, todos de la Ley No. 675, sobre Urbanizaciones, Ornato Público y Construcciones, de 1944, asi como cualquier otra ley o parte de Ley que le sea contraria.
 
 Art. 33.— A partir de la publicacion de la presente Ley, la Ley No. 675, sobre Urbanizaciones, Ornato Público y Construcciones, de 1944, se denominará “LEY SOBRE URBANIZA- CIONES Y ORNATO PUBLICO.”
 
-DADA en la Sala de Sesiones de la Camara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintitres días del mes de junio del año mil novecientos ochenta y dos; años 1390. de le Independencia y 1190. de la Restauración.
+DADA en la Sala de Sesiones de la Camara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintitres días del mes de junio del año mil novecientos ochenta y dos; años 139o. de le Independencia y 119o. de la Restauración.
 
 Hatuey De Camps, Presidente.
 
@@ -294,7 +294,7 @@ Julio Cesar Pichirilo Agesta, Secretario Ad-Hoc.
 
 José A. Ledesma G., Secretario.
 
-DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintiun dias del mes de julio del año mil novecientos ochentidos; años 1390. de la Independencia y 1190. de la Restauración.
+DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintiun dias del mes de julio del año mil novecientos ochentidos; años 139o. de la Independencia y 119o. de la Restauración.
 
 Helvio A. Rodríguez, Presidente.
 
@@ -308,6 +308,6 @@ En ejercicio de las atribuciones que me confiere el artículo 55 de la Constituc
 
 PROMULGO la presente Ley, y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 
-DADA en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintisiete (27) dias del mes de julio del año mil novecientos ochenta y dos, años 1390. de la Independencia y 1190. de la Restauración.
+DADA en Santo Domingo de Guzmán, Distrito Nacional, Capital de la Republica Dominicana, a los veintisiete (27) dias del mes de julio del año mil novecientos ochenta y dos, años 139o. de la Independencia y 119o. de la Restauración.
 
 JACOBO MAJLUTA

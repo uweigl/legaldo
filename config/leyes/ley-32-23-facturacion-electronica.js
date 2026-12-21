@@ -1,6 +1,6 @@
-// Ley núm. 32-23 de Facturación Electrónica de la República Dominicana. The articles were read in the bill as the Senate
-// approved it (actas 0147 of 13-12-2022 and 0151 of 10-01-2023, Senate archive); the date of the law and its
-// regulation come from the DGII's own annual reports (2023, 2024), kept in the Senate archive. Sources at the end.
+// Ley núm. 32-23 de Facturación Electrónica de la República Dominicana. The articles were read in the promulgated text,
+// Gaceta Oficial núm. 11107 of 17 May 2023 (Biblioteca del Congreso, 2023 volume, PDF pages 1577–1597); the bill's
+// path comes from the Senate's actas, the regulation from the DGII's annual report 2024. Sources at the end.
 module.exports = {
   id: 'ley-32-23-facturacion-electronica',
   number: '32-23',
@@ -8,7 +8,7 @@ module.exports = {
   short: { es: 'Ley de Facturación Electrónica', en: 'Electronic Invoicing Law', de: 'Gesetz über die elektronische Rechnung' },
   official: 'Ley núm. 32-23 de Facturación Electrónica de la República Dominicana',
   date: '2023-05-16',
-  gaceta: null,
+  gaceta: 'G. O. núm. 11107',
   status: {
     code: 'vigente',
     note: {
@@ -23,11 +23,11 @@ module.exports = {
     de: 'Die Ley 32-23 einfach erklärt: was die elektronische Rechnung (e-CF) ist, wer sie nutzen muss, das Gratis-Rechnungsprogramm der DGII, Fristen und Anreize.',
   },
   intro: {
-    es: 'La factura de papel con su NCF se está despidiendo. La Ley 32-23, de mayo de 2023, dice que toda persona o empresa que vende bienes o servicios en el país tiene que dar factura electrónica, llamada e-CF. La ley dio plazos por tamaño del negocio, y la DGII tiene una herramienta gratis para los pequeños.',
-    en: 'The paper invoice with its NCF is on its way out. Law 32-23, of May 2023, says every person or company that sells goods or services in the country must issue an electronic invoice, called an e-CF. The law set deadlines by business size, and the DGII has a free tool for small businesses.',
+    es: 'La factura de papel con su NCF se está despidiendo. La Ley 32-23, de mayo de 2023, dice que toda persona o empresa que vende bienes o servicios en el país tiene que dar factura electrónica, llamada e-CF. La ley dio plazos por tamaño del negocio, y la DGII tiene una herramienta gratis para quien cumple sus condiciones.',
+    en: 'The paper invoice with its NCF is on its way out. Law 32-23, of May 2023, says every person or company that sells goods or services in the country must issue an electronic invoice, called an e-CF. The law set deadlines by business size, and the DGII has a free tool for those who meet its conditions.',
   },
   rights: [
-    { es: 'Si su negocio es pequeño y cumple las condiciones, puede facturar gratis con el facturador de la DGII.', en: 'If your business is small and meets the conditions, you can invoice for free with the DGII\'s tool.', de: 'Wenn Ihr Unternehmen klein ist und die Bedingungen erfüllt, können Sie mit dem Programm der DGII kostenlos Rechnungen ausstellen.' },
+    { es: 'Si su negocio cumple las condiciones de la DGII, puede facturar gratis con el facturador de la DGII.', en: 'If your business meets the DGII\'s conditions, you can invoice for free with the DGII\'s tool.', de: 'Wenn Ihr Unternehmen die Bedingungen der DGII erfüllt, können Sie mit dem Programm der DGII kostenlos Rechnungen ausstellen.' },
     { es: 'Puede elegir cómo facturar: con su propio sistema, con un proveedor autorizado o con la herramienta gratis de la DGII.', en: 'You can choose how to invoice: with your own system, with an authorised provider or with the DGII\'s free tool.' },
     { es: 'La factura electrónica vale igual que la de papel ante la ley.', en: 'An electronic invoice is as legally valid as a paper one.' },
     { es: 'Si su cliente no factura en electrónico, usted le puede dar una copia impresa de la factura.', en: 'If your customer does not use e-invoicing, you can give them a printed copy of the invoice.' },
@@ -51,8 +51,8 @@ module.exports = {
     {
       h: { es: '¿Quién tiene que usarla?', en: 'Who must use it?' },
       p: {
-        es: 'Toda persona o empresa del país que vende bienes o servicios, sea privada o del Estado. Desde la tienda grande hasta el colmado y el técnico que cobra por su trabajo.\n\nLa factura de papel queda solo para casos de emergencia, por ejemplo cuando se cae el sistema. La DGII dice qué hacer en cada caso.\n\nQuedan fuera las ventas que hoy no llevan comprobante fiscal.',
-        en: 'Every person or company in the country that sells goods or services, private or public. From the big store to the colmado and the repairman who charges for his work.\n\nPaper invoices remain only for emergencies, for example when the system is down. The DGII says what to do in each case.\n\nSales that do not carry a fiscal receipt today are left out.',
+        es: 'Toda persona o empresa del país que vende o entrega bienes o servicios, cobrando o gratis, sea privada o del Estado. Desde la tienda grande hasta el colmado y el técnico que cobra por su trabajo.\n\nLa factura de papel queda solo para casos de emergencia, por ejemplo cuando se cae el sistema. La DGII dice qué hacer en cada caso.\n\nQuedan fuera las ventas que hoy no llevan comprobante fiscal.',
+        en: 'Every person or company in the country that sells or hands over goods or services, paid or free, private or public. From the big store to the colmado and the repairman who charges for his work.\n\nPaper invoices remain only for emergencies, for example when the system is down. The DGII says what to do in each case.\n\nSales that do not carry a fiscal receipt today are left out.',
       },
     },
     {
@@ -65,29 +65,29 @@ module.exports = {
     {
       h: { es: 'Tres maneras de facturar', en: 'Three ways to invoice' },
       p: {
-        es: 'Usted escoge una:\n\nUno, con su propio sistema, si lo tiene y la DGII lo certifica.\n\nDos, con un proveedor de facturación electrónica autorizado, que le da el programa.\n\nTres, con el facturador gratuito de la DGII, para quien cumple sus condiciones. Es la opción pensada para el negocio pequeño.\n\nEn todos los casos hace falta la autorización de la DGII y un certificado digital, que es como su firma en computadora. Lo da una entidad autorizada por el INDOTEL.',
-        en: 'You choose one:\n\nOne, with your own system, if you have one and the DGII certifies it.\n\nTwo, with an authorised e-invoicing provider, who gives you the software.\n\nThree, with the DGII\'s free invoicing tool, for those who meet its conditions. This is the option meant for small businesses.\n\nIn every case you need DGII authorisation and a digital certificate, which is like your signature on the computer. It is issued by an entity authorised by INDOTEL.',
+        es: 'Usted escoge una:\n\nUno, con su propio sistema, si lo tiene y la DGII lo autoriza.\n\nDos, con un proveedor de facturación electrónica certificado, que le da el programa.\n\nTres, con el facturador gratuito de la DGII, para quien cumple las condiciones que la DGII fija.\n\nEn todos los casos hace falta la autorización de la DGII y un certificado digital, que es como su firma en computadora. Lo da una entidad autorizada por el INDOTEL.',
+        en: 'You choose one:\n\nOne, with your own system, if you have one and the DGII authorises it.\n\nTwo, with a certified e-invoicing provider, who gives you the software.\n\nThree, with the DGII\'s free invoicing tool, for those who meet the conditions the DGII sets.\n\nIn every case you need DGII authorisation and a digital certificate, which is like your signature on the computer. It is issued by an entity authorised by INDOTEL.',
       },
     },
     {
       h: { es: 'Lo que tiene que hacer cada día', en: 'What to do every day' },
       p: {
-        es: 'Firme y envíe cada factura. La DGII le contesta si la acepta, la rechaza, la acepta con condiciones o si todavía la está revisando.\n\nUna factura firmada y enviada ya no se toca. Si se equivocó, haga una nota de crédito o de débito.\n\nSi su cliente no factura en electrónico, usted manda la factura a la DGII y le da al cliente una copia impresa.\n\nQuien da facturas electrónicas también las recibe. Acepte las de sus suplidores y guárdelas todas.',
-        en: 'Sign and send each invoice. The DGII tells you whether it accepts it, rejects it, accepts it with conditions or is still checking it.\n\nAn invoice signed and sent can no longer be touched. If you made a mistake, issue a credit or debit note.\n\nIf your customer does not use e-invoicing, you send the invoice to the DGII and give the customer a printed copy.\n\nWhoever issues electronic invoices also receives them. Accept your suppliers\' invoices and keep them all.',
+        es: 'Firme y envíe cada factura. La DGII le contesta si la acepta, la rechaza, la acepta con condiciones o si todavía la está revisando.\n\nUna factura firmada y enviada ya no se toca. Si se equivocó, haga una nota de crédito o de débito.\n\nSi su cliente no factura en electrónico, usted manda la factura a la DGII y le da al cliente una copia impresa.\n\nQuien da facturas electrónicas también las recibe. Reciba las de sus suplidores, diga a la DGII y al suplidor si las acepta o las rechaza, y guárdelas todas.',
+        en: 'Sign and send each invoice. The DGII tells you whether it accepts it, rejects it, accepts it with conditions or is still checking it.\n\nAn invoice signed and sent can no longer be touched. If you made a mistake, issue a credit or debit note.\n\nIf your customer does not use e-invoicing, you send the invoice to the DGII and give the customer a printed copy.\n\nWhoever issues electronic invoices also receives them. Receive your suppliers\' invoices, tell the DGII and the supplier whether you accept or reject them, and keep them all.',
       },
     },
     {
       h: { es: 'Las ayudas para entrar', en: 'Incentives to join' },
       p: {
-        es: 'La ley premia a quien entra antes de su plazo. Las mipymes autorizadas en ese tiempo voluntario reciben un crédito para pagar impuestos: anticipos, ITBIS, impuesto sobre la renta o sobre los activos.\n\nEl monto va por tamaño. 300,000 pesos para las mipymes grandes, 200,000 para las medianas, 75,000 para las pequeñas y 25,000 para las micro y no clasificadas.\n\nQuien usa el facturador gratuito no recibe el crédito de los grandes contribuyentes. Y quien vende al Estado con factura electrónica no sufre la retención del 5 % del impuesto sobre la renta.',
-        en: 'The law rewards those who join before their deadline. Small businesses authorised in that voluntary period get a credit to pay taxes: advance payments, ITBIS, income tax or asset tax.\n\nThe amount depends on size. 300,000 pesos for large small businesses, 200,000 for medium, 75,000 for small and 25,000 for micro and unclassified.\n\nUsers of the free tool do not get the large taxpayers\' credit. And whoever sells to the State with electronic invoices is not subject to the 5% income tax withholding.',
+        es: 'La ley premia a quien entra antes de su plazo. Las mipymes autorizadas en ese tiempo voluntario reciben un crédito para pagar impuestos: anticipos, ITBIS, impuesto sobre la renta o sobre los activos.\n\nEl monto va por tamaño. 300,000 pesos para las mipymes grandes, 200,000 para las medianas, 75,000 para las pequeñas y 25,000 para las micro y no clasificadas.\n\nLos grandes contribuyentes nacionales tienen otro crédito, de hasta 2 millones de pesos, por lo que gastaron para entrar. Quien usa el facturador gratuito no lo recibe. Y quien vende al Estado con factura electrónica no sufre la retención del 5 % del impuesto sobre la renta.',
+        en: 'The law rewards those who join before their deadline. Small businesses authorised in that voluntary period get a credit to pay taxes: advance payments, ITBIS, income tax or asset tax.\n\nThe amount depends on size. 300,000 pesos for large small businesses, 200,000 for medium, 75,000 for small and 25,000 for micro and unclassified.\n\nLarge national taxpayers have another credit, of up to 2 million pesos, for what they spent to join. Users of the free tool do not get it. And whoever sells to the State with electronic invoices is not subject to the 5% income tax withholding.',
       },
     },
     {
       h: { es: 'Las faltas y los delitos', en: 'Offences and crimes' },
       p: {
-        es: 'No dar la factura electrónica, o mandarla tarde, es una falta. Se castiga con las multas del Código Tributario.\n\nHacer, vender o usar facturas falsas es un delito. La pena es de uno a cinco años de cárcel, una multa de dos a cuatro veces el valor de la factura y el cierre del negocio.\n\nMeterse en el sistema de la DGII para dañarlo o cambiar facturas se castiga con cinco a diez años de cárcel.',
-        en: 'Not issuing the electronic invoice, or sending it late, is an offence. It is punished with the fines of the Tax Code.\n\nMaking, selling or using fake invoices is a crime. The penalty is one to five years in prison, a fine of two to four times the invoice value and closure of the business.\n\nBreaking into the DGII\'s system to damage it or alter invoices carries five to ten years in prison.',
+        es: 'No dar la factura electrónica, o mandarla tarde, es una falta. Se castiga con las multas del Código Tributario.\n\nHacer, vender o usar facturas falsas es un delito. La pena es de uno a cinco años de cárcel, una multa de dos a cuatro veces el valor de la factura y el cierre del negocio.\n\nMeterse en el sistema de la DGII para dañarlo o cambiar sus datos se castiga con cinco a diez años de cárcel y una multa de 100 a 400 salarios mínimos del sector público.',
+        en: 'Not issuing the electronic invoice, or sending it late, is an offence. It is punished with the fines of the Tax Code.\n\nMaking, selling or using fake invoices is a crime. The penalty is one to five years in prison, a fine of two to four times the invoice value and closure of the business.\n\nBreaking into the DGII\'s system to damage it or alter its data carries five to ten years in prison and a fine of 100 to 400 public-sector minimum wages.',
       },
     },
   ],
@@ -97,13 +97,13 @@ module.exports = {
   },
   history: [
     { year: '2022', es: 'El Poder Ejecutivo envía al Senado el proyecto de ley de facturación electrónica, en septiembre.', en: 'The Executive sends the electronic invoicing bill to the Senate in September.' },
-    { year: '2023', es: 'El Senado aprueba el proyecto en enero. La ley se promulga el 16 de mayo como Ley 32-23.', en: 'The Senate approves the bill in January. The law is enacted on 16 May as Law 32-23.' },
+    { year: '2023', es: 'El Senado aprueba el proyecto el 10 de enero y la Cámara de Diputados el 9 de mayo. La ley se promulga el 16 de mayo como Ley 32-23 y sale en la Gaceta Oficial al día siguiente.', en: 'The Senate approves the bill on 10 January and the Chamber of Deputies on 9 May. The law is enacted on 16 May as Law 32-23 and appears in the Gaceta Oficial the next day.' },
     { year: '2024', es: 'El Decreto 587-24, del 10 de octubre, pone el reglamento de la ley.', en: 'Decree 587-24, of 10 October, sets the law\'s regulation.' },
     { year: '2025', es: 'Para octubre, la DGII cuenta más de 15,000 emisores electrónicos, y más de 6,600 usan el facturador gratuito.', en: 'By October, the DGII counts over 15,000 electronic issuers, and over 6,600 use the free tool.' },
   ],
   quiz: [
     { q: { es: 'Con la factura electrónica, una factura ya enviada se puede borrar y hacer de nuevo.', en: 'With e-invoicing, an invoice already sent can be deleted and redone.' }, true: false, a: { es: 'Falso. Una vez firmada y enviada no se cambia. El error se corrige con una nota de crédito o de débito.', en: 'False. Once signed and sent it cannot be changed. A mistake is fixed with a credit or debit note.' } },
-    { q: { es: 'La DGII tiene una herramienta gratis para facturar en electrónico.', en: 'The DGII has a free tool for electronic invoicing.' }, true: true, a: { es: 'Cierto. El facturador gratuito es para quien cumple sus condiciones, sobre todo negocios pequeños.', en: 'True. The free tool is for those who meet its conditions, mostly small businesses.' } },
+    { q: { es: 'La DGII tiene una herramienta gratis para facturar en electrónico.', en: 'The DGII has a free tool for electronic invoicing.' }, true: true, a: { es: 'Cierto. El facturador gratuito es para quien cumple las condiciones que fija la DGII.', en: 'True. The free tool is for those who meet the conditions the DGII sets.' } },
     { q: { es: 'La ley obligó a todos los negocios a facturar en electrónico el mismo día.', en: 'The law made every business switch to e-invoicing on the same day.' }, true: false, a: { es: 'Falso. Dio plazos por tamaño: 12, 24 y 36 meses. Los pequeños tienen el más largo.', en: 'False. It set deadlines by size: 12, 24 and 36 months. Small businesses got the longest.' } },
   ],
   joke: {
@@ -111,9 +111,9 @@ module.exports = {
     en: 'With e-invoicing, the invoice book retires. No more "coffee spilled on the invoice" excuse: now it is the phone that gets wet.',
   },
   articles: [
-    { n: '2', es: 'Se aplica a toda persona o empresa, pública o privada, con domicilio en el país, que vende bienes o servicios. Quedan fuera las ventas que no llevan comprobante fiscal.', en: 'It applies to every person or company, public or private, domiciled in the country, that sells goods or services. Sales that carry no fiscal receipt are excluded.' },
+    { n: '2', es: 'Se aplica a toda persona o empresa, pública o privada, con domicilio en el país, que vende o entrega bienes o servicios, cobrando o gratis. Quedan fuera las ventas que no llevan comprobante fiscal.', en: 'It applies to every person or company, public or private, domiciled in the country, that sells or hands over goods or services, paid or free. Sales that carry no fiscal receipt are excluded.' },
     { n: '7', es: 'Una factura electrónica firmada y enviada no se puede cambiar.', en: 'An electronic invoice that has been signed and sent cannot be changed.' },
-    { n: '12', es: 'Se puede facturar con sistema propio, con un proveedor autorizado o con el facturador gratuito de la DGII, si cumple sus condiciones.', en: 'Invoices may be issued with one\'s own system, an authorised provider or the DGII\'s free tool, if its conditions are met.' },
+    { n: '12', es: 'Se puede facturar con sistema propio autorizado por la DGII, con un proveedor certificado o con el facturador gratuito de la DGII, si cumple sus condiciones.', en: 'Invoices may be issued with one\'s own system authorised by the DGII, a certified provider or the DGII\'s free tool, if its conditions are met.' },
     { n: '30', es: 'Hacer, vender o usar facturas falsas se castiga con uno a cinco años de cárcel, multa de dos a cuatro veces su valor y cierre del negocio.', en: 'Making, selling or using fake invoices carries one to five years in prison, a fine of two to four times their value and closure of the business.' },
     { n: '37', es: 'Plazos desde la vigencia de la ley: 12 meses grandes nacionales, 24 grandes locales y medianos, 36 pequeños, micro y no clasificados.', en: 'Deadlines from the law\'s entry into force: 12 months large national, 24 large local and medium, 36 small, micro and unclassified.' },
     { n: '41', es: 'El crédito para mipymes que entran antes: 300,000, 200,000, 75,000 y 25,000 pesos según su tamaño.', en: 'The credit for small businesses joining early: 300,000, 200,000, 75,000 and 25,000 pesos by size.' },
@@ -125,7 +125,7 @@ module.exports = {
     },
     {
       q: { es: '¿Qué es el facturador gratuito?', en: 'What is the free invoicing tool?' },
-      a: { es: 'Es una herramienta de la DGII para hacer facturas electrónicas sin pagar un programa. Es para quien cumple sus condiciones, sobre todo negocios pequeños. Igual necesita la autorización de la DGII y un certificado digital.', en: 'It is a DGII tool to make electronic invoices without paying for software. It is for those who meet its conditions, mostly small businesses. You still need DGII authorisation and a digital certificate.' },
+      a: { es: 'Es una herramienta de la DGII para hacer facturas electrónicas sin pagar un programa. Es para quien cumple las condiciones que fija la DGII. Igual necesita la autorización de la DGII y un certificado digital.', en: 'It is a DGII tool to make electronic invoices without paying for software. It is for those who meet the conditions the DGII sets. You still need DGII authorisation and a digital certificate.' },
     },
     {
       q: { es: '¿Y si mi cliente no tiene factura electrónica?', en: 'What if my customer does not use e-invoicing?' },
@@ -143,6 +143,7 @@ module.exports = {
   services: ['ncf', 'regimen-simplificado', 'fiscal', 'fiscalizacion-dgii', 'formalizacion-negocio', 'regularizacion-fiscal', 'responsable-tributario'],
   related: ['ley-11-92-codigo-tributario', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-488-08-mipymes', 'ley-126-02-comercio-electronico', 'ley-53-07-alta-tecnologia', 'ley-107-13-derechos-ante-la-administracion'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2023, núm. 11107 del 17 de mayo de 2023, Ley núm. 32-23 de Facturación Electrónica (PDF del año, páginas 1577–1597)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2023.pdf' },
     { name: 'Senado de la República: Acta núm. 0147, sesión del 13 de diciembre de 2022 (proyecto de ley de facturación electrónica, artículos 1 a 16)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/79c0963a-1ee6-41bf-895e-2a3270488dca/content' },
     { name: 'Senado de la República: Acta núm. 0151, sesión del 10 de enero de 2023 (artículos 17 a 42 y aprobación en segunda lectura)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/3e5bb83d-a22d-46ab-9541-5d85ba5b990c/content' },
     { name: 'DGII: Memoria institucional 2023 (Ley 32-23 del 16 de mayo de 2023), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/ffb27aa8-4cfa-4a78-82ed-0db5d90b698e/content' },

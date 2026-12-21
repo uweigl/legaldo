@@ -1,6 +1,8 @@
 // Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana. No official copy of the promulgated
-// text could be reached (the Biblioteca del Congreso's 2014 Gaceta volume ends before G. O. 10787); the explanations
-// follow the text approved by the bicameral commission in the Senate's file 01793-2014. Sources at the end.
+// text could be reached on 2026-12-20: the Biblioteca del Congreso's 2014 Gaceta volume ends with G. O. 10783 (17 Nov.
+// 2014) and its 2015 volume starts with G. O. 10790; the Escuela Nacional de la Judicatura's copy answered with a server
+// error. The explanations follow the text approved by the bicameral commission (Senate file 01793-2014), and the page
+// says so in its status note. Sources at the end.
 module.exports = {
   id: 'ley-544-14-derecho-internacional-privado',
   number: '544-14',
@@ -9,7 +11,13 @@ module.exports = {
   official: 'Ley núm. 544-14 de Derecho Internacional Privado de la República Dominicana',
   date: '2014-12-05',
   gaceta: null,
-  status: { code: 'vigente', note: null },
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'La explicamos con el texto que aprobó la comisión de senadores y diputados en 2014. Todavía no pudimos compararla con el texto publicado en la Gaceta Oficial, así que algún número de artículo puede ser distinto.',
+      en: 'We explain it from the text approved by the commission of senators and deputies in 2014. We have not yet been able to compare it with the text published in the Gaceta Oficial, so some article numbers may differ.',
+    },
+  },
   topic: 'familia',
   summary: {
     es: 'La Ley 544-14 explicada fácil: qué ley y qué juez valen cuando su caso toca dos países: bodas, herencias, divorcios y sentencias de afuera.',

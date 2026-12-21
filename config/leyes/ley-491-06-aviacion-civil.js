@@ -1,4 +1,7 @@
-// Ley núm. 491-06 de Aviación Civil de la República Dominicana (IDAC y Junta de Aviación Civil). Sources at the end.
+// Ley núm. 491-06 de Aviación Civil de la República Dominicana (IDAC y Junta de Aviación Civil). The articles were read
+// in the 2006 text (G. O. 10399). Ley 17-24 (6 June 2024) changed 26 articles, per IDAC's 2024 annual report; its own
+// text could not be read (the JAC's and the Presidency's sites are out of this session's reach), so the page says so.
+// The delay and cancellation answer keeps to what the law says; the JAC's own passenger guide could not be read either.
 module.exports = {
   id: 'ley-491-06-aviacion-civil',
   number: '491-06',
@@ -10,8 +13,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente con cambios. La modificó, entre otras, la Ley 67-13 de abril de 2013, que cambió reglas del presupuesto del IDAC, de las aeronaves arrendadas y de las empresas aéreas nacionales.',
-      en: 'In force with changes. It was amended, among others, by Law 67-13 of April 2013, which changed rules on IDAC\'s budget, leased aircraft and national airlines.',
+      es: 'Vigente con cambios. La Ley 67-13, de abril de 2013, cambió reglas del presupuesto del IDAC, de los aviones arrendados y de las empresas aéreas nacionales. La Ley 17-24, del 6 de junio de 2024, cambió 26 artículos, entre ellos reglas de la matrícula de los aviones. Los artículos de esta página se leyeron en el texto de 2006: todavía no pudimos leer el texto de la Ley 17-24, así que alguno de ellos puede haber cambiado.',
+      en: 'In force with changes. Law 67-13, of April 2013, changed rules on IDAC\'s budget, leased aircraft and national airlines. Law 17-24, of 6 June 2024, changed 26 articles, among them rules on aircraft registration. The articles on this page were read in the 2006 text: we have not yet been able to read the text of Law 17-24, so some of them may have changed.',
     },
   },
   topic: 'transito',
@@ -68,8 +71,8 @@ module.exports = {
     {
       h: { es: '¿Y si mi vuelo se atrasa o lo cancelan?', en: 'And if my flight is delayed or cancelled?' },
       p: {
-        es: 'La ley no tiene un artículo con montos por atrasos o cancelaciones. Lo que sí dice es que las líneas aéreas tienen que publicar sus horarios y tarifas, y que la JAC vigila esa parte del negocio.\n\nEn 2023, cuando muchos vuelos de una línea se cancelaron, la JAC dijo en público que la línea aérea tiene que dar información a tiempo sobre el estado del vuelo, y ofrecer asistencia, el reembolso del pasaje o un transporte alternativo, más la compensación que corresponda. Y dijo que, si no lo cumple, el pasajero puede acudir a la JAC.\n\nSi usted pasó por eso, guarde su pasaje, los correos de la línea y los recibos de lo que tuvo que pagar.',
-        en: 'The law has no article setting amounts for delays or cancellations. What it does say is that airlines must publish schedules and fares, and that the JAC oversees that side of the business.\n\nIn 2023, when an airline cancelled many flights, the JAC said publicly that the airline must give timely information on the flight\'s status and offer assistance, a refund of the ticket or alternative transport, plus the compensation that applies. And it said that, if the airline does not comply, the passenger can turn to the JAC.\n\nIf this happened to you, keep your ticket, the airline\'s emails and the receipts for what you had to pay.',
+        es: 'La ley no lo dice. No tiene un artículo sobre vuelos atrasados o cancelados, ni sobre reembolsos o montos. Lo que sí dice es que las líneas aéreas tienen que publicar sus horarios y tarifas, y que la JAC vigila esa parte del negocio.\n\nLa JAC tiene mostradores en los aeropuertos de Las Américas, del Cibao y José Francisco Peña Gómez. Allí orienta a los pasajeros sobre sus reclamos a las líneas aéreas.\n\nSi usted pasó por eso, guarde su pasaje, los correos de la línea y los recibos de lo que tuvo que pagar.',
+        en: 'The law does not say. It has no article on delayed or cancelled flights, refunds or amounts. What it does say is that airlines must publish schedules and fares, and that the JAC oversees that side of the business.\n\nThe JAC has counters at Las Américas, Cibao and José Francisco Peña Gómez airports. There it guides passengers on their claims against airlines.\n\nIf this happened to you, keep your ticket, the airline\'s emails and the receipts for what you had to pay.',
       },
     },
     {
@@ -95,7 +98,7 @@ module.exports = {
     { year: '1969', es: 'La Ley 505 de Aeronáutica Civil, del 10 de noviembre, pone las reglas de la aviación en el país.', en: 'Civil Aeronautics Law 505, of 10 November, sets the rules for aviation in the country.' },
     { year: '2006', es: 'Se promulga la Ley 491-06, el 22 de diciembre. Reemplaza la Ley 505, crea el IDAC y da a la Junta de Aviación Civil la parte de negocio del transporte aéreo.', en: 'Law 491-06 is promulgated on 22 December. It replaces Law 505, creates IDAC and gives the Civil Aviation Board the business side of air transport.' },
     { year: '2013', es: 'La Ley 67-13, del 12 de abril, cambia reglas del presupuesto del IDAC, de los aviones arrendados y de las empresas aéreas nacionales.', en: 'Law 67-13, of 12 April, changes rules on IDAC\'s budget, leased aircraft and national airlines.' },
-    { year: '2023', es: 'Tras muchas cancelaciones de una línea aérea, la JAC dice en público que los derechos de los pasajeros son de vital importancia y exige atenderlos.', en: 'After an airline\'s many cancellations, the JAC says publicly that passenger rights are of vital importance and demands they be served.' },
+    { year: '2024', es: 'El Senado aprueba el 30 de abril un proyecto del Poder Ejecutivo para cambiar la ley. La Ley 17-24, del 6 de junio, cambia 26 artículos, entre ellos reglas de la matrícula de los aviones, como pidió una auditoría de 2023.', en: 'On 30 April the Senate approves an Executive bill to amend the law. Law 17-24, of 6 June, changes 26 articles, among them rules on aircraft registration, as a 2023 audit required.' },
   ],
   quiz: [
     { q: { es: 'Si se pierde la maleta que usted entregó, la línea aérea tiene que pagarle el daño.', en: 'If the bag you checked is lost, the airline must pay for the harm.' }, true: true, a: { es: 'Cierto. La ley obliga a la línea a indemnizar la pérdida, el daño o el atraso del equipaje facturado.', en: 'True. The law requires the airline to compensate loss, damage or delay of checked luggage.' } },
@@ -125,7 +128,7 @@ module.exports = {
     },
     {
       q: { es: 'Me cancelaron el vuelo. ¿Qué puedo pedir?', en: 'My flight was cancelled. What can I ask for?' },
-      a: { es: 'La ley no fija montos. La JAC ha dicho en público que la línea debe informarle a tiempo y darle asistencia, el reembolso o un transporte alternativo, más la compensación que corresponda, y que si no cumple usted puede acudir a la JAC. Guarde su pasaje y los recibos.', en: 'The law sets no amounts. The JAC has said publicly that the airline must inform you in time and offer assistance, a refund or alternative transport, plus the compensation that applies, and that if it doesn\'t you can turn to the JAC. Keep your ticket and receipts.' },
+      a: { es: 'La ley no lo dice: no tiene reglas sobre vuelos cancelados, reembolsos ni montos. Reclame primero a la línea aérea y pida un número del reclamo. La JAC orienta a los pasajeros sobre sus reclamos en sus mostradores de los aeropuertos. Guarde su pasaje y los recibos.', en: 'The law does not say: it has no rules on cancelled flights, refunds or amounts. Claim first with the airline and ask for a claim number. The JAC guides passengers on their claims at its airport counters. Keep your ticket and receipts.' },
     },
     {
       q: { es: '¿Dónde pongo una queja contra una línea aérea?', en: 'Where do I file a complaint against an airline?' },
@@ -137,7 +140,9 @@ module.exports = {
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2006, núm. 10399 del 28 de diciembre de 2006, Ley 491-06 (PDF del año, páginas 5677–5750)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2006.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2013, núm. 10713 del 25 de abril de 2013, Ley 67-13 que modifica la Ley 491-06 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2013.pdf' },
-    { name: 'Acento: JAC: los derechos de los pasajeros son de vital importancia para el Gobierno (27 de julio de 2023)', url: 'https://acento.com.do/economia/jac-los-derechos-de-los-pasajeros-son-de-vital-importancia-para-el-gobierno-9229152.html' },
+    { name: 'Instituto Dominicano de Aviación Civil (IDAC): Memoria institucional 2024 (Ley 17-24 del 6 de junio de 2024, que modificó 26 artículos de la Ley 491-06), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/898af64c-a48b-486e-98d3-dff914057eab/content' },
+    { name: 'Senado de la República: Acta núm. 0217, sesión del 30 de abril de 2024 (iniciativa 02836-2024, que modifica la Ley 491-06, aprobada en segunda lectura)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/fb783ab8-43d1-429e-9e58-44c8c06a592d/content' },
+    { name: 'Junta de Aviación Civil (JAC): Memoria institucional 2023 (orientación a los usuarios del transporte aéreo en los aeropuertos), en el archivo del Senado', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/5342a45e-ae8a-493b-8ed5-3c698f3a0c96/content' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10399, 28 de diciembre de 2006)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2006.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial (páginas 5677–5750 del tomo de 2006), sin los cambios de la Ley 67-13 ni de leyes posteriores', en: 'original text published in the Official Gazette (pages 5677–5750 of the 2006 volume), without the changes made by Law 67-13 or later laws' }, ocr: false, page: 5677 },

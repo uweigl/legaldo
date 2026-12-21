@@ -101,6 +101,9 @@ module.exports = {
     { n: '19', es: 'Usted podía pedir su reporte en la oficina del buró, pagando el costo; se lo daban en no más de quince días hábiles.', en: 'You could ask for your report at the bureau\'s office, paying the cost; it came within fifteen working days at most.' },
     { n: '22', es: 'Si el banco no contestaba un reclamo en treinta días hábiles, el buró debía cambiar o borrar el dato como pidió la persona.', en: 'If the bank did not answer a complaint within thirty working days, the bureau had to change or delete the data as the person asked.' },
     { n: '32', es: 'El buró podía guardar la información de un crédito por ochenta y cuatro meses, contados por ejemplo desde que se pagó.', en: 'The bureau could keep a loan\'s information for eighty-four months, counted for example from when it was paid.' },
+    { n: '11', ley: 'ley-172-13-proteccion-de-datos', es: 'Hoy: usted puede pedir su reporte gratis cuatro veces al año, con no menos de tres meses entre una vez y otra.', en: 'Today: you can ask for your report free four times a year, at least three months apart.' },
+    { n: '12', ley: 'ley-172-13-proteccion-de-datos', es: 'Hoy: el buró debe darle el reporte, claro y completo, en no más de cinco días hábiles.', en: 'Today: the bureau must give you the report, clear and complete, within five working days.' },
+    { n: '64', ley: 'ley-172-13-proteccion-de-datos', es: 'Hoy: un crédito sale en el reporte no más de 48 meses, contados desde que se abrió o desde el último pago, según el tipo de crédito.', en: 'Today: a loan shows on the report for no more than 48 months, counted from when it was opened or from the last payment, depending on the kind of loan.' },
     { n: '91', ley: 'ley-172-13-proteccion-de-datos', es: 'La Ley 172-13 deroga en todas sus partes la Ley 288-05.', en: 'Law 172-13 repeals Law 288-05 in full.' },
   ],
   faq: [
@@ -125,7 +128,7 @@ module.exports = {
   related: ['ley-172-13-proteccion-de-datos', 'ley-183-02-monetaria-y-financiera', 'ley-358-05-proteccion-al-consumidor'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2005, núm. 10332 del 20 de agosto de 2005, Ley 288-05 (PDF del año, páginas 2507–2528)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2005.pdf' },
-    { name: 'Superintendencia de Bancos: Ley núm. 172-13 sobre Protección de Datos Personales, artículos 11, 12 y 91 (PDF)', url: 'https://www.sb.gob.do/media/4i1ploou/ley17213.pdf' },
+    { name: 'Superintendencia de Bancos: Ley núm. 172-13 sobre Protección de Datos Personales, artículos 11, 12, 25, 64, 68 y 91 (PDF)', url: 'https://www.sb.gob.do/media/4i1ploou/ley17213.pdf' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10332, 20 de agosto de 2005)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2005.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial (páginas 2507–2528 del tomo de 2005); la ley ya no está vigente', en: 'original text published in the Official Gazette (pages 2507–2528 of the 2005 volume); the law is no longer in force' }, ocr: false, page: 2507 },
