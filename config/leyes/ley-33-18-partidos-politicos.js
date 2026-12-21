@@ -137,5 +137,5 @@ module.exports = {
     { name: 'Acento: el TC anula disposiciones de la Ley 33-18 sobre alianzas, militancia y propaganda (28/08/2019)', url: 'https://acento.com.do/actualidad/tc-anula-disposicion-prohibe-alianzas-en-proceso-electoral-y-militancia-para-candidatura-8722266.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Junta Central Electoral', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=12323&Command=Core_Download', fetched: '2026-12-20', edition: { es: 'copia del original firmado y promulgado el 13 de agosto de 2018, sin cambios posteriores', en: 'copy of the signed original promulgated on 13 August 2018, without later changes' }, ocr: true },
+  fulltext: { name: 'Junta Central Electoral', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=12323&Command=Core_Download', fetched: '2026-12-20', edition: { es: 'copia del original firmado y promulgado el 13 de agosto de 2018, sin cambios posteriores', en: 'copy of the signed original promulgated on 13 August 2018, without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

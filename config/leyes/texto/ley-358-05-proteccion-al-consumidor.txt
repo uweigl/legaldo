@@ -4,7 +4,7 @@ CONSIDERANDO: Que es función del Estado proteger y garantizar efectiva y eficie
 
 CONSIDERANDO: Que dentro de la política económica gubernamental se debe promover el crecimiento y desarrollo económico en un ambiente de libre competencia que facilite las condiciones para la formación de precios justos y estables que fortalezcan el poder adquisitivo de la población, especialmente el de los sectores más pobres y desprotegidos de la sociedad;
 
-CONSIDERANDO: Que la preparación del país para los desafíos de la elobalización requiere de la actualización urgente de los instrumentos legales e institucionales para la defensa de los derechos de la población consumidora;
+CONSIDERANDO: Que la preparación del país para los desafíos de la globalización requiere de la actualización urgente de los instrumentos legales e institucionales para la defensa de los derechos de la población consumidora;
 
 CONSIDERANDO: Que es necesario la creación de un marco legal en el que los derechos de los consumidores o usuarios de bienes y servicios se encuentren real y efectivamente consagrados y contemplando especialmente el derecho a información, orientación, educación y transparencia en los mercados de bienes y servicios;
 
@@ -36,19 +36,19 @@ d) Consumidor o usuario: Persona natural o jurídica, pública o privada que adq
 
 e) Consumo sostenible: Es la satisfacción de las necesidades del consumidor o usuario sin deteriorar su calidad de vida ni afectar negativamente o agotar el medio ambiente;
 
-18) Demanda temeraria: Aquella que, sin existir violación de las disposiciones de la presente ley, pudiera ser interpuesta con el propósito de perjudicar una empresa o sector determinado;
+f) Demanda temeraria: Aquella que, sin existir violación de las disposiciones de la presente ley, pudiera ser interpuesta con el propósito de perjudicar una empresa o sector determinado;
 
-9) Empresa: Toda persona natural o jurídica, pública o privada que realiza actividades económicas con o sin fines de lucro;
+g) Empresa: Toda persona natural o jurídica, pública o privada que realiza actividades económicas con o sin fines de lucro;
 
 h) Producto: Cualquier bien mueble o inmueble, material o inmaterial, producido o no en el país, objeto de una transacción comercial entre proveedores y consumidores;
 
-1) Oferta: Es la declaración o manifestación unilateral de la voluntad hecha pública a personas determinadas o indeterminadas, por parte del fabricante industrial, distribuidor, proveedor y comerciante de ventas, de ceder, vender, alquilar o prestar un determinado bien o servicio;
+i) Oferta: Es la declaración o manifestación unilateral de la voluntad hecha pública a personas determinadas o indeterminadas, por parte del fabricante industrial, distribuidor, proveedor y comerciante de ventas, de ceder, vender, alquilar o prestar un determinado bien o servicio;
 
-3) Órganos reguladores sectoriales: Todas aquellas entidades públicas creadas por leyes especiales responsables de organizar y asegurar la prestación de bienes y servicios, que deben tener políticas y programas específicos de protección a los derechos de los consumidores y usuarios de dichos servicios;
+j) Órganos reguladores sectoriales: Todas aquellas entidades públicas creadas por leyes especiales responsables de organizar y asegurar la prestación de bienes y servicios, que deben tener políticas y programas específicos de protección a los derechos de los consumidores y usuarios de dichos servicios;
 
 k) Promoción de ventas: Son actividades o acciones, complementarias a la publicidad, dirigidas a incrementar las ventas, ya sea en puntos de ventas directamente al consumidor, o bien al intermediario y/o al mayorista y que generalmente conllevan ofertas de algún beneficio extra o valor agregado para el sector del público al que van dirigidas;
 
-1) Proveedor: Persona física o jurídica, pública o privada, que habitual u ocasionalmente, produce, importa, manipula, acondiciona, envasa, almacena, distribuye, comercializa o vende productos o presta servicios en el mercado a consumidores o usuarios, incluyendo los servicios profesionales liberales que requieran para su ejercicio un título universitario, en lo que concierne a la relación comercial que conlleve su ejercicio y la publicidad que se haga de su ofrecimiento o cualquier acto equivalente;
+l) Proveedor: Persona física o jurídica, pública o privada, que habitual u ocasionalmente, produce, importa, manipula, acondiciona, envasa, almacena, distribuye, comercializa o vende productos o presta servicios en el mercado a consumidores o usuarios, incluyendo los servicios profesionales liberales que requieran para su ejercicio un título universitario, en lo que concierne a la relación comercial que conlleve su ejercicio y la publicidad que se haga de su ofrecimiento o cualquier acto equivalente;
 
 m) Publicidad: Es toda forma o medio de comunicación que directa o indirectamente es realizada por una persona física o moral, pública o privada, en el ejercicio de una actividad comercial, industrial, artesanal o profesional, con el fin de informar, motivar o inducir a la aceptación y/o adquisición de la oferta de bienes y servicios;
 
@@ -64,7 +64,7 @@ DEL INSTITUTO NACIONAL DE PROTECCIÓN DE LOS DERECHOS DEL CONSUMIDOR, “PRO CON
 
 Art. 4.- A partir de la promulgación de esta ley queda suprimida la Dirección General de Control de Precios, creada mediante la Ley No. 13, del 27 de abril de 1963, que crea la Dirección General de Control de Precios.
 
-Art. 5.- Creación de Pro Consumidor. Se crea el Instituto Nacional de Protección de los Derechos del Consumidor, “Pro Consumidor”, como entidad estatal descentralizada, con autonomía funcional, jurisdiccional y financiera, patrimonio propio y personalidad jurídica con la responsabilidad de definir, establecer y reglamentar las políticas, normas y procedimientos necesarios para la aplicación adecuada de esta ley, su reglamento y las normas que se dicten para la obtención de los objetivos y metas LE perseguidos a favor de consumidores y usuarios de bienes y servicios en la República Dominicana.
+Art. 5.- Creación de Pro Consumidor. Se crea el Instituto Nacional de Protección de los Derechos del Consumidor, “Pro Consumidor”, como entidad estatal descentralizada, con autonomía funcional, jurisdiccional y financiera, patrimonio propio y personalidad jurídica con la responsabilidad de definir, establecer y reglamentar las políticas, normas y procedimientos necesarios para la aplicación adecuada de esta ley, su reglamento y las normas que se dicten para la obtención de los objetivos y metas perseguidos a favor de consumidores y usuarios de bienes y servicios en la República Dominicana.
 
 Art. 6.- Pro Consumidor estará integrado por un Consejo Directivo y una Dirección Ejecutiva.
 
@@ -86,7 +86,7 @@ d) Un representante de empresas productoras de mercancías seleccionado por el P
 
 e) Un representante de empresas suplidoras de servicios seleccionado por el Poder Ejecutivo a partir de una terna de candidatos presentada por el consenso de las asociaciones empresariales; y
 
-9) Dos representantes de las organizaciones de defensa de los derechos de los consumidores, seleccionados por el Poder Ejecutivo a partir de una terna que presenten de consenso las agrupaciones defensoras de los derechos del consumidor y afines legalmente constituidas, registradas y representativas.
+f) Dos representantes de las organizaciones de defensa de los derechos de los consumidores, seleccionados por el Poder Ejecutivo a partir de una terna que presenten de consenso las agrupaciones defensoras de los derechos del consumidor y afines legalmente constituidas, registradas y representativas.
 
 Art. 10.- La membresía en el Consejo Directivo de Pro Consumidor de los representantes del sector privado y de las organizaciones de defensa de los derechos del consumidor tendrá una duración de dos (2) años, pudiendo ser extendida solamente por un período adicional de dos (2) años siguiendo el mismo procedimiento de designación.
 
@@ -120,7 +120,7 @@ a) Establecer políticas generales para la protección de los derechos del consu
 
 b) Dictar las resoluciones pertinentes a las funciones y responsabilidades que le acredita esta ley;
 
-c) Conocer y aprobar los reglamentos de Pro Consumidor,
+c) Conocer y aprobar los reglamentos de Pro Consumidor;
 
 d) Conocer y aprobar las solicitudes de asistencia técnica y financiera negociadas por la Dirección Ejecutiva de Pro Consumidor;
 
@@ -128,23 +128,23 @@ e) Desarrollar comunicación y coordinación adecuadas con las demás organizaci
 
 f) Conocer y aprobar los informes que les son presentados por el Director Ejecutivo, sobre el funcionamiento de Pro Consumidor, incluyendo memoria anual y presupuesto de gastos e ingresos anuales;
 
-2) Aprobar o rechazar los contratos que de acuerdo a resolución emitida por el Consejo Directivo necesiten de su aprobación;
+g) Aprobar o rechazar los contratos que de acuerdo a resolución emitida por el Consejo Directivo necesiten de su aprobación;
 
 h) Conocer y decidir sobre la estructura de organización interna de la Dirección Ejecutiva, incluyendo los movimientos de los recursos humanos y asignación de sueldos y otras compensaciones;
 
-1) Nombrar el personal para el cumplimiento de las funciones estipuladas en la presente ley. Dicho personal deberá serle recomendado por la Dirección Ejecutiva en base a los concursos de selección celebrados al efecto. Una vez nombrado dicho personal, recibirá una remuneración competitiva con la prevaleciente en los mismos niveles gerenciales en los organismos reguladores sectoriales de los principales servicios públicos y será inamovible, con las excepciones contempladas en la Ley de Servicio Civil y Carrera Administrativa;
+i) Nombrar el personal para el cumplimiento de las funciones estipuladas en la presente ley. Dicho personal deberá serle recomendado por la Dirección Ejecutiva en base a los concursos de selección celebrados al efecto. Una vez nombrado dicho personal, recibirá una remuneración competitiva con la prevaleciente en los mismos niveles gerenciales en los organismos reguladores sectoriales de los principales servicios públicos y será inamovible, con las excepciones contempladas en la Ley de Servicio Civil y Carrera Administrativa;
 
-3) Conocer los casos que les sean sometidos mediante recursos jerárquicos y dictar las resoluciones de lugar,
+j) Conocer los casos que les sean sometidos mediante recursos jerárquicos y dictar las resoluciones de lugar;
 
 k) Emitir consultas, dentro de los treinta (30) días de serle requeridas sobre todas aquellas reglamentaciones o medidas adoptadas por órganos reguladores sectoriales y susceptibles de afectar los derechos e intereses de los consumidores y usuarios. El trámite de solicitar consulta previa será necesario para la validez de dichas reglamentaciones o medidas. Transcurrido el plazo arriba indicado sin que se haya respondido a la solicitud de consulta, se interpretará el silencio como no objeción a la reglamentación o medida adoptada. Las recomendaciones u objeciones formuladas por Pro Consumidor no obligan a los órganos reguladores sectoriales en sus decisiones, las cuales podrán ser impugnadas por Pro Consumidor mediante los recursos administrativos correspondientes;
 
-1) Reglamentar las operaciones, la financiación y los requisitos de operación de las asociaciones de consumidores;
+l) Reglamentar las operaciones, la financiación y los requisitos de operación de las asociaciones de consumidores;
 
 m) Conocer de cualquier otro asunto no contemplado y que no sea de la responsabilidad específica del Director Ejecutivo;
 
 n) Proponer a los órganos reguladores sectoriales de servicios regidos por leyes especiales, acciones, normativas o programas que favorezcan los derechos e intereses de sus consumidores y usuarios;
 
-0) Solicitar, previa realización de estudios e investigaciones de los órganos reguladores de servicios, la adopción que mejoren las condiciones generales de su prestación;
+o) Solicitar, previa realización de estudios e investigaciones de los órganos reguladores de servicios, la adopción que mejoren las condiciones generales de su prestación;
 
 p) Solicitar al Instituto de Estabilización de Precios (INESPRE), al Programa de Medicamentos Esenciales (PROMESE) y a otras instituciones públicas afines, la ejecución de acciones y programas dirigidos a garantizar, cuando sea necesario el abastecimiento a precios accesibles de alimentos esenciales y medicamentos prioritarios;
 
@@ -152,9 +152,9 @@ q) Proponer al Poder Ejecutivo, ante la ocurrencia de desastres naturales la ado
 
 r) Solicitar al órgano de promoción de competencia, cuando éste fuere creado, realizar estudios sobre el funcionamiento de los mercados, así como la adopción de medidas que estimulen la competencia.
 
-CAPÍTULO HI
+CAPÍTULO III
 
-DE LA DIRECCION EJECUTIVA DE PRO CONSUMIDOR
+DE LA DIRECCIÓN EJECUTIVA DE PRO CONSUMIDOR
 
 Art. 18.- La Dirección Ejecutiva de Pro Consumidor estará a cargo de un funcionario que se denominará Director Ejecutivo de Pro Consumidor, quien será designado por decreto del Poder Ejecutivo, según se establece en el Artículo 30 de esta ley.
 
@@ -170,19 +170,19 @@ d) Promover la organización de la población consumidora o usuaria de bienes y 
 
 e) Ejercer la representación legal de Pro Consumidor;
 
-18) Ejercer la administración interna del Instituto, en cumplimiento de los mandatos del Consejo Directivo;
+f) Ejercer la administración interna del Instituto, en cumplimiento de los mandatos del Consejo Directivo;
 
-9) Someter a los infractores ante las instancias judiciales competentes, así como asistir y asesorar al ministerio público de las mismas cuando éste lo requiera;
+g) Someter a los infractores ante las instancias judiciales competentes, así como asistir y asesorar al ministerio público de las mismas cuando éste lo requiera;
 
 h) Negociar convenios de colaboración con entidades homólogas de otros países, mediante los cuales asegurar, entre otros objetivos posibles, la defensa de los derechos del consumidor en sus respectivos territorios;
 
-1) Representar el país en las reuniones y negociaciones internacionales sobre protección del consumidor,
+i) Representar el país en las reuniones y negociaciones internacionales sobre protección del consumidor;
 
-1) Organizar y dirigir el trámite de conciliación previa por ante Pro Consumidor, entre proveedores y consumidores de bienes y servicios;
+j) Organizar y dirigir el trámite de conciliación previa por ante Pro Consumidor, entre proveedores y consumidores de bienes y servicios;
 
 k) Organizar y fiscalizar el adecuado funcionamiento de las instancias de arbitraje de consumo por ante Pro Consumidor;
 
-1) Procurar asistencia o representación legal a aquellos consumidores y usuarios que la requieran en sus reclamaciones ante los órganos reguladores sectoriales;
+l) Procurar asistencia o representación legal a aquellos consumidores y usuarios que la requieran en sus reclamaciones ante los órganos reguladores sectoriales;
 
 m) Elaborar el plan general de inspecciones;
 
@@ -190,7 +190,7 @@ n) Organizar un sistema de información y orientación de los consumidores y usu
 
 o) Las demás funciones que le encomiende el Consejo Directivo.
 
-Art. 20.- La Dirección Ejecutiva tendrá un subdirector técnico y un subdirector administrativo, que serán designados conforme a lo estipulado en el acápite 1) del Artículo 17.
+Art. 20.- La Dirección Ejecutiva tendrá un subdirector técnico y un subdirector administrativo, que serán designados conforme a lo estipulado en el acápite i) del Artículo 17.
 
 Art. 21.- Dependiendo de los sub-directores técnicos estarán los encargados de los departamentos que sean creados por el Consejo Directivo.
 
@@ -210,7 +210,7 @@ Art. 26.- Las visitas de inspección se practicarán en días y horas hábiles �
 
 Art. 27.- En caso de encontrar violación a las disposiciones de esta ley, la Dirección Ejecutiva de Pro Consumidor deberá ejecutar las acciones correctivas y las penalizaciones que contemple la ley, aplicable dentro de la esfera de su competencia y observando el debido proceso.
 
-Art. 28.- La Dirección Ejecutiva de Pro Consumidor será responsable además de tomar las medidas de lugar para garantizar los derechos del consumidor en caso de inexactitud de pesos y medidas, deficiencias de calidad y mormas técnicas, de los productos y servicios que se ofertan en el mercado, en coordinación con DIGENOR.
+Art. 28.- La Dirección Ejecutiva de Pro Consumidor será responsable además de tomar las medidas de lugar para garantizar los derechos del consumidor en caso de inexactitud de pesos y medidas, deficiencias de calidad y normas técnicas, de los productos y servicios que se ofertan en el mercado, en coordinación con DIGENOR.
 
 Art. 29.- El Consejo Directivo de Pro Consumidor establecerá mediante reglamento, el régimen de las inspecciones, que deberá consignar por lo menos los siguientes aspectos:
 
@@ -220,27 +220,27 @@ b) Perfil específico del inspector;
 
 c) Sistema aleatorio para las inspecciones regulares;
 
-d) Órgano de control interno y supervisión:
+d) Órgano de control interno y supervisión;
 
 e) Reglas de confidencialidad;
 
-19) Credenciales;
+f) Credenciales;
 
-8) Incentivos;
+g) Incentivos;
 
 h) Horarios;
 
-1) Descripción sucinta del mecanismo para las inspecciones;
+i) Descripción sucinta del mecanismo para las inspecciones;
 
-1) Formalidad del acto que se levanta en ocasión de la inspección;
+j) Formalidad del acto que se levanta en ocasión de la inspección;
 
 k) Creación del departamento de inspectoría; y
 
-1) Nombramiento de la dirección del control interno de los inspectores por el Consejo Directivo de Pro Consumidor.
+l) Nombramiento de la dirección del control interno de los inspectores por el Consejo Directivo de Pro Consumidor.
 
-Párrafo 1- El proceso de inspección y vigilancia deberá llevarse a cabo sin lesionar la confidencialidad de datos y documentos suministrados de conformidad con la presente ley.
+Párrafo I.- El proceso de inspección y vigilancia deberá llevarse a cabo sin lesionar la confidencialidad de datos y documentos suministrados de conformidad con la presente ley.
 
-Párrafo (l.- En caso de violación de las obligaciones establecidas en la presente ley por parte del personal nombrado por Pro Consumidor, éstos serán susceptibles de las sanciones previstas en la Ley de Servicio Civil y Carrera Administrativa y en el Código Penal.
+Párrafo II.- En caso de violación de las obligaciones establecidas en la presente ley por parte del personal nombrado por Pro Consumidor, éstos serán susceptibles de las sanciones previstas en la Ley de Servicio Civil y Carrera Administrativa y en el Código Penal.
 
 Art. 30.- Requerimientos generales para directores y sub-directores de la Dirección Ejecutiva de Pro Consumidor.
 
@@ -254,11 +254,13 @@ c) Poseer capacidad y experiencia demostrada en gerencia administrativa;
 
 d) No formar parte de grupo o partido político alguno ni de las Fuerzas Armadas;
 
-e) Estar en pleno ejercicio de sus derechos civiles y políticos; y 1 Estar en plenas condiciones físicas e intelectuales para ejercer el cargo.
+e) Estar en pleno ejercicio de sus derechos civiles y políticos; y
 
-Párrafo L- El Director Ejecutivo durará en sus funciones dos (2) años y podrá ser confirmado hasta por otros dos (2) períodos consecutivos de igual duración, por su adecuado desempeño, mediante decisión tomada por el voto secreto del Consejo Directivo de Pro Consumidor.
+f) Estar en plenas condiciones físicas e intelectuales para ejercer el cargo.
 
-Párrafo IL.- Los requerimientos, derechos y deberes señalados para el Director Ejecutivo de Pro Consumidor, serán los mismos para las personas que ocuparán las posiciones de sub-directores.
+Párrafo I.- El Director Ejecutivo durará en sus funciones dos (2) años y podrá ser confirmado hasta por otros dos (2) períodos consecutivos de igual duración, por su adecuado desempeño, mediante decisión tomada por el voto secreto del Consejo Directivo de Pro Consumidor.
+
+Párrafo II.- Los requerimientos, derechos y deberes señalados para el Director Ejecutivo de Pro Consumidor, serán los mismos para las personas que ocuparán las posiciones de sub-directores.
 
 Art. 31.- Funciones del Director Ejecutivo de Pro Consumidor:
 
@@ -276,7 +278,7 @@ d) Establecer y desarrollar actividades, proyectos y programas dirigidos a la ed
 
 3. Elaborar en coordinación con diferentes entidades, materiales educativos que apoyen la realización de los programas en los niveles señalados;
 
-4, Seleccionar temas de investigación que faciliten la orientación de los programas de educación a través de los diversos medios de comunicación social;
+4. Seleccionar temas de investigación que faciliten la orientación de los programas de educación a través de los diversos medios de comunicación social;
 
 5. Fomentar e implementar convenios y proyectos con entidades y organizaciones reconocidas, con el fin de realizar programas conjuntos de educación a consumidores y usuarios de bienes y servicios;
 
@@ -308,17 +310,17 @@ f) Desarrollar servicios de inspección y supervisión:
 
 6. Denunciando y/o tramitando a la Dirección Ejecutiva violaciones comprobadas a la ley y su reglamento, para los fines correspondientes.
 
-8) Asegurar que los derechos de los usuarios de servicios públicos y privados y sus reclamaciones ante un servicio ineficiente sean atendidos en forma satisfactoria, debiendo requerir a los organismos competentes el cumplimiento de sus obligaciones legales en la materia correspondiente;
+g) Asegurar que los derechos de los usuarios de servicios públicos y privados y sus reclamaciones ante un servicio ineficiente sean atendidos en forma satisfactoria, debiendo requerir a los organismos competentes el cumplimiento de sus obligaciones legales en la materia correspondiente;
 
 h) Fomentar, realizar, coordinar y participar en actividades, proyectos y programas de educación y asesoramiento a consumidores y usuarios;
 
-1) Regular el adecuado funcionamiento de organizaciones de consumidores y usuarios de bienes y servicios en base al reglamento de esta ley, estableciendo requisitos apropiados y registros para las que sean autorizadas, sea a nivel nacional, regional o municipales, conforme a lo dispuesto en el capítulo VII de la presente ley;
+i) Regular el adecuado funcionamiento de organizaciones de consumidores y usuarios de bienes y servicios en base al reglamento de esta ley, estableciendo requisitos apropiados y registros para las que sean autorizadas, sea a nivel nacional, regional o municipales, conforme a lo dispuesto en el capítulo VII de la presente ley;
 
-1) Dictar resoluciones relativas a la aplicación de esta ley en caso de infracciones y violaciones que deban ser conocidas y resueltas, en primera instancia, a su nivel de competencia;
+j) Dictar resoluciones relativas a la aplicación de esta ley en caso de infracciones y violaciones que deban ser conocidas y resueltas, en primera instancia, a su nivel de competencia;
 
 k) Atender consultas que el público efectúe personalmente, por escrito o por teléfono o cualquier otro medio, referente a la aplicación de las normas legales y reglamentarias;
 
-) Proporcionar asesoría y orientación legal a consumidores y usuarios en relación a las situaciones que puedan constituir incumplimiento o violación a las disposiciones de esta ley a través del Departamento de Educación y Orientación;
+l) Proporcionar asesoría y orientación legal a consumidores y usuarios en relación a las situaciones que puedan constituir incumplimiento o violación a las disposiciones de esta ley a través del Departamento de Educación y Orientación;
 
 m) Establecer los procedimientos administrativos, financieros y de contraloría que le permitan gestionar sus actividades de acuerdo al manual de funciones generales que se apruebe en coordinación con la Oficina Nacional de Planificación (ONAP), Oficina Nacional de Presupuesto (ONAPRES) y la Contraloría General de la República;
 
@@ -342,7 +344,7 @@ b) Cuando por incapacidad física no hubieren podido desempeñar su cargo durant
 
 c) Por sentencia que tenga la autoridad de la cosa irrevocablemente juzgada dictada en juicio criminal.
 
-CAPITULO IV
+CAPÍTULO IV
 
 DE LOS DERECHOS DEL CONSUMIDOR
 
@@ -362,11 +364,11 @@ e) La reparación oportuna y en condiciones técnicas adecuadas de los daños y 
 
 f) Asociarse y constituir agrupaciones de consumidores y/o usuarios de bienes y servicios;
 
-2) Acceder a los órganos jurisdiccionales correspondientes para la protección de sus derechos y legítimos intereses, mediante un procedimiento breve y gratuito;
+g) Acceder a los órganos jurisdiccionales correspondientes para la protección de sus derechos y legítimos intereses, mediante un procedimiento breve y gratuito;
 
 h) Acceder a una variedad de productos o servicios que permitan su elección libre, al igual que le permitan seleccionar al proveedor que a su criterio le convenga;
 
-1) Vivir y trabajar en un medio ambiente digno y sano que no afecte su bienestar ni le sea peligroso.
+i) Vivir y trabajar en un medio ambiente digno y sano que no afecte su bienestar ni le sea peligroso.
 
 CAPÍTULO V
 
@@ -374,13 +376,13 @@ PROTECCIÓN DE LA SALUD Y LA SEGURIDAD
 
 Art. 34.- Protección General. Los productos y servicios deben ser suministrados o prestados en forma tal que, consumidos o utilizados en condiciones normales o previsibles, no presenten peligro o nocividad ni riesgos imprevistos para la salud y la seguridad del consumidor o usuario. Los riesgos previsibles, usuales o reglamentariamente admitidos, deberán ser previamente puestos en conocimiento de los consumidores y usuarios a través de instructivos o señales de advertencias fácilmente perceptibles o por cualquier otro medio apropiado para garantizar la seguridad del consumo del producto o uso del servicio.
 
-Párrafo L- Comprobada, por cualquier medio idóneo, peligrosidad o toxicidad no manifestada, no informada o no prevista en las especificaciones o advertencias de salud para el uso o consumo de un producto o servicio, en niveles considerados como nocivos o de alto riesgo para la salud o seguridad de los consumidores o usuarios, en violación a las disposiciones correspondientes, la Dirección Ejecutiva de Pro Consumidor, ya sea de oficio o a petición o denuncia de parte, dispondrá el retiro inmediato del producto en el mercado y la prohibición de circulación del mismo hasta tanto no se haya regularizado o advertido al consumidor o usuario la condición del bien o servicio, o la suspensión o paralización de la prestación del servicio. En estos casos, y sin perjuicio de las responsabilidades a que hubiere lugar, el proveedor tendrá que devolver lo abonado por el consumidor o usuario, contra la presentación del producto, su envase u otro medio que acredite la adquisición del producto o servicio, según sea el caso.
+Párrafo I.- Comprobada, por cualquier medio idóneo, peligrosidad o toxicidad no manifestada, no informada o no prevista en las especificaciones o advertencias de salud para el uso o consumo de un producto o servicio, en niveles considerados como nocivos o de alto riesgo para la salud o seguridad de los consumidores o usuarios, en violación a las disposiciones correspondientes, la Dirección Ejecutiva de Pro Consumidor, ya sea de oficio o a petición o denuncia de parte, dispondrá el retiro inmediato del producto en el mercado y la prohibición de circulación del mismo hasta tanto no se haya regularizado o advertido al consumidor o usuario la condición del bien o servicio, o la suspensión o paralización de la prestación del servicio. En estos casos, y sin perjuicio de las responsabilidades a que hubiere lugar, el proveedor tendrá que devolver lo abonado por el consumidor o usuario, contra la presentación del producto, su envase u otro medio que acredite la adquisición del producto o servicio, según sea el caso.
 
-Párrafo M.- Las sustancias tóxicas, venenosas, irritantes, cáusticas, inflamables, explosivas, corrosivas, abrasivas o radioactivas y productos que en su composición las comprendan, y cuya producción, importación o comercialización no estén prohibidas, deberán ser envasadas, transportadas, depositadas y comercializadas con las debidas garantías. Del mismo modo, deberán llevar por lo menos, en español, en forma visible, clara e inequívoca, las indicaciones que adviertan los riesgos de su uso o manipulación. La tenencia, almacenamiento o manipulación de estas sustancias y productos en instalaciones y locales de producción, almacenamiento o venta deberá ser reglamentada por las autoridades que apliquen en los casos específicos.
+Párrafo II.- Las sustancias tóxicas, venenosas, irritantes, cáusticas, inflamables, explosivas, corrosivas, abrasivas o radioactivas y productos que en su composición las comprendan, y cuya producción, importación o comercialización no estén prohibidas, deberán ser envasadas, transportadas, depositadas y comercializadas con las debidas garantías. Del mismo modo, deberán llevar por lo menos, en español, en forma visible, clara e inequívoca, las indicaciones que adviertan los riesgos de su uso o manipulación. La tenencia, almacenamiento o manipulación de estas sustancias y productos en instalaciones y locales de producción, almacenamiento o venta deberá ser reglamentada por las autoridades que apliquen en los casos específicos.
 
-Párrafo TIL.- El cumplimiento de estas obligaciones deberá ser exigido y vigilado por la Dirección Ejecutiva de Pro Consumidor, la cual podrá auxiliarse de cualquier organismo público o privado para obtener informaciones o realizar investigaciones que le permitan decidir el asunto sometido.
+Párrafo III.- El cumplimiento de estas obligaciones deberá ser exigido y vigilado por la Dirección Ejecutiva de Pro Consumidor, la cual podrá auxiliarse de cualquier organismo público o privado para obtener informaciones o realizar investigaciones que le permitan decidir el asunto sometido.
 
-Art. 35.- Riesgos no previstos. Luego de introducido un producto o servicio en el mercado, si se estableciera la existencia de riesgos no previstos, defectos o alteraciones que lo conviertan en peligroso para la salud o seguridad, el proveedor estará obligado a informarlo, de forma inmediata y pública, a las autoridades competentes y a la población en general, debiendo utilizar para ello todos los medios adecuados, de manera que se asegure una oportuna información sobre los riesgos del producto o servicio a toda la población. El cumplimiento de esta obligación mo exime al proveedor de las responsabilidades que pudieran establecerse en cada caso.
+Art. 35.- Riesgos no previstos. Luego de introducido un producto o servicio en el mercado, si se estableciera la existencia de riesgos no previstos, defectos o alteraciones que lo conviertan en peligroso para la salud o seguridad, el proveedor estará obligado a informarlo, de forma inmediata y pública, a las autoridades competentes y a la población en general, debiendo utilizar para ello todos los medios adecuados, de manera que se asegure una oportuna información sobre los riesgos del producto o servicio a toda la población. El cumplimiento de esta obligación no exime al proveedor de las responsabilidades que pudieran establecerse en cada caso.
 
 Art. 36.- El proveedor estará obligado, asimismo, a la adopción de medidas oportunas y al acatamiento de las medidas dispuestas por las autoridades competentes para eliminar o reducir el peligro, incluyendo el retiro o suspensión de los productos o servicios afectados, así como su sustitución o reparación, según sea el caso.
 
@@ -398,13 +400,13 @@ d) Las exigencias de control en el uso de sustancias de uso controlado o de prod
 
 e) Las normas de etiquetado, presentación y publicidad, en forma legible e inteligible;
 
-18) El régimen de autorización, registro y control;
+f) El régimen de autorización, registro y control;
 
-9) Las garantías, responsabilidades y medidas;
+g) Las garantías, responsabilidades y medidas;
 
 h) Cuando proceda, las contraindicaciones; y
 
-1) Las normas reguladoras para productos tóxicos y servicios peligrosos no autorizados.
+i) Las normas reguladoras para productos tóxicos y servicios peligrosos no autorizados.
 
 Art. 39.- La Dirección Ejecutiva de Pro Consumidor tendrá competencia para hacer exigibles esas medidas.
 
@@ -424,7 +426,7 @@ En caso de no hacerlo a la fecha de vencimiento del producto comprometerá su re
 
 CAPÍTULO VI
 
-PROTECCION DE LOS INTERESES ECONOMICOS
+PROTECCIÓN DE LOS INTERESES ECONÓMICOS
 
 Art. 45.- Condiciones de la oferta.
 
@@ -450,9 +452,9 @@ d) Las características de la garantía conforme a lo establecido en esta ley;
 
 e) Los plazos y condiciones de entrega;
 
-1 El precio y las condiciones de pago; y
+f) El precio y las condiciones de pago; y
 
-2) El impuesto correspondiente.
+g) El impuesto correspondiente.
 
 Párrafo.- La redacción debe ser hecha por lo menos en idioma español, ser completa, clara y fácilmente legible. Las menciones de convenciones, leyes o reglamentos de otros textos o documentos, que apliquen al contrato, deberán acompañarse, cuando resulte posible, de una explicación sucinta de sus principales prescripciones. Cuando se incluyan cláusulas adicionales a las aquí indicadas o exigibles en virtud de lo previsto de esta ley, aquellas deberán ser escritas en letras destacadas y suscritas por ambas partes, excepto en el caso de los contratos de adhesión para los cuales regirán las disposiciones contenidas en los Artículos 81 y siguientes.
 
@@ -478,7 +480,7 @@ d) Número de pagos a efectuarse, su periodicidad y la fecha de pago;
 
 e) Gastos extras o adicionales si los hubiere; y
 
-18) Derechos y obligaciones de las partes en caso de incumplimiento.
+f) Derechos y obligaciones de las partes en caso de incumplimiento.
 
 Art. 54.- Una vez formalizada la transacción bajo la modalidad de operación a crédito, las informaciones antes citadas formarán parte integral del contrato.
 
@@ -516,7 +518,7 @@ e) Cubrir los costos de envío en caso de reposición o reparaciones cubiertas p
 
 f) Prever y permitir al consumidor un plazo de reflexión, de tres (3) días hábiles como mínimo, previo a la entrega del bien o prestación del servicio; y
 
-2) Prever y permitir al consumidor un plazo de prueba, de siete (7) días hábiles como mínimo, previo a la devolución del bien o la suspensión del contrato de prestación del servicio.
+g) Prever y permitir al consumidor un plazo de prueba, de siete (7) días hábiles como mínimo, previo a la devolución del bien o la suspensión del contrato de prestación del servicio.
 
 Art. 63.- Vicios y defectos.
 
@@ -556,9 +558,9 @@ d) Las condiciones de instalación, uso y mantenimiento necesarios para un buen 
 
 e) Las condiciones de validez de las garantías y el plazo de duración de la garantía;
 
-3) Las condiciones de reparación y la especificación del lugar donde se hará efectiva la reparación; incluyendo la responsabilidad por el traslado, acarreo o transporte del bien a reparar bajo garantía; y
+f) Las condiciones de reparación y la especificación del lugar donde se hará efectiva la reparación; incluyendo la responsabilidad por el traslado, acarreo o transporte del bien a reparar bajo garantía; y
 
-8) La cesión de la garantía dentro de su plazo de duración.
+g) La cesión de la garantía dentro de su plazo de duración.
 
 Art. 69.- En caso de ser necesaria la notificación al fabricante o importador de la entrada en vigencia de la garantía de un bien de consumo duradero, dicho acto estará a cargo del vendedor. La falta de notificación no es liberatoria de responsabilidad.
 
@@ -588,13 +590,13 @@ En los servicios cuyo objeto sea la reparación o mantenimiento de cualquier tip
 
 Párrafo I.- El proveedor del servicio deberá otorgar una garantía en forma escrita no inferior a treinta (30) días por dicha reparación o mantenimiento.
 
-Párrafo IL.- Los proveedores de servicios de reparación, mantenimiento, limpieza u otros similares, deberán compensar adecuada y oportunamente al consumidor, si por deficiencias del servicio el producto se pierde o sufre tal deterioro que resulte total o parcialmente inapropiado para el uso o finalidad a que estaba destinado.
+Párrafo II.- Los proveedores de servicios de reparación, mantenimiento, limpieza u otros similares, deberán compensar adecuada y oportunamente al consumidor, si por deficiencias del servicio el producto se pierde o sufre tal deterioro que resulte total o parcialmente inapropiado para el uso o finalidad a que estaba destinado.
 
 Art. 77.- El proveedor del servicio debe entregar un presupuesto escrito que contenga como mínimo los datos siguientes:
 
 a) Nombre, domicilio y otros datos de identificación del proveedor del servicio;
 
-b) La descripción detallada del trabajo a realizar y de los materiales a emplear,
+b) La descripción detallada del trabajo a realizar y de los materiales a emplear;
 
 c) Los precios y valores de los materiales a emplear y de la mano de obra, en el caso que se requiera mano de obra;
 
@@ -602,9 +604,9 @@ d) El tiempo en que se realizará el trabajo;
 
 e) El alcance y duración de la garantía otorgada;
 
-19) El plazo para la aceptación del presupuesto; y
+f) El plazo para la aceptación del presupuesto; y
 
-9) Los números de inscripción del Registro Nacional de Contribuyente.
+g) Los números de inscripción del Registro Nacional de Contribuyente.
 
 Art. 78.- El proveedor del servicio podrá proceder a realizar el trabajo una vez cuente con la aprobación expresa del presupuesto escrito mencionado en el Artículo 77.
 
@@ -622,7 +624,7 @@ d) La fecha de devolución o entrega del producto al consumidor.
 
 Párrafo.- Junto a la constancia de reparación, el garante o suplidor autorizado estará obligado a devolver las piezas defectuosas que hubieren sido reemplazadas.
 
-Art. 8$0.- Prolongación del Plazo de Garantía.
+Art. 80.- Prolongación del Plazo de Garantía.
 
 El tiempo durante el cual el consumidor está privado del uso del bien en garantía, por cualquier causa relacionada con su reparación, debe computarse como prolongación del plazo de la garantía legal.
 
@@ -630,11 +632,11 @@ Art. 81.- Contratos de adhesión o formularios. Se entiende por contrato de adhe
 
 Párrafo I.- Los contratos de adhesión o los formularios, vigentes o no a la entrada en vigor de la presente ley, deberán ser remitidos a la Dirección Ejecutiva de Pro Consumidor, la que creará un sistema de registro para tales fines, sin perjuicio del registro que deberán llevar a cabo ciertos proveedores ante las autoridades administrativas correspondientes en virtud de leyes especiales. Esta disposición se aplica a todo tipo de contrato incluyendo los de materia financiera.
 
-Párrafo IL- La Dirección Ejecutiva de Pro Consumidor tendrá un período de nueve (9) meses contados a partir del inicio de las operaciones de Pro Consumidor dentro del cual podrá intervenir con el fin de regular el contenido de los contratos de adhesión que estuviesen vigentes a la entrada en vigor de la presente ley, cuando generen obligaciones contrarias a los derechos e intereses de los consumidores y usuarios. Durante la vigencia del plazo aquí estipulado y hasta que se compruebe lo contrario mediante decisión definitiva de las autoridades competentes, los contratos de adhesión se considerarán válidos de pleno derecho. Una vez vencido el plazo y en ausencia de reclamación sobre la validez de los contratos de adhesión, los mismos se reputarán válidos.
+Párrafo II.- La Dirección Ejecutiva de Pro Consumidor tendrá un período de nueve (9) meses contados a partir del inicio de las operaciones de Pro Consumidor dentro del cual podrá intervenir con el fin de regular el contenido de los contratos de adhesión que estuviesen vigentes a la entrada en vigor de la presente ley, cuando generen obligaciones contrarias a los derechos e intereses de los consumidores y usuarios. Durante la vigencia del plazo aquí estipulado y hasta que se compruebe lo contrario mediante decisión definitiva de las autoridades competentes, los contratos de adhesión se considerarán válidos de pleno derecho. Una vez vencido el plazo y en ausencia de reclamación sobre la validez de los contratos de adhesión, los mismos se reputarán válidos.
 
 En caso de considerar su modificación, la Dirección Ejecutiva de Pro Consumidor en coordinación con el órgano sectorial competente, según el caso, notificará al proveedor del bien o servicio que corresponda, a los fines de que proceda a efectuar los cambios de lugar en los nuevos contratos de adhesión.
 
-Párrafo MI.- En todo momento los consumidores o usuarios, por sí o a través de las asociaciones de consumidores podrán solicitar que se haga efectiva la revisión de los contratos de adhesión o en formularios que sean posteriores al inicio de las operaciones de Pro Consumidor, en especial en todo lo relativo a las cláusulas que limiten o atenúen responsabilidades.
+Párrafo III.- En todo momento los consumidores o usuarios, por sí o a través de las asociaciones de consumidores podrán solicitar que se haga efectiva la revisión de los contratos de adhesión o en formularios que sean posteriores al inicio de las operaciones de Pro Consumidor, en especial en todo lo relativo a las cláusulas que limiten o atenúen responsabilidades.
 
 Art. 82.- Protección contractual.
 
@@ -644,33 +646,33 @@ Art. 83.- Cláusulas y prácticas abusivas en contratos de adhesión.
 
 Todo contrato de adhesión, para su validez, deberá estar escrito, por lo menos, en idioma español, sus caracteres tendrán que ser legibles a simple vista, en términos claros y entendibles para los consumidores o usuarios y deberá haber sido aceptado expresamente por el consumidor y por el proveedor.
 
-Párrafo L- Son nulas y no producirán efectos algunos las cláusulas o estipulaciones contractuales que:
+Párrafo I.- Son nulas y no producirán efectos algunos las cláusulas o estipulaciones contractuales que:
 
 a) Exoneren la responsabilidad del proveedor por defectos o vicios que afecten la utilidad o finalidad esencial del producto o servicio y por daños causados al consumidor o usuario de dichos productos o servicios;
 
 b) Representen limitación o renuncia al ejercicio de los derechos que esta ley reconoce a consumidores y usuarios, o favorezcan excesiva o desproporcionadamente los derechos del proveedor;
 
-c) Inviertan la carga de la prueba en perjuicio del consumidor,
+c) Inviertan la carga de la prueba en perjuicio del consumidor;
 
 d) Impongan la obligación de utilizar de manera exclusiva la conciliación, arbitraje u otro procedimiento equivalente o de efectos similares para resolver las controversias entre consumidores o usuarios y proveedores;
 
 e) Permitan al proveedor la modificación sin previo aviso de los términos y condiciones del contrato lo que, en ningún caso, podrá hacerse en forma discriminatoria y sin criterios objetivos para los consumidores o usuarios;
 
-1) Impongan condiciones injustas o discriminatorias, exageradamente gravosas o causen desprotección al consumidor o usuario;
+f) Impongan condiciones injustas o discriminatorias, exageradamente gravosas o causen desprotección al consumidor o usuario;
 
-8) Se remitan a convenciones, leyes, reglamentos y otros textos o documentos sin una mención sucinta de las prescripciones que aplican al contrato, cuando esto resulte posible;
+g) Se remitan a convenciones, leyes, reglamentos y otros textos o documentos sin una mención sucinta de las prescripciones que aplican al contrato, cuando esto resulte posible;
 
 h) Subordine la conclusión de un contrato a la aceptación de prestaciones suplementarias o complementarias que guarden o no relación con el objeto de tal contrato;
 
-1) Incluyan espacios en blanco, que no hayan sido llenados o espacios inutilizados, antes de que se suscriba el contrato.
+i) Incluyan espacios en blanco, que no hayan sido llenados o espacios inutilizados, antes de que se suscriba el contrato.
 
-Párrafo IL- La nulidad de una cláusula o la existencia de estipulaciones prohibidas no invalida el resto de las previsiones del contrato, salvo que las condiciones subsistentes determinen una situación no equitativa en perjuicio del consumidor o usuario.
+Párrafo II.- La nulidad de una cláusula o la existencia de estipulaciones prohibidas no invalida el resto de las previsiones del contrato, salvo que las condiciones subsistentes determinen una situación no equitativa en perjuicio del consumidor o usuario.
 
-Párrafo MIL.- La nulidad de cláusulas y estipulaciones se regirá, de manera supletoria por las disposiciones del Código Civil, pero toda cláusula o estipulación en perjuicio del consumidor o usuario se considerará inexistente.
+Párrafo III.- La nulidad de cláusulas y estipulaciones se regirá, de manera supletoria por las disposiciones del Código Civil, pero toda cláusula o estipulación en perjuicio del consumidor o usuario se considerará inexistente.
 
-CAPITULO VIH
+CAPÍTULO VII
 
-INFORMACION Y EDUCACION DE LOS CONSUMIDORES
+INFORMACIÓN Y EDUCACIÓN DE LOS CONSUMIDORES
 
 Art. 84.- Derecho a la información.
 
@@ -688,13 +690,13 @@ b) Calidad, cantidad, categoría, especificaciones, peso o medida;
 
 c) Denominación usual o comercial, si la tuviese;
 
-d) Instrucciones o indicaciones por lo menos, en idioma español, para el correcto uso, consumo o utilización:
+d) Instrucciones o indicaciones por lo menos, en idioma español, para el correcto uso, consumo o utilización;
 
 e) Fecha de producción, vida útil, expiración, caducidad o plazo recomendado para el uso o consumo, en el caso de productos perecederos o susceptibles de alteración con el tiempo, principalmente;
 
-9) Resultados esperados de su utilización o consumo y efectos adversos conocidos, en especial su nocividad o peligrosidad; y
+f) Resultados esperados de su utilización o consumo y efectos adversos conocidos, en especial su nocividad o peligrosidad; y
 
-8) Advertencias ambientales, sanitarias o de salud.
+g) Advertencias ambientales, sanitarias o de salud.
 
 Párrafo.- En los puntos de venta deberá estamparse visiblemente el precio por unidad de medida y por unidad de artículo o servicio.
 
@@ -710,7 +712,7 @@ Art. 88.- Publicidad y promoción de ventas.
 
 La publicidad, cualesquiera que sean los medios empleados, deberá ser compatible con las disposiciones que reprimen la competencia desleal, el dolo y el engaño, y estará sujeta a las siguientes condiciones mínimas:
 
-a) La publicidad y las actividades promocionales de ventas deberán ser veraces. En consecuencia, se prohíbe la utilización de imágenes, textos, diálogos, sonidos o descripciones que directa O indirectamente, causen o puedan causar inexactitud o mensaje que pueda inducir al consumidor o usuario a engaño, error o confusión acerca de las características, el precio y las condiciones de compra o venta del producto o servicio ofertado o publicitado;
+a) La publicidad y las actividades promocionales de ventas deberán ser veraces. En consecuencia, se prohíbe la utilización de imágenes, textos, diálogos, sonidos o descripciones que directa o indirectamente, causen o puedan causar inexactitud o mensaje que pueda inducir al consumidor o usuario a engaño, error o confusión acerca de las características, el precio y las condiciones de compra o venta del producto o servicio ofertado o publicitado;
 
 b) Las campañas promocionales, liquidaciones u ofertas especiales deberán precisar el plazo en que inicia y termina la oferta, el volumen de los artículos que se ofrecen, así como las condiciones, precios y ventajas de la oferta especial;
 
@@ -720,7 +722,7 @@ d) La publicidad, en especial la dirigida a niños, no podrá contener informaci
 
 e) La publicidad no podrá inducir a confusión y engaño; tampoco podrá ser denigrante, o comportar cualquier otra modalidad de carácter desleal comercialmente.
 
-Párrafo L- Todo anunciante y propietario del anuncio que incurra en publicidad engañosa queda obligado solidariamente a:
+Párrafo I.- Todo anunciante y propietario del anuncio que incurra en publicidad engañosa queda obligado solidariamente a:
 
 a) Retirar de inmediato el acto o mensaje publicitario de todo medio de difusión donde haya sido colocado;
 
@@ -728,7 +730,7 @@ b) Realizar una rectificación publicitaria o contra publicidad por el mismo med
 
 c) Sustituir los bienes y/o servicios que hayan sido adquiridos por efectos de dicha publicidad y/o promoción y que resulten peligrosos a la salud y a la seguridad del consumidor o usuario y reembolsar lo pagado por dichos bienes o servicios.
 
-Párrafo I.- La Dirección Ejecutiva de Pro Consumidor promoverá ante los anunciantes, la liga de anunciantes y demás empresas o instituciones relevantes, la necesidad de autorregular el contenido de la publicidad.
+Párrafo II.- La Dirección Ejecutiva de Pro Consumidor promoverá ante los anunciantes, la liga de anunciantes y demás empresas o instituciones relevantes, la necesidad de autorregular el contenido de la publicidad.
 
 Art. 89.- Derecho a la educación.
 
@@ -756,9 +758,9 @@ La Dirección Ejecutiva de Pro Consumidor y organismos afines, promoverán y pub
 
 Párrafo.- En vista de que el espectro radioeléctrico es propiedad del Estado, todo concesionario autorizado para ofrecer servicios de difusión a través de dicho espectro dedicará al menos quince (15) minutos de su programación diaria, aún sea en condiciones comerciales, a difundir temas relativos a la defensa y protección de los derechos de los consumidores y usuarios.
 
-CAPITULO VIII
+CAPÍTULO VIII
 
-DERECHO A LA REPRESENTACION Y ASOCIACIÓN
+DERECHO A LA REPRESENTACIÓN Y ASOCIACIÓN
 
 Art. 93.- De la representación.
 
@@ -810,9 +812,11 @@ c) Cumplir con todas las normas de sanidad, etiquetado, envasado, seguridad y ca
 
 d) Cuidar que las condiciones en las que desarrollan su actividad sean compatibles y adecuadas con la naturaleza, seguridad y conservación de los productos y servicios que proveen en el mercado;
 
-e) Respetar y cumplir las especificaciones, condiciones y términos ofertados o convenidos con el consumidor, f Estar bien informados de la naturaleza, utilidad, calidad y riesgos previsibles de los productos y servicios que ofertan y transmitir esta información al consumidor en forma clara, veraz y suficiente;
+e) Respetar y cumplir las especificaciones, condiciones y términos ofertados o convenidos con el consumidor;
 
-8) Garantizar que la calidad, la denominación, la forma, condición de empaque y de presentación, origen, naturaleza, tamaño, peso y contenido por unidad comercializable, así como también los elementos que entran en la composición o preparación de los bienes, no sean alterados o sustituidos en perjuicio del consumidor o usuario;
+f) Estar bien informados de la naturaleza, utilidad, calidad y riesgos previsibles de los productos y servicios que ofertan y transmitir esta información al consumidor en forma clara, veraz y suficiente;
+
+g) Garantizar que la calidad, la denominación, la forma, condición de empaque y de presentación, origen, naturaleza, tamaño, peso y contenido por unidad comercializable, así como también los elementos que entran en la composición o preparación de los bienes, no sean alterados o sustituidos en perjuicio del consumidor o usuario;
 
 h) El proveedor está obligado a consignar en forma veraz, suficiente, apropiada muy fácilmente accesible al consumidor o usuario, la información sobre los productos y servicios ofertados de conformidad con el sistema legal de unidades de medida. Cuando se trate de productos destinados a la alimentación y la salud de las personas, esta obligación se extiende a informar sobre la variabilidad de sus ingredientes y componentes en orden de mayor contenido, origen, naturaleza, si ha sido añadido al producto o se encuentra naturalmente presente en él.
 
@@ -836,9 +840,9 @@ Art. 102.- Responsabilidad Civil.
 
 Los productores, importadores, distribuidores, comerciantes, proveedores y todas las personas que intervienen en la producción y la comercialización de bienes y servicios, serán responsables solidariamente conforme al derecho civil, de las indemnizaciones que se deriven de las lesiones o pérdidas producidas por la tecnología, por instrucciones inadecuadas, insuficientes o incompletas relativas a la utilización de dichos productos o servicios.
 
-Párrafo 1.- Todo daño a la persona o a su patrimonio que resulte del vicio, defecto, insuficiencia o instrucciones inadecuadas, insuficientes o incompletas relativas al uso del producto o de la prestación del servicio, cuya responsabilidad objetiva sea atribuible al proveedor, obligará al mismo a una reparación adecuada, suficiente y oportuna. Dicha responsabilidad es solidaria entre todos los miembros de la cadena de comercialización.
+Párrafo I.- Todo daño a la persona o a su patrimonio que resulte del vicio, defecto, insuficiencia o instrucciones inadecuadas, insuficientes o incompletas relativas al uso del producto o de la prestación del servicio, cuya responsabilidad objetiva sea atribuible al proveedor, obligará al mismo a una reparación adecuada, suficiente y oportuna. Dicha responsabilidad es solidaria entre todos los miembros de la cadena de comercialización.
 
-Párrafo IL- La reparación de daños y perjuicios comprende, en forma concurrente o separada, la reposición del producto o servicio, reparación gratuita de daños derivados de la reparación principal, reducción del precio, restitución de los valores-costos por los daños derivados del consumo o uso del producto o servicio, devolución de los valores pagados e indemnización.
+Párrafo II.- La reparación de daños y perjuicios comprende, en forma concurrente o separada, la reposición del producto o servicio, reparación gratuita de daños derivados de la reparación principal, reducción del precio, restitución de los valores-costos por los daños derivados del consumo o uso del producto o servicio, devolución de los valores pagados e indemnización.
 
 Art. 103.- Responsabilidad penal.
 
@@ -848,9 +852,9 @@ Art. 104.- Violaciones.
 
 Las infracciones en materia de consumo serán objeto de las sanciones correspondientes, previa instrucción del expediente sin perjuicio de las responsabilidades civiles, penales o de otro orden que puedan concurrir.
 
-Párrafo L- En caso de instrucción de causa penal ante los tribunales de justicia, se mantendrán las medidas administrativas que hubieran sido adoptadas para salvaguardar la salud y seguridad de las personas en tanto la autoridad judicial se pronuncie sobre las mismas.
+Párrafo I.- En caso de instrucción de causa penal ante los tribunales de justicia, se mantendrán las medidas administrativas que hubieran sido adoptadas para salvaguardar la salud y seguridad de las personas en tanto la autoridad judicial se pronuncie sobre las mismas.
 
-Párrafo IL.- En ningún caso se producirá una doble sanción por los mismos hechos y en función de los mismos intereses públicos protegidos, si bien deberán exigirse las demás responsabilidades que se deduzcan de otros hechos o infracciones concurrentes.
+Párrafo II.- En ningún caso se producirá una doble sanción por los mismos hechos y en función de los mismos intereses públicos protegidos, si bien deberán exigirse las demás responsabilidades que se deduzcan de otros hechos o infracciones concurrentes.
 
 Art. 105.- Se considerarán infracciones en materia de defensa de los derechos de los consumidores y usuarios, sin perjuicio de lo que se haya establecido como tal en otras disposiciones legales o en cualquier otro artículo de esta ley:
 
@@ -864,7 +868,7 @@ b) De salud y seguridad:
 
 3. Las acciones u omisiones que produzcan riesgos o daños efectivos para la salud de los consumidores o usuarios, ya sea en forma consciente o deliberada, o por abandono de las diligencias y precauciones exigibles en la actividad, servicio o instalación de que trate;
 
-4, El incumplimiento o trasgresión de los requerimientos previos que concretamente formulen las autoridades sanitarias y otras autoridades públicas para situaciones específicas, a fin de evitar contaminaciones o circunstancias nocivas de otro tipo que puedan resultar gravemente perjudiciales para la salud pública, y lesiones a personas o daños a las cosas; y
+4. El incumplimiento o trasgresión de los requerimientos previos que concretamente formulen las autoridades sanitarias y otras autoridades públicas para situaciones específicas, a fin de evitar contaminaciones o circunstancias nocivas de otro tipo que puedan resultar gravemente perjudiciales para la salud pública, y lesiones a personas o daños a las cosas; y
 
 5. El incumplimiento de las disposiciones relativas a la seguridad de bienes o servicios.
 
@@ -876,7 +880,7 @@ c) Por alteración, adulteración, falsificación o fraude:
 
 3. El incumplimiento de las normas relativas al origen, calidad, composición, cantidad, peso o medida de cualquier clase de bienes o servicios destinados al público o su presentación mediante envases, etiquetas, rótulos, cierres, precintos o cualquier otra información o publicidad que induzca a engaño o confusión o enmascare la verdadera naturaleza del producto O servicio;
 
-4, El incumplimiento en la prestación de toda clase de servicios de las condiciones de calidad, cantidad, intensidad o naturaleza de los mismos, de conformidad con la normativa vigente o las condiciones o categorías en que se ofrezcan;
+4. El incumplimiento en la prestación de toda clase de servicios de las condiciones de calidad, cantidad, intensidad o naturaleza de los mismos, de conformidad con la normativa vigente o las condiciones o categorías en que se ofrezcan;
 
 5. El incumplimiento de la normativa vigente o de las condiciones ofrecidas al consumidor, si fueran más favorables, en materia de garantía y arreglo o reparación de bienes de consumo de uso duradero, la insuficiencia de la asistencia técnica o inexistencia de piezas de repuesto contraviniendo lo dispuesto en la normativa aplicable o las condiciones ofrecidas al consumidor en el momento de adquisición de tales bienes, si fueran más favorables;
 
@@ -894,7 +898,9 @@ d) De transacciones comerciales, condiciones técnicas de venta y precios:
 
 2. La realización de transacciones en las que se imponga injustificadamente al consumidor o usuario la condición expresa o tácita de comprar una cantidad mínima o máxima, o productos o servicios no solicitados;
 
-3. El acaparamiento o detracción injustificada del mercado de materias o productos destinados directa o indirectamente al suministro o venta al público, en perjuicio directo o inmediato del consumidor o usuario; y 4, La falta de presupuesto previo, extensión de a correspondiente factura por la venta de bienes o prestación de servicios o del recibo de depósito en los casos en que sea preceptivo o cuando lo solicite por escrito el consumidor o usuario.
+3. El acaparamiento o detracción injustificada del mercado de materias o productos destinados directa o indirectamente al suministro o venta al público, en perjuicio directo o inmediato del consumidor o usuario; y
+
+4. La falta de presupuesto previo, extensión de a correspondiente factura por la venta de bienes o prestación de servicios o del recibo de depósito en los casos en que sea preceptivo o cuando lo solicite por escrito el consumidor o usuario.
 
 e) De normalización, documentación y condiciones de venta o suministro:
 
@@ -904,7 +910,7 @@ e) De normalización, documentación y condiciones de venta o suministro:
 
 3. El incumplimiento de las disposiciones que regulen el marcado, etiquetado y envasado de productos, así como la publicidad sobre bienes y servicios y sus precios;
 
-4, El incumplimiento de las disposiciones sobre utilización de marchamos, troqueles y contramarcas;
+4. El incumplimiento de las disposiciones sobre utilización de marchamos, troqueles y contramarcas;
 
 5. El incumplimiento de las normas relativas a documentación, información, libros o registros establecidos obligatoriamente para el adecuado régimen y funcionamiento de la empresa, instalación o servicio o como garantía para la protección del consumidor y usuario;
 
@@ -914,7 +920,7 @@ e) De normalización, documentación y condiciones de venta o suministro:
 
 8. La coacción, intimidación o cualquier otra forma de presión al consumidor o usuario que limite o altere su capacidad de decisión o libre consentimiento.
 
-18) De otro tipo:
+f) De otro tipo:
 
 1. La negativa, resistencia u obstrucción a suministrar datos, a facilitar la información requerida por las autoridades competentes en orden al cumplimiento de las funciones de información, vigilancia, investigación, inspección, tramitación y ejecución en las materias a que se refiere la presente ley, así como el suministro de información inexacta o documentación falsa;
 
@@ -922,7 +928,7 @@ e) De normalización, documentación y condiciones de venta o suministro:
 
 3. La resistencia, coacción, amenaza, represalia o cualquier otra forma de intimidación o presión a los funcionarios encargados de las funciones a que se refiere la presente ley o contra las empresas, particulares u organizaciones de consumidores que hayan entablado o pretendan entablar cualquier clase de acción legal, denuncia o participación en procedimientos en materia de defensa del consumidor;
 
-4, La manipulación, traslado o disposición en cualquier forma de mercancía cautelarmente intervenida;
+4. La manipulación, traslado o disposición en cualquier forma de mercancía cautelarmente intervenida;
 
 5. El incumplimiento de los requisitos, obligaciones o prohibiciones establecidos en esta ley, sus reglamentos y disposiciones o resoluciones administrativas que emita el Consejo Directivo de Pro Consumidor, a través de la Dirección Ejecutiva de Pro Consumidor;
 
@@ -930,11 +936,11 @@ e) De normalización, documentación y condiciones de venta o suministro:
 
 Art. 106.- De las infracciones cometidas en materia de consumo serán responsables las personas físicas o jurídicas que, por acción u omisión, hubiesen participado en aquellas, mediando dolo, culpa o mera inobservancia.
 
-Párrafo I- Cuando se trate de productos envasados será responsable la firma o razón social que figure en la etiqueta, salvo que se demuestre la falsificación o la mala conservación del producto por el tenedor y siempre que se especifiquen en el envase original las condiciones de conservación.
+Párrafo I.- Cuando se trate de productos envasados será responsable la firma o razón social que figure en la etiqueta, salvo que se demuestre la falsificación o la mala conservación del producto por el tenedor y siempre que se especifiquen en el envase original las condiciones de conservación.
 
-Párrafo IL- También será responsable el envasador cuando se pruebe su connivencia con el marquista.
+Párrafo II.- También será responsable el envasador cuando se pruebe su connivencia con el marquista.
 
-Párrafo IM.- De las infracciones cometidas en productos a granel será responsable el tenedor de los mismos, salvo que pueda demostrar la responsabilidad de un tenedor anterior.
+Párrafo III.- De las infracciones cometidas en productos a granel será responsable el tenedor de los mismos, salvo que pueda demostrar la responsabilidad de un tenedor anterior.
 
 Párrafo IV.- En la prestación de servicios será responsable la empresa o razón social o la entidad pública o privada que los haya prestado o que esté obligada a prestarlos.
 
@@ -946,15 +952,13 @@ Art. 108.- Son infracciones leves las que cumplan con alguna de las siguientes c
 
 a) Cuando se aprecien variaciones de precios regulados por leyes especiales de escasa cantidad en relación con los presupuestados, anunciados, aprobados o comunicados por los organismos competentes;
 
--A6-
-
 b) Cuando se trate de simples irregularidades en la observancia de las reglamentaciones relativas al mercado, sin trascendencia directa para el consumidor o usuario;
 
 c) Cuando no proceda su calificación como graves o muy graves.
 
 Art. 109.- Son infracciones graves las infracciones leves que además cumplan con alguna de las siguientes condiciones:
 
-a) Cuando concurran con infracciones sanitarias o cuando las faciliten o las encubran:;
+a) Cuando concurran con infracciones sanitarias o cuando las faciliten o las encubran;
 
 b) Cuando se produzcan en el origen o en los canales de distribución, de forma consciente o deliberada o por falta de los controles y precauciones exigibles en la actividad, servicio o instalación de que se trate;
 
@@ -1002,9 +1006,9 @@ Las infracciones a que se refiere la presente ley serán objeto de las siguiente
 
 a) Las infracciones leves, con apercibimiento o multa de hasta veinte (20) salarios mínimos;
 
-b) Las infracciones graves, con multa desde veinte (20) salarios mínimos hasta cien (100) salarios mínimos, pudiendo rebasar dicha -A8- cantidad hasta alcanzar el quíntuplo del valor de los productos o servicios objeto de la infracción; y
+b) Las infracciones graves, con multa desde veinte (20) salarios mínimos hasta cien (100) salarios mínimos, pudiendo rebasar dicha cantidad hasta alcanzar el quíntuplo del valor de los productos o servicios objeto de la infracción; y
 
-c) Las infracciones muy graves, con multa desde cien (100) salarios mínimos, hasta quinientos (5300) salarios mínimos, pudiendo rebasar dicha cantidad hasta alcanzar el quíntuplo del valor de los productos o servicios objeto de infracción.
+c) Las infracciones muy graves, con multa desde cien (100) salarios mínimos, hasta quinientos (500) salarios mínimos, pudiendo rebasar dicha cantidad hasta alcanzar el quíntuplo del valor de los productos o servicios objeto de infracción.
 
 Art. 113.- Con independencia de las sanciones a que se refiere la presente ley, los tribunales impondrán al infractor la obligación de restituir al denunciante afectado la cantidad percibida indebidamente, en los casos de aplicación de precios superiores a los autorizados, a los comunicados, a los presupuestados o a los anunciados al público. Los tribunales también podrán ordenar la publicación, sufragada por el infractor, del dispositivo de la sentencia en por lo menos, dos diarios de circulación nacional.
 
@@ -1012,9 +1016,9 @@ Art. 114.- Multas coercitivas. Los tribunales podrán imponer multas coercitivas
 
 Art. 115.- Pro Consumidor podrá solicitar por escrito un previo requerimiento de ejecución de los actos o resoluciones de que se trate, advirtiendo a su destinatario del plazo de que dispone para cumplirlo y de la cuantía de la multa coercitiva que, en caso de incumplimiento, le podrá ser impuesta por los tribunales.
 
-Párrafo L- El plazo señalado deberá ser, en todo caso, suficiente para el cumplimiento de la obligación de que se trate.
+Párrafo I.- El plazo señalado deberá ser, en todo caso, suficiente para el cumplimiento de la obligación de que se trate.
 
-Párrafo I.- Estas multas son independientes de las que se puedan imponer en concepto de sanción, y son compatibles con las mismas.
+Párrafo II.- Estas multas son independientes de las que se puedan imponer en concepto de sanción, y son compatibles con las mismas.
 
 Art. 116.- No tendrán carácter de sanción la clausura o cierre de establecimientos, instalaciones o servicios que no cuenten con las autorizaciones o registros sanitarios preceptivos, o la suspensión de su funcionamiento hasta tanto se rectifiquen los defectos o se cumplan los requisitos exigidos por razones de sanidad, higiene o seguridad, ni la retirada del mercado precautoria o definitiva de productos o servicios por las mismas razones.
 
@@ -1026,9 +1030,9 @@ Art. 117.- Del inicio del procedimiento.
 
 La Dirección Ejecutiva de Pro Consumidor será la entidad competente para iniciar, de oficio o a denuncia de parte, la investigación por infracciones a la presente ley y/o disposiciones dictadas en o para su ejecución.
 
-Párrafo L- En caso de denuncia, la Dirección Ejecutiva de Pro Consumidor tendrá un plazo de cinco (5) días hábiles para pronunciarse sobre la procedencia o no de la acción administrativa. Si no procede, rechazará el caso por improcedencia, insuficiencia o inexistencia de pruebas. Si procede llamará a conciliación, siguiendo el procedimiento previsto en los Artículos 124 al 130 de la presente ley. Si no hay acuerdo entre las partes tendrá cinco (5) días hábiles adicionales para pronunciarse sobre el caso, mediante resolución motivada, en la cual impondrá la sanción administrativa que correspondan a la decisión. La decisión de la Dirección Ejecutiva de Pro Consumidor será notificada a las partes en un plazo no mayor de quince (15) días contados desde la fecha de su emisión.
+Párrafo I.- En caso de denuncia, la Dirección Ejecutiva de Pro Consumidor tendrá un plazo de cinco (5) días hábiles para pronunciarse sobre la procedencia o no de la acción administrativa. Si no procede, rechazará el caso por improcedencia, insuficiencia o inexistencia de pruebas. Si procede llamará a conciliación, siguiendo el procedimiento previsto en los Artículos 124 al 130 de la presente ley. Si no hay acuerdo entre las partes tendrá cinco (5) días hábiles adicionales para pronunciarse sobre el caso, mediante resolución motivada, en la cual impondrá la sanción administrativa que correspondan a la decisión. La decisión de la Dirección Ejecutiva de Pro Consumidor será notificada a las partes en un plazo no mayor de quince (15) días contados desde la fecha de su emisión.
 
-Párrafo I.- Si la denuncia fuera declarada improcedente o si las partes o una de ellas no está conforme con la decisión resultante del proceso administrativo, la o las parte(s) en desacuerdo podrá(n) solicitar su reconsideración al Director Ejecutivo.
+Párrafo II.- Si la denuncia fuera declarada improcedente o si las partes o una de ellas no está conforme con la decisión resultante del proceso administrativo, la o las parte(s) en desacuerdo podrá(n) solicitar su reconsideración al Director Ejecutivo.
 
 Art. 118.- De las pruebas.
 
@@ -1040,17 +1044,15 @@ Art. 119.- La Dirección Ejecutiva de Pro Consumidor podrá tener acceso a los l
 
 Art. 120.- Por su parte, el o los denunciado(s) podrá(n) solicitar la realización de las gestiones que estime(n) pertinentes para su descargo y que no constituyan previsiblemente maniobras dilatorias, debiendo resolverse inmediatamente sobre su procedencia, para lo cual podrá(n) hacerse asistir por abogados.
 
--5()-
-
 Art. 121.- Confidencialidad.
 
 La información que haya sido proporcionada a la Dirección Ejecutiva de Pro Consumidor, durante el procedimiento de investigación, se considerará de carácter confidencial con respecto a terceros.
 
-Párrafo L- La Dirección Ejecutiva de Pro Consumidor podrá dar a conocer la información confidencial en caso de requerirse durante un procedimiento de orden judicial con la finalidad de garantizar la protección del derecho de defensa.
+Párrafo I.- La Dirección Ejecutiva de Pro Consumidor podrá dar a conocer la información confidencial en caso de requerirse durante un procedimiento de orden judicial con la finalidad de garantizar la protección del derecho de defensa.
 
-Párrafo IL- Se establecerá mediante el reglamento de aplicación de la ley, el procedimiento para el suministro y manejo de la información proporcionada a Pro Consumidor. La entrega de la información por parte de los proveedores estará condicionada a la publicación e implementación de dicho procedimiento con el objeto de prevenir solicitudes y/o entregas de informaciones no autorizadas.
+Párrafo II.- Se establecerá mediante el reglamento de aplicación de la ley, el procedimiento para el suministro y manejo de la información proporcionada a Pro Consumidor. La entrega de la información por parte de los proveedores estará condicionada a la publicación e implementación de dicho procedimiento con el objeto de prevenir solicitudes y/o entregas de informaciones no autorizadas.
 
-Párrafo IM.- La obligación de Pro Consumidor de «mantener la confidencialidad de los secretos comerciales o industriales frente a terceros se perderá cuando así lo dispongan los tribunales competentes mediante sentencia definitiva.
+Párrafo III.- La obligación de Pro Consumidor de mantener la confidencialidad de los secretos comerciales o industriales frente a terceros se perderá cuando así lo dispongan los tribunales competentes mediante sentencia definitiva.
 
 Art. 122.- De las medidas precautorias.
 
@@ -1062,7 +1064,7 @@ En cualquier momento del procedimiento de investigación, el o los denunciado(s)
 
 CAPÍTULO XII
 
-DE LA CONCILIACION Y ARBITRAJE
+DE LA CONCILIACIÓN Y ARBITRAJE
 
 Art. 124.- Procedimiento de la conciliación. Finalidad.
 
@@ -1104,7 +1106,7 @@ Párrafo.- En el caso de que las partes no llegaren a un avenimiento se levantar
 
 Art. 131.- El Consejo Directivo de Pro Consumidor emitirá un reglamento para establecer el sistema de arbitraje de consumo disponiendo todo lo relativo a su objeto y alcance, instancias arbitrales, requisitos del convenio arbitral, administración de pruebas, procedimientos y laudo arbitral, así como cualquier otra medida necesaria a la buena organización y funcionamiento del sistema.
 
-CAPÍTULO XII
+CAPÍTULO XIII
 
 DE LA ACCIÓN JUDICIAL
 
@@ -1112,9 +1114,9 @@ Art. 132.- Competencias.
 
 Los juzgados de paz serán competentes para conocer de las infracciones a la presente ley. Las sentencias que decidan sobre infracciones leves no serán susceptibles de apelación.
 
-Párrafo L- La acción civil en reparación de daños y perjuicios podrá ser solicitada accesoriamente a la acción pública.
+Párrafo I.- La acción civil en reparación de daños y perjuicios podrá ser solicitada accesoriamente a la acción pública.
 
-Párrafo M.- En los casos en que las infracciones a la presente ley, sólo impliquen un perjuicio contra el patrimonio del consumidor o usuario y que a este sólo le interese la reparación civil de los daños y perjuicios causados, podrá acudir por ante los tribunales competentes en materia civil, siguiendo el procedimiento previsto en el Código de Procedimiento Civil Dominicano, para reclamar sus pretensiones civiles.
+Párrafo II.- En los casos en que las infracciones a la presente ley, sólo impliquen un perjuicio contra el patrimonio del consumidor o usuario y que a este sólo le interese la reparación civil de los daños y perjuicios causados, podrá acudir por ante los tribunales competentes en materia civil, siguiendo el procedimiento previsto en el Código de Procedimiento Civil Dominicano, para reclamar sus pretensiones civiles.
 
 Art. 133.- Los tribunales ordinarios serán apoderados por los perjudicados o víctimas de violación de las disposiciones de esta ley, por el Ministerio Público o por la Dirección Ejecutiva de Pro Consumidor.
 
@@ -1162,12 +1164,12 @@ DADA en la Sala de Sesiones del Senado, Palacio del Congreso Nacional, en Santo 
 
 Andrés Bautista García Presidente Melania Salvador de Jiménez Juan Ant. Morales Vilorios Secretaria Secretario
 
-DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los seis (6) días del mes de septiembre del año dos mil cinco (2005); años 162 de la Independencia y 143? de la Restauración.
+DADA en la Sala de Sesiones de la Cámara de Diputados, Palacio del Congreso Nacional, en Santo Domingo de Guzmán, Distrito Nacional, capital de la República Dominicana, a los seis (6) días del mes de septiembre del año dos mil cinco (2005); años 162° de la Independencia y 143° de la Restauración.
 
 Hugo Rafael Núñez Almonte Vicepresidente en Funciones Severina Gil Carreras Josefina Alt. Marte Durán Secretaria Secretaria LEONEL FERNANDEZ Presidente de la República Dominicana En ejercicio de las atribuciones que me confiere el Artículo 55 de la Constitución de la República.
 
 PROMULGO la presente Ley y mando que sea publicada en la Gaceta Oficial, para su conocimiento y cumplimiento.
 
-DADA en Santo Domingo de Guzmán, Distrito Nacional, Capital de la República Dominicana, a los nueve (9) días del mes de septiembre del año dos mil cinco (005); años 162 de la Independencia y 143 de la Restauración.
+DADA en Santo Domingo de Guzmán, Distrito Nacional, Capital de la República Dominicana, a los nueve (9) días del mes de septiembre del año dos mil cinco (2005); años 162 de la Independencia y 143 de la Restauración.
 
 LEONEL FERNANDEZ

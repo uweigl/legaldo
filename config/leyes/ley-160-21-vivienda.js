@@ -146,5 +146,5 @@ module.exports = {
     { name: 'Acento: Construcciones en República Dominicana deben cumplir estrictos requisitos legales antes de iniciar obras (23 de marzo de 2026)', url: 'https://acento.com.do/actualidad/construcciones-en-republica-dominicana-deben-cumplir-estrictos-requisitos-legales-antes-de-iniciar-obras-9644758.html' },
   ],
   checked: '2026-12-20',
-  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/224465d4-fb8f-410e-bf35-ac33c7a7607d/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por ambas cámaras (Senado, 27 de julio de 2021), en la copia firmada del Congreso', en: 'text as passed by both chambers (Senate, 27 July 2021), in the signed Congress copy' }, ocr: true },
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/224465d4-fb8f-410e-bf35-ac33c7a7607d/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por ambas cámaras (Senado, 27 de julio de 2021), en la copia firmada del Congreso', en: 'text as passed by both chambers (Senate, 27 July 2021), in the signed Congress copy' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };
