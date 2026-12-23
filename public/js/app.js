@@ -995,7 +995,7 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
       for (let i = quick ? 64 : 4; i <= 64; i += 4) { out.value = hex.slice(0, i); if (!quick) await new Promise((r) => setTimeout(r, 22)); }
       form.submit();
-    } catch (_) { status.textContent = ''; }
+    } catch (_) { out.value = ''; wrap.classList.remove('is-scanning'); status.textContent = form.dataset.failed; }
   });
 })();
 
