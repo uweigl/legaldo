@@ -1048,7 +1048,7 @@ test('every client gets their own lawyer at sign-up and sees the lawyer’s card
   // (Mi cuenta, Mis pagos, Salir) is under the client's initials at the top right, not inside the office.
   assert.match(html, /<a href="\/portal\/mi-abogado">Ver perfil completo/);
   assert.match(html, /class="btn btn-small nav-office"[^>]*href="\/portal"|href="\/portal"[^>]*class="btn btn-small nav-office"/);
-  const me = html.slice(html.indexOf('class="dd me-dd'), html.indexOf('<button class="nav-toggle"'));
+  const me = html.slice(html.indexOf('class="dd me-dd'), html.indexOf('</header>'));
   for (const bit of ['href="/portal"', 'href="/portal/pagos"', 'href="/cuenta"', 'action="/salir"']) assert.ok(me.includes(bit), bit);
   assert.doesNotMatch(html, /class="pd-acct"/);
   assert.match(await (await c.get('/cuenta')).text(), /action="\/salir"/);
@@ -1451,7 +1451,7 @@ test('the lawyer’s Mensajes inbox lists who waits for a reply, answers from th
   let html = await (await law.get('/admin/mensajes')).text();
   assert.match(html, /PREGUNTA-EN-BANDEJA/);
   assert.match(html, new RegExp(`href="/admin/mensajes\\?c=${id}#mensajes"`));
-  assert.match(html, /href="\/admin\/mensajes"[^>]*>Mensajes <span class="dot-count/); // the menu counts who waits
+  assert.match(html, /href="\/admin\/mensajes"[^>]*><span class="nav-i".*?<\/span>Mensajes <span class="dot-count/); // the menu counts who waits
 
   // A saved reply, with the client's first name filled in, under the conversation's message box.
   await law.post('/admin/respuestas', { body: 'Hola, {nombre}. RESPUESTA-GUARDADA.', lang: '' });
@@ -2824,7 +2824,7 @@ test('despacho header: five main links, the rest under "Más", the account under
   for (const href of ['/admin/consultas', '/admin/cobros', '/admin/plantillas', '/admin/respuestas', '/admin/correo', '/admin/respaldo']) assert.ok(more.includes('href="' + href + '"'), href);
   assert.match(more, /href="\/admin\/cobros" aria-current="page"/, 'the current page is marked inside "Más"');
   assert.match(nav, /class="dd-btn is-current"/, '"Más" shows that one of its pages is open');
-  const me = page.slice(page.indexOf('class="dd me-dd'), page.indexOf('<button class="nav-toggle"'));
+  const me = page.slice(page.indexOf('class="dd me-dd'), page.indexOf('</header>'));
   assert.match(me, /href="\/cuenta"/);
   assert.match(me, /href="\/portal\/app"/);
   assert.match(me, /action="\/salir"/);

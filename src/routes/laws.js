@@ -144,21 +144,22 @@ r.get('/leyes/:id/video.vtt', (req, res) => {
   res.type('text/vtt').set('Cache-Control', 'public, max-age=3600').send(LV().vtt(law, v));
 });
 
+// The country's history told through its laws: eight eras with their scenes and moments (config/law-eras.js), and every
+// history line of every law, year by year, in the page itself (folded under its era)
+const E = require('../../config/law-eras');
 r.get('/leyes/historia', (req, res) => {
   const t = tr(res);
-  const rows = timeline();
-  const centuries = [];
-  for (const x of rows) {
-    const c = Math.floor(x.year / 100) + 1;
-    if (!centuries.length || centuries[centuries.length - 1].c !== c) centuries.push({ c, rows: [] });
-    centuries[centuries.length - 1].rows.push(x);
-  }
+  const rows = timeline().map((x) => ({ ...x, t: E.threadOf(x.law.topic) }));
+  const now = Math.max(new Date().getFullYear(), rows[rows.length - 1].year);
+  const moment = (m) => ({ ...m, l: leyes.byId[m.law], h: E.lineOf(leyes, m), t: E.threadOf(leyes.byId[m.law].topic) });
+  const eras = E.ERAS.map((e) => ({ ...e, end: e.to || now, moments: e.moments.map(moment), rows: rows.filter((x) => E.eraOf(x.year) === e) }));
   res.render('laws-history', {
     title: t('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte'),
-    description: t('De la Constitución de San Cristóbal a las leyes de hoy: la historia de la República Dominicana contada por sus leyes, en palabras sencillas.',
-      'From the San Cristóbal Constitution to today’s laws: the history of the Dominican Republic told through its laws, in plain words.',
-      'Von der Verfassung von San Cristóbal bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze.'),
-    centuries, label, total: rows.length,
+    description: t('Un viaje visual de 1844 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',
+      'A visual journey from 1844 to today: the history of the Dominican Republic told through its laws, era by era, in plain words.',
+      'Eine Bilderreise von 1844 bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze, Epoche für Epoche.'),
+    eras, threads: E.THREADS, birth: E.BIRTH.map(moment), duels: E.DUELS.map((d) => d.map(moment)), now, label, total: rows.length, laws: leyes.laws.length,
+    lawYears: leyes.laws.map((l) => Number(String(l.date || leyes.year(l) || (l.history && l.history[0] && l.history[0].year) || now).slice(0, 4))).sort((a, b) => a - b),
   });
 });
 

@@ -1,15 +1,104 @@
 <%- include('partials/top') %>
-<section class="wrap section page-head lw-head">
-  <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a></p>
-  <img class="lw-hero" src="/img/leyes/historia.webp" alt="" width="480" height="300" loading="eager" decoding="async">
-  <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
-  <h1><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
-  <p class="lead"><%= tr('Cada ley nació en un momento del país. Aquí están en orden, de la más vieja a la más nueva: qué pasaba, qué cambió y qué vino después. Toque una para leerla completa.', 'Every law was born at a moment in the country’s life. Here they are in order, oldest to newest: what was happening, what changed and what came next. Tap one to read it in full.', 'Jedes Gesetz entstand in einem bestimmten Moment des Landes. Hier stehen sie der Reihe nach, vom ältesten zum neuesten. Tippen Sie eines an, um es ganz zu lesen.') %></p>
-  <% if (!centuries.length) { %><p><%= tr('Pronto.', 'Soon.', 'Bald.') %></p><% } %>
-  <% centuries.forEach((c) => { %><section class="lw-century">
-    <h2><%= tr('Siglo', 'Century', 'Jahrhundert') %> <%= ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'][c.c] || c.c %></h2>
-    <ol class="lw-timeline"><% let last = null; c.rows.forEach((x) => { %><li<% if (x.year !== last) { %> id="y<%= x.year %>"<% } %>><span class="lw-year"><%= x.year %></span><p><a href="/leyes/<%= x.law.id %>#historia"><strong><%= x.law.kind === 'ley' && x.law.number ? label(x.law, L) + ' · ' + L(x.law.short) : L(x.law.short) %>:</strong></a> <%= L(x.h) %></p></li><% last = x.year; }) %></ol>
+<%
+  const A = locals.asset || ((p) => p);
+  const nameOf = (l) => (l.kind === 'ley' && l.number ? label(l, L) + ' · ' + L(l.short) : L(l.short));
+  // The law files speak Spanish and English: on a German page the line is English, and says so to a screen reader
+  const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
+  const span = (e) => e.from + '–' + (e.to || tr('hoy', 'today', 'heute'));
+%>
+<div class="hx" data-hx data-now="<%= now %>">
+  <section class="hx-hero" aria-labelledby="hx-h1">
+    <picture class="hx-pic" data-depth><source media="(max-width: 700px), (max-width: 1000px) and (orientation: portrait)" srcset="<%= A('/img/historia/camino-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/camino.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+    <div class="hx-hero-in">
+      <p class="hx-crumb"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a></p>
+      <h1 id="hx-h1"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
+      <p class="hx-lead"><%= tr('Este camino empieza en 1844 y llega hasta su puerta. Cada parada es una ley que cambió cómo vive la gente.', 'This road starts in 1844 and leads to your door. Every stop is a law that changed how people live.', 'Dieser Weg beginnt 1844 und führt bis vor Ihre Tür. Jeder Halt ist ein Gesetz, das das Leben der Menschen verändert hat.') %></p>
+      <p class="hx-go"><a class="btn btn-large" href="#<%= eras[0].id %>"><%= tr('Empezar en 1844', 'Start in 1844', 'In 1844 beginnen') %> ↓</a> <a class="hx-alt" href="#su-ano"><%= tr('O empezar por el año en que usted nació', 'Or start with the year you were born', 'Oder mit Ihrem Geburtsjahr beginnen') %></a></p>
+    </div>
+  </section>
+
+  <nav class="hx-rail" data-hx-rail aria-label="<%= tr('Línea del tiempo', 'Timeline', 'Zeitleiste') %>">
+    <p class="hx-odo" data-hx-odo aria-hidden="true"><% String(eras[0].from).split('').forEach((d) => { %><span><%= d %></span><% }) %></p>
+    <div class="hx-track" data-hx-track><ol><% eras.forEach((e) => { %><li><a href="#<%= e.id %>" title="<%= L(e.name) %>"><b><%= e.from %></b><span class="sr-only">: <%= L(e.name) %></span></a></li><% }) %></ol><i class="hx-fill" aria-hidden="true"></i><i class="hx-thumb" data-hx-thumb aria-hidden="true"></i></div>
+  </nav>
+
+  <section class="hx-birth" id="su-ano" aria-labelledby="su-ano-t">
+    <div class="wrap">
+      <h2 id="su-ano-t"><%= tr('¿Qué leyes había el año en que usted nació?', 'Which laws existed the year you were born?', 'Welche Gesetze gab es in Ihrem Geburtsjahr?') %></h2>
+      <p class="hx-sub"><%= tr('Cosas que hoy damos por hechas llegaron a la ley en una fecha. Mire cuáles ya estaban cuando usted llegó.', 'Things we take for granted today entered the law on a date. See which ones were already there when you arrived.', 'Vieles, was heute selbstverständlich ist, kam erst an einem bestimmten Tag ins Gesetz. Sehen Sie, was es schon gab, als Sie kamen.') %></p>
+      <div class="hx-dial" data-hx-dial hidden data-law-years="<%= lawYears.join(',') %>"
+        data-t-sum="<%= tr('En {y}, {n} de estos {m} ya estaban en la ley.', 'In {y}, {n} of these {m} were already law.', '{y} standen {n} dieser {m} Dinge schon im Gesetz.') %>"
+        data-t-laws="<%= tr('Y de las {m} leyes que explica esta biblioteca, {n} ya se habían promulgado.', 'And of the {m} laws this library explains, {n} had already been enacted.', 'Und von den {m} Gesetzen dieser Bibliothek waren {n} schon verkündet.') %>"
+        data-t-had="<%= tr('Ya estaba', 'Already there', 'Gab es schon') %>" data-t-same="<%= tr('Llegó ese mismo año', 'Arrived that very year', 'Kam genau in diesem Jahr') %>" data-t-one="<%= tr('Faltaba 1 año', '1 year to go', 'Noch 1 Jahr') %>" data-t-wait="<%= tr('Faltaban {n} años', '{n} years to go', 'Noch {n} Jahre') %>" data-t-go="<%= tr('Viajar a {y}', 'Travel to {y}', 'Reise nach {y}') %>">
+        <label for="hx-year"><%= tr('Su año', 'Your year', 'Ihr Jahr') %></label>
+        <input id="hx-year" type="number" inputmode="numeric" min="1900" max="<%= now %>" value="1985">
+        <input id="hx-slide" type="range" min="1930" max="<%= now %>" value="1985" aria-label="<%= tr('Deslice hasta su año', 'Slide to your year', 'Zu Ihrem Jahr schieben') %>">
+      </div>
+      <p class="hx-sum" data-hx-sum aria-live="polite" hidden></p>
+      <ol class="hx-rights"><% birth.forEach((b) => { %><li data-y="<%= b.year %>"><a href="/leyes/<%= b.law %>#historia"><span class="hx-r-y"><%= b.year %></span><strong><%= L(b) %></strong><span class="hx-r-s" data-s></span></a></li><% }) %></ol>
+      <p data-hx-travel hidden><a class="btn btn-ghost" href="#<%= eras[0].id %>"></a></p>
+    </div>
+  </section>
+
+  <div class="hx-threads" data-hx-threads hidden role="group" aria-labelledby="hx-th-l" data-t-live="<%= tr('{t}: {n} momentos en el camino', '{t}: {n} moments on the road', '{t}: {n} Momente auf dem Weg') %>" data-t-off="<%= tr('Ver todo', 'Show all', 'Alles zeigen') %>">
+    <div class="wrap">
+      <p id="hx-th-l"><strong><%= tr('¿Quiere seguir un solo hilo?', 'Want to follow a single thread?', 'Möchten Sie nur einem Faden folgen?') %></strong> <%= tr('Elija un tema y el camino muestra solo eso.', 'Pick a topic and the road shows only that.', 'Wählen Sie ein Thema, und der Weg zeigt nur das.') %></p>
+      <p class="hx-chips"><button type="button" data-t="" aria-pressed="true"><%= tr('Todo', 'Everything', 'Alles') %></button><% threads.forEach((x) => { %><button type="button" data-t="<%= x.id %>" aria-pressed="false"><%= L(x) %></button><% }) %></p>
+      <p class="sr-only" data-hx-live aria-live="polite"></p>
+    </div>
+  </div>
+
+  <% eras.forEach((e, i) => { const rest = e.moments, k = rest.length - 1, half = k % 3 === 1 ? 4 : k % 3 === 2 ? 2 : 0;   // the last cards take half a row, so no row ends short
+  %>
+  <section class="hx-era hx-<%= e.tone %>" id="<%= e.id %>" data-hx-era data-from="<%= e.from %>" data-to="<%= e.end %>" aria-labelledby="<%= e.id %>-t">
+    <div class="hx-scene" data-hx-scene>
+      <picture class="hx-pic" data-depth><source media="(max-width: 700px), (max-width: 1000px) and (orientation: portrait)" srcset="<%= A('/img/historia/' + e.img + '-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/' + e.img + '.webp') %>" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+      <div class="hx-words">
+        <h2 id="<%= e.id %>-t"><span class="hx-big"><%= e.from %></span> <span class="hx-name"><%= L(e.name) %></span></h2>
+        <div class="hx-say">
+          <p><%= L(e.text) %></p>
+          <% if (e.stamp) { %><p class="hx-stamp"><q lang="es"><%= e.stamp.text %></q><a href="/leyes/<%= e.stamp.law %>/texto"><%= tr('Así se fechó una ley de ' + e.stamp.year + '. Vea el texto', 'How a law of ' + e.stamp.year + ' was dated. See the text', 'So wurde ein Gesetz von ' + e.stamp.year + ' datiert. Zum Text') %></a></p><% } %>
+        </div>
+      </div>
+    </div>
+    <div class="hx-moments" data-hx-moments>
+      <div class="wrap">
+        <h3 class="hx-m-h"><%= span(e) %><% if (i === 0) { %> <small><%= tr('Toque un momento para abrirlo', 'Tap a moment to open it', 'Tippen Sie einen Moment an, um ihn zu öffnen') %></small><% } %></h3>
+        <ul class="hx-cards"><% rest.forEach((m, j) => { %>
+          <li class="<%= m.big ? 'hx-lead-card' : j > k - half ? 'hx-half' : '' %>" data-t="<%= m.t %>"><details class="hx-card" data-y="<%= m.year %>">
+            <summary><img src="/img/leyes/<%= m.law %>.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="hx-c-in"><span class="hx-c-y"><%= m.year %></span><span class="hx-c-t"><%= L(m) %></span></span></summary>
+            <div class="hx-c-body"><p<%- lineLang(m.h) %>><%= L(m.h) %></p><p><a class="hx-c-a" href="/leyes/<%= m.law %>"><%= nameOf(m.l) %> →</a></p></div>
+          </details></li><% }) %>
+        </ul>
+        <p class="hx-none" data-hx-none hidden><%= tr('En esta parada no hay un momento grande de ese tema. Mire la lista año por año.', 'No big moment on that topic at this stop. See the year-by-year list.', 'An diesem Halt gibt es zu diesem Thema keinen großen Moment. Sehen Sie in die Liste Jahr für Jahr.') %></p>
+        <details class="hx-all" data-hx-all>
+          <summary><span><%= tr('Todo lo que pasó, año por año', 'Everything that happened, year by year', 'Alles, was geschah, Jahr für Jahr') %></span> <span class="hx-n"><b data-hx-n><%= e.rows.length %></b> <%= tr('momentos', 'moments', 'Momente') %></span></summary>
+          <ol class="lw-timeline"><% let last = null; e.rows.forEach((x) => { %><li data-t="<%= x.t %>"<% if (x.year !== last) { %> id="y<%= x.year %>"<% } %>><span class="lw-year"><%= x.year %></span><p<%- lineLang(x.h) %>><a href="/leyes/<%= x.law.id %>#historia"><strong><%= nameOf(x.law) %>:</strong></a> <%= L(x.h) %></p></li><% last = x.year; }) %></ol>
+        </details>
+      </div>
+    </div>
   </section><% }) %>
-  <p class="hint"><%= tr('Explicado con nuestras palabras, desde las fuentes que cada ley nombra. No sustituye el consejo de un abogado de Juris.', 'Explained in our words, from the sources each law names. It does not replace advice from a Juris lawyer.', 'In unseren Worten erklärt, aus den Quellen jedes Gesetzes. Es ersetzt nicht den Rat eines Anwalts oder einer Anwältin von Juris.') %></p>
-</section>
+
+  <section class="hx-duel" id="antes-o-despues" aria-labelledby="hx-d-t" data-hx-duel data-t-right="<%= tr('¡Eso es!', 'That’s it!', 'Richtig!') %>" data-t-wrong="<%= tr('Fue al revés.', 'It was the other way round.', 'Es war umgekehrt.') %>" data-t-next="<%= tr('La siguiente', 'Next one', 'Weiter') %>" data-t-end="<%= tr('Ver mi resultado', 'See my score', 'Mein Ergebnis') %>" data-t-again="<%= tr('Jugar otra vez', 'Play again', 'Noch einmal') %>" data-t-score="<%= tr('{n} de {m}. {w}', '{n} of {m}. {w}', '{n} von {m}. {w}') %>" data-t-high="<%= tr('Usted ya conoce este camino.', 'You already know this road.', 'Sie kennen diesen Weg schon.') %>" data-t-low="<%= tr('Las fechas engañan a cualquiera. Ahora ya las sabe.', 'Dates fool everyone. Now you know them.', 'Jahreszahlen täuschen jeden. Jetzt kennen Sie sie.') %>" data-t-count="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}', 'Frage {n} von {m}') %>">
+    <div class="wrap">
+      <h2 id="hx-d-t"><%= tr('¿Cuál llegó primero?', 'Which came first?', 'Was kam zuerst?') %></h2>
+      <p class="hx-sub"><%= tr('Dos leyes, una sola pregunta. Toque la más antigua.', 'Two laws, one question. Tap the older one.', 'Zwei Gesetze, eine Frage. Tippen Sie auf das ältere.') %></p>
+      <ol class="hx-rounds"><% duels.forEach((d) => { const first = Math.min(d[0].year, d[1].year); %>
+        <li class="hx-round"><div class="hx-pair"><% d.forEach((m) => { %><div class="hx-pick" data-first="<%= m.year === first ? 1 : 0 %>"><img src="/img/leyes/<%= m.law %>.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><strong><%= L(m) %></strong><span class="hx-p-y" data-year="<%= m.year %>" hidden><%= m.year %></span></div><% }) %></div>
+          <details class="hx-ans"><summary><%= tr('Ver la respuesta', 'See the answer', 'Antwort zeigen') %></summary><% d.slice().sort((a, b) => a.year - b.year).forEach((m) => { %><p><b><%= m.year %></b> <span<%- lineLang(m.h) %>><%= L(m.h) %></span> <a href="/leyes/<%= m.law %>#historia"><%= label(m.l, L) %></a></p><% }) %></details></li><% }) %>
+      </ol>
+      <div class="hx-d-bar" data-hx-dbar hidden><p data-hx-dsay aria-live="polite"></p><button type="button" class="btn" data-hx-dnext hidden></button></div>
+    </div>
+  </section>
+
+  <section class="hx-end">
+    <div class="wrap">
+      <h2><%= tr('La próxima página puede ser la suya', 'The next page may be yours', 'Die nächste Seite kann Ihre sein') %></h2>
+      <p><%= tr('Estas leyes están vivas: protegen su trabajo, su casa y su familia hoy. Si algo de esto le está pasando, cuéntelo a Juris.', 'These laws are alive: they protect your work, your home and your family today. If any of this is happening to you, tell Juris.', 'Diese Gesetze leben: Sie schützen heute Ihre Arbeit, Ihr Zuhause und Ihre Familie. Wenn Sie so etwas gerade erleben, erzählen Sie es Juris.') %></p>
+      <p class="actions"><a class="btn btn-large" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us my case', 'Meinen Fall schildern') %></a> <a class="btn btn-light btn-large" href="/leyes"><%= tr('Ver las ' + laws + ' leyes', 'See all ' + laws + ' laws', 'Alle ' + laws + ' Gesetze') %></a></p>
+      <p class="hint"><%= tr('Explicado con nuestras palabras, desde las fuentes que cada ley nombra. No sustituye el consejo de un abogado de Juris.', 'Explained in our words, from the sources each law names. It does not replace advice from a Juris lawyer.', 'In unseren Worten erklärt, aus den Quellen jedes Gesetzes. Es ersetzt nicht den Rat eines Anwalts oder einer Anwältin von Juris.') %></p>
+    </div>
+  </section>
+</div>
+<script src="<%= A('/js/historia.js') %>" defer></script>
 <%- include('partials/bottom') %>

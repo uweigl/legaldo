@@ -161,7 +161,7 @@ test('the library is easy to find: header, tab bar, home band with the law of th
   const wl = lawOfWeek();
   assert.ok(wl && wl.rights.length && wl.status.code !== 'derogada');
   const home = await (await get('/')).text();
-  assert.match(home, /href="\/leyes"[^>]*>Biblioteca</, 'the header links the library');
+  assert.match(home, /href="\/leyes"[^>]*><span class="nav-i".*?<\/span>Biblioteca</, 'the header links the library');
   assert.ok(home.includes('id="biblioteca"') && home.includes('href="/leyes/' + wl.id + '"') && home.includes('Ley de la semana'));
   assert.match(home, /class="tabbar[\s\S]*href="\/leyes"/, 'the phone tab bar has the library');
   assert.ok((await (await get('/leyes')).text()).includes('href="/leyes/' + wl.id + '"'));
@@ -259,4 +259,25 @@ test('a law page: the bar at the bottom of a phone says a percentage short, with
   const html = await (await get('/leyes/ley-16-92-codigo-de-trabajo')).text();
   const bar = /<div class="s2-sticky lw-sticky"[\s\S]*?<\/div>/.exec(html)[0];
   assert.match(bar, /<b>30% · RD\$35,000 para empezar<\/b>/);
+});
+
+test('the visual history: eras touch and follow each other, every reference is a real history line, and no line is lost', async () => {
+  const { ERAS, THREADS, BIRTH, DUELS, lineOf } = require('../config/law-eras');
+  const html = await (await get('/leyes/historia')).text(), fs = require('node:fs'), path = require('node:path');
+  let at = -1;
+  ERAS.forEach((e, i) => {
+    const next = ERAS[i + 1];
+    assert.equal(e.to, next ? next.from - 1 : null, e.id);
+    const pos = html.indexOf(`id="${e.id}"`); assert.ok(pos > at, e.id + ' in order'); at = pos;
+    for (const f of [e.img, e.img + '-m']) assert.ok(fs.existsSync(path.join(__dirname, '../public/img/historia', f + '.webp')), f);
+    assert.equal(e.moments.filter((m) => m.big).length, 1, e.id + ' leads with one moment');
+    for (const m of e.moments) assert.ok(m.year >= e.from && m.year <= (e.to || 9999) && lineOf(leyes, m), `${e.id}: ${m.law} ${m.year}`);
+  });
+  for (const m of [...BIRTH, ...DUELS.flat()]) assert.ok(lineOf(leyes, m) && m.es && m.en && m.de, `${m.law} ${m.year}`);
+  for (const d of DUELS) assert.ok(d.length === 2 && d[0].year !== d[1].year);
+  const total = leyes.laws.reduce((n, l) => n + (l.history || []).length, 0);
+  assert.equal((html.match(/class="lw-year"/g) || []).length, total, 'every history line is in the page');
+  const threads = new Set(THREADS.map((t) => t.id));
+  for (const m of html.matchAll(/<li[^>]* data-t="([^"]*)"/g)) assert.ok(threads.has(m[1]), 'topic ' + m[1]);
+  assert.doesNotMatch(html, /<style|\sstyle="|<script>/);
 });
