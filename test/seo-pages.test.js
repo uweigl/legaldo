@@ -142,3 +142,31 @@ test('public.css is style.css without the office-only rules, and up to date (scr
   // Throws when public.css was not made again after a change to style.css: run `node scripts/split-css.js`.
   execFileSync(process.execPath, [path.join(__dirname, '../scripts/split-css.js'), '--check'], { stdio: 'pipe' });
 });
+
+test('the glossary names for each term a service and a law of the library that exist, and an article that is in its text', () => {
+  const glossary = require('../config/glossary'), laws = require('../config/leyes').byId, services = require('../config/services').byId;
+  const path = require('node:path'), seen = new Set();
+  for (const t of glossary) {
+    assert.ok(!seen.has(t.term), 'twice: ' + t.term); seen.add(t.term);
+    if (t.service) assert.ok(services[t.service], t.term);
+    if (!t.law) continue;
+    assert.ok(laws[t.law.id], t.term);
+    assert.notEqual(laws[t.law.id].status.code, 'derogada', t.term + ' points at a repealed law');
+    if (t.law.art) assert.match(fs.readFileSync(path.join(__dirname, '../config/leyes/texto', t.law.id + '.txt'), 'utf8'), new RegExp(`^Art[^0-9\\n]*${t.law.art}\\b`, 'm'), t.term);
+  }
+  for (const term of Object.keys(glossary.READ)) assert.ok(seen.has(term), term);
+});
+
+test('each question has an address of its own, and the FAQ says what the site really keeps', async () => {
+  const faq = require('../config/faq'), items = faq.groups.flatMap((g) => g.items);
+  const ids = faq.groups.map((g) => g.id).concat(items.map((x) => x.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const k of Object.keys(faq.ALSO)) assert.ok(ids.includes(k), k);
+  for (const x of items) assert.ok(x.q.de && x.a.de, x.q.es);
+  const html = await (await get('/preguntas')).text();
+  for (const x of items) assert.ok(html.includes(`<details id="${x.id}"`), x.id);
+  // Public pages are recorded, with what is typed (public/js/replay.js): the FAQ may not say nothing is kept.
+  const a = (id) => items.find((x) => x.id === id).a.es;
+  assert.match(a('el-sitio-usa-publicidad-o-rastreadores'), /lo que se escribe/);
+  assert.match(a('las-herramientas-gratuitas-guardan-lo-que-escribo'), /grabación de la visita/);
+});

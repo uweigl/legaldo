@@ -5,19 +5,19 @@
   <%- include('partials/guide', { pose: 'lee', small: true, say: tr('¿Una palabra que no entiende? Búsquela aquí por su letra.', 'A word you do not understand? Find it here by its letter.', 'Ein Wort, das Sie nicht verstehen? Suchen Sie es hier nach seinem Anfangsbuchstaben.') }) %>
   <img class="illus pg-art pg-art-wide" src="/img/ilustracion-glosario.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   <% const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')); const initial = (t) => t.term.normalize('NFD').replace(/[^A-Za-z]/g, '')[0].toUpperCase(); const letters = [...new Set(sorted.map(initial))]; %>
-  <div class="c5-find" data-c5-find hidden>
+  <div class="c5-find" data-c5-find=".glossary dt" hidden>
     <label for="c5-q"><%= tr('Busque una palabra', 'Find a word', 'Ein Wort suchen') %></label>
-    <input id="c5-q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="c5-terms">
+    <input id="c5-q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="c5-terms" placeholder="<%= tr('Por ejemplo: herencia, custodia', 'For example: inheritance, custody', 'Zum Beispiel: Erbschaft, Sorgerecht') %>">
   </div>
   <nav class="filters c5-letters" id="letras" data-c5-tabs aria-label="<%= tr('Letras', 'Letters', 'Buchstaben') %>"><% letters.forEach((l) => { %><a href="#letra-<%= l %>"><%= l %></a><% }) %></nav>
-  <p class="empty" data-c5-none role="status" hidden><%= tr('Ningún término coincide. Pruebe con otra palabra.', 'No term matches. Try another word.', 'Kein Begriff passt. Versuchen Sie ein anderes Wort.') %></p>
+  <%- include('partials/find-none', { none: tr('Ningún término coincide. Pruebe con otra palabra, o búsquela en las leyes.', 'No term matches. Try another word, or look for it in the laws.', 'Kein Begriff passt. Versuchen Sie ein anderes Wort oder suchen Sie es in den Gesetzen.'), start: true }) %>
   <div id="c5-terms">
   <% letters.forEach((l) => { %>
   <div class="c5-panel" id="letra-<%= l %>">
   <h2><%= l %></h2>
-  <dl class="glossary"><% sorted.filter((t) => initial(t) === l).forEach((t) => { const s = services.byId[t.service]; %>
-    <dt id="<%= encodeURIComponent(t.term) %>"><%= t.term %><% if (lang !== 'es' && (t[lang] || t.en)) { %> <span class="hint">(<%= t[lang] || t.en %>)</span><% } %></dt>
-    <dd><%= L(t.def) %><% if (s) { %> <a href="/servicios/<%= s.id %>"><%= L(s.name) %>&nbsp;→</a><% } %></dd>
+  <dl class="glossary"><% sorted.filter((t) => initial(t) === l).forEach((t) => { const s = services.byId[t.service], w = t.law && laws[t.law.id]; %>
+    <dt id="<%= encodeURIComponent(t.term) %>"<% if (t.also) { %> data-also="<%= t.also %>"<% } %>><%= t.term %><% if (lang !== 'es' && (t[lang] || t.en)) { %> <span class="hint">(<%= t[lang] || t.en %>)</span><% } %></dt>
+    <dd><%= L(t.def) %><% if (w || s) { %><span class="gl-more"><% if (w) { %><span><small><%= tr('La ley:', 'The law:', 'Das Gesetz:') %></small> <a href="/leyes/<%= w.id %><%= t.law.art ? '/texto#art-' + t.law.art : '' %>"><%= L(w.short) %><%= t.law.art ? tr(', art. ' + t.law.art, ', art. ' + t.law.art + ' (Spanish text)', ', Art. ' + t.law.art + ' (spanischer Text)') : '' %></a></span><% } %><% if (s) { %><span><small><%= tr('Servicio:', 'Service:', 'Leistung:') %></small> <a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></span><% } %></span><% } %></dd>
   <% }) %></dl>
   </div>
   <% }) %>

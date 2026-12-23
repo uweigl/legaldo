@@ -3570,7 +3570,7 @@ try {
       if (i < 0) return false;
       set.pick(i);
       if (scroll && el !== panels[i]) {
-        el.classList.add('c5-hit');
+        if (el.tagName === 'DETAILS') el.open = true; else el.classList.add('c5-hit');
         el.scrollIntoView({ block: 'center' });
       }
       return true;
@@ -3597,32 +3597,51 @@ try {
     tplInput.addEventListener('input', tplSync); tplSync();
   }
 
-  // ---------- Glossary: find a word ----------
+  // A question opened leaves its own address, ready to be shared
+  document.querySelectorAll('.c5-faq > details[id] > summary').forEach(function (sm) {
+    sm.addEventListener('click', function () {
+      if (!sm.parentNode.open) try { history.replaceState(null, '', '#' + sm.parentNode.id); } catch (_) { /* stays on the same address */ }
+    });
+  });
+
+  // ---------- Glossary and questions: find a word ----------
+  // data-c5-find names the rows: a term (dt, with its dd) or a question (details).
   var find = document.querySelector('[data-c5-find]');
   if (find) {
-    var input = find.querySelector('input'), none = document.querySelector('[data-c5-none]');
-    var set = tabsets[0];
-    var rows = [].slice.call(document.querySelectorAll('.glossary dt')).map(function (dt) {
-      var dd = dt.nextElementSibling;
-      return { dt: dt, dd: dd, term: plain(dt.textContent), text: plain(dt.textContent + ' ' + (dd ? dd.textContent : '')) };
+    var input = find.querySelector('input'), none = document.querySelector('[data-c5-none]'), count = document.querySelector('[data-c5-count]');
+    var set = tabsets[0], rowSel = find.dataset.c5Find, laws = document.querySelector('[data-c5-laws]');
+    // Words that only build the question ("¿qué es un…?", "how do I…")
+    var FILLER = / (a|al|como|con|cual|cuando|de|del|donde|el|en|es|esta|hay|la|las|le|lo|los|me|mi|mis|o|para|por|puedo|que|quien|se|si|significa|son|su|sus|tengo|un|una|y|yo|an|and|are|can|do|does|for|how|i|if|in|is|it|mean|means|my|of|or|the|to|what|when|where|who|you|your|ist|bei|das|der|die|den|ein|eine|einen|fur|ich|ihr|kann|mein|meine|mit|sie|sind|und|was|wer|wie|wo|zu) /;
+    var rows = [].slice.call(document.querySelectorAll(rowSel)).map(function (el) {
+      var more = el.tagName === 'DT' ? el.nextElementSibling : null, head = (more ? el : el.querySelector('summary')).textContent + ' ' + (el.dataset.also || '');
+      return { el: el, more: more, head: plain(head), text: plain(head + ' ' + (more || el).textContent) };
     });
+    var wordsOf = function (v) {
+      var all = plain(v).split(/[^a-z0-9]+/).filter(Boolean);
+      var said = all.filter(function (w) { return !FILLER.test(' ' + w + ' '); });
+      // Long words are matched by their beginning, so "divorciarme" also finds "divorcio"
+      return (said.length ? said : all).map(function (w) { return w.length > 7 ? w.slice(0, 7) : w.length > 4 ? w.replace(/s$/, '') : w; });
+    };
     find.hidden = false;
     input.addEventListener('input', function () {
-      var words = plain(input.value).split(/\s+/).filter(Boolean), shown = 0;
-      // A word in the term itself counts first; if no term has it, the definitions are searched
-      var inTerm = words.length && rows.some(function (r) { return words.every(function (w) { return r.term.indexOf(w) >= 0; }); });
+      var words = wordsOf(input.value), searching = words.length > 0, shown = 0;
+      var hits = function (hay) { return words.filter(function (w) { return hay.indexOf(w) >= 0; }).length; };
+      // The term or question itself counts first; then the text under it; then whatever holds most of the words
+      var best = 0, by = 'head';
+      if (searching) ['head', 'text'].forEach(function (k) { rows.forEach(function (r) { var n = hits(r[k]); if (n > best) { best = n; by = k; } }); });
       rows.forEach(function (r) {
-        var hay = inTerm ? r.term : r.text;
-        var on = !words.length || words.every(function (w) { return hay.indexOf(w) >= 0; });
-        r.dt.classList.toggle(OFF, !on); if (r.dd) r.dd.classList.toggle(OFF, !on);
+        var on = !searching || (best > 0 && hits(r[by]) === best);
+        r.el.classList.toggle(OFF, !on); if (r.more) r.more.classList.toggle(OFF, !on);
         if (on) shown++;
       });
       if (set) {
-        set.pause(words.length > 0);
-        if (words.length) set.panels.forEach(function (p) { p.classList.toggle(OFF, !p.querySelector('dt:not(.' + OFF + ')')); });
-        set.nav.classList.toggle(OFF, words.length > 0);
+        set.pause(searching);
+        if (searching) set.panels.forEach(function (p) { p.classList.toggle(OFF, ![].some.call(p.querySelectorAll(rowSel), function (el) { return !el.classList.contains(OFF); })); });
+        set.nav.classList.toggle(OFF, searching);
       }
+      if (count) { count.hidden = !searching || !shown; count.textContent = shown === 1 ? count.dataset.one : count.dataset.many.replace('{n}', shown); }
       if (none) none.hidden = shown > 0;
+      if (laws) laws.search = '?q=' + encodeURIComponent(input.value.trim()) + (/[?&]hl=/.test(location.search) ? '&hl=' + document.documentElement.lang : '');
     });
   }
 

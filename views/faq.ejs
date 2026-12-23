@@ -7,21 +7,29 @@
     <img class="illus pg-art pg-art-wide" src="/img/ilustracion-preguntas.svg" alt="" aria-hidden="true" width="480" height="320" loading="lazy" decoding="async">
   </header>
 
+  <div class="c5-find" data-c5-find=".c5-faq details" hidden>
+    <label for="c5-q"><%= tr('Busque su pregunta', 'Find your question', 'Ihre Frage suchen') %></label>
+    <input id="c5-q" type="search" autocomplete="off" enterkeyhint="search" aria-controls="c5-questions" placeholder="<%= tr('Por ejemplo: pagar, contraseña', 'For example: pay, password', 'Zum Beispiel: bezahlen, Passwort') %>">
+  </div>
   <nav class="filters c5-topics" data-c5-tabs aria-label="<%= tr('Temas', 'Topics', 'Themen') %>">
     <% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.title) %></a><% }) %>
   </nav>
+  <%- include('partials/find-none', { none: tr('Ninguna pregunta coincide. Pruebe con otra palabra, o búsquela en las leyes.', 'No question matches. Try another word, or look for it in the laws.', 'Keine Frage passt. Versuchen Sie ein anderes Wort oder suchen Sie es in den Gesetzen.') }) %>
 
+  <div id="c5-questions">
   <% groups.forEach((g) => { %>
   <div class="c5-panel c5-faq" id="<%= g.id %>">
   <h2><%= L(g.title) %></h2>
   <% g.items.forEach((f) => { %>
-  <details>
+  <details id="<%= f.id %>"<% if (f.also) { %> data-also="<%= f.also %>"<% } %>>
     <summary><%= L(f.q) %></summary>
-    <p><%= L(f.a) %><% (f.links || []).forEach((l) => { %> <a href="<%= l.href %>"><%= L(l.label) %> →</a><% }) %></p>
+    <p><%= L(f.a) %></p>
+    <% if (f.links.length) { %><p class="gl-more"><% f.links.forEach((l) => { %><a href="<%= l.href %>"><%= L(l.label) %> →</a><% }) %></p><% } %>
   </details>
   <% }) %>
   </div>
   <% }) %>
+  </div>
 
   <div class="panel panel-accent">
     <h2><%= tr('¿No encontró su pregunta?', 'Did not find your question?', 'Ihre Frage nicht gefunden?') %></h2>

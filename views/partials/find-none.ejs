@@ -1,0 +1,6 @@
+<%# Under the find box of /preguntas and /glosario (public/js/app.js, "Find a word"): how many were found, and where to go when none was (start: also Contar mi caso, where the page does not already end on it). %>
+<p class="hint" data-c5-count role="status" data-one="<%= tr('1 resultado', '1 result', '1 Treffer') %>" data-many="<%= tr('{n} resultados', '{n} results', '{n} Treffer') %>" hidden></p>
+<div class="empty" data-c5-none role="status" hidden>
+  <p><%= none %></p>
+  <p class="actions"><a class="btn btn-ghost" href="/leyes" data-c5-laws><%= tr('Buscar en las leyes', 'Search the laws', 'In den Gesetzen suchen') %></a><% if (locals.start) { %> <a class="btn" href="/empezar"><%= tr('Contar mi caso', 'Tell us about my case', 'Meinen Fall schildern') %></a><% } %></p>
+</div>
