@@ -8,7 +8,16 @@ const leyes = require('../config/leyes');
 const { BASE_URL } = require('./notify');
 
 const videos = () => require('../config/law-videos');
-const video = (id) => videos()[id] || null;
+// The finished video of a law; with a language, its version in that language when there is one (the main one otherwise)
+const video = (id, lang) => {
+  const v = videos()[id];
+  if (!v) return null;
+  const { versions, ...main } = v;
+  const other = lang && lang !== (v.lang || 'es') && versions && Object.hasOwn(versions, lang) ? versions[lang] : null;
+  return other ? { ...main, clips: undefined, social: undefined, ...other, lang } : { ...main, lang: v.lang || 'es' };
+};
+// The languages a law's video is spoken in, the main one first
+const languages = (id) => (videos()[id] ? [videos()[id].lang || 'es', ...Object.keys(videos()[id].versions || {})] : []);
 const published = () => leyes.laws.filter((l) => video(l.id));
 
 const PER_SECOND = 2.6;   // words spoken per second, unhurried
@@ -96,6 +105,22 @@ function captions(l, lang = 'es') {
   };
 }
 
+// What a finished video says: its own lines when it has them (`said`: [start, end, text]), else the kit's script
+const spoken = (l, v) => (v.said ? v.said.map(([, , say]) => ({ kind: 'said', say })) : script(l, v.lang || 'es').scenes);
+// Its subtitles (WebVTT): each line cut in cues of at most 9 words, sharing its time by length
+function vtt(l, v) {
+  if (!v.said) return 'WEBVTT\n\n' + srt(l, v.lang || 'es').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2');
+  const stamp = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(3).padStart(6, '0')}`;
+  const out = [];
+  for (const [a, z, say] of v.said) {
+    const w = say.split(' '), parts = Math.ceil(w.length / 9), cues = [];
+    for (let i = 0; i < parts; i++) cues.push(w.slice(Math.round(i * w.length / parts), Math.round((i + 1) * w.length / parts)).join(' '));
+    let t = a;
+    for (const c of cues) { const d = (z - a) * c.length / cues.join('').length; out.push(`${stamp(t)} --> ${stamp(t + d)}\n${c}\n`); t += d; }
+  }
+  return 'WEBVTT\n\n' + out.join('\n');
+}
+
 // Subtitles: each scene in cues of at most 12 words, timed at the speaking pace
 function srt(l, lang = 'es') {
   const stamp = (s) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
@@ -113,6 +138,6 @@ function srt(l, lang = 'es') {
   }
   return out.join('\n');
 }
-const transcript = (l, lang) => script(l, lang).scenes.map((s) => s.say).join('\n\n');
+const transcript = (l, v) => spoken(l, v).map((s) => s.say).join('\n\n');
 
-module.exports = { video, videos, published, script, clips, captions, srt, transcript, link, title, name };
+module.exports = { video, languages, spoken, vtt, videos, published, script, clips, captions, srt, transcript, link, title, name };

@@ -11,8 +11,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'En junio de 2026, el artículo 61 de la Ley 30-26 (medidas pro-crecimiento y simplificación fiscal) tocó la regla del artículo 4, que pone a la DGII a cobrar el aporte. El 29 de junio de 2026 la Cámara de Diputados aprobó un proyecto que deroga ese artículo 61 y restablece el artículo 4, y el 30 de junio el Senado lo aprobó en dos lecturas seguidas. La memoria del Senado de 2025-2026 lo pone entre las leyes promulgadas, así que la DGII vuelve a cobrar el aporte. Todavía no tenemos el número ni la fecha de esa ley.',
-      en: 'In June 2026, article 61 of Law 30-26 (pro-growth and tax simplification measures) affected the rule in article 4, under which the DGII collects the contribution. On 29 June 2026 the Chamber of Deputies passed a bill repealing that article 61 and restoring article 4, and on 30 June the Senate passed it in two readings in a row. The Senate\'s 2025-2026 annual report lists it among the laws promulgated, so the DGII collects the contribution again. We do not yet have that law\'s number or date.',
+      es: 'Vigente. En junio de 2026, el artículo 61 de la Ley 30-26 (medidas pro-crecimiento y simplificación fiscal) tocó la regla del artículo 4, que pone a la DGII a cobrar el aporte. A los pocos días, la Ley 35-26, del 3 de julio de 2026 (Gaceta Oficial núm. 11251), derogó ese artículo 61 y le devolvió su vigencia al artículo 4. Así que la DGII sigue a cargo de cobrar el aporte.',
+      en: 'In force. In June 2026, article 61 of Law 30-26 (pro-growth and tax simplification measures) affected the rule in article 4, under which the DGII collects the contribution. A few days later, Law 35-26, of 3 July 2026 (Official Gazette no. 11251), repealed that article 61 and restored article 4. So the DGII remains in charge of collecting the contribution.',
     },
   },
   topic: 'trabajo',
@@ -54,8 +54,8 @@ module.exports = {
     {
       h: { es: '¿Quién cobra el dinero y dónde se guarda?', en: 'Who collects the money and where is it kept?' },
       p: {
-        es: 'El artículo 4 dice que la Dirección General de Impuestos Internos (DGII) y sus oficinas en todo el país recogen el dinero, y lo envían a una cuenta especial dentro de los primeros 20 días de cada mes.\n\nEl dinero va a una cuenta especial en el Banco de Reservas u otro banco del Estado, bajo la supervisión de la Contraloría General de la República.\n\nEn junio de 2026, la Ley 30-26 tocó ese artículo 4. A los pocos días, el Congreso aprobó una ley que le devuelve su vigencia, y el Senado la cuenta entre las leyes promulgadas. Si tiene dudas al pagar, pregunte en la DGII.',
-        en: 'Article 4 says the Dirección General de Impuestos Internos (DGII, the tax office) and its offices nationwide collect the money and send it to a special account within the first 20 days of each month.\n\nThe money goes into a special account at Banco de Reservas or another State bank, supervised by the Contraloría General de la República (the comptroller).\n\nIn June 2026, Law 30-26 affected that article 4. A few days later, Congress passed a law restoring it, and the Senate lists it among the laws promulgated. If in doubt when paying, ask the DGII.',
+        es: 'El artículo 4 dice que la Dirección General de Impuestos Internos (DGII) y sus oficinas en todo el país recogen el dinero, y lo envían a una cuenta especial dentro de los primeros 20 días de cada mes.\n\nEl dinero va a una cuenta especial en el Banco de Reservas u otro banco del Estado, bajo la supervisión de la Contraloría General de la República.\n\nEn junio de 2026, la Ley 30-26 tocó ese artículo 4. A los pocos días, la Ley 35-26, del 3 de julio de 2026, le devolvió su vigencia. Si tiene dudas al pagar, pregunte en la DGII.',
+        en: 'Article 4 says the Dirección General de Impuestos Internos (DGII, the tax office) and its offices nationwide collect the money and send it to a special account within the first 20 days of each month.\n\nThe money goes into a special account at Banco de Reservas or another State bank, supervised by the Contraloría General de la República (the comptroller).\n\nIn June 2026, Law 30-26 affected that article 4. A few days later, Law 35-26, of 3 July 2026, restored it. If in doubt when paying, ask the DGII.',
       },
     },
     {
@@ -88,7 +88,7 @@ module.exports = {
     { year: '1985', es: 'La Cámara de Diputados aprueba la ley el 12 de noviembre.', en: 'The Chamber of Deputies passes the law on 12 November.' },
     { year: '1986', es: 'El Senado la aprueba el 18 de febrero y el presidente Salvador Jorge Blanco la promulga el 4 de marzo: nace el fondo del 1 % para los trabajadores de la construcción.', en: 'The Senate passes it on 18 February and President Salvador Jorge Blanco promulgates it on 4 March: the 1 % fund for construction workers is born.' },
     { year: '2025', es: 'La DGII aclara que el 1 % se retiene del valor de las obras, se contrate a una empresa o a trabajadores por su cuenta.', en: 'The DGII clarifies that the 1 % is withheld from the value of the work, whether a company or individual workers are hired.' },
-    { year: '2026', es: 'El artículo 61 de la Ley 30-26 toca la regla del cobro. El 29 y el 30 de junio, los diputados y el Senado aprueban una ley que deroga ese artículo y le devuelve su vigencia al artículo 4 de la Ley 6-86.', en: 'Article 61 of Law 30-26 affects the collection rule. On 29 and 30 June, the Deputies and the Senate pass a law repealing that article and restoring article 4 of Law 6-86.' },
+    { year: '2026', es: 'El artículo 61 de la Ley 30-26 toca la regla del cobro. El 3 de julio se promulga la Ley 35-26, que deroga ese artículo y le devuelve su vigencia al artículo 4 de la Ley 6-86.', en: 'Article 61 of Law 30-26 affects the collection rule. On 3 July Law 35-26 is enacted, repealing that article and restoring article 4 of Law 6-86.' },
   ],
   quiz: [
     { q: { es: 'El 1 % de la Ley 6-86 también se aplica a las obras del Estado.', en: 'The 1 % under Law 6-86 also applies to State works.' }, true: true, a: { es: 'Cierto. La ley dice que se aplica a todas las obras del país, incluidas las del Estado.', en: 'True. The law says it applies to all building work in the country, State works included.' } },
@@ -122,7 +122,7 @@ module.exports = {
     },
     {
       q: { es: '¿Quién cobra el 1 %, la DGII o la TSS?', en: 'Who collects the 1 %, the DGII or the TSS?' },
-      a: { es: 'La Ley 6-86 se lo encarga a la DGII (artículo 4). En junio de 2026 el artículo 61 de la Ley 30-26 tocó esa regla, pero el Congreso aprobó enseguida una ley que lo deroga y restablece el artículo 4. El Senado la cuenta entre las leyes promulgadas.', en: 'Law 6-86 gives the job to the DGII (article 4). In June 2026 article 61 of Law 30-26 affected that rule, but Congress quickly passed a law repealing it and restoring article 4. The Senate lists it among the laws promulgated.' },
+      a: { es: 'La Ley 6-86 se lo encarga a la DGII (artículo 4). En junio de 2026 el artículo 61 de la Ley 30-26 tocó esa regla, pero la Ley 35-26, del 3 de julio de 2026, lo derogó y restableció el artículo 4.', en: 'Law 6-86 gives the job to the DGII (article 4). In June 2026 article 61 of Law 30-26 affected that rule, but Law 35-26, of 3 July 2026, repealed it and restored article 4.' },
     },
   ],
   services: ['pension-afp', 'construccion', 'fiscal', 'sindicatos'],
@@ -134,7 +134,8 @@ module.exports = {
     { name: 'Senado de la República: Acta núm. 0122, sesión extraordinaria del 30 de junio de 2026 (iniciativa 01691-2026 aprobada en segunda discusión)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/5f41e18f-1027-40bd-a7d1-7e50dccf3e78/content' },
     { name: 'Senado de la República: Memoria institucional, período legislativo 2025-2026 (leyes promulgadas, páginas 44–47)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/c062d20a-d815-4eff-9f8b-1161fdc2aca6/content' },
     { name: 'Senado de la República: orden del día extraordinaria del 30 de junio de 2026', url: 'https://www.senadord.gob.do/Descargas/1380/orden-del-dia-pleno/61342/agenda-extraordinaria-00122-plo-30-6-2026-sil' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 35-26, del 3 de julio de 2026, Gaceta Oficial núm. 11251: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Dirección General de Impuestos Internos (DGII)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/6-86.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1986 publicado por la DGII, sin los cambios de la Ley 30-26', en: 'original 1986 text published by the DGII, without the changes made by Law 30-26' }, ocr: false },
 };

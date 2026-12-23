@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente, con cambios de otras leyes, entre ellas la Ley 92-04 (riesgo sistémico), la Ley 126-15 (Banco de Desarrollo y Exportaciones) y la Ley 249-17 (mercado de valores), y con montos ajustados por la Junta Monetaria.',
-      en: 'In force, with changes from other laws, among them Law 92-04 (systemic risk), Law 126-15 (Development and Export Bank) and Law 249-17 (securities market), and with amounts adjusted by the Monetary Board.',
+      es: 'Vigente, con cambios de otras leyes, entre ellas la Ley 92-04 (riesgo sistémico), la Ley 126-15 (Banco de Desarrollo y Exportaciones) y la Ley 249-17 (mercado de valores), y con montos ajustados por la Junta Monetaria. En abril de 2026, el Tribunal Constitucional (TC/0235/26) declaró contraria a la Constitución la parte del artículo 91 que había quitado los castigos a la usura, y le pidió al Congreso una ley sobre ese tema.',
+      en: 'In force, with changes from other laws, among them Law 92-04 (systemic risk), Law 126-15 (Development and Export Bank) and Law 249-17 (securities market), and with amounts adjusted by the Monetary Board. In April 2026, the Constitutional Court (TC/0235/26) declared unconstitutional the part of article 91 that had removed the penalties for usury, and asked Congress for a law on the matter.',
     },
   },
   topic: 'dinero',
@@ -104,7 +104,7 @@ module.exports = {
     { year: '2002', es: 'El 21 de noviembre se promulga la Ley 183-02. Reemplaza esas leyes viejas y muchas otras, y junta en una sola ley las reglas del dinero y de los bancos.', en: 'On 21 November Law 183-02 is enacted. It replaces those old laws and many others, bringing the rules on money and banks into a single law.' },
     { year: '2004', es: 'La Ley 92-04 le añade reglas para cuando un problema en un banco pone en riesgo todo el sistema.', en: 'Law 92-04 adds rules for when trouble at one bank puts the whole system at risk.' },
     { year: '2015', es: 'La Ley 126-15 convierte el Banco Nacional de la Vivienda en un banco de desarrollo y exportaciones, y cambia artículos de esta ley.', en: 'Law 126-15 turns the National Housing Bank into a development and export bank, and changes articles of this law.' },
-    { year: '2026', es: 'En marzo, la Junta Monetaria aprueba un nuevo Reglamento de Protección al Usuario, con los pasos para reclamarle al banco.', en: 'In March, the Monetary Board approves a new User Protection Regulation, with the steps for complaining to your bank.' },
+    { year: '2026', es: 'En marzo, la Junta Monetaria aprueba un nuevo reglamento para proteger a los usuarios. En abril, el Tribunal Constitucional dice que fue contrario a la Constitución que esta ley quitara los castigos a la usura, y le pide una ley al Congreso (TC/0235/26).', en: 'In March, the Monetary Board approves a new regulation to protect users. In April, the Constitutional Court says it was unconstitutional that this law removed the penalties for usury, and asks Congress for a law (TC/0235/26).' },
   ],
   quiz: [
     { q: { es: 'Si su banco quiebra, usted lo pierde todo.', en: 'If your bank goes bust, you lose everything.' }, true: false, a: { es: 'No. El Fondo de Contingencia le garantiza sus depósitos hasta RD$1,860,000.', en: 'No. The Contingency Fund guarantees your deposits up to RD$1,860,000.' } },
@@ -117,6 +117,7 @@ module.exports = {
   },
   articles: [
     { n: '3', es: 'La intermediación financiera, captar dinero del público de forma habitual para prestarlo, requiere autorización previa y supervisión continua.', en: 'Financial intermediation, regularly taking public funds to lend them, requires prior authorisation and ongoing supervision.' },
+    { n: '24', es: 'Las tasas de interés se fijan libremente entre las partes, en moneda nacional o extranjera.', en: 'Interest rates are set freely between the parties, in national or foreign currency.' },
     { n: '25', es: 'Emitir billetes y monedas es potestad exclusiva del Banco Central.', en: 'Issuing banknotes and coins is the exclusive power of the Central Bank.' },
     { n: '53', es: 'La Junta Monetaria dicta las reglas de protección al usuario: contratos claros, copia firmada al cliente con el costo total y publicidad sin engaños.', en: 'The Monetary Board issues user-protection rules: clear contracts, a signed copy for the customer showing the total cost, and honest advertising.' },
     { n: '56', es: 'Sistema de Información de Riesgos, secreto bancario con sus excepciones legales y cuentas abandonadas tras diez años sin movimiento.', en: 'Risk Information System, bank secrecy with its legal exceptions and accounts abandoned after ten years of inactivity.' },
@@ -143,6 +144,10 @@ module.exports = {
       q: { es: '¿Qué pasa con una cuenta que nadie usa?', en: 'What happens to an account nobody uses?' },
       a: { es: 'Tras diez años sin movimiento se considera abandonada. Si nadie la reclama seis meses después de publicada, el dinero pasa al Banco Central, donde se puede reclamar por diez años más.', en: 'After ten years without activity it is considered abandoned. If nobody claims it six months after publication, the money goes to the Central Bank, where it can be claimed for ten more years.' },
     },
+    {
+      q: { es: '¿Hay un tope para los intereses de un préstamo en República Dominicana?', en: 'Is there a cap on loan interest in the Dominican Republic?' },
+      a: { es: 'La Ley 183-02 no pone un tope: el artículo 24 deja las tasas al acuerdo entre las partes, y el Código Civil (artículo 1907) pide que el interés pactado conste por escrito. Pero en abril de 2026 el Tribunal Constitucional (TC/0235/26) dijo que quitar los castigos a la usura fue contrario a la Constitución, y pidió al Congreso una ley. En un banco, compare la Tasa Anual Efectiva (TAE): junta intereses, cargos, comisiones y seguros obligatorios, y debe salir en su contrato. Si le cobran de más, un abogado de Juris puede revisar su caso.', en: 'Law 183-02 sets no cap: article 24 leaves rates to the agreement between the parties, and the Civil Code (article 1907) requires the agreed interest to be in writing. But in April 2026 the Constitutional Court (TC/0235/26) said that removing the penalties for usury was unconstitutional, and asked Congress for a law. At a bank, compare the Tasa Anual Efectiva (TAE, effective annual rate): it adds up interest, charges, commissions and compulsory insurance, and must appear in your contract. If you are being overcharged, a Juris lawyer can review your case.' },
+    },
   ],
   services: ['banco-reclamo', 'cuenta-bloqueada', 'deudas', 'carta-saldo', 'cuenta-bancaria', 'regulatorio-financiero', 'financiamiento-empresa', 'transferencia-error', 'cuenta-inactiva', 'revision-prestamo'],
   related: ['ley-155-17-lavado-de-activos', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-127-64-cooperativas', 'ley-358-05-proteccion-al-consumidor'],
@@ -150,7 +155,10 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Ley 183-02 Monetaria y Financiera (PDF)', url: 'https://sb.gob.do/media/c3hhtvb1/ley-no-183-02-monetaria-y-financiera.pdf' },
     { name: 'Superintendencia de Bancos: Ley 183-02 (ficha, estatus vigente)', url: 'https://sb.gob.do/regulacion/leyes/ley-no-183-02-monetaria-y-financiera/' },
     { name: 'Superintendencia de Bancos: Tercera Resolución de la Junta Monetaria del 19 de marzo de 2026, Reglamento de Protección al Usuario (PDF)', url: 'https://sb.gob.do/media/cwljkxke/tercera-resoluci%C3%B3n-jm-19-marzo-2026-aprobaci%C3%B3n-modificaci%C3%B3n-integral-reglamento-prousuario.pdf' },
+    { name: 'Tribunal Constitucional: Sentencia TC/0235/26, del 28 de abril de 2026 (artículo 91 de la Ley 183-02 y la usura) (PDF)', url: 'https://tribunalsitestorage.blob.core.windows.net/media/67690/tc-0235-26-tc-01-2023-0020.pdf' },
+    { name: 'Superintendencia de Bancos: Carta Circular CCI-REG-202500009, del 2 de junio de 2025, sobre la Tasa Anual Efectiva (TAE) (PDF)', url: 'https://sb.gob.do/media/iz2bpfcc/carta-circular-cci-reg-202500009-tasa-anua-efectiva-tae-signed.pdf' },
+    { name: 'Registro Inmobiliario: Código Civil de la República Dominicana, artículo 1907 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Civil_RD.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Superintendencia de Bancos', url: 'https://sb.gob.do/media/c3hhtvb1/ley-no-183-02-monetaria-y-financiera.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Modificada muchas veces, entre otras por las leyes 147-00, 288-04, 227-06, 495-06 y 253-12. La Ley 30-26, promulgada el 18 de junio de 2026, cambió los recargos por mora, el interés indemnizatorio, creó los acuerdos de pago y cambió tasas del impuesto sobre la renta.',
-      en: 'Amended many times, among others by Laws 147-00, 288-04, 227-06, 495-06 and 253-12. Law 30-26, promulgated on 18 June 2026, changed the late-payment surcharges and the compensatory interest, created payment agreements and changed income tax rates.',
+      es: 'Modificada muchas veces, entre otras por las leyes 147-00, 288-04, 227-06, 495-06 y 253-12. La Ley 25-24, del 29 de julio de 2024, cambió el artículo 11, sobre quién responde junto con el contribuyente, después de que el Tribunal Constitucional anulara dos de sus literales (TC/0943/23). La Ley 59-25, del 30 de julio de 2025, cambió el artículo 56, sobre los servicios por internet de la DGII. La Ley 30-26, promulgada el 18 de junio de 2026, cambió los recargos por mora, el interés indemnizatorio, creó los acuerdos de pago y cambió tasas del impuesto sobre la renta. El texto completo que publicamos llega hasta la Ley 253-12.',
+      en: 'Amended many times, among others by Laws 147-00, 288-04, 227-06, 495-06 and 253-12. Law 25-24, of 29 July 2024, changed article 11, on who is liable together with the taxpayer, after the Constitutional Court struck down two of its items (TC/0943/23). Law 59-25, of 30 July 2025, changed article 56, on the DGII’s online services. Law 30-26, promulgated on 18 June 2026, changed the late-payment surcharges and the compensatory interest, created payment agreements and changed income tax rates. The full text we publish goes up to Law 253-12.',
     },
   },
   topic: 'dinero',
@@ -105,6 +105,8 @@ module.exports = {
     { year: '1992', es: 'El 16 de mayo de 1992 se promulga el Código Tributario, para reunir en una sola ley las reglas de los impuestos internos.', en: 'On 16 May 1992 the Tax Code is enacted, to gather the rules on domestic taxes in a single law.' },
     { year: '2000', es: 'Empiezan los cambios: la Ley 147-00 es la primera de una larga lista de reformas.', en: 'The changes begin: Law 147-00 is the first of a long list of reforms.' },
     { year: '2012', es: 'Después de otras reformas en 2004 y 2006, la Ley 253-12 le hace otro cambio grande.', en: 'After other reforms in 2004 and 2006, Law 253-12 makes another big change.' },
+    { year: '2024', es: 'El Tribunal Constitucional había anulado dos literales del artículo 11. La Ley 25-24, de julio, lo cambia. El proyecto buscaba poner límites claros a cuándo un socio responde por los impuestos de su empresa.', en: 'The Constitutional Court had struck down two items of article 11. Law 25-24, of July, changes it. The bill sought to set clear limits on when a partner is liable for the company’s taxes.' },
+    { year: '2025', es: 'La Ley 59-25, de julio, cambia el artículo 56. Según el proyecto que conocieron los diputados, la DGII puede guardar los datos de los contribuyentes en la nube o en centros de otros, pero responde de mantenerlos en reserva.', en: 'Law 59-25, of July, changes article 56. According to the bill the deputies considered, the DGII may store taxpayers’ data in the cloud or in others’ data centres, but is responsible for keeping it confidential.' },
     { year: '2026', es: 'La Ley 30-26, de junio de 2026, cambia los recargos por atraso, crea los acuerdos de pago y cambia las tasas del impuesto sobre la renta.', en: 'Law 30-26, of June 2026, changes late-payment surcharges, creates payment agreements and changes income tax rates.' },
   ],
   quiz: [
@@ -117,6 +119,7 @@ module.exports = {
     en: 'At the colmado (corner shop) they say Doña Fela\'s rooster crows at five, but on the 20th of the month the tax office is up before him.',
   },
   articles: [
+    { n: '11', es: 'Dice quiénes responden junto con el contribuyente por la deuda de impuestos. La Ley 25-24 lo cambió en 2024, y el texto completo de esta página trae la versión de antes.', en: 'Says who is liable for the tax debt together with the taxpayer. Law 25-24 changed it in 2024, and the full text on this page has the earlier version.' },
     { n: '21', es: 'Las acciones del fisco para exigir declaraciones, revisar las presentadas y cobrar el impuesto prescriben a los tres años.', en: 'The tax office\'s right to demand returns, challenge filed ones and collect the tax expires after three years.' },
     { n: '27', es: 'Desde la Ley 30-26: interés indemnizatorio mensual igual al promedio anual de la tasa activa de los bancos múltiples publicada por el Banco Central, más 30 puntos básicos; la DGII fija cada año el porcentaje.', en: 'Since Law 30-26: monthly compensatory interest equal to the annual average lending rate of multiple banks published by the Central Bank, plus 30 basis points; the DGII sets the percentage each year.' },
     { n: '50', es: 'Deberes formales: llevar libros, inscribirse en el RNC, presentar declaraciones, guardar documentos por diez años y emitir comprobantes fiscales.', en: 'Formal duties: keep books, register in the RNC, file returns, keep records for ten years and issue fiscal receipts.' },
@@ -156,7 +159,10 @@ module.exports = {
     { name: 'DGII: Recursos de reconsideración y reclamos tributarios (PDF)', url: 'https://dgii.gov.do/servicios/Catlogos%20completos/RecursosdeReconsideraci%C3%B3nyReclamosTributarios.pdf' },
     { name: 'DGII: Nuevos plazos de facturación electrónica para colmados, pymes y otros sectores (30-11-2026)', url: 'https://www.dgii.gov.do/noticias/Paginas/Nuevos-plazos-Facturacion-Electronica-colmados-pymes-otros-sectores.aspx' },
     { name: 'DGII: Reglamento 1-18 del ISC (cita la fecha de la Ley 11-92, PDF)', url: 'https://dgii.gov.do/legislacion/reglamentos/Documents/2018/01-18.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 25-24, del 29 de julio de 2024, G. O. 11157, y Ley núm. 59-25, del 30 de julio de 2025, G. O. 11206: títulos oficiales)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Senado de la República: Acta núm. 0226 del 17 de julio de 2024 (informe sobre el proyecto que modifica el artículo 11 y la sentencia TC/0943/23) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/0c3b6de1-b571-4839-ab4b-8eae0f8242e7/content' },
+    { name: 'Cámara de Diputados: Acta núm. 44 del 10 de julio de 2025 (proyecto que modifica el artículo 56) (PDF)', url: 'https://camaradediputados.gob.do/download/1813/2025-primera-legislatura-ordinaria/28022/acta-44-del-jueves-10-de-julio-de-2025.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/11-92.pdf', fetched: '2026-12-20', edition: { es: 'texto actualizado por la DGII con modificaciones posteriores, hasta la Ley 253-12', en: 'text updated by DGII with later changes, up to Law 253-12' }, ocr: false },
 };

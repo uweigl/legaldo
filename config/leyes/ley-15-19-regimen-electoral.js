@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'derogada',
     note: {
-      es: 'Derogada y sustituida por la Ley 20-23, Orgánica del Régimen Electoral, promulgada el 17 de febrero de 2023 (artículo 341 de la Ley 20-23).',
-      en: 'Repealed and replaced by Law 20-23, the Organic Law of the Electoral Regime, promulgated on 17 February 2023 (article 341 of Law 20-23).',
+      es: 'Derogada y sustituida por la Ley 20-23, Orgánica del Régimen Electoral, promulgada el 17 de febrero de 2023 (artículo 341 de la Ley 20-23). La Ley Orgánica 13-26, del 26 de marzo de 2026, dice otra vez en su título que la deroga, con todas sus modificaciones.',
+      en: 'Repealed and replaced by Law 20-23, the Organic Law of the Electoral Regime, promulgated on 17 February 2023 (article 341 of Law 20-23). Organic Law 13-26, of 26 March 2026, states again in its title that it repeals it, with all its amendments.',
     },
   },
   topic: 'derechos',
@@ -66,6 +66,7 @@ module.exports = {
   history: [
     { year: '2019', es: 'El 18 de febrero de 2019 se promulga la Ley 15-19, Orgánica de Régimen Electoral.', en: 'On 18 February 2019 Law 15-19, the Organic Electoral Law, is enacted.' },
     { year: '2023', es: 'El 17 de febrero de 2023 la Ley 20-23 la deroga y la sustituye. Desde entonces las reglas de las elecciones están en la ley nueva.', en: 'On 17 February 2023 Law 20-23 repeals and replaces it. Since then the election rules are in the new law.' },
+    { year: '2026', es: 'La Ley 13-26, del 26 de marzo, vuelve a decir que queda derogada, con todos sus cambios.', en: 'Law 13-26, of 26 March, says again that it is repealed, with all its amendments.' },
   ],
   quiz: [
     { q: { es: 'La Ley 15-19 sigue siendo la ley electoral de hoy.', en: 'Law 15-19 is still today’s electoral law.' }, true: false, a: { es: 'No. La derogó y sustituyó la Ley 20-23, de febrero de 2023.', en: 'No. Law 20-23, of February 2023, repealed and replaced it.' } },
@@ -92,6 +93,7 @@ module.exports = {
   sources: [
     { name: 'Junta Central Electoral: Ley núm. 20-23, Gaceta Oficial núm. 11100, artículo 341 (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
     { name: 'Junta Central Electoral: portal de transparencia, leyes (Ley 15-19 y Ley 20-23)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=42' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 13-26, del 26 de marzo de 2026, Gaceta Oficial núm. 11236: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
 };

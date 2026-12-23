@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente. El artículo 177 (vacaciones) fue modificado por la Ley núm. 97-97. En marzo de 2026 un proyecto de reforma del Código seguía en discusión en el Congreso, sin aprobarse.',
-      en: 'Still in force. Article 177 (holidays) was amended by Law 97-97. In March 2026 a bill to reform the Code was still being debated in Congress and had not been passed.',
+      es: 'Sigue vigente. El artículo 177 (vacaciones) fue modificado por la Ley núm. 97-97. La Ley núm. 2-23, del 17 de enero de 2023, cambió los artículos 640 y 641, sobre el recurso de casación en los casos de trabajo; el texto completo que publicamos los trae como eran antes. En marzo de 2026 un proyecto de reforma del Código seguía en discusión en el Congreso, sin aprobarse.',
+      en: 'Still in force. Article 177 (holidays) was amended by Law 97-97. Law 2-23, of 17 January 2023, changed articles 640 and 641, on the cassation appeal in employment cases; the full text we publish has them as they were before. In March 2026 a bill to reform the Code was still being debated in Congress and had not been passed.',
     },
   },
   topic: 'trabajo',
@@ -112,6 +112,7 @@ module.exports = {
     { year: '1992', es: 'El 29 de mayo se promulga la Ley 16-92, el Código de Trabajo de hoy. Deroga el código de 1951 y decenas de esas leyes sueltas, y lo junta todo en un solo texto.', en: 'On 29 May Law 16-92, today’s Labour Code, is enacted. It repeals the 1951 code and dozens of those separate laws, and puts everything in one text.' },
     { year: '1993', es: 'El Decreto 258-93 aprueba el reglamento que explica cómo aplicar el Código.', en: 'Decree 258-93 approves the regulation that explains how to apply the Code.' },
     { year: '1997', es: 'La Ley 97-97 cambia el artículo 177 y fija las vacaciones en 14 días laborables pagados después de un año de trabajo.', en: 'Law 97-97 changes article 177 and sets holidays at 14 paid working days after one year of work.' },
+    { year: '2023', es: 'La Ley 2-23, sobre el recurso de casación, cambia los artículos 640 y 641: el recurso se deposita en la Suprema Corte de Justicia y el plazo es el de esa ley.', en: 'Law 2-23, on the cassation appeal, changes articles 640 and 641: the appeal is filed at the Supreme Court of Justice and the deadline is the one in that law.' },
     { year: '2026', es: 'En marzo, un proyecto para reformar el Código seguía en discusión en el Congreso, sin aprobarse.', en: 'In March, a bill to reform the Code was still being debated in Congress and had not been passed.' },
   ],
   quiz: [
@@ -131,6 +132,7 @@ module.exports = {
     { n: '177', es: 'Vacaciones de 14 días laborables pagados después de un año, y 18 días después de cinco años (modificado por la Ley 97-97).', en: 'Holidays of 14 paid working days after one year, and 18 days after five years (amended by Law 97-97).' },
     { n: '219', es: 'Salario de Navidad: la doceava parte del salario ordinario del año, con tope de cinco salarios mínimos.', en: 'Christmas salary: one twelfth of the year\'s ordinary wages, capped at five minimum wages.' },
     { n: '233', es: 'A una mujer no la pueden despedir por estar embarazada; ese despido no vale. Si el patrón la despide estando embarazada, o en los seis meses después del parto, sin consultar antes a Trabajo, le debe sus prestaciones y además cinco meses de salario.', en: 'A woman may not be dismissed for being pregnant; such a dismissal is void. If the employer dismisses her while pregnant, or within six months after the birth, without first going to the Labour authority, it owes her severance benefits plus five months’ wages.' },
+    { n: '641', es: 'Casación en casos de trabajo: el plazo es el de la Ley 2-23, y no se admite si la condena no pasa de 20 salarios mínimos (modificado por la Ley 2-23).', en: 'Cassation in employment cases: the deadline is the one in Law 2-23, and it is not admitted if the award does not exceed 20 minimum wages (amended by Law 2-23).' },
     { n: '702', es: 'Las acciones por despido, dimisión, preaviso y cesantía prescriben en dos meses.', en: 'Claims for dismissal, resignation for cause, notice and severance expire after two months.' },
   ],
   faq: [
@@ -166,7 +168,8 @@ module.exports = {
     { name: 'Ministerio de Trabajo: Marco legal', url: 'https://mt.gob.do/sobre-nosotros/marco-legal-2/' },
     { name: 'Acento: La reforma al Código de Trabajo sigue pendiente en el Congreso (16 de marzo de 2026)', url: 'https://acento.com.do/economia/reforma-al-codigo-de-trabajo-sigue-pendiente-en-el-congreso-tras-mas-de-un-ano-de-debates-9640361.html' },
     { name: 'Comité Nacional de Salarios: Resolución CNS-02-2025, salario mínimo para las trabajadoras y los trabajadores domésticos (PDF, Ministerio de Trabajo)', url: 'https://mt.gob.do/transparencia/wp-content/uploads/sites/2/2025/09/RESOLUCION-CNS-02-2025-DE-LAS-TRABAJADORAS-Y-TRABAJADORES-DOMESTICOS-1.pdf' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2023, núm. 11095, Ley núm. 2-23 sobre Recurso de Casación, artículos 89 y 90 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2023.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Trabajo', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf', fetched: '2026-12-20', edition: { es: 'edición del Ministerio de Trabajo, sin sus notas al pie; incluye la modificación de la Ley 103-99', en: 'Ministry of Labour edition, without its footnotes; includes the change made by Law 103-99' }, ocr: false },
 };

@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'vigente',
     note: {
-      es: 'Sustituyó y derogó la Ley 72-02 sobre lavado de activos, salvo algunos artículos que la propia ley dejó vigentes, y derogó la Ley 480-08 de Zonas Financieras Internacionales.',
-      en: 'It replaced and repealed Law 72-02 on money laundering, except some articles the law itself kept in force, and repealed Law 480-08 on International Financial Zones.',
+      es: 'Vigente. Sustituyó y derogó la Ley 72-02 sobre lavado de activos, salvo algunos artículos que la propia ley dejó vigentes, y derogó la Ley 480-08 de Zonas Financieras Internacionales. En 2024 la Ley 1-24 sumó la Dirección Nacional de Inteligencia al comité del artículo 90, pero el Tribunal Constitucional anuló esa ley completa (TC/0767/24). En enero de 2026 salió otra ley de inteligencia, la 1-26; su título oficial no dice que cambie la Ley 155-17, y todavía no hemos podido leer su texto publicado.',
+      en: 'In force. It replaced and repealed Law 72-02 on money laundering, except some articles the law itself kept in force, and repealed Law 480-08 on International Financial Zones. In 2024 Law 1-24 added the National Intelligence Directorate to the committee in article 90, but the Constitutional Court struck down that whole law (TC/0767/24). In January 2026 another intelligence law came out, Law 1-26; its official title does not say that it changes Law 155-17, and we have not yet been able to read its published text.',
     },
   },
   topic: 'dinero',
@@ -95,6 +95,7 @@ module.exports = {
     { year: '2002', es: 'El 7 de junio de 2002 la Ley 72-02 castiga el lavado del dinero que viene de delitos graves y crea un sistema para detectarlo.', en: 'On 7 June 2002 Law 72-02 punishes laundering money from serious crimes and creates a system to detect it.' },
     { year: '2013', es: 'El país entra al Foro Global para la Transparencia en asuntos de impuestos y se compromete a saber quién está detrás de cada negocio.', en: 'The country joins the Global Forum on Transparency for tax purposes and commits to knowing who is behind each business.' },
     { year: '2017', es: 'El 1 de junio de 2017 se promulga la Ley 155-17, que sustituye la de 2002 y suma la lucha contra el dinero para el terrorismo.', en: 'On 1 June 2017 Law 155-17 is enacted, replacing the 2002 law and adding the fight against terrorist financing.' },
+    { year: '2024', es: 'En enero, la Ley 1-24 suma la Dirección Nacional de Inteligencia al comité que coordina la lucha contra el lavado. En diciembre, el Tribunal Constitucional anula esa ley, por la forma en que se aprobó.', en: 'In January, Law 1-24 adds the National Intelligence Directorate to the committee that coordinates the fight against laundering. In December, the Constitutional Court strikes down that law, because of the way it was passed.' },
   ],
   quiz: [
     { q: { es: 'Si el banco me pide justificar un depósito, es que me están acusando.', en: 'If the bank asks me to justify a deposit, I am being accused.' }, true: false, a: { es: 'No. La ley obliga al banco a conocer a su cliente. El reporte del banco no es una acusación.', en: 'No. The law requires the bank to know its customer. A bank report is not an accusation.' } },
@@ -133,7 +134,9 @@ module.exports = {
   sources: [
     { name: 'Superintendencia de Bancos: Ley 155-17 contra el lavado de activos y el financiamiento del terrorismo (PDF)', url: 'https://sb.gob.do/media/4fod21i0/ley155-17-contra-el-lavado-de-activos-financiamiento-del-terrorismo.pdf' },
     { name: 'Superintendencia de Bancos: Ley 155-17 (ficha, estatus vigente)', url: 'https://sb.gob.do/regulacion/leyes/ley-no-155-17-lavado-de-activos-y-el-financiamiento-del-terrorismo/' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 1-24, del 15 de enero de 2024, G. O. 11139, y Ley núm. 1-26, del 9 de enero de 2026, G. O. 11227: títulos oficiales)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Presidencia de la República: el consultor jurídico sobre la sentencia TC/0767/24 que anuló la Ley 1-24 (9 de diciembre de 2024)', url: 'https://presidencia.gob.do/noticias/consultor-juridico-del-poder-ejecutivo-aclara-aspectos-sobre-la-sentencia-del-tribunal' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Superintendencia de Bancos', url: 'https://sb.gob.do/media/4fod21i0/ley155-17-contra-el-lavado-de-activos-financiamiento-del-terrorismo.pdf', fetched: '2026-12-20', ocr: true },
 };

@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Modificada en 2025 por la Ley 46-25, que según la prensa aumentó las penas de la trata, eliminó su prescripción y dejó de tomar en cuenta el consentimiento de la víctima. Los fiscales la aplicaban así en noviembre de 2026.',
-      en: 'Amended in 2025 by Law 46-25, which according to the press raised the penalties for trafficking, removed its statute of limitations and stopped taking the victim’s consent into account. Prosecutors were applying it this way in November 2026.',
+      es: 'Modificada dos veces. La Ley 63-24, del 31 de octubre de 2024, cambió los artículos 3 y 7. La Ley 46-25, del 21 de julio de 2025, subió las penas de la trata y del tráfico de migrantes, cambió los castigos de los cómplices y los agravantes, y dejó la trata sin prescripción. Aquí explicamos el texto que aprobó el Senado y que la Cámara de Diputados conoció sin cambios; todavía no hemos podido leer la copia de la Gaceta Oficial. El texto completo que publicamos es el de 2003.',
+      en: 'Amended twice. Law 63-24, of 31 October 2024, changed articles 3 and 7. Law 46-25, of 21 July 2025, raised the penalties for trafficking and for migrant smuggling, changed the penalties for accomplices and the aggravating circumstances, and left trafficking with no time limit for prosecution. Here we explain the text the Senate passed and the Chamber of Deputies took up unchanged; we have not yet been able to read the Official Gazette copy. The full text we publish is the 2003 one.',
     },
   },
   topic: 'justicia',
@@ -34,7 +34,7 @@ module.exports = {
   ],
   duties: [
     { es: 'No puede cobrar por meter o sacar a nadie del país por la vía ilegal: es delito con años de cárcel.', en: 'You can’t charge to take anyone into or out of the country illegally: it is a crime with years in prison.' },
-    { es: 'Ayudar, aunque sea solo llevando el bote o prestando la casa, puede contar como complicidad, con la misma pena.', en: 'Helping, even just by steering the boat or lending your house, can count as complicity, with the same penalty.' },
+    { es: 'Ayudar, aunque sea solo llevando el bote o prestando la casa, puede contar como complicidad, que también se paga con años de cárcel.', en: 'Helping, even just by steering the boat or lending your house, can count as complicity, which also carries years in prison.' },
     { es: 'Intentarlo, aunque no se logre, se castiga como si se hubiera hecho.', en: 'Trying it, even if it doesn’t work, is punished as if it had been done.' },
   ],
   parts: [
@@ -55,8 +55,8 @@ module.exports = {
     {
       h: { es: '¿Qué penas trae?', en: 'What are the penalties?' },
       p: {
-        es: 'El texto original de 2003 ya castigaba estos delitos con reclusión: de diez a quince años el tráfico de migrantes y de quince a veinte años la trata, más multas en salarios mínimos. La reforma de 2025, la Ley 46-25, subió las penas de la trata.\n\nLa tentativa (intentarlo aunque no se logre) se castiga como si se hubiera hecho, y los cómplices reciben la misma pena que el autor. Hay agravantes que suman cinco años más, por ejemplo si la víctima es menor de dieciocho años, si hay varias víctimas, si se trata de un grupo organizado o si el autor es pariente o pareja de la víctima. Las empresas también pueden ser castigadas, hasta con su cierre.',
-        en: 'The original 2003 text already punished these crimes with imprisonment: ten to fifteen years for migrant smuggling and fifteen to twenty years for trafficking, plus fines in minimum wages. The 2025 reform, Law 46-25, raised the penalties for trafficking.\n\nAn attempt (trying even if it fails) is punished as if it had been done, and accomplices get the same penalty as the main offender. Aggravating circumstances add five more years, for example if the victim is under eighteen, if there are several victims, if an organised group is involved or if the offender is a relative or partner of the victim. Companies can also be punished, even with closure.',
+        es: 'La Ley 46-25, de 2025, las subió. Según el texto que aprobó el Senado, la trata se castiga con 20 a 25 años de reclusión, y el tráfico de migrantes con 15 a 20 años. También hay multas altas, en salarios mínimos.\n\nEl cómplice tiene su propia pena: de 15 a 20 años en la trata, y de 10 a 15 años en el tráfico.\n\nLas penas suben si hay agravantes, por ejemplo si la víctima es menor de 18 años, si el autor es su pariente o su pareja, si es funcionario, o si hay un grupo organizado. Si alguien muere, la pena llega hasta 40 años. Intentarlo, aunque no se logre, se castiga igual. La trata no prescribe: se puede perseguir aunque pasen los años. Las empresas también pueden ser castigadas, hasta con su cierre.',
+        en: 'Law 46-25, of 2025, raised them. According to the text the Senate passed, trafficking carries 20 to 25 years in prison, and migrant smuggling 15 to 20 years. There are also high fines, in minimum wages.\n\nAn accomplice has a separate penalty: 15 to 20 years for trafficking, and 10 to 15 years for smuggling.\n\nThe penalties go up with aggravating circumstances, for example if the victim is under 18, if the offender is a relative or partner, if the offender is a public official, or if there is an organised group. If someone dies, the penalty goes up to 40 years. Trying it, even if it fails, is punished the same. Trafficking has no time limit: it can be prosecuted even years later. Companies can also be punished, even with closure.',
       },
     },
     {
@@ -76,8 +76,8 @@ module.exports = {
     {
       h: { es: 'Si a usted lo acusan', en: 'If you are the one accused' },
       p: {
-        es: 'Como en todo caso penal, usted tiene derecho a un abogado, a guardar silencio y a ser tratado como inocente hasta que haya sentencia. Las penas de esta ley son altas, así que conviene buscar defensa desde el primer día.\n\nTenga presente que el consentimiento de la víctima no sirve de excusa en la trata, y que haber "solo llevado el bote" o "solo prestado la casa" puede contar como complicidad, con la misma pena que el autor.',
-        en: 'As in any criminal case, you have the right to a lawyer, to remain silent and to be treated as innocent until there is a judgment. The penalties in this law are high, so it is wise to get a defence from day one.\n\nBear in mind that the victim’s consent is no excuse in trafficking, and that having "only driven the boat" or "only lent the house" can count as complicity, with the same penalty as the main offender.',
+        es: 'Como en todo caso penal, usted tiene derecho a un abogado, a guardar silencio y a ser tratado como inocente hasta que haya sentencia. Las penas de esta ley son altas, así que conviene buscar defensa desde el primer día.\n\nTenga presente que el consentimiento de la víctima no sirve de excusa en la trata, y que haber "solo llevado el bote" o "solo prestado la casa" puede contar como complicidad. Desde la Ley 46-25 el cómplice tiene una pena propia, que también es de muchos años.',
+        en: 'As in any criminal case, you have the right to a lawyer, to remain silent and to be treated as innocent until there is a judgment. The penalties in this law are high, so it is wise to get a defence from day one.\n\nBear in mind that the victim’s consent is no excuse in trafficking, and that having "only driven the boat" or "only lent the house" can count as complicity. Since Law 46-25 an accomplice has a separate penalty, which is also many years.',
       },
     },
   ],
@@ -87,20 +87,21 @@ module.exports = {
   },
   history: [
     { year: '2003', es: 'Como el país no tenía una ley clara contra la trata y el tráfico de migrantes, el 7 de agosto de 2003 se promulga la Ley 137-03.', en: 'Since the country had no clear law against trafficking and migrant smuggling, Law 137-03 is enacted on 7 August 2003.' },
-    { year: '2025', es: 'La Ley 46-25 sube las penas de la trata, quita su prescripción y deja de tomar en cuenta el consentimiento de la víctima.', en: 'Law 46-25 raises penalties for trafficking, removes its time limit and stops taking the victim’s consent into account.' },
+    { year: '2024', es: 'La Ley 63-24, del 31 de octubre, escribe de nuevo los artículos 3 y 7. En el texto del Senado, si la víctima es niño, niña o adolescente, no hace falta probar que hubo engaño ni fuerza.', en: 'Law 63-24, of 31 October, rewrites articles 3 and 7. In the Senate’s text, if the victim is a child or teenager, there is no need to prove deception or force.' },
+    { year: '2025', es: 'La Ley 46-25, del 21 de julio, sube las penas de la trata y del tráfico de migrantes, y la trata deja de prescribir.', en: 'Law 46-25, of 21 July, raises the penalties for trafficking and migrant smuggling, and trafficking no longer has a time limit.' },
     { year: '2026', es: 'En noviembre de 2026 los fiscales aplican la ley con esos cambios.', en: 'In November 2026 prosecutors apply the law with those changes.' },
   ],
   quiz: [
     { q: { es: 'Si la víctima dijo que sí, ya no es trata.', en: 'If the victim said yes, it is no longer trafficking.' }, true: false, a: { es: 'No. Hay trata aunque la víctima haya dicho que sí: su consentimiento no libra al culpable.', en: 'No. It is trafficking even if the victim agreed: their consent does not free the guilty party.' } },
-    { q: { es: 'El que solo lleva el bote o presta la casa también puede ir preso.', en: 'Someone who only drives the boat or lends the house can also go to prison.' }, true: true, a: { es: 'Sí. Ayudar, aunque sea así, puede contar como complicidad, con la misma pena.', en: 'Yes. Helping, even like that, can count as complicity, with the same penalty.' } },
+    { q: { es: 'El que solo lleva el bote o presta la casa también puede ir preso.', en: 'Someone who only drives the boat or lends the house can also go to prison.' }, true: true, a: { es: 'Sí. Ayudar, aunque sea así, puede contar como complicidad, y el cómplice también se expone a muchos años de cárcel.', en: 'Yes. Helping, even like that, can count as complicity, and an accomplice also faces many years in prison.' } },
     { q: { es: 'A la víctima de trata la castigan junto con los culpables.', en: 'The trafficking victim is punished along with the guilty.' }, true: false, a: { es: 'No. La ley protege a la víctima: le garantiza privacidad, atención y asistencia legal.', en: 'No. The law protects the victim: it guarantees privacy, care and legal assistance.' } },
   ],
   joke: null,
   articles: [
     { n: '1', es: 'Define la trata de personas y el tráfico ilícito de migrantes, y explica qué se entiende por explotación.', en: 'Defines human trafficking and migrant smuggling, and explains what counts as exploitation.' },
-    { n: '2', es: 'Castiga a quien promueva, financie, transporte o colabore en la entrada o salida ilegal de personas a cambio de un beneficio.', en: 'Punishes anyone who promotes, finances, transports or helps with the illegal entry or exit of people in exchange for a benefit.' },
-    { n: '3', es: 'Castiga la trata de personas aun con el consentimiento de la víctima; la Ley 46-25 aumentó su pena.', en: 'Punishes human trafficking even with the victim’s consent; Law 46-25 raised its penalty.' },
-    { n: '7', es: 'Lista los agravantes, como la muerte o lesión de la víctima, que sea menor de edad o que el autor sea funcionario.', en: 'Lists aggravating circumstances, such as the victim’s death or injury, the victim being a minor or the offender being a public official.' },
+    { n: '2', es: 'Castiga a quien promueva, organice, transporte o colabore en la entrada, salida o permanencia ilegal de personas a cambio de un beneficio: 15 a 20 años (texto del Senado de la Ley 46-25).', en: 'Punishes anyone who promotes, organises, transports or helps with the illegal entry, exit or stay of people in exchange for a benefit: 15 to 20 years (Senate text of Law 46-25).' },
+    { n: '3', es: 'Castiga la trata de personas aun con el consentimiento de la víctima: 20 a 25 años, y no prescribe (texto del Senado de la Ley 46-25).', en: 'Punishes human trafficking even with the victim’s consent: 20 to 25 years, with no time limit (Senate text of Law 46-25).' },
+    { n: '7', es: 'Agravantes del tráfico de migrantes, como la muerte o lesión de la víctima, que sea menor de edad o que el autor sea funcionario. La Ley 46-25 puso los de la trata en un artículo aparte, el 7-bis.', en: 'Aggravating circumstances for migrant smuggling, such as the victim’s death or injury, the victim being a minor or the offender being a public official. Law 46-25 put those for trafficking in a separate article, 7-bis.' },
     { n: '10', es: 'Las víctimas reciben atención física, psicológica y social, alojamiento, atención médica, educación y oportunidades de empleo.', en: 'Victims receive physical, psychological and social care, housing, medical care, education and job opportunities.' },
   ],
   faq: [
@@ -110,7 +111,7 @@ module.exports = {
     },
     {
       q: { es: '¿Cuál es la pena por trata de personas en República Dominicana?', en: 'What is the penalty for human trafficking in the Dominican Republic?' },
-      a: { es: 'El texto original de la Ley 137-03 fijaba de quince a veinte años de reclusión y multa. La Ley 46-25 de 2025 subió esas penas, y hay agravantes que suman cinco años más.', en: 'The original text of Law 137-03 set fifteen to twenty years’ imprisonment and a fine. Law 46-25 of 2025 raised those penalties, and aggravating circumstances add five more years.' },
+      a: { es: 'Desde la Ley 46-25, de 2025, son 20 a 25 años de reclusión y multa, según el texto que aprobó el Senado. Con agravantes sube, por ejemplo a 25 o 30 años si la víctima es menor de 18 años, y hasta 40 si alguien muere. Antes eran 15 a 20 años.', en: 'Since Law 46-25, of 2025, it is 20 to 25 years in prison and a fine, according to the text the Senate passed. It goes up with aggravating circumstances, for example to 25 to 30 years if the victim is under 18, and up to 40 if someone dies. Before, it was 15 to 20 years.' },
     },
     {
       q: { es: '¿Dónde denuncio un caso de trata?', en: 'Where do I report a trafficking case?' },
@@ -129,7 +130,12 @@ module.exports = {
     { name: 'Acento: algunas novedades legales de 2025 (Ley 46-25)', url: 'https://acento.com.do/opinion/algunas-novedades-legales-de-2025-9598129.html' },
     { name: 'Acento: la fiscalía aplica la Ley 137-03 modificada por la Ley 46-25 (11 de noviembre de 2026)', url: 'https://acento.com.do/actualidad/imponen-tres-meses-de-prision-preventiva-a-dos-investigados-por-trata-y-explotacion-sexual-de-menores-en-santiago-9788144.html' },
     { name: 'Poder Judicial: Código Procesal Penal (derechos del imputado y de la víctima, PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_Procesal_Penal.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 63-24, del 31 de octubre de 2024, G. O. 11171, y Ley núm. 46-25, del 21 de julio de 2025, G. O. 11202: títulos oficiales)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Senado de la República: Acta núm. 0045 del 6 de mayo de 2025 (texto del proyecto de la Ley 46-25) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/4386e688-fd2e-4188-a5e7-2baf35a8394b/content' },
+    { name: 'Senado de la República: Acta núm. 0046 del 13 de mayo de 2025 (cambios y aprobación en segunda discusión) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/00094b52-6f09-4836-8077-8f526d1ae77f/content' },
+    { name: 'Cámara de Diputados: Acta núm. 43 del 9 de julio de 2025 (informe favorable, sin cambios) (PDF)', url: 'https://camaradediputados.gob.do/download/1813/2025-primera-legislatura-ordinaria/27735/acta-43-del-miercoles-09-de-julio-de-2025.pdf' },
+    { name: 'Senado de la República: Acta núm. 0015 del 22 de octubre de 2024 (texto del proyecto de la Ley 63-24) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/f1bc4e77-25f8-4634-96d8-b7d2ea78926a/content' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley%20No.137-03%20Sobre%20Tr%C3%A1fico%20Ilicito%20de%20Migraci%C3%B3n%20y%20Trata%20de%20Personas.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

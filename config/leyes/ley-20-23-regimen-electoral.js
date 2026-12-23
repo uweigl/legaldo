@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente. Derogó y sustituyó la Ley 15-19. El Tribunal Constitucional, en la sentencia TC/0788/24, declaró inconstitucionales sus artículos 156 y 157, sobre las candidaturas independientes.',
-      en: 'In force. It repealed and replaced Law 15-19. In ruling TC/0788/24 the Constitutional Court struck down its articles 156 and 157, on independent candidacies.',
+      es: 'Vigente. Derogó y sustituyó la Ley 15-19. El Tribunal Constitucional, en la sentencia TC/0788/24, declaró inconstitucionales sus artículos 156 y 157, sobre las candidaturas independientes. Después, la Ley Orgánica 13-26, del 26 de marzo de 2026 (Gaceta Oficial núm. 11236), derogó los artículos 156, 157 y 158. El texto completo que publicamos todavía los trae.',
+      en: 'In force. It repealed and replaced Law 15-19. In ruling TC/0788/24 the Constitutional Court struck down its articles 156 and 157, on independent candidacies. Later, Organic Law 13-26, of 26 March 2026 (Official Gazette no. 11236), repealed articles 156, 157 and 158. The full text we publish still includes them.',
     },
   },
   topic: 'derechos',
@@ -99,6 +99,7 @@ module.exports = {
     { year: '2019', es: 'El 18 de febrero se aprueba la Ley 15-19, Orgánica del Régimen Electoral.', en: 'On 18 February Law 15-19, the Organic Electoral Law, is passed.' },
     { year: '2023', es: 'Para fortalecer a la JCE y lograr elecciones más transparentes, el 17 de febrero se promulga la Ley 20-23, que sustituye la Ley 15-19.', en: 'To strengthen the Electoral Board (JCE) and make elections more transparent, Law 20-23 is enacted on 17 February, replacing Law 15-19.' },
     { year: '2024', es: 'El Tribunal Constitucional, en la Sentencia TC/0788/24, anula sus artículos 156 y 157, sobre las candidaturas independientes.', en: 'The Constitutional Court, in ruling TC/0788/24, strikes down its articles 156 and 157, on independent candidacies.' },
+    { year: '2026', es: 'La Ley Orgánica 13-26, del 26 de marzo, deroga los artículos 156, 157 y 158. Según la Presidencia, las candidaturas quedan para los partidos, agrupaciones y movimientos políticos.', en: 'Organic Law 13-26, of 26 March, repeals articles 156, 157 and 158. According to the Presidency, candidacies are left to political parties, groups and movements.' },
   ],
   quiz: [
     { q: { es: 'Si le toca trabajar el día de elecciones, el patrón le puede descontar el rato que fue a votar.', en: 'If you must work on election day, your employer can dock your pay for the time you went to vote.' }, true: false, a: { es: 'No. El patrón tiene que darle el tiempo para votar sin descontarle el salario.', en: 'No. The employer must give you time to vote without docking your pay.' } },
@@ -114,6 +115,7 @@ module.exports = {
     { n: '13', es: 'La JCE tiene un presidente y cuatro miembros con suplentes, elegidos por el Senado por cuatro años con dos tercios de los senadores presentes.', en: 'The JCE has a president and four members with alternates, elected by the Senate for four years by two thirds of the senators present.' },
     { n: '80', es: 'La cédula no se renueva salvo pérdida o deterioro, cambio de nombre o estado civil, o caducidad.', en: 'The cédula is not renewed except for loss or damage, change of name or civil status, or expiry.' },
     { n: '85', es: 'La inscripción con fines electorales se suspende desde 120 días antes de las primeras elecciones ordinarias hasta 30 días después de las últimas.', en: 'Registration for voting is suspended from 120 days before the first ordinary elections until 30 days after the last.' },
+    { n: '156', es: 'Los artículos 156, 157 y 158 hablaban de las candidaturas independientes. La Ley 13-26 los derogó en marzo de 2026.', en: 'Articles 156, 157 and 158 were about independent candidacies. Law 13-26 repealed them in March 2026.' },
     { n: '229', es: 'El día de elecciones no es laborable; quien deba trabajar tiene derecho al tiempo para votar sin rebaja de salario.', en: 'Election day is not a working day; anyone who must work is entitled to time to vote without loss of pay.' },
     { n: '236', es: 'Se vota en un solo día, de 7:00 a. m. a 5:00 p. m., presentando la cédula de identidad y electoral.', en: 'Voting takes place on one day, from 7 a.m. to 5 p.m., showing the cédula de identidad y electoral.' },
   ],
@@ -148,7 +150,9 @@ module.exports = {
   sources: [
     { name: 'Junta Central Electoral: Ley núm. 20-23, Gaceta Oficial núm. 11100 (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
     { name: 'Acento: editorial sobre la sentencia TC/0788/24 y los artículos 156 y 157 de la Ley 20-23 (17/12/2024)', url: 'https://acento.com.do/editorial/una-extralimitacion-manipuladora-del-tribunal-constitucional-9435541.html' },
+    { name: 'Presidencia de la República: promulgación de la Ley núm. 13-26 sobre las candidaturas independientes', url: 'https://presidencia.gob.do/noticias/presidente-abinader-promulga-ley-num-13-26-aprobada-por-el-congreso-nacional-respecto' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 13-26, del 26 de marzo de 2026, Gaceta Oficial núm. 11236: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Junta Central Electoral (Gaceta Oficial núm. 11100)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download', fetched: '2026-12-20', ocr: false },
 };

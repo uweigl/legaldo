@@ -8,10 +8,10 @@ module.exports = {
   date: '2004-07-30',
   gaceta: null,
   status: {
-    code: 'vigente',
+    code: 'modificada',
     note: {
-      es: 'Está en vigor y funciona junto con la Ley General de Medio Ambiente 64-00, cuyas reglas de responsabilidad y sanciones aplica. Los límites de cada parque están descritos en la propia ley; para un terreno concreto, confirme siempre la versión vigente con el Ministerio de Medio Ambiente.',
-      en: 'In force, and it works together with General Environment Law 64-00, whose liability and penalty rules it applies. The boundaries of each park are described in the law itself; for a specific piece of land, always confirm the current version with the Ministry of Environment.',
+      es: 'Está en vigor y funciona junto con la Ley General de Medio Ambiente 64-00, cuyas reglas de responsabilidad y sanciones aplica. La Ley 50-24, del 26 de agosto de 2024 (Gaceta Oficial núm. 11164), agregó al artículo 37 una nueva reserva: los manglares de Las Garitas, en Sánchez, Samaná. Los límites de cada parque están descritos en la propia ley; para un terreno concreto, confirme siempre la versión vigente con el Ministerio de Medio Ambiente.',
+      en: 'In force, and it works together with General Environment Law 64-00, whose liability and penalty rules it applies. Law 50-24, of 26 August 2024 (Official Gazette no. 11164), added a new reserve to article 37: the Las Garitas mangroves, in Sánchez, Samaná. The boundaries of each park are described in the law itself; for a specific piece of land, always confirm the current version with the Ministry of Environment.',
     },
   },
   topic: 'ambiente',
@@ -87,6 +87,7 @@ module.exports = {
   history: [
     { year: '2000', es: 'El 18 de agosto se promulga la Ley General de Medio Ambiente, la 64-00. Los títulos de terrenos inscritos antes de esa fecha dentro de un área protegida se reconocen.', en: 'On 18 August the General Environment Law, Law 64-00, is enacted. Land titles registered before that date inside a protected area are recognised.' },
     { year: '2004', es: 'Se aprueba la Ley 202-04, que ordena todos los parques y reservas en un solo sistema, con sus límites escritos en la ley, para cuidarlos para los de hoy y para los que vienen detrás.', en: 'Law 202-04 is passed, organising all parks and reserves into a single system, with their boundaries written into the law, to protect them for people today and those who come after.' },
+    { year: '2024', es: 'La Ley 50-24, del 26 de agosto, declara reserva natural de flora y fauna los manglares de Las Garitas, en Sánchez, Samaná, y los suma a la lista del artículo 37.', en: 'Law 50-24, of 26 August, declares the Las Garitas mangroves, in Sánchez, Samaná, a nature reserve for plants and animals, and adds them to the list in article 37.' },
   ],
   quiz: [
     { q: { es: 'Si vivo muchos años en un terreno del Estado dentro de un parque nacional, me hago dueño.', en: 'If I live for many years on State land inside a national park, I become the owner.' }, true: false, a: { es: 'No. Esos terrenos no se pueden vender ni ganar por el paso del tiempo.', en: 'No. That land can’t be sold or gained through the passing of time.' } },
@@ -129,7 +130,8 @@ module.exports = {
   related: ['ley-64-00-medio-ambiente', 'ley-108-05-registro-inmobiliario', 'ley-344-expropiacion', 'ley-5852-dominio-de-aguas', 'ley-158-01-turismo'],
   sources: [
     { name: 'Registro Inmobiliario: Ley Sectorial de Áreas Protegidas núm. 202-04 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_202-04.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 50-24, del 26 de agosto de 2024, Gaceta Oficial núm. 11164: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_202-04.pdf', fetched: '2026-12-20', ocr: false },
 };

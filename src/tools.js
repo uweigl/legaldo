@@ -45,7 +45,7 @@ const GROUPS = [
 const COMMON_STEPS = [
   b('Registrar el nombre comercial en ONAPI.', 'Register the trade name at ONAPI.', 'Den Handelsnamen bei ONAPI eintragen lassen.'),
   b('Redactar y firmar los documentos constitutivos.', 'Draft and sign the incorporation documents.', 'Die Gründungsdokumente aufsetzen und unterschreiben.'),
-  b('Pagar el impuesto por constitución (1 % del capital social) en la DGII.', 'Pay the incorporation tax (1% of share capital) at the DGII.', 'Die Gründungssteuer (1 % des Stammkapitals) bei der DGII zahlen.'),
+  b('Si la empresa se constituye en 2026, pagar el impuesto por constitución (1 % del capital social) en la DGII; desde 2027 ya no se paga (Ley 30-26, art. 58).', 'If the company is formed in 2026, pay the incorporation tax (1% of share capital) at the DGII; from 2027 it is no longer paid (Law 30-26, art. 58).', 'Bei Gründung im Jahr 2026 die Gründungssteuer (1 % des Stammkapitals) bei der DGII zahlen; ab 2027 entfällt sie (Gesetz 30-26, Art. 58).'),
   b('Matricular la sociedad en el Registro Mercantil de la Cámara de Comercio.', 'Register the company at the Chamber of Commerce’s Mercantile Registry.', 'Die Gesellschaft im Registro Mercantil (Handelsregister) der Handelskammer eintragen lassen.'),
   b('Obtener el RNC en la DGII y declarar el beneficiario final.', 'Obtain the RNC tax number at the DGII and declare the beneficial owner.', 'Die Steuernummer RNC bei der DGII beantragen und den wirtschaftlich Berechtigten melden.'),
   b('Si tendrá empleados, inscribirse en la TSS y en el Ministerio de Trabajo.', 'If you will have employees, register with the TSS and the Ministry of Labor.', 'Wenn Sie Mitarbeitende haben werden: Anmeldung bei der TSS und beim Arbeitsministerium.'),

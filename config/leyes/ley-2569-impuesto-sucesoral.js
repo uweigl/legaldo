@@ -11,8 +11,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente con cambios. La Ley núm. 288-04 fijó la tasa en 3 % y la Ley núm. 173-07 el plazo de 90 días para declarar. El Tribunal Constitucional, en la sentencia TC/0033/12, anuló el artículo 7 (recargo para herederos que viven en el extranjero) y otras disposiciones. La DGII aplica también reglas del Código Tributario y de leyes posteriores.',
-      en: 'In force with changes. Law 288-04 set the rate at 3% and Law 173-07 the 90-day filing deadline. The Constitutional Court, in ruling TC/0033/12, struck down article 7 (a surcharge for heirs living abroad) and other provisions. The DGII also applies rules from the Tax Code and later laws.',
+      es: 'Vigente con cambios. La Ley núm. 288-04 fijó la tasa en 3 % y la Ley núm. 173-07 el plazo de 90 días para declarar. El Tribunal Constitucional, en la sentencia TC/0033/12, anuló el artículo 7 (recargo para herederos que viven en el extranjero) y otras disposiciones. La Ley núm. 30-26, del 18 de junio de 2026 (artículos 55 al 57), escribió de nuevo las exenciones de herencias (artículo 8) y de donaciones (artículo 21), y añadió un párrafo al artículo 17. El texto completo que publicamos es anterior y no trae ese cambio.',
+      en: 'In force with changes. Law 288-04 set the rate at 3% and Law 173-07 the 90-day filing deadline. The Constitutional Court, in ruling TC/0033/12, struck down article 7 (a surcharge for heirs living abroad) and other provisions. Law 30-26, of 18 June 2026 (articles 55 to 57), rewrote the exemptions for inheritances (article 8) and gifts (article 21), and added a paragraph to article 17. The full text we publish is older and does not include that change.',
     },
   },
   topic: 'dinero',
@@ -26,7 +26,7 @@ module.exports = {
     en: 'When a person dies and leaves a house, a farm, accounts or a motorbike, the heirs receive those assets and the law asks them to pay a tax: the inheritance tax. The same law taxes giving property away during one’s lifetime, which is the gift tax. Both are handled by the tax authority, the Dirección General de Impuestos Internos (DGII).',
   },
   rights: [
-    { es: 'Si la herencia vale menos de RD$1,000,000, no paga impuesto; para hijos o padres, el límite es RD$2,000,000 (DGII, 2026).', en: 'If the inheritance is worth under RD$1,000,000, no tax is due; for children or parents, the limit is RD$2,000,000 (DGII, 2026).', de: 'Ist das Erbe weniger als RD$1,000,000 wert, fällt keine Steuer an; für Kinder oder Eltern liegt die Grenze bei RD$2,000,000 (DGII, 2026).' },
+    { es: 'Si la herencia vale menos de RD$1,000,000, no paga impuesto; para hijos, padres y demás parientes en línea directa, el límite es RD$2,000,000 (Ley 30-26).', en: 'If the inheritance is worth under RD$1,000,000, no tax is due; for children, parents and other relatives in direct line, the limit is RD$2,000,000 (Law 30-26).', de: 'Ist das Erbe weniger als RD$1,000,000 wert, fällt keine Steuer an; für Kinder, Eltern und andere Verwandte in gerader Linie liegt die Grenze bei RD$2,000,000 (Ley 30-26).' },
     { es: 'Puede descontar las deudas del fallecido, los gastos del funeral y lo que se les debía a sus trabajadores.', en: 'You can deduct the deceased’s debts, the funeral costs and what was owed to their workers.' },
     { es: 'Los seguros de vida del fallecido y el bien de familia no pagan este impuesto.', en: 'The deceased’s life insurance and the protected family home don’t pay this tax.' },
     { es: 'Si no le da tiempo, puede pedir una prórroga de hasta 105 días más, antes de que se venzan los 90.', en: 'If you run out of time, you can ask for an extension of up to 105 more days, before the 90 run out.' },
@@ -56,8 +56,8 @@ module.exports = {
     {
       h: { es: '¿Hay herencias que no pagan?', en: 'Are some inheritances exempt?' },
       p: {
-        es: 'Sí. Según la guía de la DGII de julio de 2026, no pagan las herencias de menos de RD$1,000,000, y cuando los herederos son parientes directos (hijos o padres) el límite sube a RD$2,000,000. La DGII dice que estos montos se ajustan cada año por la inflación.\n\nTampoco pagan: el bien de familia protegido por la ley, los seguros de vida del fallecido, lo que se deja a instituciones públicas o de caridad reconocidas por el Estado, las cuentas de fondos de pensiones hasta 5 salarios mínimos y las cuentas en asociaciones de ahorros y préstamos hasta RD$3,000.',
-        en: 'Yes. According to the DGII’s guide of July 2026, inheritances under RD$1,000,000 do not pay, and when the heirs are direct relatives (children or parents) the limit rises to RD$2,000,000. The DGII says these amounts are adjusted every year for inflation.\n\nAlso exempt: a family homestead protected by law (bien de familia), the deceased’s life insurance, bequests to public or State-recognised charitable institutions, pension fund accounts up to 5 minimum wages, and savings and loan association accounts up to RD$3,000.',
+        es: 'Sí. Desde la Ley 30-26, de junio de 2026, no pagan las herencias de menos de RD$1,000,000. Cuando los herederos son parientes en línea directa, como hijos, padres, nietos o abuelos, el límite sube a RD$2,000,000. La ley manda a ajustar estos montos cada año por la inflación.\n\nTampoco pagan el bien de familia protegido por la ley, los seguros de vida del fallecido ni lo que se deja a instituciones públicas o de caridad reconocidas por el Estado.\n\nLa guía de la DGII de julio de 2026 añade las cuentas de fondos de pensiones hasta 5 salarios mínimos y las cuentas en asociaciones de ahorros y préstamos hasta RD$3,000.',
+        en: 'Yes. Since Law 30-26, of June 2026, inheritances under RD$1,000,000 do not pay. When the heirs are relatives in direct line, such as children, parents, grandchildren or grandparents, the limit rises to RD$2,000,000. The law says these amounts are to be adjusted every year for inflation.\n\nAlso exempt are a family homestead protected by law (bien de familia), the deceased’s life insurance, and bequests to public or State-recognised charitable institutions.\n\nThe DGII’s guide of July 2026 adds pension fund accounts up to 5 minimum wages, and savings and loan association accounts up to RD$3,000.',
       },
     },
     {
@@ -77,8 +77,8 @@ module.exports = {
     {
       h: { es: '¿Y si regalo un terreno en vida?', en: 'What if I give away land while alive?' },
       p: {
-        es: 'Eso es una donación, y también paga impuesto. Lo paga quien recibe, salvo que el acto diga que lo paga quien dona. Según la DGII, la tasa es la misma del impuesto sobre la renta de las empresas vigente al momento de la donación, que es 27 % desde 2015. La declaración se presenta dentro de los 30 días de la donación.\n\nOjo: si un padre le "vende" a un hijo, o entre esposos o hermanos, la ley puede presumir que fue una donación. En esos casos la DGII aplica la tasa del impuesto sucesoral, que en 2026 es 3 %. No pagan las donaciones a instituciones de caridad reconocidas, las que crean un bien de familia, ni las de bajo valor (para 2026, hasta el monto exento del impuesto sobre la renta, RD$480,000.01 según la DGII).',
-        en: 'That is a gift, and it is taxed too. The recipient pays, unless the deed says the giver pays. According to the DGII, the rate is the corporate income tax rate in force at the time of the gift, which has been 27% since 2015. The return is filed within 30 days of the gift.\n\nNote: if a parent "sells" to a child, or between spouses or siblings, the law may presume it was a gift. In those cases the DGII applies the inheritance tax rate, 3% in 2026. Exempt are gifts to recognised charities, gifts that create a family homestead, and low-value gifts (for 2026, up to the income tax exempt amount, RD$480,000.01 according to the DGII).',
+        es: 'Eso es una donación, y también paga impuesto. Lo paga quien recibe, salvo que el acto diga que lo paga quien dona. Según la DGII, la tasa es la misma del impuesto sobre la renta de las empresas vigente al momento de la donación, que es 27 % desde 2015. La declaración se presenta dentro de los 30 días de la donación.\n\nOjo: si un padre le "vende" a un hijo, o entre esposos o hermanos, la ley puede presumir que fue una donación. Desde la Ley 30-26, en esos casos se cobra la tasa del impuesto sucesoral, que es 3 %.\n\nNo pagan las donaciones a instituciones de caridad reconocidas, las que crean un bien de familia, ni las que no llegan al monto exento del impuesto sobre la renta (RD$480,000.01 para 2026, según la DGII). Si la misma persona le regala varias veces a otra en un año, se suman.',
+        en: 'That is a gift, and it is taxed too. The recipient pays, unless the deed says the giver pays. According to the DGII, the rate is the corporate income tax rate in force at the time of the gift, which has been 27% since 2015. The return is filed within 30 days of the gift.\n\nNote: if a parent "sells" to a child, or between spouses or siblings, the law may presume it was a gift. Since Law 30-26, those cases pay the inheritance tax rate, which is 3%.\n\nExempt are gifts to recognised charities, gifts that create a family homestead, and gifts below the income tax exempt amount (RD$480,000.01 for 2026, according to the DGII). If the same person gives to the same recipient several times in a year, the gifts are added up.',
       },
     },
   ],
@@ -92,9 +92,10 @@ module.exports = {
     { year: '2004', es: 'La Ley 288-04 fija la tasa en 3 %.', en: 'Law 288-04 sets the rate at 3%.' },
     { year: '2007', es: 'La Ley 173-07 da a los herederos 90 días para declarar.', en: 'Law 173-07 gives heirs 90 days to file.' },
     { year: '2012', es: 'El Tribunal Constitucional, en la Sentencia TC/0033/12, anula el recargo que pagaban los herederos que viven en el extranjero.', en: 'The Constitutional Court, in ruling TC/0033/12, strikes down the surcharge paid by heirs living abroad.' },
+    { year: '2026', es: 'La Ley 30-26, del 18 de junio, fija las herencias que no pagan: menos de RD$1,000,000, o de RD$2,000,000 entre parientes en línea directa. También cambia las reglas de las donaciones que no pagan.', en: 'Law 30-26, of 18 June, sets which inheritances are exempt: under RD$1,000,000, or RD$2,000,000 between relatives in direct line. It also changes the rules on exempt gifts.' },
   ],
   quiz: [
-    { q: { es: 'Toda herencia, por chiquita que sea, paga impuesto.', en: 'Every inheritance, however small, pays tax.' }, true: false, a: { es: 'No. Según la DGII en 2026, la herencia de menos de RD$1,000,000 no paga, y para hijos o padres el límite es RD$2,000,000.', en: 'No. According to the DGII in 2026, an estate under RD$1,000,000 pays nothing, and for children or parents the limit is RD$2,000,000.' } },
+    { q: { es: 'Toda herencia, por chiquita que sea, paga impuesto.', en: 'Every inheritance, however small, pays tax.' }, true: false, a: { es: 'No. Desde la Ley 30-26, la herencia de menos de RD$1,000,000 no paga, y para hijos o padres el límite es RD$2,000,000.', en: 'No. Since Law 30-26, an estate under RD$1,000,000 pays nothing, and for children or parents the limit is RD$2,000,000.' } },
     { q: { es: 'Mientras no pague el impuesto, no puede poner a su nombre la casa que heredó.', en: 'Until you pay the tax, you can’t put the house you inherited in your name.' }, true: true, a: { es: 'Así es. Tampoco la puede vender ni hipotecar sin el pago o una autorización de la DGII.', en: 'That’s right. Nor can you sell or mortgage it without paying or getting DGII authorisation.' } },
     { q: { es: 'Los herederos tienen un año para declarar la herencia.', en: 'Heirs have a year to declare the inheritance.' }, true: false, a: { es: 'No. Son 90 días desde el fallecimiento, con una prórroga de hasta 105 días si la piden antes de que se venzan.', en: 'No. It is 90 days from the death, with an extension of up to 105 days if requested before they run out.' } },
   ],
@@ -104,6 +105,8 @@ module.exports = {
   },
   articles: [
     { n: '6', es: 'Fija la tasa del impuesto sucesoral en 3 % de la masa sucesoral, después de las deducciones (modificado por la Ley 288-04).', en: 'Sets the inheritance tax at 3% of the estate after deductions (amended by Law 288-04).' },
+    { n: '8', es: 'Herencias que no pagan: menos de RD$1,000,000 (RD$2,000,000 entre parientes en línea directa), el bien de familia, los seguros de vida y los legados a instituciones públicas o de caridad (Ley 30-26).', en: 'Exempt inheritances: under RD$1,000,000 (RD$2,000,000 between relatives in direct line), the family homestead, life insurance and bequests to public or charitable institutions (Law 30-26).' },
+    { n: '21', es: 'Donaciones que no pagan: las que no llegan al mínimo exento del impuesto sobre la renta, las hechas a instituciones públicas o de caridad y las que crean un bien de familia (Ley 30-26).', en: 'Exempt gifts: those below the income tax exempt minimum, those made to public or charitable institutions and those that create a family homestead (Law 30-26).' },
     { n: '26', es: 'La declaración de sucesiones se hace dentro de 90 días de abierta la sucesión; la de donaciones, dentro de 30 días (modificado por la Ley 173-07).', en: 'The inheritance return is filed within 90 days of the opening of the estate; the gift return within 30 days (amended by Law 173-07).' },
     { n: '36', es: 'Sin el pago del impuesto, los bienes heredados o donados no se pueden vender ni gravar sin autorización, ni se expide el título.', en: 'Without payment of the tax, inherited or gifted property cannot be sold or encumbered without authorisation, nor is the title issued.' },
   ],
@@ -122,7 +125,7 @@ module.exports = {
     },
     {
       q: { es: '¿Desde qué monto se paga impuesto por una herencia?', en: 'From what amount is an inheritance taxed?' },
-      a: { es: 'Según la guía de la DGII de julio de 2026, las herencias menores de RD$1,000,000 no pagan, y para hijos o padres el límite es RD$2,000,000. Estos montos se ajustan cada año por inflación.', en: 'According to the DGII’s July 2026 guide, inheritances under RD$1,000,000 are exempt, and for children or parents the limit is RD$2,000,000. These amounts are adjusted yearly for inflation.' },
+      a: { es: 'Desde la Ley 30-26, de junio de 2026, las herencias menores de RD$1,000,000 no pagan, y para hijos, padres y demás parientes en línea directa el límite es RD$2,000,000. Estos montos se ajustan cada año por inflación.', en: 'Since Law 30-26, of June 2026, inheritances under RD$1,000,000 are exempt, and for children, parents and other relatives in direct line the limit is RD$2,000,000. These amounts are adjusted yearly for inflation.' },
     },
     {
       q: { es: '¿Cuánto se paga por una donación?', en: 'How much tax is paid on a gift?' },
@@ -135,7 +138,8 @@ module.exports = {
     { name: 'DGII: Ley núm. 2569 sobre Impuesto a las Sucesiones y Donaciones, texto con sus modificaciones (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf' },
     { name: 'DGII: Guía del Contribuyente núm. 20, Impuesto sobre Sucesiones (julio de 2026) (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/2-Guia%2020%20-%20Gu%C3%ADa%20Impuesto%20sobre%20Sucesiones.pdf' },
     { name: 'DGII: Guía del Contribuyente núm. 19, Impuesto sobre Donaciones (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/4-Guia%2019%20-%20Impuesto%20sobre%20Donaciones.pdf' },
+    { name: 'Presidencia de la República: Ley núm. 30-26, artículos 55 al 57 (cambios a la Ley 2569) (PDF)', url: 'https://presidencia.gob.do/sites/default/files/laws/2026-06/Ley%2030-26.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/25-69.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 288-04 y 173-07 y notas sobre la sentencia TC/0033/12', en: 'DGII consolidated text with the changes of Laws 288-04 and 173-07 and notes on ruling TC/0033/12' }, ocr: false },
 };

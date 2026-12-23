@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente con cambios. Entre otros, la Ley 75-25 de 2025 modificó el artículo 21, que reparte en porcentajes el dinero del ayuntamiento (por ejemplo, subió del 4 % al 5 % lo destinado a programas de educación, salud y género). Hoy al síndico se le llama alcalde y al jefe del distrito municipal, director, como en la Ley electoral 20-23.',
-      en: 'In force with changes. Among others, Law 75-25 of 2025 amended article 21, which splits the council\'s money into percentages (for example, raising the share for education, health and gender programmes from 4% to 5%). Today the síndico is called the alcalde (mayor) and the head of a municipal district its director, as in Electoral Law 20-23.',
+      es: 'Vigente con cambios. Entre otros, la Ley 75-25 de 2025 modificó el artículo 21, que reparte en porcentajes el dinero del ayuntamiento (por ejemplo, subió del 4 % al 5 % lo destinado a programas de educación, salud y género). La Ley 61-25, del 31 de julio de 2025 (Gaceta Oficial núm. 11207), cambió los artículos 36, 64 y 81, sobre quién ocupa el puesto cuando falta un alcalde, un regidor, un director o un vocal. Hoy al síndico se le llama alcalde y al jefe del distrito municipal, director, como en la Ley electoral 20-23.',
+      en: 'In force with changes. Among others, Law 75-25 of 2025 amended article 21, which splits the council’s money into percentages (for example, raising the share for education, health and gender programmes from 4% to 5%). Law 61-25, of 31 July 2025 (Official Gazette no. 11207), changed articles 36, 64 and 81, on who takes over when a mayor, councillor, district director or board member leaves office. Today the síndico is called the alcalde (mayor) and the head of a municipal district its director, as in Electoral Law 20-23.',
     },
   },
   topic: 'derechos',
@@ -89,7 +89,7 @@ module.exports = {
     { year: '1961', es: 'La Ley 5622 da autonomía a los ayuntamientos para manejar sus asuntos.', en: 'Law 5622 gives town councils autonomy to run their own affairs.' },
     { year: '2007', es: 'Las leyes de 1952 ya no servían para los municipios de hoy. El 17 de julio se promulga la Ley 176-07, que las junta en una sola ley y abre paso a la participación de los vecinos.', en: 'The 1952 laws no longer fitted today’s municipalities. On 17 July Law 176-07 is enacted, bringing them into one law and opening the way for residents to take part.' },
     { year: '2023', es: 'La Ley electoral 20-23 llama alcalde al antiguo síndico y director al jefe del distrito municipal.', en: 'Electoral Law 20-23 calls the old síndico the alcalde (mayor) and the head of a municipal district its director.' },
-    { year: '2025', es: 'La Ley 75-25 cambia cómo el ayuntamiento reparte su dinero, y sube del 4 % al 5 % lo de educación, salud y género.', en: 'Law 75-25 changes how the council splits its money, raising the share for education, health and gender from 4% to 5%.' },
+    { year: '2025', es: 'La Ley 61-25 pone reglas para cuando queda vacío el puesto de un alcalde, un regidor, un director o un vocal. La Ley 75-25 cambia cómo el ayuntamiento reparte su dinero, y sube del 4 % al 5 % lo de educación, salud y género.', en: 'Law 61-25 sets rules for when the post of a mayor, councillor, district director or board member falls vacant. Law 75-25 changes how the council splits its money, raising the share for education, health and gender from 4% to 5%.' },
   ],
   quiz: [
     { q: { es: 'El ayuntamiento puede gastar su dinero como le dé la gana.', en: 'The town council can spend its money however it pleases.' }, true: false, a: { es: 'No. La ley pone topes para el personal, un mínimo para obras y una parte para educación, salud y género.', en: 'No. The law caps spending on staff, sets a minimum for public works and a share for education, health and gender.' } },
@@ -103,6 +103,7 @@ module.exports = {
   articles: [
     { n: '15', es: 'Derechos y deberes de los munícipes: elegir y ser elegido, usar los servicios, exigir que se presten con eficiencia, participar, consultar archivos y reclamar.', en: 'Residents\' rights and duties: to elect and be elected, use services, demand efficient service, take part, consult records and complain.' },
     { n: '19', es: 'Competencias propias del ayuntamiento: tránsito, espacio público, bomberos, urbanismo, áreas verdes, higiene, caminos y aceras, mercados, cementerios, alumbrado, basura y transporte urbano, entre otras.', en: 'The council\'s own powers: traffic, public space, firefighting, planning, green areas, hygiene, roads and pavements, markets, cemeteries, lighting, rubbish and urban transport, among others.' },
+    { n: '64', es: 'Si falta el alcalde, sube el vicealcalde. La Ley 61-25 cambió este artículo en 2025, junto con el 36 (regidores) y el 81 (distritos municipales).', en: 'If the mayor leaves office, the deputy mayor takes over. Law 61-25 changed this article in 2025, along with 36 (councillors) and 81 (municipal districts).' },
     { n: '80', es: 'El distrito municipal lo gobiernan un director y una junta de distrito municipal de 3 vocales.', en: 'A municipal district is governed by a director and a district board of 3 members.' },
     { n: '138', es: 'El recurso de reconsideración contra actos municipales se presenta dentro de un mes desde la notificación, sin impedir ir directo a la vía contencioso-administrativa.', en: 'The recurso de reconsideración against municipal acts is filed within one month of notification, without preventing a direct challenge in the administrative courts.' },
     { n: '236', es: 'Instituye el Presupuesto Participativo Municipal para que los ciudadanos participen en la discusión, elaboración y seguimiento del presupuesto de inversión.', en: 'Establishes Municipal Participatory Budgeting so citizens take part in discussing, drafting and monitoring the investment budget.' },
@@ -129,6 +130,10 @@ module.exports = {
       q: { es: '¿Puedo pedirle información al ayuntamiento?', en: 'Can I ask the town council for information?' },
       a: { es: 'Sí. Cada ayuntamiento debe tener una Oficina de Acceso a la Información Municipal, y usted puede consultar sus archivos y pedir copias según la Ley 200-04.', en: 'Yes. Each council must have a Municipal Information Access Office, and you may consult its records and ask for copies under Law 200-04.' },
     },
+    {
+      q: { es: '¿Quién sustituye al alcalde si renuncia o fallece?', en: 'Who replaces the mayor if they resign or die?' },
+      a: { es: 'El vicealcalde, que jura ante el Concejo de Regidores. La Ley 61-25 de 2025 cambió estas reglas. Según el proyecto que conocieron los diputados, si no hay vicealcalde, el secretario general del ayuntamiento ocupa el puesto por un tiempo, y el partido que llevó al alcalde propone a quien va a cubrirlo.', en: 'The deputy mayor, sworn in before the council. Law 61-25 of 2025 changed these rules. According to the bill the deputies considered, if there is no deputy mayor, the council’s secretary general holds the post for a time, and the party that put the mayor forward proposes who will fill it.' },
+    },
   ],
   services: ['municipal', 'terreno-municipal', 'licencia-construccion', 'acceso-informacion', 'restaurantes-bares', 'vendedores-espacio-publico'],
   related: ['ley-200-04-acceso-a-la-informacion', 'ley-107-13-derechos-ante-la-administracion', 'ley-13-07-tribunal-contencioso', 'ley-20-23-regimen-electoral', 'ley-225-20-residuos-solidos'],
@@ -137,7 +142,9 @@ module.exports = {
     { name: 'Acento: "La cultura en los márgenes del presupuesto" (cita la Ley 75-25 que modificó el artículo 21)', url: 'https://acento.com.do/cultura/la-cultura-en-los-margenes-del-presupuesto-asimetrias-territoriales-y-el-imperativo-de-una-articulacion-nacional-iv-9805067.html' },
     { name: 'Junta Central Electoral: Ley núm. 20-23, artículo 96 (alcaldes, directores y vocales de distritos municipales) (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
     { name: 'Poder Judicial: Ley núm. 13-07, artículo 3 (contencioso administrativo municipal) (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/LEY_13_07.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 61-25, del 31 de julio de 2025, Gaceta Oficial núm. 11207: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Cámara de Diputados: Acta núm. 51 del 21 de julio de 2025 (proyecto que modifica los artículos 36, 64 y 81) (PDF)', url: 'https://camaradediputados.gob.do/download/1813/2025-primera-legislatura-ordinaria/28274/acta-51-del-lunes-21-de-julio-de-2025.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_176-07.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2007, sin las modificaciones posteriores (entre ellas la Ley 75-25)', en: 'original 2007 text, without later amendments (including Law 75-25)' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

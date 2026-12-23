@@ -182,16 +182,18 @@ test('every law has a video kit for the Despacho; a finished video gets its page
   assert.match(cap.tiktok.text, /utm_source=tiktok&utm_medium=video&utm_campaign=ley-16-92-codigo-de-trabajo/);
   assert.ok(cap.youtube.title.length <= 100);
   assert.match(LV.srt(law), /^1\n00:00:00,000 --> 00:00:0\d,\d{3}\n/);
+  const vids = require('../config/law-videos');
+  const real = { ...vids };   // the published ones are checked further down
+  for (const k of Object.keys(vids)) delete vids[k];
   // no video yet: no public page
   assert.equal((await get('/leyes/' + law.id + '/video')).status, 404);
   assert.equal((await get('/leyes/videos')).status, 404);
   // a finished video
-  const vids = require('../config/law-videos');
   vids[law.id] = { file: '/video/leyes/' + law.id + '.mp4', seconds: 95, uploaded: '2026-12-20', lang: 'es' };
   try {
     const page = await (await get('/leyes/' + law.id + '/video')).text();
     assert.match(page, /<video [^>]*src="\/video\/leyes\/ley-16-92-codigo-de-trabajo\.mp4"/);
-    assert.match(page, /<track kind="captions" src="\/leyes\/ley-16-92-codigo-de-trabajo\/video\.vtt"/);
+    assert.match(page, /<track kind="captions" src="\/leyes\/ley-16-92-codigo-de-trabajo\/video\.vtt\?v=es"/);
     const video = ld(page).find((n) => n['@type'] === 'VideoObject');
     assert.ok(video && video.duration === 'PT1M35S' && video.transcript.includes(law.rights[0].es));
     const vtt = await get('/leyes/' + law.id + '/video.vtt');
@@ -201,7 +203,20 @@ test('every law has a video kit for the Despacho; a finished video gets its page
     assert.match(await (await get('/leyes/videos')).text(), new RegExp('href="/leyes/' + law.id + '/video"'));
     assert.ok((await (await get('/sitemap.xml')).text()).includes('/leyes/' + law.id + '/video'));
     assert.match(await (await get('/leyes/' + law.id + '.md')).text(), /\/video/);
-  } finally { delete vids[law.id]; }
+    // its own lines and another language: that language's pages play it, with its subtitles and transcript
+    Object.assign(vids[law.id], { said: [[0.5, 3, 'Me botaron.']], versions: { en: { file: '/video/leyes/x-en.mp4', seconds: 61, said: [[0.5, 4, 'They fired me and I want to know what they owe me today.']] } } });
+    const en = await (await get('/leyes/' + law.id + '/video?hl=en')).text();
+    assert.ok(en.includes('src="/video/leyes/x-en.mp4"') && en.includes('They fired me') && en.includes('video.vtt?v=en') && en.includes('/video?hl=es"'));
+    const enLd = ld(en).find((n) => n['@type'] === 'VideoObject');
+    assert.ok(enLd.inLanguage === 'en' && enLd.duration === 'PT1M1S' && enLd.transcript.startsWith('They fired me'));
+    assert.match(await (await get('/leyes/' + law.id + '/video.vtt?v=en')).text(), /^WEBVTT\n\n00:00\.500 --> 00:0\d\.\d{3}\nThey fired me/);
+    assert.match(await (await get('/leyes/' + law.id + '/video.vtt?v=xx')).text(), /Me botaron\./);
+  } finally { delete vids[law.id]; Object.assign(vids, real); }
+  // the published videos: their files are there, every line has its time, inside the video's length
+  for (const [id, v] of Object.entries(real)) for (const x of [v, ...Object.values(v.versions || {})]) {
+    for (const f of [x.file, x.poster]) assert.ok(require('node:fs').existsSync('public' + f), f);
+    if (x.said) x.said.forEach(([a, z, t], i) => assert.ok(a < z && z <= x.seconds + 1 && t && (!i || a >= x.said[i - 1][1] - 0.01), id + ' line ' + i));
+  }
   // the Despacho's kit
   const email = 'lawyer-laws@test.local', password = 'correct-horse-battery';
   require('../src/db').run("INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?,?,?,'admin',?)", email, require('../src/security').hashPassword(password), 'Lawyer', new Date().toISOString());

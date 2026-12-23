@@ -6,12 +6,13 @@
   <p class="crumb"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a> · <a href="/leyes/<%= law.id %>"><%= name %></a></p>
   <p class="eyebrow"><%= tr('Video', 'Video', 'Video') %> · <%= len %></p>
   <h1><%= name %><% if (law.kind === 'ley') { %>: <%= L(law.short) %><% } %>, <%= tr('en video', 'on video', 'im Video') %></h1>
-  <figure class="lwv-player">
+  <figure class="lwv-player<%= v.tall ? ' lwv-tall' : '' %>">
     <video controls playsinline preload="metadata" poster="<%= v.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= v.file %>">
-      <track kind="captions" src="/leyes/<%= law.id %>/video.vtt" srclang="<%= spoken %>" label="<%= { es: 'Español', en: 'English', de: 'Deutsch' }[spoken] %>" default>
+      <track kind="captions" src="/leyes/<%= law.id %>/video.vtt?v=<%= spoken %>" srclang="<%= spoken %>" label="<%= { es: 'Español', en: 'English', de: 'Deutsch' }[spoken] %>"<%= v.captioned ? '' : ' default' %>>
     </video>
     <% if (spoken !== lang) { %><figcaption class="hint"><%= tr('', 'The video is in Spanish, with subtitles.', 'Das Video ist auf Spanisch, mit Untertiteln.') %></figcaption><% } %>
   </figure>
+  <% const others = langs.filter((x) => x !== spoken); if (others.length) { %><p class="lwv-langs"><%= tr('Este video también en:', 'This video also in:', 'Dieses Video auch auf:') %> <% others.forEach((x, i) => { %><%= i ? ' · ' : '' %><a href="/leyes/<%= law.id %>/video?hl=<%= x %>" hreflang="<%= x %>" lang="<%= x %>"><%= { es: 'Español', en: 'English', de: 'Deutsch' }[x] %></a><% }) %></p><% } %>
   <p class="actions"><a class="btn" href="/leyes/<%= law.id %>"><%= tr('Leer la ley explicada', 'Read the law explained', 'Das erklärte Gesetz lesen') %></a> <a class="btn btn-ghost" href="https://wa.me/?text=<%= encodeURIComponent(name + ' ' + tr('en video, explicada fácil:', 'on video, explained simply:', 'im Video, einfach erklärt:') + ' ' + (locals.seo && seo.canonical || '')) %>" rel="noopener"><%= tr('Compartir por WhatsApp', 'Share on WhatsApp', 'Per WhatsApp teilen') %></a></p>
   <% if (v.social && Object.keys(v.social).length) { %><p class="lwv-social"><%= tr('También en:', 'Also on:', 'Auch auf:') %> <% Object.entries(v.social).forEach(([k, u], i) => { %><%= i ? ' · ' : '' %><a href="<%= u %>" rel="noopener"><%= { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn' }[k] || k %></a><% }) %></p><% } %>
   <% if (v.clips && v.clips.length) { %><h2><%= tr('En corto', 'In short', 'Kurz gefasst') %></h2>

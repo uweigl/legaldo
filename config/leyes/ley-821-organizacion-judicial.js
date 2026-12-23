@@ -13,8 +13,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente con muchos cambios, entre ellos las leyes 1286 de 1946, 248 de 1981, 50-00 y 141-02 de 2002. Lo esencial de qué tribunal ve qué lo dicen hoy la Constitución de 2024 y los códigos, como el Código Procesal Penal (Ley 97-25) y la Ley de Casación (2-23).',
-      en: 'Still in force with many changes, among them Laws 1286 of 1946, 248 of 1981, 50-00 and 141-02 of 2002. The core of which court hears what is now set by the 2024 Constitution and the codes, such as the Criminal Procedure Code (Law 97-25) and the Cassation Law (2-23).',
+      es: 'Sigue vigente con muchos cambios, entre ellos las leyes 1286 de 1946, 248 de 1981, 50-00 y 141-02 de 2002. En 2024 la cambiaron dos más: la Ley 22-24 creó los distritos judiciales de Santo Domingo Este, Norte y Oeste, y la Ley 37-24 el de Bajos de Haina. Lo esencial de qué tribunal ve qué lo dicen hoy la Constitución de 2024 y los códigos, como el Código Procesal Penal (Ley 97-25) y la Ley de Casación (2-23).',
+      en: 'Still in force with many changes, among them Laws 1286 of 1946, 248 of 1981, 50-00 and 141-02 of 2002. In 2024 two more changed it: Law 22-24 created the judicial districts of Santo Domingo Este, Norte and Oeste, and Law 37-24 that of Bajos de Haina. The essentials of which court hears what are set today by the 2024 Constitution and the codes, such as the Criminal Procedure Code (Law 97-25) and the Cassation Law (2-23).',
     },
   },
   topic: 'justicia',
@@ -97,6 +97,7 @@ module.exports = {
     { year: '2002', es: 'La Ley 141-02 la vuelve a cambiar.', en: 'Law 141-02 amends it again.' },
     { year: '2023', es: 'La Ley 2-23 de Casación ordena el trabajo de la Suprema Corte en salas: civil, penal, y laboral, tierras e impuestos.', en: 'Cassation Law 2-23 organises the Supreme Court’s work in chambers: civil, criminal, and labour, land and tax.' },
     { year: '2024', es: 'Con la Constitución de 2024 y los códigos, lo esencial de qué tribunal ve qué ya no sale solo de la Ley 821.', en: 'With the 2024 Constitution and the codes, the core of which court hears what no longer comes from Law 821 alone.' },
+    { year: '2024', es: 'La Ley 22-24, del 22 de julio, crea los distritos judiciales de Santo Domingo Este, Norte y Oeste, para que la gente tenga los tribunales más cerca. La Ley 37-24, del 9 de agosto, crea el de Bajos de Haina.', en: 'Law 22-24, of 22 July, creates the judicial districts of Santo Domingo Este, Norte and Oeste, to bring the courts closer to people. Law 37-24, of 9 August, creates that of Bajos de Haina.' },
   ],
   quiz: [
     { q: { es: 'Para cobrar un alquiler atrasado hay que ir a la Suprema Corte.', en: 'To collect overdue rent you have to go to the Supreme Court.' }, true: false, a: { es: 'Falso. Los pleitos de alquiler y los cobros pequeños los ve el juzgado de paz, el tribunal más cercano a la gente.', en: 'False. Rent disputes and small debts go to the justice of the peace, the court closest to people.' } },
@@ -129,6 +130,10 @@ module.exports = {
       q: { es: '¿La justicia es gratis en República Dominicana?', en: 'Is justice free in the Dominican Republic?' },
       a: { es: 'La Constitución dice que la justicia se administra gratuitamente: no se le paga al juez. Pero hay otros gastos, como abogado, alguacil, copias y, si se pierde, las costas.', en: 'The Constitution says justice is administered free of charge: you do not pay the judge. But there are other costs, such as a lawyer, a bailiff, copies and, if you lose, costs.' },
     },
+    {
+      q: { es: '¿Qué tribunal me toca si vivo en Santo Domingo Este, Norte, Oeste o en Haina?', en: 'Which court is mine if I live in Santo Domingo Este, Norte, Oeste or in Haina?' },
+      a: { es: 'La Ley 22-24 creó un distrito judicial para Santo Domingo Este, otro para Norte y otro para Oeste, cada uno con su juzgado de primera instancia y su juzgado de trabajo. Las apelaciones van a las cortes de Santo Domingo Este. Los casos que ya estaban en marcha siguen donde empezaron. Haina tiene también su propio distrito por la Ley 37-24. Antes de demandar, confirme en el tribunal dónde se está recibiendo su caso.', en: 'Law 22-24 created one judicial district for Santo Domingo Este, one for Norte and one for Oeste, each with its court of first instance and its labour court. Appeals go to the courts of appeal in Santo Domingo Este. Cases already under way stay where they began. Haina also has its own district under Law 37-24. Before suing, confirm with the court where your case is being received.' },
+    },
   ],
   services: ['demanda-civil', 'apelacion'],
   related: ['ley-2-23-casacion', 'codigo-de-procedimiento-civil', 'ley-97-25-codigo-procesal-penal', 'constitucion-dominicana', 'ley-13-07-tribunal-contencioso', 'ley-277-04-defensa-publica'],
@@ -138,6 +143,9 @@ module.exports = {
     { name: 'Código de Procedimiento Civil, artículo 1, modificado por las leyes 845 de 1978 y 38-98 (PDF, Registro Inmobiliario)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Procedimiento_Civil.pdf' },
     { name: 'Senado de la República, Memoria Histórica: proyecto de ley que modifica la Ley 821 del 21 de noviembre de 1927 (cita las leyes 1286, 248 y 141-02) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/bb93716d-7c6f-42bc-9d6d-ae920a130d30/content' },
     { name: 'Ley núm. 2-23 sobre Recurso de Casación, artículo 6 (salas de la Suprema Corte) (PDF, MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley.2_23_Casacion_nueva.pdf' },
+    { name: 'Presidencia de la República: Ley núm. 22-24 que crea los distritos judiciales de Santo Domingo Este, Norte y Oeste (PDF)', url: 'https://presidencia.gob.do/sites/default/files/laws/2024-07/Ley%2022-24.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 37-24, del 9 de agosto de 2024, Gaceta Oficial núm. 11161: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Senado de la República: Acta núm. 0219 del 12 de junio de 2024 (texto del proyecto del distrito judicial de Bajos de Haina) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/179efb5f-b9f3-4129-9a72-9db68c5517e7/content' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
 };

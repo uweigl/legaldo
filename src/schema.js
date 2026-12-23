@@ -247,19 +247,20 @@ function graph(locals = {}) {
 function videoObject(l, v, lang) {
   if (!l || !v || !v.file) return null;
   const abs = (p) => (/^https?:/.test(p) ? p : `${BASE_URL}${p}`);
-  const name = l.kind === 'ley' && l.number ? `Ley ${l.number}: ${text(l.short, 'es')}` : text(l.short, 'es');
+  const vl = v.lang || 'es', page = `${BASE_URL}/leyes/${l.id}/video${vl === 'es' ? '' : '?hl=' + vl}`;
+  const name = l.kind === 'ley' && l.number ? `${{ es: 'Ley', en: 'Law', de: 'Gesetz' }[vl]} ${l.number}: ${text(l.short, vl)}` : text(l.short, vl);
   return clean({
     '@type': 'VideoObject',
-    '@id': `${BASE_URL}/leyes/${l.id}/video#video`,
-    name: `${name}, explicada fácil`,
+    '@id': `${page}#video`,
+    name: `${name}, ${{ es: 'explicada fácil', en: 'explained simply', de: 'einfach erklärt' }[vl]}`,
     description: text(l.summary, v.lang || 'es'),
     thumbnailUrl: abs(v.poster || `/img/leyes/${l.id}.webp`),
     uploadDate: v.uploaded || undefined,
     duration: v.seconds ? `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S` : undefined,
     contentUrl: abs(v.file),
-    url: `${BASE_URL}/leyes/${l.id}/video`,
+    url: page,
     inLanguage: v.lang || 'es',
-    transcript: require('./law-video').transcript(l, v.lang || 'es'),
+    transcript: require('./law-video').transcript(l, v),
     about: { '@id': `${BASE_URL}/leyes/${l.id}#ley` },
     publisher: { '@id': FIRM_ID },
     isAccessibleForFree: true,

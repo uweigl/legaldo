@@ -9,10 +9,10 @@ module.exports = {
   date: '2011-06-07',
   gaceta: 'G. O. núm. 10621',
   status: {
-    code: 'vigente',
+    code: 'modificada',
     note: {
-      es: 'Vigente. Derogó el Estatuto del Ministerio Público (Ley 78-03). Ojo: el artículo 28, que dejaba al presidente de la República designar al procurador general, quedó superado por la Constitución de 2024 (artículo 171): ahora el presidente propone y el Consejo Nacional de la Magistratura designa.',
-      en: 'In force. It repealed the Public Prosecution Statute (Law 78-03). Note: article 28, which let the President appoint the Attorney General, has been overtaken by the 2024 Constitution (article 171): the President now proposes and the National Council of the Judiciary appoints.',
+      es: 'Vigente con cambios. Derogó el Estatuto del Ministerio Público (Ley 78-03). La Ley 80-25, Orgánica del Ministerio de Justicia, del 7 de agosto de 2025, derogó los numerales 20, 26 y 27 del artículo 30 y los numerales 2 y 3 del artículo 34. Con eso, la política de las cárceles, los exequátur de abogados y notarios y el registro de asociaciones sin fines de lucro dejaron de estar entre las tareas del procurador. Ojo: el artículo 28, que dejaba al presidente de la República designar al procurador general, quedó superado por la Constitución de 2024 (artículo 171): ahora el presidente propone y el Consejo Nacional de la Magistratura designa. El texto completo que publicamos es el de 2011.',
+      en: 'In force with changes. It repealed the Statute of the Public Prosecution Service (Law 78-03). Law 80-25, the Organic Law of the Ministry of Justice, of 7 August 2025, repealed items 20, 26 and 27 of article 30 and items 2 and 3 of article 34. With that, prison policy, the exequátur (licence to practise) of lawyers and notaries, and the register of non-profit associations stopped being among the Attorney General’s tasks. Note: article 28, which let the President of the Republic appoint the Attorney General, was overtaken by the 2024 Constitution (article 171): now the President proposes and the National Council of the Judiciary appoints. The full text we publish is the 2011 one.',
     },
   },
   topic: 'justicia',
@@ -94,6 +94,7 @@ module.exports = {
     { year: '2010', es: 'La Constitución del 26 de enero de 2010 le da al Ministerio Público autonomía y manda hacer una ley orgánica para organizarlo.', en: 'The Constitution of 26 January 2010 gives the Public Prosecution Service autonomy and calls for an organic law to organise it.' },
     { year: '2011', es: 'El 7 de junio de 2011 se promulga la Ley 133-11, que deroga el Estatuto de 2003 y organiza a los fiscales.', en: 'On 7 June 2011 Law 133-11 is enacted, repealing the 2003 Statute and organising prosecutors.' },
     { year: '2024', es: 'La Constitución de 2024 cambia cómo se escoge al procurador general: el presidente propone y el Consejo Nacional de la Magistratura designa.', en: 'The 2024 Constitution changes how the Attorney General is chosen: the President proposes and the National Council of the Judiciary appoints.' },
+    { year: '2025', es: 'La Ley 80-25, del 7 de agosto, organiza el Ministerio de Justicia y le quita al procurador general tres tareas: la política de las cárceles, los exequátur y el registro de asociaciones sin fines de lucro.', en: 'Law 80-25, of 7 August, organises the Ministry of Justice and removes three tasks from the Attorney General: prison policy, the exequátur and the register of non-profit associations.' },
   ],
   quiz: [
     { q: { es: 'El fiscal solo busca pruebas contra el acusado.', en: 'The prosecutor only looks for evidence against the accused.' }, true: false, a: { es: 'No. Si lo investigan a usted, el fiscal debe buscar también las pruebas que le favorecen.', en: 'No. If you are being investigated, the prosecutor must also look for evidence in your favour.' } },
@@ -106,6 +107,7 @@ module.exports = {
     { n: '15', es: 'Objetividad: el fiscal investiga tanto lo que funda o agrava la responsabilidad del imputado como lo que la elimina o atenúa.', en: 'Objectivity: the prosecutor investigates both what supports or aggravates the accused\'s responsibility and what removes or reduces it.' },
     { n: '16', es: 'Respeto a las víctimas: asistencia amplia, protección si hay riesgo, y obligación de informarles el resultado de la investigación y notificarles la resolución que cierra el caso.', en: 'Respect for victims: broad assistance, protection if at risk, and a duty to inform them of the outcome of the investigation and serve them the decision closing the case.' },
     { n: '26', es: 'Atribuciones: acción penal pública exclusiva, registro de antecedentes penales, protección de víctimas y testigos, investigar detenciones arbitrarias y vigilar los lugares de detención.', en: 'Powers: exclusive public prosecution, criminal record register, protection of victims and witnesses, investigating arbitrary detentions and monitoring places of detention.' },
+    { n: '30', es: 'Atribuciones del procurador general. La Ley 80-25 derogó sus numerales 20 (política penitenciaria), 26 (exequátur) y 27 (registro de organizaciones sin fines de lucro).', en: 'Powers of the Attorney General. Law 80-25 repealed its items 20 (prison policy), 26 (exequátur) and 27 (register of non-profit organisations).' },
   ],
   faq: [
     {
@@ -131,7 +133,9 @@ module.exports = {
     { name: 'Procuraduría General de la República: Ley núm. 133-11, Orgánica del Ministerio Público (PDF)', url: 'https://www.pgr.gob.do/wp-content/uploads/2019/03/Ley-No.-133-11.pdf' },
     { name: 'Gaceta Oficial núm. 11221: Ley núm. 97-25, Código Procesal Penal (objeción al archivo) (PDF)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
     { name: 'Constitución de la República Dominicana 2024, artículos 169 a 171 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 80-25, del 7 de agosto de 2025, Gacetas Oficiales núm. 11211 y 11226: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Cámara de Diputados: Acta núm. 52 del 22 de julio de 2025 (proyecto de la Ley Orgánica del Ministerio de Justicia, artículo 72) (PDF)', url: 'https://camaradediputados.gob.do/download/1813/2025-primera-legislatura-ordinaria/28275/acta-52-del-martes-22-de-julio-de-2025.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Procuraduría General de la República (Escuela Nacional del Ministerio Público)', url: 'https://www.pgr.gob.do/wp-content/uploads/2019/03/Ley-No.-133-11.pdf', fetched: '2026-12-20', ocr: false },
 };

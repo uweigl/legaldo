@@ -121,7 +121,7 @@ r.get('/leyes/videos', (req, res, next) => {
 });
 r.get('/leyes/:id/video', (req, res) => {
   const law = leyes.byId[req.params.id];
-  const v = law && LV().video(law.id);
+  const v = law && LV().video(law.id, res.locals.lang);
   if (!v) return res.status(404).render('error', { title: '404', code: 404 });
   const t = tr(res);
   const lang = res.locals.lang;
@@ -131,16 +131,17 @@ r.get('/leyes/:id/video', (req, res) => {
     description: res.locals.L(law.summary),
     law, v, name, label, leyes,
     // what the video says, scene by scene, in the language it is spoken in (the page's, when it is spoken in it)
-    scenes: LV().script(law, v.lang || 'es').scenes, spoken: v.lang || 'es', lang,
+    scenes: LV().spoken(law, v), spoken: v.lang, langs: LV().languages(law.id), lang,
     lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
   });
 });
 // Subtitles for the player, from the same script (WebVTT)
 r.get('/leyes/:id/video.vtt', (req, res) => {
   const law = leyes.byId[req.params.id];
-  const v = law && LV().video(law.id);
+  // the version the page showed (?v=es): the language of the video, not of the browser
+  const v = law && LV().video(law.id, LV().languages(law.id).find((x) => x === req.query.v));
   if (!v) return res.status(404).end();
-  res.type('text/vtt').set('Cache-Control', 'public, max-age=3600').send('WEBVTT\n\n' + LV().srt(law, v.lang || 'es').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2'));
+  res.type('text/vtt').set('Cache-Control', 'public, max-age=3600').send(LV().vtt(law, v));
 });
 
 r.get('/leyes/historia', (req, res) => {
@@ -217,7 +218,7 @@ r.get('/leyes/:id', (req, res) => {
     // The phone tab bar's Empezar opens the intake with the law's first service already chosen
     tabStart: (law.services || []).some((id) => services.byId[id]) ? '/empezar?servicio=' + law.services.find((id) => services.byId[id]) : '/empezar?servicio=otro',
     relatedLaws: (law.related || []).map((id) => leyes.byId[id]).filter(Boolean),
-    video: LV().video(law.id),
+    video: LV().video(law.id, res.locals.lang),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
     text: fullText(law),

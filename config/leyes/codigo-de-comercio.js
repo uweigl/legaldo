@@ -10,8 +10,8 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente en parte. La Ley 479-08 de Sociedades Comerciales sustituyó su Título III sobre las compañías (artículos 18 al 64), y la Ley 141-15 de Reestructuración y Liquidación derogó la parte de las quiebras (artículos 437 al 614).',
-      en: 'Partly still in force. Companies Law 479-08 replaced its Title III on companies (articles 18 to 64), and Restructuring and Liquidation Law 141-15 repealed the bankruptcy part (articles 437 to 614).',
+      es: 'Sigue vigente en parte. La Ley 479-08 de Sociedades Comerciales sustituyó su Título III sobre las compañías (artículos 18 al 64), la Ley 141-15 de Reestructuración y Liquidación derogó la parte de las quiebras (artículos 437 al 614), y la Ley 5-23 de Comercio Marítimo, del 19 de enero de 2023, derogó el Libro Segundo, sobre barcos y comercio por mar (artículos 190 al 436).',
+      en: 'Partly still in force. Companies Law 479-08 replaced its Title III on companies (articles 18 to 64), Restructuring and Liquidation Law 141-15 repealed the bankruptcy part (articles 437 to 614), and Maritime Commerce Law 5-23, of 19 January 2023, repealed Book Two, on ships and trade by sea (articles 190 to 436).',
     },
   },
   topic: 'negocios',
@@ -59,8 +59,8 @@ module.exports = {
     {
       h: { es: '¿Qué partes del código ya no se usan?', en: 'Which parts of the code are no longer used?' },
       p: {
-        es: 'Dos grandes pedazos. Primero, el Título III, sobre las compañías (artículos 18 al 64): la Ley 479-08 de Sociedades Comerciales, de diciembre de 2008, lo derogó y lo sustituyó. Para formar una SRL o una sociedad anónima, se mira esa ley.\n\nSegundo, la parte de las quiebras (artículos 437 al 614): la Ley 141-15 de Reestructuración y Liquidación de Empresas y Personas Físicas Comerciantes la derogó, con un plazo de 18 meses desde su promulgación para entrar en vigencia. Hoy un negocio con deudas que no puede pagar usa los procesos de esa ley.',
-        en: 'Two big pieces. First, Title III, on companies (articles 18 to 64): Companies Law 479-08 of December 2008 repealed and replaced it. To form an SRL or a corporation, you look at that law.\n\nSecond, the bankruptcy part (articles 437 to 614): Law 141-15 on the Restructuring and Liquidation of Companies and Individual Merchants repealed it, taking effect 18 months after it was promulgated. Today a business with debts it cannot pay uses that law\'s procedures.',
+        es: 'Tres grandes pedazos. Primero, el Título III, sobre las compañías (artículos 18 al 64): la Ley 479-08 de Sociedades Comerciales, de diciembre de 2008, lo derogó y lo sustituyó. Para formar una SRL o una sociedad anónima, se mira esa ley.\n\nSegundo, la parte de las quiebras (artículos 437 al 614): la Ley 141-15 de Reestructuración y Liquidación de Empresas y Personas Físicas Comerciantes la derogó, con un plazo de 18 meses desde su promulgación para entrar en vigencia. Hoy un negocio con deudas que no puede pagar usa los procesos de esa ley.\n\nTercero, el Libro Segundo, sobre los barcos y el comercio por mar (artículos 190 al 436): lo derogó la Ley 5-23 de Comercio Marítimo, de enero de 2023, que hoy trae esas reglas.',
+        en: 'Three big pieces. First, Title III, on companies (articles 18 to 64): Companies Law 479-08 of December 2008 repealed and replaced it. To form an SRL or a corporation, you look at that law.\n\nSecond, the bankruptcy part (articles 437 to 614): Law 141-15 on the Restructuring and Liquidation of Companies and Individual Merchants repealed it, taking effect 18 months after it was promulgated. Today a business with debts it cannot pay uses that law\'s procedures.\n\nThird, Book Two, on ships and trade by sea (articles 190 to 436): it was repealed by Maritime Commerce Law 5-23, of January 2023, which now holds those rules.',
       },
     },
     {
@@ -78,13 +78,13 @@ module.exports = {
   history: [
     { year: '1884', es: 'El país recibe un Código de Comercio de raíz francesa. Las leyes no se ponen de acuerdo con la fecha: una dice 1882 y otra el 16 de abril de 1884.', en: 'The country receives a Commercial Code with French roots. Laws disagree on its date: one says 1882 and another 16 April 1884.' },
     { year: '1951', es: 'El cheque recibe su propia ley, la 2859, aparte del código.', en: 'The cheque gets its own law, Law 2859, separate from the code.' },
-    { year: '2000', es: 'Una comisión prepara para el Senado un proyecto de código nuevo, porque el viejo ya no cuadraba con la realidad del comercio.', en: 'A commission prepares a new code bill for the Senate, because the old one no longer fitted how trade really works.' },
-    { year: '2007', es: 'Una comisión del Senado da informe desfavorable a ese proyecto, porque chocaba con las leyes de sociedades y de quiebras que venían.', en: 'A Senate committee reports against that bill, because it clashed with the company and insolvency laws on the way.' },
+    { year: '2000', es: 'Una comisión prepara para el Senado un proyecto de código nuevo, porque el viejo ya no cuadraba con el comercio real. En 2007 una comisión del Senado lo rechaza.', en: 'A commission prepares a new code bill for the Senate, because the old one no longer fitted how trade really works. In 2007 a Senate committee rejects it.' },
     { year: '2008', es: 'La Ley 479-08 de Sociedades Comerciales sustituye la parte del código sobre las compañías.', en: 'Company Law 479-08 replaces the part of the code on companies.' },
     { year: '2015', es: 'La Ley 141-15 de Reestructuración y Liquidación deroga la parte de las quiebras. Lo demás del código sigue vivo.', en: 'Restructuring and Liquidation Law 141-15 repeals the part on bankruptcy. The rest of the code is still alive.' },
+    { year: '2023', es: 'La Ley 5-23 de Comercio Marítimo, del 19 de enero, deroga el Libro Segundo, sobre los barcos y el comercio por mar.', en: 'Maritime Commerce Law 5-23, of 19 January, repeals Book Two, on ships and trade by sea.' },
   ],
   quiz: [
-    { q: { es: 'El Código de Comercio ya no sirve para nada: todo lo cambiaron leyes nuevas.', en: 'The Commercial Code is useless now: new laws replaced all of it.' }, true: false, a: { es: 'No. Leyes nuevas le quitaron lo de las compañías y las quiebras, pero lo demás sigue vigente y se usa para llenar lo que esas leyes no dicen.', en: 'No. New laws took out companies and bankruptcy, but the rest is still in force and fills the gaps those laws leave.' } },
+    { q: { es: 'El Código de Comercio ya no sirve para nada: todo lo cambiaron leyes nuevas.', en: 'The Commercial Code is useless now: new laws replaced all of it.' }, true: false, a: { es: 'No. Leyes nuevas le quitaron lo de las compañías, las quiebras y los barcos, pero lo demás sigue vigente y se usa para llenar lo que esas leyes no dicen.', en: 'No. New laws took out companies, bankruptcy and ships, but the rest is still in force and fills the gaps those laws leave.' } },
     { q: { es: 'El pagaré y la letra de cambio todavía existen y se pueden usar.', en: 'Promissory notes and bills of exchange still exist and can be used.' }, true: true, a: { es: 'Sí. Puede usar el pagaré o la letra de cambio para cobrar o pagar: siguen existiendo.', en: 'Yes. You can use a promissory note or a bill of exchange to collect or pay: they still exist.' } },
     { q: { es: 'Los libros de contabilidad se pueden botar a los dos años.', en: 'Account books can be thrown away after two years.' }, true: false, a: { es: 'No. Hay que guardarlos en orden por diez años, escritos en español.', en: 'No. They must be kept in order for ten years, written in Spanish.' } },
   ],
@@ -94,13 +94,14 @@ module.exports = {
   },
   articles: [
     { n: '18', es: 'Inicio del Título III, sobre las compañías (artículos 18 al 64), derogado y sustituido por la Ley 479-08.', en: 'Start of Title III, on companies (articles 18 to 64), repealed and replaced by Law 479-08.' },
+    { n: '190', es: 'Inicio del Libro Segundo, sobre el comercio marítimo (artículos 190 al 436), derogado por la Ley 5-23.', en: 'Start of Book Two, on maritime commerce (articles 190 to 436), repealed by Law 5-23.' },
     { n: '437', es: 'Inicio de la parte de las quiebras (artículos 437 al 614), derogada por la Ley 141-15.', en: 'Start of the bankruptcy part (articles 437 to 614), repealed by Law 141-15.' },
     { n: '632', es: 'Junto con el 633, enumera los actos que el código considera de comercio, sin dar una definición general.', en: 'Together with article 633, lists the acts the code considers commercial, without a general definition.' },
   ],
   faq: [
     {
       q: { es: '¿El Código de Comercio dominicano sigue vigente?', en: 'Is the Dominican Commercial Code still in force?' },
-      a: { es: 'Sí, en parte. La Ley 479-08 sustituyó lo de las compañías (artículos 18 al 64) y la Ley 141-15 derogó lo de las quiebras (artículos 437 al 614). Lo demás sigue y se aplica también para completar esas leyes.', en: 'Yes, in part. Law 479-08 replaced the companies part (articles 18 to 64) and Law 141-15 repealed the bankruptcy part (articles 437 to 614). The rest remains and also fills gaps in those laws.' },
+      a: { es: 'Sí, en parte. La Ley 479-08 sustituyó lo de las compañías (artículos 18 al 64), la Ley 141-15 derogó lo de las quiebras (artículos 437 al 614) y la Ley 5-23 lo del comercio marítimo (artículos 190 al 436). Lo demás sigue y se aplica también para completar esas leyes.', en: 'Yes, in part. Law 479-08 replaced the companies part (articles 18 to 64), Law 141-15 repealed the bankruptcy part (articles 437 to 614) and Law 5-23 the maritime commerce part (articles 190 to 436). The rest remains and also fills gaps in those laws.' },
     },
     {
       q: { es: '¿Qué es un acto de comercio según el Código de Comercio?', en: 'What is a commercial act under the Commercial Code?' },
@@ -124,6 +125,7 @@ module.exports = {
     { name: 'Senado, Memoria Histórica: informe desfavorable de la Comisión de Justicia al proyecto de Código de Comercio (2007)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/7557bc09-f48a-40e7-bc45-d291d76296a1/download' },
     { name: 'DGII: Ley núm. 11-92, Código Tributario (artículo 50, libros de contabilidad)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/11-92.pdf' },
     { name: 'MICM: Ley núm. 3-02 sobre Registro Mercantil', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%203-02%20Registro%20Mercantil.pdf' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2023, núm. 11096, Ley núm. 5-23 de Comercio Marítimo, artículo 592 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2023.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
 };
