@@ -6327,7 +6327,7 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-head .lw-hero { max-width: 360px; }
 .lw-search { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.2rem 0 0.6rem; max-width: 560px; }
 .lw-search input { flex: 1 1 12rem; min-width: 0; }
-.lw-topics { margin-top: 1rem; }
+.lw-topics { margin-top: 1rem; margin-inline: auto; }
 .lw-group { content-visibility: auto; contain-intrinsic-block-size: auto 700px; }
 .lw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 0.9rem; }
 .lw-card { display: grid; gap: 0.3rem; align-content: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 0 1rem; overflow: hidden; text-decoration: none; color: var(--ink); min-width: 0; }
