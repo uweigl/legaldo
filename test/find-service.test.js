@@ -94,3 +94,12 @@ test('a service page says at a glance what you need and keeps the next step in r
   assert.match(bar2, /<b>Reclamación de prestaciones laborales<\/b>/);
   assert.doesNotMatch(bar2, /30%/);
 });
+
+// "Ver los servicios para «…»" in the law library opens /servicios?q=…: app.js is deferred, so it runs before the
+// filter (set up on DOMContentLoaded) listens; the search must wait for that event or all 670 services show
+test('a link to /servicios?q= searches once the filter is listening', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/js/app.js'), 'utf8');
+  const at = src.indexOf("new URLSearchParams(location.search).get('q')");
+  const block = src.slice(at, at + 500);
+  assert.match(block, /readyState === 'complete'[\s\S]*addEventListener\('DOMContentLoaded', preFind\)/);
+});

@@ -2727,7 +2727,12 @@ try {
       });
       // A link such as /servicios?q=marca starts with the search filled in
       var pre = new URLSearchParams(location.search).get('q');
-      if (pre && !location.hash) { q.value = pre.slice(0, 60); q.dispatchEvent(new Event('input', { bubbles: true })); }
+      // (this deferred script runs before DOMContentLoaded, when the filter above starts listening: search after it)
+      if (pre && !location.hash) {
+        q.value = pre.slice(0, 60);
+        var preFind = function () { q.dispatchEvent(new Event('input', { bubbles: true })); };
+        if (doc.readyState === 'complete') preFind(); else doc.addEventListener('DOMContentLoaded', preFind);
+      }
       // Enter on a phone keyboard: put the results in view instead of doing nothing
       q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); q.blur(); var c = doc.querySelector('.cat-find .filter-count'); (c || cat).scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); } });
     }
