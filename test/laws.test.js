@@ -201,7 +201,7 @@ test('our pictures carry their fingerprint in every page, so a redrawn one shows
 
 test('Leo stands whole above the footer', async () => {
   const page = await (await get('/leyes')).text();
-  assert.match(page, /class="pj-leo" src="\/img\/paisaje\/leo-(alba|dia|tarde|noche)\.webp/);
+  assert.match(page, /class="pj-leo leo-stage is-live" data-leo[^>]*><svg class="leo-live"/);
   assert.doesNotMatch(page, /class="peek/);
   // headings are there at once: only cards fade in on scroll
   assert.doesNotMatch(require('node:fs').readFileSync('public/js/app.js', 'utf8'), /querySelectorAll\('[^']*main h2'\)/);

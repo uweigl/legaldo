@@ -21,8 +21,8 @@
       <img class="pj-off" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" loading="lazy" decoding="async">
     </picture>
     <% } %>
-    <%# Leo himself, whole, on a fence post (scripts/paisaje/leo.py): in the picture's own light %>
-    <img class="pj-leo" src="/img/paisaje/leo-<%= pj %>.webp" alt="" width="323" height="420" loading="lazy" decoding="async">
+    <%# Leo himself, whole and alive (the same moving Leo as in the guides: he blinks, looks, waves, can be petted), on a fence post %>
+    <span class="pj-leo leo-stage is-live" data-leo data-pose="hola"><%- include('leo-live', { leoIds: 'PJ' }) %></span>
     <% if (pj === 'alba' || pj === 'noche') { %><i class="pj-mist"></i><% } %>
     <% if (pj === 'noche') { %><% for (let i = 0; i < 6; i++) { %><i class="pj-cocuyo"></i><% } %>
     <% } else { %><svg class="pj-garzas" viewBox="0 0 120 44" focusable="false"><% [[60, 8], [42, 15], [76, 17], [24, 23], [92, 27]].forEach(([x, y]) => { %><path transform="translate(<%= x %> <%= y %>)" d="M0 0C-2-4-6-6-11-5-7-3-4-1-1.500 1.800L-5 3-1 2.800 6.500 1.400 1.800 1C3-2 6-4 10-4 6-6 2-4 0 0z"/><% }) %></svg><% } %>

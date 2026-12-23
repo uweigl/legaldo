@@ -2723,39 +2723,11 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 }
 /* ---- Leo's case file: what he has gathered for the lawyer ---- */
 .leo-file { margin: 1.4rem 0; scroll-margin-top: 6rem; }
-.leo-file-head { display: flex; gap: 1rem; align-items: center; }
-.leo-file-head > div { flex: 1; min-width: 0; }
-.leo-file-head img { flex: none; }
-.leo-file-head h2 { font-size: 1.35rem; margin: 0.1rem 0 0.6rem; }
-.leo-file-bar { width: 100%; height: 0.7rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--sand); }
-.leo-file-bar::-webkit-progress-bar { background: var(--sand); }
-.leo-file-bar::-webkit-progress-value { background: var(--ok); border-radius: 99px; }
-.leo-file-bar::-moz-progress-bar { background: var(--ok); border-radius: 99px; }
-.leo-file-steps { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.leo-file-steps > li { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; background: #fff; min-width: 0; }
 .leo-file-steps > li.is-done { border-color: var(--ok); background: #f3faf5; }
 .leo-file h3 { font-size: 1.05rem; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
 .leo-file h3 small { margin-left: auto; font-family: var(--sans, inherit); font-weight: 700; color: var(--muted); font-size: 0.9rem; }
 .leo-file-steps > li.is-done h3 small { color: var(--ok); }
-.leo-file-got { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.3rem; font-size: 0.95rem; overflow-wrap: anywhere; }
 .leo-file-got li.is-missing, .leo-file .is-missing { color: var(--muted); }
-.leo-ask { margin: 0 0 0.8rem; }
-.leo-ask label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
-.leo-ask-row { display: flex; gap: 0.5rem; }
-.leo-ask-row input { flex: 1; min-width: 0; }
-.leo-file-sum { margin: 0.9rem 0 0; }
-.leo-file-cols { display: grid; gap: 0.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1rem; }
-.leo-file-cols h3 { margin-top: 0.6rem; }
-.leo-file-facts { margin: 0; display: grid; gap: 0.45rem; }
-.leo-file-facts div { display: grid; grid-template-columns: minmax(7rem, 38%) 1fr; gap: 0.6rem; border-bottom: 1px dashed var(--line); padding-bottom: 0.35rem; }
-.leo-file-facts dt { color: var(--muted); font-size: 0.9rem; }
-.leo-file-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.leo-file-facts .is-missing dd { font-weight: 400; font-style: italic; }
-.leo-file-left { margin: 1rem 0 0.2rem; padding: 0.6rem 0.8rem; background: var(--gold-soft); border-radius: 0.6rem; }
-@media (max-width: 640px) {
-  .leo-file-head img { width: 56px; height: 56px; }
-  .leo-file-head h2 { font-size: 1.15rem; }
-}
 /* ---- Rendering fixes from the phone audit ---- */
 @media (max-width: 760px) {
   /* Long prices ran under the round save button */
@@ -2795,31 +2767,15 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .cta.cta-fun, .hero { overflow: clip; }
 /* Leo's list, one thing at a time: the action for now in the open, the rest folded */
 .leo-now { margin-top: 1.1rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--radius); background: #fff; border: 2px solid var(--teal); }
-.leo-now-wait { border-color: var(--line); background: #fbf9f5; }
 .leo-now-tag { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .leo-now h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
 .leo-now > p:last-child, .leo-now .leo-ask { margin-bottom: 0; }
 .leo-now .leo-ask label, .leo-taps > p { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
-.leo-taps { margin: 0 0 .9rem; }
-.leo-taps + .leo-ask label { font-family: inherit; font-size: 1rem; }
-.leo-skip { margin-top: 0.8rem; }
-.leo-skip summary { cursor: pointer; color: var(--muted); text-decoration: underline; width: max-content; max-width: 100%; }
-.leo-skip form { margin-top: 0.6rem; }
-.leo-parts { margin-top: 0.9rem; display: grid; gap: 0.4rem; }
-.leo-parts details { border: 1px solid var(--line); border-radius: 0.8rem; background: #fff; padding: 0 0.9rem; }
-.leo-parts summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0; font-weight: 600; min-height: 44px; }
-.leo-parts summary::-webkit-details-marker { display: none; }
-.leo-parts summary::after { content: "▾"; color: var(--muted); }
-.leo-parts details[open] summary::after { content: "▴"; }
-.leo-parts summary b { margin-left: auto; color: var(--muted); }
 .leo-parts summary b.ok { color: var(--ok); }
-.leo-parts details > :last-child { margin-bottom: 0.8rem; }
 .fold { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 0 1rem; margin-bottom: 1rem; }
 .fold > summary { cursor: pointer; padding: 0.8rem 0; font-weight: 600; min-height: 44px; }
 .fold > :last-child { margin-bottom: 1rem; }
 .fold .stamps-box { box-shadow: none; border: 0; padding: 0; margin: 0 0 1rem; background: transparent; }
-.leo-remind { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; margin-top: 0.7rem; }
-.leo-flag { color: var(--coral-dark); font-weight: 600; }
 /* ---- Less to take in on a phone ---- */
 @media (max-width: 640px) {
   /* Home: the thirteen areas become one short list of names; each opens its own page with services and prices */
@@ -3239,23 +3195,12 @@ section:has(> .case-jump) > .stepper .current::after { animation: none; }
   body:has(.case-jump) .flash-toast img { width: 44px; height: 44px; }
 }
 /* Leo's three counters: slim rows on a phone, one line on a wide screen */
-.leo-parts summary { margin: 0; padding: 0.15rem 0; }
-.leo-parts details:last-of-type { border-bottom: 1px solid var(--line); }
-@media (min-width: 761px) {
-  .leo-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0.6rem; }
-}
 /* the one thing to do now: room to write on a phone */
 .leo-now .leo-ask-row input { min-height: 48px; }
 @media (max-width: 560px) {
   .leo-now .leo-ask-row { flex-direction: column; align-items: stretch; }
   .leo-now .leo-ask-row .btn { width: 100%; min-height: 48px; }
 }
-.leo-skip, .leo-skip:last-of-type { border: 0; padding: 0; margin-top: 0.5rem; }
-.leo-skip summary { margin: 0; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
-.leo-skip summary::-webkit-details-marker { display: none; }
-.leo-skip[open] { border-top: 1px solid var(--line); margin-top: 0.9rem; }
-.leo-skip form { margin-top: 0.2rem; }
-.leo-skip form > label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .leo-skip form > .hint { margin: 0.5rem 0 0; }
 /* sections as tabs on every screen (the script adds .is-tabs); the history stays beside them on a wide screen */
 .case-jump .calm4-side { display: none; }
@@ -3416,16 +3361,8 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .c6-off { display: none !important; }
 /* ---------- Lawyer: one case ---------- */
 .c6-next .btn-xl::before, .c6-next .btn-xl { animation: none; }
-.leo-file-admin { margin: 1.2rem 0; }
-.leo-file-admin .leo-file-sum { margin-top: 0.7rem; }
-.leo-file-admin .leo-file-left { margin: 0.8rem 0 0; }
-.leo-file-admin .leo-remind { margin: 0.7rem 0 0.9rem; }
 .leo-file-admin .leo-remind .btn { min-height: 44px; }
 .leo-file-admin .leo-remind .hint { margin: 0; flex: 1 1 14rem; }
-.leo-file-admin .c6-skipped { margin: 0.6rem 0 0; }
-.leo-file-admin .c6-file-more { margin-top: 0.9rem; }
-.leo-file-admin .c6-file-more[open] { padding-bottom: 0; }
-.leo-file-admin .leo-file-cols { margin-top: 0.2rem; }
 .c6-case #estado .c6-fold[open], .c6-ask[open] { padding-bottom: 0; }
 @media (max-width: 700px) {
   .c6-tabs.is-on + .c6-next, .c6-tabs.is-on ~ [data-c6-pane] .leo-file-admin { margin-top: 0.6rem; }
@@ -3512,7 +3449,6 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pay-halves li.is-now { border-color: #002d62; box-shadow: 0 0 0 1px #002d62; }
 .s2-halves { font-size: 0.92rem; color: #4a5568; margin: 0.2rem 0 0; flex-basis: 100%; }
 /* Leo, the office manager: the lawyer's plan for today, the calendar and reminders */
-.leo-plan { background: #fff; border: 1px solid #dfe4ec; border-radius: 18px; padding: 1.2rem 1.2rem 1rem; margin: 0 0 2rem; }
 .plan-agenda .hint { margin: 0 0 0 auto; }
 .plan-move .link { font-size: 0.85rem; color: #5b6577; }
 .plan-list li.is-done { opacity: 0.6; }
@@ -3544,7 +3480,6 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .cal-dayview h2 { text-transform: none; font-size: 1.2rem; }
 .cal-why { color: #6b7280; }
 @media (max-width: 700px) {
-  .leo-plan { padding: 1rem 0.9rem; border-radius: 14px; }
   .cal-day { min-height: 3.1rem; align-items: center; padding: 0.25rem 0.1rem; }
   .cal-chips { display: none; }
   .cal-dots { display: inline-block; font-size: 0.7rem; min-width: 1.2rem; text-align: center; background: #002d62; color: #fff; border-radius: 99px; line-height: 1.2rem; }
@@ -3576,12 +3511,6 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .t8-letter { border: 0; box-shadow: none; padding: 0; }
 }
 /* ---- Leo's picture of the case ---- */
-.leo-world-alert { border-left: 4px solid #ce1126; padding-left: .7rem; }
-.leo-world-note { border-left: 4px solid #e9b13c; padding-left: .7rem; }
-.leo-cap { text-transform: capitalize; }
-.leo-timeline { list-style: none; margin: 0; padding: 0; }
-.leo-timeline li { padding: .15rem 0 .15rem 1rem; border-left: 2px solid #c9bea7; }
-.leo-timeline li.is-ahead { border-left-color: #ce1126; font-weight: 600; }
 /* Free tools: shared footer (next step with the service price, related tools, visible common questions). */
 .t8-next { margin: 2rem 0 1rem; }
 .t8-next-svc { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper, #fff); text-decoration: none; color: inherit; }
@@ -3690,8 +3619,14 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pj-box::after { content: ''; position: absolute; inset: 92% 0 0; background: linear-gradient(180deg, rgba(0, 20, 46, 0), #00142e 70%); }
 /* At dusk and at night the houses are dark until one looks: the lamps come on one after another */
 .pj-box .pj-off { inset: auto; left: 36%; top: 34%; width: 62%; height: 60%; display: none; }
-/* Leo stands on the second fence post, all of him: his feet meet its top (place and size in % of the picture) */
-.pj-box .pj-leo { inset: auto; left: 77.1%; bottom: 30.4%; width: auto; height: clamp(64px, 21%, 130px); aspect-ratio: 323 / 420; transform: translateX(-50%); transform-origin: 50% 100%; }
+/* Leo stands on the second fence post, all of him and moving: his feet meet its top (place and size in % of the picture), in that hour's light */
+.pj-box .pj-leo { position: absolute; left: 77.1%; bottom: 30.4%; height: clamp(78px, 25.5%, 158px); aspect-ratio: 1; margin-bottom: -0.35rem; transform: translateX(-50%); transform-origin: 50% 100%; }
+.pj-box .pj-leo .leo-live { width: 100%; height: 100%; filter: none; }
+.pj-box .pj-leo .shadow { display: none; }
+.pj-alba .pj-leo { filter: brightness(0.9) sepia(0.14); }
+.pj-tarde .pj-leo { filter: brightness(0.84) sepia(0.24) saturate(1.15); }
+.pj-noche .pj-leo { filter: brightness(0.62) saturate(0.85); }
+.pj-noche .pj-leo .zzz, .pj-noche .pj-leo .qm, .pj-noche .pj-leo .think { fill: #dfe9ff; }
 /* White egrets cross the bay once on their way to the trees */
 .pj-garzas { position: absolute; left: 0; top: 26%; width: 7.5%; min-width: 64px; opacity: 0; fill: #fffdf8; }
 .pj-tarde .pj-garzas { fill: #5b3550; }
@@ -3709,7 +3644,10 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pj-cocuyo:nth-of-type(7) { left: 21%; top: 84%; --d: -3.3s; }
 @media (prefers-reduced-motion: no-preference) {
   .pj-box .pj-off { display: block; animation: pj-luces 4.2s step-end 0.5s both; }
-  .pj-box .pj-leo { animation: pj-posa 0.9s cubic-bezier(0.2, 0.75, 0.3, 1) 0.5s both; }
+  .pj-box .pj-leo { animation: pj-posa 1.1s cubic-bezier(0.2, 0.75, 0.3, 1) 0.2s both; }
+  /* He flies in beating his wings, and folds them when his feet are down (app.js takes .pj-lands away) */
+  .pj-lands .pj-box .pj-leo .leo-live .wl { animation: leo-flap-l 0.2s ease-in-out infinite; }
+  .pj-lands .pj-box .pj-leo .leo-live .wr { animation: leo-flap-r 0.2s ease-in-out infinite; }
   .pj-garzas { animation: pj-vuelo 34s linear 2.5s both; }
   .pj-garzas path { animation: pj-aleteo 0.95s ease-in-out infinite alternate; animation-iteration-count: 38; }
   .pj-mist { animation: pj-niebla 48s ease-in-out infinite alternate; }
@@ -3729,7 +3667,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .paisaje { height: 51.923vw; }
   .pj-box { width: 100%; aspect-ratio: 104 / 54; }
   .pj-box .pj-off { left: 26%; top: 34%; width: 74%; height: 60%; }
-  .pj-box .pj-leo { left: 52.2%; bottom: 17.4%; height: 26%; }
+  .pj-box .pj-leo { left: 52.2%; bottom: 17.4%; height: 32%; }
   .pj-garzas { width: 17%; min-width: 0; top: 12%; }
   .pj-cocuyo { width: 10px; height: 10px; }
   @keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 8% { opacity: 0.95; } 90% { opacity: 0.95; } 100% { opacity: 0; transform: translate(560%, 10%); } }
@@ -4452,19 +4390,11 @@ html.ts-2 .pd .pd-todo-list .pd-ico { width: 2.4rem; height: 2.4rem; font-size: 
 .pd .pd-free { margin: 0.55rem 0 0; font-size: 0.92rem; color: #1d5e36; font-weight: 600; }
 .pd .pd-free span { margin-right: 0.15rem; }
 .pd .pd-free-tag { margin-left: 0.35rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; color: #1d5e36; background: #e4f3e8; vertical-align: middle; }
-.leo-pre-docs { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px dashed var(--line, #d8cfbf); font-size: 0.95rem; }
 .leo-pre-docs .drop { margin: 0.6rem 0 0.4rem; }
-.leo-pre-docs a { font-weight: 700; }
 /* Banner calm: the text-size key is a small "Aa"; the free line is quiet */
 .pd .pd-acct .pd-ts { min-width: 40px; justify-content: center; }
 .pd .pd-ts[aria-pressed="true"] { border-color: var(--teal); }
 .pd .pd-free { font-weight: 500; font-size: 0.88rem; color: #3d6b4c; }
-.leo-parts { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 761px) {
-  .leo-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.leo-parts details { min-width: 0; }
-.leo-parts li, .leo-parts p { overflow-wrap: anywhere; }
 .pd .pd-first .pd-free { text-align: center; }
 /* App card in the dashboard side column; not shown inside the installed app */
 .pd .pd-appcard { margin: 1rem 0 0; }
@@ -4861,8 +4791,6 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   .me-dd-btn .dd-chev { display: none; }
 }
 /* Before hiring, the first upload waits behind one line in "Ahora, solo esto" */
-.leo-pre-docs > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .4rem; color: var(--teal); }
-.leo-pre-docs[open] > summary { margin-bottom: .3rem; }
 /* Leo's bubble steps aside: during the first-visit tour, and on phones while the page scrolls down (fully, not half:
    half still covered the text; app.js sets ux10-down), back on the way up */
 .has-tour .lia:not([open]) { display: none; }

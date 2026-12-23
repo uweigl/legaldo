@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   // Leo joins the landscape once its picture is there: he never stands in an empty sky
   const land = document.querySelector('.paisaje'), landPic = land && land.querySelector('picture img');
-  if (landPic) { const on = () => land.classList.add('pj-on'); if (landPic.complete && landPic.naturalWidth) on(); else landPic.addEventListener('load', on, { once: true }); }
+  if (landPic) { const on = () => land.classList.add('pj-on', 'pj-lands'); land.addEventListener('animationend', (e) => { if (e.animationName === 'pj-posa') land.classList.remove('pj-lands'); }); if (landPic.complete && landPic.naturalWidth) on(); else landPic.addEventListener('load', on, { once: true }); }
 
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {

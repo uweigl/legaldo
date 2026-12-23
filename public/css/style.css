@@ -4196,8 +4196,12 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pj-box::after { content: ''; position: absolute; inset: 92% 0 0; background: linear-gradient(180deg, rgba(0, 20, 46, 0), #00142e 70%); }
 /* At dusk and at night the houses are dark until one looks: the lamps come on one after another */
 .pj-box .pj-off { inset: auto; left: 36%; top: 34%; width: 62%; height: 60%; display: none; }
-/* Leo stands on the second fence post, all of him: his feet meet its top (place and size in % of the picture) */
-.pj-box .pj-leo { inset: auto; left: 77.1%; bottom: 30.4%; width: auto; height: clamp(64px, 21%, 130px); aspect-ratio: 323 / 420; transform: translateX(-50%); transform-origin: 50% 100%; }
+/* Leo stands on the second fence post, all of him and moving: his feet meet its top (place and size in % of the picture), in that hour's light */
+.pj-box .pj-leo { position: absolute; left: 77.1%; bottom: 30.4%; height: clamp(78px, 25.5%, 158px); aspect-ratio: 1; margin-bottom: -0.35rem; transform: translateX(-50%); transform-origin: 50% 100%; }
+.pj-box .pj-leo .leo-live { width: 100%; height: 100%; filter: none; }
+.pj-box .pj-leo .shadow { display: none; }
+.pj-alba .pj-leo { filter: brightness(0.9) sepia(0.14); } .pj-tarde .pj-leo { filter: brightness(0.84) sepia(0.24) saturate(1.15); } .pj-noche .pj-leo { filter: brightness(0.62) saturate(0.85); }
+.pj-noche .pj-leo .zzz, .pj-noche .pj-leo .qm, .pj-noche .pj-leo .think { fill: #dfe9ff; }
 /* White egrets cross the bay once on their way to the trees */
 .pj-garzas { position: absolute; left: 0; top: 26%; width: 7.5%; min-width: 64px; opacity: 0; fill: #fffdf8; } .pj-tarde .pj-garzas { fill: #5b3550; } .pj-alba .pj-garzas { fill: #6d5670; }
 .pj-garzas path { transform-box: fill-box; }
@@ -4207,7 +4211,9 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pj-cocuyo:nth-of-type(2) { left: 33%; top: 80%; } .pj-cocuyo:nth-of-type(3) { left: 52%; top: 74%; --d: -2.1s; } .pj-cocuyo:nth-of-type(4) { left: 57.5%; top: 83%; --d: -4.4s; } .pj-cocuyo:nth-of-type(5) { left: 43%; top: 85%; --d: -6s; } .pj-cocuyo:nth-of-type(6) { left: 72%; top: 82%; --d: -1s; } .pj-cocuyo:nth-of-type(7) { left: 21%; top: 84%; --d: -3.3s; }
 @media (prefers-reduced-motion: no-preference) {
   .pj-box .pj-off { display: block; animation: pj-luces 4.2s step-end 0.5s both; }
-  .pj-box .pj-leo { animation: pj-posa 0.9s cubic-bezier(0.2, 0.75, 0.3, 1) 0.5s both; }
+  .pj-box .pj-leo { animation: pj-posa 1.1s cubic-bezier(0.2, 0.75, 0.3, 1) 0.2s both; }
+  /* He flies in beating his wings, and folds them when his feet are down (app.js takes .pj-lands away) */
+  .pj-lands .pj-box .pj-leo .leo-live .wl { animation: leo-flap-l 0.2s ease-in-out infinite; } .pj-lands .pj-box .pj-leo .leo-live .wr { animation: leo-flap-r 0.2s ease-in-out infinite; }
   .pj-garzas { animation: pj-vuelo 34s linear 2.5s both; }
   .pj-garzas path { animation: pj-aleteo 0.95s ease-in-out infinite alternate; animation-iteration-count: 38; }
   .pj-mist { animation: pj-niebla 48s ease-in-out infinite alternate; }
@@ -4224,7 +4230,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .paisaje { height: 51.923vw; }
   .pj-box { width: 100%; aspect-ratio: 104 / 54; }
   .pj-box .pj-off { left: 26%; top: 34%; width: 74%; height: 60%; }
-  .pj-box .pj-leo { left: 52.2%; bottom: 17.4%; height: 26%; }
+  .pj-box .pj-leo { left: 52.2%; bottom: 17.4%; height: 32%; }
   .pj-garzas { width: 17%; min-width: 0; top: 12%; }
   .pj-cocuyo { width: 10px; height: 10px; }
   @keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 8% { opacity: 0.95; } 90% { opacity: 0.95; } 100% { opacity: 0; transform: translate(560%, 10%); } }
