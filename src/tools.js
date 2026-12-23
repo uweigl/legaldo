@@ -528,8 +528,10 @@ const ABROAD_TASKS = [
   { id: 'otro', name: b('Otra cosa', 'Something else', 'Etwas anderes'), services: ['consulta-inicial', 'poder'] },
 ];
 // How a power signed before a notary abroad becomes valid here. The DR is party to the Hague Apostille Convention;
-// Germany, Austria, Belgium and the Netherlands objected to its accession, so between them it still takes
-// consular legalization (HCCH status table). Canada joined on 11 January 2024.
+// the foreign ministry's Carta de Servicios 2026 (mirex.gob.do, read 2026-12-23) says an apostille works with every
+// party except Austria, Belgium and Germany, so for those three it still takes consular legalization. The Netherlands
+// withdrew its objection in 2017. Canada joined on 11 January 2024. HCCH also shows Austria's objection as withdrawn
+// (2023) and Belgium's as being withdrawn: move them once the Dominican side says so; the consulate always works.
 const ABROAD_COUNTRIES = [
   { id: 'us', name: b('Estados Unidos', 'United States', 'USA'), way: 'apostille' },
   { id: 'pr', name: b('Puerto Rico', 'Puerto Rico', 'Puerto Rico'), way: 'apostille' },
@@ -541,7 +543,7 @@ const ABROAD_COUNTRIES = [
   { id: 'de', name: b('Alemania', 'Germany', 'Deutschland'), way: 'legalize' },
   { id: 'at', name: b('Austria', 'Austria', 'Österreich'), way: 'legalize' },
   { id: 'be', name: b('Bélgica', 'Belgium', 'Belgien'), way: 'legalize' },
-  { id: 'nl', name: b('Países Bajos', 'Netherlands', 'Niederlande'), way: 'legalize' },
+  { id: 'nl', name: b('Países Bajos', 'Netherlands', 'Niederlande'), way: 'apostille' },
   { id: 'otro', name: b('Otro país', 'Another country', 'Anderes Land'), way: 'check' },
 ];
 

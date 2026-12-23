@@ -1,5 +1,5 @@
 <%- include('partials/top') %>
-<% const abroad = place.kind === 'exterior'; const nm = L(place.name); %>
+<% const abroad = place.kind === 'exterior'; const nm = L(place.name); const where = place.slug === 'exterior' ? tr('otros países', 'other countries', 'anderen Ländern') : nm; %>
 <article>
 <section class="wrap narrow section page-head c6-place-head">
   <p><a href="/abogados">← <%= tr('Dónde atendemos', 'Where we serve', 'Wo wir tätig sind') %></a></p>
@@ -22,7 +22,7 @@
       <% if (place.slug === 'santo-domingo') { %>
         <li><%= tr(`${firm.name} tiene su base en Santo Domingo y presta sus servicios en línea: no necesita visitar una oficina para contratar ni para seguir su caso.`, `${firm.name} is based in Santo Domingo and provides its services online: you do not need to visit an office to hire us or to follow your case.`, `${firm.name} hat seinen Sitz in Santo Domingo und erbringt seine Leistungen online: Sie müssen keine Kanzlei aufsuchen, um uns zu beauftragen oder Ihren Fall zu verfolgen.`) %></li>
       <% } else { %>
-        <li><%= tr(`${firm.name} no tiene oficina, teléfono local ni personal en ${nm}. La firma tiene su base en Santo Domingo, República Dominicana, y el servicio es en línea.`, `${firm.name} has no office, local phone number or staff in ${nm}. The firm is based in Santo Domingo, Dominican Republic, and the service is online.`, `${firm.name} hat in ${nm} kein Büro, keine lokale Telefonnummer und kein Personal. Die Kanzlei hat ihren Sitz in Santo Domingo, Dominikanische Republik, und die Betreuung erfolgt online.`) %></li>
+        <li><%= tr(`${firm.name} no tiene oficina, teléfono local ni personal en ${where}. La firma tiene su base en Santo Domingo, República Dominicana, y el servicio es en línea.`, `${firm.name} has no office, local phone number or staff in ${where}. The firm is based in Santo Domingo, Dominican Republic, and the service is online.`, `${firm.name} hat ${place.slug === 'suiza' ? 'in der Schweiz' : place.slug === 'exterior' ? 'in anderen Ländern' : `in ${nm}`} kein Büro, keine lokale Telefonnummer und kein Personal. Die Kanzlei hat ihren Sitz in Santo Domingo, Dominikanische Republik, und die Betreuung erfolgt online.`) %></li>
       <% } %>
       <li><%= tr('Atendemos asuntos de derecho dominicano: trámites, contratos, bienes y procesos en la República Dominicana.', 'We handle Dominican-law matters: procedures, contracts, assets and proceedings in the Dominican Republic.', 'Wir betreuen Angelegenheiten nach dominikanischem Recht: Verfahren, Verträge, Vermögen und Prozesse in der Dominikanischen Republik.') %></li>
       <% if (abroad) { %>
@@ -34,8 +34,10 @@
   </div>
 </section>
 
+<%- include('partials/place-offices') %>
+
 <section class="wrap narrow section-tight">
-  <h2><%= abroad ? tr(`Lo que suelen necesitar quienes nos escriben desde ${nm}`, `What people writing to us from ${nm} usually need`, `Was Menschen, die uns aus ${nm} schreiben, meist brauchen`) : tr(`Lo que más se consulta desde ${nm}`, `What people in ${nm} ask about most`, `Was in ${nm} am häufigsten gefragt wird`) %></h2>
+  <h2><%= place.slug === 'exterior' ? tr('Asuntos típicos cuando se vive fuera', 'Typical matters when you live abroad', 'Typische Anliegen, wenn man im Ausland lebt') : tr(`Asuntos típicos: ${nm}`, `Typical matters: ${nm}`, `Typische Anliegen: ${nm}`) %></h2>
   <ul>
     <% place.needs.forEach((n) => { %><li><%= L(n) %></li><% }) %>
   </ul>
@@ -43,7 +45,7 @@
 
 <% if (placeServices.length) { %>
 <section class="wrap section-tight">
-  <h2><%= tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`, `Die hilfreichsten Leistungen für ${nm}`) %></h2>
+  <h2><%= place.slug === 'exterior' ? tr('Servicios para quien vive fuera', 'Services for people living abroad', 'Leistungen für Menschen im Ausland') : tr(`Servicios más útiles para ${nm}`, `Most useful services for ${nm}`, `Die hilfreichsten Leistungen für ${nm}`) %></h2>
   <% const svcCard = (s) => { %>
       <a class="tpl-card" href="/servicios/<%= s.id %>"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span><span class="price"><%= price(s.price || s.pct) %></span></a>
   <% }; const SVC_FIRST = 4; %>

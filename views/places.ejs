@@ -17,11 +17,17 @@
   <h2 class="icon-head"><img src="/img/<%= icon %>.svg" alt="" width="48" height="48" loading="lazy"><%= heading %></h2>
   <div class="tpl-grid">
     <% places.filter((p) => p.kind === kind).forEach((p) => { %>
-      <a class="tpl-card" href="/abogados/<%= p.slug %>"><strong><%= L(p.name) %></strong><span><%= L(p.description) %></span></a>
+      <a class="tpl-card" href="/abogados/<%= p.slug %>"><strong><%= L(p.name) %></strong><span><%= L(p.needs[0]) %></span></a>
     <% }) %>
   </div>
 </section>
 <% }) %>
+
+<section class="wrap narrow section-tight">
+  <h2><%= tr('¿A cuál oficina pública va su asunto?', 'Which public office handles your matter?', 'Welche Behörde ist für Ihr Anliegen zuständig?') %></h2>
+  <p><%= tr('La página de cada lugar trae las direcciones oficiales. Estas tres reglas le evitan un viaje en vano:', 'Each place’s page has the official addresses. These three rules save you a wasted trip:', 'Auf der Seite jedes Ortes stehen die amtlichen Adressen. Diese drei Regeln ersparen Ihnen einen vergeblichen Weg:') %></p>
+  <%- include('partials/office-rules') %>
+</section>
 
 <section class="wrap section narrow center">
   <h2><%= tr('¿Su ciudad o su país no aparece?', 'Is your city or country not listed?', 'Ihre Stadt oder Ihr Land ist nicht aufgeführt?') %></h2>
