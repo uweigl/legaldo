@@ -957,7 +957,8 @@ test('the home page holds the first step: text, papers and prices; without scrip
   const home = await (await b.get('/')).text();
   assert.match(home, /<form class="st" method="post" action="\/empezar\/inicio" data-start/);
   assert.match(home, /<textarea id="st-text" name="description"[^>]*data-draft="intake"/);
-  assert.match(home, /data-papers hidden/, 'the papers box waits for its script');
+  assert.match(home, /<div class="pp" data-papers\n/, 'the papers box is sent in place, so nothing moves');
+  assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/css/public.css'), 'utf8'), /@media \(scripting: none\) \{[^}]*\.pp\b/, 'and hidden where scripts are off');
   assert.ok(home.indexOf('data-start') < home.indexOf('id="precios"') && home.indexOf('id="precios"') < home.indexOf('id="biblioteca"'), 'the case comes first, the library later');
   assert.match(home, /Cédula o pasaporte/, 'each price shows the papers it takes');
   const text = 'Me despidieron después de cuatro años y no me han pagado.';
