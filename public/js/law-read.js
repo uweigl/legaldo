@@ -20,13 +20,13 @@
     // ---------- the article in view: the last one whose top has passed the line under the bar ----------
     var count = here && here.textContent, now = null, tick = 0, key = 'lw-' + root.dataset.lwText;
     var inView = function () {
-      var line = html.clientHeight * 0.3, lo = 0, hi = arts.length;
+      var line = Math.max(html.clientHeight * 0.3, 270), lo = 0, hi = arts.length;
       while (lo < hi) { var mid = (lo + hi) >> 1; if (arts[mid].getBoundingClientRect().top <= line) lo = mid + 1; else hi = mid; }
       return lo ? arts[lo - 1] : null;
     };
     var see = function () {
       tick = 0;
-      var a = body.getBoundingClientRect().top > html.clientHeight * 0.3 ? null : inView();
+      var a = body.getBoundingClientRect().top > Math.max(html.clientHeight * 0.3, 270) ? null : inView();
       if (a === now) return;
       now = a;
       if (here) here.textContent = a ? 'Art. ' + a.dataset.n : count;
