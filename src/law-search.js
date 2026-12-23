@@ -84,7 +84,7 @@ function* steps() {
     (l.history || []).forEach((h) => add(l, 'history', h, { year: h.year }));
     (l.quiz || []).forEach((x) => add(l, 'quiz', { es: x.q.es + ' ' + x.a.es, en: x.q.en + ' ' + x.a.en }, { q: x.q, a: x.a }));
     const text = laws.fullText(l);
-    if (text) text.blocks.forEach((b) => { if (!b.head && b.t.length > 30) add(l, 'text', b.t, { at: b.id }); });
+    if (text) text.blocks.forEach((b) => { if (!b.head && !b.pre && b.t.length > 30) add(l, 'text', b.t, { at: b.id }); });
     yield;
   }
   // Postings and the words people may mean

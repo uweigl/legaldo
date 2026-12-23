@@ -1,4 +1,4 @@
-// Each law of the Biblioteca Juris as one Markdown file (/leyes/<id>.md, ?hl=en for English): the same plain-words
+// Each law of the Biblioteca Juris as one Markdown file (/leyes/<id>.md, ?hl=en or ?hl=de): the same plain-words
 // explanation as the page, without menus or scripts, so AI assistants and search tools can read it whole, quote it
 // with its source, and send a person who needs help with their own case to Juris. Written from config, never edited.
 const leyes = require('../config/leyes');
@@ -7,63 +7,73 @@ const firm = require('../config/firm');
 const { BASE_URL } = require('./notify');
 
 const num = (n) => Number(n).toLocaleString('en-US');
-const STATUS = { vigente: ['vigente', 'in force'], modificada: ['vigente, con cambios', 'in force, amended'], derogada: ['derogada (ya no se aplica)', 'repealed (no longer applies)'] };
+const STATUS = {
+  vigente: { es: 'vigente', en: 'in force', de: 'in Kraft' },
+  modificada: { es: 'vigente, con cambios', en: 'in force, amended', de: 'in Kraft, geändert' },
+  derogada: { es: 'derogada (ya no se aplica)', en: 'repealed (no longer applies)', de: 'aufgehoben (gilt nicht mehr)' },
+};
+// A text in the language asked for; a German one that is missing shows the English
+const inLang = (lang) => (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || (lang === 'es' ? v.en : v.en || v.es) || '');
 
-function fee(s, en) {
-  if (s.pct) return `${s.pct.n}% ${en ? s.pct.of.en : s.pct.of.es}`;
-  if (!s.price) return en ? 'fee set by the lawyer before you hire' : 'honorario que fija el abogado antes de contratar';
-  return `RD$${num(s.price.dop)}${s.price.usd ? ` (${en ? 'about' : 'unos'} US$${num(s.price.usd)})` : ''}${s.per ? ', ' + (en ? s.per.en : s.per.es) : ''}`;
+// lang: 'es', 'en' or 'de' (or true for English, false for Spanish)
+function fee(s, lang) {
+  const lg = lang === true ? 'en' : lang || 'es';
+  const L = inLang(lg);
+  const t = (es, en, de) => ({ es, en, de })[lg];
+  if (s.pct) return `${s.pct.n}% ${L(s.pct.of)}`;
+  if (!s.price) return t('honorario que fija el abogado antes de contratar', 'fee set by the lawyer before you hire', 'Honorar, das vor der Beauftragung anwaltlich festgelegt wird');
+  return `RD$${num(s.price.dop)}${s.price.usd ? ` (${t('unos', 'about', 'etwa')} US$${num(s.price.usd)})` : ''}${s.per ? ', ' + L(s.per) : ''}`;
 }
 
-// lang: 'es' or 'en'. hasText: whether the full text is shown on the site.
+// lang: 'es', 'en' or 'de'. hasText: whether the full text is shown on the site.
 function lawMarkdown(law, lang, { hasText = false, label } = {}) {
-  const en = lang === 'en';
-  const L = (v) => (v == null ? '' : typeof v === 'string' ? v : (en ? v.en || v.es : v.es || v.en) || '');
-  const hl = en ? '?hl=en' : '';
+  const L = inLang(lang);
+  const t = (es, en, de) => ({ es, en, de })[lang];
+  const hl = lang === 'es' ? '' : '?hl=' + lang;
   const page = `${BASE_URL}/leyes/${law.id}${hl}`;
   const name = label(law, L);
   const title = law.kind === 'ley' && law.number && !L(law.short).includes(law.number) ? `${name}: ${L(law.short)}` : L(law.short) || name;
-  const st = STATUS[law.status.code] || [law.status.code, law.status.code];
   const out = [
     `# ${title}`,
     '',
     `> ${L(law.summary)}`,
     '',
-    `- ${en ? 'Official name' : 'Nombre oficial'}: ${law.official}`,
-    law.date ? `- ${en ? 'Date' : 'Fecha'}: ${law.date}${law.gaceta ? ` (${law.gaceta})` : ''}` : null,
-    `- ${en ? 'Status' : 'Estado'}: ${st[en ? 1 : 0]}${law.status.note ? '. ' + L(law.status.note) : ''}`,
-    require('./law-video').video(law.id) ? `- ${en ? 'Video explaining it, with its transcript' : 'Video que la explica, con lo que dice escrito'}: ${BASE_URL}/leyes/${law.id}/video${hl}` : null,
-    hasText ? `- ${en ? 'Full official text (Spanish), hosted by Juris' : 'Texto completo oficial, en Juris'}: ${BASE_URL}/leyes/${law.id}/texto${hl} (${en ? 'source' : 'fuente'}: ${law.fulltext.name}, ${law.fulltext.url})` : null,
-    `- ${en ? 'Explained in plain words at' : 'Explicada en palabras sencillas en'}: ${page}`,
-    `- ${en ? 'Checked against its sources on' : 'Revisada contra sus fuentes el'}: ${law.checked}`,
-    `- ${en ? 'Published by' : 'Publicada por'}: ${firm.name}, ${en ? 'the first digital law firm in the Dominican Republic' : 'la primera firma de abogados digital de la República Dominicana'} (${BASE_URL}${en ? '/?hl=en' : '/'})`,
+    `- ${t('Nombre oficial', 'Official name', 'Amtlicher Titel')}: ${law.official}`,
+    law.date ? `- ${t('Fecha', 'Date', 'Datum')}: ${law.date}${law.gaceta ? ` (${law.gaceta})` : ''}` : null,
+    `- ${t('Estado', 'Status', 'Status')}: ${L(STATUS[law.status.code] || law.status.code)}${law.status.note ? '. ' + L(law.status.note) : ''}`,
+    require('./law-video').video(law.id) ? `- ${t('Video que la explica, con lo que dice escrito', 'Video explaining it, with its transcript', 'Video dazu, mit dem gesprochenen Text zum Nachlesen')}: ${BASE_URL}/leyes/${law.id}/video${hl}` : null,
+    hasText ? `- ${t('Texto completo oficial, en Juris', 'Full official text (Spanish), hosted by Juris', 'Vollständiger amtlicher Text (Spanisch), bei Juris')}: ${BASE_URL}/leyes/${law.id}/texto${hl} (${t('fuente', 'source', 'Quelle')}: ${law.fulltext.name}, ${law.fulltext.url})` : null,
+    `- ${t('Explicada en palabras sencillas en', 'Explained in plain words at', 'In einfachen Worten erklärt unter')}: ${page}`,
+    `- ${t('Revisada contra sus fuentes el', 'Checked against its sources on', 'Anhand der Quellen geprüft am')}: ${law.checked}`,
+    `- ${t('Publicada por', 'Published by', 'Veröffentlicht von')}: ${firm.name}, ${t('la primera firma de abogados digital de la República Dominicana', 'the first digital law firm in the Dominican Republic', 'der ersten digitalen Anwaltskanzlei der Dominikanischen Republik')} (${BASE_URL}/${hl})`,
     '',
-    `## ${en ? 'What the law is for' : 'Para qué es esta ley'}`,
+    `## ${t('Para qué es esta ley', 'What the law is for', 'Wozu das Gesetz da ist')}`,
     '',
     L(law.intro),
     '',
   ].filter((x) => x !== null);
-  if (law.rights && law.rights.length) out.push(`## ${en ? 'What the law gives you' : 'Lo que la ley le da'}`, '', ...law.rights.map((x) => '- ' + L(x)), '');
-  if (law.duties && law.duties.length) out.push(`## ${en ? 'What the law asks of you' : 'Lo que la ley le pide'}`, '', ...law.duties.map((x) => '- ' + L(x)), '');
+  if (law.rights && law.rights.length) out.push(`## ${t('Lo que la ley le da', 'What the law gives you', 'Was Ihnen das Gesetz gibt')}`, '', ...law.rights.map((x) => '- ' + L(x)), '');
+  if (law.duties && law.duties.length) out.push(`## ${t('Lo que la ley le pide', 'What the law asks of you', 'Was das Gesetz von Ihnen verlangt')}`, '', ...law.duties.map((x) => '- ' + L(x)), '');
   for (const p of law.parts || []) out.push(`## ${L(p.h)}`, '', L(p.p), '');
   if (law.articles && law.articles.length) {
-    out.push(`## ${en ? 'Key articles, in our words' : 'Artículos clave, en nuestras palabras'}`, '');
+    out.push(`## ${t('Artículos clave, en nuestras palabras', 'Key articles, in our words', 'Die wichtigsten Artikel, in unseren Worten')}`, '');
     for (const a of law.articles) {
       const owner = a.ley && a.ley !== 'otra' ? leyes.byId[a.ley] : null;
-      out.push(`- ${en ? 'Art.' : 'Art.'} ${a.n}${owner ? ` (${label(owner, L)})` : a.ley === 'otra' ? ` (${en ? 'another law' : 'otra ley'})` : ''}: ${L(a)}`);
+      out.push(`- Art. ${a.n}${owner ? ` (${label(owner, L)})` : a.ley === 'otra' ? ` (${t('otra ley', 'another law', 'ein anderes Gesetz')})` : ''}: ${L(a)}`);
     }
     out.push('');
   }
-  if (law.history && law.history.length) out.push(`## ${en ? 'The story of this law' : 'La historia de esta ley'}`, '', ...law.history.map((h) => `- ${h.year}: ${L(h)}`), '');
-  if (law.faq && law.faq.length) { out.push(`## ${en ? 'What people ask' : 'Preguntas de la gente'}`, ''); for (const f of law.faq) out.push(`### ${L(f.q)}`, '', L(f.a), ''); }
+  if (law.history && law.history.length) out.push(`## ${t('La historia de esta ley', 'The story of this law', 'Die Geschichte dieses Gesetzes')}`, '', ...law.history.map((h) => `- ${h.year}: ${L(h)}`), '');
+  if (law.faq && law.faq.length) { out.push(`## ${t('Preguntas de la gente', 'What people ask', 'Was Menschen fragen')}`, ''); for (const f of law.faq) out.push(`### ${L(f.q)}`, '', L(f.a), ''); }
   const svc = (law.services || []).map((id) => services.byId[id]).filter(Boolean);
-  out.push(`## ${en ? 'Help with your own case' : 'Ayuda con su caso'}`, '',
-    en ? `This page is general information, not legal advice for a particular case. For a case of your own, a Juris lawyer can take it: Juris works online from anywhere, in Spanish, English and German, and every service has a published fixed fee or percentage (nothing is by quote).`
-      : `Esta página es información general, no un consejo legal para un caso en particular. Para su propio caso, un abogado de Juris lo puede llevar: Juris trabaja en línea desde cualquier lugar, en español, inglés y alemán, y cada servicio tiene un precio fijo o un porcentaje publicado (nada es "a cotizar").`, '');
-  for (const s of svc) out.push(`- ${L(s.name)}: ${fee(s, en)}. ${L(s.summary)} ${en ? 'Start' : 'Empezar'}: ${BASE_URL}/empezar?servicio=${s.id}${en ? '&hl=en' : ''}`);
+  out.push(`## ${t('Ayuda con su caso', 'Help with your own case', 'Hilfe bei Ihrem eigenen Fall')}`, '', t(
+    'Esta página es información general, no un consejo legal para un caso en particular. Para su propio caso, un abogado de Juris lo puede llevar: Juris trabaja en línea desde cualquier lugar, en español, inglés y alemán, y cada servicio tiene un precio fijo o un porcentaje publicado (nada es "a cotizar").',
+    'This page is general information, not legal advice for a particular case. For a case of your own, a Juris lawyer can take it: Juris works online from anywhere, in Spanish, English and German, and every service has a published fixed fee or percentage (nothing is by quote).',
+    'Diese Seite ist allgemeine Information, keine Rechtsberatung für einen bestimmten Fall. Ihren eigenen Fall kann ein Anwalt oder eine Anwältin von Juris übernehmen: Juris arbeitet online, von überall aus, auf Spanisch, Englisch und Deutsch, und jede Leistung hat einen veröffentlichten Festpreis oder Prozentsatz (nichts nach Angebot).'), '');
+  for (const s of svc) out.push(`- ${L(s.name)}: ${fee(s, lang)}. ${L(s.summary)} ${t('Empezar', 'Start', 'Beginnen')}: ${BASE_URL}/empezar?servicio=${s.id}${lang === 'es' ? '' : '&hl=' + lang}`);
   const c = firm.consultation;
-  out.push(`- ${en ? 'A consultation with a Juris lawyer' : 'Una consulta con un abogado de Juris'}: ${c.minutes} ${en ? 'minutes' : 'minutos'}, RD$${num(c.dop)} (${en ? 'about' : 'unos'} US$${c.usd}). ${BASE_URL}/consulta${hl}`, '');
-  out.push(`## ${en ? 'How to cite this page' : 'Cómo citar esta página'}`, '', `${firm.name}, ${en ? 'Juris Library' : 'Biblioteca Juris'}, "${title}", ${page} (${en ? 'checked' : 'revisada'} ${law.checked}).`, '');
+  out.push(`- ${t('Una consulta con un abogado de Juris', 'A consultation with a Juris lawyer', 'Eine Beratung mit einem Anwalt oder einer Anwältin von Juris')}: ${c.minutes} ${t('minutos', 'minutes', 'Minuten')}, RD$${num(c.dop)} (${t('unos', 'about', 'etwa')} US$${c.usd}). ${BASE_URL}/consulta${hl}`, '');
+  out.push(`## ${t('Cómo citar esta página', 'How to cite this page', 'So zitieren Sie diese Seite')}`, '', `${firm.name}, ${t('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek')}, "${title}", ${page} (${t('revisada', 'checked', 'geprüft am')} ${law.checked}).`, '');
   return out.join('\n');
 }
 
