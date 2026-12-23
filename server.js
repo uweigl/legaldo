@@ -153,6 +153,8 @@ app.use((req, res, next) => {
     office: require('./src/office').status(),
     secureConn: req.secure,
     patria: require('./config/fechas').today(),
+    footerAreas: require('./config/services').areas,
+    errorHelp: (code) => require('./src/lost').help(req, code),
     rdTime: new Intl.DateTimeFormat(require('./src/i18n').locale(lang), { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
     quoteOfDay: require('./config/quotes')[Math.floor(Date.now() / 864e5) % require('./config/quotes').length],
     lang,
@@ -258,7 +260,10 @@ app.use((err, req, res, next) => {
   const code = err.status >= 400 && err.status < 500 ? err.status : 500;
   if (code === 500) console.error(err);
   if (res.headersSent) return next(err);   // half a page has gone out: Express closes the connection
-  const plain = () => res.status(code).type('text').send(`${code}: ${code === 500 ? 'Algo falló de nuestro lado. Intente de nuevo en unos minutos. / Something went wrong on our side. Please try again in a few minutes.' : 'No pudimos leer lo que llegó. Vuelva a la página e intente de nuevo. / We could not read what arrived. Go back to the page and try again.'}`);
+  // The page itself could not be made: the same message on a page that needs nothing from the server but its style
+  const say = code === 500 ? ['Algo falló de nuestro lado', 'Intente de nuevo en unos minutos.', 'Something went wrong on our side. Please try again in a few minutes.', 'Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es in ein paar Minuten noch einmal.']
+    : ['No pudimos leer lo que llegó', 'Vuelva a la página e intente de nuevo.', 'We could not read what arrived. Go back to the page and try again.', 'Wir konnten die Anfrage nicht lesen. Gehen Sie zurück und versuchen Sie es noch einmal.'];
+  const plain = () => res.status(code).type('html').send(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${say[0]} · Juris</title><link rel="stylesheet" href="/css/style.css"></head><body><main class="wrap section offline-page"><img src="/img/mascota-ups.svg" alt="" width="160" height="160"><h1>${say[0]}</h1><p>${say[1]}</p><p lang="en">${say[2]}</p><p lang="de">${say[3]}</p><p><a class="btn" href="/">Juris</a></p></main></body></html>`);
   if (!res.locals.tr) return plain();      // it failed before the page helpers were set
   res.status(code).render('error', { title: String(code), code }, (e, html) => { if (e) { console.error(e); return plain(); } res.send(html); });
 });

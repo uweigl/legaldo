@@ -1142,14 +1142,16 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       if (res) noteSearch(found.length);
       mark(res ? 0 : -1);
     };
-    const open = () => {
+    const open = (said) => {
       if (dlg.open) return;
-      dlg.showModal(); input.value = ''; input.focus();
+      dlg.showModal(); input.value = said || ''; input.focus();
       if (items) return draw();
       list.append(el('p', 'find-load', '…'));
       window.ldIndex().then((j) => { items = j; draw(); }).catch(() => { location.href = btn.href; });
     };
     btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    // The search box of the page that was not found (views/error.ejs) looks through the whole site here
+    document.querySelectorAll('[data-find-form]').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); open(f.elements.q.value); }));
     close.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     input.addEventListener('input', draw);
@@ -4083,18 +4085,20 @@ try {
   box.addEventListener('click', (e) => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.matches('[data-push-on]')) {
+      const failed = box.querySelector('[data-push-failed]'); if (failed) failed.hidden = true;
       t.disabled = true;
       Notification.requestPermission().then((perm) => {
         if (perm !== 'granted') return refresh();
-        return Promise.all([swReady, fetch('/push/clave').then((r) => r.json())])
+        return Promise.all([swReady, fetch('/push/clave').then((r) => { if (!r.ok) throw 0; return r.json(); })])
           .then(([reg, k]) => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }))
-          .then(save).then(refresh);
-      }).catch(refresh).finally(() => { t.disabled = false; });
+          .then(save).then((r) => { if (!r.ok) throw 0; refresh(); });
+      }).catch(() => subOf().then((sub) => sub && sub.unsubscribe()).catch(() => {}).then(() => { refresh(); if (failed) failed.hidden = false; }))   // our server does not know this device: do not say it is on.finally(() => { t.disabled = false; });
     } else if (t.matches('[data-push-off]')) {
       subOf().then((sub) => sub && post('/push/baja', { endpoint: sub.endpoint }).then(() => sub.unsubscribe())).finally(refresh);
     } else if (t.matches('[data-push-test]')) {
       t.disabled = true;
-      post('/push/prueba', {}).then(() => { const s = box.querySelector('[data-push-sent]'); if (s) s.hidden = false; }).finally(() => setTimeout(() => { t.disabled = false; }, 5000));
+      const told = (sel) => box.querySelectorAll('[data-push-sent], [data-push-wait]').forEach((x) => { x.hidden = !x.matches(sel); });
+      post('/push/prueba', {}).then((r) => told(r.ok ? '[data-push-sent]' : '[data-push-wait]')).catch(() => told('[data-push-wait]')).finally(() => setTimeout(() => { t.disabled = false; }, 5000));
     }
   });
 })();

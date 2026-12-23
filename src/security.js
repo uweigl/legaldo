@@ -88,6 +88,7 @@ const UPLOAD_ROUTE = /^\/(portal\/consultas\/\d+\/pago|(portal|admin)\/casos\/\d
 
 // The page the form was on (same site only), so "Reload this page" opens a page, not the form's address.
 function backTo(req) {
+  if (!req.get('referer')) return null;
   try {
     const u = new URL(req.get('referer') || '', `${req.protocol}://${req.get('host')}`);
     if (u.host === req.get('host') && u.pathname.startsWith('/')) return u.pathname + u.search + u.hash;
@@ -98,7 +99,7 @@ function backTo(req) {
 function csrfProtect(req, res, next) {
   if (req.method === 'GET' || req.method === 'HEAD') return next();
   if (UPLOAD_ROUTE.test(req.path) && req.is('multipart/form-data')) return next();
-  if (!csrfValid(req)) return res.status(403).render('error', { title: '403', code: 403, back: backTo(req) });
+  if (!csrfValid(req)) return res.status(403).render('error', { title: '403', code: 403 });
   next();
 }
 
@@ -176,6 +177,7 @@ function securityHeaders(req, res, next) {
 }
 
 module.exports = {
+  backTo,
   clientAddress,
   PROD,
   hashPassword,

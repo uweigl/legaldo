@@ -30,25 +30,16 @@
   </div>
   <% } %>
   <%
-    // The 13 practice areas, in catalog order. Pages that already carry the catalog pass their own list;
-    // elsewhere this copy is used (ids and names from config/services.js).
-    const footAreas = locals.footerAreas || (locals.services && Array.isArray(services.areas) && services.areas) || [
-      ['formar', 'Crear su empresa', 'Start a business', 'Unternehmen gründen'], ['operar', 'Operar y cumplir', 'Run and stay compliant', 'Betreiben und Pflichten erfüllen'], ['pi', 'Marcas y propiedad intelectual', 'Trademarks & intellectual property', 'Marken und geistiges Eigentum'],
-      ['contratos', 'Contratos y cobros', 'Contracts & collections', 'Verträge und Inkasso'], ['inmobiliario', 'Inmobiliario', 'Real estate', 'Immobilien'], ['familia', 'Familia y estado civil', 'Family & civil status', 'Familie und Personenstand'],
-      ['patrimonio', 'Herencias y patrimonio', 'Wills, estates & planning', 'Erbschaften und Vermögen'], ['migracion', 'Migración y ciudadanía', 'Immigration & citizenship', 'Migration und Staatsangehörigkeit'], ['trabajo', 'Derechos del trabajador', 'Employee rights', 'Arbeitnehmerrechte'],
-      ['reclamos', 'Reclamaciones y litigios', 'Claims & disputes', 'Forderungen und Rechtsstreitigkeiten'], ['inversion', 'Inversión extranjera y turismo', 'Foreign investment & tourism', 'Auslandsinvestitionen und Tourismus'], ['exterior', 'Documentos y trámites a distancia', 'Documents & errands from anywhere', 'Dokumente und Behördengänge aus der Ferne'],
-      ['planes', 'Consultas y acompañamiento', 'Consultations & support', 'Beratung und Begleitung'],
-    ].map(([id, es, en, de]) => ({ id, name: { es, en, de } }));
     const isAdminUser = !!user && user.role === 'admin';
   %>
   <% if (!slimFoot && !quietFoot) { %>
   <nav class="wrap foot-nav" aria-label="<%= tr('Mapa del sitio', 'Site map', 'Sitemap') %>">
     <div class="foot-col foot-areas">
-      <h2><%= tr('Servicios por área', 'Services by area', 'Leistungen nach Rechtsgebiet') %></h2>
+      <details class="foot-fold" open><summary><h2><%= tr('Servicios por área', 'Services by area', 'Leistungen nach Rechtsgebiet') %></h2></summary>
       <ul>
-        <% footAreas.forEach((a) => { %><li><a href="/areas/<%= a.id %>"><%= L(a.name) %></a></li><% }) %>
+        <% footerAreas.forEach((a) => { %><li><a href="/areas/<%= a.id %>"><%= L(a.name) %></a></li><% }) %>
         <li class="foot-all"><a href="/servicios"><%= tr('Todos los servicios y precios', 'All services & pricing', 'Alle Leistungen und Preise') %> →</a></li>
-      </ul>
+      </ul></details>
     </div>
     <div class="foot-col">
       <details class="foot-fold" open><summary><h2><%= tr('Recursos gratuitos', 'Free resources', 'Kostenlose Angebote') %></h2></summary>

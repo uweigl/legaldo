@@ -551,7 +551,7 @@ r.get('/compartidos/:id', sharedCase, (req, res) => {
 });
 r.post('/compartidos/:id/documentos', sharedCase, cases.receiveFile, (req, res) => {
   const c = req.case;
-  if (!req.share.can_upload) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
+  if (!req.share.can_upload) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403, noUpload: true }); }
   const slot = Number(req.body && req.body.slot);
   const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(c, slot) ? `req:${slot}` : null;
   if (handleUpload(req, res, label, '#documentos', `/portal/compartidos/${c.id}`) !== null) return;
