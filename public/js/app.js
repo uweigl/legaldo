@@ -424,13 +424,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.querySelector('form [name="' + li.dataset.field + '"]');
     if (!el) return;
     const host = el.closest('.field, .check, fieldset') || el.parentNode;
-    if (host.querySelector('.field-error') || (host.nextElementSibling && host.nextElementSibling.classList.contains('field-error'))) return;
-    const p = document.createElement('p');
-    p.className = 'field-error'; p.id = 'err-' + li.dataset.field; p.textContent = li.textContent;
-    if (host.classList.contains('check')) host.after(p); else host.appendChild(p);
+    let p = document.getElementById('err-' + li.dataset.field);   // written by the server (partials/field-error.ejs)
+    if (!p) {
+      if (host.querySelector('.field-error') || (host.nextElementSibling && host.nextElementSibling.classList.contains('field-error'))) return;
+      p = document.createElement('p');
+      p.className = 'field-error'; p.id = 'err-' + li.dataset.field; p.textContent = li.textContent;
+      if (host.classList.contains('check')) host.after(p); else host.appendChild(p);
+    }
     host.classList.add('has-error');
     el.setAttribute('aria-invalid', 'true');
-    el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + p.id).trim());
+    const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== p.id);
+    el.setAttribute('aria-describedby', ids.concat(p.id).join(' '));
     // The line in the summary becomes a link that takes the visitor straight to the field
     const go = document.createElement('a');
     go.href = '#' + (el.id || host.id || ''); go.textContent = li.textContent; li.textContent = ''; li.appendChild(go);
@@ -442,7 +446,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const clear = () => { p.remove(); host.classList.remove('has-error'); el.removeAttribute('aria-invalid'); };
     (el.type === 'radio' ? host : el).addEventListener(el.type === 'radio' || el.type === 'checkbox' ? 'change' : 'input', clear, { once: true });
   });
-  const errs = document.querySelector('[data-errors]');
+  const again = document.getElementById('pw-again');   // "type your password again" goes once it is being typed
+  if (again) document.getElementById('password').addEventListener('input', () => again.remove(), { once: true });
+  const errs = document.querySelector('[data-errors], [data-existing]');
+  // "That email already has an account" has its own box with the ways out, not a line in the summary
+  const taken = document.querySelector('[data-existing]') && document.getElementById('email');
+  if (taken) {
+    const host = taken.closest('.field'), p = document.getElementById('err-email');
+    host.classList.add('has-error');
+    taken.addEventListener('input', () => { if (p) p.remove(); host.classList.remove('has-error'); taken.removeAttribute('aria-invalid'); }, { once: true });
+  }
   if (errs) { errs.scrollIntoView({ block: 'center' }); errs.focus({ preventScroll: true }); }
 
   // Visitors whose clock is not on Santo Domingo time are told both times
@@ -527,6 +540,30 @@ document.addEventListener('DOMContentLoaded', () => {
       input.setCustomValidity(needsMark ? missing : '');
     });
   });
+
+  // A new account's email with a slip in a common address ("gmial.com"): every notice would go astray, so the right one is offered
+  const MAILS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com', 'hotmail.es', 'yahoo.es', 'outlook.es'];
+  const REAL = /^(g?mail|ymail|email)\.(com|de)$|^(hotmail|outlook|yahoo|live)\.(com\.[a-z]{2}|co\.[a-z]{2}|es|de|fr|it|at|ch|ca|be|nl|cl|pt|ie|in|jp|kr|dk|se)$/;   // real addresses that look like a slip
+  const slip = (a, b) => {   // one letter missing, extra, changed, or two swapped
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const x = a.slice(i), y = b.slice(i);
+    return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x.slice(2) === y.slice(2) && x[0] === y[1] && x[1] === y[0]);
+  };
+  const newPw = document.querySelector('form input[autocomplete="new-password"]');
+  const mail = newPw && newPw.form.querySelector('input[type="email"][autocomplete="email"]');
+  if (mail) {
+    const say = document.createElement('p'); say.className = 'mail-fix'; say.setAttribute('role', 'status'); mail.after(say);
+    mail.addEventListener('input', () => { say.textContent = ''; });
+    mail.addEventListener('change', () => {
+      const v = mail.value.trim(), at = v.lastIndexOf('@'), dom = v.slice(at + 1).toLowerCase();
+      say.textContent = '';
+      if (at < 1 || MAILS.includes(dom) || REAL.test(dom)) return;
+      const right = MAILS.find((d) => slip(dom, d)); if (!right) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost btn-small'; b.textContent = v.slice(0, at + 1) + right;
+      b.addEventListener('click', () => { mail.value = b.textContent; mail.dispatchEvent(new Event('input', { bubbles: true })); newPw.focus(); });
+      say.append(ldT('¿Quiso decir…?', 'Did you mean…?', 'Meinten Sie …?'), ' ', b);
+    });
+  }
 
   // A sent form shows it is working and cannot be sent twice
   document.addEventListener('submit', (e) => {
@@ -769,7 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const upd = () => {
       const n = box.value.trim().length, min = Number(box.getAttribute('minlength')) || 1;
       out.hidden = n === 0;
-      out.textContent = n >= min ? '✅ ' + out.dataset.ok : '✍️ ' + out.dataset.short;
+      out.textContent = out.dataset.full && box.value.length >= box.maxLength ? '✋ ' + out.dataset.full : n >= min ? '✅ ' + out.dataset.ok : '✍️ ' + out.dataset.short;
       out.classList.toggle('cheer-ok', n >= min);
       box.classList.toggle('is-enough', n >= min);   // its ring turns from red to green (style.css)
     };
@@ -1642,7 +1679,7 @@ try {
         pw.addEventListener('keydown', check); pw.addEventListener('keyup', check);
         pw.addEventListener('blur', function () { caps.hidden = true; });
         // After an error the password box comes back empty: say so instead of leaving it to be discovered
-        if (document.querySelector('[data-errors]') && !pw.value && pw.autocomplete === 'new-password') {
+        if (!document.querySelector('#pw-again, #err-password') && document.querySelector('[data-errors]') && !pw.value && pw.autocomplete === 'new-password') {
           var again = el('p', 'ux1-again', ldT('Por seguridad no conservamos la contraseña: escríbala de nuevo.', 'For your security we did not keep the password: please type it again.', 'Zu Ihrer Sicherheit haben wir das Passwort nicht gespeichert: Bitte geben Sie es erneut ein.'));
           again.id = 'ux1-again'; hostField.appendChild(again);
           pw.setAttribute('aria-describedby', ((pw.getAttribute('aria-describedby') || '') + ' ux1-again').trim());

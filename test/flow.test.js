@@ -112,7 +112,7 @@ test('intake errors: listed in page order, entries kept, fee summarised before s
   html = await res.text();
   assert.equal(res.status, 400);
   assert.doesNotMatch(html, /cosas para continuar/);
-  assert.match(html, /<input type="checkbox" id="consent" name="consent" required >/);
+  assert.match(html, /<input type="checkbox" id="consent" name="consent" required  aria-invalid="true"/);
 
   // The chosen service and its published fee are repeated by the send button, the catch-all included
   html = await (await b.get('/empezar?servicio=srl')).text();
@@ -125,6 +125,60 @@ test('intake errors: listed in page order, entries kept, fee summarised before s
   // Contact fields ask phones for the right keyboard and leave email unchanged by autocorrect
   assert.match(html, /id="email"[^>]*autocapitalize="off"[^>]*spellcheck="false"/);
   assert.match(html, /id="phone"[^>]*type="tel"[^>]*inputmode="tel"/);
+});
+
+test('intake errors reach every visitor: under the field, linked, and saying what is missing', async () => {
+  const b = browser();
+  let html = await (await b.post('/empezar', { service: '', description: 'corto', name: 'Ana Pérez', email: 'ana@gmail', password: 'x' })).text();
+  // written by the server, so they are there without JavaScript
+  for (const f of ['service', 'description', 'email', 'password', 'consent']) assert.match(html, new RegExp(`<p class="field-error" id="err-${f}">`), f);
+  assert.match(html, /<li data-field="service"><a href="#svc-picker">/);
+  assert.match(html, /<li data-field="email"><a href="#email">El correo está incompleto/);
+  assert.match(html, /id="email"[^>]*aria-invalid="true" aria-describedby="err-email"/);
+  assert.match(html, /id="password"[^>]*aria-describedby="pw-hint err-password"/);
+  html = await (await b.post('/empezar', { ...intake('x@test.local'), email: 'ana.gmail.com' })).text();
+  assert.match(html, /falta la @/);
+  // The password was fine but is never sent back: said beside its box
+  assert.match(html, /id="pw-again">Por seguridad no conservamos/);
+  assert.doesNotMatch(await (await b.get('/empezar')).text(), /field-error|aria-invalid|pw-again/);
+  assert.match(await (await b.post('/empezar/varios', { evento: require('../config/life-events')[0].id, description: 'x' })).text(), /href="#ms-list"/);
+});
+
+test('a long story with many lines arrives whole', async () => {
+  const b = browser(), text = Array(400).fill('Una línea.').join('\r\n') + ' FIN';   // 4,403 as the box counts, more as sent
+  const long = 'x'.repeat(5000 - 4 - 400) + '\r\n'.repeat(400) + ' FIN';   // exactly 5,000 as the box counts
+  for (const [i, t] of [text, long].entries()) {
+    const res = await b.post('/empezar', i ? { service: 'srl', description: t, consent: 'on' } : { ...intake('largo@test.local'), description: t });
+    const row = get('SELECT description AS d FROM cases WHERE id = ?', res.headers.get('location').split('/').pop());
+    assert.match(row.d, / FIN$/); assert.doesNotMatch(row.d, /\r/);
+  }
+});
+
+test('a first form sent twice opens the case it made; anyone else is told the email is taken', async () => {
+  const form = intake('doble@test.local');
+  const url = (await browser().post('/empezar', form)).headers.get('location');
+  const second = browser(), res = await second.post('/empezar', form);
+  assert.equal(res.headers.get('location'), url);
+  assert.equal((await second.get(url)).status, 200);
+  assert.equal(get("SELECT COUNT(*) AS n FROM cases c JOIN users u ON u.id = c.user_id WHERE u.email = 'doble@test.local'").n, 1);
+  for (const other of [{ password: 'otra-clave-9' }, { description: 'Otra cosa muy distinta que contarles.' }]) {
+    const r2 = await browser().post('/empezar', { ...form, ...other });
+    assert.equal(r2.status, 400);
+    assert.match(await r2.text(), /role="alert" tabindex="-1" data-existing/);
+  }
+});
+
+test('correcting typos never uses up the attempts; complete forms do, and then nothing is told about an email', async () => {
+  process.env.RATE_LIMIT = 'on';
+  try {
+    const b = browser(), taken = { ...intake('doble@test.local'), password: 'otra-clave-9' };
+    for (let i = 0; i < 14; i++) assert.equal((await b.post('/empezar', { ...taken, email: 'mal' })).status, 400);
+    for (let i = 0; i < 10; i++) assert.equal((await b.post('/empezar', taken)).status, 400);
+    const res = await b.post('/empezar', taken), html = await res.text();
+    assert.equal(res.status, 429);
+    assert.match(html, /Espere una hora/);
+    assert.doesNotMatch(html, /data-existing/);
+  } finally { process.env.RATE_LIMIT = 'off'; }
 });
 
 test('full case lifecycle: intake, quote, acceptance, payment, documents, isolation', async () => {
@@ -147,7 +201,7 @@ test('full case lifecycle: intake, quote, acceptance, payment, documents, isolat
   // Validation: weak password and duplicate email are refused
   res = await browser().post('/empezar', { ...intake('weak@test.local'), password: 'short' });
   assert.equal(res.status, 400);
-  res = await browser().post('/empezar', intake('ana@test.local'));
+  res = await browser().post('/empezar', { ...intake('ana@test.local'), password: 'otra-clave-larga' });
   assert.equal(res.status, 400);
 
   // Message + document from the client

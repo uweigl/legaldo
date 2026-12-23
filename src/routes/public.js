@@ -22,7 +22,11 @@ function readAccount(body) {
   const password = String(body.password || '');
   const errors = [];
   if (v.name.length < 3) errors.push({ field: 'name', es: 'Escriba su nombre completo.', en: 'Enter your full name.', de: 'Geben Sie Ihren vollständigen Namen ein.' });
-  if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', es: 'Escriba un correo electrónico válido.', en: 'Enter a valid email address.', de: 'Geben Sie eine gültige E-Mail-Adresse ein.' });
+  // The email's message names the piece that is missing
+  if (!EMAIL_RE.test(v.email)) errors.push({ field: 'email', ...(!v.email ? { es: 'Escriba su correo electrónico.', en: 'Enter your email address.', de: 'Geben Sie Ihre E-Mail-Adresse ein.' }
+    : /\s/.test(v.email) ? { es: 'El correo no puede llevar espacios. Quítelos.', en: 'An email address cannot contain spaces. Remove them.', de: 'Eine E-Mail-Adresse darf keine Leerzeichen enthalten. Entfernen Sie sie.' }
+    : !v.email.includes('@') ? { es: 'Al correo le falta la @, por ejemplo nombre@gmail.com.', en: 'The email address is missing the @, for example name@gmail.com.', de: 'In der E-Mail-Adresse fehlt das @, zum Beispiel name@gmail.com.' }
+    : { es: 'El correo está incompleto. Escríbalo entero, por ejemplo nombre@gmail.com.', en: 'The email address is incomplete. Enter it in full, for example name@gmail.com.', de: 'Die E-Mail-Adresse ist unvollständig. Geben Sie sie ganz ein, zum Beispiel name@gmail.com.' }) });
   if (!pwRule.ok(password)) errors.push({ field: 'password', ...pwRule.message });
   if (!errors.length && get('SELECT 1 AS x FROM users WHERE email = ?', v.email))
     errors.push({
@@ -34,6 +38,21 @@ function readAccount(body) {
     });
   return { v, password, errors };
 }
+
+// What the visitor wrote in a text box. A browser sends each line break as two characters but counts it as one, so a long
+// text with many lines lost its end at the limit.
+const story = (v) => clean(String(v || '').replace(/\r\n?/g, '\n'), 5000);
+
+// The account part of /empezar and /empezar/varios. Only a complete form counts as an attempt: those are the ones that
+// open an account or tell whether an email has one; correcting a typo ten times shuts nobody out.
+function accountFor(req) {
+  const account = readAccount(req.body);
+  if (account.errors.some((e) => !e.exists) || !sec.rateLimited('register:' + ip(req), 10, 60 * 60e3)) return account;
+  account.errors = [{ es: 'Demasiados intentos desde su conexión. Espere una hora y vuelva a enviar.', en: 'Too many attempts from your connection. Wait an hour and send again.', de: 'Zu viele Versuche über Ihre Verbindung. Warten Sie eine Stunde und senden Sie erneut.' }];
+  account.limited = true;
+  return account;
+}
+const NEED_CONSENT = { field: 'consent', es: 'Marque la casilla para aceptar la política de privacidad y los términos.', en: 'Tick the box to accept the privacy policy and terms.', de: 'Setzen Sie das Häkchen, um die Datenschutzerklärung und die Nutzungsbedingungen zu akzeptieren.' };
 
 function insertUser(v, password, req, res) {
   const lang = req.lang;
@@ -350,22 +369,20 @@ r.post('/empezar/varios', (req, res) => {
   if (!ev) return res.redirect('/empezar/varios');
   const raw = [].concat(req.body.servicios || []);
   const picked = ev.services.filter((id) => raw.includes(id) && services.byId[id]);
-  const form = { picked, description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null };
+  const form = { picked, description: story(req.body.description), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null };
   let errors = [], account = null;
   if (!picked.length) errors.push({ field: 'ms-list', es: 'Marque al menos un trámite.', en: 'Tick at least one matter.', de: 'Wählen Sie mindestens ein Anliegen.' });
   if (form.description.length < 20)
-    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).', de: 'Schildern Sie uns Ihre Situation etwas genauer (mindestens 20 Zeichen).' });
+    errors.push({ field: 'description', es: 'Cuéntenos un poco más: qué pasó y qué necesita (al menos 20 caracteres).', en: 'Tell us a bit more: what happened and what you need (at least 20 characters).', de: 'Schreiben Sie etwas mehr: was passiert ist und was Sie brauchen (mindestens 20 Zeichen).' });
   if (!req.user) {
-    account = readAccount(req.body);
+    account = accountFor(req);
     Object.assign(form, account.v);
     errors = errors.concat(account.errors);
-    if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
-      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
   }
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
-  if (errors.length) return multiView(req, res, 400, ev, form, errors, account && account.errors.some((e) => e.exists));
+    errors.push(NEED_CONSENT);
+  if (errors.length) return multiView(req, res, account && account.limited ? 429 : 400, ev, form, errors, account && account.errors.some((e) => e.exists));
   let user = req.user;
   if (!user) {
     user = insertUser(account.v, account.password, req, res);
@@ -404,33 +421,42 @@ r.get('/empezar', (req, res) => {
 // The home page's first step without JavaScript (public/js/home-start.js does it in the browser): the same form, the text in it.
 r.get('/empezar/inicio', (req, res) => res.redirect('/empezar'));
 r.post('/empezar/inicio', (req, res) => {
-  const description = clean(req.body.description, 5000), service = services.byId[clean(req.body.service, 40)] ? clean(req.body.service, 40) : description.length >= 20 ? 'otro' : '';
+  const description = story(req.body.description), service = services.byId[clean(req.body.service, 40)] ? clean(req.body.service, 40) : description.length >= 20 ? 'otro' : '';
   intakeView(req, res, 200, { service, description }, [], {});
 });
 
 r.post('/empezar', (req, res) => {
-  const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null, renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
+  const form = { service: clean(req.body.service, 40), description: story(req.body.description), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null, renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
   let errors = [];
   let account = null;
 
   if (!services.byId[form.service]) errors.push({ field: 'service', es: 'Elija el servicio que necesita.', en: 'Choose the service you need.', de: 'Wählen Sie die Leistung, die Sie brauchen.' });
   if (form.description.length < 20)
-    errors.push({ field: 'description', es: 'Cuéntenos un poco más sobre su situación (al menos 20 caracteres).', en: 'Tell us a bit more about your situation (at least 20 characters).', de: 'Schildern Sie uns Ihre Situation etwas genauer (mindestens 20 Zeichen).' });
+    errors.push({ field: 'description', es: 'Cuéntenos un poco más: qué pasó y qué necesita (al menos 20 caracteres).', en: 'Tell us a bit more: what happened and what you need (at least 20 characters).', de: 'Schreiben Sie etwas mehr: was passiert ist und was Sie brauchen (mindestens 20 Zeichen).' });
   if (!req.user) {
-    account = readAccount(req.body);
+    account = accountFor(req);
     Object.assign(form, account.v);
     errors = errors.concat(account.errors);
-    if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))
-      errors.push({ es: 'Demasiados intentos. Intente más tarde.', en: 'Too many attempts. Try again later.', de: 'Zu viele Versuche. Versuchen Sie es später noch einmal.' });
   }
   // Listed in the order the fields appear on the page, so the summary reads top to bottom: the consent box is last.
   res.locals.consentOn = req.body.consent === 'on';
   if (req.body.consent !== 'on')
-    errors.push({ field: 'consent', es: 'Debe aceptar la política de privacidad y los términos.', en: 'You must accept the privacy policy and terms.', de: 'Sie müssen die Datenschutzerklärung und die Nutzungsbedingungen akzeptieren.' });
+    errors.push(NEED_CONSENT);
+  // A visitor's form sent twice before the first answer arrived: the account exists because they just made it. Their own
+  // password and the same text open the case already made, instead of "that email already has an account".
+  if (errors.length === 1 && errors[0].exists) {
+    const made = get(`SELECT c.id, c.user_id, u.password_hash FROM cases c JOIN users u ON u.id = c.user_id
+      WHERE u.email = ? AND u.role = 'client' AND c.service_id = ? AND c.description = ? AND c.created_at > ? ORDER BY c.id DESC`,
+      form.email, form.service, form.description, new Date(Date.now() - 10 * 60e3).toISOString());
+    if (made && sec.verifyPassword(account.password, made.password_hash)) {
+      sec.createSession(res, made.user_id);
+      return res.redirect(`/portal/casos/${made.id}`);
+    }
+  }
   if (errors.length) {
     // An email that already has an account is the one error the visitor cannot fix in place: offer the way through.
     const existing = Boolean(account && account.errors.some((e) => e.exists));
-    return intakeView(req, res, 400, form, errors, { existing });
+    return intakeView(req, res, account && account.limited ? 429 : 400, form, errors, { existing });
   }
 
   let user = req.user;

@@ -1,4 +1,5 @@
 <label class="check">
-  <input type="checkbox" id="consent" name="consent" required <%= locals.consentOn ? 'checked' : '' %>>
+  <input type="checkbox" id="consent" name="consent" required <%= locals.consentOn ? 'checked' : '' %><% if ((locals.errors || []).some((e) => e.field === 'consent')) { %> aria-invalid="true" aria-describedby="err-consent"<% } %>>
   <span><%= tr('Acepto la', 'I accept the', 'Ich akzeptiere die') %> <a href="/privacidad" target="_blank" rel="noopener"><%= tr('política de privacidad', 'privacy policy', 'Datenschutzerklärung') %></a> <%= tr('y los', 'and the', 'und die') %> <a href="/terminos" target="_blank" rel="noopener"><%= tr('términos de servicio', 'terms of service', 'Nutzungsbedingungen') %></a>.</span>
 </label>
+<%- include('field-error', { field: 'consent' }) %>
