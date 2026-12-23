@@ -27,7 +27,7 @@ module.exports = {
   rights: [
     { es: 'Le tocan los mismos derechos y oportunidades que a todo el mundo, y que le digan "persona con discapacidad".', en: 'You have the same rights and chances as everyone, and the right to be called a "person with a disability".', de: 'Sie haben dieselben Rechte und Chancen wie alle anderen und das Recht, „Person mit Behinderung“ genannt zu werden.' },
     { es: 'En el Estado, por lo menos el 5 % de los empleados deben ser personas con discapacidad; en las empresas privadas, el 2 %.', en: 'In the State, at least 5% of staff must be people with disabilities; in private companies, 2%.' },
-    { es: 'En las viviendas del Estado, por lo menos el 8 % es para personas con discapacidad, y no se cobra el inicial.', en: 'In State housing, at least 8% goes to people with disabilities, with no down payment.' },
+    { es: 'En las viviendas del Estado, por lo menos el 8 % es para personas con discapacidad. No paga inicial: ese dinero se reparte en las cuotas, según lo que gana.', en: 'In State housing, at least 8% goes to people with disabilities. You pay no down payment: that sum is spread over the instalments, according to your income.', de: 'Bei staatlichen Wohnungen sind mindestens 8 % für Menschen mit Behinderung. Keine Anzahlung: Der Betrag wird je nach Einkommen auf die Raten verteilt.' },
     { es: 'No paga impuestos en los equipos que necesita, y puede traer un vehículo exento cada cinco años.', en: 'You pay no taxes on the equipment you need, and you can import a tax-free vehicle every five years.' },
     { es: 'Si es sordo, en los tribunales tiene derecho a un intérprete de lengua de señas.', en: 'If you are deaf, you have the right to a sign-language interpreter in court.' },
     { es: 'El CONADIS le da el certificado de discapacidad y tiene un departamento de asistencia legal.', en: 'CONADIS gives you the disability certificate and has a legal aid department.' },
@@ -56,8 +56,9 @@ module.exports = {
     {
       h: { es: 'Vivienda y estudios', en: 'Housing and education' },
       p: {
-        es: 'En los proyectos de vivienda del Estado, por lo menos el 8 % de las casas o apartamentos deben ir a personas con discapacidad, y no se les cobra el inicial. En los proyectos privados la meta es el 2 %.\n\nEn los estudios, las universidades y los colegios privados deben dar becas que sumen el 1 % de su matrícula, o sea, de sus estudiantes inscritos, a personas con discapacidad. La idea es que nadie se quede sin estudiar porque la escuela o el bolsillo no se lo permiten.',
-        en: 'In State housing projects, at least 8% of the houses or flats must go to persons with disabilities, and they are not charged the down payment. In private projects the target is 2%.\n\nIn education, private universities and schools must give scholarships equal to 1% of their enrolment, that is, of their registered students, to persons with disabilities. The idea is that nobody misses out on studying because the school or the wallet will not allow it.',
+        es: 'En los proyectos de vivienda del Estado, por lo menos el 8 % de las casas o apartamentos deben ir a personas con discapacidad. No hay que poner el inicial. Pero ojo: ese dinero no se perdona. Se reparte en las cuotas de cada mes, según lo que usted gana. En los proyectos privados la meta es el 2 %.\n\nEn los estudios, las universidades y los colegios privados deben dar becas que sumen el 1 % de su matrícula, o sea, de sus estudiantes inscritos, a personas con discapacidad. La idea es que nadie se quede sin estudiar porque la escuela o el bolsillo no se lo permiten.',
+        en: 'In State housing projects, at least 8% of the houses or flats must go to persons with disabilities. No down payment is needed. But note: that money is not forgiven. It is spread over the monthly instalments, according to your income. In private projects the target is 2%.\n\nIn education, private universities and schools must give scholarships equal to 1% of their enrolment, that is, of their registered students, to persons with disabilities. The idea is that nobody misses out on studying because the school or the wallet will not allow it.',
+        de: 'In staatlichen Wohnprojekten müssen mindestens 8 % der Häuser oder Wohnungen an Menschen mit Behinderung gehen. Eine Anzahlung ist nicht nötig. Aber Achtung: Der Betrag wird nicht erlassen. Er wird je nach Ihrem Einkommen auf die Monatsraten verteilt. In privaten Projekten ist das Ziel 2 %.\n\nBei der Bildung müssen private Universitäten und Schulen Stipendien in Höhe von 1 % ihrer eingeschriebenen Schüler oder Studenten an Menschen mit Behinderung vergeben. Niemand soll auf das Lernen verzichten, weil die Schule oder der Geldbeutel es nicht zulässt.',
       },
     },
     {
@@ -93,7 +94,7 @@ module.exports = {
   ],
   quiz: [
     { q: { es: 'Las empresas privadas no tienen ninguna obligación de emplear personas con discapacidad.', en: 'Private companies have no duty at all to employ people with disabilities.' }, true: false, a: { es: 'Sí la tienen: el 2 % de sus empleados. En el Estado es el 5 %, y no cumplir cuesta de 5 a 20 salarios mínimos.', en: 'They do: 2% of their staff. In the State it is 5%, and not complying costs 5 to 20 minimum wages.' } },
-    { q: { es: 'En las viviendas del Estado, a la persona con discapacidad no se le cobra el inicial.', en: 'In State housing, people with disabilities don’t pay the down payment.' }, true: true, a: { es: 'Sí. Por lo menos el 8 % de esas viviendas son para personas con discapacidad, sin cobrar el inicial.', en: 'Yes. At least 8% of those homes go to people with disabilities, with no down payment.' } },
+    { q: { es: 'En las viviendas del Estado, a la persona con discapacidad no se le pide el inicial.', en: 'In State housing, people with disabilities are not asked for a down payment.', de: 'Bei staatlichen Wohnungen wird von Menschen mit Behinderung keine Anzahlung verlangt.' }, true: true, a: { es: 'Cierto. Ese dinero se reparte en las cuotas de cada mes, según lo que gana la persona. Y por lo menos el 8 % de esas viviendas son para personas con discapacidad.', en: 'True. That sum is spread over the monthly instalments, according to the person’s income. And at least 8% of those homes are for people with disabilities.', de: 'Richtig. Der Betrag wird je nach Einkommen auf die Monatsraten verteilt. Und mindestens 8 % dieser Wohnungen sind für Menschen mit Behinderung.' } },
     { q: { es: 'Parquearse "un ratico" en el espacio de discapacidad no tiene multa.', en: 'Parking “just for a minute” in a disabled space carries no fine.' }, true: false, a: { es: 'Sí tiene: el 15 % de un salario mínimo, que pone la autoridad de tránsito.', en: 'It does: 15% of a minimum wage, imposed by the traffic authority.' } },
   ],
   joke: {
@@ -102,7 +103,7 @@ module.exports = {
   },
   articles: [
     { n: '8', es: 'Crea el sistema nacional de valoración, certificación y registro de la discapacidad.', en: 'Creates the national system for assessing, certifying and registering disability.' },
-    { n: '19', es: 'Por lo menos el 8 % de los proyectos de vivienda del Estado va a personas con discapacidad, sin pago inicial; en el sector privado la meta es el 2 %.', en: 'At least 8% of State housing projects go to persons with disabilities, with no down payment; in the private sector the target is 2%.' },
+    { n: '19', es: 'Por lo menos el 8 % de las viviendas del Estado va a personas con discapacidad, sin inicial: ese monto se reparte en las cuotas según su ingreso. En el sector privado la meta es el 2 %.', en: 'At least 8% of State homes go to persons with disabilities, with no down payment: that sum is spread over the instalments according to income. In the private sector the target is 2%.', de: 'Mindestens 8 % der staatlichen Wohnungen gehen an Menschen mit Behinderung, ohne Anzahlung: Der Betrag wird nach Einkommen auf die Raten verteilt. Im Privatsektor ist das Ziel 2 %.' },
     { n: '20', es: 'Exenciones en equipos y aparatos, un vehículo exento cada cinco años sin acumular, y exención en el traspaso de inmuebles.', en: 'Exemptions on equipment and devices, one tax-free vehicle every five years without accumulation, and exemption on property transfers.' },
     { n: '24', es: 'Crea el CONADIS como organismo autónomo adscrito a la Presidencia.', en: 'Creates CONADIS as an autonomous body attached to the Presidency.' },
     { n: '141', es: 'Multa de 5 a 20 salarios mínimos al titular de la entidad o empresa que no cumpla las cuotas de empleo.', en: 'Fine of 5 to 20 minimum wages for the head of a body or company that does not meet the employment quotas.' },
@@ -112,7 +113,7 @@ module.exports = {
   faq: [
     {
       q: { es: '¿Cómo saco el certificado de discapacidad en República Dominicana?', en: 'How do I get a disability certificate in the Dominican Republic?' },
-      a: { es: 'Lo da el CONADIS, el Consejo Nacional de Discapacidad. La Ley 5-13 le encarga dar los certificados de diagnóstico, clasificación y valoración. Con ese certificado se piden muchas de las ayudas y exenciones de la ley.', en: 'It is issued by CONADIS, the National Disability Council. Law 5-13 gives it the job of issuing certificates of diagnosis, classification and assessment. With that certificate you can apply for many of the law\'s benefits and exemptions.' },
+      a: { es: 'Lo da el CONADIS y es gratis. Primero pida una cita por su página web, por correo o al 809-687-5480, ext. 220, 221 o 222. Lleve copia de su cédula, el diagnóstico médico original, firmado, sellado y con el número de exequátur del especialista, y los estudios que lo prueben. Si es para un menor, lleve copia de su acta de nacimiento y de la cédula del padre, la madre o el tutor. Allí evalúan el caso y le entregan el certificado o una carta que lo niega.', en: 'CONADIS issues it and it is free. First ask for an appointment on its website, by e-mail or at 809-687-5480, ext. 220, 221 or 222. Take a copy of your ID card (cédula), the original medical diagnosis, signed, stamped and with the specialist’s licence number (exequátur), and the tests that prove it. For a minor, take a copy of the birth certificate and of the parent’s or guardian’s ID card. They assess the case and give you the certificate or a letter refusing it.', de: 'CONADIS stellt sie aus, und sie ist kostenlos. Bitten Sie zuerst um einen Termin über die Website, per E-Mail oder unter 809-687-5480, Durchwahl 220, 221 oder 222. Bringen Sie eine Kopie Ihres Ausweises (cédula) mit, die ärztliche Diagnose im Original, unterschrieben, gestempelt und mit der Zulassungsnummer (exequátur) des Facharztes, und die Untersuchungen dazu. Für Minderjährige brauchen Sie Kopien der Geburtsurkunde und des Ausweises von Vater, Mutter oder Vormund. Dort wird der Fall geprüft, und Sie erhalten die Bescheinigung oder ein Ablehnungsschreiben.' },
     },
     {
       q: { es: '¿Cuántos empleados con discapacidad debe tener una empresa?', en: 'How many employees with disabilities must a company have?' },
@@ -126,6 +127,10 @@ module.exports = {
       q: { es: '¿Cuál es la multa por parquearse en un espacio para personas con discapacidad?', en: 'What is the fine for parking in a disabled space?' },
       a: { es: 'El 15 % de un salario mínimo, que pone la autoridad de tránsito.', en: '15% of a minimum wage, imposed by the traffic authority.' },
     },
+    {
+      q: { es: '¿Cuánto cuesta el certificado de discapacidad?', en: 'How much does the disability certificate cost?', de: 'Was kostet die Behinderungsbescheinigung?' },
+      a: { es: 'Nada. El CONADIS indica en su página que el servicio es gratuito.', en: 'Nothing. CONADIS states on its website that the service is free.', de: 'Nichts. CONADIS gibt auf seiner Website an, dass der Service kostenlos ist.' },
+    },
   ],
   services: ['discapacidad', 'acoso-laboral', 'amparo'],
   related: ['constitucion-dominicana', 'ley-16-92-codigo-de-trabajo', 'ley-63-17-movilidad-y-transito', 'ley-41-08-funcion-publica'],
@@ -133,7 +138,8 @@ module.exports = {
     { name: 'CONADIS: Ley Orgánica sobre Igualdad de Derechos de las Personas con Discapacidad núm. 5-13 (PDF)', url: 'https://conadis.gob.do/wp-content/uploads/2024/06/Ley-5-13.pdf' },
     { name: 'CONADIS: Marco legal', url: 'https://conadis.gob.do/quienes-somos/marco-legal/' },
     { name: 'CONADIS: Gobierno y sociedad civil impulsan reforma integral de la ley de discapacidad (octubre de 2026)', url: 'https://conadis.gob.do/noticias/gobierno-y-sociedad-civil-impulsan-reforma-integral-de-la-ley-de-discapacidad-en-taller-de-consulta/' },
+    { name: 'CONADIS: Certificado de discapacidad, requisitos y costo', url: 'https://conadis.gob.do/servicios/certificado-de-discapacidad/' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'CONADIS (Consejo Nacional de Discapacidad)', url: 'https://conadis.gob.do/wp-content/uploads/2024/06/Ley-5-13.pdf', fetched: '2026-12-20', ocr: false },
 };

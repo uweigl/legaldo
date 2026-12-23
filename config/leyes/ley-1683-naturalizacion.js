@@ -129,6 +129,10 @@ module.exports = {
       q: { es: "¿Qué es la naturalización privilegiada?", en: "What is privileged naturalisation?" },
       a: { es: "La que da el Presidente por decreto, sin los requisitos ordinarios, a extranjeros que prestaron servicios eminentes al país o a la humanidad. No puede darse a más de cinco personas por año.", en: "Naturalisation granted by presidential decree, without the ordinary requirements, to foreigners who rendered eminent services to the country or to humanity. It may not be granted to more than five people a year." },
     },
+    {
+      q: { es: '¿Un naturalizado tiene los mismos derechos que un dominicano?', en: 'Does a naturalised person have the same rights as other Dominicans?', de: 'Hat eine eingebürgerte Person dieselben Rechte wie andere Dominikaner?' },
+      a: { es: 'Casi todos. La Constitución pone un límite claro: no puede ser presidente ni vicepresidente de los poderes del Estado. También le da una protección: no está obligado a tomar las armas contra su país de origen (artículo 19). Si usted conserva su otra nacionalidad depende de las leyes de ese país. Pregúntelo en su consulado antes de empezar.', en: 'Almost all of them. The Constitution sets one clear limit: they cannot be president or vice-president of the branches of the State. It also gives a protection: they are not obliged to take up arms against their country of origin (article 19). Whether you keep your other nationality depends on that country’s laws. Ask your consulate before you start.', de: 'Fast alle. Die Verfassung setzt eine klare Grenze: Sie kann nicht Präsident oder Vizepräsident der Staatsgewalten werden. Sie gibt auch einen Schutz: Niemand muss gegen sein Herkunftsland zu den Waffen greifen (Artikel 19). Ob Sie Ihre andere Staatsangehörigkeit behalten, hängt von den Gesetzen jenes Landes ab. Fragen Sie vorher in Ihrem Konsulat.' },
+    },
   ],
   services: ["nacionalidad", "doble-nacionalidad"],
   related: ["ley-285-04-migracion", "ley-169-14-regimen-especial", "ley-171-07-jubilados-y-rentistas", "constitucion-dominicana"],
@@ -138,7 +142,8 @@ module.exports = {
     { name: "Ministerio de Interior y Policía: Naturalización por Matrimonio", url: "https://mip.gob.do/servicios/naturalizacion-por-matrimonio/" },
     { name: "Ministerio de Interior y Policía: Naturalización Privilegiada", url: "https://mip.gob.do/servicios/naturalizacion-privilegiada/" },
     { name: "DGII: Decreto 631-11, Reglamento de la Ley 285-04 (artículo 52 y datos de la Ley 1683) (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Reglamento285-04.pdf" },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, artículos 18 al 20 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
   ],
-  checked: "2026-12-20",
+  checked: '2026-12-20',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/1683.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII, con las modificaciones posteriores anotadas en cada artículo', en: 'DGII consolidated text, with later changes noted in each article' }, ocr: false },
 };

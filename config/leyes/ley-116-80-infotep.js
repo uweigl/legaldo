@@ -98,6 +98,8 @@ module.exports = {
   },
   articles: [
     { n: '1', es: 'Crea el INFOTEP como organización autónoma, sin fines de lucro y con patrimonio propio, encargada del sistema de capacitación de los trabajadores.', en: 'Creates INFOTEP as an autonomous, non-profit organisation with its own assets, in charge of the workers\' training system.' },
+    { n: '5', es: 'Lo que hace el INFOTEP: cursos para adultos, programas móviles en campo y ciudad para gente con empleo o sin él, contrato de aprendizaje para jóvenes y certificados para quien pase las pruebas de nivel.', en: 'What INFOTEP does: adult courses, mobile programmes in town and countryside for people with or without a job, apprenticeship contracts for young people and certificates for whoever passes the level tests.', de: 'Was das INFOTEP tut: Kurse für Erwachsene, mobile Programme in Stadt und Land für Menschen mit und ohne Arbeit, Lehrverträge für junge Leute und Zeugnisse für alle, die die Niveauprüfungen bestehen.' },
+    { n: '23', es: 'La enseñanza se abre a hombres y mujeres de todas las edades, sin exigir mucho sobre los estudios que ya tengan.', en: 'Training is open to men and women of all ages, without demanding much about their previous schooling.', de: 'Der Unterricht steht Männern und Frauen jeden Alters offen, ohne große Anforderungen an die bisherige Schulbildung.' },
     { n: '24', es: 'Financiamiento: 1 % de la nómina fija mensual a cargo de las empresas, 0.5 % de las utilidades y bonificaciones de los trabajadores, retenido una vez al año, y el aporte del Estado.', en: 'Funding: 1% of the fixed monthly payroll paid by companies, 0.5% of workers\' profit share and bonuses withheld once a year, and the State\'s contribution.' },
   ],
   faq: [
@@ -117,10 +119,19 @@ module.exports = {
       q: { es: '¿Qué pasa si una empresa no paga el INFOTEP?', en: 'What happens if a company does not pay INFOTEP?' },
       a: { es: 'La ley de 1980 castiga la falta de pago del 1 % con multa, prisión o ambas, y si es una empresa, las penas recaen sobre sus gerentes o representantes. También prevé recargos por pagar tarde.', en: 'The 1980 law punishes failure to pay the 1% with a fine, prison or both, and if it is a company, the penalties fall on its managers or representatives. It also provides for surcharges for late payment.' },
     },
+    {
+      q: { es: '¿Tengo que haber terminado la escuela para estudiar en el INFOTEP?', en: 'Do I need to have finished school to study at INFOTEP?', de: 'Muss ich die Schule abgeschlossen haben, um beim INFOTEP zu lernen?' },
+      a: { es: 'La ley abre la enseñanza a hombres y mujeres de todas las edades, «sin mayores exigencias» sobre los estudios que ya tengan (artículo 23). Un curso en particular puede pedir algo más: pregunte en el INFOTEP qué papeles hacen falta para el que le interesa.', en: 'The law opens training to men and women of all ages, without demanding much about their previous schooling (article 23). A particular course may ask for more: ask INFOTEP what papers you need for the one you want.', de: 'Das Gesetz öffnet den Unterricht für Männer und Frauen jeden Alters, ohne große Anforderungen an die bisherige Schulbildung (Artikel 23). Ein einzelner Kurs kann mehr verlangen: Fragen Sie beim INFOTEP, welche Unterlagen Sie für Ihren Kurs brauchen.' },
+    },
+    {
+      q: { es: '¿Qué día hay que pagar el INFOTEP?', en: 'When is the INFOTEP contribution due?', de: 'Wann ist der INFOTEP-Beitrag fällig?' },
+      a: { es: 'La ley manda pagarlo cada mes, dentro de los primeros 10 días después de terminar el mes que se paga (artículo 25). El 0.5 % de la bonificación de los trabajadores se entrega una vez al año, junto con la cuota de la empresa.', en: 'The law requires it every month, within the first 10 days after the end of the month being paid (article 25). The workers’ 0.5% of the bonus is handed over once a year, together with the company’s share.', de: 'Das Gesetz verlangt die Zahlung jeden Monat, innerhalb der ersten 10 Tage nach Ende des Monats, für den gezahlt wird (Artikel 25). Die 0,5 % der Gewinnbeteiligung der Beschäftigten werden einmal im Jahr zusammen mit dem Anteil des Unternehmens abgeführt.' },
+    },
   ],
   services: ['empleador', 'auditoria-laboral', 'deuda-tss'],
   related: ['ley-16-92-codigo-de-trabajo', 'ley-87-01-seguridad-social', 'ley-488-08-mipymes'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Colección de Leyes, Decretos y Resoluciones, 1980, Ley núm. 116 (páginas 238–257 del tomo, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1980_Tomo1_1.pdf' },
     { name: 'Senado, Memoria Histórica: expediente 209 de 1980, proyecto de ley que crea el INFOTEP (textos aprobados por el Senado y la Cámara de Diputados)', url: 'https://memoriahistorica.senadord.gob.do/items/b88ac1ad-d83d-4a94-8fcd-34bbc8fdca55' },
     { name: 'Senado: proyecto aprobado en 2007 que modifica la Ley 116 del INFOTEP', url: 'https://memoriahistorica.senadord.gob.do/items/149eb104-c6f6-429a-8055-0bfc8a328002' },
   ],

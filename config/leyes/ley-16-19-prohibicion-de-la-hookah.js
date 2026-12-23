@@ -108,7 +108,7 @@ module.exports = {
     { q: { es: '¿Esta ley prohíbe también los vapes?', en: 'Does this law ban vapes too?' }, a: { es: 'No los menciona: habla solo de la hookah.', en: 'It doesn’t mention them: it speaks only of the hookah.' } },
   ],
   services: ['licencias', 'chequeo-legal', 'querella', 'vecinos'],
-  related: ['ley-287-04-ruidos', 'ley-42-01-salud', 'ley-50-88-drogas', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes'],
+  related: ['ley-48-00-prohibido-fumar', 'ley-287-04-ruidos', 'ley-42-01-salud', 'ley-50-88-drogas', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2019, núm. 10934 del 28 de febrero de 2019, Ley 16-19 (PDF del año, páginas 618–620)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2019.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2000, Ley 48-00 que prohíbe fumar en lugares cerrados (PDF del año, página 1919 en adelante)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2000.pdf' },

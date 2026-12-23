@@ -9,10 +9,7 @@ module.exports = {
   gaceta: null,
   status: {
     code: 'vigente',
-    note: {
-      es: 'Sustituyó a la Ley 5260 de 1959. La Ley 479-08 de sociedades (reformada por la Ley 31-11) repite el plazo de un mes para matricular las empresas y se remite a esta ley para el procedimiento.',
-      en: 'It replaced Law 5260 of 1959. The companies law, Law 479-08 (amended by Law 31-11), repeats the one-month deadline to register companies and refers to this law for the procedure.',
-    },
+    note: { es: 'Sustituyó a la Ley 5260 de 1959. La Ley 479-08 de sociedades (reformada por la Ley 31-11) repite el plazo de un mes para matricular las empresas y se remite a esta ley para el procedimiento. Desde septiembre de 2026, la Resolución 237-2026 del Ministerio de Industria, Comercio y Mipymes pone los mismos criterios para todas las Cámaras.', en: 'It replaced Law 5260 of 1959. The companies law, Law 479-08 (amended by Law 31-11), repeats the one-month deadline to register companies and refers to this law for the procedure. Since September 2026, Resolution 237-2026 of the Ministry of Industry, Commerce and SMEs sets the same criteria for all Chambers.', de: 'Es ersetzte die Ley 5260 von 1959. Das Gesellschaftsgesetz, die Ley 479-08 (geändert durch die Ley 31-11), wiederholt die Monatsfrist für die Eintragung von Firmen und verweist für das Verfahren auf dieses Gesetz. Seit September 2026 legt die Resolución 237-2026 des Ministeriums für Industrie, Handel und Kleinunternehmen (MICM) für alle Handelskammern dieselben Kriterien fest.' },
   },
   topic: 'negocios',
   summary: {
@@ -88,6 +85,10 @@ module.exports = {
         en: 'Anyone may examine the Commercial Registry\'s books, take notes and ask for copies, on request (article 22). That helps before doing business with someone: you can check whether the company exists, who runs it, and whether its registration is up to date.\n\nIf you are opening a business, formalising the one you already have, or bringing an expired registration up to date, a Juris lawyer can help you prepare the application and documents.',
       },
     },
+    {
+      h: { es: 'Desde 2026, las mismas reglas en todas las Cámaras', en: 'Since 2026, the same rules at every Chamber', de: 'Seit 2026 gelten bei allen Handelskammern dieselben Regeln' },
+      p: { es: 'Antes, una Cámara podía pedirle un papel que otra no pedía. El 9 de septiembre de 2026, el Ministerio firmó la Resolución 237-2026 para que todas revisen con los mismos criterios.\n\nSi usted se registra como persona, debe saber esto. El formulario vale como declaración jurada. Lleva dos referencias comerciales y dos bancarias. El nombre del negocio necesita su certificado de ONAPI, la oficina de marcas y nombres.\n\nSi falta una firma o un dato que se puede corregir, le devuelven el expediente para que lo arregle. Eso no es un rechazo definitivo.\n\nPara cambiar algo de su registro, casi siempre basta el formulario firmado por usted. Si su matrícula venció, todavía puede renovarla. Pague las tasas y los recargos que tocan.', en: 'Before, one Chamber could ask for a paper that another did not. On 9 September 2026 the Ministry signed Resolution 237-2026 so that all of them review with the same criteria.\n\nIf you register as an individual, you should know this. The form counts as a sworn statement. It carries two trade references and two bank references. The business name needs its certificate from ONAPI, the trademark and trade name office.\n\nIf a signature or a detail that can be fixed is missing, they return the file for you to correct. That is not a final rejection.\n\nTo change something in your registration, the form signed by you is nearly always enough. If your registration has expired, you can still renew it. You pay the fees and surcharges that apply.', de: 'Früher konnte eine Kammer ein Papier verlangen, das eine andere nicht verlangte. Am 9. September 2026 unterschrieb das Ministerium die Resolución 237-2026, damit alle nach denselben Kriterien prüfen.\n\nWenn Sie sich als Einzelperson eintragen, sollten Sie Folgendes wissen. Das Formular gilt als eidesstattliche Erklärung. Es enthält zwei Geschäfts- und zwei Bankreferenzen. Der Name des Geschäfts braucht ein Zertifikat der ONAPI, des Amts für Marken und Handelsnamen.\n\nFehlt eine Unterschrift oder eine Angabe, die sich nachholen lässt, bekommen Sie die Unterlagen zur Korrektur zurück. Das ist keine endgültige Ablehnung.\n\nUm etwas an Ihrer Eintragung zu ändern, genügt fast immer das von Ihnen unterschriebene Formular. Ist Ihre Eintragung abgelaufen, können Sie sie noch erneuern. Sie zahlen die geltenden Gebühren und Zuschläge.' },
+    },
   ],
   story: {
     es: 'Doña Altagracia abrió un salón de belleza en la sala de su casa en San Juan de la Maguana. Empezó con dos sillas y un secador, y al año ya tenía tres empleadas y clientas que venían desde Las Matas. Un día un banco le ofreció un préstamo para remodelar, pero le pidió el Registro Mercantil. "¿El qué?", dijo ella, con un rolo en la mano. Su hija le explicó que tenía que anotarse en la Cámara de Comercio. Fueron juntas, llevaron la cédula y los datos del negocio, explicaron que llevaba tiempo trabajando y presentaron la solicitud por su cuenta. Salió con su certificado y una nota en el celular: renovar en dos años.',
@@ -98,6 +99,7 @@ module.exports = {
     { year: '2002', es: 'El 18 de enero se promulga la Ley 3-02 sobre Registro Mercantil, que sustituye a la de 1959 y pone el registro en manos de las Cámaras de Comercio y Producción.', en: 'On 18 January Law 3-02 on the Commercial Register is promulgated. It replaces the 1959 law and puts the register in the hands of the Chambers of Commerce and Production.' },
     { year: '2008', es: 'La Ley 479-08 de sociedades comerciales repite el plazo de un mes para matricular las empresas y manda a seguir esta ley para el trámite.', en: 'Commercial Companies Law 479-08 repeats the one-month deadline to register companies and points to this law for the procedure.' },
     { year: '2011', es: 'La Ley 31-11 reforma la ley de sociedades; el plazo de un mes para inscribir la empresa se mantiene.', en: 'Law 31-11 reforms the companies law; the one-month deadline to register the company stays.' },
+    { year: '2026', es: 'El 9 de septiembre, la Resolución 237-2026 del Ministerio de Industria, Comercio y Mipymes manda a todas las Cámaras a revisar los registros con los mismos criterios.', en: 'On 9 September, Resolution 237-2026 of the Ministry of Industry, Commerce and SMEs has all Chambers review registrations with the same criteria.', de: 'Am 9. September verpflichtet die Resolución 237-2026 des Ministeriums für Industrie, Handel und Kleinunternehmen alle Kammern, Eintragungen nach denselben Kriterien zu prüfen.' },
   ],
   quiz: [
     { q: { es: 'Una vez que saca el Registro Mercantil, le dura para toda la vida.', en: 'Once you get your Commercial Register entry, it lasts for life.' }, true: false, a: { es: 'No. Hay que renovarlo cada dos años en la Cámara de Comercio, contados desde la matrícula inicial.', en: 'No. It must be renewed every two years at the Chamber of Commerce, counted from the first registration.' } },
@@ -135,6 +137,10 @@ module.exports = {
       q: { es: '¿Cuánto cuesta el Registro Mercantil?', en: 'How much does the Commercial Registry cost?' },
       a: { es: 'La ley deja que cada Cámara de Comercio y Producción fije sus tarifas (artículo 8), así que hay que consultarlas en la Cámara de su provincia.', en: 'The law lets each Chamber of Commerce and Production set its own fees (article 8), so check with the Chamber in your province.' },
     },
+    {
+      q: { es: '¿Qué hago si se me venció el Registro Mercantil?', en: 'What do I do if my Commercial Registry certificate has expired?', de: 'Was tue ich, wenn meine Eintragung im Registro Mercantil abgelaufen ist?' },
+      a: { es: 'Todavía puede renovarlo en su Cámara de Comercio. La Resolución 237-2026 dice que la renovación tardía se tramita pagando las tasas, recargos o penalidades que correspondan. Puede haber otras consecuencias legales por el atraso, así que conviene no dejarlo pasar.', en: 'You can still renew it at your Chamber of Commerce. Resolution 237-2026 says a late renewal is processed by paying the fees, surcharges or penalties that apply. There may be other legal consequences for the delay, so it is best not to let it slide.', de: 'Sie können sie bei Ihrer Handelskammer noch erneuern. Nach der Resolución 237-2026 wird eine verspätete Erneuerung gegen Zahlung der geltenden Gebühren, Zuschläge oder Strafen bearbeitet. Die Verspätung kann weitere rechtliche Folgen haben, warten Sie also besser nicht.' },
+    },
   ],
   services: ['persona-fisica', 'formalizacion-negocio', 'regularizacion', 'srl', 'cumplimiento', 'modificacion', 'certificaciones', 'sucursal'],
   related: ['ley-479-08-sociedades-comerciales', 'ley-20-00-propiedad-industrial', 'ley-488-08-mipymes', 'ley-11-92-codigo-tributario'],
@@ -142,7 +148,8 @@ module.exports = {
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley 3-02 sobre Registro Mercantil (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%203-02%20Registro%20Mercantil.pdf' },
     { name: 'Cámara de Comercio y Producción de Santo Domingo: servicios del Registro Mercantil', url: 'https://www.camarasantodomingo.do/registro-mercantil/servicios/' },
     { name: 'DGII: Ley 479-08 con las modificaciones de la Ley 31-11 (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/479-08.pdf' },
+    { name: 'Ministerio de Industria, Comercio y Mipymes: Resolución 237-2026, criterios unificados de análisis del Registro Mercantil (9 de septiembre de 2026, PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/resoluciones/2026/resoluciones/RES._NO.237-2026_CRITERIOS_DE_ANALISIS_DE_REGISTRO_MERCANTIL.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%203-02%20Registro%20Mercantil.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -93,6 +93,7 @@ module.exports = {
     { year: '2005', es: 'El Decreto 539-05, del 28 de septiembre, aprueba el reglamento de la Ley 28-01.', en: 'Decree 539-05, of 28 September, approves the regulation of Law 28-01.' },
     { year: '2021', es: 'El 1 de febrero terminan los veinte años de la Ley 28-01. El 22 de febrero se promulga la Ley 12-21, con treinta años de incentivos y reglas nuevas.', en: 'On 1 February the twenty years of Law 28-01 end. On 22 February Law 12-21 is promulgated, with thirty years of incentives and new rules.' },
     { year: '2021', es: 'El Decreto 766-21, del 30 de noviembre, aprueba el reglamento de la Ley 12-21 y pide que el 75 % del personal trabaje en la zona.', en: 'Decree 766-21, of 30 November, approves the regulation of Law 12-21 and requires 75% of staff to work in the zone.' },
+    { year: '2026', es: 'La Ley 30-26, del 18 de junio, prohíbe usar dos regímenes de incentivos a la vez para la misma actividad.', en: 'Law 30-26 of 18 June bans using two incentive regimes at once for the same activity.', de: 'Die Ley 30-26 vom 18. Juni verbietet, zwei Förderregelungen zugleich für dieselbe Tätigkeit zu nutzen.' },
   ],
   quiz: [
     { q: { es: 'Santiago Rodríguez y Bahoruco están en la zona fronteriza de esta ley, aunque no tocan la frontera.', en: 'Santiago Rodríguez and Bahoruco are in this law\'s border zone, even though they do not touch the border.' }, true: true, a: { es: 'Cierto. La ley incluye siete provincias, y esas dos están entre ellas.', en: 'True. The law includes seven provinces, and those two are among them.' } },
@@ -134,6 +135,10 @@ module.exports = {
       q: { es: '¿Qué hago si el Consejo me niega la clasificación?', en: 'What can I do if the Council denies classification?' },
       a: { es: 'Puede pedir al mismo Consejo que reconsidere, dentro de los treinta días de la notificación. Después puede ir al Tribunal Superior Administrativo con un recurso contencioso administrativo, también dentro de treinta días.', en: 'You can ask the Council itself to reconsider, within thirty days of notification. Then you can go to the Superior Administrative Court with an administrative appeal, also within thirty days.' },
     },
+    {
+      q: { es: '¿Qué cambió con la reforma de impuestos de 2026?', en: 'What changed with the 2026 tax reform?', de: 'Was hat sich mit der Steuerreform von 2026 geändert?' },
+      a: { es: 'La Ley 30-26 dejó este incentivo en pie, pero puso una regla: por una misma actividad o inversión no se pueden usar dos regímenes de incentivos a la vez. Además, antes de aprobar una solicitud hay que mandarla al Ministerio de Hacienda, que compara lo que cuesta y lo que deja. Si no cumple, Hacienda debe recomendar que se objete. Antes de escoger, un abogado de Juris puede comparar los regímenes con usted.', en: 'Law 30-26 left this incentive standing but set a rule: you cannot use two incentive regimes at once for the same activity or investment. Also, before an application is approved it must go to the Ministry of Finance, which compares cost and benefit. If it does not qualify, the Ministry must recommend objecting to it. Before choosing, a Juris lawyer can compare the regimes with you.', de: 'Die Ley 30-26 hat diese Förderung bestehen lassen, aber eine Regel gesetzt: Für dieselbe Tätigkeit oder Investition darf man nicht zwei Förderregelungen zugleich nutzen. Außerdem muss ein Antrag vor der Genehmigung an das Finanzministerium gehen, das Kosten und Nutzen vergleicht. Erfüllt er die Bedingungen nicht, muss das Ministerium eine Ablehnung empfehlen. Vor der Wahl kann ein Anwalt von Juris die Regelungen mit Ihnen vergleichen.' },
+    },
   ],
   services: ['zona-franca', 'incentivos-sectoriales', 'srl', 'fiscal'],
   related: ['ley-8-90-zonas-francas', 'ley-11-92-codigo-tributario', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-479-08-sociedades-comerciales', 'ley-13-07-tribunal-contencioso'],
@@ -141,6 +146,7 @@ module.exports = {
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2021, núm. 11010 del 23 de febrero de 2021, Ley núm. 12-21 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2021.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2021, núm. 11046 del 7 de diciembre de 2021, Decreto núm. 766-21, reglamento de la Ley 12-21 (mismo PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2021.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2001, núm. 10072 del 15 de febrero de 2001, Ley núm. 28-01 que crea una Zona Especial de Desarrollo Fronterizo (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf' },
+    { name: 'DGII: Ley núm. 30-26, artículos 1 y 9 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 11010, 23 de febrero de 2021)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2021.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial (páginas 570–582 del PDF del tomo de 2021)', en: 'original text published in the Official Gazette (pages 570–582 of the 2021 volume PDF)' }, ocr: false, page: 570 },

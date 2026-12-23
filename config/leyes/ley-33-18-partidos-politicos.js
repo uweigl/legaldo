@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente, pero el Tribunal Constitucional ha anulado varias partes. Por ejemplo, en 2019 declaró contrarios a la Constitución el numeral 12 del artículo 25 (prohibía a un partido nuevo ir en alianza en su primera elección) y el numeral 3 del artículo 49 (exigía militancia para aspirar), y partes de los artículos 43 y 44 sobre la propaganda en precampaña.',
-      en: 'In force, but the Constitutional Court has struck down several parts. For example, in 2019 it found unconstitutional article 25, item 12 (which barred a new party from running in an alliance in its first election), article 49, item 3 (which required party membership to run), and parts of articles 43 and 44 on pre-campaign advertising.',
+      es: 'Vigente, pero el Tribunal Constitucional ha anulado varias partes. Por ejemplo, en 2019 declaró contrarios a la Constitución el numeral 12 del artículo 25 (prohibía a un partido nuevo ir en alianza en su primera elección) y el numeral 3 del artículo 49 (exigía militancia para aspirar), y partes de los artículos 43 y 44 sobre la propaganda en precampaña. En mayo de 2026 el Senado aprobó una reforma de esta ley; al 23 de diciembre de 2026 no encontramos que se haya promulgado.',
+      en: 'In force, but the Constitutional Court has struck down several parts. For example, in 2019 it found unconstitutional article 25, item 12 (which barred a new party from running in an alliance in its first election), article 49, item 3 (which required party membership to run), and parts of articles 43 and 44 on pre-campaign advertising. In May 2026 the Senate passed a reform of this law; as of 23 December 2026 we found no sign it had been enacted.',
+      de: 'In Kraft, aber das Verfassungsgericht hat mehrere Teile aufgehoben. 2019 erklärte es zum Beispiel Artikel 25 Nummer 12 (neue Parteien durften bei ihrer ersten Wahl kein Bündnis eingehen), Artikel 49 Nummer 3 (Kandidaten mussten Mitglied sein) und Teile der Artikel 43 und 44 über Werbung im Vorwahlkampf für verfassungswidrig. Im Mai 2026 billigte der Senat eine Reform dieses Gesetzes; bis zum 23. Dezember 2026 fanden wir keine Verkündung.',
     },
   },
   topic: 'derechos',
@@ -89,6 +90,7 @@ module.exports = {
   history: [
     { year: '2018', es: 'El 13 de agosto se promulga la Ley 33-18 de partidos, agrupaciones y movimientos políticos, publicada en la Gaceta Oficial 10917. La Junta Central Electoral queda a cargo de aplicarla.', en: 'On 13 August Law 33-18 on political parties, groupings and movements is promulgated and published in Official Gazette 10917. The Central Electoral Board is put in charge of applying it.' },
     { year: '2019', es: 'El Tribunal Constitucional anula varias partes: la que impedía a un partido nuevo ir en alianza en su primera elección, la que exigía militancia para aspirar y partes de las reglas de propaganda en precampaña.', en: 'The Constitutional Court strikes down several parts: the ban on new parties joining alliances in their first election, the party-membership requirement to run, and parts of the pre-campaign advertising rules.' },
+    { year: '2026', es: 'En mayo, el Senado aprueba en segunda discusión una reforma de esta ley. Al revisar esta página, todavía no estaba promulgada.', en: 'In May the Senate passes a reform of this law at second discussion. When this page was checked, it had not yet been enacted.', de: 'Im Mai billigt der Senat in zweiter Beratung eine Reform dieses Gesetzes. Bei der Prüfung dieser Seite war sie noch nicht verkündet.' },
   ],
   quiz: [
     { q: { es: 'Para salirse de un partido hay que explicar las razones y esperar que lo acepten.', en: 'To leave a party you must give your reasons and wait for approval.' }, true: false, a: { es: 'No. Puede renunciar cuando quiera, sin dar razones, y vale desde que la entrega al presidente del partido.', en: 'No. You can resign any time, without reasons, and it counts from the moment you hand it to the party president.' } },
@@ -128,6 +130,10 @@ module.exports = {
       q: { es: '¿Quién vigila el dinero de los partidos?', en: 'Who oversees party money?' },
       a: { es: 'Una unidad especializada de control financiero que depende de la Junta Central Electoral. Las infracciones las juzga el Tribunal Superior Electoral.', en: 'A specialised financial control unit under the Junta Central Electoral. Breaches are judged by the Tribunal Superior Electoral.' },
     },
+    {
+      q: { es: '¿Cuándo son las primarias de los partidos?', en: 'When are the party primaries?', de: 'Wann finden die Vorwahlen der Parteien statt?' },
+      a: { es: 'A más tardar el primer domingo de octubre del año antes de las elecciones. Para las elecciones de 2028, eso es octubre de 2027. Si el partido escoge a sus candidatos de otra manera, tiene hasta el último domingo de ese mes.', en: 'No later than the first Sunday in October of the year before the elections. For the 2028 elections, that is October 2027. If the party picks its candidates another way, it has until the last Sunday of that month.', de: 'Spätestens am ersten Sonntag im Oktober des Jahres vor den Wahlen. Für die Wahlen 2028 ist das Oktober 2027. Wählt die Partei ihre Kandidaten auf andere Weise aus, hat sie bis zum letzten Sonntag dieses Monats Zeit.' },
+    },
   ],
   services: ['partidos'],
   related: ['ley-20-23-regimen-electoral', 'constitucion-dominicana', 'ley-137-11-tribunal-constitucional', 'ley-176-07-municipios'],
@@ -135,7 +141,8 @@ module.exports = {
     { name: 'Junta Central Electoral: Ley núm. 33-18 sobre Partidos, Agrupaciones y Movimientos Políticos (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=12323&Command=Core_Download' },
     { name: 'Junta Central Electoral: borrador de reglamento para el reconocimiento de partidos (cita la promulgación del 13 de agosto de 2018 y la G. O. núm. 10917) (PDF)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?EntryId=31909&Command=Core_Download&language=es-ES&PortalId=1&TabId=190' },
     { name: 'Acento: el TC anula disposiciones de la Ley 33-18 sobre alianzas, militancia y propaganda (28/08/2019)', url: 'https://acento.com.do/actualidad/tc-anula-disposicion-prohibe-alianzas-en-proceso-electoral-y-militancia-para-candidatura-8722266.html' },
+    { name: 'Senado de la República: Memoria legislativa 2025-2026 (reformas a las Leyes 33-18 y 590-16 y lista de leyes promulgadas) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/c062d20a-d815-4eff-9f8b-1161fdc2aca6/content' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Junta Central Electoral', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=12323&Command=Core_Download', fetched: '2026-12-20', edition: { es: 'copia del original firmado y promulgado el 13 de agosto de 2018, sin cambios posteriores', en: 'copy of the signed original promulgated on 13 August 2018, without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

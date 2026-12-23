@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Modificada por la Ley 424-06 de implementación del tratado DR-CAFTA (promulgada el 20 de noviembre de 2006), que cambió, entre otros, los artículos sobre patentes, la definición de marca y las acciones contra la falsificación. La Ley 493-06 a su vez modificó algunos artículos de la Ley 424-06.',
-      en: 'Amended by Law 424-06 implementing the DR-CAFTA treaty (promulgated 20 November 2006), which changed, among others, the articles on patents, the definition of a trademark and the actions against counterfeiting. Law 493-06 in turn amended some articles of Law 424-06.',
+      es: 'Modificada por la Ley 424-06 de implementación del tratado DR-CAFTA (promulgada el 20 de noviembre de 2006), que cambió, entre otros, los artículos sobre patentes, la definición de marca y las acciones contra la falsificación. La Ley 493-06 corrigió después el artículo 55, sobre diseños industriales: no se protege un diseño que use sin permiso la bandera, el escudo u otros emblemas del país.',
+      en: 'Amended by Law 424-06 implementing the DR-CAFTA treaty (promulgated 20 November 2006), which changed, among others, the articles on patents, the definition of a trademark and the actions against counterfeiting. Law 493-06 then corrected article 55, on industrial designs: a design that uses the flag, coat of arms or other national emblems without permission gets no protection.',
+      de: 'Geändert durch die Ley 424-06 zur Umsetzung des DR-CAFTA (verkündet am 20. November 2006). Sie änderte unter anderem die Artikel über Patente, die Definition der Marke und die Klagen gegen Fälschungen. Die Ley 493-06 berichtigte danach Artikel 55 über Designs: Ein Design, das Flagge, Wappen oder andere Staatssymbole ohne Erlaubnis verwendet, wird nicht geschützt.',
     },
   },
   topic: 'negocios',
@@ -107,6 +108,7 @@ module.exports = {
     { n: '81', es: 'El registro de una marca vence a los diez años de concedido; se renueva por periodos iguales (artículo 82).', en: 'A trademark registration expires ten years after grant; it renews for equal periods (article 82).' },
     { n: '93', es: 'Una marca sin uso durante tres años seguidos puede ser cancelada a pedido de cualquier interesado.', en: 'A mark unused for three consecutive years can be cancelled at the request of any interested party.' },
     { n: '113', es: 'El nombre comercial se protege desde su primer uso, aunque no esté registrado.', en: 'A trade name is protected from its first use, even if unregistered.' },
+    { n: '73', es: 'No se registra como marca, entre otros, el nombre común del producto, algo que engañe al público, ni la bandera o el escudo sin permiso.', en: 'Not registrable as a trademark, among others: the product’s common name, anything that misleads the public, or the flag or coat of arms without permission.', de: 'Nicht als Marke eintragbar sind unter anderem der übliche Name des Produkts, Irreführendes sowie Flagge oder Wappen ohne Erlaubnis.' },
   ],
   faq: [
     {
@@ -129,6 +131,10 @@ module.exports = {
       q: { es: '¿Se puede registrar una marca por internet?', en: 'Can a trademark be registered online?' },
       a: { es: 'Sí. ONAPI recibe la solicitud de forma presencial o electrónica, con un formulario que indica la marca, los productos o servicios, sus clases y los datos del solicitante, más el pago de las tasas. ONAPI publica las tasas vigentes en su página.', en: 'Yes. ONAPI accepts applications in person or electronically, with a form stating the mark, the goods or services, their classes and the applicant\'s details, plus payment of the fees. ONAPI publishes the current fees on its website.' },
     },
+    {
+      q: { es: '¿Qué nombres no me aceptan como marca?', en: 'Which names will not be accepted as a trademark?', de: 'Welche Namen werden nicht als Marke angenommen?' },
+      a: { es: 'Entre otros, los que solo dicen lo que es el producto (llamar "Café" a un café), los que engañan a la gente, los que se burlan de personas o religiones, y los que copian la bandera, el escudo o billetes (artículo 73). Tampoco uno igual o tan parecido a la marca o al nombre comercial de otro que la gente los confunda (artículo 74). Por eso conviene hacer primero la búsqueda en ONAPI.', en: 'Among others, those that only say what the product is (calling a coffee "Coffee"), those that mislead people, those that mock people or religions, and those that copy the flag, coat of arms or banknotes (article 73). Nor one identical or so similar to someone else’s trademark or trade name that people would confuse them (article 74). That is why it helps to search at ONAPI first.', de: 'Unter anderem solche, die nur sagen, was das Produkt ist (ein Kaffee namens „Kaffee“), die Leute täuschen, die Personen oder Religionen verspotten oder die Flagge, Wappen oder Geldscheine nachahmen (Artikel 73). Auch keiner, der einer fremden Marke oder einem fremden Handelsnamen gleicht oder zum Verwechseln ähnlich ist (Artikel 74). Deshalb lohnt sich zuerst eine Suche bei ONAPI.' },
+    },
   ],
   services: ['busqueda-marca', 'marca', 'nombre-comercial', 'marca-gestion', 'lema-rotulo', 'marca-objecion', 'patente', 'busqueda-patente', 'franquicia', 'software', 'marca-internacional', 'indicacion-geografica', 'franquicia-expansion', 'marca-cancelacion', 'marca-colectiva', 'marca-personal', 'medidas-frontera', 'auditoria-pi', 'patente-exterior', 'cesion-pi', 'litigio-pi', 'defensa-infraccion-pi'],
   related: ['ley-65-00-derecho-de-autor', 'ley-42-08-defensa-de-la-competencia', 'ley-479-08-sociedades-comerciales', 'ley-3-02-registro-mercantil'],
@@ -138,7 +144,8 @@ module.exports = {
     { name: 'ONAPI: marco legal (lista de leyes, incluida la Ley 493-06)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal' },
     { name: 'ONAPI: Registro de marca denominativa (requisitos)', url: 'https://www.onapi.gob.do/index.php/servicios/signos-distintivos/marcas/registro-de-marca-denominativa-2k23' },
     { name: 'ONAPI: Registro de nombre comercial (requisitos)', url: 'https://www.onapi.gob.do/index.php/servicios/signos-distintivos/nombres-comerciales/registro-de-nombre-comercial-2023' },
+    { name: 'ONAPI: Ley 493-06 que modifica los artículos 6, 49, 58 y 62 de la Ley 424-06 (PDF)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal?download=64:ley-no-493-06-que-modifica-los-articulos-6-49-58-y-62-de-la-ley-no-424-06' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'ONAPI (Oficina Nacional de la Propiedad Industrial)', url: 'https://www.onapi.gob.do/index.php/sobre-nosotros/marco-legal?download=62:ley-no-20-00-sobre-propiedad-industrial', fetched: '2026-12-20', ocr: false },
 };

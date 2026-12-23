@@ -109,6 +109,14 @@ module.exports = {
       q: { es: '¿Puede el abuelo reconocer a un nieto?', en: 'Can a grandfather recognise a grandchild?' },
       a: { es: 'Sí. Si el padre murió, está ausente o no puede, el abuelo o la abuela paterna puede hacer el reconocimiento, según la Ley 4-23. Si el padre fallecido tampoco había sido reconocido, se pueden hacer los dos reconocimientos.', en: 'Yes. If the father has died, is absent or cannot, the paternal grandfather or grandmother can make the recognition, under Law 4-23. If the deceased father had not been recognised either, both recognitions can be made.' },
     },
+    {
+      q: { es: 'Me dijeron que solo había cinco años para demandar al padre. ¿Es verdad?', en: 'I was told there were only five years to sue the father. Is that true?', de: 'Man sagte mir, man habe nur fünf Jahre, um gegen den Vater zu klagen. Stimmt das?' },
+      a: { es: 'Ya no. La Ley 985 daba cinco años desde el nacimiento (artículo 6), pero esa regla chocaba con las leyes nuevas. Hoy la madre puede demandar hasta que el hijo cumpla 18 años, y después el hijo puede hacerlo en cualquier momento.', en: 'Not any more. Law 985 gave five years from the birth (article 6), but that rule clashed with the newer laws. Today the mother can sue until the child turns 18, and after that the child can do it at any time.', de: 'Nicht mehr. Die Ley 985 gab fünf Jahre ab der Geburt (Artikel 6), aber diese Regel widersprach den neueren Gesetzen. Heute kann die Mutter klagen, bis das Kind 18 wird, und danach das Kind selbst zu jeder Zeit.' },
+    },
+    {
+      q: { es: 'Reconocí a un niño y no es mío. ¿Se puede anular?', en: 'I recognised a child who is not mine. Can that be undone?', de: 'Ich habe ein Kind anerkannt, das nicht von mir ist. Kann man das anfechten?' },
+      a: { es: 'El reconocimiento se puede impugnar ante el tribunal de Primera Instancia. Puede hacerlo el hijo, o quien tenga interés y calidad para ello. Hay que demostrar que el reconocimiento no es la verdad biológica, o que le hace daño al hijo (artículo 132 de la Ley 4-23).', en: 'Recognition can be challenged before the Court of First Instance. The child can do it, or anyone with an interest and legal standing. It must be shown that the recognition is not the biological truth, or that it harms the child (article 132 of Law 4-23).', de: 'Die Anerkennung kann beim Gericht erster Instanz angefochten werden: vom Kind oder von jemandem mit berechtigtem Interesse und Klagebefugnis. Man muss zeigen, dass sie nicht der biologischen Wahrheit entspricht oder dem Kind schadet (Artikel 132 der Ley 4-23).' },
+    },
   ],
   services: ['paternidad', 'heredero-no-reconocido', 'paternidad-post-mortem'],
   related: ['ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-4-23-actos-del-estado-civil', 'codigo-civil', 'ley-2569-impuesto-sucesoral'],
@@ -118,6 +126,6 @@ module.exports = {
     { name: 'Junta Central Electoral: Manual del Oficial del Estado Civil (cita el art. 2 de la Ley 985) (PDF)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=20231&language=es-ES&PortalId=1&TabId=240' },
     { name: 'Acento: La vuelta a la constitucionalidad (3), 24 de abril de 2023, sobre la Ley 985 y la herencia', url: 'https://acento.com.do/opinion/la-vuelta-a-la-constitucionalidad-3-9190565.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1945)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1945_tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1945 (páginas 533–535 del tomo), sin las modificaciones posteriores', en: 'original 1945 text (pages 533–535 of the volume), without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 539 },
 };

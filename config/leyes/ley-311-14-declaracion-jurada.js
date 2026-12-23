@@ -8,8 +8,8 @@ module.exports = {
   kind: 'ley',
   short: { es: 'Ley de Declaración Jurada de Patrimonio', en: 'Public Officials’ Asset Declaration Law', de: 'Gesetz über die Vermögenserklärung von Amtsträgern' },
   official: 'Ley núm. 311-14 que instituye el Sistema Nacional Autorizado y Uniforme de Declaraciones Juradas de Patrimonio de los Funcionarios y Servidores Públicos',
-  date: null,
-  gaceta: null,
+  date: '2014-08-08',
+  gaceta: 'G. O. núm. 10768',
   status: {
     code: 'vigente',
     note: {
@@ -91,7 +91,7 @@ module.exports = {
   history: [
     { year: '1979', es: 'La Ley 82, del 16 de diciembre, obliga a los funcionarios a hacer ante notario un inventario jurado de sus bienes. Pero no castigaba al que mintiera.', en: 'Law 82, of 16 December, requires officials to make a sworn inventory of their assets before a notary. But it did not punish anyone who lied.' },
     { year: '2006', es: 'El Decreto 287-06, del 17 de julio, crea un sistema uniforme para hacer esa declaración, con un formulario en internet.', en: 'Decree 287-06, of 17 July, creates a uniform system for that declaration, with an online form.' },
-    { year: '2014', es: 'El 11 de agosto se promulga la Ley 311-14. La Ley 82 no tenía buena manera de presentar los bienes ni de detectar el enriquecimiento ilícito; la nueva ley la deroga y pone a la Cámara de Cuentas a revisar.', en: 'On 11 August Law 311-14 is promulgated. Law 82 had no good way to file assets or catch illicit enrichment; the new law repeals it and puts the Chamber of Accounts in charge of checking.' },
+    { year: '2014', es: 'El 8 de agosto se promulga la Ley 311-14, que sale en la Gaceta Oficial del 11 de agosto. La Ley 82 no tenía buena manera de presentar los bienes ni de detectar el enriquecimiento ilícito; la nueva ley la deroga y pone a la Cámara de Cuentas a revisar.', en: 'On 8 August Law 311-14 is enacted, and it appears in the Gaceta Oficial of 11 August. Law 82 had no good way to file assets or catch illicit enrichment; the new law repeals it and puts the Chamber of Accounts in charge of checking.', de: 'Am 8. August wird die Ley 311-14 verkündet; sie erscheint in der Gaceta Oficial vom 11. August. Mit der Ley 82 ließen sich Vermögen schlecht erklären und unerlaubte Bereicherung schlecht erkennen; das neue Gesetz hebt sie auf und überträgt die Prüfung dem Rechnungshof.' },
     { year: '2021', es: 'Se presenta en el Senado un proyecto para modificarla; no consta que se haya aprobado.', en: 'A bill to amend it is filed in the Senate; there is no record of it being passed.' },
     { year: '2026', es: 'En agosto empieza a regir el nuevo Código Penal (Ley 74-25), que también castiga el enriquecimiento ilícito en su artículo 297.', en: 'In August the new Criminal Code (Law 74-25) takes effect; its article 297 also punishes illicit enrichment.' },
   ],
@@ -139,7 +139,8 @@ module.exports = {
     { name: 'Senado: análisis legislativo del expediente 01759-2014 (proyecto de ley sobre Declaración Jurada de Patrimonio, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/6c735db9-b869-41d9-868d-0f8fea11a3e4/download' },
     { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 207/2021 sobre el proyecto que modifica la Ley núm. 311-14 del 11 de agosto de 2014 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/cb3a5b24-7c29-4a22-b570-dba48ec37e55/download' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Código Penal, Ley 74-25 con las modificaciones de la Ley 44-26, artículos 297, 391 y 393 (Gaceta Oficial núm. 11257, PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
+    { name: 'Procuraduría General de la República: Ley núm. 311-14, reproducción de la Gaceta Oficial núm. 10768 del 11 de agosto de 2014 (PDF)', url: 'https://transparencia.pgr.gob.do/descarga/1138/leyes/109353/ley-311-14-sobre-declaracion-jurada-de-patrimonio-8-de-agosto-2014.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Procuraduría General de la República (Portal de Transparencia)', url: 'https://transparencia.pgr.gob.do/descarga/1138/leyes/109353/ley-311-14-sobre-declaracion-jurada-de-patrimonio-8-de-agosto-2014.pdf', fetched: '2026-12-20', edition: { es: 'reproducción de la Gaceta Oficial núm. 10768 del 11 de agosto de 2014', en: 'reprint of Gaceta Oficial no. 10768 of 11 August 2014' }, ocr: false, page: 1 },
 };

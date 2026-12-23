@@ -39,6 +39,7 @@ module.exports = {
     { es: 'Diga la verdad en la solicitud: se hace bajo juramento.', en: 'Tell the truth on the application: it is made under oath.' },
     { es: 'Cuide la libreta: un pasaporte dañado o con señales de cambios es nulo y se lo pueden retener.', en: 'Look after the booklet: a damaged passport or one with signs of changes is void and can be taken from you.' },
     { es: 'Si lo pierde, tiene que pedir uno nuevo y pagar otra vez: no hay duplicados.', en: 'If you lose it, you must apply for a new one and pay again: there are no duplicates.' },
+    { es: 'Al salir del país se pagan US$30. Desde 2026 lo manda la Ley 30-26, y lo cobra quien vende el viaje.', en: 'Leaving the country costs US$30. Law 30-26 has required it since 2026, and the carrier collects it.', de: 'Bei der Ausreise fallen US$30 an. Das gilt seit 2026 nach der Ley 30-26, und das Beförderungsunternehmen zieht sie ein.' },
   ],
   parts: [
     {
@@ -144,6 +145,10 @@ module.exports = {
       q: { es: 'El nombre de mi acta no coincide con el de mi cédula, ¿qué hago?', en: 'The name on my birth certificate does not match my ID card. What do I do?' },
       a: { es: 'Corrija primero el acta o la cédula, porque el pasaporte sale de esos datos. Lleve los dos papeles a que los revisen antes de pedir el pasaporte. Un abogado de Juris puede encargarse de la corrección.', en: 'Correct the certificate or the ID card first, because the passport is made from those details. Have both papers checked before you apply for the passport. A Juris lawyer can take care of the correction.' },
     },
+    {
+      q: { es: '¿El pasaporte electrónico trae alguna ayuda para la familia?', en: 'Does the electronic passport bring any help for the family?', de: 'Bietet der elektronische Pass eine Hilfe für die Familie?' },
+      a: { es: 'Sí. El director de Pasaportes informó en 2026 que incluye un servicio para traer al país a quien muere en el extranjero, hasta US$9,000. Pregunte en Pasaportes o en el consulado cómo se pide y a quién cubre.', en: 'Yes. In 2026 the head of the Passport Office said it includes a service to bring home someone who dies abroad, up to US$9,000. Ask the Passport Office or the consulate how to request it and whom it covers.', de: 'Ja. Der Leiter der Passbehörde teilte 2026 mit, dass ein Dienst für die Rückführung im Ausland Verstorbener bis US$9,000 enthalten ist. Fragen Sie bei der Passbehörde oder im Konsulat, wie man ihn beantragt und wen er abdeckt.' },
+    },
   ],
   services: ['cedula-pasaporte', 'permiso-judicial-menor', 'cedula-problemas', 'actas-civil'],
   related: ['ley-8-92-cedula', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-4-23-actos-del-estado-civil', 'ley-1683-naturalizacion', 'ley-285-04-migracion'],
@@ -159,6 +164,8 @@ module.exports = {
     { name: 'Gaceta Oficial núm. 11257: Código Penal (Ley 74-25), artículos 350 y 352 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
     { name: 'Poder Judicial: Código de Niños, Niñas y Adolescentes (Ley 136-03), artículos 204 y 391 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_NNA.pdf' },
     { name: 'Gaceta Oficial núm. 11221: Código Procesal Penal (Ley 97-25), impedimento de salida (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
+    { name: 'Presidencia de la República: entrega del pasaporte electrónico en Nueva York, Nueva Jersey y Boston (2026)', url: 'https://presidencia.gob.do/noticias/presidente-luis-abinader-inicia-entrega-oficial-del-pasaporte-electronico-para-dominicanos' },
+    { name: 'DGII: Ley núm. 30-26, artículo 60 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
   checked: '2026-12-23',
   fulltext: {

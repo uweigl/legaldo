@@ -125,6 +125,10 @@ module.exports = {
   ],
   faq: [
     {
+      q: {"es":"¿Puedo ponerle sirena o luces del 9-1-1 a mi carro?","en":"Can I put a 9-1-1 siren or lights on my car?","de":"Darf ich an meinem Auto Sirene oder Blaulicht des 9-1-1 anbringen?"},
+      a: {"es":"No, si es para hacerse pasar por el Sistema 9-1-1. El artículo 54 lo castiga con 6 meses a 2 años de prisión, multa de 1 a 5 salarios mínimos del sector público y le quitan lo que usó. Lo mismo vale para los logotipos y las insignias.","en":"No, not to pass yourself off as the 9-1-1 System. Article 54 punishes it with 6 months to 2 years in prison, a fine of 1 to 5 public-sector minimum wages, and what you used is taken away. The same goes for logos and badges.","de":"Nein, nicht um sich als System 9-1-1 auszugeben. Artikel 54 bestraft das mit 6 Monaten bis 2 Jahren Gefängnis und 1 bis 5 Mindestlöhnen des öffentlichen Sektors; was Sie benutzt haben, wird eingezogen. Das gilt auch für Logos und Abzeichen."},
+    },
+    {
       q: { es: '¿Cuánto cuesta llamar al 9-1-1?', en: 'How much does it cost to call 9-1-1?' },
       a: { es: 'Nada. El artículo 7 dice que el acceso es gratis. Funciona las 24 horas, todos los días.', en: 'Nothing. Article 7 says access is free. It works 24 hours a day, every day.' },
     },

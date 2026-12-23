@@ -6,8 +6,11 @@ module.exports = {
   short: { es: 'Ley del Tribunal Constitucional y el amparo', en: 'Constitutional Court and Amparo Law', de: 'Gesetz über das Verfassungsgericht und den amparo' },
   official: 'Ley núm. 137-11, Orgánica del Tribunal Constitucional y de los Procedimientos Constitucionales',
   date: '2011-06-13',
-  gaceta: null,
-  status: { code: 'vigente', note: null },
+  gaceta: 'G. O. núm. 10622',
+  status: {
+    code: 'modificada',
+    note: { es: 'Vigente. La Ley 145-11, del 4 de julio de 2011, cambió los artículos 12, 13, 50 y 108: la presidencia del tribunal, los requisitos para ser juez, cómo se ejecutan sus sentencias y cuándo no cabe el amparo de cumplimiento.', en: 'In force. Law 145-11 of 4 July 2011 changed articles 12, 13, 50 and 108: the court’s presidency, the requirements to be a judge, how its rulings are enforced and when amparo to enforce a law is not available.', de: 'In Kraft. Die Ley 145-11 vom 4. Juli 2011 änderte die Artikel 12, 13, 50 und 108: den Vorsitz des Gerichts, die Anforderungen an Richter, die Vollstreckung seiner Urteile und wann der amparo zur Durchsetzung eines Gesetzes nicht möglich ist.' },
+  },
   topic: 'derechos',
   summary: {
     es: 'La Ley 137-11 explicada fácil: qué es el amparo, el plazo de 60 días, el amparo de cumplimiento, el hábeas data y cómo se llega al Tribunal Constitucional.',
@@ -62,8 +65,9 @@ module.exports = {
     {
       h: { es: '¿Y si pierdo el amparo?', en: 'What if I lose the amparo?' },
       p: {
-        es: 'La sentencia del juez de amparo se puede llevar al Tribunal Constitucional con un recurso de revisión. El plazo es corto: cinco días para presentarlo (artículo 95 de la Ley 137-11), y la otra parte tiene cinco días para depositar su escrito de defensa (artículo 98). En la audiencia del amparo, la producción de pruebas tiene un máximo de tres días (artículo 81, numeral 3).\n\nCon plazos así de cortos, no hay espacio para dejar las cosas para "ahorita". Si va a poner un amparo o a recurrir uno, tenga sus papeles listos desde el principio.',
-        en: 'The amparo judge\'s ruling can be taken to the Constitutional Court through a review appeal. The deadline is short: five days to file it (article 95 of Law 137-11), and the other side has five days to file its defence brief (article 98). At the amparo hearing, evidence must be produced within a maximum of three days (article 81, paragraph 3).\n\nWith deadlines this short, there is no room to leave things for "ahorita" (later). If you are going to file or appeal an amparo, have your papers ready from the start.',
+        es: 'La sentencia del juez de amparo se puede llevar al Tribunal Constitucional con un recurso de revisión. El plazo es corto: cinco días para presentarlo (artículo 95 de la Ley 137-11), que el Tribunal Constitucional cuenta en días hábiles (sentencia TC/0080/12), y la otra parte tiene cinco días para depositar su escrito de defensa (artículo 98). En la audiencia del amparo, la producción de pruebas tiene un máximo de tres días (artículo 81, numeral 3).\n\nCon plazos así de cortos, no hay espacio para dejar las cosas para "ahorita". Si va a poner un amparo o a recurrir uno, tenga sus papeles listos desde el principio.',
+        en: 'The amparo judge\'s ruling can be taken to the Constitutional Court through a review appeal. The deadline is short: five days to file it (article 95 of Law 137-11), which the Constitutional Court counts in working days (ruling TC/0080/12), and the other side has five days to file its defence brief (article 98). At the amparo hearing, evidence must be produced within a maximum of three days (article 81, paragraph 3).\n\nWith deadlines this short, there is no room to leave things for "ahorita" (later). If you are going to file or appeal an amparo, have your papers ready from the start.',
+        de: 'Gegen das Urteil des amparo-Richters kann man beim Verfassungsgericht eine Überprüfung beantragen. Die Frist ist kurz: fünf Tage (Artikel 95 der Ley 137-11), die das Verfassungsgericht als Werktage zählt (Urteil TC/0080/12). Die andere Seite hat fünf Tage für ihre schriftliche Verteidigung (Artikel 98). In der Verhandlung dürfen die Beweise höchstens drei Tage in Anspruch nehmen (Artikel 81 Nummer 3).\n\nBei so kurzen Fristen darf man nichts auf „ahorita“ (später) verschieben. Wenn Sie einen amparo einreichen oder anfechten wollen, halten Sie Ihre Unterlagen von Anfang an bereit.',
       },
     },
     {
@@ -71,6 +75,14 @@ module.exports = {
       p: {
         es: 'Además del amparo ordinario y el de cumplimiento, la ley regula el amparo colectivo (para derechos de muchas personas, como el medio ambiente), el amparo electoral y el hábeas data, que sigue el mismo procedimiento del amparo.\n\nEl hábeas data le permite saber qué datos suyos guardan en registros públicos o privados (un buró de crédito, una base de datos del Estado) y pedir que los corrijan, los actualicen o los quiten si son falsos o discriminatorios (artículo 70 de la Constitución).\n\nY cualquier juez del país puede dejar de aplicar una ley en un caso concreto si la considera contraria a la Constitución: es el control difuso (artículo 188 de la Constitución).',
         en: 'Besides ordinary amparo and amparo to enforce compliance, the law regulates collective amparo (for rights shared by many, such as the environment), electoral amparo, and habeas data, which follows the same procedure as amparo.\n\nHabeas data lets you find out what data about you is kept in public or private records (a credit bureau, a State database) and ask for it to be corrected, updated or removed if false or discriminatory (article 70 of the Constitution).\n\nAnd any judge in the country may decline to apply a law in a specific case if it considers it contrary to the Constitution: that is diffuse review (article 188 of the Constitution).',
+      },
+    },
+    {
+      h: { es: '¿Dónde y cómo pongo un amparo?', en: 'Where and how do I file an amparo?', de: 'Wo und wie reiche ich einen amparo ein?' },
+      p: {
+        es: 'Se lleva a la secretaría del juzgado de primera instancia del lugar donde pasó el hecho (artículo 72). Es un escrito que dice quién es usted, contra quién reclama, qué pasó y qué derecho le violaron, con sus pruebas (artículo 76). Si usted no sabe redactarlo, el tribunal le debe ayudar con su personal.\n\nSi es de extrema urgencia, puede pedir una audiencia a hora fija, hasta en un día feriado (artículo 82). Cuando termina la audiencia y el caso está listo, el juez decide ese mismo día, y tiene hasta cinco días para escribir sus razones (artículo 84).',
+        en: 'You take it to the clerk of the court of first instance of the place where it happened (article 72). It is a written request that says who you are, whom you are claiming against, what happened and which right was violated, with your evidence (article 76). If you cannot write it, the court’s staff are there to help you.\n\nIn cases of extreme urgency, you can ask for a hearing at a fixed time, even on a public holiday (article 82). Once the hearing ends and the case is ready, the judge rules that same day, and has up to five days to write the reasons (article 84).',
+        de: 'Sie bringen ihn zur Geschäftsstelle des Gerichts erster Instanz an dem Ort, wo es passiert ist (Artikel 72). Es ist ein Schreiben: wer Sie sind, gegen wen Sie sich wehren, was passiert ist und welches Recht verletzt wurde, mit Ihren Beweisen (Artikel 76). Können Sie es nicht selbst schreiben, hilft Ihnen das Personal des Gerichts.\n\nIst es äußerst dringend, können Sie eine Verhandlung zu einer festen Uhrzeit verlangen, sogar an einem Feiertag (Artikel 82). Ist die Verhandlung zu Ende und der Fall reif, entscheidet der Richter noch am selben Tag. Für die schriftlichen Gründe hat er bis zu fünf Tage (Artikel 84).',
       },
     },
   ],
@@ -118,6 +130,10 @@ module.exports = {
       q: { es: '¿Cuánto tiempo hay para recurrir una sentencia de amparo?', en: 'How long is there to appeal an amparo ruling?' },
       a: { es: 'El recurso de revisión ante el Tribunal Constitucional se presenta dentro de cinco días (artículo 95 de la Ley 137-11).', en: 'The review appeal before the Constitutional Court must be filed within five days (article 95 of Law 137-11).' },
     },
+    {
+      q: { es: '¿Puedo llevar una sentencia de la Suprema Corte al Tribunal Constitucional?', en: 'Can I take a Supreme Court ruling to the Constitutional Court?', de: 'Kann ich ein Urteil des Obersten Gerichtshofs vor das Verfassungsgericht bringen?' },
+      a: { es: 'Solo en casos muy precisos (artículo 53): por ejemplo, si violaron un derecho fundamental que usted reclamó a tiempo y ya usó todos los recursos. Tiene treinta días desde que le notifican la sentencia (artículo 54). El Tribunal no vuelve a juzgar los hechos.', en: 'Only in very specific cases (article 53): for example, if a fundamental right you raised in time was violated and you have used every appeal. You have thirty days from being served the ruling (article 54). The Court does not judge the facts again.', de: 'Nur in ganz bestimmten Fällen (Artikel 53): zum Beispiel, wenn ein Grundrecht verletzt wurde, das Sie rechtzeitig geltend gemacht haben, und Sie alle Rechtsmittel genutzt haben. Sie haben dreißig Tage ab der Zustellung des Urteils (Artikel 54). Das Gericht prüft die Tatsachen nicht noch einmal.' },
+    },
   ],
   services: ['amparo', 'amparo-salud', 'inconstitucionalidad', 'apelacion', 'accion-colectiva'],
   related: ['constitucion-dominicana', 'ley-13-07-tribunal-contencioso', 'ley-107-13-derechos-ante-la-administracion', 'ley-172-13-proteccion-de-datos'],
@@ -127,7 +143,10 @@ module.exports = {
     { name: 'Acento: Amparo de cumplimiento, procedimiento y jurisprudencia (cita los artículos 104 a 108 y 95 de la Ley 137-11)', url: 'https://acento.com.do/opinion/amparo-de-cumplimiento-procedimiento-y-jurisprudencia-9266252.html' },
     { name: 'Acento: Suspensión de plazos procesales y procesos en curso (plazos de los artículos 70.2, 81.3, 95 y 98 de la Ley 137-11)', url: 'https://acento.com.do/opinion/suspension-de-plazos-procesales-y-procesos-en-curso-8834072.html' },
     { name: 'Acento: Amparo y control de legalidad (artículo 70.1 de la Ley 137-11 y precedente TC/0182/18)', url: 'https://acento.com.do/opinion/amparo-y-control-de-legalidad-9142928.html' },
+    { name: 'Tribunal Constitucional: Ley núm. 137-11, texto de la Gaceta Oficial núm. 10622 (PDF)', url: 'https://tribunalsitestorage.blob.core.windows.net/media/3561/ley_137-11.pdf' },
+    { name: 'Biblioteca del Congreso Nacional, Gaceta Oficial de 2011: Ley núm. 145-11, G. O. núm. 10625 (PDF)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2011.pdf' },
+    { name: 'Acento: La revisión de amparo, el plazo (cita la sentencia TC/0080/12)', url: 'https://acento.com.do/opinion/la-revision-de-amparo-el-plazo-8147888.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Tribunal Constitucional', url: 'https://tribunalsitestorage.blob.core.windows.net/media/3561/ley_137-11.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial núm. 10622 (15 de junio de 2011); no incluye los cambios de la Ley 145-11 a los artículos 12, 13, 50 y 108', en: 'original text as published in Gaceta Oficial no. 10622 (15 June 2011); without the changes of Law 145-11 to articles 12, 13, 50 and 108' }, ocr: false },
 };

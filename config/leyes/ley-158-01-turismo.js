@@ -125,6 +125,10 @@ module.exports = {
       q: { es: '¿La Ley 158-01 vale solo para algunas provincias?', en: 'Does Law 158-01 apply only to some provinces?' },
       a: { es: 'Ya no. Al principio cubría ciertos polos turísticos; la Ley 195-13 la extendió a las regiones con potencial turístico o ecoturístico de todo el territorio nacional.', en: 'Not any more. At first it covered certain tourist zones; Law 195-13 extended it to regions with tourism or ecotourism potential across the whole country.' },
     },
+    {
+      q: { es: '¿Qué cambió con la reforma de impuestos de 2026?', en: 'What changed with the 2026 tax reform?', de: 'Was hat sich mit der Steuerreform von 2026 geändert?' },
+      a: { es: 'La Ley 30-26 dejó este incentivo en pie, pero puso una regla: por una misma actividad o inversión no se pueden usar dos regímenes de incentivos a la vez. Además, antes de aprobar una solicitud hay que mandarla al Ministerio de Hacienda, que compara lo que cuesta y lo que deja. Si no cumple, Hacienda debe recomendar que se objete. Antes de escoger, un abogado de Juris puede comparar los regímenes con usted.', en: 'Law 30-26 left this incentive standing but set a rule: you cannot use two incentive regimes at once for the same activity or investment. Also, before an application is approved it must go to the Ministry of Finance, which compares cost and benefit. If it does not qualify, the Ministry must recommend objecting to it. Before choosing, a Juris lawyer can compare the regimes with you.', de: 'Die Ley 30-26 hat diese Förderung bestehen lassen, aber eine Regel gesetzt: Für dieselbe Tätigkeit oder Investition darf man nicht zwei Förderregelungen zugleich nutzen. Außerdem muss ein Antrag vor der Genehmigung an das Finanzministerium gehen, das Kosten und Nutzen vergleicht. Erfüllt er die Bedingungen nicht, muss das Ministerium eine Ablehnung empfehlen. Vor der Wahl kann ein Anwalt von Juris die Regelungen mit Ihnen vergleichen.' },
+    },
   ],
   services: ['confotur', 'alquiler-vacacional', 'turismo-inmobiliario', 'hoteles', 'confotur-comprador'],
   related: ['ley-64-00-medio-ambiente', 'ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-108-05-registro-inmobiliario'],
@@ -132,6 +136,7 @@ module.exports = {
     { name: 'DGII: Ley 158-01 de Fomento al Desarrollo Turístico, con sus modificaciones de 2002 y 2004 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf' },
     { name: 'DGII: Ley 195-13 que modifica la Ley 158-01 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/195-13.pdf' },
     { name: 'Acento: 25 años de una ley con gran impacto, CONFOTUR 3.0', url: 'https://acento.com.do/opinion/25-anos-de-una-ley-con-gran-impacto-confotur-3-0-9765939.html' },
+    { name: 'DGII: Ley núm. 30-26, artículos 1 y 9 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/158-01.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 184-02 y 318-04', en: 'DGII consolidated text with the changes made by Laws 184-02 and 318-04' }, ocr: false },

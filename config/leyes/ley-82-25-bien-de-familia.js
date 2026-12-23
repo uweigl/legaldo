@@ -104,6 +104,7 @@ module.exports = {
   articles: [
     { n: '3', es: 'El bien de familia es una afectación sobre un inmueble a favor de una familia que lo hace inalienable e inembargable y produce un bloqueo registral.', en: 'A family home is a designation on a property in favour of a family that makes it inalienable and unseizable and creates a registry block.' },
     { n: '4', es: 'Toda persona física dueña de un inmueble libre de cargas puede constituirlo como bien de familia a favor propio o de sus familiares; las personas morales no.', en: 'Any individual owning a property free of charges may make it a family home for themselves or their relatives; legal entities may not.' },
+    { n: '9', es: 'La solicitud deja un aviso provisional de tres meses que no bloquea el título ni guarda la fecha. El acto del bien de familia se inscribe dentro del mes después de vencer ese plazo.', en: 'The request leaves a three-month provisional notice that neither blocks the title nor holds the date. The family-home deed is registered within the month after that period ends.', de: 'Der Antrag bewirkt einen vorläufigen Vermerk für drei Monate, der den Titel weder sperrt noch das Datum sichert. Die Urkunde wird binnen eines Monats nach Ablauf dieser Frist eingetragen.' },
     { n: '14', es: 'Las viviendas construidas con fondos públicos en planes de mejoramiento social y transferidas por el Estado son bien de familia desde la inscripción del traspaso.', en: 'Homes built with public funds under social improvement plans and transferred by the State are family homes from the recording of the transfer.' },
     { n: '20', es: 'La cancelación va por vía judicial en caso de fallecimiento del dueño, deudas tributarias, de mantenimiento del condominio o de pensión alimenticia, o sospecha de fraude.', en: 'Cancellation goes through the courts on the owner\'s death, tax, condominium-fee or support debts, or suspected fraud.' },
     { n: '22', es: 'Causas para desafectar las viviendas de planes sociales: traslado, enfermedad grave, penuria económica, que no haya menores, envejecientes ni discapacitados, u otra que acepte la institución.', en: 'Grounds to release social-plan homes: relocation, serious illness, financial hardship, no minors, elderly or disabled people, or another the institution accepts.' },
@@ -130,13 +131,18 @@ module.exports = {
       q: { es: '¿Cuánto cuesta constituir un bien de familia?', en: 'How much does it cost to set up a family home?' },
       a: { es: 'La ley lo exime de todo impuesto. Sí se paga la tasa por servicio del Registro de Títulos y los honorarios del notario que hace el acto auténtico.', en: 'The law exempts it from all taxes. You do pay the Title Registry service fee and the fees of the notary who prepares the authentic deed.' },
     },
+    {
+      q: { es: 'Murió el dueño de una casa que es bien de familia. ¿Qué hacemos?', en: 'The owner of a home marked as family property died. What do we do?', de: 'Der Eigentümer eines als Familiengut eingetragenen Hauses ist gestorben. Was tun?' },
+      a: { es: 'La nota no se borra sola. Cuando el dueño muere, la ley manda que la cancelación la decida un juez de primera instancia del lugar del inmueble. Además hay que hacer la sucesión para poner la casa a nombre de los herederos. La Ley 30-26, de 2026, deja el bien de familia libre del impuesto de herencia, aunque al hacerlo cita la ley vieja, la 1024. Un abogado de Juris puede revisar su caso.', en: 'The note does not go away by itself. When the owner dies, the law says a first-instance judge where the property is must decide on cancelling it. You also have to settle the estate to put the home in the heirs’ names. Law 30-26 of 2026 exempts family property from inheritance tax, although it cites the old law, 1024. A Juris lawyer can review your case.', de: 'Der Vermerk verschwindet nicht von selbst. Stirbt der Eigentümer, entscheidet laut Gesetz ein Richter erster Instanz am Ort der Immobilie über die Löschung. Außerdem muss der Nachlass geregelt werden, um das Haus auf die Erben zu übertragen. Das Gesetz 30-26 von 2026 befreit Familiengut von der Erbschaftssteuer, nennt dabei aber das alte Gesetz 1024. Ein Anwalt von Juris kann Ihren Fall prüfen.' },
+    },
   ],
   services: ['titulacion-estado', 'titulo', 'bien-de-familia'],
-  related: ['ley-108-05-registro-inmobiliario', 'ley-5879-reforma-agraria', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-140-15-notariado'],
+  related: ['ley-108-05-registro-inmobiliario', 'ley-5879-reforma-agraria', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-140-15-notariado', 'ley-2569-impuesto-sucesoral'],
   sources: [
     { name: 'Registro Inmobiliario: Ley núm. 82-25 sobre Bien de Familia, G. O. 11211 del 15 de agosto de 2025 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/2026/10/Ley-n%C3%BAm.-82-25-sobre-Bien-de-Familia.pdf' },
     { name: 'Acento: Promulgan Ley 82-25 que fortalece el Plan Nacional de Titulación (15 de agosto de 2025)', url: 'https://acento.com.do/actualidad/promulgan-ley-82-25-que-fortalece-el-plan-nacional-de-titulacion-9537655.html' },
+    { name: 'Presidencia de la República: Ley núm. 30-26, del 18 de junio de 2026 (PDF)', url: 'https://presidencia.gob.do/sites/default/files/laws/2026-06/Ley%2030-26.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Registro Inmobiliario (Gaceta Oficial núm. 11211)', url: 'https://ri.gob.do/wp-content/uploads/2026/10/Ley-n%C3%BAm.-82-25-sobre-Bien-de-Familia.pdf', fetched: '2026-12-20', ocr: false },
 };

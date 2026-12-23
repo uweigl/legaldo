@@ -88,6 +88,7 @@ module.exports = {
     { year: '2002', es: 'La Ley 183-02 modifica la parte del Consejo Nacional de Zonas Francas.', en: 'Law 183-02 amends the part on the National Free Zones Council.' },
     { year: '2007', es: 'La Ley 56-07 deja vender en el país, sin aranceles, hasta el 100 % de los textiles, la ropa, el calzado y el cuero hechos en zona franca.', en: 'Law 56-07 allows up to 100% of free-zone textiles, clothing, footwear and leather to be sold in the country without tariffs.' },
     { year: '2026', es: 'La ley sigue viva: en febrero, la DGII todavía responde consultas sobre sus exenciones.', en: 'The law is still alive: in February the tax office is still answering queries about its exemptions.' },
+    { year: '2026', es: 'La Ley 30-26, del 18 de junio, prohíbe usar dos regímenes de incentivos a la vez para la misma actividad.', en: 'Law 30-26 of 18 June bans using two incentive regimes at once for the same activity.', de: 'Die Ley 30-26 vom 18. Juni verbietet, zwei Förderregelungen zugleich für dieselbe Tätigkeit zu nutzen.' },
   ],
   quiz: [
     { q: { es: 'En zona franca no se aplica el Código de Trabajo.', en: 'The Labour Code doesn’t apply in free zones.' }, true: false, a: { es: 'Falso. Las empresas de zona franca deben cumplir el Código de Trabajo y la seguridad social como cualquier otra: salario, vacaciones y prestaciones.', en: 'False. Free-zone companies must follow the Labour Code and social security like any other: wages, holidays and severance.' } },
@@ -127,6 +128,10 @@ module.exports = {
       q: { es: "¿Quién da el permiso para instalarse en zona franca?", en: "Who grants the permit to set up in a free zone?" },
       a: { es: "El Consejo Nacional de Zonas Francas de Exportación aprueba o rechaza los permisos de instalación de las empresas; las operadoras de los parques reciben su permiso por decreto del Poder Ejecutivo.", en: "The National Council of Export Free Zones approves or rejects company installation permits; park operators receive their permit by executive decree." },
     },
+    {
+      q: { es: '¿Qué cambió con la reforma de impuestos de 2026?', en: 'What changed with the 2026 tax reform?', de: 'Was hat sich mit der Steuerreform von 2026 geändert?' },
+      a: { es: 'La Ley 30-26 dejó este incentivo en pie, pero puso una regla: por una misma actividad o inversión no se pueden usar dos regímenes de incentivos a la vez. Además, antes de aprobar una solicitud hay que mandarla al Ministerio de Hacienda, que compara lo que cuesta y lo que deja. Si no cumple, Hacienda debe recomendar que se objete. Antes de escoger, un abogado de Juris puede comparar los regímenes con usted.', en: 'Law 30-26 left this incentive standing but set a rule: you cannot use two incentive regimes at once for the same activity or investment. Also, before an application is approved it must go to the Ministry of Finance, which compares cost and benefit. If it does not qualify, the Ministry must recommend objecting to it. Before choosing, a Juris lawyer can compare the regimes with you.', de: 'Die Ley 30-26 hat diese Förderung bestehen lassen, aber eine Regel gesetzt: Für dieselbe Tätigkeit oder Investition darf man nicht zwei Förderregelungen zugleich nutzen. Außerdem muss ein Antrag vor der Genehmigung an das Finanzministerium gehen, das Kosten und Nutzen vergleicht. Erfüllt er die Bedingungen nicht, muss das Ministerium eine Ablehnung empfehlen. Vor der Wahl kann ein Anwalt von Juris die Regelungen mit Ihnen vergleichen.' },
+    },
   ],
   services: ["zona-franca", "zona-franca-servicios", "prestaciones-reclamo", "cierre-empresa-trabajadores"],
   related: ["ley-16-92-codigo-de-trabajo", "ley-87-01-seguridad-social", "ley-11-92-codigo-tributario", "ley-479-08-sociedades-comerciales", "ley-42-01-salud"],
@@ -134,7 +139,8 @@ module.exports = {
     { name: "DGII: Ley núm. 8-90 sobre Fomento de Zonas Francas, con sus modificaciones (PDF)", url: "https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/8-90.pdf" },
     { name: "DGII: Consulta 16, exenciones en virtud de la Ley 8-90 (11 de febrero de 2026) (PDF)", url: "https://dgii.gov.do/legislacion/consultas/Consultas%20Tecnicas%202026/Febrero/Consulta%2016-Exenciones%20en%20virtud%20de%20la%20Ley%20N%C3%BAm.8-90.pdf" },
     { name: "Procuraduría General de la República: Ley núm. 42-01, Ley General de Salud (artículo 31) (PDF)", url: "https://www.pgr.gob.do/wp-content/uploads/2026/07/Ley-42-01-General-de-Salud.pdf" },
+    { name: 'DGII: Ley núm. 30-26, artículos 1 y 9 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
-  checked: "2026-12-20",
+  checked: '2026-12-20',
   fulltext: { name: 'Dirección General de Impuestos Internos (DGII)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/8-90.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de leyes posteriores (entre ellas la Ley 56-07), según la edición de la DGII, sin sus notas al margen', en: 'text with the changes made by later laws (among them Law 56-07), as published by the DGII, without its margin notes' }, ocr: false },
 };

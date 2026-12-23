@@ -7,7 +7,11 @@ module.exports = {
   official: 'Ley núm. 126-02 sobre el Comercio Electrónico, Documentos y Firmas Digitales',
   date: '2002-09-04',
   gaceta: null,
-  status: { code: 'vigente', note: null },
+  status: { code: 'vigente', note: {
+      es: 'Vigente. El INDOTEL la completa con normas propias. En julio de 2025 aprobó las reglas nuevas de la firma electrónica (Resolución 067-2025) y en junio de 2026 creó el certificado digital para notarios y cónsules (Resolución 057-2026).',
+      en: 'In force. INDOTEL completes it with its own rules. In July 2025 it approved the new rules on electronic signatures (Resolution 067-2025) and in June 2026 it created the digital certificate for notaries and consuls (Resolution 057-2026).',
+      de: 'In Kraft. INDOTEL ergänzt es mit eigenen Regeln. Im Juli 2025 beschloss es die neuen Regeln zur elektronischen Signatur (Resolución 067-2025), im Juni 2026 das digitale Zertifikat für Notare und Konsuln (Resolución 057-2026).',
+    } },
   topic: 'negocios',
   summary: {
     es: 'La Ley 126-02 de comercio electrónico y firma digital explicada fácil: contratos por internet, correos y mensajes como prueba y firma digital.',
@@ -76,8 +80,9 @@ module.exports = {
     {
       h: { es: '¿Quién vigila? El INDOTEL', en: 'Who oversees it? INDOTEL' },
       p: {
-        es: 'El Instituto Dominicano de las Telecomunicaciones (INDOTEL) vigila a las entidades de certificación. Si una no cumple, el INDOTEL puede castigarla. Puede llamarle la atención o ponerle una multa de hasta dos mil salarios mínimos al mes. Puede parar su trabajo o sacar a los responsables. Puede prohibirle hacer ese trabajo por diez años, o quitarle el permiso.\n\nLa ley dejó vivas las reglas que protegen al cliente. Comprar por internet no le quita sus derechos.',
-        en: 'The Dominican Telecommunications Institute (INDOTEL) oversees and controls certification entities. If one fails its duties, INDOTEL may warn it, fine it up to the equivalent of two thousand monthly minimum wages, suspend its activities, remove those responsible, bar it from the business for ten years or revoke its authorisation.\n\nThe law kept consumer protection rules in force: buying online does not take away your rights as a customer.',
+        es: 'El Instituto Dominicano de las Telecomunicaciones (INDOTEL) vigila a las entidades de certificación. Si una no cumple, el INDOTEL puede castigarla. Puede llamarle la atención o ponerle una multa que llega hasta dos mil salarios mínimos mensuales. Puede parar su trabajo o sacar a los responsables. Puede prohibirles hacer ese trabajo por diez años, o quitarle el permiso a la entidad.\n\nLa ley dejó vivas las reglas que protegen al cliente. Comprar por internet no le quita sus derechos.',
+        en: 'The Dominican Telecommunications Institute (INDOTEL) oversees the certification entities. If one fails its duties, INDOTEL can punish it. It can warn it, or fine it up to two thousand monthly minimum wages. It can stop its work or remove those responsible. It can bar them from this work for ten years, or take away the entity’s permit.\n\nThe law kept the rules that protect customers. Buying online does not take away your rights.',
+        de: 'Das Instituto Dominicano de las Telecomunicaciones (INDOTEL) überwacht die Zertifizierungsstellen. Hält sich eine nicht an die Regeln, kann INDOTEL sie bestrafen. Es kann sie verwarnen oder eine Geldstrafe von bis zu zweitausend Monatsmindestlöhnen verhängen. Es kann ihre Arbeit stoppen oder die Verantwortlichen absetzen. Es kann ihnen diese Arbeit für zehn Jahre verbieten oder der Stelle die Erlaubnis entziehen.\n\nDie Regeln zum Schutz der Kunden gelten weiter. Ein Kauf im Internet nimmt Ihnen Ihre Rechte nicht.',
       },
     },
   ],
@@ -87,6 +92,8 @@ module.exports = {
   },
   history: [
     { year: '2002', es: 'Con la computadora y el internet cambiando la forma de comprar y vender, el 4 de septiembre de 2002 se promulga la Ley 126-02: lo digital también vale.', en: 'With computers and the internet changing how people buy and sell, Law 126-02 is enacted on 4 September 2002: digital counts too.' },
+    { year: '2025', es: 'En julio, el INDOTEL aprueba reglas nuevas para las firmas electrónicas (Resolución 067-2025) y aclara cuáles valen igual que la firma a mano.', en: 'In July, INDOTEL approves new rules for electronic signatures (Resolution 067-2025) and makes clear which ones equal a handwritten signature.', de: 'Im Juli beschließt INDOTEL neue Regeln für elektronische Signaturen (Resolución 067-2025) und stellt klar, welche der handschriftlichen Unterschrift gleichstehen.' },
+    { year: '2026', es: 'En junio, el INDOTEL crea el certificado digital para que notarios y cónsules puedan firmar en digital (Resolución 057-2026).', en: 'In June, INDOTEL creates the digital certificate that lets notaries and consuls sign digitally (Resolution 057-2026).', de: 'Im Juni schafft INDOTEL das digitale Zertifikat, mit dem Notare und Konsuln digital unterschreiben können (Resolución 057-2026).' },
   ],
   quiz: [
     { q: { es: 'Un contrato hecho por WhatsApp o por correo no vale porque no está en papel.', en: 'A contract made by WhatsApp or email is not valid because it is not on paper.' }, true: false, a: { es: 'No. Un contrato no pierde validez solo por haberse hecho por medios electrónicos.', en: 'No. A contract does not lose validity just because it was made electronically.' } },
@@ -121,13 +128,23 @@ module.exports = {
       q: { es: '¿Quién regula la firma digital en el país?', en: 'Who regulates digital signatures in the country?' },
       a: { es: 'El INDOTEL, que vigila y controla a las entidades de certificación y puede sancionarlas.', en: 'INDOTEL, which oversees and controls certification entities and can sanction them.' },
     },
+    {
+      q: { es: '¿Una foto de mi firma pegada en un PDF es una firma digital?', en: 'Is a photo of my signature pasted into a PDF a digital signature?', de: 'Ist ein Foto meiner Unterschrift in einem PDF eine digitale Signatur?' },
+      a: { es: 'No es la firma digital de esta ley. Para valer igual que la firma a mano, la ley pide que sea única, que se pueda verificar, que solo usted la controle y que quede atada al documento. Las normas del INDOTEL dan ese valor a la firma digital segura y a la firma electrónica cualificada, que salen con un certificado. Aun así, el documento no se bota: el juez puede tomarlo en cuenta como prueba y decidir cuánto le cree.', en: 'It is not the digital signature of this law. To count the same as a handwritten one, the law asks that it be unique, verifiable, under your sole control and tied to the document. INDOTEL’s rules give that value to the secure digital signature and the qualified electronic signature, which come with a certificate. Even so, the document is not worthless: the judge can consider it as evidence and decide how far to trust it.', de: 'Das ist nicht die digitale Signatur dieses Gesetzes. Damit sie wie eine handschriftliche Unterschrift zählt, muss sie einmalig und überprüfbar sein, nur unter Ihrer Kontrolle stehen und an das Dokument gebunden sein. Die Regeln von INDOTEL geben diesen Wert der sicheren digitalen Signatur und der qualifizierten elektronischen Signatur, die mit einem Zertifikat kommen. Wertlos ist das Dokument trotzdem nicht: Der Richter kann es als Beweis berücksichtigen und entscheiden, wie sehr er ihm glaubt.' },
+    },
+    {
+      q: { es: '¿Puede un notario firmar en digital?', en: 'Can a notary sign digitally?', de: 'Kann ein Notar digital unterschreiben?' },
+      a: { es: 'Sí, con un certificado especial que el INDOTEL creó en junio de 2026 para notarios y cónsules (Resolución 057-2026). Ese certificado solo sirve para actos de notaría, no para los asuntos personales del notario, y él no puede prestárselo a nadie. Pregúntele a su notario si ya lo tiene.', en: 'Yes, with a special certificate INDOTEL created in June 2026 for notaries and consuls (Resolution 057-2026). It only serves for notarial acts, not for the notary’s personal business, and the notary may not lend it to anyone. Ask your notary whether they already have it.', de: 'Ja, mit einem besonderen Zertifikat, das INDOTEL im Juni 2026 für Notare und Konsuln geschaffen hat (Resolución 057-2026). Es gilt nur für notarielle Akte, nicht für private Geschäfte des Notars, und er darf es niemandem leihen. Fragen Sie Ihren Notar, ob er es schon hat.' },
+    },
   ],
   services: ['firma-digital', 'comercio-electronico', 'contrato-tecnologia', 'terminos-web', 'compras-internet', 'plataformas-intermediacion', 'preservacion-pruebas'],
   related: ['ley-172-13-proteccion-de-datos', 'ley-358-05-proteccion-al-consumidor', 'ley-53-07-alta-tecnologia'],
   sources: [
     { name: 'DGII: Ley 126-02 sobre Comercio Electrónico, Documentos y Firmas Digitales (PDF)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/126-02.pdf' },
     { name: 'Superintendencia de Bancos: Circular SB 005-15 (cita la Ley 126-02 del 4 de septiembre de 2002, PDF)', url: 'https://www.sb.gob.do/media/cvtlpqzc/circular-sb-no-005-15.pdf' },
+    { name: 'INDOTEL: Resolución 067-2025, Norma sobre Servicios de Confianza y Certificación Digital (PDF)', url: 'https://indotel.gob.do/wp-content/uploads/2019/09/Res.-067-2025-Norma-sobre-Servicios-de-Confianza-y-Norma-de-procedimiento-acreditacion-y-autorizacion.pdf' },
+    { name: 'INDOTEL: Resolución 057-2026, certificado digital para la función notarial (PDF)', url: 'https://indotel.gob.do/wp-content/uploads/2026/08/NORMA_DE_FIRMA_DIGITAL_PARA_NOTARIOS_22-06-2026.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/126-02.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

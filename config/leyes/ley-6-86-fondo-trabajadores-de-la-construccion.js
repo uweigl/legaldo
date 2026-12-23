@@ -137,5 +137,5 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 35-26, del 3 de julio de 2026, Gaceta Oficial núm. 11251: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
   ],
   checked: '2026-12-23',
-  fulltext: { name: 'Dirección General de Impuestos Internos (DGII)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/6-86.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1986 publicado por la DGII, sin los cambios de la Ley 30-26', en: 'original 1986 text published by the DGII, without the changes made by Law 30-26' }, ocr: false },
+  fulltext: { name: 'Dirección General de Impuestos Internos (DGII)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/6-86.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1986 publicado por la DGII', en: 'original 1986 text published by the DGII' }, ocr: false },
 };

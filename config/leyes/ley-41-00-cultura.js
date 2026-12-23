@@ -1,7 +1,7 @@
 // Ley núm. 41-00 que crea la Secretaría de Estado de Cultura (hoy Ministerio de Cultura). Read in the Gaceta Oficial
 // núm. 10050 of 5 July 2000 (2000 volume of the Biblioteca del Congreso). The new name comes from Decreto 56-10
 // (Gaceta 2010); Decreto 251-22 (presidencia.gob.do) shows the law still applied in 2022 (article 45, museums).
-// No law changing Ley 41-00 was found in this session, so status is 'vigente' with the name change in the note.
+// Status is 'modificada': the note names the changes. Ley 502-08 (article 29) also renames the library networks of article 41.
 module.exports = {
   id: 'ley-41-00-cultura',
   number: '41-00',
@@ -148,8 +148,8 @@ module.exports = {
       a: { es: 'La Ley 41-00 dice que todo autor tiene derecho a que se protejan sus intereses por sus obras. Las reglas concretas están en la Ley 65-00 de Derecho de Autor. Un abogado de Juris puede ayudarle a registrar su obra.', en: 'Law 41-00 says every author has the right to have their interests in their works protected. The specific rules are in Copyright Law 65-00. A Juris lawyer can help you register your work.' },
     },
   ],
-  services: ['derecho-autor', 'asfl', 'consulta-inicial'],
-  related: ['ley-65-00-derecho-de-autor', 'ley-66-97-educacion', 'ley-49-00-juventud', 'constitucion-dominicana'],
+  services: ['derecho-autor', 'asfl'],
+  related: ['ley-65-00-derecho-de-autor', 'ley-66-97-educacion', 'ley-49-00-juventud', 'constitucion-dominicana', 'ley-502-08-libro-y-bibliotecas'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2000, núm. 10050 del 5 de julio de 2000, Ley 41-00 que crea la Secretaría de Estado de Cultura (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2000.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2010, Decreto núm. 56-10 que cambia la denominación de las Secretarías de Estado por Ministerios (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2010.pdf' },

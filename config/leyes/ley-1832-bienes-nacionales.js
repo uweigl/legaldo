@@ -109,15 +109,25 @@ module.exports = {
       q: { es: '¿Desde cuándo existe la Dirección General de Bienes Nacionales?', en: 'Since when has the Dirección General de Bienes Nacionales existed?' },
       a: { es: 'La creó la Ley 1832, promulgada el 3 de noviembre de 1948 y publicada en la Gaceta Oficial núm. 6854. Empezó a regir el 1 de enero de 1949. Antes existía una Oficina de Bienes Nacionales, que esa ley elevó a Dirección General.', en: 'It was created by Law 1832, enacted on 3 November 1948 and published in Official Gazette no. 6854. It took effect on 1 January 1949. Before that there was a State Property Office, which the law raised to a Directorate General.' },
     },
+    {
+      q: { es: '¿Por qué algunas ventas del Estado tienen que ir al Congreso?', en: 'Why do some State sales have to go to Congress?', de: 'Warum müssen manche Verkäufe des Staates vor den Kongress?' },
+      a: { es: 'Porque lo manda la Constitución. El Presidente puede firmar solo los contratos que venden bienes del Estado hasta el valor de 200 salarios mínimos del sector público. Por encima de ese monto, el contrato necesita la aprobación del Congreso Nacional. Si le ofrecen un inmueble del Estado que pasa de esa suma, pregunte si el contrato ya fue aprobado antes de contar con él.', en: 'Because the Constitution says so. The President may sign alone contracts selling State property up to the value of 200 public-sector minimum wages. Above that, the contract needs the approval of the National Congress. If you are offered State property worth more, ask whether the contract has been approved before you count on it.', de: 'Weil es die Verfassung verlangt. Der Präsident darf Verträge über den Verkauf von Staatseigentum allein nur bis zum Wert von 200 Mindestlöhnen des öffentlichen Sektors unterschreiben. Darüber braucht der Vertrag die Zustimmung des Nationalkongresses. Wird Ihnen eine teurere Staatsimmobilie angeboten, fragen Sie vorher, ob der Vertrag schon genehmigt ist.' },
+    },
+    {
+      q: { es: '¿Puedo hacerme dueño de una calle o un área verde por vivir ahí muchos años?', en: 'Can I become owner of a street or green area by living there for many years?', de: 'Kann mir eine Straße oder Grünfläche gehören, weil ich lange dort wohne?' },
+      a: { es: 'No. Las calles, las áreas verdes y todo lo que la ley destina al uso público son del dominio público. La Ley 108-05, en su artículo 106, dice que ese terreno no se gana con el tiempo, no se vende, no se embarga y no se le puede sacar título por saneamiento. Si vive en un terreno del Estado, averigüe primero de qué clase es.', en: 'No. Streets, green areas and everything the law sets aside for public use are public domain. Article 106 of Law 108-05 says such land is not gained by time, not sold, not seized and cannot get a title through first registration. If you live on State land, first find out which kind it is.', de: 'Nein. Straßen, Grünflächen und alles, was das Gesetz dem öffentlichen Gebrauch widmet, sind öffentliches Gut. Artikel 106 des Gesetzes 108-05 sagt, dass man solches Land nicht durch Zeitablauf erwirbt und es weder verkauft noch gepfändet noch erstmals eingetragen werden kann. Wohnen Sie auf Staatsland, klären Sie zuerst, welche Art es ist.' },
+    },
   ],
   services: ['titulacion-estado', 'vivienda-estado', 'expropiacion'],
-  related: ['ley-344-expropiacion', 'ley-108-05-registro-inmobiliario', 'ley-5879-reforma-agraria', 'ley-5869-violacion-de-propiedad'],
+  related: ['ley-344-expropiacion', 'ley-108-05-registro-inmobiliario', 'ley-5879-reforma-agraria', 'ley-5869-violacion-de-propiedad', 'constitucion-dominicana'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 1948, núm. 6854 del 8 de noviembre de 1948, Ley 1832 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1948.pdf' },
     { name: 'Senado, Memoria Histórica: expediente de la Ley que instituye la Dirección General de Bienes Nacionales (mensaje del Poder Ejecutivo, informe de comisión y aviso de promulgación, 1948)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/22c49ed6-93fd-46eb-9922-9bfb5ac68fcf/download' },
     { name: 'Dirección General de Bienes Nacionales: servicio Confección de contratos y/o addendum de terreno (requisitos)', url: 'https://bn.gob.do/servicios/confeccion-de-contratos-y-o-addendum-de-terreno/' },
     { name: 'Dirección General de Bienes Nacionales: servicio Transferencia por venta (requisitos)', url: 'https://bn.gob.do/servicios/transferencia-por-venta/' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, art. 128.2.d (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
+    { name: 'Registro Inmobiliario: Ley 108-05, art. 106 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_108-05.pdf' },
   ],
-  checked: '2026-12-21',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 6854, 8 de noviembre de 1948)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1948.pdf', fetched: '2026-12-20', edition: { es: 'texto original de la Gaceta Oficial de 1948 (páginas 4–8 del número 6854), sin cambios posteriores', en: 'original 1948 Official Gazette text (pages 4–8 of issue 6854), without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 2572 },
 };

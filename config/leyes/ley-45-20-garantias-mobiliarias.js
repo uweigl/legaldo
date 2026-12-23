@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente, modificada por la Ley núm. 170-21 de 2021. El Sistema Electrónico de Garantías Mobiliarias (SEGM) empezó a funcionar con su reglamento, aprobado por el Decreto núm. 18-23 del 26 de enero de 2023.',
-      en: 'In force, amended by Law 170-21 of 2021. The Electronic Movable Collateral System (SEGM) started operating with its regulation, approved by Decree 18-23 of 26 January 2023.',
+      es: 'Vigente. La Ley núm. 170-21, de agosto de 2021, la suspendió mientras se preparaba el registro electrónico y cambió su artículo 51. Volvió a aplicarse el 20 de enero de 2023. El Decreto núm. 18-23 aprobó el reglamento de ese registro (SEGM).',
+      en: 'In force. Law 170-21, of August 2021, suspended it while the electronic registry was being prepared and changed its article 51. It applied again from 20 January 2023. Decree 18-23 approved the regulation of that registry (SEGM).',
+      de: 'In Kraft. Die Ley 170-21 vom August 2021 setzte es aus, während das elektronische Register vorbereitet wurde, und änderte Artikel 51. Seit dem 20. Januar 2023 gilt es wieder. Das Dekret 18-23 genehmigte die Verordnung zu diesem Register (SEGM).',
     },
   },
   topic: 'dinero',
@@ -95,8 +96,8 @@ module.exports = {
   },
   history: [
     { year: '2020', es: 'El 18 de febrero se promulga la Ley 45-20 de Garantías Mobiliarias. Quita la vieja prenda agrícola de la Ley 6186 de Fomento Agrícola y pone todo bajo un solo régimen, con un registro electrónico.', en: 'On 18 February Secured Transactions Law 45-20 is promulgated. It replaces the old farm pledge of Agricultural Development Law 6186 with a single regime and an electronic register.' },
-    { year: '2021', es: 'La Ley 170-21 modifica la Ley 45-20.', en: 'Law 170-21 amends Law 45-20.' },
-    { year: '2023', es: 'El Decreto 18-23, del 26 de enero, aprueba el reglamento y arranca el Sistema Electrónico de Garantías Mobiliarias (SEGM).', en: 'Decree 18-23, of 26 January, approves the regulation and the Electronic Movable Collateral System (SEGM) gets going.' },
+    { year: '2021', es: 'La pandemia atrasó el registro electrónico. En agosto, la Ley 170-21 suspende la Ley 45-20, y mientras tanto vuelven las reglas viejas.', en: 'The pandemic delayed the electronic registry. In August, Law 170-21 suspends Law 45-20, and meanwhile the old rules return.', de: 'Die Pandemie verzögerte das elektronische Register. Im August setzt die Ley 170-21 die Ley 45-20 aus, und solange gelten wieder die alten Regeln.' },
+    { year: '2023', es: 'El 20 de enero la ley vuelve a aplicarse. El Decreto 18-23, del 26 de enero, aprueba el reglamento del registro electrónico (SEGM).', en: 'On 20 January the law applies again. Decree 18-23, of 26 January, approves the regulation of the electronic registry (SEGM).', de: 'Am 20. Januar gilt das Gesetz wieder. Das Dekret 18-23 vom 26. Januar genehmigt die Verordnung zum elektronischen Register (SEGM).' },
   ],
   quiz: [
     { q: { es: 'Si da el tractor en garantía de un préstamo, tiene que entregárselo al banco hasta que pague.', en: 'If you pledge your tractor for a loan, you must hand it to the bank until you pay.' }, true: false, a: { es: 'No necesariamente. En el campo casi siempre es sin posesión: usted se queda con el tractor y sigue arando mientras paga.', en: 'Not necessarily. On the farm it is almost always non-possessory: you keep the tractor and keep ploughing while you pay.' } },
@@ -113,6 +114,7 @@ module.exports = {
     { n: '16', es: 'Contenido mínimo del contrato: partes, monto máximo, bienes, deuda, autorización para inscribir en el SEGM y, si se pacta, la ejecución extrajudicial.', en: 'Minimum contract content: parties, maximum amount, goods, debt, permission to record in the SEGM and, if agreed, out-of-court enforcement.' },
     { n: '62', es: 'La inscripción en el SEGM dura cinco años, renovable antes de vencer.', en: 'An SEGM entry lasts five years and can be renewed before it expires.' },
     { n: '70', es: 'Entre garantías sin posesión, cobra primero la que se inscribió primero; la inscrita va antes que la no inscrita.', en: 'Among non-possessory charges, the first recorded is paid first; a recorded charge ranks ahead of an unrecorded one.' },
+    { n: '104', es: 'Si la cosa se vende por más de lo que usted debía, el acreedor le devuelve lo que sobró en un día calendario como máximo.', en: 'If the item sells for more than you owed, the lender must return the surplus within one calendar day at most.', de: 'Bringt die Sache mehr ein, als Sie schuldeten, muss der Gläubiger den Rest innerhalb von höchstens einem Kalendertag zurückgeben.' },
     { n: '113', es: 'En la ejecución judicial, el deudor tiene tres días francos para oponerse, y solo puede alegar pago o prescripción.', en: 'In court enforcement the debtor has three clear days to object and may only plead payment or expiry.' },
   ],
   faq: [
@@ -136,6 +138,10 @@ module.exports = {
       q: { es: '¿Sigue existiendo la prenda agrícola sin desapoderamiento?', en: 'Does the non-possessory agricultural pledge still exist?' },
       a: { es: 'Ya no como figura aparte. La Ley 45-20 derogó esos artículos de la Ley 6186 y toda prenda se trata ahora como garantía mobiliaria. Las prendas firmadas antes siguen con las reglas de su tiempo, salvo acuerdo para pasarlas a la ley nueva.', en: 'Not as a separate figure. Law 45-20 repealed those articles of Law 6186 and every pledge is now treated as movable collateral. Pledges signed earlier keep their old rules, unless the parties agree to move them to the new law.' },
     },
+    {
+      q: { es: '¿Y si venden mi motor por más de lo que yo debía?', en: 'What if they sell my motorbike for more than I owed?', de: 'Was, wenn mein Motorrad mehr einbringt, als ich schuldete?' },
+      a: { es: 'Lo que sobra es suyo. Con el dinero de la venta se paga la deuda, y el acreedor tiene que devolverle el resto en un día calendario como máximo. Si no lo hace, puede tener que responder ante la justicia, hasta por la vía penal. Pida por escrito el precio de la venta y la cuenta de los gastos.', en: 'What is left over is yours. The money from the sale pays the debt, and the lender must return the rest to you within one calendar day at most. If they don’t, they may have to answer in court, even criminally. Ask in writing for the sale price and the list of costs.', de: 'Der Rest gehört Ihnen. Mit dem Erlös wird die Schuld bezahlt, und der Gläubiger muss Ihnen den Rest innerhalb von höchstens einem Kalendertag zurückgeben. Tut er das nicht, kann er vor Gericht haften, sogar strafrechtlich. Verlangen Sie schriftlich den Verkaufspreis und die Aufstellung der Kosten.' },
+    },
   ],
   services: ['garantia-mobiliaria', 'pagare', 'deudas', 'levantamiento-embargo', 'casas-empeno-prestamos', 'factoring', 'vehiculo-financiado', 'financiamiento-empresa'],
   related: ['ley-6186-fomento-agricola', 'ley-157-09-seguro-agropecuario', 'ley-488-08-mipymes', 'ley-183-02-monetaria-y-financiera'],
@@ -144,7 +150,9 @@ module.exports = {
     { name: 'Superintendencia de Bancos: Carta Circular SB núm. 002/23 sobre la implementación del SEGM (PDF)', url: 'https://www.sb.gob.do/media/pelcy15c/carta-circular-sb-num-002-23-implementacion-del-sistema-electronico-de-garantias-mobiliarias-segm-signed.pdf' },
     { name: 'DGII: Aviso sobre la publicidad de las garantías mobiliarias sobre vehículos de motor (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/avisosInformativos/Documents/2023/Aviso%2001-23.pdf' },
     { name: 'Acento: Vigencia, derogaciones y modificaciones de la Ley 45-20 (3 de marzo de 2020)', url: 'https://acento.com.do/opinion/vigencia-derogaciones-y-modificaciones-de-la-ley-45-20-sobre-garantias-mobiliarias-8789444.html' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2021, Ley 170-21 que suspende la aplicación de la Ley 45-20, G. O. 11031 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2021.pdf' },
+    { name: 'Presidencia de la República: Decreto 18-23, reglamento del SEGM (PDF)', url: 'https://presidencia.gob.do/sites/default/files/decree/2023-01/Decreto%2018-23.pdf' },
   ],
-  checked: '2026-12-20',
-  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf', fetched: '2026-12-20', ocr: false },
+  checked: '2026-12-23',
+  fulltext: { name: 'Superintendencia de Bancos', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2020, sin el cambio que la Ley 170-21 le hizo al artículo 51', en: 'original 2020 text, without the change Law 170-21 made to article 51', de: 'Originaltext von 2020, ohne die Änderung von Artikel 51 durch die Ley 170-21' }, ocr: false },
 };

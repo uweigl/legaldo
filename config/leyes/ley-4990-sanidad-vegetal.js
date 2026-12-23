@@ -6,7 +6,7 @@ module.exports = {
   short: { es: 'Ley de Sanidad Vegetal', en: 'Plant Health Law', de: 'Pflanzenschutzgesetz' },
   official: 'Ley núm. 4990 sobre Sanidad Vegetal',
   date: '1958-08-29',
-  gaceta: null,
+  gaceta: 'G. O. núm. 8281',
   status: {
     code: 'modificada',
     note: {
@@ -31,7 +31,7 @@ module.exports = {
   ],
   duties: [
     { es: 'Si ve una plaga rara en su finca, avise a la oficina de Agricultura de su zona antes de que se riegue.', en: 'If you see a strange pest on your farm, tell your local Agriculture office before it spreads.' },
-    { es: 'No traiga frutas ni plantas del extranjero a la libre: Agricultura puede prohibirlas y Cuarentena Vegetal revisa el equipaje.', en: 'Don’t bring fruit or plants from abroad freely: Agriculture can ban them and Plant Quarantine checks luggage.' },
+    { es: 'Si viene de viaje, declare si trae frutas, semillas, flores o matas. Para entrarlas hace falta permiso de Agricultura y certificado de sanidad.', en: 'When you travel in, declare any fruit, seeds, flowers or plants. Bringing them in needs an Agriculture permit and a health certificate.', de: 'Geben Sie bei der Einreise an, ob Sie Obst, Samen, Blumen oder Pflanzen mitbringen. Dafür brauchen Sie eine Erlaubnis des Landwirtschaftsministeriums und ein Gesundheitszeugnis.' },
     { es: 'Si hay cuarentena, no saque plantas, frutas ni tierra de la zona con plaga hacia una zona sana.', en: 'If there is a quarantine, don’t take plants, fruit or soil from the pest zone to a healthy one.' },
     { es: 'Para echar químicos en más de cien hectáreas en el campo, hace falta una evaluación de impacto ambiental.', en: 'Spraying chemicals over more than one hundred hectares in the countryside needs an environmental impact assessment.' },
   ],
@@ -71,6 +71,22 @@ module.exports = {
         en: 'Law 64-00 of 2000 already called for Law 4990 to be updated. Newer laws, such as Biodiversity Law 333-15, still cite it. In October 2026 a farmers\' association asked for a National Food and Plant Health System to coordinate the care of what is produced for the country and for export.\n\nUntil something new comes, the practical rule is the same: if you see an unusual pest on your farm, tell your local Agriculture office before it spreads.',
       },
     },
+    {
+      h: { es: 'Traer plantas, frutas o semillas de afuera', en: 'Bringing in plants, fruit or seeds', de: 'Pflanzen, Obst oder Samen einführen' },
+      p: {
+        es: 'La regla de la ley es corta: entrar plantas, frutas, semillas, flores o cualquier parte de una mata está prohibido, si no hay permiso. El permiso lo da Agricultura cuando ve que no hay peligro para las siembras de aquí.\n\nAl pedirlo hay que decir quién manda la planta y quién la recibe, de qué país viene, cuánto es, cuánto vale, por qué puerto entra y para qué es. Además, la planta tiene que traer un certificado de su país que diga que la revisaron y está sana.\n\nAduanas no la entrega hasta que un inspector de Sanidad Vegetal la revise.\n\nHay siembras con reglas más duras: caña, maíz, arroz, café, cacao, tabaco y plátano. Y los pinos y otras coníferas no pueden entrar; solo sus semillas, si vienen certificadas o se desinfectan al llegar.',
+        en: 'The rule is short: bringing in plants, fruit, seeds, flowers or any part of a plant is forbidden without a permit. Agriculture grants it when it sees no danger to crops here.\n\nThe request must say who sends the plant and who receives it, the country it comes from, how much, its value, the port of entry and what it is for. The plant must also carry a certificate from its country saying it was examined and is healthy.\n\nCustoms does not hand it over until a Plant Health inspector has checked it.\n\nSome crops have stricter rules: sugar cane, maize, rice, coffee, cocoa, tobacco and plantain. Pines and other conifers may not come in at all; only their seeds, if certified or disinfected on arrival.',
+        de: 'Die Regel ist kurz: Pflanzen, Obst, Samen, Blumen oder Pflanzenteile einzuführen ist ohne Erlaubnis verboten. Das Landwirtschaftsministerium erteilt sie, wenn es keine Gefahr für die Pflanzen hier sieht.\n\nIm Antrag steht, wer die Pflanze schickt und wer sie bekommt, aus welchem Land sie kommt, wie viel es ist, was sie wert ist, über welchen Hafen sie kommt und wofür sie ist. Außerdem braucht sie ein Zeugnis ihres Herkunftslandes, dass sie geprüft wurde und gesund ist.\n\nDer Zoll gibt sie erst heraus, wenn ein Inspektor für Pflanzengesundheit sie geprüft hat.\n\nFür manche Kulturen gelten strengere Regeln: Zuckerrohr, Mais, Reis, Kaffee, Kakao, Tabak und Kochbananen. Kiefern und andere Nadelbäume dürfen gar nicht herein; nur ihre Samen, wenn sie zertifiziert sind oder bei der Ankunft desinfiziert werden.',
+      },
+    },
+    {
+      h: { es: '¿Qué pasa si no se cumple?', en: 'What happens if you break the rules?', de: 'Was passiert bei einem Verstoß?' },
+      p: {
+        es: 'Lo que entra sin permiso se quita, se desinfecta y se quema.\n\nLa ley pone multa de RD$10 a RD$500 o prisión de uno a seis meses, o las dos cosas. El monto es el que escribió la ley en 1958.\n\nY si una planta tiene una plaga peligrosa, Agricultura puede ordenar que la destruyan o que la pongan en cuarentena. En ese caso la ley dice que el dueño no cobra nada por lo que pierde. Si solo hay que desinfectarla, el gasto lo paga quien la trajo.',
+        en: 'Whatever comes in without a permit is taken, disinfected and burned.\n\nThe law sets a fine of RD$10 to RD$500 or one to six months in prison, or both. That is the amount written in 1958.\n\nIf a plant has a dangerous pest, Agriculture can order it destroyed or quarantined. In that case the law says the owner is paid nothing for the loss. If it only needs disinfecting, whoever brought it in pays.',
+        de: 'Was ohne Erlaubnis hereinkommt, wird eingezogen, desinfiziert und verbrannt.\n\nDas Gesetz sieht eine Geldstrafe von RD$10 bis RD$500 oder ein bis sechs Monate Gefängnis vor, oder beides. So steht der Betrag seit 1958 im Gesetz.\n\nHat eine Pflanze einen gefährlichen Schädling, kann das Ministerium sie vernichten oder unter Quarantäne stellen lassen. Dann bekommt der Eigentümer laut Gesetz nichts für den Verlust. Muss sie nur desinfiziert werden, zahlt derjenige, der sie eingeführt hat.',
+      },
+    },
   ],
   story: {
     es: 'Doña Fefa tiene cuarenta matas de mango en Baní. Un técnico de Agricultura le puso unas trampas amarillas colgadas en las ramas y le pidió que no las quitara. El nieto quería usarlas de adorno para la Navidad. Doña Fefa le explicó que esas trampas cuentan las moscas de la fruta, y que si los números salen mal, el mango de todo Baní se queda sin vender afuera. El nieto colgó las bolas de Navidad en otra mata, y cuando el técnico volvió, encontró las trampas en su sitio y a doña Fefa con un café listo.',
@@ -93,6 +109,14 @@ module.exports = {
     es: 'En Baní dicen que la mosca de la fruta es la única visita que nadie quiere, aunque llegue con hambre y sin avisar, como el primo de la capital.',
     en: 'In Baní they say the fruit fly is the only visitor nobody wants, even if it turns up hungry and unannounced, like the cousin from the capital.',
   },
+  articles: [
+    { n: '1', es: 'Prohíbe importar plantas, frutos, semillas, bulbos, flores y cualquier parte de vegetales. El artículo 2 deja a Agricultura dar permisos.', en: 'Bans importing plants, fruit, seeds, bulbs, flowers and any plant part. Article 2 lets Agriculture grant permits.', de: 'Verbietet die Einfuhr von Pflanzen, Früchten, Samen, Zwiebeln, Blumen und Pflanzenteilen. Nach Artikel 2 kann das Ministerium Erlaubnisse erteilen.' },
+    { n: '4', es: 'Quien viaja a la República declara a la compañía de transporte si trae vegetales, y estos deben tener certificado de fumigación o de sanidad vegetal.', en: 'Travellers to the Republic declare to the carrier whether they bring plants, which must have a fumigation or plant health certificate.', de: 'Wer in die Republik reist, erklärt dem Transportunternehmen, ob er Pflanzen mitbringt; diese brauchen ein Begasungs- oder Pflanzengesundheitszeugnis.' },
+    { n: '11', es: 'Aduanas no entrega los vegetales hasta que Sanidad Vegetal los examine y dé su certificado.', en: 'Customs does not release plants until Plant Health examines them and issues its certificate.', de: 'Der Zoll gibt Pflanzen erst heraus, wenn die Pflanzengesundheit sie geprüft und bescheinigt hat.' },
+    { n: '18', es: 'Los vegetales entrados en violación a la ley se confiscan, se desinfectan y se incineran.', en: 'Plants brought in against the law are confiscated, disinfected and burned.', de: 'Gesetzwidrig eingeführte Pflanzen werden eingezogen, desinfiziert und verbrannt.' },
+    { n: '21', es: 'El material con una plaga peligrosa se destruye o se pone en cuarentena, sin indemnización para el dueño.', en: 'Material with a dangerous pest is destroyed or quarantined, with no compensation for the owner.', de: 'Material mit einem gefährlichen Schädling wird vernichtet oder unter Quarantäne gestellt, ohne Entschädigung für den Eigentümer.' },
+    { n: '22', es: 'Multa de RD$10 a RD$500 o prisión de uno a seis meses, o ambas.', en: 'Fine of RD$10 to RD$500 or one to six months in prison, or both.', de: 'Geldstrafe von RD$10 bis RD$500 oder ein bis sechs Monate Gefängnis, oder beides.' },
+  ],
   faq: [
     {
       q: { es: '¿La Ley 4990 de Sanidad Vegetal sigue vigente?', en: 'Is Plant Health Law 4990 still in force?' },
@@ -110,6 +134,14 @@ module.exports = {
       q: { es: '¿Quién regula los plaguicidas?', en: 'Who regulates pesticides?' },
       a: { es: 'La Ley 64-00 señala la Ley 311 de 1968 como la que regula la fabricación, importación, venta y almacenamiento de insecticidas, herbicidas y productos parecidos. Un abogado de Juris puede ayudar con el registro de un producto.', en: 'Law 64-00 points to Law 311 of 1968 as the one regulating the manufacture, import, sale and storage of insecticides, herbicides and similar products. A Juris lawyer can help register a product.' },
     },
+    {
+      q: { es: '¿Puedo traer frutas o semillas en la maleta?', en: 'Can I bring fruit or seeds in my suitcase?', de: 'Darf ich Obst oder Samen im Koffer mitbringen?' },
+      a: { es: 'Sin permiso de Agricultura, no. La ley prohíbe entrar frutas, semillas, flores y matas si no hay permiso, y pide declararlas. Lo que entra sin papeles se quita y se quema.', en: 'Not without an Agriculture permit. The law forbids bringing in fruit, seeds, flowers and plants without one, and requires you to declare them. What comes in without papers is taken and burned.', de: 'Ohne Erlaubnis des Landwirtschaftsministeriums nein. Das Gesetz verbietet, Obst, Samen, Blumen und Pflanzen ohne Erlaubnis einzuführen, und verlangt, dass Sie sie angeben. Was ohne Papiere kommt, wird eingezogen und verbrannt.' },
+    },
+    {
+      q: { es: '¿Me pagan si Agricultura destruye mis plantas por una plaga?', en: 'Am I paid if Agriculture destroys my plants because of a pest?', de: 'Bekomme ich Geld, wenn das Ministerium meine Pflanzen wegen eines Schädlings vernichtet?' },
+      a: { es: 'Según el artículo 21 de la Ley 4990, no: cuando el material tiene una plaga peligrosa y se ordena destruirlo o ponerlo en cuarentena, el dueño no tiene derecho a indemnización. Si usted tiene seguro agropecuario, revise si su póliza cubre plagas.', en: 'Under article 21 of Law 4990, no: when material has a dangerous pest and is ordered destroyed or quarantined, the owner has no right to compensation. If you have farm insurance, check whether your policy covers pests.', de: 'Nach Artikel 21 der Ley 4990 nein: Wird Material wegen eines gefährlichen Schädlings vernichtet oder unter Quarantäne gestellt, hat der Eigentümer keinen Anspruch auf Entschädigung. Haben Sie eine Agrarversicherung, prüfen Sie, ob Ihre Police Schädlinge deckt.' },
+    },
   ],
   services: ['agroquimicos-veterinarios', 'agro', 'fabrica-alimentos'],
   related: ['ley-64-00-medio-ambiente', 'ley-5879-reforma-agraria', 'ley-6186-fomento-agricola', 'ley-42-01-salud'],
@@ -121,7 +153,8 @@ module.exports = {
     { name: 'Acento: Agricultura refuerza controles fitosanitarios del mango (julio de 2026)', url: 'https://acento.com.do/actualidad/agricultura-refuerza-controles-fitosanitarios-tras-suspension-de-exportaciones-de-mango-hacia-estados-unidos-9722167.html' },
     { name: 'Acento: prohibición de frutas hospederas de la mosca oriental desde Florida (2015)', url: 'https://acento.com.do/economia/agricultura-prohibe-importaciones-frutas-y-vegetales-hospederos-de-plaga-provenienes-de-la-florida-8292010.html' },
     { name: 'Acento: productores piden un sistema nacional de sanidad e inocuidad (octubre de 2026)', url: 'https://acento.com.do/economia/adha-pide-cambios-estructurales-en-las-politicas-publicas-para-el-sector-agropecuario-9780749.html' },
+    { name: 'Biblioteca del Congreso Nacional: Ley núm. 4990 sobre Sanidad Vegetal, G. O. 8281 del 3 de septiembre de 1958 (Colección de Leyes de 1958, desde la página 775, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1958_Tomo1.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1958)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1958_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1958 (páginas 775–780 del tomo), sin las modificaciones posteriores', en: 'original 1958 text (pages 775–780 of the volume), without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 775 },
 };

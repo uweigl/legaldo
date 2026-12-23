@@ -126,6 +126,10 @@ module.exports = {
       q: { es: '¿Dónde se saca el certificado de no antecedentes penales?', en: 'Where do I get a criminal record certificate?' },
       a: { es: 'Lo emite el Ministerio Público, que por ley administra el registro de antecedentes penales.', en: 'It is issued by the prosecution service, which by law runs the criminal record register.' },
     },
+    {
+      q: { es: '¿Qué hago si el fiscal archiva mi caso?', en: 'What can I do if the prosecutor closes my case?', de: 'Was kann ich tun, wenn der Staatsanwalt meinen Fall einstellt?' },
+      a: { es: 'Tiene cinco días para objetarlo ante el juez y pedir que se investigue más. El juez hace una audiencia y puede confirmar o revocar el archivo (artículo 287 del Código Procesal Penal, Ley 97-25). Para que le avisen, pida al poner la denuncia que le informen.', en: 'You have five days to object before the judge and ask for further investigation. The judge holds a hearing and can uphold or overturn the closure (article 287 of the Criminal Procedure Code, Law 97-25). To be told, ask to be kept informed when you report the crime.', de: 'Sie haben fünf Tage, um beim Richter Einspruch zu erheben und weitere Ermittlungen zu verlangen. Der Richter hält eine Anhörung ab und kann die Einstellung bestätigen oder aufheben (Artikel 287 der Strafprozessordnung, Ley 97-25). Damit man Sie benachrichtigt, bitten Sie schon bei der Anzeige darum.' },
+    },
   ],
   services: ['querella', 'victimas', 'querella-archivada', 'antecedentes', 'retiro-ficha'],
   related: ['ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'ley-277-04-defensa-publica', 'ley-590-16-policia', 'constitucion-dominicana'],

@@ -45,10 +45,11 @@ module.exports = {
       },
     },
     {
-      h: { es: '¿Qué está prohibido con las medicinas?', en: 'What is banned with medicines?' },
+      h: { es: '¿Qué está prohibido con las medicinas?', en: 'What is banned with medicines?', de: 'Was ist bei Medikamenten verboten?' },
       p: {
-        es: 'Con las medicinas la ley es más dura. Es comercio ilícito vender medicinas falsas, adulteradas, de contrabando, vencidas o con la etiqueta cambiada. También vender muestras médicas. Y fabricarlas o repartirlas sin autorización.\n\nVender por internet o por las redes no cambia nada. Si no hay permiso, es el mismo delito.\n\nLas penas pueden llegar a diez años de prisión. El nuevo Código Penal también castiga a quien vende medicinas, comida o bebida adulterada.\n\nPara cuidarse, compre en una farmacia y pida su factura. Mire la fecha y que la caja no esté abierta. Si algo le hizo daño, busque atención médica primero y guarde el envase: es su prueba.',
-        en: 'With medicines the law is tougher. It is illicit trade to sell medicines that are fake, adulterated, smuggled, expired or relabelled. So is selling medical samples. And making or distributing them without authorisation.\n\nSelling online or on social media changes nothing. Without a permit, it is the same offence.\n\nPenalties can reach ten years in prison. The new Penal Code also punishes anyone who sells adulterated medicine, food or drink.\n\nTo protect yourself, buy at a pharmacy and ask for your invoice. Check the date and that the box has not been opened. If something harmed you, get medical care first and keep the packaging: it is your evidence.',
+        es: 'Con las medicinas la ley es más dura. Es comercio ilícito vender medicinas falsas, adulteradas, de contrabando, vencidas o con la etiqueta cambiada. También vender muestras médicas. Y fabricarlas o repartirlas sin autorización.\n\nVender por internet o por las redes no cambia nada. Si no hay permiso, es el mismo delito.\n\nLas penas de esta ley pueden llegar a diez años de prisión. Desde agosto de 2026, el nuevo Código Penal también castiga a quien fabrica o vende medicinas, comida o bebida adulterada: cinco a diez años, multa y cierre del local. Si alguien muere o queda con un daño permanente, son diez a veinte años.\n\nPara cuidarse, compre en una farmacia y pida su factura. Mire la fecha y que la caja no esté abierta. Si algo le hizo daño, busque atención médica primero y guarde el envase: es su prueba.',
+        en: 'With medicines the law is tougher. It is illicit trade to sell medicines that are fake, adulterated, smuggled, expired or relabelled. So is selling medical samples. And making or distributing them without authorisation.\n\nSelling online or on social media changes nothing. Without a permit, it is the same offence.\n\nPenalties under this law can reach ten years in prison. Since August 2026 the new Penal Code also punishes anyone who makes or sells adulterated medicine, food or drink: five to ten years, a fine and closure of the premises. If someone dies or is left with permanent harm, it is ten to twenty years.\n\nTo protect yourself, buy at a pharmacy and ask for your invoice. Check the date and that the box has not been opened. If something harmed you, get medical care first and keep the packaging: it is your evidence.',
+        de: 'Bei Medikamenten ist das Gesetz strenger. Verboten ist der Verkauf gefälschter, gepanschter, geschmuggelter, abgelaufener oder umetikettierter Medikamente. Ebenso der Verkauf von Ärztemustern. Und die Herstellung oder Verteilung ohne Genehmigung.\n\nDer Verkauf im Internet oder in sozialen Netzwerken ändert nichts. Ohne Genehmigung ist es dieselbe Straftat.\n\nDie Strafen dieses Gesetzes können zehn Jahre Haft erreichen. Seit August 2026 bestraft auch das neue Strafgesetzbuch, wer gepanschte Medikamente, Lebensmittel oder Getränke herstellt oder verkauft: fünf bis zehn Jahre, Geldstrafe und Schließung des Betriebs. Stirbt jemand oder bleibt ein dauerhafter Schaden, sind es zehn bis zwanzig Jahre.\n\nZum Schutz: Kaufen Sie in einer Apotheke und verlangen Sie eine Rechnung. Prüfen Sie das Datum und ob die Packung ungeöffnet ist. Hat Ihnen etwas geschadet, gehen Sie zuerst zum Arzt und bewahren Sie die Packung auf: Sie ist Ihr Beweis.',
       },
     },
     {
@@ -104,6 +105,7 @@ module.exports = {
     { n: '35', es: 'Da 24 horas laborales para mostrar los papeles de la mercancía.', en: 'Gives 24 working hours to show the papers for the goods.' },
     { n: '39', es: 'Protege al consumidor final de combustible que tiene su factura.', en: 'Protects the end buyer of fuel who has an invoice.' },
     { n: '48', es: 'Deja que toda persona denuncie y presente querella.', en: 'Lets anyone report and file a complaint.' },
+    { n: '162', ley: 'ley-74-25-codigo-penal', es: 'Código Penal: fabricar o vender medicinas, comida o bebida adulterada lleva de cinco a diez años de prisión, multa y cierre; si alguien muere, de diez a veinte.', en: 'Penal Code: making or selling adulterated medicine, food or drink carries five to ten years in prison, a fine and closure; if someone dies, ten to twenty.', de: 'Strafgesetzbuch: Auf Herstellung oder Verkauf gepanschter Medikamente, Lebensmittel oder Getränke stehen fünf bis zehn Jahre Haft, Geldstrafe und Schließung; stirbt jemand, zehn bis zwanzig Jahre.' },
   ],
   faq: [
     {
@@ -126,13 +128,18 @@ module.exports = {
       q: { es: '¿Cuánto tiempo tienen para perseguir estos delitos?', en: 'How long do they have to prosecute these offences?' },
       a: { es: 'La Ley 17-19 dice que los delitos prescriben a los tres años. Prescribir es que se vence el tiempo para perseguirlos. Las faltas administrativas siguen la Ley 107-13.', en: 'Law 17-19 says the offences expire after three years, meaning the time to prosecute them runs out. Administrative breaches follow Law 107-13.' },
     },
+    {
+      q: { es: '¿Qué pena tiene vender alcohol adulterado?', en: 'What is the penalty for selling adulterated alcohol?', de: 'Welche Strafe steht auf den Verkauf von gepanschtem Alkohol?' },
+      a: { es: 'El artículo 162 del Código Penal, en vigor desde agosto de 2026, pone cinco a diez años de prisión, multa de diez a veinte salarios mínimos del sector público y el cierre del local. Si alguien muere o queda con un daño permanente, son diez a veinte años.', en: 'Article 162 of the Penal Code, in force since August 2026, sets five to ten years in prison, a fine of ten to twenty public-sector minimum wages and closure of the premises. If someone dies or is left with permanent harm, it is ten to twenty years.', de: 'Artikel 162 des Strafgesetzbuchs, seit August 2026 in Kraft, sieht fünf bis zehn Jahre Haft, eine Geldstrafe von zehn bis zwanzig Mindestlöhnen des öffentlichen Sektors und die Schließung des Betriebs vor. Stirbt jemand oder bleibt ein dauerhafter Schaden, sind es zehn bis zwanzig Jahre.' },
+    },
   ],
   services: ['mercancia-retenida', 'defensa-proconsumidor', 'alcohol-tabaco', 'defensa-penal'],
-  related: ['ley-168-21-aduanas', 'ley-358-05-proteccion-al-consumidor', 'ley-42-01-salud', 'ley-112-00-impuesto-a-los-combustibles', 'ley-74-25-codigo-penal'],
+  related: ['ley-168-21-aduanas', 'ley-358-05-proteccion-al-consumidor', 'ley-42-01-salud', 'ley-112-00-impuesto-a-los-combustibles', 'ley-340-22-extincion-de-dominio', 'ley-74-25-codigo-penal'],
   sources: [
     { name: 'MICM, Ley núm. 17-19, G. O. núm. 10934 del 28 de febrero de 2019', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/LEY_17-19_.pdf' },
     { name: 'MICM, Decreto núm. 405-22, Reglamento de aplicación de la Ley núm. 17-19', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/2022/decretos/Decreto_405-22._Reglamento_de_aplicacion_de_la_Ley_No._17-19.pdf' },
     { name: 'DGII, lista de leyes tributarias (la 17-19 entre las de alcoholes y tabaco)', url: 'https://dgii.gov.do/legislacion/leyesTributarias' },
+    { name: 'Gaceta Oficial núm. 11257, edición especial: Código Penal (Ley 74-25) con las modificaciones de la Ley 44-26 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
   checked: '2026-12-23',
   fulltext: {

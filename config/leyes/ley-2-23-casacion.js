@@ -130,6 +130,10 @@ module.exports = {
       q: { es: '¿Se puede recurrir una sentencia de la Suprema Corte en casación?', en: 'Can a Supreme Court cassation ruling be challenged?' },
       a: { es: 'No cabe oposición. Las decisiones que ponen fin al proceso solo pueden ir en revisión constitucional ante el Tribunal Constitucional, y se puede pedir corregir un error puramente material.', en: 'No opposition is allowed. Decisions ending the case can only go to constitutional review before the Constitutional Court, and a purely clerical error can be corrected.' },
     },
+    {
+      q: { es: '¿Me pueden multar por recurrir en casación sin razón?', en: 'Can I be fined for a baseless cassation appeal?', de: 'Kann ich für eine grundlose Kassation bestraft werden?' },
+      a: { es: 'Sí, si el recurso es abusivo o de mala fe. La multa puede llegar a diez salarios mínimos del sector privado. Además, le pueden mandar a pagar a la otra parte entre diez y cincuenta salarios mínimos. El castigo también puede caerle al abogado que llevó el recurso (artículo 56).', en: 'Yes, if the appeal is abusive or in bad faith. The fine can reach ten private-sector minimum wages. You can also be ordered to pay the other side between ten and fifty minimum wages. It can fall on the lawyer too (article 56).', de: 'Ja, wenn sie missbräuchlich oder böswillig ist. Die Geldstrafe kann bis zu zehn Mindestlöhne des Privatsektors betragen. Außerdem kann das Gericht Sie verpflichten, der Gegenseite zehn bis fünfzig Mindestlöhne zu zahlen. Es kann auch den Anwalt treffen (Artikel 56).' },
+    },
   ],
   services: ['apelacion', 'demanda-civil', 'demanda-laboral'],
   related: ['codigo-de-procedimiento-civil', 'ley-821-organizacion-judicial', 'ley-137-11-tribunal-constitucional', 'ley-16-92-codigo-de-trabajo', 'ley-97-25-codigo-procesal-penal'],
@@ -138,6 +142,6 @@ module.exports = {
     { name: 'Constitución de la República Dominicana 2024, artículos 149 y 154 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
     { name: 'Gaceta Oficial núm. 11221: Ley núm. 97-25, Código Procesal Penal, artículos 441 a 444 (casación penal) (PDF)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley.2_23_Casacion_nueva.pdf', fetched: '2026-12-20', ocr: false },
 };

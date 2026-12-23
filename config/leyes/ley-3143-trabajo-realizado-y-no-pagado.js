@@ -1,7 +1,5 @@
 // Ley núm. 3143 sobre Trabajo Realizado y No Pagado (y trabajo pagado y no realizado), de 1951. Sources at the end.
-// No official copy of the promulgated text was found online: the Senate's archive holds the bill and the letter that
-// reports its promulgation, so the page explains the law from those records and from the laws that took up its rules
-// (Código de Trabajo art. 211, Código Procesal Penal art. 32, Código Penal art. 388).
+// The official text is a scan (Colección de Leyes, 1951, BCN): read by OCR, hidden until someone checks it against the scan.
 module.exports = {
   id: 'ley-3143-trabajo-realizado-y-no-pagado',
   number: '3143',
@@ -9,7 +7,7 @@ module.exports = {
   short: { es: 'Ley de Trabajo Realizado y No Pagado', en: 'Law on Work Done and Not Paid', de: 'Gesetz über geleistete und nicht bezahlte Arbeit' },
   official: 'Ley núm. 3143 sobre Trabajo Realizado y No Pagado',
   date: '1951-12-11',
-  gaceta: null,
+  gaceta: 'G. O. núm. 7363',
   status: {
     code: 'modificada',
     note: {
@@ -50,22 +48,22 @@ module.exports = {
     {
       h: { es: 'Si usted trabajó y no le pagaron', en: 'If you worked and were not paid' },
       p: {
-        es: 'El artículo 211 del Código de Trabajo, que recogió la regla de esta ley, dice que quien contrata trabajadores y no les paga en la fecha acordada, o al terminar la obra o el servicio, comete fraude.\n\nLa ley no pide que usted pruebe la mala intención con otras cosas: basta que no le hayan pagado en la fecha. Si el que no paga es una empresa, la pena se aplica a sus administradores, gerentes o representantes.\n\nGuarde todo lo que pruebe que usted trabajó: fotos de la obra, mensajes, nombres de compañeros y cualquier papel con el precio o la fecha de pago.',
-        en: 'Article 211 of the Labour Code, which took up this law’s rule, says that whoever hires workers and does not pay them on the agreed date, or when the work or service ends, commits fraud.\n\nThe law does not ask you to prove bad intent in other ways: not being paid on the date is enough. If the one not paying is a company, the penalty falls on its administrators, managers or representatives.\n\nKeep anything that proves you worked: photos of the job, messages, names of co-workers and any paper with the price or the payment date.',
+        es: 'El artículo 211 del Código de Trabajo, que recogió la regla de esta ley, dice que quien contrata trabajadores y no les paga en la fecha acordada, o al terminar la obra o el servicio, comete fraude.\n\nLa ley no pide que usted pruebe la mala intención con otras cosas: basta que no le hayan pagado en la fecha. Si el que no paga es una empresa, la pena se aplica a sus administradores, gerentes o representantes.\n\nEl artículo 3 de esta ley deja dos excepciones: una fuerza mayor comprobada, y que quien contrató no haya cobrado todavía la obra. El artículo 211 del Código de Trabajo, que es más nuevo, no pone esas excepciones para los trabajadores.\n\nGuarde todo lo que pruebe que usted trabajó: fotos de la obra, mensajes, nombres de compañeros y cualquier papel con el precio o la fecha de pago.',
+        en: 'Article 211 of the Labour Code, which took up this law’s rule, says that whoever hires workers and does not pay them on the agreed date, or when the work or service ends, commits fraud.\n\nThe law does not ask you to prove bad intent in other ways: not being paid on the date is enough. If the one not paying is a company, the penalty falls on its administrators, managers or representatives.\n\nArticle 3 of this law leaves two exceptions: proven force majeure, and that the person who hired you has not yet been paid for the job. Article 211 of the Labour Code, which is newer, does not include those exceptions for workers.\n\nKeep anything that proves you worked: photos of the job, messages, names of co-workers and any paper with the price or the payment date.',
       },
     },
     {
       h: { es: 'Primero, la citación del fiscal', en: 'First, the prosecutor’s summons' },
       p: {
-        es: 'Antes de un juicio hay un paso que suele resolver muchos casos: la puesta en mora. Es un aviso formal para que la persona cumpla.\n\nUsted va a la fiscalía (el Procurador Fiscal) del lugar. El fiscal cita a las dos partes, escucha lo que dicen y lo escribe en un acta. Luego le da a la persona en falta un plazo de no menos de cinco ni más de quince días para pagar o cumplir.\n\nSi esa persona no va a la citación, o va pero no cumple en el plazo, empieza la acción penal, es decir, el caso sigue ante el juez penal.',
-        en: 'Before any trial there is a step that often settles cases: the formal notice (puesta en mora). It is an official warning to comply.\n\nYou go to the local prosecutor’s office (Procurador Fiscal). The prosecutor summons both sides, listens and writes it down in a record. Then the person at fault gets no less than five and no more than fifteen days to pay or comply.\n\nIf that person does not come to the summons, or comes but does not comply in time, the criminal case begins, meaning it goes before the criminal judge.',
+        es: 'Antes de un juicio hay un paso que suele resolver muchos casos: la puesta en mora. Es un aviso formal para que la persona cumpla.\n\nUsted va a la fiscalía (el Procurador Fiscal) del lugar donde pasó el hecho, o del lugar donde vive la persona en falta. El fiscal cita a las dos partes, escucha lo que dicen y lo escribe en un acta. Luego le da a la persona en falta un plazo de no menos de cinco ni más de quince días para pagar o cumplir.\n\nSi esa persona no va a la citación, o va pero no cumple en el plazo, empieza la acción penal, es decir, el caso sigue ante el juez penal.',
+        en: 'Before any trial there is a step that often settles cases: the formal notice (puesta en mora). It is an official warning to comply.\n\nYou go to the prosecutor’s office (Procurador Fiscal) of the place where it happened, or of the place where the person at fault lives. The prosecutor summons both sides, listens and writes it down in a record. Then the person at fault gets no less than five and no more than fifteen days to pay or comply.\n\nIf that person does not come to the summons, or comes but does not comply in time, the criminal case begins, meaning it goes before the criminal judge.',
       },
     },
     {
       h: { es: 'Si usted pagó y no le hicieron el trabajo', en: 'If you paid and the job was never done' },
       p: {
-        es: 'El otro lado de la ley es para quien paga. Si usted le dio dinero, un adelanto o los materiales a un maestro, un técnico o un taller, y no le hizo el trabajo en el tiempo acordado o en el que hacía falta, eso también se castiga como fraude.\n\nEl proyecto de 1951 decía que eso no aplica cuando hubo fuerza mayor comprobada, como un desastre que nadie podía evitar.\n\nEl nuevo Código Procesal Penal nombra los dos casos, el trabajo pagado y no realizado y el trabajo realizado y no pagado, entre los hechos que necesitan la denuncia o querella de la víctima para perseguirse.',
-        en: 'The other side of the law is for whoever pays. If you gave money, an advance or the materials to a builder, a technician or a workshop, and the job was not done in the agreed time or the time it needed, that too is punished as fraud.\n\nThe 1951 bill said this does not apply when there was proven force majeure, such as a disaster nobody could avoid.\n\nThe new Criminal Procedure Code names both cases, work paid and not done and work done and not paid, among the acts that need the victim’s complaint to be prosecuted.',
+        es: 'El otro lado de la ley es para quien paga. Si usted le dio dinero, un adelanto o los materiales a un maestro, un técnico o un taller, y no le hizo el trabajo en el tiempo acordado o en el que hacía falta, eso también se castiga como fraude.\n\nLa ley dice que eso no aplica cuando hubo fuerza mayor comprobada, como un desastre que nadie podía evitar.\n\nEl nuevo Código Procesal Penal nombra los dos casos, el trabajo pagado y no realizado y el trabajo realizado y no pagado, entre los hechos que necesitan la denuncia o querella de la víctima para perseguirse.',
+        en: 'The other side of the law is for whoever pays. If you gave money, an advance or the materials to a builder, a technician or a workshop, and the job was not done in the agreed time or the time it needed, that too is punished as fraud.\n\nThe law says this does not apply when there was proven force majeure, such as a disaster nobody could avoid.\n\nThe new Criminal Procedure Code names both cases, work paid and not done and work done and not paid, among the acts that need the victim’s complaint to be prosecuted.',
       },
     },
     {
@@ -101,6 +99,10 @@ module.exports = {
   ],
   joke: null,
   articles: [
+    { n: '1', es: 'Quien cobra o recibe materiales para un trabajo y no lo hace a tiempo comete fraude, y además debe devolver lo recibido y pagar los daños que correspondan.', en: 'Whoever is paid or given materials for a job and does not do it in time commits fraud, and must also return what was received and pay any damages due.', de: 'Wer für eine Arbeit Geld oder Material erhält und sie nicht rechtzeitig ausführt, begeht Betrug und muss außerdem das Erhaltene zurückgeben und den geschuldeten Schadenersatz zahlen.' },
+    { n: '2', es: 'También es fraude contratar trabajadores y no pagarles después de haber cobrado la obra.', en: 'It is also fraud to hire workers and not pay them after being paid for the job.', de: 'Betrug ist es auch, Arbeiter einzustellen und sie nicht zu bezahlen, nachdem man das Geld für den Bau erhalten hat.' },
+    { n: '3', es: 'No hay fraude si se prueba una fuerza mayor, o si no haber cobrado la obra impidió cumplir a tiempo.', en: 'There is no fraud if force majeure is proven, or if not having been paid for the job prevented timely compliance.', de: 'Kein Betrug liegt vor, wenn höhere Gewalt nachgewiesen ist oder wenn die fehlende Bezahlung des Baus die rechtzeitige Erfüllung verhindert hat.' },
+    { n: '7', es: 'El caso va ante la fiscalía y el tribunal del lugar donde pasó el hecho, o del lugar donde vive la persona en falta.', en: 'The case goes to the prosecutor and court of the place where it happened, or where the person at fault lives.', de: 'Zuständig sind Staatsanwaltschaft und Gericht des Ortes, an dem es geschah, oder des Wohnorts der säumigen Person.' },
     { n: '211', ley: 'ley-16-92-codigo-de-trabajo', es: 'Quien contrata trabajadores y no les paga en la fecha o al terminar la obra comete fraude; el fiscal da de cinco a quince días para cumplir antes de la acción penal.', en: 'Whoever hires workers and does not pay them on the date or when the work ends commits fraud; the prosecutor gives five to fifteen days to comply before criminal action.' },
     { n: '733', ley: 'ley-16-92-codigo-de-trabajo', es: 'El Código de Trabajo modifica, en lo necesario, varias leyes anteriores, entre ellas la Ley 3143 del 11 de diciembre de 1951.', en: 'The Labour Code amends, where needed, several earlier laws, among them Law 3143 of 11 December 1951.' },
     { n: '32', ley: 'ley-97-25-codigo-procesal-penal', es: 'El trabajo pagado y no realizado y el trabajo realizado y no pagado se persiguen a instancia privada: hace falta la denuncia o querella de la víctima.', en: 'Work paid and not done and work done and not paid are prosecuted at the victim’s request: the victim’s complaint is needed.' },
@@ -109,7 +111,7 @@ module.exports = {
   faq: [
     {
       q: { es: '¿Qué hago si hice un trabajo y no me pagan?', en: 'What do I do if I did a job and am not paid?' },
-      a: { es: 'Junte las pruebas (fotos, mensajes, testigos, el precio acordado) y vaya a la fiscalía del lugar donde se hizo el trabajo o donde vive la persona. El fiscal la cita y le da de cinco a quince días para pagar. Si no cumple, el caso sigue por la vía penal. Si usted era empleado, también tiene derechos del Código de Trabajo.', en: 'Gather proof (photos, messages, witnesses, the agreed price) and go to the prosecutor’s office where the work was done or where the person lives. The prosecutor summons them and gives five to fifteen days to pay. If they don’t, the case goes on as a criminal case. If you were an employee, you also have Labour Code rights.' },
+      a: { es: 'Junte las pruebas (fotos, mensajes, testigos, el precio acordado) y vaya a la fiscalía del lugar donde pasó el hecho o donde vive la persona. El fiscal la cita y le da de cinco a quince días para pagar. Si no cumple, el caso sigue por la vía penal. Si usted era empleado, también tiene derechos del Código de Trabajo.', en: 'Gather proof (photos, messages, witnesses, the agreed price) and go to the prosecutor’s office where it happened or where the person lives. The prosecutor summons them and gives five to fifteen days to pay. If they don’t, the case goes on as a criminal case. If you were an employee, you also have Labour Code rights.' },
     },
     {
       q: { es: '¿Puedo denunciar a un maestro de obra que cobró y no terminó?', en: 'Can I report a builder who took the money and didn’t finish?' },
@@ -127,10 +129,12 @@ module.exports = {
   services: ['salarios-atrasados', 'querella', 'cobro', 'construccion'],
   related: ['ley-16-92-codigo-de-trabajo', 'ley-97-25-codigo-procesal-penal', 'ley-74-25-codigo-penal', 'ley-6-86-fondo-trabajadores-de-la-construccion'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Colección de Leyes, Decretos y Resoluciones, 1951, tomo 1, Ley núm. 3143, G. O. núm. 7363 (páginas 582–584 del libro, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1951_Tomo1.pdf' },
     { name: 'Senado de la República, Memoria Histórica: expediente de la Ley 3143 (mensaje del Poder Ejecutivo, proyecto de ley y aviso de promulgación del 12 de diciembre de 1951)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/bd6cfe41-0907-4ce9-b25a-ac3e300c016b/download' },
     { name: 'Ministerio de Trabajo: Código de Trabajo, Ley 16-92, artículos 211 y 733 (PDF)', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Código Procesal Penal, Ley 97-25, G. O. 11221, artículos 32 y 34 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Código Penal, Ley 74-25 con las modificaciones de la Ley 44-26, G. O. 11257, artículos 388, 391 y 392 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1951)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1951_Tomo1.pdf', fetched: '2026-12-23', edition: { es: 'texto original de 1951 (páginas 582–584 del libro), sin las modificaciones posteriores', en: 'original 1951 text (pages 582–584 of the book), without later changes' }, ocr: true, page: 585 },
 };

@@ -8,10 +8,11 @@ module.exports = {
   date: '2016-08-02',
   gaceta: 'G. O. núm. 10854',
   status: {
-    code: 'vigente',
+    code: 'modificada',
     note: {
-      es: 'Sustituyó a la Ley 36 de 1965 sobre Comercio, Porte y Tenencia de Armas. El Ministerio de Interior y Policía la aplica y la desarrolla con resoluciones.',
-      en: 'It replaced Law 36 of 1965 on the Trade, Carrying and Possession of Weapons. The Ministry of the Interior and Police applies it and develops it through resolutions.',
+      es: 'Sustituyó a la Ley 36 de 1965. El nuevo Código Penal (Ley 74-25, artículo 391) derogó su artículo 81, sobre los tiros al aire: ahora los castiga el artículo 161 del código. Lo demás sigue vigente. El Ministerio de Interior y Policía la aplica y la desarrolla con resoluciones.',
+      en: 'It replaced Law 36 of 1965. The new Penal Code (Law 74-25, article 391) repealed its article 81 on shots into the air: article 161 of the code now punishes them. The rest is still in force. The Ministry of the Interior and Police applies it and develops it through resolutions.',
+      de: 'Es ersetzte die Ley 36 von 1965. Das neue Strafgesetzbuch (Ley 74-25, Artikel 391) hat Artikel 81 über Schüsse in die Luft aufgehoben: Sie werden jetzt nach Artikel 161 des Strafgesetzbuchs bestraft. Der Rest gilt weiter. Das Ministerium für Inneres und Polizei wendet das Gesetz an und ergänzt es durch Resolutionen.',
     },
   },
   topic: 'justicia',
@@ -35,7 +36,7 @@ module.exports = {
     { es: 'La licencia dura un año. Si la renueva tarde, paga un recargo del tres por ciento por mes.', en: 'The licence lasts one year. If you renew late, you pay a three percent surcharge per month.' },
     { es: 'Si tiene licencia, guarde el arma en lugar seguro, pórtela escondida y no la lleve a sitios donde se bebe alcohol.', en: 'If you have a licence, keep the gun safe, carry it hidden and don’t take it where alcohol is served.' },
     { es: 'Si se le pierde o se la roban, avise en setenta y dos horas al MIP, la fiscalía o la Policía.', en: 'If it is lost or stolen, report it within seventy-two hours to the MIP, the prosecutor or the Police.' },
-    { es: 'No enseñe el arma en la calle ni tire tiros al aire: se castiga aunque tenga licencia.', en: 'Don’t show your gun in the street or fire into the air: it is punished even if you have a licence.' },
+    { es: 'No enseñe el arma en la calle ni tire tiros al aire. Cada cosa lleva de seis meses a un año de prisión, aunque tenga licencia.', en: 'Don’t show your gun in the street or fire into the air. Each carries six months to a year in prison, even with a licence.', de: 'Zeigen Sie die Waffe nicht auf der Straße und schießen Sie nicht in die Luft. Auf beides stehen sechs Monate bis ein Jahr Haft, auch mit Waffenschein.' },
   ],
   parts: [
     {
@@ -67,10 +68,19 @@ module.exports = {
       },
     },
     {
-      h: { es: '¿Qué pasa si tengo o porto un arma sin licencia?', en: 'What if I keep or carry a gun without a licence?' },
+      h: { es: '¿Qué pasa si tengo o porto un arma sin licencia?', en: 'What if I keep or carry a gun without a licence?', de: 'Was droht, wenn ich eine Waffe ohne Waffenschein habe oder trage?' },
       p: {
-        es: 'Tener en casa o llevar encima un arma de fuego de uso civil sin licencia es delito. La ley lo castiga con tres a cinco años de privación de libertad, el decomiso del arma (se la quitan para siempre) y una multa de veinticinco a cincuenta salarios mínimos del sector público. Para municiones y otros materiales la pena es de seis meses a dos años.\n\nSi se usa un arma ilegal para robar, herir, secuestrar o matar, las penas suben mucho, hasta treinta o cuarenta años. Exhibir un arma en la vía pública se castiga con seis meses a un año y el decomiso del arma. Los tiros al aire pueden costar la licencia.',
-        en: 'Keeping at home or carrying a civilian-use firearm without a licence is a crime. The law punishes it with three to five years’ deprivation of liberty, confiscation of the gun (taken for good) and a fine of twenty-five to fifty public-sector minimum wages. For ammunition and other materials the penalty is six months to two years.\n\nIf an illegal gun is used to rob, wound, kidnap or kill, penalties rise sharply, up to thirty or forty years. Displaying a gun on a public road is punished with six months to one year and confiscation of the gun. Shots into the air can cost the licence.',
+        es: 'Tener en casa o llevar encima un arma de fuego de uso civil sin licencia es delito. La ley lo castiga con tres a cinco años de privación de libertad, el decomiso del arma (se la quitan para siempre) y una multa de veinticinco a cincuenta salarios mínimos del sector público. Para municiones y otros materiales la pena es de seis meses a dos años.\n\nSi se usa un arma ilegal para robar, herir, secuestrar o matar, las penas suben mucho, hasta treinta o cuarenta años. Exhibir un arma en la vía pública se castiga con seis meses a un año y el decomiso del arma.',
+        en: 'Keeping at home or carrying a civilian-use firearm without a licence is a crime. The law punishes it with three to five years’ deprivation of liberty, confiscation of the gun (taken for good) and a fine of twenty-five to fifty public-sector minimum wages. For ammunition and other materials the penalty is six months to two years.\n\nIf an illegal gun is used to rob, wound, kidnap or kill, penalties rise sharply, up to thirty or forty years. Displaying a gun on a public road is punished with six months to one year and confiscation of the gun.',
+        de: 'Eine zivile Schusswaffe ohne Waffenschein zu Hause zu haben oder zu tragen ist strafbar. Das Gesetz sieht drei bis fünf Jahre Haft vor, die Einziehung der Waffe (sie wird endgültig weggenommen) und eine Geldstrafe von fünfundzwanzig bis fünfzig Mindestlöhnen des öffentlichen Sektors. Für Munition und anderes Material sind es sechs Monate bis zwei Jahre.\n\nWird eine illegale Waffe benutzt, um zu rauben, zu verletzen, zu entführen oder zu töten, steigen die Strafen stark, bis auf dreißig oder vierzig Jahre. Wer eine Waffe auf öffentlichen Straßen zur Schau stellt, dem drohen sechs Monate bis ein Jahr Haft und die Einziehung der Waffe.',
+      },
+    },
+    {
+      h: { es: '¿Y los tiros al aire?', en: 'What about shots into the air?', de: 'Und Schüsse in die Luft?' },
+      p: {
+        es: 'Un tiro al aire baja en alguna parte. Desde agosto de 2026 lo castiga el nuevo Código Penal, en su artículo 161, que habla de disparos imprudentes o sin justificación. Tener licencia no lo libra.\n\nSi nadie sale herido, son seis meses a un año de prisión y multa. Si hay un herido, la pena sube a dos a cinco años. Si alguien muere, son cinco a diez años.\n\nEl juez puede quitarle además la licencia del arma, por un tiempo o para siempre.',
+        en: 'A shot into the air comes down somewhere. Since August 2026 the new Penal Code punishes it, in article 161, which covers reckless or unjustified shots. Having a licence does not excuse you.\n\nIf nobody is hurt, it is six months to a year in prison and a fine. If someone is injured, the penalty rises to two to five years. If someone dies, it is five to ten years.\n\nThe judge can also take away your gun licence, for a time or for good.',
+        de: 'Ein Schuss in die Luft kommt irgendwo wieder herunter. Seit August 2026 bestraft ihn das neue Strafgesetzbuch in Artikel 161, der leichtsinnige oder grundlose Schüsse erfasst. Ein Waffenschein schützt davor nicht.\n\nWird niemand verletzt, drohen sechs Monate bis ein Jahr Haft und eine Geldstrafe. Bei Verletzten sind es zwei bis fünf Jahre. Stirbt jemand, sind es fünf bis zehn Jahre.\n\nDer Richter kann Ihnen außerdem den Waffenschein entziehen, auf Zeit oder für immer.',
       },
     },
     {
@@ -88,6 +98,7 @@ module.exports = {
   history: [
     { year: '1965', es: 'La Ley 36 pone las reglas sobre el comercio, el porte y la tenencia de armas.', en: 'Law 36 sets the rules on the trade, carrying and possession of weapons.' },
     { year: '2016', es: 'Se promulga la Ley 631-16, el 2 de agosto, y sustituye a la Ley 36. Su meta es prevenir el uso de armas por la población y promover el desarme poco a poco.', en: 'Law 631-16 is enacted on 2 August and replaces Law 36. Its aim is to prevent the public’s use of weapons and to encourage gradual disarmament.' },
+    { year: '2026', es: 'En agosto entra en vigor el nuevo Código Penal, Ley 74-25. Deroga el artículo 81 de esta ley y castiga los tiros al aire en su artículo 161.', en: 'In August the new Penal Code, Law 74-25, takes effect. It repeals article 81 of this law and punishes shots into the air in its article 161.', de: 'Im August tritt das neue Strafgesetzbuch, Ley 74-25, in Kraft. Es hebt Artikel 81 dieses Gesetzes auf und bestraft Schüsse in die Luft in Artikel 161.' },
   ],
   quiz: [
     { q: { es: 'Andar con su machete por el camino es ilegal.', en: 'Carrying your machete along the road is illegal.' }, true: false, a: { es: 'Falso. La ley prohíbe puñales, navajas y dagas de cierto tamaño, pero deja fuera los cuchillos y los machetes.', en: 'False. The law bans daggers, switchblades and similar blades of a certain size, but leaves out knives and machetes.' } },
@@ -102,6 +113,8 @@ module.exports = {
     { n: '44', es: 'La portación es excepcional, para quien demuestre riesgos extraordinarios, y nadie puede tener más de dos armas de fuego.', en: 'Carrying is exceptional, for those who show extraordinary risks, and nobody may hold more than two firearms.' },
     { n: '66', es: 'La tenencia de un arma de fuego de uso civil sin licencia se castiga con tres a cinco años, decomiso y multa.', en: 'Possessing a civilian-use firearm without a licence carries three to five years, confiscation and a fine.' },
     { n: '84', es: 'Los cuchillos y los machetes quedan fuera de la prohibición de portar armas blancas.', en: 'Knives and machetes are outside the ban on carrying bladed weapons.' },
+    { n: '95', es: 'Quien entregue su arma de forma voluntaria, dentro de la recogida que organiza el MIP, no es castigado por tenerla sin licencia.', en: 'Whoever hands in a gun voluntarily, within the collection the MIP organises, is not punished for having it without a licence.', de: 'Wer seine Waffe freiwillig bei der vom MIP organisierten Sammlung abgibt, wird nicht wegen Besitzes ohne Waffenschein bestraft.' },
+    { n: '161', ley: 'ley-74-25-codigo-penal', es: 'Código Penal: disparos sin justificación, seis meses a un año de prisión y multa; más si hay heridos o muertos.', en: 'Penal Code: unjustified shots, six months to a year in prison and a fine; more if someone is hurt or killed.', de: 'Strafgesetzbuch: grundlose Schüsse, sechs Monate bis ein Jahr Haft und Geldstrafe; mehr bei Verletzten oder Toten.' },
   ],
   faq: [
     {
@@ -124,13 +137,18 @@ module.exports = {
       q: { es: '¿Un extranjero puede tener licencia de armas?', en: 'Can a foreigner get a gun licence?' },
       a: { es: 'Los extranjeros no residentes no pueden. Un extranjero con residencia permanente puede solicitarla con su tarjeta de residencia y su pasaporte, cumpliendo los demás requisitos.', en: 'Non-resident foreigners cannot. A foreigner with permanent residence can apply with the residence card and passport, meeting the other requirements.' },
     },
+    {
+      q: { es: '¿Puedo entregar un arma sin licencia sin que me castiguen?', en: 'Can I hand in an unlicensed gun without being punished?', de: 'Kann ich eine Waffe ohne Waffenschein straffrei abgeben?' },
+      a: { es: 'La ley lo prevé. El artículo 95 dice que no se castiga por tenencia ilegal a quien entrega el arma de forma voluntaria dentro del programa de recogida del Ministerio de Interior y Policía. Antes de moverla, pregunte al ministerio cómo se hace: llevarla encima sin licencia es delito.', en: 'The law provides for it. Article 95 says a person who hands in a gun voluntarily within the collection programme of the Ministry of the Interior and Police is not punished for illegal possession. Before moving it, ask the ministry how it is done: carrying it without a licence is a crime.', de: 'Das Gesetz sieht das vor. Nach Artikel 95 wird nicht wegen illegalen Besitzes bestraft, wer die Waffe freiwillig im Sammelprogramm des Ministeriums für Inneres und Polizei abgibt. Fragen Sie das Ministerium, wie es abläuft, bevor Sie sie transportieren: Sie ohne Waffenschein zu tragen ist strafbar.' },
+    },
   ],
   services: ['licencia-armas', 'defensa-penal', 'seguridad-privada'],
-  related: ['ley-74-25-codigo-penal', 'ley-76-02-codigo-procesal-penal', 'ley-24-97-violencia-intrafamiliar', 'ley-50-88-drogas'],
+  related: ['ley-74-25-codigo-penal', 'ley-97-25-codigo-procesal-penal', 'ley-24-97-violencia-intrafamiliar', 'ley-50-88-drogas'],
   sources: [
     { name: 'Ministerio de Interior y Policía: Ley núm. 631-16 (PDF)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley-631-16-armas.pdf' },
     { name: 'Ministerio de Interior y Policía: servicio Licencia de Armas de Fuego', url: 'https://mip.gob.do/servicios/licencia-de-armas-de-fuego/' },
+    { name: 'Gaceta Oficial núm. 11257, edición especial: Código Penal (Ley 74-25) con las modificaciones de la Ley 44-26 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Interior y Policía (Gaceta Oficial núm. 10854)', url: 'https://mip.gob.do/wp-content/uploads/marcolegal/Leyes/Ley-631-16-armas.pdf', fetched: '2026-12-20', ocr: false },
 };

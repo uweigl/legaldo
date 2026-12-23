@@ -137,6 +137,10 @@ module.exports = {
       q: { es: "¿Puedo trabajar si tengo residencia de jubilado?", en: "Can I work with retiree residence?" },
       a: { es: "La Ley 171-07 dice que sí, pagando los impuestos de ese salario como cualquier empleado (artículo 15). La Ley de Migración pide, para jubilados y rentistas, autorización de Migración y de Trabajo.", en: "Law 171-07 says yes, paying the taxes on that salary like any employee (article 15). The Migration Law requires retirees and rentistas to have authorisation from Migration and the Labour Ministry." },
     },
+    {
+      q: { es: '¿Qué cambió con la reforma de impuestos de 2026?', en: 'What changed with the 2026 tax reform?', de: 'Was hat sich mit der Steuerreform von 2026 geändert?' },
+      a: { es: 'Dos cosas que le tocan. La ley de jubilados rebaja a la mitad el impuesto de inscribir una hipoteca. Ese impuesto baja para todos a 1% en 2027 y desaparece en 2028. Y salir del país cuesta ahora US$30 por viaje. Antes eran US$20.', en: 'Two things that affect you. The retirees’ law halves the tax on registering a mortgage. That tax drops to 1% for everyone in 2027 and disappears in 2028. And leaving the country now costs US$30 per trip. It used to be US$20.', de: 'Zwei Dinge, die Sie betreffen. Das Rentnergesetz halbiert die Steuer auf die Eintragung einer Hypothek. Diese Steuer sinkt 2027 für alle auf 1 % und entfällt 2028. Und die Ausreise kostet jetzt US$30 pro Reise. Vorher waren es US$20.' },
+    },
   ],
   services: ["residencia-inversion", "impuestos-pensionados", "residencia-renovacion", "cedula-extranjero", "retorno", "relocalizacion"],
   related: ["ley-285-04-migracion", "ley-1683-naturalizacion", "ley-18-88-impuesto-a-la-vivienda", "ley-11-92-codigo-tributario"],
@@ -146,7 +150,8 @@ module.exports = {
     { name: "DGII: Consulta 11, sucesión de pensionados y rentistas de la Ley 171-07 (23 de febrero de 2026) (PDF)", url: "https://dgii.gov.do/legislacion/consultas/Consultas%20Tecnicas%202026/Febrero/Consulta%2011-Sucesi%C3%B3n%20de%20pensionados%20y%20rentistas%20acogidos%20a%20la%20Ley%20N%C3%BAm.171-07.pdf" },
     { name: "DGII: Decreto 631-11, Reglamento de la Ley 285-04 (fecha y Gaceta de la Ley 171-07) (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Reglamento285-04.pdf" },
     { name: "DGII: Ley núm. 285-04, General de Migración (artículo 98) (PDF)", url: "https://www.dgii.gov.do/sobreTarjetaTurista/Documents/Ley285-04.pdf" },
+    { name: 'DGII: Ley núm. 30-26, artículos 59 y 60 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
-  checked: "2026-12-20",
+  checked: '2026-12-20',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/171-07.pdf', fetched: '2026-12-20', ocr: false },
 };

@@ -84,6 +84,7 @@ module.exports = {
     { year: '2002', es: 'El presidente Hipólito Mejía promulga la ley el 22 de septiembre con el número 147-02.', en: 'President Hipólito Mejía promulgates the law on 22 September as number 147-02.' },
     { year: '2021', es: 'Llega al Senado un proyecto para cambiar los artículos 1, 4, 8, 9 y 22 de la ley.', en: 'A bill to change articles 1, 4, 8, 9 and 22 of the law reaches the Senate.' },
     { year: '2025', es: 'El COE da 201 boletines de alerta temprana en el año, con alertas que llegan también a los celulares por su aplicación Alerta-COE.', en: 'The COE issues 201 early warning bulletins in the year, with alerts that also reach phones through its Alerta-COE app.' },
+    { year: "2026", es: "El 2 de julio abre la nueva sede del CEMED, el cuerpo del Ministerio de Defensa que ayuda en desastres.", en: "On 2 July the new headquarters of CEMED opens, the Ministry of Defence unit that helps in disasters.", de: "Am 2. Juli wird der neue Sitz des CEMED eröffnet, der Einheit des Verteidigungsministeriums für Hilfe bei Katastrophen." },
   ],
   quiz: [
     { q: { es: 'El COE es una sola oficina que trabaja sola.', en: 'The COE is a single office that works alone.' }, true: false, a: { es: 'Falso. En el COE se coordinan representantes de veintidós instituciones, con sede en la Defensa Civil.', en: 'False. Representatives of twenty-two institutions coordinate in the COE, based at Civil Defence.' } },
@@ -120,12 +121,13 @@ module.exports = {
     },
   ],
   services: ['seguro-reclamo', 'responsabilidad-estado'],
-  related: ['ley-64-00-medio-ambiente', 'ley-368-22-ordenamiento-territorial', 'ley-176-07-municipios', 'ley-146-02-seguros-y-fianzas'],
+  related: ['ley-184-17-sistema-9-1-1', 'ley-64-00-medio-ambiente', 'ley-368-22-ordenamiento-territorial', 'ley-176-07-municipios', 'ley-146-02-seguros-y-fianzas'],
   sources: [
+    { name: 'Presidencia de la República: nueva sede del CEMED (2 de julio de 2026)', url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-moderna-sede-del-cemed' },
     { name: 'Senado de la República (Memoria Histórica): expediente 734 del proyecto de ley sobre gestión de riesgos, con el texto aprobado por el Senado el 25 de marzo de 2002, la comunicación de la Cámara de Diputados y la de la Presidencia sobre su promulgación como Ley 147-02', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/d012883d-d06e-4b83-b9e4-28e8b961f742/content' },
     { name: 'Senado de la República (Memoria Histórica): proyecto de ley que modifica los artículos 1, 4, 8, 9 y 22 de la Ley 147-02 (iniciativa 00689-2021)', url: 'https://memoriahistorica.senadord.gob.do/items/68d4a169-9702-4f8a-b0cf-15ea7dd633ad' },
     { name: 'Centro de Operaciones de Emergencias: Memoria institucional 2025 (Senado, Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/bdc5a9ce-c401-4315-97c4-951649b4c478/content' },
   ],
-  checked: '2026-12-21',
+  checked: '2026-12-23',
   fulltext: { name: 'Senado de la República (Memoria Histórica), expediente 734', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/d012883d-d06e-4b83-b9e4-28e8b961f742/content', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Senado el 25 de marzo de 2002 y aprobado por la Cámara el 25 de julio, del expediente del Senado; no la impresión de la Gaceta Oficial', en: 'text passed by the Senate on 25 March 2002 and by the Chamber on 25 July, from the Senate file; not the Official Gazette print' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 8 },
 };

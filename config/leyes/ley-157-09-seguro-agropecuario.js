@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Vigente, modificada por una ley promulgada el 3 de agosto de 2011, que cambió los nombres de Secretaría a Ministerio de Agricultura, sumó el Banco Agrícola al directorio de la DIGERA y convirtió el fondo de contingencias en el Fondo Dominicano de Apoyo al Seguro Agropecuario.',
-      en: 'In force, amended by a law promulgated on 3 August 2011, which renamed the Secretariat as the Ministry of Agriculture, added the Banco Agrícola to the DIGERA board and turned the contingency fund into the Dominican Fund to Support Agricultural Insurance.',
+      es: 'Vigente, modificada por una ley promulgada el 3 de agosto de 2011. Esa ley sumó el Banco Agrícola al directorio de la DIGERA y creó el Fondo Dominicano de Apoyo al Seguro Agropecuario. También quitó la regla que dejaba fuera del seguro las pérdidas en zonas declaradas de desastre.',
+      en: 'In force, amended by a law promulgated on 3 August 2011. That law added the Banco Agrícola to the DIGERA board and created the Dominican Fund to Support Agricultural Insurance. It also removed the rule that left losses in declared disaster zones out of the insurance.',
+      de: 'In Kraft, geändert durch ein am 3. August 2011 verkündetes Gesetz. Es nahm den Banco Agrícola in den Vorstand der DIGERA auf und schuf den Dominikanischen Fonds zur Unterstützung der Agrarversicherung. Außerdem strich es die Regel, nach der Verluste in erklärten Katastrophengebieten nicht versichert waren.',
     },
   },
   topic: 'campo',
@@ -88,7 +89,7 @@ module.exports = {
   history: [
     { year: '1982', es: 'Dos decretos de 1982 crean el seguro al crédito agrícola y ganadero, el antecedente del seguro de hoy.', en: 'Two decrees in 1982 create insurance on farm and livestock loans, the forerunner of today’s insurance.' },
     { year: '2009', es: 'En medio de una crisis mundial de alimentos, y con un país expuesto a ciclones y sequías, se promulga la Ley 157-09 del seguro agropecuario.', en: 'In the middle of a world food crisis, and with a country exposed to hurricanes and droughts, farm insurance Law 157-09 is enacted.' },
-    { year: '2011', es: 'Una ley del 3 de agosto de 2011 suma el Banco Agrícola a la DIGERA y crea el Fondo Dominicano de Apoyo al Seguro Agropecuario.', en: 'A law of 3 August 2011 adds the Agricultural Bank to DIGERA and creates the Dominican Farm Insurance Support Fund.' },
+    { year: '2011', es: 'Una ley del 3 de agosto suma el Banco Agrícola a la DIGERA y crea el Fondo de Apoyo al Seguro. También borra la regla que dejaba sin seguro las zonas declaradas de desastre.', en: 'A law of 3 August adds the Agricultural Bank to DIGERA and creates the Insurance Support Fund. It also deletes the rule that left declared disaster zones without cover.', de: 'Ein Gesetz vom 3. August nimmt den Banco Agrícola in die DIGERA auf und schafft den Unterstützungsfonds. Es streicht auch die Regel, nach der erklärte Katastrophengebiete ohne Schutz blieben.' },
   ],
   quiz: [
     { q: { es: 'El Estado me ayuda a pagar la prima del seguro agrícola.', en: 'The State helps me pay the farm insurance premium.' }, true: true, a: { es: 'Sí. Ese descuento se le aplica al firmar la póliza.', en: 'Yes. That discount is applied when you sign the policy.' } },
@@ -127,6 +128,10 @@ module.exports = {
       q: { es: '¿Puedo asegurar solo una parte de mis animales?', en: 'Can I insure only some of my animals?' },
       a: { es: 'No. Si asegura un rubro, debe incluir todas las parcelas o todos los animales de ese rubro que tenga en el país; en ganado, todos los de la misma especie y destino de la finca.', en: 'No. If you insure a product, you must include every plot or animal of that product you have in the country; for livestock, all the farm\'s animals of the same species and purpose.' },
     },
+    {
+      q: { es: '¿Pierdo el seguro si declaran mi zona en desastre?', en: 'Do I lose cover if my area is declared a disaster zone?', de: 'Verliere ich den Schutz, wenn mein Gebiet zum Katastrophengebiet erklärt wird?' },
+      a: { es: 'La ley de 2009 dejaba fuera esas pérdidas, pero la ley de 2011 derogó esa regla. Hoy manda lo que diga su póliza y el Plan Anual. Si la aseguradora le niega el pago por eso, un abogado de Juris puede revisar su caso.', en: 'The 2009 law left those losses out, but the 2011 law repealed that rule. Today what counts is your policy and the Annual Plan. If the insurer refuses to pay for that reason, a Juris lawyer can review your case.', de: 'Das Gesetz von 2009 schloss diese Verluste aus, doch das Gesetz von 2011 hob die Regel auf. Heute zählen Ihre Police und der Jahresplan. Lehnt der Versicherer die Zahlung deshalb ab, kann ein Juris-Anwalt Ihren Fall prüfen.' },
+    },
   ],
   services: ['seguro-reclamo', 'seguros-contratos', 'agro'],
   related: ['ley-146-02-seguros-y-fianzas', 'ley-6186-fomento-agricola', 'ley-45-20-garantias-mobiliarias', 'ley-127-64-cooperativas'],
@@ -134,6 +139,6 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 157-09 sobre el Seguro Agropecuario (PDF de la Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3361989' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: ley de 2011 que modifica la Ley 157-09 (PDF de la Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3366854' },
   ],
-  checked: '2026-12-20',
-  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3361989', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
+  checked: '2026-12-23',
+  fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial)', url: 'https://www.consultoria.gov.do/api/document/3361989', fetched: '2026-12-20', edition: { es: 'texto original de 2009, sin los cambios de la ley de 2011: por ejemplo, el párrafo IV del artículo 4 ya está derogado', en: 'original 2009 text, without the 2011 changes: for example, paragraph IV of article 4 has since been repealed', de: 'Originaltext von 2009, ohne die Änderungen von 2011: Zum Beispiel ist Absatz IV von Artikel 4 inzwischen aufgehoben' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

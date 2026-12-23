@@ -1,19 +1,16 @@
-// Ley núm. 1306-bis sobre Divorcio (1937). Sources at the end. The full official text was not reachable from
-// this session: the page keeps to what the JCE manual, Ley 4-23, Ley 136-03 and the cited articles say.
+// Ley núm. 1306-bis sobre Divorcio (1937). Sources at the end. The articles were read in the Senate's compilation of the
+// divorce laws (with the changes of 1950, 1954 and 1971), not in the Gaceta Oficial.
 module.exports = {
   id: 'ley-1306-bis-divorcio',
   number: '1306-bis',
   kind: 'ley',
   short: { es: 'Ley de Divorcio', en: 'Divorce Law', de: 'Scheidungsgesetz' },
   official: 'Ley núm. 1306-bis sobre Divorcio',
-  date: null,
-  gaceta: null,
+  date: '1937-05-21',
+  gaceta: 'G. O. núm. 5034',
   status: {
     code: 'modificada',
-    note: {
-      es: 'Sigue vigente con cambios. El Tribunal Constitucional anuló el artículo 35 (los 10 meses que debía esperar la mujer para volver a casarse) en la sentencia TC/0070/15, y en 2021 acogió una acción contra el artículo 27 (límites al divorcio por mutuo consentimiento). Desde 2023, el pronunciamiento del divorcio ante el oficial del estado civil sigue también la Ley núm. 4-23.',
-      en: 'Still in force with changes. The Constitutional Court struck down article 35 (the 10 months a woman had to wait before remarrying) in ruling TC/0070/15, and in 2021 upheld a challenge to article 27 (limits on divorce by mutual consent). Since 2023, registering the divorce with the civil registrar also follows Law 4-23.',
-    },
+    note: { es: 'Sigue vigente con cambios. El Tribunal Constitucional sacó de la ley dos artículos: el 35 (los 10 meses que debía esperar la mujer para volver a casarse), en la sentencia TC/0070/15, y el 27 (los límites al divorcio de mutuo acuerdo), en la sentencia TC/0226/21. Desde 2023, el pronunciamiento del divorcio ante el oficial del estado civil sigue también la Ley núm. 4-23.', en: 'Still in force with changes. The Constitutional Court removed two articles from the law: article 35 (the 10 months a woman had to wait before remarrying), in ruling TC/0070/15, and article 27 (the limits on divorce by agreement), in ruling TC/0226/21. Since 2023, registering the divorce with the civil registrar also follows Law 4-23.', de: 'Weiterhin in Kraft, mit Änderungen. Das Verfassungsgericht hat zwei Artikel aus dem Gesetz gestrichen: Artikel 35 (die 10 Monate Wartezeit der Frau vor einer neuen Heirat) mit dem Urteil TC/0070/15 und Artikel 27 (die Grenzen der einvernehmlichen Scheidung) mit dem Urteil TC/0226/21. Seit 2023 richtet sich die Eintragung der Scheidung beim Standesbeamten auch nach der Ley 4-23.' },
   },
   topic: 'familia',
   summary: {
@@ -42,16 +39,24 @@ module.exports = {
     {
       h: { es: '¿De cuántas formas se puede divorciar uno?', en: 'In how many ways can you divorce?' },
       p: {
-        es: 'Hay dos caminos grandes. El primero es el mutuo consentimiento: los dos esposos están de acuerdo en separarse y en cómo quedan las cosas. El segundo es el divorcio por causa determinada: uno de los dos lo pide al tribunal por un motivo que la ley reconoce.\n\nEntre las causas más usadas están la incompatibilidad de caracteres (cuando la vida juntos se hizo imposible), el adulterio, el abandono del hogar y las injurias o la violencia. El matrimonio civil se termina por la muerte de uno de los esposos o por el divorcio.',
-        en: 'There are two main roads. The first is mutual consent: both spouses agree to separate and on how things will be left. The second is divorce on a specific ground: one spouse asks the court for it for a reason the law recognises.\n\nAmong the grounds most used are incompatibility of character (when life together has become impossible), adultery, abandoning the home, and insults or violence. A civil marriage ends with the death of a spouse or with divorce.',
+        es: 'Hay dos caminos grandes. El primero es el mutuo consentimiento: los dos esposos están de acuerdo en separarse y en cómo quedan las cosas. El segundo es el divorcio por causa determinada: uno de los dos lo pide al tribunal por un motivo que la ley reconoce.\n\nEsas causas están en el artículo 2. La más amplia es la incompatibilidad de caracteres: la vida juntos se volvió una infelicidad, y el juez lo aprecia por los hechos. Las otras son el adulterio, los maltratos o injurias graves, el abandono del hogar, la condena a una pena criminal, la embriaguez habitual o el uso habitual de drogas, y la ausencia declarada por un tribunal.\n\nEl abandono tiene su regla: hay que notificar al que se fue, y cuenta como causa si no vuelve en dos años desde esa notificación. El matrimonio civil se termina por la muerte de uno de los esposos o por el divorcio.',
+        en: 'There are two main roads. The first is mutual consent: both spouses agree to separate and on how things will be left. The second is divorce on a specific ground: one spouse asks the court for it for a reason the law recognises.\n\nThose grounds are in article 2. The broadest is incompatibility of character: life together has become unhappy, and the judge weighs it by the facts. The others are adultery, serious ill-treatment or insults, abandoning the home, a criminal sentence, habitual drunkenness or drug use, and absence declared by a court.\n\nAbandonment has its own rule: the spouse who left must be formally notified, and it counts as a ground if they do not return within two years of that notice. A civil marriage ends with the death of a spouse or with divorce.',
       },
     },
     {
       h: { es: '¿Hay que llevar tiempo casados para divorciarse de acuerdo?', en: 'Do you need to be married for some time to divorce by agreement?' },
       p: {
-        es: 'El artículo 27 de la ley decía que el divorcio por mutuo consentimiento no se admitía antes de dos años de casados, ni después de treinta años de vida en común, ni cuando el esposo tuviera por lo menos 60 años y la mujer 50.\n\nEn 2021 el Tribunal Constitucional acogió una acción contra ese artículo 27, por considerar esas reglas contrarias a la Constitución. Si usted está en uno de esos casos, un abogado de Juris puede decirle cómo se aplica hoy a su matrimonio.',
-        en: 'Article 27 of the law said divorce by mutual consent was not allowed before two years of marriage, nor after thirty years of life together, nor when the husband was at least 60 and the wife 50.\n\nIn 2021 the Constitutional Court upheld a challenge to that article 27, finding those rules contrary to the Constitution. If you are in one of those situations, a Juris lawyer can tell you how it applies to your marriage today.',
+        es: 'El artículo 27 de la ley decía que el divorcio por mutuo consentimiento no se admitía antes de dos años de casados, ni después de treinta años de vida en común, ni cuando el esposo tuviera por lo menos 60 años y la mujer 50.\n\nEn 2021 el Tribunal Constitucional declaró que ese artículo 27 no va con la Constitución (sentencia TC/0226/21). La oficina técnica del Senado explica que, con esa sentencia, el artículo salió de la ley y ya no se aplica. Es decir: ni los pocos años de casados, ni los muchos, ni la edad le cierran hoy el camino del mutuo acuerdo.',
+        en: 'Article 27 of the law said divorce by mutual consent was not allowed before two years of marriage, nor after thirty years of life together, nor when the husband was at least 60 and the wife 50.\n\nIn 2021 the Constitutional Court ruled that article 27 does not comply with the Constitution (ruling TC/0226/21). The Senate’s technical office explains that with that ruling the article left the law and no longer applies. In other words, neither few years of marriage, nor many, nor age close the road of mutual agreement today.',
       },
+    },
+    {
+      h: { es: '¿Cómo se hace el divorcio de mutuo acuerdo?', en: 'How does divorce by agreement work?', de: 'Wie läuft die einvernehmliche Scheidung ab?' },
+      p: { es: 'Primero se ponen de acuerdo por escrito, en un acto ante notario. Ahí va la lista de todos los bienes, quién se queda con los hijos, en qué casa vive la esposa mientras dura el proceso y qué pensión recibe en ese tiempo.\n\nCon ese acto, el acta de matrimonio y las actas de los hijos, van al juez de Primera Instancia de su domicilio. El juez pone una audiencia entre 30 y 60 días después, según la ley, y su sentencia se ajusta a lo que ustedes acordaron. Esa sentencia no se apela. Después se pronuncia el divorcio, cuando hayan pasado por lo menos ocho días.\n\nSi son dominicanos y viven fuera, el artículo 28 permite hacerlo con apoderados: cada uno da un poder y escogen en ese papel el tribunal que lo va a conocer.', en: 'First you put your agreement in writing, in a deed before a notary. It holds the list of all property, who keeps the children, which house the wife lives in during the case and what support she gets in that time.\n\nWith that deed, the marriage certificate and the children’s birth certificates, you go to the Court of First Instance where you live. The judge sets a hearing between 30 and 60 days later, under the law, and the judgment follows what you agreed. That judgment cannot be appealed. The divorce is then registered, once at least eight days have passed.\n\nIf you are Dominicans living abroad, article 28 lets you do it through representatives: each gives a power of attorney and in it you choose the court that will hear the case.', de: 'Zuerst halten Sie Ihre Einigung schriftlich fest, in einer Urkunde vor dem Notar. Darin stehen die Liste des gesamten Vermögens, bei wem die Kinder bleiben, in welchem Haus die Ehefrau während des Verfahrens wohnt und welchen Unterhalt sie in dieser Zeit bekommt.\n\nMit dieser Urkunde, der Heiratsurkunde und den Geburtsurkunden der Kinder gehen Sie zum Gericht erster Instanz an Ihrem Wohnort. Der Richter setzt laut Gesetz eine Verhandlung in 30 bis 60 Tagen an, und das Urteil folgt Ihrer Einigung. Gegen dieses Urteil gibt es keine Berufung. Danach wird die Scheidung eingetragen, wenn mindestens acht Tage vergangen sind.\n\nWenn Sie Dominikaner sind und im Ausland leben, erlaubt Artikel 28 den Weg über Bevollmächtigte: Jeder erteilt eine Vollmacht, und darin wählen Sie das zuständige Gericht.' },
+    },
+    {
+      h: { es: '¿Y si uno solo pide el divorcio?', en: 'What if only one spouse asks for the divorce?', de: 'Und wenn nur einer die Scheidung beantragt?' },
+      p: { es: 'Se demanda en el tribunal del lugar donde vive la otra parte. Si no se le conoce casa en el país, se hace donde vive quien demanda. La audiencia es a puerta cerrada: la gente de fuera no entra a oír sus asuntos.\n\nEl divorcio sigue aunque el otro no se presente. Quien no esté de acuerdo con la sentencia puede apelar en los dos meses que siguen a su notificación, según el artículo 16.\n\nY si en el camino se reconcilian, la demanda se acaba. Si luego hay un motivo nuevo, se puede empezar otra vez.', en: 'The claim goes to the court where the other spouse lives. If they have no known home in the country, it goes to the court where the claimant lives. The hearing is behind closed doors: outsiders do not come in to hear your affairs.\n\nThe divorce goes on even if the other spouse does not appear. Whoever disagrees with the judgment can appeal within two months of being notified, under article 16.\n\nAnd if you make up along the way, the claim ends. If a new reason comes up later, it can be started again.', de: 'Die Klage geht an das Gericht am Wohnort des anderen Ehepartners. Ist im Land kein Wohnsitz bekannt, dann an das Gericht am Wohnort des Klägers. Die Verhandlung ist nicht öffentlich: Fremde hören Ihre Angelegenheiten nicht mit.\n\nDas Verfahren läuft weiter, auch wenn der andere nicht erscheint. Wer mit dem Urteil nicht einverstanden ist, kann nach Artikel 16 innerhalb von zwei Monaten nach der Zustellung Berufung einlegen.\n\nVersöhnen Sie sich unterwegs, ist die Klage erledigt. Gibt es später einen neuen Grund, kann man neu beginnen.' },
     },
     {
       h: { es: '¿Qué pasa con los hijos?', en: 'What happens to the children?' },
@@ -95,10 +100,10 @@ module.exports = {
   },
   history: [
     { year: '1937', es: 'El 21 de mayo de 1937 se dicta la Ley 1306-bis sobre Divorcio, que todavía rige con cambios.', en: 'On 21 May 1937 Divorce Law 1306-bis is issued; it still applies, with changes.' },
-    { year: '1954', es: 'La Ley 3992 cambia el artículo 27, el de los límites al divorcio de mutuo acuerdo.', en: 'Law 3992 changes article 27, on the limits to divorce by mutual consent.' },
-    { year: '1971', es: 'La Ley 142 agrega un párrafo al artículo 28 de la ley de divorcio.', en: 'Law 142 adds a paragraph to article 28 of the divorce law.' },
+    { year: '1950', es: 'La Ley 2669 vuelve a escribir la lista de causas de divorcio del artículo 2.', en: 'Law 2669 rewrites the list of grounds for divorce in article 2.', de: 'Die Ley 2669 schreibt die Liste der Scheidungsgründe in Artikel 2 neu.' },
+    { year: '1971', es: 'La Ley 142 agrega reglas para dominicanos que viven fuera y para extranjeros de paso que se divorcian de mutuo acuerdo.', en: 'Law 142 adds rules for Dominicans living abroad and for visiting foreigners who divorce by agreement.' },
     { year: '2015', es: 'El Tribunal Constitucional anula el artículo 35: la mujer divorciada ya no tiene que esperar diez meses para casarse otra vez.', en: 'The Constitutional Court strikes down article 35: a divorced woman no longer has to wait ten months to remarry.' },
-    { year: '2021', es: 'El Tribunal Constitucional acoge una acción contra el artículo 27, por considerar esos límites contrarios a la Constitución.', en: 'The Constitutional Court upholds a challenge to article 27, finding those limits contrary to the Constitution.' },
+    { year: '2021', es: 'El Tribunal Constitucional, en la sentencia TC/0226/21, saca de la ley el artículo 27: se acaban los límites al divorcio de mutuo acuerdo.', en: 'The Constitutional Court, in ruling TC/0226/21, removes article 27 from the law: the limits on divorce by agreement end.' },
     { year: '2023', es: 'La Ley 4-23 de actos del estado civil pasa a regir también el pronunciamiento del divorcio ante el oficial.', en: 'Civil Registry Law 4-23 now also governs the pronouncement of the divorce before the registrar.' },
   ],
   quiz: [
@@ -110,6 +115,12 @@ module.exports = {
     es: 'Dice Leo: un divorcio sin pronunciar es como un sancocho sin sal: ya se cocinó todo, pero todavía no está listo para servir.',
     en: 'Leo says: an unregistered divorce is like a sancocho (the Dominican stew) without salt: everything is cooked, but it is not ready to serve yet.',
   },
+  articles: [
+    { n: '2', es: 'Las causas de divorcio: mutuo acuerdo, incompatibilidad de caracteres, adulterio, maltratos o injurias graves, abandono y otras.', en: 'The grounds for divorce: mutual agreement, incompatibility of character, adultery, serious ill-treatment or insults, abandonment and others.', de: 'Die Scheidungsgründe: Einvernehmen, Unvereinbarkeit der Charaktere, Ehebruch, schwere Misshandlung oder Beleidigung, Verlassen und andere.' },
+    { n: '28', es: 'Lo que hay que acordar ante notario antes del divorcio de mutuo acuerdo, y las reglas para los que viven fuera.', en: 'What must be agreed before a notary before a divorce by agreement, and the rules for those living abroad.', de: 'Was vor einer einvernehmlichen Scheidung beim Notar zu vereinbaren ist, und die Regeln für im Ausland Lebende.' },
+    { n: '32', es: 'La sentencia de divorcio de mutuo acuerdo no se puede apelar.', en: 'A judgment of divorce by agreement cannot be appealed.', de: 'Gegen das Urteil einer einvernehmlichen Scheidung gibt es keine Berufung.' },
+    { n: '38', es: 'Si los esposos se reconcilian después de la demanda, el divorcio se acaba ahí.', en: 'If the spouses make up after the claim is filed, the divorce case ends there.', de: 'Versöhnen sich die Eheleute nach der Klage, ist das Verfahren zu Ende.' },
+  ],
   faq: [
     {
       q: { es: '¿Cuánto tiempo hay para pronunciar el divorcio?', en: 'How long do you have to register the divorce?' },
@@ -117,7 +128,7 @@ module.exports = {
     },
     {
       q: { es: '¿Se puede divorciar si llevamos menos de dos años casados?', en: 'Can we divorce if we have been married less than two years?' },
-      a: { es: 'Esa regla estaba en el artículo 27, y en 2021 el Tribunal Constitucional acogió una acción contra ese artículo. Además, el divorcio por causa determinada nunca tuvo ese límite. Un abogado de Juris puede decirle qué camino le sirve.', en: 'That rule was in article 27, and in 2021 the Constitutional Court upheld a challenge to that article. Also, divorce on a specific ground never had that limit. A Juris lawyer can tell you which road suits you.' },
+      a: { es: 'Sí. La espera de dos años estaba en el artículo 27, y el Tribunal Constitucional lo sacó de la ley en 2021, en la sentencia TC/0226/21. Era solo para el mutuo acuerdo: el divorcio por causa determinada no la tenía.', en: 'Yes. The two-year wait was in article 27, and the Constitutional Court removed it from the law in 2021, in ruling TC/0226/21. It applied only to mutual agreement: divorce on a specific ground did not have it.' },
     },
     {
       q: { es: '¿La mujer debe esperar 10 meses para casarse otra vez?', en: 'Must a woman wait 10 months to marry again?' },
@@ -131,10 +142,16 @@ module.exports = {
       q: { es: '¿Cómo se reparten los bienes al divorciarse?', en: 'How is property divided on divorce?' },
       a: { es: 'Si se casaron bajo la comunidad de bienes, lo común se liquida y se reparte en partes iguales, salvo que los esposos acuerden otra cosa.', en: 'If you married under community of property, the shared property is settled and divided in equal shares, unless the spouses agree otherwise.' },
     },
+    {
+      q: { es: 'Mi pareja se fue de la casa, ¿puedo divorciarme?', en: 'My spouse left home. Can I divorce?', de: 'Mein Ehepartner ist ausgezogen. Kann ich mich scheiden lassen?' },
+      a: { es: 'Sí. El abandono es una causa, pero cuenta si no regresa en dos años desde que se le notifica formalmente. Muchas veces no hace falta esperar eso: la ley también acepta la incompatibilidad de caracteres, y la demanda sigue aunque el otro no se presente.', en: 'Yes. Abandonment is a ground, but it counts if they do not return within two years of being formally notified. Often you need not wait for that: the law also accepts incompatibility of character, and the case goes on even if the other spouse does not appear.', de: 'Ja. Das Verlassen ist ein Grund, zählt aber erst, wenn der andere innerhalb von zwei Jahren nach der förmlichen Zustellung nicht zurückkehrt. Oft muss man darauf nicht warten: Das Gesetz erkennt auch die Unvereinbarkeit der Charaktere an, und das Verfahren läuft weiter, auch wenn der andere nicht erscheint.' },
+    },
   ],
   services: ['divorcio', 'divorcio-contencioso', 'particion-divorcio', 'divorcio-no-registrado', 'medidas-provisionales-divorcio', 'divorcio-conyuge-ausente', 'divorcio-extranjeros'],
   related: ['ley-4-23-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'codigo-civil', 'ley-24-97-violencia-intrafamiliar'],
   sources: [
+    { name: 'Senado (memoria histórica): Leyes y resoluciones de divorcio, con la Ley núm. 1306-bis del 21 de mayo de 1937, G. O. núm. 5034, y sus modificaciones (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/44416c58-256a-4ef0-bf72-29e4adc59705/download' },
+    { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 1050/2021, sobre las sentencias TC/0226/21 y TC/0070/15 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/a2045d02-e665-4392-9f1f-0e05c2544b50/download' },
     { name: 'Junta Central Electoral: Manual del Oficial del Estado Civil, capítulo IX, El Divorcio (PDF)', url: 'https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=20231&language=es-ES&PortalId=1&TabId=240' },
     { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, arts. 150, 152 y 171 a 178 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
     { name: 'Poder Judicial: Código de Niños, Niñas y Adolescentes, arts. 94 y 197 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2021/06/Codigo_NNA.pdf' },
@@ -142,5 +159,6 @@ module.exports = {
     { name: 'Acento: Ley de divorcio, test de legalidad y jurisprudencia constitucional (8 de agosto de 2021), sobre el artículo 27', url: 'https://acento.com.do/opinion/ley-de-divorcio-test-de-legalidad-y-jurisprudencia-constitucional-8973153.html' },
     { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 165/2021 sobre el proyecto de ley de divorcio (cita la Ley 1306-bis del 21 de mayo de 1937)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/244e3599-208f-41bd-9cc1-b313fd7d4e54/download' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/44416c58-256a-4ef0-bf72-29e4adc59705/download', fetched: '2026-12-23', edition: { es: 'compilación del Senado, con las modificaciones de 1950, 1954 y 1971; todavía muestra los artículos 27 y 35, que el Tribunal Constitucional sacó de la ley', en: 'Senate compilation, with the changes of 1950, 1954 and 1971; it still shows articles 27 and 35, which the Constitutional Court removed from the law', de: 'Zusammenstellung des Senats mit den Änderungen von 1950, 1954 und 1971; sie zeigt noch die Artikel 27 und 35, die das Verfassungsgericht gestrichen hat' }, ocr: true, page: 5 },
 };

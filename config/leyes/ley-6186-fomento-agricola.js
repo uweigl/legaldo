@@ -51,10 +51,11 @@ module.exports = {
       },
     },
     {
-      h: { es: '¿Qué servicios ofrece hoy?', en: 'What services does it offer today?' },
+      h: { es: '¿Qué servicios ofrece hoy?', en: 'What services does it offer today?', de: 'Welche Dienste bietet sie heute?' },
       p: {
-        es: 'Su memoria de 2024 menciona préstamos agrícolas, pecuarios (para animales) y agroforestales; préstamos de comercialización con pignoración (cuando usted deja su cosecha guardada como garantía mientras espera mejor precio); factoring y préstamos a microempresas; cuentas de ahorro y certificados.\n\nEl Banco Agrícola también recibe el registro de contratos de alquiler y los depósitos de alquiler, y guarda el dinero de las garantías que imponen los tribunales. Por eso mucha gente de la ciudad, que nunca ha sembrado un plátano, también tiene que ir al Banco Agrícola.',
-        en: 'Its 2024 report lists farm, livestock and agroforestry loans; marketing loans with pignoración (you leave your stored harvest as security while waiting for a better price); factoring and micro-business loans; savings accounts and certificates.\n\nThe Banco Agrícola also takes the registration of lease contracts and rent deposits, and holds the money of guarantees set by the courts. That is why many city people who never planted a plantain also have to visit the Banco Agrícola.',
+        es: 'Su memoria de 2024 menciona préstamos agrícolas, pecuarios (para animales) y agroforestales. También préstamos de comercialización con pignoración (cuando usted deja su cosecha guardada como garantía mientras espera mejor precio), préstamos a microempresas, cuentas de ahorro y certificados.\n\nEl Banco Agrícola también guarda depósitos de alquiler y el dinero de las garantías que imponen los tribunales. Por años, el depósito del alquiler tenía que ir ahí. Desde la Ley 85-25 de 2025 eso es voluntario: si el dueño y el inquilino se ponen de acuerdo, el depósito va al Banco Agrícola o al Banco de Reservas y gana interés de ahorro.',
+        en: 'Its 2024 report lists farm, livestock and agroforestry loans. Also marketing loans with pignoración (you leave your stored harvest as security while waiting for a better price), micro-business loans, savings accounts and certificates.\n\nThe Banco Agrícola also holds rent deposits and the money of guarantees set by the courts. For years rent deposits had to go there. Since Law 85-25 of 2025 that is voluntary: if landlord and tenant agree, the deposit goes to Banco Agrícola or Banco de Reservas and earns savings interest.',
+        de: 'Der Bericht von 2024 nennt Kredite für Ackerbau, Viehzucht und Agroforstwirtschaft. Dazu kommen Vermarktungskredite mit pignoración (Sie lagern Ihre Ernte als Sicherheit ein und warten auf einen besseren Preis), Kredite für Kleinstbetriebe, Sparkonten und Zertifikate.\n\nDer Banco Agrícola verwahrt auch Mietkautionen und das Geld für Kautionen, die Gerichte festlegen. Jahrelang musste die Mietkaution dorthin. Seit der Ley 85-25 von 2025 ist das freiwillig: Sind sich Vermieter und Mieter einig, geht die Kaution an den Banco Agrícola oder den Banco de Reservas und bringt Sparzinsen.',
       },
     },
     {
@@ -92,7 +93,7 @@ module.exports = {
   ],
   quiz: [
     { q: { es: 'Para dar su cosecha o sus vacas en garantía de un préstamo, tiene que entregárselas al banco.', en: 'To pledge your crop or your cows for a loan, you have to hand them over to the bank.' }, true: false, a: { es: 'Falso. Puede darlas en garantía y seguir teniéndolas mientras paga. Eso sí, lea bien qué está dando: "todo el ganado" es mucho.', en: 'False. You can pledge them and keep them while you pay. Just read carefully what you are pledging: “all the livestock” is a lot.' } },
-    { q: { es: 'En el Banco Agrícola también se registran los contratos de alquiler y se retiran los depósitos.', en: 'The Agricultural Bank also registers rental contracts and handles rental deposits.' }, true: true, a: { es: 'Cierto. Entre sus servicios están el registro de contratos de alquiler, las certificaciones y el retiro de los depósitos de alquiler.', en: 'True. Its services include registering rental contracts, certificates and releasing rental deposits.' } },
+    { q: { es: 'Hay depósitos de alquiler guardados en el Banco Agrícola.', en: 'Some rent deposits are kept at the Agricultural Bank.', de: 'Im Banco Agrícola liegen auch Mietkautionen.' }, true: true, a: { es: 'Cierto. Antes era obligatorio llevarlos ahí. Desde la Ley 85-25 de 2025 es voluntario, si el dueño y el inquilino se ponen de acuerdo.', en: 'True. It used to be compulsory to take them there. Since Law 85-25 of 2025 it is voluntary, if landlord and tenant agree.', de: 'Richtig. Früher war das Pflicht. Seit der Ley 85-25 von 2025 ist es freiwillig, wenn Vermieter und Mieter sich einig sind.' } },
     { q: { es: 'Las prendas agrícolas nuevas se siguen firmando con la Ley 6186.', en: 'New farm pledges are still signed under Law 6186.' }, true: false, a: { es: 'Falso. Desde 2020 se usa la garantía mobiliaria de la Ley 45-20. Las prendas viejas se tienen que pasar al sistema electrónico de garantías.', en: 'False. Since 2020 the movable collateral of Law 45-20 is used. Old pledges must be moved to the electronic collateral system.' } },
   ],
   joke: {
@@ -116,17 +117,23 @@ module.exports = {
       a: { es: 'Sí. La Ley 45-20 menciona los frutos y las cosechas, el ganado y la maquinaria agrícola entre los bienes que pueden darse en garantía, y usted puede seguir teniéndolos mientras paga.', en: 'Yes. Law 45-20 lists fruit and harvests, livestock and farm machinery among the goods that can be given as security, and you can keep them while you pay.' },
     },
     {
-      q: { es: '¿Por qué se depositan los alquileres en el Banco Agrícola?', en: 'Why are rent deposits made at the Banco Agrícola?' },
-      a: { es: 'Entre sus servicios están el registro de contratos de alquiler, las certificaciones y el retiro de los depósitos de alquiler.', en: 'Its services include registering lease contracts, issuing certificates and paying out rent deposits.' },
+      q: { es: '¿Es obligatorio llevar el depósito del alquiler al Banco Agrícola?', en: 'Must the rent deposit go to the Banco Agrícola?', de: 'Muss die Mietkaution zum Banco Agrícola?' },
+      a: { es: 'Ya no. La Ley 85-25 de 2025 lo dejó voluntario: si las dos partes lo acuerdan, el depósito puede guardarse en el Banco Agrícola o en el Banco de Reservas, con interés de cuenta de ahorro.', en: 'Not any more. Law 85-25 of 2025 made it voluntary: if both sides agree, the deposit may be held at Banco Agrícola or Banco de Reservas, earning savings-account interest.', de: 'Nicht mehr. Die Ley 85-25 von 2025 macht es freiwillig: Einigen sich beide Seiten, kann die Kaution beim Banco Agrícola oder beim Banco de Reservas liegen und Sparzinsen bringen.' },
+    },
+    {
+      q: { es: '¿El Banco Agrícola me pide seguro para prestarme?', en: 'Does the Banco Agrícola ask for insurance before lending?', de: 'Verlangt der Banco Agrícola eine Versicherung für den Kredit?' },
+      a: { es: 'Sí. La Ley 157-09 pide contratar el seguro agropecuario antes de recibir un préstamo agropecuario con fondos públicos. El Estado paga una parte de esa prima.', en: 'Yes. Law 157-09 requires farm insurance before you receive a farm loan from public funds. The State pays part of the premium.', de: 'Ja. Die Ley 157-09 verlangt eine Agrarversicherung, bevor Sie einen Agrarkredit aus öffentlichen Mitteln bekommen. Der Staat zahlt einen Teil der Prämie.' },
     },
   ],
   services: ['garantia-mobiliaria', 'agro'],
-  related: ['ley-5879-reforma-agraria', 'ley-4314-depositos-de-alquiler', 'ley-183-02-monetaria-y-financiera', 'ley-127-64-cooperativas', 'ley-108-05-registro-inmobiliario'],
+  related: ['ley-5879-reforma-agraria', 'ley-85-25-alquileres', 'ley-157-09-seguro-agropecuario', 'ley-183-02-monetaria-y-financiera', 'ley-127-64-cooperativas', 'ley-108-05-registro-inmobiliario'],
   sources: [
     { name: 'Superintendencia de Bancos: Ley núm. 45-20 de Garantías Mobiliarias, G. O. 10972 (PDF)', url: 'https://www.sb.gob.do/media/rknhfudy/ley-45-20-sobre-garantias-mobiliarias.pdf' },
     { name: 'Banco Agrícola: Memoria institucional 2024 (PDF, publicada en sb.gob.do)', url: 'https://www.sb.gob.do/media/evimlnio/31-de-diciembre-2024.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 659 de 1965 que modifica la Ley 6186 (PDF)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20659%20Modifica%20varios%20articulos%20de%20la%20ley%206186%20de%20Fomento%20Agricola.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios, G. O. 11211, art. 15 (PDF)', url: 'https://consultoria.gov.do/api/document/3403704' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 157-09 sobre el Seguro Agropecuario, art. 26 (PDF)', url: 'https://www.consultoria.gov.do/api/document/3361989' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1963)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1963 (páginas 139–238 del tomo), sin las modificaciones posteriores', en: 'original 1963 text (pages 139–238 of the volume), without later changes' }, ocr: true, page: 137 },
 };

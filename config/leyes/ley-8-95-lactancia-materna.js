@@ -111,8 +111,14 @@ module.exports = {
     { n: '11', es: 'Nadie puede promocionar estos productos en ningún lugar: ni descuentos, ni regalos, ni muestras.', en: 'No one may promote these products anywhere: no discounts, gifts or samples.' },
     { n: '17', es: 'Lo que debe decir la etiqueta de la fórmula infantil, entre otras cosas que la leche materna es mejor.', en: 'What the infant formula label must say, including that breast milk is better.' },
     { n: '240', ley: 'ley-16-92-codigo-de-trabajo', es: 'La trabajadora que está lactando tiene tres descansos pagados en su jornada, de 20 minutos por lo menos cada uno, para amamantar.', en: 'A breastfeeding worker has three paid breaks in her working day, of at least 20 minutes each, to breastfeed.' },
+    { n: "243", ley: "ley-16-92-codigo-de-trabajo", es: "En el primer año del bebé, la trabajadora puede tomar medio día cada mes para llevarlo al pediatra.", en: "In the baby’s first year, the worker can take half a day each month for visits to the paediatrician.", de: "Im ersten Lebensjahr des Babys kann die Arbeitnehmerin jeden Monat einen halben Tag für den Kinderarzt nehmen." },
   ],
   faq: [
+    {
+      q: {"es":"¿Me dan tiempo en el trabajo para llevar al bebé al pediatra?","en":"Do I get time off work to take my baby to the paediatrician?","de":"Bekomme ich frei, um mein Baby zum Kinderarzt zu bringen?"},
+      a: {"es":"Sí. Durante el primer año del bebé puede tomar medio día cada mes, según le convenga, para llevarlo al pediatra. Lo dice el artículo 243 del Código de Trabajo.","en":"Yes. During the baby’s first year you can take half a day each month, when it suits you, to go to the paediatrician. Article 243 of the Labour Code says so.","de":"Ja. Im ersten Lebensjahr des Babys können Sie jeden Monat einen halben Tag nehmen, wie es Ihnen passt, um zum Kinderarzt zu gehen. So steht es in Artikel 243 des Arbeitsgesetzbuchs."},
+    },
+
     {
       q: { es: '¿Cuántos descansos me tocan para amamantar en el trabajo?', en: 'How many breaks do I get to breastfeed at work?' },
       a: { es: 'Tres descansos pagados en su jornada, de 20 minutos por lo menos cada uno, mientras esté lactando. Lo dice el artículo 240 del Código de Trabajo, y la Ley 8-95 manda al Estado a vigilar que se cumpla.', en: 'Three paid breaks in your working day, of at least 20 minutes each, while you are breastfeeding. Article 240 of the Labour Code says so, and Law 8-95 tells the State to make sure it is followed.' },
@@ -138,7 +144,7 @@ module.exports = {
   related: ['ley-16-92-codigo-de-trabajo', 'ley-42-01-salud', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-87-01-seguridad-social'],
   sources: [
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 1995, núm. 9912 del 30 de septiembre de 1995, Ley núm. 8-95 (PDF del año, página 648)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1995.pdf' },
-    { name: 'Ministerio de Trabajo: Código de Trabajo (Ley 16-92), artículo 240 (PDF)', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf' },
+    { name: 'Ministerio de Trabajo: Código de Trabajo (Ley 16-92), artículos 240 y 243 (PDF)', url: 'https://mt.gob.do/wp-content/uploads/2024/07/codigo_de_trabajo.pdf' },
   ],
   checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 9912, 30 de septiembre de 1995)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1995.pdf', fetched: '2026-12-23', edition: { es: 'texto original publicado en la Gaceta Oficial núm. 9912 (página 648 del tomo de 1995)', en: 'original text published in Official Gazette no. 9912 (page 648 of the 1995 volume)' }, ocr: false, page: 648 },

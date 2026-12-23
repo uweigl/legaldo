@@ -37,6 +37,8 @@ module.exports = {
     { es: 'Si se casa, se divorcia o cambia de nombre, tiene que llevar su cédula al centro de cedulación.', en: 'If you marry, divorce or change your name, you must take your ID card to the ID centre.' },
     { es: 'Si va a mudar su voto, hágalo con tiempo: la inscripción se cierra 120 días antes de las elecciones.', en: 'If you are moving where you vote, do it early: registration closes 120 days before the elections.' },
     { es: 'No puede enseñar su boleta: el voto secreto también es un deber.', en: 'You can’t show your ballot: the secret vote is also a duty.' },
+    { es: 'Cambie su cédula vieja: según la JCE, deja de valer dentro del país el 31 de marzo de 2027.', en: 'Swap your old ID card: according to the JCE, it stops being valid inside the country on 31 March 2027.', de: 'Tauschen Sie Ihre alte Cédula um: Laut JCE gilt sie im Land nur noch bis zum 31. März 2027.' },
+    { es: 'No venda su voto ni preste su cédula para que otro vote: es delito.', en: 'Don’t sell your vote or lend your ID card so someone else can vote: it is a crime.', de: 'Verkaufen Sie Ihre Stimme nicht und leihen Sie Ihre Cédula nicht zum Wählen aus: Das ist strafbar.' },
   ],
   parts: [
     {
@@ -72,6 +74,14 @@ module.exports = {
       p: {
         es: 'El secreto del voto es un derecho y también un deber: nadie puede averiguar por quién votó usted, y usted no puede enseñar su boleta.\n\nEl día de las elecciones no es laborable donde se vota. Si su trabajo no se puede parar, el patrón tiene que darle el tiempo para ir a votar sin descontarle nada del sueldo.\n\nDesde 24 horas antes de la elección hasta 12 horas después de cerrar la votación no se puede vender ni repartir bebidas alcohólicas, salvo en los hoteles de zonas turísticas que la JCE identifique. La campaña termina a las doce de la noche del jueves antes de las elecciones, y en los ocho días antes de votar no se pueden publicar encuestas.\n\nNadie puede detener a un votante en las 24 horas antes del cierre, salvo en flagrante delito o con orden escrita de un juez.',
         en: 'The secrecy of the vote is a right and also a duty: nobody may find out whom you voted for, and you may not show your ballot.\n\nElection day is not a working day where voting takes place. If your job cannot stop, the employer must give you time to vote without docking your pay.\n\nFrom 24 hours before the election until 12 hours after polls close, alcoholic drinks may not be sold or handed out, except in hotels in tourist zones identified by the JCE. Campaigning ends at midnight on the Thursday before the election, and polls may not be published in the eight days before voting.\n\nNobody may arrest a voter in the 24 hours before polls close, except when caught in the act or with a judge\'s written order.',
+      },
+    },
+    {
+      h: { es: '¿Qué cosas castiga la ley en las elecciones?', en: 'What does the law punish in elections?', de: 'Was bestraft das Gesetz bei Wahlen?' },
+      p: {
+        es: 'Vender el voto es delito, y comprarlo también. La ley castiga con 1 a 3 años de reclusión a quien pide regalos para votar por alguien y a quien soborna a un votante. La misma pena tiene quien compra o vende cédulas, quien vota dos veces y quien vota con el nombre de otro.\n\nTambién se castiga meterse con el trabajo de la gente. Amenazar a un empleado público o privado con quitarle el puesto o bajarle el sueldo para influir en su voto lleva esa misma pena.\n\nEl patrón que bota a un trabajador, lo amenaza o le rebaja el sueldo por ejercer su derecho a elegir se expone a 1 a 6 meses de prisión y a una multa.\n\nEnseñar la boleta ya marcada también es delito. Se castiga con 3 meses a 1 año de prisión y multa. Así que no le tome fotos para probar por quién votó.',
+        en: 'Selling your vote is a crime, and so is buying one. The law punishes with 1 to 3 years in prison anyone who asks for gifts in return for a vote and anyone who bribes a voter. The same penalty applies to buying or selling cédulas, voting twice and voting under someone else’s name.\n\nInterfering with people’s jobs is punished too. Threatening a public or private employee with losing the job or pay to influence their vote carries that same penalty.\n\nAn employer who dismisses, threatens or cuts the pay of a worker for exercising the right to vote faces 1 to 6 months in prison and a fine.\n\nShowing your marked ballot is also a crime. It carries 3 months to 1 year in prison and a fine. So do not photograph it to prove who you voted for.',
+        de: 'Die eigene Stimme zu verkaufen ist strafbar, sie zu kaufen auch. Das Gesetz bestraft mit 1 bis 3 Jahren Haft, wer Geschenke für seine Stimme verlangt und wer einen Wähler besticht. Dieselbe Strafe gilt für den Kauf oder Verkauf von Cédulas, für doppeltes Wählen und für das Wählen unter fremdem Namen.\n\nAuch Druck am Arbeitsplatz wird bestraft. Wer öffentlichen oder privaten Angestellten mit Kündigung oder weniger Lohn droht, um ihre Stimme zu beeinflussen, bekommt dieselbe Strafe.\n\nEin Arbeitgeber, der einen Arbeiter entlässt, bedroht oder ihm den Lohn kürzt, weil er sein Wahlrecht ausübt, riskiert 1 bis 6 Monate Gefängnis und eine Geldstrafe.\n\nAuch den ausgefüllten Stimmzettel zu zeigen ist strafbar: 3 Monate bis 1 Jahr Gefängnis und Geldstrafe. Fotografieren Sie ihn also nicht, um Ihre Wahl zu beweisen.',
       },
     },
     {
@@ -118,6 +128,8 @@ module.exports = {
     { n: '156', es: 'Los artículos 156, 157 y 158 hablaban de las candidaturas independientes. La Ley 13-26 los derogó en marzo de 2026.', en: 'Articles 156, 157 and 158 were about independent candidacies. Law 13-26 repealed them in March 2026.' },
     { n: '229', es: 'El día de elecciones no es laborable; quien deba trabajar tiene derecho al tiempo para votar sin rebaja de salario.', en: 'Election day is not a working day; anyone who must work is entitled to time to vote without loss of pay.' },
     { n: '236', es: 'Se vota en un solo día, de 7:00 a. m. a 5:00 p. m., presentando la cédula de identidad y electoral.', en: 'Voting takes place on one day, from 7 a.m. to 5 p.m., showing the cédula de identidad y electoral.' },
+    { n: '312', es: 'El empleador que despide, amenaza o rebaja el sueldo a un trabajador por su derecho a elegir va de 1 a 6 meses a prisión y paga multa.', en: 'An employer who dismisses, threatens or cuts the pay of a worker over the right to vote faces 1 to 6 months in prison and a fine.', de: 'Ein Arbeitgeber, der einen Arbeiter wegen seines Wahlrechts entlässt, bedroht oder ihm den Lohn kürzt, bekommt 1 bis 6 Monate Gefängnis und eine Geldstrafe.' },
+    { n: '316', es: 'De 1 a 3 años de reclusión por votar dos veces o con otro nombre, pedir regalos por el voto, sobornar a un votante o comprar y vender cédulas, entre otros.', en: '1 to 3 years in prison for voting twice or under another name, asking for gifts for a vote, bribing a voter or buying and selling cédulas, among others.', de: '1 bis 3 Jahre Haft unter anderem für doppeltes Wählen oder Wählen unter fremdem Namen, Geschenke für die Stimme, Bestechung von Wählern und Handel mit Cédulas.' },
   ],
   faq: [
     {
@@ -125,8 +137,8 @@ module.exports = {
       a: { es: 'De 7 de la mañana a 5 de la tarde, salvo que la JCE amplíe el horario. A las 5 se cierra la entrada, pero votan quienes ya están en la fila.', en: 'From 7 a.m. to 5 p.m., unless the JCE extends it. At 5 entry closes, but those already in line still vote.' },
     },
     {
-      q: { es: '¿Puedo votar con la cédula vencida o sin cédula?', en: 'Can I vote with an expired cédula or without one?' },
-      a: { es: 'La ley exige presentar la cédula de identidad y electoral para verificar que usted está en el padrón; sin ella no se puede votar. Si la suya está vencida, dañada o con datos viejos, renuévela con tiempo en la JCE.', en: 'The law requires you to show your cédula de identidad y electoral to check you are on the roll; without it you cannot vote. If yours is expired, damaged or out of date, renew it in good time at the JCE.' },
+      q: { es: '¿Puedo votar con la cédula vencida o sin cédula?', en: 'Can I vote with an expired cédula or without one?', de: 'Kann ich mit abgelaufener Cédula oder ohne Cédula wählen?' },
+      a: { es: 'Sin cédula no se puede votar: la ley exige presentarla para verificar que usted está en el padrón. Además, la JCE está cambiando todas las cédulas. La vieja vale dentro del país hasta el 31 de marzo de 2027, y la JCE dijo que no habrá prórroga. Desde el 1 de abril de 2027 solo sirve la nueva, también para las primarias de octubre de 2027 y las elecciones de 2028. Si vive en el exterior, tiene hasta enero de 2028.', en: 'Without a cédula you cannot vote: the law requires you to show it to check you are on the roll. Also, the JCE is replacing all cédulas. The old one is valid inside the country until 31 March 2027, and the JCE said there will be no extension. From 1 April 2027 only the new one works, also for the October 2027 primaries and the 2028 elections. If you live abroad, you have until January 2028.', de: 'Ohne Cédula können Sie nicht wählen: Das Gesetz verlangt sie, um zu prüfen, ob Sie im Wählerverzeichnis stehen. Außerdem tauscht die JCE alle Cédulas aus. Die alte gilt im Land bis zum 31. März 2027, und laut JCE gibt es keine Verlängerung. Ab dem 1. April 2027 gilt nur die neue, auch für die Vorwahlen im Oktober 2027 und die Wahlen 2028. Wer im Ausland lebt, hat bis Januar 2028 Zeit.' },
     },
     {
       q: { es: '¿Me tienen que dar el día libre en el trabajo para votar?', en: 'Does my employer have to give me time off to vote?' },
@@ -146,12 +158,13 @@ module.exports = {
     },
   ],
   services: ['cedula-problemas', 'cedula-pasaporte', 'partidos'],
-  related: ['ley-33-18-partidos-politicos', 'ley-4-23-actos-del-estado-civil', 'constitucion-dominicana', 'ley-176-07-municipios', 'ley-137-11-tribunal-constitucional'],
+  related: ['ley-8-92-cedula', 'ley-33-18-partidos-politicos', 'ley-4-23-actos-del-estado-civil', 'constitucion-dominicana', 'ley-176-07-municipios', 'ley-137-11-tribunal-constitucional'],
   sources: [
     { name: 'Junta Central Electoral: Ley núm. 20-23, Gaceta Oficial núm. 11100 (PDF)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download' },
     { name: 'Acento: editorial sobre la sentencia TC/0788/24 y los artículos 156 y 157 de la Ley 20-23 (17/12/2024)', url: 'https://acento.com.do/editorial/una-extralimitacion-manipuladora-del-tribunal-constitucional-9435541.html' },
     { name: 'Presidencia de la República: promulgación de la Ley núm. 13-26 sobre las candidaturas independientes', url: 'https://presidencia.gob.do/noticias/presidente-abinader-promulga-ley-num-13-26-aprobada-por-el-congreso-nacional-respecto' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Consulta de legislación (Ley núm. 13-26, del 26 de marzo de 2026, Gaceta Oficial núm. 11236: título oficial)', url: 'https://www.consultoria.gov.do/consultas' },
+    { name: 'Junta Central Electoral: JCE alcanza cinco millones de cédulas renovadas y advierte que no habrá prórroga (2 de diciembre de 2026)', url: 'https://jce.gob.do/Noticias/jce-alcanza-cinco-millones-de-cedulas-renovadas-y-advierte-que-no-habra-prorroga' },
   ],
   checked: '2026-12-23',
   fulltext: { name: 'Junta Central Electoral (Gaceta Oficial núm. 11100)', url: 'https://jce.gob.do/portaltransparencia/Repositorio?EntryId=24762&Command=Core_Download', fetched: '2026-12-20', ocr: false },

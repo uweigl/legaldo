@@ -115,6 +115,7 @@ module.exports = {
     { n: '93', es: 'La distribuidora debe dar servicio a quien lo pida, compensar la energía no servida y pagar el triple si corta por un falso atraso.', en: 'The distributor must supply whoever asks, compensate energy not supplied and pay triple for a cut-off over a non-existent debt.' },
     { n: '94', es: 'El usuario puede instalar su propio medidor dentro de su propiedad para comparar.', en: 'Customers may install their own meter inside their property to compare.' },
     { n: '95', es: 'Permite el corte si una factura no se paga en 30 días; no aplica a hospitales, escuelas, asilos ni alumbrado público.', en: 'Allows a cut-off if a bill is unpaid after 30 days; not for hospitals, schools, care homes or street lighting.' },
+    { n: '96', es: 'Solo debe la factura quien firmó el contrato. El nuevo ocupante o comprador responde por su propio consumo y la empresa debe hacerle su contrato.', en: 'Only the person who signed the contract owes the bill. The new occupant or buyer answers for their own use, and the company must give them a contract.', de: 'Nur wer den Vertrag unterschrieben hat, schuldet die Rechnung. Der neue Bewohner oder Käufer haftet für seinen eigenen Verbrauch, und der Versorger muss ihm einen Vertrag geben.' },
     { n: '121', es: 'Crea la Oficina de Protección al Consumidor de Electricidad (Protecom), bajo la Superintendencia de Electricidad.', en: 'Creates the Electricity Consumer Protection Office (Protecom), under the Superintendency of Electricity.' },
     { n: '125', es: 'Define el fraude eléctrico, incluida la facturación intencional de energía no servida.', en: 'Defines electricity fraud, including knowingly billing for energy not supplied.' },
   ],
@@ -139,6 +140,10 @@ module.exports = {
       q: { es: '¿Me pueden cortar la luz por un acta de fraude?', en: 'Can they cut my power because of a fraud report?' },
       a: { es: 'No de inmediato. La ley dice que la distribuidora no puede suspender el servicio solo por el acta: necesita orden judicial o decisión de la Superintendencia de Electricidad. Igual queda la obligación de pagar la energía si se prueba el fraude.', en: 'Not immediately. The law says the distributor cannot suspend service on the report alone: it needs a court order or a Superintendency of Electricity decision. The duty to pay for the energy remains if the fraud is proven.' },
     },
+    {
+      q: { es: '¿Tengo que pagar la deuda de luz del inquilino o dueño anterior?', en: 'Do I have to pay the electricity debt of the previous tenant or owner?', de: 'Muss ich die Stromschulden des Vormieters oder Vorbesitzers zahlen?' },
+      a: { es: 'No. El artículo 96 dice que solo debe la factura quien firmó el contrato de luz, y que cada ocupante responde por lo que él mismo consume. La empresa debe hacerle un contrato a usted, el nuevo ocupante o comprador. Hágalo enseguida: si usa la luz sin contrato, la empresa puede cortar de una vez, y usted tendrá que pagar lo que consumió y firmar el contrato.', en: 'No. Article 96 says only the person who signed the electricity contract owes the bill, and that each occupant answers for their own use. The company must give you, the new occupant or buyer, a contract. Do it right away: if you use power without a contract, the company can cut it at once, and you will have to pay for what you used and sign the contract.', de: 'Nein. Artikel 96 sagt: Nur wer den Stromvertrag unterschrieben hat, schuldet die Rechnung, und jeder Bewohner haftet für seinen eigenen Verbrauch. Der Versorger muss Ihnen als neuem Bewohner oder Käufer einen Vertrag geben. Tun Sie das sofort: Wer Strom ohne Vertrag nutzt, dem darf der Versorger gleich abschalten, und Sie müssen den Verbrauch bezahlen und den Vertrag unterschreiben.' },
+    },
   ],
   services: ['servicios-publicos', 'fraude-electrico', 'accidente-electrico', 'paneles-solares'],
   related: ['ley-57-07-energias-renovables', 'ley-358-05-proteccion-al-consumidor', 'ley-107-13-derechos-ante-la-administracion', 'ley-344-expropiacion'],
@@ -146,6 +151,8 @@ module.exports = {
     { name: 'MICM: Ley General de Electricidad núm. 125-01, modificada por la Ley núm. 186-07 (texto consolidado, PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20186-07%20que%20modifica%20Ley%20General%20de%20Electricidad%20No.125-01.pdf' },
     { name: 'Pro Consumidor: Ley General de Electricidad núm. 125-01, G. O. 10095 (PDF)', url: 'https://www.proconsumidor.gob.do/documentos/Ley_General_de_Electricidad_No._125-01.pdf' },
     { name: 'Pro Consumidor: Reglamento de la Superintendencia de Electricidad para las reclamaciones Empresas de Distribución - Usuarios (Protecom, PDF)', url: 'https://www.proconsumidor.gob.do/documentos/leyes/de_interes/reglamento_protecom.pdf' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial núm. 10429 del 9 de agosto de 2007, Ley 186-07 (PDF del año 2007)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2007.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20186-07%20que%20modifica%20Ley%20General%20de%20Electricidad%20No.125-01.pdf', fetched: '2026-12-23', edition: { es: 'texto con las modificaciones de la Ley 186-07, preparado por el ministerio', en: 'text with the changes made by Law 186-07, prepared by the ministry', de: 'Text mit den Änderungen durch das Gesetz 186-07, vom Ministerium zusammengestellt' }, ocr: false },
 };
