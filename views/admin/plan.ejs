@@ -9,6 +9,7 @@
    const canMove = (t) => !['pay', 'confirm', 'call', 'reply'].includes(t.kind);
    const dayName = (d) => i18n.dateFormat(i18n.locale(lang), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
    const move = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><button class="link" type="submit" title="<%= tr('Pasarla a su próximo día de trabajo', 'Move it to your next working day') %>"><%= tr('Mañana', 'Tomorrow') %></button></form><% };
+   const notDate = (t) => { %><form method="post" action="/admin/plan/posponer" class="plan-move"><%- csrfField %><input type="hidden" name="key" value="<%= t.key %>"><input type="hidden" name="never" value="1"><button class="link" type="submit" title="<%= tr('Leo no vuelve a preguntarle por ese día', 'Leo will not ask about that day again') %>"><%= tr('No es una fecha del caso', 'Not a date of the case') %></button></form><% };
    const doneBtn = (t, big) => { %><form method="post" action="/admin/recordatorios/<%= t.reminderId %>/hecho" class="plan-move"><%- csrfField %><button class="<%= big ? 'btn btn-ghost' : 'link plan-done-link' %>" type="submit">✓ <%= tr('Hecho', 'Done') %></button></form><% }; %>
 <section class="leo-plan" id="plan" aria-labelledby="plan-h">
   <div class="plan-head">
@@ -29,7 +30,7 @@
   <% if (p.agenda.length) { %>
     <ol class="plan-agenda" aria-label="<%= tr('Agenda de hoy', 'Today’s agenda') %>">
       <% p.agenda.forEach((t) => { %>
-        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="plan-ok">✓</span><% } %></a></li>
+        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time || tr('Hoy', 'Today') %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="hint"><%= tr('ya pasó', 'time passed') %></span><% } %></a></li>
       <% }) %>
     </ol>
   <% } %>
@@ -44,6 +45,7 @@
         <a class="btn btn-xl" href="<%= go(t) %>"><%= t.kind === 'rem' ? tr('Abrir', 'Open') : tr('Empezar', 'Start') %> →</a>
         <% if (t.kind === 'rem') doneBtn(t, true); %>
         <% if (canMove(t)) move(t); %>
+        <% if (t.kind === 'date') notDate(t); %>
       </div>
     </div>
     <% if (left > 1) { %>
@@ -53,7 +55,7 @@
           <li>
             <a href="<%= go(t) %>"><span aria-hidden="true"><%= t.icon %></span> <span class="plan-t"><strong><%= L(t.title) %></strong><% if (t.who) { %><small><%= t.who %></small><% } %></span>
               <span class="plan-due<%= t.late ? ' is-late' : '' %>"><%= t.late ? due(t) : '⏱ ' + mins(t.mins) %></span></a>
-            <% if (t.kind === 'rem') doneBtn(t); else if (canMove(t)) move(t); %>
+            <% if (t.kind === 'rem') doneBtn(t); else if (canMove(t)) move(t); if (t.kind === 'date') notDate(t); %>
           </li>
         <% }) %>
       </ol>
