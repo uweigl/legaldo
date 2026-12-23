@@ -222,7 +222,7 @@ r.get('/leyes/:id', (req, res) => {
     LV: LV(), video: LV().video(law.id, res.locals.lang),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
-    text: fullText(law),
+    text: fullText(law), german: leyes.hasGerman(law),
     answerOf: (i) => require('../answers').of(law, i),   // each question's own page
     // Where an article's number links: its own law's text, or the other law it belongs to (`ley`), when that text is shown
     artHref: (a) => {

@@ -177,7 +177,7 @@ function legislation(l, lang, url) {
     '@id': `${url}#articulo`,
     headline: text(l.short, lang).slice(0, 110),
     description: text(l.summary, lang),
-    inLanguage: lang === 'de' ? 'en' : lang,
+    inLanguage: lang === 'de' && !require('../config/leyes').hasGerman(l) ? 'en' : lang,
     url,
     mainEntityOfPage: url,
     image: `${BASE_URL}/img/leyes/${l.id}.webp`,

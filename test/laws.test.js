@@ -330,3 +330,9 @@ test('the visual history: eras touch and follow each other, every reference is a
   for (const m of html.matchAll(/<li[^>]* data-t="([^"]*)"/g)) assert.ok(threads.has(m[1]), 'topic ' + m[1]);
   assert.doesNotMatch(html, /<style|\sstyle="|<script>/);
 });
+
+test('every text of the law pages has its German', async () => {
+  const missing = [];
+  for (const l of leyes.laws) leyes.eachText(l, (t, place) => { if (!t.de) missing.push(l.id + ' ' + place); });
+  assert.deepEqual(missing.slice(0, 10), [], 'node scripts/law-german.js lists them');
+});

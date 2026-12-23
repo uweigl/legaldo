@@ -10,7 +10,7 @@
   <p class="eyebrow"><% if (law.kind === 'ley' && law.number) { %><%= name %> · <%= tr('explicada fácil', 'explained simply', 'einfach erklärt') %><% } else { %><%= tr('Explicado fácil', 'Explained simply', 'Einfach erklärt') %><% } %></p>
   <h1><%= both || law.kind !== 'ley' ? L(law.short) : name %></h1>
   <p class="lw-status lw-<%= st.code %>"><%= stName %></p>
-  <% if (lang === 'de') { %><p class="hint"><%= 'Diese Erklärung gibt es auf Spanisch und Englisch; hier steht die englische Fassung.' %></p><% } %>
+  <% if (lang === 'de' && !german) { %><p class="hint">Ein Teil dieser Erklärung wurde neu geschrieben und steht hier noch auf Englisch.</p><% } %>
   <div class="lw-intro"><% paras(law.intro).forEach((p) => { %><p class="lead"><%= p %></p><% }) %></div>
   <% if (st.note && L(st.note)) { if (st.code === 'derogada') { %><p class="hint lw-note"><%= L(st.note) %></p><% } else { %><details class="lw-note"><summary><%= st.code === 'modificada' ? tr('Qué le han cambiado a esta ley', 'What has changed in this law', 'Was an diesem Gesetz geändert wurde') : tr('Sobre su vigencia', 'About its validity', 'Zur Geltung') %></summary><p class="hint"><%= L(st.note) %></p></details><% } } %>
 

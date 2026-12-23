@@ -4,7 +4,8 @@
 // One file per law in this folder (`<id>.js`); this file loads them all.
 // `node scripts/check-laws.js` checks every file; a test runs it too.
 //
-// The shape of one law (Spanish is the source; English beside it; German pages show the English text):
+// The shape of one law (Spanish is the source; English beside it; German comes from
+// config/leyes/de/<id>.json, made by scripts/law-german.js, or from a `de` written beside them; without it the English shows):
 //   id        URL slug, `ley-16-92-codigo-de-trabajo` (/leyes/<id>): "ley-<number>-<everyday name>", or the code's name
 //   number    '16-92' as published, or null (codes without a number, the Constitution)
 //   kind      'ley' | 'codigo' | 'constitucion'
@@ -48,6 +49,7 @@
 //             the source there
 // Rules: facts only from the sources; no times or outcomes promised; before hiring it is "un abogado de Juris"
 // ("él o ella"), never "su abogado"; usted in Spanish; no HTML in the text.
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -74,6 +76,22 @@ const laws = fs.readdirSync(dir)
   .filter((f) => /^[a-z0-9-]+\.js$/.test(f) && f !== 'index.js')
   .map((f) => require(path.join(dir, f)))
   .filter((l) => l && l.id);
+// The German of each text (config/leyes/de/<id>.json), found by a fingerprint of the Spanish and English it translates
+const germanKey = (t) => crypto.createHash('sha256').update(t.es + '\u0000' + t.en).digest('base64url').slice(0, 12);
+function eachText(o, fn, place = '') {
+  if (!o || typeof o !== 'object') return;
+  if (typeof o.es === 'string' && typeof o.en === 'string') fn(o, place);
+  for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') eachText(v, fn, place ? place + '.' + k : k);
+}
+for (const law of laws) {
+  const file = path.join(dir, 'de', law.id + '.json');
+  if (!fs.existsSync(file)) continue;
+  const de = JSON.parse(fs.readFileSync(file, 'utf8'));
+  eachText(law, (t) => { if (!t.de) { const g = de[germanKey(t)]; if (g) t.de = g; } });
+}
+const GERMAN = new Set(laws.filter((law) => { let ok = true; eachText(law, (t) => { if (!t.de) ok = false; }); return ok; }).map((l) => l.id));
+const hasGerman = (law) => GERMAN.has(law.id);   // the whole page reads in German
+
 // The order on the index: the Constitution and codes first, then by number's year (newest first) within a topic.
 const year = (l) => { const m = /-(\d{2,4})$/.exec(l.number || ''); if (!m) return 0; const y = Number(m[1]); return y < 100 ? (y > 30 ? 1900 + y : 2000 + y) : y; };
 laws.sort((a, b) => (a.kind === 'constitucion' ? -1 : 0) - (b.kind === 'constitucion' ? -1 : 0) || (a.kind === 'codigo' ? -1 : 0) - (b.kind === 'codigo' ? -1 : 0) || year(b) - year(a) || a.id.localeCompare(b.id));
@@ -87,4 +105,4 @@ const lawsFor = (serviceId, max = 4) => laws.filter((l) => (l.services || []).in
   .sort((a, b) => (a[1] - b[1]) || (b[0].services.length - a[0].services.length) || (laws.indexOf(a[0]) - laws.indexOf(b[0])))
   .map(([l]) => l).slice(0, max);
 
-module.exports = { laws, byId, TOPICS, img, year, lawsFor };
+module.exports = { laws, byId, TOPICS, img, year, lawsFor, hasGerman, germanKey, eachText };
