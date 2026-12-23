@@ -4762,7 +4762,7 @@ html.is-app .pd-appcard { display: none; }
 .sl-actions .btn { max-width: 100%; }
 @media print {
   @page papeles { margin: 14mm 16mm; }
-  html:has(.sl-page) { page: papeles; }
+  html.h-papers { page: papeles; }
   .sl-page { padding: 0; font-size: 11pt; color: #000; }
   .sl-page .sl-letter { display: flex; gap: 3mm; align-items: center; padding-bottom: 3mm; margin-bottom: 5mm; border-bottom: 1pt solid #002d62; }
   .sl-letter p { margin: 0; line-height: 1.25; }
