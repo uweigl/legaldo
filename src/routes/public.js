@@ -379,6 +379,7 @@ r.post('/empezar/varios', (req, res) => {
   res.flash('ok', ids.length === 1 ? 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.' : 'Se crearon sus ' + ids.length + ' casos. Cada uno tiene su precio y sus documentos; contrate cada uno cuando quiera.',
     ids.length === 1 ? 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.' : 'Your ' + ids.length + ' cases are created. Each has its price and its documents; hire each one when you are ready.',
     ids.length === 1 ? 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.' : 'Ihre ' + ids.length + ' Fälle sind angelegt. Jeder hat seinen Preis und seine Dokumente; beauftragen Sie jeden, wann Sie möchten.');
+  res.moment('case');
   res.redirect(ids.length === 1 ? `/portal/casos/${ids[0]}` : '/portal');
 });
 
@@ -442,6 +443,7 @@ r.post('/empezar', (req, res) => {
   }
   if (services.byId[form.service].price || (services.byId[form.service].pct || {}).min) {
     res.flash('ok', 'Su caso está creado. Revise el precio y contrate cuando quiera: contratar no cobra nada.', 'Your case is created. Check the price and hire when you are ready: hiring charges nothing.', 'Ihr Fall ist angelegt. Prüfen Sie den Preis und beauftragen Sie, wann Sie möchten: Die Beauftragung kostet nichts.');
+    res.moment('case');
     return res.redirect(`/portal/casos/${id}`);
   }
   const pct = services.byId[form.service].pct;
@@ -451,6 +453,7 @@ r.post('/empezar', (req, res) => {
     `We received your case. Your fee is ${pct.n}% ${pct.of.en}; a Juris lawyer confirms here the sum it is calculated on, and we let you know as soon as it is ready.`,
     `Wir haben Ihren Fall erhalten. Ihr Honorar beträgt ${pct.n} % ${pct.of.de || pct.of.en}; ein Anwalt oder eine Anwältin von Juris bestätigt Ihnen hier, auf welchen Betrag es berechnet wird, und wir benachrichtigen Sie, sobald es so weit ist.`
   );
+  res.moment('case');
   res.redirect(`/portal/casos/${id}`);
 });
 

@@ -38,7 +38,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <%# asset() adds ?v=<content hash>, so these files can be cached for a year and still change with each deploy (src/perf.js). %>
   <% const A = locals.asset || ((p) => p); %><%# Public pages take public.css, style.css without the office-only rules (scripts/split-css.js); the Oficina Digital and the Despacho take style.css whole %><link rel="stylesheet" href="<%= A(locals.officeCss ? '/css/style.css' : '/css/public.css') %>">
-  <script src="<%= A('/js/sound.js') %>" defer></script>
+  <script src="<%= A('/js/sound.js') %>" data-kit="<%= A('/js/sound-kit.js') %>" defer></script>
   <%# replay.js before app.js: it notes which elements the server sent. %><% if (!locals.replayView && !(user && user.role === 'admin') && !/^\/(portal|cuenta|sala|admin|bienvenida|invitacion|empresa\/invitacion|ingresar\/enlace)(\/|$)/.test(path)) { %><script src="<%= A('/js/replay.js') %>" defer></script><% } %>
   <script src="<%= A('/js/app.js') %>" defer></script>
   <% if (user) { %><script src="<%= A('/js/scan.js') %>" defer></script><% } %>
@@ -61,6 +61,8 @@
     <% if (user && user.role === 'admin') { %><a class="find-btn" href="/admin/casos?ver=todos#ux5-q" aria-label="<%= tr('Buscar un cliente o un caso', 'Find a client or a case') %>" data-tip="<%= tr('Buscar un cliente o un caso: nombre, número, teléfono o servicio', 'Find a client or a case: name, number, phone or service') %>"><span aria-hidden="true" class="find-ico"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> <span class="find-label"><%= tr('Buscar', 'Search', 'Suchen') %></span></a><% } %>
     <%# Signed-in pages keep the header quiet: the language choice moves into the account menu. %>
     <% const quietHead = !!user && /^\/(portal|cuenta|admin)(\/|$)/.test(path); %>
+    <%# Sounds on or off, on every page; remembered on this device (public/js/sound.js) %>
+    <button class="snd-btn no-print" type="button" role="switch" aria-checked="true" data-sound-switch aria-label="<%= tr('Sonidos', 'Sounds', 'Töne') %>" data-on="<%= tr('Sonidos: activados', 'Sounds: on', 'Töne: an') %>" data-off="<%= tr('Sonidos: apagados', 'Sounds: off', 'Töne: aus') %>"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5 7 9H3.5v6H7l4.5 4z"/><g class="snd-waves"><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="snd-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
     <% if (!quietHead) { %><%- include('lang-menu') %><% } %>
     <%# Signed in (client or lawyer): the person's initials at the top right open the account menu, with sign-out.
         A client's menu also leads to the Oficina Digital and Mis pagos; a dot on the initials means something waits for them. %>
@@ -152,5 +154,5 @@
 <% } %>
 <main id="contenido">
 <% if (flash) { %>
-  <div class="wrap"><div class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast flash-lia" role="status"><img src="/img/mascota-<%= flash.type === 'error' ? 'ups' : 'ok' %>.svg" alt="" width="72" height="72"><% if (flash.now) { %><div class="flash-text"><p><%= tr(flash.es, flash.en, flash.de) %></p><p class="flash-now"><span aria-hidden="true">➡️</span> <%= tr(flash.now.es, flash.now.en, flash.now.de) %></p></div><% } else { %><p><%= tr(flash.es, flash.en, flash.de) %></p><% } %></div></div>
+  <div class="wrap"><div class="flash flash-<%= flash.type === 'error' ? 'error' : 'ok' %> flash-toast flash-lia" role="status"<% if (/^[a-z]{3,9}$/.test(flash.moment || '')) { %> data-moment="<%= flash.moment %>"<% } %>><img src="/img/mascota-<%= flash.type === 'error' ? 'ups' : 'ok' %>.svg" alt="" width="72" height="72"><% if (flash.now) { %><div class="flash-text"><p><%= tr(flash.es, flash.en, flash.de) %></p><p class="flash-now"><span aria-hidden="true">➡️</span> <%= tr(flash.now.es, flash.now.en, flash.now.de) %></p></div><% } else { %><p><%= tr(flash.es, flash.en, flash.de) %></p><% } %></div></div>
 <% } %>
