@@ -263,6 +263,12 @@
   var EN_KEEP = { son: 1, sons: 1, hand: 1, hands: 1, hit: 1, hits: 1, hire: 1, home: 1, house: 1, hurt: 1, hospital: 1, heir: 1, heirs: 1 };
   var EN_FN = { the: 1, my: 1, i: 1, and: 1, to: 1, of: 1, is: 1, was: 1, he: 1, she: 1, his: 1, her: 1, with: 1, for: 1, what: 1, how: 1, it: 1, me: 1, have: 1, want: 1, our: 1, they: 1, im: 1, dont: 1, can: 1, do: 1 };
   var ES_FN = { el: 1, la: 1, los: 1, las: 1, de: 1, que: 1, y: 1, mi: 1, mis: 1, en: 1, por: 1, con: 1, es: 1, un: 1, una: 1, me: 1, se: 1, no: 1, lo: 1, le: 1, quiero: 1, para: 1, pero: 1, del: 1, al: 1 };
+  // Everyday English words, and the word the catalog uses for the same thing (only in a message that reads as English)
+  var EN_SAME = {
+    mom: 'madre mother', moms: 'madre mother', mum: 'madre mother', dad: 'padre father', dads: 'padre father', grandma: 'abuela grandmother', grandpa: 'abuelo grandfather',
+    cop: 'policia police', cops: 'policia police', motorbike: 'motocicleta', states: 'exterior', overseas: 'exterior',
+    boston: 'exterior', miami: 'exterior', florida: 'exterior', jersey: 'exterior', bronx: 'exterior', queens: 'exterior', philly: 'exterior', canada: 'exterior', madrid: 'exterior', spain: 'exterior', italy: 'exterior', ohio: 'exterior'
+  };
   // English past forms to their base word, so "sold" meets "sell" and "took" meets "take"
   var EN_BASE = {};
   ('took=take taken=take sold=sell bought=buy paid=pay left=leave kept=keep gave=give given=give stole=steal stolen=steal lost=lose ' +
@@ -277,6 +283,8 @@
   var terms = function (text) {
     if (!SOUND_SAME) { SOUND_SAME = table(); Object.keys(SAME).forEach(function (k) { SOUND_SAME[sound(k)] = SAME[k]; }); }
     var out = [], words = plain(text).split(' '), lean = leaning(words), en = lean > 0, es = lean < 0, cut = en ? stem : root;
+    // "won't" and "wont" are one word, not "won" and "t"
+    if (en) words = plain(String(text).replace(/([a-z])['\u2019](?=(t|s|m|re|ve|ll|d)\b)/gi, '$1')).split(' ');
     words.forEach(function (w) {
       var keep = en && EN_KEEP[w];
       if (!w || (STOP[w] && !keep) || (w.length < 3 && !/\d/.test(w))) return;
@@ -285,7 +293,7 @@
       var sw = keep ? w : sound(w);
       if (STOP[sw] && !keep) return;
       out.push(cut(sw));
-      var same = (SAME[w0] || SAME[w] || SOUND_SAME[sw] || '') + (!es && (EN[w0] || EN[w]) ? ' ' + (EN[w0] || EN[w]) : '');
+      var same = (SAME[w0] || SAME[w] || SOUND_SAME[sw] || '') + (!es && (EN[w0] || EN[w]) ? ' ' + (EN[w0] || EN[w]) : '') + (en && EN_SAME[w0] ? ' ' + EN_SAME[w0] : '');
       if (same) same.split(' ').forEach(function (x) { if (x) out.push(root(sound(x))); });
     });
     return out;
