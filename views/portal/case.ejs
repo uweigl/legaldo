@@ -10,6 +10,20 @@
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
+  <% if (!['completed', 'closed'].includes(c.status)) { %>
+  <%# Papers added on the home page or in /empezar, waiting in this browser: public/js/papers.js puts them into this case %>
+  <div class="pc" data-papers-case="<%= base %>/documentos" hidden role="status"
+    data-t-going="<%= tr('Subiendo sus papeles: {a} de {n}…', 'Uploading your documents: {a} of {n}…', 'Ihre Dokumente werden hochgeladen: {a} von {n} …') %>"
+    data-t-done="<%= tr('Sus {n} papeles ya están en su caso.', 'Your {n} documents are in your case.', 'Ihre {n} Dokumente sind in Ihrem Fall.') %>" data-t-done1="<%= tr('Su papel ya está en su caso.', 'Your document is in your case.', 'Ihr Dokument ist in Ihrem Fall.') %>"
+    data-t-ask="<%= tr('Tiene {n} papeles esperando en este dispositivo. ¿Los subimos a este caso?', 'You have {n} documents waiting on this device. Upload them to this case?', 'Auf diesem Gerät warten {n} Dokumente. In diesen Fall hochladen?') %>" data-t-ask1="<%= tr('Tiene un papel esperando en este dispositivo. ¿Lo subimos a este caso?', 'You have a document waiting on this device. Upload it to this case?', 'Auf diesem Gerät wartet ein Dokument. In diesen Fall hochladen?') %>"
+    data-t-fail="<%= tr('No se pudo terminar de subir. Lo que falta sigue guardado en este dispositivo.', 'The upload did not finish. What is left is still kept on this device.', 'Das Hochladen wurde nicht beendet. Der Rest bleibt auf diesem Gerät gespeichert.') %>" data-t-retry="<%= tr('Intentar de nuevo', 'Try again', 'Erneut versuchen') %>">
+    <%- csrfField %>
+    <p data-pc-line></p>
+    <progress value="0" max="1" hidden aria-hidden="true"></progress>
+    <p class="actions" data-pc-acts hidden><button class="btn" type="button" data-pc-go><%= tr('Subir a este caso', 'Upload to this case', 'In diesen Fall hochladen') %></button> <button class="btn btn-ghost" type="button" data-pc-no><%= tr('Borrar de este dispositivo', 'Delete from this device', 'Von diesem Gerät löschen') %></button></p>
+    <p data-pc-see hidden><a href="<%= base %>?papeles=1#documentos"><%= tr('Verlos en Documentos', 'See them under Documents', 'Unter Dokumente ansehen') %></a></p>
+  </div>
+  <% } %>
   <% if (locals.lawyerName) { const lwIni = lawyerName.replace(/^(Lic|Licda|Licdo|Dr|Dra)\.?\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(''); %>
   <%# Who handles this case: the client's own lawyer (src/lawyers.js), with a link to their full profile %>
   <<%- lawyerIsMine ? 'a href="/portal/mi-abogado"' : 'div' %> class="case-lw">
@@ -420,4 +434,5 @@
     </aside>
   </div>
 </section>
+<script src="<%= (locals.asset || ((p) => p))('/js/papers.js') %>" defer></script>
 <%- include('../partials/bottom') %>

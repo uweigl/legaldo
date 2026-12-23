@@ -129,7 +129,7 @@ Paper grain, card-stock edges, carved form fields, press-down cards, key-like ch
 ## Context
 
 - **Office status** (`src/office.js`): "Oficina digital abierta 24/7" on the home page, contact page and Leo's help panel while `firm.alwaysOpen` is true.
-- **On the visitor's device only** (localStorage, never sent to the server): the last service they looked at (offered again on the home page for 14 days), a half-written case description (restored for 7 days, cleared on sending, with a button to clear it), and whether they dismissed the English offer.
+- **On the visitor's device only** (localStorage, never sent to the server): the last service they looked at (offered again on the home page for 14 days), a half-written case description (restored for 7 days, cleared on sending, with a button to clear it), photos and files added before the case is sent (at most a day, uploaded to the case when it is created), and whether they dismissed the English offer.
 - Visitors whose clock differs from Santo Domingo see both times; a device set to English is offered the English site once.
 - On the services page Leo describes the service under the pointer (time and number of documents).
 

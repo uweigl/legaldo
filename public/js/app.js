@@ -3082,6 +3082,7 @@ try {
   // Starting a case: first the case, then (one tap later) the person's details. Nothing is hidden if there
   // is anything there to see: an error, something already filled in, or no second part at all.
   var form = doc.querySelector('form[data-calm-steps]');
+  var fromHome = false; if (form) try { fromHome = sessionStorage.getItem('juris-inicio') === '1'; sessionStorage.removeItem('juris-inicio'); } catch (x) { /* storage off */ }
   if (form) {
     var sets = form.querySelectorAll('fieldset');
     var rest = sets.length > 1 ? [].filter.call(form.children, function (el) { return el !== sets[0] && el.tagName !== 'INPUT' && (sets[0].compareDocumentPosition(el) & 4); }) : [];
@@ -3105,6 +3106,8 @@ try {
       });
       form.addEventListener('invalid', function (e) { if (!sets[0].contains(e.target)) reveal(false); }, true);
       form.addEventListener('submit', function () { reveal(false); }, true);
+      // The case was already told on the home page (home-start.js): straight to the person's details
+      if (fromHome) { var onward = function () { if (!sets[0].querySelector(':invalid')) reveal(true); }; if (doc.readyState === 'complete') onward(); else addEventListener('load', function () { setTimeout(onward, 0); }); }
     }
   }
 })();
@@ -3888,6 +3891,7 @@ try {
 // Signing out clears unsent message drafts on this device (a shared computer keeps nothing private)
 document.addEventListener('submit', (e) => {
   if (e.defaultPrevented || !/\/salir$/.test(e.target.getAttribute('action') || '')) return;
+  try { indexedDB.deleteDatabase('juris-papeles'); } catch (x) { /* none kept (papers.js) */ }
   try { Object.keys(localStorage).filter((k) => k.startsWith('ld-draft-msg-')).forEach((k) => localStorage.removeItem(k)); } catch (x) { /* storage off */ }
 }); // bubble phase: after the ask-first handler, and skipped when the person says no
 

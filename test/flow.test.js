@@ -952,6 +952,39 @@ test('a recovery case: the client pays the advance, the lawyer records what was 
   assert.equal(require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', id)).phase, 'done');
 });
 
+test('the home page holds the first step: text, papers and prices; without scripts it opens the intake with the text', async () => {
+  const b = browser();
+  const home = await (await b.get('/')).text();
+  assert.match(home, /<form class="st" method="post" action="\/empezar\/inicio" data-start/);
+  assert.match(home, /<textarea id="st-text" name="description"[^>]*data-draft="intake"/);
+  assert.match(home, /data-papers hidden/, 'the papers box waits for its script');
+  assert.ok(home.indexOf('data-start') < home.indexOf('id="precios"') && home.indexOf('id="precios"') < home.indexOf('id="biblioteca"'), 'the case comes first, the library later');
+  assert.match(home, /Cédula o pasaporte/, 'each price shows the papers it takes');
+  const text = 'Me despidieron después de cuatro años y no me han pagado.';
+  const res = await b.post('/empezar/inicio', { description: text, service: '' });
+  assert.equal(res.status, 200);
+  const page = await res.text();
+  assert.ok(page.includes(text));
+  assert.match(page, /value="otro" required checked/);
+  assert.match(await (await b.post('/empezar/inicio', { description: text, service: 'srl' })).text(), /value="srl" required checked/);
+  assert.equal((await b.get('/empezar/inicio')).status, 302);
+});
+
+test('papers that waited in the browser go into the case one by one, answered as data', async () => {
+  const b = browser();
+  const url = (await b.post('/empezar', intake('espera@test.local'))).headers.get('location');
+  assert.match(await (await b.get(url)).text(), /data-papers-case="\/portal\/casos\/\d+\/documentos" hidden/);
+  const send = (name, body) => {
+    const fd = new FormData(); fd.set('_csrf', b.jar.csrf); fd.set('espera', '1'); fd.set('file', new Blob([body]), name);
+    return fetch(base + url + '/documentos', { method: 'POST', body: fd, redirect: 'manual', headers: { cookie: Object.entries(b.jar).map(([k, v]) => `${k}=${v}`).join('; '), 'x-upload': '1' } });
+  };
+  assert.deepEqual(await (await send('acta.pdf', '%PDF-1.4 uno')).json(), { ok: true });
+  assert.deepEqual(await (await send('carta.pdf', '%PDF-1.4 dos')).json(), { ok: true });
+  assert.deepEqual(await (await send('carta.pdf', '%PDF-1.4 dos')).json(), { ok: true }, 'the same file again counts as delivered');
+  assert.equal((await (await send('virus.exe', 'MZ')).json()).ok, undefined);
+  assert.equal(get("SELECT COUNT(*) AS n FROM documents WHERE case_id = ? AND removed_at IS NULL", url.split('/').pop()).n, 2);
+});
+
 test('portal uploads sent with a progress bar get the next address, and the message waits for that page', async () => {
   const b = browser();
   const res0 = await b.post('/empezar', intake('progress@test.local'));

@@ -1,45 +1,40 @@
 <%- include('partials/top') %>
-
-<section class="hero c1-hero">
-  <%# The firm's office: Leo at his desk with the law books, the scales and a document with the firm's seal, the lamp always on.
-      The sky over Santo Domingo follows the hour there; app.js turns it to the visitor's own hour. Drawn by scripts/office-scene.js %>
-  <% const skyH = Number(i18n.dateFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
-  <div class="wrap hero-grid">
-    <div>
+<%# One goal: a first case started, with its papers. The first step is on the first screen (public/js/home-start.js and
+    papers.js); then what happens next, what it costs and which papers it takes, who we are, and only then the rest. %>
+<% const tariff = (s) => s.price ? 'RD$' + s.price.dop.toLocaleString('en-US') + (s.per ? ' ' + L(s.per) : '') : s.pct.n + '% ' + L(s.pct.of);
+   const svc = (id) => services.byId[id];
+   const quick = [['prestaciones-reclamo', 'Me despidieron', 'I was fired', 'Mir wurde gekündigt'], ['sucesion', 'Una herencia', 'An inheritance', 'Eine Erbschaft'], ['divorcio', 'Divorcio', 'Divorce', 'Scheidung'], ['srl', 'Abrir una empresa', 'Start a company', 'Firma gründen'], ['cobro', 'Me deben dinero', 'I am owed money', 'Man schuldet mir Geld'], ['residencia-temporal', 'Residencia', 'Residency', 'Aufenthalt']].filter((q) => svc(q[0])); %>
+<section class="hero c1-hero ho-hero">
+  <div class="wrap ho-grid">
+    <div class="ho-say">
       <p class="claim"><span class="claim-n" aria-hidden="true"><%= tr('1.ª', '1st', '1.') %></span><%= L(firm.claim) %></p>
       <h1><%= tr('Abogados dominicanos,', 'Dominican lawyers,', 'Ihre dominikanische Kanzlei,') %> <span class="hl-swash"><%= tr('sin filas ni traslados.', 'without the trip.', 'ohne Warteschlangen und Anfahrt.') %></span></h1>
-      <p class="lead"><%= tr('Empresas, marcas, contratos, propiedades, familia y herencias resueltos en línea por un abogado colegiado.', 'Companies, trademarks, contracts, property, family and inheritance handled online by a licensed attorney.', 'Unternehmen, Marken, Verträge, Immobilien, Familie und Erbschaften, online erledigt von einem zugelassenen Anwalt oder einer zugelassenen Anwältin.') %> <span class="c1-wide"><%= tr('Siga su caso paso a paso, viva en Santo Domingo, Nueva York o Madrid.', 'Follow your case step by step, whether you live in Santo Domingo, New York or Madrid.', 'Verfolgen Sie Ihren Fall Schritt für Schritt, ob Sie in Santo Domingo, New York oder Berlin leben.') %></span></p>
-      <p class="actions c1-actions">
-        <a class="btn btn-large" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a>
-        <a class="btn btn-ghost btn-large c1-second" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a>
-      </p>
-      <div class="hero-assure-row">
-      <ul class="hero-assure">
-        <li><%= tr('Enviar su caso es gratis y sin compromiso', 'Sending your case is free, with no obligation', 'Das Senden Ihres Falls ist kostenlos und unverbindlich') %></li>
-      </ul>
+      <p class="lead"><%= tr('Cuente qué pasó, añada una foto de sus papeles y vea el precio antes de decidir.', 'Tell us what happened, add a photo of your documents and see the price before you decide.', 'Schildern Sie, was passiert ist, fügen Sie ein Foto Ihrer Dokumente hinzu und sehen Sie den Preis, bevor Sie entscheiden.') %> <span class="c1-wide"><%= tr('Un abogado colegiado de Juris lleva su caso en línea, viva en Santo Domingo, Nueva York o Madrid.', 'A licensed Juris lawyer handles your case online, whether you live in Santo Domingo, New York or Madrid.', 'Das Juris-Anwaltsteam führt Ihren Fall online, ob Sie in Santo Domingo, New York oder Berlin leben.') %></span></p>
       <p class="office-chip<%= office.open ? ' is-open' : '' %>"<% if (office.always) { %> data-live-office data-night="<%= tr('Son las {t} y la oficina digital sigue abierta. No hay que esperar a mañana.', 'It is {t} and the digital office is still open. No need to wait until tomorrow.', 'Es ist {t}, und das Digitale Büro ist weiterhin geöffnet. Sie müssen nicht bis morgen warten.') %>" data-weekend="<%= tr('Es {d} y estamos abiertos: envíe su caso ahora.', 'It is {d} and we are open: send your case now.', 'Es ist {d}, und wir sind geöffnet: Senden Sie Ihren Fall jetzt.') %>" data-early="<%= tr('Son las {t}. Empiece antes de que abra cualquier otra oficina.', 'It is {t}. Start before any other office opens.', 'Es ist {t}. Beginnen Sie, bevor jede andere Kanzlei öffnet.') %>"<% } %>><i aria-hidden="true"></i><%= L(office) %></p>
-      </div>
-      <img class="c1-office c1-office-narrow" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
+    </div>
+
+    <form class="st" method="post" action="/empezar/inicio" data-start id="empezar">
+      <%- csrfField %><input type="hidden" name="service" value="">
+      <img class="st-leo" src="/img/mascota-lee.svg" alt="" width="112" height="112" decoding="async">
+      <h2 class="st-h"><label for="st-text"><%= tr('¿Qué necesita resolver?', 'What do you need solved?', 'Was möchten Sie lösen?') %></label></h2>
+      <textarea id="st-text" name="description" rows="3" maxlength="5000" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez.', 'I brought back what you wrote last time.', 'Ich habe wiederhergestellt, was Sie beim letzten Mal geschrieben haben.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text', 'Gespeicherten Text löschen') %>" placeholder="<%= tr('Ej.: Me despidieron después de cuatro años y no me han pagado nada.', 'E.g. I was fired after four years and have not been paid anything.', 'Z. B.: Mir wurde nach vier Jahren gekündigt, und ich habe nichts erhalten.') %>"></textarea>
+      <p class="st-chips" data-st-chips aria-label="<%= tr('Los casos más comunes', 'The most common cases', 'Die häufigsten Fälle') %>" role="group">
+        <% quick.forEach((q) => { %><a href="/empezar?servicio=<%= q[0] %>" data-st-chip="<%= q[0] %>" data-name="<%= L(svc(q[0]).name) %>" data-price="<%= tariff(svc(q[0])).split(';')[0] %>"><%= tr(q[1], q[2], q[3]) %></a><% }) %>
+      </p>
+      <div class="st-found" data-st-found hidden role="group" aria-label="<%= tr('Servicios que coinciden', 'Matching services', 'Passende Leistungen') %>"><p><%= tr('¿Es algo de esto?', 'Is it one of these?', 'Geht es darum?') %></p><div data-st-opts></div></div>
+      <div class="st-chosen" data-st-chosen hidden aria-live="polite"><span><strong></strong><em data-st-price></em></span><button type="button"><%= tr('Cambiar', 'Change', 'Ändern') %></button></div>
+      <%- include('partials/papers') %>
+      <button class="btn btn-xl btn-block st-go" type="submit"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></button>
+      <ul class="hero-assure st-assure">
+        <li><%= tr('Gratis y sin compromiso', 'Free, no obligation', 'Kostenlos und unverbindlich') %></li>
+        <li><%= tr('Precio antes de contratar', 'Price before you hire', 'Preis vor der Beauftragung') %></li>
+      </ul>
+      <p class="st-alt"><%= tr('¿Prefiere hablar primero?', 'Rather talk first?', 'Möchten Sie zuerst sprechen?') %> <a href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p>
+    </form>
+    <div class="ho-extra">
       <p class="abroad-chip" data-abroad hidden data-text="<%= tr('Su hora: {local} · Santo Domingo: {rd} — atendemos por videollamada y las citas se muestran también en su hora', 'Your time: {local} · Santo Domingo: {rd} — we meet by video call and appointments are also shown in your time', 'Ihre Uhrzeit: {local} · Santo Domingo: {rd} – wir beraten per Videoanruf, und Termine werden auch in Ihrer Uhrzeit angezeigt') %>">🌎 <span></span></p>
       <p class="saved-row" data-saved-row hidden><strong>🔖 <%= tr('Sus guardados:', 'Your saved services:', 'Ihre gemerkten Leistungen:') %></strong> </p>
       <p class="continue-card" data-continue hidden data-text="<%= tr('¿Sigue interesado en «{s}»?', 'Still interested in “{s}”?', 'Interessieren Sie sich noch für „{s}“?') %>"><span></span> <a class="btn btn-small" href="/empezar"><%= tr('Continuar donde lo dejé', 'Pick up where I left off', 'Dort weitermachen, wo ich aufgehört habe') %> →</a> <button type="button" class="x" aria-label="<%= tr('Quitar', 'Dismiss', 'Ausblenden') %>">✕</button></p>
-    </div>
-
-    <div class="stage" data-stage>
-      <img class="c1-office c1-office-wide" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async" data-sky="<%= sky %>">
-    <img class="case-leo" src="/img/mascota-lee.svg" alt="" aria-hidden="true" width="150" height="150" decoding="async">
-    <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
-      <%# One of config/case-examples.js, picked at random per visit (src/routes/public.js). The progress bar is a road:
-          a painted guagua (public/img/guagua.svg) parks at the step the case is on; the five stops are the steps %>
-      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-<%= example.ref %> <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
-      <p class="case-card-title"><%= L(example.title) %></p>
-      <p class="case-progress cp-at-<%= example.at %>"><span><%= tr('Paso ' + example.at + ' de 5', 'Step ' + example.at + ' of 5', 'Schritt ' + example.at + ' von 5') %></span><b aria-hidden="true"><% for (let n = 1; n <= 5; n++) { %><i class="cp-stop cp-s<%= n %><%= n < example.at ? ' done' : n === example.at ? ' current' : '' %>"></i><% } %><img class="cp-bus" src="/img/guagua.svg" alt="" width="66" height="32" decoding="async"></b></p>
-      <ol class="mini-steps">
-        <% example.steps.forEach((st, i) => { const n = i + 1; %><li<%- n < example.at ? ' class="done"' : n === example.at ? ' class="current"' : '' %>><span><%= L(st) %></span><time><%= n < example.at ? example.dates[i] : n === example.at ? tr('Hoy', 'Today', 'Heute') : '' %></time></li>
-        <% }) %>
-      </ol>
-      <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.', 'So sehen Sie es in Ihrem Digitalen Büro.') %></p>
-    </aside>
     </div>
   </div>
 </section>
@@ -55,49 +50,73 @@
   </ul>
 </section>
 
-<%# Published prices: the firm's strongest promise, shown with real fees from config/services.js and fixed state fees from config/gov-fees %>
-<%# Published prices: the firm's strongest promise, real fees from config/services.js %>
-<% const popular = ['srl', 'divorcio', 'marca', 'sucesion'].map((id) => services.byId[id]).filter(Boolean);
-   const total = services.list.filter((s) => s.area).length; %>
-<% if (popular.length) { %>
-<section class="section wrap hp-prices" id="precios">
-  <p class="eyebrow"><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></p>
-  <h2><%= tr('Sepa cuánto cuesta antes de escribirnos', 'Know what it costs before you write to us', 'Wissen Sie, was es kostet, bevor Sie uns schreiben') %></h2>
-  <p class="hp-sub"><%= tr('Precio fijo o porcentaje, nunca por cotización. Las tasas del Estado van aparte.', 'A fixed price or a percentage, never by quote. Government fees are separate.', 'Festpreis oder Prozentsatz, nie nach Angebot. Staatliche Gebühren kommen hinzu.') %></p>
-  <ul class="hp-price-list">
-    <% popular.forEach((s) => { const p = s.price || s.pct; %>
-    <li><a href="/servicios/<%= s.id %>">
-      <img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy">
-      <span class="hp-pn"><%= L(s.name) %></span>
-      <span class="hp-pp"><% if (p && p.n) { %><%= p.n %>%<% } else if (p) { %>RD$<%= p.dop.toLocaleString('en-US') %><% } %></span>
-    </a></li>
-    <% }) %>
-  </ul>
-  <p class="hp-more"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + total + ' servicios y sus precios', 'See all ' + total + ' services and prices', 'Alle ' + total + ' Leistungen und Preise ansehen') %></a></p>
-</section>
-<% } %>
-
-<%# Biblioteca Juris on the home page: the law of the week (src/law-week.js), three laws most people live under, and the library's search %>
-<% if (locals.lawWeek) { %>
-<section class="section wrap hp-laws" id="biblioteca">
-  <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
-  <h2><%= tr('Conozca sus derechos', 'Know your rights', 'Kennen Sie Ihre Rechte') %></h2>
-  <p class="hp-sub"><%= tr(lawTotal + ' leyes dominicanas explicadas en palabras sencillas: lo que la ley le da y lo que le pide. Gratis y sin cuenta.', lawTotal + ' Dominican laws explained in plain words: what the law gives you and what it asks of you. Free, no account needed.', lawTotal + ' dominikanische Gesetze in einfachen Worten erklärt: was das Gesetz Ihnen gibt und was es von Ihnen verlangt. Kostenlos und ohne Konto.') %></p>
-  <div class="hp-laws-grid">
-    <%- include('partials/law-week', { wl: lawWeek }) %>
-    <div class="hp-laws-more">
-      <% lawPicks.forEach((l) => { %><a class="hp-law" href="/leyes/<%= l.id %>"><img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span><b><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></b> <%= l.kind === 'ley' ? L(l.short) : '' %></span></a>
-      <% }) %>
-      <form class="lw-search hp-law-search" action="/leyes" method="get" role="search">
-        <label class="sr-only" for="hp-law-q"><%= tr('Buscar una ley', 'Search for a law', 'Ein Gesetz suchen') %></label>
-        <input id="hp-law-q" name="q" type="search" placeholder="<%= tr('Ej.: alquiler, despido, herencia', 'E.g. rent, fired, inheritance', 'Z. B. Miete, Kündigung, Erbe') %>">
-        <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
-      </form>
+<%# What happens next, beside one of config/case-examples.js on its road %>
+<section class="section band ho-next" id="como-funciona">
+  <div class="wrap ho-next-grid">
+    <div>
+      <h2><%= tr('Lo que pasa cuando usted empieza', 'What happens once you start', 'Was passiert, wenn Sie beginnen') %></h2>
+      <ol class="ho-steps">
+        <li><h3><%= tr('Cuente y añada sus papeles', 'Tell us and add your documents', 'Schildern und Dokumente hinzufügen') %></h3><p><%= tr('Con sus palabras y con fotos del celular. Toma unos cinco minutos y crea su Oficina Digital privada.', 'In your own words, with photos from your phone. It takes about five minutes and creates your private Digital Office.', 'Mit Ihren eigenen Worten und Fotos vom Handy. Es dauert etwa fünf Minuten, und Ihr privates Digitales Büro wird eingerichtet.') %></p></li>
+        <li><h3><%= tr('Vea el precio y decida', 'See the price and decide', 'Preis sehen und entscheiden') %></h3><p><%= tr('El precio publicado es el que paga. Enviar su caso no cobra nada: usted contrata solo si quiere.', 'The published price is what you pay. Sending your case charges nothing: you hire only if you want to.', 'Der veröffentlichte Preis ist der, den Sie zahlen. Das Senden kostet nichts: Sie beauftragen nur, wenn Sie möchten.') %></p></li>
+        <li><h3><%= tr('Un abogado de Juris lo trabaja', 'A Juris lawyer works on it', 'Das Juris-Anwaltsteam arbeitet daran') %></h3><p><%= tr('Revisa sus papeles y le dice exactamente qué falta, uno por uno.', 'They review your documents and tell you exactly what is missing, one at a time.', 'Es prüft Ihre Dokumente und sagt Ihnen genau, was noch fehlt, eines nach dem anderen.') %></p></li>
+        <li><h3><%= tr('Siga cada avance', 'Follow every step', 'Jeden Fortschritt verfolgen') %></h3><p><%= tr('Vea en qué paso está y escriba cuando quiera, desde su teléfono.', 'See which step it is on and write whenever you want, from your phone.', 'Sehen Sie, welcher Schritt läuft, und schreiben Sie, wann Sie möchten, vom Handy aus.') %></p></li>
+      </ol>
+      <p class="hp-more"><a class="btn" href="#empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a></p>
+    </div>
+    <div class="c1-show">
+    <div class="stage" data-stage>
+    <img class="case-leo" src="/img/mascota-lee.svg" alt="" aria-hidden="true" width="150" height="150" decoding="async">
+    <aside class="case-card" id="ejemplo" data-c1-fold="<%= tr('Ver un ejemplo de seguimiento de un caso', 'See an example of case tracking', 'Ein Beispiel für die Verfolgung eines Falls ansehen') %>" aria-label="<%= tr('Ejemplo de seguimiento de un caso', 'Example of case tracking', 'Beispiel für die Verfolgung eines Falls') %>">
+      <%# One of config/case-examples.js, picked at random per visit (src/routes/public.js). The progress bar is a road:
+          a painted guagua (public/img/guagua.svg) parks at the step the case is on; the five stops are the steps %>
+      <p class="case-card-ref"><%= firm.casePrefix %>-<%= year %>-<%= example.ref %> <span class="tag"><%= tr('Ejemplo', 'Example', 'Beispiel') %></span></p>
+      <p class="case-card-title"><%= L(example.title) %></p>
+      <p class="case-progress cp-at-<%= example.at %>"><span><%= tr('Paso ' + example.at + ' de 5', 'Step ' + example.at + ' of 5', 'Schritt ' + example.at + ' von 5') %></span><b aria-hidden="true"><% for (let n = 1; n <= 5; n++) { %><i class="cp-stop cp-s<%= n %><%= n < example.at ? ' done' : n === example.at ? ' current' : '' %>"></i><% } %><img class="cp-bus" src="/img/guagua.svg" alt="" width="66" height="32" decoding="async"></b></p>
+      <ol class="mini-steps">
+        <% example.steps.forEach((st, i) => { const n = i + 1; %><li<%- n < example.at ? ' class="done"' : n === example.at ? ' class="current"' : '' %>><span><%= L(st) %></span><time><%= n < example.at ? example.dates[i] : n === example.at ? tr('Hoy', 'Today', 'Heute') : '' %></time></li>
+        <% }) %>
+      </ol>
+      <p class="case-card-foot"><%= tr('Así lo ve en su Oficina Digital.', 'As you see it in your Digital Office.', 'So sehen Sie es in Ihrem Digitalen Büro.') %></p>
+    </aside>
+    </div>
     </div>
   </div>
-  <p class="hp-more"><a class="btn btn-ghost" href="/leyes"><%= tr('Ver las ' + lawTotal + ' leyes', 'See all ' + lawTotal + ' laws', 'Alle ' + lawTotal + ' Gesetze ansehen') %></a></p>
 </section>
-<% } %>
+
+<%# Price and papers together: the two questions that stop people. Fees from config/services.js, papers from each service's own list %>
+<% const popular = ['prestaciones-reclamo', 'divorcio', 'sucesion', 'srl', 'deslinde', 'marca'].map(svc).filter(Boolean);
+   const total = services.list.filter((s) => s.area).length; %>
+<section class="section wrap hp-prices" id="precios">
+  <p class="eyebrow"><%= tr('Precios publicados', 'Published prices', 'Veröffentlichte Preise') %></p>
+  <h2><%= tr('Cuánto cuesta y qué papeles lleva', 'What it costs and which documents it takes', 'Was es kostet und welche Dokumente nötig sind') %></h2>
+  <p class="hp-sub"><%= tr('Precio fijo o porcentaje, nunca por cotización. Las tasas del Estado van aparte. ¿Le falta algún papel? Empiece igual y súbalo cuando lo tenga.', 'A fixed price or a percentage, never by quote. Government fees are separate. Missing a document? Start anyway and upload it when you have it.', 'Festpreis oder Prozentsatz, nie nach Angebot. Staatliche Gebühren kommen hinzu. Fehlt ein Dokument? Beginnen Sie trotzdem und laden Sie es hoch, sobald Sie es haben.') %></p>
+  <div class="ho-svcs">
+    <% popular.forEach((s, i) => { %>
+    <details class="ho-svc"<%= i ? '' : ' open' %>>
+      <summary><img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy"><span class="hp-pn"><%= L(s.name) %></span><span class="hp-pp"><%= s.price ? 'RD$' + s.price.dop.toLocaleString('en-US') : s.pct.n + '%' %></span></summary>
+      <div class="ho-svc-in">
+        <% if (s.pct) { %><p><%= tariff(s) %></p><% } %>
+        <% if (s.docs && s.docs.length) { %><p class="ho-svc-k"><%= tr('Papeles que se piden', 'Documents needed', 'Benötigte Dokumente') %></p><ul><% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %></ul><% } %>
+        <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar con esto', 'Start with this', 'Hiermit beginnen') %></a> <a href="/servicios/<%= s.id %>"><%= tr('Ver el servicio', 'See the service', 'Leistung ansehen') %></a></p>
+      </div>
+    </details>
+    <% }) %>
+  </div>
+  <p class="hp-more"><a class="btn btn-ghost" href="/servicios"><%= tr('Ver los ' + total + ' servicios y sus precios', 'See all ' + total + ' services and prices', 'Alle ' + total + ' Leistungen und Preise ansehen') %></a></p>
+</section>
+
+<section class="section wrap c1-pledges" id="compromisos">
+  <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises', 'Keine Überraschungen') %></p>
+  <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself', 'Was Sie selbst prüfen können') %></h2>
+  <ul class="pledges" data-c1-acc>
+    <li><img src="/img/tool-salud-contable.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first', 'Der Preis, schriftlich und vorab') %></strong><span><%= tr('Ve los honorarios en su Oficina Digital y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your Digital Office and accept it or not. Nothing starts or is charged without your acceptance.', 'Sie sehen das Honorar in Ihrem Digitalen Büro und nehmen es an oder nicht. Ohne Ihre Zustimmung beginnt nichts und wird nichts berechnet.') %></span></li>
+    <li><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded', 'Jeder Schritt wird festgehalten') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.', 'Nachrichten, Dokumente, Zahlungen und Unterschriften erscheinen mit Datum und Uhrzeit im Verlauf Ihres Falls.') %></span></li>
+    <li><img src="/img/area-contratos.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify', 'Unterschriften, die jeder prüfen kann') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.', 'Jedes unterschriebene Dokument hat einen digitalen Fingerabdruck.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document', 'Ein Dokument prüfen') %></a></span></li>
+    <li><img src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account', 'Sie sehen, wer Ihr Konto öffnet') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.', 'Ihr Konto zeigt jede Anmeldung und lässt Sie andere Sitzungen mit einem Tippen beenden.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a></span></li>
+  </ul>
+  <%- include('partials/lawyer-line') %>
+</section>
+
 
 <%- include('partials/para-usted') %>
 
@@ -123,54 +142,34 @@
   </ul>
 </section>
 
-<section class="section band c1-how" id="como-funciona">
-  <div class="wrap">
-    <div class="split"><div>
-    <h2><%= tr('Cómo funciona', 'How it works', 'So funktioniert es') %></h2>
-    <p class="lead"><%= tr('Cuatro pasos, todos desde su teléfono o computadora.', 'Four steps, all from your phone or computer.', 'Vier Schritte, alle von Ihrem Telefon oder Computer aus.') %></p></div>
-    <img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320" loading="lazy"></div>
-    <div class="steps-wrap"><img class="steps-leo" src="/img/mascota-guia.svg" alt="" width="84" height="84" loading="lazy">
-    <ol class="steps">
-      <li>
-        <img class="step-icon" src="/img/paso-1.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Cuéntenos su caso', 'Tell us about your case', 'Schildern Sie uns Ihren Fall') %></h3>
-        <p><%= tr('Llene un formulario de cinco minutos. Se crea su Oficina Digital privada al instante.', 'Fill in a five-minute form. Your private Digital Office is created instantly.', 'Füllen Sie ein Formular in fünf Minuten aus. Ihr privates Digitales Büro wird sofort eingerichtet.') %></p>
-      </li>
-      <li>
-        <img class="step-icon" src="/img/paso-2.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Confirme el precio', 'Confirm the price', 'Preis bestätigen') %></h3>
-        <p><%= tr('El precio publicado es el que paga. Sin esperar cotización: contrate en el momento.', 'The published price is what you pay. No quote to wait for: hire on the spot.', 'Der veröffentlichte Preis ist der, den Sie zahlen. Kein Warten auf ein Angebot: Sie beauftragen sofort.') %></p>
-      </li>
-      <li>
-        <img class="step-icon" src="/img/paso-3.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Suba sus documentos', 'Upload your documents', 'Dokumente hochladen') %></h3>
-        <p><%= tr('Desde el celular, con una foto o un PDF. Le decimos exactamente qué hace falta.', 'From your phone, with a photo or a PDF. We tell you exactly what is needed.', 'Vom Handy aus, mit einem Foto oder einer PDF. Wir sagen Ihnen genau, was nötig ist.') %></p>
-      </li>
-      <li>
-        <img class="step-icon" src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy">
-        <h3><%= tr('Siga cada avance', 'Follow every step', 'Jeden Fortschritt verfolgen') %></h3>
-        <p><%= tr('Vea el estado de su caso y escriba a un abogado de Juris cuando quiera, sin llamadas perdidas.', 'See the status of your case and message a Juris lawyer whenever you want, with no missed calls.', 'Sehen Sie den Stand Ihres Falls und schreiben Sie dem Juris-Anwaltsteam, wann Sie möchten, ohne verpasste Anrufe.') %></p>
-      </li>
-    </ol></div>
+<%# Biblioteca Juris on the home page: the law of the week (src/law-week.js), three laws most people live under, and the library's search %>
+<% if (locals.lawWeek) { %>
+<section class="section wrap hp-laws" id="biblioteca">
+  <p class="eyebrow"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></p>
+  <h2><%= tr('Conozca sus derechos', 'Know your rights', 'Kennen Sie Ihre Rechte') %></h2>
+  <p class="hp-sub"><%= tr(lawTotal + ' leyes dominicanas explicadas en palabras sencillas: lo que la ley le da y lo que le pide. Gratis y sin cuenta.', lawTotal + ' Dominican laws explained in plain words: what the law gives you and what it asks of you. Free, no account needed.', lawTotal + ' dominikanische Gesetze in einfachen Worten erklärt: was das Gesetz Ihnen gibt und was es von Ihnen verlangt. Kostenlos und ohne Konto.') %></p>
+  <div class="hp-laws-grid">
+    <%- include('partials/law-week', { wl: lawWeek }) %>
+    <div class="hp-laws-more">
+      <% lawPicks.forEach((l) => { %><a class="hp-law" href="/leyes/<%= l.id %>"><img src="/img/leyes/<%= l.id %>.webp" alt="" width="480" height="300" loading="lazy" decoding="async"><span><b><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number : L(l.short) %></b> <%= l.kind === 'ley' ? L(l.short) : '' %></span></a>
+      <% }) %>
+      <form class="lw-search hp-law-search" action="/leyes" method="get" role="search">
+        <label class="sr-only" for="hp-law-q"><%= tr('Buscar una ley', 'Search for a law', 'Ein Gesetz suchen') %></label>
+        <input id="hp-law-q" name="q" type="search" placeholder="<%= tr('Ej.: alquiler, despido, herencia', 'E.g. rent, fired, inheritance', 'Z. B. Miete, Kündigung, Erbe') %>">
+        <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+      </form>
+    </div>
   </div>
+  <p class="hp-more"><a class="btn btn-ghost" href="/leyes"><%= tr('Ver las ' + lawTotal + ' leyes', 'See all ' + lawTotal + ' laws', 'Alle ' + lawTotal + ' Gesetze ansehen') %></a></p>
 </section>
-
-
-<section class="section wrap c1-pledges" id="compromisos">
-  <p class="eyebrow"><%= tr('Sin sorpresas', 'No surprises', 'Keine Überraschungen') %></p>
-  <h2><%= tr('Lo que puede comprobar usted mismo', 'What you can check for yourself', 'Was Sie selbst prüfen können') %></h2>
-  <ul class="pledges" data-c1-acc>
-    <li><img src="/img/tool-salud-contable.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('El precio, por escrito y antes', 'The price, in writing, first', 'Der Preis, schriftlich und vorab') %></strong><span><%= tr('Ve los honorarios en su Oficina Digital y los acepta o no. Nada empieza ni se cobra sin su aceptación.', 'You see the fee in your Digital Office and accept it or not. Nothing starts or is charged without your acceptance.', 'Sie sehen das Honorar in Ihrem Digitalen Büro und nehmen es an oder nicht. Ohne Ihre Zustimmung beginnt nichts und wird nichts berechnet.') %></span></li>
-    <li><img src="/img/tool-calendario-cumplimiento.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Cada paso queda registrado', 'Every step is recorded', 'Jeder Schritt wird festgehalten') %></strong><span><%= tr('Mensajes, documentos, pagos y firmas aparecen en el historial de su caso con fecha y hora.', 'Messages, documents, payments and signatures appear in your case history with date and time.', 'Nachrichten, Dokumente, Zahlungen und Unterschriften erscheinen mit Datum und Uhrzeit im Verlauf Ihres Falls.') %></span></li>
-    <li><img src="/img/area-contratos.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Firmas que cualquiera puede verificar', 'Signatures anyone can verify', 'Unterschriften, die jeder prüfen kann') %></strong><span><%= tr('Cada documento firmado tiene una huella digital.', 'Every signed document has a digital fingerprint.', 'Jedes unterschriebene Dokument hat einen digitalen Fingerabdruck.') %> <a href="/verificar"><%= tr('Verificar un documento', 'Verify a document', 'Ein Dokument prüfen') %></a></span></li>
-    <li><img src="/img/paso-4.svg" alt="" width="56" height="56" loading="lazy"><strong><%= tr('Usted ve quién entra a su cuenta', 'You see who opens your account', 'Sie sehen, wer Ihr Konto öffnet') %></strong><span><%= tr('Su cuenta le muestra cada ingreso y le deja cerrar las demás sesiones con un toque.', 'Your account shows every sign-in and lets you sign out other sessions in one tap.', 'Ihr Konto zeigt jede Anmeldung und lässt Sie andere Sitzungen mit einem Tippen beenden.') %> <a href="/seguridad"><%= tr('Cómo protegemos su información', 'How we protect your information', 'Wie wir Ihre Daten schützen') %></a></span></li>
-  </ul>
-  <%- include('partials/lawyer-line') %>
-</section>
-
+<% } %>
 
 <section class="section wrap narrow" id="preguntas">
   <h2><%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></h2>
+  <details>
+    <summary><%= tr('¿Qué pasa con los papeles que añado aquí?', 'What happens to the documents I add here?', 'Was passiert mit den Dokumenten, die ich hier hinzufüge?') %></summary>
+    <p><%= tr('Se quedan en su dispositivo hasta que usted envíe su caso. En ese momento suben a su Oficina Digital, donde los ve el abogado de Juris que lleva su caso. Si no envía el caso, no los recibimos.', 'They stay on your device until you send your case. Then they are uploaded to your Digital Office, where the Juris lawyer on your case sees them. If you do not send the case, we never receive them.', 'Sie bleiben auf Ihrem Gerät, bis Sie Ihren Fall senden. Dann werden sie in Ihr Digitales Büro hochgeladen, wo das Juris-Anwaltsteam sie sieht. Wenn Sie den Fall nicht senden, erhalten wir sie nicht.') %></p>
+  </details>
   <details>
     <summary><%= tr('¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?', 'Muss ich wirklich nie in eine Kanzlei?') %></summary>
     <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you in the quote and arrange the most convenient way to do it.', 'Beratung, Beauftragung, Dokumente und Verfolgung laufen online. Manche Rechtsakte verlangen Ihre Unterschrift vor einem Notar oder in einem Konsulat; dann sagen wir es Ihnen von Anfang an und organisieren den bequemsten Weg.') %></p>
@@ -207,4 +206,6 @@
   </div>
 </section>
 
+<script src="<%= (locals.asset || ((p) => p))('/js/papers.js') %>" defer></script>
+<script src="<%= (locals.asset || ((p) => p))('/js/home-start.js') %>" defer></script>
 <%- include('partials/bottom') %>

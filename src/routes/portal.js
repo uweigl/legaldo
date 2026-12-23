@@ -473,6 +473,7 @@ function handleUpload(req, res, label, hash = '#documentos', page = null) {
   const seen = require('../leo-file').checkUpload(req.case, req.file, label);
   if (seen.dup && label !== 'payment') {
     cases.discardFile(req);
+    if (req.body && req.body.espera) return res.json({ ok: true });
     res.flash('ok', `Ese archivo ya me lo había enviado («${seen.dup.original_name}»), así que no lo guardé dos veces. Si quería enviar otro, elíjalo de nuevo.`, `You had already sent me that file (“${seen.dup.original_name}”), so I did not keep it twice. If you meant another one, choose it again.`, `Diese Datei hatten Sie mir schon geschickt („${seen.dup.original_name}“), ich habe sie daher nicht doppelt gespeichert. Wenn Sie eine andere meinten, wählen Sie sie erneut aus.`);
     return res.redirect(back);
   }
@@ -487,6 +488,8 @@ r.post('/casos/:id/documentos', ownCase, cases.receiveFile, (req, res) => {
   const slot = Number(req.body && req.body.slot);
   const label = String((req.body && req.body.slot) || '').trim() !== '' && cases.hasSlot(req.case, slot) ? `req:${slot}` : null;
   if (handleUpload(req, res, label) !== null) return;
+  // Papers that waited in the browser until the case existed (public/js/papers.js), sent one after another: it tells the client itself
+  if (req.body && req.body.espera) return res.json({ ok: true });
   // Tell the client how much of the list is left, so the next move is obvious.
   const left = label ? checklistFor(cases.loadCase(req.case.id)).filter(stillOpen).length : null;
   const more = { es: ' Si son varias páginas o archivos, añada los demás en «Documentos».', en: ' If there are several pages or files, add the others under “Documents”.', de: ' Wenn es mehrere Seiten oder Dateien sind, fügen Sie die anderen unter „Dokumente“ hinzu.' };

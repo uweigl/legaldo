@@ -121,9 +121,10 @@
       <div class="field">
         <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation', 'Schildern Sie uns Ihre Situation') %></label>
         <textarea id="description" name="description" data-suggest="<%= tr('Por lo que escribe, quizá necesita:', 'From what you wrote, you may need:', 'Nach Ihrer Beschreibung brauchen Sie vielleicht:') %>" data-suggest-pick="<%= tr('Elegir este servicio', 'Choose this service', 'Diese Leistung wählen') %>" data-suggest-done="<%= tr('Listo, elegí «{s}». Puede cambiarlo arriba.', 'Done, I chose “{s}”. You can change it above.', 'Erledigt, ich habe „{s}“ gewählt. Sie können es oben ändern.') %>" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez. Siga donde lo dejó, o bórrelo si prefiere empezar de nuevo.', 'I brought back what you wrote last time. Carry on, or clear it to start again.', 'Ich habe wiederhergestellt, was Sie beim letzten Mal geschrieben haben. Machen Sie dort weiter, oder löschen Sie es, um neu zu beginnen.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text', 'Gespeicherten Text löschen') %>" rows="6" required minlength="20" maxlength="5000" aria-describedby="desc-hint" data-encourage="desc-cheer"><%= form.description || '' %></textarea>
-        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca. Los documentos los sube después, en su Oficina Digital.', 'What happened, who is involved and the outcome you want. You will upload documents afterwards, in your Digital Office.', 'Was ist passiert, wer ist beteiligt und welches Ergebnis wünschen Sie? Dokumente laden Sie später in Ihrem Digitalen Büro hoch.') %></p>
+        <p class="hint" id="desc-hint"><%= tr('Qué pasó, quiénes participan y qué resultado busca.', 'What happened, who is involved and the outcome you want.', 'Was ist passiert, wer ist beteiligt und welches Ergebnis wünschen Sie?') %></p>
         <p class="cheer" id="desc-cheer" hidden aria-live="polite" data-short="<%= tr('Siga, unas palabras más…', 'Keep going, a few more words…', 'Weiter so, noch ein paar Worte …') %>" data-ok="<%= tr('¡Perfecto! Con eso el abogado ya puede orientarle.', 'Perfect! That is enough for the lawyer to guide you.', 'Perfekt! Damit kann das Juris-Anwaltsteam Sie beraten.') %>"></p>
       </div>
+      <%- include('partials/papers') %>
     </fieldset>
 
     <% if (!user) { %>
@@ -154,4 +155,5 @@
     <div><button class="btn btn-xl btn-block" type="submit">🚀 <%= tr('Enviar mi caso', 'Send my case', 'Meinen Fall senden') %></button></div>
   </form>
 </section>
+<script src="<%= (locals.asset || ((p) => p))('/js/papers.js') %>" defer></script>
 <%- include('partials/bottom') %>

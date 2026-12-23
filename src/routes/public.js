@@ -401,6 +401,13 @@ r.get('/empezar', (req, res) => {
   intakeView(req, res, 200, form, [], { area, allServices: Boolean(req.query.todos) });
 });
 
+// The home page's first step without JavaScript (public/js/home-start.js does it in the browser): the same form, the text in it.
+r.get('/empezar/inicio', (req, res) => res.redirect('/empezar'));
+r.post('/empezar/inicio', (req, res) => {
+  const description = clean(req.body.description, 5000), service = services.byId[clean(req.body.service, 40)] ? clean(req.body.service, 40) : description.length >= 20 ? 'otro' : '';
+  intakeView(req, res, 200, { service, description }, [], {});
+});
+
 r.post('/empezar', (req, res) => {
   const form = { service: clean(req.body.service, 40), description: clean(req.body.description, 5000), para: /^\d+$/.test(String(req.body.para || '')) ? Number(req.body.para) : null, renueva: /^\d+$/.test(String(req.body.renueva || '')) ? Number(req.body.renueva) : null };
   let errors = [];
