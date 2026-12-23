@@ -5586,8 +5586,8 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 }
 /* Leo stands in the right half of every scene: the picture gives way on the left, never on his side */
 .hx-pic img { object-position: 90% 50%; transform-origin: 92% 50%; }
-@media (max-width: 700px) {
-  /* On a phone the scene is a whole picture and the words come under it, so nothing ever slides over Leo */
+@media (max-width: 700px), (max-width: 1100px) and (orientation: portrait) {
+  /* On a phone or an upright tablet the scene is a whole picture and the words come under it, so nothing ever slides over Leo */
   .hx-scene { display: block; }
   .hx-scene .hx-pic { position: relative; top: auto; height: auto; min-height: 0; aspect-ratio: 736 / 900; }
   .hx-scene .hx-pic img { height: 100%; }
@@ -5608,6 +5608,10 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
   .hx-rights a { display: block; min-height: 0; padding: 0.7rem 0; }
   .hx-rights strong { display: block; font-size: 1rem; hyphens: auto; }
   .hx-r-s { font-size: 0.95rem; }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {
+  .hx-scene .hx-pic, .hx-hero .hx-pic { aspect-ratio: 16 / 9; max-height: none; }
+  .hx-big { font-size: 11rem; }
 }
 @media (max-width: 340px) {
   .hx-rights { grid-template-columns: minmax(0, 1fr); }

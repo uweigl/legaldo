@@ -8,7 +8,7 @@
 %>
 <div class="hx" data-hx data-now="<%= now %>">
   <section class="hx-hero" aria-labelledby="hx-h1">
-    <picture class="hx-pic" data-depth><source media="(max-width: 700px), (max-width: 1000px) and (orientation: portrait)" srcset="<%= A('/img/historia/camino-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/camino.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+    <picture class="hx-pic" data-depth><source media="(max-width: 700px)" srcset="<%= A('/img/historia/camino-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/camino.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
     <div class="hx-hero-in">
       <p class="hx-crumb"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a></p>
       <h1 id="hx-h1"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
@@ -52,7 +52,7 @@
   %>
   <section class="hx-era hx-<%= e.tone %>" id="<%= e.id %>" data-hx-era data-from="<%= e.from %>" data-to="<%= e.end %>" aria-labelledby="<%= e.id %>-t">
     <div class="hx-scene" data-hx-scene>
-      <picture class="hx-pic" data-depth><source media="(max-width: 700px), (max-width: 1000px) and (orientation: portrait)" srcset="<%= A('/img/historia/' + e.img + '-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/' + e.img + '.webp') %>" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+      <picture class="hx-pic" data-depth><source media="(max-width: 700px)" srcset="<%= A('/img/historia/' + e.img + '-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/' + e.img + '.webp') %>" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
       <div class="hx-words">
         <h2 id="<%= e.id %>-t"><span class="hx-big"><%= e.from %></span> <span class="hx-name"><%= L(e.name) %></span></h2>
         <div class="hx-say">
