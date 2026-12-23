@@ -104,7 +104,7 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
   notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
   const when = (lang) => new Intl.DateTimeFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
-  res.flash('ok', `Consulta cambiada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado confirma el nuevo horario y usted recibe un correo.`, `Consultation moved: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms the new time and you get an email.`);
+  res.flash('ok', `Consulta cambiada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado confirma el nuevo horario y usted recibe un correo.`, `Consultation moved: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms the new time and you get an email.`, `Beratung verschoben: ${when('de')} (Ortszeit Santo Domingo), ${MODES[mode].de || MODES[mode].en}. Das Juris-Anwaltsteam bestätigt den neuen Termin, und Sie erhalten eine E-Mail.`);
   res.redirect('/portal');
 });
 
