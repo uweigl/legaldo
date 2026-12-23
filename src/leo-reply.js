@@ -12,6 +12,8 @@ const has = (re, t) => re.test(t);
 const INTENTS = [
   ['thanks', /^\s*(muchas )?(gracias|thank\w*|ok|okay|perfecto|listo|dale|excelente|great|perfect)\b[\s!.]*$/],
   ['pay', /\b(como (pago|pagar|le pago|hago el pago|transfiero)|pagar en (dolares|pesos)|en dolares|in dollars|pay in (dollars|pesos)|numero de cuenta|datos (de la cuenta|bancarios)|a que cuenta|cuanto (debo|tengo que pagar|es el pago|pago)|ya (pague|transferi|deposite)|how (do|can) i pay|bank details|account number|how much do i owe|i (paid|transferred))\b/],
+  // "Ya le subí el título": a statement, answered from what the case really holds
+  ['sent', /\b(ya (se )?(l[eoa]s? )?(subi|envie|mande|cargue|adjunte|entregue)|(acabo de|le he|he|les he) (subir\w*|enviar\w*|mandar\w*|subido|enviado|mandado|cargado)|i (have |just |already |have already |have just )?(uploaded|sent|attached)|(habe|hab) .{0,60}(hochgeladen|geschickt|gesendet))\b/],
   ['docs', /\b(que (me )?falta|que (documentos|papeles) (necesit|falt|hacen falta)|falta algo|que mas (necesit|le mando|le envio)|what (is|else is) missing|what (documents|papers) do you need|do you need anything)\b/],
   ['when', /\b(cuando (termina|terminan|estara|esta listo|me (dan|entregan)|sale)|cuanto (tarda|demora|tiempo (tarda|toma|lleva|dura))|para cuando|how long|when will (it|you|my)|when is it (done|ready))\b/],
   ['status', /\b(como va|como vamos|en que va|que (paso|ha pasado) con|alguna novedad|novedades|hay noticias|avance|estatus|estado de mi (caso|tramite)|any (news|update)|status|how is (it|my case) going)\b/],
@@ -23,7 +25,9 @@ function intentOf(text) {
   // The plain words and the words with spelling repaired: repair can turn "demandar" into "demanda".
   const ts = [Mind.plain(text), Mind.norm(text)];
   const hit = INTENTS.find(([, re]) => ts.some((t) => has(re, t)));
-  return { intent: hit ? hit[0] : null, legal: ts.some((t) => LEGAL.test(t)) };
+  // What they sent is the receipt: that is about the payment, not the documents
+  const receipt = hit && hit[0] === 'sent' && ts.some((t) => /\b(comprobante|recibo del? pago|transferencia|voucher|receipt|proof of payment|beleg|uberweisung)\b/.test(t));
+  return { intent: receipt ? 'pay' : hit ? hit[0] : null, legal: ts.some((t) => LEGAL.test(t)) };
 }
 
 // The firm's reviewed answers, as Leo matches them in the browser.
@@ -62,6 +66,14 @@ function replyHired(c, f, service, text) {
     const list = (l) => left.slice(0, 4).map((m) => m.label[l] || m.label.en).join('; ');
     return join(b(`Me falta${left.length === 1 ? '' : 'n'}: ${list('es')}${left.length > 4 ? '…' : ''}. Se lo pido uno a uno en «Leo prepara su expediente»: ${base}#expediente`, `Still missing: ${list('en')}${left.length > 4 ? '…' : ''}. I ask for them one by one under “Leo is preparing your file”: ${base}#expediente`, `Es fehlt noch: ${list('de')}${left.length > 4 ? '…' : ''}. Ich frage einzeln danach unter „Leo bereitet Ihre Akte vor“: ${base}#expediente`));
   }
+  if (intent === 'sent') {
+    const got = f.docs.items.filter((x) => x.files.length), left = f.docs.items.filter((x) => !x.files.length && !x.skipped);
+    const list = (xs, l) => xs.slice(0, 4).map((x) => x.label[l] || x.label.en).join('; ') + (xs.length > 4 ? '…' : '');
+    const have = got.length ? b(`De su lista ya tengo: ${list(got, 'es')}.`, `From your list I already have: ${list(got, 'en')}.`, `Von Ihrer Liste habe ich schon: ${list(got, 'de')}.`) : b('Todavía no veo en el caso ningún documento de su lista.', 'I do not see any document from your list in the case yet.', 'Im Fall sehe ich noch kein Dokument von Ihrer Liste.');
+    if (!f.docs.items.length) return null;
+    if (!left.length) return join(b(`${have.es} No me falta ninguno.`, `${have.en} None is missing.`, `${have.de} Es fehlt keines.`));
+    return join(b(`${have.es} Me falta: ${list(left, 'es')}. Súbalo en «Documentos»: ${base}#documentos`, `${have.en} Still missing: ${list(left, 'en')}. Upload it under “Documents”: ${base}#documentos`, `${have.de} Es fehlt noch: ${list(left, 'de')}. Laden Sie es unter „Dokumente“ hoch: ${base}#documentos`));
+  }
   if (intent === 'when') {
     const t = service && service.time;
     const started = c.status === 'in_progress' || f.ready;
@@ -93,12 +105,16 @@ function replyHired(c, f, service, text) {
       ` Ihr nächster Termin: ${k.de}${what}, am ${dmy.replace(/\//g, '.')}${nd.at_time ? ' um ' + nd.at_time + ' Uhr' : ''}.`);
     return join(b(`Ahora mismo ${now.es}.${plan.es}${next.es}`, `Right now ${now.en}.${plan.en}${next.en}`, `Im Moment ${now.de || now.en}.${plan.de}${next.de}`));
   }
-  const answered = !legal && writtenAnswer(text);
+  const answered = !legal && asks(text) && writtenAnswer(text);
   if (answered) return join(answered);
   if (intent === 'call') return join(b('Si quiere hablar en vivo, puede agendar una consulta pagada aquí: /portal/consulta', 'If you want to talk live, you can book a paid consultation here: /portal/consulta', 'Wenn Sie persönlich sprechen möchten, können Sie hier eine kostenpflichtige Beratung buchen: /portal/consulta'));
   if (legal) return b('Esa es una pregunta para su abogado: depende de su caso y no se la quiero adelantar. Ya tiene su mensaje y le responde aquí.', 'That is a question for your lawyer: it depends on your case and I do not want to guess. Your lawyer already has your message and replies here.', 'Das ist eine Frage für Ihre Anwältin oder Ihren Anwalt: Sie hängt von Ihrem Fall ab, und ich möchte nicht raten. Ihre Nachricht ist schon angekommen, die Antwort kommt hier.');
   return null;
 }
+
+// Only a question gets a written answer; people often leave the question mark out, so the opening words count too.
+const ASKS = /(^|[.;:!\n]\s*|\by )(hola,? |buen[oa]s? (dias|tardes|noches),? |una pregunta,? |disculpe,? |hello,? |hi,? |hallo,? )*(que|cual(es)?|como|cuando|cuant[oa]s?|donde|quien(es)?|por que|para que|puedo|puede[ns]?|podria|se puede|hay|tengo que|debo|hace falta|es (necesario|posible|obligatorio)|tienen|ustedes|aceptan|atienden|what|which|how|when|where|who|why|can|could|do|does|is|are|may|must|should|was|welche[rs]?|wie|wann|wo|wer|warum|wieso|kann|konnen|muss|gibt|ist|sind|haben sie|brauche)\b|\b(quiero|quisiera|necesito|me gustaria) (saber|preguntar)|\b(tengo una (duda|pregunta)|i (would like|want|need) to know|ich (mochte|will|wollte) wissen)\b/;
+const asks = (text) => /[?¿]/.test(text) || ASKS.test(Mind.plain(text).trim());
 
 // A general question the firm has already answered in writing (only a sure match).
 function writtenAnswer(text) {
@@ -115,4 +131,4 @@ function replyTo(c, f, service, text) {
   return r && !c.quote_accepted_at ? require('./wording').preHireAll(r) : r;
 }
 
-module.exports = { replyTo, intentOf };
+module.exports = { replyTo, intentOf, asks };
