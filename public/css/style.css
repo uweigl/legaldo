@@ -1407,7 +1407,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 @keyframes msg-in { from { opacity: 0; transform: translateY(14px) scale(.9); } }
 .new-pill { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 20; border: 0; border-radius: 999px; padding: .7rem 1.2rem; min-height: 44px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; box-shadow: 0 12px 30px -8px rgba(0, 20, 50, .6); cursor: pointer; animation: pill-in .4s cubic-bezier(.2, 1.5, .4, 1); }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 20px); } }
-.case-news { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
+.case-news { position: sticky; top: calc(var(--hdr-h, 72px) + .4rem); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
 @media (prefers-reduced-motion: reduce) { .msg-new, .new-pill, .case-news, .live-dot i { animation: none; } }
 
 /* ---------- Demand list on the lawyer's dashboard ---------- */
@@ -1684,7 +1684,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 /* Next-step card: an optional second way to answer */
 .next-actions { display: grid; gap: 0.6rem; justify-items: center; }
 .next-alt { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.6rem; color: #fff; font-weight: 600; }
-.next-wait .next-alt { color: var(--teal); }
+.next-wait .next-alt, .leo-now .next-alt { color: var(--teal); }
 @media (max-width: 600px) { .next-actions { width: 100%; } }
 
 /* Payment: what was received, what happens next */
@@ -1783,7 +1783,9 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .ux4-fp { margin-top: 0.6rem; }
 .ux4-fp summary { cursor: pointer; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
 .ux4-fp code { overflow-wrap: anywhere; font-size: 0.85rem; }
-.ux4-match { margin: 0.3rem 0 0; font-weight: 600; min-height: 1.4em; }
+.ux4-match { margin: 0.3rem 0 0; font-weight: 600; min-height: 1.6em; }
+@media (max-width: 700px) { .ux4-match { min-height: 3.2em; } } @media (max-width: 340px) { .ux4-match { min-height: 4.8em; } } /* room for the line, so the box below never moves under the finger */
+.msg-held { margin: 0.6rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; }
 .ux4-match.is-ok { color: #17663f; }
 .ux4-match.is-no { color: #7a4b00; }
 .ux4-after { margin: 1rem 0; padding-left: 1.3rem; color: var(--muted); font-size: 0.95rem; }

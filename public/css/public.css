@@ -1348,7 +1348,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 @keyframes msg-in { from { opacity: 0; transform: translateY(14px) scale(.9); } }
 .new-pill { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 20; border: 0; border-radius: 999px; padding: .7rem 1.2rem; min-height: 44px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; box-shadow: 0 12px 30px -8px rgba(0, 20, 50, .6); cursor: pointer; animation: pill-in .4s cubic-bezier(.2, 1.5, .4, 1); }
 @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 20px); } }
-.case-news { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
+.case-news { position: sticky; top: calc(var(--hdr-h, 72px) + .4rem); z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: 14px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; animation: find-in .4s; }
 @media (prefers-reduced-motion: reduce) {
   .msg-new, .new-pill, .case-news, .live-dot i { animation: none; }
 }
@@ -1596,6 +1596,7 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 #honorarios, #documentos, #mensajes, #historial { scroll-margin-top: 5.5rem; }
 .case-closed-note { margin: 1rem 0 0; padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--sand); border: 1px solid var(--line); font-weight: 500; }
 /* Next-step card: an optional second way to answer */
+.next-wait .next-alt, .leo-now .next-alt { color: var(--teal); }
 /* Payment: what was received, what happens next */
 .pay-ask .btn { min-height: 44px; }
 /* Documents */
@@ -1649,6 +1650,8 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 /* ---------- Signing ---------- */
 .ux4-sign .panel h2 { margin-top: 0; overflow-wrap: anywhere; }
 .ux4-sign .doc-view[hidden] { display: none; }
+/* room for the line, so the box below never moves under the finger */
+.msg-held { margin: 0.6rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px; background: #fff8e8; border: 1px solid var(--ambar, #e6a23c); font-weight: 600; }
 .ux4-match.is-ok { color: #17663f; }
 .ux4-match.is-no { color: #7a4b00; }
 @media (max-width: 520px) {

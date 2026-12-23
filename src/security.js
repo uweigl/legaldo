@@ -102,19 +102,24 @@ function csrfProtect(req, res, next) {
 }
 
 // ---------- access control ----------
+// After signing in, go back to the page asked for; after a form sent without a session, to the page the form was on
+// (its own address answers only to a POST, so it would be a 404).
+const nextAfterSignIn = (req, home) => '/ingresar?next=' + encodeURIComponent(req.method === 'GET' || req.method === 'HEAD' ? req.originalUrl : (req.get('referer') && backTo(req)) || home);
+
 function requireAuth(req, res, next) {
+  if (!req.user && req.method !== 'GET' && req.method !== 'HEAD') return res.redirect(nextAfterSignIn(req, '/portal'));
   // Someone new asking for a consultation is shown how to get one, not a sign-in wall.
   // The booking page itself is public at /consulta; changing a booked one needs the account.
   if (!req.user && /^\/portal\/consulta(\?|$)/.test(req.originalUrl) && !/[?&]cambiar=/.test(req.originalUrl)) return res.redirect('/consulta' + req.originalUrl.slice('/portal/consulta'.length));
   if (!req.user && req.originalUrl.startsWith('/portal/consulta')) return res.redirect('/registro?next=' + encodeURIComponent(req.originalUrl));
-  if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
+  if (!req.user) return res.redirect(nextAfterSignIn(req, '/portal'));
   // An account a lawyer opened (src/invites.js): the terms come first.
   if (req.user.terms_pending && req.user.role === 'client') return res.redirect('/bienvenida');
   next();
 }
 
 function requireAdmin(req, res, next) {
-  if (!req.user) return res.redirect('/ingresar?next=' + encodeURIComponent(req.originalUrl));
+  if (!req.user) return res.redirect(nextAfterSignIn(req, '/admin'));
   // Do not reveal that the admin area exists to non-admins.
   if (req.user.role !== 'admin') return res.status(404).render('error', { title: '404', code: 404 });
   next();

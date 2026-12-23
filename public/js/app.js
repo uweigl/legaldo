@@ -347,14 +347,17 @@ document.addEventListener('DOMContentLoaded', () => {
     cont.hidden = false;
   }
 
-  // A message sent from the previous page: keep its draft if it bounced, clear it once it arrived
+  // A message sent from the previous page: keep its draft if it bounced, clear it only once a page shows it arrived
+  // (it is the latest of the client's own messages in the thread, or its reply box is gone from the dashboard)
   try {
     const sent = JSON.parse(sessionStorage.getItem('ld-draft-sent') || 'null');
     if (sent && sent.k) {
-      sessionStorage.removeItem('ld-draft-sent');
-      const kept = store.get(sent.k);
-      if (document.querySelector('.err-page')) sessionStorage.setItem('ld-draft-bounced', sent.k);
-      else if (kept && kept.v === sent.v) store.del(sent.k); // only the text that was sent; a newer draft stays
+      const kept = store.get(sent.k), flat = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+      const own = [...document.querySelectorAll('[data-thread] .msg-mine .msg-body')].pop();
+      const arrived = (own && flat(own.textContent) === flat(sent.v)) || (/^ld-draft-msg-pd-/.test(sent.k) && location.pathname === '/portal' && !document.querySelector('[data-draft="' + sent.k.slice(9) + '"]'));
+      if (!kept || kept.v !== sent.v) sessionStorage.removeItem('ld-draft-sent'); // a newer draft stays
+      else if (document.querySelector('.err-page')) { sessionStorage.removeItem('ld-draft-sent'); sessionStorage.setItem('ld-draft-bounced', sent.k); }
+      else if (arrived) { sessionStorage.removeItem('ld-draft-sent'); store.del(sent.k); }
     }
   } catch (x) {}
   let bounced = null;
@@ -1270,7 +1273,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   const news = () => {
     if (document.querySelector('.case-news')) return;
     const p = el('p', 'case-news'); const a = el('a', 'btn btn-small', list.dataset.reload); a.href = location.pathname;
-    p.append(document.createTextNode('🔔 ' + list.dataset.changed + ' '), a); (document.querySelector('.next') || list.parentNode).before(p);
+    p.append(document.createTextNode('🔔 ' + list.dataset.changed + ' '), a);
+    (document.querySelector('.next') || document.getElementById('expediente') || list.parentNode).before(p);   // it stays under the header while scrolling (style.css)
     if (typeof snd === 'function') snd('ok');
   };
   const poll = () => {
@@ -1287,7 +1291,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   addEventListener('scroll', () => { if (pill && seen()) { pill.remove(); pill = null; } }, { passive: true });
 
-  // Sending keeps the reader on the page; if anything fails the form is sent the ordinary way
+  // Sending keeps the reader on the page. Without a connection, or once the session ended, the text stays: the browser
+  // would show its own error page, or lose the message at the sign-in page. Any other failure is sent the ordinary way.
   if (form && box && send) {
     form.addEventListener('submit', (e) => {
       if (e.defaultPrevented || !box.value.trim()) return;
@@ -1295,10 +1300,26 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
       if (form.querySelector('input[name="back"][value="mensajes"]')) return;
       e.preventDefault();
       const label = send.textContent; send.disabled = true; send.textContent = list.dataset.sending;
+      const old = form.querySelector('.msg-held'); if (old) old.remove();
+      const ready = () => { send.disabled = false; send.textContent = label; send.classList.remove('is-busy'); form._sent = false; };   // the next one can go at once
+      const unsent = () => { try { sessionStorage.removeItem('ld-draft-sent'); } catch (x) {} };
       fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
-        .then((r) => { if (!r.ok) throw 0; box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll(); })
-        .then(() => { send.disabled = false; send.textContent = label; const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
-        .catch(() => { send.disabled = false; send.textContent = label; form.submit(); });
+        .then((r) => {
+          if (r.redirected && new URL(r.url).pathname === '/ingresar') {
+            unsent(); try { sessionStorage.setItem('ld-draft-bounced', 'ld-draft-' + box.dataset.draft); } catch (x) {}
+            location.assign('/ingresar?next=' + encodeURIComponent(location.pathname + location.search + '#mensajes'));
+            return new Promise(() => {});
+          }
+          if (!r.ok) throw r;
+          box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return poll();
+        })
+        .then(() => { ready(); const mine = list.lastElementChild; if (mine) mine.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); if (typeof snd === 'function') snd('ok'); })
+        .catch((why) => {
+          ready();
+          if (why && why.status) return form.submit();
+          unsent();
+          const p = el('p', 'msg-held', list.dataset.offline); p.setAttribute('role', 'alert'); send.after(p);
+        });
     });
     // Enter with Ctrl or ⌘ sends
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
