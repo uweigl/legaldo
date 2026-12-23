@@ -252,6 +252,21 @@ test('every law has a video kit for the Despacho; a finished video gets its page
     assert.ok(enLd.inLanguage === 'en' && enLd.duration === 'PT1M1S' && enLd.transcript.startsWith('They fired me'));
     assert.match(await (await get('/leyes/' + law.id + '/video.vtt?v=en')).text(), /^WEBVTT\n\n00:00\.500 --> 00:0\d\.\d{3}\nThey fired me/);
     assert.match(await (await get('/leyes/' + law.id + '/video.vtt?v=xx')).text(), /Me botaron\./);
+    // its transcript plays from each line, and one video alone offers no others
+    assert.match(en, /data-vp-line="0\.5" data-vp-to="4"><button type="button" hidden/);
+    assert.doesNotMatch(en, /class="lwv-more"/);
+    // another law's video, only in Spanish: offered under this one, newest first in the library, its language told
+    const other = 'ley-85-25-alquileres';
+    vids[other] = { file: '/video/leyes/y.mp4', seconds: 40, uploaded: '2026-12-22', lang: 'es', said: [[0, 2, 'Hola.']] };
+    const both = await (await get('/leyes/' + law.id + '/video?hl=en')).text();
+    assert.match(both, new RegExp('class="lwv-more"[\\s\\S]*href="/leyes/' + other + '/video[\\s\\S]*<small>In Spanish</small>'));
+    const lib = await (await get('/leyes/videos')).text();
+    assert.ok(lib.indexOf(`href="/leyes/${other}/video"`) < lib.indexOf(`href="/leyes/${law.id}/video"`));
+    const enOther = await (await get('/leyes/' + other + '/video?hl=en')).text();
+    assert.ok(enOther.includes('spoken and subtitled in Spanish') && enOther.includes('<div lang="es"><p class="lwv-said"'));
+    delete vids[other];
+    // the subtitles to upload with it, timed to the video itself
+    assert.match(LV.videoSrt(law, LV.video(law.id, 'en')), /^1\n00:00:00,500 --> 00:00:0\d,\d{3}\nThey fired me/);
   } finally { delete vids[law.id]; Object.assign(vids, real); }
   // the published videos: their files are there, every line has its time, inside the video's length
   for (const [id, v] of Object.entries(real)) for (const x of [v, ...Object.values(v.versions || {})]) {
@@ -274,6 +289,12 @@ test('every law has a video kit for the Despacho; a finished video gets its page
   const srt = await fetch(base + '/admin/videos/' + law.id + '/guion.srt?lengua=en', { headers: H() });
   assert.equal(srt.status, 200);
   assert.match(srt.headers.get('content-disposition'), /ley-16-92-codigo-de-trabajo-en\.srt/);
+  // a published one: its files and its own subtitles in each language
+  const pub = await (await fetch(base + '/admin/videos/constitucion-dominicana', { headers: H() })).text();
+  for (const x of ['es', 'en', 'de']) assert.ok(pub.includes(`download="juris-constitucion-dominicana-${x}.mp4"`) && pub.includes(`/video.srt?lengua=${x}"`), x);
+  const own = await fetch(base + '/admin/videos/constitucion-dominicana/video.srt?lengua=de', { headers: H() });
+  assert.match(await own.text(), /^1\n00:00:01,100 --> [\s\S]*Es klopft/);
+  for (const l of leyes.laws) for (const g of ['es', 'en', 'de']) assert.ok(LV.captions(l, g).youtube.title.length <= 100, l.id);
 });
 
 test('the law search: the law for everyone leads, a word it does not know gives no short answer, and the services come before the list', async () => {
