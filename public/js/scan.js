@@ -1060,7 +1060,7 @@
         c.fillStyle = 'rgba(29, 79, 143, 0.22)'; c.fill(); c.lineWidth = 3; c.strokeStyle = still > 4 ? '#f3c96a' : '#ffffff'; c.stroke();
       };
       const snap = async () => {
-        if (busy || !video.videoWidth) return; busy = true; buzz(30);
+        if (busy || !video.videoWidth) return; busy = true; buzz(30); if (window.LegalSound) window.LegalSound.play('scan');
         const full = el('canvas'); full.width = video.videoWidth; full.height = video.videoHeight; full.getContext('2d').drawImage(video, 0, 0);
         const found = detectCanvas(full);
         // a card on a light table may not stand out: then look for its edges near the frame

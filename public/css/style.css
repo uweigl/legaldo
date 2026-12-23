@@ -2995,7 +2995,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .lia-talk .lia-panel { width: min(25rem, calc(100vw - 1.5rem)); max-height: min(78vh, 40rem); }
 .chat { display: grid; gap: 0.6rem; margin-bottom: 0.8rem; }
 .chat-log { list-style: none; margin: 0; padding: 0 0.15rem 0 0; display: grid; gap: 0.45rem; max-height: min(42vh, 20rem); overflow-y: auto; overscroll-behavior: contain; }
-.chat-log li { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 16px; font-size: 0.98rem; line-height: 1.4; }
+.chat-log > li { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 16px; font-size: 0.98rem; line-height: 1.4; }
 .chat-log li p { margin: 0; }
 .chat-leo { background: var(--sand); border: 1px solid var(--line); border-bottom-left-radius: 5px; justify-self: start; }
 .chat-me { background: var(--teal); color: #fff; border-bottom-right-radius: 5px; justify-self: end; }
@@ -3005,10 +3005,15 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .chat-go { background: var(--teal); color: #fff; border-color: var(--teal); }
 .chat-go:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chat-send { margin-top: 0.5rem; }
-.chat-chips { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chat-chips button { font: inherit; font-size: 0.88rem; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 0.25rem 0.75rem; cursor: pointer; color: var(--ink); min-height: 0; }
-.chat-chips button:hover { border-color: var(--teal); }
-.chat-started .chat-chips { display: none; }
+.chat-opts { list-style: none; margin: .6rem 0 .1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chat-log .chat-opts li { max-width: 100%; padding: 0; flex: 1 1 auto; }
+.chat-log > li > p { white-space: pre-line; }
+.chat-opt { font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.25; text-align: left; display: flex; align-items: center; width: 100%; min-height: 44px; padding: .45rem .85rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--teal); border-radius: 14px; cursor: pointer; text-decoration: none; overflow-wrap: anywhere; }
+.chat-opt:focus-visible, .chat-opt:active { background: var(--teal); color: #fff; }
+@media (hover: hover) { .chat-opt:hover { background: var(--teal); color: #fff; } }
+.chat-opt-soft { border: 1.5px dashed var(--line); font-weight: 500; }
+.chat-log > li:not(:last-child) .chat-opts { display: none; }
+.chat-log > li:has(.chat-opts):last-child { max-width: 100%; }
 .chat-form { display: flex; gap: 0.4rem; }
 .chat-form input { flex: 1; min-width: 0; min-height: 44px; border-radius: 999px; padding-inline: 1rem; }
 .chat-form .btn { border-radius: 50%; width: 44px; height: 44px; padding: 0; flex: none; }
@@ -3026,7 +3031,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @keyframes chat-in { from { opacity: 0; transform: scale(0.85) translateY(6px); } }
 @media print { .leo-talk-btn { display: none; } }
 .chat-log .chat-me p { color: #fff; }
-.chat-log li:not(:last-child) .chat-send { display: none; }
+.chat-log > li:not(:last-child) .chat-send { display: none; }
 
 /* ---- Rendering fixes from the screen audit ---- */
 /* Text that sat flush against the card grid above it (service pages) */
@@ -3137,7 +3142,9 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .leo-now-tag { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .leo-now h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
 .leo-now > p:last-child, .leo-now .leo-ask { margin-bottom: 0; }
-.leo-now .leo-ask label { font-family: var(--serif); font-size: 1.15rem; }
+.leo-now .leo-ask label, .leo-taps > p { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 0 0 .4rem; }
+.leo-taps { margin: 0 0 .9rem; }
+.leo-taps + .leo-ask label { font-family: inherit; font-size: 1rem; }
 .leo-skip { margin-top: 0.8rem; }
 .leo-skip summary { cursor: pointer; color: var(--muted); text-decoration: underline; width: max-content; max-width: 100%; }
 .leo-skip form { margin-top: 0.6rem; }
@@ -5972,7 +5979,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .foot-slim { padding-block: 1rem; } .foot-slim .fineprint { margin-block: 0; }
 /* Touch screens: Leo's suggestion chips and "Respóndale a Leo" are full-size taps */
 @media (pointer: coarse) {
-  .chat-chips button, .leo-talk-btn { min-height: 44px; }
+  .leo-talk-btn { min-height: 44px; }
 }
 /* The intake picker's card is narrow: a long percentage price wraps instead of being cut */
 .svc-card.pk-card em { white-space: normal; }
@@ -5986,8 +5993,9 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   body:has(.tabbar) .lia-talk .lia-panel { max-height: calc(100dvh - 11rem); }
   .lia-talk .chat { display: flex; flex-direction: column; gap: .5rem; max-height: calc(100dvh - 10.5rem); }
   body:has(.tabbar) .lia-talk .chat { max-height: calc(100dvh - 15rem); }
-  .lia-talk .chat-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; scrollbar-width: none; }
-  .lia-talk .chat-chips button { flex: none; white-space: nowrap; }
+  .lia-talk .chat.chat-started { max-height: calc(100dvh - 8.6rem); }
+  body:has(.tabbar) .lia-talk .chat.chat-started { max-height: calc(100dvh - 13.1rem); }
+  .lia-talk .chat-started ~ .lia-steps { display: none; }   /* once they talk, the room is for the conversation */
   .lia-talk .chat > * { flex: none; }
   .lia-talk .chat-log { flex: 1 1 auto; min-height: 5rem; max-height: none; }
   .lia-talk .chat-face { position: static; margin: 0; padding: .25rem .5rem; }
@@ -6692,3 +6700,32 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lv-caps { display: grid; gap: 0.9rem; }
 .lv-cap { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; min-width: 0; }
 .lv-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.93rem; margin: 0.3rem 0 0; }
+/* Sounds on or off, in the header of every page (public/js/sound.js). The waves mean on, the cross off */
+.snd-btn { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--teal); cursor: pointer; }
+.snd-btn:hover { background: rgba(0, 45, 98, 0.06); }
+.snd-btn[aria-checked='true'] .snd-off, .snd-btn[aria-checked='false'] .snd-waves { opacity: 0; }
+.snd-btn[aria-checked='false'] { color: #5b6470; }
+.snd-waves, .snd-off { transition: opacity 0.18s ease; }
+html:not(.js) .snd-btn { visibility: hidden; }
+@media (scripting: none) { .snd-btn { display: none; } }
+@media (min-width: 1121px) { .site-header .bar .snd-btn { margin-inline: -0.9rem; } }
+@media (min-width: 1121px) { html[lang='de'] .site-header .bar:has(.me-dd):not(:has(.nav-admin)) { gap: 1.1rem; } html[lang='de'] .bar:has(.me-dd) .nav:not(.nav-admin) { gap: 1rem; } html[lang='de'] .site-header .bar:has(.me-dd) .snd-btn { margin-inline: -0.6rem; } }
+@media (max-width: 899px) { .site-header .bar > .snd-btn { margin-left: auto; } .site-header .bar > .snd-btn ~ .lang-menu, .site-header .bar > .snd-btn ~ .me-dd { margin-left: 0; } }
+/* The motion of a moment on its result message: a wax seal pressed with a soft ring of light, or a sheet that slides in
+   and is ticked. Transform and opacity only; without motion the finished mark is simply there */
+.mo { position: relative; flex: none; width: 60px; height: 60px; margin-left: auto; }
+.mo svg { display: block; width: 100%; height: 100%; }
+.mo-press { transform: rotate(-8deg); animation: mo-press 0.52s backwards; }
+@keyframes mo-press { 0% { opacity: 0; transform: translateY(-10px) scale(1.7) rotate(-16deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 35% { opacity: 1; transform: scale(0.93) rotate(-8deg); animation-timing-function: ease-out; } 65% { transform: scale(1.03) rotate(-8deg); } }
+.mo-ring { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px rgba(224, 176, 80, 0.75), 0 0 16px 5px rgba(243, 201, 106, 0.55); opacity: 0; animation: mo-ring 0.42s ease-out 0.18s backwards; }
+@keyframes mo-ring { from { opacity: 1; transform: scale(0.9); } to { opacity: 0; transform: scale(1.4); } }
+.mo-sheet { animation: mo-sheet 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+@keyframes mo-sheet { from { opacity: 0; transform: translate(26px, -12px) rotate(9deg); } }
+/* The tick draws itself from left to right: a window opens while what is in it stays still */
+.mo-tick { position: absolute; right: -4px; bottom: -4px; width: 30px; height: 30px; overflow: hidden; animation: mo-win 0.26s ease-out 0.3s backwards; }
+.mo-tick > span { display: block; animation: mo-still 0.26s ease-out 0.3s backwards; }
+@keyframes mo-win { from { transform: translateX(-100%); } }
+@keyframes mo-still { from { transform: translateX(100%); } }
+/* On a phone it takes Leo's place, so the words keep their room */
+@media (max-width: 899px) { .mo { order: -1; margin: 0 0.2rem 0 0; width: 48px; height: 48px; } .mo-tick { width: 24px; height: 24px; } .flash-toast:has(.mo) img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mo-press, .mo-ring, .mo-sheet, .mo-tick, .mo-tick > span { animation: none; } .snd-waves, .snd-off { transition: none; } }
