@@ -61,6 +61,7 @@ function isOpenSlot(iso) {
 
 // Hold a consultation time for a client (signed in, or just signed up on the public booking page).
 // Returns { id } or { error: [es, en, de] }. The time is held, not booked: the client pays first.
+const MAX_UNPAID = 2;   // times one person may hold without having paid: enough for a second consultation, not for the whole calendar
 function book(user, f) {
   const { get } = require('./db');
   const { MODES, CALL_LANGS } = require('./format');
@@ -72,6 +73,10 @@ function book(user, f) {
   if (mode !== 'video' && phone.replace(/\D/g, '').length < 7) return { error: ['Escriba el número al que debemos llamarle.', 'Enter the number we should call you on.', 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.'] };
   if (topic.length < 5) return { error: ['Indique brevemente el tema de la consulta.', 'Briefly describe what the consultation is about.', 'Beschreiben Sie kurz, worum es in der Beratung geht.'] };
   if (caseId && !get('SELECT 1 AS x FROM cases WHERE id = ? AND user_id = ?', caseId, user.id)) return { error: ['Caso no válido.', 'Invalid case.', 'Ungültiger Fall.'] };
+  if (get(`SELECT COUNT(*) AS n FROM consultations WHERE user_id = ? AND status = 'requested' AND pay_status = 'due'`, user.id).n >= MAX_UNPAID) return { error: [
+    'Ya tiene dos consultas apartadas sin pagar. Pague o cancele una en su Oficina Digital y podrá apartar otra.',
+    'You already have two unpaid consultations on hold. Pay or cancel one in your Digital Office and you can book another.',
+    'Sie haben bereits zwei unbezahlte Beratungen vorgemerkt. Bezahlen oder stornieren Sie eine in Ihrem Digitalen Büro, dann können Sie eine weitere buchen.'] };
   if (!isOpenSlot(String(f.slot || ''))) return { error: ['Ese horario ya no está disponible. Elija otro.', 'That time is no longer available. Choose another.', 'Diese Uhrzeit ist nicht mehr frei. Wählen Sie eine andere.'] };
   try {
     run(`INSERT INTO consultations (user_id, case_id, starts_at, mode, topic, created_at, pay_status, lang) VALUES (?,?,?,?,?,?,'due',?)`,

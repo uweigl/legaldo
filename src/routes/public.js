@@ -430,6 +430,10 @@ r.post('/empezar', (req, res) => {
     user = insertUser(account.v, account.password, req, res);
     sec.createSession(res, user.id);
   }
+  // The same form sent twice (a slow connection, a second tap) opens the case it already made, not another one.
+  const twin = req.user && require('../db').get('SELECT id FROM cases WHERE user_id = ? AND service_id = ? AND description = ? AND created_at > ? ORDER BY id DESC',
+    user.id, form.service, form.description, new Date(Date.now() - 60e3).toISOString());
+  if (twin) return res.redirect(`/portal/casos/${twin.id}`);
   const id = cases.createCase(user, form.service, form.description, req.user ? form.para : null);   // a company case only for a team member
   require('../site-stats').goal(req, 'case');
   if (form.renueva && req.user) {
