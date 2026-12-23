@@ -277,7 +277,7 @@
       else if (!v.date && !/\b(19|20)\d{2}\b/.test(t) && !/\b(desde|since|hace|ago)\b/.test(t)) out.retry = /^\d+$/.test(raw) ? 'unit' : 'span';
     } else if (kind === 'date') {
       if (v.date) { if (raw.length < 24) out.value = fmtDate(v.date) + (raw.length > 10 ? ' (' + raw + ')' : ''); }
-      else if (!/\b(19|20)\d{2}\b/.test(t) && !/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(t)) out.retry = 'date';
+      else if (!/\b(sigue pasando|still going on)\b/.test(t) && !/\b(19|20)\d{2}\b/.test(t) && !/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(t)) out.retry = 'date';
     } else if (YES.test(t) && raw.length <= 3) out.value = 'Sí';
     else if (NONE.test(t) && raw.length <= 3) out.value = 'No';
     // The rest of the same kind of matter: a later question this answer already settles.

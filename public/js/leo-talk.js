@@ -69,6 +69,8 @@
   var OTHER = { t: T('Es otra cosa', 'Something else', 'Etwas anderes'), a: 'areas', soft: 1 };
   var TYPE = { t: T('Lo escribo yo', 'I will type it', 'Ich schreibe es selbst'), a: 'type', soft: 1 };
   var areaOpts = function () { return Opt.AREAS.map(function (a) { return { t: L3(a.t), a: 'area', v: a.id }; }).concat([{ t: T('No sé cómo explicarlo', 'I do not know how to put it', 'Ich weiß nicht, wie ich es sagen soll'), a: 'unsure', soft: 1 }]); };
+  // o.said: the Spanish or English of the label tapped, which his rules read (a service can be under two areas)
+  var sitOpt = function (s) { return { t: L3(s.t), a: 'sit', v: s.sv, said: T(s.t[0], s.t[1]) }; };
   var ASPECT = { t: {} }; Opt.ASPECTS.forEach(function (x) { ASPECT.t[x[0]] = L3(x[1]); });
   // What people ask next about a service: the four things not asked yet
   var aspectOpts = function (id) {
@@ -798,7 +800,7 @@
       }
       if (area) area.in.forEach(function (s) { ids.push(s.sv); });
       ids = ids.filter(function (x, i) { return asked.no.indexOf(x) < 0 && ids.indexOf(x) === i; }).slice(0, 5);
-      var list = ids.map(function (x) { var it = svc.filter(function (y) { return y.u === '/servicios#' + x; })[0]; return it && { t: it.show || it.t, a: 'svc', v: x }; }).filter(Boolean);
+      var list = ids.map(function (x) { var it = svc.filter(function (y) { return y.u === '/servicios#' + x; })[0]; var s = Opt.sit(x); return it && { t: s ? L3(s.t) : it.show || it.t, a: 'svc', v: x }; }).filter(Boolean);
       leoSays([{ text: list.length ? T('Entendido, ese no es. ¿Es alguno de estos?', 'Understood, not that one. Is it one of these?', 'Verstanden, diese nicht. Ist es eine davon?') : T('Entendido. ¿De qué se trata?', 'Understood. What is it about?', 'Verstanden. Worum geht es?'), opts: list.length ? list.concat([OTHER, TYPE]) : areaOpts() }], 'focused');
     });
   };
@@ -808,18 +810,23 @@
     if (o.a !== 'again') push({ who: 'me', text: o.t });
     heard = o.t; mood('thinking', 1200);
     if (o.a === 'areas') { pending = null; delete asked.want; keep(); return leoSays([{ text: T('¿De qué se trata?', 'What is it about?', 'Worum geht es?'), opts: areaOpts() }], 'listening'); }
-    if (o.a === 'unsure') return leoSays([{ text: T('No hace falta explicarlo bien. Escríbame una frase, como se lo diría a un vecino: «me quieren sacar del apartamento». O hable con un abogado de Juris y él o ella lo ordena con usted.', 'You do not need to put it well. Write me one sentence, as you would tell a neighbour: “they want me out of my apartment”. Or talk to a Juris lawyer, who will sort it out with you.', 'Sie müssen es nicht gut erklären. Schreiben Sie mir einen Satz, wie Sie es einem Nachbarn sagen würden: „Ich soll aus meiner Wohnung raus“. Oder sprechen Sie mit einem Anwalt oder einer Anwältin von Juris, das Weitere klären Sie dann gemeinsam.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation', 'Beratung vereinbaren') }, { u: '/empezar', t: T('Contar mi caso por escrito', 'Tell my case in writing', 'Meinen Fall schriftlich schildern') }], opts: [TYPE, OTHER] }], 'tender');
+    if (o.a === 'unsure') return leoSays([{ text: T('No hace falta explicarlo bien. ¿Se parece a algo de esto? Tóquelo. Si no, escríbame una frase, como se lo diría a un vecino: «me quieren sacar del apartamento». O hable con un abogado de Juris y él o ella lo ordena con usted.', 'You do not need to put it well. Is it like one of these? Tap it. If not, write me one sentence, as you would tell a neighbour: “they want me out of my apartment”. Or talk to a Juris lawyer, who will sort it out with you.', 'Sie müssen es nicht gut erklären. Ist es so etwas wie hier unten? Tippen Sie es an. Wenn nicht, schreiben Sie mir einen Satz, wie Sie es einem Nachbarn sagen würden: „Ich soll aus meiner Wohnung raus“. Oder sprechen Sie mit einem Anwalt oder einer Anwältin von Juris, das Weitere klären Sie dann gemeinsam.'), links: [{ u: D.consult, t: T('Agendar una consulta', 'Book a consultation', 'Beratung vereinbaren') }, { u: '/empezar', t: T('Contar mi caso por escrito', 'Tell my case in writing', 'Meinen Fall schriftlich schildern') }], opts: Opt.COMMON.map(Opt.sit).map(sitOpt).concat([TYPE, OTHER]) }], 'tender');
     if (o.a === 'area') {
       var ar = Opt.AREAS.filter(function (x) { return x.id === o.v; })[0]; pending = null;
-      return leoSays([{ text: T('¿Qué le pasa? Toque lo que más se parece.', 'What is going on? Tap the closest one.', 'Was ist los? Tippen Sie auf das, was am ehesten passt.'), opts: ar.in.map(function (s) { return { t: L3(s.t), a: 'sit', v: s.sv }; }).concat([TYPE, OTHER]) }], 'listening');
+      return leoSays([{ text: T('¿Qué le pasa? Toque lo que más se parece.', 'What is going on? Tap the closest one.', 'Was ist los? Tippen Sie auf das, was am ehesten passt.'), opts: (o.more ? ar.in.slice(Opt.FIRST) : ar.in.slice(0, Opt.FIRST)).map(sitOpt).concat(o.more ? [] : [{ t: T('Más situaciones', 'More situations', 'Weitere Fälle'), a: 'area', v: ar.id, more: 1 }], [TYPE, OTHER]) }], 'listening');
     }
     if (o.a === 'sit') {
-      var s = Opt.areaOf(o.v).in.filter(function (x) { return x.sv === o.v; })[0]; fresh();
+      var s = Opt.sit(o.v); fresh();
       asked.pick = s.sv; asked.tp = s.tp; given = (s.knows || []).slice();
       if (asked.no) asked.no = asked.no.filter(function (x) { return x !== s.sv; });
-      return told(T(s.t[0], s.t[1]));
+      return told(o.said || T(s.t[0], s.t[1]));
     }
-    if (o.a === 'svc') { asked.pick = o.v; if (asked.tp === undefined) { var in_ = Opt.areaOf(o.v); if (in_) asked.tp = in_.in.filter(function (x) { return x.sv === o.v; })[0].tp; } return told(o.t); }
+    if (o.a === 'svc') { asked.pick = o.v; 
+      // the questions follow the service they moved to, not the one they left
+      var to = Opt.sit(o.v);
+      if (to) { if (asked.tp !== to.tp) given = []; asked.tp = to.tp; given = given.concat(to.knows || []); }
+      return told(o.t);
+    }
     if (o.a === 'fact') return told(o.v);
     if (o.a === 'aspect') { if (pending) { resume = pending; pending = null; } return svcAnswer(o.t, [o.v], 'last').then(function (ok) { if (!ok) tell(o.t); }); }
     if (o.a === 'not') return others();

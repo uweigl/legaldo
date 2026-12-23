@@ -120,6 +120,7 @@ test('every option can be tapped all the way: area, situation, its service, his 
       if (l !== 'es' && s !== a.in[0]) continue;
       const k = open(l);
       await k.tap(a.t[i]);
+      if (a.in.indexOf(s) >= O.FIRST) await k.tap('Más situaciones');
       let r = await k.tap(s.t[i]);
       assert.equal(r.svc, s.sv, s.t[i]);
       assert.deepEqual(r.state.brief, [s.t[i]], 'the lawyer reads what they tapped');
@@ -134,6 +135,19 @@ test('every option can be tapped all the way: area, situation, its service, his 
       assert.equal(k.send().url, '/empezar?servicio=' + s.sv + '#description');
     }
   }
+});
+
+test('who cannot explain it taps too, and "not that service" brings the questions of the new one', async () => {
+  const O = require('../public/js/leo-options');
+  for (const [i, l] of ['es', 'en', 'de'].entries()) {
+    const c = open(l);
+    await c.tap(['No sé cómo explicarlo', 'I do not know how to put it', 'Ich weiß nicht, wie ich es sagen soll'][i]);
+    assert.equal((await c.tap(O.sit('cobro').t[i])).svc, 'cobro');
+  }
+  const c = open('es');
+  await c.tap('Trabajo'); await c.tap('Me despidieron'); await c.tap('No es ese servicio');
+  const r = await c.tap('Tuve un accidente en el trabajo');
+  assert.equal(r.svc, 'accidente-trabajo'); assert.equal(r.state.pending.topic, 'accidente');
 });
 
 test('a tapped estimate, "not that service", a question in between, and a new matter', async () => {
