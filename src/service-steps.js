@@ -83,7 +83,7 @@ function stepsFor(id, tr, L) {
   // the "from abroad" page for this kind of procedure, when there is one (src/tools.js ABROAD_TASKS)
   const task = require('./tools').ABROAD_TASKS.find((t) => t.id !== 'otro' && t.services.includes(s.id));
   const abroad = task ? { u: `/herramientas/desde-el-exterior/${task.id}`, t: tr(`${task.name.es} desde el exterior`, `${task.name.en} from abroad`, `${task.name.de || task.name.en} aus dem Ausland`) } : null;
-  return { id: s.id, n: L(s.name), u: `/servicios/${s.id}`, steps, legal: legalSteps(s.id, L), facts: factsOf(s, tr, L, { per, docs, recovery }), abroad };
+  return { id: s.id, n: L(s.name), u: `/servicios/${s.id}`, steps, docs, legal: legalSteps(s.id, L), facts: factsOf(s, tr, L, { per, docs, recovery }), abroad };
 }
 
 // Short answers to the questions people ask most about a service. The general ones say what the firm's FAQ

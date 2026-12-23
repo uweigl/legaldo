@@ -37,16 +37,17 @@
 
   // ---------- choosing them ----------
   if (box) {
-    var T = box.dataset, input = box.querySelector('[data-pp-input]'), list = box.querySelector('[data-pp-list]'), note = box.querySelector('[data-pp-note]'), err = box.querySelector('[data-pp-err]'), title = box.querySelector('[data-pp-title]'), first = title.textContent, seen = [];
-    var say = function (t) { err.textContent = t || ''; err.hidden = !t; };
+    var T = box.dataset, input = box.querySelector('[data-pp-input]'), list = box.querySelector('[data-pp-list]'), note = box.querySelector('[data-pp-note]'), err = box.querySelector('[data-pp-err]'), title = box.querySelector('[data-pp-title]'), first = title.textContent, said = box.querySelector('[data-pp-said]'), kept = Promise.resolve();
+    var say = function (ts) { err.textContent = ''; ts.forEach(function (t) { err.append(el('span', '', t)); }); err.hidden = !ts.length; };
+    window.JurisPapers = { kept: function () { return kept; } };   // settled when everything added so far is stored (home-start.js waits for it)
     var draw = function () {
       return all().then(function (ps) {
-        seen.forEach(function (u) { URL.revokeObjectURL(u); }); seen = []; list.textContent = '';
+        list.textContent = '';
         ps.forEach(function (p) {
           var li = el('li'), pic = el('span', 'pp-pic', (/\.(\w+)$/.exec(p.name) || ['', ''])[1].toUpperCase());
           if (/^image\/(jpeg|png|webp)$/.test(p.blob.type)) { var c = el('canvas'); shrink(p.blob, c).then(function () { pic.textContent = ''; pic.append(c); }, function () {}); }
           var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', T.tDrop + ': ' + p.name);
-          x.addEventListener('click', function () { drop(p.id).then(draw).then(function () { input.focus(); }); });
+          x.addEventListener('click', function () { say([]); drop(p.id).then(draw).then(function () { said.textContent = T.tGone + ': ' + p.name; input.focus({ preventScroll: true }); }); });
           li.append(pic, el('span', 'pp-name', p.name), x); list.append(li);
         });
         note.hidden = !ps.length; title.textContent = ps.length ? T.tMore : first; box.classList.toggle('has-papers', ps.length > 0);
@@ -59,19 +60,23 @@
       return createImageBitmap(blob).then(function (b) { var k = Math.max(88 / b.width, 88 / b.height); c.width = c.height = 88; c.getContext('2d').drawImage(b, (88 - b.width * k) / 2, (88 - b.height * k) / 2, b.width * k, b.height * k); if (b.close) b.close(); });
     };
     var add = function (files) {
-      say(''); files = [].slice.call(files);
-      return all().then(function (ps) {
-        var n = ps.length, chain = Promise.resolve();
+      var bad = [], added = []; say([]); files = [].slice.call(files);
+      kept = kept.then(function () { return all(); }).then(function (ps) {
+        var n = ps.length, chain = Promise.resolve(), many = false;
+        // A photo's number goes on from the highest one there, so removing one never gives two the same name
+        var no = ps.reduce(function (m, p) { var g = /^foto-[\d-]+-(\d+)\.\w+$/.exec(p.name); return Math.max(m, g ? Number(g[1]) : 0); }, 0);
         files.forEach(function (f) {
-          var name = nameOf(f, n + 1);
-          if (!EXT.test(name)) return say(T.tType);
-          if (f.size > BYTES) return say(T.tBig);
-          if (n >= MAX) return say(T.tMany);
-          if (ps.some(function (p) { return p.name === f.name && p.blob.size === f.size; })) return;
-          n++; chain = chain.then(function () { return run('readwrite', function (s) { return s.add({ name: name, blob: f, at: Date.now() }); }); });
+          var name = nameOf(f, no + 1);
+          if (!EXT.test(name)) return bad.push(f.name + ': ' + T.tType);
+          if (f.size > BYTES) return bad.push(f.name + ': ' + T.tBig);
+          if (ps.some(function (p) { return (p.from || p.name) === f.name && p.blob.size === f.size; })) return;
+          if (n >= MAX) { many = true; return; }
+          n++; if (name !== f.name) no++; added.push(name); chain = chain.then(function () { return run('readwrite', function (s) { return s.add({ name: name, from: f.name, blob: f, at: Date.now() }); }); });
         });
+        if (many) bad.push(T.tMany);
         return chain;
-      }).then(draw).then(function () { if (err.hidden) sound('page'); }).catch(function () { say(T.tFail); });
+      }).then(draw).then(function () { say(bad); if (added.length) { said.textContent = T.tAdded + ': ' + added.join(', '); if (!bad.length) sound('page'); } }).catch(function () { say([T.tFail]); });
+      return kept;
     };
     input.addEventListener('change', function () { var f = [].slice.call(input.files); input.value = ''; if (f.length) add(f); });
     ['dragover', 'dragleave', 'drop'].forEach(function (e) { box.addEventListener(e, function (ev) { ev.preventDefault(); box.classList.toggle('is-over', e === 'dragover'); if (e === 'drop' && ev.dataTransfer) add(ev.dataTransfer.files); }); });

@@ -1,8 +1,8 @@
 <%- include('partials/top') %>
 <%# One goal: a first case started, with its papers. The first step is on the first screen (public/js/home-start.js and
     papers.js); then what happens next, what it costs and which papers it takes, who we are, and only then the rest. %>
-<% const tariff = (s) => s.price ? 'RD$' + s.price.dop.toLocaleString('en-US') + (s.per ? ' ' + L(s.per) : '') : s.pct.n + '% ' + L(s.pct.of);
-   const svc = (id) => services.byId[id];
+<% const svc = (id) => services.byId[id];
+   const both = (s) => price(s.price || s.pct) + (s.per ? ' ' + L(s.per) : '');   // the whole fee: both currencies, what it is per, what is paid to start
    const quick = [['prestaciones-reclamo', 'Me despidieron', 'I was fired', 'Mir wurde gekündigt'], ['sucesion', 'Una herencia', 'An inheritance', 'Eine Erbschaft'], ['divorcio', 'Divorcio', 'Divorce', 'Scheidung'], ['srl', 'Abrir una empresa', 'Start a company', 'Firma gründen'], ['cobro', 'Me deben dinero', 'I am owed money', 'Man schuldet mir Geld'], ['residencia-temporal', 'Residencia', 'Residency', 'Aufenthalt']].filter((q) => svc(q[0])); %>
 <section class="hero c1-hero ho-hero">
   <div class="wrap ho-grid">
@@ -19,10 +19,10 @@
       <h2 class="st-h"><label for="st-text"><%= tr('¿Qué necesita resolver?', 'What do you need solved?', 'Was möchten Sie lösen?') %></label></h2>
       <textarea id="st-text" name="description" rows="3" maxlength="5000" data-draft="intake" data-draft-say="<%= tr('Recuperé lo que había escrito la última vez.', 'I brought back what you wrote last time.', 'Ich habe wiederhergestellt, was Sie beim letzten Mal geschrieben haben.') %>" data-draft-clear="<%= tr('Borrar lo guardado', 'Clear saved text', 'Gespeicherten Text löschen') %>" placeholder="<%= tr('Ej.: Me despidieron después de cuatro años y no me han pagado nada.', 'E.g. I was fired after four years and have not been paid anything.', 'Z. B.: Mir wurde nach vier Jahren gekündigt, und ich habe nichts erhalten.') %>"></textarea>
       <p class="st-chips" data-st-chips aria-label="<%= tr('Los casos más comunes', 'The most common cases', 'Die häufigsten Fälle') %>" role="group">
-        <% quick.forEach((q) => { %><a href="/empezar?servicio=<%= q[0] %>" data-st-chip="<%= q[0] %>" data-name="<%= L(svc(q[0]).name) %>" data-price="<%= tariff(svc(q[0])).split(';')[0] %>"><%= tr(q[1], q[2], q[3]) %></a><% }) %>
+        <% quick.forEach((q) => { %><a href="/empezar?servicio=<%= q[0] %>" data-st-chip="<%= q[0] %>" data-name="<%= L(svc(q[0]).name) %>" data-price="<%= both(svc(q[0])) %>"><%= tr(q[1], q[2], q[3]) %></a><% }) %>
       </p>
       <div class="st-found" data-st-found hidden role="group" aria-label="<%= tr('Servicios que coinciden', 'Matching services', 'Passende Leistungen') %>"><p><%= tr('¿Es algo de esto?', 'Is it one of these?', 'Geht es darum?') %></p><div data-st-opts></div></div>
-      <div class="st-chosen" data-st-chosen hidden aria-live="polite"><span><strong></strong><em data-st-price></em></span><button type="button"><%= tr('Cambiar', 'Change', 'Ändern') %></button></div>
+      <div class="st-chosen" data-st-chosen hidden aria-live="polite"><strong></strong><button type="button"><%= tr('Cambiar', 'Change', 'Ändern') %></button><p><em data-st-price></em> <small data-st-rest></small></p><p class="st-docs" data-st-docs hidden><b><%= tr('Papeles que se piden:', 'Documents needed:', 'Benötigte Dokumente:') %></b> <span></span></p></div>
       <%- include('partials/papers') %>
       <button class="btn btn-xl btn-block st-go" type="submit"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></button>
       <ul class="hero-assure st-assure">
@@ -93,9 +93,9 @@
   <div class="ho-svcs">
     <% popular.forEach((s, i) => { %>
     <details class="ho-svc"<%= i ? '' : ' open' %>>
-      <summary><img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy"><span class="hp-pn"><%= L(s.name) %></span><span class="hp-pp"><%= s.price ? 'RD$' + s.price.dop.toLocaleString('en-US') : s.pct.n + '%' %></span></summary>
+      <summary><img src="/img/area-<%= s.area %>.svg" alt="" width="40" height="40" loading="lazy"><span class="hp-pn"><%= L(s.name) %></span><span class="hp-pp"><%= s.price ? 'RD$' + s.price.dop.toLocaleString('en-US') : s.pct.n + '%' %><% if (s.price && s.per) { %> <small><%= L(s.per) %></small><% } %></span></summary>
       <div class="ho-svc-in">
-        <% if (s.pct) { %><p><%= tariff(s) %></p><% } %>
+        <p><%= both(s) %></p>
         <% if (s.docs && s.docs.length) { %><p class="ho-svc-k"><%= tr('Papeles que se piden', 'Documents needed', 'Benötigte Dokumente') %></p><ul><% s.docs.forEach((d) => { %><li><%= L(d) %></li><% }) %></ul><% } %>
         <p class="actions"><a class="btn" href="/empezar?servicio=<%= s.id %>"><%= tr('Empezar con esto', 'Start with this', 'Hiermit beginnen') %></a> <a href="/servicios/<%= s.id %>"><%= tr('Ver el servicio', 'See the service', 'Leistung ansehen') %></a></p>
       </div>
@@ -178,7 +178,7 @@
   </details>
   <details>
     <summary><%= tr('¿De verdad no tengo que ir a una oficina?', 'Do I really never have to visit an office?', 'Muss ich wirklich nie in eine Kanzlei?') %></summary>
-    <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you in the quote and arrange the most convenient way to do it.', 'Beratung, Beauftragung, Dokumente und Verfolgung laufen online. Manche Rechtsakte verlangen Ihre Unterschrift vor einem Notar oder in einem Konsulat; dann sagen wir es Ihnen von Anfang an und organisieren den bequemsten Weg.') %></p>
+    <p><%= tr('La consulta, la contratación, los documentos y el seguimiento son en línea. Algunos actos exigen su firma ante notario o en un consulado; cuando sea así se lo decimos desde el inicio y coordinamos la forma más cómoda de hacerlo.', 'Consultation, engagement, documents and tracking are all online. Some acts require your signature before a notary or at a consulate; when that is the case we tell you from the start and arrange the most convenient way to do it.', 'Beratung, Beauftragung, Dokumente und Verfolgung laufen online. Manche Rechtsakte verlangen Ihre Unterschrift vor einem Notar oder in einem Konsulat; dann sagen wir es Ihnen von Anfang an und organisieren den bequemsten Weg.') %></p>
   </details>
   <details>
     <summary><%= tr('¿Qué incluyen los precios?', 'What do the prices include?', 'Was ist in den Preisen enthalten?') %></summary>

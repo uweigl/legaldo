@@ -1,14 +1,17 @@
 <%# Papers added before the case exists (home page and /empezar): public/js/papers.js keeps them on this device and puts them
     into the case the moment it is created. Hidden by CSS without JavaScript: the Oficina Digital takes them afterwards. %>
 <div class="pp" data-papers
-  data-t-type="<%= tr('Ese tipo de archivo no se acepta. Use una foto, PDF, Word o Excel.', 'That file type is not accepted. Use a photo, PDF, Word or Excel file.', 'Dieser Dateityp wird nicht angenommen. Verwenden Sie ein Foto, PDF, Word oder Excel.') %>"
-  data-t-big="<%= tr('Ese archivo pasa de 15 MB. Pruebe con una foto más pequeña.', 'That file is over 15 MB. Try a smaller photo.', 'Diese Datei ist größer als 15 MB. Versuchen Sie es mit einem kleineren Foto.') %>"
+  data-t-type="<%= tr('este tipo de archivo no se acepta. Use una foto, PDF, Word o Excel.', 'this file type is not accepted. Use a photo, PDF, Word or Excel file.', 'Dieser Dateityp wird nicht angenommen. Verwenden Sie ein Foto, PDF, Word oder Excel.') %>"
+  data-t-big="<%= tr('pasa de 15 MB. Pruebe con una foto más pequeña.', 'it is over 15 MB. Try a smaller photo.', 'größer als 15 MB. Versuchen Sie es mit einem kleineren Foto.') %>"
   data-t-many="<%= tr('Hasta 10 por ahora. Los demás los sube en su Oficina Digital.', 'Up to 10 for now. Upload the rest in your Digital Office.', 'Vorerst bis zu 10. Den Rest laden Sie in Ihrem Digitalen Büro hoch.') %>"
   data-t-fail="<%= tr('Este navegador no pudo guardarlo. Súbalo después, en su Oficina Digital.', 'This browser could not keep it. Upload it afterwards, in your Digital Office.', 'Dieser Browser konnte es nicht speichern. Laden Sie es später in Ihrem Digitalen Büro hoch.') %>"
   data-t-more="<%= tr('Añadir otro papel', 'Add another document', 'Weiteres Dokument hinzufügen') %>"
+  data-t-added="<%= tr('Añadido', 'Added', 'Hinzugefügt') %>"
+  data-t-gone="<%= tr('Quitado', 'Removed', 'Entfernt') %>"
   data-t-drop="<%= tr('Quitar', 'Remove', 'Entfernen') %>">
   <label class="pp-add"><span class="pp-ico" aria-hidden="true">📷</span><span><strong data-pp-title><%= tr('Añadir una foto de sus papeles', 'Add a photo of your documents', 'Foto Ihrer Dokumente hinzufügen') %></strong><small><%= tr('Acta, contrato, carta… Opcional: puede hacerlo después.', 'Certificate, contract, letter… Optional: you can do it later.', 'Urkunde, Vertrag, Brief … Optional, auch später möglich.') %></small></span><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,image/*" data-pp-input></label>
   <ul class="pp-list" data-pp-list></ul>
   <p class="pp-note" data-pp-note hidden><%= tr('Se quedan en este dispositivo y entran a su caso cuando usted lo envíe.', 'They stay on this device and go into your case when you send it.', 'Sie bleiben auf diesem Gerät und kommen in Ihren Fall, sobald Sie ihn senden.') %></p>
+  <p class="sr-only" role="status" data-pp-said></p>
   <p class="pp-err" role="alert" data-pp-err hidden></p>
 </div>

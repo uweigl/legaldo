@@ -961,6 +961,10 @@ test('the home page holds the first step: text, papers and prices; without scrip
   assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/css/public.css'), 'utf8'), /@media \(scripting: none\) \{[^}]*\.pp\b/, 'and hidden where scripts are off');
   assert.ok(home.indexOf('data-start') < home.indexOf('id="precios"') && home.indexOf('id="precios"') < home.indexOf('id="biblioteca"'), 'the case comes first, the library later');
   assert.match(home, /Cédula o pasaporte/, 'each price shows the papers it takes');
+  assert.match(home, /RD\$45,000 <small>por clase<\/small>/, 'a fee per class or stage says so beside the amount');
+  assert.match(home, /data-st-chip="prestaciones-reclamo"[^>]*data-price="30%[^"]*para empezar se pagan RD\$/, 'a percentage comes with what is paid to start');
+  const steps = await (await b.get('/leo-pasos/divorcio')).json();
+  assert.ok(steps.docs.includes('Acta de matrimonio'), 'the papers of the service picked, by name, for the box above "Añadir una foto"');
   const text = 'Me despidieron después de cuatro años y no me han pagado.';
   const res = await b.post('/empezar/inicio', { description: text, service: '' });
   assert.equal(res.status, 200);
