@@ -2,13 +2,14 @@
 <%# A case shared with this person (GET /portal/compartidos/:id, src/case-shares.js): progress, dates, plan and
     documents; upload boxes only when allowed. No messages, fees, acceptance, payment or signatures. %>
 <% const ACCEPT = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx';
-   const missing = checklist.filter((x) => !x.files.length);
+   const missing = checklist.filter((x) => !x.files.length && !x.skipped);
    const dAhead = (c.dates || []).filter((d) => d.on_date >= dateToday());
    const nDone = c.steps.filter((x) => x.done_at).length; %>
 <section class="wrap section md-page shr-page">
   <p class="md-back"><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
   <p class="eyebrow">🤝 <%= tr('Caso de ' + ownerName + ' que usted sigue', ownerName + '’s case that you follow', 'Fall von ' + ownerName + ', den Sie verfolgen') %></p>
   <h1><%= service ? L(service.name) : c.ref %> <small class="shr-ref"><%= c.ref %></small></h1>
+  <p><span class="badge badge-<%= c.status %>"><%= c.status === 'waiting_client' ? tr('Esperando por ' + ownerName, 'Waiting on ' + ownerName, 'Wartet auf ' + ownerName) : statusLabel(c.status === 'quoted' ? 'received' : c.status) /* never the price or a payment */ %></span></p>
   <p class="hint"><%= share.can_upload ? tr('Puede ver cómo avanza y subir los documentos que faltan. Los mensajes y los pagos los ve solo ' + ownerName + '.', 'You can see its progress and upload the missing documents. Only ' + ownerName + ' sees the messages and payments.', 'Sie sehen den Fortschritt und können fehlende Dokumente hochladen. Nachrichten und Zahlungen sieht nur ' + ownerName + '.') : tr('Puede ver cómo avanza. Los mensajes y los pagos los ve solo ' + ownerName + '.', 'You can see its progress. Only ' + ownerName + ' sees the messages and payments.', 'Sie sehen den Fortschritt. Nachrichten und Zahlungen sieht nur ' + ownerName + '.') %></p>
 
   <% if (c.steps.length) { %>

@@ -75,14 +75,14 @@
 
   <% const create = () => { %>
     <form method="post" action="/portal/empresa" class="co-form"><%- csrfField %>
-      <div class="field"><label for="co-name"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="co-name" name="name" required maxlength="120"></div>
-      <div class="field"><label for="co-rnc">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="co-rnc" name="rnc" inputmode="numeric" maxlength="14" aria-describedby="co-rnc-h"><p class="hint" id="co-rnc-h"><%= tr('9 dígitos. Si trabaja como persona física, puede poner su cédula.', '9 digits. If you trade as an individual, you may enter your cédula.', '9 Ziffern. Wenn Sie als Einzelperson tätig sind, können Sie Ihre Cédula angeben.') %></p></div>
+      <div class="field"><label for="co-name"><%= tr('Nombre o razón social', 'Name or registered name', 'Name oder Firma') %></label><input id="co-name" name="name" required maxlength="120" value="<%= typed.name %>"></div>
+      <div class="field"><label for="co-rnc">RNC <small><%= tr('(opcional)', '(optional)', '(optional)') %></small></label><input id="co-rnc" name="rnc" inputmode="numeric" maxlength="14" value="<%= typed.rnc %>" aria-describedby="co-rnc-h"><p class="hint" id="co-rnc-h"><%= tr('9 dígitos. Si trabaja como persona física, puede poner su cédula.', '9 digits. If you trade as an individual, you may enter your cédula.', '9 Ziffern. Wenn Sie als Einzelperson tätig sind, können Sie Ihre Cédula angeben.') %></p></div>
       <button class="btn" type="submit"><%= tr('Crear la empresa', 'Create the company', 'Unternehmen anlegen') %></button>
     </form>
   <% }; %>
   <section class="panel" id="crear">
     <% if (mine.length) { %>
-      <details><summary><%= tr('Crear otra empresa', 'Create another company', 'Ein weiteres Unternehmen anlegen') %></summary><% create() %></details>
+      <details<%= typed.name || typed.rnc ? ' open' : '' %>><summary><%= tr('Crear otra empresa', 'Create another company', 'Ein weiteres Unternehmen anlegen') %></summary><% create() %></details>
     <% } else { %>
       <h2><%= tr('Crear la cuenta de su empresa', 'Create your company account', 'Das Konto Ihres Unternehmens anlegen') %></h2>
       <% create() %>

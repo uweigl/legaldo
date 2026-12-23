@@ -104,7 +104,7 @@ r.get('/casos/:id', anyCase, (req, res) => {
     shares: require('../case-shares').forCase(c.id), renewSuggest: require('../renewals').suggest(c.service_id), renewServices: require('../renewals').choices(c.service_id), services,
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
     caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),
-    clientSees: require('./portal').nextStep(c, checklist), leoFile: require('../leo-file').prepare(c, service, checklist) });
+    clientSees: require('./portal').nextStep(c, require('./portal').checklistFor(c)), leoFile: require('../leo-file').prepare(c, service, checklist) });
 });
 
 r.get('/casos/:id/contratacion', anyCase, (req, res) => {

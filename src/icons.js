@@ -52,7 +52,6 @@ function swap(html) {
 
 // Middleware: every rendered page goes through swap() (public site, Oficina Digital and Despacho).
 function office(req, res, next) {
-  if (req.method !== 'GET') return next();
   const render = res.render.bind(res);
   res.render = (view, opts, cb) => {
     if (typeof opts === 'function') { cb = opts; opts = {}; }

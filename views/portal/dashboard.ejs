@@ -48,15 +48,19 @@
     </p>
   </div>
 
-  <% const side = () => { %>
-  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
-    <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
+  <%# Cases someone shared with this person: beside their own cases, or first when they have none %>
+  <% const followedCases = () => { %>
     <% if (followed.length) { %>
     <section class="panel pd-block shr-followed" aria-labelledby="shr-f-h">
       <h2 id="shr-f-h"><%= tr('Casos que usted sigue', 'Cases you follow', 'Fälle, die Sie verfolgen') %></h2>
       <ul class="osr-list"><% followed.forEach((x) => { const sv = services.allById[x.service_id]; %><li><a href="/portal/compartidos/<%= x.case_id %>"><strong><%= sv ? L(sv.name) : x.ref %></strong><small><%= tr('de', 'of', 'von') %> <%= x.owner_name.split(' ')[0] %> · <%= x.ref %></small></a></li><% }) %></ul>
     </section>
     <% } %>
+  <% }; %>
+  <% const side = () => { %>
+  <aside class="pd-side<%= sideFirst ? '' : ' pd-side-last' %>" aria-label="<%= tr('Su abogado, consultas y novedades', 'Your lawyer, consultations and news', 'Ihre Anwältin oder Ihr Anwalt, Beratungen und Neuigkeiten') %>">
+    <% if (myLawyer) { const openCase = myCases.find((c) => !DONE.includes(c.status)) || myCases[0]; %><%- include('../partials/my-lawyer', { lw: myLawyer, msgHref: openCase ? '/portal/casos/' + openCase.id + '#mensajes' : null }) %><% } %>
+    <% if (myCases.length) followedCases(); %>
     <% if (renewals.length) { %><%- include('../partials/renewals-client', { list: renewals, svcs: services }) %><% } %>
     <% if (idSoon.length) { %>
     <section class="panel rnw pd-block" id="vencimientos" aria-labelledby="idx-h">
@@ -154,6 +158,7 @@
   <div class="pd-grid">
   <div class="pd-main">
   <% if (!myCases.length) { %>
+    <% followedCases(); %>
     <section class="panel pd-first" aria-labelledby="pd-first-h">
       <h2 id="pd-first-h"><%= tr('Empiece su primer caso', 'Start your first case', 'Beginnen Sie Ihren ersten Fall') %></h2>
       <p><%= tr('Todavía no tiene casos. Cuéntenos qué necesita, a cualquier hora, y un abogado de Juris le responde aquí.', 'You have no cases yet. Tell us what you need, at any hour, and a Juris lawyer answers you here.', 'Sie haben noch keine Fälle. Sagen Sie uns, was Sie brauchen, zu jeder Uhrzeit, und ein Anwalt oder eine Anwältin von Juris antwortet Ihnen hier.') %></p>
