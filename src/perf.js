@@ -345,6 +345,7 @@ async function sendShared(req, res, key, build, maxAge) {
   const e = await sharedEntry(key, build);
   res.setHeader('Cache-Control', `private, max-age=${maxAge || 300}`);
   res.setHeader('ETag', e.etag);
+  res.vary('Cookie');   // the language lives in a cookie: after changing it, the browser must not reuse the other language's copy
   addVary(res);
   const inm = String(req.headers['if-none-match'] || '');
   if (inm && inm.split(/\s*,\s*/).some((t) => t === e.etag || t === '*')) return res.status(304).end();

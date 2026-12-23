@@ -1252,6 +1252,10 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .find-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .find-tx strong { color: var(--teal); }
 .find-tx small { color: #5b6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.find-ic .ico { width: 20px; height: 20px; color: var(--teal); }
+.find-more { margin-top: .4rem; border-top: 1px solid rgba(0, 45, 98, .1); border-radius: 0 0 12px 12px; }
+.find-more strong { font-weight: 600; overflow-wrap: anywhere; }
+.find-k { display: none; font-weight: 600; color: var(--teal); }
 .find-kind { flex: none; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 45, 98, .18); color: var(--teal); }
 .find-none { text-align: center; padding: 1.5rem 1rem 1.8rem; }
 .find-load { text-align: center; padding: 2rem; color: #6b7280; }
@@ -1281,6 +1285,17 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 @media (max-width: 900px) {
   .find { margin-top: .75rem; max-height: calc(100dvh - 1.5rem); }
   .find-kind, .find-foot { display: none; }
+  .find-k { display: inline; }
+}
+/* On a phone the words typed need the width: Leo smaller, and out of the row on the narrowest */
+@media (max-width: 480px) {
+  .find-head { gap: .35rem; padding: .6rem; }
+  .find-head img { width: 40px; height: 40px; }
+  .find-row { padding: .5rem .55rem; }
+  .find-tx strong { line-height: 1.3; font-size: 1rem; }
+}
+@media (max-width: 340px) {
+  .find-head img { display: none; }
 }
 .office-chip.is-live { animation: chip-live .6s var(--spring, ease); }
 @keyframes chip-live { from { transform: scale(.94); opacity: .4; } }
@@ -4862,7 +4877,7 @@ html.is-app .pd-appcard { display: none; }
 .cat-meta .dot, .a2-meta .dot { display: none; }
 .cat-meta .adv, .a2-meta .adv { font-weight: 400; }
 /* Probar el correo (/admin/correo) */
-/* ---------- Despacho header (views/partials/top.ejs): five pills, "Más" and the lawyer's account menu ---------- */
+/* ---------- Header menus (views/partials/top.ejs): "Recursos" for visitors and clients, "Más" for a lawyer, and the account menu ---------- */
 .dd { position: relative; }
 .dd-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .dd-chev { color: var(--muted); transition: transform .2s; }
@@ -4871,7 +4886,7 @@ html.is-app .pd-appcard { display: none; }
 .dd.open > .dd-panel { display: block; }
 html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .dd-item { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .55rem .7rem; border-radius: 10px; color: var(--ink); text-decoration: none; font: inherit; font-size: .95rem; background: none; border: 0; cursor: pointer; text-align: left; white-space: nowrap; }
-.nav .dd-item, .nav .dd-item[aria-current] { border-bottom: 0; }
+.nav a.dd-item:not(.btn), .nav .dd-item[aria-current] { border-bottom: 0; }
 .dd-item:hover, .dd-item:focus-visible { background: var(--sand); outline: none; }
 .dd-item:focus-visible { box-shadow: inset 0 0 0 2px var(--teal); }
 .dd-item[aria-current] { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
@@ -4895,26 +4910,26 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
 .me-dd .dd-panel { right: 0; width: min(17.5rem, calc(100vw - 1.5rem)); }
 @media (min-width: 1121px) {
   .nav-admin { margin-inline: 1.5rem auto; gap: .2rem; font-size: .95rem; }
-  .nav-admin > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding: .45rem .8rem; border-radius: 999px; border: 0; font-weight: 500; transition: background .15s, color .15s; }
-  .nav-admin > a:not(.btn):hover, .nav-admin .dd-more > .dd-btn:hover, .nav-admin .dd-more.open > .dd-btn { background: var(--sand); }
-  .nav-admin > a[aria-current], .nav-admin .dd-more > .dd-btn.is-current { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
-  .nav-admin > a:not(.btn):focus-visible, .nav-admin .dd-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+  .nav-admin > a:not(.btn), .nav .dd-more > .dd-btn { padding: .45rem .8rem; border-radius: 999px; border: 0; font-weight: 500; transition: background .15s, color .15s; }
+  .nav-admin > a:not(.btn):hover, .nav .dd-more > .dd-btn:hover, .nav .dd-more.open > .dd-btn { background: var(--sand); }
+  .nav-admin > a[aria-current], .nav .dd-more > .dd-btn.is-current { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+  .nav-admin > a:not(.btn):focus-visible, .nav .dd-btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
   .nav-admin .dot-inline { margin-left: .3rem; }
-  .dd-more .dd-panel { left: 50%; translate: -50% 0; display: none; grid-template-columns: 1fr 1fr; gap: .2rem .6rem; width: max-content; max-width: min(36rem, calc(100vw - 2rem)); }
+  .dd-more .dd-panel { left: 50%; translate: -50% 0; display: none; grid-template-columns: repeat(3, auto); gap: .2rem .6rem; width: max-content; max-width: min(52rem, calc(100vw - 2rem)); }
   .dd-more.open .dd-panel { display: grid; }
   html:not(.js) .dd-more:is(:hover, :focus-within) .dd-panel { display: grid; }
 }
 @media (min-width: 1121px) and (max-width: 1240px) {
   .nav-admin { margin-inline: .75rem auto; font-size: .9rem; }
-  .nav-admin > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding-inline: .6rem; }
+  .nav-admin > a:not(.btn), .nav .dd-more > .dd-btn { padding-inline: .6rem; }
 }
-/* In the drawer (and without scripts) "Más" opens flat: its groups follow the five links */
+/* In the drawer (and without scripts) the panel stands open: its groups follow the five links */
 @media (max-width: 1120px) {
-  .nav-admin .dd-more > .dd-btn { display: none; }
-  .nav-admin .dd-more > .dd-panel { display: block; position: static; padding: 0; border: 0; box-shadow: none; border-radius: 0; background: none; animation: none; translate: none; }
-  .nav-admin .dd-label { margin: 1.1rem 0 .2rem; }
-  .nav.nav-admin .dd-item { display: flex; padding: .7rem 0; border-radius: 0; border-bottom: 1px solid var(--line); white-space: normal; }
-  .nav-admin .dd-item[aria-current] { background: none; color: var(--ink); box-shadow: inset 3px 0 0 var(--coral); padding-left: .6rem; }
+  .nav .dd-more > .dd-btn { display: none; }
+  .nav .dd-more > .dd-panel { display: block; position: static; padding: 0; border: 0; box-shadow: none; border-radius: 0; background: none; animation: none; translate: none; }
+  .nav .dd-label { margin: 1.1rem .75rem .2rem; }
+  .site-header .nav .dd-item { display: flex; padding: .7rem 0; border-radius: 0; border-bottom: 1px solid var(--line); white-space: normal; }
+  .nav .dd-item[aria-current] { background: none; color: var(--ink); box-shadow: inset 3px 0 0 var(--coral); padding-left: .6rem; }
 }
 @media (max-width: 560px) {
   .me-dd .dd-panel { position: fixed; left: .75rem; right: .75rem; top: calc(var(--hdr-h, 60px) + 8px); width: auto; }
@@ -5910,10 +5925,10 @@ html:not(.js) .snd-btn { visibility: hidden; }
 .site-header .lm-btn .lm-flag { width: 24px; height: 24px; }
 .site-header .me-dd { margin-left: .15rem; }
 .site-header .btn-small, .site-header .nav-start { display: inline-flex; align-items: center; justify-content: center; }
-.site-header .btn-small { min-height: 42px; margin: 0 0 0 .5rem; padding-block: .3rem; white-space: nowrap; }
+.site-header .btn-small { min-height: 44px; margin: 0 0 0 .5rem; padding-block: .3rem; white-space: nowrap; }
 .site-header a.btn.nav-office[aria-current], .site-header a.btn.nav-office[aria-current]:hover { background: var(--teal-soft); color: var(--teal); text-shadow: none; box-shadow: none; border-color: transparent; }
 .site-header .nav-office[aria-current] .dot-count { background: var(--coral); color: #fff; }
-.hdr-in { color: #1f2a3a; font-size: .97rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: .5rem .6rem; border-radius: 999px; }
+.hdr-in { color: #1f2a3a; font-size: .97rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: .5rem .6rem; border-radius: 999px; display: inline-flex; align-items: center; min-height: 44px; }
 .hdr-in:hover { background: rgba(0, 45, 98, .06); color: var(--teal); }
 .hdr-in[aria-current] { background: var(--teal-soft); color: var(--teal); }
 .hdr-in:focus-visible, .site-header .nav > a:focus-visible, .nav-snd:focus-visible, .site-header .nav-toggle:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
@@ -5938,15 +5953,16 @@ html:not(.js) .snd-btn { visibility: hidden; }
   html:is(.ts-1, .ts-2) .site-header .bar { width: min(1400px, 100% - 2.5rem); }
   html:is(.ts-1, .ts-2) .site-header .brand-desc { display: none; }
   .site-header .nav { flex: 1; margin: 0 .25rem 0 .75rem; gap: 0; font-size: .97rem; }
-  .site-header .nav > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding: .5rem .65rem; border: 0; border-radius: 999px; font-weight: 500; color: #1f2a3a; white-space: nowrap; transition: background .15s, color .15s; }
-  .site-header .nav > a:not(.btn):hover, .nav-admin .dd-more > .dd-btn:hover, .nav-admin .dd-more.open > .dd-btn { background: rgba(0, 45, 98, .06); color: var(--teal); }
-  .site-header .nav > a[aria-current], .nav-admin .dd-more > .dd-btn.is-current { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
-  .site-header .nav > .nav-fold { display: none; }
+  .site-header .nav > a:not(.btn), .nav .dd-more > .dd-btn { padding: .5rem .65rem; border: 0; border-radius: 999px; font-weight: 500; color: #1f2a3a; white-space: nowrap; transition: background .15s, color .15s; }
+  .site-header .nav > a:not(.btn), .nav .dd-more > .dd-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-header .nav > a:not(.btn):hover, .nav .dd-more > .dd-btn:hover, .nav .dd-more.open > .dd-btn { background: rgba(0, 45, 98, .06); color: var(--teal); }
+  .site-header .nav > a[aria-current], .nav .dd-more > .dd-btn.is-current { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+  .site-header .nav > a.nav-fold { display: none; }
 }
 @media (min-width: 1121px) and (max-width: 1240px) {
   .site-header .brand-desc, .site-header .lm-chev { display: none; }
   .site-header .nav, .hdr-in { font-size: .93rem; }
-  .site-header .nav > a:not(.btn), .nav-admin .dd-more > .dd-btn { padding-inline: .55rem; }
+  .site-header .nav > a:not(.btn), .nav .dd-more > .dd-btn { padding-inline: .55rem; }
 }
 @media (max-width: 1120px) {
   .site-header .nav-toggle { order: 3; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; flex: none; min-width: 44px; min-height: 44px; margin: 0; padding: 0 .85rem; border: 0; border-radius: 999px; background: rgba(0, 45, 98, .06); color: var(--teal); }
@@ -5956,13 +5972,25 @@ html:not(.js) .snd-btn { visibility: hidden; }
   html:not(.js) .site-header .nav { order: 4; flex: 0 0 100%; }
   /* without scripts the links stand open under the bar */
   .js .site-header .nav.open { left: auto; right: max(1.25rem, calc((100% - 1120px) / 2)); top: calc(100% + 8px); width: min(24rem, calc(100% - 2.5rem)); max-height: calc(100vh - var(--hdr-h, 60px) - 24px); max-height: calc(100dvh - var(--hdr-h, 60px) - 24px); overflow-y: auto; overscroll-behavior: contain; padding: .6rem; border: 1px solid rgba(0, 45, 98, .12); border-radius: 18px; background: #fff; box-shadow: 0 24px 60px -18px rgba(0, 25, 60, .45); z-index: 2; }
-  .site-header .nav > a:not(.btn), .nav.nav-admin .dd-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 50px; padding: .35rem .75rem; border: 0; border-radius: 12px; font-size: 1.02rem; font-weight: 500; color: #1f2a3a; white-space: normal; }
-  .nav.nav-admin .dd-item { min-height: 46px; font-size: .97rem; }
-  .site-header .nav > a:not(.btn):hover, .nav.nav-admin .dd-item:hover { background: rgba(0, 45, 98, .05); }
-  .site-header .nav > a:not(.btn)[aria-current], .nav.nav-admin .dd-item[aria-current] { background: var(--teal-soft); color: var(--teal); font-weight: 600; box-shadow: none; padding-left: .75rem; }
+  .site-header .nav > a:not(.btn), .site-header .nav .dd-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 50px; padding: .35rem .75rem; border: 0; border-radius: 12px; font-size: 1.02rem; font-weight: 500; color: #1f2a3a; white-space: normal; }
+  .site-header .nav .dd-item { min-height: 46px; font-size: .97rem; }
+  /* A visitor's groups stand two by two, without icons, so the whole menu fits a phone with little to scroll */
+  .dd-res { border-top: 1px solid var(--line); margin-top: .7rem; }
+  .dd-res .dd-group { display: grid; grid-template-columns: 1fr 1fr; column-gap: .25rem; }
+  .dd-res .dd-label { grid-column: 1 / -1; margin: .7rem .75rem .1rem; }
+  .site-header .nav.nav .dd-res .dd-item { min-height: 44px; font-size: .95rem; line-height: 1.25; hyphens: auto; }
+  .dd-res .dd-ico { display: none; }
+  @media (max-width: 330px) {
+    .site-header .nav.nav .dd-res .dd-item { padding-inline: .4rem; font-size: .88rem; }
+    .dd-res .dd-label { margin-left: .4rem; }
+  }
+  .site-header .nav > a:not(.btn):hover, .site-header .nav .dd-item:hover { background: rgba(0, 45, 98, .05); }
+  .site-header .nav > a:not(.btn)[aria-current], .site-header .nav .dd-item[aria-current] { background: var(--teal-soft); color: var(--teal); font-weight: 600; box-shadow: none; padding-left: .75rem; }
   .nav-i { flex: none; display: inline-grid; place-items: center; width: 1.6rem; color: var(--teal); }
   .site-header .nav .nav-start { min-height: 50px; margin: .6rem 0 .1rem; }
   /* The page behind steps back while the menu is open; a tap on it closes the menu (app.js) */
+  body.nav-on .lia { visibility: hidden; }
+  /* Leo waits: his button would cover the menu's last links */
   .site-header:has(.nav.open)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: rgba(12, 24, 44, .38); z-index: 1; }
 }
 @media (min-width: 760px) {

@@ -56,7 +56,9 @@ window.ldFind = (function () {
     }
     return prev[b.length] <= max;
   };
-  const words = (text) => [...new Set(plain(text).split(' ').filter((w) => w.length > 1))].map((w) => [w, sound(w)]);
+  // One [word, its sound] for the whole index: the same few thousand words come back in every item
+  const pairs = new Map(), pair = (w) => pairs.get(w) || (pairs.set(w, [w, sound(w)]), pairs.get(w));
+  const words = (text) => [...new Set(plain(text).split(' ').filter((w) => w.length > 1))].map(pair);
   // How well one typed word matches one word of a page: 1 the same, less for a shared root, a sound-alike or a typo
   const near = (t, st, w, sw) => {
     if (w === t) return 1;
@@ -69,34 +71,43 @@ window.ldFind = (function () {
     if (t.length >= 6 && Math.abs(st.length - sw.length) <= 2 && lev(st, sw, t.length >= 8 ? 2 : 1)) return 0.6;
     return 0;
   };
+  // A typed word (with its synonyms) is compared once with each word of the index, then remembered (alts.m)
   const best = (alts, list) => {
+    const m = alts.m || (alts.m = new Map());
     let b = 0;
-    alts.forEach(([t, st], k) => { for (const [w, sw] of list) { const s = near(t, st, w, sw) * (k ? 0.85 : 1); if (s > b) b = s; if (b === 1) return; } });
+    for (const it of list) {
+      let v = m.get(it);
+      if (v === undefined) { v = 0; alts.forEach(([t, st], k) => { const s = near(t, st, it[0], it[1]) * (k ? 0.85 : 1); if (s > v) v = s; }); m.set(it, v); }
+      if (v > b) { b = v; if (b === 1) break; }
+    }
     return b;
   };
   const cache = new WeakMap();
+  const prep = (x, fields) => { let P = cache.get(x); if (!P) { const f = fields(x); P = { t: words(f.t), b: words(f.t + ' ' + (f.b || '')), h: f.h || [] }; cache.set(x, P); } return P; };
+  // warm: splits the items into words a few at a time, so the first letter typed does not wait for the whole list
+  const warm = (items, fields, i = 0) => { const till = performance.now() + 8; while (i < items.length && performance.now() < till) prep(items[i++], fields); if (i < items.length) setTimeout(() => warm(items, fields, i), 0); };
   // query: what was typed. items: anything. fields(x) gives { t: title, b: other text, h: phrases that point straight to it }.
   // Returns null when nothing meaningful was typed, else { list: [{ x, sc }], loose } best first; loose means nothing
   // matched every important word and the list holds the closest items instead.
   const rank = (query, items, fields) => {
     const text = ' ' + plain(query) + ' ';
+    if (text.length < 4) return null;   // one letter says nothing yet
     const toks = [...new Set(text.trim().split(' ').filter((w) => w && !STOP.has(w) && (w.length > 1 || /\d/.test(w))))]
       .map((t) => [t].concat(ALSO[t] ? ALSO[t].split(' ') : []).map((x) => [x, sound(x)]));
     const out = [];
     let top = 0;
     items.forEach((x) => {
-      let P = cache.get(x);
-      if (!P) { const f = fields(x); P = { t: words(f.t), b: words(f.t + ' ' + (f.b || '')), h: f.h || [] }; cache.set(x, P); }
+      const P = prep(x, fields);
       const said = P.h.some((p) => text.includes(p.includes(' ') ? ' ' + p : p));
-      let sc = said ? 6 : 0, hit = 0;
+      let sc = said ? 6 : 0, hit = 0, sure = 0;
       toks.forEach((alts) => {
         const inT = best(alts, P.t), inB = inT >= 0.9 ? 0 : best(alts, P.b);
-        if (inT || inB) { hit++; sc += Math.max(inT * 2, inB); }
+        if (inT || inB) { hit++; sure += Math.max(inT, inB); sc += Math.max(inT * 2, inB); }
       });
       if (!sc) return;
       if (toks.length) sc += (hit / toks.length) * 2;
       top = Math.max(top, hit);
-      out.push({ x, sc, hit, said });
+      out.push({ x, sc, hit, said, sure: hit ? sure / hit : 1 });   // sure: 1 the very words, less for a guess
     });
     if (!toks.length && !out.length) return null;
     const need = toks.length <= 2 ? toks.length : Math.ceil(toks.length / 2);
@@ -124,7 +135,7 @@ window.ldFind = (function () {
     return { list: [...at].sort((a, b) => b[1] - a[1]).map(([x, sc]) => ({ x, sc })), loose: false };
   };
   // forget(x): words were added to x after it was first ranked (the phrases load with the search index)
-  return { plain, rank, blend, forget: (x) => cache.delete(x) };
+  return { plain, rank, blend, warm, forget: (x) => cache.delete(x) };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -833,12 +844,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('nav');
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+      const open = nav.classList.toggle('open'); document.body.classList.toggle('nav-on', open);
       toggle.setAttribute('aria-expanded', String(open));
     });
-    const shut = (focus) => { if (!nav.classList.contains('open')) return; nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); if (focus) toggle.focus(); };
+    const shut = (focus) => { if (!nav.classList.contains('open')) return; nav.classList.remove('open'); document.body.classList.remove('nav-on'); toggle.setAttribute('aria-expanded', 'false'); if (focus) toggle.focus(); };
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !toggle.contains(e.target)) shut(false); });
+    // Tab past its last link: the menu closes instead of staying open over the page the focus is now in
+    nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && !toggle.contains(e.relatedTarget)) shut(false); });
   }
 
   // Intake: pick an area tile first, then a service card
@@ -1079,10 +1092,11 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   let idx = null;
   window.ldIndex = () => idx || (idx = fetch('/buscar.json', { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw 0; return r.json(); }));
 
-  // Quick search: one box for services, tools, guides, templates and legal terms
+  // Quick search: one box for services, tools, guides, templates, legal terms and, from their own list
+  // (/buscar.json?parte=leyes, read when the box opens), the laws, the answered questions and the official figures
   const btn = document.querySelector('[data-find]');
   if (btn && window.HTMLDialogElement) {
-    const T = btn.dataset; let items = null, rows = [], at = -1, missT = 0;
+    const T = btn.dataset; let items = null, lib = [], rows = [], at = -1, missT = 0;
     const dlg = el('dialog', 'find');
     const head = el('div', 'find-head');
     const face = el('img'); face.src = '/img/mascota-lupa.svg'; face.alt = ''; face.width = 56; face.height = 56;
@@ -1092,11 +1106,13 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     const list = el('div', 'find-list'); list.setAttribute('role', 'listbox');
     const foot = el('p', 'find-foot', T.findHint);
     dlg.append(head, list, foot); document.body.appendChild(dlg);
+    const pics = {}, tpl = document.querySelector('[data-find-icons]');
+    if (tpl) ['⚖️', '🧮', '📖', '📄', '🔤', '➡️', '📚', '❓', '📊'].forEach((e, n) => { pics[e] = tpl.content.children[n]; });
     const row = (it, n) => {
       const a = el('a', 'find-row'); a.href = it.u; a.setAttribute('role', 'option'); if (!still) a.style.animationDelay = Math.min(n, 8) * 28 + 'ms';
-      const ic = el('span', 'find-ic', it.i); ic.setAttribute('aria-hidden', 'true');
-      const tx = el('span', 'find-tx'); tx.append(el('strong', '', it.t), el('small', '', it.s));
-      a.append(ic, tx, el('span', 'find-kind', it.k));
+      const ic = el('span', 'find-ic'), pic = pics[it.i] && pics[it.i].firstElementChild; ic.append(pic ? pic.cloneNode(true) : it.i); ic.setAttribute('aria-hidden', 'true');
+      const tx = el('span', 'find-tx'); const small = el('small'); if (it.k) small.append(el('span', 'find-k', it.k + ' · ')); small.append(it.s); tx.append(el('strong', '', it.t), small);
+      a.append(ic, tx); if (it.k) a.append(el('span', 'find-kind', it.k));
       // Which result was opened for these words (only the words and the page; Despacho → Estadísticas)
       a.addEventListener('click', () => { if (input.value.trim()) fetch('/buscar/hecha?q=' + encodeURIComponent(input.value) + '&to=' + encodeURIComponent(it.u), { credentials: 'omit', keepalive: true }).catch(() => {}); });
       return a;
@@ -1105,13 +1121,14 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
     let doneT = 0;
     const noteSearch = (n) => { clearTimeout(doneT); const said = input.value; doneT = setTimeout(() => { if (input.value === said && dlg.open && said.trim()) fetch('/buscar/hecha?q=' + encodeURIComponent(said) + '&n=' + n, { credentials: 'omit' }).catch(() => {}); }, 1800); };
     const mark = (i) => { rows.forEach((r, n) => r.classList.toggle('on', n === i)); at = i; if (rows[i]) rows[i].scrollIntoView({ block: 'nearest' }); };
+    const ofItem = (it) => ({ t: it.t, b: it.s + ' ' + (it.w || '') + ' ' + (it.p || []).join(' '), h: it.h }), ofLib = (it) => ({ t: it.t, b: it.s + ' ' + (it.k || '') + ' ' + (it.w || ''), h: it.h });
     const draw = () => {
       const q = plain(input.value).split(/\s+/).filter(Boolean);
       list.textContent = ''; rows = [];
       if (!items) return;
       let found;
       // Plain words, typos and everyday phrases ("me botaron del trabajo") count; services win a tie
-      const res = q.length ? window.ldFind.rank(input.value, items, (it) => ({ t: it.t, b: it.s + ' ' + (it.w || '') + ' ' + (it.p || []).join(' '), h: it.h })) : null;
+      const res = q.length ? window.ldFind.rank(input.value, items, ofItem) : null;
       if (!res) {
         // Nothing typed yet: start from what this visitor looked at or said about themselves
         const last = lsGet('ld-last-service'), prof = (T.findProf || '').split(',').filter(Boolean);
@@ -1121,33 +1138,55 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
         const saved = (lsGet('ld-saved') || []).map((x) => pickSvc(x.id)).filter((x) => x && x !== lastIt);
         if (saved.length) { list.append(el('p', 'find-group', T.findSaved)); saved.slice(0, 4).forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); }); }
         list.append(el('p', 'find-group', T.findSug));
-        found = prof.map(pickSvc).filter(Boolean).filter((x) => x !== lastIt).concat(items.filter((x) => ['/empezar', '/portal/consulta', '/herramientas/prestaciones-laborales'].includes(x.u)));
+        found = prof.map(pickSvc).filter(Boolean).filter((x) => x !== lastIt).concat(items.filter((x) => ['/empezar', '/portal/consulta', '/herramientas/prestaciones-laborales'].includes(x.u)), lib.filter((x) => ['/respuestas', '/cifras'].includes(x.u)));
       } else {
-        found = res.list.map((r) => ({ it: r.x, sc: r.sc + (r.x.u.startsWith('/servicios#') ? 0.4 : 0) })).sort((a, b) => b.sc - a.sc).slice(0, 12).map((x) => x.it);
-        if (res.loose && found.length) list.append(el('p', 'find-group', T.findLoose));
-        if (!found.length || res.loose) {
+        // The library's words for the same thing: at most three questions and three laws or figures, each under its name.
+        // They go first only when they answer better than any service or tool ("salario mínimo", "ley 16-92").
+        const hit = lib.length ? window.ldFind.rank(input.value, lib, ofLib) : null;
+        const near = hit && !hit.loose ? hit.list.filter((r) => r.said || r.sure >= 0.8) : [], qs = near.filter((r) => r.x.g === 'r').slice(0, 3);
+        const books0 = near.filter((r) => r.x.g !== 'r'), ls = (books0.some((r) => r.said) ? books0.filter((r) => r.said) : books0).slice(0, 3);   // a law's number asks for that law
+        const main = res.list.map((r) => ({ x: r.x, sc: r.sc + (r.x.u.startsWith('/servicios#') ? 0.4 : 0) })).sort((a, b) => b.sc - a.sc).slice(0, near.length ? 10 : 12);
+        const put = (its, title) => { if (!its.length) return; if (title) list.append(el('p', 'find-group', title)); its.forEach((x) => { const r = row(x.x, rows.length); list.append(r); rows.push(r); }); };
+        const top = (g) => (g.length ? g[0].sc : 0);
+        const books = [[qs, ldT('Preguntas respondidas', 'Answered questions', 'Beantwortete Fragen')], [ls, ldT('Leyes y cifras', 'Laws and figures', 'Gesetze und Zahlen')]].sort((a, b) => top(b[0]) - top(a[0]));
+        const inLaws = () => {   // the words themselves, in the text of every law
+          const a = el('a', 'find-row find-more'), ic = el('span', 'find-ic'), pic = pics['📚'] && pics['📚'].firstElementChild; a.href = '/leyes?q=' + encodeURIComponent(input.value.trim()); a.setAttribute('role', 'option');
+          ic.append(pic ? pic.cloneNode(true) : '📚'); ic.setAttribute('aria-hidden', 'true');
+          const tx = el('span', 'find-tx'); tx.append(el('strong', '', ldT('Buscar «', 'Search the laws for “', '„') + input.value.trim() + ldT('» en las leyes', '”', '“ in den Gesetzen suchen')));
+          a.append(ic, tx); list.append(a); rows.push(a);
+        };
+        const total = near.length ? main.length + qs.length + ls.length : main.length;
+        noteSearch(total);
+        if (!main.length || (res.loose && !near.length)) {
+          if (near.length) { books.forEach(([g, name]) => put(g, name)); inLaws(); mark(0); return; }
+          put(main, main.length ? T.findLoose : '');
           // Nothing (or only something close): the way to a person is always here, in plain words
-          const none = el('div', 'find-none' + (found.length ? ' find-none-after' : '')); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
+          const none = el('div', 'find-none' + (main.length ? ' find-none-after' : '')); const im = el('img'); im.src = '/img/mascota-idea.svg'; im.alt = ''; im.width = 72; im.height = 72;
           const a = el('a', 'btn', T.findStart); a.href = '/empezar?servicio=otro';
           const c = el('a', 'find-consult', T.findConsult); c.href = '/portal/consulta';
           none.append(im, el('p', '', T.findNone), el('p', 'find-none-sub', T.findNoneSub), a, c);
           // After a pause, the words (nothing else) are noted so the firm learns what is missing
-          noteSearch(found.length); clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
-          if (found.length) { found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); }); list.append(none); rows.push(a, c); mark(0); return; }
-          list.append(none); rows = [a, c]; at = -1;
+          clearTimeout(missT); const said = input.value; missT = setTimeout(() => { if (input.value === said && dlg.open) fetch('/buscar/falta?q=' + encodeURIComponent(said), { credentials: 'omit' }).catch(() => {}); }, 1800);
+          list.append(none); rows.push(a, c); mark(main.length ? 0 : -1);
           return;
         }
+        const first = near.length ? books.filter(([g]) => res.loose || top(g) > main[0].sc) : [], cut = near.length ? 4 : 12;
+        first.forEach(([g, name]) => put(g, name));
+        put(main.slice(0, cut), first.length ? (res.loose ? T.findLoose : ldT('Servicios y herramientas', 'Services and tools', 'Leistungen und Werkzeuge')) : '');
+        books.filter((b) => !first.includes(b)).forEach(([g, name]) => put(g, name));
+        if (!res.loose) put(main.slice(cut), ldT('Más resultados', 'More results', 'Weitere Ergebnisse'));
+        inLaws(); mark(0);
+        return;
       }
       found.forEach((it, n) => { const r = row(it, n); list.append(r); rows.push(r); });
-      if (res) noteSearch(found.length);
-      mark(res ? 0 : -1);
+      mark(-1);
     };
     const open = (said) => {
       if (dlg.open) return;
       dlg.showModal(); input.value = said || ''; input.focus();
       if (items) return draw();
       list.append(el('p', 'find-load', '…'));
-      window.ldIndex().then((j) => { items = j; draw(); }).catch(() => { location.href = btn.href; });
+      window.ldIndex().then((j) => { items = j; draw(); window.ldFind.warm(items, ofItem); if (!lib.length) fetch('/buscar.json?parte=leyes', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : [])).then((l) => { lib = l; window.ldFind.warm(lib, ofLib); if (dlg.open && at < 1) draw(); }).catch(() => {}); }).catch(() => { location.href = btn.href; });
     };
     btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
     // The search box of the page that was not found (views/error.ejs) looks through the whole site here
