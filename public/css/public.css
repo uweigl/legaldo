@@ -3627,11 +3627,8 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .pj-tarde .pj-leo { filter: brightness(0.84) sepia(0.24) saturate(1.15); }
 .pj-noche .pj-leo { filter: brightness(0.62) saturate(0.85); }
 .pj-noche .pj-leo .zzz, .pj-noche .pj-leo .qm, .pj-noche .pj-leo .think { fill: #dfe9ff; }
-/* White egrets cross the bay once on their way to the trees */
-.pj-garzas { position: absolute; left: 0; top: 26%; width: 7.5%; min-width: 64px; opacity: 0; fill: #fffdf8; }
-.pj-tarde .pj-garzas { fill: #5b3550; }
-.pj-alba .pj-garzas { fill: #6d5670; }
-.pj-garzas path { transform-box: fill-box; }
+/* White egrets cross the bay in small flocks (public/js/garzas.js draws them) */
+.pj-garzas { position: absolute; left: 0; top: 0; width: 100%; height: 62%; pointer-events: none; }
 .pj-mist { position: absolute; left: 30%; top: 52%; width: 60%; height: 20%; opacity: 0.5; background: radial-gradient(closest-side, rgba(255, 236, 226, 0.6), rgba(255, 236, 226, 0)); }
 .pj-noche .pj-mist { opacity: 0.35; background: radial-gradient(closest-side, rgba(150, 178, 235, 0.42), rgba(150, 178, 235, 0)); }
 /* Cocuyos: the island's click-beetles, two green lights over the grass */
@@ -3648,19 +3645,14 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   /* He flies in beating his wings, and folds them when his feet are down (app.js takes .pj-lands away) */
   .pj-lands .pj-box .pj-leo .leo-live .wl { animation: leo-flap-l 0.2s ease-in-out infinite; }
   .pj-lands .pj-box .pj-leo .leo-live .wr { animation: leo-flap-r 0.2s ease-in-out infinite; }
-  .pj-garzas { animation: pj-vuelo 34s linear 2.5s both; }
-  .pj-garzas path { animation: pj-aleteo 0.95s ease-in-out infinite alternate; animation-iteration-count: 38; }
   .pj-mist { animation: pj-niebla 48s ease-in-out infinite alternate; }
   .pj-cocuyo { animation: pj-cocuyo 8.5s ease-in-out var(--d, 0s) infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-cocuyo { opacity: 0.8; }
-  .pj-garzas { opacity: 0.95; transform: translate(230%, 20%); }
 }
 @keyframes pj-luces { 0% { clip-path: inset(0); } 30% { clip-path: inset(0 0 0 30%); } 62% { clip-path: inset(0 0 0 68%); } 100% { clip-path: inset(0 0 0 100%); visibility: hidden; } }
 @keyframes pj-posa { 0% { opacity: 0; transform: translate(-190%, -120%) rotate(14deg); } 25% { opacity: 1; } 78% { transform: translate(-50%, 0) rotate(0); } 86% { transform: translate(-50%, 0) scaleY(0.94); } 100% { transform: translate(-50%, 0); } }
-@keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 6% { opacity: 0.95; } 50% { transform: translate(560%, -20%); } 92% { opacity: 0.95; } 100% { opacity: 0; transform: translate(1240%, 45%); } }
-@keyframes pj-aleteo { to { d: path("M0 0C-3 1-7 4-11 7-8 2-4 0-1.500 1.800L-5 3-1 2.800 6.500 1.400 1.800 1C4 1 7 3 10 6 7 0 3-1 0 0z"); } }
 @keyframes pj-niebla { from { transform: translateX(-12%); } to { transform: translateX(16%); } }
 @keyframes pj-cocuyo { 0%, 100% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 24% { opacity: 0.15; } 38% { opacity: 1; transform: translate(26px, -16px); } 52% { opacity: 0; transform: translate(44px, -8px); } }
 @media (max-width: 700px) {
@@ -3668,9 +3660,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .pj-box { width: 100%; aspect-ratio: 104 / 54; }
   .pj-box .pj-off { left: 26%; top: 34%; width: 74%; height: 60%; }
   .pj-box .pj-leo { left: 52.2%; bottom: 17.4%; height: 32%; }
-  .pj-garzas { width: 17%; min-width: 0; top: 12%; }
   .pj-cocuyo { width: 10px; height: 10px; }
-  @keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 8% { opacity: 0.95; } 90% { opacity: 0.95; } 100% { opacity: 0; transform: translate(560%, 10%); } }
 }
 /* The landscape's height is a fraction of the width, so its bottom can land between pixels and leave a hairline of
    page background above the footer: the footer (same navy) tucks 2px under it */

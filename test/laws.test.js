@@ -203,6 +203,8 @@ test('Leo stands whole above the footer', async () => {
   const page = await (await get('/leyes')).text();
   assert.match(page, /class="pj-leo leo-stage is-live" data-leo[^>]*><svg class="leo-live"/);
   assert.doesNotMatch(page, /class="peek/);
+  // the egrets cross the bay by day, dawn and dusk
+  if (!page.includes('pj-noche')) assert.match(page, /<canvas class="pj-garzas"><\/canvas>[\s\S]*src="\/js\/garzas\.js/);
   // headings are there at once: only cards fade in on scroll
   assert.doesNotMatch(require('node:fs').readFileSync('public/js/app.js', 'utf8'), /querySelectorAll\('[^']*main h2'\)/);
   // a law starts with its plain explanation; what has been changed in it waits behind a tap
