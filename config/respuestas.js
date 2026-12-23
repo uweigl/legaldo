@@ -328,10 +328,10 @@ module.exports = {
   'que-pasa-si-choca-un-carro-que-ya-vendi': { art: ['5'], svc: 'vehiculo-tramites' },
   'puedo-hacer-el-descargo-sin-el-contrato-de-venta': { svc: 'vehiculo-tramites' },
   // ley-13-07-tribunal-contencioso
-  'cual-es-el-plazo-para-ir-al-tribunal-superior-administrativo': { art: ['5'] },
+  'cual-es-el-plazo-para-ir-al-tribunal-superior-administrativo': { },
   'tengo-que-agotar-la-via-administrativa-antes-de-demandar': { art: ['4'] },
   'que-es-una-medida-cautelar-contra-el-estado': { art: ['7'] },
-  'que-es-la-via-de-hecho-administrativa': { art: ['5'] },
+  'que-es-la-via-de-hecho-administrativa': { },
   // ley-171-07-jubilados-y-rentistas
   'cuanto-necesito-para-la-residencia-de-jubilado-en-republica-dominicana': { art: ['3'] },
   'cuanto-necesita-un-rentista': { art: ['3'] },
@@ -616,7 +616,7 @@ module.exports = {
   'si-el-rio-pasa-por-mi-terreno-el-agua-es-mia': { svc: 'servidumbre' },
   // ley-5879-reforma-agraria
   'que-es-el-iad': { art: ['1'] },
-  'que-pasa-con-la-parcela-si-muere-el-parcelero': { art: ['42'] },
+  'que-pasa-con-la-parcela-si-muere-el-parcelero': { },
   // ley-6132-expresion-del-pensamiento
   'que-articulos-de-la-ley-6132-anulo-el-tribunal-constitucional': { svc: 'defensa-periodistas' },
   'cuanto-tiempo-tengo-para-pedir-una-rectificacion-a-un-medio': { svc: 'rectificacion-medios' },
