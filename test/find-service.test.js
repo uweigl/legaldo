@@ -95,6 +95,36 @@ test('a service page says at a glance what you need and keeps the next step in r
   assert.doesNotMatch(bar2, /30%/);
 });
 
+// The catalog and the area pages rank by the words and by Leo's finder together (ldFind.blend)
+test('the catalog puts the right service near the top, for a sentence and for one word', () => {
+  const F = matcher(), Leo = require('../public/js/leo-find'), { norm } = require('../public/js/leo-mind');
+  const services = require('../config/services'), personal = require('../src/personal');
+  const items = services.list.map((s) => ({ id: s.id, t: s.name.es, s: s.summary ? s.summary.es : '', u: '/servicios#' + s.id, w: personal.baseKeywords(s), p: personal.phrases(s), h: personal.INTENTS[s.id] || [] }));
+  const idx = Leo.build(items, Object.fromEntries(items.map((it) => [it.id, it.p])));
+  const ids = (q) => { const r = F.blend(q, F.rank(q, items, (it) => ({ t: it.t, b: it.s + ' ' + it.w + ' ' + it.p.join(' '), h: it.h })), idx.search(norm(q), 60).map((x) => ({ x: x.it, sc: x.sc, near: x.near })), (it) => it.t); return r ? r.list.map((x) => x.x.id) : null; };
+  // One word: the plain service first; a word near another in spelling ("embargo") does not come before what it means
+  for (const [q, id] of [['divorcio', 'divorcio'], ['contrato', 'contrato'], ['testamento', 'testamento'], ['alquiler', 'alquiler'], ['SRL', 'srl']]) assert.equal(ids(q)[0], id, q);
+  assert.ok(ids('embarazada').slice(0, 2).includes('maternidad'));
+  assert.ok(!ids('embarazada').some((id) => /embarg/.test(id)));
+  assert.equal(ids('xyzzy qwerty').length, 0);
+  assert.equal(ids('mi de la'), null);
+  // Sentences: every sixth message of the finder's benchmark, right service in the first three (all 321 together: 0.88)
+  const gold = require('./fixtures-leo-gold.json').filter((g) => g.lang === 'es').filter((g, i) => i % 6 === 0);
+  const ok = gold.filter((g) => ids(g.q).slice(0, 3).some((id) => g.ok.includes(id))).length;
+  assert.ok(ok / gold.length >= 0.78, 'top-3 share ' + (ok / gold.length).toFixed(3));
+});
+
+test('a search in the catalog has one results list, and an area page leads to the whole catalog', async () => {
+  const page = await html('/servicios?hl=de');
+  assert.match(page, /data-cat-results hidden[\s\S]*?<select id="cat-area-only"[\s\S]*?<ul class="cat-list"><\/ul>[\s\S]*?data-cat-rest hidden/);
+  const area = await html('/areas/familia');
+  assert.match(area, /data-search-wide hidden><a class="more" href="\/servicios"/);
+  // The State's part stands beside the fee, as in the catalog
+  assert.match(area, /class="cat-gov">\+ /);
+  // Too few services to need a search box: no box and no link
+  assert.doesNotMatch(await html('/areas/planes'), /data-search-wide/);
+});
+
 // "Ver los servicios para «…»" in the law library opens /servicios?q=…: app.js is deferred, so it runs before the
 // filter (set up on DOMContentLoaded) listens; the search must wait for that event or all 670 services show
 test('a link to /servicios?q= searches once the filter is listening', () => {

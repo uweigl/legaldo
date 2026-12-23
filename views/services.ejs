@@ -40,6 +40,12 @@
 <%- include('partials/para-usted') %>
 <div id="svc-all" class="cat" data-cat data-open-label="<%= tr('Ver menos', 'Show fewer', 'Weniger anzeigen') %>">
 <div class="wrap svc-guide"><%- include('partials/guide', { pose: 'guia', small: true, live: true, say: tr('Pase el cursor por un servicio y le digo cuánto cuesta, cuánto tarda y qué le vamos a pedir.', 'Point at a service and I will tell you what it costs, how long it takes and what we will ask for.', 'Zeigen Sie auf eine Leistung, und ich sage Ihnen, was sie kostet, wie lange sie dauert und was wir von Ihnen brauchen.') }) %></div>
+<%# A search gathers its matches here, best first, whatever their area (public/js/app.js) %>
+<section class="wrap cat-results" data-cat-results hidden aria-label="<%= tr('Resultados de su búsqueda', 'Your search results', 'Ihre Suchergebnisse') %>">
+  <p class="cat-only" data-cat-in hidden><label for="cat-area-only"><%= tr('Área', 'Area', 'Rechtsgebiet') %></label> <select id="cat-area-only" autocomplete="off"></select></p>
+  <ul class="cat-list"></ul>
+  <p class="cat-rest"><button type="button" class="btn btn-ghost" data-cat-rest hidden></button></p>
+</section>
 <% services.areas.forEach((a) => { const list = byArea(a.id); %>
 <section class="wrap cat-area" id="<%= a.id %>" data-filter-group data-cat-group aria-labelledby="h-<%= a.id %>">
   <div class="cat-area-head">

@@ -34,12 +34,15 @@
     <li class="a2-row" data-filter-item data-h="<%= (intents[s.id] || []).join('|') %>">
       <a href="/servicios/<%= s.id %>">
         <span class="a2-main"><strong><%= L(s.name) %></strong><span><%= L(s.summary) %></span></span>
-        <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee', 'Honorar') %>: <% } %></span><% const pp = price(s.price || s.pct).split('; '); %><b><%= pp[0] %><% if (pp[1]) { %><span class="adv">; <%= pp.slice(1).join('; ') %></span><% } %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (s.time) { %> <i><span class="dot">· </span>⏱ <%= L(s.time) %></i><% } %></span>
+        <span class="a2-meta"><span class="sr-only"><% if (s.price || s.pct) { %><%= tr('Honorarios', 'Fee', 'Honorar') %>: <% } %></span><% const pp = price(s.price || s.pct).split('; '); %><b><%= pp[0] %><% if (pp[1]) { %><span class="adv">; <%= pp.slice(1).join('; ') %></span><% } %></b><% if (s.per) { %> <small><%= L(s.per) %></small><% } %><% if (govFixed[s.id] === 'var') { %> <small class="cat-gov">+ <%= tr('tasas del Estado', 'government fees', 'staatliche Gebühren') %></small><% } else if (govFixed[s.id]) { %> <small class="cat-gov">+ RD$<%= govFixed[s.id].toLocaleString('en-US') %> <%= tr('al Estado', 'to the State', 'an den Staat') %></small><% } %><% if (s.time) { %> <i><span class="dot">· </span>⏱ <%= L(s.time) %></i><% } %></span>
       </a>
     </li>
     <% }) %>
   </ul>
   <% if (nSvc > PEEK) { %><p class="cat-more a2-more"><button type="button" class="btn btn-ghost" data-a2-more aria-expanded="false" aria-controls="area-svc" data-closed="<%= tr('Ver los ' + nSvc + ' servicios y sus precios', 'See all ' + nSvc + ' services and prices', 'Alle ' + nSvc + ' Leistungen und Preise ansehen') %>" data-opened="<%= tr('Ver menos', 'Show fewer', 'Weniger anzeigen') %>" hidden><%= tr('Ver los ' + nSvc + ' servicios y sus precios', 'See all ' + nSvc + ' services and prices', 'Alle ' + nSvc + ' Leistungen und Preise ansehen') %></button></p><% } %>
+  <% if (nSvc > 12) { %>
+  <p class="a2-wide" data-search-wide hidden><a class="more" href="/servicios"><%= tr('Buscar «', 'Search “', 'Nach „') %><b></b><%= tr('» en todas las áreas', '” in every area', '“ in allen Rechtsgebieten suchen') %> →</a></p>
+  <% } %>
   <p class="a2-catalog"><a class="more" href="/servicios#<%= area.id %>"><%= tr('Ver esta área en el catálogo completo', 'See this area in the full catalog', 'Dieses Rechtsgebiet im vollständigen Katalog ansehen') %> →</a></p>
 </section>
 
