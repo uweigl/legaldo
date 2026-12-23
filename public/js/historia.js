@@ -10,7 +10,7 @@
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   root.classList.add('hx-on');
   var sound = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
-  root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) sound('page'); else if (e.target.closest('.hx-chips button, .hx-pill')) sound('tap'); });
+  root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) sound('page'); else if (e.target.closest('.hx-chips button, .hx-pill, .hx-q-dial button')) sound('tap'); });
 
   // ---------- the rail: years against the page's own height ----------
   var rail = $('[data-hx-rail]'), track = $('[data-hx-track]'), odo = $('[data-hx-odo]');
@@ -151,6 +151,42 @@
       $$('.hx-card', era).forEach(function (c) { c.classList.toggle('is-near', +c.dataset.y === y); });
     });
     birth(+num.value);
+  }
+
+  // ---------- the same question, another year ----------
+  var ask = $('[data-hx-ask]');
+  if (ask) {
+    var qs = $$('.hx-q', ask), nowY = +root.dataset.now, bar2 = document.createElement('p'); ask.classList.add('is-live');
+    bar2.className = 'hx-chips hx-tabs'; bar2.setAttribute('role', 'group'); bar2.setAttribute('aria-label', ask.dataset.tTabs);
+    $('.hx-qs', ask).before(bar2);
+    var pickQ = function (i) { qs.forEach(function (q, k) { q.hidden = k !== i; bar2.children[k].setAttribute('aria-pressed', k === i); if (k !== i && q._stop) q._stop(); }); };
+    qs.forEach(function (q, i) {
+      var tab = document.createElement('button'); tab.type = 'button'; tab.textContent = q.dataset.tab; tab.addEventListener('click', function () { pickQ(i); }); bar2.appendChild(tab);
+      var li = $$('li', q), from = +li[0].dataset.y, box = document.createElement('div'), was = -1, run = 0;
+      box.className = 'hx-q-dial';
+      box.innerHTML = '<output class="hx-q-now"></output><div class="hx-q-line"><input type="range"><span class="hx-q-ticks"></span></div><button type="button" class="btn btn-ghost"></button>';
+      var out = $('output', box), r = $('input', box), ticks = $('.hx-q-ticks', box), play = $('button', box);
+      r.min = from; r.max = nowY; r.value = from; r.setAttribute('aria-label', ask.dataset.tYear + ': ' + $('h3', q).textContent); play.textContent = ask.dataset.tPlay;
+      var at2 = function (y) { return (y - from) / (nowY - from); };
+      li.slice(1).forEach(function (x) { var t = document.createElement('i'); t.style.setProperty('--v', at2(+x.dataset.y)); ticks.appendChild(t); });
+      var set = function (y) {
+        var n = 0; li.forEach(function (x, k) { if (y >= +x.dataset.y) n = k; });
+        out.textContent = y; r.style.setProperty('--v', at2(y)); r.setAttribute('aria-valuetext', y + ': ' + $('.hx-q-m', li[n]).textContent);
+        if (n === was) return;
+        if (was >= 0) sound('page');
+        was = n; li.forEach(function (x, k) { x.hidden = k !== n; });
+      };
+      q._stop = function () { cancelAnimationFrame(run); run = 0; };
+      r.addEventListener('input', function () { q._stop(); set(+r.value); });
+      play.addEventListener('click', function () {
+        q._stop(); if (calm.matches) { var nx = li[(was + 1) % li.length]; r.value = nx.dataset.y; set(+r.value); return; }
+        var t0 = 0, span = 4200; r.value = from; set(from);
+        var go2 = function (t) { t0 = t0 || t; var p = clamp((t - t0 - 500) / span, 0, 1), y = Math.round(from + (nowY - from) * p); r.value = y; set(y); run = p < 1 ? requestAnimationFrame(go2) : 0; };
+        run = requestAnimationFrame(go2);
+      });
+      $('ol', q).before(box); $('ol', q).setAttribute('aria-live', 'polite'); set(from);
+    });
+    pickQ(0);
   }
 
   // ---------- which came first? ----------

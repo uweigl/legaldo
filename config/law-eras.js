@@ -202,6 +202,48 @@ const DUELS = [
     { law: 'ley-6132-expresion-del-pensamiento', year: 1962, es: 'La ley de prensa', en: 'The press law', de: 'Das Pressegesetz' }],
 ];
 
+// "La misma pregunta, otro año": one everyday question whose answer changed. Each answer holds from its year until the next;
+// it says only what the page of the law it names explains (`law` there is where the reader can check it).
+const ASK = [
+  { law: 'ley-387-casas-de-empeno', tab: { es: 'Empeñar', en: 'Pawning', de: 'Verpfänden' },
+    q: { es: '¿Puede una mujer desconocida empeñar algo ella sola?', en: 'Can a woman nobody knows pawn something on her own?', de: 'Darf eine unbekannte Frau allein etwas verpfänden?' },
+    a: [
+      { year: 1932, law: 'ley-387-casas-de-empeno', mark: { es: 'No', en: 'No', de: 'Nein' }, es: 'La Ley 387 le exige llegar con un hombre que responda por ella.', en: 'Law 387 requires her to bring a man who answers for her.', de: 'Das Gesetz 387 verlangt, dass sie einen Mann mitbringt, der für sie bürgt.' },
+      { year: 1959, law: 'ley-387-casas-de-empeno', mark: { es: 'Sí', en: 'Yes', de: 'Ja' }, es: 'La Ley 5115 cambia ese párrafo. Ya nadie tiene que responder por ella.', en: 'Law 5115 changes that paragraph. Nobody has to answer for her any more.', de: 'Das Gesetz 5115 ändert diesen Absatz. Niemand muss mehr für sie bürgen.' },
+    ] },
+  { law: 'ley-985-filiacion', tab: { es: 'Heredar', en: 'Inheriting', de: 'Erben' },
+    q: { es: '¿Hereda igual el hijo nacido fuera del matrimonio?', en: 'Does a child born outside marriage inherit the same?', de: 'Erbt ein außerehelich geborenes Kind genauso viel?' },
+    a: [
+      { year: 1945, law: 'ley-985-filiacion', mark: { es: 'La mitad', en: 'Half', de: 'Die Hälfte' }, es: 'La Ley 985 le deja la mitad de lo que recibe cada hijo del matrimonio.', en: 'Law 985 leaves the child half of what each child of the marriage receives.', de: 'Das Gesetz 985 lässt ihm die Hälfte dessen, was jedes eheliche Kind bekommt.' },
+      { year: 2003, law: 'ley-985-filiacion', mark: { es: 'Igual', en: 'The same', de: 'Gleich viel' }, es: 'El Código de Niños, Niñas y Adolescentes dice que todos los hijos son iguales, también en la herencia.', en: 'The Code for Children and Adolescents says all children are equal, in inheritance too.', de: 'Das Kinder- und Jugendgesetzbuch sagt: Alle Kinder sind gleich, auch beim Erbe.' },
+      { year: 2023, law: 'ley-985-filiacion', mark: { es: 'Igual, y sin señalar', en: 'The same, and unmarked', de: 'Gleich, ohne Vermerk' }, es: 'Ahora el acta tampoco puede decir si los padres estaban casados.', en: 'Now the birth certificate may not say whether the parents were married either.', de: 'Jetzt darf die Urkunde auch nicht mehr sagen, ob die Eltern verheiratet waren.' },
+    ] },
+  { law: 'ley-189-01-bienes-en-el-matrimonio', tab: { es: 'La casa', en: 'The house', de: 'Das Haus' },
+    q: { es: 'Se casaron sin contrato de bienes. ¿Quién manda sobre la casa de los dos?', en: 'They married without a property contract. Who decides about their shared house?', de: 'Sie haben ohne Ehevertrag geheiratet. Wer entscheidet über das gemeinsame Haus?' },
+    a: [
+      { year: 1884, law: 'ley-189-01-bienes-en-el-matrimonio', mark: { es: 'El marido', en: 'The husband', de: 'Der Ehemann' }, es: 'En el viejo Código Civil, el marido administra solo los bienes de la pareja.', en: 'Under the old Civil Code, the husband alone manages the couple’s property.', de: 'Nach dem alten Zivilgesetzbuch verwaltet der Ehemann das gemeinsame Vermögen allein.' },
+      { year: 2001, law: 'ley-189-01-bienes-en-el-matrimonio', mark: { es: 'Los dos', en: 'Both of them', de: 'Beide' }, es: 'La Ley 189-01 pone a la esposa y al esposo por igual. Para vender o hipotecar hace falta la firma de ambos.', en: 'Law 189-01 puts wife and husband on equal terms. Selling or mortgaging takes both signatures.', de: 'Das Gesetz 189-01 stellt Ehefrau und Ehemann gleich. Für Verkauf oder Hypothek braucht es beide Unterschriften.' },
+    ] },
+  { law: 'ley-1306-bis-divorcio', tab: { es: 'Volver a casarse', en: 'Marrying again', de: 'Wieder heiraten' },
+    q: { es: 'Una mujer se divorcia. ¿Cuánto debe esperar para casarse con otro hombre?', en: 'A woman divorces. How long must she wait to marry another man?', de: 'Eine Frau lässt sich scheiden. Wie lange muss sie warten, um einen anderen Mann zu heiraten?' },
+    a: [
+      { year: 1937, law: 'ley-1306-bis-divorcio', mark: { es: 'Diez meses', en: 'Ten months', de: 'Zehn Monate' }, es: 'Así lo manda el artículo 35 de la Ley 1306-bis. Solo se libra si vuelve con el mismo esposo.', en: 'So says article 35 of Law 1306-bis. She is spared only if she remarries the same husband.', de: 'So bestimmt es Artikel 35 des Gesetzes 1306-bis. Davon frei ist sie nur, wenn sie denselben Mann wieder heiratet.' },
+      { year: 2015, law: 'ley-1306-bis-divorcio', mark: { es: 'Nada', en: 'No time at all', de: 'Gar nicht' }, es: 'El Tribunal Constitucional anula ese artículo.', en: 'The Constitutional Court strikes that article down.', de: 'Das Verfassungsgericht hebt diesen Artikel auf.' },
+    ] },
+  { law: 'ley-1-21-matrimonio-infantil', tab: { es: 'Casarse antes de los 18', en: 'Marrying under 18', de: 'Heiraten unter 18' },
+    q: { es: '¿Puede casarse alguien que no ha cumplido 18 años?', en: 'Can someone under 18 get married?', de: 'Darf jemand unter 18 Jahren heiraten?' },
+    a: [
+      { year: 1944, law: 'ley-1-21-matrimonio-infantil', mark: { es: 'A veces', en: 'Sometimes', de: 'Manchmal' }, es: 'Ni el Código Civil ni la Ley 659 le cierran del todo la puerta.', en: 'Neither the Civil Code nor Law 659 fully closes the door.', de: 'Weder das Zivilgesetzbuch noch das Gesetz 659 schließt die Tür ganz.' },
+      { year: 2021, law: 'ley-1-21-matrimonio-infantil', mark: { es: 'Nunca', en: 'Never', de: 'Niemals' }, es: 'La Ley 1-21 lo prohíbe en toda circunstancia. Ni los padres ni un juez pueden dar permiso.', en: 'Law 1-21 forbids it in every circumstance. Neither parents nor a judge can allow it.', de: 'Das Gesetz 1-21 verbietet es unter allen Umständen. Weder Eltern noch ein Gericht können es erlauben.' },
+    ] },
+  { law: 'ley-4314-depositos-de-alquiler', tab: { es: 'El depósito', en: 'The deposit', de: 'Die Kaution' },
+    q: { es: 'Alquila una casa y paga el depósito. ¿Tiene el dueño que llevarlo al banco?', en: 'You rent a house and pay the deposit. Must the owner take it to the bank?', de: 'Sie mieten ein Haus und zahlen die Kaution. Muss sie der Eigentümer zur Bank bringen?' },
+    a: [
+      { year: 1955, law: 'ley-4314-depositos-de-alquiler', mark: { es: 'Sí', en: 'Yes', de: 'Ja' }, es: 'La Ley 4314 lo obliga a guardarlo en el Banco Agrícola.', en: 'Law 4314 obliges the owner to keep it at the Banco Agrícola.', de: 'Das Gesetz 4314 verpflichtet ihn, sie beim Banco Agrícola zu hinterlegen.' },
+      { year: 2025, law: 'ley-85-25-alquileres', mark: { es: 'Si lo acuerdan', en: 'If both agree', de: 'Wenn beide wollen' }, es: 'Con la Ley 85-25, el banco es opcional. Y por una vivienda no pueden pedirle más de dos meses.', en: 'Under Law 85-25 the bank is optional. And for a home they cannot ask for more than two months’ rent.', de: 'Mit dem Gesetz 85-25 ist die Bank freiwillig. Und für eine Wohnung sind höchstens zwei Monatsmieten erlaubt.' },
+    ] },
+];
+
 // The history line a moment points at: the n-th line of that law in that year
 function lineOf(leyes, m) {
   const law = leyes.byId[m.law];
@@ -211,4 +253,4 @@ function lineOf(leyes, m) {
 const eraOf = (year) => ERAS.find((e) => year >= e.from && year <= (e.to || 9999)) || ERAS[0];
 const threadOf = (topic) => (THREADS.find((t) => t.topics.includes(topic)) || {}).id || '';
 
-module.exports = { ERAS, THREADS, BIRTH, DUELS, lineOf, eraOf, threadOf };
+module.exports = { ERAS, THREADS, BIRTH, DUELS, ASK, lineOf, eraOf, threadOf };

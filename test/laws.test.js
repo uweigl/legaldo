@@ -305,6 +305,13 @@ test('a law page: the bar at the bottom of a phone says a percentage short, with
 test('the visual history: eras touch and follow each other, every reference is a real history line, and no line is lost', async () => {
   const { ERAS, THREADS, BIRTH, DUELS, lineOf } = require('../config/law-eras');
   const html = await (await get('/leyes/historia')).text(), fs = require('node:fs'), path = require('node:path');
+  // "La misma pregunta, otro año": answers in order, in three languages, each checked on the page of a law of the library
+  const { ASK } = require('../config/law-eras');
+  assert.equal((html.match(/class="hx-q"/g) || []).length, ASK.length);
+  for (const x of ASK) {
+    assert.ok(leyes.byId[x.law] && x.a.length > 1, x.law);
+    x.a.forEach((y, i) => { assert.ok(leyes.byId[y.law], y.law); assert.ok(!i || y.year > x.a[i - 1].year, x.law); for (const o of [x.q, x.tab, y, y.mark]) assert.ok(o.es && o.en && o.de, x.law); });
+  }
   let at = -1;
   ERAS.forEach((e, i) => {
     const next = ERAS[i + 1];

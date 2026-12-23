@@ -158,7 +158,7 @@ r.get('/leyes/historia', (req, res) => {
     description: t('Un viaje visual de 1844 a hoy: la historia de la República Dominicana contada por sus leyes, época por época, en palabras sencillas.',
       'A visual journey from 1844 to today: the history of the Dominican Republic told through its laws, era by era, in plain words.',
       'Eine Bilderreise von 1844 bis heute: die Geschichte der Dominikanischen Republik, erzählt durch ihre Gesetze, Epoche für Epoche.'),
-    eras, threads: E.THREADS, birth: E.BIRTH.map(moment), duels: E.DUELS.map((d) => d.map(moment)), now, label, total: rows.length, laws: leyes.laws.length,
+    eras, threads: E.THREADS, birth: E.BIRTH.map(moment), duels: E.DUELS.map((d) => d.map(moment)), ask: E.ASK.map((x) => ({ ...x, a: x.a.map((y) => ({ ...y, l: leyes.byId[y.law] })) })), now, label, total: rows.length, laws: leyes.laws.length,
     lawYears: leyes.laws.map((l) => Number(String(l.date || leyes.year(l) || (l.history && l.history[0] && l.history[0].year) || now).slice(0, 4))).sort((a, b) => a - b),
   });
 });

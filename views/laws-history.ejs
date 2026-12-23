@@ -79,6 +79,22 @@
     </div>
   </section><% }) %>
 
+  <section class="hx-ask" id="la-misma-pregunta" aria-labelledby="hx-a-t" data-hx-ask data-t-year="<%= tr('Año', 'Year', 'Jahr') %>" data-t-play="<%= tr('Pasar los años', 'Let the years pass', 'Die Jahre laufen lassen') %>" data-t-tabs="<%= tr('Elija una pregunta', 'Pick a question', 'Wählen Sie eine Frage') %>">
+    <div class="wrap">
+      <h2 id="hx-a-t"><%= tr('La misma pregunta, otro año', 'Same question, another year', 'Dieselbe Frage, ein anderes Jahr') %></h2>
+      <p class="hx-sub"><%= tr('La vida hace las mismas preguntas. La ley no siempre respondió igual. Mueva los años y vea cambiar la respuesta.', 'Life asks the same questions. The law has not always given the same answer. Move the years and watch it change.', 'Das Leben stellt dieselben Fragen. Das Gesetz hat nicht immer gleich geantwortet. Bewegen Sie die Jahre und sehen Sie, wie sich die Antwort ändert.') %></p>
+      <div class="hx-qs"><% ask.forEach((x, i) => { %>
+        <article class="hx-q" id="pregunta-<%= i + 1 %>" data-tab="<%= L(x.tab) %>">
+          <img src="/img/leyes/<%= x.law %>.webp" alt="" width="960" height="600" loading="lazy" decoding="async">
+          <div class="hx-q-in">
+            <h3><%= L(x.q) %></h3>
+            <ol><% x.a.forEach((y) => { %><li data-y="<%= y.year %>"><span class="hx-q-y"><%= y.year %></span><strong class="hx-q-m"><%= L(y.mark) %></strong><p><%= L(y) %> <a href="/leyes/<%= y.law %>"><%= label(y.l, L) %></a></p></li><% }) %></ol>
+          </div>
+        </article><% }) %>
+      </div>
+    </div>
+  </section>
+
   <section class="hx-duel" id="antes-o-despues" aria-labelledby="hx-d-t" data-hx-duel data-t-right="<%= tr('¡Eso es!', 'That’s it!', 'Richtig!') %>" data-t-wrong="<%= tr('Fue al revés.', 'It was the other way round.', 'Es war umgekehrt.') %>" data-t-next="<%= tr('La siguiente', 'Next one', 'Weiter') %>" data-t-end="<%= tr('Ver mi resultado', 'See my score', 'Mein Ergebnis') %>" data-t-again="<%= tr('Jugar otra vez', 'Play again', 'Noch einmal') %>" data-t-score="<%= tr('{n} de {m}. {w}', '{n} of {m}. {w}', '{n} von {m}. {w}') %>" data-t-high="<%= tr('Usted ya conoce este camino.', 'You already know this road.', 'Sie kennen diesen Weg schon.') %>" data-t-low="<%= tr('Las fechas engañan a cualquiera. Ahora ya las sabe.', 'Dates fool everyone. Now you know them.', 'Jahreszahlen täuschen jeden. Jetzt kennen Sie sie.') %>" data-t-count="<%= tr('Pregunta {n} de {m}', 'Question {n} of {m}', 'Frage {n} von {m}') %>">
     <div class="wrap">
       <h2 id="hx-d-t"><%= tr('¿Cuál llegó primero?', 'Which came first?', 'Was kam zuerst?') %></h2>
