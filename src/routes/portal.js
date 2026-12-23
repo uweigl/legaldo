@@ -592,9 +592,12 @@ r.post('/casos/:id/forma-de-pago', ownCase, (req, res) => {
 
 r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   const c = req.case;
+  // Read again: the upload may have taken minutes, and the lawyer may have confirmed the payment meanwhile
+  Object.assign(c, get('SELECT status, payment_status, balance_status, quote_accepted_at, quote_amount, quote_currency, pay_split, consult_credit, recovered_amount FROM cases WHERE id = ?', c.id));
   const p = pay.plan(c);
   if (!c.quote_accepted_at || (p.phase !== 'first' && p.phase !== 'balance')) {
     cases.discardFile(req);
+    if (c.payment_status === 'paid') res.flash('ok', 'Ese pago ya está confirmado: no hace falta otro comprobante.', 'That payment is already confirmed: no other receipt is needed.', 'Diese Zahlung ist bereits bestätigt: Ein weiterer Beleg ist nicht nötig.');
     return res.redirect(`/portal/casos/${c.id}`);
   }
   if (handleUpload(req, res, 'payment', '#honorarios') !== null) return;
@@ -841,7 +844,7 @@ r.post('/consultas/:id/datos', ownConsult, (req, res) => {
 });
 
 r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
-  const k = req.consult;
+  const k = get('SELECT * FROM consultations WHERE id = ?', req.consult.id);   // as it is now, after the upload
   const back = `/portal/consultas/${k.id}/pago`;
   if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
   if (k.status !== 'requested' || k.pay_status === 'paid') { cases.discardFile(req); return res.redirect(back); }
