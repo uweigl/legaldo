@@ -449,7 +449,7 @@ r.post('/empezar', (req, res) => {
       WHERE u.email = ? AND u.role = 'client' AND c.service_id = ? AND c.description = ? AND c.created_at > ? ORDER BY c.id DESC`,
       form.email, form.service, form.description, new Date(Date.now() - 10 * 60e3).toISOString());
     if (made && sec.verifyPassword(account.password, made.password_hash)) {
-      sec.createSession(res, made.user_id);
+      signIn(req, res, { id: made.user_id });
       return res.redirect(`/portal/casos/${made.id}`);
     }
   }
