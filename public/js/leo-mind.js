@@ -488,6 +488,7 @@
     ['divorcio', 'divorciarme divorciarse divorciar divorciarnos divorce divorced'],
     ['reclamar', 'reclamo reclamos reclama reclamacion reclamaciones demandar demandarlo demandarla demandarle demandas demanda claim sue'],
     ['oficina', 'bufete despacho office'],
+    ['expulsion', 'deportar deportan deporten deportado deportada deportados deportacion deport deported deportation'],   // not deporte (sport), which starts the same
     ['casa', 'apartamento vivienda hogar propiedad propiedades inmueble inmuebles home house apartment property']
   ].forEach(function (g) { g[1].split(' ').forEach(function (w) { SYN[w] = g[0]; }); });
   var bare = function (w) { return SYN[w] ? w : w.replace(/^(\w{3,}(ar|er|ir))(le|les|lo|la|los|las|me|se|nos)$/, '$1'); };
