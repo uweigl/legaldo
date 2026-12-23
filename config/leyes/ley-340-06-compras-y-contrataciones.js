@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'derogada',
     note: {
-      es: 'Sustituida por completo por la Ley 47-25 de Contrataciones Públicas, que entró en vigencia el 28 de enero de 2026. Su reglamento, el Decreto 416-23, quedó derogado por el Decreto 52-26.',
-      en: 'Fully replaced by Law 47-25 on Public Procurement, which came into force on 28 January 2026. Its regulation, Decree 416-23, was repealed by Decree 52-26.',
+      es: 'Sustituida por completo por la Ley 47-25 de Contrataciones Públicas, que la deroga en su artículo 247 y entró en vigencia el 28 de enero de 2026. Su reglamento, el Decreto 416-23, también quedó derogado. Las compras que se convocaron antes de esa fecha siguen hasta el final con las reglas viejas (artículo 245 de la Ley 47-25).',
+      en: 'Fully replaced by Law 47-25 on Public Procurement, which repeals it in its article 247 and came into force on 28 January 2026. Its regulation, Decree 416-23, was repealed too. Purchases called before that date follow the old rules to the end (article 245 of Law 47-25).',
+      de: 'Vollständig ersetzt durch die Ley 47-25 über öffentliche Aufträge, die es in Artikel 247 aufhebt und am 28. Januar 2026 in Kraft trat. Auch die Verordnung dazu, das Decreto 416-23, ist aufgehoben. Vor diesem Datum ausgeschriebene Käufe folgen bis zum Ende den alten Regeln (Artikel 245 der Ley 47-25).',
     },
   },
   topic: 'negocios',
@@ -101,7 +102,8 @@ module.exports = {
     { name: 'Senado, Memoria Histórica: Memoria Institucional 2025 del Ministerio de Hacienda y Economía (base legal: Leyes 340-06, 449-06, 488-08, 47-20 y 47-25)', url: 'https://memoriahistorica.senadord.gob.do/items/621c09b0-d1bc-4f31-830c-5fadc906400d' },
     { name: 'DGII: Decreto núm. 52-26, Reglamento de aplicación de la Ley núm. 47-25 (deroga el Decreto 416-23)', url: 'https://dgii.gov.do/transparencia/marcoLegal/Documents/Decretos/52-26.pdf' },
     { name: 'Acento: Nueva Ley 47-25 de Contrataciones Públicas entra en vigencia este miércoles (27 de enero de 2026)', url: 'https://acento.com.do/actualidad/nueva-ley-47-25-de-contrataciones-publicas-entra-en-vigencia-este-miercoles-9612043.html' },
+    { name: 'Ministerio de Industria, Comercio y Mipymes (MICM): Ley núm. 47-25 de Contrataciones Públicas, artículos 245 y 247 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/compras-y-contrataciones/Ley-No.47-25-de-Contrataciones-Publicas.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Industria, Comercio y Mipymes (MICM)', url: 'https://www.micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20340-06%20%20Compras%20y%20Contrataciones%20de%20Bienes%20Servicios%20Obras%20y%20Concesiones.pdf', fetched: '2026-12-20', ocr: false },
 };

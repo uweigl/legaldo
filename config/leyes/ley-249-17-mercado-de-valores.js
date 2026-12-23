@@ -72,6 +72,14 @@ module.exports = {
       },
     },
     {
+      h: { es: 'Las pirámides: cuando la ganancia sale del próximo que entra', en: 'Pyramids: when the profit comes from the next one in', de: 'Schneeballsysteme: wenn der Gewinn vom Nächsten kommt' },
+      p: {
+        es: 'Una pirámide parece un negocio, pero no vende nada real. Le pagan a los primeros con el dinero de los que entran después. Cuando deja de entrar gente, se cae, y los últimos lo pierden todo.\n\nEl nuevo Código Penal (Ley 74-25) la llama estafa piramidal, también si le piden criptomonedas. La castiga con cinco a diez años de prisión, y con diez a veinte en los casos más graves, como cuando la anuncian por las redes sociales. El que busca gente para la pirámide también responde: de tres a cinco años.\n\nAdemás, la Ley 249-17 castiga con tres a diez años de prisión a quien trabaja a sabiendas en el mercado de valores sin permiso.\n\nAsí que tenga cuidado antes de invitar a la familia.',
+        en: 'A pyramid looks like a business, but it sells nothing real. The first ones are paid with the money of those who join later. When people stop joining, it falls, and the last ones lose everything.\n\nThe new Penal Code (Law 74-25) calls it pyramid fraud (estafa piramidal), also when they ask for cryptocurrency. It is punished with five to ten years in prison, and ten to twenty in the most serious cases, such as when it is advertised on social media. Whoever recruits people for the pyramid also answers: three to five years.\n\nLaw 249-17 also punishes with three to ten years in prison anyone who knowingly works in the securities market without permission.\n\nSo be careful before inviting the family.',
+        de: 'Ein Schneeballsystem sieht aus wie ein Geschäft, verkauft aber nichts Echtes. Die Ersten werden mit dem Geld derer bezahlt, die später einsteigen. Kommt niemand mehr, bricht es zusammen, und die Letzten verlieren alles.\n\nDas neue Strafgesetzbuch (Ley 74-25) nennt es estafa piramidal, auch wenn Kryptowährung verlangt wird. Darauf stehen fünf bis zehn Jahre Haft, in schweren Fällen zehn bis zwanzig, etwa bei Werbung in sozialen Netzwerken. Auch wer Leute anwirbt, haftet: drei bis fünf Jahre.\n\nDie Ley 249-17 bestraft außerdem mit drei bis zehn Jahren Haft, wer wissentlich ohne Erlaubnis auf dem Wertpapiermarkt tätig ist.\n\nSeien Sie also vorsichtig, bevor Sie die Familie einladen.',
+      },
+    },
+    {
       h: { es: '¿Qué pasa con quien viola la ley?', en: 'What happens to whoever breaks the law?' },
       p: {
         es: 'La Superintendencia puede sancionar. Para las faltas muy graves y graves, la ley fija multas de millones de pesos que se ajustan cada año con la inflación, y puede suspender o limitar sus operaciones por un tiempo. En las muy graves, si el infractor ganó más que la multa máxima, la multa puede ser igual a esa ganancia, y hasta se le puede quitar la autorización para operar.\n\nSi usted cree que un puesto de bolsa, un fondo o una persona no autorizada le hizo perder dinero de forma indebida, guarde todos los papeles y mensajes. Un abogado de Juris puede revisar el caso y decirle qué camino tiene.',
@@ -102,7 +110,10 @@ module.exports = {
     { n: '48', es: 'Solo la Superintendencia autoriza ofertas públicas de valores y puede ordenar suspender las que se hagan sin autorización.', en: 'Only the Superintendency authorises public offerings of securities and can order unauthorised ones suspended.' },
     { n: '53', es: 'La autorización no garantiza la solvencia del emisor ni la ganancia; la publicidad debe decirlo.', en: 'Authorisation does not guarantee the issuer\'s solvency or the return; advertising must say so.' },
     { n: '155', es: 'La intermediación de valores es exclusiva de los intermediarios de valores autorizados.', en: 'Securities intermediation is exclusive to authorised securities intermediaries.' },
+    { n: '351', es: 'Castiga con tres a diez años de prisión y multa, entre otros, a quien a sabiendas hace actividades del mercado de valores sin autorización.', en: 'Punishes with three to ten years in prison and a fine, among others, anyone who knowingly carries out securities market activities without authorisation.', de: 'Bestraft unter anderem mit drei bis zehn Jahren Haft und Geldstrafe, wer wissentlich ohne Zulassung auf dem Wertpapiermarkt tätig ist.' },
+    { n: '352', es: 'Castiga con cinco a diez años de prisión y multa al que, trabajando en una empresa del mercado, usa el dinero o los valores de un cliente para otra cosa.', en: 'Punishes with five to ten years in prison and a fine anyone working at a market firm who uses a client’s money or securities for something else.', de: 'Bestraft mit fünf bis zehn Jahren Haft und Geldstrafe, wer in einem Marktunternehmen Geld oder Wertpapiere eines Kunden für etwas anderes verwendet.' },
     { n: '358', es: 'Deroga y sustituye la Ley 19-00 del Mercado de Valores, del 8 de mayo de 2000.', en: 'Repeals and replaces Securities Market Law 19-00 of 8 May 2000.' },
+    { n: '240', ley: 'ley-74-25-codigo-penal', es: 'Código Penal: la estafa piramidal se castiga con cinco a diez años de prisión y una multa de una a veinte veces el dinero envuelto.', en: 'Penal Code: pyramid fraud is punished with five to ten years in prison and a fine of one to twenty times the money involved.', de: 'Strafgesetzbuch: Betrug mit Schneeballsystemen wird mit fünf bis zehn Jahren Haft und einer Geldstrafe vom Ein- bis Zwanzigfachen des Betrags bestraft.' },
   ],
   faq: [
     {
@@ -121,13 +132,18 @@ module.exports = {
       q: { es: '¿Un fondo de inversión autorizado me garantiza ganancias?', en: 'Does an authorised investment fund guarantee me profits?' },
       a: { es: 'No. La ley dice que la autorización no certifica la solvencia ni la rentabilidad, y que la publicidad debe advertirlo. Los riesgos deben estar explicados en el prospecto.', en: 'No. The law says authorisation does not certify solvency or returns, and advertising must warn of this. The risks must be explained in the prospectus.' },
     },
+    {
+      q: { es: '¿Qué hago si perdí dinero en una pirámide?', en: 'What do I do if I lost money in a pyramid scheme?', de: 'Was tue ich, wenn ich in einem Schneeballsystem Geld verloren habe?' },
+      a: { es: 'Guarde todo: los recibos de transferencia, los mensajes, los nombres y los anuncios. No meta más dinero para "recuperar" el que perdió, ni invite a otros. La estafa piramidal es un delito en el Código Penal, con cinco a diez años de prisión, o más si es agravada. Usted puede denunciarla, y un abogado de Juris puede decirle cómo reclamar lo suyo.', en: 'Keep everything: transfer receipts, messages, names and adverts. Don’t put in more money to "recover" what you lost, and don’t invite others. Pyramid fraud is a crime in the Penal Code, with five to ten years in prison, or more if aggravated. You can report it, and a Juris lawyer can tell you how to claim what is yours.', de: 'Bewahren Sie alles auf: Überweisungsbelege, Nachrichten, Namen und Anzeigen. Zahlen Sie nicht noch mehr ein, um den Verlust "zurückzuholen", und werben Sie niemanden an. Das Schneeballsystem ist eine Straftat nach dem Strafgesetzbuch, mit fünf bis zehn Jahren Haft, in schweren Fällen mehr. Sie können Anzeige erstatten, und ein Juris-Anwalt kann Ihnen sagen, wie Sie Ihr Geld einfordern.' },
+    },
   ],
   services: ['mercado-valores', 'inversionista-reclamo', 'fraude-inversiones'],
-  related: ['ley-183-02-monetaria-y-financiera', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-479-08-sociedades-comerciales', 'ley-155-17-lavado-de-activos'],
+  related: ['ley-183-02-monetaria-y-financiera', 'ley-189-11-mercado-hipotecario-y-fideicomiso', 'ley-479-08-sociedades-comerciales', 'ley-74-25-codigo-penal', 'ley-155-17-lavado-de-activos'],
   sources: [
     { name: 'DGII: Ley núm. 249-17, del Mercado de Valores (texto con Gaceta Oficial núm. 10900)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/249-17.pdf' },
     { name: 'DGII: Ley núm. 163-21, que modifica los artículos 330 y 331 de la Ley 249-17', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Incentivos%20y%20Fomentos/163-21.pdf' },
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, artículos 239 a 242 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20de%20Instituciones%20y%20Fondos%20de%20Terceros/249-17.pdf', fetched: '2026-12-20', ocr: false },
 };

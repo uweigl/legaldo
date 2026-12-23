@@ -6,7 +6,7 @@ module.exports = {
   short: { es: 'Ley General de Medio Ambiente', en: 'General Environment Law', de: 'Allgemeines Umweltgesetz' },
   official: 'Ley núm. 64-00 General sobre Medio Ambiente y Recursos Naturales',
   date: '2000-08-18',
-  gaceta: null,
+  gaceta: 'G. O. núm. 10056',
   status: {
     code: 'vigente',
     note: {
@@ -68,10 +68,7 @@ module.exports = {
     },
     {
       h: { es: '¿Qué pasa si alguien daña el ambiente?', en: 'What happens if someone harms the environment?' },
-      p: {
-        es: 'Hay dos caminos. El Ministerio puede poner multas que van desde medio salario mínimo hasta tres mil salarios mínimos, según el tamaño del daño y de quien lo causó; también puede limitar la actividad, decomisar equipos y suspender o cerrar el lugar.\n\nAdemás, los tribunales juzgan los delitos ambientales: dañar áreas protegidas, cortar árboles en zonas de protección, matar especies protegidas, envenenar ríos o violar los permisos. Si una empresa comete el delito, la multa puede ser de cinco mil a veinte mil salarios mínimos. Y quien cause un daño al medio ambiente debe repararlo.',
-        en: 'There are two paths. The Ministry may impose fines from half a minimum wage up to three thousand minimum wages, depending on the size of the harm and of whoever caused it; it can also restrict the activity, seize equipment and suspend or close the place.\n\nThe courts also try environmental crimes: harming protected areas, cutting trees in protection zones, killing protected species, poisoning rivers or breaking permits. If a company commits the crime, the fine can be five thousand to twenty thousand minimum wages. And whoever harms the environment must repair the damage.',
-      },
+      p: { es: 'Hay dos caminos. El Ministerio puede poner multas que van desde medio salario mínimo hasta tres mil salarios mínimos, según el tamaño del daño y de quien lo causó; también puede limitar la actividad, decomisar equipos y suspender o cerrar el lugar.\n\nAdemás, los tribunales juzgan los delitos ambientales: dañar áreas protegidas, cortar árboles en zonas de protección, matar especies protegidas, envenenar ríos o violar los permisos. El artículo 183 permite al juez poner prisión de seis días a tres años, una multa de un cuarto de salario mínimo a diez mil salarios mínimos del sector público, o las dos. Si una empresa comete el delito, la multa puede ser de cinco mil a veinte mil salarios mínimos.\n\nY quien cause un daño al medio ambiente debe repararlo a su costo e indemnizar. La ley dice que esa responsabilidad es objetiva, o sea, cuenta el daño que causó y no si hubo culpa.', en: 'There are two paths. The Ministry may impose fines from half a minimum wage up to three thousand minimum wages, depending on the size of the harm and of whoever caused it; it can also restrict the activity, seize equipment and suspend or close the place.\n\nThe courts also try environmental crimes: harming protected areas, cutting trees in protection zones, killing protected species, poisoning rivers or breaking permits. Article 183 lets the judge order six days to three years in prison, a fine from a quarter of a minimum wage to ten thousand public-sector minimum wages, or both. If a company commits the crime, the fine can be five thousand to twenty thousand minimum wages.\n\nAnd whoever harms the environment must repair it at their own cost and pay compensation. The law calls this strict liability: what counts is the harm caused, not whether there was fault.', de: 'Es gibt zwei Wege. Das Ministerium kann Bußgelder von einem halben bis zu dreitausend Mindestlöhnen verhängen, je nach Größe des Schadens und des Verursachers; es kann auch die Tätigkeit einschränken, Geräte einziehen und den Ort vorübergehend oder ganz schließen.\n\nAußerdem urteilen die Gerichte über Umweltstraftaten: Schutzgebiete schädigen, Bäume in Schutzzonen fällen, geschützte Arten töten, Flüsse vergiften oder gegen Genehmigungen verstoßen. Nach Artikel 183 kann der Richter sechs Tage bis drei Jahre Haft anordnen, eine Geldstrafe von einem Viertel bis zu zehntausend Mindestlöhnen des öffentlichen Sektors oder beides. Begeht eine Firma die Tat, kann die Geldstrafe fünftausend bis zwanzigtausend Mindestlöhne betragen.\n\nUnd wer der Umwelt schadet, muss den Schaden auf eigene Kosten beheben und Ersatz zahlen. Das Gesetz spricht von verschuldensunabhängiger Haftung: Es zählt der Schaden, nicht die Schuld.' },
     },
     {
       h: { es: '¿Cómo denuncio un daño?', en: 'How do I report damage?' },
@@ -105,6 +102,7 @@ module.exports = {
     { n: '129', es: 'Franja de protección obligatoria de 30 metros en ambas orillas de las corrientes de agua y alrededor de lagos, lagunas y embalses.', en: 'Mandatory 30-metre protection strip on both banks of watercourses and around lakes, lagoons and reservoirs.' },
     { n: '156', es: 'Se prohíbe la destrucción de los bosques nativos.', en: 'The destruction of native forests is forbidden.' },
     { n: '178', es: 'Toda persona o asociación de ciudadanos puede denunciar y querellarse por un daño al medio ambiente.', en: 'Any person or citizens\' association may report and file a complaint about environmental harm.' },
+    { n: '183', es: 'Penas del tribunal: prisión de seis días a tres años, multa de un cuarto de salario mínimo a diez mil salarios mínimos del sector público, decomiso, retiro del permiso y reparación del daño.', en: 'Court penalties: six days to three years in prison, a fine from a quarter of a minimum wage to ten thousand public-sector minimum wages, confiscation, loss of the permit and repair of the damage.', de: 'Strafen des Gerichts: sechs Tage bis drei Jahre Haft, Geldstrafe von einem Viertel bis zu zehntausend Mindestlöhnen des öffentlichen Sektors, Einziehung, Entzug der Genehmigung und Behebung des Schadens.' },
   ],
   faq: [
     {
@@ -117,7 +115,7 @@ module.exports = {
     },
     {
       q: { es: '¿Cuál es la diferencia entre permiso y licencia ambiental?', en: 'What is the difference between an environmental permit and a licence?' },
-      a: { es: 'Los dos los da el Ministerio antes de empezar. El permiso certifica que la actividad puede hacerse cumpliendo ciertas medidas; la licencia se da después de entregar un estudio de impacto ambiental, para obras de más impacto.', en: 'The Ministry grants both before work starts. The permit certifies the activity can go ahead if certain measures are followed; the licence is granted after an environmental impact study is filed, for higher-impact works.' },
+      a: { es: 'Los dos los da el Ministerio antes de empezar. El permiso certifica que la actividad puede hacerse cumpliendo ciertas medidas; la licencia se da después de entregar un estudio de impacto ambiental, para obras de más impacto. En la práctica, el Ministerio usa cuatro categorías: A, licencia; B, permiso; C, constancia; y D, un certificado de registro para lo de impacto mínimo.', en: 'The Ministry grants both before work starts. The permit certifies the activity can go ahead if certain measures are followed; the licence is granted after an environmental impact study is filed, for higher-impact works. In practice the Ministry uses four categories: A, licence; B, permit; C, a written confirmation (constancia); and D, a registration certificate for minimal impact.', de: 'Beide erteilt das Ministerium vor Beginn. Die Genehmigung (permiso) bestätigt, dass die Tätigkeit unter bestimmten Auflagen möglich ist; die Lizenz gibt es nach einer Umweltverträglichkeitsstudie, für Vorhaben mit größerer Wirkung. In der Praxis nutzt das Ministerium vier Stufen: A Lizenz, B Genehmigung, C Bestätigung (constancia) und D eine Registrierungsbescheinigung für minimale Wirkung.' },
     },
     {
       q: { es: '¿Cuánto es la multa por un daño ambiental?', en: 'How much is the fine for environmental harm?' },
@@ -127,6 +125,10 @@ module.exports = {
       q: { es: '¿Dónde denuncio que están contaminando un río?', en: 'Where do I report that a river is being polluted?' },
       a: { es: 'En el Ministerio de Medio Ambiente o en la Procuraduría para la Defensa del Medio Ambiente. Cualquier persona puede denunciar, aunque el daño no sea en su terreno.', en: 'At the Ministry of Environment or the Environmental Prosecutor\'s Office. Anyone may report it, even if the harm is not on their land.' },
     },
+    {
+      q: { es: '¿Se puede ir preso por dañar el medio ambiente?', en: 'Can you go to prison for harming the environment?', de: 'Kann man für Umweltschäden ins Gefängnis kommen?' },
+      a: { es: 'Sí. Para los delitos ambientales, el artículo 183 de la Ley 64-00 permite al tribunal poner de seis días a tres años de prisión, multa de un cuarto de salario mínimo a diez mil salarios mínimos del sector público, o las dos. También puede quitar los equipos y vehículos usados, retirar el permiso y mandar a reparar el daño. Otras leyes, como la Forestal 57-18, tienen sus propias penas.', en: 'Yes. For environmental crimes, article 183 of Law 64-00 lets the court order six days to three years in prison, a fine from a quarter of a minimum wage to ten thousand public-sector minimum wages, or both. It can also confiscate the equipment and vehicles used, withdraw the permit and order the damage repaired. Other laws, such as Forestry Law 57-18, have their own penalties.', de: 'Ja. Bei Umweltstraftaten erlaubt Artikel 183 des Gesetzes 64-00 dem Gericht sechs Tage bis drei Jahre Haft, eine Geldstrafe von einem Viertel bis zu zehntausend Mindestlöhnen des öffentlichen Sektors oder beides. Es kann auch Geräte und Fahrzeuge einziehen, die Genehmigung entziehen und die Behebung des Schadens anordnen. Andere Gesetze, etwa das Forstgesetz 57-18, haben eigene Strafen.' },
+    },
   ],
   services: ['ambiental', 'cumplimiento-ambiental', 'ambiental-litigio', 'frente-mar-areas-protegidas', 'terrenos-costa-areas-protegidas'],
   related: ['ley-202-04-areas-protegidas', 'ley-5852-dominio-de-aguas', 'ley-225-20-residuos-solidos', 'ley-5879-reforma-agraria', 'constitucion-dominicana'],
@@ -135,6 +137,9 @@ module.exports = {
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, arts. 15 y 67 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
     { name: 'Acento: querella de Medio Ambiente por corte de árboles bajo las leyes 64-00 y 57-18 (agosto de 2026)', url: 'https://acento.com.do/ecologia/tribunal-impone-presentacion-periodica-e-impedimento-de-salida-a-acusado-de-danos-ambientales-en-monsenor-nouel-9735203.html' },
     { name: 'Acento: proceso por permiso falso para cortar pinos en Jarabacoa (2023)', url: 'https://acento.com.do/ecologia/medio-ambiente-valora-tribunal-enviara-a-prision-a-dos-hombres-que-cortaron-pinos-en-jarabacoa-9222034.html' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial núm. 10056 del 24 de agosto de 2000, Ley 64-00 (PDF del año 2000)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2000.pdf' },
+    { name: 'Presidencia de la República: permisología ambiental, categorías A, B, C y D (14 de enero de 2026)', url: 'https://presidencia.gob.do/noticias/permisologia-ambiental-avanza-hacia-un-modelo-moderno-y-eficiente-en-beneficio-de-la' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10056, 24 de agosto de 2000)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2000.pdf', fetched: '2026-12-23', edition: { es: 'texto original publicado en la Gaceta Oficial (tomo de 2000)', en: 'original text published in the Official Gazette (2000 volume)', de: 'Originaltext aus dem Amtsblatt (Band 2000)' }, ocr: false, page: 2872 },
 };

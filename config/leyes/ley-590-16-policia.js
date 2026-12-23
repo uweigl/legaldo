@@ -11,8 +11,9 @@ module.exports = {
   status: {
     code: 'vigente',
     note: {
-      es: 'Vigente. En julio de 2026 el Senado aprobó en segunda lectura una reforma a esta ley y la envió a la Cámara de Diputados; al revisar esta página no encontramos que se haya promulgado. Si se aprueba, algunos puntos pueden cambiar.',
-      en: 'In force. In July 2026 the Senate passed a reform of this law at second reading and sent it to the Chamber of Deputies; when this page was checked we found no sign it had been enacted. If it passes, some points may change.',
+      es: 'Vigente. En julio de 2026 el Senado aprobó en segunda lectura una reforma a esta ley y la envió a la Cámara de Diputados. No está entre las leyes promulgadas que lista la memoria 2025-2026 del Senado, y al 23 de diciembre de 2026 no encontramos que se haya promulgado. Por eso sigue valiendo la ley de 2016.',
+      en: 'In force. In July 2026 the Senate passed a reform of this law at second reading and sent it to the Chamber of Deputies. It is not among the enacted laws listed in the Senate’s 2025-2026 report, and as of 23 December 2026 we found no sign it had been enacted. So the 2016 law still applies.',
+      de: 'In Kraft. Im Juli 2026 billigte der Senat in zweiter Lesung eine Reform dieses Gesetzes und schickte sie an die Abgeordnetenkammer. Sie steht nicht unter den verkündeten Gesetzen im Bericht 2025-2026 des Senats, und bis zum 23. Dezember 2026 fanden wir keine Verkündung. Darum gilt weiter das Gesetz von 2016.',
     },
   },
   topic: 'derechos',
@@ -125,7 +126,8 @@ module.exports = {
     { name: 'Constitución de la República Dominicana 2024, artículo 40 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
     { name: 'Gaceta Oficial núm. 11221: Ley núm. 97-25, Código Procesal Penal (cita la Ley 590-16 del 15 de julio de 2016) (PDF)', url: 'https://www.consultoria.gov.do/uploads/1783546129810-806593837.pdf' },
     { name: 'Acento: Senado aprueba en segunda lectura reforma a la Ley Orgánica de la Policía Nacional (julio de 2026)', url: 'https://acento.com.do/actualidad/senado-aprueba-en-segunda-lectura-reforma-a-la-ley-organica-de-la-policia-nacional-9717209.html' },
+    { name: 'Senado de la República: Memoria legislativa 2025-2026 (reformas a las Leyes 33-18 y 590-16 y lista de leyes promulgadas) (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/c062d20a-d815-4eff-9f8b-1161fdc2aca6/content' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de Interior y Policía', url: 'https://mip.gob.do/wp-content/uploads/2026/02/Ley_590-16_Organica-de-la-Policia-Nacional.pdf', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso y promulgado, en copia escaneada del Congreso Nacional', en: 'text as passed by Congress and promulgated, in a scanned copy from the National Congress' }, ocr: true },
 };

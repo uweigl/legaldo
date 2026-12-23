@@ -124,13 +124,18 @@ module.exports = {
       q: { es: '¿Puedo cambiar la separación de bienes después de casado?', en: 'Can I change to separate property after marrying?' },
       a: { es: 'El contrato de bienes se firma ante notario antes de la boda, y el Código Civil dice que después de casados no se le puede hacer ningún cambio. La separación de bienes durante el matrimonio solo se logra ante un juez, en los casos que la ley permite.', en: 'The property agreement is signed before a notary before the wedding, and the Civil Code says no change may be made to it after marrying. Separation of property during the marriage can only be obtained before a judge, in the cases the law allows.' },
     },
+    {
+      q: { es: 'Vivimos juntos sin casarnos. ¿Lo que compramos es de los dos?', en: 'We live together without being married. Does what we buy belong to both?', de: 'Wir leben unverheiratet zusammen. Gehört das Gekaufte beiden?' },
+      a: { es: 'La comunidad de esta ley es para los casados. Pero la Constitución, en su artículo 55, dice que la unión estable entre un hombre y una mujer libres para casarse, que forman un hogar, también da derechos y deberes sobre los bienes, de acuerdo con la ley. Guarde los papeles y recibos de lo que compran juntos. Un abogado de Juris puede revisar su caso.', en: 'The community of property in this law is for married couples. But article 55 of the Constitution says that a stable union between a man and a woman free to marry, who form a home, also creates rights and duties over property, as the law provides. Keep the papers and receipts of what you buy together. A Juris lawyer can review your case.', de: 'Die Gütergemeinschaft dieses Gesetzes gilt für Verheiratete. Artikel 55 der Verfassung sagt aber, dass auch die feste Verbindung zwischen einem Mann und einer Frau, die heiraten dürften und einen Haushalt bilden, nach dem Gesetz Rechte und Pflichten am Vermögen schafft. Bewahren Sie Papiere und Quittungen gemeinsamer Käufe auf. Ein Anwalt oder eine Anwältin von Juris kann Ihren Fall prüfen.' },
+    },
   ],
   services: ['vivienda-familiar', 'regimen-matrimonial', 'proteccion-bienes-conyuge', 'particion-divorcio'],
   related: ['codigo-civil', 'ley-1306-bis-divorcio', 'ley-82-25-bien-de-familia', 'ley-108-05-registro-inmobiliario'],
   sources: [
+    { name: 'Consultoría Jurídica del Poder Ejecutivo: Constitución de la República Dominicana 2024, art. 55, numeral 5 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2001, núm. 10115 del 30 de noviembre de 2001, Ley 189-01 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf' },
     { name: 'Registro Inmobiliario: Código Civil de la República Dominicana, edición de agosto de 2007 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Codigos/Codigo_Civil_RD.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10115, 30 de noviembre de 2001)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf', fetched: '2026-12-20', edition: { es: 'texto publicado en la Gaceta Oficial (páginas 23–28 del número 10115; página 6780 del PDF del año)', en: 'text published in the Official Gazette (pages 23–28 of issue 10115; page 6780 of the year’s PDF)' }, ocr: false, page: 6780 },
 };

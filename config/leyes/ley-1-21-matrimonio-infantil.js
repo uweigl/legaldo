@@ -107,14 +107,18 @@ module.exports = {
       q: { es: '¿Se puede inscribir aquí un matrimonio de menores hecho en otro país?', en: 'Can a marriage of minors performed abroad be registered here?' },
       a: { es: 'Cuando uno o los dos esposos son dominicanos, la Ley 4-23 manda revisar la regla de la edad antes de transcribir el acta de un matrimonio hecho en el extranjero.', en: 'When one or both spouses are Dominican, Law 4-23 requires the age rule to be checked before transcribing the record of a marriage performed abroad.' },
     },
+    {
+      q: { es: '¿Quién puede oponerse a una boda?', en: 'Who can object to a wedding?', de: 'Wer kann einer Trauung widersprechen?' },
+      a: { es: 'Solo la persona que ya está casada con uno de los novios. Así lo dejó la Ley 1-21, y la Ley 4-23 lo repite en su artículo 168. Pero si uno de los novios es menor de 18 años no hace falta que nadie se oponga: el oficial tiene prohibido casarlos.', en: 'Only the person already married to one of the couple. Law 1-21 set it that way and Law 4-23 repeats it in article 168. But if one of them is under 18 nobody needs to object: the registrar is forbidden to marry them.', de: 'Nur die Person, die bereits mit einem der beiden verheiratet ist. So hat es die Ley 1-21 geregelt, und Artikel 168 der Ley 4-23 wiederholt es. Ist aber einer der beiden unter 18, muss niemand widersprechen: Der Standesbeamte darf sie nicht trauen.' },
+    },
   ],
   services: ['proteccion-menores', 'matrimonio-civil'],
   related: ['ley-4-23-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'codigo-civil', 'ley-659-actos-del-estado-civil'],
   sources: [
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley núm. 1-21, G. O. núm. 11004 del 12 de enero de 2021 (PDF)', url: 'https://www.consultoria.gov.do/api/document/3397698' },
-    { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, arts. 148 a 150 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
+    { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, arts. 148 a 150 y 168 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
     { name: 'Acento: Abinader promulga ley que prohíbe matrimonio infantil (enero de 2021)', url: 'https://acento.com.do/actualidad/abinader-promulga-ley-que-prohibe-matrimonio-infantil-y-crea-gabinete-de-la-mujer-8899544.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Consultoría Jurídica del Poder Ejecutivo (Gaceta Oficial No. 11004)', url: 'https://www.consultoria.gov.do/api/document/3397698', fetched: '2026-12-20', ocr: false },
 };

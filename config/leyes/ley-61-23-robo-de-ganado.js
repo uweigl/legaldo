@@ -36,6 +36,7 @@ module.exports = {
     { es: 'Para transportar ganado, lleve la autorización del dueño y los documentos de la autoridad.', en: 'To transport livestock, carry the owner’s authorisation and the documents from the authorities.' },
     { es: 'No borre, tape ni cambie la marca de un animal, ni marque uno ajeno sin permiso.', en: 'Do not erase, hide or change an animal’s brand, or brand someone else’s without permission.' },
     { es: 'Si le dieron ganado para criarlo, no lo use para otra cosa.', en: 'If you were given livestock to raise, do not use it for anything else.' },
+    { es: 'No mate, hiera ni envenene un animal ajeno, aunque se haya metido en su conuco.', en: 'Do not kill, hurt or poison someone else’s animal, even if it got into your plot.', de: 'Töten, verletzen oder vergiften Sie kein fremdes Tier, auch nicht, wenn es auf Ihr Feld gelaufen ist.' },
   ],
   parts: [
     {
@@ -112,6 +113,10 @@ module.exports = {
     { q: { es: '¿Qué pasa si compré un animal robado sin saberlo?', en: 'What if I bought a stolen animal without knowing?' }, a: { es: 'El delito castiga a quien compra sabiendo que es robado. Guarde el recibo, los datos del vendedor y los papeles del animal, y busque consejo de un abogado antes de declarar.', en: 'The crime punishes whoever buys knowing it is stolen. Keep the receipt, the seller’s details and the animal’s papers, and get a lawyer’s advice before making a statement.' } },
     { q: { es: '¿Qué necesito para transportar ganado?', en: 'What do I need to transport livestock?' }, a: { es: 'La autorización del dueño y los documentos de transporte que da la autoridad competente. Sin eso, la ley lo trata como abigeato.', en: 'The owner’s authorisation and the transport documents issued by the competent authority. Without them, the law treats it as abigeato.' } },
     { q: { es: '¿Me pagan la cerca que rompieron?', en: 'Will I be paid for the fence they broke?' }, a: { es: 'La ley obliga al condenado a pagar la reparación de cercas, linderos y otros resguardos dañados, además de devolver el animal o pagar su valor.', en: 'The law makes the convicted person pay to repair damaged fences, boundaries and other protection, as well as returning the animal or paying its value.' } },
+    {
+      q: { es: '¿Puedo matar un animal ajeno que se metió en mi conuco?', en: 'Can I kill someone else’s animal that got into my plot?', de: 'Darf ich ein fremdes Tier töten, das auf mein Feld gelaufen ist?' },
+      a: { es: 'No. Para la Ley 61-23, matar, dañar o envenenar ganado sin permiso del dueño también es abigeato, con uno a dos años de prisión en el caso simple. Tome fotos del daño, busque testigos y reclámele al dueño. Un abogado de Juris puede ayudarle a cobrar.', en: 'No. Under Law 61-23, killing, harming or poisoning livestock without the owner’s permission is abigeato too, with one to two years in prison in the simple case. Photograph the damage, find witnesses and claim from the owner. A Juris lawyer can help you recover the money.', de: 'Nein. Nach der Ley 61-23 ist es ebenfalls abigeato, Vieh ohne Erlaubnis des Eigentümers zu töten, zu verletzen oder zu vergiften; im einfachen Fall drohen ein bis zwei Jahre Gefängnis. Fotografieren Sie den Schaden, suchen Sie Zeugen und wenden Sie sich an den Eigentümer. Ein Juris-Anwalt kann Ihnen helfen, Ersatz zu bekommen.' },
+    },
   ],
   services: ['querella', 'victimas', 'agro', 'defensa-penal'],
   related: ['ley-248-12-proteccion-animal', 'ley-74-25-codigo-penal', 'ley-157-09-seguro-agropecuario', 'ley-6186-fomento-agricola'],

@@ -112,8 +112,11 @@ module.exports = {
     { n: '4', es: 'Cada dueño debe contribuir a los gastos de las cosas comunes; a falta de acuerdo, según el valor de su unidad. El porcentaje del reglamento solo se cambia por acuerdo de todos.', en: 'Each owner must contribute to common expenses; failing agreement, in proportion to the unit\'s value. The bylaws percentage can only change by unanimous agreement.' },
     { n: '6', es: 'Cada dueño puede vender, hipotecar o alquilar su unidad sin permiso de los demás.', en: 'Each owner may sell, mortgage or rent the unit without the others\' consent.' },
     { n: '9', es: 'Todos los dueños forman de pleno derecho un consorcio con personalidad jurídica, que actúa por medio de un administrador.', en: 'All owners automatically form an association with legal personality, acting through an administrator.' },
+    { n: '12', es: 'Las decisiones se toman por mayoría de votos de todos los interesados, en asamblea bien convocada. Para cambiar el reglamento hace falta una mayoría más grande, y para cambiar los votos de cada uno, el acuerdo de todos.', en: 'Decisions need a majority of the votes of all concerned, at a properly called meeting. Changing the bylaws needs a larger majority, and changing each owner’s votes needs everyone’s agreement.', de: 'Beschlüsse brauchen die Mehrheit der Stimmen aller Beteiligten in einer ordentlich einberufenen Versammlung. Die Ordnung zu ändern verlangt eine größere Mehrheit, die Stimmenzahl zu ändern die Zustimmung aller.' },
+    { n: '16', es: 'Si falta el administrador, cualquier dueño puede pagar las reparaciones necesarias de lo común y pedir que le devuelvan el dinero. Debe avisar antes a los demás y ninguno debe oponerse.', en: 'If there is no administrator, any owner may pay for necessary repairs to the common parts and be reimbursed. The others must be told first and none may object.', de: 'Fehlt der Verwalter, darf jeder Eigentümer nötige Reparaturen am Gemeinschaftseigentum bezahlen und Erstattung verlangen. Er muss die anderen vorher informieren, und niemand darf widersprechen.' },
     { n: '18', es: 'La cuota de cada dueño está garantizada con un privilegio sobre su unidad, con preferencia sobre todos los demás.', en: 'Each owner\'s share of common charges is secured by a privilege over the unit, ranking ahead of all others.' },
     { n: '21', es: 'Para registrar un condominio hay que registrar un reglamento con las unidades, los votos, los porcentajes de gastos, la paga del administrador y el destino de cada parte.', en: 'Registering a condominium requires registering bylaws listing the units, votes, expense percentages, administrator pay and the use of each part.' },
+    { n: '35', es: 'Cualquier dueño puede pedir en cualquier momento que le saquen la cuenta de su cuota. Si el administrador no convoca en 48 horas, ese dueño puede convocar la asamblea.', en: 'Any owner may ask at any time for their share of expenses to be worked out. If the administrator does not call the meeting within 48 hours, that owner may call it.', de: 'Jeder Eigentümer kann jederzeit die Abrechnung seines Anteils verlangen. Beruft der Verwalter die Versammlung nicht binnen 48 Stunden ein, darf er es selbst tun.' },
   ],
   faq: [
     {
@@ -136,6 +139,10 @@ module.exports = {
       q: { es: '¿Se pueden cambiar los porcentajes de la cuota?', en: 'Can the fee percentages be changed?' },
       a: { es: 'El porcentaje que fija el reglamento solo puede cambiarse con el acuerdo de todos los interesados, sin faltar ninguno.', en: 'The percentage set in the bylaws can only be changed with the agreement of every owner concerned.' },
     },
+    {
+      q: { es: '¿Cómo quitamos al administrador del condominio?', en: 'How do we remove the condominium administrator?', de: 'Wie setzen wir den Verwalter der Wohnanlage ab?' },
+      a: { es: 'Por el mismo camino por el que entró. Si lo nombró la asamblea, la asamblea lo quita por mayoría de votos. Si lo nombró el juez de paz, se le pide al juez, citando a los demás dueños para que opinen. Si la asamblea nombra un administrador, el que puso el juez sale de una vez. Convoque bien la reunión y deje todo escrito en el acta.', en: 'The same way they came in. If the owners’ meeting appointed them, the meeting removes them by majority vote. If the justice of the peace did, ask the judge, summoning the other owners to give their views. If the meeting names an administrator, the one placed by the judge is out at once. Call the meeting properly and put everything in the minutes.', de: 'Auf demselben Weg, auf dem er kam. Hat ihn die Versammlung bestellt, setzt sie ihn mit Stimmenmehrheit ab. War es der Friedensrichter, wenden Sie sich an ihn und laden die anderen Eigentümer zur Stellungnahme. Bestellt die Versammlung einen Verwalter, endet das Amt des gerichtlich bestellten sofort. Berufen Sie die Versammlung ordentlich ein und halten Sie alles im Protokoll fest.' },
+    },
   ],
   services: ['vecinos', 'administracion-condominio', 'condominio', 'modificacion-condominio', 'airbnb-condominio', 'filtraciones'],
   related: ['ley-108-05-registro-inmobiliario', 'ley-85-25-alquileres', 'codigo-civil', 'ley-18-88-impuesto-a-la-vivienda'],
@@ -143,7 +150,8 @@ module.exports = {
     { name: 'DGII: texto de la Ley 5038 sobre Condominios (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/5038.pdf' },
     { name: 'Registro Inmobiliario: Ley 108-05 de Registro Inmobiliario, arts. 100-102, 123 y 124 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_108-05.pdf' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 85-25 sobre Alquileres de Bienes Inmuebles y Desahucios, art. 24 (PDF)', url: 'https://consultoria.gov.do/api/document/3403704' },
+    { name: 'Registro Inmobiliario: Ley 5038 sobre Condominios, arts. 12 a 16 y 35 (PDF)', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_5038-1958.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Registro Inmobiliario', url: 'https://ri.gob.do/wp-content/uploads/Marco_Legal/Leyes/Ley_5038-1958.pdf', fetched: '2026-12-20', edition: { es: 'texto con las modificaciones de la Ley 108-05 de Registro Inmobiliario, según la edición del Registro Inmobiliario', en: 'text with the changes made by Law 108-05 on Land Registry, as published by the Registro Inmobiliario' }, ocr: false },
 };

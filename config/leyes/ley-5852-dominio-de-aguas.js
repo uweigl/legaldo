@@ -29,12 +29,15 @@ module.exports = {
     { es: 'En tiempo de sequía, el agua para la gente va primero que cualquier otro uso.', en: 'In a drought, water for people comes before any other use.' },
     { es: 'El agua es de todos: nadie la puede vender, embargar ni hacerse dueño de ella.', en: 'Water belongs to everyone: nobody can sell it, seize it or become its owner.' },
     { es: 'Si riega de un canal público, puede ser parte de su junta de regantes, que maneja el agua y cuida los canales.', en: 'If you irrigate from a public canal, you can be part of your irrigation board, which runs the water and looks after the canals.' },
+    { es: 'Si cría animales donde pasa un canal del Estado, puede usar esa agua para ellos sin pagar.', en: 'If you raise animals where a State canal runs, you may use that water for them free of charge.', de: 'Halten Sie Tiere dort, wo ein staatlicher Kanal verläuft, dürfen Sie das Wasser für sie kostenlos nutzen.' },
   ],
   duties: [
     { es: 'Para regar una finca, abrir un pozo de producción o cualquier uso mayor, usted necesita una autorización del Estado.', en: 'To irrigate a farm, open a production well or any bigger use, you need authorisation from the State.' },
     { es: 'No puede desviar ni represar el agua, ponerle motor ni dañar el cauce o las orillas sin permiso.', en: 'You cannot divert or dam the water, put a pump on it or damage the riverbed or banks without permission.' },
     { es: 'Debe dejar 30 metros sin sembrar a cada lado de ríos y arroyos, y alrededor de lagos y presas.', en: 'You must leave 30 metres unplanted on each side of rivers and streams, and around lakes and reservoirs.' },
     { es: 'No puede tirar basura ni escombros en los ríos, y las aguas sucias se tratan antes de echarlas.', en: 'You cannot dump rubbish or rubble in rivers, and dirty water must be treated before it is let out.' },
+    { es: 'No se bañe, no lave ropa ni bañe animales en un canal de riego: la ley lo prohíbe.', en: 'Do not bathe, wash clothes or wash animals in an irrigation canal: the law forbids it.', de: 'Baden Sie nicht in einem Bewässerungskanal und waschen Sie dort weder Wäsche noch Tiere: Das Gesetz verbietet es.' },
+    { es: 'La compuerta del canal solo la mueve el inspector de aguas. No la toque.', en: 'Only the water inspector may move the canal gate. Leave it alone.', de: 'Die Schleuse des Kanals darf nur der Wasserinspektor bewegen. Fassen Sie sie nicht an.' },
   ],
   parts: [
     {
@@ -79,6 +82,22 @@ module.exports = {
         en: 'It has been debated for years. Law 64-00 of 2000 already called for Law 5852 to be modernised, and several Water Law bills have gone through Congress. In mid-December 2026 final approval was still pending.\n\nMeanwhile Law 5852 remains in force with the changes made by Law 64-00. One more point for land buyers: Law 108-05 says titled land carries no hidden charges, except those arising from the water and mining laws. So before buying a farm with a canal or well, ask about the water rights.',
       },
     },
+    {
+      h: { es: 'Reglas de la vida con un canal de riego', en: 'Rules for living with an irrigation canal', de: 'Regeln für das Leben mit einem Bewässerungskanal' },
+      p: {
+        es: 'La Ley 5852 trae reglas de todos los días para quien riega.\n\nEl derecho de agua va pegado a la tierra: no se vende aparte. Y hay que renovar el permiso cada año, del 1 al 30 de noviembre. Si usted pasa dos años sin usar su cuota, se la pueden dar a otro.\n\nCada regante limpia sus canales y desagües. Al que no los tenga limpios no le sueltan agua hasta que cumpla.\n\nA los lados del canal hay una franja de hasta ocho metros. Ahí no se puede cercar, construir, sembrar ni poner letrinas. Los animales y vehículos solo cruzan por los pasos hechos para eso. Y en los distritos de riego no se pueden tener animales sueltos.',
+        en: 'Law 5852 has everyday rules for people who irrigate.\n\nThe water right is tied to the land: it is not sold separately. The permit must be renewed every year, from 1 to 30 November. If you go two years without using your share, it can be given to someone else.\n\nEach farmer cleans their own canals and drains. Those who do not get no water until they comply.\n\nAlong the canal there is a strip of up to eight metres. There you may not fence, build, plant or put latrines. Animals and vehicles cross only at the crossings made for that. And in irrigation districts animals may not roam loose.',
+        de: 'Die Ley 5852 enthält Alltagsregeln für alle, die bewässern.\n\nDas Wasserrecht gehört zum Land: Es wird nicht getrennt verkauft. Die Genehmigung muss jedes Jahr vom 1. bis 30. November erneuert werden. Nutzen Sie Ihren Anteil zwei Jahre lang nicht, kann ihn ein anderer bekommen.\n\nJeder reinigt seine eigenen Kanäle und Abflüsse. Wer das nicht tut, bekommt kein Wasser, bis er es erledigt.\n\nEntlang des Kanals gilt ein Streifen von bis zu acht Metern. Dort darf man nicht einzäunen, bauen, pflanzen oder Latrinen aufstellen. Tiere und Fahrzeuge überqueren den Kanal nur an den dafür gebauten Stellen. In Bewässerungsbezirken dürfen Tiere nicht frei laufen.',
+      },
+    },
+    {
+      h: { es: 'Si le roban el agua del canal', en: 'If someone steals water from the canal', de: 'Wenn jemand Wasser aus dem Kanal stiehlt' },
+      p: {
+        es: 'Coger más agua de la que toca es robo de agua, dice el artículo 85. El castigo es de seis días a dos años de cárcel, multa de 25 a 200 pesos, o las dos cosas. Los montos son los que escribió la ley en 1962.\n\nEl mismo castigo tiene quien ponga un dique en el canal o cambie el orden del riego. Si es un regante y lo repite, le pueden cortar el agua por un tiempo.\n\nEl primer paso es la junta: ella pone los turnos y resuelve los pleitos entre sus miembros. Si no se arregla ahí, el caso va al juzgado de paz, que esta ley nombra «Tribunal de Aguas». Lo puede llevar cualquier miembro o el inspector de aguas. Lo que decida se puede apelar ante el tribunal de primera instancia.',
+        en: 'Taking more water than your share is water theft, says article 85. The punishment is six days to two years in prison, a fine of 25 to 200 pesos, or both. Those are the amounts written in 1962.\n\nThe same applies to anyone who dams the canal or upsets the irrigation order. A farmer who does it again can have their water cut off for a time.\n\nThe first step is the board: it sets the turns and settles disputes among members. If that fails, the case goes to the justice of the peace, which this law names "Water Court". Any member or the water inspector may bring it. The decision can be appealed to the court of first instance.',
+        de: 'Mehr Wasser zu nehmen, als einem zusteht, ist Wasserdiebstahl, sagt Artikel 85. Die Strafe: sechs Tage bis zwei Jahre Gefängnis, 25 bis 200 Pesos Geldstrafe oder beides. So stehen die Beträge seit 1962 im Gesetz.\n\nDasselbe gilt für den, der den Kanal staut oder die Ordnung der Bewässerung stört. Wer selbst bewässert und es wiederholt, dem kann das Wasser eine Zeit lang gesperrt werden.\n\nDer erste Schritt ist die junta: Sie legt die Reihenfolge fest und schlichtet Streit unter den Mitgliedern. Hilft das nicht, geht der Fall an das Friedensgericht (juzgado de paz), das dieses Gesetz „Wassergericht“ nennt. Jedes Mitglied oder der Wasserinspektor kann es anrufen. Gegen die Entscheidung ist Berufung beim Gericht erster Instanz möglich.',
+      },
+    },
   ],
   story: {
     es: 'En Azua, don Felipe siembra ají y plátano con agua de un canal. Un verano, el vecino de arriba puso una bomba y empezó a desviar el agua hacia su finca, y a los de abajo no les llegaba nada en su turno. Don Felipe no fue a pelear: fue a la junta de regantes, que administra ese sistema de riego por acuerdo con el INDRHI. La junta citó a los dos y recordó que el agua es del Estado y que nadie puede desviarla por su cuenta. El vecino quitó la bomba y volvió a regar en su turno, y en la próxima reunión los dos llevaron café.',
@@ -101,6 +120,12 @@ module.exports = {
     en: 'At the irrigation board everybody agrees the water belongs to all. The fight starts when they have to decide whose turn comes first.',
   },
   articles: [
+    { n: '60', es: 'Los permisos para usar el agua se renuevan cada año, del 1 al 30 de noviembre.', en: 'Permits to use water are renewed every year, from 1 to 30 November.', de: 'Die Genehmigungen zur Wassernutzung werden jedes Jahr vom 1. bis 30. November erneuert.' },
+    { n: '62', es: 'Los criadores con animales donde haya canales del Estado pueden usar esa agua para ellos sin pagar tasas.', en: 'Livestock farmers where there are State canals may use that water for their animals free of fees.', de: 'Viehhalter an staatlichen Kanälen dürfen das Wasser für ihre Tiere gebührenfrei nutzen.' },
+    { n: '77', es: 'Prohíbe bañarse, lavar ropa o bañar animales en los canales de riego, públicos o privados.', en: 'Bans bathing, washing clothes or washing animals in irrigation canals, public or private.', de: 'Verbietet, in öffentlichen oder privaten Bewässerungskanälen zu baden oder Wäsche oder Tiere zu waschen.' },
+    { n: '85', es: 'Robo de agua del canal: de seis días a dos años de prisión, multa de 25 a 200 pesos, o ambas.', en: 'Theft of canal water: six days to two years in prison, a fine of 25 to 200 pesos, or both.', de: 'Diebstahl von Kanalwasser: sechs Tage bis zwei Jahre Gefängnis, 25 bis 200 Pesos Geldstrafe oder beides.' },
+    { n: '109', es: 'Los juzgados de paz son los Tribunales de Aguas: deciden los asuntos de esta ley.', en: 'Justices of the peace act as Water Courts: they decide matters under this law.', de: 'Die Friedensgerichte sind die Wassergerichte: Sie entscheiden über Fälle nach diesem Gesetz.' },
+    { n: '118', es: 'El agua de fuentes públicas no se vende, salvo junto con la tierra a la que pertenece el derecho.', en: 'Water from public sources is not sold, except together with the land the right belongs to.', de: 'Wasser aus öffentlichen Quellen wird nicht verkauft, außer zusammen mit dem Land, zu dem das Recht gehört.' },
     { n: '126', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: todas las aguas del país son del Estado; no hay propiedad privada del agua ni derechos adquiridos sobre ella.', en: 'Law 64-00: all waters of the country belong to the State; there is no private ownership of water nor acquired rights over it.' },
     { n: '127', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: toda persona puede usar el agua para sus necesidades vitales, las de su familia y sus animales, sin perjudicar a otros ni desviar, represar o dañar el cauce.', en: 'Law 64-00: everyone may use water for their basic needs and those of their family and animals, without harming others or diverting, damming or damaging the riverbed.' },
     { n: '129', ley: 'ley-64-00-medio-ambiente', es: 'Ley 64-00: franja de protección obligatoria de 30 metros en ambas orillas de ríos y arroyos y alrededor de lagos, lagunas y embalses.', en: 'Law 64-00: mandatory 30-metre protection strip on both banks of rivers and streams and around lakes, lagoons and reservoirs.' },
@@ -127,6 +152,10 @@ module.exports = {
       q: { es: '¿Si el río pasa por mi terreno, el agua es mía?', en: 'If the river crosses my land, is the water mine?' },
       a: { es: 'No. La Constitución dice que los ríos pertenecen al dominio público, y la Ley 64-00 que no existe propiedad privada del agua. Usted puede usarla para lo básico y, para más, necesita autorización.', en: 'No. The Constitution says rivers are public domain, and Law 64-00 that there is no private ownership of water. You may use it for basic needs and need permission for more.' },
     },
+    {
+      q: { es: '¿A quién reclamo si otro me coge el agua del canal?', en: 'Who do I complain to if someone takes my canal water?', de: 'An wen wende ich mich, wenn mir jemand das Kanalwasser nimmt?' },
+      a: { es: 'Primero a la junta de regantes, que pone los turnos. Si no se arregla, el juzgado de paz de su municipio decide el caso. La ley llama a eso robo de agua y lo castiga con cárcel o multa.', en: 'First to the irrigation board, which sets the turns. If it is not solved, the justice of the peace in your municipality decides. The law calls it water theft and punishes it with prison or a fine.', de: 'Zuerst an die junta de regantes, die die Reihenfolge festlegt. Hilft das nicht, entscheidet das Friedensgericht (juzgado de paz) Ihrer Gemeinde. Das Gesetz nennt das Wasserdiebstahl und bestraft es mit Gefängnis oder Geldstrafe.' },
+    },
   ],
   services: ['agro', 'ambiental', 'servidumbre', 'due-diligence-terreno'],
   related: ['ley-64-00-medio-ambiente', 'ley-5879-reforma-agraria', 'ley-108-05-registro-inmobiliario', 'constitucion-dominicana', 'ley-202-04-areas-protegidas'],
@@ -139,7 +168,8 @@ module.exports = {
     { name: 'Acento: RD AGUA y la Ley de Aguas pendiente (15 de diciembre de 2026)', url: 'https://acento.com.do/opinion/rd-agua-un-billon-de-pesos-para-garantizar-el-futuro-hidrico-de-la-nacion-9807919.html' },
     { name: 'Acento: concesiones y derechos de uso de aguas bajo la Ley 5852 (2023)', url: 'https://acento.com.do/opinion/derechos-de-uso-y-aprovechamiento-de-aguas-fabulas-mitos-y-leyendas-urbanas-9171860.html' },
     { name: 'Acento: tarifas de riego y la Ley 5852 (septiembre de 2026)', url: 'https://acento.com.do/opinion/mercantilizacion-y-desposesion-hidrica-en-la-republica-dominicana-9758304.html' },
+    { name: 'Biblioteca del Congreso Nacional: Ley núm. 5852 sobre Dominio de Aguas Terrestres y Distribución de Aguas Públicas (Colección de Leyes de 1962, páginas 172 a 206, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1962)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1962_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1962 (páginas 172–206 del tomo), sin las modificaciones posteriores', en: 'original 1962 text (pages 172–206 of the volume), without later changes' }, ocr: true, page: 175 },
 };

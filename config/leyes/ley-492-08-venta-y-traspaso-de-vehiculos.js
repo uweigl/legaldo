@@ -114,7 +114,7 @@ module.exports = {
     },
     {
       q: { es: '¿Cuánto cuesta el traspaso de un vehículo?', en: 'How much does a vehicle transfer cost?' },
-      a: { es: 'El impuesto es el 2% del valor del vehículo, según la DGII. Aparte están la impresión de la matrícula y los gastos del notario. Si se pasa de los 90 días laborables, se suman recargos.', en: 'The tax is 2% of the vehicle’s value, according to the DGII. The printing of the registration and the notary’s costs are extra. After 90 working days, surcharges are added.' },
+      a: { es: 'El impuesto es el 2% del valor del vehículo, según la DGII. Aparte están la impresión de la matrícula y los gastos del notario. Si se pasa de los 90 días laborables, se suman recargos. La Ley 30-26 baja desde 2027 el impuesto de traspaso de los inmuebles, no el de los vehículos.', en: 'The tax is 2% of the vehicle’s value, according to the DGII. The printing of the registration and the notary’s costs are extra. After 90 working days, surcharges are added. Law 30-26 lowers the transfer tax on real estate from 2027, not the one on vehicles.', de: 'Die Steuer beträgt laut DGII 2 % des Fahrzeugwerts. Dazu kommen der Druck des Fahrzeugscheins und die Notarkosten. Nach 90 Werktagen kommen Zuschläge hinzu. Die Ley 30-26 senkt ab 2027 die Steuer auf Übertragungen von Immobilien, nicht die von Fahrzeugen.' },
     },
     {
       q: { es: '¿Qué pasa si choca un carro que ya vendí?', en: 'What happens if a car I already sold crashes?' },
@@ -128,9 +128,13 @@ module.exports = {
       q: { es: '¿Quién hace el traspaso, quien vende o quien compra?', en: 'Who does the transfer, the seller or the buyer?' },
       a: { es: 'El traspaso le conviene a quien compra, para tener la matrícula a su nombre. Quien vende hace el descargo, para dejar constancia de que ya no tiene el vehículo.', en: 'The transfer is in the buyer’s interest, to have the registration in their name. The seller does the descargo, to put on record that they no longer have the vehicle.' },
     },
+    {
+      q: { es: '¿Se puede traspasar un vehículo si hay multas de tránsito sin pagar?', en: 'Can a vehicle be transferred if there are unpaid traffic fines?', de: 'Kann man ein Fahrzeug umschreiben, wenn Verkehrsstrafen offen sind?' },
+      a: { es: 'No. Según la Ley 63-17 de Tránsito, quien tiene una multa sin pagar no puede hacer un traspaso. Y la DGII rechaza el traspaso si quien compra tiene multas pendientes. Revisen los dos antes de firmar.', en: 'No. Under Traffic Law 63-17, anyone with an unpaid fine cannot make a transfer. And the DGII rejects the transfer if the buyer has fines pending. Both of you should check before signing.', de: 'Nein. Nach dem Verkehrsgesetz, der Ley 63-17, kann niemand mit einer offenen Strafe ein Fahrzeug umschreiben. Und die DGII lehnt die Umschreibung ab, wenn der Käufer offene Strafen hat. Prüfen Sie das beide vor der Unterschrift.' },
+    },
   ],
   services: ['vehiculo', 'vehiculo-tramites', 'accidente-transito'],
-  related: ['ley-63-17-movilidad-y-transito', 'ley-45-20-garantias-mobiliarias', 'ley-146-02-seguros-y-fianzas'],
+  related: ['ley-63-17-movilidad-y-transito', 'ley-103-13-vehiculos-electricos-e-hibridos', 'ley-45-20-garantias-mobiliarias', 'ley-146-02-seguros-y-fianzas'],
   sources: [
     { name: 'Ley núm. 492-08, texto publicado por la DGII', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/492-08.pdf' },
     { name: 'DGII, guía del servicio 28: Descargo de vehículos o motocicletas', url: 'https://dgii.gov.do/servicios/Documents/Veh%C3%ADculos%20de%20motor/TRA-VHM-Descargo-Vehiculo-Motocicleta.pdf' },
@@ -138,6 +142,8 @@ module.exports = {
     { name: 'DGII, consulta técnica del 15 de octubre de 2025 sobre descargo de vehículos', url: 'https://dgii.gov.do/legislacion/consultas/Consultas%20Tecnicas%202025/Octubre/Consulta%204-Descargo%20Vehiculo%20de%20Motor.pdf' },
     { name: 'DGII, Norma General 03-25 sobre traspasos y endosos de vehículos', url: 'https://www.dgii.gov.do/legislacion/normasGenerales/Documents/NG%20sobre%20Veh%C3%ADculos%20de%20Motor/Norma03-25.pdf' },
     { name: 'Decreto núm. 420-23, Reglamento del Registro Nacional de Vehículos de Motor', url: 'https://www.dgii.gov.do/legislacion/decretos/Documents/2023/Decreto420-23.pdf' },
+    { name: 'Ley núm. 63-17 de Tránsito, artículos 184 al 188 y 281, texto publicado por la DGII', url: 'https://www.dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/63-17.pdf' },
+    { name: 'Presidencia de la República: Ley núm. 30-26, artículo 59 (PDF)', url: 'https://presidencia.gob.do/sites/default/files/laws/2026-06/Ley%2030-26.pdf' },
   ],
   checked: '2026-12-23',
   fulltext: {

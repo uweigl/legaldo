@@ -99,11 +99,14 @@ module.exports = {
     en: 'Don Cirilo explained to his mule that the law gives it one day of rest a week. Since then the mule stops dead every Sunday, and nobody knows who taught it the calendar.',
   },
   articles: [
+    { n: '11', es: 'Obliga a la policía y a los ayuntamientos a recoger a los animales enfermos, perdidos, abandonados o maltratados y llevarlos a un albergue.', en: 'Requires the police and town councils to pick up sick, lost, abandoned or mistreated animals and take them to a shelter.', de: 'Verpflichtet Polizei und Gemeinden, kranke, verlorene, ausgesetzte oder misshandelte Tiere aufzunehmen und in ein Tierheim zu bringen.' },
     { n: '23', es: 'La carga no puede pasar de un tercio del peso del animal.', en: 'The load may not exceed one third of the animal\'s weight.' },
     { n: '26', es: 'Los animales de trabajo deben recibir comida y agua por lo menos cada 5 horas.', en: 'Working animals must get food and water at least every 5 hours.' },
     { n: '27', es: 'Un día de descanso a la semana y sombra para los animales de trabajo.', en: 'One day of rest a week and shade for working animals.' },
     { n: '30', es: 'Prohíbe en las ciudades los carretones de tracción animal para vender alimentos o cargar.', en: 'Bans animal-drawn carts for selling food or hauling in cities.' },
+    { n: '50', es: 'Un animal doméstico solo se puede sacrificar por enfermedad, incapacidad física o vejez, con certificado de un veterinario y sin hacerlo sufrir.', en: 'A domestic animal may be put down only for illness, physical incapacity or old age, with a vet\'s certificate and without suffering.', de: 'Ein Haustier darf nur wegen Krankheit, körperlicher Einschränkung oder Alter getötet werden, mit tierärztlicher Bescheinigung und ohne Leiden.' },
     { n: '58', es: 'Prohíbe los circos con animales.', en: 'Bans circuses with animals.' },
+    { n: '61', es: 'Lista de lo que es crueldad: abandonar, envenenar, mutilar, atropellar a propósito, o amarrar y encerrar a un animal de forma que sufra.', en: 'Lists what counts as cruelty: abandoning, poisoning, mutilating, running over on purpose, or tying up and locking in an animal so that it suffers.', de: 'Liste der Grausamkeiten: aussetzen, vergiften, verstümmeln, absichtlich überfahren oder ein Tier so anbinden oder einsperren, dass es leidet.' },
     { n: '64', es: 'Negligencia: de 1 a 3 meses de prisión y de 5 a 10 salarios mínimos.', en: 'Neglect: 1 to 3 months in prison and 5 to 10 minimum wages.' },
     { n: '65', es: 'Maltrato: de 3 a 6 meses de prisión y de 10 a 20 salarios mínimos.', en: 'Mistreatment: 3 to 6 months in prison and 10 to 20 minimum wages.' },
     { n: '66', es: 'Crueldad: de 6 meses a 1 año de prisión y de 25 a 50 salarios mínimos.', en: 'Cruelty: 6 months to 1 year in prison and 25 to 50 minimum wages.' },
@@ -126,6 +129,14 @@ module.exports = {
       q: { es: '¿Quién puede denunciar el maltrato animal?', en: 'Who can report animal abuse?' },
       a: { es: 'Cualquier persona. La ley dice que todos tienen el deber de denunciar la crueldad, y que todo ciudadano puede exigir a las autoridades que cumplan la ley.', en: 'Anyone. The law says everyone has a duty to report cruelty, and that any citizen can demand that the authorities comply with the law.' },
     },
+    {
+      q: { es: '¿Quién recoge a un perro abandonado o enfermo en la calle?', en: 'Who picks up an abandoned or sick dog in the street?', de: 'Wer nimmt einen ausgesetzten oder kranken Hund auf der Straße auf?' },
+      a: { es: 'Las autoridades. El artículo 11 obliga a la policía y a los ayuntamientos a recoger a los animales enfermos, perdidos, abandonados o maltratados, llevarlos a un albergue y cuidarlos. El artículo 12 manda a Salud Pública y a los ayuntamientos a tener albergues. Las asociaciones protectoras y cualquier persona también pueden recogerlos y protegerlos.', en: 'The authorities. Article 11 requires the police and the town councils to pick up sick, lost, abandoned or mistreated animals, take them to a shelter and care for them. Article 12 orders Public Health and the town councils to have shelters. Animal welfare groups and any person may also pick them up and protect them.', de: 'Die Behörden. Artikel 11 verpflichtet Polizei und Gemeinden, kranke, verlorene, ausgesetzte oder misshandelte Tiere aufzunehmen, in ein Tierheim zu bringen und zu versorgen. Artikel 12 verlangt von Gesundheitsministerium und Gemeinden, Tierheime einzurichten. Auch Tierschutzvereine und jede andere Person dürfen sie aufnehmen und schützen.' },
+    },
+    {
+      q: { es: '¿Es ilegal tener un perro amarrado o encerrado?', en: 'Is it illegal to keep a dog tied up or locked in?', de: 'Ist es verboten, einen Hund anzuketten oder einzusperren?' },
+      a: { es: 'Puede serlo. El artículo 61 llama crueldad a encerrar, amarrar o encadenar a un animal sin necesidad, de un modo que lo haga sufrir, o en un lugar sin aire, luz, espacio o protección del calor, el frío y la lluvia. La pena por crueldad es de 6 meses a 1 año de prisión y de 25 a 50 salarios mínimos.', en: 'It can be. Article 61 calls it cruelty to lock up, tie or chain an animal needlessly, in a way that makes it suffer, or in a place without air, light, space or protection from heat, cold and rain. The penalty for cruelty is 6 months to 1 year in prison and 25 to 50 minimum wages.', de: 'Es kann verboten sein. Artikel 61 nennt es Grausamkeit, ein Tier unnötig einzusperren, anzubinden oder anzuketten, so dass es leidet, oder an einem Ort ohne Luft, Licht, Platz oder Schutz vor Hitze, Kälte und Regen. Auf Grausamkeit stehen 6 Monate bis 1 Jahr Haft und 25 bis 50 Mindestlöhne.' },
+    },
   ],
   services: ['querella', 'vecinos', 'ambiental-litigio', 'animales-mascotas'],
   related: ['ley-64-00-medio-ambiente', 'ley-176-07-municipios', 'ley-4990-sanidad-vegetal', 'ley-74-25-codigo-penal'],
@@ -133,6 +144,6 @@ module.exports = {
     { name: 'Senado de la República: Ley sobre Protección Animal y Tenencia Responsable, texto final aprobado en julio de 2012 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/71e89ee7-00c9-40a8-97d9-9d646a03f5ca/download' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 248-12 del 9 de agosto de 2012 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/71e89ee7-00c9-40a8-97d9-9d646a03f5ca/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso, según el archivo del Senado (sin la promulgación)', en: 'text as passed by Congress, from the Senate archive (without the promulgation)' }, ocr: false },
 };

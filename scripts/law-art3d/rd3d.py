@@ -148,7 +148,7 @@ FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 def font(kind='serif', px=60):
     """serif, serifb (bold), serifi (italic), sans, sansi: the site's own fonts"""
     from PIL import ImageFont
-    fs = sorted(os.listdir(FD)); pick = {'serif': 'caslon.*(400|regular)', 'serifb': 'caslon.*(700|bold)', 'serifi': 'caslon.*ital', 'sans': 'sans(?!.*ital)', 'sansi': 'sans.*ital'}[kind]; import re
+    fs = sorted(f for f in os.listdir(FD) if f.endswith('.ttf')); pick = {'serif': 'caslon.*(400|regular)', 'serifb': 'caslon.*(700|bold)', 'serifi': 'caslon.*ital', 'sans': 'sans(?!.*ital)', 'sansi': 'sans.*ital'}[kind]; import re
     f = next((x for x in fs if re.search(pick, x, re.I)), fs[0]); F = ImageFont.truetype(os.path.join(FD, f), px); 
     if kind == 'sans':
         try: F.set_variation_by_axes([700])

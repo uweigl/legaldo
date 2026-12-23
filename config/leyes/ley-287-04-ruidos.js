@@ -123,6 +123,10 @@ module.exports = {
       q: { es: '¿Puede el ayuntamiento permitir más ruido en una fiesta del pueblo?', en: 'Can the town hall allow more noise at a town festival?' },
       a: { es: 'Sí. Los ayuntamientos pueden fijar zonas de tolerancia al ruido para actividades especiales, con una certificación de no objeción de Medio Ambiente. En las actividades de los partidos, el ruido lo regula la Junta Central Electoral.', en: 'Yes. Town halls can set noise tolerance zones for special events, with a no-objection certificate from the Environment authorities. At party political events, noise is regulated by the Central Electoral Board.' },
     },
+    {
+      q: { es: '¿Un negocio ruidoso tiene que aislar el sonido?', en: 'Must a noisy business soundproof its premises?', de: 'Muss ein lauter Betrieb den Schall dämmen?' },
+      a: { es: 'Sí. El artículo 6 obliga a toda persona o empresa que por su actividad o sus equipos produce ruido permanente a poner aislamiento acústico, o sea, algo que no deje salir el sonido. Y si el ruido le molesta, el artículo 4 le permite pedirle a la autoridad que lo pare y también acudir a los tribunales.', en: 'Yes. Article 6 requires any person or company whose activity or equipment makes constant noise to install sound insulation, meaning something that keeps the sound in. And if the noise disturbs you, article 4 lets you ask the authority to stop it and also go to court.', de: 'Ja. Artikel 6 verpflichtet jede Person oder Firma, deren Tätigkeit oder Geräte ständig Lärm machen, zu einer Schalldämmung, also zu etwas, das den Schall drinnen hält. Und stört Sie der Lärm, können Sie nach Artikel 4 die Behörde bitten, ihn zu stoppen, und auch vor Gericht gehen.' },
+    },
   ],
   services: ['vecinos', 'querella', 'ambiental-litigio', 'cumplimiento-ambiental'],
   related: ['ley-64-00-medio-ambiente', 'ley-176-07-municipios', 'ley-63-17-movilidad-y-transito', 'ley-5038-condominios'],
@@ -130,7 +134,9 @@ module.exports = {
     { name: 'Senado de la República: Expediente 248, Ley núm. 287-04 sobre ruidos nocivos y molestos, texto aprobado y comunicación de promulgación (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/24da2606-4537-4d42-9323-40a764d8213e/download' },
     { name: 'Senado de la República: Ley que modifica la Ley núm. 287-04 (Ley 90-19), texto aprobado por ambas cámaras en marzo de 2019 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/2d7b54bf-352a-430c-a693-594c5bba6da8/download' },
     { name: 'Consultoría Jurídica del Poder Ejecutivo: Ley 74-25, Código Penal, que cita la Ley 90-19 del 8 de abril de 2019 (PDF)', url: 'https://www.consultoria.gov.do/uploads/1786715550029-89900852-b31a-4c39-886b-346f6607120e.pdf' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial, Ley 287-04 (PDF del año 2004)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2004.pdf' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial núm. 10939 del 15 de abril de 2019, Ley 90-19 (PDF del año 2019)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2019.pdf' },
   ],
-  checked: '2026-12-20',
-  fulltext: { name: 'Senado de la República (Memoria Histórica)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/24da2606-4537-4d42-9323-40a764d8213e/download', fetched: '2026-12-20', edition: { es: 'texto aprobado por el Congreso Nacional (expediente del Senado), sin las modificaciones de la Ley 90-19', en: 'text as approved by Congress (Senate file), without the changes made by Law 90-19' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial, tomo de 2004)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2004.pdf', fetched: '2026-12-23', edition: { es: 'texto original de 2004, sin las modificaciones de la Ley 90-19', en: 'original 2004 text, without the changes made by Law 90-19', de: 'Originaltext von 2004, ohne die Änderungen durch das Gesetz 90-19' }, ocr: false, page: 6843 },
 };

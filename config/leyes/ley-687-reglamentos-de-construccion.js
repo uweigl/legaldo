@@ -8,7 +8,7 @@ module.exports = {
   short: { es: 'Ley de Reglamentos Técnicos de Construcción (seguridad de las obras)', en: 'Building Technical Regulations Law (construction safety)', de: 'Gesetz über technische Bauvorschriften (Bausicherheit)' },
   official: 'Ley núm. 687 que crea un sistema de elaboración de reglamentos técnicos para la preparación y ejecución de proyectos y obras relativos a la ingeniería, la arquitectura y ramas afines',
   date: '1982-07-27',
-  gaceta: null,
+  gaceta: 'G. O. núm. 9593',
   status: {
     code: 'modificada',
     note: {
@@ -124,6 +124,10 @@ module.exports = {
       q: { es: '¿Me pueden demoler la casa por no cumplir?', en: 'Can my house be demolished for not complying?' },
       a: { es: 'Solo un tribunal puede ordenarlo, cuando la obra fue clausurada y no se puede corregir o el dueño no hizo las correcciones a tiempo. El dueño tiene entonces 30 días desde la sentencia definitiva; si no lo hace, el Estado demuele a su costa.', en: 'Only a court may order it, when the works were closed and cannot be corrected or the owner did not correct them in time. The owner then has 30 days from the final judgment; otherwise the State demolishes at the owner\'s cost.' },
     },
+    {
+      q: { es: '¿Dónde denuncio una obra peligrosa: en Obras Públicas o en el MIVHED?', en: 'Where do I report a dangerous building site: Public Works or the MIVHED?', de: 'Wo melde ich eine gefährliche Baustelle: beim Bauministerium (Obras Públicas) oder beim MIVHED?' },
+      a: { es: 'Si es una casa o un edificio, en el MIVHED. La Ley 687 habla de Obras Públicas, pero en 2021 la Ley 160-21 le pasó al MIVHED el trabajo de la Dirección General de Edificaciones. Hoy el MIVHED inspecciona esas obras e investiga las denuncias por violar las normas. Obras Públicas sigue con sus propias obras, como carreteras y puentes. Lleve fotos y la dirección exacta.', en: 'For a house or a building, the MIVHED. Law 687 speaks of Public Works, but in 2021 Law 160-21 passed the work of the General Directorate of Buildings to the MIVHED. Today the MIVHED inspects those works and looks into reports of broken rules. Public Works keeps its own works, such as roads and bridges. Take photos and the exact address.', de: 'Bei einem Haus oder Gebäude: beim MIVHED. Die Ley 687 spricht von Obras Públicas, aber 2021 übertrug die Ley 160-21 die Arbeit der Generaldirektion für Gebäude dem MIVHED. Heute kontrolliert das MIVHED diese Bauten und geht Anzeigen wegen Regelverstößen nach. Obras Públicas behält die eigenen Bauten, etwa Straßen und Brücken. Nehmen Sie Fotos und die genaue Adresse mit.' },
+    },
   ],
   services: ['obra-paralizada', 'obra-vecina', 'construccion-defectuosa', 'licencia-construccion'],
   related: ['ley-160-21-vivienda', 'ley-675-urbanizacion-y-ornato', 'ley-368-22-ordenamiento-territorial', 'ley-5038-condominios'],
@@ -133,6 +137,6 @@ module.exports = {
     { name: 'Senado de la República, Memoria Histórica: expediente de la Ley 160-21 con el texto aprobado por ambas cámaras (artículos 37, 78, 83 y 102; PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/224465d4-fb8f-410e-bf35-ac33c7a7607d/download' },
     { name: 'Acento: MIVHED y SINEDOM capacitan profesionales sobre el nuevo Código de Construcción (4 de agosto de 2026)', url: 'https://acento.com.do/actualidad/mivhed-y-sinedom-capacitan-a-cerca-de-200-profesionales-en-santiago-sobre-el-nuevo-codigo-de-construccion-de-la-republica-dominicana-9731004.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1982)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1982_Tomo1_3.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1982 (páginas 225–240 del tomo), sin las modificaciones posteriores', en: 'original 1982 text (pages 225–240 of the volume), without later changes' }, ocr: true, page: 231 },
 };

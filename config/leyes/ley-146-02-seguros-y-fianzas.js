@@ -8,7 +8,14 @@ module.exports = {
   official: 'Ley núm. 146-02 sobre Seguros y Fianzas de la República Dominicana',
   date: '2002-09-09',
   gaceta: null,
-  status: { code: 'vigente', note: null },
+  status: {
+    code: 'vigente',
+    note: {
+      es: 'Sigue vigente. La Superintendencia de Seguros trabaja en un proyecto para cambiarla: en 2022, el Decreto 226-22 creó una comisión para escribirlo.',
+      en: 'Still in force. The Superintendency of Insurance is working on a bill to change it: in 2022, Decree 226-22 created a commission to draft it.',
+      de: 'Weiterhin in Kraft. Die Versicherungsaufsicht arbeitet an einem Entwurf zur Änderung: 2022 setzte das Dekret 226-22 dafür eine Kommission ein.',
+    },
+  },
   topic: 'dinero',
   summary: {
     es: 'La Ley 146-02 de Seguros y Fianzas explicada fácil: el seguro de ley del vehículo, qué cubre, cómo reclamar y la Superintendencia de Seguros.',
@@ -76,10 +83,11 @@ module.exports = {
       },
     },
     {
-      h: { es: 'Si el caso llega a los tribunales', en: 'If the case goes to court' },
+      h: { es: 'Si el caso llega a los tribunales', en: 'If the case goes to court', de: 'Wenn der Fall vor Gericht kommt' },
       p: {
-        es: 'Cuando un tribunal condena al conductor a pagar daños y hace la sentencia oponible a la aseguradora (es decir, que la aseguradora también queda obligada), la Ley 63-17 dice que la víctima cobra primero el monto de la póliza, hasta su límite. Si la póliza no alcanza para todo, reclama el resto por las vías que la ley indica, como la garantía que haya prestado el conductor.\n\nPor eso importa saber el límite de su póliza: si causa un daño mayor, lo que falte puede salir de su bolsillo.',
-        en: 'When a court orders the driver to pay damages and makes the judgment enforceable against the insurer (meaning the insurer is bound too), Law 63-17 says the victim first collects the policy amount, up to its limit. If the policy does not cover everything, the rest is claimed through the means the law sets, such as the bond the driver posted.\n\nThat is why your policy limit matters: if you cause greater damage, what is missing may come out of your own pocket.',
+        es: 'El juez no condena directo a la aseguradora. Condena al conductor o al dueño, y dice que la sentencia es "oponible" a la aseguradora: ella paga hasta el límite de la póliza. Así lo manda el artículo 133 de esta ley.\n\nPero hay una condición. A la aseguradora hay que llamarla al caso con un acto de alguacil, y la sentencia tiene que ser definitiva. Si nadie la llamó, no está obligada a pagar con la póliza. Ese paso se le olvida a mucha gente.\n\nLa Ley 63-17 dice que la víctima cobra primero el monto de la póliza. Si no alcanza, el resto se le reclama al responsable. Por eso importa saber el límite de su póliza.',
+        en: 'The judge does not order the insurer to pay directly. The judge rules against the driver or the owner and says the judgment is "oponible" to the insurer: it pays up to the policy limit. Article 133 of this law says so.\n\nBut there is a condition. The insurer must be called into the case by a bailiff’s notice, and the judgment must be final. If nobody called it, it does not have to pay under the policy. Many people forget that step.\n\nLaw 63-17 says the victim first collects the policy amount. If it is not enough, the rest is claimed from the person responsible. That is why your policy limit matters.',
+        de: 'Das Gericht verurteilt den Versicherer nicht direkt. Es verurteilt den Fahrer oder Eigentümer und erklärt das Urteil für "oponible" gegenüber dem Versicherer: Er zahlt bis zur Grenze der Police. So verlangt es Artikel 133 dieses Gesetzes.\n\nEs gibt aber eine Bedingung. Der Versicherer muss durch einen Gerichtsvollzieher in das Verfahren geladen werden, und das Urteil muss endgültig sein. Wurde er nicht geladen, muss er aus der Police nicht zahlen. Diesen Schritt vergessen viele.\n\nLaut Ley 63-17 erhält das Opfer zuerst den Betrag der Police. Reicht er nicht, wird der Rest vom Verantwortlichen gefordert. Deshalb ist die Grenze Ihrer Police wichtig.',
       },
     },
   ],
@@ -90,6 +98,8 @@ module.exports = {
   history: [
     { year: '2002', es: 'El 9 de septiembre de 2002 se promulga la Ley 146-02, que regula los seguros, los reaseguros, las fianzas y a las compañías que los venden.', en: 'On 9 September 2002 Law 146-02 is enacted, regulating insurance, reinsurance, bonds and the companies that sell them.' },
     { year: '2017', es: 'La Ley 63-17 de tránsito exige que todo vehículo, motor incluido, tenga seguro con una compañía autorizada.', en: 'Traffic Law 63-17 requires every vehicle, motorbikes included, to be insured with an authorised company.' },
+    { year: '2022', es: 'El Decreto 226-22, del 3 de mayo, crea una comisión para escribir un proyecto que ponga al día la Ley 146-02.', en: 'Decree 226-22, of 3 May, creates a commission to draft a bill updating Law 146-02.', de: 'Das Dekret 226-22 vom 3. Mai setzt eine Kommission ein, die einen Entwurf zur Aktualisierung der Ley 146-02 schreiben soll.' },
+    { year: '2025', es: 'La Superintendencia de Seguros abre una consulta pública para subir los límites del seguro de ley, porque los montos tenían más de 20 años.', en: 'The Superintendency of Insurance opens a public consultation to raise the limits of compulsory insurance, because the amounts were over 20 years old.', de: 'Die Versicherungsaufsicht eröffnet eine öffentliche Anhörung, um die Grenzen der Pflichtversicherung anzuheben, da die Beträge über 20 Jahre alt waren.' },
   ],
   quiz: [
     { q: { es: 'El seguro de ley me paga el arreglo de mi propio carro.', en: 'Compulsory insurance pays to fix my own car.' }, true: false, a: { es: 'No. El seguro de ley cubre los daños y lesiones que usted cause a otros, no su propio vehículo.', en: 'No. Compulsory insurance covers damage and injuries you cause to others, not your own vehicle.' } },
@@ -100,6 +110,10 @@ module.exports = {
     es: 'El seguro de ley es como el vecino bueno: le paga la verja rota al de al lado, pero a usted ni un cafecito.',
     en: 'Compulsory insurance is like the good neighbour: it pays for the broken fence next door, but does not even offer you a little coffee.',
   },
+  articles: [
+    { n: '131', es: 'La aseguradora paga cuando le notifican una sentencia definitiva contra su asegurado, y solo si la llamaron al caso con un acto de alguacil.', en: 'The insurer pays when it is notified of a final judgment against its insured, and only if it was called into the case by a bailiff’s notice.', de: 'Der Versicherer zahlt, wenn ihm ein endgültiges Urteil gegen seinen Versicherten zugestellt wird, und nur, wenn er per Gerichtsvollzieher in das Verfahren geladen wurde.' },
+    { n: '133', es: 'La sentencia se declara oponible a la aseguradora, dentro de los límites de la póliza. No se le condena de forma directa, salvo que en el caso haya actuado por su propio interés, como cuando niega la póliza.', en: 'The judgment is declared enforceable against the insurer, within the policy limits. The insurer is not condemned directly, unless it acted in the case for its own interest, such as when it denies the policy.', de: 'Das Urteil wirkt gegenüber dem Versicherer innerhalb der Grenzen der Police. Er wird nicht direkt verurteilt, außer er handelte im Verfahren im eigenen Interesse, etwa wenn er die Police bestreitet.' },
+  ],
   faq: [
     {
       q: { es: '¿Qué cubre el seguro de ley de un carro en República Dominicana?', en: 'What does compulsory car insurance cover in the Dominican Republic?' },
@@ -117,6 +131,14 @@ module.exports = {
       q: { es: '¿Dónde me quejo de una aseguradora?', en: 'Where do I complain about an insurer?' },
       a: { es: 'Después de reclamar a la aseguradora, puede acudir a la Dirección Jurídica de la Superintendencia de Seguros, que actúa como amigable componedor cuando no hay respuesta o hay desacuerdo.', en: 'After complaining to the insurer, you can go to the Legal Department of the Superintendency of Insurance, which acts as a friendly mediator when there is no answer or a dispute.' },
     },
+    {
+      q: { es: '¿Hasta cuánto paga el seguro de ley?', en: 'How much does compulsory insurance pay?', de: 'Bis zu welchem Betrag zahlt die Pflichtversicherung?' },
+      a: { es: 'Hasta el límite que dice su póliza. Los límites mínimos los fija la Superintendencia de Seguros. En 2025 abrió una consulta para subirlos, porque los montos de más de 20 años ya no alcanzaban. Mire su póliza o pregúntele a su aseguradora cuál es el suyo, y si puede, compre uno más alto.', en: 'Up to the limit stated in your policy. The minimum limits are set by the Superintendency of Insurance. In 2025 it opened a consultation to raise them, because amounts over 20 years old no longer sufficed. Check your policy or ask your insurer what yours is, and if you can, buy a higher one.', de: 'Bis zur Grenze, die in Ihrer Police steht. Die Mindestgrenzen setzt die Versicherungsaufsicht fest. 2025 eröffnete sie eine Anhörung, um sie anzuheben, weil über 20 Jahre alte Beträge nicht mehr reichten. Schauen Sie in Ihre Police oder fragen Sie Ihren Versicherer, und kaufen Sie wenn möglich eine höhere Deckung.' },
+    },
+    {
+      q: { es: '¿Puedo demandar solo a la aseguradora del que me chocó?', en: 'Can I sue only the insurer of the person who hit me?', de: 'Kann ich nur den Versicherer des Unfallgegners verklagen?' },
+      a: { es: 'Lo normal es que no. Se demanda al responsable, y a la aseguradora se la llama al caso con un acto de alguacil para que la sentencia también la obligue. Los tribunales la declaran oponible a la aseguradora hasta el límite de la póliza. Un abogado de Juris puede revisar su caso.', en: 'Normally not. You sue the person responsible, and the insurer is called into the case by a bailiff’s notice so that the judgment binds it too. Courts declare it enforceable against the insurer up to the policy limit. A Juris lawyer can review your case.', de: 'Normalerweise nicht. Verklagt wird der Verantwortliche, und der Versicherer wird per Gerichtsvollzieher in das Verfahren geladen, damit das Urteil auch ihn bindet. Die Gerichte erklären es ihm gegenüber bis zur Grenze der Police für wirksam. Ein Juris-Anwalt kann Ihren Fall prüfen.' },
+    },
   ],
   services: ['seguro-reclamo', 'accidente-sin-seguro', 'seguros-contratos', 'seguro-prestamo-fallecido', 'seguros-intermediarios', 'fianzas-garantias-bancarias', 'beneficiarios', 'muerte-por-accidente', 'accidente-transito'],
   related: ['ley-63-17-movilidad-y-transito', 'ley-358-05-proteccion-al-consumidor', 'ley-183-02-monetaria-y-financiera'],
@@ -126,6 +148,11 @@ module.exports = {
     { name: 'DGII: Decreto 420-23 (cita la Ley 146-02 del 9 de septiembre de 2002, PDF)', url: 'https://www.dgii.gov.do/legislacion/decretos/Documents/2023/Decreto420-23.pdf' },
     { name: 'Acento: Documentos que debes entregar al seguro si tu carro sufrió daños por inundación (08-11-2022)', url: 'https://acento.com.do/economia/documentos-que-debes-entregar-al-seguro-si-tu-carro-sufrio-danos-por-inundacion-9128291.html' },
     { name: 'Acento: Superintendencia de Seguros llama a la prevención ante lluvias (11-04-2026)', url: 'https://acento.com.do/actualidad/superintendencia-de-seguros-llama-a-la-prevencion-ante-lluvias-y-exhorta-a-revisar-coberturas-por-inundaciones-9657758.html' },
+    { name: 'Tribunal Constitucional: Sentencia TC/1745/25, que recoge lo que la Suprema Corte dice del artículo 133 de la Ley 146-02 (PDF)', url: 'https://tribunalsitestorage.blob.core.windows.net/media/66072/tc-1745-25-tc-04-2025-0195.pdf' },
+    { name: 'Tribunal Constitucional: Sentencia TC/1605/25, donde se copia el artículo 131 de la Ley 146-02 (PDF)', url: 'https://tribunalsitestorage.blob.core.windows.net/media/65806/tc-1605-25-tc-07-2025-0221.pdf' },
+    { name: 'Presidencia de la República: Decreto 226-22 (PDF)', url: 'https://presidencia.gob.do/sites/default/files/decree/2022-07/226-22.pdf' },
+    { name: 'Presidencia de la República: Superintendencia de Seguros amplía diálogo para revisar límites de responsabilidad civil en vehículos de motor', url: 'https://presidencia.gob.do/noticias/superintendencia-de-seguros-amplia-dialogo-para-revisar-limites-de-responsabilidad-civil' },
+    { name: 'Presidencia de la República: Sector asegurador dominicano fortalece su crecimiento (proyecto para modificar la Ley 146-02)', url: 'https://presidencia.gob.do/noticias/sector-asegurador-dominicano-fortalece-su-crecimiento-con-apuesta-por-modernizacion-y' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
 };

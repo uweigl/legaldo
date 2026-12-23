@@ -32,8 +32,11 @@ module.exports = {
     { es: 'Puede entregar los papeles de becas y ayudas en su provincia o municipio, donde el Ministerio tenga acuerdos con centros de estudio.', en: 'You can hand in scholarship and aid papers in your province or town, where the Ministry has agreements with schools.' },
     { es: 'Si quiere emprender, el Ministerio le orienta para conseguir préstamos pequeños y armar su plan de negocio.', en: 'If you want to start a business, the Ministry guides you to get small loans and build your business plan.' },
     { es: 'El Ministerio debe promover que los jóvenes consigan un empleo digno.', en: 'The Ministry must help young people find decent work.' },
+    { es: 'No le pueden negar un trabajo por ser joven, ni discriminarle por su sexo o su orientación sexual.', en: 'You can’t be refused a job for being young, or discriminated against for your sex or sexual orientation.', de: 'Man darf Ihnen keine Arbeit verweigern, weil Sie jung sind, und Sie nicht wegen Ihres Geschlechts oder Ihrer sexuellen Orientierung benachteiligen.' },
   ],
-  duties: [],
+  duties: [
+    { es: 'Respetar la Constitución, las leyes y los derechos de los demás.', en: 'Respect the Constitution, the laws and other people’s rights.', de: 'Die Verfassung, die Gesetze und die Rechte der anderen achten.' },
+  ],
   parts: [
     {
       h: { es: '¿Quién es joven para esta ley?', en: 'Who counts as young under this law?' },
@@ -77,6 +80,14 @@ module.exports = {
         en: 'The Public Policy Vice-Ministry designs and oversees the State’s policies for the integral development of young people in economic, social and political life, seeking fairer and more inclusive spaces so each young person can carry out their life plan. It also proposes ideas for new laws to meet young people’s needs, and coordinates policies with institutions in each area, including those on community life and public order.\n\nIn short: Law 49-00 provides the framework, and the Ministry puts it to work through programmes.',
       },
     },
+    {
+      h: { es: '¿Qué derechos reconoce la ley a los jóvenes?', en: 'What rights does the law recognise for young people?', de: 'Welche Rechte gibt das Gesetz jungen Menschen?' },
+      p: {
+        es: 'La ley dice que todo joven tiene derecho a la salud, a la educación, a la cultura, al deporte, a un ambiente sano y a vivir en paz. También a participar en la vida del país.\n\nEn el trabajo, el Estado debe velar por que nadie le discrimine por ser joven. Y tampoco se le puede discriminar por su sexo ni por su orientación sexual. La ley dice que la vida sexual de cada quien es asunto privado.\n\nEl joven con una discapacidad, o el que está preso, tiene derecho a integrarse otra vez a la sociedad y a tener oportunidades. A cambio, la ley pide algo sencillo: respetar la Constitución, las leyes y los derechos de los demás.',
+        en: 'The law says every young person has the right to health, education, culture, sport, a healthy environment and a life in peace. Also to take part in the life of the country.\n\nAt work, the State must see to it that nobody discriminates against you for being young. Nor may you be discriminated against for your sex or your sexual orientation. The law says each person’s sexual life is a private matter.\n\nA young person with a disability, or one in prison, has the right to rejoin society and to have opportunities. In return, the law asks for something simple: to respect the Constitution, the laws and other people’s rights.',
+        de: 'Das Gesetz sagt: Jeder junge Mensch hat ein Recht auf Gesundheit, Bildung, Kultur, Sport, eine gesunde Umwelt und ein Leben in Frieden. Ebenso darauf, am Leben des Landes teilzunehmen.\n\nBei der Arbeit muss der Staat darauf achten, dass Sie niemand benachteiligt, weil Sie jung sind. Auch wegen Ihres Geschlechts oder Ihrer sexuellen Orientierung darf man Sie nicht benachteiligen. Das Gesetz sagt, dass das Sexualleben Privatsache ist.\n\nJunge Menschen mit Behinderung oder in Haft haben das Recht, wieder Teil der Gesellschaft zu werden und Chancen zu bekommen. Dafür verlangt das Gesetz etwas Einfaches: die Verfassung, die Gesetze und die Rechte der anderen zu achten.',
+      },
+    },
   ],
   story: {
     es: 'Daniela tiene 19 años, vive en un campo de Dajabón y quería estudiar enfermería, pero en su casa el dinero no daba. Una profesora le dijo que el Ministerio de la Juventud recibe solicitudes de becas y ayudas en las provincias. Daniela llevó sus papeles a la oficina provincial y, como parte del proceso, le hicieron un estudio socioeconómico: preguntaron cuántos viven en la casa, de qué trabajan sus padres y cuánto entra al mes. Mientras esperaba la respuesta, se apuntó en un taller gratuito del mismo Ministerio. Ella dice que, salga lo que salga, ya aprendió a no quedarse con la duda.',
@@ -96,6 +107,9 @@ module.exports = {
     en: 'By law, you are young until 35. According to grandma, you are "un muchachito" (just a kid) until you get married. And according to the man playing dominoes on the corner, you are young as long as you keep winning.',
   },
   articles: [
+    { n: '3', es: 'Son jóvenes las personas de 15 a 35 años.', en: 'Young people are those aged 15 to 35.', de: 'Jung sind Personen von 15 bis 35 Jahren.' },
+    { n: '25', es: 'Derecho a un empleo justo y estable, sin discriminación por ser joven.', en: 'Right to fair and stable work, without discrimination for being young.', de: 'Recht auf faire und stabile Arbeit, ohne Benachteiligung wegen des jungen Alters.' },
+    { n: '27', es: 'Prohíbe discriminar a los jóvenes por su sexo o su orientación sexual.', en: 'Forbids discrimination against young people for their sex or sexual orientation.', de: 'Verbietet die Benachteiligung junger Menschen wegen Geschlecht oder sexueller Orientierung.' },
     { n: '48', es: 'Forman el Ministerio de la Juventud un ministro o ministra y seis viceministerios (texto de la Ley 10-21, que además agregó los artículos 48.1 a 48.6 con las tareas de cada uno: becas y ayudas a universitarios, recepción de documentos en provincias, emprendimiento y políticas públicas).', en: 'The Ministry of Youth is made up of a minister and six vice-ministries (wording of Law 10-21, which also added articles 48.1 to 48.6 with each one’s duties: scholarships and aid for university students, receiving papers in the provinces, entrepreneurship and public policy).' },
   ],
   faq: [
@@ -115,6 +129,10 @@ module.exports = {
       q: { es: '¿La Ley 49-00 sigue vigente?', en: 'Is Law 49-00 still in force?' },
       a: { es: 'Sí. La Ley 10-21 de 2021 la modificó: cambió el artículo 48 y agregó los artículos 48.1 a 48.6 sobre los viceministerios del Ministerio de la Juventud.', en: 'Yes. Law 10-21 of 2021 amended it: it changed article 48 and added articles 48.1 to 48.6 on the vice-ministries of the Ministry of Youth.' },
     },
+    {
+      q: { es: '¿Me pueden discriminar en el trabajo por ser joven?', en: 'Can I be discriminated against at work for being young?', de: 'Darf man mich bei der Arbeit benachteiligen, weil ich jung bin?' },
+      a: { es: 'No. El artículo 25 da a los jóvenes derecho a empleos justos y estables, y manda al Estado a velar por que no se les discrimine por ser jóvenes.', en: 'No. Article 25 gives young people the right to fair and stable jobs, and tells the State to see to it that they are not discriminated against for being young.', de: 'Nein. Artikel 25 gibt jungen Menschen das Recht auf faire und stabile Arbeit und verpflichtet den Staat, darauf zu achten, dass sie nicht wegen ihres Alters benachteiligt werden.' },
+    },
   ],
   services: [],
   related: ['ley-139-01-educacion-superior', 'ley-66-97-educacion', 'ley-488-08-mipymes', 'ley-16-92-codigo-de-trabajo'],
@@ -122,7 +140,8 @@ module.exports = {
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 10-21 que crea y agrega viceministerios y modifica las leyes que rigen los ministerios, artículos 19 a 25 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/Leyes/Ley-10-21_Ley_Que_Crea_y_Agrega_Viceministerios_y_Modifica_Las_Leyes_Que_Rigen_Los_Ministerios_Del_Gobierno_Central.pdf' },
     { name: 'Senado de la República: informe técnico DETEREL 396/2008, que cita la Ley núm. 49-00, del 26 de julio de 2000, Ley General de la Juventud', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/93d634f1-bc06-49ec-bc54-7a7cdaa9e0e1/download' },
     { name: 'Acento: Apoyo y cuidado para los jóvenes, por Dinorah García Romero (31 de enero de 2022)', url: 'https://acento.com.do/opinion/apoyo-y-cuidado-para-los-jovenes-9028550.html' },
+    { name: 'Ministerio de la Juventud: Ley núm. 49-00, Ley General de Juventud, texto original (PDF)', url: 'https://juventud.gob.do/wp-content/uploads/2020/07/Ley-general-de-juventud-49-00-ministerio-de-la-juventud-republica-dominicana.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Ministerio de la Juventud', url: 'https://juventud.gob.do/wp-content/uploads/2020/07/Ley-general-de-juventud-49-00-ministerio-de-la-juventud-republica-dominicana.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 2000; no incluye el cambio del artículo 48 ni los artículos 48.1 a 48.6 que agregó la Ley 10-21', en: 'original 2000 text; without the change to article 48 or the articles 48.1 to 48.6 added by Law 10-21' }, ocr: false },
 };

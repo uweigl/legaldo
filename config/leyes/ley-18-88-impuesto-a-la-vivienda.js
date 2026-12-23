@@ -109,7 +109,7 @@ module.exports = {
   faq: [
     {
       q: { es: '¿Cuál es el monto exento del IPI en 2026?', en: 'What is the IPI exempt amount in 2026?' },
-      a: { es: 'Para 2026, la DGII fijó RD$10,695,494 para personas físicas (Resolución DDG-AR1-2026-00001). Se ajusta cada año por inflación, así que en otro año la cifra cambia.', en: 'For 2026, the DGII set RD$10,695,494 for individuals (Resolution DDG-AR1-2026-00001). It is adjusted yearly for inflation, so the figure changes from year to year.' },
+      a: { es: 'Para 2026, la DGII fijó RD$10,695,494 para personas físicas (Resolución DDG-AR1-2026-00001). La cifra cambia cada año con la inflación. La de 2027 no estaba publicada cuando revisamos esta página, el 23 de diciembre de 2026.', en: 'For 2026, the DGII set RD$10,695,494 for individuals (Resolution DDG-AR1-2026-00001). The figure changes every year with inflation. The one for 2027 had not been published when we checked this page, on 23 December 2026.', de: 'Für 2026 hat die DGII RD$10,695,494 für natürliche Personen festgelegt (Resolution DDG-AR1-2026-00001). Der Betrag ändert sich jedes Jahr mit der Inflation. Der für 2027 war noch nicht veröffentlicht, als wir diese Seite am 23. Dezember 2026 prüften.' },
     },
     {
       q: { es: '¿Los mayores de 65 años pagan IPI?', en: 'Do people over 65 pay IPI?' },
@@ -127,14 +127,19 @@ module.exports = {
       q: { es: '¿Las empresas pagan IPI?', en: 'Do companies pay IPI?' },
       a: { es: 'La ley grava el patrimonio inmobiliario de las personas físicas, y la DGII incluye también a los fideicomisos. Las empresas tienen otros impuestos; para su caso, consulte a un abogado de Juris o a la DGII.', en: 'The law taxes the real estate of individuals, and the DGII also includes trusts. Companies are subject to other taxes; for your situation, ask a Juris lawyer or the DGII.' },
     },
+    {
+      q: { es: 'Ya vendí la casa y el IPI sigue llegando a mi nombre. ¿Qué hago?', en: 'I sold the house and the IPI still comes in my name. What do I do?', de: 'Ich habe das Haus verkauft, aber die IPI kommt weiter auf meinen Namen. Was tun?' },
+      a: { es: 'Pasa cuando el comprador no hizo el traspaso. La DGII le cobra a quien aparece como dueño. Usted puede pedirle un "descargo" con la Norma General 03-24: lleva el formulario, el acto de venta original, copia del título y de las cédulas, y tiene que estar al día con el IPI hasta ese año. La DGII responde en no más de 10 días hábiles.', en: 'It happens when the buyer never did the transfer. The DGII bills whoever appears as owner. You can ask it for a “descargo” (release) under General Rule 03-24: you bring the form, the original deed of sale, copies of the title and of the ID cards, and your IPI must be up to date through that year. The DGII answers in no more than 10 working days.', de: 'Das passiert, wenn der Käufer die Übertragung nie vorgenommen hat. Die DGII fordert von dem, der als Eigentümer eingetragen ist. Sie können nach der Norma General 03-24 einen „descargo“ (Entlastung) beantragen: mit Formular, Originalkaufvertrag, Kopie des Titels und der Ausweise; die IPI muss bis zu diesem Jahr bezahlt sein. Die DGII antwortet binnen höchstens 10 Werktagen.' },
+    },
   ],
   services: ['impuestos-personales', 'avaluo-dgii', 'regularizacion-fiscal'],
-  related: ['ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-2569-impuesto-sucesoral', 'ley-108-05-registro-inmobiliario'],
+  related: ['ley-253-12-fortalecimiento-recaudatorio', 'ley-11-92-codigo-tributario', 'ley-2569-impuesto-sucesoral', 'ley-108-05-registro-inmobiliario', 'ley-173-07-eficiencia-recaudatoria'],
   sources: [
     { name: 'DGII: texto de la Ley 18-88 sobre el IPI, modificada por las Leyes 288-04 y 253-12 (PDF)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20sobre%20Tenencia,%20Transferencia%20y%20Organizaci%C3%B3n%20de%20Patrimonio/18-88.pdf' },
     { name: 'DGII: Guía del Contribuyente núm. 17, Impuesto al Patrimonio Inmobiliario (IPI), noviembre 2026 (PDF)', url: 'https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/registrados/impuestos/Documents/1-Guia%2017%20-%20Impuesto%20al%20Patrimonio%20Inmobiliario%20(IPI).pdf' },
     { name: 'DGII: Resolución DDG-AR1-2026-00001 de ajustes por inflación para 2026 (PDF)', url: 'https://dgii.gov.do/legislacion/resoluciones/Documents/DDG-%20AR1-2026-00001.pdf' },
+    { name: 'DGII: Norma General 03-24, descargo de bienes inmuebles (PDF)', url: 'https://dgii.gov.do/legislacion/normasGenerales/Documents/Otras%20Normas%20de%20Inter%C3%A9s/Norma%2003-24.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Leyes%20sobre%20Tenencia,%20Transferencia%20y%20Organizaci%C3%B3n%20de%20Patrimonio/18-88.pdf', fetched: '2026-12-20', edition: { es: 'texto consolidado de la DGII con las modificaciones de las Leyes 288-04 y 253-12', en: 'DGII consolidated text with the changes made by Laws 288-04 and 253-12' }, ocr: false },
 };

@@ -1,4 +1,4 @@
-// Ley núm. 139-97, traslado de los días feriados a los lunes. Sources at the end (Ministerio de Trabajo notices and Senate archive).
+// Ley núm. 139-97, traslado de los días feriados a los lunes. Sources at the end (Gaceta Oficial, Ministerio de Trabajo notices, Tribunal Constitucional, Senate archive).
 module.exports = {
   id: 'ley-139-97-dias-feriados',
   number: '139-97',
@@ -10,8 +10,9 @@ module.exports = {
   status: {
     code: 'modificada',
     note: {
-      es: 'Sigue vigente y el Ministerio de Trabajo la aplica cada año. Una sentencia de la Suprema Corte de Justicia, en una acción que presentó la Academia Dominicana de la Historia en 2008, declaró que la ley no puede mover el 16 de agosto, Día de la Restauración. Varios proyectos para dejar fijos el 6 y el 26 de enero pasaron por el Senado, pero el calendario oficial de 2027 sigue moviendo esos dos días.',
-      en: 'Still in force and applied every year by the Ministry of Labour. A Supreme Court ruling, on a challenge filed by the Dominican Academy of History in 2008, held that the law cannot move 16 August, Restoration Day. Several bills to fix 6 and 26 January went through the Senate, but the official 2027 calendar still moves those two days.',
+      es: 'Sigue vigente y el Ministerio de Trabajo la aplica cada año. El 20 de febrero de 2008, la Suprema Corte de Justicia declaró que la ley no puede mover el 16 de agosto, Día de la Restauración. En 2023, el Tribunal Constitucional no admitió otra acción contra la ley, porque la Suprema Corte ya había decidido el asunto (TC/0347/23). Varios proyectos para dejar fijos el 6 y el 26 de enero pasaron por el Senado, pero el calendario oficial de 2027 sigue moviendo esos dos días.',
+      en: 'Still in force and applied every year by the Ministry of Labour. On 20 February 2008 the Supreme Court held that the law cannot move 16 August, Restoration Day. In 2023 the Constitutional Court did not admit another challenge to the law, because the Supreme Court had already decided the matter (TC/0347/23). Several bills to fix 6 and 26 January went through the Senate, but the official 2027 calendar still moves those two days.',
+      de: 'Weiterhin in Kraft; das Arbeitsministerium wendet es jedes Jahr an. Am 20. Februar 2008 erklärte der Oberste Gerichtshof, dass das Gesetz den 16. August, den Tag der Restauration, nicht verlegen darf. 2023 ließ das Verfassungsgericht eine weitere Klage gegen das Gesetz nicht zu, weil der Oberste Gerichtshof die Frage schon entschieden hatte (TC/0347/23). Mehrere Entwürfe, die den 6. und den 26. Januar festlegen wollten, gingen durch den Senat, aber der amtliche Kalender 2027 verlegt diese beiden Tage weiterhin.',
     },
   },
   topic: 'trabajo',
@@ -32,15 +33,16 @@ module.exports = {
   ],
   duties: [
     { es: 'El día de la semana en que caía el feriado movido se trabaja normal.', en: 'The weekday on which a moved holiday originally fell is a normal working day.' },
-    { es: 'Si el feriado cae sábado o domingo, no se pasa para el lunes: ese lunes se trabaja.', en: 'If the holiday falls on Saturday or Sunday, it doesn’t move to Monday: that Monday is a working day.' },
+    { es: 'Si el feriado cae sábado o domingo, el lunes se trabaja. La excepción es el 1 de mayo: si cae domingo, el lunes es libre.', en: 'If the holiday falls on Saturday or Sunday, you work on Monday. The exception is 1 May: if it falls on a Sunday, Monday is off.', de: 'Fällt der Feiertag auf Samstag oder Sonntag, wird am Montag gearbeitet. Ausnahme ist der 1. Mai: Fällt er auf einen Sonntag, ist der Montag frei.' },
     { es: 'Guíese por el calendario oficial del Ministerio de Trabajo, no por el grupo de WhatsApp.', en: 'Follow the Ministry of Labour’s official calendar, not the WhatsApp group.' },
   ],
   parts: [
     {
       h: { es: '¿Cómo funciona el cambio para el lunes?', en: 'How does the move to Monday work?' },
       p: {
-        es: 'La regla es sencilla. Si el feriado cae martes o miércoles, se pasa para el lunes de antes. Si cae jueves o viernes, se pasa para el lunes de después. Ese día de la semana se trabaja normal y el descanso se coge el lunes.\n\nSi el feriado cae lunes, se queda ahí. Y si cae sábado o domingo, tampoco se mueve: el calendario de 2027, por ejemplo, dice que el 1 de mayo (sábado) y el 6 de noviembre (sábado) no se cambian. O sea, la ley no le regala un lunes cuando el feriado cae en fin de semana.',
-        en: 'The rule is simple. If the holiday falls on a Tuesday or Wednesday, it moves to the Monday before. If it falls on a Thursday or Friday, it moves to the Monday after. That weekday becomes a normal working day and the rest is taken on the Monday.\n\nIf the holiday falls on a Monday, it stays there. And if it falls on a Saturday or Sunday, it does not move either: the 2027 calendar, for example, says that 1 May (a Saturday) and 6 November (a Saturday) are not changed. In other words, the law does not give you a Monday off when the holiday lands on a weekend.',
+        es: 'La regla es sencilla. Si el feriado cae martes o miércoles, se pasa para el lunes de antes. Si cae jueves o viernes, se pasa para el lunes de después. Ese día de la semana se trabaja normal y el descanso se coge el lunes.\n\nSi el feriado cae lunes, se queda ahí. Y si cae sábado o domingo, por regla general tampoco se mueve: el calendario de 2027, por ejemplo, dice que el 1 de mayo (sábado) y el 6 de noviembre (sábado) no se cambian.\n\nHay una sola excepción, y está en el artículo 4: cuando el 1 de mayo, Día del Trabajo, cae domingo, el lunes siguiente es libre. Así pasó en 2022, cuando el feriado se disfrutó el lunes 2 de mayo.',
+        en: 'The rule is simple. If the holiday falls on a Tuesday or Wednesday, it moves to the Monday before. If it falls on a Thursday or Friday, it moves to the Monday after. That weekday becomes a normal working day and the rest is taken on the Monday.\n\nIf the holiday falls on a Monday, it stays there. And if it falls on a Saturday or Sunday, as a rule it does not move either: the 2027 calendar, for example, says that 1 May (a Saturday) and 6 November (a Saturday) are not changed.\n\nThere is one exception, in article 4: when 1 May, Labour Day, falls on a Sunday, the following Monday is off. That happened in 2022, when the holiday was taken on Monday 2 May.',
+        de: 'Die Regel ist einfach. Fällt der Feiertag auf einen Dienstag oder Mittwoch, rückt er auf den Montag davor. Fällt er auf einen Donnerstag oder Freitag, rückt er auf den Montag danach. Der Wochentag selbst ist dann ein normaler Arbeitstag, und frei ist der Montag.\n\nFällt der Feiertag auf einen Montag, bleibt er dort. Und fällt er auf einen Samstag oder Sonntag, wird er in der Regel auch nicht verlegt: Der Kalender 2027 sagt zum Beispiel, dass der 1. Mai (Samstag) und der 6. November (Samstag) bleiben, wo sie sind.\n\nEs gibt eine einzige Ausnahme, in Artikel 4: Fällt der 1. Mai, der Tag der Arbeit, auf einen Sonntag, ist der folgende Montag frei. So war es 2022, als der Feiertag am Montag, dem 2. Mai, genommen wurde.',
       },
     },
     {
@@ -78,12 +80,13 @@ module.exports = {
   },
   history: [
     { year: '1997', es: 'El 19 de junio de 1997 se promulga la Ley 139-97, que pasa ciertos feriados para el lunes para no cortar la semana de trabajo.', en: 'On 19 June 1997 Law 139-97 is enacted, moving certain holidays to Monday so the working week is not cut in half.' },
-    { year: '2008', es: 'La Academia Dominicana de la Historia presenta una acción; la Suprema Corte declara después que la ley no puede mover el 16 de agosto, Día de la Restauración.', en: 'The Dominican Academy of History files a challenge; the Supreme Court later rules the law cannot move 16 August, Restoration Day.' },
+    { year: '2008', es: 'El 20 de febrero, la Suprema Corte de Justicia decide una acción contra la ley: el 16 de agosto, Día de la Restauración, no se puede mover, porque la Constitución lo hace fiesta nacional.', en: 'On 20 February the Supreme Court decides a challenge to the law: 16 August, Restoration Day, cannot be moved, because the Constitution makes it a national holiday.', de: 'Am 20. Februar entscheidet der Oberste Gerichtshof über eine Klage gegen das Gesetz: Der 16. August, der Tag der Restauration, darf nicht verlegt werden, weil ihn die Verfassung zum Nationalfeiertag macht.' },
     { year: '2014', es: 'El Senado aprueba un proyecto para que el 6 y el 26 de enero no se muevan; no llegó a cambiar el calendario.', en: 'The Senate passes a bill so 6 and 26 January would not move; it did not end up changing the calendar.' },
-    { year: '2026', es: 'El Ministerio de Trabajo publica el calendario de 2027, que sigue moviendo el 6 y el 26 de enero.', en: 'The Ministry of Labour publishes the 2027 calendar, which still moves 6 and 26 January.' },
+    { year: '2023', es: 'El Tribunal Constitucional no admite otra acción contra la ley (sentencia TC/0347/23): la Suprema Corte ya había decidido el asunto en 2008.', en: 'The Constitutional Court does not admit another challenge to the law (ruling TC/0347/23): the Supreme Court had already decided the matter in 2008.', de: 'Das Verfassungsgericht lässt eine weitere Klage gegen das Gesetz nicht zu (Urteil TC/0347/23): Der Oberste Gerichtshof hatte die Frage schon 2008 entschieden.' },
+    { year: '2026', es: 'El Ministerio de Trabajo publica el calendario de 2027, que sigue moviendo el 6 y el 26 de enero.', en: 'The Ministry of Labour publishes the 2027 calendar, which still moves 6 and 26 January.', de: 'Das Arbeitsministerium veröffentlicht den Kalender 2027, der den 6. und den 26. Januar weiterhin verlegt.' },
   ],
   quiz: [
-    { q: { es: 'Si el feriado cae sábado, me dan el lunes libre.', en: 'If the holiday falls on a Saturday, I get Monday off.' }, true: false, a: { es: 'No. La ley solo mueve los feriados que caen de martes a viernes. Si cae sábado o domingo, ese lunes se trabaja.', en: 'No. The law only moves holidays that fall Tuesday to Friday. If it falls on a weekend, that Monday is a working day.' } },
+    { q: { es: 'Si el feriado cae sábado, me dan el lunes libre.', en: 'If the holiday falls on a Saturday, I get Monday off.' }, true: false, a: { es: 'No. La ley mueve los feriados que caen de martes a viernes. Si cae sábado, ese lunes se trabaja. Distinto es el 1 de mayo cuando cae domingo: ahí el lunes es libre.', en: 'No. The law moves holidays that fall Tuesday to Friday. If it falls on a Saturday, that Monday is a working day. 1 May on a Sunday is different: then Monday is off.', de: 'Nein. Das Gesetz verlegt Feiertage, die auf Dienstag bis Freitag fallen. Fällt er auf einen Samstag, wird am Montag gearbeitet. Anders ist es, wenn der 1. Mai auf einen Sonntag fällt: Dann ist der Montag frei.' } },
     { q: { es: 'Si trabajo un feriado, me pagan doble.', en: 'If I work on a holiday, I get double pay.' }, true: true, a: { es: 'Sí. El Código de Trabajo manda pagar ese día con un 100 % más sobre el salario de siempre.', en: 'Yes. The Labour Code requires that day to be paid with 100% on top of the usual wage.' } },
     { q: { es: 'El 27 de febrero se pasa al lunes si cae jueves.', en: '27 February moves to Monday if it falls on a Thursday.' }, true: false, a: { es: 'No. El 27 de febrero, Día de la Independencia, se celebra en su fecha, caiga el día que caiga.', en: 'No. 27 February, Independence Day, is kept on its date whatever day it falls on.' } },
   ],
@@ -91,6 +94,12 @@ module.exports = {
     es: 'En mi barrio hay un tíguere que se sabe la Ley 139-97 al revés: cuando el feriado cae jueves, él descansa el jueves, el viernes "para no perder la costumbre" y el lunes "porque la ley lo dice".',
     en: 'In my neighbourhood there is a "tíguere" (a street-smart know-it-all) who knows Law 139-97 back to front: when the holiday falls on a Thursday, he rests on Thursday, on Friday "so as not to lose the habit", and on Monday "because the law says so".',
   },
+  articles: [
+    { n: '1', es: 'El feriado que cae martes o miércoles pasa al lunes de antes; el que cae jueves o viernes, al lunes de después.', en: 'A holiday on a Tuesday or Wednesday moves to the Monday before; one on a Thursday or Friday, to the Monday after.', de: 'Ein Feiertag am Dienstag oder Mittwoch rückt auf den Montag davor, einer am Donnerstag oder Freitag auf den Montag danach.' },
+    { n: '2', es: 'No se mueven: 1 de enero, 21 de enero, 27 de febrero, 24 de septiembre y 25 de diciembre. El 16 de agosto quedó fijo todos los años por decisión de la Suprema Corte en 2008.', en: 'These do not move: 1 January, 21 January, 27 February, 24 September and 25 December. 16 August became fixed every year by the Supreme Court’s 2008 decision.', de: 'Nicht verlegt werden: 1. Januar, 21. Januar, 27. Februar, 24. September und 25. Dezember. Der 16. August ist seit der Entscheidung des Obersten Gerichtshofs von 2008 jedes Jahr fest.' },
+    { n: '3', es: 'Tampoco se mueven los feriados religiosos que dependen del día de la semana, como el Viernes Santo y el Corpus Christi.', en: 'Religious holidays tied to a day of the week, such as Good Friday and Corpus Christi, do not move either.', de: 'Auch religiöse Feiertage, die an einen Wochentag gebunden sind, wie Karfreitag und Fronleichnam, werden nicht verlegt.' },
+    { n: '4', es: 'Si el 1 de mayo cae domingo, el lunes siguiente es libre.', en: 'If 1 May falls on a Sunday, the following Monday is off.', de: 'Fällt der 1. Mai auf einen Sonntag, ist der folgende Montag frei.' },
+  ],
   faq: [
     {
       q: { es: '¿Qué días feriados se mueven al lunes en República Dominicana?', en: 'Which public holidays move to Monday in the Dominican Republic?' },
@@ -110,17 +119,21 @@ module.exports = {
     },
     {
       q: { es: 'Si el feriado cae sábado o domingo, ¿me dan el lunes?', en: 'If the holiday falls on a Saturday or Sunday, do I get the Monday off?' },
-      a: { es: 'No. La ley solo mueve los feriados que caen de martes a viernes. Por ejemplo, el calendario de 2027 dice que el 1 de mayo, que cae sábado, no se cambia.', en: 'No. The law only moves holidays that fall between Tuesday and Friday. For example, the 2027 calendar says 1 May, which falls on a Saturday, is not changed.' },
+      a: { es: 'Por regla general, no. La ley mueve los feriados que caen de martes a viernes. La única excepción es el 1 de mayo: si cae domingo, el lunes siguiente es libre (artículo 4). En 2027 el 1 de mayo cae sábado, y por eso no se cambia.', en: 'As a rule, no. The law moves holidays that fall between Tuesday and Friday. The only exception is 1 May: if it falls on a Sunday, the following Monday is off (article 4). In 2027 1 May falls on a Saturday, so it is not changed.', de: 'In der Regel nein. Das Gesetz verlegt Feiertage, die auf Dienstag bis Freitag fallen. Die einzige Ausnahme ist der 1. Mai: Fällt er auf einen Sonntag, ist der folgende Montag frei (Artikel 4). 2027 fällt der 1. Mai auf einen Samstag und wird deshalb nicht verlegt.' },
     },
   ],
   services: ['salarios-atrasados', 'auditoria-laboral', 'laboral'],
   related: ['ley-16-92-codigo-de-trabajo', 'constitucion-dominicana', 'ley-41-08-funcion-publica'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial núm. 9957, Ley núm. 139-97 (texto completo, páginas 1468–1470 del tomo de 1997)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1997.pdf' },
+    { name: 'Tribunal Constitucional: sentencia TC/0347/23, del 5 de junio de 2023 (acción contra la Ley 139-97; cita la decisión de la Suprema Corte del 20 de febrero de 2008)', url: 'https://tribunalsitestorage.blob.core.windows.net/media/36066/tc-0347-23-tc-01-2022-0007.pdf' },
+    { name: 'Presidencia: días feriados del año 2022 (el domingo 1 de mayo se cambió para el lunes 2)', url: 'https://www.presidencia.gob.do/noticias/ministerio-de-trabajo-da-conocer-los-dias-feriados-correspondientes-al-ano-2022' },
     { name: 'Ministerio de Trabajo: días feriados del año 2026', url: 'https://mt.gob.do/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2026/' },
     { name: 'Ministerio de Trabajo: días feriados del año 2027', url: 'https://mt.gob.do/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2027/' },
     { name: 'Ministerio de Trabajo: el feriado de Duarte no se cambia (2026) y artículo 205 del Código de Trabajo', url: 'https://mt.gob.do/ministerio-de-trabajo-recuerda-feriado-por-natalicio-de-juan-pablo-duarte-no-se-cambia/' },
     { name: 'Senado, Departamento Técnico de Revisión Legislativa: opinión DETEREL 318/2017 (sentencia de la Suprema Corte sobre el 16 de agosto)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/edf65ea8-d600-4294-81f6-254b57ec2559/download' },
     { name: 'Senado: proyecto aprobado en 2014 para excluir el 6 y el 26 de enero del traslado (cita la regla del artículo 1)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/346b02e3-9222-4f65-ac09-6cb82c2aad73/download' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 9957)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1997.pdf', fetched: '2026-12-23', edition: { es: 'texto original publicado en la Gaceta Oficial núm. 9957 (páginas 1468–1470 del tomo de 1997)', en: 'original text published in Official Gazette no. 9957 (pages 1468–1470 of the 1997 volume)' }, ocr: false, page: 1468 },
 };

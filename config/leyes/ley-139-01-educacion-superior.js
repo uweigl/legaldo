@@ -6,8 +6,8 @@ module.exports = {
   kind: 'ley',
   short: { es: 'Ley de Educación Superior, Ciencia y Tecnología', en: 'Higher Education, Science and Technology Law', de: 'Gesetz über Hochschulbildung, Wissenschaft und Technologie' },
   official: 'Ley núm. 139-01 que crea el Sistema Nacional de Educación Superior, Ciencia y Tecnología, y la Secretaría de Estado de Educación Superior, Ciencia y Tecnología',
-  date: null,
-  gaceta: null,
+  date: '2001-08-13',
+  gaceta: 'G. O. núm. 10097',
   status: {
     code: 'modificada',
     note: {
@@ -138,11 +138,12 @@ module.exports = {
   services: ['educacion-reclamo', 'titulos-academicos', 'educacion', 'convalidacion-estudios'],
   related: ['ley-66-97-educacion', 'ley-49-00-juventud', 'ley-358-05-proteccion-al-consumidor'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2001, núm. 10097 del 13 de agosto de 2001, Ley 139-01 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf' },
     { name: 'DGII: Ley núm. 139-01 de Educación Superior, Ciencia y Tecnología (PDF escaneado)', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/139-01.pdf' },
     { name: 'Ministerio de Industria, Comercio y Mipymes: Ley núm. 10-21 que crea y agrega viceministerios y modifica las leyes que rigen los ministerios, artículos 26 a 32 (PDF)', url: 'https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/resoluciones/Leyes/Ley-10-21_Ley_Que_Crea_y_Agrega_Viceministerios_y_Modifica_Las_Leyes_Que_Rigen_Los_Ministerios_Del_Gobierno_Central.pdf' },
     { name: 'Acento: Desmienten retiro de fusión que unifica Educación y MESCYT; seguirá en estudio en el Congreso (17 de marzo de 2026)', url: 'https://acento.com.do/actualidad/desmienten-retiro-de-fusion-que-unifica-educacion-y-mescyt-seguira-en-estudio-en-el-congreso-9642442.html' },
     { name: 'Acento: A propósito del anteproyecto de ley de educación (8 de diciembre de 2026)', url: 'https://acento.com.do/opinion/a-proposito-del-anteproyecto-de-ley-de-educacion-9803630.html' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'DGII (Dirección General de Impuestos Internos), copia de la Gaceta Oficial', url: 'https://dgii.gov.do/legislacion/leyesTributarias/Documents/Otras%20Leyes%20de%20Inter%C3%A9s/139-01.pdf', fetched: '2026-12-20', ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20' },
 };

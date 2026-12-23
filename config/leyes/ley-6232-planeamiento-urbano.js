@@ -7,7 +7,7 @@ module.exports = {
   short: { es: 'Ley de Planificación Urbana (oficinas de planeamiento urbano)', en: 'Urban Planning Law (urban planning offices)', de: 'Gesetz über Stadtplanung (Stadtplanungsämter)' },
   official: 'Ley núm. 6232 que establece un proceso de planificación urbana e introduce modificaciones orgánicas a las instituciones municipales',
   date: '1963-02-25',
-  gaceta: null,
+  gaceta: 'G. O. núm. 8751',
   status: {
     code: 'modificada',
     note: {
@@ -28,7 +28,7 @@ module.exports = {
   rights: [
     { es: 'Puede ir a la Oficina de Planeamiento Urbano de su ayuntamiento para que le digan si lo que quiere construir cabe en esa zona.', en: 'You can go to your town hall’s Urban Planning Office to find out whether what you want to build fits in that area.', de: 'Sie können beim Stadtplanungsamt Ihrer Gemeinde erfahren, ob das, was Sie bauen wollen, in diese Zone passt.' },
     { es: 'El permiso de uso de suelo lo da esa oficina de la alcaldía, no los regidores.', en: 'The land-use permit is issued by that town hall office, not by the councillors.' },
-    { es: 'Si su pueblo no tiene oficina propia, puede preguntar en el ayuntamiento cómo se tramita.', en: 'If your town has no office of its own, you can ask at the town hall how it is handled.' },
+    { es: 'La oficina de su ayuntamiento tiene que atender y orientar al público: usted puede ir y preguntar.', en: 'Your town hall’s office must serve and guide the public: you can go and ask.', de: 'Das Amt Ihrer Gemeinde muss die Bürger empfangen und beraten: Sie können hingehen und fragen.' },
   ],
   duties: [
     { es: 'Si va a construir o a cambiar el uso de un local, su primera parada es la Oficina de Planeamiento Urbano.', en: 'If you are going to build or change what a building is used for, your first stop is the Urban Planning Office.' },
@@ -36,10 +36,11 @@ module.exports = {
   ],
   parts: [
     {
-      h: { es: '¿Qué hizo esta ley?', en: 'What did this law do?' },
+      h: { es: '¿Qué hizo esta ley?', en: 'What did this law do?', de: 'Was hat dieses Gesetz getan?' },
       p: {
-        es: 'Creó las Oficinas de Planeamiento Urbano. Es la OPU que usted oye nombrar en el ayuntamiento. Son oficinas de técnicos que dan consejo. Responden directo al síndico, que hoy llamamos alcalde. Su artículo 1 decía que se harían en los pueblos de 50,000 habitantes o más. Por eso, según un informe del Senado de 2019, muchos ayuntamientos no tenían una.\n\nSu artículo 8, según el Tribunal Constitucional, dice quién da el permiso para hacer edificios, construir y usar el suelo: esas oficinas de planeamiento urbano de las alcaldías.',
-        en: 'It created the Urban Planning Offices (the OPU you hear about at the town hall) as technical advisory bodies answering directly to the síndico, today called the mayor. Its article 1 said they would be created in municipalities of 50,000 inhabitants or more, and so, according to a 2019 Senate report, a high share of town halls had none.\n\nIts article 8, according to the Constitutional Court, gives those mayoral urban planning offices the power to grant permits for buildings, construction and land use.',
+        es: 'Creó las Oficinas de Planeamiento Urbano. Es la OPU que usted oye nombrar en el ayuntamiento. Son oficinas de técnicos que dan consejo. Responden directo al síndico, que hoy llamamos alcalde (artículo 3).\n\nSu artículo 1 pedía esa oficina en las ciudades de más de 50,000 habitantes. A los pueblos que no la tenían los ayudaba la oficina de la Liga Municipal Dominicana (artículo 2). Por eso, según un informe del Senado de 2019, muchos ayuntamientos no tenían una.\n\nSu artículo 8 dice quién da los permisos: esas oficinas, después de revisar que todo esté conforme a la ley.',
+        en: 'It created the Urban Planning Offices. That is the OPU you hear about at the town hall. They are offices of experts who give advice. They answer directly to the síndico, today called the mayor (article 3).\n\nIts article 1 asked for that office in cities of more than 50,000 people. Towns without one were helped by the office of the Dominican Municipal League (article 2). That is why, according to a 2019 Senate report, many town halls had none.\n\nIts article 8 says who gives the permits: those offices, after checking that everything follows the law.',
+        de: 'Es schuf die Stadtplanungsämter (Oficinas de Planeamiento Urbano), die OPU, von denen man im Rathaus spricht. Dort arbeiten Fachleute, die beraten. Sie unterstehen direkt dem síndico, heute Bürgermeister genannt (Artikel 3).\n\nArtikel 1 verlangte dieses Amt in Städten mit mehr als 50.000 Einwohnern. Orten ohne eigenes Amt half die Stelle des Gemeindeverbands Liga Municipal Dominicana (Artikel 2). Deshalb hatten laut einem Bericht des Senats von 2019 viele Gemeinden keines.\n\nArtikel 8 sagt, wer die Genehmigungen erteilt: diese Ämter, nachdem sie geprüft haben, dass alles dem Gesetz entspricht.',
       },
     },
     {
@@ -57,10 +58,11 @@ module.exports = {
       },
     },
     {
-      h: { es: 'Lo que no sabemos con certeza', en: 'What we cannot confirm' },
+      h: { es: '¿Para qué cosas da permiso esa oficina?', en: 'What does that office give permits for?', de: 'Wofür erteilt dieses Amt Genehmigungen?' },
       p: {
-        es: 'No pudimos leer el texto completo de la Ley 6232 en una fuente oficial. Por eso esta página solo explica lo que dicen el Tribunal Constitucional y un informe técnico del Senado sobre ella. Si su caso depende de otro artículo de esta ley, un abogado de Juris puede revisarlo con el texto oficial en la mano. Y recuerde: en el ayuntamiento le pueden decir qué reglas aplican hoy en su municipio.',
-        en: 'We could not read the full text of Law 6232 from an official source. So this page only explains what the Constitutional Court and a Senate technical report say about it. If your case turns on another article of this law, a Juris lawyer can check it against the official text. And remember: the town hall can tell you which rules apply in your municipality today.',
+        es: 'Para más cosas de las que uno cree. El artículo 8 nombra:\n\nconstruir, reconstruir, cambiar o ampliar un edificio;\nmudarlo de sitio o demolerlo;\nusar un edificio o un terreno, o cambiarle el uso; y\nponer o cambiar un letrero o un anuncio.\n\nO sea: si va a abrir un colmado en la marquesina o a poner un letrero, pregunte ahí primero.\n\nEl artículo 5 le da otros trabajos. La oficina revisa los proyectos de edificios y urbanizaciones, propone cómo se divide el pueblo en zonas y atiende y orienta al público.\n\nEsta es la ley de 1963 tal como se publicó. Las reglas de hoy sobre el uso de suelo salen de la Ley 368-22, y la licencia de construcción la da el MIVHED.',
+        en: 'For more than you might think. Article 8 names:\n\nbuilding, rebuilding, altering or extending a building;\nmoving it or knocking it down;\nusing a building or land, or changing its use; and\nputting up or changing a sign or an advertisement.\n\nSo if you are going to open a corner shop in the carport or put up a sign, ask there first.\n\nArticle 5 gives it other work. The office reviews building and housing-estate projects, proposes how the town is divided into zones, and serves and guides the public.\n\nThis is the 1963 law as it was published. Today’s land-use rules come from Law 368-22, and the building licence comes from the MIVHED.',
+        de: 'Für mehr, als man denkt. Artikel 8 nennt:\n\nein Gebäude bauen, wieder aufbauen, verändern oder erweitern;\nes versetzen oder abreißen;\nein Gebäude oder Grundstück nutzen oder anders nutzen; und\nein Schild oder eine Werbung anbringen oder ändern.\n\nWenn Sie also im Carport einen kleinen Laden eröffnen oder ein Schild aufhängen wollen, fragen Sie zuerst dort.\n\nArtikel 5 gibt dem Amt weitere Aufgaben. Es prüft Bau- und Siedlungsprojekte, schlägt vor, wie der Ort in Zonen geteilt wird, und berät die Bürger.\n\nDas ist das Gesetz von 1963, wie es veröffentlicht wurde. Die heutigen Regeln zur Bodennutzung stehen in der Ley 368-22, und die Baugenehmigung erteilt das MIVHED.',
       },
     },
   ],
@@ -69,7 +71,7 @@ module.exports = {
     en: 'In Bonao, Yudelka wanted to turn her carport into a beauty salon. Her aunt told her to see an alderman she knew. Instead she went to the mayor\'s Urban Planning Office with a photo of the house and a little sketch of the salon. They explained what use the street allowed and which papers she was missing. It took a chin (a bit) longer than she wanted, but on opening day the salon sign was up and the town-hall paper was framed beside the mirror.',
   },
   history: [
-    { year: '1963', es: 'Se promulga la Ley 6232, el 25 de febrero. Crea las Oficinas de Planeamiento Urbano de los ayuntamientos, pensadas para los pueblos de 50,000 habitantes o más.', en: 'Law 6232 is enacted on 25 February. It creates the town councils’ Urban Planning Offices, meant for towns of 50,000 people or more.' },
+    { year: '1963', es: 'Se promulga la Ley 6232, el 25 de febrero. La ley dice que los pueblos crecían sin orden y que se levantaban obras en lugares que no tocaban. Crea las Oficinas de Planeamiento Urbano, pensadas para las ciudades de más de 50,000 habitantes.', en: 'Law 6232 is enacted on 25 February. It says towns were growing without order and works were going up in the wrong places. It creates the Urban Planning Offices, meant for cities of more than 50,000 people.', de: 'Am 25. Februar wird die Ley 6232 erlassen. Sie sagt, dass die Orte ungeordnet wuchsen und Bauten an falschen Stellen entstanden. Sie schafft die Stadtplanungsämter, gedacht für Städte mit mehr als 50.000 Einwohnern.' },
     { year: '2019', es: 'Un informe técnico del Senado señala que muchos ayuntamientos todavía no tenían su oficina.', en: 'A Senate technical report notes that many town councils still had no such office.' },
     { year: '2022', es: 'Llega la Ley 368-22 de Ordenamiento Territorial, con nuevas reglas para decidir el uso de cada terreno.', en: 'Land Use Planning Law 368-22 arrives, with new rules for deciding how each piece of land is used.' },
     { year: '2025', es: 'El 12 de diciembre, el Tribunal Constitucional dice que la Ley 368-22 sustituye el régimen de uso de suelo de la 6232. El permiso lo siguen dando las oficinas de planeamiento, no los regidores.', en: 'On 12 December the Constitutional Court says Law 368-22 replaces Law 6232’s land use rules. Permits still come from the planning offices, not the councillors.' },
@@ -83,6 +85,12 @@ module.exports = {
     es: 'La Ley 6232 es de 1963. Tiene más años que la nevera de la abuela, y como la nevera, todavía hay una parte que funciona.',
     en: 'Law 6232 dates from 1963. It is older than grandma\'s fridge, and like the fridge, one part of it still works.',
   },
+  articles: [
+    { n: '1', es: 'Las ciudades de más de 50,000 habitantes deben tener un órgano técnico que ordene su crecimiento.', en: 'Cities of more than 50,000 people must have an expert body to guide their growth.', de: 'Städte mit mehr als 50.000 Einwohnern müssen eine Fachstelle haben, die ihr Wachstum lenkt.' },
+    { n: '3', es: 'Las Oficinas de Planeamiento Urbano son cuerpos técnicos y de consejo que dependen directo de la sindicatura (hoy, la alcaldía).', en: 'The Urban Planning Offices are expert, advisory bodies that answer directly to the síndico’s office (today, the mayor’s).', de: 'Die Stadtplanungsämter sind beratende Fachstellen, die direkt der Leitung der Gemeinde (heute dem Bürgermeisteramt) unterstehen.' },
+    { n: '5', es: 'Funciones de la oficina: revisar los proyectos de edificios y urbanizaciones, preparar las reglas de zonas, y atender y orientar al público.', en: 'The office’s tasks: reviewing building and housing-estate projects, preparing zoning rules, and serving and guiding the public.', de: 'Aufgaben des Amtes: Bau- und Siedlungsprojekte prüfen, Zonenregeln vorbereiten, die Bürger empfangen und beraten.' },
+    { n: '8', es: 'La oficina da los permisos para construir, ampliar, demoler, usar o cambiar el uso de edificios y terrenos, y para poner letreros.', en: 'The office gives the permits to build, extend, demolish, use or change the use of buildings and land, and to put up signs.', de: 'Das Amt erteilt die Genehmigungen zum Bauen, Erweitern, Abreißen, Nutzen und Umnutzen von Gebäuden und Grundstücken und für Schilder.' },
+  ],
   faq: [
     {
       q: { es: '¿Qué es la Ley 6232?', en: 'What is Law 6232?' },
@@ -96,6 +104,10 @@ module.exports = {
       q: { es: '¿Los regidores pueden aprobar un uso de suelo?', en: 'Can the town councillors approve a land use?' },
       a: { es: 'Según la sentencia TC/1373/25, no: el Concejo de Regidores no es competente para dar permisos de uso de suelo a casos concretos. Ese criterio vale desde esa decisión hacia el futuro.', en: 'Under ruling TC/1373/25, no: the Council of Aldermen is not competent to grant land-use permits in particular cases. That view applies from that decision onwards.' },
     },
+    {
+      q: { es: '¿Hace falta permiso para poner un letrero en mi negocio?', en: 'Do I need a permit to put up a sign at my business?', de: 'Brauche ich eine Genehmigung für ein Schild an meinem Geschäft?' },
+      a: { es: 'Sí. El artículo 8 de la Ley 6232 pone los letreros y anuncios entre los permisos que da la Oficina de Planeamiento Urbano del ayuntamiento, igual que construir o cambiar el uso de un local. Pregunte ahí qué piden en su municipio.', en: 'Yes. Article 8 of Law 6232 lists signs and advertisements among the permits given by the town hall’s Urban Planning Office, like building or changing the use of premises. Ask there what your municipality requires.', de: 'Ja. Artikel 8 der Ley 6232 nennt Schilder und Werbung unter den Genehmigungen, die das Stadtplanungsamt der Gemeinde erteilt, genau wie das Bauen oder die Umnutzung eines Raums. Fragen Sie dort, was Ihre Gemeinde verlangt.' },
+    },
   ],
   services: ['municipal', 'licencia-construccion', 'obra-paralizada'],
   related: ['ley-368-22-ordenamiento-territorial', 'ley-176-07-municipios', 'ley-160-21-vivienda', 'ley-675-urbanizacion-y-ornato'],
@@ -103,7 +115,8 @@ module.exports = {
     { name: 'Tribunal Constitucional: sentencia TC/1373/25, sobre los permisos de uso de suelo y la Ley 6232 (12 de diciembre de 2025)', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc137325' },
     { name: 'Senado de la República, Memoria Histórica: informe técnico DETEREL 201/2019 sobre el proyecto de ley de trámites ante las Oficinas de Planeamiento Urbano (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/92cc7408-e20d-4b50-adf4-4526ddd202a7/download' },
     { name: 'Tribunal Constitucional: sentencia TC/0179/26, que aplica el cambio de criterio de la TC/1373/25', url: 'https://tribunalconstitucional.gob.do/content/sentencia-tc017926' },
+    { name: 'Biblioteca del Congreso Nacional: Ley 6232, G. O. núm. 8751 del 6 de abril de 1963 (Colección de Leyes de 1963, tomo 1, PDF)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Colección de Leyes, Decretos y Resoluciones, 1963)', url: 'https://bibliotecadelcongreso.gob.do/leyes/1963_Tomo1.pdf', fetched: '2026-12-20', edition: { es: 'texto original de 1963 (páginas 400–406 del tomo), sin las modificaciones posteriores', en: 'original 1963 text (pages 400–406 of the volume), without later changes' }, ocr: true, checkedBy: 'Claude (IA), cotejado con el escaneo a pedido de la firma, 2026-12-20', page: 398 },
 };

@@ -7,8 +7,8 @@ module.exports = {
   kind: 'ley',
   short: { es: 'Ley de Amnistía de Declaración Tardía de Nacimiento', en: 'Late Birth Registration Amnesty Law', de: 'Amnestiegesetz für die verspätete Geburtsanmeldung' },
   official: 'Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento',
-  date: null,
-  gaceta: null,
+  date: '2007-08-14',
+  gaceta: 'G. O. núm. 10434',
   status: {
     code: 'vigente',
     note: {
@@ -54,8 +54,8 @@ module.exports = {
     {
       h: { es: '¿Cómo se declaraba con la amnistía?', en: 'How was a child registered under the amnesty?' },
       p: {
-        es: 'Se llevaba al niño en persona ante el oficial del estado civil del lugar donde vivía quien lo declaraba. Allí se hacía una declaración jurada de palabra, con testigos que tuvieran cédula. El oficial podía pedir otros papeles para estar seguro, como la tarjeta de vacunas, una constancia de la escuela o la fe de bautismo.\n\nLas actas se anotaban en un libro especial, el Libro de Nacimiento Tardío con Amnistía. No había que ratificarlas en el tribunal, así que la familia podía sacar el acta enseguida, y el acta era gratis. Mentir en esa declaración era un delito, el perjurio, con cárcel y multa.',
-        en: 'The child was taken in person to the registrar of the place where the person declaring lived. There a spoken sworn statement was made, with witnesses who had a cédula. The registrar could ask for other papers to be sure, such as the vaccination card, a school record or the baptism record.\n\nThe records went into a special book, the Late Birth Registration with Amnesty Book. They did not need to be ratified in court, so the family could get the certificate right away, and it was free. Lying in that statement was a crime, perjury, punished with prison and a fine.',
+        es: 'Declaraban el papá y la mamá juntos. Si iba la mamá sola, el niño quedaba solo como hijo de ella; si la mamá faltaba, podía ir el papá. Se llevaba al niño en persona ante el oficial del estado civil del lugar donde vivían. Allí se hacía una declaración jurada de palabra, con uno o dos testigos que tuvieran cédula. El oficial podía pedir otros papeles para estar seguro, como la tarjeta de vacunas, una constancia de la escuela o la fe de bautismo.\n\nLas actas se anotaban en un libro especial, el Libro de Nacimiento Tardío con Amnistía. No había que ratificarlas en el tribunal, así que la familia podía sacar el acta enseguida, y el acta era gratis. Mentir en esa declaración era un delito, el perjurio, con dos a cinco años de reclusión y multa.',
+        en: 'The father and mother declared together. If the mother went alone, the child was entered only as hers; if the mother was missing, the father could go. The child was taken in person to the registrar of the place where they lived. There a spoken sworn statement was made, with one or two witnesses who had a cédula. The registrar could ask for other papers to be sure, such as the vaccination card, a school record or the baptism record.\n\nThe records went into a special book, the Late Birth Registration with Amnesty Book. They did not need to be ratified in court, so the family could get the certificate right away, and it was free. Lying in that statement was a crime, perjury, punished with two to five years in prison and a fine.',
       },
     },
     {
@@ -87,7 +87,7 @@ module.exports = {
   history: [
     { year: '2007', es: 'Declarar tarde a un niño era un lío de papeles y muchos se quedaban sin acta. El Congreso aprueba la Ley 218-07, que abre por tres años un camino fácil y gratis para declararlos.', en: 'Registering a child late meant piles of paperwork and many were left without a birth certificate. Congress passes Law 218-07, opening an easy, free path for three years.' },
     { year: '2007', es: 'En noviembre, la Junta Central Electoral propone cambiarla, pero la comisión de justicia del Senado da un informe en contra.', en: 'In November, the Central Electoral Board proposes changes, but the Senate justice committee reports against them.' },
-    { year: '2010', es: 'Se cumplen los tres años y la amnistía se acaba. El derecho a ser declarado sigue.', en: 'The three years run out and the amnesty ends. The right to be registered remains.' },
+    { year: '2010', es: 'El 14 de agosto se cumplen los tres años y la amnistía se acaba. El derecho a ser declarado sigue.', en: 'On 14 August the three years run out and the amnesty ends. The right to be registered remains.' },
     { year: '2023', es: 'La Ley 4-23 de Actos del Estado Civil pone las reglas de hoy: todo nacimiento en el país se registra sin costo.', en: 'Law 4-23 on Civil Status Acts sets today’s rules: every birth in the country is registered free of charge.' },
   ],
   quiz: [
@@ -120,14 +120,20 @@ module.exports = {
       q: { es: '¿El acta dice que fue una declaración tardía?', en: 'Does the certificate say it was a late registration?' },
       a: { es: 'No. La Ley 4-23 manda que las copias de las actas no digan si la declaración fue a tiempo o tardía.', en: 'No. Law 4-23 says copies of certificates must not state whether the registration was on time or late.' },
     },
+    {
+      q: { es: 'Declararon a mi hijo con la amnistía, ¿su acta vale igual?', en: 'My child was registered under the amnesty. Is the certificate just as valid?', de: 'Mein Kind wurde mit der Amnestie eingetragen. Gilt die Urkunde genauso?' },
+      a: { es: 'Sí. El artículo 8 dice que esas declaraciones no tenían que pasar por un tribunal y que el acta se podía sacar enseguida. Lo único distinto era el libro donde se anotaban. Y hoy la Ley 4-23 manda que las copias no digan si fue tardía.', en: 'Yes. Article 8 says those registrations did not have to go through a court and that the certificate could be issued at once. The only difference was the book they were entered in. And today Law 4-23 says copies must not state that it was late.', de: 'Ja. Artikel 8 sagt, dass diese Eintragungen nicht vor Gericht bestätigt werden mussten und die Urkunde sofort ausgestellt werden konnte. Anders war nur das Buch, in dem sie standen. Und heute verlangt die Ley 4-23, dass Kopien nicht angeben, ob die Eintragung verspätet war.' },
+    },
   ],
   services: ['declaracion-tardia', 'actas-civil'],
   related: ['ley-4-23-actos-del-estado-civil', 'ley-659-actos-del-estado-civil', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes', 'ley-8-92-cedula'],
   sources: [
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial 2007, núm. 10434 del 20 de agosto de 2007, Ley 218-07 (PDF del año)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2007.pdf' },
     { name: 'Senado: informe de la Comisión de Justicia sobre el proyecto de ley de declaración tardía de nacimiento, con los cambios aprobados (2007, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/ac8e078e-237c-4716-ba54-fb82f3f07bea/download' },
     { name: 'Senado: Proyecto de Ley de Amnistía de Declaración Tardía de Nacimiento (PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/e368afe9-3e0b-4439-a947-f95d247aa5b7/download' },
     { name: 'Senado: informe sobre el proyecto de modificación de la Ley núm. 218-07 de Amnistía de Declaración Tardía de Nacimiento (noviembre de 2007, PDF)', url: 'https://memoriahistorica.senadord.gob.do/bitstreams/dd465fb1-c262-43c5-857d-3b393423ec51/download' },
     { name: 'Poder Judicial: Ley núm. 4-23, Orgánica de los Actos del Estado Civil, artículos 69, 71, 73, 89 a 93 (PDF)', url: 'https://poderjudicial.gob.do/wp-content/uploads/2023/08/Ley4-23-Estado-Civil-deroga-la-Ley-659.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 10434, 20 de agosto de 2007)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2007.pdf', fetched: '2026-12-23', edition: { es: 'texto publicado en la Gaceta Oficial (páginas 72–77 del número 10434; página 3692 del PDF del año)', en: 'text published in the Official Gazette (pages 72–77 of issue 10434; page 3692 of the year’s PDF)', de: 'im Amtsblatt veröffentlichter Text (Seiten 72–77 der Nr. 10434; Seite 3692 der Jahres-PDF)' }, ocr: false, page: 3692 },
 };

@@ -138,6 +138,10 @@ module.exports = {
       q: { es: '¿Qué es ProDominicana?', en: 'What is ProDominicana?' },
       a: { es: 'Es el nombre con que el Centro de Exportación e Inversión de la República Dominicana (CEI-RD) promueve las exportaciones y atrae la inversión desde 2017. El CEI-RD es la oficina que lleva el registro de la inversión extranjera desde la Ley 98-03.', en: 'It is the name under which the Dominican Republic Export and Investment Centre (CEI-RD) has promoted exports and attracted investment since 2017. The CEI-RD has kept the foreign investment registry since Law 98-03.' },
     },
+    {
+      q: { es: '¿Qué cambió con la reforma de impuestos de 2026?', en: 'What changed with the 2026 tax reform?', de: 'Was hat sich mit der Steuerreform von 2026 geändert?' },
+      a: { es: 'Tres cosas para quien invierte. Primero: por una misma inversión no se pueden usar dos regímenes de incentivos a la vez. Segundo: desde 2027 se quita el impuesto de 1% por formar una compañía o subirle el capital. Tercero: la empresa que paga regalías al exterior debe retener el 15% del valor bruto.', en: 'Three things for investors. First: you cannot use two incentive regimes at once for the same investment. Second: from 2027 the 1% tax on forming a company or raising its capital is removed. Third: a company that pays royalties abroad must withhold 15% of the gross amount.', de: 'Drei Dinge für Investoren. Erstens: Für dieselbe Investition darf man nicht zwei Förderregelungen zugleich nutzen. Zweitens: Ab 2027 entfällt die Steuer von 1 % auf Firmengründung und Kapitalerhöhung. Drittens: Wer Lizenzgebühren ins Ausland zahlt, muss 15 % des Bruttobetrags einbehalten.' },
+    },
   ],
   services: ['inversion-registro', 'inversion-salida', 'planificacion-fiscal', 'sucursal', 'compra-empresa', 'proteccion-inversion-tratados'],
   related: ['ley-479-08-sociedades-comerciales', 'ley-8-90-zonas-francas', 'ley-158-01-turismo', 'ley-183-02-monetaria-y-financiera', 'ley-171-07-jubilados-y-rentistas', 'ley-544-14-derecho-internacional-privado', 'ley-489-08-arbitraje-comercial'],
@@ -145,6 +149,7 @@ module.exports = {
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial de 1995, núm. 9915 (30 de noviembre de 1995), Ley 16-95 sobre Inversión Extranjera (PDF, páginas 942–948)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1995.pdf' },
     { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial de 2004, núm. 10272 (20 de marzo de 2004), Decreto 214-04, Reglamento de Aplicación del Registro de la Inversión Extranjera (PDF)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2004.pdf' },
     { name: 'Acento: el Gobierno crea ProDominicana para atraer inversión extranjera directa (26 de agosto de 2017)', url: 'https://acento.com.do/economia/gobierno-crea-prodominicana-atraer-inversion-extranjera-directa-8486513.html' },
+    { name: 'DGII: Ley núm. 30-26, artículos 1, 21 y 58 (PDF)', url: 'https://dgii.gov.do/transparencia/baseLegal/Documents/Leyes/30-26.pdf' },
   ],
   checked: '2026-12-20',
   fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial núm. 9915, 30 de noviembre de 1995)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_1995.pdf', fetched: '2026-12-20', edition: { es: 'texto original publicado en la Gaceta Oficial (páginas 942–948 del tomo de 1995), sin los cambios de la Ley 98-03', en: 'original text published in the Official Gazette (pages 942–948 of the 1995 volume), without the changes made by Law 98-03' }, ocr: false, page: 942 },

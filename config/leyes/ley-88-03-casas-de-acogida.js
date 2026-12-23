@@ -12,8 +12,9 @@ module.exports = {
   status: {
     code: 'vigente',
     note: {
-      es: 'En vigor. La desarrollan los Decretos 1467-04 y 1518-04 de 2004. En 2026 se trabaja en el proyecto de una ley integral contra la violencia hacia las mujeres (llamada Ley Mirabal), que todavía no ha sido aprobada.',
-      en: 'In force. It is implemented by Decrees 1467-04 and 1518-04 of 2004. In 2026 work continues on a draft comprehensive law on violence against women (called the Ley Mirabal), which has not yet been passed.',
+      es: 'En vigor. La desarrollan los Decretos 1467-04 y 1518-04 de 2004. En octubre de 2026 el Gobierno entregó a la Cámara de Diputados el proyecto de una ley integral contra la violencia hacia las mujeres (llamada Ley Mirabal). A diciembre de 2026 todavía es un proyecto.',
+      en: 'In force. It is implemented by Decrees 1467-04 and 1518-04 of 2004. In October 2026 the Government handed the Chamber of Deputies a draft comprehensive law on violence against women (called the Ley Mirabal). As of December 2026 it is still a bill.',
+      de: 'In Kraft. Die Decretos 1467-04 und 1518-04 von 2004 regeln die Umsetzung. Im Oktober 2026 übergab die Regierung der Abgeordnetenkammer den Entwurf eines umfassenden Gesetzes gegen Gewalt an Frauen (Ley Mirabal genannt). Im Dezember 2026 ist es weiterhin ein Entwurf.',
     },
   },
   topic: 'familia',
@@ -74,8 +75,9 @@ module.exports = {
     {
       h: { es: '¿Y la ley de violencia?', en: 'And the violence law?' },
       p: {
-        es: 'La casa de acogida protege. Castigar al agresor y pedir órdenes de protección es otro camino, el de la denuncia ante la fiscalía, que se rige por las leyes de violencia intrafamiliar y por el Código Penal.\n\nLas dos cosas pueden ir juntas: la mujer puede estar a salvo en un refugio mientras su denuncia avanza. Un abogado de Juris, él o ella, puede explicarle los pasos de la denuncia y de la orden de protección.',
-        en: 'A shelter protects. Punishing the abuser and seeking protection orders is another path, a complaint to the prosecutor, governed by the domestic violence laws and the Penal Code.\n\nBoth can go together: a woman can be safe in a shelter while her complaint moves forward. A Juris lawyer can explain the steps of the complaint and the protection order.',
+        es: 'La casa de acogida protege. Castigar al agresor y pedir órdenes de protección es otro camino, el de la denuncia ante la fiscalía. Hoy esas reglas están en el Código Penal, la Ley 74-25.\n\nLas dos cosas pueden ir juntas. Entre las órdenes de protección que permite el Código Penal hay una para que la víctima entre a una casa de acogida, pública o privada. La fiscalía puede darla de forma provisional mientras el juez decide. Un abogado de Juris, él o ella, puede explicarle los pasos de la denuncia y de la orden de protección.',
+        en: 'A shelter protects. Punishing the abuser and seeking protection orders is another path, a complaint to the prosecutor. Today those rules are in the Penal Code, Law 74-25.\n\nBoth can go together. One of the protection orders in the Penal Code is for the victim to be taken into a shelter, public or private. The prosecutor’s office can give it provisionally while the judge decides. A Juris lawyer can explain the steps of the complaint and the protection order.',
+        de: 'Ein Schutzhaus schützt. Den Täter zu bestrafen und Schutzanordnungen zu beantragen ist ein anderer Weg: die Anzeige bei der Staatsanwaltschaft. Heute stehen diese Regeln im Strafgesetzbuch, der Ley 74-25.\n\nBeides kann zusammen laufen. Eine der Schutzanordnungen des Strafgesetzbuchs sieht vor, dass das Opfer in ein öffentliches oder privates Schutzhaus aufgenommen wird. Die Staatsanwaltschaft kann sie vorläufig erlassen, bis der Richter entscheidet. Eine Anwältin oder ein Anwalt von Juris kann Ihnen die Schritte der Anzeige und der Schutzanordnung erklären.',
       },
     },
   ],
@@ -97,6 +99,7 @@ module.exports = {
   joke: null,
   articles: [
     { n: '5', es: 'Las casas dependen del Ministerio de la Mujer y las dirige un consejo que él preside, con Salud Pública, la Procuraduría, el órgano rector de la niñez y una organización que ayuda a víctimas.', en: 'The shelters depend on the Ministry of Women and are run by a council it chairs, with Public Health, the Attorney General’s Office, the governing body for children and an organisation that helps victims.' },
+    { n: '131', ley: 'ley-74-25-codigo-penal', es: 'Ley 74-25: una de las órdenes de protección es el ingreso de la víctima a un lugar de acogida o refugio, público o privado.', en: 'Law 74-25: one of the protection orders is taking the victim into a public or private shelter.', de: 'Ley 74-25: Eine der Schutzanordnungen ist die Aufnahme des Opfers in ein öffentliches oder privates Schutzhaus.' },
   ],
   faq: [
     {
@@ -128,6 +131,9 @@ module.exports = {
     { name: 'Ministerio de Interior y Policía: Resolución MIP-RR-0003-2026 sobre la certificación de los Puntos VIDA (PDF)', url: 'https://mip.gob.do/wp-content/uploads/2023/06/Resolucion-num.-MIP-RR-0003-2026-Punto-Vida_removed.pdf' },
     { name: 'Acento: Gobierno anuncia medidas para reforzar la protección de mujeres víctimas de violencia en las casas de acogida (6 de julio de 2026)', url: 'https://acento.com.do/actualidad/gobierno-anuncia-medidas-para-reforzar-la-proteccion-de-mujeres-victimas-de-violencia-en-las-casas-de-acogida-9713015.html' },
     { name: 'Acento: nota del 27 de septiembre de 2026 con las líneas de ayuda (*212, Línea Vida 809-200-1202, 9-1-1)', url: 'https://acento.com.do/actualidad/thiara-quiso-terminar-una-relacion-marcada-por-el-maltrato-y-ahora-lucha-por-sobrevivir-en-una-cama-de-hospital-9760105.html' },
+    { name: 'Presidencia de la República: Presentan ante el Congreso Nacional la propuesta de Ley Mirabal (14 de octubre de 2026)', url: 'https://presidencia.gob.do/noticias/presentan-ante-el-congreso-nacional-la-propuesta-de-ley-mirabal-para-fortalecer-la' },
+    { name: 'Acento: Lo que el texto dice y lo que se dice del texto, sobre el proyecto de Ley Mirabal (16 de diciembre de 2026)', url: 'https://acento.com.do/opinion/lo-que-el-texto-dice-y-lo-que-se-dice-del-texto-9808286.html' },
+    { name: 'DGII: Código Penal, Ley núm. 74-25 consolidada con la Ley núm. 44-26, art. 131 (PDF)', url: 'https://dgii.gov.do/transparencia/CIGCN/Marco%20Legal%20CIGCN/Codigo%20Penal%20de%20la%20Rep%C3%BAblica%20Dominicana%20-%20Consolidado%20con%20modificaciones.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
 };

@@ -108,6 +108,7 @@ module.exports = {
   },
   articles: [
     { n: '14', es: 'Si un funcionario o una entidad de servicios públicos comete un acto excesivo, ilegal o arbitrario, el afectado puede quejarse ante el Defensor del Pueblo, que no puede anular actos pero sí sugerir cambios.', en: 'If an official or public-service entity commits an excessive, illegal or arbitrary act, the person affected can complain to the Ombudsman, who cannot annul acts but can suggest changes.' },
+    { n: '15', es: 'El funcionario debe contestarle al Defensor por escrito en 30 días hábiles. Si es urgente, el Defensor puede pedir respuesta en 3 a 15 días.', en: 'The official must answer the Ombudsman in writing within 30 working days. If it is urgent, the Ombudsman may ask for an answer in 3 to 15 days.', de: 'Der Beamte muss dem Defensor innerhalb von 30 Werktagen schriftlich antworten. Wenn es eilt, kann der Defensor eine Antwort in 3 bis 15 Tagen verlangen.' },
     { n: '19', es: 'Las quejas pueden ser por escrito, de palabra o por cualquier medio, y están libres de tributos.', en: 'Complaints may be written, spoken or made by any means, and are free of charges.' },
     { n: '20', es: 'Las quejas se presentan dentro del año desde que se conoció la anomalía; el Defensor puede aceptarlas después si lo decide.', en: 'Complaints are filed within one year of learning of the problem; the Ombudsman may accept later ones at its discretion.' },
     { n: '24', es: 'El Defensor del Pueblo decide en no más de 60 días hábiles desde que recibe la queja.', en: 'The Ombudsman decides within 60 working days of receiving the complaint.' },
@@ -129,6 +130,10 @@ module.exports = {
       q: { es: '¿El Defensor del Pueblo puede anular una multa o una decisión?', en: 'Can the Ombudsman cancel a fine or a decision?' },
       a: { es: 'No. Puede investigar, sugerir cambios, amonestar al funcionario y hacer pública la falta, pero anular un acto le corresponde a la propia administración por un recurso o a un tribunal.', en: 'No. It can investigate, suggest changes, admonish the official and make the fault public, but annulling an act is for the administration itself through an appeal, or for a court.' },
     },
+    {
+      q: { es: '¿Puedo quejarme por un familiar que no puede ir?', en: 'Can I complain for a relative who cannot go?', de: 'Kann ich mich für einen Angehörigen beschweren, der nicht hingehen kann?' },
+      a: { es: 'Sí. Si la persona está incapacitada, pueden quejarse sus familiares o cualquiera que tenga interés. No importa la nacionalidad ni la edad, ni si la persona está presa. Si no tiene cédula, vale otro documento o un testigo que la conozca.', en: 'Yes. If the person is incapacitated, relatives or anyone with an interest may complain. Nationality and age do not matter, nor whether the person is in prison. If they have no cédula, another document will do, or a witness who knows them.', de: 'Ja. Ist die Person dazu nicht in der Lage, können sich Angehörige oder jeder mit einem Interesse beschweren. Staatsangehörigkeit und Alter spielen keine Rolle, auch nicht, ob die Person in Haft ist. Fehlt die Cédula, reicht ein anderes Dokument oder ein Zeuge, der sie kennt.' },
+    },
   ],
   services: ['queja-funcionarios', 'recurso-administrativo', 'amparo'],
   related: ['ley-107-13-derechos-ante-la-administracion', 'ley-200-04-acceso-a-la-informacion', 'constitucion-dominicana', 'ley-13-07-tribunal-contencioso'],
@@ -137,6 +142,8 @@ module.exports = {
     { name: 'Senado de la República, Memoria Histórica: ley que modifica los artículos 4 y 7 de la Ley 19-01, aprobada en diciembre de 2009 (PDF)', url: 'https://memoriahistorica.senadord.gob.do/server/api/core/bitstreams/9d83d21a-59e4-429b-9229-8848e1319ada/content' },
     { name: 'Constitución de la República Dominicana 2024, artículos 190 a 192 (PDF, Consultoría Jurídica del Poder Ejecutivo)', url: 'https://www.consultoria.gov.do/uploads/1786127298458-819263307.pdf' },
     { name: 'Acento: ¿Tiene carácter unipersonal el Defensor del Pueblo? (2 de septiembre de 2022; cita la Ley 367-09)', url: 'https://acento.com.do/opinion/tiene-caracter-unipersonal-el-defensor-del-pueblo-9101457.html' },
+    { name: 'Biblioteca del Congreso Nacional: Gaceta Oficial, tomo de 2001, Ley núm. 19-01 (PDF del año, páginas 317–326)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf' },
   ],
-  checked: '2026-12-20',
+  checked: '2026-12-23',
+  fulltext: { name: 'Biblioteca del Congreso Nacional (Gaceta Oficial, tomo de 2001)', url: 'https://bibliotecadelcongreso.gob.do/gaceta/Gaceta_oficial_2001.pdf', fetched: '2026-12-23', edition: { es: 'texto original de 2001, sin los cambios que hizo la Ley 367-09 a los artículos 4 y 7', en: 'original 2001 text, without the changes Law 367-09 made to articles 4 and 7', de: 'ursprünglicher Text von 2001, ohne die Änderungen der Ley 367-09 an den Artikeln 4 und 7' }, ocr: false, page: 317 },
 };
