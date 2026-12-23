@@ -5057,7 +5057,7 @@ main > .section:first-child, main > .wrap.section:first-child { padding-top: cla
   .cat-more .btn.btn-ghost { border-color: transparent; background: transparent; }
 }
 /* 11. Slow, quiet motion: things arrive by fading up a little, never by swinging; floating art drifts slowly */
-.js .reveal { transform: translateY(12px); transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .reveal { transform: translateY(8px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .js .reveal.in { transform: none; }
 .illus { animation-duration: 10s; }
 @keyframes float { 50% { transform: translateY(-5px); } }
@@ -5824,7 +5824,11 @@ html:not(.js) .snd-btn { visibility: hidden; }
 .ho-extra { grid-area: extra; align-self: start; min-width: 0; }
 .ho-say h1 { font-size: clamp(2.05rem, 4.4vw, 3.3rem); }
 .st { position: relative; min-width: 0; margin: 0; scroll-margin-top: 110px; padding: clamp(1.1rem, 2.2vw, 1.7rem); background: #fff; border: 1px solid rgba(0, 45, 98, .1); border-top: 6px solid #e0a526; border-radius: 24px; box-shadow: 0 2px 6px rgba(0, 25, 60, .06), 0 30px 60px -28px rgba(0, 25, 60, .5); }
-.st-leo { position: absolute; right: 22px; top: -84px; width: 104px; height: auto; pointer-events: none; }
+/* He stands in the card's corner: he rises above it less than the band's own top space, so his ears are never cut by the header */
+.st-leo { position: absolute; right: 18px; top: -34px; width: 88px; height: auto; pointer-events: none; }
+@media (min-width: 641px) {
+  .st-h { padding-right: 88px; }
+}
 .st-h { margin: 0 0 .7rem; font-size: clamp(1.35rem, 2.3vw, 1.7rem); line-height: 1.2; }
 .st-h label { font: inherit; margin: 0; color: inherit; }
 .st textarea { display: block; width: 100%; min-height: 5.6rem; margin: 0; font-size: 1.05rem; line-height: 1.45; border-radius: 14px; }
@@ -6031,3 +6035,51 @@ html:not(.js) .snd-btn { visibility: hidden; }
   .vp-tri { transition: none; }
   .vp-play:hover .vp-tri { transform: none; }
 }
+/* ---------- Page by page (audit of December 2026) ---------- */
+/* Leo waits for the landscape (app.js adds .pj-on when its picture has loaded) */
+.js .paisaje:not(.pj-on) .pj-leo { visibility: hidden; animation: none; }
+/* Thirteen areas always leave one alone in its row: it takes the row */
+.cat-tiles > .cat-tile:last-child, .pk-tiles > .pk-tile:last-child { grid-column: 1 / -1; }
+/* A law: the picture beside the words on wide screens, the plain explanation first, its legal history behind a tap */
+details.lw-note { margin: 0.3rem 0 1rem; padding: 0; border: 0; }
+details.lw-note > summary { display: inline-block; padding: 0.55rem 0; cursor: pointer; color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+details.lw-note > .hint { margin: 0.2rem 0 0; }
+@media (min-width: 760px) {
+  .lw-law > .lw-hero { float: right; width: 45%; margin: 0.4rem 0 1rem 1.8rem; }
+  .lw-law > .lw-deal { clear: both; }
+}
+/* The library: the search is on the first screen, the picture beside it (wide) or after it (phone) */
+@media (min-width: 900px) {
+  .lw-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3rem; align-content: start; }
+  .lw-head > * { grid-column: 1; min-width: 0; }
+  .lw-head .lw-hero { grid-column: 2; grid-row: 1 / 6; align-self: center; max-width: none; margin: 0; }
+  .lw-head > .lw-week { grid-column: 2; grid-row: 6 / 12; align-self: start; margin-top: 1.2rem; }
+  .lw-head.lw-on { display: block; }
+}
+@media (max-width: 899px) {
+  .lw-head:not(.lw-on) { display: flex; flex-direction: column; align-items: stretch; }
+  .lw-head > .eyebrow, .lw-head > h1, .lw-head > .lead, .lw-head > .lw-search, .lw-head > .lw-tip, .lw-head > .lw-try { order: 0; }
+  .lw-head > .lw-hero { order: 1; margin-top: 1rem; }
+  .lw-head > .lw-histlink, .lw-head > .lw-week { order: 2; }
+}
+@media (max-width: 640px) {
+  .lw-head h1 { font-size: 1.7rem; }
+  .lw-head .lead { font-size: 1.02rem; }
+  .lw-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .lw-topics a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 0.4rem 0.6rem; border-radius: 14px; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
+  .lw-topics a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .foot-areas h2 { display: none; }
+}
+/* Booking: even rows of times, and "more days" as wide as the days */
+@media (min-width: 760px) {
+  html:not(.ts-1):not(.ts-2) .ux4-book .slot-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* The client's office: the law of the week and the suggestions stand under the cases, beside the lawyer's column */
+.pd .pd-also { margin: 0; padding: 0; }
+.pd .pd-also h2 { margin-top: 0; }
+.pd .pd-lweek .lweek { height: auto; }
+@media (min-width: 1000px) {
+  .pd .pd-grid { grid-template-rows: repeat(6, auto) 1fr; }
+  .pd .pd-also .pu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ux4-book .day-tabs .ux4-more-days { grid-column: 1 / -1; }

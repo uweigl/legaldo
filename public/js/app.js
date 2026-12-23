@@ -232,6 +232,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let rafS = 0;
     addEventListener('scroll', () => { if (rafS) return; rafS = requestAnimationFrame(() => { rafS = 0; hero.style.setProperty('--sy', Math.min(scrollY, 900) + 'px'); }); }, { passive: true });
   }
+  // Leo joins the landscape once its picture is there: he never stands in an empty sky
+  const land = document.querySelector('.paisaje'), landPic = land && land.querySelector('picture img');
+  if (landPic) { const on = () => land.classList.add('pj-on'); if (landPic.complete && landPic.naturalWidth) on(); else landPic.addEventListener('load', on, { once: true }); }
+
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card, .card, .task').forEach((el) => {
@@ -692,10 +696,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
-  // Fade sections in as they scroll into view
-  const items = document.querySelectorAll('.grid-4 > *, .steps > li, .tpl-grid > *, .service, main h2');
+  // Cards fade in a little before they scroll into view. Headings never do: whoever scrolls must find the titles there
+  const items = document.querySelectorAll('.grid-4 > *, .steps > li, .tpl-grid > *, .service');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && items.length < 400) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 160px 0px' });
     // The first report on each item says where it is without forcing a layout: only those below the screen fade in later
     const first = new IntersectionObserver((entries) => entries.forEach((e) => {
       first.unobserve(e.target);
@@ -1753,11 +1757,11 @@ try {
     });
     if (tz && first) {
       const diff = DR_OFFSET_MIN - first.getTimezoneOffset(); // minutes the visitor is ahead of Santo Domingo
-      if (diff === 0) tz.textContent = '🌎 ' + tz.textContent.replace(/^🌎\s*/, '') + ' ' + tz.dataset.same;
+      if (diff === 0) tz.textContent = tz.textContent.trim() + ' ' + tz.dataset.same;
       else {
         const abs = Math.abs(diff), h = Math.floor(abs / 60), m = abs % 60;
         const dur = (h ? h + ' ' + (h === 1 ? ldT('hora', 'hour', 'Stunde') : ldT('horas', 'hours', 'Stunden')) : '') + (m ? (h ? ' ' : '') + m + ' min' : '');
-        tz.textContent = '🌎 ' + (diff > 0 ? tz.dataset.ahead : tz.dataset.behind).replace('{d}', dur).replace('{z}', zoneCity() || '?');
+        tz.textContent = (diff > 0 ? tz.dataset.ahead : tz.dataset.behind).replace('{d}', dur).replace('{z}', zoneCity() || '?');
         tz.classList.add('is-away');
       }
     }

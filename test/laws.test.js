@@ -203,6 +203,11 @@ test('Leo stands whole above the footer', async () => {
   const page = await (await get('/leyes')).text();
   assert.match(page, /class="pj-leo" src="\/img\/paisaje\/leo-(alba|dia|tarde|noche)\.webp/);
   assert.doesNotMatch(page, /class="peek/);
+  // headings are there at once: only cards fade in on scroll
+  assert.doesNotMatch(require('node:fs').readFileSync('public/js/app.js', 'utf8'), /querySelectorAll\('[^']*main h2'\)/);
+  // a law starts with its plain explanation; what has been changed in it waits behind a tap
+  const law = await (await get('/leyes/ley-16-92-codigo-de-trabajo')).text();
+  assert.ok(law.indexOf('class="lw-intro"') < law.indexOf('<details class="lw-note"') && law.includes('<details class="lw-note"'));
 });
 
 test('every law has a video kit for the Despacho; a finished video gets its page, player, subtitles and VideoObject', async () => {

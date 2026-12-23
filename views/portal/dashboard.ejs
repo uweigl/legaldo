@@ -297,14 +297,12 @@
   </div>
   <% } %>
   <% if (!sideFirst) side(); %>
-  </div>
-</section>
 <% if (locals.lawWeek) { %>
 <%# Ley de la semana from the Biblioteca Juris (src/law-week.js) %>
-<section class="wrap section-tight pd-lweek" aria-label="<%= tr('Ley de la semana', 'Law of the week', 'Gesetz der Woche') %>"><%- include('../partials/law-week', { wl: lawWeek, compact: true }) %></section>
+<section class="pd-main pd-lweek" aria-label="<%= tr('Ley de la semana', 'Law of the week', 'Gesetz der Woche') %>"><%- include('../partials/law-week', { wl: lawWeek, compact: true }) %></section>
 <% } %>
 <% if (suggestions.length) { %>
-<section class="wrap section also pd-also">
+<section class="pd-main also pd-also">
   <h2><%= tr('También le puede servir', 'Also useful for you', 'Das könnte Ihnen auch helfen') %></h2>
   <p class="hint"><%= myCases.length ? tr('Lo que suele venir después de un caso como el suyo. Sin compromiso: mire el precio y decida.', 'What usually comes next after a case like yours. No obligation: see the price and decide.', 'Was nach einem Fall wie Ihrem oft folgt. Unverbindlich: Sehen Sie sich den Preis an und entscheiden Sie.') : tr('Según lo que nos contó de usted.', 'Based on what you told us about yourself.', 'Nach dem, was Sie uns über sich erzählt haben.') %></p>
   <div class="pu-grid">
@@ -314,4 +312,6 @@
   </div>
 </section>
 <% } %>
+  </div>
+</section>
 <%- include('../partials/bottom') %>
