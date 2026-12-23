@@ -101,7 +101,7 @@ test('the service lists search with everyday phrases and show the way to a lawye
 
 test('a service page says at a glance what you need and keeps the next step in reach', async () => {
   const page = await html('/servicios/divorcio');
-  assert.match(page, /<p class="s2-docs"><small>Lo que necesita<\/small><a href="#lo-que-necesita">3 documentos<\/a><\/p>/);
+  assert.match(page, /<p class="s2-docs"><small>Lo que necesita<\/small><a href="#lo-que-necesita">4 documentos<\/a><\/p>/);
   assert.match(page, /<details class="c2-fold" id="lo-que-necesita" open>/);
   const bar = /<div class="s2-sticky" data-s2-sticky hidden>[\s\S]*?<\/div>/.exec(page);
   assert.ok(bar, 'the phone bar starts hidden');
