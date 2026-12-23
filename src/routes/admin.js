@@ -623,7 +623,9 @@ r.get('/consultas/:id/comprobante', (req, res) => {
   if (!k || !k.receipt_stored) return res.status(404).render('error', { title: '404', code: 404 });
   const path = require('node:path');
   const file = path.join(require('../db').UPLOAD_DIR, path.basename(k.receipt_stored));
-  if (/^image\/|^application\/pdf$/.test(k.receipt_mime || '')) { res.type(k.receipt_mime); res.set('Content-Disposition', 'inline'); return res.sendFile(file); }
+  // Shown by the file's name, never by the type the sender claimed (an "image" can be an SVG page with a form in it)
+  const type = require('./portal').VIEWABLE[path.extname(k.receipt_name || '').toLowerCase()];
+  if (type) { res.type(type); res.set('Content-Disposition', 'inline'); return res.sendFile(file); }
   res.download(file, k.receipt_name || 'comprobante');
 });
 

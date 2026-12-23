@@ -15,6 +15,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
 if (sec.PROD) app.set('trust proxy', 1);
 
+app.use(sec.clientAddress);
 app.use(sec.securityHeaders);
 // Health check for the host (Fly.io polls it): no session, no database write, no redirect.
 app.get('/salud', (req, res) => res.set('Cache-Control', 'no-store').json({ ok: true }));
@@ -253,9 +254,13 @@ app.use('/admin', sec.requireAdmin, require('./src/routes/admin'));
 app.use((req, res) => res.status(404).render('error', { title: '404', code: 404 }));
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
-  console.error(err);
-  if (!res.locals.tr) Object.assign(res.locals, helpers('es'), { i18n: require('./src/i18n'), lang: 'es', firm, user: null, flash: null, path: req.path, csrfField: '', year: new Date().getFullYear() });
-  res.status(500).render('error', { title: '500', code: 500 });
+  // A request nobody could answer (a broken address, a form over the size limit) is the sender's, not a failure of ours.
+  const code = err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (code === 500) console.error(err);
+  if (res.headersSent) return next(err);   // half a page has gone out: Express closes the connection
+  const plain = () => res.status(code).type('text').send(`${code}: ${code === 500 ? 'Algo falló de nuestro lado. Intente de nuevo en unos minutos. / Something went wrong on our side. Please try again in a few minutes.' : 'No pudimos leer lo que llegó. Vuelva a la página e intente de nuevo. / We could not read what arrived. Go back to the page and try again.'}`);
+  if (!res.locals.tr) return plain();      // it failed before the page helpers were set
+  res.status(code).render('error', { title: String(code), code }, (e, html) => { if (e) { console.error(e); return plain(); } res.send(html); });
 });
 
 // First-run bootstrap: create the lawyer's admin account from the environment.
@@ -284,9 +289,9 @@ if (require.main === module) {
   const port = process.env.PORT || 3000;
   app.listen(port, () => console.log(`${firm.name} running on http://localhost:${port}`));
   require('./src/office-jobs').start(); // Leo's reminders for the lawyers
+  require('./src/backup').sweep(); // copies a download cut off by a restart left behind
+  require('./src/law-search').warm(); // so the first search does not wait for the whole library to be read
   require('./src/indexnow').start(); // live site only: tells search engines about new and changed pages
 }
 
 module.exports = { app, bootstrapAdmin };
-  require('./src/backup').sweep(); // copies a download cut off by a restart left behind
-  require('./src/law-search').warm(); // so the first search does not wait for the whole library to be read

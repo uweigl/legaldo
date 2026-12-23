@@ -877,5 +877,6 @@ r.post('/consultas/:id/cancelar', (req, res) => {
 
 module.exports = r;
 // The Despacho shows the lawyer what the client's case page asks of them right now.
+module.exports.VIEWABLE = VIEWABLE;
 module.exports.nextStep = nextStep;
 module.exports.checklistFor = checklistFor;
