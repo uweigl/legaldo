@@ -278,22 +278,57 @@ function letterFor(type, query) {
   return { text: L0.body(v, d).join('\n\n') };
 }
 
+// ---------- time worked (shared by the work calculators) ----------
+// The first and the last day both count as worked: 1 January to 31 December is one full year. "Exactly" and "more
+// than" matter in arts. 76, 80 and 180, so the days left over are kept. A month that lacks the day ends on the 1st.
+function timeWorked(inicio, fin) {
+  const [y, m, d] = inicio.split('-').map(Number), end = Date.parse(`${fin}T00:00:00Z`) + 864e5;
+  const after = (n) => { const t = new Date(Date.UTC(y, m - 1 + n, d)); if (t.getUTCDate() !== d) t.setUTCDate(1); return t.getTime(); };
+  const E = new Date(end);
+  let months = (E.getUTCFullYear() - y) * 12 + E.getUTCMonth() - (m - 1);
+  if (after(months) > end) months--;
+  return { months, years: Math.floor(months / 12), rest: months % 12, days: Math.round((end - after(months)) / 864e5) };
+}
+// "3 años, 2 meses y 1 día", without the parts that are zero.
+function timeText({ years, rest, days }) {
+  const parts = [[years, b('año', 'year', 'Jahr'), b('años', 'years', 'Jahre')], [rest, b('mes', 'month', 'Monat'), b('meses', 'months', 'Monate')], [days, b('día', 'day', 'Tag'), b('días', 'days', 'Tage')]].filter(([n]) => n);
+  const join = (l, and) => { const w = parts.map(([n, one, many]) => `${n} ${(n === 1 ? one : many)[l]}`); return w.length > 1 ? `${w.slice(0, -1).join(', ')} ${and} ${w[w.length - 1]}` : w[0]; };
+  return b(join('es', 'y'), join('en', 'and'), join('de', 'und'));
+}
+// Months of salary earned between two dates of a period: whole months count as one, a part month by its calendar days.
+function salaryMonths(a, z) {
+  let total = 0;
+  for (let y = Number(a.slice(0, 4)), m = Number(a.slice(5, 7)); `${y}-${String(m).padStart(2, '0')}` <= z.slice(0, 7); m === 12 ? (y++, m = 1) : m++) {
+    const ym = `${y}-${String(m).padStart(2, '0')}`, len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const from = a.startsWith(ym) ? Number(a.slice(8)) : 1, to = z.startsWith(ym) ? Number(z.slice(8)) : len;
+    total += (to - from + 1) / len;
+  }
+  return total;
+}
+const cents = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+// Notice, art. 76: from 3 to 6 months, 7 days; over 6 months and up to a year, 14; after a year, 28.
+const noticeDaysFor = (t) => (t.months < 3 ? 0 : t.months < 6 || (t.months === 6 && !t.days) ? 7 : t.months < 12 || (t.months === 12 && !t.days) ? 14 : 28);
+// Vacation for part of a year, art. 180: nothing up to 5 months, 6 days with MORE than 5, … 12 with more than 11.
+const vacationScale = (m, d) => { const n = d ? m : m - 1; return n >= 5 ? n + 1 : 0; };
+
 // ---------- vacation and notice (Código de Trabajo arts. 75-79, 177-180) ----------
 // Vacation: 14 working days a year from 1 to 5 years of service, 18 from 5 years; under a year, only after more
-// than 5 months, on the scale below. Notice (art. 76): 7, 14 or 28 days; owed by whichever side ends the
+// than 5 months, on the scale of art. 180. Notice (art. 76): 7, 14 or 28 days; owed by whichever side ends the
 // contract without cause (art. 75); whoever skips it pays its value (art. 79). Daily salary: monthly / 23.83.
+function vacationErrors({ salario, inicio, fin }) {
+  const errors = severanceErrors({ salario, inicio, fin: fin || '2100-12-31' });
+  // No end date means today, which the route fills in: a start in the future is the start date's fault.
+  if (isoDate(inicio) && !fin && isoDate(inicio) >= new Date().toISOString().slice(0, 10)) errors.push({ field: 'inicio', es: 'La fecha de ingreso debe ser anterior a hoy. Si quiere calcular a futuro, ponga también la fecha de salida.', en: 'The start date must be before today. To look ahead, add the end date too.', de: 'Das Eintrittsdatum muss vor heute liegen. Für eine Berechnung in die Zukunft geben Sie auch das Austrittsdatum ein.' });
+  return errors;
+}
 function vacationNotice({ salario, inicio, fin }) {
   const s = require('./format').parseAmount(salario);
   const a = isoDate(inicio), z = isoDate(fin) || new Date().toISOString().slice(0, 10);
   if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !a || z <= a) return null;
-  const A = new Date(`${a}T00:00:00Z`), Z = new Date(`${z}T00:00:00Z`);
-  let months = (Z.getUTCFullYear() - A.getUTCFullYear()) * 12 + Z.getUTCMonth() - A.getUTCMonth();
-  if (Z.getUTCDate() < A.getUTCDate()) months--;
-  const years = Math.floor(months / 12), daily = s / DAYS_PER_MONTH, r = (n) => Math.round(n * 100) / 100;
-  const scale = [0, 0, 0, 0, 0, 6, 7, 8, 9, 10, 11, 12];
-  const vacDays = years >= 5 ? 18 : years >= 1 ? 14 : scale[Math.min(months, 11)];
-  const noticeDays = months >= 12 ? 28 : months >= 6 ? 14 : months >= 3 ? 7 : 0;
-  return { months, years, rest: months % 12, daily: r(daily), vacDays, vacFull: years >= 1, vacValue: r(vacDays * daily), noticeDays, noticeValue: r(noticeDays * daily), z };
+  const t = timeWorked(a, z), daily = s / DAYS_PER_MONTH;
+  const part = vacationScale(t.rest, t.days), vacDays = t.years >= 5 ? 18 : t.years >= 1 ? 14 : part;
+  const noticeDays = noticeDaysFor(t), extraDays = t.years >= 1 ? part : 0;
+  return { months: t.months, years: t.years, rest: t.rest, time: timeText(t), daily: cents(daily), vacDays, vacFull: t.years >= 1, vacValue: cents(vacDays * daily), extraDays, extraValue: cents(extraDays * daily), noticeDays, noticeValue: cents(noticeDays * daily), a, z };
 }
 
 // ---------- deadlines to claim ----------
@@ -303,7 +338,7 @@ function vacationNotice({ salario, inicio, fin }) {
 const YEAR_BACK = b('No se pueden reclamar derechos nacidos más de un año antes de terminar el contrato (art. 704). Si todavía trabaja ahí, no espere a irse para pedir consejo.', 'Rights that arose more than a year before the contract ended cannot be claimed (art. 704). If you still work there, do not wait until you leave to get advice.', 'Ansprüche, die mehr als ein Jahr vor dem Vertragsende entstanden sind, können nicht mehr geltend gemacht werden (Art. 704). Arbeiten Sie noch dort, warten Sie mit der Beratung nicht, bis Sie gehen.');
 const DEADLINES = [
   { id: 'despido', months: 2, art: b('Código de Trabajo, art. 702', 'Labour Code, art. 702', 'Código de Trabajo, Art. 702'), name: b('Me despidieron, renuncié por una falta del empleador o me desahuciaron', 'I was dismissed, quit because of the employer’s fault, or was let go without cause', 'Ich wurde entlassen, habe wegen eines Fehlverhaltens des Arbeitgebers gekündigt oder wurde ohne Grund gekündigt'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended', 'dem Tag nach dem Vertragsende'), service: 'prestaciones-reclamo', note: b('Si renuncia por una falta del empleador (dimisión), hay dos plazos más: tiene 15 días desde que ocurrió la falta para dimitir (art. 98) y 48 horas después de dimitir para comunicarlo, con la causa, al empleador y al Departamento de Trabajo (art. 100).', 'If you quit because of the employer’s fault (dimisión), there are two more deadlines: 15 days from the fault to resign (art. 98), and 48 hours after resigning to notify the employer and the Labour Department, stating the cause (art. 100).', 'Kündigen Sie wegen eines Fehlverhaltens des Arbeitgebers (dimisión), gelten zwei weitere Fristen: 15 Tage ab dem Vorfall, um zu kündigen (Art. 98), und danach 48 Stunden, um es mit Angabe des Grundes dem Arbeitgeber und der Arbeitsbehörde (Departamento de Trabajo) mitzuteilen (Art. 100).') },
-  { id: 'horas-extra', months: 1, art: b('Código de Trabajo, art. 701', 'Labour Code, art. 701', 'Código de Trabajo, Art. 701'), name: b('Me deben horas extra', 'I am owed overtime', 'Mir werden Überstunden geschuldet'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended', 'dem Tag nach dem Vertragsende'), service: 'prestaciones-reclamo', note: YEAR_BACK },
+  { id: 'horas-extra', months: 1, art: b('Código de Trabajo, arts. 701 y 704', 'Labour Code, arts. 701 and 704', 'Código de Trabajo, Art. 701 und 704'), name: b('Me deben horas extra', 'I am owed overtime', 'Mir werden Überstunden geschuldet'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended', 'dem Tag nach dem Vertragsende'), service: 'prestaciones-reclamo', note: YEAR_BACK },
   { id: 'laboral-otro', months: 3, art: b('Código de Trabajo, art. 703', 'Labour Code, art. 703', 'Código de Trabajo, Art. 703'), name: b('Otro reclamo de mi trabajo (vacaciones, regalía, salarios)', 'Another work claim (vacation, Christmas pay, wages)', 'Ein anderer Anspruch aus dem Arbeitsverhältnis (Urlaub, Weihnachtsgeld, Lohn)'), from: b('el día siguiente a la terminación del contrato', 'the day after the contract ended', 'dem Tag nach dem Vertragsende'), service: 'prestaciones-reclamo', note: YEAR_BACK },
   { id: 'accidente', months: 6, art: b('Código Civil, art. 2271', 'Civil Code, art. 2271', 'Código Civil, Art. 2271'), name: b('Un accidente o daño por descuido de otro (tránsito, caída, negligencia)', 'An accident or harm through someone’s carelessness (traffic, fall, negligence)', 'Ein Unfall oder Schaden durch die Unachtsamkeit eines anderen (Verkehr, Sturz, Fahrlässigkeit)'), from: b('el día en que ocurrió el daño', 'the day the harm happened', 'dem Tag, an dem der Schaden eintrat'), service: 'accidente-transito' },
   { id: 'dano-intencional', months: 12, art: b('Código Civil, art. 2272', 'Civil Code, art. 2272', 'Código Civil, Art. 2272'), name: b('Un daño causado a propósito', 'Harm caused on purpose', 'Ein vorsätzlich verursachter Schaden'), from: b('el día en que ocurrió el daño', 'the day the harm happened', 'dem Tag, an dem der Schaden eintrat'), service: 'accidente-transito' },
@@ -513,35 +548,46 @@ function severanceErrors({ salario, inicio, fin }) {
   if (a && z && z <= a) errors.push({ field: 'fin', es: 'La fecha de salida debe ser posterior a la de ingreso. Revise que no estén invertidas.', en: 'The end date must be after the start date. Check they are not swapped.', de: 'Das Austrittsdatum muss nach dem Eintrittsdatum liegen. Prüfen Sie, ob die Daten vertauscht sind.' });
   return errors;
 }
-function severance({ salario, inicio, fin, causa }) {
+// Art. 80: 6 days (3 to 6 months), 13 (6 months to a year), 21 per year (1 to 5 years), 23 per year (from 5). A part
+// year counts only when it is MORE than three months. Where two brackets touch (exactly 6 months, 1 or 5 years)
+// both apply and the higher one is taken (Principio VIII). Whole years served before the Code was enacted on
+// 29 May 1992 count 15 days each (art. 80, last sentence).
+const CODE_DATE = '1992-05-29';
+function severanceDaysFor(t, inicio) {
+  const partial = (m, d, over) => (m >= 6 ? 13 : m > 3 || (m === 3 && (d || !over)) ? 6 : 0);
+  if (!t.years) return { days: partial(t.months, t.days, false), years: 0, rate: 0, before: 0, part: partial(t.months, t.days, false) };
+  const rate = t.years >= 5 ? 23 : 21, part = partial(t.rest, t.days, true);
+  const before = inicio && inicio < CODE_DATE ? Math.min(t.years, timeWorked(inicio, '1992-05-28').years) : 0;
+  return { days: before * 15 + (t.years - before) * rate + part, years: t.years - before, rate, before, part };
+}
+// aviso: the employer gave the notice of art. 76 in time, so its value is not owed. vacaciones: the vacation of the
+// last full year was not taken, so it is paid in full on top of the part year (art. 182).
+function severance({ salario, inicio, fin, causa, aviso, vacaciones }) {
   const s = require('./format').parseAmount(salario);
-  inicio = isoDate(inicio); fin = isoDate(fin);
-  const a = new Date(`${inicio}T00:00:00Z`), z = new Date(`${fin}T00:00:00Z`);
-  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || Number.isNaN(a.getTime()) || Number.isNaN(z.getTime()) || z <= a) return null;
-  let months = (z.getUTCFullYear() - a.getUTCFullYear()) * 12 + z.getUTCMonth() - a.getUTCMonth();
-  if (z.getUTCDate() < a.getUTCDate()) months--;
-  const years = Math.floor(months / 12), rest = months % 12;
-  const daily = s / DAYS_PER_MONTH;
-  const withIndemnity = causa === 'desahucio' || causa === 'dimision';
-  const partial = (m) => (m >= 6 ? 13 : m >= 3 ? 6 : 0);
-  const preavisoDays = !withIndemnity ? 0 : months >= 12 ? 28 : months >= 6 ? 14 : months >= 3 ? 7 : 0;
-  const cesantiaDays = !withIndemnity ? 0 : years >= 1 ? years * (years >= 5 ? 23 : 21) + partial(rest) : partial(months);
-  const vacScale = [0, 0, 0, 0, 0, 6, 7, 8, 9, 10, 11, 12];
-  const vacDays = years >= 1 ? (rest >= 5 ? vacScale[rest] : 0) : vacScale[Math.min(months, 11)];
-  const monthsThisYear = Math.min(z.getUTCMonth() + z.getUTCDate() / 30, months + 1);
-  const r = (n) => Math.round(n * 100) / 100;
+  const a = isoDate(inicio), z = isoDate(fin);
+  if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !a || !z || z <= a) return null;
+  const t = timeWorked(a, z), daily = s / DAYS_PER_MONTH, line = (key, days, more) => ({ key, days, amount: cents(days * daily), ...more });
+  const withIndemnity = causa === 'desahucio' || causa === 'dimision', given = causa === 'desahucio' && aviso === 'si';
+  const noticeDays = noticeDaysFor(t), ces = severanceDaysFor(t, a);
+  const fullVacation = t.years >= 5 ? 18 : t.years >= 1 ? 14 : 0, part = vacationScale(t.rest, t.days);
+  const vacDays = part + (vacaciones === 'si' ? fullVacation : 0);
+  const year = Number(z.slice(0, 4)), xmas = christmas({ salario, inicio: a, fin: z }, year);
   const items = [
-    { key: 'preaviso', days: preavisoDays, amount: r(preavisoDays * daily) },
-    { key: 'cesantia', days: cesantiaDays, amount: r(cesantiaDays * daily) },
-    { key: 'vacaciones', days: vacDays, amount: r(vacDays * daily) },
-    { key: 'navidad', days: null, amount: r((s * monthsThisYear) / 12) },
+    line('preaviso', withIndemnity && !given ? noticeDays : 0),
+    line('cesantia', withIndemnity ? ces.days : 0, { ces }),
+    line('vacaciones', vacDays, { part, full: vacDays - part }),
+    { key: 'navidad', days: null, amount: xmas.amount, months: xmas.months, year },
   ];
-  return { years, rest, daily: r(daily), items, total: r(items.reduce((t, i) => t + i.amount, 0)), fullVacation: years >= 1 ? (years >= 5 ? 18 : 14) : 0 };
+  const payBy = new Date(Date.parse(`${z}T00:00:00Z`) + 10 * 864e5).toISOString().slice(0, 10);
+  return { ...t, time: timeText(t), daily: cents(daily), items, total: cents(items.reduce((n, i) => n + i.amount, 0)), fullVacation, fullVacationValue: cents(fullVacation * daily), given,
+    noticeDays, noticeValue: cents(noticeDays * daily), cesantiaDays: ces.days, indemnity: cents(cents(noticeDays * daily) + cents(ces.days * daily)), sixMonths: cents(s * 6), payBy, capped: xmas.amount > CHRISTMAS_CAPS[CHRISTMAS_CAPS.length - 1].cap };
 }
 
 // ---------- Christmas salary (Código de Trabajo, arts. 219-222) ----------
-// Art. 219: one twelfth of the ordinary salary earned in the calendar year, paid by 20 December, capped at five
-// minimum salaries; due pro rata when the contract ends earlier (art. 220). Ordinary salary: no overtime.
+// Art. 219: one twelfth of the ordinary salary earned in the calendar year, capped at five minimum salaries; paid by
+// 20 December, pro rata when only part of the year was worked (art. 220). Ordinary salary: no overtime.
+// The caps come from the minimum wages in config/cifras.js (CNS-01-2025), by company size, largest first.
+const CHRISTMAS_CAPS = require('../config/cifras').WAGE.rows.slice(0, 4).map((r) => ({ what: r.what, wage: r.dop, cap: cents(r.dop * 5) }));
 function christmasErrors({ salario, inicio, fin }) {
   const errors = [];
   const v = require('./format').parseAmount(salario);
@@ -555,17 +601,13 @@ function christmasErrors({ salario, inicio, fin }) {
 function christmas({ salario, inicio, fin }, year) {
   const v = require('./format').parseAmount(salario);
   if (!Number.isFinite(v) || v <= 0 || v > 1e8) return null;
-  const y0 = `${year}-01-01`, y1 = `${year}-12-31`;
-  const a = isoDate(inicio) > y0 ? isoDate(inicio) : y0;
-  const z = isoDate(fin) && isoDate(fin) < y1 ? isoDate(fin) : y1;
-  const day = (iso) => Date.parse(`${iso}T00:00:00Z`) / 864e5;
-  const yearDays = day(y1) - day(y0) + 1;
-  const worked = Math.max(0, Math.min(yearDays, day(z) - day(a) + 1));
-  if (a > y1 || z < y0) return { amount: 0, months: 0, earned: 0, full: false, year, a, z };
-  const months = Math.round((worked / yearDays) * 12 * 100) / 100;
-  const r = (n) => Math.round(n * 100) / 100;
-  const earned = r(v * months);
-  return { amount: r(earned / 12), months, earned, full: worked >= yearDays, year, a, z, monthly: v, left: Boolean(isoDate(fin) && isoDate(fin) < y1) };
+  const y0 = `${year}-01-01`, y1 = `${year}-12-31`, start = isoDate(inicio), end = isoDate(fin);
+  const a = start > y0 ? start : y0, z = end && end < y1 ? end : y1;
+  if (a > y1 || z < y0 || z < a) return { amount: 0, months: 0, earned: 0, full: false, year, a, z, caps: null };
+  const exact = salaryMonths(a, z), amount = cents((v * exact) / 12);
+  // The cap only matters above five of the lowest minimum wage; the sizes it bites for are shown, not guessed.
+  const caps = amount > CHRISTMAS_CAPS[CHRISTMAS_CAPS.length - 1].cap ? CHRISTMAS_CAPS : null;
+  return { amount, months: cents(exact), earned: cents(v * exact), full: a === y0 && z === y1, year, a, z, monthly: v, left: Boolean(end && end < y1), caps };
 }
 
 // ---------- property purchase costs ----------
@@ -641,31 +683,36 @@ function overtime({ salario, horas, semanas }) {
   const r = (n) => Math.round(n * 100) / 100;
   const hourly = s / DAYS_PER_MONTH / 8;
   const at35 = Math.max(0, Math.min(h, OVERTIME_CAP) - WEEK_HOURS), at100 = Math.max(0, h - OVERTIME_CAP);
-  const week = r(at35 * hourly * 1.35 + at100 * hourly * 2);
-  return { hourly: r(hourly), rate35: r(hourly * 1.35), rate100: r(hourly * 2), hours: h, at35: r(at35), at100: r(at100), week, weeks: w, total: r(week * w) };
+  const pay35 = r(at35 * hourly * 1.35), pay100 = r(at100 * hourly * 2), week = r(pay35 + pay100); // the lines shown add up
+  return { pay35, pay100, hourly: r(hourly), rate35: r(hourly * 1.35), rate100: r(hourly * 2), hours: h, at35: r(at35), at100: r(at100), week, weeks: w, total: r(week * w) };
 }
 
 // ---------- profit-sharing bonus (Código de Trabajo, arts. 223 and 224) ----------
 // 10% of the company's net yearly profit goes to workers on open-ended contracts. Each worker's share cannot
 // exceed 45 days of ordinary salary with under three years of service, or 60 days from three years (art. 223).
 // Paid 90 to 120 days after the fiscal year closes (art. 224). The share itself depends on the company's profit
-// and is not computed here: only the legal maximum.
-function bonusErrors({ salario, inicio }) {
+// and is not computed here: only the legal maximum. Whoever worked only part of the fiscal year takes part in
+// proportion to the salary of the time worked (art. 223, last sentence).
+function bonusErrors({ salario, inicio, cierre }) {
   const errors = [], s = require('./format').parseAmount(salario);
   if (!Number.isFinite(s) || s <= 0) errors.push({ field: 'salario', es: 'Escriba el salario mensual, por ejemplo 30,000.', en: 'Enter the monthly salary, for example 30,000.', de: 'Geben Sie das Monatsgehalt ein, zum Beispiel 30,000.' });
   else if (s > 1e8) errors.push({ field: 'salario', es: 'Revise que sea el salario de un mes.', en: 'Check that it is the salary for one month.', de: 'Prüfen Sie, ob es das Gehalt für einen Monat ist.' });
   if (!isoDate(inicio)) errors.push({ field: 'inicio', es: 'Indique la fecha de ingreso, por ejemplo 10/01/2023.', en: 'Enter the start date, for example 10/01/2023.', de: 'Geben Sie das Eintrittsdatum ein, zum Beispiel 10/01/2023.' });
+  const a = isoDate(inicio), z = isoDate(cierre), next = z && a ? `31/12/${a.slice(0, 4)}` : '';
+  if (cierre && !z) errors.push({ field: 'cierre', es: 'Escriba el cierre del año fiscal como día/mes/año, por ejemplo 31/12/2025.', en: 'Enter the fiscal year end as day/month/year, for example 31/12/2025.', de: 'Geben Sie das Ende des Geschäftsjahres als Tag/Monat/Jahr ein, zum Beispiel 31/12/2025.' });
+  else if (a && z && z <= a) errors.push({ field: 'cierre', es: `Ese año fiscal cerró antes de que usted entrara: por él no le toca bonificación. El primero suyo cierra el ${next}, si la empresa cierra en diciembre.`, en: `That fiscal year closed before you started, so no bonus is due for it. Your first one closes on ${next}, if the company closes in December.`, de: `Dieses Geschäftsjahr endete vor Ihrem Eintritt; dafür steht Ihnen keine Gewinnbeteiligung zu. Ihr erstes endet am ${next}, wenn das Unternehmen im Dezember abschließt.` });
   return errors;
 }
 function bonusCap({ salario, inicio, cierre }) {
   const s = require('./format').parseAmount(salario), a = isoDate(inicio), z = isoDate(cierre);
   if (!Number.isFinite(s) || s <= 0 || s > 1e8 || !a || !z || z <= a) return null;
-  const A = new Date(`${a}T00:00:00Z`), Z = new Date(`${z}T00:00:00Z`);
-  let months = (Z.getUTCFullYear() - A.getUTCFullYear()) * 12 + Z.getUTCMonth() - A.getUTCMonth();
-  if (Z.getUTCDate() < A.getUTCDate()) months--;
-  const days = months >= 36 ? 60 : 45, daily = s / DAYS_PER_MONTH, r = (n) => Math.round(n * 100) / 100;
+  const t = timeWorked(a, z), Z = new Date(`${z}T00:00:00Z`);
+  const days = t.years >= 3 ? 60 : 45, daily = s / DAYS_PER_MONTH, cap = cents(days * daily);
   const add = (n) => { const d = new Date(Z); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  return { months, years: Math.floor(months / 12), days, daily: r(daily), cap: r(days * daily), from: add(90), to: add(120), cierre: z };
+  // The fiscal year is the twelve months that end on the closing date.
+  const F = new Date(Z); F.setUTCDate(F.getUTCDate() + 1); F.setUTCFullYear(F.getUTCFullYear() - 1);
+  const partYear = a > F.toISOString().slice(0, 10), worked = partYear ? Math.min(12, salaryMonths(a, z)) : 12;
+  return { months: t.months, years: t.years, days, daily: cents(daily), cap, partYear, worked: cents(worked), share: partYear ? cents((days * daily * worked) / 12) : cap, from: add(90), to: add(120), cierre: z };
 }
 
 // ---------- severance by years of service (one page per common question) ----------
@@ -673,7 +720,7 @@ function bonusCap({ salario, inicio, cierre }) {
 const SEVERANCE_YEARS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20];
 const SEVERANCE_SALARIES = [20000, 30000, 45000, 60000];
 function severanceByYears(years) {
-  const preaviso = 28, cesantia = years * (years >= 5 ? 23 : 21), vacaciones = years >= 5 ? 18 : 14;
+  const preaviso = 28 /* after the year, art. 76 */, cesantia = years * (years >= 5 ? 23 : 21), vacaciones = years >= 5 ? 18 : 14;
   const r = (n) => Math.round(n * 100) / 100;
   return { years, preaviso, cesantia, vacaciones, rows: SEVERANCE_SALARIES.map((s) => { const d = s / DAYS_PER_MONTH; return { salary: s, daily: r(d), preaviso: r(preaviso * d), cesantia: r(cesantia * d), total: r((preaviso + cesantia) * d) }; }) };
 }
@@ -725,19 +772,19 @@ const f = (q, a) => ({ q, a });
 const FAQS = {
   'prestaciones-laborales': [
     f(b('¿Cómo se calculan las prestaciones laborales?', 'How is severance worked out?', 'Wie werden die Abfindungsansprüche berechnet?'), b('Se saca el salario diario (salario mensual entre 23.83) y se multiplica por los días que fija el Código de Trabajo: preaviso (art. 76), auxilio de cesantía (art. 80), vacaciones no disfrutadas (arts. 177 a 182) y salario de Navidad proporcional (art. 219).', 'Take the daily salary (monthly salary divided by 23.83) and multiply it by the days the Labour Code sets: notice (art. 76), severance (art. 80), untaken vacation (arts. 177 to 182) and pro-rata Christmas salary (art. 219).', 'Man nimmt das Tagesgehalt (Monatsgehalt geteilt durch 23,83) und multipliziert es mit den Tagen, die der Código de Trabajo festlegt: Kündigungsfrist (preaviso, Art. 76), Abfindung (cesantía, Art. 80), nicht genommener Urlaub (Art. 177 bis 182) und anteiliges Weihnachtsgeld (Art. 219).')),
-    f(b('¿Cuántos días de cesantía me tocan?', 'How many days of severance do I get?', 'Wie viele Tage Abfindung (cesantía) stehen mir zu?'), b('Según el artículo 80: 6 días de salario si trabajó de 3 a 6 meses; 13 días de 6 meses a un año; 21 días por cada año de 1 a 5 años; y 23 días por cada año si trabajó 5 años o más.', 'Under article 80: 6 days of salary for 3 to 6 months of work; 13 days for 6 months to a year; 21 days per year from 1 to 5 years; and 23 days per year for 5 years or more.', 'Nach Artikel 80: 6 Tagesgehälter bei 3 bis 6 Monaten Beschäftigung; 13 Tage bei 6 Monaten bis einem Jahr; 21 Tage pro Jahr bei 1 bis 5 Jahren; und 23 Tage pro Jahr ab 5 Jahren.')),
+    f(b('¿Cuántos días de cesantía me tocan?', 'How many days of severance do I get?', 'Wie viele Tage Abfindung (cesantía) stehen mir zu?'), b('Según el artículo 80: 6 días de salario si trabajó de 3 a 6 meses; 13 días de 6 meses a un año; 21 días por cada año de 1 a 5 años; y 23 días por cada año si trabajó 5 años o más. Lo que pase del último año completo se suma si es de más de tres meses: 6 o 13 días.', 'Under article 80: 6 days of salary for 3 to 6 months of work; 13 days for 6 months to a year; 21 days per year from 1 to 5 years; and 23 days per year for 5 years or more. Time beyond the last full year adds 6 or 13 days if it is over three months.', 'Nach Artikel 80: 6 Tagesgehälter bei 3 bis 6 Monaten Beschäftigung; 13 Tage bei 6 Monaten bis einem Jahr; 21 Tage pro Jahr bei 1 bis 5 Jahren; und 23 Tage pro Jahr ab 5 Jahren. Die Zeit nach dem letzten vollen Jahr bringt 6 oder 13 Tage dazu, wenn sie mehr als drei Monate beträgt.')),
     f(b('¿Me toca preaviso y cesantía si renuncio?', 'Do I get notice and severance if I resign?', 'Bekomme ich Kündigungsfrist und Abfindung, wenn ich selbst kündige?'), b('No. Se pagan cuando el empleador termina el contrato sin alegar causa (desahucio) o cuando el trabajador se va por una falta del empleador y la prueba (dimisión justificada). Si renuncia por decisión propia, le corresponden las vacaciones no tomadas y el salario de Navidad proporcional.', 'No. They are paid when the employer ends the contract without stating a cause (desahucio) or when the worker leaves because of the employer’s fault and proves it (justified resignation). If you resign by choice, you are owed untaken vacation and the pro-rata Christmas salary.', 'Nein. Sie werden gezahlt, wenn der Arbeitgeber den Vertrag ohne Angabe von Gründen beendet (desahucio) oder wenn der Arbeitnehmer wegen eines Fehlverhaltens des Arbeitgebers geht und dies beweist (berechtigte Eigenkündigung, dimisión). Wenn Sie aus eigenem Entschluss kündigen, stehen Ihnen der nicht genommene Urlaub und das anteilige Weihnachtsgeld zu.')),
     f(b('¿En cuánto tiempo deben pagarme?', 'How soon must I be paid?', 'Wie schnell muss gezahlt werden?'), b('El preaviso y la cesantía se pagan dentro de los diez días siguientes a la terminación. Si el empleador se atrasa, debe además un día de salario por cada día de retraso (art. 86 del Código de Trabajo).', 'Notice and severance pay are due within ten days of the end of the contract. If the employer is late, it also owes one day of salary for each day of delay (Labour Code art. 86).', 'Kündigungsfrist und Abfindung sind innerhalb von zehn Tagen nach Vertragsende fällig. Zahlt der Arbeitgeber zu spät, schuldet er zusätzlich ein Tagesgehalt für jeden Verzugstag (Código de Trabajo, Art. 86).')),
     f(b('¿Hasta cuándo puedo reclamar?', 'How long do I have to claim?', 'Bis wann kann ich Ansprüche geltend machen?'), b('Las acciones por despido, dimisión o desahucio prescriben a los dos meses (art. 702 del Código de Trabajo). Vea su fecha exacta con la herramienta de plazos.', 'Claims for dismissal, justified resignation or desahucio expire after two months (Labour Code art. 702). See your exact date with the deadlines tool.', 'Ansprüche wegen Entlassung, berechtigter Eigenkündigung oder desahucio verjähren nach zwei Monaten (Código de Trabajo, Art. 702). Ihr genaues Datum zeigt Ihnen das Fristen-Tool.')),
   ],
   'salario-de-navidad': [
     f(b('¿Cuánto es la regalía pascual?', 'How much is the Christmas salary?', 'Wie hoch ist das Weihnachtsgeld?'), b('La duodécima parte del salario ordinario que ganó en el año (art. 219 del Código de Trabajo). Si trabajó el año completo con el mismo sueldo, equivale a un mes de salario. No se cuentan las horas extra.', 'One twelfth of the ordinary salary earned in the year (Labour Code art. 219). If you worked the whole year on the same pay, it equals one month’s salary. Overtime does not count.', 'Ein Zwölftel des im Jahr verdienten regulären Gehalts (Código de Trabajo, Art. 219). Wenn Sie das ganze Jahr zum selben Gehalt gearbeitet haben, entspricht es einem Monatsgehalt. Überstunden zählen nicht.')),
-    f(b('¿Hasta cuándo deben pagar el doble sueldo?', 'When is the double pay due?', 'Bis wann muss das doppelte Gehalt gezahlt werden?'), b('A más tardar el 20 de diciembre (art. 219).', 'By 20 December at the latest (art. 219).', 'Spätestens bis zum 20. Dezember (Art. 219).')),
+    f(b('¿Hasta cuándo deben pagar el doble sueldo?', 'When is the double pay due?', 'Bis wann muss das doppelte Gehalt gezahlt werden?'), b('A más tardar el 20 de diciembre, aunque el contrato haya terminado antes (art. 220).', 'By 20 December at the latest, even if the contract ended earlier (art. 220).', 'Spätestens bis zum 20. Dezember, auch wenn der Vertrag früher endete (Art. 220).')),
     f(b('¿Me toca si renuncié o me despidieron antes de diciembre?', 'Am I owed it if I resigned or was dismissed before December?', 'Steht es mir zu, wenn ich vor Dezember gekündigt habe oder entlassen wurde?'), b('Sí. Si el contrato terminó antes de la fecha de pago, le corresponde la parte proporcional a lo trabajado en el año (art. 220), sea cual sea la forma de terminación.', 'Yes. If the contract ended before the payment date, you are owed the share for the time worked in the year (art. 220), however the contract ended.', 'Ja. Endete der Vertrag vor dem Zahltermin, steht Ihnen der Anteil für die im Jahr gearbeitete Zeit zu (Art. 220), egal wie der Vertrag endete.')),
     f(b('¿Le descuentan impuestos a la regalía?', 'Is tax deducted from it?', 'Werden davon Steuern abgezogen?'), b('La DGII considera exenta del impuesto sobre la renta la parte que no supera la duodécima parte del salario ordinario anual. Además, no se puede embargar ni ceder (art. 222).', 'The DGII treats the part up to one twelfth of the yearly ordinary salary as exempt from income tax. It also cannot be seized or assigned (art. 222).', 'Die DGII behandelt den Teil bis zu einem Zwölftel des regulären Jahresgehalts als einkommensteuerfrei. Außerdem kann es weder gepfändet noch abgetreten werden (Art. 222).')),
   ],
   'vacaciones-preaviso': [
-    f(b('¿Cuántos días de vacaciones me tocan?', 'How many vacation days do I get?', 'Wie viele Urlaubstage stehen mir zu?'), b('14 días laborables pagados por cada año de trabajo, y 18 días a partir de los 5 años (art. 177). Con menos de un año, a partir de los 5 meses le toca una parte proporcional: de 6 a 12 días (art. 180).', '14 paid working days for each year of work, and 18 days from 5 years (art. 177). Under a year, from 5 months you get a pro-rata share: 6 to 12 days (art. 180).', '14 bezahlte Arbeitstage pro Arbeitsjahr und 18 Tage ab 5 Jahren (Art. 177). Bei weniger als einem Jahr steht Ihnen ab 5 Monaten ein anteiliger Urlaub zu: 6 bis 12 Tage (Art. 180).')),
+    f(b('¿Cuántos días de vacaciones me tocan?', 'How many vacation days do I get?', 'Wie viele Urlaubstage stehen mir zu?'), b('14 días laborables pagados por cada año de trabajo, y 18 días a partir de los 5 años (art. 177). Con menos de un año, si pasa de 5 meses le toca una parte proporcional: de 6 a 12 días (art. 180).', '14 paid working days for each year of work, and 18 days from 5 years (art. 177). Under a year, once past 5 months you get a pro-rata share: 6 to 12 days (art. 180).', '14 bezahlte Arbeitstage pro Arbeitsjahr und 18 Tage ab 5 Jahren (Art. 177). Bei weniger als einem Jahr steht Ihnen nach mehr als 5 Monaten ein anteiliger Urlaub zu: 6 bis 12 Tage (Art. 180).')),
     f(b('¿Cuánto preaviso debo dar si renuncio?', 'How much notice must I give if I resign?', 'Welche Kündigungsfrist muss ich einhalten, wenn ich selbst kündige?'), b('7 días si trabajó de 3 a 6 meses, 14 días de 6 meses a un año y 28 días después de un año (art. 76). Quien no lo da debe su valor en salario (art. 79).', '7 days for 3 to 6 months of work, 14 days for 6 months to a year and 28 days after a year (art. 76). Whoever skips it owes its value in salary (art. 79).', '7 Tage bei 3 bis 6 Monaten Beschäftigung, 14 Tage bei 6 Monaten bis einem Jahr und 28 Tage nach einem Jahr (Art. 76). Wer sie nicht einhält, schuldet ihren Wert in Lohn (Art. 79).')),
     f(b('¿Me pagan las vacaciones que no tomé?', 'Is untaken vacation paid?', 'Wird nicht genommener Urlaub ausgezahlt?'), b('Sí. Al terminar el contrato, por cualquier causa, las vacaciones no disfrutadas se pagan en dinero (art. 182).', 'Yes. When the contract ends, for any reason, untaken vacation is paid in money (art. 182).', 'Ja. Endet der Vertrag, egal aus welchem Grund, wird nicht genommener Urlaub in Geld ausgezahlt (Art. 182).')),
   ],
@@ -747,7 +794,7 @@ const FAQS = {
     f(b('¿Hasta cuándo puedo reclamar horas extra no pagadas?', 'How long can I claim unpaid overtime?', 'Bis wann kann ich unbezahlte Überstunden einfordern?'), b('Un mes, contado desde el día siguiente a la terminación del contrato, y solo por las horas del último año (arts. 701 y 704 del Código de Trabajo). Es un plazo muy corto: no lo deje pasar.', 'One month, counted from the day after the contract ends, and only for hours in the last year (Labour Code arts. 701 and 704). It is a very short deadline: do not let it pass.', 'Einen Monat ab dem Tag nach dem Vertragsende und nur für Stunden des letzten Jahres (Código de Trabajo, Art. 701 und 704). Die Frist ist sehr kurz: Lassen Sie sie nicht verstreichen.')),
   ],
   'bonificacion': [
-    f(b('¿Qué es la bonificación?', 'What is the bonus (bonificación)?', 'Was ist die bonificación (Gewinnbeteiligung)?'), b('Es la participación de los trabajadores en los beneficios de la empresa: el 10 % de las utilidades netas del año se reparte entre los trabajadores por tiempo indefinido (art. 223 del Código de Trabajo). Si la empresa no tuvo beneficios, no hay bonificación.', 'It is the workers’ share of the company’s profits: 10% of the year’s net profit is shared among workers on open-ended contracts (Labour Code art. 223). If the company made no profit, there is no bonus.', 'Es ist die Beteiligung der Arbeitnehmer am Gewinn des Unternehmens: 10 % des Jahresnettogewinns werden unter den unbefristet Beschäftigten aufgeteilt (Código de Trabajo, Art. 223). Hat das Unternehmen keinen Gewinn gemacht, gibt es keine bonificación.')),
+    f(b('¿Qué es la bonificación?', 'What is the bonus (bonificación)?', 'Was ist die bonificación (Gewinnbeteiligung)?'), b('Es la participación de los trabajadores en los beneficios de la empresa: el 10 % de las utilidades netas del año se reparte entre los trabajadores por tiempo indefinido (art. 223 del Código de Trabajo). Si la empresa no tuvo beneficios, no hay bonificación. No están obligadas las zonas francas, las empresas agrícolas con capital de hasta un millón de pesos ni, en sus primeros tres años, las agrícolas, industriales, forestales y mineras (art. 226).', 'It is the workers’ share of the company’s profits: 10% of the year’s net profit is shared among workers on open-ended contracts (Labour Code art. 223). If the company made no profit, there is no bonus. Free-zone companies, farms with capital up to one million pesos and, in their first three years, farming, industrial, forestry and mining companies are exempt (art. 226).', 'Es ist die Beteiligung der Arbeitnehmer am Gewinn des Unternehmens: 10 % des Jahresnettogewinns werden unter den unbefristet Beschäftigten aufgeteilt (Código de Trabajo, Art. 223). Hat das Unternehmen keinen Gewinn gemacht, gibt es keine bonificación. Befreit sind Unternehmen in Freihandelszonen, Agrarbetriebe mit einem Kapital bis zu einer Million Pesos und, in den ersten drei Jahren, Agrar-, Industrie-, Forst- und Bergbaubetriebe (Art. 226).')),
     f(b('¿Cuánto es lo máximo que me pueden dar?', 'What is the most I can get?', 'Wie viel kann ich höchstens bekommen?'), b('Hasta 45 días de salario ordinario si tiene menos de tres años en la empresa, y hasta 60 días si tiene tres años o más (art. 223).', 'Up to 45 days of ordinary salary with under three years at the company, and up to 60 days with three years or more (art. 223).', 'Bis zu 45 Tagesgehälter bei weniger als drei Jahren im Unternehmen und bis zu 60 Tage ab drei Jahren (Art. 223).')),
     f(b('¿Cuándo se paga la bonificación?', 'When is the bonus paid?', 'Wann wird die bonificación gezahlt?'), b('Entre 90 y 120 días después del cierre del año fiscal de la empresa (art. 224). Si la empresa cierra el 31 de diciembre, entre finales de marzo y finales de abril.', 'Between 90 and 120 days after the company’s fiscal year closes (art. 224). If it closes on 31 December, between late March and late April.', 'Zwischen 90 und 120 Tagen nach Ende des Geschäftsjahres des Unternehmens (Art. 224). Endet es am 31. Dezember, also zwischen Ende März und Ende April.')),
   ],
@@ -816,4 +863,4 @@ function questionPages() {
 // What the shared footer of a tool page needs (views/tools/_questions.ejs), for the one tool served by public.js.
 const footer = (id) => ({ tool: catalog.find((t) => t.id === id), services: require('../config/services'), related: { service: RELATED[id].service, tools: RELATED[id].tools.map((x) => catalog.find((t) => t.id === x)) } });
 
-module.exports = { footer, overtime, overtimeErrors, WEEK_HOURS, OVERTIME_CAP, bonusCap, bonusErrors, SEVERANCE_YEARS, SEVERANCE_SALARIES, severanceByYears, SEO_TITLES, seoTitle, RELATED, FAQS, ABROAD_INDEXED, vacationNotice, DEADLINES, deadlineFor, SUPPORT_CASES, heirs, heirsErrors, comingDates, PROCEDURES, LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };
+module.exports = { footer, timeWorked, vacationErrors, CHRISTMAS_CAPS, overtime, overtimeErrors, WEEK_HOURS, OVERTIME_CAP, bonusCap, bonusErrors, SEVERANCE_YEARS, SEVERANCE_SALARIES, severanceByYears, SEO_TITLES, seoTitle, RELATED, FAQS, ABROAD_INDEXED, vacationNotice, DEADLINES, deadlineFor, SUPPORT_CASES, heirs, heirsErrors, comingDates, PROCEDURES, LETTERS, letterFor, leaseCheck, jobContractCheck, QUESTION_SALARIES, QUESTION_PRICES, questionPages, christmas, christmasErrors, propertyErrors, propertyCosts, TRANSFER_RATE, ABROAD_TASKS, ABROAD_COUNTRIES, GROUPS, AGENCIES, isoDate, severanceErrors, catalog, formation, DESIGNATORS, checkName, suggestNames, NICE, findClasses, businessCheck, estateCheck, bylawsCheck, formalitiesCheck, employerCheck, booksCheck, calendar, SECTORS, runCheck, severance };

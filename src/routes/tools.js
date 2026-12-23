@@ -191,8 +191,8 @@ r.get('/herramientas/cartas', (req, res) => {
 const today = () => require('../i18n').dateFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date());
 r.get('/herramientas/vacaciones-preaviso', (req, res) => {
   const q = req.query, tried = q.salario !== undefined;
-  const result = tried ? T.vacationNotice({ ...q, fin: q.fin || today() }) : null;
-  render(res, 'vacaciones-preaviso', 'tools/vacation', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, tried, result });
+  const errors = tried ? T.vacationErrors(q) : [], result = tried && !errors.length ? T.vacationNotice({ ...q, fin: q.fin || today() }) : null;
+  render(res, 'vacaciones-preaviso', 'tools/vacation', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, errors, result });
 });
 r.get('/herramientas/plazos-para-reclamar', (req, res) => {
   const pick = T.DEADLINES.find((x) => x.id === req.query.caso) || null;
@@ -242,7 +242,7 @@ r.get('/herramientas/horas-extra', (req, res) => {
 });
 r.get('/herramientas/bonificacion', (req, res) => {
   const q = req.query, tried = q.salario !== undefined;
-  const errors = tried ? T.bonusErrors(q) : [];
+  const errors = tried ? T.bonusErrors({ ...q, cierre: q.cierre || `${yearNow() - 1}-12-31` }) : [];
   // Without a closing date, the company's fiscal year is taken to end on 31 December of last year.
   const cierre = T.isoDate(q.cierre) || `${yearNow() - 1}-12-31`;
   render(res, 'bonificacion', 'tools/bonus', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, cierre }, errors, result: tried && !errors.length ? T.bonusCap({ ...q, cierre }) : null });
@@ -252,7 +252,8 @@ r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calend
 r.get('/herramientas/prestaciones-laborales', (req, res) => {
   const str = (v) => (typeof v === 'string' ? v.slice(0, 40) : '');
   // A link without a cause is worked out as the page shows it: ended by the employer without stating a cause.
-  const q = { salario: str(req.query.salario), inicio: str(req.query.inicio), fin: str(req.query.fin), causa: ['desahucio', 'dimision', 'renuncia', 'despido'].includes(req.query.causa) ? req.query.causa : 'desahucio' };
+  const q = { salario: str(req.query.salario), inicio: str(req.query.inicio), fin: str(req.query.fin), causa: ['desahucio', 'dimision', 'renuncia', 'despido'].includes(req.query.causa) ? req.query.causa : 'desahucio',
+    aviso: req.query.aviso === 'si' ? 'si' : '', vacaciones: req.query.vacaciones === 'si' ? 'si' : '' };
   const tried = Boolean(q.salario || q.inicio || q.fin);
   const errors = tried ? T.severanceErrors(q) : [];
   const result = tried && !errors.length ? T.severance(q) : null;

@@ -73,7 +73,7 @@ function helpers(lang) {
   // tr('es', 'en', 'de'): a German text not written yet shows the English one
   const tr = (es, en, de) => i18n.pick(lang, es, en, de);
   const L = (obj) => i18n.pickObj(lang, obj);
-  const num = (n) => i18n.numberFormat('en-US').format(n);
+  const num = (n) => i18n.numberFormat('en-US', Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n); // RD$1,258.90, never RD$1,258.9
   return {
     tr,
     L,
