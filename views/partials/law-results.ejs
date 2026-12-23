@@ -19,6 +19,10 @@
     <p class="lw-answer-t"><%- M(A.segs) %></p>
     <p class="lw-answer-from"><a class="lw-nav" href="<%= A.url %>"><%= label(A.law, L) %><%= A.law.kind === 'ley' ? ' · ' + L(A.law.short) : '' %> →</a></p>
   </aside><% } %>
+  <%# A search is often a situation, not a law: the services for those words and a lawyer are one tap away,
+      before the list of laws so nobody has to scroll past them all %>
+  <div class="lw-case<%= found.total ? '' : ' lw-case-none' %>"><p><strong><%= found.total ? tr('¿Tiene un caso?', 'Do you have a case?', 'Haben Sie einen Fall?') : tr('¿Es un problema que tiene ahora?', 'Is it a problem you have now?', 'Ist es ein Problem, das Sie gerade haben?') %></strong> <%= tr('Un abogado de Juris puede encargarse, con precio publicado.', 'A Juris lawyer can handle it, at a published price.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis.') %></p>
+    <p class="actions"><a class="btn<%= found.total ? ' btn-ghost btn-small' : '' %>" href="/servicios?q=<%= encodeURIComponent(q) %><%= hlq %>"><%= tr('Ver los servicios para “' + q + '”', 'See the services for “' + q + '”', 'Leistungen zu „' + q + '“ ansehen') %></a> <a class="c2-alt" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us about my case', 'Meinen Fall schildern') %></a></p></div>
   <% const topics = Object.entries(found.facets || {}).sort((a, b) => b[1] - a[1]); if (topics.length > 1) { %><nav class="lw-facets" aria-label="<%= tr('Filtrar por tema', 'Filter by topic', 'Nach Thema filtern') %>">
     <a href="/leyes?q=<%= encodeURIComponent(q) %><%= hlq %>" data-tema=""<% if (!tema) { %> aria-current="true"<% } %>><%= tr('Todas', 'All', 'Alle') %> <span><%= Object.values(found.facets).reduce((a, b) => a + b, 0) %></span></a>
     <% topics.forEach(([id, n]) => { %><a href="/leyes?q=<%= encodeURIComponent(q) %>&tema=<%= id %><%= hlq %>" data-tema="<%= id %>"<% if (tema === id) { %> aria-current="true"<% } %>><%= L(leyes.TOPICS[id]) %> <span><%= n %></span></a><% }) %>
@@ -34,9 +38,6 @@
     <% if (x.snippets.length) { %><ul class="lw-snips"><% x.snippets.forEach((s) => { %><li><a class="lw-nav" href="<%= s.url %>"><span class="lw-k lw-k-<%= s.kind %>"><%= s.label %></span><% if (s.head) { %> <b><%- M(s.head) %></b><% } %> <span class="lw-snip-t"><%- M(s.segs) %></span><% if (s.spanish && lang !== 'es') { %> <small class="muted"><%= tr('', '(Spanish)', '(Spanisch)') %></small><% } %></a></li><% }) %></ul><% } %>
   </li><% }) %>
   </ol><% } %>
-  <%# A search is often a situation, not a law: the services for those words and a lawyer are one tap away %>
-  <div class="lw-case<%= found.total ? '' : ' lw-case-none' %>"><p><strong><%= found.total ? tr('¿Tiene un caso?', 'Do you have a case?', 'Haben Sie einen Fall?') : tr('¿Es un problema que tiene ahora?', 'Is it a problem you have now?', 'Ist es ein Problem, das Sie gerade haben?') %></strong> <%= tr('Un abogado de Juris puede encargarse, con precio publicado.', 'A Juris lawyer can handle it, at a published price.', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen, zum veröffentlichten Preis.') %></p>
-    <p class="actions"><a class="btn<%= found.total ? ' btn-ghost btn-small' : '' %>" href="/servicios?q=<%= encodeURIComponent(q) %><%= hlq %>"><%= tr('Ver los servicios para “' + q + '”', 'See the services for “' + q + '”', 'Leistungen zu „' + q + '“ ansehen') %></a> <a class="c2-alt" href="/empezar?servicio=otro"><%= tr('Contar mi caso', 'Tell us about my case', 'Meinen Fall schildern') %></a></p></div>
 </section>
 <% } else { %>
 <% if (groups.length > 1) { %><nav class="wrap filters lw-topics" aria-label="<%= tr('Por tema', 'By topic', 'Nach Thema') %>"><% groups.forEach((g) => { %><a href="#<%= g.id %>"><%= L(g.name) %></a><% }) %></nav><% } %>

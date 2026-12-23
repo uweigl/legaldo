@@ -220,3 +220,28 @@ test('every law has a video kit for the Despacho; a finished video gets its page
   assert.match(srt.headers.get('content-disposition'), /ley-16-92-codigo-de-trabajo-en\.srt/);
 });
 
+test('the law search: the law for everyone leads, a word it does not know gives no short answer, and the services come before the list', async () => {
+  const S = require('../src/law-search');
+  const L = (x) => (typeof x === 'string' ? x : x.es);
+  const es = (q) => S.results(q, { lang: 'es', L });
+  const lead = [['me botaron del trabajo', 'ley-16-92-codigo-de-trabajo'], ['cuantos dias de vacaciones', 'ley-16-92-codigo-de-trabajo'], ['vacaciones empleado publico', 'ley-41-08-funcion-publica'],
+    ['despido vih', 'ley-135-11-vih-sida'], ['mi casero me quiere sacar', 'ley-85-25-alquileres'], ['pension alimenticia', 'ley-136-03-codigo-de-ninos-ninas-y-adolescentes'],
+    ['multa de transito', 'ley-63-17-movilidad-y-transito'], ['me chocaron y se fue', 'ley-63-17-movilidad-y-transito']];
+  for (const [q, id] of lead) {
+    const r = es(q);
+    assert.equal(r.rows[0] && r.rows[0].law.id, id, q);
+    if (r.answer) assert.equal(r.answer.law.id, id, 'the short answer to ' + q);
+  }
+  const odd = es('vacaciones del trabajo en zzyzx');
+  assert.ok(odd.total && odd.missing.length);
+  assert.equal(odd.answer, null, 'no short answer when a word is unknown');
+  assert.deepEqual(es('me venieron a embargar').fixed, []);
+  const html = await (await get('/leyes?q=' + encodeURIComponent('pension alimenticia'))).text();
+  assert.ok(html.indexOf('class="lw-case') > 0 && html.indexOf('class="lw-case') < html.indexOf('class="lw-hits"'));
+});
+
+test('a law page: the bar at the bottom of a phone says a percentage short, with the amount to start', async () => {
+  const html = await (await get('/leyes/ley-16-92-codigo-de-trabajo')).text();
+  const bar = /<div class="s2-sticky lw-sticky"[\s\S]*?<\/div>/.exec(html)[0];
+  assert.match(bar, /<b>30% · RD\$35,000 para empezar<\/b>/);
+});

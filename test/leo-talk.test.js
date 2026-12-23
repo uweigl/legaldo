@@ -1,0 +1,112 @@
+// The conversation itself, turn by turn: the real scripts of the chat run against the running site (leo-chat.js).
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'firm-talk-'));
+process.env.RATE_LIMIT = 'off';
+process.env.LANGS = 'es,en,de';
+const { app } = require('../server');
+
+let server, open;
+before(async () => {
+  server = app.listen(0);
+  await new Promise((r) => server.once('listening', r));
+  open = require('./leo-chat')(`http://127.0.0.1:${server.address().port}`);
+});
+after(() => { server.close(); server.closeAllConnections(); fs.rmSync(process.env.DATA_DIR, { recursive: true, force: true }); });
+
+const first = async (lang, text) => (await open(lang).say(text));
+
+test('a greeting in front of a message is not the message; alone, it is answered', async () => {
+  for (const [l, q, id] of [['es', 'hola, me botaron del trabajo', 'prestaciones-reclamo'], ['es', 'hola quiero divorciarme', 'divorcio'], ['en', 'hello, i got fired', 'prestaciones-reclamo'],
+    ['en', 'hi, i want to buy a condo in punta cana', 'compra-extranjeros'], ['de', 'Hallo, ich möchte eine Wohnung kaufen', 'compra-extranjeros'], ['es', 'Buenos días Leo, ¿cómo está? Me botaron', 'prestaciones-reclamo']])
+    assert.equal((await first(l, q)).services[0], id, q);
+  for (const [l, q] of [['es', 'hola'], ['es', 'hola leo, como esta?'], ['en', 'good morning'], ['de', 'Hallo']]) {
+    const r = await first(l, q);
+    assert.deepEqual([r.services, r.links], [[], []], q);
+    assert.match(r.text, /^¡Hola!|^Hello!|^Hallo!/, q);
+  }
+  const c = open('es');
+  await c.say('hola, me botaron del trabajo');
+  assert.deepEqual(c.state().brief, ['hola, me botaron del trabajo'], 'the lawyer reads it as written');
+});
+
+test('while he waits for an answer, a question, a money worry and "let us start" are not taken as that answer', async () => {
+  for (const [l, story, question, money, start] of [['es', 'me botaron', 'y cuanto me toca', 'no tengo dinero ahora', 'ok como empieso'],
+    ['en', 'i got fired', 'how long does it take', 'i have no money', 'ok lets do it'], ['de', 'mir wurde gekündigt', 'wie lange dauert das', 'ich habe kein Geld', 'ok ich möchte anfangen']]) {
+    const c = open(l);
+    await c.say(story);
+    const held = c.state().pending, brief = c.state().brief;
+    assert.ok(held && held.q, story);
+    let r = await c.say(question);
+    assert.ok(r.services.includes('prestaciones-reclamo'), question);
+    assert.ok(r.text.endsWith(held.q), 'he asks his question again after ' + question);
+    r = await c.say(money);
+    assert.match(r.text, /pagar la mitad|pay half|die Hälfte/, money);
+    assert.ok(r.text.endsWith(held.q), money);
+    r = await c.say(start);
+    assert.ok(r.links.includes('/empezar?servicio=prestaciones-reclamo'), start);
+    assert.deepEqual(c.state().brief, brief, 'none of it is kept as an answer');
+    assert.deepEqual(c.state().pending, held);
+    // the real answer still is
+    await c.say(l === 'es' ? 'el 3 de noviembre' : l === 'en' ? 'november 3' : 'am 3. November');
+    assert.equal(c.state().brief.length, brief.length + 1);
+  }
+  const c = open('es');
+  await c.say('me botaron');
+  assert.doesNotMatch((await c.say('me pueden deportar?')).text, /deporte/);
+});
+
+test('a debt they cannot pay is their case, not a question about our price', async () => {
+  assert.equal((await first('es', 'no puedo pagar la tarjeta')).services[0], 'deudas');
+});
+
+test('the service he found goes along to the intake form', async () => {
+  const c = open('es');
+  await c.say('mi papa murio y dejo una casa');
+  assert.deepEqual(c.send(), { url: '/empezar?servicio=sucesion#description', draft: 'mi papa murio y dejo una casa' });
+  const none = open('es');
+  await none.say('tengo un problema');
+  assert.equal(none.send().url, '/empezar#description');
+  for (const [l, q, go] of [['en', 'i want to buy a house in the dominican republic', 'how do i start'], ['de', 'Ich will in die Dominikanische Republik auswandern', 'wie fange ich an']]) {
+    const d = open(l), s = (await d.say(q)).services[0];
+    assert.equal((await d.say(go)).links[0], '/empezar?servicio=' + s, go);
+  }
+});
+
+test('when a message does not say what it is about, he asks one short question and names no service', async () => {
+  for (const [l, q] of [['es', 'tengo un problema'], ['es', 'algo legal'], ['es', 'es urgente'], ['en', 'ok lets do it'], ['en', 'ok lets start'], ['en', 'i have a legal problem'], ['de', 'ich habe ein Problem']]) {
+    const r = await first(l, q);
+    assert.deepEqual(r.services, [], q);
+    assert.match(r.text, /^¿Es de trabajo, familia|^Is it about work, family|^Geht es um Arbeit, Familie/, q);
+  }
+  const c = open('es');
+  await c.say('tengo un problema');
+  assert.match((await c.say('trabajo')).text, /^Cuénteme un poco más/);
+  assert.equal((await c.say('no me pagaron')).services[0], 'salarios-atrasados');
+});
+
+test('common sentences reach their service, and it leads', async () => {
+  for (const [l, q, id] of [['en', 'i want to buy a house in the dominican republic', 'compra-extranjeros'], ['en', 'im buying a condo from a developer, is it safe', 'compra-extranjeros'],
+    ['de', 'Ich will in die Dominikanische Republik auswandern', 'relocalizacion'], ['de', 'auswandern', 'relocalizacion'], ['de', 'ich bin Rentner', 'residencia-inversion'], ['de', 'Rentner Aufenthalt', 'residencia-inversion'],
+    ['es', 'se metio en mi solar', 'invasion'], ['es', 'me quieren kitar la gasa por deuda del banco', 'ejecucion-hipotecaria']])
+    assert.equal((await first(l, q)).services[0], id, q);
+  // still their own services
+  assert.ok((await first('en', 'I want to buy a house at a court auction')).services.includes('subasta-judicial'));
+  assert.ok((await first('en', 'As a retired American living in Sosua, do I pay Dominican tax on my pension?')).services.includes('impuestos-pensionados'));
+  for (const [l, q] of [['es', 'mi dinero esta seguro con ustedes?'], ['en', 'is my money safe with you'], ['de', 'ist mein Geld bei Ihnen sicher']]) {
+    const r = await first(l, q);
+    assert.deepEqual(r.services, [], q);
+    assert.ok(r.links.includes('/seguridad'), q);
+  }
+});
+
+test('a phone or a court date in a story is not a request to call us', async () => {
+  for (const [q, id] of [['me robaron el telefono', 'robo-recuperacion'], ['me llego una cita del tribunal', 'defensa-demanda'], ['me amenazan de muerte por whatsapp', 'amenazas-acoso']])
+    assert.equal((await first('es', q)).services[0], id, q);
+  for (const [l, q] of [['es', 'quiero una cita'], ['es', 'cita'], ['en', 'whats your phone number'], ['en', 'i want to book a call']])
+    assert.ok((await first(l, q)).links.includes('/consulta'), q);
+});

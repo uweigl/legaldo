@@ -337,7 +337,15 @@ test('a visitor sees the open times before any account, and books and signs up i
   const w = browser();
   res = await w.post('/consulta', { slot: listSlots()[0].slots[0], mode: 'video', topic: 'Otra consulta', name: 'Ana Pérez', email: 'visita@test.local', password: 'clave-segura-1', consent: 'on' });
   assert.equal(res.status, 400);
-  assert.match(await res.text(), /ingresar\?correo=visita%40test.local/);
+  const again = await res.text();
+  assert.match(again, /ingresar\?correo=visita%40test.local/);
+  // ...and the time picked comes along through the sign-in, or he is told it is gone
+  const next = decodeURIComponent(/ingresar\?correo=[^"]*?next=([^"]+)"/.exec(again)[1]);
+  assert.equal(new URL(next, 'http://x').searchParams.get('hora'), listSlots()[0].slots[0]);
+  await w.post('/ingresar', { email: 'visita@test.local', password: 'clave-segura-1' });
+  assert.match(await (await w.get(next)).text(), new RegExp(`value="${listSlots()[0].slots[0]}" required checked`));
+  assert.match(await (await w.get('/portal/consulta?hora=2020-01-01T13:00:00.000Z')).text(), /ya no está libre/);
+  delete w.jar.sid;   // signed out again
   // Changing a booked consultation still needs the account
   assert.match((await w.get('/portal/consulta?cambiar=' + k.id)).headers.get('location'), /^\/registro/);
   run('DELETE FROM consultations');
@@ -917,6 +925,8 @@ test('a recovery case: the client pays the advance, the lawyer records what was 
   let html = await (await cl.get(url)).text();
   assert.match(html, /Para empezar · anticipo/);
   assert.match(html, /RD\$35,000/);
+  // The card with the hire button names the share, not only the advance
+  assert.match(/Su precio está listo[\s\S]*?<form/.exec(html)[0], /30% de lo que se recupere/);
   await cl.post(`${url}/aceptar`);
   await law.post(`/admin/casos/${id}/recuperado`, { amount: '300000' });
   assert.equal(row().recovered_amount, null);                               // not before the advance is paid

@@ -33,7 +33,11 @@
         <p class="hint"><%= again ? tr('Puede ajustarlo o guardarlo tal como está; su abogado lo lee igual.', 'You can adjust it or save it as it is; your lawyer reads it either way.', 'Sie können es anpassen oder so speichern, wie es ist; Ihre Anwältin oder Ihr Anwalt liest es in jedem Fall.') : tr('Con sus palabras. Si no lo sabe, escriba «no sé».', 'In your own words. If you do not know, write “I do not know”.', 'Mit Ihren eigenen Worten. Wenn Sie es nicht wissen, schreiben Sie „weiß ich nicht“.') %></p>
       </form>
     <% } else if (st.kind === 'hire') { %>
-      <h3><%= tr('Su precio está listo', 'Your price is ready', 'Ihr Preis ist fertig') %>: <%= typeof service !== 'undefined' && service && service.price && user.currency === 'usd' && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? money(service.price.usd, 'USD') : money(c.quote_amount, c.quote_currency) %></h3>
+      <% if (c.advance_pct) { const svcP = typeof service !== 'undefined' && service && service.pct && service.pct.n === c.advance_pct && service.pct.min === (c.advance_min != null ? c.advance_min : c.quote_amount) ? service.pct : null;   // null when the lawyer set another amount %>
+      <%# A percentage: the share first, then what is paid to start, so nobody takes the advance for the whole price %>
+      <h3><%= tr('Su precio está listo', 'Your price is ready', 'Ihr Preis ist fertig') %></h3>
+      <p><strong><%= svcP ? price(svcP) : tr(`${c.advance_pct}%; para empezar se pagan ${money(c.quote_amount, c.quote_currency)}, a cuenta del ${c.advance_pct}%`, `${c.advance_pct}%; ${money(c.quote_amount, c.quote_currency)} is paid to start, credited toward the ${c.advance_pct}%`, `${c.advance_pct}%; ${money(c.quote_amount, c.quote_currency)} werden zum Start gezahlt und auf die ${c.advance_pct}% angerechnet`) %></strong></p>
+      <% } else { %><h3><%= tr('Su precio está listo', 'Your price is ready', 'Ihr Preis ist fertig') %>: <%= typeof service !== 'undefined' && service && service.price && user.currency === 'usd' && c.quote_currency === 'DOP' && c.quote_amount === service.price.dop ? money(service.price.usd, 'USD') : money(c.quote_amount, c.quote_currency) %></h3><% } %>
       <% const svcHere = typeof service !== 'undefined' ? service : null, listedHere = Boolean(svcHere && svcHere.price && c.quote_currency === 'DOP' && c.quote_amount === svcHere.price.dop); %>
       <form method="post" action="<%= base0 %>/aceptar" class="leo-hire">
         <%- csrfField %>

@@ -2606,5 +2606,131 @@
    "inquilino"
   ],
   "note": "deposit"
+ },
+ {
+  "q": "hola, me botaron del trabajo",
+  "lang": "es",
+  "ok": [
+   "prestaciones-reclamo"
+  ],
+  "note": "greeting first"
+ },
+ {
+  "q": "hola quiero divorciarme",
+  "lang": "es",
+  "ok": [
+   "divorcio"
+  ],
+  "note": "greeting first"
+ },
+ {
+  "q": "quiero comprar un apartamento en Bávaro",
+  "lang": "es",
+  "ok": [
+   "compraventa"
+  ],
+  "note": "plain purchase"
+ },
+ {
+  "q": "se metio en mi solar y dice que es de el",
+  "lang": "es",
+  "ok": [
+   "invasion"
+  ],
+  "note": "someone settled on the land"
+ },
+ {
+  "q": "me quieren kitar la gasa por deuda del banco",
+  "lang": "es",
+  "ok": [
+   "ejecucion-hipotecaria"
+  ],
+  "note": "typos"
+ },
+ {
+  "q": "me robaron el telefono en la guagua",
+  "lang": "es",
+  "ok": [
+   "robo-recuperacion",
+   "querella"
+  ],
+  "note": "phone is not a request to call"
+ },
+ {
+  "q": "me llego una cita del tribunal",
+  "lang": "es",
+  "ok": [
+   "defensa-demanda"
+  ],
+  "note": "cita is not an appointment"
+ },
+ {
+  "q": "me van a deportar y tengo dos hijos aqui",
+  "lang": "es",
+  "ok": [
+   "deportacion"
+  ],
+  "note": "deportation, not sport"
+ },
+ {
+  "q": "soy pensionado y quiero mudarme a la republica dominicana",
+  "lang": "es",
+  "ok": [
+   "residencia-inversion",
+   "relocalizacion"
+  ],
+  "note": "living here on a pension"
+ },
+ {
+  "q": "hi, i want to buy a condo in punta cana",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros"
+  ],
+  "note": "greeting first"
+ },
+ {
+  "q": "hello, i got fired",
+  "lang": "en",
+  "ok": [
+   "prestaciones-reclamo"
+  ],
+  "note": "greeting first"
+ },
+ {
+  "q": "i want to buy a house in the dominican republic",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros"
+  ],
+  "note": "plain purchase, not an auction"
+ },
+ {
+  "q": "im buying a condo from a developer, is it safe",
+  "lang": "en",
+  "ok": [
+   "compra-extranjeros",
+   "due-diligence",
+   "titulo"
+  ],
+  "note": "plain purchase, not a stalled project"
+ },
+ {
+  "q": "i am retired and want to live in the dr",
+  "lang": "en",
+  "ok": [
+   "residencia-inversion",
+   "relocalizacion"
+  ],
+  "note": "living here on a pension"
+ },
+ {
+  "q": "we want to move to the dominican republic",
+  "lang": "en",
+  "ok": [
+   "relocalizacion",
+   "residencia-temporal"
+  ],
+  "note": "moving"
  }
 ]
