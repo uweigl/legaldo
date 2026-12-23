@@ -1,9 +1,10 @@
+<%# A page with links: true has the fields' ids on it: each line then leads to its field without JavaScript too. %>
 <%# A page that shows its own box for "this email already has an account" (with the sign-in buttons) passes hideExists. %>
 <% if (errors && errors.length) { const errs = locals.hideExists ? errors.filter((e) => !e.exists) : errors; if (errs.length) { %>
 <div class="flash flash-error" role="alert" data-errors tabindex="-1">
   <% if (errs.length > 1) { %><p class="errors-k"><%= tr('Revise ' + errs.length + ' cosas para continuar:', 'Please check ' + errs.length + ' things to continue:', 'Bitte prüfen Sie ' + errs.length + ' Punkte, um fortzufahren:') %></p><% } %>
   <ul>
-    <% errs.forEach((e) => { %><li<% if (e.field) { %> data-field="<%= e.field %>"<% } %>><%= tr(e.es, e.en, e.de) %></li><% }) %>
+    <% errs.forEach((e) => { %><li<% if (e.field) { %> data-field="<%= e.field %>"<% } %>><% if (locals.links && e.field) { %><a href="#<%= e.field === 'service' ? 'svc-picker' : e.field %>"><%= tr(e.es, e.en, e.de) %></a><% } else { %><%= tr(e.es, e.en, e.de) %><% } %></li><% }) %>
   </ul>
 </div>
 <% } %><% } %>

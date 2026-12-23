@@ -1264,6 +1264,10 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 /* ---------- Field errors and in-page documents ---------- */
 .field-error { margin: .35rem 0 0; color: var(--coral-dark); font-weight: 600; font-size: .92rem; }
 .field-error::before { content: "⚠ "; }
+[aria-invalid="true"]:is(textarea, input:not([type="radio"]):not([type="checkbox"])) { border-color: var(--coral); }   /* the server's mark, without JavaScript too */
+.mail-fix { margin: .45rem 0 0; font-size: .95rem; }
+.mail-fix:empty { display: none; }
+.mail-fix .btn { overflow-wrap: anywhere; white-space: normal; min-height: 44px; }
 .has-error input:not([type="radio"]):not([type="checkbox"]), .has-error textarea, .has-error select { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(206, 17, 38, .14); }
 .doc-view { border: 1px solid var(--line, #d9dee7); border-radius: 12px; overflow: hidden; background: #f4f6f9; margin: .75rem 0; box-shadow: inset 0 2px 6px rgba(0, 45, 98, .08); }
 .doc-view iframe { display: block; width: 100%; height: min(72vh, 760px); border: 0; }
@@ -1408,6 +1412,8 @@ body.is-searching .area-links, body.is-searching .tool-callout, body.is-searchin
 .pk-js .pk-group.is-open { display: block; }
 .pk [hidden] { display: none !important; }
 .pk-body { display: flex; flex-direction: column; }
+.pk-jump { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: 0.5rem 0; }
+.pk-jump a { display: inline-flex; align-items: center; min-height: 44px; }
 .pk .pk-search { margin: 0.6rem 0 0.4rem; padding-right: 0.5rem; }
 .pk .pk-search input { min-width: 0; }
 .pk .pk-search input::-webkit-search-cancel-button { display: none; }
@@ -7252,7 +7258,7 @@ details.lw-note > .hint { margin: 0.2rem 0 0; }
 .ux4-book .day-tabs .ux4-more-days { grid-column: 1 / -1; }
 
 /* Buttons that need the page's script: sent visible, so nothing moves when it runs; gone where scripts are off */
-@media (scripting: none) { .cat-save, .pp { display: none; } }
+@media (scripting: none) { .cat-save, .pp, .needs-js { display: none; } }
 
 /* Questions answered (/respuestas) and official figures (/cifras) */
 .an h1 { text-wrap: balance; }

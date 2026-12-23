@@ -6,7 +6,7 @@
 <section class="wrap narrow section ms-page">
   <p><a href="/empezar">← <%= tr('Empezar un solo trámite', 'Start a single matter', 'Ein einzelnes Anliegen beginnen') %></a></p>
   <h1><%= ev ? ev.icon + ' ' + L(ev.name) : tr('Varios trámites a la vez', 'Several matters at once', 'Mehrere Anliegen auf einmal') %></h1>
-  <%- include('partials/errors') %>
+  <%- include('partials/errors', { links: true }) %>
 
   <% if (!ev) { %>
     <p class="lead"><%= tr('Algunos momentos de la vida traen varios trámites juntos. Elija el suyo, marque los que necesita y envíelos en un solo paso.', 'Some moments in life bring several matters at once. Pick yours, tick the ones you need and send them in one step.', 'Manche Lebenslagen bringen mehrere Anliegen auf einmal. Wählen Sie Ihre, kreuzen Sie an, was Sie brauchen, und senden Sie alles in einem Schritt.') %></p>
@@ -35,6 +35,7 @@
             <a class="ms-more" href="/servicios/<%= id %>" target="_blank" rel="noopener"><%= tr('Qué incluye', 'What it includes', 'Was enthalten ist') %></a></li>
           <% }) %>
         </ul>
+        <%- include('partials/field-error', { field: 'ms-list' }) %>
         <p class="ms-total" data-ms-total aria-live="polite"
            data-none="<%= tr('Todavía no ha marcado ninguno.', 'You have not ticked any yet.', 'Sie haben noch nichts angekreuzt.') %>"
            data-sum="<%= tr('Honorarios de lo marcado: {dop} · {usd}', 'Fees for what you ticked: {dop} · {usd}', 'Honorar für das Angekreuzte: {dop} · {usd}') %>"
@@ -55,7 +56,8 @@
         <% } %>
         <div class="field">
           <label for="description"><%= tr('Cuéntenos su situación', 'Tell us your situation', 'Schildern Sie uns Ihre Situation') %></label>
-          <textarea id="description" name="description" rows="5" required minlength="20" maxlength="5000" aria-describedby="ms-desc-h"><%= form.description || '' %></textarea>
+          <textarea id="description" name="description" rows="5" required minlength="20" maxlength="5000" aria-describedby="ms-desc-h<%= errors.some((e) => e.field === 'description') ? ' err-description" aria-invalid="true' : '' %>"><%= form.description || '' %></textarea>
+          <%- include('partials/field-error', { field: 'description' }) %>
           <p class="hint" id="ms-desc-h"><%= tr('Una sola vez, para todos. Los documentos los sube después, en su Oficina Digital.', 'Once, for all of them. You upload the documents afterwards, in your Digital Office.', 'Einmal, für alle. Die Dokumente laden Sie danach in Ihrem Digitalen Büro hoch.') %></p>
         </div>
       </fieldset>

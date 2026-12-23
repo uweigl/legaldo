@@ -1,17 +1,26 @@
+<%# The fields for a new account (intake, sign-up, a visitor's consultation). bad() marks a field the server refused, for a
+    screen reader and without JavaScript; the patterns ask for the same as readAccount() in src/routes/public.js. %>
+<% const afErr = (f) => (locals.errors || []).some((e) => e.field === f);
+   const bad = (f, hint) => { const ids = [hint, afErr(f) && 'err-' + f].filter(Boolean).join(' '); return (afErr(f) ? ' aria-invalid="true"' : '') + (ids ? ' aria-describedby="' + ids + '"' : ''); };
+   const again = (locals.errors || []).length && !afErr('password'); %>
 <div class="field">
   <label for="name"><%= tr('Nombre completo', 'Full name', 'Vollständiger Name') %></label>
-  <input id="name" name="name" required maxlength="120" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="<%= form.name || '' %>">
+  <input id="name" name="name" required minlength="3" maxlength="120" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" value="<%= form.name || '' %>"<%- bad('name') %>>
+  <%- include('field-error', { field: 'name' }) %>
 </div>
 <% if (locals.compact) { %>
 <div class="field-row">
   <div class="field">
     <label for="email"><%= tr('Correo electrónico', 'Email', 'E-Mail') %></label>
-    <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="<%= form.email || '' %>">
+    <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="<%= tr('Completo, por ejemplo nombre@gmail.com', 'In full, for example name@gmail.com', 'Vollständig, zum Beispiel name@gmail.com') %>" enterkeyhint="next" value="<%= form.email || '' %>"<%- bad('email') %>>
+    <%- include('field-error', { field: 'email' }) %>
   </div>
   <div class="field">
     <label for="password"><%= tr('Cree una contraseña', 'Create a password', 'Passwort erstellen') %></label>
-    <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="pw-hint">
+    <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password"<%- bad('password', again ? 'pw-hint pw-again' : 'pw-hint') %>>
     <p class="hint" id="pw-hint"><%= tr('Mínimo 8 caracteres, con al menos un número o un símbolo. Con ella entrará a su Oficina Digital.', 'At least 8 characters, with at least one number or symbol. You will use it to open your Digital Office.', 'Mindestens 8 Zeichen, mit mindestens einer Zahl oder einem Sonderzeichen. Damit öffnen Sie Ihr Digitales Büro.') %></p>
+    <% if (again) { %><p class="ux1-again" id="pw-again"><%= tr('Por seguridad no conservamos la contraseña: escríbala de nuevo.', 'For your security we did not keep the password: please type it again.', 'Zu Ihrer Sicherheit haben wir das Passwort nicht gespeichert: Bitte geben Sie es erneut ein.') %></p><% } %>
+    <%- include('field-error', { field: 'password' }) %>
   </div>
 </div>
 <details class="opt-fields"<%= (form.phone || form.country) ? ' open' : '' %>>
@@ -32,7 +41,8 @@
 <div class="field-row">
   <div class="field">
     <label for="email"><%= tr('Correo electrónico', 'Email', 'E-Mail') %></label>
-    <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="<%= form.email || '' %>">
+    <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="<%= tr('Completo, por ejemplo nombre@gmail.com', 'In full, for example name@gmail.com', 'Vollständig, zum Beispiel name@gmail.com') %>" enterkeyhint="next" value="<%= form.email || '' %>"<%- bad('email') %>>
+    <%- include('field-error', { field: 'email' }) %>
   </div>
   <div class="field">
     <label for="phone"><%= tr('WhatsApp o teléfono', 'WhatsApp or phone', 'WhatsApp oder Telefon') %> <span class="optional"><%= tr('(opcional)', '(optional)', '(optional)') %></span></label>
@@ -47,8 +57,10 @@
   </div>
   <div class="field">
     <label for="password"><%= tr('Cree una contraseña', 'Create a password', 'Passwort erstellen') %></label>
-    <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password" aria-describedby="pw-hint">
+    <input id="password" name="password" type="password" required minlength="<%= pwRule.MIN %>" pattern="<%= pwRule.pattern %>" title="<%= L(pwRule.hint) %>" autocomplete="new-password"<%- bad('password', again ? 'pw-hint pw-again' : 'pw-hint') %>>
     <p class="hint" id="pw-hint"><%= tr('Mínimo 8 caracteres, con al menos un número o un símbolo. Con ella entrará a su Oficina Digital.', 'At least 8 characters, with at least one number or symbol. You will use it to open your Digital Office.', 'Mindestens 8 Zeichen, mit mindestens einer Zahl oder einem Sonderzeichen. Damit öffnen Sie Ihr Digitales Büro.') %></p>
+    <% if (again) { %><p class="ux1-again" id="pw-again"><%= tr('Por seguridad no conservamos la contraseña: escríbala de nuevo.', 'For your security we did not keep the password: please type it again.', 'Zu Ihrer Sicherheit haben wir das Passwort nicht gespeichert: Bitte geben Sie es erneut ein.') %></p><% } %>
+    <%- include('field-error', { field: 'password' }) %>
   </div>
 </div>
 <% } %>

@@ -1,0 +1,3 @@
+<%# The error of one field, written under it by the server, so it is there without JavaScript too. public/js/app.js adds
+    the red outline, links the summary to it and removes it once corrected. Locals: field, errors. %>
+<% const fe = (locals.errors || []).find((e) => e.field === field); if (fe) { %><p class="field-error" id="err-<%= field %>"><%= tr(fe.es, fe.en, fe.de) %></p><% } %>
