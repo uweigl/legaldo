@@ -53,7 +53,17 @@ function zip(files) {
 // the caller keeps the total under 4 GB. Resolves with the bytes written.
 async function writeZip(out, items) {
   const fs = require('fs');
-  const put = (buf) => (out.write(buf) ? null : new Promise((ok) => out.once('drain', ok)));
+  // A download the browser gave up never drains: without watching for that, the caller would wait for good
+  const gone = () => new Error('the download was cut off');
+  const put = (buf) => {
+    if (out.destroyed) throw gone();
+    if (out.write(buf)) return null;
+    return new Promise((ok, no) => {
+      const done = (f, v) => () => { out.off('drain', yes); out.off('close', stop); out.off('error', stop); f(v); };
+      const yes = done(ok), stop = done(no, gone());
+      out.on('drain', yes); out.on('close', stop); out.on('error', stop);
+    });
+  };
   const central = [];
   let offset = 0;
   for (const it of items) {

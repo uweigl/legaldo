@@ -44,6 +44,14 @@ function snapshot() {
   return file;
 }
 
+// Copies left behind when the server stopped in the middle of a download. Run at start, when none is being written.
+function sweep() {
+  let names = [];
+  try { names = fs.readdirSync(DATA_DIR).filter((n) => /^backup-\d+-\d+\.db(-journal|-wal|-shm)?$/.test(n)); } catch { return 0; }
+  for (const n of names) fs.rmSync(path.join(DATA_DIR, n), { force: true });
+  return names.length;
+}
+
 const readme = (firmName, at) => [
   `Copia de seguridad de ${firmName} · ${at}`,
   '',
@@ -56,9 +64,13 @@ const readme = (firmName, at) => [
   '',
   'Para restaurar: con el sitio detenido, ponga firm.db y la carpeta uploads/ dentro de la carpeta de datos',
   '(DATA_DIR; en Fly, el volumen montado) y vuelva a iniciar el sitio. Todos tendrán que volver a entrar.',
+  'IMPORTANTE: antes de iniciar, borre de esa carpeta firm.db-wal y firm.db-shm si están: son de la base anterior',
+  'y con ellos el sitio puede no arrancar.',
   '',
   `Backup of ${firmName}. firm.db is the database and uploads/ the documents. To restore, with the site stopped,`,
   'put both into DATA_DIR and start it again. Everyone will have to sign in again.',
+  'IMPORTANT: before starting, delete firm.db-wal and firm.db-shm from that folder if they are there: they belong to',
+  'the previous database and can keep the site from starting.',
   '',
 ].join('\r\n');
 
@@ -90,4 +102,4 @@ function due() {
   return Date.now() - new Date(l.created_at).getTime() > REMIND_DAYS * 864e5;
 }
 
-module.exports = { REMIND_DAYS, MAX_BYTES, size, snapshot, write, last, history, due };
+module.exports = { sweep, readme, REMIND_DAYS, MAX_BYTES, size, snapshot, write, last, history, due };

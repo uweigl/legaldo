@@ -288,3 +288,5 @@ if (require.main === module) {
 }
 
 module.exports = { app, bootstrapAdmin };
+  require('./src/backup').sweep(); // copies a download cut off by a restart left behind
+  require('./src/law-search').warm(); // so the first search does not wait for the whole library to be read
