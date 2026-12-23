@@ -18,8 +18,10 @@ const PROCEDURE = /^(los pasos|el trámite|los trámites|por dónde se empieza|c
 
 function legalSteps(id, L) {
   const mine = guides.filter((x) => x.service === id);
-  const g = mine.find((x) => x.sections.some((s) => PROCEDURE.test(s[0].es))) || mine[0];
+  const g = mine.find((x) => x.steps.length) || mine.find((x) => x.sections.some((s) => PROCEDURE.test(s[0].es))) || mine[0];
   if (!g) return null;
+  // The guide's own numbered steps, when it has them
+  if (g.steps.length) return { text: g.steps.map((s, i) => `${i + 1}) ${L(s.text)}`).join(' '), u: `/guias/${g.id}`, t: L(g.title) };
   // a guide without a procedure section is still worth a link
   const parts = g.sections.filter((s) => PROCEDURE.test(s[0].es)).slice(0, 3).map((s) => L(s[1]));
   return { text: parts.join(' ') || null, u: `/guias/${g.id}`, t: L(g.title) };

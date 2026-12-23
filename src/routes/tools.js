@@ -4,6 +4,8 @@ const path = require('node:path');
 const express = require('express');
 const services = require('../../config/services');
 const guides = require('../../config/guides');
+const leyes = require('../../config/leyes');
+const linkName = require('../guide-links');
 const glossary = require('../../config/glossary');
 const sec = require('../security');
 const T = require('../tools');
@@ -261,7 +263,8 @@ r.get('/guias/:id', (req, res) => {
   // Free tools: the ones the guide names, else those whose next step is the guide's service (src/tools.js RELATED).
   const own = (guide.tools || []).map(([href, label]) => ({ href, label }));
   const derived = T.catalog.filter((t) => T.RELATED[t.id] && T.RELATED[t.id].service === guide.service).map((t) => ({ href: `/herramientas/${t.id}`, label: t.name }));
-  res.render('guides', { title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services, guideTools: own.length ? own : derived, terms: glossary.filter((t) => t.service === guide.service) });
+  const steps = guide.steps.map((s) => ({ text: s.text, link: s.href ? { href: s.href, label: linkName(s.href) } : null }));
+  res.render('guides', { steps, guideLaws: guide.laws.map((id) => leyes.byId[id]), title: res.locals.L(guide.title), description: res.locals.L(guide.summary), guides, guide, services, guideTools: own.length ? own : derived, terms: glossary.filter((t) => t.service === guide.service) });
 });
 r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosario legal', 'Legal glossary'), description: tr(res)('Términos legales dominicanos explicados en una línea, de la A a la Z.', 'Dominican legal terms explained in one line, A to Z.'), terms: glossary, services }));
 // Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.

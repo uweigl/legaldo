@@ -25,11 +25,16 @@
   <img class="guide-icon" src="/img/tool-guias.svg" alt="" width="72" height="72">
   <h1><%= L(guide.title) %></h1>
   <p class="lead"><%= L(guide.summary) %></p>
+  <% if (steps.length) { %><h2><%= tr('Paso a paso', 'Step by step', 'Schritt für Schritt') %></h2>
+  <ol class="guide-steps"><% steps.forEach((x) => { %><li><%= L(x.text) %><% if (x.link) { %> <a href="<%= x.link.href %>"><%= L(x.link.label) %></a><% } %></li><% }) %></ol><% } %>
   <% guide.sections.forEach(([h, t]) => { %><h2><%= L(h) %></h2><p><%= L(t) %></p><% }) %>
   <% if (guideTools.length) { %><h2><%= tr('Herramientas gratuitas', 'Free tools', 'Kostenlose Werkzeuge') %></h2>
   <ul class="plain"><% guideTools.forEach((x) => { %><li><a href="<%= x.href %>"><%= L(x.label) %></a></li><% }) %></ul><% } %>
+  <% if (guideLaws.length) { %><h2><%= tr('Lo que dice la ley, en palabras sencillas', 'What the law says, in plain words', 'Was das Gesetz sagt, in einfachen Worten') %></h2>
+  <ul class="plain"><% guideLaws.forEach((l) => { %><li><a href="/leyes/<%= l.id %>"><%= l.kind === 'ley' && l.number ? tr('Ley', 'Law', 'Gesetz') + ' ' + l.number + ': ' : '' %><%= L(l.short) %></a></li><% }) %></ul><% } %>
   <% if (terms.length) { %><h2><%= tr('Términos que conviene conocer', 'Terms worth knowing', 'Begriffe, die man kennen sollte') %></h2>
   <ul class="plain"><% terms.forEach((t) => { %><li><a href="/glosario#<%= encodeURIComponent(t.term) %>"><strong><%= t.term %></strong></a><% if (lang !== 'es' && (t[lang] || t.en)) { %> <span class="hint">(<%= t[lang] || t.en %>)</span><% } %>: <%= L(t.def) %></li><% }) %></ul><% } %>
+  <% if (guide.sources.length) { %><p class="hint"><%= tr('Páginas oficiales consultadas en diciembre de 2026', 'Official pages consulted in December 2026', 'Im Dezember 2026 eingesehene amtliche Seiten') %>: <% guide.sources.forEach(([t, u], i) => { %><%= i ? '; ' : '' %><a href="<%= u %>" rel="noopener"><%= t %></a><% }) %>.</p><% } %>
   <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Los requisitos y plazos pueden cambiar.', 'General information that does not replace a lawyer’s advice for your case. Requirements and deadlines may change.', 'Allgemeine Informationen, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Voraussetzungen und Fristen können sich ändern.') %></p>
   <% if (s) { %><div class="panel panel-accent"><h2><a href="/servicios/<%= s.id %>"><%= L(s.name) %></a></h2><p><%= L(s.summary) %></p>
     <p class="price"><small><%= tr('Honorarios', 'Fee', 'Honorar') %></small> <%= price(s.price || s.pct) %><% if (s.per) { %> <small class="per"><%= L(s.per) %></small><% } %></p>
