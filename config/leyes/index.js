@@ -34,7 +34,7 @@
 //   articles  [{ n: '177', es, en }] optional: key articles, each one read in a source
 //             an article of another law explained here carries ley: '<that law's id>' (or 'otra' when it is not in the library),
 //             so its link goes to that law's text
-//   faq       [{ q: { es, en }, a: { es, en } }] 3–6 questions people really ask
+//   faq       [{ q: { es, en }, a: { es, en } }] 3–8 questions people really ask
 //   services  ids from config/services.js the firm offers for it (the page ends on them)
 //   related   other law ids in this folder
 //   sources   [{ name, url }] where every fact on the page comes from (https), at least one
