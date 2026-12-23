@@ -3490,7 +3490,7 @@ test('a paper needed only in some cases ("…, si ya la tiene") does not keep th
   const cases = require('../src/cases'), { run } = require('../src/db');
   const law = await lawyerIn();
   const k = await caseUpTo('si-la-tiene@test.local', 'paid', law);
-  run("UPDATE cases SET service_id = 'confotur-comprador' WHERE id = ?", k.id);
+  run("UPDATE cases SET service_id = 'confotur-comprador', created_at = '2027-01-10T12:00:00.000Z' WHERE id = ?", k.id);
   await law.post(`/admin/casos/${k.id}/pedir`, { what: 'Recibo del último pago', as_doc: 'on' });
   const status = () => get('SELECT status FROM cases WHERE id = ?', k.id).status;
   const list = cases.checklist(cases.loadCase(k.id)), optional = list.filter((x) => /, si /.test(x.label.es));
