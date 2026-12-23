@@ -1,0 +1,178 @@
+# Dominican pieces: royal palms, plantain, zinc-roofed casitas with persianas, scattering. Front is -Y, metres.
+from assets3d import *
+def mesh(name, v, f, mat, loc=(0, 0, 0), rot=(0, 0, 0), sm=False):
+    m = D.meshes.new(name); m.from_pydata(v, [], f); o = obj(name, m, mat, loc, rot); return smooth(o) if sm else o
+def leafmat(name, dark, light, trans=.35):
+    if name in kit3d._m: return kit3d._m[name]
+    t = NT(name); n = t.noise(t.map(), 3, 4); r = t.ramp(n, [(.3, dark), (.7, light)]); t.l(r, t.b.inputs['Base Color']); t.set(Roughness=.42, Specular_IOR_Level=.5)
+    tr = t.n('ShaderNodeBsdfTranslucent'); t.l(r, tr.inputs[0]); mx = t.n('ShaderNodeMixShader'); mx.inputs[0].default_value = trans; out = next(n for n in t.t.nodes if n.type == 'OUTPUT_MATERIAL')
+    t.l(t.b.outputs[0], mx.inputs[1]); t.l(tr.outputs[0], mx.inputs[2]); t.l(mx.outputs[0], out.inputs[0]); kit3d._m[name] = t.mat; return t.mat
+def frond_mesh(L=3.6, n=70, droop=1.15, rnd=random):
+    v = []; f = []
+    def P(u): a = .95 - droop * 1.35 * u; return Vector((L * u * (1 - .18 * u), 0, L * (.62 * u - .78 * droop * u * u)))
+    for i in range(n):
+        u = .1 + .9 * i / n; p = P(u); q = P(min(1, u + .02)); t = (q - p).normalized() if u < .98 else Vector((.6, 0, -.8)); w = .045
+        ll = L * .24 * math.sin(math.pi * min(1, .12 + u * .86)) ** .6 * rnd.uniform(.88, 1.08)
+        for s in (-1, 1):
+            for tw in (0,):
+                d = (t * .55 + Vector((0, s, 0)) * .95 + Vector((0, 0, rnd.uniform(-.25, .45)))).normalized(); b = len(v)
+                for k in range(5):
+                    a = k / 4; c = p + d * (ll * a) + Vector((0, 0, -.5 * ll * a * a)); ww = w * (1 - a) ** .6 * (.55 + a) if k else w * .4; v += [c - t * ww, c + t * ww]
+                for k in range(4): x = b + 2 * k; f.append((x, x + 1, x + 3, x + 2))
+    for i in range(20):
+        p = P(i / 19); r = .035 * (1 - i / 21); b = len(v); v += [p + Vector((0, -r, 0)), p + Vector((0, 0, r)), p + Vector((0, r, 0))]
+        if i: f += [(b - 3, b - 2, b + 1, b), (b - 2, b - 1, b + 2, b + 1)]
+    m = D.meshes.new('frond'); m.from_pydata(v, [], f); m.materials.append(leafmat('palm', '#1f4716', '#5d8a2c')); return m
+def palma(loc, h=9, s=1, seed=1, lean=0):
+    """royal palm: pale smooth trunk with a slight belly, green crownshaft, arching fronds"""
+    r = random.Random(seed); ms = [frond_mesh(rnd=r, droop=d) for d in (.75, 1.05, 1.35)]; e = D.objects.new('palma', None); bpy.context.scene.collection.objects.link(e)
+    t = tex('palm_tree_bark', .9, '1k', tint='#e9e4d8', bump=.4)
+    prof = [(.3, 0), (.25, .25)] + [(.19 + .045 * math.sin(math.pi * u) + .006 * (i % 2), .25 + (h - 1.7) * u) for i, u in enumerate([k / 24 for k in range(25)])]
+    a = lathe(prof, (0, 0, 0), t, 28); a.parent = e
+    c = lathe([(.17, h - 1.5), (.2, h - 1.3), (.15, h - .4), (.09, h)], (0, 0, 0), plain('crown', '#6f8f3c', .45), 28); c.parent = e
+    for i in range(17):
+        o = D.objects.new('f', ms[0 if i < 4 else 1 if i < 11 else 2]); bpy.context.scene.collection.objects.link(o); o.parent = e; o.location = (0, 0, h - .08 - .02 * i); o.rotation_euler = (r.uniform(-.2, .2), -.55 + .055 * i + r.uniform(-.1, .1), i * 2.4 + r.uniform(-.2, .2)); o.scale = [r.uniform(.85, 1.05)] * 3
+    e.location = loc; e.scale = [s] * 3; e.rotation_euler = (0, math.radians(lean), r.uniform(0, 6)); return e
+def platano(loc, s=1, seed=1, bunch=False):
+    r = random.Random(seed); e = D.objects.new('platano', None); bpy.context.scene.collection.objects.link(e); mt = leafmat('platano', '#2f6420', '#86ac3a', .45)
+    lathe([(.13, 0), (.11, .8), (.08, 1.7), (.04, 2.1)], (0, 0, 0), plain('ptrunk', '#8a9550', .5), 20).parent = e
+    for i in range(9):
+        L = r.uniform(1.5, 2.1); w = .27; a = i * 2.4 + r.uniform(-.3, .3); el = r.uniform(.8, 1.35) - .05 * i; v = []; f = []; N = 26
+        for k in range(N):
+            u = k / (N - 1); x = L * u * math.cos(el) * (1 + .3 * u); z = L * (u * math.sin(el) - .75 * u * u); ww = w * math.sin(math.pi * min(1, .06 + u * .93)) ** .5 if u > .14 else .02; tear = r.random() < .22 and u > .3
+            for q in (-1, -.5, 0, .5, 1): v.append((x + (abs(q) * .05), q * ww * (.55 if tear and abs(q) == 1 else 1), z + .1 * abs(q) * ww * 2 - (.1 * abs(q) if tear else 0)))
+            if k: b = (k - 1) * 5; f += [(b + j, b + j + 1, b + j + 6, b + j + 5) for j in range(4)]
+        o = mesh('hoja', v, f, mt, (0, 0, 1.75 + .03 * i), (0, 0, a), True); o.parent = e
+    e.location = loc; e.scale = [s] * 3; return e
+def zinc(w, d, loc, rot, i='corrugated_iron_02', tint='#dfe3e4'):
+    """a corrugated sheet, waves run down the slope (local Y)"""
+    n = int(w / .019); v = []; f = []
+    for a in range(n + 1):
+        x = -w / 2 + w * a / n; z = .012 * math.sin(x / .076 * 2 * math.pi); v += [(x, -d / 2, z), (x, 0, z), (x, d / 2, z)]
+        if a: b = 3 * a; f += [(b - 3, b, b + 1, b - 2), (b - 2, b + 1, b + 2, b - 1)]
+    o = mesh('zinc', v, f, tex(i, 1.6, '2k', tint=tint, bump=.4), loc, rot, True); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .004; return o
+def persiana(w, h, loc, mat, rotz=0, open_=35):
+    e = D.objects.new('persiana', None); bpy.context.scene.collection.objects.link(e); P = [box((.07, .06, h), (sx * (w / 2 - .035), 0, 0), mat) for sx in (-1, 1)] + [box((w - .14, .056, .07), (0, 0, sz * (h / 2 - .035)), mat) for sz in (-1, 1)] + [box((.05, .066, h - .14), (0, 0, 0), mat)]
+    n = int((h - .14) / .062)
+    for i in range(n): P.append(box((w - .14, .012, .072), (0, 0, -h / 2 + .1 + i * .062), mat, (math.radians(open_), 0, 0), .002))
+    P.append(box((w - .1, .01, h - .1), (0, .05, 0), plain('dark', '#0a0908', .9), bev=0))
+    for o in P: o.parent = e
+    e.location = loc; e.rotation_euler = (0, 0, rotz); return e
+def casita(loc=(0, 0, 0), rot=0, w=6, d=4.5, h=2.7, wall='#7cc3bd', trim='#f1ead8', shut='#e9e2d0', gallery=1.7, roof='#dfe3e4', win=2, door='#c8553d'):
+    """wooden house on a plinth, plank walls, gabled zinc roof, front gallery with posts and rail"""
+    e = D.objects.new('casita', None); bpy.context.scene.collection.objects.link(e); before = set(D.objects)
+    pl = paint('pl' + wall, wall, .6, .55, .8, .2, '#cbbd9f'); tr = paint('tr' + trim, trim, .55, .45, 1, .15, '#a18f70'); sh = paint('sh' + shut, shut, .5, .4, 1.2, .1, '#8d7a58'); dr = paint('dr' + door, door, .5, .4, 1, .12, '#7a5a3a'); cc = tex('concrete_floor_worn_001', 2, '1k')
+    G = gallery; box((w + .3, d + G + .3, .35), (0, -G / 2, .175), cc, bev=.02); z0 = .35
+    nb = int(h / .15)
+    for i in range(nb):
+        z = z0 + .075 + i * .15
+        for y, L, a in ((-d / 2, w, 0), (d / 2, w, 0)): box((L, .025, .16), (0, y, z), pl, (math.radians(-6 if y < 0 else 6), 0, 0), .003)
+        for x in (-w / 2, w / 2): box((.025, d, .16), (x, 0, z), pl, (0, math.radians(6 if x < 0 else -6), 0), .003)
+    for x in (-w / 2, w / 2):
+        for y in (-d / 2, d / 2): box((.12, .12, h), (x, y, z0 + h / 2), tr)
+    pitch = .5; rise = d / 2 * pitch; top = z0 + h
+    for x in (-w / 2, w / 2):
+        for i in range(int(rise / .15) + 1): zz = .075 + i * .15; L = d * (1 - (zz + .11) / rise); (L > .1) and box((.025, L, .16), (x, 0, top + zz), pl, (0, math.radians(6 if x < 0 else -6), 0), .003)
+    ang = math.atan(pitch); sl = (d / 2 + .35) / math.cos(ang)
+    for s in (-1, 1): zinc(w + .7, sl, (0, s * (d / 4 + .17), top + rise - (d / 4 + .17) * pitch + .05), (-s * ang * -1 if s > 0 else ang, 0, 0) if False else ((-ang if s > 0 else ang), 0, 0), tint=roof)
+    box((w + .72, .22, .02), (0, 0, top + rise + .07), tex('corrugated_iron_02', 1.6, '2k', tint=roof, bump=.4))
+    # gallery
+    if G:
+        ga = math.radians(11); gl = (G + .45) / math.cos(ga); zinc(w + .7, gl, (0, -d / 2 - (G + .45) / 2 + .1, top - .06 - (G + .45) / 2 * math.tan(ga)), (ga, 0, 0), tint=roof); n = 4; yf = -d / 2 - G + .1; ph = h - .1 - G * math.tan(ga)
+        for i in range(n):
+            x = -w / 2 + .1 + (w - .2) * i / (n - 1); box((.1, .1, ph), (x, yf, z0 + ph / 2), tr)
+            for s in (-1, 1): box((.05, .04, .42), (x + s * .15, yf, z0 + ph - .16), tr, (0, math.radians(45 * s), 0))
+        box((w, .08, .12), (0, yf, z0 + ph - .02), tr)
+        for a, b in ((0, 1), (2, 3)):
+            xa, xb = (-w / 2 + .1 + (w - .2) * k / (n - 1) for k in (a, b)); box((xb - xa, .06, .06), ((xa + xb) / 2, yf, z0 + .85), tr); box((xb - xa, .05, .05), ((xa + xb) / 2, yf, z0 + .15), tr); m = int((xb - xa) / .13)
+            for k in range(1, m): box((.035, .035, .7), (xa + (xb - xa) * k / m, yf, z0 + .5), tr, bev=.003)
+        box((1.3, .35, .18), (0, -d / 2 - G - .3, .09), cc, bev=.02)
+    # door and windows
+    y = -d / 2 - .03; box((1.12, .07, 2.18), (0, y, z0 + 1.09), tr)
+    for s in (-1, 1): persiana(.48, 2, (s * .245, y - .03, z0 + 1.03), dr)
+    for i in range(win):
+        x = (-1 if i % 2 == 0 else 1) * w * .32; box((1.12, .07, 1.32), (x, y, z0 + 1.45), tr); persiana(1, 1.2, (x, y - .03, z0 + 1.45), sh)
+    for o in set(D.objects) - before:
+        if o.parent is None: o.parent = e
+    e.location = loc; e.rotation_euler = (0, 0, math.radians(rot)); return e
+def scatter(i, n, area_, avoid=(), s=(.8, 1.3), seed=3, res='1k'):
+    """n copies of a scanned plant in x0,x1,y0,y1, keeping out of avoid boxes"""
+    from mathutils import Matrix
+    r = random.Random(seed); src = model(i, (0, 0, 0), res=res); bpy.context.view_layer.update(); ms = []
+    for o in [o for o in src.children_recursive if o.type == 'MESH']:
+        M = o.matrix_world.copy(); bb = [M @ Vector(c) for c in o.bound_box]; cx = sum(p.x for p in bb) / 8; cy = sum(p.y for p in bb) / 8; ms.append((o.data, Matrix.Translation((-cx, -cy, -min(p.z for p in bb))) @ M))
+    for o in list(src.children_recursive): o.hide_render = True
+    x0, x1, y0, y1 = area_; k = T = 0
+    while k < n and T < n * 20:
+        T += 1; x, y = r.uniform(x0, x1), r.uniform(y0, y1)
+        if any(a <= x <= b and c <= y <= d for a, b, c, d in avoid): continue
+        q, M = r.choice(ms); o = D.objects.new('sc', q); bpy.context.scene.collection.objects.link(o); o.matrix_world = Matrix.Translation((x, y, -.01)) @ Matrix.Rotation(r.uniform(0, 6.28), 4, 'Z') @ Matrix.Scale(r.uniform(*s), 4) @ M; k += 1
+def ground(mat, size_=(60, 60), y=20, rough=.05):
+    n = 60; v = []; f = []
+    for i in range(n + 1):
+        for j in range(n + 1): x = size_[0] * (i / n - .5); yy = size_[1] * (j / n - .5) + y; v.append((x, yy, rough * noise.noise(Vector((x * .5, yy * .5, 0)))))
+    for i in range(n):
+        for j in range(n): a = i * (n + 1) + j; f.append((a, a + n + 1, a + n + 2, a + 1))
+    return mesh('suelo', v, f, mat, sm=True)
+def mountains(y=900, h=170, seed=2, col=('#2c4a2a', '#5f8048'), w=3200, haze='#a9c3d8', far=.45):
+    """ridges like the Cordillera Central: eroded, forested, bluer with distance"""
+    v = []; f = []; n = 340; m = 70
+    for i in range(n + 1):
+        for j in range(m + 1):
+            x = w * (i / n - .5); q = j / m; p = Vector((x * .0022 + seed * 7, q * 1.6 + seed, 0)); rg = noise.ridged_multi_fractal(p, 1, 2.15, 7, 1, 2) * .42
+            z = h * (rg * math.sin(math.pi * min(.5, q * .62)) ** 1.1 * (.55 + .5 * noise.noise(Vector((x * .0012, seed, 0))) + .2)) + h * .05 * noise.noise(p * 9); v.append((x, y + q * w * .28, z - h * .05))
+    for i in range(n):
+        for j in range(m): a = i * (m + 1) + j; f.append((a, a + m + 1, a + m + 2, a + 1))
+    t = NT('monte'); t.l(t.ramp(t.noise(t.map(), .035, 14, .75), [(.35, col[0]), (.65, col[1])]), t.b.inputs['Base Color']); t.set(Roughness=1, Specular_IOR_Level=0); t.bump(t.noise(t.map(), .05, 12, .8), 1, 6)
+    em = t.n('ShaderNodeEmission'); em.inputs[0].default_value = srgb(haze); em.inputs[1].default_value = .75; mx = t.n('ShaderNodeMixShader'); mx.inputs[0].default_value = far; out = next(n for n in t.t.nodes if n.type == 'OUTPUT_MATERIAL')
+    t.l(t.b.outputs[0], mx.inputs[1]); t.l(em.outputs[0], mx.inputs[2]); t.l(mx.outputs[0], out.inputs[0]); return mesh('monte', v, f, t.mat, sm=True)
+
+def cesped(area_, avoid=(), dens=170, h=.1, seed=4, col=('#3d6a1f', '#8fb04a'), dry=.12):
+    """a lawn of real blades (numpy, a handful of meshes): area x0,x1,y0,y1; dens = tufts per square metre near y0, fewer behind"""
+    import numpy as np
+    R = np.random.default_rng(seed); x0, x1, y0, y1 = area_; n = int((x1 - x0) * (y1 - y0) * dens * .55); X = R.uniform(x0, x1, n); Y = y0 + (y1 - y0) * R.random(n) ** 1.45; keep = np.ones(n, bool)
+    for a, b, c, d in avoid: keep &= ~((X > a) & (X < b) & (Y > c) & (Y < d))
+    X, Y = X[keep], Y[keep]; B = 9; X = np.repeat(X, B); Y = np.repeat(Y, B); n = len(X); grow = 1 + (Y - y0) * .06
+    X = X + R.normal(0, .035, n) * grow; Y = Y + R.normal(0, .035, n) * grow; H = h * R.uniform(.45, 1.3, n) * grow; ang = R.uniform(0, 6.283, n); L = H * R.uniform(.1, .8, n); W = R.uniform(.0022, .0042, n) * grow; group = R.random(n)
+    for q, (lo, hi) in enumerate(((0, (1 - dry) * .5), ((1 - dry) * .5, 1 - dry), (1 - dry, 1))):
+        i = (group >= lo) & (group < hi); m = int(i.sum()); V = np.zeros((m, 8, 3), np.float32)
+        for k in range(4):
+            u = k / 3; w = W[i] * (1 - .93 * u); cx = X[i] + np.cos(ang[i]) * L[i] * u * u; cy = Y[i] + np.sin(ang[i]) * L[i] * u * u; z = H[i] * u * (1 - .15 * u)
+            for s_ in (0, 1): g = w * (1 if s_ else -1); V[:, 2 * k + s_, 0] = cx - np.sin(ang[i]) * g; V[:, 2 * k + s_, 1] = cy + np.cos(ang[i]) * g; V[:, 2 * k + s_, 2] = z
+        F = (np.array([[0, 1, 3, 2], [2, 3, 5, 4], [4, 5, 7, 6]])[None] + (np.arange(m) * 8)[:, None, None]).reshape(-1)
+        me = D.meshes.new('grama'); me.vertices.add(m * 8); me.vertices.foreach_set('co', V.reshape(-1)); me.loops.add(len(F)); me.loops.foreach_set('vertex_index', F.astype(np.int32)); me.polygons.add(m * 3); me.polygons.foreach_set('loop_start', np.arange(0, m * 12, 4, dtype=np.int32)); me.update(calc_edges=True)
+        obj('grama', me, leafmat('grama%d' % q, col[0] if q < 2 else '#8d8a4a', col[1] if q < 2 else '#cdbf7a', .3))
+# ---- fishing boat
+R_ = math.radians
+def tubo(pts, r, mat, seg=10, closed=False, cyclic=False):
+    c = D.curves.new('tubo', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 4; c.resolution_u = 10; s = c.splines.new('NURBS' if len(pts) > 2 else 'POLY'); s.points.add(len(pts) - 1)
+    for p, q in zip(s.points, pts): p.co = (*q, 1)
+    s.use_endpoint_u = True; s.order_u = 4 if len(pts) > 3 else 3; s.use_cyclic_u = cyclic; c.use_fill_caps = True; o = obj('tubo', c, mat); return o
+def grupo(fn, loc=(0, 0, 0), rot=0, scale=1, tilt=(0, 0)):
+    """parents everything fn() makes to one empty"""
+    old = set(D.objects); fn(); e = D.objects.new('g', None); bpy.context.scene.collection.objects.link(e)
+    for o in set(D.objects) - old:
+        if o.parent is None and o is not e: o.parent = e
+    e.location = loc; e.rotation_euler = (R_(tilt[0]), R_(tilt[1]), R_(rot)); e.scale = [scale] * 3; return e
+def yola(loc=(0, 0, 0), rot=0, L=4.6, B=1.5, H=.62, cols=('#1f8f96', '#f2ead6', '#d8432f'), nombre=None, tilt=(0, 0)):
+    """a painted wooden fishing boat, bow toward -Y"""
+    def f():
+        n = 40; m = 14; P = lambda u, a: None; v = []; fs = []
+        def sec(u): b = B / 2 * (1 - max(0, (.42 - u) / .42) ** 2.3) * (1 - .22 * max(0, u - .6) / .4); sh = H * (1 + .55 * max(0, (.5 - u) / .5) ** 2); keel = H * .85 * max(0, (.16 - u) / .16) ** 2; return max(b, .015), sh, keel
+        for i in range(n + 1):
+            u = i / n; b, sh, k = sec(u)
+            for j in range(m + 1):
+                a = j / m; s = 2 * a - 1; z = abs(s) ** 2.1; x = b * (abs(s) ** .62) * (1 if s > 0 else -1); v.append((x, L * (u - .5) - .28 * (z) * max(0, .3 - u) / .3, k + (sh - k) * z))
+        for i in range(n):
+            for j in range(m): a = i * (m + 1) + j; fs.append((a, a + 1, a + m + 2, a + m + 1))
+        mt = [paint('yo' + c, c, .42, .6, 2.2, .3, '#b9a88a') for c in cols]; o = mesh('yola', v, fs, mt[0], sm=True); [o.data.materials.append(q) for q in mt[1:]]
+        for p in o.data.polygons: j = p.index % m; t = abs(j + .5 - m / 2) / (m / 2); p.material_index = 1 if t > .86 else (2 if t > .74 else 0)
+        q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .035; q.offset = 1 if False else -1
+        for s in (-1, 1):
+            pts = []
+            for i in range(0, n + 1, 2): b, sh, k = sec(i / n); u = i / n; pts.append((s * b, L * (u - .5) - .28 * max(0, .3 - u) / .3, sh))
+            tubo(pts, .028, mt[2])
+        b, sh, k = sec(0); tubo([(0, -L / 2 + .02 - .28 * (j / 8) ** 2.1, k + (sh - k) * (j / 8)) for j in range(9)] + [(0, -L / 2 - .29, sh + .07)], .04, mt[2]); b, sh, k = sec(1); mesh('popa', [(-b, L / 2, sh)] + [(b * (abs(2 * a / 12 - 1) ** .62) * (1 if a > 6 else -1), L / 2, k + (sh - k) * abs(2 * a / 12 - 1) ** 2.1) for a in range(13)], [tuple(range(1, 14))], mt[0])
+        wd = tex('weathered_planks', 1.2, '1k')
+        for u in (.32, .55, .8): b, sh, k = sec(u); box((2 * b * .9, .24, .03), (0, L * (u - .5), sh * .74), wd)
+    return grupo(f, loc, rot, 1, tilt)

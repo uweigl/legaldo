@@ -995,24 +995,6 @@ main { animation: page-in 0.4s ease-out both; }
 .site-footer { background: #00142e; }
 /* ---- More Dominican: a living coast above the footer, larimar and amber accents, fechas patrias ---- */
 :root { --larimar: #5fc4d6; --ambar: #e6a23c; }
-.paisaje { height: clamp(90px, calc(100vw * 170 / 1200), 240px); margin-top: 3rem; overflow: hidden; line-height: 0; }
-.paisaje svg { width: 100%; height: 100%; display: block; }
-.pj-wave1 { animation: pj-wave 7s linear infinite; }
-.pj-wave2 { animation: pj-wave 5s linear infinite reverse; }
-@keyframes pj-wave { to { transform: translateX(100px); } }
-.pj-fronds { transform-box: fill-box; transform-origin: 50% 100%; animation: pj-sway 4s ease-in-out infinite; }
-.pj-palm1 .pj-fronds { animation-duration: 5s; animation-delay: -1s; }
-.pj-palm2 .pj-fronds { animation-duration: 4.6s; animation-delay: -2s; }
-@keyframes pj-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
-.pj-cloud { animation: pj-drift 60s linear infinite; }
-.pj-cloud2 { animation-duration: 85s; animation-delay: -30s; }
-@keyframes pj-drift { from { transform: translateX(-300px); } to { transform: translateX(1300px); } }
-.pj-sun { transform-box: fill-box; transform-origin: center; animation: pj-sun 6s ease-in-out infinite; }
-@keyframes pj-sun { 50% { transform: scale(1.08); } }
-.pj-bird { animation: pj-fly 26s linear infinite; }
-@keyframes pj-fly { 0% { transform: translate(-40px, 70px); } 25% { transform: translate(300px, 44px); } 50% { transform: translate(620px, 60px); } 75% { transform: translate(940px, 34px); } 100% { transform: translate(1260px, 56px); } }
-.pj-flagcloth { transform-box: fill-box; transform-origin: 0 50%; animation: pj-flag 1.6s ease-in-out infinite; }
-@keyframes pj-flag { 50% { transform: skewY(-8deg) scaleX(0.92); } }
 .site-footer { margin-top: 0; }
 .rd-clock strong { color: #fff; font-variant-numeric: tabular-nums; }
 .hero::after { background: radial-gradient(circle at 32% 28%, #d9f3f7, var(--larimar) 60%, #2f8fa5); opacity: 0.4; }
@@ -1021,9 +1003,6 @@ main { animation: page-in 0.4s ease-out both; }
 .patria-day .wrap { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.5rem; }
 .patria-day p { margin: 0; }
 .patria-day img { flex: none; }
-@media (prefers-reduced-motion: reduce) {
-  .paisaje * { animation: none !important; }
-}
 /* ---- Tactile and secure: paper grain, card stock with edges, carved fields, pressable things, locks and seals ---- */
 body { background-image: url(/img/grano.svg); }
 :root { --depth-1: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 2px 0 #e6dfd2, 0 3px 0 #d6ccb9, 0 4px 5px rgba(37, 36, 36, 0.08), 0 12px 20px -8px rgba(37, 36, 36, 0.2); --depth-2: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 3px 0 #e6dfd2, 0 5px 0 #d6ccb9, 0 8px 8px rgba(37, 36, 36, 0.08), 0 22px 36px -12px rgba(37, 36, 36, 0.32); }
@@ -2870,7 +2849,6 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .btn-xl:not(.is-busy)::after, .btn-large:not(.is-busy):not(.btn-ghost)::after { animation-iteration-count: 2; }
 .claim-n, .claim-n::after { animation-iteration-count: 2; }
 .next-icon, .guide-solo, .next-mascot, .stepper-lia, .illus { animation-iteration-count: 3; }
-.pj-flagcloth { animation-duration: 3.2s; }
 @media (max-width: 640px) {
   /* Services: each area is one line until it is opened; the search still looks through everything */
   .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-list { display: none; }
@@ -2949,10 +2927,6 @@ body:has(main .patria) .footer-quote { display: none; }
 .c1-quote-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: #cfdcf2; font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .c1-quote-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .c1-quote-btn[hidden] { display: none; }
-/* ---- Landscape: it moves a little and then rests ---- */
-.paisaje .pj-cloud { animation: none; }
-.paisaje .pj-bird { animation: none; transform: translate(300px, 44px); }
-.paisaje .pj-wave1, .paisaje .pj-wave2, .paisaje .pj-fronds, .paisaje .pj-sun, .paisaje .pj-flagcloth { animation-iteration-count: 2; }
 /* ---- Phone ---- */
 @media (max-width: 640px) {
   /* First screen: headline, one sentence, one button */
@@ -3030,9 +3004,6 @@ body:has(main .patria) .footer-quote { display: none; }
   .patria .patria-kicker { margin-bottom: 0.9rem; font-size: 0.75rem; }
   .patria .patria-q figcaption { margin-top: 0.8rem; font-size: 0.92rem; }
   .patria .patria-dots { margin-top: 0.6rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .paisaje .pj-bird { transform: translate(300px, 44px); }
 }
 /* ===== Calm layer 2: services, areas and a service ===== */
 /* ===== Calm 2: finding and reading about a service (/servicios, /areas/:id, /servicios/:id) ===== */
@@ -3651,6 +3622,59 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .chat-steps { margin: 0.4rem 0 0.1rem; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 0.45rem; }
 .chat-steps li { counter-increment: st; position: relative; padding-left: 2rem; line-height: 1.45; }
 .chat-steps li::before { content: counter(st); position: absolute; left: 0; top: 0.05rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; color: #fff; background: linear-gradient(160deg, #2b5aa0, #002d62); box-shadow: 0 1px 3px rgba(0, 45, 98, 0.3); }
+/* ===== Landscape above the footer (views/partials/paisaje.ejs; pictures made by scripts/paisaje/) =====
+   The sky fades into whatever page is above; the near grass and fence are the footer's own navy.
+   .pj-box keeps the picture's proportions and stands on the footer, so the live details sit in % of the picture. */
+.paisaje { position: relative; overflow: hidden; margin-top: 0.5rem; height: clamp(250px, 28.125vw, 680px); line-height: 0; --pj-fade: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.05) 4%, rgba(0, 0, 0, 0.2) 10%, rgba(0, 0, 0, 0.48) 18%, rgba(0, 0, 0, 0.78) 27%, rgba(0, 0, 0, 0.95) 36%, #000 44%); }
+.paisaje { -webkit-mask-image: var(--pj-fade); mask-image: var(--pj-fade); }
+.pj-box { position: absolute; left: 50%; bottom: 0; width: max(100%, 889px); aspect-ratio: 32 / 9; transform: translateX(-50%); background: linear-gradient(180deg, var(--pj-hi), var(--pj-lo) 60%, #00142e 92%); }
+.pj-alba { --pj-hi: #dfd4dc; --pj-lo: #d9b9a8; }
+.pj-dia { --pj-hi: #a9cbdb; --pj-lo: #7fb3a6; }
+.pj-tarde { --pj-hi: #d59aa8; --pj-lo: #b9735f; }
+.pj-noche { --pj-hi: #3a559a; --pj-lo: #14264f; }
+.pj-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pj-box::after { content: ''; position: absolute; inset: 92% 0 0; background: linear-gradient(180deg, rgba(0, 20, 46, 0), #00142e 70%); }
+/* At dusk and at night the houses are dark until one looks: the lamps come on one after another */
+.pj-box .pj-off { inset: auto; left: 36%; top: 34%; width: 62%; height: 60%; display: none; }
+/* White egrets cross the bay once on their way to the trees */
+.pj-garzas { position: absolute; left: 0; top: 26%; width: 7.5%; min-width: 64px; opacity: 0; fill: #fffdf8; }
+.pj-tarde .pj-garzas { fill: #5b3550; }
+.pj-alba .pj-garzas { fill: #6d5670; }
+.pj-garzas path { transform-box: fill-box; }
+.pj-mist { position: absolute; left: 30%; top: 52%; width: 60%; height: 20%; opacity: 0.5; background: radial-gradient(closest-side, rgba(255, 236, 226, 0.6), rgba(255, 236, 226, 0)); }
+.pj-noche .pj-mist { opacity: 0.35; background: radial-gradient(closest-side, rgba(150, 178, 235, 0.42), rgba(150, 178, 235, 0)); }
+/* Cocuyos: the island's click-beetles, two green lights over the grass */
+.pj-cocuyo { position: absolute; width: 14px; height: 14px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #f4ffc0 0, #cdf26a 22%, rgba(170, 230, 80, 0.35) 45%, rgba(170, 230, 80, 0) 100%); }
+.pj-cocuyo:nth-of-type(2) { left: 33%; top: 80%; }
+.pj-cocuyo:nth-of-type(3) { left: 52%; top: 74%; --d: -2.1s; }
+.pj-cocuyo:nth-of-type(4) { left: 57.5%; top: 83%; --d: -4.4s; }
+.pj-cocuyo:nth-of-type(5) { left: 43%; top: 85%; --d: -6s; }
+.pj-cocuyo:nth-of-type(6) { left: 72%; top: 82%; --d: -1s; }
+.pj-cocuyo:nth-of-type(7) { left: 21%; top: 84%; --d: -3.3s; }
+@media (prefers-reduced-motion: no-preference) {
+  .pj-box .pj-off { display: block; animation: pj-luces 4.2s step-end 0.5s both; }
+  .pj-garzas { animation: pj-vuelo 34s linear 2.5s both; }
+  .pj-garzas path { animation: pj-aleteo 0.95s ease-in-out infinite alternate; animation-iteration-count: 38; }
+  .pj-mist { animation: pj-niebla 48s ease-in-out infinite alternate; }
+  .pj-cocuyo { animation: pj-cocuyo 8.5s ease-in-out var(--d, 0s) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-cocuyo { opacity: 0.8; }
+  .pj-garzas { opacity: 0.95; transform: translate(230%, 20%); }
+}
+@keyframes pj-luces { 0% { clip-path: inset(0); } 30% { clip-path: inset(0 0 0 30%); } 62% { clip-path: inset(0 0 0 68%); } 100% { clip-path: inset(0 0 0 100%); visibility: hidden; } }
+@keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 6% { opacity: 0.95; } 50% { transform: translate(560%, -20%); } 92% { opacity: 0.95; } 100% { opacity: 0; transform: translate(1240%, 45%); } }
+@keyframes pj-aleteo { to { d: path("M0 0C-3 1-7 4-11 7-8 2-4 0-1.500 1.800L-5 3-1 2.800 6.500 1.400 1.800 1C4 1 7 3 10 6 7 0 3-1 0 0z"); } }
+@keyframes pj-niebla { from { transform: translateX(-12%); } to { transform: translateX(16%); } }
+@keyframes pj-cocuyo { 0%, 100% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 24% { opacity: 0.15; } 38% { opacity: 1; transform: translate(26px, -16px); } 52% { opacity: 0; transform: translate(44px, -8px); } }
+@media (max-width: 700px) {
+  .paisaje { height: max(192px, 51.923vw); }
+  .pj-box { width: max(100%, 370px); aspect-ratio: 104 / 54; }
+  .pj-box .pj-off { left: 26%; top: 34%; width: 74%; height: 60%; }
+  .pj-garzas { width: 17%; min-width: 0; top: 12%; }
+  .pj-cocuyo { width: 10px; height: 10px; }
+  @keyframes pj-vuelo { 0% { opacity: 0; transform: translate(-100%, 60%); } 8% { opacity: 0.95; } 90% { opacity: 0.95; } 100% { opacity: 0; transform: translate(560%, 10%); } }
+}
 /* The landscape's height is a fraction of the width, so its bottom can land between pixels and leave a hairline of
    page background above the footer: the footer (same navy) tucks 2px under it */
 .paisaje + .site-footer { margin-top: -2px; }
@@ -4000,7 +4024,7 @@ html:lang(de) .a2-main strong, html:lang(de) .t8-table th, html:lang(de) h1, htm
 .btn-outline-light { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.7); box-shadow: none; }
 .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: #fff; }
 .cta-fun .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
-main:has(> .cta:last-child) + .paisaje, main:has(> .cta:last-of-type:last-child) ~ .paisaje { margin-top: 0; }
+main:has(> .cta:last-child) + .paisaje, main:has(> .cta:last-of-type:last-child) ~ .paisaje { margin-top: 0; --pj-fade: none; }
 main:has(> .cta:last-child) { padding-bottom: 0; }
 /* Hero: the promise in the headline gets a hand-drawn gold underline */
 .hl-swash { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 50 3, 120 2, 197 8' fill='none' stroke='%23e9b13c' stroke-width='7' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") left bottom 0.04em / 100% 0.3em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
