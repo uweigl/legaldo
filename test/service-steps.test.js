@@ -75,3 +75,17 @@ test('a case opened before a service asked for more documents keeps the list it 
   assert.equal(docsFor(s, '2026-12-01T10:00:00.000Z').length, last.had[s.id]);
   assert.equal(docsFor(s, last.since + 'T10:00:00.000Z').length, s.docs.length);
 });
+
+test('company services say what papers they start with, in three languages, and the rules behind them hold', () => {
+  const ours = services.list.filter((s) => s.area === 'formar' || s.area === 'operar');
+  for (const s of ours) {
+    assert.ok(s.docs.length, s.id + ' has no documents');
+    for (const d of s.docs) assert.ok(d && d.es && d.en && d.de, s.id);
+    assert.equal(new Set(s.docs.map((d) => d.es)).size, s.docs.length, s.id + ' asks twice for the same paper');
+  }
+  const say = (id) => { const s = services.byId[id]; return [s.summary.es, ...s.docs.map((d) => d.es)].join(' '); };
+  assert.match(say('srl'), /sin capital mínimo/);             // Ley 68-19
+  assert.doesNotMatch(say('rnc'), /RNC de la empresa/);       // the company cannot hand over the number it is applying for
+  assert.match(say('cooperativa'), /quince/);                 // Ley 127-64
+  assert.match(say('asfl'), /mínimo cinco/);                  // Ley 122-05
+});
