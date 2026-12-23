@@ -19,7 +19,7 @@
   <% } %>
 
   <% const card = (k, live) => { const wa = waNumber(k.client_phone); const passed = live && k.minutes < -30; const typed = retry.id === k.id ? retry.link : null; %>
-      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : 'muted' %>" id="k-<%= k.id %>">
+      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : k.owedBack ? '' : 'muted' %>" id="k-<%= k.id %>">
         <div class="consult-date"><span><%= fmtDay(k.day) %></span><strong><%= fmtTime(k.starts_at) %></strong><% if (live && until(k.minutes)) { %><em><%= until(k.minutes) %></em><% } else if (passed && k.day === today) { %><em><%= tr('ya pasó', 'time passed') %></em><% } %></div>
         <div class="consult-info">
           <p class="consult-when"><%= MODE_ICON[k.mode] || '📅' %> <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>

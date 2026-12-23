@@ -429,7 +429,7 @@
       </section>
       <section class="panel" id="notas">
         <h2>🔒 <%= tr('Notas internas', 'Internal notes') %></h2>
-        <form method="post" action="<%= base %>/notas" class="stack">
+        <form method="post" action="<%= base %>/notas" class="stack" data-ask-unsaved>
           <%- csrfField %>
           <label for="notes" class="hint"><%= tr('Solo las ve la firma. El cliente nunca las ve.', 'Visible to the firm only. The client never sees them.') %></label>
           <textarea id="notes" name="notes" rows="6" maxlength="20000"><%= c.internal_notes %></textarea>

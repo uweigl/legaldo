@@ -14,7 +14,22 @@ const typed = require('../typed');
 
 const r = express.Router();
 // Pages opened from Leo's plan show a bar back to it.
-r.use((req, res, next) => { res.locals.fromPlan = Boolean(req.query.plan); next(); });
+r.use((req, res, next) => {
+  res.locals.fromPlan = Boolean(req.query.plan);
+  // A form sent from such a page comes back to the same page, so the bar has to come back with it.
+  let from = null;
+  if (req.method === 'POST') { try { from = new URL(req.get('referer')); } catch { /* no usable referer */ } }
+  if (from && from.searchParams.get('plan')) {
+    const go = res.redirect.bind(res);
+    res.redirect = (a, b2) => {
+      const to = String(typeof a === 'number' ? b2 : a), [url, hash] = to.split('#');
+      const same = url.split('?')[0] === from.pathname && !/[?&]plan=/.test(url);
+      const out = same ? url + (url.includes('?') ? '&' : '?') + 'plan=1' + (hash ? '#' + hash : '') : to;
+      return typeof a === 'number' ? go(a, out) : go(out);
+    };
+  }
+  next();
+});
 // The lawyer's own ready-made replies, for every message box in the Despacho.
 r.use((req, res, next) => { res.locals.savedReplies = all('SELECT * FROM saved_replies WHERE user_id = ? ORDER BY id', req.user.id); next(); });
 
@@ -819,7 +834,9 @@ r.get('/clientes', (req, res) => {
     reciente: (a, c) => (a.last < c.last ? 1 : a.last > c.last ? -1 : 0),
     nuevo: (a, c) => c.id - a.id,
   }[orden]);
-  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: typed.take(req.user.id, 'client'), rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
+  const limit = Math.min(2000, Math.max(PAGE, Number(req.query.mostrar) || PAGE));
+  const more = '/admin/clientes' + toQuery({ q, orden: CLIENT_SORTS[req.query.orden] ? orden : '', mostrar: limit + PAGE });
+  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: typed.take(req.user.id, 'client'), rows: rows.slice(0, limit), found: rows.length, more, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
 });
 
 // ---------- opinions: what clients said when their case was completed ----------

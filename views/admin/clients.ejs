@@ -40,7 +40,7 @@
 
   <div id="ux5-results" data-ux5-results>
     <p class="ux5-summary" role="status" aria-live="polite">
-      <strong><%= rows.length %></strong> <%= rows.length === 1 ? tr('cliente', 'client') : tr('clientes', 'clients') %><% if (rows.length !== total) { %> <%= tr('de', 'of') %> <%= total %><% } %>
+      <strong><%= found %></strong> <%= found === 1 ? tr('cliente', 'client') : tr('clientes', 'clients') %><% if (found !== total) { %> <%= tr('de', 'of') %> <%= total %><% } %>
       <% if (q) { %><a class="ux5-chip" href="/admin/clientes" aria-label="<%= tr('Quitar la búsqueda', 'Remove the search') %>">«<%= q %>» <b aria-hidden="true">✕</b></a><% } %>
     </p>
     <% if (!rows.length) { %>
@@ -83,6 +83,7 @@
         </li>
       <% }) %>
     </ul>
+    <% if (found > rows.length) { %><p class="ux5-morelink"><a class="btn btn-ghost btn-large" href="<%= more %>" data-ux5-swap><%= tr('Mostrar más', 'Show more') %> (<%= tr('faltan', 'remaining') %> <%= found - rows.length %>)</a></p><% } %>
   </div>
   <% } %>
 </section>

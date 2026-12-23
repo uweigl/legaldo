@@ -3161,3 +3161,24 @@ test('each lawyer’s badge is their own plan, the case card agrees with the lis
     run('DELETE FROM users WHERE id = ?', two);
   }
 });
+
+test('Despacho: the way back to the plan survives a form; clients come by pages but are searched whole; a receipt on a closed case is still verified', async () => {
+  const law = await lawyerIn();
+  const k = await caseUpTo('vuelta-al-plan@test.local', 'reported', law);
+  const send = async (url, from, fields = {}) => (await fetch(base + url, { method: 'POST', redirect: 'manual', headers: { cookie: Object.entries(law.jar).map(([n, v]) => `${n}=${v}`).join('; '), referer: base + from }, body: new URLSearchParams({ _csrf: law.jar.csrf, ...fields }) })).headers.get('location');
+  assert.equal(await send(`/admin/casos/${k.id}/notas`, `/admin/casos/${k.id}?plan=1`, { notes: 'x' }), `/admin/casos/${k.id}?plan=1#notas`);
+  assert.equal(await send(`/admin/casos/${k.id}/notas`, `/admin/casos/${k.id}`, { notes: 'x' }), `/admin/casos/${k.id}#notas`);
+  assert.equal(await send('/admin/plan/posponer', '/admin?plan=1', { key: 'nada' }), '/admin?plan=1#plan');
+  await law.post(`/admin/casos/${k.id}/estado`, { status: 'closed' });
+  assert.equal(inPlan(k.id), 'pay');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Verifique el pago/);
+
+  const stamp = new Date().toISOString();
+  for (let i = 0; i < 45; i++) run(`INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?, 'x', ?, 'client', ?)`, `zz${i}@lista.test`, `Zz Lista ${i}`, stamp);
+  const cards = (h) => (h.match(/class="ux5-client[ "]/g) || []).length;
+  const first = await (await law.get('/admin/clientes?orden=nombre')).text();
+  assert.equal(cards(first), 40);
+  assert.match(first, /mostrar=80" data-ux5-swap/);
+  assert.equal(cards(await (await law.get('/admin/clientes?q=zz44@lista.test')).text()), 1);
+  run(`DELETE FROM users WHERE email LIKE 'zz%@lista.test'`);
+});
