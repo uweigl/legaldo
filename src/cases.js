@@ -123,11 +123,13 @@ function addEvent(caseId, kind, { status = null, body = null, auto = false } = {
 
 // "Esperando al cliente" ends by itself once the client delivered what was asked: the case is paid, the whole document
 // list is in, and a document arrived after the request. A question the client must answer in writing stays with the lawyer.
+// A paper asked for only in some cases ("…, si ya la tiene") does not hold the case back.
+const onlyIf = (x) => /, si /.test(x.label.es) && !x.extra;
 function settleRequest(caseId) {
   const c = loadCase(caseId);
   if (!c || c.status !== 'waiting_client' || c.payment_status !== 'paid') return false;
   const list = checklist(c), asked = c.events.find((e) => e.kind === 'status' && e.status === 'waiting_client');
-  if (!list.length || list.some((x) => !x.files.length)) return false;
+  if (!list.length || list.some((x) => !x.files.length && !onlyIf(x))) return false;
   if (asked && !list.some((x) => x.files.some((f) => f.created_at >= asked.created_at))) return false;
   run(`UPDATE cases SET status = 'in_progress' WHERE id = ? AND status = 'waiting_client'`, c.id);
   addEvent(c.id, 'status', { status: 'in_progress', auto: true });
