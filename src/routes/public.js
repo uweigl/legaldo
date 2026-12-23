@@ -61,7 +61,7 @@ const dayFmt = {};
 function caseExample(lang, want) {
   const x = caseExamples.find((e) => e.service === want) || caseExamples[Math.floor(Math.random() * caseExamples.length)];   // ?ejemplo=<service> to preview one
   const loc = { en: 'en-US', de: 'de-DE' }[lang] || 'es-DO';
-  const f = dayFmt[loc] || (dayFmt[loc] = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: require('../../config/firm').timezone }));
+  const f = dayFmt[loc] || (dayFmt[loc] = require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', timeZone: require('../../config/firm').timezone }));
   return { ...x, dates: x.days.map((d) => f.format(new Date(Date.now() - d * 864e5)).replace(/\.$/, '')) };
 }
 // The home page's library band: the law of the week and three laws most people live under (never the same one twice)

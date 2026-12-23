@@ -579,13 +579,13 @@ const STAT_TABS = ['resumen', 'visitantes', 'comportamiento', 'perfiles', 'leo',
 function statHelpers(res) {
   const { tr, lang } = res.locals;
   const loc = lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US';
-  const nf = new Intl.NumberFormat(loc), df = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const mf = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const nf = require('../i18n').numberFormat(loc), df = require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const mf = require('../i18n').dateFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const chart = require('../mini-chart');
   return {
     N: (n) => nf.format(Number(n || 0)),
     dayText: (d) => df.format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
-    longDate: (d) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
+    longDate: (d) => require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
     cases: (n) => nf.format(n) + ' ' + (n === 1 ? tr('caso', 'case') : tr('casos', 'cases')),
     monthName: (m) => mf.format(new Date(m + '-15T12:00:00Z')),
     list: (rows, name) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.map((r) => ({ ...r, name: name(r.key), bar: chart.share(r.n / max) })); },

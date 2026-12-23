@@ -9,7 +9,7 @@
      return p === 0 ? { cls: '', text: tr('igual que el periodo anterior', 'same as the period before') }
        : { cls: p > 0 ? 'up' : 'down', text: (p > 0 ? '↑ ' : '↓ ') + Math.abs(p) + '% ' + tr('frente al periodo anterior', 'vs the period before') };
    };
-   const dayFmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+   const dayFmt = i18n.dateFormat(lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
    const dayText = (d) => dayFmt.format(new Date(d + 'T12:00:00Z'));
    const spanText = (x) => rep.step > 1 ? tr('semana del ', 'week of ') + dayText(x.day) : dayText(x.day);
    const pts = (k) => rep.series.map((x) => ({ v: x[k], label: spanText(x) }));

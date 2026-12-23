@@ -12,7 +12,7 @@ const ai = require('../ai-review');
 const r = express.Router();
 const tr = (res) => res.locals.tr;
 const tool = (id) => T.catalog.find((t) => t.id === id);
-const yearNow = () => Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
+const yearNow = () => Number(require('../i18n').dateFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
 // Every tool page gets the same footing: its search title, the related tools and service, the common questions
 // (shown on the page and marked up only there) and its long-tail pages. A long-tail page keeps its own title.
 const render = (res, id, view, data = {}) => {
@@ -103,7 +103,7 @@ r.get('/herramientas/salud-contable', check('salud-contable', T.booksCheck, { es
 r.get('/herramientas/salario-de-navidad', (req, res) => {
   const q = req.query, tried = q.salario !== undefined;
   const errors = tried ? T.christmasErrors(q) : [];
-  const year = Number(new Intl.DateTimeFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
+  const year = Number(require('../i18n').dateFormat('en', { timeZone: 'America/Santo_Domingo', year: 'numeric' }).format(new Date()));
   render(res, 'salario-de-navidad', 'tools/christmas', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, fin: T.isoDate(q.fin) || q.fin }, year, errors, result: tried && !errors.length ? T.christmas(q, year) : null });
 });
 r.get('/herramientas/costos-compra-inmueble', (req, res) => {
@@ -156,7 +156,7 @@ r.get('/herramientas/cartas', (req, res) => {
   const tried = Boolean(type) && T.LETTERS[type].fields.some(([k]) => req.query[k] !== undefined);
   render(res, 'cartas', 'tools/letters', { letters: T.LETTERS, type, q: req.query, out: tried ? T.letterFor(type, req.query) : null });
 });
-const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date());
+const today = () => require('../i18n').dateFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date());
 r.get('/herramientas/vacaciones-preaviso', (req, res) => {
   const q = req.query, tried = q.salario !== undefined;
   const result = tried ? T.vacationNotice({ ...q, fin: q.fin || today() }) : null;

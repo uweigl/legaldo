@@ -7,7 +7,7 @@ const cases = require('../cases');
 const { STATUSES, parseAmount } = require('../format');
 const money = (n, cur) => (cur === 'USD' ? 'US$' : 'RD$') + Number(n).toLocaleString('en-US');   // for flash and Leo texts
 const firm = require('../../config/firm');
-const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(amount);
+const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + require('../i18n').numberFormat('en-US').format(amount);
 const { notify } = require('../notify');
 const { todayDR, dayStartUtc, expireHolds } = require('../slots');
 
