@@ -12,7 +12,7 @@ CONSIDERANDO: que se estima que el 1 por ciento de las fincas existentes cubren 
 
 CONSIDERANDO: que frente al enorme latifundio de la propiedad de las tierras laborables existentes, concentradas en pocas manos, existe un extenso minifundio en manos de agricultores pobres;
 
-CONSIDERANDO: que aproximadamente el 50 por ciento de todas las fincas existentes en el país en manos del campesino dominicano tiene un área promedio de 15 tareas o menos, lo cual nó constituye una finca capaz de producir los más minimos requisitos para la subsistencia de una familia pequeña;
+CONSIDERANDO: que aproximadamente el 50 por ciento de todas las fincas existentes en el país en manos del campesino dominicano tiene un área promedio de 15 tareas o menos, lo cual nó constituye una finca capaz de producir los más mínimos requisitos para la subsistencia de una familia pequeña;
 
 CONSIDERANDO: que la concentración de las mejores tierras labrantías en manos de limitado número de latifundistas ha estimulado una migración constante hacia las zonas urbanas, como resultado de lo cual los núcleos urbanos del país han tenido un aumento de población en los últimos 10 años que crea graves problemas de tipo socio-económico, tanto en la zona urbana como en la rural;
 
@@ -110,7 +110,7 @@ l) Desarrollo de las otras funciones propias y necesarias para llevar a feliz t�
 
 Artículo 6.— El Director General del Instituto Agrario tendrá los siguientes deberes y atribuciones:
 
-T= a) Será el Ejecutivo del Instituto Agrario;
+a) Será el Ejecutivo del Instituto Agrario;
 
 b) Tendrá y ejecutará los poderes y funciones que le delegue el Directorio;
 
@@ -226,11 +226,11 @@ Distribución de Parcelas y Selección de Candidatos
 
 Artículo 37.— El Instituto queda autorizado a distribuir las unidades o parcelas familiares entre agricultores de escasos recursos de la vecindad, de conformidad con las disposiciones de esta ley y los reglamentos que de acuerdo con la misma se promulguen.
 
-Artículo 38.— La distribución de parcelas, se haré a los solicitantes en la forma que más adelante se prevee, por medio de contrato de venta condicional y el precio, período de pago y condiciones que el Instituto crea más razonable y en la forma que dispongan sus reglamentos,
+Artículo 38.— La distribución de parcelas, se hará a los solicitantes en la forma que más adelante se prevee, por medio de contrato de venta condicional y el precio, período de pago y condiciones que el Instituto crea más razonable y en la forma que dispongan sus reglamentos,
 
 Artículo 39.— El contrato de venta condicional antes indicado deberá incluir restricciones de modo que el parcelero no pueda vender, arrendar, hipotecar, o de cualquier otro modo disponer o gravar la parcela cedida sin el consentimiento previo y por escrito del Instituto. Estas restricciones cesarán tan pronto el parcelero haya obtenido el dominio completo sobre su parcela.
 
-Artículo 40.— Cualquier parcela que de cualquier modo sea cedida, entregada o vendida a un agricultor dentro de los planes de la Reforma Agraria, lo será libre de todo gravamen, y €n consecuencia cualquier reclamación contraria que afecte el derecho de propiedad de dicha parcela será resuelto por el Estado en forma pecuniaria sin afectar el título de propiedad de dicha parcela.
+Artículo 40.— Cualquier parcela que de cualquier modo sea cedida, entregada o vendida a un agricultor dentro de los planes de la Reforma Agraria, lo será libre de todo gravamen, y en consecuencia cualquier reclamación contraria que afecte el derecho de propiedad de dicha parcela será resuelto por el Estado en forma pecuniaria sin afectar el título de propiedad de dicha parcela.
 
 Artículo 41.— Cualquier parcelero beneficiado podrá posteriormente solicitar tierras adicionales y el Instituto tendrá autoridad para asignarlas si las razones alegadas justifican tal asignación adicional. Además de cualesquiera otras que el Instituto crea propio añadir, las condiciones para asignar tierras adicionales deberán incluir:
 
@@ -322,7 +322,7 @@ Artículo 61.— En los casos que el Instituto crea más conveniente y beneficio
 
 Artículo 62.— El Instituto Agrario podrá fomentar, establecer y operar aquellos otros programas agropecuarios que crea propios alos fines de la Reforma Agraria.
 
-CAPITULO XI]
+CAPITULO XI
 
 Disposiciones Generales
 
