@@ -110,7 +110,7 @@ function timeline() {
 // ---------- the video library (src/law-video.js; the videos themselves in config/law-videos.js) ----------
 const LV = () => require('../law-video');
 r.get('/leyes/videos', (req, res, next) => {
-  const list = LV().published();
+  const list = LV().latest();   // the newest first
   if (!list.length) return next();   // no page until there is a video to show
   const t = tr(res);
   res.render('law-videos', {
@@ -132,6 +132,7 @@ r.get('/leyes/:id/video', (req, res) => {
     law, v, name, label, leyes, LV: LV(), ogImage: v.card,
     // what the video says, scene by scene, in the language it is spoken in (the page's, when it is spoken in it)
     scenes: LV().spoken(law, v), spoken: v.lang, langs: LV().languages(law.id), lang,
+    more: LV().latest().filter((l) => l !== law).slice(0, 4),
     lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
   });
 });

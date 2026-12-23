@@ -1046,15 +1046,22 @@ const vidLang = (req) => (['es', 'en', 'de'].includes(req.query.lengua) ? req.qu
 r.get('/videos', (req, res) => {
   const leyes = require('../../config/leyes');
   const tema = leyes.TOPICS[req.query.tema] ? String(req.query.tema) : '';
-  const rows = leyes.laws.filter((l) => !tema || l.topic === tema).map((l) => ({ law: l, v: LVID().video(l.id), seconds: LVID().script(l).seconds, clips: LVID().clips(l).length }));
+  const rows = leyes.laws.filter((l) => !tema || l.topic === tema).map((l) => ({ law: l, v: LVID().video(l.id), langs: LVID().languages(l.id), seconds: LVID().script(l).seconds, clips: LVID().clips(l).length }));
   rows.sort((a, b) => Number(Boolean(b.v)) - Number(Boolean(a.v)) || Object.keys(leyes.TOPICS).indexOf(a.law.topic) - Object.keys(leyes.TOPICS).indexOf(b.law.topic));
-  res.render('admin/law-videos', { title: res.locals.tr('Videos de leyes', 'Law videos'), rows, tema, leyes, label: LT().label, done: LVID().published().length });
+  res.render('admin/law-videos', { title: res.locals.tr('Videos de leyes', 'Law videos'), rows, tema, leyes, label: LT().label, clock: LVID().clock, done: LVID().published().length });
 });
 r.get('/videos/:id', (req, res) => {
   const law = require('../../config/leyes').byId[req.params.id];
   if (!law) return res.status(404).render('error', { title: '404', code: 404 });
   const lang = vidLang(req);
-  res.render('admin/law-video', { title: LT().label(law, res.locals.L), law, lengua: lang, label: LT().label, v: LVID().video(law.id), script: LVID().script(law, lang), clips: LVID().clips(law, lang), captions: LVID().captions(law, lang) });
+  res.render('admin/law-video', { title: LT().label(law, res.locals.L), law, lengua: lang, label: LT().label, v: LVID().video(law.id), script: LVID().script(law, lang), clips: LVID().clips(law, lang), captions: LVID().captions(law, lang), LV: LVID(), versions: LVID().languages(law.id).map((x) => LVID().video(law.id, x)) });
+});
+// The subtitles of the finished video itself, timed to it, to upload with it to YouTube and the other networks
+r.get('/videos/:id/video.srt', (req, res) => {
+  const law = require('../../config/leyes').byId[req.params.id];
+  const lang = law && LVID().languages(law.id).find((x) => x === vidLang(req));
+  if (!lang) return res.status(404).end();
+  res.type('application/x-subrip').set('Content-Disposition', `attachment; filename="juris-${law.id}-${lang}.srt"`).send(LVID().videoSrt(law, LVID().video(law.id, lang)));
 });
 r.get(/^\/videos\/([a-z0-9-]+)\/guion\.(srt|txt)$/, (req, res) => {
   req.params.id = req.params[0]; req.params.ext = req.params[1];

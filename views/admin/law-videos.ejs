@@ -6,11 +6,13 @@
   <p class="lead"><%= tr('Cada ley tiene listo el guion de su video, los cortes verticales para TikTok, Reels y Shorts, y el texto para publicar en cada red con su enlace de seguimiento. Todo sale de lo que la ficha de la ley ya dice, con su fuente: el video nunca dice más que la página.', 'Every law has the script of its video ready, the vertical cuts for TikTok, Reels and Shorts, and the text to post on each network with its tracking link. All of it comes from what the law’s file already says, with its source: the video never says more than the page.') %></p>
   <p><strong><%= done %></strong> <%= tr('con video publicado', 'with a published video') %> · <%= rows.length %> <%= tr('leyes en la lista', 'laws listed') %><% if (done) { %> · <a href="/leyes/videos"><%= tr('Ver la videoteca', 'See the video library') %></a><% } %></p>
   <nav class="filters" aria-label="<%= tr('Por tema', 'By topic') %>"><a href="/admin/videos"<% if (!tema) { %> aria-current="page"<% } %>><%= tr('Todas', 'All') %></a><% Object.entries(leyes.TOPICS).forEach(([id, t]) => { %><a href="/admin/videos?tema=<%= id %>"<% if (tema === id) { %> aria-current="page"<% } %>><%= L(t) %></a><% }) %></nav>
-  <ul class="lt-list lv-list">
-    <% rows.forEach((x) => { %><li class="lt-row">
+  <label class="big-search"><span aria-hidden="true">🔎</span><span class="sr-only"><%= tr('Buscar una ley', 'Search for a law') %></span>
+    <input type="search" data-filter-input="#lv-list" placeholder="<%= tr('Buscar por nombre o número…', 'Search by name or number…') %>"></label>
+  <ul class="lt-list lv-list" id="lv-list">
+    <% rows.forEach((x) => { %><li class="lt-row" data-filter-item>
       <a href="/admin/videos/<%= x.law.id %>"><strong><%= label(x.law, L) %></strong><% if (x.law.kind === 'ley') { %> · <%= L(x.law.short) %><% } %></a>
       <span class="lt-state <%= x.v ? 'is-on' : '' %>"><%= x.v ? tr('Publicado', 'Published') : tr('Guion listo', 'Script ready') %></span>
-      <span class="hint">~<%= Math.round(x.seconds / 60 * 10) / 10 %> min · <%= x.clips %> <%= tr('cortes', 'cuts') %></span>
+      <span class="hint"><% if (x.v) { %><%= tr('Video de', 'Video of') %> <%= clock(x.v.seconds) %> · <%= x.langs.map((k) => k.toUpperCase()).join(', ') %> · <%= tr('guion', 'script') %> <% } %>~<%= Math.round(x.seconds / 60 * 10) / 10 %> min · <%= x.clips %> <%= tr('cortes', 'cuts') %></span>
     </li><% }) %>
   </ul>
   <p class="hint"><%= tr('Para publicar un video terminado: el archivo va en public/video/leyes/ y su ficha en config/law-videos.js (pídaselo a quien mantiene el sitio). Entonces aparecen su página, el reproductor en la ley y la videoteca, con subtítulos.', 'To publish a finished video: the file goes in public/video/leyes/ and its entry in config/law-videos.js (ask whoever maintains the site). Then its page, the player on the law and the video library appear, with subtitles.') %></p>

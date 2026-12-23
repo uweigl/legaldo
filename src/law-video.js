@@ -4,6 +4,8 @@
 // TikTok, Reels and Shorts), the caption for each platform with a tracked link back to the law (utm_source, counted
 // in the Despacho as "Cómo nos encontró"), and timed subtitles (.srt). The Despacho shows it all at /admin/videos.
 // A finished video goes in config/law-videos.js; only then does its public page (/leyes/<id>/video) exist.
+const fs = require('node:fs');
+const path = require('node:path');
 const leyes = require('../config/leyes');
 const { BASE_URL } = require('./notify');
 
@@ -20,7 +22,7 @@ const video = (id, lang) => {
 const languages = (id) => (videos()[id] ? [videos()[id].lang || 'es', ...Object.keys(videos()[id].versions || {})] : []);
 const published = () => leyes.laws.filter((l) => video(l.id));
 // The newest first, for the home page and the library's front page
-const latest = (n) => published().map((l, i) => ({ l, i, d: videos()[l.id].uploaded || '' })).sort((a, b) => b.d.localeCompare(a.d) || b.i - a.i).slice(0, n).map((x) => x.l);
+const latest = (n) => published().map((l, i) => ({ l, i, d: videos()[l.id].uploaded || '' })).sort((a, b) => b.d.localeCompare(a.d) || b.i - a.i).slice(0, n || undefined).map((x) => x.l);
 
 const PER_SECOND = 2.6;   // words spoken per second, unhurried
 const words = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
@@ -94,6 +96,9 @@ function clips(l, lang = 'es') {
   return out.slice(0, 8).map((c, i) => ({ n: i + 1, ...c, seconds: secs(c.hook) + secs(c.say) + secs(c.end) }));
 }
 
+// A text no longer than n, ended at a whole word
+const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,;:.]*\s\S*$/, '') + '…');
+const ytTitle = (s) => (s.length + 19 <= 100 ? s + ' | Biblioteca Juris' : cut(s, 100));   // YouTube takes 100 letters
 // What to post with it, per platform, each with its own tracked link
 function captions(l, lang = 'es') {
   const hook = (l.faq || [])[0] ? pick(l.faq[0].q, lang) : title(l, lang);
@@ -106,34 +111,39 @@ function captions(l, lang = 'es') {
   return {
     tiktok: { label: 'TikTok', text: `${hook}\n\n${sum}\n\n${read} ${link(l, 'tiktok', lang)}\n\n${tags} #AprendeEnTikTok` },
     instagram: { label: 'Instagram (Reels)', text: `${hook}\n\n${sum}\n\n${gives}\n\n${T(lang, 'Enlace en la biografía', 'Link in bio', 'Link in der Bio')} · ${link(l, 'instagram', lang)}\n\n${tags}` },
-    youtube: { label: 'YouTube', title: `${title(l, lang)}: ${T(lang, 'explicada fácil', 'explained simply', 'einfach erklärt')} | Biblioteca Juris`.slice(0, 100), text: `${sum}\n\n${gives}\n\n${read} ${link(l, 'youtube', lang)}\n${src ? T(lang, 'Fuente: ', 'Source: ', 'Quelle: ') + src.name + '\n' : ''}\n${note}\n\n${tags}` },
+    youtube: { label: 'YouTube', title: ytTitle(`${title(l, lang)}: ${T(lang, 'explicada fácil', 'explained simply', 'einfach erklärt')}`), text: `${sum}\n\n${gives}\n\n${read} ${link(l, 'youtube', lang)}\n${src ? T(lang, 'Fuente: ', 'Source: ', 'Quelle: ') + src.name + '\n' : ''}\n${note}\n\n${tags}` },
     shorts: { label: 'YouTube Shorts', text: `${hook} #Shorts\n${link(l, 'youtube', lang)}\n${tags}` },
     facebook: { label: 'Facebook', text: `${hook}\n\n${sum}\n\n${gives}\n\n${read} ${link(l, 'facebook', lang)}` },
     whatsapp: { label: 'WhatsApp', text: `${hook} ${sum} ${link(l, 'whatsapp', lang)}` },
-    x: { label: 'X', text: `${hook} ${sum}`.slice(0, 200) + ` ${link(l, 'x', lang)}` },
+    x: { label: 'X', text: `${cut(`${hook} ${sum}`, 200)} ${link(l, 'x', lang)}` },
     linkedin: { label: 'LinkedIn', text: `${title(l, lang)}: ${sum}\n\n${gives}\n\n${read} ${link(l, 'linkedin', lang)}\n\n${note}` },
   };
 }
 
 // What a finished video says: its own lines when it has them (`said`: [start, end, text]), else the kit's script
-const spoken = (l, v) => (v.said ? v.said.map(([, , say]) => ({ kind: 'said', say })) : script(l, v.lang || 'es').scenes);
-// Its subtitles (WebVTT): each line cut in cues of at most 9 words, sharing its time by length
-function vtt(l, v) {
-  if (!v.said) return 'WEBVTT\n\n' + srt(l, v.lang || 'es').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2');
-  const stamp = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(3).padStart(6, '0')}`;
+const spoken = (l, v) => (v.said ? v.said.map(([at, to, say]) => ({ kind: 'said', say, at, to })) : script(l, v.lang || 'es').scenes);
+// A finished video's own lines as subtitles: each line cut in cues of at most 9 words, sharing its time by length
+function cues(v) {
   const out = [];
   for (const [a, z, say] of v.said) {
-    const w = say.split(' '), parts = Math.ceil(w.length / 9), cues = [];
-    for (let i = 0; i < parts; i++) cues.push(w.slice(Math.round(i * w.length / parts), Math.round((i + 1) * w.length / parts)).join(' '));
+    const w = say.split(' '), parts = Math.ceil(w.length / 9), part = [];
+    for (let i = 0; i < parts; i++) part.push(w.slice(Math.round(i * w.length / parts), Math.round((i + 1) * w.length / parts)).join(' '));
     let t = a;
-    for (const c of cues) { const d = (z - a) * c.length / cues.join('').length; out.push(`${stamp(t)} --> ${stamp(t + d)}\n${c}\n`); t += d; }
+    for (const c of part) { const d = (z - a) * c.length / part.join('').length; out.push([t, t + d, c]); t += d; }
   }
-  return 'WEBVTT\n\n' + out.join('\n');
+  return out;
 }
+// For our player (WebVTT) and, to upload with the video to YouTube and the other networks, as .srt
+function vtt(l, v) {
+  if (!v.said) return 'WEBVTT\n\n' + srt(l, v.lang || 'es').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2');
+  const stamp = (s) => { const ms = Math.round(s * 1000); return `${String(Math.floor(ms / 60000)).padStart(2, '0')}:${((ms % 60000) / 1000).toFixed(3).padStart(6, '0')}`; };
+  return 'WEBVTT\n\n' + cues(v).map(([a, z, c]) => `${stamp(a)} --> ${stamp(z)}\n${c}\n`).join('\n');
+}
+const videoSrt = (l, v) => (v.said ? cues(v).map(([a, z, c], i) => `${i + 1}\n${srtStamp(a)} --> ${srtStamp(z)}\n${c}\n`).join('\n') : srt(l, v.lang || 'es'));
 
+const srtStamp = (s) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
 // Subtitles: each scene in cues of at most 12 words, timed at the speaking pace
 function srt(l, lang = 'es') {
-  const stamp = (s) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
   let t = 0, n = 0;
   const out = [];
   for (const sc of script(l, lang).scenes) {
@@ -141,13 +151,24 @@ function srt(l, lang = 'es') {
     for (let i = 0; i < w.length; i += 12) {
       const part = w.slice(i, i + 12);
       const d = Math.max(1.2, part.length / PER_SECOND);
-      out.push(`${++n}\n${stamp(t)} --> ${stamp(t + d)}\n${part.join(' ')}\n`);
+      out.push(`${++n}\n${srtStamp(t)} --> ${srtStamp(t + d)}\n${part.join(' ')}\n`);
       t += d;
     }
     t += 0.4;
   }
   return out.join('\n');
 }
+// How long it lasts, 1:02, and what it weighs to download ('9 MB'; '' when the file is not here)
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const sizes = new Map();
+function size(v) {
+  if (!sizes.has(v.file)) {
+    let b = 0;
+    try { b = fs.statSync(path.join(__dirname, '..', 'public', v.file)).size; } catch { /* not here */ }
+    sizes.set(v.file, b ? `${Math.max(1, Math.round(b / 1048576))} MB` : '');
+  }
+  return sizes.get(v.file);
+}
 const transcript = (l, v) => spoken(l, v).map((s) => s.say).join('\n\n');
 
-module.exports = { latest, video, languages, spoken, vtt, videos, published, script, clips, captions, srt, transcript, link, shares, title, name };
+module.exports = { latest, clock, size, videoSrt, video, languages, spoken, vtt, videos, published, script, clips, captions, srt, transcript, link, shares, title, name };

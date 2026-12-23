@@ -1,28 +1,34 @@
 <%- include('partials/top') %>
 <%# One law's explainer video (/leyes/:id/video, src/routes/laws.js): served from our own site, with subtitles from its
     script (src/law-video.js) and the full transcript below, so people and search engines can read what it says. %>
-<% const mins = Math.floor(v.seconds / 60), rest = v.seconds % 60; const len = (mins ? mins + ' min ' : '') + (rest ? rest + ' s' : ''); %>
 <section class="wrap narrow section lwv-page">
   <p class="crumb"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a> · <a href="/leyes/<%= law.id %>"><%= name %></a></p>
-  <p class="eyebrow"><%= tr('Video', 'Video', 'Video') %> · <%= len %></p>
   <h1><%= name %><% if (law.kind === 'ley') { %>: <%= L(law.short) %><% } %>, <%= tr('en video', 'on video', 'im Video') %></h1>
+  <div class="lwv-top<%= v.tall ? ' is-tall' : '' %>">
   <%- include('partials/law-player', { pv: v, pl: law, plang: lang, share: true }) %>
-  <% if (spoken !== lang) { %><p class="hint"><%= tr('', 'The video is in Spanish, with subtitles.', 'Das Video ist auf Spanisch, mit Untertiteln.') %></p><% } %>
+  <% if (spoken !== lang) { %><p class="hint"><%= { es: tr('', 'The video is spoken and subtitled in Spanish. The law itself is explained in English on its page.', 'Das Video ist auf Spanisch, auch die Untertitel. Das Gesetz selbst wird auf seiner Seite auf Deutsch erklärt.'), en: tr('El video está en inglés, también los subtítulos. La ley está explicada en español en su página.', '', 'Das Video ist auf Englisch, auch die Untertitel. Das Gesetz selbst wird auf seiner Seite auf Deutsch erklärt.'), de: tr('El video está en alemán, también los subtítulos. La ley está explicada en español en su página.', 'The video is spoken and subtitled in German. The law itself is explained in English on its page.', '') }[spoken] %></p><% } %>
   <% const others = langs.filter((x) => x !== spoken); if (others.length) { %><p class="lwv-langs"><%= tr('Este video también en:', 'This video also in:', 'Dieses Video auch auf:') %> <% others.forEach((x, i) => { %><%= i ? ' · ' : '' %><a href="/leyes/<%= law.id %>/video?hl=<%= x %>" hreflang="<%= x %>" lang="<%= x %>"><%= { es: 'Español', en: 'English', de: 'Deutsch' }[x] %></a><% }) %></p><% } %>
   <p class="actions"><a class="btn" href="/leyes/<%= law.id %>"><%= tr('Leer la ley explicada', 'Read the law explained', 'Das erklärte Gesetz lesen') %></a></p>
+  </div>
   <% if (v.social && Object.keys(v.social).length) { %><p class="lwv-social"><%= tr('También en:', 'Also on:', 'Auch auf:') %> <% Object.entries(v.social).forEach(([k, u], i) => { %><%= i ? ' · ' : '' %><a href="<%= u %>" rel="noopener"><%= { tiktok: 'TikTok', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn' }[k] || k %></a><% }) %></p><% } %>
   <% if (v.clips && v.clips.length) { %><h2><%= tr('En corto', 'In short', 'Kurz gefasst') %></h2>
-  <div class="lwv-clips"><% v.clips.forEach((c) => { %><video controls playsinline preload="none" poster="<%= v.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= c.file %>"></video><% }) %></div><% } %>
+  <div class="lwv-clips"><% v.clips.forEach((c) => { %><video controls playsinline preload="none" poster="<%= v.poster || '/img/leyes/' + law.id + '.webp' %>" src="<%= c.file %>" aria-label="<%= name %>, <%= tr('corte', 'cut', 'Kurzvideo') %> <%= c.n %>"></video><% }) %></div><% } %>
   <section class="lwv-transcript" id="transcripcion">
     <h2><%= tr('Lo que dice el video', 'What the video says', 'Was das Video sagt') %></h2>
-    <% scenes.forEach((sc) => { %><p class="lwv-<%= sc.kind %>"><%= sc.say %></p><% }) %>
+    <%# With its own times each line is also a way into the video: its button (public/js/law-player.js) plays from there %>
+    <div<% if (spoken !== lang) { %> lang="<%= spoken %>"<% } %>><% scenes.forEach((sc) => { %><p class="lwv-<%= sc.kind %>"<% if (sc.at !== undefined) { %> data-vp-line="<%= sc.at %>" data-vp-to="<%= sc.to %>"<% } %>><% if (sc.at !== undefined) { %><button type="button" hidden aria-label="<%= tr('Ver desde', 'Watch from', 'Ansehen ab') %> <%= LV.clock(sc.at) %>"><%= LV.clock(sc.at) %></button><% } %><span><%= sc.say %></span></p><% }) %></div>
   </section>
   <% const top1 = lawServices[0]; if (top1) { %><aside class="lw-next">
     <p class="lw-next-q"><strong><%= tr('¿Le toca de cerca?', 'Does it touch you?', 'Betrifft es Sie?') %></strong> <%= tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') %></p>
     <p class="lw-next-svc"><a href="/servicios/<%= top1.id %>"><%= L(top1.name) %></a> · <span class="price-inline"><%= price(top1.price || top1.pct) %></span></p>
     <p class="actions"><a class="btn" href="/empezar?servicio=<%= top1.id %>"><%= tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') %></a></p>
   </aside><% } %>
-  <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso.', 'General information in plain words that does not replace a lawyer’s advice for your case.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen.') %> <a href="/leyes/videos"><%= tr('Todos los videos', 'All videos', 'Alle Videos') %></a></p>
+  <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso.', 'General information in plain words that does not replace a lawyer’s advice for your case.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen.') %></p>
+  <% if (more.length) { %><section class="lwv-more">
+    <h2><%= tr('Más leyes en video', 'More laws on video', 'Weitere Gesetze im Video') %></h2>
+    <div class="vp-grid"><% more.forEach((l) => { %><div><%- include('partials/law-player', { pv: LV.video(l.id, lang), pl: l, plang: lang, tile: true, share: false }) %></div><% }) %></div>
+    <p><a href="/leyes/videos"><%= tr('Todos los videos', 'All videos', 'Alle Videos') %> →</a></p>
+  </section><% } %>
 </section>
 <script src="<%= (locals.asset || ((p) => p))('/js/law-player.js') %>" defer></script>
 <%- include('partials/bottom') %>
