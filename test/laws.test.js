@@ -397,3 +397,29 @@ test('every text of the law pages has its German', async () => {
   for (const l of leyes.laws) leyes.eachText(l, (t, place) => { if (!t.de) missing.push(l.id + ' ' + place); });
   assert.deepEqual(missing.slice(0, 10), [], 'node scripts/law-german.js lists them');
 });
+
+test('the law search: everyday words in three languages find their law, German finds German text, and the question pages are linked', async () => {
+  const S = require('../src/law-search');
+  const { LIST } = require('../src/law-situations');
+  const leyes = require('../config/leyes');
+  // every situation names laws the library has
+  for (const [ids, , re] of LIST) for (const n of ids) assert.ok(leyes.laws.some((l) => l.id === n || l.id.startsWith('ley-' + n + '-') || l.id.startsWith(n + '-')), n + ' ' + re);
+  const say = {
+    es: [['mi esposo me pega', 'ley-24-97'], ['mi jefe no me paga las horas extra', 'ley-16-92'], ['se me perdio el pasaporte', 'ley-208-71'], ['me clonaron la tarjeta', 'ley-183-02'], ['me subieron el alquiler', 'ley-85-25'], ['me accidente en el trabajo', 'ley-397-19'], ['quiero dejar a mi marido', 'ley-1306-bis']],
+    en: [['buying a used car', 'ley-492-08'], ['husband hits me', 'ley-24-97'], ['retire in the dominican republic', 'ley-171-07'], ['condo fees not paid', 'ley-5038'], ['i was cheated by a lawyer', 'ley-3-19'], ['handwritten will valid', 'codigo-civil']],
+    de: [['ich wurde gekündigt', 'ley-16-92'], ['Vermieter gibt Kaution nicht zurück', 'ley-85-25'], ['Strom abgeschaltet', 'ley-125-01'], ['Gebrauchtwagen kaufen', 'ley-492-08'], ['Führerschein', 'ley-63-17'], ['Haus vererben Steuer', 'ley-2569']],
+  };
+  for (const lang of Object.keys(say)) for (const [q, id] of say[lang]) assert.ok(S.search(q + ' ', { lang }).rows[0].law.id.startsWith(id), lang + ' ' + q);
+  // the special law keeps the lead when it is the one named
+  assert.ok(S.search('me botaron por tener vih ').rows[0].law.id.startsWith('ley-135-11'));
+  // the German page answers in German, marks the German word, and leads to the question's own page
+  const html = await (await get('/leyes?hl=de&q=' + encodeURIComponent('Müll verbrennen'))).text();
+  assert.match(html, /class="lw-answer"[\s\S]*verboten/);
+  assert.match(html, /<mark>[Vv]erb\w+<\/mark>/);
+  const links = [...html.matchAll(/href="(\/respuestas\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length);
+  for (const u of links) assert.equal((await get(u)).status, 200, u);
+  // wages owed: the law, and no quick answer that is about something else
+  assert.equal(S.results('mi jefe no me paga el sueldo ', { lang: 'es', L: (x) => (typeof x === 'string' ? x : x.es) }).answer, null);
+  for (const l of leyes.laws.filter((x, i) => i % 8 === 0 || /^ley-(218-07|288-05|489-08|3-02|88-03)-/.test(x.id))) for (const lang of ['es', 'en', 'de']) assert.equal(S.search(l.short[lang] + ' ', { lang }).rows[0].law.id, l.id, l.short[lang]);
+});
