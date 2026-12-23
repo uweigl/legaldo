@@ -281,7 +281,8 @@ function myData(user) {
   const pay = require('../pay');
   const label = require('../format').helpers(user.lang === 'en' || user.lang === 'de' ? user.lang : 'es').eventLabel;
   const u = get('SELECT name, email, phone, country, lang, billing_name, billing_id, created_at FROM users WHERE id = ?', user.id);
-  const cases = all('SELECT * FROM cases WHERE user_id = ? ORDER BY id', user.id).map((c) => {
+  // The cases this person can open now: their own and their company teams' (src/companies.js)
+  const cases = all(`SELECT * FROM cases WHERE ${require('../companies').seeSql(user.id, '')} ORDER BY id`).map((c) => {
     const s = services.allById[c.service_id];
     const p = c.quote_amount != null ? pay.plan(c) : null;
     return {

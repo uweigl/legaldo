@@ -104,6 +104,13 @@ function remove(companyId, memberId) {
   const others = get(`SELECT COUNT(*) AS n FROM company_members m WHERE m.company_id = ? AND m.id <> ? AND ${ACTIVE}`, companyId, m.id).n;
   if (m.accepted_at && m.role === 'admin' && admins(companyId) <= 1 && others > 0) return 'last-admin';
   run('UPDATE company_members SET removed_at = ? WHERE id = ?', now(), m.id);
+  // The people they let into the company's cases go with them; the history of each case says so, and the team can invite again.
+  if (m.user_id) {
+    for (const s of all(`SELECT s.id, s.case_id, s.name FROM case_shares s JOIN cases c ON c.id = s.case_id
+      WHERE c.company_id = ? AND s.owner_id = ? AND s.revoked_at IS NULL`, companyId, m.user_id)) {
+      if (require('./case-shares').revoke(s.case_id, s.id)) require('./cases').addEvent(s.case_id, 'share_removed', { body: s.name });
+    }
+  }
   return 'ok';
 }
 
