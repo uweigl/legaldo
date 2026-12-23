@@ -91,4 +91,4 @@ function book(user, f) {
   return { id: get('SELECT id FROM consultations WHERE user_id = ? AND starts_at = ? AND status = ? ORDER BY id DESC', user.id, f.slot, 'requested').id };
 }
 
-module.exports = { offDays, book, listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };
+module.exports = { MAX_UNPAID, offDays, book, listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };

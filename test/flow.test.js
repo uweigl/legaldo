@@ -405,6 +405,54 @@ test('a visitor sees the open times before any account, and books and signs up i
   run('DELETE FROM consultations');
 });
 
+test('booking: what was chosen survives an error, a changed number is saved, a late receipt keeps a free time', async () => {
+  const c = browser();
+  await c.post('/registro', account('booking@test.local'));
+  const free = () => listSlots().flatMap((d) => d.slots);
+  const [one, two, three] = free().slice(-3);
+  // An error brings back the time, the language and the topic
+  let to = (await c.post('/portal/consulta', { slot: one, mode: 'phone', topic: 'Consulta sobre un terreno', lang: 'de', call_phone: '12' })).headers.get('location');
+  let html = await (await c.get(to)).text();
+  assert.match(html, new RegExp(`value="${one}" required checked`));
+  assert.match(html, /name="lang" value="de" checked/);
+  assert.match(html, />Consulta sobre un terreno<\/textarea>/);
+  // Two unpaid holds: the page says so instead of a form that would be refused
+  to = (await c.post('/portal/consulta', { slot: one, mode: 'video', topic: 'Consulta sobre un terreno' })).headers.get('location');
+  html = await (await c.get('/portal/consulta')).text();
+  assert.ok(html.includes(`href="${to}"`) && html.includes('data-ux4-book'));
+  await c.post('/portal/consulta', { slot: two, mode: 'video', topic: 'Otra consulta más' });
+  html = await (await c.get('/portal/consulta')).text();
+  assert.doesNotMatch(html, /data-ux4-book/);
+  // Moving an unpaid hold to a call saves the new number, goes on to the payment, and does not call the lawyer yet
+  const { outbox } = require('../src/notify');
+  const id = Number(/consultas\/(\d+)/.exec(to)[1]), asked = outbox.filter((m) => m.key === 'consult_requested').length;
+  const moved = await c.post(`/portal/consultas/${id}/reprogramar`, { slot: three, mode: 'whatsapp', topic: 'Consulta sobre un terreno', call_phone: '+34 600 111 222' });
+  assert.equal(moved.headers.get('location'), to);
+  assert.equal(get('SELECT phone FROM users WHERE email = ?', 'booking@test.local').phone, '+34 600 111 222');
+  assert.equal(outbox.filter((m) => m.key === 'consult_requested').length, asked);
+  // The hold ran out, then the receipt arrives: the time is kept while nobody took it
+  run('UPDATE consultations SET created_at = ? WHERE id = ?', new Date(Date.now() - 30 * 3600e3).toISOString(), id);
+  await c.upload(to, 'comprobante.png', 'png');
+  assert.deepEqual({ ...get('SELECT status, pay_status FROM consultations WHERE id = ?', id) }, { status: 'requested', pay_status: 'reported' });
+  // ...but a hold whose time somebody else has now is not revived
+  const late = get('SELECT id FROM consultations WHERE starts_at = ? AND status = ?', two, 'requested').id;
+  run('UPDATE consultations SET created_at = ? WHERE id = ?', new Date(Date.now() - 30 * 3600e3).toISOString(), late);
+  const d = browser();
+  await d.post('/registro', account('booking2@test.local'));
+  await d.post('/portal/consulta', { slot: two, mode: 'video', topic: 'Consulta de otra persona' });
+  await c.upload(`/portal/consultas/${late}/pago`, 'comprobante.png', 'png');
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', late).status, 'cancelled');
+  // A confirmed consultation whose hour has come is no longer the client's to cancel
+  run(`UPDATE consultations SET status = 'confirmed', starts_at = ? WHERE id = ?`, new Date(Date.now() - 60e3).toISOString(), id);
+  await c.post(`/portal/consultas/${id}/cancelar`);
+  assert.equal(get('SELECT status FROM consultations WHERE id = ?', id).status, 'confirmed');
+  // A visitor's time in the address is kept, or said to be gone
+  const v = browser();
+  assert.match(await (await v.get('/consulta?hora=' + free()[0])).text(), new RegExp(`value="${free()[0]}" required checked`));
+  assert.match(await (await v.get('/consulta?hora=2020-01-01T13:00:00.000Z')).text(), /ya no está libre/);
+  run('DELETE FROM consultations');
+});
+
 test('consultation is paid to book: hold, receipt, lawyer verifies, then confirms; unpaid holds expire', async () => {
   const { expireHolds } = require('../src/slots');
   const c = browser();

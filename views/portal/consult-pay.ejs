@@ -6,11 +6,14 @@
   <p><a href="/portal">← <%= tr('Mi Oficina Digital', 'My Digital Office', 'Mein Digitales Büro') %></a></p>
   <h1><%= reported ? tr('Estamos verificando su pago', 'We are verifying your payment', 'Wir prüfen Ihre Zahlung') : tr('Pague para reservar su consulta', 'Pay to book your consultation', 'Bezahlen Sie, um Ihre Beratung zu buchen') %></h1>
   <p class="lead">📅 <strong><%= fmt(k.starts_at) %></strong> · <%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %> · <%= modeLabel(k.mode) %><% if (k.lang) { %> · <%= callLang(k.lang) %><% } %></p>
+  <% const cap = tr('Su hora', 'Your time', 'Ihre Uhrzeit'); %>
+  <p class="cp-mine" data-mine-time="<%= k.starts_at %>" hidden><%= cap %>: <strong></strong></p>
   <% if (reported) { %>
   <%- include('../partials/guide', { pose: 'ok', say: tr('Recibí su comprobante. El abogado verifica el pago, confirma la consulta y usted recibe un correo. No tiene que hacer nada más.', 'I received your receipt. The lawyer verifies the payment, confirms the consultation and you get an email. There is nothing else for you to do.', 'Ich habe Ihren Beleg erhalten. Das Juris-Anwaltsteam prüft die Zahlung, bestätigt die Beratung, und Sie erhalten eine E-Mail. Sie müssen nichts weiter tun.') }) %>
   <p class="hint"><%= tr('¿Subió el comprobante equivocado? Puede subir otro abajo; reemplaza al anterior.', 'Uploaded the wrong receipt? You can upload another below; it replaces the previous one.', 'Den falschen Beleg hochgeladen? Sie können unten einen anderen hochladen; er ersetzt den vorherigen.') %></p>
   <% } else { %>
-  <%- include('../partials/guide', { pose: 'guia', say: tr('Le guardo este horario hasta el ' + fmt(holdUntil) + '; pague ' + amount + ' y suba el comprobante para reservarlo.', 'I am holding this time until ' + fmt(holdUntil) + '; pay ' + amount + ' and upload the receipt to book it.', 'Ich halte diesen Termin für Sie bis ' + fmt(holdUntil) + '; zahlen Sie ' + amount + ' und laden Sie den Beleg hoch, um ihn zu buchen.') }) %>
+  <%- include('../partials/guide', { pose: 'guia', say: tr('Le guardo este horario. Pague ' + amount + ' y suba el comprobante antes del plazo para reservarlo.', 'I am holding this time for you. Pay ' + amount + ' and upload the receipt before the deadline to book it.', 'Ich halte diesen Termin für Sie. Zahlen Sie ' + amount + ' und laden Sie den Beleg vor Ablauf der Frist hoch, um ihn zu buchen.') }) %>
+  <p class="cp-until">⏳ <%= tr('Plazo para pagar y subir el comprobante', 'Time to pay and upload the receipt', 'Frist für Zahlung und Beleg') %>: <strong><%= fmt(holdUntil) %></strong> (<%= tr('hora de Santo Domingo', 'Santo Domingo time', 'Uhrzeit Santo Domingo') %>)<span data-mine-time="<%= holdUntil %>" hidden> · <%= cap %>: <strong></strong></span></p>
   <% } %>
   <% if (!reported) { %>
   <% if (has.bank) { %>
