@@ -27,7 +27,7 @@ for (let changed = true; changed;) {
     if (users.length && users.every((u) => office.has(u))) { office.add(pa); changed = true; }
   }
 }
-const OFFICE_CODE = /[\\/](scan|call)\.js$|[\\/]routes[\\/](admin[^\\/]*|portal|calls|leo-live)\.js$|[\\/](workday|office-jobs|backup|site-insights|mini-chart)\.js$/;
+const OFFICE_CODE = /[\\/](scan|call)\.js$|[\\/]routes[\\/](admin[^\\/]*|portal|calls|leo-live)\.js$|[\\/](workday|office-jobs|backup|site-insights|mini-chart|page-facts)\.js$/;
 const publicFiles = [
   ...views.filter((p) => !office.has(p)),
   ...walk(path.join(ROOT, 'public', 'js'), '.js'),
@@ -36,6 +36,7 @@ const publicFiles = [
 ].filter((p) => !OFFICE_CODE.test(p));
 const pub = publicFiles.map((p) => fs.readFileSync(p, 'utf8')).join('\n');
 const tokens = new Set(pub.match(/[A-Za-z0-9_-]+/g));
+require('../src/page-facts').PUBLIC.forEach((c) => tokens.add(c));
 const prefixes = [...new Set([...pub.matchAll(/([A-Za-z][A-Za-z0-9_]*(?:-[A-Za-z0-9_]+)*-)(?:['"`]\s*\+|<%|\$\{)/g)].map((m) => m[1]))];
 const isPublic = (c) => tokens.has(c) || prefixes.some((x) => c.startsWith(x));
 

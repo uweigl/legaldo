@@ -5,6 +5,30 @@ window.ldT = function (es, en, de) { var l = document.documentElement.lang; retu
 
 // ---- Search in plain words: accents, typos and everyday phrasing ("me botaron del trabajo") ----
 // Used by the quick search and the service lists. Everything runs in the browser; nothing typed is sent anywhere.
+// Leo's scripts (his mind, the finder, the chat: a third of all the code) are not needed to read a page. They load once
+// the page has loaded and rests, or at the visitor's first touch or key. leoReady() asks for them now and resolves when
+// they have run. A tap on "talk to Leo" or a message sent before that waits for him and is then done.
+window.leoReady = (function () {
+  var meta = document.querySelector('meta[name="leo-js"]'), got = null, here = false;
+  var ready = function () {
+    return got || (got = meta ? Promise.all(meta.content.split(' ').map(function (src) {
+      return new Promise(function (ok) { var s = document.createElement('script'); s.async = false; s.src = src; s.onload = s.onerror = ok; document.head.append(s); });
+    })).then(function () { here = true; }) : Promise.resolve());
+  };
+  if (!meta) return ready;
+  ['pointerdown', 'keydown', 'focusin'].forEach(function (t) { document.addEventListener(t, function () { if (!got) ready(); }, { once: true, capture: true, passive: true }); });
+  var rest = function () { if (window.requestIdleCallback) requestIdleCallback(ready, { timeout: 2500 }); else setTimeout(ready, 400); };
+  if (document.readyState === 'complete') rest(); else addEventListener('load', rest, { once: true });
+  document.addEventListener('click', function (e) {
+    if (here || !e.target.closest('[data-leo-talk]')) return;
+    e.preventDefault(); ready().then(function () { if (window.LeoTalk) window.LeoTalk.open(); });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (here || !f.closest('[data-leo-chat]')) return;
+    e.preventDefault(); e.stopPropagation(); ready().then(function () { if (window.LeoTalk) f.requestSubmit(); });
+  }, true);
+  return ready;
+})();
 window.ldFind = (function () {
   const plain = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   // Words that carry no meaning on their own
@@ -547,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let phrased = false;
     const addPhrases = () => {
       if (phrased || !window.ldIndex) return; phrased = true;
-      window.ldIndex().then((items) => {
+      Promise.all([window.ldIndex(), document.documentElement.lang === 'de' && window.leoReady()]).then(([items]) => {   // German is read through Leo's glossary
         const by = {}; items.forEach((it) => { if (it.u && (it.p || it.w)) by[it.u.split('#')[1]] = (it.w || '') + ' ' + (it.p || []).join(' '); });
         scope.querySelectorAll('[data-filter-item]').forEach((el) => {
           const a = el.querySelector('a[href^="/servicios/"]'), id = el.id || (a ? a.getAttribute('href').split('/')[2] : '');
@@ -1074,9 +1098,10 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
 
   // Saved services stay on this device only
   const saved = () => ls.get('ld-saved') || [];
+  const savedAtStart = new Set(saved().map((x) => x.id));   // read once: the catalog has over 600 of these buttons
   document.querySelectorAll('[data-save]').forEach((b) => {
     const paint = () => { const on = saved().some((x) => x.id === b.dataset.save); b.setAttribute('aria-pressed', String(on)); b.querySelector('b').textContent = on ? b.dataset.on : b.dataset.off; };
-    b.hidden = false; paint();
+    if (savedAtStart.has(b.dataset.save)) paint();   // the server sends the others as not saved
     b.addEventListener('click', () => {
       const cur = saved(), on = cur.some((x) => x.id === b.dataset.save);
       ls.set('ld-saved', on ? cur.filter((x) => x.id !== b.dataset.save) : [{ id: b.dataset.save, name: b.dataset.name }].concat(cur).slice(0, 12));
@@ -1376,12 +1401,16 @@ try {
     groups.forEach(function (g) {
       [].slice.call(g.querySelectorAll('.pk-card')).forEach(function (label, i) {
         var r = label.querySelector('input');
-        var sub = el('small', 'pk-sub');
-        sub.appendChild(el('b', '', r.dataset.areaName)); sub.appendChild(document.createTextNode(r.dataset.sum ? ' · ' + r.dataset.sum : ''));
-        label.querySelector('span').appendChild(sub);
         items.push({ r: r, label: label, home: g.querySelector('.svc-cards'), i: i, name: norm(r.dataset.name), sum: norm(r.dataset.sum), kw: '', hints: (label.dataset.hints || '').split('|').filter(Boolean) });
       });
     });
+
+    // The line under a name (its area and what it is) shows only among search results: made the first time it is one
+    var withSub = function (it) {
+      if (it.sub) return; it.sub = el('small', 'pk-sub');
+      it.sub.appendChild(el('b', '', it.r.dataset.areaName)); it.sub.appendChild(document.createTextNode(it.r.dataset.sum ? ' · ' + it.r.dataset.sum : ''));
+      it.label.querySelector('span').appendChild(it.sub);
+    };
 
     // The clients' phrases per service come with the quick-search index the first time the search is used
     var phrased = false;
@@ -1463,7 +1492,7 @@ try {
       var shown = showAll ? hits.slice(0, 40) : first;
       setMode('search');
       sendHome();
-      shown.forEach(function (x) { list.appendChild(x.it.label); });
+      shown.forEach(function (x) { withSub(x.it); list.appendChild(x.it.label); });
       var rest = Math.min(hits.length, 40) - shown.length;
       more.hidden = rest <= 0; if (rest > 0) more.textContent = T.tMore.replace('{n}', rest);
       none.hidden = hits.length > 0;
@@ -2718,7 +2747,7 @@ try {
         else if (g.getBoundingClientRect().top < 0) g.scrollIntoView({ block: 'start' });
       });
     });
-    cat.classList.add('is-ready');
+    cat.classList.add('is-ready'); document.body.classList.add('h-cat-ready');
 
     var flashTimer;
     var go = function (smooth) {
@@ -4122,7 +4151,9 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
       ul.appendChild(li);
       items.push({ li: li, key: norm(label(o) + ' ' + o.value + ' ' + (o.dataset.code || '')) });
     };
-    Array.prototype.forEach.call(sel.children, function (ch) {
+    // The 240 rows are made the first time the list opens, not while the page loads
+    var built = false;
+    var build = function () { if (built) return; built = true; Array.prototype.forEach.call(sel.children, function (ch) {
       if (ch.tagName === 'OPTGROUP') {
         var g = document.createElement('li'); g.setAttribute('role', 'group'); g.className = 'cpick-group';
         var h = document.createElement('p'); h.className = 'cpick-head'; h.id = 'cpick-' + k + '-g' + list.children.length; h.textContent = ch.label;
@@ -4130,8 +4161,9 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
         g.setAttribute('aria-labelledby', h.id); g.append(h, ul); list.appendChild(g);
         Array.prototype.forEach.call(ch.children, function (o) { addOpt(o, ul); });
       } else addOpt(ch, list);
-    });
+    }); chosenRow(); };
     var active = null;
+    var chosenRow = function () { items.forEach(function (it) { it.li.setAttribute('aria-selected', it.li.dataset.value === sel.value ? 'true' : 'false'); }); };
     var show = function () {
       var o = sel.selectedOptions[0];
       btn.textContent = '';
@@ -4140,7 +4172,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
       btn.classList.toggle('is-empty', !(o && o.value));
       btn.append(mark(o && o.value ? o : null), t);
       btn.insertAdjacentHTML('beforeend', '<svg class="cpick-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-      items.forEach(function (it) { it.li.setAttribute('aria-selected', it.li.dataset.value === sel.value ? 'true' : 'false'); });
+      chosenRow();
     };
     var setActive = function (li) {
       if (active) active.classList.remove('is-active');
@@ -4157,7 +4189,7 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
       setActive(q ? v[0] || null : null);
     };
     var open = function () {
-      panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.value = ''; filter();
+      build(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.value = ''; filter();
       var cur = items.filter(function (it) { return it.li.dataset.value === sel.value; })[0];
       if (cur) { setActive(cur.li); cur.li.scrollIntoView({ block: 'center' }); } else list.scrollTop = 0;
       // keep the whole panel on screen, above the phone's bottom bar

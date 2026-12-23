@@ -9,6 +9,7 @@ const KEEP = new Set(['✓', '✔', '✕', '✗', '➤', '☰', '©', '®', '™
 const EMOJI = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu;
 const OPEN = 'viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
 
+const { facts } = require('./page-facts');   // what the page holds, as classes on html, body and main
 const MISSING = new Set();   // emojis with no icon yet (dev aid: icons.MISSING)
 const keyOf = (e) => { const k = e.replace(/\uFE0F/g, ''); return PATHS[k] ? k : [...k][0]; };
 
@@ -62,7 +63,7 @@ function office(req, res, next) {
     if (typeof opts === 'function') { cb = opts; opts = {}; }
     render(view, opts || {}, (err, html) => {
       if (err) return cb ? cb(err) : req.next(err);
-      html = pictures(swap(html));
+      html = facts(pictures(swap(html)));
       return cb ? cb(null, html) : res.send(html);
     });
   };

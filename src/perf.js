@@ -103,13 +103,36 @@ const hashes = new Map(); // url path -> { mtimeMs, size, hash }   (for `asset`)
 
 const promisify = (fn, ...a) => new Promise((ok, fail) => fn(...a, (err, out) => (err ? fail(err) : ok(out))));
 
+// Our code is written with its explanations. The browser does not need them: style sheets go out without comments and
+// spare spaces, scripts without comment lines and indentation (a fifth to a quarter smaller). Only what surely changes
+// nothing is touched: strings stay whole, and a script with a text over several lines (`…`) goes out as written.
+function lighter(file, raw) {
+  if (file.endsWith('.css')) {
+    return Buffer.from(raw.toString('utf8').replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)"']*\)|\/\*[\s\S]*?\*\/|\s*([{};,])\s*|\s+/g, (m, mark) => (mark || (m.startsWith('/*') ? '' : /^\s/.test(m) ? ' ' : m))));
+  }
+  if (/\.m?js$/.test(file)) {
+    const src = raw.toString('utf8');
+    let block = false;
+    const lines = src.split('\n').map((l) => {
+      const t = l.trim();
+      if (block) { if (t.includes('*/')) { block = false; return t.endsWith('*/') ? '' : null; } return ''; }
+      if (t.startsWith('/*') && !t.includes('*/')) { block = true; return ''; }
+      return t.startsWith('//') || (t.startsWith('/*') && t.indexOf('*/') === t.length - 2) ? '' : t;
+    });
+    const long = src.split('\n').some((l) => { const t = l.trim(); return !/^(\/\/|\*|\/\*)/.test(t) && (t.replace(/\\`/g, '').replace(/\/(?:[^/\\\n]|\\.)+\//g, '').match(/`/g) || []).length % 2; });
+    if (long || block || lines.includes(null)) return raw;
+    return Buffer.from(lines.filter(Boolean).join('\n') + '\n');
+  }
+  return raw;
+}
+
 async function build(file, stat) {
-  const raw = await fs.promises.readFile(file);
+  const written = await fs.promises.readFile(file), raw = lighter(file, written);
   const [br, gzip] = await Promise.all([
     promisify(zlib.brotliCompress, raw, brotliOpts(zlib.constants.BROTLI_MAX_QUALITY, raw.length)),
     promisify(zlib.gzip, raw, { level: 9 }),
   ]);
-  const hash = crypto.createHash('sha256').update(raw).digest('hex').slice(0, 16);
+  const hash = crypto.createHash('sha256').update(written).digest('hex').slice(0, 16);
   // If compression does not make the file smaller it is not used.
   return { mtimeMs: stat.mtimeMs, size: stat.size, mtime: stat.mtime, hash, br: br.length < raw.length ? br : null, gzip: gzip.length < raw.length ? gzip : null };
 }
@@ -338,3 +361,4 @@ module.exports.sendShared = sendShared;
 module.exports.asset = asset;
 module.exports.pickEncoding = pickEncoding;
 module.exports.CACHE = CACHE;
+module.exports.lighter = lighter;

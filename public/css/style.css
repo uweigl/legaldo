@@ -789,7 +789,7 @@ a.area-tile { text-decoration: none; }
   .tabbar a { display: grid; justify-items: center; gap: 0.1rem; text-decoration: none; color: var(--muted); font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.1rem; border-radius: 12px; }
   .tabbar b { font-size: 1.45rem; line-height: 1.1; }
   .tabbar a[aria-current] { color: var(--ink); background: #fdeef0; }
-  body:has(.tabbar) { padding-bottom: 4.6rem; }
+  body.h-tabbar { padding-bottom: 4.6rem; }
   .area-links { grid-template-columns: repeat(2, 1fr); }
 }
 @media print { .tabbar { display: none; } }
@@ -814,7 +814,7 @@ a.area-tile { text-decoration: none; }
 .lia-panel ol { margin: 0 0 0.9rem; padding-left: 1.3rem; display: grid; gap: 0.45rem; font-size: 1.02rem; }
 .lia-panel ol li::marker { font-weight: 700; color: var(--coral-dark); }
 .lia-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
-@media (max-width: 640px) { .lia summary span { display: none; } .lia summary { padding: 0.3rem; } .lia[open] summary span { display: inline; padding-right: 0.6rem; } body:has(.tabbar) .lia { bottom: 5.4rem; } }
+@media (max-width: 640px) { .lia summary span { display: none; } .lia summary { padding: 0.3rem; } .lia[open] summary span { display: inline; padding-right: 0.6rem; } body.h-tabbar .lia { bottom: 5.4rem; } }
 @media (prefers-reduced-motion: reduce) { .stepper-lia, .lia-panel { animation: none; } }
 @media print { .lia { display: none; } }
 .lia summary, .lia[open] summary, .lia summary:hover { color: #fff; }
@@ -2466,11 +2466,11 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .tabbar a[aria-current] { color: var(--teal); font-weight: 700; }
   .tabbar a[aria-current]::before { content: ""; position: absolute; top: -0.3rem; left: 22%; right: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--coral); }
   /* Room for the bar plus the help bubble, so the last lines of the footer are never under them */
-  body:has(.tabbar) { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
-  body:has(.tabbar) .site-footer { padding-bottom: 4.6rem; }
+  body.h-tabbar { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+  body.h-tabbar .site-footer { padding-bottom: 4.6rem; }
   /* Typing: the keyboard needs the room, and the bar would sit on top of the field */
   body.ux10-typing .tabbar, body.ux10-typing .lia:not([open]) { display: none; }
-  body.ux10-typing:has(.tabbar) { padding-bottom: 0; }
+  body.ux10-typing.h-tabbar { padding-bottom: 0; }
 }
 
 /* ---------- Help bubble: a round button on phones, never over the tab bar or the message pill ---------- */
@@ -2487,7 +2487,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .lia:not([open]) .lia-face { width: 40px; height: 40px; }
   /* Reading down the page: the bubble tucks into the edge so it does not sit on buttons; scrolling up brings it back */
   body.ux10-down .lia:not([open]):not(:focus-within) { transform: translateX(62%); opacity: 0.8; }
-  body:has(.tabbar) .lia { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  body.h-tabbar .lia { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
   /* The "new message" pill takes the centre; the bubble keeps the corner above it */
   body.ux10-pill .lia:not([open]) { bottom: calc(9.2rem + env(safe-area-inset-bottom)); }
 }
@@ -3240,7 +3240,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 @media (max-width: 640px) {
   /* Services: each area is one line until it is opened; the search still looks through everything */
   .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-list { display: none; }
-  body:has(.cat.is-ready) .cat-find .area-links, body:has(.cat.is-ready) .cat-find .cat-tool { display: none; }
+  body.h-cat-ready.h-cat-ready .cat-find .area-links, body.h-cat-ready.h-cat-ready .cat-find .cat-tool { display: none; }
   .cat.is-ready:not(.searching) .cat-area { padding-block: 0.5rem 0.2rem; }
   .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-blurb a { display: none; }
   .cat.is-ready:not(.searching) .cat-more { margin-top: 0.2rem; }
@@ -3274,7 +3274,7 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .lang-offer a { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .lang-offer .x { margin-left: auto; min-width: 44px; min-height: 44px; }
 /* A page that already shows the Founders' words does not repeat one in the footer */
-body:has(main .patria) .footer-quote { display: none; }
+html body.h-patria .footer-quote { display: none; }
 
 
 /* ===== Calm layer 1: home page ===== */
@@ -3556,9 +3556,9 @@ html:not(.js) .guide-live { position: static; }
 /* "Reply to Leo" stays one tap away as a round icon (its name is still read out) */
 .guide-live.is-stuck .guide-say .leo-talk-btn { flex: none; width: 44px; height: 44px; margin: 0; padding: 0 0 0 0.72rem; border-radius: 50%; font-size: 1.05rem; line-height: 44px; overflow: hidden; white-space: pre; word-spacing: 3rem; text-align: left; }
 /* Fields, legends and the picker stop below the strip instead of under it */
-html:has(.guide-live) { scroll-padding-top: 9.5rem; }
-html:has(.guide-live) .pk, html:has(.guide-live) .pk .pk-group { scroll-margin-top: 0.5rem; }
-html:has(.guide-live) .form fieldset { scroll-margin-top: 1rem; }
+html.h-guide { scroll-padding-top: 9.5rem; }
+html.h-guide .pk, html.h-guide .pk .pk-group { scroll-margin-top: 0.5rem; }
+html.h-guide .form fieldset { scroll-margin-top: 1rem; }
 
 /* ---- The service picker ---- */
 /* "I am not sure" stays easy to find but stops shouting: no red next to the gold */
@@ -3619,8 +3619,8 @@ section:has(> .case-jump) > .stepper .current::after { animation: none; }
   section:has(> .leo-file) > .head-row { margin-bottom: 0.2rem; gap: 0.5rem; }
   section:has(> .leo-file) > .leo-file { margin-top: 0.9rem; }
   /* the result message leaves room to see what comes next */
-  body:has(.case-jump) .flash-toast { font-size: 1rem; padding: 0.6rem 3rem 0.6rem 0.8rem; top: 4.9rem; }
-  body:has(.case-jump) .flash-toast img { width: 44px; height: 44px; }
+  body.h-jump .flash-toast { font-size: 1rem; padding: 0.6rem 3rem 0.6rem 0.8rem; top: 4.9rem; }
+  body.h-jump .flash-toast img { width: 44px; height: 44px; }
 }
 
 /* Leo's three counters: slim rows on a phone, one line on a wide screen */
@@ -4365,13 +4365,13 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .s2-sticky { display: none; }
 @media (max-width: 700px) {
   .s2-sticky:not([hidden]) { display: flex; align-items: center; gap: 0.7rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; padding: 0.55rem 1rem calc(0.55rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08); animation: s2-up 0.25s ease-out both; }
-  body:has(.tabbar) .s2-sticky:not([hidden]) { bottom: calc(3.9rem + env(safe-area-inset-bottom)); padding-bottom: 0.55rem; }
+  body.h-tabbar .s2-sticky:not([hidden]) { bottom: calc(3.9rem + env(safe-area-inset-bottom)); padding-bottom: 0.55rem; }
   .s2-sticky-what { flex: 1; min-width: 0; margin: 0; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .s2-sticky-what small { color: var(--muted); font-size: 0.78rem; }
   .s2-sticky-what b { font-family: var(--serif); }
   .s2-sticky .btn { flex: none; margin: 0; }
   body.s2-sticky-on .lia { bottom: 9.6rem; }
-  body.s2-sticky-on:not(:has(.tabbar)) .lia { bottom: 5rem; }
+  body.s2-sticky-on:not(.h-tabbar) .lia { bottom: 5rem; }
 }
 @keyframes s2-up { from { transform: translateY(100%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .s2-sticky:not([hidden]) { animation: none; } }
@@ -4818,7 +4818,7 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
   --press: cubic-bezier(.2, .8, .3, 1);
 }
 /* Office pages write on cream paper; the rest of the site keeps --paper white (defined at the top of this file) */
-main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --paper: #fffdf6; }
+main.h-paper { --paper: #fffdf6; }
 /* === END OFFICE MATERIALS === */
 
 /* Install page: the QR code to carry the page to a phone. Shown on computers only (a phone does not need it). */
@@ -4988,7 +4988,7 @@ section.panel.lp-paper { border-radius: 4px; border: 1px solid var(--paper-edge)
 }
 
 /* -- Keys: the primary red button and its quieter siblings -- */
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn {
+main.h-office .btn {
   --touch-edge: 4px; --touch-edge-c: var(--coral-dark); --touch-cast: rgba(90, 6, 18, 0.42);
   transform: translateY(calc(2px - var(--touch-edge)));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 var(--touch-edge) 0 var(--touch-edge-c),
@@ -4997,45 +4997,45 @@ main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn {
     background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:hover { transform: translateY(calc(2px - var(--touch-edge))); }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-small { --touch-edge: 3px; }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-xl { --touch-edge: 5px; }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-ghost { --touch-edge-c: #001a3d; --touch-cast: rgba(0, 26, 61, 0.32); }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-danger { --touch-edge-c: #6d0d24; }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-light { --touch-edge-c: #cfc4b2; --touch-cast: rgba(37, 36, 36, 0.28); }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-outline-light { --touch-edge: 3px; --touch-edge-c: rgba(0, 0, 0, 0.38); --touch-cast: rgba(0, 0, 0, 0.4); }
+main.h-office .btn:hover { transform: translateY(calc(2px - var(--touch-edge))); }
+main.h-office .btn-small { --touch-edge: 3px; }
+main.h-office .btn-xl { --touch-edge: 5px; }
+main.h-office .btn-ghost { --touch-edge-c: #001a3d; --touch-cast: rgba(0, 26, 61, 0.32); }
+main.h-office .btn-danger { --touch-edge-c: #6d0d24; }
+main.h-office .btn-light { --touch-edge-c: #cfc4b2; --touch-cast: rgba(37, 36, 36, 0.28); }
+main.h-office .btn-outline-light { --touch-edge: 3px; --touch-edge-c: rgba(0, 0, 0, 0.38); --touch-cast: rgba(0, 0, 0, 0.4); }
 /* The quiet text-like button stays flat at rest and only gives a little */
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet { transform: none; box-shadow: none; }
+main.h-office .btn.btn-quiet { transform: none; box-shadow: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:hover {
+  main.h-office .btn:hover {
     transform: translateY(calc(1px - var(--touch-edge)));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 calc(var(--touch-edge) + 1px) 0 var(--touch-edge-c),
       0 calc(var(--touch-edge) + 5px) 8px -2px var(--touch-cast), 0 20px 26px -14px var(--touch-cast);
   }
-  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -6px rgba(0, 45, 98, 0.45); }
+  main.h-office .btn.btn-quiet:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -6px rgba(0, 45, 98, 0.45); }
   /* Chips, account links and file tabs rise to meet the pointer */
   .pd a.pd-chip:hover, .pd .pd-acct a:hover, .pd .pd-acct .link:hover, .pd-lw-chip:hover, .case-jump a:hover { transform: translateY(-2px); }
   /* Rows lift like a folder taken from the shelf (in place of the old sideways slide) */
   .pd .pd-row:hover, .pd .pd-todo-list a:hover { transform: translateY(-2px); }
-  .case-office .drop-zone:hover, main:has(.case-office) .drop-zone:hover { transform: translateY(-1px); }
+  .case-office .drop-zone:hover, main.h-case .drop-zone:hover { transform: translateY(-1px); }
 }
 @media not ((hover: hover) and (pointer: fine)) {
   /* A finger leaves a "hover" behind after the tap: no lift may stay stuck on a touch screen */
-  .pd a.pd-chip:hover, .pd .pd-row:hover, .pd .pd-todo-list a:hover, main:has(.case-office) .drop-zone:hover { transform: none; }
+  .pd a.pd-chip:hover, .pd .pd-row:hover, .pd .pd-todo-list a:hover, main.h-case .drop-zone:hover { transform: none; }
 }
 
 /* Pressed: the key goes down onto its lip; the shadow shortens and a little darkness gathers at the top edge */
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:active, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.is-busy {
+main.h-office .btn:active, main.h-office .btn.is-busy {
   transform: translateY(1px);
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 var(--touch-edge-c), 0 2px 3px -1px var(--touch-cast);
   transition-duration: var(--touch-in);
 }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-quiet:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 45, 98, 0.18); }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:is([disabled], [aria-disabled='true']) { transform: none; box-shadow: none; filter: saturate(0.6); }
+main.h-office .btn.btn-quiet:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 45, 98, 0.18); }
+main.h-office .btn:is([disabled], [aria-disabled='true']) { transform: none; box-shadow: none; filter: saturate(0.6); }
 
 /* -- Press physics for the other things a client touches -- */
-.pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main:has(.case-office) .drop-zone, .tabbar a, .my-lawyer .ml-contact a {
+.pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main.h-case .drop-zone, .tabbar a, .my-lawyer .ml-contact a {
   transition: transform var(--touch-out) var(--touch-ease), box-shadow var(--touch-out) ease, filter var(--touch-out) ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -5043,7 +5043,7 @@ main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:is([disabled], [aria-disa
   transform: translateY(1px) scale(0.97); box-shadow: var(--touch-sink); transition-duration: var(--touch-in);
 }
 .pd .pd-row:active, .pd .pd-todo-list a:active { transform: translateY(1px) scale(0.993); filter: brightness(0.985); transition-duration: var(--touch-in); }
-main:has(.case-office) .drop-zone:active { transform: translateY(1px) scale(0.99); filter: brightness(0.97); transition-duration: var(--touch-in); }
+main.h-case .drop-zone:active { transform: translateY(1px) scale(0.99); filter: brightness(0.97); transition-duration: var(--touch-in); }
 /* Contact links (phone, e-mail) on the lawyer card: a small give under the finger */
 .my-lawyer .ml-contact a { display: inline-block; max-width: 100%; }
 .my-lawyer .ml-contact a:active { transform: translateY(1px); filter: brightness(0.85); transition-duration: var(--touch-in); }
@@ -5053,20 +5053,20 @@ main:has(.case-office) .drop-zone:active { transform: translateY(1px) scale(0.99
 .tabbar a:active b { transform: translateY(1px) scale(0.88); transition-duration: var(--touch-in); }
 
 /* -- Focus: one clear ring, never removed (navy on paper, brass on the navy lawyer banner) -- */
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:focus-visible, .pd a.pd-chip:focus-visible, .pd .pd-acct a:focus-visible, .pd .pd-acct .link:focus-visible,
+main.h-office .btn:focus-visible, .pd a.pd-chip:focus-visible, .pd .pd-acct a:focus-visible, .pd .pd-acct .link:focus-visible,
 .pd-lw-chip:focus-visible, .case-jump a:focus-visible, .pd .pd-row:focus-visible, .pd .pd-todo-list a:focus-visible, .my-lawyer .ml-contact a:focus-visible {
   outline: 3px solid var(--touch-ring); outline-offset: 3px;
 }
-main:has(.case-office) .drop-zone:focus-within { outline: 3px solid var(--touch-ring); outline-offset: 3px; }
-main:has(.lp-hero) .lp-hero :is(.btn, a):focus-visible { outline-color: var(--touch-ring-dark); }
+main.h-case .drop-zone:focus-within { outline: 3px solid var(--touch-ring); outline-offset: 3px; }
+main.h-lp .lp-hero :is(.btn, a):focus-visible { outline-color: var(--touch-ring-dark); }
 .tabbar a:focus-visible { outline: 3px solid var(--touch-ring); outline-offset: -3px; }
 
 /* -- Reduced motion: nothing moves; a press still shows as shading -- */
 @media (prefers-reduced-motion: reduce) {
-  main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn:is(:hover, :active, .is-busy),
-  .pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main:has(.case-office) .drop-zone, .tabbar a, .tabbar a b, .my-lawyer .ml-contact a,
+  main.h-office .btn, main.h-office .btn:is(:hover, :active, .is-busy),
+  .pd a.pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd-lw-chip, .case-jump a, .pd .pd-row, .pd .pd-todo-list a, main.h-case .drop-zone, .tabbar a, .tabbar a b, .my-lawyer .ml-contact a,
   .pd a.pd-chip:is(:hover, :active), .pd .pd-acct :is(a, .link):is(:hover, :active), .pd-lw-chip:is(:hover, :active), .case-jump a:is(:hover, :active),
-  .pd .pd-row:is(:hover, :active), .pd .pd-todo-list a:is(:hover, :active), main:has(.case-office) .drop-zone:is(:hover, :active),
+  .pd .pd-row:is(:hover, :active), .pd .pd-todo-list a:is(:hover, :active), main.h-case .drop-zone:is(:hover, :active),
   .tabbar a:active, .tabbar a:active b, .my-lawyer .ml-contact a:active {
     transform: none !important; transition-property: box-shadow, filter, border-color, color, background-color;
   }
@@ -5112,7 +5112,7 @@ html.ts-2 .pd .pd-todo-list .pd-ico { width: 2.4rem; height: 2.4rem; font-size: 
 /* The welcome banner always has room for the whole arched office under the account buttons,
    also for a new client whose banner holds only the greeting (Leo then speaks below it). */
 @media (min-width: 900px) {
-  main:has(.pd-scene) .pd .pd-head { min-height: calc(200px + 6.2rem); }
+  main.h-scene .pd .pd-head { min-height: calc(200px + 6.2rem); }
 }
 .pd .pd-start { margin: 1.1rem 0 0; }
 .pd .pd-free { margin: 0.55rem 0 0; font-size: 0.92rem; color: #1d5e36; font-weight: 600; }
@@ -5908,11 +5908,11 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
    column whose message list scrolls, so the text box is always in view (a 320×568 phone could not reach it). */
 @media (max-width: 640px), (max-height: 760px) {
   .lia-talk .lia-panel { max-height: calc(100dvh - 6.5rem); }
-  body:has(.tabbar) .lia-talk .lia-panel { max-height: calc(100dvh - 11rem); }
+  body.h-tabbar .lia-talk .lia-panel { max-height: calc(100dvh - 11rem); }
   .lia-talk .chat { display: flex; flex-direction: column; gap: .5rem; max-height: calc(100dvh - 10.5rem); }
-  body:has(.tabbar) .lia-talk .chat { max-height: calc(100dvh - 15rem); }
+  body.h-tabbar .lia-talk .chat { max-height: calc(100dvh - 15rem); }
   .lia-talk .chat.chat-started { max-height: calc(100dvh - 8.6rem); }
-  body:has(.tabbar) .lia-talk .chat.chat-started { max-height: calc(100dvh - 13.1rem); }
+  body.h-tabbar .lia-talk .chat.chat-started { max-height: calc(100dvh - 13.1rem); }
   .lia-talk .chat-started ~ .lia-steps { display: none; }   /* once they talk, the room is for the conversation */
   .lia-talk .chat > * { flex: none; }
   .lia-talk .chat-log { flex: 1 1 auto; min-height: 5rem; max-height: none; }
@@ -5930,7 +5930,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   .c6-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; position: sticky; top: var(--hdr-h, 112px); z-index: 4; margin: 0 0 1rem; padding: 0.5rem 0; background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(0, 45, 98, 0.1); }
   .c6-tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.85rem; border-radius: 999px; background: #fff; border: 1px solid rgba(0, 45, 98, 0.18); color: var(--teal); font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
   .c6-tabs a:hover { border-color: var(--teal); }
-  body:has(.c6-tabs) :is([data-c6-pane], #mensajes, #cliente) { scroll-margin-top: calc(var(--hdr-h, 112px) + 4.2rem); }
+  body.h-tabs6 :is([data-c6-pane], #mensajes, #cliente) { scroll-margin-top: calc(var(--hdr-h, 112px) + 4.2rem); }
 }
 /* Touch screens: a client's phone number in the Despacho's list and small text buttons in forms (Borrar…) get a full-size tap area */
 @media (pointer: coarse) { .ux5-client-contact a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.3rem; }
@@ -6002,7 +6002,7 @@ html:not(.js) .dd:is(:hover, :focus-within) > .dd-panel { display: block; }
   --sand: var(--calm-bg);
 }
 body { background: var(--calm-bg); }
-main:has(.pd), main:has(.case-office), main:has(.lp-hero), main:has(.pa) { --paper: #ffffff; background: transparent; }
+main.h-paper { --paper: #ffffff; background: transparent; }
 
 /* 1. The header: a light bar, no flag stripes, round buttons without rims */
 .site-header { border-top: 0; border-bottom: 1px solid var(--calm-edge); background: rgba(255, 253, 249, 0.97); background-image: none; box-shadow: 0 10px 28px -26px rgba(60, 45, 25, 0.45); }
@@ -6038,10 +6038,10 @@ section.panel.my-lawyer, .pd .pd-block.panel, .pd .pd-since { border: 0; border-
 .pd .pd-chip, .pd .pd-acct a, .pd .pd-acct .link, .pd .pd-lw-chip { background: #fff; border-color: var(--calm-edge); box-shadow: none; }
 
 /* The office's "keys" press less deep; quiet buttons lie flat */
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-small { --touch-edge: 2px; --touch-cast: rgba(90, 6, 18, 0.28); }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn-xl { --touch-edge: 3px; }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-ghost, main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-ghost:hover { box-shadow: none; transform: none; }
-main:has(.pd, .case-office, .lp-hero, .pa, .acct) .btn.btn-ghost:active { transform: translateY(1px); box-shadow: var(--touch-sink); }
+main.h-office .btn, main.h-office .btn-small { --touch-edge: 2px; --touch-cast: rgba(90, 6, 18, 0.28); }
+main.h-office .btn-xl { --touch-edge: 3px; }
+main.h-office .btn.btn-ghost, main.h-office .btn.btn-ghost:hover { box-shadow: none; transform: none; }
+main.h-office .btn.btn-ghost:active { transform: translateY(1px); box-shadow: var(--touch-sink); }
 /* Suggestion cards: no coloured top edge */
 .pu-card, .pu-card:nth-child(3n+2), .pu-card:nth-child(3n) { border-top: 0; box-shadow: var(--calm-shadow); border-radius: 18px; }
 .pu-card:hover { box-shadow: var(--calm-shadow-up); }
@@ -6609,8 +6609,8 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 /* ---------- /leyes/historia: the visual journey (views/laws-history.ejs, public/js/historia.js) ---------- */
 main:has(> .hx) { padding: 0; animation: none; }
 main:has(> .hx) + * { margin-top: 0; }
-html:has(.hx) { scroll-padding-top: 0; }
-body:has(.hx) .site-header { background: #fffdf9; }
+html.h-hx { scroll-padding-top: 0; }
+body.h-hx .site-header { background: #fffdf9; }
 .hx { --hx-top: 4.4rem; --hx-gold: #f0c65a; --hx-ink: #2a221a; background: #17110c; color: #f6ecdb; overflow-wrap: break-word; }
 .hx p { max-width: none; }
 .hx h2, .hx h3 { margin: 0; color: inherit; }
@@ -6854,7 +6854,7 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 .hx-snd, .hx-hear button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 44px; border: 0; background: none; color: #f6ecdb; font: inherit; cursor: pointer; }
 .hx-snd[hidden], .hx-hear button[hidden] { display: none; }
 .hx-snd { flex: none; width: 44px; height: 44px; margin-right: -0.5rem; padding: 0; border-radius: 50%; }
-.hx-hear { margin: 0.6rem 0 0; } .hx-hear button { padding: 0; font-size: 1.05rem; } .hx-hear svg { color: var(--hx-gold); }
+.hx-hear { margin: 0.6rem 0 0; min-height: 44px; } .hx-hear button { padding: 0; font-size: 1.05rem; } .hx-hear svg { color: var(--hx-gold); }
 .hx-snd[aria-checked=true] { color: var(--hx-gold); } .hx-snd:hover, .hx-hear button:hover { color: #fff; }
 [data-hx-snd] .snd-off { opacity: 0; } [data-hx-snd][aria-checked=false] .snd-waves { opacity: 0; } [data-hx-snd][aria-checked=false] .snd-off { opacity: 1; }
 @media (max-width: 700px) { .hx-rail .hx-snd { margin-left: -0.5rem; } }
@@ -7242,3 +7242,6 @@ details.lw-note > .hint { margin: 0.2rem 0 0; }
 .pd .pd-lweek .lweek { height: auto; }
 @media (min-width: 1000px) { .pd .pd-grid { grid-template-rows: repeat(6, auto) 1fr; } .pd .pd-also .pu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ux4-book .day-tabs .ux4-more-days { grid-column: 1 / -1; }
+
+/* Buttons that need the page's script: sent visible, so nothing moves when it runs; gone where scripts are off */
+@media (scripting: none) { .cat-save, .pp { display: none; } }

@@ -4,7 +4,8 @@
 // on their own. Gone after the upload, on "Quitar", at sign-out (app.js) or after a day.
 (function () {
   'use strict';
-  if (!window.indexedDB) return;
+  var box = document.querySelector('[data-papers]');   // sent visible (hidden by CSS without script), so nothing under it moves when it is ready
+  if (!window.indexedDB) { if (box) box.hidden = true; return; }
   var DAY = 864e5, MAX = 10, BYTES = 15 * 1024 * 1024, EXT = /\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?)$/i, SENT = 'juris-papeles-enviar';
   var flag = { get: function () { try { return sessionStorage.getItem(SENT); } catch (e) { return null; } }, set: function (v) { try { if (v) sessionStorage.setItem(SENT, '1'); else sessionStorage.removeItem(SENT); } catch (e) { /* storage off */ } } };
   var dbp = null;
@@ -35,7 +36,6 @@
   var nameOf = function (f, n) { var g = /^(image|photo|foto)\.(\w+)$/i.exec(f.name); return g ? 'foto-' + new Date().toISOString().slice(0, 10) + '-' + n + '.' + g[2].toLowerCase() : f.name; };
 
   // ---------- choosing them ----------
-  var box = document.querySelector('[data-papers]');
   if (box) {
     var T = box.dataset, input = box.querySelector('[data-pp-input]'), list = box.querySelector('[data-pp-list]'), note = box.querySelector('[data-pp-note]'), err = box.querySelector('[data-pp-err]'), title = box.querySelector('[data-pp-title]'), first = title.textContent, seen = [];
     var say = function (t) { err.textContent = t || ''; err.hidden = !t; };
@@ -75,7 +75,7 @@
     };
     input.addEventListener('change', function () { var f = [].slice.call(input.files); input.value = ''; if (f.length) add(f); });
     ['dragover', 'dragleave', 'drop'].forEach(function (e) { box.addEventListener(e, function (ev) { ev.preventDefault(); box.classList.toggle('is-over', e === 'dragover'); if (e === 'drop' && ev.dataTransfer) add(ev.dataTransfer.files); }); });
-    draw().then(function () { box.hidden = false; }, function () { /* private mode without storage: the box stays out of the way */ });
+    draw().catch(function () { box.hidden = true; /* private mode without storage: the box stays out of the way */ });
     // Sent with the case: only the page that case opens may upload them
     flag.set(false);
     var form = box.closest('form[action="/empezar"]');

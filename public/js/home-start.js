@@ -21,7 +21,7 @@
     form.querySelector('[data-st-chips]').hidden = Boolean(id) || !row.hidden;
   }
   function load() {
-    if (!asked) asked = Promise.resolve(window.ldIndex && window.LeoFind ? window.ldIndex() : []).then(function (items) {
+    if (!asked) asked = Promise.resolve(window.leoReady && window.leoReady()).then(function () { return window.ldIndex && window.LeoFind ? window.ldIndex() : []; }).then(function (items) {
       var svc = items.filter(function (x) { return x.u.indexOf('/servicios#') === 0; });
       if (svc.length) finder = window.LeoFind.build(svc, svc.reduce(function (m, it) { m[it.u.replace('/servicios#', '')] = it.p || []; return m; }, {}));
     }).catch(function () { asked = null; });
