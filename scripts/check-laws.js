@@ -74,7 +74,7 @@ function check(file) {
       if (!Array.isArray(l.articles)) err('articles: a list');
       else l.articles.forEach((a, i) => { if (!/^[0-9]+( ?(bis|ter|[a-z]))?$/i.test(String(a.n || ''))) err(`articles[${i}].n "${a.n}": the article number`); pair(a, `articles[${i}]`, 600); if (a.ley !== undefined && a.ley !== 'otra' && !fs.existsSync(path.join(DIR, a.ley + '.js'))) err(`articles[${i}].ley "${a.ley}": a law id in the library, or 'otra'`); });
     }
-    if (!Array.isArray(l.faq) || l.faq.length < 3 || l.faq.length > 6) err('faq: 3–6 questions');
+    if (!Array.isArray(l.faq) || l.faq.length < 3 || l.faq.length > 8) err('faq: 3–8 questions');
     else l.faq.forEach((f, i) => { pair(f.q, `faq[${i}].q`, 160); pair(f.a, `faq[${i}].a`, 900); });
     if (!Array.isArray(l.services)) err('services: a list (may be empty)');
     else l.services.forEach((s) => { if (!services.byId[s]) err(`services: "${s}" is not in config/services.js`); });

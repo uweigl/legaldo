@@ -153,6 +153,10 @@ module.exports = {
       a: { es: 'No por estar embarazada: ese despido no vale (artículo 233). Avísele al patrón de su embarazo por un medio que deje prueba, con la fecha probable del parto: desde ahí, y hasta tres meses después del parto, tampoco la pueden desahuciar (artículo 232). Si la despiden embarazada o en los seis meses después del parto sin pasar antes por Trabajo, le deben sus prestaciones y cinco meses de salario más.', en: 'Not for being pregnant: such a dismissal is void (article 233). Tell your employer about the pregnancy in a way that leaves proof, with the expected date of birth: from then until three months after the birth you also cannot be let go without cause (article 232). If you are dismissed while pregnant, or within six months after the birth, without the employer first going to the Labour authority, you are owed your severance benefits plus five more months’ wages.' },
     },
     {
+      q: { es: '¿Cuántas horas se trabaja por ley?', en: 'How many hours is the legal working week?' },
+      a: { es: 'Hasta 8 horas al día y 44 a la semana. En empresas agrícolas, ganaderas o forestales no rigen esas reglas de horario, pero la jornada no puede pasar de 10 horas diarias.', en: 'Up to 8 hours a day and 44 a week. On agricultural, livestock or forestry businesses those hour rules do not apply, but the day may not exceed 10 hours.' },
+    },
+    {
       q: { es: '¿Cuántos días de vacaciones me tocan por ley en República Dominicana?', en: 'How many days of holiday am I entitled to in the Dominican Republic?' },
       a: { es: '14 días laborables pagados después de un año con el mismo patrón, y 18 días después de cinco años. Si no completó el año por la clase de trabajo, pero tiene más de cinco meses, le toca una parte (de 6 a 12 días).', en: '14 paid working days after one year with the same employer, and 18 days after five years. If the type of work meant you could not complete the year but you have more than five months, you get a share (6 to 12 days).' },
     },

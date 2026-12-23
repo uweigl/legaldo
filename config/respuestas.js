@@ -316,7 +316,7 @@ module.exports = {
   'que-es-una-sas-y-para-quien-es': { svc: 'sas' },
   // ley-488-08-mipymes
   'cuanto-cuesta-el-certificado-mipyme': { svc: 'certificacion-mipymes' },
-  'que-porcentaje-de-las-compras-del-estado-es-para-mipymes': { art: ['25'], svc: 'certificacion-mipymes' },
+  'que-porcentaje-de-las-compras-del-estado-es-para-mipymes': { svc: 'certificacion-mipymes' },
   'un-negocio-informal-puede-ser-mipyme': { svc: 'certificacion-mipymes' },
   // ley-489-08-arbitraje-comercial
   'necesito-abogado-para-un-arbitraje': { art: ['28'] },
@@ -402,7 +402,7 @@ module.exports = {
   // ley-307-04-pesca-y-acuicultura
   'necesito-licencia-para-pescar-en-republica-dominicana': { art: ['14'], svc: 'cumplimiento-ambiental' },
   'cuando-es-la-veda-de-la-langosta': { art: ['61'], svc: 'cumplimiento-ambiental' },
-  'se-puede-vender-lambi-pequeno': { art: ['58', '59'], svc: 'cumplimiento-ambiental' },
+  'cuando-es-la-veda-del-lambi': { art: ['58', '59'], svc: 'cumplimiento-ambiental' },
   'que-multa-hay-por-pescar-con-veneno-o-explosivos': { art: ['63'], svc: 'cumplimiento-ambiental' },
   'que-es-el-codopesca': { art: ['3'], svc: 'cumplimiento-ambiental' },
   // ley-136-03-codigo-de-ninos-ninas-y-adolescentes
@@ -428,7 +428,7 @@ module.exports = {
   'que-tiene-que-hacer-el-ayuntamiento-ante-los-desastres': { art: ['17'], svc: 'municipal' },
   'hay-ayuda-del-estado-despues-de-un-desastre': { art: ['20'], svc: 'responsabilidad-estado' },
   // ley-183-02-monetaria-y-financiera
-  'cuanto-dinero-garantiza-el-estado-si-un-banco-quiebra': { art: ['64'], svc: 'entidad-intervenida' },
+  'cuanto-dinero-me-garantizan-si-un-banco-quiebra': { art: ['64'], svc: 'entidad-intervenida' },
   'puede-la-dgii-ver-mi-cuenta-de-banco': { art: ['56'], svc: 'fiscalizacion-dgii' },
   'que-pasa-con-una-cuenta-que-nadie-usa': { art: ['56'], svc: 'cuenta-inactiva' },
   'hay-un-tope-para-los-intereses-de-un-prestamo-en-republica-dominicana': { svc: 'revision-prestamo' },
@@ -543,7 +543,7 @@ module.exports = {
   'cuales-son-los-requisitos-para-pensionarse-por-la-ley-379-81': { svc: 'pension-servidor-publico' },
   'la-ley-379-81-fue-derogada-por-la-ley-87-01': { svc: 'pension-servidor-publico' },
   'puedo-trabajar-en-el-estado-y-cobrar-la-pension-al-mismo-tiempo': { svc: 'pension-servidor-publico' },
-  'que-reciben-los-hijos-cuando-muere-un-pensionado-del-estado': { svc: 'pension-servidor-publico' },
+  'que-reciben-la-viuda-y-los-hijos-cuando-muere-un-pensionado-del-estado': { svc: 'pension-servidor-publico' },
   'la-pension-del-estado-paga-impuestos': { svc: 'pension-servidor-publico' },
   // ley-116-80-infotep
   'cuanto-es-el-aporte-al-infotep': { art: ['24'] },
@@ -622,7 +622,6 @@ module.exports = {
   'cuanto-tiempo-tengo-para-pedir-una-rectificacion-a-un-medio': { svc: 'rectificacion-medios' },
   // ley-6186-fomento-agricola
   'que-ley-rige-el-banco-agricola': { svc: null },
-  'por-que-se-depositan-los-alquileres-en-el-banco-agricola': { svc: 'registro-alquiler' },
   // ley-675-urbanizacion-y-ornato
   'cuantos-metros-hay-que-dejar-del-lindero-para-construir': { art: ['13'], svc: 'licencia-construccion' },
   'mi-vecino-puede-construir-pegado-a-mi-pared': { art: ['13'], svc: 'obra-vecina' },
