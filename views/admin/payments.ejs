@@ -37,7 +37,7 @@
       <% verify.forEach((c) => { row(c, money(c.plan.due, c.quote_currency),
            (c.plan.phase === 'balance' ? tr('Saldo', 'Balance') : what(c.plan.advance ? 'advance' : c.plan.split ? 'first' : 'full')) + ' · ' + tr('subido', 'uploaded') + ' ' + when(age(c.since))
            + (c.receipt ? ' · <a href="/portal/archivos/' + c.receipt.id + '" target="_blank" rel="noopener">' + tr('Abrir comprobante', 'Open receipt') + '</a>' : ''),
-           '<form method="post" action="/admin/casos/' + c.id + '/pago">' + csrfField + '<input type="hidden" name="back" value="cobros"><input type="hidden" name="part" value="' + (c.plan.phase === 'first' ? 'first' : 'balance') + '"><button class="btn btn-small" type="submit">✅ ' + tr('Confirmar pago', 'Confirm payment') + '</button></form>'); }) %>
+           '<form method="post" action="/admin/casos/' + c.id + '/pago" data-confirm="' + escapeAttr(tr('¿Confirmar que recibió ' + money(c.plan.due, c.quote_currency) + ' de ' + c.client_name + '? Se le avisa por correo.', 'Confirm you received ' + money(c.plan.due, c.quote_currency) + ' from ' + c.client_name + '? They are notified by email.')) + '">' + csrfField + '<input type="hidden" name="back" value="cobros"><input type="hidden" name="part" value="' + (c.plan.phase === 'first' ? 'first' : 'balance') + '"><button class="btn btn-small" type="submit">✅ ' + tr('Confirmar pago', 'Confirm payment') + '</button></form>'); }) %>
       <% consults.forEach((k) => { %>
       <li class="cb-row">
         <span class="cb-who"><strong><%= k.client_name %></strong><small><%= tr('Consulta', 'Consultation') %> · <%= fmtDateTime(k.starts_at) %></small></span>
@@ -74,6 +74,22 @@
       <% }) %>
     </ul>
     <p class="hint"><%= tr('La factura que suba se comparte en el caso, como cualquier documento de la firma, y el cliente recibe un aviso sin detalles.', 'The invoice you upload is shared on the case like any firm document, and the client gets a notice without details.') %></p>
+  </section>
+  <% } %>
+
+  <% if (refunds.length) { %>
+  <section class="panel cb-block" aria-labelledby="cb-d">
+    <h2 id="cb-d">💵 <%= tr('Consultas canceladas ya pagadas: devolver o acreditar', 'Cancelled consultations already paid: refund or credit') %> · <%= refunds.length %></h2>
+    <ul class="cb-list">
+      <% refunds.forEach((k) => { %>
+      <li class="cb-row">
+        <span class="cb-who"><strong><%= k.client_name %></strong><small><%= tr('Consulta', 'Consultation') %> · <%= fmtDateTime(k.starts_at) %></small></span>
+        <strong class="cb-amt"><%= money(consultPrice, 'DOP') %></strong>
+        <span class="cb-note"><%= tr('pago verificado', 'payment verified') %> <%= when(age(k.paid_at)) %></span>
+        <span class="cb-act"><a class="btn btn-small btn-ghost" href="/admin/consultas#k-<%= k.id %>"><%= tr('Ver en Consultas', 'See in Consultations') %></a></span>
+      </li>
+      <% }) %>
+    </ul>
   </section>
   <% } %>
 

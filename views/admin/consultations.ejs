@@ -18,8 +18,8 @@
     <div class="panel empty-state"><img class="illus" src="/img/ilustracion-portal.svg" alt="" width="480" height="320"><p><%= tr('Aún no hay solicitudes de consulta.', 'No consultation requests yet.') %></p></div>
   <% } %>
 
-  <% const card = (k, live) => { const wa = (k.client_phone || '').replace(/\D/g, ''); const passed = live && k.minutes < -30; const typed = retry.id === k.id ? retry.link : null; %>
-      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : 'muted' %>" id="k-<%= k.id %>">
+  <% const card = (k, live) => { const wa = waNumber(k.client_phone); const passed = live && k.minutes < -30; const typed = retry.id === k.id ? retry.link : null; %>
+      <li class="consult-card <%= live ? (k.status === 'requested' ? 'consult-new' : '') : k.owedBack ? '' : 'muted' %>" id="k-<%= k.id %>">
         <div class="consult-date"><span><%= fmtDay(k.day) %></span><strong><%= fmtTime(k.starts_at) %></strong><% if (live && until(k.minutes)) { %><em><%= until(k.minutes) %></em><% } else if (passed && k.day === today) { %><em><%= tr('ya pasó', 'time passed') %></em><% } %></div>
         <div class="consult-info">
           <p class="consult-when"><%= MODE_ICON[k.mode] || '📅' %> <%= modeLabel(k.mode) %> <span class="badge badge-<%= k.status %>"><%= consultStatus(k.status) %></span></p>
@@ -31,7 +31,7 @@
           </p><% } %>
           <p class="pre"><%= k.topic %></p>
           <p class="actions"><a class="btn btn-ghost btn-small" href="mailto:<%= k.client_email %>">✉️ <%= tr('Correo', 'Email') %></a>
-            <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
+            <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp</a><% } %>
             <% if (k.mode === 'phone' && k.client_phone) { %><a class="btn btn-ghost btn-small" href="tel:<%= k.client_phone.replace(/[^\d+]/g, '') %>">📞 <%= k.client_phone %></a><% } %>
             <% if (live && k.status === 'confirmed' && k.meeting_link) { %><a class="btn btn-small" href="<%= k.meeting_link %>" target="_blank" rel="noopener noreferrer">🎥 <%= tr('Entrar a la reunión', 'Join the meeting') %></a><% } else if (live && k.status === 'confirmed' && k.mode === 'video') { %><a class="btn btn-small" href="/sala/consulta/<%= k.id %>">📹 <%= tr('Entrar a la sala de video', 'Join the video room') %></a><% } %></p>
         </div>
@@ -64,6 +64,19 @@
             <button class="btn btn-ghost btn-danger" name="action" value="cancel" type="submit" formnovalidate data-confirm="<%= tr('¿Cancelar esta consulta con ' + k.client_name + '? Se le avisa por correo, el horario queda libre y no se puede reabrir.', 'Cancel this consultation with ' + k.client_name + '? They are notified by email, the time becomes free and it cannot be reopened.') %>"><%= tr('Cancelar consulta y avisar', 'Cancel consultation and notify') %></button>
           </div>
         </form>
+        <% } else if (k.owedBack) { %>
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="stack consult-actions">
+          <%- csrfField %>
+          <p><strong>💵 <%= tr('Pagada', 'Paid') %> <%= money(firm.consultation.dop, 'DOP') %>: <%= tr('devolver o acreditar', 'refund or credit') %></strong></p>
+          <p class="hint"><%= tr('Pago verificado el', 'Payment verified on') %> <%= fmtDate(k.paid_at) %>. <%= tr('Márquela cuando el dinero esté devuelto o acreditado. No se envía nada al cliente.', 'Mark it once the money is refunded or credited. Nothing is sent to the client.') %></p>
+          <button class="btn" name="action" value="refund_done" type="submit">✓ <%= tr('Resuelto', 'Settled') %></button>
+        </form>
+        <% } else if (k.refund_done_at) { %>
+        <form method="post" action="/admin/consultas/<%= k.id %>" class="consult-actions">
+          <%- csrfField %>
+          <p class="hint">✓ <%= tr('Pago devuelto o acreditado', 'Payment refunded or credited') %> · <%= fmtDate(k.refund_done_at) %></p>
+          <button class="link" name="action" value="refund_undo" type="submit"><%= tr('Lo marqué por error', 'Marked by mistake') %></button>
+        </form>
         <% } else if (k.status === 'done') { %>
         <form method="post" action="/admin/consultas/<%= k.id %>" class="consult-actions">
           <%- csrfField %>
@@ -92,6 +105,12 @@
     <ul class="consult-list"><% groups.upcoming.forEach((k) => card(k, true)) %></ul>
   <% } else { %><p class="panel ux6-none"><%= tr('Nada más en agenda por ahora.', 'Nothing else scheduled for now.') %></p><% } %>
 
+  <% if (groups.refund.length) { %>
+  <h2 id="devolver"><%= tr('Devolver o acreditar', 'Refund or credit') %> <span class="count"><%= groups.refund.length %></span></h2>
+  <p class="hint"><%= tr('Consultas que se cancelaron después de verificar el pago.', 'Consultations cancelled after the payment was verified.') %></p>
+  <ul class="consult-list"><% groups.refund.forEach((k) => card(k, false)) %></ul>
+  <% } %>
+
   <% if (groups.past.length) { %>
   <details class="ux6-past">
     <summary><%= tr('Anteriores', 'Past') %> <span class="count"><%= groups.past.length %></span></summary>
@@ -103,8 +122,9 @@
   <p class="ux6-tz c6-tz">🕓 <%= tr('Todas las horas son de Santo Domingo (hora dominicana). Cada cliente ve además la hora de su propio dispositivo al reservar.', 'All times are Santo Domingo time (Dominican time). Each client also sees their own device’s time when booking.') %></p>
 
   <details class="panel c6-panel-fold" id="disponibilidad">
-    <summary><span aria-hidden="true">🏖️</span> <%= tr('Días no disponibles', 'Days off') %> <span class="count"><%= blocked.length %></span></summary>
+    <summary><span aria-hidden="true">🏖️</span> <%= tr('Días no disponibles', 'Days off') %> <span class="count"><%= blocked.length + official.length %></span></summary>
     <p class="hint"><%= tr('En estas fechas no se ofrecen horarios de consulta (feriados, audiencias, vacaciones). El horario habitual es de lunes a viernes, 9:00 a. m. a 5:00 p. m., hora dominicana. Bloquear un día no cancela las consultas que ya estén reservadas.', 'No consultation times are offered on these dates (holidays, hearings, vacation). Regular hours are Monday to Friday, 9:00 am to 5:00 pm, Dominican time. Blocking a day does not cancel consultations already booked.') %></p>
+    <% if (official.length) { %><p class="hint"><strong><%= tr('Feriados oficiales, ya bloqueados', 'Public holidays, already blocked') %>:</strong> <%= official.map((d) => fmtDay(d) + ' ' + d.slice(0, 4)).join(' · ') %></p><% } %>
     <% if (blocked.length) { %>
       <ul class="doc-list">
         <% blocked.forEach((b) => { %>

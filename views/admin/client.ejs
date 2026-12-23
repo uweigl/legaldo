@@ -1,5 +1,5 @@
 <%- include('../partials/top') %>
-<% const wa = (u.phone || '').replace(/\D/g, '');
+<% const wa = waNumber(u.phone);
    const cl = ['en', 'de'].includes(u.lang) ? u.lang : 'es';
    const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[cl] || tr('español', 'Spanish');
    const prefName = { whatsapp: 'WhatsApp', email: tr('correo', 'email'), portal: tr('mensajes en la Oficina Digital', 'Digital Office messages') }[u.contact_pref];
@@ -130,7 +130,7 @@
       <section class="panel cl-contact">
         <h2><%= tr('Contacto', 'Contact') %></h2>
         <p><a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>">✉️ <%= u.email %></a></p>
-        <% if (wa.length >= 10) { %><p><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= u.phone %></a></p><% } %>
+        <% if (wa) { %><p><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= u.phone %></a></p><% } %>
         <% if (u.phone) { %><p><a class="btn btn-ghost btn-small" href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>">📞 <%= u.phone %></a></p><% } %>
         <% if (authorized.length) { %>
           <h3><%= tr('Con quién podemos hablar', 'Who we may talk to') %></h3>
@@ -171,13 +171,13 @@
         <p class="hint"><%= tr('De los navegadores donde ingresó a su cuenta. El detalle se borra a los 90 días.', 'From the browsers where they signed in. The detail is deleted after 90 days.') %></p>
         <details class="fold"><summary><%= tr('Borrar su historial de visitas', 'Delete their visit history') %></summary>
           <p class="hint"><%= tr('Si el cliente lo pide (Ley 172-13). Borra sus visitas y el resumen de cómo llegó; no se puede deshacer.', 'If the client asks (Law 172-13). Deletes their visits and the summary of how they arrived; it cannot be undone.') %></p>
-          <form method="post" action="/admin/clientes/<%= u.id %>/historial-visitas/borrar"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Borrar el historial', 'Delete the history') %></button></form>
+          <form method="post" action="/admin/clientes/<%= u.id %>/historial-visitas/borrar" data-confirm="<%= tr('¿Borrar el historial de visitas de ' + u.name + '? No se puede deshacer.', 'Delete the visit history of ' + u.name + '? It cannot be undone.') %>"><%- csrfField %><button class="btn btn-ghost btn-small" type="submit"><%= tr('Borrar el historial', 'Delete the history') %></button></form>
         </details>
       </section>
       <% } %>
       <section class="panel" id="nota">
         <h2>🔒 <%= tr('Nota sobre el cliente', 'Note about the client') %></h2>
-        <form method="post" action="/admin/clientes/<%= u.id %>/notas" class="stack">
+        <form method="post" action="/admin/clientes/<%= u.id %>/notas" class="stack" data-ask-unsaved>
           <%- csrfField %>
           <label for="cl-note" class="hint"><%= tr('Solo la ve la firma. El cliente nunca la ve.', 'Only the firm sees it. The client never does.') %></label>
           <textarea id="cl-note" name="note" rows="5" maxlength="5000" placeholder="<%= tr('Ej.: prefiere llamadas por la tarde; su hermana le ayuda con los papeles.', 'E.g.: prefers calls in the afternoon; their sister helps with the papers.') %>"><%= u.firm_note || '' %></textarea>

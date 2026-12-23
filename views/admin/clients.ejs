@@ -2,19 +2,20 @@
 <section class="wrap section ux5 ux5-clients">
   <p class="eyebrow"><%= tr('Despacho', 'Firm office') %></p>
   <h1>👥 <%= tr('Clientes', 'Clients') %> <span class="count"><%= total %></span></h1>
-  <details class="fold cl-new" id="nuevo">
+  <% const nc = newClient || {}; %>
+  <details class="fold cl-new" id="nuevo"<%= newClient ? ' open' : '' %>>
     <summary><%= tr('＋ Nuevo cliente (llamó o vino a la oficina)', '＋ New client (called or came to the office)') %></summary>
     <form method="post" action="/admin/clientes/nuevo" class="stack">
       <%- csrfField %>
-      <label><%= tr('Nombre completo', 'Full name') %><input name="name" required minlength="3" maxlength="120" autocomplete="off"></label>
-      <label><%= tr('Correo (con él entra a su Oficina Digital)', 'Email (they sign in with it)') %><input name="email" type="email" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <label><%= tr('Teléfono', 'Phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="phone" type="tel" maxlength="40" autocomplete="off"></label>
-      <label><%= tr('País donde vive', 'Country of residence') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="country" maxlength="80" autocomplete="off"></label>
+      <label><%= tr('Nombre completo', 'Full name') %><input name="name" value="<%= nc.name || '' %>" required minlength="3" maxlength="120" autocomplete="off"></label>
+      <label><%= tr('Correo (con él entra a su Oficina Digital)', 'Email (they sign in with it)') %><input name="email" type="email" value="<%= nc.email || '' %>" required maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label><%= tr('Teléfono', 'Phone') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="phone" type="tel" value="<%= nc.phone || '' %>" maxlength="40" autocomplete="off"></label>
+      <label><%= tr('País donde vive', 'Country of residence') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span><input name="country" value="<%= nc.country || '' %>" maxlength="80" autocomplete="off"></label>
       <label><%= tr('Idioma de sus correos', 'Language of their emails') %>
-        <select name="lang"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+        <select name="lang"><% [['es', 'Español'], ['en', 'English'], ['de', 'Deutsch']].forEach(([v, n]) => { %><option value="<%= v %>"<%= nc.lang === v ? ' selected' : '' %>><%= n %></option><% }) %></select></label>
       <label><%= tr('Su primer caso', 'Their first case') %> <span class="optional"><%= tr('(opcional)', '(optional)') %></span>
-        <%- include('../partials/service-select', { id: 'nc-svc', selected: '', optional: true }) %></label>
-      <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %> <span class="optional"><%= tr('(si eligió un servicio)', '(if you chose a service)') %></span><textarea name="description" rows="3" maxlength="4000"></textarea></label>
+        <%- include('../partials/service-select', { id: 'nc-svc', selected: nc.service_id || '', optional: true }) %></label>
+      <label><%= tr('Lo que necesita, en sus palabras', 'What they need, in their words') %> <span class="optional"><%= tr('(si eligió un servicio)', '(if you chose a service)') %></span><textarea name="description" rows="3" minlength="10" maxlength="4000" data-needed-with="nc-svc"><%= nc.description || '' %></textarea></label>
       <p class="hint"><%= tr('Recibe un correo con un enlace (7 días) para entrar, aceptar la política de privacidad y los términos y, si quiere, elegir una contraseña. Usted queda como su abogado o abogada. El caso, si lo abre, tiene el precio publicado del servicio.', 'They get an email with a link (7 days) to sign in, accept the privacy policy and terms and, if they like, choose a password. You become their lawyer. The case, if you open one, has the service’s published price.') %></p>
       <div><button class="btn btn-small" type="submit"><%= tr('Crear la cuenta y enviar el enlace', 'Create the account and send the link') %></button></div>
     </form>
@@ -39,14 +40,14 @@
 
   <div id="ux5-results" data-ux5-results>
     <p class="ux5-summary" role="status" aria-live="polite">
-      <strong><%= rows.length %></strong> <%= rows.length === 1 ? tr('cliente', 'client') : tr('clientes', 'clients') %><% if (rows.length !== total) { %> <%= tr('de', 'of') %> <%= total %><% } %>
+      <strong><%= found %></strong> <%= found === 1 ? tr('cliente', 'client') : tr('clientes', 'clients') %><% if (found !== total) { %> <%= tr('de', 'of') %> <%= total %><% } %>
       <% if (q) { %><a class="ux5-chip" href="/admin/clientes" aria-label="<%= tr('Quitar la búsqueda', 'Remove the search') %>">«<%= q %>» <b aria-hidden="true">✕</b></a><% } %>
     </p>
     <% if (!rows.length) { %>
       <div class="panel empty-state"><p><%= tr('Ningún cliente coincide con «' + q + '».', 'No client matches “' + q + '”.') %></p><p><a class="btn btn-ghost" href="/admin/clientes"><%= tr('Ver todos los clientes', 'See all clients') %></a></p></div>
     <% } %>
     <ul class="ux5-clientlist">
-      <% rows.forEach((u) => { const wa = (u.phone || '').replace(/\D/g, ''); const shown = u.open.slice(0, 3); %>
+      <% rows.forEach((u) => { const wa = waNumber(u.phone); const shown = u.open.slice(0, 3); %>
         <li class="ux5-client<%= u.mine ? ' ux5-client-me' : '' %>">
           <div class="ux5-client-head">
             <span class="avatar avatar-<%= u.id % 4 %>" aria-hidden="true"><%= (u.name || '?').trim()[0].toUpperCase() %></span>
@@ -74,7 +75,7 @@
           <p class="ux5-client-actions">
             <a class="btn btn-small" href="/admin/clientes/<%= u.id %>">👤 <%= tr('Ficha del cliente', 'Client page') %></a>
             <% if (u.n_cases) { %><a class="btn btn-ghost btn-small" href="/admin/casos?ver=todos&amp;q=<%= encodeURIComponent(u.email) %>">🗂️ <%= u.n_cases === 1 ? tr('Ver su caso', 'See their case') : tr('Ver sus ' + u.n_cases + ' casos', 'See their ' + u.n_cases + ' cases') %></a><% } %>
-            <% if (wa.length >= 10) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener" aria-label="WhatsApp: <%= u.phone %>">💬 WhatsApp</a><% } %>
+            <% if (wa) { %><a class="btn btn-ghost btn-small" href="https://wa.me/<%= wa %>" rel="noopener" aria-label="WhatsApp: <%= u.phone %>">💬 WhatsApp</a><% } %>
             <a class="btn btn-ghost btn-small" href="mailto:<%= u.email %>" aria-label="<%= tr('Enviar correo a', 'Email') %> <%= u.email %>">✉️ <%= tr('Correo', 'Email') %></a>
           </p>
           <p class="ux5-client-contact"><span><%= u.email %></span><% if (u.phone) { %> · <a href="tel:<%= u.phone.replace(/[^\d+]/g, '') %>"><%= u.phone %></a><% } %></p>
@@ -82,6 +83,7 @@
         </li>
       <% }) %>
     </ul>
+    <% if (found > rows.length) { %><p class="ux5-morelink"><a class="btn btn-ghost btn-large" href="<%= more %>" data-ux5-swap><%= tr('Mostrar más', 'Show more') %> (<%= tr('faltan', 'remaining') %> <%= found - rows.length %>)</a></p><% } %>
   </div>
   <% } %>
 </section>

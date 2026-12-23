@@ -39,6 +39,11 @@ function adminEmail() {
   const a = get(`SELECT email FROM users WHERE role = 'admin' ORDER BY id LIMIT 1`);
   return a ? a.email : firm.email;
 }
+// Who at the firm gets the notice: the lawyer of this case (or of this client), else the firm's first lawyer.
+function lawyerEmail(x) {
+  const l = x && x.lawyer_id && get(`SELECT email FROM users WHERE id = ? AND role = 'admin' AND closed_at IS NULL`, x.lawyer_id);
+  return l ? l.email : adminEmail();
+}
 
 function createCase(user, serviceId, description, companyId = null, { notifyClient = true } = {}) {
   const t = now();
@@ -58,7 +63,7 @@ function createCase(user, serviceId, description, companyId = null, { notifyClie
   if (lawyerId) run('UPDATE cases SET lawyer_id = ? WHERE id = ?', lawyerId, id);
   addEvent(id, 'created');
   applyPrice(id, services.allById[serviceId]);
-  notify(adminEmail(), 'new_case', { ref, name: user.name, caseId: id });
+  notify(lawyerEmail({ lawyer_id: lawyerId }), 'new_case', { ref, name: user.name, caseId: id });
   if (user.email && notifyClient) notify(user.email, 'case_received', { ref, caseId: id });   // several at once: one email
   return id;
 }
@@ -109,10 +114,24 @@ function checklist(c) {
 }
 const hasSlot = (c, i) => Number.isInteger(i) && checklist(c).some((x) => x.i === i);
 
-function addEvent(caseId, kind, { status = null, body = null } = {}) {
+// auto: the site wrote it, not a lawyer (see case_events.auto in src/db.js)
+function addEvent(caseId, kind, { status = null, body = null, auto = false } = {}) {
   const t = now();
-  run('INSERT INTO case_events (case_id, kind, status, body, created_at) VALUES (?,?,?,?,?)', caseId, kind, status, body, t);
+  run('INSERT INTO case_events (case_id, kind, status, body, created_at, auto) VALUES (?,?,?,?,?,?)', caseId, kind, status, body, t, auto ? 1 : null);
   run('UPDATE cases SET updated_at = ? WHERE id = ?', t, caseId);
+}
+
+// "Esperando al cliente" ends by itself once the client delivered what was asked: the case is paid, the whole document
+// list is in, and a document arrived after the request. A question the client must answer in writing stays with the lawyer.
+function settleRequest(caseId) {
+  const c = loadCase(caseId);
+  if (!c || c.status !== 'waiting_client' || c.payment_status !== 'paid') return false;
+  const list = checklist(c), asked = c.events.find((e) => e.kind === 'status' && e.status === 'waiting_client');
+  if (!list.length || list.some((x) => !x.files.length)) return false;
+  if (asked && !list.some((x) => x.files.some((f) => f.created_at >= asked.created_at))) return false;
+  run(`UPDATE cases SET status = 'in_progress' WHERE id = ? AND status = 'waiting_client'`, c.id);
+  addEvent(c.id, 'status', { status: 'in_progress', auto: true });
+  return true;
 }
 
 function loadCase(id) {
@@ -151,7 +170,7 @@ function addMessage(c, author, body) {
   const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at) VALUES (?,?,?,?)', c.id, author.id, text, now());
   const col = author.role === 'admin' ? 'unread_client' : 'unread_admin';
   run(`UPDATE cases SET ${col} = ${col} + 1, updated_at = ? WHERE id = ?`, now(), c.id);
-  notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
+  notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
   return id || true;
 }
 
@@ -163,7 +182,7 @@ function addVoice(c, author, file, seconds) {
   const doc = get('SELECT id FROM documents WHERE case_id = ? AND stored_name = ?', c.id, file.filename);
   const { id } = run('INSERT INTO messages (case_id, author_id, body, created_at, doc_id) VALUES (?,?,?,?,?)', c.id, author.id, `🎤 ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, now(), doc.id);
   // addDocument counted one unread item already; the note is one message, not two.
-  notify(author.role === 'admin' ? c.client_email : adminEmail(), 'new_message', { ref: c.ref, caseId: c.id });
+  notify(author.role === 'admin' ? c.client_email : lawyerEmail(c), 'new_message', { ref: c.ref, caseId: c.id });
   return id;
 }
 const isVoiceFile = (file) => Boolean(file) && VOICE_EXT.has(path.extname(file.originalname).toLowerCase());
@@ -185,7 +204,10 @@ function addDocument(c, uploader, file, label = null, signRequested = false) {
     // Fingerprint of the exact file, so a signature can be tied to its content.
     crypto.createHash('sha256').update(fs.readFileSync(file.path)).digest('hex')
   );
-  if (uploader.role !== 'admin') run('UPDATE cases SET unread_admin = unread_admin + 1, updated_at = ? WHERE id = ?', now(), c.id);
+  if (uploader.role !== 'admin') {
+    run('UPDATE cases SET unread_admin = unread_admin + 1, updated_at = ? WHERE id = ?', now(), c.id);
+    if (/^req:/.test(label || '')) settleRequest(c.id);
+  }
   else run('UPDATE cases SET unread_client = unread_client + 1, updated_at = ? WHERE id = ?', now(), c.id);
 }
 
@@ -238,4 +260,4 @@ function threadJson(req, res) {
   res.set('Cache-Control', 'no-store').json({ messages, seen: rc && { id: rc.id, seen: rc.seen, when: rc.at ? res.locals.fmtDateTime(rc.at) : '' }, rev: [c.status, c.payment_status, c.quote_amount, c.quote_accepted_at, docs.n, docs.s].join('|') });
 }
 
-module.exports = { changeService, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail };
+module.exports = { changeService, checklist, hasSlot, EXTRA_SLOT, leoText, receipt, markSeen, threadJson, receiveFile, discardFile, createCase, addEvent, loadCase, addMessage, addDocument, addVoice, isVoiceFile, VOICE_MAX_SECONDS, markRead, MAX_FILE_MB, adminEmail, lawyerEmail, settleRequest };

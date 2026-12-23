@@ -48,7 +48,7 @@ function cardFor(user) {
     email: (l.law_email || '').trim() || null,
     phone: phone || null,
     tel: digits ? (phone.trim().startsWith('+') ? '+' : '') + digits : null,
-    whatsapp: digits.length >= 10 ? digits.length === 10 ? '1' + digits : digits : null,
+    whatsapp: require('./format').waNumber(phone),
     // "Fuera de la oficina hasta": shown until that day, inclusive
     awayUntil: l.away_until && l.away_until >= require('./slots').todayDR() ? l.away_until : null,
   };
