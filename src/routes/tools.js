@@ -267,9 +267,9 @@ r.get('/glosario', (req, res) => res.render('glossary', { title: tr(res)('Glosar
 // Real photos are optional: drop abogada.jpg and oficina.jpg (or .webp/.png) into public/img.
 const photo = (name) => ['jpg', 'webp', 'png'].map((e) => `${name}.${e}`).find((f) => fs.existsSync(path.join(__dirname, '../../public/img', f)));
 const photos = () => ({ lawyer: photo('abogada') && `/img/${photo('abogada')}`, office: photo('oficina') && `/img/${photo('oficina')}` });
-r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la firma', 'About the firm'), photos: photos() }));
-r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality') }));
-r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact') }));
+r.get('/nosotros', (req, res) => res.render('about', { title: tr(res)('Sobre la firma', 'About the firm', 'Über die Kanzlei'), photos: photos() }));
+r.get('/seguridad', (req, res) => res.render('security', { title: tr(res)('Seguridad y confidencialidad', 'Security and confidentiality', 'Sicherheit und Vertraulichkeit') }));
+r.get('/contacto', (req, res) => res.render('contact', { title: tr(res)('Contacto', 'Contact', 'Kontakt') }));
 
 const paths = ['/herramientas', ...T.questionPages().filter((x) => x.index).map((x) => x.path), ...T.catalog.filter((t) => t.id !== 'tipo-de-empresa').map((t) => `/herramientas/${t.id}`), '/guias', ...guides.map((x) => `/guias/${x.id}`), '/contacto', '/glosario', '/nosotros', '/seguridad'];
 module.exports = { router: r, paths };
