@@ -29,7 +29,7 @@
   <% if (p.agenda.length) { %>
     <ol class="plan-agenda" aria-label="<%= tr('Agenda de hoy', 'Today’s agenda') %>">
       <% p.agenda.forEach((t) => { %>
-        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="plan-ok">✓</span><% } %></a></li>
+        <li class="<%= t.past ? 'is-past' : '' %>"><a href="<%= go(t) %>"><time><%= t.time || tr('Hoy', 'Today') %></time> <span aria-hidden="true"><%= t.icon %></span> <span><%= L(t.title) %><% if (t.who) { %> · <%= t.who %><% } %></span><% if (t.past) { %> <span class="hint"><%= tr('ya pasó', 'time passed') %></span><% } %></a></li>
       <% }) %>
     </ol>
   <% } %>

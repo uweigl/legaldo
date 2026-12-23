@@ -102,7 +102,7 @@ r.post('/consultas/:id/reprogramar', (req, res) => {
     return back('Ese horario acaba de ser reservado. Elija otro; su consulta actual sigue en pie.', 'That time was just taken. Choose another; your current consultation still stands.', 'Diese Uhrzeit wurde gerade vergeben. Wählen Sie eine andere; Ihr aktueller Termin bleibt bestehen.');
   }
   if (mode !== 'video' && phone !== (req.user.phone || '')) run('UPDATE users SET phone = ? WHERE id = ?', phone, req.user.id);
-  notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
   const when = (lang) => new Intl.DateTimeFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(slot));
   res.flash('ok', `Consulta cambiada: ${when('es')} (hora de Santo Domingo), ${MODES[mode].es}. El abogado confirma el nuevo horario y usted recibe un correo.`, `Consultation moved: ${when('en')} (Santo Domingo time), ${MODES[mode].en}. The lawyer confirms the new time and you get an email.`);
   res.redirect('/portal');

@@ -30,7 +30,7 @@ function tick(at = new Date()) {
     for (const l of team) {
       if (get('SELECT 1 AS x FROM lawyer_days WHERE user_id = ? AND day = ?', l.id, today)) continue;
       run('INSERT INTO lawyer_days (user_id, day, mailed_at) VALUES (?,?,?)', l.id, today, now());
-      const p = work.planFor({ ...office.leoInput(l.id), today });
+      const p = work.planFor({ ...office.leoInput(l.id), today, nowHM: hm(at.toISOString()) });
       const n = p.main.length + p.agenda.length;
       if (n) { notify(l.email, 'daily_plan', { n, mins: p.minutes, path: '/admin#plan' }); sent.plans++; }
     }

@@ -52,7 +52,7 @@ function stepOf(c) {
   if (require('../pay').owes(c)) return 'payment';
   if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (c.payment_status === 'reported') return 'pay';
-  if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id)) return 'reply';
+  if (c.waits_reply) return 'reply';
   if (!c.quote_amount) return 'price';
   if (!c.quote_accepted_at) return 'hire';
   if (c.payment_status === 'none' && !c.docs_missing) return 'payment';
@@ -69,7 +69,7 @@ function newsOf(c, step) {
   if (c.last_event === 'accepted') return 'accepted';
   if (c.last_event === 'signed') return 'signed';
   if (c.last_client_doc && c.last_client_doc >= (c.last_event_at || '')) return 'upload';
-  if (c.last_msg_role && c.last_msg_role !== 'admin') return 'message';
+  if (c.waits_reply) return 'message';
   return step === 'price' ? null : 'other';
 }
 
@@ -99,7 +99,7 @@ function loadCases() {
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
             MAX(COALESCE((SELECT MAX(m.created_at) FROM messages m JOIN users um ON um.id = m.author_id WHERE m.case_id = c.id AND um.role = 'admin'), ''),
-                COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared')), '')) AS last_firm_at
+                COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared') AND e.auto IS NULL), '')) AS last_firm_at
        FROM cases c JOIN users u ON u.id = c.user_id`
   );
   for (const c of rows) {
@@ -108,7 +108,10 @@ function loadCases() {
     c.area = s ? s.area : '';
     c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) + (c.extra_n || 0) - c.req_done);
     // When the case became ready for the firm's work: paid, and the last listed document in.
-    c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.updated_at;
+    c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.quote_accepted_at || c.created_at;
+    // The last word is the client's and nobody marked it "No necesita respuesta": the same rule as Mensajes (src/inbox.js).
+    // Opening the case is not an answer.
+    c.waits_reply = Boolean(c.last_msg_role) && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id);
     c.step = stepOf(c);
     c.news = newsOf(c, c.step);
     Object.assign(c, { turn: STEPS[c.step].turn, pri: STEPS[c.step].pri });
@@ -132,7 +135,7 @@ function viewHelpers(res) {
     svcName: (c) => (c.service ? L(c.service.name) : c.service_id),
     areaIcon: (c) => `/img/area-${c.area || 'contratos'}.svg`,
     // The step in words, with the amount when the step is about money.
-    stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && c.quote_amount ? ' · ' + money(c.quote_amount, c.quote_currency) : '')
+    stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && require('../pay').plan(c).due ? ' · ' + money(require('../pay').plan(c).due, c.quote_currency) : '')
       + (c.step === 'docs' ? ` (${c.docs_missing})` : ''),
     turnText: (c) => (c.turn === 'me' ? tr('Le toca a usted', 'Your turn') : c.turn === 'client' ? tr('Le toca al cliente', 'Client’s turn') : c.turn === 'out' ? tr('En trámite', 'Filed outside') : tr('Terminado', 'Finished')),
   };
@@ -267,9 +270,14 @@ function leoInput(userId, cases = loadCases()) {
   const today = todayDR();
   return {
     userId, today, cases,
+    nowHM: new Date(Date.now() + firm.utcOffsetHours * 3600e3).toISOString().slice(11, 16),
     blocked: new Set(all('SELECT date FROM blocked_days').map((x) => x.date)),
     consultations: all(`SELECT k.*, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id
-      WHERE k.status IN ('requested','confirmed') AND k.starts_at > ?`, new Date(Date.now() - 2 * 864e5).toISOString()),
+      WHERE k.status IN ('requested','confirmed')`),
+    // Hearings, signings and the other dates noted on the cases (src/case-dates.js)
+    dates: all(`SELECT d.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
+      WHERE d.cancelled_at IS NULL`),
+    invoices: require('../billing').open(),
     reminders: all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r
       LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id WHERE r.user_id = ? AND r.done_at IS NULL`, userId),
     renewals: require('../renewals').open(),
@@ -283,11 +291,9 @@ function leoInput(userId, cases = loadCases()) {
 function todayPlan(userId, cases) {
   const input = leoInput(userId, cases);
   const plan = work.planFor(input);
-  const nowHM = new Date(Date.now() + firm.utcOffsetHours * 3600e3).toISOString().slice(11, 16);
-  const endOf = (t) => { const [h, m] = t.time.split(':').map(Number); const e = h * 60 + m + t.mins; return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
-  for (const t of plan.agenda) t.past = endOf(t) <= nowHM;
-  const live = [...plan.agenda.filter((t) => !t.past), ...plan.main];
-  const allKeys = new Set([...plan.agenda.filter((t) => !t.past), ...plan.main, ...plan.extra].map((t) => t.key));
+  // A case's own date (a hearing) is on the agenda, but it is not a task to tick off.
+  const live = [...plan.agenda.filter((t) => t.kind !== 'case_date'), ...plan.main];
+  const allKeys = new Set([...live, ...plan.extra].map((t) => t.key));
   const rows = all('SELECT * FROM day_tasks WHERE user_id = ? AND day = ?', userId, plan.today);
   const have = new Map(rows.map((x) => [x.key, x]));
   const stamp = now();
@@ -427,15 +433,6 @@ r.get('/agenda', (req, res) => {
   for (const x of all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id
       WHERE r.user_id = ? AND r.done_at IS NOT NULL AND r.due_on BETWEEN ? AND ?`, req.user.id, grid[0], grid[grid.length - 1])) {
     (days[x.due_on] = days[x.due_on] || []).push({ key: 'rem:' + x.id, kind: 'rem', icon: '✅', title: { es: x.text, en: x.text }, who: x.case_ref ? `${x.client_name} · ${x.case_ref}` : '', time: x.at_time, reminderId: x.id, done: true, href: x.case_id ? '/admin/casos/' + x.case_id : '' });
-  }
-  // Dates the firm set for clients (hearings, signings…) on this lawyer's cases and the shared ones.
-  const KD = require('../case-dates').KINDS;
-  for (const x of all(`SELECT d.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
-      WHERE d.cancelled_at IS NULL AND d.on_date BETWEEN ? AND ?`, grid[0], grid[grid.length - 1])) {
-    if (x.lawyer_id && x.lawyer_id !== req.user.id) continue;
-    const k = KD[x.kind] || KD.otro;
-    (days[x.on_date] = days[x.on_date] || []).push({ key: 'date:' + x.id, kind: 'date', icon: k.icon, timed: true, title: { es: k.es + (x.title ? ' · ' + x.title : ''), en: k.en + (x.title ? ' · ' + x.title : '') },
-      who: `${x.client_name} · ${x.ref}${x.place ? ' · ' + x.place : ''}`, time: x.at_time, href: `/admin/casos/${x.case_id}#fechas` });
   }
   for (const d of Object.keys(days)) days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99'));
   const blocked = Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || '']));
@@ -728,7 +725,7 @@ r.post('/mensajes/:id/resuelto', (req, res, next) => {
   const last = get('SELECT MAX(id) AS id FROM messages WHERE case_id = ?', c.id).id;
   if (last) run('UPDATE cases SET msg_settled_id = ? WHERE id = ?', last, c.id);
   res.flash('ok', 'Listo: esta conversación ya no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'Done: this conversation no longer waits for a reply. If the client writes again, it shows up again.');
-  res.redirect('/admin/mensajes');
+  res.redirect(req.body.back === 'caso' ? '/admin/casos/' + c.id : '/admin/mensajes');
 });
 
 // ---------- video check ----------

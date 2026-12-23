@@ -68,7 +68,7 @@ function nextAction(c, checklist) {
   if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.deal ? b('El cliente tiene las instrucciones para pagar el saldo de sus honorarios.', 'The client has the instructions to pay the balance of the fee.') : pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
   if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
-  if (c.unread_admin && c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin' && !(c.msg_settled_id >= c.messages[c.messages.length - 1].id)) return act('💬', b('Responda al cliente', 'Reply to the client'), b('Hay un mensaje nuevo esperando su respuesta.', 'A new message is waiting for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply'));
+  if (c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin' && !(c.msg_settled_id >= c.messages[c.messages.length - 1].id)) return Object.assign(act('💬', b('Responda al cliente', 'Reply to the client'), b('El último mensaje es del cliente y espera su respuesta.', 'The last message is the client’s and waits for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply')), { settle: true });
   if (!c.quote_amount) return act('🧮', b('Envíe los honorarios', 'Send the fee'), b('Este servicio cobra un porcentaje publicado. Calcule el monto y envíeselo al cliente; él lo espera.', 'This service charges a published percentage. Work out the amount and send it to the client; they are waiting.'), '#honorarios', b('Poner precio', 'Set the price'));
   if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su Oficina Digital. Puede escribirle si tarda.', 'They can see the price in their Digital Office. You can message them if it takes long.'));
   if (c.payment_status === 'none') return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
@@ -284,7 +284,8 @@ r.post('/casos/:id/pago', anyCase, (req, res) => {
       c.id
     );
     cases.addEvent(c.id, 'paid');
-    if (c.status === 'quoted') cases.addEvent(c.id, 'status', { status: 'in_progress' });
+    if (c.status === 'quoted') cases.addEvent(c.id, 'status', { status: 'in_progress', auto: true });
+    else cases.settleRequest(c.id);   // the documents asked for were already in
     notify(c.client_email, 'payment_confirmed', { ref: c.ref, caseId: c.id });
     if (req.body.back === 'cobros') res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo en el caso.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it on the case.');
     else res.flash('ok', 'Pago confirmado. Se avisó al cliente por correo. Si fue un error, puede deshacerlo aquí mismo.', 'Payment confirmed. The client was notified by email. If it was a mistake, you can undo it right here.');

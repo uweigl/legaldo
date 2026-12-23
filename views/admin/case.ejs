@@ -51,6 +51,7 @@
       <p><%= L(next.text) %></p>
     </div>
     <% if (next.href) { %><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>
+    <% if (next.settle) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><input type="hidden" name="back" value="caso"><button class="link" type="submit" data-tip="<%= tr('Para un «gracias» o algo que no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'For a “thank you” or anything that expects no answer. If the client writes again, it shows up again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
   </section>
   <% } %>
 
@@ -339,7 +340,7 @@
           <p class="hint">👁 <%= c.quote_accepted_at && c.payment_status === 'paid'
             ? tr(firstName + ' lo verá arriba en su Oficina Digital como «Su abogado le pide: …» y recibe un correo sin detalles.', firstName + ' will see it at the top of their Digital Office as “Your lawyer asks: …” and gets an email with no details.')
             : tr(firstName + ' lo verá en el historial de su caso y recibe un correo sin detalles. Como aún no ha ' + (c.quote_accepted_at ? 'pagado' : 'contratado') + ', su Oficina Digital le sigue mostrando primero ese paso.', firstName + ' will see it in their case history and gets an email with no details. As they have not ' + (c.quote_accepted_at ? 'paid' : 'hired') + ' yet, their Digital Office still shows that step first.') %>
-            <%= tr('El caso pasa a «Esperando al cliente»; cuando lo reciba, cambie el estado.', 'The case moves to “Waiting on client”; change the status once you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
+            <%= tr('El caso pasa a «Esperando al cliente». Si pidió documentos y el caso está pagado, vuelve solo a «En proceso» cuando la lista esté completa; si pidió un dato por escrito, cambie el estado al recibirlo.', 'The case moves to “Waiting on client”. If you asked for documents and the case is paid, it goes back to “In progress” by itself once the list is complete; if you asked for something in writing, change the status when you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Pedir a ' + firstName, 'Ask ' + firstName) %></button></div>
         </form>
         </details>
