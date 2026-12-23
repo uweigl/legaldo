@@ -242,7 +242,8 @@ function search(q, opts = {}) {
       if (pairs) x.score *= 1 + 0.8 * pairs;
     });
   }
-  const byLaw = new Map(), plainQ = fold(q);
+  const byLaw = new Map();
+  const plainQ = p.fixed.reduce((t, f) => t.replace(f.from, f.to), fold(q));   // a slip of a letter is still the plain question
   const lead = LEAD.find(([re, , not]) => re.test(plainQ) && !(not && not.test(plainQ)));
   pass.forEach((x) => {
     const P = ix.passages[x.i];
