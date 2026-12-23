@@ -1204,6 +1204,24 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   }
 })();
 
+// ---------- Despacho: a box that is needed once a choice is made (the new client's first case) ----------
+document.querySelectorAll('[data-needed-with]').forEach((box) => {
+  const pick = document.getElementById(box.dataset.neededWith);
+  if (!pick) return;
+  const set = () => { box.required = Boolean(pick.value); };
+  pick.addEventListener('change', set); set();
+});
+
+// ---------- Despacho: private notes typed and not saved: ask before leaving ----------
+document.querySelectorAll('form[data-ask-unsaved]').forEach((form) => {
+  let sending = false;
+  form.addEventListener('submit', () => { sending = true; setTimeout(() => { sending = false; }, 1500); });
+  addEventListener('beforeunload', (e) => {
+    if (sending || ![...form.querySelectorAll('textarea')].some((t) => t.value !== t.defaultValue)) return;
+    e.preventDefault(); e.returnValue = '';
+  });
+});
+
 // ---------- Despacho: the Mensajes count stays current while the office is open ----------
 (function () {
   const link = document.querySelector('a[data-pulse]');
@@ -1211,7 +1229,8 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   const url = link.dataset.pulse, sr = link.dataset.pulseSr || '';
   const base = document.title.replace(/^\(\d+\) /, '');
   const paint = (n) => {
-    document.querySelectorAll('a[href="/admin/mensajes"]').forEach((a) => {
+    // The menu's link and the phone's bottom bar only: other links to Mensajes on a page carry their own words
+    document.querySelectorAll('.site-header a[href="/admin/mensajes"], .tabbar a[href="/admin/mensajes"]').forEach((a) => {
       let dot = a.querySelector('.dot-count');
       if (!n) { if (dot) dot.remove(); return; }
       if (!dot) { dot = document.createElement('span'); dot.className = 'dot-count' + (a === link ? ' dot-inline' : ''); if (a === link) a.append(' '); a.append(dot); }

@@ -10,16 +10,24 @@
 //   Estimated finish ............ the service's published time, counted from when the work could start
 //   Client quiet for 7 days ..... a gentle message from the lawyer (optional work)
 //   Consultations ............... confirm a requested one today; confirmed ones are on today's agenda
+//   Dates noted on a case ....... on the agenda of their day, and among the coming days a week before
+//   A time that passed .......... a reminder waits for "Hecho"; a consultation, to be marked held or cancelled
+//   Percentage case finished .... record the amount recovered, so the balance can be asked for
+//   NCF invoice asked for ....... within 2 working days
 //   Renewal noted on a case ..... offer it to the client 30 days before it expires (until started or removed)
 const firm = require('../config/firm');
 const Mind = require('../public/js/leo-mind');
+const pay = require('./pay');
 
+const { KINDS } = require('./case-dates');
+const OFFICIAL = require('../config/feriados');
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 const RULES = {
   answerDays: 1,
   priceDays: 1,
   verifyDays: 1,
   startDays: 2,
+  invoiceDays: 2,
   newsEveryDays: 7,
   quietDays: 7,
 };
@@ -83,24 +91,33 @@ function caseTasks(c, today, blocked) {
   } else if (c.step === 'work') {
     const ready = dayOf(c.ready_at) || lastClient;
     const firmDay = dayOf(c.last_firm_at);
-    if (!firmDay || firmDay < ready) {
-      add({ key: `do:${c.id}`, kind: 'start', asap: true, icon: '⚖️', title: b('Empiece el caso: el expediente está completo', 'Start the case: the file is complete'), href: href('#leo-file'), due: addWorkdays(ready, RULES.startDays, blocked), mins: 45, pri: 5 });
+    // By the moment, not the day: a message the lawyer sent in the morning is not the start of a case paid in the afternoon.
+    if (!firmDay || (c.ready_at && c.last_firm_at < c.ready_at)) {
+      const again = c.paid_at && c.last_firm_at > c.paid_at;   // already under way: what arrived is something asked for later
+      add({ key: `do:${c.id}`, kind: 'start', asap: true, icon: '⚖️', title: again ? b('Siga con el caso: el cliente ya entregó sus documentos', 'Carry on with the case: the client delivered their documents') : b('Empiece el caso: el expediente está completo', 'Start the case: the file is complete'), href: href('#leo-file'), due: addWorkdays(ready, RULES.startDays, blocked), mins: 45, pri: 5 });
     } else {
       add({ key: `do:${c.id}`, kind: 'news', icon: '📣', title: b('Dé noticias al cliente sobre su caso', 'Give the client news on their case'), href: href('#estado'), due: addDays(firmDay, RULES.newsEveryDays), mins: 10, pri: 4 });
     }
     const fin = finishDay(c, blocked);
-    if (fin) add({ key: `finish:${c.id}`, kind: 'finish', icon: '🏁', title: b('Plazo estimado para terminar', 'Estimated finish date'), href: href('#estado'), due: fin, mins: 15, pri: 3, soft: true });
+    // Told after the day passed (a note, a message, a step): Leo waits a week before asking again.
+    const told = fin && firmDay && firmDay >= fin ? addDays(firmDay, RULES.newsEveryDays) : null;
+    if (fin) add({ key: `finish:${c.id}`, hold: told, kind: 'finish', icon: '🏁', title: b('Plazo estimado para terminar', 'Estimated finish date'), href: href('#estado'), due: fin, mins: 15, pri: 3, soft: true });
   } else if (c.step === 'outside') {
     // The file is with an outside office: a follow-up FOLLOW_DAYS after filing, and again that long after each
     // "Ya pregunté" (outside_checked), until it comes back.
     const office = require('./outside'), from = dayOf(c.outside_checked) || c.outside_since || lastClient;
     const name = office.nameEs(c), nameEn = c.outside_at === 'otra' && c.outside_name ? c.outside_name : (office.OFFICES[c.outside_at] || office.OFFICES.otra).en;
     add({ key: `do:${c.id}`, kind: 'follow', icon: '🏛️', title: b(`Pregunte por el trámite en ${name}`, `Follow up on the filing at ${nameEn}`), href: href('#tramite'), due: addDays(from, office.FOLLOW_DAYS), mins: 15, pri: 4 });
-  } else if (c.news === 'message') {
+  } else if (c.news === 'message' || c.waits_reply) {
     // The client wrote last, even on a finished case: that is an answer owed, not just an update to look at.
     add({ key: `do:${c.id}`, kind: 'reply', asap: true, icon: '💬', title: b('Responda al cliente', 'Reply to the client'), href: href('#mensajes'), due: addWorkdays(lastClient, RULES.answerDays, blocked), mins: 10, pri: 2 });
   } else if (c.news && c.turn !== 'done') {
     add({ key: `do:${c.id}`, kind: 'seen', asap: true, icon: '👀', title: b('Revise la novedad', 'Look at the update'), href: href(''), due: today, mins: 3, pri: 4 });
+  }
+  // A finished percentage case whose amount was never recorded: without it nobody asks the client for the balance.
+  if (['completed', 'closed'].includes(c.status) && c.advance_pct && c.payment_status === 'paid' && pay.plan(c).owed == null) {
+    add({ key: `rec:${c.id}`, kind: 'record', asap: true, icon: '🧾', title: c.advance_min != null ? b('Anote el valor de la operación para cobrar el saldo', 'Record the value of the transaction to collect the balance') : b('Anote lo recuperado para cobrar el saldo', 'Record the amount recovered to collect the balance'),
+      href: href('#honorarios'), due: addWorkdays(lastClient, 1, blocked), mins: 5, pri: 1 });
   }
   // A client who rated the finished case 1 or 2: Leo plans a call, until a lawyer notes it was made.
   if (c.fb_score && c.fb_score <= 2 && !c.fb_followed) {
@@ -113,10 +130,12 @@ function caseTasks(c, today, blocked) {
   // is never found out late. Read from the client's words, as of the day they wrote them.
   if (c.status !== 'closed' && c.status !== 'completed') {
     const w = Mind.worldOf(c.description || '', Date.parse(c.created_at) || Date.now());
-    w.events.filter((e) => e.date >= today && ['audiencia', 'vencimiento', 'desalojo'].includes(e.what)).slice(0, 2).forEach((e) => {
+    // A day the lawyer already looked into (a date noted on the case for that day, kept or cancelled) is settled.
+    const noted = String(c.date_days || '').split(',');
+    w.events.filter((e) => e.date >= today && ['audiencia', 'vencimiento', 'desalojo'].includes(e.what) && !noted.includes(e.date)).slice(0, 2).forEach((e) => {
       const lead = addDays(e.date, -7), dmy = e.date.split('-').reverse().join('/'), name = { audiencia: ['una audiencia', 'hearing'], vencimiento: ['un plazo', 'deadline'], desalojo: ['un desalojo', 'eviction'] }[e.what];
       add({ key: `date:${c.id}:${e.date}`, kind: 'date', icon: '⏰', title: b(`El cliente menciona ${name[0]} el ${dmy}: confírmela`, `The client mentions a ${name[1]} on ${dmy}: confirm it`),
-        href: href('#expediente'), due: lead > today ? lead : today, mins: 10, pri: 0, asap: lead <= today });
+        href: href('#fechas'), due: lead > today ? lead : today, mins: 10, pri: 0, asap: lead <= today });
     });
   }
   return out;
@@ -144,18 +163,39 @@ function closingTasks(u) {
     href: `/admin/clientes/${u.id}#cierre`, due: dayOf(u.close_requested_at) || null, mins: 10, pri: 3 }];
 }
 
+// A hearing, signing, appointment or deadline noted on a case: on its own day only, at its hour or for the whole day.
+function dateTasks(d) {
+  const k = KINDS[d.kind] || KINDS.otro, more = d.title ? ' · ' + d.title : '';
+  return [{ key: `cdate:${d.id}`, kind: 'case_date', icon: k.icon, title: b(k.es + more, k.en + more), who: `${d.client_name} · ${d.ref}${d.place ? ' · ' + d.place : ''}`,
+    href: `/admin/casos/${d.case_id}#fechas`, due: d.on_date, mins: d.at_time ? 60 : 0, pri: 0, time: d.at_time || null, timed: true, soft: true }];
+}
+
+// An invoice with an NCF that a client asked for (src/billing.js)
+function invoiceTasks(q, blocked) {
+  return [{ key: `inv:${q.id}`, kind: 'invoice', asap: true, icon: '📄', title: b('Envíe la factura con NCF', 'Send the invoice with an NCF'), who: q.client_name + (q.case_ref ? ' · ' + q.case_ref : ''),
+    href: '/admin/cobros#facturas', due: addWorkdays(dayOf(q.created_at), RULES.invoiceDays, blocked), mins: 10, pri: 3 }];
+}
+
+// A paid consultation that was cancelled: its money waits until the lawyer notes it returned or credited
+function refundTasks(k, today) {
+  return [{ key: `back:${k.id}`, kind: 'refund', asap: true, icon: '💵', title: b('Consulta cancelada ya pagada: devolver o acreditar', 'Cancelled consultation already paid: refund or credit'), who: k.client_name,
+    href: `/admin/consultas#k-${k.id}`, due: today, mins: 10, pri: 1 }];
+}
+
 function renewalTasks(x) {
   const dmy = x.due_on.split('-').reverse().join('/');
   return [{ key: `renew:${x.id}`, kind: 'renew', icon: '🔁', title: b(`Ofrezca la renovación: vence el ${dmy}`, `Offer the renewal: it expires on ${dmy}`), who: `${x.client_name} · ${x.ref}`,
     href: `/admin/casos/${x.case_id}#renovacion`, due: addDays(x.due_on, -30), mins: 10, pri: 5 }];
 }
 
-// The official non-working days change every year (Ley 139-97 moves some of them), so Leo does not guess them:
-// while a year the booking page can reach has no blocked day at all, he asks a lawyer to block that year's holidays.
+// The official non-working days change every year (Ley 139-97 moves some of them), so Leo does not guess them: while a
+// year the booking page can reach is not in config/feriados.js, he asks a lawyer to block that year's holidays, until
+// about as many days as a year has are blocked (one day off is not the year's holidays).
+const YEAR_HOLIDAYS = 8;
 function holidayTasks(today, blocked) {
   const horizon = addDays(today, (firm.hours && firm.hours.horizonDays) || 30);
   const years = [...new Set([today.slice(0, 4), horizon.slice(0, 4)])];
-  return years.filter((y) => ![...blocked].some((d) => d.startsWith(y + '-'))).map((y) => ({
+  return years.filter((y) => !OFFICIAL[y] && [...blocked].filter((d) => d.startsWith(y + '-')).length < YEAR_HOLIDAYS).map((y) => ({
     key: `holidays:${y}`, kind: 'holidays', icon: '📅', who: '', href: '/admin/consultas#disponibilidad', due: today, mins: 5, pri: 3,
     title: b(`Bloquee los días feriados de ${y} en Consultas, según el calendario oficial del Ministerio de Trabajo, para que no se ofrezcan a los clientes`,
       `Block the ${y} public holidays in Consultations, from the Ministry of Labour's official calendar, so they are not offered to clients`),
@@ -166,26 +206,36 @@ function holidayTasks(today, blocked) {
 const isMine = (c, userId) => !c.lawyer_id || c.lawyer_id === userId;
 
 // Everything Leo has for a lawyer, on any day.
-function allTasks({ cases, consultations, reminders, renewals = [], closings = [], userId, today, blocked }) {
+function allTasks({ cases, consultations, reminders, renewals = [], closings = [], dates = [], invoices = [], refunds = [], userId, today, blocked }) {
   const out = [];
   for (const c of cases) if (isMine(c, userId)) out.push(...caseTasks(c, today, blocked));
   const mineIds = new Set(cases.filter((c) => isMine(c, userId)).map((c) => c.id));
   for (const k of consultations) if (!k.case_id || mineIds.has(k.case_id) || !cases.some((c) => c.id === k.case_id)) out.push(...consultationTasks(k, today));
   for (const r of reminders) if (r.user_id === userId && !r.done_at) out.push(...reminderTasks(r));
   for (const x of renewals) if (isMine(x, userId)) out.push(...renewalTasks(x));
+  for (const d of dates) if (isMine(d, userId)) out.push(...dateTasks(d));
+  for (const q of invoices) if (isMine(q, userId)) out.push(...invoiceTasks(q, blocked));
+  for (const k of refunds) if (isMine(k, userId)) out.push(...refundTasks(k, today));
   for (const u of closings) if (isMine(u, userId)) out.push(...closingTasks(u));
   if (blocked instanceof Set) out.push(...holidayTasks(today, blocked));
   return out;
 }
 
+// When a timed task is over, as HH:MM (a task that runs past midnight ends with the day).
+const endOf = (t) => { const [h, m] = t.time.split(':').map(Number), e = Math.min(h * 60 + m + t.mins, 23 * 60 + 59); return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
+
 // Today's plan: what is due today or overdue, in the order to do it.
 function planFor(input) {
-  const { today, snoozed = new Map() } = input;
+  const { today, nowHM = '', snoozed = new Map() } = input;
   const tasks = allTasks(input);
-  const agenda = tasks.filter((t) => t.timed && t.due === today).sort((a, c) => a.time.localeCompare(c.time));
+  // A reminder or a consultation whose time passed is not done: it moves to the list until the lawyer closes it.
+  const over = (t) => t.timed && (t.due < today || (t.due === today && Boolean(t.time) && endOf(t) <= nowHM));
+  const agenda = tasks.filter((t) => t.timed && t.due === today && (t.kind === 'case_date' || !over(t)))
+    .map((t) => ({ ...t, past: over(t) })).sort((a, c) => (a.time || '').localeCompare(c.time || ''));
   const todo = tasks
-    .filter((t) => !t.timed && (t.due <= today || t.asap))
-    .filter((t) => !(snoozed.get(t.key) > today))
+    .filter((t) => (t.timed ? t.kind !== 'case_date' && over(t) : t.due <= today || t.asap))
+    .map((t) => (t.kind === 'call' ? { ...t, title: b('Cierre la consulta: realizada o cancelada', 'Close the consultation: held or cancelled'), mins: 2 } : t))
+    .filter((t) => !(snoozed.get(t.key) > today) && !(t.hold > today))
     .map((t) => ({ ...t, late: Math.max(0, diffDays(today, t.due)) }))
     .map((t) => (t.kind === 'finish' ? { ...t, title: t.late ? b('Pasó el plazo estimado: termine o explíquele al cliente', 'The estimated time has passed: finish or explain to the client') : b('Hoy vence el plazo estimado: termine o avise al cliente', 'The estimated time ends today: finish or tell the client') } : t))
     .sort((a, c) => (a.optional ? 1 : 0) - (c.optional ? 1 : 0) || a.pri - c.pri || c.late - a.late || a.key.localeCompare(c.key));
@@ -198,7 +248,9 @@ function planFor(input) {
   }
   const main = todo.filter((t) => t.main), extra = todo.filter((t) => !t.main);
   const soon = tasks.filter((t) => t.due > today && t.due <= addDays(today, 7) && !t.optional && !t.asap).sort((a, c) => a.due.localeCompare(c.due) || (a.time || '').localeCompare(c.time || ''));
-  return { today, agenda, main, extra, soon, minutes: main.reduce((m, t) => m + t.mins, 0) + agenda.reduce((m, t) => m + t.mins, 0) };
+  // left: what is still to do today, the number on the Despacho's badge
+  const left = main.length + agenda.filter((t) => t.kind !== 'case_date').length;
+  return { today, agenda, main, extra, soon, left, minutes: main.reduce((m, t) => m + t.mins, 0) + agenda.reduce((m, t) => m + t.mins, 0) };
 }
 
 // Calendar: Leo's tasks and deadlines on their due day, for a range of days.

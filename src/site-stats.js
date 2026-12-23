@@ -16,16 +16,29 @@ const add = (day, kind, key, n = 1) => { const k = day + '|' + kind + '|' + key;
 function flush() {
   if (!pending.size) return;
   const rows = pending; pending = new Map();
-  db.exec('BEGIN');
   try {
+    db.exec('BEGIN');
     for (const [k, n] of rows) {
       const [day, kind, ...rest] = k.split('|');
       run(`INSERT INTO site_daily (day, kind, key, n) VALUES (?,?,?,?)
            ON CONFLICT(day, kind, key) DO UPDATE SET n = n + excluded.n`, day, kind, rest.join('|'), n);
     }
     db.exec('COMMIT');
-  } catch (e) { db.exec('ROLLBACK'); console.error('site-stats flush', e.message); }
+  } catch (e) {
+    // On a full disk SQLite may have rolled back by itself already, and a second ROLLBACK throws.
+    try { db.exec('ROLLBACK'); } catch { /* nothing open */ }
+    console.error('site-stats flush', e.message);
+  }
 }
+
+// Work done after a page has gone out has no request left to report to: an error thrown there (a full disk) would
+// end the whole server. Counting visits is never worth that, so it is logged, at most once a minute.
+let lastTrouble = 0;
+const counting = (fn) => () => {
+  try { fn(); } catch (e) {
+    if (Date.now() - lastTrouble > 60e3) { lastTrouble = Date.now(); console.error('site-stats', e.message); }
+  }
+};
 
 function device(ua) {
   if (/iPad|Tablet|PlayBook|Silk|Kindle|Android(?!.*Mobile)/i.test(ua)) return 'tablet';
@@ -156,7 +169,7 @@ const drClock = () => { const d = new Date(Date.now() - 4 * 3600e3); return d.ge
 
 function countRobot(req, res, ua) {
   const t0 = Date.now();
-  res.on('finish', () => {
+  res.on('finish', counting(() => {
     const day = todayDR(), c = crawlerOf(ua);
     if (CRAWL_FILES.test(req.path)) { add(day, 'crawlfile', c.name + ' ' + req.path); return; }
     if (res.statusCode >= 400) { add(day, 'crawl_err', c.name); return; }
@@ -164,7 +177,7 @@ function countRobot(req, res, ua) {
     add(day, 'crawler', c.name);
     if (c.name !== 'other') add(day, 'crawled', pageOf(req.path) || '');
     if (Date.now() - t0 > 1000) add(day, 'crawl_slow', c.name);
-  });
+  }));
 }
 
 // Middleware: once a page has gone out, count it.
@@ -176,7 +189,7 @@ function track(req, res, next) {
   const ua = human(req);
   if (!ua) return next();
   const t0 = process.hrtime.bigint();
-  res.on('finish', () => {
+  res.on('finish', counting(() => {
     const type = String(res.get('content-type') || '');
     if (!type.startsWith('text/html')) return;
     const day = todayDR();
@@ -213,7 +226,7 @@ function track(req, res, next) {
     const ms = Number(process.hrtime.bigint() - t0) / 1e6;
     add(day, 'server_ms', '', Math.round(ms)); add(day, 'server_n', '');
     add(day, 'server', ms < 200 ? 'fast' : ms < 1000 ? 'ok' : 'slow');
-  });
+  }));
   next();
 }
 
@@ -366,7 +379,7 @@ function services(days) {
   flush();
   const to = todayDR(), from = since(days), fromIso = isoFrom(from);
   const cat = require('../config/services');
-  const by = {};
+  const by = { __proto__: null };
   const row = (id) => (by[id] = by[id] || { id, views: 0, opened: 0, cases: 0, hired: 0, paid: 0, money: {} });
   for (const x of all(`SELECT step, service_id, SUM(n) AS n FROM funnel_daily WHERE day BETWEEN ? AND ? AND service_id <> '' GROUP BY step, service_id`, from, to)) {
     row(x.service_id)[x.step === 'service_view' ? 'views' : 'opened'] += x.n;

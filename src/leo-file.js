@@ -214,7 +214,7 @@ function announce(c, f) {
   if (!f.gathered || answersFor(c.id)._gathered) return false;
   put(c, '_gathered', now());
   const { notify } = require('./notify');
-  notify(require('./cases').adminEmail(), 'file_ready', { ref: c.ref, caseId: c.id });
+  notify(require('./cases').lawyerEmail(c), 'file_ready', { ref: c.ref, caseId: c.id });
   return true;
 }
 

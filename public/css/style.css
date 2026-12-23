@@ -559,6 +559,7 @@ input[type='checkbox'], input[type='radio'] { width: 1.35rem; height: 1.35rem; }
 .next-act { background: var(--teal); color: #fff; }
 .next-act .eyebrow { color: #ffd470; }
 .next-act h2 { color: #fff; }
+.next-act .link { color: #fff; }
 .next-wait { background: var(--gold-soft); border: 2px dashed #f2b400; }
 .next h2 { margin: 0 0 0.3rem; font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
 .next p { margin: 0; }
@@ -4015,7 +4016,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
 .plan-agenda a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.55rem 0.8rem; border-radius: 10px; background: #f3f6fb; color: inherit; text-decoration: none; }
 .plan-agenda time { font-weight: 700; color: #002d62; min-width: 3.2rem; font-variant-numeric: tabular-nums; }
 .plan-agenda .is-past a { opacity: 0.55; }
-.plan-ok { color: #2f8a56; margin-left: auto; }
+.plan-agenda .hint { margin: 0 0 0 auto; }
 .plan-now { border: 2px solid #002d62; border-radius: 14px; padding: 1rem 1.1rem; background: #fbfcfe; }
 .plan-now-k { margin: 0 0 0.2rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #ce1126; font-weight: 700; }
 .plan-now h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
@@ -6293,6 +6294,7 @@ svg.mc-rated { height: 10px; margin: 0.35rem 0 0.25rem; }
 .mc-poor { fill: var(--err); }
 .st-table { margin: 0.9rem 0 0.6rem; }
 .st-table summary { cursor: pointer; color: var(--teal); }
+.st-page .hint { overflow-wrap: anywhere; } /* an example link with its tags is one long word */
 .st-scroll { overflow-x: auto; margin-top: 0.5rem; }
 .st-scroll table { border-collapse: collapse; font-size: 0.85rem; min-width: 100%; }
 .st-scroll th, .st-scroll td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }

@@ -17,6 +17,9 @@ function expireHolds(nowDate = new Date()) {
 const holdEnds = (k) => Math.min(Date.parse(k.created_at) + HOLD_HOURS() * 3600e3, Date.parse(k.starts_at));
 
 
+// Days nobody works: the ones a lawyer blocked by hand, plus the official non-working days (config/feriados.js).
+const offDays = () => new Set([...all('SELECT date FROM blocked_days').map((r) => r.date), ...Object.values(require('../config/feriados')).flat()]);
+
 // Open consultation slots, grouped by Dominican calendar day.
 // Returns [{ date: 'YYYY-MM-DD', slots: [ISO UTC string, ...] }]
 function listSlots(nowDate = new Date()) {
@@ -30,8 +33,7 @@ function listSlots(nowDate = new Date()) {
     )
   );
 
-  // Days a lawyer blocked by hand, plus the official non-working days (config/feriados.js)
-  const blocked = new Set([...all('SELECT date FROM blocked_days').map((r) => r.date), ...Object.values(require('../config/feriados')).flat()]);
+  const blocked = offDays();
 
   // "Local" DR date expressed through UTC getters.
   const local = new Date(nowDate.getTime() + offsetMs);
@@ -84,4 +86,4 @@ function book(user, f) {
   return { id: get('SELECT id FROM consultations WHERE user_id = ? AND starts_at = ? AND status = ? ORDER BY id DESC', user.id, f.slot, 'requested').id };
 }
 
-module.exports = { book, listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };
+module.exports = { offDays, book, listSlots, isOpenSlot, todayDR, dayStartUtc, expireHolds, holdEnds, HOLD_HOURS };

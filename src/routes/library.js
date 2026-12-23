@@ -104,7 +104,7 @@ const formView = (req, res, status, t, values, errors, doc = null) =>
     title: doc ? res.locals.L(t.title) : searchTitle(t, res.locals.L, res.locals.lang), t, values, errors, doc,
     sample: doc ? '' : sampleHtml(t),
     related: doc ? [] : related(req, t),
-    today: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date()),
+    today: require('../i18n').dateFormat('en-CA', { timeZone: 'America/Santo_Domingo' }).format(new Date()),
   });
 
 pub.get('/plantillas/:id', (req, res) => {

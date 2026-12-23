@@ -3,7 +3,7 @@
 // after it. The amount is the published consultation price in the case's currency (config/firm.js), so nothing is
 // worked out from exchange rates. pay.plan() applies it (cases.consult_credit); this file decides when.
 const firm = require('../config/firm');
-const { get, run } = require('./db');
+const { get, all, run } = require('./db');
 
 const DAYS = firm.consultation.creditDays || 60;
 const amountFor = (currency) => (currency === 'USD' ? firm.consultation.usd : firm.consultation.dop);
@@ -14,6 +14,12 @@ function available(userId) {
   return get(`SELECT * FROM consultations WHERE user_id = ? AND pay_status = 'paid' AND status <> 'cancelled' AND credited_case_id IS NULL
     AND COALESCE(paid_at, created_at) >= ? ORDER BY COALESCE(paid_at, created_at) LIMIT 1`, userId, from) || null;
 }
+
+// Paid consultations that were cancelled and whose money is still with the firm: to be returned or credited, until a
+// lawyer notes it done. Only those with a payment a lawyer confirmed. What to do is the lawyer's call; the client is told nothing here.
+const OWED_BACK = `k.status = 'cancelled' AND k.pay_status = 'paid' AND k.paid_at IS NOT NULL AND k.credited_case_id IS NULL AND k.refund_done_at IS NULL`;
+const owedBack = () => all(`SELECT k.id, k.starts_at, k.paid_at, u.name AS client_name, COALESCE(c.lawyer_id, u.lawyer_id) AS lawyer_id
+  FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases c ON c.id = k.case_id WHERE ${OWED_BACK} ORDER BY k.paid_at`);
 
 // At hire: take the consultation off this case's first payment. Only when the first payment stays larger than the
 // credit whichever way the client pays (all or half), so a payment is never zero.
@@ -40,4 +46,4 @@ function preview(c, userId) {
   return amount && amount < smallest ? { amount, currency: c.quote_currency } : null;
 }
 
-module.exports = { DAYS, amountFor, available, apply, preview };
+module.exports = { OWED_BACK, owedBack, DAYS, amountFor, available, apply, preview };

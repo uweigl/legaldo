@@ -2393,8 +2393,11 @@ for (const area of Object.keys(MOST_NEEDED)) {
   const sorted = items.map((x, k) => [x, k]).sort((p, q) => rank(p[0]) - rank(q[0]) || p[1] - q[1]).map((p) => p[0]);
   slots.forEach((k, j) => { list[k] = sorted[j]; });
 }
-const allById = Object.fromEntries(list.map((s) => [s.id, s]));
+// No prototype: these are asked with ids that come from forms and addresses, and `byId['__proto__']` or
+// `byId['constructor']` on a plain object answers with something that is not a service.
+const table = (l) => Object.assign(Object.create(null), Object.fromEntries(l.map((s) => [s.id, s])));
+const allById = table(list);
 const offered = list.filter((s) => !s.retired);
-const byId = Object.fromEntries(offered.map((s) => [s.id, s]));
+const byId = table(offered);
 
 module.exports = { areas, list: offered, byId, allById, MOST_NEEDED };

@@ -40,7 +40,7 @@
       <% } %>
     </div>
     <%# Leo's office, the same scene as the home page; the sky follows the hour in Santo Domingo (scripts/office-scene.js) %>
-    <% const skyH = Number(new Intl.DateTimeFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
+    <% const skyH = Number(i18n.dateFormat('en', { timeZone: firm.timezone, hour: 'numeric', hourCycle: 'h23' }).format(new Date())), sky = skyH >= 5 && skyH < 7 ? 'alba' : skyH >= 7 && skyH < 17 ? 'dia' : skyH >= 17 && skyH < 19 ? 'tarde' : 'noche'; %>
     <img class="pd-scene" src="/img/oficina-<%= sky %>.svg" alt="" aria-hidden="true" width="600" height="400" decoding="async">
     <p class="actions pd-hide">
       <a class="btn" href="/empezar"><%= tr('Nuevo caso', 'New case', 'Neuer Fall') %></a>
