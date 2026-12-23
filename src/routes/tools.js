@@ -47,7 +47,9 @@ r.get('/glosario.json', (req, res) => {
 // He matches a visitor's question against these in the browser; the visitor's words are never sent here.
 r.get('/leo.json', (req, res) => {
   // Everything the firm has written that Leo answers from (src/leo-library.js); matched in the browser
-  res.set('Cache-Control', 'private, max-age=300').json(require('../leo-library').build(res.locals.L));
+  const L = res.locals.L, lib = require('../leo-library');
+  res.vary('Cookie');
+  return require('../perf').sendShared(req, res, 'leo:' + tr(res)('es', 'en', 'de'), () => lib.pack(lib.build(L)));
 });
 
 // The step-by-step of one service, for Leo (src/service-steps.js). Only the service id comes in, never the visitor's words.
