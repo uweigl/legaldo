@@ -1628,7 +1628,7 @@ try {
 
   // ---------- Account forms: sign in, register, forgot, reset, and the account step of intake ----------
   (function account() {
-    var forms = [].slice.call(document.querySelectorAll('form[action="/empezar"], form[action="/registro"], form[action="/ingresar"], form[action="/recuperar"], form[action^="/restablecer/"]'));
+    var forms = [].slice.call(document.querySelectorAll('form[action="/empezar"], form[action="/registro"], form[action="/ingresar"], form[action="/recuperar"], form[action^="/restablecer/"], form[action="/bienvenida"]'));
     if (!forms.length && !document.querySelector('[data-ux1-sent]')) return;
 
     forms.forEach(function (form) {
@@ -4507,6 +4507,48 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
+// A slip in the email's address ("gmial.com", "hotmail.con") means no code, no link and no notice ever arrives:
+// under the box, one tap puts it right. Only a suggestion; nothing is blocked and nothing is sent.
+(function () {
+  var names = { gmail: /^(gmial|gmai|gmal|gmil|gamil|gmali|gmaill|gmeil|gnail|gimail|ggmail)$/, hotmail: /^(hotmial|hotmai|hotmal|hotmil|hotamil|hotnail|hotmaill|hotmeil|homail|hormail|otmail)$/, outlook: /^(outlok|outloook|outllook|oulook|outook|outlock|autlook)$/, yahoo: /^(yaho|yahooo|yhoo|yahho|yhaoo|yajoo)$/, icloud: /^(iclud|icoud|iclod|icluod|iclould)$/ };
+  var fix = function (value) {
+    var m = /^([^@\s]+)@([a-z]+)\.?([a-z.]*)$/i.exec(String(value).trim());
+    if (!m) return '';
+    var name = m[2].toLowerCase(), end = m[3].toLowerCase(), glued = /^(gmail|hotmail|outlook|yahoo|icloud)com$/.exec(name);
+    if (glued && !end) return m[1] + '@' + glued[1] + '.com';
+    if (!end) return '';
+    var good = names[name] ? name : Object.keys(names).filter(function (k) { return names[k].test(name); })[0];
+    if (!good) return '';
+    if (/^(con|cm|co|om|comm|coom|cim|cpm|vom|xom|ocm|cmo)$/.test(end)) end = 'com';
+    var out = good + '.' + end;
+    return out === name + '.' + m[3].toLowerCase() ? '' : m[1] + '@' + out;
+  };
+  var ask = function (right) { return ldT('¿Quiso decir ' + right + '?', 'Did you mean ' + right + '?', 'Meinten Sie ' + right + '?'); };
+  document.querySelectorAll('input[type=email][autocomplete=email], input[type=email][autocomplete=username]').forEach(function (box) {
+    var note = document.createElement('p'), b = document.createElement('button'), timer;
+    note.className = 'mail-fix'; note.setAttribute('role', 'status'); b.type = 'button'; b.className = 'link';
+    box.after(note);
+    var look = function () {
+      var right = fix(box.value);
+      if (!right) { note.textContent = ''; return; }
+      b.textContent = ask(right); b.dataset.to = right;
+      if (!b.isConnected) note.appendChild(b);
+    };
+    b.addEventListener('click', function () { box.value = b.dataset.to; note.textContent = ''; box.dispatchEvent(new Event('input', { bubbles: true })); box.dispatchEvent(new Event('change', { bubbles: true })); box.focus(); });
+    // a moment after the typing stops, so the page does not move under a finger on its way to the button
+    box.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(look, 700); });
+    if (box.value) look();
+  });
+  // On the code step the address is already sent: offer to start again with the right one
+  var sentTo = document.querySelector('form[data-lc-form] input[name=email]'), right = sentTo && fix(sentTo.value);
+  if (right) {
+    var p = document.createElement('p'), a = document.createElement('a');
+    p.className = 'mail-fix'; a.textContent = ask(right);
+    a.href = '/ingresar?correo=' + encodeURIComponent(right) + (sentTo.form.next.value ? '&next=' + encodeURIComponent(sentTo.form.next.value) : '');
+    p.appendChild(a); document.getElementById('code-hint').after(p);
+  }
+})();
+
 // One sign-in page (views/login.ejs): with the password left empty the button sends a code instead; a password
 // filled by the browser counts as typed. On the code step a full code signs in by itself, and "Pedir otro
 // código" rests for 30 seconds so the first email has time to arrive.
@@ -4520,16 +4562,32 @@ document.querySelectorAll('form[action="/salir"]').forEach((f) => {
     ['input', 'change'].forEach(function (k) { pw.addEventListener(k, sync); });
     sync(); setTimeout(sync, 400); setTimeout(sync, 1500);   // password managers fill a little after load
     if (location.hash === '#password') pw.focus();
+    var linkFail = login.closest('section').querySelector('[data-errors]');
+    if (linkFail && location.pathname !== '/ingresar') history.replaceState(null, '', login.dataset.lcHere);
   }
   var codeForm = doc.querySelector('form[data-lc-form]');
   if (codeForm) {
     var code = codeForm.querySelector('input[name=code]'), sent = false;
+    // The page came from a form. On a phone the browser often reloads it after a look at the email: this address
+    // opens the same step again instead of asking for another code, which would end the one just sent.
+    history.replaceState(null, '', codeForm.dataset.lcHere);
+    // Where they were going, for the email's link, which opens in another tab. It stays on this device.
+    try {
+      var going = codeForm.querySelector('input[name=next]').value;
+      if (going) localStorage.setItem('ld-lc-next', JSON.stringify({ to: going, at: Date.now() })); else localStorage.removeItem('ld-lc-next');
+    } catch (e) { /* private mode */ }
     code.addEventListener('input', function () {
       var d = code.value.replace(/\D/g, '');
       if (d.length === 6 && !sent) { sent = true; code.value = d; if (codeForm.requestSubmit) codeForm.requestSubmit(); else codeForm.submit(); }
       else if (d.length < 6) sent = false;
     });
   }
+  var linkNext = doc.querySelector('input[data-lc-next]');
+  if (linkNext) try {
+    var kept = JSON.parse(localStorage.getItem('ld-lc-next'));
+    localStorage.removeItem('ld-lc-next');
+    if (kept && Date.now() - kept.at < 15 * 60e3) linkNext.value = kept.to;
+  } catch (e) { /* nothing kept */ }
   var again = doc.querySelector('form[data-lc-again] button');
   if (again && !doc.querySelector('.errors, [data-errors]')) {
     var label = again.textContent, left = 30;

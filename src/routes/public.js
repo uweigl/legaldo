@@ -144,11 +144,22 @@ r.get('/empresa/invitacion/:token', (req, res) => {
 // One sign-in page for both ways in: with the password, or (password left empty) with a 6-digit code sent by
 // email and typed on this same page (src/login-code.js). `correo` pre-fills the box; `codigo=1` opens the
 // code box (the link in the code's email, and the old /ingresar/codigo).
-const loginView = (req, res, status, { step = 'start', email = '', next = '', errors = [] } = {}) =>
+const loginView = (req, res, status, { step = 'start', email = '', next = '', errors = [] } = {}) => {
+  // Most of these answers come from a POST: a reload or a change of language opens this same step with a GET
+  // instead of a 404 (or of another code, which would end the one just sent). app.js puts it in the address bar.
+  const q = new URLSearchParams();
+  if (step === 'code') q.set('codigo', '1');
+  if (EMAIL_RE.test(email)) q.set('correo', email);
+  if (next) q.set('next', next);
+  res.locals.url = '/ingresar' + (q.size ? '?' + q : '');
   res.status(status).render('login', { title: res.locals.tr('Ingresar', 'Sign in', 'Anmelden'), step, email, next, errors });
+};
+// Too many codes asked for: the last one may still be good, so the box to type it stays open. The same answer
+// whether or not the account exists.
+const tooManyCodes = { es: 'Ya pidió varios códigos. Escriba aquí el último que le llegó, espere un rato para pedir otro, o ingrese con su contraseña.', en: 'You have asked for several codes. Type the latest one you received here, wait a while before asking for another, or sign in with your password.', de: 'Sie haben mehrere Codes angefordert. Geben Sie hier den letzten ein, den Sie erhalten haben, warten Sie eine Weile, bevor Sie einen neuen anfordern, oder melden Sie sich mit Ihrem Passwort an.' };
 
 r.get('/ingresar', (req, res) => {
-  if (req.user) return res.redirect(req.user.role === 'admin' ? '/admin' : '/portal');
+  if (req.user) return res.redirect(sec.safeNext(clean(req.query.next, 300), req.user.role === 'admin' ? '/admin' : '/portal'));
   const email = clean(req.query.correo, 200).toLowerCase();
   const ok = EMAIL_RE.test(email);
   loginView(req, res, 200, { step: ok && req.query.codigo ? 'code' : 'start', email: ok ? email : '', next: clean(req.query.next, 300) });
@@ -188,7 +199,7 @@ r.post('/ingresar', (req, res) => {
   if (!password) {
     if (!EMAIL_RE.test(email)) return fail(400, 'Escriba el correo de su cuenta.', 'Enter your account email.', 'Geben Sie die E-Mail-Adresse Ihres Kontos ein.');
     if (require('../login-code').send(email, ip(req)) === 'limited')
-      return fail(429, 'Ya pidió varios códigos. Espere un rato, o ingrese con su contraseña.', 'You have asked for several codes. Wait a while, or sign in with your password.', 'Sie haben mehrere Codes angefordert. Warten Sie eine Weile, oder melden Sie sich mit Ihrem Passwort an.');
+      return loginView(req, res, 429, { step: 'code', email, next, errors: [tooManyCodes] });
     return loginView(req, res, 200, { step: 'code', email, next });
   }
 
@@ -221,11 +232,16 @@ r.get('/ingresar/enlace/:token', (req, res) => {
 });
 r.post('/ingresar/enlace', (req, res) => {
   res.set('Cache-Control', 'no-store');
+  const next = clean(req.body.next, 300);   // where they were going, kept on their own device (app.js); empty on another one
   const u = require('../login-code').checkLink(req.body.token, ip(req));
-  if (!u) return loginView(req, res, 401, { errors: [{ es: 'Ese enlace ya se usó o venció. Pida otro código y entre con el nuevo enlace.', en: 'That link was already used or has expired. Ask for a new code and use the new link.', de: 'Dieser Link wurde schon verwendet oder ist abgelaufen. Fordern Sie einen neuen Code an und verwenden Sie den neuen Link.' }] });
+  // The same link opened again by a client who is already in: there is nothing to sign in to.
+  if (!u && req.user && req.user.role === 'client') return res.redirect(sec.safeNext(next, '/portal'));
+  if (!u) return loginView(req, res, 401, { next, errors: [{ es: 'Ese enlace ya se usó o venció. Pida otro código y entre con el nuevo enlace.', en: 'That link was already used or has expired. Ask for a new code and use the new link.', de: 'Dieser Link wurde schon verwendet oder ist abgelaufen. Fordern Sie einen neuen Code an und verwenden Sie den neuen Link.' }] });
   signIn(req, res, u);
-  res.redirect(u.role === 'admin' ? '/admin' : '/portal');
+  res.redirect(sec.safeNext(next, u.role === 'admin' ? '/admin' : '/portal'));
 });
+// These two addresses only take forms; reloaded or shared, they open the sign-in page.
+r.get(['/ingresar/enlace', '/ingresar/codigo/verificar'], (req, res) => res.redirect('/ingresar'));
 
 // The old code page: everything happens on /ingresar now.
 r.get('/ingresar/codigo', (req, res) => {
@@ -237,8 +253,8 @@ r.get('/ingresar/codigo', (req, res) => {
 });
 r.post('/ingresar/codigo', (req, res) => {
   const email = clean(req.body.email).toLowerCase(), next = clean(req.body.next, 300);
-  if (!EMAIL_RE.test(email) || require('../login-code').send(email, ip(req)) === 'limited')
-    return loginView(req, res, EMAIL_RE.test(email) ? 429 : 400, { email, next, errors: [{ es: 'Escriba el correo de su cuenta, o espere un rato si ya pidió varios códigos.', en: 'Enter your account email, or wait a while if you already asked for several codes.', de: 'Geben Sie die E-Mail-Adresse Ihres Kontos ein, oder warten Sie eine Weile, wenn Sie schon mehrere Codes angefordert haben.' }] });
+  if (!EMAIL_RE.test(email)) return loginView(req, res, 400, { email, next, errors: [{ es: 'Escriba el correo de su cuenta.', en: 'Enter your account email.', de: 'Geben Sie die E-Mail-Adresse Ihres Kontos ein.' }] });
+  if (require('../login-code').send(email, ip(req)) === 'limited') return loginView(req, res, 429, { step: 'code', email, next, errors: [tooManyCodes] });
   loginView(req, res, 200, { step: 'code', email, next });
 });
 
@@ -250,7 +266,7 @@ r.get('/r/:code', (req, res) => {
 });
 
 r.get('/registro', (req, res) => {
-  if (req.user) return res.redirect('/portal');
+  if (req.user) return res.redirect(sec.safeNext(clean(req.query.next, 300), '/portal'));
   res.render('register', { title: res.locals.tr('Crear cuenta', 'Create account', 'Konto erstellen'), next: clean(req.query.next, 300), form: {}, errors: [] });
 });
 

@@ -66,7 +66,7 @@ const pages = [
   [/^\/(ingresar|registro|recuperar|restablecer)/, b('Su cuenta', 'Your account', 'Ihr Konto'), [
     b('Use el correo con el que se registró.', 'Use the email you registered with.', 'Verwenden Sie die E-Mail-Adresse, mit der Sie sich registriert haben.'),
     b('Toque el ojo para ver la contraseña mientras la escribe.', 'Tap the eye to see the password as you type it.', 'Tippen Sie auf das Auge, um das Passwort beim Eingeben zu sehen.'),
-    b('¿La olvidó? Use «Olvidé mi contraseña» y le enviamos un enlace.', 'Forgot it? Use “Forgot my password” and we will send you a link.', 'Vergessen? Nutzen Sie „Passwort vergessen“, und wir schicken Ihnen einen Link.'),
+    b('¿La olvidó? En Ingresar, deje la contraseña vacía y le enviamos un código a su correo.', 'Forgot it? On the sign-in page, leave the password empty and we email you a code.', 'Vergessen? Lassen Sie auf der Anmeldeseite das Passwort leer, und wir senden Ihnen einen Code per E-Mail.'),
   ]],
   [/^\/cuenta/, b('Mi cuenta', 'My account', 'Mein Konto'), [
     b('Aquí actualiza sus datos y su contraseña.', 'Update your details and password here.', 'Hier aktualisieren Sie Ihre Daten und Ihr Passwort.'),

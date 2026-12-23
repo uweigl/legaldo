@@ -13,7 +13,7 @@ const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
 const shortPw = pwRule.message;
 
 // ---------- forgot password ----------
-r.get('/recuperar', (req, res) => res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: false }));
+r.get('/recuperar', (req, res) => res.render('forgot', { title: res.locals.tr('Recuperar contraseña', 'Recover password', 'Passwort wiederherstellen'), sent: false, email: clean(req.query.correo).toLowerCase() }));
 
 r.post('/recuperar', (req, res) => {
   const email = clean(req.body.email).toLowerCase();
@@ -35,18 +35,20 @@ const linkPage = (req, res, action, words) => {
   res.set('Referrer-Policy', 'no-referrer').set('Cache-Control', 'no-store');
   res.render('login-link', { title: words.title, action, token: '', noindex: true, words });
 };
-const oldInvite = (res) => {
+const oldInvite = (req, res) => {
+  // The welcome email opened again by a client who is already in: straight to their Oficina Digital
+  if (req.user && req.user.role === 'client') return res.redirect('/portal');
   res.flash('error', 'Ese enlace ya se usó o venció. Ingrese con un código a su correo, o pídale a Juris otro enlace.', 'That link was already used or has expired. Sign in with a code sent to your email, or ask Juris for a new link.', 'Dieser Link wurde schon verwendet oder ist abgelaufen. Melden Sie sich mit einem Code per E-Mail an, oder bitten Sie Juris um einen neuen Link.');
   res.redirect('/ingresar');
 };
 r.get('/bienvenida/:token', (req, res) => {
-  if (!require('../invites').valid(req.params.token)) return oldInvite(res);
+  if (!require('../invites').valid(req.params.token)) return oldInvite(req, res);
   const { tr } = res.locals;
   linkPage(req, res, '/bienvenida/' + req.params.token, { title: tr('Le damos la bienvenida', 'Welcome', 'Willkommen'), h1: tr('Abriendo su Oficina Digital…', 'Opening your Digital Office…', 'Ihr Digitales Büro wird geöffnet…'), go: tr('Entrar', 'Continue', 'Weiter') });
 });
 r.post('/bienvenida/:token', (req, res) => {
   const u = require('../invites').use(req.params.token);
-  if (!u) return oldInvite(res);
+  if (!u) return oldInvite(req, res);
   sec.destroySession(req, res);
   sec.createSession(res, u.id);
   res.redirect('/bienvenida');
@@ -86,7 +88,7 @@ r.post('/restablecer/:token', (req, res) => {
   const reset = findReset(req.params.token);
   if (!reset) return resetView(res, 400, req.params.token, false, []);
   const password = String(req.body.password || '');
-  if (!pwRule.ok(password)) return resetView(res, 400, req.params.token, true, [shortPw]);
+  if (!pwRule.ok(password)) return resetView(res, 400, req.params.token, true, [{ field: 'password', ...shortPw }]);
   run('UPDATE users SET password_hash = ? WHERE id = ?', sec.hashPassword(password), reset.user_id);
   run('DELETE FROM password_resets WHERE user_id = ?', reset.user_id);
   run('DELETE FROM sessions WHERE user_id = ?', reset.user_id); // sign out everywhere
