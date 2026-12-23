@@ -52,7 +52,7 @@ const size = (set) => { let t = 0; for (const w of set) t += rare(w) ** 2; retur
 const like = (a, b) => { let t = 0; for (const w of a) if (b.has(w)) t += rare(w) ** 2; return t ? t / (size(a) * size(b)) : 0; };
 for (const it of list) { it.tq = terms(it.q.es); it.ta = terms(it.q.es + ' ' + it.a.es); it.tk = new Set([...it.tq].filter((w) => !ASK.has(w) && !/^20\d\d$/.test(w))); }
 
-// What a lawyer's eye chose for a question (config/respuestas.js): its article, its service. A question no longer
+// What was chosen by reading (not yet by a lawyer) for a question (config/respuestas.js): its article, its service. A question no longer
 // there under the same address simply falls back to the rules below.
 const chosen = (it, kind) => (PICKS[it.slug] || {})[kind];
 
