@@ -46,3 +46,11 @@ test('Leo’s answers about each step of working with the firm match how the por
     assert.ok(r && r.sure && r.doc.id === id, q + ' → ' + (r && r.doc.id));
   }
 });
+
+test('every real estate service says which papers it needs, one to five, in three languages', () => {
+  for (const s of require('../config/services').list.filter((x) => x.area === 'inmobiliario')) {
+    assert.ok(s.docs.length >= 1 && s.docs.length <= 5, `${s.id}: ${s.docs.length} documents`);
+    for (const d of s.docs) assert.ok(d.es && d.en && d.de, `${s.id}: a document without its three languages`);
+    assert.equal(new Set(s.docs.map((d) => d.es)).size, s.docs.length, `${s.id}: the same paper twice`);
+  }
+});
