@@ -1126,8 +1126,8 @@ test('the Oficina Digital installs as an app and sends detail-free push notices'
 });
 
 // ---------- what a client does must arrive, and be seen (audit 3, Oficina Digital) ----------
-const lawyerIn = async () => { const law = browser(); await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' }); return law; };
-const newCase = async (email, more = {}) => {
+const deskIn = async () => { const law = browser(); await law.post('/ingresar', { email: 'lawyer@test.local', password: 'correct-horse-battery' }); return law; };
+const openCase = async (email, more = {}) => {
   const c = browser();
   const url = (await c.post('/empezar', { ...intake(email), ...more })).headers.get('location').split('#')[0];
   return { c, url, id: Number(url.split('/').pop()) };
@@ -1137,7 +1137,7 @@ const sentTo = (key, from) => require('../src/notify').outbox.slice(from).filter
 const outboxNow = () => require('../src/notify').outbox.length;
 
 test('a form sent after the session ended comes back, once signed in, to the page it was on', async () => {
-  const { url } = await newCase('sesion@test.local');
+  const { url } = await openCase('sesion@test.local');
   const b = browser(); await b.get('/');
   const cookie = Object.entries(b.jar).map(([k, v]) => `${k}=${v}`).join('; ');
   const send = (path, referer) => fetch(base + path, { method: 'POST', redirect: 'manual', headers: { cookie, ...(referer ? { referer } : {}) }, body: new URLSearchParams({ _csrf: b.jar.csrf, body: 'Hola' }) });
@@ -1151,8 +1151,8 @@ test('a form sent after the session ended comes back, once signed in, to the pag
 });
 
 test('what the lawyer asks for comes first until the client answers; then the case is ours and the lawyer hears once', async () => {
-  const { c, url, id } = await newCase('pedido@test.local');
-  const law = await lawyerIn();
+  const { c, url, id } = await openCase('pedido@test.local');
+  const law = await deskIn();
   await c.post(`${url}/aceptar`, { currency: 'DOP' });
   // Hired, unpaid, documents missing: the question still shows, on the case and the dashboard
   await law.post(`/admin/casos/${id}/pedir`, { what: '¿Cuál es el nombre completo de sus socios?' });
@@ -1193,13 +1193,13 @@ test('what the lawyer asks for comes first until the client answers; then the ca
 });
 
 test('a company case: the signature record names the account that signed, not the one that opened the case', async () => {
-  const { c, id, url } = await newCase('abre@test.local');
+  const { c, id, url } = await openCase('abre@test.local');
   const mate = browser(); await mate.post('/registro', { ...account('firma2@test.local'), name: 'Pedro Socio' });
   const co = require('../src/companies').create(get('SELECT * FROM users WHERE email = ?', 'abre@test.local'), { name: 'Prueba SRL' }).company;
   const u = get('SELECT id, name FROM users WHERE email = ?', 'firma2@test.local');
   run("INSERT INTO company_members (company_id, user_id, email, name, role, created_at, accepted_at) VALUES (?,?,?,?,'member',?,?)", co.id, u.id, 'firma2@test.local', u.name, new Date().toISOString(), new Date().toISOString());
   run('UPDATE cases SET company_id = ? WHERE id = ?', co.id, id);
-  const law = await lawyerIn();
+  const law = await deskIn();
   await law.upload(`/admin/casos/${id}/documentos`, 'poder.pdf', '%PDF poder', { fields: { sign: 'on' } });
   const doc = get('SELECT id FROM documents WHERE case_id = ? AND sign_requested = 1', id);
   assert.equal((await mate.post(`${url}/firmar/${doc.id}`, { name: 'Pedro Socio', agree: 'on' })).status, 302);
@@ -1212,7 +1212,7 @@ test('a company case: the signature record names the account that signed, not th
 });
 
 test('a client cancels a paid consultation: the lawyer is told, Mis pagos says it, and only once', async () => {
-  const { c } = await newCase('cancela@test.local');
+  const { c } = await openCase('cancela@test.local');
   const u = get('SELECT id FROM users WHERE email = ?', 'cancela@test.local');
   const at = new Date(Date.now() + 5 * 864e5).toISOString();
   const k = run("INSERT INTO consultations (user_id, starts_at, mode, topic, status, pay_status, paid_at, created_at) VALUES (?,?,'video','','confirmed','paid',?,?)", u.id, at, new Date().toISOString(), new Date().toISOString()).id;
@@ -1230,12 +1230,12 @@ test('a client cancels a paid consultation: the lawyer is told, Mis pagos says i
 });
 
 test('a closed case asks for no payment and cannot be hired from a page left open', async () => {
-  const { c, url, id } = await newCase('cerrado@test.local');
+  const { c, url, id } = await openCase('cerrado@test.local');
   await c.post(`${url}/retirar`, { why: 'resuelto' });
   await c.post(`${url}/aceptar`, { currency: 'DOP' });
   assert.equal(get('SELECT quote_accepted_at FROM cases WHERE id = ?', id).quote_accepted_at, null);
   assert.match(await (await c.get(url)).text(), /Este caso está cerrado, así que no se contrató/);
-  const two = await newCase('cerrado2@test.local');
+  const two = await openCase('cerrado2@test.local');
   await two.c.post(`${two.url}/aceptar`, { currency: 'DOP' });
   run("UPDATE cases SET status = 'closed' WHERE id = ?", two.id);
   const html = await (await two.c.get('/portal/pagos')).text();
@@ -1244,7 +1244,7 @@ test('a closed case asks for no payment and cannot be hired from a page left ope
 });
 
 test('one file may answer two papers of the list; the same file twice for one paper is kept once', async () => {
-  const { c, url, id } = await newCase('mismo@test.local');
+  const { c, url, id } = await openCase('mismo@test.local');
   const put = (slot) => c.upload(`${url}/documentos`, 'cedulas.pdf', '%PDF cedulas', { fields: slot == null ? {} : { slot: String(slot) } });
   const n = () => get('SELECT COUNT(*) AS n FROM documents WHERE case_id = ?', id).n;
   await put(0); await put(0); assert.equal(n(), 1);
@@ -1257,7 +1257,7 @@ test('Leo answers questions, not statements; "ya lo subí" is answered from the 
   const { asks } = require('../src/leo-reply');
   for (const q of ['cuanto cuesta un divorcio', 'Hola, como funciona', 'quiero saber si atienden sábados', 'Do you work with foreigners', 'Kann ich in Dollar zahlen', '¿Y ahora?']) assert.ok(asks(q), q);
   for (const s of ['El título está a nombre de mi esposo.', 'Es un apartamento en Bávaro', 'La casa es de mi madre, que murió en 2019', 'Ya le subí el título del apartamento.']) assert.ok(!asks(s), s);
-  const { c, url, id } = await newCase('yasubi@test.local');
+  const { c, url, id } = await openCase('yasubi@test.local');
   const last = () => JSON.parse(get('SELECT leo_reply FROM messages WHERE case_id = ? ORDER BY id DESC LIMIT 1', id).leo_reply);
   await c.post(`${url}/mensajes`, { body: 'Ya le subí las cédulas' });
   assert.match(last().es, /Todavía no veo en el caso ningún documento de su lista/);
@@ -1268,7 +1268,7 @@ test('Leo answers questions, not statements; "ya lo subí" is answered from the 
 });
 
 test('the shared page: no paper the client does not have, the status, and never the payment', async () => {
-  const { c, url, id } = await newCase('comparte@test.local');
+  const { c, url, id } = await openCase('comparte@test.local');
   await c.post(`${url}/no-tengo`, { slot: '0', note: 'se perdió' });
   await c.post(`${url}/familia`, { name: 'Rosa', email: 'rosa@test.local', relation: 'hermana' });
   const rosa = browser(); await rosa.post('/registro', { ...account('rosa@test.local'), name: 'Rosa Prueba' });
@@ -1285,7 +1285,7 @@ test('the shared page: no paper the client does not have, the status, and never 
   assert.ok(html.indexOf('Casos que usted sigue') > 0 && html.indexOf('Casos que usted sigue') < html.indexOf('Empiece su primer caso'));
   // A finished case with a document still to sign says so
   run("UPDATE cases SET status = 'completed' WHERE id = ?", id);
-  await (await lawyerIn()).upload(`/admin/casos/${id}/documentos`, 'acta.pdf', '%PDF acta', { fields: { sign: 'on' } });
+  await (await deskIn()).upload(`/admin/casos/${id}/documentos`, 'acta.pdf', '%PDF acta', { fields: { sign: 'on' } });
   assert.equal(portalStep(id).icon, '✍️');
 });
 
