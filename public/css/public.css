@@ -2044,6 +2044,21 @@ html { scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; }
 .contact-facts dd { margin: 0.15rem 0 0; max-width: 62ch; }
 .legal-more { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .err-code { margin-top: 1.5rem; }
+.err-note { max-width: 32rem; margin-inline: auto; font-size: 0.95rem; color: var(--muted); overflow-wrap: anywhere; }
+.err-h { font-size: 1.25rem; margin: 1.6rem 0 0.7rem; }
+.err-close, .err-go { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; text-align: left; }
+.err-close { display: grid; gap: 0.5rem; }
+.err-close a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 0.6rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.err-close a:hover, .err-close a:focus-visible, .err-go a:hover, .err-go a:focus-visible { border-color: var(--teal); }
+.err-close small { color: var(--muted); }
+.err-page .err-search { margin: 1.4rem auto 1rem; }
+.err-go { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.err-go a { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; height: 100%; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.err-page > p { text-wrap: balance; }
+@media (max-width: 359px) {
+  .err-go { grid-template-columns: 1fr; }
+  .err-page .err-search .btn { flex: 1 1 100%; }
+}
 /* --- UX layer 10 --- */
 /* UX agent 10: services catalog (/servicios) and the shared shell (footer, phone tab bar, help bubble, Leo's guide) */
 /* ---------- Catalog: search first ---------- */
@@ -2836,8 +2851,6 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   #areas .card h3 a { text-decoration: none; }
   #areas .card h3 a::before { content: ""; position: absolute; inset: 0; }
   #areas .card h3::after { content: "→"; float: right; color: var(--muted); }
-  /* Footer: the list of areas repeats the menu; keep only the way to all of them */
-  .foot-areas li:not(.foot-all) { display: none; }
   /* Signed in, the footer is not where people navigate: keep it short */
   .site-footer.is-in .footer-quote, .site-footer.is-in .foot-areas { display: none; }
 }
@@ -2906,9 +2919,9 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
   .cat.is-ready:not(.searching) .cat-area:not(.is-open) .cat-blurb a { display: none; }
   .cat.is-ready:not(.searching) .cat-more { margin-top: 0.2rem; }
   .cat.is-ready .svc-guide { display: none; }
-  .foot-fold > summary { cursor: pointer; pointer-events: auto; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
-  .foot-fold > summary::after { content: "+"; font-size: 1.2rem; opacity: 0.7; }
-  .foot-fold[open] > summary::after { content: "–"; }
+  .foot-fold > summary { cursor: pointer; pointer-events: auto; display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
+  .foot-fold > summary::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin: 0 0.3rem 0.25rem 1rem; border: solid #9db4d6; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.25s ease; }
+  .foot-fold[open] > summary::after { transform: translateY(0.2rem) rotate(225deg); }
   .site-footer .foot-nav { grid-template-columns: 1fr; }
 }
 /* A case on a phone: sections as tabs */
@@ -2921,10 +2934,17 @@ body.is-searching .cat-try, body.is-searching .cat-sub { display: none; }
 .site-footer .foot-fold > summary { padding: 0; border: 0; }
 @media (max-width: 640px) {
   .site-footer .foot-nav { gap: 0; }
-  .site-footer .foot-fold > summary h2 { margin: 0; }
+  /* Each group is a row one can read and tap; its links stand in two columns, and the fine print closes the last one */
+  .site-footer .foot-fold > summary h2 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff; }
   .site-footer .foot-fold { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-  .site-footer .foot-areas { padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-  .site-footer .foot-fold > ul { padding-bottom: 0.6rem; }
+  .site-footer .foot-nav { padding-top: 0; }
+  .site-footer .foot-nav .foot-fold > ul { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; padding-bottom: 0.8rem; }
+  .site-footer .foot-nav .foot-fold > ul a { text-decoration: none; }
+  @media (max-width: 339px) {
+    .site-footer .foot-nav .foot-fold > ul { grid-template-columns: 1fr; }
+  }
+  .site-footer .foot-all { margin-top: 0.2rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .foot-nav + .fineprint { border-top: 0; margin-top: 0; }
 }
 .cat-row > .btn.btn-quiet, a.btn.btn-quiet { color: #002d62; }
 .site-footer .foot-fold > summary h2 { margin-top: 0; }
@@ -3514,7 +3534,7 @@ nav.c5-tabs .count { margin-left: 0.4rem; }
   .site-footer .footer-quote { display: none; }
   .site-footer .foot-top { gap: 0.6rem; }
   .site-footer .foot-top p { margin-block: 0.3rem; }
-  .site-footer .foot-nav { margin-top: 1rem; padding-top: 0.6rem; }
+  .site-footer .foot-nav { margin-top: 1rem; }
 }
 @media (max-width: 640px) {
   section:has(> .case-jump) > .stepper { display: none; }
@@ -4198,10 +4218,13 @@ a.case-lw:hover { border-color: rgba(0, 45, 98, 0.3); }
   [data-tip] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 }
 /* Offline page (public/offline.html, served by the service worker) */
+.offline-langs { margin-top: 1.6rem; }
+.offline-langs .link { min-height: 44px; padding: 0 0.6rem; }
 /* The Oficina Digital as an app: /portal/app */
 .pa .pa-plat { border: 1px solid rgba(0, 45, 98, .14); border-radius: 14px; padding: 0; margin: 0 0 .6rem; background: #fbfaf6; }
 .pa .pa-plat:last-of-type { border-bottom: 1px solid rgba(0, 45, 98, .14); }
-.pa .pa-plat summary { margin: 0; padding: .8rem 1rem; font-weight: 700; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pa .pa-plat summary { margin: 0; padding: .8rem 1rem; font-weight: 700; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .4rem .6rem; }
+.pa .pa-plat summary .pa-yours { grid-column: 2; justify-self: start; }
 .pa .pa-plat[open] { background: #fff; border-color: var(--teal, #0b5e8a); }
 .pa-yours { font-size: .75rem; font-weight: 700; color: #fff; background: var(--coral-dark, #a50e1f); padding: .1rem .55rem; border-radius: 99px; text-transform: uppercase; letter-spacing: .05em; }
 .pa-yours[hidden] { display: none; }
@@ -5068,7 +5091,7 @@ main > .section:first-child, main > .wrap.section:first-child { padding-top: cla
 .btn.btn-xl:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--coral-dark); }
 /* 5. Signed-in pages end calmly: the landscape and one line, not the whole public footer */
 .site-footer.foot-quiet { padding-block: 1.2rem calc(1.2rem + 4.6rem); }
-.site-footer.foot-quiet .foot-quiet-line { margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: center; text-align: center; }
+.site-footer.foot-quiet .foot-quiet-line { margin-block: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; justify-content: center; text-align: center; }
 .site-footer.foot-quiet a { color: rgba(255, 255, 255, 0.85); }
 @media (min-width: 761px) {
   .site-footer.foot-quiet { padding-bottom: 1.2rem; }
@@ -6212,7 +6235,6 @@ details.lw-note > .hint { margin: 0.2rem 0 0; }
   .lw-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .lw-topics a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0; padding: 0.4rem 0.6rem; border-radius: 14px; text-align: center; line-height: 1.25; overflow-wrap: anywhere; }
   .lw-topics a:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .foot-areas h2 { display: none; }
 }
 /* Booking: even rows of times, and "more days" as wide as the days */
 @media (min-width: 760px) {
