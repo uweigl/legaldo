@@ -843,11 +843,16 @@ r.get('/archivos/:id', (req, res) => {
 
 // ---------- consultations ----------
 r.get('/consulta', (req, res) => {
-  res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video', slot: String(req.query.hora || '').slice(0, 40) };
+  expireHolds();
+  res.locals.prefill = { topic: String(req.query.tema || '').slice(0, 1000), mode: MODES[req.query.modo] ? req.query.modo : 'video', slot: String(req.query.hora || '').slice(0, 40),
+    lang: String(req.query.idioma || ''), caseId: Number(req.query.caso) || null };
   // The time picked before signing in may have gone meanwhile: say so instead of losing it silently
   if (res.locals.prefill.slot && !require('../slots').isOpenSlot(res.locals.prefill.slot)) res.locals.slotGone = true;
   const myCases = all('SELECT id, ref, service_id FROM cases WHERE user_id = ? ORDER BY id DESC', req.user.id);
-  res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'), days: listSlots(), myCases, services });
+  res.render('portal/book', { title: res.locals.tr('Agendar consulta', 'Book a consultation', 'Beratung buchen'), days: listSlots(), myCases, services,
+    // Times already held and not paid: shown before the form, not as a refusal after filling it in
+    held: res.locals.resched ? [] : all(`SELECT * FROM consultations WHERE user_id = ? AND status = 'requested' AND pay_status = 'due' ORDER BY starts_at`, req.user.id),
+    maxHeld: require('../slots').MAX_UNPAID });
 });
 
 r.post('/consulta', (req, res) => {
@@ -859,12 +864,16 @@ r.post('/consulta', (req, res) => {
   if (!out.error) require('../site-stats').goal(req, 'consult');
   if (out.error) {
     res.flash('error', ...out.error);
-    return res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic));
+    // Everything chosen comes back; the time only while it is still free (the message already says so if it is not)
+    const slot = String(req.body.slot || ''), caseId = Number(req.body.case_id);
+    return res.redirect('/portal/consulta?modo=' + mode + '&tema=' + encodeURIComponent(topic) + (CALL_LANGS[req.body.lang] ? '&idioma=' + req.body.lang : '') +
+      (caseId ? '&caso=' + caseId : '') + (require('../slots').isOpenSlot(slot) ? '&hora=' + encodeURIComponent(slot) : ''));
   }
   res.redirect(`/portal/consultas/${out.id}/pago`);
 });
 
 function ownConsult(req, res, next) {
+  expireHolds();   // a hold past its time is over even if nobody has opened the calendar since
   const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ?`, Number(req.params.id), req.user.id);
   if (!k) { cases.discardFile(req); return res.status(404).render('error', { title: '404', code: 404 }); }
   req.consult = k;
@@ -874,12 +883,11 @@ function ownConsult(req, res, next) {
 r.get('/consultas/:id/pago', ownConsult, (req, res) => {
   const k = req.consult;
   if (k.status !== 'requested' && k.status !== 'confirmed') {
-    res.flash('error', 'Esa reserva ya no está activa: pasó el plazo para pagarla o se canceló. Elija un nuevo horario.', 'That booking is no longer active: the time to pay it ran out or it was cancelled. Choose a new time.', 'Diese Buchung ist nicht mehr aktiv: Die Zahlungsfrist ist abgelaufen oder sie wurde abgesagt. Wählen Sie eine neue Uhrzeit.');
+    res.flash('error', 'Esa reserva ya no está activa: pasó el plazo para pagarla o se canceló. Elija un nuevo horario; si ya pagó, suba ahí el mismo comprobante.', 'That booking is no longer active: the time to pay it ran out or it was cancelled. Choose a new time; if you already paid, upload the same receipt there.', 'Diese Buchung ist nicht mehr aktiv: Die Zahlungsfrist ist abgelaufen oder sie wurde abgesagt. Wählen Sie eine neue Uhrzeit; wenn Sie schon bezahlt haben, laden Sie dort denselben Beleg hoch.');
     return res.redirect('/portal/consulta');
   }
   if (k.pay_status === 'paid') return res.redirect('/portal#consultas');
-  const holdHours = (firm.consultation && firm.consultation.holdHours) || 24;
-  const holdUntil = new Date(Math.min(Date.parse(k.created_at) + holdHours * 3600e3, Date.parse(k.starts_at))).toISOString();
+  const holdUntil = new Date(require('../slots').holdEnds(k)).toISOString();
   const asked = Boolean(get(`SELECT id FROM reminders WHERE text LIKE ? AND done_at IS NULL`, `%consulta C-${k.id} %`));
   res.render('portal/consult-pay', { title: res.locals.tr('Pagar la consulta', 'Pay for the consultation', 'Beratung bezahlen'), k, holdUntil, ref: 'C-' + k.id, asked, myLawyer: require('../lawyers').cardFor(req.user) });
 });
@@ -901,9 +909,14 @@ r.post('/consultas/:id/datos', ownConsult, (req, res) => {
 });
 
 r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
+  const slots = require('../slots');
   const k = get('SELECT * FROM consultations WHERE id = ?', req.consult.id);   // as it is now, after the upload
   const back = `/portal/consultas/${k.id}/pago`;
   if (!sec.csrfValid(req)) { cases.discardFile(req); return res.status(403).render('error', { title: '403', code: 403 }); }
+  // The receipt came after the hold ran out: if nobody took the time meanwhile, the client keeps it
+  if (k.status === 'cancelled' && k.pay_status === 'due' && req.file && !req.uploadError && slots.holdEnds(k) <= Date.now() && slots.isOpenSlot(k.starts_at)) {
+    try { run(`UPDATE consultations SET status = 'requested' WHERE id = ? AND status = 'cancelled'`, k.id); k.status = 'requested'; } catch (_) { /* unique index: taken this instant */ }
+  }
   if (k.status !== 'requested' || k.pay_status === 'paid') { cases.discardFile(req); return res.redirect(back); }
   if (req.uploadError || !req.file) {
     const tooBig = req.uploadError && req.uploadError.code === 'LIMIT_FILE_SIZE';
@@ -924,7 +937,7 @@ r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
 });
 
 r.post('/consultas/:id/cancelar', (req, res) => {
-  const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ? AND status IN ('requested','confirmed')`, Number(req.params.id), req.user.id);
+  const k = get(`SELECT * FROM consultations WHERE id = ? AND user_id = ? AND (status = 'requested' OR (status = 'confirmed' AND starts_at > ?))`, Number(req.params.id), req.user.id, now());   // one whose hour has come is the lawyer's to close
   if (!k || !run(`UPDATE consultations SET status = 'cancelled' WHERE id = ? AND status IN ('requested','confirmed')`, k.id).changes) {
     res.flash('error', 'Esa consulta ya no se puede cancelar desde aquí.', 'That consultation can no longer be cancelled from here.', 'Diese Beratung kann hier nicht mehr abgesagt werden.');
     return res.redirect('/portal');

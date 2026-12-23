@@ -281,7 +281,9 @@ const bookView = (req, res, status, form, errors, existing) => {
 r.get('/consulta', (req, res) => {
   const q = req.originalUrl.slice(req.path.length);
   if (req.user) return res.redirect('/portal/consulta' + q);
-  bookView(req, res, 200, { topic: req.query.tema, mode: req.query.modo }, [], false);
+  const slot = clean(req.query.hora, 40);
+  if (slot && !require('../slots').isOpenSlot(slot)) res.locals.slotGone = true;
+  bookView(req, res, 200, { topic: req.query.tema, mode: req.query.modo, lang: clean(req.query.idioma, 5), slot }, [], false);
 });
 r.post('/consulta', (req, res) => {
   if (req.user) return res.redirect(307, '/portal/consulta');
@@ -294,7 +296,7 @@ r.post('/consulta', (req, res) => {
   let errors = [];
   const slots = require('../slots');
   if (!slots.isOpenSlot(f.slot)) errors.push({ field: 'slot', es: 'Elija un día y una hora libres.', en: 'Choose an open day and time.', de: 'Wählen Sie einen freien Tag und eine freie Uhrzeit.' });
-  if (f.mode !== 'video' && f.call_phone.replace(/\D/g, '').length < 7) errors.push({ field: 'book-phone', es: 'Escriba el número al que debemos llamarle.', en: 'Enter the number we should call you on.', de: 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.' });
+  if (f.mode !== 'video' && f.call_phone.replace(/\D/g, '').length < 7) errors.push({ field: 'call_phone', es: 'Escriba el número al que debemos llamarle.', en: 'Enter the number we should call you on.', de: 'Geben Sie die Nummer ein, unter der wir Sie anrufen sollen.' });
   if (f.topic.length < 5) errors.push({ field: 'topic', es: 'Indique brevemente el tema de la consulta.', en: 'Briefly describe what the consultation is about.', de: 'Beschreiben Sie kurz, worum es in der Beratung geht.' });
   errors = errors.concat(account.errors);
   if (sec.rateLimited('register:' + ip(req), 10, 60 * 60e3))

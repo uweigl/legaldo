@@ -868,7 +868,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (note && differs) note.hidden = false;
 
   // Portal: append local time to consultation times for clients abroad
-  const fullFmt = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
+  const fullFmt = new Intl.DateTimeFormat({ es: 'es-DO', en: 'en-US', de: 'de-DE' }[document.documentElement.lang] || 'es-DO', { dateStyle: 'medium', timeStyle: 'short' });
   document.querySelectorAll('time[data-local]').forEach((el) => {
     const d = new Date(el.dateTime);
     if (d.getTimezoneOffset() !== DR_OFFSET_MIN) { el.title = fullFmt.format(d); if (el.dataset.localLabel) { const s = document.createElement('span'); s.className = 'hint'; s.textContent = ' · ' + el.dataset.localLabel + ': ' + fullFmt.format(d); el.parentNode.appendChild(s); } }
@@ -1753,8 +1753,9 @@ try {
   const zoneCity = () => zoneName().split('/').pop().replace(/_/g, ' ');
   const dayFmts = {};   // one formatter per zone: making a new one for each date is slow
   const dayKey = (d, tz) => (dayFmts[tz || ''] || (dayFmts[tz || ''] = new Intl.DateTimeFormat('en-CA', tz ? { timeZone: tz } : {}))).format(d);
-  const timeFmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
-  const fullFmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  const loc = { es: 'es-DO', en: 'en-US', de: 'de-DE' }[lang] || lang;   // the same clock as the server's times: never 3:00 p. m. above 15:00
+  const timeFmt = new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit' });
+  const fullFmt = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
   const away = (d) => d.getTimezoneOffset() !== DR_OFFSET_MIN;
   // Deferred scripts run before DOMContentLoaded: wait for it, so this runs after the main script has set the page up
   const ready = (fn) => (document.readyState === 'complete' ? fn() : document.addEventListener('DOMContentLoaded', fn));
@@ -1770,7 +1771,21 @@ try {
       s.textContent = ' · ' + el.dataset.ux4Local + ': ' + fullFmt.format(d);
       el.parentNode.parentNode.appendChild(s);
     });
+    // The payment page: the consultation and the deadline in the visitor's own time
+    document.querySelectorAll('[data-mine-time]').forEach((el) => {
+      const d = new Date(el.dataset.mineTime);
+      if (isNaN(d) || !away(d)) return;
+      el.querySelector('strong').textContent = fullFmt.format(d) + (el.tagName === 'P' && zoneCity() ? ' (' + zoneCity() + ')' : '');
+      el.hidden = false;
+    });
     if (!form) return;
+    // Signing in from here keeps the time, the way to meet and the topic
+    const signin = form.querySelector('[data-book-signin]');
+    if (signin) form.addEventListener('focusout', () => {
+      const v = (n) => { const x = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('textarea[name="' + n + '"]'); return x ? x.value.trim() : ''; };
+      const q = [['hora', v('slot')], ['modo', v('mode')], ['idioma', v('lang')], ['tema', v('topic')]].filter((x) => x[1]).map((x) => x[0] + '=' + encodeURIComponent(x[1])).join('&');
+      signin.href = '/ingresar?next=' + encodeURIComponent('/portal/consulta' + (q ? '?' + q : ''));
+    });
 
     // 1. Say plainly whose clock the times are on
     const slots = [...form.querySelectorAll('input[name="slot"]')];
@@ -1782,7 +1797,11 @@ try {
       if (!away(d)) return;
       isAway = true;
       const other = dayKey(d, DR_TZ) !== dayKey(d);
-      el.textContent = (other ? new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(d) + ' ' : '') + timeFmt.format(d) + ' ' + (tz ? tz.dataset.mine : '');
+      // two pieces that never break inside: "vie 1:00 a. m." and, on the next line when it does not fit, "su hora"
+      [(other ? new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(d) + ' ' : '') + timeFmt.format(d), tz ? tz.dataset.mine : ''].forEach((t, i) => {
+        const s = document.createElement('bdi'); s.className = 'ux4-bit'; s.textContent = t;
+        if (i) el.append(' '); el.append(s);
+      });
     });
     if (tz && first) {
       const diff = DR_OFFSET_MIN - first.getTimezoneOffset(); // minutes the visitor is ahead of Santo Domingo
