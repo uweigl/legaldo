@@ -81,10 +81,11 @@
 
   // The switch: says "Sonidos" and whether it is on, to the eye and to a screen reader
   const paint = () => document.querySelectorAll('[data-sound-switch]').forEach((b) => { b.setAttribute('aria-checked', String(on())); b.dataset.tip = on() ? b.dataset.on : b.dataset.off; });
-  const set = (yes) => { store('localStorage', 'ld-sound', yes ? null : 'off'); if (!yes) hush(); paint(); if (yes) play('step'); };
+  const set = (yes) => { store('localStorage', 'ld-sound', yes ? null : 'off'); if (!yes) hush(); paint(); if (yes) play('step'); told(); };
+  const told = () => document.dispatchEvent(new CustomEvent('ld-sound-set', { detail: on() }));   // public/js/historia.js listens
   paint();
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-sound-switch]')) set(!on()); });
-  addEventListener('storage', (e) => { if (e.key === 'ld-sound') { if (!on()) hush(); paint(); } });
+  addEventListener('storage', (e) => { if (e.key === 'ld-sound') { if (!on()) hush(); paint(); told(); } });
 
   window.LegalSound = { play: (n) => { play(n); }, moment, next, on, set, answer: answers ? { name: pass[1] || '' } : null };
 

@@ -10,7 +10,83 @@
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   root.classList.add('hx-on');
   var sound = function (n) { if (window.LegalSound) window.LegalSound.play(n); };
-  root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) sound('page'); else if (e.target.closest('.hx-chips button, .hx-pill, .hx-q-dial button')) sound('tap'); });
+  root.addEventListener('click', function (e) { if (e.target.closest('.hx-card > summary')) { var c = e.target.closest('details'); if (c.open || !cue(c.closest('[data-hx-era]'))) sound('page'); } else if (e.target.closest('.hx-chips button, .hx-pill, .hx-q-dial button')) sound('tap'); });
+
+  // ---------- how each time sounds (public/js/historia-ambiente.js makes it, in a worker) ----------
+  // Nothing before the reader has touched the page, and never with the site's sounds off. The road, then each era, melts
+  // into the next as it comes into view: full over the picture, half under the cards, silent past the last era, in a
+  // hidden tab and after three minutes without a move. It steps back while one of the site's own sounds plays.
+  var hear = function () {}, cue = function () { return false; };
+  (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, LS = window.LegalSound, btns = $$('[data-hx-snd]');
+    if (!AC || !LS || !window.Worker || !root.dataset.amb) return;
+    var ctx = null, out = null, wk = null, bufs = {}, asked = {}, on = null, want = '', level = 0, begun = false, rest = 0, gone = 0;
+    btns.forEach(function (b) { b.hidden = false; });
+    var paintS = function () { var yes = begun && LS.on(); btns.forEach(function (b) { b.setAttribute('aria-checked', String(yes)); }); };
+    var fade = function (g, v, secs) { var t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, secs / 3); };
+    var ask = function (n) {
+      if (!n || bufs[n] || asked[n]) return; asked[n] = 1;
+      if (!wk) { wk = new Worker(root.dataset.amb); wk.onmessage = got; wk.onerror = function () { begun = false; btns.forEach(function (b) { b.hidden = true; }); }; }
+      wk.postMessage(n);
+    };
+    var got = function (e) {
+      var m = e.data, b = ctx.createBuffer(2, m.ch[0].length, m.rate); b.getChannelData(0).set(m.ch[0]); b.getChannelData(1).set(m.ch[1]);
+      delete asked[m.name]; bufs[m.name] = b; if (m.name.slice(0, 2) !== 'c-') tune(); else if (m.name === due.name && performance.now() - due.t < 700) strike(b);
+    };
+    var tune = function () {   // the scene that should be heard now, at the level it should have
+      if (!ctx) return; var name = begun && LS.on() && !document.hidden && level && !rest ? want : '';
+      if (on && on.name !== name) { var old = on; on = null; fade(old.g, 0, 1.6); old.src.stop(ctx.currentTime + 3.2); }
+      clearTimeout(gone);
+      if (!name) { gone = setTimeout(function () { if (!on && ctx.state === 'running') ctx.suspend().catch(function () {}); }, 3600); return; }
+      if (ctx.state !== 'running') ctx.resume().catch(function () {});
+      if (!bufs[name]) { ask(name); return; }
+      if (!on) {
+        var src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = bufs[name]; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(out); src.start(); on = { name: name, src: src, g: g };
+        // Keep what is near on the road, let go of the rest: a scene is a few megabytes
+        var order = scenes.indexOf(name); Object.keys(bufs).forEach(function (k) { var i = scenes.indexOf(k); if (i >= 0 && Math.abs(i - order) > 1) delete bufs[k]; });
+        ask(scenes[order + 1]); if (order) ask('c-' + name);
+      }
+      fade(on.g, level, 1.4);
+    };
+    var scenes = ['camino'].concat(eras0().map(function (e) { return e.id; }));
+    function eras0() { return $$('[data-hx-era]'); }
+    var last = eras0().slice(-1)[0], lead = $('.hx-hero');
+    hear = function (now, sy) {
+      var end = last.offsetTop + last.offsetHeight + (root.offsetTop || 0), n = now < 0 ? 'camino' : scenes[now + 1], l;
+      if (sy + vh * 0.35 > end) l = 0;
+      else if (now < 0) l = sy < lead.offsetHeight ? 0.8 : 0.35;
+      else l = sy < pts[now * 3 + 1].y ? 1 : 0.5;
+      if (begun) awake();
+      if (n === want && l === level) return; want = n; level = l; tune();
+    };
+    var napping = 0, awake = function () { clearTimeout(napping); napping = setTimeout(function () { rest = 1; tune(); }, 180000); if (rest) { rest = 0; tune(); } };
+    var begin = function () {
+      if (begun || !LS.on()) return; begun = true;
+      ctx = new AC(); out = ctx.createGain(); out.connect(ctx.destination); ctx.resume().catch(function () {});
+      paintS(); awake(); tune();
+    };
+    var due = { name: '', t: 0 }, strike = function (b) { var s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(); duck(b.duration); };
+    var duck = function (secs) { if (!on) return; var t = ctx.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0.35, t, 0.05); out.gain.setTargetAtTime(1, t + secs * 0.8, 0.5); };
+    cue = function (era) {
+      if (!era || !LS.on()) return false; begin(); if (!ctx) return false;
+      var n = 'c-' + era.id, t = performance.now(); if (t - due.t < 350) return true; due = { name: n, t: t };
+      if (ctx.state !== 'running') ctx.resume().catch(function () {});
+      if (bufs[n]) strike(bufs[n]); else ask(n); return true;
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!begun && LS.on()) begin(); else LS.set(!LS.on());
+    }); });
+    ['pointerup', 'keydown'].forEach(function (t) { document.addEventListener(t, function f(e) {
+      if (e.isTrusted === false || e.target.closest && e.target.closest('[data-hx-snd], [data-sound-switch]') || t === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
+      if (begun) { awake(); return; } begin();
+    }, { passive: true }); });
+    document.addEventListener('ld-sound', function () { if (ctx) duck(0.6); });
+    document.addEventListener('ld-sound-set', function (e) { if (e.detail && !begun) begin(); paintS(); if (ctx) { if (e.detail) awake(); tune(); } });
+    document.addEventListener('visibilitychange', tune); addEventListener('pagehide', function () { if (ctx) ctx.suspend().catch(function () {}); });
+    addEventListener('pageshow', function (e) { if (e.persisted) tune(); });
+    paintS();
+  })();
 
   // ---------- the rail: years against the page's own height ----------
   var rail = $('[data-hx-rail]'), track = $('[data-hx-track]'), odo = $('[data-hx-odo]');
@@ -50,6 +126,7 @@
     var at = between(sy, 'y', 'at'); setYear(between(sy, 'y', 'year'));
     track.style.setProperty('--at', at.toFixed(4));
     var now = -1; for (var i = 0; i < eras.length; i++) if (sy >= pts[i * 3].y - 12) now = i;   // a few pixels early: a jump lands on the edge
+    hear(now, sy);
     if (now !== cur) { cur = now; links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); }
     if (calm.matches) return;
     depth.forEach(function (d) {

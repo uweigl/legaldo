@@ -5616,6 +5616,21 @@ button.hx-pick:not(:disabled):hover { transform: translateY(-4px); }
 @media (max-width: 340px) {
   .hx-rights { grid-template-columns: minmax(0, 1fr); }
 }
+/* The sound of each period: a speaker on the rail, always at hand, and one under the title */
+.hx-snd, .hx-hear button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 44px; border: 0; background: none; color: #f6ecdb; font: inherit; cursor: pointer; }
+.hx-snd[hidden], .hx-hear button[hidden] { display: none; }
+.hx-snd { flex: none; width: 44px; height: 44px; margin-right: -0.5rem; padding: 0; border-radius: 50%; }
+.hx-hear { margin: 0.6rem 0 0; }
+.hx-hear button { padding: 0; font-size: 1.05rem; }
+.hx-hear svg { color: var(--hx-gold); }
+.hx-snd[aria-checked=true] { color: var(--hx-gold); }
+.hx-snd:hover, .hx-hear button:hover { color: #fff; }
+[data-hx-snd] .snd-off { opacity: 0; }
+[data-hx-snd][aria-checked=false] .snd-waves { opacity: 0; }
+[data-hx-snd][aria-checked=false] .snd-off { opacity: 1; }
+@media (max-width: 700px) {
+  .hx-rail .hx-snd { margin-left: -0.5rem; }
+}
 /* The same question, another year */
 .hx-ask { padding: clamp(3.2rem, 9vw, 7rem) 0; background: #1d150e; }
 .hx-tabs { margin: 0 0 1.4rem; }

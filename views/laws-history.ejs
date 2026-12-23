@@ -6,7 +6,7 @@
   const lineLang = (h) => (lang === 'de' && !h.de ? ' lang="en"' : '');
   const span = (e) => e.from + '–' + (e.to || tr('hoy', 'today', 'heute'));
 %>
-<div class="hx" data-hx data-now="<%= now %>">
+<div class="hx" data-hx data-now="<%= now %>" data-amb="<%= A('/js/historia-ambiente.js') %>">
   <section class="hx-hero" aria-labelledby="hx-h1">
     <picture class="hx-pic" data-depth><source media="(max-width: 700px)" srcset="<%= A('/img/historia/camino-m.webp') %>" width="736" height="900"><img src="<%= A('/img/historia/camino.webp') %>" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
     <div class="hx-hero-in">
@@ -14,12 +14,14 @@
       <h1 id="hx-h1"><%= tr('Las leyes en la historia dominicana', 'Laws in Dominican history', 'Gesetze in der dominikanischen Geschichte') %></h1>
       <p class="hx-lead"><%= tr('Este camino empieza en 1844 y llega hasta su puerta. Cada parada es una ley que cambió cómo vive la gente.', 'This road starts in 1844 and leads to your door. Every stop is a law that changed how people live.', 'Dieser Weg beginnt 1844 und führt bis vor Ihre Tür. Jeder Halt ist ein Gesetz, das das Leben der Menschen verändert hat.') %></p>
       <p class="hx-go"><a class="btn btn-large" href="#<%= eras[0].id %>"><%= tr('Empezar en 1844', 'Start in 1844', 'In 1844 beginnen') %> ↓</a> <a class="hx-alt" href="#su-ano"><%= tr('O empezar por el año en que usted nació', 'Or start with the year you were born', 'Oder mit Ihrem Geburtsjahr beginnen') %></a></p>
+      <p class="hx-hear"><button type="button" role="switch" aria-checked="false" data-hx-snd hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5 7 9H3.5v6H7l4.5 4z"/><g class="snd-waves"><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="snd-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg> <%= tr('Sonido de cada época', 'Sound of each period', 'Klang jeder Epoche') %></button></p>
     </div>
   </section>
 
   <nav class="hx-rail" data-hx-rail aria-label="<%= tr('Línea del tiempo', 'Timeline', 'Zeitleiste') %>">
     <p class="hx-odo" data-hx-odo aria-hidden="true"><% String(eras[0].from).split('').forEach((d) => { %><span><%= d %></span><% }) %></p>
     <div class="hx-track" data-hx-track><ol><% eras.forEach((e) => { %><li><a href="#<%= e.id %>" title="<%= L(e.name) %>"><b><%= e.from %></b><span class="sr-only">: <%= L(e.name) %></span></a></li><% }) %></ol><i class="hx-fill" aria-hidden="true"></i><i class="hx-thumb" data-hx-thumb aria-hidden="true"></i></div>
+    <button type="button" class="hx-snd" role="switch" aria-checked="false" data-hx-snd hidden aria-label="<%= tr('Sonido de cada época', 'Sound of each period', 'Klang jeder Epoche') %>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5 7 9H3.5v6H7l4.5 4z"/><g class="snd-waves"><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="snd-off" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
   </nav>
 
   <section class="hx-birth" id="su-ano" aria-labelledby="su-ano-t">
