@@ -66,7 +66,7 @@ const TOPICS = {
   migracion: { es: 'Migración y nacionalidad', en: 'Migration and nationality', de: 'Migration und Staatsangehörigkeit' },
   ambiente: { es: 'Medio ambiente y energía', en: 'Environment and energy', de: 'Umwelt und Energie' },
 };
-// Each law's picture is its own: public/img/leyes/<id>.webp, drawn by scripts/law-art.js (one scene per id, never shared)
+// Each law's picture is its own: public/img/leyes/<id>.webp, rendered by scripts/law-art3d/foto.py (one scene per id, never shared)
 const img = (id) => '/img/leyes/' + id + '.webp';
 
 const dir = __dirname;

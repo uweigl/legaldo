@@ -45,7 +45,7 @@ function check(file) {
     if (!l.status || !['vigente', 'modificada', 'derogada'].includes(l.status.code)) err('status.code: vigente | modificada | derogada');
     else if (l.status.note !== null) pair(l.status.note, 'status.note');
     if (!TOPICS[l.topic]) err(`topic "${l.topic}": one of ${Object.keys(TOPICS).join(', ')}`);
-    if (!fs.existsSync(path.join(__dirname, '..', 'public', 'img', 'leyes', base + '.webp'))) err(`its picture public/img/leyes/${base}.webp: add a scene in scripts/law-art/ and run node scripts/law-art.js ${base}`);
+    if (!fs.existsSync(path.join(__dirname, '..', 'public', 'img', 'leyes', base + '.webp'))) err(`its picture public/img/leyes/${base}.webp: add a scene scripts/law-art3d/sc/${base}.py and run foto.py ${base} final`);
     if (l.art !== undefined) err('art: each law has its own picture now (public/img/leyes/<id>.webp); remove the field');
     pair(l.summary, 'summary', 160);
     pair(l.intro, 'intro', 700);

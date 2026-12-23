@@ -30,8 +30,7 @@ test('every law file passes scripts/check-laws.js and has a picture of its own',
     assert.ok(!seen.has(h), `${id}.webp is the same picture as ${seen.get(h)}.webp`);
     seen.set(h, id);
   }
-  const scenes = require('../scripts/law-art').names();
-  for (const id of seen.values()) assert.ok(scenes.includes(id), `scripts/law-art/ has no scene for ${id}`);
+  for (const id of seen.values()) assert.ok(require('node:fs').existsSync(`${__dirname}/../scripts/law-art3d/sc/${id}.py`), `scripts/law-art3d/sc/ has no scene for ${id}`);
 });
 
 test('the library lists every law by topic, and its search works without script', async () => {

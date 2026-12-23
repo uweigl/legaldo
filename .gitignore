@@ -2,3 +2,6 @@ node_modules/
 data/
 .env
 .claude/worktrees/
+scripts/law-art3d/out/
+scripts/law-art3d/*.lock
+__pycache__/

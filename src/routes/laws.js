@@ -1,5 +1,5 @@
 // Biblioteca Juris (the law library): /leyes (every law, by topic, with a search that works without script) and /leyes/:id (one law
-// explained in plain words). The laws live in config/leyes/<id>.js; the drawings come from scripts/law-art.js.
+// explained in plain words). The laws live in config/leyes/<id>.js; the pictures come from scripts/law-art3d/.
 const express = require('express');
 const leyes = require('../../config/leyes');
 const services = require('../../config/services');
