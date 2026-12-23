@@ -37,3 +37,16 @@ test('Leo’s answers about each step of working with the firm match how the por
     assert.ok(r && r.sure && r.doc.id === id, q + ' → ' + (r && r.doc.id));
   }
 });
+
+test('family and estate services say what to bring, and nothing the law forbids', () => {
+  const own = services.list.filter((s) => s.area === 'familia' || s.area === 'patrimonio');
+  // Someone reporting violence or abuse is asked for no papers first; every other service has its list.
+  assert.deepEqual(own.filter((s) => !s.docs.length).map((s) => s.id).sort(), ['agresion-sexual', 'proteccion-menores', 'violencia']);
+  for (const s of own) {
+    assert.equal(new Set(s.docs.map((d) => d.es)).size, s.docs.length, s.id + ' asks for a document twice');
+    for (const d of s.docs) assert.ok(d.es && d.en && d.de, s.id);
+  }
+  // Código Civil art. 1395: the marriage contract cannot change after the wedding. Ley 4-23 art. 149: nobody marries before 18.
+  assert.match(services.byId['regimen-matrimonial'].summary.es, /antes de casarse.*ya no se cambia/);
+  assert.match(services.byId.emancipacion.summary.es, /prohíbe antes de los 18/);
+});
