@@ -44,7 +44,38 @@ test('deadlines: labour periods start the day after the contract ends', () => {
 test('heirs: children share equally; a will frees 1/2, 1/3 or 1/4', () => {
   assert.deepEqual([1, 2, 5].map((n) => T.heirs({ hijos: String(n), testamento: 'si' }).free), ['1/2', '1/3', '1/4']);
   assert.equal(T.heirs({ hijos: '3' }).perChild, '1/3');
-  assert.equal(T.heirs({ hijos: '0', padres: 'si' }).group, 'padres');
+});
+test('heirs without children: parents and siblings share by arts. 746 to 753; a will by arts. 915 and 916', () => {
+  const h = (padres, hermanos) => { const r = T.heirs({ hijos: '0', padres, hermanos }); return [r.group, r.eachParent, r.siblings, r.free]; };
+  assert.deepEqual(h('dos', 'si'), ['padres-hermanos', '1/4', '1/2', '1/2']);
+  assert.deepEqual(h('uno', 'si'), ['padres-hermanos', '1/4', '3/4', '3/4']);
+  assert.deepEqual(h('dos', 'no'), ['padres', '1/2', null, '1/2']);
+  assert.deepEqual(h('no', 'si'), ['hermanos', null, '1', null]);
+  assert.deepEqual(h('no', 'no'), ['otros', null, null, null]);
+  // with children the parents and siblings do not matter; without children both must be answered
+  assert.deepEqual(T.heirsErrors({ hijos: '2', casado: 'no', testamento: 'no' }), []);
+  assert.deepEqual(T.heirsErrors({ hijos: '0', casado: 'no', testamento: 'no' }).map((e) => e.field), ['padres', 'hermanos']);
+});
+test('deadlines: a missing day ends the month, overtime runs from the end of the contract, contract liability is two years', () => {
+  assert.equal(T.deadlineFor('despido', '2026-12-30', '2027-01-01').end, '2027-02-28');
+  assert.equal(T.deadlineFor('horas-extra', '2026-11-10', '2026-11-20').end, '2026-12-11');
+  assert.equal(T.deadlineFor('contrato', '2025-03-01', '2026-12-01').end, '2027-03-01');
+});
+test('trademark classes: short words match whole, German compounds are found', () => {
+  const first = (q) => (T.findClasses(q)[0] || {}).n;
+  for (const [q, n] of [['ron', 33], ['pan', 30], ['bar', 43], ['Sportbekleidung', 25], ['ropa deportiva', 25], ['sportswear', 25], ['Restaurant', 43], ['Kaffee', 30], ['zapatos', 25]]) assert.equal(first(q), n, q);
+  assert.deepEqual(T.findClasses('de la para'), []);
+});
+test('coming dates: working days, holidays and weekends move them; Christmas pay stays on the 20th', () => {
+  const at = (d) => T.comingDates(d).map((x) => x.date);
+  assert.deepEqual(at('2026-12-23'), ['2027-01-07', '2027-01-11', '2027-01-15', '2027-01-20', '2027-03-31', '2027-04-30']);
+  const may = T.comingDates('2027-05-06').find((x) => x.due.day === 15);
+  assert.equal(may.date, '2027-05-17'); assert.equal(may.moved, true);
+  assert.ok(T.comingDates('2026-12-19', 9).some((x) => x.date === '2026-12-20'));
+});
+test('forming an association goes to the Ministerio de Justicia; an EIRL has no formation tax', () => {
+  assert.ok(T.formation.asfl.steps.some((x) => /Ministerio de Justicia/.test(x.es)));
+  assert.ok(!T.formation.eirl.steps.some((x) => /1 %/.test(x.es)));
 });
 
 test('overtime: 35% more from 44 to 68 hours a week, double beyond (arts. 147 and 203)', () => {

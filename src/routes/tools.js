@@ -12,6 +12,9 @@ const T = require('../tools');
 const { PLACE_OF } = require('../../config/public-offices');
 const ai = require('../ai-review');
 
+// What the State charges for a service, with its source (views/partials/gov-fees.ejs), next to a tool's result.
+const govFees = require('../../config/gov-fees');
+const govOf = (id, L, skip) => { const gov = govFees.get(id); return gov ? { s: services.byId[id], gov, govLines: govFees.lines(gov, L).filter((x) => !skip || !skip.test(x.amount)) } : null; };
 const r = express.Router();
 const tr = (res) => res.locals.tr;
 const tool = (id) => T.catalog.find((t) => t.id === id);
@@ -78,10 +81,10 @@ r.get('/buscar/falta', (req, res) => {
   res.status(204).end();
 });
 
-r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools'), catalog: T.catalog, groups: T.GROUPS, aiEnabled: ai.enabled() }));
+r.get('/herramientas', (req, res) => res.render('tools/index', { title: tr(res)('Herramientas gratuitas', 'Free tools', 'Kostenlose Tools'), catalog: T.catalog, groups: T.GROUPS, aiEnabled: ai.enabled() }));
 
 r.get('/herramientas/requisitos-constitucion', (req, res) =>
-  render(res, 'requisitos-constitucion', 'tools/requirements', { formation: T.formation, pick: T.formation[req.query.tipo] ? req.query.tipo : null }));
+  render(res, 'requisitos-constitucion', 'tools/requirements', { formation: T.formation, pick: Object.hasOwn(T.formation, req.query.tipo) ? req.query.tipo : null, fees: Object.hasOwn(T.formation, req.query.tipo) ? govOf(T.formation[req.query.tipo].service, res.locals.L) : null }));
 
 r.get('/herramientas/nombre-empresa', (req, res) => {
   const type = T.DESIGNATORS[req.query.tipo] ? req.query.tipo : '';
@@ -95,7 +98,7 @@ r.get('/herramientas/nombre-empresa', (req, res) => {
 r.get('/herramientas/clase-marca', (req, res) =>
   render(res, 'clase-marca', 'tools/class', { q: String(req.query.q || '').slice(0, 120), results: req.query.q ? T.findClasses(req.query.q) : null, all: T.NICE }));
 
-const check = (id, questions, intro) => (req, res) => render(res, id, 'tools/check', { questions, intro, q: req.query, result: T.runCheck(questions, req.query) });
+const check = (id, questions, intro) => (req, res) => render(res, id, 'tools/check', { questions, intro, q: req.query, result: T.runCheck(questions, req.query), incomplete: questions.some((x) => req.query[x.id] !== undefined) && !T.runCheck(questions, req.query) });
 r.get('/herramientas/salud-empresa', check('salud-empresa', T.businessCheck, { es: 'Responda con sinceridad; no guardamos sus respuestas.', en: 'Answer honestly; we do not store your answers.', de: 'Antworten Sie ehrlich; wir speichern Ihre Antworten nicht.' }));
 r.get('/herramientas/plan-patrimonial', check('plan-patrimonial', T.estateCheck, { es: 'Siete preguntas sobre lo esencial para proteger a su familia.', en: 'Seven questions on the essentials to protect your family.', de: 'Sieben Fragen zum Wesentlichen, um Ihre Familie zu schützen.' }));
 
@@ -112,7 +115,7 @@ r.get('/herramientas/salario-de-navidad', (req, res) => {
 r.get('/herramientas/costos-compra-inmueble', (req, res) => {
   const q = req.query, tried = q.precio !== undefined;
   const errors = tried ? T.propertyErrors(q) : [];
-  render(res, 'costos-compra-inmueble', 'tools/property', { q, errors, rate: T.TRANSFER_RATE, result: tried && !errors.length ? T.propertyCosts(q) : null });
+  render(res, 'costos-compra-inmueble', 'tools/property', { fees: govOf('compraventa', res.locals.L, /%/), q, errors, rate: T.TRANSFER_RATE, result: tried && !errors.length ? T.propertyCosts(q) : null });
 });
 // The same tools, answered for one common case each: an indexable page per question people actually type.
 const fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -130,7 +133,7 @@ r.get('/herramientas/costos-compra-inmueble/:precio', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   const n = Number(req.params.precio), r0 = T.propertyCosts({ precio: String(n) });
   render(res, 'costos-compra-inmueble', 'tools/property', { title: qp.title, question: qp, description: { es: `Para una casa o apartamento de RD$${fmtN(n)}, el impuesto de transferencia (3%) es RD$${fmtN(r0.tax)}, si la tasación de la DGII no es mayor. Vea el desglose completo.`, en: `For a RD$${fmtN(n)} home, the 3% transfer tax is RD$${fmtN(r0.tax)}, unless the DGII appraisal is higher. See the full breakdown.`, de: `Bei einem Haus oder einer Wohnung für RD$${fmtN(n)} beträgt die Grunderwerbsteuer (3 %) RD$${fmtN(r0.tax)}, sofern die Schätzung der DGII nicht höher ist. Sehen Sie die ganze Aufstellung.` },
-    q: { precio: String(n) }, errors: [], rate: T.TRANSFER_RATE, result: r0 });
+    fees: govOf('compraventa', res.locals.L, /%/), q: { precio: String(n) }, errors: [], rate: T.TRANSFER_RATE, result: r0 });
 });
 // Our pages for people living in that country: they carry the address and fees of the JCE's office there.
 const placesFor = (country) => (PLACE_OF[country] || []).map((slug) => require('../../config/places').find((p) => p.slug === slug)).filter(Boolean);
@@ -170,7 +173,10 @@ r.get('/herramientas/vacaciones-preaviso', (req, res) => {
 r.get('/herramientas/plazos-para-reclamar', (req, res) => {
   const pick = T.DEADLINES.find((x) => x.id === req.query.caso) || null;
   if (pick && !req.query.fecha) return moved(req, res, `/herramientas/plazos-para-reclamar/${pick.id}`);
-  render(res, 'plazos-para-reclamar', 'tools/deadlines', { deadlines: T.DEADLINES, pick, q: req.query, result: pick && req.query.fecha ? T.deadlineFor(pick.id, req.query.fecha, today()) : null });
+  const day = T.isoDate(req.query.fecha), errors = [];
+  if (pick && !day) errors.push({ field: 'fecha', es: 'No pudimos leer la fecha. Escriba día, mes y año, por ejemplo 15/03/2026.', en: 'We could not read the date. Enter day, month and year, for example 15/03/2026.', de: 'Wir konnten das Datum nicht lesen. Geben Sie Tag, Monat und Jahr ein, zum Beispiel 15/03/2026.' });
+  else if (pick && day > today()) errors.push({ field: 'fecha', es: 'Esa fecha aún no ha llegado. Escriba el día en que pasó o en que terminó el contrato.', en: 'That date has not come yet. Enter the day it happened or the contract ended.', de: 'Dieses Datum liegt in der Zukunft. Geben Sie den Tag ein, an dem es passiert ist oder der Vertrag endete.' });
+  render(res, 'plazos-para-reclamar', 'tools/deadlines', { deadlines: T.DEADLINES, pick, errors, q: { ...req.query, fecha: day || req.query.fecha }, result: pick && !errors.length ? T.deadlineFor(pick.id, day, today()) : null });
 });
 r.get('/herramientas/plazos-para-reclamar/:caso', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
@@ -178,7 +184,7 @@ r.get('/herramientas/plazos-para-reclamar/:caso', (req, res, next) => {
   const span = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' año' : ' años') : pick.months + (pick.months === 1 ? ' mes' : ' meses');
   const spanEn = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' year' : ' years') : pick.months + (pick.months === 1 ? ' month' : ' months');
   const spanDe = pick.months >= 12 ? (pick.months / 12) + (pick.months === 12 ? ' Jahr' : ' Jahre') : pick.months + (pick.months === 1 ? ' Monat' : ' Monate');
-  render(res, 'plazos-para-reclamar', 'tools/deadlines', { title: qp.title, question: qp, deadlines: T.DEADLINES, pick, q: { caso: pick.id }, result: null,
+  render(res, 'plazos-para-reclamar', 'tools/deadlines', { title: qp.title, question: qp, deadlines: T.DEADLINES, pick, errors: [], q: { caso: pick.id }, result: null,
     description: { es: `El plazo es de ${span}, contado desde ${pick.from.es} (${pick.art.es}). Escriba la fecha y vea su último día para reclamar.`, en: `The deadline is ${spanEn}, counted from ${pick.from.en} (${pick.art.en}). Enter the date and see your last day to claim.`, de: `Die Frist beträgt ${spanDe}, gerechnet ab ${pick.from.de || pick.from.en} (${pick.art.de || pick.art.en}). Geben Sie das Datum ein und sehen Sie Ihren letzten Tag für die Geltendmachung.` } });
 });
 r.get('/herramientas/pension-alimentaria', (req, res) => {
@@ -190,8 +196,10 @@ r.get('/herramientas/pension-alimentaria/:caso', (req, res, next) => {
   const qp = questionOf(req.path); if (!qp) return next();
   render(res, 'pension-alimentaria', 'tools/support', { title: qp.title, description: qp.description, question: qp, cases: T.SUPPORT_CASES, pick: T.SUPPORT_CASES.find((x) => x.id === req.params.caso) });
 });
-r.get('/herramientas/quien-hereda', (req, res) =>
-  render(res, 'quien-hereda', 'tools/heirs', { q: req.query, result: req.query.hijos !== undefined ? T.heirs(req.query) : null }));
+r.get('/herramientas/quien-hereda', (req, res) => {
+  const tried = req.query.hijos !== undefined, errors = tried ? T.heirsErrors(req.query) : [];
+  render(res, 'quien-hereda', 'tools/heirs', { q: req.query, errors, result: tried && !errors.length ? T.heirs(req.query) : null });
+});
 r.get('/herramientas/requisitos-tramites', (req, res) => {
   const pick = T.PROCEDURES.find((x) => x.id === req.query.tramite);
   if (pick) return moved(req, res, `/herramientas/requisitos-tramites/${pick.id}`);
@@ -215,7 +223,7 @@ r.get('/herramientas/bonificacion', (req, res) => {
   const cierre = T.isoDate(q.cierre) || `${yearNow() - 1}-12-31`;
   render(res, 'bonificacion', 'tools/bonus', { q: { ...q, inicio: T.isoDate(q.inicio) || q.inicio, cierre }, errors, result: tried && !errors.length ? T.bonusCap({ ...q, cierre }) : null });
 });
-r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES }));
+r.get('/herramientas/calendario-cumplimiento', (req, res) => render(res, 'calendario-cumplimiento', 'tools/calendar', { calendar: T.calendar, agencies: T.AGENCIES, coming: T.comingDates(today()) }));
 
 r.get('/herramientas/prestaciones-laborales', (req, res) => {
   const str = (v) => (typeof v === 'string' ? v.slice(0, 40) : '');

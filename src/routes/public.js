@@ -127,7 +127,7 @@ function recommendEntity(q) {
 }
 r.get('/herramientas/tipo-de-empresa', (req, res) => {
   const id = recommendEntity(req.query);
-  res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Unternehmensform passt zu mir?'), q: req.query, result: id ? services.byId[id] : null });
+  res.render('tool-entity', { title: res.locals.tr('¿Qué tipo de empresa me conviene?', 'Which company type fits me?', 'Welche Gesellschaftsform passt zu mir?'), ...require('../tools').footer('tipo-de-empresa'), q: req.query, result: id ? services.byId[id] : null });
 });
 
 // Family access (src/case-shares.js): the link in the invitation email. Signed in with the invited email, it opens
