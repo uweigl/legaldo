@@ -5513,7 +5513,7 @@ html.h-lwt { scroll-behavior: auto; scroll-padding-top: calc(var(--hdr-h, 60px) 
 .pk-is-pre .pk-chosen [data-pk-change] { padding: 0.2rem 0.6rem; }
 .lw-sticky .s2-sticky-what small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Law search: a case is one tap away (views/laws.ejs) */
-.lw-case { margin: 0.8rem 0 0; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.lw-case { margin: 0.8rem 0 1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .lw-case p { margin: 0 0 0.4rem; }
 .lw-case .actions { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .lw-case-none { border-left: 4px solid #237d76; }
@@ -5537,13 +5537,19 @@ html.h-lwt { scroll-behavior: auto; scroll-padding-top: calc(var(--hdr-h, 60px) 
 .lw-results mark { background: #ffe9a8; color: inherit; border-radius: 3px; padding: 0 0.1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .lw-answer, .lw-jump { position: relative; background: linear-gradient(135deg, #fffaf0, #fff 60%); border: 1px solid #ecd9a8; border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 1rem 1.2rem; margin: 0 0 1.1rem; box-shadow: var(--shadow); }
 .lw-jump { border-left-color: var(--teal); background: linear-gradient(135deg, #f3f6fb, #fff 60%); border-color: #cdd6e4; }
-.lw-answer-k { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.35rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.lw-answer-k { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.35rem; display: flex; align-items: baseline; gap: 0.4rem; }
 .lw-jump .lw-answer-k { color: var(--teal); }
 .lw-spark { width: 0.7rem; height: 0.7rem; flex: none; background: var(--gold); transform: rotate(45deg); border-radius: 2px; }
 .lw-answer-h { font-weight: 700; margin: 0 0 0.2rem; }
 .lw-answer-t { font-family: var(--serif); font-size: 1.2rem; line-height: 1.45; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
 .lw-jump-t { font-size: 0.98rem; margin: 0 0 0.6rem; white-space: pre-line; overflow-wrap: anywhere; }
-.lw-answer-from { margin: 0; font-weight: 600; }
+.lw-answer-from { margin: 0; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.lw-asked { margin: 0 0 1.1rem; }
+.lw-asked-h { font-weight: 700; margin: 0 0 0.2rem; }
+.lw-asked ul { list-style: none; margin: 0; padding: 0; }
+.lw-asked li { border-bottom: 1px solid var(--line); }
+.lw-asked a { display: block; padding: 0.6rem 0; min-height: 44px; overflow-wrap: anywhere; }
+.lw-asked small { color: var(--muted); white-space: nowrap; margin-left: 0.3rem; }
 .lw-facets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
 .lw-facets a { text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.9rem; }
 .lw-facets a span { color: var(--muted); font-size: 0.82rem; margin-left: 0.15rem; }
