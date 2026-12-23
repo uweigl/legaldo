@@ -470,6 +470,12 @@ details[open] > summary { color: var(--coral-dark); }
 .case-row:hover { transform: translateX(4px); }
 .mini-bar i.on { background: var(--coral); }
 .guide-icon { width: 4.5rem; height: 4.5rem; display: block; margin-bottom: 1rem; }
+.guide-steps { list-style: none; padding: 0; margin: 0 0 2rem; counter-reset: guide; }
+.guide-steps li { counter-increment: guide; position: relative; min-height: 2.2rem; padding: 0.2rem 0 1.1rem 3.1rem; overflow-wrap: break-word; }
+.guide-steps li::before { content: counter(guide); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 600; }
+.guide-steps li:not(:last-child)::after { content: ''; position: absolute; left: 1.02rem; top: 2.4rem; bottom: 0.3rem; width: 2px; background: var(--line); }
+.guide-steps a { display: block; width: fit-content; max-width: 100%; margin-top: 0.3rem; }
+.guide-steps a::after { content: ' →'; }
 .grid-4 > .card:not(.card-flat) { border-top: 5px solid var(--teal); }
 .grid-4 > .card:not(.card-flat):nth-child(4n+2) { border-top-color: var(--coral); }
 .grid-4 > .card:not(.card-flat):nth-child(4n+3) { border-top-color: #ffd470; }
