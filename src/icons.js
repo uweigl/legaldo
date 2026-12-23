@@ -50,6 +50,11 @@ function swap(html) {
   }).join('');
 }
 
+// Our own pictures and videos carry the fingerprint of their content in every page (src/perf.js, `asset`): a redrawn
+// picture gets a new address, so nobody keeps seeing the old one from their browser's store.
+const { asset } = require('./perf');
+const pictures = (html) => html.replace(/(\s(?:src|poster)=")(\/(?:img|video)\/[\w\-./]+\.(?:svg|webp|avif|png|jpe?g|mp4))(?=")/g, (m, a, p) => a + asset(p));
+
 // Middleware: every rendered page goes through swap() (public site, Oficina Digital and Despacho).
 function office(req, res, next) {
   const render = res.render.bind(res);
@@ -57,11 +62,11 @@ function office(req, res, next) {
     if (typeof opts === 'function') { cb = opts; opts = {}; }
     render(view, opts || {}, (err, html) => {
       if (err) return cb ? cb(err) : req.next(err);
-      html = swap(html);
+      html = pictures(swap(html));
       return cb ? cb(null, html) : res.send(html);
     });
   };
   next();
 }
 
-module.exports = { swap, svg, office, MISSING };
+module.exports = { swap, pictures, svg, office, MISSING };

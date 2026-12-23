@@ -17,10 +17,19 @@
   <p class="lw-histlink"><a href="/leyes/historia"><%= tr('La historia dominicana contada por sus leyes', 'Dominican history told through its laws', 'Die dominikanische Geschichte, erzählt durch ihre Gesetze') %> →</a><% if (locals.videoCount) { %> · <a href="/leyes/videos"><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %> (<%= videoCount %>) →</a><% } %></p>
   <% if (locals.lawWeek) { %><div class="lw-week"<% if (q) { %> hidden<% } %> data-lw-week><%- include('partials/law-week', { wl: lawWeek, compact: true }) %></div><% } %>
 </section>
+<% if (!q && !tema) { %><section class="wrap section-tight" data-lw-band>
+  <% if (locals.lawVideos && lawVideos.length) { %><div class="vp-band">
+    <h3><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h3>
+    <p class="hp-sub"><%= tr('Un minuto cada una, con Leo. Toque para verlas aquí mismo.', 'One minute each, with Leo. Tap to watch right here.', 'Je eine Minute, mit Leo. Tippen Sie, um sie gleich hier zu sehen.') %></p>
+    <div class="vp-grid"><% lawVideos.forEach((l) => { %><div><%- include('partials/law-player', { pv: LV.video(l.id, lang), pl: l, plang: lang, tile: true }) %></div><% }) %></div>
+    <% if (videoCount > lawVideos.length) { %><p><a href="/leyes/videos"><%= tr('Ver los ' + videoCount + ' videos', 'See all ' + videoCount + ' videos', 'Alle ' + videoCount + ' Videos ansehen') %> →</a></p><% } %>
+  </div><% } %>
+</section><% } %>
 <%- include('partials/law-results') %>
 <section class="wrap narrow section-tight">
   <p class="hint"><%= tr('Información general, en palabras sencillas, que no sustituye la asesoría de un abogado para su caso. Las leyes cambian: cada página dice de qué fuente sale y el día en que la leímos. No están todas las leyes del país; vamos sumando las que más tocan la vida de la gente.', 'General information in plain words that does not replace a lawyer’s advice for your case. Laws change: each page names its source and the day we read it. Not every law of the country is here yet; we keep adding the ones that touch people’s lives most.', 'Allgemeine Informationen in einfachen Worten, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Gesetze ändern sich: Jede Seite nennt ihre Quelle und den Tag, an dem wir sie gelesen haben. Noch sind nicht alle Gesetze des Landes hier; wir ergänzen die, die das Leben der Menschen am meisten berühren.') %></p>
   <p><a href="/guias"><%= tr('Guías de trámites', 'Guides to procedures', 'Ratgeber zu Verfahren') %></a> · <a href="/glosario"><%= tr('Glosario legal', 'Legal glossary', 'Rechtsglossar') %></a> · <a href="/servicios"><%= tr('Servicios y precios', 'Services & pricing', 'Leistungen und Preise') %></a></p>
 </section>
 <script src="<%= (locals.asset || ((p) => p))('/js/law-search.js') %>" defer></script>
+<script src="<%= (locals.asset || ((p) => p))('/js/law-player.js') %>" defer></script>
 <%- include('partials/bottom') %>

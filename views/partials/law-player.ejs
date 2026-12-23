@@ -1,0 +1,25 @@
+<%# A law's video, playable where it stands (public/js/law-player.js adds the big play button; without script the
+    browser's own controls do it) and, with `share`, the ways to pass it on: plain links and the phone's own share
+    menu, no widgets. pv = the video (src/law-video.js), pl = its law, plang = the page's language; tile = a small one in a list. %>
+<% const LVP = locals.LVP || locals.LV; const pTitle = LVP.title(pl, plang); %>
+<figure class="vp<%= pv.tall ? ' vp-tall' : '' %><%= locals.tile ? ' vp-tile' : '' %>" data-vp>
+  <div class="vp-box">
+    <video controls<%= locals.tile ? '' : ' playsinline' %> preload="none" poster="<%= pv.poster || '/img/leyes/' + pl.id + '.webp' %>" src="<%= pv.file %>" aria-label="<%= pTitle %>">
+      <track kind="captions" src="/leyes/<%= pl.id %>/video.vtt?v=<%= pv.lang %>" srclang="<%= pv.lang %>" label="<%= { es: 'Español', en: 'English', de: 'Deutsch' }[pv.lang] %>"<%= pv.captioned ? '' : ' default' %>>
+    </video>
+    <button class="vp-play" type="button" data-vp-play hidden aria-label="<%= tr('Ver el video', 'Play the video', 'Video abspielen') %>: <%= pTitle %>"><span class="vp-tri" aria-hidden="true"></span><span class="vp-len"><%= Math.floor(pv.seconds / 60) %>:<%= String(pv.seconds % 60).padStart(2, '0') %></span></button>
+  </div>
+  <% if (locals.tile) { %><figcaption><a href="/leyes/<%= pl.id %>/video"><strong><%= pTitle %></strong> <em><%= L(pl.summary) %></em> <span><%= tr('Ver y compartir', 'Watch and share', 'Ansehen und teilen') %> →</span></a></figcaption><% } %>
+</figure>
+<% if (locals.share) { const sh = LVP.shares(pl, plang); %><div class="vp-share" data-vp-share data-url="<%= sh.url %>" data-title="<%= sh.title %>" data-text="<%= sh.text %>">
+  <p class="vp-share-t"><%= tr('¿A quién le sirve? Compártalo:', 'Who could use this? Share it:', 'Wem hilft das? Teilen Sie es:') %></p>
+  <div class="vp-share-row">
+    <button class="btn btn-small" type="button" data-vp-native hidden>📲 <%= tr('Compartir', 'Share', 'Teilen') %></button>
+    <a class="btn btn-small btn-wa" href="<%= sh.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-small btn-ghost" href="<%= sh.facebook %>" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn btn-small btn-ghost" href="<%= sh.x %>" target="_blank" rel="noopener">X</a>
+    <button class="btn btn-small btn-ghost" type="button" data-vp-copy data-done="<%= tr('Enlace copiado', 'Link copied', 'Link kopiert') %>" data-fail="<%= tr('Copie la dirección de la página', 'Copy the page’s address', 'Kopieren Sie die Adresse der Seite') %>" hidden><%= tr('Copiar enlace', 'Copy link', 'Link kopieren') %></button>
+    <a class="btn btn-small btn-ghost" href="<%= pv.file %>" download="juris-<%= pl.id %>-<%= pv.lang %>.mp4"><%= tr('Descargar el video', 'Download the video', 'Video herunterladen') %></a>
+  </div>
+  <p class="hint"><%= tr('¿TikTok o Instagram? Descárguelo y súbalo desde su teléfono.', 'TikTok or Instagram? Download it and post it from your phone.', 'TikTok oder Instagram? Laden Sie es herunter und posten Sie es vom Handy.') %> <span class="vp-share-msg" role="status" data-vp-msg></span></p>
+</div><% } %>

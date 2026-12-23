@@ -232,10 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let rafS = 0;
     addEventListener('scroll', () => { if (rafS) return; rafS = requestAnimationFrame(() => { rafS = 0; hero.style.setProperty('--sy', Math.min(scrollY, 900) + 'px'); }); }, { passive: true });
   }
-  // Leo peeks over the footer when it comes into view
-  const peek = document.querySelector('.peek');
-  if (peek && 'IntersectionObserver' in window) new IntersectionObserver((en) => en.forEach((x) => peek.classList.toggle('peek-up', x.isIntersecting)), { threshold: 0.2 }).observe(peek.parentNode);
-
   // Cards lean toward the pointer, like objects with depth
   if (!calm && matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.area-tile, .stats a, .tile-filters a, .client-card, .tool-card, .stamps-box, .case-card, .card, .task').forEach((el) => {

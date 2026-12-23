@@ -9,7 +9,7 @@
   const box = form.querySelector('#lw-q');
   const hl = form.querySelector('input[name="hl"]');
   const temaInput = form.querySelector('input[name="tema"]');
-  const week = document.querySelector('[data-lw-week]');
+  const week = document.querySelector('[data-lw-week]'), band = document.querySelector('[data-lw-band]');
   const tries = document.querySelector('[data-lw-tries]');
   const ghost = form.querySelector('.lw-ghost');
   const typed = ghost && ghost.querySelector('.lw-ghost-typed');
@@ -48,7 +48,7 @@
       out.classList.remove('lw-busy');
       out.removeAttribute('aria-busy');
       const on = Boolean(q.trim());
-      if (week) week.hidden = on;
+      if (week) week.hidden = on; if (band) band.hidden = on;
       // While searching, the page's picture and introduction fold away so the results come up under the box
       const head = document.querySelector('[data-lw-head]');
       if (head && head.classList.contains('lw-on') !== on) {

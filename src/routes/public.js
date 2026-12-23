@@ -69,7 +69,7 @@ const HOME_LAWS = ['ley-85-25-alquileres', 'ley-16-92-codigo-de-trabajo', 'ley-6
 r.get('/', (req, res) => {
   const leyes = require('../../config/leyes'), lawWeek = require('../law-week').lawOfWeek();
   const lawPicks = HOME_LAWS.map((id) => leyes.byId[id]).filter((l) => l && (!lawWeek || l.id !== lawWeek.id)).slice(0, 3);
-  res.render('home', { title: null, services, govFixed, example: caseExample(req.lang, req.query.ejemplo), lawWeek, lawPicks, lawTotal: leyes.laws.length });
+  res.render('home', { title: null, services, govFixed, example: caseExample(req.lang, req.query.ejemplo), lawWeek, lawPicks, lawTotal: leyes.laws.length, LV: require('../law-video'), lawVideos: require('../law-video').latest(4), videoCount: require('../law-video').published().length });
 });
 // What the State charges on top, per service, when it is a fixed sum (the detail and sources are on each page)
 const govFees = require('../../config/gov-fees');

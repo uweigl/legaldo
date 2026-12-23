@@ -160,11 +160,17 @@
       </form>
     </div>
   </div>
+  <% if (locals.lawVideos && lawVideos.length) { %><div class="vp-band">
+    <h3><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h3>
+    <p class="hp-sub"><%= tr('Un minuto cada una, con Leo. Toque para verlas aquí mismo.', 'One minute each, with Leo. Tap to watch right here.', 'Je eine Minute, mit Leo. Tippen Sie, um sie gleich hier zu sehen.') %></p>
+    <div class="vp-grid"><% lawVideos.forEach((l) => { %><div><%- include('partials/law-player', { pv: LV.video(l.id, lang), pl: l, plang: lang, tile: true }) %></div><% }) %></div>
+    <% if (videoCount > lawVideos.length) { %><p><a href="/leyes/videos"><%= tr('Ver los ' + videoCount + ' videos', 'See all ' + videoCount + ' videos', 'Alle ' + videoCount + ' Videos ansehen') %> →</a></p><% } %>
+  </div><% } %>
   <p class="hp-more"><a class="btn btn-ghost" href="/leyes"><%= tr('Ver las ' + lawTotal + ' leyes', 'See all ' + lawTotal + ' laws', 'Alle ' + lawTotal + ' Gesetze ansehen') %></a></p>
 </section>
 <% } %>
 
-<section class="section wrap narrow" id="preguntas">
+<section class="section wrap ho-faq" id="preguntas">
   <h2><%= tr('Preguntas frecuentes', 'Common questions', 'Häufige Fragen') %></h2>
   <details>
     <summary><%= tr('¿Qué pasa con los papeles que añado aquí?', 'What happens to the documents I add here?', 'Was passiert mit den Dokumenten, die ich hier hinzufüge?') %></summary>
@@ -208,4 +214,5 @@
 
 <script src="<%= (locals.asset || ((p) => p))('/js/papers.js') %>" defer></script>
 <script src="<%= (locals.asset || ((p) => p))('/js/home-start.js') %>" defer></script>
+<% if (locals.lawVideos && lawVideos.length) { %><script src="<%= (locals.asset || ((p) => p))('/js/law-player.js') %>" defer></script><% } %>
 <%- include('partials/bottom') %>

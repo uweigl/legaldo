@@ -6,6 +6,7 @@
 //   '<law id>': {
 //     file: '/video/leyes/<id>.mp4',            the full explainer, horizontal or vertical, H.264 + AAC
 //     poster: '/video/leyes/<id>.jpg',          optional; the law's picture (/img/leyes/<id>.webp) otherwise
+//     card: '/video/leyes/<id>-card.jpg',       optional: 1200 × 630, the picture a shared link shows
 //     seconds: 95,                              its length
 //     uploaded: 'YYYY-MM-DD',                   the day it was published here
 //     lang: 'es',                               the language spoken
@@ -22,7 +23,7 @@
 //   }
 module.exports = {
   'constitucion-dominicana': {
-    file: '/video/leyes/constitucion-dominicana.mp4', poster: '/video/leyes/constitucion-dominicana.jpg', seconds: 59,
+    file: '/video/leyes/constitucion-dominicana.mp4', poster: '/video/leyes/constitucion-dominicana.jpg', card: '/video/leyes/constitucion-dominicana-card.jpg', seconds: 59,
     uploaded: '2026-12-23', lang: 'es', tall: true, captioned: true,
     said: [
       [1.1, 4.5, 'Tocan a su puerta, de noche. Vienen a llevárselo. ¿Pueden?'],

@@ -19,6 +19,8 @@ const video = (id, lang) => {
 // The languages a law's video is spoken in, the main one first
 const languages = (id) => (videos()[id] ? [videos()[id].lang || 'es', ...Object.keys(videos()[id].versions || {})] : []);
 const published = () => leyes.laws.filter((l) => video(l.id));
+// The newest first, for the home page and the library's front page
+const latest = (n) => published().map((l, i) => ({ l, i, d: videos()[l.id].uploaded || '' })).sort((a, b) => b.d.localeCompare(a.d) || b.i - a.i).slice(0, n).map((x) => x.l);
 
 const PER_SECOND = 2.6;   // words spoken per second, unhurried
 const words = (s) => String(s || '').split(/\s+/).filter(Boolean).length;
@@ -38,6 +40,14 @@ function link(l, platform, lang) {
   if (lang && lang !== 'es') u.searchParams.set('hl', lang);
   if (platform) { u.searchParams.set('utm_source', platform); u.searchParams.set('utm_medium', 'video'); u.searchParams.set('utm_campaign', l.id); }
   return u.toString();
+}
+
+// Passing a finished video on: its own page in the page's language, tagged by where it goes. Plain links, no widgets.
+function shares(l, lang = 'es') {
+  const at = (src) => { const u = new URL(`${BASE_URL}/leyes/${l.id}/video`); if (lang !== 'es') u.searchParams.set('hl', lang); if (src) { u.searchParams.set('utm_source', src); u.searchParams.set('utm_medium', 'share'); u.searchParams.set('utm_campaign', l.id); } return u.toString(); };
+  const text = `${title(l, lang)}, ${T(lang, 'en un minuto y en palabras sencillas', 'in a minute and in plain words', 'in einer Minute und in einfachen Worten')}:`;
+  const q = encodeURIComponent;
+  return { url: at(''), title: title(l, lang), text, whatsapp: `https://wa.me/?text=${q(text + ' ' + at('whatsapp'))}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${q(at('facebook'))}`, x: `https://x.com/intent/post?text=${q(text)}&url=${q(at('x'))}` };
 }
 
 const TAGS = {
@@ -140,4 +150,4 @@ function srt(l, lang = 'es') {
 }
 const transcript = (l, v) => spoken(l, v).map((s) => s.say).join('\n\n');
 
-module.exports = { video, languages, spoken, vtt, videos, published, script, clips, captions, srt, transcript, link, title, name };
+module.exports = { latest, video, languages, spoken, vtt, videos, published, script, clips, captions, srt, transcript, link, shares, title, name };

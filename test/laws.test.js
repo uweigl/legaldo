@@ -170,6 +170,41 @@ test('the library is easy to find: header, tab bar, home band with the law of th
   assert.match(page, /href="https:\/\/wa\.me\/\?text=[^"]*%2Fleyes%2Fley-85-25-alquileres"/);
 });
 
+test('a published video plays in place on the home page, the library, its law and its page, and is shared by plain links', async () => {
+  const id = 'constitucion-dominicana';
+  for (const u of ['/', '/leyes', '/leyes/videos', '/leyes/' + id, '/leyes/' + id + '/video']) {
+    const page = await (await get(u)).text();
+    assert.match(page, /<video controls[^>]*src="\/video\/leyes\/constitucion-dominicana\.mp4\?v=\w+"/, u);
+    assert.match(page, /js\/law-player\.js/, u);
+  }
+  for (const [u, hl] of [['/leyes/' + id, ''], ['/leyes/' + id + '/video?hl=de', 'hl%3Dde']]) {
+    const page = await (await get(u)).text();
+    for (const [host, src] of [['https://wa.me/', 'whatsapp'], ['https://www.facebook.com/sharer/', 'facebook'], ['https://x.com/intent/post', 'x']]) {
+      const href = page.match(new RegExp('href="(' + host.replace(/[.?]/g, '\\$&') + '[^"]*video[^"]*)"'));
+      assert.ok(href && href[1].includes('utm_source%3D' + src) && href[1].includes(hl), u + ' ' + src);
+    }
+    assert.match(page, /download="juris-constitucion-dominicana-(es|de)\.mp4"/);
+    assert.match(page, /data-vp-copy/);
+  }
+  assert.match(await (await get('/leyes/' + id + '/video')).text(), /og:image" content="[^"]*constitucion-dominicana-card\.jpg"/);
+});
+
+test('our pictures carry their fingerprint in every page, so a redrawn one shows at once', async () => {
+  const { pictures } = require('../src/icons'); const { asset } = require('../src/perf');
+  const src = '/img/leyes/ley-85-25-alquileres.webp';
+  assert.equal(pictures(`<img src="${src}"><a href="${src}">`), `<img src="${asset(src)}"><a href="${src}">`);
+  assert.match(asset(src), /\?v=\w+$/);
+  assert.equal(pictures('<img src="/img/no-such.webp">'), '<img src="/img/no-such.webp">');
+  const page = await (await get('/leyes')).text();
+  assert.equal((page.match(/src="\/img\/leyes\/[\w-]+\.webp"/g) || []).length, 0);
+});
+
+test('Leo stands whole above the footer', async () => {
+  const page = await (await get('/leyes')).text();
+  assert.match(page, /class="pj-leo" src="\/img\/paisaje\/leo-(alba|dia|tarde|noche)\.webp/);
+  assert.doesNotMatch(page, /class="peek/);
+});
+
 test('every law has a video kit for the Despacho; a finished video gets its page, player, subtitles and VideoObject', async () => {
   const LV = require('../src/law-video');
   const law = leyes.byId['ley-16-92-codigo-de-trabajo'];
@@ -191,7 +226,7 @@ test('every law has a video kit for the Despacho; a finished video gets its page
   vids[law.id] = { file: '/video/leyes/' + law.id + '.mp4', seconds: 95, uploaded: '2026-12-20', lang: 'es' };
   try {
     const page = await (await get('/leyes/' + law.id + '/video')).text();
-    assert.match(page, /<video [^>]*src="\/video\/leyes\/ley-16-92-codigo-de-trabajo\.mp4"/);
+    assert.match(page, /<video [^>]*src="\/video\/leyes\/ley-16-92-codigo-de-trabajo\.mp4(\?v=\w+)?"/);
     assert.match(page, /<track kind="captions" src="\/leyes\/ley-16-92-codigo-de-trabajo\/video\.vtt\?v=es"/);
     const video = ld(page).find((n) => n['@type'] === 'VideoObject');
     assert.ok(video && video.duration === 'PT1M35S' && video.transcript.includes(law.rights[0].es));
@@ -205,7 +240,7 @@ test('every law has a video kit for the Despacho; a finished video gets its page
     // its own lines and another language: that language's pages play it, with its subtitles and transcript
     Object.assign(vids[law.id], { said: [[0.5, 3, 'Me botaron.']], versions: { en: { file: '/video/leyes/x-en.mp4', seconds: 61, said: [[0.5, 4, 'They fired me and I want to know what they owe me today.']] } } });
     const en = await (await get('/leyes/' + law.id + '/video?hl=en')).text();
-    assert.ok(en.includes('src="/video/leyes/x-en.mp4"') && en.includes('They fired me') && en.includes('video.vtt?v=en') && en.includes('/video?hl=es"'));
+    assert.ok(en.includes('src="/video/leyes/x-en.mp4') && en.includes('They fired me') && en.includes('video.vtt?v=en') && en.includes('/video?hl=es"'));
     const enLd = ld(en).find((n) => n['@type'] === 'VideoObject');
     assert.ok(enLd.inLanguage === 'en' && enLd.duration === 'PT1M1S' && enLd.transcript.startsWith('They fired me'));
     assert.match(await (await get('/leyes/' + law.id + '/video.vtt?v=en')).text(), /^WEBVTT\n\n00:00\.500 --> 00:0\d\.\d{3}\nThey fired me/);

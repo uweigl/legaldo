@@ -45,6 +45,9 @@
     });
   }
   ta.addEventListener('focus', load, { once: true });
+  // Enough written: the box's whole outline, both lines, turns from red to green (.is-enough, as in the intake)
+  var enough = function () { ta.classList.toggle('is-enough', ta.value.trim().length >= 20); };
+  ta.addEventListener('input', enough); enough();
   ta.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(look, 450); });
   chips.forEach(function (c) { c.setAttribute('role', 'button'); c.addEventListener('click', function (e) { e.preventDefault(); pick(c.dataset.stChip, c.dataset.name, c.dataset.price, true); ta.focus({ preventScroll: true }); sound('tap'); }); c.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); c.click(); } }); });
   chosen.querySelector('button').addEventListener('click', function () { own = false; pick('', '', '', false); look(); ta.focus({ preventScroll: true }); });

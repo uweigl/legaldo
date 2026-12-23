@@ -52,7 +52,7 @@ r.get('/leyes', (req, res) => {
       `${leyes.laws.length} laws of the Dominican Republic explained in plain words: work, land, family, renting, traffic, taxes and more, with the official source.`,
       `${leyes.laws.length} Gesetze der Dominikanischen Republik in einfachen Worten: Arbeit, Land, Familie, Miete, Verkehr, Steuern und mehr, mit amtlicher Quelle.`),
     noindex: Boolean(q),
-    ...locals, lawWeek: require('../law-week').lawOfWeek(), videoCount: LV().published().length,
+    ...locals, lawWeek: require('../law-week').lawOfWeek(), videoCount: LV().published().length, lawVideos: LV().latest(4), LV: LV(),
   });
 });
 // Words to finish the one being typed in the search box, in the page's language (cached by the browser for a day)
@@ -129,7 +129,7 @@ r.get('/leyes/:id/video', (req, res) => {
   res.render('law-video', {
     title: t(`${name} en video, explicada fácil`, `${name} on video, explained simply`, `${name} im Video, einfach erklärt`),
     description: res.locals.L(law.summary),
-    law, v, name, label, leyes,
+    law, v, name, label, leyes, LV: LV(), ogImage: v.card,
     // what the video says, scene by scene, in the language it is spoken in (the page's, when it is spoken in it)
     scenes: LV().spoken(law, v), spoken: v.lang, langs: LV().languages(law.id), lang,
     lawServices: (law.services || []).map((id) => services.byId[id]).filter(Boolean).slice(0, 3),
@@ -219,7 +219,7 @@ r.get('/leyes/:id', (req, res) => {
     // The phone tab bar's Empezar opens the intake with the law's first service already chosen
     tabStart: (law.services || []).some((id) => services.byId[id]) ? '/empezar?servicio=' + law.services.find((id) => services.byId[id]) : '/empezar?servicio=otro',
     relatedLaws: (law.related || []).map((id) => leyes.byId[id]).filter(Boolean),
-    video: LV().video(law.id, res.locals.lang),
+    LV: LV(), video: LV().video(law.id, res.locals.lang),
     sameTopic: leyes.laws.filter((l) => l.topic === law.topic && l.id !== law.id && !(law.related || []).includes(l.id)).slice(0, 4),
     faqs: law.faq.map((f) => ({ q: f.q, a: f.a })),
     text: fullText(law),

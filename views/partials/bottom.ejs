@@ -9,7 +9,6 @@
   <p class="wrap foot-quiet-line"><span>© <%= year %> <%= firm.name %></span> <a href="/contacto"><%= tr('Contacto', 'Contact', 'Kontakt') %></a> <a href="/privacidad"><%= tr('Privacidad', 'Privacy', 'Datenschutz') %></a> <a href="/terminos"><%= tr('Términos', 'Terms', 'Nutzungsbedingungen') %></a></p>
   <% } %>
   <% if (!slimFoot && !quietFoot) { %>
-  <span class="peek no-print" aria-hidden="true"><%- include('lia-face') %></span>
   <p class="wrap footer-quote"><span lang="es">“<%= quoteOfDay.es %>”</span> <em><%= quoteOfDay.who %></em></p>
   <div class="wrap footer-grid foot-top">
     <div>

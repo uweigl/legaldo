@@ -3,14 +3,11 @@
 <section class="wrap section page-head">
   <p class="eyebrow"><a href="/leyes"><%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a></p>
   <h1><%= tr('Las leyes en video', 'The laws on video', 'Die Gesetze im Video') %></h1>
-  <p class="lead"><%= tr('Cada ley en unos minutos, con Leo: lo que le da, lo que le pide y un ejemplo de la vida real. Con subtítulos y el texto de lo que dice.', 'Each law in a few minutes, with Leo: what it gives you, what it asks of you and a real-life example. With subtitles and the text of what it says.', 'Jedes Gesetz in wenigen Minuten, mit Leo: was es Ihnen gibt, was es verlangt, und ein Beispiel aus dem Leben. Mit Untertiteln und dem Text dessen, was gesagt wird.') %></p>
+  <p class="lead"><%= tr('Cada ley en un minuto, con Leo: toque el video para verlo aquí mismo. Con subtítulos y el texto de lo que dice.', 'Each law in a minute, with Leo: tap a video to watch it right here. With subtitles and the text of what it says.', 'Jedes Gesetz in einer Minute, mit Leo: Tippen Sie auf ein Video, um es gleich hier zu sehen. Mit Untertiteln und dem Text dessen, was gesagt wird.') %></p>
 </section>
 <section class="wrap section-tight">
-  <div class="lw-grid"><% list.forEach((l) => { const v = LV.video(l.id, lang); %><a class="lw-card lw-card-video" href="/leyes/<%= l.id %>/video">
-    <img src="<%= v.poster || '/img/leyes/' + l.id + '.webp' %>" alt="" width="480" height="300" loading="lazy" decoding="async">
-    <span class="lw-num"><%= label(l, L) %> · <%= Math.floor(v.seconds / 60) %>:<%= String(v.seconds % 60).padStart(2, '0') %></span>
-    <strong><%= L(l.short) %></strong>
-    <span><%= L(l.summary) %></span>
-  </a><% }) %></div>
+  <div class="vp-grid"><% list.forEach((l) => { %><div><%- include('partials/law-player', { pv: LV.video(l.id, lang), pl: l, plang: lang, tile: true }) %></div><% }) %></div>
+  <p><a class="btn btn-ghost" href="/leyes"><%= tr('Ver todas las leyes', 'See all laws', 'Alle Gesetze ansehen') %></a></p>
 </section>
+<script src="<%= (locals.asset || ((p) => p))('/js/law-player.js') %>" defer></script>
 <%- include('partials/bottom') %>

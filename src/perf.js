@@ -34,7 +34,8 @@ const NO_COMPRESS = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
 // returning visitors would keep the old file. These are the longest lifetimes that stay harmless:
 //   - CSS and JS change with every deploy and must match the HTML: fresh for 1 hour, and for a day after that
 //     the browser may show the stored copy while it checks for a new one in the background.
-//   - Images are redrawn now and then: 1 day (+ a week of background revalidation).
+//   - Images are redrawn now and then: 1 day (+ a day of background revalidation). Pages ask for them with their
+//     fingerprint (src/icons.js, `pictures`), so this is only for the ones a script or a style sheet names.
 //   - Fonts are replaced only by adding a file with a new name: 30 days.
 // After the lifetime the browser revalidates with the ETag and gets a 304 with no body, so a longer lifetime
 // would save little. Outside production everything is revalidated on each load, so edits show at once.
@@ -43,7 +44,7 @@ const NO_COMPRESS = /^\/(portal|admin|cuenta|documentos)(\/|$)/;
 const HOUR = 3600, DAY = 86400;
 const CACHE = {
   code: `public, max-age=${HOUR}, stale-while-revalidate=${DAY}`,
-  image: `public, max-age=${DAY}, stale-while-revalidate=${7 * DAY}`,
+  image: `public, max-age=${DAY}, stale-while-revalidate=${DAY}`,
   font: `public, max-age=${30 * DAY}`,
   other: `public, max-age=${HOUR}`,
   versioned: `public, max-age=${365 * DAY}, immutable`,
