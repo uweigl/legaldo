@@ -46,3 +46,17 @@ test('Leo’s answers about each step of working with the firm match how the por
     assert.ok(r && r.sure && r.doc.id === id, q + ' → ' + (r && r.doc.id));
   }
 });
+
+test('every work and claims service says what to bring, in three languages', () => {
+  const mine = services.list.filter((s) => ['trabajo', 'reclamos'].includes(s.area));
+  assert.ok(mine.length > 150);
+  for (const s of mine) {
+    assert.ok(s.docs.length >= 2 && s.docs.length <= 5, s.id + ' asks for ' + s.docs.length);
+    for (const l of ['es', 'en', 'de']) {
+      assert.ok(s.docs.every((d) => d && d[l]), s.id + ' ' + l);
+      assert.equal(new Set(s.docs.map((d) => d[l])).size, s.docs.length, s.id + ' repeats a paper in ' + l);
+    }
+  }
+  const said = st.stepsFor('prestaciones-reclamo', ...en).steps.join(' ');
+  assert.match(said, /: ID or passport/);
+});
