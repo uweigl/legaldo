@@ -23,6 +23,7 @@ const first = (s, n = 155) => { const t = String(s || '').replace(/\s+/g, ' '); 
 const rowsOf = (rows) => rows.map((x) => ({ ...x, it: A.list.find((y) => y.law.id === x.law && x.re.test(y.q.es)) })).filter((x) => x.it);
 const deadlines = () => rowsOf(C.PLAZOS);
 const legal = () => rowsOf(C.LEY);
+const taxes = () => rowsOf(C.IMPUESTOS);
 // A way in for whoever just looks around: one question of each part of life
 const START = [
   ['ley-16-92-codigo-de-trabajo', /estoy embarazada/], ['ley-85-25-alquileres', /meses de dep/], ['ley-108-05-registro-inmobiliario', /carta de venta/], ['ley-136-03-codigo-de-ninos-ninas-y-adolescentes', /viajar con un solo padre/],
@@ -99,7 +100,7 @@ r.get('/cifras', (req, res) => {
   res.render('figures', {
     title: tr('Cifras oficiales dominicanas de 2026: salario mínimo, tasas e impuestos', 'Official Dominican figures for 2026: minimum wage, fees and taxes', 'Amtliche dominikanische Zahlen 2026: Mindestlohn, Gebühren und Steuern'),
     description: tr('Cuánto es el salario mínimo, cuánto cuesta un acta, una marca o el Registro Mercantil, y en qué plazo se reclama. Cada cifra con su fuente y su fecha.', 'The minimum wage, what a certificate, a trademark or the Mercantile Registry costs, and how long you have to claim. Every figure with its source and date.', 'Mindestlohn, Kosten für Urkunden, Marken und Handelsregister und Fristen für Ansprüche. Jede Zahl mit Quelle und Datum.'),
-    wage: C.WAGE, groups: C.GROUPS, amount: (it) => G.lines({ items: [it] }, res.locals.L)[0], num, deadlines: deadlines(), legal: legal(), label: laws().label,
+    wage: C.WAGE, groups: C.GROUPS, amount: (it) => G.lines({ items: [it] }, res.locals.L)[0], num, deadlines: deadlines(), legal: legal(), taxes: taxes(), label: laws().label,
   });
 });
 
@@ -113,8 +114,9 @@ r.get('/cifras.md', (req, res) => {
   const table = (title, rows) => out.push(`## ${title}`, '', ...rows.map((x) => `- ${L(x.what)}: ${L(x.short)}${x.note ? ` (${L(x.note)})` : ''}. ${laws().label(x.it.law, L)}, ${checked(x.it.law.checked)}: ${BASE_URL}/respuestas/${x.it.slug}${en ? '?hl=en' : ''}`), '');
   table(en ? 'Deadlines' : 'Plazos', deadlines());
   table(en ? 'What the law sets' : 'Lo que fija la ley', legal());
+  table(en ? 'Taxes' : 'Impuestos', taxes());
   res.type('text/markdown; charset=utf-8').set({ 'Cache-Control': 'public, max-age=3600', 'Content-Language': lang }).send(out.join('\n'));
 });
 
 const paths = () => ['/respuestas', '/cifras', ...A.list.map((x) => ({ path: `/respuestas/${x.slug}`, lastmod: x.law.checked }))];
-module.exports = { router: r, paths, full, deadlines, legal };
+module.exports = { router: r, paths, full, deadlines, legal, taxes };
