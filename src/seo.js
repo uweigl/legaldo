@@ -272,7 +272,7 @@ function applyLang(req, res, lang) {
   const h = helpers(lang);
   Object.assign(res.locals, h, {
     lang,
-    rdTime: new Intl.DateTimeFormat(i18n.locale(lang), { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
+    rdTime: i18n.dateFormat(i18n.locale(lang), { timeZone: 'America/Santo_Domingo', hour: 'numeric', minute: '2-digit' }).format(new Date()),
   });
   const { L, tr } = h;
   if (isAdmin) res.locals.STATUSES = { ...h.STATUSES, waiting_client: { es: 'Esperando al cliente', en: 'Waiting on the client', de: 'Wartet auf den Mandanten' } };
@@ -286,7 +286,7 @@ function applyLang(req, res, lang) {
   const MINE = { accepted: { es: 'Usted confirmó la contratación', en: 'You confirmed the engagement', de: 'Sie haben die Beauftragung bestätigt' }, payment_reported: { es: 'Usted reportó su pago', en: 'You reported your payment', de: 'Sie haben Ihre Zahlung gemeldet' }, signed: { es: 'Usted firmó un documento', en: 'You signed a document', de: 'Sie haben ein Dokument unterschrieben' } };
   res.locals.eventLabel = (e) => (e.kind === 'status' ? res.locals.statusLabel(e.status) : !isAdmin && MINE[e.kind] ? L(MINE[e.kind]) : h.eventLabel(e));
   if (res.locals.currency === 'usd') {
-    const n = (v) => new Intl.NumberFormat('en-US').format(v);
+    const n = (v) => i18n.numberFormat('en-US').format(v);
     res.locals.price = (p) => (p && p.n ? `${p.n}% ${res.locals.L(p.of)}` : p ? `US$${n(p.usd)} · RD$${n(p.dop)}` : tr('Le orientamos', 'We will guide you', 'Wir beraten Sie'));
   }
 }

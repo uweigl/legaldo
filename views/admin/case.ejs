@@ -6,7 +6,7 @@
     <div>
       <p class="eyebrow"><%= tr('Caso', 'Case') %> <%= c.ref %> · <%= tr('abierto el', 'opened') %> <%= fmtDate(c.created_at) %></p>
       <h1><%= service ? L(service.name) : c.service_id %></h1>
-      <% if (locals.company) { %><p class="co-line">🏢 <%= tr('Caso de la empresa', 'Company case') %> <strong><%= company.name %></strong><%= company.rnc ? ' · RNC ' + company.rnc : '' %> · <%= tr('Equipo', 'Team') %>: <% team.forEach((m, i) => { %><%= i ? ', ' : '' %><a href="/admin/clientes/<%= m.user_id %>"><%= m.user_name || m.name %></a><%= m.role === 'admin' ? ' (' + tr('administra', 'admin') + ')' : '' %><% }) %>. <%= tr('Los avisos del caso le llegan a todo el equipo.', 'Case notices go to the whole team.') %></p><% } %>
+      <% if (locals.company) { %><p class="co-line">🏢 <%= tr('Caso de la empresa', 'Company case') %> <strong><%= company.name %></strong><%= company.rnc ? ' · RNC ' + company.rnc : '' %> · <%= tr('Equipo', 'Team') %>: <% companyTeam.forEach((m, i) => { %><%= i ? ', ' : '' %><a href="/admin/clientes/<%= m.user_id %>"><%= m.user_name || m.name %></a><%= m.role === 'admin' ? ' (' + tr('administra', 'admin') + ')' : '' %><% }) %>. <%= tr('Los avisos del caso le llegan a todo el equipo.', 'Case notices go to the whole team.') %></p><% } %>
     </div>
     <span class="badge badge-large badge-<%= c.status %>"><%= caseLabel(c) %></span>
   </div>
@@ -22,7 +22,7 @@
         <button class="btn" type="submit">${tr('Subir', 'Upload')}</button></form>`;
      const fileIcon = (n) => /\.pdf$/i.test(n) ? ['PDF', 'pdf'] : /\.(jpe?g|png|webp|heic)$/i.test(n) ? ['FOTO', 'img'] : /\.xlsx?$/i.test(n) ? ['XLS', 'xls'] : ['DOC', 'doc'];
      const STATUS_ICON = { received: '📥', reviewing: '🔎', quoted: '🤝', in_progress: '⚖️', waiting_client: '🙋', completed: '🎉', closed: '📦' };
-     const wa = (c.client_phone || '').replace(/\D/g, '');
+     const wa = waNumber(c.client_phone);
      const firstName = String(c.client_name || '').trim().split(/\s+/)[0] || tr('el cliente', 'the client');
      const clientLang = ['en', 'de'].includes(c.client_lang) ? c.client_lang : 'es';
      const langName = { en: tr('inglés', 'English'), de: tr('alemán', 'German') }[clientLang] || tr('español', 'Spanish');
@@ -46,11 +46,12 @@
   <section class="next c6-next <%= next.wait ? 'next-wait' : 'next-act' %>" id="resumen" data-c6-pane="resumen">
     <span class="next-icon" aria-hidden="true"><%= next.icon %></span>
     <div class="next-body">
-      <p class="eyebrow"><%= next.wait ? tr('Le toca al cliente', 'The client’s turn') : tr('Le toca a usted', 'Your turn') %></p>
+      <p class="eyebrow"><%= next.out ? tr('En trámite afuera', 'Filed with an outside office') : next.wait ? tr('Le toca al cliente', 'The client’s turn') : tr('Le toca a usted', 'Your turn') %></p>
       <h2><%= L(next.title) %></h2>
       <p><%= L(next.text) %></p>
     </div>
     <% if (next.href) { %><a class="btn btn-xl" href="<%= next.href %>"><%= L(next.cta) %> →</a><% } %>
+    <% if (next.settle) { %><form method="post" action="/admin/mensajes/<%= c.id %>/resuelto" class="inline"><%- csrfField %><input type="hidden" name="back" value="caso"><button class="link" type="submit" data-tip="<%= tr('Para un «gracias» o algo que no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'For a “thank you” or anything that expects no answer. If the client writes again, it shows up again.') %>">✓ <%= tr('No necesita respuesta', 'Needs no reply') %></button></form><% } %>
   </section>
   <% } %>
 
@@ -121,19 +122,19 @@
           <% } %>
         <% } %>
         <% if (c.payment_status !== 'paid' && !c.advance_pct) { %>
-        <details class="req-more" <%= c.quote_amount ? '' : 'open' %>><summary><%= c.quote_amount ? tr('Cambiar honorarios', 'Change the fee') : tr('Enviar honorarios', 'Send the fee') %></summary>
+        <% const ft = locals.feeTyped; %><details class="req-more" <%= c.quote_amount && !ft ? '' : 'open' %>><summary><%= c.quote_amount ? tr('Cambiar honorarios', 'Change the fee') : tr('Enviar honorarios', 'Send the fee') %></summary>
         <form method="post" action="<%= base %>/cotizacion" class="stack" data-ux6-fee data-client="<%= c.client_name %>" data-prev="<%= c.quote_amount || '' %>" data-prev-cur="<%= c.quote_currency || 'DOP' %>" data-published="<%= service && service.price ? service.price.dop : '' %>" data-accepted="<%= c.quote_accepted_at ? 1 : '' %>">
           <%- csrfField %>
           <div class="field-row">
             <div class="field">
               <label for="amount"><%= tr('Monto', 'Amount') %></label>
-              <input id="amount" name="amount" inputmode="decimal" autocomplete="off" required aria-describedby="fee-preview" value="<%= c.quote_amount || (service && service.price ? service.price.dop : '') %>">
+              <input id="amount" name="amount" inputmode="decimal" autocomplete="off" required aria-describedby="fee-preview" value="<%= ft ? ft.amount : c.quote_amount || (service && service.price ? service.price.dop : '') %>">
             </div>
             <div class="field">
               <label for="currency"><%= tr('Moneda', 'Currency') %></label>
               <select id="currency" name="currency">
-                <option value="DOP" <%= c.quote_currency !== 'USD' ? 'selected' : '' %>>RD$ (DOP)</option>
-                <option value="USD" <%= c.quote_currency === 'USD' ? 'selected' : '' %>>US$ (USD)</option>
+                <option value="DOP" <%= (ft ? ft.currency : c.quote_currency) !== 'USD' ? 'selected' : '' %>>RD$ (DOP)</option>
+                <option value="USD" <%= (ft ? ft.currency : c.quote_currency) === 'USD' ? 'selected' : '' %>>US$ (USD)</option>
               </select>
             </div>
           </div>
@@ -142,7 +143,7 @@
           <% if (service && service.price) { %><label><input type="checkbox" name="below" value="1"> <span><%= tr('Cobrar menos del precio publicado (' + money(service.price.dop, 'DOP') + ')', 'Charge less than the published price (' + money(service.price.dop, 'DOP') + ')') %></span></label><% } %>
           <% if (service && service.pct && service.pct.min) { %><p class="hint"><%= tr('Mínimo publicado: ', 'Published minimum: ') + money(service.pct.min, 'DOP') %></p><% } %>
           <label for="qnote"><%= tr('Alcance, impuestos y tasas aparte, plazos', 'Scope, separate taxes and fees, timing') %></label>
-          <textarea id="qnote" name="note" rows="4" maxlength="2000"><%= c.quote_note || '' %></textarea>
+          <textarea id="qnote" name="note" rows="4" maxlength="2000"><%= ft ? ft.note : c.quote_note || '' %></textarea>
           <% if (c.quote_accepted_at) { %><p class="ux6-warn">⚠️ <%= tr(firstName + ' ya contrató por ' + money(c.quote_amount, c.quote_currency) + '. Si envía honorarios nuevos, esa contratación queda sin efecto y tendrá que aceptar otra vez' + (c.payment_status === 'reported' ? '; el pago que reportó vuelve a quedar pendiente' : '') + '.', firstName + ' already hired at ' + money(c.quote_amount, c.quote_currency) + '. If you send a new fee, that engagement is void and they must accept again' + (c.payment_status === 'reported' ? '; the payment they reported goes back to pending' : '') + '.') %></p><% } %>
           <p class="hint">👁 <%= tr(firstName + ' verá el monto y este texto en su Oficina Digital, y recibe un correo que solo dice que sus honorarios están listos. Puede cambiarlos mientras no haya pago confirmado.', firstName + ' will see the amount and this text in their Digital Office, and gets an email that only says the fee is ready. You can change it until a payment is confirmed.') %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Enviar al cliente', 'Send to client') %></button></div>
@@ -339,7 +340,7 @@
           <p class="hint">👁 <%= c.quote_accepted_at && c.payment_status === 'paid'
             ? tr(firstName + ' lo verá arriba en su Oficina Digital como «Su abogado le pide: …» y recibe un correo sin detalles.', firstName + ' will see it at the top of their Digital Office as “Your lawyer asks: …” and gets an email with no details.')
             : tr(firstName + ' lo verá en el historial de su caso y recibe un correo sin detalles. Como aún no ha ' + (c.quote_accepted_at ? 'pagado' : 'contratado') + ', su Oficina Digital le sigue mostrando primero ese paso.', firstName + ' will see it in their case history and gets an email with no details. As they have not ' + (c.quote_accepted_at ? 'paid' : 'hired') + ' yet, their Digital Office still shows that step first.') %>
-            <%= tr('El caso pasa a «Esperando al cliente»; cuando lo reciba, cambie el estado.', 'The case moves to “Waiting on client”; change the status once you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
+            <%= tr('El caso pasa a «Esperando al cliente». Si pidió documentos y el caso está pagado, vuelve solo a «En proceso» cuando la lista esté completa; si pidió un dato por escrito, cambie el estado al recibirlo.', 'The case moves to “Waiting on client”. If you asked for documents and the case is paid, it goes back to “In progress” by itself once the list is complete; if you asked for something in writing, change the status when you receive it.') %><% if (clientLang !== lang) { %> <span class="ux6-flag"><%= tr('Los nombres de la lista le salen en ' + langName + '; su texto, tal como lo escriba.', 'List names appear in ' + langName + '; your text, exactly as you write it.') %></span><% } %></p>
           <div><button class="btn btn-large" type="submit"><%= tr('Pedir a ' + firstName, 'Ask ' + firstName) %></button></div>
         </form>
         </details>
@@ -394,7 +395,7 @@
           <% if (c.client_currency) { %><li>💱 <%= c.client_currency === 'usd' ? 'US$' : 'RD$' %></li><% } %>
         </ul>
         <p><a class="btn btn-ghost btn-block" href="mailto:<%= c.client_email %>">✉️ <%= c.client_email %></a></p>
-        <% if (wa.length >= 10) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= c.client_phone %></a></p>
+        <% if (wa) { %><p><a class="btn btn-ghost btn-block" href="https://wa.me/<%= wa %>" rel="noopener">💬 WhatsApp <%= c.client_phone %></a></p>
         <% } else if (c.client_phone) { %><p>📞 <%= c.client_phone %></p><% } %>
         <% if (authorized.length) { %>
           <h3><%= tr('Con quién podemos hablar', 'Who we may talk to') %></h3>
@@ -428,7 +429,7 @@
       </section>
       <section class="panel" id="notas">
         <h2>🔒 <%= tr('Notas internas', 'Internal notes') %></h2>
-        <form method="post" action="<%= base %>/notas" class="stack">
+        <form method="post" action="<%= base %>/notas" class="stack" data-ask-unsaved>
           <%- csrfField %>
           <label for="notes" class="hint"><%= tr('Solo las ve la firma. El cliente nunca las ve.', 'Visible to the firm only. The client never sees them.') %></label>
           <textarea id="notes" name="notes" rows="6" maxlength="20000"><%= c.internal_notes %></textarea>

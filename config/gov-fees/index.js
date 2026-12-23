@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const all = {};
+const all = { __proto__: null };   // asked with a case's stored service, whatever it is
 for (const f of fs.readdirSync(__dirname).filter((f) => /^[a-z-]+\.js$/.test(f) && f !== 'index.js').sort()) {
   const part = require(path.join(__dirname, f));
   for (const [id, e] of Object.entries(part)) {

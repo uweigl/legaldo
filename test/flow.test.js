@@ -2978,3 +2978,217 @@ test('consultations are never offered on official Dominican holidays (config/fer
   for (const f of feriados) assert.ok(!days.includes(f), f + ' is offered');
   assert.ok(days.includes('2026-12-24'), 'Christmas Eve is a working day unless a lawyer blocks it');
 });
+
+// ---------- the Despacho's plan follows what really happened ----------
+const PDF = (n) => Buffer.from('%PDF-1.4\n% ' + n + '\n%%EOF');
+async function lawyerIn(email = 'lawyer@test.local') {
+  const b = browser();
+  await b.post('/ingresar', { email, password: 'correct-horse-battery' });
+  return b;
+}
+// A client's case taken over HTTP up to a point: sent, hired, every listed document in, receipt sent, payment confirmed.
+async function caseUpTo(email, stop, law, service = 'srl') {
+  const c = browser();
+  const url = (await c.post('/empezar', { ...intake(email), service })).headers.get('location').split('#')[0];
+  const id = Number(url.split('/').pop());
+  const order = ['sent', 'hired', 'docs', 'reported', 'paid'], n = order.indexOf(stop);
+  if (n >= 1) await c.post(`${url}/aceptar`, { pay: 'half' });
+  if (n >= 2) for (const x of require('../src/cases').checklist(require('../src/cases').loadCase(id))) await c.upload(`${url}/documentos`, `d${x.i}.pdf`, PDF(email + x.i), { fields: { slot: String(x.i) } });
+  if (n >= 3) await c.upload(`${url}/pago`, 'recibo.pdf', PDF(email + 'pago'));
+  if (n >= 4) await law.post(`/admin/casos/${id}/pago`);
+  return { c, url, id };
+}
+const inPlan = (id) => {
+  const office = require('../src/routes/admin-extra'), lawyer = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  const p = require('../src/workday').planFor(office.leoInput(lawyer));
+  return [...p.main, ...p.extra].filter((t) => t.key === 'do:' + id).map((t) => t.kind)[0];
+};
+
+test('plan: a confirmed payment asks the lawyer to start; opening a case answers nobody; the list shows the amount due', async () => {
+  const law = await lawyerIn();
+  const k = await caseUpTo('plan-inicio@test.local', 'reported', law);
+  assert.equal(inPlan(k.id), 'pay');
+  const p = require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', k.id));
+  const list = await (await law.get('/admin/casos?ver=todos&q=plan-inicio')).text();
+  assert.ok(list.includes('Verifique el pago · RD$' + p.due.toLocaleString('en-US')), 'the half to verify, not the whole fee');
+  await law.post(`/admin/casos/${k.id}/pago`);
+  assert.equal(inPlan(k.id), 'start');
+  await law.get(`/admin/casos/${k.id}`);
+  assert.equal(inPlan(k.id), 'start');
+  await law.post(`/admin/casos/${k.id}/estado`, { status: 'in_progress', note: 'Empezamos con la reserva del nombre.' });
+  assert.notEqual(inPlan(k.id), 'start');
+  // The client writes; the lawyer opens the case and leaves without answering.
+  await k.c.post(`${k.url}/mensajes`, { body: '¿Cuándo firmamos los estatutos?' });
+  const page = await (await law.get(`/admin/casos/${k.id}`)).text();
+  assert.match(page, /Responda al cliente/);
+  assert.equal(inPlan(k.id), 'reply');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Responda al cliente/);
+  // "No necesita respuesta", from the case itself.
+  assert.equal((await law.post(`/admin/mensajes/${k.id}/resuelto`, { back: 'caso' })).headers.get('location'), `/admin/casos/${k.id}`);
+  assert.notEqual(inPlan(k.id), 'reply');
+});
+
+const requestsOf = (id) => require('../src/db').all('SELECT id FROM doc_requests WHERE case_id = ? ORDER BY id', id).map((x) => x.id);
+test('a document asked for ends "Esperando al cliente" by itself, only when the case is paid and the whole list is in', async () => {
+  const law = await lawyerIn();
+  const k = await caseUpTo('pedido@test.local', 'paid', law);
+  const status = () => get('SELECT status FROM cases WHERE id = ?', k.id).status;
+  const ask = (what) => law.post(`/admin/casos/${k.id}/pedir`, { what, as_doc: 'on' });
+  await ask('Acta de matrimonio'); await ask('Poder del socio');
+  assert.equal(status(), 'waiting_client');
+  const [a, b] = requestsOf(k.id);
+  const send = (r, n) => k.c.upload(`${k.url}/documentos`, n + '.pdf', PDF(n), { fields: { slot: String(1000 + r) } });
+  await send(a, 'acta-matrimonio');
+  assert.equal(status(), 'waiting_client', 'one is still missing');
+  await send(b, 'poder-socio');
+  assert.equal(status(), 'in_progress');
+  await law.get(`/admin/casos/${k.id}`);
+  assert.equal(inPlan(k.id), 'start', 'the case is back with the lawyer, also after opening it');
+  assert.match(await (await law.get('/admin')).text(), /Siga con el caso|Empiece el caso/);
+  // Not paid yet: it stays with the client until the payment is confirmed.
+  const u = await caseUpTo('pedido-sin-pago@test.local', 'docs', law);
+  await law.post(`/admin/casos/${u.id}/pedir`, { what: 'Certificado de nombre', as_doc: 'on' });
+  await u.c.upload(`${u.url}/documentos`, 'nombre.pdf', PDF('nombre'), { fields: { slot: String(1000 + requestsOf(u.id)[0]) } });
+  const st = () => get('SELECT status FROM cases WHERE id = ?', u.id).status;
+  assert.equal(st(), 'waiting_client');
+  await u.c.upload(`${u.url}/pago`, 'recibo.pdf', PDF('recibo-u'));
+  await law.post(`/admin/casos/${u.id}/pago`);
+  assert.equal(st(), 'in_progress');
+});
+
+test('several lawyers: each case’s notices go to its own lawyer, and to the first one when it has none', async () => {
+  const { outbox } = require('../src/notify');
+  const two = run(`INSERT INTO users (email, password_hash, name, role, created_at) VALUES ('segunda@test.local', 'x', 'Licda. Dos', 'admin', ?)`, new Date().toISOString()).id;
+  try {
+    const law = await lawyerIn();
+    const k = await caseUpTo('de-la-segunda@test.local', 'sent', law);
+    const owner = get('SELECT user_id FROM cases WHERE id = ?', k.id).user_id;
+    run('UPDATE users SET lawyer_id = ? WHERE id = ?', two, owner);
+    run('UPDATE cases SET lawyer_id = ? WHERE id = ?', two, k.id);
+    let from = outbox.length;
+    const got = (key) => outbox.slice(from).filter((m) => m.key === key).map((m) => m.to);
+    await k.c.post(`${k.url}/mensajes`, { body: 'Una pregunta sobre mi caso.' });
+    await k.c.post(`${k.url}/aceptar`, { pay: 'half' });
+    await k.c.upload(`${k.url}/pago`, 'recibo.pdf', PDF('recibo-dos'));
+    assert.deepEqual([got('new_message'), got('quote_accepted'), got('payment_reported')], [['segunda@test.local'], ['segunda@test.local'], ['segunda@test.local']]);
+    from = outbox.length;
+    run('UPDATE cases SET lawyer_id = NULL WHERE id = ?', k.id);
+    await k.c.post(`${k.url}/mensajes`, { body: 'Otra pregunta más.' });
+    assert.deepEqual(got('new_message'), ['lawyer@test.local']);
+  } finally {
+    run('UPDATE cases SET lawyer_id = NULL WHERE lawyer_id = ?', two);
+    run('UPDATE users SET lawyer_id = NULL WHERE lawyer_id = ?', two);
+    run('DELETE FROM users WHERE id = ?', two);
+  }
+});
+
+test('cobros asks before confirming; a fee or a new client sent back keeps what was typed', async () => {
+  const law = await lawyerIn();
+  const k = await caseUpTo('cobro-pregunta@test.local', 'reported', law);
+  const due = require('../src/pay').plan(get('SELECT * FROM cases WHERE id = ?', k.id)).due;
+  assert.ok((await (await law.get('/admin/cobros')).text()).includes(`/admin/casos/${k.id}/pago" data-confirm="¿Confirmar que recibió RD$${due.toLocaleString('en-US')} de `));
+  // Below the published price without the tick: nothing sent, the amount and the note come back once.
+  const f = await caseUpTo('nota-honorarios@test.local', 'sent', law);
+  await law.post(`/admin/casos/${f.id}/cotizacion`, { amount: '41,000', currency: 'DOP', note: 'Incluye la reserva del nombre; impuestos aparte.' });
+  let html = await (await law.get(`/admin/casos/${f.id}`)).text();
+  assert.match(html, /name="amount"[^>]*value="41,000"/);
+  assert.match(html, /Incluye la reserva del nombre; impuestos aparte\./);
+  assert.doesNotMatch(await (await law.get(`/admin/casos/${f.id}`)).text(), /Incluye la reserva del nombre/);
+  // New client: a description that is too short
+  await law.post('/admin/clientes/nuevo', { name: 'Pedro Llamó', email: 'pedro-llamo@test.local', phone: '8095550177', country: 'España', lang: 'de', service_id: 'srl', description: 'srl' });
+  assert.equal(get('SELECT 1 AS x FROM users WHERE email = ?', 'pedro-llamo@test.local'), undefined);
+  html = await (await law.get('/admin/clientes')).text();
+  for (const re of [/id="nuevo" open/, /value="Pedro Llamó"/, /value="pedro-llamo@test\.local"/, /value="8095550177"/, /<option value="de" selected>/, /<option value="srl" selected>/, />srl<\/textarea>/]) assert.match(html, re);
+  assert.doesNotMatch(await (await law.get('/admin/clientes')).text(), /Pedro Llamó/);
+});
+
+test('WhatsApp buttons carry the country code: 10 digits get their 1, other countries stay as typed', () => {
+  const { waNumber } = require('../src/format');
+  assert.deepEqual(['809-555-1013', '(829) 555 1013', '+1 809 555 1013', '+809 555 1013', '+34 612 345 678', '0034612345678', '555 1013', '', null].map(waNumber),
+    ['18095551013', '18295551013', '18095551013', '18095551013', '34612345678', '34612345678', null, null, null]);
+});
+
+test('consultations: a paid one that is cancelled stays under "devolver o acreditar" until settled; new bookings always show', async () => {
+  const law = await lawyerIn();
+  const user = get(`SELECT user_id FROM cases WHERE ref IS NOT NULL ORDER BY id DESC LIMIT 1`).user_id;
+  const iso = (d) => new Date(Date.now() + d * 864e5).toISOString();
+  const add = (starts, status, pay, paid = null) => run(`INSERT INTO consultations (user_id, starts_at, mode, topic, status, created_at, pay_status, paid_at) VALUES (?,?,'video','Tema',?,?,?,?)`, user, starts, status, iso(-40), pay, paid).id;
+  const id = add(iso(45.01), 'confirmed', 'paid', iso(-1)), old = add(iso(-30), 'cancelled', 'paid');   // the old one was never charged
+  const tasks = () => require('../src/workday').allTasks(require('../src/routes/admin-extra').leoInput(get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id)).filter((t) => t.kind === 'refund').map((t) => t.key);
+  const { outbox } = require('../src/notify');
+  await law.post(`/admin/consultas/${id}`, { action: 'cancel' });
+  assert.deepEqual(tasks(), ['back:' + id]);
+  assert.match(await (await law.get('/admin/consultas')).text(), new RegExp(`id="devolver"[^]*id="k-${id}"[^]*devolver o acreditar[^]*value="refund_done"`));
+  assert.match(await (await law.get('/admin/cobros')).text(), /Consultas canceladas ya pagadas/);
+  const n = outbox.length;
+  await law.post(`/admin/consultas/${id}`, { action: 'refund_done' });
+  assert.equal(outbox.length, n, 'the client is told nothing');
+  assert.deepEqual(tasks(), []);
+  assert.doesNotMatch(await (await law.get('/admin/consultas')).text(), /id="devolver"/);
+  await law.post(`/admin/consultas/${old}`, { action: 'refund_undo' });
+  assert.deepEqual(tasks(), []);
+  // 420 old consultations do not push out the next booking.
+  for (let i = 0; i < 420; i++) add(new Date(Date.UTC(2020, 0, 1) + i * 36e5).toISOString(), 'done', 'paid');
+  const next = add(iso(3.01), 'requested', 'reported');
+  assert.match(await (await law.get('/admin/consultas')).text(), new RegExp(`id="k-${next}"`));
+  run(`DELETE FROM consultations WHERE topic = 'Tema' AND user_id = ?`, user);
+});
+
+test('each lawyer’s badge is their own plan, the case card agrees with the list, and a company case names the company’s team', async () => {
+  const law = await lawyerIn(), office = require('../src/routes/admin-extra'), work = require('../src/workday');
+  const me = get(`SELECT id FROM users WHERE email = 'lawyer@test.local'`).id;
+  const k = await caseUpTo('insignia@test.local', 'paid', law);
+  const two = run(`INSERT INTO users (email, password_hash, name, role, created_at) VALUES ('tercera@test.local', 'x', 'Licda. Tres', 'admin', ?)`, new Date().toISOString()).id;
+  try {
+    const count = (id) => { const n = office.openCount(id); assert.equal(n, work.planFor(office.leoInput(id)).left); return n; };
+    count(me);
+    run('UPDATE cases SET lawyer_id = NULL WHERE lawyer_id IS NULL OR id = ?', k.id);
+    const hers = count(two);
+    run('UPDATE cases SET lawyer_id = ? WHERE lawyer_id IS NULL', me);   // nothing is hers or shared any more
+    assert.ok(count(two) < hers);
+    const page = (await (await law.get('/admin')).text()).match(/class="dot-count">(\d+)/);
+    assert.equal(Number(page[1]), count(me));
+    run('UPDATE cases SET lawyer_id = ? WHERE id = ?', me, k.id);
+    // Filed outside: the page says so, as the list does.
+    await law.post(`/admin/casos/${k.id}/tramite`, { action: 'set', office: 'dgii' });
+    let html = await (await law.get(`/admin/casos/${k.id}`)).text();
+    assert.match(html, /En trámite en /);
+    assert.doesNotMatch(html, /Trabaje el caso/);
+    await law.post(`/admin/casos/${k.id}/tramite`, { action: 'back' });
+    await law.post(`/admin/casos/${k.id}/estado`, { status: 'waiting_client' });
+    assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Esperando la respuesta del cliente/);
+    // The company's people, not the firm's lawyers.
+    await k.c.post('/portal/empresa', { action: 'create', name: 'Colmado La Fe SRL', rnc: '' });
+    const co = get('SELECT id FROM companies ORDER BY id DESC LIMIT 1');
+    run('UPDATE cases SET company_id = ? WHERE id = ?', co.id, k.id);
+    html = await (await law.get(`/admin/casos/${k.id}`)).text();
+    const team = html.match(/Caso de la empresa[^]*?<\/p>/)[0];
+    assert.match(team, new RegExp(`/admin/clientes/${get('SELECT user_id FROM cases WHERE id = ?', k.id).user_id}"`));
+    assert.doesNotMatch(team, /Licda\. Tres/);
+  } finally {
+    run('UPDATE cases SET lawyer_id = NULL WHERE lawyer_id = ?', two);
+    run('UPDATE users SET lawyer_id = NULL WHERE lawyer_id = ?', two);
+    run('DELETE FROM users WHERE id = ?', two);
+  }
+});
+
+test('Despacho: the way back to the plan survives a form; clients come by pages but are searched whole; a receipt on a closed case is still verified', async () => {
+  const law = await lawyerIn();
+  const k = await caseUpTo('vuelta-al-plan@test.local', 'reported', law);
+  const send = async (url, from, fields = {}) => (await fetch(base + url, { method: 'POST', redirect: 'manual', headers: { cookie: Object.entries(law.jar).map(([n, v]) => `${n}=${v}`).join('; '), referer: base + from }, body: new URLSearchParams({ _csrf: law.jar.csrf, ...fields }) })).headers.get('location');
+  assert.equal(await send(`/admin/casos/${k.id}/notas`, `/admin/casos/${k.id}?plan=1`, { notes: 'x' }), `/admin/casos/${k.id}?plan=1#notas`);
+  assert.equal(await send(`/admin/casos/${k.id}/notas`, `/admin/casos/${k.id}`, { notes: 'x' }), `/admin/casos/${k.id}#notas`);
+  assert.equal(await send('/admin/plan/posponer', '/admin?plan=1', { key: 'nada' }), '/admin?plan=1#plan');
+  await law.post(`/admin/casos/${k.id}/estado`, { status: 'closed' });
+  assert.equal(inPlan(k.id), 'pay');
+  assert.match(await (await law.get(`/admin/casos/${k.id}`)).text(), /Verifique el pago/);
+
+  const stamp = new Date().toISOString();
+  for (let i = 0; i < 45; i++) run(`INSERT INTO users (email, password_hash, name, role, created_at) VALUES (?, 'x', ?, 'client', ?)`, `zz${i}@lista.test`, `Zz Lista ${i}`, stamp);
+  const cards = (h) => (h.match(/class="ux5-client[ "]/g) || []).length;
+  const first = await (await law.get('/admin/clientes?orden=nombre')).text();
+  assert.equal(cards(first), 40);
+  assert.match(first, /mostrar=80" data-ux5-swap/);
+  assert.equal(cards(await (await law.get('/admin/clientes?q=zz44@lista.test')).text()), 1);
+  run(`DELETE FROM users WHERE email LIKE 'zz%@lista.test'`);
+});

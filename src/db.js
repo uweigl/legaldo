@@ -200,7 +200,9 @@ db.exec(`CREATE TABLE IF NOT EXISTS case_facts (
 )`);
 function addColumn(table, column, type) {
   const cols = db.prepare(`PRAGMA table_info(${table})`).all();
-  if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  if (cols.some((c) => c.name === column)) return false;
+  db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  return true;
 }
 addColumn('cases', 'quote_accepted_ip', 'TEXT');
 addColumn('login_codes', 'link_hash', 'TEXT');
@@ -534,6 +536,7 @@ addColumn('users', 'billing_name', 'TEXT');
 addColumn('users', 'billing_id', 'TEXT');
 addColumn('consultations', 'paid_at', 'TEXT');
 addColumn('consultations', 'hold_notice_at', 'TEXT');
+addColumn('consultations', 'refund_done_at', 'TEXT');   // a paid one that was cancelled: when a lawyer noted the money as returned or credited
 // Consulta descontada (src/consult-credit.js): the consultation taken off a case's first payment.
 addColumn('consultations', 'credited_case_id', 'INTEGER REFERENCES cases(id)');
 addColumn('cases', 'consult_credit', 'INTEGER');
@@ -560,6 +563,19 @@ addColumn('users', 'away_until', 'TEXT');
 // "Nuevo cliente" (src/invites.js): an account a lawyer opened; the person accepts the terms at /bienvenida first
 addColumn('users', 'terms_pending', 'INTEGER NOT NULL DEFAULT 0');
 addColumn('users', 'invited_by', 'INTEGER REFERENCES users(id)');   // JSON: which optional notices a client wants, by email and by app notice (src/notice-prefs.js)
+
+// The Despacho asks for each case's last message, document and event; without these, every case reads the whole tables.
+db.exec('CREATE INDEX IF NOT EXISTS messages_case ON messages(case_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS documents_case ON documents(case_id, id)');
+db.exec('CREATE INDEX IF NOT EXISTS case_events_case ON case_events(case_id, id)');
+
+// A status line the site wrote by itself (the payment was confirmed, the client delivered what was asked): it is not
+// contact from the firm, so Leo's plan does not take it for the lawyer having started. The status line written right
+// after each confirmed payment is marked in records from before this column.
+if (addColumn('case_events', 'auto', 'INTEGER')) {
+  db.exec(`UPDATE case_events SET auto = 1 WHERE kind = 'status' AND status = 'in_progress' AND body IS NULL
+    AND EXISTS (SELECT 1 FROM case_events p WHERE p.id = case_events.id - 1 AND p.case_id = case_events.case_id AND p.kind = 'paid')`);
+}
 
 const get = (sql, ...p) => db.prepare(sql).get(...p);
 const all = (sql, ...p) => db.prepare(sql).all(...p);

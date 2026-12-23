@@ -12,8 +12,8 @@ const pages = [
     b('Marque varias y use los botones de abajo para publicarlas juntas.', 'Tick several and use the buttons at the bottom to publish them together.'),
   ]],
   [/^\/admin/, b('Su Despacho', 'Your firm office'), [
-    b('«Requieren su atención» reúne todo lo que espera por usted.', '“Needs your attention” gathers everything waiting on you.'),
-    b('Cada tarjeta tiene un botón que le lleva directo a la acción.', 'Each card has a button that takes you straight to the action.'),
+    b('«Su plan de hoy» reúne, en orden, todo lo que espera por usted.', '“Your plan for today” gathers everything waiting on you, in order.'),
+    b('Cada tarea le lleva directo a donde se hace; al terminarla, Leo la marca.', 'Each task takes you straight to where it is done; when you finish it, Leo ticks it.'),
     b('En Consultas confirma las citas y pega el enlace de la reunión.', 'In Consultations you confirm bookings and paste the meeting link.'),
   ]],
   [/^\/portal\/casos\/\d+\/firmar|^\/portal\/documentos\/\d+\/firmar|\/firmar/, b('Firmar un documento', 'Signing a document', 'Ein Dokument unterschreiben'), [

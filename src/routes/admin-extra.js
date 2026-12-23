@@ -9,11 +9,27 @@ const sec = require('../security');
 const { get, all, run, now } = require('../db');
 const work = require('../workday');
 const { STATUSES } = require('../format');
-const { todayDR } = require('../slots');
+const { todayDR, offDays } = require('../slots');
+const typed = require('../typed');
 
 const r = express.Router();
 // Pages opened from Leo's plan show a bar back to it.
-r.use((req, res, next) => { res.locals.fromPlan = Boolean(req.query.plan); next(); });
+r.use((req, res, next) => {
+  res.locals.fromPlan = Boolean(req.query.plan);
+  // A form sent from such a page comes back to the same page, so the bar has to come back with it.
+  let from = null;
+  if (req.method === 'POST') { try { from = new URL(req.get('referer')); } catch { /* no usable referer */ } }
+  if (from && from.searchParams.get('plan')) {
+    const go = res.redirect.bind(res);
+    res.redirect = (a, b2) => {
+      const to = String(typeof a === 'number' ? b2 : a), [url, hash] = to.split('#');
+      const same = url.split('?')[0] === from.pathname && !/[?&]plan=/.test(url);
+      const out = same ? url + (url.includes('?') ? '&' : '?') + 'plan=1' + (hash ? '#' + hash : '') : to;
+      return typeof a === 'number' ? go(a, out) : go(out);
+    };
+  }
+  next();
+});
 // The lawyer's own ready-made replies, for every message box in the Despacho.
 r.use((req, res, next) => { res.locals.savedReplies = all('SELECT * FROM saved_replies WHERE user_id = ? ORDER BY id', req.user.id); next(); });
 
@@ -50,9 +66,9 @@ const NEWS = {
 function stepOf(c) {
   if (c.balance_status === 'reported') return 'pay';
   if (require('../pay').owes(c)) return 'payment';
-  if (c.status === 'closed' || c.status === 'completed') return 'done';
   if (c.payment_status === 'reported') return 'pay';
-  if (c.unread_admin && c.last_msg_role && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id)) return 'reply';
+  if (c.status === 'closed' || c.status === 'completed') return 'done';
+  if (c.waits_reply) return 'reply';
   if (!c.quote_amount) return 'price';
   if (!c.quote_accepted_at) return 'hire';
   if (c.payment_status === 'none' && !c.docs_missing) return 'payment';
@@ -69,7 +85,7 @@ function newsOf(c, step) {
   if (c.last_event === 'accepted') return 'accepted';
   if (c.last_event === 'signed') return 'signed';
   if (c.last_client_doc && c.last_client_doc >= (c.last_event_at || '')) return 'upload';
-  if (c.last_msg_role && c.last_msg_role !== 'admin') return 'message';
+  if (c.waits_reply) return 'message';
   return step === 'price' ? null : 'other';
 }
 
@@ -92,6 +108,7 @@ function loadCases() {
             (SELECT e.kind FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event,
             (SELECT e.created_at FROM case_events e WHERE e.case_id = c.id ORDER BY e.id DESC LIMIT 1) AS last_event_at,
             (SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind = 'paid') AS paid_at,
+            (SELECT GROUP_CONCAT(DISTINCT x.on_date) FROM case_dates x WHERE x.case_id = c.id) AS date_days,
             (SELECT COUNT(*) FROM case_steps s WHERE s.case_id = c.id) AS plan_n,
             (SELECT f.score FROM case_feedback f WHERE f.case_id = c.id) AS fb_score,
             (SELECT f.followed_at FROM case_feedback f WHERE f.case_id = c.id) AS fb_followed,
@@ -99,7 +116,7 @@ function loadCases() {
             (SELECT MAX(d.created_at) FROM documents d JOIN users ud ON ud.id = d.uploader_id
               WHERE d.case_id = c.id AND d.removed_at IS NULL AND ud.role <> 'admin' AND d.label LIKE 'req:%') AS last_req_at,
             MAX(COALESCE((SELECT MAX(m.created_at) FROM messages m JOIN users um ON um.id = m.author_id WHERE m.case_id = c.id AND um.role = 'admin'), ''),
-                COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared')), '')) AS last_firm_at
+                COALESCE((SELECT MAX(e.created_at) FROM case_events e WHERE e.case_id = c.id AND e.kind IN ('status','note','shared','step_done','date_added','outside_filed','outside_back') AND e.auto IS NULL), '')) AS last_firm_at
        FROM cases c JOIN users u ON u.id = c.user_id`
   );
   for (const c of rows) {
@@ -108,7 +125,10 @@ function loadCases() {
     c.area = s ? s.area : '';
     c.docs_missing = Math.max(0, (s && s.docs ? s.docs.length : 0) + (c.extra_n || 0) - c.req_done);
     // When the case became ready for the firm's work: paid, and the last listed document in.
-    c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.updated_at;
+    c.ready_at = [c.paid_at, c.last_req_at].filter(Boolean).sort().pop() || c.quote_accepted_at || c.created_at;
+    // The last word is the client's and nobody marked it "No necesita respuesta": the same rule as Mensajes (src/inbox.js).
+    // Opening the case is not an answer.
+    c.waits_reply = Boolean(c.last_msg_role) && c.last_msg_role !== 'admin' && !(c.msg_settled_id >= c.last_msg_id);
     c.step = stepOf(c);
     c.news = newsOf(c, c.step);
     Object.assign(c, { turn: STEPS[c.step].turn, pri: STEPS[c.step].pri });
@@ -132,7 +152,7 @@ function viewHelpers(res) {
     svcName: (c) => (c.service ? L(c.service.name) : c.service_id),
     areaIcon: (c) => `/img/area-${c.area || 'contratos'}.svg`,
     // The step in words, with the amount when the step is about money.
-    stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && c.quote_amount ? ' · ' + money(c.quote_amount, c.quote_currency) : '')
+    stepText: (c) => L(STEPS[c.step].title) + ((c.step === 'pay' || c.step === 'payment') && require('../pay').plan(c).due ? ' · ' + money(require('../pay').plan(c).due, c.quote_currency) : '')
       + (c.step === 'docs' ? ` (${c.docs_missing})` : ''),
     turnText: (c) => (c.turn === 'me' ? tr('Le toca a usted', 'Your turn') : c.turn === 'client' ? tr('Le toca al cliente', 'Client’s turn') : c.turn === 'out' ? tr('En trámite', 'Filed outside') : tr('Terminado', 'Finished')),
   };
@@ -267,9 +287,15 @@ function leoInput(userId, cases = loadCases()) {
   const today = todayDR();
   return {
     userId, today, cases,
-    blocked: new Set(all('SELECT date FROM blocked_days').map((x) => x.date)),
+    nowHM: new Date(Date.now() + firm.utcOffsetHours * 3600e3).toISOString().slice(11, 16),
+    blocked: offDays(),
     consultations: all(`SELECT k.*, u.name AS client_name FROM consultations k JOIN users u ON u.id = k.user_id
-      WHERE k.status IN ('requested','confirmed') AND k.starts_at > ?`, new Date(Date.now() - 2 * 864e5).toISOString()),
+      WHERE k.status IN ('requested','confirmed')`),
+    // Hearings, signings and the other dates noted on the cases (src/case-dates.js)
+    dates: all(`SELECT d.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
+      WHERE d.cancelled_at IS NULL`),
+    invoices: require('../billing').open(),
+    refunds: require('../consult-credit').owedBack(),
     reminders: all(`SELECT r.*, c.ref AS case_ref, u.name AS client_name FROM reminders r
       LEFT JOIN cases c ON c.id = r.case_id LEFT JOIN users u ON u.id = c.user_id WHERE r.user_id = ? AND r.done_at IS NULL`, userId),
     renewals: require('../renewals').open(),
@@ -283,11 +309,9 @@ function leoInput(userId, cases = loadCases()) {
 function todayPlan(userId, cases) {
   const input = leoInput(userId, cases);
   const plan = work.planFor(input);
-  const nowHM = new Date(Date.now() + firm.utcOffsetHours * 3600e3).toISOString().slice(11, 16);
-  const endOf = (t) => { const [h, m] = t.time.split(':').map(Number); const e = h * 60 + m + t.mins; return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); };
-  for (const t of plan.agenda) t.past = endOf(t) <= nowHM;
-  const live = [...plan.agenda.filter((t) => !t.past), ...plan.main];
-  const allKeys = new Set([...plan.agenda.filter((t) => !t.past), ...plan.main, ...plan.extra].map((t) => t.key));
+  // A case's own date (a hearing) is on the agenda, but it is not a task to tick off.
+  const live = [...plan.agenda.filter((t) => t.kind !== 'case_date'), ...plan.main];
+  const allKeys = new Set([...live, ...plan.extra].map((t) => t.key));
   const rows = all('SELECT * FROM day_tasks WHERE user_id = ? AND day = ?', userId, plan.today);
   const have = new Map(rows.map((x) => [x.key, x]));
   const stamp = now();
@@ -306,6 +330,18 @@ function todayPlan(userId, cases) {
   plan.moved = day.filter((x) => x.moved).length;
   plan.total = plan.done.length + live.length;
   return plan;
+}
+
+// The number on the Despacho's badge: what today's plan still has for this lawyer. Worked out again only after
+// something was written (total_changes) or the minute changed, since every page shows it.
+const openCache = new Map();
+function openCount(userId) {
+  const stamp = get('SELECT total_changes() AS n').n + ' ' + new Date().toISOString().slice(0, 16);
+  const was = openCache.get(userId);
+  if (was && was.stamp === stamp) return was.n;
+  const n = work.planFor(leoInput(userId)).left;
+  openCache.set(userId, { stamp, n });
+  return n;
 }
 
 // Cobros: the money side of every case in one place. Receipts to verify first, then balances owed,
@@ -342,10 +378,12 @@ r.get('/cobros', (req, res) => {
     if (c.balance_status === 'paid' && p.balance) { const at = eventAt(c, ['balance_paid']); if (at) got.push({ c, at, amount: p.balance, what: 'balance' }); }
   }
   got.sort((a, c) => c.at.localeCompare(a.at));
+  // Consultations by the day their payment was confirmed; older records have only the receipt or the appointment.
+  const paidConsults = all(`SELECT COALESCE(paid_at, receipt_at, starts_at) AS at FROM consultations WHERE pay_status = 'paid' AND status <> 'cancelled'`);
   const totals = months.map((m) => {
     const t = {};
     for (const g of got) if (monthOf(g.at) === m) t[g.c.quote_currency || 'DOP'] = (t[g.c.quote_currency || 'DOP'] || 0) + g.amount;
-    const k = get(`SELECT COUNT(*) AS n FROM consultations WHERE pay_status = 'paid' AND status <> 'cancelled' AND substr(starts_at, 1, 7) = ?`, m).n;
+    const k = paidConsults.filter((x) => monthOf(x.at) === m).length;
     return { m, t, consults: k };
   });
   // Invoices with an NCF that clients asked for (src/billing.js), with the payment each one is for.
@@ -357,7 +395,8 @@ r.get('/cobros', (req, res) => {
     return q;
   }).filter((q) => quien === 'todos' || !q.case_id || !q.lawyer_id || q.lawyer_id === req.user.id);
   const age = (iso) => daysSince(iso);
-  res.render('admin/payments', { invoices, billing,
+  const refunds = require('../consult-credit').owedBack().filter((k) => quien === 'todos' || work.isMine(k, req.user.id));
+  res.render('admin/payments', { invoices, billing, refunds,
     title: res.locals.tr('Cobros', 'Payments'), verify: verify.sort((a, c) => a.since.localeCompare(c.since)), consults,
     owed: owed.sort((a, c) => a.since.localeCompare(c.since)), toRecord, waiting: waiting.sort((a, c) => a.since.localeCompare(c.since)),
     recent: got.slice(0, 15), totals, age, team, quien, consultPrice: firm.consultation.dop, ...viewHelpers(res),
@@ -404,9 +443,12 @@ r.post('/plan/posponer', (req, res) => {
   const today = todayDR();
   const t = work.allTasks(leoInput(req.user.id)).find((x) => x.key === key);
   if (t && !['pay', 'confirm', 'call', 'reply'].includes(t.kind)) {
-    let until = work.addWorkdays(today, 1, new Set(all('SELECT date FROM blocked_days').map((x) => x.date)));
+    // "No es una fecha del caso": a day read from the client's words that is nothing of the sort never comes back.
+    const never = req.body.never === '1' && t.kind === 'date';
+    const until = never ? '9999-12-31' : work.addWorkdays(today, 1, offDays());
     run('INSERT INTO task_snoozes (user_id, key, until_day) VALUES (?,?,?) ON CONFLICT (user_id, key) DO UPDATE SET until_day = excluded.until_day', req.user.id, key, until);
-    res.flash('ok', 'Listo: Leo se lo vuelve a poner en su próximo día de trabajo.', 'Done: Leo will put it back on your next working day.');
+    if (never) res.flash('ok', 'Listo: Leo no vuelve a preguntarle por ese día.', 'Done: Leo will not ask about that day again.');
+    else res.flash('ok', 'Listo: Leo se lo vuelve a poner en su próximo día de trabajo.', 'Done: Leo will put it back on your next working day.');
   }
   res.redirect('/admin#plan');
 });
@@ -428,17 +470,9 @@ r.get('/agenda', (req, res) => {
       WHERE r.user_id = ? AND r.done_at IS NOT NULL AND r.due_on BETWEEN ? AND ?`, req.user.id, grid[0], grid[grid.length - 1])) {
     (days[x.due_on] = days[x.due_on] || []).push({ key: 'rem:' + x.id, kind: 'rem', icon: '✅', title: { es: x.text, en: x.text }, who: x.case_ref ? `${x.client_name} · ${x.case_ref}` : '', time: x.at_time, reminderId: x.id, done: true, href: x.case_id ? '/admin/casos/' + x.case_id : '' });
   }
-  // Dates the firm set for clients (hearings, signings…) on this lawyer's cases and the shared ones.
-  const KD = require('../case-dates').KINDS;
-  for (const x of all(`SELECT d.*, c.ref, c.lawyer_id, u.name AS client_name FROM case_dates d JOIN cases c ON c.id = d.case_id JOIN users u ON u.id = c.user_id
-      WHERE d.cancelled_at IS NULL AND d.on_date BETWEEN ? AND ?`, grid[0], grid[grid.length - 1])) {
-    if (x.lawyer_id && x.lawyer_id !== req.user.id) continue;
-    const k = KD[x.kind] || KD.otro;
-    (days[x.on_date] = days[x.on_date] || []).push({ key: 'date:' + x.id, kind: 'date', icon: k.icon, timed: true, title: { es: k.es + (x.title ? ' · ' + x.title : ''), en: k.en + (x.title ? ' · ' + x.title : '') },
-      who: `${x.client_name} · ${x.ref}${x.place ? ' · ' + x.place : ''}`, time: x.at_time, href: `/admin/casos/${x.case_id}#fechas` });
-  }
   for (const d of Object.keys(days)) days[d].sort((a, c) => (a.time || '99').localeCompare(c.time || '99'));
-  const blocked = Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || '']));
+  const blocked = { ...Object.fromEntries([...offDays()].map((d) => [d, res.locals.tr('feriado oficial', 'public holiday')])),
+    ...Object.fromEntries(all('SELECT date, note FROM blocked_days WHERE date BETWEEN ? AND ?', grid[0], grid[grid.length - 1]).map((x) => [x.date, x.note || ''])) };
   const fechas = require('../../config/fechas').FECHAS;
   const myCases = loadCases().filter((c) => work.isMine(c, req.user.id) && c.turn !== 'done').sort((a, c) => a.client_name.localeCompare(c.client_name));
   res.render('admin/agenda', {
@@ -509,10 +543,12 @@ r.get('/', (req, res) => {
       WHERE k.status IN ('requested','confirmed') AND k.starts_at > ? ORDER BY k.starts_at LIMIT 10`,
     new Date(Date.now() - 3600e3).toISOString()
   );
-  const of = (step) => rows.filter((c) => c.step === step).sort(byOldest);
+  // Her own cases and the ones nobody has yet, like the plan. The office summary beside it counts the whole firm.
+  const own = rows.filter((c) => work.isMine(c, req.user.id));
+  const of = (step) => own.filter((c) => c.step === step).sort(byOldest);
   const groups = ['pay', 'reply', 'price'].map((step) => ({ step, rows: of(step) })).filter((g) => g.rows.length);
-  const news = rows.filter((c) => c.news).sort(byRecent);
-  const theirs = rows.filter((c) => c.turn === 'client');
+  const news = own.filter((c) => c.news).sort(byRecent);
+  const theirs = own.filter((c) => c.turn === 'client');
   const team = lawyers();
   const plan = todayPlan(req.user.id, rows);
   res.render('admin/dashboard', {
@@ -533,7 +569,7 @@ r.get('/', (req, res) => {
     owed: rows.filter((c) => require('../pay').owes(c)).length,
     groups, news,
     work: of('work'), outside: of('outside'),
-    mine: rows.filter(VIEWS.mio.test).length, theirs: theirs.length,
+    mine: own.filter(VIEWS.mio.test).length, theirs: theirs.length,
     quiet: theirs.filter((c) => c.quiet).sort(byOldest),
     waitingBy: ['hire', 'payment', 'sign', 'answer', 'docs'].map((step) => ({ step, n: theirs.filter((c) => c.step === step).length })).filter((x) => x.n),
     // Kept for anything that still reads the old shape.
@@ -579,13 +615,13 @@ const STAT_TABS = ['resumen', 'visitantes', 'comportamiento', 'perfiles', 'leo',
 function statHelpers(res) {
   const { tr, lang } = res.locals;
   const loc = lang === 'es' ? 'es-DO' : lang === 'de' ? 'de-DE' : 'en-US';
-  const nf = new Intl.NumberFormat(loc), df = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const mf = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const nf = require('../i18n').numberFormat(loc), df = require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const mf = require('../i18n').dateFormat(loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const chart = require('../mini-chart');
   return {
     N: (n) => nf.format(Number(n || 0)),
     dayText: (d) => df.format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
-    longDate: (d) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
+    longDate: (d) => require('../i18n').dateFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.slice(0, 10) + 'T12:00:00Z')),
     cases: (n) => nf.format(n) + ' ' + (n === 1 ? tr('caso', 'case') : tr('casos', 'cases')),
     monthName: (m) => mf.format(new Date(m + '-15T12:00:00Z')),
     list: (rows, name) => { const max = Math.max(1, ...rows.map((r) => r.n)); return rows.map((r) => ({ ...r, name: name(r.key), bar: chart.share(r.n / max) })); },
@@ -728,7 +764,7 @@ r.post('/mensajes/:id/resuelto', (req, res, next) => {
   const last = get('SELECT MAX(id) AS id FROM messages WHERE case_id = ?', c.id).id;
   if (last) run('UPDATE cases SET msg_settled_id = ? WHERE id = ?', last, c.id);
   res.flash('ok', 'Listo: esta conversación ya no espera respuesta. Si el cliente vuelve a escribir, aparece de nuevo.', 'Done: this conversation no longer waits for a reply. If the client writes again, it shows up again.');
-  res.redirect('/admin/mensajes');
+  res.redirect(req.body.back === 'caso' ? '/admin/casos/' + c.id : '/admin/mensajes');
 });
 
 // ---------- video check ----------
@@ -798,7 +834,9 @@ r.get('/clientes', (req, res) => {
     reciente: (a, c) => (a.last < c.last ? 1 : a.last > c.last ? -1 : 0),
     nuevo: (a, c) => c.id - a.id,
   }[orden]);
-  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: {}, rows, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
+  const limit = Math.min(2000, Math.max(PAGE, Number(req.query.mostrar) || PAGE));
+  const more = '/admin/clientes' + toQuery({ q, orden: CLIENT_SORTS[req.query.orden] ? orden : '', mostrar: limit + PAGE });
+  res.render('admin/clients', { title: res.locals.tr('Clientes', 'Clients'), services, newClient: typed.take(req.user.id, 'client'), rows: rows.slice(0, limit), found: rows.length, more, total: users.length, q, orden, CLIENT_SORTS, ...viewHelpers(res) });
 });
 
 // ---------- opinions: what clients said when their case was completed ----------
@@ -830,7 +868,8 @@ r.post('/clientes/nuevo', (req, res) => {
     country: require('../countries').valueOf(clean(req.body.country, 80)).slice(0, 80), lang: ['es', 'en', 'de'].includes(req.body.lang) ? req.body.lang : 'es' };
   const sid = services.byId[req.body.service_id] ? req.body.service_id : null;
   const desc = clean(req.body.description, 4000);
-  const fail = (es, en) => { res.flash('error', es, en); res.redirect('/admin/clientes#nuevo'); };
+  // Sent back with everything typed, since the client may be on the phone.
+  const fail = (es, en) => { typed.keep(req.user.id, 'client', { ...v, service_id: sid || '', description: desc }); res.flash('error', es, en); res.redirect('/admin/clientes#nuevo'); };
   if (v.name.length < 3) return fail('Escriba el nombre completo del cliente. No se creó nada.', 'Enter the client’s full name. Nothing was created.');
   if (!EMAIL_RE.test(v.email)) return fail('Escriba un correo válido: el cliente entra con él. No se creó nada.', 'Enter a valid email: the client signs in with it. Nothing was created.');
   const had = get('SELECT id, role FROM users WHERE email = ?', v.email);
@@ -1082,6 +1121,7 @@ r.post('/textos/:id', (req, res) => {
 });
 
 module.exports = r;
+module.exports.openCount = openCount;
 module.exports.leoInput = leoInput;
 module.exports.lawyers = lawyers;
 module.exports.loadCases = loadCases;

@@ -3,7 +3,7 @@
    const topic = leyes.TOPICS[law.topic];
    const st = law.status || {};
    const stName = { vigente: tr('Vigente', 'In force', 'In Kraft'), modificada: tr('Vigente, con cambios', 'In force, amended', 'In Kraft, geändert'), derogada: tr('Derogada (ya no rige)', 'Repealed (no longer in force)', 'Aufgehoben (gilt nicht mehr)') }[st.code] || '';
-   const fmtDate = (d) => { try { return new Intl.DateTimeFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch { return d; } }; %>
+   const fmtDate = (d) => { try { return i18n.dateFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch { return d; } }; %>
 <article class="wrap narrow section lw-law">
   <p class="lw-crumbs"><a href="/leyes">← <%= tr('Biblioteca Juris', 'Juris Library', 'Juris-Bibliothek') %></a><% if (topic) { %> · <a href="/leyes#<%= law.topic %>"><%= L(topic) %></a><% } %></p>
   <img class="lw-hero" src="/img/leyes/<%= law.id %>.webp" alt="" width="480" height="300" decoding="async">

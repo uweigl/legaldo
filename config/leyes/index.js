@@ -77,7 +77,7 @@ const laws = fs.readdirSync(dir)
 // The order on the index: the Constitution and codes first, then by number's year (newest first) within a topic.
 const year = (l) => { const m = /-(\d{2,4})$/.exec(l.number || ''); if (!m) return 0; const y = Number(m[1]); return y < 100 ? (y > 30 ? 1900 + y : 2000 + y) : y; };
 laws.sort((a, b) => (a.kind === 'constitucion' ? -1 : 0) - (b.kind === 'constitucion' ? -1 : 0) || (a.kind === 'codigo' ? -1 : 0) - (b.kind === 'codigo' ? -1 : 0) || year(b) - year(a) || a.id.localeCompare(b.id));
-const byId = Object.fromEntries(laws.map((l) => [l.id, l]));
+const byId = Object.assign(Object.create(null), Object.fromEntries(laws.map((l) => [l.id, l])));   // no prototype: ids come from the address
 
 // The laws in force behind one catalog service, the closest first (service pages, a client's case page): the laws that
 // name the service among their own first three (their main services) lead, the broader law first (the code that governs

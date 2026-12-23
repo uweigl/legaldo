@@ -157,7 +157,7 @@ r.post('/casos/:id/retirar', ownCase, (req, res) => {
   const body = ['Retirado por el cliente antes de contratar.', why, note].filter(Boolean).join(' · ');
   run('UPDATE cases SET status = ?, unread_admin = unread_admin + 1 WHERE id = ?', 'closed', c.id);
   cases.addEvent(c.id, 'status', { status: 'closed', body });
-  notify(cases.adminEmail(), 'case_withdrawn', { ref: c.ref, caseId: c.id });
+  notify(cases.lawyerEmail(c), 'case_withdrawn', { ref: c.ref, caseId: c.id });
   res.flash('success', 'Listo, retiramos el caso. Si cambia de idea, puede empezarlo de nuevo cuando quiera.', 'Done, the case is withdrawn. If you change your mind, you can start it again whenever you like.', 'Erledigt, der Fall ist zurückgezogen. Wenn Sie es sich anders überlegen, können Sie ihn jederzeit neu beginnen.');
   res.redirect('/portal');
 });
@@ -570,7 +570,7 @@ r.post('/casos/:id/aceptar', ownCase, (req, res) => {
     run(`UPDATE cases SET quote_accepted_at = ?, quote_accepted_ip = ?, pay_split = ?, balance_status = 'none', unread_admin = unread_admin + 1 WHERE id = ?`, now(), req.ip || null, pick.pay_split || 0, c.id);
     cases.addEvent(c.id, 'accepted');
     require('../consult-credit').apply(c.id, req.user.id);   // a paid consultation comes off the first payment
-    notify(cases.adminEmail(), 'quote_accepted', { ref: c.ref, caseId: c.id });
+    notify(cases.lawyerEmail(c), 'quote_accepted', { ref: c.ref, caseId: c.id });
     res.flash('ok', 'Contratación confirmada. Ahora Leo le pide lo que falta, una cosa a la vez. El pago inicial se lo pedimos cuando esté todo.', 'Engagement confirmed. Leo now asks for what is missing, one thing at a time. We ask for the starting payment once everything is in.', 'Beauftragung bestätigt. Leo fragt jetzt nach dem, was fehlt, eins nach dem anderen. Die Startzahlung fordern wir an, sobald alles da ist.');
     res.flashNow(nowLine(c.id));
   }
@@ -600,7 +600,7 @@ r.post('/casos/:id/pago', ownCase, cases.receiveFile, (req, res) => {
   if (handleUpload(req, res, 'payment', '#honorarios') !== null) return;
   if (p.phase === 'balance') { run(`UPDATE cases SET balance_status = 'reported', unread_admin = unread_admin + 1 WHERE id = ?`, c.id); cases.addEvent(c.id, 'balance_reported'); }
   else { run(`UPDATE cases SET payment_status = 'reported' WHERE id = ?`, c.id); cases.addEvent(c.id, 'payment_reported'); }
-  notify(cases.adminEmail(), 'payment_reported', { ref: c.ref, caseId: c.id });
+  notify(cases.lawyerEmail(c), 'payment_reported', { ref: c.ref, caseId: c.id });
   res.flash('ok', 'Recibimos su comprobante. Lo verificamos y le confirmamos el pago aquí, en su Oficina Digital.', 'We received your receipt. We will verify it and confirm the payment here in your Digital Office.', 'Wir haben Ihren Beleg erhalten. Wir prüfen ihn und bestätigen die Zahlung hier in Ihrem Digitalen Büro.');
   res.flashNow(nowLine(c.id));
   res.redirect(`/portal/casos/${c.id}#honorarios`);
@@ -686,7 +686,7 @@ r.post('/factura', (req, res) => {
     return res.redirect(back);
   }
   const out = billing.request(req.user, { caseId, consultId, part, name, taxId: tax.value, now: now() });
-  if (!out.already) notify(cases.adminEmail(), 'invoice_requested', { ref: caseId ? get('SELECT ref FROM cases WHERE id = ?', caseId).ref : 'C-' + consultId, path: '/admin/cobros#facturas' });
+  if (!out.already) notify(cases.lawyerEmail(caseId ? get('SELECT lawyer_id FROM cases WHERE id = ?', caseId) : req.user), 'invoice_requested', { ref: caseId ? get('SELECT ref FROM cases WHERE id = ?', caseId).ref : 'C-' + consultId, path: '/admin/cobros#facturas' });
   res.flash('ok', out.already ? 'Esa factura ya está pedida. Se la enviamos aquí, en su Oficina Digital.' : 'Factura pedida. Se la enviamos aquí, en su Oficina Digital, y le avisamos.',
     out.already ? 'That invoice is already requested. We will send it here, in your Digital Office.' : 'Invoice requested. We will send it here, in your Digital Office, and let you know.',
     out.already ? 'Diese Rechnung ist bereits angefordert. Wir schicken sie Ihnen hier in Ihr Digitales Büro.' : 'Rechnung angefordert. Wir schicken sie Ihnen hier in Ihr Digitales Büro und geben Ihnen Bescheid.');
@@ -723,7 +723,7 @@ r.post('/casos/:id/firmar/:docId', ownCase, signable, (req, res) => {
   run('UPDATE documents SET signed_at = ?, signed_name = ?, signed_ip = ? WHERE id = ? AND signed_at IS NULL', now(), name, req.ip || null, d.id);
   run('UPDATE cases SET unread_admin = unread_admin + 1 WHERE id = ?', req.case.id);
   cases.addEvent(req.case.id, 'signed', { body: d.original_name });
-  notify(cases.adminEmail(), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
+  notify(cases.lawyerEmail(req.case), 'doc_signed', { ref: req.case.ref, caseId: req.case.id });
   res.flash('ok', 'Documento firmado. Esta es su constancia.', 'Document signed. This is your record.', 'Dokument unterschrieben. Das ist Ihr Nachweis.');
   res.flashNow(nowLine(req.case.id));
   res.redirect(`/portal/archivos/${d.id}/constancia`);
@@ -858,8 +858,8 @@ r.post('/consultas/:id/pago', ownConsult, cases.receiveFile, (req, res) => {
   if (k.receipt_stored) require('node:fs').rm(path.join(UPLOAD_DIR, path.basename(k.receipt_stored)), { force: true }, () => {});
   const name = Buffer.from(req.file.originalname, 'latin1').toString('utf8').slice(0, 200);
   run(`UPDATE consultations SET pay_status = 'reported', receipt_stored = ?, receipt_name = ?, receipt_mime = ?, receipt_at = ? WHERE id = ?`, req.file.filename, name, req.file.mimetype, now(), k.id);
-  if (k.pay_status === 'due') notify(cases.adminEmail(), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
-  const when = (lang) => new Intl.DateTimeFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(k.starts_at));
+  if (k.pay_status === 'due') notify(cases.lawyerEmail((k.case_id && get('SELECT lawyer_id FROM cases WHERE id = ?', k.case_id)) || req.user), 'consult_requested', { name: req.user.name, path: '/admin/consultas' });
+  const when = (lang) => require('../i18n').dateFormat(require('../i18n').locale(lang), { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'America/Santo_Domingo' }).format(new Date(k.starts_at));
   res.flash('ok', `Recibimos su comprobante. Su horario (${when('es')}, hora de Santo Domingo) queda reservado: el abogado verifica el pago, confirma la consulta y usted recibe un correo.`, `We received your receipt. Your time (${when('en')}, Santo Domingo time) is held: the lawyer verifies the payment, confirms the consultation and you get an email.`);
   res.redirect('/portal#consultas');
 });

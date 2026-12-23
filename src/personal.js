@@ -5,7 +5,7 @@ const services = require('../config/services');
 
 const b = (es, en, de) => (de ? { es, en, de } : { es, en });
 
-const PROFILES = {
+const PROFILES = { __proto__: null,
   pais: {
     icon: 'publico-pais',
     name: b('Vivo en el país', 'I live in the DR', 'Ich lebe in der Dominikanischen Republik'),
@@ -41,7 +41,7 @@ const PROFILES = {
 };
 
 // What usually comes next after a given service. Used for "also useful for you" in the Digital Office.
-const NEXT = {
+const NEXT = { __proto__: null,
   srl: ['marca', 'cumplimiento', 'empleador', 'ncf'],
   sas: ['marca', 'cumplimiento', 'acuerdo-socios'],
   eirl: ['marca', 'ncf', 'cumplimiento'],

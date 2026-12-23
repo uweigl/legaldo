@@ -145,7 +145,7 @@ r.post('/cuenta/cerrar', sec.requireAuth, (req, res) => {
     res.flash('ok', 'Listo, su cuenta sigue abierta.', 'Done, your account stays open.', 'Erledigt, Ihr Konto bleibt bestehen.');
   } else {
     ac.request(req.user.id, req.body.note);
-    require('../notify').notify(require('../cases').adminEmail(), 'account_close_request', {});
+    require('../notify').notify(require('../cases').lawyerEmail(req.user), 'account_close_request', {});
     res.flash('ok', 'Recibimos su pedido. Un abogado de Juris lo revisa y le confirma por correo cuando la cuenta quede cerrada.', 'We received your request. A Juris lawyer reviews it and confirms by email when the account is closed.', 'Wir haben Ihre Anfrage erhalten. Ein Anwalt oder eine Anwältin von Juris prüft sie und bestätigt Ihnen per E-Mail, wenn das Konto geschlossen ist.');
   }
   res.redirect('/cuenta#cerrar');
