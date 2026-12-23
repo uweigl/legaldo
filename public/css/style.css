@@ -7459,13 +7459,23 @@ details.lw-note > .hint { margin: 0.2rem 0 0; }
 .an-ref { margin: 0 0 1rem; font-size: 0.95rem; }
 .an section > h2, .fg section > h2 { margin-top: 2rem; }
 .an-list { list-style: none; margin: 0; padding: 0; } .an-list li { border-bottom: 1px solid var(--line); } .an-list li:last-child { border: 0; }
-.an-list a { display: block; padding: 0.65rem 0; min-height: 44px; } .an-list small { display: block; margin: -0.45rem 0 0.6rem; color: var(--muted); }
+.an-list strong { font-weight: 400; } .an-list a { display: block; padding: 0.65rem 0; min-height: 44px; } .an-list small { display: block; margin: -0.45rem 0 0.6rem; color: var(--muted); }
 .an-hub .lw-search { margin: 1rem 0; }
-.an-topic { content-visibility: auto; contain-intrinsic-block-size: auto 1800px; padding-top: 0.5rem; scroll-margin-top: 5rem; }
+.an-hub .big-search { margin: 1rem 0 0.4rem; } .an-hub .big-search input, .fg .big-search input { min-width: 0; text-overflow: ellipsis; } .an-hub .filter-count { margin: 0.3rem 0; } .an-hub .filter-count:empty { display: none; }
+.an-gist { margin: 0.4rem 0; padding: 0 1rem; } .an-law blockquote p + p { margin-top: 0.6rem; }
+body.is-searching .an-first, body.is-searching .an-found, body.is-searching .an-by-topic, body.is-searching .fg .lw-try, .searching > section > .hint { display: none; }
+.an-hub .an-topic { margin-bottom: 0.6rem; scroll-margin-top: 5rem; }
+.an-topic > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; padding: 0.5rem 0; font-size: 1.08rem; list-style: none; } .an-topic > summary::-webkit-details-marker { display: none; }
+.an-topic > summary::after { content: "+"; flex: none; margin-left: auto; font-weight: 700; color: var(--muted); } .an-topic[open] > summary::after { content: "−"; }
+.an-topic > summary h2 { margin: 0; font: inherit; min-width: 0; overflow-wrap: anywhere; } .an-topic > summary small { color: var(--muted); font-weight: 400; white-space: nowrap; }
 .an-of { padding-top: 0.8rem; } .an-of h3 { margin: 0 0 0.2rem; font-size: 1.08rem; }
-@media (min-width: 900px) { .an-topic { columns: 2; column-gap: 3rem; } .an-topic > h2 { column-span: all; } .an-of { break-inside: avoid; } }
+.an-of h3 a { display: block; padding: 0.4rem 0; }
+@media (min-width: 900px) { .an-laws { columns: 2; column-gap: 3rem; } .an-of { break-inside: avoid; } .an-first ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+/* While searching, the best match comes first in every group, and the groups by their best match */
+#an-all.searching, .searching .an-laws, .searching .an-list, #fg-all.searching, .searching .fg-rows { display: flex; flex-direction: column; } .searching .an-laws { columns: auto; }
+.an-of[hidden], .an-topic[hidden], .an-list li[hidden] { display: none; }
 .fg section { scroll-margin-top: 5rem; }
-.fg-rows { margin: 0; } .fg-rows > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.2rem 1.2rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-.fg-rows dt small, .fg-rows dd small { color: var(--muted); font-weight: 400; } .fg-rows dd { margin: 0; font-weight: 700; } .fg-rows dd small { display: block; font-size: 0.88rem; }
-.fg-dl { border-bottom: 1px solid var(--line); padding: 0.4rem 0 0.7rem; } .fg-dl h3 { margin: 0.6rem 0 0.2rem; font-size: 1.05rem; } .fg-dl p { margin: 0 0 0.3rem; }
-@media (max-width: 560px) { .fg-rows > div { grid-template-columns: minmax(0, 1fr); } }
+.fg-rows { margin: 0; } .fg-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(50%); gap: 0.1rem 1rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.fg-rows dt { font-weight: 400; overflow-wrap: anywhere; hyphens: auto; } .fg-rows dt a { display: block; } .fg-rows > div[hidden], .fg section[hidden] { display: none; } .fg-rows small { color: var(--muted); font-weight: 400; font-size: 0.88rem; } .fg-rows dd { margin: 0; }
+.fg .filter-count { margin: 0.3rem 0; } .fg .filter-count:empty { display: none; } .fg-rows + .hint { margin-top: 0.7rem; }
+.fg-n { font-weight: 700; font-size: 1.12rem; overflow-wrap: normal; text-align: right; font-variant-numeric: tabular-nums; } .fg-n span { font-weight: 400; font-size: 0.88rem; white-space: nowrap; } .fg-src { grid-column: 1 / -1; line-height: 1.4; }

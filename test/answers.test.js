@@ -45,6 +45,39 @@ test('an article is quoted only when it is this law’s own', () => {
   assert.deepStrictEqual(n('Está en el artículo 12 del Código Civil.'), []);
 });
 
+test('the article shown has its body, not only its title, and never a wording a later law changed', () => {
+  const A = require('../src/answers'), laws = require('../src/routes/laws');
+  let shown = 0;
+  for (const it of A.list) for (const a of A.articles(it, laws.fullText(it.law))) { shown++; assert.ok(a.paras.length && a.t.length > 60, it.slug + ' ' + a.n + ': ' + a.t); assert.ok(!/PROMULGO/.test(a.t), it.slug); }
+  assert.ok(shown > 380, String(shown));
+  const law = { number: '1-00' }, body = ['Artículo 5.- El impuesto es de uno por ciento.'];
+  assert.strictEqual(A.outdated(law, { es: 'Desde la Ley 30-26, el impuesto es de dos por ciento.' }, body), true);
+  assert.strictEqual(A.outdated(law, { es: 'El impuesto es de uno por ciento.' }, body), false);
+});
+
+test('what was chosen for a question exists: its address, its article, its service', () => {
+  const A = require('../src/answers'), laws = require('../src/routes/laws'), P = require('../config/respuestas'), { byId } = require('../config/services');
+  const gone = Object.keys(P).filter((s) => !A.bySlug[s]);
+  assert.ok(gone.length < 25, 'config/respuestas.js: questions reworded since: ' + gone.join(', '));
+  for (const [s, x] of Object.entries(P)) {
+    if (x.svc) assert.ok(byId[x.svc], s + ': ' + x.svc);
+    const it = A.bySlug[s], text = it && x.art && laws.fullText(it.law);
+    if (text) x.art.forEach((n) => assert.ok(A.showable(it.law, text, n), `${s}: article ${n}`));
+  }
+  const id = (s) => A.serviceIds(A.bySlug[s])[0];
+  assert.strictEqual(id('un-testamento-escrito-a-mano-es-valido'), 'testamento');
+  assert.strictEqual(id('que-significa-que-la-uasd-sea-autonoma'), undefined);
+});
+
+test('the hub: a filter that works as you type, folds by topic, and a search without script', async () => {
+  const get = async (p) => (await fetch(base + p, { headers: { 'accept-language': 'es' } })).text();
+  const t = await get('/respuestas');
+  assert.match(t, /data-filter-input="#an-all"/); assert.match(t, /<details class="fold an-topic" id="trabajo" data-filter-group>/);
+  const f = await get('/respuestas?q=' + encodeURIComponent('me botaron embarazada'));
+  assert.match(f, /noindex/); assert.ok(f.indexOf('me-pueden-botar-del-trabajo-si-estoy-embarazada') < f.indexOf('id="an-all"'));
+  assert.ok(!(await get('/respuestas?q=%3Cscript%3Ex')).includes('<script>x'));
+});
+
 test('official figures: each with its source and date, taken from the fees of the services', async () => {
   const C = require('../config/cifras');
   C.WAGE.rows.forEach((x) => { assert.ok(x.dop > 0 && /^https:\/\/mt\.gob\.do\//.test(x.src.u) && x.since); });
@@ -53,6 +86,11 @@ test('official figures: each with its source and date, taken from the fees of th
     const t = await (await fetch(base + '/cifras' + q)).text();
     ['RD$29,988', 'RD$27,489.60', 'RD$13,000', 'id="plazos"'].forEach((x) => assert.ok(t.includes(x), q + x));
   }
-  assert.strictEqual(require('../src/routes/answers').deadlines().length, 12, 'every deadline still finds its question');
+  assert.strictEqual(require('../src/routes/answers').deadlines().length, C.PLAZOS.length, 'every deadline still finds its question');
+  assert.strictEqual(require('../src/routes/answers').legal().length, C.LEY.length);
+  // The short of it says the same number as the answer it stands for
+  const said = { 2: /\b(?:2|dos)\b/i, 60: /\b60\b|sesenta/i, 1: /\bun\b/i, 20: /\b20\b|veinte/i, 30: /\b30\b|treinta/i, 15: /\b15\b/, 5: /\b5\b|cinco/i };
+  for (const x of [...require('../src/routes/answers').deadlines(), ...require('../src/routes/answers').legal()]) for (const n of x.short.es.match(/\d[\d,.]*\d|\d/g) || []) assert.match(x.it.a.es, said[n] || new RegExp('(?:^|\\D)' + n.replace(/[.,]/g, '\\$&') + '(?!\\d)'), x.what.es);
+  
   assert.ok((await (await fetch(base + '/cifras.md')).text()).includes('RD$24,633'));
 });

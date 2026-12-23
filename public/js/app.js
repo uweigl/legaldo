@@ -715,6 +715,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       scope.querySelectorAll('[data-check-group], [data-filter-group]').forEach((g) => { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
       scope.classList.toggle('searching', !!q);
+      // Folded groups open while there is a search and go back to how they were
+      scope.querySelectorAll('details[data-filter-group]').forEach((d) => { if (q) { if (d.dataset.was === undefined) d.dataset.was = d.open ? '1' : ''; d.open = true; } else if (d.dataset.was !== undefined) { d.open = d.dataset.was === '1'; delete d.dataset.was; } });
       // While searching, the browsing tiles step aside and a count sits right under the box
       document.body.classList.toggle('is-searching', !!q);
       let count = box.closest('label, .field, div').parentNode.querySelector('.filter-count');
