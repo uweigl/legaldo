@@ -653,6 +653,53 @@ test('the code email also carries a one-click sign-in link, used once, ended by 
   assert.equal((await browser().post('/ingresar/enlace', { token: 'x'.repeat(43) })).status, 401);
 });
 
+test('signing in never dead-ends: reloads, opened links, too many codes, and back to where one was going', async () => {
+  const { outbox } = require('../src/notify');
+  const mail = 'atasco@test.local';
+  const c = browser();
+  await c.post('/registro', { ...account(mail), consent: 'on' });
+  // The step after a form can be opened again: language links and the address bar carry a page, not a form's address
+  let html = await (await browser().post('/ingresar', { email: mail, next: '/portal/pagos' })).text();
+  const here = '/ingresar?codigo=1&correo=atasco%40test.local&next=%2Fportal%2Fpagos';
+  assert.ok(html.includes('data-lc-here="' + here.replaceAll('&', '&amp;') + '"'));
+  assert.ok(html.includes('/lang/en?next=' + encodeURIComponent(here)));
+  const sent = outbox.length;
+  assert.match(await (await browser().get(here)).text(), /name="code"/);
+  assert.equal(outbox.length, sent);                                               // and sends no new code
+  for (const u of ['/ingresar/enlace', '/ingresar/codigo/verificar']) assert.equal((await browser().get(u)).headers.get('location'), '/ingresar');
+  // The link goes on to where they were going, on this site only
+  const token = () => /\/ingresar\/enlace\/([A-Za-z0-9_-]+)/.exec(outbox.at(-1).text)[1];
+  const v = browser(), tok = token();
+  assert.equal((await v.post('/ingresar/enlace', { token: tok, next: '/portal/pagos' })).headers.get('location'), '/portal/pagos');
+  // Opened twice by the same person: already in. By anyone else: nothing.
+  assert.equal((await v.post('/ingresar/enlace', { token: tok })).headers.get('location'), '/portal');
+  assert.equal((await browser().post('/ingresar/enlace', { token: tok })).status, 401);
+  assert.equal((await v.get('/bienvenida/' + 'x'.repeat(43))).headers.get('location'), '/portal');
+  assert.equal((await browser().get('/bienvenida/' + 'x'.repeat(43))).headers.get('location'), '/ingresar');
+  await browser().post('/ingresar', { email: mail });
+  assert.equal((await browser().post('/ingresar/enlace', { token: token(), next: '//otro.example' })).headers.get('location'), '/portal');
+  // Signing up again with the same address says why it stopped, and offers the way in
+  assert.match(await (await browser().post('/registro', { ...account(mail), consent: 'on' })).text(), /Ya existe una cuenta con ese correo[\s\S]*href="\/ingresar\?correo=atasco%40test\.local"/);
+  // Too many codes: the box for the last one stays open, with the same answer for an address without an account
+  const off = process.env.RATE_LIMIT;
+  delete process.env.RATE_LIMIT;
+  try {
+    for (const email of [mail, 'nadie-atasco@test.local']) {
+      let r;
+      for (let i = 0; i < 5; i++) r = await browser().post('/ingresar', { email });
+      assert.equal(r.status, 429);
+      html = await r.text();
+      assert.match(html, /name="code"/);
+      assert.match(html, /Ya pidió varios códigos/);
+    }
+  } finally { if (off !== undefined) process.env.RATE_LIMIT = off; }
+  // Already signed in, the sign-in page goes on to the page asked for
+  assert.equal((await v.get('/ingresar?next=/portal/pagos')).headers.get('location'), '/portal/pagos');
+  assert.equal((await v.get('/ingresar?next=//otro.example')).headers.get('location'), '/portal');
+  // "Forgot my password" from sign-up brings the address along
+  assert.match(await (await browser().get('/recuperar?correo=atasco%40test.local')).text(), /name="email"[^>]*value="atasco@test\.local"/);
+});
+
 test('Despacho → Textos de leyes: a lawyer corrects an OCR text and publishes it; withdrawing hides it again', async () => {
   const leyes = require('../config/leyes');
   const law = leyes.laws.find((l) => l.fulltext && l.fulltext.ocr && !l.fulltext.checkedBy);
@@ -3209,7 +3256,8 @@ test('a lawyer opens an account for a client who called; the client accepts the 
   res = await c.post(new URL(mail.url).pathname);
   assert.equal(res.headers.get('location'), '/bienvenida');
   assert.equal((await c.get('/portal')).headers.get('location'), '/bienvenida');
-  assert.equal((await c.get(new URL(mail.url).pathname)).headers.get('location'), '/ingresar');   // used once
+  assert.equal((await browser().get(new URL(mail.url).pathname)).headers.get('location'), '/ingresar');   // used once
+  assert.equal((await c.get(new URL(mail.url).pathname)).headers.get('location'), '/portal');   // already in: no error, on they go
   res = await c.post('/bienvenida', { password: '' });
   assert.equal(res.status, 400);
   res = await c.post('/bienvenida', { consent: 'on', password: 'una-clave-larga' });
