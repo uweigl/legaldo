@@ -43,3 +43,30 @@ test('photos show as they are; other files and text PDFs get no preview', async 
   assert.deepEqual(pv.info(text), { pages: 1, can: false, kind: 'pdf' });   // without poppler: icon and download
   assert.equal(pv.info({ original_name: 'x.pdf' }).can, false);             // a row with no stored file
 });
+
+test('a PDF with thousands of filters and no picture is read quickly', () => {
+  const d = store('trampa.pdf', Buffer.from('%PDF-1.4\n/Type /Page \n' + '/Filter /DCTDecode '.repeat(60000)));
+  const t = process.cpuUsage().user;
+  assert.equal(pv.info(d).pages, 1);
+  assert.ok((process.cpuUsage().user - t) / 1000 < 1000, 'took over a second');   // it took over ten before
+});
+
+test('a page asked for many times is drawn once, two pages at a time, and never sent half drawn', async () => {
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'poppler-')), log = path.join(bin, 'log'), was = process.env.PATH;
+  // A stand-in for pdftoppm: writes half the picture, waits, writes the rest; page 9 fails after its half
+  fs.writeFileSync(path.join(bin, 'pdftoppm'), `#!/bin/sh\n[ "$1" = "-v" ] && exit 0\necho start >> "${log}"\nfor a; do out="$a"; done\nprintf half > "$out.jpg"\nsleep 0.15\n[ "$2" = 9 ] && { echo end >> "${log}"; exit 1; }\nprintf -- -whole >> "$out.jpg"\necho end >> "${log}"\n`, { mode: 0o755 });
+  process.env.PATH = bin + path.delimiter + was;
+  delete process.env.PREVIEWS_POPPLER;
+  try {
+    const d = store('contrato.pdf', Buffer.from('%PDF-1.4\n' + '<< /Type /Page >>\n'.repeat(9)));
+    const got = await Promise.all([1, 1, 1, 2, 3, 4, 1].map((n) => pageOf(d, n)));
+    for (const g of got) assert.equal(fs.readFileSync(g.file, 'utf8'), 'half-whole');
+    const lines = fs.readFileSync(log, 'utf8').trim().split('\n');
+    assert.equal(lines.filter((x) => x === 'start').length, 4);
+    let now = 0, most = 0;
+    for (const x of lines) { now += x === 'start' ? 1 : -1; most = Math.max(most, now); }
+    assert.ok(most <= 2, most + ' at once');
+    assert.equal(await pageOf(d, 9), null);
+    assert.equal(await pageOf(d, 9), null, 'a failed page is not kept');
+  } finally { process.env.PATH = was; process.env.PREVIEWS_POPPLER = 'off'; fs.rmSync(bin, { recursive: true, force: true }); }
+});

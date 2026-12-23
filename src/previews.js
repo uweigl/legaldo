@@ -35,17 +35,23 @@ function readPdf(file) {
   try {
     const buf = fs.readFileSync(file), s = buf.toString('latin1');
     out.pages = Math.min(MAX_PAGES, (s.match(/\/Type\s*\/Page(?![s\w])/g) || []).length);
-    const re = /\/Filter\s*\/DCTDecode[^]*?stream\r?\n/g;
+    // Two steps, not one expression reaching from the filter to its stream: on a file with many filters and no stream
+    // that one starts over to the end of the file each time, and a small PDF could hold the server for seconds.
+    const filter = /\/Filter\s*\/DCTDecode/g, stream = /stream\r?\n/g;
     let m;
-    while ((m = re.exec(s))) {
+    while ((m = filter.exec(s))) {
+      stream.lastIndex = m.index;
+      if (!stream.exec(s)) break;
+      const start = stream.lastIndex;
+      filter.lastIndex = start;
       // only the dictionary this stream belongs to: no "endobj" between the filter and the stream
-      if (/endobj/.test(m[0])) continue;
-      const start = m.index + m[0].length, end = s.indexOf('endstream', start);
+      if (s.slice(m.index, start).includes('endobj')) continue;
+      const end = s.indexOf('endstream', start);
       if (end < 0) break;
       let e = end;
       while (e > start && (buf[e - 1] === 0x0a || buf[e - 1] === 0x0d)) e--;
       if (buf[start] === 0xff && buf[start + 1] === 0xd8) out.jpegs.push([start, e]);
-      re.lastIndex = end;
+      filter.lastIndex = end;
     }
   } catch (e) { out = { pages: 0, jpegs: [] }; }
   if (known.size > 500) known.clear();
@@ -64,6 +70,31 @@ function info(doc) {
   return { pages: pdf.pages, can: hasPoppler() || pdf.jpegs.length === pdf.pages, kind: 'pdf' };
 }
 
+// Pages being drawn. Each is written under a working name and takes its own only when complete, so nobody is sent half a
+// picture; whoever asks for the same page meanwhile waits for it; and at most two are drawn at once (the server is small).
+const waiting = new Map(), queue = [];   // picture → who waits for it; pictures still to start
+let running = 0;
+function draw(out, cb, start) {
+  if (waiting.has(out)) { waiting.get(out).push(cb); return; }
+  waiting.set(out, [cb]);
+  queue.push([out, start]);
+  next();
+}
+function next() {
+  while (running < 2 && queue.length) {
+    const [out, start] = queue.shift(), work = `${out.slice(0, -4)}.${process.pid}.tmp`;
+    running += 1;
+    start(work, (err) => {
+      let ok = false;
+      try { if (!err) { fs.renameSync(work + '.jpg', out); ok = true; } else fs.rmSync(work + '.jpg', { force: true }); } catch { /* nothing was drawn */ }
+      const who = waiting.get(out);
+      waiting.delete(out); running -= 1;
+      next();
+      who.forEach((f) => f(ok ? { file: out, type: 'image/jpeg' } : null));
+    });
+  }
+}
+
 // The picture of one page: calls back with { file, type } or null.
 function page(doc, n, size, cb) {
   if (!doc.stored_name) return cb(null);
@@ -76,9 +107,7 @@ function page(doc, n, size, cb) {
   const out = path.join(DIR, `${path.basename(doc.stored_name)}-${n}-${px}.jpg`);
   if (fs.existsSync(out)) return cb({ file: out, type: 'image/jpeg' });
   if (hasPoppler()) {
-    const prefix = out.slice(0, -4);
-    return execFile('pdftoppm', ['-f', String(n), '-l', String(n), '-singlefile', '-jpeg', '-jpegopt', 'quality=82', '-scale-to', String(px), file, prefix], { timeout: 20000 }, (err) =>
-      cb(!err && fs.existsSync(out) ? { file: out, type: 'image/jpeg' } : null));
+    return draw(out, cb, (prefix, done) => execFile('pdftoppm', ['-f', String(n), '-l', String(n), '-singlefile', '-jpeg', '-jpegopt', 'quality=82', '-scale-to', String(px), file, prefix], { timeout: 20000 }, done));
   }
   // the page's own JPEG, as it was stored in the PDF (the browser scales it)
   const [a, b] = readPdf(file).jpegs[n - 1];
