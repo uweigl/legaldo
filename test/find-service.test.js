@@ -95,6 +95,27 @@ test('a service page says at a glance what you need and keeps the next step in r
   assert.doesNotMatch(bar2, /30%/);
 });
 
+test('a service page puts the button before the conditions, keeps the service in every "Empezar", and tells what each fee means', async () => {
+  const page = await html('/servicios/divorcio');
+  assert.ok(page.indexOf('data-s2-cta') < page.indexOf('class="s2-notes"'));
+  assert.ok(!page.includes('href="/empezar"' + ' class="btn') && (page.match(/href="\/empezar\?servicio=divorcio"/g) || []).length >= 5);
+  assert.match(page, /¿Cómo y cuándo pago\?/);
+  // a recovery fee says what happens to the advance when nothing is recovered
+  assert.match(await html('/servicios/prestaciones-reclamo'), /Si no se recupera nada, el anticipo no se devuelve y no hay más honorarios/);
+  // a State step that is free says so, instead of "1 cargo, según el caso"
+  const rnc = await html('/servicios/rnc');
+  assert.match(rnc, /<span class="gov-sum"><strong>Sin costo<\/strong>/);
+  // in danger: the emergency lines come before the price
+  const v = await html('/servicios/violencia');
+  assert.ok(v.indexOf('*212') > 0 && v.indexOf('*212') < v.indexOf('class="s2-facts"'));
+});
+
+test('the consultation’s page books a time: no case form, no halves, no document list', async () => {
+  const page = await html('/servicios/consulta-inicial');
+  assert.match(page, /class="btn btn-large" href="\/consulta"/);
+  assert.doesNotMatch(page, /\/empezar\?servicio=consulta-inicial|la mitad \(|id="lo-que-necesita"/);
+});
+
 // "Ver los servicios para «…»" in the law library opens /servicios?q=…: app.js is deferred, so it runs before the
 // filter (set up on DOMContentLoaded) listens; the search must wait for that event or all 670 services show
 test('a link to /servicios?q= searches once the filter is listening', () => {

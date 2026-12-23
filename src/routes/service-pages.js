@@ -7,7 +7,16 @@ const guides = require('../../config/guides');
 const glossary = require('../../config/glossary');
 const T = require('../tools');
 
+const pay = require('../pay');
+const { stepsFor } = require('../service-steps');
+
 const r = express.Router();
+
+// The consultation is booked on the calendar (/consulta), not sent as a case
+const BOOKING = 'consulta-inicial';
+// A person looking for this service may be in danger now: the emergency lines come first. The words are the first
+// line of what that law's page gives, with its sources.
+const SAFETY = { __proto__: null, violencia: 'ley-24-97-violencia-intrafamiliar' };
 
 // "What usually comes next" lives in src/personal.js; it is used only if that module exports it.
 const NEXT = require('../personal').NEXT || {};
@@ -92,7 +101,7 @@ function faqs(s, name, locals) {
     : rows.length
       ? tr('Aparte se paga, al Estado y a terceros: ', 'Paid separately, to the State and third parties: ', 'Gesondert an den Staat und an Dritte zu zahlen: ') + rows.map((r) => r.what + ' (' + r.by + '): ' + r.amount + (r.when ? ', ' + r.when : '')).join('; ') + tr('. El detalle y sus fuentes están en esta página.', '. The details and their sources are on this page.', '. Einzelheiten und Quellen stehen auf dieser Seite.')
       : tr('Los impuestos y tasas del Estado y los gastos de terceros (notario, alguacil, publicaciones) se pagan aparte.', 'Government taxes and fees and third-party costs (notary, process server, publications) are paid separately.', 'Steuern und Gebühren des Staates sowie Kosten Dritter (Notar, Gerichtsvollzieher, Veröffentlichungen) werden gesondert gezahlt.');
-  const out = [];
+  const out = [], steps = stepsFor(s.id, tr, L);
   // "el servicio de constitución de SRL": lower case only when the name does not start with an acronym.
   const inSentence = /^\p{Lu}\p{Ll}/u.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
   out.push({
@@ -103,11 +112,19 @@ function faqs(s, name, locals) {
         ? tr('Los honorarios de la firma son ' + price(s.pct) + '. Antes de contratar usted recibe por escrito sobre qué suma se calcula. ', 'The firm’s fee is ' + price(s.pct) + '. Before you hire, you receive in writing the sum it is calculated on. ', 'Das Honorar der Kanzlei beträgt ' + price(s.pct) + '. Vor der Beauftragung erhalten Sie schriftlich, auf welchen Betrag es berechnet wird. ') + third
         : tr('Depende de su caso, por eso no publicamos un precio fijo. Cuéntenos su situación y le enviamos los honorarios por escrito antes de que usted decida contratar. ', 'It depends on your case, which is why we do not publish a fixed price. Tell us your situation and we send you the fee in writing before you decide to hire. ', 'Es hängt von Ihrem Fall ab, deshalb veröffentlichen wir keinen Festpreis. Schildern Sie uns Ihre Situation, und wir senden Ihnen das Honorar schriftlich, bevor Sie über die Beauftragung entscheiden. ') + third,
   });
+  if (s.id !== BOOKING) out.push({
+    q: tr('¿Cómo y cuándo pago?', 'How and when do I pay?', 'Wie und wann zahle ich?'),
+    a: steps.facts.pay,
+  }, {
+    q: tr('¿Y si envío mi caso y decido no contratar?', 'What if I send my case and decide not to hire?', 'Was ist, wenn ich meinen Fall sende und dann nicht beauftrage?'),
+    a: tr('No paga nada. Enviar su caso y subir documentos es gratis y sin compromiso: nada empieza ni se cobra sin su aceptación, y puede retirar el caso desde su Oficina Digital.', 'You pay nothing. Sending your case and uploading documents is free and without obligation: nothing starts or is charged without your acceptance, and you can withdraw the case from your Digital Office.', 'Sie zahlen nichts. Ihren Fall zu senden und Dokumente hochzuladen ist kostenlos und unverbindlich: Ohne Ihre Zustimmung beginnt nichts und wird nichts berechnet, und Sie können den Fall in Ihrem Digitalen Büro zurückziehen.'),
+  });
   out.push({
     q: tr('¿Puedo hacerlo si vivo fuera del país?', 'Can I do this if I live abroad?', 'Geht das auch, wenn ich im Ausland lebe?'),
     a: tr('Sí. Atendemos por internet a personas en cualquier país: usted nos cuenta su caso, envía sus documentos y sigue el avance desde su Oficina Digital. Si algún paso exige su presencia, un poder o un documento apostillado, se lo decimos antes de contratar.', 'Yes. We work online with people in any country: you tell us about your case, send your documents and follow progress from your Digital Office. If any step requires you in person, a power of attorney or an apostilled document, we tell you before you hire.', 'Ja. Wir betreuen Menschen in jedem Land über das Internet: Sie schildern uns Ihren Fall, senden Ihre Dokumente und verfolgen den Fortschritt in Ihrem Digitalen Büro. Wenn ein Schritt Ihre persönliche Anwesenheit, eine Vollmacht oder ein apostilliertes Dokument erfordert, sagen wir es Ihnen vor der Beauftragung.'),
+    link: steps.abroad,
   });
-  out.push({
+  if (s.id !== BOOKING) out.push({
     q: tr('¿Cómo entrego mis documentos?', 'How do I send my documents?', 'Wie übergebe ich meine Dokumente?'),
     a: s.docs.length
       ? tr('Los sube a su Oficina Digital privada, con una foto o un PDF. La lista de lo que pedimos para este servicio está en esta página; si falta algo, se lo avisamos allí mismo.', 'You upload them to your private Digital Office, as a photo or a PDF. The list of what we ask for this service is on this page; if anything is missing, we let you know right there.', 'Sie laden sie in Ihr privates Digitales Büro hoch, als Foto oder PDF. Die Liste dessen, was wir für diese Leistung brauchen, steht auf dieser Seite; wenn etwas fehlt, sagen wir es Ihnen direkt dort.')
@@ -122,6 +139,32 @@ function faqs(s, name, locals) {
     });
   }
   return out;
+}
+
+// "Cómo funciona": what happens from the first form to the end, and when each payment is asked for, as src/pay.js charges it.
+function howItWorks(s, { tr }) {
+  const rd = (n) => 'RD$' + n.toLocaleString('en-US');
+  if (s.id === BOOKING) return [
+    [tr('Elija el día y la hora.', 'Pick the day and time.', 'Wählen Sie Tag und Uhrzeit.'), tr('Ve los horarios libres antes de dar sus datos.', 'You see the open times before giving your details.', 'Sie sehen die freien Termine, bevor Sie Ihre Daten angeben.')],
+    [tr('Díganos el tema.', 'Tell us the topic.', 'Nennen Sie uns das Thema.'), tr('Con una o dos frases basta. Se crea su Oficina Digital, gratis.', 'One or two sentences are enough. Your Digital Office is created, free of charge.', 'Ein oder zwei Sätze genügen. Ihr Digitales Büro wird kostenlos eingerichtet.')],
+    [tr('Pague la consulta.', 'Pay for the consultation.', 'Zahlen Sie die Beratung.'), tr('Por transferencia bancaria, y sube el comprobante en su Oficina Digital.', 'By bank transfer, and you upload the receipt in your Digital Office.', 'Per Banküberweisung; den Beleg laden Sie in Ihrem Digitalen Büro hoch.')],
+    [tr('Hable con un abogado de Juris.', 'Talk to a Juris lawyer.', 'Sprechen Sie mit einem Anwalt oder einer Anwältin von Juris.'), tr('Por videollamada, el enlace aparece en su Oficina Digital cuando se confirma la hora; por WhatsApp o teléfono, le llamamos.', 'By video call, the link appears in your Digital Office once the time is confirmed; by WhatsApp or phone, we call you.', 'Beim Videoanruf erscheint der Link in Ihrem Digitalen Büro, sobald der Termin bestätigt ist; per WhatsApp oder Telefon rufen wir Sie an.')],
+  ];
+  const ready = tr('Cuando ya tenemos todo para empezar, ', 'Once we have everything to start, ', 'Sobald wir alles für den Start haben, ');
+  const payment = s.pct && s.pct.recovery
+    ? [tr('Pague el anticipo.', 'Pay the advance.', 'Zahlen Sie den Vorschuss.'), ready + tr(`paga ${rd(s.pct.min)} por transferencia, a cuenta del ${s.pct.n}%.`, `you pay ${rd(s.pct.min)} by bank transfer, credited toward the ${s.pct.n}%.`, `zahlen Sie ${rd(s.pct.min)} per Überweisung, die auf die ${s.pct.n} % angerechnet werden.`)]
+    : s.pct && s.pct.min
+      ? [tr('Pague el anticipo.', 'Pay the advance.', 'Zahlen Sie den Vorschuss.'), ready + tr(`paga ${rd(pay.half(s.pct.min))} por transferencia, o el mínimo completo si lo prefiere. El resto, cuando se conoce el valor.`, `you pay ${rd(pay.half(s.pct.min))} by bank transfer, or the whole minimum if you prefer. The rest, once the value is known.`, `zahlen Sie ${rd(pay.half(s.pct.min))} per Überweisung oder, wenn Sie möchten, den ganzen Mindestbetrag. Den Rest zahlen Sie, sobald der Wert feststeht.`)]
+      : [tr('Pague para que empecemos.', 'Pay so we can begin.', 'Zahlen Sie, damit wir beginnen.'), ready + (pay.listed(s)
+        ? tr('paga por transferencia todo o la mitad, como prefiera; la otra mitad, al terminar.', 'you pay by bank transfer all of it or half, as you prefer; the other half when it is finished.', 'zahlen Sie per Überweisung alles oder die Hälfte, wie Sie möchten; die andere Hälfte bei Abschluss.')
+        : tr('paga los honorarios por transferencia.', 'you pay the fee by bank transfer.', 'zahlen Sie das Honorar per Überweisung.'))];
+  return [
+    [tr('Cuéntenos su caso en línea.', 'Tell us about your case online.', 'Schildern Sie uns Ihren Fall online.'), tr('Llene un formulario corto y se crea su Oficina Digital privada al instante. Enviarlo no cuesta nada.', 'Fill in a short form and your private Digital Office is created instantly. Sending it costs nothing.', 'Füllen Sie ein kurzes Formular aus, und Ihr privates Digitales Büro wird sofort eingerichtet. Das Senden kostet nichts.')],
+    [tr('Revise el precio y contrate.', 'Check the price and hire.', 'Prüfen Sie den Preis und beauftragen Sie.'), tr('Los honorarios son los publicados en esta página; los ve por escrito antes de aceptar. Contratar no cobra nada.', 'The fee is the one published on this page; you see it in writing before you accept. Hiring charges nothing.', 'Das Honorar ist das auf dieser Seite veröffentlichte; Sie sehen es schriftlich, bevor Sie annehmen. Die Beauftragung kostet nichts.')],
+    [tr('Envíe sus documentos.', 'Send your documents.', 'Senden Sie Ihre Dokumente.'), tr('Le decimos exactamente qué hace falta y usted lo sube desde su teléfono o computadora.', 'We tell you exactly what is needed and you upload it from your phone or computer.', 'Wir sagen Ihnen genau, was nötig ist, und Sie laden es vom Handy oder Computer hoch.')],
+    payment,
+    [tr('Un abogado de Juris trabaja y usted sigue cada avance.', 'A Juris lawyer does the work and you follow every step.', 'Ein Anwalt oder eine Anwältin von Juris arbeitet, und Sie verfolgen jeden Schritt.'), tr('En su Oficina Digital ve en qué etapa está, firma lo que haga falta y escribe cuando quiera.', 'In your Digital Office you see which stage it is at, sign what is needed and write whenever you want.', 'In Ihrem Digitalen Büro sehen Sie, in welcher Phase der Fall ist, unterschreiben das Nötige und schreiben, wann Sie möchten.')],
+  ];
 }
 
 // The same service as Markdown, for AI assistants (src/law-markdown.js); ?hl=en for English
@@ -163,6 +206,11 @@ r.get('/servicios/:id', (req, res, next) => {
     serviceLaws: require('../../config/leyes').lawsFor(s.id, 4),
     terms: glossary.filter((t) => t.service === s.id),
     tools: toolsFor(s),
+    // The header's and the phone bar's "Empezar" keep this service too
+    tabStart: s.id === BOOKING ? '/consulta' : '/empezar?servicio=' + s.id,
+    booking: s.id === BOOKING,
+    steps: howItWorks(s, res.locals),
+    safety: SAFETY[s.id] ? { law: SAFETY[s.id], text: require('../../config/leyes').byId[SAFETY[s.id]].rights[0] } : null,
     faqs: faqs(s, L(s.name), res.locals),
     gov: govFees.get(s.id),
     govLines: govFees.lines(govFees.get(s.id), L),

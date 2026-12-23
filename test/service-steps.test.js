@@ -25,6 +25,15 @@ test('the steps say what the payment rules really charge', () => {
   assert.equal(st.stepsFor('no-such-service', tr, L), null);
 });
 
+test('the steps speak of a Juris lawyer before hiring, and never announce State fees where there are none', () => {
+  const none = services.list.find((s) => (require('../config/gov-fees').get(s.id) || {}).none);
+  for (const [tr, L] of [es, en]) for (const s of services.list) {
+    const d = st.stepsFor(s.id, tr, L);
+    assert.doesNotMatch(d.steps.join(' ') + Object.values(d.facts).join(' '), /\b(su abogado|your lawyer)\b(?! (de fuera|abroad))/i, s.id);
+  }
+  assert.match(st.stepsFor(none.id, ...es).steps[1], /No hay tasas del Estado/);
+});
+
 test('Leo’s answers about each step of working with the firm match how the portal works', () => {
   const proc = require('../config/leo-process'), { rank } = require('../public/js/leo-mind');
   assert.ok(/15 MB/.test(proc.find((p) => p.id === 'subir-docs').a.es));

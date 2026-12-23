@@ -3082,7 +3082,11 @@ details.c2-fold-quiet { border: 0; padding: 0; }
 .s2-time { display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
 .s2-time small { display: block; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .s2-note { max-width: 62ch; margin: 0 0 1rem; }
-.s2-est { margin: 0.7rem 0 0; max-width: 62ch; }
+.s2-facts .s2-start { display: block; font-size: 0.86rem; line-height: 1.4; margin-top: 0.15rem; }
+.s2-notes { margin: 0.9rem 0 1.1rem; }
+.s2-notes .s2-note { margin: 0 0 0.45rem; }
+.s2-safety { max-width: 62ch; margin: 0 0 1rem; padding: 0.7rem 0.95rem; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid #ce1126; border-radius: 12px; font-weight: 600; }
+.s2-safety a { white-space: nowrap; }
 .s2-folds { padding-top: 1rem; }
 .s2-faq { padding-top: 0.6rem; }
 .s2-faq > details > summary { margin: 0.4rem 0; min-height: 44px; display: flex; align-items: center; list-style: none; gap: 0.6rem; }
@@ -3854,7 +3858,7 @@ input[type='checkbox'], input[type='radio'] { transition: box-shadow 0.18s ease;
 .opt-fields { margin: 0.2rem 0 1rem; }
 .opt-fields > summary { cursor: pointer; color: var(--teal); font-weight: 600; padding: 0.4rem 0; }
 .opt-fields[open] > summary { margin-bottom: 0.6rem; }
-.gov-fold > summary { cursor: pointer; list-style: none; }
+.gov-fold > summary { cursor: pointer; list-style: none; margin: 0; }
 .gov-fold > summary::-webkit-details-marker { display: none; }
 .gov-fold > summary h2 { margin-bottom: 0.2rem; }
 .gov-sum { display: block; color: var(--ink); }
@@ -4776,8 +4780,7 @@ html.is-app .pd-appcard { display: none; }
   .sl-foot p { margin: 0; }
   .sl-foot img { width: 22mm; height: 22mm; flex: none; }
 }
-/* Service page: the fee notes sit right under the price, the estimate note right under the time */
-.s2-facts .s2-note, .s2-facts .s2-est { flex-basis: 100%; margin: -0.2rem 0 0.1rem; }
+/* Service page: the two ways to pay sit right under the price, time and papers; the other notes under the button */
 .s2-facts .s2-halves { margin-top: -0.3rem; }
 @media (max-width: 899px) {
   .s2-sticky-what small:first-child { display: block; }
