@@ -237,6 +237,8 @@
     TOPICS.forEach(function (tp) { var m = tp.re.exec(t); if (m && (tp.id === 'violencia' || m.index < at) && !(topic && topic.id === 'violencia')) { topic = tp; at = m.index; } });
     var known = [], missing = [];
     if (topic && topic.id === 'inmueble' && KINDS.vehiculo.re.test(t)) topic = KINDS.vehiculo;
+    // "a motorbike hit me": a crash, not a beating
+    if (topic && topic.id === 'violencia' && /\b(car|truck|bus|motorbike|motorcycle|scooter|moto|driver|taxi|jeep|van)\b[^.]{0,25} hits? me\b/.test(t)) topic = KINDS.accidente;
     // "la empresa" / "the company" next to work words is the person's employer, not a business they run
     if (topic && topic.id === 'empresa' && KINDS.trabajo.re.test(t) && /\b(la|the) (empresa|compania|company)\b/.test(t)) topic = KINDS.trabajo;
     if (topic) topic.facts.forEach(function (f) { (f[1].test(t) || (given && given.indexOf(f[0]) >= 0) ? known : missing).push(f[0]); });
