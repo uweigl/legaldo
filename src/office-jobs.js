@@ -21,7 +21,7 @@ function tick(at = new Date()) {
   const office = require('./routes/admin-extra');
   const today = new Date(at.getTime() + OFF).toISOString().slice(0, 10);
   const localHour = new Date(at.getTime() + OFF).getUTCHours();
-  const blocked = new Set(all('SELECT date FROM blocked_days').map((x) => x.date));
+  const blocked = require('./slots').offDays();
   const team = office.lawyers();
   const sent = { plans: 0, calls: 0, reminders: 0 };
 

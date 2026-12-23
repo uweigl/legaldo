@@ -81,10 +81,7 @@ app.use((req, res, next) => {
 function pendingFor(user) {
   if (!user) return 0;
   const { get } = require('./src/db');
-  if (user.role === 'admin') {
-    return get(`SELECT (SELECT COUNT(*) FROM cases WHERE unread_admin > 0 OR status = 'received' OR payment_status = 'reported' OR balance_status = 'reported')
-                     + (SELECT COUNT(*) FROM consultations WHERE status = 'requested' AND starts_at > ?) AS n`, new Date().toISOString()).n;
-  }
+  if (user.role === 'admin') return require('./src/routes/admin-extra').openCount(user.id);   // what is left of today's plan
   return get(`SELECT COUNT(*) AS n FROM cases c WHERE c.user_id = ? AND c.status NOT IN ('closed','completed') AND (
       (c.quote_amount IS NOT NULL AND c.quote_accepted_at IS NULL)
       OR (c.quote_accepted_at IS NOT NULL AND c.payment_status = 'none')

@@ -10,6 +10,8 @@ const firm = require('../../config/firm');
 const fmtMoney = (amount, currency) => (currency === 'USD' ? 'US$' : 'RD$') + new Intl.NumberFormat('en-US').format(amount);
 const { notify } = require('../notify');
 const { todayDR, dayStartUtc, expireHolds } = require('../slots');
+const typed = require('../typed');
+const { OWED_BACK } = require('../consult-credit');
 
 const r = express.Router();
 
@@ -66,16 +68,22 @@ function nextAction(c, checklist) {
   const pp = pay.plan(c);
   if (pp.phase === 'balance' && pp.state === 'reported') return act('💳', b('Verifique el pago del saldo', 'Verify the balance payment'), b('El cliente subió el comprobante del saldo. Revíselo en su banco y confirme.', 'The client uploaded the receipt for the second half. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
   if (pp.phase === 'balance') return wait('⏳', b('Esperando el saldo', 'Waiting for the balance'), pp.deal ? b('El cliente tiene las instrucciones para pagar el saldo de sus honorarios.', 'The client has the instructions to pay the balance of the fee.') : pp.advance ? b('El cliente tiene las instrucciones para pagar su saldo sobre lo recuperado.', 'The client has the instructions to pay the balance on the amount recovered.') : b('El caso terminó y el cliente tiene las instrucciones para pagar la segunda mitad.', 'The case is finished and the client has the instructions to pay the second half.'));
-  if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.payment_status === 'reported') return act('💳', b('Verifique el pago', 'Verify the payment'), b('El cliente subió su comprobante. Revíselo en su banco y confirme.', 'The client uploaded a receipt. Check it with your bank and confirm.'), '#honorarios', b('Ir a confirmar', 'Go to confirm'));
+  if (c.status === 'closed' || c.status === 'completed') return null;
   if (c.messages.length && c.messages[c.messages.length - 1].author_role !== 'admin' && !(c.msg_settled_id >= c.messages[c.messages.length - 1].id)) return Object.assign(act('💬', b('Responda al cliente', 'Reply to the client'), b('El último mensaje es del cliente y espera su respuesta.', 'The last message is the client’s and waits for your reply.'), '#mensajes', b('Leer y responder', 'Read and reply')), { settle: true });
   if (!c.quote_amount) return act('🧮', b('Envíe los honorarios', 'Send the fee'), b('Este servicio cobra un porcentaje publicado. Calcule el monto y envíeselo al cliente; él lo espera.', 'This service charges a published percentage. Work out the amount and send it to the client; they are waiting.'), '#honorarios', b('Poner precio', 'Set the price'));
   if (!c.quote_accepted_at) return wait('⏳', b('Esperando que el cliente contrate', 'Waiting for the client to hire'), b('Ya ve el precio en su Oficina Digital. Puede escribirle si tarda.', 'They can see the price in their Digital Office. You can message them if it takes long.'));
-  if (c.payment_status === 'none') return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
+  const missing = checklist.filter((x) => !x.files.length).length;
+  // From here on, the same order as stepOf (admin-extra.js), so the card and the case list agree.
+  if (c.payment_status === 'none' && !missing) return wait('⏳', b('Esperando el pago', 'Waiting for payment'), b('El cliente contrató y tiene las instrucciones de pago.', 'The client hired and has the payment instructions.'));
   const unsigned = c.documents.filter((d) => d.sign_requested && !d.signed_at).length;
   if (unsigned) return wait('✍️', b('Esperando la firma del cliente', 'Waiting for the client’s signature'), b(`${unsigned} documento(s) pendiente(s) de firma.`, `${unsigned} document(s) awaiting signature.`));
-  const missing = checklist.filter((x) => !x.files.length).length;
-  if (missing) return wait('📤', b(`Faltan ${missing} documento(s) del cliente`, `${missing} client document(s) missing`), b('Puede empezar con lo recibido o recordárselo por mensaje.', 'You can start with what you have or remind them by message.'));
+  if (c.status === 'waiting_client') return wait('🙋', b('Esperando la respuesta del cliente', 'Waiting for the client’s answer'), missing ? b(`Le pidió algo y faltan ${missing} documento(s). Cuando la lista esté completa, el caso vuelve a sus manos.`, `You asked for something and ${missing} document(s) are missing. Once the list is complete, the case comes back to you.`) : b('Le pidió algo. Si ya se lo dio, cambie el estado para seguir con el caso.', 'You asked for something. If they already gave it to you, change the status to carry on with the case.'));
+  if (missing) return wait('📤', b(`Faltan ${missing} documento(s) del cliente`, `${missing} client document(s) missing`), c.payment_status === 'none' ? b('Contrató; Leo le pide los documentos y, cuando estén todos, el pago.', 'They hired; Leo asks for the documents and, once all are in, the payment.') : b('Puede empezar con lo recibido o recordárselo por mensaje.', 'You can start with what you have or remind them by message.'));
+  if (c.outside_at) {
+    const out = require('../outside'), name = out.nameEs(c);
+    return Object.assign(wait('🏛️', b(`En trámite en ${name}`, `Filed with ${name}`), b('El expediente está en esa oficina. Leo le recuerda preguntar; cuando respondan, anótelo en «Trámite afuera».', 'The file is with that office. Leo reminds you to ask; when they reply, note it under “Outside filing”.')), { out: true });
+  }
   return act('⚖️', b('Trabaje el caso', 'Work the case'), b('Tiene pago y documentos. Cuando avance, actualice el estado para que el cliente lo vea.', 'Payment and documents are in. As you progress, update the status so the client sees it.'), '#estado', b('Actualizar estado', 'Update status'));
 }
 
@@ -99,8 +107,8 @@ r.get('/casos/:id', anyCase, (req, res) => {
   const planFrom = c.steps.length ? null : get(`SELECT s.case_id, COUNT(*) AS n FROM case_steps s JOIN cases x ON x.id = s.case_id
                                                  WHERE x.service_id = ? AND x.id <> ? GROUP BY s.case_id ORDER BY s.case_id DESC LIMIT 1`, c.service_id, c.id);
   const company = c.company_id ? require('../companies').byId(c.company_id) : null;
-  const team = company ? require('../companies').members(company.id).filter((m) => m.accepted_at) : [];
-  res.render('admin/case', { company, team, title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
+  const companyTeam = company ? require('../companies').members(company.id).filter((m) => m.accepted_at) : [];
+  res.render('admin/case', { company, companyTeam, feeTyped: typed.take(req.user.id, 'fee:' + c.id), title: c.ref, c, service, checklist, authorized, planFrom, today: todayDR(),
     shares: require('../case-shares').forCase(c.id), renewSuggest: require('../renewals').suggest(c.service_id), renewServices: require('../renewals').choices(c.service_id), services,
     team: all(`SELECT id, name FROM users WHERE role = 'admin' ORDER BY id`),
     caseReminders: all('SELECT * FROM reminders WHERE case_id = ? AND user_id = ? ORDER BY done_at IS NOT NULL, due_on, at_time', c.id, req.user.id), next: nextAction(c, checklist),
@@ -216,7 +224,10 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   const amount = Math.round(parseAmount(req.body.amount));
   const currency = req.body.currency === 'USD' ? 'USD' : 'DOP';
   const note = String(req.body.note || '').trim().slice(0, 2000);
+  // Sent back with what was typed: the note about scope and taxes can be long.
+  const keepFee = () => typed.keep(req.user.id, 'fee:' + c.id, { amount: String(req.body.amount || '').slice(0, 40), currency, note });
   if (!Number.isFinite(amount) || amount <= 0 || amount > 1e9) {
+    keepFee();
     res.flash('error', 'No entendimos el monto. Escríbalo solo con números, por ejemplo 50000. No se envió nada al cliente.', 'We could not read the amount. Type digits only, for example 50000. Nothing was sent to the client.');
     return res.redirect(back(req, '#honorarios'));
   }
@@ -234,11 +245,13 @@ r.post('/casos/:id/cotizacion', anyCase, (req, res) => {
   const inCur = (dop) => (currency === 'USD' ? Math.round(dop / require('../../config/firm').usdRate / 5) * 5 : dop);
   const fmt = (n) => (currency === 'USD' ? 'US$' : 'RD$') + n.toLocaleString('en-US');
   if (svc && svc.pct && svc.pct.min && amount < inCur(svc.pct.min)) {
+    keepFee();
     res.flash('error', `Este servicio tiene un mínimo publicado de ${fmt(inCur(svc.pct.min))}. No se envió nada al cliente.`, `This service has a published minimum of ${fmt(inCur(svc.pct.min))}. Nothing was sent to the client.`);
     return res.redirect(back(req, '#honorarios'));
   }
   const published = svc && svc.price ? (currency === 'USD' ? svc.price.usd : svc.price.dop) : null;
   if (published && amount < published && !req.body.below) {
+    keepFee();
     res.flash('error', `Eso es menos que el precio publicado (${fmt(published)}). Si quiere cobrar menos, marque «Cobrar menos del precio publicado» y envíe otra vez. No se envió nada.`, `That is less than the published price (${fmt(published)}). To charge less, tick “Charge less than the published price” and send again. Nothing was sent.`);
     return res.redirect(back(req, '#honorarios'));
   }
@@ -557,22 +570,28 @@ r.get('/consultas', (req, res) => {
   const rows = all(
     `SELECT k.*, u.name AS client_name, u.email AS client_email, u.phone AS client_phone, u.country AS client_country, u.lang AS client_lang, u.contact_pref AS client_contact_pref, c.ref AS case_ref
        FROM consultations k JOIN users u ON u.id = k.user_id LEFT JOIN cases c ON c.id = k.case_id
-      ORDER BY k.starts_at LIMIT 400`
+      -- The latest ones, and whatever still needs a lawyer however old it is
+      WHERE k.id IN (SELECT id FROM consultations ORDER BY starts_at DESC LIMIT 400) OR k.status IN ('requested','confirmed') OR (${OWED_BACK})
+      ORDER BY k.starts_at`
   );
   const today = todayDR(), nowMs = Date.now();
   const live = rows.filter((k) => k.status === 'requested' || k.status === 'confirmed');
-  rows.forEach((k) => { k.day = dayDR(k.starts_at); k.minutes = Math.round((Date.parse(k.starts_at) - nowMs) / 60e3); });
+  const owedIds = new Set(require('../consult-credit').owedBack().map((k) => k.id));
+  rows.forEach((k) => { k.owedBack = owedIds.has(k.id); k.day = dayDR(k.starts_at); k.minutes = Math.round((Date.parse(k.starts_at) - nowMs) / 60e3); });
   const groups = {
     // Today's agenda, in order; then what is still to come; then calls whose time passed without being closed.
     today: live.filter((k) => k.day === today),
     upcoming: live.filter((k) => k.day > today),
     overdue: live.filter((k) => k.day < today).reverse(),
-    past: rows.filter((k) => !live.includes(k)).reverse().slice(0, 100),
+    // Paid and then cancelled: the money waits here until the lawyer notes it returned or credited.
+    refund: rows.filter((k) => k.owedBack),
+    past: rows.filter((k) => !live.includes(k) && !k.owedBack).reverse().slice(0, 100),
   };
   const blocked = all('SELECT * FROM blocked_days WHERE date >= ? ORDER BY date', today);
+  const official = Object.values(require('../../config/feriados')).flat().filter((d) => d >= today && !blocked.some((b) => b.date === d)).sort();
   // After a rejected link the lawyer gets back what she typed, on the right card.
   const retry = { id: Number(req.query.k) || 0, link: String(req.query.link || '').slice(0, 500) };
-  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, groups, blocked, today, retry, blockedToday: blocked.some((b) => b.date === today) });
+  res.render('admin/consultations', { title: res.locals.tr('Consultas', 'Consultations'), rows, groups, blocked, official, today, retry, blockedToday: blocked.some((b) => b.date === today) || official.includes(today) });
 });
 
 // Days off: no consultation slots are offered on blocked dates.
@@ -652,7 +671,14 @@ r.post('/consultas/:id', (req, res) => {
   } else if (action === 'cancel' && liveNow) {
     run(`UPDATE consultations SET status = 'cancelled' WHERE id = ?`, k.id);
     notify(k.client_email, 'consult_cancelled');
-    res.flash('ok', `Consulta con ${k.client_name} cancelada. Se le avisó por correo y el horario volvió a quedar libre.`, `Consultation with ${k.client_name} cancelled. They were notified by email and the time is free again.`);
+    const owed = k.pay_status === 'paid' && k.paid_at && !k.credited_case_id;
+    res.flash('ok', `Consulta con ${k.client_name} cancelada. Se le avisó por correo y el horario volvió a quedar libre.${owed ? ' Estaba pagada: queda en «Devolver o acreditar» hasta que la marque resuelta.' : ''}`, `Consultation with ${k.client_name} cancelled. They were notified by email and the time is free again.${owed ? ' It was paid: it stays under “Refund or credit” until you mark it settled.' : ''}`);
+  } else if (action === 'refund_done' && k.status === 'cancelled' && k.pay_status === 'paid' && !k.refund_done_at) {
+    run('UPDATE consultations SET refund_done_at = ? WHERE id = ?', now(), k.id);
+    res.flash('ok', `Anotado: lo pagado por ${k.client_name} quedó devuelto o acreditado. No se envía nada al cliente.`, `Noted: what ${k.client_name} paid was refunded or credited. Nothing is sent to the client.`);
+  } else if (action === 'refund_undo' && k.refund_done_at) {
+    run('UPDATE consultations SET refund_done_at = NULL WHERE id = ?', k.id);
+    res.flash('ok', 'Vuelve a quedar pendiente de devolver o acreditar.', 'It is pending a refund or credit again.');
   } else if (action === 'done' && k.status === 'confirmed') {
     run(`UPDATE consultations SET status = 'done' WHERE id = ?`, k.id);
     res.flash('ok', 'Consulta marcada como realizada. No se envía correo al cliente.', 'Consultation marked as completed. No email is sent to the client.');

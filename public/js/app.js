@@ -1201,6 +1201,14 @@ document.querySelectorAll('fieldset[data-only-if]').forEach((fs) => {
   }
 })();
 
+// ---------- Despacho: a box that is needed once a choice is made (the new client's first case) ----------
+document.querySelectorAll('[data-needed-with]').forEach((box) => {
+  const pick = document.getElementById(box.dataset.neededWith);
+  if (!pick) return;
+  const set = () => { box.required = Boolean(pick.value); };
+  pick.addEventListener('change', set); set();
+});
+
 // ---------- Despacho: the Mensajes count stays current while the office is open ----------
 (function () {
   const link = document.querySelector('a[data-pulse]');

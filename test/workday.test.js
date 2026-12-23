@@ -83,12 +83,36 @@ test('Leo emails the morning plan once and warns half an hour before a timed rem
   assert.ok(get('SELECT notified_at FROM reminders').notified_at);
 });
 
-test('Leo asks for the year’s holidays to be blocked while a bookable year has no blocked day, and never guesses them', () => {
-  const keys = (blocked, today = '2026-12-15') => work.allTasks(base({ today, blocked })).filter((t) => t.kind === 'holidays').map((t) => t.key);
-  assert.deepEqual(keys(new Set()), ['holidays:2026', 'holidays:2027']);          // the booking window reaches into January
-  assert.deepEqual(keys(new Set(['2026-12-25'])), ['holidays:2027']);
-  assert.deepEqual(keys(new Set(['2026-12-25', '2027-01-01'])), []);
-  assert.deepEqual(keys(new Set(), '2027-03-10'), ['holidays:2027']);
+test('Leo asks for the year’s holidays to be blocked only for a bookable year whose official days are not in the site, until the year’s days are blocked', () => {
+  const official = Object.keys(require('../config/feriados')).map(Number), next = Math.max(...official) + 1;
+  const keys = (blocked, today) => work.allTasks(base({ today, blocked })).filter((t) => t.kind === 'holidays').map((t) => t.key);
+  assert.deepEqual(keys(new Set(), '2026-12-15'), []);                                    // 2026 and 2027 are in config/feriados.js
+  assert.deepEqual(keys(new Set(), `${next - 1}-12-15`), ['holidays:' + next]);           // the booking window reaches into January
+  assert.deepEqual(keys(new Set([`${next}-03-10`]), `${next - 1}-12-15`), ['holidays:' + next]);   // one day off is not the year's holidays
+  assert.deepEqual(keys(new Set(Array.from({ length: 11 }, (x, i) => `${next}-${String(i + 1).padStart(2, '0')}-07`)), `${next - 1}-12-15`), []);
+});
+
+test('tasks clear once the lawyer dealt with them: the finish date after telling the client, a mentioned hearing once noted', () => {
+  const late = (o) => work.planFor(base({ today: '2027-02-10', cases: [kase({ step: 'work', status: 'in_progress', paid_at: '2026-12-01T12:00:00Z', ready_at: '2026-12-01T12:00:00Z', ...o })] })).main.map((t) => t.kind);
+  assert.ok(late({ last_firm_at: '2026-12-02T12:00:00Z' }).includes('finish'));
+  assert.ok(!late({ last_firm_at: '2027-02-08T12:00:00Z' }).includes('finish'));
+  assert.ok(late({ last_firm_at: '2027-02-01T12:00:00Z' }).includes('finish'), 'asked again a week later');
+  const says = (o) => work.caseTasks(kase({ step: 'work', status: 'in_progress', ready_at: '2026-12-14T14:00:00Z', description: 'Tengo una audiencia el 20 de enero de 2027 en el tribunal.', ...o }), '2026-12-15', new Set()).filter((t) => t.kind === 'date').length;
+  assert.equal(says({}), 1);
+  assert.equal(says({ date_days: '2027-01-19,2027-01-20' }), 0);
+});
+
+test('deadlines skip the official non-working days as well as the days a lawyer blocked', () => {
+  const off = require('../src/slots').offDays();
+  assert.ok(off.has('2026-12-25'));
+  assert.equal(work.addWorkdays('2026-12-24', 1, off), '2026-12-28');   // Christmas is a Friday
+});
+
+test('a paid consultation that was cancelled is a task of its client’s lawyer until settled', () => {
+  const p = (lawyer_id) => work.planFor(base({ refunds: [{ id: 4, client_name: 'Luis', lawyer_id }] }));
+  assert.match(p(1).main[0].title.es, /devolver o acreditar/);
+  assert.equal(p(1).left, 1);
+  assert.equal(p(2).left, 0);
 });
 
 test('a case starts by the moment: what the lawyer wrote earlier the same day is not the start; what comes later in a case under way reads differently', () => {

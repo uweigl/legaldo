@@ -106,6 +106,7 @@ function helpers(lang) {
     STATUSES,
     STEPS,
     MODES,
+    waNumber,
   };
 }
 
@@ -117,4 +118,12 @@ function parseAmount(v) {
   return /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
 }
 
-module.exports = { parseAmount, helpers, STATUSES, STEPS, MODES, CALL_LANGS, CONSULT_STATUSES };
+// The number for a wa.me link, which needs the country code: a Dominican or US number of 10 digits gets its 1.
+// null when there is no usable number. Shared by every WhatsApp button.
+function waNumber(phone) {
+  const raw = String(phone || '').trim(), d = raw.replace(/\D/g, '').replace(/^00/, '');
+  if (d.length < 10) return null;
+  return d.length === 10 && (!raw.startsWith('+') || /^8[024]9/.test(d)) ? '1' + d : d;
+}
+
+module.exports = { waNumber, parseAmount, helpers, STATUSES, STEPS, MODES, CALL_LANGS, CONSULT_STATUSES };

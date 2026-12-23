@@ -536,6 +536,7 @@ addColumn('users', 'billing_name', 'TEXT');
 addColumn('users', 'billing_id', 'TEXT');
 addColumn('consultations', 'paid_at', 'TEXT');
 addColumn('consultations', 'hold_notice_at', 'TEXT');
+addColumn('consultations', 'refund_done_at', 'TEXT');   // a paid one that was cancelled: when a lawyer noted the money as returned or credited
 // Consulta descontada (src/consult-credit.js): the consultation taken off a case's first payment.
 addColumn('consultations', 'credited_case_id', 'INTEGER REFERENCES cases(id)');
 addColumn('cases', 'consult_credit', 'INTEGER');
