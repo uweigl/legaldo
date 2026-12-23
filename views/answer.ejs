@@ -1,0 +1,37 @@
+<%- include('partials/top') %>
+<% const paras = (v) => String(L(v) || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+   const topic = leyes.TOPICS[law.topic], name = label(law, L), isLaw = law.kind === 'ley' && law.number;
+   const day = i18n.dateFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(law.checked + 'T00:00:00Z'));
+   const top1 = svc[0]; %>
+<article class="wrap narrow section lw-law an">
+  <p class="lw-crumbs"><a href="/respuestas">← <%= tr('Preguntas legales', 'Legal questions', 'Rechtsfragen') %></a><% if (topic) { %> · <a href="/respuestas#<%= law.topic %>"><%= L(topic) %></a><% } %></p>
+  <p class="eyebrow"><%= isLaw ? name + ' · ' + L(law.short) : name %></p>
+  <h1><%= L(it.q) %></h1>
+  <div class="an-a"><% paras(it.a).forEach((x) => { %><p><%= x %></p><% }) %></div>
+  <p class="hint an-by"><%= tr('Lo dice la', 'From the', 'Grundlage:') %> <a href="/leyes/<%= law.id %>"><%= isLaw ? name + ' (' + L(law.short) + ')' : name %></a>. <%= tr('Revisada contra su fuente oficial el', 'Checked against its official source on', 'Mit der amtlichen Quelle abgeglichen am') %> <time datetime="<%= law.checked %>"><%= day %></time>.</p>
+
+  <aside class="lw-next" data-s2-cta>
+    <p class="lw-next-q"><strong><%= tr('¿Le está pasando?', 'Is this happening to you?', 'Sind Sie davon betroffen?') %></strong> <%= top1 ? tr('Un abogado de Juris puede encargarse:', 'A Juris lawyer can handle it:', 'Ein Anwalt oder eine Anwältin von Juris kann das übernehmen:') : tr('Cuéntenos su caso; enviarlo no tiene costo.', 'Tell us about your case; sending it is free.', 'Schildern Sie uns Ihren Fall; das Senden ist kostenlos.') %></p>
+    <% if (top1) { %><p class="lw-next-svc"><a href="/servicios/<%= top1.id %>"><%= L(top1.name) %></a> · <span class="price-inline"><%= price(top1.price || top1.pct) %></span><% if (top1.per) { %> <small><%= L(top1.per) %></small><% } %></p><% } %>
+    <p class="actions"><a class="btn" href="/empezar?servicio=<%= top1 ? top1.id : 'otro' %>"><%= top1 ? tr('Empezar este servicio', 'Start this service', 'Diese Leistung beginnen') : tr('Contar mi caso', 'Tell us my case', 'Meinen Fall schildern') %></a> <a class="lw-next-all" href="/consulta"><%= tr('O agende una consulta', 'Or book a consultation', 'Oder eine Beratung buchen') %></a></p>
+  </aside>
+
+  <% if (arts.length) { %><section class="an-law" id="ley">
+    <h2><%= tr('Lo que dice la ley, palabra por palabra', 'What the law says, word for word', 'Was das Gesetz sagt, Wort für Wort') %></h2>
+    <% if (lang !== 'es') { %><p class="hint"><%= tr('', 'The official text exists only in Spanish.', 'Den amtlichen Text gibt es nur auf Spanisch.') %></p><% } %>
+    <% arts.forEach((a) => { %><blockquote lang="es" cite="<%= law.fulltext.url %>"><p><%= a.t %><%= a.cut ? ' […]' : '' %></p></blockquote><p class="an-ref"><a href="/leyes/<%= law.id %>/texto#art-<%= a.n %>"><%= tr('Artículo ' + a.n + ' en el texto completo', 'Article ' + a.n + ' in the full text', 'Artikel ' + a.n + ' im vollständigen Text') %></a></p><% }) %>
+  </section><% } %>
+
+  <% if (part) { %><section class="an-more"><h2><%= L(part.h) %></h2><% paras(part.p).forEach((x) => { %><p><%= x %></p><% }) %>
+    <p><a href="/leyes/<%= law.id %>"><%= tr('Toda la ley, explicada fácil', 'The whole law, in plain words', 'Das ganze Gesetz, einfach erklärt') %> →</a></p></section><% } %>
+
+  <% if (more.same.length) { %><section><h2><%= tr('También se pregunta sobre esta ley', 'Also asked about this law', 'Weitere Fragen zu diesem Gesetz') %></h2>
+    <ul class="an-list"><% more.same.forEach((x) => { %><li><a href="/respuestas/<%= x.slug %>"><%= L(x.q) %></a></li><% }) %></ul></section><% } %>
+  <% if (more.near.length) { %><section><h2><%= tr('Preguntas parecidas', 'Similar questions', 'Ähnliche Fragen') %></h2>
+    <ul class="an-list"><% more.near.forEach((x) => { %><li><a href="/respuestas/<%= x.slug %>"><%= L(x.q) %></a> <small><%= label(x.law, L) %></small></li><% }) %></ul></section><% } %>
+
+  <section class="lw-card-facts"><h2><%= tr('Fuentes', 'Sources', 'Quellen') %></h2>
+    <ul class="plain"><% law.sources.forEach((s) => { %><li><a href="<%= s.url %>" rel="noopener" target="_blank"><%= s.name %></a></li><% }) %></ul>
+    <p class="hint"><%= tr('Información general que no sustituye la asesoría de un abogado para su caso. Si la ley cambió después de esa fecha, cuenta la ley nueva.', 'General information that does not replace a lawyer’s advice for your case. If the law changed after that date, the new law counts.', 'Allgemeine Informationen, die die anwaltliche Beratung zu Ihrem Fall nicht ersetzen. Hat sich das Gesetz nach diesem Datum geändert, gilt das neue.') %></p></section>
+</article>
+<%- include('partials/bottom') %>

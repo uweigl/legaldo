@@ -76,7 +76,7 @@
 
   <% if (law.faq.length) { %><section class="lw-faq" id="preguntas">
     <h2><%= tr('Preguntas que la gente hace', 'Questions people ask', 'Fragen, die Menschen stellen') %></h2>
-    <% law.faq.forEach((f) => { %><details><summary><%= L(f.q) %></summary><% paras(f.a).forEach((x) => { %><p><%= x %></p><% }) %></details><% }) %>
+    <% law.faq.forEach((f, i) => { const an = answerOf(i); %><details><summary><%= L(f.q) %></summary><% paras(f.a).forEach((x) => { %><p><%= x %></p><% }) %><% if (an) { %><p><a href="/respuestas/<%= an.slug %>"><%= tr('Con el artículo y su fuente', 'With the article and its source', 'Mit Artikel und Quelle') %> →</a></p><% } %></details><% }) %>
   </section><% } %>
 
   <% if (lawServices.length) { %><section class="lw-help" id="servicios" data-s2-end>

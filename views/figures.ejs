@@ -1,0 +1,26 @@
+<%- include('partials/top') %>
+<% const month = (m) => i18n.dateFormat(i18n.locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(m.slice(0, 7) + '-15T00:00:00Z'));
+   const day = (d) => i18n.dateFormat(i18n.locale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); %>
+<article class="wrap narrow section fg">
+  <p class="eyebrow"><%= tr('Cifras oficiales', 'Official figures', 'Amtliche Zahlen') %></p>
+  <h1><%= tr('Cuánto cuesta y en qué plazo, según el Estado', 'What it costs and how long you have, according to the State', 'Was es kostet und welche Fristen gelten, laut Staat') %></h1>
+  <p class="lead"><%= tr('Las cantidades por las que más se pregunta en República Dominicana, cada una con quién la cobra, su fuente y el mes en que la revisamos.', 'The amounts people in the Dominican Republic ask about most, each with who charges it, its source and the month we checked it.', 'Die am häufigsten gefragten Beträge in der Dominikanischen Republik, jeweils mit der zuständigen Stelle, der Quelle und dem Monat der Prüfung.') %></p>
+  <nav class="lw-try" aria-label="<%= tr('En esta página', 'On this page', 'Auf dieser Seite') %>"><a class="chip" href="#<%= wage.id %>"><%= L(wage.title) %></a><a class="chip" href="#plazos"><%= tr('Plazos', 'Deadlines', 'Fristen') %></a><% groups.forEach((g) => { %><a class="chip" href="#<%= g.id %>"><%= L(g.title) %></a><% }) %></nav>
+
+  <section id="<%= wage.id %>"><h2><%= L(wage.title) %></h2>
+    <dl class="fg-rows"><% wage.rows.forEach((x) => { %><div><dt><%= L(x.what) %></dt><dd><%= num(x.dop) %> <%= L(x.per) %> <small><%= tr('desde el', 'since', 'seit dem') %> <time datetime="<%= x.since %>"><%= day(x.since) %></time> · <a href="<%= x.src.u %>" rel="noopener" target="_blank" aria-label="<%= tr('Fuente', 'Source', 'Quelle') %>: <%= x.src.t %>"><%= tr('fuente', 'source', 'Quelle') %></a> · <%= month(wage.checked) %></small></dd></div><% }) %></dl>
+    <p class="hint"><%= L(wage.note) %></p>
+  </section>
+
+  <% if (deadlines.length) { %><section id="plazos"><h2><%= tr('Plazos', 'Deadlines', 'Fristen') %></h2>
+    <% deadlines.forEach((x) => { %><div class="fg-dl"><h3><a href="/respuestas/<%= x.slug %>"><%= L(x.q) %></a></h3><p><%= L(x.a) %></p><p class="hint"><a href="/leyes/<%= x.law.id %>"><%= label(x.law, L) %></a></p></div><% }) %></section><% } %>
+
+  <% groups.forEach((g) => { %><section id="<%= g.id %>"><h2><%= L(g.title) %></h2>
+    <dl class="fg-rows"><% g.rows.forEach((x) => { const y = amount(x.it); %><div><dt><%= y.what %><% if (y.when) { %> <small>(<%= y.when %>)</small><% } %></dt><dd><%= y.amount %> <small><%= y.by %> · <a href="<%= y.src.u %>" rel="noopener" target="_blank" aria-label="<%= tr('Fuente', 'Source', 'Quelle') %>: <%= y.src.t %>"><%= tr('fuente', 'source', 'Quelle') %></a> · <%= month(x.checked) %></small></dd></div><% }) %></dl></section><% }) %>
+
+  <p class="hint"><%= tr('Son los cobros del Estado y de las cámaras de comercio, no los honorarios de un abogado. Una tarifa puede cambiar: antes de pagar, confírmela en la fuente.', 'These are charges by the State and the chambers of commerce, not a lawyer’s fee. A fee can change: confirm it at the source before you pay.', 'Dies sind Gebühren des Staates und der Handelskammern, kein Anwaltshonorar. Gebühren können sich ändern: Prüfen Sie sie vor der Zahlung an der Quelle.') %></p>
+  <div class="panel panel-accent"><h2><%= tr('¿Quiere que lo hagamos por usted?', 'Would you like us to do it for you?', 'Sollen wir das für Sie erledigen?') %></h2>
+    <p><%= tr('Cada servicio de Juris dice su precio y, aparte, lo que cobra el Estado.', 'Every Juris service shows its fee and, separately, what the State charges.', 'Jede Leistung von Juris nennt ihr Honorar und getrennt davon die staatlichen Gebühren.') %></p>
+    <p class="actions"><a class="btn" href="/servicios"><%= tr('Ver servicios y precios', 'See services and fees', 'Leistungen und Preise ansehen') %></a> <a class="btn btn-ghost" href="/respuestas"><%= tr('Ver las preguntas', 'See the questions', 'Zu den Fragen') %></a></p></div>
+</article>
+<%- include('partials/bottom') %>

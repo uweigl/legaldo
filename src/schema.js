@@ -192,6 +192,18 @@ function legislation(l, lang, url) {
   return [law, explained];
 }
 
+// One question of the library on its own page (/respuestas/<slug>): what it rests on and when it was checked
+function answerPage(it, title, lang, url) {
+  const l = it.law;
+  return clean({
+    '@type': 'Article', '@id': `${url}#articulo`, headline: String(title).slice(0, 110), description: text(it.a, lang), inLanguage: lang === 'de' && !it.a.de ? 'en' : lang, url, mainEntityOfPage: url,
+    image: `${BASE_URL}/img/leyes/${l.id}.webp`,
+    about: clean({ '@type': 'Legislation', '@id': `${BASE_URL}/leyes/${l.id}#ley`, name: l.official, legislationIdentifier: l.number ? `Ley ${l.number}` : undefined, legislationJurisdiction: COUNTRY }),
+    dateModified: l.checked || undefined, citation: (l.sources || []).map((s) => s.url),
+    author: { '@id': FIRM_ID }, publisher: { '@id': FIRM_ID }, isPartOf: { '@id': SITE_ID },
+  });
+}
+
 function faqPage(faqs, lang, url) {
   if (!Array.isArray(faqs)) return null;
   const mainEntity = faqs
@@ -233,12 +245,13 @@ function graph(locals = {}) {
   if (/^\/guias\/[^/]+\/?$/.test(path)) nodes.push(article(locals.guide, lang, url));
   if (/^\/leyes\/[^/]+\/?$/.test(path) && locals.law) nodes.push(...(legislation(locals.law, lang, url) || []));
   if ((/^\/leyes\/[^/]+\/?$/.test(path) && locals.law && locals.video) || (/^\/leyes\/[^/]+\/video\/?$/.test(path) && locals.law && locals.v)) nodes.push(videoObject(locals.law, locals.video || locals.v, lang));
+  if (/^\/respuestas\/[^/]+\/?$/.test(path) && locals.answer) nodes.push(answerPage(locals.answer, locals.title, lang, url));
   const toolId = (/^\/herramientas\/([a-z0-9-]+)/.exec(path) || [])[1];
   const tool = toolId && require('./tools').catalog.find((t) => t.id === toolId);
   if (tool) nodes.push({ '@type': 'WebApplication', '@id': `${absolute('/herramientas/' + tool.id)}#app`, name: text(tool.name, lang), description: text(tool.text, lang), url: absolute('/herramientas/' + tool.id), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DOP' }, publisher: { '@id': FIRM_ID } });
   if (/^\/glosario\/?$/.test(path)) nodes.push(termSet(locals.terms, lang, url, locals.title));
   // The questions marked up must be the ones the page shows, so this only fires where a route passes `faqs`.
-  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || /^\/leyes\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
+  if (path === '/' || /^\/preguntas\/?$/.test(path) || /^\/servicios\/[^/]+\/?$/.test(path) || /^\/areas\/[^/]+\/?$/.test(path) || /^\/leyes\/[^/]+\/?$/.test(path) || /^\/respuestas\/[^/]+\/?$/.test(path) || (tool && path === '/herramientas/' + tool.id)) nodes.push(faqPage(locals.faqs, lang, url));
   return { '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) };
 }
 

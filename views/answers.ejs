@@ -1,0 +1,23 @@
+<%- include('partials/top') %>
+<section class="wrap section an-hub">
+  <p class="eyebrow"><%= tr('Preguntas legales', 'Legal questions', 'Rechtsfragen') %></p>
+  <h1><%= tr('Lo que la gente pregunta, con lo que dice la ley', 'What people ask, and what the law says', 'Was Menschen fragen und was das Gesetz dazu sagt') %></h1>
+  <p class="lead"><%= tr(`${total} preguntas respondidas en palabras sencillas. Cada una con su ley, su fuente oficial y la fecha en que la revisamos.`, `${total} questions answered in plain words. Each one with its law, its official source and the date we checked it.`, `${total} Fragen, in einfachen Worten beantwortet. Jede mit ihrem Gesetz, der amtlichen Quelle und dem Datum der Prüfung.`) %></p>
+  <form class="lw-search" method="get" action="/leyes" role="search">
+    <label for="an-q" class="sr-only"><%= tr('Buscar en las leyes y sus preguntas', 'Search the laws and their questions', 'In Gesetzen und Fragen suchen') %></label>
+    <input id="an-q" name="q" type="search" maxlength="80" enterkeyhint="search" placeholder="<%= tr('Escriba lo que le pasa…', 'Type what is happening…', 'Schreiben Sie, was passiert ist …') %>">
+    <button class="btn" type="submit"><%= tr('Buscar', 'Search', 'Suchen') %></button>
+  </form>
+  <p class="lw-try"><% groups.forEach((g) => { %><a class="chip" href="#<%= g.id %>"><%= L(g.name) %></a><% }) %><a class="chip" href="#cuentas"><%= tr('Cuentas de dinero', 'Working out amounts', 'Beträge berechnen') %></a><a class="chip" href="/cifras"><%= tr('Cifras oficiales', 'Official figures', 'Amtliche Zahlen') %></a></p>
+  <% groups.forEach((g) => { %><section class="an-topic" id="<%= g.id %>"><h2><%= L(g.name) %></h2>
+    <% g.laws.forEach((x) => { %><div class="an-of"><h3><a href="/leyes/<%= x.law.id %>"><%= x.law.kind === 'ley' && x.law.number ? L(x.law.short) + ' (' + label(x.law, L) + ')' : label(x.law, L) %></a></h3>
+      <ul class="an-list"><% x.items.forEach((i) => { %><li><a href="/respuestas/<%= i.slug %>"><%= L(i.q) %></a></li><% }) %></ul></div><% }) %>
+  </section><% }) %>
+  <section class="an-topic" id="cuentas"><h2><%= tr('Cuentas de dinero', 'Working out amounts', 'Beträge berechnen') %></h2>
+    <% tools.forEach((x) => { %><div class="an-of"><h3><a href="/herramientas/<%= x.t.id %>"><%= L(x.t.name) %></a></h3><ul class="an-list"><% x.qs.forEach((i) => { %><li><a href="<%= i.path %>"><%= L(i.title) %></a></li><% }) %></ul></div><% }) %>
+  </section>
+  <div class="panel panel-accent"><h2><%= tr('¿No está su pregunta?', 'Is your question not here?', 'Ihre Frage ist nicht dabei?') %></h2>
+    <p><%= tr('Cuéntenos su caso; enviarlo no tiene costo. O agende una consulta con un abogado de Juris.', 'Tell us about your case; sending it is free. Or book a consultation with a Juris lawyer.', 'Schildern Sie uns Ihren Fall; das Senden ist kostenlos. Oder buchen Sie eine Beratung bei Juris.') %></p>
+    <p class="actions"><a class="btn" href="/empezar"><%= tr('Empezar mi caso', 'Start my case', 'Meinen Fall beginnen') %></a> <a class="btn btn-ghost" href="/consulta"><%= tr('Agendar consulta', 'Book a consultation', 'Beratung vereinbaren') %></a></p></div>
+</section>
+<%- include('partials/bottom') %>

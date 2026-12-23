@@ -241,6 +241,7 @@ app.use('/', require('./src/routes/account'));
 app.use('/', require('./src/routes/pwa'));
 app.use('/', library.pub);
 app.use('/', tools.router);
+app.use('/', require('./src/routes/answers').router);   // /respuestas, /cifras
 app.use('/', require('./src/routes/laws').router);   // Biblioteca de leyes
 app.use('/documentos', library.docs);
 app.use('/sala', sec.requireAuth, require('./src/routes/calls'));
