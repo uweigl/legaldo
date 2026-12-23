@@ -37,7 +37,7 @@ module.exports = {
     ],
     versions: {
       en: {
-        file: '/video/leyes/constitucion-dominicana-en.mp4', poster: '/video/leyes/constitucion-dominicana-en.jpg', seconds: 60,
+        file: '/video/leyes/constitucion-dominicana-en.mp4', poster: '/video/leyes/constitucion-dominicana.jpg', seconds: 60,
         said: [
           [1.1, 5.4, 'A knock at your door, at night. They have come to take you away. Can they?'],
           [6.4, 10.1, 'To answer that, we have to travel back in time. Hold on tight!'],
@@ -51,7 +51,7 @@ module.exports = {
         ],
       },
       de: {
-        file: '/video/leyes/constitucion-dominicana-de.mp4', poster: '/video/leyes/constitucion-dominicana-de.jpg', seconds: 62,
+        file: '/video/leyes/constitucion-dominicana-de.mp4', poster: '/video/leyes/constitucion-dominicana.jpg', seconds: 62,
         said: [
           [1.1, 4.5, 'Es klopft nachts an Ihrer Tür. Man will Sie mitnehmen. Ist das erlaubt?'],
           [5.5, 7.8, 'Für die Antwort müssen wir durch die Zeit reisen. Festhalten!'],

@@ -6331,7 +6331,7 @@ svg.mc-goal { height: 10px; grid-column: 1 / -1; }
 .lw-group { content-visibility: auto; contain-intrinsic-block-size: auto 700px; }
 .lw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 0.9rem; }
 .lw-card { display: grid; gap: 0.3rem; align-content: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 0 1rem; overflow: hidden; text-decoration: none; color: var(--ink); min-width: 0; }
-.lw-card img { width: 100%; height: auto; aspect-ratio: 8 / 5; display: block; margin-bottom: 0.4rem; }
+.lw-card img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: 50% 32%; display: block; margin-bottom: 0.4rem; }
 .lw-card > span, .lw-card > strong { padding: 0 1rem; overflow-wrap: anywhere; }
 .lw-card strong { font-family: var(--serif); font-size: 1.1rem; }
 .lw-card > span:last-child { color: var(--muted); font-size: 0.95rem; }
